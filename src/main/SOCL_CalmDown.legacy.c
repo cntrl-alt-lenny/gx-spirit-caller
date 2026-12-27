@@ -1,10 +1,10 @@
 extern void *data_0219ece8;
 extern int SOCL_CloseAll(void);
-extern int SOCL_Close(void *p);
+extern int SOCL_Close(void *self);
 extern int SOCL_IsClosed(void *p);
 extern void SOCLi_TrashSocket(void);
 extern int CPS_CalmDown(void);
-extern void WCM_SetRecvDCFCallback(int v);
+extern void WCM_SetRecvDCFCallback(int callback);
 
 int SOCL_CalmDown(void) {
     int r4;

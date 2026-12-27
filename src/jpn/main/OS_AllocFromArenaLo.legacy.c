@@ -6,17 +6,19 @@ unsigned int OS_AllocFromArenaLo(unsigned int idx, unsigned int size, unsigned i
     unsigned int start;
     unsigned int end;
     unsigned int mask;
+
     start = OS_GetArenaLo(idx);
-    if (start == 0) return 0;
+    if (start == 0) {
+        return 0;
+    }
     mask = ~(alignment - 1);
     start = (start + alignment - 1) & mask;
     end = start + size;
     end += alignment;
     end = mask & (end - 1);
-    if (end > OS_GetArenaHi(idx)) return 0;
+    if (end > OS_GetArenaHi(idx)) {
+        return 0;
+    }
     OS_SetArenaLo(idx, end);
     return start;
 }
-
-
-

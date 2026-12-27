@@ -17,9 +17,9 @@ struct F222f348_State {
 
 extern struct F222f348_State data_ov002_022ce288;
 
-extern void Ov002_QueueMoveCopyHandToDeck(int a, int b, int c);
-extern void Ov002_QueueDeckShuffle(int a);
-extern int Ov002_DrawCards(int a, int b);
+extern void Ov002_QueueMoveCopyHandToDeck(int player, int index, int flag);
+extern void Ov002_QueueDeckShuffle(int player);
+extern int Ov002_DrawCards(int player, int count);
 
 int Ov002_ResolveHeavySlump(struct F222f348_Self *self) {
     int p = 1 - self->f2.bit0;

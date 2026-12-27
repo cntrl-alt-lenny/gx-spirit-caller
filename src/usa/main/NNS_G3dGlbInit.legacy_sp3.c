@@ -8,8 +8,8 @@ extern struct Mtx33 data_021a1894;
 extern struct Mtx43 data_021a1824;
 extern struct Mtx44 data_021a17e0;
 extern unsigned int gG3dGlobal[];
-void NNS_G3dGlbInit(void)
-{
+
+void NNS_G3dGlbInit(void) {
     gG3dGlobal[0] = 0x17101610;
     gG3dGlobal[1] = 0;
     gG3dGlobal[0x48/4] = 2;

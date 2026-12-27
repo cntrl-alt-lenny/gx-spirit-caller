@@ -16,19 +16,19 @@ typedef struct {
 typedef struct {
     char _pad0[0x44];
     char f_44[0x18];
-    int f_5c;
+    void *f_5c;
 } s_02063a4c_t;
 
-extern void func_02053de4(int a, int b);
-extern int DArray_GetCount(int a);
-extern item_t *DArray_GetItem(int a, int idx);
-extern void func_020612c8(void *dst, int a, int b);
+extern void DArray_DeleteItem(void *self, int idx);
+extern int DArray_GetCount(void *array);
+extern item_t *DArray_GetItem(void *array, int index);
+extern void func_020612c8(void *dst, int off, int b);
 
 void func_020639d8(s_02063a4c_t *a0, pair_t *a1, int a2) {
     int max = 0;
     int a1_f0 = a1->f_0;
     int a1_f4 = a1->f_4;
-    func_02053de4(a0->f_5c, a2);
+    DArray_DeleteItem(a0->f_5c, a2);
     int count = DArray_GetCount(a0->f_5c);
     for (int i = 0; i < count; i++) {
         item_t *p = DArray_GetItem(a0->f_5c, i);

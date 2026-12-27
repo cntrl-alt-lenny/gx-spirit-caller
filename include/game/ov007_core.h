@@ -115,15 +115,15 @@ extern int Ov007_GetAttackSound(EffectView *view, int attack, int size);
 /* The line of a card, or 0. Some cards share the line of another one. */
 extern CardMonster *Ov007_FindMonster(EffectView *view, int card);
 
-extern char *Card_GetName(int card);           /* its name */
+extern char *Card_GetName(int id);           /* its name */
 
 /* The 3D engine of main; what the parameters mean is not known. */
-extern void Object3d_Init(int models);          /* room for so many models */
+extern void Object3d_Init(int count);          /* room for so many models */
 extern void Object3d_Finish(void);                /* frees it */
 extern void Object3d_Update(void);                /* the animations of the models */
 extern void Object3d_Draw(void);                /* draws the models */
 extern int TextureVram_Init(u16 textureBanks, u16 paletteBanks, u32 size, u32 source, u32 arg);
 extern int gManualSort, gDepthBufferW;        /* the two bits for the end of a 3D frame */
-extern void Text_LoadFontsTo(int fonts, void *buffer, int size);   /* a font for that memory */
+extern void Text_LoadFontsTo(int mask, void *dst, int size);   /* a font for that memory */
 
 #endif /* GAME_OV007_CORE_H_ */

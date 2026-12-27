@@ -1,27 +1,19 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_chain.h"
 
-typedef struct Handler {
-    int f0;
-    int f4;
-    int (*fn)(int, int, int);
-} Handler;
-
-extern char data_ov002_022ce1a8[];
-
-extern Handler *func_ov002_0225737c(int);
-
-int Ov002_CountFittingSlotsOf(int a, int b)
-{
+int Ov002_CountFittingSlotsOf(int effect, int player) {
     int count = 0;
-    Handler *h;
-    int i;
-    h = func_ov002_0225737c(a);
-    *(int *)(data_ov002_022ce1a8 + 0x5c0) = 0;
-    i = 0;
-    if (h != 0 && h->fn != 0) {
-        for (; i <= 10; i++) {
-            if (((data_ov002_022cf08c.players[b & 1].slots[i].flags >> 2) & 1) == 0) {
-                if (h->fn(a, b, i) != 0) count++;
+    Ov002EffectRecord *record;
+    int slot;
+
+    record = Ov002_FindEffectRecord((Ov002Effect *)effect);
+    EFFECTS.recheckingSlot = 0;
+    slot = 0;
+    if (record != 0 && record->fitsSlot != 0) {
+        for (; slot <= FIELD_SLOT; slot++) {
+            if (((SLOT(player, slot).flags >> 2) & 1) == 0) {
+                if (record->fitsSlot((void *)effect, player, slot) != 0) {
+                    count++;
+                }
             }
         }
     }

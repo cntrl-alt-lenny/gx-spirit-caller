@@ -1,25 +1,17 @@
-/* ScriptPlayer_Init: Fill32 the work area, copy 7 words from a source table into
- * field +0x18 of consecutive 4-byte slots, then tail-use slot[0].
- *   Fill32(0, data_02194260, 0x30f4);
- *   for (i=0; i<7; i++) ((int*)data_02194260)[i+6] = data_020c6798[i];
- *   Script_InitShared(((int*)data_02194260)[6]);
- *   return 1;
- * (str r1,[r0,#0x18] with r0=base+i*4  ==  base[i+6])
- */
+#include "../game/script_state.h"
 
 #include <nitro/mi.h>
 
-extern int  data_02194260[];
-extern int  data_020c6798[];
-extern int Script_InitShared(int);
+extern int data_020c6798[SCRIPT_TYPES];       /* default limits by object type */
 
 int ScriptPlayer_Init(void) {
-    int *p = data_02194260;
-    int i;
-    Fill32(0, p, 0x30f4);
-    for (i = 0; i < 7; i++) {
-        p[i + 6] = data_020c6798[i];
+    ScriptPlayer *player = &data_02194260;
+    int type;
+
+    Fill32(0, player, sizeof(*player));
+    for (type = 0; type < SCRIPT_TYPES; type++) {
+        player->limits[type] = data_020c6798[type];
     }
-    Script_InitShared(p[6]);
+    Script_InitShared(player->limits[0]);
     return 1;
 }

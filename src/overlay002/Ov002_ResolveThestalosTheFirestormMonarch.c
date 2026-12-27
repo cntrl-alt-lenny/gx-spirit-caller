@@ -8,16 +8,16 @@ struct State { char pad[0x5a8]; int phase; };
 extern struct State data_ov002_022ce288;
 
 extern unsigned int Card_GetLevel(int id);
-extern int Card_IsMonster(int x);
+extern int Card_IsMonster(int id);
 extern int Ov002_GoesToGrave(int arg0);
 extern int Ov002_DealEffectDamage(Card *card, int side, int amount);
-extern void func_ov002_0226af38(int arg0, int arg1, int arg2);
+extern void Ov002_RequestRandomDiscard(int player, int opposingEffect, int count);
 int Ov002_ResolveThestalosTheFirestormMonarch(Card *card) {
  switch(data_ov002_022ce288.phase) {
  case 0x80: {
   int side=1-card->side;
   if(data_ov002_022cf16c.players[side&1].handCount==0) return 0;
-  func_ov002_0226af38(side,1,1);
+  Ov002_RequestRandomDiscard(side,1,1);
   return 0x7f;
  }
  case 0x7f:

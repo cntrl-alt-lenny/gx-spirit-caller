@@ -1,146 +1,208 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef struct { u32 id:13; u32 side:1; u32 pad:8; u32 index:8; u32 rest:2; u32 tail[4]; } Obj;
-typedef struct { int amount, side, slot, target, pos; } Args;
-typedef struct { int p0[4]; int id; int p14[4]; int kind; int p28[4]; } State;
-typedef union { u32 packed; struct { u32 amount:16; u32 side:1; u32 slot:4; u32 target:1; u32 pos:4; u32 mode:1; u32 unused:5; } b; } Event;
-typedef struct { char pad[48]; Obj cards[12]; char tail[1864]; } Player;
-extern int gOv002_Battle[];
-extern State gOv002_BattleSides[];
-extern char data_ov002_022cd428[];
-extern Player data_ov002_022cf16c[];
-extern char data_ov002_022cf1ac[];
-extern char data_ov002_022d016c[];
-extern int func_ov002_021b33b0(int,int,int,int);
-extern u16 func_ov002_021b3958(int,int);
-extern u16 func_ov002_021b39c4(int,int,int);
-extern int Ov002_SlotHasEffectValue(int,int,int,int);
-extern int Ov002_GetSlotCardId(int,int);
-extern int Ov002_IsCardActiveAt(int,int,int);
-extern void Ov002_QueueCommand(u16,u16,u16,u16);
-extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
-extern void Ov002_QueueCardActivation(int,int,int);
-extern int Ov002_QueueLoseLifePointsByEffect(int,int,int,int);
-extern int func_ov002_021e30b4(int,int,int);
-extern void func_ov002_02244fe4(int,u32);
-#define CARD(p,s) (data_ov002_022cf16c[(p) & 1].cards[s])
-#define INDEX(c) ((c).index * 2 + (c).side)
-#define PACK(p,s,id) (((u32)(p) << 31 & 0x80000000) | 0x1e200000 | ((u32)(s) << 16 & 0x1f0000) | (u16)(id))
-static inline u32 Pack(u32 p, u32 s, u16 id) {
-    return ((p << 31) & 0x80000000) | 0x1e200000 | ((s << 16) & 0x1f0000) | id;
-}
-void Ov002_ApplyBattleDamage(Args *a) {
-    int i, j, s;
-    int same = 0;
-    int side = gOv002_Battle[0];
+#include "game/ov002_battle.h"
+#include "game/card_ids.h"
+
+#define CARD(p, s) SLOT(p, s).card
+
+extern int Ov002_HasAttachmentFromSlot(int sourcePlayer, int sourceSlot, int player,
+        int targetSlot);
+extern u16 Ov002_GetCaptureSource(int side, int slot);
+extern u16 func_ov002_021b39c4(int player, int slot, int requireActive);
+extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
+extern int Ov002_GetSlotCardId(int player, int slot);
+extern int Ov002_IsCardActiveAt(int player, int slot, int id);
+extern void Ov002_QueueCommand(u16 command, u16 first, u16 second, u16 third);
+extern void Ov002_QueueAddSlotEffect(int player, int slot, u16 effect, int kind, u16 value);
+extern void Ov002_QueueCardActivation(int player, int area, int copy);
+extern int Ov002_QueueLoseLifePointsByEffect(int side, int amount, int check, int card);
+extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
+extern void Ov002_RecordEvent(int event, u32 details);
+
+/* Queue one nonzero hit and check effects on the source, the target and both back rows. */
+void Ov002_ApplyBattleDamage(Ov002BattleDamage *damage) {
+    int i, j, player;
+    int fromAttacker = 0;
+    int sourceSide = BATTLE.player;
     int target;
     int id;
-    State *state;
-    Event e;
+    Ov002BattleCard *sourceCard;
+    /* The event must be read through its address to keep the original packed loads. */
+    DamageEvent event;
     u32 amount;
-    if (a->side == side && a->slot == gOv002_Battle[7]) same = 1;
-    if (same == 0) side = 1 - side;
-    state = &gOv002_BattleSides[side];
-    target = a->target;
-    id = state->id;
-    amount = a->amount;
-    if (amount == 0) return;
-    if (amount > 0xffff) amount = 0xffff;
-    e.b.amount = amount;
-    e.b.side = a->side;
-    e.b.slot = a->slot;
-    e.b.target = a->target;
-    e.b.pos = a->pos;
-    e.b.mode = gOv002_Battle[2];
-    Ov002_QueueCommand((u16)((target ? 0x8000 : 0) | 0x25), (u16)e.b.amount, 1, (u16)id);
-    if (e.b.side != e.b.target) {
+
+    if (damage->source == sourceSide && damage->slot == BATTLE.slot) {
+        fromAttacker = 1;
+    }
+    if (fromAttacker == 0) {
+        sourceSide = 1 - sourceSide;
+    }
+    sourceCard = &gOv002_BattleSides[sourceSide];
+    target = damage->target;
+    id = sourceCard->id;
+    amount = damage->amount;
+    if (amount == 0) {
+        return;
+    }
+    if (amount > MAX_DAMAGE) {
+        amount = MAX_DAMAGE;
+    }
+    event.bits.amount = amount;
+    event.bits.source = damage->source;
+    event.bits.slot = damage->slot;
+    event.bits.target = damage->target;
+    event.bits.targetSlot = damage->targetSlot;
+    event.bits.direct = BATTLE.direct;
+    Ov002_QueueCommand((u16)((target ? SECOND_PLAYER : 0) | DUEL_CMD_LOSE_LIFE_POINTS),
+            (u16)event.bits.amount,
+            1, (u16)id);
+    if (event.bits.source != event.bits.target) {
         switch (id) {
-        case 0x1814:
-            if (gOv002_Battle[2] != 0)
-                Ov002_QueueAddSlotEffect(a->side, a->slot, 0x1814, 0x22, 0);
-            break;
-        case 0x1596: case 0x1598: case 0x15d0: case 0x182d: case 0x19cf: case 0x1a1f:
-            if (gOv002_Battle[2] == 0) break;
-        case 0x178c: case 0x15de: case 0x14ff: case 0x1501: case 0x1502: case 0x1504: case 0x1506:
-        case 0x1018: case 0x1082: case 0x11b1: case 0x12a7: case 0x139f: case 0x13b2: case 0x1480:
-        case 0x1522: case 0x1531: case 0x1532: case 0x1563: case 0x1564: case 0x15b9:
-        case 0x161e: case 0x1656: case 0x1685: case 0x1686: case 0x168b: case 0x16bd: case 0x1746: case 0x178a:
-        case 0x183c: case 0x1891: case 0x1967: case 0x19ca: case 0x1b4f:
-            {
-                int s = a->side;
-                Obj *p = data_ov002_022cf16c[s & 1].cards;
-                func_ov002_021e30b4(PACK(s, a->slot, id), (u16)INDEX(p[a->slot]), *(u32 *)&e);
+        case SILENT_SWORDSMAN_LV5:
+            if (BATTLE.direct != 0) {
+                Ov002_QueueAddSlotEffect(damage->source, damage->slot, SILENT_SWORDSMAN_LV5, 0x22, 0);
             }
             break;
-        case 0xfcb:
-            if (e.b.mode == 0 && *(int *)(data_ov002_022cd428 + (1 - a->side) * 0x38) != 0) {
-                for (i = 5; i < 10; i++) {
-                    if (Ov002_IsCardActiveAt(1 - target, i, 0x187d) != 0)
-                        func_ov002_021e30b4(PACK(1 - target, i, CARD(1 - target, i).id), (u16)INDEX(CARD(1 - target, i)), *(u32 *)&e);
+        case SPIRIT_REAPER:
+        case 0x1598:
+        case 0x15d0:
+        case RAGING_FLAME_SPRITE:
+        case 0x19cf:
+        case 0x1a1f:
+            if (BATTLE.direct == 0) {
+                break;
+            }
+            /* Fall through for a direct hit. */
+        case 0x178c:
+        case 0x15de:
+        case YATA_GARASU:
+        case 0x1501:
+        case 0x1502:
+        case 0x1504:
+        case 0x1506:
+        case WHITE_MAGICAL_HAT:
+        case MASKED_SORCERER:
+        case THE_BISTRO_BUTCHER:
+        case DRILL_BUG:
+        case AIRKNIGHT_PARSHATH:
+        case MUCUS_YOLK:
+        case KYCOO_THE_GHOST_DESTROYER:
+        case VAMPIRE_LORD:
+        case DARK_SCORPION_BURGLARS:
+        case DON_ZALOOG:
+        case TOON_MASKED_SORCERER:
+        case TOON_GEMINI_ELF:
+        case 0x15b9:
+        case CLIFF_THE_TRAP_REMOVER:
+        case DARK_SCORPION_CHICK_THE_YELLOW:
+        case DARK_SCORPION_GORG_THE_STRONG:
+        case DARK_SCORPION_MEANAE_THE_THORN:
+        case 0x168b:
+        case SASUKE_SAMURAI_3:
+        case 0x1746:
+        case 0x178a:
+        case 0x183c:
+        case 0x1891:
+        case 0x1967:
+        case 0x19ca:
+        case 0x1b4f: {
+            int source = damage->source;
+            Ov002Slot *slots = DUEL.players[source & 1].slots;
+
+            Ov002_TryTriggerEffect(DAMAGE_TRIGGER(source, damage->slot, id),
+                    (u16)COPY(slots[damage->slot].card), *(u32 *)&event);
+            break;
+        }
+        case GAIA_THE_DRAGON_CHAMPION:
+            if (event.bits.direct == 0 && BATTLE.sides[1 - damage->source].mode != 0) {
+                for (i = FIRST_BACK_ROW; i < FIELD_SLOT; i++) {
+                    if (Ov002_IsCardActiveAt(1 - target, i, SPIRAL_SPEAR_STRIKE) != 0) {
+                        Ov002_TryTriggerEffect(DAMAGE_TRIGGER(1 - target, i, CARD(1 - target, i).id),
+                                (u16)COPY(CARD(1 - target, i)), *(u32 *)&event);
+                    }
                 }
             }
             break;
         }
-        for (i = 5; i < 10; i++) {
-            if (Ov002_IsCardActiveAt(1 - target, i, 0x130c) != 0)
-                func_ov002_021e30b4(PACK(1 - target, i, CARD(1 - target, i).id), (u16)INDEX(CARD(1 - target, i)), *(u32 *)&e);
+        for (i = FIRST_BACK_ROW; i < FIELD_SLOT; i++) {
+            if (Ov002_IsCardActiveAt(1 - target, i, ROBBIN_GOBLIN) != 0) {
+                Ov002_TryTriggerEffect(DAMAGE_TRIGGER(1 - target, i, CARD(1 - target, i).id),
+                        (u16)COPY(CARD(1 - target, i)), *(u32 *)&event);
+            }
         }
-        for (i = 5; i < 10; i++) {
-            if (Ov002_IsCardActiveAt(1 - target, i, 0x1720) != 0)
-                func_ov002_021e30b4(PACK(1 - target, i, CARD(1 - target, i).id), (u16)INDEX(CARD(1 - target, i)), *(u32 *)&e);
+        for (i = FIRST_BACK_ROW; i < FIELD_SLOT; i++) {
+            if (Ov002_IsCardActiveAt(1 - target, i, ROBBIN_ZOMBIE) != 0) {
+                Ov002_TryTriggerEffect(DAMAGE_TRIGGER(1 - target, i, CARD(1 - target, i).id),
+                        (u16)COPY(CARD(1 - target, i)), *(u32 *)&event);
+            }
         }
     }
-    if (Ov002_SlotHasEffectValue(a->side, a->slot, 0x1511, e.b.target) != 0)
-        func_ov002_021e30b4(((u32)(1 - e.b.target) << 31 & 0x80000000) | 0x1e501511, 0, *(u32 *)&e);
-    for (i = 5; i < 10; i++) {
-        if (Ov002_IsCardActiveAt(1 - target, i, 0x14ed) != 0 && func_ov002_021b33b0(1 - target, i, a->side, a->slot) != 0)
-            func_ov002_021e30b4(PACK(1 - target, i, CARD(1 - target, i).id), (u16)INDEX(CARD(1 - target, i)), *(u32 *)&e);
+    if (Ov002_SlotHasEffectValue(damage->source, damage->slot, THE_SECRET_OF_THE_BANDIT,
+            event.bits.target) != 0) {
+        Ov002_TryTriggerEffect(((u32)(1 - event.bits.target) << 31 & 0x80000000) |
+                0x1e500000 | THE_SECRET_OF_THE_BANDIT, 0, *(u32 *)&event);
     }
-    if (state->kind == 11) {
-        for (i = 5; i < 10; i++) {
-            if (Ov002_IsCardActiveAt(1 - target, i, 0x187b) != 0)
-                func_ov002_021e30b4(PACK(1 - target, i, CARD(1 - target, i).id), (u16)INDEX(CARD(1 - target, i)), *(u32 *)&e);
+    for (i = FIRST_BACK_ROW; i < FIELD_SLOT; i++) {
+        if (Ov002_IsCardActiveAt(1 - target, i, CESTUS_OF_DAGLA) != 0 &&
+                Ov002_HasAttachmentFromSlot(1 - target, i, damage->source, damage->slot) != 0) {
+            Ov002_TryTriggerEffect(DAMAGE_TRIGGER(1 - target, i, CARD(1 - target, i).id),
+                    (u16)COPY(CARD(1 - target, i)), *(u32 *)&event);
+        }
+    }
+    if (sourceCard->type == 11) {
+        for (i = FIRST_BACK_ROW; i < FIELD_SLOT; i++) {
+            if (Ov002_IsCardActiveAt(1 - target, i, POISON_FANGS) != 0) {
+                Ov002_TryTriggerEffect(DAMAGE_TRIGGER(1 - target, i, CARD(1 - target, i).id),
+                        (u16)COPY(CARD(1 - target, i)), *(u32 *)&event);
+            }
         }
     }
     {
         int slot;
-        int value = func_ov002_021b39c4(a->side, a->slot, 1);
-        if (value != 0xffff) {
-            s = (u8)value;
-            slot = (u8)(value >> 8);
-            switch (CARD(s, slot).id) {
+        int attachment = func_ov002_021b39c4(damage->source, damage->slot, 1);
+
+        if (attachment != 0xffff) {
+            player = (u8)attachment;
+            slot = (u8)(attachment >> 8);
+            switch (CARD(player, slot).id) {
             case 0x15d6:
             case 0x15d7:
-                if (s != e.b.target)
-                    func_ov002_021e30b4(PACK(s, slot, CARD(s, slot).id), (u16)INDEX(CARD(s, slot)), *(u32 *)&e);
+                if (player != event.bits.target) {
+                    Ov002_TryTriggerEffect(DAMAGE_TRIGGER(player, slot, CARD(player, slot).id),
+                            (u16)COPY(CARD(player, slot)), *(u32 *)&event);
+                }
                 break;
             }
         }
     }
-    if ((*(u32 *)(data_ov002_022cf1ac + (a->target & 1) * 0x868 + a->pos * 20) >> 6 & 1) == 0 &&
-        Ov002_GetSlotCardId(a->target, a->pos) == 0x1281 && func_ov002_021b3958(a->target, a->pos) != 0xffff) {
-        Obj *p = data_ov002_022cf16c[a->target & 1].cards;
-        Ov002_QueueCardActivation(a->target, a->pos, INDEX(p[a->pos]));
-        Ov002_QueueLoseLifePointsByEffect(1 - a->target, e.b.amount, 1, 0x1281);
+    if ((SLOT(damage->target, damage->targetSlot).flags >> 6 & 1) == 0 &&
+            Ov002_GetSlotCardId(damage->target, damage->targetSlot) == RELINQUISHED &&
+            Ov002_GetCaptureSource(damage->target, damage->targetSlot) != 0xffff) {
+        Ov002Slot *slots = DUEL.players[damage->target & 1].slots;
+
+        Ov002_QueueCardActivation(damage->target, damage->targetSlot,
+                            COPY(slots[damage->targetSlot].card));
+        Ov002_QueueLoseLifePointsByEffect(1 - damage->target, event.bits.amount, 1, RELINQUISHED);
     }
-    if (gOv002_Battle[2] != 0) {
+    if (BATTLE.direct != 0) {
         for (j = 0; j < 2; j++) {
             int i;
-            s = *(int *)(data_ov002_022d016c + 0xcec) ^ j;
-            for (i = 5; i < 10; i++) {
-                if (Ov002_IsCardActiveAt(s, i, 0x17b5) != 0)
-                    func_ov002_021e30b4(PACK(s, i, 0x17b5), (u16)INDEX(CARD(s, i)), *(u32 *)&e);
+            player = DUEL.turnPlayer ^ j;
+            for (i = FIRST_BACK_ROW; i < FIELD_SLOT; i++) {
+                if (Ov002_IsCardActiveAt(player, i, DES_COUNTERBLOW) != 0) {
+                    Ov002_TryTriggerEffect(DAMAGE_TRIGGER(player, i, DES_COUNTERBLOW),
+                            (u16)COPY(CARD(player, i)), *(u32 *)&event);
+                }
             }
         }
     }
     for (j = 0; j < 2; j++) {
         int i;
-        s = *(int *)(data_ov002_022d016c + 0xcec) ^ j;
-        for (i = 5; i < 10; i++) {
-            if (Ov002_IsCardActiveAt(s, i, 0x171e) != 0)
-                func_ov002_021e30b4(PACK(s, i, 0x171e), (u16)INDEX(CARD(s, i)), *(u32 *)&e);
+        player = DUEL.turnPlayer ^ j;
+        for (i = FIRST_BACK_ROW; i < FIELD_SLOT; i++) {
+            if (Ov002_IsCardActiveAt(player, i, BEGONE_KNAVE) != 0) {
+                Ov002_TryTriggerEffect(DAMAGE_TRIGGER(player, i, BEGONE_KNAVE),
+                        (u16)COPY(CARD(player, i)), *(u32 *)&event);
+            }
         }
     }
-    func_ov002_02244fe4(15, *(u32 *)&e);
+    Ov002_RecordEvent(EVENT_DAMAGE, *(u32 *)&event);
 }

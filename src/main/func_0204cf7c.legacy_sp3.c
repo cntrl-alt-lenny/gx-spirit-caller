@@ -31,13 +31,13 @@ typedef struct {
     int y;
 } Entry;
 extern Single *DwcMatch_GetWork(void);
-extern int func_02048108(void);
-extern int DWC_GetGsProfileId(int context, void *entry);
-extern int func_02053164(void *p);
-extern int func_02055738(void *a0, int a1, int *out);
-extern int func_020557b8(void *a0, int id, Entry *out);
-extern int func_02045b1c(char *key, char *out, char *text, int sep);
-extern long strtoul(char *s, char **end, int base);
+extern void *DwcLogin_GetUserData(void);
+extern int DWC_GetGsProfileId(void *self, void *entry);
+extern int func_02053164(void *friendData);
+extern int Gp_GetBuddyIndex(void *a0, int a1, int *out);
+extern int Gp_GetBuddyStatus(void *self, int index, Entry *out);
+extern int Dwc_ReadDelimitedValue(char *key, char *out, char *text, int sep);
+extern long strtoul(char *str, char **endptr, int base);
 extern int func_0204d284(int a, int b);
 extern char data_020ff9c8[], data_020ff9cc[], data_020ff9d0[];
 
@@ -58,7 +58,7 @@ int func_0204cf7c(int a, int b, int c) {
     Single *s1;
     Single *s2;
     Single *s3;
-    int ctx;
+    void *ctx;
     int k;
 
     if (b != 0) {
@@ -87,7 +87,7 @@ int func_0204cf7c(int a, int b, int c) {
             return 0;
         }
         looped = 1;
-        ctx = func_02048108();
+        ctx = DwcLogin_GetUserData();
         s1 = DwcMatch_GetWork();
         s2 = DwcMatch_GetWork();
         s3 = DwcMatch_GetWork();
@@ -98,12 +98,12 @@ int func_0204cf7c(int a, int b, int c) {
             if (id == DwcMatch_GetWork()->ids[i]) break;
         }
         if (i <= DwcMatch_GetWork()->count) continue;
-        r = func_02055738(DwcMatch_GetWork()->store, id, &idx);
-        if ((r | func_020557b8(DwcMatch_GetWork()->store, idx, &entry)) != 0) continue;
+        r = Gp_GetBuddyIndex(DwcMatch_GetWork()->store, id, &idx);
+        if ((r | Gp_GetBuddyStatus(DwcMatch_GetWork()->store, idx, &entry)) != 0) continue;
         if (entry.type != 4) continue;
-        i = func_02045b1c(data_020ff9c8, n1, entry.text, 0x2f);
-        r = func_02045b1c(data_020ff9cc, n2, entry.text, 0x2f);
-        k = func_02045b1c(data_020ff9d0, n3, entry.text, 0x2f);
+        i = Dwc_ReadDelimitedValue(data_020ff9c8, n1, entry.text, 0x2f);
+        r = Dwc_ReadDelimitedValue(data_020ff9cc, n2, entry.text, 0x2f);
+        k = Dwc_ReadDelimitedValue(data_020ff9d0, n3, entry.text, 0x2f);
         if (i <= 0 || r <= 0 || k <= 0) continue;
         if (strtoul(n1, 0, 10) != 3) continue;
         if (strtoul(n2, 0, 10) != DwcMatch_GetWork()->f16) continue;

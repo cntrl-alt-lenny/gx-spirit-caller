@@ -89,7 +89,7 @@ char *Text_GetRest(TextState *text);       /* the rest that did not fit, TextSta
 /* The first only finds out where a text ends, for Text_GetEndPoint; the second draws it, with a
  * shadow one pixel to the right and below. */
 void Text_Measure(TextState *text, char *string, int x, int y, int size);
-void Text_DrawWithDropShadow(TextState *text, char *string, int tiles, int x, int y, int size);
+void Text_DrawWithDropShadow(TextState *text, char *string, char *tiles, int x, int y, int size);
 }
 
 void Ov005_DrawTreeList(TreeList *list) {

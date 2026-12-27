@@ -1,11 +1,11 @@
-extern void *func_0203c8b0(int);
-extern int func_02043380(void *);
-extern void func_0203c80c(int);
+extern void *DwcAp_GetWorkBlock(int sel);
+extern int DwcNetCheck_StartCheck(void *);
+extern void DwcAp_RecordError(int);
 
 int func_0203ef18(void) {
-    if (func_02043380(func_0203c8b0(8)) == 0) {
+    if (DwcNetCheck_StartCheck(DwcAp_GetWorkBlock(8)) == 0) {
         return 0xe;
     }
-    func_0203c80c(3);
+    DwcAp_RecordError(3);
     return 0x11;
 }

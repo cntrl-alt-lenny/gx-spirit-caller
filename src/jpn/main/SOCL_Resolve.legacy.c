@@ -3,15 +3,15 @@
 
 extern void *data_0219ebf8;
 extern void CPS_SocRegister(void *arg0);
-extern int CPS_Resolve(void *arg0);
+extern int CPS_Resolve(void *str);
 
-int SOCL_Resolve(void *arg0) {
+int SOCL_Resolve(void *name) {
     unsigned char buf[0x64];
     void *ptr;
     int result;
     void *vtable;
 
-    if (arg0 == 0) {
+    if (name == 0) {
         return 0;
     }
     vtable = data_0219ebf8;
@@ -25,7 +25,7 @@ int SOCL_Resolve(void *arg0) {
     *(void **)(buf + 0x4c) = (char *)ptr + 0xb68;
     *(int *)(buf + 0x48) = 0x466;
     CPS_SocRegister(buf);
-    result = CPS_Resolve(arg0);
+    result = CPS_Resolve(name);
     CPS_SocUnRegister();
     vtable = data_0219ebf8;
     ((void (*)(void *))(*(void **)((char *)vtable + 0x1c)))(ptr);

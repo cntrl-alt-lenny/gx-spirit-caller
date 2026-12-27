@@ -14,9 +14,9 @@ typedef struct {
 
 extern Entry_t data_021a4bd4[];
 
-extern void NNS_SndHandleReleaseSeq(List_t *a);
+extern void NNS_SndHandleReleaseSeq(List_t *pp);
 extern void ForceStopSeq(void *result);
-extern void *AllocSeqPlayer(int id);
+extern void *AllocSeqPlayer(int lvl);
 extern void InsertPlayerList(Entry_t *e, void *node);
 
 void *NNSi_SndPlayerAllocSeqPlayer(List_t *a, int idx, int id) {

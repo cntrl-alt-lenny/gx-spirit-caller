@@ -8,7 +8,7 @@ typedef struct {
 } S021fbbc4;
 
 extern void func_ov002_021dea38(int, int);
-extern unsigned short func_ov002_021b9d68(int, int);
+extern unsigned short func_ov002_021b9d68(int player, int slot);
 
 int Ov002_StartMiracleJurassicEgg(S021fbbc4 *p) {
     func_ov002_021dea38(p->bit0, p->field1_5);

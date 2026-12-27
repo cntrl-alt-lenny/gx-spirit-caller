@@ -1,8 +1,7 @@
-extern int Card_GetKind(int);
+#include "game/card_data.h"
 
-int Card_IsEffectMonster(int arg0)
-{
-    switch (Card_GetKind(arg0)) {
+int Card_IsEffectMonster(int id) {
+    switch (Card_GetKind(id)) {
     case 1:
     case 3:
     case 5:

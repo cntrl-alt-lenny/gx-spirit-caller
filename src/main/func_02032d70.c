@@ -1,13 +1,13 @@
 #include <nitro/os_time.h>
 
 typedef unsigned long long u64;
-struct Tail { u64 time; int b; int a; };
+struct Tail { u64 time; int b; void *a; };
 struct Obj { char pad[0xeb0]; unsigned int interval; unsigned int flags; };
 extern int func_02046ae0(void);
 extern u64 _ll_udiv(u64, u64);
 extern int func_02033858(void *p);
 typedef struct { char pad[0xea0]; unsigned int count; } obj_020339d4_t;
-extern void func_020339d4(obj_020339d4_t *o, unsigned int mask, int a, int b);
+extern void func_020339d4(obj_020339d4_t *o, unsigned int mask, void *a, int b);
 void func_02032d70(struct Obj *p) {
     struct Tail *q = (struct Tail *)((char *)p + 0xf14);
     u64 elapsed;

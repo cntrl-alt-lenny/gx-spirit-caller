@@ -55,7 +55,7 @@ typedef struct {
     void *animationFile, *cellFile; /* 0x15c */
     AnimationBank *animationBank;
     CellBank *cellBank;
-    int iconCells[ICONS];
+    void *iconCells[ICONS];
     CellAnimation newIcon;          /* 0x180: "NEW" flashes */
     int gameText[15];               /* 0x1d4: the first word is the language */
     int textOffsets[TEXTS];

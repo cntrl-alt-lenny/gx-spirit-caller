@@ -1,11 +1,13 @@
+#include "game/ov002_areas.h"
+
 extern char data_ov002_022cf16c[];
 extern char data_ov002_022ce288[];
 
 extern int Card_IsMonster(int id);
 extern int Ov002_GoesToGrave(int cat);
-extern int func_ov002_021c38c4(int player, int cat);
-extern int Ov002_CountFittingSlotsOf(void *ptr, int player);
-extern void Ov002_AddToCardList(int player, int type, int idx);
+extern int func_ov002_021c38c4(int side, int copy);
+extern int Ov002_CountFittingSlotsOf(void *effect, int player);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
 struct Ov002RowSlotAt120 {
     unsigned int id : 13;
@@ -32,5 +34,5 @@ void Ov002_ListCardsForDoubleAttack(int player, int unused1, int idx) {
     if (Ov002_CountFittingSlotsOf(*(void **)(data_ov002_022ce288 + 0x48c), player) == 0) {
         return;
     }
-    Ov002_AddToCardList(player, 0xb, idx);
+    Ov002_AddToCardList(player, HAND, idx);
 }

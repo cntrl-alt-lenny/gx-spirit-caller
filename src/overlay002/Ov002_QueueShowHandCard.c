@@ -1,5 +1,8 @@
-/* Ov002_QueueShowHandCard: arg-pack post — kind 81 (+0x8000 when arg0 set). */
+#include "game/ov002_command_ids.h"
+
 #include "ov002_core.h"
-void Ov002_QueueShowHandCard(int arg0, int arg1) {
-    Ov002_QueueCommand((u16)((arg0 ? 0x8000 : 0) | 81), (u16)arg1, 0, 0);
+
+void Ov002_QueueShowHandCard(int player, int copy) {
+    Ov002_QueueCommand(
+            (u16)((player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_SHOW_HAND_CARD), (u16)copy, 0, 0);
 }

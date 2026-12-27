@@ -1,3 +1,4 @@
+#include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
 
 typedef struct { u16 id; u16 side:1; u16 rest:15; u16 pad:2; u16 flag:1; u16 more:13; u16 unk; u16 count[4]; } Obj;
@@ -6,27 +7,28 @@ extern Global data_ov002_022ce1a8;
 
 extern int data_ov002_022cdba8[];
 extern unsigned int Card_GetLevel(int id);
-extern int Card_IsMonster(int x);
-extern int Card_IsFusion(int unused0);
-extern int Card_IsToken(int unused0);
-extern int Card_IsSpecialSummonOnly(int a);
+extern int Card_IsMonster(int id);
+extern int Card_IsFusion(int id);
+extern int Card_IsToken(int id);
+extern int Card_IsSpecialSummonOnly(int card);
 extern void Ov002_CopyCardWord(int *dst,const int *src);
 extern int Ov002_CountFreeMonsterZones(int arg0);
 extern int Ov002_FindFreeMonsterZone(int arg0);
-extern int func_ov002_021c97ac(int player,int kind,int extra);
+extern int func_ov002_021c97ac(int player,int area,int index);
 extern int Ov002_LacksPlayerEffect1A1B(int arg);
 extern int Ov002_CanSpecialSummon(int a);
 extern int func_ov002_021ca360(int arg0,int arg1);
-extern void Ov002_QueueShowTargetAtDeckTop(int arg0);
+extern void Ov002_QueueShowTargetAtDeckTop(int player);
 extern void func_ov002_021d8750(unsigned player,unsigned mask);
 extern int Ov002_ReturnSlotsToDeck(int a,int b);
-extern void Ov002_QueueSendCardId(int arg0,int arg1);
+extern void Ov002_QueueSendCardId(int player,int cardId);
 extern void Ov002_SendDeckTopToGrave(int a, int b, int c);
 extern void Ov002_QueueFlipDeckTopDisplay(int player);
-extern void Ov002_QueueDeckShuffle(int arg0);
+extern void Ov002_QueueDeckShuffle(int player);
 extern void func_ov002_021e2a4c(void);
 extern void func_ov002_021e2b6c(void);
-extern void func_ov002_0227ab74(int a,Ov002CardWord *b,int c,int d,u32 e);
+extern void func_ov002_0227ab74(int player,Ov002CardWord *card,int faceUp,int position,
+        u32 sourceAndFlags);
 int Ov002_ResolveMorphingJar2(Obj *self) {
  int i,j,side,id;
  if (self->flag) return 0;
@@ -61,7 +63,7 @@ int Ov002_ResolveMorphingJar2(Obj *self) {
    id=row->deck[0].id;
    side=data_ov002_022ce1a8.side;
    Ov002_QueueSendCardId(side,id);
-   if(func_ov002_021c97ac(side,13,0)==0) Ov002_QueueFlipDeckTopDisplay(side);
+   if(func_ov002_021c97ac(side,DECK,0)==0) Ov002_QueueFlipDeckTopDisplay(side);
    Ov002_QueueShowTargetAtDeckTop(side);
    if(Card_IsMonster(id)!=0) {
     self->count[side]--;

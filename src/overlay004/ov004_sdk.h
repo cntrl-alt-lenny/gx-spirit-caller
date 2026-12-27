@@ -28,7 +28,7 @@ typedef struct {
 #define MS_TO_TICKS(ms) ((u64)(33514 * (u64)(ms) / 64))
 
 /* Waits for the given delay. */
-extern void OS_Sleep(u32 milliseconds);
+extern void OS_Sleep(u32 delay);
 extern int OS_IsThreadAvailable(void);
 extern void OS_CreateAlarm(ClientTimer *alarm);
 extern void OS_SetAlarm(ClientTimer *alarm, u64 delay, void (*handler)(void *),
@@ -73,15 +73,15 @@ typedef struct {
 /* Default address and name when the caller supplies no filter. */
 extern const u8 data_020bee7c[6];
 extern const u8 data_020bee84[0x20];
-extern int WCM_Init(void *work, int size);
+extern int WCM_Init(void *buffer, int size);
 extern int WCM_Finish(void);
 extern int WCM_StartupAsync(ClientBuffers *config,
-                            void (*handler)(s16 *answer));
+                            void (*callback)(s16 *answer));
 extern int WCM_CleanupAsync(void);
-extern int WCM_SearchAsync(const u8 *bssid, const u8 *name, u32 option);
-extern int WCM_ConnectAsync(ClientNetwork *desc, void *wepKey, u32 option);
+extern int WCM_SearchAsync(const u8 *bssid, const u8 *name, u32 options);
+extern int WCM_ConnectAsync(ClientNetwork *record, void *options, u32 flags);
 extern int WCM_DisconnectAsync(void);
-extern int WCM_LockApList(int locked);
+extern int WCM_LockApList(int new_val);
 extern int WCM_CountApList(void);
 extern ClientNetwork *WCM_PointApList(u16 index);
 

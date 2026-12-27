@@ -72,12 +72,13 @@ extern int data_02102620;
 
 extern void func_02093b08(void);
 extern int WM_SetPortCallback(int id, void (*cb)(Event *), int arg);
-extern int WM_SetIndCallback(void *arg);
-extern int WMi_StartParentEx(void *a0, int a1);
-extern int WM_SetParentParameter(int arg0, ctx_0209eee0_t *c);
-extern int WM_End(int a0);
-extern int WM_StartMPEx(void *a0, void *a1, int a2, int a3, u16 a4, u16 a5, u16 a6, int a7, int a8, int a9, int a10);
-extern int WM_SetBeaconIndication(int a, int b);
+extern int WM_SetIndCallback(void *callback);
+extern int WMi_StartParentEx(void *callback, int a1);
+extern int WM_SetParentParameter(int callback, ctx_0209eee0_t *c);
+extern int WM_End(int callback);
+extern int WM_StartMPEx(void *callback, void *a1, int a2, int a3, u16 a4, u16 a5, u16 a6, int a7,
+        int a8, int a9, int a10);
+extern int WM_SetBeaconIndication(int callback, int enabled);
 extern void func_020a34e8(u16 a, int b);
 extern void MBi_OnInitializeDone(void);
 extern int func_020a5364(void);

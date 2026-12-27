@@ -1,24 +1,19 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_battle.h"
 
-typedef struct {
-    char pad[0x18];
-    int field_18;
-} data_022cd3f4_t;
-extern data_022cd3f4_t gOv002_Battle;
+extern void Ov002_QueueCommand(u16 command, u16 first, u16 second, u16 third);
 
-extern void Ov002_QueueCommand(unsigned short x, unsigned short y,
-                               unsigned short one1, unsigned short one2);
-
-void Ov002_CancelAttackSelection(int a, int b) {
-    data_ov002_022cf16c.battleStep = 1;
-    data_ov002_022cf16c.battleStepState = 0;
-    if (gOv002_Battle.field_18 == 0) {
+/* A cancelled replay still uses up the attack. */
+void Ov002_CancelAttackSelection(int player, int slot) {
+    DUEL.battleStep = CHOOSE_ATTACKER;
+    DUEL.battleStepState = 0;
+    if (BATTLE.replay == 0) {
         return;
     }
     {
-        int flag = (a != 0) ? 0x8000 : 0;
-        unsigned short x = (unsigned short)(flag | 0x1b);
-        unsigned short y = (unsigned short)b;
-        Ov002_QueueCommand(x, y, 1, 1);
+        int playerBit = player ? DUEL_CMD_PLAYER_BIT : 0;
+        u16 command = (u16)(playerBit | DUEL_CMD_SET_ATTACK_USED);
+        u16 attackerSlot = (u16)slot;
+
+        Ov002_QueueCommand(command, attackerSlot, 1, 1);
     }
 }

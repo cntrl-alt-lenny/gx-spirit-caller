@@ -18,8 +18,7 @@ typedef struct Container {
     void *f04;    /* +0x04 */
 } Container;
 
-void OS_WakeupThread(Container *c)
-{
+void OS_WakeupThread(Container *c) {
     int irq = OS_DisableIrq();
     if (c->head != 0) {
         while (c->head != 0) {

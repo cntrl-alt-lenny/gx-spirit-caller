@@ -1,7 +1,7 @@
 #include "ov002_core.h"
 
-extern int Ov002_DrawCards(int a, int b);
-extern void Ov002_QueueGainLifePoints(int a, int b);
+extern int Ov002_DrawCards(int player, int count);
+extern void Ov002_QueueGainLifePoints(int side, int amount);
 
 int Ov002_ResolveUpstartGoblin(struct Ov002Self *self)
 {

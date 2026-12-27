@@ -3,10 +3,10 @@ typedef struct {
     unsigned int bits[];
 } flags_02034270_t;
 
-extern flags_02034270_t *func_02034134(void);
+extern flags_02034270_t *Wifi_GetLinkTask(void);
 
 void func_02034220(int idx, int set) {
-    flags_02034270_t *f = func_02034134();
+    flags_02034270_t *f = Wifi_GetLinkTask();
 
     if (f == 0) {
         return;

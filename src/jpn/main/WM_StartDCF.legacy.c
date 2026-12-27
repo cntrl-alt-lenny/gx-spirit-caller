@@ -11,10 +11,10 @@ typedef struct {
     Shared *shared;
 } Context;
 
-extern void WMi_SetCallbackTable(int idx, int b);
+extern void WMi_SetCallbackTable(int index, int callback);
 extern int WMi_SendCommand(int command, unsigned short count, ...);
 
-int WM_StartDCF(int arg0, void *buffer, unsigned int size) {
+int WM_StartDCF(int callback, void *buffer, unsigned int size) {
     Context *ctx = WMi_GetSystemWork();
     int result = WMi_CheckStateEx(1, 8);
     if (result != 0) {
@@ -31,7 +31,7 @@ int WM_StartDCF(int arg0, void *buffer, unsigned int size) {
         return 6;
     }
     DC_StoreRange(buffer, size);
-    WMi_SetCallbackTable(0x11, arg0);
+    WMi_SetCallbackTable(0x11, callback);
     result = WMi_SendCommand(0x11, 2, buffer, size);
     if (result == 0) {
         result = 2;

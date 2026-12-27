@@ -6,11 +6,12 @@ struct S {
     u16 rest : 10;
 };
 extern char data_ov002_022ce288[];
-extern int func_ov002_02211b64(struct S *self, int arg);
-extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern int Ov002_ResolveSummonNamedListChoice(struct S *effect, int previous);
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+        unsigned short value);
 int Ov002_ResolveNinjitsuArtOfTransformation(struct S *self, int arg) {
     if (*(int *)(data_ov002_022ce288 + 0x5a8) != 1) {
-        return func_ov002_02211b64(self, arg);
+        return Ov002_ResolveSummonNamedListChoice(self, arg);
     } else {
         unsigned int side = self->side;
         unsigned char slot = (unsigned char)self->slot;

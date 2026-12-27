@@ -11,7 +11,7 @@
  * route through `.legacy.c` per C-15.
  */
 
-extern int Gs_CheckSocketResult(int a, int b);
+extern int Gs_CheckSocketResult(int result, int fallback);
 
 int func_02054c64(int unused0, int unused1, int unused2, void *unused3, int unused4) {
     return Gs_CheckSocketResult(0, -1);

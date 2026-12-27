@@ -3,9 +3,9 @@
  * range) is a no-op success; otherwise reset-then-validate. Common
  * trailing "return 1" reached from every non-failing path. */
 
-extern void func_02061f30(void *a0);
-extern int func_02061be8(void *a0, void *a1, void *a2, int a3);
-extern int func_02061a18(void *a0, void *a1);
+extern void func_02061f30(void *self);
+extern int func_02061be8(void *self, int a1, void *a2, int a3);
+extern int func_02061a18(void *self, int a1);
 
 struct S020643ec_A0 {
     unsigned char _pad_00[0xc];
@@ -14,7 +14,7 @@ struct S020643ec_A0 {
     int f_14;       /* +0x14 */
 };
 
-int func_02064378(struct S020643ec_A0 *a0, void *a1, void *a2) {
+int func_02064378(struct S020643ec_A0 *a0, int a1, int a2) {
     int state = a0->f_c;
 
     if (state < 5) {

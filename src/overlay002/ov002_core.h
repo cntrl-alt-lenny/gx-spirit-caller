@@ -82,7 +82,7 @@ extern char data_ov002_022ce950[];   /* per-player field table (+0x80c scalar) [
  * (not char[]) in this branch only -- never defined during a real build,
  * see tools/m2c_feed.py's build_context() -- is what actually makes m2c
  * render named fields instead of auto `unkNNN` offsets. Verified: with
- * this branch active, func_ov002_021cb174's m2c --context draft renders
+ * this branch active, Ov002_CommandStartBattleCalculation's m2c --context draft renders
  * `data_ov002_022d016c.f_d2c = 6;` instead of `->unkD2C`. */
 #ifdef M2C_CONTEXT_BUILD
 extern struct Ov002D016c data_ov002_022d016c;
@@ -165,38 +165,26 @@ struct Ov002Self { u16 f0; u16 b0 : 1; };
  * sink so they stay live in r0/r1/r2 (reserving those regs); a sink call
  * is what anchors register colouring across the family (gotcha 9/15/26).  */
 
-/* 0x868 sub-row accessors — pass (self, player, idx) straight through.     */
-extern int  func_ov002_021c1ef0(struct Ov002Self *self, int player, int idx); /* [member2] */
+/* 0x868 sub-row accessors — pass the card, side and slot through.     */
+extern int  func_ov002_021c1ef0(struct Ov002Self *card, int side, int slot); /* [member2] */
 extern int  func_ov002_021c1e44(struct Ov002Self *self, int player, int idx); /* [member1] */
 
 /* command sink: r0 = command id, r1..r3 = (often packed) payload.          */
-extern int  func_ov002_0229ade0(int cmd, int a, int b, int c);   /* [member1] */
+extern int  Ov002_StartScreenCommand(int command, int args, int b, int c);   /* [member1] */
 
 /* list sink: (player, kind=13, 0) is the dominant call shape.              */
-extern void Ov002_AddToCardList(int a, int b, int c);            /* [member2] */
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);            /* [member2] */
 
 /* Ov002_QueueCommand stores the command and its three arguments as four halfwords. */
-extern void Ov002_QueueCommand(u16 packed, u16 a, u16 b, u16 c);
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 
 /* --- sinks already matched on main (signatures are ground-truth) -------- */
-extern int  Ov002_IsZoneUsable(int player, int idx);            /* slot-ready */
-extern int  func_ov002_021ff3bc(struct Ov002Self *self, int unused1);    /* bool query */
+extern int  Ov002_IsZoneUsable(int side, int slot);            /* slot-ready */
+extern int  Ov002_CanActivateSpecialSummonWithFreeZone(struct Ov002Self *effect, int unused1);
 extern int  Ov002_CanSpecialSummon(int a); /* calls Ov002_CanSpecialSummonExceptSource */
 extern void Ov002_CopyCardWord(int *dst, const int *src);       /* [shipped] *dst = *src */
 
-/* =======================================================================
- * 0x100-0x200 BAND extension (brief 296)
- *
- * The band largely reuses the <0x100 vocabulary above; these are the extra
- * top sinks + globals it needs. Band members are COMPOSITE (multi-sink
- * orchestrators, not pure wrappers), so the header gives shared types/sigs
- * — the bodies are still per-function hand-RE. Sigs marked [shipped …] are
- * ground-truth from a matched .c on main; [member 021ea1b4] are verified
- * here by byte-compile. See brief-296.
- * ======================================================================= */
-
-/* per-something flag/state tables the band's tickers + hub key off. */
-extern int  data_ov002_022cd744[];   /* flag table, indexed by a small id [shipped 021ae400] */
+extern int  data_ov002_022cd744[];   /* flags tested by Ov002_ShowPrompt */
 extern u16  data_ov002_022ce720[];   /* fallback ring for Ov002_GetTargetSlot */
 
 /* d016c / ce288 are per-player FIELD tables (declared char[] above).
@@ -231,7 +219,7 @@ extern u16  data_ov002_022ce720[];   /* fallback ring for Ov002_GetTargetSlot */
  * sites are worth a second look. */
 
 /* Mined by tools/build_struct_bank.py from 55 observed offsets across
- * 2077 access sites (brief 609). +0xce4 is func_ov002_021b009c's proven
+ * 2077 access sites (brief 609). +0xce4 is Ov002_NextDuelRandom15's proven
  * MSVC LCG rand_state (u32); +0xce8/+0xd44 are the majority-vote-vs-
  * minority-narrowed disagreements above (1/5 and 1/142 sites narrow to
  * a 16-bit read respectively — both kept `int` to match the ~60
@@ -249,7 +237,7 @@ struct Ov002D016c {
     int f_dc;
     int f_e0;
     char _pad3[3072];
-    int rand_state;   /* +0xce4: func_ov002_021b009c's proven MSVC LCG state */
+    int rand_state;   /* +0xce4: Ov002_NextDuelRandom15's proven MSVC LCG state */
     int f_ce8;         /* +0xce8: 4/5 sites unnarrowed, 1/5 narrows to u16 -- see brief-609 doc */
     int f_cec;
     int f_cf0;
@@ -360,15 +348,15 @@ struct Ov002Ce288 {
 #define CE288 ((struct Ov002Ce288 *)data_ov002_022ce288)
 
 /* hub: gate on a flag table, then post a command (84 band callers). */
-extern void func_ov002_021ae400(int a, int b);                   /* [shipped] cd744[a]?ret:0229ade0(0x31,0,b,0) */
+extern void Ov002_ShowPrompt(int player, int text);
 
 /* d016c-state boolean query (no args). */
 extern int  Ov002_IsTargetPicked(void);                           /* [shipped] */
 
 /* d016c-field → Ov002_QueueCommand arg-pack wrapper. */
-extern void Ov002_QueueDeckShuffle(int arg0);
+extern void Ov002_QueueDeckShuffle(int player);
 
-/* game-state tickers (no args) — read ce288/d016c, may post via 021b1570. */
+/* game-state tickers (no args) — read ce288/d016c, may post via Ov002_SendLinkMessage. */
 extern void func_ov002_021e2c5c(void);                       /* [shipped] */
 extern void func_ov002_021e2b3c(void);                       /* [shipped] */
 
@@ -376,26 +364,28 @@ extern void func_ov002_021e2b3c(void);                       /* [shipped] */
 struct node;
 extern u16  Ov002_GetTargetSlot(struct node *node, int idx);            /* [shipped] */
 
-/* event-send sink (id, arg, out-ptr, kind). */
-extern void func_ov002_021b1570(int a, int b, u16 *out, int kind);/* [shipped via 021e2c5c] */
+/* Send a message with a header, payload and byte count. */
+/* [shipped via 021e2c5c] */
+extern void Ov002_SendLinkMessage(int message, int header, u16 *payload, int bytes);
 
 /* accessor guard + sink used by band-sized 0x868 accessors (pass-through). */
-extern int  Ov002_IsTrapMonster(int player, int idx);            /* [member 021ea1b4] accessor guard */
-extern int  func_ov002_021c2084(struct Ov002Self *self, int player, int idx, int d); /* [member 021ea1b4] */
+extern int  Ov002_IsTrapMonster(int player, int idx);
+extern int  func_ov002_021c2084(struct Ov002Self *card, int side, int slot, int check);
 
 /* Compiler notes for overlay 2.
  * THE LEVER (re-confirmed, dominant): an ov002 forwarder keeps its incoming args
  * LIVE by passing them THROUGH to the sink, which bumps the scratch reg the body
  * uses. Diagnose from the orig: a base/temp in r2 (not r1) => 1 pass-through arg
  * (r1 live); a temp in r3 => 2 pass-through args (r1,r2 live). Match by declaring
- * the sink with that arity and forwarding (021b4204/Ov002_CanActivateEmbodimentOfApophis = +arg1;
+ * the sink with that arity and forwarding (Ov002_CopyHasEffect and
+ * Ov002_CanActivateEmbodimentOfApophis = +arg1;
  * Ov002_FitsSlotSerialSpell = +arg1,arg2; Ov002_FitsSlotBubbleShuffle = +arg1,arg2). A forwarder
  * that keeps r0 across
  * the call RETURNS the sink's result (Ov002_FitsSlotSerialSpell — 0x183e store goes to r1, not r0).
  *
  * Examples:
  *  - tail-call: `return sink(...)` with no frame -> `ldr ip,=sink; ...; bx ip`
- *    (021ae680/0226b274/Ov002_AiUsesJadeInsectWhistle/0220d070).
+ *    (Ov002_AskForDieFaces/Ov002_RequestMultipleDiceRolls/Ov002_AiUsesJadeInsectWhistle/0220d070).
  *  - value-map `v = arg ? 1 : 0` must be the `if` form (`v=0; if(arg)v=1;`) to get
  *    `mov#0;movne#1`, NOT the ternary (`movne#1;moveq#0`) (021ff14c).
  *  - bitfields: bit0 via `struct{u16 b0:1;}` (lsl#31;lsr#31, NOT &1); a multi-field
@@ -413,9 +403,9 @@ extern int  func_ov002_021c2084(struct Ov002Self *self, int player, int idx, int
  *    when it's the FIRST/only such return (Ov002_CanActivateThunderOfRuler); branches when a later
  *    return-0 is shared (02216530).
  *
- * INDIRECT-DISPATCH FAMILY (02257594/c54/ca8): resolve a record, then
- * tail-`blx` a handler stored in it:
- *   char *r = func_02257464(arg0);
+ * Ov002_RunCanActivateTest, Ov002_StartEffect and Ov002_RunEffectChoice resolve a record
+ * and call its handler:
+ *   char *r = Ov002_FindEffectRecord(arg0);
  *   int (*fn)(void*,int);
  *   if (r == 0 || (fn = *(int (**)(void*,int))(r + OFF)) == 0) return 1;
  *   return fn(arg0, arg1);                       // OFF = 12 / 16 / 20
@@ -428,7 +418,8 @@ extern int  func_ov002_021c2084(struct Ov002Self *self, int player, int idx, int
  *    `(pack(41), (u16)arg1, (u16)arg2, 0)`; Ov002_QueueRemoveFromPlayByDeckCopy `(pack(51), 13,
  *    (u16)arg2, (u16)arg1)`.
  *  - per-player 0x868 stride + Ov002Slot.id (32-bit holder, lsl#19;lsr#19):
- *    0228dda8 `base = cf16c + (arg0&1)*0x868; ((Ov002Slot*)(base+arg1*20+48))->id`.
+ *    Ov002_AiScoreByStandbyCost `base = cf16c + (arg0&1)*0x868;
+ *    ((Ov002Slot*)(base+arg1*20+48))->id`.
  *  - pass-through arg1 (Ov002_ResolveMacroCosmos/0223405c — the d016c value lands in r2 => r1
  *    live); a `>> 1` bit-test needs an UNSIGNED holder (else `asr` not `lsr`).
  *  - load-ORDER steers reg-alloc: declare the operand the orig loads FIRST first
@@ -439,7 +430,8 @@ extern int  func_ov002_021c2084(struct Ov002Self *self, int player, int idx, int
  * NEW / refined recipes:
  *  - the PASS-THROUGH LEVER also rescues "mirror-reg" near-misses: when the holder
  *    lands in r2 (not r1) on a PURE-looking predicate, the sink takes a live arg
- *    — forward it (Ov002_AiUsesMassDriver: func_02291160(arg0, arg1) -> holder to r2, matches).
+ *    — forward it (Ov002_AiUsesMassDriver: Ov002_AiAcceptsFieldDuplicate(arg0, arg1) -> holder to
+ *    r2, matches).
  *  - u16-HOLDER slot id: `struct { u16 id : 13; }` for an ldrh-loaded id (distinct
  *    from core.h's 32-bit Ov002Slot); asymmetric index `(unsigned)(x<<23)>>21`
  *    (Ov002_CanActivateMispolymerization, kind-8 guard + d0250 table + tail-call).
@@ -447,24 +439,26 @@ extern int  func_ov002_021c2084(struct Ov002Self *self, int player, int idx, int
  *    once and extracts bit0 + a high field (Ov002_AiUsesMassDriver/Ov002_CanActivateDesCroaking).
  *  - value-map `r = 0; if (v <= N) r = 1; return r;` (pre-zeroed) emits `movls`
  *    WITHOUT the `movhi` that `return v <= N` adds (Ov002_CanActivateMindWipe).
- *  - multi-counter OR predicate `a>0 || b>0 || c>0` -> cmp/cmple chain (022b3910).
+ *  - multi-counter OR predicate `a>0 || b>0 || c>0` -> cmp/cmple chain (Ov002_IsDuelStatusBusy).
  *
  *  - DISPATCH-ORDER INVERSION: a 2-way `if (k > N) special(); else default()` where
  *    the orig BRANCHES the >N case (default inline) → write `if (k <= N) return
  *    default(); return special();` so mwcc emits `bhi special`. The C condition's
- *    polarity picks which arm inlines (021f81a4, 0223b430 — both first came out
+ *    polarity picks which arm inlines (Ov002_StartMarkMonsterOrChooseEffect, 0223b430 — both first
+ *    came out
  *    `bls`/`ble` inverted).
  *  - THE `(u8)` BYTE-PACK LEVER: `(u8)lo | ((u8)hi << 8)` compiles to
  *    `and; and; orr …,lsl#8` (matches orig), whereas `(lo&0xff)|((hi&0xff)<<8)`
  *    triggers mwcc's `lsl#24; …lsr#16` peephole. The `(u8)` cast is the steer
- *    (0226b0f0/22c).
+ *    (Ov002_RequestAttribute and Ov002_RequestCoinToss).
  *  - HALFWORD SINK PARAMS ARE `u16`, NOT `short`: a sink that `strh`-stores its args
  *    must declare them u16, else CALLERS truncate with `asr` (sign-extend) where the
- *    orig uses `lsr` (see the callers of 0226acf8).
+ *    orig uses `lsr` (see the callers of Ov002_StartPlayerRequest).
  *  - ternary `arg1 ? 2 : arg0` (else = an incoming arg already in r0) → `cmp r1,#0;
- *    movne r0,#2` (no moveq) (02271a78).
+ *    movne r0,#2` (no moveq) (Ov002_StartSelectedSummon).
  *  - counter loop `for (i<N) if (a[i]) a[i+K]++` matches byte-exact (no strength-
- *    reduction) (0229d154); but a loop that RETURNS `base+i*8` DOES get an induction
+ *    reduction) (Ov002_AgeSmallCardPictures); but a loop that RETURNS `base+i*8` DOES get an
+ *    induction
  *    variable (0223b3cc).
  *
  *  - Wrappers of Ov002_QueueCommand pack each pair of bytes using u8 casts
@@ -473,8 +467,10 @@ extern int  func_ov002_021c2084(struct Ov002Self *self, int player, int idx, int
  *  - Returning the guard value already in r0 can avoid a second move.
  *  - INLINE-vs-BRANCH: a `goto shared_label` (or `switch` for a value chain)
  *    makes mwcc BRANCH the early `return CONST` to a shared epilogue — but
- *    ONLY when >=2 returns share it (02267f90 goto, 021efd38 switch,
- *    Ov002_CanActivateHuntingInstinct goto). A SINGLE early-return predicates regardless (021f95f8,
+ *    ONLY when >=2 returns share it (Ov002_FilterStandbySpellCounter goto,
+ *    Ov002_FitsSlotTributeOrDestroyByTributeId switch,
+ *    Ov002_CanActivateHuntingInstinct goto). A SINGLE early-return predicates regardless
+ *    (Ov002_StartLevelUpOnEventsTwoOrFive,
  *    Ov002_CanActivatePhotonGeneratorUnit); frameless predicates too
  *    (Ov002_CanActivateForcedRequisition, 02205dc8). And even when
  *    the structure matches, the register allocation can differ.

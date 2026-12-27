@@ -6,8 +6,8 @@ extern void SysWork_SetPlace(unsigned int value);
 extern void SysWork_SetDuelist(int value);
 extern void SysWork_SetVisitEventSeen(unsigned int value);
 extern unsigned int SysWork_IsVisitEventSeen(void);
-extern int func_0201be58(void);
-extern int func_0201bf0c(void);
+extern int Story_GetEventState(void);
+extern int StoryEvent_HasPendingEvent(void);
 extern void StoryEvent_SetTrigger(int value);
 extern int Ov011_GetHitMapColour(int this_, int flag);
 extern void Ov011_UpdateAmbience(int);
@@ -53,7 +53,7 @@ void Ov011_MeetPerson(void) {
    SysWork_SetDuelist(b); Ov011_RunStoryScript(); Ov011_SetDuelistMet(b,1);
   } else {
    SysWork_SetDuelist(0);StoryEvent_SetTrigger(5);
-   if(func_0201be58() || func_0201bf0c()) {Ov011_RunStoryScript();}
+   if(Story_GetEventState() || StoryEvent_HasPendingEvent()) {Ov011_RunStoryScript();}
    else if(Ov011_IsPlaceWithScene(s->id)) {
     Ov011_LeaveMap(); s->flags274=(s->flags274&0xe01fffff)|0x600000; s->flags274 |= 0x100;
    } else {

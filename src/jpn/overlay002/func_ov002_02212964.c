@@ -1,3 +1,4 @@
+#include "game/ov002_choice_ids.h"
 #include "../game/ov002_duel.h"
 
 struct Hdr {
@@ -16,10 +17,10 @@ struct Ent {
 
 extern s32 data_ov002_022ce1a8[];
 
-extern void func_ov002_021ae320(s32 a, s32 b);
-extern void Ov002_OpenCardList(s32 a, s32 b, s32 c, s32 d);
+extern void Ov002_ShowPrompt(s32 player, s32 text);
+extern void Ov002_OpenCardList(s32 player, s32 mode, s32 card, s32 filter);
 extern struct Ent *Ov002_GetChosenListCard(void);
-extern void func_ov002_021e15b4(s32 a, s32 b, s32 c, s32 d);
+extern void func_ov002_021e15b4(s32 player, s32 id, s32 all, s32 flag);
 
 s32 func_ov002_02212964(struct Hdr *arg)
 {
@@ -31,10 +32,10 @@ s32 func_ov002_02212964(struct Hdr *arg)
         if (data_ov002_022cf08c.players[arg->b0 & 1].extraCount == 0) {
             return 0;
         }
-        func_ov002_021ae320(arg->b0, 0x1b);
+        Ov002_ShowPrompt(arg->b0, 0x1b);
         return 0x7f;
     case 0x7f:
-        Ov002_OpenCardList(arg->b0, 6, arg->w0, 0);
+        Ov002_OpenCardList(arg->b0, LIST_CHOOSE_ONE, arg->w0, 0);
         return 0x7e;
     case 0x7e: {
         s32 lo = Ov002_GetChosenListCard()->lo;

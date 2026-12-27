@@ -1,22 +1,22 @@
-/* func_ov002_021edf2c: slot.id / accessor-guard chain to a shared
- * "return 0" tail; final value is a single bit read from cf1ac. */
-#include "ov002_core.h"
+#include "game/ov002_effect_steps.h"
+#include "game/ov002_battle.h"
 
-extern char data_ov002_022cf1ac[];
-
-int func_ov002_021edf2c(struct Ov002Self *self, int player, int idx) {
-    int off = (player & 1) * 0x868;
-    char *row = data_ov002_022cf16c + off + 0x30;
-    struct Ov002Slot *slot = (struct Ov002Slot *)(idx * 20 + row);
+int func_ov002_021edf2c(Ov002Effect *effect, int player, int targetSlot) {
+    int playerOffset = (player & 1) * (int)sizeof(Ov002Player);
+    char *row = ((char *)&DUEL) + playerOffset + 0x30;
+    Ov002CardWord *slot = (Ov002CardWord *)(targetSlot * (int)sizeof(Ov002Slot) + row);
     unsigned int id = slot->id;
-    if (idx >= 5) {
+
+    if (targetSlot >= 5) {
         return 0;
     }
     if (id == 0) {
         return 0;
     }
-    if (func_ov002_021c1e44(self, player, idx) != 0) {
+    if (func_ov002_021c1e44(effect, player, targetSlot) != 0) {
         return 0;
     }
-    return (*(unsigned int *)(data_ov002_022cf1ac + off + idx * 20) >> 4) & 1;
+    return (*(unsigned int *)(data_ov002_022cf1ac + playerOffset + targetSlot *
+            (int)sizeof(Ov002Slot)) >>
+            4) & 1;
 }

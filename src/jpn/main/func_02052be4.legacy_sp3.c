@@ -12,8 +12,8 @@ typedef struct {
     int f24;
 } Arg0Struct02052c58;
 
-extern void func_02053414(long long a, void *buf);
-extern void DWCi_Acc_LoginIdToUserName(void *a, int b, void *buf);
+extern void func_02053414(long long key, void *text);
+extern void DWCi_Acc_LoginIdToUserName(void *login, int b, void *out);
 
 void func_02052be4(Arg0Struct02052c58 *arg0, void *arg1) {
     char local[0x24];

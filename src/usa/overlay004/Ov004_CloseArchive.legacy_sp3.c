@@ -3,8 +3,8 @@
 
 extern const char gOv004_RomRoot[];
 
-extern int FS_UnloadArchiveTables(Archive *archive);
-extern int FS_UnloadArchive(Archive *archive);
+extern int FS_UnloadArchiveTables(Archive *self);
+extern int FS_UnloadArchive(Archive *dev);
 extern void FS_ReleaseArchiveName(Archive *archive);
 extern int FS_ChangeDir(const char *name);
 

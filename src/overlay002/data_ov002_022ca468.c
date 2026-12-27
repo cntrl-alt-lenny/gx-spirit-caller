@@ -4,7 +4,7 @@
  * data_ov002_022ca3dc's trailing word -- this symbol turned out to be
  * a wholly separate object, not a continuation of that one).
  *
- * STRONG: sole consumer func_ov002_022a6e04.s uses `ldr r4,[r8,r9,lsl#2]`
+ * STRONG: sole consumer Ov002_GetBoardPosition.s uses `ldr r4,[r8,r9,lsl#2]`
  * (word-granular stride, runtime-variable selector r9 in {0,1}) in 2 of
  * its 4 branches, in parallel with sibling data_ov002_022ca470's
  * identical indexing. Zero relocations anywhere in these 8 bytes

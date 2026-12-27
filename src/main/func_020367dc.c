@@ -1,5 +1,5 @@
 struct S0203624c;
-extern void func_0203624c(struct S0203624c *p, int v);
+extern void Sound_StopLinkedEntries(struct S0203624c *p, int v);
 extern unsigned char gSound[];
 struct Header { char pad[0x59]; signed char kind; };
 struct Entry { struct Header *head; char pad04[0x30]; unsigned int card; char pad38[0x32]; signed char active; char pad6b[4]; signed char order; char pad70[8]; };
@@ -41,10 +41,10 @@ int func_020367dc(unsigned int card, struct Entry *exclude) {
         entry=data_0219b940;
         for (i=0; i<24; i++,entry++) {
             if (entry->active >= 0 && entry != exclude && (entry->card & 0x1000000) && entry->card == card)
-                func_0203624c((struct S0203624c *)entry,0);
+                Sound_StopLinkedEntries((struct S0203624c *)entry,0);
         }
         return 1;
     }
-    func_0203624c((struct S0203624c *)best,0);
+    Sound_StopLinkedEntries((struct S0203624c *)best,0);
     return 1;
 }

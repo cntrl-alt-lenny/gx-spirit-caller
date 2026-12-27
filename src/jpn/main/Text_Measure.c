@@ -1,6 +1,6 @@
-extern void Text_SkipGlyph(int *, int, int, int, int, int);
-extern void Text_Layout(int a, int b, int c, int d, int e, int f, void *fn);
+#include "../game/text.h"
 
-void Text_Measure(int a, int b, int c, int d, int e) {
-    Text_Layout(a, b, 0, c, d, e, Text_SkipGlyph);
+/* Advance the cursor without writing any tiles. */
+void Text_Measure(TextState *text, char *string, int x, int y, int size) {
+    Text_Layout(text, string, 0, x, y, size, (DrawGlyph)Text_SkipGlyph);
 }

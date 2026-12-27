@@ -9,11 +9,11 @@ struct Node;
 struct Row { unsigned id:13; unsigned low:1; unsigned pad:8; unsigned high:8; unsigned rest:2; u16 pad4, pad6, status; char tail[10]; };
 
 extern unsigned int Card_GetType(int id);
-extern void Ov002_QueueFlipCardDisplay(int,int,int);
+extern void Ov002_QueueFlipCardDisplay(int player,int slot,int faceUp);
 extern int Ov002_DestroySlot(int,int,int);
-extern void Ov002_QueueSendCardId(int,int);
-extern void Ov002_QueueWait(int);
-extern int Ov002_IsTargetStillThere(struct Node *,int,int *);
+extern void Ov002_QueueSendCardId(int player,int cardId);
+extern void Ov002_QueueWait(int threshold);
+extern int Ov002_IsTargetStillThere(struct Node *self,int idx,int *out);
 int func_ov002_02213b28(struct Input *self, struct Input *other) {
  int out;
  int player, row, id, i;

@@ -1,8 +1,8 @@
 /* func_02034430: side-effect call + global zero. Calls
- * func_02034184() (return discarded) then sets data_0219b2dc = 0.
+ * Wifi_GetLinkTask() (return discarded) then sets data_0219b2dc = 0.
  *
  *     stmdb sp!, {r3, lr}
- *     bl    func_02034184
+ *     bl    Wifi_GetLinkTask
  *     ldr   r0, .L_02034448
  *     mov   r1, #0x0
  *     str   r1, [r0, #0x0]
@@ -10,10 +10,10 @@
  *  .L_02034448: .word data_0219b2dc
  */
 
-extern int func_02034184(void);
+extern void *Wifi_GetLinkTask(void);
 extern void *data_0219b2dc;
 
 void func_02034430(void) {
-    func_02034184();
+    Wifi_GetLinkTask();
     data_0219b2dc = 0;
 }

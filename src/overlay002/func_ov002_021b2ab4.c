@@ -1,31 +1,37 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_effects.h"
+#include "game/card_ids.h"
 
-extern void func_ov002_021b1d84(int id);
-void func_ov002_021b2ab4(void)
-{
-    int player, i;
+void func_ov002_021b2ab4(void) {
+    int player, slot;
 
     for (player = 0; player < 2; player++) {
-        Ov002Player *p = &data_ov002_022cf16c.players[player & 1];
-        for (i = 0; i <= 11; i++) {
-            int id, next;
-            if (i != 11 && p->slots[i].card.id == 0)
+        Ov002Player *row = &DUEL.players[player & 1];
+        for (slot = 0; slot <= PLAYER_EFFECTS; slot++) {
+            int index, next;
+            if (slot != PLAYER_EFFECTS && row->slots[slot].card.id == 0) {
                 continue;
-            id = p->slots[i].chain;
-            if (id == 0)
+            }
+            index = row->slots[slot].chain;
+            if (index == 0) {
                 continue;
+            }
             do {
-                Ov002Node *n = &data_ov002_022cf16c.nodes[id];
-                next = n->next;
-                if (n->kind == 4) {
-                    func_ov002_021b1d84(id);
-                } else if (n->kind >= 6) {
-                    int owner = (unsigned char)n->pair;
-                    int index = (n->pair >> 8) & 0xff;
-                    int card = data_ov002_022cf16c.players[owner & 1].slots[index].card.id;
-                    switch (card) { case 0x1852: case 0x1561: func_ov002_021b1d84(id); break; }
+                Ov002Node *node = &DUEL.nodes[index];
+                next = node->next;
+                if (node->kind == 4) {
+                    Ov002_DeleteEffectNode(index);
+                } else if (node->kind >= FIRST_LINK_KIND) {
+                    int sourcePlayer = (unsigned char)node->source;
+                    int sourceSlot = (node->source >> 8) & 0xff;
+                    int card = SLOT(sourcePlayer, sourceSlot).card.id;
+                    switch (card) {
+                    case ASTRAL_BARRIER:
+                    case TOON_DEFENSE:
+                        Ov002_DeleteEffectNode(index);
+                        break;
+                    }
                 }
-                id = next;
+                index = next;
             } while (next != 0);
         }
     }

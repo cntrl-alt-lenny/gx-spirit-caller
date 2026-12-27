@@ -1,5 +1,5 @@
 /* func_02033944: for each of obj->count bit-indices not equal to
- * func_02046ac4()'s current value and set in the a1 bitmask, run the
+ * Dwc_GetLocalPlayerId()'s current value and set in the a1 bitmask, run the
  * per-index gate func_02052bc4; if it passes, run func_020469d0 — a
  * miss there just clears the bit and keeps scanning, but a HIT there
  * bails out the whole function immediately returning 0. Otherwise
@@ -9,15 +9,15 @@ typedef struct Obj02033944 {
     unsigned int count;  /* +0xea0 */
 } Obj02033944;
 
-extern int func_02046ac4(void);
+extern int Dwc_GetLocalPlayerId(void);
 extern int func_02052bc4(int a);
 extern int func_020469d0(int a);
-extern int func_02052974(int a, int b, int c);
+extern int func_02052974(int mask, void *b, int c);
 
-int func_02033944(Obj02033944 *obj, int a1, int a2, int a3) {
+int func_02033944(Obj02033944 *obj, int a1, void *a2, int a3) {
     int i;
     for (i = 0; i < obj->count; i++) {
-        if (i == func_02046ac4()) {
+        if (i == Dwc_GetLocalPlayerId()) {
             continue;
         }
         if (!(a1 & (1 << i))) {

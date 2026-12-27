@@ -1,12 +1,12 @@
 #include "../game/ov002_duel.h"
 
-extern int Card_IsMonster(int x);
-extern int Card_HasSameName(int a,int b);
+extern int Card_IsMonster(int id);
+extern int Card_HasSameName(int first,int second);
 extern int Ov002_GoesToGraveByOwnerAndKind(int a,int b);
 extern int Ov002_CountInDeck(int self,int arg1);
 extern int func_ov002_021ba668(int side,int id);
 extern void Ov002_QueueRemoveFromPlayByDeckId(int a,int b,int c,int d);
-extern void Ov002_QueueMoveCopyDeckToGrave(int a,int idx,int c);
+extern void Ov002_QueueMoveCopyDeckToGrave(int a,int copy,int c);
 extern void func_ov002_021e2a4c(void);
 extern void func_ov002_021e2b6c(void);
 void func_ov002_021e15b4(int player,int id,int all,int flag) {

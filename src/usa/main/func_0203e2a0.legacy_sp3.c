@@ -19,15 +19,15 @@ typedef struct {
     unsigned char     self;
 } game_0203e2f0_t;
 
-extern void *func_0203c8b0(int a0);
+extern void *DwcAp_GetWorkBlock(int sel);
 extern void func_0203e95c(int mode);
 extern int WCM_EndSearchAsync(void);
 extern int WCM_DisconnectAsync(void);
 extern int WCM_TerminateAsync(void);
-extern void func_0203c80c(int a0);
+extern void DwcAp_RecordError(int a0);
 
 int func_0203e2a0(void) {
-    game_0203e2f0_t *g = func_0203c8b0(0x10);
+    game_0203e2f0_t *g = DwcAp_GetWorkBlock(0x10);
     unsigned int r = 9;
 
     switch (WCM_GetPhase()) {
@@ -48,11 +48,11 @@ int func_0203e2a0(void) {
         break;
     case 12:
         WCM_TerminateAsync();
-        func_0203c80c(4);
+        DwcAp_RecordError(4);
         r = 0x11;
         break;
     case 11:
-        func_0203c80c(0);
+        DwcAp_RecordError(0);
         r = 0x11;
         break;
     }

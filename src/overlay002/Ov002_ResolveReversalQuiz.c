@@ -1,3 +1,4 @@
+#include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
 
 struct Self { u16 id; u16 bit:1; u16 rest:15; };
@@ -5,14 +6,15 @@ struct Self { u16 id; u16 bit:1; u16 rest:15; };
 extern int data_ov002_022cd744[];
 extern struct { char pad[0x5a8]; int state; int step; } data_ov002_022ce288;
 extern unsigned int Card_GetType(int id);
-extern int Card_IsMonster(int x);
-extern int func_ov002_021ae514(int a, int b, int c, int d, int e, int f);
-extern int func_ov002_021c988c(int player, int kind, int extra);
-extern void Ov002_QueueShowTargetAtDeckTop(int arg0);
-extern void Ov002_QueueSetLifePoints(int arg0, int arg1);
+extern int Card_IsMonster(int id);
+extern int Ov002_AskFromFourOptions(int text, int first, int second, int third, int fourth,
+        int flags);
+extern int func_ov002_021c988c(int player, int area, int index);
+extern void Ov002_QueueShowTargetAtDeckTop(int player);
+extern void Ov002_QueueSetLifePoints(int player, int lifePoints);
 extern void Ov002_QueueFlipDeckTopDisplay(int player);
-extern void Ov002_QueueDeckShuffle(int arg0);
-extern void func_ov002_0226b0d0(int arg0, int arg1, int arg2);
+extern void Ov002_QueueDeckShuffle(int player);
+extern void Ov002_RequestShowSelection(int player, int effectId, int selection);
 int Ov002_ResolveReversalQuiz(struct Self *self) {
     switch (data_ov002_022ce288.state) {
     case 0x80:
@@ -20,14 +22,14 @@ int Ov002_ResolveReversalQuiz(struct Self *self) {
         if (data_ov002_022cd744[self->bit] == 1)
             data_ov002_022cf16c.dialogResult = 0;
         else
-            func_ov002_021ae514(0x104, 0x1b8, 0x1b9, 0x1ba, 0, 15);
+            Ov002_AskFromFourOptions(0x104, 0x1b8, 0x1b9, 0x1ba, 0, 15);
         return 0x7f;
     case 0x7f:
         data_ov002_022ce288.step = data_ov002_022cf16c.dialogResult;
-        func_ov002_0226b0d0(1-self->bit, self->id, data_ov002_022cf16c.dialogResult);
+        Ov002_RequestShowSelection(1-self->bit, self->id, data_ov002_022cf16c.dialogResult);
         return 0x7e;
     case 0x7e:
-        if (func_ov002_021c988c(self->bit, 13, 0) == 0) {
+        if (func_ov002_021c988c(self->bit, DECK, 0) == 0) {
             Ov002_QueueFlipDeckTopDisplay(self->bit);
             Ov002_QueueShowTargetAtDeckTop(self->bit);
             Ov002_QueueFlipDeckTopDisplay(self->bit);

@@ -1,7 +1,7 @@
 extern char data_ov002_022ce1a8[];
 extern char data_ov002_022cf0c4[];
 extern char data_ov002_022cf0cc[];
-extern int Ov002_GetSlotCardId(int player, int idx);
+extern int Ov002_GetSlotCardId(int player, int slot);
 
 int Ov002_GetTrapImmunityMask(int self, int idx) {
     int id = Ov002_GetSlotCardId(self, idx);

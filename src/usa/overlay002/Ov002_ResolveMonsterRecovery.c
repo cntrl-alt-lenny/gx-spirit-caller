@@ -6,9 +6,9 @@ struct node;
 extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
 extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
 extern int Ov002_ReturnSlotToDeck(int a, int b, int c);
-extern void Ov002_QueueMoveCopyHandToDeck(int a, int b, int c);
-extern void Ov002_QueueDeckShuffle(int arg0);
-extern int Ov002_DrawCards(int a, int b);
+extern void Ov002_QueueMoveCopyHandToDeck(int player, int index, int flag);
+extern void Ov002_QueueDeckShuffle(int player);
+extern int Ov002_DrawCards(int player, int count);
 struct State { char pad[0x5a8]; int state, value, flag; };
 extern struct State data_ov002_022ce1a8;
 

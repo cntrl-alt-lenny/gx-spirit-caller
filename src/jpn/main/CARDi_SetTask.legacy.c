@@ -12,11 +12,11 @@ typedef struct {
 
 extern Core gCartridgeState;
 
-void CARDi_SetTask(int a) {
+void CARDi_SetTask(int task) {
     Core *const c = &gCartridgeState;
     OS_SetThreadPriority(c->thread, c->f108);
     c->f104 = c->thread;
-    c->f40 = a;
+    c->f40 = task;
     c->flags |= 8;
     OS_WakeupThreadDirect(c->thread);
 }

@@ -21,7 +21,7 @@ void Ov011_SetDuel(int opponent, int rule, int field) {
 int Ov011_RunStoryScript(void) {
     u32 time;
 
-    func_0201bf04(&gOv011_Script);
+    StoryEvent_PreviewScript(&gOv011_Script);
     Story_PrepareScript();
     Ov000_StartScript(SCRIPT_WORK()->script);
     time = SysWork_GetTime();
@@ -64,7 +64,7 @@ void Ov011_MeetPerson(void) {
         } else {
             SysWork_SetDuelist(0);
             StoryEvent_SetTrigger(5);
-            if (func_0201be98() || func_0201bf4c()) {
+            if (Story_GetEventState() || StoryEvent_HasPendingEvent()) {
                 Ov011_RunStoryScript();
             } else if (Ov011_IsPlaceWithScene(map->targetSlot)) {
                 Ov011_LeaveMap();
@@ -148,7 +148,7 @@ void Ov011_UpdateScript(void) {
             map->script.chapterScript = 0;
             map->script.flags = 0;
             if (map->scriptKind == SCRIPT_STORY) {
-                func_0201bf04(&map->script);
+                StoryEvent_PreviewScript(&map->script);
                 Story_PrepareScript();
                 Ov000_StartScript(SCRIPT_WORK()->script);
                 map->storyFollows = 0;
@@ -193,8 +193,8 @@ void Ov011_UpdateScript(void) {
             u32 second, first;
 
             StoryEvent_SetTrigger(5);
-            second = func_0201bf4c();
-            first = func_0201be98();
+            second = StoryEvent_HasPendingEvent();
+            first = Story_GetEventState();
             map->storyFollows = first | second;
             if (map->storyFollows == 0) {
                 Ov011_PlacePeople();

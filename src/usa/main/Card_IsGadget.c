@@ -1,9 +1,11 @@
-int Card_IsGadget(int x) {
-    switch (x) {
-    case 0x13e4:
-    case 0x1807:
-    case 0x180b:
-    case 0x180c:
+#include "game/card_ids.h"
+
+int Card_IsGadget(int id) {
+    switch (id) {
+    case 5092:
+    case GREEN_GADGET:
+    case RED_GADGET:
+    case YELLOW_GADGET:
         return 1;
     }
     return 0;

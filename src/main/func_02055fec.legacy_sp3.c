@@ -1,4 +1,4 @@
-extern int func_020560a8(void *, int);
+extern int func_020560a8(void *pp, int wait);
 
 int func_02055fec(void **a0) {
     void *inner;

@@ -1,8 +1,7 @@
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-int G2_GetBG2ScrPtr(void)
-{
+int G2_GetBG2ScrPtr(void) {
     u32 mode = *(volatile u32 *)0x04000000 & 7;
     u16 v = *(volatile u16 *)0x0400000c;
     int base = ((*(volatile u32 *)0x04000000 & 0x38000000) >> 27) << 16;

@@ -1,7 +1,7 @@
-extern int Ov002_GetSlotCardId(int player, int idx);
+extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_CountActiveCards(int id);
-extern int Ov002_SlotHasEffectValue(int arg0, int arg1, int arg2, int arg3);
-extern int Ov002_SlotHasEffect(int arg0, int arg1, int arg2);
+extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
+extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern char data_ov002_022cf1ac[];
 extern char data_ov002_022cf1a4[];
 

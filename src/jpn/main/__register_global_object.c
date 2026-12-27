@@ -1,21 +1,3 @@
-/* __register_global_object: CodeWarrior dtor-chain registrar.
- *
- * 7 ARM instructions + 1 literal-pool word = 32 bytes = 0x20. ✓
- *
- * Called by every `__sinit_*` shell as the final step of static
- * global initialization — takes the constructed obj, a dtor to run
- * at exit, and a 12-byte scratch node, and prepends the node to
- * the global dtor list at `data_021aa3a0`.
- *
- * Node layout (12 bytes):
- *   0x00: next (pointer to previous head)
- *   0x04: dtor (void (*)(void *))
- *   0x08: obj  (void *)
- *
- * Signature already declared in libs/runtime/include/runtime/sinit.h
- * as the `#include <runtime/sinit.h>` target of every `__sinit_*.c`.
- */
-
 struct dtor_node {
     struct dtor_node *next;
     void (*dtor)(void *obj);

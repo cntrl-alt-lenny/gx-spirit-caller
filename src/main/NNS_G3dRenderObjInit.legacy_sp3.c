@@ -1,31 +1,3 @@
-/* NNS_G3dRenderObjInit: zero a 0x54-byte struct via Fill32, then store
- * arg1 to f_4 and three globals to f_c / f_14 / f_1c. sp3 signature.
- *
- *     stmdb sp!, {r4, r5, lr}
- *     sub   sp, sp, #0x4
- *     mov   r5, r0
- *     mov   r4, r1
- *     mov   r1, r5
- *     mov   r0, #0x0
- *     mov   r2, #0x54
- *     bl    Fill32
- *     ldr   r0, .L_020820ac          ; &data_021021b4
- *     ldr   r1, .L_020820b0          ; &data_021021b0
- *     ldr   r2, [r0, #0x0]
- *     ldr   r0, .L_020820b4          ; &data_021021ac
- *     str   r2, [r5, #0xc]
- *     ldr   r1, [r1, #0x0]
- *     str   r1, [r5, #0x14]
- *     ldr   r0, [r0, #0x0]
- *     str   r0, [r5, #0x1c]
- *     str   r4, [r5, #0x4]
- *     add   sp, sp, #0x4
- *     ldmia sp!, {r4, r5, pc}
- *  .L_020820ac: .word data_021021b4
- *  .L_020820b0: .word data_021021b0
- *  .L_020820b4: .word data_021021ac
- */
-
 #include <nitro/mi.h>
 
 extern int data_021021b4;

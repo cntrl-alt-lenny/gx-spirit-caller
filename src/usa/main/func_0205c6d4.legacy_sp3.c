@@ -13,7 +13,7 @@ struct node_0205c748 {
     int f_c;
     int f_10;
     char _pad14[0x24];
-    int f_38;
+    void *f_38;
     s_node_t *f_3c;
 };
 
@@ -24,8 +24,8 @@ typedef struct {
 
 extern void func_0205c764(void *p);
 extern void *GsMem_Alloc(int size);
-extern int func_02054b28(int *out);
-extern int func_02054144(int a, int b, void *c);
+extern int Gs_GetSeconds(int *out);
+extern void *DArray_CreateArray(int elemSize, int count, void (*extra)(void *));
 
 s_node_t *func_0205c6d4(registry_t **a0, int a1, int a2) {
     registry_t *reg = *a0;
@@ -38,9 +38,9 @@ s_node_t *func_0205c6d4(registry_t **a0, int a1, int a2) {
     node->f_4 = a2;
     node->f_8 = -1;
     node->f_c = a1;
-    node->f_10 = func_02054b28(0) + 0x12c;
+    node->f_10 = Gs_GetSeconds(0) + 0x12c;
     node->f_3c = reg->f_434;
-    node->f_38 = func_02054144(0x18, 0, (void *)func_0205c764);
+    node->f_38 = DArray_CreateArray(0x18, 0, func_0205c764);
     reg->f_434 = node;
     return node;
 }

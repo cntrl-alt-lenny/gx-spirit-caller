@@ -1,10 +1,7 @@
-/* CPSi_RecvCallbackFunc: forward four arguments to put_in_buffer (plus two zeros),
- * then, if the handle in data_0219ef20 is set and OS_IsThreadTerminated reports 0,
- * run OS_WakeupThreadDirect on it (the handle is re-read at each use). */
 #include <nitro/os_sync.h>
 
 extern void *volatile data_0219ef20;
-extern void put_in_buffer(int a, int b, int c, int d, int e, int f);
+extern void put_in_buffer(int a, int b, int packet, int size, int extra, int extra_size);
 
 void CPSi_RecvCallbackFunc(int a, int b, int c, int d) {
     put_in_buffer(a, b, c, d, 0, 0);

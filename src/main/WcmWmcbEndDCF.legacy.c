@@ -1,15 +1,3 @@
-/* WcmWmcbEndDCF: dispatches on a->state (u16) via a 5-entry jump
- * table (0-4). Case 0 further dispatches on
- * WM_Disconnect(WcmWmcbDisconnect, 0)'s result (2/3/8/other). Cases 1
- * and 3 share one simple block; cases 2, 4, and out-of-range (>4,
- * via the addls fallthrough) all share another (S-2: default/last-
- * numbered cases grouped at the end of the switch to match the jump
- * table's actual body layout, same convention as Scene_FollowStoryFromAcademy.c).
- *
- * legacy (sp2p3) routing: every exit is a separate pop{lr}+bx lr
- * (2-step, Style A) in the .s, not a fused pop{regs,pc}.
- */
-
 #include <nitro/wcm.h>
 
 typedef struct {
@@ -20,7 +8,7 @@ typedef struct {
 extern void *gWcmWork;
 extern void WcmWmcbDisconnect(void *self);
 extern void WcmNotify(int a, void *b, int c, int d);
-extern int WM_Disconnect(void *fn, int x);
+extern int WM_Disconnect(void *callback, int index);
 
 void WcmWmcbEndDCF(Obj_0207a1dc_t *a) {
     switch (a->state) {

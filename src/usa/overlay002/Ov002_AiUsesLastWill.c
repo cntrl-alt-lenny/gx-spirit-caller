@@ -1,7 +1,9 @@
-typedef unsigned short u16;
-struct S022923d0 { u16 f0; u16 bit0:1; u16 rest:15; };
+#include "../game/ov002_ai.h"
+
 extern char data_ov002_022cf1a8[];
-int Ov002_AiUsesLastWill(struct S022923d0 *self) {
-    unsigned int v = *(unsigned int *)(data_ov002_022cf1a8 + (self->bit0 & 1) * 0x868);
-    return (v >> 25) & 1;
+
+int Ov002_AiUsesLastWill(Ov002Effect *effect) {
+    unsigned int flags = *(unsigned int *)(data_ov002_022cf1a8 + (effect->player & 1) *
+            (int)sizeof(Ov002Player));
+    return (flags >> 25) & 1;
 }

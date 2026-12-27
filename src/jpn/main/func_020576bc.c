@@ -2,8 +2,8 @@
  * setters (Gpi_AppendString = constant-pointer value, Gpi_AppendInt =
  * computed value) onto a0's sub-object, sourcing some values from a1. */
 
-extern int Gpi_AppendString(void *ctx, void *buf, char *s);
-extern int Gpi_AppendInt(void *a0, void *a1, int a2);
+extern int Gpi_AppendString(void *context, void *buffer, char *text);
+extern int Gpi_AppendInt(void *context, void *dst, int a2);
 
 extern char data_020fffa0[];
 extern char data_020ffea4[];

@@ -22,7 +22,7 @@ extern int Ov002_DealEffectDamage(Card *card, int side, int amount);
 extern void Ov002_QueueGainLifePoints(int side, int amount);
 extern void func_ov002_021e2b3c(void);
 extern void func_ov002_021e2c5c(void);
-extern void func_ov002_0226b22c(int arg0, int arg1, int arg2, int arg3);
+extern void Ov002_RequestCoinToss(int player, int slot, int count, int prediction);
 int Ov002_ResolveThePathsOfDestiny(Card *card) {
     int side = data_ov002_022cf16c.turnPlayer ^ data_ov002_022ce288.count;
     switch (data_ov002_022ce288.step) {
@@ -31,7 +31,7 @@ int Ov002_ResolveThePathsOfDestiny(Card *card) {
         func_ov002_021e2b3c();
         return 0x7f;
     case 0x7f:
-        func_ov002_0226b22c(side, side == card->side ? card->index : -1, 1, 1);
+        Ov002_RequestCoinToss(side, side == card->side ? card->index : -1, 1, 1);
         return 0x7e;
     case 0x7e:
         if (data_ov002_022cf16c.replyValues[1] != 0)

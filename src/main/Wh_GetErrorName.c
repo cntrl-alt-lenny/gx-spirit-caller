@@ -167,7 +167,7 @@ extern char data_020c6484[], data_020c6488[], data_020c6490[], data_020c6494[], 
     data_020c6810[], data_020c682c[], data_020c6840[], data_020c685c[];
 
 extern int OS_DisableIrq(void);
-extern int OS_RestoreIrq(int state);
+extern int OS_RestoreIrq(int previous);
 extern void DC_InvalidateRange(void *start, u32 size);
 extern void DC_FlushRange(void *start, u32 size);
 extern void DC_WaitWriteBufferEmpty(void);
@@ -178,12 +178,13 @@ extern void func_02094688(const void *src, void *dst, u32 size);
 extern u16 WM_GetDispersionScanPeriod(void);
 extern u16 WM_GetDispersionBeaconPeriod(void);
 extern int WM_GetAllowedChannel(void);
-extern int WM_SetPortCallback(int port, void (*callback)(PortCallback *), void *arg);
+extern int WM_SetPortCallback(int id, void (*cb)(PortCallback *), void *arg);
 extern int WM_SetIndCallback(void (*callback)(Callback *));
-extern int WM_Disconnect(void (*callback)(Callback *), int aid);
-extern int WM_StartConnectEx(void (*callback)(ChildCallback *), void *parent, void *ssid, BOOL powerSave, u16 authentication);
+extern int WM_Disconnect(void (*callback)(Callback *), int index);
+extern int WM_StartConnectEx(void (*callback)(ChildCallback *), void *buf, void *src,
+        BOOL powerSave, u16 extra);
 extern int WM_EndScan(void (*callback)(Callback *));
-extern int WM_StartScan(void (*callback)(ScanCallback *), ScanParam *param);
+extern int WM_StartScan(void (*callback)(ScanCallback *), ScanParam *msg);
 extern int WM_EndParent(void (*callback)(Callback *));
 extern int WM_StartParent(void (*callback)(ParentCallback *));
 extern int WM_SetParentParameter(void (*callback)(Callback *), ParentParam *param);
@@ -193,11 +194,12 @@ extern int WM_Initialize(void *buffer, void (*callback)(Callback *), int dma);
 extern int WM_EndMP(void (*callback)(Callback *));
 extern int WM_SetMPDataToPortEx(void (*callback)(SendCallback *), void *arg, const void *data, int size, int aids, int port, int priority);
 extern int WM_StartMP(void (*callback)(MPCallback *), void *recvBuffer, u16 recvSize, void *sendBuffer, u16 sendSize, u16 frequency);
-extern int WM_StartDataSharing(SharingInfo *info, u32 port, u32 aids, int size, BOOL doubled);
+extern int WM_StartDataSharing(SharingInfo *info, u32 id, u32 mask, int stride, BOOL mode);
 extern int WM_EndKeySharing(SharingInfo *info);
-extern int WM_StartKeySharing(SharingInfo *info, u32 port);
+extern int WM_StartKeySharing(SharingInfo *sharing, u32 port);
 extern int WM_MeasureChannel(void (*callback)(MeasureCallback *), int how, int threshold, int channel, int time);
-extern int WM_SetGameInfo(void (*callback)(Callback *), void *info, int length, u32 gameGroup, u16 sessionId, u8 infoFlags);
+extern int WM_SetGameInfo(void (*callback)(Callback *), void *data, int size, u32 gameGroup,
+        u16 sessionId, u8 infoFlags);
 extern int WM_SetWEPKey(void (*callback)(Callback *), int mode, void *key);
 extern int func_020a6924(void *parent);
 

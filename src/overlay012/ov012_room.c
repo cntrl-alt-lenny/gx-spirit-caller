@@ -657,7 +657,7 @@ int Ov012_UpdateRoom(void) {
             }
             break;
         }
-        if (func_0201be98() || func_0201bf4c()) {
+        if (Story_GetEventState() || StoryEvent_HasPendingEvent()) {
             Story_PrepareScript();
             Ov000_StartScript(SysWork_GetStoryEvent()->script);
             Ov000_ShowFinger(0);
@@ -812,7 +812,7 @@ int Ov012_UpdateRoom(void) {
                 case BED_SLEEP:
                     if (SysWork_CanSleep()) {
                         StoryEvent_SetTrigger(8);
-                        if (func_0201be98() || func_0201bf4c()) {
+                        if (Story_GetEventState() || StoryEvent_HasPendingEvent()) {
                             Story_PrepareScript();
                             Ov000_StartScript(SysWork_GetStoryEvent()->script);
                         } else {
@@ -861,7 +861,7 @@ int Ov012_UpdateRoom(void) {
             break;
         }
         StoryEvent_SetTrigger(4);
-        if (func_0201be98() || func_0201bf4c()) {
+        if (Story_GetEventState() || StoryEvent_HasPendingEvent()) {
             Story_PrepareScript();
             Ov000_StartScript(SysWork_GetStoryEvent()->script);
             Ov000_ShowFinger(0);

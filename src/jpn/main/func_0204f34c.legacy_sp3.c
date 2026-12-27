@@ -12,7 +12,7 @@
 #include "../game/match_record.h"
 
 extern void DwcMatch_SetState(int mode);
-extern int func_02045948(int a);
+extern int Dwc_GetRandomValue(int a);
 extern void Fill32(int val, void *dest, unsigned int size);
 extern void MIi_CpuClear16(int val, void *dest, unsigned int size);
 extern void MI_CpuFill8(void *p, int b, int c);
@@ -20,7 +20,7 @@ extern void MI_CpuFill8(void *p, int b, int c);
 void func_0204f34c(int mode) {
     *(char *)((char *)DwcMatch_GetWork() + 0xc) = 0;
     *(char *)((char *)DwcMatch_GetWork() + 0x174) = 0;
-    *(short *)((char *)DwcMatch_GetWork() + 0x100 + 0x76) = (short)func_02045948(0x10000);
+    *(short *)((char *)DwcMatch_GetWork() + 0x100 + 0x76) = (short)Dwc_GetRandomValue(0x10000);
     DwcMatch_GetWork()->unk178 = 0;
     {
         MatchRecord *p = DwcMatch_GetWork();

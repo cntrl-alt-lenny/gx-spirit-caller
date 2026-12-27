@@ -3,7 +3,7 @@
 extern void *DwcMatch_GetWork(void);
 extern int func_0204b850(int a0, int a1);
 extern int func_0204bc4c(int mask);
-extern void func_0204bf44(int mode);
+extern void func_0204bf44(int action);
 extern unsigned long long _ll_udiv(unsigned long long, unsigned long long);
 struct Slots { char pad[0xf4]; int slots[1]; };
 #define FIELD(type, off) (*(type *)((char *)DwcMatch_GetWork() + off))

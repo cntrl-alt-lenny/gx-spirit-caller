@@ -17,12 +17,12 @@ extern int Ov002_DestroySlots(int a, int b);
 extern int Ov002_DealEffectDamage(Card *card, int side, int amount);
 extern void func_ov002_021e2a4c(void);
 extern void func_ov002_021e2b6c(void);
-extern int func_ov002_02216090(Card *card, int arg1);
+extern int Ov002_ResolveDestroyByExtremeStat(Card *effect, int arg1);
 extern struct { char pad[0x5a8]; int state; int value; } data_ov002_022ce1a8;
 int Ov002_ResolveChthonianBlast(Card *card, int arg1) {
     int result;
     if (data_ov002_022ce1a8.state != 0x78)
-        return func_ov002_02216090(card, arg1);
+        return Ov002_ResolveDestroyByExtremeStat(card, arg1);
     func_ov002_021e2a4c();
     Ov002_DestroySlots((int)card, data_ov002_022ce1a8.value);
     Ov002_DealEffectDamage(card, 1 - card->side, (unsigned)card->pad[1] >> 1);

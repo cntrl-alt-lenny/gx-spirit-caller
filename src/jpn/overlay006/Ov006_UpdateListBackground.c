@@ -2,7 +2,7 @@
 
 /* Chooses the background: shared value 2 is the page, 3 the picture for the open list. */
 int Ov006_UpdateListBackground(ListPage *page) {
-    int background;
+    void *background;
     int picture;
 
     background = Script_FindObject(page->script, OBJECT_BACKGROUND, 0);

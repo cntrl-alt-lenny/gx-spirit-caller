@@ -3,7 +3,8 @@
 #include <nitro/pm.h>
 
 extern void PMi_DummyCallback(int value, int *ptr);
-extern int PM_SetBackLightAsync(int a0, int a1, void (*cb)(int result, int *out), int *out);
+extern int PM_SetBackLightAsync(int screen, int state, void (*callback)(int result, int *out),
+        int *out);
 int func_0209af48(int a0, int a1) {
     int out;
     int r = PM_SetBackLightAsync(a0, a1, PMi_DummyCallback, &out);

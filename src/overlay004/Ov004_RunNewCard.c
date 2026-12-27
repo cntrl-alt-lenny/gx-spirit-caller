@@ -1,7 +1,7 @@
 #include "ov004_card.h"
 
 extern const Vec3 gOv004_NewCardPosition, gOv004_NewCardScale;
-extern int Layer_GetTiles(int layer);            /* the tiles of a layer; the result is not used */
+extern void *Layer_GetTiles(int layer);
 #define TURN_FRAME 32                           /* the back turns, and the card comes */
 
 static inline int IsMessageOpen(void) {

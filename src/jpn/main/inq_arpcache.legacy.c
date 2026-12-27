@@ -1,11 +1,4 @@
-/* inq_arpcache: IRQ-guarded handle lookup. Two early sentinel-return
- * gates share their own exit label; the main path linear-scans an
- * 8-entry, 12-byte-stride table (data_0219eeb0) for arg0, and on a
- * match stores a tick-derived halfword into the parallel
- * data_0219eeba array (same byte stride) before returning
- * &entry+4. Falls through with a NULL result if no entry matches.
- */
-
+/* Check the eight cache entries while interrupts are masked. */
 #include <nitro/os_irq.h>
 #include <nitro/os_time.h>
 
@@ -14,38 +7,36 @@ typedef struct {
     char _pad4[8];
 } Entry0219ef90;
 
-extern int is_broadcast(int a);
-extern int is_multicast(unsigned int a);
-
+extern int is_broadcast(int address);
+extern int is_multicast(unsigned int address);
 extern int gOwnIpAddress;
 extern char data_0219ee4c;
 extern char data_02101dc4;
 extern Entry0219ef90 data_0219eeb0[8];
 extern char data_0219eeba[];
 
-void *inq_arpcache(int arg0) {
+void *inq_arpcache(int address) {
     unsigned int i;
     void *result;
     int saved;
 
     saved = OS_DisableIrq();
     result = 0;
-
-    if (arg0 == 0x7f000001 || arg0 == gOwnIpAddress) {
+    if (address == 0x7f000001 || address == gOwnIpAddress) {
         result = &data_0219ee4c;
-    } else if (is_broadcast(arg0) != 0 || is_multicast(arg0) != 0) {
+    } else if (is_broadcast(address) != 0 || is_multicast(address) != 0) {
         result = &data_02101dc4;
     } else {
         for (i = 0; i < 8; i++) {
-            if (data_0219eeb0[i].f0 == arg0) {
+            if (data_0219eeb0[i].f0 == address) {
                 long long t = OS_GetTick();
+
                 *(unsigned short *)(data_0219eeba + i * 0xc) = (unsigned short)(t >> 16);
                 result = (char *)&data_0219eeb0[i] + 4;
                 break;
             }
         }
     }
-
     OS_RestoreIrq(saved);
     return result;
 }

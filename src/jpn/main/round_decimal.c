@@ -5,20 +5,22 @@ typedef struct {
     signed char digitBytes[32];
 } BaseTen;
 
-void round_decimal(BaseTen *d, int n)
-{
+void round_decimal(BaseTen *d, int n) {
     signed char *p;
     signed char *end;
     signed char digit;
     int carry;
+
     if (n < 0) {
-zero:
+    zero:
         d->power10 = 0;
         d->used = 1;
         d->digitBytes[0] = '0';
         return;
     }
-    if (n >= d->used) return;
+    if (n >= d->used) {
+        return;
+    }
     end = d->digitBytes;
     p = end + n + 1;
     digit = *--p - '0';
@@ -26,10 +28,15 @@ zero:
         end += d->used;
         do {
             --end;
-            if (end <= p) break;
+            if (end <= p) {
+                break;
+            }
         } while (*end == '0');
-        if (end == p) carry = p[-1] & 1;
-        else carry = 1;
+        if (end == p) {
+            carry = p[-1] & 1;
+        } else {
+            carry = 1;
+        }
     } else {
         carry = digit > 5;
     }
@@ -53,6 +60,3 @@ zero:
         d->used = n;
     }
 }
-
-
-

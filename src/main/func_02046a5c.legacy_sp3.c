@@ -1,5 +1,5 @@
 extern unsigned char *gDwcControl;
-extern int func_0204f8f0(int *a0);
+extern int func_0204f8f0(int *out);
 extern int func_0204f998(int *a0);
 
 int func_02046a5c(int *out) {

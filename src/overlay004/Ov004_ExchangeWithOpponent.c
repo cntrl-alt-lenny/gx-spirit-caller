@@ -12,7 +12,7 @@ void Ov004_ExchangeWithOpponent(WifiTask *task) {
         int me;
 
         data_0219b2dc = 1;
-        me = func_02046ac4() ? 1 : 0;
+        me = Dwc_GetLocalPlayerId() ? 1 : 0;
         gSharedState.player = me;
         data_02104cec[me] = 0;
         data_02104cec[1 - me] = 2;
@@ -28,7 +28,7 @@ void Ov004_ExchangeWithOpponent(WifiTask *task) {
         data_02104c78[me] = gSave.nameLanguage;
         strcpy(data_02104c7a[me], data_02105989);
         Duel_SetDeck(me, data_02105a4c);
-        if (func_02046ac4() != 0) {
+        if (Dwc_GetLocalPlayerId() != 0) {
             Ov004_SendPlayerDataWifi(PACKET_PLAYER);
         }
     }

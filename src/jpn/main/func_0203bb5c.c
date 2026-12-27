@@ -1,8 +1,8 @@
 /* func_0203bb5c: free four optional pointers at +0x78..+0x84.
- * For each: if(p->fN){ func_02038c48(p->fN,0); p->fN=0; }
+ * For each: if(p->fN){ Sound_FreeArchiveBlock(p->fN,0); p->fN=0; }
  * The last one uses the conditional-return (ldmeqia) epilogue.
  */
-extern void func_02038c48(void *ptr, int arg);
+extern void Sound_FreeArchiveBlock(void *obj, int flag);
 
 typedef struct {
     char   _pad00[0x78];
@@ -13,8 +13,8 @@ typedef struct {
 } Obj;
 
 void func_0203bb5c(Obj *p) {
-    if (p->f78) { func_02038c48(p->f78, 0); p->f78 = 0; }
-    if (p->f7c) { func_02038c48(p->f7c, 0); p->f7c = 0; }
-    if (p->f80) { func_02038c48(p->f80, 0); p->f80 = 0; }
-    if (p->f84) { func_02038c48(p->f84, 0); p->f84 = 0; }
+    if (p->f78) { Sound_FreeArchiveBlock(p->f78, 0); p->f78 = 0; }
+    if (p->f7c) { Sound_FreeArchiveBlock(p->f7c, 0); p->f7c = 0; }
+    if (p->f80) { Sound_FreeArchiveBlock(p->f80, 0); p->f80 = 0; }
+    if (p->f84) { Sound_FreeArchiveBlock(p->f84, 0); p->f84 = 0; }
 }

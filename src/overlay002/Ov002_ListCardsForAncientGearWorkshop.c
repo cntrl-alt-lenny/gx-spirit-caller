@@ -1,3 +1,4 @@
+#include "game/ov002_areas.h"
 #include "ov002_core.h"
 
 extern int Card_IsMonster(int id);
@@ -18,7 +19,7 @@ void Ov002_ListCardsForAncientGearWorkshop(int player, int unused1, int unused2)
             int id = row->id;
             if (Card_IsMonster(id) != 0) {
                 if (Card_IsAncientGear(id) != 0) {
-                    Ov002_AddToCardList(player, 14, idx);
+                    Ov002_AddToCardList(player, GRAVE, idx);
                 }
             }
             idx++;

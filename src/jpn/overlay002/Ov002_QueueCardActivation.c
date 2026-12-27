@@ -1,9 +1,11 @@
+#include "game/ov002_command_ids.h"
+
 #include "../game/ov002_duel.h"
 #include "ov002_core.h"
 
-void Ov002_QueueCardActivation(int arg0, int arg1, int idx)
-{
-    Ov002CardRecord *slot = &data_ov002_022cf08c.records[idx];
-    int id = slot->id;
-    Ov002_QueueCommand((u16)((arg0 ? 0x8000 : 0) | 0x2e), (u16)arg1, (u16)id, (u16)idx);
+void Ov002_QueueCardActivation(int player, int area, int copy) {
+    Ov002CardRecord *record = &data_ov002_022cf08c.records[copy];
+    int cardId = record->id;
+    Ov002_QueueCommand((u16)((player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_CARD_ACTIVATION),
+            (u16)area, (u16)cardId, (u16)copy);
 }

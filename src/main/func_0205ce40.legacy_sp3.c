@@ -16,10 +16,10 @@ typedef struct {
 
 struct Self02053e58;
 
-extern int DArray_GetCount(void *p);
-extern void *DArray_GetItem(char *s, int index);
-extern int func_02057980(void *pp, int a1, Item *item, int *err, int a4, void *a5);
-extern void func_02053e58(struct Self02053e58 *self, int idx);
+extern int DArray_GetCount(void *array);
+extern void *DArray_GetItem(char *array, int index);
+extern int func_02057980(void *ctx, int sock, Item *buf, int *out, int compact, void *name);
+extern void DArray_DeleteItem(struct Self02053e58 *self, int idx);
 extern char data_02100cb8[];
 
 int func_0205ce40(void *pp, Req *req) {
@@ -40,7 +40,7 @@ int func_0205ce40(void *pp, Req *req) {
         if (item->xc != item->x8) {
             break;
         }
-        func_02053e58((struct Self02053e58 *)req->queue, 0);
+        DArray_DeleteItem((struct Self02053e58 *)req->queue, 0);
     }
     return 0;
 }

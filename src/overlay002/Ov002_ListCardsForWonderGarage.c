@@ -1,10 +1,12 @@
+#include "game/ov002_areas.h"
+
 struct Slot { unsigned id:13; unsigned side:1; unsigned pad:8; unsigned index:8; unsigned rest:2; };
 extern char data_ov002_022cf16c;
 extern unsigned int Card_GetType(int id);
-extern int Card_IsRoid(int x);
-extern int func_ov002_021c38c4(int side, int index);
+extern int Card_IsRoid(int id);
+extern int func_ov002_021c38c4(int side, int copy);
 extern int func_ov002_021ca440(int arg0, int arg1);
-extern void Ov002_AddToCardList(int player, int kind, int idx);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForWonderGarage(int playerArg, int unused, int idxArg) {
     unsigned player = playerArg;
     unsigned idx = idxArg;
@@ -22,7 +24,7 @@ void Ov002_ListCardsForWonderGarage(int playerArg, int unused, int idxArg) {
         Card_GetType(id) == 7 &&
         func_ov002_021c38c4(player, slots[idx].index * 2 + slots[idx].side) <= 4 &&
         func_ov002_021ca440(player, id) != 0)
-        Ov002_AddToCardList(player, 11, idx);
+        Ov002_AddToCardList(player, HAND, idx);
 }
 
 

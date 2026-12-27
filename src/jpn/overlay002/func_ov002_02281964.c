@@ -1,19 +1,17 @@
-/* func_ov002_02281964: call a helper with a function-pointer literal
- * argument, bail if negative; else take the card of the player's hand
- * at the result and forward its id through a
- * (unsigned short) cast to a second sink. */
-#include "../game/ov002_duel.h"
+#include "../game/ov002_ai.h"
 
-extern int func_ov002_02281910(void);
-extern int func_ov002_0228d434(int arg0, void *fn, int a, int b);
-extern int func_ov002_0227c588(int arg0, int one, unsigned short field);
+extern int Ov002_AiAcceptAnyHandCard(void);
+extern int Ov002_AiPickDiscard(int player, void *filter, int flag, int excludeFallback);
+extern int func_ov002_0227c588(int player, int priority, unsigned short id);
 
-int func_ov002_02281964(int arg0) {
-    int result;
-    Ov002CardWord *slot;
-    result = func_ov002_0228d434(arg0, (void *)func_ov002_02281910, 1, 1);
-    if (result < 0)
+int func_ov002_02281964(int player) {
+    int index;
+    Ov002CardWord *entry;
+
+    index = Ov002_AiPickDiscard(player, (void *)Ov002_AiAcceptAnyHandCard, 1, 1);
+    if (index < 0) {
         return 0;
-    slot = &data_ov002_022cf08c.players[arg0 & 1].hand[result];
-    return func_ov002_0227c588(arg0, 1, (unsigned short)slot->id) == 0;
+    }
+    entry = &DUEL.players[player & 1].hand[index];
+    return func_ov002_0227c588(player, 1, (unsigned short)entry->id) == 0;
 }

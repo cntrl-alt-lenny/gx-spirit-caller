@@ -3,9 +3,9 @@
  *   ldr r1, [pc, #N]; bl helper(self, fn); cmp r0, #2; movge #1; movlt #0; pop
  */
 
-extern int Ov002_CountSlotsWhere(void *self, int (*fn)());
-extern int func_ov002_021e9ac4(void *self, int player, int idx);
+extern int Ov002_CountSlotsWhere(void *effect, int (*test)());
+extern int Ov002_FitsSlotFaceUpMonsterForMassDestruction(void *effect, int player, int slot);
 
 int Ov002_CanActivateOjamuscle(void *self) {
-    return Ov002_CountSlotsWhere(self, func_ov002_021e9ac4) >= 2;
+    return Ov002_CountSlotsWhere(self, Ov002_FitsSlotFaceUpMonsterForMassDestruction) >= 2;
 }

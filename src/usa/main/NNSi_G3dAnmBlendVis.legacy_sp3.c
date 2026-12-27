@@ -7,8 +7,7 @@ struct Node {
     unsigned short flags[1];
 };
 
-int NNSi_G3dAnmBlendVis(unsigned int *out, Node *node, int index)
-{
+int NNSi_G3dAnmBlendVis(unsigned int *out, Node *node, int index) {
     unsigned int value;
     int result = 0;
     *out = 0;

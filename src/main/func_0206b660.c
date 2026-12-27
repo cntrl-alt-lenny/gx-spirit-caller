@@ -1,7 +1,7 @@
-/* func_0206b660: thunk — `DArray_GetCount(*(int *)(p + 0x4))`. */
+/* func_0206b660: thunk — `DArray_GetCount(*(void **)(p + 0x4))`. */
 
-extern int DArray_GetCount(int v);
+extern int DArray_GetCount(void *array);
 
 int func_0206b660(int *p) {
-    return DArray_GetCount(*(int *)((char *)p + 0x4));
+    return DArray_GetCount(*(void **)((char *)p + 0x4));
 }

@@ -1,4 +1,3 @@
-/* USA: the address at offset 0x3000 in the scene is 0x0220e2a0, 0x260 earlier than in EUR. */
 #include "ov004_wifi_task.h"
 
 extern int data_0219b1fc;
@@ -13,7 +12,7 @@ void Ov004_ExchangeWithOpponent(WifiTask *task) {
         int me;
 
         data_0219b1fc = 1;
-        me = func_02046a58() ? 1 : 0;
+        me = Dwc_GetLocalPlayerId() ? 1 : 0;
         gSharedState.player = me;
         data_02104c0c[me] = 0;
         data_02104c0c[1 - me] = 2;
@@ -29,7 +28,7 @@ void Ov004_ExchangeWithOpponent(WifiTask *task) {
         data_02104b98[me] = gSave.nameLanguage;
         strcpy(data_02104b9a[me], data_021058a9);
         Duel_SetDeck(me, data_0210596c);
-        if (func_02046a58() != 0) {
+        if (Dwc_GetLocalPlayerId() != 0) {
             Ov004_SendPlayerDataWifi(PACKET_PLAYER);
         }
     }

@@ -15,7 +15,7 @@ struct Self02236814Arg {
     u16 _pad15 : 1;
 };
 
-extern void func_ov002_021d8904(int player, int idx, int value);
+extern void func_ov002_021d8904(int player, int area, int copy);
 extern int Ov002_ReturnSlotToHand(int a, int b, int c);
 
 int Ov002_ResolveGoblinOutOfTheFryingPan(int arg0, struct Self02236814Arg *self) {

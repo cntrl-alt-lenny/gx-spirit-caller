@@ -7,7 +7,7 @@ struct Ov002Field4 {
     u16 : 1;
 };
 
-extern int Ov002_EffectFitsSlot(void *self, int player, int idx);
+extern int Ov002_EffectFitsSlot(void *effect, int player, int slot);
 
 int Ov002_CanActivateXingZhenHu(void *self) {
     int counter = 0;

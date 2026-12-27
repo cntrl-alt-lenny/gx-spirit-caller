@@ -1,41 +1,38 @@
-/* Object3d_Init — mul-index init: store id, post a task, Fill32 the buffer, clear fields.
-   f_c is stored then RELOADED for the second arg0*0x284 (arg0 reg dead) -> read s->f_c. */
-
+/* Allocate and clear one 0x284-byte record for each object. */
 #include <nitro/mi.h>
 
-extern void *Task_PostLocked(int size, int align, int flags);
+extern void *Task_PostLocked(int size, int alignment, int group);
 extern void Object3d_InitFade(void);
 extern int  data_02186a20;
 
 typedef struct {
-    unsigned short f0;    /* 0x0 */
-    unsigned short f2;    /* 0x2 */
-    unsigned short f4;    /* 0x4 (pad) */
-    unsigned short f6;    /* 0x6 */
-    unsigned int   f8;    /* 0x8 */
-    int            f_c;   /* 0xc id */
-    unsigned int   f10;   /* 0x10 */
-    void          *f14;   /* 0x14 task */
-} S8;
+    unsigned short unk00;    /* 0x0 */
+    unsigned short unk02;    /* 0x2 */
+    unsigned short pad04;    /* 0x4 (pad) */
+    unsigned short unk06;    /* 0x6 */
+    unsigned int   unk08;    /* 0x8 */
+    int            count;   /* 0xc count */
+    unsigned int   unk10;   /* 0x10 */
+    void          *objects;   /* 0x14 */
+} ObjectPool;
 
-extern S8 gObject3dState;
+extern ObjectPool gObject3dState;
 
-void Object3d_Init(int id)
-{
-    S8 *s = &gObject3dState;
-    int n = id * 0x284;
-    void *t;
+void Object3d_Init(int count) {
+    ObjectPool *state = &gObject3dState;
+    int size = count * 0x284;
+    void *objects;
 
-    s->f_c = id;
-    t = Task_PostLocked(n, 4, 0);
-    s->f14 = t;
-    Fill32(0, t, s->f_c * 0x284);
+    state->count = count;
+    objects = Task_PostLocked(size, 4, 0);
+    state->objects = objects;
+    Fill32(0, objects, state->count * 0x284);
     Fill32(0, &data_02186a20, 0x30);
     Object3d_InitFade();
 
-    s->f0  = 0;
-    s->f6  = 0x40;
-    s->f2  = 0;
-    s->f8  = 0;
-    s->f10 = 0;
+    state->unk00  = 0;
+    state->unk06  = 0x40;
+    state->unk02  = 0;
+    state->unk08  = 0;
+    state->unk10 = 0;
 }

@@ -2,9 +2,9 @@
 
 struct node { u16 id; u16 player:1; u16 slot:5; u16 unused:10; u16 a:2; u16 flag:1; u16 marked:1; u16 b:2; u16 value:9; u16 c:1; };
 
-extern int Ov002_IsTargetStillThere(void *, int, int *);
+extern int Ov002_IsTargetStillThere(void *self, int idx, int *out);
 extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
-extern int func_ov002_02257564(int arg0, int arg1, int arg2);
+extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
 extern void func_ov002_021d5c58(int a, int b, int c);
 int Ov002_ResolveBlastWithChain(struct node *self) {
     int packed;
@@ -15,7 +15,7 @@ int Ov002_ResolveBlastWithChain(struct node *self) {
         packed = Ov002_GetTargetSlot(self, 0);
         int a = packed & 0xff;
         int b = ((u16)packed >> 8) & 0xff;
-        if (func_ov002_02257564((int)self, a, b)) {
+        if (Ov002_EffectStillFitsSlot((int)self, a, b)) {
             func_ov002_021d5c58(self->player, (u16)((u8)self->player | ((u8)self->slot << 8)), packed & 0xffff);
             return 0;
         }

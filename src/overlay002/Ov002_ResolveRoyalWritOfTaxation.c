@@ -2,9 +2,10 @@
 
 extern char data_ov002_022d0e6c[];
 
-extern void func_ov002_0226af78(int a, int b);
-extern void Ov002_QueueShowHandCard(int a, int b);
-extern void Ov002_AddPlayerEffect(unsigned int bit, unsigned short f0, unsigned int k, unsigned int fld);
+extern void Ov002_RequestRandomHandChoice(int player, int removeCount);
+extern void Ov002_QueueShowHandCard(int player, int copy);
+extern void Ov002_AddPlayerEffect(unsigned int player, unsigned short f0, unsigned int k,
+        unsigned int fld);
 
 struct Slot518 {
     unsigned int id     : 13;
@@ -23,7 +24,7 @@ int Ov002_ResolveRoyalWritOfTaxation(struct Ov002Self *self) {
     if (state == 0x80) {
         if (*(int *)((char *)data_ov002_022cf178 + ((1 - self->b0) & 1) * 0x868) == 0)
             return 0;
-        func_ov002_0226af78(1 - self->b0, 0);
+        Ov002_RequestRandomHandChoice(1 - self->b0, 0);
         return 0x7f;
     }
 

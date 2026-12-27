@@ -1,22 +1,7 @@
-/* Ov002_AiUsesGroundCollapse: helper(1-bit0); bool tail.
- *
- * Variant V2, size 0x28.
- */
+#include "../game/ov002_ai.h"
 
-struct F02291ed8_F2 {
-    unsigned short bit0 : 1;
-    unsigned short pad  : 5;
-    unsigned short tag6 : 6;
-    unsigned short rest : 4;
-};
+extern int Ov002_CountFreeMonsterZones(unsigned int);
 
-struct F02291ed8_Self {
-    unsigned short f0;
-    struct F02291ed8_F2 f2;
-};
-
-extern int Ov002_CountFreeMonsterZones(unsigned int v);
-
-int Ov002_AiUsesGroundCollapse(struct F02291ed8_Self *self) {
-    return Ov002_CountFreeMonsterZones(1 - self->f2.bit0) >= 2;
+int Ov002_AiUsesGroundCollapse(Ov002Effect *effect) {
+    return Ov002_CountFreeMonsterZones(1 - effect->player) >= 2;
 }

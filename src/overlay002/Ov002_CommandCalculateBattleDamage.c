@@ -1,10 +1,10 @@
-/* Ov002_CommandCalculateBattleDamage: reset subsystem 0 (two clears) and zero the ce950 scalar
- * at +2060. */
-#include "ov002_core.h"
-extern void func_ov002_021ab864(int a);
-extern void func_ov002_021ae3f0(int a);
+#include "game/ov002_command.h"
+
+extern void Ov002_RefreshBattleStats(int apply);
+extern void Ov002_CalculateLiveBattleDamage(int apply);
+
 void Ov002_CommandCalculateBattleDamage(void) {
-    func_ov002_021ab864(0);
-    func_ov002_021ae3f0(0);
-    *(int *)(data_ov002_022ce950 + 2060) = 0;
+    Ov002_RefreshBattleStats(0);
+    Ov002_CalculateLiveBattleDamage(0);
+    COMMAND_QUEUE.active = 0;
 }

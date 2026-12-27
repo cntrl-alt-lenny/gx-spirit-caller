@@ -1,6 +1,6 @@
 /* data_020bec58 -- 13-entry bitmask table (52 bytes, 4-aligned).
  *
- * Sole consumer func_0203e3d4.legacy_sp3.c: `data_020bec58[a2]` with a2
+ * Sole consumer DwcAp_StartSearch.legacy_sp3.c: `data_020bec58[a2]` with a2
  * clamped `if (a2 > 12) a2 = 12;` -- computed, register-scaled (lsl #2)
  * stride, bound proven by the clamp itself (13 slots, 0-12) and matching
  * 52/4=13 exactly. All 7 call sites feed a2 from a runtime-loaded field,

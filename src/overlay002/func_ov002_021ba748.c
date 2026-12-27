@@ -1,6 +1,6 @@
 #include "game/ov002_duel.h"
 
-extern s32 Card_HasSameName(s32 a, s32 b);
+extern s32 Card_HasSameName(s32 first, s32 second);
 
 s32 func_ov002_021ba748(s32 side, s32 id)
 {

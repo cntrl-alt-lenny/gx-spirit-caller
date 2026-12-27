@@ -1,4 +1,3 @@
-/* USA: selectedCard[1] is at 0x0220ef08, 0x260 bytes earlier than in EUR. */
 #include "../game/ov004_core.h"
 
 void Ov004_ChooseTradeCard(void) {

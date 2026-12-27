@@ -1,34 +1,32 @@
-/* func_ov002_02295cd0 (ov002): long guard chain over u16@+2 = {b0:1, m5:5}. */
-extern char data_ov002_022cf08c[];
-extern int  Card_GetAttack(int field0);
-extern int  Ov002_PassesAttackRestrictions(int b0, int m5, int one);
-extern int  Ov002_CountInHand(int b0, int code);
-extern int  Ov002_CountFittingSlotsOf(void *p, int v);
-extern int  Ov002_CanStillEnterBattlePhase(int b0);
-extern int  func_ov002_02280870(int b0);
+#include "../game/ov002_ai.h"
 
-struct Ov002Hdr2 {
-    char _p2[2];
-    unsigned short b0 : 1;
-    unsigned short m5 : 5;
-};
+extern int  Card_GetAttack(int id);
+extern int  Ov002_PassesAttackRestrictions(int, int, int mode);
+extern int  Ov002_CountInHand(int, int code);
+extern int  Ov002_CountFittingSlotsOf(void *effect, int player);
+extern int  Ov002_CanStillEnterBattlePhase(int player);
+extern int  Ov002_AiCompareBoards(int player);
 
-int func_ov002_02295cd0(struct Ov002Hdr2 *p) {
-    int a;
+int func_ov002_02295cd0(Ov002Effect *effect) {
+    int attack;
 
-    if (Ov002_CountFittingSlotsOf(p, 1 - p->b0) == 0)
+    if (Ov002_CountFittingSlotsOf(effect, 1 - effect->player) == 0) {
         return 0;
-    if (Ov002_CountInHand(p->b0, 0x18e8) != 0)
+    }
+    if (Ov002_CountInHand(effect->player, 0x18e8) != 0) {
         return 0;
+    }
     {
-        int b0 = p->b0;
-        a = Card_GetAttack(*(unsigned short *)p);
-        if (*(int *)(data_ov002_022cf08c + ((1 - b0) & 1) * 0x868) <= a) {
-            if (Ov002_CanStillEnterBattlePhase(b0) != 0)
+        int player = effect->player;
+        attack = Card_GetAttack(effect->id);
+        if (DUEL.players[(1 - player) & 1].lifePoints <= attack) {
+            if (Ov002_CanStillEnterBattlePhase(player) != 0) {
                 return 1;
+            }
         }
     }
-    if (Ov002_PassesAttackRestrictions(p->b0, p->m5, 1) == 0)
+    if (Ov002_PassesAttackRestrictions(effect->player, effect->slot, 1) == 0) {
         return 1;
-    return func_ov002_02280870(p->b0) <= 0;
+    }
+    return Ov002_AiCompareBoards(effect->player) <= 0;
 }

@@ -9,16 +9,24 @@ typedef struct {
     char data[1];
 } Entry;
 
-extern int WmGetSharedDataAddress(Grid *g, int a1, int a2, int bits);
+extern void *WmGetSharedDataAddress(Grid *grid, int mask, char *data, int bits);
 
-int WM_GetSharedDataAddress(Grid *g, Entry *e, int bits) {
+void *WM_GetSharedDataAddress(Grid *g, Entry *e, int bits) {
     unsigned short mask = e->mask;
     int bit = 1 << bits;
     unsigned short row = e->row;
 
-    if (g == 0) return 0;
-    if (e == 0) return 0;
-    if ((row & bit) == 0) return 0;
-    if ((mask & bit) == 0) return 0;
-    return WmGetSharedDataAddress(g, row, (int)e->data, bits);
+    if (g == 0) {
+        return 0;
+    }
+    if (e == 0) {
+        return 0;
+    }
+    if ((row & bit) == 0) {
+        return 0;
+    }
+    if ((mask & bit) == 0) {
+        return 0;
+    }
+    return WmGetSharedDataAddress(g, row, e->data, bits);
 }

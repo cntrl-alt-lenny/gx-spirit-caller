@@ -6,7 +6,7 @@
 extern void func_0207ced4(void *buf1);
 extern void func_0207cec8(void *buf1, int a0, int a1);
 extern void func_0207cebc(void *buf0, void *buf1);
-extern void func_02054840(void *buf0, int a2);
+extern void func_02054840(void *src, int dst);
 
 typedef struct { char b[0x10]; } Buf0_02054868;   /* sp+0x00 */
 typedef struct { char b[0x58]; } Buf1_02054868;   /* sp+0x10 */

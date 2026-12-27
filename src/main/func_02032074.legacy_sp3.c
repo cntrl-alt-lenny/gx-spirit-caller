@@ -29,7 +29,7 @@
 typedef void *(*alloc_02032074_t)(int size, int align);
 
 extern void *data_0219b2b0;
-extern void func_02031ff0(void *p, alloc_02032074_t alloc, void *q);
+extern void func_02031ff0(void *obj, alloc_02032074_t alloc, void *q);
 
 void func_02032074(void *p, alloc_02032074_t alloc, void *q) {
     if (p == 0) {

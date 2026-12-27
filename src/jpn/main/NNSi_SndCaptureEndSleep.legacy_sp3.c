@@ -16,7 +16,7 @@ typedef struct {
 } data_021a524c_t;
 
 extern data_021a524c_t data_021a516c;
-extern void SND_StartTimer(void *a0, void *a1, unsigned int a2, int a3);
+extern void SND_StartTimer(void *channels, void *capture, unsigned int alarms, int a3);
 
 void NNSi_SndCaptureEndSleep(void) {
     data_021a524c_t *p = &data_021a516c;

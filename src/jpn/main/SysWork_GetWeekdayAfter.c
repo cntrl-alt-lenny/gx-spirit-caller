@@ -1,8 +1,7 @@
-/* SysWork_GetWeekdayAfter: (x + SysWork_GetDay(x)) mod 7 — magic-number divide. */
+#include "../game/system_calls.h"
 
-extern int SysWork_GetDay(void);
+int SysWork_GetWeekdayAfter(int days) {
+    int day = days + SysWork_GetDay();
 
-int SysWork_GetWeekdayAfter(int x) {
-    int y = x + SysWork_GetDay();
-    return y % 7;
+    return day % 7;
 }

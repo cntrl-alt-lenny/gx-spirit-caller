@@ -2,7 +2,8 @@
 #include <nitro/dwc_friend.h>
 #include <nitro/mi.h>
 
-extern void DWCi_Acc_SetFriendKey(void *self, unsigned long long key);
+extern void DWCi_Acc_SetFriendKey(void *entry, unsigned long long key);
+
 void DWC_CreateFriendKeyToken(void *self, unsigned long long key) {
     MI_CpuFill8(self, 0, 12);
     DWCi_Acc_SetFriendKey(self, key);

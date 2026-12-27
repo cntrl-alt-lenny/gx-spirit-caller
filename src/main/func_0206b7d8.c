@@ -7,9 +7,9 @@ typedef struct {
     int field_494;
 } T_0206b7d8;
 
-extern void func_0205407c(int a0, int *out);
+extern void DArray_AppendItem(int self, int *val);
 
 void func_0206b7d8(T_0206b7d8 *p, int a1) {
-    func_0205407c(p->field_4, &a1);
+    DArray_AppendItem(p->field_4, &a1);
     p->callback(p, 0, a1, p->field_494);
 }

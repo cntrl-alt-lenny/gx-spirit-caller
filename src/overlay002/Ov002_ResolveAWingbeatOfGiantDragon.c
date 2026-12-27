@@ -4,19 +4,19 @@ struct Self { unsigned short id; unsigned short bit : 1; unsigned short rest : 1
 struct State { char pad[0x5a8]; int state; };
 extern struct State data_ov002_022ce288;
 
-extern int Ov002_CountFittingSlots(void *self);
-extern void func_ov002_021ae400(int a, int b);
-extern void Ov002_StartSlotSelection(int arg0, int arg1, int arg2);
-extern int func_ov002_0225764c(int arg0, int arg1, int arg2);
+extern int Ov002_CountFittingSlots(void *effect);
+extern void Ov002_ShowPrompt(int player, int text);
+extern void Ov002_StartSlotSelection(int player, int selectionCard, int filter);
+extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_ReturnSlotToHand(int a, int b, int c);
-extern int func_ov002_0220e75c(void *self, int unused1);
+extern int Ov002_ResolveDestroyFittingSlots(void *effect, int unused1);
 int Ov002_ResolveAWingbeatOfGiantDragon(struct Self *self, int arg) {
     switch (data_ov002_022ce288.state) {
     case 0x80:
         if (!Ov002_CountFittingSlots(self)) return 0;
-        func_ov002_021ae400(self->bit, 0x6e);
-        Ov002_StartSlotSelection(self->bit, self->id, (int)func_ov002_0225764c);
+        Ov002_ShowPrompt(self->bit, 0x6e);
+        Ov002_StartSlotSelection(self->bit, self->id, (int)Ov002_EffectStillFitsSlot);
         return 0x7f;
     case 0x7f:
         if (Ov002_IsTargetPicked()) {
@@ -26,7 +26,7 @@ int Ov002_ResolveAWingbeatOfGiantDragon(struct Self *self, int arg) {
         return 0x80;
     case 0x7e:
         self->flag = 1;
-        func_ov002_0220e75c(self, arg);
+        Ov002_ResolveDestroyFittingSlots(self, arg);
         return 0;
     }
     return 0;

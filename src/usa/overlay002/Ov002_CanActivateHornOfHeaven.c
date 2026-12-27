@@ -17,7 +17,7 @@ struct F02201564_Self {
     unsigned int f14_hi : 18;
 };
 
-extern int Ov002_CountTributableMonstersExcept(unsigned int bit0, int key);
+extern int Ov002_CountTributableMonstersExcept(unsigned int self, int excludeKey);
 
 int Ov002_CanActivateHornOfHeaven(struct F02201564_Self *self, int arg) {
     Ov002Slot *p;

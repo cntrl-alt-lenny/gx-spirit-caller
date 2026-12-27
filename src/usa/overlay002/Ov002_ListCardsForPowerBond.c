@@ -1,12 +1,13 @@
+#include "game/ov002_areas.h"
 #include "ov002_core.h"
 
 extern int Card_GetType(int id);
 extern int func_ov002_021ca310(int player, int id);
-extern int func_ov002_0223ba38(int player, int id);
+extern int Ov002_CanFuseFromHandOrField(int player, int id);
 
 /* Ov002_ListCardsForPowerBond: scan player's 0x3a0 id-array (bounded by the
  * data_ov002_022cf0a4 count); for each entry whose Card_GetType kind == 7
- * and passes the func_ov002_021ca310 / func_ov002_0223ba38 gates, fire
+ * and passes the func_ov002_021ca310 / Ov002_CanFuseFromHandOrField gates, fire
  * Ov002_AddToCardList(player, 12, i). */
 void Ov002_ListCardsForPowerBond(int player, int unused1, int unused2) {
     unsigned int count =
@@ -19,8 +20,8 @@ void Ov002_ListCardsForPowerBond(int player, int unused1, int unused2) {
             int id = arr[i].id;
             if (Card_GetType(id) == 7) {
                 if (func_ov002_021ca310(player, id) != 0) {
-                    if (func_ov002_0223ba38(player, id) != 0) {
-                        Ov002_AddToCardList(player, 12, i);
+                    if (Ov002_CanFuseFromHandOrField(player, id) != 0) {
+                        Ov002_AddToCardList(player, EXTRA_DECK, i);
                     }
                 }
             }

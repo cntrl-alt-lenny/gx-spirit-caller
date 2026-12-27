@@ -1,27 +1,28 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_battle.h"
 
-extern char gOv002_Battle[];
+extern u32 gOv002_SavedTargetCopies[]; /* Saved target copies. */
+extern u32 gOv002_SavedTargetCounts[]; /* Saved record counts. */
 
-extern unsigned int gOv002_SavedTargetCopies[];
-extern unsigned int gOv002_SavedTargetCounts[];
-
+/* Once damage starts, changes to unselected targets no longer matter. */
 int Ov002_HaveBattleParticipantsChanged(void) {
-    unsigned int rowVal;
-    unsigned int computed;
-    unsigned int tableVal;
-    int index;
-    Ov002Slot *row;
-    row = &data_ov002_022cf16c.players[*(int *)gOv002_Battle & 1].slots[*(int *)(gOv002_Battle + 0x1c)];
-    computed = row->card.index * 2 + row->card.player;
-    if (*(unsigned int *)(gOv002_Battle + 0xec) != computed ||
-        *(unsigned int *)(gOv002_Battle + 0xf0) != ((unsigned int)*(u16 *)&data_ov002_022cf16c.records[*(unsigned int *)(gOv002_Battle + 0xec)] << 17) >> 30)
+    u32 copy;
+    int target;
+    Ov002Slot *slot;
+
+    slot = &DUEL.players[BATTLE.player & 1].slots[BATTLE.slot];
+    copy = COPY(slot->card);
+    if (BATTLE.snapshot.attackerCopy != copy ||
+        BATTLE.snapshot.attackerCount != DUEL.records[BATTLE.snapshot.attackerCopy].count) {
         return 1;
-    if (*(int *)(gOv002_Battle + 8) == 0) {
-        index = *(int *)(gOv002_Battle + 0x20);
-        row = &data_ov002_022cf16c.players[*(int *)(gOv002_Battle + 4) & 1].slots[index];
-        if (gOv002_SavedTargetCopies[index] != row->card.index * 2 + row->card.player ||
-            gOv002_SavedTargetCounts[index] != ((unsigned int)*(u16 *)&data_ov002_022cf16c.records[gOv002_SavedTargetCopies[index]] << 17) >> 30)
+    }
+    if (BATTLE.direct == 0) {
+        target = BATTLE.otherSlot;
+        slot = &DUEL.players[BATTLE.other & 1].slots[target];
+        if (gOv002_SavedTargetCopies[target] != COPY(slot->card) ||
+            gOv002_SavedTargetCounts[target] !=
+                DUEL.records[gOv002_SavedTargetCopies[target]].count) {
             return 1;
+        }
     }
     return 0;
 }

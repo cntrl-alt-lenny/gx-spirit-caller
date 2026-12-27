@@ -1,11 +1,11 @@
 /* func_0206b47c: look up the singleton's entry for p1, soft-assert if
  * not found, else decrement its refcount; once it hits zero, tear it
- * down via func_020544c8. */
+ * down via GsHash_DeleteItem. */
 
 extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
-extern void *func_02068c08(void *unused);
-extern void *func_0205442c(void *handle, int *outparam);
-extern int func_020544c8(void *handle, int *outparam);
+extern void *GsServer_GetStringTable(void *unused);
+extern void *GsHash_FindItem(void *self, int *key);
+extern int GsHash_DeleteItem(void *self, int *value);
 extern char data_02101e3c[];
 extern char data_02101db0[];
 
@@ -19,7 +19,7 @@ void func_0206b47c(void *self, int p1) {
     Result0206b47c *result;
 
     local[0] = p1;
-    result = func_0205442c(func_02068c08(self), local);
+    result = GsHash_FindItem(GsServer_GetStringTable(self), local);
 
     if (result == 0) {
         Assert_Fail(data_02101e3c, data_02101db0, 0, 0xf4);
@@ -29,5 +29,5 @@ void func_0206b47c(void *self, int p1) {
     result->f4 -= 1;
     if (result->f4 != 0) return;
 
-    func_020544c8(func_02068c08(self), local);
+    GsHash_DeleteItem(GsServer_GetStringTable(self), local);
 }

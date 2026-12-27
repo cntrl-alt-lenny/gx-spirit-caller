@@ -1,49 +1,53 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_turn.h"
+#include "game/ov002_battle.h"
+#include "game/card_ids.h"
 
-typedef struct {
-    u32 id:13;
-    u32 flag:1;
-    u32 pad:8;
-    u32 value:8;
-    u32 rest:2;
-    u32 other;
-    u16 active;
-    u16 pad2;
-    u32 tail[2];
-} Entry;
-typedef struct { unsigned char pad[0x30]; Entry entries[5]; unsigned char tail[0x7d4]; } Player;
+enum { ARMED_DRAGON_LV3 = 0x17d9 };
 
-extern int Ov002_GetSlotCardId(int a, int b);
-extern int func_ov002_021e30b4(int arg0, int arg1, int arg2);
-int func_ov002_02267644(u32 a) {
-    u32 i = data_ov002_022cf16c.scanIndex;
-    Player *p;
+extern int Ov002_GetSlotCardId(int player, int slot);
+extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
+
+int func_ov002_02267644(u32 turnPlayer) {
+    u32 slot = DUEL.scanIndex;
+    Ov002Player *row;
     int id;
     u32 offset;
     u32 stride;
     u32 base;
-    if (i < 5) {
-        stride = 0x868;
-        base = (u32)&data_ov002_022cf16c.players[0];
-        offset = stride * (a & 1);
-        p = (Player *)(offset + base);
+    if (slot < MONSTER_SLOTS) {
+        stride = sizeof(Ov002Player);
+        base = (u32)&DUEL.players[0];
+        offset = stride * (turnPlayer & 1);
+        row = (Ov002Player *)(offset + base);
         do {
-            id = Ov002_GetSlotCardId(a, i);
+            id = Ov002_GetSlotCardId(turnPlayer, slot);
             switch (id) {
-            case 0x17d1: case 0x17d5: case 0x17d9:
-            case 0x1812: case 0x1814: case 0x1817:
-            case 0x1822: case 0x185e: case 0x1ad6:
-            case 0x1ad7: case 0x1adc: case 0x1add:
-                if (p->entries[i].active != 0) {
-                    func_ov002_021e30b4(((u32)a << 31 & 0x80000000) | 0x04200000 | ((i << 16) & 0x1f0000) | (u16)id,
-                        (u16)(p->entries[i].flag + (p->entries[i].value << 1)), 0);
-                    data_ov002_022cf16c.scanIndex++;
+            case 0x17d1:
+            case 0x17d5:
+            case ARMED_DRAGON_LV3:
+            case SILENT_SWORDSMAN_LV3:
+            case SILENT_SWORDSMAN_LV5:
+            case SILENT_MAGICIAN_LV4:
+            case 0x1822:
+            case 0x185e:
+            case 0x1ad6:
+            case 0x1ad7:
+            case 0x1adc:
+            case 0x1add:
+                if (row->slots[slot].faceUp != 0) {
+                    Ov002_TryTriggerEffect(((u32)turnPlayer << 31 & 0x80000000) |
+                                                   TRIGGER_BITS(EVENT_STANDBY) |
+                                                   ((slot << 16) & 0x1f0000) | (u16)id,
+                            (u16)(row->slots[slot].card.player +
+                                    (row->slots[slot].card.index << 1)),
+                            0);
+                    DUEL.scanIndex++;
                     return 0;
                 }
                 break;
             }
-            i = ++data_ov002_022cf16c.scanIndex;
-        } while (i < 5);
+            slot = ++DUEL.scanIndex;
+        } while (slot < MONSTER_SLOTS);
     }
     return 1;
 }

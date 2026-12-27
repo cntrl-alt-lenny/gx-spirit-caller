@@ -1,8 +1,8 @@
 #include "game/ov010_core.h"
 
-extern void CardText_Init(int layer1, int layer2);     /* sets main's card page up */
-extern void CardText_SetCard(int card);                   /* chooses the card */
-extern void *Card_LoadTexture128(int card);                  /* loads its picture */
+extern void CardText_Init(int background, int foreground);     /* sets main's card page up */
+extern void CardText_SetCard(int id);                   /* chooses the card */
+extern void *Card_LoadTexture128(int id);                  /* loads its picture */
 
 /* Starts main's page with the text of a card and unpacks the picture of the card. */
 int Ov010_ShowCard(int card) {

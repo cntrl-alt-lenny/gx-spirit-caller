@@ -3,8 +3,8 @@
 #define STYLUS_STOP_MASK 4
 
 extern void TP_RequestAutoSamplingStopAsync(void);
-extern void TP_WaitBusy(int commands);
-extern u32 TP_CheckError(u32 commands);
+extern void TP_WaitBusy(int mask);
+extern u32 TP_CheckError(u32 mask);
 
 void Ov004_EndInput(void) {
     do {

@@ -24,6 +24,7 @@ void SND_AssignWaveArc(Obj *o, int i, Node *t) {
     Slot *slot;
     Node *head;
     Node *n;
+
     func_020951f0();
     head = o->slot[i].head;
     if (head != 0) {
@@ -40,7 +41,10 @@ void SND_AssignWaveArc(Obj *o, int i, Node *t) {
             if (n != 0) {
                 do {
                     Node *nx = n->next;
-                    if ((Node *)slot == nx) break;
+
+                    if ((Node *)slot == nx) {
+                        break;
+                    }
                     n = nx;
                 } while (n != 0);
             }
@@ -50,6 +54,7 @@ void SND_AssignWaveArc(Obj *o, int i, Node *t) {
     }
     {
         void *old = t->link;
+
         t->link = &o->slot[i];
         o->slot[i].tail = old;
         o->slot[i].head = t;

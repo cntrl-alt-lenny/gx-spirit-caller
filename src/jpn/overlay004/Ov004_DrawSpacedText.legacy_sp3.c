@@ -12,7 +12,7 @@ typedef struct {
 } CharWidths;
 
 extern u16 NNS_G2dFontFindGlyphIndex(Font *font, u32 key);
-extern void *NNS_G2dFontGetCharWidthsFromIndex(Font *font, u32 index);
+extern void *NNS_G2dFontGetCharWidthsFromIndex(Font *font, u32 key);
 
 static inline CharWidths *GetWidths(Font *font, u16 character) {
     u16 index = NNS_G2dFontFindGlyphIndex(font, character);

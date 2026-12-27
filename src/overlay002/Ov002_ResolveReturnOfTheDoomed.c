@@ -1,9 +1,11 @@
-extern void func_ov002_021ae400(unsigned int a0, int a1);
-extern void Ov002_OpenCardList(unsigned int a0, int a1, unsigned short a2, int a3);
+#include "game/ov002_choice_ids.h"
+
+extern void Ov002_ShowPrompt(unsigned int player, int text);
+extern void Ov002_OpenCardList(unsigned int player, int mode, unsigned short card, int filter);
 extern int Ov002_GetChosenListCard(void);
-extern int func_ov002_021d7d0c(void *a0, unsigned int a1, int a2);
-extern void Ov002_AddPlayerEffect(unsigned int a0, unsigned short a1, int a2, int a3);
-extern int Ov002_ListCards(unsigned int a0, unsigned short a1, int a2);
+extern int func_ov002_021d7d0c(void *self, unsigned int player, int card);
+extern void Ov002_AddPlayerEffect(unsigned int player, unsigned short a1, int a2, int a3);
+extern int Ov002_ListCards(unsigned int player, unsigned short card, int filter);
 extern char data_ov002_022ce288[];
 extern char data_ov002_022d016c[];
 
@@ -20,10 +22,11 @@ int Ov002_ResolveReturnOfTheDoomed(void *arg0) {
         if (Ov002_ListCards((unsigned int)(*(unsigned short *)((char *)arg0 + 2) << 0x1F) >> 0x1F, *(unsigned short *)((char *)arg0 + 0), 0) == 0) {
             return 0;
         }
-        func_ov002_021ae400((unsigned int)(*(unsigned short *)((char *)arg0 + 2) << 0x1F) >> 0x1F, 0x4D);
+        Ov002_ShowPrompt((unsigned int)(*(unsigned short *)((char *)arg0 + 2) << 0x1F) >> 0x1F, 0x4D);
         return 0x7F;
     case 0x7F:
-        Ov002_OpenCardList((unsigned int)(*(unsigned short *)((char *)arg0 + 2) << 0x1F) >> 0x1F, 6, *(unsigned short *)((char *)arg0 + 0), 0);
+        Ov002_OpenCardList((unsigned int)(*(unsigned short *)((char *)arg0 + 2) << 0x1F) >> 0x1F,
+                LIST_CHOOSE_ONE, *(unsigned short *)((char *)arg0 + 0), 0);
         return 0x7E;
     case 0x7E:
         func_ov002_021d7d0c(arg0, (unsigned int)(*(unsigned short *)((char *)arg0 + 2) << 0x1F) >> 0x1F, Ov002_GetChosenListCard());

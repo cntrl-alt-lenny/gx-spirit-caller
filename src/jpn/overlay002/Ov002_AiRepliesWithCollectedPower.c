@@ -1,16 +1,21 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_ai.h"
 
-struct Self { char pad[2]; u16 player:1; };
+extern int Ov002_CountFittingSlotsOf(int effect, int player);
+extern int Ov002_IsEquipCardAt(int player, int slot, int id);
 
-extern int Ov002_CountFittingSlotsOf(int a, int b);
-extern int Ov002_IsEquipCardAt(int player, int idx, int id);
-int Ov002_AiRepliesWithCollectedPower(struct Self *self) {
+int Ov002_AiRepliesWithCollectedPower(Ov002Effect *effect) {
     int i;
-    if (Ov002_CountFittingSlotsOf((int)self, self->player) == 0) return 0;
-    for (i = 5; i < 10; i++) {
-        int player = 1 - self->player;
-        if (data_ov002_022cf08c.players[player & 1].slots[i].card.id != 0 && data_ov002_022cf08c.players[player & 1].slots[i].active != 0) {
-            if (Ov002_IsEquipCardAt(player, i, data_ov002_022cf08c.players[player & 1].slots[i].card.id) != 0) return 1;
+
+    if (Ov002_CountFittingSlotsOf((int)effect, effect->player) == 0) {
+        return 0;
+    }
+    for (i = FIRST_BACK_ROW; i < FIELD_SLOT; i++) {
+        int player = 1 - effect->player;
+        if (DUEL.players[player & 1].slots[i].card.id != 0 && DUEL.players[player &
+                1].slots[i].faceUp != 0) {
+            if (Ov002_IsEquipCardAt(player, i, DUEL.players[player & 1].slots[i].card.id) != 0) {
+                return 1;
+            }
         }
     }
     return 0;

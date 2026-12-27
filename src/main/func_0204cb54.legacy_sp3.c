@@ -1,10 +1,10 @@
 extern void *DwcMatch_GetWork(void);
 extern void func_0204bd8c(void);
-extern void DwcMatch_Fail(int a, int b);
-extern void func_02065788(int a);
+extern void DwcMatch_Fail(int kind, int detail);
+extern void GsNat_CancelNegotiation(int a);
 extern void func_0204bf00(void);
-extern void DwcMatch_SetState(int a);
-extern int func_0204ce90(int a);
+extern void DwcMatch_SetState(int state);
+extern int func_0204ce90(void *a);
 
 int func_0204cb54(int unused0) {
     int ret = 1;
@@ -25,7 +25,7 @@ mainwork:
     *(unsigned char *)((char *)p + 0x14) = *(unsigned char *)((char *)DwcMatch_GetWork() + 0xd);
     *(int *)((char *)DwcMatch_GetWork() + 0x208) = 0;
     if (*(int *)((char *)DwcMatch_GetWork() + 0x19c) != 0) {
-        func_02065788(*(int *)((char *)DwcMatch_GetWork() + 0x19c));
+        GsNat_CancelNegotiation(*(int *)((char *)DwcMatch_GetWork() + 0x19c));
         *(int *)((char *)DwcMatch_GetWork() + 0x19c) = 0;
     }
     if (*(unsigned char *)((char *)DwcMatch_GetWork() + 0xd) != 0) {

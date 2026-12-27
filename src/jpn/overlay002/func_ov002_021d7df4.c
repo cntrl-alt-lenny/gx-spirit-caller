@@ -1,11 +1,13 @@
+#include "game/ov002_command_ids.h"
+
 #include "../game/ov002_duel.h"
 
 struct SlotId { u32 id:13; u32 flag13:1; u32 pad:8; u32 val8:8; u32 pad30:2; };
 struct State { u16 pad; u16 player:1; u16 rest:15; };
 extern int Ov002_FindInRemoved(u32 a, u32 b);
-extern int Card_IsFusion(int unused0);
-extern void Ov002_QueueCommand(u16 a0, u16 a1, u16 a2, u16 a3);
-extern void Ov002_QueueShowHandCard(int arg0, int arg1);
+extern int Card_IsFusion(int id);
+extern void Ov002_QueueCommand(u16 command, u16 a1, u16 a2, u16 a3);
+extern void Ov002_QueueShowHandCard(int player, int copy);
 struct PlayerData { u32 value; char rest[0x864]; };
 
 int func_ov002_021d7df4(struct State *self, u32 player, struct SlotId *slot) {
@@ -25,7 +27,7 @@ int func_ov002_021d7df4(struct State *self, u32 player, struct SlotId *slot) {
         composite = slot->flag13 + (slot->val8 << 1);
         p1 = (u16)(((composite << 22) >> 16) | (flag | 0x1e));
         p2 = (u16)((flag | ((kind << 27) >> 26)) | ((value << 22) >> 16));
-        Ov002_QueueCommand(0x3f, p1, p2, different);
+        Ov002_QueueCommand(DUEL_CMD_MOVE_COPY, p1, p2, different);
         if (Card_IsFusion(slot->id) == 0)
             Ov002_QueueShowHandCard(self->player, slot->flag13 + (slot->val8 << 1));
         return 1;

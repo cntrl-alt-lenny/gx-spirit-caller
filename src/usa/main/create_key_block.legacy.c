@@ -1,24 +1,46 @@
 #include <nitro/cps_hash.h>
 
-typedef struct { unsigned char pad[0x14]; unsigned int count_hi, count_lo; unsigned char buf[64]; } ShaCtx;
-typedef struct { unsigned char pad[0x10]; unsigned int count_lo, count_hi; unsigned char buf[64]; } MdCtx;
-extern void CPSi_rc4_init(void *dst, unsigned char *key, int len);
+typedef struct {
+    unsigned char pad[0x14];
+    unsigned int count_hi, count_lo;
+    unsigned char buf[64];
+} ShaCtx;
+
+typedef struct {
+    unsigned char pad[0x10];
+    unsigned int count_lo, count_hi;
+    unsigned char buf[64];
+} MdCtx;
+
+extern void CPSi_rc4_init(void *ctx, unsigned char *key, int length);
+
 void create_key_block(unsigned char *self) {
     int a, b, c;
     int total;
     int i, j, offset;
     unsigned char buf[21];
     unsigned char *ctx;
+
     switch (*(unsigned short *)(self + 0x32)) {
-    case 4: a = 16; b = 16; c = 0; break;
-    case 5: a = 20; b = 16; c = 0; break;
+    case 4:
+        a = 16;
+        b = 16;
+        c = 0;
+        break;
+    case 5:
+        a = 20;
+        b = 16;
+        c = 0;
+        break;
     }
     total = (a + b + c) * 2;
     for (i = 0; i * 16 < total; i++) {
         ctx = self + 0x348;
         CPSi_sha1_init((unsigned int *)ctx);
         buf[0] = i + 0x41;
-        for (j = 0; j < i + 1; j++) CPSi_sha1_calc((ShaCtx *)ctx, buf, 1);
+        for (j = 0; j < i + 1; j++) {
+            CPSi_sha1_calc((ShaCtx *)ctx, buf, 1);
+        }
         CPSi_sha1_calc((ShaCtx *)ctx, self, 0x30);
         CPSi_sha1_calc((ShaCtx *)ctx, self + 0x54, 0x20);
         CPSi_sha1_calc((ShaCtx *)ctx, self + 0x34, 0x20);
@@ -43,4 +65,3 @@ void create_key_block(unsigned char *self) {
     CPSi_rc4_init(self + 0x1e0, *(unsigned char **)(self + 0x1d8), 16);
     CPSi_rc4_init(self + 0xc8, *(unsigned char **)(self + 0xc0), 16);
 }
-

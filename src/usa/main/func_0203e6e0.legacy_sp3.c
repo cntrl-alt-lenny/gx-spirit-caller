@@ -13,8 +13,8 @@ typedef struct {
  unsigned char count;
 } Game;
 extern u64 _ll_udiv(u64, u64);
-extern int func_0203e4f0(Game *, int);
-extern void func_0203e384(int, int, int, int);
+extern int func_0203e4f0(Game *, int state);
+extern void DwcAp_StartSearch(int, int, int, int);
 int func_0203e6e0(Game *g) {
  if (_ll_udiv((OS_GetTick() - g->time) << 6, 0x82ea) >= 150 || g->flags[g->index].done == 1) {
   g->flags[g->index].done = 1;
@@ -27,7 +27,7 @@ int func_0203e6e0(Game *g) {
    return func_0203e4f0(g, 4);
   }
   g->time = OS_GetTick();
-  func_0203e384((int)((char *)g + 0x474 + g->index * 0xc0), (int)((char *)g + 0x47c + g->index * 0xc0), *(unsigned short *)((char *)g + 0x4a6 + g->index * 0xc0) - 1, 0x300000);
+  DwcAp_StartSearch((int)((char *)g + 0x474 + g->index * 0xc0), (int)((char *)g + 0x47c + g->index * 0xc0), *(unsigned short *)((char *)g + 0x4a6 + g->index * 0xc0) - 1, 0x300000);
  }
  return 4;
 }

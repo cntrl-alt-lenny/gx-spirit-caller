@@ -1,102 +1,77 @@
-/* GraphicsLoad_LoadPalette: gate on arg0->field10/an embedded 3-bit signed field
- * of arg0->field18, resolve a count (arg0->field20, or arg1->field8*2
- * as a fallback), forward it to DC_FlushRange(&arg1[0xc], count), then
- * dispatch on arg0->field14's low 4-bit "kind" bitfield into 4 near-
- * identical groups -- each checks the field14 bit-4 flag: if SET, a
- * 3-call sequence (middle call gets an extra hibits<<13 term added to
- * pos); if CLEAR, a single fallback call.
- */
-#include <nitro/gx_load.h>
+#include "game/graphics_file.h"
+
 #include <nitro/os_cache.h>
 
 extern void func_0208f1c4(void);
 extern void func_0208f284(void);
 extern void func_0208f2a8(void);
 extern void func_0208f368(void);
-extern void func_0208f38c(void);
 extern void GX_EndLoadBGExtPltt(void);
-extern void GX_LoadBGExtPltt(void *a, int b, int c);
+extern void GX_LoadBGExtPltt(void *src, int offset, int size);
 extern void GX_BeginLoadBGExtPltt(void);
 
-struct F14Bits {
-    unsigned short kind : 4;
-    unsigned short flag4 : 1;
-    unsigned short rest : 11;
-};
-
-struct F0201d778 {
-    char _pad0[0x10];
-    short field10;          /* 0x10 */
-    char _pad1[2];
-    struct F14Bits field14;  /* 0x14 */
-    char _pad2[2];
-    int field18;               /* 0x18 */
-    char _pad3[4];
-    int field20;                  /* 0x20 */
-};
-
-int GraphicsLoad_LoadPalette(struct F0201d778 *arg0, char *arg1)
-{
+int GraphicsLoad_LoadPalette(BackgroundLoad *load, PaletteBlock *palette) {
     int count;
-    int hibits;
+    int slot;
 
-    if (arg0->field20 == 0) {
-        count = *(int *)(arg1 + 8) << 1;
+    /* A non-zero override gives the byte count, and slots 4 to 7 are negative. */
+    if (load->unk20 == 0) {
+        count = palette->count << 1;
     } else {
-        count = arg0->field20;
+        count = load->unk20;
     }
-    hibits = (arg0->field18 << 15) >> 29;
+    slot = (load->placement << 15) >> 29;
 
-    if (arg0->field10 < 0 || hibits < 0) {
+    if (load->paletteOffset < 0 || slot < 0) {
         return 0;
     }
     if (count == 0) {
         return 0;
     }
 
-    DC_FlushRange(arg1 + 0xc, count);
+    DC_FlushRange(palette->colours, count);
 
-    switch (arg0->field14.kind) {
-    case 4:
-        if (arg0->field14.flag4 != 0) {
+    switch (load->layer) {
+    case LAYER_OBJ:
+        if (load->useExtendedPalette != 0) {
             GX_BeginLoadOBJExtPltt();
-            GX_LoadOBJExtPltt(arg1 + 0xc, arg0->field10 + (hibits << 13), count);
+            GX_LoadOBJExtPltt(palette->colours, load->paletteOffset + (slot << 13), count);
             func_0208f38c();
         } else {
-            GX_LoadOBJPltt(arg1 + 0xc, arg0->field10, count);
+            GX_LoadOBJPltt(palette->colours, load->paletteOffset, count);
         }
         break;
-    case 9:
-        if (arg0->field14.flag4 != 0) {
+    case LAYER_DB_OBJ:
+        if (load->useExtendedPalette != 0) {
             func_0208f284();
-            GXS_LoadOBJExtPltt(arg1 + 0xc, arg0->field10 + (hibits << 13), count);
+            GXS_LoadOBJExtPltt(palette->colours, load->paletteOffset + (slot << 13), count);
             func_0208f1c4();
         } else {
-            GXS_LoadOBJPltt(arg1 + 0xc, arg0->field10, count);
+            GXS_LoadOBJPltt(palette->colours, load->paletteOffset, count);
         }
         break;
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-        if (arg0->field14.flag4 != 0) {
+    case LAYER_BG0:
+    case LAYER_BG1:
+    case LAYER_BG2:
+    case LAYER_BG3:
+        if (load->useExtendedPalette != 0) {
             GX_BeginLoadBGExtPltt();
-            GX_LoadBGExtPltt(arg1 + 0xc, arg0->field10 + (hibits << 13), count);
+            GX_LoadBGExtPltt(palette->colours, load->paletteOffset + (slot << 13), count);
             GX_EndLoadBGExtPltt();
         } else {
-            GX_LoadBGPltt(arg1 + 0xc, arg0->field10, count);
+            GX_LoadBGPltt(palette->colours, load->paletteOffset, count);
         }
         break;
-    case 5:
-    case 6:
-    case 7:
-    case 8:
-        if (arg0->field14.flag4 != 0) {
+    case LAYER_DB_BG0:
+    case LAYER_DB_BG1:
+    case LAYER_DB_BG2:
+    case LAYER_DB_BG3:
+        if (load->useExtendedPalette != 0) {
             func_0208f368();
-            GXS_LoadBGExtPltt(arg1 + 0xc, arg0->field10 + (hibits << 13), count);
+            GXS_LoadBGExtPltt(palette->colours, load->paletteOffset + (slot << 13), count);
             func_0208f2a8();
         } else {
-            GXS_LoadBGPltt(arg1 + 0xc, arg0->field10, count);
+            GXS_LoadBGPltt(palette->colours, load->paletteOffset, count);
         }
         break;
     default:

@@ -32,30 +32,41 @@ through a hidden first parameter looks like a fault in both ways and is none.
 
 The ledger `docs/ledger/call-mismatches.tsv` has one line for each kind,
 function and calling (or declaring) file, with a reason. The kinds after
-"declared" are not in it: `--list` prints them. `--write` renews the lines of the regions
-it reads and keeps the reason of each line that is still there; a new line gets
+"declared" are not in it: `--list` prints them. `--write` renews EUR only
+and keeps the reason of each line that is still there; a new line gets
 "not read yet". A reason that starts with "original:" says that the original
 game really does this, or that it is no fault. Lines of the kind "unproved" are
-written by hand and stay: only our definition says that the function gives a
-result, and `void` would give the same bytes.
-Plain Python 3.9+: no ROM, no build.
+written by hand. Only their definition and file can be checked automatically.
+
+`--check` compares EUR with the ledger in both directions. USA and JPN still
+have hundreds of differences fixed in EUR. Instead of two more ledgers, scan
+each port at the merge base with origin/main and reject additions to that
+port. This also covers calls carried over from EUR under other names.
+`--base REF` selects the merge base with REF and checks the entire ledger for
+growth too, even when checking just one region. Reasons may be edited.
+Plain Python 3.9+ and local git: no ROM, no build.
 
 Usage:
-    python tools/check_call_mismatches.py [--version eur] [--list] [--write]
+    python tools/check_call_mismatches.py [--version eur] [--list] [--write | --check [--base origin/main]]
 
-Exit codes: 0 always, whatever it finds (this is a list to work from, not yet a
-check), 2 a missing folder or an unreadable ledger.
+Exit codes: 0 clean or reporting only, 1 check failed, 2 input or git error.
 """
 from __future__ import annotations
 
 import argparse
 import bisect
 import collections
+import hashlib
 import re
+import subprocess
 import sys
+import time
 from collections.abc import Iterator
 from pathlib import Path
 from typing import NamedTuple
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import baseline_renames as renames  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 LEDGER = Path("docs") / "ledger" / "call-mismatches.tsv"
@@ -67,6 +78,7 @@ DECLARATIONS = ("declared", "parameters", "open list", "no result", "type", "poi
 KINDS = CALLS + DECLARATIONS
 IN_LEDGER = (*CALLS, "declared")
 BY_HAND = "unproved"
+Key = tuple[str, str, str, str]
 
 _BLANK_RE = re.compile(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'', re.S)
 _DIRECTIVE_RE = re.compile(r"(?m)^[ \t]*#(?:[^\n]*\\\r?\n)*[^\n]*")
@@ -269,10 +281,12 @@ def declarations(text: str) -> Iterator[Declaration]:
 
 
 def wrong_declaration(item: Declaration, target: Definition, names: dict[str, str] | None = None,
-                      target_names: dict[str, str] | None = None) -> Iterator[str]:
+                      target_names: dict[str, str] | None = None, *, ledger_only: bool = False) -> Iterator[str]:
     """What a declaration says that is not so. `names`: the type names that its file and that of the definition know."""
     if target.result == "void" and item.result != "void":
         yield "declared"
+    if ledger_only:
+        return
     if target.result != "void" and item.result == "void":
         yield "no result"
     pairs = [(item.result, target.result)]
@@ -293,12 +307,15 @@ def wrong_declaration(item: Declaration, target: Definition, names: dict[str, st
         yield "pointer"
 
 
-def mismatches(sources: dict[str, str]) -> Iterator[Mismatch]:
+def mismatches(sources: dict[str, str], *, ledger_only: bool = False,
+               manual: set[Key] | None = None) -> Iterator[Mismatch]:
     """Every call and declaration that does not fit. `sources`: file name to blanked text."""
     found, local = definitions(sources)
-    names = {file: typedefs(text) for file, text in sources.items()}
+    if manual is not None:
+        manual.update((BY_HAND, name, d.file, d.file) for name, d in found.items())
+    names = {} if ledger_only else {file: typedefs(text) for file, text in sources.items()}
     shared: dict[str, str] = {}
-    for file in sources:
+    for file in names:
         if file.endswith(".h"):
             for name, base in names[file].items():
                 # two headers that disagree: not known
@@ -309,7 +326,8 @@ def mismatches(sources: dict[str, str]) -> Iterator[Mismatch]:
             if item.function in found and item.function not in local[file]:
                 line = text.count("\n", 0, item.start) + 1
                 target = found[item.function]
-                for kind in wrong_declaration(item, target, names[file], names[target.file]):
+                for kind in wrong_declaration(item, target, names.get(file), names.get(target.file),
+                                              ledger_only=ledger_only):
                     yield Mismatch(kind, item.function, target.file, file, line)
         braces = [m.start() for m in re.finditer(r"[{}]", text)]
         depth = [0]
@@ -348,37 +366,156 @@ def region_of(file: str) -> str:
     return match[1] if match else "eur"
 
 
-def read_sources(root: Path, region: str) -> dict[str, str]:
+def source_files(root: Path, region: str) -> dict[str, bytes]:
     """The C and C++ files and headers of a region, with libs/, which all regions share, and with
     include/ for EUR: its names are the EUR ones."""
     top = root / "src" if region == "eur" else root / "src" / region
     if not top.is_dir():
         raise FileNotFoundError(f"{top} is missing")
     sources = {}
-    headers = []
     for folder in (top, root / "libs", *([root / "include"] if region == "eur" else [])):
         for path in sorted(folder.rglob("*.[ch]*")):
             name = path.relative_to(root).as_posix()
             if path.suffix in (".c", ".cpp", ".h") and (folder != top or region_of(name) == region):
-                text = path.read_text(encoding="utf-8", errors="replace")
-                sources[name] = blank(text)
-                if path.suffix == ".h":
-                    headers.append(text)
+                sources[name] = path.read_bytes()
+    return sources
+
+
+def prepare(files: dict[str, bytes]) -> dict[str, str]:
+    headers = []
+    sources = {}
+    for name, raw in files.items():
+        text = raw.decode("utf-8", errors="replace").replace("\r\n", "\n")
+        sources[name] = blank(text)
+        if name.endswith(".h"):
+            headers.append(text)
     if lists := list_macros(headers):
         names = re.compile(r"\b(?:" + "|".join(lists) + r")\b")
         sources = {name: names.sub(lambda m: lists[m[0]], text) for name, text in sources.items()}
     return sources
 
 
-def read_ledger(path: Path) -> dict[tuple[str, str, str, str], str]:
+def read_sources(root: Path, region: str) -> dict[str, str]:
+    return prepare(source_files(root, region))
+
+
+def git(root: Path, *args: str, data: bytes = b"") -> bytes:
+    return subprocess.run(["git", *args], cwd=root, input=data, capture_output=True, check=True).stdout
+
+
+def port_sources_at(root: Path, region: str, commit: str, files: dict[str, bytes]) -> dict[str, str]:
+    """Read the port and shared libraries without a checkout. Reuse byte-identical
+    files to avoid unpacking thousands of blobs on every run."""
+    tree = git(root, "ls-tree", "-rz", commit, f"src/{region}", "libs")
+    before = {}
+    needed = {}
+    for entry in tree.split(b"\0"):
+        if not entry.endswith((b".h", b".c", b".cpp")):
+            continue
+        info, path = entry.split(b"\t", 1)
+        name, oid = path.decode(), info.split()[2]
+        raw = files.get(name)
+        if raw is not None and hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest().encode() == oid:
+            before[name] = raw
+        else:
+            needed[name] = oid
+    if needed:
+        out = git(root, "cat-file", "--batch", data=b"".join(oid + b"\n" for oid in needed.values()))
+        at = 0
+        for name, oid in needed.items():
+            end = out.index(b"\n", at)
+            actual, kind, size = out[at:end].split()
+            at = end + 1 + int(size)
+            if actual != oid or kind != b"blob" or out[at:at + 1] != b"\n":
+                raise ValueError(f"cannot read {commit}:{name}")
+            before[name] = out[end + 1:at]
+            at += 1
+    return prepare(before)
+
+
+def parse_ledger(text: str, source: str) -> dict[Key, str]:
     """(kind, function, defined_in, caller) to reason."""
+    lines = text.splitlines()
+    if lines[:1] != [HEADER]:
+        raise ValueError(f"{source}: not the known five columns")
+    ledger = {}
+    for number, line in enumerate(lines[1:], 2):
+        row = line.split("\t")
+        if len(row) != 5 or not all(field.strip() for field in row) or row[0] not in (*IN_LEDGER, BY_HAND):
+            raise ValueError(f"{source}:{number}: invalid ledger row")
+        key = (row[0], row[1], row[2], row[3])
+        if key in ledger:
+            raise ValueError(f"{source}:{number}: duplicate ledger row")
+        ledger[key] = row[4]
+    return ledger
+
+
+def read_ledger(path: Path) -> dict[Key, str]:
     if not path.exists():
         return {}
-    lines = path.read_text(encoding="utf-8").splitlines()
-    rows = [line.split("\t") for line in lines[1:]]
-    if lines[:1] != [HEADER] or any(len(row) != 5 for row in rows):
-        raise ValueError(f"{path}: not the known five columns")
-    return {(row[0], row[1], row[2], row[3]): row[4] for row in rows}
+    return parse_ledger(path.read_text(encoding="utf-8"), str(path))
+
+
+def follow(key: Key, region: str, before: renames.Tree, now: renames.Tree) -> Key | None:
+    """One symbol and two file names. A reused name cannot inherit a finding."""
+    kind, name, definition, caller = key
+    symbol = renames._symbol(name, before[region], now[region])
+    target = renames.follow((kind, definition), before, now)
+    site = renames.follow((kind, caller), before, now)
+    if symbol is None or target is None or site is None:
+        return None
+    return kind, symbol, target[1], site[1]
+
+
+def report(label: str, keys: set[Key]) -> int:
+    for key in sorted(keys):
+        print(f"  {label}: " + "\t".join(key))
+    return len(keys)
+
+
+def check(root: Path, regions: list[str], base: str | None, listing: bool) -> int:
+    ledger = parse_ledger((root / LEDGER).read_text(encoding="utf-8"), LEDGER.as_posix())
+    failures = 0
+    if base is not None or any(r != "eur" for r in regions):
+        ref = base if base is not None else "origin/main"
+        commit = git(root, "merge-base", ref, "HEAD").decode().strip()
+        if not commit:
+            raise ValueError("no merge base")
+        before = renames.from_commit(root, commit)
+        now = renames.from_disk(root)
+        if base is not None:
+            path = f"{commit}:{LEDGER.as_posix()}"
+            old = parse_ledger(git(root, "show", path).decode(), path)
+            allowed = {follow(k, region_of(k[3]), before, now) for k in old}
+            added = ledger.keys() - allowed
+            renamed = (ledger.keys() & allowed) - old.keys()
+            print(f"ledger: {len(added)} added since {commit[:12]}, {len(renamed)} renamed")
+            failures += report("ADDED", added)
+    for region in regions:
+        start = time.monotonic()
+        files = source_files(root, region)
+        manual: set[Key] = set()
+        items = list(mismatches(prepare(files), ledger_only=not listing, manual=manual))
+        if listing:
+            show(items)
+        found = {m[:4] for m in items if m.kind in IN_LEDGER}
+        recorded = {k for k in ledger if region_of(k[3]) == region}
+        failures += report("STALE", recorded - found - manual)
+        if region == "eur":
+            failures += report("NEW", found - recorded)
+        else:
+            old_keys = {m[:4] for m in mismatches(port_sources_at(root, region, commit, files), ledger_only=True)}
+            allowed = {follow(k, region, before, now) for k in old_keys}
+            print(f"{region}: {len(old_keys)} at {commit[:12]}, {len(found - allowed)} added")
+            failures += report("NEW", found - allowed)
+        print(f"{region}: {len(found)} distinct findings in {time.monotonic() - start:.2f}s", flush=True)
+    print(f"check_call_mismatches: FAIL ({failures})" if failures else "check_call_mismatches: OK")
+    return int(bool(failures))
+
+
+def show(items: list[Mismatch]) -> None:
+    for item in items:
+        print(f"{item.caller}:{item.line}: {item.kind}: {item.function} ({item.defined_in})")
 
 
 def renew(old: dict[tuple[str, str, str, str], str], found: list[Mismatch],
@@ -399,28 +536,37 @@ def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
                                      epilog="Kinds, limits and the ledger: see the top of this file.")
     parser.add_argument("--version", choices=REGIONS, action="append", help="read this region only (default: all)")
     parser.add_argument("--list", action="store_true", help="print each call and declaration")
-    parser.add_argument("--write", action="store_true", help=f"renew {LEDGER.as_posix()} for the regions read")
+    parser.add_argument("--write", action="store_true", help=f"renew EUR in {LEDGER.as_posix()}")
+    parser.add_argument("--check", action="store_true", help="check EUR ledger and port changes")
+    parser.add_argument("--base", help="check ledger growth and port changes against the merge base with REF")
     args = parser.parse_args(argv)
-    regions = args.version or list(REGIONS)
+    checking = args.check or args.base is not None
+    if args.write and (checking or (args.version and args.version != ["eur"])):
+        parser.error("--write is for EUR only and cannot be combined with --check or --base")
+    regions = args.version or (["eur"] if args.write else list(REGIONS))
     found: list[Mismatch] = []
     try:
+        if checking:
+            return check(root, regions, args.base, args.list)
         ledger = read_ledger(root / LEDGER)
         for region in regions:
             items = list(mismatches(read_sources(root, region)))
-            if region != "eur":  # libs/ is counted once, with EUR
-                items = [item for item in items if region_of(item.caller) == region]
-            found += items
+            if args.list:
+                show(items)
+            if region == "eur":
+                found += items
             text = ", ".join(f"{kind} {sum(i.kind == kind for i in items)}"
                              f" ({len({i.function for i in items if i.kind == kind})})" for kind in KINDS)
             print(f"check_call_mismatches: {region}: calls and declarations (functions): {text}")
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         print(f"check_call_mismatches: {exc}", file=sys.stderr)
+        if isinstance(exc, subprocess.CalledProcessError) and exc.stderr:
+            print(exc.stderr.decode(errors="replace").strip(), file=sys.stderr)
         return 2
-    if args.list:
-        for item in found:
-            print(f"{item.caller}:{item.line}: {item.kind}: {item.function} ({item.defined_in})")
-    ledger = renew(ledger, found, regions)
-    lines = [key for key in ledger if region_of(key[3]) in regions]
+    if "eur" not in regions:
+        return 0
+    ledger = renew(ledger, found, ["eur"])
+    lines = [key for key in ledger if region_of(key[3]) == "eur"]
     known = sum(ledger[key].startswith("original:") for key in lines)
     unread = sum(ledger[key] == NEW for key in lines)
     print(f"check_call_mismatches: {len(lines)} ledger lines: {known} no fault, {unread} not read yet")

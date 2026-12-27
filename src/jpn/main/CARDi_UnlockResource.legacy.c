@@ -1,12 +1,4 @@
-/* CARDi_UnlockResource: release-side of a refcounted resource in
- * gCartridgeState (see CARDi_LockResource.legacy.c for the acquire-side
- * sibling, and CARD_Init.legacy.c / CARDi_ReadFromCache.legacy.c for
- * other gCartridgeState field usages). If the caller doesn't own the
- * resource (field_8 != a0) or the refcount is already 0, just runs
- * the notify helper. Otherwise notifies on an id mismatch, decrements
- * the refcount, and on reaching 0 marks the resource free (-3) and
- * clears field_18. Unconditionally zeroes *field_0 and restores irq. */
-
+/* Release the resource when the last holder unlocks it. */
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
@@ -22,14 +14,14 @@ typedef struct {
 extern Data_021a84c0_t gCartridgeState;
 extern void func_02093b08(void);
 
-void CARDi_UnlockResource(int a0, int a1) {
+void CARDi_UnlockResource(int lockId, int resource) {
     Data_021a84c0_t *p = &gCartridgeState;
     int saved = OS_DisableIrq();
 
-    if (p->field_8 != a0 || p->field_c == 0) {
+    if (p->field_8 != lockId || p->field_c == 0) {
         func_02093b08();
     } else {
-        if (p->field_18 != a1) {
+        if (p->field_18 != resource) {
             func_02093b08();
         }
         p->field_c -= 1;

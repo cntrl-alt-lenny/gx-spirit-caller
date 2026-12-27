@@ -10,7 +10,7 @@ typedef struct {
 } Card;
 
 extern s32 Ov002_GoesToGraveByOwnerAndKind(s32 a, s32 b);
-extern s32 Ov002_CountListableCards(s32 a, s32 b, s32 c);
+extern s32 Ov002_CountListableCards(s32 player, s32 card, s32 filter);
 
 s32 Ov002_CanActivateMiracleDig(Card *p) {
     if (Ov002_GoesToGraveByOwnerAndKind(p->flag, 1) == 0) {

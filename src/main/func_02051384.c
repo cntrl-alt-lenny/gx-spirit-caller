@@ -7,9 +7,9 @@
 
 extern char *DwcMatch_GetWork(void);
 extern void func_0204f310(int p0, int p1, int p2, int p3);
-extern void DwcMatch_SetState(int x);
+extern void DwcMatch_SetState(int state);
 extern int  func_0204f820(void);
-extern int  func_0204ab88(int r4);
+extern int  DwcMatch_CheckGpResult(int r4);
 extern int func_02051618(int x);
 extern unsigned char data_0219dc8c[];
 
@@ -23,7 +23,7 @@ void func_02051384(int a0, int a1, int a2, int a3, int a4) {
     data_0219dc8c[1] = 0;
 
     DwcMatch_SetState(0xa);
-    if (func_0204ab88(func_0204f820()) != 0) {
+    if (DwcMatch_CheckGpResult(func_0204f820()) != 0) {
         return;
     }
     if (*(int *)(DwcMatch_GetWork() + 0x10) != 0) {

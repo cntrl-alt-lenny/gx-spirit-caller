@@ -6,6 +6,7 @@ typedef struct {
     unsigned short h_8;
     unsigned short h_a;
 } state_4cl_t;
+
 typedef struct {
     char pad0[0x2c];
     unsigned char f_2c;
@@ -13,6 +14,7 @@ typedef struct {
     unsigned char f_3c;
     char pad2[7];
 } Entry;
+
 typedef struct {
     state_4cl_t list0;
     state_4cl_t list1;
@@ -21,14 +23,17 @@ typedef struct {
     unsigned char f_20;
     char pad[3];
 } Group;
+
 extern state_4cl_t data_021a4788;
 extern state_4cl_t data_021a477c;
 extern Entry data_021a4794[];
 extern Group data_021a4bd4[];
+
 void NNSi_SndPlayerInit(void) {
     int i;
     Entry *p;
     Group *g;
+
     NNS_FndInitList(&data_021a4788, 0x14);
     NNS_FndInitList(&data_021a477c, 0x14);
     p = data_021a4794;
@@ -46,4 +51,3 @@ void NNSi_SndPlayerInit(void) {
         g->f_1c = 0;
     }
 }
-

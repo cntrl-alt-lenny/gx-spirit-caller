@@ -1,6 +1,3 @@
-/* DWCi_Acc_ClearDirty — main, cls D. r4=obj. obj->x20 &= ~1 (bic, stored back first).
-   MATHi_CRC32InitTableRev(&buf, 0xedb88320) over a 0x400 stack buffer, then
-   obj->x3c = MATH_CalcCRC32(&buf, obj, 0x3c). */
 #include <nitro/math_crc.h>
 
 typedef struct Obj {
@@ -10,8 +7,7 @@ typedef struct Obj {
     int           x3c;    /* +0x3c */
 } Obj;
 
-void DWCi_Acc_ClearDirty(Obj *obj)
-{
+void DWCi_Acc_ClearDirty(Obj *obj) {
     unsigned char buf[0x400];
 
     obj->x20 &= ~1;

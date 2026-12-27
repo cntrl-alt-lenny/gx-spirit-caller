@@ -1,9 +1,7 @@
-/* WCM_PointApList: critsec — multi-bail with offset-return (sp2p3 .legacy.c). */
-
 #include <nitro/os_irq.h>
 #include <nitro/wcm.h>
 
-extern void *WcmSearchIndexedApList(void *arg);
+extern void *WcmSearchIndexedApList(void *key);
 
 void *WCM_PointApList(void *arg) {
     int saved = OS_DisableIrq();

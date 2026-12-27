@@ -7,14 +7,14 @@ struct Node {
     u16 fc;      /* +0xc */
 };
 
-extern int Ov002_IsTargetStillThere(void *self, int a, int b);
-extern int func_ov002_0225764c(void *a, int b, int c);
+extern int Ov002_IsTargetStillThere(void *self, int idx, int out);
+extern int Ov002_EffectStillFitsSlot(void *effect, int player, int slot);
 extern int Ov002_TryChangePosition(struct Ov002Self *self, int player, int idx, int arg3, int arg4);
 extern int func_ov002_021d5a08(struct Ov002Self *arg0, int arg1,
                                int arg2, u16 arg3, u16 arg4, u16 arg5);
 extern int Ov002_IsUnaffectedBySpell(int a, int b, int c);
-extern int Ov002_CanChangeControl(int a, int b, u16 c);
-extern void func_ov002_0226b11c(int a, int b);
+extern int Ov002_CanChangeControl(int self, int idx, u16 id);
+extern void Ov002_RequestChangeControl(int player, int slot);
 
 int Ov002_ResolveEnemyController(struct Node *self) {
     int v, bit, field;
@@ -26,7 +26,7 @@ int Ov002_ResolveEnemyController(struct Node *self) {
     bit = (u8)v;
     field = (u8)((u16)v >> 8);
 
-    if (func_ov002_0225764c(self, bit, field) == 0)
+    if (Ov002_EffectStillFitsSlot(self, bit, field) == 0)
         goto end;
 
     switch (self->fc) {
@@ -39,7 +39,7 @@ int Ov002_ResolveEnemyController(struct Node *self) {
             goto case2_end;
         if (Ov002_IsUnaffectedBySpell(bit, field, bit != self->b0) == 0) {
             if (Ov002_CanChangeControl(bit, field, self->f0) != 0)
-                func_ov002_0226b11c(bit, field);
+                Ov002_RequestChangeControl(bit, field);
         }
     case2_end:
         return 0;

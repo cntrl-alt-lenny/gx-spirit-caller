@@ -15,9 +15,9 @@ extern struct State *gDwcControl;
 extern int Dwc_HasError(void);
 extern int func_020455d0(void);
 extern int func_0204591c(unsigned short *arr);
-extern void func_0204664c(int arg);
-extern void func_02048040(int a, int b);
-extern void func_020538f8(void *a);
+extern void Dwc_SetSessionState(int arg);
+extern void DwcLogin_FailLogin(int a, int b);
+extern void func_020538f8(void *name);
 
 int func_02047000(unsigned short *text, int unused, int a, int b)
 {
@@ -36,10 +36,10 @@ int func_02047000(unsigned short *text, int unused, int a, int b)
     }
     gDwcControl->text[len] = 0;
     if (func_020455d0() != 4) {
-        func_02048040(2, -60010);
+        DwcLogin_FailLogin(2, -60010);
         return 1;
     }
-    func_0204664c(1);
+    Dwc_SetSessionState(1);
     func_020538f8(gDwcControl->field68);
     return 1;
 }

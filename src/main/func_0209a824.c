@@ -6,7 +6,7 @@
  *     bx ip
  */
 
-extern void PMi_AppendList(void *data, int arg);
+extern void PMi_AppendList(void *head, int new_node);
 extern char data_021a83e0[];
 
 void func_0209a824(int arg) {

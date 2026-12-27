@@ -10,21 +10,22 @@ typedef struct {
     unsigned short f_4;
 } node_t;
 
-extern int NNSi_SndArcLoadBank(int a, int b, int c, int d, int e);
+extern int NNSi_SndArcLoadBank(int id, int flags, int c, int d, int out);
 extern int func_02089ee8(void *a, int b, int c);
-extern int NNS_SndArcGetFileAddress(void *a);
+extern int NNS_SndArcGetFileAddress(void *idx);
 
-int NNSi_SndArcLoadSeq(int a0, int a1, int a2, int a3, int *outp) {
-    node_t *n = NNS_SndArcGetSeqInfo(a0);
+int NNSi_SndArcLoadSeq(int sequence, int flags, int a2, int a3, int *out) {
+    node_t *n = NNS_SndArcGetSeqInfo(sequence);
     if (n == 0) {
         return 2;
     }
-    int result = NNSi_SndArcLoadBank(n->f_4, a1, a2, a3, 0);
+    int result = NNSi_SndArcLoadBank(n->f_4, flags, a2, a3, 0);
     if (result != 0) {
         return result;
     }
     int val;
-    if (a1 & 1) {
+
+    if (flags & 1) {
         val = func_02089ee8(n->f_0, a2, a3);
         if (val == 0) {
             return 6;
@@ -32,8 +33,8 @@ int NNSi_SndArcLoadSeq(int a0, int a1, int a2, int a3, int *outp) {
     } else {
         val = NNS_SndArcGetFileAddress(n->f_0);
     }
-    if (outp != 0) {
-        *outp = val;
+    if (out != 0) {
+        *out = val;
     }
     return 0;
 }

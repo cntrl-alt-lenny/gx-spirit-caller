@@ -1,85 +1,67 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_ai.h"
 
-typedef struct {
-    char _pad0[2];
-    unsigned short b0 : 1;
-    unsigned short _rest2 : 15;
-    char _pad1[2];
-    unsigned short f_6 : 8;
-    unsigned short _rest6 : 8;
-    char _pad2[4];
-    unsigned short f_c;
-} Ov002Self_0228b204;
-
-extern int Ov002_GetTargetSlot(Ov002Self_0228b204 *self, int idx);
-extern int func_ov002_021b38e4(int player, int idx, int zero);
+extern unsigned short Ov002_GetTargetSlot(Ov002Effect *, int);
+extern int func_ov002_021b38e4(int player, int slot, int requireActive);
 extern int Card_IsUnion(int id);
-extern int func_ov002_021ff2cc(Ov002Self_0228b204 *self, Ov002Self_0228b204 *arg1);
-extern int Ov002_EffectFitsSlot(Ov002Self_0228b204 *self, int player, int idx);
-extern int Ov002_FindFreeSpellZone(int player);
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, int);
+extern int Ov002_EffectFitsSlot(Ov002Effect *effect, int player, int slot);
+extern int Ov002_FindFreeSpellZone(int self);
 
-int Ov002_AiRepliesWithFormationUnion(Ov002Self_0228b204 *self, Ov002Self_0228b204 *arg1) {
-    int idx;
+int Ov002_AiRepliesWithFormationUnion(Ov002Effect *effect, Ov002Effect *previous) {
+    int slot;
     int id;
 
-    if (!arg1) {
+    if (!previous) {
         return 0;
     }
-    if (arg1->b0 == self->b0) {
+    if (previous->player == effect->player) {
         return 0;
     }
-
-    if (arg1->f_6 != 1) {
-        goto end0;
+    if (previous->targetCount != 1) {
+        goto reject;
     }
     {
-        int r;
-        unsigned char t;
-
-        t = (unsigned char)(((unsigned short)Ov002_GetTargetSlot(arg1, 0)) >> 8);
-        if (t > 10) {
-            goto end0;
+        int packed;
+        unsigned char targetSlot;
+        packed = Ov002_GetTargetSlot(previous, 0);
+        targetSlot = (unsigned char)(((unsigned short)packed) >> 8);
+        if (targetSlot > 10) {
+            goto reject;
         }
-
-        r = Ov002_GetTargetSlot(arg1, 0);
-        idx = (unsigned char)(((unsigned short)r) >> 8);
-        if ((r & 0xff) != self->b0) {
+        packed = Ov002_GetTargetSlot(previous, 0);
+        slot = (unsigned char)(((unsigned short)packed) >> 8);
+        if ((packed & 0xff) != effect->player) {
             return 0;
         }
-
-        r = func_ov002_021b38e4(self->b0, idx, 0);
-        if (r != 0xffff) {
-            if ((r & 0xff) == self->b0) {
-                idx = (unsigned char)(((unsigned short)r) >> 8);
+        packed = func_ov002_021b38e4(effect->player, slot, 0);
+        if (packed != 0xffff) {
+            if ((packed & 0xff) == effect->player) {
+                slot = (unsigned char)(((unsigned short)packed) >> 8);
             }
         }
     }
-
-    id = data_ov002_022cf08c.players[self->b0 & 1].slots[idx].card.id;
-
+    id = DUEL.players[effect->player & 1].slots[slot].card.id;
     if (!Card_IsUnion(id)) {
-        goto end0;
+        goto reject;
     }
-
-    if (idx >= 5) {
-        self->f_c = 2;
-        if (!func_ov002_021ff2cc(self, arg1)) {
-            goto end0;
+    if (slot >= 5) {
+        effect->targets[2] = 2;
+        if (!Ov002_CanActivateSpecialSummonWithFreeZone(effect, (int)previous)) {
+            goto reject;
         }
-        if (!Ov002_EffectFitsSlot(self, self->b0, idx)) {
-            goto end0;
+        if (!Ov002_EffectFitsSlot(effect, effect->player, slot)) {
+            goto reject;
         }
         return 1;
     } else {
-        self->f_c = 1;
-        if (Ov002_FindFreeSpellZone(self->b0) < 0) {
-            goto end0;
+        effect->targets[2] = 1;
+        if (Ov002_FindFreeSpellZone(effect->player) < 0) {
+            goto reject;
         }
-        if (Ov002_EffectFitsSlot(self, self->b0, idx) != 0) {
+        if (Ov002_EffectFitsSlot(effect, effect->player, slot) != 0) {
             return 1;
         }
     }
-
-end0:
+reject:
     return 0;
 }

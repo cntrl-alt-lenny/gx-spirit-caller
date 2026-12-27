@@ -1,5 +1,5 @@
-extern int Card_IsMonster(int a);
-extern int Ov002_IsCardActiveAt(int a, int b, int c);
+extern int Card_IsMonster(int id);
+extern int Ov002_IsCardActiveAt(int player, int slot, int id);
 extern char data_ov002_022cf08c[];
 
 void Ov002_SetActiveCardFlag5(int player, int arg)

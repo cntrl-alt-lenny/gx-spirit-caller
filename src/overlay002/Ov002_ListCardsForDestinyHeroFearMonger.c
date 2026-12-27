@@ -1,9 +1,10 @@
+#include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
 
-extern int Card_IsMonster(int x);
-extern int Card_IsDestinyHero(int a0);
-extern int func_ov002_021c33e4(int a, int b, int c);
-extern void Ov002_AddToCardList(int player, int kind, int idx);
+extern int Card_IsMonster(int id);
+extern int Card_IsDestinyHero(int id);
+extern int func_ov002_021c33e4(int player, int gravePlayer, int graveIndex);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
 void Ov002_ListCardsForDestinyHeroFearMonger(int player, int excluded, int unused2) {
     unsigned int i;
@@ -15,7 +16,7 @@ void Ov002_ListCardsForDestinyHeroFearMonger(int player, int excluded, int unuse
         do {
             int id = row->id;
             if (Card_IsMonster(id) != 0 && Card_IsDestinyHero(id) != 0 && id != excluded && func_ov002_021c33e4(player, player, i) != 0) {
-                Ov002_AddToCardList(player, 14, i);
+                Ov002_AddToCardList(player, GRAVE, i);
             }
             i++;
             row++;

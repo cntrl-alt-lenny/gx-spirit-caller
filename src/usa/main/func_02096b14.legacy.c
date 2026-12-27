@@ -8,7 +8,7 @@ typedef struct Obj {
     int pad18[2]; Entry current; int parent; Entry request;
     unsigned char *path; int directory; Entry *out;
 } Obj;
-extern void FSi_SeekDirDirect(void *a0, int a1);
+extern void FSi_SeekDirDirect(void *context, int index);
 extern int FSi_StrNICmp(const unsigned char *a, const unsigned char *b, unsigned int n);
 static inline int component(int c) { int result = 0; if (c != 0 && c != 0x2f && c != 0x5c) result = 1; return result; }
 int func_02096b14(void *file) {

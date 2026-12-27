@@ -7,10 +7,15 @@ typedef struct {
     unsigned char *p2;
     int n2;
 } ring_0206d360_t;
-typedef struct Container { void *head; void *f04; } Container;
+
+typedef struct Container {
+    void *head;
+    void *f04;
+} Container;
+
 extern int SOCLi_MemCpy(unsigned char *dst, int len, ring_0206d360_t *rb);
 extern int SOCLi_GetOptimumSendBufLen(int size);
-extern unsigned int CPS_SocWrite(int a, int b);
+extern unsigned int CPS_SocWrite(int data, int size);
 extern void func_02070f78(int a0, int a1, int a2);
 
 int SOCLi_WriteCallBack(ring_0206d360_t *rb) {
@@ -23,13 +28,16 @@ int SOCLi_WriteCallBack(ring_0206d360_t *rb) {
     int count;
     int sent;
     int special;
+
     base = *(char **)(obj + 0x68);
     special = (*(signed char *)(obj + 0x73) == 0 || *(signed char *)(obj + 0x73) == 4);
     if (!special || (*(short *)(obj + 0x70) & 4)) {
         if (*(int *)((char *)rb + 0x28) != 0) {
-            func_02070f78(*(unsigned short *)((char *)rb + 0x24), *(unsigned short *)((char *)rb + 0x26), *(int *)((char *)rb + 0x28));
+            func_02070f78(*(unsigned short *)((char *)rb + 0x24), *(unsigned short *)((char *)rb +
+                0x26), *(int *)((char *)rb + 0x28));
         }
-        offset = (*(signed char *)(obj + 0x73) == 0 || *(signed char *)(obj + 0x73) == 4) ? 0x36 : 0x2a;
+        offset = (*(signed char *)(obj + 0x73) == 0 || *(signed char *)(obj + 0x73) == 4) ? 0x36 :
+            0x2a;
         buffer = *(unsigned char **)(obj + 0x4c) + offset;
         if (*(signed char *)(obj + 0x73) == 0 || *(signed char *)(obj + 0x73) == 4) {
             length = SOCLi_GetOptimumSendBufLen(*(int *)(obj + 0x48) - offset);
@@ -38,7 +46,9 @@ int SOCLi_WriteCallBack(ring_0206d360_t *rb) {
         }
         for (;;) {
             count = SOCLi_MemCpy(buffer, length, rb);
-            if (count <= 0) break;
+            if (count <= 0) {
+                break;
+            }
             sent = (int)CPS_SocWrite((int)buffer, count);
             if (sent <= 0) {
                 special = (*(signed char *)(obj + 0x73) == 0 || *(signed char *)(obj + 0x73) == 4);
@@ -57,9 +67,3 @@ int SOCLi_WriteCallBack(ring_0206d360_t *rb) {
     OS_WakeupThread((Container *)(base + 0x104));
     return total;
 }
-
-
-
-
-
-

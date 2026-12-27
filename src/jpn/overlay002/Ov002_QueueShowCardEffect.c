@@ -1,5 +1,8 @@
-/* Ov002_QueueShowCardEffect: post a 0x2F event (high bit = arg0), payload arg1,1. */
+#include "game/ov002_command_ids.h"
+
 #include "ov002_core.h"
-void Ov002_QueueShowCardEffect(int arg0, int arg1) {
-    Ov002_QueueCommand((u16)((arg0 ? 0x8000 : 0) | 0x2F), (u16)arg1, 1, 0);
+
+void Ov002_QueueShowCardEffect(int player, int cardId) {
+    Ov002_QueueCommand((u16)((player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_SHOW_CARD_EFFECT),
+            (u16)cardId, 1, 0);
 }

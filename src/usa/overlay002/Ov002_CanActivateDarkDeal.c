@@ -2,7 +2,7 @@
 
 extern int Card_GetType(int id);
 extern int Card_GetIcon(int id);
-extern int func_ov002_021ff1d8(void *self, int b0);
+extern int Ov002_CountHandExceptSource(void *self, int b0);
 
 struct Ov002PackedSelf {
     unsigned short f0;
@@ -32,5 +32,5 @@ int Ov002_CanActivateDarkDeal(struct Ov002PackedSelf *self, struct Ov002PackedSe
     if (Card_GetIcon(other->f0) != 0) {
         return 0;
     }
-    return func_ov002_021ff1d8(self, self->b0) != 0;
+    return Ov002_CountHandExceptSource(self, self->b0) != 0;
 }

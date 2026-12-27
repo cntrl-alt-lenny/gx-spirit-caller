@@ -17,7 +17,7 @@ struct Ov002Cd73c {
 };
 extern struct Ov002Cd73c data_ov002_022cd65c;
 
-extern void func_ov002_0229acd0(int a, int b, int c, int d);
+extern void Ov002_StartScreenCommand(int a, int b, int c, int d);
 extern int Ov002_IsScreenCommandBusy(int arg);
 
 void Ov002_CommandShowDuelResult(void) {
@@ -52,7 +52,7 @@ void Ov002_CommandShowDuelResult(void) {
                 idx = rawFlag & 1;
                 tableVal = data_ov002_022cf08c.players[idx].result;
             }
-            func_ov002_0229acd0(2, turn, tableVal, 0);
+            Ov002_StartScreenCommand(2, turn, tableVal, 0);
         }
 
         data_ov002_022ce870.f_810 += 1;

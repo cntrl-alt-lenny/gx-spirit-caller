@@ -1,10 +1,10 @@
 #include "../game/ov002_duel.h"
 
-extern int Card_IsMonster(int x);
+extern int Card_IsMonster(int id);
 extern unsigned int Card_GetLevel(int id);
-extern int Card_GetFrame(int unused0);
+extern int Card_GetFrame(int id);
 extern int func_ov002_021ca360(int arg0, int arg1);
-extern void Ov002_AddToCardList(int player, int kind, int idx);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForHumanWaveTactics(int side, int unused1, int unused2)
 {
     unsigned int i = 0;

@@ -1,9 +1,9 @@
 #include "ov002_core.h"
 
-extern void Ov002_AddPlayerEffect(int bit0, unsigned short f0, int kind, int fld);
-extern int Ov002_GetTargetCopy(void *self, int idx);
+extern void Ov002_AddPlayerEffect(int player, unsigned short f0, int kind, int fld);
+extern int Ov002_GetTargetCopy(void *effect, int index);
 extern int Card_GetAttack(int id);
-extern int Ov002_DealEffectDamage(void *self, int opp, int val);
+extern int Ov002_DealEffectDamage(void *card, int side, int amount);
 extern char data_ov002_022d0250[];
 
 struct F6Bits6 { u16 pad:6; u16 field6:6; u16 rest:4; };

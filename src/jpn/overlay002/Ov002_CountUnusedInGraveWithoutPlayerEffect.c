@@ -1,3 +1,5 @@
+#include "game/ov002_areas.h"
+
 typedef unsigned int u32;
 typedef struct {
     u32 id : 13;
@@ -9,7 +11,7 @@ typedef struct {
 } Slot;
 extern char data_ov002_022cf08c[][0x868];
 extern u32 data_ov002_022cf0a0[][538];
-extern int Ov002_SlotHasEffectValue(int arg0, int arg1, int arg2, int arg3);
+extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 
 int Ov002_CountUnusedInGraveWithoutPlayerEffect(int player, int id)
 {
@@ -27,7 +29,8 @@ int Ov002_CountUnusedInGraveWithoutPlayerEffect(int player, int id)
         p = (Slot *)(base + 0x418);
         do {
             if (id == p->id && p->flag == 0) {
-                if (Ov002_SlotHasEffectValue(player, 11, id, p->player + (p->value << 1)) == 0)
+                if (Ov002_SlotHasEffectValue(player, PLAYER_EFFECTS, id, p->player + (p->value <<
+                        1)) == 0)
                     count++;
             }
             i++;

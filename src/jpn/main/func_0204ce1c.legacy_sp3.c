@@ -8,10 +8,10 @@
 
 extern long long OS_GetTick(void);
 extern void DwcMatch_SetState(int x);
-extern int func_0204aa80(void);
+extern int DwcMatch_CheckBrowserResult(void);
 extern int func_0204f034(int x);
 extern void func_0204cf08(int a, int b, void *c);
-extern int func_0204d3c4(void);
+extern int DwcMatch_CheckCommandResult(void);
 extern void DwcMatch_Fail(int a, int b);
 
 int func_0204ce1c(void *arg0) {
@@ -28,14 +28,14 @@ int func_0204ce1c(void *arg0) {
 
     DwcMatch_SetState(3);
     func_0204f034(0);
-    if (func_0204aa80() == 0) goto success;
+    if (DwcMatch_CheckBrowserResult() == 0) goto success;
     return 0;
 
 check2:
     if (DwcMatch_GetWork()->mode != 1) goto check3;
 
     func_0204cf08(0, 0, arg0);
-    if (func_0204d3c4() == 0) goto success;
+    if (DwcMatch_CheckCommandResult() == 0) goto success;
     return 0;
 
 check3:

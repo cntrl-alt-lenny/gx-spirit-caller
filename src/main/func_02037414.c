@@ -8,7 +8,7 @@ extern Manager gSound;
 extern u8 *data_0219b344[];
 extern u8 gSoundEntries[];
 extern unsigned int func_02034a84(unsigned int x);
-extern void func_0203624c(struct S0203624c *p, int v);
+extern void Sound_StopLinkedEntries(struct S0203624c *p, int v);
 extern void func_0203671c(u8 *, int, int);
 extern void func_02036c68(void);
 extern int func_0203724c(void);
@@ -69,7 +69,7 @@ u8 *func_02037414(int id, int flags, int value, int fade, int options) {
    i=0;
    while(mask&15) {
     if(mask&1) {
-     func_0203624c((struct S0203624c *)data_0219b344[i],fade);
+     Sound_StopLinkedEntries((struct S0203624c *)data_0219b344[i],fade);
      if (!data_0219b344[i]) mask|=0x8000;
     }
     i++;

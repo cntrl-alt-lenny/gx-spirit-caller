@@ -7,12 +7,12 @@ typedef struct { char pad[8]; int f8, fc, f10, f14, f18; u8 f1c, f1d, f1e, f1f; 
 typedef struct { unsigned short f0, f2; int f4, f8; } Entry;
 extern Ctl data_0219c480;
 extern Entry *data_0219b314;
-extern int data_0219b330;
+extern void *data_0219b330;
 extern char data_0219c494[];
-extern int func_02038c84(int heap, int size, int alignment);
-extern int func_02038e58(int a, int b, void *c, int d, int e, int f);
+extern void *func_02038c84(void *heap, int size, int alignment);
+extern int func_02038e58(int *pos, int id, void *dst, int size, int off, int base);
 extern void func_02038fb0(Rec *t);
-extern void *func_0203a84c(int a0);
+extern void *Sound_FindArchiveBlock(int a0);
 extern void *NNS_SndArcGetStrmInfo(int idx);
 int func_02039690(int p0, int p1, int p2) {
     Rec *rec;
@@ -24,11 +24,11 @@ int func_02039690(int p0, int p1, int p2) {
     mode = 0;
     if (p2 & 0x400) { mode = 2; if (p2 & 0x200) mode = 1; }
     id = *(int *)NNS_SndArcGetStrmInfo(entry->f2);
-    rec = (Rec *)func_0203a84c(id);
+    rec = (Rec *)Sound_FindArchiveBlock(id);
     if (rec != 0) {
         rec->f1c++;
     } else {
-        rec = (Rec *)func_02038c84(data_0219b330, 0x60, -32);
+        rec = func_02038c84(data_0219b330, 0x60, -32);
         if (rec == 0) return 0;
         rec->f14 = id;
         rec->f8 = 0;

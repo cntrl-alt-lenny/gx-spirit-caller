@@ -670,7 +670,7 @@ extern u32 gOv004_OldIrqMask;
 /* Remainder and quotient. */
 extern int FX_ModS32(int numer, int denom);
 extern int FX_DivS32(int numer, int denom);
-extern void OS_Sleep(u32 milliseconds);
+extern void OS_Sleep(u32 delay);
 /* Stops the program. */
 extern void func_02093b08(void);
 /* Copies by byte; the other fills and copies are in <nitro/mi.h>. */
@@ -688,18 +688,18 @@ extern void GX_LoadBG1Scr(const void *src, unsigned int offset, unsigned int siz
 extern void GXS_LoadBG0Scr(const void *src, unsigned int offset, unsigned int size);
 
 /* Wireless library: everything answers through a callback. */
-extern int WM_Disconnect(void (*callback)(WirelessReply *callback), u32 aid);
+extern int WM_Disconnect(void (*callback)(WirelessReply *callback), u32 index);
 extern int WM_EndParent(void (*callback)(WirelessReply *callback));
 extern int WM_StartParent(void (*callback)(HostNotice *notice));
 extern int WM_SetParentParameter(void (*callback)(WirelessReply *callback), HostSettings *param);
 extern int WM_End(void (*callback)(WirelessReply *callback));
 extern int WM_Reset(void (*callback)(WirelessReply *callback));
-extern int WM_Initialize(void *work, void (*callback)(WirelessReply *callback), int dma);
+extern int WM_Initialize(void *buffer, void (*callback)(WirelessReply *callback), int dma);
 extern int WM_EndMP(void (*callback)(WirelessReply *callback));
 extern int WM_StartMP(void (*callback)(ExchangeNotice *notice), void *recvBuffer, int recvSize,
                       void *sendBuffer, u16 sendSize, u16 frequency);
 extern int WM_EndKeySharing(void *keySharing);
-extern int WM_StartKeySharing(void *keySharing, int port);
+extern int WM_StartKeySharing(void *sharing, int port);
 extern int WM_MeasureChannel(void (*callback)(ChannelReading *callback), int edThreshold,
                              int carrierSense, int channel, u16 time);
 extern int WM_SetWEPKey(void (*callback)(WirelessReply *callback), int mode, void *key);

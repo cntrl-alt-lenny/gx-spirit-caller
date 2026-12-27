@@ -7,8 +7,8 @@ extern char *GetSystemWork(void);
 extern int SysWork_GetWeekday();
 extern int Store_GetClerk(void);
 extern int Store_TakeNewPackMarks(void);
-extern int func_0201a3b8(void);
-extern int func_0201a464(void);
+extern int SysWork_CheckFirstShip(void);
+extern int SysWork_CheckSecondShip(void);
 extern int Store_GetCollectedPacks(void);
 extern int Store_GetPresentCount(void);
 extern char *SysWork_GetStoryEvent(void);
@@ -33,9 +33,9 @@ int Store_ChooseScripts(int mode) {
             }
             if (SysWork_GetWeekday() == 3) result |= 4;
             if (Store_TakeNewPackMarks() != 0) result |= 8;
-            if (func_0201a3b8() != 0) {
+            if (SysWork_CheckFirstShip() != 0) {
                 result |= 16;
-            } else if (func_0201a464() != 0) result |= 32;
+            } else if (SysWork_CheckSecondShip() != 0) result |= 32;
             if (result == 0) result |= 64;
         } else result |= 1;
         break;

@@ -1,6 +1,6 @@
 /* data_020c7ac4 (124 bytes, 4-aligned): sorted {key,idx} binary-search
  * table, 31 x 4-byte entries. Consumer: src/overlay002/
- * func_ov002_022bdf30 -- the same
+ * Ov002_FindFieldSpellEntry -- the same
  * generic binary-search helper as data_020c9694's giant table,
  * Array_FindSorted(key, table, count, stride=4), count =
  * data_020c7ac0[0] (already carved, src/main/data/data_020c7ac0.c,

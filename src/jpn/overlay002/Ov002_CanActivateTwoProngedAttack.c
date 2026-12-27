@@ -38,7 +38,7 @@ struct Func02200650Self {
     struct Func02200650F2 f2;
 };
 
-extern int Ov002_CountFittingSlotsOf(struct Func02200650Self *self, unsigned int bit);
+extern int Ov002_CountFittingSlotsOf(struct Func02200650Self *effect, unsigned int player);
 
 int Ov002_CanActivateTwoProngedAttack(struct Func02200650Self *self) {
     int n = Ov002_CountFittingSlotsOf(self, self->f2.bit0);

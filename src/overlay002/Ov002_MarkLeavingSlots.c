@@ -8,17 +8,17 @@ extern char data_ov002_022cf16c[], data_ov002_022cf1a4[], data_ov002_022cf1a6[],
 extern Link data_ov002_022d0650[];
 extern struct { char pad[0xd4]; u32 visited; } data_ov002_022d016c;
 extern unsigned int Card_GetType(int id);
-extern int Card_IsToon(int unused0);
-extern int Card_IsSpirit(int unused0);
-extern int Ov002_GetSlotCardId(int player, int idx);
-extern int func_ov002_021b30ac(int arg0,int arg1,int arg2);
+extern int Card_IsToon(int id);
+extern int Card_IsSpirit(int id);
+extern int Ov002_GetSlotCardId(int player, int slot);
+extern int Ov002_CountEnabledSlotLinksById(int player,int slot,int sourceId);
 extern int Ov002_CanOpposingCardDestroySlot(int a,int b,int c,int d,int e);
-extern int func_ov002_021b39c4(int a,int b,int c);
-extern int Ov002_SlotHasEffect(int arg0,int arg1,int arg2);
-extern int func_ov002_021b34f4(int row_sel,int col_idx,int lo_want,int hi_want);
-extern int func_ov002_021b3618(int player,int idx);
-extern int Ov002_SlotHasEffectValue(int arg0,int arg1,int arg2,int arg3);
-extern int func_ov002_021b43a4(struct Input *p,int arg1,int arg2);
+extern int func_ov002_021b39c4(int player,int slot,int requireActive);
+extern int Ov002_SlotHasEffect(int player,int slot,int effectId);
+extern int Ov002_GetSlotLinkKind(int player,int slot,int sourcePlayer,int sourceSlot);
+extern int Ov002_GetEquippedSlot(int player,int slot);
+extern int Ov002_SlotHasEffectValue(int side,int slot,int effectId,int value);
+extern int Ov002_ClassifyDependentDeparture(struct Input *node,int enabled,int modeBit24);
 extern int Ov002_IsUnaffectedBySpell(int a,int b,int c);
 extern int Ov002_IsUnaffectedByTrap(int a,int b,int c);
 extern void Ov002_QueueChangeCountersByEffect(int a,int b,int c,int d);
@@ -39,7 +39,7 @@ void Ov002_MarkLeavingSlots(int a,int b,int mode,int source,int arg)
  } else if(Card_GetType(source)==0x17) {
   if(Ov002_IsUnaffectedByTrap(a,b,arg)!=0) return;
  }
- if(b<=4 && enabled && func_ov002_021b30ac(a,b,0x1825)!=0) {
+ if(b<=4 && enabled && Ov002_CountEnabledSlotLinksById(a,b,0x1825)!=0) {
   int pair=func_ov002_021b39c4(a,b,1);
   Ov002_MarkLeavingSlots((u8)pair,(u8)((u16)pair>>8),2,0,0); return;
  }
@@ -69,7 +69,7 @@ void Ov002_MarkLeavingSlots(int a,int b,int mode,int source,int arg)
    for(i=0;i<2;i++) {
     Entry *p=CARD(i,0);
     for(j=0;j<=10;p=(Entry *)((char *)p+20),j++) {
-     if(func_ov002_021b34f4(i,j,a,b)!=0 && p->id!=0 && Ov002_CanOpposingCardDestroySlot(i,j,id,b,1)!=0)
+     if(Ov002_GetSlotLinkKind(i,j,a,b)!=0 && p->id!=0 && Ov002_CanOpposingCardDestroySlot(i,j,id,b,1)!=0)
       Ov002_MarkLeavingSlots(i,j,2,id,i!=a?1:0);
     }
    }
@@ -79,7 +79,7 @@ void Ov002_MarkLeavingSlots(int a,int b,int mode,int source,int arg)
   if(!enabled) break;
  case 0x12d3: case 0x15e6: case 0x1625:
   if(ACTIVE(a,b)) {
-   int pair=func_ov002_021b3618(a,b);
+   int pair=Ov002_GetEquippedSlot(a,b);
    if(pair!=0xffff) {
     int x=(u8)pair, y=(u8)(pair>>8);
     if(CARD(x,y)->id!=0 && MASK(x,y)!=0) {
@@ -154,7 +154,7 @@ void Ov002_MarkLeavingSlots(int a,int b,int mode,int source,int arg)
   for(i=0;i<2;i++) {
    Entry *p=CARD(i,0);
    for(j=0;j<=10;p=(Entry *)((char *)p+20),j++) {
-    if(func_ov002_021b34f4(i,j,a,b)!=0 && p->id!=0 && Ov002_CanOpposingCardDestroySlot(i,j,id,b,0)!=0)
+    if(Ov002_GetSlotLinkKind(i,j,a,b)!=0 && p->id!=0 && Ov002_CanOpposingCardDestroySlot(i,j,id,b,0)!=0)
      Ov002_MarkLeavingSlots(i,j,2,id,i!=a?1:0);
    }
   }
@@ -164,7 +164,7 @@ void Ov002_MarkLeavingSlots(int a,int b,int mode,int source,int arg)
  if(next==0) return;
  do {
   p=&data_ov002_022d0650[next];
-  int result=func_ov002_021b43a4(&p->input,enabled,0);
+  int result=Ov002_ClassifyDependentDeparture(&p->input,enabled,0);
   next=p->next;
   if(result!=0) {
    int pair=p->input.index;

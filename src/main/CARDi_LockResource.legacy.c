@@ -9,16 +9,17 @@ typedef struct {
     int field_10[2];
     int field_18;
 } Resource;
+
 extern Resource gCartridgeState;
-/* The IRQ primitive returns the saved mask in r0. */
+
 extern void func_02093bfc(void);
 
-void CARDi_LockResource(int a0, int a1) {
+void CARDi_LockResource(int lockId, int resource) {
     Resource *const p = &gCartridgeState;
     int saved = OS_DisableIrq();
     int owner = p->field_8;
-    if (owner == a0) {
-        if (p->field_18 != a1) {
+    if (owner == lockId) {
+        if (p->field_18 != resource) {
             func_02093bfc();
         }
     } else {
@@ -27,15 +28,10 @@ void CARDi_LockResource(int a0, int a1) {
                 OS_SleepThread(p->field_10);
             } while (p->field_8 != -3);
         }
-        p->field_8 = a0;
-        p->field_18 = a1;
+        p->field_8 = lockId;
+        p->field_18 = resource;
     }
     p->field_c++;
     *p->field_0 = 0;
     OS_RestoreIrq(saved);
 }
-
-
-
-
-

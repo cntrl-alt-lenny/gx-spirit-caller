@@ -6,16 +6,22 @@ typedef struct {
     short power10;
     unsigned char used, digitBytes[32];
 } BaseTen;
-typedef union { double d; u64 bits; } Double;
+
+typedef union {
+    double d;
+    u64 bits;
+} Double;
+
 extern int __signbitd(double);
 extern int __fpclassifyd(double value);
-extern double func_020b007c(double, int *);
+extern double func_020b007c(double, int *eptr);
 extern double func_020b0138(double, int);
 extern unsigned char __msl_generic_count_bits64(unsigned long long value);
 extern void __two_exp(BaseTen *, int);
-extern void __ull2dec(BaseTen *, u64);
-extern void __timesdec(BaseTen *, BaseTen *, BaseTen *);
+extern void __ull2dec(BaseTen *buf, u64 value);
+extern void __timesdec(BaseTen *product, BaseTen *left, BaseTen *right);
 extern u64 _ll_ufrom_d(double);
+
 void __num2dec_internal(BaseTen *out, double value) {
     int exponent;
     Double fraction;
@@ -24,6 +30,7 @@ void __num2dec_internal(BaseTen *out, double value) {
     signed char sign = __signbitd(value) != 0;
     int shift;
     u64 mantissa;
+
     if (value == 0.0) {
         out->negative = sign;
         out->power10 = 0;
@@ -38,7 +45,9 @@ void __num2dec_internal(BaseTen *out, double value) {
         out->digitBytes[0] = __fpclassifyd(value) == 1 ? 0x4e : 0x49;
         return;
     }
-    if (sign) value = 0.0 - value;
+    if (sign) {
+        value = 0.0 - value;
+    }
     normalized = func_020b007c(value, &exponent);
     fraction.d = normalized;
     mantissa = fraction.bits | 0x10000000000000ULL;

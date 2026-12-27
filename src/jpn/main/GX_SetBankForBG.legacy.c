@@ -3,13 +3,13 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 extern u16 gVramBankState[];
-void GX_SetBankForBG(int v)
-{
+
+void GX_SetBankForBG(int banks) {
     u16 t = gVramBankState[1];
     u16 c = gVramBankState[0];
-    gVramBankState[0] = ~v & (c | t);
-    gVramBankState[1] = v;
-    switch (v) {
+    gVramBankState[0] = ~banks & (c | t);
+    gVramBankState[1] = banks;
+    switch (banks) {
     case 8:
         *(u8 *)0x04000243 = 0x81;
         break;

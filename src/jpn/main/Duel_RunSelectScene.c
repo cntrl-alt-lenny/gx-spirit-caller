@@ -21,18 +21,20 @@ extern state_t gTextState;
 extern char data_0218fda0[],data_021058a9[];
 extern int data_020c4e08[],data_020c4f08[];
 extern s8 data_020c57e4[],data_020c57d0[],data_020c57ec[],data_020c57fc[],data_020c5810[],data_020c5824[],data_020c5838[],data_020c584c[],data_020c5854[],data_020c5874[],data_020c5864[],data_020c586c[],data_020c5880[],data_020c588c[],data_020c5894[],data_020c589c[],data_020c58b4[],data_020c58ac[],data_020c58b0[],data_020c58cc[],data_020c58e0[];
-extern void Text_LoadFonts(int);
-extern int CardData_SetWork(int);
+extern void Text_LoadFonts(int mask);
+extern int CardData_SetWork(void *files);
 extern void GameText_Load(int);
-extern int Deck_GetCount(void),Deck_GetDuelist(int),Puzzle_GetCount(void),Puzzle_GetFile(int);
-extern void Text_InitArea(state_t*,int,int),Text_SetLanguage(int);
+extern int Deck_GetCount(void),Deck_GetDuelist(int index),Puzzle_GetCount(void),
+        Puzzle_GetFile(int puzzle);
+extern void Text_InitArea(state_t*text,int width,int height),Text_SetLanguage(int language);
 extern char *GameText_Get(int id);
-extern char *Deck_GetName(int i);
-/* The first two arguments are the context and text pointers; the definition of 4f88 spells both as int. */
-extern void Text_Draw(void *,s8 *,int,int,int,int);
-extern void func_02004f6c(void *,s8 *,int,int,int,int);
-extern void func_02012578(int unused0);
-extern void Duel_SetUpPuzzle(int,int),GameText_Free(void),CardData_Free(void),Text_FreeFonts(void),Scene_SetFunction(void*);
+extern char *Deck_GetName(int index);
+extern void Text_Draw(void *text, s8 *string, void *tiles, int x, int y, int size);
+/* Draw the menu labels using the Japanese layout. */
+extern void Text_DrawMixed4bpp(void *text, s8 *string, void *tiles, int x, int y, int size);
+extern void Duel_SetUpFixedOpponent(int unused0);
+extern void Duel_SetUpPuzzle(int puzzle,int level),GameText_Free(void),CardData_Free(void),
+        Text_FreeFonts(void),Scene_SetFunction(void*scene);
 extern int Duel_RunScene(void);
 #define S gSharedState
 #define PAD (*(Pad *)gKeys)
@@ -45,7 +47,7 @@ int Duel_RunSelectScene(void) {
  case 0:
  S.c3c=0; S.c48=0; S.c38=(unsigned short)S.f38; S.bc4[0]=0; S.bc4[1]=1; S.bb0=0; S.bb4=-1; S.c40=0; S.flag0=1;
  S.state++; S.row=0; S.drawn=0; S.digit=0;
- Text_LoadFonts(2); CardData_SetWork((int)data_0218fda0); GameText_Load(0); break;
+ Text_LoadFonts(2); CardData_SetWork(data_0218fda0); GameText_Load(0); break;
  case 1:
  if (!S.drawn || K) {
  S.drawn=1;
@@ -93,27 +95,27 @@ int Duel_RunSelectScene(void) {
  case 1: OS_SPrintf(buf,data_020c5824); break;
  case 2: OS_SPrintf(buf,data_020c5838); break;
  }
- func_02004f6c(&gTextState,buf,G2_GetBG1CharPtr(),16,(line+1)*10,10);
+ Text_DrawMixed4bpp(&gTextState,buf,G2_GetBG1CharPtr(),16,(line+1)*10,10);
  if(S.c48<2) OS_SPrintf(buf,data_020c584c,S.c48); else OS_SPrintf(buf,data_020c5854);
- func_02004f6c(&gTextState,buf,G2_GetBG1CharPtr(),16,(line+2)*10,10);
+ Text_DrawMixed4bpp(&gTextState,buf,G2_GetBG1CharPtr(),16,(line+2)*10,10);
  OS_SPrintf(buf,data_020c5874,S.bb0?data_020c5864:data_020c586c);
- func_02004f6c(&gTextState,buf,G2_GetBG1CharPtr(),16,(line+3)*10,10);
+ Text_DrawMixed4bpp(&gTextState,buf,G2_GetBG1CharPtr(),16,(line+3)*10,10);
  OS_SPrintf(buf,data_020c5880,S.c38);
- func_02004f6c(&gTextState,buf,G2_GetBG1CharPtr(),16,(line+4)*10,10);
+ Text_DrawMixed4bpp(&gTextState,buf,G2_GetBG1CharPtr(),16,(line+4)*10,10);
  OS_SPrintf(buf,data_020c588c,data_020c4e08[S.b88]);
- func_02004f6c(&gTextState,buf,G2_GetBG1CharPtr(),16,(line+5)*10,10);
+ Text_DrawMixed4bpp(&gTextState,buf,G2_GetBG1CharPtr(),16,(line+5)*10,10);
  OS_SPrintf(buf,data_020c5894,data_020c4f08[S.b84]);
- func_02004f6c(&gTextState,buf,G2_GetBG1CharPtr(),16,(line+6)*10,10);
+ Text_DrawMixed4bpp(&gTextState,buf,G2_GetBG1CharPtr(),16,(line+6)*10,10);
  OS_SPrintf(buf,data_020c589c,Puzzle_GetFile(S.b8c));
- func_02004f6c(&gTextState,buf,G2_GetBG1CharPtr(),16,(line+7)*10,10);
+ Text_DrawMixed4bpp(&gTextState,buf,G2_GetBG1CharPtr(),16,(line+7)*10,10);
  OS_SPrintf(buf,data_020c58b4,S.flag0?data_020c58ac:data_020c58b0);
- func_02004f6c(&gTextState,buf,G2_GetBG1CharPtr(),16,(line+8)*10,10);
+ Text_DrawMixed4bpp(&gTextState,buf,G2_GetBG1CharPtr(),16,(line+8)*10,10);
  OS_SPrintf(buf,data_020c58cc,S.flag1?data_020c58ac:data_020c58b0);
- func_02004f6c(&gTextState,buf,G2_GetBG1CharPtr(),16,(line+9)*10,10);
- func_02004f6c(&gTextState,data_020c58e0,G2_GetBG1CharPtr(),0,(S.row+1)*10,10);
+ Text_DrawMixed4bpp(&gTextState,buf,G2_GetBG1CharPtr(),16,(line+9)*10,10);
+ Text_DrawMixed4bpp(&gTextState,data_020c58e0,G2_GetBG1CharPtr(),0,(S.row+1)*10,10);
  }
  }
- if(PAD.pressed&0xc00) { func_02012578(0); S.state++; }
+ if(PAD.pressed&0xc00) { Duel_SetUpFixedOpponent(0); S.state++; }
  else if(PAD.pressed&3) {
  if(S.b88==3) Duel_SetUpPuzzle(S.b8c,0);
  else switch(S.c40) {

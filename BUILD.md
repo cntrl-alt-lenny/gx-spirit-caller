@@ -112,7 +112,7 @@ the ledger. The ones you run yourself:
 | `port_to_region.py` | Porting one EUR match to USA or JPN by fingerprint |
 | `check_delink_dupes.py` | After editing any `delinks.txt` |
 | `check_relocs_kept.py --base <ref>` | After editing any `relocs.txt`: a line that is gone hides a flaw, so it needs a reason in `tools/relocs_exceptions.txt`. Prints each line whose overlay was newly named, for the reviewer; CI runs it. A line may have an offset, `to:0x021d3188 add:-0x11`: the original means the sum. **Never run `dsd format` on a config with such a line:** it writes `add:0xffffffef`, which dsd itself cannot read |
-| `check_call_mismatches.py [--version <ver>] [--list] [--write]` | To find calls whose arguments or result do not fit our definition of the function. A list to work from, not a check yet; `--write` renews `docs/ledger/call-mismatches.tsv` |
+| `check_call_mismatches.py --check [--version <ver>] [--base origin/main]` | The gate checks EUR against `docs/ledger/call-mismatches.tsv` and USA/JPN against their source at the merge base with `origin/main`. `--base` also forbids ledger growth. Use `--list` to inspect calls or `--write` alone to refresh EUR. |
 | `check_open_relocs.py [--version <ver>]` | After editing `relocs.txt` or naming a symbol of another overlay: a name taken from an open `overlays(...)` line is a guess. Known ones are warnings (`tools/open_relocs_baseline.txt`, which only shrinks); CI runs it |
 | `check_match_invariants.py --version <ver>` | After changing `src/` or `config/` |
 | `validate_attempts.py`, `park_one.py`, `record_shipped.py` | Checking and writing the attempts ledger |
@@ -206,28 +206,35 @@ project Codex trusts.
 
 ### Tool sources and offline installation
 
-The compiler, assembler and linker share one download at
-`http://decomp.aetias.com/files/mwccarm.zip`. The build calls this bundle
-`latest`. HTTP does not authenticate the server. The bundle's original
-source and permission to redistribute it remain unknown.
+[`tools/configure.py`](tools/configure.py) selects the build versions.
+[`tools/download_tool.py`](tools/download_tool.py) forms the addresses below.
+The last column shows which unpacked files have SHA-256 checksums in
+[`tools/tool_hashes.json`](tools/tool_hashes.json).
 
-The downloader uses GitHub release assets for dsd, objdiff-cli and wibo at
-the tags above. For the optional ARM assembler and objdump it uses
-[xPack Arm GCC releases](https://github.com/xpack-dev-tools/arm-none-eabi-gcc-xpack/releases)
-with the supplied tag. Both installed Windows binaries contain the version
-string `2.45.1.20251203`. The exact xPack archive tag is unconfirmed.
+| Download | Version | Address | Files checked |
+|---|---|---|---|
+| Metrowerks compiler, assembler and linker | `latest` | `http://decomp.aetias.com/files/mwccarm.zip` | All hosts, the five compiler versions above, each version's `lmgr8c.dll`, plus `mwasmarm` and `mwldarm` from `2.0/sp1p5` |
+| dsd | `v0.11.0` | `https://github.com/AetiasHax/ds-decomp/releases/download/v0.11.0/dsd-{system}-{machine}{exe}` | Windows x86-64 only, `dsd.exe` |
+| objdiff-cli | `v2.7.1` | `https://github.com/encounter/objdiff/releases/download/v2.7.1/objdiff-cli-{system}-{machine}{exe}` | None |
+| wibo (Linux) | `0.6.16` | `https://github.com/decompals/wibo/releases/download/0.6.16/wibo` | None |
+| Optional [xPack Arm GCC](https://github.com/xpack-dev-tools/arm-none-eabi-gcc-xpack/releases) tools | User-supplied tag | `https://github.com/xpack-dev-tools/arm-none-eabi-gcc-xpack/releases/download/{tag}/xpack-arm-none-eabi-gcc-{ver}-{triple}.{ext}` | Windows x86-64 only, assembler, objdump and eight DLLs in `bin/` |
 
-[`tools/tool_hashes.json`](tools/tool_hashes.json) records SHA-256 values
-from this project's installed build tools. These are local reference values.
-They cannot establish publisher authenticity or licensing.
+For dsd and objdiff, [the host](tools/get_platform.py) supplies the system,
+machine and Windows `.exe` suffix. For xPack, `ver` drops the leading `v` from
+the tag. The platform and archive type supply the rest, such as `win32-x64.zip`.
+Both Windows binaries contain the version string `2.45.1.20251203`.
+The exact xPack archive tag is unknown.
 
-* On every host the downloader checks the five compiler executables above,
-  the default assembler and linker, and each tier's `lmgr8c.dll`. Those
-  executables reference that DLL. No separate licence file was present.
-* On Windows x86-64 it also checks dsd and the two xPack executables and
-  eight DLLs installed under `bin/`. No objdiff-cli, wibo or other host
-  binaries were available to hash. Unlisted tools print a warning and
-  retain their existing download behaviour.
+**Metrowerks archive.** The downloader always uses the same HTTP address,
+whatever tag it receives. HTTP does not authenticate the server. The archive's
+original source and the terms for its use and redistribution are unknown.
+No separate licence file was found with the installed tools.
+
+The checksums come from local installations. They establish whether the files
+match those copies. They cannot establish publisher identity or licensing.
+
+* For tools or platforms without a checksum list the downloader warns and
+  continues. A missing list for a tool and platform covered above stops it.
 * The downloader checks unpacked bytes before installing listed files or
   running the binutils version checks. Changing the tag does not bypass the
   hashes. A compiler cache marker triggers a fresh check when the downloader

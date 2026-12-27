@@ -1,5 +1,5 @@
-int Card_IsPlacedByEffectOnly(int x) {
-    switch (x) {
+int Card_IsPlacedByEffectOnly(int card) {
+    switch (card) {
     case 0x1497:
     case 0x1498:
     case 0x1499:

@@ -5,19 +5,20 @@ typedef struct {
 
 extern char gOsThreadInfo[];
 extern char data_0219f098[];
-extern int no_need_inq(int x);
-extern void send_tcp(int a, int b, void *c, int d, int e);
-extern int get_targetip(int x);
-extern void send_arprequest(unsigned int);
+extern int no_need_inq(int address);
+extern void send_tcp(void *data, unsigned int size, func_02072398_t *ctx, unsigned int flags,
+        unsigned int e);
+extern int get_targetip(int address);
+extern void send_arprequest(unsigned int ip);
 
-void tcp_send_handshake(func_02072398_t *a0, int a1, int a2) {
-    if (no_need_inq(a0->field_1c) == 0) {
+void tcp_send_handshake(func_02072398_t *connection, int flags, int a2) {
+    if (no_need_inq(connection->field_1c) == 0) {
         if (*(char **)(gOsThreadInfo + 4) == data_0219f098) {
             goto pathA;
         }
     }
-    send_tcp(0, 0, a0, a1, a2);
+    send_tcp(0, 0, connection, flags, a2);
     return;
 pathA:
-    send_arprequest(get_targetip(a0->field_1c));
+    send_arprequest(get_targetip(connection->field_1c));
 }

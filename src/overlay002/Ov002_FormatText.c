@@ -1,22 +1,24 @@
-extern char *DialogText_Get(int idx);
-extern void func_ov002_0229cdb8(void *self, unsigned int arg1);
+#include "game/ov002_dialog_text.h"
 
-void Ov002_FormatText(char *dst, const char *fmt, const char *str)
-{
-    *dst = 0;
-    if (((unsigned int)fmt & 0xfffe0000) == 0)
-        fmt = DialogText_Get((int)fmt);
-    if (((unsigned int)str & 0xfffe0000) == 0)
-        str = DialogText_Get((int)str);
-    if (fmt == 0) return;
-    while (*fmt != 0) {
-        if (*fmt == '%' && fmt[1] == 's') {
-            *dst = 0;
-            func_ov002_0229cdb8(dst, (unsigned int)str);
-            func_ov002_0229cdb8(dst, (unsigned int)(fmt + 2));
+void Ov002_FormatText(char *destination, const char *format, const char *replacement) {
+    *destination = 0;
+    if (((unsigned int)format & DIALOG_ADDRESS_MASK) == 0) {
+        format = DialogText_Get((int)format);
+    }
+    if (((unsigned int)replacement & DIALOG_ADDRESS_MASK) == 0) {
+        replacement = DialogText_Get((int)replacement);
+    }
+    if (format == 0) {
+        return;
+    }
+    while (*format != 0) {
+        if (*format == '%' && format[1] == 's') {
+            *destination = 0;
+            Ov002_AppendDialogText(destination, (unsigned int)replacement);
+            Ov002_AppendDialogText(destination, (unsigned int)(format + 2));
             return;
         }
-        *dst++ = *fmt++;
+        *destination++= *format++;
     }
-    *dst = 0;
+    *destination = 0;
 }

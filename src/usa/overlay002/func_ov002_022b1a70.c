@@ -1,4 +1,4 @@
-/* func_ov002_022b1a70: draw one line of the bonus list into its row of the
+/* Ov002_DrawResultRow: draw one line of the bonus list into its row of the
  * 16-row ring, unless that row already shows it. Returns how many rows the
  * line took (a label too wide for one row continues on the next), or 0 when
  * the line does not apply. */
@@ -46,14 +46,14 @@ extern void Text_SetLanguage(int mode);
 extern int Text_IsFinished(void *text);
 extern void Text_WriteMap(Dims02001e94 *size, unsigned short *dst, int tile, int color);
 extern void Text_DrawWithOutline(Text *text, const char *string, char *dst, int x, int y, int font);
-extern unsigned int func_0201174c(int i);
+extern unsigned int Duel_GetBaseResultAmount(int i);
 extern const char *GameText_Get(int id);
-extern int func_ov002_022b02b8(int v);
-extern int func_ov002_022b1764(State *p, int kind);
+extern int Ov002_IsNewDuelBonus(int v);
+extern int Ov002_GetResultAmount(State *p, int kind);
 
 #define RULE ((gSave.flags & 0x1f00000) >> 20)
 
-int func_ov002_022b1a70(State *p, int index, int kind)
+int Ov002_DrawResultRow(State *p, int index, int kind)
 {
     int rows = 1;
     int color;
@@ -77,7 +77,7 @@ int func_ov002_022b1a70(State *p, int index, int kind)
         if (kind == 1 && RULE == 4) {
             int rate, bonus;
             rate = data_0210586c[0x4c] * 4 + 102;
-            bonus = func_0201174c(gSharedState[0x2e9]);
+            bonus = Duel_GetBaseResultAmount(gSharedState[0x2e9]);
             sprintf(rateText, data_ov002_022cc7ec, GameText_Get(kind + 0x838), bonus, rate);
             Text_DrawWithOutline(&gTextState, rateText, dst, 1, 2, 12);
         } else if (kind == 0x75 && RULE == 1) {
@@ -101,7 +101,7 @@ int func_ov002_022b1a70(State *p, int index, int kind)
             color = 3;
         else if (kind == 3 || kind == 0x75)
             color = 4;
-        else if (func_ov002_022b02b8(kind - 4))
+        else if (Ov002_IsNewDuelBonus(kind - 4))
             color = 2;
         if (!Text_IsFinished(&gTextState) || gTextState.width >= 182 || kind == 1 || kind == 2) {
             Text_WriteMap(&gTextState.size, (unsigned short *)((char *)G2S_GetBG2ScrPtr() + index * 128), index * 52 + 2, color);
@@ -113,7 +113,7 @@ int func_ov002_022b1a70(State *p, int index, int kind)
                 Text_DrawWithOutline(&gTextState, gTextState.rest, dst, 1, 2, 12);
             rows++;
         }
-        int value = func_ov002_022b1764(p, kind);
+        int value = Ov002_GetResultAmount(p, kind);
         if (kind == 1 || kind == 2 || kind == 0x75 || value > 0) {
             int x;
             Text_SetLanguage(0);

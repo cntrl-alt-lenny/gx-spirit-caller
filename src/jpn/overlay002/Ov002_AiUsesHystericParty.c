@@ -1,10 +1,11 @@
-struct F02296b80_F2 { unsigned short bit0 : 1; unsigned short rest : 15; };
-struct F02296b80_Self { unsigned short f0; struct F02296b80_F2 f2; };
+#include "../game/ov002_ai.h"
 
-extern int Ov002_CountListableCards(unsigned int bit, unsigned short f0, int zero);
-extern int func_ov002_02291138(struct F02296b80_Self *self, int arg1);
+extern int Ov002_CountListableCards(unsigned int player, unsigned short card, int filter);
+extern int Ov002_AiCanPayDiscard(Ov002Effect *effect, Ov002Effect *previous);
 
-int Ov002_AiUsesHystericParty(struct F02296b80_Self *self, int arg1) {
-    if (Ov002_CountListableCards(self->f2.bit0, self->f0, 0) < 2) return 0;
-    return func_ov002_02291138(self, arg1);
+int Ov002_AiUsesHystericParty(Ov002Effect *effect, Ov002Effect *previous) {
+    if (Ov002_CountListableCards(effect->player, effect->id, 0) < 2) {
+        return 0;
+    }
+    return Ov002_AiCanPayDiscard(effect, previous);
 }

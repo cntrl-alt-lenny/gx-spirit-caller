@@ -23,41 +23,60 @@ struct Obj {
     char padbc[0xc8];
     int value;
 };
-void NNSi_G3dFuncSbc_NODE(struct Obj *o)
-{
+
+void NNSi_G3dFuncSbc_NODE(struct Obj *o) {
     if (!(o->flags & 0x200)) {
         u8 id;
         u8 st;
         int busy;
+
         o->id = o->pc[1];
         id = o->id;
         o->flags |= 4;
         o->out = &o->value;
-        if (o->cb != 0) st = o->state;
-        else st = 0;
+        if (o->cb != 0) {
+            st = o->state;
+        } else {
+            st = 0;
+        }
         if (st == 1) {
             o->flags &= ~0x40;
             o->cb(o);
-            if (o->cb != 0) st = o->state;
-            else st = 0;
+            if (o->cb != 0) {
+                st = o->state;
+            } else {
+                st = 0;
+            }
             busy = o->flags & 0x40;
-        } else busy = 0;
+        } else {
+            busy = 0;
+        }
         if (busy == 0) {
             struct Handler *h = o->handler;
-            if (h->arg == 0 || !(h->bits[(u32)id >> 5] & (1 << (id & 0x1f))) || !h->test(o->out, h->arg, id)) {
+
+            if (h->arg == 0 || !(h->bits[(u32)id >> 5] & (1 << (id & 0x1f))) || !h->test(o->out,
+                h->arg, id)) {
                 *o->out = o->pc[2] & 1;
             }
         }
         if (st == 2) {
             o->flags &= ~0x40;
             o->cb(o);
-            if (o->cb != 0) st = o->state;
-            else st = 0;
+            if (o->cb != 0) {
+                st = o->state;
+            } else {
+                st = 0;
+            }
             busy = o->flags & 0x40;
-        } else busy = 0;
+        } else {
+            busy = 0;
+        }
         if (busy == 0) {
-            if (*o->out != 0) o->flags |= 1;
-            else o->flags &= ~1;
+            if (*o->out != 0) {
+                o->flags |= 1;
+            } else {
+                o->flags &= ~1;
+            }
         }
         if (st == 3) {
             o->flags &= ~0x40;
@@ -66,4 +85,3 @@ void NNSi_G3dFuncSbc_NODE(struct Obj *o)
     }
     o->pc += 3;
 }
-

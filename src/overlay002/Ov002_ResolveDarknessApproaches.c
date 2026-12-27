@@ -1,6 +1,6 @@
 #include "ov002_core.h"
-extern int Ov002_IsTargetStillThere(void *self, int flag, int *out);
-extern int Ov002_CountActiveCards(int cmd);
+extern int Ov002_IsTargetStillThere(void *self, int idx, int *out);
+extern int Ov002_CountActiveCards(int id);
 extern void Ov002_FlipCardByEffect(void *self, int a, int b, int c);
 
 struct Self022177d4_F4 {

@@ -14,7 +14,7 @@
  *     reloc: from:0x020417e4 kind:load to:0x020fe7f0 (relocs.txt:6622).
  *  3. src/main/func_02041ca8.legacy_sp3.c:
  *     reloc: from:0x02041d98 kind:load to:0x020fe7f0 (relocs.txt:6684).
- *  4. src/main/func_02040e3c.legacy_sp3.c:
+ *  4. src/main/DwcHttp_ParseResponse.legacy_sp3.c:
  *     reloc: from:0x020410cc kind:load to:0x020fe7f0 (relocs.txt:6566).
  *
  * Not const: inside main's .data span (delinks.txt line 4); the landed

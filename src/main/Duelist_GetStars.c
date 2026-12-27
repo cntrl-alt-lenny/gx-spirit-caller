@@ -1,11 +1,13 @@
-/* Keep the scale and offset before dividing by 40 to match the original. */
-extern char *GetSystemWork(void);
-extern int Duelist_ChooseDeck(int a, int b);
-extern int Deck_GetLevel(int);
+#include "game/system_work.h"
 
-int Duelist_GetStars(int p) {
-    int n;
+extern int Duelist_ChooseDeck(int duelist, int b);
+extern u32 Deck_GetLevel(int index);
+
+/* Keep the scale and offset before dividing by 40 to match the original. */
+int Duelist_GetStars(int duelist) {
+    int level;
+
     GetSystemWork();
-    n = Deck_GetLevel(Duelist_ChooseDeck(p, 0));
-    return (n * 4 + 20) / 40 + 1;
+    level = Deck_GetLevel(Duelist_ChooseDeck(duelist, 0));
+    return (level * 4 + 20) / 40 + 1;
 }

@@ -23,9 +23,9 @@ void Ov011_ShowPictureAt(int partOfDay, int atOnce) {
     }
     picture = SPOT_PICTURE(map->area, map->highlight);
     if (picture == PICTURE_HARBOUR) {
-        if (func_0201a3ec() || MapPlace_IsOpen(NUMBER_SHIP_1)) {
+        if (SysWork_CheckFirstShip() || MapPlace_IsOpen(NUMBER_SHIP_1)) {
             picture = PICTURE_HARBOUR_SHIP_1;
-        } else if (func_0201a498() || MapPlace_IsOpen(NUMBER_SHIP_2)) {
+        } else if (SysWork_CheckSecondShip() || MapPlace_IsOpen(NUMBER_SHIP_2)) {
             picture = PICTURE_HARBOUR_SHIP_2;
         }
     }

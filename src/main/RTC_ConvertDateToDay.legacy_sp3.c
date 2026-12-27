@@ -9,7 +9,9 @@ typedef struct {
 
 unsigned int RTC_ConvertDateToDay(Date *d) {
     unsigned int days;
-    if (d->year >= 100 || d->month < 1 || d->month > 12 || d->day < 1 || d->day > 31 || d->wday >= 7 || d->month < 1 || d->month > 12) {
+
+    if (d->year >= 100 || d->month < 1 || d->month > 12 || d->day < 1 || d->day > 31 ||
+        d->wday >= 7 || d->month < 1 || d->month > 12) {
         return -1;
     }
     days = d->day - 1 + data_021026a4[d->month];

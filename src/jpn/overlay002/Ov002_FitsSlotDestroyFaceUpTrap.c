@@ -1,0 +1,30 @@
+#include "../game/ov002_effect_steps.h"
+
+extern unsigned int Card_GetType(int id);
+extern int Ov002_IsTrapMonster(int, int);
+
+int Ov002_FitsSlotDestroyFaceUpTrap(Ov002Effect *effect, int player, int slot) {
+    int id = SLOT(player, slot).card.id;
+
+    if (slot < MONSTER_SLOTS) {
+        if (Ov002_IsTrapMonster(player, slot) == 0) {
+            return 0;
+        }
+    }
+    if (id == 0) {
+        return 0;
+    }
+    if (SLOT(player, slot).faceUp == 0) {
+        return 0;
+    }
+    if (Card_GetType(id) != CARD_TYPE_TRAP) {
+        return 0;
+    }
+    if ((SLOT(player, slot).flags >> 9) & 1) {
+        return 0;
+    }
+    if (func_ov002_021c1e10(effect, player, slot) == 0) {
+        return 0;
+    }
+    return func_ov002_021c1fa4(effect, player, slot, 1) != 0;
+}

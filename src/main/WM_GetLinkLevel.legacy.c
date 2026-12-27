@@ -1,13 +1,3 @@
-/* WM_GetLinkLevel: sibling of WM_ReadStatus (WMi_CheckInitialized early-out)
- * and WM_GetMPReceiveBufferSize/WMi_StartMP (WMi_GetSystemWork()->field_4 "node"
- * pointer, re-read fresh before each DC_InvalidateRange-guarded access).
- * WMi_GetSystemWork() is called ONCE and cached in "obj" (matching the
- * shipped sibling shape) -- obj->field_4 is re-read fresh at each
- * point since it's a value stored through the pointer, not the
- * pointer itself. Dispatches on the u16 tag at node[0]: tag 9 does
- * an extra validity check before falling through to the shared tag
- * 0xa/0xb tail that reads node[0xbc]. */
-
 #include <nitro/os_cache.h>
 #include <nitro/wm.h>
 

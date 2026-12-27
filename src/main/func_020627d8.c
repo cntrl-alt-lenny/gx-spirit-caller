@@ -3,16 +3,16 @@
  *
  *     stmdb sp!, {r4, lr}
  *     mov   r4, r0
- *     bl    func_02062530
+ *     bl    Gt2_CloseAllConnections
  *     mov   r0, r4
- *     bl    func_02064aa0
+ *     bl    Gt2_FreeSocket
  *     ldmia sp!, {r4, pc}
  */
 
-extern void func_02062530(int x);
-extern void func_02064aa0(int x);
+extern void Gt2_CloseAllConnections(int x);
+extern void Gt2_FreeSocket(int self);
 
 void func_020627d8(int x) {
-    func_02062530(x);
-    func_02064aa0(x);
+    Gt2_CloseAllConnections(x);
+    Gt2_FreeSocket(x);
 }

@@ -1,13 +1,13 @@
 #include <nitro/types.h>
 
-void *memchr(u8 *a0, s32 a1, s32 a2) {
-    u8 target = (u8)a1;
-    while (a2 != 0) {
-        u8 c = *a0++;
+void *memchr(u8 *data, s32 value, s32 size) {
+    u8 target = (u8)value;
+    while (size != 0) {
+        u8 c = *data++;
         if (c == target) {
-            return a0 - 1;
+            return data - 1;
         }
-        a2--;
+        size--;
     }
     return NULL;
 }

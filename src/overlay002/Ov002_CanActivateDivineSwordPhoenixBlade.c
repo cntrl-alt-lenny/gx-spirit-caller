@@ -8,7 +8,7 @@ typedef struct {
 
 extern int Ov002_FindLastInGraveById(int player, int arg1);
 extern int Ov002_CanRemoveFromGrave(int arg0, int arg1);
-extern int Ov002_CountListableCards(int a, unsigned short b, int c);
+extern int Ov002_CountListableCards(int player, unsigned short card, int filter);
 
 int Ov002_CanActivateDivineSwordPhoenixBlade(S0220b634 *self, int arg1) {
     if (arg1 != 0) {

@@ -1,4 +1,3 @@
-/* USA: the address at offset 0x3000 in the scene is 0x0220e2a0, 0x260 earlier than in EUR. */
 #include "../game/ov004_core.h"
 
 extern char gOv004_PathBgSita2a[], gOv004_PathBgSita2b[], gOv004_PathBgSita1b[];

@@ -5,7 +5,7 @@ struct Ov0280c4Self {
 
 extern int data_ov002_022cd664[];
 extern char data_ov002_022cf09c[];
-extern void Ov002_OpenCardList(int a, int b, int c, int d);
+extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
 
 int Ov002_ResolveSenriEye(struct Ov0280c4Self *self) {
     unsigned bit0 = self->b0;

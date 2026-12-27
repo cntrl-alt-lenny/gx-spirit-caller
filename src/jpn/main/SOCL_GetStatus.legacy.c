@@ -2,7 +2,7 @@
 
 extern int SOCL_SocketIsInvalid(void *);
 extern int SOCLi_GetReadBufferOccpiedSize(void *self);
-extern int SOCLi_GetWriteBufferFreeSize(void *self);
+extern int SOCLi_GetWriteBufferFreeSize(void *socket);
 
 int SOCL_GetStatus(void *self) {
     int flags = 0;

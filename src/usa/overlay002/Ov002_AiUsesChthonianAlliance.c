@@ -1,14 +1,16 @@
-typedef unsigned short u16;
-struct Self { u16 f0; u16 b0 : 1; u16 rest : 15; };
+#include "../game/ov002_ai.h"
 
-extern int func_ov002_022575f0(struct Self *self);
-extern int func_ov002_0228c754(int b0, int p, void *fn);
-extern int Ov002_CountOtherFaceUpMonstersWithSameId(int b0, int i);
+extern int Ov002_GetFittingSlotsInCurrentMode(Ov002Effect *effect);
+extern int Ov002_AiPickSlotByScore(int player, int mask, void *scoreSlot);
+extern int Ov002_CountOtherFaceUpMonstersWithSameId(int, int);
 
-int Ov002_AiUsesChthonianAlliance(struct Self *self) {
-    int p = func_ov002_0228c754(self->b0, func_ov002_022575f0(self), (void *)Ov002_CountOtherFaceUpMonstersWithSameId);
-    if (p >= 0) {
-        if (Ov002_CountOtherFaceUpMonstersWithSameId(self->b0, p) != 0) return 1;
+int Ov002_AiUsesChthonianAlliance(Ov002Effect *effect) {
+    int target = Ov002_AiPickSlotByScore(effect->player, Ov002_GetFittingSlotsInCurrentMode(effect),
+            (void *)Ov002_CountOtherFaceUpMonstersWithSameId);
+    if (target >= 0) {
+        if (Ov002_CountOtherFaceUpMonstersWithSameId(effect->player, target) != 0) {
+            return 1;
+        }
     }
     return 0;
 }

@@ -1,17 +1,15 @@
-/* Card_GetPasswordPrice: p = File_Load(data_020c6ae0, 4, 0);
- * idx = Card_GetIndex(a0); r = p[idx] (u16, loaded before the guard);
- * if (p) Task_InvokeLocked(p); return r. */
+extern unsigned short *File_Load(void *path, int alignment, int group);
+extern unsigned short Card_GetIndex(int id);
+extern void Task_InvokeLocked(void *block);
+extern char data_020c6ae0[];
 
-extern unsigned short *File_Load(void *p, int n, int m);
-extern unsigned short  Card_GetIndex(int id);
-extern void            Task_InvokeLocked(void *p);
-extern char            data_020c6ae0[];
+int Card_GetPasswordPrice(int card) {
+    unsigned short *prices = File_Load(data_020c6ae0, 4, 0);
+    int index = Card_GetIndex(card);
+    unsigned short price = prices[index];
 
-int Card_GetPasswordPrice(int a0) {
-    unsigned short *p = File_Load(data_020c6ae0, 4, 0);
-    int idx = Card_GetIndex(a0);
-    unsigned short r = p[idx];
-    if (p != 0)
-        Task_InvokeLocked(p);
-    return r;
+    if (prices != 0) {
+        Task_InvokeLocked(prices);
+    }
+    return price;
 }

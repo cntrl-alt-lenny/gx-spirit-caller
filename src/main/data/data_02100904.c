@@ -2,9 +2,9 @@
  * token.
  * "\\i1\\" (4 chars + NUL, zero-padded to 8 bytes (automatic from array
  * size > literal length)).
- * Reader(s): func_0205a18c (relocs.txt from:0x0205a96c kind:load
- * to:0x02100904); func_0205a974 (relocs.txt from:0x0205ae44 kind:load
- * to:0x02100904); func_0205af90 (relocs.txt from:0x0205b794 kind:load
+ * Reader(s): Gpi_SetProfileTextField (relocs.txt from:0x0205a96c kind:load
+ * to:0x02100904); Gpi_SetProfileNumericField (relocs.txt from:0x0205ae44 kind:load
+ * to:0x02100904); Gpi_HandleProfileReply (relocs.txt from:0x0205b794 kind:load
  * to:0x02100904).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x02100904-0x0210090c.

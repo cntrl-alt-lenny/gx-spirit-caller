@@ -1,18 +1,3 @@
-/* WCM_SetRecvDCFCallback: IRQ-bracketed store of arg to data_021a0890[+0x28].
- *
- *     stmdb sp!, {r4, lr}
- *     mov   r4, r0
- *     bl    OS_DisableIrq
- *     ldr   r1, .L_0207cbdc
- *     str   r4, [r1, #0x28]
- *     bl    OS_RestoreIrq
- *     ldmia sp!, {r4, lr}
- *     bx    lr
- *  .L_0207cbdc: .word data_021a0890
- *
- * Cloud verified byte-identical with sp2p3 in brief 036's research note.
- */
-
 #include <nitro/os_irq.h>
 
 typedef struct {
@@ -22,8 +7,8 @@ typedef struct {
 
 extern state_021a0890_t data_021a0890;
 
-void WCM_SetRecvDCFCallback(int arg) {
+void WCM_SetRecvDCFCallback(int callback) {
     int saved = OS_DisableIrq();
-    data_021a0890.f_28 = arg;
+    data_021a0890.f_28 = callback;
     OS_RestoreIrq(saved);
 }

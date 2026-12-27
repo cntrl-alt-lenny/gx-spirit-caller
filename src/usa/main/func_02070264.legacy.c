@@ -18,7 +18,7 @@ typedef struct {
 } Data_021a63d0_0207034c_t;
 
 extern Data_021a63d0_0207034c_t gOsThreadInfo;
-extern int CPSi_SocWrite2(int a, int b, int c, int d);
+extern int CPSi_SocWrite2(int first, int firstSize, int second, int secondSize);
 
 void func_02070264(void) {
     Obj_0207034c_t *r4 = gOsThreadInfo.ptr_4->f_a4;

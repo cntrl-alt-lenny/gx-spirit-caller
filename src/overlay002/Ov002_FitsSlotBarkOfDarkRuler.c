@@ -8,9 +8,9 @@ typedef struct {
 } Card021c1e44;
 
 extern int gOv002_Battle[];
-extern int func_ov002_021c1ef0(Card021c1e44 *a0, int a1, int a2);
+extern int func_ov002_021c1ef0(Card021c1e44 *card, int side, int slot);
 extern int func_ov002_021c1e44(Card021c1e44 *a0, int a1, int a2);
-extern void Ov002_ComputeCardStats(int player, int idx, int *out);
+extern void Ov002_ComputeCardStats(int player, int slot, int *ctx);
 int Ov002_FitsSlotBarkOfDarkRuler(Card021c1e44 *self, int player, int idx) {
     int info[11];
     int value;

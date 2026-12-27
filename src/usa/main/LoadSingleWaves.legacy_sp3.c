@@ -1,6 +1,10 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct Pair { int a; int b; } Pair;
+typedef struct Pair {
+    int a;
+    int b;
+} Pair;
+
 typedef struct Rec {
     u8 type;
     u8 pad1;
@@ -10,14 +14,14 @@ typedef struct Rec {
 } Rec;
 
 extern void func_02095f4c(Pair *p, void *);
-extern int SND_GetNextInstData(void *q, Rec *r, Pair *t);
+extern int SND_GetNextInstData(void *base, Rec *out, Pair *state);
 extern int LoadSingleWave(void *a, int b, int c, int d);
 
-int LoadSingleWaves(void *a, void *q, int key, int c, int d)
-{
+int LoadSingleWaves(void *a, void *q, int key, int c, int d) {
     Pair t;
     Pair p8;
     Rec r;
+
     func_02095f4c(&p8, q);
     t = p8;
     if (q == 0) {

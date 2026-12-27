@@ -10,9 +10,9 @@ typedef struct {
 } Obj_02063e0c;
 
 extern int func_020643d8(Obj_02063e0c *);
-extern void func_02061fa4(Obj_02063e0c *);
+extern void func_02061fa4(Obj_02063e0c *self);
 extern int func_020628fc(Obj_02063e0c *);
-extern int func_02061c5c(Obj_02063e0c *, int, void *, int);
+extern int func_02061c5c(Obj_02063e0c *self, int, void *, int);
 
 int func_02063e0c(Obj_02063e0c *p, void *b, int c) {
     if (p->fC != 1) {

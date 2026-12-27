@@ -1,7 +1,7 @@
 #include "../game/ov002_duel.h"
 #include "ov002_core.h"
 
-extern int Ov002_CanChangeControl(int player, int idx, int id);
+extern int Ov002_CanChangeControl(int self, int idx, int id);
 
 int Ov002_FitsSlotMysticBox(struct Ov002Self *self, int player, int idx) {
     Ov002Slot *row;

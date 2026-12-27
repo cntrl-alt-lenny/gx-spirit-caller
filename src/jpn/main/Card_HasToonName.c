@@ -1,18 +1,20 @@
-int Card_HasToonName(int x) {
-    switch (x) {
-    case 0x1123:
-    case 0x127d:
-    case 0x127e:
-    case 0x127f:
-    case 0x12a5:
-    case 0x12be:
-    case 0x154a:
-    case 0x1561:
-    case 0x1562:
-    case 0x1563:
-    case 0x1564:
-    case 0x1565:
-    case 0x1566:
+#include "game/card_ids.h"
+
+int Card_HasToonName(int id) {
+    switch (id) {
+    case 4387:
+    case MANGA_RYU_RAN:
+    case TOON_MERMAID:
+    case TOON_SUMMONED_SKULL:
+    case BLUE_EYES_TOON_DRAGON:
+    case 4798:
+    case 5450:
+    case TOON_DEFENSE:
+    case 5474:
+    case TOON_MASKED_SORCERER:
+    case TOON_GEMINI_ELF:
+    case 5477:
+    case TOON_GOBLIN_ATTACK_FORCE:
         return 1;
     }
     return 0;

@@ -16,8 +16,8 @@
 #define BIT0(x)  (((unsigned)((x) << 31)) >> 31)
 #define LOW13(x) (((unsigned)((x) << 19)) >> 19)
 
-extern int  Card_HasSameName(int a, int b);
-extern void Ov002_QueueShowTargetAtDeckTop(int bit);
+extern int  Card_HasSameName(int first, int second);
+extern void Ov002_QueueShowTargetAtDeckTop(int player);
 extern void Ov002_QueueFlipDeckTopDisplay(int player);
 extern int Ov002_AddDeckCardToHand(int bit, void *addr);
 extern void Ov002_SendDeckTopToGrave(int bit, int b, int c);

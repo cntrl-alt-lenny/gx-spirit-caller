@@ -17,7 +17,7 @@ struct Slot {
 
 extern struct D016c data_ov002_022d016c;
 extern char data_ov002_022cf16c[];
-extern int Ov002_GetSlotType(int player, int i);
+extern int Ov002_GetSlotType(int player, int slot);
 
 int Ov002_CanActivateMagiciansUnite(void *self_raw) {
     struct SelfF2 *self2;

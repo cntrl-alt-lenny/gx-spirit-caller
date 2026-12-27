@@ -5,11 +5,11 @@ typedef struct {
     void        (*callback)(int b);
 } obj_02032c78_t;
 
-extern int func_020334cc(obj_02032c78_t *o);
+extern int Wifi_CaptureError(obj_02032c78_t *o);
 
 void func_02032c78(int a, int b, obj_02032c78_t *o) {
     o->flags &= ~0x200;
-    if (func_020334cc(o) != 0) {
+    if (Wifi_CaptureError(o) != 0) {
         return;
     }
     if (b != 0) {

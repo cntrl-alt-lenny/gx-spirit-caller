@@ -1,4 +1,3 @@
-/* JPN: textWidths is at 0x0220ef44, 0x260 bytes earlier than in EUR. */
 #include "../game/ov004_core.h"
 
 #define TEXT_PICTURES 0xc80

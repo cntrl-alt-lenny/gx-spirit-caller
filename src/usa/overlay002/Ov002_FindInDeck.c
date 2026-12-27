@@ -1,6 +1,6 @@
 #include "../game/ov002_duel.h"
 
-s32 Ov002_FindInDeck(s32 side, s32 id)
+s32 Ov002_FindInDeck(s32 side, s32 copy)
 {
     u32 i = 0;
 
@@ -11,7 +11,7 @@ s32 Ov002_FindInDeck(s32 side, s32 id)
             u32 v = *(u32 *)p;
             u32 hi = (v << 2) >> 24;
             u32 lo = (v << 18) >> 31;
-            if (id == (s32)(hi * 2 + lo)) {
+            if (copy == (s32)(hi * 2 + lo)) {
                 return i;
             }
             i++;

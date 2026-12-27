@@ -1,7 +1,7 @@
 #include <nitro/mi.h>
 
 extern void *func_02031ffc(void *a, int b);
-extern void func_020322e8(void *a);
+extern void func_020322e8(void *head);
 
 void *func_02032028(void *a0, int a1) {
     void *r = func_02031ffc(a0, a1);

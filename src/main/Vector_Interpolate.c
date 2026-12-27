@@ -1,8 +1,7 @@
-
-int Vector_Interpolate(int a, int b, int *p, int *q, int *out) {
-    int d = b - a;
-    out[0] = (p[0] * d + q[0] * a) / b;
-    out[1] = (p[1] * d + q[1] * a) / b;
-    out[2] = (p[2] * d + q[2] * a) / b;
+int Vector_Interpolate(int elapsed, int duration, int *start, int *target, int *out) {
+    int remaining = duration - elapsed;
+    out[0] = (start[0] * remaining + target[0] * elapsed) / duration;
+    out[1] = (start[1] * remaining + target[1] * elapsed) / duration;
+    out[2] = (start[2] * remaining + target[2] * elapsed) / duration;
     return 1;
 }

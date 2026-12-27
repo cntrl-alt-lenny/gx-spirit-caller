@@ -17,9 +17,9 @@ extern State data_ov002_022ce288;
 
 extern s32 Ov002_CountMonsters(s32 a);
 extern int Ov002_DestroySlot(Unit *u, s32 a, s32 b);
-extern int func_ov002_021e96a0(void *self, int player, int idx);
-extern int Ov002_CountSlotsWhere(void *self, int (*fn)());
-extern void func_ov002_0226b034(s32 a, s32 b, s32 c);
+extern int Ov002_FitsSlotDestroyOpposingMonsters(void *effect, int player, int targetSlot);
+extern int Ov002_CountSlotsWhere(void *effect, int (*test)());
+extern void Ov002_RequestChooseEffectTarget(s32 player, s32 effectId, s32 value);
 
 s32 Ov002_ResolvePineappleBlast(Unit *u)
 {
@@ -31,10 +31,10 @@ s32 Ov002_ResolvePineappleBlast(Unit *u)
     case 0x80:
         return 0x7f;
     case 0x7f:
-        if (Ov002_CountSlotsWhere(u, func_ov002_021e96a0) == 0) {
+        if (Ov002_CountSlotsWhere(u, Ov002_FitsSlotDestroyOpposingMonsters) == 0) {
             return 0;
         }
-        func_ov002_0226b034(1 - u->b, u->id, 0);
+        Ov002_RequestChooseEffectTarget(1 - u->b, u->id, 0);
         return 0x7e;
     case 0x7e: {
         s32 v = data_ov002_022cf16c.replyValues[0];

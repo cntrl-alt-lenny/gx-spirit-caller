@@ -1,11 +1,12 @@
+#include "game/ov002_areas.h"
 #include "ov002_core.h"
 
 extern int Card_IsMonster(int id);
 extern int func_0203176c(int id);
 extern int Ov002_IsSpellTrapSetBlocked(int id);
-extern int Ov002_FindFreeSpellZone(int player);
+extern int Ov002_FindFreeSpellZone(int self);
 extern int Card_GetIcon(int id);
-extern void Ov002_AddToCardList(int a, int b, int c);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
 void Ov002_ListCardsForDustTornado(int player, int unused1, int idx) {
     char *rowptr = data_ov002_022cf08c + (player & 1) * 0x868;
@@ -26,5 +27,5 @@ void Ov002_ListCardsForDustTornado(int player, int unused1, int idx) {
             return;
         }
     }
-    Ov002_AddToCardList(player, 0xb, idx);
+    Ov002_AddToCardList(player, HAND, idx);
 }

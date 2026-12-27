@@ -5,7 +5,6 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-
 typedef struct {
     u32 words[4];
 } EntryName;
@@ -33,11 +32,13 @@ typedef struct {
 
 static inline EntryName *nameAt(const Dictionary *dict, u32 index) {
     EntryTable *table = (EntryTable *)((u8 *)dict + dict->entriesOffset);
+
     return (EntryName *)((u8 *)table + table->namesOffset) + index;
 }
 
 static inline void *dataAt(const Dictionary *dict, u32 index) {
     EntryTable *table = (EntryTable *)((u8 *)dict + dict->entriesOffset);
+
     return &table->data[table->entrySize * index];
 }
 
@@ -51,8 +52,9 @@ void *NNS_G3dGetResDataByName(const Dictionary *dict, const EntryName *name) {
 
         for (i = 0; i < dict->entryCount; i++) {
             const EntryName *found = nameAt(dict, i);
-            if (found->words[0] == word0 && found->words[1] == word1 &&
-                found->words[2] == word2 && found->words[3] == word3) {
+
+            if (found->words[0] == word0 && found->words[1] == word1 && found->words[2] == word2 &&
+                found->words[3] == word3) {
                 return dataAt(dict, i);
             }
         }
@@ -65,11 +67,13 @@ void *NNS_G3dGetResDataByName(const Dictionary *dict, const EntryName *name) {
             below = nodes + above->child[0];
             while (above->testBit > below->testBit) {
                 u32 bit = (name->words[below->testBit >> 5] >> (below->testBit & 31)) & 1;
+
                 above = below;
                 below = nodes + below->child[bit];
             }
             {
                 const EntryName *found = nameAt(dict, below->entryIndex);
+
                 if (found->words[0] == name->words[0] && found->words[1] == name->words[1] &&
                     found->words[2] == name->words[2] && found->words[3] == name->words[3]) {
                     return dataAt(dict, below->entryIndex);

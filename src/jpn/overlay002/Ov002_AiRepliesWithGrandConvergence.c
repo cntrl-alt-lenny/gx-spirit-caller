@@ -1,9 +1,14 @@
-typedef unsigned short u16;
-struct S { u16 f0; u16 bit0:1; u16 rest:15; };
-extern char data_ov002_022d008c[];
-extern int func_ov002_02280870(int bit0);
-int Ov002_AiRepliesWithGrandConvergence(struct S *self) {
-    if (*(int *)(data_ov002_022d008c + 0xcec) != self->bit0) return 0;
-    if (*(unsigned int *)(data_ov002_022d008c + 0xcf8) > 1) return 0;
-    return func_ov002_02280870(self->bit0) < 0;
+#include "../game/ov002_ai.h"
+#include "../game/ov002_turn.h"
+
+extern int Ov002_AiCompareBoards(int player);
+
+int Ov002_AiRepliesWithGrandConvergence(Ov002Effect *effect) {
+    if (TURN.turnPlayer != effect->player) {
+        return 0;
+    }
+    if ((u32)TURN.phase > STANDBY_PHASE) {
+        return 0;
+    }
+    return Ov002_AiCompareBoards(effect->player) < 0;
 }

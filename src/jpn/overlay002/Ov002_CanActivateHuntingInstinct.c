@@ -1,4 +1,4 @@
-extern int func_ov002_021ff37c(void *self, int arg);
+extern int Ov002_CanActivateSummonFromHandList(void *effect, int context);
 
 struct F0220d7c0_Self {
     unsigned short pad0;
@@ -14,7 +14,7 @@ struct F0220d7c0_Self {
 int Ov002_CanActivateHuntingInstinct(struct F0220d7c0_Self *self, int arg) {
     if (self->type == 8) {
         if (self->bit == self->a) return 0;
-        return func_ov002_021ff37c(self, arg);
+        return Ov002_CanActivateSummonFromHandList(self, arg);
     }
     return 0;
 }

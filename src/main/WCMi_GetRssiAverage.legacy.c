@@ -5,6 +5,7 @@ int WCMi_GetRssiAverage(void) {
     int sum = 0;
     int i;
     unsigned char count = data_021a08bc;
+
     if (count > 16) {
         for (i = 0; i < 16; i++) {
             sum += data_021a08c0[i];

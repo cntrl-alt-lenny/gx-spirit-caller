@@ -3,7 +3,7 @@
 
 extern void DWCi_Acc_CreateTempLoginId(void *self);
 extern void MATHi_CRC32InitTableRev(unsigned int *table, unsigned int poly);
-extern int MATH_CalcCRC32(int a, int b, int c);
+extern int MATH_CalcCRC32(int table, int data, int size);
 
 struct F020532f4 {
     unsigned int size;

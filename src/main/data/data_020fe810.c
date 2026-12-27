@@ -1,7 +1,7 @@
 /* data_020fe810 (4 bytes, 4-aligned): string constant.
  * ": " (2 chars + NUL, zero-padded to 4 bytes (automatic from array size >
  * literal length)).
- * Reader(s): func_02040e3c (relocs.txt from:0x020410e0 kind:load
+ * Reader(s): DwcHttp_ParseResponse (relocs.txt from:0x020410e0 kind:load
  * to:0x020fe810).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x020fe810-0x020fe814.

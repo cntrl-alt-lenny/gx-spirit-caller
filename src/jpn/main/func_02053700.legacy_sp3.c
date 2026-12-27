@@ -9,8 +9,8 @@ extern int data_0219e310;
 extern int func_0205383c(signed char *name, int len, unsigned char *hdr, int *out);
 extern void func_020539f0(void);
 extern int func_02054ca0(int a, int b, int c, int d, unsigned char *e, int *f);
-extern int Gs_CloseSocket(int unused0);
-extern int func_02054f8c(int a0);
+extern int Gs_CloseSocket(int socket);
+extern int Gs_IsSocketReadable(int a0);
 extern int Gs_GetMilliseconds(void);
 int func_02053700(void) {
     signed char name[0x40];
@@ -21,7 +21,7 @@ int func_02053700(void) {
         data_0219e310 = 1;
         return 1;
     }
-    if (func_02054f8c(data_0219e394.x0)) {
+    if (Gs_IsSocketReadable(data_0219e394.x0)) {
         int len = func_02054ca0(data_0219e394.x0, (int)name, 0x40, 0, hdr, &size);
         if (func_0205383c(name, len, hdr, &flags) == 0) {
             Gs_CloseSocket(data_0219e394.x0);

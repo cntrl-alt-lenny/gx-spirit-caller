@@ -5,7 +5,7 @@
  *     bx  ip
  */
 
-extern int Ov002_CountFaceUpCardsOfExcept(int player, int id, int exclude);
+extern int Ov002_CountFaceUpCardsOfExcept(int player, int want, int exclude);
 
 int Ov002_CountFaceUpCardsOf(int player, int id) {
     return Ov002_CountFaceUpCardsOfExcept(player, id, -1);

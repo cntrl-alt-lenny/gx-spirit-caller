@@ -1,4 +1,4 @@
-extern int Card_IsSpirit(int unused0);
+extern int Card_IsSpirit(int id);
 extern int func_020300bc(int a);
 
 int func_02030808(int a) {

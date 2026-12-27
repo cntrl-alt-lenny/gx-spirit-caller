@@ -1,8 +1,8 @@
-extern char *func_0205236c(int);
-extern void func_0204fe54(int a, int b, int c);
+extern char *DwcData_GetPlayerSlot(int idx);
+extern void func_0204fe54(int a, int mode, int data);
 
 void func_02051f48(int a0, int a1, int unused2) {
-    char *p = func_0205236c(a0);
+    char *p = DwcData_GetPlayerSlot(a0);
     p[0x1d] = *(unsigned char *)(p + 0x1e);
     unsigned short val = *(unsigned short *)(p + 0x22);
     switch (val) {

@@ -1,8 +1,9 @@
-/* Card_IsVehicroid: frameless-leaf const-compare -> switch defeats predication. */
-int Card_IsVehicroid(int a0) {
-    switch (a0) {
-    case 0x1a53:
-    case 0x1a5c:
+#include "game/card_ids.h"
+
+int Card_IsVehicroid(int id) {
+    switch (id) {
+    case 6739:
+    case VEHICROID_CONNECTION_ZONE:
         return 1;
     }
     return 0;

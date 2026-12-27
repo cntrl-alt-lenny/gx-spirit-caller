@@ -2,7 +2,7 @@
  * token.
  * "\\password\\" (10 chars + NUL, zero-padded to 12 bytes (automatic from
  * array size > literal length)).
- * Reader(s): func_0205a18c (relocs.txt from:0x0205a8fc kind:load
+ * Reader(s): Gpi_SetProfileTextField (relocs.txt from:0x0205a8fc kind:load
  * to:0x02100814).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x02100814-0x02100820.

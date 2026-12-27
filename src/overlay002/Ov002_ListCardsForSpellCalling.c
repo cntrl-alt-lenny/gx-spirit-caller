@@ -1,11 +1,12 @@
+#include "game/ov002_areas.h"
 #include "ov002_core.h"
 
 extern int data_ov002_022cf17c[];
-extern int Ov002_FindFreeSpellZone(int player);
+extern int Ov002_FindFreeSpellZone(int self);
 extern int Card_GetType(int id);
 extern int Card_GetIcon(int id);
 extern int Ov002_IsSpellTrapSetBlocked(int id);
-extern void Ov002_AddToCardList(int a, int b, int c);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
 /* Ov002_ListCardsForSpellCalling: gate Ov002_FindFreeSpellZone(player)>=0, then scan
  * player's 0x260 id-array (bounded by data_ov002_022cf17c count) firing
@@ -26,7 +27,7 @@ void Ov002_ListCardsForSpellCalling(int player, int unused1, int unused2) {
             if (Card_GetType(id) == 22) {
                 if (Card_GetIcon(id) == 5) {
                     if (Ov002_IsSpellTrapSetBlocked(id) == 0) {
-                        Ov002_AddToCardList(player, 13, i);
+                        Ov002_AddToCardList(player, DECK, i);
                     }
                 }
             }

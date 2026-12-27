@@ -29,6 +29,6 @@ void Ov004_LeaveWarpNetwork(void) {
     }
     if (gOv004_WarpSocketsRunning != 0) {
         gOv004_WarpSocketsRunning = 0;
-        func_0206e73c();
+        SOC_CleanUpSockets();
     }
 }

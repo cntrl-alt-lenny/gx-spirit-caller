@@ -15,16 +15,16 @@ struct Battle { int player; int other; };
 extern struct Battle gOv002_Battle;
 extern int data_ov002_022cd744[];
 extern struct { char pad[0xd44]; int v; } data_ov002_022d016c;
-extern int Ov002_AskYesNo(int x);
-extern int func_ov002_02202d5c(struct node *self, struct node *other);
-extern int Ov002_CountFittingSlots(void *self);
-extern int func_ov002_02240f88(struct Self *self, u16 *arg);
-extern int func_ov002_0223f684(struct S0223f684 *self, int arg1);
+extern int Ov002_AskYesNo(int text);
+extern int Ov002_CanActivateRedirectAttackOrEffect(struct node *self, struct node *other);
+extern int Ov002_CountFittingSlots(void *effect);
+extern int Ov002_ChooseReplacementEffectTarget(struct Self *effect, u16 *previous);
+extern int Ov002_ChooseFieldTarget(struct S0223f684 *effect, int previous);
 int Ov002_ChooseShift(struct node *self, struct node *other) {
  int a, b;
  switch (data_ov002_022ce288.state) {
  case 0:
-  a = func_ov002_02202d5c(self, other) == 2;
+  a = Ov002_CanActivateRedirectAttackOrEffect(self, other) == 2;
   b = self->category == 0x12 && gOv002_Battle.player != self->owner && gOv002_Battle.other == self->owner && Ov002_CountFittingSlots(self) != 0;
   if (a && b) {
    data_ov002_022ce288.state = 10;
@@ -43,8 +43,8 @@ int Ov002_ChooseShift(struct node *self, struct node *other) {
   break;
  }
  switch (self->fa) {
- case 1: return func_ov002_02240f88((struct Self *)self, (u16 *)other);
- case 2: return func_ov002_0223f684((struct S0223f684 *)self, (int)other);
+ case 1: return Ov002_ChooseReplacementEffectTarget((struct Self *)self, (u16 *)other);
+ case 2: return Ov002_ChooseFieldTarget((struct S0223f684 *)self, (int)other);
  }
  return 1;
 }

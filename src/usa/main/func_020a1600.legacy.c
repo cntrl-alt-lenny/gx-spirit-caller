@@ -8,7 +8,7 @@ extern int func_020a0958(void);
 extern void func_020a1038(int);
 extern void func_020a1b04(int, int, int);
 extern void func_020a3148(int, int, int);
-extern void func_020a32b4(void *, void *, int, int);
+extern void func_020a32b4(void *state, void *source, int flags, int value);
 extern unsigned char func_020a3560(void);
 extern unsigned int func_020a35c0(void);
 extern int func_020a35d4(void);

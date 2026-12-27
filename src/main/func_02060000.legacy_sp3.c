@@ -1,7 +1,7 @@
 extern char data_02101234[], data_02101244[], data_02101254[], data_02101260[], data_02101270[];
 extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
-extern void Gpi_SetError(int *a0, int a1, int a2);
-extern void Gpi_QueueError(void *a0, int a1, int a2);
+extern void Gpi_SetError(int *context, int error, int message);
+extern void Gpi_QueueError(void *context, int a1, int kind);
 
 int func_02060000(int *ctx, char *text, int *offset, char *key, char *value) {
     int c;

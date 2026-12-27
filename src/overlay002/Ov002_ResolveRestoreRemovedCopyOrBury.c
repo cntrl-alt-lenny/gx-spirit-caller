@@ -1,0 +1,37 @@
+#include "game/ov002_effect_steps.h"
+
+extern int Ov002_FindCard(u32 copy);
+extern int Ov002_CountFreeMonsterZones(int);
+extern int func_ov002_021c3608(int, int, int);
+extern int Ov002_CanSpecialSummon(int);
+extern int Ov002_GoesToGrave(int);
+extern void Ov002_QueueMoveCopyRemovedToGrave(u32, u32);
+extern void func_ov002_0227ac64(int player, Ov002CardWord *card, int faceUp, int position,
+        u32 sourceAndFlags);
+
+int Ov002_ResolveRestoreRemovedCopyOrBury(Ov002Effect *effect) {
+    int player = effect->player ^ effect->swapPlayer;
+    int packed = Ov002_FindCard(effect->copy);
+    int side = (unsigned char)packed;
+    int index = (u16)((u32)packed >> 16);
+
+    if (Ov002_CanSpecialSummon(player) == 0) {
+        return 0;
+    }
+    if ((unsigned char)((u16)packed >> 8) == 15 && func_ov002_021c3608(player, side, index) != 0) {
+        if (Ov002_CountFreeMonsterZones(player) != 0) {
+            u16 id = effect->id;
+            int mode = 2;
+            if (id == 0x16be) {
+                mode = 0;
+            }
+            func_ov002_0227ac64(player, &DUEL.players[side & 1].removed[index], 1, mode, (u32)id <<
+                    16);
+        } else {
+            if (Ov002_GoesToGrave(effect->copy) != 0) {
+                Ov002_QueueMoveCopyRemovedToGrave(side, effect->copy);
+            }
+        }
+    }
+    return 0;
+}

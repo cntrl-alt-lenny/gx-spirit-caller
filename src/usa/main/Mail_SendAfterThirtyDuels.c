@@ -1,13 +1,13 @@
 typedef struct {
-    unsigned short s[87];
-} Tbl_0200a204;
+    unsigned short mailIds[87];
+} MailTable;
 
 extern char data_020b4766[];
-extern int Duelist_GetPerson(int a);
-extern void Mail_Add(int a, int b);
+extern int Duelist_GetPerson(int duelist);
+extern void Mail_Add(int id, int value);
 
-void Mail_SendAfterThirtyDuels(int a0) {
-    Tbl_0200a204 t = *(Tbl_0200a204 *)data_020b4766;
+void Mail_SendAfterThirtyDuels(int duelist) {
+    MailTable table = *(MailTable *)data_020b4766;
 
-    Mail_Add(t.s[Duelist_GetPerson(a0)], a0);
+    Mail_Add(table.mailIds[Duelist_GetPerson(duelist)], duelist);
 }

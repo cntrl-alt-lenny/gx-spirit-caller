@@ -86,7 +86,7 @@ void Ov004_OpenCardView(void) {
     func_0208539c(*model, MODEL_CULL);
     func_020853dc(*model, MODEL_LIGHTS);
     REG_DISPCNT = (REG_DISPCNT & ~PLANES_MASK) | PLANES(PLANE_BG0 | PLANE_BG1);
-    func_02021b28();
+    Script_InitSingleSharedSlot();
     REG_SWAP_BUFFERS = SWAP_W_BUFFER;
     ScriptPlayer_Init();
 

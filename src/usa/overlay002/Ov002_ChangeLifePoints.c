@@ -1,95 +1,138 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_command.h"
+#include "../game/ov002_battle.h"
+#include "game/card_ids.h"
 
-typedef struct { u16 f0,f2,f4,f6; char pad[0x804]; int active,state; unsigned int timer; } State;
-extern State data_ov002_022ce870;
+extern struct {
+    int unk0, player;
+} data_ov002_022cd65c;
+extern int Card_IsToon(int id);
+extern int Ov002_GetDuelRecord(int id);
+extern void Ov002_SetDuelRecord(int id, int value);
+extern void Ov002_UpdateDuelRecordMax(int id, int value);
+extern void Ov002_AddToDuelRecord(int id, int amount);
+extern void Ov002_AppendSlotEffect(int player, int slot, int kindAndParameter, int pair, int value);
+extern int Ov002_StartScreenCommand(int command, int args, int, int);
+extern int Ov002_IsScreenCommandBusy(int screen);
 
-extern struct { int a,b,c; } gOv002_Battle;
-extern struct { int a,player; } data_ov002_022cd65c;
-extern int Card_IsToon(int unused0);
-extern int func_ov002_021b0a2c(int arg0);
-extern void func_ov002_021b0a74(int id,int value);
-extern void func_ov002_021b0afc(void *self,int arg);
-extern void func_ov002_021b0b24(int self,int arg1);
-extern void func_ov002_021b1e40(int,int,int,int,int);
-extern int func_ov002_0229acd0(int,int,int,int);
-extern int Ov002_IsScreenCommandBusy(int arg);
-void Ov002_ChangeLifePoints(int arg) {
- int side;
- int kind,card,delta;
- side = (data_ov002_022ce870.f0 & 0x8000) ? 1:0;
- if(arg) delta=data_ov002_022ce870.f2; else delta=-data_ov002_022ce870.f2;
- kind=data_ov002_022ce870.f4;
- card=data_ov002_022ce870.f6;
- switch(data_ov002_022ce870.state) {
- case 0: {
-
-  func_ov002_0229acd0(14,side,delta,(u16)(((unsigned char)kind<<8)|1));
-  if(data_ov002_022cf08c.players[side&1].lifePoints>0 && data_ov002_022cf08c.players[side&1].lifePoints<=-delta) {
-   data_ov002_022cf08c.lethalCard=card;
-   switch(card) {
-   case 0x16ec: case 0x1725: case 0x1729: case 0x1985: case 0x1986: case 0x1b2e: case 0x1b2f:
-    if(gOv002_Battle.c) data_ov002_022cf08c.players[(1-side)&1].unk28=card;
-    break;
-   }
-  }
-  if(side==(data_ov002_022cd65c.player^1) && delta<0) {
-   if(kind==1) {
-    int amount=-delta;
-    func_ov002_021b0afc(3,amount);
-    func_ov002_021b0b24(4,amount);
-    func_ov002_021b0b24(10,amount);
-    func_ov002_021b0afc(9,func_ov002_021b0a2c(10));
-    if(gOv002_Battle.c) {
-     func_ov002_021b0b24(7,amount);
-     if(Card_IsToon(card)) func_ov002_021b0b24(11,amount);
+/* Check for lethal damage when the display starts. Change life points after it finishes. */
+void Ov002_ChangeLifePoints(int gain) {
+    int side;
+    int kind, sourceCard, delta;
+    side = COMMAND_PLAYER;
+    if (gain) {
+        delta = COMMAND.a;
+    } else {
+        delta = -COMMAND.a;
     }
-    if(data_ov002_022cf08c.turnPlayer==(data_ov002_022cd65c.player^1)) {
-     func_ov002_021b0afc(5,amount);
-     func_ov002_021b0b24(6,amount);
+    kind = COMMAND.b;
+    sourceCard = COMMAND.c;
+    switch (COMMAND_QUEUE.step) {
+    case 0: {
+
+        Ov002_StartScreenCommand(14, side, delta, (u16)(((unsigned char)kind << 8) | 1));
+        if (DUEL.players[side & 1].lifePoints > 0 && DUEL.players[side & 1].lifePoints <= -delta) {
+            DUEL.lethalCard = sourceCard;
+            switch (sourceCard) {
+            case VICTORY_DRAGON:
+            case 0x1725:
+            case 0x1729:
+            case 0x1985:
+            case 0x1986:
+            case 0x1b2e:
+            case 0x1b2f:
+                if (BATTLE.direct) {
+                    DUEL.players[(1 - side) & 1].matchWinCard = sourceCard;
+                }
+                break;
+            }
+        }
+        if (side == (data_ov002_022cd65c.player ^ 1) && delta < 0) {
+            if (kind == 1) {
+                int amount = -delta;
+                Ov002_UpdateDuelRecordMax(3, amount);
+                Ov002_AddToDuelRecord(4, amount);
+                Ov002_AddToDuelRecord(10, amount);
+                Ov002_UpdateDuelRecordMax(9, Ov002_GetDuelRecord(10));
+                if (BATTLE.direct) {
+                    Ov002_AddToDuelRecord(7, amount);
+                    if (Card_IsToon(sourceCard)) {
+                        Ov002_AddToDuelRecord(11, amount);
+                    }
+                }
+                if (DUEL.turnPlayer == (data_ov002_022cd65c.player ^ 1)) {
+                    Ov002_UpdateDuelRecordMax(5, amount);
+                    Ov002_AddToDuelRecord(6, amount);
+                }
+                if (DUEL.players[side & 1].lifePoints > 0 &&
+                        DUEL.players[side & 1].lifePoints <= amount &&
+                        side == (data_ov002_022cd65c.player ^ 1)) {
+                    Ov002_SetDuelRecord(8, amount);
+                }
+            } else if (kind == 0) {
+                int amount = -delta;
+                Ov002_UpdateDuelRecordMax(1, amount);
+                Ov002_AddToDuelRecord(2, amount);
+                Ov002_AddToDuelRecord(10, amount);
+                Ov002_UpdateDuelRecordMax(9, Ov002_GetDuelRecord(10));
+                if (DUEL.players[side & 1].lifePoints > 0 &&
+                        DUEL.players[side & 1].lifePoints <= amount &&
+                        side == (data_ov002_022cd65c.player ^ 1)) {
+                    Ov002_SetDuelRecord(8, amount);
+                }
+            }
+            Ov002_SetDuelRecord(55, -delta == DUEL.players[side & 1].lifePoints);
+        }
+        if (side == data_ov002_022cd65c.player && delta < 0) {
+            Ov002_SetDuelRecord(54, 1);
+        }
+        if (side == data_ov002_022cd65c.player && delta > 0) {
+            Ov002_AddToDuelRecord(18, delta);
+        }
+        COMMAND_QUEUE.step++;
+        break;
     }
-    if(data_ov002_022cf08c.players[side&1].lifePoints>0 && data_ov002_022cf08c.players[side&1].lifePoints<=amount && side==(data_ov002_022cd65c.player^1)) func_ov002_021b0a74(8,amount);
-   } else if(kind==0) {
-    int amount=-delta;
-    func_ov002_021b0afc(1,amount);
-    func_ov002_021b0b24(2,amount);
-    func_ov002_021b0b24(10,amount);
-    func_ov002_021b0afc(9,func_ov002_021b0a2c(10));
-    if(data_ov002_022cf08c.players[side&1].lifePoints>0 && data_ov002_022cf08c.players[side&1].lifePoints<=amount && side==(data_ov002_022cd65c.player^1)) func_ov002_021b0a74(8,amount);
-   }
-   func_ov002_021b0a74(55,-delta==data_ov002_022cf08c.players[side&1].lifePoints);
-  }
-  if(side==data_ov002_022cd65c.player && delta<0) func_ov002_021b0a74(54,1);
-  if(side==data_ov002_022cd65c.player && delta>0) func_ov002_021b0b24(18,delta);
-  data_ov002_022ce870.state++;
-  break;
- }
- case 1:
-  if(Ov002_IsScreenCommandBusy(14)) return;
-  func_ov002_0229acd0(73,side,delta,kind);
-  data_ov002_022ce870.state++;
-  data_ov002_022ce870.timer=0;
-  break;
- case 2:
-  if(Ov002_IsScreenCommandBusy(73)) return;
-  if(++data_ov002_022ce870.timer>10) data_ov002_022ce870.state++;
-  break;
- case 3:
-  func_ov002_0229acd0(14,side,delta,(u16)((unsigned char)kind<<8));
-  data_ov002_022ce870.state++;
-  break;
- case 4:
-  if(Ov002_IsScreenCommandBusy(14)) return;
-  if(delta<0) {
-   int life=data_ov002_022cf08c.players[side&1].lifePoints;
-   life+=delta;
-   if(life<0) life=0;
-   data_ov002_022cf08c.players[side&1].lifePoints=life;
-  } else if(data_ov002_022cf08c.players[side&1].lifePoints!=0) data_ov002_022cf08c.players[side&1].lifePoints+=delta;
-  if(kind==2 && side==data_ov002_022cf08c.turnPlayer) func_ov002_021b1e40(side,11,33,0x14c0,-delta);
-  func_ov002_021b0afc(19,data_ov002_022cf08c.players[data_ov002_022cd65c.player&1].lifePoints);
-  func_ov002_021b0afc(20,data_ov002_022cf08c.players[(data_ov002_022cd65c.player^1)&1].lifePoints-data_ov002_022cf08c.players[data_ov002_022cd65c.player&1].lifePoints);
-  func_ov002_0229acd0(8,0,0,0);
-  data_ov002_022ce870.active=0;
-  break;
- }
+    case 1:
+        if (Ov002_IsScreenCommandBusy(14)) {
+            return;
+        }
+        Ov002_StartScreenCommand(73, side, delta, kind);
+        COMMAND_QUEUE.step++;
+        COMMAND_QUEUE.delay = 0;
+        break;
+    case 2:
+        if (Ov002_IsScreenCommandBusy(73)) {
+            return;
+        }
+        if (++COMMAND_QUEUE.delay > 10) {
+            COMMAND_QUEUE.step++;
+        }
+        break;
+    case 3:
+        Ov002_StartScreenCommand(14, side, delta, (u16)((unsigned char)kind << 8));
+        COMMAND_QUEUE.step++;
+        break;
+    case 4:
+        if (Ov002_IsScreenCommandBusy(14)) {
+            return;
+        }
+        if (delta < 0) {
+            int life = DUEL.players[side & 1].lifePoints;
+            life += delta;
+            if (life < 0) {
+                life = 0;
+            }
+            DUEL.players[side & 1].lifePoints = life;
+        } else if (DUEL.players[side & 1].lifePoints != 0) {
+            DUEL.players[side & 1].lifePoints += delta;
+        }
+        if (kind == 2 && side == DUEL.turnPlayer) {
+            Ov002_AppendSlotEffect(side, PLAYER_EFFECTS, 33, LIFE_ABSORBING_MACHINE, -delta);
+        }
+        Ov002_UpdateDuelRecordMax(19, DUEL.players[data_ov002_022cd65c.player & 1].lifePoints);
+        Ov002_UpdateDuelRecordMax(20, DUEL.players[(data_ov002_022cd65c.player ^ 1) & 1].lifePoints -
+                                        DUEL.players[data_ov002_022cd65c.player & 1].lifePoints);
+        Ov002_StartScreenCommand(8, 0, 0, 0);
+        COMMAND_QUEUE.active = 0;
+        break;
+    }
 }

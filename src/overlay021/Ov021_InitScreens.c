@@ -2,8 +2,8 @@
 #include <nitro/gx.h>
 
 extern void Object3d_Init(int count);           /* makes room for 3D objects */
-extern int TextureVram_Init(int banks, int paletteBanks, int size, int source, int paletteSize);
-extern void Keys_SetFastRepeat(int delay, int rate); /* of held keys that repeat */
+extern int TextureVram_Init(int textureBanks, int paletteBanks, int size, int source,
+        int paletteSize);
 
 /* The two bits of SWAP_BUFFERS, sent by Ov021_DrawScripts. */
 extern int gManualSort;                       /* sort transparent polygons by hand */

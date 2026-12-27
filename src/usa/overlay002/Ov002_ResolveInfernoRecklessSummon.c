@@ -11,30 +11,31 @@ extern struct { char pad[0xb0]; u16 value; } data_ov002_022d0d8c;
 extern char data_ov002_022cf0c4[];
 extern struct Record data_ov002_022cdba8[];
 extern int Card_GetDeckLimit(int id);
-extern int Card_IsMonster(int x);
-extern int Card_IsSpecialSummonOnly(int a);
+extern int Card_IsMonster(int id);
+extern int Card_IsSpecialSummonOnly(int card);
 extern int func_020307b4(int a);
-extern int Ov002_FindCard(u32 a);
-extern int Ov002_GetSlotCardId(int a, int b);
-extern int Ov002_CountOwnedOnFieldAndInGrave(int a, int b);
+extern int Ov002_FindCard(u32 copy);
+extern int Ov002_GetSlotCardId(int player, int slot);
+extern int Ov002_CountOwnedOnFieldAndInGrave(int player, int id);
 extern int Ov002_CountFreeMonsterZones(int a);
 extern int Ov002_CanSpecialSummon(int a);
-extern void Ov002_SendHandCardToGrave(void *a, void *b, void *c);
-extern void func_ov002_021d864c(int a, int b);
-extern void func_ov002_021e15b4(int a, int b, int c, int d);
-extern void Ov002_QueueSetHandOpen(int a, int b);
-extern void Ov002_QueueDeckShuffle(int a);
+extern void Ov002_SendHandCardToGrave(int player, void *card, int flags);
+extern void func_ov002_021d864c(int player, int area);
+extern void func_ov002_021e15b4(int player, int id, int all, int flag);
+extern void Ov002_QueueSetHandOpen(int player, int open);
+extern void Ov002_QueueDeckShuffle(int player);
 extern void func_ov002_021e2a4c(void);
 extern void func_ov002_021e2b6c(void);
 extern u16 Ov002_GetTargetSlot(struct node *a, int b);
-extern int Ov002_IsTargetStillThere(struct Node *a, int b, int *c);
-extern int Ov002_ListCards(int a, int b, int c);
-extern void func_ov002_0226af44(int a, int b, int c);
-extern void func_ov002_0226af64(int a);
+extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
+extern int Ov002_ListCards(int player, int card, int filter);
+extern void Ov002_RequestChooseEffectTarget(int player, int effectId, int value);
+extern void func_ov002_0226af64(int player);
 
-extern void func_ov002_0226afc0(int a, int b, int c);
-extern int func_ov002_0226c618(u32 a, int b, int c);
-extern void func_ov002_0227ab74(int a, struct Record *b, int c, int d, u32 e);
+extern void Ov002_RequestCardPromptWithValue(int player, int effectId, int value);
+extern int Ov002_FilterInfernoRecklessSummonMonster(u32 player, int area, int index);
+extern void func_ov002_0227ab74(int player, struct Record *card, int faceUp, int position,
+        u32 sourceAndFlags);
 int Ov002_ResolveInfernoRecklessSummon(struct Self *self) {
  int n = data_ov002_022ce1a8.side;
  int player = n ^ self->side;
@@ -46,8 +47,8 @@ int Ov002_ResolveInfernoRecklessSummon(struct Self *self) {
    int i;
    data_ov002_022d008c.cur = 1-self->side;
    for (i=0;i<=4;i++) {
-    if (func_ov002_0226c618(1-self->side,i,0)) {
-     func_ov002_0226af44(1-self->side,self->id,0);
+    if (Ov002_FilterInfernoRecklessSummonMonster(1-self->side,i,0)) {
+     Ov002_RequestChooseEffectTarget(1-self->side,self->id,0);
      return 0x7f;
     }
    }
@@ -75,11 +76,11 @@ int Ov002_ResolveInfernoRecklessSummon(struct Self *self) {
   self->count = Ov002_ListCards(player,self->id,self->card);
   data_ov002_022ce1a8.index = 0;
   if (!self->count) {
-   func_ov002_0226afc0(player,self->id,0);
+   Ov002_RequestCardPromptWithValue(player,self->id,0);
    return 0x78;
   }
   if (Ov002_CountFreeMonsterZones(player) >= self->count) return 0x7c;
-  func_ov002_0226afc0(player,self->id,1);
+  Ov002_RequestCardPromptWithValue(player,self->id,1);
   return 0x7a;
  case 0x7c:
   if (data_ov002_022ce1a8.index < self->count) {

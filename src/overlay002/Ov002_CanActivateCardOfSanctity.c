@@ -7,7 +7,7 @@ typedef struct {
 } S021ff2c8;
 
 extern int func_ov002_021c2330(int self, int arg1, ...);
-extern int func_ov002_021ff2c8(S021ff2c8 *p, int arg1);
+extern int Ov002_CountHandExceptSource(S021ff2c8 *p, int arg1);
 int Ov002_CanActivateCardOfSanctity(S021ff2c8 *self) {
     int i;
     u32 base;
@@ -21,7 +21,7 @@ int Ov002_CanActivateCardOfSanctity(S021ff2c8 *self) {
             if (p->card.id != 0 && self->field6_9 != ((Ov002Slot *)(base + offset))->card.index * 2 + ((Ov002Slot *)(base + offset))->card.player)
                 return func_ov002_021c2330(side, i, 0) != 0;
         }
-        return func_ov002_021ff2c8(self, side) != 0;
+        return Ov002_CountHandExceptSource(self, side) != 0;
     }
     return 1;
 }

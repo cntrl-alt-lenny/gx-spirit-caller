@@ -1,12 +1,7 @@
-/* Ov002_CommandGainLifePoints: thunk — tail-call Ov002_ChangeLifePoints with r0=0x1.
- *
- *     ldr ip, =
- *     mov r0, #0x1
- *     bx  ip
- */
+#include "../game/ov002_command.h"
 
-extern void Ov002_ChangeLifePoints(int a);
+extern void Ov002_ChangeLifePoints(int gain);
 
 void Ov002_CommandGainLifePoints(void) {
-    Ov002_ChangeLifePoints(0x1);
+    Ov002_ChangeLifePoints(1);
 }

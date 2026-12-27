@@ -1,11 +1,11 @@
 #include <nitro/os_time.h>
 
 extern void *DwcMatch_GetWork(void);
-extern void *func_02068cc8(void *, int);
-extern int func_02068a20(void *, void *, int);
-extern int func_020689dc(void *p);
-extern unsigned short func_020689b8(unsigned short *s);
-extern int func_0204ead0(int, int, int, int, int *, int);
+extern void *GsBrowser_GetServer(void *, int);
+extern int GsServer_GetIntField(void *self, void *name, int fallback);
+extern int GsServer_GetAddress(void *p);
+extern unsigned short GsServer_GetPort(unsigned short *s);
+extern int DwcMatch_SendMatchCommand(int type, int, int, int, int *values, int count);
 extern char data_020ff980[];
 #define W(p,o) (*(int *)((char *)(p)+(o)))
 #define H(p,o) (*(unsigned short *)((char *)(p)+(o)))
@@ -27,13 +27,13 @@ int func_0204d284(int a, int b) {
         return 0;
     }
     if (B(DwcMatch_GetWork(),0x15) == 0) {
-        obj = func_02068cc8(*(void **)((char *)DwcMatch_GetWork()+0xe4),0);
+        obj = GsBrowser_GetServer(*(void **)((char *)DwcMatch_GetWork()+0xe4),0);
         p = DwcMatch_GetWork();
-        W(p,0xf4) = func_02068a20(obj,data_020ff980,0);
+        W(p,0xf4) = GsServer_GetIntField(obj,data_020ff980,0);
         p = DwcMatch_GetWork();
-        W(p,0x24) = func_020689dc(obj);
+        W(p,0x24) = GsServer_GetAddress(obj);
         p = DwcMatch_GetWork();
-        H(p,0xa4) = func_020689b8(obj);
+        H(p,0xa4) = GsServer_GetPort(obj);
         p = DwcMatch_GetWork();
         W(p,0x204) = W(DwcMatch_GetWork(),0xf4);
         count = 1;
@@ -53,5 +53,5 @@ int func_0204d284(int a, int b) {
     mode = W(DwcMatch_GetWork(),0x208) != 0 ? 11 : 1;
     args[0] = B(DwcMatch_GetWork(),0x15);
     p = DwcMatch_GetWork();
-    return func_0204ead0(mode,a,W(p,0x24),H(DwcMatch_GetWork(),0xa4),args,count);
+    return DwcMatch_SendMatchCommand(mode,a,W(p,0x24),H(DwcMatch_GetWork(),0xa4),args,count);
 }

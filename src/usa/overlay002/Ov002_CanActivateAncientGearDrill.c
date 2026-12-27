@@ -9,9 +9,9 @@ struct Self0220c160 {
     u16 : 4;
 };
 
-extern int Ov002_CountFaceUpMonstersWhere(int bit0, void *fn);
-extern int Card_IsAncientGear(int x);
-extern int func_ov002_021ff264(void *self, int arg1);
+extern int Ov002_CountFaceUpMonstersWhere(int player, void *fn);
+extern int Card_IsAncientGear(int id);
+extern int Ov002_CanActivateWithDiscardCost(void *effect, int arg1);
 
 int Ov002_CanActivateAncientGearDrill(struct Self0220c160 *self, int arg1) {
     if (self->kind != 0x23) {
@@ -20,5 +20,5 @@ int Ov002_CanActivateAncientGearDrill(struct Self0220c160 *self, int arg1) {
     }
     if (*(int *)((char *)data_ov002_022cf09c + (self->b0 & 1) * 0x868) == 0)
         return 0;
-    return func_ov002_021ff264(self, arg1);
+    return Ov002_CanActivateWithDiscardCost(self, arg1);
 }

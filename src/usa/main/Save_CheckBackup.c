@@ -21,14 +21,14 @@ typedef struct { u32 type : 8; u32 size : 24; } Packed;
 #define BLOCK_ADDRESS(i) (0x20000 + (i) * 0x4000)
 
 extern u8 data_020c3eb4[];
-extern void *CARD_IsEnabled(void);
-extern void func_0209bef0(u16 id);
-extern void func_0209bee0(u16 id);
+extern int CARD_IsEnabled(void);
+extern void func_0209bef0(u16 lock_id);
+extern void func_0209bee0(u16 lock_id);
 extern int CARD_IdentifyBackup(int type);
 extern int CARDi_RequestStreamCommand(u32 src, u32 dst, u32 length, void *callback, void *arg, int async,
                          int type, int retry, int mode);
-extern void *Task_PostLocked(u32 size, int align, int heap);
-extern void Task_InvokeLocked(void *p);
+extern void *Task_PostLocked(u32 size, int alignment, int group);
+extern void Task_InvokeLocked(void *block);
 extern u32 Save_GetChecksum(void *data, u32 length);
 extern int Save_HasError(void);
 extern void ErrorScreen_HaltOnRead(void);

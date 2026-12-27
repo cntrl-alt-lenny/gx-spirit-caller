@@ -2,8 +2,16 @@
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
-typedef struct Container { void *head; void *f04; } Container;
-typedef struct { char pad[0x64]; unsigned int flag; } ctx_020919d8_t;
+typedef struct Container {
+    void *head;
+    void *f04;
+} Container;
+
+typedef struct {
+    char pad[0x64];
+    unsigned int flag;
+} ctx_020919d8_t;
+
 typedef struct {
     int *head;
     char pad04[0x18];
@@ -36,9 +44,11 @@ void CARDi_OnReadCard(void) {
         OS_ResetRequestIrqMask(0x80000);
         {
             Core *const core = &gCartridgeState;
+
             void (*callback)(void *);
             void *argument;
             int saved;
+
             CARDi_CheckPulledOutCore(CARDi_ReadRomIDCore());
             *core->head = 0;
             callback = core->callback;

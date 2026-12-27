@@ -4,8 +4,8 @@
  * preceding symbol data_ov002_022ca370:
  *
  * EUR evidence is clean STRONG on its own -- 4 static access sites across
- * 3 independent byte-exact-disassembly consumers (func_ov002_0229dbc8.s,
- * func_ov002_0229dd0c.s, func_ov002_0229e27c.s twice), all using the
+ * 3 independent byte-exact-disassembly consumers (Ov002_GetHandCardPosition.s,
+ * Ov002_HitTestHand.s, Ov002_DrawHand.s twice), all using the
  * identical idiom: a boolean selector computed at runtime from a genuine
  * struct-field comparison (moveq #1/movne #0, exhaustive over {0,1}),
  * used as a `lsl #0x2` (word-stride) index -- the index's own structural

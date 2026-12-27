@@ -17,7 +17,7 @@ typedef struct {
 } Data_021a63d0_02070c40_t;
 
 extern Data_021a63d0_02070c40_t gOsThreadInfo;
-extern void CPSi_SslShutdown(Obj_02070c40_t *self);
+extern void CPSi_SslShutdown(Obj_02070c40_t *conn);
 extern void CPSi_TcpShutdownRaw(Obj_02070c40_t *self);
 
 void CPS_TcpShutdown(void) {

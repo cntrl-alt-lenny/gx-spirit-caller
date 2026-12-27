@@ -1,5 +1,5 @@
 /* data_0210136c (16 bytes, 4-aligned): sibling XOR-decrypt key string for
- * func_02060d8c, selected by func_02060520 (src/main/func_02060520.s:76-77,
+ * func_02060d8c, selected by GsData_ClearRequests (src/main/GsData_ClearRequests.s:76-77,
  * _LIT2; relocs.txt from:0x020605fc), called with len=0xf(15). Effective
  * cycling key (reset-on-NUL, see data_0210135c for the algorithm): 00 72
  * 6f 6a 65 63 74 41 70 68 65 78 ("\0rojectAphex") -- trailing 3 bytes

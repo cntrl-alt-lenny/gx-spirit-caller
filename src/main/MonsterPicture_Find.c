@@ -2,41 +2,74 @@
 
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct { u16 key, base; u8 count, pad; u8 flags[6]; } Entry;
-typedef struct { Entry *entries; } Table;
+typedef struct {
+    u16 key, base;
+    u8 count, pad;
+    u8 flags[6];
+} Entry;
+
+typedef struct {
+    Entry *entries;
+} Table;
+
 extern int func_0202c518(unsigned short *a, unsigned short *b);
-extern int Array_FindSorted(void *key, void *base, int count, int size, int (*compare)(unsigned short *, unsigned short *));
+extern int Array_FindSorted(void *key, void *base, int count, int size,
+    int (*compare)(unsigned short *, unsigned short *));
 extern int data_020c7b40;
-extern struct { int pad[2]; Table *table; } gCardData;
-int MonsterPicture_Find(signed char *s) {
+extern struct {
+    int pad[2];
+    Table *table;
+} gCardData;
+
+int MonsterPicture_Find(signed char *path) {
     Entry key;
-    int number, index;
+    int cardId, index;
     Entry *entry;
     int flags, part, i, found;
-    number = (s[9]-'0')*1000 + (s[10]-'0')*100 + (s[11]-'0')*10 + (s[12]-'0');
+
+    cardId = (path[9] - '0') * 1000 + (path[10] - '0') * 100 + (path[11] - '0') * 10 +
+        (path[12] - '0');
     Fill32(0, &key, 12);
-    key.key = number;
+    key.key = cardId;
     index = Array_FindSorted(&key, gCardData.table->entries, (u16)data_020c7b40, 12, func_0202c518);
     entry = &gCardData.table->entries[index];
-    if (index < 0) return 0;
+    if (index < 0) {
+        return 0;
+    }
     flags = 0;
-    if (s[14] == 'a') part = 0; else part = 1;
+    if (path[14] == 'a') {
+        part = 0;
+    } else {
+        part = 1;
+    }
     flags |= part << 6;
-    if (s[15] == 'f') part = 0;
-    else if (s[15] == 'b') part = 1;
-    else part = 2;
+    if (path[15] == 'f') {
+        part = 0;
+    } else if (path[15] == 'b') {
+        part = 1;
+    } else {
+        part = 2;
+    }
     flags |= part << 4;
-    if (s[16] == '0') part = 0;
-    else if (s[16] == '1') part = 1;
-    else if (s[16] == '2') part = 2;
-    else if (s[16] == '3') part = 3;
-    else part = 4;
+    if (path[16] == '0') {
+        part = 0;
+    } else if (path[16] == '1') {
+        part = 1;
+    } else if (path[16] == '2') {
+        part = 2;
+    } else if (path[16] == '3') {
+        part = 3;
+    } else {
+        part = 4;
+    }
     flags |= part << 1;
-    flags |= s[17] == 'd' ? 1 : 0;
+    flags |= path[17] == 'd' ? 1 : 0;
     found = 0;
     for (i = 0; i < entry->count; i++) {
-        if (flags == entry->flags[i]) { found = i; break; }
+        if (flags == entry->flags[i]) {
+            found = i;
+            break;
+        }
     }
     return entry->base + found;
 }
-

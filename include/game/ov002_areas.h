@@ -1,0 +1,17 @@
+#ifndef GAME_OV002_AREAS_H_
+#define GAME_OV002_AREAS_H_
+
+enum {
+    MONSTER_SLOTS = 5,
+    LAST_MONSTER_SLOT = MONSTER_SLOTS - 1,
+    FIRST_BACK_ROW = MONSTER_SLOTS,
+    FIELD_SLOT = 10,
+    PLAYER_EFFECTS = 11,
+    HAND = 11,
+    EXTRA_DECK = 12,
+    DECK = 13,
+    GRAVE = 14,
+    REMOVED = 15
+};
+
+#endif /* GAME_OV002_AREAS_H_ */

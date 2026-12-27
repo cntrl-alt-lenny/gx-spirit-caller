@@ -5,13 +5,12 @@ typedef struct Container {
     void *head;
     void *f04;
 } Container;
-/* The IRQ assembly returns the saved mask in r0. */
+
 extern void OSi_DequeueItem(OSThread *thread, OSMutex *mutex);
 extern void OS_WakeupThread(Container *c);
 extern OSThreadInfo gOsThreadInfo;
 
-void OS_UnlockMutex(OSMutex *mutex)
-{
+void OS_UnlockMutex(OSMutex *mutex) {
     int irq = OS_DisableIrq();
     OSThread *thread = gOsThreadInfo.current;
     if (mutex->thread == thread) {

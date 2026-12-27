@@ -8,7 +8,7 @@ typedef struct {
 } obj_020621dc_t;
 
 extern int func_02062888(void *self);
-extern void func_02061f30(void *a0);
+extern void func_02061f30(void *self);
 extern int func_02061be8(void *self, int a, void *b, int c);
 
 int func_02062168(obj_020621dc_t *o, unsigned int now) {

@@ -1,9 +1,10 @@
+#include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
 
-extern int Card_IsMonster(int x);
-extern int Card_IsArchfiend(int x);
+extern int Card_IsMonster(int id);
+extern int Card_IsArchfiend(int id);
 extern unsigned int Card_GetLevel(int id);
-extern void Ov002_AddToCardList(int player, int kind, int idx);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForPandemonium(int player, int unused, int limitArg) {
     unsigned int limit = limitArg;
     int b0 = player & 1;
@@ -15,7 +16,7 @@ void Ov002_ListCardsForPandemonium(int player, int unused, int limitArg) {
         do {
             int id = row->id;
             if (Card_IsMonster(id) != 0 && Card_IsArchfiend(id) != 0 && Card_GetLevel(id) < limit) {
-                Ov002_AddToCardList(player, 13, idx);
+                Ov002_AddToCardList(player, DECK, idx);
             }
             idx++;
             row++;

@@ -1,7 +1,7 @@
 extern char data_ov002_022cf0c4[];
 extern char data_ov002_022cf0cc[];
-extern int Ov002_GetSlotAttributeWithPriority(int a, int b, int *out);
-extern int Ov002_GetSlotCardId(int a, int b);
+extern int Ov002_GetSlotAttributeWithPriority(int self, int idx, int *out);
+extern int Ov002_GetSlotCardId(int player, int slot);
 
 unsigned int Ov002_GetSlotAttributeMask(unsigned int a, unsigned int b)
 {

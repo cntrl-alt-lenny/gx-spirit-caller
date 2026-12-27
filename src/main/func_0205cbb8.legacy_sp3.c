@@ -30,25 +30,25 @@ typedef struct {
 typedef struct {
     int profile;
     int date;
-    int text;
+    char *text;
 } Message;
 
-extern int GsMem_Alloc(int size);
-extern int func_02054b9c(int *out);
-extern int func_020552dc(void *text);
-extern int func_02056b38(int *ctx, int profile, int type, char *text);
+extern void *GsMem_Alloc(int size);
+extern int Gs_GetSeconds(int *out);
+extern char *Gs_DuplicateString(void *self);
+extern int func_02056b38(int *pp, int key, int type, char *text);
 extern int func_020577d8(void *ctx, struct Buffer *buf);
-extern int func_02057844(void *ctx, struct Buffer *buf, char **text, int *type,
+extern int func_02057844(void *ctx, struct Buffer *buf, char **out, int *value,
                          int *length);
-extern int func_02057980(void *ctx, int sock, struct SendBuffer *buf, int *closed, int compact,
+extern int func_02057980(void *ctx, int sock, struct SendBuffer *buf, int *out, int compact,
                          char *name);
-extern int func_02057b00(int *ctx, int sock, struct Buffer *buf, int *read, int *closed,
+extern int func_02057b00(int *ctx, int sock, struct Buffer *buf, int *out, int *done,
                          char *name);
-extern int func_02058528(int *ctx, Callback callback, int message, void *op, int kind);
-extern int func_0205ce40(void *ctx, Peer *peer);
+extern int Gpi_QueueCallback(int *pp, Callback key, int message, void *src, int kind);
+extern int func_0205ce40(void *pp, Peer *req);
 extern int func_0205fd94(int *ctx, void *peer, int type, char *headers, char *text,
                          int length);
-extern void Gpi_SetErrorString(void *ctx, char *error);
+extern void Gpi_SetErrorString(void *context, char *message);
 extern char data_02100cb8[];
 extern char data_02100cbc[];
 extern char data_02100ccc[];
@@ -79,7 +79,7 @@ int func_0205cbb8(int *ctx, Peer *peer) {
         peer->state = 0x6a;
         return 0;
     }
-    if (read > 0) peer->timeout = func_02054b9c(0) + 300;
+    if (read > 0) peer->timeout = Gs_GetSeconds(0) + 300;
 
     do {
         CHECK(func_02057844(ctx, &peer->in, &text, &type, &length));
@@ -94,9 +94,9 @@ int func_0205cbb8(int *ctx, Peer *peer) {
                         return 1;
                     }
                     message->profile = peer->profile;
-                    message->text = func_020552dc(text);
-                    message->date = func_02054b9c(0);
-                    CHECK(func_02058528(ctx, callback, (int)message, 0, 2));
+                    message->text = Gs_DuplicateString(text);
+                    message->date = Gs_GetSeconds(0);
+                    CHECK(Gpi_QueueCallback(ctx, callback, (int)message, 0, 2));
                 }
                 break;
             case 102:

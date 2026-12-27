@@ -1,7 +1,7 @@
 #include "ov002_core.h"
 
 extern int Card_IsFusion(int id);
-extern int Ov002_MoveSlotsByEffect(int self, int mask, int cmd, int two);
+extern int Ov002_MoveSlotsByEffect(int self, int mask, int kind, int flags);
 
 int func_ov002_021de438(int self, int player, int idx) {
     struct Ov002Slot *slot = (struct Ov002Slot *)((char *)data_ov002_022cf08c

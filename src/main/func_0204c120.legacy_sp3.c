@@ -1,8 +1,8 @@
-extern int func_02049038(int a0, void *a1, int a2);
-extern int func_0204ab88(int);
+extern int DwcFriends_SetPresence(int id, void *a1, char *a2);
+extern int DwcMatch_CheckGpResult(int);
 extern void func_0204f280(void);
 extern void *DwcMatch_GetWork(void);
-extern int func_02049120(int v);
+extern int DwcFriends_FindFriendIndex(int key);
 extern int data_020ff9c4;
 
 typedef void (*FnPtr)(int, int, int, int, int, int);
@@ -13,7 +13,7 @@ void func_0204c120(void) {
     void *saved;
     int a4;
 
-    if (func_0204ab88(func_02049038(1, &data_020ff9c4, 0)) != 0) {
+    if (DwcMatch_CheckGpResult(DwcFriends_SetPresence(1, &data_020ff9c4, 0)) != 0) {
         return;
     }
     func_0204f280();
@@ -36,7 +36,7 @@ void func_0204c120(void) {
     }
     saved = DwcMatch_GetWork();
     obj = DwcMatch_GetWork();
-    a4 = func_02049120(*(int *)((char *)obj + 0x20c));
+    a4 = DwcFriends_FindFriendIndex(*(int *)((char *)obj + 0x20c));
     obj = DwcMatch_GetWork();
     ((FnPtr)(*(void **)((char *)saved + 0x464)))(0, 1, r7, r6, a4, *(int *)((char *)obj + 0x468));
     obj = DwcMatch_GetWork();

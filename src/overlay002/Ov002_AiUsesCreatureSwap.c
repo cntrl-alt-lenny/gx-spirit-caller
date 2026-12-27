@@ -1,22 +1,24 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_ai.h"
 
-struct Ov002Arg { unsigned short _pad0; unsigned short bit0 : 1; };
-extern int func_ov002_0228d95c(int a0, int a1);
-extern int Ov002_CountMonsters(int a0);
-extern int func_ov002_02280980(int a0);
+extern int Ov002_AiScoreCreatureSwapTarget(int player, int slotIndex);
+extern int Ov002_CountMonsters(int);
+extern int Ov002_AiCompareBoards(int player);
 
-int Ov002_AiUsesCreatureSwap(struct Ov002Arg *self) {
+int Ov002_AiUsesCreatureSwap(Ov002Effect *effect) {
     int i;
-    for (i = 0; i < 5; i++) {
-        Ov002Slot *p = data_ov002_022cf16c.players[self->bit0 & 1].slots;
-        if (p[i].card.id) {
-            if (func_ov002_0228d95c(self->bit0, i) != 0)
+
+    for (i = 0; i < MONSTER_SLOTS; i++) {
+        Ov002Slot *slots = DUEL.players[effect->player & 1].slots;
+        if (slots[i].card.id) {
+            if (Ov002_AiScoreCreatureSwapTarget(effect->player, i) != 0) {
                 return 1;
+            }
         }
     }
-    if (Ov002_CountMonsters(1 - self->bit0) == 1) {
-        if (func_ov002_02280980(self->bit0) < 0)
+    if (Ov002_CountMonsters(1 - effect->player) == 1) {
+        if (Ov002_AiCompareBoards(effect->player) < 0) {
             return 1;
+        }
     }
     return 0;
 }

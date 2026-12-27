@@ -1,6 +1,6 @@
 #include "game/ov000_story.h"
 
 int Ov000_CmdGotoNextDay(void) {
-    func_02013a38();
+    SysWork_StartDayAtTimeZero();
     return 1;
 }

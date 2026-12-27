@@ -1,3 +1,4 @@
+#include <nitro/mi.h>
 #include <nitro/os_irq.h>
 
 typedef unsigned char u8;
@@ -8,9 +9,7 @@ extern u8 *gMbWork, *data_021a9818;
 extern u16 data_021a9810, data_02102618, data_0210260c, data_02102610, data_02102614;
 extern u16 *data_0210261c;
 extern int data_02102620;
-/* These assembly primitives use the ABI shown by their bodies. */
-extern void Fill32(int, int, int);
-extern void MIi_CpuClear16(int, int, int);
+
 extern void func_02094688(const void *, void *, u32);
 extern u16 WM_GetNextTgid(void);
 extern u32 func_020a408c(void);
@@ -32,8 +31,8 @@ int func_020a3e54(void *work, Input *input, u32 arg2, u32 arg3, u32 arg4) {
     data_02102620 = 1;
     data_021a9818 = p;
     gMbWork = q;
-    Fill32(0, (int)p, 0x1e00);
-    MIi_CpuClear16(0, (int)q, 0x1340);
+    Fill32(0, p, 0x1e00);
+    MIi_CpuClear16(0, q, 0x1340);
     out = (u16 *)(p + 0x530);
     for(i=0; i<input->count; i++) *out++ = input->values[i];
     out = (u16 *)(p + 0x538);

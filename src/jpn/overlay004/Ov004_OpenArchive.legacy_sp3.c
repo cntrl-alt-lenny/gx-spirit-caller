@@ -13,11 +13,12 @@ extern const char gOv004_ArchivePath[];
 extern const char gOv004_ArchiveRootFormat[];
 
 extern void FS_SetArchiveProc(Archive *archive, int (*proc)(void *archive, int command), u32 flags);
-extern u32 FS_LoadArchiveTables(Archive *archive, void *tables, u32 size);
-extern int FS_LoadArchive(Archive *archive, int base, int fat, int fatSize, int fnt, int fntSize,
-                          void *read, void *write);
+extern u32 FS_LoadArchiveTables(Archive *archive, void *tables, u32 limit);
+extern int FS_LoadArchive(Archive *archive, int image, int fatOffset, int fatSize, int nameOffset,
+        int nameSize,
+                          void *cb_a, void *cb_b);
 extern int FS_RegisterArchiveName(Archive *archive, const char *name, int length);
-extern void FS_InitArchive(Archive *archive);
+extern void FS_InitArchive(Archive *self);
 extern int FS_ChangeDir(const char *name);
 
 /* Mounts "rom:/dwc/utility.bin" as the archive "dwc" and makes it the current directory. The file

@@ -1,11 +1,15 @@
-/* Ov002_AiUsesXYZDragonCannon: two guard queries (predicated early-return, same
- * return value 0) then a tail-call. */
-struct S02295d14 { short pad0; unsigned short bit0 : 1; unsigned short rest : 15; };
-extern int Ov002_CountActiveCardsOf(int player, int code, int arg);
-extern int func_ov002_02291138(struct S02295d14 *self, int arg1);
+#include "../game/ov002_ai.h"
+#include "game/ov002_decision_cards.h"
 
-int Ov002_AiUsesXYZDragonCannon(struct S02295d14 *self, int arg1) {
-    if (Ov002_CountActiveCardsOf(1 - self->bit0, 0x1614, -1) != 0) return 0;
-    if (Ov002_CountActiveCardsOf(1 - self->bit0, 0x17c2, -1) != 0) return 0;
-    return func_ov002_02291138(self, arg1);
+extern int Ov002_CountActiveCardsOf(int player, int id, int except);
+extern int Ov002_AiCanPayDiscard(Ov002Effect *effect, Ov002Effect *previous);
+
+int Ov002_AiUsesXYZDragonCannon(Ov002Effect *effect, Ov002Effect *previous) {
+    if (Ov002_CountActiveCardsOf(1 - effect->player, 0x1614, -1) != 0) {
+        return 0;
+    }
+    if (Ov002_CountActiveCardsOf(1 - effect->player, BLUE_EYES_SHINING_DRAGON, -1) != 0) {
+        return 0;
+    }
+    return Ov002_AiCanPayDiscard(effect, previous);
 }

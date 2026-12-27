@@ -11,14 +11,14 @@ struct State { char pad[0x5a8]; int state; };
 
 extern struct State data_ov002_022ce1a8;
 extern int data_ov002_022cd664[];
-extern void func_ov002_021ae320(int a, int b);
+extern void Ov002_ShowPrompt(int player, int text);
 extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
-extern void Ov002_QueueSetHandOpen(int self_thing, int arg1);
-extern void func_ov002_022591d0(int arg);
-extern void func_ov002_0226afa4(int arg0, int arg1);
-extern int func_ov002_0226ea58(int a, int b);
-extern int func_ov002_02271988(int arg0, int arg1, int arg2);
-extern void func_ov002_02290b8c(int side);
+extern void Ov002_QueueSetHandOpen(int player, int open);
+extern void Ov002_StartLocalSelection(int kind);
+extern void Ov002_RequestCardPrompt(int player, int effectId);
+extern int Ov002_GetNormalSummonOrSetMask(int player, int copy);
+extern int Ov002_StartSelectedSummon(int normalOrSet, int special, int options);
+extern void Ov002_AiChooseHandSummonOrSet(int player);
 int Ov002_ResolveUltimateOffering(struct Node *self) {
  unsigned side;
  unsigned key;
@@ -33,23 +33,23 @@ int Ov002_ResolveUltimateOffering(struct Node *self) {
  unsigned i, count=0;
  unsigned limit = data_ov002_022cf08c.players[side & 1].handCount;
  for (i=0; i < limit; i++) {
- if (func_ov002_0226ea58(self->side, data_ov002_022cf08c.players[self->side & 1].hand[i].index * 2 + data_ov002_022cf08c.players[self->side & 1].hand[i].player)) count++;
+ if (Ov002_GetNormalSummonOrSetMask(self->side, data_ov002_022cf08c.players[self->side & 1].hand[i].index * 2 + data_ov002_022cf08c.players[self->side & 1].hand[i].player)) count++;
  limit = data_ov002_022cf08c.players[self->side & 1].handCount;
  }
  if(count == 0) return 0x78;
- func_ov002_021ae320(self->side,0x27);
+ Ov002_ShowPrompt(self->side,0x27);
  return 0x7f;
  }
  case 0x7f:
  data_ov002_022cd220.option=0;
  side=self->side;
- if(data_ov002_022cd664[side] == 1) func_ov002_02290b8c(side);
- else func_ov002_022591d0(6);
+ if(data_ov002_022cd664[side] == 1) Ov002_AiChooseHandSummonOrSet(side);
+ else Ov002_StartLocalSelection(6);
  return 0x7e;
  case 0x7e:
  if(data_ov002_022cf08c.selectionDone == 0) return 0x80;
  if(data_ov002_022cf08c.selectedAction != 4 && data_ov002_022cf08c.selectedAction != 6) return 0x7f;
- func_ov002_02271988(data_ov002_022cf08c.selectedAction == 4 ? 1 : 0,0,0);
+ Ov002_StartSelectedSummon(data_ov002_022cf08c.selectedAction == 4 ? 1 : 0,0,0);
  return 0x7d;
  case 0x7d:
  if(data_ov002_022cd220.flag3) return 0x7f;
@@ -57,7 +57,7 @@ int Ov002_ResolveUltimateOffering(struct Node *self) {
  return 0;
  case 0x78:
  Ov002_QueueSetHandOpen(side,1);
- func_ov002_0226afa4(1-self->side,self->id);
+ Ov002_RequestCardPrompt(1-self->side,self->id);
  return 0x77;
  case 0x77:
  Ov002_QueueSetHandOpen(side,0);

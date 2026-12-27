@@ -9,12 +9,22 @@ typedef struct {
     unsigned char _pad_1a[2];
     int f1c;
 } Conn;
-typedef struct { char pad[0xa4]; Conn *f_a4; } Mid;
-typedef struct { char pad[4]; Mid *ptr_4; } Root;
+
+typedef struct {
+    char pad[0xa4];
+    Conn *f_a4;
+} Mid;
+
+typedef struct {
+    char pad[4];
+    Mid *ptr_4;
+} Root;
+
 extern Root gOsThreadInfo;
 
 int CPS_SocWho(unsigned short *a, int *b) {
     Conn *c = gOsThreadInfo.ptr_4->f_a4;
+
     if (c != 0) {
         if (c->f8 == 4 || c->f8 == 10) {
             if (a != 0) {

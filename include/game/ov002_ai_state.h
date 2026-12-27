@@ -1,0 +1,34 @@
+#ifndef GAME_OV002_AI_STATE_H_
+#define GAME_OV002_AI_STATE_H_
+
+#include "ov002_field.h"
+
+/* The same workspace serves turn decisions, card selection and trial attacks. */
+typedef struct {
+    int player;
+    int step;
+    int substep;
+    int unkC;
+    int choice;                 /* 0x10, compared with a copy key in list selection */
+    char pad14[0x1b8];
+    int predictionReady;        /* 0x1cc */
+    int ownRemoved;
+    u32 otherRemoved;
+    int ownRemaining;
+    int otherRemaining;
+    int predictedDamage;        /* 0x1e0 */
+    int attackScores[MONSTER_SLOTS]; /* zero if unused, else last damage plus one */
+    int direct;                 /* 0x1f8 */
+    int unk1FC;
+    int attackerSlot;
+    int targetSlot;
+    int removeAttacker;
+    int removeTarget;
+    int unk210;
+    int damage;                 /* 0x214 */
+} Ov002AiState;
+
+extern Ov002AiState data_ov002_022cd524;
+#define AI_STATE data_ov002_022cd524
+
+#endif /* GAME_OV002_AI_STATE_H_ */

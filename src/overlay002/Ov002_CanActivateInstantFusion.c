@@ -1,3 +1,5 @@
+#include "game/ov002_areas.h"
+
 /* Ov002_CanActivateInstantFusion: C-39b helper-check + tail-call.
  *
  * Orig (56 B):
@@ -15,7 +17,7 @@
  *   ldmneia sp!, {r3, r4, r5, pc}   ; early-return 0 if != 0
  *   mov   r0, r5
  *   mov   r1, r4
- *   bl    func_ov002_021ff400       ; tail-call helper2(self, arg1)
+ *   bl    Ov002_CanActivateSpecialSummonFromList       ; tail-call helper2(self, arg1)
  *   pop   {r3, r4, r5, pc}
  */
 
@@ -28,10 +30,10 @@ struct F0220dc9c_Self {
     struct F0220dc9c_F2 f2;
 };
 
-extern int Ov002_SlotHasEffect(unsigned int bit, int eleven, unsigned short f0);
-extern int func_ov002_021ff400(struct F0220dc9c_Self *self, int arg1);
+extern int Ov002_SlotHasEffect(unsigned int player, int slot, unsigned short effectId);
+extern int Ov002_CanActivateSpecialSummonFromList(struct F0220dc9c_Self *effect, int arg1);
 
 int Ov002_CanActivateInstantFusion(struct F0220dc9c_Self *self, int arg1) {
-    if (Ov002_SlotHasEffect(self->f2.bit0, 0xb, self->f0) != 0) return 0;
-    return func_ov002_021ff400(self, arg1);
+    if (Ov002_SlotHasEffect(self->f2.bit0, PLAYER_EFFECTS, self->f0) != 0) return 0;
+    return Ov002_CanActivateSpecialSummonFromList(self, arg1);
 }

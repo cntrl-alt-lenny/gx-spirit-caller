@@ -14,7 +14,7 @@
 #include "../game/match_record.h"
 
 extern int func_0204ea5c(int a, int b, int c, int d, int *e, int f);
-extern int func_020624bc(int *p);
+extern int Gt2_CloseAllConnections(int *p);
 
 int func_0204c9fc(void) {
     int i;
@@ -34,7 +34,7 @@ int func_0204c9fc(void) {
     DwcMatch_GetWork()->unk17 = 0;
     DwcMatch_GetWork()->unk20 = 0;
     DwcMatch_GetWork()->unk1a0 = 1;
-    func_020624bc(*((int **)DwcMatch_GetWork()->unk4));
+    Gt2_CloseAllConnections(*((int **)DwcMatch_GetWork()->unk4));
     DwcMatch_GetWork()->unk1a0 = 0;
     return 0;
 }

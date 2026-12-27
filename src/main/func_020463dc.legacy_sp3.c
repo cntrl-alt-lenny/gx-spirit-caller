@@ -10,7 +10,7 @@
  *     ldr   r0, [r0, #0x28]       ; r0 = ctx->state
  *     cmp   r0, #0x4
  *     beq   .L_02046404
- *     bl    func_020466f4
+ *     bl    Dwc_SetSessionState
  * .L_02046404:
  *     ldr   r1, .L_02046428       ; r1 = &gDwcControl (SAME slot — dedup)
  *     mov   r0, r5
@@ -34,9 +34,9 @@ typedef struct {
 } ctx_020463dc_t;
 
 extern ctx_020463dc_t *gDwcControl;
-extern void func_020466f4(int);
+extern void Dwc_SetSessionState(int);
 
 void func_020463dc(void *arg0, void *arg1) {
-    if (gDwcControl->state != 4) func_020466f4(gDwcControl->state);
+    if (gDwcControl->state != 4) Dwc_SetSessionState(gDwcControl->state);
     gDwcControl->fn(arg0, arg1, gDwcControl->arg2);
 }

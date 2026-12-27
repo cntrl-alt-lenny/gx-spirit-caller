@@ -1,3 +1,5 @@
+#include "game/ov002_areas.h"
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -8,18 +10,18 @@ typedef struct { struct Input input; u16 unused; u16 next; } Link;
 extern char data_ov002_022cf16c[], data_ov002_022cf1a4[], data_ov002_022cf1ac[];
 extern Link data_ov002_022d0650[];
 extern struct { char pad[0xcec]; int player; } data_ov002_022d016c;
-extern int Card_IsToon(int unused0);
-extern int Card_IsSpirit(int unused0);
-extern int Ov002_GetSlotCardId(int player,int idx);
+extern int Card_IsToon(int id);
+extern int Card_IsSpirit(int id);
+extern int Ov002_GetSlotCardId(int player,int slot);
 extern int Ov002_GetBattleCardIdBeforeAliases(Obj *p);
 extern int Ov002_CanOpposingCardDestroySlot(int a,int b,int c,int d,int e);
-extern int Ov002_SlotHasEffect(int arg0,int arg1,int arg2);
-extern int func_ov002_021b34f4(int row_sel,int col_idx,int lo_want,int hi_want);
-extern int func_ov002_021b3618(int player,int idx);
-extern int Ov002_SlotHasEffectValue(int arg0,int arg1,int arg2,int arg3);
-extern int func_ov002_021b43a4(struct Input *p,int arg1,int arg2);
+extern int Ov002_SlotHasEffect(int player,int slot,int effectId);
+extern int Ov002_GetSlotLinkKind(int player,int slot,int sourcePlayer,int sourceSlot);
+extern int Ov002_GetEquippedSlot(int player,int slot);
+extern int Ov002_SlotHasEffectValue(int side,int slot,int effectId,int value);
+extern int Ov002_ClassifyDependentDeparture(struct Input *node,int enabled,int modeBit24);
 extern int Ov002_HasActiveBackRowCard(int player,int val);
-extern int Ov002_QueueSlotDeparture(int a,int b,int c,int d,int e);
+extern int Ov002_QueueSlotDeparture(int side,int slot,int kind,int flags,int cause);
 #define MASK(a,b) (*(u16 *)(data_ov002_022cf1a4+(a&1)*0x868+b*20))
 #define FLAGS(a,b) (*(u32 *)(data_ov002_022cf1ac+(a&1)*0x868+b*20))
 #define CARD(a,b) ((Entry *)(data_ov002_022cf16c+(a&1)*0x868+0x30+b*20))
@@ -46,7 +48,7 @@ void Ov002_QueueDependentDepartures(Obj *self,int a,int b,int mode)
      u32 f=*(u32 *)(p+0x40); u16 h=*(u16 *)(p+0x38);
      if(h&~((f>>6)&1)&~(((f>>1)|(f>>2))&1)) {
       if(Card_IsToon(Ov002_GetSlotCardId(side,j))!=0)
-       Ov002_QueueSlotDeparture(side,j,14,(side!=a?1:0)+2,id);
+       Ov002_QueueSlotDeparture(side,j,GRAVE,(side!=a?1:0)+2,id);
      }
     }
    }
@@ -58,8 +60,8 @@ void Ov002_QueueDependentDepartures(Obj *self,int a,int b,int mode)
    int i,j;
    for(i=0;i<2;i++) {
     for(j=0,p=CARD(i,0);j<=10;p++,j++) {
-     if(func_ov002_021b34f4(i,j,a,b)!=0 && p->id!=0 && Ov002_CanOpposingCardDestroySlot(i,j,id,b,1)!=0)
-      Ov002_QueueSlotDeparture(i,j,14,(i!=a?1:0)+2,id);
+     if(Ov002_GetSlotLinkKind(i,j,a,b)!=0 && p->id!=0 && Ov002_CanOpposingCardDestroySlot(i,j,id,b,1)!=0)
+      Ov002_QueueSlotDeparture(i,j,GRAVE,(i!=a?1:0)+2,id);
     }
    }
   }
@@ -71,7 +73,7 @@ void Ov002_QueueDependentDepartures(Obj *self,int a,int b,int mode)
    for(j=0;j<5;j++,p+=20) {
     int v=Ov002_GetSlotCardId(a,j);
     if((v==0x17c7 || (u32)v==0x17c8) && *(u16 *)(p+0x38)!=0)
-     Ov002_QueueSlotDeparture(a,j,15,2,id);
+     Ov002_QueueSlotDeparture(a,j,REMOVED,2,id);
    }
   }
   break;
@@ -79,14 +81,14 @@ void Ov002_QueueDependentDepartures(Obj *self,int a,int b,int mode)
   if(!enabled) break;
  case 0x12d3: case 0x15e6: case 0x1625:
   if(CARD(a,b)->id!=0 && ACTIVE(a,b)) {
-   int pair=func_ov002_021b3618(a,b);
+   int pair=Ov002_GetEquippedSlot(a,b);
    if(pair!=0xffff) {
     int x=(u8)pair, y=(u8)(pair>>8);
     if(CARD(x,y)->id!=0 && MASK(x,y)!=0) {
      if(id==0x1625 || id==0x1880 || (u32)id==0x1881)
-      Ov002_QueueSlotDeparture(x,y,15,x!=a?1:0,id);
+      Ov002_QueueSlotDeparture(x,y,REMOVED,x!=a?1:0,id);
      else if(Ov002_CanOpposingCardDestroySlot(x,y,id,b,1)!=0)
-      Ov002_QueueSlotDeparture(x,y,14,(x!=a?1:0)+2,id);
+      Ov002_QueueSlotDeparture(x,y,GRAVE,(x!=a?1:0)+2,id);
     }
    }
   }
@@ -100,7 +102,7 @@ void Ov002_QueueDependentDepartures(Obj *self,int a,int b,int mode)
     if(i!=b && p->id!=0 && *(u16 *)(q+0x38)!=0) {
      switch(p->id) {
       case 0x1468: case 0x1497: case 0x1498: case 0x1499: case 0x149a:
-       Ov002_QueueSlotDeparture(a,i,14,0,0x1468); break;
+       Ov002_QueueSlotDeparture(a,i,GRAVE,0,0x1468); break;
      }
     }
    }
@@ -114,7 +116,7 @@ void Ov002_QueueDependentDepartures(Obj *self,int a,int b,int mode)
    for(i=5;i<10;p++,q+=20,i++) {
     if(i!=b && p->id!=0 && *(u16 *)(q+0x38)!=0) {
      if(p->id==0x17ad || (int)p->id==0x17ae || p->id==0x17af)
-      Ov002_QueueSlotDeparture(a,i,14,0,0x17af);
+      Ov002_QueueSlotDeparture(a,i,GRAVE,0,0x17af);
     }
    }
   }
@@ -128,7 +130,7 @@ void Ov002_QueueDependentDepartures(Obj *self,int a,int b,int mode)
     p=data_ov002_022cf16c+(side&1)*0x868; q=(Entry *)(p+0x30);
     for(j=0;j<5;p+=20,q++,j++) {
      if(*(u16 *)(p+0x38)!=0 && Card_IsSpirit(q->id)!=0)
-      Ov002_QueueSlotDeparture(side,j,11,side!=a?1:0,0x150e);
+      Ov002_QueueSlotDeparture(side,j,HAND,side!=a?1:0,0x150e);
     }
    }
   }
@@ -140,7 +142,7 @@ void Ov002_QueueDependentDepartures(Obj *self,int a,int b,int mode)
     side=data_ov002_022d016c.player^i;
     for(j=0;j<5;j++) {
      if(Ov002_SlotHasEffect(side,j,id)!=0)
-      Ov002_QueueSlotDeparture(side,j,14,(side!=a?1:0)+2,id);
+      Ov002_QueueSlotDeparture(side,j,GRAVE,(side!=a?1:0)+2,id);
     }
    }
   }
@@ -153,7 +155,7 @@ void Ov002_QueueDependentDepartures(Obj *self,int a,int b,int mode)
     side=data_ov002_022d016c.player^turn3;
     for(j=0;j<5;j++) {
      if(Ov002_SlotHasEffectValue(side,j,id,p[b].kind*2+p[b].bit13)!=0)
-      Ov002_QueueSlotDeparture(side,j,11,side!=a?1:0,id);
+      Ov002_QueueSlotDeparture(side,j,HAND,side!=a?1:0,id);
     }
    }
   }
@@ -165,8 +167,8 @@ void Ov002_QueueDependentDepartures(Obj *self,int a,int b,int mode)
    side=data_ov002_022d016c.player^turn2;
    p=CARD(side,0);
    for(j=0;j<=10;p++,j++) {
-    if((func_ov002_021b34f4(side,j,a,b)!=0 || Ov002_SlotHasEffectValue(side,j,id,self->kind*2+self->bit13)!=0) && p->id!=0 && Ov002_CanOpposingCardDestroySlot(side,j,id,b,0)!=0)
-     Ov002_QueueSlotDeparture(side,j,14,(side!=a?1:0)+2,id);
+    if((Ov002_GetSlotLinkKind(side,j,a,b)!=0 || Ov002_SlotHasEffectValue(side,j,id,self->kind*2+self->bit13)!=0) && p->id!=0 && Ov002_CanOpposingCardDestroySlot(side,j,id,b,0)!=0)
+     Ov002_QueueSlotDeparture(side,j,GRAVE,(side!=a?1:0)+2,id);
    }
   }
   break; }
@@ -176,13 +178,13 @@ void Ov002_QueueDependentDepartures(Obj *self,int a,int b,int mode)
  inherited=mode&0x400000;
  do {
   p=&data_ov002_022d0650[next];
-  int result=func_ov002_021b43a4(&p->input,enabled,special);
+  int result=Ov002_ClassifyDependentDeparture(&p->input,enabled,special);
   next=p->next;
   if(result!=0) {
    int pair=p->input.index;
    int x=(u8)pair, y=(u8)(pair>>8);
    int recurseMode=result==1?2:0;
-   Ov002_QueueSlotDeparture(x,y,14,recurseMode+(enabled<<20)+(extra<<21)+inherited,0);
+   Ov002_QueueSlotDeparture(x,y,GRAVE,recurseMode+(enabled<<20)+(extra<<21)+inherited,0);
   }
  } while(next!=0);
 }

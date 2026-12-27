@@ -1,13 +1,10 @@
-/* Ov002_ResolveEdgeHammer: same chain of early exits as
- * Ov002_ResolveStampingDestruction, but on success looks up a slot's id (table indexed
- * by byte0&1, byte1) and classifies it via Card_GetAttack before posting
- * Ov002_DealEffectDamage(self, 1-self->b0, classified). */
+/* If the target is destroyed, deal its ATK as damage to the other player. */
 #include "ov002_core.h"
 
-extern int Ov002_IsTargetStillThere(struct Ov002Self *self, int a, int b);
-extern int func_ov002_02257564(struct Ov002Self *self, int a, int b);
-extern int Ov002_TryDestroySlot(struct Ov002Self *self, int a, int b);
-extern int Ov002_DealEffectDamage(struct Ov002Self *self, int a, int b);
+extern int Ov002_IsTargetStillThere(struct Ov002Self *self, int idx, int out);
+extern int Ov002_EffectStillFitsSlot(struct Ov002Self *effect, int player, int slot);
+extern int Ov002_TryDestroySlot(struct Ov002Self *self, int player, int idx);
+extern int Ov002_DealEffectDamage(struct Ov002Self *card, int side, int amount);
 extern int Card_GetAttack(int id);
 
 int Ov002_ResolveEdgeHammer(struct Ov002Self *self) {
@@ -15,7 +12,7 @@ int Ov002_ResolveEdgeHammer(struct Ov002Self *self) {
         unsigned int packed = Ov002_GetTargetSlot((struct node *)self, 0);
         int byte0 = packed & 0xff;
         int byte1 = ((unsigned short)packed >> 8) & 0xff;
-        if (func_ov002_02257564(self, byte0, byte1) != 0) {
+        if (Ov002_EffectStillFitsSlot(self, byte0, byte1) != 0) {
             func_ov002_021e2a4c();
             if (Ov002_TryDestroySlot(self, byte0, byte1) != 0) {
                 struct Ov002Slot *slot = (struct Ov002Slot *)((char *)data_ov002_022cf08c

@@ -9,13 +9,13 @@ typedef struct { char pad[0x18]; int x18; } Src;
 typedef struct Item Item;
 struct Item { char pad[0xc]; Pair key; char more[0xc]; Item *next; };
 typedef struct { int zero; int value; } Data;
-extern int GsMem_Alloc(int a);
-extern int func_020584b4(Owner **pp, Pair key, int a3, Src *src, int a5);
-extern void Gpi_QueueError(Owner **pp, int arg, int kind);
+extern void *GsMem_Alloc(int size);
+extern int Gpi_QueueCallback(Owner **pp, Pair key, int a3, Src *src, int a5);
+extern void Gpi_QueueError(Owner **context, int arg, int kind);
 extern void func_0205bce4(Owner **pp, Item *item);
-extern void Gpi_SetErrorString(void *p, char *msg);
-extern void Gpi_SetError(int *a0, int a1, int a2);
-extern int func_02060250(char *line, char *key, char *out, int size);
+extern void Gpi_SetErrorString(void *context, char *message);
+extern void Gpi_SetError(int *context, int error, int message);
+extern int Gpi_CopyCommandValue(char *line, char *key, char *out, int size);
 extern int func_02060358(char **ctx, char *line, int check);
 extern char data_02100cac[], data_02100cb4[], data_02100ce4[], data_02100cf0[];
 int func_0205d770(Owner **pp, Item *item, char *line) {
@@ -30,7 +30,7 @@ int func_0205d770(Owner **pp, Item *item, char *line) {
         Gpi_QueueError(pp, 3, 1);
         return 3;
     }
-    if (func_02060250(line, data_02100ce4, buf, 0x10) == 0) {
+    if (Gpi_CopyCommandValue(line, data_02100ce4, buf, 0x10) == 0) {
         Gpi_SetError((int *)pp, 1, (int)data_02100cb4);
         Gpi_QueueError(pp, 3, 1);
         return 3;
@@ -45,7 +45,7 @@ int func_0205d770(Owner **pp, Item *item, char *line) {
         }
         data->value = value;
         data->zero = 0;
-        result = func_020584b4(pp, key, (int)data, (Src *)item, 0);
+        result = Gpi_QueueCallback(pp, key, (int)data, (Src *)item, 0);
         if (result != 0) return result;
     }
     func_0205bce4(pp, item);

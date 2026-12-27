@@ -5,8 +5,8 @@ typedef struct {
 
 extern info_02034bd8_t gSound;
 extern void Sound_Shutdown(void);
-extern int Sound_FadeOut(unsigned int addr, int size);
-extern int func_020372d8(int a);
+extern int Sound_FadeOut(unsigned int id, int frames);
+extern int func_020372d8(void *self);
 
 void func_02034b88(int a) {
     if (!(gSound.flags & 0x8000)) {

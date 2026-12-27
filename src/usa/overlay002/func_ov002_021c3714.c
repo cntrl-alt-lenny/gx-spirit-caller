@@ -2,7 +2,7 @@
 
 extern void Ov002_CopyCardWord(int *dst, const int *src);
 extern int Ov002_CardWordsEqual(int *a, int *b);
-extern void func_ov002_0229cc4c(void *dst, int size);
+extern void Ov002_ClearDuelBytes(void *dst, int size);
 int func_ov002_021c3714(int player, int *value) {
     unsigned int index = 0;
     player &= 1;
@@ -16,7 +16,7 @@ int func_ov002_021c3714(int player, int *value) {
                         ++index;
                     } while (index < data_ov002_022cf08c.players[player].handCount);
                 }
-                func_ov002_0229cc4c(&data_ov002_022cf08c.players[player].hand[data_ov002_022cf08c.players[player].handCount], 4);
+                Ov002_ClearDuelBytes(&data_ov002_022cf08c.players[player].hand[data_ov002_022cf08c.players[player].handCount], 4);
                 return 1;
             }
             ++index;

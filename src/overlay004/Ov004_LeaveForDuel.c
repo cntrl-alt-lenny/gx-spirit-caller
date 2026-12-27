@@ -14,5 +14,5 @@ void Ov004_LeaveForDuel(WifiTask *task) {
     } else {
         Ov004_SetNextScreen(SCREEN_DUEL);
     }
-    func_02031d0c(task);
+    Task_EndNode(task);
 }

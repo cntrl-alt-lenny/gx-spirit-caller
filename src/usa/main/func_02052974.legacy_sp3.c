@@ -1,12 +1,12 @@
-extern void *func_020522f8(int idx);
-extern int func_02052ac0(void *a0, int a1);
+extern void *DwcData_GetPlayerSlot(int idx);
+extern int DwcData_CanSendMessage(int a0, int a1);
 extern void func_020526f4(char *a0, int a1, int a2);
-extern void func_02052298(void *self, int a, int b, int c);
-extern int func_02051ea8(void *self);
+extern void DwcData_SendToPlayer(int self, void *a, int b, int c);
+extern int DwcData_GetSendSpace(int self);
 extern char *data_0219e30c;
 
 typedef struct {
-    int data;
+    void *data;
     int pad4[2];
     int done;
     int pad10;
@@ -15,24 +15,24 @@ typedef struct {
     unsigned char active;
 } Slot;
 
-int func_02052974(int kind, int id, int data, int size) {
+int func_02052974(int kind, int id, void *data, int size) {
     Slot *slot;
     char header[8];
     int count;
     int total;
     void (*cb)(int, int);
-    slot = func_020522f8(id);
-    if (func_02052ac0((void *)id, kind) == 0) return 0;
+    slot = DwcData_GetPlayerSlot(id);
+    if (DwcData_CanSendMessage(id, kind) == 0) return 0;
     slot->active = 1;
     slot->data = data;
     slot->done = 0;
     slot->size = size;
     func_020526f4(header, kind, size);
-    func_02052298((void *)id, (int)header, 8, 1);
+    DwcData_SendToPlayer(id, header, 8, 1);
     count = *(unsigned short *)(data_0219e30c + 0x610);
     if (size <= count) count = size;
-    if (count > func_02051ea8((void *)id)) return 1;
-    func_02052298((void *)id, data, count, 1);
+    if (count > DwcData_GetSendSpace(id)) return 1;
+    DwcData_SendToPlayer(id, data, count, 1);
     slot->done += count;
     total = slot->size;
     if (slot->done == total) {

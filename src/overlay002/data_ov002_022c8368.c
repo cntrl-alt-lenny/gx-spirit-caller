@@ -3,7 +3,7 @@
  * data_ov002_022c836c (36 bytes) plus the immediately preceding 4-byte
  * unclaimed gap at 0x022c8368 (symbols.txt-declared, never delinks.txt-
  * claimed) into one logical struct{unsigned int id; unsigned int flag;}[5]
- * table. Sole consumer func_ov002_02264b84.s indexes both `_LIT1 =
+ * table. Sole consumer Ov002_EndPhaseCheckPlayerEffects.s indexes both `_LIT1 =
  * &data_ov002_022c8368` and the old `_LIT3 = &data_ov002_022c836c`
  * (== base+4) with the *same* runtime loop counter `r9` at the *same*
  * `lsl #0x3` (stride 8) -- an 8-byte stride only divides evenly starting

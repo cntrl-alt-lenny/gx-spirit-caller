@@ -1,21 +1,21 @@
-/* Ov002_CommandSetPlayerFlag: toggle bit f2 of data_ov002_022cf288's per-flag
- * ((f0 bit15) & 1)-selected row, set if f4 is nonzero else cleared. Then
- * posts func_ov002_0229ade0(0x24,0,0,0) and clears ce950.f80c. */
-#include "ov002_core.h"
+#include "game/ov002_command.h"
 
 extern char data_ov002_022cf288[];
 
+extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+
 void Ov002_CommandSetPlayerFlag(void) {
-    int flag = (*(u16 *)(data_ov002_022ce950 + 0) & 0x8000) != 0;
-    u16 f4 = *(u16 *)(data_ov002_022ce950 + 4);
-    u16 f2 = *(u16 *)(data_ov002_022ce950 + 2);
-    if (f4 != 0) {
-        int *p = (int *)(data_ov002_022cf288 + (flag & 1) * 0x868);
-        *p = *p | (1 << f2);
+    int player = COMMAND_PLAYER;
+    u16 enabled = COMMAND.b;
+    u16 bit = COMMAND.a;
+
+    if (enabled != 0) {
+        int *flags = (int *)(data_ov002_022cf288 + (player & 1) * (int)sizeof(Ov002Player));
+        *flags = *flags | (1 << bit);
     } else {
-        int *p = (int *)(data_ov002_022cf288 + (flag & 1) * 0x868);
-        *p = *p & ~(1 << f2);
+        int *flags = (int *)(data_ov002_022cf288 + (player & 1) * (int)sizeof(Ov002Player));
+        *flags = *flags & ~(1 << bit);
     }
-    func_ov002_0229ade0(0x24, 0, 0, 0);
-    *(int *)(data_ov002_022ce950 + 0x80c) = 0;
+    Ov002_StartScreenCommand(0x24, 0, 0, 0);
+    COMMAND_QUEUE.active = 0;
 }

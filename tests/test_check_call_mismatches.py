@@ -4,15 +4,18 @@ from __future__ import annotations
 
 import contextlib
 import io
+import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 _ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_ROOT / "tools"))
 
 import check_call_mismatches as ccm  # noqa: E402
+import baseline_renames as renames  # noqa: E402
 
 TWO = "int two(int a, int b) {\n    return a + b;\n}\n"
 NOTHING = "void nothing(void) {\n}\n"
@@ -197,6 +200,114 @@ class TestCallMismatches(unittest.TestCase):
         (self.root / "src/usa/main").rmdir()
         (self.root / "src/usa").rmdir()
         self.assertEqual(self._run("--version", "usa")[0], 2)
+
+    def test_check_reports_both_sides_of_a_swap_without_writing(self):
+        self._body("return two(x);")
+        self._run("--version", "eur", "--write")
+        saved = self._ledger()
+        self._body("nothing(x); return 0;")
+        code, out = self._run("--check", "--version", "eur")
+        self.assertEqual(code, 1, out)
+        self.assertIn("NEW: too many\tnothing", out)
+        self.assertIn("STALE: too few\ttwo", out)
+        self.assertEqual(saved, self._ledger())
+        self._body("return two(x) + two(x);", "extern int two(int a);\n")
+        self.assertEqual(self._run("--check", "--version", "eur")[0], 0)
+
+    def test_manual_row_needs_the_definition_in_the_recorded_file(self):
+        row = "unproved\ttwo\tsrc/main/two.c\tsrc/main/two.c\tno caller uses it\n"
+        self._write(str(ccm.LEDGER), ccm.HEADER + "\n" + row)
+        self._write("src/main/two.c", "")
+        self._write("src/main/moved.c", TWO)
+        self.assertEqual(self._run("--check", "--version", "eur")[0], 1)
+        self._write("src/main/moved.c", "")
+        self._write("src/main/two.c", TWO)
+        self.assertEqual(self._run("--check", "--version", "eur")[0], 0)
+
+    def test_bad_ledger_is_no_verdict(self):
+        row = "unproved\ttwo\tsrc/main/two.c\tsrc/main/two.c\treason\n"
+        for body in (row * 2, row.replace("unproved", "unknown"), row.replace("reason", " ")):
+            self._write(str(ccm.LEDGER), ccm.HEADER + "\n" + body)
+            self.assertEqual(self._run("--check", "--version", "eur")[0], 2)
+        (self.root / ccm.LEDGER).unlink()
+        self.assertEqual(self._run("--check", "--version", "eur")[0], 2)
+
+    def test_growth_including_manual_rows_and_renames(self):
+        self._body("return two(x);")
+        self._run("--version", "eur", "--write")
+        old = "too few\told\tsrc/main/old.c\tsrc/main/before.c\told reason\n"
+        trees = []
+        for symbol, caller in (("old", "before"), ("two", "caller")):
+            tree = {r: renames.Region() for r in ccm.REGIONS}
+            tree["eur"].add_symbols("arm9", f"{symbol} kind:function(arm,size=0x4) addr:0x02000000", "test")
+            tree["eur"].add_units("arm9", f"src/main/{symbol}.c:\n    .text start:0x02000000 end:0x02000004\n"
+                                  f"src/main/{caller}.c:\n    .text start:0x02000004 end:0x02000008", "test")
+            trees.append(tree)
+        args = ("--base", "target", "--version", "eur")
+        with patch.object(ccm, "git", side_effect=[b"ancestor\n", (ccm.HEADER + "\n" + old).encode()] * 3) as git, \
+                patch.object(renames, "from_commit", return_value=trees[0]), \
+                patch.object(renames, "from_disk", return_value=trees[1]):
+            saved = (self.root / ccm.LEDGER).read_text()
+            self._write(str(ccm.LEDGER), saved + "unproved\ttwo\tsrc/main/two.c\tsrc/main/two.c\twhy\n")
+            code, out = self._run(*args)
+            self.assertEqual(code, 1, out)
+            self.assertIn("ADDED: unproved", out)
+            self.assertEqual(git.call_args_list[0].args[1:], ("merge-base", "target", "HEAD"))
+            self.assertEqual(git.call_args_list[1].args[2], "ancestor:" + ccm.LEDGER.as_posix())
+            self._write(str(ccm.LEDGER), saved)
+            self.assertEqual(self._run(*args)[0], 0)
+            trees[1]["eur"].add_symbols("arm9", "other kind:function(arm,size=0x4) addr:0x02000000", "test")
+            self.assertEqual(self._run(*args)[0], 1)  # ambiguous
+
+    def test_git_failure_is_not_an_empty_base(self):
+        self._write(str(ccm.LEDGER), ccm.HEADER + "\n")
+        with patch.object(subprocess, "run", side_effect=subprocess.CalledProcessError(1, "git")):
+            self.assertEqual(self._run("--base", "missing", "--version", "eur")[0], 2)
+            self.assertEqual(self._run("--base", "", "--version", "eur")[0], 2)
+
+    def test_list_includes_shared_headers_against_port_definitions(self):
+        self._write("libs/shared.h", "int nothing(void);\n")
+        self._write("src/usa/main/nothing.c", NOTHING)
+        self.assertIn("libs/shared.h:1: declared: nothing", self._run("--version", "usa", "--list")[1])
+
+    def test_ports_cannot_trade_one_finding_for_another_or_pad_the_ledger(self):
+        self._body("return two(x);")
+        for region in ("usa", "jpn"):
+            self._write(f"src/{region}/main/two.c", TWO)
+            self._write(f"src/{region}/main/caller.c", "int caller(int x) { return two(x); }\n")
+        self._run("--write")
+        self.assertEqual(len(self._ledger()), 1)
+        tree = {r: renames.Region() for r in ccm.REGIONS}
+        with patch.object(ccm, "git", return_value=b"ancestor\n"), \
+                patch.object(renames, "from_commit", return_value=tree), \
+                patch.object(renames, "from_disk", return_value=tree):
+            for region in ("usa", "jpn"):
+                before = ccm.read_sources(self.root, region)
+                path = f"src/{region}/main/caller.c"
+                with patch.object(ccm, "port_sources_at", return_value=before):
+                    self._write(path, "int caller(int x) { return two(x,x,x); }\n")
+                    args = ("--check", "--version", region)
+                    code, out = self._run(*args)
+                    self.assertEqual(code, 1, out)
+                    self.assertIn("NEW: too many\ttwo", out)
+                    self._write(path, before[path])
+                    self.assertEqual(self._run(*args)[0], 0)
+                    self._write(path, "int caller(int x) { return two(x,x); }\n")
+                    self.assertEqual(self._run(*args)[0], 0)
+
+    def test_port_base_restores_old_headers_and_omits_new_files(self):
+        files = {"src/usa/main/new.c": b"new", "libs/args.h": b"#define ARGS 1\n"}
+        header = b"#define ARGS 1, 2\n"
+        source = b"two(ARGS);\n"
+        tree = b"100644 blob aa\tlibs/args.h\0" + b"100644 blob bb\tsrc/usa/main/old.c\0"
+        blobs = b"".join(f"{oid} blob {len(raw)}\n".encode() + raw + b"\n"
+                         for oid, raw in (("aa", header), ("bb", source)))
+        with patch.object(ccm, "git", side_effect=[tree, blobs, tree, blobs[:-2]]):
+            before = ccm.port_sources_at(self.root, "usa", "base", files)
+            self.assertNotIn("src/usa/main/new.c", before)
+            self.assertIn("0,0", before["src/usa/main/old.c"])
+            with self.assertRaises(ValueError):
+                ccm.port_sources_at(self.root, "usa", "base", files)
 
 
 if __name__ == "__main__":

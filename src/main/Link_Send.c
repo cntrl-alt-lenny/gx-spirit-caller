@@ -1,29 +1,30 @@
-extern int func_02032634(void);
-extern int Wireless_Send(int a, void *b, int c);
-extern int func_02031eac(void);
-extern int func_02032028(int a, int b);
-extern void func_02094688(void *a, int b, int c);
-extern int func_02046ac4(void);
+extern int Link_ReadKind(void);
+extern int Wireless_Send(int channel, void *data, int size);
+extern void *func_02031eac(void);
+extern void *func_02032028(void *a, int b);
+extern void func_02094688(const void *src, void *dst, unsigned int size);
+extern int Dwc_GetLocalPlayerId(void);
 extern void func_02034884(void);
-extern int func_020320f8(int a, unsigned short b, int c, int d, int e, int f, void *g);
+extern int func_020320f8(void *a, unsigned short b, int c, int d, int e, void *f, void (*g)(void));
 
-int Link_Send(int p0, void *p1, int p2) {
-    int mode = func_02032634();
+int Link_Send(int channel, void *data, int size) {
+    int mode = Link_ReadKind();
 
     switch (mode) {
     case 1:
-        return Wireless_Send(p0, p1, p2);
+        return Wireless_Send(channel, data, size);
     case 2: {
-        int a = func_02031eac();
-        int b = func_02032028(a, p2);
-        int c, d, r;
+        void *work = func_02031eac();
+        void *buffer = func_02032028(work, size);
+        void *c;
+        int d, result;
 
-        func_02094688(p1, b, p2);
+        func_02094688(data, buffer, size);
 
         c = func_02031eac();
-        d = func_02046ac4();
-        r = func_020320f8(c, p0, d, 0, p2, b, (void *)func_02034884);
-        return r != -1;
+        d = Dwc_GetLocalPlayerId();
+        result = func_020320f8(c, channel, d, 0, size, buffer, func_02034884);
+        return result != -1;
     }
     }
     return 0;

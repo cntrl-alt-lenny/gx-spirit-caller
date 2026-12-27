@@ -1,18 +1,4 @@
-/* func_0204681c: guard on global pointer gDwcControl; then scan the
- * 32-entry pointer table data_0219da14, returning the first entry e
- * whose func_02062424(e)[1] equals arg, else 0. sp3 routing.
- *
- *     ldr r1, =gDwcControl ; mov r6, r0
- *     ldr r0, [r1]; cmp r0,#0; moveq r0,#0; return   ; if(!*daec)ret0
- *     ldr r4, =data_0219da14 ; mov r5, #0
- *  .L_24: ldr r0,[r4,r5,lsl#2]; cmp r0,#0; beq .L_48
- *         bl func_02062424; ldrb r0,[r0,#1]; cmp r6,r0
- *         ldreq r0,=data_0219da14; ldreq r0,[r0,r5,lsl#2]; return
- *  .L_48: add r5,#1; cmp r5,#0x20; blt .L_24
- *         mov r0,#0 ; return
- *
- * Returns the matched table entry (a pointer) or 0. The guard reads
- * the gDwcControl global pointer (non-null check) before scanning. */
+/* Match the key against byte 1 of the data returned for each non-null entry. */
 
 extern unsigned char *func_02062424(void *entry);
 extern void *gDwcControl;      /* global pointer; only tested for NULL */

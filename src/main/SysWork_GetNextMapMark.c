@@ -1,22 +1,16 @@
-/* SysWork_GetNextMapMark: linear search returning index or 0.
- *   r4 = n; GetSystemWork() (discarded);
- *   if (n >= 8) return 0;
- *   for (i = n; i < 8; i++) if (SysWork_HasMapMark(i)) return i;
- *   return 0;
- */
+#include "game/system_calls.h"
 
-extern char *GetSystemWork(void);
-extern int SysWork_HasMapMark(int i);
+/* Include the starting place. Zero means no further mark. */
+int SysWork_GetNextMapMark(int start) {
+    int place;
 
-int SysWork_GetNextMapMark(int n) {
-    int i;
     GetSystemWork();
-    if (n >= 8) {
+    if (start >= 8) {
         return 0;
     }
-    for (i = n; i < 8; i++) {
-        if (SysWork_HasMapMark(i) != 0) {
-            return i;
+    for (place = start; place < 8; place++) {
+        if (SysWork_HasMapMark(place) != 0) {
+            return place;
         }
     }
     return 0;

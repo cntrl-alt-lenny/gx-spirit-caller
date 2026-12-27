@@ -16,7 +16,7 @@ int Ov006_ShowCardInfo(CardInfo *info, int show) {
             Script_Start(info->script);
             Ov006_SetInfoCard(info, info->card, 1);
         }
-        Script_SetPath(FILE_CARD_PICTURE, (int)info->picturePath);
+        Script_SetPath(FILE_CARD_PICTURE, info->picturePath);
         CardText_Init(2, 3);
     } else if (info->script != 0) {
         Script_Close(info->script);

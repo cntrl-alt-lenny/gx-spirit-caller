@@ -1,26 +1,29 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_ai.h"
 
-typedef struct {
-    unsigned short a;
-    unsigned short side : 1;
-} Card;
+extern void Ov002_AiGetHighestAttackAndDefense(int player, int *attack, int *defence,
+        int faceUpOnly);
+extern void Ov002_ComputeCardStats(int player, int slot, int *ctx);
 
-extern void func_ov002_02280a1c(int side, int *out1, int *out2, int flag);
-extern void Ov002_ComputeCardStats(int side, int index, int *out);
-int Ov002_AiUsesWindstormOfEtaqua(Card *card) {
+int Ov002_AiUsesWindstormOfEtaqua(Ov002Effect *effect) {
     int out[11];
     int limit;
     int unused;
     int i;
-    func_ov002_02280a1c(card->side, &limit, &unused, 1);
-    for (i = 0; i <= 4; i++) {
-        int side = 1 - card->side;
-        if (data_ov002_022cf16c.players[side & 1].slots[i].card.id != 0 && data_ov002_022cf16c.players[side & 1].slots[i].active != 0) {
+
+    Ov002_AiGetHighestAttackAndDefense(effect->player, &limit, &unused, 1);
+    for (i = 0; i <= LAST_MONSTER_SLOT; i++) {
+        int side = 1 - effect->player;
+        if (DUEL.players[side & 1].slots[i].card.id != 0 && DUEL.players[side &
+                1].slots[i].faceUp != 0) {
             Ov002_ComputeCardStats(side, i, out);
-            if (data_ov002_022cf16c.players[(1 - card->side) & 1].slots[i].value != 0) {
-                if (out[6] > limit && out[5] < limit) return 1;
+            if (DUEL.players[(1 - effect->player) & 1].slots[i].battlePosition != 0) {
+                if (out[6] > limit && out[5] < limit) {
+                    return 1;
+                }
             } else {
-                if (out[5] > limit && out[6] < limit) return 1;
+                if (out[5] > limit && out[6] < limit) {
+                    return 1;
+                }
             }
         }
     }

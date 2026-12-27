@@ -1,16 +1,12 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_chain.h"
 
-typedef struct { char pad[0x5c0]; int f; } Glob;
+int Ov002_EffectFitsSlot(int effect, int player, int slot) {
+    Ov002EffectRecord *record = Ov002_FindEffectRecord((Ov002Effect *)effect);
 
-extern Glob data_ov002_022ce288;
-extern int *func_ov002_02257464(int a);
-
-int Ov002_EffectFitsSlot(int a0, int a1, int a2) {
-    int *p = func_ov002_02257464(a0);
-    if (p != 0 && p[2] != 0) {
-        data_ov002_022ce288.f = 0;
-        if (((data_ov002_022cf16c.players[a1 & 1].slots[a2].flags >> 2) & 1) == 0) {
-            return ((int (*)(int, int, int))p[2])(a0, a1, a2);
+    if (record != 0 && record->fitsSlot != 0) {
+        EFFECTS.recheckingSlot = 0;
+        if (((SLOT(player, slot).flags >> 2) & 1) == 0) {
+            return record->fitsSlot((void *)effect, player, slot);
         }
         return 0;
     }

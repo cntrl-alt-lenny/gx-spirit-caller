@@ -14,7 +14,7 @@ struct Alarm {
 };
 extern struct { Alarm *head; Alarm *tail; } data_021a65f4;
 /* The IRQ primitive returns its previous mask in r0. */
-extern void OSi_SetTimer(Alarm *a);
+extern void OSi_SetTimer(Alarm *alarm);
 void func_020933bc(Alarm *a) {
     int irq = OS_DisableIrq();
     Alarm *next;

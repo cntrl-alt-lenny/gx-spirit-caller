@@ -1,33 +1,23 @@
-typedef struct {
-    char pad[0xa64];
-    unsigned int flags;
-} State;
-
-typedef struct {
-    unsigned short level;
-    char pad[6];
-} Entry;
+#include "game/scene2d.h"
 
 typedef struct {
     int values[3];
-} Table;
+} SpiritEffects;
 
-extern char *GetSystemWork(void);
-extern State gSave;
-extern Entry data_021059cc[];
-extern const Table data_020b59ec;
-extern const Table data_020b59f8;
-extern const Table data_020b5a04;
-extern const Table data_020b5a10;
-extern const Table data_020b5a1c;
-extern const Table data_020b5a28;
+extern SavedSpirit data_021059cc[];     /* gSave.spiritStates */
+extern const SpiritEffects data_020b59ec;
+extern const SpiritEffects data_020b59f8;
+extern const SpiritEffects data_020b5a04;
+extern const SpiritEffects data_020b5a10;
+extern const SpiritEffects data_020b5a1c;
+extern const SpiritEffects data_020b5a28;
 
 int Spirit_GetEffect(int id) {
     int active;
     int level;
 
     GetSystemWork();
-    active = ((gSave.flags & 0x1f00000) >> 20) - 1;
+    active = ((gSave.looks & LOOKS_SPIRIT) >> LOOKS_SPIRIT_SHIFT) - 1;
     level = data_021059cc[id].level;
     if (active != id) {
         switch (id) {
@@ -46,29 +36,35 @@ int Spirit_GetEffect(int id) {
 
     switch (id) {
     case 4: {
-        Table table = data_020b59ec;
+        SpiritEffects table = data_020b59ec;
+
         return table.values[level];
     }
     case 5:
     case 6: {
-        Table table = data_020b59f8;
+        SpiritEffects table = data_020b59f8;
+
         return table.values[level];
     }
     case 8: {
-        Table table = data_020b5a04;
+        SpiritEffects table = data_020b5a04;
+
         return table.values[level];
     }
     case 10: {
-        Table table = data_020b5a10;
+        SpiritEffects table = data_020b5a10;
+
         return table.values[level];
     }
     case 14:
     case 15: {
-        Table table = data_020b5a1c;
+        SpiritEffects table = data_020b5a1c;
+
         return table.values[level];
     }
     case 11: {
-        Table table = data_020b5a28;
+        SpiritEffects table = data_020b5a28;
+
         return table.values[level];
     }
     }

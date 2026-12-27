@@ -1,28 +1,22 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_ai.h"
+#include "game/ov002_decision_cards.h"
 
-struct F_F2 {
-    unsigned short bit0 : 1;
-    unsigned short rest : 15;
-};
+extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
+extern int Ov002_AiGetBestMonsterStat(int viewer, int player, int skipSlot, int useAttack,
+        int useDefence);
+extern int Ov002_GetSlotAttack(int, int);
 
-struct F_Self {
-    unsigned short f0;
-    struct F_F2 f2;
-};
-
-extern int Ov002_SlotHasEffect(int a, int b, int c);
-extern int func_ov002_02280b74(int a, int b, int c, int d, int e);
-extern int Ov002_GetSlotAttack(int a, int b);
-
-int Ov002_AiUsesMesmericControl(struct F_Self *self) {
+int Ov002_AiUsesMesmericControl(Ov002Effect *effect) {
     int i;
-    int limit;
-    if (Ov002_SlotHasEffect(1 - self->f2.bit0, 11, 0x12ce) == 0) {
-        limit = func_ov002_02280b74(self->f2.bit0, self->f2.bit0, -1, 1, 0);
-        for (i = 0; i < 5; i++) {
-            int p = 1 - self->f2.bit0;
-            if (data_ov002_022cf16c.players[p & 1].slots[i].card.id != 0 && data_ov002_022cf16c.players[p & 1].slots[i].value == 0) {
-                if (Ov002_GetSlotAttack(p, i) < limit) {
+    int bestAttack;
+
+    if (Ov002_SlotHasEffect(1 - effect->player, PLAYER_EFFECTS, MESMERIC_CONTROL) == 0) {
+        bestAttack = Ov002_AiGetBestMonsterStat(effect->player, effect->player, -1, 1, 0);
+        for (i = 0; i < MONSTER_SLOTS; i++) {
+            int opponent = 1 - effect->player;
+            if (DUEL.players[opponent & 1].slots[i].card.id != 0 && DUEL.players[opponent &
+                    1].slots[i].battlePosition == 0) {
+                if (Ov002_GetSlotAttack(opponent, i) < bestAttack) {
                     return 1;
                 }
             }

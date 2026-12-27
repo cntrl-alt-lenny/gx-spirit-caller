@@ -1,7 +1,7 @@
 /* data_02101544 (16 bytes, 4-aligned): string constant.
  * "gt2Message.c" (12 chars + NUL, zero-padded to 16 bytes (automatic from
  * array size > literal length)).
- * Reader(s): func_02062e6c (relocs.txt from:0x02062ee4 kind:load
+ * Reader(s): Gt2_SendLastQueuedMessage (relocs.txt from:0x02062ee4 kind:load
  * to:0x02101544).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x02101544-0x02101554.

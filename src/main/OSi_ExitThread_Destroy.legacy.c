@@ -1,9 +1,9 @@
 #include <nitro/os_sync.h>
 
 extern void *data_021a63c8;
-extern void OSi_UnlockAllMutex(void *param0);
-extern void *OSi_RemoveSpecifiedLinkFromQueue(void *param0, void *param1);
-extern void OSi_RemoveThreadFromList(void *param0);
+extern void OSi_UnlockAllMutex(void *self);
+extern void *OSi_RemoveSpecifiedLinkFromQueue(void *list, void *target);
+extern void OSi_RemoveThreadFromList(void *node);
 extern void OS_RescheduleThread(void);
 extern void func_02093bfc(void);
 

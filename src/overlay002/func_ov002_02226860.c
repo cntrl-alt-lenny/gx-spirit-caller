@@ -16,12 +16,13 @@ extern int Ov002_FindFreeMonsterZone(int);
 extern int func_ov002_021c1e44(Card021c1e44 *,int,int);
 extern int Ov002_CanSpecialSummon(int a);
 extern int func_ov002_021ca3f0(int,int);
-extern int Ov002_GetSlotCardId(int,int);
-extern void Ov002_ComputeCardStats(int,int,int *);
-extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern int Ov002_GetSlotCardId(int player,int slot);
+extern void Ov002_ComputeCardStats(int player,int slot,int *ctx);
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+        unsigned short value);
 extern u16 Ov002_GetTargetSlot(struct node *,int);
-extern int Ov002_IsTargetStillThere(struct Node *,int,int *);
-extern void func_ov002_0227adb8(int side, void *p, int c, int d);
+extern int Ov002_IsTargetStillThere(struct Node *self,int idx,int *out);
+extern void func_ov002_0227adb8(int player, void *card, int faceUp, int sourceAndFlags);
 int func_ov002_02226860(struct Input *self) {
     int pair, side, slot;
 

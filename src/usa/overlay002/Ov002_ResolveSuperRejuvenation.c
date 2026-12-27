@@ -4,7 +4,7 @@ struct ce288 {
     int f5ac;
 };
 extern struct ce288 data_ov002_022ce1a8;
-extern int Ov002_DrawCards(int a, int b);
+extern int Ov002_DrawCards(int player, int count);
 
 int Ov002_ResolveSuperRejuvenation(int *p) {
     switch (data_ov002_022ce1a8.f5a8) {

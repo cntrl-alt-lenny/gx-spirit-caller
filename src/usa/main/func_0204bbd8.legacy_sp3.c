@@ -5,7 +5,7 @@ extern int func_02046ad0(int a);
 extern int func_0204ea5c(int a, int b, int c, int d, int *e, int f);
 /* The existing dispatcher is typed void, but both its targets return int
  * and this caller consumes that return while forwarding the previous r0. */
-extern int func_0204d3c4();
+extern int DwcMatch_CheckCommandResult();
 
 int func_0204bbd8(int mask) {
     int other[32];
@@ -22,7 +22,7 @@ int func_0204bbd8(int mask) {
     }
     for (i = 0; i < n_selected; i++) {
         func_0204ea5c(16, selected[i], 0, 0, other, n_other);
-        if (func_0204d3c4() != 0) return 0;
+        if (DwcMatch_CheckCommandResult() != 0) return 0;
     }
     DwcMatch_GetWork()->unk1a0 = 2;
     for (i = 0; i < n_other; i++) {

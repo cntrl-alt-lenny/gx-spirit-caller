@@ -16,8 +16,8 @@ struct F2Bit14 {
 
 extern int Ov002_TargetsOneMonsterSlot(void *b);
 extern int Card_GetType(int id);
-extern int func_ov002_021c1e10(void *self, int player, int idx);
-extern int func_ov002_022017dc(void *b, int player, int idx);
+extern int func_ov002_021c1e10(void *card, int side, int slot);
+extern int Ov002_IsAlternateEffectTarget(void *b, int player, int idx);
 
 int Ov002_CanActivateFairysHandMirror(void *a, void *b) {
     struct F2Cat *b_cat;
@@ -54,7 +54,7 @@ int Ov002_CanActivateFairysHandMirror(void *a, void *b) {
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 5; j++) {
             if (func_ov002_021c1e10(a, i, j) != 0) {
-                if (func_ov002_022017dc(b, i, j) != 0) {
+                if (Ov002_IsAlternateEffectTarget(b, i, j) != 0) {
                     return 1;
                 }
             }

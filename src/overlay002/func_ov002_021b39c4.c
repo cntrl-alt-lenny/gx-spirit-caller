@@ -1,30 +1,36 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_effects.h"
 
-extern int Card_IsUnion(int unused0);
-u16 func_ov002_021b39c4(int a, int b, int c) {
- u16 v=data_ov002_022cf16c.players[a&1].slots[b].chain;
- if(v!=0) {
- do {
-  Ov002Node *e = &data_ov002_022cf16c.nodes[v];
-  u16 next=e->next;
-  switch(e->kind) {
-  case 10: case 11: {
-   int val=e->pair;
-   u8 lo=val;
-   u8 hi=val>>8;
-   if(Card_IsUnion(data_ov002_022cf16c.players[lo&1].slots[hi].card.id)) {
-    if(c) {
-     u32 fl=data_ov002_022cf16c.players[lo&1].slots[hi].flags;
-     u32 h=data_ov002_022cf16c.players[lo&1].slots[hi].active;
-     if(!((h & ~((fl>>6)&1)) & ~(((fl>>1)|(fl>>2))&1))) { v=next; continue; }
+extern int Card_IsUnion(int id);
+
+u16 func_ov002_021b39c4(int player, int slot, int requireActive) {
+    u16 index = SLOT(player, slot).chain;
+
+    if (index != 0) {
+        do {
+            Ov002Node *node = &DUEL.nodes[index];
+            u16 next = node->next;
+            switch (node->kind) {
+            case 10:
+            case 11: {
+                int source = node->source;
+                u8 sourcePlayer = source;
+                u8 sourceSlot = source >> 8;
+                if (Card_IsUnion(SLOT(sourcePlayer, sourceSlot).card.id)) {
+                    if (requireActive) {
+                        u32 flags = SLOT(sourcePlayer, sourceSlot).flags;
+                        u32 faceUp = SLOT(sourcePlayer, sourceSlot).faceUp;
+                        if (!(EFFECT_ACTIVE(faceUp, flags))) {
+                            index = next;
+                            continue;
+                        }
+                    }
+                    return source;
+                }
+                break;
+            }
+            }
+            index = next;
+        } while (index != 0);
     }
-    return val;
-   }
-   break;
-  }
-  }
-  v=next;
- } while(v!=0);
- }
- return 0xffff;
+    return NO_LINK;
 }

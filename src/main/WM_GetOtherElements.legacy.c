@@ -3,10 +3,12 @@ typedef struct {
     unsigned char length;
     unsigned char *data;
 } Entry;
+
 typedef struct {
     unsigned char count;
     Entry entries[16];
 } Result;
+
 typedef struct {
     unsigned short size;
     unsigned char pad[0x3a];
@@ -14,12 +16,14 @@ typedef struct {
     unsigned short count;
     unsigned char data[1];
 } Input;
+
 Result WM_GetOtherElements(Input *input) {
     Result result;
     unsigned char *p;
     int i;
     unsigned char limit;
     unsigned char total;
+
     if (input->invalid != 0) {
         result.count = 0;
         return result;
@@ -36,6 +40,7 @@ Result WM_GetOtherElements(Input *input) {
     limit = input->size * 2 - 0x40;
     for (i = 0; i < result.count; i++) {
         unsigned char length;
+
         result.entries[i].type = p[0];
         result.entries[i].length = p[1];
         result.entries[i].data = p + 2;
@@ -49,5 +54,3 @@ Result WM_GetOtherElements(Input *input) {
     }
     return result;
 }
-
-

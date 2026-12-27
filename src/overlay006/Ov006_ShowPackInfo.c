@@ -16,7 +16,7 @@ int Ov006_ShowPackInfo(PackInfo *info, int show) {
             Script_Start(info->script);
             Ov006_SetInfoPack(info, info->pack, 1);
         }
-        Script_SetPath(0, (int)info->picturePath);
+        Script_SetPath(0, info->picturePath);
     } else {
         if (info->script != 0) {
             Script_Close(info->script);

@@ -4,8 +4,9 @@ typedef struct {
 } Conn;
 typedef struct { int words[8]; } Result;
 typedef void (*ResultCb)(Conn **pp, Result *res, void *user);
-extern void Gpi_SetErrorString(void *p, char *msg);
-extern int func_020596d0(Conn **pp, char *a, char *b, char *c, char *d, char *e, char *f, int g, int h, int i, int j, ResultCb cb, void *user);
+extern void Gpi_SetErrorString(void *context, char *message);
+extern int func_020596d0(Conn **pp, char *name, char *text, char *path, char *extra, char *e,
+        char *f, int g, int mode, int flag, int active, ResultCb callback, void *user);
 extern char data_020ffb74[];
 extern char data_020ffc5c[];
 int func_02055dec(Conn **pp, char *a, char *b, int c, int d, ResultCb cb, void *user) {

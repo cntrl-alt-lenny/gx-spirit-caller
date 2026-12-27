@@ -15,9 +15,9 @@ typedef struct {
  unsigned char round;
 } Game;
 extern u64 _ll_udiv(u64, u64);
-extern int func_0203e4f0(Game *, int);
+extern int func_0203e4f0(Game *, int state);
 extern signed char func_0203ea58(int);
-extern void func_0203e384(int, int, int, int);
+extern void DwcAp_StartSearch(int, int, int, int);
 extern char data_020bed88[];
 int func_0203e5c0(Game *g) {
  if (_ll_udiv((OS_GetTick() - g->time) << 6, 0x82ea) >= 150 || g->slots[g->index].state == 1) {
@@ -33,7 +33,7 @@ int func_0203e5c0(Game *g) {
    return func_0203e4f0(g, 5);
   }
   g->time = OS_GetTick();
-  func_0203e384((int)data_020bed88, (int)&g->slots[g->index].value, g->selected, 0x300000);
+  DwcAp_StartSearch((int)data_020bed88, (int)&g->slots[g->index].value, g->selected, 0x300000);
  }
  return 5;
 }

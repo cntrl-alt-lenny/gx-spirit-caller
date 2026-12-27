@@ -1,4 +1,4 @@
-extern void func_020361fc(void *e, int a);
+extern void Sound_StopLinkedEntries(void *e, int a);
 extern void *data_0219b264[];
 
 void func_02036424(int a) {
@@ -8,6 +8,6 @@ void func_02036424(int a) {
         if (e == 0) continue;
         if (((signed char *)e)[0x6a] < 0) continue;
         if ((((unsigned short *)e)[0x68/2] & 0x200) == 0) continue;
-        func_020361fc(e, a);
+        Sound_StopLinkedEntries(e, a);
     }
 }

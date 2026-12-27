@@ -3,7 +3,7 @@
  */
 
 extern int func_0206ec4c(int);
-extern int Gs_CheckSocketResult(int x, int y);
+extern int Gs_CheckSocketResult(int result, int fallback);
 
 int func_02054de0(int arg0, int unused1) {
     return Gs_CheckSocketResult(func_0206ec4c(arg0), -1);

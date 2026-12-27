@@ -1,16 +1,3 @@
-/* abort: pattern N1 — sub-shape 2 with trailing helper.
- *
- *     push  {r3, lr}
- *     mov   r0, #1
- *     bl    helper1
- *     ldr   r1, [pc, #12]
- *     mov   r0, #1
- *     str   r0, [r1, #12]
- *     bl    helper2
- *     pop   {r3, pc}
- *
- * Catalogued as NEW gotcha 12.
- */
 struct Func020a6b30PoolStruct {
     char pad[12];
     int f12;

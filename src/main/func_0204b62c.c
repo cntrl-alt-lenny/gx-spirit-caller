@@ -2,12 +2,12 @@
 
 extern int func_020469b4(void);
 extern void *DwcMatch_GetWork(void);
-extern void DwcMatch_SetState(int);
+extern void DwcMatch_SetState(int state);
 extern int func_0204b0d0(int);
-extern int func_0204b134(int, int);
+extern int func_0204b134(int in, int flag);
 extern int func_0204b850(int, int);
 extern int func_0204bdc4(int);
-extern void func_0204bf44(int);
+extern void func_0204bf44(int action);
 extern unsigned long long _ll_udiv(unsigned long long, unsigned long long);
 struct Slots { char pad[0xf4]; int slots[1]; };
 #define FIELD(type, off) (*(type *)((char *)DwcMatch_GetWork() + off))

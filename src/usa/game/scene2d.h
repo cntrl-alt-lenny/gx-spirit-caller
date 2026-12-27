@@ -10,6 +10,9 @@
 #define GAME_SCENE2D_H_
 
 #include "game/types.h"
+#include "memory.h"
+#include "game/deck_cards.h"
+#include "system_work.h"
 #include <nitro/g2.h>
 #include <nitro/gx.h>
 #include <nitro/gx_load.h>
@@ -138,25 +141,48 @@ typedef struct {
     int unk4;                       /* 0 at the start of each step */
 } SceneState;
 
+/* gKeys is the same storage as gSharedState.keys, at offset 0xb00. */
+typedef struct {
+    char pad00[0x50];
+    u16 previous, held, pressed, repeated;
+    u16 repeatedFast;
+    u16 repeatFrames, fastFrames;
+    u8 fastDelay, fastInterval;
+} Keys;
+extern Keys gKeys;
+
 /* The state that all scenes share; Main_Init clears it in one call. */
 typedef struct {
-    char pad000[0x1c];
+    SceneStep scene;
+    void (*vblank)(void);
+    void (*wirelessCallback)(void);
+    void (*soundCallback)(void);
+    int (*poll)(void);
+    u32 interruptFlags;
+    int resetEnabled;
     int unk01c;                     /* 1 after a page of overlay 6 has drawn its texts again */
-    char pad020[4];
+    int unk020;
     int creditsByPassword;          /* the password scene started the credits, they return to it */
     int searchPlace;                /* 0x28: where Array_FindSorted stopped, or what it found */
-    int unk2c;                      /* overlay 4 takes it with playTime to pulse a colour */
+    union {
+        int vblanks;                /* 0x2c: since the main loop last woke */
+        int unk2c;
+    };
     int extraFrames;                /* 0x30: to catch up after a slow frame */
     int version;                    /* of the game; 0 is the Japanese one */
     int frame;                      /* 0x38: counts all the time */
     int result;                     /* of a scene: what the next one has to know */
     int choice;                     /* 0x40: more of the same */
-    char pad044[4];
+    int unk044;                     /* saved with result and choice by Scene_Push */
     int goalDuelist;                /* 0x48: the map takes the player there */
-    char pad04c[0xb20];
+    char pad04c[0xab4];
+    Keys keys;                      /* 0xb00 */
+    char padb60[4];
+    int mode;                       /* 0xb64: index in the scene table */
+    int unkb68;
     int step;                       /* 0xb6c: of the scene that runs */
     int part;                       /* of a step that takes more than one frame */
-    char padb74[8];
+    int unkb74, unkb78;             /* cleared when the scene changes */
     int music, lastMusic;           /* 0xb7c */
     u32 unkb84;                     /* 0 to 17, at random for a duel of two consoles */
     int duelType;                   /* 0xb88: 0 a single duel, 1 a match */
@@ -170,7 +196,14 @@ typedef struct {
     int timedDuel;                  /* 0xbb0: the duel has a clock */
     int timeLimit;                  /* 0xbb4: of the duel, in frames; -1: none */
     char padbb8[4];
-    int unkbbc[2], unkbc4[2];
+    union {
+        int duelists[2];
+        int unkbbc[2];              /* same pair in the wireless scenes */
+    };
+    union {
+        int deckIds[2];
+        int unkbc4[2];
+    };
     s8 nameLanguages[2];            /* 0xbcc: the two players, for a duel */
     char names[2][26];
     s8 deckNameLanguages[2];        /* 0xc02 */
@@ -179,27 +212,47 @@ typedef struct {
     int player;                     /* 0xc3c: 0 or 1, the place of this player in tables of two */
     int controls[2];                /* 0xc40: 0 this player, 1 the computer, 2 another console */
     int firstPlayer;                /* 0xc48: who begins the duel; from 2 on overlay 3 finds out */
-    char padc4c[0x108];             /* the two decks begin here */
-    int newCards;                   /* 0xd54: how many copies of a card the player gets */
-    char padd58[0x110];
+    union {
+        DeckCards decks[2];         /* 0xc4c: one per player in a duel */
+        struct {
+            char padc4c[0x108];
+            int newCards;           /* 0xd54: copies received in a trade */
+        };
+    };
+    char pade5c[0xc];
     u16 wifiExperience, experience, points;     /* 0xe68: before a duel, they come back after it */
     u16 pade6e;
 } SharedState;                      /* 0xe70 bytes */
 extern SharedState gSharedState;
 
-/* The keys. */
-typedef struct {
-    char pad00[0x52];
-    u16 held, pressed, repeated;
-    u16 repeatedFast;               /* after the times that Keys_SetFastRepeat sets */
-} Keys;
-extern Keys gKeys;
 extern void Keys_SetFastRepeat(int delay, int interval);         /* frames, for repeatedFast */
 enum {
     KEY_A = 0x1, KEY_B = 0x2, KEY_SELECT = 0x4, KEY_START = 0x8, KEY_RIGHT = 0x10,
     KEY_LEFT = 0x20, KEY_UP = 0x40, KEY_DOWN = 0x80, KEY_R = 0x100, KEY_L = 0x200, KEY_X = 0x400,
     KEY_Y = 0x800
 };
+
+/* Scene_Push saves the caller. Scene_RecordCurrent saves the current scene at the next
+ * free position without increasing the depth. */
+typedef struct {
+    int mode, result, choice, unk0c;
+} SavedScene;
+typedef struct {
+    SavedScene scenes[8];
+    int depth;
+} SceneStack;
+
+enum { SAVED_MAIL_COUNT = 80 };
+typedef struct {
+    u16 id : 8, unk0 : 8;
+    u16 day;
+    union {
+        u16 flags;
+        struct {
+            u16 today : 1, read : 1, announced : 1, value : 7, : 6;
+        };
+    };
+} SavedMail;                        /* 6 bytes */
 
 /* The saved game; only what these scenes use. Texts are saved with their language. */
 typedef struct {
@@ -221,11 +274,19 @@ typedef struct {
 typedef struct {
     u32 playTime;                   /* frames */
     u32 language : 3, : 29;
-    char pad008[0x904];
-    u32 : 24, unk90c : 1, : 7;      /* not 0: the pack shop has new stock when nothing is left */
-    char pad910[0x18];
-    u32 chapter, part;              /* 0x928: of the story */
-    char pad930[0x10c];
+    char pad008[4];
+    union {
+        SavedSystem system;
+        struct {                    /* shortcuts used in the scenes */
+            char pad00c[0x900];
+            u32 : 24, unk90c : 1, : 7;  /* new stock when the pack shop sells out */
+            char pad910[0x18];
+            u32 chapter, part;      /* 0x928 */
+        };
+    };
+    int spiritDuelPending;          /* 0x938, set on a successful Spirit_GetEffect(4) roll */
+    char pad93c[0x7c];
+    SceneStack sceneStack;          /* 0x9b8: also addressed as data_02105824 */
     u8 nameLanguage : 3, : 5;       /* 0xa3c */
     char name[0x15];
     u16 level;                      /* 0xa52: "School Lv." */
@@ -250,9 +311,13 @@ typedef struct {
     u32 unkA7c : 10, wins : 10, losses : 8, draws : 4;  /* added to those of the duelists */
     SavedSpirit spiritStates[16];   /* 0xa80: spirit 1 is the first one */
     u8 deckNameLanguage;            /* 0xb00 */
-    char deckName[1];
-    char padb02[0x172];
-    u8 cardCounts[0x8f8];           /* 0xc74: four bits for each card; the size is a guess */
+    char deckName[25];
+    char padb1a[2];
+    DeckCards deck;                 /* 0xb1c */
+    char padc24[0x40];
+    u32 recipes[2][2];
+    u8 cardCounts[0x2f8];           /* 0xc74: two counts per byte, low half first */
+    u8 cardMarks[0x600];            /* 0xf6c: space up to packs, one byte per card index */
     SavedPack packs[26];            /* 0x156c: of cards, in the shop */
     int unk1844;
     int shopDay, shopTime;          /* 0x1848: when the player was last there */
@@ -272,11 +337,14 @@ typedef struct {
     u16 tutorialComplete : 4, tutorialCompleteSaid : 4, : 8;
     /* The same for the three difficulties, with Puzzle_TakeCompleted; the fourth bit is always set. */
     u16 puzzlesComplete : 4, puzzlesCompleteSaid : 4, : 8;
-} Save;
+    SavedMail mail[SAVED_MAIL_COUNT];   /* 0x18c4: oldest overwritten first */
+    u16 mailCount, nextMail;
+    u32 openMail[4];                /* 0x1aa8: IDs which can still be added */
+    char pad1ab8[0x54];
+} Save;                             /* 0x1b0c bytes */
 extern Save gSave;
 
 extern void PlayerTitle_Unlock(int title);      /* sets its bit in Save.titles */
-extern char *GetSystemWork(void);               /* the work of the game system, 0x92c bytes */
 
 /* Save.looks: hair, face, clothes, disk and title count from 1; spirit 0 is none. */
 #define LOOKS_HAIR 0x1f
@@ -298,18 +366,11 @@ enum {
     LANGUAGE_SPANISH, LANGUAGES
 };
 
-extern struct {
-    char pad00[0x1c];
-    int heap;
-} data_02104e3c;
-
 /* Memory and files. In spite of their names Task_Invoke and Task_InvokeLocked are part of the
  * allocator: they free. */
 extern void func_0209372c(void);                /* waits a moment */
 extern void Task_Invoke(void *block);
-extern void Task_InvokeLocked(void *block);
-extern void *File_Load(const char *path, int align, int flags); /* loads a file */
-extern void Memory_FreeGroups(void);                /* cleans up after a scene */
+extern void *File_Load(const char *path, int alignment, int group);
 
 typedef struct {
     const void *functions;
@@ -319,12 +380,12 @@ typedef struct {
 } Allocator;
 
 /* Sound */
-extern int Sound_PlayEffect(int sound, int b, int c, int d);   /* plays a sound effect */
+extern int Sound_PlayEffect(int sound, int slot, int value, int flags);   /* plays a sound effect */
 #define PLAY_SOUND(sound) Sound_PlayEffect(sound, -1, 0, 1)
 /* Sound effects: 49 + the number of the archive of that name in sound_data.sdat. */
 enum { SOUND_CURSOR = 0x38, SOUND_DECIDE = 0x3a, SOUND_RETURN = 0x42, SOUND_UNABLE = 0x43 };
-extern int Sound_PlayMusic(int music, int b, int c, int d);   /* starts music */
-extern int Sound_FadeOut(u32 group, int frames);            /* fades a group of sounds out */
+extern int Sound_PlayMusic(int music, int flags, int value, int fade);   /* starts music */
+extern int Sound_FadeOut(u32 id, int frames);            /* fades a group of sounds out */
 #define SOUND_GROUP(n) (0x8f00000 + (n))
 
 /* Touch screen */
@@ -348,25 +409,30 @@ enum {
 /* A background to load. */
 typedef struct {
     void *file;
-    int unk04;
+    char *spriteData;
     int map;                        /* 0: that of the layer; -1: none */
     int tileOffset;                 /* in the memory of the layer */
     short paletteOffset;            /* -1: no palette */
-    u16 unk12;
+    u16 spriteCount;
     u16 layer : 4;
     u16 useExtendedPalette : 1;
-    u16 : 11;
-    u16 : 14;
+    u16 format : 2, subformat : 2;
+    u16 largePalette : 1, : 2, unk14 : 4;
+    u16 mapWidth : 7, mapHeight : 7;
     u16 useArea : 1;                /* only the part of the map given below */
     u16 keepTiles : 1;              /* they are there already */
-    u32 x : 7;                      /* tiles */
-    u32 y : 7;
-    u32 extendedSlot : 3;
-    u32 : 15;
+    union {
+        int placement;
+        struct {
+            u32 x : 7, y : 7;       /* tiles */
+            u32 extendedSlot : 3;
+            u32 unk18 : 7, : 2, packedMap : 1, : 5;
+        };
+    };
     u32 width : 8;                  /* 32, set by GraphicsLoad_Init */
     u32 height : 8;
     u32 : 16;
-    int unk20;
+    int unk20;                      /* palette bytes, zero uses the whole palette */
     u16 left : 8;
     u16 top : 8;
     u16 right : 8;
@@ -381,9 +447,22 @@ extern void Layer_SetSpriteMapping(int layer, int mapping);  /* the sprite mappi
 
 /* A sprite as the hardware wants it; the size to copy is SPRITE_SIZE. */
 typedef struct {
-    u32 attr01;                     /* attributes 0 and 1 */
-    u16 attr2;
-    u16 affine;
+    union {
+        u32 attr01;
+        struct {
+            u32 y : 8, affineMode : 2, mode : 2, mosaic : 1, : 3;
+            u32 x : 9, : 7;
+        };
+    };
+    union {
+        struct {
+            u16 attr2;
+            u16 affine;
+        };
+        struct {
+            u32 tile : 10, priority : 2, palette : 4, : 16;
+        };
+    };
 } Sprite;
 #define SPRITE_SIZE 6
 #define ATTR01_X(x) (((x) & 0x1ff) << 16)
@@ -417,7 +496,24 @@ typedef struct {
     SpriteManager manager;
     Sprite sprites[128];
 } SpriteList;                       /* 0x41c bytes */
-extern int func_0207f050(SpriteManager *manager, u16 first, u16 count, int screen); /* sets up */
+extern int func_0207f050(SpriteManager *manager, u16 first, u16 count, int index); /* sets up */
+
+/* The bank and sequence members below are the prefixes used by the game. */
+typedef struct AnimationBank {
+    u16 count;
+} AnimationBank;
+typedef struct {
+    u16 frameCount, loopStart;
+    u32 type;
+} SpriteSequence;
+typedef struct {
+    u16 attr0, attr1, attr2;
+} CellPart;
+typedef struct {
+    u16 count, flags;
+    CellPart *parts;
+} SpriteCell;
+typedef int CellBank;
 
 /* Plays the frames of an animation. */
 typedef struct {
@@ -427,22 +523,25 @@ typedef struct {
     int time;
     int speed;
     int mode;
-    void *sequence;
+    SpriteSequence *sequence;
     int callback[4];
 } AnimationControl;                 /* 0x2c bytes */
 
 typedef struct {
     AnimationControl control;
-    int cell;                       /* 0x2c: the one to draw now, 8 bytes in the cell bank */
-    void *cellBank;
-    int unk34[4];
+    union {
+        char *cell;                 /* byte address, some scenes add multiples of CELL_SIZE */
+        SpriteCell *currentCell;
+    };
+    CellBank *cellBank;
+    int unk34;
+    int transform;
+    int unk3c, unk40;
     short x, y;                     /* 0x44 */
     int unk48[3];
 } CellAnimation;                    /* 0x54 bytes */
 #define CELL_SIZE 8
 
-typedef struct AnimationBank AnimationBank;
-typedef int CellBank;
 
 /* Animations with the functions of the sprite library. */
 enum { VRAM_2D_MAIN = 1, VRAM_2D_SUB = 2 };                 /* where a picture or palette goes */
@@ -450,9 +549,10 @@ extern void *SpriteFile_LoadPicture(void **picture, char *path);     /* loads an
 extern void *SpriteFile_LoadPalette(void **colours, char *path);     /* loads an nclr file */
 extern void *SpriteFile_LoadAnimations(AnimationBank **bank, char *path);   /* loads an nanr file */
 extern void *SpriteFile_LoadCells(CellBank **bank, char *path);        /* loads an ncer file */
-extern void NNS_G2dInitAnimCtrl(AnimationControl *control); /* initialises */
-extern int NNS_G2dMakeCellToOams(Sprite *out, u16 count, int cell, void *matrix, int *position,
-    u16 affine, int doubleSize);
+extern void NNS_G2dInitAnimCtrl(AnimationControl *self); /* initialises */
+extern u32 NNS_G2dMakeCellToOams(Sprite *out, u32 count, const void *cell, void *matrix,
+        int *offset,
+    u16 idx, int dbl);
 
 /* The other way: whole sprite sets, and one list of sprites for each engine. */
 typedef struct {
@@ -474,7 +574,7 @@ extern void SpriteSet_Free(AnimationBank *animations, CellAnimation **sprites, v
 extern void CellAnimation_SetActive(CellAnimation *sprite, int active);
 extern void CellAnimation_SetFrame(CellAnimation *sprite, u16 frame);        /* goes to a frame */
 /* Adds the sprites of a cell to the list of an engine. */
-extern void *SpriteList_AddCell(int engine, int cell, int *position, int affine, int doubleSize,
+extern Sprite *SpriteList_AddCell(int engine, const void *cell, int *position, u16 affine, int doubleSize,
     void *matrix, int order, int priority, int pictureOffset, int paletteOffset, int mode,
     int mosaic);
 
@@ -497,11 +597,12 @@ struct TextState {
             u32 startY : 9;
             u32 size : 4;
             u32 full : 1;           /* there was no room for the next line */
-            u32 : 9;
+            u32 oneLine : 1;
+            u32 useSpaceWidth : 1, : 7;
         };
     };
     union {
-        int unk24;
+        u32 style;
         struct {                    /* margins: pixels that stay free at the edges of the area */
             u32 margin : 8;         /* the left one */
             u32 marginRight : 4, marginBottom : 4, fixed : 1;
@@ -514,7 +615,7 @@ struct TextState {
 };                                  /* 0x34 bytes */
 #define TEXT_ONE_LINE 0x800000              /* each call draws one line of the text */
 extern TextState gTextState;
-extern void Text_LoadHalfWidthFonts(int fonts);           /* loads fonts, one bit for each */
+extern void Text_LoadHalfWidthFonts(int mask);           /* loads fonts, one bit for each */
 extern void Text_FreeFonts(void);                /* frees them */
 extern void Palette_MakeGradient(u16 *palette, u16 to, u16 from);  /* 16 steps between two colours */
 extern void Text_SetColours(u32 colour, u32 shadow);
@@ -525,7 +626,7 @@ extern int Text_IsFinished(TextState *text);      /* nothing is left to draw */
 /* Writes the map for a text: its tiles in order, from the given one. */
 extern void Text_WriteMap(TextState *text, u16 *map, int firstTile, int palette);
 extern int Text_GetWidth(char *string, int size);                   /* the width in pixels */
-/* Both draw a text; the second one adds a shadow. */
+/* The outline uses the shadow colour. */
 extern void Text_Draw(TextState *text, char *string, char *tiles, int x, int y, int size);
 extern void Text_DrawWithOutline(TextState *text, char *string, char *tiles, int x, int y, int size);
 /* These draw with the colours of the text itself, set by the first one: with a shadow, and with an
@@ -543,7 +644,7 @@ extern void Text_SetSpacing(TextState *text, int advance, int lineHeight);
 extern u16 gTextPalette[16];                   /* a palette for texts: sixteen greys */
 extern u16 data_020b4654[16];                   /* one with colours; 15 is white */
 
-extern int CardData_SetWork(int *gameText);        /* gives the texts of the game a place to live */
+extern int CardData_SetWork(int *files);        /* gives the texts of the game a place to live */
 extern void GameText_Load(int language);        /* loads the texts of the game */
 extern void GameText_Free(void);                /* frees them */
 extern char *GameText_Get(int id);             /* a text of the game */

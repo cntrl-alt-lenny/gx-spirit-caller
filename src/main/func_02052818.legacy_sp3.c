@@ -10,12 +10,12 @@ typedef struct {
     char _pad1d[0x1d - 0x1c];
     unsigned char f1d;   /* +0x1d */
 } Obj;
-extern Obj  *func_0205236c(int);
-extern int   func_02052334(int);
+extern Obj  *DwcData_GetPlayerSlot(int idx);
+extern int   DwcData_GetReceiveState(int idx);
 
 int func_02052818(int a, int b, int c) {
-    Obj *p = func_0205236c(a);
-    if (func_02052334(a) == 2)
+    Obj *p = DwcData_GetPlayerSlot(a);
+    if (DwcData_GetReceiveState(a) == 2)
         return 0;
     p->f04 = b;
     p->f08 = c;

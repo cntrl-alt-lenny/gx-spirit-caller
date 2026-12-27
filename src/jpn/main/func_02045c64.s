@@ -6,11 +6,11 @@
         .extern data_020ff828
         .extern gDwcControl
         .extern data_0219da14
-        .extern func_0204520c
+        .extern Dwc_SetError
         .extern func_020465ec
-        .extern func_0204664c
-        .extern func_02048fc4
-        .extern func_020490ac
+        .extern Dwc_SetSessionState
+        .extern DwcFriends_SetPresence
+        .extern DwcFriends_FindFriendIndex
         .extern func_0204f704
         .extern func_0204f7ac
         .extern func_0204fa08
@@ -19,8 +19,8 @@
         .extern func_0204ff98
         .extern func_02052324
         .extern func_02062424
-        .extern func_02065dcc
-        .extern func_02067368
+        .extern GsNat_FreeNegotiations
+        .extern GsReport_ReportStateChange
         .global func_02045c64
         .arm
 func_02045c64:
@@ -137,7 +137,7 @@ func_02045c64:
     beq .L_1ac
     mov r0, r4
     mov r1, r6
-    bl func_0204520c
+    bl Dwc_SetError
     add sp, sp, #0xc
     ldmia sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
 .L_1ac:
@@ -189,7 +189,7 @@ func_02045c64:
     ldr r1, _LIT4
     mov r0, #0x1
     mov r2, #0x0
-    bl func_02048fc4
+    bl DwcFriends_SetPresence
     b .L_284
 .L_268:
     ldrb r0, [r1, #0x361]
@@ -198,7 +198,7 @@ func_02045c64:
     ldr r1, _LIT4
     mov r0, #0x1
     mov r2, #0x0
-    bl func_02048fc4
+    bl DwcFriends_SetPresence
 .L_284:
     ldr r0, _LIT2
     ldr r1, [r0]
@@ -215,7 +215,7 @@ func_02045c64:
     strb r1, [r2, #0x36a]
     ldr r0, [r0]
     ldr r0, [r0, #0x364]
-    bl func_02067368
+    bl GsReport_ReportStateChange
 .L_2c0:
     ldr r0, _LIT2
     ldr r6, [r0]
@@ -228,7 +228,7 @@ func_02045c64:
     moveq r5, #0x1
     mov r0, r7
     movne r5, #0x0
-    bl func_020490ac
+    bl DwcFriends_FindFriendIndex
     str r0, [sp]
     ldr r1, [r6, #0x94]
     ldr r0, _LIT2
@@ -255,10 +255,10 @@ func_02045c64:
     cmp r0, #0x0
     addne sp, sp, #0xc
     ldmneia sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
-    bl func_02065dcc
+    bl GsNat_FreeNegotiations
     bl func_0204ff98
     mov r0, #0x3
-    bl func_0204664c
+    bl Dwc_SetSessionState
     add sp, sp, #0xc
     ldmia sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
 _LIT0: .word 0xffffe250

@@ -14,7 +14,7 @@ struct F022039f4_Self {
     struct F022039f4_F2 f2;
 };
 extern int Ov002_CanSpecialSummon(int a);
-extern int Ov002_CountListableCards(unsigned int bit, unsigned int f0, unsigned int z);
+extern int Ov002_CountListableCards(unsigned int player, unsigned int card, unsigned int filter);
 
 int Ov002_CanActivateSpiritualEarthArtKurogane(struct F022039f4_Self *self) {
     if (Ov002_CanSpecialSummon(self->f2.bit0) == 0) return 0;

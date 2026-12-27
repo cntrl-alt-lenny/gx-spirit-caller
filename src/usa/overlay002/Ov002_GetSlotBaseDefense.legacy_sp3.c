@@ -3,7 +3,7 @@
  */
 #include "game/ov002_core.h"
 
-extern void Ov002_ComputeBaseCardStats(int a, int b, Ov002CardStats *out);
+extern void Ov002_ComputeBaseCardStats(int side, int slot, Ov002CardStats *out);
 
 int Ov002_GetSlotBaseDefense(int a, int b) {
     Ov002CardStats stats;

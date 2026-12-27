@@ -1,4 +1,4 @@
-extern void SetFirstObject(char *, char *);
+extern void SetFirstObject(char *list, char *object);
 
 void NNS_FndPrependListObject(char *r0, char *r1) {
     unsigned short off;

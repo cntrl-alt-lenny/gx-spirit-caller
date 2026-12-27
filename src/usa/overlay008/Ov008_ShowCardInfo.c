@@ -12,7 +12,7 @@ void Ov008_ShowCardInfo(int shown) {
             Script_Start(gOv008_InfoPointer->picture);
             Ov008_SetInfoCard(gOv008_InfoPointer->card, 1);
         }
-        Script_SetPath(PATH_PICTURE, (int)gOv008_InfoPointer->path);
+        Script_SetPath(PATH_PICTURE, gOv008_InfoPointer->path);
         CardText_Init(LAYER_BG1, LAYER_BG2);
     } else {
         if (gOv008_InfoPointer->picture != 0) {

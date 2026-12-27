@@ -1,6 +1,4 @@
-/* func_020329e0: a callback of the func_02032xxx context. Unless func_0203347c refuses, keep a1 and
- * the present value of func_0204590c, fetch the 64-bit value of DWC_CreateFriendKey and, if it is not
- * zero, register the next three callbacks and call the context's own one with a1. */
+/* Only register the callbacks if the friend key is nonzero. */
 typedef struct {
     int  unk0;
     int  unk4;
@@ -17,7 +15,7 @@ typedef struct Ctx02032a34 {
     void (*unkedc)(int);
 } Ctx02032a34;
 
-extern int   func_0203347c(void *ctx);
+extern int   Wifi_CaptureError(void *ctx);
 extern void *func_0204590c(void);
 extern long long DWC_CreateFriendKey(void *p);
 extern int   func_020495e8(int a0, int a1);
@@ -33,7 +31,7 @@ void func_020329e0(int a0, int a1, Ctx02032a34 *ctx) {
     long long value;
     int low;
 
-    if (func_0203347c(ctx) != 0) {
+    if (Wifi_CaptureError(ctx) != 0) {
         return;
     }
     inner = &ctx->inner;

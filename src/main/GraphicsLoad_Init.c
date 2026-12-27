@@ -1,15 +1,8 @@
-/* GraphicsLoad_Init: clear a 0x28-byte object, then set two byte fields at +0x1c. */
-#include <nitro/mi.h>
+#include "game/graphics_file.h"
 
-typedef struct {
-    char pad[0x1c];
-    unsigned int a : 8;
-    unsigned int b : 8;
-} Obj;
-
-int GraphicsLoad_Init(Obj *o) {
-    MIi_CpuClear16(0, o, 0x28);
-    o->a = 0x20;
-    o->b = 0x20;
+int GraphicsLoad_Init(BackgroundLoad *load) {
+    MIi_CpuClear16(0, load, sizeof(*load));
+    load->width = MAP_COLUMNS;
+    load->height = 32;
     return 0;
 }

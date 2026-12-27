@@ -1,0 +1,49 @@
+#include <nitro/mi.h>
+#include <nitro/os_format.h>
+#include <nitro/os_time.h>
+
+extern void *DwcMatch_GetWork(void);
+extern int func_0204e9b8(int command, int addr, int port, const int *values, int count);
+extern int func_0204e914(void *, int, void *, char *);
+extern void func_02094688(const void *, void *, int);
+extern char data_020ff968[];
+extern char data_020ff9e8[];
+int DwcMatch_SendMatchCommand(unsigned char type, void *arg1, int arg2, int arg3, const int *values, int count) {
+    char buffer[0x200];
+    char temp[0x10];
+    int result;
+    int length = 0;
+    int i;
+    if (*((unsigned char *)DwcMatch_GetWork() + 0x15) == 0 ||
+        ((*((unsigned char *)DwcMatch_GetWork() + 0x15) == 3 ||
+          *((unsigned char *)DwcMatch_GetWork() + 0x1a6) != 0) && type == 6)) {
+        result = func_0204e9b8(type, arg2, arg3, values, count);
+    } else {
+        if (values != 0 && count != 0) {
+            length = OS_SNPrintf(buffer, 0x200, data_020ff968, values[0]);
+            for (i = 1; i < count; i++) {
+                int n = OS_SNPrintf(temp, 0x10, data_020ff9e8, values[i]);
+                func_02094688(temp, buffer + length, n);
+                length += n;
+            }
+        }
+        buffer[length] = 0;
+        result = func_0204e914(*(void **)DwcMatch_GetWork(), type, arg1, buffer);
+    }
+    if (type == 2 || type == 6 || (unsigned char)(type + 0xf8) <= 1) {
+        char *g;
+        *((unsigned char *)DwcMatch_GetWork() + 0x3cc) = type;
+        *(unsigned short *)((char *)DwcMatch_GetWork() + 0x3ce) = arg3;
+        *(int *)((char *)DwcMatch_GetWork() + 0x3d0) = arg2;
+        *(void **)((char *)DwcMatch_GetWork() + 0x454) = arg1;
+        *(int *)((char *)DwcMatch_GetWork() + 0x458) = count;
+        g = DwcMatch_GetWork();
+        *(unsigned long long *)(g + 0x45c) = OS_GetTick();
+        if (values != 0 && count != 0) {
+            void *dest = (char *)DwcMatch_GetWork() + 0x3d4;
+            Copy32(values, dest, count * 4);
+        }
+    }
+    return result;
+}
+

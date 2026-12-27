@@ -1,9 +1,11 @@
-extern char *GetSystemWork(void);
-extern void *Ov000_LoadChapterScript(int value);
-extern void Story_Advance(unsigned int n);
+#include "../game/system_work.h"
+
+extern void *Ov000_LoadChapterScript(int number);
+extern void Story_Advance(unsigned int parts);
 
 void Story_StartChapterScript(void) {
-    char *state = GetSystemWork();
-    *(void **)(state + 0x810) = Ov000_LoadChapterScript(*(int *)(state + 0x818));
+    SavedSystem *system = SAVED_SYSTEM();
+
+    system->event.script = Ov000_LoadChapterScript(system->event.chapterScript);
     Story_Advance(1);
 }

@@ -16,7 +16,7 @@ struct Ov002LevelWord {
     unsigned int : 2;
 };
 
-extern int Ov002_DealEffectDamage(void *self, int player, int ms);
+extern int Ov002_DealEffectDamage(void *card, int side, int amount);
 
 int Ov002_ResolveTypeZeroMagicCrusher(void *self) {
     u16 field4 = *(u16 *)((char *)self + 4);

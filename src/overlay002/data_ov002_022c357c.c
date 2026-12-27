@@ -1,60 +1,60 @@
 /* data_ov002_022c357c: the effects of Spell and Trap Cards that are played.
- * Sorted by card number; func_ov002_02257464 searches it. */
+ * Sorted by card number; Ov002_FindEffectRecord searches it. */
 #include "game/ov002_card_tables.h"
 
-extern CardFunction func_ov002_021e76b4;
-extern CardFunction func_ov002_021e7748;
-extern CardFunction func_ov002_021e77fc;
-extern CardFunction func_ov002_021e7868;
-extern CardFunction func_ov002_021e8a18;
-extern CardFunction func_ov002_021e8a58;
+extern CardFunction Ov002_FitsSlotOpposingMonsterTarget;
+extern CardFunction Ov002_FitsSlotDestroyOpposingMonsterTarget;
+extern CardFunction Ov002_FitsSlotTargetableOpposingMonster;
+extern CardFunction Ov002_FitsSlotTakeControlTarget;
+extern CardFunction Ov002_FitsSlotEquipTarget;
+extern CardFunction Ov002_FitsSlotTributeMonster;
 extern CardFunction Ov002_FitsSlotStopDefense;
-extern CardFunction func_ov002_021e8b34;
-extern CardFunction func_ov002_021e8cb4;
-extern CardFunction func_ov002_021e8dd4;
-extern CardFunction func_ov002_021e8fcc;
-extern CardFunction func_ov002_021e961c;
-extern CardFunction func_ov002_021e96a0;
+extern CardFunction Ov002_FitsSlotRevealOpposingMonster;
+extern CardFunction Ov002_FitsSlotSpellOrSetDestruction;
+extern CardFunction Ov002_FitsSlotDestroyFaceUpTargetByRule;
+extern CardFunction Ov002_FitsSlotFaceUpTargetByCardRule;
+extern CardFunction Ov002_FitsSlotDestroyAllMonsters;
+extern CardFunction Ov002_FitsSlotDestroyOpposingMonsters;
 extern CardFunction Ov002_FitsSlotTwoProngedAttack;
-extern CardFunction func_ov002_021e97bc;
-extern CardFunction func_ov002_021e9860;
+extern CardFunction Ov002_FitsSlotFaceUpMonsterTarget;
+extern CardFunction Ov002_FitsSlotExchangeControl;
 extern CardFunction Ov002_FitsSlotMysticBox;
-extern CardFunction func_ov002_021e99a4;
-extern CardFunction func_ov002_021e9a44;
-extern CardFunction func_ov002_021e9ac4;
-extern CardFunction func_ov002_021e9e58;
+extern CardFunction Ov002_FitsSlotDestroyMonsterTarget;
+extern CardFunction Ov002_FitsSlotMonsterTarget;
+extern CardFunction Ov002_FitsSlotFaceUpMonsterForMassDestruction;
+extern CardFunction Ov002_FitsSlotFaceUpGroupEffect;
 extern CardFunction Ov002_FitsSlotXingZhenHu;
-extern CardFunction func_ov002_021ea1b4;
-extern CardFunction func_ov002_021ea390;
+extern CardFunction Ov002_FitsSlotDestroyOtherFaceUpSpellTrap;
+extern CardFunction Ov002_FitsSlotTributeByStats;
 extern CardFunction Ov002_FitsSlotAcidTrapHole;
 extern CardFunction Ov002_FitsSlotWidespreadRuin;
-extern CardFunction func_ov002_021ead68;
-extern CardFunction func_ov002_021eae2c;
+extern CardFunction Ov002_FitsSlotTurnMonsterFaceDown;
+extern CardFunction Ov002_FitsSlotLowAtkSummonOrMachine;
 extern CardFunction Ov002_FitsSlotMagicalArmShield;
 extern CardFunction Ov002_FitsSlotFissure;
-extern CardFunction func_ov002_021eb128;
-extern CardFunction func_ov002_021eb300;
-extern CardFunction func_ov002_021eb3b8;
-extern CardFunction func_ov002_021eb530;
+extern CardFunction Ov002_FitsSlotTargetableOpposingFaceUp;
+extern CardFunction Ov002_FitsSlotOpposingFaceUpMonsterTarget;
+extern CardFunction Ov002_FitsSlotSummonTrapStatThreshold;
+extern CardFunction Ov002_FitsSlotDestroyFaceUpTrap;
 extern CardFunction Ov002_FitsSlotBlockAttack;
-extern CardFunction func_ov002_021eb704;
+extern CardFunction Ov002_FitsSlotDestroyAllOtherSpellTraps;
 extern CardFunction Ov002_FitsSlotTailorOfTheFickle;
-extern CardFunction func_ov002_021eb8c8;
-extern CardFunction func_ov002_021eb964;
-extern CardFunction func_ov002_021eba34;
-extern CardFunction func_ov002_021ebacc;
+extern CardFunction Ov002_FitsSlotDestroyOpposingSpellTraps;
+extern CardFunction Ov002_FitsSlotDestroyOtherSpellTrap;
+extern CardFunction Ov002_FitsSlotOtherSpellTrap;
+extern CardFunction Ov002_FitsSlotFaceDownMonster;
 extern CardFunction Ov002_FitsSlotNoblemanOfExtermination;
-extern CardFunction func_ov002_021ebc2c;
-extern CardFunction func_ov002_021ebd5c;
+extern CardFunction Ov002_FitsSlotFaceUpTributeForSummon;
+extern CardFunction Ov002_FitsSlotOpposingAttackPosition;
 extern CardFunction Ov002_FitsSlotMagicalHats;
-extern CardFunction func_ov002_021ebe88;
-extern CardFunction func_ov002_021ebf40;
-extern CardFunction func_ov002_021ebfd0;
-extern CardFunction func_ov002_021ec094;
-extern CardFunction func_ov002_021ec1a4;
-extern CardFunction func_ov002_021ec520;
-extern CardFunction func_ov002_021ec82c;
-extern CardFunction func_ov002_021ecbd0;
+extern CardFunction Ov002_FitsSlotDestroyOpposingSpellTrapTarget;
+extern CardFunction Ov002_FitsSlotOpposingFaceUpGroupEffect;
+extern CardFunction Ov002_FitsSlotDestroyFaceUpMonsterTarget;
+extern CardFunction Ov002_FitsSlotTargetableFaceUpMonster;
+extern CardFunction Ov002_FitsSlotTakeControlFaceUpByRule;
+extern CardFunction Ov002_FitsSlotTributeForSpecialSummon;
+extern CardFunction Ov002_FitsSlotOwnFaceUpGroupEffect;
+extern CardFunction Ov002_FitsSlotOwnMonsterByOwnerOrLink;
 extern CardFunction Ov002_FitsSlotShift;
 extern CardFunction Ov002_FitsSlotMaskOfDispel;
 extern CardFunction Ov002_FitsSlotDeFusion;
@@ -62,8 +62,8 @@ extern CardFunction Ov002_FitsSlotDimensionhole;
 extern CardFunction Ov002_FitsSlotShadowOfEyes;
 extern CardFunction func_ov002_021ed354;
 extern CardFunction Ov002_FitsSlotDarkSpiritOfTheSilent;
-extern CardFunction func_ov002_021ed4c0;
-extern CardFunction func_ov002_021ed604;
+extern CardFunction Ov002_FitsSlotSendSpecifiedOwnMonster;
+extern CardFunction Ov002_FitsSlotOwnFaceUpTargetByCardRule;
 extern CardFunction Ov002_FitsSlotSkullLair;
 extern CardFunction Ov002_FitsSlotSpiritualism;
 extern CardFunction func_ov002_021edf2c;
@@ -71,29 +71,29 @@ extern CardFunction Ov002_FitsSlotBaitDoll;
 extern CardFunction Ov002_FitsSlotEnchantedArrow;
 extern CardFunction Ov002_FitsSlotAmazonessSpellcaster;
 extern CardFunction Ov002_FitsSlotBarkOfDarkRuler;
-extern CardFunction func_ov002_021ee4c8;
+extern CardFunction Ov002_FitsSlotOwnLevelSumOrGroupExclusion;
 extern CardFunction Ov002_FitsSlotBurstBreath;
 extern CardFunction Ov002_FitsSlotBlastHeldByATribute;
 extern CardFunction Ov002_FitsSlotMagicReflector;
-extern CardFunction func_ov002_021ee81c;
-extern CardFunction func_ov002_021eed74;
+extern CardFunction Ov002_FitsSlotOpposingSummonEvent;
+extern CardFunction Ov002_FitsSlotTributeOrFollowUpTarget;
 extern CardFunction Ov002_FitsSlotAWingbeatOfGiantDragon;
 extern CardFunction Ov002_FitsSlotEmergencyProvisions;
 extern CardFunction Ov002_FitsSlotEnemyController;
 extern CardFunction Ov002_FitsSlotFormationUnion;
-extern CardFunction func_ov002_021ef41c;
+extern CardFunction Ov002_FitsSlotCardAttachedToMonster;
 extern CardFunction Ov002_FitsSlotSakuretsuArmor;
-extern CardFunction func_ov002_021ef5a0;
+extern CardFunction Ov002_FitsSlotDestroyDefenceMonster;
 extern CardFunction Ov002_FitsSlotCorpseOfYataGarasu;
 extern CardFunction Ov002_FitsSlotTributeDoll;
 extern CardFunction Ov002_FitsSlotMagicalDimension;
-extern CardFunction func_ov002_021efa38;
-extern CardFunction func_ov002_021efac8;
+extern CardFunction Ov002_FitsSlotOwnTokenOrSendableMonster;
+extern CardFunction Ov002_FitsSlotOwnAffectedMonster;
 extern CardFunction Ov002_FitsSlotChainDisappearance;
-extern CardFunction func_ov002_021efc64;
+extern CardFunction Ov002_FitsSlotOpposingDefenceMonster;
 extern CardFunction Ov002_FitsSlotGryphonsFeatherDuster;
-extern CardFunction func_ov002_021efe44;
-extern CardFunction func_ov002_021efefc;
+extern CardFunction Ov002_FitsSlotOwnFaceUpMonsterTarget;
+extern CardFunction Ov002_FitsSlotAffectedToken;
 extern CardFunction Ov002_FitsSlotSmashingGround;
 extern CardFunction Ov002_FitsSlotEarthquake;
 extern CardFunction Ov002_FitsSlotCard7;
@@ -102,9 +102,9 @@ extern CardFunction Ov002_FitsSlotDeltaAttacker;
 extern CardFunction Ov002_FitsSlotDesertSunlight;
 extern CardFunction Ov002_FitsSlotHammerShot;
 extern CardFunction Ov002_FitsSlotLevelUp;
-extern CardFunction func_ov002_021f0954;
-extern CardFunction func_ov002_021f09e8;
-extern CardFunction func_ov002_021f0a54;
+extern CardFunction Ov002_FitsSlotOwnMonsterTarget;
+extern CardFunction Ov002_FitsSlotTargetableOwnMonster;
+extern CardFunction Ov002_FitsSlotOwnFaceUpMonsterByRule;
 extern CardFunction Ov002_FitsSlotMaliceDispersion;
 extern CardFunction Ov002_FitsSlotSerialSpell;
 extern CardFunction Ov002_FitsSlotSpellPurification;
@@ -113,45 +113,45 @@ extern CardFunction Ov002_FitsSlotOwnersSeal;
 extern CardFunction Ov002_FitsSlotSwordsOfConcealingLight;
 extern CardFunction Ov002_FitsSlotGiftOfTheMartyr;
 extern CardFunction Ov002_FitsSlotMispolymerization;
-extern CardFunction func_ov002_021f15a8;
-extern CardFunction func_ov002_021f16d4;
-extern CardFunction func_ov002_021f175c;
-extern CardFunction func_ov002_021f17d4;
-extern CardFunction func_ov002_021f192c;
+extern CardFunction Ov002_FitsSlotTargetOpposingSetCard;
+extern CardFunction Ov002_FitsSlotOpposingCardTarget;
+extern CardFunction Ov002_FitsSlotOtherAffectedCard;
+extern CardFunction Ov002_FitsSlotDestroyOtherCardTarget;
+extern CardFunction Ov002_FitsSlotOpposingAffectedCard;
 extern CardFunction Ov002_FitsSlotDoubleSnare;
-extern CardFunction func_ov002_021f1bac;
+extern CardFunction Ov002_FitsSlotSpellCounterTarget;
 extern CardFunction Ov002_FitsSlotMindHaxorz;
-extern CardFunction func_ov002_021f1dc8;
+extern CardFunction Ov002_FitsSlotDestroyOtherSetCard;
 extern CardFunction Ov002_FitsSlotBubbleShuffle;
 extern CardFunction Ov002_FitsSlotSystemDown;
 extern CardFunction Ov002_FitsSlotShiensSpy;
 extern CardFunction Ov002_FitsSlotDDTrapHole;
-extern CardFunction func_ov002_021f2478;
-extern CardFunction func_ov002_021f2710;
-extern CardFunction func_ov002_021f27b4;
-extern CardFunction func_ov002_021f2d38;
-extern CardFunction func_ov002_021f2de8;
+extern CardFunction Ov002_FitsSlotOpposingTargetByLevelOrCounter;
+extern CardFunction Ov002_FitsSlotFaceUpMonsterByStoredAttack;
+extern CardFunction Ov002_FitsSlotOwnFaceUpTargetByTypeOrId;
+extern CardFunction Ov002_FitsSlotSendWithinLevelTwelve;
+extern CardFunction Ov002_FitsSlotSendMonsterOrDestroySpellTrap;
 extern CardFunction Ov002_FitsSlotTailSwipe;
 extern CardFunction Ov002_FitsSlotCounterCleaner;
-extern CardFunction func_ov002_021f30a8;
+extern CardFunction Ov002_FitsSlotOtherCardInColumn;
 extern CardFunction Ov002_FitsSlotStraightFlush;
 extern CardFunction Ov002_FitsSlotJustiBreak;
 extern CardFunction Ov002_FitsSlotDCounter;
-extern CardFunction func_ov002_021f33c8;
-extern CardFunction func_ov002_021f49d0;
-extern CardFunction func_ov002_021f4a00;
+extern CardFunction Ov002_FitsSlotAddClockCounters;
+extern CardFunction Ov002_StartPayLifePoints;
+extern CardFunction Ov002_StartDiscardCost;
 extern CardFunction Ov002_StartCocoonOfEvolution;
-extern CardFunction func_ov002_021f5180;
-extern CardFunction func_ov002_021f52f0;
-extern CardFunction func_ov002_021f5824;
+extern CardFunction Ov002_StartChooseOneTribute;
+extern CardFunction Ov002_StartSelectAndTributeMonster;
+extern CardFunction Ov002_StartChooseEffectAndPayCost;
 extern CardFunction func_ov002_021f609c;
 extern CardFunction Ov002_StartDarkMagicCurtain;
-extern CardFunction func_ov002_021f60fc;
+extern CardFunction Ov002_StartOfferEffectAndApplyCost;
 extern CardFunction Ov002_StartHornOfHeaven;
-extern CardFunction func_ov002_021f63e0;
+extern CardFunction Ov002_StartSelectAndSendSlot;
 extern CardFunction Ov002_StartReturnOfTheDoomed;
 extern CardFunction Ov002_StartTypeZeroMagicCrusher;
-extern CardFunction func_ov002_021f664c;
+extern CardFunction Ov002_StartDiscardHandUnlessCostSkipped;
 extern CardFunction Ov002_StartSkullLair;
 extern CardFunction Ov002_StartRopeOfLife;
 extern CardFunction Ov002_StartEmergencyProvisions;
@@ -161,118 +161,118 @@ extern CardFunction Ov002_StartCardOfSanctity;
 extern CardFunction Ov002_StartReversalQuiz;
 extern CardFunction Ov002_StartPitchBlackPowerStone;
 extern CardFunction Ov002_StartGatherYourMind;
-extern CardFunction func_ov002_021f8348;
-extern CardFunction func_ov002_021f8490;
+extern CardFunction Ov002_StartChooseSpellCountersToSpend;
+extern CardFunction Ov002_StartSendHandCost;
 extern CardFunction Ov002_StartCursedSealOfTheForbiddenSpell;
-extern CardFunction func_ov002_021f8d10;
+extern CardFunction Ov002_StartChooseAndSendHandCard;
 extern CardFunction Ov002_StartMystikWok;
-extern CardFunction func_ov002_021f8fc0;
+extern CardFunction Ov002_StartChooseAndDiscardHandCard;
 extern CardFunction Ov002_StartWallOfRevealingLight;
-extern CardFunction func_ov002_021f9bd0;
+extern CardFunction Ov002_StartSerialSpell;
 extern CardFunction Ov002_StartElementalBurst;
 extern CardFunction Ov002_StartRockBombardment;
 extern CardFunction Ov002_StartTranscendentWings;
 extern CardFunction Ov002_StartPhantasmalMartyrs;
-extern CardFunction func_ov002_021faf44;
+extern CardFunction Ov002_StartChooseTwoOrThreeTributes;
 extern CardFunction Ov002_StartHEROFlash;
-extern CardFunction func_ov002_021fbc08;
+extern CardFunction Ov002_StartSendMonstersAndTotalLevels;
 extern CardFunction Ov002_StartSurvivalInstinct;
-extern CardFunction func_ov002_021fbe90;
-extern CardFunction func_ov002_021ff354;
-extern CardFunction func_ov002_021ff3bc;
-extern CardFunction func_ov002_021ff400;
-extern CardFunction func_ov002_021ff46c;
-extern CardFunction func_ov002_021ff500;
-extern CardFunction func_ov002_021ff540;
+extern CardFunction Ov002_StartMarkUseAndPayLifePoints;
+extern CardFunction Ov002_CanActivateWithDiscardCost;
+extern CardFunction Ov002_CanActivateSpecialSummonWithFreeZone;
+extern CardFunction Ov002_CanActivateSpecialSummonFromList;
+extern CardFunction Ov002_CanActivateSummonFromHandList;
+extern CardFunction Ov002_CanActivateWithListableCard;
+extern CardFunction Ov002_CanActivateLifePointChange;
 extern CardFunction Ov002_CanActivateCocoonOfEvolution;
-extern CardFunction func_ov002_021ff668;
-extern CardFunction func_ov002_021ff690;
+extern CardFunction Ov002_CanActivateWithTributableMonster;
+extern CardFunction Ov002_CanActivateWithCardsInOwnDeck;
 extern CardFunction Ov002_CanActivateElegantEgotist;
 extern CardFunction Ov002_CanActivateRiryoku;
 extern CardFunction Ov002_CanActivateKunaiWithChain;
-extern CardFunction func_ov002_021ffb54;
+extern CardFunction Ov002_CanActivateSummonSheepOrLambTokens;
 extern CardFunction func_ov002_021ffc40;
 extern CardFunction Ov002_CanActivateTimeMachine;
-extern CardFunction func_ov002_02200310;
+extern CardFunction Ov002_CanActivateTargetAttacker;
 extern CardFunction Ov002_CanActivateMultiply;
-extern CardFunction func_ov002_022003c4;
+extern CardFunction Ov002_CanActivateWithCardsInOpposingHand;
 extern CardFunction Ov002_CanActivateTheFluteOfSummoningDragon;
 extern CardFunction Ov002_CanActivateCardDestruction;
 extern CardFunction Ov002_CanActivateTragedy;
 extern CardFunction Ov002_CanActivateDarkMagicCurtain;
 extern CardFunction Ov002_CanActivateMagicalArmShield;
-extern CardFunction func_ov002_02200630;
+extern CardFunction Ov002_CanActivateNormalOrFlipSummonResponse;
 extern CardFunction Ov002_CanActivateTwoProngedAttack;
 extern CardFunction Ov002_CanActivateMonsterReborn;
-extern CardFunction func_ov002_022006d0;
-extern CardFunction func_ov002_02200748;
+extern CardFunction Ov002_CanActivateWithEnoughCardsToDraw;
+extern CardFunction Ov002_CanActivateRemoveFromOpposingGrave;
 extern CardFunction Ov002_CanActivateUltimateOffering;
-extern CardFunction func_ov002_02200908;
+extern CardFunction Ov002_CanActivateSpellTrapResponse;
 extern CardFunction Ov002_CanActivateSoulRelease;
-extern CardFunction func_ov002_022013d4;
-extern CardFunction func_ov002_02201474;
+extern CardFunction Ov002_CanActivateWithAnyMonsterInHand;
+extern CardFunction Ov002_CanActivateWithFreeMonsterZone;
 extern CardFunction Ov002_CanActivateSolemnJudgment;
 extern CardFunction Ov002_CanActivateHornOfHeaven;
-extern CardFunction func_ov002_022016bc;
+extern CardFunction Ov002_CanActivateOnOpposingAttack;
 extern CardFunction Ov002_CanActivateShareThePain;
 extern CardFunction Ov002_CanActivateCurseOfFiend;
 extern CardFunction Ov002_CanActivateFinalDestiny;
 extern CardFunction Ov002_CanActivateDarknessApproaches;
 extern CardFunction Ov002_CanActivateFairysHandMirror;
-extern CardFunction func_ov002_02201a40;
+extern CardFunction Ov002_CanActivateWithFiveListableCards;
 extern CardFunction Ov002_CanActivateMichizure;
-extern CardFunction func_ov002_02201b24;
+extern CardFunction Ov002_CanActivateOnOwnCardMovedByOpponent;
 extern CardFunction Ov002_CanActivateArmoredGlass;
-extern CardFunction func_ov002_02201ca0;
-extern CardFunction func_ov002_02201d80;
+extern CardFunction Ov002_CanActivateRespondBySpellTrapIcon;
+extern CardFunction Ov002_CanActivateOnTakingDamage;
 extern CardFunction Ov002_CanActivateAppropriate;
 extern CardFunction Ov002_CanActivateForcedRequisition;
 extern CardFunction Ov002_CanActivateMinorGoblinOfficial;
 extern CardFunction Ov002_CanActivateGamble;
-extern CardFunction func_ov002_02201f50;
-extern CardFunction func_ov002_02201f9c;
-extern CardFunction func_ov002_02202030;
-extern CardFunction func_ov002_022020e0;
+extern CardFunction Ov002_CanActivateWithFiveMonstersInGrave;
+extern CardFunction Ov002_CanActivateRevealOrCountEffectMonsters;
+extern CardFunction Ov002_CanActivateSetTwoCardsDuringEnemyBattle;
+extern CardFunction Ov002_CanActivateSummonFromBothGraves;
 extern CardFunction Ov002_CanActivateGraverobber;
 extern CardFunction Ov002_CanActivateEarthshaker;
 extern CardFunction Ov002_CanActivateDarkSpiritOfTheSilent;
 extern CardFunction Ov002_CanActivateSebeksBlessing;
-extern CardFunction func_ov002_02202794;
-extern CardFunction func_ov002_022028ac;
-extern CardFunction func_ov002_022028c8;
+extern CardFunction Ov002_CanActivateOutsideTag35;
+extern CardFunction Ov002_CanActivateInMainPhaseOne;
+extern CardFunction Ov002_CanActivateSummonOneWithTwoNonMonsters;
 extern CardFunction Ov002_CanActivateMaskOfWeakness;
 extern CardFunction Ov002_CanActivateReturnOfTheDoomed;
 extern CardFunction Ov002_CanActivateTornadoWall;
 extern CardFunction Ov002_CanActivateTorrentialTribute;
 extern CardFunction Ov002_CanActivateMultiplicationOfAnts;
 extern CardFunction Ov002_CanActivateDeFusion;
-extern CardFunction func_ov002_02202bec;
+extern CardFunction Ov002_CanActivateRedirectAttackOnOwnMonster;
 extern CardFunction Ov002_CanActivateColdWave;
-extern CardFunction func_ov002_02202d5c;
-extern CardFunction func_ov002_02202e98;
+extern CardFunction Ov002_CanActivateRedirectAttackOrEffect;
+extern CardFunction Ov002_CanActivateSpecialSummonByTribute;
 extern CardFunction Ov002_CanActivateShadowOfEyes;
 extern CardFunction Ov002_CanActivateMonsterRecovery;
-extern CardFunction func_ov002_02203290;
-extern CardFunction func_ov002_022032f0;
-extern CardFunction func_ov002_02203330;
+extern CardFunction Ov002_CanActivateDiscardSpellOrPlay;
+extern CardFunction Ov002_CanActivateWithDarkMagician;
+extern CardFunction Ov002_CanActivateWithTargetsOnBothSides;
 extern CardFunction Ov002_CanActivateGroundCollapse;
-extern CardFunction func_ov002_02203474;
-extern CardFunction func_ov002_022034f0;
-extern CardFunction func_ov002_02203558;
+extern CardFunction Ov002_CanActivateWithEnemyOwnedMonster;
+extern CardFunction Ov002_CanActivateWithTwoDarkScorpions;
+extern CardFunction Ov002_CanActivateByCopyEffectCount;
 extern CardFunction Ov002_CanActivateDestructionOfDestiny;
 extern CardFunction Ov002_CanActivateMeteorOfDestruction;
-extern CardFunction func_ov002_0220378c;
+extern CardFunction Ov002_CanActivateWithCardsInBothHands;
 extern CardFunction Ov002_CanActivateEmbodimentOfApophis;
 extern CardFunction Ov002_CanActivateMakiu;
 extern CardFunction Ov002_CanActivateSpiritualEarthArtKurogane;
-extern CardFunction func_ov002_02203aec;
+extern CardFunction Ov002_CanActivateWithTwoListableCards;
 extern CardFunction Ov002_CanActivateCollectedPower;
-extern CardFunction func_ov002_02203b8c;
+extern CardFunction Ov002_CanActivateRemoveMonstersByLevel;
 extern CardFunction Ov002_CanActivateDealOfPhantom;
-extern CardFunction func_ov002_02203cb4;
+extern CardFunction Ov002_CanActivateOnDefenceExceedingAttack;
 extern CardFunction Ov002_CanActivateMiracleDig;
 extern CardFunction Ov002_CanActivateAmazonessArchers;
-extern CardFunction func_ov002_02203df4;
+extern CardFunction Ov002_CanActivateSummonFromListWithDiscard;
 extern CardFunction Ov002_CanActivateDramaticRescue;
 extern CardFunction Ov002_CanActivateBarkOfDarkRuler;
 extern CardFunction Ov002_CanActivateThePuppetMagicOfDarkRuler;
@@ -281,7 +281,7 @@ extern CardFunction Ov002_CanActivateAFeintPlan;
 extern CardFunction Ov002_CanActivateTheDragonsBead;
 extern CardFunction Ov002_CanActivateAWingbeatOfGiantDragon;
 extern CardFunction Ov002_CanActivateDragonsGunfire;
-extern CardFunction func_ov002_022044a4;
+extern CardFunction Ov002_CanActivateWithFaceUpDragon;
 extern CardFunction Ov002_CanActivateDraggedDownIntoTheGrave;
 extern CardFunction Ov002_CanActivateSpellReproduction;
 extern CardFunction Ov002_CanActivateBlastHeldByATribute;
@@ -291,9 +291,9 @@ extern CardFunction Ov002_CanActivateNutrientZ;
 extern CardFunction Ov002_CanActivateDropOff;
 extern CardFunction Ov002_CanActivateFiendComedian;
 extern CardFunction Ov002_CanActivateLastTurn;
-extern CardFunction func_ov002_02204cb8;
+extern CardFunction Ov002_CanActivateWithCardsInOpposingDeck;
 extern CardFunction Ov002_CanActivateBookOfLife;
-extern CardFunction func_ov002_02204d78;
+extern CardFunction Ov002_CanActivateTurnMonsterFaceDown;
 extern CardFunction Ov002_CanActivateOrdealOfATraveler;
 extern CardFunction Ov002_CanActivateNeedleCeiling;
 extern CardFunction Ov002_CanActivateTrapDustshoot;
@@ -302,44 +302,44 @@ extern CardFunction Ov002_CanActivateCardOfSanctity;
 extern CardFunction Ov002_CanActivateSpellOfPain;
 extern CardFunction Ov002_CanActivateHiddenSoldiers;
 extern CardFunction Ov002_CanActivateMonsterRelief;
-extern CardFunction func_ov002_02205508;
+extern CardFunction Ov002_CanActivateSummonWithNonemptyDeck;
 extern CardFunction Ov002_CanActivateReasoning;
 extern CardFunction Ov002_CanActivateRoyalTribute;
 extern CardFunction Ov002_CanActivateReversalQuiz;
-extern CardFunction func_ov002_022058b4;
+extern CardFunction Ov002_CanActivateReplyToEffectDamage;
 extern CardFunction Ov002_CanActivateNonAggressionArea;
 extern CardFunction Ov002_CanActivateRopeOfSpirit;
-extern CardFunction func_ov002_02205c4c;
+extern CardFunction Ov002_CanActivateOnOpposingSummonWithSpace;
 extern CardFunction Ov002_CanActivateCombinationAttack;
-extern CardFunction func_ov002_02205f80;
-extern CardFunction func_ov002_02206050;
+extern CardFunction Ov002_CanActivateSummonByHandEntry;
+extern CardFunction Ov002_CanActivateWithThreeSpecificCards;
 extern CardFunction Ov002_CanActivateThunderOfRuler;
 extern CardFunction Ov002_CanActivateMeteorain;
 extern CardFunction Ov002_CanActivatePineappleBlast;
 extern CardFunction Ov002_CanActivateSecretBarrel;
-extern CardFunction func_ov002_0220623c;
+extern CardFunction Ov002_CanActivateSummonOnOpposingTurn;
 extern CardFunction Ov002_CanActivateFormationUnion;
 extern CardFunction Ov002_CanActivateDiffusionWaveMotion;
 extern CardFunction Ov002_CanActivateFiendsSanctuary;
 extern CardFunction Ov002_CanActivatePitchBlackPowerStone;
 extern CardFunction Ov002_CanActivateGatherYourMind;
-extern CardFunction func_ov002_022065a0;
+extern CardFunction Ov002_CanActivateWithDeckOrListEntry;
 extern CardFunction Ov002_CanActivateMyBodyAsAShield;
 extern CardFunction Ov002_CanActivateMegaTonMagicalCannon;
 extern CardFunction Ov002_CanActivateExhaustingSpell;
 extern CardFunction Ov002_CanActivateHiddenBookOfSpell;
 extern CardFunction Ov002_CanActivateMiracleRestoring;
-extern CardFunction func_ov002_02206780;
-extern CardFunction func_ov002_02206884;
-extern CardFunction func_ov002_02206954;
+extern CardFunction Ov002_CanActivateSummonTrapMonster;
+extern CardFunction Ov002_CanActivateListWithDiscard;
+extern CardFunction Ov002_CanActivateSummonWithPlayerMark;
 extern CardFunction Ov002_CanActivateContractWithExodia;
-extern CardFunction func_ov002_02206a98;
+extern CardFunction Ov002_CanActivateWithHandSendCost;
 extern CardFunction Ov002_CanActivateOjamaTrio;
 extern CardFunction Ov002_CanActivateMagicalDimension;
 extern CardFunction Ov002_CanActivateJudgmentOfPharaoh;
-extern CardFunction func_ov002_02206d10;
+extern CardFunction Ov002_CanActivateSummonWithNamedAlly;
 extern CardFunction Ov002_CanActivateFrozenSoul;
-extern CardFunction func_ov002_02206eb0;
+extern CardFunction Ov002_CanActivateWithAllFiveDarkScorpions;
 extern CardFunction Ov002_CanActivateDiceReRoll;
 extern CardFunction func_ov002_02206fe4;
 extern CardFunction Ov002_CanActivateOjamaDeltaHurricane;
@@ -347,18 +347,18 @@ extern CardFunction Ov002_CanActivateChaosEnd;
 extern CardFunction Ov002_CanActivateChaosGreed;
 extern CardFunction Ov002_CanActivatePrimalSeed;
 extern CardFunction Ov002_CanActivateDimensionDistortion;
-extern CardFunction func_ov002_0220767c;
+extern CardFunction Ov002_CanActivateWithOtherHandCard;
 extern CardFunction Ov002_CanActivateBigBurn;
-extern CardFunction func_ov002_0220776c;
+extern CardFunction Ov002_CanActivateWithRequiredGraveCount;
 extern CardFunction Ov002_CanActivateSpatialCollapse;
 extern CardFunction Ov002_CanActivateDimensionFusion;
-extern CardFunction func_ov002_02207b3c;
+extern CardFunction Ov002_CanActivateSummonFromDeckOrList;
 extern CardFunction Ov002_CanActivateFiendsHandMirror;
 extern CardFunction Ov002_CanActivateAHeroEmerges;
 extern CardFunction Ov002_CanActivateSelfDestructButton;
-extern CardFunction func_ov002_02207fb0;
-extern CardFunction func_ov002_0220803c;
-extern CardFunction func_ov002_02208118;
+extern CardFunction Ov002_CanActivateDrawWithHandCost;
+extern CardFunction Ov002_CanActivateWithListableOtherHandCard;
+extern CardFunction Ov002_CanActivateWithUnmarkedNamedDragon;
 extern CardFunction Ov002_CanActivateMonsterGate;
 extern CardFunction Ov002_CanActivateLightOfJudgment;
 extern CardFunction Ov002_CanActivateSolarRay;
@@ -390,43 +390,43 @@ extern CardFunction Ov002_CanActivateFuhRinKaZan;
 extern CardFunction Ov002_CanActivateAstralBarrier;
 extern CardFunction Ov002_CanActivateCoveringFire;
 extern CardFunction Ov002_CanActivatePenaltyGame;
-extern CardFunction func_ov002_0220a148;
+extern CardFunction Ov002_CanActivateDuringEnemyTurnThroughBattle;
 extern CardFunction Ov002_CanActivateGoodGoblinHousekeeping;
 extern CardFunction Ov002_CanActivateDDDynamite;
 extern CardFunction Ov002_CanActivateElementalBurst;
 extern CardFunction Ov002_CanActivateOverpoweringEye;
-extern CardFunction func_ov002_0220a744;
+extern CardFunction Ov002_CanActivateRemoveFromOwnGrave;
 extern CardFunction Ov002_CanActivateDoubleAttack;
-extern CardFunction func_ov002_0220a868;
+extern CardFunction Ov002_CanActivateSummonAfterOwnBattleLoss;
 extern CardFunction Ov002_CanActivateMispolymerization;
-extern CardFunction func_ov002_0220a990;
+extern CardFunction Ov002_CanActivateWithMonsterInHand;
 extern CardFunction Ov002_CanActivateRockBombardment;
 extern CardFunction Ov002_CanActivateTokenFeastevil;
 extern CardFunction Ov002_CanActivateTranscendentWings;
 extern CardFunction Ov002_CanActivateBubbleShuffle;
-extern CardFunction func_ov002_0220b004;
+extern CardFunction Ov002_CanActivateRecoverFusionMaterial;
 extern CardFunction Ov002_CanActivateSystemDown;
 extern CardFunction Ov002_CanActivateDesCroaking;
 extern CardFunction Ov002_CanActivatePotOfGenerosity;
 extern CardFunction Ov002_CanActivateShiensSpy;
-extern CardFunction func_ov002_0220b120;
+extern CardFunction Ov002_CanActivateWithEmptyHand;
 extern CardFunction Ov002_CanActivateSpiritualWindArtMiyabi;
 extern CardFunction Ov002_CanActivateMagicalExplosion;
 extern CardFunction Ov002_CanActivateDDTrapHole;
 extern CardFunction Ov002_CanActivateConscription;
 extern CardFunction Ov002_CanActivateTriage;
-extern CardFunction func_ov002_0220b420;
-extern CardFunction func_ov002_0220b5e0;
+extern CardFunction Ov002_CanActivateGraveRemovalAtLowLife;
+extern CardFunction Ov002_CanActivateEquipFromList;
 extern CardFunction Ov002_CanActivateLevelModulation;
 extern CardFunction Ov002_CanActivateOjamuscle;
 extern CardFunction Ov002_CanActivateBondingH2O;
 extern CardFunction Ov002_CanActivateChthonianPolymer;
 extern CardFunction Ov002_CanActivateChthonianBlast;
-extern CardFunction func_ov002_0220bafc;
-extern CardFunction func_ov002_0220bbd0;
+extern CardFunction Ov002_CanActivatePlayOrSummonWithSlotMark;
+extern CardFunction Ov002_CanActivateListSummonWithFlag16Clear;
 extern CardFunction Ov002_CanActivateDarkDeal;
-extern CardFunction func_ov002_0220bcb8;
-extern CardFunction func_ov002_0220bd20;
+extern CardFunction Ov002_CanActivateWithBothDecksNonempty;
+extern CardFunction Ov002_CanActivateWithRequiredFaceUpAlly;
 extern CardFunction Ov002_CanActivateClayCharge;
 extern CardFunction Ov002_CanActivateInfernoRecklessSummon;
 extern CardFunction Ov002_CanActivateRingOfDefense;
@@ -435,7 +435,7 @@ extern CardFunction Ov002_CanActivateAncientGearFactory;
 extern CardFunction Ov002_CanActivateAncientGearDrill;
 extern CardFunction Ov002_CanActivatePhantasmalMartyrs;
 extern CardFunction Ov002_CanActivatePhotonGeneratorUnit;
-extern CardFunction func_ov002_0220c2f4;
+extern CardFunction Ov002_CanActivateWithCard19A7InGrave;
 extern CardFunction Ov002_CanActivateDamageCondenser;
 extern CardFunction Ov002_CanActivateTreasureMap;
 extern CardFunction Ov002_CanActivateHeroSpirit;
@@ -454,128 +454,128 @@ extern CardFunction Ov002_CanActivateSupercharge;
 extern CardFunction Ov002_CanActivateDSpirit;
 extern CardFunction Ov002_CanActivateDestinyMirage;
 extern CardFunction func_ov002_0220d4d0;
-extern CardFunction func_ov002_0220d6d8;
+extern CardFunction Ov002_CanActivateSendMonsterAndHitSpellTrap;
 extern CardFunction Ov002_CanActivateRoyalWritOfTaxation;
 extern CardFunction Ov002_CanActivateHuntingInstinct;
 extern CardFunction Ov002_CanActivateVolcanicEruption;
 extern CardFunction Ov002_CanActivateSeismicShockwave;
-extern CardFunction func_ov002_0220daa0;
+extern CardFunction Ov002_CanActivateEnemyMainPhaseTrapMonster;
 extern CardFunction Ov002_CanActivateFlashOfTheForbiddenSpell;
 extern CardFunction Ov002_CanActivateRitualForegone;
 extern CardFunction Ov002_CanActivateInstantFusion;
 extern CardFunction Ov002_CanActivateLinearAcceleratorCannon;
-extern CardFunction func_ov002_0220dd34;
+extern CardFunction Ov002_CanActivateWithDistinctChainIds;
 extern CardFunction Ov002_CanActivateMiraculousRebirth;
 extern CardFunction Ov002_CanActivateMysticalWindTyphoon;
-extern CardFunction func_ov002_0220de28;
+extern CardFunction Ov002_CanActivateWithExactlyThreeFits;
 extern CardFunction Ov002_CanActivateStraightFlush;
 extern CardFunction Ov002_CanActivateJustiBreak;
 extern CardFunction Ov002_CanActivateAccumulatedFortune;
 extern CardFunction Ov002_CanActivateVanitysCall;
 extern CardFunction Ov002_CanActivateBlackHornOfHeaven;
 extern CardFunction Ov002_CanActivateBurialFromADifferentDimension;
-extern CardFunction func_ov002_0220e108;
+extern CardFunction Ov002_CanActivateEnemyAttackWithDeck;
 extern CardFunction Ov002_CanActivateReturnSoul;
-extern CardFunction func_ov002_0220e16c;
+extern CardFunction Ov002_CanActivateDamageReplyWithDeckCheck;
 extern CardFunction Ov002_CanActivateOverDestiny;
 extern CardFunction Ov002_CanActivateDCounter;
-extern CardFunction func_ov002_0220e74c;
-extern CardFunction func_ov002_0220e75c;
-extern CardFunction func_ov002_0220e77c;
-extern CardFunction func_ov002_0220e988;
-extern CardFunction func_ov002_02210104;
-extern CardFunction func_ov002_022101c4;
-extern CardFunction func_ov002_0221074c;
-extern CardFunction func_ov002_02210810;
-extern CardFunction func_ov002_022112f8;
-extern CardFunction func_ov002_022115cc;
-extern CardFunction func_ov002_02211708;
-extern CardFunction func_ov002_02211824;
-extern CardFunction func_ov002_02211b64;
+extern CardFunction Ov002_ResolveDestroyTarget;
+extern CardFunction Ov002_ResolveDestroyFittingSlots;
+extern CardFunction Ov002_ResolveEquipTarget;
+extern CardFunction Ov002_ResolveReplaceFieldSpell;
+extern CardFunction Ov002_ResolveLifePointChanges;
+extern CardFunction Ov002_ResolveNegateAndDestroyEffect;
+extern CardFunction Ov002_ResolveDrawCards;
+extern CardFunction Ov002_ResolveSpecialSummonFromHand;
+extern CardFunction Ov002_ResolveAddDeckChoiceToHand;
+extern CardFunction Ov002_ResolveRevealAndTestForDestruction;
+extern CardFunction Ov002_ResolveRecoverGraveTargets;
+extern CardFunction Ov002_ResolveReorderDeckTop;
+extern CardFunction Ov002_ResolveSummonNamedListChoice;
 extern CardFunction Ov002_ResolveStopDefense;
 extern CardFunction Ov002_ResolveDragonCaptureJar;
-extern CardFunction func_ov002_0221209c;
-extern CardFunction func_ov002_02212110;
-extern CardFunction func_ov002_02212488;
-extern CardFunction func_ov002_02212b58;
-extern CardFunction func_ov002_02212e8c;
+extern CardFunction Ov002_ResolveFlipFittingSlots;
+extern CardFunction Ov002_ResolveLinkTargetToSource;
+extern CardFunction Ov002_ResolveSummonFusionChoice;
+extern CardFunction Ov002_ResolveReturnTargetToHand;
+extern CardFunction Ov002_ResolveDestroySelectedSlots;
 extern CardFunction Ov002_ResolveKunaiWithChain;
 extern CardFunction func_ov002_0221365c;
 extern CardFunction Ov002_ResolveAcidTrapHole;
 extern CardFunction Ov002_ResolveReverseTrap;
 extern CardFunction func_ov002_02213b28;
-extern CardFunction func_ov002_02214720;
-extern CardFunction func_ov002_02214730;
+extern CardFunction Ov002_ResolveReviveGraveTarget;
+extern CardFunction Ov002_ResolveContinuousNoOp;
 extern CardFunction Ov002_ResolveTimeMachine;
 extern CardFunction Ov002_ResolveNegateAttack;
 extern CardFunction Ov002_ResolveMultiply;
 extern CardFunction Ov002_ResolveLightforceSword;
 extern CardFunction Ov002_ResolveTheFluteOfSummoningDragon;
 extern CardFunction func_ov002_02215344;
-extern CardFunction func_ov002_022153bc;
+extern CardFunction Ov002_ResolveDrawThenDiscard;
 extern CardFunction Ov002_ResolveChainDestruction;
 extern CardFunction Ov002_ResolveMesmericControl;
-extern CardFunction func_ov002_022157e4;
-extern CardFunction func_ov002_022158c0;
+extern CardFunction Ov002_ResolveRollForMonsterStatChange;
+extern CardFunction Ov002_ResolveSummonSheepOrLambTokens;
 extern CardFunction Ov002_ResolveCardDestruction;
-extern CardFunction func_ov002_02215bc4;
+extern CardFunction Ov002_ResolveToggleFirstChoice;
 extern CardFunction Ov002_ResolveDarkMagicCurtain;
 extern CardFunction Ov002_ResolveMagicalArmShield;
-extern CardFunction func_ov002_02216180;
+extern CardFunction Ov002_ResolveDestroyByExtremeStat;
 extern CardFunction Ov002_ResolveTwoProngedAttack;
 extern CardFunction Ov002_ResolveMonsterReborn;
-extern CardFunction func_ov002_02216424;
+extern CardFunction Ov002_ResolveRemoveGraveTargets;
 extern CardFunction Ov002_ResolveTheInexperiencedSpy;
 extern CardFunction func_ov002_0221669c;
 extern CardFunction Ov002_ResolveUltimateOffering;
 extern CardFunction Ov002_ResolveAncientTelescope;
-extern CardFunction func_ov002_02216a08;
+extern CardFunction Ov002_ResolveBlockEffectAndApplyFollowUp;
 extern CardFunction Ov002_ResolveTheCheerfulCoffin;
-extern CardFunction func_ov002_02216ce4;
-extern CardFunction func_ov002_02216dd0;
+extern CardFunction Ov002_ResolveSendMarkedMonstersToGrave;
+extern CardFunction Ov002_ResolveChangeTargetControl;
 extern CardFunction Ov002_ResolveSolemnJudgment;
-extern CardFunction func_ov002_02216f3c;
-extern CardFunction func_ov002_02216fb8;
+extern CardFunction Ov002_ResolveNegateAndDestroySummon;
+extern CardFunction Ov002_ResolveSearchPolymerization;
 extern CardFunction Ov002_ResolveBlockAttack;
 extern CardFunction Ov002_ResolveTheUnhappyMaiden;
-extern CardFunction func_ov002_0221716c;
+extern CardFunction Ov002_ResolveRevealHiddenCards;
 extern CardFunction Ov002_ResolveLastWill;
 extern CardFunction Ov002_ResolveWaboku;
 extern CardFunction Ov002_ResolveShareThePain;
 extern CardFunction Ov002_ResolveCurseOfFiend;
 extern CardFunction Ov002_ResolveUpstartGoblin;
-extern CardFunction func_ov002_02217638;
+extern CardFunction Ov002_ResolveDiscardChosenOpponentCard;
 extern CardFunction Ov002_ResolveDelinquentDuo;
 extern CardFunction Ov002_ResolveDarknessApproaches;
-extern CardFunction func_ov002_02217888;
+extern CardFunction Ov002_ResolveRedirectEffectTarget;
 extern CardFunction Ov002_ResolveTailorOfTheFickle;
 extern CardFunction Ov002_ResolveTheForcefulSentry;
-extern CardFunction func_ov002_02217b30;
+extern CardFunction Ov002_ResolveReturnFittingSlotsToHand;
 extern CardFunction Ov002_ResolvePainfulChoice;
-extern CardFunction func_ov002_02218068;
-extern CardFunction func_ov002_02218764;
-extern CardFunction func_ov002_02218784;
+extern CardFunction Ov002_ResolveSummonDeckChoiceByPosition;
+extern CardFunction Ov002_ResolveApplyPlayerZeroEffect;
+extern CardFunction Ov002_ResolveRepeatLifeChangePerGraveCopy;
 extern CardFunction Ov002_ResolveGamble;
 extern CardFunction Ov002_ResolveMajorRiot;
-extern CardFunction func_ov002_02218e7c;
+extern CardFunction Ov002_ResolveFlipAndCountEffectMonsters;
 extern CardFunction Ov002_ResolveMagicalHats;
-extern CardFunction func_ov002_022194c8;
-extern CardFunction func_ov002_02219734;
+extern CardFunction Ov002_ResolveRemoveTargetAndDeckCopies;
+extern CardFunction Ov002_ResolveReviveForBothPlayers;
 extern CardFunction Ov002_ResolveProhibition;
 extern CardFunction func_ov002_0221a118;
 extern CardFunction Ov002_ResolveGraverobber;
 extern CardFunction Ov002_ResolveTheEyeOfTruth;
 extern CardFunction Ov002_ResolveDustTornado;
-extern CardFunction func_ov002_0221a404;
+extern CardFunction Ov002_ResolveSummonAndLinkTarget;
 extern CardFunction func_ov002_0221a798;
 extern CardFunction Ov002_ResolveEarthshaker;
-extern CardFunction func_ov002_0221aa28;
+extern CardFunction Ov002_ResolveUseAttackerAttackForLifePoints;
 extern CardFunction Ov002_ResolveMirrorWall;
-extern CardFunction func_ov002_0221af10;
-extern CardFunction func_ov002_0221b128;
+extern CardFunction Ov002_ResolveSwitchFittingPositions;
+extern CardFunction Ov002_ResolveDestroyAndDamageBoth;
 extern CardFunction Ov002_ResolveSebeksBlessing;
 extern CardFunction Ov002_ResolveRiryoku;
-extern CardFunction func_ov002_0221bdb0;
+extern CardFunction Ov002_ResolveReturnSelfToDeckAndShuffle;
 extern CardFunction Ov002_ResolveSoulExchange;
 extern CardFunction Ov002_ResolveChosenOne;
 extern CardFunction Ov002_ResolveMaskOfWeakness;
@@ -584,12 +584,12 @@ extern CardFunction Ov002_ResolveReturnOfTheDoomed;
 extern CardFunction Ov002_ResolveFairyBox;
 extern CardFunction func_ov002_0221c9a4;
 extern CardFunction Ov002_ResolveDeFusion;
-extern CardFunction func_ov002_0221cef4;
+extern CardFunction Ov002_ResolveRedirectAttackToFittingTarget;
 extern CardFunction Ov002_ResolveBurningLand;
 extern CardFunction Ov002_ResolveColdWave;
-extern CardFunction func_ov002_0221d0d8;
+extern CardFunction Ov002_ResolveApplyCalculatedMonsterEffects;
 extern CardFunction Ov002_ResolveShift;
-extern CardFunction func_ov002_0221d288;
+extern CardFunction Ov002_ResolveSummonFilteredDeckChoice;
 extern CardFunction Ov002_ResolveDimensionhole;
 extern CardFunction Ov002_ResolveMagicDrain;
 extern CardFunction Ov002_ResolveShadowOfEyes;
@@ -599,10 +599,10 @@ extern CardFunction Ov002_ResolveCreatureSwap;
 extern CardFunction Ov002_ResolveMysticBox;
 extern CardFunction func_ov002_0221e194;
 extern CardFunction func_ov002_0221e494;
-extern CardFunction func_ov002_0221e548;
-extern CardFunction func_ov002_0221e650;
-extern CardFunction func_ov002_0221e6c0;
-extern CardFunction func_ov002_0221ea24;
+extern CardFunction Ov002_ResolveDestroyThenSummonFromList;
+extern CardFunction Ov002_ResolveFieldSpellAndLifeChanges;
+extern CardFunction Ov002_ResolveSearchOrScaleAttackByCopyCount;
+extern CardFunction Ov002_ResolveReviveAndCountGraveTypes;
 extern CardFunction Ov002_ResolveOfferingsToTheDoomed;
 extern CardFunction Ov002_ResolveExchange;
 extern CardFunction Ov002_ResolveDestinyBoard;
@@ -615,16 +615,16 @@ extern CardFunction Ov002_ResolveRoyalCommand;
 extern CardFunction Ov002_ResolveSkullLair;
 extern CardFunction func_ov002_02220b78;
 extern CardFunction Ov002_ResolveBaitDoll;
-extern CardFunction func_ov002_02220e54;
-extern CardFunction func_ov002_02220f00;
+extern CardFunction Ov002_ResolveReturnRemovedTargetsToGrave;
+extern CardFunction Ov002_ResolveApplyPlayerEffect;
 extern CardFunction Ov002_ResolveAmazonessArchers;
 extern CardFunction Ov002_ResolveRopeOfLife;
-extern CardFunction func_ov002_0222118c;
+extern CardFunction Ov002_ResolveDestroyAndCountForLifeChange;
 extern CardFunction Ov002_ResolveAmazonessSpellcaster;
 extern CardFunction Ov002_ResolveDramaticRescue;
 extern CardFunction Ov002_ResolveThePuppetMagicOfDarkRuler;
-extern CardFunction func_ov002_02221fc0;
-extern CardFunction func_ov002_02222040;
+extern CardFunction Ov002_ResolveSetTargetFaceDownDefence;
+extern CardFunction Ov002_ResolveApplyTurnPlayerEffect;
 extern CardFunction Ov002_ResolveTheDragonsBead;
 extern CardFunction Ov002_ResolveAWingbeatOfGiantDragon;
 extern CardFunction Ov002_ResolveDragonsGunfire;
@@ -643,7 +643,7 @@ extern CardFunction Ov002_ResolveBottomlessTrapHole;
 extern CardFunction Ov002_ResolveDropOff;
 extern CardFunction Ov002_ResolveFiendComedian;
 extern CardFunction Ov002_ResolveLastTurn;
-extern CardFunction func_ov002_02223f18;
+extern CardFunction Ov002_ResolveSendDeckChoiceToGrave;
 extern CardFunction Ov002_ResolveBookOfLife;
 extern CardFunction Ov002_ResolveBookOfTaiyou;
 extern CardFunction Ov002_ResolveTimidity;
@@ -654,29 +654,29 @@ extern CardFunction Ov002_ResolveRecklessGreed;
 extern CardFunction func_ov002_02224c18;
 extern CardFunction Ov002_ResolveDarkDesignator;
 extern CardFunction Ov002_ResolveMonsterRelief;
-extern CardFunction func_ov002_02224f98;
+extern CardFunction Ov002_ResolveSummonMatchingDeckCopies;
 extern CardFunction Ov002_ResolveEnemyController;
 extern CardFunction Ov002_ResolveReasoning;
 extern CardFunction Ov002_ResolveDifferentDimensionCapsule;
 extern CardFunction Ov002_ResolveHieroglyphLithograph;
 extern CardFunction Ov002_ResolveRoyalTribute;
 extern CardFunction Ov002_ResolveReversalQuiz;
-extern CardFunction func_ov002_022260cc;
+extern CardFunction Ov002_ResolveShuffleHandAndRedraw;
 extern CardFunction func_ov002_0222623c;
-extern CardFunction func_ov002_02226574;
+extern CardFunction Ov002_ResolveTemporarilyRemoveMonster;
 extern CardFunction func_ov002_02226860;
 extern CardFunction Ov002_ResolveCombinationAttack;
 extern CardFunction Ov002_ResolveAnte;
-extern CardFunction func_ov002_0222742c;
+extern CardFunction Ov002_ResolveDestroyAndSendHandToGrave;
 extern CardFunction Ov002_ResolvePineappleBlast;
-extern CardFunction func_ov002_022275b0;
+extern CardFunction Ov002_ResolveSummonUsingTargetStats;
 extern CardFunction Ov002_ResolveFormationUnion;
 extern CardFunction func_ov002_02227b40;
 extern CardFunction Ov002_ResolveDiffusionWaveMotion;
 extern CardFunction Ov002_ResolvePitchBlackPowerStone;
 extern CardFunction Ov002_ResolveEmblemOfDragonDestroyer;
 extern CardFunction Ov002_ResolveExhaustingSpell;
-extern CardFunction func_ov002_0222831c;
+extern CardFunction Ov002_ResolvePlaceTrapAsMonster;
 extern CardFunction Ov002_ResolveFairyOfTheSpring;
 extern CardFunction Ov002_ResolveDifferentDimensionGate;
 extern CardFunction Ov002_ResolveStaunchDefender;
@@ -684,19 +684,19 @@ extern CardFunction Ov002_ResolveOjamaTrio;
 extern CardFunction Ov002_ResolveSkillDrain;
 extern CardFunction Ov002_ResolveSoulTaker;
 extern CardFunction Ov002_ResolveMagicalDimension;
-extern CardFunction func_ov002_02229574;
+extern CardFunction Ov002_ResolveApplyOpponentEffectWithValue;
 extern CardFunction Ov002_ResolveYuJoFriendship;
 extern CardFunction Ov002_ResolveUnity;
 extern CardFunction Ov002_ResolveFinalCountdown;
-extern CardFunction func_ov002_02229ee8;
+extern CardFunction Ov002_ResolveSummonDistinctDarkScorpions;
 extern CardFunction Ov002_ResolveFrozenSoul;
 extern CardFunction Ov002_ResolveSpellVanishing;
-extern CardFunction func_ov002_0222a3e0;
-extern CardFunction func_ov002_0222a960;
-extern CardFunction func_ov002_0222aa84;
+extern CardFunction Ov002_ResolveShuffleGraveTargetsIntoDeck;
+extern CardFunction Ov002_ResolveRemoveTargetFromPlay;
+extern CardFunction Ov002_ResolveCalculateTargetStatEffect;
 extern CardFunction Ov002_ResolveDDDesignator;
-extern CardFunction func_ov002_0222b030;
-extern CardFunction func_ov002_0222b0dc;
+extern CardFunction Ov002_ResolveRecoverRemovedTargets;
+extern CardFunction Ov002_ResolveSummonRemovedTarget;
 extern CardFunction Ov002_ResolveBigBurn;
 extern CardFunction Ov002_ResolveCursedSealOfTheForbiddenSpell;
 extern CardFunction Ov002_ResolveSpatialCollapse;
@@ -713,7 +713,7 @@ extern CardFunction Ov002_ResolveEarthquake;
 extern CardFunction Ov002_ResolveLightOfJudgment;
 extern CardFunction Ov002_ResolveNinjitsuArtOfTransformation;
 extern CardFunction Ov002_ResolveBeckoningLight;
-extern CardFunction func_ov002_0222d1a0;
+extern CardFunction Ov002_ResolveReturnGraveChoiceToDeck;
 extern CardFunction Ov002_ResolveCard7;
 extern CardFunction Ov002_ResolveEnchantingFittingRoom;
 extern CardFunction Ov002_ResolveTheLawOfTheNormal;
@@ -721,34 +721,34 @@ extern CardFunction func_ov002_0222daa4;
 extern CardFunction Ov002_ResolveDoraOfFate;
 extern CardFunction Ov002_ResolveCurseOfAnubis;
 extern CardFunction Ov002_ResolveDesertSunlight;
-extern CardFunction func_ov002_0222e404;
-extern CardFunction func_ov002_0222e720;
+extern CardFunction Ov002_ResolveTributeTargetThenDestroy;
+extern CardFunction Ov002_ResolveSummonMultipleListChoices;
 extern CardFunction Ov002_ResolveInfernoTempest;
 extern CardFunction Ov002_ResolveAbyssalDesignator;
 extern CardFunction Ov002_ResolveInfernoFireBlast;
 extern CardFunction Ov002_ResolveBigWaveSmallWave;
 extern CardFunction func_ov002_0222f2b0;
 extern CardFunction Ov002_ResolveHeavySlump;
-extern CardFunction func_ov002_0222f43c;
+extern CardFunction Ov002_ResolveDiscardDeclaredNameOrRandom;
 extern CardFunction Ov002_ResolveSealedGoldCoffer;
 extern CardFunction Ov002_ResolveMagiciansCircle;
 extern CardFunction Ov002_ResolveMagiciansUnite;
 extern CardFunction Ov002_ResolveSerialSpell;
 extern CardFunction Ov002_ResolveTriangleEcstasySpark;
 extern CardFunction Ov002_ResolveBackToSquareOne;
-extern CardFunction func_ov002_022304d4;
+extern CardFunction Ov002_ResolveNegateAndDestroyAcrossAreas;
 extern CardFunction Ov002_ResolveXingZhenHu;
 extern CardFunction Ov002_ResolveFuhRinKaZan;
 extern CardFunction Ov002_ResolveCoveringFire;
 extern CardFunction Ov002_ResolveOwnersSeal;
 extern CardFunction Ov002_ResolveSwordsOfConcealingLight;
 extern CardFunction Ov002_ResolvePenaltyGame;
-extern CardFunction func_ov002_0223163c;
-extern CardFunction func_ov002_022316a8;
+extern CardFunction Ov002_ResolveReturnTargetToDeck;
+extern CardFunction Ov002_ResolveDrawThenReturnHandCard;
 extern CardFunction Ov002_ResolveBeastSoulSwap;
 extern CardFunction Ov002_ResolveAssaultOnGHQ;
 extern CardFunction Ov002_ResolvePikerusSecondSight;
-extern CardFunction func_ov002_02231fa4;
+extern CardFunction Ov002_ResolveDeal1000PerSlotThenDestroy;
 extern CardFunction Ov002_ResolveLevelConversionLab;
 extern CardFunction func_ov002_022321e0;
 extern CardFunction Ov002_ResolveBubbleShuffle;
@@ -770,7 +770,7 @@ extern CardFunction Ov002_ResolveChthonianBlast;
 extern CardFunction Ov002_ResolveHeroBarrier;
 extern CardFunction Ov002_ResolvePotOfAvarice;
 extern CardFunction Ov002_ResolveDarkWorldLightning;
-extern CardFunction func_ov002_02234894;
+extern CardFunction Ov002_ResolveReviveUnlessPlayerFlagSet;
 extern CardFunction func_ov002_022348dc;
 extern CardFunction Ov002_ResolveSimultaneousLoss;
 extern CardFunction Ov002_ResolveRollOut;
@@ -778,7 +778,7 @@ extern CardFunction Ov002_ResolveClayCharge;
 extern CardFunction Ov002_ResolveMagicalMallet;
 extern CardFunction Ov002_ResolveInfernoRecklessSummon;
 extern CardFunction Ov002_ResolveAncientGearFactory;
-extern CardFunction func_ov002_02235690;
+extern CardFunction Ov002_ResolveSetSpellFromDeck;
 extern CardFunction Ov002_ResolveKarmaCut;
 extern CardFunction Ov002_ResolveNextToBeLost;
 extern CardFunction Ov002_ResolveGenerationShift;
@@ -786,7 +786,7 @@ extern CardFunction Ov002_ResolveFullSalvo;
 extern CardFunction Ov002_ResolveSuccessProbability0;
 extern CardFunction Ov002_ResolveGoblinOutOfTheFryingPan;
 extern CardFunction Ov002_ResolveMalfunction;
-extern CardFunction func_ov002_022369c0;
+extern CardFunction Ov002_ResolveSummonOrAddDeckChoice;
 extern CardFunction Ov002_ResolveMisfortune;
 extern CardFunction Ov002_ResolveGrandConvergence;
 extern CardFunction Ov002_ResolveHEROFlash;
@@ -801,15 +801,15 @@ extern CardFunction Ov002_ResolveHystericParty;
 extern CardFunction Ov002_ResolveDestinyMirage;
 extern CardFunction Ov002_ResolveContact;
 extern CardFunction Ov002_ResolveCommonSoul;
-extern CardFunction func_ov002_022395e8;
-extern CardFunction func_ov002_02239934;
+extern CardFunction Ov002_ResolveAddTargetCounterByEffect;
+extern CardFunction Ov002_ResolveSummonFromDeckOrTake2000;
 extern CardFunction Ov002_ResolveThePathsOfDestiny;
 extern CardFunction Ov002_ResolveRoyalWritOfTaxation;
 extern CardFunction Ov002_ResolveTailSwipe;
 extern CardFunction Ov002_ResolveAncientGearExplosive;
 extern CardFunction Ov002_ResolveCounterCleaner;
 extern CardFunction Ov002_ResolveLevelDown;
-extern CardFunction func_ov002_0223a94c;
+extern CardFunction Ov002_ResolveChangeLifeAndRecycleByChain;
 extern CardFunction Ov002_ResolveVanitysCall;
 extern CardFunction Ov002_ResolveEdgeHammer;
 extern CardFunction func_ov002_0223ad60;
@@ -818,877 +818,877 @@ extern CardFunction Ov002_ResolveDamagePolylizer;
 extern CardFunction Ov002_ResolveFusionGuard;
 extern CardFunction Ov002_ResolveOverDestiny;
 extern CardFunction Ov002_ResolveEternalDread;
-extern CardFunction func_ov002_0223b2ec;
-extern CardFunction func_ov002_0223bdb8;
-extern CardFunction func_ov002_0223be40;
+extern CardFunction Ov002_ResolveBothDrawThenDiscard;
+extern CardFunction Ov002_CanActivateFusionFromList;
+extern CardFunction Ov002_ResolveFusionSummon;
 extern CardFunction func_ov002_0223cb40;
 extern CardFunction Ov002_CanActivateFutureFusion;
-extern CardFunction func_ov002_0223d1ec;
+extern CardFunction Ov002_ResolveDelayedFusionFromDeck;
 extern CardFunction Ov002_ResolveInstantFusion;
-extern CardFunction func_ov002_0223f684;
-extern CardFunction func_ov002_0223fa20;
-extern CardFunction func_ov002_0223fb48;
+extern CardFunction Ov002_ChooseFieldTarget;
+extern CardFunction Ov002_ChooseListTarget;
+extern CardFunction Ov002_ChooseEquipTarget;
 extern CardFunction Ov002_ChooseMooyanCurry;
-extern CardFunction func_ov002_0223fd10;
-extern CardFunction func_ov002_0223fd2c;
+extern CardFunction Ov002_ChooseOwnPlayer;
+extern CardFunction Ov002_ChooseOpponent;
 extern CardFunction func_ov002_0223fd54;
-extern CardFunction func_ov002_0223fdb4;
+extern CardFunction Ov002_ChooseDistinctFieldTargets;
 extern CardFunction Ov002_ChooseKunaiWithChain;
 extern CardFunction Ov002_Choose7Completed;
-extern CardFunction func_ov002_02240870;
+extern CardFunction Ov002_ChooseFieldTargetAndSaveId;
 extern CardFunction func_ov002_022409ec;
 extern CardFunction Ov002_ChooseTwoProngedAttack;
-extern CardFunction func_ov002_02240cec;
-extern CardFunction func_ov002_02240f88;
+extern CardFunction Ov002_ChooseGraveRemovalTargets;
+extern CardFunction Ov002_ChooseReplacementEffectTarget;
 extern CardFunction Ov002_ChooseTailorOfTheFickle;
-extern CardFunction func_ov002_02241400;
-extern CardFunction func_ov002_022414ec;
-extern CardFunction func_ov002_022418a0;
-extern CardFunction func_ov002_02241a14;
+extern CardFunction Ov002_ChooseMonsterType;
+extern CardFunction Ov002_ChooseMultipleListTargets;
+extern CardFunction Ov002_ChooseGraveTargetsForBothPlayers;
+extern CardFunction Ov002_ChooseDeclaredCardName;
 extern CardFunction Ov002_ChooseRiryoku;
 extern CardFunction Ov002_ChooseShift;
-extern CardFunction func_ov002_0224215c;
+extern CardFunction Ov002_ChooseOneTargetEachSide;
 extern CardFunction Ov002_ChooseGroundCollapse;
-extern CardFunction func_ov002_02242570;
+extern CardFunction Ov002_ChooseFieldTargetAfterThreeEffects;
 extern CardFunction Ov002_ChooseScrollOfBewitchment;
 extern CardFunction Ov002_ChooseDarkSpiritOfTheSilent;
 extern CardFunction Ov002_ChooseBarkOfDarkRuler;
 extern CardFunction Ov002_ChooseSoulDemolition;
-extern CardFunction func_ov002_02242e30;
-extern CardFunction func_ov002_02242ea8;
+extern CardFunction Ov002_ChooseFieldTargetForOptionTwo;
+extern CardFunction Ov002_ChooseMarkFittingSummonSlots;
 extern CardFunction Ov002_ChooseBookOfLife;
 extern CardFunction Ov002_ChoosePyramidEnergy;
-extern CardFunction func_ov002_02243290;
+extern CardFunction Ov002_ChooseStoreEventSlotCopy;
 extern CardFunction Ov002_ChooseFormationUnion;
 extern CardFunction Ov002_ChoosePitchBlackPowerStone;
-extern CardFunction func_ov002_022437b4;
+extern CardFunction Ov002_ChooseAttribute;
 extern CardFunction Ov002_ChooseSwordOfTheSoulEater;
 extern CardFunction Ov002_ChooseAbyssalDesignator;
-extern CardFunction func_ov002_02244064;
+extern CardFunction Ov002_ChooseCopiedSpellTargets;
 extern CardFunction Ov002_ChooseBubbleShuffle;
 extern CardFunction func_ov002_022442e4;
 extern CardFunction Ov002_ChooseDDTrapHole;
-extern CardFunction func_ov002_02244554;
-extern CardFunction func_ov002_022447d4;
-extern CardFunction func_ov002_022449e4;
+extern CardFunction Ov002_ChooseListCopyThenEffectTargets;
+extern CardFunction Ov002_ChooseStoreDefenderCopy;
+extern CardFunction Ov002_RevealFaceDownDefender;
 extern CardFunction Ov002_ChooseInfernoRecklessSummon;
 extern CardFunction Ov002_ChooseSeismicShockwave;
-extern CardFunction func_ov002_02247ad8;
-extern CardFunction func_ov002_02247b6c;
-extern CardFunction func_ov002_02257454;
-extern CardFunction func_ov002_0225745c;
+extern CardFunction Ov002_CanActivateRitualSummon;
+extern CardFunction Ov002_ResolveRitualSummon;
+extern CardFunction Ov002_CanActivateNever;
+extern CardFunction Ov002_CanActivateWithoutSlotCheck;
 
 const CardEffect data_ov002_022c357c[812] = {
-    { 0x0fee, func_ov002_0220e77c, func_ov002_021e8a18, Ov002_CanActivateCocoonOfEvolution, Ov002_StartCocoonOfEvolution, func_ov002_0223fb48 },
-    { 0x10d3, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x10d4, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x10d5, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x10d6, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x10d7, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x10d8, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x10d9, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x10da, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x10db, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x10dc, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x10dd, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x10de, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x10df, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x10e0, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x10e1, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x10e2, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x10e3, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x10e4, func_ov002_02211b64, 0, Ov002_CanActivateElegantEgotist, 0, 0 },
-    { 0x10e5, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x10e6, Ov002_ResolveStopDefense, Ov002_FitsSlotStopDefense, 0, 0, func_ov002_0223f684 },
-    { 0x10e7, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x10e8, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x10e9, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x10ea, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x10eb, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x10ec, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x10ed, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x10ee, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
+    { 0x0fee, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, Ov002_CanActivateCocoonOfEvolution, Ov002_StartCocoonOfEvolution, Ov002_ChooseEquipTarget },
+    { 0x10d3, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x10d4, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x10d5, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x10d6, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x10d7, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x10d8, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x10d9, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x10da, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x10db, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x10dc, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x10dd, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x10de, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x10df, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x10e0, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x10e1, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x10e2, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x10e3, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x10e4, Ov002_ResolveSummonNamedListChoice, 0, Ov002_CanActivateElegantEgotist, 0, 0 },
+    { 0x10e5, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x10e6, Ov002_ResolveStopDefense, Ov002_FitsSlotStopDefense, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x10e7, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x10e8, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x10e9, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x10ea, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x10eb, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x10ec, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x10ed, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x10ee, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
     { 0x10ef, Ov002_ResolveDragonCaptureJar, 0, 0, 0, 0 },
-    { 0x10f0, func_ov002_0220e988, 0, 0, 0, 0 },
-    { 0x10f1, func_ov002_0220e988, 0, 0, 0, 0 },
-    { 0x10f2, func_ov002_0220e988, 0, 0, 0, 0 },
-    { 0x10f3, func_ov002_0220e988, 0, 0, 0, 0 },
-    { 0x10f4, func_ov002_0220e988, 0, 0, 0, 0 },
-    { 0x10f5, func_ov002_0220e988, 0, 0, 0, 0 },
-    { 0x10f6, func_ov002_0220e75c, func_ov002_021e961c, 0, 0, 0 },
-    { 0x10f7, func_ov002_0220e75c, func_ov002_021e96a0, 0, 0, 0 },
-    { 0x10f8, func_ov002_02210104, 0, 0, 0, Ov002_ChooseMooyanCurry },
-    { 0x10f9, func_ov002_02210104, 0, 0, 0, func_ov002_0223fd10 },
-    { 0x10fa, func_ov002_02210104, 0, 0, 0, func_ov002_0223fd10 },
-    { 0x10fb, func_ov002_02210104, 0, 0, 0, func_ov002_0223fd10 },
-    { 0x10fc, func_ov002_02210104, 0, 0, 0, func_ov002_0223fd10 },
-    { 0x10fd, func_ov002_02210104, 0, 0, 0, func_ov002_0223fd2c },
-    { 0x10fe, func_ov002_02210104, 0, 0, 0, func_ov002_0223fd2c },
-    { 0x10ff, func_ov002_02210104, 0, 0, 0, func_ov002_0223fd2c },
-    { 0x1100, func_ov002_02210104, 0, 0, 0, func_ov002_0223fd2c },
-    { 0x1101, func_ov002_02210104, 0, 0, 0, 0 },
-    { 0x1102, func_ov002_0221209c, func_ov002_021e8b34, func_ov002_0225745c, 0, 0 },
-    { 0x1103, func_ov002_02212110, func_ov002_021e77fc, 0, 0, func_ov002_0223f684 },
-    { 0x1104, func_ov002_0221209c, func_ov002_021e8b34, 0, 0, 0 },
-    { 0x1231, Ov002_ResolveKunaiWithChain, func_ov002_021e8a18, Ov002_CanActivateKunaiWithChain, 0, Ov002_ChooseKunaiWithChain },
-    { 0x1232, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x1233, func_ov002_0220e75c, func_ov002_021e9ac4, 0, 0, 0 },
-    { 0x1234, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x1236, func_ov002_0220e75c, func_ov002_021e9ac4, 0, 0, 0 },
-    { 0x1237, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x1238, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x123a, func_ov002_0220e75c, func_ov002_021e9ac4, 0, 0, 0 },
-    { 0x123b, func_ov002_0221365c, func_ov002_021ea390, 0, func_ov002_021f52f0, 0 },
-    { 0x123c, func_ov002_0220e75c, func_ov002_021e9ac4, 0, 0, 0 },
-    { 0x123d, func_ov002_0220e75c, func_ov002_021e9ac4, 0, 0, 0 },
-    { 0x123e, func_ov002_0220e75c, func_ov002_021e9ac4, 0, 0, 0 },
-    { 0x1242, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x1243, func_ov002_02212110, func_ov002_021eb128, 0, 0, func_ov002_0223f684 },
-    { 0x1244, func_ov002_02247b6c, 0, func_ov002_02247ad8, 0, 0 },
-    { 0x1245, func_ov002_02247b6c, 0, func_ov002_02247ad8, 0, 0 },
-    { 0x1246, func_ov002_0220e75c, func_ov002_021eb8c8, 0, 0, 0 },
-    { 0x1247, func_ov002_02247b6c, 0, func_ov002_02247ad8, 0, 0 },
-    { 0x1248, func_ov002_02247b6c, 0, func_ov002_02247ad8, 0, 0 },
-    { 0x124a, func_ov002_02247b6c, 0, func_ov002_02247ad8, 0, 0 },
-    { 0x124b, func_ov002_02247b6c, 0, func_ov002_02247ad8, 0, 0 },
-    { 0x124d, func_ov002_02247b6c, 0, func_ov002_02247ad8, 0, 0 },
-    { 0x124f, func_ov002_0220e74c, func_ov002_021eb3b8, func_ov002_02200630, 0, func_ov002_022409ec },
-    { 0x1250, func_ov002_0220e74c, func_ov002_021eb3b8, func_ov002_02200630, 0, func_ov002_022409ec },
-    { 0x1253, Ov002_ResolveAcidTrapHole, Ov002_FitsSlotAcidTrapHole, 0, 0, func_ov002_0223f684 },
-    { 0x1254, func_ov002_02216180, Ov002_FitsSlotWidespreadRuin, func_ov002_022016bc, 0, 0 },
+    { 0x10f0, Ov002_ResolveReplaceFieldSpell, 0, 0, 0, 0 },
+    { 0x10f1, Ov002_ResolveReplaceFieldSpell, 0, 0, 0, 0 },
+    { 0x10f2, Ov002_ResolveReplaceFieldSpell, 0, 0, 0, 0 },
+    { 0x10f3, Ov002_ResolveReplaceFieldSpell, 0, 0, 0, 0 },
+    { 0x10f4, Ov002_ResolveReplaceFieldSpell, 0, 0, 0, 0 },
+    { 0x10f5, Ov002_ResolveReplaceFieldSpell, 0, 0, 0, 0 },
+    { 0x10f6, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotDestroyAllMonsters, 0, 0, 0 },
+    { 0x10f7, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotDestroyOpposingMonsters, 0, 0, 0 },
+    { 0x10f8, Ov002_ResolveLifePointChanges, 0, 0, 0, Ov002_ChooseMooyanCurry },
+    { 0x10f9, Ov002_ResolveLifePointChanges, 0, 0, 0, Ov002_ChooseOwnPlayer },
+    { 0x10fa, Ov002_ResolveLifePointChanges, 0, 0, 0, Ov002_ChooseOwnPlayer },
+    { 0x10fb, Ov002_ResolveLifePointChanges, 0, 0, 0, Ov002_ChooseOwnPlayer },
+    { 0x10fc, Ov002_ResolveLifePointChanges, 0, 0, 0, Ov002_ChooseOwnPlayer },
+    { 0x10fd, Ov002_ResolveLifePointChanges, 0, 0, 0, Ov002_ChooseOpponent },
+    { 0x10fe, Ov002_ResolveLifePointChanges, 0, 0, 0, Ov002_ChooseOpponent },
+    { 0x10ff, Ov002_ResolveLifePointChanges, 0, 0, 0, Ov002_ChooseOpponent },
+    { 0x1100, Ov002_ResolveLifePointChanges, 0, 0, 0, Ov002_ChooseOpponent },
+    { 0x1101, Ov002_ResolveLifePointChanges, 0, 0, 0, 0 },
+    { 0x1102, Ov002_ResolveFlipFittingSlots, Ov002_FitsSlotRevealOpposingMonster, Ov002_CanActivateWithoutSlotCheck, 0, 0 },
+    { 0x1103, Ov002_ResolveLinkTargetToSource, Ov002_FitsSlotTargetableOpposingMonster, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x1104, Ov002_ResolveFlipFittingSlots, Ov002_FitsSlotRevealOpposingMonster, 0, 0, 0 },
+    { 0x1231, Ov002_ResolveKunaiWithChain, Ov002_FitsSlotEquipTarget, Ov002_CanActivateKunaiWithChain, 0, Ov002_ChooseKunaiWithChain },
+    { 0x1232, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x1233, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotFaceUpMonsterForMassDestruction, 0, 0, 0 },
+    { 0x1234, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x1236, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotFaceUpMonsterForMassDestruction, 0, 0, 0 },
+    { 0x1237, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x1238, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x123a, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotFaceUpMonsterForMassDestruction, 0, 0, 0 },
+    { 0x123b, func_ov002_0221365c, Ov002_FitsSlotTributeByStats, 0, Ov002_StartSelectAndTributeMonster, 0 },
+    { 0x123c, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotFaceUpMonsterForMassDestruction, 0, 0, 0 },
+    { 0x123d, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotFaceUpMonsterForMassDestruction, 0, 0, 0 },
+    { 0x123e, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotFaceUpMonsterForMassDestruction, 0, 0, 0 },
+    { 0x1242, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x1243, Ov002_ResolveLinkTargetToSource, Ov002_FitsSlotTargetableOpposingFaceUp, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x1244, Ov002_ResolveRitualSummon, 0, Ov002_CanActivateRitualSummon, 0, 0 },
+    { 0x1245, Ov002_ResolveRitualSummon, 0, Ov002_CanActivateRitualSummon, 0, 0 },
+    { 0x1246, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotDestroyOpposingSpellTraps, 0, 0, 0 },
+    { 0x1247, Ov002_ResolveRitualSummon, 0, Ov002_CanActivateRitualSummon, 0, 0 },
+    { 0x1248, Ov002_ResolveRitualSummon, 0, Ov002_CanActivateRitualSummon, 0, 0 },
+    { 0x124a, Ov002_ResolveRitualSummon, 0, Ov002_CanActivateRitualSummon, 0, 0 },
+    { 0x124b, Ov002_ResolveRitualSummon, 0, Ov002_CanActivateRitualSummon, 0, 0 },
+    { 0x124d, Ov002_ResolveRitualSummon, 0, Ov002_CanActivateRitualSummon, 0, 0 },
+    { 0x124f, Ov002_ResolveDestroyTarget, Ov002_FitsSlotSummonTrapStatThreshold, Ov002_CanActivateNormalOrFlipSummonResponse, 0, func_ov002_022409ec },
+    { 0x1250, Ov002_ResolveDestroyTarget, Ov002_FitsSlotSummonTrapStatThreshold, Ov002_CanActivateNormalOrFlipSummonResponse, 0, func_ov002_022409ec },
+    { 0x1253, Ov002_ResolveAcidTrapHole, Ov002_FitsSlotAcidTrapHole, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x1254, Ov002_ResolveDestroyByExtremeStat, Ov002_FitsSlotWidespreadRuin, Ov002_CanActivateOnOpposingAttack, 0, 0 },
     { 0x1257, Ov002_ResolveReverseTrap, 0, 0, 0, 0 },
     { 0x1258, func_ov002_02213b28, 0, func_ov002_021ffc40, 0, 0 },
-    { 0x125a, func_ov002_02247b6c, 0, func_ov002_02247ad8, 0, 0 },
-    { 0x125c, func_ov002_02247b6c, 0, func_ov002_02247ad8, 0, 0 },
-    { 0x125e, func_ov002_02247b6c, 0, func_ov002_02247ad8, 0, 0 },
-    { 0x125f, func_ov002_02247b6c, 0, func_ov002_02247ad8, 0, 0 },
-    { 0x1261, func_ov002_02247b6c, 0, func_ov002_02247ad8, 0, 0 },
-    { 0x1262, func_ov002_02247b6c, 0, func_ov002_02247ad8, 0, 0 },
-    { 0x1277, func_ov002_02247b6c, 0, func_ov002_02247ad8, 0, 0 },
+    { 0x125a, Ov002_ResolveRitualSummon, 0, Ov002_CanActivateRitualSummon, 0, 0 },
+    { 0x125c, Ov002_ResolveRitualSummon, 0, Ov002_CanActivateRitualSummon, 0, 0 },
+    { 0x125e, Ov002_ResolveRitualSummon, 0, Ov002_CanActivateRitualSummon, 0, 0 },
+    { 0x125f, Ov002_ResolveRitualSummon, 0, Ov002_CanActivateRitualSummon, 0, 0 },
+    { 0x1261, Ov002_ResolveRitualSummon, 0, Ov002_CanActivateRitualSummon, 0, 0 },
+    { 0x1262, Ov002_ResolveRitualSummon, 0, Ov002_CanActivateRitualSummon, 0, 0 },
+    { 0x1277, Ov002_ResolveRitualSummon, 0, Ov002_CanActivateRitualSummon, 0, 0 },
     { 0x12ba, Ov002_ResolveTimeMachine, 0, Ov002_CanActivateTimeMachine, 0, 0 },
-    { 0x12be, 0, 0, 0, func_ov002_021f49d0, 0 },
-    { 0x12bf, func_ov002_02218764, 0, 0, 0, 0 },
-    { 0x12c2, func_ov002_02247b6c, 0, func_ov002_02247ad8, 0, 0 },
-    { 0x12c3, func_ov002_02216dd0, func_ov002_021ec1a4, func_ov002_02201474, func_ov002_021f49d0, func_ov002_0223f684 },
-    { 0x12c4, Ov002_ResolveNegateAttack, 0, func_ov002_02200310, 0, func_ov002_0223fd54 },
-    { 0x12c5, Ov002_ResolveMultiply, func_ov002_021ebc2c, Ov002_CanActivateMultiply, func_ov002_021f52f0, 0 },
-    { 0x12c6, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, Ov002_Choose7Completed },
-    { 0x12c8, Ov002_ResolveLightforceSword, 0, func_ov002_022003c4, 0, 0 },
+    { 0x12be, 0, 0, 0, Ov002_StartPayLifePoints, 0 },
+    { 0x12bf, Ov002_ResolveApplyPlayerZeroEffect, 0, 0, 0, 0 },
+    { 0x12c2, Ov002_ResolveRitualSummon, 0, Ov002_CanActivateRitualSummon, 0, 0 },
+    { 0x12c3, Ov002_ResolveChangeTargetControl, Ov002_FitsSlotTakeControlFaceUpByRule, Ov002_CanActivateWithFreeMonsterZone, Ov002_StartPayLifePoints, Ov002_ChooseFieldTarget },
+    { 0x12c4, Ov002_ResolveNegateAttack, 0, Ov002_CanActivateTargetAttacker, 0, func_ov002_0223fd54 },
+    { 0x12c5, Ov002_ResolveMultiply, Ov002_FitsSlotFaceUpTributeForSummon, Ov002_CanActivateMultiply, Ov002_StartSelectAndTributeMonster, 0 },
+    { 0x12c6, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_Choose7Completed },
+    { 0x12c8, Ov002_ResolveLightforceSword, 0, Ov002_CanActivateWithCardsInOpposingHand, 0, 0 },
     { 0x12ca, Ov002_ResolveTheFluteOfSummoningDragon, 0, Ov002_CanActivateTheFluteOfSummoningDragon, 0, 0 },
-    { 0x12cb, func_ov002_02215344, func_ov002_021e9e58, 0, 0, 0 },
-    { 0x12cc, func_ov002_022153bc, 0, func_ov002_022006d0, 0, func_ov002_0223fd10 },
-    { 0x12cd, Ov002_ResolveChainDestruction, func_ov002_021eae2c, 0, 0, func_ov002_02240870 },
-    { 0x12ce, Ov002_ResolveMesmericControl, 0, 0, 0, func_ov002_0223fd2c },
-    { 0x12cf, func_ov002_022157e4, func_ov002_021ec82c, 0, 0, 0 },
-    { 0x12d0, func_ov002_022157e4, func_ov002_021ebf40, 0, 0, 0 },
-    { 0x12d1, func_ov002_02216dd0, func_ov002_021e7868, func_ov002_02201474, 0, func_ov002_0223f684 },
-    { 0x12d2, func_ov002_022158c0, 0, func_ov002_021ffb54, func_ov002_021f609c, 0 },
-    { 0x12d3, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
+    { 0x12cb, func_ov002_02215344, Ov002_FitsSlotFaceUpGroupEffect, 0, 0, 0 },
+    { 0x12cc, Ov002_ResolveDrawThenDiscard, 0, Ov002_CanActivateWithEnoughCardsToDraw, 0, Ov002_ChooseOwnPlayer },
+    { 0x12cd, Ov002_ResolveChainDestruction, Ov002_FitsSlotLowAtkSummonOrMachine, 0, 0, Ov002_ChooseFieldTargetAndSaveId },
+    { 0x12ce, Ov002_ResolveMesmericControl, 0, 0, 0, Ov002_ChooseOpponent },
+    { 0x12cf, Ov002_ResolveRollForMonsterStatChange, Ov002_FitsSlotOwnFaceUpGroupEffect, 0, 0, 0 },
+    { 0x12d0, Ov002_ResolveRollForMonsterStatChange, Ov002_FitsSlotOpposingFaceUpGroupEffect, 0, 0, 0 },
+    { 0x12d1, Ov002_ResolveChangeTargetControl, Ov002_FitsSlotTakeControlTarget, Ov002_CanActivateWithFreeMonsterZone, 0, Ov002_ChooseFieldTarget },
+    { 0x12d2, Ov002_ResolveSummonSheepOrLambTokens, 0, Ov002_CanActivateSummonSheepOrLambTokens, func_ov002_021f609c, 0 },
+    { 0x12d3, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
     { 0x12d5, Ov002_ResolveCardDestruction, 0, Ov002_CanActivateCardDestruction, 0, 0 },
-    { 0x12d7, func_ov002_0220e75c, func_ov002_021efc64, Ov002_CanActivateTragedy, 0, 0 },
-    { 0x12da, func_ov002_02215bc4, 0, func_ov002_02200908, 0, 0 },
+    { 0x12d7, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotOpposingDefenceMonster, Ov002_CanActivateTragedy, 0, 0 },
+    { 0x12da, Ov002_ResolveToggleFirstChoice, 0, Ov002_CanActivateSpellTrapResponse, 0, 0 },
     { 0x12de, Ov002_ResolveDarkMagicCurtain, 0, Ov002_CanActivateDarkMagicCurtain, Ov002_StartDarkMagicCurtain, 0 },
-    { 0x12e2, Ov002_ResolveMagicalArmShield, Ov002_FitsSlotMagicalArmShield, Ov002_CanActivateMagicalArmShield, 0, func_ov002_0223f684 },
-    { 0x12e3, func_ov002_02216180, Ov002_FitsSlotFissure, 0, 0, 0 },
-    { 0x12e4, func_ov002_0220e74c, func_ov002_021eb3b8, func_ov002_02200630, 0, func_ov002_022409ec },
-    { 0x12e5, func_ov002_0223be40, 0, func_ov002_0223bdb8, 0, 0 },
-    { 0x12e6, func_ov002_0220e74c, func_ov002_021eb530, 0, 0, func_ov002_0223f684 },
+    { 0x12e2, Ov002_ResolveMagicalArmShield, Ov002_FitsSlotMagicalArmShield, Ov002_CanActivateMagicalArmShield, 0, Ov002_ChooseFieldTarget },
+    { 0x12e3, Ov002_ResolveDestroyByExtremeStat, Ov002_FitsSlotFissure, 0, 0, 0 },
+    { 0x12e4, Ov002_ResolveDestroyTarget, Ov002_FitsSlotSummonTrapStatThreshold, Ov002_CanActivateNormalOrFlipSummonResponse, 0, func_ov002_022409ec },
+    { 0x12e5, Ov002_ResolveFusionSummon, 0, Ov002_CanActivateFusionFromList, 0, 0 },
+    { 0x12e6, Ov002_ResolveDestroyTarget, Ov002_FitsSlotDestroyFaceUpTrap, 0, 0, Ov002_ChooseFieldTarget },
     { 0x12e7, Ov002_ResolveTwoProngedAttack, Ov002_FitsSlotTwoProngedAttack, Ov002_CanActivateTwoProngedAttack, 0, Ov002_ChooseTwoProngedAttack },
-    { 0x12e8, func_ov002_02210104, 0, 0, 0, func_ov002_0223fd10 },
-    { 0x12e9, func_ov002_02210104, 0, 0, 0, func_ov002_0223fd2c },
-    { 0x12ea, Ov002_ResolveMonsterReborn, 0, Ov002_CanActivateMonsterReborn, 0, func_ov002_0223fa20 },
-    { 0x12eb, func_ov002_022115cc, func_ov002_021e8cb4, 0, 0, func_ov002_0223f684 },
-    { 0x12ec, func_ov002_0221074c, 0, func_ov002_022006d0, 0, func_ov002_0223fd10 },
-    { 0x12ed, func_ov002_02216424, 0, func_ov002_02200748, 0, func_ov002_02240cec },
-    { 0x12ee, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x12ef, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x12f0, Ov002_ResolveTheInexperiencedSpy, 0, func_ov002_022003c4, 0, func_ov002_0223fd2c },
-    { 0x12f1, func_ov002_0221669c, func_ov002_021e97bc, 0, 0, func_ov002_0223f684 },
-    { 0x12f2, func_ov002_0221669c, func_ov002_021e97bc, 0, 0, func_ov002_0223f684 },
-    { 0x12f3, Ov002_ResolveUltimateOffering, 0, Ov002_CanActivateUltimateOffering, func_ov002_021f60fc, 0 },
-    { 0x12f4, Ov002_ResolveAncientTelescope, 0, func_ov002_02204cb8, 0, 0 },
-    { 0x12f5, func_ov002_02216a08, 0, func_ov002_02200908, 0, 0 },
-    { 0x12f6, func_ov002_02216a08, 0, func_ov002_02200908, 0, 0 },
-    { 0x12f7, func_ov002_02216a08, 0, func_ov002_02200908, 0, 0 },
-    { 0x12f8, func_ov002_0220e74c, func_ov002_021e99a4, func_ov002_021ff354, func_ov002_021f4a00, func_ov002_0223f684 },
-    { 0x12f9, func_ov002_02216424, 0, Ov002_CanActivateSoulRelease, 0, func_ov002_02240cec },
-    { 0x12fa, Ov002_ResolveTheCheerfulCoffin, 0, func_ov002_022013d4, 0, func_ov002_0223fd10 },
-    { 0x12fb, func_ov002_02216ce4, 0, 0, 0, 0 },
-    { 0x12fc, func_ov002_02216dd0, func_ov002_021e7868, func_ov002_02201474, 0, func_ov002_0223f684 },
-    { 0x12fd, Ov002_ResolveSolemnJudgment, 0, Ov002_CanActivateSolemnJudgment, func_ov002_021f49d0, 0 },
-    { 0x12fe, func_ov002_022101c4, 0, func_ov002_02200908, func_ov002_021f4a00, 0 },
-    { 0x12ff, func_ov002_022101c4, 0, func_ov002_02200908, func_ov002_021f49d0, 0 },
-    { 0x1300, func_ov002_02216f3c, 0, Ov002_CanActivateHornOfHeaven, Ov002_StartHornOfHeaven, 0 },
-    { 0x1301, func_ov002_02210104, 0, func_ov002_021ff540, 0, 0 },
-    { 0x1302, func_ov002_02214730, 0, 0, 0, 0 },
-    { 0x1303, func_ov002_0223be40, 0, func_ov002_0223bdb8, 0, 0 },
-    { 0x1304, func_ov002_0220e75c, func_ov002_021e9ac4, 0, 0, 0 },
-    { 0x1305, func_ov002_0220e75c, func_ov002_021e9ac4, 0, 0, 0 },
-    { 0x1307, func_ov002_02210104, 0, func_ov002_022003c4, 0, func_ov002_0223fd2c },
-    { 0x1308, func_ov002_02216fb8, 0, func_ov002_021ff690, 0, 0 },
-    { 0x1309, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x130a, Ov002_ResolveBlockAttack, Ov002_FitsSlotBlockAttack, 0, 0, func_ov002_0223f684 },
+    { 0x12e8, Ov002_ResolveLifePointChanges, 0, 0, 0, Ov002_ChooseOwnPlayer },
+    { 0x12e9, Ov002_ResolveLifePointChanges, 0, 0, 0, Ov002_ChooseOpponent },
+    { 0x12ea, Ov002_ResolveMonsterReborn, 0, Ov002_CanActivateMonsterReborn, 0, Ov002_ChooseListTarget },
+    { 0x12eb, Ov002_ResolveRevealAndTestForDestruction, Ov002_FitsSlotSpellOrSetDestruction, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x12ec, Ov002_ResolveDrawCards, 0, Ov002_CanActivateWithEnoughCardsToDraw, 0, Ov002_ChooseOwnPlayer },
+    { 0x12ed, Ov002_ResolveRemoveGraveTargets, 0, Ov002_CanActivateRemoveFromOpposingGrave, 0, Ov002_ChooseGraveRemovalTargets },
+    { 0x12ee, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x12ef, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x12f0, Ov002_ResolveTheInexperiencedSpy, 0, Ov002_CanActivateWithCardsInOpposingHand, 0, Ov002_ChooseOpponent },
+    { 0x12f1, func_ov002_0221669c, Ov002_FitsSlotFaceUpMonsterTarget, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x12f2, func_ov002_0221669c, Ov002_FitsSlotFaceUpMonsterTarget, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x12f3, Ov002_ResolveUltimateOffering, 0, Ov002_CanActivateUltimateOffering, Ov002_StartOfferEffectAndApplyCost, 0 },
+    { 0x12f4, Ov002_ResolveAncientTelescope, 0, Ov002_CanActivateWithCardsInOpposingDeck, 0, 0 },
+    { 0x12f5, Ov002_ResolveBlockEffectAndApplyFollowUp, 0, Ov002_CanActivateSpellTrapResponse, 0, 0 },
+    { 0x12f6, Ov002_ResolveBlockEffectAndApplyFollowUp, 0, Ov002_CanActivateSpellTrapResponse, 0, 0 },
+    { 0x12f7, Ov002_ResolveBlockEffectAndApplyFollowUp, 0, Ov002_CanActivateSpellTrapResponse, 0, 0 },
+    { 0x12f8, Ov002_ResolveDestroyTarget, Ov002_FitsSlotDestroyMonsterTarget, Ov002_CanActivateWithDiscardCost, Ov002_StartDiscardCost, Ov002_ChooseFieldTarget },
+    { 0x12f9, Ov002_ResolveRemoveGraveTargets, 0, Ov002_CanActivateSoulRelease, 0, Ov002_ChooseGraveRemovalTargets },
+    { 0x12fa, Ov002_ResolveTheCheerfulCoffin, 0, Ov002_CanActivateWithAnyMonsterInHand, 0, Ov002_ChooseOwnPlayer },
+    { 0x12fb, Ov002_ResolveSendMarkedMonstersToGrave, 0, 0, 0, 0 },
+    { 0x12fc, Ov002_ResolveChangeTargetControl, Ov002_FitsSlotTakeControlTarget, Ov002_CanActivateWithFreeMonsterZone, 0, Ov002_ChooseFieldTarget },
+    { 0x12fd, Ov002_ResolveSolemnJudgment, 0, Ov002_CanActivateSolemnJudgment, Ov002_StartPayLifePoints, 0 },
+    { 0x12fe, Ov002_ResolveNegateAndDestroyEffect, 0, Ov002_CanActivateSpellTrapResponse, Ov002_StartDiscardCost, 0 },
+    { 0x12ff, Ov002_ResolveNegateAndDestroyEffect, 0, Ov002_CanActivateSpellTrapResponse, Ov002_StartPayLifePoints, 0 },
+    { 0x1300, Ov002_ResolveNegateAndDestroySummon, 0, Ov002_CanActivateHornOfHeaven, Ov002_StartHornOfHeaven, 0 },
+    { 0x1301, Ov002_ResolveLifePointChanges, 0, Ov002_CanActivateLifePointChange, 0, 0 },
+    { 0x1302, Ov002_ResolveContinuousNoOp, 0, 0, 0, 0 },
+    { 0x1303, Ov002_ResolveFusionSummon, 0, Ov002_CanActivateFusionFromList, 0, 0 },
+    { 0x1304, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotFaceUpMonsterForMassDestruction, 0, 0, 0 },
+    { 0x1305, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotFaceUpMonsterForMassDestruction, 0, 0, 0 },
+    { 0x1307, Ov002_ResolveLifePointChanges, 0, Ov002_CanActivateWithCardsInOpposingHand, 0, Ov002_ChooseOpponent },
+    { 0x1308, Ov002_ResolveSearchPolymerization, 0, Ov002_CanActivateWithCardsInOwnDeck, 0, 0 },
+    { 0x1309, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x130a, Ov002_ResolveBlockAttack, Ov002_FitsSlotBlockAttack, 0, 0, Ov002_ChooseFieldTarget },
     { 0x130b, Ov002_ResolveTheUnhappyMaiden, 0, 0, 0, 0 },
-    { 0x130d, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x130e, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
+    { 0x130d, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x130e, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
     { 0x1315, Ov002_ResolveLastWill, 0, 0, 0, 0 },
     { 0x1316, Ov002_ResolveWaboku, 0, 0, 0, 0 },
-    { 0x1317, func_ov002_0220e75c, func_ov002_021ebd5c, func_ov002_022016bc, 0, 0 },
-    { 0x1318, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x1319, Ov002_ResolveShareThePain, 0, Ov002_CanActivateShareThePain, func_ov002_021f5180, 0 },
-    { 0x131a, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x131b, func_ov002_0220e75c, func_ov002_021eb704, 0, 0, 0 },
-    { 0x131c, func_ov002_02216a08, func_ov002_021eb8c8, func_ov002_02200908, 0, 0 },
+    { 0x1317, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotOpposingAttackPosition, Ov002_CanActivateOnOpposingAttack, 0, 0 },
+    { 0x1318, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x1319, Ov002_ResolveShareThePain, 0, Ov002_CanActivateShareThePain, Ov002_StartChooseOneTribute, 0 },
+    { 0x131a, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x131b, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotDestroyAllOtherSpellTraps, 0, 0, 0 },
+    { 0x131c, Ov002_ResolveBlockEffectAndApplyFollowUp, Ov002_FitsSlotDestroyOpposingSpellTraps, Ov002_CanActivateSpellTrapResponse, 0, 0 },
     { 0x131e, Ov002_ResolveCurseOfFiend, 0, Ov002_CanActivateCurseOfFiend, 0, 0 },
-    { 0x131f, Ov002_ResolveUpstartGoblin, 0, func_ov002_022006d0, 0, 0 },
-    { 0x1321, func_ov002_0220e75c, func_ov002_021f175c, Ov002_CanActivateFinalDestiny, func_ov002_021f4a00, 0 },
-    { 0x1322, func_ov002_0220e77c, func_ov002_021e8a18, func_ov002_02201474, 0, func_ov002_0223fb48 },
-    { 0x1323, func_ov002_0220e988, 0, 0, 0, 0 },
-    { 0x1324, func_ov002_02217638, 0, func_ov002_022003c4, func_ov002_021f49d0, func_ov002_0223fd2c },
-    { 0x1325, Ov002_ResolveDelinquentDuo, 0, func_ov002_022003c4, func_ov002_021f49d0, func_ov002_0223fd2c },
-    { 0x1326, Ov002_ResolveDarknessApproaches, func_ov002_021ead68, Ov002_CanActivateDarknessApproaches, func_ov002_021f4a00, func_ov002_0223f684 },
-    { 0x1327, func_ov002_02217888, 0, Ov002_CanActivateFairysHandMirror, 0, func_ov002_02240f88 },
+    { 0x131f, Ov002_ResolveUpstartGoblin, 0, Ov002_CanActivateWithEnoughCardsToDraw, 0, 0 },
+    { 0x1321, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotOtherAffectedCard, Ov002_CanActivateFinalDestiny, Ov002_StartDiscardCost, 0 },
+    { 0x1322, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, Ov002_CanActivateWithFreeMonsterZone, 0, Ov002_ChooseEquipTarget },
+    { 0x1323, Ov002_ResolveReplaceFieldSpell, 0, 0, 0, 0 },
+    { 0x1324, Ov002_ResolveDiscardChosenOpponentCard, 0, Ov002_CanActivateWithCardsInOpposingHand, Ov002_StartPayLifePoints, Ov002_ChooseOpponent },
+    { 0x1325, Ov002_ResolveDelinquentDuo, 0, Ov002_CanActivateWithCardsInOpposingHand, Ov002_StartPayLifePoints, Ov002_ChooseOpponent },
+    { 0x1326, Ov002_ResolveDarknessApproaches, Ov002_FitsSlotTurnMonsterFaceDown, Ov002_CanActivateDarknessApproaches, Ov002_StartDiscardCost, Ov002_ChooseFieldTarget },
+    { 0x1327, Ov002_ResolveRedirectEffectTarget, 0, Ov002_CanActivateFairysHandMirror, 0, Ov002_ChooseReplacementEffectTarget },
     { 0x1328, Ov002_ResolveTailorOfTheFickle, Ov002_FitsSlotTailorOfTheFickle, 0, 0, Ov002_ChooseTailorOfTheFickle },
-    { 0x1329, func_ov002_0221669c, func_ov002_021e97bc, 0, 0, func_ov002_0223f684 },
-    { 0x132a, func_ov002_0221669c, func_ov002_021e97bc, 0, 0, func_ov002_0223f684 },
-    { 0x132b, Ov002_ResolveTheForcefulSentry, 0, func_ov002_022003c4, 0, func_ov002_0223fd2c },
-    { 0x132d, func_ov002_0220e74c, func_ov002_021eb964, 0, 0, func_ov002_0223f684 },
-    { 0x132e, func_ov002_02217b30, func_ov002_021eba34, 0, 0, 0 },
-    { 0x132f, Ov002_ResolvePainfulChoice, 0, func_ov002_02201a40, 0, 0 },
-    { 0x1330, func_ov002_0221669c, func_ov002_021e97bc, 0, 0, func_ov002_0223f684 },
-    { 0x1344, func_ov002_0220e988, 0, 0, 0, 0 },
-    { 0x1345, func_ov002_0220e988, 0, 0, 0, 0 },
-    { 0x1346, func_ov002_0220e988, 0, 0, 0, 0 },
-    { 0x1347, func_ov002_0220e988, 0, 0, 0, 0 },
-    { 0x1348, func_ov002_0220e988, 0, 0, 0, 0 },
-    { 0x1349, func_ov002_0220e988, 0, 0, 0, 0 },
-    { 0x134b, func_ov002_0220e74c, func_ov002_021e99a4, Ov002_CanActivateMichizure, 0, func_ov002_0223f684 },
-    { 0x134c, func_ov002_0220e74c, func_ov002_021eb964, func_ov002_02201b24, 0, func_ov002_0223f684 },
-    { 0x134d, func_ov002_0220e74c, func_ov002_021eb964, func_ov002_02201b24, 0, func_ov002_0223f684 },
-    { 0x134e, func_ov002_02218764, 0, Ov002_CanActivateArmoredGlass, 0, 0 },
-    { 0x134f, func_ov002_02218764, 0, func_ov002_02201ca0, 0, 0 },
-    { 0x1350, func_ov002_02218764, 0, func_ov002_02201ca0, 0, 0 },
-    { 0x1351, func_ov002_02218764, 0, func_ov002_02201ca0, 0, 0 },
-    { 0x1352, func_ov002_02218784, 0, func_ov002_02201d80, 0, 0 },
+    { 0x1329, func_ov002_0221669c, Ov002_FitsSlotFaceUpMonsterTarget, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x132a, func_ov002_0221669c, Ov002_FitsSlotFaceUpMonsterTarget, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x132b, Ov002_ResolveTheForcefulSentry, 0, Ov002_CanActivateWithCardsInOpposingHand, 0, Ov002_ChooseOpponent },
+    { 0x132d, Ov002_ResolveDestroyTarget, Ov002_FitsSlotDestroyOtherSpellTrap, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x132e, Ov002_ResolveReturnFittingSlotsToHand, Ov002_FitsSlotOtherSpellTrap, 0, 0, 0 },
+    { 0x132f, Ov002_ResolvePainfulChoice, 0, Ov002_CanActivateWithFiveListableCards, 0, 0 },
+    { 0x1330, func_ov002_0221669c, Ov002_FitsSlotFaceUpMonsterTarget, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x1344, Ov002_ResolveReplaceFieldSpell, 0, 0, 0, 0 },
+    { 0x1345, Ov002_ResolveReplaceFieldSpell, 0, 0, 0, 0 },
+    { 0x1346, Ov002_ResolveReplaceFieldSpell, 0, 0, 0, 0 },
+    { 0x1347, Ov002_ResolveReplaceFieldSpell, 0, 0, 0, 0 },
+    { 0x1348, Ov002_ResolveReplaceFieldSpell, 0, 0, 0, 0 },
+    { 0x1349, Ov002_ResolveReplaceFieldSpell, 0, 0, 0, 0 },
+    { 0x134b, Ov002_ResolveDestroyTarget, Ov002_FitsSlotDestroyMonsterTarget, Ov002_CanActivateMichizure, 0, Ov002_ChooseFieldTarget },
+    { 0x134c, Ov002_ResolveDestroyTarget, Ov002_FitsSlotDestroyOtherSpellTrap, Ov002_CanActivateOnOwnCardMovedByOpponent, 0, Ov002_ChooseFieldTarget },
+    { 0x134d, Ov002_ResolveDestroyTarget, Ov002_FitsSlotDestroyOtherSpellTrap, Ov002_CanActivateOnOwnCardMovedByOpponent, 0, Ov002_ChooseFieldTarget },
+    { 0x134e, Ov002_ResolveApplyPlayerZeroEffect, 0, Ov002_CanActivateArmoredGlass, 0, 0 },
+    { 0x134f, Ov002_ResolveApplyPlayerZeroEffect, 0, Ov002_CanActivateRespondBySpellTrapIcon, 0, 0 },
+    { 0x1350, Ov002_ResolveApplyPlayerZeroEffect, 0, Ov002_CanActivateRespondBySpellTrapIcon, 0, 0 },
+    { 0x1351, Ov002_ResolveApplyPlayerZeroEffect, 0, Ov002_CanActivateRespondBySpellTrapIcon, 0, 0 },
+    { 0x1352, Ov002_ResolveRepeatLifeChangePerGraveCopy, 0, Ov002_CanActivateOnTakingDamage, 0, 0 },
     { 0x1353, 0, 0, Ov002_CanActivateAppropriate, 0, 0 },
     { 0x1354, 0, 0, Ov002_CanActivateForcedRequisition, 0, 0 },
     { 0x1355, 0, 0, Ov002_CanActivateMinorGoblinOfficial, 0, 0 },
     { 0x1356, Ov002_ResolveGamble, 0, Ov002_CanActivateGamble, 0, 0 },
-    { 0x1357, 0, 0, 0, 0, func_ov002_02241400 },
-    { 0x1358, 0, 0, 0, 0, func_ov002_02241400 },
-    { 0x1359, func_ov002_02211708, 0, func_ov002_02201f50, 0, func_ov002_022414ec },
-    { 0x135a, func_ov002_02218784, 0, func_ov002_02201d80, 0, 0 },
-    { 0x135b, Ov002_ResolveMajorRiot, 0, func_ov002_02201b24, 0, 0 },
-    { 0x135c, func_ov002_02218e7c, 0, func_ov002_02201f9c, 0, 0 },
-    { 0x1360, func_ov002_02214730, 0, 0, 0, 0 },
-    { 0x1362, Ov002_ResolveMagicalHats, Ov002_FitsSlotMagicalHats, func_ov002_02202030, 0, func_ov002_0223f684 },
-    { 0x1363, func_ov002_022194c8, func_ov002_021ebacc, 0, 0, func_ov002_0223f684 },
-    { 0x1364, func_ov002_022194c8, Ov002_FitsSlotNoblemanOfExtermination, 0, 0, func_ov002_0223f684 },
-    { 0x1365, func_ov002_02219734, 0, func_ov002_022020e0, 0, func_ov002_022418a0 },
-    { 0x1366, func_ov002_0221a404, 0, func_ov002_021ff400, func_ov002_021f49d0, func_ov002_0223fa20 },
-    { 0x1368, Ov002_ResolveProhibition, 0, 0, 0, func_ov002_02241a14 },
+    { 0x1357, 0, 0, 0, 0, Ov002_ChooseMonsterType },
+    { 0x1358, 0, 0, 0, 0, Ov002_ChooseMonsterType },
+    { 0x1359, Ov002_ResolveRecoverGraveTargets, 0, Ov002_CanActivateWithFiveMonstersInGrave, 0, Ov002_ChooseMultipleListTargets },
+    { 0x135a, Ov002_ResolveRepeatLifeChangePerGraveCopy, 0, Ov002_CanActivateOnTakingDamage, 0, 0 },
+    { 0x135b, Ov002_ResolveMajorRiot, 0, Ov002_CanActivateOnOwnCardMovedByOpponent, 0, 0 },
+    { 0x135c, Ov002_ResolveFlipAndCountEffectMonsters, 0, Ov002_CanActivateRevealOrCountEffectMonsters, 0, 0 },
+    { 0x1360, Ov002_ResolveContinuousNoOp, 0, 0, 0, 0 },
+    { 0x1362, Ov002_ResolveMagicalHats, Ov002_FitsSlotMagicalHats, Ov002_CanActivateSetTwoCardsDuringEnemyBattle, 0, Ov002_ChooseFieldTarget },
+    { 0x1363, Ov002_ResolveRemoveTargetAndDeckCopies, Ov002_FitsSlotFaceDownMonster, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x1364, Ov002_ResolveRemoveTargetAndDeckCopies, Ov002_FitsSlotNoblemanOfExtermination, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x1365, Ov002_ResolveReviveForBothPlayers, 0, Ov002_CanActivateSummonFromBothGraves, 0, Ov002_ChooseGraveTargetsForBothPlayers },
+    { 0x1366, Ov002_ResolveSummonAndLinkTarget, 0, Ov002_CanActivateSpecialSummonFromList, Ov002_StartPayLifePoints, Ov002_ChooseListTarget },
+    { 0x1368, Ov002_ResolveProhibition, 0, 0, 0, Ov002_ChooseDeclaredCardName },
     { 0x1378, func_ov002_0221a118, 0, 0, 0, 0 },
-    { 0x1379, Ov002_ResolveGraverobber, 0, Ov002_CanActivateGraverobber, 0, func_ov002_0223fa20 },
-    { 0x137a, func_ov002_02210104, 0, func_ov002_021ff540, 0, 0 },
+    { 0x1379, Ov002_ResolveGraverobber, 0, Ov002_CanActivateGraverobber, 0, Ov002_ChooseListTarget },
+    { 0x137a, Ov002_ResolveLifePointChanges, 0, Ov002_CanActivateLifePointChange, 0, 0 },
     { 0x137b, Ov002_ResolveTheEyeOfTruth, 0, 0, 0, 0 },
-    { 0x137c, Ov002_ResolveDustTornado, func_ov002_021ebe88, 0, 0, func_ov002_0223f684 },
-    { 0x137d, func_ov002_0221a404, 0, func_ov002_021ff400, 0, func_ov002_0223fa20 },
+    { 0x137c, Ov002_ResolveDustTornado, Ov002_FitsSlotDestroyOpposingSpellTrapTarget, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x137d, Ov002_ResolveSummonAndLinkTarget, 0, Ov002_CanActivateSpecialSummonFromList, 0, Ov002_ChooseListTarget },
     { 0x137e, func_ov002_0221a798, 0, 0, 0, 0 },
     { 0x137f, Ov002_ResolveEarthshaker, 0, Ov002_CanActivateEarthshaker, 0, 0 },
-    { 0x1380, func_ov002_0221aa28, 0, func_ov002_02200310, 0, func_ov002_0223fd54 },
+    { 0x1380, Ov002_ResolveUseAttackerAttackForLifePoints, 0, Ov002_CanActivateTargetAttacker, 0, func_ov002_0223fd54 },
     { 0x1381, Ov002_ResolveMirrorWall, 0, 0, 0, 0 },
-    { 0x1389, func_ov002_0221af10, func_ov002_021ebf40, 0, 0, 0 },
-    { 0x138d, func_ov002_0221b128, func_ov002_021ebfd0, 0, 0, func_ov002_0223f684 },
+    { 0x1389, Ov002_ResolveSwitchFittingPositions, Ov002_FitsSlotOpposingFaceUpGroupEffect, 0, 0, 0 },
+    { 0x138d, Ov002_ResolveDestroyAndDamageBoth, Ov002_FitsSlotDestroyFaceUpMonsterTarget, 0, 0, Ov002_ChooseFieldTarget },
     { 0x138f, Ov002_ResolveSebeksBlessing, 0, Ov002_CanActivateSebeksBlessing, 0, func_ov002_0223fd54 },
-    { 0x1391, Ov002_ResolveRiryoku, func_ov002_021ec094, Ov002_CanActivateRiryoku, 0, Ov002_ChooseRiryoku },
-    { 0x1392, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x1393, func_ov002_0221716c, func_ov002_021f15a8, 0, func_ov002_021f49d0, 0 },
-    { 0x13ea, func_ov002_0221bdb0, 0, 0, 0, 0 },
-    { 0x13eb, Ov002_ResolveSoulExchange, func_ov002_021e76b4, func_ov002_022028ac, 0, func_ov002_0223f684 },
-    { 0x13ed, Ov002_ResolveChosenOne, 0, func_ov002_022028c8, 0, 0 },
+    { 0x1391, Ov002_ResolveRiryoku, Ov002_FitsSlotTargetableFaceUpMonster, Ov002_CanActivateRiryoku, 0, Ov002_ChooseRiryoku },
+    { 0x1392, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x1393, Ov002_ResolveRevealHiddenCards, Ov002_FitsSlotTargetOpposingSetCard, 0, Ov002_StartPayLifePoints, 0 },
+    { 0x13ea, Ov002_ResolveReturnSelfToDeckAndShuffle, 0, 0, 0, 0 },
+    { 0x13eb, Ov002_ResolveSoulExchange, Ov002_FitsSlotOpposingMonsterTarget, Ov002_CanActivateInMainPhaseOne, 0, Ov002_ChooseFieldTarget },
+    { 0x13ed, Ov002_ResolveChosenOne, 0, Ov002_CanActivateSummonOneWithTwoNonMonsters, 0, 0 },
     { 0x13ee, Ov002_ResolveMaskOfWeakness, 0, Ov002_CanActivateMaskOfWeakness, 0, func_ov002_0223fd54 },
-    { 0x13ef, func_ov002_02247b6c, 0, func_ov002_02247ad8, 0, 0 },
-    { 0x13f0, Ov002_ResolveMaskOfDispel, Ov002_FitsSlotMaskOfDispel, 0, 0, func_ov002_0223f684 },
-    { 0x13f3, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x13f4, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
+    { 0x13ef, Ov002_ResolveRitualSummon, 0, Ov002_CanActivateRitualSummon, 0, 0 },
+    { 0x13f0, Ov002_ResolveMaskOfDispel, Ov002_FitsSlotMaskOfDispel, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x13f3, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x13f4, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
     { 0x13f5, Ov002_ResolveReturnOfTheDoomed, 0, Ov002_CanActivateReturnOfTheDoomed, Ov002_StartReturnOfTheDoomed, 0 },
-    { 0x13f6, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
+    { 0x13f6, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
     { 0x13f7, 0, 0, Ov002_CanActivateTornadoWall, 0, 0 },
     { 0x13f9, Ov002_ResolveFairyBox, 0, 0, 0, 0 },
-    { 0x13fa, func_ov002_0220e75c, func_ov002_021e961c, Ov002_CanActivateTorrentialTribute, 0, 0 },
-    { 0x13fc, func_ov002_0221c9a4, func_ov002_021ec520, Ov002_CanActivateMultiplicationOfAnts, func_ov002_021f52f0, 0 },
-    { 0x13fe, Ov002_ResolveDeFusion, Ov002_FitsSlotDeFusion, Ov002_CanActivateDeFusion, 0, func_ov002_0223f684 },
-    { 0x1402, func_ov002_0221cef4, func_ov002_021f27b4, func_ov002_02202bec, 0, func_ov002_0223f684 },
-    { 0x1404, func_ov002_0221aa28, 0, func_ov002_02200310, 0, func_ov002_0223fd54 },
+    { 0x13fa, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotDestroyAllMonsters, Ov002_CanActivateTorrentialTribute, 0, 0 },
+    { 0x13fc, func_ov002_0221c9a4, Ov002_FitsSlotTributeForSpecialSummon, Ov002_CanActivateMultiplicationOfAnts, Ov002_StartSelectAndTributeMonster, 0 },
+    { 0x13fe, Ov002_ResolveDeFusion, Ov002_FitsSlotDeFusion, Ov002_CanActivateDeFusion, 0, Ov002_ChooseFieldTarget },
+    { 0x1402, Ov002_ResolveRedirectAttackToFittingTarget, Ov002_FitsSlotOwnFaceUpTargetByTypeOrId, Ov002_CanActivateRedirectAttackOnOwnMonster, 0, Ov002_ChooseFieldTarget },
+    { 0x1404, Ov002_ResolveUseAttackerAttackForLifePoints, 0, Ov002_CanActivateTargetAttacker, 0, func_ov002_0223fd54 },
     { 0x1406, Ov002_ResolveBurningLand, 0, 0, 0, 0 },
     { 0x1407, Ov002_ResolveColdWave, 0, Ov002_CanActivateColdWave, 0, 0 },
-    { 0x1408, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x1409, func_ov002_0221d0d8, func_ov002_021ec82c, 0, 0, 0 },
-    { 0x140a, Ov002_ResolveShift, Ov002_FitsSlotShift, func_ov002_02202d5c, 0, Ov002_ChooseShift },
-    { 0x140b, func_ov002_0221d288, func_ov002_021ec520, func_ov002_02202e98, func_ov002_021f52f0, 0 },
-    { 0x140c, Ov002_ResolveDimensionhole, Ov002_FitsSlotDimensionhole, 0, 0, func_ov002_0223f684 },
-    { 0x140d, Ov002_ResolveMagicDrain, 0, func_ov002_02200908, 0, 0 },
-    { 0x140f, Ov002_ResolveShadowOfEyes, Ov002_FitsSlotShadowOfEyes, Ov002_CanActivateShadowOfEyes, 0, func_ov002_02240870 },
-    { 0x141f, func_ov002_02210104, 0, 0, 0, 0 },
-    { 0x1420, Ov002_ResolveMonsterRecovery, func_ov002_021ecbd0, Ov002_CanActivateMonsterRecovery, 0, func_ov002_0223f684 },
-    { 0x1421, Ov002_ResolveTypeZeroMagicCrusher, 0, func_ov002_02203290, Ov002_StartTypeZeroMagicCrusher, 0 },
-    { 0x142a, Ov002_ResolveCreatureSwap, func_ov002_021e9860, func_ov002_02203330, 0, 0 },
-    { 0x142e, func_ov002_0220e74c, func_ov002_021e7748, func_ov002_022032f0, 0, func_ov002_0223f684 },
-    { 0x1430, Ov002_ResolveMysticBox, Ov002_FitsSlotMysticBox, func_ov002_02203330, 0, func_ov002_0224215c },
+    { 0x1408, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x1409, Ov002_ResolveApplyCalculatedMonsterEffects, Ov002_FitsSlotOwnFaceUpGroupEffect, 0, 0, 0 },
+    { 0x140a, Ov002_ResolveShift, Ov002_FitsSlotShift, Ov002_CanActivateRedirectAttackOrEffect, 0, Ov002_ChooseShift },
+    { 0x140b, Ov002_ResolveSummonFilteredDeckChoice, Ov002_FitsSlotTributeForSpecialSummon, Ov002_CanActivateSpecialSummonByTribute, Ov002_StartSelectAndTributeMonster, 0 },
+    { 0x140c, Ov002_ResolveDimensionhole, Ov002_FitsSlotDimensionhole, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x140d, Ov002_ResolveMagicDrain, 0, Ov002_CanActivateSpellTrapResponse, 0, 0 },
+    { 0x140f, Ov002_ResolveShadowOfEyes, Ov002_FitsSlotShadowOfEyes, Ov002_CanActivateShadowOfEyes, 0, Ov002_ChooseFieldTargetAndSaveId },
+    { 0x141f, Ov002_ResolveLifePointChanges, 0, 0, 0, 0 },
+    { 0x1420, Ov002_ResolveMonsterRecovery, Ov002_FitsSlotOwnMonsterByOwnerOrLink, Ov002_CanActivateMonsterRecovery, 0, Ov002_ChooseFieldTarget },
+    { 0x1421, Ov002_ResolveTypeZeroMagicCrusher, 0, Ov002_CanActivateDiscardSpellOrPlay, Ov002_StartTypeZeroMagicCrusher, 0 },
+    { 0x142a, Ov002_ResolveCreatureSwap, Ov002_FitsSlotExchangeControl, Ov002_CanActivateWithTargetsOnBothSides, 0, 0 },
+    { 0x142e, Ov002_ResolveDestroyTarget, Ov002_FitsSlotDestroyOpposingMonsterTarget, Ov002_CanActivateWithDarkMagician, 0, Ov002_ChooseFieldTarget },
+    { 0x1430, Ov002_ResolveMysticBox, Ov002_FitsSlotMysticBox, Ov002_CanActivateWithTargetsOnBothSides, 0, Ov002_ChooseOneTargetEachSide },
     { 0x1432, func_ov002_0221e194, 0, Ov002_CanActivateGroundCollapse, 0, Ov002_ChooseGroundCollapse },
-    { 0x1435, 0, 0, func_ov002_02257454, 0, 0 },
-    { 0x1438, func_ov002_02247b6c, 0, func_ov002_02247ad8, 0, 0 },
-    { 0x143a, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x143b, func_ov002_0221cef4, func_ov002_021f27b4, func_ov002_02202bec, 0, func_ov002_0223f684 },
-    { 0x143c, func_ov002_0221e494, func_ov002_021e8a18, func_ov002_02203474, 0, func_ov002_0223fb48 },
-    { 0x143d, func_ov002_0221e548, func_ov002_021e96a0, 0, 0, 0 },
-    { 0x143e, func_ov002_0221e650, 0, 0, 0, 0 },
-    { 0x143f, func_ov002_02217b30, func_ov002_021ec82c, func_ov002_02206eb0, 0, 0 },
-    { 0x1440, func_ov002_0220e75c, func_ov002_021ed354, func_ov002_022034f0, func_ov002_021f63e0, 0 },
-    { 0x1442, func_ov002_02247b6c, 0, func_ov002_02247ad8, 0, 0 },
-    { 0x1443, func_ov002_0220e988, 0, 0, 0, 0 },
-    { 0x1445, func_ov002_0221e6c0, func_ov002_021efe44, func_ov002_02203558, func_ov002_021f49d0, func_ov002_02242570 },
-    { 0x1446, func_ov002_0221ea24, 0, func_ov002_02203df4, func_ov002_021f664c, func_ov002_0223fa20 },
-    { 0x145a, func_ov002_0221074c, 0, func_ov002_022006d0, 0, func_ov002_0223fd10 },
-    { 0x145b, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, Ov002_ChooseScrollOfBewitchment },
-    { 0x145c, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x145d, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x145e, Ov002_ResolveOfferingsToTheDoomed, func_ov002_021ebfd0, 0, 0, func_ov002_0223f684 },
-    { 0x1460, func_ov002_02210104, 0, Ov002_CanActivateMeteorOfDestruction, 0, 0 },
-    { 0x1461, func_ov002_0220e75c, func_ov002_021ebf40, func_ov002_021ff354, func_ov002_021f4a00, 0 },
-    { 0x1462, Ov002_ResolveExchange, 0, func_ov002_0220378c, 0, 0 },
-    { 0x1467, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
+    { 0x1435, 0, 0, Ov002_CanActivateNever, 0, 0 },
+    { 0x1438, Ov002_ResolveRitualSummon, 0, Ov002_CanActivateRitualSummon, 0, 0 },
+    { 0x143a, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x143b, Ov002_ResolveRedirectAttackToFittingTarget, Ov002_FitsSlotOwnFaceUpTargetByTypeOrId, Ov002_CanActivateRedirectAttackOnOwnMonster, 0, Ov002_ChooseFieldTarget },
+    { 0x143c, func_ov002_0221e494, Ov002_FitsSlotEquipTarget, Ov002_CanActivateWithEnemyOwnedMonster, 0, Ov002_ChooseEquipTarget },
+    { 0x143d, Ov002_ResolveDestroyThenSummonFromList, Ov002_FitsSlotDestroyOpposingMonsters, 0, 0, 0 },
+    { 0x143e, Ov002_ResolveFieldSpellAndLifeChanges, 0, 0, 0, 0 },
+    { 0x143f, Ov002_ResolveReturnFittingSlotsToHand, Ov002_FitsSlotOwnFaceUpGroupEffect, Ov002_CanActivateWithAllFiveDarkScorpions, 0, 0 },
+    { 0x1440, Ov002_ResolveDestroyFittingSlots, func_ov002_021ed354, Ov002_CanActivateWithTwoDarkScorpions, Ov002_StartSelectAndSendSlot, 0 },
+    { 0x1442, Ov002_ResolveRitualSummon, 0, Ov002_CanActivateRitualSummon, 0, 0 },
+    { 0x1443, Ov002_ResolveReplaceFieldSpell, 0, 0, 0, 0 },
+    { 0x1445, Ov002_ResolveSearchOrScaleAttackByCopyCount, Ov002_FitsSlotOwnFaceUpMonsterTarget, Ov002_CanActivateByCopyEffectCount, Ov002_StartPayLifePoints, Ov002_ChooseFieldTargetAfterThreeEffects },
+    { 0x1446, Ov002_ResolveReviveAndCountGraveTypes, 0, Ov002_CanActivateSummonFromListWithDiscard, Ov002_StartDiscardHandUnlessCostSkipped, Ov002_ChooseListTarget },
+    { 0x145a, Ov002_ResolveDrawCards, 0, Ov002_CanActivateWithEnoughCardsToDraw, 0, Ov002_ChooseOwnPlayer },
+    { 0x145b, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseScrollOfBewitchment },
+    { 0x145c, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x145d, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x145e, Ov002_ResolveOfferingsToTheDoomed, Ov002_FitsSlotDestroyFaceUpMonsterTarget, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x1460, Ov002_ResolveLifePointChanges, 0, Ov002_CanActivateMeteorOfDestruction, 0, 0 },
+    { 0x1461, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotOpposingFaceUpGroupEffect, Ov002_CanActivateWithDiscardCost, Ov002_StartDiscardCost, 0 },
+    { 0x1462, Ov002_ResolveExchange, 0, Ov002_CanActivateWithCardsInBothHands, 0, 0 },
+    { 0x1467, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
     { 0x1468, Ov002_ResolveDestinyBoard, 0, 0, 0, 0 },
     { 0x146b, Ov002_ResolveDarkSpiritOfTheSilent, Ov002_FitsSlotDarkSpiritOfTheSilent, Ov002_CanActivateDarkSpiritOfTheSilent, 0, Ov002_ChooseDarkSpiritOfTheSilent },
-    { 0x1470, Ov002_ResolveJudgmentOfAnubis, 0, func_ov002_02200908, func_ov002_021f4a00, 0 },
-    { 0x1472, func_ov002_0222831c, 0, Ov002_CanActivateEmbodimentOfApophis, 0, 0 },
-    { 0x1474, Ov002_ResolveFoolishBurial, 0, func_ov002_021ff690, 0, 0 },
-    { 0x1475, Ov002_ResolveMakiu, func_ov002_021ed604, Ov002_CanActivateMakiu, 0, func_ov002_0223f684 },
-    { 0x147e, func_ov002_02212b58, Ov002_FitsSlotSpiritualism, 0, 0, func_ov002_0223f684 },
-    { 0x148d, Ov002_ResolveCollectedPower, func_ov002_021ec094, Ov002_CanActivateCollectedPower, 0, func_ov002_0223f684 },
+    { 0x1470, Ov002_ResolveJudgmentOfAnubis, 0, Ov002_CanActivateSpellTrapResponse, Ov002_StartDiscardCost, 0 },
+    { 0x1472, Ov002_ResolvePlaceTrapAsMonster, 0, Ov002_CanActivateEmbodimentOfApophis, 0, 0 },
+    { 0x1474, Ov002_ResolveFoolishBurial, 0, Ov002_CanActivateWithCardsInOwnDeck, 0, 0 },
+    { 0x1475, Ov002_ResolveMakiu, Ov002_FitsSlotOwnFaceUpTargetByCardRule, Ov002_CanActivateMakiu, 0, Ov002_ChooseFieldTarget },
+    { 0x147e, Ov002_ResolveReturnTargetToHand, Ov002_FitsSlotSpiritualism, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x148d, Ov002_ResolveCollectedPower, Ov002_FitsSlotTargetableFaceUpMonster, Ov002_CanActivateCollectedPower, 0, Ov002_ChooseFieldTarget },
     { 0x148e, Ov002_ResolveRoyalCommand, 0, 0, 0, 0 },
-    { 0x148f, func_ov002_022101c4, 0, func_ov002_02200908, 0, 0 },
-    { 0x1490, Ov002_ResolveSkullLair, Ov002_FitsSlotSkullLair, func_ov002_02203b8c, Ov002_StartSkullLair, 0 },
-    { 0x1492, func_ov002_0222aa84, func_ov002_021e97bc, Ov002_CanActivateDealOfPhantom, 0, func_ov002_0223f684 },
-    { 0x1493, func_ov002_02220b78, 0, func_ov002_02203cb4, 0, 0 },
-    { 0x1495, func_ov002_02214730, 0, 0, 0, 0 },
-    { 0x1496, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x1497, 0, 0, func_ov002_02257454, 0, 0 },
-    { 0x1498, 0, 0, func_ov002_02257454, 0, 0 },
-    { 0x1499, 0, 0, func_ov002_02257454, 0, 0 },
-    { 0x149a, 0, 0, func_ov002_02257454, 0, 0 },
-    { 0x149b, Ov002_ResolveBaitDoll, Ov002_FitsSlotBaitDoll, 0, 0, func_ov002_0223f684 },
-    { 0x149c, func_ov002_0220e988, 0, 0, 0, 0 },
-    { 0x149d, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x149e, func_ov002_02220e54, 0, Ov002_CanActivateMiracleDig, 0, func_ov002_022414ec },
-    { 0x149f, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x14a0, func_ov002_02220f00, 0, 0, 0, 0 },
+    { 0x148f, Ov002_ResolveNegateAndDestroyEffect, 0, Ov002_CanActivateSpellTrapResponse, 0, 0 },
+    { 0x1490, Ov002_ResolveSkullLair, Ov002_FitsSlotSkullLair, Ov002_CanActivateRemoveMonstersByLevel, Ov002_StartSkullLair, 0 },
+    { 0x1492, Ov002_ResolveCalculateTargetStatEffect, Ov002_FitsSlotFaceUpMonsterTarget, Ov002_CanActivateDealOfPhantom, 0, Ov002_ChooseFieldTarget },
+    { 0x1493, func_ov002_02220b78, 0, Ov002_CanActivateOnDefenceExceedingAttack, 0, 0 },
+    { 0x1495, Ov002_ResolveContinuousNoOp, 0, 0, 0, 0 },
+    { 0x1496, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x1497, 0, 0, Ov002_CanActivateNever, 0, 0 },
+    { 0x1498, 0, 0, Ov002_CanActivateNever, 0, 0 },
+    { 0x1499, 0, 0, Ov002_CanActivateNever, 0, 0 },
+    { 0x149a, 0, 0, Ov002_CanActivateNever, 0, 0 },
+    { 0x149b, Ov002_ResolveBaitDoll, Ov002_FitsSlotBaitDoll, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x149c, Ov002_ResolveReplaceFieldSpell, 0, 0, 0, 0 },
+    { 0x149d, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x149e, Ov002_ResolveReturnRemovedTargetsToGrave, 0, Ov002_CanActivateMiracleDig, 0, Ov002_ChooseMultipleListTargets },
+    { 0x149f, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x14a0, Ov002_ResolveApplyPlayerEffect, 0, 0, 0, 0 },
     { 0x14a6, Ov002_ResolveAmazonessArchers, 0, Ov002_CanActivateAmazonessArchers, 0, 0 },
-    { 0x14a7, Ov002_ResolveRopeOfLife, 0, func_ov002_02203df4, Ov002_StartRopeOfLife, 0 },
-    { 0x14aa, func_ov002_0222118c, Ov002_FitsSlotEnchantedArrow, 0, 0, 0 },
-    { 0x14b0, Ov002_ResolveAmazonessSpellcaster, Ov002_FitsSlotAmazonessSpellcaster, func_ov002_02203330, 0, func_ov002_0224215c },
-    { 0x14b2, func_ov002_02212110, func_ov002_021e77fc, 0, 0, func_ov002_0223f684 },
+    { 0x14a7, Ov002_ResolveRopeOfLife, 0, Ov002_CanActivateSummonFromListWithDiscard, Ov002_StartRopeOfLife, 0 },
+    { 0x14aa, Ov002_ResolveDestroyAndCountForLifeChange, Ov002_FitsSlotEnchantedArrow, 0, 0, 0 },
+    { 0x14b0, Ov002_ResolveAmazonessSpellcaster, Ov002_FitsSlotAmazonessSpellcaster, Ov002_CanActivateWithTargetsOnBothSides, 0, Ov002_ChooseOneTargetEachSide },
+    { 0x14b2, Ov002_ResolveLinkTargetToSource, Ov002_FitsSlotTargetableOpposingMonster, 0, 0, Ov002_ChooseFieldTarget },
     { 0x14b3, Ov002_ResolveDramaticRescue, 0, Ov002_CanActivateDramaticRescue, 0, 0 },
-    { 0x14be, func_ov002_0222aa84, Ov002_FitsSlotBarkOfDarkRuler, Ov002_CanActivateBarkOfDarkRuler, 0, Ov002_ChooseBarkOfDarkRuler },
-    { 0x14c1, Ov002_ResolveThePuppetMagicOfDarkRuler, func_ov002_021ee4c8, Ov002_CanActivateThePuppetMagicOfDarkRuler, 0, func_ov002_0223fa20 },
-    { 0x14c2, func_ov002_02216424, 0, Ov002_CanActivateSoulDemolition, func_ov002_021f60fc, Ov002_ChooseSoulDemolition },
-    { 0x14c3, func_ov002_0220e74c, Ov002_FitsSlotDoubleSnare, 0, 0, func_ov002_0223f684 },
-    { 0x14d0, func_ov002_022112f8, 0, func_ov002_021ff690, 0, 0 },
-    { 0x14d1, func_ov002_0220e988, 0, 0, 0, func_ov002_02241400 },
-    { 0x14d2, func_ov002_02211708, 0, func_ov002_021ff500, 0, func_ov002_0223fa20 },
-    { 0x14d3, func_ov002_02221fc0, func_ov002_021e8fcc, func_ov002_02204d78, 0, func_ov002_0223f684 },
-    { 0x14d4, func_ov002_02222040, 0, Ov002_CanActivateAFeintPlan, 0, 0 },
-    { 0x14de, Ov002_ResolveTheDragonsBead, 0, Ov002_CanActivateTheDragonsBead, func_ov002_021f60fc, 0 },
+    { 0x14be, Ov002_ResolveCalculateTargetStatEffect, Ov002_FitsSlotBarkOfDarkRuler, Ov002_CanActivateBarkOfDarkRuler, 0, Ov002_ChooseBarkOfDarkRuler },
+    { 0x14c1, Ov002_ResolveThePuppetMagicOfDarkRuler, Ov002_FitsSlotOwnLevelSumOrGroupExclusion, Ov002_CanActivateThePuppetMagicOfDarkRuler, 0, Ov002_ChooseListTarget },
+    { 0x14c2, Ov002_ResolveRemoveGraveTargets, 0, Ov002_CanActivateSoulDemolition, Ov002_StartOfferEffectAndApplyCost, Ov002_ChooseSoulDemolition },
+    { 0x14c3, Ov002_ResolveDestroyTarget, Ov002_FitsSlotDoubleSnare, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x14d0, Ov002_ResolveAddDeckChoiceToHand, 0, Ov002_CanActivateWithCardsInOwnDeck, 0, 0 },
+    { 0x14d1, Ov002_ResolveReplaceFieldSpell, 0, 0, 0, Ov002_ChooseMonsterType },
+    { 0x14d2, Ov002_ResolveRecoverGraveTargets, 0, Ov002_CanActivateWithListableCard, 0, Ov002_ChooseListTarget },
+    { 0x14d3, Ov002_ResolveSetTargetFaceDownDefence, Ov002_FitsSlotFaceUpTargetByCardRule, Ov002_CanActivateTurnMonsterFaceDown, 0, Ov002_ChooseFieldTarget },
+    { 0x14d4, Ov002_ResolveApplyTurnPlayerEffect, 0, Ov002_CanActivateAFeintPlan, 0, 0 },
+    { 0x14de, Ov002_ResolveTheDragonsBead, 0, Ov002_CanActivateTheDragonsBead, Ov002_StartOfferEffectAndApplyCost, 0 },
     { 0x14df, Ov002_ResolveAWingbeatOfGiantDragon, Ov002_FitsSlotAWingbeatOfGiantDragon, Ov002_CanActivateAWingbeatOfGiantDragon, 0, 0 },
-    { 0x14e0, Ov002_ResolveDragonsGunfire, func_ov002_021e8fcc, Ov002_CanActivateDragonsGunfire, func_ov002_021f5824, func_ov002_02242e30 },
-    { 0x14e1, Ov002_ResolveStampingDestruction, func_ov002_021eb964, func_ov002_022044a4, 0, func_ov002_0223f684 },
-    { 0x14e2, func_ov002_02220f00, 0, 0, 0, 0 },
-    { 0x14e4, func_ov002_0220e75c, Ov002_FitsSlotBurstBreath, 0, func_ov002_021f52f0, 0 },
-    { 0x14e6, func_ov002_02210104, Ov002_FitsSlotEmergencyProvisions, func_ov002_02202794, Ov002_StartEmergencyProvisions, 0 },
+    { 0x14e0, Ov002_ResolveDragonsGunfire, Ov002_FitsSlotFaceUpTargetByCardRule, Ov002_CanActivateDragonsGunfire, Ov002_StartChooseEffectAndPayCost, Ov002_ChooseFieldTargetForOptionTwo },
+    { 0x14e1, Ov002_ResolveStampingDestruction, Ov002_FitsSlotDestroyOtherSpellTrap, Ov002_CanActivateWithFaceUpDragon, 0, Ov002_ChooseFieldTarget },
+    { 0x14e2, Ov002_ResolveApplyPlayerEffect, 0, 0, 0, 0 },
+    { 0x14e4, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotBurstBreath, 0, Ov002_StartSelectAndTributeMonster, 0 },
+    { 0x14e6, Ov002_ResolveLifePointChanges, Ov002_FitsSlotEmergencyProvisions, Ov002_CanActivateOutsideTag35, Ov002_StartEmergencyProvisions, 0 },
     { 0x14e8, Ov002_ResolveDraggedDownIntoTheGrave, 0, Ov002_CanActivateDraggedDownIntoTheGrave, 0, 0 },
-    { 0x14ea, func_ov002_02211708, 0, Ov002_CanActivateSpellReproduction, Ov002_StartSpellReproduction, func_ov002_0223fa20 },
-    { 0x14eb, func_ov002_0221669c, func_ov002_021e97bc, 0, 0, func_ov002_0223f684 },
-    { 0x14ed, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x14ee, Ov002_ResolveDeSpellGermWeapon, func_ov002_021ea390, func_ov002_02204cb8, Ov002_StartDeSpellGermWeapon, 0 },
-    { 0x14f0, Ov002_ResolveExchangeOfTheSpirit, 0, func_ov002_0220776c, func_ov002_021f49d0, 0 },
+    { 0x14ea, Ov002_ResolveRecoverGraveTargets, 0, Ov002_CanActivateSpellReproduction, Ov002_StartSpellReproduction, Ov002_ChooseListTarget },
+    { 0x14eb, func_ov002_0221669c, Ov002_FitsSlotFaceUpMonsterTarget, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x14ed, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x14ee, Ov002_ResolveDeSpellGermWeapon, Ov002_FitsSlotTributeByStats, Ov002_CanActivateWithCardsInOpposingDeck, Ov002_StartDeSpellGermWeapon, 0 },
+    { 0x14f0, Ov002_ResolveExchangeOfTheSpirit, 0, Ov002_CanActivateWithRequiredGraveCount, Ov002_StartPayLifePoints, 0 },
     { 0x14f5, Ov002_ResolveBlastHeldByATribute, Ov002_FitsSlotBlastHeldByATribute, Ov002_CanActivateBlastHeldByATribute, 0, 0 },
-    { 0x14f7, Ov002_ResolveSilentFiend, 0, func_ov002_021ff400, 0, func_ov002_0223fa20 },
-    { 0x1509, Ov002_ResolveFengshengMirror, 0, func_ov002_022003c4, 0, 0 },
-    { 0x150a, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x150b, func_ov002_0220e988, 0, 0, 0, 0 },
-    { 0x150c, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x150d, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x1511, func_ov002_0222aa84, func_ov002_021e97bc, func_ov002_022028ac, 0, func_ov002_0223f684 },
-    { 0x1512, func_ov002_02220f00, 0, func_ov002_022028ac, 0, 0 },
-    { 0x1513, Ov002_ResolveMagicReflector, Ov002_FitsSlotMagicReflector, 0, 0, func_ov002_0223f684 },
-    { 0x1514, Ov002_ResolveBlastWithChain, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x1515, func_ov002_02216424, 0, func_ov002_02200748, 0, func_ov002_02240cec },
+    { 0x14f7, Ov002_ResolveSilentFiend, 0, Ov002_CanActivateSpecialSummonFromList, 0, Ov002_ChooseListTarget },
+    { 0x1509, Ov002_ResolveFengshengMirror, 0, Ov002_CanActivateWithCardsInOpposingHand, 0, 0 },
+    { 0x150a, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x150b, Ov002_ResolveReplaceFieldSpell, 0, 0, 0, 0 },
+    { 0x150c, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x150d, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x1511, Ov002_ResolveCalculateTargetStatEffect, Ov002_FitsSlotFaceUpMonsterTarget, Ov002_CanActivateInMainPhaseOne, 0, Ov002_ChooseFieldTarget },
+    { 0x1512, Ov002_ResolveApplyPlayerEffect, 0, Ov002_CanActivateInMainPhaseOne, 0, 0 },
+    { 0x1513, Ov002_ResolveMagicReflector, Ov002_FitsSlotMagicReflector, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x1514, Ov002_ResolveBlastWithChain, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x1515, Ov002_ResolveRemoveGraveTargets, 0, Ov002_CanActivateRemoveFromOpposingGrave, 0, Ov002_ChooseGraveRemovalTargets },
     { 0x1516, Ov002_ResolveBubbleCrash, 0, Ov002_CanActivateBubbleCrash, 0, 0 },
-    { 0x1517, Ov002_ResolveRoyalOppression, 0, Ov002_CanActivateRoyalOppression, func_ov002_021f60fc, 0 },
-    { 0x1518, Ov002_ResolveBottomlessTrapHole, func_ov002_021ee81c, 0, 0, func_ov002_02242ea8 },
-    { 0x151b, func_ov002_02210104, 0, Ov002_CanActivateNutrientZ, 0, 0 },
+    { 0x1517, Ov002_ResolveRoyalOppression, 0, Ov002_CanActivateRoyalOppression, Ov002_StartOfferEffectAndApplyCost, 0 },
+    { 0x1518, Ov002_ResolveBottomlessTrapHole, Ov002_FitsSlotOpposingSummonEvent, 0, 0, Ov002_ChooseMarkFittingSummonSlots },
+    { 0x151b, Ov002_ResolveLifePointChanges, 0, Ov002_CanActivateNutrientZ, 0, 0 },
     { 0x151c, Ov002_ResolveDropOff, 0, Ov002_CanActivateDropOff, 0, 0 },
     { 0x151d, Ov002_ResolveFiendComedian, 0, Ov002_CanActivateFiendComedian, 0, 0 },
-    { 0x151e, Ov002_ResolveLastTurn, func_ov002_021efac8, Ov002_CanActivateLastTurn, 0, 0 },
+    { 0x151e, Ov002_ResolveLastTurn, Ov002_FitsSlotOwnAffectedMonster, Ov002_CanActivateLastTurn, 0, 0 },
     { 0x1536, Ov002_ResolveBookOfLife, 0, Ov002_CanActivateBookOfLife, 0, Ov002_ChooseBookOfLife },
-    { 0x1537, Ov002_ResolveBookOfTaiyou, func_ov002_021ebacc, 0, 0, func_ov002_0223f684 },
-    { 0x1538, func_ov002_02221fc0, func_ov002_021ead68, func_ov002_02204d78, 0, func_ov002_0223f684 },
+    { 0x1537, Ov002_ResolveBookOfTaiyou, Ov002_FitsSlotFaceDownMonster, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x1538, Ov002_ResolveSetTargetFaceDownDefence, Ov002_FitsSlotTurnMonsterFaceDown, Ov002_CanActivateTurnMonsterFaceDown, 0, Ov002_ChooseFieldTarget },
     { 0x153c, Ov002_ResolveTimidity, 0, 0, 0, 0 },
-    { 0x153d, func_ov002_0221d0d8, func_ov002_021ec82c, 0, 0, Ov002_ChoosePyramidEnergy },
-    { 0x153e, func_ov002_022101c4, 0, func_ov002_02200908, 0, 0 },
+    { 0x153d, Ov002_ResolveApplyCalculatedMonsterEffects, Ov002_FitsSlotOwnFaceUpGroupEffect, 0, 0, Ov002_ChoosePyramidEnergy },
+    { 0x153e, Ov002_ResolveNegateAndDestroyEffect, 0, Ov002_CanActivateSpellTrapResponse, 0, 0 },
     { 0x153f, Ov002_ResolveOrdealOfATraveler, 0, Ov002_CanActivateOrdealOfATraveler, 0, 0 },
-    { 0x1541, func_ov002_022101c4, 0, func_ov002_02200908, 0, 0 },
-    { 0x1542, func_ov002_0220e75c, func_ov002_021e9ac4, Ov002_CanActivateNeedleCeiling, 0, 0 },
-    { 0x1543, 0, 0, func_ov002_02257454, 0, 0 },
-    { 0x1544, 0, 0, func_ov002_02257454, 0, 0 },
+    { 0x1541, Ov002_ResolveNegateAndDestroyEffect, 0, Ov002_CanActivateSpellTrapResponse, 0, 0 },
+    { 0x1542, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotFaceUpMonsterForMassDestruction, Ov002_CanActivateNeedleCeiling, 0, 0 },
+    { 0x1543, 0, 0, Ov002_CanActivateNever, 0, 0 },
+    { 0x1544, 0, 0, Ov002_CanActivateNever, 0, 0 },
     { 0x1546, Ov002_ResolveTrapDustshoot, 0, Ov002_CanActivateTrapDustshoot, 0, 0 },
     { 0x1548, Ov002_ResolveRecklessGreed, 0, 0, 0, 0 },
     { 0x1561, func_ov002_02224c18, 0, Ov002_CanActivateToonDefense, 0, 0 },
-    { 0x1562, func_ov002_022112f8, 0, func_ov002_021ff690, 0, 0 },
-    { 0x1567, func_ov002_0221074c, 0, Ov002_CanActivateCardOfSanctity, Ov002_StartCardOfSanctity, 0 },
-    { 0x1568, Ov002_ResolveDarkDesignator, 0, func_ov002_02204cb8, 0, func_ov002_02241a14 },
+    { 0x1562, Ov002_ResolveAddDeckChoiceToHand, 0, Ov002_CanActivateWithCardsInOwnDeck, 0, 0 },
+    { 0x1567, Ov002_ResolveDrawCards, 0, Ov002_CanActivateCardOfSanctity, Ov002_StartCardOfSanctity, 0 },
+    { 0x1568, Ov002_ResolveDarkDesignator, 0, Ov002_CanActivateWithCardsInOpposingDeck, 0, Ov002_ChooseDeclaredCardName },
     { 0x156e, func_ov002_022348dc, 0, Ov002_CanActivateSpellOfPain, 0, 0 },
-    { 0x1572, func_ov002_02210810, 0, Ov002_CanActivateHiddenSoldiers, 0, 0 },
-    { 0x1575, func_ov002_0220e75c, func_ov002_021eb704, func_ov002_022016bc, 0, 0 },
-    { 0x1579, Ov002_ResolveMonsterRelief, func_ov002_021f0954, Ov002_CanActivateMonsterRelief, 0, func_ov002_0223f684 },
-    { 0x157a, func_ov002_02224f98, func_ov002_021f27b4, func_ov002_02205508, 0, func_ov002_0223f684 },
-    { 0x1581, Ov002_ResolveEnemyController, Ov002_FitsSlotEnemyController, 0, func_ov002_021f5824, func_ov002_0223f684 },
+    { 0x1572, Ov002_ResolveSpecialSummonFromHand, 0, Ov002_CanActivateHiddenSoldiers, 0, 0 },
+    { 0x1575, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotDestroyAllOtherSpellTraps, Ov002_CanActivateOnOpposingAttack, 0, 0 },
+    { 0x1579, Ov002_ResolveMonsterRelief, Ov002_FitsSlotOwnMonsterTarget, Ov002_CanActivateMonsterRelief, 0, Ov002_ChooseFieldTarget },
+    { 0x157a, Ov002_ResolveSummonMatchingDeckCopies, Ov002_FitsSlotOwnFaceUpTargetByTypeOrId, Ov002_CanActivateSummonWithNonemptyDeck, 0, Ov002_ChooseFieldTarget },
+    { 0x1581, Ov002_ResolveEnemyController, Ov002_FitsSlotEnemyController, 0, Ov002_StartChooseEffectAndPayCost, Ov002_ChooseFieldTarget },
     { 0x159a, Ov002_ResolveReasoning, 0, Ov002_CanActivateReasoning, 0, 0 },
-    { 0x159c, Ov002_ResolveDifferentDimensionCapsule, 0, func_ov002_021ff690, 0, 0 },
-    { 0x159d, func_ov002_0220e988, 0, 0, 0, 0 },
-    { 0x159e, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x159f, Ov002_ResolveHieroglyphLithograph, 0, 0, func_ov002_021f49d0, 0 },
-    { 0x15a1, func_ov002_022112f8, 0, func_ov002_021ff690, 0, 0 },
-    { 0x15a3, func_ov002_02212488, func_ov002_021ec520, func_ov002_02202e98, func_ov002_021f52f0, 0 },
+    { 0x159c, Ov002_ResolveDifferentDimensionCapsule, 0, Ov002_CanActivateWithCardsInOwnDeck, 0, 0 },
+    { 0x159d, Ov002_ResolveReplaceFieldSpell, 0, 0, 0, 0 },
+    { 0x159e, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x159f, Ov002_ResolveHieroglyphLithograph, 0, 0, Ov002_StartPayLifePoints, 0 },
+    { 0x15a1, Ov002_ResolveAddDeckChoiceToHand, 0, Ov002_CanActivateWithCardsInOwnDeck, 0, 0 },
+    { 0x15a3, Ov002_ResolveSummonFusionChoice, Ov002_FitsSlotTributeForSpecialSummon, Ov002_CanActivateSpecialSummonByTribute, Ov002_StartSelectAndTributeMonster, 0 },
     { 0x15a4, Ov002_ResolveRoyalTribute, 0, Ov002_CanActivateRoyalTribute, 0, 0 },
     { 0x15a5, Ov002_ResolveReversalQuiz, 0, Ov002_CanActivateReversalQuiz, Ov002_StartReversalQuiz, 0 },
-    { 0x15a6, func_ov002_02215344, func_ov002_021ebf40, func_ov002_021ff354, func_ov002_021f4a00, 0 },
-    { 0x15a7, func_ov002_022348dc, 0, func_ov002_022058b4, 0, 0 },
-    { 0x15a8, func_ov002_0220e74c, func_ov002_021f17d4, func_ov002_021ff354, func_ov002_021f4a00, func_ov002_0223f684 },
-    { 0x15aa, func_ov002_022260cc, 0, func_ov002_022003c4, 0, 0 },
-    { 0x15ab, func_ov002_022348dc, 0, func_ov002_022058b4, 0, 0 },
-    { 0x15ac, func_ov002_02214720, 0, func_ov002_021ff400, 0, func_ov002_0223fa20 },
-    { 0x15ad, func_ov002_0222623c, 0, Ov002_CanActivateNonAggressionArea, func_ov002_021f4a00, 0 },
-    { 0x15ae, func_ov002_0221d0d8, func_ov002_021ec82c, 0, 0, 0 },
-    { 0x15b5, func_ov002_0221d288, 0, Ov002_CanActivateRopeOfSpirit, func_ov002_021f49d0, 0 },
-    { 0x15b8, func_ov002_02226574, func_ov002_021efe44, 0, 0, func_ov002_0223f684 },
-    { 0x15c6, func_ov002_02226860, 0, func_ov002_02205c4c, 0, func_ov002_02243290 },
-    { 0x15c7, func_ov002_02220f00, 0, func_ov002_021ff354, func_ov002_021f4a00, 0 },
-    { 0x15e1, func_ov002_02247b6c, 0, func_ov002_02247ad8, 0, 0 },
-    { 0x15e3, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x15e4, Ov002_ResolveCombinationAttack, func_ov002_021e8fcc, Ov002_CanActivateCombinationAttack, 0, func_ov002_0223f684 },
-    { 0x15e6, func_ov002_0221a404, 0, func_ov002_021ff400, func_ov002_021f49d0, func_ov002_0223fa20 },
-    { 0x15e7, func_ov002_02210104, 0, 0, func_ov002_021f5824, 0 },
-    { 0x15e8, Ov002_ResolveAnte, 0, func_ov002_0220378c, 0, 0 },
-    { 0x15e9, func_ov002_0222a960, func_ov002_021e97bc, func_ov002_021ff354, func_ov002_021f4a00, func_ov002_0223f684 },
-    { 0x15ea, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x15eb, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x15ed, func_ov002_02210810, Ov002_FitsSlotTributeDoll, func_ov002_02205f80, func_ov002_021f5180, 0 },
-    { 0x15ef, func_ov002_0222742c, func_ov002_021f192c, func_ov002_02206050, 0, 0 },
-    { 0x15f0, func_ov002_02222040, 0, Ov002_CanActivateThunderOfRuler, 0, 0 },
-    { 0x15f1, func_ov002_022101c4, 0, func_ov002_02200908, func_ov002_021f5824, 0 },
-    { 0x15f2, func_ov002_02220f00, 0, Ov002_CanActivateMeteorain, 0, 0 },
+    { 0x15a6, func_ov002_02215344, Ov002_FitsSlotOpposingFaceUpGroupEffect, Ov002_CanActivateWithDiscardCost, Ov002_StartDiscardCost, 0 },
+    { 0x15a7, func_ov002_022348dc, 0, Ov002_CanActivateReplyToEffectDamage, 0, 0 },
+    { 0x15a8, Ov002_ResolveDestroyTarget, Ov002_FitsSlotDestroyOtherCardTarget, Ov002_CanActivateWithDiscardCost, Ov002_StartDiscardCost, Ov002_ChooseFieldTarget },
+    { 0x15aa, Ov002_ResolveShuffleHandAndRedraw, 0, Ov002_CanActivateWithCardsInOpposingHand, 0, 0 },
+    { 0x15ab, func_ov002_022348dc, 0, Ov002_CanActivateReplyToEffectDamage, 0, 0 },
+    { 0x15ac, Ov002_ResolveReviveGraveTarget, 0, Ov002_CanActivateSpecialSummonFromList, 0, Ov002_ChooseListTarget },
+    { 0x15ad, func_ov002_0222623c, 0, Ov002_CanActivateNonAggressionArea, Ov002_StartDiscardCost, 0 },
+    { 0x15ae, Ov002_ResolveApplyCalculatedMonsterEffects, Ov002_FitsSlotOwnFaceUpGroupEffect, 0, 0, 0 },
+    { 0x15b5, Ov002_ResolveSummonFilteredDeckChoice, 0, Ov002_CanActivateRopeOfSpirit, Ov002_StartPayLifePoints, 0 },
+    { 0x15b8, Ov002_ResolveTemporarilyRemoveMonster, Ov002_FitsSlotOwnFaceUpMonsterTarget, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x15c6, func_ov002_02226860, 0, Ov002_CanActivateOnOpposingSummonWithSpace, 0, Ov002_ChooseStoreEventSlotCopy },
+    { 0x15c7, Ov002_ResolveApplyPlayerEffect, 0, Ov002_CanActivateWithDiscardCost, Ov002_StartDiscardCost, 0 },
+    { 0x15e1, Ov002_ResolveRitualSummon, 0, Ov002_CanActivateRitualSummon, 0, 0 },
+    { 0x15e3, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x15e4, Ov002_ResolveCombinationAttack, Ov002_FitsSlotFaceUpTargetByCardRule, Ov002_CanActivateCombinationAttack, 0, Ov002_ChooseFieldTarget },
+    { 0x15e6, Ov002_ResolveSummonAndLinkTarget, 0, Ov002_CanActivateSpecialSummonFromList, Ov002_StartPayLifePoints, Ov002_ChooseListTarget },
+    { 0x15e7, Ov002_ResolveLifePointChanges, 0, 0, Ov002_StartChooseEffectAndPayCost, 0 },
+    { 0x15e8, Ov002_ResolveAnte, 0, Ov002_CanActivateWithCardsInBothHands, 0, 0 },
+    { 0x15e9, Ov002_ResolveRemoveTargetFromPlay, Ov002_FitsSlotFaceUpMonsterTarget, Ov002_CanActivateWithDiscardCost, Ov002_StartDiscardCost, Ov002_ChooseFieldTarget },
+    { 0x15ea, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x15eb, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x15ed, Ov002_ResolveSpecialSummonFromHand, Ov002_FitsSlotTributeDoll, Ov002_CanActivateSummonByHandEntry, Ov002_StartChooseOneTribute, 0 },
+    { 0x15ef, Ov002_ResolveDestroyAndSendHandToGrave, Ov002_FitsSlotOpposingAffectedCard, Ov002_CanActivateWithThreeSpecificCards, 0, 0 },
+    { 0x15f0, Ov002_ResolveApplyTurnPlayerEffect, 0, Ov002_CanActivateThunderOfRuler, 0, 0 },
+    { 0x15f1, Ov002_ResolveNegateAndDestroyEffect, 0, Ov002_CanActivateSpellTrapResponse, Ov002_StartChooseEffectAndPayCost, 0 },
+    { 0x15f2, Ov002_ResolveApplyPlayerEffect, 0, Ov002_CanActivateMeteorain, 0, 0 },
     { 0x15f3, Ov002_ResolvePineappleBlast, 0, Ov002_CanActivatePineappleBlast, 0, 0 },
-    { 0x15f4, func_ov002_02210104, 0, Ov002_CanActivateSecretBarrel, 0, 0 },
-    { 0x15f5, func_ov002_022275b0, func_ov002_021eb300, func_ov002_0220623c, 0, func_ov002_0223f684 },
-    { 0x15f7, Ov002_ResolveFormationUnion, Ov002_FitsSlotFormationUnion, Ov002_CanActivateFormationUnion, func_ov002_021f5824, Ov002_ChooseFormationUnion },
-    { 0x15f8, func_ov002_02227b40, func_ov002_021ee81c, 0, 0, func_ov002_02242ea8 },
-    { 0x15ff, Ov002_ResolveDiffusionWaveMotion, func_ov002_021ed604, Ov002_CanActivateDiffusionWaveMotion, func_ov002_021f49d0, func_ov002_0223f684 },
+    { 0x15f4, Ov002_ResolveLifePointChanges, 0, Ov002_CanActivateSecretBarrel, 0, 0 },
+    { 0x15f5, Ov002_ResolveSummonUsingTargetStats, Ov002_FitsSlotOpposingFaceUpMonsterTarget, Ov002_CanActivateSummonOnOpposingTurn, 0, Ov002_ChooseFieldTarget },
+    { 0x15f7, Ov002_ResolveFormationUnion, Ov002_FitsSlotFormationUnion, Ov002_CanActivateFormationUnion, Ov002_StartChooseEffectAndPayCost, Ov002_ChooseFormationUnion },
+    { 0x15f8, func_ov002_02227b40, Ov002_FitsSlotOpposingSummonEvent, 0, 0, Ov002_ChooseMarkFittingSummonSlots },
+    { 0x15ff, Ov002_ResolveDiffusionWaveMotion, Ov002_FitsSlotOwnFaceUpTargetByCardRule, Ov002_CanActivateDiffusionWaveMotion, Ov002_StartPayLifePoints, Ov002_ChooseFieldTarget },
     { 0x1600, func_ov002_022245d8, 0, Ov002_CanActivateFiendsSanctuary, 0, 0 },
-    { 0x1624, Ov002_ResolvePitchBlackPowerStone, func_ov002_021f1bac, Ov002_CanActivatePitchBlackPowerStone, Ov002_StartPitchBlackPowerStone, Ov002_ChoosePitchBlackPowerStone },
-    { 0x1625, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x1626, func_ov002_022112f8, 0, Ov002_CanActivateGatherYourMind, Ov002_StartGatherYourMind, 0 },
-    { 0x1629, Ov002_ResolveEmblemOfDragonDestroyer, 0, func_ov002_022065a0, 0, 0 },
-    { 0x162a, func_ov002_02216a08, 0, func_ov002_02200908, 0, 0 },
-    { 0x162b, func_ov002_022101c4, 0, Ov002_CanActivateMyBodyAsAShield, func_ov002_021f49d0, 0 },
-    { 0x162c, func_ov002_02211824, 0, func_ov002_021ff690, 0, 0 },
-    { 0x162d, func_ov002_0220e75c, func_ov002_021f192c, Ov002_CanActivateMegaTonMagicalCannon, func_ov002_021f8348, 0 },
+    { 0x1624, Ov002_ResolvePitchBlackPowerStone, Ov002_FitsSlotSpellCounterTarget, Ov002_CanActivatePitchBlackPowerStone, Ov002_StartPitchBlackPowerStone, Ov002_ChoosePitchBlackPowerStone },
+    { 0x1625, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x1626, Ov002_ResolveAddDeckChoiceToHand, 0, Ov002_CanActivateGatherYourMind, Ov002_StartGatherYourMind, 0 },
+    { 0x1629, Ov002_ResolveEmblemOfDragonDestroyer, 0, Ov002_CanActivateWithDeckOrListEntry, 0, 0 },
+    { 0x162a, Ov002_ResolveBlockEffectAndApplyFollowUp, 0, Ov002_CanActivateSpellTrapResponse, 0, 0 },
+    { 0x162b, Ov002_ResolveNegateAndDestroyEffect, 0, Ov002_CanActivateMyBodyAsAShield, Ov002_StartPayLifePoints, 0 },
+    { 0x162c, Ov002_ResolveReorderDeckTop, 0, Ov002_CanActivateWithCardsInOwnDeck, 0, 0 },
+    { 0x162d, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotOpposingAffectedCard, Ov002_CanActivateMegaTonMagicalCannon, Ov002_StartChooseSpellCountersToSpend, 0 },
     { 0x162f, Ov002_ResolveExhaustingSpell, 0, Ov002_CanActivateExhaustingSpell, 0, 0 },
-    { 0x1630, func_ov002_0222a3e0, 0, Ov002_CanActivateHiddenBookOfSpell, 0, func_ov002_022414ec },
-    { 0x1631, func_ov002_02214720, 0, Ov002_CanActivateMiracleRestoring, func_ov002_021f8348, func_ov002_0223fa20 },
-    { 0x1633, func_ov002_0220e75c, func_ov002_021ef41c, 0, 0, 0 },
-    { 0x1634, func_ov002_022101c4, 0, func_ov002_02200908, func_ov002_021f8348, 0 },
-    { 0x1635, func_ov002_02218e7c, 0, func_ov002_02201f9c, 0, 0 },
-    { 0x1636, func_ov002_0222831c, 0, func_ov002_02206780, 0, 0 },
-    { 0x1638, func_ov002_02211708, 0, func_ov002_02206884, func_ov002_021f4a00, func_ov002_0223fa20 },
-    { 0x1659, func_ov002_02247b6c, 0, func_ov002_02247ad8, 0, 0 },
-    { 0x165a, func_ov002_02211b64, 0, func_ov002_02206954, 0, 0 },
-    { 0x165b, func_ov002_02210810, 0, Ov002_CanActivateContractWithExodia, 0, 0 },
-    { 0x165c, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x165d, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x165e, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x165f, func_ov002_0220e77c, func_ov002_021e8a18, func_ov002_02206a98, func_ov002_021f8490, func_ov002_0223fb48 },
-    { 0x1660, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x1661, func_ov002_0220e77c, func_ov002_021e8a18, func_ov002_02206a98, func_ov002_021f8490, func_ov002_0223fb48 },
-    { 0x1663, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x1664, Ov002_ResolveFairyOfTheSpring, 0, func_ov002_021ff500, 0, func_ov002_0223fa20 },
-    { 0x1665, func_ov002_0222118c, func_ov002_021efefc, 0, 0, 0 },
-    { 0x1668, Ov002_ResolveDifferentDimensionGate, func_ov002_021e9a44, func_ov002_02203330, 0, func_ov002_0224215c },
-    { 0x1669, Ov002_ResolveStaunchDefender, func_ov002_021f27b4, func_ov002_022016bc, 0, func_ov002_0223f684 },
+    { 0x1630, Ov002_ResolveShuffleGraveTargetsIntoDeck, 0, Ov002_CanActivateHiddenBookOfSpell, 0, Ov002_ChooseMultipleListTargets },
+    { 0x1631, Ov002_ResolveReviveGraveTarget, 0, Ov002_CanActivateMiracleRestoring, Ov002_StartChooseSpellCountersToSpend, Ov002_ChooseListTarget },
+    { 0x1633, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotCardAttachedToMonster, 0, 0, 0 },
+    { 0x1634, Ov002_ResolveNegateAndDestroyEffect, 0, Ov002_CanActivateSpellTrapResponse, Ov002_StartChooseSpellCountersToSpend, 0 },
+    { 0x1635, Ov002_ResolveFlipAndCountEffectMonsters, 0, Ov002_CanActivateRevealOrCountEffectMonsters, 0, 0 },
+    { 0x1636, Ov002_ResolvePlaceTrapAsMonster, 0, Ov002_CanActivateSummonTrapMonster, 0, 0 },
+    { 0x1638, Ov002_ResolveRecoverGraveTargets, 0, Ov002_CanActivateListWithDiscard, Ov002_StartDiscardCost, Ov002_ChooseListTarget },
+    { 0x1659, Ov002_ResolveRitualSummon, 0, Ov002_CanActivateRitualSummon, 0, 0 },
+    { 0x165a, Ov002_ResolveSummonNamedListChoice, 0, Ov002_CanActivateSummonWithPlayerMark, 0, 0 },
+    { 0x165b, Ov002_ResolveSpecialSummonFromHand, 0, Ov002_CanActivateContractWithExodia, 0, 0 },
+    { 0x165c, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x165d, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x165e, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x165f, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, Ov002_CanActivateWithHandSendCost, Ov002_StartSendHandCost, Ov002_ChooseEquipTarget },
+    { 0x1660, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x1661, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, Ov002_CanActivateWithHandSendCost, Ov002_StartSendHandCost, Ov002_ChooseEquipTarget },
+    { 0x1663, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x1664, Ov002_ResolveFairyOfTheSpring, 0, Ov002_CanActivateWithListableCard, 0, Ov002_ChooseListTarget },
+    { 0x1665, Ov002_ResolveDestroyAndCountForLifeChange, Ov002_FitsSlotAffectedToken, 0, 0, 0 },
+    { 0x1668, Ov002_ResolveDifferentDimensionGate, Ov002_FitsSlotMonsterTarget, Ov002_CanActivateWithTargetsOnBothSides, 0, Ov002_ChooseOneTargetEachSide },
+    { 0x1669, Ov002_ResolveStaunchDefender, Ov002_FitsSlotOwnFaceUpTargetByTypeOrId, Ov002_CanActivateOnOpposingAttack, 0, Ov002_ChooseFieldTarget },
     { 0x166a, Ov002_ResolveOjamaTrio, 0, Ov002_CanActivateOjamaTrio, 0, 0 },
-    { 0x166b, func_ov002_02223f18, 0, func_ov002_02204cb8, 0, 0 },
-    { 0x166c, Ov002_ResolveSkillDrain, 0, 0, func_ov002_021f49d0, 0 },
-    { 0x166d, func_ov002_0220e75c, func_ov002_021e9ac4, 0, 0, 0 },
-    { 0x166f, Ov002_ResolveSoulTaker, func_ov002_021eb300, 0, 0, func_ov002_0223f684 },
+    { 0x166b, Ov002_ResolveSendDeckChoiceToGrave, 0, Ov002_CanActivateWithCardsInOpposingDeck, 0, 0 },
+    { 0x166c, Ov002_ResolveSkillDrain, 0, 0, Ov002_StartPayLifePoints, 0 },
+    { 0x166d, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotFaceUpMonsterForMassDestruction, 0, 0, 0 },
+    { 0x166f, Ov002_ResolveSoulTaker, Ov002_FitsSlotOpposingFaceUpMonsterTarget, 0, 0, Ov002_ChooseFieldTarget },
     { 0x1678, Ov002_ResolveMagicalDimension, Ov002_FitsSlotMagicalDimension, Ov002_CanActivateMagicalDimension, 0, 0 },
-    { 0x1679, func_ov002_02229574, 0, Ov002_CanActivateJudgmentOfPharaoh, func_ov002_021f5824, 0 },
+    { 0x1679, Ov002_ResolveApplyOpponentEffectWithValue, 0, Ov002_CanActivateJudgmentOfPharaoh, Ov002_StartChooseEffectAndPayCost, 0 },
     { 0x167a, Ov002_ResolveYuJoFriendship, 0, 0, 0, 0 },
-    { 0x167b, Ov002_ResolveUnity, func_ov002_021efe44, 0, 0, func_ov002_0223f684 },
-    { 0x167d, func_ov002_02211b64, func_ov002_021ebc2c, func_ov002_02207b3c, func_ov002_021f52f0, 0 },
-    { 0x167e, func_ov002_02211b64, 0, func_ov002_02206d10, 0, 0 },
-    { 0x1697, func_ov002_02247b6c, 0, func_ov002_02247ad8, 0, 0 },
-    { 0x1698, func_ov002_02247b6c, 0, func_ov002_02247ad8, 0, 0 },
-    { 0x1699, func_ov002_02247b6c, 0, func_ov002_02247ad8, 0, 0 },
-    { 0x169a, func_ov002_0220e77c, func_ov002_021e8a18, func_ov002_02201474, 0, func_ov002_0223fb48 },
-    { 0x169b, func_ov002_0221669c, func_ov002_021eed74, func_ov002_022028ac, func_ov002_021f52f0, func_ov002_0223f684 },
-    { 0x169c, Ov002_ResolveFinalCountdown, 0, 0, func_ov002_021f49d0, 0 },
-    { 0x169e, func_ov002_02229ee8, 0, func_ov002_02206d10, 0, 0 },
-    { 0x169f, func_ov002_0220e988, 0, 0, 0, 0 },
-    { 0x16a0, func_ov002_02210104, func_ov002_021efa38, func_ov002_02202794, func_ov002_021f63e0, 0 },
+    { 0x167b, Ov002_ResolveUnity, Ov002_FitsSlotOwnFaceUpMonsterTarget, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x167d, Ov002_ResolveSummonNamedListChoice, Ov002_FitsSlotFaceUpTributeForSummon, Ov002_CanActivateSummonFromDeckOrList, Ov002_StartSelectAndTributeMonster, 0 },
+    { 0x167e, Ov002_ResolveSummonNamedListChoice, 0, Ov002_CanActivateSummonWithNamedAlly, 0, 0 },
+    { 0x1697, Ov002_ResolveRitualSummon, 0, Ov002_CanActivateRitualSummon, 0, 0 },
+    { 0x1698, Ov002_ResolveRitualSummon, 0, Ov002_CanActivateRitualSummon, 0, 0 },
+    { 0x1699, Ov002_ResolveRitualSummon, 0, Ov002_CanActivateRitualSummon, 0, 0 },
+    { 0x169a, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, Ov002_CanActivateWithFreeMonsterZone, 0, Ov002_ChooseEquipTarget },
+    { 0x169b, func_ov002_0221669c, Ov002_FitsSlotTributeOrFollowUpTarget, Ov002_CanActivateInMainPhaseOne, Ov002_StartSelectAndTributeMonster, Ov002_ChooseFieldTarget },
+    { 0x169c, Ov002_ResolveFinalCountdown, 0, 0, Ov002_StartPayLifePoints, 0 },
+    { 0x169e, Ov002_ResolveSummonDistinctDarkScorpions, 0, Ov002_CanActivateSummonWithNamedAlly, 0, 0 },
+    { 0x169f, Ov002_ResolveReplaceFieldSpell, 0, 0, 0, 0 },
+    { 0x16a0, Ov002_ResolveLifePointChanges, Ov002_FitsSlotOwnTokenOrSendableMonster, Ov002_CanActivateOutsideTag35, Ov002_StartSelectAndSendSlot, 0 },
     { 0x16a1, Ov002_ResolveFrozenSoul, 0, Ov002_CanActivateFrozenSoul, 0, 0 },
-    { 0x16a2, func_ov002_02212110, func_ov002_021ed604, 0, 0, func_ov002_0223f684 },
-    { 0x16a3, func_ov002_02215344, func_ov002_021ec82c, func_ov002_02206eb0, 0, 0 },
-    { 0x16a4, func_ov002_02214720, 0, func_ov002_021ff400, func_ov002_021f49d0, func_ov002_0223fa20 },
-    { 0x16a5, func_ov002_02220f00, 0, Ov002_CanActivateDiceReRoll, 0, 0 },
-    { 0x16a6, Ov002_ResolveSpellVanishing, 0, func_ov002_02200908, func_ov002_021f4a00, 0 },
-    { 0x16a7, func_ov002_0220e74c, Ov002_FitsSlotSakuretsuArmor, func_ov002_022016bc, 0, func_ov002_0223fd54 },
-    { 0x16a8, func_ov002_0222a3e0, 0, func_ov002_02206fe4, 0, func_ov002_022414ec },
-    { 0x16cc, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x16ce, func_ov002_0222aa84, func_ov002_021e8fcc, 0, 0, func_ov002_0223f684 },
-    { 0x16cf, func_ov002_0220e75c, func_ov002_021f192c, Ov002_CanActivateOjamaDeltaHurricane, 0, 0 },
-    { 0x16d1, func_ov002_0220e75c, func_ov002_021e961c, Ov002_CanActivateChaosEnd, 0, 0 },
-    { 0x16d2, func_ov002_0221074c, 0, Ov002_CanActivateChaosGreed, 0, 0 },
-    { 0x16d3, Ov002_ResolveDDDesignator, 0, func_ov002_0220378c, 0, func_ov002_02241a14 },
-    { 0x16d6, func_ov002_0222b030, 0, Ov002_CanActivatePrimalSeed, 0, func_ov002_022414ec },
-    { 0x16d7, func_ov002_0222118c, func_ov002_021efac8, 0, 0, 0 },
-    { 0x16d8, func_ov002_0222b0dc, 0, Ov002_CanActivateDimensionDistortion, 0, func_ov002_0223fa20 },
-    { 0x16d9, func_ov002_022260cc, 0, func_ov002_0220767c, 0, 0 },
+    { 0x16a2, Ov002_ResolveLinkTargetToSource, Ov002_FitsSlotOwnFaceUpTargetByCardRule, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x16a3, func_ov002_02215344, Ov002_FitsSlotOwnFaceUpGroupEffect, Ov002_CanActivateWithAllFiveDarkScorpions, 0, 0 },
+    { 0x16a4, Ov002_ResolveReviveGraveTarget, 0, Ov002_CanActivateSpecialSummonFromList, Ov002_StartPayLifePoints, Ov002_ChooseListTarget },
+    { 0x16a5, Ov002_ResolveApplyPlayerEffect, 0, Ov002_CanActivateDiceReRoll, 0, 0 },
+    { 0x16a6, Ov002_ResolveSpellVanishing, 0, Ov002_CanActivateSpellTrapResponse, Ov002_StartDiscardCost, 0 },
+    { 0x16a7, Ov002_ResolveDestroyTarget, Ov002_FitsSlotSakuretsuArmor, Ov002_CanActivateOnOpposingAttack, 0, func_ov002_0223fd54 },
+    { 0x16a8, Ov002_ResolveShuffleGraveTargetsIntoDeck, 0, func_ov002_02206fe4, 0, Ov002_ChooseMultipleListTargets },
+    { 0x16cc, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x16ce, Ov002_ResolveCalculateTargetStatEffect, Ov002_FitsSlotFaceUpTargetByCardRule, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x16cf, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotOpposingAffectedCard, Ov002_CanActivateOjamaDeltaHurricane, 0, 0 },
+    { 0x16d1, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotDestroyAllMonsters, Ov002_CanActivateChaosEnd, 0, 0 },
+    { 0x16d2, Ov002_ResolveDrawCards, 0, Ov002_CanActivateChaosGreed, 0, 0 },
+    { 0x16d3, Ov002_ResolveDDDesignator, 0, Ov002_CanActivateWithCardsInBothHands, 0, Ov002_ChooseDeclaredCardName },
+    { 0x16d6, Ov002_ResolveRecoverRemovedTargets, 0, Ov002_CanActivatePrimalSeed, 0, Ov002_ChooseMultipleListTargets },
+    { 0x16d7, Ov002_ResolveDestroyAndCountForLifeChange, Ov002_FitsSlotOwnAffectedMonster, 0, 0, 0 },
+    { 0x16d8, Ov002_ResolveSummonRemovedTarget, 0, Ov002_CanActivateDimensionDistortion, 0, Ov002_ChooseListTarget },
+    { 0x16d9, Ov002_ResolveShuffleHandAndRedraw, 0, Ov002_CanActivateWithOtherHandCard, 0, 0 },
     { 0x16db, Ov002_ResolveBigBurn, 0, Ov002_CanActivateBigBurn, 0, 0 },
-    { 0x16dc, func_ov002_02210104, 0, func_ov002_0220776c, 0, 0 },
-    { 0x16dd, Ov002_ResolveCursedSealOfTheForbiddenSpell, 0, func_ov002_02200908, Ov002_StartCursedSealOfTheForbiddenSpell, 0 },
+    { 0x16dc, Ov002_ResolveLifePointChanges, 0, Ov002_CanActivateWithRequiredGraveCount, 0, 0 },
+    { 0x16dd, Ov002_ResolveCursedSealOfTheForbiddenSpell, 0, Ov002_CanActivateSpellTrapResponse, Ov002_StartCursedSealOfTheForbiddenSpell, 0 },
     { 0x16df, Ov002_ResolveSpatialCollapse, 0, Ov002_CanActivateSpatialCollapse, 0, 0 },
-    { 0x16e0, Ov002_ResolveChainDisappearance, Ov002_FitsSlotChainDisappearance, 0, 0, func_ov002_02242ea8 },
-    { 0x16e1, func_ov002_0221af10, func_ov002_021e9e58, 0, 0, 0 },
-    { 0x16e2, Ov002_ResolveDarkMirrorForce, func_ov002_021efc64, func_ov002_022016bc, 0, 0 },
-    { 0x16e3, func_ov002_0222aa84, func_ov002_021efe44, func_ov002_022003c4, 0, func_ov002_0223f684 },
-    { 0x170f, func_ov002_0222118c, Ov002_FitsSlotGryphonsFeatherDuster, 0, 0, 0 },
-    { 0x1710, func_ov002_022158c0, 0, func_ov002_021ffb54, func_ov002_021f609c, 0 },
-    { 0x1711, func_ov002_02216180, Ov002_FitsSlotSmashingGround, 0, 0, 0 },
-    { 0x1712, Ov002_ResolveDimensionFusion, 0, Ov002_CanActivateDimensionFusion, func_ov002_021f49d0, 0 },
-    { 0x1713, func_ov002_02211b64, func_ov002_021ec520, func_ov002_02207b3c, func_ov002_021f52f0, 0 },
-    { 0x1714, func_ov002_02211708, 0, func_ov002_02203aec, 0, func_ov002_022414ec },
-    { 0x1715, func_ov002_02210810, func_ov002_021ec520, func_ov002_02205f80, func_ov002_021f52f0, 0 },
-    { 0x1716, func_ov002_02247b6c, 0, func_ov002_02247ad8, 0, 0 },
-    { 0x1717, Ov002_ResolveJadeInsectWhistle, 0, func_ov002_02204cb8, 0, 0 },
-    { 0x1718, func_ov002_0221b128, func_ov002_021efe44, 0, 0, func_ov002_0223f684 },
-    { 0x1719, func_ov002_02217888, 0, Ov002_CanActivateFiendsHandMirror, 0, func_ov002_02240f88 },
-    { 0x171a, func_ov002_02212b58, func_ov002_021e9a44, 0, 0, func_ov002_0223f684 },
+    { 0x16e0, Ov002_ResolveChainDisappearance, Ov002_FitsSlotChainDisappearance, 0, 0, Ov002_ChooseMarkFittingSummonSlots },
+    { 0x16e1, Ov002_ResolveSwitchFittingPositions, Ov002_FitsSlotFaceUpGroupEffect, 0, 0, 0 },
+    { 0x16e2, Ov002_ResolveDarkMirrorForce, Ov002_FitsSlotOpposingDefenceMonster, Ov002_CanActivateOnOpposingAttack, 0, 0 },
+    { 0x16e3, Ov002_ResolveCalculateTargetStatEffect, Ov002_FitsSlotOwnFaceUpMonsterTarget, Ov002_CanActivateWithCardsInOpposingHand, 0, Ov002_ChooseFieldTarget },
+    { 0x170f, Ov002_ResolveDestroyAndCountForLifeChange, Ov002_FitsSlotGryphonsFeatherDuster, 0, 0, 0 },
+    { 0x1710, Ov002_ResolveSummonSheepOrLambTokens, 0, Ov002_CanActivateSummonSheepOrLambTokens, func_ov002_021f609c, 0 },
+    { 0x1711, Ov002_ResolveDestroyByExtremeStat, Ov002_FitsSlotSmashingGround, 0, 0, 0 },
+    { 0x1712, Ov002_ResolveDimensionFusion, 0, Ov002_CanActivateDimensionFusion, Ov002_StartPayLifePoints, 0 },
+    { 0x1713, Ov002_ResolveSummonNamedListChoice, Ov002_FitsSlotTributeForSpecialSummon, Ov002_CanActivateSummonFromDeckOrList, Ov002_StartSelectAndTributeMonster, 0 },
+    { 0x1714, Ov002_ResolveRecoverGraveTargets, 0, Ov002_CanActivateWithTwoListableCards, 0, Ov002_ChooseMultipleListTargets },
+    { 0x1715, Ov002_ResolveSpecialSummonFromHand, Ov002_FitsSlotTributeForSpecialSummon, Ov002_CanActivateSummonByHandEntry, Ov002_StartSelectAndTributeMonster, 0 },
+    { 0x1716, Ov002_ResolveRitualSummon, 0, Ov002_CanActivateRitualSummon, 0, 0 },
+    { 0x1717, Ov002_ResolveJadeInsectWhistle, 0, Ov002_CanActivateWithCardsInOpposingDeck, 0, 0 },
+    { 0x1718, Ov002_ResolveDestroyAndDamageBoth, Ov002_FitsSlotOwnFaceUpMonsterTarget, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x1719, Ov002_ResolveRedirectEffectTarget, 0, Ov002_CanActivateFiendsHandMirror, 0, Ov002_ChooseReplacementEffectTarget },
+    { 0x171a, Ov002_ResolveReturnTargetToHand, Ov002_FitsSlotMonsterTarget, 0, 0, Ov002_ChooseFieldTarget },
     { 0x171b, Ov002_ResolveAHeroEmerges, 0, Ov002_CanActivateAHeroEmerges, 0, 0 },
     { 0x171c, Ov002_ResolveSelfDestructButton, 0, Ov002_CanActivateSelfDestructButton, 0, 0 },
-    { 0x171f, 0, 0, 0, 0, func_ov002_022437b4 },
-    { 0x1721, func_ov002_022101c4, 0, func_ov002_02200908, 0, 0 },
-    { 0x172f, func_ov002_0222831c, 0, func_ov002_02206780, 0, 0 },
-    { 0x1739, Ov002_ResolveSixthSense, 0, func_ov002_021ff690, 0, 0 },
-    { 0x1759, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x175a, func_ov002_02210104, 0, func_ov002_021ff668, Ov002_StartMystikWok, 0 },
-    { 0x175b, Ov002_ResolveBurstStreamOfDestruction, func_ov002_021e96a0, func_ov002_02208118, 0, 0 },
-    { 0x175c, Ov002_ResolveMonsterGate, 0, Ov002_CanActivateMonsterGate, func_ov002_021f5180, 0 },
-    { 0x175e, func_ov002_0220e988, 0, 0, 0, 0 },
+    { 0x171f, 0, 0, 0, 0, Ov002_ChooseAttribute },
+    { 0x1721, Ov002_ResolveNegateAndDestroyEffect, 0, Ov002_CanActivateSpellTrapResponse, 0, 0 },
+    { 0x172f, Ov002_ResolvePlaceTrapAsMonster, 0, Ov002_CanActivateSummonTrapMonster, 0, 0 },
+    { 0x1739, Ov002_ResolveSixthSense, 0, Ov002_CanActivateWithCardsInOwnDeck, 0, 0 },
+    { 0x1759, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x175a, Ov002_ResolveLifePointChanges, 0, Ov002_CanActivateWithTributableMonster, Ov002_StartMystikWok, 0 },
+    { 0x175b, Ov002_ResolveBurstStreamOfDestruction, Ov002_FitsSlotDestroyOpposingMonsters, Ov002_CanActivateWithUnmarkedNamedDragon, 0, 0 },
+    { 0x175c, Ov002_ResolveMonsterGate, 0, Ov002_CanActivateMonsterGate, Ov002_StartChooseOneTribute, 0 },
+    { 0x175e, Ov002_ResolveReplaceFieldSpell, 0, 0, 0, 0 },
     { 0x175f, Ov002_ResolveEarthquake, Ov002_FitsSlotEarthquake, 0, 0, 0 },
-    { 0x1760, 0, 0, func_ov002_0220bd20, 0, 0 },
-    { 0x1761, func_ov002_02210104, 0, 0, 0, 0 },
-    { 0x1763, func_ov002_0221669c, func_ov002_021e97bc, 0, 0, func_ov002_0223f684 },
-    { 0x1764, Ov002_ResolveLightOfJudgment, func_ov002_021f192c, Ov002_CanActivateLightOfJudgment, func_ov002_021f8fc0, 0 },
-    { 0x1765, 0, 0, func_ov002_0220bd20, 0, 0 },
+    { 0x1760, 0, 0, Ov002_CanActivateWithRequiredFaceUpAlly, 0, 0 },
+    { 0x1761, Ov002_ResolveLifePointChanges, 0, 0, 0, 0 },
+    { 0x1763, func_ov002_0221669c, Ov002_FitsSlotFaceUpMonsterTarget, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x1764, Ov002_ResolveLightOfJudgment, Ov002_FitsSlotOpposingAffectedCard, Ov002_CanActivateLightOfJudgment, Ov002_StartChooseAndDiscardHandCard, 0 },
+    { 0x1765, 0, 0, Ov002_CanActivateWithRequiredFaceUpAlly, 0, 0 },
     { 0x1766, 0, 0, 0, Ov002_StartWallOfRevealingLight, 0 },
-    { 0x1767, func_ov002_02210104, 0, Ov002_CanActivateSolarRay, 0, 0 },
-    { 0x1768, Ov002_ResolveNinjitsuArtOfTransformation, func_ov002_021ebc2c, Ov002_CanActivateNinjitsuArtOfTransformation, func_ov002_021f52f0, 0 },
+    { 0x1767, Ov002_ResolveLifePointChanges, 0, Ov002_CanActivateSolarRay, 0, 0 },
+    { 0x1768, Ov002_ResolveNinjitsuArtOfTransformation, Ov002_FitsSlotFaceUpTributeForSummon, Ov002_CanActivateNinjitsuArtOfTransformation, Ov002_StartSelectAndTributeMonster, 0 },
     { 0x1769, Ov002_ResolveBeckoningLight, 0, Ov002_CanActivateBeckoningLight, 0, 0 },
-    { 0x176a, func_ov002_0221aa28, 0, func_ov002_02200310, 0, func_ov002_0223fd54 },
-    { 0x176b, func_ov002_022101c4, 0, func_ov002_02200908, 0, 0 },
-    { 0x1773, func_ov002_0220e74c, func_ov002_021ef5a0, 0, 0, func_ov002_0223f684 },
-    { 0x1776, func_ov002_0221074c, Ov002_FitsSlotCorpseOfYataGarasu, Ov002_CanActivateCorpseOfYataGarasu, func_ov002_021f5824, 0 },
+    { 0x176a, Ov002_ResolveUseAttackerAttackForLifePoints, 0, Ov002_CanActivateTargetAttacker, 0, func_ov002_0223fd54 },
+    { 0x176b, Ov002_ResolveNegateAndDestroyEffect, 0, Ov002_CanActivateSpellTrapResponse, 0, 0 },
+    { 0x1773, Ov002_ResolveDestroyTarget, Ov002_FitsSlotDestroyDefenceMonster, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x1776, Ov002_ResolveDrawCards, Ov002_FitsSlotCorpseOfYataGarasu, Ov002_CanActivateCorpseOfYataGarasu, Ov002_StartChooseEffectAndPayCost, 0 },
     { 0x177a, func_ov002_02220b78, 0, Ov002_CanActivateEarthboundSpiritsInvitation, 0, 0 },
-    { 0x179e, func_ov002_0220e75c, func_ov002_021edf2c, func_ov002_021ff354, func_ov002_021f4a00, 0 },
-    { 0x179f, func_ov002_0222e404, func_ov002_021ed604, Ov002_CanActivateOrderToCharge, 0, func_ov002_0223f684 },
-    { 0x17a0, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, Ov002_ChooseSwordOfTheSoulEater },
-    { 0x17a2, func_ov002_0222d1a0, 0, func_ov002_021ff500, 0, func_ov002_0223fa20 },
+    { 0x179e, Ov002_ResolveDestroyFittingSlots, func_ov002_021edf2c, Ov002_CanActivateWithDiscardCost, Ov002_StartDiscardCost, 0 },
+    { 0x179f, Ov002_ResolveTributeTargetThenDestroy, Ov002_FitsSlotOwnFaceUpTargetByCardRule, Ov002_CanActivateOrderToCharge, 0, Ov002_ChooseFieldTarget },
+    { 0x17a0, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseSwordOfTheSoulEater },
+    { 0x17a2, Ov002_ResolveReturnGraveChoiceToDeck, 0, Ov002_CanActivateWithListableCard, 0, Ov002_ChooseListTarget },
     { 0x17a5, Ov002_ResolveCard7, Ov002_FitsSlotCard7, Ov002_CanActivateCard7, 0, 0 },
-    { 0x17a7, Ov002_ResolveEnchantingFittingRoom, 0, Ov002_CanActivateEnchantingFittingRoom, func_ov002_021f49d0, 0 },
+    { 0x17a7, Ov002_ResolveEnchantingFittingRoom, 0, Ov002_CanActivateEnchantingFittingRoom, Ov002_StartPayLifePoints, 0 },
     { 0x17a8, Ov002_ResolveTheLawOfTheNormal, Ov002_FitsSlotTheLawOfTheNormal, Ov002_CanActivateTheLawOfTheNormal, 0, 0 },
-    { 0x17a9, func_ov002_0220e75c, func_ov002_021eb8c8, func_ov002_022032f0, 0, 0 },
-    { 0x17aa, func_ov002_02215344, Ov002_FitsSlotDeltaAttacker, func_ov002_022028ac, 0, 0 },
-    { 0x17ab, func_ov002_0222daa4, func_ov002_021ec82c, 0, 0, 0 },
-    { 0x17ac, func_ov002_0222daa4, func_ov002_021ec82c, 0, 0, 0 },
-    { 0x17ad, 0, 0, func_ov002_02257454, 0, 0 },
-    { 0x17ae, 0, 0, func_ov002_02257454, 0, 0 },
-    { 0x17b0, Ov002_ResolveDoraOfFate, func_ov002_021f2478, Ov002_CanActivateDoraOfFate, 0, func_ov002_0223f684 },
-    { 0x17b3, Ov002_ResolveCurseOfAnubis, func_ov002_021e9e58, 0, 0, 0 },
+    { 0x17a9, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotDestroyOpposingSpellTraps, Ov002_CanActivateWithDarkMagician, 0, 0 },
+    { 0x17aa, func_ov002_02215344, Ov002_FitsSlotDeltaAttacker, Ov002_CanActivateInMainPhaseOne, 0, 0 },
+    { 0x17ab, func_ov002_0222daa4, Ov002_FitsSlotOwnFaceUpGroupEffect, 0, 0, 0 },
+    { 0x17ac, func_ov002_0222daa4, Ov002_FitsSlotOwnFaceUpGroupEffect, 0, 0, 0 },
+    { 0x17ad, 0, 0, Ov002_CanActivateNever, 0, 0 },
+    { 0x17ae, 0, 0, Ov002_CanActivateNever, 0, 0 },
+    { 0x17b0, Ov002_ResolveDoraOfFate, Ov002_FitsSlotOpposingTargetByLevelOrCounter, Ov002_CanActivateDoraOfFate, 0, Ov002_ChooseFieldTarget },
+    { 0x17b3, Ov002_ResolveCurseOfAnubis, Ov002_FitsSlotFaceUpGroupEffect, 0, 0, 0 },
     { 0x17b4, Ov002_ResolveDesertSunlight, Ov002_FitsSlotDesertSunlight, 0, 0, 0 },
-    { 0x17b7, func_ov002_0221a404, 0, func_ov002_021ff400, 0, func_ov002_0223fa20 },
-    { 0x17b8, func_ov002_0222e404, func_ov002_021ed604, Ov002_CanActivateOrderToSmash, 0, func_ov002_0223f684 },
-    { 0x17be, func_ov002_0222e720, 0, func_ov002_021ff400, func_ov002_021f49d0, 0 },
+    { 0x17b7, Ov002_ResolveSummonAndLinkTarget, 0, Ov002_CanActivateSpecialSummonFromList, 0, Ov002_ChooseListTarget },
+    { 0x17b8, Ov002_ResolveTributeTargetThenDestroy, Ov002_FitsSlotOwnFaceUpTargetByCardRule, Ov002_CanActivateOrderToSmash, 0, Ov002_ChooseFieldTarget },
+    { 0x17be, Ov002_ResolveSummonMultipleListChoices, 0, Ov002_CanActivateSpecialSummonFromList, Ov002_StartPayLifePoints, 0 },
     { 0x17ca, Ov002_ResolveInfernoTempest, 0, Ov002_CanActivateInfernoTempest, 0, 0 },
-    { 0x17f1, func_ov002_02211708, 0, func_ov002_02203aec, 0, func_ov002_022414ec },
-    { 0x17f2, func_ov002_02216180, Ov002_FitsSlotHammerShot, 0, 0, 0 },
-    { 0x17f3, func_ov002_022260cc, 0, Ov002_CanActivateMindWipe, 0, 0 },
-    { 0x17f4, Ov002_ResolveAbyssalDesignator, 0, Ov002_CanActivateAbyssalDesignator, func_ov002_021f49d0, Ov002_ChooseAbyssalDesignator },
-    { 0x17f5, func_ov002_02211b64, Ov002_FitsSlotLevelUp, Ov002_CanActivateLevelUp, func_ov002_021f63e0, 0 },
-    { 0x17f6, Ov002_ResolveInfernoFireBlast, func_ov002_021ed604, func_ov002_02208118, 0, func_ov002_0223f684 },
-    { 0x17f7, func_ov002_0222a3e0, 0, func_ov002_02206fe4, 0, func_ov002_022414ec },
-    { 0x17f9, Ov002_ResolveBigWaveSmallWave, func_ov002_021ec82c, 0, 0, 0 },
-    { 0x17fa, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x17fb, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x17fc, func_ov002_0222f2b0, func_ov002_021f09e8, Ov002_CanActivateTaunt, 0, func_ov002_0223f684 },
-    { 0x17fd, func_ov002_02222040, 0, func_ov002_0220a148, 0, 0 },
-    { 0x17ff, func_ov002_02212110, func_ov002_021ed604, 0, 0, func_ov002_0223f684 },
+    { 0x17f1, Ov002_ResolveRecoverGraveTargets, 0, Ov002_CanActivateWithTwoListableCards, 0, Ov002_ChooseMultipleListTargets },
+    { 0x17f2, Ov002_ResolveDestroyByExtremeStat, Ov002_FitsSlotHammerShot, 0, 0, 0 },
+    { 0x17f3, Ov002_ResolveShuffleHandAndRedraw, 0, Ov002_CanActivateMindWipe, 0, 0 },
+    { 0x17f4, Ov002_ResolveAbyssalDesignator, 0, Ov002_CanActivateAbyssalDesignator, Ov002_StartPayLifePoints, Ov002_ChooseAbyssalDesignator },
+    { 0x17f5, Ov002_ResolveSummonNamedListChoice, Ov002_FitsSlotLevelUp, Ov002_CanActivateLevelUp, Ov002_StartSelectAndSendSlot, 0 },
+    { 0x17f6, Ov002_ResolveInfernoFireBlast, Ov002_FitsSlotOwnFaceUpTargetByCardRule, Ov002_CanActivateWithUnmarkedNamedDragon, 0, Ov002_ChooseFieldTarget },
+    { 0x17f7, Ov002_ResolveShuffleGraveTargetsIntoDeck, 0, func_ov002_02206fe4, 0, Ov002_ChooseMultipleListTargets },
+    { 0x17f9, Ov002_ResolveBigWaveSmallWave, Ov002_FitsSlotOwnFaceUpGroupEffect, 0, 0, 0 },
+    { 0x17fa, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x17fb, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x17fc, func_ov002_0222f2b0, Ov002_FitsSlotTargetableOwnMonster, Ov002_CanActivateTaunt, 0, Ov002_ChooseFieldTarget },
+    { 0x17fd, Ov002_ResolveApplyTurnPlayerEffect, 0, Ov002_CanActivateDuringEnemyTurnThroughBattle, 0, 0 },
+    { 0x17ff, Ov002_ResolveLinkTargetToSource, Ov002_FitsSlotOwnFaceUpTargetByCardRule, 0, 0, Ov002_ChooseFieldTarget },
     { 0x1801, Ov002_ResolveHeavySlump, 0, Ov002_CanActivateHeavySlump, 0, 0 },
-    { 0x1803, func_ov002_0222f43c, 0, func_ov002_0220378c, 0, func_ov002_02241a14 },
-    { 0x1804, func_ov002_02210104, 0, Ov002_CanActivateCemetaryBomb, 0, func_ov002_0223fd2c },
-    { 0x1805, func_ov002_02220f00, 0, func_ov002_021ff354, func_ov002_021f4a00, 0 },
-    { 0x1809, func_ov002_0222831c, 0, func_ov002_02206780, 0, 0 },
-    { 0x180e, func_ov002_0221c9a4, func_ov002_021f0a54, Ov002_CanActivateTrickysMagic4, func_ov002_021f63e0, 0 },
-    { 0x180f, func_ov002_02212110, func_ov002_021ec094, 0, 0, func_ov002_0223f684 },
-    { 0x1811, Ov002_ResolveSealedGoldCoffer, 0, func_ov002_021ff690, 0, 0 },
+    { 0x1803, Ov002_ResolveDiscardDeclaredNameOrRandom, 0, Ov002_CanActivateWithCardsInBothHands, 0, Ov002_ChooseDeclaredCardName },
+    { 0x1804, Ov002_ResolveLifePointChanges, 0, Ov002_CanActivateCemetaryBomb, 0, Ov002_ChooseOpponent },
+    { 0x1805, Ov002_ResolveApplyPlayerEffect, 0, Ov002_CanActivateWithDiscardCost, Ov002_StartDiscardCost, 0 },
+    { 0x1809, Ov002_ResolvePlaceTrapAsMonster, 0, Ov002_CanActivateSummonTrapMonster, 0, 0 },
+    { 0x180e, func_ov002_0221c9a4, Ov002_FitsSlotOwnFaceUpMonsterByRule, Ov002_CanActivateTrickysMagic4, Ov002_StartSelectAndSendSlot, 0 },
+    { 0x180f, Ov002_ResolveLinkTargetToSource, Ov002_FitsSlotTargetableFaceUpMonster, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x1811, Ov002_ResolveSealedGoldCoffer, 0, Ov002_CanActivateWithCardsInOwnDeck, 0, 0 },
     { 0x1818, Ov002_ResolveMagiciansCircle, 0, Ov002_CanActivateMagiciansCircle, 0, 0 },
-    { 0x1819, Ov002_ResolveMagiciansUnite, func_ov002_021ed604, Ov002_CanActivateMagiciansUnite, 0, func_ov002_0223f684 },
-    { 0x183e, Ov002_ResolveSerialSpell, Ov002_FitsSlotSerialSpell, Ov002_CanActivateSerialSpell, func_ov002_021f9bd0, func_ov002_02244064 },
-    { 0x183f, func_ov002_0220e988, 0, 0, 0, 0 },
-    { 0x1840, Ov002_ResolveTriangleEcstasySpark, func_ov002_021e9e58, 0, 0, 0 },
-    { 0x1841, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x1842, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x1844, Ov002_ResolveBackToSquareOne, func_ov002_021e9a44, func_ov002_021ff354, func_ov002_021f4a00, func_ov002_0223f684 },
-    { 0x1845, func_ov002_02211708, 0, func_ov002_02206884, func_ov002_021f4a00, func_ov002_0223fa20 },
-    { 0x1846, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x1848, func_ov002_0220e75c, Ov002_FitsSlotMaliceDispersion, func_ov002_021ff354, func_ov002_021f4a00, 0 },
-    { 0x1849, func_ov002_022304d4, 0, Ov002_CanActivateDivineWrath, func_ov002_021f4a00, 0 },
-    { 0x184a, Ov002_ResolveXingZhenHu, Ov002_FitsSlotXingZhenHu, Ov002_CanActivateXingZhenHu, 0, func_ov002_0223fdb4 },
-    { 0x184b, func_ov002_02212110, func_ov002_021eae2c, 0, 0, func_ov002_0223f684 },
-    { 0x184c, func_ov002_02211824, 0, func_ov002_021ff690, 0, 0 },
-    { 0x184d, func_ov002_0221716c, Ov002_FitsSlotMindHaxorz, Ov002_CanActivateMindHaxorz, func_ov002_021f49d0, 0 },
+    { 0x1819, Ov002_ResolveMagiciansUnite, Ov002_FitsSlotOwnFaceUpTargetByCardRule, Ov002_CanActivateMagiciansUnite, 0, Ov002_ChooseFieldTarget },
+    { 0x183e, Ov002_ResolveSerialSpell, Ov002_FitsSlotSerialSpell, Ov002_CanActivateSerialSpell, Ov002_StartSerialSpell, Ov002_ChooseCopiedSpellTargets },
+    { 0x183f, Ov002_ResolveReplaceFieldSpell, 0, 0, 0, 0 },
+    { 0x1840, Ov002_ResolveTriangleEcstasySpark, Ov002_FitsSlotFaceUpGroupEffect, 0, 0, 0 },
+    { 0x1841, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x1842, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x1844, Ov002_ResolveBackToSquareOne, Ov002_FitsSlotMonsterTarget, Ov002_CanActivateWithDiscardCost, Ov002_StartDiscardCost, Ov002_ChooseFieldTarget },
+    { 0x1845, Ov002_ResolveRecoverGraveTargets, 0, Ov002_CanActivateListWithDiscard, Ov002_StartDiscardCost, Ov002_ChooseListTarget },
+    { 0x1846, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x1848, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotMaliceDispersion, Ov002_CanActivateWithDiscardCost, Ov002_StartDiscardCost, 0 },
+    { 0x1849, Ov002_ResolveNegateAndDestroyAcrossAreas, 0, Ov002_CanActivateDivineWrath, Ov002_StartDiscardCost, 0 },
+    { 0x184a, Ov002_ResolveXingZhenHu, Ov002_FitsSlotXingZhenHu, Ov002_CanActivateXingZhenHu, 0, Ov002_ChooseDistinctFieldTargets },
+    { 0x184b, Ov002_ResolveLinkTargetToSource, Ov002_FitsSlotLowAtkSummonOrMachine, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x184c, Ov002_ResolveReorderDeckTop, 0, Ov002_CanActivateWithCardsInOwnDeck, 0, 0 },
+    { 0x184d, Ov002_ResolveRevealHiddenCards, Ov002_FitsSlotMindHaxorz, Ov002_CanActivateMindHaxorz, Ov002_StartPayLifePoints, 0 },
     { 0x184e, Ov002_ResolveFuhRinKaZan, 0, Ov002_CanActivateFuhRinKaZan, 0, 0 },
-    { 0x1850, func_ov002_02220f00, 0, 0, 0, 0 },
-    { 0x1851, func_ov002_0220e75c, Ov002_FitsSlotSpellPurification, func_ov002_021ff354, func_ov002_021f4a00, 0 },
+    { 0x1850, Ov002_ResolveApplyPlayerEffect, 0, 0, 0, 0 },
+    { 0x1851, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotSpellPurification, Ov002_CanActivateWithDiscardCost, Ov002_StartDiscardCost, 0 },
     { 0x1852, func_ov002_02224c18, 0, Ov002_CanActivateAstralBarrier, 0, 0 },
-    { 0x1853, Ov002_ResolveCoveringFire, Ov002_FitsSlotCoveringFire, Ov002_CanActivateCoveringFire, 0, func_ov002_0223f684 },
+    { 0x1853, Ov002_ResolveCoveringFire, Ov002_FitsSlotCoveringFire, Ov002_CanActivateCoveringFire, 0, Ov002_ChooseFieldTarget },
     { 0x1857, Ov002_ResolveOwnersSeal, Ov002_FitsSlotOwnersSeal, 0, 0, 0 },
-    { 0x187a, func_ov002_0222d1a0, 0, func_ov002_02206884, func_ov002_021f4a00, func_ov002_0223fa20 },
-    { 0x187c, Ov002_ResolveSwordsOfConcealingLight, Ov002_FitsSlotSwordsOfConcealingLight, func_ov002_0225745c, 0, 0 },
-    { 0x187e, func_ov002_02211b64, func_ov002_021ec520, func_ov002_02207b3c, func_ov002_021f52f0, 0 },
-    { 0x187f, func_ov002_0220e988, 0, 0, 0, 0 },
-    { 0x1880, func_ov002_0221a404, 0, func_ov002_021ff400, func_ov002_021f49d0, func_ov002_0223fa20 },
-    { 0x1881, func_ov002_0221a404, 0, func_ov002_021ff400, func_ov002_021f49d0, func_ov002_0223fa20 },
-    { 0x1882, func_ov002_0221d0d8, func_ov002_021ec82c, 0, 0, 0 },
-    { 0x1883, func_ov002_02220b78, 0, func_ov002_02203cb4, 0, 0 },
-    { 0x1885, Ov002_ResolvePenaltyGame, 0, Ov002_CanActivatePenaltyGame, func_ov002_021f5824, 0 },
-    { 0x1886, func_ov002_02222040, 0, func_ov002_0220a148, 0, 0 },
-    { 0x1887, func_ov002_0223163c, func_ov002_021f16d4, func_ov002_021ff354, func_ov002_021f4a00, func_ov002_0223f684 },
-    { 0x1888, func_ov002_022316a8, 0, Ov002_CanActivateGoodGoblinHousekeeping, 0, 0 },
-    { 0x1889, Ov002_ResolveBeastSoulSwap, func_ov002_021ed604, 0, 0, func_ov002_0223f684 },
-    { 0x188a, Ov002_ResolveAssaultOnGHQ, func_ov002_021f0954, 0, 0, func_ov002_0223f684 },
-    { 0x188b, func_ov002_02210104, 0, Ov002_CanActivateDDDynamite, 0, func_ov002_0223fd2c },
-    { 0x188c, func_ov002_0221365c, func_ov002_021ea390, 0, func_ov002_021f52f0, 0 },
-    { 0x188d, func_ov002_0220e75c, func_ov002_021f192c, Ov002_CanActivateElementalBurst, Ov002_StartElementalBurst, 0 },
-    { 0x188e, func_ov002_02218764, 0, func_ov002_021ff354, func_ov002_021f4a00, 0 },
-    { 0x1890, func_ov002_0222aa84, func_ov002_021ed604, func_ov002_022028ac, 0, func_ov002_0223f684 },
-    { 0x1893, func_ov002_0221669c, func_ov002_021ed604, Ov002_CanActivateOverpoweringEye, 0, func_ov002_0223f684 },
-    { 0x18ca, func_ov002_0222aa84, Ov002_FitsSlotGiftOfTheMartyr, func_ov002_02202794, func_ov002_021f63e0, func_ov002_0223f684 },
-    { 0x18cb, func_ov002_0221669c, func_ov002_021ed604, Ov002_CanActivateDoubleAttack, func_ov002_021f8fc0, func_ov002_0223f684 },
-    { 0x18cc, func_ov002_02214720, 0, func_ov002_021ff400, func_ov002_021f49d0, func_ov002_0223fa20 },
-    { 0x18cd, func_ov002_02215344, func_ov002_021ec82c, 0, 0, 0 },
-    { 0x18ce, func_ov002_02247b6c, 0, func_ov002_02247ad8, 0, 0 },
-    { 0x18cf, func_ov002_02247b6c, 0, func_ov002_02247ad8, 0, 0 },
-    { 0x18d0, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x18d1, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x18d3, func_ov002_02212110, func_ov002_021f09e8, 0, 0, func_ov002_0223f684 },
-    { 0x18d4, func_ov002_02211b64, 0, func_ov002_0220a868, 0, 0 },
+    { 0x187a, Ov002_ResolveReturnGraveChoiceToDeck, 0, Ov002_CanActivateListWithDiscard, Ov002_StartDiscardCost, Ov002_ChooseListTarget },
+    { 0x187c, Ov002_ResolveSwordsOfConcealingLight, Ov002_FitsSlotSwordsOfConcealingLight, Ov002_CanActivateWithoutSlotCheck, 0, 0 },
+    { 0x187e, Ov002_ResolveSummonNamedListChoice, Ov002_FitsSlotTributeForSpecialSummon, Ov002_CanActivateSummonFromDeckOrList, Ov002_StartSelectAndTributeMonster, 0 },
+    { 0x187f, Ov002_ResolveReplaceFieldSpell, 0, 0, 0, 0 },
+    { 0x1880, Ov002_ResolveSummonAndLinkTarget, 0, Ov002_CanActivateSpecialSummonFromList, Ov002_StartPayLifePoints, Ov002_ChooseListTarget },
+    { 0x1881, Ov002_ResolveSummonAndLinkTarget, 0, Ov002_CanActivateSpecialSummonFromList, Ov002_StartPayLifePoints, Ov002_ChooseListTarget },
+    { 0x1882, Ov002_ResolveApplyCalculatedMonsterEffects, Ov002_FitsSlotOwnFaceUpGroupEffect, 0, 0, 0 },
+    { 0x1883, func_ov002_02220b78, 0, Ov002_CanActivateOnDefenceExceedingAttack, 0, 0 },
+    { 0x1885, Ov002_ResolvePenaltyGame, 0, Ov002_CanActivatePenaltyGame, Ov002_StartChooseEffectAndPayCost, 0 },
+    { 0x1886, Ov002_ResolveApplyTurnPlayerEffect, 0, Ov002_CanActivateDuringEnemyTurnThroughBattle, 0, 0 },
+    { 0x1887, Ov002_ResolveReturnTargetToDeck, Ov002_FitsSlotOpposingCardTarget, Ov002_CanActivateWithDiscardCost, Ov002_StartDiscardCost, Ov002_ChooseFieldTarget },
+    { 0x1888, Ov002_ResolveDrawThenReturnHandCard, 0, Ov002_CanActivateGoodGoblinHousekeeping, 0, 0 },
+    { 0x1889, Ov002_ResolveBeastSoulSwap, Ov002_FitsSlotOwnFaceUpTargetByCardRule, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x188a, Ov002_ResolveAssaultOnGHQ, Ov002_FitsSlotOwnMonsterTarget, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x188b, Ov002_ResolveLifePointChanges, 0, Ov002_CanActivateDDDynamite, 0, Ov002_ChooseOpponent },
+    { 0x188c, func_ov002_0221365c, Ov002_FitsSlotTributeByStats, 0, Ov002_StartSelectAndTributeMonster, 0 },
+    { 0x188d, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotOpposingAffectedCard, Ov002_CanActivateElementalBurst, Ov002_StartElementalBurst, 0 },
+    { 0x188e, Ov002_ResolveApplyPlayerZeroEffect, 0, Ov002_CanActivateWithDiscardCost, Ov002_StartDiscardCost, 0 },
+    { 0x1890, Ov002_ResolveCalculateTargetStatEffect, Ov002_FitsSlotOwnFaceUpTargetByCardRule, Ov002_CanActivateInMainPhaseOne, 0, Ov002_ChooseFieldTarget },
+    { 0x1893, func_ov002_0221669c, Ov002_FitsSlotOwnFaceUpTargetByCardRule, Ov002_CanActivateOverpoweringEye, 0, Ov002_ChooseFieldTarget },
+    { 0x18ca, Ov002_ResolveCalculateTargetStatEffect, Ov002_FitsSlotGiftOfTheMartyr, Ov002_CanActivateOutsideTag35, Ov002_StartSelectAndSendSlot, Ov002_ChooseFieldTarget },
+    { 0x18cb, func_ov002_0221669c, Ov002_FitsSlotOwnFaceUpTargetByCardRule, Ov002_CanActivateDoubleAttack, Ov002_StartChooseAndDiscardHandCard, Ov002_ChooseFieldTarget },
+    { 0x18cc, Ov002_ResolveReviveGraveTarget, 0, Ov002_CanActivateSpecialSummonFromList, Ov002_StartPayLifePoints, Ov002_ChooseListTarget },
+    { 0x18cd, func_ov002_02215344, Ov002_FitsSlotOwnFaceUpGroupEffect, 0, 0, 0 },
+    { 0x18ce, Ov002_ResolveRitualSummon, 0, Ov002_CanActivateRitualSummon, 0, 0 },
+    { 0x18cf, Ov002_ResolveRitualSummon, 0, Ov002_CanActivateRitualSummon, 0, 0 },
+    { 0x18d0, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x18d1, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x18d3, Ov002_ResolveLinkTargetToSource, Ov002_FitsSlotTargetableOwnMonster, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x18d4, Ov002_ResolveSummonNamedListChoice, 0, Ov002_CanActivateSummonAfterOwnBattleLoss, 0, 0 },
     { 0x18d5, Ov002_ResolvePikerusSecondSight, 0, 0, 0, 0 },
-    { 0x18d6, func_ov002_02231fa4, func_ov002_021ec82c, 0, 0, 0 },
-    { 0x18d7, 0, 0, func_ov002_02257454, 0, 0 },
-    { 0x18d8, func_ov002_02217b30, Ov002_FitsSlotMispolymerization, Ov002_CanActivateMispolymerization, 0, 0 },
-    { 0x18d9, Ov002_ResolveLevelConversionLab, 0, func_ov002_0220a990, 0, 0 },
-    { 0x18da, func_ov002_02210104, 0, Ov002_CanActivateRockBombardment, Ov002_StartRockBombardment, 0 },
-    { 0x18dc, func_ov002_0222118c, func_ov002_021efefc, Ov002_CanActivateTokenFeastevil, 0, 0 },
-    { 0x18dd, func_ov002_022101c4, 0, func_ov002_02200908, 0, 0 },
-    { 0x18de, func_ov002_022101c4, 0, func_ov002_02200908, 0, 0 },
-    { 0x18fe, func_ov002_0223be40, 0, func_ov002_0223bdb8, 0, 0 },
-    { 0x18ff, func_ov002_0220e988, 0, 0, 0, 0 },
-    { 0x1907, func_ov002_02211b64, func_ov002_021ed4c0, Ov002_CanActivateTranscendentWings, Ov002_StartTranscendentWings, 0 },
+    { 0x18d6, Ov002_ResolveDeal1000PerSlotThenDestroy, Ov002_FitsSlotOwnFaceUpGroupEffect, 0, 0, 0 },
+    { 0x18d7, 0, 0, Ov002_CanActivateNever, 0, 0 },
+    { 0x18d8, Ov002_ResolveReturnFittingSlotsToHand, Ov002_FitsSlotMispolymerization, Ov002_CanActivateMispolymerization, 0, 0 },
+    { 0x18d9, Ov002_ResolveLevelConversionLab, 0, Ov002_CanActivateWithMonsterInHand, 0, 0 },
+    { 0x18da, Ov002_ResolveLifePointChanges, 0, Ov002_CanActivateRockBombardment, Ov002_StartRockBombardment, 0 },
+    { 0x18dc, Ov002_ResolveDestroyAndCountForLifeChange, Ov002_FitsSlotAffectedToken, Ov002_CanActivateTokenFeastevil, 0, 0 },
+    { 0x18dd, Ov002_ResolveNegateAndDestroyEffect, 0, Ov002_CanActivateSpellTrapResponse, 0, 0 },
+    { 0x18de, Ov002_ResolveNegateAndDestroyEffect, 0, Ov002_CanActivateSpellTrapResponse, 0, 0 },
+    { 0x18fe, Ov002_ResolveFusionSummon, 0, Ov002_CanActivateFusionFromList, 0, 0 },
+    { 0x18ff, Ov002_ResolveReplaceFieldSpell, 0, 0, 0, 0 },
+    { 0x1907, Ov002_ResolveSummonNamedListChoice, Ov002_FitsSlotSendSpecifiedOwnMonster, Ov002_CanActivateTranscendentWings, Ov002_StartTranscendentWings, 0 },
     { 0x1908, Ov002_ResolveBubbleShuffle, Ov002_FitsSlotBubbleShuffle, Ov002_CanActivateBubbleShuffle, 0, Ov002_ChooseBubbleShuffle },
-    { 0x1909, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x191f, func_ov002_02211708, 0, func_ov002_0220b004, 0, func_ov002_022442e4 },
-    { 0x1920, func_ov002_0223cb40, 0, func_ov002_0223bdb8, 0, 0 },
-    { 0x1921, func_ov002_0223cb40, 0, func_ov002_0223bdb8, 0, 0 },
-    { 0x1922, Ov002_ResolveSystemDown, Ov002_FitsSlotSystemDown, Ov002_CanActivateSystemDown, func_ov002_021f49d0, 0 },
-    { 0x1923, func_ov002_0220e75c, func_ov002_021f192c, Ov002_CanActivateDesCroaking, 0, 0 },
+    { 0x1909, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x191f, Ov002_ResolveRecoverGraveTargets, 0, Ov002_CanActivateRecoverFusionMaterial, 0, func_ov002_022442e4 },
+    { 0x1920, func_ov002_0223cb40, 0, Ov002_CanActivateFusionFromList, 0, 0 },
+    { 0x1921, func_ov002_0223cb40, 0, Ov002_CanActivateFusionFromList, 0, 0 },
+    { 0x1922, Ov002_ResolveSystemDown, Ov002_FitsSlotSystemDown, Ov002_CanActivateSystemDown, Ov002_StartPayLifePoints, 0 },
+    { 0x1923, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotOpposingAffectedCard, Ov002_CanActivateDesCroaking, 0, 0 },
     { 0x1924, Ov002_ResolvePotOfGenerosity, 0, Ov002_CanActivatePotOfGenerosity, 0, 0 },
-    { 0x1925, func_ov002_02216dd0, Ov002_FitsSlotShiensSpy, Ov002_CanActivateShiensSpy, 0, func_ov002_0223f684 },
-    { 0x1926, Ov002_ResolveFireDarts, 0, func_ov002_0220b120, 0, 0 },
-    { 0x1927, func_ov002_02214720, func_ov002_021ec520, Ov002_CanActivateSpiritualEarthArtKurogane, func_ov002_021f52f0, func_ov002_0223fa20 },
-    { 0x1928, Ov002_ResolveSpiritualWaterArtAoi, func_ov002_021ea390, func_ov002_022003c4, func_ov002_021f52f0, 0 },
-    { 0x1929, func_ov002_02210104, func_ov002_021ea390, 0, func_ov002_021f52f0, 0 },
-    { 0x192a, Ov002_ResolveSpiritualWindArtMiyabi, func_ov002_021f16d4, Ov002_CanActivateSpiritualWindArtMiyabi, func_ov002_021f52f0, func_ov002_0223f684 },
-    { 0x192b, Ov002_ResolveARivalAppears, func_ov002_021f2478, func_ov002_021ff3bc, 0, func_ov002_0223f684 },
-    { 0x192c, func_ov002_02210104, 0, Ov002_CanActivateMagicalExplosion, 0, 0 },
-    { 0x192d, func_ov002_0221669c, func_ov002_021e97bc, func_ov002_021ff354, func_ov002_021f4a00, func_ov002_0223f684 },
+    { 0x1925, Ov002_ResolveChangeTargetControl, Ov002_FitsSlotShiensSpy, Ov002_CanActivateShiensSpy, 0, Ov002_ChooseFieldTarget },
+    { 0x1926, Ov002_ResolveFireDarts, 0, Ov002_CanActivateWithEmptyHand, 0, 0 },
+    { 0x1927, Ov002_ResolveReviveGraveTarget, Ov002_FitsSlotTributeForSpecialSummon, Ov002_CanActivateSpiritualEarthArtKurogane, Ov002_StartSelectAndTributeMonster, Ov002_ChooseListTarget },
+    { 0x1928, Ov002_ResolveSpiritualWaterArtAoi, Ov002_FitsSlotTributeByStats, Ov002_CanActivateWithCardsInOpposingHand, Ov002_StartSelectAndTributeMonster, 0 },
+    { 0x1929, Ov002_ResolveLifePointChanges, Ov002_FitsSlotTributeByStats, 0, Ov002_StartSelectAndTributeMonster, 0 },
+    { 0x192a, Ov002_ResolveSpiritualWindArtMiyabi, Ov002_FitsSlotOpposingCardTarget, Ov002_CanActivateSpiritualWindArtMiyabi, Ov002_StartSelectAndTributeMonster, Ov002_ChooseFieldTarget },
+    { 0x192b, Ov002_ResolveARivalAppears, Ov002_FitsSlotOpposingTargetByLevelOrCounter, Ov002_CanActivateSpecialSummonWithFreeZone, 0, Ov002_ChooseFieldTarget },
+    { 0x192c, Ov002_ResolveLifePointChanges, 0, Ov002_CanActivateMagicalExplosion, 0, 0 },
+    { 0x192d, func_ov002_0221669c, Ov002_FitsSlotFaceUpMonsterTarget, Ov002_CanActivateWithDiscardCost, Ov002_StartDiscardCost, Ov002_ChooseFieldTarget },
     { 0x192e, Ov002_ResolveDDTrapHole, Ov002_FitsSlotDDTrapHole, Ov002_CanActivateDDTrapHole, 0, Ov002_ChooseDDTrapHole },
     { 0x192f, Ov002_ResolveConscription, 0, Ov002_CanActivateConscription, 0, 0 },
-    { 0x1930, func_ov002_02220b78, 0, func_ov002_022016bc, 0, 0 },
+    { 0x1930, func_ov002_02220b78, 0, Ov002_CanActivateOnOpposingAttack, 0, 0 },
     { 0x1931, Ov002_ResolvePrepareToStrikeBack, 0, 0, 0, 0 },
-    { 0x1932, func_ov002_02216f3c, 0, Ov002_CanActivateTriage, func_ov002_021f49d0, 0 },
-    { 0x1935, func_ov002_022338b0, 0, func_ov002_0220b420, func_ov002_021f49d0, func_ov002_02244554 },
-    { 0x193a, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x1944, Ov002_ResolveLevelModulation, 0, Ov002_CanActivateLevelModulation, 0, func_ov002_0223fa20 },
-    { 0x1945, Ov002_ResolveOjamuscle, func_ov002_021e8fcc, Ov002_CanActivateOjamuscle, 0, func_ov002_0223f684 },
-    { 0x1946, 0, 0, func_ov002_02257454, 0, 0 },
-    { 0x1959, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x195b, Ov002_ResolveFeatherShot, func_ov002_021ed604, func_ov002_022028ac, 0, func_ov002_0223f684 },
-    { 0x195c, func_ov002_02211b64, func_ov002_021ea390, Ov002_CanActivateBondingH2O, func_ov002_021faf44, 0 },
-    { 0x195d, Ov002_ResolveChthonianPolymer, 0, Ov002_CanActivateChthonianPolymer, func_ov002_021f5180, 0 },
-    { 0x195e, Ov002_ResolveChthonianBlast, func_ov002_021f2710, Ov002_CanActivateChthonianBlast, 0, 0 },
-    { 0x195f, Ov002_ResolveHeroBarrier, 0, func_ov002_0220a148, 0, 0 },
-    { 0x1960, func_ov002_022101c4, 0, func_ov002_02200908, 0, 0 },
-    { 0x196f, Ov002_ResolvePotOfAvarice, 0, func_ov002_02201f50, 0, func_ov002_022414ec },
-    { 0x1970, Ov002_ResolveDarkWorldLightning, func_ov002_021f1dc8, func_ov002_0220767c, 0, func_ov002_0223f684 },
-    { 0x1972, 0, 0, func_ov002_0220bafc, 0, 0 },
-    { 0x1973, func_ov002_02234894, 0, func_ov002_0220bbd0, func_ov002_021f609c, func_ov002_0223fa20 },
-    { 0x1974, func_ov002_02211708, 0, func_ov002_02203aec, 0, func_ov002_022414ec },
-    { 0x1975, func_ov002_022348dc, 0, Ov002_CanActivateDarkDeal, func_ov002_021f49d0, 0 },
-    { 0x1976, Ov002_ResolveSimultaneousLoss, 0, func_ov002_0220bcb8, 0, 0 },
-    { 0x1977, func_ov002_0220e75c, func_ov002_021e9ac4, 0, func_ov002_021f49d0, 0 },
-    { 0x1978, func_ov002_02224f98, func_ov002_021f27b4, func_ov002_02205508, 0, func_ov002_0223f684 },
-    { 0x1979, Ov002_ResolveRollOut, func_ov002_021f0a54, func_ov002_0220b5e0, 0, func_ov002_0223fa20 },
-    { 0x197c, func_ov002_0220e77c, func_ov002_021e8a18, func_ov002_0220803c, func_ov002_021f8d10, func_ov002_0223fb48 },
-    { 0x1980, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x1984, func_ov002_02210104, 0, func_ov002_021ff540, 0, 0 },
-    { 0x1988, func_ov002_02217b30, func_ov002_021e9e58, func_ov002_0220bd20, 0, 0 },
-    { 0x1989, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x198a, func_ov002_02220f00, 0, func_ov002_0220bd20, 0, 0 },
-    { 0x198b, Ov002_ResolveClayCharge, 0, Ov002_CanActivateClayCharge, 0, func_ov002_022449e4 },
-    { 0x198d, Ov002_ResolveMagicalMallet, 0, func_ov002_0220767c, 0, 0 },
+    { 0x1932, Ov002_ResolveNegateAndDestroySummon, 0, Ov002_CanActivateTriage, Ov002_StartPayLifePoints, 0 },
+    { 0x1935, func_ov002_022338b0, 0, Ov002_CanActivateGraveRemovalAtLowLife, Ov002_StartPayLifePoints, Ov002_ChooseListCopyThenEffectTargets },
+    { 0x193a, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x1944, Ov002_ResolveLevelModulation, 0, Ov002_CanActivateLevelModulation, 0, Ov002_ChooseListTarget },
+    { 0x1945, Ov002_ResolveOjamuscle, Ov002_FitsSlotFaceUpTargetByCardRule, Ov002_CanActivateOjamuscle, 0, Ov002_ChooseFieldTarget },
+    { 0x1946, 0, 0, Ov002_CanActivateNever, 0, 0 },
+    { 0x1959, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x195b, Ov002_ResolveFeatherShot, Ov002_FitsSlotOwnFaceUpTargetByCardRule, Ov002_CanActivateInMainPhaseOne, 0, Ov002_ChooseFieldTarget },
+    { 0x195c, Ov002_ResolveSummonNamedListChoice, Ov002_FitsSlotTributeByStats, Ov002_CanActivateBondingH2O, Ov002_StartChooseTwoOrThreeTributes, 0 },
+    { 0x195d, Ov002_ResolveChthonianPolymer, 0, Ov002_CanActivateChthonianPolymer, Ov002_StartChooseOneTribute, 0 },
+    { 0x195e, Ov002_ResolveChthonianBlast, Ov002_FitsSlotFaceUpMonsterByStoredAttack, Ov002_CanActivateChthonianBlast, 0, 0 },
+    { 0x195f, Ov002_ResolveHeroBarrier, 0, Ov002_CanActivateDuringEnemyTurnThroughBattle, 0, 0 },
+    { 0x1960, Ov002_ResolveNegateAndDestroyEffect, 0, Ov002_CanActivateSpellTrapResponse, 0, 0 },
+    { 0x196f, Ov002_ResolvePotOfAvarice, 0, Ov002_CanActivateWithFiveMonstersInGrave, 0, Ov002_ChooseMultipleListTargets },
+    { 0x1970, Ov002_ResolveDarkWorldLightning, Ov002_FitsSlotDestroyOtherSetCard, Ov002_CanActivateWithOtherHandCard, 0, Ov002_ChooseFieldTarget },
+    { 0x1972, 0, 0, Ov002_CanActivatePlayOrSummonWithSlotMark, 0, 0 },
+    { 0x1973, Ov002_ResolveReviveUnlessPlayerFlagSet, 0, Ov002_CanActivateListSummonWithFlag16Clear, func_ov002_021f609c, Ov002_ChooseListTarget },
+    { 0x1974, Ov002_ResolveRecoverGraveTargets, 0, Ov002_CanActivateWithTwoListableCards, 0, Ov002_ChooseMultipleListTargets },
+    { 0x1975, func_ov002_022348dc, 0, Ov002_CanActivateDarkDeal, Ov002_StartPayLifePoints, 0 },
+    { 0x1976, Ov002_ResolveSimultaneousLoss, 0, Ov002_CanActivateWithBothDecksNonempty, 0, 0 },
+    { 0x1977, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotFaceUpMonsterForMassDestruction, 0, Ov002_StartPayLifePoints, 0 },
+    { 0x1978, Ov002_ResolveSummonMatchingDeckCopies, Ov002_FitsSlotOwnFaceUpTargetByTypeOrId, Ov002_CanActivateSummonWithNonemptyDeck, 0, Ov002_ChooseFieldTarget },
+    { 0x1979, Ov002_ResolveRollOut, Ov002_FitsSlotOwnFaceUpMonsterByRule, Ov002_CanActivateEquipFromList, 0, Ov002_ChooseListTarget },
+    { 0x197c, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, Ov002_CanActivateWithListableOtherHandCard, Ov002_StartChooseAndSendHandCard, Ov002_ChooseEquipTarget },
+    { 0x1980, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x1984, Ov002_ResolveLifePointChanges, 0, Ov002_CanActivateLifePointChange, 0, 0 },
+    { 0x1988, Ov002_ResolveReturnFittingSlotsToHand, Ov002_FitsSlotFaceUpGroupEffect, Ov002_CanActivateWithRequiredFaceUpAlly, 0, 0 },
+    { 0x1989, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x198a, Ov002_ResolveApplyPlayerEffect, 0, Ov002_CanActivateWithRequiredFaceUpAlly, 0, 0 },
+    { 0x198b, Ov002_ResolveClayCharge, 0, Ov002_CanActivateClayCharge, 0, Ov002_RevealFaceDownDefender },
+    { 0x198d, Ov002_ResolveMagicalMallet, 0, Ov002_CanActivateWithOtherHandCard, 0, 0 },
     { 0x198e, Ov002_ResolveInfernoRecklessSummon, 0, Ov002_CanActivateInfernoRecklessSummon, 0, Ov002_ChooseInfernoRecklessSummon },
     { 0x198f, func_ov002_022348dc, 0, Ov002_CanActivateRingOfDefense, 0, 0 },
-    { 0x1990, func_ov002_02219734, 0, Ov002_CanActivateTheGraveOfEnkindling, 0, func_ov002_022418a0 },
-    { 0x1992, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x19ab, func_ov002_0222aa84, func_ov002_021ed604, func_ov002_022028ac, 0, func_ov002_0223f684 },
-    { 0x19ac, func_ov002_02210810, 0, func_ov002_021ff46c, 0, 0 },
+    { 0x1990, Ov002_ResolveReviveForBothPlayers, 0, Ov002_CanActivateTheGraveOfEnkindling, 0, Ov002_ChooseGraveTargetsForBothPlayers },
+    { 0x1992, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x19ab, Ov002_ResolveCalculateTargetStatEffect, Ov002_FitsSlotOwnFaceUpTargetByCardRule, Ov002_CanActivateInMainPhaseOne, 0, Ov002_ChooseFieldTarget },
+    { 0x19ac, Ov002_ResolveSpecialSummonFromHand, 0, Ov002_CanActivateSummonFromHandList, 0, 0 },
     { 0x19ad, Ov002_ResolveAncientGearFactory, 0, Ov002_CanActivateAncientGearFactory, 0, 0 },
-    { 0x19ae, func_ov002_02235690, 0, Ov002_CanActivateAncientGearDrill, func_ov002_021f4a00, 0 },
+    { 0x19ae, Ov002_ResolveSetSpellFromDeck, 0, Ov002_CanActivateAncientGearDrill, Ov002_StartDiscardCost, 0 },
     { 0x19af, func_ov002_0221c9a4, 0, Ov002_CanActivatePhantasmalMartyrs, Ov002_StartPhantasmalMartyrs, 0 },
-    { 0x19b0, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x19b1, func_ov002_02211b64, func_ov002_021ec520, Ov002_CanActivatePhotonGeneratorUnit, func_ov002_021faf44, 0 },
-    { 0x19b4, func_ov002_0222aa84, func_ov002_021eb300, func_ov002_0220c2f4, 0, func_ov002_0223f684 },
-    { 0x19b5, func_ov002_02211b64, func_ov002_021ec520, func_ov002_02207b3c, func_ov002_021f52f0, 0 },
-    { 0x19b6, func_ov002_02218068, 0, Ov002_CanActivateDamageCondenser, func_ov002_021f4a00, 0 },
-    { 0x19b7, func_ov002_022153bc, 0, Ov002_CanActivateTreasureMap, 0, 0 },
-    { 0x19b8, func_ov002_02220f00, 0, Ov002_CanActivateHeroSpirit, 0, 0 },
-    { 0x19d7, func_ov002_0221a404, 0, func_ov002_021ff400, 0, func_ov002_0223fa20 },
-    { 0x19d8, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x19d9, func_ov002_02247b6c, 0, func_ov002_02247ad8, 0, 0 },
-    { 0x19db, Ov002_ResolveKarmaCut, func_ov002_021eb300, func_ov002_021ff354, func_ov002_021f4a00, func_ov002_0223f684 },
-    { 0x19dc, Ov002_ResolveNextToBeLost, func_ov002_021ed604, func_ov002_021ff690, 0, func_ov002_0223f684 },
-    { 0x19dd, Ov002_ResolveGenerationShift, func_ov002_021efe44, func_ov002_021ff690, 0, func_ov002_0223f684 },
-    { 0x19de, Ov002_ResolveFullSalvo, 0, func_ov002_0220767c, 0, 0 },
+    { 0x19b0, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x19b1, Ov002_ResolveSummonNamedListChoice, Ov002_FitsSlotTributeForSpecialSummon, Ov002_CanActivatePhotonGeneratorUnit, Ov002_StartChooseTwoOrThreeTributes, 0 },
+    { 0x19b4, Ov002_ResolveCalculateTargetStatEffect, Ov002_FitsSlotOpposingFaceUpMonsterTarget, Ov002_CanActivateWithCard19A7InGrave, 0, Ov002_ChooseFieldTarget },
+    { 0x19b5, Ov002_ResolveSummonNamedListChoice, Ov002_FitsSlotTributeForSpecialSummon, Ov002_CanActivateSummonFromDeckOrList, Ov002_StartSelectAndTributeMonster, 0 },
+    { 0x19b6, Ov002_ResolveSummonDeckChoiceByPosition, 0, Ov002_CanActivateDamageCondenser, Ov002_StartDiscardCost, 0 },
+    { 0x19b7, Ov002_ResolveDrawThenDiscard, 0, Ov002_CanActivateTreasureMap, 0, 0 },
+    { 0x19b8, Ov002_ResolveApplyPlayerEffect, 0, Ov002_CanActivateHeroSpirit, 0, 0 },
+    { 0x19d7, Ov002_ResolveSummonAndLinkTarget, 0, Ov002_CanActivateSpecialSummonFromList, 0, Ov002_ChooseListTarget },
+    { 0x19d8, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x19d9, Ov002_ResolveRitualSummon, 0, Ov002_CanActivateRitualSummon, 0, 0 },
+    { 0x19db, Ov002_ResolveKarmaCut, Ov002_FitsSlotOpposingFaceUpMonsterTarget, Ov002_CanActivateWithDiscardCost, Ov002_StartDiscardCost, Ov002_ChooseFieldTarget },
+    { 0x19dc, Ov002_ResolveNextToBeLost, Ov002_FitsSlotOwnFaceUpTargetByCardRule, Ov002_CanActivateWithCardsInOwnDeck, 0, Ov002_ChooseFieldTarget },
+    { 0x19dd, Ov002_ResolveGenerationShift, Ov002_FitsSlotOwnFaceUpMonsterTarget, Ov002_CanActivateWithCardsInOwnDeck, 0, Ov002_ChooseFieldTarget },
+    { 0x19de, Ov002_ResolveFullSalvo, 0, Ov002_CanActivateWithOtherHandCard, 0, 0 },
     { 0x19df, Ov002_ResolveSuccessProbability0, 0, Ov002_CanActivateSuccessProbability0, 0, 0 },
-    { 0x19e0, func_ov002_02210104, 0, Ov002_CanActivateOptionHunter, 0, 0 },
-    { 0x19e1, Ov002_ResolveGoblinOutOfTheFryingPan, 0, func_ov002_02200908, func_ov002_021f49d0, 0 },
-    { 0x19e2, Ov002_ResolveMalfunction, 0, func_ov002_02200908, func_ov002_021f49d0, 0 },
-    { 0x19ec, func_ov002_022369c0, 0, func_ov002_021ff690, 0, 0 },
-    { 0x19f2, func_ov002_0220e988, 0, 0, 0, 0 },
-    { 0x1a0b, func_ov002_0222f2b0, func_ov002_021e9a44, 0, 0, func_ov002_0223f684 },
-    { 0x1a0c, func_ov002_0220e988, 0, 0, 0, 0 },
-    { 0x1a0d, Ov002_ResolveMisfortune, func_ov002_021eb128, Ov002_CanActivateMisfortune, 0, func_ov002_0223f684 },
+    { 0x19e0, Ov002_ResolveLifePointChanges, 0, Ov002_CanActivateOptionHunter, 0, 0 },
+    { 0x19e1, Ov002_ResolveGoblinOutOfTheFryingPan, 0, Ov002_CanActivateSpellTrapResponse, Ov002_StartPayLifePoints, 0 },
+    { 0x19e2, Ov002_ResolveMalfunction, 0, Ov002_CanActivateSpellTrapResponse, Ov002_StartPayLifePoints, 0 },
+    { 0x19ec, Ov002_ResolveSummonOrAddDeckChoice, 0, Ov002_CanActivateWithCardsInOwnDeck, 0, 0 },
+    { 0x19f2, Ov002_ResolveReplaceFieldSpell, 0, 0, 0, 0 },
+    { 0x1a0b, func_ov002_0222f2b0, Ov002_FitsSlotMonsterTarget, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x1a0c, Ov002_ResolveReplaceFieldSpell, 0, 0, 0, 0 },
+    { 0x1a0d, Ov002_ResolveMisfortune, Ov002_FitsSlotTargetableOpposingFaceUp, Ov002_CanActivateMisfortune, 0, Ov002_ChooseFieldTarget },
     { 0x1a0e, Ov002_ResolveGrandConvergence, 0, Ov002_CanActivateGrandConvergence, 0, 0 },
-    { 0x1a0f, func_ov002_0221669c, func_ov002_021efe44, 0, 0, func_ov002_0223f684 },
-    { 0x1a10, func_ov002_022112f8, 0, func_ov002_021ff690, 0, 0 },
-    { 0x1a11, func_ov002_022321e0, func_ov002_021eba34, Ov002_CanActivateRRighteousJustice, 0, 0 },
-    { 0x1a12, func_ov002_02214720, 0, func_ov002_021ff400, 0, func_ov002_0223fa20 },
+    { 0x1a0f, func_ov002_0221669c, Ov002_FitsSlotOwnFaceUpMonsterTarget, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x1a10, Ov002_ResolveAddDeckChoiceToHand, 0, Ov002_CanActivateWithCardsInOwnDeck, 0, 0 },
+    { 0x1a11, func_ov002_022321e0, Ov002_FitsSlotOtherSpellTrap, Ov002_CanActivateRRighteousJustice, 0, 0 },
+    { 0x1a12, Ov002_ResolveReviveGraveTarget, 0, Ov002_CanActivateSpecialSummonFromList, 0, Ov002_ChooseListTarget },
     { 0x1a13, Ov002_ResolveHEROFlash, 0, Ov002_CanActivateHEROFlash, Ov002_StartHEROFlash, 0 },
-    { 0x1a14, func_ov002_02210104, 0, func_ov002_021ff540, 0, 0 },
+    { 0x1a14, Ov002_ResolveLifePointChanges, 0, Ov002_CanActivateLifePointChange, 0, 0 },
     { 0x1a15, Ov002_ResolveDestructionOfDestiny, 0, Ov002_CanActivateDestructionOfDestiny, 0, 0 },
-    { 0x1a16, func_ov002_022112f8, 0, Ov002_CanActivateDTime, 0, 0 },
-    { 0x1a17, func_ov002_02211b64, 0, func_ov002_0220a868, 0, 0 },
-    { 0x1a18, Ov002_ResolveDShield, 0, Ov002_CanActivateDShield, 0, func_ov002_022447d4 },
-    { 0x1a19, Ov002_ResolveElementalAbsorber, 0, func_ov002_0220a990, 0, 0 },
-    { 0x1a1a, Ov002_ResolveMacroCosmos, 0, Ov002_CanActivateMacroCosmos, func_ov002_021f60fc, 0 },
-    { 0x1a31, func_ov002_02210810, 0, func_ov002_021ff46c, 0, 0 },
-    { 0x1a32, func_ov002_02237f58, func_ov002_021ed604, 0, 0, func_ov002_0223f684 },
+    { 0x1a16, Ov002_ResolveAddDeckChoiceToHand, 0, Ov002_CanActivateDTime, 0, 0 },
+    { 0x1a17, Ov002_ResolveSummonNamedListChoice, 0, Ov002_CanActivateSummonAfterOwnBattleLoss, 0, 0 },
+    { 0x1a18, Ov002_ResolveDShield, 0, Ov002_CanActivateDShield, 0, Ov002_ChooseStoreDefenderCopy },
+    { 0x1a19, Ov002_ResolveElementalAbsorber, 0, Ov002_CanActivateWithMonsterInHand, 0, 0 },
+    { 0x1a1a, Ov002_ResolveMacroCosmos, 0, Ov002_CanActivateMacroCosmos, Ov002_StartOfferEffectAndApplyCost, 0 },
+    { 0x1a31, Ov002_ResolveSpecialSummonFromHand, 0, Ov002_CanActivateSummonFromHandList, 0, 0 },
+    { 0x1a32, func_ov002_02237f58, Ov002_FitsSlotOwnFaceUpTargetByCardRule, 0, 0, Ov002_ChooseFieldTarget },
     { 0x1a34, Ov002_ResolveLifeEqualizer, 0, Ov002_CanActivateLifeEqualizer, 0, 0 },
-    { 0x1a35, func_ov002_02212e8c, func_ov002_021eed74, 0, func_ov002_021f52f0, func_ov002_0223fdb4 },
-    { 0x1a36, func_ov002_0221a404, 0, func_ov002_021ff400, 0, func_ov002_0223fa20 },
+    { 0x1a35, Ov002_ResolveDestroySelectedSlots, Ov002_FitsSlotTributeOrFollowUpTarget, 0, Ov002_StartSelectAndTributeMonster, Ov002_ChooseDistinctFieldTargets },
+    { 0x1a36, Ov002_ResolveSummonAndLinkTarget, 0, Ov002_CanActivateSpecialSummonFromList, 0, Ov002_ChooseListTarget },
     { 0x1a38, Ov002_ResolveForcedBack, 0, Ov002_CanActivateForcedBack, 0, 0 },
-    { 0x1a42, Ov002_ResolveHystericParty, 0, func_ov002_02203df4, func_ov002_021f4a00, 0 },
-    { 0x1a5b, func_ov002_0221074c, func_ov002_021f0a54, Ov002_CanActivateSupercharge, 0, 0 },
-    { 0x1a5c, func_ov002_0223be40, 0, func_ov002_0223bdb8, 0, 0 },
-    { 0x1a5d, 0, 0, func_ov002_02257454, 0, 0 },
-    { 0x1a66, func_ov002_0220e988, 0, 0, 0, 0 },
-    { 0x1a67, func_ov002_0220e988, 0, 0, 0, 0 },
-    { 0x1a69, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x1a6a, func_ov002_02210810, 0, Ov002_CanActivateDSpirit, 0, 0 },
+    { 0x1a42, Ov002_ResolveHystericParty, 0, Ov002_CanActivateSummonFromListWithDiscard, Ov002_StartDiscardCost, 0 },
+    { 0x1a5b, Ov002_ResolveDrawCards, Ov002_FitsSlotOwnFaceUpMonsterByRule, Ov002_CanActivateSupercharge, 0, 0 },
+    { 0x1a5c, Ov002_ResolveFusionSummon, 0, Ov002_CanActivateFusionFromList, 0, 0 },
+    { 0x1a5d, 0, 0, Ov002_CanActivateNever, 0, 0 },
+    { 0x1a66, Ov002_ResolveReplaceFieldSpell, 0, 0, 0, 0 },
+    { 0x1a67, Ov002_ResolveReplaceFieldSpell, 0, 0, 0, 0 },
+    { 0x1a69, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x1a6a, Ov002_ResolveSpecialSummonFromHand, 0, Ov002_CanActivateDSpirit, 0, 0 },
     { 0x1a6b, Ov002_ResolveDestinyMirage, 0, Ov002_CanActivateDestinyMirage, 0, 0 },
-    { 0x1a76, Ov002_ResolveContact, func_ov002_021f0a54, func_ov002_0220d4d0, 0, 0 },
-    { 0x1a77, func_ov002_0220e988, 0, 0, 0, 0 },
-    { 0x1a7b, func_ov002_02210810, 0, func_ov002_021ff46c, 0, 0 },
-    { 0x1a7c, Ov002_ResolveCommonSoul, func_ov002_021e8fcc, func_ov002_02205f80, 0, func_ov002_0223f684 },
-    { 0x1a7d, 0, 0, func_ov002_02257454, 0, 0 },
-    { 0x1a7e, func_ov002_0223d1ec, 0, Ov002_CanActivateFutureFusion, 0, 0 },
-    { 0x1a7f, func_ov002_0223cb40, 0, func_ov002_0223bdb8, 0, 0 },
-    { 0x1a98, func_ov002_02239934, func_ov002_021f2d38, func_ov002_0220d4d0, func_ov002_021fbc08, 0 },
+    { 0x1a76, Ov002_ResolveContact, Ov002_FitsSlotOwnFaceUpMonsterByRule, func_ov002_0220d4d0, 0, 0 },
+    { 0x1a77, Ov002_ResolveReplaceFieldSpell, 0, 0, 0, 0 },
+    { 0x1a7b, Ov002_ResolveSpecialSummonFromHand, 0, Ov002_CanActivateSummonFromHandList, 0, 0 },
+    { 0x1a7c, Ov002_ResolveCommonSoul, Ov002_FitsSlotFaceUpTargetByCardRule, Ov002_CanActivateSummonByHandEntry, 0, Ov002_ChooseFieldTarget },
+    { 0x1a7d, 0, 0, Ov002_CanActivateNever, 0, 0 },
+    { 0x1a7e, Ov002_ResolveDelayedFusionFromDeck, 0, Ov002_CanActivateFutureFusion, 0, 0 },
+    { 0x1a7f, func_ov002_0223cb40, 0, Ov002_CanActivateFusionFromList, 0, 0 },
+    { 0x1a98, Ov002_ResolveSummonFromDeckOrTake2000, Ov002_FitsSlotSendWithinLevelTwelve, func_ov002_0220d4d0, Ov002_StartSendMonstersAndTotalLevels, 0 },
     { 0x1a99, Ov002_ResolveThePathsOfDestiny, 0, 0, 0, 0 },
-    { 0x1a9a, func_ov002_0220e74c, func_ov002_021f2de8, func_ov002_0220d6d8, func_ov002_021f63e0, func_ov002_0223f684 },
-    { 0x1a9b, func_ov002_0221a404, 0, func_ov002_02203df4, func_ov002_021f4a00, func_ov002_0223fa20 },
-    { 0x1a9c, func_ov002_02212110, func_ov002_021f2478, 0, 0, func_ov002_0223f684 },
+    { 0x1a9a, Ov002_ResolveDestroyTarget, Ov002_FitsSlotSendMonsterOrDestroySpellTrap, Ov002_CanActivateSendMonsterAndHitSpellTrap, Ov002_StartSelectAndSendSlot, Ov002_ChooseFieldTarget },
+    { 0x1a9b, Ov002_ResolveSummonAndLinkTarget, 0, Ov002_CanActivateSummonFromListWithDiscard, Ov002_StartDiscardCost, Ov002_ChooseListTarget },
+    { 0x1a9c, Ov002_ResolveLinkTargetToSource, Ov002_FitsSlotOpposingTargetByLevelOrCounter, 0, 0, Ov002_ChooseFieldTarget },
     { 0x1a9d, Ov002_ResolveRoyalWritOfTaxation, 0, Ov002_CanActivateRoyalWritOfTaxation, 0, 0 },
-    { 0x1a9e, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x1aa1, func_ov002_02210810, 0, Ov002_CanActivateHuntingInstinct, 0, 0 },
-    { 0x1aa2, func_ov002_02210104, 0, func_ov002_0220a744, Ov002_StartSurvivalInstinct, 0 },
-    { 0x1aa3, 0, func_ov002_021ea390, 0, func_ov002_021f52f0, 0 },
-    { 0x1aa6, Ov002_ResolveTailSwipe, Ov002_FitsSlotTailSwipe, 0, 0, func_ov002_0223f684 },
-    { 0x1aa7, func_ov002_0220e988, 0, 0, 0, 0 },
-    { 0x1aa8, func_ov002_0220e75c, func_ov002_021f175c, Ov002_CanActivateVolcanicEruption, 0, 0 },
+    { 0x1a9e, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x1aa1, Ov002_ResolveSpecialSummonFromHand, 0, Ov002_CanActivateHuntingInstinct, 0, 0 },
+    { 0x1aa2, Ov002_ResolveLifePointChanges, 0, Ov002_CanActivateRemoveFromOwnGrave, Ov002_StartSurvivalInstinct, 0 },
+    { 0x1aa3, 0, Ov002_FitsSlotTributeByStats, 0, Ov002_StartSelectAndTributeMonster, 0 },
+    { 0x1aa6, Ov002_ResolveTailSwipe, Ov002_FitsSlotTailSwipe, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x1aa7, Ov002_ResolveReplaceFieldSpell, 0, 0, 0, 0 },
+    { 0x1aa8, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotOtherAffectedCard, Ov002_CanActivateVolcanicEruption, 0, 0 },
     { 0x1aa9, func_ov002_0221e194, 0, Ov002_CanActivateSeismicShockwave, 0, Ov002_ChooseSeismicShockwave },
-    { 0x1aba, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x1abb, Ov002_ResolveAncientGearExplosive, func_ov002_021ed604, 0, 0, func_ov002_0223f684 },
-    { 0x1abc, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x1aca, func_ov002_0222831c, 0, func_ov002_0220daa0, 0, 0 },
-    { 0x1af2, func_ov002_022395e8, func_ov002_021eb300, 0, 0, func_ov002_0223f684 },
-    { 0x1af3, func_ov002_0220e75c, func_ov002_021e96a0, Ov002_CanActivateFlashOfTheForbiddenSpell, 0, 0 },
-    { 0x1af4, func_ov002_02210810, 0, Ov002_CanActivateRitualForegone, func_ov002_021fbe90, 0 },
-    { 0x1af5, Ov002_ResolveInstantFusion, 0, Ov002_CanActivateInstantFusion, func_ov002_021fbe90, 0 },
-    { 0x1af6, Ov002_ResolveCounterCleaner, Ov002_FitsSlotCounterCleaner, 0, func_ov002_021f49d0, 0 },
-    { 0x1af7, func_ov002_02210104, func_ov002_021e8a58, Ov002_CanActivateLinearAcceleratorCannon, func_ov002_021f52f0, 0 },
-    { 0x1af8, func_ov002_02210104, 0, func_ov002_0220dd34, 0, 0 },
-    { 0x1af9, func_ov002_02214720, 0, Ov002_CanActivateMiraculousRebirth, 0, func_ov002_0223fa20 },
-    { 0x1afa, func_ov002_0220e74c, func_ov002_021eb964, Ov002_CanActivateMysticalWindTyphoon, 0, func_ov002_0223f684 },
-    { 0x1afb, Ov002_ResolveLevelDown, func_ov002_021e8fcc, 0, 0, func_ov002_0223f684 },
-    { 0x1afe, func_ov002_0220e75c, func_ov002_021f30a8, func_ov002_0220de28, 0, 0 },
-    { 0x1aff, func_ov002_0220e75c, Ov002_FitsSlotStraightFlush, Ov002_CanActivateStraightFlush, 0, 0 },
-    { 0x1b00, func_ov002_0220e75c, Ov002_FitsSlotJustiBreak, Ov002_CanActivateJustiBreak, 0, 0 },
-    { 0x1b02, func_ov002_0223a94c, 0, 0, 0, 0 },
-    { 0x1b03, func_ov002_0223a94c, 0, 0, 0, 0 },
-    { 0x1b04, func_ov002_0221074c, 0, Ov002_CanActivateAccumulatedFortune, 0, 0 },
-    { 0x1b05, Ov002_ResolveVanitysCall, 0, Ov002_CanActivateVanitysCall, func_ov002_021f49d0, 0 },
-    { 0x1b06, func_ov002_02216f3c, 0, Ov002_CanActivateBlackHornOfHeaven, 0, 0 },
-    { 0x1b17, func_ov002_02211708, 0, func_ov002_021ff500, 0, func_ov002_0223fa20 },
-    { 0x1b1c, func_ov002_0220e77c, func_ov002_021e8a18, 0, 0, func_ov002_0223fb48 },
-    { 0x1b1d, func_ov002_02220e54, 0, Ov002_CanActivateBurialFromADifferentDimension, 0, func_ov002_022414ec },
-    { 0x1b1e, Ov002_ResolveEdgeHammer, func_ov002_021eed74, 0, func_ov002_021f52f0, func_ov002_0223f684 },
-    { 0x1b1f, func_ov002_0223ad60, func_ov002_021ea390, func_ov002_0220e108, func_ov002_021f52f0, 0 },
-    { 0x1b21, Ov002_ResolveMercilessCrossout, func_ov002_021f0954, func_ov002_022003c4, 0, func_ov002_0223f684 },
-    { 0x1b22, func_ov002_0222a3e0, 0, Ov002_CanActivateReturnSoul, 0, func_ov002_022414ec },
-    { 0x1b23, Ov002_ResolveDamagePolylizer, 0, func_ov002_0220e16c, 0, 0 },
-    { 0x1b24, Ov002_ResolveFusionGuard, 0, func_ov002_0220e16c, 0, 0 },
-    { 0x1b26, func_ov002_0221074c, 0, func_ov002_02207fb0, func_ov002_021f8fc0, 0 },
-    { 0x1b27, Ov002_ResolveOverDestiny, 0, Ov002_CanActivateOverDestiny, 0, func_ov002_0223fa20 },
-    { 0x1b28, func_ov002_0220e75c, Ov002_FitsSlotDCounter, Ov002_CanActivateDCounter, 0, 0 },
-    { 0x1b29, Ov002_ResolveEternalDread, func_ov002_021f33c8, 0, 0, 0 },
-    { 0x1b53, func_ov002_02210810, 0, func_ov002_021ff46c, 0, 0 },
-    { 0x1b55, func_ov002_02247b6c, 0, func_ov002_02247ad8, 0, 0 },
-    { 0x1b56, func_ov002_02247b6c, 0, func_ov002_02247ad8, 0, 0 },
-    { 0x1b57, func_ov002_0220e74c, func_ov002_021ea1b4, 0, func_ov002_021f49d0, func_ov002_0223f684 },
-    { 0x1b5a, func_ov002_0223b2ec, 0, func_ov002_0220bcb8, 0, 0 },
-    { 0x1b62, func_ov002_0222a3e0, 0, func_ov002_02203aec, 0, func_ov002_022414ec },
-    { 0x1b63, func_ov002_0220e74c, func_ov002_021e8dd4, 0, 0, func_ov002_0223f684 },
-    { 0x1b64, func_ov002_0220e74c, func_ov002_021e8dd4, 0, 0, func_ov002_0223f684 },
-    { 0x1b65, func_ov002_0221a404, 0, func_ov002_021ff400, 0, func_ov002_0223fa20 },
+    { 0x1aba, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x1abb, Ov002_ResolveAncientGearExplosive, Ov002_FitsSlotOwnFaceUpTargetByCardRule, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x1abc, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x1aca, Ov002_ResolvePlaceTrapAsMonster, 0, Ov002_CanActivateEnemyMainPhaseTrapMonster, 0, 0 },
+    { 0x1af2, Ov002_ResolveAddTargetCounterByEffect, Ov002_FitsSlotOpposingFaceUpMonsterTarget, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x1af3, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotDestroyOpposingMonsters, Ov002_CanActivateFlashOfTheForbiddenSpell, 0, 0 },
+    { 0x1af4, Ov002_ResolveSpecialSummonFromHand, 0, Ov002_CanActivateRitualForegone, Ov002_StartMarkUseAndPayLifePoints, 0 },
+    { 0x1af5, Ov002_ResolveInstantFusion, 0, Ov002_CanActivateInstantFusion, Ov002_StartMarkUseAndPayLifePoints, 0 },
+    { 0x1af6, Ov002_ResolveCounterCleaner, Ov002_FitsSlotCounterCleaner, 0, Ov002_StartPayLifePoints, 0 },
+    { 0x1af7, Ov002_ResolveLifePointChanges, Ov002_FitsSlotTributeMonster, Ov002_CanActivateLinearAcceleratorCannon, Ov002_StartSelectAndTributeMonster, 0 },
+    { 0x1af8, Ov002_ResolveLifePointChanges, 0, Ov002_CanActivateWithDistinctChainIds, 0, 0 },
+    { 0x1af9, Ov002_ResolveReviveGraveTarget, 0, Ov002_CanActivateMiraculousRebirth, 0, Ov002_ChooseListTarget },
+    { 0x1afa, Ov002_ResolveDestroyTarget, Ov002_FitsSlotDestroyOtherSpellTrap, Ov002_CanActivateMysticalWindTyphoon, 0, Ov002_ChooseFieldTarget },
+    { 0x1afb, Ov002_ResolveLevelDown, Ov002_FitsSlotFaceUpTargetByCardRule, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x1afe, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotOtherCardInColumn, Ov002_CanActivateWithExactlyThreeFits, 0, 0 },
+    { 0x1aff, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotStraightFlush, Ov002_CanActivateStraightFlush, 0, 0 },
+    { 0x1b00, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotJustiBreak, Ov002_CanActivateJustiBreak, 0, 0 },
+    { 0x1b02, Ov002_ResolveChangeLifeAndRecycleByChain, 0, 0, 0, 0 },
+    { 0x1b03, Ov002_ResolveChangeLifeAndRecycleByChain, 0, 0, 0, 0 },
+    { 0x1b04, Ov002_ResolveDrawCards, 0, Ov002_CanActivateAccumulatedFortune, 0, 0 },
+    { 0x1b05, Ov002_ResolveVanitysCall, 0, Ov002_CanActivateVanitysCall, Ov002_StartPayLifePoints, 0 },
+    { 0x1b06, Ov002_ResolveNegateAndDestroySummon, 0, Ov002_CanActivateBlackHornOfHeaven, 0, 0 },
+    { 0x1b17, Ov002_ResolveRecoverGraveTargets, 0, Ov002_CanActivateWithListableCard, 0, Ov002_ChooseListTarget },
+    { 0x1b1c, Ov002_ResolveEquipTarget, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseEquipTarget },
+    { 0x1b1d, Ov002_ResolveReturnRemovedTargetsToGrave, 0, Ov002_CanActivateBurialFromADifferentDimension, 0, Ov002_ChooseMultipleListTargets },
+    { 0x1b1e, Ov002_ResolveEdgeHammer, Ov002_FitsSlotTributeOrFollowUpTarget, 0, Ov002_StartSelectAndTributeMonster, Ov002_ChooseFieldTarget },
+    { 0x1b1f, func_ov002_0223ad60, Ov002_FitsSlotTributeByStats, Ov002_CanActivateEnemyAttackWithDeck, Ov002_StartSelectAndTributeMonster, 0 },
+    { 0x1b21, Ov002_ResolveMercilessCrossout, Ov002_FitsSlotOwnMonsterTarget, Ov002_CanActivateWithCardsInOpposingHand, 0, Ov002_ChooseFieldTarget },
+    { 0x1b22, Ov002_ResolveShuffleGraveTargetsIntoDeck, 0, Ov002_CanActivateReturnSoul, 0, Ov002_ChooseMultipleListTargets },
+    { 0x1b23, Ov002_ResolveDamagePolylizer, 0, Ov002_CanActivateDamageReplyWithDeckCheck, 0, 0 },
+    { 0x1b24, Ov002_ResolveFusionGuard, 0, Ov002_CanActivateDamageReplyWithDeckCheck, 0, 0 },
+    { 0x1b26, Ov002_ResolveDrawCards, 0, Ov002_CanActivateDrawWithHandCost, Ov002_StartChooseAndDiscardHandCard, 0 },
+    { 0x1b27, Ov002_ResolveOverDestiny, 0, Ov002_CanActivateOverDestiny, 0, Ov002_ChooseListTarget },
+    { 0x1b28, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotDCounter, Ov002_CanActivateDCounter, 0, 0 },
+    { 0x1b29, Ov002_ResolveEternalDread, Ov002_FitsSlotAddClockCounters, 0, 0, 0 },
+    { 0x1b53, Ov002_ResolveSpecialSummonFromHand, 0, Ov002_CanActivateSummonFromHandList, 0, 0 },
+    { 0x1b55, Ov002_ResolveRitualSummon, 0, Ov002_CanActivateRitualSummon, 0, 0 },
+    { 0x1b56, Ov002_ResolveRitualSummon, 0, Ov002_CanActivateRitualSummon, 0, 0 },
+    { 0x1b57, Ov002_ResolveDestroyTarget, Ov002_FitsSlotDestroyOtherFaceUpSpellTrap, 0, Ov002_StartPayLifePoints, Ov002_ChooseFieldTarget },
+    { 0x1b5a, Ov002_ResolveBothDrawThenDiscard, 0, Ov002_CanActivateWithBothDecksNonempty, 0, 0 },
+    { 0x1b62, Ov002_ResolveShuffleGraveTargetsIntoDeck, 0, Ov002_CanActivateWithTwoListableCards, 0, Ov002_ChooseMultipleListTargets },
+    { 0x1b63, Ov002_ResolveDestroyTarget, Ov002_FitsSlotDestroyFaceUpTargetByRule, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x1b64, Ov002_ResolveDestroyTarget, Ov002_FitsSlotDestroyFaceUpTargetByRule, 0, 0, Ov002_ChooseFieldTarget },
+    { 0x1b65, Ov002_ResolveSummonAndLinkTarget, 0, Ov002_CanActivateSpecialSummonFromList, 0, Ov002_ChooseListTarget },
 };

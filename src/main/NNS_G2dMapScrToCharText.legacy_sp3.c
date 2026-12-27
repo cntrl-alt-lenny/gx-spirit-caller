@@ -1,9 +1,7 @@
 typedef unsigned short u16;
+extern void NNS_G2dMapScrToChar256x16Pltt(u16 *dst, int w, int h, int stride, int tile, int pal);
 
-extern void NNS_G2dMapScrToChar256x16Pltt(u16 *p, int w, int h, int n, int idx, int pal);
-
-void NNS_G2dMapScrToCharText(u16 *base, int w, int h, int x0, int y0, int n, int idx, int pal)
-{
+void NNS_G2dMapScrToCharText(u16 *base, int w, int h, int x0, int y0, int n, int idx, int pal) {
     int xEnd;
     int yEnd;
     int x;
@@ -12,6 +10,7 @@ void NNS_G2dMapScrToCharText(u16 *base, int w, int h, int x0, int y0, int n, int
     int col;
     u16 hi;
     u16 *rp;
+
     if (n <= 0x20) {
         NNS_G2dMapScrToChar256x16Pltt(base + (n * y0 + x0), w, h, n, idx, pal);
         return;

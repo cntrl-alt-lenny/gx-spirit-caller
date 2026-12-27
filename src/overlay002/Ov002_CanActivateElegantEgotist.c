@@ -1,8 +1,8 @@
 typedef unsigned short u16;
 
 extern int Ov002_CountFaceUpCards(int a);
-extern int func_ov002_021ff3bc(void *self, int arg1);
-extern int Ov002_CountListableCards(int a, u16 b, int c);
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(void *effect, int arg1);
+extern int Ov002_CountListableCards(int player, u16 card, int filter);
 extern int data_ov002_022cf17c[];
 
 int Ov002_CanActivateElegantEgotist(void *self, int arg1) {
@@ -13,7 +13,7 @@ int Ov002_CanActivateElegantEgotist(void *self, int arg1) {
             return 0;
         }
     }
-    if (func_ov002_021ff3bc(self, arg1) == 0) {
+    if (Ov002_CanActivateSpecialSummonWithFreeZone(self, arg1) == 0) {
         return 0;
     }
     u16 field2b = *(u16 *)((char *)self + 2);

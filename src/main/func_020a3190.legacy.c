@@ -16,7 +16,8 @@ extern State data_021a9850;
 extern unsigned char data_021a9880[];
 /* The definition takes the fifth argument as unsigned short; `int` here, because
  * this caller stores it without narrowing it to 16 bits. */
-extern int WM_SetGameInfo(int a, void *b, unsigned int c, int d, int e, unsigned char f);
+extern int WM_SetGameInfo(int callback, void *data, unsigned int size, int d, int e,
+        unsigned char f);
 extern void MBi_ClearSendStatus(void);
 extern unsigned int func_020a36b4(void);
 extern int func_020a36c8(void);

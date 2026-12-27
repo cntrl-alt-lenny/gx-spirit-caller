@@ -1,31 +1,26 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov002_command.h"
 
-typedef struct {
+extern struct {
     u32 pad0;
-    u16 a;
-    u16 b;
-    u16 c;
-    u16 d;
-    u16 e;
-} Data68;
+    Ov002Command command;
+    u16 state;
+} data_ov002_022cdc68;
 
-typedef struct {
-    u16 pad[0x180];
+extern struct {
+    char pad0[0x300];
     u32 flags;
-} Data68b;
+} data_ov002_022cd968;
 
-extern Data68 data_ov002_022cdc68;
-extern Data68b data_ov002_022cd968;
-extern u32 data_ov002_022cdc6c;
-extern void func_ov002_0229cd40(void *p);
+extern Ov002Command data_ov002_022cdc6c;
+extern void func_ov002_0229cd40(void *entry);
 
-void Ov002_ReceiveCommand(u16 a, u16 b, u16 c, u16 d) {
-    data_ov002_022cdc68.a = a;
-    data_ov002_022cdc68.b = b;
-    data_ov002_022cdc68.c = c;
-    data_ov002_022cdc68.d = d;
+/* Link message 7 starts a new command on the receiving console. */
+void Ov002_ReceiveCommand(u16 command, u16 a, u16 b, u16 c) {
+    data_ov002_022cdc68.command.p = command;
+    data_ov002_022cdc68.command.a = a;
+    data_ov002_022cdc68.command.b = b;
+    data_ov002_022cdc68.command.c = c;
     data_ov002_022cd968.flags |= 4;
-    data_ov002_022cdc68.e &= ~0xff;
+    data_ov002_022cdc68.state &= ~0xff;
     func_ov002_0229cd40(&data_ov002_022cdc6c);
 }

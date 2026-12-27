@@ -1,7 +1,7 @@
 #include <nitro/dwc_friend.h>
 
 extern int func_02033a30(signed char *p, int key);
-extern int func_02033a70(void *p0, void *slot, int r2, int r3val, int last);
+extern int func_02033a70(void *obj, void *out, int buffer, int input, int mask);
 
 void func_02033b10(void *p0, void *p1, int p2, int p3, int p4) {
     int off = p3 * 12;

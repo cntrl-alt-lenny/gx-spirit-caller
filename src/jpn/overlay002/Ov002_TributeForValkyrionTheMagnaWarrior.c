@@ -1,0 +1,71 @@
+#include "../game/ov002_summon.h"
+#include "../game/ov002_prompt.h"
+
+enum { SCREEN_PICK_TRIBUTE = 0x28 };
+extern int data_ov002_022c84f4[];
+/* Interior label at SUMMON.refs. */
+extern u16 data_ov002_022cd22a[];
+
+extern char *Card_GetName(int id);
+extern void Ov002_ShowPrompt(int player, int text);
+extern int Ov002_FindCard(int copy);
+extern void Ov002_TributeHandCard(int player, int index, int flag);
+extern int Ov002_TributeOwnSlots(int, int);
+extern void func_ov002_02259204(int filter);
+extern int Ov002_IsTargetPicked(void);
+extern int Ov002_FilterValkyrionTheMagnaWarriorTribute(int player, int area, int index);
+extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
+
+extern void Ov002_FormatText(char *destination, int format, const char *replacement);
+
+/* Hand tributes use the copy's current index. Field tributes are queued together. */
+int Ov002_TributeForValkyrionTheMagnaWarrior(void) {
+    char text[256];
+    switch (SUMMON.phase) {
+    case 0:
+        if (PLAYER_TYPE[SUMMON.player] == COMPUTER_PLAYER) {
+            Ov002_AiPickTarget(
+                    SUMMON.player, SUMMON.card, Ov002_FilterValkyrionTheMagnaWarriorTribute);
+        } else {
+            Ov002_FormatText(text, 0xd3, Card_GetName(data_ov002_022c84f4[SUMMON.count]));
+            Ov002_ShowPrompt(SUMMON.player, (int)text);
+            func_ov002_02259204((int)Ov002_FilterValkyrionTheMagnaWarriorTribute);
+        }
+        data_ov002_022cd238.phase++;
+        return 0;
+    case 1:
+        if (Ov002_IsTargetPicked() != 0) {
+            data_ov002_022cd22a[SUMMON.count] = TURN.selectedCopy;
+            Ov002_StartScreenCommand(
+                    SCREEN_PICK_TRIBUTE, TURN.selectedPlayer, TURN.selectedArea, TURN.selectedCopy);
+            if (++SUMMON.count < 3) {
+                data_ov002_022cd238.phase--;
+                return 0;
+            }
+            data_ov002_022cd238.phase++;
+            return 0;
+        }
+        data_ov002_022cd238.phase--;
+        return 0;
+    case 2: {
+        int i;
+        int tributeMask = 0;
+        for (i = 0; i < SUMMON.count; i++) {
+            int location = Ov002_FindCard(SUMMON.refs[i]);
+            u8 slot = (u16)location >> 8;
+            if (slot <= FIELD_SLOT) {
+                tributeMask |= 1 << (slot + ((u8)location << 4));
+            } else {
+                Ov002_TributeHandCard((u8)location, (u16)((u32)location >> 16), 0);
+            }
+        }
+        Ov002_TributeOwnSlots(SUMMON.player, tributeMask);
+        data_ov002_022cd238.phase++;
+        return 0;
+    }
+    case 3:
+        SUMMON.count = 0;
+        return 1;
+    }
+    return 0;
+}

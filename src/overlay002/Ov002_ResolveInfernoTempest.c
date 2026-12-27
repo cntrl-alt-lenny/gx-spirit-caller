@@ -4,14 +4,14 @@ struct Self { u16 id; u16 side:1; u16 rest:15; };
 struct State { char pad[0x5a8]; int state; int side; };
 extern struct State data_ov002_022ce288;
 
-extern int Card_IsMonster(int x);
-extern void Ov002_QueueRemoveFromPlayByGraveCopy(int arg0, void *arg1, int arg2);
+extern int Card_IsMonster(int id);
+extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player, void *card, int opposing);
 extern void Ov002_QueueRemoveFromPlayByDeckId(int arg0, int arg1, int arg2, int arg3);
-extern void Ov002_QueueDeckShuffle(int arg0);
+extern void Ov002_QueueDeckShuffle(int player);
 extern void func_ov002_021e2b3c(void);
 extern void func_ov002_021e2c5c(void);
-extern int Ov002_CanActivateEffect(void *p, void *q);
-extern void func_ov002_0226b054(int arg0);
+extern int Ov002_CanActivateEffect(void *effect, void *context);
+extern void func_ov002_0226b054(int player);
 static inline int otherSide(int side, const struct Self *self) {
     return side != self->side;
 }

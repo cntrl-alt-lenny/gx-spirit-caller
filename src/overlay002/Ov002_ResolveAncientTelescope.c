@@ -5,7 +5,7 @@ struct Ov02169a0Self {
 
 extern int data_ov002_022cd744[];
 extern char data_ov002_022cf17c[];
-extern void Ov002_OpenCardList(int a, int b, int c, int d);
+extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
 
 int Ov002_ResolveAncientTelescope(struct Ov02169a0Self *self) {
     unsigned bit0 = self->b0;

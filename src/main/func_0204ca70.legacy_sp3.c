@@ -1,5 +1,5 @@
 /* func_0204ca70: scan a table via DwcMatch_GetWork()'s singleton, calling
- * func_0204ead0 per entry; falls through to a 4-field reset + callback.
+ * DwcMatch_SendMatchCommand per entry; falls through to a 4-field reset + callback.
  *
  * DwcMatch_GetWork() (void *DwcMatch_GetWork(void)) is re-invoked at every
  * field access (5 times per loop iteration alone) -- mwcc never caches
@@ -7,7 +7,7 @@
  * test up front (count>=1), same test re-evaluated as the back edge.
  *
  * Argument evaluation order matters here: the five DwcMatch_GetWork() calls
- * inside the loop happen in the SAME order as func_0204ead0's argument
+ * inside the loop happen in the SAME order as DwcMatch_SendMatchCommand's argument
  * list (left to right), with each result stashed in a callee-saved reg
  * only long enough to survive the intervening calls before use.
  */
@@ -33,14 +33,14 @@ struct S020498f0 {
 };
 
 extern struct S020498f0 *DwcMatch_GetWork(void);
-extern int func_0204ead0(int a, int b, int c, int d, int *e, int f);
-extern void func_02062530(int *p);
+extern int DwcMatch_SendMatchCommand(int type, int b, int c, int d, int *values, int count);
+extern void Gt2_CloseAllConnections(int *p);
 
 int func_0204ca70(void) {
     int i;
 
     for (i = 1; i <= DwcMatch_GetWork()->count; i++) {
-        int r = func_0204ead0(10,
+        int r = DwcMatch_SendMatchCommand(10,
                                DwcMatch_GetWork()->arr_f4[i],
                                DwcMatch_GetWork()->arr_24[i],
                                DwcMatch_GetWork()->arr_a4[i],
@@ -54,7 +54,7 @@ int func_0204ca70(void) {
     DwcMatch_GetWork()->field_17 = 0;
     DwcMatch_GetWork()->field_20 = 0;
     DwcMatch_GetWork()->field_1a8 = 1;
-    func_02062530(*DwcMatch_GetWork()->field_4);
+    Gt2_CloseAllConnections(*DwcMatch_GetWork()->field_4);
     DwcMatch_GetWork()->field_1a8 = 0;
     return 0;
 }

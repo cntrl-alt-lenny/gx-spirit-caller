@@ -8,7 +8,7 @@ typedef struct {
 } ctx_020320c8_t;
 
 extern void *data_0219b1d0;
-extern void func_02031eec(ctx_020320c8_t *p);
+extern void func_02031eec(ctx_020320c8_t *list);
 
 void func_02032074(ctx_020320c8_t *p) {
     if (p != 0) {

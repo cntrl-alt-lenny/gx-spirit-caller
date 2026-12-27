@@ -5,7 +5,7 @@
 struct self_t { char _pad[2]; unsigned short b0 : 1; unsigned short _r : 15; };
 
 extern int Ov002_IsTrapMonster(int player, int idx);
-extern int func_ov002_021c1ef0(struct self_t *self, int player, int idx);
+extern int func_ov002_021c1ef0(struct self_t *card, int side, int slot);
 int Ov002_FitsSlotSpiritualism(struct self_t *self, int player, int idx) {
     Ov002Slot *sr;
     if (player == self->b0)

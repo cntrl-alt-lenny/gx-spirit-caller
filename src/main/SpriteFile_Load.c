@@ -1,7 +1,5 @@
-/* SpriteFile_Load: thunk — `File_Load(a, 4, 0x0, d)`. */
+#include "game/sprite_list.h"
 
-extern int File_Load(int a, int b, int c);
-
-int SpriteFile_Load(int a) {
-    return File_Load(a, 4, 0x0);
+void *SpriteFile_Load(char *path) {
+    return File_Load(path, 4, 0);
 }

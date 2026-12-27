@@ -1,3 +1,5 @@
+#include <nitro/mi.h>
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -14,19 +16,18 @@ extern State data_021a9850;
 extern Packet data_021a9880;
 extern u8 data_021a988e[];
 extern u16 data_021a9888[];
-extern void MIi_CpuClear16(int,int,int);
-extern void MIi_CpuCopy16(int,int,int);
-extern u16 func_020a2c74(void *,int);
-extern int WM_SetGameInfo(int,void *,unsigned int,int,unsigned short,unsigned char);
+extern u16 func_020a2c74(void *data,int size);
+extern int WM_SetGameInfo(int callback,void *data,unsigned int size,int,unsigned short,
+        unsigned char);
 void func_020a2fcc(int a, unsigned short b, unsigned char c) {
  u8 *end=(u8 *)data_021a9850.source+0x358;
  if(data_021a9850.cursor+0x62 <= end) {
   data_021a9880.size=0x62;
  } else {
   data_021a9880.size=end-data_021a9850.cursor;
-  MIi_CpuClear16(0,(int)(data_021a988e+data_021a9880.size),0x62-data_021a9880.size);
+  MIi_CpuClear16(0,(data_021a988e+data_021a9880.size),0x62-data_021a9880.size);
  }
- MIi_CpuCopy16((int)data_021a9850.cursor,(int)data_021a988e,data_021a9880.size);
+ MIi_CpuCopy16(data_021a9850.cursor,data_021a988e,data_021a9880.size);
  data_021a9880.index=data_021a9850.index;
  data_021a9880.count=data_021a9850.count;
  data_021a9880.flags=data_021a9850.source->flags;

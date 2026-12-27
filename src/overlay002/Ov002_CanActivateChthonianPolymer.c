@@ -18,7 +18,7 @@ struct F0220b8e8_Self {
     unsigned int hi : 14;
 };
 
-extern int Ov002_CountTributableMonstersExcept(unsigned int bit0, int key);
+extern int Ov002_CountTributableMonstersExcept(unsigned int self, int excludeKey);
 extern int Card_IsFusion(int id);
 extern int func_02030b84(int id);
 

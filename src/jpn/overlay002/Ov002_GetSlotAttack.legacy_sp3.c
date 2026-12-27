@@ -11,7 +11,7 @@
  *     ldmia sp!, {pc}
  */
 
-extern void Ov002_ComputeCardStats(int a, int b, int *out);
+extern void Ov002_ComputeCardStats(int player, int slot, int *ctx);
 
 int Ov002_GetSlotAttack(int a, int b) {
     int buf[11];

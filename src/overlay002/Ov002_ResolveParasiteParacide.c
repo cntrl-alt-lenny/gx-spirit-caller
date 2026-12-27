@@ -9,13 +9,15 @@ extern int Ov002_FindInHand(u32 a, u32 b);
 extern int Ov002_CountFreeMonsterZones(int arg0);
 extern int Ov002_FindFreeMonsterZone(int arg0);
 extern int Ov002_CanSpecialSummon(int a);
-extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+        unsigned short value);
 extern int func_ov002_021deac8(int a, int side, int idx);
 extern int Ov002_DealEffectDamage(Card *card, int side, int amount);
 extern void Ov002_DestroyHandCard(void *self, int a, int b, int c);
 extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
-extern void Ov002_QueueDeckShuffle(int arg0);
-extern void func_ov002_0227ac64(int a, Ov002CardWord *b, int c, int d, u32 e);
+extern void Ov002_QueueDeckShuffle(int player);
+extern void func_ov002_0227ac64(int player, Ov002CardWord *card, int faceUp, int position,
+        u32 sourceAndFlags);
 int Ov002_ResolveParasiteParacide(struct Self *self) {
  if (self->mode != 2) {
   int side = self->side;

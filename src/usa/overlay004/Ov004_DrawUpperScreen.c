@@ -249,7 +249,7 @@ int func_ov004_021caa64(void) {
     ConnectScene *scene = &gOv004_Scene;
 
     MI_CpuFill8(scene, 0, sizeof(ConnectScene));
-    func_020325d0(LINK_KIND_WIRELESS);
+    Link_SetKind(LINK_KIND_WIRELESS);
     gOv004_Scene.fade = 16;
     GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -gOv004_Scene.fade);
     GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -gOv004_Scene.fade);
@@ -549,7 +549,7 @@ int func_ov004_021cb1b0(void) {
         return 0;
     }
     gSharedState.opponentFriend = -1;
-    func_020325d0(LINK_KIND_NONE);
+    Link_SetKind(LINK_KIND_NONE);
     if (Scene_ReturnToPrevious()) {
         return 0;
     } else {

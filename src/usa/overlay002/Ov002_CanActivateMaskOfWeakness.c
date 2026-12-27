@@ -3,7 +3,7 @@
 struct Self { u16 f0; u16 :6; u16 kind:6; u16 :4; };
 extern char gOv002_Battle[];
 
-extern int func_ov002_021c1e10(struct Self *self, int player, int index);
+extern int func_ov002_021c1e10(struct Self *card, int side, int slot);
 int Ov002_CanActivateMaskOfWeakness(struct Self *self) {
     int kind = self->kind;
     int player = *(int *)gOv002_Battle;

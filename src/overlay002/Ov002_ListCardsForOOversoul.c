@@ -1,10 +1,11 @@
+#include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
 
-extern int Card_IsMonster(int x);
-extern int Card_GetFrame(int unused0);
+extern int Card_IsMonster(int id);
+extern int Card_GetFrame(int id);
 extern int Card_IsElementalHero(int id);
-extern int func_ov002_021c33e4(int a, int b, int c);
-extern void Ov002_AddToCardList(int player, int kind, int idx);
+extern int func_ov002_021c33e4(int player, int gravePlayer, int graveIndex);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForOOversoul(int a, int unused1, int unused2) {
     int player = a & 1;
     u32 i = 0;
@@ -16,7 +17,7 @@ void Ov002_ListCardsForOOversoul(int a, int unused1, int unused2) {
         do {
             u32 id = p->id;
             if (Card_IsMonster(id) != 0 && Card_GetFrame(id) == 0 && Card_IsElementalHero(id) != 0 && func_ov002_021c33e4(a, a, i) != 0)
-                Ov002_AddToCardList(a, 14, i);
+                Ov002_AddToCardList(a, GRAVE, i);
             i++;
             p++;
         } while (i < base->graveCount);

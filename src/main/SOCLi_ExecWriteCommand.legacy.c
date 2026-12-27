@@ -35,8 +35,8 @@ typedef struct {
     int ptr;
 } Req_0206d600_t;
 
-extern Req_0206d600_t *SOCLi_CreateCommandPacket(void *a0, void *a1, int a2);
-extern int SOCLi_ExecCommandPacketInSendPipe(void *a0, void *a1);
+extern Req_0206d600_t *SOCLi_CreateCommandPacket(void *callback, void *socket, int wait);
+extern int SOCLi_ExecCommandPacketInSendPipe(void *a0, void *packet);
 extern int SOCLi_WriteCallBack(void *rb);
 extern unsigned short CPS_SocGetEport(void);
 extern void func_02094688(void *dst, void *src, int n);

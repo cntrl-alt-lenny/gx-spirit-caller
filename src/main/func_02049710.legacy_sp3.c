@@ -1,6 +1,6 @@
-extern int func_020497a8(int a0, int a1, int a2, void *buf);
+extern int func_020497a8(int a0, int out1, int out2, void *buf);
 extern void *func_020aaddc(void *buf);
-extern int func_02043728(void *buf, void *p1, int p2, int p3);
+extern int func_02043728(void *src, void *len, int dst, int size);
 
 int func_02049710(int a0, int a1, int a2, int a3, int *a4) {
     char buf[0x100];

@@ -20,7 +20,8 @@ struct F021f7ff8_Self {
     struct F021f7ff8_F4 f4;
 };
 
-extern void Ov002_AddPlayerEffect(unsigned int bit, unsigned short f0, unsigned int k, unsigned int fld);
+extern void Ov002_AddPlayerEffect(unsigned int player, unsigned short f0, unsigned int k,
+        unsigned int fld);
 
 int Ov002_StartHelpoemer(struct F021f7ff8_Self *self) {
     Ov002_AddPlayerEffect(self->f2.bit0, self->f0, 1, self->f4.field9);

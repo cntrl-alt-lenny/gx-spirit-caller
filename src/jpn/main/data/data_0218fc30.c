@@ -1,6 +1,6 @@
 struct El02010f84 {
-    int   _blk00[12];  /* 0x00-0x2f: identity-Q12-matrix-shaped init via func_020110a8(&e[i]) */
-    int   _blk30[12];  /* 0x30-0x5f: same, via func_020110a8((char*)&e[i]+0x30) */
+    int   _blk00[12];  /* 0x00-0x2f: identity-Q12-matrix-shaped init via Object3d_SetIdentityMatrix(&e[i]) */
+    int   _blk30[12];  /* 0x30-0x5f: same, via Object3d_SetIdentityMatrix((char*)&e[i]+0x30) */
     int   f60;
     int   f64;
     int   f68;
@@ -23,7 +23,7 @@ struct El02010f84 {
     char  pad_a4[4];   /* 0xa4-0xa7: unconfirmed, true gap */
     int   fa8;
     int   fac;
-    int   fb0;         /* holds &func_02010e9c in mode 1, 0 otherwise */
+    int   fb0;         /* holds &Object3d_SetOrthographicView in mode 1, 0 otherwise */
     int   fb4;
 };
 

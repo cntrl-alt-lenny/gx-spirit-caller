@@ -2,9 +2,9 @@
 
 extern void *DwcMatch_GetWork(void);
 extern void func_02049900(void *p);
-extern void DwcMatch_SetState(int x);
+extern void DwcMatch_SetState(int state);
 extern void func_0204b370(void);
-extern void func_0204f3c0(int mode);
+extern void DwcMatch_ResetMatch(int mode);
 extern unsigned char data_0219dc8c[];
 
 void func_020517a0(void *p, int a, int b, int c, int d, int e, int f, int g) {
@@ -39,5 +39,5 @@ void func_020517a0(void *p, int a, int b, int c, int d, int e, int f, int g) {
     data_0219dc8c[0] = 0;
     data_0219dc8c[1] = 0;
     *(short *)(data_0219dc8c + 2) = 0;
-    func_0204f3c0(0);
+    DwcMatch_ResetMatch(0);
 }

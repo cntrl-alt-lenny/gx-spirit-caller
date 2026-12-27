@@ -11,8 +11,8 @@ extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf178[];
 extern struct { char pad[0xb0]; u16 idx; } data_ov002_022d0e6c;
 
-extern void func_ov002_0226af94(int, int, int);
-extern void Ov002_SendHandCardToGrave(int, void *, int);
+extern void Ov002_RequestChooseOtherHandCard(int player, int effectId, int reveal);
+extern void Ov002_SendHandCardToGrave(int player, void *card, int flags);
 
 int Ov002_ResolveSpiritualWaterArtAoi(Arg *arg)
 {
@@ -23,7 +23,7 @@ int Ov002_ResolveSpiritualWaterArtAoi(Arg *arg)
         if (*(int *)(data_ov002_022cf178 + ((1 - arg->b) & 1) * 0x868) == 0) {
             return 0;
         }
-        func_ov002_0226af94(arg->b, arg->a, 1);
+        Ov002_RequestChooseOtherHandCard(arg->b, arg->a, 1);
         return 0x7f;
     case 0x7f:
         inv = 1 - arg->b;

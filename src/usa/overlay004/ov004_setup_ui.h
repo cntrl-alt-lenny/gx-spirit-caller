@@ -410,7 +410,7 @@ extern void Ov004_SetTaskFunc(UiTask *task, UiTaskFunc func);
  * without the attribute was found that matches. Ov004_ReportUsbConnectors and
  * Ov004_OpenAddressEntry rely on it as well, but would also match with the pointer
  * kept in a local variable. */
-extern int memcmp(const void *a, const void *b, u32 size) __attribute__((pure));
+extern int memcmp(const void *left, const void *right, u32 count) __attribute__((pure));
 
 /* Allocates zeroed memory. */
 extern void *Ov004_AllocCleared(u32 size, int align);

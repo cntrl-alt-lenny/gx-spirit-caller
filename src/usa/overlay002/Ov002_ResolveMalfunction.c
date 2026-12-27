@@ -22,8 +22,8 @@ struct Ov002Ent {
     struct Ov002W4 w4;
 };
 
-extern void func_ov002_021d8814(int a, int b, int c);
-extern void Ov002_FlipCardByEffect(int a, int b, int c, int d);
+extern void func_ov002_021d8814(int player, int area, int copy);
+extern void Ov002_FlipCardByEffect(int self, int b, int c, int d);
 
 int Ov002_ResolveMalfunction(int self, struct Ov002Ent *ent) {
     Ov002Player *s = data_ov002_022cf08c.players;

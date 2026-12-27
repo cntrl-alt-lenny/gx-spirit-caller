@@ -9,11 +9,28 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef long long s64;
 typedef int fx32;
-typedef struct { fx32 x, y, z; } Vec;
-typedef struct { Vec scale, inv; } ScalePair;
-typedef struct { u32 flags; Vec scale; ScalePair parent; } Result;
-typedef struct { u8 pad[0xc4]; u32 bits[8]; } State;
-typedef struct { ScalePair joints[64]; } ScaleCache;
+typedef struct {
+    fx32 x, y, z;
+} Vec;
+
+typedef struct {
+    Vec scale, inv;
+} ScalePair;
+
+typedef struct {
+    u32 flags;
+    Vec scale;
+    ScalePair parent;
+} Result;
+
+typedef struct {
+    u8 pad[0xc4];
+    u32 bits[8];
+} State;
+
+typedef struct {
+    ScalePair joints[64];
+} ScaleCache;
 
 extern State *data_021a1b1c;
 extern ScaleCache data_021a2920;

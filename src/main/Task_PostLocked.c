@@ -1,15 +1,17 @@
+#include "game/memory.h"
+
 /* Task_PostLocked: Task_InvokeLocked sibling — see scouting doc #175.
- * Body: IRQ-bracketed 2-worker dispatch + counter increment +
+ * Body: IRQ-bracketed 2-worker dispatch + blocks increment +
  * failure cleanup.
  *
  *     stmdb sp!, {r4, r5, r6, lr}
- *     mov   r6, r0                    ; cache arg0
- *     mov   r5, r1                    ; cache arg1
- *     mov   r4, r2                    ; cache arg2
+ *     mov   r6, r0                    ; cache size
+ *     mov   r5, r1                    ; cache alignment
+ *     mov   r4, r2                    ; cache group
  *     bl    OS_DisableIrq
- *     mov   r1, r4, lsl #0x10         ; zero-extend arg2 to u16
+ *     mov   r1, r4, lsl #0x10         ; zero-extend group to u16
  *     ldr   r2, .L_0200686c
- *     mov   r4, r0                    ; reuse r4 for saved mask
+ *     mov   r4, r0                    ; reuse r4 for irq mask
  *     ldr   r0, [r2, #0x1c]
  *     mov   r1, r1, lsr #0x10
  *     bl    func_0207d36c
@@ -18,7 +20,7 @@
  *     ldr   r0, [r0, #0x1c]
  *     mov   r2, r5
  *     bl    NNS_FndAllocFromExpHeapEx
- *     mov   r5, r0                    ; reuse r5 for result
+ *     mov   r5, r0                    ; reuse r5 for block
  *     mov   r0, r4
  *     bl    OS_RestoreIrq
  *     ldr   r0, .L_0200686c
@@ -34,8 +36,8 @@
  *   .L_0200686c: .word data_02104f1c
  *
  * 21 insns + 1 pool word, 0x74 bytes. Register reuse is critical:
- * r4 holds arg2 initially, then saved-mask; r5 holds arg1 then
- * result. Passing arg2 as `int` (not `unsigned short`) lets mwcc
+ * r4 holds group initially, then irq-mask; r5 holds alignment then
+ * block. Passing group as `int` (not `unsigned short`) lets mwcc
  * emit the `lsl 16; lsr 16` zero-extension that baserom uses and
  * free r4 for reuse.
  */
@@ -43,27 +45,21 @@
 #include <nitro/os_irq.h>
 #include <nnsys/fnd_heap.h>
 
-typedef struct {
-    char _pad_00[0x18];
-    int  counter;
-    void *handler_ctx;
-} manager_t;
+/* Set the group for following allocations. */
+extern u16 func_0207d36c(void *heap, u16 group);
+extern void func_020067f8(void);        /* called on allocation failure */
 
-extern manager_t data_02104f1c;
-extern unsigned short func_0207d36c(void *ctx, unsigned short arg);
-extern void func_020067f8(void);
+void *Task_PostLocked(int size, int alignment, int group) {
+    int irq = OS_DisableIrq();
+    void *block;
 
-int Task_PostLocked(void *arg0, int arg1, int arg2) {
-    int saved = OS_DisableIrq();
-    int result;
+    func_0207d36c(data_02104f1c.heap, (u16)group);
+    block = NNS_FndAllocFromExpHeapEx(data_02104f1c.heap, size, alignment);
+    OS_RestoreIrq(irq);
 
-    func_0207d36c(data_02104f1c.handler_ctx, (unsigned short)arg2);
-    result = NNS_FndAllocFromExpHeapEx(data_02104f1c.handler_ctx, arg0, arg1);
-    OS_RestoreIrq(saved);
-
-    data_02104f1c.counter++;
-    if (result == 0) {
+    data_02104f1c.blocks++;
+    if (block == 0) {
         func_020067f8();
     }
-    return result;
+    return block;
 }

@@ -20,17 +20,17 @@ extern Context *gDwcControl;
 extern char data_020ff838[], data_020ff83c[], data_020ff828[];
 extern int Dwc_HasError(void);
 extern void func_02046788(void);
-extern void func_0204664c(int arg);
-extern int func_02049118(int a);
-extern int func_02055654(void *self, int id);
-extern int func_020556c4(void **a0, int a1, int *out);
-extern int func_02055744(void *a0, int id, Entry *out);
-extern int func_02045a74(char *key, char *out, char *text, int sep);
-extern long strtoul(char *s, char **end, int base);
+extern void Dwc_SetSessionState(int arg);
+extern int DwcFriends_GetFriendProfileId(int index);
+extern int Gp_IsBuddy(void *self, int key);
+extern int Gp_GetBuddyIndex(void **a0, int a1, int *out);
+extern int Gp_GetBuddyStatus(void *self, int index, Entry *out);
+extern int Dwc_ReadDelimitedValue(char *key, char *out, char *text, int sep);
+extern long strtoul(char *str, char **endptr, int base);
 extern void func_020511a8(int a0, int a1, int a2, int a3, int a4);
 extern void func_020461ac(int a, int b, int c, int d, int e);
-extern void func_0204520c(int a0, int a1);
-extern int func_02048fc4(int id, char *a, char *b);
+extern void Dwc_SetError(int a0, int a1);
+extern int DwcFriends_SetPresence(int id, char *a, char *b);
 int func_02046c1c(int a0, Handler a1, int a2, int a3, int a4) {
     int index = -1;
     char number[4];
@@ -41,20 +41,20 @@ int func_02046c1c(int a0, Handler a1, int a2, int a3, int a4) {
     func_02046788();
     gDwcControl->handler = a1;
     gDwcControl->handler_arg = a2;
-    func_0204664c(5);
-    id = func_02049118(a0);
-    if (id == 0 || func_02055654(&gDwcControl->store, id) == 0) {
+    Dwc_SetSessionState(5);
+    id = DwcFriends_GetFriendProfileId(a0);
+    if (id == 0 || Gp_IsBuddy(&gDwcControl->store, id) == 0) {
         a3 = 11;
     } else {
-        func_020556c4(&gDwcControl->store, id, &index);
-        func_02055744(&gDwcControl->store, index, &entry);
+        Gp_GetBuddyIndex(&gDwcControl->store, id, &index);
+        Gp_GetBuddyStatus(&gDwcControl->store, index, &entry);
         if (entry.type != 6) {
             a3 = 11;
         } else {
             number[0] = '0';
-            func_02045a74(data_020ff838, number, entry.text, 47);
+            Dwc_ReadDelimitedValue(data_020ff838, number, entry.text, 47);
             first = strtoul(number, 0, 10);
-            func_02045a74(data_020ff83c, number, entry.text, 47);
+            Dwc_ReadDelimitedValue(data_020ff83c, number, entry.text, 47);
             second = strtoul(number, 0, 10);
             if (second == first) {
                 a3 = 13;
@@ -64,11 +64,11 @@ int func_02046c1c(int a0, Handler a1, int a2, int a3, int a4) {
             }
         }
     }
-    func_0204520c(a3, 0);
+    Dwc_SetError(a3, 0);
     gDwcControl->handler(a3, 0, 1, 0, 0, gDwcControl->handler_arg);
     if (gDwcControl != 0 && gDwcControl->state == 5) {
-        func_0204664c(3);
-        func_02048fc4(1, data_020ff828, 0);
+        Dwc_SetSessionState(3);
+        DwcFriends_SetPresence(1, data_020ff828, 0);
     }
     return 1;
 }

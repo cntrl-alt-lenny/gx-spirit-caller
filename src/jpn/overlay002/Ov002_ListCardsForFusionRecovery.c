@@ -1,3 +1,4 @@
+#include "game/ov002_areas.h"
 #include "ov002_core.h"
 
 extern int data_ov002_022cf0a0[];
@@ -17,7 +18,7 @@ void Ov002_ListCardsForFusionRecovery(int player, int unused1, int unused2) {
         char *base = (char *)data_ov002_022cf08c + b0 * 0x868;
         do {
             if (row->flag2 != 0) {
-                Ov002_AddToCardList(player, 14, idx);
+                Ov002_AddToCardList(player, GRAVE, idx);
             }
             idx++;
             row++;

@@ -1,5 +1,5 @@
 extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
-extern void *DArray_GetItem(char *s, int index);
+extern void *DArray_GetItem(char *array, int index);
 extern char data_020ffb00[];
 extern char data_020ffb04[];
 

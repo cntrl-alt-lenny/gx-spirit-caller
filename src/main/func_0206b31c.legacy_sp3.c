@@ -4,11 +4,11 @@ extern char data_02101db0[], data_02101df8[], data_02101e18[], data_02101e28[];
 extern int data_0219e3f0;
 struct F0206b568;
 extern void func_0206b568(struct F0206b568 *self);
-extern void *func_02068c08(void *ctx);
+extern void *GsServer_GetStringTable(void *ctx);
 extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern void func_0206a314(void *p, int value);
 extern int Gs_GetMilliseconds(void);
-extern void func_020a9950(void *p);
+extern void func_020a9950(unsigned int seed);
 extern void func_02055320();
 
 void func_0206b31c(unsigned char *ctx, char *a, char *b, char *c,
@@ -19,7 +19,7 @@ void func_0206b31c(unsigned char *ctx, char *a, char *b, char *c,
         return;
     *(int *)(ctx + 0) = 1;
     func_0206b568((struct F0206b568 *)ctx);
-    func_02068c08(ctx);
+    GsServer_GetStringTable(ctx);
     strcpy((char *)ctx + 0xc, a);
     strcpy((char *)ctx + 0x30, b);
     strcpy((char *)ctx + 0x54, c);
@@ -40,6 +40,6 @@ void func_0206b31c(unsigned char *ctx, char *a, char *b, char *c,
     *(int *)(ctx + 0x4b8) = arg4;
     func_0206a314(ctx, (int)data_02101df8);
     *(int *)(ctx + 0x5cc) = 0;
-    func_020a9950((void *)Gs_GetMilliseconds());
+    func_020a9950(Gs_GetMilliseconds());
     func_02055320();
 }

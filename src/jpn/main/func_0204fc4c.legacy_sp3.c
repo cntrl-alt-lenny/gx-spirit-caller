@@ -5,9 +5,9 @@ extern void DwcMatch_SetState(int x);
 extern int func_0204bdcc(void);
 extern void func_0204bed0(int x);
 extern void DwcMatch_Fail(void *a0, void *a1);
-extern int func_020624bc(int *p);
+extern int Gt2_CloseAllConnections(int *p);
 /* This caller passes a handle although the current callee C ignores it. */
-extern void func_02065714(int handle);
+extern void GsNat_CancelNegotiation(int handle);
 extern unsigned long long OS_GetTick(void);
 
 int func_0204fc4c(void *a, int b, int unused2) {
@@ -20,13 +20,13 @@ int func_0204fc4c(void *a, int b, int unused2) {
     DwcMatch_GetWork()->unk2c8[0] = 0;
     if (DwcMatch_GetWork()->unk1a1 == 1 || DwcMatch_GetWork()->unk1a0 == 1 || DwcMatch_GetWork()->unk1a0 == 2) return 1;
     if (DwcMatch_GetWork()->unk194 != 0) {
-        func_02065714(DwcMatch_GetWork()->unk194);
+        GsNat_CancelNegotiation(DwcMatch_GetWork()->unk194);
         DwcMatch_GetWork()->unk194 = 0;
     }
     if (DwcMatch_GetWork()->count != 0) {
         if (DwcMatch_GetWork()->unk1a0 == 0) {
             DwcMatch_GetWork()->unk1a0 = 3;
-            func_020624bc(**(int ***)((char *)DwcMatch_GetWork() + 4));
+            Gt2_CloseAllConnections(**(int ***)((char *)DwcMatch_GetWork() + 4));
         }
     } else if (DwcMatch_GetWork()->mode == 3) {
         DwcMatch_Fail((void *)6, (void *)0xfffec5d2);

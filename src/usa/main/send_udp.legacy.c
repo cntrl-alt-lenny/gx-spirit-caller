@@ -3,7 +3,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 extern u32 gOwnIpAddress;
 extern unsigned short calc_checksum_do(unsigned char *p, unsigned int n, unsigned int sum);
-extern unsigned int invert_checksum(unsigned int arg);
+extern unsigned int invert_checksum(unsigned int sum);
 extern void send_ip(void *header, u32 length, void *data, u32 size, u32 address, u8 protocol);
 #define SWAP(x) (((x) >> 8) | ((x) << 8))
 void send_udp(u8 *data, u32 size, void *ctx) {

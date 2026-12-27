@@ -8,9 +8,9 @@ typedef struct {
 
 extern char data_ov002_022ce288[];
 
-extern int Ov002_CanChangeControl(int player, int idx, int id);
+extern int Ov002_CanChangeControl(int self, int idx, int id);
 extern int func_ov002_021c1e44(void *self, int player, int idx);
-extern int func_ov002_021c1ef0(void *self, int player, int idx);
+extern int func_ov002_021c1ef0(void *card, int side, int slot);
 
 int Ov002_FitsSlotShiensSpy(Card *self, int player, int idx) {
     if (self->flag != player)

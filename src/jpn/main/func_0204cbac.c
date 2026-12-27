@@ -6,9 +6,9 @@ extern int func_0204bd50(int a0);
 extern void func_0204be8c(void);
 extern void func_0204bed0(int a);
 extern int func_0204cf08(int a, int b, int c);
-extern void func_02065714(int unused0);
+extern void GsNat_CancelNegotiation(int unused0);
 typedef struct Mgr Mgr;
-extern void func_02067368(Mgr *m);
+extern void GsReport_ReportStateChange(Mgr *m);
 extern long long OS_GetTick(void);
 int func_0204cbac(int a0) {
     int flag;
@@ -22,7 +22,7 @@ int func_0204cbac(int a0) {
     if (flag != 0) {
         DwcMatch_GetWork()->unk17 = 0;
         DwcMatch_GetWork()->unk20 = 0;
-        func_02067368(*(Mgr **)((char *)DwcMatch_GetWork() + 0x10));
+        GsReport_ReportStateChange(*(Mgr **)((char *)DwcMatch_GetWork() + 0x10));
     }
     if (DwcMatch_GetWork()->count < 31) {
         p = DwcMatch_GetWork();
@@ -30,7 +30,7 @@ int func_0204cbac(int a0) {
     }
     DwcMatch_GetWork()->unk3c4 = 0xff;
     if (DwcMatch_GetWork()->unk194 != 0) {
-        func_02065714(DwcMatch_GetWork()->unk194);
+        GsNat_CancelNegotiation(DwcMatch_GetWork()->unk194);
         DwcMatch_GetWork()->unk194 = 0;
     }
     p = DwcMatch_GetWork();

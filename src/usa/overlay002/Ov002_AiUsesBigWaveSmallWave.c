@@ -1,24 +1,14 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef int s32;
+#include "../game/ov002_ai.h"
 
-typedef struct {
-    u16 a;
-    u16 side : 1;
-    u16 rest : 15;
-} Arg;
+extern s32 Ov002_AiCompareBoards(u32 player);
+extern s32 Ov002_CountFittingSlots(Ov002Effect *effect);
+extern s32 Ov002_CountListableCards(u32 player, u16 card, s32 filter);
 
-extern s32 func_ov002_02280870(u32 side);
-extern s32 Ov002_CountFittingSlots(Arg *p);
-extern s32 Ov002_CountListableCards(u32 side, u16 a, s32 c);
-
-s32 Ov002_AiUsesBigWaveSmallWave(Arg *p)
-{
-    s32 v;
-
-    if (func_ov002_02280870(p->side) >= 0) {
+s32 Ov002_AiUsesBigWaveSmallWave(Ov002Effect *effect) {
+    s32 targets;
+    if (Ov002_AiCompareBoards(effect->player) >= 0) {
         return 0;
     }
-    v = Ov002_CountFittingSlots(p);
-    return v <= Ov002_CountListableCards(p->side, p->a, 0);
+    targets = Ov002_CountFittingSlots(effect);
+    return targets <= Ov002_CountListableCards(effect->player, effect->id, 0);
 }

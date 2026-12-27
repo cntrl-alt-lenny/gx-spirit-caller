@@ -1,9 +1,10 @@
+#include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
 
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetLevel(int id);
-extern int func_ov002_021c33e4(int a, int b, int c);
-extern void Ov002_AddToCardList(int player, int kind, int idx);
+extern int func_ov002_021c33e4(int player, int gravePlayer, int graveIndex);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
 void Ov002_ListCardsForAgido(int player, int unused, int kind) {
     int i = 0;
@@ -16,7 +17,7 @@ void Ov002_ListCardsForAgido(int player, int unused, int kind) {
         id = row->id;
         if (Card_GetType(id) == 17 && func_ov002_021c33e4(player, player, i) != 0) {
             if (kind == ((int)Card_GetLevel(id) >= 6 ? 6 : (int)Card_GetLevel(id))) {
-                Ov002_AddToCardList(player, 14, i);
+                Ov002_AddToCardList(player, GRAVE, i);
             }
         }
         i++;

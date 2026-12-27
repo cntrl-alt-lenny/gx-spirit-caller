@@ -4,13 +4,13 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 extern u16 gVramBankState[];
-void GX_SetBankForBGExtPltt(int v)
-{
+
+void GX_SetBankForBGExtPltt(int banks) {
     u16 t = gVramBankState[7];
     u16 c = gVramBankState[0];
-    gVramBankState[0] = ~v & (c | t);
-    gVramBankState[7] = v;
-    switch (v) {
+    gVramBankState[0] = ~banks & (c | t);
+    gVramBankState[7] = banks;
+    switch (banks) {
     case 0:
         *(u32 *)0x04000000 &= ~0x40000000;
         break;
@@ -31,7 +31,3 @@ void GX_SetBankForBGExtPltt(int v)
     }
     GX_VRAMCNT_SetLCDC_(gVramBankState[0]);
 }
-
-
-
-

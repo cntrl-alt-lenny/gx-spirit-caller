@@ -1,3 +1,5 @@
+#include "game/ov002_choice_ids.h"
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -14,31 +16,32 @@ typedef struct {
 } Obj;
 struct Global { char pad[0x5a8]; int state; int value; };
 extern struct Global data_ov002_022ce1a8;
-extern void func_ov002_021ae320(int a, int b);
-extern void Ov002_OpenCardList(int a, int b, int c, int d);
-extern u32 *func_ov002_021aff6c(int id);
+extern void Ov002_ShowPrompt(int player, int text);
+extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
+extern u32 *Ov002_GetListCardByOrder(int order);
 extern int Ov002_CountFreeMonsterZones(int arg0);
 extern int Ov002_FindFreeMonsterZone(int arg0);
-extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+        unsigned short value);
 extern void func_ov002_021e2a4c(void);
 extern void func_ov002_021e2b6c(void);
-extern int func_ov002_021ff310(Obj *p, int unused1);
-extern int Ov002_ListCards(int ctx,int card_id,int arg2);
-extern void func_ov002_0227acc8(int side, void *p, int c, int d);
+extern int Ov002_CanActivateSpecialSummonFromList(Obj *effect, int unused1);
+extern int Ov002_ListCards(int player,int card,int filter);
+extern void func_ov002_0227acc8(int player, void *card, int faceUp, int sourceAndFlags);
 int Ov002_ResolveHystericParty(Obj *p, int arg1) {
     u32 side = p->bit0 ^ p->bit14;
     u32 bit = p->bit0;
     switch(data_ov002_022ce1a8.state) {
     case 0x80: {
         int n;
-        if (func_ov002_021ff310(p, arg1) == 0) return 0;
+        if (Ov002_CanActivateSpecialSummonFromList(p, arg1) == 0) return 0;
         n = Ov002_CountFreeMonsterZones(side);
         if (n < Ov002_ListCards(side,p->id,0))
             p->total = Ov002_CountFreeMonsterZones(side);
         else
             p->total = Ov002_ListCards(side,p->id,0);
         if (p->total == 0) return 0;
-        func_ov002_021ae320(side,0x11d);
+        Ov002_ShowPrompt(side,MSG_SUMMON_MONSTERS);
         return 0x7e;
     }
     case 0x7e: {
@@ -52,7 +55,7 @@ int Ov002_ResolveHystericParty(Obj *p, int arg1) {
     case 0x7d:
         if (p->count < p->total) {
             data_ov002_022ce1a8.value = Ov002_FindFreeMonsterZone(side);
-            func_ov002_0227acc8(side,func_ov002_021aff6c(p->count+1),1,p->id<<16);
+            func_ov002_0227acc8(side,Ov002_GetListCardByOrder(p->count+1),1,p->id<<16);
             return 0x7c;
         }
         func_ov002_021e2b6c();

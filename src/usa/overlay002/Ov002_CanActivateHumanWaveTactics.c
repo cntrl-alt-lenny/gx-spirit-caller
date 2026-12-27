@@ -1,7 +1,6 @@
-/* Ov002_CanActivateHumanWaveTactics: 021ff2cc-query predicate — require Ov002_SlotHasEffect(bit0,
- * 11,
- * f0) and the cf09c per-player count slot, then return the 021ff2cc(self,
- * arg1) query. */
+#include "game/ov002_areas.h"
+
+/* Require both the player effect and a non-zero count before checking for a free summon zone. */
 
 struct Func022087f8F2 {
     unsigned short bit0 : 1;
@@ -13,14 +12,14 @@ struct Func022087f8Self {
     struct Func022087f8F2 f2;
 };
 
-extern int Ov002_SlotHasEffect(unsigned int bit, int kind, unsigned int f0);
+extern int Ov002_SlotHasEffect(unsigned int player, int slot, unsigned int effectId);
 extern char data_ov002_022cf09c[];
-extern int func_ov002_021ff2cc(struct Func022087f8Self *self, int arg1);
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(struct Func022087f8Self *effect, int arg1);
 
 int Ov002_CanActivateHumanWaveTactics(struct Func022087f8Self *self, int arg1) {
-    if (Ov002_SlotHasEffect(self->f2.bit0, 11, self->f0) == 0)
+    if (Ov002_SlotHasEffect(self->f2.bit0, PLAYER_EFFECTS, self->f0) == 0)
         return 0;
     if (*(int *)(data_ov002_022cf09c + (self->f2.bit0 & 1) * 0x868) == 0)
         return 0;
-    return func_ov002_021ff2cc(self, arg1);
+    return Ov002_CanActivateSpecialSummonWithFreeZone(self, arg1);
 }

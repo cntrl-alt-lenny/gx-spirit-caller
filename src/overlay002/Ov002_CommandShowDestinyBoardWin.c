@@ -1,21 +1,14 @@
-#include "game/ov002_duel.h"
-
-typedef struct {
-    unsigned short flags;
-    char pad[0x80a];
-    int state;
-    int count;
-} State;
-extern State data_ov002_022ce950;
+#include "game/ov002_command.h"
 
 extern int data_ov002_022be10c[];
-extern int func_ov002_0229ade0(int, int, int, int);
-extern int Ov002_IsScreenCommandBusy(int arg);
-void Ov002_CommandShowDestinyBoardWin(void)
-{
-    int flag = (data_ov002_022ce950.flags & 0x8000) ? 1 : 0;
-    if (data_ov002_022ce950.count == 0) {
-        Ov002Player *bank = &data_ov002_022cf16c.players[flag & 1];
+extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+extern int Ov002_IsScreenCommandBusy(int screen);
+
+void Ov002_CommandShowDestinyBoardWin(void) {
+    int winner = COMMAND_PLAYER;
+
+    if (COMMAND_QUEUE.step == 0) {
+        Ov002Player *bank = &DUEL.players[winner & 1];
         int i;
         for (i = 0; i < 5; i++) {
             int id = data_ov002_022be10c[i];
@@ -23,14 +16,15 @@ void Ov002_CommandShowDestinyBoardWin(void)
             Ov002Slot *entry = &bank->slots[5];
             for (j = 5; j < 10; j++, entry++) {
                 if (id == entry->card.id) {
-                    func_ov002_0229ade0(0x3b, flag, j, (unsigned short)((i & 0xff) | 0x100));
+                    Ov002_StartScreenCommand(0x3b, winner, j, (unsigned short)((i & 0xff) | 0x100));
                     break;
                 }
             }
         }
-        data_ov002_022ce950.count++;
+        COMMAND_QUEUE.step++;
     } else {
-        if (Ov002_IsScreenCommandBusy(0x3b) == 0)
-            data_ov002_022ce950.state = 0;
+        if (Ov002_IsScreenCommandBusy(0x3b) == 0) {
+            COMMAND_QUEUE.active = 0;
+        }
     }
 }

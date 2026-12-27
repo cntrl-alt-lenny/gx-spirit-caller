@@ -1,5 +1,8 @@
-/* Ov002_QueueSendCardId: arg-pack post — kind 43 (+0x8000 when arg0 set), tag 1. */
+#include "game/ov002_command_ids.h"
+
 #include "ov002_core.h"
-void Ov002_QueueSendCardId(int arg0, int arg1) {
-    Ov002_QueueCommand((u16)((arg0 ? 0x8000 : 0) | 43), (u16)arg1, 1, 0);
+
+void Ov002_QueueSendCardId(int player, int cardId) {
+    Ov002_QueueCommand(
+            (u16)((player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_SEND_CARD_ID), (u16)cardId, 1, 0);
 }

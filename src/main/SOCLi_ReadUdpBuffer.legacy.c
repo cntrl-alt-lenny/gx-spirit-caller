@@ -7,14 +7,12 @@
 
 typedef unsigned short u16;
 typedef unsigned int u32;
-
 typedef struct Packet {
     struct Packet *next;
     u16 size;
     u16 tag;
     u32 value;
-} Packet;               /* the data follows */
-
+} Packet; /* the data follows */
 /* `tail` and `head` are also written by SOCLi_UdpRecvCallback, the receive callback that
  * SOCLi_CreateSocketCallBack installs: it appends a packet and wakes `queue`, on which this
  * function sleeps. The original reads `head` once before interrupts are off and
@@ -34,7 +32,7 @@ typedef struct {
     char pad0[0x64];
     State *state;
     char pad68[8];
-    short flags;        /* 0x1 open */
+    short flags; /* 0x1 open */
 } Socket;
 
 typedef struct {
@@ -48,7 +46,10 @@ extern void func_02094688(const void *src, void *dst, u32 size);
 
 static inline int is_open(const Socket *socket) {
     int open = 0;
-    if (socket != 0) open = (socket->flags & 1) != 0;
+
+    if (socket != 0) {
+        open = (socket->flags & 1) != 0;
+    }
     return open;
 }
 
@@ -71,16 +72,23 @@ int SOCLi_ReadUdpBuffer(Socket *socket, void *dst, int size, u16 *tag, u32 *valu
         }
         packet = state->head;
     }
-
     if (packet != 0) {
-        if (size > packet->size) size = packet->size;
+        if (size > packet->size) {
+            size = packet->size;
+        }
         func_02094688(packet + 1, dst, size);
-        if (tag != 0) *tag = packet->tag;
-        if (value != 0) *value = packet->value;
+        if (tag != 0) {
+            *tag = packet->tag;
+        }
+        if (value != 0) {
+            *value = packet->value;
+        }
         result = packet->size;
         if (state->mode == 0) {
             state->head = packet->next;
-            if (packet->next == 0) state->tail = 0;
+            if (packet->next == 0) {
+                state->tail = 0;
+            }
             data_0219ecd8->free(packet);
             state->used -= result;
         }

@@ -1,20 +1,28 @@
 #include <nitro/os_sync.h>
 #include <nitro/snd.h>
 
-struct S { int active; int f4; char pad8[0x18]; int f20; int f24; int f28; int f2c; };
+struct S {
+    int active;
+    int f4;
+    char pad8[0x18];
+    int f20;
+    int f24;
+    int f28;
+    int f2c;
+};
 extern struct S data_021a516c;
 extern char data_021a512c[];
-extern void SND_StopTimer(int a, int b, int c, int d);
-extern void NNS_SndUnlockCapture(int a);
+extern void SND_StopTimer(int channels, int capture, int alarms, int d);
+extern void NNS_SndUnlockCapture(int mask);
 extern void NNS_SndUnlockChannel(int a);
-extern void NNS_SndFreeAlarm(int a);
+extern void NNS_SndFreeAlarm(int bit);
 extern void SND_SetOutputSelector(int a, int b, int c, int d);
 
-void NNSi_SndCaptureStop(void)
-{
+void NNSi_SndCaptureStop(void) {
     struct S *s = &data_021a516c;
     int ok;
     int mask;
+
     if (s->active == 0) {
         return;
     }
@@ -27,6 +35,7 @@ void NNSi_SndCaptureStop(void)
     SND_StopTimer(s->f24, s->f28, mask, 0);
     if (ok) {
         int t = SND_GetCurrentCommandTag();
+
         SND_FlushCommand(1);
         SND_WaitForCommandProc(t);
         while (OS_ReceiveMessage(data_021a512c, 0, 0) != 0) {

@@ -6,7 +6,7 @@ typedef struct Obj02033554 {
     int  f_e80;  /* state, +0xe80 */
 } Obj02033554;
 
-extern void func_02033438(void *p);
+extern void Wifi_LogOut(void *p);
 extern void func_02033464(void *p);
 extern void func_0204524c(void);
 
@@ -17,13 +17,13 @@ void func_02033504(Obj02033554 *obj) {
     case 2:
         break;
     case 3:
-        func_02033438(obj);
+        Wifi_LogOut(obj);
         break;
     case 4:
     case 5:
         break;
     case 6:
-        func_02033438(obj);
+        Wifi_LogOut(obj);
         func_02033464(obj);
         break;
     case 7:

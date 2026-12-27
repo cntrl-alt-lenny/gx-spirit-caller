@@ -1,123 +1,107 @@
-/* The script player: eight script slots and the state they share, and the functions next to them. */
+#include "game/script_state.h"
+
 #include <nitro/mi.h>
 
 typedef struct Obj27144 Obj27144;
 typedef struct Obj28804 Obj28804;
-typedef struct { unsigned type; void *ptr; int unk; } Entry;
-typedef struct {
-    unsigned flag0 : 1;
-    unsigned rest : 31;
-    unsigned *script;
-    int unk8;
-    void (*callback)(void *);
-    void *arg;
-    int count;
-    Entry entries[128];
-} Slot;
-typedef struct {
-    int state;
-    int current;
-    int users;
-    int options[3];                 /* all callers set 0 or 1 */
-    int sizes[7];
-    Slot slots[8];
-} Player;
-Player data_02194340 = {0};
+ScriptPlayer data_02194340 = {0};
 
-/* Fill32 uses r0, r1 and r2 for the value, destination and size. */
-extern int Script_UpdateAll(Player *p);
-extern int Script_DrawAll(Player *p);
-extern int Script_CreateObjects(void *slot, unsigned *p);
-extern int Script_InitShared(int x);
-extern int func_02021bac(void);
-extern int func_02021cbc(int *p);
-extern int func_02023274(int x);
-extern int func_02023478(void);
-extern int func_02023574(int *p);
-extern int func_02023f7c(int x);
-extern int func_02023fec(void);
-extern int func_020240a0(int *p);
-extern int func_02024430(int x);
-extern int func_020244e8(void);
-extern int func_020245e8(void *p);
-extern int func_02026fd8(int x);
-extern int func_02027048(void);
-extern int func_02027144(Obj27144 *p);
-extern int func_020285bc(int x);
-extern int func_020286a0(void);
-extern int func_02028804(Obj28804 *p);
-extern int func_0202a1cc(int x);
-extern int func_0202a240(void);
-extern int func_0202a2f8(int *p);
+extern int Script_UpdateAll(ScriptPlayer *player);
+extern int Script_DrawAll(ScriptPlayer *player);
+/* Each object type has its own setup, release and close routines. */
+extern int Script_ClearSharedObjects(void);
+extern int Script_ReleaseSharedObject(int *p);
+extern int Script_InitCameraPool(int count);
+extern int Script_FreeCameraPool(void);
+extern int Script_ReleaseCamera(int *p);
+extern int Script_InitLightPool(int count);
+extern int Script_FreeLightPool(void);
+extern int Script_ReleaseLightSet(int *value);
+extern int Script_InitModelPool(int count);
+extern int Script_FreeModelPool(void);
+extern int Script_ReleaseModel(void *p);
+extern int Script_InitBackgroundPool(int count);
+extern int Script_FreeBackgroundPool(void);
+extern int Script_ReleaseBackground(Obj27144 *p);
+extern int Script_InitSpritePool(int count);
+extern int Script_FreeSpritePool(void);
+extern int Script_ReleaseSprite(Obj28804 *p);
+extern int Script_InitEffectPool(int count);
+extern int Script_FreeEffectPool(void);
+extern int Script_ReleaseEffect(int *p);
 
-int ScriptPlayer_Update(void)
-{
-    Player *player = &data_02194340;
+int ScriptPlayer_Update(void) {
+    ScriptPlayer *player = &data_02194340;
+
     switch (player->state) {
-    case 0: break;
-    case 1: Script_UpdateAll(player); break;
-    case 2: break;
+    case PLAYER_STOPPED: break;
+    case PLAYER_RUNNING: Script_UpdateAll(player); break;
+    case PLAYER_DRAW_ONLY: break;
     }
     return 1;
 }
 
-int ScriptPlayer_Draw(void)
-{
-    Player *player = &data_02194340;
+int ScriptPlayer_Draw(void) {
+    ScriptPlayer *player = &data_02194340;
+
     switch (player->state) {
-    case 0: break;
-    case 1:
-    case 2: Script_DrawAll(player); break;
+    case PLAYER_STOPPED: break;
+    case PLAYER_RUNNING:
+    case PLAYER_DRAW_ONLY: Script_DrawAll(player); break;
     }
     return 1;
 }
 
-int ScriptPlayer_SetOption(int option, int value)
-{
+int ScriptPlayer_SetOption(int option, int value) {
     data_02194340.options[option] = value;
     return 1;
 }
 
-int func_020211a4(int option)
-{
+/* Read a player option. */
+int ScriptPlayer_GetOption(int option) {
     return data_02194340.options[option];
 }
 
-int ScriptPlayer_SetObjectLimit(int idx, int size)
-{
-    data_02194340.sizes[idx] = size;
+int ScriptPlayer_SetObjectLimit(int type, int count) {
+    data_02194340.limits[type] = count;
     return 1;
 }
 
-void *Script_Open(unsigned *script)
-{
-    Player *player = &data_02194340;
-    Slot *slot;
+Script *Script_Open(const u32 *script) {
+    ScriptPlayer *player = &data_02194340;
+    Script *slot;
     int i = 0;
 
+    /* The caller must leave a free slot. The original uses the index even at the limit. */
     for (;;) {
-        if (player->slots[i].script == 0) break;
-        if (++i >= 8) break;
+        if (player->slots[i].commands == 0) {
+            break;
+        }
+        if (++i >= SCRIPT_SLOTS) {
+            break;
+        }
     }
     slot = &player->slots[i];
-    Fill32(0, slot, sizeof(Slot));
-    slot->script = script;
+    Fill32(0, slot, sizeof(Script));
+    slot->commands = script;
     if (player->users == 0) {
-        Script_InitShared(player->sizes[0]);
-        if (func_020211a4(1) == 0) {
-            func_02023274(player->sizes[1]);
-            func_02023f7c(player->sizes[2]);
-            func_02024430(player->sizes[3]);
+        Script_InitShared(player->limits[0]);
+        if (ScriptPlayer_GetOption(1) == 0) {
+            Script_InitCameraPool(player->limits[1]);
+            Script_InitLightPool(player->limits[2]);
+            Script_InitModelPool(player->limits[3]);
         }
-        if (func_020211a4(2) == 0) {
-            func_02026fd8(player->sizes[4]);
-            func_020285bc(player->sizes[5]);
+        if (ScriptPlayer_GetOption(2) == 0) {
+            Script_InitBackgroundPool(player->limits[4]);
+            Script_InitSpritePool(player->limits[5]);
         }
-        func_0202a1cc(player->sizes[6]);
+        Script_InitEffectPool(player->limits[6]);
     }
     for (;;) {
-        if ((*script >> 24) == 0) return 0;
-        if ((*script >> 24) == 0xf1) {
+        if ((*script >> 24) == 0) {
+            return 0;
+        }
+        if ((*script >> 24) == (SCRIPT_BEGIN >> 24)) {
             slot->count = Script_CreateObjects(slot, script);
             break;
         }
@@ -127,50 +111,59 @@ void *Script_Open(unsigned *script)
     return slot;
 }
 
-int Script_Close(Slot *slot)
-{
-    Player *player = &data_02194340;
+int Script_Close(Script *slot) {
+    ScriptPlayer *player = &data_02194340;
     int i;
-    Entry *entry;
-    if (player->state == 0) return 1;
-    if (slot->script == 0) return 0;
+    ScriptEntry *entry;
+    if (player->state == PLAYER_STOPPED) {
+        return 1;
+    }
+    if (slot->commands == 0) {
+        return 0;
+    }
     for (i = 0; i < slot->count; i++) {
         entry = &slot->entries[i];
         switch (entry->type) {
-        case 0: func_02021cbc(entry->ptr); break;
-        case 1: func_02023574(entry->ptr); break;
-        case 2: func_020240a0(entry->ptr); break;
-        case 3: func_020245e8(entry->ptr); break;
-        case 4: func_02027144(entry->ptr); break;
-        case 5: func_02028804(entry->ptr); break;
-        case 6: func_0202a2f8(entry->ptr); break;
+        case 0: Script_ReleaseSharedObject(entry->object); break;
+        case 1: Script_ReleaseCamera(entry->object); break;
+        case 2: Script_ReleaseLightSet(entry->object); break;
+        case 3: Script_ReleaseModel(entry->object); break;
+        case 4: Script_ReleaseBackground(entry->object); break;
+        case 5: Script_ReleaseSprite(entry->object); break;
+        case 6: Script_ReleaseEffect(entry->object); break;
         }
     }
-    if (slot->callback != 0) slot->callback(slot->arg);
-    Fill32(0, slot, sizeof(Slot));
+    if (slot->callback != 0) {
+        slot->callback(slot->arg);
+    }
+    Fill32(0, slot, sizeof(Script));
     if (--player->users == 0) {
-        player->state = 0;
-        func_02021bac();
-        if (func_020211a4(1) == 0) {
-            func_02023478();
-            func_02023fec();
-            func_020244e8();
+        player->state = PLAYER_STOPPED;
+        Script_ClearSharedObjects();
+        if (ScriptPlayer_GetOption(1) == 0) {
+            Script_FreeCameraPool();
+            Script_FreeLightPool();
+            Script_FreeModelPool();
         }
-        if (func_020211a4(2) == 0) {
-            func_02027048();
-            func_020286a0();
+        if (ScriptPlayer_GetOption(2) == 0) {
+            Script_FreeBackgroundPool();
+            Script_FreeSpritePool();
         }
-        func_0202a240();
+        Script_FreeEffectPool();
     }
     return 1;
 }
 
-int func_0202142c(Slot *slot)
-{
-    Player *player = &data_02194340;
-    if (player->state != 1) return 1;
-    if (slot->script == 0) return 0;
-    slot->flag0 = 1;
-    player->state = 2;
+/* Pause the slot and keep drawing the other scripts. */
+int ScriptPlayer_PauseUpdates(Script *slot) {
+    ScriptPlayer *player = &data_02194340;
+    if (player->state != PLAYER_RUNNING) {
+        return 1;
+    }
+    if (slot->commands == 0) {
+        return 0;
+    }
+    slot->paused = 1;
+    player->state = PLAYER_DRAW_ONLY;
     return 1;
 }

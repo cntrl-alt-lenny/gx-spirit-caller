@@ -1,7 +1,7 @@
 extern void *gDwcFriends;
 extern int func_02047804(void);
-extern int func_020438b8(int a, int b, char *buf, int size);
-extern int func_02049038(int id, char *a, char *b);
+extern int func_020438b8(int src, int len, char *dst, int capacity);
+extern int DwcFriends_SetPresence(int id, char *a, char *b);
 
 int func_02049684(int a, int b) {
     char buf[0x100];
@@ -14,5 +14,5 @@ int func_02049684(int a, int b) {
         return 0;
     }
     buf[n] = 0;
-    return func_02049038(-1, 0, buf) == 0;
+    return DwcFriends_SetPresence(-1, 0, buf) == 0;
 }

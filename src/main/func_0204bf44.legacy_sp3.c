@@ -1,10 +1,10 @@
 extern void *DwcMatch_GetWork(void);
-extern int func_02049120(int key);
-extern int func_0204aaf4(int code);
+extern int DwcFriends_FindFriendIndex(int key);
+extern int DwcMatch_CheckBrowserResult(int code);
 extern void func_0204c120(void);
 extern int func_0204cf7c(int, int, int);
-extern int func_0204f0a8(int);
-extern void func_0204f3c0(int mode);
+extern int DwcMatch_QueryServers(int);
+extern void DwcMatch_ResetMatch(int mode);
 typedef void (*Callback)(int, int, int, int, int, int);
 typedef struct {
     char pad0[0x15];
@@ -23,17 +23,17 @@ void func_0204bf44(int action) {
         func_0204c120();
         return;
     }
-    func_0204f3c0(action);
+    DwcMatch_ResetMatch(action);
     if (((Context *)DwcMatch_GetWork())->mode == 2 || ((Context *)DwcMatch_GetWork())->mode == 3) {
         empty = ((Context *)DwcMatch_GetWork())->key == 0;
         saved = DwcMatch_GetWork();
-        index = func_02049120(((Context *)DwcMatch_GetWork())->key);
+        index = DwcFriends_FindFriendIndex(((Context *)DwcMatch_GetWork())->key);
         saved->callback(0, 1, empty, 0, index, ((Context *)DwcMatch_GetWork())->arg);
         return;
     }
     if (((Context *)DwcMatch_GetWork())->mode == 0) {
         if (action != 1) return;
-        if (func_0204aaf4(func_0204f0a8(0)) != 0) return;
+        if (DwcMatch_CheckBrowserResult(DwcMatch_QueryServers(0)) != 0) return;
     } else {
         if (((Context *)DwcMatch_GetWork())->mode != 1) return;
         if (action != 1) return;

@@ -1,12 +1,14 @@
+#include "game/ov002_areas.h"
+
 extern char data_ov002_022cf16c[];
 struct Count { unsigned int count; char pad[0x864]; };
 extern struct Count data_ov002_022cf17c[];
 extern struct Count data_ov002_022cf180[];
-extern int Card_IsMonster(int x);
-extern int Card_IsDestinyHero(int a0);
+extern int Card_IsMonster(int id);
+extern int Card_IsDestinyHero(int id);
 extern unsigned int Card_GetLevel(int id);
 extern int func_ov002_021ca440(int arg0, int arg1);
-extern void Ov002_AddToCardList(int player, int kind, int index);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 struct Slot { unsigned int id : 13; unsigned int rest : 19; };
 struct Row { char pad[0x10]; unsigned int count13; unsigned int count14; struct Slot slots[1]; };
 void Ov002_ListCardsForOverDestiny(int player, int unused, int limitArg) {
@@ -27,7 +29,7 @@ void Ov002_ListCardsForOverDestiny(int player, int unused, int limitArg) {
             do {
                 id = slot->id;
                 if (Card_IsMonster(id) != 0 && Card_IsDestinyHero(id) != 0)
-                    Ov002_AddToCardList(player, 14, i);
+                    Ov002_AddToCardList(player, GRAVE, i);
                 i++;
                 slot++;
             } while (i < row->count14);
@@ -47,7 +49,7 @@ void Ov002_ListCardsForOverDestiny(int player, int unused, int limitArg) {
             do {
                 id2 = slot2->id;
                 if (Card_IsMonster(id2) != 0 && Card_GetLevel(id2) <= (limit >> 1) && Card_IsDestinyHero(id2) != 0 && func_ov002_021ca440(player, id2) != 0)
-                    Ov002_AddToCardList(player, 13, j);
+                    Ov002_AddToCardList(player, DECK, j);
                 j++;
                 slot2++;
             } while (j < row2->count13);

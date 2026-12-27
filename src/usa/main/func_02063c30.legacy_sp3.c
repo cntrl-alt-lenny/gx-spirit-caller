@@ -3,12 +3,12 @@ typedef struct {
     unsigned short f_66;
 } obj_t;
 
-extern int func_02063d54(void *a0);
+extern int func_02063d54(void *self);
 extern int func_02063d98(void *a0, void *a2, int a3);
-extern int func_02063e04(void *a0);
-extern int func_02063e5c(void *a0, char *a2, int a3);
-extern int func_02063f70(void *a0, void *a2, int a3);
-extern int func_0206404c(void *a0, void *a2, int a3);
+extern int func_02063e04(void *self);
+extern int func_02063e5c(void *self, char *data, int size);
+extern int func_02063f70(void *self, void *a2, int count);
+extern int func_0206404c(void *self, void *a2, int a3);
 extern int func_020640e4(void *a0, void *a2, int a3);
 
 int func_02063c30(void *a0, int a1, void *a2, int a3) {

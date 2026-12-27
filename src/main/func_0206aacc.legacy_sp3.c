@@ -4,10 +4,10 @@
  * its first word through func_0206b47c; then free the list and clear p->f8.
  * VERIFIED byte-exact under sp3, incl. early-return addeq/popeq and the
  * count reloaded each iteration. */
-extern int  DArray_GetCount(void *list);
-extern int *DArray_GetItem(void *list, int i);
-extern void func_0206b47c(void *p, int v);
-extern void func_02054148(void *list);
+extern int  DArray_GetCount(void *array);
+extern int *DArray_GetItem(void *array, int index);
+extern void func_0206b47c(void *self, int v);
+extern void DArray_FreeArray(void *list);
 
 struct S { int f0; char p4[4]; void *f8; };
 
@@ -18,6 +18,6 @@ void func_0206aacc(struct S *p) {
         int *e = DArray_GetItem(p->f8, i);
         func_0206b47c(p, e[0]);
     }
-    func_02054148(p->f8);
+    DArray_FreeArray(p->f8);
     p->f8 = 0;
 }

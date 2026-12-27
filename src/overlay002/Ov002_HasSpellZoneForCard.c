@@ -1,9 +1,9 @@
 #include "ov002_core.h"
 
-extern int Card_GetIcon(int a);
-extern int Ov002_CountActiveCards(int a);
+extern int Card_GetIcon(int id);
+extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CountFieldCardsIncludingBattle(int player);
-extern int Ov002_FindFreeSpellZone(int player);
+extern int Ov002_FindFreeSpellZone(int self);
 
 int Ov002_HasSpellZoneForCard(int player, int arg1) {
     if (Card_GetIcon(arg1) == 2) {

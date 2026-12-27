@@ -3,7 +3,6 @@
  * set, then calls the function pointer at field_40 with &data as
  * arg, forever. No epilogue in the target -- infinite loop, matches
  * a bare for(;;). */
-
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
@@ -31,7 +30,6 @@ void CARDi_TaskThread(void) {
                 OS_SleepThread(0);
             } while (!(p->field_114 & 8));
         }
-
         OS_RestoreIrq(saved);
         p->field_40(p);
     }

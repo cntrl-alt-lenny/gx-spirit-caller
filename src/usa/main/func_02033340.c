@@ -8,12 +8,12 @@ extern void func_02032cd8(void *, void *);
 extern int func_02046bf4(int, int);
 extern int func_02047000(unsigned short *, int, int, int);
 extern void func_02047510(void *, void *, int, const char *, const char *, int, int, int, int);
-extern int func_02052644(int, int);
+extern int DwcData_SetPlayerTimeout(int, int);
 extern int func_02052724(int);
 extern int func_02052744(int);
 extern int func_02052764(int);
 extern int func_02052784(int);
-int func_02033340(char *self)
+int Wifi_StartLogin(char *self)
 {
     char *sub = self + 0xdf4;
     int i;
@@ -27,7 +27,7 @@ int func_02033340(char *self)
     func_02052764((int)func_02032c74);
     func_02052744((int)func_02032ca8);
     for (i = 0; i < *(int *)(self + 0xe98); i++)
-        func_02052644((unsigned char)i, 0);
+        DwcData_SetPlayerTimeout((unsigned char)i, 0);
     func_02052784((int)func_02032cd8);
     func_02052724((int)func_02032bf0);
     *(unsigned int *)(self + 0xeac) &= ~0x100;

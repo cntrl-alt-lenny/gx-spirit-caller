@@ -5,12 +5,12 @@ typedef struct {
 
 extern Target_t *gDwcFriends;
 extern char data_020ff844[];
-extern int func_02055a10(int val, int a, void *ctx);
-extern int func_0204880c(int val);
+extern int Gp_RequestBuddy(int self, int mode, void *path);
+extern int DwcFriends_CheckBuddyResult(int result);
 
 int func_02048950(int a) {
     int r;
-    r = func_02055a10(gDwcFriends->field_4, a, data_020ff844);
-    func_0204880c(r);
+    r = Gp_RequestBuddy(gDwcFriends->field_4, a, data_020ff844);
+    DwcFriends_CheckBuddyResult(r);
     return r;
 }

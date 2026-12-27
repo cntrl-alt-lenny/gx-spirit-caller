@@ -1,42 +1,47 @@
-extern char data_ov002_022cf16c[];
-extern int Ov002_CountMonstersWithFilters(int side, int x, int y);
-extern int Ov002_CountMonsters(int arg0);
-extern int func_ov002_02259f98(int player);
-extern int func_ov002_022813f8(int a);
-extern int Ov002_PassesAttackRestrictions(int player, int index, int check);
-extern int Ov002_GetSlotAttack(int a, int b);
-struct Slot { unsigned int id : 13; char pad[16]; };
-int func_ov002_0228c460(int player)
-{
-    int count;
+#include "game/ov002_ai.h"
+
+extern int Ov002_CountMonstersWithFilters(int side, int, int);
+extern int Ov002_CountMonsters(int);
+extern int Ov002_IsBattlePhaseAllowed(int player);
+extern int func_ov002_022813f8(int cardId);
+extern int Ov002_PassesAttackRestrictions(int player, int index, int mode);
+extern int Ov002_GetSlotAttack(int, int);
+
+int func_ov002_0228c460(int player) {
+    int monsterGap;
     int i;
-    char *row;
-    char *p;
-    char *p2;
-    char *q;
-    count = Ov002_CountMonstersWithFilters((1 - player), 1, 1);
-    count = count + 1 - Ov002_CountMonsters(player);
-    if (func_ov002_02259f98((1 - player)) == 0) return 0;
-    if (count <= 0) return 0;
-    p = data_ov002_022cf16c + (player & 1) * 0x868 + 0x30;
-    for (i = 0; i < 5; i++) {
-        if (func_ov002_022813f8(((struct Slot *)p)->id) != 0) return 0;
-        p += 0x14;
+    char *own;
+    char *opposing;
+    char *opponentRow;
+
+    monsterGap = Ov002_CountMonstersWithFilters((1 - player), 1, 1);
+    monsterGap = monsterGap + 1 - Ov002_CountMonsters(player);
+    if (Ov002_IsBattlePhaseAllowed((1 - player)) == 0) {
+        return 0;
     }
-    q = data_ov002_022cf16c + ((1 - player) & 1) * 0x868;
-    p2 = q + 0x30;
-    for (i = 0; i < 5; i++) {
-        if (((struct Slot *)p2)->id != 0 && *(unsigned short *)(q + 0x36) == 0) {
+    if (monsterGap <= 0) {
+        return 0;
+    }
+    own = (char *)&DUEL + (player & 1) * (int)sizeof(Ov002Player) + 0x30;
+    for (i = 0; i < MONSTER_SLOTS; i++) {
+        if (func_ov002_022813f8(((Ov002Slot *)own)->card.id) != 0) {
+            return 0;
+        }
+        own += (int)sizeof(Ov002Slot);
+    }
+    opponentRow = (char *)&DUEL + ((1 - player) & 1) * (int)sizeof(Ov002Player);
+    opposing = opponentRow + 0x30;
+    for (i = 0; i < MONSTER_SLOTS; i++) {
+        if (((Ov002Slot *)opposing)->card.id != 0 && *(unsigned short *)(opponentRow + 0x36) == 0) {
             if (Ov002_PassesAttackRestrictions((1 - player), i, 1) != 0) {
-                if (*(int *)(data_ov002_022cf16c + (player & 1) * 0x868) <= Ov002_GetSlotAttack((1 - player), i)) return 1;
+                if (*(int *)((char *)&DUEL + (player & 1) *
+                        (int)sizeof(Ov002Player)) <= Ov002_GetSlotAttack((1 - player), i)) {
+                    return 1;
+                }
             }
         }
-        p2 += 0x14;
-        q += 0x14;
+        opposing += (int)sizeof(Ov002Slot);
+        opponentRow += (int)sizeof(Ov002Slot);
     }
     return 0;
 }
-
-
-
-

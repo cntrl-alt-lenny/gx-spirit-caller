@@ -1,7 +1,7 @@
 #include <nitro/os_irq.h>
 
 extern int FSi_NextCommand(void *self);
-extern void FSi_ExecuteAsyncCommand(int task);
+extern void FSi_ExecuteAsyncCommand(int self);
 
 typedef struct {
     char pad[0x1c];

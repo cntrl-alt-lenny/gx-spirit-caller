@@ -1,12 +1,10 @@
-/* Save_GetSchoolLevel: read u16 at data_0210594c+0x52.
- *
- * 3-insn 0x10 sibling of the `Sleep_IsDisabled` cluster, but a
- * different SHAPE than the load+offset template — see PR #247 for
- * the cluster shape-discrimination intel.
- */
+#include "game/types.h"
 
-extern char data_0210594c[];
+extern struct {
+    char pad00[0x52];
+    u16 level;                      /* gSave.level */
+} data_0210594c;
 
-unsigned int Save_GetSchoolLevel(void) {
-    return *(unsigned short *)(data_0210594c + 0x52);
+u32 Save_GetSchoolLevel(void) {
+    return data_0210594c.level;
 }

@@ -5,7 +5,7 @@ typedef struct {
     unsigned int lo;
     unsigned int hi;
 } Arena;
-extern void Fill32(int value, unsigned int dest, unsigned int size);
+extern void Fill32(int value, unsigned int dst, unsigned int size);
 
 unsigned int AllocFromHead_frmheap(Arena *a, unsigned int size, unsigned int align) {
     unsigned int bottom = a->lo;

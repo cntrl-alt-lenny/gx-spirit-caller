@@ -14,7 +14,7 @@ int func_ov009_021ab7b4(Display *display, int shown) {
             Script_Start(display->script);
             Ov009_SetDisplayCard(display, display->card, 1);
         }
-        Script_SetPath(PATH_CARD, (int)display->path);
+        Script_SetPath(PATH_CARD, display->path);
         CardText_Init(1, 2);
     } else {
         if (script != 0) {

@@ -1,16 +1,16 @@
-struct G {
-    int f0;
-    char pad[0x18];
-    int f1c;
-};
-extern struct G gOv002_Battle;
-extern int Ov002_CanTribute(int a, int b, int c);
+#include "../game/ov002_battle.h"
 
-int Ov002_FilterAttackTribute(int arg0, int arg1, int arg2) {
-    int sum = arg1 + arg2;
-    if (sum <= 4 && Ov002_CanTribute(gOv002_Battle.f0, arg0, sum) != 0) {
-        if (arg0 != gOv002_Battle.f0 || gOv002_Battle.f1c != sum)
-            return 0x800;
+extern int Ov002_CanTribute(int self, int player, int slot);
+
+/* A monster cannot tribute itself to pay for its own attack. */
+int Ov002_FilterAttackTribute(int player, int area, int index) {
+    int slot = area + index;
+
+    if (slot <= LAST_MONSTER_SLOT &&
+        Ov002_CanTribute(BATTLE.player, player, slot) != 0) {
+        if (player != BATTLE.player || BATTLE.slot != slot) {
+            return PICK_TARGET_MASK;
+        }
     }
     return 0;
 }

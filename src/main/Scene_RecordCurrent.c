@@ -1,13 +1,12 @@
-extern char data_02105904[];
-extern char gSharedState[];
-extern void *Scene_GetMode(void);
+#include "game/scene.h"
 
-void Scene_RecordCurrent(void)
-{
-    int count = *(int *)(data_02105904 + 0x80);
-    char *rec = data_02105904 + count * 0x10;
-    *(void **)(data_02105904 + count * 0x10) = Scene_GetMode();
-    *(int *)(rec + 4) = *(int *)(gSharedState + 0x3c);
-    *(int *)(rec + 8) = *(int *)(gSharedState + 0x40);
-    *(int *)(rec + 0xc) = *(int *)(gSharedState + 0x44);
+void Scene_RecordCurrent(void) {
+    int depth = data_02105904.depth;
+    SavedScene *scene;
+
+    scene = &data_02105904.scenes[depth];
+    scene->mode = Scene_GetMode();
+    scene->result = gSharedState.result;
+    scene->choice = gSharedState.choice;
+    scene->unk0c = gSharedState.unk044;
 }

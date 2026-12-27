@@ -20,7 +20,7 @@ typedef struct { void *task; int count; } Pool;
 Pool data_0219a8e4 = {0};            /* not extern, not a plain `Pool x;` */
 extern void Task_InvokeLocked(void *p);
 
-int func_02023fec(void) {
+int Script_FreeLightPool(void) {
     Pool *pool = &data_0219a8e4;     /* pool word 2: data_0219a8e4 */
     if (pool->task != 0) {           /* pool word 1: .bss          */
         Task_InvokeLocked(pool->task);
@@ -30,9 +30,9 @@ int func_02023fec(void) {
 }
 ```
 
-Proof: `func_02023fec` in `src/main/func_02023f7c.c`. The same form is used in
-`src/main/func_02006950.c`, `func_02023274.c`, `func_02024430.c`, `func_02026fd8.c`, `func_020285bc.c`,
-`func_0202a1cc.c` and `src/overlay008/ov008_copies_page.c`, `ov008_opening_page.c`.
+Proof: `Script_FreeLightPool` in `src/main/Script_InitLightPool.c`. The same form is used in
+`src/main/func_02006950.c`, `Script_InitCameraPool.c`, `Script_InitModelPool.c`, `Script_InitBackgroundPool.c`, `Script_InitSpritePool.c`,
+`Script_InitEffectPool.c` and `src/overlay008/ov008_copies_page.c`, `ov008_opening_page.c`.
 
 - `extern`, a plain `Pool x;`, `static Pool x;`, or a definition below the function never split.
 - Non-zero data works the same through `.data` (`Ov006_FindTouchedInList`, `Ov016_AddMenuSprites`).
@@ -46,7 +46,7 @@ Proof: `func_02023fec` in `src/main/func_02023f7c.c`. The same form is used in
   size, reaches the same field through the base register, or indexes it with one stride. Write
   that evidence in the file. Without it, leave the data in its own units.
 - If a function in another file names an inner label, that label must stay a symbol of its own,
-  so the object stays split. Say so in the file (`src/main/func_02024430.c`).
+  so the object stays split. Say so in the file (`src/main/Script_InitModelPool.c`).
 - Wiring: one delinks entry with `.text` and `.bss` (or `.data`) ranges; cut the object
   out of the `bss/*.s` file.
 
@@ -91,13 +91,13 @@ if (!text)  text  = data_02102b00;
 if (!bytes) bytes = (char *)data_02102b04;    /* not data_02102b00 + 2 */
 ```
 
-Proof: `__wpformatter`, `__ieee754_pow`, `func_0206b0c4`. It does not always work: some labels
+Proof: `__wpformatter`, `__ieee754_pow`, `GsServerList_ConnectToListServer`. It does not always work: some labels
 fall inside a real array or struct and are not variables. Leave such a function in assembly.
 
 ## 4. Try all four compiler tiers before calling a draft stuck
 
-Fourteen "stuck" drafts were exact on another tier: `func_0206b0c4` (`.legacy_sp3.c`),
-`OS_GetLowEntropyData` (`.legacy.c`) and twelve on `.sp1p2.c`, such as `func_02003400`. See "One word
+Fourteen "stuck" drafts were exact on another tier: `GsServerList_ConnectToListServer` (`.legacy_sp3.c`),
+`OS_GetLowEntropyData` (`.legacy.c`) and twelve on `.sp1p2.c`, such as `Text_DrawOwnGlyph`. See "One word
 too long on 2.0/sp1p5" in [compiler-quirks.md](compiler-quirks.md).
 
 ## 5. Changing one bit of a 16-bit hardware register

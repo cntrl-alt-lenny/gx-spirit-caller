@@ -1,12 +1,14 @@
+#include "game/ov002_areas.h"
+
 struct Slot { unsigned int id : 13; };
 extern char data_ov002_022cf16c[];
 struct CountRow { unsigned int count; char padding[0x864]; };
 extern struct CountRow data_ov002_022cf17c[];
 extern struct CountRow data_ov002_022cf184[];
 extern int func_ov002_021ca3f0(int arg0, int arg1);
-extern int func_ov002_0223cfec(int player, int id);
-extern int func_ov002_0223cf18(int player, int kind, int idx);
-extern void Ov002_AddToCardList(int player, int kind, int idx);
+extern int Ov002_CanFuseFromDeck(int player, int key);
+extern int Ov002_GetDeckFusionMaterialAction(int player, int area, int index);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForFutureFusion(int playerArg, int unused, int modeArg) {
     unsigned int player = playerArg;
     unsigned int mode = modeArg;
@@ -26,8 +28,8 @@ void Ov002_ListCardsForFutureFusion(int playerArg, int unused, int modeArg) {
             do {
                 int id = slot->id;
                 if (func_ov002_021ca3f0(player, id) != 0) {
-                    if (func_ov002_0223cfec(player, id) != 0)
-                        Ov002_AddToCardList(player, 12, i);
+                    if (Ov002_CanFuseFromDeck(player, id) != 0)
+                        Ov002_AddToCardList(player, EXTRA_DECK, i);
                 }
                 i++;
                 slot++;
@@ -42,8 +44,8 @@ void Ov002_ListCardsForFutureFusion(int playerArg, int unused, int modeArg) {
         if (count > i) {
             char *base = offset + data_ov002_022cf16c;
             do {
-                if (func_ov002_0223cf18(player, 13, i) != 0)
-                    Ov002_AddToCardList(player, 13, i);
+                if (Ov002_GetDeckFusionMaterialAction(player, DECK, i) != 0)
+                    Ov002_AddToCardList(player, DECK, i);
                 i++;
             } while (i < *(unsigned int *)(base + 0x10));
         }

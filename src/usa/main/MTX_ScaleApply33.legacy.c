@@ -1,9 +1,9 @@
 typedef long long s64;
+struct M33 {
+    int m[9];
+};
 
-struct M33 { int m[9]; };
-
-void MTX_ScaleApply33(struct M33 *src, struct M33 *dst, int x, int y, int z)
-{
+void MTX_ScaleApply33(struct M33 *src, struct M33 *dst, int x, int y, int z) {
     dst->m[0] = (int)(((s64)x * src->m[0]) >> 12);
     dst->m[1] = (int)(((s64)x * src->m[1]) >> 12);
     dst->m[2] = (int)(((s64)x * src->m[2]) >> 12);

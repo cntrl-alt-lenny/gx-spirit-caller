@@ -8,8 +8,8 @@ typedef struct {
     void *list;
 } obj_02062164_t;
 
-extern int DArray_GetCount(void *p);
-extern void *DArray_GetItem(char *s, int index);
+extern int DArray_GetCount(void *array);
+extern void *DArray_GetItem(char *array, int index);
 extern int func_020627c0(obj_02062164_t *o, item_02062164_t *e);
 
 int func_020620f0(obj_02062164_t *o, unsigned int now) {

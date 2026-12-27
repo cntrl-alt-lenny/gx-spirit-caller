@@ -2,7 +2,7 @@
 
 typedef struct Mgr Mgr;
 extern void func_02067594(char *a0);
-extern void func_02067368(Mgr *m);
+extern void GsReport_ReportStateChange(Mgr *m);
 
 void func_020510f4(char *p) {
     if (p == 0) return;
@@ -18,13 +18,13 @@ void func_020510f4(char *p) {
         case 4:
         case 6:
         case 11:
-            func_02067368(*(Mgr **)((char *)DwcMatch_GetWork() + 0x10));
+            GsReport_ReportStateChange(*(Mgr **)((char *)DwcMatch_GetWork() + 0x10));
             break;
         }
         break;
     case 2:
         if (DwcMatch_GetWork()->state == 11) {
-            func_02067368(*(Mgr **)((char *)DwcMatch_GetWork() + 0x10));
+            GsReport_ReportStateChange(*(Mgr **)((char *)DwcMatch_GetWork() + 0x10));
         }
         break;
     }

@@ -2,7 +2,7 @@ struct Ov002Card { unsigned short id; unsigned short player : 1; unsigned short 
 
 extern char data_ov002_022cf1a8[];
 extern int Ov002_CountFreeMonsterZones(int a);
-extern int Ov002_FindFreeSpellZone(int a);
+extern int Ov002_FindFreeSpellZone(int self);
 
 int Ov002_CanActivateCocoonOfEvolution(struct Ov002Card *arg0) {
     if ((*(unsigned int *)(data_ov002_022cf1a8 + (arg0->player & 1) * 0x868) >> 17) & 1) {

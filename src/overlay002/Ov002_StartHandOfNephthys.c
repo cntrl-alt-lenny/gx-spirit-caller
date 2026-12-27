@@ -1,22 +1,23 @@
+#include "game/ov002_choice_ids.h"
 #include "game/ov002_duel.h"
 
 struct Obj { u16 id; u16 side:1; u16 slot:5; u16 rest:10; };
 struct State { char pad[0x5b4]; int step; };
 extern struct State data_ov002_022ce288;
 
-extern void func_ov002_021ae400(int a, int b);
+extern void Ov002_ShowPrompt(int player, int text);
 extern int Ov002_TributeOwnSlots(int arg0, int arg1);
-extern int Ov002_EffectFitsSlot(int a0, int a1, int a2);
-extern void func_ov002_022593a8(int a, int b, int c);
+extern int Ov002_EffectFitsSlot(int effect, int player, int slot);
+extern void Ov002_StartKind10SlotSelection(int player, int selectionCard, int filter);
 extern int Ov002_IsTargetPicked(void);
 int Ov002_StartHandOfNephthys(struct Obj *self) {
     switch (data_ov002_022ce288.step) {
     case 0:
-        func_ov002_021ae400(self->side, 0x12);
+        Ov002_ShowPrompt(self->side, MSG_CHOOSE_TRIBUTE);
         data_ov002_022ce288.step++;
         return 0;
     case 1:
-        func_ov002_022593a8(self->side, 1, (int)Ov002_EffectFitsSlot);
+        Ov002_StartKind10SlotSelection(self->side, 1, (int)Ov002_EffectFitsSlot);
         data_ov002_022ce288.step++;
         return 0;
     case 2:

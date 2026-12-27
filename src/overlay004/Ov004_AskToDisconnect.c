@@ -13,7 +13,7 @@ void Ov004_AskToDisconnect(WifiTask *task) {
         return;
     }
     if (CHOICE_NO - gOv004_Dialog.choice) {
-        func_02033488(func_0203268c());
+        Wifi_LogOut(func_0203268c());
         SetState(task, WIFI_DISCONNECT);
         Ov004_ShowSearchMenu(0);
     } else {

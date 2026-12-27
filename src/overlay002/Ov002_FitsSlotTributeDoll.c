@@ -15,9 +15,9 @@ struct Obj021ef7b4 {
     } f2;
 };
 
-extern int Ov002_IsZoneUsable(int side, int state);
+extern int Ov002_IsZoneUsable(int side, int slot);
 extern int Ov002_CountFreeMonsterZones(int owner);
-extern int Ov002_CanTribute(int owner, int side, int state);
+extern int Ov002_CanTribute(int self, int player, int slot);
 
 int Ov002_FitsSlotTributeDoll(struct Obj021ef7b4 *obj, int side, int state)
 {

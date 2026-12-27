@@ -16,7 +16,7 @@ struct SlotExtra {
 };
 
 extern char gOv002_BattleSides[];
-extern int func_ov002_021b3538(int player, int idx);
+extern int Ov002_GetEquippedSlot(int player, int slot);
 extern int Ov002_DestroySlot(struct Ov002Self *self, int a, int b);
 
 int Ov002_ResolveAncientGearFist(struct Ov002Self *self)
@@ -27,7 +27,7 @@ int Ov002_ResolveAncientGearFist(struct Ov002Self *self)
     Row420 *row_b = (Row420 *)(gOv002_BattleSides + (1 - D016C->f_cec) * 0x38);
     int result;
 
-    result = func_ov002_021b3538(self->b0, field);
+    result = Ov002_GetEquippedSlot(self->b0, field);
 
     if (*(int *)(gOv002_Battle + 8) != 0)
         return 0;

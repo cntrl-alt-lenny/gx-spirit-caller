@@ -1,23 +1,21 @@
+#include "../game/ov002_ai.h"
+
 extern int Card_GetFlipKind(int id);
 
-typedef struct {
-    char _pad[0x30];
-    unsigned int id : 13;
-} Row0228d9ec;
-
-extern char data_ov002_022cf08c[];
 extern char data_ov002_022cf0c4[];
 
-int func_ov002_0228d8dc(int player, int idx) {
+int func_ov002_0228d8dc(int player, int slotIndex) {
     int result = 0;
-    int off = idx * 0x14;
-    int poff = (player & 1) * 0x868;
-    int row = (int)data_ov002_022cf08c + poff;
-    Row0228d9ec *slot = (Row0228d9ec *)(row + off);
-    if (Card_GetFlipKind(slot->id) != 0) {
-        int row2 = (int)data_ov002_022cf0c4 + poff;
-        if (*(unsigned short *)(off + row2) == 0)
+    int slotOffset = slotIndex * (int)sizeof(Ov002Slot);
+    int playerOffset = (player & 1) * (int)sizeof(Ov002Player);
+    int row = (int)&DUEL + playerOffset;
+    Ov002Slot *slot = (Ov002Slot *)(row + slotOffset + 0x30);
+
+    if (Card_GetFlipKind(slot->card.id) != 0) {
+        int faceUpRow = (int)data_ov002_022cf0c4 + playerOffset;
+        if (*(unsigned short *)(slotOffset + faceUpRow) == 0) {
             result = 1;
+        }
     }
     return result;
 }

@@ -1,9 +1,10 @@
-extern void Card_ReadGenres(void *, unsigned int *);
+extern void Card_ReadGenres(int card, int *genres);
 
-int Card_HasGenre(void *arg0, int arg1) {
-    unsigned int local[2];
-    int idx;
-    Card_ReadGenres(arg0, local);
-    idx = arg1 / 32;
-    return (local[idx] >> (arg1 & 0x1f)) & 1;
+int Card_HasGenre(int card, int genre) {
+    unsigned int genres[2];
+    int word;
+
+    Card_ReadGenres(card, (int *)genres);
+    word = genre / 32;
+    return (genres[word] >> (genre & 0x1f)) & 1;
 }

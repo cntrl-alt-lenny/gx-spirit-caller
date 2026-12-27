@@ -14,7 +14,7 @@ typedef struct {
 } conn_02066224_t;
 
 extern void func_02066e2c(obj_02066ea0_t *dst, unsigned char tag, const unsigned char *src);
-extern int func_02054c34(int sock, void *buf, int len, int flags, void *to, int tolen);
+extern int Gs_SendDatagram(int sock, void *buf, int len, int flags, void *to, int tolen);
 extern int Gs_GetMilliseconds(void);
 
 void func_020661b0(conn_02066224_t *c) {
@@ -22,6 +22,6 @@ void func_020661b0(conn_02066224_t *c) {
 
     pkt.f_800 = 0;
     func_02066e2c(&pkt, 8, c->id);
-    func_02054c34(c->sock, &pkt, pkt.f_800, 0, c->addr, 8);
+    Gs_SendDatagram(c->sock, &pkt, pkt.f_800, 0, c->addr, 8);
     c->fb0 = Gs_GetMilliseconds();
 }

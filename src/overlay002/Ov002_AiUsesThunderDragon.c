@@ -1,11 +1,7 @@
-typedef struct {
-    unsigned short w0;
-    unsigned short bit0 : 1;
-    unsigned short rest : 15;
-} S022961a0;
+#include "game/ov002_ai.h"
 
-extern int Ov002_CountInDeck(int, int);
+extern int Ov002_CountInDeck(int self, int);
 
-void Ov002_AiUsesThunderDragon(S022961a0 *p) {
-    Ov002_CountInDeck(p->bit0, p->w0);
+void Ov002_AiUsesThunderDragon(Ov002Effect *effect) {
+    Ov002_CountInDeck(effect->player, effect->id);
 }

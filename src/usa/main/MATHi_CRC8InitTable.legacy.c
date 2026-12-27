@@ -8,8 +8,8 @@ void MATHi_CRC8InitTable(unsigned char *table, int poly) {
 
     for (outer = 0; outer < 0x100; outer++) {
         unsigned int bit;
-        v = outer;
 
+        v = outer;
         for (bit = 0; bit < 8; bit++) {
             if (v & 0x80) {
                 v = (v << 1) ^ poly;
@@ -17,7 +17,6 @@ void MATHi_CRC8InitTable(unsigned char *table, int poly) {
                 v = v << 1;
             }
         }
-
         table[outer] = (unsigned char)v;
     }
 }

@@ -12,7 +12,8 @@ typedef struct {
 } obj_02063188_t;
 
 extern int *func_02064c9c(void *p, int a, short b);
-extern int func_020615fc(obj_02063188_t *o, conn_02063188_t *c, int a, short b, int e, void *f, int g, int h);
+extern int func_020615fc(obj_02063188_t *self, conn_02063188_t *other, int a, short b, int e,
+        void *f, int g, int mode);
 extern int Gs_GetMilliseconds(void);
 extern int func_02064378(void *self, int a, int b);
 

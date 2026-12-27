@@ -17,8 +17,7 @@ extern void *data_021a1a3c;
 extern void updateHintVec_(void *bits, struct Node *n);
 extern void G3dDrawInternal_(void *a, struct Obj *o);
 
-void NNS_G3dDraw(struct Obj *o)
-{
+void NNS_G3dDraw(struct Obj *o) {
     char buf[0x188];
     if ((o->flags & 0x10) == 0x10) {
         Fill32(0, (char *)o + 0x3c, 8);

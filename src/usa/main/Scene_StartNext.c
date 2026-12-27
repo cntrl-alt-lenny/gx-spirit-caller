@@ -1,22 +1,10 @@
-typedef struct {
-    char pad[0xb64];
-    int state;
-    int f68;
-    int f6c;
-    int f70;
-    int f74;
-    int f78;
-} State_02000f84;
-
-extern State_02000f84 gSharedState;
-extern char data_02102b80[];
-extern int Scene_RequestByMode(int idx);
+#include "../game/scene.h"
 
 void Scene_StartNext(void) {
-    gSharedState.state++;
-    *(int *)data_02102b80 = Scene_RequestByMode(gSharedState.state);
-    gSharedState.f6c = 0;
-    gSharedState.f70 = 0;
-    gSharedState.f74 = 0;
-    gSharedState.f78 = 0;
+    gSharedState.mode++;
+    data_02102b80.callback = Scene_RequestByMode(gSharedState.mode);
+    gSharedState.step = 0;
+    gSharedState.part = 0;
+    gSharedState.unkb74 = 0;
+    gSharedState.unkb78 = 0;
 }

@@ -1,4 +1,3 @@
-/* USA: friends is at 0x0220efc8, 0x260 bytes earlier than in EUR. */
 #include "ov004_wifi_task.h"
 
 int Ov004_SaveWifiData(WifiTask *task, int parts) {

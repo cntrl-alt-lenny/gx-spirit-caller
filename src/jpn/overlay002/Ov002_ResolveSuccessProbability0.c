@@ -5,8 +5,8 @@ struct arg { unsigned short a; unsigned short b0 : 1; unsigned short b1 : 15; };
 
 extern struct ce288 data_ov002_022ce1a8;
 
-extern unsigned Ov002_Random(int a);
-extern void func_ov002_021e15b4(int a, int b, int c, int d);
+extern unsigned Ov002_Random(int upperBound);
+extern void func_ov002_021e15b4(int player, int id, int all, int flag);
 extern void func_ov002_021e2a4c(void);
 extern void func_ov002_021e2b6c(void);
 

@@ -3,8 +3,9 @@
 #include <nitro/std.h>
 #include <runtime/string_size.h>
 
-char *STD_ConcatenateString(char *a0, const char *a1){
-    int len = Strlen(a0);
-    STD_CopyString(a0 + len, a1);
-    return a0;
+char *STD_ConcatenateString(char *dst, const char *src) {
+    int len = Strlen(dst);
+
+    STD_CopyString(dst + len, src);
+    return dst;
 }

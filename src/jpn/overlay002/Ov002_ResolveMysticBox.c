@@ -9,12 +9,12 @@ struct Ov002Self {
 struct node;
 typedef struct Card021c1e44 Card021c1e44;
 extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
-extern int Ov002_IsTargetStillThere(void *self, int arg1, int *arg2);
+extern int Ov002_IsTargetStillThere(void *self, int idx, int *out);
 extern int Ov002_TryDestroySlot(struct Ov002Self *self, int player, int idx);
 extern int func_ov002_021d5918(struct Ov002Self *arg0, int arg1,
                                int arg2, u16 arg3, u16 arg4, u16 arg5);
 extern int func_ov002_021c1d64(Card021c1e44 *a0, int a1, int a2);
-extern void func_ov002_0226b02c(int player, int idx);
+extern void Ov002_RequestChangeControl(int player, int slot);
 extern struct { char pad[0x5a8]; int mode; } data_ov002_022ce1a8;
 int Ov002_ResolveMysticBox(struct Ov002Self *self) {
  int raw0, raw1;
@@ -37,7 +37,7 @@ int Ov002_ResolveMysticBox(struct Ov002Self *self) {
   case 0x7f:
    func_ov002_021d5918(self, player1, idx1, self->f0, 5, player0);
    if (func_ov002_021c1d64((Card021c1e44 *)self, player1, idx1) == 0)
-    func_ov002_0226b02c(player1, idx1);
+    Ov002_RequestChangeControl(player1, idx1);
    return 0;
   }
  }

@@ -1,17 +1,31 @@
 typedef unsigned short u16;
 typedef unsigned int u32;
+struct File {
+    char pad[0xc];
+    u16 blockOff;
+    u16 blockCount;
+};
+struct Body {
+    u32 f0;
+    u32 f4;
+    u32 f8;
+    u32 fc;
+    u32 f10;
+};
+struct Block {
+    u32 tag;
+    u32 size;
+    struct Body body;
+};
 
-struct File { char pad[0xc]; u16 blockOff; u16 blockCount; };
-struct Body { u32 f0; u32 f4; u32 f8; u32 fc; u32 f10; };
-struct Block { u32 tag; u32 size; struct Body body; };
-
-void NNSi_G2dUnpackNFT(struct File *f)
-{
+void NNSi_G2dUnpackNFT(struct File *f) {
     struct Block *b;
     int i = 0;
+
     b = (struct Block *)((char *)f + f->blockOff);
     for (; i < f->blockCount; i++) {
         struct Body *p;
+
         switch (b->tag) {
         case 0x46494e46:
             p = &b->body;

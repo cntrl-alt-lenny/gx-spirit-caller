@@ -7,7 +7,7 @@ struct Ctx {
 
 extern struct Ctx data_ov002_022cd65c;
 
-extern void func_ov002_021b0114(int arg0);
+extern void Ov002_EndDuelWithPlayerLoss(int arg0);
 extern int Ov002_GetSlotCardId(int player, int idx);
 extern void Ov002_QueueCommand(u16 a0, u16 a1, u16 a2, u16 a3);
 extern int Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
@@ -25,7 +25,7 @@ static inline void Sweep(int player)
     }
 }
 
-int func_ov002_0226944c(void)
+int Ov002_FinishTurn(void)
 {
     int side = data_ov002_022cf08c.turnPlayer;
     int winner;
@@ -40,7 +40,7 @@ int func_ov002_0226944c(void)
         data_ov002_022cf08c.stepState++;
     case 2:
         if (data_ov002_022cf08c.duelKind == 3) {
-            func_ov002_021b0114(side);
+            Ov002_EndDuelWithPlayerLoss(side);
         } else if (data_ov002_022cf08c.turnCount == data_ov002_022cf08c.timeUpTurn + 3 &&
                    data_ov002_022cf08c.players[side & 1].lifePoints != data_ov002_022cf08c.players[(1 - side) & 1].lifePoints) {
             winner = data_ov002_022cf08c.players[1].lifePoints > data_ov002_022cf08c.players[0].lifePoints ? 1 : 0;

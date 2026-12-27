@@ -1,5 +1,5 @@
 /* Ov002_ResolveElementalHeroAirman: family e77f605c sibling of Ov002_ResolveDragonsGunfire — same
- * dispatch shape, case helpers func_ov002_022321e0 / func_ov002_022112f8.
+ * dispatch shape, case helpers func_ov002_022321e0 / Ov002_ResolveAddDeckChoiceToHand.
  *
  *     push  {r3, lr}
  *     ldrh  r2, [r0, #0xc]
@@ -12,7 +12,7 @@
  *     bl    func_ov002_022321e0
  *     pop   {r3, pc}
  *  .L_case2:
- *     bl    func_ov002_022112f8
+ *     bl    Ov002_ResolveAddDeckChoiceToHand
  *     pop   {r3, pc}
  *  .L_default:
  *     mov   r0, #0x0
@@ -27,15 +27,15 @@ struct S022221a8 {
     unsigned short tag;
 };
 
-extern int func_ov002_022321e0(void *self);
-extern int func_ov002_022112f8(void *self, int arg);
+extern int func_ov002_022321e0(void *effect);
+extern int Ov002_ResolveAddDeckChoiceToHand(void *effect, int arg);
 
 int Ov002_ResolveElementalHeroAirman(struct S022221a8 *self, int arg) {
     switch (self->tag) {
     case 1:
         return func_ov002_022321e0(self);
     case 2:
-        return func_ov002_022112f8(self, arg);
+        return Ov002_ResolveAddDeckChoiceToHand(self, arg);
     }
     return 0;
 }

@@ -1,6 +1,6 @@
 #include "runtime/intrinsics.h"
 typedef struct { int state; unsigned char pad[0x4ac]; void *socket; } Obj;
-extern int func_02069498(Obj *o, unsigned int addr, unsigned short port, void *data, int len);
+extern int GsServerList_SendDirectedMessage(Obj *o, unsigned int addr, unsigned short port, void *data, int len);
 int func_020693e0(Obj *o, unsigned int addr, unsigned short port, unsigned int value) {
     unsigned char packet[10];
 
@@ -12,6 +12,6 @@ int func_020693e0(Obj *o, unsigned int addr, unsigned short port, unsigned int v
     packet[5] = 0xb2;
     value = ((value >> 24) & 0xff) | ((value >> 8) & 0xff00) | ((value << 8) & 0xff0000) | ((value << 24) & 0xff000000);
     __memcpy(packet + 6, &value, 4);
-    return func_02069498(o, addr, port, packet, 10);
+    return GsServerList_SendDirectedMessage(o, addr, port, packet, 10);
 }
 

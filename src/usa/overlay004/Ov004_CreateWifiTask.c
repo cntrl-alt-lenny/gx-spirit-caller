@@ -7,12 +7,12 @@ u64 Ov004_CreateWifiTask(void) {
     WifiTask *task;
     u64 result;
 
-    task = (WifiTask *)func_02031d2c(sizeof(WifiTask), (int)TASK_FLAGS, (int)(TASK_FLAGS >> 32));
+    task = func_02031d2c(sizeof(WifiTask), (int)TASK_FLAGS, (int)(TASK_FLAGS >> 32));
     if (task != 0) {
         func_02034704(task, sizeof(WifiTask));
-        result = func_02031bc8(task, TASK_FLAGS, Ov004_RunWifiTask, Ov004_EndWifiTask);
+        result = Task_ScheduleNode(task, TASK_FLAGS, Ov004_RunWifiTask, Ov004_EndWifiTask);
         if (result == 0 || Ov004_InitWifiTask(task) < 0) {
-            func_02031cb8(task);
+            Task_EndNode(task);
             result = 0;
         }
     } else {

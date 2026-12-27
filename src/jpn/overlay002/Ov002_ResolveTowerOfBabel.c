@@ -5,9 +5,9 @@ struct Ov002SelfField5 {
     unsigned short _pad   : 10;
 };
 
-extern int Ov002_GetSlotEffectValue(int b0, int field5, int f0);
+extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
 extern int Ov002_DestroySlotByCardId(int b0, int field5, int zero1, int zero2);
-extern int Ov002_DealEffectDamage(struct Ov002SelfField5 *self, int val, int c);
+extern int Ov002_DealEffectDamage(struct Ov002SelfField5 *card, int side, int amount);
 
 int Ov002_ResolveTowerOfBabel(struct Ov002SelfField5 *self) {
     int result = Ov002_GetSlotEffectValue(self->b0, self->field5, self->f0);

@@ -3,7 +3,7 @@
 #include <nitro/os_sync.h>
 
 extern int FSi_NextCommand(void *self);
-extern void FSi_ExecuteAsyncCommand(int x);
+extern void FSi_ExecuteAsyncCommand(int self);
 
 void FS_NotifyArchiveAsyncEnd(void *self, int param2) {
     int flags = *(volatile int *)((char *)self + 0x1c);

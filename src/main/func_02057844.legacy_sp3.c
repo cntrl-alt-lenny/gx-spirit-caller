@@ -2,7 +2,7 @@
 #include <runtime/string_compare.h>
 #include <runtime/string_size.h>
 
-extern int func_020602c4(char *src, char *key, char *out, int size);
+extern int Gpi_CopyCommandValue(char *line, char *key, char *out, int size);
 extern unsigned char data_021000a4[];
 extern char data_021000ac[];
 extern char data_021000b0[];
@@ -17,9 +17,9 @@ int func_02057844(void *ctx, struct Buffer *buf, char **out, int *value, int *le
     if (end) {
         if (strncmp((unsigned char *)(end - 5), data_021000a4, 5) != 0) return 3;
         *end = 0;
-        if (func_020602c4(buf->data, data_021000ac, tmp, 16) == 0) return 3;
+        if (Gpi_CopyCommandValue(buf->data, data_021000ac, tmp, 16) == 0) return 3;
         *value = atol(tmp);
-        if (func_020602c4(buf->data, data_021000b0, tmp, 16) == 0) return 3;
+        if (Gpi_CopyCommandValue(buf->data, data_021000b0, tmp, 16) == 0) return 3;
         n = atol(tmp);
         if (buf->size > n + 1 + (end - buf->data)) {
             if (end[n + 1] != 0) return 3;

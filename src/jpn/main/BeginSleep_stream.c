@@ -5,14 +5,14 @@
 
 #include <nitro/snd.h>
 
-extern void SND_StopTimer(void *field44, int zero1, int mask, int zero2);
+extern void SND_StopTimer(int channels, int capture, unsigned int alarms, int zero2);
 
 typedef struct {
     unsigned char _pad_00[0x24];
     int flags;
     unsigned char _pad_28[0x18];
     int field_40;
-    void *field_44;
+    int field_44;
 } Obj_02088070_t;
 
 void BeginSleep_stream(Obj_02088070_t *a0) {

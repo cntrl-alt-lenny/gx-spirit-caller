@@ -10,7 +10,7 @@ struct Self2 {
 struct F2Bits { unsigned short b0 : 1; unsigned short f1_5 : 5; };
 struct F4Bits { unsigned short _pad : 6; unsigned short f2_9 : 9; };
 
-extern void func_ov002_021d8814(int a, int b, int c);
+extern void func_ov002_021d8814(int player, int area, int copy);
 extern int Ov002_DestroySlot(void *self1, int a, int b);
 
 int Ov002_ResolveTheDragonsBead(void *self1, struct Self2 *self2) {

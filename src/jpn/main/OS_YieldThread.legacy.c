@@ -4,19 +4,18 @@
 extern char gOsThreadInfo[];
 
 typedef struct Node {
-    char         _pad00[0x68];
-    struct Node *next;   /* +0x68 */
-    char         _pad6c[0x70 - 0x6c];
-    int          key;    /* +0x70 */
+    char _pad00[0x68];
+    struct Node *next; /* +0x68 */
+    char _pad6c[0x70 - 0x6c];
+    int key; /* +0x70 */
 } Node;
 
-void OS_YieldThread(void)
-{
+void OS_YieldThread(void) {
     Node *self = *(Node **)(gOsThreadInfo + 0x4);
     Node *prev_of_self;
     Node *match;
-    int   count;
-    int   irq;
+    int count;
+    int irq;
     Node *cur;
     Node *last;
 
@@ -28,9 +27,11 @@ void OS_YieldThread(void)
     last = 0;
     if (cur != 0) {
         int self_key = self->key;
+
         do {
-            if (cur == self)
+            if (cur == self) {
                 prev_of_self = last;
+            }
             if (self_key == cur->key) {
                 match = cur;
                 count = count + 1;
@@ -43,10 +44,11 @@ void OS_YieldThread(void)
         OS_RestoreIrq(irq);
         return;
     }
-    if (prev_of_self == 0)
+    if (prev_of_self == 0) {
         *(Node **)(gOsThreadInfo + 0x8) = self->next;
-    else
+    } else {
         prev_of_self->next = self->next;
+    }
     self->next = match->next;
     match->next = self;
     OSi_RescheduleThread();

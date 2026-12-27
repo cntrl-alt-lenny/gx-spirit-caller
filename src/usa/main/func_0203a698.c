@@ -7,7 +7,7 @@ typedef struct {
     unsigned short f4;
 } Node;
 
-extern int   func_020394ec(int x, int mode, int a2);
+extern void *func_020394ec(int x, int mode, int a2);
 extern int   func_0203a644(int a0, int a1, int a2);
 
 int func_0203a698(int a0, int a1, int a2)

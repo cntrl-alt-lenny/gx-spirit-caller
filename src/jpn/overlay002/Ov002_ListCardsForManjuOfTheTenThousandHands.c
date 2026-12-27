@@ -1,6 +1,7 @@
+#include "game/ov002_areas.h"
 #include "ov002_core.h"
 
-extern int Card_GetFrame(int arg0);
+extern int Card_GetFrame(int id);
 extern int Card_GetIcon(int id);
 
 void Ov002_ListCardsForManjuOfTheTenThousandHands(int player, int unused1, int unused2) {
@@ -13,7 +14,7 @@ void Ov002_ListCardsForManjuOfTheTenThousandHands(int player, int unused1, int u
         do {
             int id = row->id;
             if (((int (*)(int))Card_GetFrame)(id) == 2 || Card_GetIcon(id) == 6) {
-                Ov002_AddToCardList(player, 13, idx);
+                Ov002_AddToCardList(player, DECK, idx);
             }
             idx++;
             row++;

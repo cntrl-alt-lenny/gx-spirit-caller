@@ -14,7 +14,7 @@ int Ov021_OpenStaffRoll(StaffRoll *roll) {
     roll->framesAfterLines = 0;
     roll->script = Script_Open(data_020c7810);
     Script_Start(roll->script);
-    ScriptObject_SetValue((void *)Script_FindObject(roll->script, OBJECT_BACKGROUND, 0), VALUE_FLAGS, 1);
+    ScriptObject_SetValue(Script_FindObject(roll->script, OBJECT_BACKGROUND, 0), VALUE_FLAGS, 1);
     Ov021_ShowStaffRoll(roll, 1);
     Ov021_InitStaffRollLayer(roll);
     {

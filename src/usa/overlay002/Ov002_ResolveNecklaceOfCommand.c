@@ -7,8 +7,8 @@ struct S02230260 {
     unsigned short fieldC;
 };
 
-extern int Ov002_DrawCards(int b0, int c);
-extern void func_ov002_0226ae48(int b0inv, int a, int b);
+extern int Ov002_DrawCards(int player, int count);
+extern void Ov002_RequestRandomDiscard(int player, int opposingEffect, int count);
 
 int Ov002_ResolveNecklaceOfCommand(struct S02230260 *self) {
     switch (self->fieldC) {
@@ -16,7 +16,7 @@ int Ov002_ResolveNecklaceOfCommand(struct S02230260 *self) {
         Ov002_DrawCards(self->b0, 1);
         break;
     case 2:
-        func_ov002_0226ae48(1 - self->b0, 1, 1);
+        Ov002_RequestRandomDiscard(1 - self->b0, 1, 1);
         break;
     }
     return 0;

@@ -1,38 +1,47 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_command.h"
 
-struct Rec { unsigned int id:13; unsigned int flag13:1; unsigned int mid:8; unsigned int hi:8; };
-typedef union { struct { u16 player:1; u16 kind:5; u16 index:8; u16 flag14:1; u16 flag15:1; } b; u16 raw; } Location;
-typedef struct { u16 flags; char pad[0x80a]; int f80c; int f810; int f814; struct Rec card; } State;
-extern State data_ov002_022ce950;
+typedef union {
+    struct {
+        u16 player : 1;
+        u16 kind : 5;
+        u16 index : 8;
+        u16 flag14 : 1;
+        u16 flag15 : 1;
+    } b;
+    u16 raw;
+} Location;
 
-extern struct Rec data_ov002_022cf168;
-extern int Card_IsFusion(int unused0);
+extern Ov002CardWord data_ov002_022cf168;
+extern int Card_IsFusion(int id);
 extern void Ov002_CopyCardWord(int *dst, const int *src);
-extern void *Ov002_GetCardWord(int player, int kind, int extra);
+extern void *Ov002_GetCardWord(int player, int area, int index);
 extern void Ov002_RemoveCardAt(int player, int kind, int extra);
-extern void Ov002_PlaceCardAt(int arg0, int kind, int v, struct Rec *p);
-extern int func_ov002_0229ade0(int cmd, ...);
+extern void Ov002_PlaceCardAt(int player, int kind, int options, Ov002CardWord *card);
+extern int Ov002_StartScreenCommand(int command, ...);
+
 void Ov002_CommandReturnGraveToDeck(void) {
     Location source, dest;
-    int player = (data_ov002_022ce950.flags & 0x8000) ? 1 : 0;
-    if (data_ov002_022ce950.f810 == 0) {
-        if (data_ov002_022cf16c.players[player & 1].graveCount != 0) {
-            Ov002_CopyCardWord((int *)&data_ov002_022cf168, Ov002_GetCardWord(player, 14, data_ov002_022cf16c.players[player & 1].graveCount - 1));
+    int player = COMMAND_PLAYER;
+
+    if (COMMAND_QUEUE.step == 0) {
+        if (DUEL.players[player & 1].graveCount != 0) {
+            Ov002_CopyCardWord((int *)&data_ov002_022cf168,
+                    Ov002_GetCardWord(player, GRAVE, DUEL.players[player & 1].graveCount - 1));
             source.b.player = (u16)player;
-            source.b.kind = 14;
-            source.b.index = (u16)(data_ov002_022cf16c.players[player & 1].graveCount - 1);
+            source.b.kind = GRAVE;
+            source.b.index = (u16)(DUEL.players[player & 1].graveCount - 1);
             source.b.flag15 = 0;
             source.b.flag14 = 1;
             dest.b.player = (u16)player;
-            dest.b.kind = (u16)(Card_IsFusion(data_ov002_022ce950.card.id) ? 12 : 13);
+            dest.b.kind = (u16)(Card_IsFusion(COMMAND_QUEUE.card.id) ? 12 : 13);
             dest.b.index = 0;
             dest.b.flag15 = 0;
             dest.b.flag14 = 0;
-            Ov002_RemoveCardAt(player, 14, data_ov002_022cf16c.players[player & 1].graveCount - 1);
+            Ov002_RemoveCardAt(player, GRAVE, DUEL.players[player & 1].graveCount - 1);
             Ov002_PlaceCardAt(dest.b.player, dest.b.kind, dest.b.index, &data_ov002_022cf168);
-            func_ov002_0229ade0(24, (u16)(data_ov002_022ce950.card.hi * 2 + data_ov002_022ce950.card.flag13), source.raw, dest.raw);
+            Ov002_StartScreenCommand(24, (u16)COPY(COMMAND_QUEUE.card), source.raw, dest.raw);
         } else {
-            data_ov002_022ce950.f80c = 0;
+            COMMAND_QUEUE.active = 0;
         }
     }
 }

@@ -6,21 +6,21 @@ typedef struct obj_0206a984_t obj_0206a984_t;
 typedef struct T_0206b7d8 T_0206b7d8;
 struct T_0206b7d8 {
  int state; int f4; Self0205407c *table; char padc[0x70];
- unsigned char *buf; int size; int values[255];
+ unsigned char *buf; int size; char *values[255];
  int count; int expected;
  void (*callback)(void *, int, int, int); char pad48c[8]; int arg;
  char pad498[8]; unsigned int header; int f4a4; unsigned short kind;
  char pad4aa[0x11a]; int flags; int step;
 };
-extern void func_0205407c(Self0205407c *self, void *val);
-extern int DArray_GetCount(void *p);
-extern void *func_020541b8(int elemSize, int count, int extra);
+extern void DArray_AppendItem(Self0205407c *self, void *val);
+extern int DArray_GetCount(void *array);
+extern void *DArray_CreateArray(int elemSize, int count, void (*extra)(void *));
 extern void func_02067870(void *obj, unsigned char *buf, int count);
 extern void func_0206a314(void *p, int value);
 extern int func_0206a31c(T_0206b7d8 *ctx, unsigned char *s, int n);
 extern void func_0206a984(obj_0206a984_t *o, signed char *in, int len);
-extern int func_0206b44c(signed char *s, int n);
-extern int func_0206b4fc(void *a0, int a1);
+extern int GsServerList_CStringSize(signed char *s, int n);
+extern char *func_0206b4fc(void *a0, void *a1);
 extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern int data_0219eccc;
 extern char data_02101dc0[], data_02101db0[];
@@ -28,7 +28,7 @@ int func_02069ec4(T_0206b7d8 *o) {
  unsigned char *p = o->buf;
  int len = o->size;
  int n, k, keylen;
- struct { int key, len; } kv;
+ struct { char *key; int len; } kv;
  switch (o->step) {
  case 0:
   if (len < 1) break;
@@ -47,7 +47,7 @@ int func_02069ec4(T_0206b7d8 *o) {
   o->callback(o,6,data_0219eccc,o->arg);
   __memcpy(&o->kind,p+4,2);
   if (o->kind == 0xffff) {
-   if (func_0206b44c((signed char *)(p+6),len-6) == -1) break;
+   if (GsServerList_CStringSize((signed char *)(p+6),len-6) == -1) break;
    func_0206a314(o,(int)(p+6));
    o->callback(o,5,data_0219eccc,o->arg);
    if (o->buf == 0) break;
@@ -61,17 +61,17 @@ int func_02069ec4(T_0206b7d8 *o) {
   if (o->expected == -1) {
    if (len < 1) break;
    o->expected = *p;
-   o->table = func_020541b8(8,o->expected,0);
+   o->table = DArray_CreateArray(8,o->expected,0);
    if (o->table == 0) return 5;
    p++; len--;
   }
   while (o->expected > DArray_GetCount(o->table)) {
    if (len < 2) break;
-   n = func_0206b44c((signed char *)(p+1),len-1);
+   n = GsServerList_CStringSize((signed char *)(p+1),len-1);
    if (n == -1) break;
    kv.len = *p;
-   kv.key = func_0206b4fc(o,(int)(p+1));
-   func_0205407c(o->table,&kv);
+   kv.key = func_0206b4fc(o,(p+1));
+   DArray_AppendItem(o->table,&kv);
    p += n+1; len -= n+1;
   }
   if (o->expected > DArray_GetCount(o->table)) break;
@@ -85,9 +85,9 @@ int func_02069ec4(T_0206b7d8 *o) {
    len--;
   }
   while (o->expected > o->count) {
-   n = func_0206b44c((signed char *)p,len);
+   n = GsServerList_CStringSize((signed char *)p,len);
    if (n == -1) break;
-   o->values[o->count++] = func_0206b4fc(o,(int)p);
+   o->values[o->count++] = func_0206b4fc(o,p);
    p += n; len -= n;
   }
   if (o->expected > o->count) break;

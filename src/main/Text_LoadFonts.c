@@ -1,30 +1,27 @@
+#include "game/text.h"
 #include <nitro/os_format.h>
 
-extern int data_02102d04[][2];
 extern char *data_020c3cc8[];
-extern int data_020b46e0[][2];
-extern void Text_FreeFonts(void);
-extern int File_Load(char *buf, int a, int b);
 
 void Text_LoadFonts(int mask) {
-    char buf[32];
-    int i;
-    int j;
-    int idx;
-    int r;
+    char path[32];
+    int font;
+    int column;
+    int format;
+    void *sheet;
 
     Text_FreeFonts();
-    for (i = 0; i < 9; i++) {
-        if ((mask >> i) & 1) {
-            for (j = 0; j < 2; j++) {
-                idx = 0;
-                if (i >= 5) {
-                    idx = 1;
+    for (font = 0; font < FONT_COUNT; font++) {
+        if ((mask >> font) & 1) {
+            for (column = 0; column < 2; column++) {
+                format = 0;
+                if (font >= FONT_MONO_FIRST) {
+                    format = 1;
                 }
-                OS_SPrintf(buf, data_020c3cc8[idx], data_020b46e0[i][j]);
-                r = File_Load(buf, 4, 2);
-                if (r != 0) {
-                    data_02102d04[i][j] = r;
+                OS_SPrintf(path, data_020c3cc8[format], data_020b46e0[font][column]);
+                sheet = File_Load(path, 4, FONT_GROUP);
+                if (sheet != 0) {
+                    data_02102d04[font][column] = sheet;
                 }
             }
         }

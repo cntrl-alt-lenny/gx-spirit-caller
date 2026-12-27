@@ -5,7 +5,7 @@
  *     bx  ip
  */
 
-extern void Ov002_QueueSendDeckTop(int a, int b, int c, int d);
+extern void Ov002_QueueSendDeckTop(int player, int count, int c, int flags);
 
 void Ov002_SendDeckTopToGrave(int a, int b, int c) {
     Ov002_QueueSendDeckTop(a, b, c, 0x0);

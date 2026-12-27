@@ -1,7 +1,7 @@
 #include "game/ov006_core.h"
 
 extern const char gOv006_FormatRecipeSource[];
-extern int Recipe_GetNumberOfPerson(int duelist);          /* the number of a recipe, from 1 */
+extern int Recipe_GetNumberOfPerson(int person);          /* the number of a recipe, from 1 */
 extern int Duelist_GetPerson(int duelist);          /* one number for all the looks of a duelist */
 #define DUELISTS 96
 

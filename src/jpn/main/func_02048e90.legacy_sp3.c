@@ -1,5 +1,5 @@
 /* func_02048e90: "has enough time elapsed since the stored tick" gate,
- * sibling of Gs_GetMilliseconds.legacy_sp3.c / func_02054b28.c (same
+ * sibling of Gs_GetMilliseconds.legacy_sp3.c / Gs_GetSeconds.c (same
  * OS_GetTick + _ll_udiv(<<6, 0x82ea, 0) idiom, but this one also
  * diffs against a stored 64-bit field first and, on expiry, calls
  * func_02055f78 and restores the field).

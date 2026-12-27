@@ -1,19 +1,20 @@
+#include "game/save_io.h"
+
 extern unsigned int data_02105bb0[];
-extern int Save_ReadRecipe(int i, void *buf);
+extern int Save_ReadRecipe(int slot, void *recipe);
 
-void Save_FindRecipes(void)
-{
-    unsigned int *base;
+void Save_FindRecipes(void) {
+    unsigned int *available;
     int i;
-    char buf[0x124];
+    char recipe[0x124];
 
-    base = data_02105bb0;
+    available = data_02105bb0;
     i = 0;
-    base[1] = 0;
-    base[0] = 0;
-    for (; i < 50; i++) {
-        if (Save_ReadRecipe(i, buf)) {
-            base[i / 32] |= 1u << (i % 32);
+    available[1] = 0;
+    available[0] = 0;
+    for (; i < SAVE_RECIPES; i++) {
+        if (Save_ReadRecipe(i, recipe)) {
+            available[i / 32] |= 1u << (i % 32);
         }
     }
 }

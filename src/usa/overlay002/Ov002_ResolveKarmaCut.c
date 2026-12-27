@@ -1,7 +1,4 @@
-/* Ov002_ResolveKarmaCut: CE288->f_5a8 state-machine ticker (sibling of the
- * other ov002 tickers). Dispatches on state-125 via a dense jump table
- * (0..3 -> 125..128), no default catch beyond the table's own range
- * check. */
+/* Save the removed card's ID to find matching copies in the opponent's graveyard. */
 #include "ov002_core.h"
 
 typedef unsigned short u16;
@@ -16,12 +13,12 @@ struct S022360ac {
 
 extern int Ov002_FindLastInGraveById(int player, int arg1);
 extern int Ov002_CanRemoveFromGrave(int arg0, int arg1);
-extern void Ov002_QueueRemoveFromPlayByGraveCopy(int arg0, void *arg1, int arg2);
+extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player, void *card, int opposing);
 extern int Ov002_RemoveSlotFromPlay(int a, int b, int c, int d);
 extern void func_ov002_021e2a4c(void);
 extern void func_ov002_021e2b6c(void);
-extern int Ov002_IsTargetStillThere(void *self, int flag, int *outPtr);
-extern int func_ov002_02257564(int a, int b, int c);
+extern int Ov002_IsTargetStillThere(void *self, int idx, int *out);
+extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
 
 int Ov002_ResolveKarmaCut(struct S022360ac *self)
 {
@@ -39,7 +36,7 @@ int Ov002_ResolveKarmaCut(struct S022360ac *self)
         lo = val & 0xff;
         hi = (((u16)val) >> 8) & 0xff;
 
-        if (func_ov002_02257564((int)self, lo, hi) == 0) {
+        if (Ov002_EffectStillFitsSlot((int)self, lo, hi) == 0) {
             goto fail128;
         }
         if (Ov002_RemoveSlotFromPlay((int)self, lo, hi, 0) == 0) {

@@ -1,11 +1,7 @@
-/* Pack_GetPercent: byte read of stride-0x1c table indexed by `arg - 1`.
- *
- * mwcc folds the subtract-by-1 ahead of the multiply; the indexed
- * load uses register-form addressing (no immediate offset).
- */
+#include "../game/scene2d.h"
 
-extern unsigned char data_021063f0[];
+extern unsigned char data_021063f0[]; /* gSave.packs[0].percent */
 
-unsigned char Pack_GetPercent(int idx) {
-    return data_021063f0[(idx - 1) * 0x1c];
+unsigned char Pack_GetPercent(int pack) {
+    return data_021063f0[(pack - 1) * sizeof(SavedPack)];
 }

@@ -1,12 +1,13 @@
+#include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
 
 struct State { char pad[0x494]; int index; unsigned short entries[128]; };
 
 extern struct State data_ov002_022ce288;
 extern unsigned short data_ov002_022ce720[];
-extern int Card_IsMonster(int x);
+extern int Card_IsMonster(int id);
 extern int func_ov002_021ca440(int arg0, int arg1);
-extern void Ov002_AddToCardList(int player, int kind, int idx);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForDramaticRescue(int player, int unused, int idx) {
  int id = data_ov002_022cf16c.players[player & 1].hand[idx].id;
  int i, count, start; unsigned value;
@@ -23,5 +24,5 @@ void Ov002_ListCardsForDramaticRescue(int player, int unused, int idx) {
    if (entry == value) return; }
   } while (i < count);
  }
- Ov002_AddToCardList(player, 11, idx);
+ Ov002_AddToCardList(player, HAND, idx);
 }

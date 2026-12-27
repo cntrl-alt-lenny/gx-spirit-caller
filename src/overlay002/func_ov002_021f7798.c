@@ -6,7 +6,7 @@ typedef struct {
     unsigned short hi : 2;
 } Rec;
 
-extern int func_ov002_021f4a84(void *self, int arg);
+extern int Ov002_StartOptionalActivation(void *effect, int previous);
 
 int func_ov002_021f7798(Rec *self, int arg) {
     if (self->mode == 1 && self->kind == 5) {
@@ -14,7 +14,7 @@ int func_ov002_021f7798(Rec *self, int arg) {
     }
     switch (self->id) {
     case 0x1503:
-        return func_ov002_021f4a84(self, arg);
+        return Ov002_StartOptionalActivation(self, arg);
     }
     return 1;
 }

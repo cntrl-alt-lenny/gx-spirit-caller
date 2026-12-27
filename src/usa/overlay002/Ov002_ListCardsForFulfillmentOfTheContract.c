@@ -1,7 +1,8 @@
+#include "game/ov002_areas.h"
 #include "ov002_core.h"
 
 extern int Card_IsRitualMonster(int id);
-extern int func_ov002_021c3304(int a, int b, int idx);
+extern int func_ov002_021c3304(int player, int gravePlayer, int graveIndex);
 extern char data_ov002_022cf0a0[];
 
 void Ov002_ListCardsForFulfillmentOfTheContract(int player, int unused1, int unused2) {
@@ -18,7 +19,7 @@ void Ov002_ListCardsForFulfillmentOfTheContract(int player, int unused1, int unu
             int id = row->id;
             if (Card_IsRitualMonster(id) != 0) {
                 if (func_ov002_021c3304(player, player, idx) != 0) {
-                    Ov002_AddToCardList(player, 14, idx);
+                    Ov002_AddToCardList(player, GRAVE, idx);
                 }
             }
             idx++;

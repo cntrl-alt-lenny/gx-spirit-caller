@@ -11,9 +11,9 @@ typedef struct { char pad[0x70]; int limit; Info *info; Data *data; char pad7c[8
 typedef struct { short sample; unsigned char index; } adpcm_0203b2f4_t;
 typedef struct { short value; unsigned char extra, sub; } out_0203aeec_t;
 typedef Obj obj_0203aeec_t;
-extern int func_0203aeec(obj_0203aeec_t *, out_0203aeec_t *, int, int);
-extern void func_0203b2f4(adpcm_0203b2f4_t *, const unsigned char *, int);
-extern void func_01ff8098(const unsigned char *, short *, int, int, State *);
+extern int func_0203aeec(obj_0203aeec_t *, out_0203aeec_t *out, int key, int sub);
+extern void func_0203b2f4(adpcm_0203b2f4_t *state, const unsigned char *in, int count);
+extern void func_01ff8098(const unsigned char *in, short *out, int count, int start, State *state);
 extern void func_0203af44(void *);
 
 static inline void save_state(Obj *self, State *state, int next) {

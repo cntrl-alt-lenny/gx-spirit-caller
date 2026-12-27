@@ -7,7 +7,7 @@ struct State { u8 pad[0x5d4]; u32 count; u8 gap[4]; u8 tags[1]; };
 extern struct State data_ov002_022ce288;
 extern struct Entry data_ov002_022ce884[];
 extern int Ov002_GetSlotAttack(int a, int b);
-extern int Ov002_SlotHasEffectValue(int arg0, int arg1, int arg2, int arg3);
+extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 int Ov002_FitsSlotChainDisappearance(struct Obj *obj, int side, int state) {
     u32 i;
     if (data_ov002_022cf16c.players[side & 1].slots[state].card.id == 0) return 0;

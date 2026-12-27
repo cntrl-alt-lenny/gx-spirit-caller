@@ -1,26 +1,28 @@
-extern char data_ov002_022ce950[];
+#include "game/ov002_command.h"
+
 extern char data_ov002_022cf178[];
 extern long long _u32_div_f(unsigned int, unsigned int);
-extern int func_ov002_0229ade0(int cmd, int a, int b, int c);
+extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
 
-void Ov002_CommandCycleHandHighlight(void)
-{
-    int side = (*(unsigned short *)data_ov002_022ce950 & 0x8000) ? 1 : 0;
-    unsigned int cnt = *(unsigned int *)(data_ov002_022cf178 + (side & 1) * 0x868);
-    if (cnt < 2) {
-        *(int *)(data_ov002_022ce950 + 0x80c) = 0;
+void Ov002_CommandCycleHandHighlight(void) {
+    int side = (COMMAND.p & DUEL_CMD_PLAYER_BIT) ? 1 : 0;
+
+    unsigned int handCount =
+            *(unsigned int *)(data_ov002_022cf178 + (side & 1) * (int)sizeof(Ov002Player));
+    if (handCount < 2) {
+        COMMAND_QUEUE.active = 0;
         return;
     }
     {
-        unsigned int t = *(unsigned int *)(data_ov002_022ce950 + 0x810);
-        if (t > 0x20) {
-            *(int *)(data_ov002_022ce950 + 0x80c) = 0;
+        unsigned int ticks = COMMAND_QUEUE.ticks;
+        if (ticks > 0x20) {
+            COMMAND_QUEUE.active = 0;
             return;
         }
-        *(unsigned int *)(data_ov002_022ce950 + 0x810) = t + 1;
+        COMMAND_QUEUE.ticks = ticks + 1;
         {
-            long long r = _u32_div_f(t >> 1, cnt);
-            func_ov002_0229ade0(7, side, 0xb, (int)(r >> 32));
+            long long division = _u32_div_f(ticks >> 1, handCount);
+            Ov002_StartScreenCommand(7, side, 0xb, (int)(division >> 32));
         }
     }
 }

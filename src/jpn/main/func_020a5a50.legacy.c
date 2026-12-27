@@ -24,9 +24,9 @@ typedef struct {
 
 extern void *data_021a9844;
 extern Data021a9928 data_021a9848;
-extern int func_020a5940(int x);
+extern int func_020a5940(int id);
 extern void func_02094688(void *a, void *b, int c);
-extern int func_020a59a0(void *a, int b);
+extern int func_020a59a0(void *a, int id);
 
 int func_020a5a50(SrcObj020a5b44 *a0, DstObj020a5b44 *a1dst, int a2) {
     int r4_result;

@@ -1,8 +1,8 @@
-extern void DWCi_BM_GetWiFiInfo(void *out);
-extern int func_020409d8(void *a, void *buf);
+extern void DWCi_BM_GetWiFiInfo(void *rec);
+extern int DwcAuth_FormatDeviceFields(void *out, void *in);
 
 int func_02040c98(void *a) {
     char buffer[0x18];
     DWCi_BM_GetWiFiInfo(buffer);
-    return func_020409d8(a, buffer);
+    return DwcAuth_FormatDeviceFields(a, buffer);
 }

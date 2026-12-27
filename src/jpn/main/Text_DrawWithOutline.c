@@ -1,16 +1,15 @@
-typedef void (*DrawGlyph)(int *, int, int, int, int, int);
-extern void Text_SetPadding(void *a, unsigned int b, unsigned int c);
-extern void func_02003c48(int *, int, int, int, int, int);
-extern void Text_DrawGlyph(int *, int, int, int, int, int);
-extern void Text_Layout(void *, int, int, int, int, int, DrawGlyph);
+#include "../game/text.h"
 
-void Text_DrawWithOutline(void *a0, char *a1, int a2, int a3, int a4, int a5) {
-    Text_SetPadding(a0, 2, 2);
-    Text_Layout(a0, (int)a1, a2, a3 - 1, a4 - 1, a5, func_02003c48);
-    Text_SetPadding(a0, 2, 1);
-    Text_Layout(a0, (int)a1, a2, a3 - 1, a4, a5, func_02003c48);
-    Text_SetPadding(a0, 2, 0);
-    Text_Layout(a0, (int)a1, a2, a3 - 1, a4 + 1, a5, func_02003c48);
-    Text_SetPadding(a0, 1, 1);
-    Text_Layout(a0, (int)a1, a2, a3, a4, a5, Text_DrawGlyph);
+/* Draws the outline. */
+extern void Text_DrawOutlineGlyph(TextState *text, int code, char *tiles, int x, int y, int size);
+
+void Text_DrawWithOutline(TextState *text, char *string, char *tiles, int x, int y, int size) {
+    Text_SetPadding(text, 2, 2);
+    Text_Layout(text, string, tiles, x - 1, y - 1, size, Text_DrawOutlineGlyph);
+    Text_SetPadding(text, 2, 1);
+    Text_Layout(text, string, tiles, x - 1, y, size, Text_DrawOutlineGlyph);
+    Text_SetPadding(text, 2, 0);
+    Text_Layout(text, string, tiles, x - 1, y + 1, size, Text_DrawOutlineGlyph);
+    Text_SetPadding(text, 1, 1);
+    Text_Layout(text, string, tiles, x, y, size, Text_DrawGlyph);
 }

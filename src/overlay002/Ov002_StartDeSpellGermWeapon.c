@@ -11,12 +11,12 @@ typedef struct {
 typedef struct { char pad[0x5b4]; int state; } State;
 extern State data_ov002_022ce288;
 
-extern int Ov002_CountFittingSlots(void *self);
-extern void func_ov002_021ae400(int a, int b);
-extern void Ov002_StartSlotSelection(int arg0, int arg1, int arg2);
+extern int Ov002_CountFittingSlots(void *effect);
+extern void Ov002_ShowPrompt(int player, int text);
+extern void Ov002_StartSlotSelection(int player, int selectionCard, int filter);
 extern int Ov002_IsTargetPicked(void);
-extern int func_ov002_021e7584(void *arg0, int arg1, int arg2);
-extern int func_ov002_0229ade0(int a, int b, int c, int d);
+extern int Ov002_EffectFitsUnmarkedSlot(void *effect, int player, int slot);
+extern int Ov002_StartScreenCommand(int command, int args, int c, int d);
 extern int Ov002_TributeOwnSlots(int arg0, int arg1);
 int Ov002_StartDeSpellGermWeapon(Self *self) {
  int side;
@@ -33,11 +33,11 @@ int Ov002_StartDeSpellGermWeapon(Self *self) {
   self->masks[0]=0;
   self->count=0;
   if (count == 0) return 0;
-  func_ov002_021ae400(self->side,0x74);
+  Ov002_ShowPrompt(self->side,0x74);
   data_ov002_022ce288.state++;
   return 0;
  case 1:
-  Ov002_StartSlotSelection(self->side,self->id,(int)func_ov002_021e7584);
+  Ov002_StartSlotSelection(self->side,self->id,(int)Ov002_EffectFitsUnmarkedSlot);
   data_ov002_022ce288.state++;
   return 0;
  case 2:
@@ -46,7 +46,7 @@ int Ov002_StartDeSpellGermWeapon(Self *self) {
    row=data_ov002_022cf16c.selectedArea;
    row+=data_ov002_022cf16c.selectedIndex;
    entry=data_ov002_022cf16c.players[side&1].slots;
-   func_ov002_0229ade0(0x28,side,row,entry[row].card.index*2+entry[row].card.player);
+   Ov002_StartScreenCommand(0x28,side,row,entry[row].card.index*2+entry[row].card.player);
    self->masks[side]|=1<<row;
    self->count++;
    if (self->count >= count) data_ov002_022ce288.state++;
@@ -54,7 +54,7 @@ int Ov002_StartDeSpellGermWeapon(Self *self) {
    return 0;
   }
   if (self->count == 0) {
-   func_ov002_0229ade0(0x29,0,0,0);
+   Ov002_StartScreenCommand(0x29,0,0,0);
    data_ov002_022ce288.state=0;
    return 0;
   }

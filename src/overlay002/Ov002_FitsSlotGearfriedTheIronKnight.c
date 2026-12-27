@@ -10,9 +10,10 @@ typedef struct {
     unsigned int pad16:16;
 } Card;
 
-extern int func_ov002_021c2084(Card *, int, int, int);
+extern int func_ov002_021c2084(Card *card, int side, int slot, int check);
 extern int Ov002_FindSlotByCopy(int target);
-extern int func_ov002_021b33b0(int, int, int, int);
+extern int Ov002_HasAttachmentFromSlot(int sourcePlayer, int sourceSlot, int player,
+        int targetSlot);
 int Ov002_FitsSlotGearfriedTheIronKnight(Card *p, int player, int idx) {
     int loc;
     int result;
@@ -25,5 +26,5 @@ int Ov002_FitsSlotGearfriedTheIronKnight(Card *p, int player, int idx) {
     if (idx != ((loc >> 8) & 0xff)) return 0;
     result = Ov002_FindSlotByCopy(p->target);
     if (result < 0) return 0;
-    return func_ov002_021b33b0(player, idx, result & 0xff, ((unsigned short)result >> 8) & 0xff) != 0;
+    return Ov002_HasAttachmentFromSlot(player, idx, result & 0xff, ((unsigned short)result >> 8) & 0xff) != 0;
 }

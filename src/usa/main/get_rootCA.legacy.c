@@ -7,7 +7,7 @@ typedef struct {
     Ent **table;
     int count;
 } Ctx;
-extern int strcmp(int *a, void *b);
+extern int strcmp(int *left, void *right);
 
 Ent *get_rootCA(Ctx *c, void *key) {
     int i;

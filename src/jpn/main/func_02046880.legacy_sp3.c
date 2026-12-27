@@ -1,10 +1,10 @@
 extern void *gDwcControl;
-extern int func_02045948(int a);
-extern int func_02064f10(int a, int b, int c);
+extern int Dwc_GetRandomValue(int limit);
+extern int func_02064f10(int addr, int port, int buf);
 extern int func_0206277c(void *a, int b, int c, int d, void *fn);
-extern int func_020463f0(int a);
+extern int func_020463f0(int code);
 extern void func_02062728(void *a, void *fn);
-extern void func_02062494(void *a, void *fn);
+extern void func_02062494(void *a, void *value);
 extern void func_02045c10(void *arg0);
 extern void func_020503dc(int unused, void *obj, int a, int b, int amount, char *text);
 extern int func_0205063c(int unused, int address, int port, unsigned char *text, int length);
@@ -20,7 +20,7 @@ int func_02046880(void) {
         return 0;
     }
 
-    a = func_02045948(0x4000);
+    a = Dwc_GetRandomValue(0x4000);
     masked = (unsigned short)(a + 0xc000);
     p1 = gDwcControl;
     r = func_02064f10(0, masked, 0);

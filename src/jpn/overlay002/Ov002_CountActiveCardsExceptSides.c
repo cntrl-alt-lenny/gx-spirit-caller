@@ -1,5 +1,5 @@
-extern int Ov002_CountActiveCardsOf(int a, int b, int c);
-extern int Ov002_CountActiveCards(int);
+extern int Ov002_CountActiveCardsOf(int player, int id, int except);
+extern int Ov002_CountActiveCards(int id);
 
 int Ov002_CountActiveCardsExceptSides(int a0, int a1, int a2) {
     int sum;

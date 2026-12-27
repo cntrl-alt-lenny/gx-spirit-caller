@@ -6,7 +6,7 @@
  *     bx ip
  */
 
-extern int CPS_Resolve(int v);
+extern int CPS_Resolve(int str);
 
 int func_02041d58(void *p) {
     return CPS_Resolve(*(int *)((char *)p + 0x1124));

@@ -3,10 +3,10 @@ typedef struct {
     unsigned short mask;
 } game_0203eb14_t;
 
-extern void *func_0203c8b0(int a0);
+extern void *DwcAp_GetWorkBlock(int sel);
 
 void func_0203eac4(unsigned int n) {
-    game_0203eb14_t *g = func_0203c8b0(0x10);
+    game_0203eb14_t *g = DwcAp_GetWorkBlock(0x10);
 
     if (n > 0xd) {
         n = 0xd;

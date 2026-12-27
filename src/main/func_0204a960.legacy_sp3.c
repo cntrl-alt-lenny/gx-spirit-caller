@@ -1,7 +1,7 @@
-extern void DwcMatch_Fail(void *a0, void *a1);
+extern void DwcMatch_Fail(int kind, int detail);
 
-static inline void apply_effect(void *kind, void *sub) {
-    if (kind != 0) {
+static inline void apply_effect(int kind, int sub) {
+    if ((void *)kind != 0) {
         DwcMatch_Fail(kind, sub);
     }
 }
@@ -16,6 +16,7 @@ int func_0204a960(int code) {
     case 2:
         return 2;
     }
-    apply_effect((void *)6, (void *)0xfffeb007);
+    /* The pointer test preserves the branch on the constant error code. */
+    apply_effect(6, 0xfffeb007);
     return code;
 }

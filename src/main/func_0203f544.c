@@ -3,9 +3,9 @@
  * fixed byte offset of that buffer. Pure side-effecting init, no
  * return value. */
 
-extern void DGT_Hash1Reset(void *a0);
-extern void DGT_Hash1SetSource(void *a0, void *a1, int a2);
-extern void DGT_Hash1GetDigest_R(void *a0, void *a1);
+extern void DGT_Hash1Reset(void *ctx);
+extern void DGT_Hash1SetSource(void *ctx, void *data, int len);
+extern void DGT_Hash1GetDigest_R(void *out, void *ctx);
 extern void func_02094688(void *a0, void *a1, int a2);
 
 void func_0203f544(void *a0, void *a1) {

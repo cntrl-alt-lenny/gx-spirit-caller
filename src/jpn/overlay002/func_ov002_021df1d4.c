@@ -1,20 +1,34 @@
+#include "game/ov002_command_ids.h"
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 struct Raw { u32 value; };
 typedef struct { u32 id:13; u32 side:1; u32 unused:8; u32 index:8; u32 rest:2; u16 f4, f6, f8, fa; u32 tail[2]; } Obj;
 typedef struct S { int pad0[2]; int f8, fc, f10; int pad14[8]; int f34; } S;
-typedef struct { unsigned long low:9; unsigned long side:1; unsigned long index:4; unsigned long flag:1; unsigned long one:1; unsigned long gap:1; unsigned long other:1; unsigned long owner:1; unsigned long type:4; unsigned long zero:1; unsigned long high:8; } Event;
+typedef struct {
+    unsigned long copy : 9;
+    unsigned long side : 1;
+    unsigned long index : 4;
+    unsigned long flag : 1;
+    unsigned long one : 1;
+    unsigned long gap : 1;
+    unsigned long other : 1;
+    unsigned long sourcePlayer : 1;
+    unsigned long type : 4;
+    unsigned long zero : 1;
+    unsigned long high : 8;
+} Event;
 extern int gOv002_Battle[];
 extern Obj gOv002_SavedBattleSlots[];
 extern S gOv002_BattleSides[];
 extern int Ov002_GetBattleCardIdBeforeAliases(Obj *p);
-extern int Card_IsToken(int unused0);
+extern int Card_IsToken(int id);
 extern int Ov002_GoesToGrave(int arg0);
 extern int func_ov002_021bacd0(S *p);
-extern void Ov002_QueueCommand(u16 a0,u16 a1,u16 a2,u16 a3);
-extern void func_ov002_021d9738(Event event,Obj *obj,int a,int b);
-extern void func_ov002_02244efc(int a,u32 b);
-extern void Ov002_QueueDependentDepartures(Obj *obj,int side,int index,int flags);
+extern void Ov002_QueueCommand(u16 command,u16 a1,u16 a2,u16 a3);
+extern void func_ov002_021d9738(Event event,Obj *self,int a,int flags);
+extern void Ov002_RecordEvent(int event,u32 details);
+extern void Ov002_QueueDependentDepartures(Obj *self,int side,int index,int mode);
 int func_ov002_021df1d4(int idx) {
     int side = idx == 0 ? gOv002_Battle[0] : gOv002_Battle[1];
     int pos = idx == 0 ? gOv002_Battle[7] : gOv002_Battle[8];
@@ -23,26 +37,27 @@ int func_ov002_021df1d4(int idx) {
     int packed = obj->index * 2 + obj->side;
     if (id != 0) {
         int flags = 0;
-        int special = !Ov002_GoesToGrave(packed) == 0 && Card_IsToken(id) == 0;
+        int toGrave = !Ov002_GoesToGrave(packed) == 0 && Card_IsToken(id) == 0;
         Event event = {0};
 
 
         if (id == 0x16f8) {
-            if (func_ov002_021bacd0(&gOv002_BattleSides[gOv002_Battle[0] ^ idx]) != 0) special = 0;
+            if (func_ov002_021bacd0(&gOv002_BattleSides[gOv002_Battle[0] ^ idx]) != 0) toGrave = 0;
         }
-        event.low = packed;
+        event.copy = packed;
         event.side = side;
         event.index = pos;
         event.flag = obj->f6;
         event.other = obj->f8;
-        event.owner = side;
+        event.sourcePlayer = side;
         event.one = 1;
         event.zero = 0;
-        event.type = special ? 14 : 15;
-        Ov002_QueueCommand((u16)((side ? 0x8000 : 0) | 0x46),(u16)pos,(u16)event.type,(u16)event.low);
+        event.type = toGrave ? 14 : 15;
+        Ov002_QueueCommand((u16)((side ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_TRIBUTE_CARD),(u16)pos,
+                (u16)event.type,(u16)event.copy);
         func_ov002_021d9738(event,obj,0,0);
-        if (Card_IsToken(id) == 0) func_ov002_02244efc(0x1b,((struct Raw *)&event)->value);
-        if (special) flags |= 0x1000000;
+        if (Card_IsToken(id) == 0) Ov002_RecordEvent(0x1b,((struct Raw *)&event)->value);
+        if (toGrave) flags |= 0x1000000;
         Ov002_QueueDependentDepartures(obj,side,pos,flags);
         return 1;
     }

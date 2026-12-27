@@ -12,10 +12,12 @@ typedef struct {
     unsigned char used;
     unsigned char _pad;
 } Entry;
+
 typedef struct {
     unsigned char _pad_00[0x30];
     unsigned char f30;
 } Ctx;
+
 extern Entry data_021a063c[4];
 extern void func_02094688(void *src, void *dst, int n);
 
@@ -29,8 +31,7 @@ void find_session_from_id(Ctx *g) {
     e = data_021a063c;
     g->f30 = 0;
     for (; i < 4; i++, e++) {
-        if (e->used != 0 && e->key == 0 && e->port == 0 &&
-            memcmp(e, (char *)g + 0x74, 0x20) == 0) {
+        if (e->used != 0 && e->key == 0 && e->port == 0 && memcmp(e, (char *)g + 0x74, 0x20) == 0) {
             func_02094688(e->data, g, 0x30);
             g->f30 = 1;
             break;

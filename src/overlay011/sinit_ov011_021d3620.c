@@ -6,7 +6,7 @@
  * two loads of the same name into one pool entry, and the original has two. */
 #include <runtime/sinit.h>
 
-extern void *Ov011_DestructGrid(void *obj);
+extern void *Ov011_DestructGrid(void *grid);
 
 extern char data_ov011_021d4800[];
 extern char gOv011_WalkGrid[];

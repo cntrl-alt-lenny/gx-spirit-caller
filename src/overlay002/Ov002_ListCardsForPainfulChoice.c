@@ -1,3 +1,5 @@
+#include "game/ov002_areas.h"
+
 typedef struct {
     unsigned int id : 13;
     unsigned int flag : 1;
@@ -9,8 +11,8 @@ typedef struct { char pad[0x1da2]; unsigned short ids[5]; } Global;
 extern Global data_ov002_022cf16c;
 typedef struct { unsigned int count; char pad[0x864]; } CountRow;
 extern CountRow data_ov002_022cf17c[];
-extern int Ov002_SlotHasEffectValue(int arg0, int arg1, int arg2, int arg3);
-extern void Ov002_AddToCardList(int player, int kind, int idx);
+extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForPainfulChoice(int player, int unused, int mode) {
     if (mode != 0) {
         int i;
@@ -21,7 +23,7 @@ void Ov002_ListCardsForPainfulChoice(int player, int unused, int mode) {
             for (j = 0; j < *(unsigned int *)(base + 0x10); j++) {
                 if (data_ov002_022cf16c.ids[i] == ((Card *)(base + 0x260))[j].id) break;
             }
-            Ov002_AddToCardList(other, 13, j);
+            Ov002_AddToCardList(other, DECK, j);
         }
         return;
     }
@@ -33,8 +35,9 @@ void Ov002_ListCardsForPainfulChoice(int player, int unused, int mode) {
             base = (char *)&data_ov002_022cf16c + 0x868 * (player & 1);
             p = (Card *)(base + 0x260);
             do {
-                if (Ov002_SlotHasEffectValue(player, 11, 0x12a1, p->kind * 2 + p->flag) == 0) {
-                    Ov002_AddToCardList(player, 13, i);
+                if (Ov002_SlotHasEffectValue(player, PLAYER_EFFECTS, 0x12a1, p->kind * 2 +
+                        p->flag) == 0) {
+                    Ov002_AddToCardList(player, DECK, i);
                 }
                 i++;
                 p++;

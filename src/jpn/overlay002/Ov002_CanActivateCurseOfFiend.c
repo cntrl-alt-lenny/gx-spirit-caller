@@ -1,5 +1,4 @@
-/* Ov002_CanActivateCurseOfFiend: gate a player-command against several D016C state
- * checks, then dispatch to Ov002_FindInHand / Ov002_CountMonsters. */
+/* Require the player's own turn in phase 1 and at least one monster on either side. */
 #include "ov002_core.h"
 
 struct Self1764 {

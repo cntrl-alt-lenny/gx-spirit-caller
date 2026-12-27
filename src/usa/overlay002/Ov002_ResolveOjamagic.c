@@ -1,3 +1,4 @@
+#include "game/ov002_choice_ids.h"
 #include "ov002_core.h"
 
 typedef unsigned short u16;
@@ -5,8 +6,8 @@ typedef struct { u16 f0; u16 b0 : 1; } Self02233de8;
 
 extern int Ov002_FindInDeckById(int player, int arg1);
 extern int Ov002_AddDeckCardToHand(int a, void *b);
-extern void func_ov002_0226af64(int arg0);
-extern void Ov002_QueueDeckShuffle(int arg0);
+extern void func_ov002_0226af64(int player);
+extern void Ov002_QueueDeckShuffle(int player);
 
 int Ov002_ResolveOjamagic(Self02233de8 *self) {
     int state = CE288->f_5a8;
@@ -36,7 +37,7 @@ int Ov002_ResolveOjamagic(Self02233de8 *self) {
     return 0x64;
 
 case_error:
-    func_ov002_021ae320(self->b0, 0x15);
+    Ov002_ShowPrompt(self->b0, MSG_NOTHING_TO_ADD);
     return 0x6f;
 
 case_6f:

@@ -3,12 +3,12 @@
 typedef struct { char pad[0xd40]; u32 count; } Work;
 extern Work data_ov002_022d016c;
 extern int Ov002_IsControlChangeBlocked(int self, int arg1);
-extern int Ov002_GetSlotController(int self, int slot, int mode);
+extern int Ov002_GetSlotController(int self, int idx, int mode);
 extern int Ov002_FindFreeMonsterZone(int arg0);
 extern int Ov002_IsTrapMonster(int a0, int a1);
 extern int Ov002_FindFreeSpellZone(int self);
 extern int Ov002_DestroySlotByCardId(int arg0, int arg1, int arg2, int arg3);
-extern void Ov002_QueueMoveSlot(int a, int b);
+extern void Ov002_QueueMoveSlot(int source, int destination);
 int func_ov002_021d50fc(int self, int slot) {
     int other;
     int target;

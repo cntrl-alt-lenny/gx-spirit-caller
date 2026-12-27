@@ -2,7 +2,9 @@ extern unsigned char *data_021a9818,*gMbWork;
 extern unsigned short data_021a9810; extern int data_021a9814;
 typedef struct Callback Callback;
 extern int WM_Initialize(void *buffer, void (*callback)(Callback *), int dma);
-extern int WM_SetIndCallback(void *); extern void func_020a373c(unsigned int); extern void MBi_OnInitializeDone(void);
+extern int WM_SetIndCallback(void *callback);
+extern void func_020a373c(unsigned int);
+extern void MBi_OnInitializeDone(void);
 int func_020a3c40(void) {
  int r;
  *(unsigned short *)(data_021a9818+0x528)=0;

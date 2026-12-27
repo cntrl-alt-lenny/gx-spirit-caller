@@ -6,7 +6,7 @@ typedef struct {
 extern int func_02046a74(void);
 extern int func_02046b3c(void);
 
-int func_02033814(obj_02033864_t *o) {
+int Wifi_EndMatch(obj_02033864_t *o) {
     int r;
 
     if (o->flags & 0x10000) {

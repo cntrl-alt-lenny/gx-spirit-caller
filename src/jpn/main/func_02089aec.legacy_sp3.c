@@ -18,8 +18,8 @@
  */
 
 extern void DisposeCallback(int a, int c, int d);
-extern void SND_InvalidateWaveData(int a, int ab);
-extern void SND_DestroyWaveArc(int a);
+extern void SND_InvalidateWaveData(int start, int end);
+extern void SND_DestroyWaveArc(int obj);
 
 void func_02089aec(int a, int b, int c, int d) {
     DisposeCallback(a, c, d);

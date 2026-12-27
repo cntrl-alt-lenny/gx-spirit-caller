@@ -1,13 +1,3 @@
-/* NNS_FndInitList: clear 3 fields, then store arg as halfword at +0xa.
- *
- *     mov  r2, #0x0
- *     str  r2, [r0, #0x0]
- *     str  r2, [r0, #0x4]
- *     strh r2, [r0, #0x8]
- *     strh r1, [r0, #0xa]
- *     bx   lr
- */
-
 typedef struct {
     int            f_0;
     int            f_4;

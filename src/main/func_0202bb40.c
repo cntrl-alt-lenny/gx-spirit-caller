@@ -1,15 +1,5 @@
-/* func_0202bb40: thunk — `Card_SetMark(a, 2, b)` (a in r0, b was in r1).
- *
- *     ldr ip, =Card_SetMark
- *     mov r2, r1            ; b → r2
- *     mov r1, #2            ; const → r1
- *     bx  ip
- *
- * 4 insns + 1 pool = 0x14 bytes.
- */
+extern void Card_SetMark(int id, int bit, int enabled);
 
-extern void Card_SetMark(int a, int n, int b);
-
-void func_0202bb40(int a, int b) {
-    Card_SetMark(a, 2, b);
+void func_0202bb40(int card, int enabled) {
+    Card_SetMark(card, 2, enabled);
 }

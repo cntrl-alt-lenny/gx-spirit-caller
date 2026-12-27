@@ -1,6 +1,6 @@
 extern char data_ov002_022cf1ac[];
-extern int Ov002_GetSlotCardId(int self, int arg1);
-extern void func_ov002_021b1f20(int self, int arg1, int a2, int a3, int a4);
+extern int Ov002_GetSlotCardId(int player, int slot);
+extern void Ov002_AppendSlotEffect(int player, int slot, int kindAndParameter, int pair, int value);
 
 void Ov002_RecordSlotAttack(int self, int arg1) {
     unsigned int *p = (unsigned int *)(data_ov002_022cf1ac + (self & 1) * 0x868 + arg1 * 20);
@@ -11,7 +11,7 @@ void Ov002_RecordSlotAttack(int self, int arg1) {
     case 0x18a6:
     case 0x19c1:
     case 0x1a4e:
-        func_ov002_021b1f20(self, arg1, 1, Ov002_GetSlotCardId(self, arg1), 0);
+        Ov002_AppendSlotEffect(self, arg1, 1, Ov002_GetSlotCardId(self, arg1), 0);
         break;
     }
 }

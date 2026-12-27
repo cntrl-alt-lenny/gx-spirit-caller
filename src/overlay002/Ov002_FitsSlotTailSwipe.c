@@ -2,8 +2,8 @@
 
 struct Card { u16 pad0; u16 side:1; u16 rest:15; char pad4[8]; u16 cost; };
 extern int Ov002_GetSlotLevel(int player, int slot);
-extern int func_ov002_021f27b4(struct Card *, int, int);
-extern int Ov002_CountFittingSlotsOf(int a, int b);
+extern int Ov002_FitsSlotOwnFaceUpTargetByTypeOrId(struct Card *effect, int player, int slot);
+extern int Ov002_CountFittingSlotsOf(int effect, int player);
 
 int Ov002_FitsSlotTailSwipe(struct Card *card, int player, int idx)
 {
@@ -18,7 +18,7 @@ int Ov002_FitsSlotTailSwipe(struct Card *card, int player, int idx)
         }
         return 0;
     }
-    if (func_ov002_021f27b4(card, player, idx) != 0) {
+    if (Ov002_FitsSlotOwnFaceUpTargetByTypeOrId(card, player, idx) != 0) {
         card->cost = Ov002_GetSlotLevel(player, idx);
         result = Ov002_CountFittingSlotsOf((int)card, 1-player) > 0;
         card->cost = 0;

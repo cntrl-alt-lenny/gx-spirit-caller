@@ -7,7 +7,7 @@
  */
 
 extern int func_020aace8(int c);
-extern int func_02057ce8(int a, int b, int c, int r);
+extern int func_02057ce8(int ctx, int b, int data, int size);
 
 int func_02057cb8(int a, int b, int c) {
     int r = func_020aace8(c);

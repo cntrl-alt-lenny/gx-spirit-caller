@@ -1,7 +1,5 @@
-/* Text_SetLanguage: store 1 to `*gTextSettings` if arg > 0, else store 0. */
+#include "../game/text.h"
 
-extern int gTextSettings;
-
-void Text_SetLanguage(int arg) {
-    gTextSettings = (arg > 0) ? 1 : 0;
+void Text_SetLanguage(int language) {
+    gTextSettings.halfWidth = (language > LANGUAGE_JAPANESE) ? 1 : 0;
 }

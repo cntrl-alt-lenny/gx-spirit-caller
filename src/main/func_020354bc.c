@@ -14,11 +14,11 @@ extern void func_020354a8(state_b70_t *p, u8 b, u8 c);
 extern void func_020362b0(void);
 extern void func_02036474(int a);
 extern int func_0203724c(void);
-extern int func_02037dc0(int modeArg, int arg1, int arg2);
+extern int Sound_SetVolume(int modeArg, int arg1, int arg2);
 extern int func_02038168(int id, int v);
 extern int func_0203a194(Context *ctx, int arg, int mode);
-extern int func_0203bc28(void **p, int slot, u32 id, int saved);
-extern int func_0203bdec(void *p);
+extern int func_0203bc28(void **owner, int index, u32 id, int saved);
+extern int Sound_StartStream(void *p);
 extern void func_0203c58c(void **p, ...);
 extern int func_0203c650(Ctx_0203c650 *ctx);
 extern void NNS_SndPlayerPause(int *p, ...);
@@ -57,7 +57,7 @@ int func_020354bc(Obj *p) {
   if (!(state & 0x80)) {
    p->state |= 0x80;
    p->volume = 0;
-   func_02037dc0((int)p, p->value, p->delay);
+   Sound_SetVolume((int)p, p->value, p->delay);
   }
   { int delay = p->delay - 1; p->delay = delay; if (delay + 1 <= 0) func_020354a8(p, 2, 6); }
   break;
@@ -103,7 +103,7 @@ int func_020354bc(Obj *p) {
   if (!(state & 0x80)) {
    p->state |= 0x80;
    if (mode == 4) {
-    if (!func_0203bdec(p->handle)) p->state &= ~0x80;
+    if (!Sound_StartStream(p->handle)) p->state &= ~0x80;
     else func_020354a8(p, 6, 2);
    } else {
     NNS_SndPlayerPause((int *)&p->handle, 0);
@@ -121,7 +121,7 @@ int func_020354bc(Obj *p) {
   p->flags &= ~0x100;
   func_02036474(p->end);
   p->volume = 0x7f;
-  func_02037dc0((int)p, p->value, p->end);
+  Sound_SetVolume((int)p, p->value, p->end);
   p->flags &= 0xffffefe0;
   p->state = 0;
   func_0203724c();

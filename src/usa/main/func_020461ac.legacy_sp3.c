@@ -25,7 +25,7 @@ typedef struct {
 } Context;
 extern Context *gDwcControl;
 extern int func_020465b0(unsigned char *arr, int count);
-extern void func_0204664c(int arg);
+extern void Dwc_SetSessionState(int arg);
 extern void func_0204f958(void);
 extern void func_0204ff98(void);
 void func_020461ac(int a, int b, int c, int d, int e) {
@@ -33,10 +33,10 @@ void func_020461ac(int a, int b, int c, int d, int e) {
     if (a == 0 && b != 0) {
         if (gDwcControl->flag == 0) {
             func_0204ff98();
-            func_0204664c(3);
+            Dwc_SetSessionState(3);
         }
     } else if (a == 0) {
-        func_0204664c(6);
+        Dwc_SetSessionState(6);
         for (i = 0; i <= gDwcControl->count; i++) {
             if (gDwcControl->current == gDwcControl->entries[i]) {
                 gDwcControl->selection = gDwcControl->values[i];
@@ -52,7 +52,7 @@ void func_020461ac(int a, int b, int c, int d, int e) {
         gDwcControl->handler(a, b, gDwcControl->handler_arg);
     }
     if (a != 0 && gDwcControl != 0 && gDwcControl->state == 5) {
-        func_0204664c(3);
+        Dwc_SetSessionState(3);
     }
 }
 

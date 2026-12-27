@@ -4,13 +4,13 @@ typedef struct Self0205407c { int count; } Self0205407c;
 extern char data_02100a74[], data_02100a84[], data_02100ac4[], data_02100ad4[], data_02100ad8[], data_02100ae0[];
 extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern int func_020aace8(const char *s);
-extern int Gpi_AppendString(void *ctx, void *buf, char *s);
-extern int Gpi_AppendInt(void *a0, void *a1, int value);
-extern int func_0205802c(void *ctx, StrBuf *buf, const char *s, int len);
+extern int Gpi_AppendString(void *context, void *buffer, char *text);
+extern int Gpi_AppendInt(void *context, void *dst, int value);
+extern int func_0205802c(void *ctx, StrBuf *buf, const char *src, int count);
 extern int func_02058134(void *ctx, StrBuf *b, char c);
-extern void func_02054008(Self0205407c *self, void *val);
+extern void DArray_AppendItem(Self0205407c *self, void *val);
 /* The original consumes the timer left in r0 even when out is null. */
-extern int func_02054b28(int *out);
+extern int Gs_GetSeconds(int *out);
 int func_0205c34c(void *ctx, Node *node, int kind, const char *s) {
     int len;
 
@@ -35,8 +35,8 @@ int func_0205c34c(void *ctx, Node *node, int kind, const char *s) {
     if (result != 0) return result;
     result = func_02058134(ctx, &buf, 0);
     if (result != 0) return result;
-    func_02054008(node->list, &buf);
-    node->timer = func_02054b28(0) + 0x12c;
+    DArray_AppendItem(node->list, &buf);
+    node->timer = Gs_GetSeconds(0) + 0x12c;
     return 0;
 }
 

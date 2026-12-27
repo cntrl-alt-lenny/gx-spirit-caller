@@ -1,0 +1,14 @@
+#include "../game/ov002_effect_steps.h"
+
+int Ov002_FitsSlotOpposingAffectedCard(Ov002Effect *effect, int player, int slot) {
+    Ov002Slot *sr;
+
+    if (player == effect->player) {
+        return 0;
+    }
+    sr = &SLOT(player, slot);
+    if (sr->card.id == 0) {
+        return 0;
+    }
+    return func_ov002_021c1d64(effect, player, slot) == 0;
+}

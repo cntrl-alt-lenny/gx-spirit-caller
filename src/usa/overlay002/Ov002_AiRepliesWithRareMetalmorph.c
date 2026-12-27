@@ -1,34 +1,26 @@
-typedef struct {
-    unsigned short w0;
-    unsigned short w2_0 : 1;
-    unsigned short w2_1 : 15;
-    unsigned short w4;
-    unsigned short w6_0 : 8;
-    unsigned short w6_1 : 8;
-} S;
+#include "../game/ov002_ai.h"
 
 extern int Card_GetType(int id);
 extern int Ov002_GetTargetSlot(void *, int);
-extern int Ov002_EffectFitsSlot(void *, int, int);
+extern int Ov002_EffectFitsSlot(void *effect, int player, int slot);
 
-int Ov002_AiRepliesWithRareMetalmorph(S *a, S *b)
-{
-    if (b == 0) {
+int Ov002_AiRepliesWithRareMetalmorph(Ov002Effect *effect, Ov002Effect *previous) {
+    if (previous == 0) {
         return 0;
     }
-    if (b->w2_0 == a->w2_0) {
+    if (previous->player == effect->player) {
         return 0;
     }
-    if (Card_GetType(b->w0) != 0x16) {
+    if (Card_GetType(previous->id) != CARD_TYPE_SPELL) {
         return 0;
     }
-    if (b->w6_0 == 1) {
-        if ((unsigned char)((unsigned short)Ov002_GetTargetSlot(b, 0) >> 8) <= 10) {
-            int v = Ov002_GetTargetSlot(b, 0);
-            unsigned char hi = (unsigned short)v >> 8;
-            unsigned char lo = v;
-            if (lo == a->w2_0) {
-                if (Ov002_EffectFitsSlot(a, lo, hi) != 0) {
+    if (previous->targetCount == 1) {
+        if ((unsigned char)((unsigned short)Ov002_GetTargetSlot(previous, 0) >> 8) <= 10) {
+            int target = Ov002_GetTargetSlot(previous, 0);
+            unsigned char slot = (unsigned short)target >> 8;
+            unsigned char player = target;
+            if (player == effect->player) {
+                if (Ov002_EffectFitsSlot(effect, player, slot) != 0) {
                     return 1;
                 }
             }

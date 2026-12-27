@@ -1,6 +1,5 @@
-/* Ov002_GetTargetCopy: leaf. For idx<5 read self->arr8[idx]; else the
- * ce640 ring at (self->f18 + idx - 5) % 128. Return the 5-bit field at
- * bit offset 5 of that u16. Sibling of shipped Ov002_GetTargetSlot. */
+/* The first five targets are stored on the effect and the rest in the ring.
+ * Bits 5 through 13 hold the copy number. */
 typedef unsigned short u16;
 
 struct Node0223def4 {
@@ -11,12 +10,12 @@ struct Node0223def4 {
 
 extern u16 data_ov002_022ce640[];
 
-int Ov002_GetTargetCopy(struct Node0223def4 *self, int idx) {
+int Ov002_GetTargetCopy(struct Node0223def4 *effect, int index) {
     u16 *p;
-    if (idx < 5) {
-        p = &self->arr8[idx];
+    if (index < 5) {
+        p = &effect->arr8[index];
     } else {
-        int n = (self->f18 + idx - 5) % 128;
+        int n = (effect->f18 + index - 5) % 128;
         p = &data_ov002_022ce640[n];
     }
     return (unsigned)((u16)*p << 18) >> 23;

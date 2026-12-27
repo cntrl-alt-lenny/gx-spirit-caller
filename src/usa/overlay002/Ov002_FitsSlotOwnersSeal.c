@@ -8,7 +8,7 @@ struct Ov002LevelWord {
     unsigned int : 2;
 };
 
-extern int Ov002_CanChangeControl(int player, int idx, u16 f0);
+extern int Ov002_CanChangeControl(int self, int idx, u16 id);
 extern int func_ov002_021c1d64(struct Ov002Self *self, int player, int idx);
 
 int Ov002_FitsSlotOwnersSeal(struct Ov002Self *self, int player, int idx) {

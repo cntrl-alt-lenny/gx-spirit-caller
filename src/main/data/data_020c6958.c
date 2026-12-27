@@ -1,7 +1,7 @@
 /* data_020c6958 (12 bytes, 4-aligned): file/archive path string.
  * "/card24/" (8 chars + NUL, zero-padded to 12 bytes (automatic from array
  * size > literal length)).
- * Reader(s): func_02029d40 (relocs.txt from:0x02029f70 kind:load
+ * Reader(s): Script_SetSpritePaletteTransition (relocs.txt from:0x02029f70 kind:load
  * to:0x020c6958).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x020c6958-0x020c6964.

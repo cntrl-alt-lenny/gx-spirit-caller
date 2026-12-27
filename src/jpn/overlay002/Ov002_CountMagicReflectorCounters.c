@@ -1,6 +1,6 @@
-/* Ov002_CountMagicReflectorCounters: thunk — `func_ov002_021b3d48` with r2 = 0x1513.
+/* Ov002_CountMagicReflectorCounters: thunk — `Ov002_CountSlotEffects` with r2 = 0x1513.
  *
- *     ldr ip, =func_ov002_021b3d48
+ *     ldr ip, =Ov002_CountSlotEffects
  *     ldr r2, =0x1513
  *     bx  ip
  *
@@ -8,8 +8,8 @@
  * rot-8 immediate, so mwcc loads via pool.
  */
 
-extern int func_ov002_021b3d48(int a, int b, int c);
+extern int Ov002_CountSlotEffects(int player, int slot, int effectId);
 
 int Ov002_CountMagicReflectorCounters(int a, int b) {
-    return func_ov002_021b3d48(a, b, 0x1513);
+    return Ov002_CountSlotEffects(a, b, 0x1513);
 }

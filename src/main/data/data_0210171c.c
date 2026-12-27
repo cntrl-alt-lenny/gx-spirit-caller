@@ -1,7 +1,7 @@
 /* data_0210171c (16 bytes, 4-aligned): string constant.
  * "statechanged" (12 chars + NUL, zero-padded to 16 bytes (automatic from
  * array size > literal length)).
- * Reader(s): func_02066010 (relocs.txt from:0x02066214 kind:load
+ * Reader(s): GsReport_SendServerReport (relocs.txt from:0x02066214 kind:load
  * to:0x0210171c).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x0210171c-0x0210172c.

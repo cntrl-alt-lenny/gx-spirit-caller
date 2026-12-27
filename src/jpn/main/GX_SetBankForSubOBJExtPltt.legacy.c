@@ -6,13 +6,12 @@ typedef unsigned int u32;
 
 extern u16 gVramBankState[];
 
-void GX_SetBankForSubOBJExtPltt(int v)
-{
+void GX_SetBankForSubOBJExtPltt(int banks) {
     u16 c = gVramBankState[0];
     u16 t = gVramBankState[12];
-    gVramBankState[0] = ~v & (c | t);
-    gVramBankState[12] = v;
-    switch (v) {
+    gVramBankState[0] = ~banks & (c | t);
+    gVramBankState[12] = banks;
+    switch (banks) {
     case 0x100:
         *(u32 *)0x04001000 |= 0x80000000;
         *(u8 *)0x04000249 = 0x83;

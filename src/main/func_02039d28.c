@@ -7,7 +7,7 @@
  * nothing the loop calls sets it. func_0203953c and func_02039180, among
  * others, store 0x81 there when a request is queued, and neither takes the
  * OSMutex at data_0219b384 that this function holds; nor does the path to them
- * from func_02035954 (func_020354bc, func_0203a194 with mode 0, func_0203a5d4).
+ * from Sound_UpdatePlayback (func_020354bc, func_0203a194 with mode 0, func_0203a5d4).
  * That those run on another thread is inferred.
  *
  * func_02038c54 unlocks the mutex itself before it returns 1, so the two early
@@ -35,9 +35,9 @@ extern Ctl data_0219c480;
 extern state_0_a_t data_0219c494;
 extern int func_02038c54(void);
 extern void *func_02038d2c(void *a);
-extern int func_02038e58(Entry *, int, void *, int, int, int);
-extern int func_020399dc(Task *, int);
-extern void *func_0203a84c(int a0);
+extern int func_02038e58(Entry *pos, int id, void *dst, int size, int off, int base);
+extern int func_020399dc(Task *task, int flags);
+extern void *Sound_FindArchiveBlock(int a0);
 extern void func_0203aae8(Task *);
 /* The IRQ primitive returns the saved interrupt mask in r0. */
 int func_02039d28(void) {
@@ -78,7 +78,7 @@ finish_task:
                         break;
                     }
                     r = task->records[j];
-                    if (r == 0 && !(task->mask & (1 << j))) r = func_0203a84c(id);
+                    if (r == 0 && !(task->mask & (1 << j))) r = Sound_FindArchiveBlock(id);
                     if (r != 0 && r->state != 1) {
                         if (r->state == -1) func_0203aae8(task);
                         break;

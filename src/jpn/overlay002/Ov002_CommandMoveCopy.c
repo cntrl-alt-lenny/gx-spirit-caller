@@ -1,114 +1,135 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef struct { u16 player:1; u16 kind:5; u16 index:8; u16 b14:1; u16 b15:1; } Loc;
-typedef struct { u16 player:1; u16 kind:5; u16 index:10; } Input;
-typedef struct Rec { u32 id:13; u32 flag13:1; u32 b14:1; u32 mode:2; u32 b17:1; u32 b18:1; u32 b19:1; u32 b20:1; u32 b21:1; u32 hi:8; u32 top:2; } Card;
-typedef struct { u16 a; Input src,dst; u16 flags; char pad[0x804]; int active,state; int unused; Card card; } State;
-extern State data_ov002_022ce870;
-extern char data_ov002_022cf0a0[],data_ov002_022cf0a8[],data_ov002_022cf098[];
-extern Card data_ov002_022cf088;
+#include "../game/ov002_command.h"
+#include "game/card_ids.h"
+
+extern char data_ov002_022cf0a0[], data_ov002_022cf0a8[], data_ov002_022cf098[];
+extern Ov002CardWord data_ov002_022cf088;
 extern int data_ov002_022cd65c[];
-extern int Card_IsMonster(int x);
-/* Existing definition types self as void *, but this caller passes integer IDs. */
-extern void func_ov002_021b0b24(int self,int arg1);
-extern void Ov002_CopyCardWord(int *dst,const int *src);
-extern u32 Ov002_FindCard(int id);
-extern int Ov002_FindInGrave(int player,int id);
-extern int Ov002_FindInRemoved(u32 a,u32 b);
-extern void Ov002_RemoveCardAt(int player,int kind,int extra);
-extern void Ov002_PlaceCardAt(int arg0,int kind,int v,struct Rec *p);
-extern void Ov002_AddToActiveCardCounters(int player,int arg1,int arg2);
-extern void Ov002_SetActiveCardFlag5(int player,int arg);
-extern void Ov002_MoveGraveCopyToEnd(int player,u16 id);
-extern void Ov002_MoveRemovedCopyToEnd(int player,u16 id);
-extern void *Ov002_GetCardWord(int player,int kind,int extra);
-extern int Ov002_GetBattlePositionAt(int player,int kind,int extra);
-extern int func_ov002_021c97ac(int player,int kind,int extra);
-extern int func_ov002_0229acd0(int a,int b,int c,int d);
-extern int Ov002_IsScreenCommandBusy(int arg);
+extern int Card_IsMonster(int id);
+
+extern void Ov002_AddToDuelRecord(int id, int amount);
+extern void Ov002_CopyCardWord(int *dst, const int *src);
+extern u32 Ov002_FindCard(int copy);
+extern int Ov002_FindInGrave(int player, int copy);
+extern int Ov002_FindInRemoved(u32 a, u32 b);
+extern void Ov002_RemoveCardAt(int player, int kind, int extra);
+extern void Ov002_PlaceCardAt(int player, int kind, int options, Ov002CardWord *card);
+extern void Ov002_AddToActiveCardCounters(int player, int arg1, int arg2);
+extern void Ov002_SetActiveCardFlag5(int player, int arg);
+extern void Ov002_MoveGraveCopyToEnd(int player, u16 id);
+extern void Ov002_MoveRemovedCopyToEnd(int player, u16 id);
+extern void *Ov002_GetCardWord(int player, int area, int index);
+extern int Ov002_GetBattlePositionAt(int player, int area, int index);
+extern int func_ov002_021c97ac(int player, int area, int index);
+extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+extern int Ov002_IsScreenCommandBusy(int screen);
+
 void Ov002_CommandMoveCopy(void) {
-    Input src = data_ov002_022ce870.src;
+    Ov002MoveLocation src = COMMAND.source;
     int player = src.player;
-    int kind = src.kind;
-    int id = src.index;
-    u32 found = Ov002_FindCard(id);
-    Input dst = data_ov002_022ce870.dst;
-    int index = (u16)(found >> 16);
-    int dp = dst.player;
-    int dk = dst.kind;
-    int di = dst.index;
-    u16 flags = data_ov002_022ce870.flags;
-    Loc from, to;
-    Card *card;
-    switch(data_ov002_022ce870.state) {
+    int area = src.area;
+    int copy = src.index;
+    u32 location = Ov002_FindCard(copy);
+    Ov002MoveLocation dst = COMMAND.destination;
+    int index = (u16)(location >> 16);
+    int targetPlayer = dst.player;
+    int targetArea = dst.area;
+    int targetIndex = dst.index;
+    u16 flags = COMMAND.c;
+    Ov002CardLocation from, to;
+    Ov002CardWord *card;
+
+    switch (COMMAND_QUEUE.step) {
     case 0:
-        if(kind == 14) {
-            if(*(u32 *)(data_ov002_022cf0a0 + (player & 1)*0x868)-1 != Ov002_FindInGrave(player,id)) {
-                Ov002_MoveGraveCopyToEnd(player,(u16)id);
-                func_ov002_0229acd0(0x16,player,kind,id);
+        if (area == GRAVE) {
+            if (*(u32 *)(data_ov002_022cf0a0 + (player & 1) * (int)sizeof(Ov002Player)) - 1 !=
+                    Ov002_FindInGrave(player, copy)) {
+                Ov002_MoveGraveCopyToEnd(player, (u16)copy);
+                Ov002_StartScreenCommand(0x16, player, area, copy);
             }
         }
-        if(kind == 15) {
-            if(*(u32 *)(data_ov002_022cf0a8 + (player & 1)*0x868)-1 != Ov002_FindInRemoved(player,id)) {
-                Ov002_MoveRemovedCopyToEnd(player,(u16)id);
-                func_ov002_0229acd0(0x16,player,kind,id);
+        if (area == REMOVED) {
+            if (*(u32 *)(data_ov002_022cf0a8 + (player & 1) * (int)sizeof(Ov002Player)) - 1 !=
+                    Ov002_FindInRemoved(player, copy)) {
+                Ov002_MoveRemovedCopyToEnd(player, (u16)copy);
+                Ov002_StartScreenCommand(0x16, player, area, copy);
             }
         }
-        data_ov002_022ce870.state++;
+        COMMAND_QUEUE.step++;
         break;
     case 1:
-        if(Ov002_IsScreenCommandBusy(0x16)) return;
-        if((found & 0xff) != player || (((u16)found >> 8)&0xff) != kind) {
-            data_ov002_022ce870.active = 0;
+        if (Ov002_IsScreenCommandBusy(0x16)) {
             return;
         }
-        card = Ov002_GetCardWord(player,kind,index);
-        card->b18 = (flags & 1) ? 1:0;
-        card->b19 = 0;
-        card->b17 = 0;
-        card->b20 = 0;
-        if(kind == 11) card->mode = (((flags & 0x20)?1:0)<<1) | ((flags & 0x10)?1:0);
-        switch(dk) { case 11: case 12: case 13:
-            card->b14 = 0;
-            card->mode = 0;
-            card->b21 = 0; break;
+        if ((location & 0xff) != player || (((u16)location >> 8) & 0xff) != area) {
+            COMMAND_QUEUE.active = 0;
+            return;
         }
-        if(dk == 14 && kind != 15) {
-            Ov002_AddToActiveCardCounters(0,0x1361,1 << (card->flag13 << 3));
-            Ov002_AddToActiveCardCounters(1,0x1361,1 << (card->flag13 << 3));
-            if(Card_IsMonster(card->id)) Ov002_SetActiveCardFlag5(1-card->flag13,0x1574);
+        card = Ov002_GetCardWord(player, area, index);
+        card->opposingEffect = (flags & 1) ? 1 : 0;
+        card->destroyed = 0;
+        card->battleDestructionMark = 0;
+        card->fromEarlierTurn = 0;
+        if (area == HAND) {
+            card->unk15 = (((flags & 0x20) ? 1 : 0) << 1) | ((flags & 0x10) ? 1 : 0);
         }
-        Ov002_CopyCardWord((int *)&data_ov002_022cf088,(const int *)card);
-        if(dk == 11) di = *(int *)(data_ov002_022cf098 + (dp & 1)*0x868);
-        if(player == (data_ov002_022cd65c[1]^1) && (flags & 1)) {
-            if(dk == 15) {
-                func_ov002_021b0b24(0x26,1);
-                if(Card_IsMonster(data_ov002_022ce870.card.id) && !(flags & 0x80)) func_ov002_021b0b24(0x27,1);
+        switch (targetArea) {
+        case HAND:
+        case EXTRA_DECK:
+        case DECK:
+            card->marked = 0;
+            card->unk15 = 0;
+            card->used = 0;
+            break;
+        }
+        if (targetArea == GRAVE && area != REMOVED) {
+            Ov002_AddToActiveCardCounters(0, SKULL_INVITATION, 1 << (card->player << 3));
+            Ov002_AddToActiveCardCounters(1, SKULL_INVITATION, 1 << (card->player << 3));
+            if (Card_IsMonster(card->id)) {
+                Ov002_SetActiveCardFlag5(1 - card->player, COFFIN_SELLER);
             }
-            if(kind == 11) func_ov002_021b0b24(0x28,1);
+        }
+        Ov002_CopyCardWord((int *)&data_ov002_022cf088, (const int *)card);
+        if (targetArea == HAND) {
+            targetIndex =
+                    *(int *)(data_ov002_022cf098 + (targetPlayer & 1) * (int)sizeof(Ov002Player));
+        }
+        if (player == (data_ov002_022cd65c[1] ^ 1) && (flags & 1)) {
+            if (targetArea == REMOVED) {
+                Ov002_AddToDuelRecord(0x26, 1);
+                if (Card_IsMonster(COMMAND_QUEUE.card.id) && !(flags & 0x80)) {
+                    Ov002_AddToDuelRecord(0x27, 1);
+                }
+            }
+            if (area == HAND) {
+                Ov002_AddToDuelRecord(0x28, 1);
+            }
         }
         from.player = (u16)player;
-        from.kind = (u16)kind;
+        from.area = (u16)area;
         from.index = (u16)index;
-        from.b15 = (u16)Ov002_GetBattlePositionAt(from.player,from.kind,from.index);
-        from.b14 = (u16)func_ov002_021c97ac(from.player,from.kind,from.index);
-        to.player = (u16)dp;
-        to.kind = (u16)dk;
-        to.index = (u16)di;
-        Ov002_RemoveCardAt(from.player,from.kind,index);
+        from.battlePosition = (u16)Ov002_GetBattlePositionAt(from.player, from.area, from.index);
+        from.faceUp = (u16)func_ov002_021c97ac(from.player, from.area, from.index);
+        to.player = (u16)targetPlayer;
+        to.area = (u16)targetArea;
+        to.index = (u16)targetIndex;
+        Ov002_RemoveCardAt(from.player, from.area, index);
         {
-            int v = dk == 15 ? 0 : to.index;
-            if(flags & 0x80) v = 0x80;
-            Ov002_PlaceCardAt(to.player,to.kind,v,&data_ov002_022cf088);
+            int placement = targetArea == REMOVED ? 0 : to.index;
+            if (flags & 0x80) {
+                placement = 0x80;
+            }
+            Ov002_PlaceCardAt(to.player, to.area, placement, &data_ov002_022cf088);
         }
-        to.b15 = (u16)Ov002_GetBattlePositionAt(to.player,to.kind,to.index);
-        to.b14 = (u16)func_ov002_021c97ac(to.player,to.kind,to.index);
-        func_ov002_0229acd0(0x18,(u16)(data_ov002_022ce870.card.hi*2+data_ov002_022ce870.card.flag13),*(u16 *)&from,*(u16 *)&to);
-        data_ov002_022ce870.state++;
+        to.battlePosition = (u16)Ov002_GetBattlePositionAt(to.player, to.area, to.index);
+        to.faceUp = (u16)func_ov002_021c97ac(to.player, to.area, to.index);
+        Ov002_StartScreenCommand(0x18, (u16)COPY(COMMAND_QUEUE.card), *(u16 *)&from, *(u16 *)&to);
+        COMMAND_QUEUE.step++;
         break;
     case 2:
-        if(Ov002_IsScreenCommandBusy(-1)) return;
-        data_ov002_022ce870.active = 0;
+        if (Ov002_IsScreenCommandBusy(-1)) {
+            return;
+        }
+        COMMAND_QUEUE.active = 0;
         return;
     }
 }

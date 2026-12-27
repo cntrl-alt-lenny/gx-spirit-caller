@@ -8,14 +8,14 @@ extern Entry data_ov002_022ce884[];
 
 extern int data_ov002_022cd744[];
 
-extern void Ov002_QueueSetSlotFlag(int,int,int,int);
-extern int Ov002_CanActivateEffect(void *,void *);
-extern int Card_GetFrame(int);
+extern void Ov002_QueueSetSlotFlag(int player,int slot,int bit,int enabled);
+extern int Ov002_CanActivateEffect(void *effect,void *context);
+extern int Card_GetFrame(int id);
 extern int Ov002_FindInHand(u32,u32);
-extern int func_ov002_0227ddf8(Self *);
-extern int func_ov002_021ae4bc(int,int);
-extern void Ov002_QueueCardActivation(int,int,int);
-extern void Ov002_QueueShowHandCard(int,int);
+extern int Ov002_AiAnswerEffectPrompt(Self *effect);
+extern int Ov002_AskYesNoAboutCard(int question,int copy);
+extern void Ov002_QueueCardActivation(int player,int area,int copy);
+extern void Ov002_QueueShowHandCard(int player,int copy);
 int Ov002_StartHeartOfTheUnderdog(Self *self, void *arg) {
     u32 i;
     unsigned char *kind;
@@ -42,9 +42,9 @@ int Ov002_StartHeartOfTheUnderdog(Self *self, void *arg) {
         return -1;
     case 1:
         if(data_ov002_022cd744[self->side]==1) {
-            data_ov002_022cf16c.dialogResult=func_ov002_0227ddf8(self);
+            data_ov002_022cf16c.dialogResult=Ov002_AiAnswerEffectPrompt(self);
         } else {
-            func_ov002_021ae4bc(250,self->index);
+            Ov002_AskYesNoAboutCard(250,self->index);
         }
         data_ov002_022ce288.state++;
         return 0;

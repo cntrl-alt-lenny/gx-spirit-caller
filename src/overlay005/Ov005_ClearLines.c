@@ -9,7 +9,7 @@ void Ov005_ClearLines(TreeList *list, int page, int y, int count) {
     u32 size;
     int line = y & 7;
 
-    dest = (char *)list->tiles[page] + (start + line * 4);
+    dest = list->tiles[page] + (start + line * 4);
     if (line) {
         /* A for loop does not match, nor does int for size. */
         i = 0;

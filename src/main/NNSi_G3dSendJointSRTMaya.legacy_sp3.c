@@ -2,11 +2,11 @@
 
 typedef unsigned int u32;
 
-void NNSi_G3dSendJointSRTMaya(u32 *p)
-{
+void NNSi_G3dSendJointSRTMaya(u32 *p) {
     int need;
     char *b = (char *)p;
     u32 f;
+
     f = *p;
     need = 0;
     if (!(f & 4)) {

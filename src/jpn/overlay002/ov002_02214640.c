@@ -1,7 +1,5 @@
-/* func_ov002_02214640: const-return — `return 0`.
- *
- *     mov r0, #0x0
- *     bx  lr
- */
+#include "../game/ov002_effect_steps.h"
 
-int func_ov002_02214640(void) { return 0; }
+int Ov002_ResolveContinuousNoOp(void) {
+    return 0;
+}

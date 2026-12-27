@@ -7,7 +7,7 @@ typedef struct {
     unsigned short fielda;
 } S021f81cc;
 
-extern unsigned short Ov002_GetSlotCounterBelowLimit(int, int);
+extern unsigned short Ov002_GetSlotCounterBelowLimit(int player, int idx);
 extern int Ov002_SendSlotWithoutSourceId(S021f81cc *, int, int);
 
 int Ov002_StartWaveMotionCannon(S021f81cc *p) {

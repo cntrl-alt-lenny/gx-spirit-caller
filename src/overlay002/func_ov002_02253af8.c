@@ -1,22 +1,23 @@
-extern int Card_IsMonster(int a);
-extern int Ov002_IsCardActiveAt(int a, int b, int c);
-extern void Ov002_QueueSetSlotFlag(int a, int b, int c, int d);
+#include "game/ov002_effects.h"
 
-void func_ov002_02253af8(int a, int b)
-{
-    int i;
-    int end;
+extern int Card_IsMonster(int id);
+extern int Ov002_IsCardActiveAt(int player, int slot, int id);
+extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 
-    if (Card_IsMonster(b) != 0) {
-        i = 0;
-        end = 4;
+void func_ov002_02253af8(int player, int cardId) {
+    int slot;
+    int lastSlot;
+
+    if (Card_IsMonster(cardId) != 0) {
+        slot = 0;
+        lastSlot = LAST_MONSTER_SLOT;
     } else {
-        i = 5;
-        end = 9;
+        slot = FIRST_BACK_ROW;
+        lastSlot = FIELD_SLOT - 1;
     }
-    for (; i <= end; i++) {
-        if (Ov002_IsCardActiveAt(a, i, b) != 0) {
-            Ov002_QueueSetSlotFlag(a, i, 5, 1);
+    for (; slot <= lastSlot; slot++) {
+        if (Ov002_IsCardActiveAt(player, slot, cardId) != 0) {
+            Ov002_QueueSetSlotFlag(player, slot, 5, 1);
         }
     }
 }

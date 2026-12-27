@@ -1,21 +1,36 @@
+#include "game/ov002_command_ids.h"
+
 #include "../game/ov002_duel.h"
 
-typedef union { u32 bits; struct { u32 value:9; u32 player:1; u32 index:4; u32 flag:1; u32 empty:1; u32 extra:1; u32 zero:1; u32 pad:14; } b; } Command;
+typedef union {
+    u32 bits;
+    struct {
+        u32 copy : 9;
+        u32 player : 1;
+        u32 index : 4;
+        u32 battlePosition : 1;
+        u32 wasFaceDown : 1;
+        u32 extra : 1;
+        u32 zero : 1;
+        u32 pad : 14;
+    } b;
+} PositionEvent;
 
 extern unsigned int Card_GetType(int id);
 extern int Card_GetFlipKind(int id);
 extern int Ov002_CountActiveCards(int id);
 extern int Ov002_IsUnaffectedBySpell(int a,int b,int c);
 extern int Ov002_IsUnaffectedByTrap(int a,int b,int c);
-extern void Ov002_QueueCommand(u16 a,u16 b,u16 c,u16 d);
-extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
-extern int func_ov002_021e2fc4(int a,int b,int c);
-extern void func_ov002_02244efc(int a,u32 b);
-void Ov002_QueueFlipCard(int player,int index,int active,int card,int extra) {
+extern void Ov002_QueueCommand(u16 command,u16 b,u16 c,u16 d);
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+        unsigned short value);
+extern int Ov002_TryTriggerEffect(int trigger,int copy,int value);
+extern void Ov002_RecordEvent(int event,u32 details);
+void Ov002_QueueFlipCard(int player,int index,int checkFlip,int card,int extra) {
     int id = data_ov002_022cf08c.players[player & 1].slots[index].card.id;
     int noCard = card == 0;
-    int empty;
-    Command cmd;
+    int wasFaceDown;
+    PositionEvent event;
     int send;
     if (Card_GetType(card) == 0x17) {
         if (Ov002_IsUnaffectedByTrap(player,index,extra)) return;
@@ -23,30 +38,34 @@ void Ov002_QueueFlipCard(int player,int index,int active,int card,int extra) {
         if (Ov002_IsUnaffectedBySpell(player,index,extra)) return;
     }
     if (id == 0) return;
-    empty = data_ov002_022cf08c.players[player & 1].slots[index].active == 0;
-    cmd.b.player = player;
-    cmd.b.index = index;
-    cmd.b.flag = data_ov002_022cf08c.players[player & 1].slots[index].value;
-    cmd.b.empty = empty;
-    cmd.b.value = data_ov002_022cf08c.players[player & 1].slots[index].card.player + (data_ov002_022cf08c.players[player & 1].slots[index].card.index << 1);
-    cmd.b.extra = extra;
-    cmd.b.zero = 0;
-    if (active) active = active <= Card_GetFlipKind(id);
+    wasFaceDown = data_ov002_022cf08c.players[player & 1].slots[index].faceUp == 0;
+    event.b.player = player;
+    event.b.index = index;
+    event.b.battlePosition = data_ov002_022cf08c.players[player & 1].slots[index].battlePosition;
+    event.b.wasFaceDown = wasFaceDown;
+    event.b.copy = data_ov002_022cf08c.players[player & 1].slots[index].card.player +
+            (data_ov002_022cf08c.players[player & 1].slots[index].card.index << 1);
+    event.b.extra = extra;
+    event.b.zero = 0;
+    if (checkFlip) checkFlip = checkFlip <= Card_GetFlipKind(id);
     send = 0;
-    if (noCard && index < 5 && empty) send = 1;
-    Ov002_QueueCommand((u16)((player ? 0x8000 : 0) | 0x35), (u16)index, (u16)(data_ov002_022cf08c.players[player & 1].slots[index].active == 0), (u16)send);
+    if (noCard && index < 5 && wasFaceDown) send = 1;
+    Ov002_QueueCommand((u16)((player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_FLIP_CARD), (u16)index,
+            (u16)(data_ov002_022cf08c.players[player & 1].slots[index].faceUp == 0), (u16)send);
     if (index >= 5) return;
-    if (empty) {
-        if ((id == 0x1174 || id == 0x133b) && (noCard || active) && !Ov002_CountActiveCards(0x148e)) {
+    if (wasFaceDown) {
+        if ((id == 0x1174 || id == 0x133b) && (noCard || checkFlip) &&
+                !Ov002_CountActiveCards(0x148e)) {
             Ov002_QueueAddSlotEffect(player,index,0x1174,2,0);
         }
-        if (active) {
-data_ov002_022cf08c.players[player & 1].slots[index].active = 1;
-            func_ov002_021e2fc4((((((u32)player << 31) & 0x80000000) | 0x8200000) | 0x10000000) | ((index << 16) & 0x1f0000) | (u16)id,(u16)cmd.b.value,cmd.bits);
-            data_ov002_022cf08c.players[player & 1].slots[index].active = 0;
+        if (checkFlip) {
+            data_ov002_022cf08c.players[player & 1].slots[index].faceUp = 1;
+            Ov002_TryTriggerEffect((((((u32)player << 31) & 0x80000000) | 0x8200000) | 0x10000000) |
+                    ((index << 16) & 0x1f0000) | (u16)id,(u16)event.b.copy,event.bits);
+            data_ov002_022cf08c.players[player & 1].slots[index].faceUp = 0;
         }
-        func_ov002_02244efc(0xc,cmd.bits);
+        Ov002_RecordEvent(0xc,event.bits);
     } else {
-        func_ov002_02244efc(9,cmd.bits);
+        Ov002_RecordEvent(9,event.bits);
     }
 }

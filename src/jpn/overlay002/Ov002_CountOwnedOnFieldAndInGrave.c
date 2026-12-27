@@ -1,6 +1,6 @@
 #include "../game/ov002_duel.h"
 
-extern int Card_HasSameName(int a, int b);
+extern int Card_HasSameName(int first, int second);
 int Ov002_CountOwnedOnFieldAndInGrave(int player, int id) {
     int side;
     int i;

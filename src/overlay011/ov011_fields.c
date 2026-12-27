@@ -47,7 +47,7 @@ int Ov011_GetSpotField(int area, int spot, int time) {
 
 /* number: PLACE_ + PLACE_NUMBER */
 int Ov011_GetPlaceField(int number, int time) {
-    if (func_0201a498() != 0 && number == PLACE_LIGHT_HOUSE + PLACE_NUMBER) {
+    if (SysWork_CheckSecondShip() != 0 && number == PLACE_LIGHT_HOUSE + PLACE_NUMBER) {
         return FIELD_LIGHT_HOUSE;
     }
     return Ov011_AddPartOfDay(gOv011_PlaceFields[number - (PLACE_NUMBER + 1)], time);

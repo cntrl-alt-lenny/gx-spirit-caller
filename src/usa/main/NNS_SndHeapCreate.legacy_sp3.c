@@ -1,13 +1,5 @@
-/* NNS_SndHeapCreate: buffer-pool allocator initializer. Aligns `ptr` up to
- * a 4-byte boundary, verifies at least 0x10 bytes remain before `ptr +
- * size`, carves a sub-heap via NNS_FndCreateFrmHeapEx over the remainder, then
- * registers it via InitHeap. Returns the aligned base pointer on
- * success, or 0 on any failure (rolling back via NNS_FndDestroyFrmHeap if the
- * heap was created but registration failed). Mechanically guard-chain
- * shaped (three sequential bail-out checks) but functionally an
- * allocator-lifecycle routine, not a plain guard chain.
- */
-extern void *NNS_FndCreateFrmHeapEx(void *base, int size, int flags);
+/* Align the start of the heap to four bytes before checking the remaining space. */
+extern void *NNS_FndCreateFrmHeapEx(void *start, int len, int flags);
 extern int InitHeap(void *pool, void *heap);
 extern void NNS_FndDestroyFrmHeap(void *heap);
 

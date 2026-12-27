@@ -1,7 +1,7 @@
 extern int func_01ff8000(int *pos, int offset, void *buf, int count);
-extern int func_02037a68(void *p);
+extern int func_02037a68(int p);
 extern void *func_02088c94(void);
-extern void OS_Sleep(int ticks);
+extern void OS_Sleep(int delay);
 
 int func_02038934(int *pos, void *buf, int len, int wait) {
     int lines;
@@ -10,7 +10,7 @@ int func_02038934(int *pos, void *buf, int len, int wait) {
     if (*pos == 0) return -1;
     if (func_02088c94() != 0) {
         while (done < len) {
-            if (func_02037a68((void *)1) == 0) {
+            if (func_02037a68(1) == 0) {
                 chunk = 0x200;
                 while (done < len) {
                     lines = 0xb6 - *(volatile unsigned short *)0x04000006;

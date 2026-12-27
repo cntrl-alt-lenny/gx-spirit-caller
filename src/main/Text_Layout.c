@@ -1,12 +1,17 @@
-typedef void (*DrawGlyph)(int *, int, int, int, int, int);
-extern int gTextSettings[];
-extern void func_02003f70(void *a, int b, int c, int d, int e, int f, DrawGlyph g);
-extern void func_020048c0(void *a, int b, int c, int d, int e, int f, DrawGlyph g);
+#include "game/text.h"
 
-void Text_Layout(void *a0, int a1, int a2, int a3, int a4, int a5, DrawGlyph a6) {
-    if (gTextSettings[0] != 0) {
-        func_02003f70(a0, a1, a2, a3, a4, a5, a6);
+/* Half-width and Japanese line layout, respectively. */
+extern void Text_LayoutSingleByte(TextState *ctx, char *text, char *tiles, int x, int y, int size,
+    DrawGlyph draw);
+extern void Text_LayoutMixedWidth(TextState *ctx, char *text, char *tiles, int baseX, int y,
+        int size,
+    DrawGlyph draw);
+
+void Text_Layout(TextState *text, char *string, char *tiles, int x, int y, int size,
+    DrawGlyph draw) {
+    if (gTextSettings.halfWidth != 0) {
+        Text_LayoutSingleByte(text, string, tiles, x, y, size, draw);
     } else {
-        func_020048c0(a0, a1, a2, a3, a4, a5, a6);
+        Text_LayoutMixedWidth(text, string, tiles, x, y, size, draw);
     }
 }

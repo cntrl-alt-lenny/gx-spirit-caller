@@ -9,7 +9,7 @@
  *     ldmia sp!, {r3, pc}
  */
 
-extern void func_0203c5e4(void *p, int, unsigned short);
+extern void func_0203c5e4(void *obj, int target, unsigned short frames);
 
 void func_0203c620(char *p, int arg1, unsigned short arg2) {
     if (p == 0) return;

@@ -1,20 +1,14 @@
-/* Ov002_AiRepliesWithExarionUniverse: fill an 11-int stack buffer via
- * func_ov002_0227afa0(CD3F4->f_4, CD3F4->f_20, buf), then compare
- * (Ov002_GetSlotAttack(CD3F4->f_0, CD3F4->f_1c) - 0x190) against
- * buf[6] (the buffer's +0x18 slot), signed.
- */
-#include "ov002_core.h"
+#include "../game/ov002_ai.h"
+#include "../game/ov002_battle.h"
 
-extern void func_ov002_0227afa0(int a, int b, int *out);
-extern int Ov002_GetSlotAttack(int a, int b);
+extern void Ov002_AiGetMonsterStats(int player, int slot, int *stats);
+extern int Ov002_GetSlotAttack(int, int);
 
 int Ov002_AiRepliesWithExarionUniverse(void) {
-    int buf[11];
-    int x;
+    int stats[AI_STAT_WORDS];
+    int attack;
 
-    func_ov002_0227afa0(*(int *)(gOv002_Battle + 0x4),
-                         *(int *)(gOv002_Battle + 0x20), buf);
-    x = Ov002_GetSlotAttack(*(int *)(gOv002_Battle + 0x0),
-                             *(int *)(gOv002_Battle + 0x1c));
-    return (x - 0x190) > buf[6];
+    Ov002_AiGetMonsterStats(BATTLE.other, BATTLE.otherSlot, stats);
+    attack = Ov002_GetSlotAttack(BATTLE.player, BATTLE.slot);
+    return (attack - 400) > stats[AI_STAT_DEFENCE];
 }

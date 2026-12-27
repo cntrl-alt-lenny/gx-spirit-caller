@@ -5,7 +5,7 @@ typedef struct {
     void *f9c;
 } obj_02064208_t;
 
-extern int DArray_GetCount(void *p);
+extern int DArray_GetCount(void *array);
 extern int func_02061798(void *self, int arg1, void *arg2, int arg3, int arg4);
 extern int func_02061b60(void *self, void *a, int b, int c);
 

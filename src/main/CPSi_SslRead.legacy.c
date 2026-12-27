@@ -20,8 +20,8 @@ struct S02074b90 {
 };
 
 extern void (*gCpsFree)(void *);
-extern int tcp_read_raw_nbytes(void *a, int b, struct S02074b90 *conn);
-extern void parse_record_in_buf(struct Ctx02074b90 *ctx, void *a);
+extern int tcp_read_raw_nbytes(void *dst, int b, struct S02074b90 *conn);
+extern void parse_record_in_buf(struct Ctx02074b90 *ctx, void *packet);
 extern int parse_record(struct S02074b90 *param0);
 
 int CPSi_SslRead(int *a, struct S02074b90 *b) {

@@ -1,25 +1,18 @@
-/* Clear the block, set the item limit and mark all 256 items as free. */
-#include <nitro/mi.h>
+#include "game/script_state.h"
 
-typedef struct { int id; int v[3]; } Item;
-typedef struct {
-    int unk0;
-    unsigned flags;
-    unsigned short values[32];
-    Item items[256];
-    char pad1048[0x68];
-    int count;
-    char pad10b4[0x23f4];
-} Block;
-Block gScriptShared = {0};
-extern int gSharedState[];
+#include "game/scene2d.h"
 
-int Script_InitShared(int count) {
-    Block *block = &gScriptShared;
+ScriptShared gScriptShared = {0};
+
+int Script_InitShared(int limit) {
+    ScriptShared *shared = &gScriptShared;
     int i;
-    Fill32(0, block, sizeof(Block));
-    block->count = count;
-    block->flags = (unsigned short)gSharedState[14];
-    for (i = 0; i < 256; i++) block->items[i].id = -1;
+
+    Fill32(0, shared, sizeof(*shared));
+    shared->limit = limit;
+    shared->seed = (u16)gSharedState.frame;
+    for (i = 0; i < SCRIPT_ITEMS; i++) {
+        shared->items[i].id = -1;
+    }
     return 1;
 }

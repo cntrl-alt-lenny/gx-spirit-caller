@@ -1,7 +1,7 @@
 extern char *DwcMatch_GetWork(void);
-extern int *func_02046770(int a, int b);
+extern int *func_02046770(int id, int count);
 extern void func_0206255c(int a);
-extern int func_0204fc38(int a, int b);
+extern int func_0204fc38(int key, int count);
 
 int func_0204bdc4(int a0) {
     char *h = DwcMatch_GetWork();

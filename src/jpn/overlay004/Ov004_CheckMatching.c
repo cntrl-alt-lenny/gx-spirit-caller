@@ -1,4 +1,3 @@
-/* JPN: the session flags are at 0xeac, eight bytes earlier than in EUR. */
 #include "ov004_wifi_task.h"
 
 /* Goes on when a search has ended. Returns 1 if it did. */

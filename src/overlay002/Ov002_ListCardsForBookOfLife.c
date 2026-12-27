@@ -1,9 +1,10 @@
+#include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
 
 extern unsigned int Card_GetType(int id);
-extern int Card_IsMonster(int x);
-extern int func_ov002_021c33e4(int a, int b, int c);
-extern void Ov002_AddToCardList(int a, int b, int c);
+extern int Card_IsMonster(int id);
+extern int func_ov002_021c33e4(int player, int gravePlayer, int graveIndex);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
 void Ov002_ListCardsForBookOfLife(int player, int arg1, int mode) {
     if (mode == 0) {
@@ -13,7 +14,7 @@ void Ov002_ListCardsForBookOfLife(int player, int arg1, int mode) {
             p = data_ov002_022cf16c.players[player & 1].grave;
             do {
                 if (Card_GetType(p->id) == 2 && func_ov002_021c33e4(player, player, i) != 0) {
-                    Ov002_AddToCardList(player, 14, i);
+                    Ov002_AddToCardList(player, GRAVE, i);
                 }
                 i++;
                 p++;
@@ -29,7 +30,7 @@ void Ov002_ListCardsForBookOfLife(int player, int arg1, int mode) {
             p = s->grave;
             do {
                 if (Card_IsMonster(p->id) != 0) {
-                    Ov002_AddToCardList(other, 14, i);
+                    Ov002_AddToCardList(other, GRAVE, i);
                 }
                 i++;
                 p++;

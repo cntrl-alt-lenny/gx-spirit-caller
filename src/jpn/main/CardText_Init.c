@@ -1,28 +1,17 @@
-typedef struct {
-    int w0;
-    int w4;
-    int w8;
-    int wc;
-    char pad10[4];
-    int w14;
-    int w18;
-    char pad1c[0x68 - 0x1c];
-    int w68;
-    int w6c;
-} State;
+#include "../game/card_text.h"
 
-extern State gCardText;
-extern void func_0202cc38(int a);
-extern void CardText_SetVisible(int a);
-extern int Link_GetKind(void);
+/* Select how much of the card to show. */
+extern void func_0202cc38(int mode);
+extern void CardText_SetVisible(int active);
 
-void CardText_Init(int a, int b) {
-    gCardText.w68 = a;
-    gCardText.w6c = b;
-    func_0202cc38(0);
+/* Leave 16 pixels for the link indicator during a linked game. */
+void CardText_Init(int background, int foreground) {
+    gCardText.background = background;
+    gCardText.foreground = foreground;
+    func_0202cc38(CARD_SHOW_ALL);
     CardText_SetVisible(0);
-    gCardText.w4 = -1;
-    gCardText.w18 = 0;
-    gCardText.w14 = 0;
-    gCardText.wc = Link_GetKind() != 0 ? 0xf0 : 0x100;
+    gCardText.id = -1;
+    gCardText.hasMore = 0;
+    gCardText.phase = PAGE_IDLE;
+    gCardText.availableWidth = Link_GetKind() != 0 ? 240 : 256;
 }

@@ -1,6 +1,6 @@
 #include "ov004_wifi.h"
 
-extern int WM_StartScanEx(void (*callback)(WirelessReply *), ScanRequest *param);
+extern int WM_StartScanEx(void (*callback)(WirelessReply *), ScanRequest *msg);
 
 /* Starts to scan; FALSE if the driver refused. */
 BOOL Ov004_ScanUsbConnectors(void) {

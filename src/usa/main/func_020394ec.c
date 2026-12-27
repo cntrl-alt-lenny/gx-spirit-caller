@@ -1,7 +1,7 @@
 /* func_020394ec: find-or-create record. If data_0219c3a0.f_4 is set, tail
  * calls NNS_SndArcGetFileAddress(p0) directly. Otherwise computes (r6,r7) selector
  * bits from p2's 0x400/0x200 flags, looks up an existing record via
- * func_0203a7fc (bumps its f_1c counter if found), else allocates+inits a
+ * Sound_FindArchiveBlock (bumps its f_1c counter if found), else allocates+inits a
  * new one via NNS_SndArcGetFileSize/func_02038c34 and optionally posts it via
  * func_02038e08/NNS_SndArcSetFileAddress when p2&0x8000 is set.
  */
@@ -30,14 +30,14 @@ typedef struct {
 } Rec;
 
 extern Ctl data_0219c3a0;
-extern int data_0219b250;
+extern void *data_0219b250;
 extern int data_0219c3b4;
 
-extern void *func_02038c34(int a, int b, int c);
-extern int func_02038e08(int a, int b, void *c, int d, int e, int f);
+extern void *func_02038c34(void *heap, int size, int alignment);
+extern int func_02038e08(int *pos, int id, void *dst, int size, int off, int base);
 extern void func_02038f60(Rec *t);
-extern void *func_0203a7fc(int a0);
-extern void NNS_SndArcSetFileAddress(int idx, void *arg);
+extern void *Sound_FindArchiveBlock(int a0);
+extern void NNS_SndArcSetFileAddress(int index, void *address);
 extern unsigned int NNS_SndArcGetFileAddress(unsigned int idx);
 extern unsigned int NNS_SndArcGetFileSize(unsigned int idx);
 
@@ -58,14 +58,14 @@ void *func_020394ec(int p0, int p1, int p2) {
         r6 = 1;
     }
 
-    rec = (Rec *)func_0203a7fc(p0);
+    rec = (Rec *)Sound_FindArchiveBlock(p0);
     if (rec != 0) {
         rec->f_1c = rec->f_1c + 1;
     } else {
         unsigned int r4 = NNS_SndArcGetFileSize(p0);
         if (r4 == 0) return 0;
 
-        rec = (Rec *)func_02038c34(data_0219b250, r4 + 0x20, r6 << 5);
+        rec = func_02038c34(data_0219b250, r4 + 0x20, r6 << 5);
         if (rec == 0) return 0;
 
         rec->f_14 = p0;

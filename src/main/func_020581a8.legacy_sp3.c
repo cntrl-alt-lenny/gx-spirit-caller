@@ -4,8 +4,8 @@ typedef struct {
     int len;
 } StrBuf;
 
-extern void *func_020453cc(void *p, int size);
-extern void Gpi_SetErrorString(void *p, char *msg);
+extern void *GsMem_ResizeBlock(void *p, int size);
+extern void Gpi_SetErrorString(void *context, char *message);
 extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern char data_021000b8[];
 extern char data_021000d0[];
@@ -24,7 +24,7 @@ int func_020581a8(void *ctx, StrBuf *b, char c) {
     data = b->data;
     if (cap == len) {
         cap += 0x800;
-        data = func_020453cc(data, cap + 1);
+        data = GsMem_ResizeBlock(data, cap + 1);
         if (data == 0) {
             Gpi_SetErrorString(ctx, data_02100154);
             return 1;

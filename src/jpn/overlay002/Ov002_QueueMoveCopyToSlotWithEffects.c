@@ -1,15 +1,19 @@
+#include "game/ov002_areas.h"
+#include "game/ov002_command_ids.h"
+
 #include "../game/ov002_duel.h"
 
-extern void Ov002_QueueCommand(u16 a0,u16 a1,u16 a2,u16 a3);
-extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void Ov002_QueueCommand(u16 command,u16 a1,u16 a2,u16 a3);
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+        unsigned short value);
 void Ov002_QueueMoveCopyToSlotWithEffects(int a0,int a1,int a2,int a3,int a4,int a5,int a6) {
     unsigned side = a3 & 1;
     unsigned cur;
-    Ov002_QueueCommand(0x41,
+    Ov002_QueueCommand(DUEL_CMD_MOVE_COPY_TO_SLOT,
         (u16)((a0 & 1) | ((unsigned)(a1 << 27) >> 26) | ((unsigned)(a2 << 22) >> 16)),
         (u16)(side | ((unsigned)(a4 << 27) >> 26)),
         (u16)((u8)a5 | ((u8)a6 << 8)));
-    cur = data_ov002_022cf08c.players[side].slots[11].chain;
+    cur = data_ov002_022cf08c.players[side].slots[PLAYER_EFFECTS].chain;
     if (cur == 0) return;
     do {
         Ov002Node *e = &data_ov002_022cf08c.nodes[cur];

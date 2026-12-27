@@ -1,3 +1,5 @@
+#include "game/ov002_areas.h"
+
 /* push {r4, lr}
  *   add r1, r2, r1, lsl #4
  *   mov r2, #1; mov r4, r2, lsl r1
@@ -7,10 +9,10 @@
  *   pop
  */
 
-extern int Ov002_MoveSlotsByEffect(int a, unsigned int mask, int k1, int k2);
+extern int Ov002_MoveSlotsByEffect(int a, unsigned int mask, int kind, int flags);
 
 int Ov002_SendSlotToGrave(int a, int b, int c) {
     int bit = c + (b << 4);
     unsigned int mask = 1u << bit;
-    return (Ov002_MoveSlotsByEffect(a, mask, 0xe, 0) & mask) ? 1 : 0;
+    return (Ov002_MoveSlotsByEffect(a, mask, GRAVE, 0) & mask) ? 1 : 0;
 }

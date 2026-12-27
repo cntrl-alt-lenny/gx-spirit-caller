@@ -1,15 +1,15 @@
 typedef struct {
-    char          _0[0x68];
-    char         *owner;
-    char          _6c[0x4];
+    char _0[0x68];
+    char *owner;
+    char _6c[0x4];
     volatile short flags;
-    signed char    mode;
+    signed char mode;
 } sock_0206dad8_t;
 
 extern int SOCL_SocketIsInvalid(int a0);
-extern void *SOCLi_CreateCommandPacket(void *a0, char *a1, int a2);
+extern void *SOCLi_CreateCommandPacket(void *callback, char *socket, int wait);
 extern int SOCLi_ShutdownCallBack(void *p);
-extern int SOCLi_ExecCommandPacketInSendPipe(int *p, void *req);
+extern int SOCLi_ExecCommandPacketInSendPipe(int *p, void *packet);
 
 int SOCL_Shutdown(sock_0206dad8_t *s) {
     char *o;
@@ -19,6 +19,7 @@ int SOCL_Shutdown(sock_0206dad8_t *s) {
         return -0x1c;
     }
     int flag = 0;
+
     if (s != 0) {
         flag = (s->flags & 0x1) != 0;
     }
@@ -31,7 +32,8 @@ int SOCL_Shutdown(sock_0206dad8_t *s) {
     s->flags |= 0x8;
     o = s->owner;
     if (o != 0 && *(char **)(o + 0x10c) != 0) {
-        r = SOCLi_CreateCommandPacket((void *)SOCLi_ShutdownCallBack, *(char **)(o + 0x10c), s->mode);
+        r = SOCLi_CreateCommandPacket((void *)SOCLi_ShutdownCallBack, *(char **)(o + 0x10c),
+            s->mode);
         if (r == 0) {
             return -0x21;
         }

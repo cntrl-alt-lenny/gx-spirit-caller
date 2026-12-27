@@ -1,4 +1,4 @@
-extern int func_ov002_021ff354(void *, int);
+extern int Ov002_CanActivateWithDiscardCost(void *effect, int);
 int Ov002_CanActivateTribeInfectingVirus(void *arg0, int arg1) {
-    return func_ov002_021ff354(arg0, arg1) ? 2 : 0;
+    return Ov002_CanActivateWithDiscardCost(arg0, arg1) ? 2 : 0;
 }

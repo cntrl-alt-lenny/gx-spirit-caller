@@ -1,7 +1,7 @@
 #include "ov002_core.h"
 
-extern int Ov002_GetSlotCardId(int a, int b);
-extern int Card_IsDestinyHero(int a);
+extern int Ov002_GetSlotCardId(int player, int slot);
+extern int Card_IsDestinyHero(int id);
 struct F6Bits5 { u16 pad:6; u16 field6:6; u16 rest:4; };
 
 int Ov002_CanActivateDCounter(void *self) {

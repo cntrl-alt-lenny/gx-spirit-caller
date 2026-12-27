@@ -1,12 +1,11 @@
-/* Academy_GetScriptPath: dispatch — `x >= 10 ? ReferenceRoom_GetScriptPath(x) : Store_GetScriptPath(x)`. */
+/* Scripts from ten onwards belong to the reference room. */
+extern void ReferenceRoom_GetScriptPath(int script, void *path);
+extern void Store_GetScriptPath(int script, void *path);
 
-extern void ReferenceRoom_GetScriptPath(int x, void *);
-extern void Store_GetScriptPath(int x, void *);
-
-void Academy_GetScriptPath(int x, void *arg1) {
-    if (x >= 10) {
-        ReferenceRoom_GetScriptPath(x, arg1);
+void Academy_GetScriptPath(int script, void *path) {
+    if (script >= 10) {
+        ReferenceRoom_GetScriptPath(script, path);
         return;
     }
-    Store_GetScriptPath(x, arg1);
+    Store_GetScriptPath(script, path);
 }

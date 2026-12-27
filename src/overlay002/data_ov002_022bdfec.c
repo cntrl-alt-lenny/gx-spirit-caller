@@ -2,7 +2,7 @@
  * a typed 2D array as part of cm-data-inference-3.
  *
  * Independent of the 8-table "card-ID -> handler-pointer pair" family
- * (func_ov002_02257464.s/func_ov002_0228bcd0.s do not reference this
+ * (Ov002_FindEffectRecord.s/Ov002_AiTryReplyCard.s do not reference this
  * symbol) -- a standalone 6x24 signed-halfword ATK/DEF-delta grid.
  *
  * Evidence: sole consumer Ov002_GetFieldSpellStatChanges.s computes a genuinely 2D

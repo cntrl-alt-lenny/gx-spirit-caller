@@ -4,13 +4,12 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 extern u16 gVramBankState[];
 
-void GX_SetBankForClearImage(int v)
-{
+void GX_SetBankForClearImage(int banks) {
     u16 c = gVramBankState[0];
     u16 t = gVramBankState[6];
-    gVramBankState[0] = ~v & (c | t);
-    gVramBankState[6] = v;
-    switch (v) {
+    gVramBankState[0] = ~banks & (c | t);
+    gVramBankState[6] = banks;
+    switch (banks) {
     case 3:
         *(volatile u8 *)0x04000240 = 0x93;
     case 2:

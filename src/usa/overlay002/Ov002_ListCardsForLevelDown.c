@@ -1,11 +1,12 @@
+#include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
 
 extern unsigned int Card_GetLevel(int id);
 extern int Card_GetLvFamily(int id);
-extern int Card_IsMonster(int x);
+extern int Card_IsMonster(int id);
 extern int func_ov002_021ca310(int arg0, int arg1);
 extern int func_ov002_021b9ac0(Ov002CardWord *p);
-extern void Ov002_AddToCardList(int player, int kind, int idx);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForLevelDown(int player, int arg1, int packedArg) {
     unsigned int packed = packedArg;
     int other = (unsigned short)(packed >> 16);
@@ -22,7 +23,7 @@ void Ov002_ListCardsForLevelDown(int player, int arg1, int packedArg) {
         do {
             card = row->id;
             if (Card_IsMonster(card) != 0 && (int)Card_GetLevel(card) < level && type == Card_GetLvFamily(card) && func_ov002_021ca310(player, card) != 0 && func_ov002_021b9ac0(own) != 0)
-                Ov002_AddToCardList(other, 14, idx);
+                Ov002_AddToCardList(other, GRAVE, idx);
             idx++;
             row++;
             own++;

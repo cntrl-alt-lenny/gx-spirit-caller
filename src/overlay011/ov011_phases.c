@@ -198,7 +198,7 @@ int Ov011_UpdateArrival(void) {
             map->step = STEP_SCRIPT;
         } else {
             StoryEvent_SetTrigger(5);
-            if (map->view == VIEW_AREA && (func_0201be98() || func_0201bf4c())) {
+            if (map->view == VIEW_AREA && (Story_GetEventState() || StoryEvent_HasPendingEvent())) {
                 Ov011_StartStory(SCRIPT_STORY);
             } else {
                 Ov011_SetPhase(PHASE_CHOOSING);
@@ -219,7 +219,7 @@ int Ov011_UpdateArrival(void) {
                 map->step++;
             } else {
                 StoryEvent_SetTrigger(5);
-                if (func_0201be98() || func_0201bf4c()) {
+                if (Story_GetEventState() || StoryEvent_HasPendingEvent()) {
                     map->step = STEP_READY;
                 } else {
                     if (map->scriptKind == SCRIPT_MEETING) {

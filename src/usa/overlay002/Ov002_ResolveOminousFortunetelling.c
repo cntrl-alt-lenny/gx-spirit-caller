@@ -13,34 +13,34 @@ extern struct State data_ov002_022ce1a8;
 extern int data_ov002_022cd664[];
 
 extern unsigned int Card_GetType(int id);
-extern int Card_IsMonster(int x);
-extern int func_ov002_021ae434(int,int,int,int,int,int);
+extern int Card_IsMonster(int id);
+extern int Ov002_AskFromFourOptions(int text,int first,int second,int third,int fourth,int flags);
 extern int Ov002_DealEffectDamage(Card *card,int side,int amount);
-extern void Ov002_QueueShowHandCard(int arg0,int arg1);
-extern int func_ov002_022574ac(void *arg0,int arg1);
-extern void func_ov002_0226ae88(int arg0,int arg1);
-extern void func_ov002_0226afe0(int arg0,int arg1,int arg2);
-extern int func_ov002_02281a4c(int player,int slot);
+extern void Ov002_QueueShowHandCard(int player,int copy);
+extern int Ov002_RunCanActivateTest(void *effect,int context);
+extern void Ov002_RequestRandomHandChoice(int player,int removeCount);
+extern void Ov002_RequestShowSelection(int player,int effectId,int selection);
+extern int Ov002_AiGuessHandCardKind(int player,int handIndex);
 int Ov002_ResolveOminousFortunetelling(struct Self *self,int arg1) {
     int result;
     int id;
     Ov002CardWord *entry;
     switch(data_ov002_022ce1a8.state) {
     case 0x80:
-        if(func_ov002_022574ac(self,arg1)==0) return 0;
-        func_ov002_0226ae88(1-self->side,0);
+        if(Ov002_RunCanActivateTest(self,arg1)==0) return 0;
+        Ov002_RequestRandomHandChoice(1-self->side,0);
         return 0x7f;
     case 0x7f:
         data_ov002_022ce1a8.slot=data_ov002_022cf08c.replyValues[0];
         if(data_ov002_022cd664[self->side]==1) {
-            data_ov002_022cf08c.dialogResult=func_ov002_02281a4c(1-self->side,data_ov002_022cf08c.replyValues[0]);
+            data_ov002_022cf08c.dialogResult=Ov002_AiGuessHandCardKind(1-self->side,data_ov002_022cf08c.replyValues[0]);
         } else {
-            func_ov002_021ae434(0x104,0x1b8,0x1b9,0x1ba,0,15);
+            Ov002_AskFromFourOptions(0x104,0x1b8,0x1b9,0x1ba,0,15);
         }
         return 0x7e;
     case 0x7e:
         self->choice=data_ov002_022cf08c.dialogResult;
-        func_ov002_0226afe0(1-self->side,self->id,data_ov002_022cf08c.dialogResult);
+        Ov002_RequestShowSelection(1-self->side,self->id,data_ov002_022cf08c.dialogResult);
         return 0x7d;
     case 0x7d:
         entry=&data_ov002_022cf08c.players[(1-self->side)&1].hand[data_ov002_022ce1a8.slot];

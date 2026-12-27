@@ -1,28 +1,29 @@
-#include "ov002_core.h"
+#include "game/ov002_ai.h"
 
-extern int func_ov002_022576d8(int arg0);
-extern int func_ov002_0228c864(int b0, unsigned int mask, int (*callback)(int, int));
-extern int Ov002_GetSlotBaseAttack(int a, int b);
-extern int func_ov002_0228db8c(int player, int idx);
+extern int Ov002_GetFittingSlotsInCurrentMode(int effect);
+extern int Ov002_AiPickSlotByScore(int player, unsigned int mask, int (*scoreSlot)(int, int));
+extern int Ov002_GetSlotBaseAttack(int, int);
+extern int Ov002_AiScoreByBaseAttack(int player, int slotIndex);
 
-int Ov002_AiUsesMisfortune(struct Ov002Self *self) {
-    int p = func_ov002_022576d8((int)self);
-    int opponent = 1 - self->b0;
-    int gateResult = func_ov002_0228c864(opponent, p, func_ov002_0228db8c);
+int Ov002_AiUsesMisfortune(Ov002Effect *effect) {
+    int mask = Ov002_GetFittingSlotsInCurrentMode((int)effect);
+    int opponent = 1 - effect->player;
+    int targetSlot = Ov002_AiPickSlotByScore(opponent, mask, Ov002_AiScoreByBaseAttack);
 
-    if (gateResult < 0)
+    if (targetSlot < 0) {
         goto fail;
-
-    opponent = 1 - self->b0;
+    }
+    opponent = 1 - effect->player;
     {
-        int result = Ov002_GetSlotBaseAttack(opponent, gateResult);
-        int half = result / 2;
-
-        opponent = 1 - self->b0;
-        if (*(int *)((char *)data_ov002_022cf16c + (opponent & 1) * 0x868) <= result / 2)
+        int attack = Ov002_GetSlotBaseAttack(opponent, targetSlot);
+        int half = attack / 2;
+        opponent = 1 - effect->player;
+        if (DUEL.players[opponent & 1].lifePoints <= attack / 2) {
             return 1;
-        if (half > 1000)
+        }
+        if (half > 1000) {
             return 1;
+        }
     }
 fail:
     return 0;

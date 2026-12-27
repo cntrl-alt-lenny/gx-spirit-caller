@@ -1,23 +1,19 @@
-/* func_ov002_022819d8: dispatch (self, &func_ov002_02281918, 1, 1) to
- * func_ov002_0228d434; if its result is negative return 0, else look up
- * the player row's slot at result*4+0x120 and return whether
- * func_ov002_0227c588(self, 1, id16) returns 0. */
-#include "ov002_core.h"
-extern int func_ov002_0228d434(int self, void *fn, int a, int b);
-extern int func_ov002_0227c588(int self, int a, int id);
-extern int func_ov002_02281918(int arg0, int arg1, int arg2);
+#include "../game/ov002_ai.h"
 
-int func_ov002_022819d8(int self) {
-    int result;
-    struct Ov002Slot *entry;
-    char *row;
-    unsigned short id16;
-    result = func_ov002_0228d434(self, (void *)func_ov002_02281918, 1, 1);
-    if (result < 0) {
+extern int Ov002_AiPickDiscard(int player, void *filter, int flag, int excludeFallback);
+extern int func_ov002_0227c588(int player, int priority, int id);
+extern int Ov002_AiAcceptHandSpell(int player, int area, int index);
+
+int func_ov002_022819d8(int player) {
+    int index;
+    Ov002CardWord *entry;
+    unsigned short cardId;
+
+    index = Ov002_AiPickDiscard(player, (void *)Ov002_AiAcceptHandSpell, 1, 1);
+    if (index < 0) {
         return 0;
     }
-    row = data_ov002_022cf08c + (self & 1) * 0x868;
-    entry = (struct Ov002Slot *)(row + result * 4 + 0x120);
-    id16 = (unsigned short)entry->id;
-    return func_ov002_0227c588(self, 1, id16) == 0 ? 1 : 0;
+    entry = &DUEL.players[player & 1].hand[index];
+    cardId = (unsigned short)entry->id;
+    return func_ov002_0227c588(player, 1, cardId) == 0 ? 1 : 0;
 }

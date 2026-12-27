@@ -4,7 +4,7 @@ extern char data_ov002_022d008c[];
 extern int data_ov002_022cd65c[];
 struct B968 { char pad[0x300]; unsigned f0 : 1; };
 extern struct B968 data_ov002_022cd888;
-extern int Ov002_IsScreenCommandBusy(int arg);
+extern int Ov002_IsScreenCommandBusy(int screen);
 extern int func_ov002_021b1c10(void);
 
 int func_ov002_021ca618(int idx) {

@@ -16,7 +16,7 @@ typedef struct {
     int _pad_14;
     Seg *seg;
 } Obj;
-extern int NNS_G2dTickAnimCtrl(Obj *o, int arg);
+extern int NNS_G2dTickAnimCtrl(Obj *o, int step);
 
 int NNS_G2dResetAnimCtrlState(Obj *o) {
     if ((o->len > 0) ^ o->dir) {

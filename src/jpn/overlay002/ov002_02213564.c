@@ -1,7 +1,7 @@
-/* func_ov002_02213564: const-return — `return 0`.
+/* Ov002_RejectRevealSelection: const-return — `return 0`.
  *
  *     mov r0, #0x0
  *     bx  lr
  */
 
-int func_ov002_02213564(void) { return 0; }
+int Ov002_RejectRevealSelection(void) { return 0; }

@@ -6,12 +6,12 @@ typedef struct { char _pad0[0x18]; int x18; } Src;
 typedef struct Item Item;
 struct Item { char _pad0[0x20]; Item *next; };
 typedef struct { int x0; int x4; int x8; Pair key; } Entry;
-extern int GsMem_Alloc(int a);
-extern void Gpi_SetErrorString(void *p, char *msg);
-extern void Gpi_SetError(int *a0, int a1, int a2);
+extern void *GsMem_Alloc(int size);
+extern void Gpi_SetErrorString(void *context, char *message);
+extern void Gpi_SetError(int *context, int error, int message);
 extern int func_020603cc(char **ctx, char *line, int check);
-extern void Gpi_QueueError(void *a0, int a1, int a2);
-extern int func_02058528(Owner **pp, Pair key, int a3, Src *src, int a5);
+extern void Gpi_QueueError(void *context, int a1, int kind);
+extern int Gpi_QueueCallback(Owner **pp, Pair key, int a3, Src *src, int a5);
 extern void func_0205bd58(Owner **pp, Item *item);
 extern unsigned char data_021011ec[];
 extern char data_021011f4[];
@@ -35,7 +35,7 @@ int func_0205febc(Owner **pp, Entry *entry, char *line) {
             return 1;
         }
         *p = 0;
-        result = func_02058528(pp, key, (int)p, (Src *)entry, 0);
+        result = Gpi_QueueCallback(pp, key, (int)p, (Src *)entry, 0);
         if (result != 0) return result;
     }
     func_0205bd58(pp, (Item *)entry);

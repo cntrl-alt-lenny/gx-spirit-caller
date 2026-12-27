@@ -1,6 +1,6 @@
 typedef unsigned short u16;
 struct S02208fc0 { u16 f0; u16 bit0:1; u16 rest:15; };
-extern int Ov002_IsZoneFreeIncludingBattle(int x, int i);
+extern int Ov002_IsZoneFreeIncludingBattle(int side, int idx);
 int Ov002_CanActivateOjamaKing(struct S02208fc0 *self) {
     int i;
     for (i = 0; i <= 4; i++) {

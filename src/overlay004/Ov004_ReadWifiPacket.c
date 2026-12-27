@@ -61,11 +61,11 @@ int Ov004_ReadWifiPacket(void) {
         }
         break;
     case PACKET_DECK:
-        Duel_SetDeck(!func_02046ac4(), packet.data);
+        Duel_SetDeck(!Dwc_GetLocalPlayerId(), packet.data);
         Ov004_SendDeck(PACKET_DECK_ANSWER);
         break;
     case PACKET_DECK_ANSWER:
-        Duel_SetDeck(!func_02046ac4(), packet.data);
+        Duel_SetDeck(!Dwc_GetLocalPlayerId(), packet.data);
         packet.command = PACKET_RANDOM;
         *(u16 *)packet.data = gSharedState.random = (u16)gSharedState.frame;
         Link_Send(CHANNEL_MENU, &packet, 4);

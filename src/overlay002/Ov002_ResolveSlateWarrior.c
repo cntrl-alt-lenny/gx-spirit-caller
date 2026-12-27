@@ -21,7 +21,7 @@ struct Ov002SlotFull {
     unsigned int top2 : 2;
 };
 
-extern void Ov002_QueueSetSlotFlag(int b0, int idx, int c, int d);
+extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 
 int Ov002_ResolveSlateWarrior(struct Ov002SelfExt *self) {
     struct Ov002Field4 *f4 = (struct Ov002Field4 *)((char *)self + 4);

@@ -1,18 +1,18 @@
-/* func_ov002_02215254: nested loop (j:0..1, i:0..4), both calls in the
- * inner body. The "start" and "a" values the disassembly carries in
- * callee-saved regs never change from 0 across the whole function. */
-extern int func_ov002_02257564(int arg0, int j, int i);
-extern int func_ov002_021d5918(int arg0, int j, int i, unsigned short f0,
-                               unsigned short two, unsigned short a);
+#include "../game/ov002_effect_steps.h"
 
-int func_ov002_02215254(void *arg0) {
+extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
+extern int func_ov002_021d5918(Ov002Effect *, int j, int i, unsigned short, unsigned short two,
+        unsigned short);
+
+int func_ov002_02215254(Ov002Effect *effect) {
     int j;
+
     for (j = 0; j < 2; j++) {
         int i;
         for (i = 0; i < 5; i++) {
-            if (func_ov002_02257564((int)arg0, j, i) != 0) {
-                unsigned short f0 = *(unsigned short *)arg0;
-                func_ov002_021d5918((int)arg0, j, i, f0, 2, 0);
+            if (Ov002_EffectStillFitsSlot((int)effect, j, i) != 0) {
+                unsigned short effectId = effect->id;
+                func_ov002_021d5918(effect, j, i, effectId, 2, 0);
             }
         }
     }

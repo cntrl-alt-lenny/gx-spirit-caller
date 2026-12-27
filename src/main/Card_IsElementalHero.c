@@ -1,37 +1,39 @@
+#include "game/card_ids.h"
+
 int Card_IsElementalHero(int id) {
     switch (id) {
-    case 0x18a6:
-    case 0x18a7:
-    case 0x18a8:
-    case 0x18a9:
-    case 0x18c8:
-    case 0x18c9:
-    case 0x18f9:
-    case 0x1943:
-    case 0x194d:
-    case 0x194e:
-    case 0x1956:
-    case 0x1957:
-    case 0x1958:
-    case 0x197f:
-    case 0x1981:
-    case 0x1987:
-    case 0x19a6:
-    case 0x19ef:
-    case 0x19f3:
-    case 0x19f4:
-    case 0x19fd:
-    case 0x19ff:
-    case 0x1a00:
-    case 0x1a01:
-    case 0x1a4d:
-    case 0x1a6d:
-    case 0x1a6e:
-    case 0x1a6f:
-    case 0x1a80:
-    case 0x1b4c:
-    case 0x1b4d:
-    case 0x1b4e:
+    case ELEMENTAL_HERO_AVIAN:
+    case 6311:
+    case 6312:
+    case 6313:
+    case ELEMENTAL_HERO_FLAME_WINGMAN:
+    case 6345:
+    case ELEMENTAL_HERO_BUBBLEMAN:
+    case ELEMENTAL_HERO_SHINING_FLARE_WINGMAN:
+    case 6477:
+    case 6478:
+    case 6486:
+    case 6487:
+    case ELEMENTAL_HERO_WILDEDGE:
+    case ELEMENTAL_HERO_NECROSHADE:
+    case 6529:
+    case ELEMENTAL_HERO_STEAM_HEALER:
+    case ELEMENTAL_HERO_NEO_BUBBLEMAN:
+    case ELEMENTAL_HERO_ERIKSHIELER:
+    case 6643:
+    case 6644:
+    case 6653:
+    case 6655:
+    case 6656:
+    case 6657:
+    case 6733:
+    case 6765:
+    case ELEMENTAL_HERO_AQUA_NEOS:
+    case 6767:
+    case ELEMENTAL_HERO_AIRMAN:
+    case 6988:
+    case 6989:
+    case 6990:
         return 1;
     }
     return 0;

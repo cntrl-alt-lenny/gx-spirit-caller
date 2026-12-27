@@ -1,7 +1,7 @@
 typedef unsigned short u16;
 typedef void (*Handler)(int player, int arg1, int arg2);
 
-extern int func_ov002_02253550(u16 a);
+extern int Ov002_FindCardListHandlerIndex(u16 a);
 extern char data_ov002_022cac38[];  /* raw byte table, stride 8, function ptr at offset 0 of each entry */
 extern int data_ov002_022cdb98[];
 
@@ -11,7 +11,7 @@ int Ov002_CountListableCards(int player, int arg1, int arg2)
     int old_val;
     int new_val;
 
-    idx = func_ov002_02253550((u16)arg1);
+    idx = Ov002_FindCardListHandlerIndex((u16)arg1);
     old_val = data_ov002_022cdb98[0xc / 4];
     if (idx >= 0) {
         Handler fn = *(Handler *)(data_ov002_022cac38 + idx * 8);

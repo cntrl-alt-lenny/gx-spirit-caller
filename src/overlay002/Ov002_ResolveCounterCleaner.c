@@ -1,7 +1,7 @@
 extern char data_ov002_022d016c[];
-extern int func_ov002_0225764c(int arg0, int arg1, int arg2);
+extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
 extern int func_ov002_021b9e00(int arg0, int arg1);
-extern int func_ov002_021b9e48(int arg0, int arg1);
+extern int func_ov002_021b9e48(int player, int slot);
 extern int Ov002_CountMagicReflectorCounters(int a, int b);
 extern int Ov002_CountCounters1A90(int a, int b);
 extern int Ov002_CountCounters1439(int a, int b);
@@ -13,7 +13,7 @@ int Ov002_ResolveCounterCleaner(int self) {
     for (i = 0; i < 2; i++) {
         side = *(int *)(data_ov002_022d016c + 0xcec) ^ i;
         for (j = 0; j <= 10; j++) {
-            if (func_ov002_0225764c(self, side, j)) {
+            if (Ov002_EffectStillFitsSlot(self, side, j)) {
                 value = func_ov002_021b9e00(side, j);
                 if (value) func_ov002_021d91e0(side, j, -value);
                 value = func_ov002_021b9e48(side, j);

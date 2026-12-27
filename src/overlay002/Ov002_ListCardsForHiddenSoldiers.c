@@ -1,9 +1,10 @@
+#include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
 
 extern int Ov002_CardHasAttribute(int a, int b);
-extern int func_ov002_021c38c4(int side, int index);
+extern int func_ov002_021c38c4(int side, int copy);
 extern int func_ov002_021ca440(int arg0, int arg1);
-extern void Ov002_AddToCardList(int player, int kind, int idx);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
 void Ov002_ListCardsForHiddenSoldiers(int player, int unused, int idx) {
     int id = data_ov002_022cf16c.players[player & 1].hand[idx].id;
@@ -13,5 +14,5 @@ void Ov002_ListCardsForHiddenSoldiers(int player, int unused, int idx) {
         return;
     if (func_ov002_021ca440(player, id) == 0)
         return;
-    Ov002_AddToCardList(player, 0xb, idx);
+    Ov002_AddToCardList(player, HAND, idx);
 }

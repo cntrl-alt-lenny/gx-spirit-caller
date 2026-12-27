@@ -6,7 +6,10 @@ typedef struct node {
 void PMi_AppendList(node_t **head, node_t *new_node) {
     node_t *tail;
     node_t *next;
-    if (head == 0) return;
+
+    if (head == 0) {
+        return;
+    }
     tail = *head;
     if (tail == 0) {
         new_node->next_8 = 0;

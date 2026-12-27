@@ -14,7 +14,7 @@ typedef struct {
     u32 slot:4;
     u32 extra:18;
 } Entry;
-extern int IsValue12D3Or147E(int a0);
+extern int IsValue12D3Or147E(int card);
 extern int func_ov002_021b8718(Entry *a);
 
 int Ov002_CanActivateRoyalOppression(Entry *a, Entry *b) {

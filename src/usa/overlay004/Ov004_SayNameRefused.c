@@ -1,4 +1,3 @@
-/* USA: the address at offset 0x3000 in the scene is 0x0220e2a0, 0x260 earlier than in EUR. */
 #include "ov004_wifi_task.h"
 
 void Ov004_SayNameRefused(WifiTask *task) {
@@ -10,6 +9,6 @@ void Ov004_SayNameRefused(WifiTask *task) {
         return;
     }
     gOv004_Scene.needsNewName = 1;
-    func_02033438(func_02032638());
+    Wifi_LogOut(func_02032638());
     SetState(task, WIFI_DISCONNECT);
 }

@@ -1,11 +1,4 @@
-/* Scans word0 then word1 via `clz` for the first set ("free") bit from the MSB, clears it, and returns
- * a base- offset (0x40 or 0x60) plus the bit position; -3 if both words are 0.
- *
- * Ships as asm: mwcc 2.0 has no clz idiom recognition (see
- * src/main/WcmCountBits.c), so a natural C loop/intrinsic can't reach
- * the `clz` instruction itself -- direct transliteration of the target
- * disassembly, matching the sibling asm functions' established style.
- */
+/* Allocate an ID from the two words of free bits. */
 asm int OS_GetLockID(void) {
     nofralloc
     ldr r3, =0x027fffb0

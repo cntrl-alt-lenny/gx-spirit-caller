@@ -1,6 +1,6 @@
 /* func_ov002_021e2a4c: per-tick count-UP hub (33 band-callers); sibling of
  * the count-DOWN func_ov002_021e2b6c. Same guard + card-list-slot test; when
- * the slot is in state 2 it fires func_ov002_021b1490(10, -1, &arg, 2) with
+ * the slot is in state 2 it fires Ov002_SendLinkMessage(10, -1, &arg, 2) with
  * arg=1, otherwise it bumps the f1484 counter and (on the 0->1 edge only)
  * clears f1492/f1672 and bumps f1488.
  *
@@ -23,7 +23,7 @@ struct ce288 {
 extern struct ce288 data_ov002_022ce1a8;
 
 extern int data_ov002_022cd664[];
-extern void func_ov002_021b1490(int a, int b, unsigned short *c, int d);
+extern void Ov002_SendLinkMessage(int message, int header, unsigned short *payload, int bytes);
 
 void func_ov002_021e2a4c(void) {
     unsigned short local;
@@ -38,6 +38,6 @@ void func_ov002_021e2a4c(void) {
         data_ov002_022ce1a8.f1488++;
     } else {
         local = 1;
-        func_ov002_021b1490(10, -1, &local, 2);
+        Ov002_SendLinkMessage(10, -1, &local, 2);
     }
 }

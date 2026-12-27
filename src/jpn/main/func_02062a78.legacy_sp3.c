@@ -1,14 +1,14 @@
-extern int func_02062e78(void *a0, int mode, void *arg2, int *out);
-extern int func_02062df8(void *a0);
+extern int Gt2_BeginReliableMessage(void *a0, int mode, int need, int *out);
+extern int Gt2_SendLastQueuedMessage(void *self);
 
 int func_02062a78(void *a0) {
     int local;
 
-    if (func_02062e78(a0, 7, (void *)7, &local) == 0) {
+    if (Gt2_BeginReliableMessage(a0, 7, 7, &local) == 0) {
         return 0;
     }
     if (local != 0) {
         return 1;
     }
-    return func_02062df8(a0) != 0;
+    return Gt2_SendLastQueuedMessage(a0) != 0;
 }

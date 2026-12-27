@@ -19,13 +19,16 @@ typedef struct State {
     u16 pad;
     u16 status;
 } State;
+
 extern int WMi_GetMPReadyAIDs(void);
 extern int WM_SetPortCallback(int id, void (*cb)(Event *), int arg);
-extern int WM_SetMPDataToPortEx(void (*a0)(Event *), void *a1, void *a2, unsigned int a3, unsigned short a4, unsigned short a5, unsigned short a6);
-extern void WmDataSharingReceiveCallback_Child(Event *);
-extern void WmDataSharingReceiveCallback_Parent(Event *);
-extern void WmDataSharingSetDataCallback(Event *);
+extern int WM_SetMPDataToPortEx(void (*callback)(Event *), void *a1, void *data, unsigned int size,
+    unsigned short a4, unsigned short a5, unsigned short a6);
+extern void WmDataSharingReceiveCallback_Child(Event *event);
+extern void WmDataSharingReceiveCallback_Parent(Event *event);
+extern void WmDataSharingSetDataCallback(Event *event);
 extern unsigned char func_020a66a4(unsigned int x);
+
 int WM_StartDataSharing(State *p, unsigned int id, unsigned int mask, int stride, int mode) {
     int bit;
     int peers = 1;
@@ -34,13 +37,24 @@ int WM_StartDataSharing(State *p, unsigned int id, unsigned int mask, int stride
     u16 *buf;
     int count;
     u16 enabled;
+
     rc = WMi_CheckStateEx(2, 9, 10);
-    if (rc != 0) return rc;
-    if (p == 0) return 6;
-    if (id >= 16) return 6;
-    if (mask == 0) return 6;
+    if (rc != 0) {
+        return rc;
+    }
+    if (p == 0) {
+        return 6;
+    }
+    if (id >= 16) {
+        return 6;
+    }
+    if (mask == 0) {
+        return 6;
+    }
     bit = WM_GetAID();
-    if (bit == 0) peers = WMi_GetMPReadyAIDs();
+    if (bit == 0) {
+        peers = WMi_GetMPReadyAIDs();
+    }
     MIi_CpuClearFast(0, p, 0x820);
     p->index = 0;
     p->completed = 0;
@@ -61,13 +75,17 @@ int WM_StartDataSharing(State *p, unsigned int id, unsigned int mask, int stride
     p->size += 4;
     p->status = 1;
     if (bit == 0) {
-        for (i = 0; i < 4; i++) p->data[i][0] = p->mask & (peers | 1);
+        for (i = 0; i < 4; i++) {
+            p->data[i][0] = p->mask & (peers | 1);
+        }
         WM_SetPortCallback(id, WmDataSharingReceiveCallback_Parent, (int)p);
         for (i = 0; i < (p->mode == 1 ? 2 : 1); i++) {
             u16 ready;
+
             p->index = (p->index + 1) & 3;
             ready = p->mask & peers;
-            rc = WM_SetMPDataToPortEx(WmDataSharingSetDataCallback, p, p->data[i], p->size, ready, p->id, 1);
+            rc = WM_SetMPDataToPortEx(WmDataSharingSetDataCallback, p, p->data[i], p->size, ready,
+                p->id, 1);
             if (rc == 7) {
                 p->values[i] = 0xffff;
                 p->completed = (p->completed + 1) & 3;

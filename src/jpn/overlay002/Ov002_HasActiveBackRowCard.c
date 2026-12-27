@@ -2,7 +2,7 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 
 extern char data_ov002_022cf08c[];
-extern int Ov002_GetSlotCardId(int player, int idx);
+extern int Ov002_GetSlotCardId(int player, int slot);
 
 int Ov002_HasActiveBackRowCard(int player, int val)
 {

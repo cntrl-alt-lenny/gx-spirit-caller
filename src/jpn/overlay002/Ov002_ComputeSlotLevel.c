@@ -8,8 +8,8 @@ extern char data_ov002_022cf0c6[];
 extern Node data_ov002_022d0570[];
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetLevel(int id);
-extern int func_ov002_021b3538(int player, int idx);
-extern int func_ov002_021b414c(int arg0, int arg1);
+extern int Ov002_GetEquippedSlot(int player, int slot);
+extern int Ov002_GetCopyEffectValue(int copy, int effectId);
 extern int Ov002_GetSpellImmunityMask(int self, int idx);
 extern int Ov002_GetTrapImmunityMask(int self, int idx);
 extern int Ov002_GetSlotLevel(int player, int slot);
@@ -26,13 +26,13 @@ int Ov002_ComputeSlotLevel(int self, int idx, int mode) {
     if (idx >= 5) return result;
     if (*(u16 *)(data_ov002_022cf0c4 + off + slot) == 0) return result;
     if (id == 0x19ed) {
-        int pair = func_ov002_021b3538(self, idx);
+        int pair = Ov002_GetEquippedSlot(self, idx);
         if (pair != 0xffff)
             return Ov002_GetSlotLevel((unsigned char)pair, (unsigned char)((u16)pair >> 8));
     }
     if (mode == 0) {
         Word *w = (Word *)((char *)((u32)data_ov002_022cf08c + off + 0x30) + slot);
-        int v = func_ov002_021b414c(w->high * 2 + w->bit13, 0x18d9);
+        int v = Ov002_GetCopyEffectValue(w->high * 2 + w->bit13, 0x18d9);
         if (v > 0) result = v;
     }
     n = *(u16 *)(data_ov002_022cf0c6 + off + slot);

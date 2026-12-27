@@ -5,7 +5,7 @@
  *     mov   r0, #0x1
  *     mov   r5, r1
  *     mov   r4, r2
- *     bl    func_0203c8b0
+ *     bl    DwcAp_GetWorkBlock
  *     ldrb  r2, [r0, #0x8]
  *     ands  r1, r2, r6
  *     popeq {r4, r5, r6, pc}
@@ -27,10 +27,10 @@ typedef struct {
     unsigned char   flags;       /* +0x8 */
 } ctx_0203ca78_t;
 
-extern ctx_0203ca78_t *func_0203c8b0(int x);
+extern ctx_0203ca78_t *DwcAp_GetWorkBlock(int sel);
 
 void func_0203ca28(int mask, int arg1, int arg2) {
-    ctx_0203ca78_t *ctx = func_0203c8b0(1);
+    ctx_0203ca78_t *ctx = DwcAp_GetWorkBlock(1);
     if ((ctx->flags & mask) == 0) return;
     ctx->flags = ctx->flags & ~mask;
     ctx->fn(mask, arg1, arg2);

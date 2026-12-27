@@ -25,13 +25,13 @@ typedef struct {
 } ent_02037328_t;
 extern Node *data_0219b344[];
 extern Manager gSound;
-extern void func_0203624c(struct S0203624c *p, int v);
-extern Node *func_02036d7c(int a, int b, int c, unsigned int d);
+extern void Sound_StopLinkedEntries(struct S0203624c *p, int v);
+extern Node *func_02036d7c(int idArg, int slot, int value, unsigned int flagsArg);
 extern void func_02036c68(void);
 extern int func_0203724c(void);
 extern int func_02037328(ent_02037328_t *self);
 extern Node *func_02037780(int a, int b, int c, int d, int e, int f);
-extern int func_020382d8(Node *p, int a, int b, int c, int d);
+extern int func_020382d8(Node *id, int mode, int b, int c, int d);
 void func_020362b0(void) {
     Node *p;
     int i, count;
@@ -62,7 +62,7 @@ void func_020362b0(void) {
             int slot = replace->f6c;
             result = func_02036d7c(replace->f34, slot | 0x8000, replace->f1c, replace->f3c & ~0x6000);
             if (result) {
-                if (replace != result) func_0203624c(replace, 0);
+                if (replace != result) Sound_StopLinkedEntries(replace, 0);
                 if (!linked) {
                     gSound.current = slot;
                     data_0219b344[slot] = result;
@@ -72,7 +72,7 @@ void func_020362b0(void) {
                 return;
             }
             if (func_02037328(0)) return;
-            func_0203624c(replace, 0);
+            Sound_StopLinkedEntries(replace, 0);
         } else {
             if (!pending) return;
             func_020382d8(pending, 0, pending->f2e, pending->f30, pending->f2f);

@@ -1,5 +1,5 @@
-extern int FSi_FindPath(void *self, int a1, int a2, void *buf);
-extern int func_02097e5c(void *self, void *buf);
+extern int FSi_FindPath(void *ctx, int name, int a2, void *out);
+extern int func_02097e5c(void *self, void *src);
 
 int func_02097e18(void *self, int a1) {
     int buf[4];

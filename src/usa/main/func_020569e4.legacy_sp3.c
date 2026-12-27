@@ -5,17 +5,17 @@ typedef struct {
 
 typedef struct {
     char _pad0[0x10];
-    int buf;
+    void *buf;
     int refs;
 } Entry;
 
 struct S02057730_A0;
 struct S02057730_A1;
 
-extern int func_0205d648(void **pp, int val, int *out);
-extern void Gpi_SetErrorString(void *p, char *msg);
+extern int func_0205d648(void **pp, int val, Entry **out);
+extern void Gpi_SetErrorString(void *context, char *message);
 extern int func_020576bc(struct S02057730_A0 *a0, struct S02057730_A1 *a1);
-extern void GsMem_Free(int a);
+extern void GsMem_Free(void *block);
 extern int func_0205d44c(void *self);
 extern int func_0205d600(int **p, Entry *e);
 extern char data_020ffe84[];
@@ -25,7 +25,7 @@ int func_020569e4(Conn **pp, int key) {
     Entry *e;
     int r;
 
-    if (func_0205d648((void **)pp, key, (int *)&e) == 0) {
+    if (func_0205d648((void **)pp, key, &e) == 0) {
         Gpi_SetErrorString(pp, data_020ffe84);
         return 2;
     }

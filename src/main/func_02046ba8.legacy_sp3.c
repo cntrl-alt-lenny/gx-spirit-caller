@@ -1,9 +1,9 @@
 extern void *gDwcControl;
 extern int Dwc_HasError(void);
-extern int func_02049038(int a, void *b, int c);
-extern void func_02065e40(void);
-extern void func_020466f4(int a);
-extern void func_02062530(int a);
+extern int DwcFriends_SetPresence(int id, void *b, char *c);
+extern void GsNat_FreeNegotiations(void);
+extern void Dwc_SetSessionState(int a);
+extern void Gt2_CloseAllConnections(int a);
 extern char data_020ff908[];
 
 int func_02046ba8(void) {
@@ -34,14 +34,14 @@ success:
         goto has_flag;
     }
 
-    func_02049038(1, data_020ff908, 0);
-    func_02065e40();
-    func_020466f4(3);
+    DwcFriends_SetPresence(1, data_020ff908, 0);
+    GsNat_FreeNegotiations();
+    Dwc_SetSessionState(3);
     return 1;
 
 has_flag:
     *(char *)(obj + 0x2d) = 1;
-    func_02062530(*(int *)gDwcControl);
+    Gt2_CloseAllConnections(*(int *)gDwcControl);
     *(char *)((char *)gDwcControl + 0x2d) = 0;
     return 0;
 }

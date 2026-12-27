@@ -1,51 +1,70 @@
 #include <nitro/types.h>
-int strcmp(const u8 *a, const u8 *b) {
+
+int strcmp(const u8 *left, const u8 *right) {
     u32 c, d;
     int diff;
     u32 n;
-    c = *a;
-    diff = c - *b;
-    if (diff) return diff;
-    n = (u32)a & 3;
-    if (((u32)b & 3) == n) {
+
+    c = *left;
+    diff = c - *right;
+    if (diff) {
+        return diff;
+    }
+    n = (u32)left & 3;
+    if (((u32)right & 3) == n) {
         if (n) {
-            if (!c) return 0;
+            if (!c) {
+                return 0;
+            }
             n = 3 - n;
             while (n) {
-                c = *++a;
-                diff = c - *++b;
-                if (diff) return diff;
-                if (!c) return 0;
-                --n;
+                c = *++left;
+                diff = c - *++right;
+                if (diff) {
+                    return diff;
+                }
+                if (!c) {
+                    return 0;
+                }
+                -- n;
             }
-            ++a;
-            ++b;
+            ++ left;
+            ++right;
         }
-        c = *(const u32 *)a;
-        d = *(const u32 *)b;
-        if ((c + 0xfefefeff) & ~c & 0x80808080) goto byte_compare;
+        c = *(const u32 *)left;
+        d = *(const u32 *)right;
+        if ((c + 0xfefefeff) & ~c & 0x80808080) {
+            goto byte_compare;
+        }
         while (c == d) {
-            a += 4;
-            b += 4;
-            c = *(const u32 *)a;
-            d = *(const u32 *)b;
-            if ((c + 0xfefefeff) & 0x80808080) goto byte_compare;
+            left += 4;
+            right += 4;
+            c = *(const u32 *)left;
+            d = *(const u32 *)right;
+            if ((c + 0xfefefeff) & 0x80808080) {
+                goto byte_compare;
+            }
         }
-        --a;
-        --b;
+        -- left;
+        --right;
         goto byte_advance;
-byte_compare:
-        c = *a;
-        diff = c - *b;
-        if (diff) return diff;
+    byte_compare:
+        c = *left;
+        diff = c - *right;
+        if (diff) {
+            return diff;
+        }
     }
 byte_advance:
-    if (!c) return 0;
+    if (!c) {
+        return 0;
+    }
     do {
-        c = *++a;
-        diff = c - *++b;
-        if (diff) return diff;
+        c = *++left;
+        diff = c - *++right;
+        if (diff) {
+            return diff;
+        }
     } while (c);
     return 0;
 }
-

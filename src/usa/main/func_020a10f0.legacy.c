@@ -1,6 +1,6 @@
 typedef struct { unsigned char field_0x0,field_0x1,field_0x2,field_0x3; } SrcObj020a5b44;
 typedef struct { unsigned char field_0x0,field_0x1; unsigned short field_0x2; } DstObj020a5b44;
-extern int func_020a5a50(SrcObj020a5b44 *,DstObj020a5b44 *,int);
+extern int func_020a5a50(SrcObj020a5b44 *,DstObj020a5b44 *a1dst,int);
 extern void func_02094688(void *,void *,int);
 extern void func_020a1b04(int,int,int);
 extern unsigned int func_020a08c4(unsigned int,unsigned int);

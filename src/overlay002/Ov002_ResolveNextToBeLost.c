@@ -1,3 +1,5 @@
+#include "game/ov002_choice_ids.h"
+
 typedef unsigned short u16;
 struct node { u16 id; u16 side:1; u16 rest:15; char pad[6]; u16 card; };
 struct Node;
@@ -5,20 +7,20 @@ struct state { char pad[0x5a8]; int state; };
 struct row { unsigned int id:13; unsigned int bit:1; unsigned int pad:8; unsigned int hi:8; unsigned int rest:2; };
 extern struct state data_ov002_022ce288;
 extern int Card_GetDeckLimit(int id);
-extern int Card_IsFusion(int unused0);
-extern void func_ov002_021ae400(int a, int b);
-extern void Ov002_OpenCardList(int a, int b, int c, int d);
+extern int Card_IsFusion(int id);
+extern void Ov002_ShowPrompt(int player, int text);
+extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
 extern int *Ov002_GetChosenListCard(void);
-extern int Ov002_GetSlotCardId(int a, int b);
-extern int Ov002_CountOwnedOnFieldAndInGrave(int a, int b);
-extern void Ov002_QueueRemoveFromPlayOrSendToGrave(int arg0, int idx, int arg2);
-extern void Ov002_QueueDeckShuffle(int arg0);
+extern int Ov002_GetSlotCardId(int player, int slot);
+extern int Ov002_CountOwnedOnFieldAndInGrave(int player, int id);
+extern void Ov002_QueueRemoveFromPlayOrSendToGrave(int player, int copy, int arg2);
+extern void Ov002_QueueDeckShuffle(int player);
 extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
 extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
-extern int func_ov002_0223f6c4(struct node *self);
-extern int Ov002_ListCards(int ctx, int card_id, int arg2);
-extern int func_ov002_0225764c(int arg0, int arg1, int arg2);
-extern void func_ov002_0226b054(int arg0);
+extern int Ov002_GetCardListArgument(struct node *self);
+extern int Ov002_ListCards(int player, int card, int filter);
+extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
+extern void func_ov002_0226b054(int player);
 int Ov002_ResolveNextToBeLost(struct node *self) {
     switch (data_ov002_022ce288.state) {
     case 128: {
@@ -27,15 +29,15 @@ int Ov002_ResolveNextToBeLost(struct node *self) {
             val = Ov002_GetTargetSlot(self, 0);
             lo = val & 0xff;
             hi = (((u16)val) >> 8) & 0xff;
-            if (func_ov002_0225764c((int)self, lo, hi) != 0) {
+            if (Ov002_EffectStillFitsSlot((int)self, lo, hi) != 0) {
                 self->card = Ov002_GetSlotCardId(lo, hi);
-                val = func_ov002_0223f6c4(self);
+                val = Ov002_GetCardListArgument(self);
                 if (Ov002_ListCards(self->side, self->id, val) == 0) {
                     if (Card_IsFusion(self->card) != 0) return 0;
-                    func_ov002_021ae400(self->side, 0xd);
+                    Ov002_ShowPrompt(self->side, MSG_NO_DECK_TARGET);
                     return 120;
                 } else {
-                    func_ov002_021ae400(self->side, 0x3a);
+                    Ov002_ShowPrompt(self->side, MSG_SEND_TO_GRAVE);
                     return 126;
                 }
             }
@@ -43,8 +45,8 @@ int Ov002_ResolveNextToBeLost(struct node *self) {
         return 0;
     }
     case 126: {
-        int val = func_ov002_0223f6c4(self);
-        Ov002_OpenCardList(self->side, 6, self->id, val);
+        int val = Ov002_GetCardListArgument(self);
+        Ov002_OpenCardList(self->side, LIST_CHOOSE_ONE, self->id, val);
         return 125;
     }
     case 125: {

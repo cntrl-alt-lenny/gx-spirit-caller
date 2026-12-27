@@ -5,8 +5,6 @@
 #include "ov005_core.h"
 #include "scene2d.h"
 
-extern void *Task_PostLocked(int size, int align, int flags);   /* allocates, in fact */
-
 /* The list. */
 extern void Ov005_ClearTreeListPage(TreeList *list, int page);
 extern void Ov005_ClearLines(TreeList *list, int page, int y, int count);

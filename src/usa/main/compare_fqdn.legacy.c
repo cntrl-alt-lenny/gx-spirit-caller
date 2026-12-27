@@ -6,15 +6,22 @@ extern int chars_till_end(char *str);
 int compare_fqdn(char *str, char *pattern) {
     int a, b;
     int p, c;
+
     for (;;) {
         while (p = *pattern++, c = *str++, c == p) {
-            if (c == 0) return 0;
+            if (c == 0) {
+                return 0;
+            }
         }
-        if (p != '*') return 1;
+        if (p != '*') {
+            return 1;
+        }
         str--;
         a = chars_till_end(str);
         b = chars_till_end(pattern);
-        if (b > a) return 1;
+        if (b > a) {
+            return 1;
+        }
         str += a - b;
     }
 }

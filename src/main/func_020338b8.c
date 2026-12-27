@@ -4,11 +4,11 @@ typedef struct {
 } obj_020338b8_t;
 
 extern int func_02046ae0(void);
-extern int func_02033864(obj_020338b8_t *o);
+extern int Wifi_EndMatch(obj_020338b8_t *o);
 
 int func_020338b8(obj_020338b8_t *o) {
     if (func_02046ae0() > 1) {
-        func_02033864(o);
+        Wifi_EndMatch(o);
     }
     o->flags &= ~0x2000;
     o->flags &= ~0x1000;

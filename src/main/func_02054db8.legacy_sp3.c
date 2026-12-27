@@ -3,7 +3,7 @@ typedef struct {
 } SockAddr;
 
 extern int SOC_Connect(int s, void *sa);
-extern int Gs_CheckSocketResult(int a, int b);
+extern int Gs_CheckSocketResult(int result, int fallback);
 
 int func_02054db8(int sock, SockAddr *addr, unsigned char len) {
     SockAddr tmp;

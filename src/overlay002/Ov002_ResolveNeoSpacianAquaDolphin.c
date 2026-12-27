@@ -1,19 +1,20 @@
+#include "game/ov002_choice_ids.h"
 #include "game/ov002_duel.h"
 
 typedef struct Card { u16 id; u16 side:1; u16 unused2:13; u16 flipped:1; u16 unused3:1; u16 unused4:5; u16 active:1; u16 unused5:10; u16 pad[9]; u16 effect; u16 owner:1; u16 unused6:15; } Card;
 struct State { char pad[0x5a8]; int state; };
 extern struct State data_ov002_022ce288;
 
-extern int Card_GetAttackOrUnknown(int unused0);
-extern void func_ov002_021ae400(int a, int b);
+extern int Card_GetAttackOrUnknown(int id);
+extern void Ov002_ShowPrompt(int player, int text);
 extern int Ov002_CountMonstersInHand(int idx);
 extern int Ov002_GetSlotAttack(int a, int b);
 extern int Ov002_DealEffectDamage(Card *card, int side, int amount);
 extern void Ov002_DestroyHandCard(int self, int a, int b, int c);
-extern void Ov002_QueueSetHandOpen(int self_thing, int arg1);
+extern void Ov002_QueueSetHandOpen(int player, int open);
 extern void func_ov002_021e2b3c(void);
 extern void func_ov002_021e2c5c(void);
-extern void func_ov002_0226af94(int arg0, int arg1, int arg2);
+extern void Ov002_RequestChooseOtherHandCard(int player, int effectId, int reveal);
 int Ov002_ResolveNeoSpacianAquaDolphin(Card *p) {
     int i, slot, value;
     switch (data_ov002_022ce288.state) {
@@ -23,7 +24,7 @@ int Ov002_ResolveNeoSpacianAquaDolphin(Card *p) {
             Ov002_QueueSetHandOpen(1-p->side, 1);
             return 0x6e;
         }
-        func_ov002_0226af94(p->side, p->id, 1);
+        Ov002_RequestChooseOtherHandCard(p->side, p->id, 1);
         return 0x7f;
     case 0x7f:
         slot = data_ov002_022cf16c.replyValues[0];
@@ -44,7 +45,7 @@ int Ov002_ResolveNeoSpacianAquaDolphin(Card *p) {
         Ov002_DealEffectDamage(p, p->side, 0x1f4);
         return 0;
     case 0x6e:
-        func_ov002_021ae400(p->side, 0x11);
+        Ov002_ShowPrompt(p->side, MSG_NO_HAND_TARGET);
         return 0x64;
     case 0x64:
         Ov002_QueueSetHandOpen(1-p->side, 0);

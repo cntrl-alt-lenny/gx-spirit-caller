@@ -1,30 +1,20 @@
-/* Ov002_CommandReverseDecks: if data_ov002_022ce870.f810 is already set, bail;
- * otherwise fire the phase-2 flag (carrying f2 as the implicit "set"
- * argument), reset both players' band state, post two 0x14/0xd commands,
- * and clear f80c. */
-typedef struct {
-    char _pad0[2];
-    unsigned short f2;
-    char _pad1[0x808];
-    int f80c;
-    int f810;
-} S021d0dac;
+#include "../game/ov002_command.h"
 
-extern S021d0dac data_ov002_022ce870;
 extern void Ov002_SetDuelFlag(int bit, int set);
-extern void func_ov002_021ba6e4(int player);
-extern int func_ov002_0229acd0(int cmd, int a, int b, int c);
+extern void func_ov002_021ba6e4(int idx);
+extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
 
 void Ov002_CommandReverseDecks(void) {
-    unsigned short f2 = data_ov002_022ce870.f2;
+    unsigned short reversed = COMMAND.a;
 
-    if (data_ov002_022ce870.f810 != 0)
+    if (COMMAND_QUEUE.step != 0) {
         return;
+    }
 
-    Ov002_SetDuelFlag(2, f2);
+    Ov002_SetDuelFlag(2, reversed);
     func_ov002_021ba6e4(0);
     func_ov002_021ba6e4(1);
-    func_ov002_0229acd0(0x14, 0, 0xd, 0);
-    func_ov002_0229acd0(0x14, 1, 0xd, 0);
-    data_ov002_022ce870.f80c = 0;
+    Ov002_StartScreenCommand(0x14, 0, DECK, 0);
+    Ov002_StartScreenCommand(0x14, 1, DECK, 0);
+    COMMAND_QUEUE.active = 0;
 }

@@ -15,15 +15,15 @@ struct Obj02067ba8 {
     int field_48;                /* +0x48 */
 };
 
-extern void func_02067c74(Obj02067ba8 *self, int zero);
-extern void func_02067be4(Obj02067ba8 *self);
+extern void GsQuery_ReceiveReplies(Obj02067ba8 *self, int reply);
+extern void GsQuery_ExpireQueries(Obj02067ba8 *self);
 extern void func_02067b94(Obj02067ba8 *self);
 
 void func_02067b34(Obj02067ba8 *self) {
     if (self->field_10 == 0) return;
 
-    func_02067c74(self, 0);
-    func_02067be4(self);
+    GsQuery_ReceiveReplies(self, 0);
+    GsQuery_ExpireQueries(self);
 
     if (self->field_1c > 0) {
         func_02067b94(self);

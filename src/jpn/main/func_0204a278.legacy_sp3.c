@@ -16,13 +16,13 @@ typedef struct {
     int (*cb)(int, int);
     int cbarg;
 } Ctx2;
-extern int func_02068c44(void *list);
-extern void *func_02068c54(void *list, int i);
-extern int func_020689ac(void *obj, void *d, int z);
-extern void func_02068cb0(void *list, void *obj);
+extern int GsBrowser_GetServerCount(void *list);
+extern void *GsBrowser_GetServer(void *list, int i);
+extern int GsServer_GetIntField(void *obj, void *d, int z);
+extern void GsBrowser_RemoveServer(void *list, void *obj);
 extern void func_02068aa8(void *obj, void *d, int v);
 extern void func_02068c34(void *list, int a, void *d, int b);
-extern int func_02045948(int v);
+extern int Dwc_GetRandomValue(int v);
 extern char data_020ff894[];
 extern char data_020ff8a0[];
 
@@ -33,14 +33,14 @@ int func_0204a278(int arg) {
     int i = 0;
     int k;
     void *obj;
-    for (; i < func_02068c44(((Ctx *)DwcMatch_GetWork())->list); i++) {
-        obj = func_02068c54(((Ctx *)DwcMatch_GetWork())->list, i);
+    for (; i < GsBrowser_GetServerCount(((Ctx *)DwcMatch_GetWork())->list); i++) {
+        obj = GsBrowser_GetServer(((Ctx *)DwcMatch_GetWork())->list, i);
         if (DwcMatch_GetWork()->mode == 0) {
-            d = func_020689ac(obj, data_020ff8a0, 0);
+            d = GsServer_GetIntField(obj, data_020ff8a0, 0);
             found = 0;
             for (k = 1; k <= DwcMatch_GetWork()->count; k++) {
                 if (d == DwcMatch_GetWork()->unkf4[k]) {
-                    func_02068cb0(((Ctx *)DwcMatch_GetWork())->list, obj);
+                    GsBrowser_RemoveServer(((Ctx *)DwcMatch_GetWork())->list, obj);
                     found = 1;
                     i--;
                     break;
@@ -53,19 +53,19 @@ int func_0204a278(int arg) {
             int v = p->cb(i, DwcMatch_GetWork()->unk470);
             if (v > 0) {
                 if (v > 0x7fffff) v = 0x7fffff;
-                func_02068aa8(obj, data_020ff894, func_02045948(0x100) | (v << 8));
+                func_02068aa8(obj, data_020ff894, Dwc_GetRandomValue(0x100) | (v << 8));
             } else {
-                func_02068cb0(((Ctx *)DwcMatch_GetWork())->list, obj);
+                GsBrowser_RemoveServer(((Ctx *)DwcMatch_GetWork())->list, obj);
                 flag = 1;
                 i--;
             }
         } else {
-            func_02068aa8(obj, data_020ff894, func_02045948(0x80));
+            func_02068aa8(obj, data_020ff894, Dwc_GetRandomValue(0x80));
         }
     }
-    if (arg != 0 && func_02068c44(((Ctx *)DwcMatch_GetWork())->list) != 0) {
+    if (arg != 0 && GsBrowser_GetServerCount(((Ctx *)DwcMatch_GetWork())->list) != 0) {
         func_02068c34(((Ctx *)DwcMatch_GetWork())->list, 0, data_020ff894, 0);
     }
-    if (flag != 0 && func_02068c44(((Ctx *)DwcMatch_GetWork())->list) == 0) return 0;
+    if (flag != 0 && GsBrowser_GetServerCount(((Ctx *)DwcMatch_GetWork())->list) == 0) return 0;
     return 1;
 }

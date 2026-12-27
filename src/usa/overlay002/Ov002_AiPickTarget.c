@@ -1,152 +1,248 @@
-#include "../game/ov002_duel.h"
-
-typedef int (*Predicate)(int,int,int);
+#include "../game/ov002_ai.h"
+#include "game/ov002_ai_cards.h"
 
 extern char data_ov002_022cf098[];
-extern int data_ov002_022cd444;
 
-extern int func_ov002_0229038c(Predicate fn);
-extern void func_ov002_0225968c(int,int,int,int);
-extern void func_ov002_0225974c(void);
-extern int func_ov002_0227c588(int,int,int);
+extern int Ov002_AiGetTargetMask(Ov002AiFilter filter);
+extern void Ov002_RecordSelectedAction(int player, int area, int index, int action);
+extern void Ov002_ClearSelectionAction(void);
+extern int func_ov002_0227c588(int player, int priority, int id);
 extern int Card_GetDeckLimit(int id);
-extern int func_ov002_02281494(int,int);
+extern int func_ov002_02281494(int id, int excludeConditional);
 /* The unsigned division helper returns the remainder in the high word. */
 extern unsigned long long _u32_div_f(u32, u32);
-extern u32 Ov002_Random(u32);
-extern int func_ov002_0228c754(int,u32,int (*)(int,int));
-extern int func_ov002_0228c814(int,Predicate,int (*)(int,int));
-extern int func_ov002_0228c8ac(int,int (*)(int,int,unsigned int),int,int);
-extern int func_ov002_0228ca38(int,u32);
-extern int func_ov002_0228ccb0(int,u32,int);
-extern int func_ov002_0228ce84(int,u32);
-extern int func_ov002_0228cf9c(int,u32,int);
-extern int func_ov002_0228d434(int,Predicate,int,int);
-extern int func_ov002_0228d84c(int,int);
-extern int func_ov002_0228d9ac(int,int);
-extern int func_ov002_0228dc18(int,int);
-extern void func_ov002_0228dd24(void *, int);
-extern int func_ov002_0228dd9c(int,int);
-extern int func_ov002_0228dddc(int,int);
+extern u32 Ov002_Random(u32 upperBound);
+extern int Ov002_AiPickSlotByScore(int player, u32 mask, Ov002AiScore scoreSlot);
+extern int Ov002_AiPickHandCardByScore(int player, Ov002AiFilter filter, Ov002AiScore score);
+extern int Ov002_AiPickHandCardByStats(int player, Ov002AiFilter filter, int attackOrder,
+        int defenceOrder);
+extern int Ov002_AiPickRandomSlot(int player, u32 mask);
+extern int func_ov002_0228ccb0(int player, u32 mask, int excludeConditional);
+extern int Ov002_AiPickWeakNonPrioritySlot(int player, u32 mask);
+extern int func_ov002_0228cf9c(int player, u32 mask, int limitTo1400);
+extern int Ov002_AiPickDiscard(int player, Ov002AiFilter filter, int flag, int excludeFallback);
+extern int Ov002_AiScoreCreatureSwapTarget(int player, int slotIndex);
+extern int Ov002_AiScorePatricianTarget(int player, int slotIndex);
+extern int Ov002_AiScoreLowAttackSlot(int player, int slotIndex);
+extern void Ov002_AiCountInfernoRecklessSummonChoices(void *player, int slotIndex);
+extern int Ov002_AiScoreByHandLevel(int player, int handIndex);
+extern int Ov002_AiScoreOpposingHandCard(int player, int handIndex);
 extern int Ov002_CountFaceUpCardsOf(int player, int id);
-extern int Ov002_CountInHand(int,int);
-extern int Ov002_FindInHandById(int,int);
-void Ov002_AiPickTarget(int player,int kind,int (*callback)()) {
- int id;
- u32 mask;
- int slot,other;
- data_ov002_022cd444=player;
- data_ov002_022cf08c.selectionPlayer=player;
- mask=func_ov002_0229038c(callback);
- switch(kind) {
- case 1:
-  other=1-player;
-  slot=func_ov002_0228ccb0(other,mask,0);
-  if(slot>=0) { func_ov002_0225968c(other,slot,0,11); return; }
-  slot=func_ov002_0228cf9c(player,mask,0);
-  if(slot>=0) { func_ov002_0225968c(player,slot,0,11); return; }
-  break;
- case 2: case 0x15dc: case 0x16d3: case 0x1888:
-  slot=func_ov002_0228d434(player,callback,1,0);
-  if(slot>=0) { func_ov002_0225968c(player,11,slot,11); return; }
-  break;
- case 3:
-  slot=func_ov002_0228d434(player,callback,0,0);
-  if(slot>=0) { func_ov002_0225968c(player,11,slot,11); return; }
-  break;
- case 0x139c:
-  slot=func_ov002_0228c754(player,mask,func_ov002_0228d9ac);
-  if(slot>=0) { func_ov002_0225968c(player,slot,0,11); return; }
-  break;
- case 0x1544: case 0x15f3:
-  other=1-player;
-  slot=func_ov002_0228ccb0(other,mask,1);
-  if(slot>=0) { func_ov002_0225968c(other,slot,0,11); return; }
-  slot=func_ov002_0228ce84(player,mask);
-  if(slot>=0) { func_ov002_0225968c(player,slot,0,11); return; }
-  break;
- case 0x142a:
-  slot=func_ov002_0228c754(player,mask,func_ov002_0228d84c);
-  if(slot>=0) { func_ov002_0225968c(player,slot,0,11); return; }
-  slot=func_ov002_0228ce84(player,mask);
-  if(slot>=0) { func_ov002_0225968c(player,slot,0,11); return; }
-  break;
- case 0x12dc:
-  other=1-player;
-  slot=func_ov002_0228ccb0(other,mask,0);
-  if(slot>=0) { func_ov002_0225968c(other,slot,0,11); return; }
-  slot=func_ov002_0228c754(player,mask,func_ov002_0228dc18);
-  if(slot>=0) { func_ov002_0225968c(player,slot,0,11); return; }
-  break;
- case 0x1578: case 0x16df: case 0x1764:
-  other=1-player;
-  slot=func_ov002_0228ccb0(other,mask,0);
-  if(slot>=0) { func_ov002_0225968c(other,slot,0,11); return; }
-  slot=func_ov002_0228ce84(player,mask);
-  if(slot>=0) { func_ov002_0225968c(player,slot,0,11); return; }
-  break;
- case 0x15e8: case 0x18d9:
-  slot=func_ov002_0228c814(player,callback,func_ov002_0228dd9c);
-  if(slot>=0) { func_ov002_0225968c(player,11,slot,11); return; }
-  break;
- case 0x1678: case 0x1889:
-  slot=func_ov002_0228c8ac(player,callback,1,1);
-  if(slot>=0) { func_ov002_0225968c(player,11,slot,11); return; }
-  break;
- case 0x1324: case 0x132b: case 0x1462: case 0x14ab: case 0x14e8:
- case 0x1509: case 0x150d: case 0x1546: case 0x1928: case 0x1a70:
-  other=1-player;
-  slot=func_ov002_0228c814(other,callback,func_ov002_0228dddc);
-  if(slot>=0) { func_ov002_0225968c(other,11,slot,11); return; }
-  break;
- case 0x198d:
-  {
-   Ov002CardWord *card;
-   Ov002Player *state;
-   u32 offset=(player&1)*0x868;
-   u32 i=0;
-   if(i<*(u32 *)(data_ov002_022cf098+offset)) {
-    state=&data_ov002_022cf08c.players[player&1];
-    card=state->hand;
-    do {
-     id=card->id;
-     if(func_ov002_0227c588(player,1,id & 0xffff)==0 && Card_GetDeckLimit(id)>=3 && func_ov002_02281494(id,0)==0) {
-      func_ov002_0225968c(player,11,i,11); return;
-     }
-     i++; card++;
-    } while(i<state->handCount);
-   }
-   func_ov002_0225974c(); return;
-  }
- case 0x198e: { union { void (*effect)(void *, int); int (*score)(int,int); } cb; cb.effect=func_ov002_0228dd24;
-  slot=func_ov002_0228c754(player,mask,cb.score);
-  if(slot>=0) { func_ov002_0225968c(player,slot,0,11); return; }
-  break;
- } case 0x1a31:
-  slot=func_ov002_0228c814(player,callback,func_ov002_0228dd9c);
-  if(Ov002_CountFaceUpCardsOf(player,0x190b)) slot=Ov002_CountInHand(player,0x1917);
-  if(Ov002_CountFaceUpCardsOf(player,0x160a)) slot=Ov002_FindInHandById(player,0x1620);
-  if(slot>=0 && callback(player,11,slot)) { func_ov002_0225968c(player,11,slot,11); return; }
-  break;
- }
- {
-  int pass;
-  for(pass=0;pass<2;pass++) {
-   u32 i;
-   Ov002Player *state;
-   int side=player^(pass==0);
-   state=&data_ov002_022cf08c.players[side&1];
-   u32 index=Ov002_Random(state->handCount);
-   for(i=0;i<state->handCount;i++) {
-    index=_u32_div_f(index+1,((Ov002Player *)state)->handCount) >> 32;
-    if(callback(side,11,index)) { func_ov002_0225968c(side,11,index,11); return; }
-   }
-  }
- }
- other=1-player;
- slot=func_ov002_0228ca38(other,mask);
- if(slot>=0) { func_ov002_0225968c(other,slot,0,11); return; }
- slot=func_ov002_0228ca38(player,mask);
- if(slot<0) return;
- func_ov002_0225968c(player,slot,0,11);
+extern int Ov002_CountInHand(int, int);
+extern int Ov002_FindInHandById(int player, int);
+typedef union {
+    void (*effect)(void *, int);
+    Ov002AiScore score;
+} ScoreCallback;
+
+/* The caller passes either a selection kind or a card ID. */
+
+void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter) {
+    int id;
+    u32 mask;
+    int slotOrIndex, opponent;
+
+    AI_STATE.player = player;
+    DUEL.selectionPlayer = player;
+    mask = Ov002_AiGetTargetMask(filter);
+    switch (policy) {
+    case 1:
+        opponent = 1 - player;
+        slotOrIndex = func_ov002_0228ccb0(opponent, mask, 0);
+        if (slotOrIndex >= 0) {
+            Ov002_RecordSelectedAction(opponent, slotOrIndex, 0, AI_TARGET_ACTION);
+            return;
+        }
+        slotOrIndex = func_ov002_0228cf9c(player, mask, 0);
+        if (slotOrIndex >= 0) {
+            Ov002_RecordSelectedAction(player, slotOrIndex, 0, AI_TARGET_ACTION);
+            return;
+        }
+        break;
+    case 2:
+    case 0x15dc:
+    case D_D_DESIGNATOR:
+    case GOOD_GOBLIN_HOUSEKEEPING:
+        slotOrIndex = Ov002_AiPickDiscard(player, filter, 1, 0);
+        if (slotOrIndex >= 0) {
+            Ov002_RecordSelectedAction(player, HAND, slotOrIndex, AI_TARGET_ACTION);
+            return;
+        }
+        break;
+    case 3:
+        slotOrIndex = Ov002_AiPickDiscard(player, filter, 0, 0);
+        if (slotOrIndex >= 0) {
+            Ov002_RecordSelectedAction(player, HAND, slotOrIndex, AI_TARGET_ACTION);
+            return;
+        }
+        break;
+    case PATRICIAN_OF_DARKNESS:
+        slotOrIndex = Ov002_AiPickSlotByScore(player, mask, Ov002_AiScorePatricianTarget);
+        if (slotOrIndex >= 0) {
+            Ov002_RecordSelectedAction(player, slotOrIndex, 0, AI_TARGET_ACTION);
+            return;
+        }
+        break;
+    case DARK_COFFIN:
+    case PINEAPPLE_BLAST:
+        opponent = 1 - player;
+        slotOrIndex = func_ov002_0228ccb0(opponent, mask, 1);
+        if (slotOrIndex >= 0) {
+            Ov002_RecordSelectedAction(opponent, slotOrIndex, 0, AI_TARGET_ACTION);
+            return;
+        }
+        slotOrIndex = Ov002_AiPickWeakNonPrioritySlot(player, mask);
+        if (slotOrIndex >= 0) {
+            Ov002_RecordSelectedAction(player, slotOrIndex, 0, AI_TARGET_ACTION);
+            return;
+        }
+        break;
+    case CREATURE_SWAP:
+        slotOrIndex = Ov002_AiPickSlotByScore(player, mask, Ov002_AiScoreCreatureSwapTarget);
+        if (slotOrIndex >= 0) {
+            Ov002_RecordSelectedAction(player, slotOrIndex, 0, AI_TARGET_ACTION);
+            return;
+        }
+        slotOrIndex = Ov002_AiPickWeakNonPrioritySlot(player, mask);
+        if (slotOrIndex >= 0) {
+            Ov002_RecordSelectedAction(player, slotOrIndex, 0, AI_TARGET_ACTION);
+            return;
+        }
+        break;
+    case ECTOPLASMER:
+        opponent = 1 - player;
+        slotOrIndex = func_ov002_0228ccb0(opponent, mask, 0);
+        if (slotOrIndex >= 0) {
+            Ov002_RecordSelectedAction(opponent, slotOrIndex, 0, AI_TARGET_ACTION);
+            return;
+        }
+        slotOrIndex = Ov002_AiPickSlotByScore(player, mask, Ov002_AiScoreLowAttackSlot);
+        if (slotOrIndex >= 0) {
+            Ov002_RecordSelectedAction(player, slotOrIndex, 0, AI_TARGET_ACTION);
+            return;
+        }
+        break;
+    case LAVA_GOLEM:
+    case SPATIAL_COLLAPSE:
+    case LIGHT_OF_JUDGMENT:
+        opponent = 1 - player;
+        slotOrIndex = func_ov002_0228ccb0(opponent, mask, 0);
+        if (slotOrIndex >= 0) {
+            Ov002_RecordSelectedAction(opponent, slotOrIndex, 0, AI_TARGET_ACTION);
+            return;
+        }
+        slotOrIndex = Ov002_AiPickWeakNonPrioritySlot(player, mask);
+        if (slotOrIndex >= 0) {
+            Ov002_RecordSelectedAction(player, slotOrIndex, 0, AI_TARGET_ACTION);
+            return;
+        }
+        break;
+    case ANTE:
+    case LEVEL_CONVERSION_LAB:
+        slotOrIndex = Ov002_AiPickHandCardByScore(player, filter, Ov002_AiScoreByHandLevel);
+        if (slotOrIndex >= 0) {
+            Ov002_RecordSelectedAction(player, HAND, slotOrIndex, AI_TARGET_ACTION);
+            return;
+        }
+        break;
+    case MAGICAL_DIMENSION:
+    case BEAST_SOUL_SWAP:
+        slotOrIndex = Ov002_AiPickHandCardByStats(player, filter, 1, 1);
+        if (slotOrIndex >= 0) {
+            Ov002_RecordSelectedAction(player, HAND, slotOrIndex, AI_TARGET_ACTION);
+            return;
+        }
+        break;
+    case CONFISCATION:
+    case THE_FORCEFUL_SENTRY:
+    case EXCHANGE:
+    case 0x14ab:
+    case DRAGGED_DOWN_INTO_THE_GRAVE:
+    case FENGSHENG_MIRROR:
+    case SMOKE_GRENADE_OF_THE_THIEF:
+    case TRAP_DUSTSHOOT:
+    case SPIRITUAL_WATER_ART_AOI:
+    case NEO_SPACIAN_AQUA_DOLPHIN:
+        opponent = 1 - player;
+        slotOrIndex = Ov002_AiPickHandCardByScore(opponent, filter, Ov002_AiScoreOpposingHandCard);
+        if (slotOrIndex >= 0) {
+            Ov002_RecordSelectedAction(opponent, HAND, slotOrIndex, AI_TARGET_ACTION);
+            return;
+        }
+        break;
+    case MAGICAL_MALLET: {
+        Ov002CardWord *card;
+        Ov002Player *state;
+        u32 offset = (player & 1) * sizeof(Ov002Player);
+        u32 i = 0;
+        if (i < *(u32 *)(data_ov002_022cf098 + offset)) {
+            state = &DUEL.players[player & 1];
+            card = state->hand;
+            do {
+                id = card->id;
+                if (func_ov002_0227c588(player, 1, id & 0xffff) == 0 &&
+                        Card_GetDeckLimit(id) >= 3 && func_ov002_02281494(id, 0) == 0) {
+                    Ov002_RecordSelectedAction(player, HAND, i, AI_TARGET_ACTION);
+                    return;
+                }
+                i++;
+                card++;
+            } while (i < state->handCount);
+        }
+        Ov002_ClearSelectionAction();
+        return;
+    }
+    case INFERNO_RECKLESS_SUMMON: {
+        ScoreCallback cb;
+        cb.effect = Ov002_AiCountInfernoRecklessSummonChoices;
+        slotOrIndex = Ov002_AiPickSlotByScore(player, mask, cb.score);
+        if (slotOrIndex >= 0) {
+            Ov002_RecordSelectedAction(player, slotOrIndex, 0, AI_TARGET_ACTION);
+            return;
+        }
+        break;
+    }
+    case CELESTIAL_TRANSFORMATION:
+        slotOrIndex = Ov002_AiPickHandCardByScore(player, filter, Ov002_AiScoreByHandLevel);
+        if (Ov002_CountFaceUpCardsOf(player, SOITSU)) {
+            /* This branch uses a count as an index. The Aitsu branch searches instead. */
+            slotOrIndex = Ov002_CountInHand(player, DOITSU);
+        }
+        if (Ov002_CountFaceUpCardsOf(player, AITSU)) {
+            slotOrIndex = Ov002_FindInHandById(player, KOITSU);
+        }
+        if (slotOrIndex >= 0 && filter(player, HAND, slotOrIndex)) {
+            Ov002_RecordSelectedAction(player, HAND, slotOrIndex, AI_TARGET_ACTION);
+            return;
+        }
+        break;
+    }
+    {
+        int pass;
+        for (pass = 0; pass < 2; pass++) {
+            u32 i;
+            Ov002Player *state;
+            int side = player ^ (pass == 0);
+            state = &DUEL.players[side & 1];
+            u32 index = Ov002_Random(state->handCount);
+            for (i = 0; i < state->handCount; i++) {
+                index = _u32_div_f(index + 1, ((Ov002Player *)state)->handCount) >> 32;
+                if (filter(side, HAND, index)) {
+                    Ov002_RecordSelectedAction(side, HAND, index, AI_TARGET_ACTION);
+                    return;
+                }
+            }
+        }
+    }
+    opponent = 1 - player;
+    slotOrIndex = Ov002_AiPickRandomSlot(opponent, mask);
+    if (slotOrIndex >= 0) {
+        Ov002_RecordSelectedAction(opponent, slotOrIndex, 0, AI_TARGET_ACTION);
+        return;
+    }
+    slotOrIndex = Ov002_AiPickRandomSlot(player, mask);
+    if (slotOrIndex < 0) {
+        return;
+    }
+    Ov002_RecordSelectedAction(player, slotOrIndex, 0, AI_TARGET_ACTION);
 }

@@ -1,3 +1,5 @@
+#include "game/ov002_areas.h"
+
 struct Slot { unsigned id:13; unsigned flag:1; unsigned unused:8; unsigned category:8; unsigned rest:2; };
 struct Context { char pad[0xc]; unsigned short value; };
 struct State { char pad[0x48c]; struct Context *context; };
@@ -5,12 +7,12 @@ extern struct State data_ov002_022ce1a8;
 extern char data_ov002_022cf08c[];
 struct CountRow { unsigned int count; char pad[0x864]; };
 extern struct CountRow data_ov002_022cf0a0[];
-extern int Card_IsMonster(int x);
+extern int Card_IsMonster(int id);
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetLevel(int id);
 extern int Ov002_GoesToGrave(int arg0);
-extern int func_ov002_021c3304(int a, int b, int c);
-extern void Ov002_AddToCardList(int player, int kind, int idx);
+extern int func_ov002_021c3304(int player, int gravePlayer, int graveIndex);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForVampireGenesis(int player, int unused, int idx) {
     int id;
     int value = data_ov002_022ce1a8.context->value;
@@ -33,7 +35,7 @@ void Ov002_ListCardsForVampireGenesis(int player, int unused, int idx) {
             do {
                 int other = row->id;
                 if (Card_GetType(other) == 2 && (int)Card_GetLevel(other) < id && func_ov002_021c3304(player, player, i) != 0) {
-                    Ov002_AddToCardList(player, 11, idx);
+                    Ov002_AddToCardList(player, HAND, idx);
                     return;
                 }
                 i++;
@@ -50,7 +52,7 @@ void Ov002_ListCardsForVampireGenesis(int player, int unused, int idx) {
             do {
                 int id = row->id;
                 if (Card_IsMonster(id) != 0 && Card_GetType(id) == 2 && (int)Card_GetLevel(id) < value && func_ov002_021c3304(player, player, i) != 0) {
-                    Ov002_AddToCardList(player, 14, i);
+                    Ov002_AddToCardList(player, GRAVE, i);
                 }
                 i++;
                 row++;

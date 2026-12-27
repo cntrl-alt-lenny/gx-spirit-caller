@@ -1,7 +1,7 @@
 #include "ov002_core.h"
 
-extern int Card_IsMonster(int arg1);
-extern int Ov002_GetSlotCardId(int self, int playerRow);
+extern int Card_IsMonster(int id);
+extern int Ov002_GetSlotCardId(int player, int slot);
 
 int Ov002_CountEnabledCardsWithCounter(int self, int arg1, int arg2) {
     int lo;

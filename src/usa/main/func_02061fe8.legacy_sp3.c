@@ -4,8 +4,8 @@
 
 extern int func_02062064(int a0, int a1);
 extern int func_020620a4(int a0, int a1);
-extern int func_020620f0(int a0, int a1);
-extern int func_02062168(int a0, int a1);
+extern int func_020620f0(int a0, int now);
+extern int func_02062168(int a0, int now);
 
 int func_02061fe8(int a0, int a1)
 {

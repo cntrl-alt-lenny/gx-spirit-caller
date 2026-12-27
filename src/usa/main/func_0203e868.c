@@ -8,8 +8,8 @@ typedef struct {
 } Obj0203e8b8;
 
 extern long long _ll_udiv(int lo, int hi, unsigned int c, int d);
-extern int        func_0203e4f0(void *p, int a1);
-extern void       func_0203e384(int a0, int a1, int a2, int a3);
+extern int        func_0203e4f0(void *p, int state);
+extern void       DwcAp_StartSearch(int a0, int a1, int a2, int a3);
 extern char       data_020bed88[];
 extern char       data_020bed90[];
 
@@ -23,7 +23,7 @@ int func_0203e868(Obj0203e8b8 *obj) {
         return func_0203e4f0(obj, 3);
     }
     obj->field_cb0 = OS_GetTick();
-    func_0203e384((int)data_020bed88, (int)data_020bed90, obj->field_d11, 0x200000);
+    DwcAp_StartSearch((int)data_020bed88, (int)data_020bed90, obj->field_d11, 0x200000);
 ret3:
     return 3;
 }

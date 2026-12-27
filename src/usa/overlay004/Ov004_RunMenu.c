@@ -1,4 +1,3 @@
-/* USA: the address at offset 0x3000 in the scene is 0x0220e2a0, 0x260 earlier than in EUR. */
 #include "../game/ov004_core.h"
 
 typedef struct {
@@ -25,7 +24,7 @@ int Ov004_RunMenu(void) {
             Wireless_Search();
             Wireless_SetActivity(LINK_NOTHING);
         } else {
-            func_0201d330();
+            Wireless_RequestStop();
         }
         switch (IsDialogOpen()) {
         case 0:

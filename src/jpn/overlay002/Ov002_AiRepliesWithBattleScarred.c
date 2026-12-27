@@ -1,17 +1,24 @@
-typedef unsigned short u16;
-struct Self { u16 f0; u16 b0 : 1; u16 rest : 15; };
+#include "../game/ov002_ai.h"
+#include "../game/ov002_turn.h"
+#include "game/ov002_decision_cards.h"
 
-extern char data_ov002_022d008c[];
 extern int  Ov002_IsFieldSpell(int id);
-extern int  func_ov002_022575f0(struct Self *self);
-extern int  func_ov002_0228c754(int b0, int p, void *fn);
-extern int  func_ov002_0228dc98(int arg0, int arg1);
+extern int  Ov002_GetFittingSlotsInCurrentMode(Ov002Effect *effect);
+extern int  Ov002_AiPickSlotByScore(int player, int mask, void *scoreSlot);
+extern int  Ov002_AiScoreByStandbyCost(int player, int slotIndex);
 
-int Ov002_AiRepliesWithBattleScarred(struct Self *self) {
-    int p;
-    if (*(int *)(data_ov002_022d008c + 0xcec) != self->b0) return 0;
-    if (*(int *)(data_ov002_022d008c + 0xcf8) != 0) return 0;
-    if (Ov002_IsFieldSpell(0x169f) != 0) return 0;
-    p = func_ov002_022575f0(self);
-    return func_ov002_0228c754(self->b0, p, (void *)func_ov002_0228dc98) >= 0;
+int Ov002_AiRepliesWithBattleScarred(Ov002Effect *effect) {
+    int mask;
+
+    if (TURN.turnPlayer != effect->player) {
+        return 0;
+    }
+    if (TURN.phase != DRAW_PHASE) {
+        return 0;
+    }
+    if (Ov002_IsFieldSpell(PANDEMONIUM) != 0) {
+        return 0;
+    }
+    mask = Ov002_GetFittingSlotsInCurrentMode(effect);
+    return Ov002_AiPickSlotByScore(effect->player, mask, (void *)Ov002_AiScoreByStandbyCost) >= 0;
 }

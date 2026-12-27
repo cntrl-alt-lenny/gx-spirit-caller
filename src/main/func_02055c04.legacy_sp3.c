@@ -5,8 +5,8 @@ typedef struct {
     int x1d8;
 } Conn;
 
-extern void Gpi_SetErrorString(void *p, char *msg);
-extern int func_0205a18c(Conn **pp, int command, char *value);
+extern void Gpi_SetErrorString(void *context, char *message);
+extern int Gpi_SetProfileTextField(Conn **self, int key, char *value);
 extern char data_020ffc10[];
 
 int func_02055c04(Conn **pp, int command, char *value) {
@@ -21,5 +21,5 @@ int func_02055c04(Conn **pp, int command, char *value) {
         Gpi_SetErrorString(pp, data_020ffc10);
         return 2;
     }
-    return func_0205a18c(pp, command, value);
+    return Gpi_SetProfileTextField(pp, command, value);
 }

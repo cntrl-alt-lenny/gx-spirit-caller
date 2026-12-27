@@ -7,10 +7,10 @@ typedef struct {
     unsigned short h10;
     unsigned short h12;
 } Hdr;
-extern int calc_checksum(unsigned char *p, int len);
-extern int valid_IP(int a, int b);
-extern void process_icmp_reply(Hdr *h, unsigned char *p, int len);
-extern void reply_icmp(Hdr *h, unsigned char *p, int len);
+extern int calc_checksum(unsigned char *data, int size);
+extern int valid_IP(int source, int destination);
+extern void process_icmp_reply(Hdr *header, unsigned char *packet, int size);
+extern void reply_icmp(Hdr *self, unsigned char *out, int length);
 
 static inline unsigned short Swap16(int value) { return (value >> 8) | (value << 8); }
 

@@ -1,14 +1,16 @@
-/* Ov002_QueueRemoveSlotEffect: when Ov002_SlotHasEffect(arg0, arg1, arg2) holds, post a 0x37
- * event via Ov002_QueueCommand (high bit from arg0, arg1 byte | 0x100, arg2, arg3). */
+#include "game/ov002_command_ids.h"
+
 typedef unsigned short u16;
 
-extern int Ov002_SlotHasEffect(int a, int b, int c);
-extern void Ov002_QueueCommand(u16 a, u16 b, u16 c, u16 d);
+extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
+extern void Ov002_QueueCommand(u16 command, u16 b, u16 c, u16 d);
 
-void Ov002_QueueRemoveSlotEffect(int arg0, int arg1, int arg2, int arg3) {
-    int v;
-    if (Ov002_SlotHasEffect(arg0, arg1, arg2) == 0)
+void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all) {
+    int playerBit;
+    if (Ov002_SlotHasEffect(player, slot, effect) == 0) {
         return;
-    v = (arg0 != 0) ? 0x8000 : 0;
-    Ov002_QueueCommand((u16)(v | 0x37), (u16)((arg1 & 0xFF) | 0x100), (u16)arg2, (u16)arg3);
+    }
+    playerBit = (player != 0) ? DUEL_CMD_PLAYER_BIT : 0;
+    Ov002_QueueCommand((u16)(playerBit | DUEL_CMD_REMOVE_SLOT_EFFECT), (u16)((slot & 0xFF) | 0x100),
+            (u16)effect, (u16)all);
 }

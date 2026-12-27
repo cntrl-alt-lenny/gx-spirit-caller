@@ -1,11 +1,12 @@
+#include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
 
 extern unsigned int Card_GetType(int id);
 extern int Card_GetDefenceOrUnknown(int id);
-extern int Card_IsMonster(int x);
-extern int Ov002_SlotHasEffectValue(int a,int b,int c,int d);
+extern int Card_IsMonster(int id);
+extern int Ov002_SlotHasEffectValue(int side,int slot,int effectId,int value);
 extern int func_ov002_021ca360(int a,int b);
-extern void Ov002_AddToCardList(int a,int b,int c);
+extern void Ov002_AddToCardList(int player,int area,int sourceIndex);
 
 void Ov002_ListCardsForPyramidTurtle(int player, int card, int unused2) {
  int side=player&1;
@@ -17,8 +18,8 @@ void Ov002_ListCardsForPyramidTurtle(int player, int card, int unused2) {
   do {
    id=p->id;
    if (Card_IsMonster(id)!=0 && Card_GetDefenceOrUnknown(id)<=0x7d0 && Card_GetType(id)==Card_GetType(card) && func_ov002_021ca360(player,id)!=0) {
-    if (Ov002_SlotHasEffectValue(player,11,0x12a1,p->index*2+p->player)==0) {
-     Ov002_AddToCardList(player,13,i);
+    if (Ov002_SlotHasEffectValue(player,PLAYER_EFFECTS,0x12a1,p->index*2+p->player)==0) {
+     Ov002_AddToCardList(player,DECK,i);
     }
    }
    i++;

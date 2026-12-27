@@ -33,7 +33,7 @@ typedef struct {
     CellBank *cellBank;
     u16 colours[2][BG_COLOURS];     /* 0x884: of the backgrounds, as in the files */
     u16 shownColours[2][BG_COLOURS];    /* 0xc84 */
-    int cells[MESSAGE_LETTERS];     /* 0x1084 */
+    void *cells[MESSAGE_LETTERS];     /* 0x1084 */
     int growLengths[MESSAGE_LETTERS];   /* 0x10b8: frames, 0 for a space */
     int arrivals[MESSAGE_LETTERS];  /* 0x10ec: when each letter has its full size */
     u16 letterColours[16];          /* 0x1120 */
@@ -95,7 +95,7 @@ extern void Ov022_VBlank(void);
  * If colours is not 0, it gets a copy of the palette. */
 extern void Ov022_LoadBackground(int file, int layer, int useSlot2, u16 *colours);
 extern void Ov022_SetBackgroundSaturation(int saturation);
-extern int Ov022_AddCellSprites(SpriteManager *manager, Sprite **out, int cell, int x, int y,
+extern int Ov022_AddCellSprites(SpriteManager *manager, Sprite **out, const void *cell, int x, int y,
     int affine);
 
 /* Colours. For the last two, countAndChange has the number of colours in the lower half and

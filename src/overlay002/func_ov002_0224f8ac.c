@@ -1,6 +1,7 @@
+#include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
 
-extern void Ov002_AddToCardList(u32 a, u32 b, u32 c);
+extern void Ov002_AddToCardList(u32 player, u32 area, u32 sourceIndex);
 
 void func_ov002_0224f8ac(int argArg, int unused1, int unused2)
 {
@@ -10,7 +11,7 @@ void func_ov002_0224f8ac(int argArg, int unused1, int unused2)
 
     if (i < data_ov002_022cf16c.players[idx].graveCount) {
         do {
-            Ov002_AddToCardList(arg, 0xe, i);
+            Ov002_AddToCardList(arg, GRAVE, i);
             i++;
         } while (i < data_ov002_022cf16c.players[idx].graveCount);
     }

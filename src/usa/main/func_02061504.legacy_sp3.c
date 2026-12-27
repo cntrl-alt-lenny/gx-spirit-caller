@@ -13,7 +13,7 @@ struct Obj02061578 {
 extern char data_021013fc[];
 extern char data_02101404[];
 extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
-extern void func_02064a2c(Obj02061578 *self);
+extern void Gt2_FreeSocket(Obj02061578 *self);
 
 int func_02061504(Obj02061578 *self, int a, int b, void *c, int d, int *out) {
     *out = 0;
@@ -34,7 +34,7 @@ int func_02061504(Obj02061578 *self, int a, int b, void *c, int d, int *out) {
     *out = self->f30(self, a, b, c, d);
     self->f1c -= 1;
     if (self->f14 != 0 && self->f1c == 0) {
-        func_02064a2c(self);
+        Gt2_FreeSocket(self);
         return 0;
     }
     return 1;

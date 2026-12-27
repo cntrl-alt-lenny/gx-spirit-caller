@@ -1,4 +1,4 @@
-extern int Ov002_CanMoveSlotByEffect(int a, int b, int c, int d, int e);
+extern int Ov002_CanMoveSlotByEffect(int a, int player, int slot, int mode, int check);
 
 unsigned int Ov002_FilterMovableSlots(int a, unsigned int mask, int b, int c)
 {

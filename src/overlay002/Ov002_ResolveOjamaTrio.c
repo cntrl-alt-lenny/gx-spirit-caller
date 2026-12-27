@@ -3,11 +3,12 @@ struct State { char pad[0x5a8]; int state; unsigned int count; };
 struct Slot { unsigned int id:13; unsigned int rest:19; };
 extern struct State data_ov002_022ce288;
 extern unsigned int data_ov002_022be154[];
-extern int Ov002_CanActivateEffect(void *p, void *q);
+extern int Ov002_CanActivateEffect(void *effect, void *context);
 extern int func_ov002_021ca3f0(int arg0, int arg1);
 extern void func_ov002_021e2b3c(void);
 extern void func_ov002_021e2c5c(void);
-extern void func_ov002_0227ac64(int a, void *b, int c, int d, unsigned int e);
+extern void func_ov002_0227ac64(int player, void *card, int faceUp, int position,
+        unsigned int sourceAndFlags);
 int Ov002_ResolveOjamaTrio(struct Self *self, void *q) {
 
     int result;

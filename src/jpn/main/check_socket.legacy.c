@@ -1,10 +1,4 @@
-/* check_socket: 4-stage AND-chain guard, each stage recorded into its own
- * pre-zeroed flag and only evaluated if the previous stage's flag was set.
- * Stage 1: a2->byte8 isn't 0xa or 0xb. Stage 2: a2->half_a matches
- * byteswap16(a1->half_2). Stage 3: a2->half_18 matches
- * byteswap16(a1->half_0). Stage 4 (result): a2->word_1c matches the two
- * byte-swapped halfwords from a0 packed into one 32-bit value. */
-
+/* Stop checking the socket as soon as one test fails. */
 typedef struct {
     unsigned short half_0;
     unsigned short half_2;
@@ -27,31 +21,31 @@ typedef struct {
     unsigned short half_e;
 } A0_02072544_t;
 
-int check_socket(A0_02072544_t *a0, A1_02072544_t *a1, A2_02072544_t *a2) {
+int check_socket(A0_02072544_t *header, A1_02072544_t *packet, A2_02072544_t *connection) {
     int result = 0;
     int stage3 = 0;
     int stage2 = 0;
     int stage1 = 0;
 
-    if (a2->byte8 != 0xa && a2->byte8 != 0xb) {
+    if (connection->byte8 != 0xa && connection->byte8 != 0xb) {
         stage1 = 1;
     }
     if (stage1 != 0) {
-        unsigned short h2 = a1->half_2;
-        if (a2->half_a == (unsigned short)((h2 >> 8) | (h2 << 8))) {
+        unsigned short h2 = packet->half_2;
+        if (connection->half_a == (unsigned short)((h2 >> 8) | (h2 << 8))) {
             stage2 = 1;
         }
     }
     if (stage2 != 0) {
-        unsigned short h0 = a1->half_0;
-        if (a2->half_18 == (unsigned short)((h0 >> 8) | (h0 << 8))) {
+        unsigned short h0 = packet->half_0;
+        if (connection->half_18 == (unsigned short)((h0 >> 8) | (h0 << 8))) {
             stage3 = 1;
         }
     }
     if (stage3 != 0) {
-        unsigned short c = a0->half_c;
-        unsigned short e = a0->half_e;
-        if (a2->word_1c ==
+        unsigned short c = header->half_c;
+        unsigned short e = header->half_e;
+        if (connection->word_1c ==
             (((unsigned int)(unsigned short)((c >> 8) | (c << 8)) << 16) |
              (unsigned short)((e >> 8) | (e << 8)))) {
             result = 1;

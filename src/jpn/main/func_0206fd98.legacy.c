@@ -32,7 +32,7 @@ extern void reset_network_vars(int arg);
 extern void send_arprequest(unsigned int ip);
 extern void CPSi_SslPeriodical(int now);
 extern void dhcp_release_server(void);
-void func_0206fd98(void) {
+void CPS_RunNetworkMaintenance(void) {
     unsigned int countdown;
     int state, arp, first;
     u32 now;

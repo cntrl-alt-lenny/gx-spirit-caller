@@ -1,9 +1,9 @@
-extern int is_multicast(int a4);
-extern int get_targetip(int a4);
-extern int inq_arpcache(int);
-extern int arprequest(int a4);
+extern int is_multicast(int address);
+extern int get_targetip(int address);
+extern int inq_arpcache(int address);
+extern int arprequest(int value);
 extern void func_02094688(void *dst, void *src, int n);
-extern void send_packet(void *p1, void *p2, int a2, int a3);
+extern void send_packet(void *packet, void *size, int extra, int extraSize);
 
 extern char data_0219ef2c[];
 

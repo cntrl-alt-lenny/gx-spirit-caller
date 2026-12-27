@@ -1,24 +1,24 @@
-extern void SetFirstObject(char *, char *);
+extern void SetFirstObject(char *list, char *object);
 
-void NNS_FndAppendListObject(char *r0, char *r1) {
+void NNS_FndAppendListObject(char *list, char *object) {
     unsigned short off;
     char *oldTail;
 
-    if (*(int *)r0 == 0) {
-        SetFirstObject(r0, r1);
+    if (*(int *)list == 0) {
+        SetFirstObject(list, object);
         return;
     }
 
-    off = *(unsigned short *)(r0 + 0xa);
-    oldTail = *(char **)(r0 + 0x4);
-    *(int *)(r1 + off) = (int)oldTail;
-    *(int *)(r1 + off + 4) = 0;
+    off = *(unsigned short *)(list + 0xa);
+    oldTail = *(char **)(list + 0x4);
+    *(int *)(object + off) = (int)oldTail;
+    *(int *)(object + off + 4) = 0;
 
-    off = *(unsigned short *)(r0 + 0xa);
-    oldTail = *(char **)(r0 + 0x4);
-    *(int *)(oldTail + off + 4) = (int)r1;
+    off = *(unsigned short *)(list + 0xa);
+    oldTail = *(char **)(list + 0x4);
+    *(int *)(oldTail + off + 4) = (int)object;
 
-    *(int *)(r0 + 4) = (int)r1;
+    *(int *)(list + 4) = (int)object;
 
-    *(unsigned short *)(r0 + 0x8) += 1;
+    *(unsigned short *)(list + 0x8) += 1;
 }

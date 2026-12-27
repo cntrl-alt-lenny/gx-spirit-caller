@@ -15,6 +15,6 @@ typedef struct {
     u8 unk17;
 } CardMonster;                      /* 0x18 bytes */
 extern CardMonster data_020c95b4[];
-extern int func_0202bc5c(int card);             /* the card whose line this one shares */
+extern int func_0202bc5c(int value);             /* the card whose line this one shares */
 
 #endif

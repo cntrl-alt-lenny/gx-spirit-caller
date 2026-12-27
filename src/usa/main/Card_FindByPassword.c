@@ -1,25 +1,26 @@
 extern char data_020c69a8[];
 extern int gCardTableLength;
-extern int *File_Load(void *a, int b, int c);
-extern int Card_GetId(int i);
-extern void Task_InvokeLocked(void *p);
+extern int *File_Load(void *path, int alignment, int group);
+extern int Card_GetId(int index);
+extern void Task_InvokeLocked(void *block);
 
-int Card_FindByPassword(int key) {
-    int r = -1;
-    int *tab;
+int Card_FindByPassword(int password) {
+    int card = -1;
+    int *passwords;
     int i;
-    if (key == 0) {
-        return r;
+
+    if (password == 0) {
+        return card;
     }
-    tab = File_Load(data_020c69a8, 4, 0);
+    passwords = File_Load(data_020c69a8, 4, 0);
     for (i = 1; i < gCardTableLength; i++) {
-        if (key == tab[i]) {
-            r = Card_GetId(i);
+        if (password == passwords[i]) {
+            card = Card_GetId(i);
             break;
         }
     }
-    if (tab != 0) {
-        Task_InvokeLocked(tab);
+    if (passwords != 0) {
+        Task_InvokeLocked(passwords);
     }
-    return r;
+    return card;
 }

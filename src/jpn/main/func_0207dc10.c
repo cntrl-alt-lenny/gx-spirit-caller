@@ -3,7 +3,7 @@
  *   mov r0, r4; bl FS_ReleaseArchiveName; mov r0, #1; pop
  */
 
-extern int FS_UnloadArchive(void *self);
+extern int FS_UnloadArchive(void *dev);
 extern void FS_ReleaseArchiveName(void *self);
 
 int func_0207dc10(void *self) {

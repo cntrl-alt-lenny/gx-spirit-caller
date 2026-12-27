@@ -22,7 +22,7 @@ extern int  func_02064364(Obj *self);                     /* 1-arg view */
 extern int  func_02060f68(void *a, void *b);
 extern void *func_02060fa4(void *dst, void *src);
 extern int  func_02062c00(Obj *self, void *buf, void *p, int q);
-extern void GsMem_Free(void *p);
+extern void GsMem_Free(void *block);
 
 int func_02063f70(Obj *self, void *a, int count) {
     int loc[9];                       /* 0x24-byte scratch at sp */

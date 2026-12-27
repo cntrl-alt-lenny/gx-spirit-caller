@@ -1,54 +1,48 @@
+#include "../game/script_state.h"
+
 typedef struct Camera Camera;
 typedef struct Obj Obj;
 typedef struct Obj02025880 Obj02025880;
 extern void func_0208e7a8(void);
-extern int func_02024508(void);
-extern int func_02023a14(Camera *p);
-extern int func_02024280(Obj *o);
-extern int func_02025624(Obj02025880 *o);
-extern int func_020276e4(void *o);
-extern int func_020291b0(Obj *o);
-extern int func_0202a6c4(Obj *o);
-extern int func_02028700(void);
+extern int Script_ResetModelDrawCounter(void);
+extern int Script_ApplyCamera(Camera *p);
+extern int Script_ApplyLights(Obj *o);
+extern int Script_DrawModel(Obj02025880 *o);
+extern int Script_DrawBackground(void *o);
+extern int Script_DrawSprite(Obj *object);
+extern int Script_ApplyEffect(Obj *o);
+extern int Script_SendSpriteLists(void);
 extern int func_02021bd4(void);
-typedef struct { unsigned kind; void *value; unsigned arg; } Entry;
-typedef struct {
-    unsigned disabled:1;
-    unsigned rest:31;
-    int active;
-    char pad[12];
-    int count;
-    Entry entries[128];
-} Record;
-typedef struct { int unknown; int index; char pad[0x2c]; Record records[8]; } State;
-int Script_DrawAll(State *s) {
-    Record *r;
+
+int Script_DrawAll(ScriptPlayer *player) {
+    Script *script;
     int i;
-    Entry *e;
+    ScriptEntry *entry;
+
     func_0208e7a8();
-    func_02024508();
-    for (s->index = 0; s->index < 8; s->index++) {
-        r = &s->records[s->index];
-        if (r->active != 0 && !r->disabled) {
+    Script_ResetModelDrawCounter();
+    for (player->current = 0; player->current < SCRIPT_SLOTS; player->current++) {
+        script = &player->slots[player->current];
+        if (script->commands != 0 && !script->paused) {
             i = 0;
-            if (r->count > 0) {
-                e = r->entries;
+            if (script->count > 0) {
+                entry = script->entries;
                 do {
-                switch (e->kind) {
-                case 1: func_02023a14(e->value); break;
-                case 2: func_02024280(e->value); break;
-                case 3: func_02025624(e->value); break;
-                case 4: func_020276e4(e->value); break;
-                case 5: func_020291b0(e->value); break;
-                case 6: func_0202a6c4(e->value); break;
-                }
+                    switch (entry->type) {
+                    case 1: Script_ApplyCamera(entry->object); break;
+                    case 2: Script_ApplyLights(entry->object); break;
+                    case 3: Script_DrawModel(entry->object); break;
+                    case 4: Script_DrawBackground(entry->object); break;
+                    case 5: Script_DrawSprite(entry->object); break;
+                    case 6: Script_ApplyEffect(entry->object); break;
+                    }
                     i++;
-                    e++;
-                } while (i < r->count);
+                    entry++;
+                } while (i < script->count);
             }
         }
     }
-    func_02028700();
+    Script_SendSpriteLists();
     func_02021bd4();
     return 1;
 }

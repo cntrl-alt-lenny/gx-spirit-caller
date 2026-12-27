@@ -21,7 +21,7 @@ typedef struct {
 extern St gOv002_Battle;
 extern int data_ov002_022d008c[];
 extern char data_ov002_022cf0c2[];
-extern int Ov002_SlotHasEffect(int a, int b, int c);
+extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 
 int Ov002_CanActivateExarionUniverse(Obj *self) {
     if ((u16)(self->kind + 0xffee) <= 1) {

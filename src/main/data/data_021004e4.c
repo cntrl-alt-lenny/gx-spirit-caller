@@ -1,7 +1,7 @@
 /* data_021004e4 (32 bytes, 4-aligned): string constant.
  * "Could not authenticate server." (30 chars + NUL, zero-padded to 32 bytes
  * (automatic from array size > literal length)).
- * Reader(s): func_02058a08 (relocs.txt from:0x020590e8 kind:load
+ * Reader(s): Gpi_HandleLoginReply (relocs.txt from:0x020590e8 kind:load
  * to:0x021004e4).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x021004e4-0x02100504.

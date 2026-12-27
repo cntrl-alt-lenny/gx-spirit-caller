@@ -5,15 +5,15 @@ struct Self022101c4Arg;
 struct State { char pad[0x5a8]; int mode; };
 extern struct State data_ov002_022ce288;
 
-extern void Ov002_SendHandCardToGrave(void *a, void *b, void *c);
+extern void Ov002_SendHandCardToGrave(int player, void *card, int flags);
 extern void func_ov002_021e16a4(int player,int id,int all,int flag);
-extern void Ov002_QueueSetHandOpen(int self_thing, int arg1);
-extern void Ov002_QueueDeckShuffle(int arg0);
-extern int func_ov002_022101c4(int arg0, struct Self022101c4Arg *self);
-extern void func_ov002_0226b054(int arg0);
+extern void Ov002_QueueSetHandOpen(int player, int open);
+extern void Ov002_QueueDeckShuffle(int player);
+extern int Ov002_ResolveNegateAndDestroyEffect(int effect, struct Self022101c4Arg *previous);
+extern void func_ov002_0226b054(int player);
 int Ov002_ResolveSpellVanishing(struct Node *self, u16 *arg) {
  switch(data_ov002_022ce288.mode) {
- case 0x80: func_ov002_022101c4((int)self,(struct Self022101c4Arg *)arg); return 0x7f;
+ case 0x80: Ov002_ResolveNegateAndDestroyEffect((int)self,(struct Self022101c4Arg *)arg); return 0x7f;
  case 0x7f: Ov002_QueueSetHandOpen(1-self->owner,1); return 0x7e;
  case 0x7e: {
  int player=1-self->owner;

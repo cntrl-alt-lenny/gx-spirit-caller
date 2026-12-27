@@ -1,23 +1,23 @@
-extern int CardData_SetWork(void *a0);
-extern void CardData_Load(int a0);
+#include "game/scene2d.h"
+
 extern int gCardTableLength;
-extern unsigned int Card_GetId(int id);
-extern int Card_IsToken(int);
-extern void Card_Give(int a, int b);
-extern void CardData_Free(void);
+extern unsigned int Card_GetId(int index);
+extern int Card_IsToken(int id);
+extern void Card_Give(int id, int count);
 
 int Scene_RunGetAllCards(void) {
-    char local_buf[0x3c];
+    int cardWork[15];
     int i;
     int count;
 
-    CardData_SetWork(local_buf);
+    CardData_SetWork(cardWork);
     CardData_Load(-1);
     count = gCardTableLength;
     for (i = 1; i < count; i++) {
-        unsigned int v = Card_GetId(i);
-        if (Card_IsToken(v) == 0) {
-            Card_Give(v, 1);
+        unsigned int card = Card_GetId(i);
+
+        if (Card_IsToken(card) == 0) {
+            Card_Give(card, 1);
         }
     }
     CardData_Free();

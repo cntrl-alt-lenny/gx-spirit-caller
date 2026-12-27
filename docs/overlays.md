@@ -2,6 +2,9 @@
 
 Addresses are EUR. **Certain** = the game's own scene name, or its code, agrees with the files or texts it uses. **Likely** = one kind of evidence only.
 
+- [How a duel runs](duel.md) follows a turn, card effects, commands and computer choices in overlay 2.
+- [Faults in the original game](original-bugs.md) covers 40 reports and what the code proves about each.
+
 ## How a scene starts
 
 Main holds a table of 44 scenes at `0x020c4204`, listed at the end: {function, slot, second slot, Japanese name}. USA and JPN have the same table at `0x020c4124`, so the overlay numbers mean the same there.
@@ -62,7 +65,7 @@ A range runs from its first to its last function. The compiler helps to place bo
 | `02006394` to `020071c4` | Start-up, main loop, memory, file and overlay loading | Calls `FS_Init`; swaps overlays | certain |
 | `02007230` to `0200962c` | Saving: game, recipes, friends | Used by scenes "Save" and "Load"; marks `YuGiOhSS`, `YGDT`, `YGRC`, `YGFR`, checksum | certain |
 | `0200aa00` to `0200ac3c` | Small scenes without an overlay | Scene table | certain; that many are test tools, likely |
-| `0200ac44` to `020116ec` | 3D effect engine | 3D registers; used by effect loader `func_02025fe4` (`ARC:/%s`) | likely |
+| `0200ac44` to `020116ec` | 3D effect engine | 3D registers; used by effect loader `Script_LoadModel` (`ARC:/%s`) | likely |
 | `0201174c` to `020138b8` | Duel set-up: opponents, decks, puzzles, duel test menu | `deck/*.ydc`, `puzzle/*.ydq`; scene "Duel" | certain |
 | `0201397c` to `0201c6a0` | Story progress and choice of the next event | Script names `ACDM_…`, `SYSMSG_GOTO_SCHOOL`; called by 11, 12, 13 | certain; likely for `02018a2c` to `0201a5c0`, game state that other screens read too |
 | `0201c99c` to `0201d428` | Local wireless, the game's side | Runs the manager below; `WH_SYSSTATE_…` | certain |

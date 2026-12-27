@@ -1,7 +1,4 @@
-/* Ov002_ResolveDelinquentDuo: gate self->f4.bit2, then switch on
- * CE288->f_5a8 (0x7e/0x7f/0x80) to dispatch func_ov002_021e2b6c,
- * func_ov002_0226ac6c, or (gated by the per-player cf098 count)
- * func_ov002_021e2a4c + func_ov002_0226ae48. */
+/* Request a random discard first, then a chosen discard on the next step. */
 #include "ov002_core.h"
 
 struct Self0221771c_F4 {
@@ -17,8 +14,8 @@ struct Self0221771c {
     unsigned short f8;
 };
 
-extern void func_ov002_0226ae48(int a, int b, int c);
-extern void func_ov002_0226ac6c(int bit0, int one, int z1, int z2);
+extern void Ov002_RequestRandomDiscard(int player, int opposingEffect, int count);
+extern void Ov002_RequestDiscard(int player, int count, int monstersOnly, int opposingEffect);
 
 int Ov002_ResolveDelinquentDuo(struct Self0221771c *self) {
     int player = self->f8 & 1;
@@ -29,10 +26,10 @@ int Ov002_ResolveDelinquentDuo(struct Self0221771c *self) {
     case 0x80:
         if (*(int *)((char *)data_ov002_022cf098 + (player & 1) * 0x868) == 0) return 0;
         func_ov002_021e2a4c();
-        func_ov002_0226ae48(player, 1, 1);
+        Ov002_RequestRandomDiscard(player, 1, 1);
         return 0x7f;
     case 0x7f:
-        func_ov002_0226ac6c(player, 1, 0, 1);
+        Ov002_RequestDiscard(player, 1, 0, 1);
         return 0x7e;
     case 0x7e:
         func_ov002_021e2b6c();

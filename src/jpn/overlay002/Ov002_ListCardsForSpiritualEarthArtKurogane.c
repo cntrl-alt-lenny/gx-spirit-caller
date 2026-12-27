@@ -1,10 +1,11 @@
+#include "game/ov002_areas.h"
 #include "ov002_core.h"
 
 extern int data_ov002_022cf0a0[];
 extern int Card_IsMonster(int id);
 extern int Card_GetLevel(int id);
 extern int Ov002_CardHasAttribute(int id, int k);
-extern int func_ov002_021c3304(int a, int b, int c);
+extern int func_ov002_021c3304(int player, int gravePlayer, int graveIndex);
 
 struct Entry0224fd94 {
     unsigned id : 13;
@@ -26,7 +27,7 @@ void Ov002_ListCardsForSpiritualEarthArtKurogane(int player, int unused, int oth
             id = row->id;
             if (Card_IsMonster(id) != 0 && Card_GetLevel(id) <= 4 && Ov002_CardHasAttribute(id, 5) != 0
                 && other != row->hi * 2 + row->lo && func_ov002_021c3304(player, player, idx) != 0) {
-                Ov002_AddToCardList(player, 14, idx);
+                Ov002_AddToCardList(player, GRAVE, idx);
             }
             idx++;
             row++;

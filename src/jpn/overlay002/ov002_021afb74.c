@@ -1,7 +1,5 @@
-/* func_ov002_021afb74: low byte of u16 array element at index `idx`. */
+#include "../game/ov002_list.h"
 
-extern unsigned short data_ov002_022cdfa8[];
-
-unsigned int func_ov002_021afb74(int idx) {
-    return data_ov002_022cdfa8[idx] & 0xff;
+unsigned int Ov002_GetListCardArea(int index) {
+    return LIST_AREAS[index] & 0xff;
 }

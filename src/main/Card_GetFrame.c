@@ -1,10 +1,7 @@
-/* Card_GetFrame: 16-case (0..15) dense switch on Card_GetKind(), returning a
- * small constant per case (default 0). Compiles to cmp #0xf + addls pc,pc jump
- * table. Proven recipe: Ov013_GetPlacePicture (switch returning constants). */
-extern int Card_GetKind(int);
+#include "game/card_data.h"
 
-int Card_GetFrame(int arg0) {
-    switch (Card_GetKind(arg0)) {
+int Card_GetFrame(int id) {
+    switch (Card_GetKind(id)) {
     case 0:  return 0;
     case 1:  return 1;
     case 2:  return 3;

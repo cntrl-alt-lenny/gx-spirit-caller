@@ -6,7 +6,8 @@ typedef struct {
     unsigned int count_hi, count_lo;
     unsigned char buf[64];
 } Ctx;
-extern void CPS_SslAddRandomSeed(void *a0, int a1);
+
+extern void CPS_SslAddRandomSeed(void *data, int size);
 extern void CPSi_sha1_result_prng(void *ctx, void *out);
 extern unsigned char data_021a0700[];
 extern unsigned long long data_0219ef3c[];
@@ -22,6 +23,7 @@ void set_random(unsigned char *dst, int len) {
     unsigned int byte;
     unsigned char *q;
     unsigned char *p;
+
     if (data_021a0700[0] == 0) {
         data_0219ef3c[0] = data_0219ef3c[1] * data_0219ef3c[0] + data_0219ef3c[2];
         value = data_0219ef3c[0] >> 32;
@@ -48,17 +50,8 @@ void set_random(unsigned char *dst, int len) {
             pos = 0;
         }
         byte = bytes[pos++];
-        if (byte != 0) dst[i++] = byte;
+        if (byte != 0) {
+            dst[i++] = byte;
+        }
     }
 }
-
-
-
-
-
-
-
-
-
-
-

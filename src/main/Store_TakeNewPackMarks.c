@@ -1,15 +1,13 @@
-/* Store_TakeNewPackMarks: loop 1..26 calling Pack_TakeNewMark(i), accumulate OR.
- * Note: try i first then acc to swap register allocation.
- */
-
-extern int Pack_TakeNewMark(int x);
+/* Visit every pack to clear all the new marks. */
+extern int Pack_TakeNewMark(int pack);
 
 int Store_TakeNewPackMarks(void) {
     int i;
-    int acc;
-    acc = 0;
-    for (i = 0; i < 0x1a; i++) {
-        acc |= Pack_TakeNewMark(i + 1);
+    int anyNew;
+
+    anyNew = 0;
+    for (i = 0; i < 26; i++) {
+        anyNew |= Pack_TakeNewMark(i + 1);
     }
-    return acc;
+    return anyNew;
 }

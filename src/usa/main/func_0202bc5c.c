@@ -1,5 +1,4 @@
-int func_0202bc5c(int value)
-{
+int func_0202bc5c(int value) {
     switch (value) {
     case 0xfa6: return 0xfa7;
     case 0x147c: return 0xfcf;

@@ -9,7 +9,7 @@ struct Obj {
     int f1c;
 };
 typedef struct Self Self;
-typedef void (*Callback)(Self *, int, int, int, int);
+typedef void (*Callback)(Self *, int, char *, int, int);
 struct Self {
     char pad0[8];
     Obj *f8;
@@ -19,11 +19,11 @@ struct Self {
     char *f98;
 };
 extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
-extern void *DArray_GetItem(char *s, int index);
-extern void func_02064a2c(Obj *self);
+extern void *DArray_GetItem(char *array, int index);
+extern void Gt2_FreeSocket(Obj *self);
 extern char data_02101414[];
 extern char data_02101404[];
-int func_02061834(Self *self, int arg1, int arg2, int arg3, int arg4) {
+int func_02061834(Self *self, int arg1, char *arg2, int arg3, int arg4) {
     void *cb;
     if (self == 0) {
         Assert_Fail(data_02101414, data_02101404, 0, 0x101);
@@ -41,7 +41,7 @@ int func_02061834(Self *self, int arg1, int arg2, int arg3, int arg4) {
     self->f24 -= 1;
     self->f8->f1c -= 1;
     if (self->f8->f14 != 0 && self->f8->f1c == 0) {
-        func_02064a2c(self->f8);
+        Gt2_FreeSocket(self->f8);
         return 0;
     }
     return 1;

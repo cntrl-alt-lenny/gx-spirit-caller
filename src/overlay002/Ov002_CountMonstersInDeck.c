@@ -5,7 +5,7 @@ typedef struct {
 
 extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf17c[];
-extern int Card_IsMonster(int x);
+extern int Card_IsMonster(int id);
 
 int Ov002_CountMonstersInDeck(int idx)
 {

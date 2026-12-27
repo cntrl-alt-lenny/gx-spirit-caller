@@ -21,7 +21,7 @@ typedef struct {
     u8 flag, state;
 } Packet;
 extern u8 data_02101598[6];
-extern int func_02065dc0(int sock, unsigned int addr, int port, void *buf, int len);
+extern int GsNat_SendDatagram(int sock, unsigned int addr, int port, void *buf, int len);
 extern int Gs_GetMilliseconds(void);
 
 void func_020659ac(Context *p) {
@@ -37,7 +37,7 @@ void func_020659ac(Context *p) {
     ((Packet *)buffer)->state = p->field10 == 2 ? 0 : 1;
     sock = p->field4;
     if (sock == -1) sock = p->field0;
-    func_02065dc0(sock, p->field2c, p->field30, buffer, 0x14);
+    GsNat_SendDatagram(sock, p->field2c, p->field30, buffer, 0x14);
     p->field28 = Gs_GetMilliseconds() + 0x2bc;
     p->field24 = 0xc;
     if (p->field32 != 0) p->field33 = 1;

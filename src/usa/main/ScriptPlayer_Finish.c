@@ -1,34 +1,23 @@
-/* Close every script slot that is in use, run the two teardown calls and
- * clear the whole player (0x30f4 bytes). */
+#include "../game/script_state.h"
+
 #include <nitro/mi.h>
 
-extern int Script_Close(void *p);
-extern int func_02021b58(void);
-extern int func_02023134(void);
-
-typedef struct {
-    int  f0;
-    int  f4;
-    char pad[0x618 - 8];
-} Entry020210b8;
-
-extern struct {
-    char pad0[0x34];
-    Entry020210b8 slots[8];
-} data_02194260;
+extern int Script_ClearSharedObjects(void);      /* also called when the last script closes */
+extern int LoadQueue_Reset(void);      /* final cleanup before clearing the player */
 
 int ScriptPlayer_Finish(void) {
-    void *fillbase = &data_02194260;
+    ScriptPlayer *player = &data_02194260;
     int i;
-    Entry020210b8 *e = data_02194260.slots;
-    for (i = 0; i < 8; i++) {
-        if (e->f4 != 0) {
-            Script_Close(e);
+    Script *script = data_02194260.slots;
+
+    for (i = 0; i < SCRIPT_SLOTS; i++) {
+        if (script->commands != 0) {
+            Script_Close(script);
         }
-        e++;
+        script++;
     }
-    func_02023134();
-    func_02021b58();
-    Fill32(0, fillbase, 0x30f4);
+    LoadQueue_Reset();
+    Script_ClearSharedObjects();
+    Fill32(0, player, sizeof(*player));
     return 1;
 }

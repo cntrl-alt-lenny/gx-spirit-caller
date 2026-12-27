@@ -11,7 +11,7 @@ int Ov002_CanActivateRopeOfSpirit(void *selfPtr, int arg1) {
     unsigned int f14;
     int id;
 
-    if (func_ov002_021ff3bc(self, arg1) == 0) {
+    if (Ov002_CanActivateSpecialSummonWithFreeZone(self, arg1) == 0) {
         return 0;
     }
 

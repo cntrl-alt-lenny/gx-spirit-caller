@@ -1,11 +1,12 @@
+#include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
 
 extern int func_020307b4(int a);
-extern int Card_IsSpecialSummonOnly(int a);
-extern int Card_IsToon(int unused0);
+extern int Card_IsSpecialSummonOnly(int card);
+extern int Card_IsToon(int id);
 extern int Ov002_HasFaceUpToonWorld(int arg);
 extern int Ov002_CountFaceUpCardsOf(int player, int id);
-extern int Ov002_SlotHasEffect(int arg0, int arg1, int arg2);
+extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int func_ov002_021ca360(int arg0, int arg1);
 extern int func_ov002_021ca310(int arg0, int arg1);
 int func_ov002_021c3528(int a, int b, int c) {
@@ -22,8 +23,9 @@ int func_ov002_021c3528(int a, int b, int c) {
             if (Ov002_CountFaceUpCardsOf(a, 0x1414) == 0) return 0;
             break;
         case 0x1578:
-            if ((data_ov002_022cf08c.players[a & 1].slots[11].flags >> 17) & 1) return 0;
-            if (Ov002_SlotHasEffect(a, 11, 0x12f3) != 0) return 0;
+            if ((data_ov002_022cf08c.players[a & 1].slots[PLAYER_EFFECTS].flags >> 17) & 1) return
+                    0;
+            if (Ov002_SlotHasEffect(a, PLAYER_EFFECTS, 0x12f3) != 0) return 0;
             break;
         }
     } else {

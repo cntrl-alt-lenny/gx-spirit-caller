@@ -7,7 +7,7 @@ int Ov006_UpdateModel(ModelView *view) {
     int flags;
     int id;
 
-    object = (void *)Script_FindObject(view->script, OBJECT_3D, 0);
+    object = Script_FindObject(view->script, OBJECT_3D, 0);
     monster = Ov006_FindCardModel(view, view->card);
     if (monster && view->timer >= 15) {
         ScriptObject_SetValue(object, 15, monster->index);
@@ -36,7 +36,7 @@ int Ov006_UpdateModel(ModelView *view) {
     }
     ScriptObject_SetValue(object, VALUE_FLAGS, flags);
 
-    object = (void *)Script_FindObject(view->script, OBJECT_3D, 1);
+    object = Script_FindObject(view->script, OBJECT_3D, 1);
     flags = 0;
     if (!monster && view->timer >= 15 && view->card != 0) {
         int frame = Card_GetFrame(view->card);

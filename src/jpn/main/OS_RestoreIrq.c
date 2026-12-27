@@ -1,14 +1,4 @@
-/* OS_RestoreIrq: NitroSDK-standard IRQ-restore primitive. Takes a saved
- * mask in r0 (typically the return of OS_DisableIrq), writes it back into
- * CPSR bit 7 (I bit), and returns the pre-restore value of that bit —
- * letting callers chain nested disable/restore pairs.
- *
- * mrs/msr are privileged CPSR-access instructions with no C equivalent,
- * same as OS_DisableIrq — ships as `asm` + `nofralloc` (see
- * src/main/OSi_AlarmHandler.c). Standard
- * NitroSDK identity confirmed by verbatim match with other NDS decomps.
- */
-
+/* Return the previous interrupt mask so the caller can restore it. */
 asm int OS_RestoreIrq(int previous) {
     nofralloc
     mrs     r1, cpsr

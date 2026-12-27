@@ -8,12 +8,12 @@ struct Self {
  u16 f6; u16 f8; u16 fa; u16 state;
 };
 
-extern int Ov002_IsTargetStillThere(struct node *, int, int *);
+extern int Ov002_IsTargetStillThere(struct node *self, int idx, int *out);
 extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
-extern int func_ov002_0225764c(int arg0, int arg1, int arg2);
-extern int func_ov002_021c2084(struct Self *, int, int, int);
+extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
+extern int func_ov002_021c2084(struct Self *card, int side, int slot, int check);
 extern int Ov002_RemoveSlotFromPlay(int a, int b, int c, int unused3);
-extern void Ov002_QueueSetSlotCounter(int flag, int arg1, int arg2);
+extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
 int Ov002_ResolveTheWingedDragonOfRa(struct Self *self) {
  switch (self->state) {
  case 1:
@@ -21,7 +21,7 @@ int Ov002_ResolveTheWingedDragonOfRa(struct Self *self) {
    int packed = (u16)Ov002_GetTargetSlot((struct node *)self, 0);
    int side = packed & 0xff;
    int index = ((u16)packed >> 8) & 0xff;
-   if (func_ov002_0225764c((int)self, side, index)) {
+   if (Ov002_EffectStillFitsSlot((int)self, side, index)) {
     if (func_ov002_021c2084(self, side, index, 1)) {
      Ov002_RemoveSlotFromPlay((int)self, side, index, 2);
     }

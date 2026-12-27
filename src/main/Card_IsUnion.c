@@ -1,6 +1,5 @@
-/* Card_IsUnion: returns `Card_GetKind() == 8`. */
+#include "game/card_data.h"
 
-extern int Card_GetKind(int);
-int Card_IsUnion(int arg0) {
-    return Card_GetKind(arg0) == 8;
+int Card_IsUnion(int id) {
+    return Card_GetKind(id) == 8;
 }

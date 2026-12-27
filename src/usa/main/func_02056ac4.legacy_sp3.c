@@ -18,13 +18,13 @@ typedef struct {
     int x18;
 } Entry;
 
-extern s_node_t *func_0205c780(registry_t **pp, int key);
-extern int func_0205d648(void **pp, int val, int *out);
-extern int func_02056bc0(registry_t **pp, int key, int a2, int a3);
+extern s_node_t *func_0205c780(registry_t **self, int id);
+extern int func_0205d648(void **pp, int val, Entry **out);
+extern int func_02056bc0(registry_t **pp, int key, int a2, char *src);
 extern s_node_t *func_0205c6d4(registry_t **a0, int a1, int a2);
-extern int func_0205c670(registry_t **pp, s_node_t *node);
-extern int func_0205c4d8(registry_t **pp, s_node_t *node);
-extern int func_0205c34c(registry_t **pp, s_node_t *node, int a2, int a3);
+extern int func_0205c670(registry_t **pp, s_node_t *req);
+extern int func_0205c4d8(registry_t **pp, s_node_t *req);
+extern int func_0205c34c(registry_t **ctx, s_node_t *node, int kind, const char *a3);
 
 int func_02056ac4(registry_t **pp, int key, int a2, char *text) {
     s_node_t *node;
@@ -33,8 +33,8 @@ int func_02056ac4(registry_t **pp, int key, int a2, char *text) {
 
     node = func_0205c780(pp, key);
     if (node == 0) {
-        if (func_0205d648((void **)pp, key, (int *)&e) == 0 || e->x8 == 0 || e->x8->x14 == 0) {
-            return func_02056bc0(pp, key, a2, (int)text);
+        if (func_0205d648((void **)pp, key, &e) == 0 || e->x8 == 0 || e->x8->x14 == 0) {
+            return func_02056bc0(pp, key, a2, text);
         }
         node = func_0205c6d4(pp, key, 1);
         if (node == 0) {
@@ -52,7 +52,7 @@ int func_02056ac4(registry_t **pp, int key, int a2, char *text) {
             }
         }
     }
-    r = func_0205c34c(pp, node, a2, (int)text);
+    r = func_0205c34c(pp, node, a2, text);
     if (r == 0) {
         return 0;
     }

@@ -1,9 +1,9 @@
 typedef struct { unsigned char pad[0xf4]; int values[32]; } Context;
 extern void *DwcMatch_GetWork(void);
 extern int func_0204b134(int in, int flag);
-extern int func_02046b3c(int a);
-extern int func_0204ead0(int a, int b, int c, int d, int *e, int f);
-extern int func_0204d438(int);
+extern int func_02046b3c(int key);
+extern int DwcMatch_SendMatchCommand(int type, int b, int c, int d, int *values, int count);
+extern int DwcMatch_CheckCommandResult(int);
 
 int func_0204bc4c(int mask) {
     int other[32];
@@ -19,7 +19,7 @@ int func_0204bc4c(int mask) {
         }
     }
     for (i = 0; i < n_selected; i++) {
-        if (func_0204d438(func_0204ead0(16, selected[i], 0, 0, other, n_other)) != 0) return 0;
+        if (DwcMatch_CheckCommandResult(DwcMatch_SendMatchCommand(16, selected[i], 0, 0, other, n_other)) != 0) return 0;
     }
     *(unsigned char *)((char *)DwcMatch_GetWork() + 0x1a8) = 2;
     for (i = 0; i < n_other; i++) {

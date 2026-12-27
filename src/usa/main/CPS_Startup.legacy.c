@@ -2,7 +2,11 @@
 
 typedef unsigned int u32;
 typedef unsigned long long u64;
-typedef struct { char pad[0x64]; u32 flag; } ctx_020919d8_t;
+typedef struct {
+    char pad[0x64];
+    u32 flag;
+} ctx_020919d8_t;
+
 typedef void (*Callback)(void *);
 typedef struct {
     int mode;
@@ -16,7 +20,11 @@ typedef struct {
     unsigned int limit;
     int c, d;
 } Config;
-typedef struct { u64 seed, multiplier, increment; } Random;
+
+typedef struct {
+    u64 seed, multiplier, increment;
+} Random;
+
 extern Random data_0219ee5c;
 extern void *(*gCpsAlloc)(u32);
 extern Callback gCpsFree;
@@ -29,6 +37,7 @@ extern unsigned char *data_0219ee44;
 extern volatile unsigned int data_0219ee48, data_0219ee1c, data_0219ee14;
 extern unsigned short data_0219ede8, data_0219edf4;
 extern unsigned char data_0219ee4c[], data_0219ede4;
+
 typedef struct T T;
 extern T data_0219f098, data_0219efd8;
 extern int data_021a0620[], data_0219fe20[];
@@ -39,9 +48,9 @@ extern void empty_func();
 extern int default_link_is_on(void);
 extern void func_02093a20(unsigned char *);
 extern void tcpip(void);
-extern void func_0206fd98(void);
-extern void OS_CreateThread(T *, int, int, int *, int, int);
-extern void OS_WakeupThreadDirect(ctx_020919d8_t *);
+extern void CPS_RunNetworkMaintenance(void);
+extern void OS_CreateThread(T *thread, int entry, int, int *stackTop, int stackSize, int priority);
+extern void OS_WakeupThreadDirect(ctx_020919d8_t *thread);
 
 static inline void initRandom(Random *r, u64 seed) {
     r->seed = seed;
@@ -65,18 +74,27 @@ void CPS_Startup(Config *p) {
         gCpsAlloc = p->alloc;
         gCpsFree = p->free;
     } else {
-        gCpsAlloc = (void *(*)(u32))empty_func;
+        gCpsAlloc = (void *(*)(u32)) empty_func;
         gCpsFree = empty_func;
     }
     data_0219edfc = p->mode;
-    if (p->limit) data_0219ede8 = p->limit;
-    else data_0219ede8 = 0x5b4;
+    if (p->limit) {
+        data_0219ede8 = p->limit;
+    } else {
+        data_0219ede8 = 0x5b4;
+    }
     data_0219ee20 = p->c;
     data_0219ee10 = p->d;
-    if (p->notify) data_0219ee04 = p->notify;
-    else data_0219ee04 = empty_func;
-    if (p->check) data_0219ee34 = p->check;
-    else data_0219ee34 = default_link_is_on;
+    if (p->notify) {
+        data_0219ee04 = p->notify;
+    } else {
+        data_0219ee04 = empty_func;
+    }
+    if (p->check) {
+        data_0219ee34 = p->check;
+    } else {
+        data_0219ee34 = default_link_is_on;
+    }
     data_0219ee44 = p->buffer;
     data_0219ee48 = p->size;
     data_0219ee1c = 0;
@@ -86,7 +104,7 @@ void CPS_Startup(Config *p) {
     func_02093a20(data_0219ee4c);
     data_0219ede4 = 0;
     OS_CreateThread(&data_0219f098, (int)tcpip, 0, data_021a0620, 0x800, data_02101dc0);
-    OS_CreateThread(&data_0219efd8, (int)func_0206fd98, 0, data_0219fe20, 0x800, data_02101dc0);
-    OS_WakeupThreadDirect((ctx_020919d8_t *)&data_0219f098);
-    OS_WakeupThreadDirect((ctx_020919d8_t *)&data_0219efd8);
+    OS_CreateThread(&data_0219efd8, (int)CPS_RunNetworkMaintenance, 0, data_0219fe20, 0x800, data_02101dc0);
+    OS_WakeupThreadDirect((ctx_020919d8_t *)& data_0219f098);
+    OS_WakeupThreadDirect((ctx_020919d8_t *)& data_0219efd8);
 }

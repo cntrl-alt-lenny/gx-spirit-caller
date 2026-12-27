@@ -6,7 +6,7 @@ typedef struct {
     int idLow;
 } Node;
 
-extern int DWCi_Acc_SetMaskBits(int *a0, int a1, int a2, int a3);
+extern int DWCi_Acc_SetMaskBits(int *word, int value, int shift, int mask);
 
 void DWCi_Acc_SetUserId(Node *node, unsigned long long id) {
     DWCi_Acc_SetMaskBits(&node->flags, (int)(id >> 32), 0, 0x7ff);

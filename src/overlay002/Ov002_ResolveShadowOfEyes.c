@@ -5,7 +5,7 @@ typedef struct {
     unsigned short f4;
 } SelfLocal_0221d864;
 
-extern int Ov002_IsTargetStillThere(void *self, int arg1, int arg2);
+extern int Ov002_IsTargetStillThere(void *self, int idx, int out);
 extern int Ov002_TryChangePosition(struct Ov002Self *self, int player, int idx, int arg3, int arg4);
 extern unsigned char data_ov002_022cf1a2[];
 

@@ -5,7 +5,7 @@ typedef struct {
     unsigned short rest : 4;
 } data_field_t;
 extern char data_ov002_022cf1ac[];
-extern int Ov002_CanTribute(int player, int target, int slot);
+extern int Ov002_CanTribute(int self, int player, int slot);
 int Ov002_CanActivateJigenBakudan(void *a) {
     data_field_t *f = (data_field_t *)((char *)a + 2);
     if (f->type == 2) {

@@ -1,7 +1,7 @@
 /* data_020b4680 — 16-entry nibble-spread lookup table (32 bytes).
  *
  * Split from the original 96-byte opaque blob (cm-data-020b4680-carve):
- * both consumers (func_02002c3c, func_02002ffc) mask their index to
+ * both consumers (Text_BlitOwnGlyph, Text_BlitOwnOutline) mask their index to
  * `& 0xf` before an `lsl #1` u16-stride load -- a hardware-enforced
  * [0,15] bound, not an inference -- so only the first 32 bytes are ever
  * reachable. table[n] spreads the 4 bits of n into 4 nibble lanes

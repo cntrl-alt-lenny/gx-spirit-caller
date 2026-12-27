@@ -137,7 +137,7 @@ extern RadioLog gOv004_WhTrace;
 extern const char gOv004_WhUnknownIndicateText[];    /* "unknown indicate, state = %d\n" */
 
 /* Keeps the failure code until the session enters a failed phase. */
-extern void Ov004_SetWhError(int error);
+extern void Ov004_SetWhError(int value);
 /* Logs the old and new phases. */
 extern void Ov004_SetWhState(int state);
 

@@ -2,7 +2,7 @@
 
 extern char *data_021a9840;
 extern int func_020a5784(void);
-extern void func_020a55c8(void *a, int b, void *c, int d);
+extern void func_020a55c8(void *node, int value, void *c, int priority);
 
 void func_020a5574(void *p) {
     int saved = OS_DisableIrq();

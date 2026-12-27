@@ -3,7 +3,8 @@
 #include <nitro/pm.h>
 
 extern void PMi_DummyCallback(int value, int *ptr);
-extern int PMi_ReadRegisterAsync(int index, unsigned short *value, void (*cb)(int result, int *out), int *out);
+extern int PMi_ReadRegisterAsync(int index, unsigned short *value, void (*callback)(int result,
+        int *out), int *out);
 int func_0209afc4(int index, unsigned short *value) {
     int out;
     int r = PMi_ReadRegisterAsync(index, value, PMi_DummyCallback, &out);

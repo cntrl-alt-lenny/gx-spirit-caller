@@ -10,8 +10,7 @@ typedef struct Container {
     int           count;
 } Container;
 
-int OS_JamMessage(Container *c, int value, int flagarg)
-{
+int OS_JamMessage(Container *c, int value, int flagarg) {
     int irq = OS_DisableIrq();
     if (c->capacity <= c->count) {
         flagarg &= 1;

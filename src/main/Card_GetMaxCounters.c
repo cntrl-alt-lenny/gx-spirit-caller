@@ -1,5 +1,5 @@
-int Card_GetMaxCounters(int x) {
-    switch (x) {
+int Card_GetMaxCounters(int card) {
+    switch (card) {
     case 0x128e: return 1;
     case 0x1610: return 3;
     case 0x1611: return 3;

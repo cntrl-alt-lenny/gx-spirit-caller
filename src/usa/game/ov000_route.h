@@ -88,14 +88,13 @@ extern int Ov000_IsGoal(void *unused, const RouteTile *tile, RoutePosition goal)
  * estimate is wrong in the original: it takes the goal in pixels but the tile in tiles, so it aims
  * at a point 16 times too far away. */
 extern RouteSearch *Ov011_GetSearch(RouteFinder *finder, RoutePosition goal);
-extern void Ov011_GetTile(RouteTile *tile, RoutePosition position);
+extern void Ov011_GetTile(RouteTile *tile, RoutePosition point);
 extern int Ov011_GetTileDistance(RouteTile a, RouteTile b);
 extern int Ov011_GetStepCost(RouteTile *to, RouteTile *from, RoutePosition goal);
 extern int Ov011_GetFreeNeighbours(RouteFinder *finder, RouteTile *tile,
-    RouteNeighbours *neighbours);
+    RouteNeighbours *list);
 extern int Ov011_IsSearchStopped(void);         /* always 0; not 0 would stop for this frame */
 
-extern void *Task_PostLocked(int size, int align, int flags);       /* allocates, in fact */
 extern unsigned long long _u32_div_f(u32 value, u32 divisor);       /* the high half is the rest */
 
 /* The order of the open list, the highest total first. */

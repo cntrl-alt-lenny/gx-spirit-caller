@@ -8,7 +8,7 @@
  *     mov   r2, #1                    ; const #1 BEFORE bitfield extract
  *     lsl   r0, r0, #31
  *     lsr   r0, r0, #31              ; r0 = bit0
- *     bl    func_ov002_0226ae48       ; helper(bit0, 0, 1)
+ *     bl    Ov002_RequestRandomDiscard       ; helper(bit0, 0, 1)
  *     mov   r0, #1
  *     pop   {r3, pc}
  */
@@ -25,9 +25,10 @@ struct F021f691c_Self {
     struct F021f691c_F2 f2;
 };
 
-extern void func_ov002_0226ae48(unsigned int bit0, unsigned int z, unsigned int one);
+extern void Ov002_RequestRandomDiscard(unsigned int player, unsigned int opposingEffect,
+        unsigned int count);
 
 int Ov002_StartJowgenTheSpiritualist(struct F021f691c_Self *self) {
-    func_ov002_0226ae48(self->f2.bit0, 0, 1);
+    Ov002_RequestRandomDiscard(self->f2.bit0, 0, 1);
     return 1;
 }

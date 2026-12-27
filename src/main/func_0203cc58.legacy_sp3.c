@@ -1,9 +1,9 @@
 #include <nitro/os_irq.h>
 
-extern unsigned int func_0203c888(void);
+extern unsigned int DwcAp_GetState(void);
 extern int func_0203ec1c(void);
 extern int func_0203eb48(void);
-extern void func_0203c89c(int a);
+extern void func_0203c89c(int level);
 extern int func_0203dae0(void);
 extern int func_0203e2f0(void);
 extern int func_0203f094(void);
@@ -16,7 +16,7 @@ int func_0203cc58(void) {
     int saved;
     int r;
 
-    state = func_0203c888();
+    state = DwcAp_GetState();
     if (state == 1) {
         state = func_0203ec1c();
     } else if (state < 7) {

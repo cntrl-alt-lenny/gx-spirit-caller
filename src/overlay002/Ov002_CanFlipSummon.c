@@ -4,7 +4,7 @@ extern int Ov002_CanChangeBattlePosition(int, int);
 extern int func_ov002_021c9fc4(int arg0);
 extern int Ov002_CountFaceUpCardsOf(int player, int id);
 extern int func_02031838(int x);
-extern int Card_IsArchfiend(int);
+extern int Card_IsArchfiend(int id);
 extern int Ov002_CountFaceUpMonstersWhere(int player, int (*fn)(int));
 int Ov002_CanFlipSummon(int a, int b)
 {

@@ -8,8 +8,8 @@ typedef struct {
     u16 n : 8;
 } Arg;
 
-extern int Ov002_IsTargetStillThere(Arg *, int, int *);
-extern int func_ov002_021c2084(Arg *, int, int, int);
+extern int Ov002_IsTargetStillThere(Arg *self, int idx, int *out);
+extern int func_ov002_021c2084(Arg *card, int side, int slot, int check);
 extern int Ov002_RemoveSlotsFromPlay(Arg *, int, int);
 
 int Ov002_ResolveDDTrapHole(Arg *arg)

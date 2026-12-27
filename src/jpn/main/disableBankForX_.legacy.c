@@ -3,10 +3,9 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 
 extern u16 data_021a621c;
-extern void OSi_UnlockVram(u16 a, u16 b);
+extern void OSi_UnlockVram(u16 mask, u16 owner);
 
-u32 disableBankForX_(u16 *p)
-{
+u32 disableBankForX_(u16 *p) {
     u32 v = *p;
     *p = 0;
     if (v & 0x1) {

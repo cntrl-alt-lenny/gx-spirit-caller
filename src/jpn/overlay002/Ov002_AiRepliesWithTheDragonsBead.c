@@ -1,15 +1,11 @@
-/* push {r3, r4, r5, lr}; mov r5, r0; mov r4, r1
- *   bl func_ov002_022574ac(self, arg)
- *   cmp r0, #2; movne r0, #0; popne
- *   mov r0, r5; mov r1, r4
- *   bl func_ov002_0228a894(self, arg)
- *   pop
- */
+#include "../game/ov002_ai.h"
 
-extern int func_ov002_022574ac(void *self, int arg);
-extern int func_ov002_0228a894(void *self, int arg);
+extern int Ov002_RunCanActivateTest(void *effect, int context);
+extern int Ov002_AiShouldCounterOpposingThreat(Ov002Effect *effect, Ov002Effect *previous);
 
-int Ov002_AiRepliesWithTheDragonsBead(void *self, int arg) {
-    if (func_ov002_022574ac(self, arg) != 2) return 0;
-    return func_ov002_0228a894(self, arg);
+int Ov002_AiRepliesWithTheDragonsBead(Ov002Effect *effect, Ov002Effect *previous) {
+    if (Ov002_RunCanActivateTest(effect, previous) != 2) {
+        return 0;
+    }
+    return Ov002_AiShouldCounterOpposingThreat(effect, previous);
 }

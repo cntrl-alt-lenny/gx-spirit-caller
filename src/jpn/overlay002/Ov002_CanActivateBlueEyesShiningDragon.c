@@ -12,7 +12,7 @@ struct Arg1 {
     u16 f6 : 8;
 };
 
-extern int IsValue12D3Or147E(int a0);
+extern int IsValue12D3Or147E(int card);
 extern int Card_IsMonster(int id);
 
 int Ov002_CanActivateBlueEyesShiningDragon(struct EcSelf *self, struct Arg1 *arg1) {

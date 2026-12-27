@@ -13,8 +13,8 @@ struct Obj {
 struct State { char pad[0x5a8]; int state; };
 extern struct State data_ov002_022ce1a8;
 
-extern void Ov002_DiscardHandCard(void *arg0, int arg1, int arg2);
-extern int Ov002_DrawCards(int a, int b);
+extern void Ov002_DiscardHandCard(int arg0, int arg1, int arg2);
+extern int Ov002_DrawCards(int player, int count);
 extern void func_ov002_021e2a4c(void);
 extern void func_ov002_021e2b6c(void);
 int Ov002_ResolveCardDestruction(struct Obj *p) {
@@ -27,7 +27,7 @@ int Ov002_ResolveCardDestruction(struct Obj *p) {
             side = data_ov002_022cf08c.turnPlayer ^ i;
             p->counts[side] = data_ov002_022cf08c.players[side & 1].handCount;
             for (j = data_ov002_022cf08c.players[side & 1].handCount - 1; j >= 0; j--) {
-                Ov002_DiscardHandCard((void *)side, j, p->side != side ? 1 : 0);
+                Ov002_DiscardHandCard(side, j, p->side != side ? 1 : 0);
             }
         }
         return 0x7f;

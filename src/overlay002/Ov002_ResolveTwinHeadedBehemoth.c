@@ -15,17 +15,17 @@ struct Self_t {
 
 extern char data_ov002_022cf16c[];
 
-extern int func_ov002_02202680(struct Self_t *self, int);
-extern void Ov002_QueueAddSlotEffectForCopy(int a0, int a1, int a2, unsigned short a3);
-extern int Ov002_FindInGrave(int bit, int f4);
-extern int func_ov002_021c33e4(int bit, int bit2, int idx);
-extern void func_ov002_0227adb8(int side, void *p, int c, int d);
+extern int Ov002_CanActivateReviveUnmarkedSelf(struct Self_t *self, int);
+extern void Ov002_QueueAddSlotEffectForCopy(int copy, int effect, int kind, unsigned short value);
+extern int Ov002_FindInGrave(int player, int copy);
+extern int func_ov002_021c33e4(int player, int gravePlayer, int graveIndex);
+extern void func_ov002_0227adb8(int player, void *card, int faceUp, int sourceAndFlags);
 
 int Ov002_ResolveTwinHeadedBehemoth(struct Self_t *a0, int arg1) {
     int idx;
     int bit;
 
-    if (func_ov002_02202680(a0, arg1) == 0) {
+    if (Ov002_CanActivateReviveUnmarkedSelf(a0, arg1) == 0) {
         return 0;
     }
     Ov002_QueueAddSlotEffectForCopy(a0->f4.field9, a0->f0, 5, 0);

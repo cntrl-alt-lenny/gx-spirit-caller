@@ -1,8 +1,8 @@
-/* func_02068084: call func_020682f4 twice on (p+0x14) then (p+0x8). */
+/* func_02068084: call GsQuery_InitQueue twice on (p+0x14) then (p+0x8). */
 
-extern void func_020682f4(void *p);
+extern void GsQuery_InitQueue(void *p);
 
 void func_02068084(void *p) {
-    func_020682f4((char *)p + 0x14);
-    func_020682f4((char *)p + 0x8);
+    GsQuery_InitQueue((char *)p + 0x14);
+    GsQuery_InitQueue((char *)p + 0x8);
 }

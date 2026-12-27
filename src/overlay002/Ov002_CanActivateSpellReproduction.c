@@ -9,14 +9,14 @@ typedef struct {
     unsigned short pad3 : 1;
 } S02204550;
 
-extern int func_ov002_021f40f4(S02204550 *);
-extern int func_ov002_021ff170(int, int, int, int, int);
-extern int Ov002_CountListableCards(int, int, int);
+extern int Ov002_GetHandSendCostCount(S02204550 *);
+extern int Ov002_HasSendableHandCost(int player, int remaining, int excluded, int check, int kind);
+extern int Ov002_CountListableCards(int player, int card, int filter);
 
 int Ov002_CanActivateSpellReproduction(S02204550 *p)
 {
     if (p->kind != 0x23) {
-        if (!func_ov002_021ff170(p->a, func_ov002_021f40f4(p), p->b, 0, 1)) {
+        if (!Ov002_HasSendableHandCost(p->a, Ov002_GetHandSendCostCount(p), p->b, 0, 1)) {
             return 0;
         }
     }

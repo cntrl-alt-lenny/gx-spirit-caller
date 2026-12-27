@@ -1,7 +1,6 @@
-/* func_ov002_021b0c28: minimal pass-through thunk to func_ov002_021b9b20.*/
+/* Searches the copy records for a known copy of the card. */
+extern int func_ov002_021b9b20(int id);
 
-extern int func_ov002_021b9b20(void *p);
-
-int func_ov002_021b0c28(void *p) {
-    return func_ov002_021b9b20(p);
+int func_ov002_021b0c28(int cardId) {
+    return func_ov002_021b9b20(cardId);
 }

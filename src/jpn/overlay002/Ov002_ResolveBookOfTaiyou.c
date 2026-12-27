@@ -11,9 +11,9 @@ struct Self {
 
 extern char data_ov002_022cf0c2[];
 extern char data_ov002_022cf0c4[];
-extern int Ov002_IsTargetStillThere(void *self, int i, int *out);
+extern int Ov002_IsTargetStillThere(void *self, int idx, int *out);
 extern unsigned short Ov002_GetTargetSlot(void *self, int idx);
-extern int Ov002_TryChangePosition(void *self, int a, int b, int c, int d);
+extern int Ov002_TryChangePosition(void *self, int player, int idx, int c, int d);
 extern void Ov002_FlipCardByEffect(void *self, int a, int b, int c);
 
 int Ov002_ResolveBookOfTaiyou(struct Self *self) {

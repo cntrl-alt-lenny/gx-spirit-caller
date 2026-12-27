@@ -21,7 +21,7 @@ extern short gSinCosTable[];
 extern int Div(int numerator, int denominator);
 /* BIOS square-root thunk consumes r0 and returns r0. */
 extern int Sqrt(int value);
-extern int func_02037d70(int modeArg, void *arg1, void *arg2);
+extern int Sound_SetVolume(int modeArg, void *arg1, void *arg2);
 extern int func_02037f94(int id, int volume, unsigned short frames);
 extern int FX_Atan2Idx(int y, int x);
 void func_020351c8(Obj *self) {
@@ -63,7 +63,7 @@ void func_020351c8(Obj *self) {
                 if (span > 0) volume -= Div((0x7f-listener->volume)*(distance-listener->nearDist),span);
             }
         }
-        if (self->volume != volume) func_02037d70((int)self, (void *)volume, 0);
+        if (self->volume != volume) Sound_SetVolume((int)self, (void *)volume, 0);
     }
     if (flags & 2) return;
     if (old && !(flags & 0x20)) return;

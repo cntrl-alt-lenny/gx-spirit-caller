@@ -1,6 +1,6 @@
 extern unsigned char *gMbWork;
 extern unsigned int data_021a9760;
-extern unsigned short *WM_ReadMPData(int,int);
+extern unsigned short *WM_ReadMPData(int table,int id);
 extern void func_020a10f0(unsigned short *,int);
 void func_020a1038(int arg) {
  unsigned short i; unsigned char *p;

@@ -1,7 +1,3 @@
-/* WM_GetAID: IRQ-bracketed null-checked halfword load — return
- * `data->p ? data->p->h_150 : 0` (offset = 0x100 + 0x50 = 0x150).
- */
-
 #include <nitro/os_irq.h>
 
 typedef struct {

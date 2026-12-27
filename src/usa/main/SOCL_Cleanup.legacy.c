@@ -22,7 +22,7 @@ extern struct S0219ecd8 *data_0219ebf8;
 extern struct S0219ecec data_0219ec0c;
 
 extern int SOCL_CalmDown(void);
-extern void OS_Sleep(int count);
+extern void OS_Sleep(int delay);
 extern int SOCLi_CleanupCommandPacketQueue(void);
 extern void CPS_Cleanup(void);
 extern void CPS_SetScavengerCallback(void *p);

@@ -1,4 +1,4 @@
-extern int Card_IsToken(int);
+extern int Card_IsToken(int id);
 extern void Ov002_CopyCardWord(void *dst, void *src);
 extern char data_ov002_022cf08c[];
 extern char data_ov002_022cf0a0[];

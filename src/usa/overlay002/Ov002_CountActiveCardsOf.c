@@ -1,8 +1,10 @@
+#include "game/ov002_areas.h"
+
 typedef unsigned int u32;
 typedef unsigned short u16;
-extern int Card_IsMonster(int x);
+extern int Card_IsMonster(int id);
 extern unsigned int Card_GetIcon(int id);
-extern int Ov002_GetSlotCardId(int player, int idx);
+extern int Ov002_GetSlotCardId(int player, int slot);
 extern char data_ov002_022cf08c[];
 extern char data_ov002_022cf18c[];
 extern char data_ov002_022cf194[];
@@ -32,7 +34,7 @@ int Ov002_CountActiveCardsOf(int player, int id, int except) {
             }
         }
     } else {
-        if (Ov002_GetSlotCardId(player, 10) == id) {
+        if (Ov002_GetSlotCardId(player, FIELD_SLOT) == id) {
             int off = (player & 1) * 0x868;
             u32 flags = *(u32 *)(data_ov002_022cf194 + off);
             if ((*(u16 *)(data_ov002_022cf18c + off) & ~((flags >> 6) & 1) & ~(((flags >> 1) | (flags >> 2)) & 1)) &&

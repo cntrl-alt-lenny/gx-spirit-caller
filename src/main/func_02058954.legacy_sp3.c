@@ -1,6 +1,6 @@
-extern int func_020601d0(void *a0, int a1, int *out);
-extern void Gpi_SetError(void *a0, int a1, void *a2);
-extern void Gpi_QueueError(void *a0, int a1, int a2);
+extern int func_020601d0(void *ctx, int a1, int *status);
+extern void Gpi_SetError(void *context, int error, void *message);
+extern void Gpi_QueueError(void *context, int a1, int kind);
 extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern char data_02100370[];
 extern char data_02100398[];

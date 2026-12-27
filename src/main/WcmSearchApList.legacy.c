@@ -14,15 +14,18 @@ struct Node {
     Node *next;
     Info info;
 };
+
 typedef struct {
     unsigned char _pad_00[4];
     Node *first;
 } Head;
+
 typedef struct {
     unsigned char _pad_00[0x2270];
     Head *head;
     unsigned int count;
 } Block;
+
 extern int WCM_CompareBssID(void *a, void *b);
 
 Node *WcmSearchApList(unsigned char *addr) {

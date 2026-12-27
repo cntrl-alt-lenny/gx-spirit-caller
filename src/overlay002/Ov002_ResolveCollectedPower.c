@@ -7,9 +7,9 @@ extern struct State data_ov002_022ce288;
 
 extern int Ov002_IsTargetStillThere(struct Node *self,int idx,int *out);
 extern u16 Ov002_GetTargetSlot(struct node *self,int idx);
-extern int Ov002_IsEquipCardAt(int side,int slot,int id);
-extern int func_ov002_021b34f4(int row_sel,int col_idx,int lo_want,int hi_want);
-extern int func_ov002_021b3ac0(int a,int b,int c,int d);
+extern int Ov002_IsEquipCardAt(int player,int slot,int id);
+extern int Ov002_GetSlotLinkKind(int player,int slot,int sourcePlayer,int sourceSlot);
+extern int Ov002_CanRetargetEquip(int player,int slot,int targetPlayer,int targetSlot);
 extern void Ov002_ChangeEquipTarget(int arg0,int arg1);
 extern int Ov002_DestroySlots(int a,int b);
 extern void func_ov002_021e2b3c(void);
@@ -30,8 +30,8 @@ int Ov002_ResolveCollectedPower(struct Self *self,struct Self *other) {
    for(i=0;i<2;i++) {
     side=data_ov002_022cf16c.turnPlayer^i;
     for(j=5;j<10;j++) {
-     if(data_ov002_022cf16c.players[side&1].slots[j].card.id && Ov002_IsEquipCardAt(side,j,data_ov002_022cf16c.players[side&1].slots[j].card.id) && !func_ov002_021b34f4(lo,hi,side,j)) {
-      if(func_ov002_021b3ac0(side,j,lo,hi)) {
+     if(data_ov002_022cf16c.players[side&1].slots[j].card.id && Ov002_IsEquipCardAt(side,j,data_ov002_022cf16c.players[side&1].slots[j].card.id) && !Ov002_GetSlotLinkKind(lo,hi,side,j)) {
+      if(Ov002_CanRetargetEquip(side,j,lo,hi)) {
        unsigned flags=data_ov002_022cf16c.players[side&1].slots[j].flags;
        if(((flags>>1)|(flags>>2))&1) {
         if(side==other->side && j==other->slot) other->f8=self->f8;

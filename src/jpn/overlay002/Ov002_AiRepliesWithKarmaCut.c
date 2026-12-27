@@ -1,17 +1,15 @@
-/* Ov002_AiRepliesWithKarmaCut: gate on func_ov002_02281964(self->b0); if
- * func_ov002_02281650(self, 1-self->b0, 0) is nonzero return 1; else
- * return whether func_ov002_02280870(self->b0) is negative. */
-#include "ov002_core.h"
-extern int func_ov002_02281964(int bit0);
-extern int func_ov002_02281650(void *self, int a, int b);
-extern int func_ov002_02280870(int bit0);
+#include "../game/ov002_ai.h"
 
-int Ov002_AiRepliesWithKarmaCut(struct Ov002Self *self) {
-    if (func_ov002_02281964(self->b0) == 0) {
+extern int func_ov002_02281964(int player);
+extern int Ov002_AiCountPriorityMonsterTargets(void *effect, int player, int);
+extern int Ov002_AiCompareBoards(int player);
+
+int Ov002_AiRepliesWithKarmaCut(Ov002Effect *effect) {
+    if (func_ov002_02281964(effect->player) == 0) {
         return 0;
     }
-    if (func_ov002_02281650(self, 1 - self->b0, 0) != 0) {
+    if (Ov002_AiCountPriorityMonsterTargets(effect, 1 - effect->player, 0) != 0) {
         return 1;
     }
-    return func_ov002_02280870(self->b0) < 0 ? 1 : 0;
+    return Ov002_AiCompareBoards(effect->player) < 0 ? 1 : 0;
 }

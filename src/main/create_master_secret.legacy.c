@@ -1,4 +1,4 @@
-extern void create_ms_sub(void *dst, void *src, void *ctx);
+extern void create_ms_sub(void *output, void *src, void *context);
 extern void func_02094688(void *dst, void *src, int n);
 
 extern char data_02101f28[];

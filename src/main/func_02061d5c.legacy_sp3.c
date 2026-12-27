@@ -15,7 +15,7 @@ struct Other {
     char pad00[0x24];
     int f24;
 };
-extern void func_02064aa0(Obj *self);
+extern void Gt2_FreeSocket(Obj *self);
 extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern char data_02101500[];
 extern char data_021014e4[];
@@ -39,7 +39,7 @@ int func_02061d5c(Obj *self, Other *other, int a, int b, int c, int d, int e) {
     self->f1c -= 1;
     other->f24 -= 1;
     if (self->f14 != 0 && self->f1c == 0) {
-        func_02064aa0(self);
+        Gt2_FreeSocket(self);
         return 0;
     }
     return 1;

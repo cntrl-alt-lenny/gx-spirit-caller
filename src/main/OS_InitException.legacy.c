@@ -5,6 +5,7 @@ struct HandlerArea {
     unsigned char padding[0xfdc];
     void (*handler)(void);
 };
+
 void OS_InitException(void) {
     struct HandlerArea *area = (struct HandlerArea *)0x027e3000;
     unsigned int handler = *(unsigned int *)0x027ffd9c;
@@ -19,5 +20,3 @@ void OS_InitException(void) {
     }
     data_021a6630 = 0;
 }
-
-

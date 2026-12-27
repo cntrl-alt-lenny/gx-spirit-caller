@@ -1,16 +1,17 @@
-extern char *GetSystemWork(void);
-extern int SysWork_GetTime(void);
-extern int StoryEvent_GetTrigger(char *a);
+#include "../game/system_calls.h"
 
-int StoryEvent_CheckGoHome(char *a) {
-    char *r5 = GetSystemWork();
-    int r;
-    if (*(int *)(a + 8) == 0 && *(int *)(r5 + 0x918) == 0 &&
+extern u32 StoryEvent_GetTrigger(StoryRequest *event);
+
+int StoryEvent_CheckGoHome(StoryRequest *event) {
+    SavedSystem *system = SAVED_SYSTEM();
+    int trigger;
+
+    if (event->chapterScript == 0 && system->scriptStep == 0 &&
         SysWork_GetTime() == 0xff &&
-        ((unsigned int)((unsigned int)*(int *)(r5 + 0x900) << 7) >> 0x1f) == 0) {
-        r = StoryEvent_GetTrigger(a);
-        if (r == 2 || r == 5 || r == 7) {
-            *(int *)(a + 0x10) |= 0x2000;
+        ((unsigned int)((unsigned int)*(int *)((char *)system + 0x900) << 7) >> 0x1f) == 0) {
+        trigger = StoryEvent_GetTrigger(event);
+        if (trigger == 2 || trigger == 5 || trigger == 7) {
+            event->flags |= STORY_GO_HOME;
             return 1;
         }
     }

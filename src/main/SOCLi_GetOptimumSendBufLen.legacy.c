@@ -23,20 +23,25 @@ typedef struct {
 
 extern GlobalList gOsThreadInfo;
 extern Settings data_0219ecec;
-/* Assembly primitive returns the previous IRQ mask in r0. */
-
 int SOCLi_GetOptimumSendBufLen(int size) {
     Limits *limits = gOsThreadInfo.context->limits;
     int saved = OS_DisableIrq();
     int quantum;
     int count;
+
     if (limits != 0) {
         int a = limits->limit2e;
+
         if (a != 0 && limits->limit2c != 0) {
             int b = limits->limit2c;
             int cap = data_0219ecec.limit;
-            if (a > b) a = b;
-            if (a > cap) a = cap;
+
+            if (a > b) {
+                a = b;
+            }
+            if (a > cap) {
+                a = cap;
+            }
             quantum = a * 2;
         } else {
             quantum = data_0219ecec.limit * 2;
@@ -47,7 +52,9 @@ int SOCLi_GetOptimumSendBufLen(int size) {
     OS_RestoreIrq(saved);
     if (quantum > 0) {
         count = size / quantum;
-        if (count > 0) return quantum * count;
+        if (count > 0) {
+            return quantum * count;
+        }
     }
     return size;
 }

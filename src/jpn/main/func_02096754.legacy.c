@@ -9,7 +9,7 @@ typedef struct { char *buffer; u32 capacity; u16 size, index; } Output;
 typedef struct { u32 pad[2]; u32 *data; u32 flags; u32 pad10[4]; u32 id; u16 index; char pad26[10]; Output out; } Input;
 typedef struct { u32 pad0; union { u32 id; u16 index; } key; u32 pad8; int isdir; u32 length; char name[128]; } Entry;
 struct Obj { u32 pad0[2]; u32 *data; u32 flags; u32 pad10[4]; u32 pad20; u16 parent, pad26; u32 pad28; u32 nextParent; Entry *entry; u32 mode; u32 pad38[5]; };
-extern void FSi_SeekDirDirect(void *a0, int a1);
+extern void FSi_SeekDirDirect(void *context, int index);
 extern void func_02094688(const void *src, void *dst, u32 size);
 extern char data_021023d4[];
 static inline int special(Input *p) { if (p->flags & 0x20) return 1; else return 0; }

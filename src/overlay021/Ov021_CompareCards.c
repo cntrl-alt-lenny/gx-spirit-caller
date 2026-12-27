@@ -19,7 +19,7 @@ int Ov021_CompareCards(PairGame *game) {
         game->chosen[game->chosenCount] = tile;
         game->chosenCount++;
         if (game->chosenCount < 2) {
-            ScriptObject_SetValue((void *)Script_FindObject(game->script, OBJECT_3D, PAIR_OBJECT_CURSOR),
+            ScriptObject_SetValue(Script_FindObject(game->script, OBJECT_3D, PAIR_OBJECT_CURSOR),
                 VALUE_ALPHA, 31);
             game->stateDone = 1;
         } else {
@@ -27,7 +27,7 @@ int Ov021_CompareCards(PairGame *game) {
         }
     } else if (game->timer == 45 && game->isPair != 0) {
         for (i = 0; i < 2; i++) {
-            object = (void *)Script_FindObject(game->script, OBJECT_3D, i + PAIR_OBJECT_MARK);
+            object = Script_FindObject(game->script, OBJECT_3D, i + PAIR_OBJECT_MARK);
             ScriptObject_SetValue(object, VALUE_X, TILE_X(game->chosen[i] % COLUMNS));
             ScriptObject_SetValue(object, VALUE_Y, TILE_Y(game->chosen[i] / COLUMNS));
             ScriptObject_SetValue(object, VALUE_Z, 2);
@@ -39,16 +39,16 @@ int Ov021_CompareCards(PairGame *game) {
         Ov021_DrawScore(game);
     } else if (game->timer == 60 && game->isPair == 0) {
         for (i = 0; i < 2; i++) {
-            object = (void *)Script_FindObject(game->script, OBJECT_3D,
+            object = Script_FindObject(game->script, OBJECT_3D,
                 game->chosen[i] + PAIR_OBJECT_TILE);
             ScriptObject_SetValue(object, VALUE_FLAGS,
-                (func_020216bc(object, VALUE_FLAGS) & ~OBJECT_FACE_UP) | OBJECT_TURN);
+                (ScriptObject_GetValueThunk(object, VALUE_FLAGS) & ~OBJECT_FACE_UP) | OBJECT_TURN);
         }
     } else if (game->timer == 90) {
         if (game->pairsFound >= PAIRS) {
             for (i = 0; i < TILES; i++) {
-                object = (void *)Script_FindObject(game->script, OBJECT_3D, i + PAIR_OBJECT_TILE);
-                flags = func_020216bc(object, VALUE_FLAGS) | OBJECT_LEAVE;
+                object = Script_FindObject(game->script, OBJECT_3D, i + PAIR_OBJECT_TILE);
+                flags = ScriptObject_GetValueThunk(object, VALUE_FLAGS) | OBJECT_LEAVE;
                 ScriptObject_SetValue(object, VALUE_FLAGS, flags);
             }
         } else {
@@ -56,7 +56,7 @@ int Ov021_CompareCards(PairGame *game) {
                 game->faceUp[game->chosen[0]] = 0;
                 game->faceUp[game->chosen[1]] = 0;
             }
-            ScriptObject_SetValue((void *)Script_FindObject(game->script, OBJECT_3D, PAIR_OBJECT_CURSOR),
+            ScriptObject_SetValue(Script_FindObject(game->script, OBJECT_3D, PAIR_OBJECT_CURSOR),
                 VALUE_ALPHA, 31);
             game->chosenCount = 0;
             game->stateDone = 1;

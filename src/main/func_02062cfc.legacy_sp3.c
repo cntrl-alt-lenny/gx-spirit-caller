@@ -20,9 +20,9 @@ typedef struct {
     int field_90;
 } Obj02062e6c;
 
-extern void func_020613d8(buf_020613d8_t *b, signed char *src, int n);
-extern int func_02062eec(obj_02062eec_t *o, int mode, int need, int *out);
-extern int func_02062e6c(Obj02062e6c *self);
+extern void Gt2_AppendBytes(buf_020613d8_t *b, signed char *src, int n);
+extern int Gt2_BeginReliableMessage(obj_02062eec_t *o, int mode, int need, int *out);
+extern int Gt2_SendLastQueuedMessage(Obj02062e6c *self);
 
 typedef struct {
     char pad[0x50];
@@ -34,15 +34,15 @@ typedef struct {
 
 int func_02062cfc(Obj02062cfc *self, signed char *a1, signed char *a2) {
     int local;
-    if (func_02062eec((obj_02062eec_t *)self, 2, 0x47, &local) == 0) {
+    if (Gt2_BeginReliableMessage((obj_02062eec_t *)self, 2, 0x47, &local) == 0) {
         return 0;
     }
     if (local != 0) {
         return 1;
     }
-    func_020613d8(&self->buf, a1, 0x20);
-    func_020613d8(&self->buf, a2, 0x20);
-    if (func_02062e6c((Obj02062e6c *)self) == 0) {
+    Gt2_AppendBytes(&self->buf, a1, 0x20);
+    Gt2_AppendBytes(&self->buf, a2, 0x20);
+    if (Gt2_SendLastQueuedMessage((Obj02062e6c *)self) == 0) {
         return 0;
     }
     self->field_8c = self->field_88;

@@ -3,8 +3,8 @@
 
 #include <runtime/sinit.h>
 
-extern void func_ov002_022bda00(void *obj);
-extern void func_ov002_022bda04(void *obj);
+extern void Ov002_ConstructSpriteEffectsStub(void *obj);
+extern void Ov002_DestroySpriteEffectsStub(void *obj);
 
 extern char data_ov002_022d2810[];
 extern char data_ov002_022d281c[];
@@ -13,8 +13,8 @@ extern char data_ov002_022d281c[];
 #pragma section INIT begin
 
 void __sinit_ov002_022ca724(void) {
-    func_ov002_022bda00(data_ov002_022d281c);
-    __register_global_object(data_ov002_022d281c, func_ov002_022bda04, data_ov002_022d2810);
+    Ov002_ConstructSpriteEffectsStub(data_ov002_022d281c);
+    __register_global_object(data_ov002_022d281c, Ov002_DestroySpriteEffectsStub, data_ov002_022d2810);
 }
 
 #pragma section INIT end

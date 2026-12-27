@@ -1,63 +1,101 @@
-typedef struct Header { unsigned char pad[12]; unsigned short offset, count; } Header;
-typedef struct Entry { int type; signed char name[0x20]; int a,b; void **out; void (*callback)(int); int arg; void *data; } Entry;
+/* Mode 1 stops after reading. Mode 2 only processes data already in memory. */
+typedef struct Header {
+    unsigned char pad[12];
+    unsigned short offset, count;
+} Header;
+
+typedef struct LoadRequest {
+    int type;
+    signed char name[0x20];
+    int texture, palette;
+    void **out;
+    void (*callback)(int);
+    int arg;
+    void *data;
+} LoadRequest;
+
 typedef struct {
     char pad0[0x12b4];
-    Entry entries[0x90];
+    LoadRequest entries[0x90];
     short end, start;
-} Block;
-extern Block gScriptShared;
-extern char data_020c67bc[],data_020c67c8[],data_020c67d4[],data_020c67e0[];
-extern void *File_Load(void *,int,int);
-extern void Task_Invoke(void *p);
-extern int String_Find(const void *,const void *);
-extern int GraphicsLoad_Run(void *);
-extern int Texture_Load(Header *file,int texture,int palette);
-extern void *Card_LoadSmallPicture(int);
-extern void *Card_LoadTexture16(int);
+} LoadQueue;
+
+extern LoadQueue gScriptShared;
+extern char data_020c67bc[], data_020c67c8[], data_020c67d4[], data_020c67e0[];
+extern void *File_Load(void *path, int alignment, int group);
+extern void Task_Invoke(void *block);
+extern int String_Find(const void *text, const void *pattern);
+extern int GraphicsLoad_Run(void *load);
+extern int Texture_Load(Header *file, int texture, int palette);
+extern void *Card_LoadSmallPicture(int id);
+extern void *Card_LoadTexture16(int card);
 extern void *Card_LoadTexture128(int id);
-extern void *MonsterPicture_Load(int id);
+extern void *MonsterPicture_Load(signed char *path);
+
 int LoadQueue_Run(int mode) {
-    Block *block = &gScriptShared;
-    Entry *e;
-    if (gScriptShared.start == gScriptShared.end) return 0;
-    e = &block->entries[block->start];
-    if (e->data == 0) {
-        if (mode == 2) return 0;
-        switch (e->type) {
+    LoadQueue *block = &gScriptShared;
+    LoadRequest *entry;
+
+    if (gScriptShared.start == gScriptShared.end) {
+        return 0;
+    }
+    entry = &block->entries[block->start];
+    if (entry->data == 0) {
+        if (mode == 2) {
+            return 0;
+        }
+        switch (entry->type) {
         case 0:
-            if (String_Find(e->name,data_020c67bc) >= 0) {
-                e->data = Card_LoadTexture16((e->name[8]-'0')*1000 + (e->name[9]-'0')*100 + (e->name[10]-'0')*10 + (e->name[11]-'0'));
-            } else if (String_Find(e->name,data_020c67c8) >= 0) {
-                e->data = Card_LoadTexture128((e->name[9]-'0')*1000 + (e->name[10]-'0')*100 + (e->name[11]-'0')*10 + (e->name[12]-'0'));
-            } else if (String_Find(e->name,data_020c67d4) >= 0) {
-                e->data = MonsterPicture_Load((int)e->name);
+            if (String_Find(entry->name, data_020c67bc) >= 0) {
+                entry->data = Card_LoadTexture16((entry->name[8] - '0') * 1000 +
+                    (entry->name[9] - '0') * 100 + (entry->name[10] - '0') * 10 +
+                    (entry->name[11] - '0'));
+            } else if (String_Find(entry->name, data_020c67c8) >= 0) {
+                entry->data = Card_LoadTexture128((entry->name[9] - '0') * 1000 +
+                    (entry->name[10] - '0') * 100 + (entry->name[11] - '0') * 10 +
+                    (entry->name[12] - '0'));
+            } else if (String_Find(entry->name, data_020c67d4) >= 0) {
+                entry->data = MonsterPicture_Load(entry->name);
             } else {
-                e->data = File_Load(e->name,4,0);
+                entry->data = File_Load(entry->name, 4, 0);
             }
             break;
         case 1:
-            e->data = File_Load(e->name,4,0);
-            *e->out = e->data;
+            entry->data = File_Load(entry->name, 4, 0);
+            *entry->out = entry->data;
             break;
         case 2:
-            if (String_Find(e->name,data_020c67e0) >= 0) {
-                e->data = Card_LoadSmallPicture((e->name[8]-'0')*1000 + (e->name[9]-'0')*100 + (e->name[10]-'0')*10 + (e->name[11]-'0'));
+            if (String_Find(entry->name, data_020c67e0) >= 0) {
+                entry->data = Card_LoadSmallPicture((entry->name[8] - '0') * 1000 +
+                    (entry->name[9] - '0') * 100 + (entry->name[10] - '0') * 10 +
+                    (entry->name[11] - '0'));
             } else {
-                e->data = File_Load(e->name,4,0);
+                entry->data = File_Load(entry->name, 4, 0);
             }
-            *e->out = e->data;
+            *entry->out = entry->data;
             break;
         }
-        if (mode == 1) return 1;
+        if (mode == 1) {
+            return 1;
+        }
     }
-    switch (e->type) {
-    case 0: Texture_Load(e->data,e->a,e->b); break;
-    case 1: case 2: GraphicsLoad_Run(e->out); break;
+    switch (entry->type) {
+    case 0:
+        Texture_Load(entry->data, entry->texture, entry->palette);
+        break;
+    case 1:
+    case 2:
+        GraphicsLoad_Run(entry->out);
+        break;
     }
-    Task_Invoke(e->data);
-    e->data = 0;
-    if (e->callback) e->callback(e->arg);
+    Task_Invoke(entry->data);
+    entry->data = 0;
+    if (entry->callback) {
+        entry->callback(entry->arg);
+    }
     block->start = 1 + block->start;
-    if (block->start >= 0x90) block->start = 0;
+    if (block->start >= 0x90) {
+        block->start = 0;
+    }
     return 1;
 }

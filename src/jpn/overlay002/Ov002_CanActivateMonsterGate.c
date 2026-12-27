@@ -11,7 +11,7 @@ struct F022081b0_Self {
 };
 
 extern char data_ov002_022cf09c[];
-extern int Ov002_CountTributableMonstersExcept(unsigned int bit0, int mask);
+extern int Ov002_CountTributableMonstersExcept(unsigned int self, int excludeKey);
 
 int Ov002_CanActivateMonsterGate(struct F022081b0_Self *self) {
     if (self->f2.tag6 != 0x23) {

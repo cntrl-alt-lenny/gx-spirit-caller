@@ -8,10 +8,10 @@ extern void Assert_Fail(const char *expr, const char *file, const char *func, in
 
 typedef struct Obj {
     char _pad_00[0x40];
-    int  field_40;            /* +0x40 */
+    unsigned char *field_40;            /* +0x40 */
 } Obj;
 
-int func_02062498(Obj *p) {
+unsigned char *func_02062498(Obj *p) {
     if (p == 0)
         Assert_Fail(data_02101518, data_02101524, 0, 0x1a3);
     return p->field_40;

@@ -4,12 +4,12 @@
 extern int data_021a6244;
 extern int gGxDmaChannel;
 
-void GX_LoadOBJExtPltt(void *a, int b, int n) {
-    char *dst = (char *)data_021a6244 + b;
+void GX_LoadOBJExtPltt(void *src, int offset, int size) {
+    char *dst = (char *)data_021a6244 + offset;
     int handle = gGxDmaChannel;
     if (handle != -1) {
-        MI_DmaCopy32Async(handle, a, dst, n, 0, 0);
+        MI_DmaCopy32Async(handle, src, dst, size, 0, 0);
     } else {
-        Copy32(a, dst, n);
+        Copy32(src, dst, size);
     }
 }

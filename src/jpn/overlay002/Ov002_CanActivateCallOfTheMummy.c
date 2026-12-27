@@ -6,22 +6,22 @@ typedef struct {
     u16 rest : 15;
 } Card;
 
-extern int func_ov002_021ff2cc(Card *c, int b);
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(Card *effect, int b);
 extern int Ov002_CountMonsters(int a);
-extern int func_ov002_021ff230(Card *c, int b);
-extern int Ov002_CountListableCards(int a, int b, int c);
+extern int Ov002_CanActivateOncePerTurn(Card *effect, int b);
+extern int Ov002_CountListableCards(int player, int card, int filter);
 
 int Ov002_CanActivateCallOfTheMummy(Card *c, int b)
 {
     u32 i;
 
-    if (func_ov002_021ff2cc(c, b) == 0) {
+    if (Ov002_CanActivateSpecialSummonWithFreeZone(c, b) == 0) {
         return 0;
     }
     if (Ov002_CountMonsters(c->side) != 0) {
         return 0;
     }
-    if (func_ov002_021ff230(c, b) == 0) {
+    if (Ov002_CanActivateOncePerTurn(c, b) == 0) {
         return 0;
     }
     i = 0;

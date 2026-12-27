@@ -13,8 +13,8 @@ struct Self0221429c {
 
 extern int Ov002_GetSlotAttack(int player, int idx);
 extern int Ov002_DestroySlots(void *self, int mask);
-extern int Ov002_DealEffectDamage(void *self, int player, int n);
-extern void Ov002_QueueSetSlotFlag(int player, int idx, int a, int b);
+extern int Ov002_DealEffectDamage(void *card, int side, int amount);
+extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 
 int Ov002_ResolveJigenBakudan(struct Self0221429c *self) {
     int i;

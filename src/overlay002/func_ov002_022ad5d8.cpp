@@ -1,7 +1,7 @@
 /* The duel menu's card strip and its slider.
  * The static constructor __sinit_func_ov002_022ad5d8.cpp stores the slider's vtable (022cc4ec, its
- * functions from 022cc4f4) in data_ov002_022d11bc, the vtable holds 022ad5d8, and 022ad7e4 draws
- * the slider through it. Slider, Control and Menu are our names. */
+ * functions from 022cc4f4) in data_ov002_022d11bc, the vtable holds 022ad5d8, and
+ * Ov002_DrawCardListStrip draws the slider through it. Slider, Control and Menu are our names. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -22,47 +22,54 @@ struct Control {
 };
 struct Slider : Control {
     virtual void draw();
-    int unkC, choice, mode, value, selected, unk20;
-    u8 active, unk25[7];
-    int offset, min, max, unk38, position, start, end, unk48;
+    int hit, pressed, dragPart, thumbOffset, grabOffset, repeatTicks;
+    u8 shown, pad25[3];
+    int width;
+    int border, thumbSize, trackLength;
+    u8 horizontal, pad39[3];
+    int top, min, max, pageSize;
 };
 struct Menu {
-    int unk0, mode, unk8, unkC, unk10, unk14, state, unk1c, index, unk24, start, unk2c, row, unk34, phase;
-    int unk3c[3], redraw, unk4c[5], cursor, sort;
+    int active, mode, bits, mask, choice, selection, invalid, cancel;
+    int index, count, scroll, unk2C, row, height, fade;
+    int showResultScroll, cycleChoices, closing, opening, total;
+    int unk50, unk54, pad58[2], cursor, sort;
     int *cards;
     int unk6c, *ids, unk74[0x61];
     Slider slider;
 };
 
-extern "C" u32 Card_GetType(int card);
-extern "C" u32 Card_GetAttribute(int card);
-extern "C" u32 Card_GetIcon(int card);
-extern "C" int Card_IsMonster(int card);
-extern "C" int NNS_G2dEntryOamManagerOam(void *queue, const void *sprite, int count);
-extern "C" int func_ov002_021afaf0(void);
-extern "C" int func_ov002_021afbc4(void);
-extern "C" int func_ov002_0229d0b0(CardTiles *table, int card);
-extern "C" int func_ov002_022a16b0(Menu *menu);
-extern "C" Pair func_ov002_022a2a40(Menu *menu, int i);
-extern "C" int func_ov002_022abf88(Menu *menu, int i);
-extern "C" int func_ov002_022abfc0(Menu *menu, int i);
-extern "C" int func_ov002_022abff4(Menu *menu, int i);
-extern "C" int func_ov002_022ac028(Menu *menu, int i);
-extern "C" void func_ov002_022ac03c(Menu *menu);
+extern "C" u32 Card_GetType(int id);
+extern "C" u32 Card_GetAttribute(int id);
+extern "C" u32 Card_GetIcon(int id);
+extern "C" int Card_IsMonster(int id);
+extern "C" int NNS_G2dEntryOamManagerOam(void *manager, const void *entries, int count);
+extern "C" int Ov002_GetListSelectionLimit(void);
+extern "C" int Ov002_GetCardListCount(void);
+extern "C" int Ov002_AcquireSmallCardTiles(CardTiles *cache, int cardId);
+extern "C" int Ov002_GetDialogTop(Menu *dialog);
+extern "C" Pair Ov002_GetDialogChoicePosition(Menu *out, int dialog);
+extern "C" int Ov002_GetDisplayedListCardId(Menu *dialog, int index);
+extern "C" int Ov002_GetDisplayedListCardFlags(Menu *dialog, int index);
+extern "C" int Ov002_GetDisplayedListCardArea(Menu *dialog, int index);
+extern "C" int Ov002_GetDisplayedListSelectionOrder(Menu *dialog, int index);
+extern "C" void Ov002_LoadCardListSprites(Menu *menu);
 
 extern "C" int gSharedState[]; /* [14] counts frames */
 extern "C" u8 data_ov002_022d0f98[];
 extern "C" CardTiles data_ov002_022d1014;
 
 /* Up to the next symbol, data_ov002_022d1400. Nothing in the original clears the menu in one go,
- * so that its last word (slider.unk48) belongs to it is an assumption. */
+ * so that its last word (slider.pageSize) belongs to it is an assumption. */
 Menu data_ov002_022d11bc;
 
 static inline void setPosition(Sprite *s, int x, int y) {
     s->attr = (s->attr & 0xfe00ff00) | (y & 255) | ((u32)(x & 511) << 16);
 }
 static inline void setTile(Sprite *s, int offset) { s->tile = (s->tile & ~0x3ff) | (offset / 128); }
-static inline void setAttr(Sprite *s, int x, int y, u32 attr) { s->attr = attr | (y & 255) | ((u32)(x & 511) << 16); }
+static inline void setAttr(Sprite *s, int x, int y, u32 attr) {
+    s->attr = attr | (y & 255) | ((u32)(x & 511) << 16);
+}
 static inline void setSprite(Sprite *s, int x, int y, u32 attr, int palette, int offset) {
     s->attr = attr | (y & 255) | ((u32)(x & 511) << 16);
     s->tile = palette | (offset / 128);
@@ -73,36 +80,36 @@ static inline void drawSprite(Sprite *s) { NNS_G2dEntryOamManagerOam(data_ov002_
 void Slider::draw() {
     Sprite s;
     int moved, knob;
-    if (!active) return;
+    if (!shown) return;
     s.attr = 0x80006400;
     s.tile = 0x5000;
-    if (mode == 3) moved = value;
-    else moved = ((max - min) * (position - start) + (end - start) / 2) / (end - start);
-    knob = x + offset;
+    if (dragPart == 3) moved = thumbOffset;
+    else moved = ((trackLength - thumbSize) * (top - min) + (max - min) / 2) / (max - min);
+    knob = x + border;
     knob += moved;
     setPosition(&s, knob, y + 3);
-    setTile(&s, 0x11200 + ((selected != -1) << 9));
+    setTile(&s, 0x11200 + ((grabOffset != -1) << 9));
     drawSprite(&s);
     setPosition(&s, x, y + 3);
-    setTile(&s, 0x11600 + ((choice == -1) << 9));
+    setTile(&s, 0x11600 + ((pressed == -1) << 9));
     drawSprite(&s);
-    setPosition(&s, x + offset + max, y + 3);
-    setTile(&s, 0x11a00 + ((choice == 1) << 9));
+    setPosition(&s, x + border + trackLength, y + 3);
+    setTile(&s, 0x11a00 + ((pressed == 1) << 9));
     drawSprite(&s);
 }
 
 /* Draw the sort buttons, the visible cards with their marks, and the slider. */
-extern "C" void func_ov002_022ad7e4(Menu *p) {
+extern "C" void Ov002_DrawCardListStrip(Menu *p) {
     int c[6], icons[6];
     Sprite s;
     int i, row;
     int selected, count, a;
-    if (p->phase < 8) return;
-    if (p->redraw) func_ov002_022ac03c(p);
+    if (p->fade < 8) return;
+    if (p->opening) Ov002_LoadCardListSprites(p);
     s.attr = 0x40002400;
     s.tile = 0x1000;
     for (i = 0, row = 0; i < 7; i++) {
-        setPosition(&s, row + 60, func_ov002_022a16b0(p) + 24);
+        setPosition(&s, row + 60, Ov002_GetDialogTop(p) + 24);
         setTile(&s, 0xc380 + i * 256);
         drawSprite(&s);
         row += 24;
@@ -113,31 +120,32 @@ extern "C" void func_ov002_022ad7e4(Menu *p) {
     if (p->cursor >= 2) {
         selected = p->cursor - 2;
         if (gSharedState[14] & 4) {
-            setPosition(&s, selected * 24 + 32, func_ov002_022a16b0(p) + 24);
+            setPosition(&s, selected * 24 + 32, Ov002_GetDialogTop(p) + 24);
             drawSprite(&s);
         }
     }
     if (selected != p->sort) {
-        setPosition(&s, p->sort * 24 + 32, func_ov002_022a16b0(p) + 24);
+        setPosition(&s, p->sort * 24 + 32, Ov002_GetDialogTop(p) + 24);
         drawSprite(&s);
     }
     s.attr = 0x80002400;
     s.tile = 0;
-    count = func_ov002_021afbc4() > 6 ? 6 : func_ov002_021afbc4();
+    count = Ov002_GetCardListCount() > 6 ? 6 : Ov002_GetCardListCount();
     for (a = 0; a < count; a++) {
-        Pair pos = func_ov002_022a2a40(p, a);
+        Pair pos = Ov002_GetDialogChoicePosition(p, a);
         int index, y, id, flags, special, kind;
-        index = p->start + a;
-        y = pos.y + func_ov002_022a16b0(p);
-        id = func_ov002_022abf88(p, index);
-        flags = func_ov002_022abfc0(p, index);
+        index = p->scroll + a;
+        y = pos.y + Ov002_GetDialogTop(p);
+        id = Ov002_GetDisplayedListCardId(p, index);
+        flags = Ov002_GetDisplayedListCardFlags(p, index);
         special = (flags & 0x8000) != 0;
-        kind = func_ov002_022abff4(p, index);
-        /* how many copies, digit by digit from the right */
-        if ((func_ov002_021afaf0() > 1 || p->mode == -72) && func_ov002_022ac028(p, index)) {
+        kind = Ov002_GetDisplayedListCardArea(p, index);
+        /* selection order, digit by digit from the right */
+        if ((Ov002_GetListSelectionLimit() > 1 || p->mode == -72) &&
+                Ov002_GetDisplayedListSelectionOrder(p, index)) {
             Sprite n;
             int x = pos.x + 2;
-            int value = func_ov002_022ac028(p, index) % 100;
+            int value = Ov002_GetDisplayedListSelectionOrder(p, index) % 100;
             int ny = y + 5;
             setSprite(&n, pos.x + 2, ny, 0x400, 0x5000, 0x3600 + ((value % 10) << 7));
             drawSprite(&n);
@@ -153,7 +161,7 @@ extern "C" void func_ov002_022ad7e4(Menu *p) {
             drawSprite(&n);
         }
         /* the frame round the chosen card, its two colours pulsing */
-        if (index == p->index && p->state == 0) {
+        if (index == p->index && p->invalid == 0) {
             int j, fade;
             Sprite h;
             setAttr(&h, pos.x - 16, y - 16, 0x80000400);
@@ -176,7 +184,8 @@ extern "C" void func_ov002_022ad7e4(Menu *p) {
             *(u16 *)0x0500077c = c[3] | (c[4] << 5) | (c[5] << 10);
         }
         setPosition(&s, pos.x - 16, y - 16);
-        s.tile = (s.tile & ~0x3ff) | ((u32)func_ov002_0229d0b0(&data_ov002_022d1014, id) >> 7);
+        s.tile = (s.tile & ~0x3ff) | ((u32)Ov002_AcquireSmallCardTiles(&data_ov002_022d1014, id) >>
+                7);
         drawSprite(&s);
         /* the property the list is sorted by */
         {

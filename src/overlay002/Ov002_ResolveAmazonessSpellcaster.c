@@ -6,7 +6,8 @@ struct Self { u16 id; u16 pad[2]; u16 lo:8; u16 count:8; };
 extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
 extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
 extern int Ov002_GetSlotBaseAttack(int a, int b);
-extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+        unsigned short value);
 int Ov002_ResolveAmazonessSpellcaster(struct Self *self) {
     int a, b;
     int x, y, z, w;

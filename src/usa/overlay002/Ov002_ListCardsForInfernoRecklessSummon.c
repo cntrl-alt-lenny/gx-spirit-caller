@@ -1,11 +1,12 @@
+#include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
 
-extern int Card_HasSameName(int, int);
-extern int Ov002_CountActiveCardsOf(int, int, int);
-extern int Ov002_CountActiveCards(int);
-extern int func_ov002_021c3304(int, int, int);
+extern int Card_HasSameName(int first, int second);
+extern int Ov002_CountActiveCardsOf(int player, int id, int except);
+extern int Ov002_CountActiveCards(int id);
+extern int func_ov002_021c3304(int player, int gravePlayer, int graveIndex);
 extern int func_ov002_021ca360(int, int);
-extern void Ov002_AddToCardList(int, int, int);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForInfernoRecklessSummon(int player, int unused, int card) {
     unsigned int i = 0;
     if (data_ov002_022cf08c.players[player & 1].deckCount > i) {
@@ -13,7 +14,7 @@ void Ov002_ListCardsForInfernoRecklessSummon(int player, int unused, int card) {
         Ov002Player *base = &data_ov002_022cf08c.players[player & 1];
         do {
             if (Card_HasSameName(e->id, card) != 0 && func_ov002_021ca360(player, card) != 0)
-                Ov002_AddToCardList(player, 13, i);
+                Ov002_AddToCardList(player, DECK, i);
             i++;
             e++;
         } while (i < base->deckCount);
@@ -25,7 +26,7 @@ void Ov002_ListCardsForInfernoRecklessSummon(int player, int unused, int card) {
             Ov002Player *base = &data_ov002_022cf08c.players[player & 1];
             do {
                 if (Card_HasSameName(e->id, card) != 0 && func_ov002_021c3304(player, player, i) != 0)
-                    Ov002_AddToCardList(player, 14, i);
+                    Ov002_AddToCardList(player, GRAVE, i);
                 i++;
                 e++;
             } while (i < base->graveCount);
@@ -37,7 +38,7 @@ void Ov002_ListCardsForInfernoRecklessSummon(int player, int unused, int card) {
         Ov002Player *base = &data_ov002_022cf08c.players[player & 1];
         do {
             if (Card_HasSameName(e->id, card) != 0 && func_ov002_021ca360(player, card) != 0)
-                Ov002_AddToCardList(player, 11, i);
+                Ov002_AddToCardList(player, HAND, i);
             i++;
             e++;
         } while (i < base->handCount);

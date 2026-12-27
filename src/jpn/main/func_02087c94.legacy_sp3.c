@@ -7,7 +7,7 @@
  *     bl func_0209503c(p[60])
  *     add sp, sp, #4; ldmfd sp!, {pc}
  */
-extern void func_0209503c(unsigned char x, int, int);
+extern void func_0209503c(unsigned char tracks, int, int value);
 
 void func_02087c94(unsigned char **pp, int arg1, int arg2) {
     unsigned char *p = *pp;

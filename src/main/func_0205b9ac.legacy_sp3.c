@@ -2,9 +2,9 @@
  * func_0205ba5c, assert-log on failure, then re-check and either write
  * the fields out through 3 out-params or fall back to Gpi_SetErrorString. */
 
-extern int func_0205ba5c(int a0, int a1, int a2);
+extern int func_0205ba5c(int day, int month, int year);
 extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
-extern void Gpi_SetErrorString(void *p, char *msg);
+extern void Gpi_SetErrorString(void *context, char *message);
 
 extern char data_02100a64[];
 extern char data_02100a20[];

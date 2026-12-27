@@ -348,7 +348,7 @@ class TestCheckersDecideTheVerdict(unittest.TestCase):
                 code = gate3.main(["--scope", scope, "--no-tests"])
         return code, stdout.getvalue(), calls
 
-    def test_both_checkers_run_for_every_built_region(self):
+    def test_all_checkers_run_for_every_built_region(self):
         code, output, calls = self._gate({})
         self.assertEqual(code, 0, output)
         refs = [c for c in calls if c[1:2] == ["tools/check_references.py"]]
@@ -356,6 +356,7 @@ class TestCheckersDecideTheVerdict(unittest.TestCase):
         every = ["--version", "eur", "--version", "usa", "--version", "jpn"]
         self.assertEqual(refs[0][2:], every)
         self.assertEqual(lint[0][2:], every)
+        self.assertIn([gate3.PY, "tools/check_call_mismatches.py", "--check", *every], calls)
         self.assertIn("GATE PASS", output)
         self.assertEqual(output.splitlines()[-1], "gate3: GATE EXIT 0")
 
@@ -371,6 +372,13 @@ class TestCheckersDecideTheVerdict(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("fake-matches check did not pass (exit 1)", output)
         self.assertEqual(output.splitlines()[-1], "gate3: GATE EXIT 1")
+
+    def test_call_findings_and_missing_inputs_fail_the_gate(self):
+        for failure in (1, 2):
+            code, output, calls = self._gate({"call_mismatches": failure}, scope="usa")
+            self.assertEqual(code, failure, output)
+            self.assertIn([gate3.PY, "tools/check_call_mismatches.py", "--check", "--version", "usa"], calls)
+            self.assertIn(f"call-mismatches check did not pass (exit {failure})", output)
 
     def test_a_checker_with_no_verdict_is_infrastructure_not_a_pass(self):
         code, output, _ = self._gate({"references": 2})

@@ -1,3 +1,4 @@
+/* Each 5000 points spent earns one present. Clerks two and three share a counter. */
 extern char data_02105f4c[];
 extern char *GetSystemWork(void);
 extern int Store_GetClerk(void);

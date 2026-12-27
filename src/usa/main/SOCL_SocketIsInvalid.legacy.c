@@ -1,7 +1,7 @@
 /* SOCL_SocketIsInvalid: twin of SOCL_SocketIsInTrash — table symbol data_0219ec68,
  * inverted result polarity (0 on hit vs. 1 on hit-or-skip). */
 
-extern int SOCLi_SocketGetNextPtr(int g, int a0);
+extern int SOCLi_SocketGetNextPtr(int self, int target);
 extern char data_0219ec68[];
 
 int SOCL_SocketIsInvalid(int param0) {

@@ -1,8 +1,9 @@
+#include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
 
-extern int Card_GetType(int x);
-extern int func_ov002_021c33e4(int a, int b, int c);
-extern void Ov002_AddToCardList(int a, int b, int c);
+extern int Card_GetType(int id);
+extern int func_ov002_021c33e4(int player, int gravePlayer, int graveIndex);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
 void func_ov002_0224bc88(int arg0, int arg1, int unused2) {
     unsigned int i = 0;
@@ -13,7 +14,7 @@ void func_ov002_0224bc88(int arg0, int arg1, int unused2) {
         do {
             if (Card_GetType(p->id) == 13 && arg1 != p->id) {
                 if (func_ov002_021c33e4(arg0, arg0, i) != 0) {
-                    Ov002_AddToCardList(arg0, 14, i);
+                    Ov002_AddToCardList(arg0, GRAVE, i);
                 }
             }
             i++;

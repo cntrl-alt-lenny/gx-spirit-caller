@@ -1,15 +1,13 @@
-/* Task_InvokeLockedIrq: IRQ-bracketed Task_InvokeLocked(p) with null-skip —
- * same semantics as the plain wrapper but the IRQ lock is explicit
- * at this level (Task_InvokeLocked already locks internally, so
- * nesting is defense-in-depth or a legacy shape).
- */
+#include "../game/memory.h"
 
 #include <nitro/os_irq.h>
 
-extern void Task_InvokeLocked(void *p);
+void Task_InvokeLockedIrq(void *block) {
+    int irq = OS_DisableIrq();
 
-void Task_InvokeLockedIrq(void *p) {
-    int saved = OS_DisableIrq();
-    if (p != 0) Task_InvokeLocked(p);
-    OS_RestoreIrq(saved);
+    if (block != 0) {
+        Task_InvokeLocked(block);
+    }
+
+    OS_RestoreIrq(irq);
 }

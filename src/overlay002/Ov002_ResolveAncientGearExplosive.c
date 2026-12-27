@@ -7,11 +7,11 @@ struct SideRow { char prefix[48]; struct Row row; };
 extern char data_ov002_022cf16c[];
 extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
 extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
-extern int func_ov002_0225764c(int arg0, int arg1, int arg2);
-extern int Card_GetAttack(int unused0);
+extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
+extern int Card_GetAttack(int id);
 extern void func_ov002_021e2b3c(void);
 extern void func_ov002_021e2c5c(void);
-extern int func_ov002_0220e518(void *self);
+extern int Ov002_TryDestroyFirstTarget(void *self);
 extern int Ov002_DealEffectDamage(Card *card, int side, int amount);
 int Ov002_ResolveAncientGearExplosive(Card *self) {
     int packed, player, row, amount;
@@ -20,11 +20,11 @@ int Ov002_ResolveAncientGearExplosive(Card *self) {
         packed = Ov002_GetTargetSlot((struct node *)self, 0);
         player = packed & 0xff;
         row = ((int)(u16)packed >> 8) & 0xff;
-        if (func_ov002_0225764c((int)self, player, row) != 0) {
+        if (Ov002_EffectStillFitsSlot((int)self, player, row) != 0) {
             base = (player & 1) * 0x868 + (unsigned)data_ov002_022cf16c;
             amount = Card_GetAttack(((struct SideRow *)(base + row * 0x14))->row.id) / 2;
             func_ov002_021e2b3c();
-            if (func_ov002_0220e518(self) != 0) {
+            if (Ov002_TryDestroyFirstTarget(self) != 0) {
                 Ov002_DealEffectDamage(self, 1 - self->side, amount);
             }
             func_ov002_021e2c5c();

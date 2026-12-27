@@ -17,8 +17,8 @@ typedef struct { void *head, *tail; unsigned short count, offset; } List;
 extern char data_0219c480[];
 extern List data_0219c494;
 /* IRQ primitive returns the saved CPSR mask in r0, as read by this caller. */
-extern void *func_0203a84c(int a0);
-extern void func_02038c98(Obj02038c98 *obj, int flag);
+extern void *Sound_FindArchiveBlock(int a0);
+extern void Sound_FreeArchiveBlock(Obj02038c98 *obj, int flag);
 extern void SND_SetWaveDataAddress(char *param0, int param1, int param2);
 
 void func_0203a950(Context *ctx)
@@ -40,7 +40,7 @@ void func_0203a950(Context *ctx)
         count = node->count;
         i = -1;
         saved = OS_DisableIrq();
-        parent = func_0203a84c(node->id);
+        parent = Sound_FindArchiveBlock(node->id);
         if (!parent) {
         while (++i < count) {
             entry = *child;
@@ -50,7 +50,7 @@ void func_0203a950(Context *ctx)
                     entry->owner = 0;
                 }
                 NNS_FndRemoveListObject(&data_0219c494, entry);
-                func_02038c98((Obj02038c98 *)entry, 1);
+                Sound_FreeArchiveBlock((Obj02038c98 *)entry, 1);
                 *child = 0;
             }
             child++;
@@ -64,7 +64,7 @@ void func_0203a950(Context *ctx)
                     entry->owner = 0;
                 }
                 NNS_FndRemoveListObject(&data_0219c494, entry);
-                func_02038c98((Obj02038c98 *)entry, 1);
+                Sound_FreeArchiveBlock((Obj02038c98 *)entry, 1);
                 SND_SetWaveDataAddress(parent + 0x20, i, 0);
                 *child = 0;
             }
@@ -74,7 +74,7 @@ void func_0203a950(Context *ctx)
         OS_RestoreIrq(saved);
     }
     NNS_FndRemoveListObject(&data_0219c494, ctx->node);
-    func_02038c98((Obj02038c98 *)ctx->node, 1);
+    Sound_FreeArchiveBlock((Obj02038c98 *)ctx->node, 1);
     ctx->node = 0;
 }
 

@@ -1,9 +1,11 @@
-/* Ov002_CommandShowAttackSelection: post a 9 event carrying the ce870 high-bit flag, then a
- * 0x24 event, and clear ce870.unk80C. */
-#include "ov002_core.h"
+#include "../game/ov002_command.h"
+
+extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+
 void Ov002_CommandShowAttackSelection(void) {
-    int f = (*(unsigned short *)data_ov002_022ce870 & 0x8000) ? 1 : 0;
-    func_ov002_0229acd0(9, f, 0, 0);
-    func_ov002_0229acd0(0x24, 0, 0, 0);
-    *(int *)(data_ov002_022ce870 + 0x80C) = 0;
+    int attacker = COMMAND_PLAYER;
+
+    Ov002_StartScreenCommand(9, attacker, 0, 0);
+    Ov002_StartScreenCommand(0x24, 0, 0, 0);
+    COMMAND_QUEUE.active = 0;
 }

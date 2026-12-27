@@ -3,8 +3,8 @@ struct Node { u16 id; u16 side:1; u16 pad:13; u16 other:1; u16 rest:1; u16 unuse
 extern int Card_GetName(int a0);
 extern char *Card_GetTypeName(int idx);
 extern void Ov002_FormatText(char *dst, const char *fmt, const char *str);
-extern void func_ov002_021ae320(int a, int b);
-void func_ov002_0223e12c(struct Node *self, int unused1) {
+extern void Ov002_ShowPrompt(int a, int b);
+void Ov002_ShowFieldTargetPrompt(struct Node *self, int unused1) {
     char buf[256];
     char tmp[256];
     int message;
@@ -383,5 +383,5 @@ void func_ov002_0223e12c(struct Node *self, int unused1) {
         message = 0x112;
         break;
     }
-    func_ov002_021ae320(self->side ^ self->other, message);
+    Ov002_ShowPrompt(self->side ^ self->other, message);
 }

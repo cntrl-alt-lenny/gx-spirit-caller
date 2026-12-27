@@ -1,7 +1,5 @@
-/* func_ov002_021afe98: signed-shift high byte of u16 array element. */
+#include "../game/ov002_list.h"
 
-extern unsigned short data_ov002_022cdfa8[];
-
-int func_ov002_021afe98(int idx) {
-    return (int)data_ov002_022cdfa8[idx] >> 8;
+int Ov002_GetListSelectionOrder(int index) {
+    return (int)LIST_AREAS[index] >> 8;
 }

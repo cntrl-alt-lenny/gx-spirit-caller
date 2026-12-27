@@ -1,7 +1,7 @@
 /* data_02100490 (8 bytes, 4-aligned): OS_SPrintf-style format string.
  * "%s@%s" (5 chars + NUL, zero-padded to 8 bytes (automatic from array size
  * > literal length)).
- * Reader(s): func_02058a08 (relocs.txt from:0x020590d8 kind:load
+ * Reader(s): Gpi_HandleLoginReply (relocs.txt from:0x020590d8 kind:load
  * to:0x02100490); func_0205938c (relocs.txt from:0x020596f4 kind:load
  * to:0x02100490).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt

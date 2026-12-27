@@ -10,11 +10,11 @@ struct Node0223def4 {
 };
 extern char data_ov002_022ce288[];
 
-extern int Ov002_GetTargetCopy(struct Node0223def4 *self, int idx);
-extern int Ov002_FindInGrave(int player, int id);
-extern int Ov002_QueueMoveCopyGraveToDeck(int player, int id, int flag);
-extern void Ov002_QueueDeckShuffle(int arg0);
-extern int Ov002_DrawCards(int a, int b);
+extern int Ov002_GetTargetCopy(struct Node0223def4 *effect, int index);
+extern int Ov002_FindInGrave(int player, int copy);
+extern int Ov002_QueueMoveCopyGraveToDeck(int player, int copy, int flag);
+extern void Ov002_QueueDeckShuffle(int player);
+extern int Ov002_DrawCards(int player, int count);
 int Ov002_ResolvePotOfAvarice(struct Node0223def4 *self) {
     int i;
     switch (*(int *)(data_ov002_022ce288 + 0x5a8)) {

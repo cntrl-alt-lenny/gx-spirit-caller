@@ -2,8 +2,8 @@ typedef struct {
     unsigned char b[8];
 } SockAddr;
 
-extern int func_0206eea0(int p, void *src);
-extern int Gs_CheckSocketResult(int a, int b);
+extern int SOC_BindSocket(int p, void *src);
+extern int Gs_CheckSocketResult(int result, int fallback);
 
 int func_02054dfc(int sock, SockAddr *addr, unsigned char len) {
     SockAddr tmp;
@@ -13,5 +13,5 @@ int func_02054dfc(int sock, SockAddr *addr, unsigned char len) {
     }
     tmp = *addr;
     tmp.b[0] = len;
-    return Gs_CheckSocketResult(func_0206eea0(sock, &tmp), -1);
+    return Gs_CheckSocketResult(SOC_BindSocket(sock, &tmp), -1);
 }

@@ -1,29 +1,31 @@
+#include "../game/save_io.h"
 #include <nitro/os_lock.h>
 
-extern void *CARD_IsEnabled(void);
-/* The original calls these thunks with only r0 initialized. */
-extern void func_0209bef0(int lock_id);
-extern void func_0209bee0(int lock_id);
-extern int CARDi_RequestStreamCommand(int,int,int,int,int,int,int,int,int);
-extern void *Save_HasError(void);
+#include "game/friend.h"
+
 extern void ErrorScreen_HaltOnWrite(void);
-extern int gSaveState[];
 
 int Save_EraseFriends(void) {
-    int id;
+    int lock;
+
     if (CARD_IsEnabled()) {
-        id = OS_GetLockID();
-        if (id != -3) {
-            unsigned int a;
-            func_0209bef0((unsigned short)id);
-            if ((gSaveState[1] |= !CARDi_RequestStreamCommand(0, (int)(char *)&a, 4, 0, 0, 0, 6, 1, 0)) == 0) {
-                a = 0;
-                gSaveState[1] |= !CARDi_RequestStreamCommand((int)&a, 0x8000, 4, 0, 0, 0, 7, 10, 2);
+        lock = OS_GetLockID();
+        if (lock != -3) {
+            u32 status;
+
+            func_0209bef0((u16)lock);
+            if ((gSaveState.error |= !CARDi_RequestStreamCommand(0,
+                (int)(char *)&status, 4, 0, 0, 0, 6, 1, 0)) == 0) {
+                status = 0;
+                gSaveState.error |= !CARDi_RequestStreamCommand((int)&status,
+                    FRIEND_ADDRESS, 4, 0, 0, 0, 7, 10, 2);
             }
-            func_0209bee0(id & 0xffff);
-            OS_ReleaseLockID((unsigned int)id << 16 >> 16);
+            func_0209bee0(lock & 0xffff);
+            OS_ReleaseLockID((u32)lock << 16 >> 16);
         }
     }
-    if (Save_HasError()) ErrorScreen_HaltOnWrite();
-    return gSaveState[1] == 0;
+    if (Save_HasError()) {
+        ErrorScreen_HaltOnWrite();
+    }
+    return gSaveState.error == 0;
 }

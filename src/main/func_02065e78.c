@@ -1,24 +1,24 @@
 /* func_02065e78: linear search; for i in [0,count) compare key against
- * DArray_GetItem(g,i); on match tail-call func_02053eb4(g,i). count via
+ * DArray_GetItem(g,i); on match tail-call DArray_RemoveSlot(g,i). count via
  * DArray_GetCount(g); guard count<=0.
  *
  *   n=DArray_GetCount(*g); if(n<=0) return;
- *   for(i=0;;){ if(key==DArray_GetItem(*g,i)) { func_02053eb4(*g,i); return; }
+ *   for(i=0;;){ if(key==DArray_GetItem(*g,i)) { DArray_RemoveSlot(*g,i); return; }
  *              if(++i>=DArray_GetCount(*g)) return; }
  */
 
 extern void *data_0219e968;
-extern void  func_02053eb4(void *g, int i);
-extern int   DArray_GetItem(void *g, int i);
-extern int   DArray_GetCount(void *g);
+extern void  DArray_RemoveSlot(void *g, int i);
+extern void *DArray_GetItem(void *array, int index);
+extern int   DArray_GetCount(void *array);
 
-void func_02065e78(int key) {
+void func_02065e78(void *key) {
     int i = 0;
 
     if (DArray_GetCount(data_0219e968) <= 0) return;
     do {
         if (key == DArray_GetItem(data_0219e968, i)) {
-            func_02053eb4(data_0219e968, i);
+            DArray_RemoveSlot(data_0219e968, i);
             return;
         }
         i++;

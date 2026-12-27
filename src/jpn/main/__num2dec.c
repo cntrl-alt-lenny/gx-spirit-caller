@@ -10,14 +10,21 @@ typedef struct {
     short power10;
     unsigned char used, digitBytes[32];
 } BaseTen;
-extern void __num2dec_internal(BaseTen *, double);
-extern void __rounddec(BaseTen *, int);
+
+extern void __num2dec_internal(BaseTen *out, double value);
+extern void __rounddec(BaseTen *, int count);
+
 void __num2dec(const DigitRequest *fmt, double value, BaseTen *p) {
     int count = fmt->requestedDigits;
     int i;
+
     __num2dec_internal(p, value);
-    if (p->digitBytes[0] > 9) return;
-    if (count > 32) count = 32;
+    if (p->digitBytes[0] > 9) {
+        return;
+    }
+    if (count > 32) {
+        count = 32;
+    }
     __rounddec(p, count);
     while (p->used < count) {
         p->digitBytes[p->used++] = 0;

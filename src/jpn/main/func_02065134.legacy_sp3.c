@@ -23,7 +23,7 @@ typedef struct {
     int arg;
 } Object;
 extern int Gs_GetMilliseconds(void);
-extern int func_02065d4c(int sock, unsigned int addr, int port, void *buf, int len);
+extern int GsNat_SendDatagram(int sock, unsigned int addr, int port, void *buf, int len);
 void func_02065134(Object *o, Packet *p, Header *h) {
     switch (p->type) {
     case 1:
@@ -41,7 +41,7 @@ void func_02065134(Object *o, Packet *p, Header *h) {
         break;
     case 2:
         p->type = 3;
-        func_02065d4c(o->sock, h->addr, (unsigned short)(((h->port >> 8) & 0xff) | ((h->port << 8) & 0xff00)), p, 21);
+        GsNat_SendDatagram(o->sock, h->addr, (unsigned short)(((h->port >> 8) & 0xff) | ((h->port << 8) & 0xff00)), p, 21);
         break;
     }
 }

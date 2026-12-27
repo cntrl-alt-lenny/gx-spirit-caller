@@ -2,7 +2,7 @@
 
 extern int Ov002_IsUnaffectedBySpell(int a, int b, int c);
 extern int Ov002_SlotMatchesCardId(int a, int b, int c);
-extern int Ov002_SlotHasEffectValue(int arg0, int arg1, int arg2, int arg3);
+extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 int Ov002_IsSlotProhibited(int a, int b) {
  int i, j;
  if (data_ov002_022cf16c.players[a & 1].slots[b].card.id == 0) return 0;

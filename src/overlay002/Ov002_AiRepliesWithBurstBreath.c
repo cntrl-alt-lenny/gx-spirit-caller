@@ -1,35 +1,23 @@
-#include <nitro/types.h>
+#include "game/ov002_ai.h"
 
-extern int func_ov002_022576d8(void *self);
-extern int func_ov002_0227d684(int bit0, int flag, int val);
-extern int Ov002_GetSlotAttack(int a, int b);
-extern int Ov002_CountFittingSlotsOf(void *self, int side);
+extern int Ov002_GetFittingSlotsInCurrentMode(void *effect);
+extern int Ov002_AiPickPreferredTributeFromMask(int player, int forSummon, int mask);
+extern int Ov002_GetSlotAttack(int, int);
+extern int Ov002_CountFittingSlotsOf(void *effect, int player);
 
-typedef struct {
-    u16 f_0;
-    u16 f_2;
-    u16 f_4;
-    u16 f_6;
-    u16 f_8;
-} Self02288068;
+int Ov002_AiRepliesWithBurstBreath(Ov002Effect *effect) {
+    int mask;
+    int result;
+    unsigned short tribute;
 
-#define BIT0(x)  (((unsigned)((x) << 31)) >> 31)
-
-int Ov002_AiRepliesWithBurstBreath(Self02288068 *self) {
-    int v;
-    int r;
-    unsigned short lo;
-
-    v = func_ov002_022576d8(self);
-    r = func_ov002_0227d684(BIT0(self->f_2), 0, v);
-    if (r < 0) {
+    mask = Ov002_GetFittingSlotsInCurrentMode(effect);
+    result = Ov002_AiPickPreferredTributeFromMask(effect->player, 0, mask);
+    if (result < 0) {
         return 0;
     }
-
-    self->f_6 = (self->f_6 & ~0xff00) | 0x100;
-    lo = (unsigned short)r;
-    self->f_8 = Ov002_GetSlotAttack(r & 0xff, (lo >> 8) & 0xff);
-
-    r = Ov002_CountFittingSlotsOf(self, 1 - BIT0(self->f_2));
-    return r > 0 ? 1 : 0;
+    effect->unk7 = 1;
+    tribute = (unsigned short)result;
+    effect->targets[0] = Ov002_GetSlotAttack(result & 0xff, (tribute >> 8) & 0xff);
+    result = Ov002_CountFittingSlotsOf(effect, 1 - effect->player);
+    return result > 0 ? 1 : 0;
 }

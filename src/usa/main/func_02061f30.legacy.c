@@ -14,13 +14,13 @@ typedef struct Obj02061fa4 {
     int field_c;          /* +0xc */
 } Obj02061fa4;
 
-extern int func_02054454(void *a, void *selfAddr);
-extern void func_02054008(void *a, void *selfAddr);
+extern int GsHash_DeleteItem(void *self, void *value);
+extern void DArray_AppendItem(void *self, void *val);
 
 void func_02061f30(Obj02061fa4 *self) {
     if (self->field_c == 7) return;
 
     self->field_c = 7;
-    func_02054454(self->f8->fc, &self);
-    func_02054008(self->f8->f10, &self);
+    GsHash_DeleteItem(self->f8->fc, &self);
+    DArray_AppendItem(self->f8->f10, &self);
 }

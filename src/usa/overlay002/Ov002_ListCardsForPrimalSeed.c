@@ -1,6 +1,7 @@
+#include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
 
-extern void Ov002_AddToCardList(u32 a, u32 b, u32 c);
+extern void Ov002_AddToCardList(u32 player, u32 area, u32 sourceIndex);
 
 void Ov002_ListCardsForPrimalSeed(int aArg, int unused1, int unused2)
 {
@@ -11,7 +12,7 @@ void Ov002_ListCardsForPrimalSeed(int aArg, int unused1, int unused2)
 
     if (i < n) {
         do {
-            Ov002_AddToCardList(a, 0xf, i);
+            Ov002_AddToCardList(a, REMOVED, i);
             i++;
         } while (i < data_ov002_022cf08c.players[idx].removedCount);
     }

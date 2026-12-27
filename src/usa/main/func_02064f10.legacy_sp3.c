@@ -9,7 +9,7 @@ extern char data_021014b0[];
 extern char data_021014b4[];
 extern int data_0219e848;
 extern char data_0219e84c[2][0x16];
-extern char *SOC_InetNtoA(inaddr_02064f84_t a);
+extern char *SOC_InetNtoA(inaddr_02064f84_t address);
 
 char *func_02064f10(unsigned int addr, int port, char *buf) {
     inaddr_02064f84_t in;

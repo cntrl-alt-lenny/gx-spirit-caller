@@ -7,12 +7,12 @@
 #include <nitro/os_irq.h>
 
 extern int OS_DisableInterrupts_IrqAndFiq(void);
-extern void OS_RestoreInterrupts_IrqAndFiq(int mask);
+extern void OS_RestoreInterrupts_IrqAndFiq(int state);
 extern unsigned int MI_SwapWord(unsigned int setData, volatile unsigned int *destp);
 
 typedef void (*Callback_020909d0)(void);
 
-int OSi_DoTryLockByWord(unsigned int a0, void *a1, Callback_020909d0 a2, int a3) {
+int OSi_DoTryLockByWord(unsigned int lockId, void *lock, Callback_020909d0 callback, int a3) {
     int saved;
     unsigned int result;
 
@@ -22,12 +22,12 @@ int OSi_DoTryLockByWord(unsigned int a0, void *a1, Callback_020909d0 a2, int a3)
         saved = OS_DisableIrq();
     }
 
-    result = MI_SwapWord(a0, (volatile unsigned int *)a1);
+    result = MI_SwapWord(lockId, (volatile unsigned int *)lock);
     if (result == 0) {
-        if (a2 != 0) {
-            a2();
+        if (callback != 0) {
+            callback();
         }
-        *(short *)((char *)a1 + 4) = (short)a0;
+        *(short *)((char *)lock + 4) = (short)lockId;
     }
 
     if (a3 != 0) {

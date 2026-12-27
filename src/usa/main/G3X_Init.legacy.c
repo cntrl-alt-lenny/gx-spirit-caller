@@ -4,8 +4,8 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 extern void G3X_ClearFifo(void);
 extern void G3X_InitTable(void);
-void G3X_Init(void)
-{
+
+void G3X_Init(void) {
     G3X_ClearFifo();
     *(volatile u32 *)0x04000504 = 0;
     while (*(volatile u32 *)0x04000600 & 0x08000000) {}
@@ -31,4 +31,3 @@ void G3X_Init(void)
     *(volatile u32 *)0x040004a8 = 0;
     *(volatile u32 *)0x040004ac = 0;
 }
-

@@ -31,8 +31,9 @@ struct Slot518 {
 extern unsigned short data_ov002_022cf0c2[];
 
 extern int Ov002_RemoveSlotFromPlay(void *a, int b, int c, int d);
-extern int Ov002_GetSlotController(int a, int b, int c);
-extern void Ov002_AddPlayerEffect(unsigned int bit, unsigned short f0, unsigned int k, unsigned int fld);
+extern int Ov002_GetSlotController(int self, int idx, int mode);
+extern void Ov002_AddPlayerEffect(unsigned int player, unsigned short f0, unsigned int k,
+        unsigned int fld);
 
 int Ov002_ResolveStrikeNinja(struct Node518 *self) {
     struct Slot518 *slot;

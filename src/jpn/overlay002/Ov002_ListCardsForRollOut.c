@@ -1,3 +1,4 @@
+#include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
 
 struct Msg {
@@ -8,9 +9,9 @@ struct Msg {
  u32 more[4];
 };
 
-extern int Card_IsUnion(int unused0);
-extern int func_ov002_021e788c(void *self, int player, int idx);
-extern void Ov002_AddToCardList(int player, int kind, int idx);
+extern int Card_IsUnion(int id);
+extern int Ov002_MeetsEquipRules(void *self, int player, int idx);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForRollOut(int player, int unused1, int unused2) {
  int flags[5];
  struct Msg m = {0};
@@ -38,8 +39,8 @@ void Ov002_ListCardsForRollOut(int player, int unused1, int unused2) {
    m.id = id;
    m.b = c->index * 2 + c->player;
    for (j = 0; j <= 4; j++) {
-    if (flags[j] && func_ov002_021e788c(&m, player, j) == 1) {
-     Ov002_AddToCardList(player, 0xe, i);
+    if (flags[j] && Ov002_MeetsEquipRules(&m, player, j) == 1) {
+     Ov002_AddToCardList(player, GRAVE, i);
      break;
     }
    }

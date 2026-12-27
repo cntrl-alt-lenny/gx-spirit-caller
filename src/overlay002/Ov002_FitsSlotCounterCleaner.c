@@ -2,7 +2,7 @@
 
 extern int func_ov002_021c1e44(void *self, int player, int idx);
 extern int func_ov002_021b9e00(int player, int idx);
-extern int func_ov002_021b9e48(int player, int idx);
+extern int func_ov002_021b9e48(int player, int slot);
 extern int Ov002_CountMagicReflectorCounters(int a, int b);
 extern int Ov002_CountCounters1A90(int a, int b);
 extern int Ov002_CountCounters1439(int a, int b);

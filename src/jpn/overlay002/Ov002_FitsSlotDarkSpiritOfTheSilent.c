@@ -11,7 +11,7 @@ typedef struct {
     int b;
 } Sel;
 
-extern int func_ov002_021c1e10(void *a0, int a1, int a2);
+extern int func_ov002_021c1e10(void *card, int side, int slot);
 
 extern Sel gOv002_Battle;
 

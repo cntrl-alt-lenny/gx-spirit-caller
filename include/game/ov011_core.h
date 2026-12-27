@@ -686,8 +686,8 @@ typedef struct {
     u8 area;                        /* AREA_ */
     short x, y;                       /* pixels */
 } StoryEvent;
-extern int SysWork_GetNextMapMark(int event);            /* the next event from this one on; 0: none */
-extern StoryEvent *func_0201ac60(int event);
+extern int SysWork_GetNextMapMark(int start); /* the next event from this one on; 0: none */
+extern StoryEvent *MapMark_GetEntry(int idx);
 typedef struct {
     u32 : 20;
     u32 spot : 4, : 8;              /* the duelist is only there; 0: anywhere */
@@ -697,15 +697,15 @@ extern int MapPlace_GetOpenNow(void);                 /* the open places: a bit 
 #define OPEN_SHIP_1 0x2000
 #define OPEN_SHIP_2 0x4000
 enum { NUMBER_SHIP_1 = 0x73, NUMBER_SHIP_2 };   /* the same for MapPlace_IsOpen */
-extern int MapPlace_GetBit(int place);            /* the bit of a place */
 extern u32 MapPlace_IsOpen(int number);           /* the place is open */
-extern int func_0201a3ec(void), func_0201a498(void);        /* two events of the story */
-extern int func_0201b690(int duelist);          /* DuelistRecord.location */
+extern int SysWork_CheckFirstShip(void), SysWork_CheckSecondShip(void);        /* two events of the story */
+extern int Duelist_GetMapPlace(int duelist);          /* DuelistRecord.location */
 extern void Area_ClearAllDuelists(void);                /* forgets where the duelists are and who was met */
 extern void Area_PlaceAllDuelists(void);                /* deals the duelists out over the areas */
-extern void SysWork_SetVisitEventSeen(u32 done);            /* the event of this visit was seen */
+extern void SysWork_SetVisitEventSeen(u32 seen);            /* the event of this visit was seen */
 extern u32 SysWork_IsVisitEventSeen(void);
-extern int func_0201bf04(ScriptWork *script);   /* prepares the script of the story; a copy */
+/* prepares the script of the story; a copy */
+extern int StoryEvent_PreviewScript(ScriptWork *event);
 extern u32 SysWork_GetTime(void);                 /* the time of the day, up to TIME_END_OF_DAY */
 extern int Time_GetPartOfDay(int time);             /* its part: 0 to 2 */
 extern int SysWork_GetWeekday(void);                 /* the day of the week */
@@ -714,19 +714,20 @@ extern void Duelist_GetPosition(int duelist, int *x, int *y);     /* gets it */
 #define NO_POSITION -1              /* on the island */
 extern void SysWork_SetArea(int area);            /* sets the player's area */
 extern u32 Duelist_GetArea(int duelist);          /* gets an area; 0: the player's */
-extern void SysWork_SetPlace(u32 number);          /* the place where the player is now */
+extern void SysWork_SetPlace(u32 place);          /* the place where the player is now */
 extern void SysWork_SetDuelist(int duelist);         /* the one whom the player meets */
 #define NUMBER_EVENT 0x65           /* for SysWork_SetPlace */
 extern int Touch_IsDoubleTapped(void);                 /* touched twice */
-extern int Sound_GetStatus(int sound);            /* it plays */
-extern int Sound_SetPitch(int sound, int pitch, int frames, int relative);
+extern int Sound_GetStatus(int id);            /* it plays */
+extern int Sound_SetPitch(int id, int target, int frames, int relative);
 extern u8 *GraphicsFile_GetBackgroundTiles(void *file);           /* the tiles of a background file */
 extern void *GraphicsFile_GetMap(void *file);         /* its map */
 extern int GraphicsFile_GetMapEntrySize(void *file);           /* the size of an entry of the map */
 extern int CellAnimation_GetFrame(CellAnimation *sprite);            /* its frame */
 extern int CellAnimation_GetFrameCount(CellAnimation *sprite);            /* the number of frames */
 extern void SpriteList_MakeMatrix(int scaleX, int scaleY, int angle, int *matrix);
-extern void *SpriteList_SetAffine(int engine, int affine, int scaleX, int scaleY, int angle, int *matrix);
+extern void *SpriteList_SetAffine(int engine, int index, int scaleX, int scaleY, int angle,
+        int *matrix);
 
 /* <nitro/fx.h> has its own integer types and cannot be included here. */
 extern int FX_Atan2Idx(int y, int x);           /* an angle; 0x10000 is a full turn */

@@ -6,10 +6,10 @@ typedef struct {
 extern Data_021a8438 data_021a8438;
 extern void RtcGetResultCallback(void *p);
 extern void RtcWaitBusy(void);
-extern int RTC_GetTimeAsync(void *, void (*)(void *p), int);
+extern int RTC_GetTimeAsync(void *time, void (*callback)(void *p), int);
 
-int RTC_GetTime(void *a0) {
-    int result = RTC_GetTimeAsync(a0, RtcGetResultCallback, 0);
+int RTC_GetTime(void *time) {
+    int result = RTC_GetTimeAsync(time, RtcGetResultCallback, 0);
 
     data_021a8438.result = result;
     if (result == 0) {

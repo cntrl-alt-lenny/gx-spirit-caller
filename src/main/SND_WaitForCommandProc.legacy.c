@@ -7,20 +7,20 @@ extern int SND_IsFinishedCommandTag(unsigned int a0);
 extern int SND_RecvCommandReply(int a);
 extern void RequestCommandProc(void);
 
-void SND_WaitForCommandProc(int a0) {
-    if (SND_IsFinishedCommandTag(a0) != 0) {
+void SND_WaitForCommandProc(int tag) {
+    if (SND_IsFinishedCommandTag(tag) != 0) {
         return;
     }
     while (SND_RecvCommandReply(0) != 0) {
     }
-    if (SND_IsFinishedCommandTag(a0) != 0) {
+    if (SND_IsFinishedCommandTag(tag) != 0) {
         return;
     }
     RequestCommandProc();
-    if (SND_IsFinishedCommandTag(a0) != 0) {
+    if (SND_IsFinishedCommandTag(tag) != 0) {
         return;
     }
     do {
         SND_RecvCommandReply(1);
-    } while (SND_IsFinishedCommandTag(a0) == 0);
+    } while (SND_IsFinishedCommandTag(tag) == 0);
 }

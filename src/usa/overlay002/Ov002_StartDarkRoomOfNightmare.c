@@ -11,8 +11,8 @@ struct Self8028 {
 };
 
 extern char data_ov002_022cf0c8[];
-extern void Ov002_QueueSetSlotFlag(int b0, int idx, int a, int b);
-extern void Ov002_QueueSetSlotCounter(int b0, int idx, int c);
+extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
+extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
 
 int Ov002_StartDarkRoomOfNightmare(struct Self8028 *self) {
     self->f8 = *(int *)(data_ov002_022cf0c8 + (self->b0 & 1) * 0x868 + self->idx5 * 0x14);

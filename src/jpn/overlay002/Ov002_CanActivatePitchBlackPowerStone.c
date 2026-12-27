@@ -10,12 +10,12 @@ struct Func021ff320Self {
     struct Func021ff320F2 f2;
 };
 extern char data_ov002_022d008c[];
-extern int func_ov002_021ff230(struct Func021ff320Self *self, int unused1);
-extern int Ov002_CountFittingSlots(void *self);
+extern int Ov002_CanActivateOncePerTurn(struct Func021ff320Self *effect, int unused1);
+extern int Ov002_CountFittingSlots(void *effect);
 
 int Ov002_CanActivatePitchBlackPowerStone(struct Func021ff320Self *self, int arg1) {
     if (*(int *)(data_ov002_022d008c + 0xcec) == self->f2.bit0) {
-        if (func_ov002_021ff230(self, arg1) != 0) {
+        if (Ov002_CanActivateOncePerTurn(self, arg1) != 0) {
             if (Ov002_CountFittingSlots(self) != 0) return 2;
         }
     }

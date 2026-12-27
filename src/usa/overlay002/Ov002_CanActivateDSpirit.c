@@ -12,13 +12,13 @@ struct F0220d174_F2 {
 };
 struct F0220d174_Self { unsigned short f0; struct F0220d174_F2 f2; };
 
-extern int Ov002_CountFaceUpMonstersWhere(unsigned int bit, int (*fnref)(int));
-extern int func_ov002_021ff37c(struct F0220d174_Self *self, int arg1);
-extern int Card_IsDestinyHero(int);
+extern int Ov002_CountFaceUpMonstersWhere(unsigned int player, int (*fn)(int));
+extern int Ov002_CanActivateSummonFromHandList(struct F0220d174_Self *effect, int context);
+extern int Card_IsDestinyHero(int id);
 
 int Ov002_CanActivateDSpirit(struct F0220d174_Self *self, int arg1) {
     if (self->f2.tag6 != 0x23) {
         if (Ov002_CountFaceUpMonstersWhere(self->f2.bit0, Card_IsDestinyHero) != 0) return 0;
     }
-    return func_ov002_021ff37c(self, arg1);
+    return Ov002_CanActivateSummonFromHandList(self, arg1);
 }

@@ -1,10 +1,11 @@
-extern int get_targetip(unsigned int v);
-extern int inq_arpcache(int);
-extern void send_arprequest(int v);
-extern int calc_checksum(void *p, int v);
-extern void send_ip(void *p, int v, int a2, int a3, unsigned int combined, int flag);
+extern int get_targetip(unsigned int address);
+extern int inq_arpcache(int address);
+extern void send_arprequest(int ip);
+extern int calc_checksum(void *data, int size);
+extern void send_ip(void *header, int length, int data, int size, unsigned int address,
+        int protocol);
 
-void reply_icmp(void *self, void *out, int a2) {
+void reply_icmp(void *self, void *out, int length) {
     unsigned short hc = *(unsigned short *)((char *)self + 0xc);
     unsigned short he = *(unsigned short *)((char *)self + 0xe);
     unsigned short sc = (hc >> 8) | (hc << 8);
@@ -27,7 +28,7 @@ void reply_icmp(void *self, void *out, int a2) {
 
         *(char *)out = 0;
         *(short *)((char *)out + 2) = 0;
-        v3 = calc_checksum(out, a2);
+        v3 = calc_checksum(out, length);
         v3 = (v3 >> 8) | (v3 << 8);
         *(short *)((char *)out + 2) = (short)v3;
 
@@ -36,7 +37,7 @@ void reply_icmp(void *self, void *out, int a2) {
         sc2 = (hc2 >> 8) | (hc2 << 8);
         se2 = (he2 >> 8) | (he2 << 8);
         combined2 = ((unsigned int)sc2 << 16) | se2;
-        send_ip(out, a2, 0, 0, combined2, 1);
+        send_ip(out, length, 0, 0, combined2, 1);
         return;
     }
 }

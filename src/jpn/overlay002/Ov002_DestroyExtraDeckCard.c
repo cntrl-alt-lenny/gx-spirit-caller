@@ -1,3 +1,5 @@
+#include "game/ov002_areas.h"
+
 /* Ov002_DestroyExtraDeckCard: family 3e76dd44 sibling of Ov002_DestroyDeckCard — same
  * shape, constant 0xc.
  *
@@ -19,9 +21,9 @@
  *     pop   {r3, r4, r5, r6, pc}
  */
 
-extern int Ov002_GetCardWord(int a, int k, int b);
-extern void Ov002_QueueDestroyCardOutsideField(int a, int k, int b, int r, int c);
+extern int Ov002_GetCardWord(int player, int area, int index);
+extern void Ov002_QueueDestroyCardOutsideField(int side, int area, int b, int card, int opposing);
 
 void Ov002_DestroyExtraDeckCard(int a, int b, int c) {
-    Ov002_QueueDestroyCardOutsideField(a, 0xc, b, Ov002_GetCardWord(a, 0xc, b), c);
+    Ov002_QueueDestroyCardOutsideField(a, EXTRA_DECK, b, Ov002_GetCardWord(a, EXTRA_DECK, b), c);
 }

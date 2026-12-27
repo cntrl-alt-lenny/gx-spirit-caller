@@ -1,7 +1,7 @@
 /* data_02100a20 (12 bytes, 4-aligned): string constant.
  * "gpiInfo.c" (9 chars + NUL, zero-padded to 12 bytes (automatic from array
  * size > literal length)).
- * Reader(s): func_0205af90 (relocs.txt from:0x0205b72c kind:load
+ * Reader(s): Gpi_HandleProfileReply (relocs.txt from:0x0205b72c kind:load
  * to:0x02100a20); func_0205b9ac (relocs.txt from:0x0205ba54 kind:load
  * to:0x02100a20).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt

@@ -1,11 +1,13 @@
-extern int mbtowc(int a0, int a1, int a2);
+extern int mbtowc(int dst, int src, int length);
 extern int func_020aaddc(const char *s);
 
 unsigned int mbstowcs(unsigned short *dst, const char *src, unsigned int size) {
     unsigned int used;
     int remaining = func_020aaddc(src);
+
     used = 0;
     int count;
+
     if (dst != 0) {
         for (; used < size; used++) {
             if (*src != 0) {
@@ -24,4 +26,3 @@ unsigned int mbstowcs(unsigned short *dst, const char *src, unsigned int size) {
     }
     return used;
 }
-

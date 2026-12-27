@@ -7,8 +7,8 @@ extern int Ov002_GetSlotAttack(int a, int b);
 extern int Ov002_GetSlotDefense(int a, int b);
 extern int Ov002_DestroySlots(int a, int b);
 extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
-extern int Ov002_IsTargetStillThere(struct Card *self, int i, int *out);
-extern int func_ov002_02257564(int arg0, int arg1, int arg2);
+extern int Ov002_IsTargetStillThere(struct Card *self, int idx, int *out);
+extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
 int Ov002_ResolveMakiu(struct Card *self) {
  int packed;
  int side, slot, value, i, mask;
@@ -19,7 +19,7 @@ int Ov002_ResolveMakiu(struct Card *self) {
  if (Ov002_IsTargetStillThere(self, 0, &packed)) {
   side = (unsigned char)packed;
   slot = (unsigned char)((u16)packed >> 8);
-  if (func_ov002_02257564((int)self, side, slot)) {
+  if (Ov002_EffectStillFitsSlot((int)self, side, slot)) {
    value = Ov002_GetSlotAttack(side, slot);
    other = 1 - side;
    base = data_ov002_022cf08c + (other & 1) * 0x868;

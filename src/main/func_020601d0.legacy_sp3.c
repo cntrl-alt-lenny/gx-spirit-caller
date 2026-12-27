@@ -2,17 +2,17 @@ extern char data_02101280[];
 extern char data_02101294[];
 extern char data_021012cc[];
 extern char data_021012e4[];
-extern int func_02055030(int, int, int *, int *);
+extern int Gs_PollSocket(int fd, int *rd, int *wr, int *ex);
 extern void func_020604a4(int a, ...);
-extern void Gpi_SetError(int *a0, int a1, int a2);
-extern void Gpi_QueueError(void *a0, int a1, int a2);
+extern void Gpi_SetError(int *context, int error, int message);
+extern void Gpi_QueueError(void *context, int a1, int kind);
 
 int func_020601d0(int *ctx, int arg, int *status) {
     int a = 0;
     int b = 0;
     int r;
 
-    r = func_02055030(arg, 0, &a, &b);
+    r = Gs_PollSocket(arg, 0, &a, &b);
     if (r == -1) {
         func_020604a4((int)ctx, data_02101280);
         Gpi_SetError(ctx, 5, (int)data_02101294);

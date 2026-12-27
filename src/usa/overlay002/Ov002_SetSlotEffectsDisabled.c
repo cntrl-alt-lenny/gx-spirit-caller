@@ -2,16 +2,16 @@
 
 struct State { char pad[0xd40]; u32 counter; };
 extern struct State data_ov002_022d008c;
-extern int Ov002_GetSlotCardId(int a, int b);
-extern void Ov002_QueueSetSlotFlag(int a,int b,int c,int d);
+extern int Ov002_GetSlotCardId(int player, int slot);
+extern void Ov002_QueueSetSlotFlag(int player,int slot,int bit,int enabled);
 extern int Ov002_DestroySlotByCardId(int a,int b,int c,int d);
-extern void Ov002_QueueRemoveSlotEffect(int a,int b,int c,int d);
+extern void Ov002_QueueRemoveSlotEffect(int player,int slot,int effect,int all);
 extern void Ov002_QueueUpdateEffectNodeToClear(int a,int b,int c,int d);
-extern void Ov002_QueueSetSlotCounter(int a,int b,int c);
-extern void Ov002_RemoveLinksToSlot(int a,int b);
-extern void Ov002_DestroyLinkedSlotsByKind(int a,int b,int c);
-extern void func_ov002_02254e14(int a,int b);
-extern int Card_GetMaxCounters(int x);
+extern void Ov002_QueueSetSlotCounter(int player,int slot,int value);
+extern void Ov002_RemoveLinksToSlot(int lo,int hi);
+extern void Ov002_DestroyLinkedSlotsByKind(int player,int b,int c);
+extern void Ov002_RefreshProhibitionExceptions(int player,int slot);
+extern int Card_GetMaxCounters(int card);
 extern int func_0203124c(int x);
 extern void func_ov002_021d90f0(int a,int b,int c);
 extern void func_ov002_021d92f0(int a,int b,int c);
@@ -57,7 +57,7 @@ void Ov002_SetSlotEffectsDisabled(int a,int b,int c) {
             }
             break;
         case 0x1368:
-            if (c == 0) func_ov002_02254e14(a,b);
+            if (c == 0) Ov002_RefreshProhibitionExceptions(a,b);
             break;
         case 0x17ff: case 0x184a:
             if (c != 0) Ov002_RemoveLinksToSlot(a,b);

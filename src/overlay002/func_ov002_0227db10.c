@@ -1,23 +1,27 @@
-int func_ov002_0227db10(int id, int flag, int enabled)
-{
+#include "game/ov002_ai.h"
+#include "game/ov002_decision_cards.h"
+
+int func_ov002_0227db10(int id, int mode, int includeOptional) {
     switch (id) {
     case 0x1175:
     case 0x11bc:
-    case 0x1653:
+    case DESPAIR_FROM_THE_DARK:
     case 0x1655:
     case 0x1793:
     case 0x1794:
     case 0x1799:
-        if (flag == 0 && enabled != 0) return 1;
+        if (mode == 0 && includeOptional != 0) {
+            return 1;
+        }
         return 0;
-    case 0x12a2:
-    case 0x13e3:
-    case 0x14a5:
-    case 0x16f9:
+    case SKULL_MARK_LADYBUG:
+    case ARCHFIEND_OF_GILFER:
+    case MAKYURA_THE_DESTRUCTOR:
+    case MANTICORE_OF_DARKNESS:
     case 0x17c5:
-    case 0x1946:
-    case 0x197f:
-    case 0x19fe:
+    case OJAMAGIC:
+    case ELEMENTAL_HERO_NECROSHADE:
+    case DANDYLION:
     case 0x1aaa:
     case 0x1b2a:
         return 1;
@@ -25,7 +29,7 @@ int func_ov002_0227db10(int id, int flag, int enabled)
     case 0x1966:
     case 0x1968:
     case 0x1969:
-        return flag == 0;
+        return mode == 0;
     default:
         return 0;
     }

@@ -41,7 +41,7 @@ void Ov004_ShowCard(int card) {
         strcpy(request.path, path);
         request.textureOffset = CARD_TEXTURE;
         request.paletteOffset = CARD_PALETTE;
-        func_02022b74(&request);
+        LoadQueue_AddOrReplace(&request);
     }
     CardText_SetCard(card);
 }

@@ -1,7 +1,7 @@
 typedef struct { int field_0; int field_4; } A1_t;
 struct s_020a5f10 { int f0; int f4; };
 extern void func_020a5e90(void *a0, A1_t *a1);
-extern void CTRDGi_UnlockByProcessor(int a0, int *a1);
+extern void CTRDGi_UnlockByProcessor(int lockId, int *irq);
 extern int CTRDGi_RestoreAccessCycle(struct s_020a5f10 *self);
 extern void CTRDGi_ChangeLatestAccessCycle(int *out);
 extern unsigned short data_021a9938[];

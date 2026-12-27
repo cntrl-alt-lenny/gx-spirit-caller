@@ -6,7 +6,7 @@
  */
 
 extern void func_02094688(const void *src, void *dst, int n);
-extern void send_packet(void *a0, int a1, int a2, int a3);
+extern void send_packet(void *packet, int size, int extra, int extraSize);
 extern int gOwnIpAddress;
 extern char data_0219ef2c[];
 

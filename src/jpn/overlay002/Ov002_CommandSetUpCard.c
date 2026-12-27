@@ -1,68 +1,78 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_command.h"
 
-typedef struct { unsigned int id:13; unsigned int player:1; unsigned int flag:1; unsigned int other:7; unsigned int index:8; unsigned int top:2; } Slot;
-typedef struct { unsigned short player:1; unsigned short kind:5; unsigned short extra:8; unsigned short a:1; unsigned short b:1; } Packed;
-typedef struct { unsigned short f0,f2,f4,f6; char pad[0x804]; int state; } State;
-extern State data_ov002_022ce870;
-
-extern int Card_IsSpecialSummonOnly(int a);
-extern int func_ov002_021b0008(int player,int type);
+extern int Card_IsSpecialSummonOnly(int card);
+extern int Ov002_GetPileCount(int player, int area);
 extern int Ov002_TakeNextCardIndex(int bit0);
-extern void Ov002_InitMonsterSlot(int,int,Slot *,int,int);
-extern void Ov002_InitSpellOrTrapSlot(int,int,Slot *,int);
-extern void Ov002_PutOnTopOfDeck(int player,const int *value);
-extern void Ov002_AddToExtraDeck(int arg0,int arg1);
-extern void Ov002_AddToGrave(Slot *s);
-extern void Ov002_AddToRemoved(Slot *,int);
-extern void *Ov002_GetCardWord(int player,int kind,int extra);
-extern int Ov002_GetRawCardIdAt(int player,int kind,int extra);
-extern int func_ov002_0229acd0(int,...);
-void Ov002_CommandSetUpCard(void) {
-    int player,kind,extra,id,flags,index;
-    Packed packed;
+extern void Ov002_InitMonsterSlot(int player, int slot, Ov002CardWord *card, int value, int active);
+extern void Ov002_InitSpellOrTrapSlot(int player, int slot, Ov002CardWord *card, int value);
+extern void Ov002_PutOnTopOfDeck(int player, const int *value);
+extern void Ov002_AddToExtraDeck(int arg0, int arg1);
+extern void Ov002_AddToGrave(Ov002CardWord *s);
+extern void Ov002_AddToRemoved(Ov002CardWord *card, int value);
+extern void *Ov002_GetCardWord(int player, int area, int index);
+extern int Ov002_GetRawCardIdAt(int player, int area, int index);
+extern int Ov002_StartScreenCommand(int command, ...);
 
-    Slot *p;
-    player = (data_ov002_022ce870.f0 & 0x8000) ? 1:0;
-    kind = data_ov002_022ce870.f2 & 0xff;
-    extra = (data_ov002_022ce870.f2 >> 8) & 0xff;
-    flags = data_ov002_022ce870.f6;
-    id = data_ov002_022ce870.f4;
-    if (kind + extra <= 10) { kind += extra; extra = 0; }
+void Ov002_CommandSetUpCard(void) {
+    int player, area, offset, cardId, flags, copy;
+    Ov002CardLocation packed;
+
+    Ov002CardWord *p;
+    player = COMMAND_PLAYER;
+    area = COMMAND.a & 0xff;
+    offset = (COMMAND.a >> 8) & 0xff;
+    flags = COMMAND.c;
+    cardId = COMMAND.b;
+    if (area + offset <= FIELD_SLOT) {
+        area += offset;
+        offset = 0;
+    }
     packed.player = (unsigned short)player;
-    packed.kind = (unsigned short)kind;
-    packed.extra = (unsigned short)extra;
-    packed.a = (unsigned short)(flags % 10);
-    packed.b = (unsigned short)(flags / 10);
-    if ((kind >= 12 ? func_ov002_021b0008(player,kind) : Ov002_GetRawCardIdAt(player,kind,extra)) != 0) {
-        ((Slot *)Ov002_GetCardWord(player,kind,extra))->id = id;
-        p = Ov002_GetCardWord(player,kind,extra);
-        index = ((Slot *)Ov002_GetCardWord(player,kind,extra))->index * 2 + p->player;
-        data_ov002_022cf08c.records[index].id = (unsigned short)id;
+    packed.area = (unsigned short)area;
+    packed.index = (unsigned short)offset;
+    packed.faceUp = (unsigned short)(flags % 10);
+    packed.battlePosition = (unsigned short)(flags / 10);
+    if ((area >= EXTRA_DECK ? Ov002_GetPileCount(player, area)
+                            : Ov002_GetRawCardIdAt(player, area, offset)) != 0) {
+        ((Ov002CardWord *)Ov002_GetCardWord(player, area, offset))->id = cardId;
+        p = Ov002_GetCardWord(player, area, offset);
+        copy = ((Ov002CardWord *)Ov002_GetCardWord(player, area, offset))->index * 2 + p->player;
+        DUEL.records[copy].id = (unsigned short)cardId;
     } else {
-        Slot slot = {0};
-        slot.id = id;
+        Ov002CardWord slot = {0};
+        slot.id = cardId;
         slot.player = player;
-        slot.flag = Card_IsSpecialSummonOnly(id);
+        slot.marked = Card_IsSpecialSummonOnly(cardId);
         slot.index = Ov002_TakeNextCardIndex(player);
-        index = slot.index * 2 + slot.player;
-        data_ov002_022cf08c.records[index].id = (unsigned short)id;
-        if (kind < 5) {
-            Ov002_InitMonsterSlot(player,kind,&slot,packed.b,packed.a);
-            data_ov002_022cf08c.players[player & 1].slots[kind].flags &= ~0x200000;
-            if (Card_IsSpecialSummonOnly(id)) data_ov002_022cf08c.players[player & 1].slots[kind].flags |= 0x10;
-        } else if (kind <= 10) {
-            Ov002_InitSpellOrTrapSlot(player,kind,&slot,packed.a);
-            data_ov002_022cf08c.players[player & 1].slots[kind].flags &= ~0x100000;
+        copy = slot.index * 2 + slot.player;
+        DUEL.records[copy].id = (unsigned short)cardId;
+        if (area < 5) {
+            Ov002_InitMonsterSlot(player, area, &slot, packed.battlePosition, packed.faceUp);
+            SLOT(player, area).flags &= ~SLOT_POSITION_CHANGE_BLOCKED;
+            if (Card_IsSpecialSummonOnly(cardId)) {
+                SLOT(player, area).flags |= 0x10;
+            }
+        } else if (area <= FIELD_SLOT) {
+            Ov002_InitSpellOrTrapSlot(player, area, &slot, packed.faceUp);
+            SLOT(player, area).flags &= ~SLOT_SET_THIS_TURN;
         } else {
-            slot.flag = 0;
-            switch(kind) {
-            case 12: Ov002_AddToExtraDeck(player,(int)&slot); break;
-            case 13: Ov002_PutOnTopOfDeck(player,(const int *)&slot); break;
-            case 14: Ov002_AddToGrave(&slot); break;
-            case 15: Ov002_AddToRemoved(&slot,0); break;
+            slot.marked = 0;
+            switch (area) {
+            case EXTRA_DECK:
+                Ov002_AddToExtraDeck(player, (int)&slot);
+                break;
+            case DECK:
+                Ov002_PutOnTopOfDeck(player, (const int *)&slot);
+                break;
+            case GRAVE:
+                Ov002_AddToGrave(&slot);
+                break;
+            case REMOVED:
+                Ov002_AddToRemoved(&slot, 0);
+                break;
             }
         }
     }
-    func_ov002_0229acd0(0x1b,*(unsigned short *)&packed,id,index);
-    data_ov002_022ce870.state = 0;
+    Ov002_StartScreenCommand(0x1b, *(unsigned short *)&packed, cardId, copy);
+    COMMAND_QUEUE.active = 0;
 }

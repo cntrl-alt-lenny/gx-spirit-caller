@@ -1,12 +1,12 @@
 /* Ov002_ListCardsForTheFirstSarcophagus: 3-arg dispatch — `arg3 ? T1(...) : T2(...)`. */
 
-extern void func_ov002_0224a618(int a, int b, int c);
-extern void func_ov002_0224848c(int a, int b, int);
+extern void Ov002_ListCardsForExactIdInHandOrDeck(int player, int b, int card);
+extern void Ov002_ListCardsForNamedHandOrDeckSummon(int player, int effectId, int filter);
 
 void Ov002_ListCardsForTheFirstSarcophagus(int a, int b, int c) {
     if (c != 0) {
-        func_ov002_0224a618(a, b, c);
+        Ov002_ListCardsForExactIdInHandOrDeck(a, b, c);
         return;
     }
-    func_ov002_0224848c(a, b, c);
+    Ov002_ListCardsForNamedHandOrDeckSummon(a, b, c);
 }

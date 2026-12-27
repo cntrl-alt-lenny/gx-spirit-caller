@@ -7,7 +7,7 @@
  *     lsl   ip, r2, #0x1f ; lsl r2, r0, #0x11
  *     lsr   r0, ip, #0x1f      ; bit0@2
  *     lsr   r2, r2, #0x17      ; bits 6-14 of @4
- *     bl    func_ov002_021ff14c
+ *     bl    Ov002_HasDiscardCostCards
  *     cmp   r0, #0x0 ; movne r0, #0x1 ; moveq r0, #0x0
  *     pop   {r3, pc}
  */
@@ -23,8 +23,8 @@ struct S02201810 {
     u16 f4b15 : 1;
 };
 
-extern int func_ov002_021ff14c(int bit0, int k, int bits, int d, int e);
+extern int Ov002_HasDiscardCostCards(int bit0, int k, int bits, int d, int e);
 
 int Ov002_CanActivateFinalDestiny(struct S02201810 *self) {
-    return func_ov002_021ff14c(self->bit0, 5, self->b6_14, 0, 0) != 0;
+    return Ov002_HasDiscardCostCards(self->bit0, 5, self->b6_14, 0, 0) != 0;
 }

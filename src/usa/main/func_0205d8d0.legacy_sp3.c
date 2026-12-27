@@ -7,8 +7,8 @@ typedef struct {
     int x430;
 } Owner;
 
-extern void *func_020547cc(int elem_size, int grow, int (*hash)(int *key, int size),
-                           int (*eq)(int *a, int *b), void (*dtor)(node_t *p));
+extern void *func_020547cc(int size, int buckets, int (*hash)(int *key, int size),
+                           int (*compare)(int *a, int *b), void (*release)(node_t *p));
 extern void func_0205d92c(node_t *p);
 extern int func_0205d9b8(int *key, int size);
 extern int func_0205d9a8(int *a, int *b);

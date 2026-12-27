@@ -16,12 +16,13 @@ struct Alarm {
     u64 start;
 };
 extern void OSi_AlarmHandler(void *x);
-void OSi_SetTimer(Alarm *a) {
+
+void OSi_SetTimer(Alarm *alarm) {
     s64 delta;
     unsigned short count;
     u64 now = OS_GetTick();
     *(volatile unsigned short *)0x04000106 = 0;
-    delta = a->time - now;
+    delta = alarm->time - now;
     OSi_EnterTimerCallback(1, OSi_AlarmHandler, 0);
     count = 0;
     if (delta < 0) {

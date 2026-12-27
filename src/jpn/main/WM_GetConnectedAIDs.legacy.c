@@ -1,7 +1,3 @@
-/* WM_GetConnectedAIDs: IRQ-bracketed null-checked load with u16 zero-extend.
- * Return `data->p ? (uint16_t)data->p->f_14c : 0`.
- */
-
 #include <nitro/os_irq.h>
 
 typedef struct {

@@ -1,6 +1,8 @@
-/* Ov002_QueueCommand receives arg1 and arg2 packed together, then arg3 and arg4 unchanged. */
+#include "game/ov002_command_ids.h"
+
 #include "ov002_core.h"
-void Ov002_QueueUpdateEffectNode(int arg0, int arg1, int arg2, u16 arg3, u16 arg4) {
-    Ov002_QueueCommand((u16)((arg0 ? 0x8000 : 0) | 56),
-                               (u16)((u8)arg1 | ((u8)arg2 << 8)), arg3, arg4);
+
+void Ov002_QueueUpdateEffectNode(int player, int slot, int node, u16 kind, u16 value) {
+    Ov002_QueueCommand((u16)((player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_UPDATE_EFFECT_NODE),
+            (u16)((u8)slot | ((u8)node << 8)), kind, value);
 }

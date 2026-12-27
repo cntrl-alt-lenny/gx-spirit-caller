@@ -1,33 +1,37 @@
+#include "../game/sprite_list.h"
 #include <nitro/mi.h>
 
-typedef struct { int f0; int f4; short next; short f0a; } Node;
-extern Node *SpriteList_Add(int which, int slot_i);
-extern int Layer_GetSpriteLayer(int x);
-extern int Layer_GetSpriteMapping(int sel);
-extern int NNS_G2dMakeCellToOams(void *out, unsigned int count, void *src, void *matrix, void *offset, int index, int mode);
-extern unsigned int data_02191d58[][2];
-typedef struct { unsigned int tile:10; unsigned int priority:2; unsigned int palette:4; unsigned int rest:16; } Attr;
-typedef struct { unsigned int low:10; unsigned int mode:2; unsigned int mosaic:1; unsigned int rest:19; } Attr0;
-Node *SpriteList_AddCell(int which, void *src, void *offset, int index, int mode, void *matrix, int slot, int priority, void *tile, void *palette, int objmode, int mosaic) {
+/* Convert byte offsets to tile and palette numbers. The list reverses insertion
+ * order, so start with the last part of the cell. */
+Sprite *SpriteList_AddCell(int engine, const void *cell, int *position, u16 affine, int doubleSize,
+    void *matrix, int order, int priority, int pictureOffset, int paletteOffset, int mode,
+    int mosaic) {
     int shift;
     int baseTile;
-    Node *result;
+    Sprite *result;
     int count;
     int i;
-    int pal;
-    shift = Layer_GetSpriteMapping(Layer_GetSpriteLayer(which)) + 5;
+    int palette;
+    /* Keep these offsets as pointers until use for the original register order. */
+    void *tile = (void *)pictureOffset;
+    void *colours = (void *)paletteOffset;
+
+    shift = Layer_GetSpriteMapping(Layer_GetSpriteLayer(engine)) + 5;
     baseTile = (int)tile;
-    if ((int)palette >= 0x200) pal = (int)palette >> 9;
-    else pal = (int)palette >> 5;
-    count = NNS_G2dMakeCellToOams(data_02191d58, 0x20, src, matrix, offset, index, mode);
+    if ((int)colours >= 0x200) {
+        palette = (int)colours >> 9;
+    } else {
+        palette = (int)colours >> 5;
+    }
+    count = NNS_G2dMakeCellToOams(data_02191d58, 32, cell, matrix, position, affine, doubleSize);
     for (i = 0; i < count; i++) {
-        result = SpriteList_Add(which, slot);
-        MIi_CpuCopy16((int)data_02191d58[count-i-1], (int)result, 6);
-        ((Attr *)&result->f4)->tile += baseTile >> shift;
-        ((Attr *)&result->f4)->palette += pal;
-        ((Attr *)&result->f4)->priority = priority;
-        ((Attr0 *)&result->f0)->mosaic = mosaic;
-        ((Attr0 *)&result->f0)->mode = objmode;
+        result = SpriteList_Add(engine, order);
+        MIi_CpuCopy16(&data_02191d58[count - i - 1], result, SPRITE_SIZE);
+        result->tile += baseTile >> shift;
+        result->palette += palette;
+        result->priority = priority;
+        result->mosaic = mosaic;
+        result->mode = mode;
     }
     return result;
 }

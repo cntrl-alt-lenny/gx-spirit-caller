@@ -1,6 +1,6 @@
 #include "../game/ov002_duel.h"
 
-extern s32 Ov002_GetSlotCardId(s32 a, s32 b);
+extern s32 Ov002_GetSlotCardId(s32 player, s32 slot);
 
 s32 func_ov002_021c2488(void)
 {

@@ -5,7 +5,7 @@
 extern const u16 gOv004_CanvasHeights[][2];
 
 extern void NNS_G2dMapScrToCharText(u16 *base, int width, int height, int x, int y, int mapWidth,
-                                    int firstTile, int palette);
+                                    int idx, int pal);
 extern void NNS_G2dCharCanvasInitForBG(TileSurface *canvas, void *tiles, int width, int height,
                                        int bpp);
 

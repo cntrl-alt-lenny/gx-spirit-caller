@@ -45,7 +45,7 @@ int Ov006_UpdateListCards(ListPage *page) {
             if (amount == 0) {
                 flags |= OBJECT_OFF;
             }
-            sprite = (void *)Script_FindObject(page->script, OBJECT_SPRITE, ring + 3);
+            sprite = Script_FindObject(page->script, OBJECT_SPRITE, ring + 3);
             if (page->list == LIST_RELATED) {
                 x = j * 23 + 14;
                 y = i * 32 + 86;
@@ -70,7 +70,7 @@ int Ov006_UpdateListCards(ListPage *page) {
     if (page->list == LIST_RELATED) {
         index = columns * rows;
         picture = page->relatedTo;
-        sprite = (void *)Script_FindObject(page->script, OBJECT_SPRITE, index + 3);
+        sprite = Script_FindObject(page->script, OBJECT_SPRITE, index + 3);
         ScriptObject_SetValue(sprite, VALUE_PICTURE, index + 1);
         ScriptObject_SetValue(sprite, VALUE_X, 14);
         ScriptObject_SetValue(sprite, VALUE_Y, 54);

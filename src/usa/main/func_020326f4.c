@@ -1,13 +1,4 @@
-/* func_020326f4: helper(self->fe7c, 0, self->feac * 0xc) + return 0.
- * USA struct is 8 bytes narrower before this point than EUR's (brief
- * 673/676 region-specific struct-offset class) -- offsets shifted -8.
- *
- *     push {r3, lr}
- *     ldr r3, [r0, #0xea4]; mov r1, #0xc; mul r2, r3, r1
- *     ldr r0, [r0, #0xe74]; mov r1, #0
- *     bl MI_CpuFill8
- *     mov r0, #0; pop
- */
+/* USA: the buffer and count are at 0xe74 and 0xea4, eight bytes earlier than in EUR. */
 struct F02032748 {
     char pad[0xe74];
     void *fe7c;

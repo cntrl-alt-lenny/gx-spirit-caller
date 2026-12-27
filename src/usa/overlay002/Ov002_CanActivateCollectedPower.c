@@ -1,6 +1,7 @@
+#include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
 
-extern int Ov002_IsEquipCardAt(int side, int slot, unsigned int card);
+extern int Ov002_IsEquipCardAt(int player, int slot, unsigned int id);
 int Ov002_CanActivateCollectedPower(void) {
     int side, slot;
     Ov002Slot *entry;
@@ -11,7 +12,7 @@ int Ov002_CanActivateCollectedPower(void) {
             if (Ov002_IsEquipCardAt(side, slot, entry->card.id)) return 1;
             slot++;
             entry++;
-        } while (slot < 10);
+        } while (slot < FIELD_SLOT);
     }
     return 0;
 }

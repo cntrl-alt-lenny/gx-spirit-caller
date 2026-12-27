@@ -2,16 +2,17 @@
 
 struct S022297e0 { u16 f0; u16 bit0:1; u16 rest:15; };
 
-extern int Ov002_IsTargetStillThere(struct S022297e0 *self, int a, u32 *out);
-extern int func_ov002_0225764c(struct S022297e0 *self, int a, int b);
+extern int Ov002_IsTargetStillThere(struct S022297e0 *self, int idx, u32 *out);
+extern int Ov002_EffectStillFitsSlot(struct S022297e0 *effect, int player, int slot);
 extern int Ov002_GetSlotBaseDefense(int bit, int i);
-extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+        unsigned short value);
 int Ov002_ResolveUnity(struct S022297e0 *self) {
     u32 v;
     if (Ov002_IsTargetStillThere(self, 0, &v)) {
         int a = v & 0xff;
         int b = ((u16)v >> 8) & 0xff;
-        if (func_ov002_0225764c(self, a, b)) {
+        if (Ov002_EffectStillFitsSlot(self, a, b)) {
             int i;
             int sum = 0;
             for (i = 0; i <= 4; i++) {

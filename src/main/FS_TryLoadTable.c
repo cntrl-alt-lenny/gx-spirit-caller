@@ -1,6 +1,6 @@
-extern int FS_LoadArchiveTables(void *d, int a0, int a1);
+extern int FS_LoadArchiveTables(void *d, int a0, int limit);
 extern char data_021a8334[];
 
-int FS_TryLoadTable(int a0, int a1) {
-    return FS_LoadArchiveTables(data_021a8334, a0, a1);
+int FS_TryLoadTable(int buffer, int size) {
+    return FS_LoadArchiveTables(data_021a8334, buffer, size);
 }

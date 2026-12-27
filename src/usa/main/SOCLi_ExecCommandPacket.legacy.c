@@ -3,10 +3,9 @@
  * OS_ReceiveMessage's out-param. Otherwise clear p->field_8 and return
  * SOCLi_SendCommandPacket's result directly.
  */
+#include <nitro/os_sync.h>
 
-extern int SOCLi_SendCommandPacket(void *self, void *p);
-extern void OS_InitMessageQueue(void *out1, int a1, int a2);
-extern int OS_ReceiveMessage(void *in1, int *out, int flag);
+extern int SOCLi_SendCommandPacket(void *pipe, void *packet);
 
 int SOCLi_ExecCommandPacket(void *self, char *p) {
     int local8[9];
@@ -14,7 +13,7 @@ int SOCLi_ExecCommandPacket(void *self, char *p) {
     int local4;
 
     if (*(signed char *)(p + 0xd) == 1) {
-        OS_InitMessageQueue(local8, (int)&local4, 1);
+        OS_InitMessageQueue(local8, &local4, 1);
         *(void **)(p + 0x8) = local8;
         SOCLi_SendCommandPacket(self, p);
         OS_ReceiveMessage(local8, &result, 1);

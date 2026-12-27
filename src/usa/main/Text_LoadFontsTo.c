@@ -1,35 +1,27 @@
-/* Text_LoadFontsTo: for each set bit i (0..8) of flags, for each column j
- * (0..1): if data_02102c24[i][j] is still unassigned (0), sprintf into a
- * stack buffer with data_020c3bf0[i>=5] as the format and
- * data_020b45ec[i][j] as the value, call File_LoadTo(buf, offset,
- * arg2), record the running offset into data_02102c24[i][j], then round
- * offset up to the next multiple of 4 after adding the call's result + 3.
- */
+#include "../game/text.h"
 #include <nitro/os_format.h>
 
-extern int File_LoadTo(void *buf, int a, int b);
-extern void *data_020c3bf0[2];
-extern int data_02102c24[9][2];
-extern int data_020b45ec[9][2];
+extern char *data_020c3bf0[2];
+extern int File_LoadTo(const char *path, void *dst, int unused);
 
-void Text_LoadFontsTo(int flags, int offset, int arg2)
-{
-    char buf[32];
-    int i, j;
+/* Place missing sheets consecutively, aligning each start to a word. */
+void Text_LoadFontsTo(int mask, char *dst, int unused) {
+    char path[32];
+    int font, column;
 
-    for (i = 0; i < 9; i++) {
-        if ((flags >> i) & 1) {
-            for (j = 0; j < 2; j++) {
-                int fmtIdx = 0;
-                if (i >= 5) {
-                    fmtIdx = 1;
+    for (font = 0; font < FONT_COUNT; font++) {
+        if ((mask >> font) & 1) {
+            for (column = 0; column < 2; column++) {
+                int format = 0;
+                if (font >= FONT_MONO_FIRST) {
+                    format = 1;
                 }
-                if (data_02102c24[i][j] == 0) {
-                    int result;
-                    OS_SPrintf(buf, data_020c3bf0[fmtIdx], data_020b45ec[i][j]);
-                    result = File_LoadTo(buf, offset, arg2);
-                    data_02102c24[i][j] = offset;
-                    offset = (offset + result + 3) & ~3;
+                if (data_02102c24[font][column] == 0) {
+                    int length;
+                    OS_SPrintf(path, data_020c3bf0[format], data_020b45ec[font][column]);
+                    length = File_LoadTo(path, dst, unused);
+                    data_02102c24[font][column] = dst;
+                    dst = (char *)(((unsigned int)dst + length + 3) & ~3U);
                 }
             }
         }

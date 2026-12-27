@@ -2,8 +2,8 @@
  * are nonzero; if Ov002_CountActiveCards(0x16df) is set, possibly recompute the count
  * via Ov002_CountFieldCardsIncludingBattle(arg0), then clamp to >=0. */
 extern int Ov002_IsZoneEmptyAndUsable(int arg0, int arg1);
-extern int Ov002_CountActiveCards(int cmd);
-extern int Ov002_CountFieldCardsIncludingBattle(int arg0);
+extern int Ov002_CountActiveCards(int id);
+extern int Ov002_CountFieldCardsIncludingBattle(int player);
 
 int Ov002_CountFreeSpellZones(int arg0) {
     int i;

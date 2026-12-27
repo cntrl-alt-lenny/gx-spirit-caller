@@ -12,8 +12,8 @@ struct SA0 {
 };
 
 extern int func_ov002_021b9e00(int a, int b);
-extern int func_ov002_021b4098(int a, int b, int c);
-extern int func_ov002_02208bfc(struct SA0 *a, int b);
+extern int Ov002_SlotHasCurrentTurnEffect(int player, int slot, int effectId);
+extern int Ov002_CanActivateSendSelfToLevelUp(struct SA0 *a, int b);
 
 int Ov002_CanActivateSilentMagicianLV4(struct SA0 *a, int b) {
     Ov002Slot *e = data_ov002_022cf16c.players[a->bit0 & 1].slots;
@@ -23,11 +23,11 @@ int Ov002_CanActivateSilentMagicianLV4(struct SA0 *a, int b) {
     if (a->f6_11 == 0x19) {
         return func_ov002_021b9e00(a->bit0, a->f1_5) < 5;
     }
-    if (func_ov002_021b4098(a->bit0, a->f1_5, 0x181a) == 0) {
+    if (Ov002_SlotHasCurrentTurnEffect(a->bit0, a->f1_5, 0x181a) == 0) {
         return 0;
     }
     if (func_ov002_021b9e00(a->bit0, a->f1_5) < 5) {
         return 0;
     }
-    return func_ov002_02208bfc((struct SA0 *)a, b);
+    return Ov002_CanActivateSendSelfToLevelUp((struct SA0 *)a, b);
 }

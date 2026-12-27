@@ -10,7 +10,6 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int s32;
 typedef long long s64;
-
 typedef struct {
     s32 m[4][4];
 } Mtx44;
@@ -22,7 +21,6 @@ typedef struct {
 typedef struct {
     s32 m[3][3];
 } Mtx33;
-
 /* One cache record is a Mtx44 followed by a Mtx33 (0x64 bytes, 64 records from
  * data_021a2e40 to data_021a4740). data_021a2e80 is the Mtx33 of record 0, so
  * indexing it walks the same records from there. */
@@ -40,31 +38,25 @@ typedef struct {
     Mtx43 invPos;
     Mtx33 invNrm;
 } EnvelopeMtx;
-
 struct Resource {
     char pad[0x10];
     int offset;
 };
-
 struct Link {
     int pad;
     struct Resource *resource;
 };
-
 struct Context {
     u8 *pc;
     struct Link *link;
     char pad[0xc4];
     u32 cached[2];
 };
-
 extern CachedMtx data_021a2e40[];
 extern CachedNrm data_021a2e80[];
-
-extern void G3_MultMtx33(int x);
-extern void G3_MultMtx43(int x);
+extern void G3_MultMtx33(const void *matrix);
+extern void G3_MultMtx43(const void *matrix);
 extern int G3X_GetVectorMtx(int *out);
-
 #define REG_MTX_MODE (*(volatile u32 *)0x04000440)
 #define REG_MTX_STORE (*(volatile u32 *)0x0400044c)
 #define REG_MTX_RESTORE (*(volatile u32 *)0x04000450)
@@ -97,6 +89,7 @@ void NNSi_G3dFuncSbc_NODEMIX(struct Context *ctx) {
     u32 count = pc[2];
     s64 weight = 0;
     u8 *entry = pc + 3;
+
     struct {
         Mtx43 pos;
         Mtx33 nrm;
@@ -111,7 +104,6 @@ void NNSi_G3dFuncSbc_NODEMIX(struct Context *ctx) {
     REG_MTX_STORE = 1;
     REG_MTX_IDENTITY = 0;
     REG_MTX_MODE = 2;
-
     for (i = 0; i < count; i++) {
         u32 id = entry[1];
         int cached = isBitSet(ctx->cached, id);
@@ -121,14 +113,17 @@ void NNSi_G3dFuncSbc_NODEMIX(struct Context *ctx) {
             setBit(ctx->cached, id);
             REG_MTX_RESTORE = entry[0];
             REG_MTX_MODE = 1;
-            G3_MultMtx43((int)&envelope[id].invPos);
+            G3_MultMtx43(&envelope[id].invPos);
         }
         /* The normal matrix of the previous joint is ready by now. */
-        if (i != 0) addNormal(&sum.nrm, nrm, weight);
+        if (i != 0) {
+            addNormal(&sum.nrm, nrm, weight);
+        }
         if (!cached) {
-            while (G3X_GetClipMtx(&mtx->m[0][0]) != 0) {}
+            while (G3X_GetClipMtx(&mtx->m[0][0]) != 0) {
+            }
             REG_MTX_MODE = 2;
-            G3_MultMtx33((int)&envelope[id].invNrm);
+            G3_MultMtx33(&envelope[id].invNrm);
         }
         weight = entry[2] << 4;
         sum.pos.m[0][0] += (weight * mtx->m[0][0]) >> 12;
@@ -146,11 +141,11 @@ void NNSi_G3dFuncSbc_NODEMIX(struct Context *ctx) {
         nrm = &data_021a2e80[id].nrm;
         entry += 3;
         if (!cached) {
-            while (G3X_GetVectorMtx(&nrm->m[0][0]) != 0) {}
+            while (G3X_GetVectorMtx(&nrm->m[0][0]) != 0) {
+            }
         }
     }
     addNormal(&sum.nrm, nrm, weight);
-
     G3_LoadMtx43(&sum.nrm);
     REG_MTX_MODE = 1;
     G3_LoadMtx43(&sum.pos);

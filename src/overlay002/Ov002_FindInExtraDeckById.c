@@ -1,6 +1,6 @@
 #include "ov002_core.h"
 
-extern int Card_HasSameName(int id, int arg1);
+extern int Card_HasSameName(int first, int second);
 extern int data_ov002_022cf184[];
 
 int Ov002_FindInExtraDeckById(int player, int arg1) {

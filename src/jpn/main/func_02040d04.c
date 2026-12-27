@@ -1,6 +1,6 @@
 #include <runtime/string.h>
 
-extern int func_02040d98(int, int);
+extern int func_02040d98(int table, int key);
 extern int func_020aace8(void *);
 
 int func_02040d04(int arg0, int arg1, int arg2, int arg3) {

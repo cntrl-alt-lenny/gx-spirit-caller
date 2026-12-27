@@ -3,7 +3,7 @@
  * caveat cross-region CONTRADICTION, not a plain STRONG:
  *
  * EUR evidence is clean and STRONG on its own -- two consumers
- * (func_ov002_0229a04c.c, func_ov002_0229a060.c, both already-matched C)
+ * (Ov002_GetSpiritCardId.c, Ov002_IsCurrentSpiritCard.c, both already-matched C)
  * read this symbol at halfword stride via a runtime-computed index, and
  * EUR's own relocs.txt has zero internal relocations in the range.
  *

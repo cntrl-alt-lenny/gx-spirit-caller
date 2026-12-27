@@ -1,7 +1,7 @@
 #include "game/ov021_core.h"
 
 extern int Ov009_RunPasswordScene(void);  /* the password scene of overlay 9 */
-extern void Overlay_Request(int overlay, int secondOverlay, int scene);   /* the next scene */
+extern void Overlay_Request(int first, int second, int (*start)(void));   /* the next scene */
 
 /* Runs the current step. Returns 1 when the credits are over and no other scene follows. */
 int Ov021_RunCreditsScene(void) {
@@ -16,6 +16,6 @@ int Ov021_RunCreditsScene(void) {
     if (gSharedState.creditsByPassword == 0) {
         return 1;
     }
-    Overlay_Request(9, -1, (int)Ov009_RunPasswordScene);
+    Overlay_Request(9, -1, Ov009_RunPasswordScene);
     return 0;
 }

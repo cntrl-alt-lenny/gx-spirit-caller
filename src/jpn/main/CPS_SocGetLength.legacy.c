@@ -6,14 +6,24 @@ typedef struct {
     unsigned char _pad_0a[0x44 - 0xa];
     int f44;
 } Conn;
-typedef struct { char pad[0xa4]; Conn *f_a4; } Mid;
-typedef struct { char pad[4]; Mid *ptr_4; } Root;
+
+typedef struct {
+    char pad[0xa4];
+    Conn *f_a4;
+} Mid;
+
+typedef struct {
+    char pad[4];
+    Mid *ptr_4;
+} Root;
+
 extern Root gOsThreadInfo;
-extern int CPSi_SslGetLength(Conn *c);
+extern int CPSi_SslGetLength(Conn *connection);
 
 int CPS_SocGetLength(void) {
     Conn *c = gOsThreadInfo.ptr_4->f_a4;
     int r;
+
     if (c != 0) {
         if (c->f9 != 0) {
             return CPSi_SslGetLength(c);

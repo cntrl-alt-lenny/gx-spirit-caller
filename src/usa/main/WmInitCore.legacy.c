@@ -6,7 +6,6 @@
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
-
 typedef struct Ctx {
     u32 p0;
     u32 p4;
@@ -26,14 +25,12 @@ extern Ctx *data_021a8c4c;
 extern u8 data_021a8c50[];
 extern u8 data_021a8c70[];
 extern u16 data_021a8ce0[];
-
-extern void MI_DmaFill32(u32, void *, int, u32);
-extern void PXI_SetFifoRecvCallback(int, void *);
+extern void MI_DmaFill32(u32 dmaNo, void *src, int value, u32 size);
+extern void PXI_SetFifoRecvCallback(int slot, void *value);
 extern void WmClearFifoRecvFlag(void);
 extern void WmReceiveFifo(int unused, void *msg, int flag);
 
-int WmInitCore(u8 *buf, u32 mode, u32 size)
-{
+int WmInitCore(u8 *buf, u32 mode, u32 size) {
     u32 irq;
     int i;
     int j;

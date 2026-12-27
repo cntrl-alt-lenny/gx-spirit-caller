@@ -9,12 +9,12 @@ typedef struct {
 
 extern char data_020bee7c[];
 extern char data_020bee84[];
-extern void func_0203e3d4(int a0, int a1, int a2, int a3);
+extern void DwcAp_StartSearch(int a0, int a1, int a2, int a3);
 
 int func_0203e95c(game_0203e95c_t *g) {
     g->tick = OS_GetTick();
     g->slot = 0;
     g->tick = OS_GetTick();
-    func_0203e3d4((int)data_020bee7c, (int)data_020bee84, g->slot, 0x200000);
+    DwcAp_StartSearch((int)data_020bee7c, (int)data_020bee84, g->slot, 0x200000);
     return 3;
 }

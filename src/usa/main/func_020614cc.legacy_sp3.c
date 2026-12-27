@@ -1,10 +1,10 @@
-extern void *GsMem_Alloc(void *param1);
+extern void *GsMem_Alloc(int size);
 
-int func_020614cc(char *s, void *param1) {
+int func_020614cc(char *s, int param1) {
     *(void **)s = GsMem_Alloc(param1);
     if (*(void **)s == 0) {
         return 0;
     }
-    *(void **)(s + 4) = param1;
+    *(int *)(s + 4) = param1;
     return 1;
 }

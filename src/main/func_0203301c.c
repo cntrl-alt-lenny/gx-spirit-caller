@@ -21,8 +21,8 @@
 
 #include <nitro/os_irq.h>
 
-void func_0203301c(void *obj, int value) {
+void func_0203301c(void *obj, void (*value)(void)) {
     int saved = OS_DisableIrq();
-    *(int *)((char *)obj + 0xee4) = value;
+    *(void (**)(void))((char *)obj + 0xee4) = value;
     OS_RestoreIrq(saved);
 }

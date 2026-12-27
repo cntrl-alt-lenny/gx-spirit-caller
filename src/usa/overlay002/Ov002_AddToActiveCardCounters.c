@@ -1,7 +1,7 @@
 #include "ov002_core.h"
 
-extern int Card_IsMonster(int a);
-extern int Ov002_IsCardActiveAt(int player, int idx, int arg1);
+extern int Card_IsMonster(int id);
+extern int Ov002_IsCardActiveAt(int player, int slot, int id);
 
 void Ov002_AddToActiveCardCounters(int player, int arg1, int arg2) {
     int i, iend;

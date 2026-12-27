@@ -1,32 +1,24 @@
-/* Ov002_AiUsesRavielLordOfPhantasms: gate on Ov002_CanStillEnterBattlePhase(self->b0), then on the
- * per-(b0&1)-row, idx-indexed (bits[5:1] of u16@2, 20-byte stride)
- * data_ov002_022cf1a2 entry being zero, then on
- * Ov002_PassesAttackRestrictions(b0,idx,1), finally returns whether
- * Ov002_CountSlotMatches(b0,0x195a) > 0. */
-typedef struct {
-    unsigned short f0;
-    unsigned short b0 : 1;
-    unsigned short idx : 5;
-} SelfIdx;
+#include "game/ov002_ai.h"
+#include "game/ov002_decision_cards.h"
 
 extern unsigned short data_ov002_022cf1a2[];
-extern int Ov002_CanStillEnterBattlePhase(int b0);
-extern int Ov002_PassesAttackRestrictions(int b0, int idx, int one);
-extern int Ov002_CountSlotMatches(int b0, int arg2);
+extern int Ov002_CanStillEnterBattlePhase(int player);
+extern int Ov002_PassesAttackRestrictions(int, int, int mode);
+extern int Ov002_CountSlotMatches(int self, int);
 
-int Ov002_AiUsesRavielLordOfPhantasms(SelfIdx *self) {
-    int rowOff, idx;
+int Ov002_AiUsesRavielLordOfPhantasms(Ov002Effect *effect) {
+    int playerOffset, slot;
 
-    if (Ov002_CanStillEnterBattlePhase(self->b0) == 0)
+    if (Ov002_CanStillEnterBattlePhase(effect->player) == 0) {
         return 0;
-
-    rowOff = (self->b0 & 1) * 0x868;
-    idx = self->idx;
-    if (*(unsigned short *)((char *)data_ov002_022cf1a2 + rowOff + idx * 20) != 0)
+    }
+    playerOffset = (effect->player & 1) * (int)sizeof(Ov002Player);
+    slot = effect->slot;
+    if (*(unsigned short *)((char *)data_ov002_022cf1a2 + playerOffset + slot * 20) != 0) {
         return 0;
-
-    if (Ov002_PassesAttackRestrictions(self->b0, idx, 1) != 0) {
-        return Ov002_CountSlotMatches(self->b0, 0x195a) > 0;
+    }
+    if (Ov002_PassesAttackRestrictions(effect->player, slot, 1) != 0) {
+        return Ov002_CountSlotMatches(effect->player, PHANTASM_TOKEN) > 0;
     }
     return 0;
 }

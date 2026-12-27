@@ -1,7 +1,7 @@
 /* data_020fe5dc (8 bytes, 4-aligned): string constant.
  * "Date" (4 chars + NUL, zero-padded to 8 bytes (automatic from array size
  * > literal length)).
- * Reader(s): func_0203f968 (relocs.txt from:0x0203fc20 kind:load
+ * Reader(s): DwcAuth_ParseReply (relocs.txt from:0x0203fc20 kind:load
  * to:0x020fe5dc).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x020fe5dc-0x020fe5e4.

@@ -1,11 +1,16 @@
-typedef unsigned short u16;
-struct S { u16 f0; u16 bit0:1; u16 rest:15; };
-extern char data_ov002_022cf08c[];
-extern int func_ov002_0228a894(struct S *self, int arg1);
-extern int func_ov002_0228780c(struct S *self);
-int Ov002_AiRepliesWithSolemnJudgment(struct S *self, int arg1) {
-    int v = *(int *)(data_ov002_022cf08c + (self->bit0 & 1) * 0x868);
-    if (v > 0x9c4) return 0;
-    if (arg1 != 0) return func_ov002_0228a894(self, arg1);
-    return func_ov002_0228780c(self);
+#include "../game/ov002_ai.h"
+
+extern int Ov002_AiShouldCounterOpposingThreat(Ov002Effect *effect, Ov002Effect *previous);
+extern int Ov002_AiHasNoOwnSummonEvent(Ov002Effect *effect);
+
+int Ov002_AiRepliesWithSolemnJudgment(Ov002Effect *effect, Ov002Effect *previous) {
+    int lifePoints = DUEL.players[effect->player & 1].lifePoints;
+
+    if (lifePoints > 2500) {
+        return 0;
+    }
+    if (previous != 0) {
+        return Ov002_AiShouldCounterOpposingThreat(effect, previous);
+    }
+    return Ov002_AiHasNoOwnSummonEvent(effect);
 }

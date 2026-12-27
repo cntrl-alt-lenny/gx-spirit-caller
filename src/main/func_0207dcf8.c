@@ -9,7 +9,7 @@
  * 0) return r;` form would SKIP the moveq, mismatching this pick.
  */
 
-extern int FS_UnloadArchive(void *self);
+extern int FS_UnloadArchive(void *dev);
 extern void FS_ReleaseArchiveName(void *self);
 
 int func_0207dcf8(void *self) {

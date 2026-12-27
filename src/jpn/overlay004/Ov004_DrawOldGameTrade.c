@@ -1,4 +1,3 @@
-/* JPN: sprites is at 0x02211230, 0x260 bytes earlier than in EUR. */
 #include "ov004_card.h"
 
 extern const Vec3 gOv004_OldGameCardPosition, gOv004_OldGameCardScale;

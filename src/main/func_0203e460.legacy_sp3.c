@@ -15,7 +15,7 @@ typedef struct {
     unsigned char     self;
 } game_0203e460_t;
 
-extern void func_0203c85c(int a0);
+extern void DwcAp_RecordError(int a0);
 extern int WCM_EndSearchAsync(void);
 
 int func_0203e460(game_0203e460_t *g, int r) {
@@ -34,9 +34,9 @@ int func_0203e460(game_0203e460_t *g, int r) {
     if (r == 6) {
         if (count == i) {
             if (i == 0) {
-                func_0203c85c(5);
+                DwcAp_RecordError(5);
             } else {
-                func_0203c85c(6);
+                DwcAp_RecordError(6);
             }
             return 0x11;
         }

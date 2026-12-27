@@ -1,4 +1,3 @@
-/* USA: list is at 0x0220b358, 0x260 bytes earlier than in EUR. */
 #include "../game/ov004_core.h"
 
 extern char gOv004_PathEditN_3[];

@@ -9,7 +9,7 @@ void Ov004_ExchangeForNextDuel(WifiTask *task) {
         char *text = GameText_Get(TEXT_WAITING_FOR_OPPONENT);
 
         Ov004_OpenDialog(&gOv004_Dialog, text, DIALOG_NO_BUTTON);
-        if (func_02046ac4() != 0) {
+        if (Dwc_GetLocalPlayerId() != 0) {
             Ov004_SendPlayerDataWifi(PACKET_PLAYER);
         }
     }

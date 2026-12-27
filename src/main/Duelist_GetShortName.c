@@ -1,7 +1,5 @@
-/* Duelist_GetShortName: thunk — `func_02019494` with r1 = 1. */
+extern char *Duelist_GetNameVariant(int duelist, int shortName);
 
-extern char *func_02019494(int id, int alt);
-
-char *Duelist_GetShortName(int id) {
-    return func_02019494(id, 1);
+char *Duelist_GetShortName(int duelist) {
+    return Duelist_GetNameVariant(duelist, 1);
 }

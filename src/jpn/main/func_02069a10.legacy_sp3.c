@@ -5,25 +5,26 @@ typedef unsigned char u8;
 typedef struct Obj Obj;
 struct Obj {
     char pad[0x48c];
-    void (*cb)(Obj *, int, u32, int, u8 **, int);
+    void (*cb)(Obj *, void *, u32, int, u8 **, int);
     int pad490;
     int arg;
 };
 extern int func_0206b688(char *a, int b, int c);
-extern int func_0206b5d0(int *p, int index);
-extern int func_0206b3d8(signed char *s, int n);
+extern void *func_0206b5d0(Obj *p, int index);
+extern int GsServerList_CStringSize(signed char *s, int n);
 int func_02069a10(Obj *o, u8 *p, int len) {
     u8 *items[16];
     u32 value;
     u32 addr;
     u16 port;
-    int rec, idx, count, i, n;
+    void *rec;
+    int idx, count, i, n;
     if (len < 11) return 4;
     __memcpy(&addr, p, 4);
     __memcpy(&port, p + 4, 2);
     idx = func_0206b688((char *)o, addr, port);
     if (idx == -1) return 0;
-    rec = func_0206b5d0((int *)o, idx);
+    rec = func_0206b5d0(o, idx);
     __memcpy(&value, p + 6, 4);
     value = ((value >> 24) & 0xff) | ((value >> 8) & 0xff00) | ((value << 8) & 0xff0000) | ((value << 24) & 0xff000000);
     count = p[10];
@@ -31,7 +32,7 @@ int func_02069a10(Obj *o, u8 *p, int len) {
     len -= 11;
     for (i = 0; i < count && i < 16; i++) {
         if (len < 1) break;
-        n = func_0206b3d8((signed char *)p, len);
+        n = GsServerList_CStringSize((signed char *)p, len);
         if (n == -1) return 4;
         items[i] = p;
         p += n;

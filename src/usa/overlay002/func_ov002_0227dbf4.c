@@ -1,14 +1,15 @@
-/* func_ov002_0227dbf4: membership test against 7 sparse ID values, compiled
- * by mwcc as a binary comparison tree (no stack frame, leaf). */
-int func_ov002_0227dbf4(int val) {
-    switch (val) {
-    case 0x1505:
+#include "../game/ov002_ai.h"
+#include "game/ov002_decision_cards.h"
+
+int func_ov002_0227dbf4(int cardId) {
+    switch (cardId) {
+    case ASURA_PRIEST:
     case 0x1644:
     case 0x186c:
-    case 0x1958:
+    case ELEMENTAL_HERO_WILDEDGE:
     case 0x19c1:
-    case 0x1a4e:
-    case 0x1a79:
+    case CHIMERATECH_OVERDRAGON:
+    case ULTIMATE_TYRANNO:
         return 1;
     default:
         return 0;

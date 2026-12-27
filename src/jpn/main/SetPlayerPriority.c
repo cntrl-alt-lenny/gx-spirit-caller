@@ -1,10 +1,3 @@
-/* SetPlayerPriority: cache args (r6=p, r5=flag, r4=p->f4). If p->f4 != 0,
- * detach it: NNS_FndRemoveListObject(p->f4, p) then p->f4 = 0. Always:
- * NNS_FndRemoveListObject(data_021a4788, p); store flag byte at p->f3d. If the old
- * p->f4 was non-zero, InsertPlayerList(old_f4, p). Tail: InsertPrioList(p).
- * r4 holds the ORIGINAL p->f4 across both guards (loaded once, up top).
- */
-
 #include <nnsys/fnd.h>
 
 struct Func020875e0Obj {

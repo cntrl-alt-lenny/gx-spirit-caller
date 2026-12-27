@@ -1,11 +1,7 @@
-/* GraphicsFile_GetPaletteSize: helper-call + null-check + shift. Ternary form drives
- * mwcc to emit the predicated body BEFORE the moveq fallback (matching
- * orig's `ldrne; movne; moveq; bx lr` order).
- */
+#include "../game/graphics_file.h"
 
-extern void *GraphicsFile_FindBlock(void *self, unsigned int tag);
+int GraphicsFile_GetPaletteSize(GraphicsFile *file) {
+    PaletteBlock *palette = GraphicsFile_FindBlock(file, 'PALT');
 
-int GraphicsFile_GetPaletteSize(void *self) {
-    int *p = (int *)GraphicsFile_FindBlock(self, 0x50414c54u);
-    return (p != 0) ? (p[2] << 1) : 0;
+    return palette != 0 ? palette->count << 1 : 0;
 }

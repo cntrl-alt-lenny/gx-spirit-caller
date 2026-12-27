@@ -6,7 +6,7 @@ extern struct State gOv002_Battle;
 extern int data_ov002_022cd664[];
 extern unsigned char data_ov002_022ce1a8[];
 
-extern int Ov002_AskYesNo(int x);
+extern int Ov002_AskYesNo(int text);
 extern int Ov002_DestroySlot(int arg0, int arg1, int arg2);
 extern int func_ov002_021de438(int self, int player, int idx);
 int Ov002_ResolveMysticSwordsmanLV6(int self) {

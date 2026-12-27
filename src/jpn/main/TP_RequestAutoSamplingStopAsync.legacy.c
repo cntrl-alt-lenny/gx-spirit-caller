@@ -12,11 +12,13 @@ extern struct State data_021a82b4;
 void TP_RequestAutoSamplingStopAsync(void) {
     int state = OS_DisableIrq();
     int ok = PXI_SendWordByFifo(6, 0x03000200, 0) >= 0;
+
     if (!ok) {
         OS_RestoreIrq(state);
         data_021a82b4.flags |= 4;
-        if (data_021a82b4.callback != 0)
+        if (data_021a82b4.callback != 0) {
             data_021a82b4.callback(2, 4, 0);
+        }
         return;
     }
     data_021a82b4.active |= 4;

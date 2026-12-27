@@ -1,10 +1,12 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-struct Self { char pad[2]; u16 player:1; u16 rest:15; char pad4[0x10]; u32 value:16; u32 rest14:16; };
-extern char data_ov002_022cf08c[];
-int Ov002_AiRepliesWithKuriboh(struct Self *self) {
-    u32 value = self->value;
-    u32 limit = *(u32 *)(data_ov002_022cf08c + (self->player & 1) * 0x868);
-    if (value >= limit) return 1;
-    return value >= 0x5dc;
+#include "../game/ov002_ai_event.h"
+#include "../game/ov002_ai.h"
+
+int Ov002_AiRepliesWithKuriboh(Ov002AmountEffect *effect) {
+    u32 value = effect->amount;
+    u32 lifePoints = (u32)DUEL.players[effect->player & 1].lifePoints;
+
+    if (value >= lifePoints) {
+        return 1;
+    }
+    return value >= 1500;
 }

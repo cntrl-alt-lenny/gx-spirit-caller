@@ -21,12 +21,12 @@ typedef struct {
 } Singleton0204ce90;
 
 extern Singleton0204ce90 *DwcMatch_GetWork(void);
-extern void DwcMatch_SetState(int x);
-extern int func_0204aaf4(int);
-extern int func_0204f0a8(int x);
+extern void DwcMatch_SetState(int state);
+extern int DwcMatch_CheckBrowserResult(int code);
+extern int DwcMatch_QueryServers(int x);
 extern int func_0204cf7c(int a, int b, void *c);
-extern int func_0204d438(int);
-extern void DwcMatch_Fail(int a, int b);
+extern int DwcMatch_CheckCommandResult(int);
+extern void DwcMatch_Fail(int kind, int detail);
 
 int func_0204ce90(void *arg0) {
     long long t;
@@ -45,13 +45,13 @@ int func_0204ce90(void *arg0) {
     if (DwcMatch_GetWork()->f15 != 0) goto check2;
 
     DwcMatch_SetState(3);
-    if (func_0204aaf4(func_0204f0a8(0)) == 0) goto success;
+    if (DwcMatch_CheckBrowserResult(DwcMatch_QueryServers(0)) == 0) goto success;
     return 0;
 
 check2:
     if (DwcMatch_GetWork()->f15 != 1) goto check3;
 
-    if (func_0204d438(func_0204cf7c(0, 0, arg0)) == 0) goto success;
+    if (DwcMatch_CheckCommandResult(func_0204cf7c(0, 0, arg0)) == 0) goto success;
     return 0;
 
 check3:

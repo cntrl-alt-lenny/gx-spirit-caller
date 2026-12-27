@@ -10,8 +10,8 @@ typedef struct {
 } hostent_0206ebe8_t;
 extern int func_02054c0c(int a);
 extern hostent_0206ebe8_t *SOC_GetHostByName(char *name);
-extern void Assert_Fail(int a, int b, int c, int d);
-extern int atol(int s);
+extern void Assert_Fail(int expr, int file, int func, int line);
+extern int atol(int text);
 extern char data_02101558[];
 extern char data_02101578[];
 extern unsigned short data_020c3754[];

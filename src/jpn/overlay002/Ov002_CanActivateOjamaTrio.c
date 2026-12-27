@@ -1,3 +1,7 @@
+/* Ov002_CanActivateOjamaTrio: three guards on self->f2.bit0:
+ * require Ov002_CanSpecialSummon(bit0), require 021ca310(bit0, 0x1670), then report
+ * Ov002_CountFreeMonsterZonesFor(self, 1 - bit0) >= 3. */
+
 struct Func02206b88F2 {
     unsigned short bit0 : 1;
     unsigned short rest : 15;

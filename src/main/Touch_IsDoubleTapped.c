@@ -1,25 +1,13 @@
-typedef struct {
-    char pad[0x10];
-    int f10;
-    int f14;
-    int f18;
-    int f1c;
-    unsigned int f20;
-    int f24;
-    unsigned int flag0 : 1;
-    unsigned int flag1 : 1;
-    unsigned int rest : 30;
-} State_02006264;
+#include "game/touch.h"
 
-extern State_02006264 data_02103d74;
-extern int Bits_Count(unsigned int a);
-
+/* Compare the new press with the previous release, in pixels. */
 int Touch_IsDoubleTapped(void) {
-    if (data_02103d74.flag1) {
-        if (Bits_Count(data_02103d74.f20 & 0x3fffffff) >= 2) {
-            int dx = data_02103d74.f1c - data_02103d74.f14;
-            int dy = data_02103d74.f18 - data_02103d74.f10;
-            if (dy * dy + dx * dx < 100) {
+    if (data_02103d74.pressed) {
+        if ((int)Bits_Count(data_02103d74.history & RECENT_PRESSES) >= 2) {
+            int dy = data_02103d74.releaseY - data_02103d74.startY;
+            int dx = data_02103d74.releaseX - data_02103d74.startX;
+
+            if (dx * dx + dy * dy < 10 * 10) {
                 return 1;
             }
         }

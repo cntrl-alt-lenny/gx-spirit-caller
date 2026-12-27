@@ -1,13 +1,3 @@
-/* NNSi_SndFaderUpdate: increment `p->f_8` if it's less than `p->f_c`.
- *
- *     ldr r2, [r0, #0x8]
- *     ldr r1, [r0, #0xc]
- *     cmp r2, r1
- *     addlt r1, r2, #0x1
- *     strlt r1, [r0, #0x8]
- *     bx  lr
- */
-
 typedef struct {
     char _pad[0x8];
     int  f_8;

@@ -2,8 +2,8 @@
  * token.
  * "\\uniquenick\\" (12 chars + NUL, zero-padded to 16 bytes (automatic from
  * array size > literal length)).
- * Reader(s): func_0205a18c (relocs.txt from:0x0205a8f0 kind:load
- * to:0x021007fc); func_0205af90 (relocs.txt from:0x0205b738 kind:load
+ * Reader(s): Gpi_SetProfileTextField (relocs.txt from:0x0205a8f0 kind:load
+ * to:0x021007fc); Gpi_HandleProfileReply (relocs.txt from:0x0205b738 kind:load
  * to:0x021007fc).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x021007fc-0x0210080c.

@@ -35,7 +35,7 @@ typedef struct {
     u32 moved : 1;                  /* value has to be worked out again */
     u32 disabled : 1;               /* it does not move */
     u32 : 30;
-    int cells[BAR_CELLS];           /* 0x74 */
+    void *cells[BAR_CELLS];           /* 0x74 */
     int touched[SCROLL_AREAS + 1];  /* the areas, and the thumb where it is now */
 } RangeScrollBar;                   /* 0xa4 bytes */
 extern RangeScrollBar gOv010_ScrollBar;
@@ -65,7 +65,7 @@ enum { PUSH_UP, PUSH_DOWN, PUSH_LET_GO };                           /* states of
 enum { SWITCH_OFF, SWITCH_ON, SWITCH_TURNS_OFF, SWITCH_TURNS_ON };  /* and the second kind */
 enum { CALL_NEVER, CALL_ON_RELEASE, CALL_ON_TOUCH };
 typedef struct {
-    int cells[2];                   /* plain, pressed */
+    void *cells[2];                   /* plain, pressed */
     int kind;
     int state;
     int touched;
@@ -221,9 +221,8 @@ extern int Ov010_FadePuzzlesOut(void);
 extern int Ov010_FinishPuzzles(void);
 
 /* Main */
-extern void *Task_PostLocked(int size, int align, int flags);       /* allocates */
 extern CardPage *CardText_GetState(void);
-extern void CardText_SetVisible(int shown);           /* shows or hides the card page */
+extern void CardText_SetVisible(int active);           /* shows or hides the card page */
 extern int CardText_HasMore(void);                 /* is there more text? */
 extern void CardText_TurnPage(void);                /* turns the page */
 extern int CardText_Update(void);                 /* updates */

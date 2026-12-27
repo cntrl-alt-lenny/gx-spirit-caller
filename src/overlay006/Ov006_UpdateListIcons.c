@@ -297,7 +297,7 @@ int Ov006_UpdateListIcons(ListPage *page, int icons, int copies) {
         if (disabled) {
             flags |= OBJECT_OFF;
         }
-        sprite = (void *)Script_FindObject(page->script, OBJECT_SPRITE, i + 75);
+        sprite = Script_FindObject(page->script, OBJECT_SPRITE, i + 75);
         ScriptObject_SetValue(sprite, VALUE_PICTURE, i);
         ScriptObject_SetValue(sprite, VALUE_X, x);
         ScriptObject_SetValue(sprite, VALUE_Y, y);

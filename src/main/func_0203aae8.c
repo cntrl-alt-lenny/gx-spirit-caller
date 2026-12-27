@@ -5,9 +5,9 @@
 typedef struct Node Node;
 typedef struct Obj0203a8dc { char pad_8[8]; void *f8; char pad_14[8]; unsigned int f14; char pad1c[4]; unsigned char refs; } Obj0203a8dc;
 typedef struct { int f0, active; char pad10[8]; Node *node; int ids[8]; Obj0203a8dc *objects[8]; unsigned short mask; char pad56[2]; unsigned char enabled; signed char timer; } State;
-extern void *func_0203a84c(int a0);
+extern void *Sound_FindArchiveBlock(int a0);
 extern void func_0203a8dc(Obj0203a8dc *obj);
-extern void func_0203a950(State *s);
+extern void func_0203a950(State *ctx);
 void func_0203aae8(State *s) {
     int *id;
     Obj0203a8dc **slot;
@@ -24,7 +24,7 @@ void func_0203aae8(State *s) {
         if (*id == 0xffff) return;
         obj = *slot;
         ++i;
-        if (!obj && !(s->mask & (1 << i))) obj = func_0203a84c(*id);
+        if (!obj && !(s->mask & (1 << i))) obj = Sound_FindArchiveBlock(*id);
         if (obj && --obj->refs == 0) {
             func_0203a8dc(obj);
             *slot = 0;

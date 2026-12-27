@@ -5,10 +5,10 @@ struct Event { unsigned int pad:9; unsigned int player:1; unsigned int idx:4; un
 
 extern char data_ov002_022ce288[];
 extern struct Event data_ov002_022ce884[];
-extern int func_ov002_021c1ef0(struct self_t *self, int player, int idx);
-extern int func_ov002_021f09e8(struct self_t *self, int player, int idx);
+extern int func_ov002_021c1ef0(struct self_t *card, int side, int slot);
+extern int Ov002_FitsSlotTargetableOwnMonster(struct self_t *effect, int player, int slot);
 typedef int (*Callback02257888)(struct self_t *self, int player, int idx);
-extern int func_ov002_02257888(void *self, Callback02257888 fn, int target);
+extern int Ov002_CountSlotsWhereExcept(void *effect, Callback02257888 test, int exceptLocation);
 int Ov002_FitsSlotDDTrapHole(struct self_t *self, int player, int idx) {
     unsigned int i;
     unsigned char *p;
@@ -31,7 +31,7 @@ int Ov002_FitsSlotDDTrapHole(struct self_t *self, int player, int idx) {
                 if (player == event->player && idx == event->idx) {
                     if (1 - self->b0 == (player ^ event->other) && event->blocked == 0 && event->flag != 0) {
                         unsigned short packed = (unsigned char)player | ((unsigned char)idx << 8);
-                        return func_ov002_02257888(self, func_ov002_021f09e8, packed) > 0;
+                        return Ov002_CountSlotsWhereExcept(self, Ov002_FitsSlotTargetableOwnMonster, packed) > 0;
                     }
                 }
             }
@@ -39,7 +39,7 @@ int Ov002_FitsSlotDDTrapHole(struct self_t *self, int player, int idx) {
         } while (i < count);
         }
     } else {
-        return func_ov002_021f09e8(self, player, idx);
+        return Ov002_FitsSlotTargetableOwnMonster(self, player, idx);
     }
     return 0;
 }

@@ -1,5 +1,5 @@
-extern int Card_IsMonster(int x);
-extern int Ov002_GetSlotCardId(int player, int idx);
+extern int Card_IsMonster(int id);
+extern int Ov002_GetSlotCardId(int player, int slot);
 extern unsigned char data_ov002_022cf08c[];
 extern unsigned char data_ov002_022d008c[];
 int func_ov002_021bb57c(int player, int want)

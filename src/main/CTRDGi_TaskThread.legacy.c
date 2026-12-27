@@ -1,10 +1,4 @@
-/* CTRDGi_TaskThread: message loop of the thread that CTRDGi_InitTaskThread creates
- * (through OS_CreateThread).
- *
- * msg is volatile because another thread fills it in: the loop sleeps in
- * OS_SleepThread(0) while it is null, and nothing in that wait stores it. The
- * original re-reads it for the copy straight after the test. The sibling loops
- * func_020a591c and func_020a56bc wait on a volatile list head the same way. */
+/* Keep the message volatile because another thread can change it. */
 #include <nitro/mi.h>
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
@@ -29,10 +23,10 @@ typedef struct Flags {
 extern Flags data_021a9b0c;
 extern int data_021a9b08;
 
-void CTRDGi_TaskThread(Ctx *ctx)
-{
+void CTRDGi_TaskThread(Ctx *ctx) {
     Msg m;
     int irq;
+
     for (;;) {
         MI_CpuFill8(&m, 0, 0x24);
         irq = OS_DisableIrq();
@@ -49,7 +43,9 @@ void CTRDGi_TaskThread(Ctx *ctx)
         if (m.fn1 != 0) {
             m.fn1(&m);
         }
-        if (data_021a9b08 == 0) break;
+        if (data_021a9b08 == 0) {
+            break;
+        }
         ctx->msg = 0;
         OS_RestoreIrq(irq);
     }

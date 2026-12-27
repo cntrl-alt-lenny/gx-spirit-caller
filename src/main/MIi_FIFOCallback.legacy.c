@@ -8,6 +8,7 @@ typedef struct {
     int source;
     u32 remaining;
 } State;
+
 extern State data_021a6710;
 extern void MIi_DMACallback(void *unused);
 extern void MIi_DmaSetParams(int ch, int sad, int dad, int ctrl);
@@ -15,9 +16,14 @@ extern void MIi_DmaSetParams(int ch, int sad, int dad, int ctrl);
 void MIi_FIFOCallback(void) {
     int source;
     u32 size;
+
     size = data_021a6710.remaining;
-    if (size == 0) return;
-    if (size >= 0x1d8) size = 0x1d8;
+    if (size == 0) {
+        return;
+    }
+    if (size >= 0x1d8) {
+        size = 0x1d8;
+    }
     source = data_021a6710.source;
     data_021a6710.remaining -= size;
     data_021a6710.source = source + size;
@@ -30,5 +36,3 @@ void MIi_FIFOCallback(void) {
         OS_ResetRequestIrqMask(0x200000);
     }
 }
-
-

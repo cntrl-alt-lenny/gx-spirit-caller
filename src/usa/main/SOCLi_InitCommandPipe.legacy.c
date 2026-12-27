@@ -4,6 +4,7 @@
  * signature) with a SOCLi_CommandPacketHandler callback, pokes OS_WakeupThreadDirect, and
  * returns the computed pointer.
  */
+#include <nitro/os_sync.h>
 
 typedef struct {
     unsigned short f0;
@@ -11,26 +12,22 @@ typedef struct {
     unsigned char f3;
 } Arg2Struct0206c110;
 
-extern int SOCLi_GetSizeCommandPipe(unsigned char *a0);
-extern void OS_InitMessageQueue(void *p, int a1, int a2);
-extern void OS_InitMutex(void *p);
-extern void OS_CreateThread(void *obj, void (*cb)(void *queue), int z, int sum, int b, int c);
-extern void OS_WakeupThreadDirect(void *p);
+extern int SOCLi_GetSizeCommandPipe(unsigned char *settings);
 extern void SOCLi_CommandPacketHandler(void *queue);
 
-void *SOCLi_InitCommandPipe(void *arg0, void *arg1, Arg2Struct0206c110 *arg2) {
+void *SOCLi_InitCommandPipe(void *buffer, void *pipe, Arg2Struct0206c110 *settings) {
     void *result;
 
-    result = (char *)arg0 + SOCLi_GetSizeCommandPipe((unsigned char *)arg2);
+    result = (char *)buffer + SOCLi_GetSizeCommandPipe((unsigned char *)settings);
 
-    OS_InitMessageQueue(arg1, (int)arg0, arg2->f3);
+    OS_InitMessageQueue(pipe, buffer, settings->f3);
 
-    OS_InitMutex((char *)arg1 + 0xe0);
+    OS_InitMutex((char *)pipe + 0xe0);
 
-    OS_CreateThread((char *)arg1 + 0x20, SOCLi_CommandPacketHandler, (int)arg1, (int)result,
-                  arg2->f0, arg2->f2);
+    OS_CreateThread((char *)pipe + 0x20, SOCLi_CommandPacketHandler, pipe, result,
+                  settings->f0, settings->f2);
 
-    OS_WakeupThreadDirect((char *)arg1 + 0x20);
+    OS_WakeupThreadDirect((char *)pipe + 0x20);
 
     return result;
 }

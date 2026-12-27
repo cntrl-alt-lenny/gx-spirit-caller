@@ -1,0 +1,761 @@
+#include "../game/ov002_view.h"
+#include "game/ov002_screen.h"
+#include "../game/ov002_board.h"
+#include "../game/ov002_field.h"
+#include "game/ov002_extra_cards.h"
+
+enum { TURN_CLOCK_TICKS = 10800, TARGET_TICKS = 32, MAGIC_REFLECTOR_COUNTER = MAGIC_REFLECTOR };
+
+/* This second view keeps the location reloads after starting the effect. */
+typedef struct { u16 player : 1, area : 5, index : 8, flags : 2; } EffectLocation;
+
+typedef struct {
+    int values[3];
+} ScreenArgs;
+
+extern Ov002PileView data_ov002_022d15b0[][4];
+/* A typed array shifts the relocation to the shuffle timer. */
+extern char data_ov002_022d1710[];
+#define HAND_VIEW(i) ((Ov002HandView *)(data_ov002_022d1710 + (i) * 0xcc))
+extern Ov002BoardView data_ov002_022d1330;
+extern struct { char pad0[0x20]; int dirty; } data_ov002_022d1968;
+extern struct {
+    char pad0[0x90];
+    Ov002BoardLocation preview;
+    char pad92[0x5a];
+    u16 id;
+} data_ov002_022d1830;
+extern char gSharedState[], gOv002_Battle[], data_ov002_022ce870[], data_ov002_022d008c[];
+extern char data_ov002_022d10dc[];
+extern char data_ov002_022d1a04[], data_ov002_022d1a9c[];
+extern struct { int mode, player; } data_ov002_022cd65c;
+/* Reading the ID as a halfword keeps the original load width. */
+typedef struct { u16 id : 13, rest : 3; u16 other; } DisplayCard;
+extern DisplayCard data_ov002_022d0170[];
+
+extern void func_0202baec(int card, int enabled);
+extern int Card_IsMonster(int id);
+extern int Card_IsPlacedByEffectOnly(int card);
+extern int Sound_PlayMusic(int music, int flags, int value, int fade);
+extern unsigned int Ov002_FindCard(u16 copy);
+extern int func_ov002_021b9d20(int, int);
+extern int func_ov002_021b9d68(int player, int slot);
+extern int Ov002_CountMagicReflectorCounters(int, int);
+extern int Ov002_GetRawCardIdAt(int player, int area, int index);
+extern int Ov002_ChooseDuelMusic(void);
+/* Activation passes a full word here, though the callee takes a halfword. */
+extern int Ov002_IsCurrentSpiritCard(int cardId);
+extern void Ov002_SetCardTextView(int showText);
+extern void Ov002_RecordDuelResult(int result, int reason);
+extern void Ov002_RevealHandView(Ov002HandView *hand, int reveal);
+extern void Ov002_RefreshPileView(Ov002PileView *pile);
+extern void Ov002_OpenDialog(void *self, int mode, int text, int bits);
+extern void Ov002_StartDuelBannerMode(Ov002Banner *banner, unsigned int mode, int index);
+extern void Ov002_SetBoardCursor(char *board, int player, int area, int index);
+extern Ov002BoardCard *Ov002_FetchBoardCardEntry(char *board, int player, int area, int index);
+extern void Ov002_AddBoardCard(char *board, int cardId, Ov002BoardLocation *src);
+extern void Ov002_ChangeBoardCardPosition(void *board, Ov002BoardLocation *location);
+extern void Ov002_MoveBoardCard(char *board, int cardId, Ov002BoardLocation *src,
+        Ov002BoardLocation *dst);
+extern void Ov002_MoveBoardCardImmediately(char *board, int cardId, Ov002BoardLocation *src,
+        Ov002BoardLocation *dst);
+extern void Ov002_SwapBoardCards(char *board, Ov002BoardLocation *src, Ov002BoardLocation *dst);
+extern void Ov002_ShowBoardCardBriefly(void *board, int player, int area, int index);
+extern void Ov002_MarkTributeOrFusionMaterial(void *marks, int player, int area, int index,
+        int fusion);
+extern void Ov002_ConsumeMaterialMark(void *marks, int player, int area, int index, int fusion);
+extern void Ov002_LoadSelectionCursor(char *);
+extern void Ov002_AddChainLinkDisplay(char *self, int player, int area, int linkNumber);
+extern void Ov002_StartResolvingLinkDisplay(char *self, int linkNumber);
+extern void Ov002_RefreshSelectableCards(char *board, int reset);
+extern void Ov002_StartAttackArrow(Ov002BoardView *board, int target, int targetSlot);
+extern void Ov002_LoadFieldSpellBackground(char *self, int fieldIdOrIndex);
+extern void func_ov002_022aab80(char *, int);
+extern void Ov002_OpenCardListDialog(void *dialog, int kind);
+extern void Ov002_SetActionMenuActive(void *menu, u16 active);
+extern void Ov002_SetPhaseBar(void *bar, int player, int phase);
+extern void Ov002_SetDuelistExpression(void *self, int side, int expression);
+extern void Ov002_SetStatusPhase(void *status, int player, int phase);
+extern void Ov002_SetDisplayedLifePoints(int *self, int side, int lifePoints);
+extern void Ov002_StartLifePointChange(char *self, int side, int delta, int mode);
+extern int Ov002_StartDuelEffect(char *effects, int mode, int);
+extern int Ov002_SetDuelEffectCard(char *effects, int cardId);
+extern int Ov002_SetDuelEffectLocations(char *message, Ov002BoardLocation first,
+        Ov002BoardLocation second);
+
+#define BOARD data_ov002_022d1330
+#define BASE ((char *)&BOARD)
+#define EFFECTS data_ov002_022d1a9c
+#define SCENE data_ov002_022d0e4c
+#define STATUS ((char *)&data_ov002_022d1a18)
+#define SELECT(player, area, index) Ov002_SetBoardCursor(BASE, player, area, index)
+#define START_EFFECT(mode, value) Ov002_StartDuelEffect(EFFECTS, mode, value)
+#define SET_CARD(id) Ov002_SetDuelEffectCard(EFFECTS, id)
+#define BANNER(mode, value) Ov002_StartDuelBannerMode(&data_ov002_022d1320, mode, value)
+#define SET_LOCATION(pos, side, zone, sub) \
+    (pos).player = (side);                 \
+    (pos).area = (zone);                   \
+    (pos).index = (sub);                   \
+    (pos).faceUp = 0;                      \
+    (pos).battlePosition = 0
+
+/* Each screen interprets the three words differently. A zero return means no handler. */
+int Ov002_StartScreenCommand(int command, ScreenArgs args) {
+    Ov002BoardLocation moveFrom, moveTo, swapFrom, swapTo, added, placement;
+    Ov002BoardLocation changed, deckTop, handCard, activation, summon, material;
+    Ov002BoardLocation unusedTo, destroyed, linkFrom, linkTo, removed, preview;
+
+    switch (command) {
+    case SCREEN_DUEL_START:
+        SCENE.clock = TURN_CLOCK_TICKS;
+        return 1;
+
+    case SCREEN_MOVE_CARD: {
+        unsigned int packed = (unsigned int)args.values[0];
+        int cardId = data_ov002_022d0170[(u16)packed].id;
+        moveFrom = *(Ov002BoardLocation *)&args.values[1];
+        moveTo = *(Ov002BoardLocation *)&args.values[2];
+        switch ((u16)(packed >> 16)) {
+        case 0:
+        case 1:
+        case 3:
+        case 4:
+            if (moveTo.area != REMOVED) {
+                Ov002_SetDuelEffectLocations(EFFECTS, moveFrom, moveTo);
+                START_EFFECT(DUEL_EFFECT_CARD_MOVE, 0);
+                SET_CARD(cardId);
+                Ov002_MoveBoardCard(BASE, cardId, &moveFrom, &moveTo);
+                break;
+            }
+            /* Moves to the removed pile skip the animation. */
+        case 2:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+            Ov002_MoveBoardCardImmediately(BASE, cardId, &moveFrom, &moveTo);
+            break;
+        }
+        if (Card_IsPlacedByEffectOnly(cardId) && moveTo.area >= FIRST_BACK_ROW &&
+                moveTo.area <= FIELD_SLOT - 1) {
+            func_0202baec(cardId, 1);
+        }
+        return 1;
+    }
+
+    case SCREEN_SWAP_CARDS: {
+        swapFrom = *(Ov002BoardLocation *)&args.values[1];
+        swapTo = *(Ov002BoardLocation *)&args.values[2];
+        Ov002_SwapBoardCards(BASE, &swapFrom, &swapTo);
+        return 1;
+    }
+
+    case SCREEN_ADD_CARD: {
+        added = *(Ov002BoardLocation *)&args.values[0];
+        int *cardId = &args.values[1];
+        int area, index, player;
+        index = added.index;
+        area = added.area;
+        player = added.player;
+        Ov002BoardCard *entry = Ov002_FetchBoardCardEntry(BASE, player, area, index);
+        if (entry && entry->active) {
+            entry->cardId = *cardId;
+        } else {
+            int faceUp = added.faceUp, battlePosition = added.battlePosition;
+            placement.player = (u16)player;
+            placement.area = (u16)area;
+            placement.index = (u16)index;
+            placement.faceUp = (u16)faceUp;
+            placement.battlePosition = (u16)battlePosition;
+            Ov002_AddBoardCard(BASE, *cardId, &placement);
+        }
+        return 1;
+    }
+
+    case SCREEN_CHANGE_POSITION: {
+        changed = *(Ov002BoardLocation *)&args.values[0];
+        int showReveal = (int)args.values[1];
+        Ov002_ChangeBoardCardPosition(BASE, &changed);
+        if (changed.area <= LAST_MONSTER_SLOT && changed.faceUp && showReveal) {
+            Ov002BoardCard *entry;
+            START_EFFECT(DUEL_EFFECT_REVEAL, 0);
+            entry = Ov002_FetchBoardCardEntry(BASE, changed.player, changed.area, 0);
+            if (entry && entry->active) {
+                func_0202baec(entry->cardId, 1);
+            }
+        }
+        return 1;
+    }
+
+    case SCREEN_PILE_COUNT:
+    case SCREEN_REORDER_PILE: {
+        int area = args.values[1], player = args.values[0];
+        Ov002PileView *entry;
+        if (area < EXTRA_DECK) {
+            entry = 0;
+        } else {
+            entry = &data_ov002_022d15b0[player][area - EXTRA_DECK];
+        }
+        Ov002_RefreshPileView(entry);
+        return 1;
+    }
+
+    case SCREEN_FOCUS: {
+        int player = (int)args.values[0], area = (int)args.values[1], index = (int)args.values[2];
+        SELECT(player, area, index);
+        return 1;
+    }
+
+    case SCREEN_TARGET: {
+        unsigned packedPlayer = (unsigned)args.values[0], packedArea = (unsigned)args.values[1];
+        int player = (unsigned char)packedPlayer, showText = (unsigned char)((u16)packedPlayer >>
+                8), area = (unsigned char)packedArea, index = (unsigned char)((u16)packedArea >> 8);
+        if (showText) {
+            Ov002_ShowBoardCardBriefly(BASE, player, area, index);
+        } else {
+            preview.player = player;
+            preview.area = area;
+            preview.index = index;
+            preview.faceUp = 1;
+            preview.battlePosition = 0;
+            data_ov002_022d1830.preview = preview;
+            BOARD.previewTicks = TARGET_TICKS;
+        }
+        {
+            int delay = SCENE.inputDelay;
+            SCENE.inputDelay = delay < TARGET_TICKS ? TARGET_TICKS : delay;
+        }
+        return 1;
+    }
+
+    case SCREEN_NEXT_TURN: {
+        int *player = &args.values[0];
+        BANNER(BANNER_NEXT_TURN, player[0]);
+        Ov002_SetStatusPhase((void *)STATUS, player[0], 7);
+        Ov002_SetPhaseBar(data_ov002_022d1a04, player[0], 7);
+        func_ov002_022aab80(BASE, 7);
+        SELECT(player[0], -1, 0);
+        SCENE.clock = TURN_CLOCK_TICKS;
+        return 1;
+    }
+
+    case SCREEN_PHASE: {
+        int *player = &args.values[0], *phase = &args.values[1];
+        if (args.values[1] == BATTLE_PHASE) {
+            BOARD.attacker = *player;
+            BOARD.arrowState = ARROW_ATTACKERS;
+            BOARD.attackerSlot = -1;
+        } else if (*(int *)(data_ov002_022d008c + 0xcf8) == BATTLE_PHASE) {
+            BOARD.arrowState = ARROW_OFF;
+        }
+        Ov002_SetStatusPhase((void *)STATUS, *player, *phase);
+        Ov002_SetPhaseBar(data_ov002_022d1a04, *player, *phase);
+        BANNER(BANNER_PHASE, *phase);
+        SELECT(*player, -1, 0);
+        return 1;
+    }
+
+    case SCREEN_ATTACKERS: {
+        int player = (int)args.values[0];
+        BOARD.attacker = player;
+        BOARD.arrowState = ARROW_ATTACKERS;
+        BOARD.attackerSlot = -1;
+        return 1;
+    }
+
+    case SCREEN_BATTLE_DAMAGE: {
+        int *firstAmount = &args.values[0], *secondAmount = &args.values[1];
+        int banner = BOARD.targetSlot > LAST_MONSTER_SLOT ? 2 : 1;
+        SELECT(*(int *)(gOv002_Battle + 0), *(int *)(gOv002_Battle + 0x1c), 0);
+        BANNER(BANNER_PICTURE, banner);
+        START_EFFECT(DUEL_EFFECT_BATTLE_DAMAGE, (u16)*firstAmount | ((unsigned)(u16)*secondAmount <<
+                16));
+        return 1;
+    }
+
+    case SCREEN_AIM:
+        BOARD.arrowState = ARROW_AIM;
+        return 1;
+
+    case SCREEN_FOCUS_ATTACKER: {
+        int slot = args.values[0];
+        int *targetPlayer = &args.values[1], *targetSlot = &args.values[2];
+        BOARD.arrowState = ARROW_SELECTED;
+        if (BOARD.attackerSlot < 0) {
+            BOARD.arrowProgress = 0;
+        }
+        {
+            int progress = BOARD.arrowProgress;
+            BOARD.arrowProgress = progress >= ARROW_TURN_END ? ARROW_TURN_END : progress;
+        }
+        BOARD.attackerSlot = slot;
+        SELECT(BOARD.attacker, BOARD.attackerSlot, 0);
+        if (*targetSlot >= 0) {
+            Ov002_StartAttackArrow(&BOARD, *targetPlayer, *targetSlot);
+        }
+        return 1;
+    }
+
+    case SCREEN_SELECT_CARDS:
+        Ov002_SetActionMenuActive((void *)&data_ov002_022d19bc, 1);
+        Ov002_LoadSelectionCursor(BASE);
+        Ov002_RefreshSelectableCards(BASE, 1);
+        return 1;
+
+    case SCREEN_MARK_TRIBUTE:
+    case SCREEN_MARK_MATERIAL: {
+        int *player = &args.values[0], *area = &args.values[1];
+        unsigned int packed = args.values[2];
+        u16 markIndex = packed >> 16;
+        u16 cardIndex = Ov002_FindCard((u16)packed) >> 16;
+        if (command != SCREEN_MARK_MATERIAL) {
+            markIndex = cardIndex;
+        }
+        Ov002_MarkTributeOrFusionMaterial(BASE, *player, *area, markIndex,
+                command == SCREEN_MARK_MATERIAL);
+        return 1;
+    }
+
+    case SCREEN_CLEAR_TRIBUTES:
+    case SCREEN_CLEAR_MATERIALS:
+        *(int *)(BASE + 0x5b4) = 0;
+        return 1;
+
+    case SCREEN_USE_TRIBUTE:
+    case SCREEN_USE_MATERIAL: {
+        int *player = &args.values[0], *area = &args.values[1];
+        unsigned int packed = args.values[2];
+        int markIndex = (u16)(packed >> 16);
+        int cardIndex = (u16)(Ov002_FindCard((u16)packed) >> 16);
+        if (command != SCREEN_USE_MATERIAL) {
+            markIndex = cardIndex;
+        }
+        Ov002_ConsumeMaterialMark(BASE, *player, *area, markIndex, command == SCREEN_USE_MATERIAL);
+        SELECT(*player, *area, cardIndex);
+        int side = *player, zone = *area;
+        SET_LOCATION(unusedTo, 0, 0, 0);
+        SET_LOCATION(material, side, zone, cardIndex);
+        Ov002_SetDuelEffectLocations(EFFECTS, material, unusedTo);
+        START_EFFECT(DUEL_EFFECT_MATERIAL, command == SCREEN_USE_MATERIAL);
+        return 1;
+    }
+
+    case SCREEN_SHUFFLE_MONSTERS: {
+        int *player = &args.values[0], *slotMask = &args.values[1];
+        int slot;
+        for (slot = 0; slot < MONSTER_SLOTS; slot++) {
+            if ((*slotMask >> slot) & 1) {
+                Ov002BoardCard *entry = Ov002_FetchBoardCardEntry(BASE, *player, 0, slot);
+                if (entry && entry->active) {
+                    entry->cardId = Ov002_GetRawCardIdAt(*player, slot, 0);
+                    entry->flashTicks = 32;
+                }
+            }
+        }
+        SELECT(*player, 2, 0);
+        START_EFFECT(DUEL_EFFECT_MONSTER_SHUFFLE, (u16)*player | ((unsigned)(u16)*slotMask << 16));
+        return 1;
+    }
+
+    case SCREEN_PROMPT: {
+        int mode = (int)args.values[0], text = (int)args.values[1], options = (int)args.values[2];
+        Ov002_OpenDialog((void *)data_ov002_022d10dc, mode, text, options);
+        return 1;
+    }
+
+    case SCREEN_CARD_LIST: {
+        int *values = &args.values[0];
+        Ov002_OpenCardListDialog((void *)data_ov002_022d10dc, values[1]);
+        return 1;
+    }
+
+    case SCREEN_ADD_LINK: {
+        int player = (int)args.values[0], area = (int)args.values[1], linkNumber =
+                (int)args.values[2];
+        Ov002_AddChainLinkDisplay(BASE, player, area, linkNumber);
+        return 1;
+    }
+
+    case SCREEN_RESOLVE_LINK: {
+        int *player = &args.values[0], *area = &args.values[1];
+        SELECT(*player, *area, 0);
+        Ov002_StartResolvingLinkDisplay(BASE, args.values[2]);
+        BANNER(BANNER_PICTURE, 5);
+        return 1;
+    }
+
+    case SCREEN_SHUFFLE_DECK: {
+        int player = (int)args.values[0];
+        SELECT(player, DECK, 0);
+        START_EFFECT(DUEL_EFFECT_DECK_SHUFFLE, 0);
+        return 1;
+    }
+
+    case SCREEN_FLIP_DECK_TOP: {
+        int player = (int)args.values[0], area = (int)args.values[1];
+        Ov002BoardCard *entry = Ov002_FetchBoardCardEntry(BASE, player, area, 0);
+        deckTop = entry->location;
+        Ov002BoardLocation *location = &deckTop;
+        location->faceUp ^= 1;
+        Ov002_ChangeBoardCardPosition(BASE, location);
+        return 1;
+    }
+
+    case SCREEN_SHUFFLE_HAND: {
+        int player = (int)args.values[0];
+        HAND_VIEW(player)->shuffleTicks = HAND_SHUFFLE_TICKS;
+        START_EFFECT(DUEL_EFFECT_HAND_SHUFFLE, player);
+        return 1;
+    }
+
+    case SCREEN_REVEAL_HAND_CARD: {
+        int *player = &args.values[0], *index = &args.values[1];
+        Ov002BoardCard *entry = Ov002_FetchBoardCardEntry(BASE, args.values[0], HAND,
+                args.values[1]);
+        if (entry) {
+            handCard = entry->location;
+            handCard.faceUp = 1;
+            entry->location = handCard;
+            entry->moveTicks = CARD_MOVE_TICKS;
+            Ov002_ShowBoardCardBriefly(BASE, *player, HAND, *index);
+        }
+        return 1;
+    }
+
+    case SCREEN_REVEAL_HAND: {
+        int *player = &args.values[0];
+        int *open = &args.values[1];
+        int reveal;
+        if (player[0] == data_ov002_022cd65c.player || *open) {
+            reveal = 1;
+        } else {
+            reveal = 0;
+        }
+        Ov002_RevealHandView(HAND_VIEW(player[0]), reveal);
+        return 1;
+    }
+
+    case SCREEN_SET_LIFE: {
+        int player = (int)args.values[0], life = (int)args.values[1];
+        Ov002_SetDisplayedLifePoints((int *)STATUS, player, life);
+        return 1;
+    }
+
+    case SCREEN_CHANGE_LIFE: {
+        int *values = &args.values[0];
+        int *delta = &args.values[1];
+        unsigned int packed = values[2];
+        unsigned char kind = (u16)packed >> 8;
+        if (!(packed & 255)) {
+            switch (kind) {
+            case 0:
+                kind = 1;
+                break;
+            case 1:
+                kind = 2;
+                break;
+            case 2:
+            case 3:
+                kind = 3;
+                break;
+            case 4:
+                kind = 0;
+                break;
+            }
+            Ov002_StartLifePointChange(STATUS, values[0], *delta, kind);
+        }
+        return 1;
+    }
+
+    case SCREEN_RESULT: {
+        int *result = &args.values[0], *reason = &args.values[1];
+        Ov002_SetDuelistExpression((void *)STATUS, data_ov002_022cd65c.player, *result == 1 ? 1 :
+                2);
+        Ov002_SetDuelistExpression((void *)STATUS, data_ov002_022cd65c.player ^ 1, *result == 2 ?
+                1 : 2);
+        data_ov002_022d1a18.unk40 = -1;
+        data_ov002_022d1a18.unk3C = -1;
+        START_EFFECT(DUEL_EFFECT_RESULT, *result);
+        Ov002_RecordDuelResult(*result, *reason);
+        return 1;
+    }
+
+    case SCREEN_ACTIVATION: {
+        activation = *(Ov002BoardLocation *)&args.values[0];
+        int cardId = args.values[1];
+        if (activation.area == DECK) {
+            activation.area = 31;
+        }
+        SELECT(activation.player, activation.area, activation.index);
+        BANNER(BANNER_PICTURE, 0);
+        START_EFFECT(DUEL_EFFECT_ACTIVATION, 0);
+        SET_CARD(cardId);
+        if (Card_IsMonster(cardId)) {
+            if (((EffectLocation *)&activation)->area < 16) {
+                func_0202baec(cardId, 1);
+            }
+        } else {
+            func_0202baec(cardId, 1);
+        }
+        if (((EffectLocation *)&activation)->player == data_ov002_022cd65c.player &&
+                Ov002_IsCurrentSpiritCard(cardId)) {
+            SCENE.unkCC = 1;
+        }
+        return 1;
+    }
+
+    case SCREEN_DESTRUCTION: {
+        int *values = &args.values[0];
+        int area = (unsigned char)values[1], index = (unsigned char)((u16)values[1] >> 8);
+        int cardId = data_ov002_022d0170[values[2]].id;
+        SELECT(values[0], area, index);
+        int side = values[0];
+        int zone = area, offset = index;
+        SET_LOCATION(unusedTo, 0, 0, 0);
+        SET_LOCATION(destroyed, (u16)side, (unsigned char)zone, (unsigned char)offset);
+        Ov002_SetDuelEffectLocations(EFFECTS, destroyed, unusedTo);
+        START_EFFECT(DUEL_EFFECT_DESTRUCTION, 0);
+        SET_CARD(cardId);
+        return 1;
+    }
+
+    case SCREEN_BATTLE_DESTRUCTION: {
+        int *values = &args.values[0];
+        int cardId = data_ov002_022d0170[values[2]].id;
+        SELECT(values[0], values[1], 0);
+        START_EFFECT(DUEL_EFFECT_BATTLE_DESTRUCTION, 0);
+        SET_CARD(cardId);
+        return 1;
+    }
+
+    case SCREEN_PLACEMENT: {
+        int player = (int)args.values[0], area = (int)args.values[1];
+        SELECT(player, area, 0);
+        START_EFFECT(DUEL_EFFECT_PLACEMENT, 0);
+        return 1;
+    }
+
+    case SCREEN_SLOT_LINK: {
+        int source = args.values[0];
+        int player = (unsigned char)source, slot = (unsigned char)((u16)source >> 8), other,
+                otherSlot = args.values[1];
+        other = (unsigned char)otherSlot;
+        otherSlot = (unsigned char)((u16)otherSlot >> 8);
+        SELECT(player, slot, 0);
+        START_EFFECT(DUEL_EFFECT_SLOT_LINK, 0);
+        int fromPlayer = player, fromSlot = slot, toPlayer = other, toSlot = otherSlot;
+        SET_LOCATION(linkTo, (unsigned char)toPlayer, (unsigned char)toSlot, 0);
+        SET_LOCATION(linkFrom, (unsigned char)fromPlayer, (unsigned char)fromSlot, 0);
+        Ov002_SetDuelEffectLocations(EFFECTS, linkFrom, linkTo);
+        return 1;
+    }
+
+    case SCREEN_NEGATION: {
+        int player = (int)args.values[0], area = (int)args.values[1], index = (int)args.values[2];
+        SELECT(player, area, index);
+        START_EFFECT(DUEL_EFFECT_NEGATION, 0);
+        return 1;
+    }
+
+    case SCREEN_REMOVAL: {
+        int *values = &args.values[0];
+        int area = (unsigned char)values[1], index = (unsigned char)((u16)values[1] >> 8);
+        int cardId = data_ov002_022d0170[values[2]].id;
+        SELECT(values[0], area, index);
+        int side = values[0];
+        unsigned char zone = area, offset = index;
+        SET_LOCATION(unusedTo, 0, 0, 0);
+        SET_LOCATION(removed, (u16)side, (unsigned char)zone, (unsigned char)offset);
+        Ov002_SetDuelEffectLocations(EFFECTS, removed, unusedTo);
+        START_EFFECT(DUEL_EFFECT_REMOVAL, 0);
+        SET_CARD(cardId);
+        return 1;
+    }
+
+    case SCREEN_INVALIDATE_CARD_INFO:
+        data_ov002_022d1968.dirty = 1;
+        data_ov002_022d1830.id = 0xffff;
+        BOARD.unk618 = -1;
+        BOARD.attackerMask = -1;
+        return 1;
+
+    case SCREEN_TURN_COUNTER: {
+        int *values = &args.values[0];
+        int cardId = data_ov002_022d0170[values[2]].id;
+        SELECT((unsigned char)values[0], (unsigned char)((u16)values[0] >> 8), 0);
+        START_EFFECT(DUEL_EFFECT_TURN_COUNTER, values[1]);
+        SET_CARD(cardId);
+        return 1;
+    }
+
+    case SCREEN_COUNTER: {
+        unsigned int packed = (unsigned)args.values[0];
+        int delta = (int)args.values[1];
+        int player = (unsigned char)packed, slot = (unsigned char)((u16)packed >> 8);
+        int magnitude = delta >= 0 ? delta : -delta;
+        int decrease = delta < 0 ? 1 : 0;
+        int count = 0, type = 0;
+        switch (*(u16 *)(data_ov002_022ce870 + 6)) {
+        case 0:
+            count = func_ov002_021b9d20(player, slot);
+            break;
+        case 1:
+            count = func_ov002_021b9d68(player, slot);
+            type = 1;
+            break;
+        case MAGIC_REFLECTOR_COUNTER:
+            count = Ov002_CountMagicReflectorCounters(player, slot);
+            type = 2;
+            break;
+        }
+        if (magnitude >= 256) {
+            magnitude = 255;
+        }
+        if (count >= 256) {
+            count = 255;
+        }
+        SELECT(player, slot, 0);
+        START_EFFECT(DUEL_EFFECT_COUNTER, (u16)((unsigned char)magnitude |
+                ((unsigned char)decrease << 8)) | ((unsigned)(u16)((unsigned char)count |
+                ((unsigned char)type << 8)) << 16));
+        return 1;
+    }
+
+    case SCREEN_SUMMON: {
+        int *values = &args.values[0];
+        u16 cardId = data_ov002_022d0170[values[2]].id;
+        SELECT(values[0], values[1], 0);
+        BANNER(BANNER_PICTURE, 3);
+        START_EFFECT(DUEL_EFFECT_SUMMON, 0);
+        func_0202baec(cardId, 1);
+        if (values[0] == data_ov002_022cd65c.player && Ov002_IsCurrentSpiritCard(cardId)) {
+            SCENE.unkCC = 1;
+        }
+        return 1;
+    }
+
+    case SCREEN_SPECIAL_SUMMON: {
+        summon = *(Ov002BoardLocation *)&args.values[0];
+        u16 cardId = data_ov002_022d0170[args.values[1]].id;
+        int player = summon.player;
+        SELECT(player, summon.area, 0);
+        BANNER(BANNER_PICTURE, 4);
+        START_EFFECT(DUEL_EFFECT_SUMMON, summon.faceUp ? 1 : 2);
+        func_0202baec(cardId, 1);
+        if (player == data_ov002_022cd65c.player && Ov002_IsCurrentSpiritCard(cardId)) {
+            SCENE.unkCC = 1;
+        }
+        if (player == (data_ov002_022cd65c.player ^ 1)) {
+            if (cardId == URIA_LORD_OF_SEARING_FLAMES ||
+                    (unsigned int)cardId == HAMON_LORD_OF_STRIKING_THUNDER ||
+                    cardId == RAVIEL_LORD_OF_PHANTASMS) {
+                *(int *)(gSharedState + 0xbb8) = 1;
+            }
+        }
+        return 1;
+    }
+
+    case SCREEN_FUSION: {
+        int *values = &args.values[0];
+        int cardId = data_ov002_022d0170[values[1]].id;
+        START_EFFECT(DUEL_EFFECT_FUSION, values[2]);
+        SET_CARD(cardId);
+        return 1;
+    }
+
+    case SCREEN_SURRENDER: {
+        int player = (int)args.values[0];
+        BANNER(BANNER_SURRENDER, player);
+        return 1;
+    }
+
+    case SCREEN_COIN_TOSS: {
+        int *values = &args.values[0];
+        unsigned int choices = values[1], results = values[2];
+        START_EFFECT(DUEL_EFFECT_COIN_TOSS, (u16)(int)(unsigned char)choices |
+                ((unsigned)(u16)((unsigned char)((u16)choices >> 8) | ((unsigned char)results <<
+                8)) << 16));
+        return 1;
+    }
+
+    case SCREEN_DIE_ROLL: {
+        int *values = &args.values[0];
+        START_EFFECT(DUEL_EFFECT_DIE_ROLL, values[2]);
+        return 1;
+    }
+
+    case SCREEN_FRIENDSHIP: {
+        int *values = &args.values[0];
+        START_EFFECT(DUEL_EFFECT_HANDSHAKE, values[1]);
+        return 1;
+    }
+
+    case SCREEN_EXODIA:
+        START_EFFECT(DUEL_EFFECT_EXODIA, 0);
+        return 1;
+
+    case SCREEN_DESTINY_BOARD: {
+        int *values = &args.values[0];
+        unsigned int packed = values[2];
+        int ordinal = (unsigned char)packed;
+        if ((unsigned char)((u16)packed >> 8)) {
+            ordinal = 5;
+        }
+        START_EFFECT(DUEL_EFFECT_DESTINY_BOARD, ordinal);
+        return 1;
+    }
+
+    case SCREEN_FINAL_COUNTDOWN:
+        START_EFFECT(DUEL_EFFECT_FINAL_COUNTDOWN, 0);
+        return 1;
+
+    case SCREEN_FIELD_SPELL: {
+        int *values = &args.values[0];
+        START_EFFECT(DUEL_EFFECT_FIELD_SPELL, 0);
+        SET_CARD(values[0]);
+        Ov002_LoadFieldSpellBackground(BASE, values[0]);
+        return 1;
+    }
+
+    case SCREEN_TIME_NOTICE: {
+        int notice = (int)args.values[0];
+        int mode = -1;
+        switch (notice) {
+        case 0:
+            if (*(int *)(gSharedState + 0xbb4) > 0) {
+                *(int *)(gSharedState + 0xbb4) = 0;
+                mode = BANNER_TIME_0;
+            }
+            break;
+        case 1:
+            mode = BANNER_TIME_1;
+            break;
+        case 2:
+            mode = BANNER_TIME_2;
+            break;
+        }
+        if (mode >= 0) {
+            if (SCENE.cardText) {
+                Ov002_SetCardTextView(0);
+            }
+            BANNER(mode, 0);
+        }
+        {
+            int music = Ov002_ChooseDuelMusic();
+            SCENE.music = music;
+            Sound_PlayMusic(music, 1, 0, -1);
+        }
+        return 1;
+    }
+
+    case SCREEN_MUSIC: {
+        int music = Ov002_ChooseDuelMusic();
+        SCENE.music = music;
+        Sound_PlayMusic(music, 1, 0, -1);
+        return 1;
+    }
+
+    default:
+        return 0;
+    }
+}

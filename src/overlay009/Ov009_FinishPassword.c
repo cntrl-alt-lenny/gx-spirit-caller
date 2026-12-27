@@ -2,7 +2,7 @@
 
 extern void Object3d_Finish(void);        /* frees the 3D objects */
 extern int Scene_ReturnToPrevious(void);         /* goes back to the scene before, if there is one */
-extern void Overlay_Request(int overlay, int secondOverlay, int scene);   /* the next scene */
+extern void Overlay_Request(int first, int second, int (*start)(void));   /* the next scene */
 extern int Ov021_RunCreditsScene(void);
 
 /* Third step: frees everything and leaves, to the credits if their password was typed. */
@@ -18,7 +18,7 @@ int Ov009_FinishPassword(void) {
     GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -16);
     GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -16);
     if (gSharedState.creditsByPassword != 0) {
-        Overlay_Request(21, -1, (int)Ov021_RunCreditsScene);
+        Overlay_Request(21, -1, Ov021_RunCreditsScene);
         return 0;
     }
     return Scene_ReturnToPrevious() == 0;

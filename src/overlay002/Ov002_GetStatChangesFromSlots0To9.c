@@ -3,11 +3,11 @@
 extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf1a2[];
 extern char data_ov002_022d016c[];
-extern int Ov002_GetSlotCardId(int, int);
-extern int Ov002_SlotHasEffect(int, int, int);
+extern int Ov002_GetSlotCardId(int player, int slot);
+extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_CountFaceUpMonstersOfType(int player, int attr);
 extern int Ov002_CountOtherFaceUpMonstersWithSameId(int, int);
-extern int Card_IsAncientGear(int);
+extern int Card_IsAncientGear(int id);
 u32 Ov002_GetStatChangesFromSlots0To9(Ov002CardStats *ctx, int player, int slot, int other, int target) {
     int id = Ov002_GetSlotCardId(player, slot);
     int attack = 0;

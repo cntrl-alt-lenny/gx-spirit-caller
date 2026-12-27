@@ -3,17 +3,14 @@
  * MI_DmaFill32 helpers when gGxDmaChannel is initialized (!=-1), or
  * via plain Fill32 otherwise. Then pulses 0x040004d0 with 32 zero
  * writes (volatile: the target keeps all 32, not just the last). */
-
 #include <nitro/mi.h>
 
 extern int gGxDmaChannel;
+extern void MI_DmaFill32Async(int channel, void *destination, unsigned int value, unsigned int size,
+    unsigned int callback, unsigned int extra2);
+extern void MI_DmaFill32(int dmaNo, void *src, unsigned int value, unsigned int size);
 
-extern void MI_DmaFill32Async(int a, void *dest, unsigned int val, unsigned int count,
-                           unsigned int extra1, unsigned int extra2);
-extern void MI_DmaFill32(int a, void *dest, unsigned int val, unsigned int count);
-
-void G3X_InitTable(void)
-{
+void G3X_InitTable(void) {
     int i;
 
     if (gGxDmaChannel != -1) {
@@ -23,7 +20,7 @@ void G3X_InitTable(void)
         Fill32(0, (void *)0x04000330, 0x10);
         Fill32(0, (void *)0x04000360, 0x60);
     }
-
-    for (i = 0; i < 0x20; i++)
+    for (i = 0; i < 0x20; i++) {
         *(volatile unsigned int *)0x040004d0 = 0;
+    }
 }

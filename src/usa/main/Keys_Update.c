@@ -1,49 +1,44 @@
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef struct {
-    u8 pad[0x50];
-    u16 previous, current;
-} Keys;
-typedef struct {
-    u8 pad[0xb50];
-    u16 previous, current, pressed;
-    u16 repeat, rapid, repeat_count, rapid_count;
-    u8 rapid_delay, rapid_rate;
-} State;
-extern Keys gKeys;
-extern State gSharedState;
+#include "../game/scene2d.h"
+
+#define REG_KEYS (*(volatile u16 *)0x04000130)
+#define EXTRA_KEYS (*(u16 *)0x027fffa8)
+#define KEY_MASK 0x2fff
 
 static inline u16 ReadKeys(void) {
-    return ((*(volatile u16 *)0x04000130 | *(u16 *)0x027fffa8) ^ 0x2fff) & 0x2fff;
+    return ((REG_KEYS | EXTRA_KEYS) ^ KEY_MASK) & KEY_MASK;
 }
+
 static inline int DetectFold(void) {
-    return (*(u16 *)0x027fffa8 & 0x8000) >> 15;
+    return (EXTRA_KEYS & 0x8000) >> 15;
 }
 
 void Keys_Update(void) {
     u16 current, previous;
-    State *s = &gSharedState;
-    gKeys.previous = gKeys.current;
-    gKeys.current = ReadKeys();
-    if (DetectFold()) s->current = 0;
-    current = s->current;
-    previous = s->previous;
-    s->pressed = current & (current ^ previous);
-    s->repeat = s->pressed;
-    s->rapid = s->pressed;
+    SharedState *state = &gSharedState;
+
+    gKeys.previous = gKeys.held;
+    gKeys.held = ReadKeys();
+    if (DetectFold()) {
+        state->keys.held = 0;
+    }
+    current = state->keys.held;
+    previous = state->keys.previous;
+    state->keys.pressed = current & (current ^ previous);
+    state->keys.repeated = state->keys.pressed;
+    state->keys.repeatedFast = state->keys.pressed;
     if (current != previous) {
-        s->repeat_count = 0;
-        s->rapid_count = 0;
+        state->keys.repeatFrames = 0;
+        state->keys.fastFrames = 0;
         return;
     }
-    s->repeat_count++;
-    if (s->repeat_count >= 20) {
-        s->repeat_count -= 6;
-        s->repeat |= current;
+    state->keys.repeatFrames++;
+    if (state->keys.repeatFrames >= 20) {
+        state->keys.repeatFrames -= 6;
+        state->keys.repeated |= current;
     }
-    s->rapid_count++;
-    if (s->rapid_count >= s->rapid_delay) {
-        s->rapid_count -= s->rapid_rate;
-        s->rapid |= s->current;
+    state->keys.fastFrames++;
+    if (state->keys.fastFrames >= state->keys.fastDelay) {
+        state->keys.fastFrames -= state->keys.fastInterval;
+        state->keys.repeatedFast |= state->keys.held;
     }
 }

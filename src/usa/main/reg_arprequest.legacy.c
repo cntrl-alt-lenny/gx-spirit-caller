@@ -5,11 +5,12 @@ typedef struct {
     unsigned char address[6];
     unsigned short tick;
 } Entry;
+
 extern unsigned int gOwnIpAddress;
 extern Entry data_0219eeb0[8];
 extern unsigned char data_0219eeba[];
 extern int ip_islocal(unsigned int ip);
-extern int is_multicast(unsigned int arg);
+extern int is_multicast(unsigned int address);
 extern void func_02094688(void *src, void *dst, int n);
 
 void reg_arprequest(void *address, unsigned int ip, int create) {
@@ -19,10 +20,19 @@ void reg_arprequest(void *address, unsigned int ip, int create) {
     unsigned short oldest;
     int age;
     unsigned int offset;
-    if (ip == 0x7f000001) return;
-    if (ip == gOwnIpAddress) return;
-    if (ip_islocal(ip) == 0) return;
-    if (is_multicast(ip) != 0) return;
+
+    if (ip == 0x7f000001) {
+        return;
+    }
+    if (ip == gOwnIpAddress) {
+        return;
+    }
+    if (ip_islocal(ip) == 0) {
+        return;
+    }
+    if (is_multicast(ip) != 0) {
+        return;
+    }
     tick = (unsigned short)(OS_GetTick() >> 16);
     for (i = 0; i < 8; i++) {
         if (data_0219eeb0[i].ip == ip) {
@@ -31,7 +41,9 @@ void reg_arprequest(void *address, unsigned int ip, int create) {
             return;
         }
     }
-    if (create == 0) return;
+    if (create == 0) {
+        return;
+    }
     oldest = 0;
     chosen = 0;
     for (i = 0; i < 8; i++) {
@@ -50,5 +62,3 @@ void reg_arprequest(void *address, unsigned int ip, int create) {
     func_02094688(address, (unsigned char *)data_0219eeb0 + offset + 4, 6);
     *(unsigned short *)(data_0219eeba + offset) = tick;
 }
-
-

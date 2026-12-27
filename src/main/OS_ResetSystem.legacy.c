@@ -9,11 +9,11 @@
 #include <nitro/os_lock.h>
 
 extern void func_02093bfc(void);
-extern void CARD_LockRom(unsigned short v);
+extern void CARD_LockRom(unsigned short lockId);
 extern void OSi_SendToPxi(int a0);
 extern void OSi_DoResetSystem(void);
 
-void OS_ResetSystem(void *a0) {
+void OS_ResetSystem(unsigned int arg) {
     if (*(volatile unsigned short *)0x027ffc40 == 2) {
         func_02093bfc();
     }
@@ -24,7 +24,7 @@ void OS_ResetSystem(void *a0) {
     MI_StopDma(3);
     OS_SetIrqMask(0x40000);
     OS_ResetRequestIrqMask(-1);
-    *(void **)0x027ffc20 = a0;
+    *(unsigned int *)0x027ffc20 = arg;
     OSi_SendToPxi(0x10);
     OSi_DoResetSystem();
 }

@@ -18,8 +18,8 @@ typedef struct {
 } Data_021a63d0_02070d34_t;
 
 extern Data_021a63d0_02070d34_t gOsThreadInfo;
-extern int CPSi_SslConnect(Obj_02070d34_t *p);
-extern int CPSi_TcpConnectRaw(Obj_02070d34_t *p);
+extern int CPSi_SslConnect(Obj_02070d34_t *connection);
+extern int CPSi_TcpConnectRaw(Obj_02070d34_t *self);
 
 int CPS_TcpConnect(void) {
     Obj_02070d34_t *p = gOsThreadInfo.ptr_4->f_a4;

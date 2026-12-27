@@ -4,7 +4,7 @@ typedef struct {
 } Ctx_020469d0;
 
 extern Ctx_020469d0 *gDwcControl;
-extern int func_02046718(int);
+extern int func_02046718(int key);
 
 int func_020469d0(int a0) {
     Ctx_020469d0 *ctx = gDwcControl;

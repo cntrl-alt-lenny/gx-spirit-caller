@@ -1,14 +1,26 @@
 typedef unsigned short u16;
-typedef struct { u16 ready; u16 *out; } Result;
-typedef struct { int field_0; void (*field_4)(int, int); int field_8; unsigned int *field_c; } State;
+typedef struct {
+    u16 ready;
+    u16 *out;
+} Result;
+
+typedef struct {
+    int field_0;
+    void (*field_4)(int, int);
+    int field_8;
+    unsigned int *field_c;
+} State;
+
 extern Result data_021a832c[5];
 extern int data_021a82f0;
 extern int data_021a82f4;
 extern State data_021a8304;
-extern void PMi_CallCallbackAndUnlock(int a0);
+extern void PMi_CallCallbackAndUnlock(int result);
+
 void PMi_CommonCallback(int unused, unsigned int word, int error) {
     u16 command;
     u16 value;
+
     if (error != 0) {
         PMi_CallCallbackAndUnlock(2);
         return;
@@ -17,6 +29,7 @@ void PMi_CommonCallback(int unused, unsigned int word, int error) {
     value = word & 0xff;
     if (command >= 0x70 && command <= 0x74) {
         int index = command - 0x70;
+
         value = (u16)(value & 0xff);
         if (data_021a832c[index].out != 0) {
             *data_021a832c[index].out = value;
@@ -35,4 +48,3 @@ void PMi_CommonCallback(int unused, unsigned int word, int error) {
     }
     PMi_CallCallbackAndUnlock(value);
 }
-

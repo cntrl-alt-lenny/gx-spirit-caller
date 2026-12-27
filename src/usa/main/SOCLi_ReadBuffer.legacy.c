@@ -1,5 +1,7 @@
-extern int SOCLi_ExecReadCommand(char *s, int a, int b, unsigned short *port, unsigned int *addr);
-extern int SOCLi_CopyCPSBuffer(void *a, int b, int c, unsigned short *d, unsigned int *e);
+extern int SOCLi_ExecReadCommand(char *socket, int a, int b, unsigned short *port,
+        unsigned int *addr);
+extern int SOCLi_CopyCPSBuffer(void *socket, int buffer, int size, unsigned short *port,
+        unsigned int *address);
 
 int SOCLi_ReadBuffer(char *s, int a, int b, unsigned short *port, unsigned int *addr, int flags) {
     int r;

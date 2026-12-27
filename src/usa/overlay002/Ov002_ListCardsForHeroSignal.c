@@ -1,11 +1,13 @@
+#include "game/ov002_areas.h"
+
 extern char data_ov002_022cf08c[];
 extern char data_ov002_022cf098[];
 extern char data_ov002_022cf09c[];
 extern int Card_IsElementalHero(int id);
 extern unsigned int Card_GetLevel(int id);
-extern int func_ov002_021c37e4(int player, int cat);
+extern int func_ov002_021c37e4(int side, int copy);
 extern int func_ov002_021ca360(int arg0, int arg1);
-extern void Ov002_AddToCardList(int player, int type, int idx);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 struct Entry {
     unsigned int id:13;
     unsigned int flag:1;
@@ -26,7 +28,7 @@ void Ov002_ListCardsForHeroSignal(int player, int unused1, int unused2) {
             if (Card_IsElementalHero(id) != 0 &&
                 func_ov002_021c37e4(player, row->category * 2 + row->flag) <= 4 &&
                 func_ov002_021ca360(player, id) != 0) {
-                Ov002_AddToCardList(player, 11, i);
+                Ov002_AddToCardList(player, HAND, i);
             }
             i++;
             row++;
@@ -43,7 +45,7 @@ void Ov002_ListCardsForHeroSignal(int player, int unused1, int unused2) {
             if (Card_IsElementalHero(id) != 0 &&
                 (int)Card_GetLevel(id) <= 4 &&
                 func_ov002_021ca360(player, id) != 0) {
-                Ov002_AddToCardList(player, 13, i);
+                Ov002_AddToCardList(player, DECK, i);
             }
             i++;
             row++;

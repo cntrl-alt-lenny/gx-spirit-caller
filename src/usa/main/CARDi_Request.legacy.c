@@ -11,9 +11,11 @@ typedef struct {
     char pad[0x10c];
     volatile u32 flags;
 } Context;
+
 int CARDi_Request(Context *p, int command, int count) {
     int saved;
     int result;
+
     if (!(p->flags & 2)) {
         p->flags |= 2;
         while (!PXI_IsCallbackReady(11, 1)) {
@@ -41,4 +43,3 @@ int CARDi_Request(Context *p, int command, int count) {
     } while (result == 4 && --count > 0);
     return result == 0;
 }
-

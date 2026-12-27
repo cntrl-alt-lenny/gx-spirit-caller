@@ -1,8 +1,4 @@
-/* DWC_CheckFriendKey: tail-call w/ arg-shuffle + struct deref.
- * DWC_Acc_CheckFriendKey(key, p->f_24).
- */
-
-extern int DWC_Acc_CheckFriendKey(unsigned long long key, int code);
+extern int DWC_Acc_CheckFriendKey(unsigned long long id, int extra);
 
 typedef struct {
     char _pad[0x24];

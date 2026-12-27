@@ -1,13 +1,12 @@
-/* Mail_ResetOpen — 4-word copy from one global table to another.
-   dst addr = &gSave + 0x1aa8 + i*4 (mwcc splits 0x1aa8 -> +0x1000 then str #0xaa8). */
+#include "../game/scene2d.h"
 
-extern unsigned int gSave[];   /* dest base */
-extern unsigned int data_020b4678[];   /* src  base */
+extern u32 data_020b4678[4];           /* initial set of mail IDs */
 
-void Mail_ResetOpen(void)
-{
-    unsigned int *dst = gSave;
+void Mail_ResetOpen(void) {
+    Save *save = &gSave;
     int i;
-    for (i = 0; i < 4; i++)
-        dst[0x6aa + i] = data_020b4678[i];
+
+    for (i = 0; i < 4; i++) {
+        save->openMail[i] = data_020b4678[i];
+    }
 }

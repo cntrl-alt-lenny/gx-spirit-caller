@@ -1,17 +1,13 @@
-#include "ov002_core.h"
+#include "../game/ov002_ai.h"
 
-extern char data_ov002_022cf08c[];
+int Ov002_AiUsesTremendousFire(Ov002Effect *effect) {
+    int player = effect->player;
+    int other = 1 - player;
+    int ownLife, otherLife;
 
-int Ov002_AiUsesTremendousFire(struct Ov002Self *self)
-{
-    int bit0 = self->b0;
-    int other = 1 - bit0;
-    int a, b;
-
-    bit0 &= 1;
+    player &= 1;
     other &= 1;
-    a = *(int *)(data_ov002_022cf08c + bit0 * 0x868);
-    b = *(int *)(data_ov002_022cf08c + other * 0x868);
-
-    return b < a + 0x1f4;
+    ownLife = *(int *)((char *)&DUEL + player * (int)sizeof(Ov002Player));
+    otherLife = *(int *)((char *)&DUEL + other * (int)sizeof(Ov002Player));
+    return otherLife < ownLife + 500;
 }

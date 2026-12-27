@@ -7,7 +7,7 @@
 
 typedef long long s64;
 #define FX_MUL(a, b) ((int)(((s64)(a) * (b) + 0x800) >> 12))
-extern int func_0208bec0(int a, int b);         /* a / b with 12 fraction bits */
+extern int func_0208bec0(int numerator, int denominator);         /* a / b with 12 fraction bits */
 extern int FX_Sqrt(int value);
 extern short FX_Atan2(int y, int x);            /* radians, 12 fraction bits */
 #define RADIANS_TO_ANGLE(r) ((short)(((s64)(r) * 0x28be60db9391LL + 0x80000000000LL) >> 44))
@@ -37,9 +37,9 @@ extern void Ov000_FindPathPoint(Vec3 *point, const CurvePath *path, int time);
 extern void Ov000_FindCurvePoint(Vec3 *point, const Vec3 *start, const Vec3 *startTangent,
     const Vec3 *end, const Vec3 *endTangent, int time);
 extern int Ov000_MeasurePath(const CurvePath *path, short start, short end, short step);
-extern void VEC_Add(const Vec3 *a, const Vec3 *b, Vec3 *sum);
-extern void VEC_Subtract(const Vec3 *a, const Vec3 *b, Vec3 *difference);
-extern void VEC_Normalize(const Vec3 *vector, Vec3 *unit);
+extern void VEC_Add(const Vec3 *a, const Vec3 *b, Vec3 *result);
+extern void VEC_Subtract(const Vec3 *left, const Vec3 *right, Vec3 *result);
+extern void VEC_Normalize(const Vec3 *vector, Vec3 *out);
 static inline void SetTangent(PathPoint *point, const Vec3 *tangent) {
     point->tangent.x = tangent->x;
     point->tangent.y = tangent->y;
@@ -265,14 +265,16 @@ typedef struct {
     u32 paletteSize : 16;
 } Portrait;                         /* 0xa0 bytes */
 extern Portrait gOv000_Portraits[PORTRAITS];
-extern int Duelist_IsSpirit(int person);           /* is it a spirit? It has no icon */
+extern int Duelist_IsSpirit(int id);           /* is it a spirit? It has no icon */
 extern int CellAnimation_IsPlaying(CellAnimation *sprite);            /* does it still play? */
 /* The same as SpriteList_AddCell with the cell that the animation shows. */
-extern void *SpriteList_AddAnimation(int engine, CellAnimation *sprite, int *position, int affine,
-    int doubleSize, void *matrix, int order, int priority, int pictureOffset, int paletteOffset,
+extern void *SpriteList_AddAnimation(int engine, CellAnimation *anim, int *position,
+        int affineIndex,
+    int doubleSize, void *matrix, int order, int priority, int pictureOffset, int palette,
     int mode, int mosaic);
 extern int Layer_GetSpriteEngine(int layer);            /* the engine of a sprite layer */
-extern void SpriteFile_SendPalette(PaletteData *colours, int offset, int engine, void *proxy, int size);
+extern void SpriteFile_SendPalette(PaletteData *palette, int offset, int engine, void *location,
+        int size);
 /* The formats of the paths; those by language have one more place, for the letter. */
 #define LAST_PERSON 0x5f
 #define PERSON_BY_LANGUAGE 0x37
@@ -412,7 +414,7 @@ extern void Ov012_LoadBackground(int view);
 /* Sounds of a place: some at random intervals, or one that goes on and on. */
 /* The birds are guesses from the places on the map: the harbour by day, the forest at night. */
 enum { BIRDS_NONE, BIRDS_SEAGULLS, BIRDS_OWLS };        /* sounds 0xc1 and 0xc4 and the next */
-extern void Ov000_SetAmbience(u32 birds);
+extern void Ov000_SetAmbience(u32 ambience);
 extern void Ov000_UpdateAmbience(void);
 extern void Ov000_PlayLoopSound(int sound);
 extern void Ov000_StopLoopSound(void);
@@ -446,21 +448,21 @@ extern char gOv000_PackedTextsFormat[];
 extern char gOv000_PlayerNameTag[], gOv000_OwnCardTag[], gOv000_YourCardTag[];
 extern char gOv000_YourPackTag[];
 extern char data_021058a9[];                    /* gSave.name */
-extern char *Card_GetName(int card);           /* its name */
+extern char *Card_GetName(int id);           /* its name */
 extern void PackText_LoadNames(int language);        /* loads the names of the packs */
 extern void PackText_Free(void);                /* frees them */
-extern char *PackText_GetName(int pack);           /* and gives one */
+extern char *PackText_GetName(int index);           /* and gives one */
 extern char *Duelist_GetShortName(int duelist);
-extern void PackText_SetWork(void *work);      /* of the names of the packs */
+extern void PackText_SetWork(void *files);      /* of the names of the packs */
 extern const char *const data_020be688[];       /* "JPN", "ENG", ... by language, for the paths */
 
 /* What the commands use of main and of the map, overlay 11 */
 extern int data_021057a4[];                     /* numbers for the scripts, in the saved game */
 extern int SysWork_GetTimeSlot(void);                 /* the time of the day in 16 steps */
-extern void SysWork_SetTimeSlot(int step);            /* sets it */
-extern void SysWork_AddTime(int amount);          /* lets time pass, to the end of the day at most */
-extern void func_02013a04(void);
-extern int func_02018ae0(int place, int area);  /* the variant of a picture: always 1 */
+extern void SysWork_SetTimeSlot(int slot);            /* sets it */
+extern void SysWork_AddTime(int ticks);          /* lets time pass, to the end of the day at most */
+extern void SysWork_StartDayAtTimeZero(void);
+extern int Scene_GetDefaultBgVariant(int place, int area);  /* the variant of a picture: always 1 */
 extern void OS_Halt(void);
 extern int Ov011_GetPlayerPicture(int *area, int *spot);    /* the picture for the player's place */
 extern void Ov011_ShowPicture(int atOnce);
@@ -522,10 +524,9 @@ extern u16 gOv000_ShiftedColours[256];              /* and as they are shown */
 /* The colours of a loaded picture: the part "PALT" of the file, behind 12 bytes. */
 #define FILE_PART_PALETTE 0x50414c54
 #define FILE_COLOURS(file) ((u16 *)(GraphicsFile_FindBlock(file, FILE_PART_PALETTE) + 12))
-extern char *GraphicsFile_FindBlock(void *file, u32 part);
+extern char *GraphicsFile_FindBlock(void *file, u32 tag);
 extern int File_Exists(const char *path);         /* is there such a file? */
-extern u32 func_0201ab04(void);
-extern void *Task_PostLocked(int size, int align, int flags);       /* allocates, in fact */
+extern u32 SysWork_GetBackgroundVariant(void);
 extern void func_0208f280(void);                    /* before and after the extended palettes of */
 extern void func_0208f1c0(void);                    /* the sub engine's layers are loaded */
 

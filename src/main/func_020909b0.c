@@ -1,4 +1,4 @@
-extern int OSi_DoUnlockByWord(int a0, int a1, void *a2, int a3);
+extern int OSi_DoUnlockByWord(int lockId, int lock, void *callback, int a3);
 extern void OSi_FreeCartridgeBus(void);
 
 int func_020909b0(int a0) {

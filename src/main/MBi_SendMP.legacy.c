@@ -1,8 +1,3 @@
-/* MBi_SendMP (main): guard on *data_021a98f8's sub-struct (+0x500), then
- * dispatches on x24 (1 or 2) to func_020a37e0 with different arg3.
- * Style A epilogue (sub sp #4 + pop{regs,lr}+bx lr) -> legacy tier.
- */
-
 typedef struct {
     char _pad0[0x508];
     /* +0x508 */ int field508;

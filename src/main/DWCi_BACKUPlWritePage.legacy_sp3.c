@@ -1,16 +1,18 @@
-extern char *data_0219da78;
-extern void func_02043c28(int a0, int a1, int a2);
-extern int verify(void *a0, void *a1, void *a2, void *a3);
+#include "game/types.h"
+extern u32 data_0219da78;
+extern void DwcBackup_WriteBytes(u32 destination, u32 length, void *address);
+extern int verify(void *expected, u32 source, u32 length, void *scratch);
 extern int func_02043b70(void);
 
 int DWCi_BACKUPlWritePage(char *dst, int *flags, void *arg) {
     int i;
-    char *src = data_0219da78;
+    u32 src = data_0219da78;
+
     for (i = 0; i < 4; i++) {
         if (flags[i] != 0) {
             do {
-                func_02043c28((int)src, 0x100, (int)dst);
-            } while (verify(dst, src, (void *)0x100, arg) == 0);
+                DwcBackup_WriteBytes(src, 0x100, dst);
+            } while (verify(dst, src, 0x100, arg) == 0);
         }
         dst += 0x100;
         src += 0x100;

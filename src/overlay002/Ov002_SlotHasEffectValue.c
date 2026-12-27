@@ -1,22 +1,23 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_effects.h"
 
-int Ov002_SlotHasEffectValue(int arg0, int arg1, int arg2, int arg3) {
-    int player = arg0 & 1;
-    u16 v = data_ov002_022cf16c.players[player].slots[arg1].chain;
-    if (v == 0) {
+int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value) {
+    int player = side & 1;
+    u16 index = DUEL.players[player].slots[slot].chain;
+
+    if (index == 0) {
         goto not_found;
     }
     do {
-        Ov002Node *e = &data_ov002_022cf16c.nodes[v];
-        u16 tag = e->kind;
-        u16 next = e->next;
-        if (tag < 6) {
-            if (e->pair == arg2 && e->value == arg3) {
+        Ov002Node *node = &DUEL.nodes[index];
+        u16 kind = node->kind;
+        u16 next = node->next;
+        if (kind < FIRST_LINK_KIND) {
+            if (node->effectId == effectId && node->value == value) {
                 return 1;
             }
         }
-        v = next;
-    } while (v != 0);
+        index = next;
+    } while (index != 0);
 not_found:
     return 0;
 }

@@ -4,7 +4,7 @@ typedef struct {
 } CharSrc_t;
 typedef int (*GetcFn)(void *, int, int);
 extern int __StringRead(void *, int, int);
-extern double __strtold(int, GetcFn, CharSrc_t *, int *, int *);
+extern double __strtold(int max, GetcFn read, CharSrc_t *ctx, int *consumed, int *overflow);
 extern double func_020b005c(double value);
 extern int data_021aa460;
 

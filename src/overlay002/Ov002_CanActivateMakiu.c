@@ -11,7 +11,7 @@ struct S022038d8 {
 };
 
 extern char data_ov002_022d016c[];
-extern int Ov002_CountMonstersWithFilters(unsigned int bit, unsigned int k1, unsigned int k2);
+extern int Ov002_CountMonstersWithFilters(unsigned int side, unsigned int k1, unsigned int k2);
 
 int Ov002_CanActivateMakiu(struct S022038d8 *self) {
     if (self->b6_11 != 0x23 && *(int *)(data_ov002_022d016c + 0xcf8) != 2)

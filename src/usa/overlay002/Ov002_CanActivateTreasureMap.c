@@ -4,7 +4,7 @@
  * read a 9-bit field (bits 6-14) out of self->+4 and forward (arg1, that
  * field) to the sink. */
 extern char data_ov002_022cf0c0[];
-extern int func_ov002_021b8614(int a, int b);
+extern int func_ov002_021b8614(int self, int value);
 
 struct F2Bits { unsigned short b0 : 1; unsigned short f1_5 : 5; };
 struct F4Bits { unsigned short _pad : 6; unsigned short f2_9 : 9; };

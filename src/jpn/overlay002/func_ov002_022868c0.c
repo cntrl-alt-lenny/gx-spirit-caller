@@ -1,18 +1,20 @@
-/* func_ov002_022868c0: player=1-self->b0; if self->h16 (signed) >= cf08c
- * row[player] return 1; else return h14 >= h16 (unsigned). */
+#include "../game/ov002_ai.h"
 
-typedef unsigned short u16;
+/* This test reads the event value at offset 0x14. */
+typedef struct {
+    u16 unusedId;
+    u16 player : 1;
+    u16 : 15;
+    char pad4[0x10];
+    u16 low, high;
+} EffectValue;
 
-struct self_t { char _p0[2]; u16 b0 : 1; u16 _r : 15; char _p4[0x10]; u16 h14; u16 h16; };
+int func_ov002_022868c0(EffectValue *effect) {
+    int opponent = 1 - effect->player;
+    int lifePoints = DUEL.players[opponent & 1].lifePoints;
 
-extern char data_ov002_022cf08c[];
-
-int func_ov002_022868c0(struct self_t *self)
-{
-    int player = 1 - self->b0;
-    int limit = *(int *)(data_ov002_022cf08c + (player & 1) * 0x868);
-
-    if ((int)self->h16 >= limit)
+    if ((int)effect->high >= lifePoints) {
         return 1;
-    return self->h14 >= self->h16;
+    }
+    return effect->low >= effect->high;
 }

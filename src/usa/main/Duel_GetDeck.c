@@ -1,12 +1,7 @@
-#include <runtime/string.h>
+#include "../game/deck.h"
 
-extern signed char data_02104bce[];
-extern char data_02104bd0[];
-extern unsigned char data_02104c18[];
-extern void func_02094688(const void *src, void *dst, unsigned int size);
-
-void Duel_GetDeck(int index, unsigned char *dst) {
-    dst[0] = data_02104bce[index];
-    strcpy((char *)dst + 1, data_02104bd0 + index * 0x1a);
-    func_02094688(data_02104c18 + index * 0x108, dst + 0x1c, 0x108);
+void Duel_GetDeck(int player, NamedDeck *destination) {
+    destination->language = data_02104bce[player];
+    strcpy(destination->name, data_02104bd0[player]);
+    func_02094688(&data_02104c18[player], &destination->deck, sizeof(DeckCards));
 }

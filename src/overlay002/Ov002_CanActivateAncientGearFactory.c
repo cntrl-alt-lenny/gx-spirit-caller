@@ -7,7 +7,7 @@ struct Self0220c0b8 {
 };
 
 extern int Ov002_CanRemoveFromGrave(int arg0, int arg1);
-extern int Ov002_CountListableCards(int player, int arg1, int arg2);
+extern int Ov002_CountListableCards(int player, int card, int filter);
 
 int Ov002_CanActivateAncientGearFactory(struct Self0220c0b8 *self) {
     int i;

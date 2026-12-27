@@ -1,6 +1,6 @@
 /* data_020fe640 (12 bytes, 4-aligned): string constant.
  * "FREE bmwork" (11 chars + NUL).
- * Reader(s): func_0203fc70 (relocs.txt from:0x0203fe6c kind:load
+ * Reader(s): DwcAuth_ProcessReply (relocs.txt from:0x0203fe6c kind:load
  * to:0x020fe640).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x020fe640-0x020fe64c.

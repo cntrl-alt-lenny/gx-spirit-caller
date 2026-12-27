@@ -1,7 +1,3 @@
-/* WcmWmcbIndication: Style A epilogue (sub sp #4 + pop{lr}+bx lr) -> legacy tier. Triple field guard,
- * then a jump-table switch on a value read through gWcmWork+0x2000+0x260.
- */
-
 #include <nitro/wcm.h>
 
 typedef struct {
@@ -14,15 +10,18 @@ typedef struct {
 extern void *gWcmWork;
 
 void WcmWmcbIndication(func_0207ae74_t *self) {
-    if (self->field_2 != 8)
+    if (self->field_2 != 8) {
         return;
-    if (self->field_4 != 22)
+    }
+    if (self->field_4 != 22) {
         return;
-    if (self->field_6 != 37)
+    }
+    if (self->field_6 != 37) {
         return;
-
+    }
     {
         int val = *(int *)((char *)gWcmWork + 0x2000 + 0x260);
+
         switch (val) {
         case 8:
             WcmSetPhase(0xc);

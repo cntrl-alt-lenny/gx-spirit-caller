@@ -1,9 +1,3 @@
-/* OS_SetSwitchThreadCallback: IRQ-bracketed swap of `gOsThreadInfo[0xc]` with arg,
- * return previous value.
- *
- * Two callee-save (r4 = old, r5 = arg) + sub sp #4 alignment slot.
- */
-
 #include <nitro/os_irq.h>
 
 typedef struct {

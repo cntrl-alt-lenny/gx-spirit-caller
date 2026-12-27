@@ -18,7 +18,7 @@ extern int Ov002_DestroySlots(int a, int b);
 extern int Ov002_DealEffectDamage(Card *card, int side, int amount);
 extern void func_ov002_021e2b3c(void);
 extern void func_ov002_021e2c5c(void);
-extern int Ov002_GetFittingSlots(void *self);
+extern int Ov002_GetFittingSlots(void *effect);
 int Ov002_ResolveWingedKuribohLV10(Card *self) {
     int i, j;
     int total = 0;

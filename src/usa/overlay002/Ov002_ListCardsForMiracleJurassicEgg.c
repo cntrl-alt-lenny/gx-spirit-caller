@@ -1,9 +1,10 @@
+#include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
 
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetLevel(int id);
 extern int func_ov002_021ca360(int arg0, int arg1);
-extern void Ov002_AddToCardList(int player, int kind, int idx);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
 void Ov002_ListCardsForMiracleJurassicEgg(int player, int unused, int limitArg) {
     unsigned int limit = limitArg;
@@ -18,7 +19,7 @@ void Ov002_ListCardsForMiracleJurassicEgg(int player, int unused, int limitArg) 
             if (Card_GetType(id) == 9) {
                 if (Card_GetLevel(id) <= limit) {
                     if (func_ov002_021ca360(player, id) != 0) {
-                        Ov002_AddToCardList(player, 13, idx);
+                        Ov002_AddToCardList(player, DECK, idx);
                     }
                 }
             }

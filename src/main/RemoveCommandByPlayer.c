@@ -1,7 +1,7 @@
 #include <nitro/os_irq.h>
 #include <nnsys/fnd.h>
 
-extern void FreeCommandBuffer(void *node);
+extern void FreeCommandBuffer(void *buffer);
 
 typedef struct {
     char _pad[8];

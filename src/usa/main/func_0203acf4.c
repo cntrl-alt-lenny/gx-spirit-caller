@@ -19,7 +19,7 @@ extern Entry data_0219d2a8[];
 extern short data_020c3104[];
 extern int func_020385a8(anim_020385f8_t *a);
 extern void NNS_SndStrmSetVolume(struct Obj *o, int base);
-extern void NNS_SndStrmSetChannelPan(T_0208822c *p, int index, int a1);
+extern void NNS_SndStrmSetChannelPan(T_0208822c *stream, int channel, int pan);
 void func_0203acf4(void) {
     int i;
     Entry *p = data_0219d2a8;

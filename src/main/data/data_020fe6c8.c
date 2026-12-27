@@ -1,6 +1,6 @@
 /* data_020fe6c8 (8 bytes, 4-aligned): string constant.
  * "makercd" (7 chars + NUL).
- * Reader(s): func_0204068c (relocs.txt from:0x020409ac kind:load
+ * Reader(s): DwcAuth_AppendRequestFields (relocs.txt from:0x020409ac kind:load
  * to:0x020fe6c8).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x020fe6c8-0x020fe6d0.

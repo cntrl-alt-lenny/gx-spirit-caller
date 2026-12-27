@@ -7,7 +7,7 @@ struct Node0223def4 {
     u16 arr8[5];
     u16 f18;
 };
-extern int Ov002_GetTargetCopy(struct Node0223def4 *self, int idx);
+extern int Ov002_GetTargetCopy(struct Node0223def4 *effect, int index);
 int func_ov002_021b8614(struct Node0223def4 *self, int value) {
     int i;
     switch (self->kind) {

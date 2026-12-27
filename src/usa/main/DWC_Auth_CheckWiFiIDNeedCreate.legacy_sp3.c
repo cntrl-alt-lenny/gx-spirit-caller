@@ -1,4 +1,4 @@
-extern void DWCi_BM_GetWiFiInfo(void *out);
+extern void DWCi_BM_GetWiFiInfo(void *rec);
 
 typedef struct {
     long long field_0;

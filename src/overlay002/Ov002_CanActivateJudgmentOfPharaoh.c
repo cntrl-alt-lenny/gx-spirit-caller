@@ -14,7 +14,7 @@ struct F02206cbc_Self {
     unsigned short pad0;
     struct F02206cbc_F2 f2;
 };
-extern int Ov002_CountInGrave(unsigned int bit, unsigned int code);
+extern int Ov002_CountInGrave(unsigned int side, unsigned int id);
 
 int Ov002_CanActivateJudgmentOfPharaoh(struct F02206cbc_Self *self) {
     if (Ov002_CountInGrave(self->f2.bit0, 0x167a) != 0) return 1;

@@ -1,6 +1,6 @@
 #include "ov002_core.h"
 
-extern int Ov002_IsTargetStillThere(void *self, int a, int b);
+extern int Ov002_IsTargetStillThere(void *self, int idx, int out);
 extern int func_ov002_021d5a08(struct Ov002Self *arg0, int arg1, int arg2,
                                u16 arg3, unsigned short arg4, unsigned short arg5);
 

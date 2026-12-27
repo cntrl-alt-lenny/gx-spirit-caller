@@ -11,12 +11,13 @@ struct S {
     u16 _p4b : 13;
 };
 
-extern int Ov002_GetSlotCardId(int a, int b);
-extern int Card_HasSameName(int a, int b);
+extern int Ov002_GetSlotCardId(int player, int slot);
+extern int Card_HasSameName(int first, int second);
 extern int func_ov002_021c1e44(void *self, int a, int b);
-extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
-extern void Ov002_AddPlayerEffect(int a, int b, int c, int d);
-extern int func_ov002_0220e75c(void *self, int a);
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+        unsigned short value);
+extern void Ov002_AddPlayerEffect(int player, int b, int c, int d);
+extern int Ov002_ResolveDestroyFittingSlots(void *effect, int a);
 
 int Ov002_ResolveBurstStreamOfDestruction(struct S *self, int arg) {
     int i;
@@ -33,5 +34,5 @@ int Ov002_ResolveBurstStreamOfDestruction(struct S *self, int arg) {
         }
         Ov002_AddPlayerEffect(self->side, self->id, 1, 0);
     }
-    return func_ov002_0220e75c(self, arg);
+    return Ov002_ResolveDestroyFittingSlots(self, arg);
 }

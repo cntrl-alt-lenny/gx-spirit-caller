@@ -3,8 +3,8 @@
 
 #include <runtime/sinit.h>
 
-extern void func_ov002_022b5588(void *obj);
-extern void func_ov002_022b558c(void *obj);
+extern void Ov002_ConstructDuelEffectsStub(void *obj);
+extern void Ov002_DestroyDuelEffectsStub(void *obj);
 
 extern char data_ov002_022d1b70[];
 extern char data_ov002_022d1b7c[];
@@ -13,8 +13,8 @@ extern char data_ov002_022d1b7c[];
 #pragma section INIT begin
 
 void __sinit_ov002_022ca808(void) {
-    func_ov002_022b5588(data_ov002_022d1b7c);
-    __register_global_object(data_ov002_022d1b7c, func_ov002_022b558c, data_ov002_022d1b70);
+    Ov002_ConstructDuelEffectsStub(data_ov002_022d1b7c);
+    __register_global_object(data_ov002_022d1b7c, Ov002_DestroyDuelEffectsStub, data_ov002_022d1b70);
 }
 
 #pragma section INIT end

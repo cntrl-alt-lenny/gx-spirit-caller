@@ -1,4 +1,3 @@
-/* JPN: upperMap is at 0x02210778, 0x260 bytes earlier than in EUR. */
 #include "ov004_card.h"
 
 extern char gOv004_PathBgUeMusen_2[], gOv004_PathBgSita1a_2[];

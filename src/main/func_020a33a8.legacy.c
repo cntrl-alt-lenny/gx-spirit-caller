@@ -1,6 +1,7 @@
-extern void MIi_CpuCopy16(int unused0, int unused1, int unused2);
+#include <nitro/mi.h>
 
-void func_020a33a8(int state, int source, int flags, int value) {
+
+void func_020a33a8(unsigned char *state, const void *source, int flags, int value) {
     int i;
     unsigned char count = 1;
     MIi_CpuCopy16(source, state + 0x35e, 0x14a);
@@ -9,10 +10,10 @@ void func_020a33a8(int state, int source, int flags, int value) {
             count++;
         }
     }
-    *(unsigned char *)(state + 0x358) = count;
+    state[0x358] = count;
     *(unsigned short *)(state + 0x35a) = flags | 1;
     *(unsigned short *)(state + 0x35c) = value;
-    (*(unsigned char *)(state + 0x4b4))++;
+    state[0x4b4]++;
 }
 
 

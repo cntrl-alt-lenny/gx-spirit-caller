@@ -10,7 +10,7 @@
  * return 0;` produced `movge; movlt` (reversed) and broke the byte match.
  */
 
-extern int Ov002_CountFittingSlots(void *);
+extern int Ov002_CountFittingSlots(void *effect);
 
 int Ov002_CanActivateRiryoku(void *arg0, int unused1) {
     int x = Ov002_CountFittingSlots(arg0);

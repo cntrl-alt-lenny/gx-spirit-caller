@@ -1,12 +1,3 @@
-/* DWC_CreateExchangeToken: zero b (12B), then either struct-copy a's sub-object
- * into b (fast path) or route b through DWCi_Acc_SetGsProfileId/DWCi_Acc_SetFlag_DataType.
- *
- * DWCi_Acc_IsAuthentic is a tail-call thunk to DWCi_Acc_IsValidLoginId elsewhere (its own
- * file declares it void), but its compiled tail-branch leaves DWCi_Acc_IsValidLoginId's
- * real return value in r0 for this caller to test -- declare it int-
- * returning here to capture that.
- */
-
 #include <nitro/dwc_friend.h>
 #include <nitro/mi.h>
 

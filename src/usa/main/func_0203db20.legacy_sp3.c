@@ -5,7 +5,7 @@ extern int WCM_CleanupAsync(void);
 extern int WCM_EndSearchAsync(void);
 extern int WCM_DisconnectAsync(void);
 extern int WCM_TerminateAsync(void);
-extern void func_0203c80c(int a);
+extern void DwcAp_RecordError(int a);
 
 int func_0203db20(void) {
     int v = WCM_GetPhase();
@@ -40,7 +40,7 @@ int func_0203db20(void) {
         WCM_TerminateAsync();
         break;
     case 11:
-        func_0203c80c(0);
+        DwcAp_RecordError(0);
         return -1;
     default:
         break;

@@ -1,4 +1,4 @@
-extern int func_0209b0b8(int a, unsigned short *out);
+extern int func_0209b0b8(int index, unsigned short *value);
 
 int PM_GetBackLight(int *p8, int *p4) {
     unsigned short status;

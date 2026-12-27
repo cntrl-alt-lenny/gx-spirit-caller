@@ -1,21 +1,12 @@
-/* SpriteList_Create: bit-test arg, conditionally post tasks 0xa4c and store handles. */
+#include "../game/sprite_list.h"
 
-typedef struct {
-    void *f_0;
-    void *f_4;
-} data_02103d6c_t;
-
-extern data_02103d6c_t data_02103c8c;
-extern void *Task_PostLocked(int a, int b, int c);
-extern void SpriteList_Init(int x);
-
-void SpriteList_Create(int flags) {
-    if (flags & 0x1) {
-        data_02103c8c.f_0 = Task_PostLocked(0xa4c, 4, 1);
-        SpriteList_Init(1);
+void SpriteList_Create(int engines) {
+    if (engines & ENGINE_MAIN) {
+        data_02103c8c[0] = Task_PostLocked(sizeof(SpriteQueue), 4, 1);
+        SpriteList_Init(ENGINE_MAIN);
     }
-    if (flags & 0x2) {
-        data_02103c8c.f_4 = Task_PostLocked(0xa4c, 4, 1);
-        SpriteList_Init(2);
+    if (engines & ENGINE_SUB) {
+        data_02103c8c[1] = Task_PostLocked(sizeof(SpriteQueue), 4, 1);
+        SpriteList_Init(ENGINE_SUB);
     }
 }

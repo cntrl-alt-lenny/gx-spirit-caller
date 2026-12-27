@@ -7,10 +7,10 @@ typedef struct {
     unsigned short field12;
 } T_0207f914;
 
-void NNSi_G2dSrtcSetTrans(T_0207f914 *p, unsigned short a1, unsigned short a2) {
-    if (p->field0 == 1) {
-        p->field12 |= 8;
-        p->field0xc = a1;
-        p->field0xe = a2;
+void NNSi_G2dSrtcSetTrans(T_0207f914 *state, unsigned short x, unsigned short y) {
+    if (state->field0 == 1) {
+        state->field12 |= 8;
+        state->field0xc = x;
+        state->field0xe = y;
     }
 }

@@ -11,7 +11,7 @@ typedef struct {
 } Ids;
 
 extern void DWCi_BM_GetWiFiInfo(Record *rec);
-extern int DWCi_BM_SetWiFiInfo(Ids *ids, void *arg);
+extern int DWCi_BM_SetWiFiInfo(Ids *ids, void *page);
 
 int func_02044e58(Ids *ids, void *arg) {
     Record rec;

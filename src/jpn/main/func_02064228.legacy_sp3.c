@@ -10,9 +10,9 @@ typedef struct {
     int _5c;
     char *list;
 } Obj;
-extern void func_02053de4(struct Self02053e58 *self, int idx);
-extern void *DArray_GetItem(char *s, int index);
-extern int DArray_GetCount(void *p);
+extern void DArray_DeleteItem(struct Self02053e58 *self, int idx);
+extern void *DArray_GetItem(char *array, int index);
+extern int DArray_GetCount(void *array);
 extern void func_020612c8(buf_0206133c_t *b, int off, int n);
 extern int func_0206440c(int a, int b);
 
@@ -30,7 +30,7 @@ int func_02064228(Obj *self, int value) {
     }
     if (i == 0) return 1;
     while (i-- != 0) {
-        func_02053de4((struct Self02053e58 *)self->list, i);
+        DArray_DeleteItem((struct Self02053e58 *)self->list, i);
     }
     count = DArray_GetCount(self->list);
     if (count == 0) {

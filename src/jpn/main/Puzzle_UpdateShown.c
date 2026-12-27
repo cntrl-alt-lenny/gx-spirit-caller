@@ -1,21 +1,21 @@
 #include <nitro/mi.h>
+#include "../game/save_io.h"
 
-extern unsigned char gSave[];
-extern void Puzzle_ListShown(int *buf);
+extern void Puzzle_ListShown(int *shown);
 
 int Puzzle_UpdateShown(void) {
-    unsigned char *base = gSave;
-    int buf[2];
+    Save *save = &gSave;
+    int shown[2];
     int changed = 0;
     int i;
 
-    Puzzle_ListShown(buf);
+    Puzzle_ListShown(shown);
     for (i = 0; i < 2; i++) {
-        if ((buf[i] ^ ((int *)(base + 0x18a8))[i]) != 0) {
+        if ((shown[i] ^ save->puzzlesShown[i]) != 0) {
             changed = 1;
             break;
         }
     }
-    Copy32(buf, base + 0x18a8, 8);
+    Copy32(shown, save->puzzlesShown, sizeof(shown));
     return changed;
 }

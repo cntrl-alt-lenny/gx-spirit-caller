@@ -1,4 +1,3 @@
-/* JPN: panelMap is at 0x02210378, 0x260 bytes earlier than in EUR. */
 #include "../game/ov004_core.h"
 
 extern char gOv004_PathBgIta1[], gOv004_PathBgIta[], gOv004_PathBgIta5[];

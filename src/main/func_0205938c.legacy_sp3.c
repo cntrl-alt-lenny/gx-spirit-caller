@@ -5,8 +5,8 @@ extern void func_02059d1c(char *out, int n);
 extern int func_020aaddc(const char *s);
 extern void func_02054868(int a0, int a1, int a2);
 extern int func_0205d5c8(Owner **pp, void *key, void *val, void **out);
-extern int Gpi_AppendString(void *ctx, void *buf, char *s);
-extern int Gpi_AppendInt(void *a0, void *a1, int unused2);
+extern int Gpi_AppendString(void *context, void *buffer, char *text);
+extern int Gpi_AppendInt(void *context, void *dst, int unused2);
 extern char data_02100364[], data_02100408[], data_0210041c[], data_02100458[], data_02100478[], data_02100490[], data_02100498[], data_021004a8[], data_02100540[], data_0210054c[], data_02100558[], data_02100574[], data_0210057c[], data_02100584[], data_02100590[], data_02100598[], data_0210059c[], data_021005a8[], data_021005b4[], data_0219e434[];
 
 static inline unsigned short swapPort(unsigned short port) {

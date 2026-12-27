@@ -11,6 +11,6 @@ typedef struct {
 
 extern Outer_02102958 data_02102878;
 
-int mbtowc(int a0, int a1, int a2) {
-    return data_02102878.inner->fn0(a0, a1, a2);
+int mbtowc(int dst, int src, int length) {
+    return data_02102878.inner->fn0(dst, src, length);
 }

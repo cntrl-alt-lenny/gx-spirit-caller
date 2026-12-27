@@ -18,7 +18,7 @@ struct S02204084 {
 extern char data_ov002_022cf08c[];
 extern int Ov002_CountFaceUpMonstersOfType(int player, int attr);
 extern int Ov002_CanRemoveFromGrave(int a, int b);
-extern int Ov002_CountListableCards(unsigned int bit, u16 a, int b);
+extern int Ov002_CountListableCards(unsigned int player, u16 card, int filter);
 
 int Ov002_CanActivateSoulDemolition(struct S02204084 *self) {
     if (Ov002_CountFaceUpMonstersOfType(self->bit0, 3) != 0 &&

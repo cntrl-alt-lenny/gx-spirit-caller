@@ -14,13 +14,13 @@ struct Func022082c4Self {
 };
 
 extern int Ov002_CanSpecialSummon(int a);
-extern int func_ov002_021ff2c8(struct Func022082c4Self *self, int bit);
+extern int Ov002_CountHandExceptSource(struct Func022082c4Self *self, int bit);
 extern char data_ov002_022cf17c[];
 
 int Ov002_CanActivateNinjitsuArtOfTransformation(struct Func022082c4Self *self) {
     if (Ov002_CanSpecialSummon(self->f2.bit0) != 0) {
         return (*(int *)(data_ov002_022cf17c + (self->f2.bit0 & 1) * 0x868)
-                + func_ov002_021ff2c8(self, self->f2.bit0)) != 0;
+                + Ov002_CountHandExceptSource(self, self->f2.bit0)) != 0;
     }
     return 0;
 }

@@ -2,12 +2,11 @@ extern void *DwcMatch_GetWork(void);
 extern int func_0204682c(void);
 extern void *func_020467e4(int i);
 extern void *func_02046760(int i);
-extern void DwcMatch_Fail(int a0, int a1);
+extern void DwcMatch_Fail(int kind, int detail);
 extern void func_02050118(void);
-extern void func_0204c40c(int state);
-extern int strtoul(char *s, int end, int base);
-/* Thunk source signatures omit forwarded arguments and the 62790 return. */
-extern void func_02062784(void *p, char *msg, int code);
+extern void func_0204c40c(int action);
+extern unsigned long strtoul(const char *str, char **endptr, int base);
+extern void func_02062784(void *p, char *message, int length);
 extern int func_02062790(void *p, void *src);
 typedef struct { char pad[0x40]; int field_40; } Obj020624cc;
 extern void func_020624cc(Obj020624cc *self, int val);

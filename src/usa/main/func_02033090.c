@@ -10,7 +10,7 @@ typedef struct {
     finish_t finish;
 } context_t;
 extern int data_020fe388;
-extern void func_020325d0(void *p);
+extern void Link_SetKind(void *p);
 extern void func_02032628(void *p);
 extern int func_02032648(int a, int b, int c);
 extern int func_02032668(int a, int b);
@@ -34,7 +34,7 @@ int func_02033090(context_t *ctx, int count, alloc_t alloc, finish_t finish) {
         if (func_02032680((ctx_02032e38_t *)ctx, count) < 0) return -1;
         func_02032628(ctx);
     }
-    func_020325d0((void *)2);
+    Link_SetKind((void *)2);
     result = data_020fe388;
     if (result < 0) result = func_02033000(alloc, finish, 0);
     func_020454a0((int)func_02032648, (int)func_02032668);

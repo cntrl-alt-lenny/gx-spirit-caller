@@ -15,7 +15,7 @@ extern int data_0219b2a4;
 extern int data_0219b3b0;
 extern int data_0219cfa8;
 
-extern int Sound_FadeOut(void *addr, int val);
+extern int Sound_FadeOut(unsigned int id, int frames);
 extern int func_02037878(int a, int b);
 extern void NNS_SndStopSoundAll(void);
 extern void func_0203799c(void);
@@ -28,7 +28,7 @@ extern void OS_DestroyThread(void *);
 extern void func_0207d3e8(void *);
 
 void Sound_Shutdown(void) {
-    Sound_FadeOut((void *)0x08f00004, 0);
+    Sound_FadeOut(0x08f00004, 0);
     func_02037878(-1, 0);
     NNS_SndStopSoundAll();
     func_0203799c();

@@ -1361,6 +1361,39 @@ class TestSummarizeByModuleHonestMetricColumns(unittest.TestCase):
         self.assertEqual(row["done_class"], "finishable")
 
 
+class TestFunctionProgress(unittest.TestCase):
+    def test_distinguishes_names_from_bodies_in_the_same_module(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            module = root / "config/eur/arm9"
+            module.mkdir(parents=True)
+            names = ["Draw", "Move", "Wait", "Stop", "Next", "Text_02000014", "func_02000018"]
+            (module / "symbols.txt").write_text("".join(
+                f"{name} kind:function(arm,size=0x4) addr:0x{0x02000000 + i * 4:x}\n"
+                for i, name in enumerate(names)
+            ) + "Table kind:data(any) addr:0x02000020\n")
+            (module / "delinks.txt").write_text(
+                "scene.c:\n    complete\n    .text start:0x02000000 end:0x02000010\n"
+                "next.s:\n    complete\n    .text start:0x02000010 end:0x02000014\n")
+            (root / "scene.c").write_text(
+                'void Draw(void) { /* arg0 */ Say("data_02000020 }"); }\n'
+                "void Move(int arg0) { Draw(); }\n"
+                "void Wait(void) { if (ready) { Draw(); } func_02000018(); }\n"
+                "asm void Stop(void) { bx lr }\n"
+                "void Next(void);\n")
+            other = module / "overlays/ov001"
+            other.mkdir(parents=True)
+            (other / "symbols.txt").write_text("Draw kind:function addr:0x02000000\n")
+            out = io.StringIO()
+            with mock.patch.object(progress_module, "ROOT", root), \
+                 mock.patch.object(sys, "argv", ["progress.py", "--version", "eur",
+                                                 "--functions", "--json"]), redirect_stdout(out):
+                self.assertEqual(progress_module.main(), 0)
+            self.assertEqual(json.loads(out.getvalue()), {
+                "total_functions": 8, "named_functions": 6, "without_placeholders": 1,
+            })
+
+
 class TestProgressMainFailClosed(unittest.TestCase):
     def test_no_measurement_fails_instead_of_reporting_zero(self):
         with tempfile.TemporaryDirectory() as tmp:

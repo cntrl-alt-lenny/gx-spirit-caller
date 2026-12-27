@@ -1,12 +1,11 @@
-extern int SysWork_GetTime(void);
-extern void SysWork_SetTime(int v);
+#include "game/system_calls.h"
 
-void SysWork_AddTime(int x) {
-    int base = SysWork_GetTime();
-    int v = (x * 255) / 255 + base;
+void SysWork_AddTime(int ticks) {
+    int time = SysWork_GetTime();
+    int next = (ticks * 255) / 255 + time;
 
-    if (v > 255) {
-        v = 255;
+    if (next > 255) {
+        next = 255;
     }
-    SysWork_SetTime(v);
+    SysWork_SetTime(next);
 }

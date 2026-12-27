@@ -9,12 +9,14 @@ struct Node {
     Node *next;
     Node *prev;
 };
+
 typedef struct {
     Node *tail;
     Node *head;
     unsigned char _pad_08[0x12 - 8];
     unsigned short flags;
 } Pool;
+
 extern void *func_0207d6a4(Pool *p, Node *n, unsigned int addr, unsigned int size, int flag);
 
 void *AllocFromTail_expheap(char *h, unsigned int size, unsigned int align) {
@@ -29,6 +31,7 @@ void *AllocFromTail_expheap(char *h, unsigned int size, unsigned int align) {
         unsigned int base = (unsigned int)(n + 1);
         unsigned int nsize = n->size;
         unsigned int cand = (nsize + base - size) & ~(align - 1);
+
         if ((int)(cand - base) < 0) {
             continue;
         }

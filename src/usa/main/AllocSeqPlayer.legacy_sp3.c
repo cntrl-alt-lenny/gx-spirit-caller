@@ -1,14 +1,18 @@
 #include <nnsys/fnd.h>
 
-typedef struct { char pad[0x3d]; unsigned char lvl; } Node;
+typedef struct {
+    char pad[0x3d];
+    unsigned char lvl;
+} Node;
+
 extern char data_021a477c[];
 extern char data_021a4788[];
 extern void ForceStopSeq(Node *n);
 extern void InsertPrioList(Node *n);
 
-Node *AllocSeqPlayer(int lvl)
-{
+Node *AllocSeqPlayer(int lvl) {
     Node *n = NNS_FndGetNextListObject(data_021a477c, 0);
+
     if (n == 0) {
         n = NNS_FndGetNextListObject(data_021a4788, 0);
         if (lvl < n->lvl) {

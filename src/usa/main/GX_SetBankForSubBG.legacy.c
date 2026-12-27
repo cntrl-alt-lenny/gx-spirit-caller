@@ -5,13 +5,12 @@ typedef unsigned short u16;
 
 extern u16 gVramBankState[];
 
-void GX_SetBankForSubBG(int v)
-{
+void GX_SetBankForSubBG(int banks) {
     u16 c = gVramBankState[0];
     u16 t = gVramBankState[9];
-    gVramBankState[0] = ~v & (c | t);
-    gVramBankState[9] = v;
-    switch (v) {
+    gVramBankState[0] = ~banks & (c | t);
+    gVramBankState[9] = banks;
+    switch (banks) {
     case 0:
         break;
     case 4:

@@ -5,7 +5,7 @@ typedef struct {
     unsigned int pad15 : 17;
 } S021b9ba0;
 
-extern int Card_IsSpecialSummonOnly(int);
+extern int Card_IsSpecialSummonOnly(int card);
 
 int func_ov002_021b9ac0(S021b9ba0 *p) {
     if (Card_IsSpecialSummonOnly(p->field0) != 0) {

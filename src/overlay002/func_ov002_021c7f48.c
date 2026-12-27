@@ -2,8 +2,8 @@
 #include "game/ov002_core.h"
 
 extern unsigned int Card_GetIcon(int id);
-extern int Ov002_GetSlotCardId(int player, int idx);
-extern int Ov002_IsCardActiveAt(int a0, int a1, int a2);
+extern int Ov002_GetSlotCardId(int player, int slot);
+extern int Ov002_IsCardActiveAt(int player, int slot, int id);
 extern u32 Ov002_GetFieldSpellStatChanges(Ov002CardStats *card, int side, int index, int other, int slot);
 extern u32 Ov002_GetStatChangesFromSlots0To9(Ov002CardStats *ctx, int player, int slot, int other, int target);
 int func_ov002_021c7f48(Ov002CardStats *ctx, int side, int slot, int other, int index) {

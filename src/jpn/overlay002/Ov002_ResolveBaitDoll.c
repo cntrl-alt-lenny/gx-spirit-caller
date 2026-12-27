@@ -14,12 +14,12 @@ extern unsigned int Card_GetType(int id);
 extern void Ov002_FlipCardByEffect(struct Ov002Self *self, int arg1, int arg2, int arg3);
 extern int Ov002_TryDestroySlot(struct Ov002Self *self, int player, int idx);
 extern int Ov002_ReturnSlotToDeck(int a, int b, int c);
-extern void Ov002_QueueCardActivation(int arg0, int arg1, int idx);
-extern void Ov002_QueueSendCardId(int arg0, int arg1);
-extern void Ov002_QueueDeckShuffle(int arg0);
-extern void Ov002_QueueWait(int arg0);
-extern void func_ov002_021e349c(int arg0, int arg1);
-extern int func_ov002_021fd578(int player, int slot, int id);
+extern void Ov002_QueueCardActivation(int player, int area, int copy);
+extern void Ov002_QueueSendCardId(int player, int cardId);
+extern void Ov002_QueueDeckShuffle(int player);
+extern void Ov002_QueueWait(int threshold);
+extern void Ov002_QueueEffectWithoutValue(int trigger, int copy);
+extern int Ov002_CanPlaySetSlotById(int side, int slot, int id);
 extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
 extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
 int Ov002_ResolveBaitDoll(struct Ov002Self *self) {
@@ -44,10 +44,10 @@ int Ov002_ResolveBaitDoll(struct Ov002Self *self) {
                 Ov002_QueueSendCardId(player, id);
                 Ov002_QueueWait(30);
                 if (Card_GetType(id) == 23 && self->flag == 0) {
-                    if (func_ov002_021fd578(player, slot, id)) {
+                    if (Ov002_CanPlaySetSlotById(player, slot, id)) {
                         row = (struct Row *)(data_ov002_022cf08c + offset + 0x30);
                         Ov002_QueueCardActivation(player, slot, ((struct Row *)((char *)row + index))->field * 2 + ((struct Row *)((char *)row + index))->bit);
-                        func_ov002_021e349c(((player << 31) & 0x80000000) | 0x44000000 | ((slot << 16) & 0x1f0000) | (u16)id,
+                        Ov002_QueueEffectWithoutValue(((player << 31) & 0x80000000) | 0x44000000 | ((slot << 16) & 0x1f0000) | (u16)id,
                             (u16)(((struct Row *)((char *)row + index))->field * 2 + ((struct Row *)((char *)row + index))->bit));
                     } else return 0x7f;
                 } else {

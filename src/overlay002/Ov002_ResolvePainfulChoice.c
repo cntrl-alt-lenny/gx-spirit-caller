@@ -5,34 +5,35 @@ struct F02201a40_Self { u16 f0; struct F02201a40_F2 f2; u16 low:2; u16 blocked:1
 struct State { char pad[0x5a8]; int mode; };
 extern struct State data_ov002_022ce288;
 
-extern int Card_GetName(int a0);
-extern void func_ov002_021ae400(int a,int b);
-extern void func_ov002_021ae430(int a,const char *src);
-extern void Ov002_OpenCardList(int player,int phase,int card,int arg);
-extern int Ov002_GetCardWordByCopy(int unused0);
-extern int Ov002_AddDeckCardToHand(int a, int b);
+extern char *Card_GetName(int id);
+extern void Ov002_ShowPrompt(int player,int text);
+extern void Ov002_ShowOpponentSelection(int player,const char *selection);
+extern void Ov002_OpenCardList(int player,int mode,int card,int filter);
+extern void *Ov002_GetCardWordByCopy(int copy);
+extern int Ov002_AddDeckCardToHand(int a, void *b);
 extern void Ov002_SendDeckTopToGrave(int a, int b, int c);
 extern void Ov002_QueueReorderDeckCardFromList(int arg0);
-extern void Ov002_QueueDeckShuffle(int arg0);
-extern int func_ov002_02201a40(struct F02201a40_Self *self,int arg1);
-extern void func_ov002_0226b1b4(int arg0,int arg1,const u16 *arg2,int arg3);
+extern void Ov002_QueueDeckShuffle(int player);
+extern int Ov002_CanActivateWithFiveListableCards(struct F02201a40_Self *self,int arg1);
+extern void Ov002_RequestChoiceFromSuppliedCards(int player,int effectId,const u16 *cards,
+        int count);
 int Ov002_ResolvePainfulChoice(struct F02201a40_Self *self,int arg1) {
  u16 cards[5];
  int i;
  if(self->blocked) return 0;
  switch(data_ov002_022ce288.mode) {
  case 0x80:
-  if(!func_ov002_02201a40(self,arg1)) return 0;
-  func_ov002_021ae400(self->f2.bit0,0x2b); return 0x7f;
+  if(!Ov002_CanActivateWithFiveListableCards(self,arg1)) return 0;
+  Ov002_ShowPrompt(self->f2.bit0,0x2b); return 0x7f;
  case 0x7f:
   Ov002_OpenCardList(self->f2.bit0,0xb,self->f0,0); return 0x7e;
  case 0x7e:
   Ov002_QueueReorderDeckCardFromList(self->f2.bit0); return 0x7d;
  case 0x7d:
   for(i=0;i<5;i++) cards[i]=data_ov002_022cf16c.players[self->f2.bit0 & 1].deck[i].id;
-  func_ov002_0226b1b4(1-self->f2.bit0,self->f0,cards,5); return 0x7c;
+  Ov002_RequestChoiceFromSuppliedCards(1-self->f2.bit0,self->f0,cards,5); return 0x7c;
  case 0x7c:
-  func_ov002_021ae430(self->f2.bit0,(const char *)Card_GetName(data_ov002_022cf16c.replyValues[0])); return 0x7b;
+  Ov002_ShowOpponentSelection(self->f2.bit0,Card_GetName(data_ov002_022cf16c.replyValues[0])); return 0x7b;
  case 0x7b:
   Ov002_AddDeckCardToHand(self->f2.bit0,Ov002_GetCardWordByCopy(data_ov002_022cf16c.replyValues[1])); return 0x7a;
  case 0x7a:

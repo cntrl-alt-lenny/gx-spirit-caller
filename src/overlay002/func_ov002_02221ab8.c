@@ -28,7 +28,7 @@ struct A02221ab8 {
     u16 rest : 15;
 };
 
-extern void Ov002_QueueGainLifePoints(int bit0, int v);
+extern void Ov002_QueueGainLifePoints(int side, int amount);
 
 int func_ov002_02221ab8(struct S02221ab8 *self, struct A02221ab8 *arg1) {
     /* nested guards (not early-return) so both `bne` to the shared

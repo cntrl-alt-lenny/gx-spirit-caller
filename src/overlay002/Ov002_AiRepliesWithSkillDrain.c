@@ -1,20 +1,16 @@
-#include "ov002_core.h"
+#include "game/ov002_ai.h"
+#include "game/ov002_turn.h"
 
-struct Ov0286df0Self {
-    char _pad0[2];
-    unsigned short b0 : 1;
-};
+extern int Ov002_CountMonsters(int);
+extern int Ov002_CountMonstersWithFilters(int side, int, int);
 
-extern int Ov002_CountMonsters(int arg0);
-extern int Ov002_CountMonstersWithFilters(int a, int b, int c);
-
-int Ov002_AiRepliesWithSkillDrain(struct Ov0286df0Self *self) {
+int Ov002_AiRepliesWithSkillDrain(Ov002Effect *effect) {
     int result;
 
-    if (D016C->f_cf8 == 3) {
-        result = Ov002_CountMonsters(1 - self->b0);
+    if (TURN.phase == BATTLE_PHASE) {
+        result = Ov002_CountMonsters(1 - effect->player);
         return (result > 0) ? 1 : 0;
     }
-    result = Ov002_CountMonstersWithFilters(1 - self->b0, 1, 0);
+    result = Ov002_CountMonstersWithFilters(1 - effect->player, 1, 0);
     return (result > 0) ? 1 : 0;
 }

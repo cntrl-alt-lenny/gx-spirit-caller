@@ -1,5 +1,4 @@
-/* func_ov002_021e2d48: guard on D016C->f_d0c, then compare
- * data_ov002_022cd65c[1] against (self->bit14 ^ self->b0) of self->f_2. */
+/* When linked, return whether the table value differs from the XOR of bits 0 and 14. */
 #include "ov002_core.h"
 
 struct Ov002Self2 {

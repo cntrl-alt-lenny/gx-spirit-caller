@@ -5,7 +5,7 @@
  *     bx  ip
  */
 
-extern int Ov002_GetSlotAttributeWithPriority(int a, int b, int c);
+extern int Ov002_GetSlotAttributeWithPriority(int self, int idx, int out);
 
 int Ov002_GetSlotAttribute(int a, int b) {
     return Ov002_GetSlotAttributeWithPriority(a, b, 0x0);

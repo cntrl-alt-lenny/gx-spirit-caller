@@ -1,14 +1,14 @@
 typedef struct {
-    unsigned short s[12];
-} Tbl_0200a26c;
+    unsigned short entries[12];
+} SpecialMailTable;
 
-extern char data_020b4794[];
-extern char data_020b477c[];
-extern void Mail_Add(int a, int b);
+extern SpecialMailTable data_020b4794;
+extern SpecialMailTable data_020b477c;
+extern void Mail_Add(int id, int value);
 
-void Mail_SendSpecial(int a0) {
-    Tbl_0200a26c hi = *(Tbl_0200a26c *)data_020b4794;
-    Tbl_0200a26c lo = *(Tbl_0200a26c *)data_020b477c;
+void Mail_SendSpecial(int index) {
+    SpecialMailTable ids = data_020b4794;
+    SpecialMailTable values = data_020b477c;
 
-    Mail_Add(hi.s[a0], lo.s[a0]);
+    Mail_Add(ids.entries[index], values.entries[index]);
 }

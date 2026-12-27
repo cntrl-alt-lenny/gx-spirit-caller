@@ -7,7 +7,7 @@ int Ov007_SetUpEffect(EffectView *view, Script *effect, int look) {
     void *object;
 
     for (i = 0;; i++) {
-        object = (void *)Script_FindObject(effect, OBJECT_3D, i);
+        object = Script_FindObject(effect, OBJECT_3D, i);
         if (!object) {
             break;
         }

@@ -1,28 +1,16 @@
-/* Ov002_AppendStoredCommand: append (a,b,c,d) as the next slot in a per-entry
- * 8-byte-stride record (4 parallel u16 fields, each with its own symbol),
- * indexed by data_ov002_022ce870.f808 (capped at 0x100), then advance
- * f808. volatile is deliberate -- the check+first store share one cached
- * read, but each later store/the increment independently re-reads f808,
- * matching the original's repeated loads. */
-typedef struct {
-    char _pad0[0x808];
-    volatile int f808;
-} S021d4834;
+#include "../game/ov002_command.h"
 
-extern S021d4834 data_ov002_022ce870;
-extern unsigned short data_ov002_022ce878[];
-extern unsigned short data_ov002_022ce87a[];
-extern unsigned short data_ov002_022ce87c[];
-extern unsigned short data_ov002_022ce87e[];
+/* Volatile keeps the separate reads of the queue length after the first store. */
+void Ov002_AppendStoredCommand(u16 command, u16 a, u16 b, u16 c) {
+    volatile Ov002CommandQueue *queue = &COMMAND_QUEUE;
+    u32 index = queue->count;
 
-void Ov002_AppendStoredCommand(unsigned short a, unsigned short b, unsigned short c, unsigned short d) {
-    int idx = data_ov002_022ce870.f808;
-    if ((unsigned int)idx >= 0x100)
+    if (index >= DUEL_QUEUE_CAPACITY) {
         return;
-
-    *(unsigned short *)((char *)data_ov002_022ce878 + idx * 8) = a;
-    *(unsigned short *)((char *)data_ov002_022ce87a + data_ov002_022ce870.f808 * 8) = b;
-    *(unsigned short *)((char *)data_ov002_022ce87c + data_ov002_022ce870.f808 * 8) = c;
-    *(unsigned short *)((char *)data_ov002_022ce87e + data_ov002_022ce870.f808 * 8) = d;
-    data_ov002_022ce870.f808 = data_ov002_022ce870.f808 + 1;
+    }
+    COMMAND_QUEUE.entries[index].p = command;
+    COMMAND_QUEUE.entries[queue->count].a = a;
+    COMMAND_QUEUE.entries[queue->count].b = b;
+    COMMAND_QUEUE.entries[queue->count].c = c;
+    queue->count = queue->count + 1;
 }

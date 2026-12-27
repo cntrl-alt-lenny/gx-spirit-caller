@@ -7,12 +7,12 @@ struct State { char pad[0x5a8]; int state; int side; };
 extern struct State data_ov002_022ce1a8;
 
 extern int Ov002_ReturnSlotToHand(int a, int b, int c);
-extern int func_ov002_021ff37c(S021ff3bc *p, int unused1);
+extern int Ov002_CanActivateSummonFromHandList(S021ff3bc *effect, int context);
 extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
 extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
-extern int func_ov002_02257564(int arg0, int arg1, int arg2);
-extern void func_ov002_0226aec4(int arg0, int arg1);
-extern void func_ov002_0227acc8(int side, void *p, int c, int d);
+extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
+extern void Ov002_RequestChooseHandCard(int player, int effectId);
+extern void func_ov002_0227acc8(int player, void *card, int faceUp, int sourceAndFlags);
 int Ov002_ResolveMonsterRelief(S021ff3bc *p, int unused) {
  switch (data_ov002_022ce1a8.state) {
  case 0x80:
@@ -21,7 +21,7 @@ int Ov002_ResolveMonsterRelief(S021ff3bc *p, int unused) {
    int pair=Ov002_GetTargetSlot((struct node *)p,0);
    a=(u8)pair;
    b=(u8)((u16)pair >> 8);
-   if (func_ov002_02257564((int)p,a,b)) {
+   if (Ov002_EffectStillFitsSlot((int)p,a,b)) {
     data_ov002_022ce1a8.side=data_ov002_022cf08c.players[a&1].slots[b].card.player;
     Ov002_ReturnSlotToHand((int)p,a,b);
     return 0x7f;
@@ -31,11 +31,11 @@ int Ov002_ResolveMonsterRelief(S021ff3bc *p, int unused) {
  case 0x7f:
   p->bit14=(u16)(p->bit0 != data_ov002_022ce1a8.side);
   {
-   int result=func_ov002_021ff37c(p,unused);
+   int result=Ov002_CanActivateSummonFromHandList(p,unused);
    p->bit14=0;
    if (!result) return 0;
   }
-  func_ov002_0226aec4(data_ov002_022ce1a8.side,p->w0);
+  Ov002_RequestChooseHandCard(data_ov002_022ce1a8.side,p->w0);
   return 0x7e;
  case 0x7e:
   func_ov002_0227acc8(data_ov002_022ce1a8.side,&data_ov002_022cf08c.players[data_ov002_022ce1a8.side&1].hand[data_ov002_022cf08c.replyValues[0]],1,p->w0<<16);

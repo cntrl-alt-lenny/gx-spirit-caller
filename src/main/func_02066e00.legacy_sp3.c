@@ -10,10 +10,10 @@ typedef struct {
     int f_800;
 } s2_t;
 
-extern char *strcpy(void *buf, void *a2);
+extern char *strcpy(void *dst, void *src);
 extern int func_020aaddc(const char *s);
-extern void func_02066ee0(void *dst, int len, void *buf, int k);
-extern void func_02067024(void *buf, int k, char *dst);
+extern void func_02066ee0(void *key, int keylen, void *data, int len);
+extern void func_02067024(void *src, int len, char *dst);
 
 void func_02066e00(void *a0, s2_t *a1, signed char *a2, int a3) {
     if (a3 < 1) {

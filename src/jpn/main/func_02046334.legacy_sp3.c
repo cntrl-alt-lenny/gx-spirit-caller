@@ -8,9 +8,9 @@ typedef struct {
 } ctx_020463dc_t;
 
 extern ctx_020463dc_t *gDwcControl;
-extern void func_0204664c(int);
+extern void Dwc_SetSessionState(int);
 
 void func_02046334(void *arg0, void *arg1) {
-    if (gDwcControl->state != 4) func_0204664c(gDwcControl->state);
+    if (gDwcControl->state != 4) Dwc_SetSessionState(gDwcControl->state);
     gDwcControl->fn(arg0, arg1, gDwcControl->arg2);
 }

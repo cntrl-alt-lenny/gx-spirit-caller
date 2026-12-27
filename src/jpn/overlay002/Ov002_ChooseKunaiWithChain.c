@@ -1,3 +1,4 @@
+#include "game/ov002_choice_ids.h"
 #include "../game/ov002_duel.h"
 
 typedef struct { u16 id; u16 side:1; u16 pad:5; u16 kind:6; u16 rest:4; char gap[8]; u16 result; } Card;
@@ -8,14 +9,14 @@ extern struct State data_ov002_022ce1a8;
 extern struct Context gOv002_Battle;
 extern int data_ov002_022cd664[];
 
-extern int Ov002_CountFittingSlots(void *self);
+extern int Ov002_CountFittingSlots(void *effect);
 extern int func_ov002_021c1e10(Card *card, int side, int slot);
-extern int func_ov002_021ae434(int,int,int,int,int,int);
-extern void func_ov002_021ae320(int a,int b);
-extern void Ov002_AddTarget(struct Self *self,int side,int slot);
-extern int func_ov002_02280ce4(Card *,int,int,int);
-extern int Ov002_EffectFitsSlot(int a0,int a1,int a2);
-extern void Ov002_StartSlotSelection(int arg0,int arg1,int arg2);
+extern int Ov002_AskFromFourOptions(int text,int first,int second,int third,int fourth,int flags);
+extern void Ov002_ShowPrompt(int player,int text);
+extern void Ov002_AddTarget(struct Self *effect,int player,int slot);
+extern int func_ov002_02280ce4(Card *effect,int player,int exclude,int allowFallback);
+extern int Ov002_EffectFitsSlot(int effect,int player,int slot);
+extern void Ov002_StartSlotSelection(int player,int selectionCard,int filter);
 extern int Ov002_IsTargetPicked(void);
 int Ov002_ChooseKunaiWithChain(Card *self) {
     int available, other, side, slot;
@@ -34,7 +35,7 @@ int Ov002_ChooseKunaiWithChain(Card *self) {
         }
         if (available && other) {
             if (data_ov002_022cd664[self->side] == 1) data_ov002_022cf08c.dialogResult = 2;
-            else func_ov002_021ae434(0x103, 0x1a0, 0x1a1, 0x1a2, 0, 0xf);
+            else Ov002_AskFromFourOptions(MSG_CHOOSE_EFFECT, 0x1a0, 0x1a1, 0x1a2, 0, 0xf);
         } else if (other) data_ov002_022cf08c.dialogResult = 0;
         else if (available) data_ov002_022cf08c.dialogResult = 1;
         data_ov002_022ce1a8.state++;
@@ -52,7 +53,7 @@ int Ov002_ChooseKunaiWithChain(Card *self) {
             Ov002_AddTarget((struct Self *)self,self->side,slot);
             return 1;
         }
-        func_ov002_021ae320(self->side,0x79);
+        Ov002_ShowPrompt(self->side,0x79);
         Ov002_StartSlotSelection(self->side,self->id,(int)Ov002_EffectFitsSlot);
         data_ov002_022ce1a8.state++;
         return 0;

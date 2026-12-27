@@ -12,7 +12,7 @@
  *     pop   {r3, pc}
  *
  * Brief 222 worked example for C-39 (non-leaf C-37 bitfield
- * recipe). See `func_ov002_0223fd10.c` for the recipe rationale.
+ * recipe). See `Ov002_ChooseOwnPlayer.c` for the recipe rationale.
  *
  * Note: the literal-31 second argument is the bit-position
  * constant — the caller is dispatching a generic
@@ -27,7 +27,7 @@ struct Func02231f2cSelf {
     unsigned short rest  : 15;
 };
 
-extern void func_ov002_021d8840(unsigned int bit, unsigned int bit_pos);
+extern void func_ov002_021d8840(unsigned int player, unsigned int mask);
 
 int Ov002_ResolveShiftingShadows(struct Func02231f2cSelf *self) {
     func_ov002_021d8840(self->bit0, 31);

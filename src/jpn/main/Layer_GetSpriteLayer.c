@@ -1,11 +1,9 @@
-/* Layer_GetSpriteLayer: 2-case lookup. x==1 → 4, x==2 → 9, else 0. mwcc emits
- * branchy form with 3 separate return blocks (no predication).
- */
+#include "../game/graphics_file.h"
 
-int Layer_GetSpriteLayer(int x) {
-    switch (x) {
-    case 1: return 4;
-    case 2: return 9;
+int Layer_GetSpriteLayer(int engine) {
+    switch (engine) {
+    case ENGINE_MAIN: return LAYER_OBJ;
+    case ENGINE_SUB: return LAYER_DB_OBJ;
     }
     return 0;
 }

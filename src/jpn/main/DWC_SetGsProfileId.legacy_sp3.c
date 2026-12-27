@@ -2,9 +2,10 @@
 #include <nitro/dwc_friend.h>
 #include <nitro/mi.h>
 
-extern void DWCi_Acc_SetGsProfileId(void *self, int a1);
-void DWC_SetGsProfileId(void *self, int a1) {
+extern void DWCi_Acc_SetGsProfileId(void *self, int value);
+
+void DWC_SetGsProfileId(void *self, int profileId) {
     MI_CpuFill8(self, 0, 12);
-    DWCi_Acc_SetGsProfileId(self, a1);
+    DWCi_Acc_SetGsProfileId(self, profileId);
     DWCi_Acc_SetFlag_DataType(self, 3);
 }

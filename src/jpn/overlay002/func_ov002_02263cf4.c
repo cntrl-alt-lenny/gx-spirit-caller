@@ -1,7 +1,5 @@
-/* func_ov002_02263cf4: thunk — `func_ov002_02263b7c(a, 0x1, c, d)`. */
+extern int func_ov002_02263b7c(int turnPlayer, int effectValue);
 
-extern int func_ov002_02263b7c(int a, int n);
-
-int func_ov002_02263cf4(int a, int b, int c, int d) {
-    return func_ov002_02263b7c(a, 0x1);
+int func_ov002_02263cf4(int turnPlayer, int unused1, int unused2, int unused3) {
+    return func_ov002_02263b7c(turnPlayer, 0x1);
 }

@@ -8,10 +8,11 @@ struct Player { char pad[0x418]; struct Record records[0x114]; };
 extern struct Player data_ov002_022cf16c[];
 extern int Ov002_CountFreeMonsterZones(int arg0);
 extern int Ov002_CanSpecialSummon(int a);
-extern int Ov002_GetTargetCopy(struct Node0223def4 *self, int idx);
-extern int Ov002_FindCard(u32 key);
-extern int func_ov002_021c33e4(int a, int b, int c);
-extern void func_ov002_0227ac64(int a, struct Record *b, int c, int d, u32 e);
+extern int Ov002_GetTargetCopy(struct Node0223def4 *effect, int index);
+extern int Ov002_FindCard(u32 copy);
+extern int func_ov002_021c33e4(int player, int gravePlayer, int graveIndex);
+extern void func_ov002_0227ac64(int player, struct Record *card, int faceUp, int position,
+        u32 sourceAndFlags);
 int Ov002_ResolveSilentFiend(struct Self *self) {
     int value;
     u16 low;

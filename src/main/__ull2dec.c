@@ -13,8 +13,7 @@ typedef struct {
 extern u64 _ll_udiv(u64 a, u64 b);
 extern u64 _ull_mod(u64 a, u64 b);
 
-void __ull2dec(BaseTen *buf, u64 value)
-{
+void __ull2dec(BaseTen *buf, u64 value) {
     u8 *lo;
     u8 *hi;
     u8 t;

@@ -1,10 +1,6 @@
-/* Script_SetSharedValue: u16 store at index — `data[arg] = b; return 1`. */
+#include "../game/script_state.h"
 
-extern struct {
-    char pad0[8];
-    unsigned short values[32];
-} gScriptShared;
-int Script_SetSharedValue(unsigned int idx, unsigned int v) {
-    gScriptShared.values[idx] = (unsigned short)v;
+int Script_SetSharedValue(u32 index, u32 value) {
+    gScriptShared.values[index] = (u16)value;
     return 1;
 }

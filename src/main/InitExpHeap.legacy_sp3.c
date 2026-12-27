@@ -1,22 +1,23 @@
-extern void NNSi_FndInitHeapHead(void *self, unsigned int tag, void *ctx, int a1, int a2);
-extern void *InitMBlock(void *buf, int tag);
+/* The caller passes the entire flags word. Narrowing here adds two shifts. */
+extern void NNSi_FndInitHeapHead(void *heap, unsigned int tag, void *start, void *end, int flags);
+extern void *InitMBlock(void *block, int tag);
 
-void *InitExpHeap(char *self, int a1, int a2) {
+void *InitExpHeap(char *self, void *end, int a2) {
     char *sub = self + 0x24;
     int stackArg = a2;
 
-    NNSi_FndInitHeapHead(self, 0x45585048u, sub + 0x14, a1, stackArg);
+    NNSi_FndInitHeapHead(self, 0x45585048u, sub + 0x14, end, stackArg);
 
     *(short *)(sub + 0x10) = 0;
     *(short *)(sub + 0x12) = 0;
     *(short *)(sub + 0x12) = (short)(*(unsigned short *)(sub + 0x12) & ~1);
 
     struct {
-        int a;
-        int b;
+        void *a;
+        void *b;
     } buf2;
-    buf2.a = *(int *)(self + 0x18);
-    buf2.b = *(int *)(self + 0x1c);
+    buf2.a = *(void **)(self + 0x18);
+    buf2.b = *(void **)(self + 0x1c);
 
     void *result = InitMBlock(&buf2, 0x4652);
 

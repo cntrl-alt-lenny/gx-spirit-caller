@@ -1,47 +1,28 @@
-/* GraphicsLoad_Run: walk the block list of a resource and dispatch each block by tag. */
-typedef struct {
-    char pad0[0xc];
-    unsigned short headerSize;
-    unsigned short count;
-} Header;
+#include "game/graphics_file.h"
 
-typedef struct {
-    unsigned int tag;
-    int size;
-} Block;
-
-typedef struct {
-    Header *header;
-    char pad4[0xc];
-    short field10;
-} Ctx;
-
-extern int GraphicsLoad_LoadPalette(Ctx *ctx, char *block);
-extern int GraphicsLoad_LoadBackground(Ctx *ctx, Block *block);
-extern int GraphicsLoad_LoadSprites(Ctx *ctx, Block *block);
 extern void DC_StoreAll(void);
 
-int GraphicsLoad_Run(Ctx *ctx) {
-    Header *header = ctx->header;
+int GraphicsLoad_Run(BackgroundLoad *load) {
+    GraphicsFile *header = load->file;
     int count = header->count;
-    Block *block = (Block *)((char *)header + header->headerSize);
+    GraphicsBlock *block = (GraphicsBlock *)((char *)header + header->headerSize);
     int i;
 
     for (i = 0; i < count; i++) {
         switch (block->tag) {
-        case 0x544c4150:
-            if (ctx->field10 != -1) {
-                GraphicsLoad_LoadPalette(ctx, (char *)block);
+        case BLOCK_PALETTE:
+            if (load->paletteOffset != -1) {
+                GraphicsLoad_LoadPalette(load, (PaletteBlock *)block);
             }
             break;
-        case 0x54444742:
-            GraphicsLoad_LoadBackground(ctx, block);
+        case BLOCK_BACKGROUND:
+            GraphicsLoad_LoadBackground(load, (BackgroundBlock *)block);
             break;
-        case 0x444a424f:
-            GraphicsLoad_LoadSprites(ctx, block);
+        case BLOCK_SPRITES:
+            GraphicsLoad_LoadSprites(load, (SpriteBlock *)block);
             break;
         }
-        block = (Block *)((char *)block + block->size);
+        block = (GraphicsBlock *)((char *)block + block->length);
     }
     DC_StoreAll();
     return 0;

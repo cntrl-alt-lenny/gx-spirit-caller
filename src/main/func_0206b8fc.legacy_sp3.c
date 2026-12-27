@@ -12,13 +12,13 @@ typedef struct {
 } Context0206b8fc;
 extern Context0206b8fc *data_0219ecd4;
 extern int data_02101df8;
-extern int func_02068ab4(Obj02068ab4 *self, int b, int c);
+extern int GsServer_GetStringField(Obj02068ab4 *self, int b, int c);
 
 int func_0206b8fc(Obj02068ab4 **a, Obj02068ab4 **b) {
     int first;
     int second;
     int result;
-    result = strcmp((const u8 *)func_02068ab4(*a, data_0219ecd4->field_498, (int)&data_02101df8), (const u8 *)func_02068ab4(*b, data_0219ecd4->field_498, (unsigned int)&data_02101df8));
+    result = strcmp((const u8 *)GsServer_GetStringField(*a, data_0219ecd4->field_498, (int)&data_02101df8), (const u8 *)GsServer_GetStringField(*b, data_0219ecd4->field_498, (unsigned int)&data_02101df8));
     if (data_0219ecd4->field_49c == 0) result = -result;
     return result;
 }

@@ -15,12 +15,14 @@ typedef struct {
     void *f44, *f48, *f4c;
     int (*f50)(int, int, int, int);
 } Device;
+
 typedef struct {
     int field_0, field_4, field_8, field_c, field_10;
     char _pad_14[4];
     int field_18, field_1c;
 } Obj_t;
-extern int FS_OpenFileDirect(int *self, int a1, int a2, int a3, int a4);
+
+extern int FS_OpenFileDirect(int *file, int archive, int start, int end, int a4);
 extern int FSi_ReadMemoryCore(int a0, int a1, int a2, int a3);
 
 static inline void readPart(int *buf, Device *o, Table *table, char *dst) {
@@ -35,9 +37,14 @@ static inline void readPart(int *buf, Device *o, Table *table, char *dst) {
 unsigned FS_LoadArchiveTables(Device *o, void *p, unsigned limit) {
     unsigned required;
     int size = o->tables[0].length + o->tables[1].length + 0x20;
+
     if ((required = ((unsigned)size + 0x1f) & ~0x1f) <= limit) {
-        union { Obj_t header; int words[18]; } file;
+        union {
+            Obj_t header;
+            int words[18];
+        } file;
         char *q = (char *)(((unsigned)p + 0x1f) & ~0x1f);
+
         FS_InitFile(&file.header);
         readPart(file.words, o, &o->tables[0], q);
         o->tables[0].offset = (unsigned)q;

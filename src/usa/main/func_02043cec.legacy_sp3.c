@@ -32,7 +32,7 @@ static inline int send3(u32 a, u32 b, u32 c) {
     if (PXI_SendWordByFifo(4, (((u32)data_0219d9c0 << 8) & 0xff00) | 0x01020000, 0) < 0) return 0;
     return 1;
 }
-int func_02043cec(u32 state, u32 a, u32 b, u32 c) {
+int DwcBackup_RunFifoTransaction(u32 state, u32 a, u32 b, u32 c) {
     int sent = 0;
     u64 start;
     for (;;) {

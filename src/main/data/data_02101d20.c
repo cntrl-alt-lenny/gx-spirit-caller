@@ -1,7 +1,7 @@
 /* data_02101d20 (8 bytes, 4-aligned): GameSpy-style key/value protocol
  * token.
  * "\\final\\" (7 chars + NUL).
- * Reader(s): func_02067e94 (relocs.txt from:0x02067f38 kind:load
+ * Reader(s): GsQuery_HandleTextReply (relocs.txt from:0x02067f38 kind:load
  * to:0x02101d20).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x02101d20-0x02101d28.

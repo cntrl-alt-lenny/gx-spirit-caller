@@ -3,7 +3,7 @@
 #include <nitro/pm.h>
 
 extern void PMi_DummyCallback(int value, int *ptr);
-extern int PM_GetLEDPatternAsync(int *value, void (*cb)(int result, int *out), int *out);
+extern int PM_GetLEDPatternAsync(int *pattern, void (*callback)(int result, int *out), int *out);
 int func_0209a838(int *value) {
     int out;
     int r = PM_GetLEDPatternAsync(value, PMi_DummyCallback, &out);

@@ -19,11 +19,11 @@ typedef struct {
     char pad214[0x210];
     Item *items;
 } Owner;
-extern int GsMem_Alloc(int a);
-extern void GsMem_Free(int a);
-extern void Gpi_SetErrorString(void *p, char *msg);
+extern void *GsMem_Alloc(int size);
+extern void GsMem_Free(void *block);
+extern void Gpi_SetErrorString(void *context, char *message);
 extern void func_0205bd58(Owner **pp, Item *item);
-extern int func_0205dba4(Owner **pp, Item *item);
+extern int Gpi_ProcessSearchOperation(Owner **ctx, Item *req);
 extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern char data_02100e20[], data_02100e30[], data_02100e50[];
 int func_0205da48(Owner **pp) {
@@ -54,7 +54,7 @@ int func_0205da48(Owner **pp) {
             } while (item != 0);
         }
         for (i = 0; i < count; i++) {
-            result = func_0205dba4(pp, array[i]);
+            result = Gpi_ProcessSearchOperation(pp, array[i]);
             if (result != 0)
                 array[i]->result = result;
         }
@@ -64,7 +64,7 @@ int func_0205da48(Owner **pp) {
             if (detail->remove != 0)
                 func_0205bd58(pp, array[i]);
         }
-        GsMem_Free((int)array);
+        GsMem_Free(array);
     }
     return 0;
 }

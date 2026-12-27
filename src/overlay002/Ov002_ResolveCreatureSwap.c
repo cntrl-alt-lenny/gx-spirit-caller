@@ -7,23 +7,24 @@ typedef struct {
 struct State { char pad[0x5a8]; int mode, first, second; };
 extern struct State data_ov002_022ce288;
 
-extern int Ov002_CanActivateEffect(void *p, void *q);
-extern void func_ov002_0226b034(int arg0, int arg1, int arg2);
+extern int Ov002_CanActivateEffect(void *effect, void *context);
+extern void Ov002_RequestChooseEffectTarget(int player, int effectId, int value);
 extern int func_ov002_021c1e44(Card021c1e44 *a0, int a1, int a2);
-extern int Ov002_CanChangeControl(int a, int b, int c);
-extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
-extern void Ov002_QueueSwapSlots(int a, int b, int c);
-extern void Ov002_QueueSetSlotFlag(int arg0, int arg1, int arg2, int arg3);
+extern int Ov002_CanChangeControl(int self, int idx, int id);
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+        unsigned short value);
+extern void Ov002_QueueSwapSlots(int flag, int b, int c);
+extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 int Ov002_ResolveCreatureSwap(Card021c1e44 *self, void *q) {
  switch (data_ov002_022ce288.mode) {
  case 0x80:
   return Ov002_CanActivateEffect(self,q) ? 0x7f : 0;
  case 0x7f:
-  func_ov002_0226b034(self->flag0,self->f0,self->flag0);
+  Ov002_RequestChooseEffectTarget(self->flag0,self->f0,self->flag0);
   return 0x7e;
  case 0x7e:
   data_ov002_022ce288.first = (data_ov002_022cf16c.replyValues[0] >> 8) & 0xff;
-  func_ov002_0226b034(1-self->flag0,self->f0,self->flag0);
+  Ov002_RequestChooseEffectTarget(1-self->flag0,self->f0,self->flag0);
   return 0x7d;
  case 0x7d:
   data_ov002_022ce288.second = (data_ov002_022cf16c.replyValues[0] >> 8) & 0xff;

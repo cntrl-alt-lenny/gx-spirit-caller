@@ -13,18 +13,20 @@ struct Alarm {
     u64 period;
     u64 start;
 };
-/* The assembly primitive returns the previous IRQ mask in r0. */
-extern void OSi_InsertAlarm(Alarm *a, u64 time);
+
+extern void OSi_InsertAlarm(Alarm *alarm, u64 time);
 extern void func_02093bfc(void);
-void OS_SetAlarm(Alarm *a, u64 delay, void (*handler)(void *), void *arg) {
+
+void OS_SetAlarm(Alarm *alarm, u64 delay, void (*handler)(void *), void *arg) {
     int irq;
-    if (a == 0 || a->handler != 0) {
+
+    if (alarm == 0 || alarm->handler != 0) {
         func_02093bfc();
     }
     irq = OS_DisableIrq();
-    a->period = 0;
-    a->handler = handler;
-    a->arg = arg;
-    OSi_InsertAlarm(a, delay + OS_GetTick());
+    alarm->period = 0;
+    alarm->handler = handler;
+    alarm->arg = arg;
+    OSi_InsertAlarm(alarm, delay + OS_GetTick());
     OS_RestoreIrq(irq);
 }

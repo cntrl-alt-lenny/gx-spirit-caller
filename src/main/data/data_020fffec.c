@@ -3,7 +3,7 @@
  * "\\bm\\" (4 chars + NUL, zero-padded to 8 bytes (automatic from array
  * size > literal length)).
  * Reader(s): func_02056c34 (relocs.txt from:0x02056d08 kind:load
- * to:0x020fffec); func_02056d1c (relocs.txt from:0x020576f0 kind:load
+ * to:0x020fffec); Gpi_HandleBuddyMessage (relocs.txt from:0x020576f0 kind:load
  * to:0x020fffec).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x020fffec-0x020ffff4.

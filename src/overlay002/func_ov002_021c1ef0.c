@@ -4,9 +4,9 @@ extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf1a4[];
 extern char data_ov002_022cf1ac[];
 extern char data_ov002_022ce288[];
-extern int Ov002_GetSlotCardId(int, int);
-extern int Ov002_CountActiveCardsOf(int, int, int);
-extern int Ov002_CountActiveCards(int);
+extern int Ov002_GetSlotCardId(int player, int slot);
+extern int Ov002_CountActiveCardsOf(int player, int id, int except);
+extern int Ov002_CountActiveCards(int id);
 extern int Ov002_GetSlotType(int player, int slot);
 int func_ov002_021c1ef0(Card *card, int side, int slot) {
     int off = (side & 1) * 0x868;

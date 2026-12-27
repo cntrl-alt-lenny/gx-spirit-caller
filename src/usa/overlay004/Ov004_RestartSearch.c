@@ -12,7 +12,7 @@ void Ov004_RestartSearch(void) {
         Wireless_Search();
         Wireless_SetActivity(LINK_NOTHING);
     } else {
-        func_0201d330();
+        Wireless_RequestStop();
     }
     isDialogOpen = gOv004_Dialog.state ? 1 : 0;
     if (isDialogOpen == 0) {

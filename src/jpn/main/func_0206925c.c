@@ -5,7 +5,7 @@
  * (020695c0 first, then 020692a8, then ret0), and the shared default/idx1
  * block exactly. */
 extern void func_0206b574(void *p);
-extern int  func_020692a8(void *p);
+extern int  GsServerList_ReceiveDatagrams(void *p);
 extern int  func_020695c0(void *p);
 
 struct S { int f0; };
@@ -17,7 +17,7 @@ int func_0206925c(struct S *p) {
     case 3:
         return func_020695c0(p);
     case 0:
-        return func_020692a8(p);
+        return GsServerList_ReceiveDatagrams(p);
     case 1:
         break;
     }

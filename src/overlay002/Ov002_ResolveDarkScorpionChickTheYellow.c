@@ -1,3 +1,6 @@
+#include "game/ov002_areas.h"
+#include "game/ov002_command_ids.h"
+
 #include "game/ov002_duel.h"
 
 struct Self { u16 id; u16 player:1; u16 rest:15; char pad[8]; u16 mode; };
@@ -6,15 +9,17 @@ extern struct State data_ov002_022ce288;
 
 extern int data_ov002_022cd744[];
 /* Table handler: the second argument is passed on, though the callee ignores it. */
-extern int func_ov002_02212b58(void *self, int arg);
-extern void Ov002_OpenCardList(int player, int phase, int card, int arg);
-extern int func_ov002_021ae514(int self, int a, int b, int c, int d, u32 flags);
-extern void Ov002_QueueCommand(unsigned short a0, unsigned short a1, unsigned short a2, unsigned short a3);
-extern void func_ov002_0226b0d0(int arg0, int arg1, int arg2);
+extern int Ov002_ResolveReturnTargetToHand(void *effect, int arg);
+extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
+extern int Ov002_AskFromFourOptions(int text, int first, int second, int third, int fourth,
+        u32 flags);
+extern void Ov002_QueueCommand(unsigned short command, unsigned short a1, unsigned short a2,
+        unsigned short a3);
+extern void Ov002_RequestShowSelection(int player, int effectId, int selection);
 int Ov002_ResolveDarkScorpionChickTheYellow(struct Self *self, int arg) {
     switch (self->mode) {
     case 1:
-        return func_ov002_02212b58(self, arg);
+        return Ov002_ResolveReturnTargetToHand(self, arg);
     case 2:
         switch (data_ov002_022ce288.state) {
         case 0x80:
@@ -27,18 +32,19 @@ int Ov002_ResolveDarkScorpionChickTheYellow(struct Self *self, int arg) {
             if (data_ov002_022cd744[self->player] == 1)
                 data_ov002_022cf16c.dialogResult = 1;
             else
-                func_ov002_021ae514(0x126, 0x1b6, 0x1b7, 0, 0, 15);
+                Ov002_AskFromFourOptions(0x126, 0x1b6, 0x1b7, 0, 0, 15);
             return 0x7e;
         case 0x7e:
             data_ov002_022ce288.result = data_ov002_022cf16c.dialogResult;
-            func_ov002_0226b0d0(1 - self->player, self->id, data_ov002_022cf16c.dialogResult + 3);
+            Ov002_RequestShowSelection(1 - self->player, self->id, data_ov002_022cf16c.dialogResult + 3);
             return 0x7d;
         case 0x7d:
             if (data_ov002_022ce288.result != 0) {
                 u32 player = 1 - self->player;
-                u32 flag = player ? 0x8000 : 0;
+                u32 playerBit = player ? DUEL_CMD_PLAYER_BIT : 0;
                 Ov002CardWord *card = data_ov002_022cf16c.players[player & 1].deck;
-                Ov002_QueueCommand((u16)(0x57 | flag), 13, (u16)(card->index * 2 + card->player), 1);
+                Ov002_QueueCommand((u16)(DUEL_CMD_REORDER_DECK_CARD | playerBit), DECK,
+                        (u16)(card->index * 2 + card->player), 1);
             }
             return 0;
         }

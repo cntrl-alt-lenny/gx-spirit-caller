@@ -1,21 +1,11 @@
-/* PacketQueue_GetCurrent: IRQ-bracketed global u32 getter — `return *data_0219b2b4`.
- *
- *     stmdb sp!, {r4, lr}
- *     bl    OS_DisableIrq
- *     ldr   r1, .L_0203236c
- *     ldr   r4, [r1, #0x0]
- *     bl    OS_RestoreIrq
- *     mov   r0, r4
- *     ldmia sp!, {r4, pc}
- */
-
+/* Read the current queue while interrupts are masked. */
 #include <nitro/os_irq.h>
 
-extern int  data_0219b2b4;
+#include "game/packet_queue.h"
 
-int PacketQueue_GetCurrent(void) {
-    int saved = OS_DisableIrq();
-    int v = data_0219b2b4;
-    OS_RestoreIrq(saved);
-    return v;
+PacketQueue *PacketQueue_GetCurrent(void) {
+    int irq = OS_DisableIrq();
+    PacketQueue *queue = data_0219b2b4;
+    OS_RestoreIrq(irq);
+    return queue;
 }

@@ -1,6 +1,6 @@
-extern int DArray_GetCount(void *p);
+extern int DArray_GetCount(void *array);
 extern int func_02057ec8(void *ctx, int sock, const void *a2, int a3, int *done, int *result, char *name);
-extern int func_0205802c(void *ctx, void *buf, int data, int size);
+extern int func_0205802c(void *ctx, void *buf, int src, int count);
 extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern char data_021000ec[], data_020ffff0[], data_02100110[];
 struct Buffer { int data, size, used; };

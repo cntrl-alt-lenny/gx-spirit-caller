@@ -1,40 +1,14 @@
-/* Orig (68 B, 17 ARM insns):
- *   stmdb sp!, {r3, r4, r5, lr}
- *   mov   r5, r0                     ; save self
- *   mov   r4, r1                     ; save arg1
- *   bl    func_ov002_022575f0        ; helper1(self) [r0=self via passthrough]
- *   ldrh  r3, [r5, #0x2]
- *   mov   r1, r0                     ; r1 = helper1 ret
- *   mov   r2, #0x1
- *   mov   r0, r3, lsl #0x1f
- *   mov   r0, r0, lsr #0x1f          ; r0 = bit0
- *   bl    func_ov002_0228cf9c        ; helper2(bit0, helper1_ret, 1)
- *   cmp   r0, #0x0
- *   movlt r0, #0x0                   ; dead (overridden next)
- *   mov   r0, r5
- *   mov   r1, r4
- *   bl    func_ov002_02291104        ; tail-call helper3(self, arg1)
- *   pop   {r3, r4, r5, pc}
- *
- * Tail call to helper3 returns its value. The `movlt r0, #0` is a mwcc dead-store artifact (overridden
- * by `mov r0, r5`).
- */
+#include "../game/ov002_ai.h"
 
-struct F022967a0_F2 {
-    unsigned short bit0 : 1;
-    unsigned short rest : 15;
-};
-struct F022967a0_Self {
-    unsigned short f0;
-    struct F022967a0_F2 f2;
-};
+extern int Ov002_GetFittingSlotsInCurrentMode(Ov002Effect *effect);
+extern int func_ov002_0228cf9c(unsigned int player, int mask, int limitTo1400);
+extern int Ov002_AiHasListableCards(Ov002Effect *effect, Ov002Effect *previous);
 
-extern int func_ov002_022575f0(struct F022967a0_Self *self);
-extern int func_ov002_0228cf9c(unsigned int bit, int n, int flag);
-extern int func_ov002_02291104(struct F022967a0_Self *self, int arg1);
+int Ov002_AiUsesHandOfNephthys(Ov002Effect *effect, Ov002Effect *previous) {
+    int mask = Ov002_GetFittingSlotsInCurrentMode(effect);
 
-int Ov002_AiUsesHandOfNephthys(struct F022967a0_Self *self, int arg1) {
-    int n = func_ov002_022575f0(self);
-    if (func_ov002_0228cf9c(self->f2.bit0, n, 1) < 0) return 0;
-    return func_ov002_02291104(self, arg1);
+    if (func_ov002_0228cf9c(effect->player, mask, 1) < 0) {
+        return 0;
+    }
+    return Ov002_AiHasListableCards(effect, previous);
 }

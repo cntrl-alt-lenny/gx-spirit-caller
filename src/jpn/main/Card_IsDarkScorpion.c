@@ -1,14 +1,16 @@
+#include "game/card_ids.h"
+
 int Card_IsDarkScorpion(int id) {
     switch (id) {
-    case 0x143f:
-    case 0x1440:
-    case 0x1531:
-    case 0x161e:
-    case 0x1656:
-    case 0x1685:
-    case 0x1686:
-    case 0x169e:
-    case 0x16a3:
+    case 5183:
+    case 5184:
+    case DARK_SCORPION_BURGLARS:
+    case CLIFF_THE_TRAP_REMOVER:
+    case DARK_SCORPION_CHICK_THE_YELLOW:
+    case DARK_SCORPION_GORG_THE_STRONG:
+    case DARK_SCORPION_MEANAE_THE_THORN:
+    case 5790:
+    case 5795:
         return 1;
     default:
         return 0;

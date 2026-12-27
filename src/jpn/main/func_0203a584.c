@@ -10,8 +10,8 @@ typedef struct {
     unsigned int hibyte : 8;
 } Packed0203a5d4;
 
-extern int func_02039130(int a, int b, int c, int d);
-extern int func_020394ec(int a, int b, int c);
+extern int func_02039130(int out, int b, int c, int flags);
+extern void *func_020394ec(int a, int b, int c);
 
 int func_0203a584(int a0, int a1, int a2) {
     int i;

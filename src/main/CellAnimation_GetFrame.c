@@ -1,7 +1,7 @@
-/* CellAnimation_GetFrame: minimal pass-through thunk to NNS_G2dGetAnimCtrlCurrentFrame. */
+#include "game/sprite_list.h"
 
-extern unsigned int NNS_G2dGetAnimCtrlCurrentFrame(void *p);
+extern u32 NNS_G2dGetAnimCtrlCurrentFrame(AnimationControl *control);
 
-unsigned int CellAnimation_GetFrame(void *p) {
-    return NNS_G2dGetAnimCtrlCurrentFrame(p);
+u32 CellAnimation_GetFrame(CellAnimation *sprite) {
+    return NNS_G2dGetAnimCtrlCurrentFrame(&sprite->control);
 }

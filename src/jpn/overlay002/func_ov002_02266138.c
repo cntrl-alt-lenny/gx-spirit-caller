@@ -1,23 +1,24 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
-struct Record { u32 id:13; u32 bit:1; u32 pad:8; u32 value:8; u32 high:2; };
-extern char data_ov002_022cf08c[];
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int func_ov002_021fd72c(u32 packed, u16 value, int extra);
-int func_ov002_02266138(int player) {
-    int i;
-    char *p = data_ov002_022cf08c + (player & 1) * 0x868;
-    struct Record *r = (struct Record *)(p + 0x30);
-    for (i = 0; i <= 4; i++, p += 0x14, r = (struct Record *)((char *)r + 0x14)) {
-        int id = Ov002_GetSlotCardId(player, i);
-        if (id == 0x1954 && *(u16 *)(p + 0x38) != 0) {
+#include "../game/ov002_turn.h"
+#include "../game/ov002_battle.h"
 
-            if (func_ov002_021fd72c(((player << 31) & 0x80000000) | 0x600000 | ((u32)((unsigned long long)i << 16) & 0x1f0000) | (u16)id, (u16)(r->value * 2 + r->bit), 0)) return 0;
+extern int Ov002_GetSlotCardId(int player, int slot);
+extern int Ov002_CheckPackedEffectActivation(u32 packed, u16 value, int extra);
+
+int func_ov002_02266138(int player) {
+    int slot;
+    char *cursor = (char *)&DUEL.players[player & 1];
+    Ov002Slot *entry = (Ov002Slot *)(cursor + 0x30);
+    for (slot = 0; slot <= LAST_MONSTER_SLOT; slot++, cursor += sizeof(Ov002Slot), entry++) {
+        int id = Ov002_GetSlotCardId(player, slot);
+        if (id == 0x1954 && ((Ov002Slot *)(cursor + 0x30))->faceUp != 0) {
+
+            if (Ov002_CheckPackedEffectActivation(((player << 31) & 0x80000000) | 0x600000 |
+                                            ((u32)((unsigned long long)slot << 16) & 0x1f0000) |
+                                            (u16)id,
+                        (u16)(COPY(entry->card)), 0)) {
+                return 0;
+            }
         }
     }
     return 1;
 }
-
-
-
-

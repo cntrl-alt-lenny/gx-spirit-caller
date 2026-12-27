@@ -1,62 +1,74 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_command.h"
+#include "game/ov002_battle.h"
+#include "game/card_ids.h"
 
-extern char data_ov002_022ce950[];
-
-extern char gOv002_Battle[];
-extern int Ov002_GetSlotCardId(int, int);
-extern void func_ov002_021b212c(int, int, int);
+extern int Ov002_GetSlotCardId(int player, int slot);
+extern void Ov002_RemoveEffectsById(int index, int effectId, int removeAll);
 extern int Ov002_CountMonsters(int);
-extern void Ov002_WriteSlotFlag(int, int, int, int);
-extern void func_ov002_021b1f20(int, int, int, int, int);
-extern int Ov002_IsCardActiveAt(int, int, int);
+extern void Ov002_WriteSlotFlag(int player, int slot, int bit, int enabled);
+extern void Ov002_AppendSlotEffect(int player, int slot, int kindAndParameter, int pair, int value);
+extern int Ov002_IsCardActiveAt(int player, int slot, int id);
 extern int func_ov002_021be2d8(int, int, int);
+
 void Ov002_CommandResetAttacks(void) {
     int player;
     int i;
-    Ov002Slot *s;
+    Ov002Slot *slot;
     int other;
     int j;
-    Ov002Player *base;
-    char *p;
-    int mask;
-    int saved;
-    player = (*(unsigned short *)data_ov002_022ce950 & 0x8000) ? 1 : 0;
-    base = &data_ov002_022cf16c.players[player & 1];
-    p = (char *)base;
-    for (i=0; i<=4; i++, p+=20) {
-        *(unsigned int *)(p+0x40) &= ~0x400000;
-        *(unsigned int *)(p+0x40) &= ~0x800000;
-        switch (Ov002_GetSlotCardId(player,i)) {
-        case 0x186c: case 0x18a6: case 0x19c1: case 0x1a4e:
-            func_ov002_021b212c(*(unsigned short *)(p+0x3a), (unsigned short)Ov002_GetSlotCardId(player,i),1);
+    Ov002Player *field;
+    char *cursor;
+    int attackMask;
+    int savedPhase;
+
+    player = (COMMAND.p & DUEL_CMD_PLAYER_BIT) ? 1 : 0;
+    field = &DUEL.players[player & 1];
+    cursor = (char *)field;
+    for (i = 0; i <= LAST_MONSTER_SLOT; i++, cursor += sizeof(Ov002Slot)) {
+        ((Ov002Player *)cursor)->slots[0].flags &= ~SLOT_ATTACK_USED;
+        ((Ov002Player *)cursor)->slots[0].flags &= ~SLOT_SECOND_ATTACK_USED;
+        switch (Ov002_GetSlotCardId(player, i)) {
+        case 0x186c:
+        case ELEMENTAL_HERO_AVIAN:
+        case 0x19c1:
+        case CHIMERATECH_OVERDRAGON:
+            Ov002_RemoveEffectsById(((Ov002Player *)cursor)->slots[0].chain,
+                    (unsigned short)Ov002_GetSlotCardId(player, i), 1);
             break;
         }
     }
-    other=1-player;
-    func_ov002_021b212c(data_ov002_022cf16c.players[other&1].slots[11].chain,0x1571,1);
-    if (Ov002_CountMonsters(other)>=2) {
-        s=data_ov002_022cf16c.players[other&1].slots;
-        for (j=0;j<=4;j++,s++) {
-            if(s->card.id) {
-                Ov002_WriteSlotFlag(other,j,0x19,1);
-                func_ov002_021b1f20(other,0xb,1,0x197d,0);
+    other = 1 - player;
+    Ov002_RemoveEffectsById(SLOT(other, PLAYER_EFFECTS).chain, HELPOEMER, 1);
+    if (Ov002_CountMonsters(other) >= 2) {
+        slot = DUEL.players[other & 1].slots;
+        for (j = 0; j <= LAST_MONSTER_SLOT; j++, slot++) {
+            if (slot->card.id) {
+                Ov002_WriteSlotFlag(other, j, 0x19, 1);
+                Ov002_AppendSlotEffect(other, PLAYER_EFFECTS, 1, 0x197d, 0);
             }
         }
     }
-    if (Ov002_CountMonsters(other)!=0) {
-        saved=data_ov002_022cf16c.phase;
-        data_ov002_022cf16c.phase=3;
-        mask=0;
-        for(j=0,p=(char *)base;j<=4;j++,p+=20) {
-            if(Ov002_IsCardActiveAt(player,j,0x1a79)!=0 && *(unsigned short *)(p+0x36)==0) {
-                if(func_ov002_021be2d8(player,j,1)!=0) mask |= 1<<j;
+    if (Ov002_CountMonsters(other) != 0) {
+        savedPhase = DUEL.phase;
+        DUEL.phase = BATTLE_PHASE;
+        attackMask = 0;
+        for (j = 0, cursor = (char *)field; j <= LAST_MONSTER_SLOT;
+                j++, cursor += sizeof(Ov002Slot)) {
+            if (Ov002_IsCardActiveAt(player, j, ULTIMATE_TYRANNO) != 0 &&
+                    ((Ov002Player *)cursor)->slots[0].battlePosition == 0) {
+                if (func_ov002_021be2d8(player, j, 1) != 0) {
+                    attackMask |= 1 << j;
+                }
             }
         }
-        for(j=0,p=(char *)base;j<=4;j++,p+=20) {
-            if(mask & (1<<j)) *(int *)(p+0x3c)=1;
+        for (j = 0, cursor = (char *)field; j <= LAST_MONSTER_SLOT;
+                j++, cursor += sizeof(Ov002Slot)) {
+            if (attackMask & (1 << j)) {
+                ((Ov002Player *)cursor)->slots[0].counter = 1;
+            }
         }
-        data_ov002_022cf16c.phase=saved;
+        DUEL.phase = savedPhase;
     }
-    *(int *)(gOv002_Battle+0x28)=0;
-    *(int *)(data_ov002_022ce950+0x80c)=0;
+    BATTLE.packed = 0;
+    COMMAND_QUEUE.active = 0;
 }

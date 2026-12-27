@@ -1,5 +1,5 @@
-extern int Ov002_CountActiveCards(int x);
-extern int Ov002_CountFieldCardsIncludingBattle(int self);
+extern int Ov002_CountActiveCards(int id);
+extern int Ov002_CountFieldCardsIncludingBattle(int player);
 extern int Ov002_IsZoneEmptyAndUsable(int self, int val);
 extern int data_ov002_022bdfd8[];
 

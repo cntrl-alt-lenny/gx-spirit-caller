@@ -1,29 +1,31 @@
-int Card_IsArchfiend(int x) {
-    switch (x) {
-    case 0xfbc:
-    case 0x1070:
-    case 0x107f:
-    case 0x10ab:
-    case 0x10d6:
-    case 0x127f:
-    case 0x12b5:
-    case 0x13e3:
-    case 0x1441:
-    case 0x14b7:
-    case 0x14cd:
-    case 0x14da:
-    case 0x165a:
-    case 0x1682:
-    case 0x168c:
-    case 0x168d:
-    case 0x168e:
-    case 0x168f:
-    case 0x1690:
-    case 0x1691:
-    case 0x1692:
-    case 0x169d:
-    case 0x16a4:
-    case 0x1911:
+#include "game/card_ids.h"
+
+int Card_IsArchfiend(int id) {
+    switch (id) {
+    case 4028:
+    case 4208:
+    case 4223:
+    case 4267:
+    case AXE_OF_DESPAIR:
+    case TOON_SUMMONED_SKULL:
+    case 4789:
+    case 5091:
+    case 5185:
+    case 5303:
+    case 5325:
+    case FIEND_SKULL_DRAGON:
+    case 5722:
+    case 5762:
+    case 5772:
+    case 5773:
+    case 5774:
+    case 5775:
+    case 5776:
+    case 5777:
+    case SKULL_ARCHFIEND_OF_LIGHTNING:
+    case 5789:
+    case ARCHFIEND_S_ROAR:
+    case 6417:
         return 1;
     }
     return 0;

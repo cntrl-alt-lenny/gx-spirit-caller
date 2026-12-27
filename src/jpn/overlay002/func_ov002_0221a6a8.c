@@ -9,7 +9,7 @@ struct Arg {
     u16 pad : 1;
 };
 
-extern void Ov002_AddPlayerEffect(u32 a, u32 b, u16 c, u32 d);
+extern void Ov002_AddPlayerEffect(u32 player, u32 b, u16 c, u32 d);
 
 int func_ov002_0221a6a8(struct Arg *p, int unused1)
 {

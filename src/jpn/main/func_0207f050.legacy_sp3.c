@@ -17,7 +17,7 @@ typedef struct {
 } Bank;
 extern Bank data_021a0814[];
 extern u16 data_021a0810;
-extern void MIi_CpuClear16(int, int, int);
+extern void MIi_CpuClear16(int value, int dst, int size);
 
 static inline int all_free(u16 *table, u16 from, u16 to) {
     u16 *p = (u16 *)((char *)table + from * 2);

@@ -2,9 +2,9 @@
  * NNSi_G2dTextCanvasDrawString) by a per-step increment, optionally biasing the position
  * argument via NNSi_G2dFontGetStringWidth depending on two flag bits (0x800 / 0x400),
  * accumulating a running total (a2) each pass. */
-extern int NNSi_G2dFontGetStringWidth(char **a, int b, const char *c, const char **d);
-extern void NNSi_G2dTextCanvasDrawString(void *a0, int a1, int a2, int a3, const char *a4, const char **a5);
-
+extern int NNSi_G2dFontGetStringWidth(char **a, int spacing, const char *str, const char **end);
+extern void NNSi_G2dTextCanvasDrawString(void *cur, int a1, int a2, int a3, const char *a4,
+    const char **out);
 struct S020816f4 {
     int pad0;
     char **field_4;
@@ -12,24 +12,30 @@ struct S020816f4 {
     int field_c;
 };
 
-void NNSi_G2dTextCanvasDrawTextAlign(struct S020816f4 *a0, int a1, int a2, int a3, int a4, int flags, const char *x0) {
-    char step = (*a0->field_4)[1];
-    int inc = a0->field_c + step;
-    const char *x = x0;
+void NNSi_G2dTextCanvasDrawTextAlign(struct S020816f4 *canvas, int left, int y, int width,
+    int colour,
+    int flags, const char *text) {
+    char step = (*canvas->field_4)[1];
+    int inc = canvas->field_c + step;
+    const char *x = text;
+
     if (x == 0) {
         return;
     }
     do {
-        int r1 = a1;
+        int r1 = left;
+
         if (flags & 0x800) {
-            int t = NNSi_G2dFontGetStringWidth(a0->field_4, a0->field_8, x, 0);
-            r1 = a1 + (a3 - t);
+            int t = NNSi_G2dFontGetStringWidth(canvas->field_4, canvas->field_8, x, 0);
+
+            r1 = left + (width - t);
         } else if (flags & 0x400) {
-            int half = (a3 + 1) / 2;
-            int t = NNSi_G2dFontGetStringWidth(a0->field_4, a0->field_8, x, 0);
-            r1 = a1 + (half - (t + 1) / 2);
+            int half = (width + 1) / 2;
+            int t = NNSi_G2dFontGetStringWidth(canvas->field_4, canvas->field_8, x, 0);
+
+            r1 = left + (half - (t + 1) / 2);
         }
-        NNSi_G2dTextCanvasDrawString(a0, r1, a2, a4, x, &x);
-        a2 += inc;
+        NNSi_G2dTextCanvasDrawString(canvas, r1, y, colour, x, &x);
+        y += inc;
     } while (x != 0);
 }

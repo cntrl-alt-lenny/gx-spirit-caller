@@ -12,10 +12,10 @@ extern struct State data_ov002_022ce1a8;
 extern char data_ov002_022cf098[];
 extern void func_ov002_021e2a4c(void);
 extern void func_ov002_021e2b6c(void);
-extern void func_ov002_021d792c(void *arg0, int arg1);
-extern int Ov002_ListCards(int ctx, int card_id, int arg2);
-extern void *func_ov002_021afab0(int i);
-extern int func_ov002_021afae4(void);
+extern void func_ov002_021d792c(int arg0, int arg1);
+extern int Ov002_ListCards(int player, int card, int filter);
+extern void *Ov002_GetListCard(int index);
+extern int Ov002_GetCardListCount(void);
 int Ov002_StartRopeOfLife(struct Obj *self) {
     int i;
     switch (data_ov002_022ce1a8.step) {
@@ -26,7 +26,7 @@ int Ov002_StartRopeOfLife(struct Obj *self) {
     case 1: {
         int side = self->flags.side;
         if (*(int *)(data_ov002_022cf098 + (side & 1) * 0x868) != 0) {
-            func_ov002_021d792c((void *)side, 0);
+            func_ov002_021d792c(side, 0);
             return 0;
         }
         func_ov002_021e2b6c();
@@ -35,12 +35,12 @@ int Ov002_StartRopeOfLife(struct Obj *self) {
     }
     case 2:
         Ov002_ListCards(self->flags.side, self->card, 0);
-        for (i = 0; i < func_ov002_021afae4(); i++) {
-            struct Packed *p1 = func_ov002_021afab0(i);
-            struct Packed *p2 = func_ov002_021afab0(i);
+        for (i = 0; i < Ov002_GetCardListCount(); i++) {
+            struct Packed *p1 = Ov002_GetListCard(i);
+            struct Packed *p2 = Ov002_GetListCard(i);
             self->entries[i] = p2->value * 2 + p1->flag;
         }
-        self->f6.count = (u16)func_ov002_021afae4();
+        self->f6.count = (u16)Ov002_GetCardListCount();
         break;
     }
     return 1;

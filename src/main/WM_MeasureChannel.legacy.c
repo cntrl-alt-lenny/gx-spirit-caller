@@ -1,11 +1,11 @@
 #include <nitro/wm.h>
 
 typedef struct MeasureCallback MeasureCallback;
+extern void WMi_SetCallbackTable(int index, int callback);
+extern int WMi_SendCommandDirect(void *command, int size);
 
-extern void WMi_SetCallbackTable(int idx, int b);
-extern int WMi_SendCommandDirect(void *buf, int size);
-
-int WM_MeasureChannel(void (*callback)(MeasureCallback *), int a1, int a2, int a3, unsigned short a4) {
+int WM_MeasureChannel(void (*callback)(MeasureCallback *), int a1, int a2, int a3,
+    unsigned short a4) {
     int r;
     unsigned short buf[5];
 

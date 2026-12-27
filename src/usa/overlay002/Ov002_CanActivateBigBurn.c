@@ -25,9 +25,9 @@ struct Other {
     unsigned short cnthi : 8;
 };
 
-extern int Card_IsMonster(int x);
+extern int Card_IsMonster(int id);
 extern int Ov002_GetTargetSlot(struct Other *o, int i);
-extern int Ov002_GetTargetCopy(struct Other *o, int i);
+extern int Ov002_GetTargetCopy(struct Other *effect, int index);
 
 int Ov002_CanActivateBigBurn(struct Self *self, struct Other *other) {
     int i;

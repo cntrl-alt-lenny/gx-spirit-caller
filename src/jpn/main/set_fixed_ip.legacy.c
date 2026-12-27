@@ -6,8 +6,8 @@ extern int (*data_0219ee04)(void);
 extern int (*data_0219ee34)(void);
 extern int gOwnIpAddress;
 extern unsigned char data_0219ede4;
-extern void send_arprequest(int a);
-extern void OS_Sleep(int n);
+extern void send_arprequest(int ip);
+extern void OS_Sleep(int delay);
 extern void reset_network_vars(int n);
 
 void set_fixed_ip(void) {

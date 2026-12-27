@@ -4,7 +4,7 @@
 int Ov000_CmdSetBgNow(void) {
     int place, area;
     int picture = Ov011_GetPlayerPicture(&place, &area);
-    int variant = func_02018ae0(place, area);
+    int variant = Scene_GetDefaultBgVariant(place, area);
 
     Ov000_ChangeBackground(variant, picture, SysWork_GetPartOfDay());
     return 1;

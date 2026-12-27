@@ -10,6 +10,7 @@ typedef struct State {
     u16 pad81a;
     u16 status;
 } State;
+
 typedef struct Event {
     u16 unknown0;
     u16 type;
@@ -21,12 +22,15 @@ typedef struct Event {
     char pad14[8];
     State *state;
 } Event;
-/* The assembly primitive returns the saved IRQ mask in r0. */
-extern void WmDataSharingReceiveData(State *, int, void *);
-extern void WmDataSharingSendDataSet(State *, int);
+extern void WmDataSharingReceiveData(State *, int bit, void *src);
+extern void WmDataSharingSendDataSet(State *, int flag);
+
 void WmDataSharingReceiveCallback_Parent(Event *event) {
     State *state = event->state;
-    if (state == 0) return;
+
+    if (state == 0) {
+        return;
+    }
     if (event->type == 0) {
         switch (event->code) {
         case 21:
@@ -37,22 +41,25 @@ void WmDataSharingReceiveCallback_Parent(Event *event) {
             WmDataSharingSendDataSet(state, 0);
             break;
         case 9:
-        case 26: {
-            u16 bit = event->bit;
-            unsigned int mask = 1U << bit;
-            int irq = OS_DisableIrq();
-            u16 index = state->index;
-            mask = ~mask;
-            state->data[index][0] &= mask;
-            if (state->mode == 1) {
-                index = (index + 1) & 3;
+            case 26: {
+                u16 bit = event->bit;
+                unsigned int mask = 1U << bit;
+                int irq = OS_DisableIrq();
+                u16 index = state->index;
+
+                mask = ~mask;
                 state->data[index][0] &= mask;
+                if (state->mode == 1) {
+                    index = (index + 1) & 3;
+                    state->data[index][0] &= mask;
+                }
+                OS_RestoreIrq(irq);
+                WmDataSharingSendDataSet(state, 0);
+                if (state->mode == 1) {
+                    WmDataSharingSendDataSet(state, 0);
+                }
+                break;
             }
-            OS_RestoreIrq(irq);
-            WmDataSharingSendDataSet(state, 0);
-            if (state->mode == 1) WmDataSharingSendDataSet(state, 0);
-            break;
-        }
         case 25:
             break;
         }
@@ -60,13 +67,3 @@ void WmDataSharingReceiveCallback_Parent(Event *event) {
         state->status = 5;
     }
 }
-
-
-
-
-
-
-
-
-
-

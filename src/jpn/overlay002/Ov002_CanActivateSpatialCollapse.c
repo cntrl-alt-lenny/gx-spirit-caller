@@ -14,7 +14,7 @@ struct F022077d0_Self {
     unsigned short pad0;
     struct F022077d0_F2 f2;
 };
-extern int Ov002_CountFieldCardsIncludingBattle(unsigned int v);
+extern int Ov002_CountFieldCardsIncludingBattle(unsigned int player);
 
 int Ov002_CanActivateSpatialCollapse(struct F022077d0_Self *self) {
     if (Ov002_CountFieldCardsIncludingBattle(1 - self->f2.bit0) > 5) return 0;

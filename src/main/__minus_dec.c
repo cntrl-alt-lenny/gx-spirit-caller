@@ -1,16 +1,16 @@
 #include "game/types.h"
 
-enum { DIGIT_LIMIT = 32 };
-
-/* The first of the used digits carries the highest power of ten. */
+enum {
+    DIGIT_LIMIT = 32
+}; /* The first of the used digits carries the highest power of ten. */
 typedef struct BaseTen {
-    /* 0x00 */ u8 negative;
-    /* 0x01 */ u8 unk01;
-    /* 0x02 */ short power10;
-    /* 0x04 */ u8 used;
-    /* 0x05 */ u8 digitBytes[DIGIT_LIMIT];
+    /* 0x00 */
+    u8 negative; /* 0x01 */
+    u8 unk01; /* 0x02 */
+    short power10; /* 0x04 */
+    u8 used; /* 0x05 */
+    u8 digitBytes[DIGIT_LIMIT];
 } BaseTen;
-
 /* difference = larger - smaller, where `larger` must not be the smaller one.
  * Digits of `smaller` beyond the 32nd place only decide the rounding. */
 void __minus_dec(BaseTen *difference, const BaseTen *larger, const BaseTen *smaller) {
@@ -35,7 +35,6 @@ void __minus_dec(BaseTen *difference, const BaseTen *larger, const BaseTen *smal
     if (smaller->digitBytes[0] == 0) {
         return;
     }
-
     /* Pad the result with zeros down to the last place that either number has. */
     count = difference->used;
     if (count < smaller->used) {
@@ -49,7 +48,6 @@ void __minus_dec(BaseTen *difference, const BaseTen *larger, const BaseTen *smal
     while (difference->used < count) {
         difference->digitBytes[difference->used++] = 0;
     }
-
     /* Subtract from the right. `shift` is how many places `smaller` starts further right. */
     first = difference->digitBytes;
     to = first + count;
@@ -74,10 +72,9 @@ void __minus_dec(BaseTen *difference, const BaseTen *larger, const BaseTen *smal
         }
         *to -= *from;
     }
-
-    /* Digits of `smaller` may be left over. One more is taken away if the first of them is below 5,
-     * or if they are exactly 5 and the last digit so far is odd. In the first case the library takes it
-     * from the place under the first digit of `smaller`, not from the last place. */
+    /* Digits of `smaller` may be left over. One more is taken away if the first of them is below
+ * 5, or if they are exactly 5 and the last digit so far is odd. In the first case the library
+ * takes it from the place under the first digit of `smaller`, not from the last place. */
     used = cut - subtrahend;
     if (used < smaller->used) {
         borrow = 0;
@@ -110,7 +107,6 @@ void __minus_dec(BaseTen *difference, const BaseTen *larger, const BaseTen *smal
             (*to)--;
         }
     }
-
 trim:
     /* Drop the zeros in front, then those at the end. */
     lead = first;

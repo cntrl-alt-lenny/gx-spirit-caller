@@ -1,7 +1,7 @@
 /* func_ov002_021c9dac: bail if Ov002_CountActiveCards(0x135D) fires, else report
  * Ov002_SlotHasEffect(player, 11, 0x1A1B) clear. */
-extern int Ov002_CountActiveCards(int code);
-extern int Ov002_SlotHasEffect(int player, int kind, int code);
+extern int Ov002_CountActiveCards(int id);
+extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 
 int func_ov002_021c9dac(int player) {
     if (Ov002_CountActiveCards(0x135D) != 0)

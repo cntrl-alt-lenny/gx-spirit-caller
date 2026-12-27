@@ -1,4 +1,5 @@
-extern unsigned int func_0209492c(unsigned char *start, unsigned char *src, unsigned int size, unsigned short *offset);
+extern unsigned int func_0209492c(unsigned char *begin, unsigned char *pos, unsigned int left,
+        unsigned short *outDistance);
 
 unsigned int func_02094a30(unsigned char *src, unsigned int size, unsigned char *dst) {
     unsigned char *start = src;

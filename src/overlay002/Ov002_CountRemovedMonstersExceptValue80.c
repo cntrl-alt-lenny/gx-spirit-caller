@@ -9,7 +9,7 @@ typedef struct {
 
 extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf188[];
-extern u32 Card_IsMonster(u32 a);
+extern u32 Card_IsMonster(u32 id);
 
 s32 Ov002_CountRemovedMonstersExceptValue80(u32 a)
 {

@@ -18,14 +18,14 @@
 
 #include <nitro/mi.h>
 
-typedef void *(*fn_02032e38_t)(void *a, int b);
+typedef void *(*fn_02032e38_t)(int a, int b);
 
 typedef struct {
     char            _pad[0xebc];
     fn_02032e38_t   fn;          /* +0xebc */
 } ctx_02032e38_t;
 
-void *func_02032e38(ctx_02032e38_t *ctx, void *arg1, int arg2) {
+void *func_02032e38(ctx_02032e38_t *ctx, int arg1, int arg2) {
     void *r = ctx->fn(arg1, arg2);
     if (r != 0) {
         MI_CpuFill8(r, 0, arg1);

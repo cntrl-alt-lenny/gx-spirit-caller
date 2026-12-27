@@ -3,11 +3,11 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 extern u16 gVramBankState[];
-void GX_SetBankForOBJ(int v)
-{
-    gVramBankState[0] = ~v & (gVramBankState[0] | gVramBankState[2]);
-    gVramBankState[2] = v;
-    switch (v) {
+
+void GX_SetBankForOBJ(int banks) {
+    gVramBankState[0] = ~banks & (gVramBankState[0] | gVramBankState[2]);
+    gVramBankState[2] = banks;
+    switch (banks) {
     case 0:
         break;
     case 3:
@@ -40,7 +40,3 @@ void GX_SetBankForOBJ(int v)
     }
     GX_VRAMCNT_SetLCDC_(gVramBankState[0]);
 }
-
-
-
-

@@ -2,7 +2,7 @@
 
 extern unsigned short data_021a65f0;
 extern int data_021a65f4[2];
-extern void func_02092f9c(int);
+extern void func_02092f9c(int bit);
 
 void OS_InitAlarm(void) {
     unsigned short *p = &data_021a65f0;

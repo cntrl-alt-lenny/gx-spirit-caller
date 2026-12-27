@@ -2,13 +2,13 @@ struct Func02062468Target {
     char pad[12]; int f12; int f16; int f20; int f24; int f28; int f32; int f36;
 };
 struct S0206238c;
-extern int func_0206238c(struct S0206238c *a, int b, int c, int *d);
-extern int func_02062468(int arg0, struct Func02062468Target **pp, unsigned address, unsigned short port);
-extern int func_02064dfc(const char *, unsigned *, unsigned short *);
-extern void func_020627a8(int a0);
+extern int func_0206238c(struct S0206238c *a, char *b, int c, int *d);
+extern int func_02062468(void *arg0, struct Func02062468Target **pp, unsigned address, unsigned short port);
+extern int func_02064dfc(const char *name, unsigned *addr_out, unsigned short *port_out);
+extern void func_020627a8(void *a0);
 extern void func_02064790(void *self);
-extern void func_02055324(void *p);
-int func_02062600(int a, struct Func02062468Target **out, const char *name, int b, int c, int d, int *e, int wait) {
+extern void func_02055324(unsigned int p);
+int func_02062600(void *a, struct Func02062468Target **out, const char *name, char *b, int c, int d, int *e, int wait) {
     struct Func02062468Target *p;
     unsigned word;
     unsigned short n;
@@ -32,7 +32,7 @@ int func_02062600(int a, struct Func02062468Target **out, const char *name, int 
     do {
         func_020627a8(a);
         done = p->f12 >= 5;
-        if (!done) func_02055324((void *)1);
+        if (!done) func_02055324(1);
     } while (!done);
     p->f36--;
     if (p->f12 == 5) *out = p;

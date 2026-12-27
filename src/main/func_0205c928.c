@@ -4,10 +4,10 @@
  *   func_02055170(p); func_02055128(p)
  */
 
-extern int func_02055128(void *p);
-extern int func_02055170(void *p);
-extern int func_020551b8(void *p, int mask);
-extern int func_02055204(void *p, int mask);
+extern int func_02055128(void *sock);
+extern int func_02055170(void *sock);
+extern int func_020551b8(void *sock, int size);
+extern int func_02055204(void *sock, int size);
 
 void func_0205c928(void *p) {
     func_02055204(p, 0x4000);

@@ -4,8 +4,8 @@
  * and swaps sbox[j]/sbox[idx]. Finally derives 5 extra bytes at
  * sbox[0x100..0x104] from early sbox entries. */
 extern void func_02067a4c(unsigned char *);
-extern int func_02067a94(unsigned char *sbox, int j, unsigned char *key,
-                          unsigned int keylen, unsigned char *out8, int *outc);
+extern int func_02067a94(unsigned char *table, int limit, unsigned char *key,
+                          unsigned int length, unsigned char *state, int *index);
 
 void func_02067984(unsigned char *sbox, unsigned char *key, unsigned int keylen) {
     int i;

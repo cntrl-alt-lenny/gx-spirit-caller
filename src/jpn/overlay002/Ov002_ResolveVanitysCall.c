@@ -21,10 +21,10 @@ struct Self0223aa68 {
 };
 
 extern struct Slot0223aa68 data_ov002_022ce4a8[];
-extern int IsValue12D3Or147E(int a0);
-extern void func_ov002_021d8814(int player, int idx, int value);
+extern int IsValue12D3Or147E(int card);
+extern void func_ov002_021d8814(int player, int area, int copy);
 extern int func_ov002_021de4a8(int arg0, int arg1, int arg2);
-extern void func_ov002_0226b04c(int arg0, int arg1);
+extern void Ov002_RequestVanitysCallNegation(int player, int linkCount);
 
 int Ov002_ResolveVanitysCall(struct Self0223aa68 *self) {
     int i = CE288->f_484 - 1;
@@ -44,6 +44,6 @@ int Ov002_ResolveVanitysCall(struct Self0223aa68 *self) {
             s--;
         } while (--i >= 0);
     }
-    func_ov002_0226b04c(1 - self->b0, CE288->f_484);
+    Ov002_RequestVanitysCallNegation(1 - self->b0, CE288->f_484);
     return 0;
 }

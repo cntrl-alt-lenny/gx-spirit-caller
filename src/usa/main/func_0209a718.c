@@ -6,9 +6,10 @@
  *     bx ip
  */
 
-extern void PMi_DeleteList(void *data, int arg);
-extern char data_021a82f8[];
+struct node;
+extern void PMi_DeleteList(struct node **head, struct node *node);
+extern struct node *data_021a82f8;
 
-void func_0209a718(int arg) {
-    PMi_DeleteList(data_021a82f8, arg);
+void func_0209a718(struct node *arg) {
+    PMi_DeleteList(&data_021a82f8, arg);
 }

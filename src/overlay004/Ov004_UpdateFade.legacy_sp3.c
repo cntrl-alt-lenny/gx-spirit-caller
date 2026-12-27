@@ -10,7 +10,7 @@ typedef struct {
 extern const UiFadeFlags gOv004_FadeFlags;
 extern const UiFadeLevels gOv004_FadeEndLevels;
 
-extern int FX_DivS32(int dividend, int divisor);
+extern int FX_DivS32(int numer, int denom);
 
 /* Advances a fade by one frame, and ends it. */
 void Ov004_UpdateFade(UiTask *task, void *arg) {

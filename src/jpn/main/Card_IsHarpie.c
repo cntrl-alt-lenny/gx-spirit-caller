@@ -1,15 +1,17 @@
-int Card_IsHarpie(int a0) {
-    switch (a0) {
-    case 0xfe4:
-    case 0xfe5:
-    case 0x1128:
-    case 0x1246:
-    case 0x1477:
-    case 0x181f:
-    case 0x182a:
-    case 0x182b:
-    case 0x182c:
-    case 0x183f:
+#include "game/card_ids.h"
+
+int Card_IsHarpie(int id) {
+    switch (id) {
+    case HARPIE_LADY:
+    case HARPIE_LADY_SISTERS:
+    case 4392:
+    case 4678:
+    case 5239:
+    case 6175:
+    case 6186:
+    case 6187:
+    case HARPIE_LADY_3:
+    case HARPIES_HUNTING_GROUND:
         return 1;
     }
     return 0;

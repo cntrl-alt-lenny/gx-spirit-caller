@@ -6,7 +6,7 @@ extern char data_ov002_022cf0c4[];
 extern char data_ov002_022cf0c2[];
 extern char data_ov002_022ce1a8[];
 extern struct entry data_ov002_022ce7a4[];
-extern int func_ov002_021c1e10(struct self_t *, int, int);
+extern int func_ov002_021c1e10(struct self_t *card, int side, int slot);
 int Ov002_FitsSlotShadowOfEyes(struct self_t *self, int player, int idx) {
     int row = (player & 1) * 0x868;
     int col = idx * 20;

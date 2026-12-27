@@ -7,7 +7,7 @@
  *     pop
  */
 extern int data_020ffaf4;
-extern int func_02054ad0(int n);
+extern int func_02054ad0(int seed);
 
 int func_02054aa8(void) {
     return data_020ffaf4 = func_02054ad0(data_020ffaf4);

@@ -40,12 +40,12 @@ The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
 
 - **See:** an old draft or ledger row for `.legacy_sp3.c` that has the right
   length but loads and stores a few values in another order or in other
-  registers. In `func_0203cd38` the target reads one configuration byte at a
+  registers. In `DwcAp_InitConnection` the target reads one configuration byte at a
   time and sp3 reads two before it stores the first.
 - **Cause:** the patch level. The tier used 1.2/sp3 until December 2026. 1.2/sp4
   gives the same object, relocations included, for all 1,469 `.legacy_sp3.c`
   files of the three regions, and it also matches `NNSi_G3dFuncSbc_NODEMIX`,
-  `func_0204757c` and `func_0203cd38`, which are not exact on sp3.
+  `Dwc_InitSession` and `DwcAp_InitConnection`, which are not exact on sp3.
 - **Do:** compile a draft that was stuck on sp3 again before you change it.
 - **Tier:** 1.2/sp4.
 - **Source:** `LEGACY_SP3_MWCC_VERSION` in `tools/configure.py`.
@@ -84,7 +84,7 @@ The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
 
 - **See:** a one-step (`pop {..., pc}`) function that is right except for one to
   eight extra words. Where the target stores several registers with one `stm`,
-  ours stores the last register on its own: `func_02003400` has
+  ours stores the last register on its own: `Text_DrawOwnGlyph` has
   `stm sp, {r0, r2, lr}`, and sp1p5 gives `stm sp, {r0, r2}` and
   `str lr, [sp, #8]`. Functions with 64-bit arithmetic come out seven or eight
   words too long.
@@ -104,7 +104,7 @@ The suffix `.legacy_sp3` is historical: that tier used 1.2/sp3 until December
   same 10,248 files, the ten functions and the drafts), so nothing yet tells
   the two apart; sp1p2 was taken as the one nearer the default.
 - **Source:** the `.sp1p2.c` files, for example
-  `src/main/func_02003400.sp1p2.c` and
+  `src/main/Text_DrawOwnGlyph.sp1p2.c` and
   `src/overlay002/func_ov002_0229f9a4.sp1p2.c`.
 
 ## Reading objdiff
@@ -186,12 +186,12 @@ other compared public projects. The last column names a function that shows it.
 | An address is loaded again inside a loop | It is a local pointer to the table that got no register | `func_0201eaa0` |
 | Constants stay inside a loop (1.2) | More than one block enters the loop, or it is not entered directly | `func_0205cbb8` |
 | Constants have left a loop that should keep them | A call in the loop passes an address as `int`. Declare the parameter as a pointer | `func_0205cbb8` |
-| Two loads keep their source order against the scheduler | Both are `volatile` | `func_0204f0a8` |
+| Two loads keep their source order against the scheduler | Both are `volatile` | `DwcMatch_QueryServers` |
 | An address is split into two parts | The parts show the real structure inside the structure | `func_02032998` |
 | The right side of a sum comes first (1.2) | That is the compiler's order of evaluation | `GetCharIndex1D` |
 | Load, store, load, store before a call | The arguments are separate | `func_0205cbb8`, call of `func_0205fd94` |
 | Load, load, store, store before a call | A structure is copied or passed by value | `func_0205cbb8`, `callback` |
-| A test whose result is not used | An `if` whose body was compiled out | `func_020186b0`, `func_ov002_022b3434` |
+| A test whose result is not used | An `if` whose body was compiled out | `Story_HandleChapter45`, `func_ov002_022b3434` |
 | One instruction that C cannot express, such as `clz` | A one-line inline helper in the original, not a function in assembly. Whether we write such helpers is not decided | `NNS_G2dCharCanvasInitForOBJ1D` |
 
 ## Source shape
@@ -227,7 +227,7 @@ other compared public projects. The last column names a function that shows it.
 - **Cause:** common-subexpression elimination, even with no aliasing. It does
   not merge two reads if only one of them goes through a pointer to `const`.
 - **Do:** for one field read twice in a row, read it once through a `const`
-  pointer, as a small inline accessor does: `getIndex` in `func_02035954`.
+  pointer, as a small inline accessor does: `getIndex` in `Sound_UpdatePlayback`.
   Without the `const` there, one load is gone. If the original repeats the load
   in several functions, make that one struct member `volatile`, not the whole
   struct or pointer (`mode` in `func_02045d0c`). Re-reading through an output

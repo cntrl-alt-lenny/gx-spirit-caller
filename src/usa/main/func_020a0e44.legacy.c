@@ -6,7 +6,7 @@ typedef unsigned short u16;
 extern unsigned char *gMbWork;
 extern u8 data_02102600;
 extern void func_02094688(const void *, void *, unsigned int);
-extern void *func_020a5b8c(void *, void *);
+extern void *func_020a5b8c(void *src, void *dst);
 extern int func_020a2bc8(int a, int b, int c);
 int func_020a0e44(int unused0) {
     s8 chosen = -1;

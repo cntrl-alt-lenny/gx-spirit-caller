@@ -6,16 +6,16 @@ struct Stats { int pad[5]; int a,b; int tail[4]; };
 extern struct State data_ov002_022ce1a8;
 
 extern int data_ov002_022cd664[];
-extern void func_ov002_0226af00(int arg0, unsigned short arg1, int arg2);
-extern void Ov002_ComputeCardStats(int,int,struct Stats *);
-extern int func_ov002_021ae434(int,int,int,int,int,int);
+extern void Ov002_RequestTributeChoice(int player, unsigned short excludedLocation, int options);
+extern void Ov002_ComputeCardStats(int player,int slot,struct Stats *ctx);
+extern int Ov002_AskFromFourOptions(int text,int first,int second,int third,int fourth,int flags);
 extern void func_ov002_021dea38(int a,int b);
-extern void func_ov002_0226afe0(int arg0,int arg1,int arg2);
+extern void Ov002_RequestShowSelection(int player,int effectId,int selection);
 int Ov002_StartMystikWok(struct Obj *self) {
     struct Stats stats;
     switch(data_ov002_022ce1a8.step) {
     case 0:
-        func_ov002_0226af00(self->side,65535,0);
+        Ov002_RequestTributeChoice(self->side,65535,0);
         data_ov002_022ce1a8.step++;
         return 0;
     case 1:
@@ -25,7 +25,7 @@ int Ov002_StartMystikWok(struct Obj *self) {
         if(data_ov002_022cd664[self->side] == 1) {
             data_ov002_022cf08c.dialogResult = self->a < self->b ? 1 : 0;
         } else {
-            func_ov002_021ae434(129,408,409,0,0,15);
+            Ov002_AskFromFourOptions(129,408,409,0,0,15);
         }
         data_ov002_022ce1a8.step++;
         return 0;
@@ -38,7 +38,7 @@ int Ov002_StartMystikWok(struct Obj *self) {
         case 0: self->result=self->a; break;
         case 1: self->result=self->b; break;
         }
-        func_ov002_0226afe0(1-self->side,self->id,data_ov002_022cf08c.dialogResult);
+        Ov002_RequestShowSelection(1-self->side,self->id,data_ov002_022cf08c.dialogResult);
         data_ov002_022ce1a8.step++;
         return 0;
     default: return 1;

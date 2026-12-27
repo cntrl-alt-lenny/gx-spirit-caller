@@ -4,8 +4,8 @@ struct Slot { u16 side:1; u16 kind:4; u16 number:9; u16 state:2; };
 struct Node { u16 id; u16 side:1; u16 row:5; u16 rest:10; u16 pad4:6; u16 number:9; u16 rest4:1; struct { u16 lo:8; u16 hi:8; } count; struct Slot slots[5]; u16 start; };
 
 extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
-extern void Ov002_ComputeCardStats(int side, int row, int *out);
-extern void Ov002_QueueSetSlotCounter(int flag, int arg1, int arg2);
+extern void Ov002_ComputeCardStats(int player, int slot, int *ctx);
+extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
 int Ov002_ResolveCopycat(struct Node *self) {
  int pair;
  int info[11];

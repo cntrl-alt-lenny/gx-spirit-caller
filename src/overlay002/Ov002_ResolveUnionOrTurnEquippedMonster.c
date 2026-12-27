@@ -1,0 +1,24 @@
+#include "game/ov002_effect_steps.h"
+
+extern int Ov002_GetEquippedSlot(int player, int slot);
+extern int Ov002_TryChangePosition(Ov002Effect *self, int player, int idx, int, int);
+extern int func_ov002_02226268(void *effect, int);
+
+int Ov002_ResolveUnionOrTurnEquippedMonster(Ov002Effect *effect, int previous) {
+    int player, idx, result;
+    Ov002CardWord *slot;
+
+    if (effect->targets[2] == 2) {
+        player = effect->player;
+        idx = effect->slot;
+        slot = &SLOT(player, idx).card;
+        if (effect->copy != COPY_AT(slot)) {
+            return 0;
+        }
+        result = Ov002_GetEquippedSlot(player, idx);
+        Ov002_TryChangePosition(effect, result & 0xff, (((unsigned short)result) >> 8) & 0xff, 0,
+                0);
+        return 0;
+    }
+    return func_ov002_02226268(effect, previous);
+}

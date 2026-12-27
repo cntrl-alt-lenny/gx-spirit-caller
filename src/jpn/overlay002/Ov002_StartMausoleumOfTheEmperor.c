@@ -9,9 +9,9 @@ typedef struct { char pad[0x5b4]; int state; } State;
 extern State data_ov002_022ce1a8;
 
 extern int data_ov002_022cd664[];
-extern int func_ov002_021ae62c(int a,int b,int c,int d,int e);
-extern void Ov002_QueueLoseLifePointsAsCost(int arg0,int arg1);
-extern int func_ov002_0226ea6c(int a,int b,int c,int d);
+extern int func_ov002_021ae62c(int text,int secondText,int minimum,int maximum,int step);
+extern void Ov002_QueueLoseLifePointsAsCost(int player,int amount);
+extern int Ov002_GetNormalSummonOrSetMaskByMode(int player,int copy,int mode,int option);
 int Ov002_StartMausoleumOfTheEmperor(Self *p) {
  int side = p->side ^ p->flip;
  unsigned int i;
@@ -29,7 +29,7 @@ int Ov002_StartMausoleumOfTheEmperor(Self *p) {
    if(i<player->handCount) {
    entry=player->hand;
    do {
-    if(func_ov002_0226ea6c(side,entry->player + entry->index * 2,1,level)) {
+    if(Ov002_GetNormalSummonOrSetMaskByMode(side,entry->player + entry->index * 2,1,level)) {
      mask |= 1 << level;
      if(first==0) first=level;
      last=level;

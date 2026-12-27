@@ -20,12 +20,12 @@ extern int func_0208ce70(void);
 extern int func_0208ce5c(void);
 extern void func_0208b008(int,int,int);
 extern void G2x_SetBGyAffine_(u32,const struct Mtx22 *,fx32,fx32,fx32,fx32);
-extern void func_ov002_022b2ef8(char *,int);
+extern void Ov002_SetDuelStatusVisible(char *,int);
 extern char data_ov002_022cbe90[],data_ov002_022cbeac[],data_ov002_022cbec8[],data_ov002_022cbee0[];
 extern char data_ov002_022d0ed4[],data_ov002_022d0ef4[],data_ov002_022d1a18[];
 #define H(a) (*(volatile unsigned short *)(a))
 #define W(a) (*(volatile unsigned int *)(a))
-void func_ov002_022a50d0(int *p) {
+void Ov002_UpdateDuelNotice(int *p) {
  void *file;
  int height=0;
  int sub=0;
@@ -109,7 +109,7 @@ void func_ov002_022a50d0(int *p) {
    W(0x04001000)=(W(0x04001000)&~0x1f00)|((planes&~4)<<8);
    H(0x04001050)=0;
   }
-  func_ov002_022b2ef8(data_ov002_022d1a18,1);
+  Ov002_SetDuelStatusVisible(data_ov002_022d1a18,1);
   p[0]=0;
   break;
  }

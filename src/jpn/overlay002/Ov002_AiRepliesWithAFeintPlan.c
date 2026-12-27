@@ -1,24 +1,20 @@
-typedef unsigned short u16;
+#include "../game/ov002_ai.h"
 
-struct Self {
-    u16 f_0;
-    u16 bit0 : 1;
-    u16 : 5;
-    u16 kind : 6;
-    u16 : 4;
-};
+extern int Ov002_CountMonstersByFaceAndPosition(int side, int, int);
+extern int Ov002_CountMonsters(int);
 
-extern int Ov002_CountMonstersByFaceAndPosition(int x, int a, int b);
-extern int Ov002_CountMonsters(int x);
+int Ov002_AiRepliesWithAFeintPlan(Ov002Effect *effect) {
+    int setDefenders;
 
-int Ov002_AiRepliesWithAFeintPlan(struct Self *self) {
-    int r;
-    if (self->kind != 3)
+    if (effect->event != 3) {
         return 0;
-    r = Ov002_CountMonstersByFaceAndPosition(self->bit0, 0, 1);
-    if (r == 0)
+    }
+    setDefenders = Ov002_CountMonstersByFaceAndPosition(effect->player, 0, 1);
+    if (setDefenders == 0) {
         return 0;
-    if (r != Ov002_CountMonsters(self->bit0))
+    }
+    if (setDefenders != Ov002_CountMonsters(effect->player)) {
         return 0;
-    return Ov002_CountMonstersByFaceAndPosition(1 - self->bit0, 1, 0) > 0;
+    }
+    return Ov002_CountMonstersByFaceAndPosition(1 - effect->player, 1, 0) > 0;
 }

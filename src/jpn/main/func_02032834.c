@@ -16,15 +16,15 @@ typedef struct {
     char pad2[0x14];
     void (*callback)(int, int, int, int, int);
 } Context;
-extern void *func_0203347c(obj_020334cc_t *o);
-extern int func_02033814(obj_02033864_t *o);
+extern void *Wifi_CaptureError(obj_020334cc_t *o);
+extern int Wifi_EndMatch(obj_02033864_t *o);
 extern int func_02032d04(int arg);
 extern int func_02046a74(void);
 extern int func_02051a10(void);
 extern int func_02051e4c(void);
 void func_02032834(int a, int b, int c, int d, int e, Context *o) {
-    if (func_0203347c((obj_020334cc_t *)o) != 0) return;
-    if (b == 0 && c != 0) func_02033814((obj_02033864_t *)o);
+    if (Wifi_CaptureError((obj_020334cc_t *)o) != 0) return;
+    if (b == 0 && c != 0) Wifi_EndMatch((obj_02033864_t *)o);
     if (func_02046a74() == 1) {
         if (func_02051a10() != 2 || (o->flags & 0x10000)) {
             o->flags &= ~0x2000;
@@ -35,7 +35,7 @@ void func_02032834(int a, int b, int c, int d, int e, Context *o) {
             func_02051e4c();
         }
         if (func_02051a10() == 2 && (o->flags & 0x40000)) {
-            func_02033814((obj_02033864_t *)o);
+            Wifi_EndMatch((obj_02033864_t *)o);
             o->flags |= 0x20000;
         }
     } else {

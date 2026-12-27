@@ -1,19 +1,17 @@
-/* func_ov002_022814f0: membership predicate -- returns 1 if id is one
- * of 9 specific card/kind ids, else 0. No calls (leaf function); the
- * original's compare-chain is a binary-search tree over the sorted
- * id set, reproduced directly by a plain switch (C-45 lever). */
+#include "game/ov002_ai.h"
+#include "game/ov002_decision_cards.h"
 
 int func_ov002_022814f0(int id) {
     switch (id) {
-    case 0x10a6:
-    case 0x1281:
-    case 0x1284:
-    case 0x129a:
-    case 0x1310:
-    case 0x14a4:
-    case 0x1639:
-    case 0x1657:
-    case 0x172c:
+    case D_D_WARRIOR:
+    case RELINQUISHED:
+    case THOUSAND_EYES_RESTRICT:
+    case REFLECT_BOUNDER:
+    case WALL_OF_ILLUSION:
+    case AMAZONESS_SWORDS_WOMAN:
+    case METAL_FIEND_TOKEN:
+    case D_D_WARRIOR_LADY:
+    case D_D_ASSAILANT:
         return 1;
     default:
         return 0;

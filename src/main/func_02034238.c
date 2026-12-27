@@ -1,17 +1,17 @@
 /* func_02034238 — guarded calls then clear a global */
 
-extern int  func_02034184(void);
+extern void *Wifi_GetLinkTask(void);
 extern int  func_02046ae0(void);
 extern void *func_0203268c(void);
-extern int func_02033864(void *);
+extern int Wifi_EndMatch(void *);
 extern int  data_0219b2dc;
 
 void func_02034238(void)
 {
-    if (!func_02034184())
+    if (!Wifi_GetLinkTask())
         return;
     if (func_02046ae0() > 1) {
-        func_02033864(func_0203268c());
+        Wifi_EndMatch(func_0203268c());
     }
     data_0219b2dc = 0;
 }

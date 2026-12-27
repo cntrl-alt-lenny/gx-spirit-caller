@@ -1,54 +1,87 @@
+/* Each even school level adds a pack. The switch falls through to include earlier levels. */
+#include "game/save_io.h"
+
 typedef struct {
     char pad[0x62];
-    unsigned short value;
-} State_020097f0;
-typedef struct {
-    char pad[0x938];
-    unsigned int value;
-} Work_020097f0;
-extern State_020097f0 data_0210593c;
-extern Work_020097f0 gSaveState;
-extern int func_0201a3ec(void);
-extern int func_0201a498(void);
+    unsigned short level;
+} PlayerLevel;
 
-unsigned int PackShop_GetPacksOnSale(void)
-{
-    unsigned int flags = 0;
+extern PlayerLevel data_0210593c;
+extern int SysWork_CheckFirstShip(void);
+extern int SysWork_CheckSecondShip(void);
+
+unsigned int PackShop_GetPacksOnSale(void) {
+    unsigned int onSale = 0;
     int i;
-    int n;
+    int level;
+
     for (i = 0; i < 4; i++) {
-        flags |= 1 << i;
+        onSale |= 1 << i;
     }
-    n = data_0210593c.value;
-    if (n > 28) n = 28;
-    if (n % 2 != 0) n--;
-    switch (n) {
-    case 28: flags |= 0x2000000;
-    case 26: flags |= 0x1000000;
-    case 24: flags |= 0x800000;
-    case 22: flags |= 0x400000;
-    case 20: flags |= 0x200000;
-    case 18: flags |= 0x80000;
-    case 16: flags |= 0x20000;
-    case 14: flags |= 0x4000;
-    case 12: flags |= 0x1000;
-    case 10: flags |= 0x400;
-    case 8: flags |= 0x200;
-    case 6: flags |= 0x100;
-    case 4: flags |= 0x40;
-    case 2: flags |= 0x10;
+    level = data_0210593c.level;
+    if (level > 28) {
+        level = 28;
     }
-    if (gSaveState.value >= 7) flags |= 0x80;
-    if (gSaveState.value >= 24) flags |= 0x800;
-    if (gSaveState.value >= 40) flags |= 0x40000;
-    if (gSaveState.value >= 45) flags |= 0x100000;
-    if (func_0201a3ec()) {
-        if (gSaveState.value >= 11) flags |= 0x20;
-        if (gSaveState.value >= 18) flags |= 0x8000;
+    if (level % 2 != 0) {
+        level--;
     }
-    if (func_0201a498()) {
-        if (gSaveState.value >= 24) flags |= 0x2000;
-        if (gSaveState.value >= 32) flags |= 0x10000;
+    switch (level) {
+    case 28:
+        onSale |= 0x2000000;
+    case 26:
+        onSale |= 0x1000000;
+    case 24:
+        onSale |= 0x800000;
+    case 22:
+        onSale |= 0x400000;
+    case 20:
+        onSale |= 0x200000;
+    case 18:
+        onSale |= 0x80000;
+    case 16:
+        onSale |= 0x20000;
+    case 14:
+        onSale |= 0x4000;
+    case 12:
+        onSale |= 0x1000;
+    case 10:
+        onSale |= 0x400;
+    case 8:
+        onSale |= 0x200;
+    case 6:
+        onSale |= 0x100;
+    case 4:
+        onSale |= 0x40;
+    case 2:
+        onSale |= 0x10;
     }
-    return flags;
+    if (gSaveState.data.chapter >= 7) {
+        onSale |= 0x80;
+    }
+    if (gSaveState.data.chapter >= 24) {
+        onSale |= 0x800;
+    }
+    if (gSaveState.data.chapter >= 40) {
+        onSale |= 0x40000;
+    }
+    if (gSaveState.data.chapter >= 45) {
+        onSale |= 0x100000;
+    }
+    if (SysWork_CheckFirstShip()) {
+        if (gSaveState.data.chapter >= 11) {
+            onSale |= 0x20;
+        }
+        if (gSaveState.data.chapter >= 18) {
+            onSale |= 0x8000;
+        }
+    }
+    if (SysWork_CheckSecondShip()) {
+        if (gSaveState.data.chapter >= 24) {
+            onSale |= 0x2000;
+        }
+        if (gSaveState.data.chapter >= 32) {
+            onSale |= 0x10000;
+        }
+    }
+    return onSale;
 }

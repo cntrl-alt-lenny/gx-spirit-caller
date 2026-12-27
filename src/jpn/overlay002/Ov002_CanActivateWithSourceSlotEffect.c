@@ -1,0 +1,5 @@
+#include "../game/ov002_effect_steps.h"
+
+int Ov002_CanActivateWithSourceSlotEffect(Ov002Effect *effect, int unusedContext) {
+    return Ov002_SlotHasEffect(effect->player, effect->slot, effect->id) != 0;
+}

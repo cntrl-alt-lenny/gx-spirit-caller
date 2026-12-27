@@ -9,12 +9,12 @@ int Ov006_OpenListPage(ListPage *page) {
     Script_Start(page->script = Script_Open(data_020f8c60));
 
     page->noPath[0] = 0;
-    Script_SetPath(0, (int)page->noPath);
+    Script_SetPath(0, page->noPath);
 
     path = page->cardPaths[0];
     for (i = 0; i < LIST_ROWS * LIST_COLUMNS; i++) {
         *path = 0;
-        Script_SetPath(i + 1, (int)path);
+        Script_SetPath(i + 1, path);
         path += sizeof(page->cardPaths[0]);
     }
 

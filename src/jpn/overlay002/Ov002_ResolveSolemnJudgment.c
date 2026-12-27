@@ -14,7 +14,7 @@ struct Self02216e9cArg {
     u16 _pad15 : 1;
 };
 
-extern void func_ov002_021d8814(int player, int idx, int value);
+extern void func_ov002_021d8814(int player, int area, int copy);
 extern int func_ov002_021de4a8(int arg0, int arg1, int arg2);
 
 int Ov002_ResolveSolemnJudgment(int arg0, struct Self02216e9cArg *self) {
@@ -30,7 +30,7 @@ int Ov002_ResolveSolemnJudgment(int arg0, struct Self02216e9cArg *self) {
     func_ov002_021de4a8(arg0, self->b0, self->idx5);
     goto ret0;
 null_case:
-    return func_ov002_02216e4c((void *)arg0);
+    return Ov002_ResolveNegateAndDestroySummon((void *)arg0);
 ret0:
     return 0;
 }

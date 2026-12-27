@@ -1,4 +1,3 @@
-/* JPN: the friends and count are at 0xe74 and 0xea4, eight bytes earlier than in EUR. */
 #include "ov004_wifi_task.h"
 
 /* Watches the friends while the player looks at the list. */

@@ -8,7 +8,7 @@
  *     lsl   r0, r0, #0x1f ; lsr r0, r0, #0x1f   ; bit0
  *     bl    Ov002_CountFaceUpMonstersWhere
  *     cmp r0, #0x0 ; moveq r0, #0x0 ; popeq {r3, r4, r5, pc}
- *     mov r0, r5 ; mov r1, r4 ; bl func_ov002_022016bc
+ *     mov r0, r5 ; mov r1, r4 ; bl Ov002_CanActivateOnOpposingAttack
  *     pop   {r3, r4, r5, pc}
  */
 
@@ -20,11 +20,11 @@ struct S02203db4 {
     u16 rest : 15;
 };
 
-extern int Card_IsAmazoness(int arg0);
-extern int Ov002_CountFaceUpMonstersWhere(int bit, void *fn);
-extern int func_ov002_022016bc(struct S02203db4 *self, int arg);
+extern int Card_IsAmazoness(int id);
+extern int Ov002_CountFaceUpMonstersWhere(int player, void *fn);
+extern int Ov002_CanActivateOnOpposingAttack(struct S02203db4 *effect, int arg);
 
 int Ov002_CanActivateAmazonessArchers(struct S02203db4 *self, int arg) {
     if (Ov002_CountFaceUpMonstersWhere(self->bit0, (void *)Card_IsAmazoness) == 0) return 0;
-    return func_ov002_022016bc(self, arg);
+    return Ov002_CanActivateOnOpposingAttack(self, arg);
 }

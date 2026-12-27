@@ -1,36 +1,20 @@
-typedef struct {
-    char pad[0x38];
-    void *seed;
-} State_02009dec;
+#include "../game/scene2d.h"
 
-extern State_02009dec gSharedState;
-typedef struct {
-    unsigned char kind;
-    unsigned char value;
-    unsigned char increment;
-    char pad[0x19];
-} Entry_02009dec;
-
-typedef struct {
-    char pad[0x156c];
-    Entry_02009dec entries[26];
-} Table_02009dec;
-
-extern Table_02009dec gSave;
-extern void func_020a985c(void *p);
-extern int func_020a9828(void);
+extern void func_020a985c(u32 seed); /* seed the generator with the frame number */
+extern int func_020a9828(void); /* next random value, 0 to 32767 */
 
 void PackShop_PlanDelivery(void) {
     int i;
     int threshold;
 
-    func_020a985c(gSharedState.seed);
+    func_020a985c(gSharedState.frame);
     for (i = 0; i < 26; i++) {
-        int kind = gSave.entries[i].kind;
-        if (kind == 0) {
+        int state = gSave.packs[i].state;
+
+        if (state == 0) {
             continue;
         }
-        switch (kind) {
+        switch (state) {
         default:
             threshold = 15;
             break;
@@ -42,8 +26,8 @@ void PackShop_PlanDelivery(void) {
             threshold = 25;
             break;
         }
-        if (gSave.entries[i].value < threshold) {
-            gSave.entries[i].increment = func_020a9828() % 21 + 20;
+        if (gSave.packs[i].stock < threshold) {
+            gSave.packs[i].delivery = func_020a9828() % 21 + 20;
         }
     }
 }

@@ -1,7 +1,7 @@
 #include <nitro/os_sync.h>
 
 extern void *data_0219d8f4;
-extern void func_0203fe28(void);
+extern void DwcAuth_RunWorker(void);
 
 void func_02040428(void) {
     OS_InitMutex((char *)data_0219d8f4 + 0x13d8);
@@ -11,6 +11,6 @@ void func_02040428(void) {
             return;
         }
     }
-    OS_CreateThread((char *)data_0219d8f4 + 0x1318, func_0203fe28, &data_0219d8f4, (char *)data_0219d8f4 + 0x1000, 0x1000, 0x10);
+    OS_CreateThread((char *)data_0219d8f4 + 0x1318, DwcAuth_RunWorker, &data_0219d8f4, (char *)data_0219d8f4 + 0x1000, 0x1000, 0x10);
     OS_WakeupThreadDirect((char *)data_0219d8f4 + 0x1318);
 }

@@ -1,7 +1,8 @@
-/* Ov002_QueueCommand gets the flag from bit 0 of arg0 and the next low byte from bits 1 to 8. */
+#include "game/ov002_command_ids.h"
+
 #include "ov002_core.h"
-void Ov002_QueueAddSlotEffectForCopy(int arg0, int arg1, int arg2, u16 arg3) {
-    Ov002_QueueCommand((u16)(((arg0 & 1) ? 0x8000 : 0) | 54),
-                               (u16)((u8)(arg0 >> 1) | ((u8)arg2 << 8)),
-                               (u16)(arg1 | 0x8000), arg3);
+
+void Ov002_QueueAddSlotEffectForCopy(int copy, int effect, int kind, u16 value) {
+    Ov002_QueueCommand((u16)(((copy & 1) ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_ADD_SLOT_EFFECT),
+            (u16)((u8)(copy >> 1) | ((u8)kind << 8)), (u16)(effect | 0x8000), value);
 }

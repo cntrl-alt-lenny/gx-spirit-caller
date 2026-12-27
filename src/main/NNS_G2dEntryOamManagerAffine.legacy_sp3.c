@@ -5,6 +5,7 @@ typedef unsigned int u32;
 typedef struct {
     u16 from, to, current;
 } Area;
+
 typedef struct {
     int index;
     Area slots;
@@ -12,14 +13,17 @@ typedef struct {
     u16 id;
     int active;
 } State;
-typedef struct { u16 x, y, z, pad; } Entry;
+
+typedef struct {
+    u16 x, y, z, pad;
+} Entry;
+
 typedef struct {
     u16 slots[0x80];
     Entry attrs[0x80];
     u16 extra[0x20];
-} Bank;                     /* 0x540 bytes */
+} Bank; /* 0x540 bytes */
 extern Bank data_021a08f4[];
-
 /* How many entries are left between the cursor and the end of the area. */
 static inline u16 capacity(const Area *a) {
     u16 count;
@@ -29,10 +33,15 @@ static inline u16 capacity(const Area *a) {
 
     valid = 0;
     if (current <= to + 1) {
-        if (a->from <= (u32)to) valid = 1;
+        if (a->from <= (u32)to) {
+            valid = 1;
+        }
     }
-    if (valid) count = to - current + 1;
-    else count = 0;
+    if (valid) {
+        count = to - current + 1;
+    } else {
+        count = 0;
+    }
     return count;
 }
 
@@ -45,7 +54,9 @@ int NNS_G2dEntryOamManagerAffine(State *s, int *values) {
     u32 base;
     u16 *ptr;
 
-    if (!has_space(&s->extra, 1)) return 0xfffe;
+    if (!has_space(&s->extra, 1)) {
+        return 0xfffe;
+    }
     base = s->index;
     base *= 0x540;
     base += (u32)data_021a08f4;

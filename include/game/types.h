@@ -7,7 +7,7 @@
  * u32 as `unsigned long` and s32 as `signed long`, but every existing
  * ovNNN_core.h (000/002/006) independently typedefs u32 as
  * `unsigned int`, and multiple matched TUs (src/main/
- * SysWork_GetPointDistance.c, src/overlay002/func_ov002_0226ad5c.c)
+ * SysWork_GetPointDistance.c, src/overlay002/Ov002_RequestDiscard.c)
  * independently typedef s32 as `signed int` — same width as `long` on
  * this ARM32 target, but a distinct C type, so mwcc throws a hard
  * redefinition error the moment a TU sees both spellings. Matches the

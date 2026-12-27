@@ -1,12 +1,12 @@
 /* func_02046154: dispatch on (*arg).field_4 against three magic
  * constants; if any matches, early-return; else tail-call
- * func_02046494(3). sp3 routing (push {lr} + sub sp,#4 + pop {pc}).
+ * Dwc_CheckGpResult(3). sp3 routing (push {lr} + sub sp,#4 + pop {pc}).
  *
  *     ldr r1, [r1, #0x4]
  *     cmp r1, 0x603 -> return
  *     cmp r1, 0x901 -> return
  *     cmp r1, 0xb01 -> return
- *     mov r0, #3 ; bl func_02046494 ; return
+ *     mov r0, #3 ; bl Dwc_CheckGpResult ; return
  *
  * arg0 (r0) is unused by the body; arg1 (r1) is the struct ptr whose
  * word at +0x4 is tested. The three equality early-returns are a
@@ -17,12 +17,12 @@ typedef struct {
     int  field_4;       /* +0x4 */
 } obj_020461fc_t;
 
-extern int func_02046494(int v);
+extern int Dwc_CheckGpResult(int code);
 
 void func_02046154(int a, obj_020461fc_t *p) {
     (void)a;
     if (p->field_4 == 0x603) return;
     if (p->field_4 == 0x901) return;
     if (p->field_4 == 0xb01) return;
-    func_02046494(3);
+    Dwc_CheckGpResult(3);
 }

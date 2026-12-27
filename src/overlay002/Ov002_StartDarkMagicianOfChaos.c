@@ -1,10 +1,9 @@
-/* Ov002_StartDarkMagicianOfChaos: return -1 if 021ff500(arg0, arg1) fails, else forward
- * to 021f4a84. */
-extern int func_ov002_021ff500(void *arg0, int arg1);
-extern int func_ov002_021f4a84(void *arg0, int arg1);
+/* Return -1 if Ov002_CanActivateWithListableCard fails. */
+extern int Ov002_CanActivateWithListableCard(void *effect, int arg1);
+extern int Ov002_StartOptionalActivation(void *effect, int previous);
 
 int Ov002_StartDarkMagicianOfChaos(void *arg0, int arg1) {
-    if (func_ov002_021ff500(arg0, arg1) == 0)
+    if (Ov002_CanActivateWithListableCard(arg0, arg1) == 0)
         return -1;
-    return func_ov002_021f4a84(arg0, arg1);
+    return Ov002_StartOptionalActivation(arg0, arg1);
 }

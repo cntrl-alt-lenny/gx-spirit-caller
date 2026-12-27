@@ -1,4 +1,4 @@
-/* data_ov002_022ca3dc: the palette and the name of each kind of button; func_ov002_0229f41c reads the
+/* data_ov002_022ca3dc: the palette and the name of each kind of button; Ov002_DrawDialogButton reads the
  * palette. The last word has no name behind it: what it is for is not known. */
 typedef struct {
     int palette;

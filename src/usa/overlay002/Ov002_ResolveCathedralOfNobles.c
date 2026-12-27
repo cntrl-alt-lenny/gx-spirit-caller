@@ -1,30 +1,32 @@
+#include "game/ov002_choice_ids.h"
+
 struct Card { unsigned short id; unsigned short side : 1; unsigned short rest : 15; };
 struct State { char pad[0x5a8]; int mode; };
 extern struct State data_ov002_022ce1a8;
-extern void func_ov002_021ae320(int a, int b);
-extern void Ov002_OpenCardList(int a, int b, int c, int d);
+extern void Ov002_ShowPrompt(int player, int text);
+extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
 extern int *Ov002_GetChosenListCard(void);
 extern int Ov002_CountFreeMonsterZones(int arg0);
 extern int Ov002_CanSpecialSummon(int a);
-extern void Ov002_QueueSetHandOpen(int self_thing, int arg1);
-extern void Ov002_QueueDeckShuffle(int arg0);
-extern int Ov002_ListCards(int ctx, int card_id, int arg2);
-extern void func_ov002_0226af64(int arg0);
-extern void func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void Ov002_QueueSetHandOpen(int player, int open);
+extern void Ov002_QueueDeckShuffle(int player);
+extern int Ov002_ListCards(int player, int card, int filter);
+extern void func_ov002_0226af64(int player);
+extern void func_ov002_0227acc8(int player, void *card, int faceUp, int sourceAndFlags);
 int Ov002_ResolveCathedralOfNobles(struct Card *self) {
     switch (data_ov002_022ce1a8.mode) {
     case 0x80:
         if (Ov002_CountFreeMonsterZones(self->side) == 0) return 0;
         if (Ov002_CanSpecialSummon(self->side) == 0) return 0;
         if (Ov002_ListCards(self->side, self->id, 0) == 0) {
-            func_ov002_021ae320(self->side, 0xd);
+            Ov002_ShowPrompt(self->side, MSG_NO_DECK_TARGET);
             return 0x6e;
         } else {
-            func_ov002_021ae320(self->side, 0x11d);
+            Ov002_ShowPrompt(self->side, MSG_SUMMON_MONSTERS);
             return 0x7f;
         }
     case 0x7f:
-        Ov002_OpenCardList(self->side, 6, self->id, 0);
+        Ov002_OpenCardList(self->side, LIST_CHOOSE_ONE, self->id, 0);
         return 0x7e;
     case 0x7e:
         func_ov002_0227acc8(self->side, Ov002_GetChosenListCard(), 1, 0);

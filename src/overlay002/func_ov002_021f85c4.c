@@ -1,23 +1,9 @@
-/* func_ov002_021f85c4: helper(bit0, 0x16be, 1, field9); return 1. */
+#include "game/ov002_effect_steps.h"
 
-struct F021f85c4_F2 {
-    unsigned short bit0 : 1;
-    unsigned short rest : 15;
-};
-struct F021f85c4_F4 {
-    unsigned short pad6   : 6;
-    unsigned short field9 : 9;
-    unsigned short top    : 1;
-};
-struct F021f85c4_Self {
-    unsigned short pad0;
-    struct F021f85c4_F2 f2;
-    struct F021f85c4_F4 f4;
-};
+extern void Ov002_AddPlayerEffect(unsigned int player, unsigned int lit, unsigned int one,
+        unsigned int fld);
 
-extern void Ov002_AddPlayerEffect(unsigned int bit, unsigned int lit, unsigned int one, unsigned int fld);
-
-int func_ov002_021f85c4(struct F021f85c4_Self *self) {
-    Ov002_AddPlayerEffect(self->f2.bit0, 0x16be, 1, self->f4.field9);
+int func_ov002_021f85c4(Ov002Effect *effect) {
+    Ov002_AddPlayerEffect(effect->player, 0x16be, 1, effect->copy);
     return 1;
 }

@@ -14,7 +14,7 @@ typedef struct Obj {
     int f68;
     char pad6c[8];
     void *f74;
-    int f78, f7c, f80, f84;
+    void *f78, *f7c, *f80, *f84;
     char pad88[0x24];
     unsigned short fac;
     unsigned char slots[2];
@@ -28,19 +28,19 @@ typedef struct Obj {
 
 extern Entry *data_0219b314;
 extern int data_0219b328;
-extern int data_0219b330;
+extern void *data_0219b330;
 extern OSMutex data_0219b36c;
 extern OSMutex data_0219b384;
 extern Obj data_0219d388[];
 
-extern int func_02038c84(int heap, int size, int alignment);
+extern void *func_02038c84(void *heap, int size, int alignment);
 extern void func_0203bbac(Obj *p);
 
 int func_0203bc28(Obj **owner, int index, int id, int arg) {
     Obj *o;
     Entry *entry = &data_0219b314[(unsigned short)id];
     int count;
-    int buf;
+    void *buf;
     int size;
 
     data_0219b328 = 1;

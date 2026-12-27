@@ -13,7 +13,7 @@ extern void func_0203ba50(state_0203baa0_t *);
 extern void func_0203bb5c(FreeObj *);
 extern void func_0203c5e8(char *p, int arg1, int arg2);
 extern void NNS_SndStrmStop(int *);
-extern void NNS_SndStrmFreeChannel(struct F02088518 *);
+extern void NNS_SndStrmFreeChannel(struct F02088518 *self);
 extern int data_0219b248;
 extern char data_0219b2a4[],data_0219b28c[];
 extern List data_0219cf90,data_0219cf9c;

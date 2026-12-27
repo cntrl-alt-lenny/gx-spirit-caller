@@ -7,9 +7,9 @@ extern struct Side data_ov002_022cf16c[];
 extern char data_ov002_022cf282[];
 struct Node { u16 loc; u16 type:4; u16 rest:12; u16 pad; u16 next; };
 extern struct Node data_ov002_022d0650[];
-extern int Ov002_GetSlotCardId(int player, int idx);
+extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_IsTrapMonster(int a0, int a1);
-extern int Ov002_GetSlotEffectValue(int arg0, int arg1, int arg2);
+extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
 int Ov002_IsZoneUsable(int side, int slot) {
     u16 next;
     int i, a, b, id;

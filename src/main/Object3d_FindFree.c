@@ -2,37 +2,37 @@
 
 typedef struct {
     char pad[0x60];
-    unsigned int on : 1;
+    unsigned int active : 1;
     unsigned int rest : 31;
     char pad2[0x220];
-} Obj_0200ed48;
+} Object3d;
 
 typedef struct {
     char pad[0xc];
     int count;
     int pad10;
-    Obj_0200ed48 *objs;
+    Object3d *objects;
 } List_0200ed48;
 
 extern List_0200ed48 gObject3dState;
 
-Obj_0200ed48 *Object3d_FindFree(void) {
+Object3d *Object3d_FindFree(void) {
     int i = 0;
-    Obj_0200ed48 *o;
-    int n = gObject3dState.count;
-    Obj_0200ed48 *objs;
+    Object3d *object;
+    int count = gObject3dState.count;
+    Object3d *objects;
 
-    if (n > 0) {
-        objs = gObject3dState.objs;
-        o = objs;
+    if (count > 0) {
+        objects = gObject3dState.objects;
+        object = objects;
         do {
-            if (o->on == 0) {
-                Fill32(0, &objs[i], 0x284);
-                return &gObject3dState.objs[i];
+            if (object->active == 0) {
+                Fill32(0, &objects[i], 0x284);
+                return &gObject3dState.objects[i];
             }
             i++;
-            o++;
-        } while (i < n);
+            object++;
+        } while (i < count);
     }
     return 0;
 }

@@ -9,9 +9,9 @@ typedef struct {
 
 extern Save gSave;
 
-extern char *Card_GetName(int card);           /* the name of a card */
-extern char *GameText_GetCardType(int type);           /* the name of a monster type, from 1 */
-extern char *GameText_GetCardAttribute(int attribute);      /* the name of an attribute, from 1 */
+extern char *Card_GetName(int id);           /* the name of a card */
+extern char *GameText_GetCardType(int id);           /* the name of a monster type, from 1 */
+extern char *GameText_GetCardAttribute(int id);      /* the name of an attribute, from 1 */
 
 /* Copies a text and puts names in place of its codes: @cNNNN a card, @aNN an attribute, @tNN a
  * monster type (@a00 and @t00 are the first). Returns the length without the closing zero; with

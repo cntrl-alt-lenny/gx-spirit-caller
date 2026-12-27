@@ -6,12 +6,12 @@ typedef unsigned int u32;
 
 extern int gGxDmaChannel;
 
-void GX_LoadBG2Char(void *a, int b, u32 c) {
+void GX_LoadBG2Char(void *src, int offset, u32 size) {
     u8 *p = G2_GetBG2CharPtr();
     int handle = gGxDmaChannel;
-    if (handle != -1 && c > 0x30) {
-        MI_DmaCopy32(handle, a, p + b, c);
+    if (handle != -1 && size > 0x30) {
+        MI_DmaCopy32(handle, src, p + offset, size);
     } else {
-        Copy32(a, p + b, c);
+        Copy32(src, p + offset, size);
     }
 }

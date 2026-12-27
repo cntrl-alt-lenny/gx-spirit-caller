@@ -3,7 +3,7 @@
 extern void OS_GetOwnerInfo(u8 *out);
 extern void func_020a1d48(void *callback);
 extern int func_020a3d40(int arg0, int arg1);
-extern int func_020a3e54(void *work, PlayerLabel *user, u32 arg2, u32 arg3, u32 arg4);
+extern int func_020a3e54(void *work, PlayerLabel *input, u32 arg2, u32 arg3, u32 arg4);
 
 void Ov004_InitMb(u32 arg0, u32 arg1) {
     PlayerLabel info;

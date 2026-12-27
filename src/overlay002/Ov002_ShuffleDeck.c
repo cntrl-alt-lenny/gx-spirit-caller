@@ -1,6 +1,6 @@
 extern int data_ov002_022cf17c[];
 extern char data_ov002_022cf16c[];
-extern unsigned int Ov002_Random(unsigned int x);
+extern unsigned int Ov002_Random(unsigned int upperBound);
 extern void Ov002_SwapCardWords(int *a, int *b);
 
 void Ov002_ShuffleDeck(int side) {

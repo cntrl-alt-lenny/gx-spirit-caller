@@ -1,12 +1,11 @@
-extern int gGxDmaChannel;
-extern void MI_DmaCopy16(int ch, void *src, int dst, unsigned int n);
-extern void MIi_CpuCopy16(void *src, int dst, unsigned int n);
+#include <nitro/mi.h>
 
-void GX_LoadBGPltt(void *src, int off, unsigned int n)
-{
-    if (gGxDmaChannel != -1 && n > 0x1c) {
-        MI_DmaCopy16(gGxDmaChannel, src, off + 0x05000000, n);
+extern int gGxDmaChannel;
+
+void GX_LoadBGPltt(void *src, int offset, unsigned int size) {
+    if (gGxDmaChannel != -1 && size > 0x1c) {
+        MI_DmaCopy16(gGxDmaChannel, src, (unsigned char *)0x05000000 + offset, size);
         return;
     }
-    MIi_CpuCopy16(src, off + 0x05000000, n);
+    MIi_CpuCopy16(src, (unsigned char *)0x05000000 + offset, size);
 }

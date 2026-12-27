@@ -20,7 +20,8 @@ static inline int ToUpper(int c) {
     return (c < 0 || c >= 128) ? c : data_020c36d4[c];
 }
 
-unsigned int __strtoul(int base, int limit, GetcFn fn, void *src, int *consumed, int *negative, int *overflow) {
+unsigned int __strtoul(int base, int limit, GetcFn fn, void *src, int *consumed, int *negative,
+    int *overflow) {
     int state = 1;
     int count = 0;
     int spaces = 0;
@@ -29,18 +30,15 @@ unsigned int __strtoul(int base, int limit, GetcFn fn, void *src, int *consumed,
     int c;
 
     *negative = *overflow = 0;
-
     if (base < 0 || base == 1 || base > 36 || limit < 1) {
         state = 0x40;
     } else {
         count++;
         c = fn(src, 0, 0);
     }
-
     if (base != 0) {
         cutoff = _u32_div_f(0xffffffff, base);
     }
-
     while (count <= limit && c != -1 && !(state & 0x60)) {
         switch (state) {
         case 1:
@@ -59,7 +57,6 @@ unsigned int __strtoul(int base, int limit, GetcFn fn, void *src, int *consumed,
             }
             state = 2;
             break;
-
         case 2:
             if ((base == 0 || base == 16) && c == '0') {
                 state = 4;
@@ -69,7 +66,6 @@ unsigned int __strtoul(int base, int limit, GetcFn fn, void *src, int *consumed,
             }
             state = 8;
             break;
-
         case 4:
             if (c == 'X' || c == 'x') {
                 base = 16;
@@ -83,7 +79,6 @@ unsigned int __strtoul(int base, int limit, GetcFn fn, void *src, int *consumed,
             }
             state = 16;
             break;
-
         case 8:
         case 16:
             if (base == 0) {
@@ -126,7 +121,6 @@ unsigned int __strtoul(int base, int limit, GetcFn fn, void *src, int *consumed,
             break;
         }
     }
-
     if (!(state & 0x34)) {
         value = 0;
         *consumed = 0;

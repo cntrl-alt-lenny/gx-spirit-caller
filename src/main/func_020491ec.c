@@ -18,8 +18,8 @@ typedef struct {
 } State;
 
 extern State *gDwcFriends;
-extern int func_02049120(int key);
-extern int func_020557b8(int a, int source, Info *info);
+extern int DwcFriends_FindFriendIndex(int key);
+extern int Gp_GetBuddyStatus(int self, int index, Info *out);
 
 void func_020491ec(int a, Request *req) {
     Info info;
@@ -27,10 +27,10 @@ void func_020491ec(int a, Request *req) {
     if (gDwcFriends->on_info == 0) {
         return;
     }
-    index = func_02049120(req->key);
+    index = DwcFriends_FindFriendIndex(req->key);
     if (index == -1) {
         return;
     }
-    func_020557b8(a, req->source, &info);
+    Gp_GetBuddyStatus(a, req->source, &info);
     gDwcFriends->on_info(index, (unsigned char)info.kind, info.text, gDwcFriends->info_user);
 }

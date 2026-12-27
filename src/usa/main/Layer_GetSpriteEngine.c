@@ -1,9 +1,9 @@
-/* Layer_GetSpriteEngine: 2-case lookup. x==4 → 1, x==9 → 2, else 3. */
+#include "../game/graphics_file.h"
 
-int Layer_GetSpriteEngine(int x) {
-    switch (x) {
-    case 4: return 1;
-    case 9: return 2;
+int Layer_GetSpriteEngine(int layer) {
+    switch (layer) {
+    case LAYER_OBJ: return ENGINE_MAIN;
+    case LAYER_DB_OBJ: return ENGINE_SUB;
     }
-    return 3;
+    return ENGINE_MAIN | ENGINE_SUB;
 }

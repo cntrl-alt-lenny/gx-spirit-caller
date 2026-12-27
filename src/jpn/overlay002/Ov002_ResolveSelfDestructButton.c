@@ -16,7 +16,7 @@ struct F0222bf14_Self {
     unsigned short pad0;
     struct F0222bf14_F2 f2;
 };
-extern void Ov002_QueueSetLifePoints(unsigned int bit, unsigned int z);
+extern void Ov002_QueueSetLifePoints(unsigned int player, unsigned int lifePoints);
 
 int Ov002_ResolveSelfDestructButton(struct F0222bf14_Self *self) {
     Ov002_QueueSetLifePoints(self->f2.bit0, 0);

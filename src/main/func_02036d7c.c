@@ -9,20 +9,20 @@ extern u8 gSoundEntries[];
 extern unsigned int func_02034a84(unsigned int x);
 extern int func_020353cc(Obj_020353cc *self, int idArg);
 extern void func_02035ff4(unsigned char *obj);
-extern void func_0203624c(struct S0203624c *p, int v);
+extern void Sound_StopLinkedEntries(struct S0203624c *p, int v);
 extern int func_020366b0(int myId, int idx);
 extern void func_0203671c(u8 *, int, int);
-extern int func_020367dc(int, u8 *);
-extern int func_0203694c(int, int, int, int, int);
+extern int func_020367dc(int card, u8 *exclude);
+extern int func_0203694c(int id, int, int slot, int limit, int special);
 extern void func_02036c68(void);
 extern void func_02036c6c(Entry *p, int clear);
-extern int func_020384e8(int, int);
+extern int func_020384e8(int id, int mode);
 extern void func_020387c0(unsigned int idx);
 extern unsigned int func_02038958(int n);
 extern int func_0203a520(int a0, int a1);
 extern int func_0203a578(int a0, int a1, int a2);
-extern void *func_0203a84c(int a0);
-extern int func_0203bc28(void *, int, int, int);
+extern void *Sound_FindArchiveBlock(int a0);
+extern int func_0203bc28(void *owner, int index, int id, int);
 #define VH(p,o) (*(volatile u16 *)((p)+(o)))
 #define H(p,o) (*(u16 *)((p)+(o)))
 #define W(p,o) (*(int *)((p)+(o)))
@@ -84,7 +84,7 @@ u8 *func_02036d7c(int idArg, int slot, int value, int flagsArg) {
     if (kind != 4 && W(entry,0x34) == id && !(H(entry,0x68) & 0x2000)) {
     } else {
         same = 0;
-        if (!(H(entry,0x68) & 0x2000)) func_0203624c((struct S0203624c *)entry, same);
+        if (!(H(entry,0x68) & 0x2000)) Sound_StopLinkedEntries((struct S0203624c *)entry, same);
     }
     if (iscard && H(entry,0x74) == original && B(entry,0x2b) != 0) {
         if (B(entry,0x2b) - H(gSound,6) > 0) return 0;
@@ -111,7 +111,7 @@ u8 *func_02036d7c(int idArg, int slot, int value, int flagsArg) {
             B(entry,0x6a) = idx;
             same = 0;
         } else {
-            func_0203624c((struct S0203624c *)entry,0);
+            Sound_StopLinkedEntries((struct S0203624c *)entry,0);
             return 0;
         }
         break;
@@ -141,7 +141,7 @@ u8 *func_02036d7c(int idArg, int slot, int value, int flagsArg) {
         for (;;) {
             if (func_0203bc28(entry+4,group,id,0)) break;
             if (!(W(entry,0x34) & 0x1000000) || !func_020367dc(id,entry)) {
-                func_0203624c((struct S0203624c *)entry,0);
+                Sound_StopLinkedEntries((struct S0203624c *)entry,0);
                 return 0;
             }
         }
@@ -153,7 +153,7 @@ u8 *func_02036d7c(int idArg, int slot, int value, int flagsArg) {
     if (same) func_02035ff4(entry);
     func_02036c6c((Entry *)entry,0);
     if (func_020384e8(id,1) > 0) {
-        extra = func_0203a84c(index | 0x8c00000);
+        extra = Sound_FindArchiveBlock(index | 0x8c00000);
         if (extra) W(entry,8) = (int)((u8 *)extra+0x20);
     }
     func_02036c68();

@@ -6,11 +6,11 @@ extern char data_020ffb04;
 extern char data_020ffb10;
 extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern void func_02054314(void *self, int idx);
-extern void func_0205428c(void *self, int arg1, int idx);
+extern void func_0205428c(void *self, void *arg1, int idx);
 
 struct Self { int count; };
 
-void func_02053dfc(struct Self *self, int arg1, int idx) {
+void func_02053dfc(struct Self *self, void *arg1, int idx) {
     if (idx < 0 || idx >= self->count)
         Assert_Fail(&data_020ffb10, &data_020ffb04, 0, 0xd3);
 

@@ -1,49 +1,47 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_effect_steps.h"
 
-struct Input { u16 code; u16 side:1; u16 kind:5; u16 pad:10; u16 skip:6; u16 number:9; u16 rest:1; };
-struct State { char pad[0x5a8]; int state; int count; };
-struct node; struct Node;
-extern struct State data_ov002_022ce288;
-
-extern int data_ov002_022cd73c[];
-extern void func_ov002_021b0c04(int,int);
+extern void Ov002_AddToDuelRecord(int id, int amount);
 extern int Ov002_FindFreeMonsterZone(int);
-extern int Ov002_FindFreeSpellZone(int);
-extern int Ov002_CanSpecialSummon(int a);
-extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
-extern void Ov002_QueueLinkSlots(int,int,int,int);
-extern int Ov002_DestroySlotByCardId(int,int,int,int);
-extern int func_ov002_021ded54(int,int,int,int,int);
-extern int func_ov002_021e797c(struct Input *,int,int);
-extern u16 Ov002_GetTargetSlot(struct node *,int);
-extern int Ov002_IsTargetStillThere(struct Node *,int,int *);
-extern void func_ov002_0227ac64(int,Ov002CardWord *,int,int,unsigned);
-int func_ov002_02226268(struct Input *self, int unused1) {
-    switch (data_ov002_022ce288.state) {
-    case 0x80: {
-        unsigned kind = self->kind; unsigned side = self->side;
-        unsigned number = self->number;
-        Ov002Slot *row = data_ov002_022cf16c.players[side & 1].slots;
-        if (number != row[kind].card.index * 2 + row[kind].card.player) return 0;
+extern int Ov002_FindFreeSpellZone(int self);
+extern int Ov002_CanSpecialSummon(int);
+extern void Ov002_QueueLinkSlots(int flag, int, int, int mode);
+extern int Ov002_DestroySlotByCardId(int, int, int, int);
+extern int func_ov002_021ded54(int, int, int, int, int);
+extern void func_ov002_0227ac64(int player, Ov002CardWord *card, int faceUp, int position,
+        u32 sourceAndFlags);
+
+int func_ov002_02226268(Ov002Effect *effect, int unusedPrevious) {
+    switch (EFFECTS.resolveResult) {
+    case RESOLVE_BEGIN: {
+        unsigned kind = effect->slot;
+        unsigned side = effect->player;
+        unsigned number = effect->copy;
+        Ov002Slot *row = DUEL.players[side & 1].slots;
+        if (number != COPY(row[kind].card)) {
+            return 0;
+        }
         if (kind <= 4) {
-            if (Ov002_IsTargetStillThere((struct Node *)self,0,0)) {
-                int pair = Ov002_GetTargetSlot((struct node *)self,0);
+            if (Ov002_IsTargetStillThere(effect, 0, 0)) {
+                int pair = Ov002_GetTargetSlot(effect, 0);
                 int low = (u8)pair;
                 int high = (u8)((u16)pair >> 8);
-                data_ov002_022ce288.count = Ov002_FindFreeSpellZone(self->side);
-                if (func_ov002_021e797c(self,low,high) == 1 && data_ov002_022ce288.count >= 0) {
-                    func_ov002_021ded54((int)self,self->side,self->kind,self->side,data_ov002_022ce288.count);
-                    Ov002_QueueLinkSlots(self->side,(u16)((u8)self->side | ((u8)data_ov002_022ce288.count << 8)),(u16)((u8)low | ((u8)high << 8)),11);
+                EFFECTS.targetIndex = Ov002_FindFreeSpellZone(effect->player);
+                if (Ov002_MeetsEquipRules(effect, low, high) == 1 && EFFECTS.targetIndex >= 0) {
+                    func_ov002_021ded54((int)effect, effect->player, effect->slot, effect->player,
+                            EFFECTS.targetIndex);
+                    Ov002_QueueLinkSlots(effect->player, (u16)((u8)effect->player |
+                            ((u8)EFFECTS.targetIndex << 8)), (u16)((u8)low | ((u8)high << 8)), 11);
                     return 0x7f;
                 }
             }
         } else {
-            data_ov002_022ce288.count = Ov002_FindFreeMonsterZone(side);
-            if (Ov002_CanSpecialSummon(self->side)) {
-                if (data_ov002_022ce288.count >= 0) {
-                    func_ov002_0227ac64(self->side,&data_ov002_022cf16c.players[self->side & 1].slots[self->kind].card,1,0,0);
+            EFFECTS.targetIndex = Ov002_FindFreeMonsterZone(side);
+            if (Ov002_CanSpecialSummon(effect->player)) {
+                if (EFFECTS.targetIndex >= 0) {
+                    func_ov002_0227ac64(effect->player, &SLOT(effect->player, effect->slot).card, 1,
+                            0, 0);
                 } else {
-                    Ov002_DestroySlotByCardId(self->side,self->kind,0,0);
+                    Ov002_DestroySlotByCardId(effect->player, effect->slot, 0, 0);
                 }
                 return 0x7f;
             }
@@ -51,13 +49,16 @@ int func_ov002_02226268(struct Input *self, int unused1) {
         return 0;
     }
     case 0x7f:
-        Ov002_QueueAddSlotEffect(self->side,data_ov002_022ce288.count,0xfb6,2,0);
-        if (self->code != data_ov002_022cf16c.records[self->number].id) {
-            Ov002_DestroySlotByCardId(self->side,data_ov002_022ce288.count,0,0);
+        Ov002_QueueAddSlotEffect(effect->player, EFFECTS.targetIndex, EFFECT_KEY_ONCE_PER_TURN, 2,
+                0);
+        if (effect->id != DUEL.records[effect->copy].id) {
+            Ov002_DestroySlotByCardId(effect->player, EFFECTS.targetIndex, 0, 0);
         }
-        if (self->side == data_ov002_022cd73c[1]) {
-            if (data_ov002_022ce288.count >= 5) func_ov002_021b0c04(0x30,1);
-            func_ov002_021b0c04(0x31,1);
+        if (effect->player == DUEL_INFO.localPlayer) {
+            if (EFFECTS.targetIndex >= 5) {
+                Ov002_AddToDuelRecord(0x30, 1);
+            }
+            Ov002_AddToDuelRecord(0x31, 1);
         }
         return 0;
     }

@@ -1,7 +1,7 @@
 #include "../game/ov002_duel.h"
 
 extern int Ov002_IsHandOpen(int a0);
-extern unsigned int Ov002_Random(unsigned int x);
+extern unsigned int Ov002_Random(unsigned int upperBound);
 extern void Ov002_CopyCardWord(int *dst, const int *src);
 
 int func_ov002_021c3ca4(int player)

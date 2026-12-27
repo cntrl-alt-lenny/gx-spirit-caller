@@ -12,8 +12,8 @@ typedef struct {
     unsigned short field_fc;
 } State_0206cd0c_t;
 
-extern int SOCLi_ExecCommandPacketInRecvPipe(int *p, void *req);
-extern Obj_0206bf94_t *SOCLi_CreateCommandPacket(void *a0, char *a1, int a2);
+extern int SOCLi_ExecCommandPacketInRecvPipe(int *p, void *packet);
+extern Obj_0206bf94_t *SOCLi_CreateCommandPacket(void *callback, char *socket, int wait);
 extern int SOCLi_ConsumeCallBack(int *p);
 
 int SOCLi_ConsumeBuffer(int *p) {

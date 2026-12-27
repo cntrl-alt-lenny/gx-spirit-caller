@@ -1,10 +1,12 @@
-extern int DWCi_Acc_GetFlag_DataType(int a0);
-extern int DWCi_Acc_GetFlags(int a0);
+#include <nitro/dwc_friend.h>
 
-int DWC_IsBuddyFriendData(int a0) {
+extern unsigned int DWCi_Acc_GetFlags(const void *record);
+
+int DWC_IsBuddyFriendData(const void *friendData) {
     int result;
-    if (DWCi_Acc_GetFlag_DataType(a0) == 3) {
-        result = (DWCi_Acc_GetFlags(a0) & 4) == 4;
+
+    if (DWCi_Acc_GetFlag_DataType(friendData) == 3) {
+        result = (DWCi_Acc_GetFlags(friendData) & 4) == 4;
     } else {
         result = 0;
     }

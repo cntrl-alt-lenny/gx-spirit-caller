@@ -8,17 +8,31 @@ typedef struct {
     void (*final)(void *, void *);
 } Desc;
 
-void DGTi_Hash2CalcHmac(void *out, void *msg, int msglen, unsigned char *key, int keylen, Desc *desc) {
+void DGTi_Hash2CalcHmac(void *out, void *msg, int msglen, unsigned char *key, int keylen,
+    Desc *desc) {
     unsigned char tmp[0x40];
     unsigned char ipad[0x40];
     unsigned char opad[0x40];
     int i;
-    if (out == 0) return;
-    if (msg == 0) return;
-    if (msglen == 0) return;
-    if (key == 0) return;
-    if (keylen == 0) return;
-    if (desc == 0) return;
+
+    if (out == 0) {
+        return;
+    }
+    if (msg == 0) {
+        return;
+    }
+    if (msglen == 0) {
+        return;
+    }
+    if (key == 0) {
+        return;
+    }
+    if (keylen == 0) {
+        return;
+    }
+    if (desc == 0) {
+        return;
+    }
     if (keylen > desc->f4) {
         desc->init(desc->ctx);
         desc->update(desc->ctx, key, keylen);

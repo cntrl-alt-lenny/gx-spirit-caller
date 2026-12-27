@@ -2,7 +2,7 @@
  * match is being set up or running.
  *
  * mode is volatile: the original reads it again for each test (so also func_020461ac,
- * func_020469f0, func_02046a74 and func_02047110). */
+ * func_020469f0, func_02046a74 and Dwc_UpdateSession). */
 #include <runtime/string.h>
 #include <runtime/string_size.h>
 
@@ -24,7 +24,7 @@ extern char data_020ff82c[];        /* "GPCM" */
 extern char data_020ff834[];        /* "MAT" */
 
 /* func_020491fc has no use for the third argument: perhaps it is only left in r2 here. */
-extern int func_020491fc(int a, Request *request, int c);
+extern int func_020491fc(int pp, Request *req, int c);
 extern void func_020500cc(int unused, int a1, char *path);
 extern int func_020aace8(const char *s);
 extern unsigned int strtoul(const char *str, char **endptr, int base);

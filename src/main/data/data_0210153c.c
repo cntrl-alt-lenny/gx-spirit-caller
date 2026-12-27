@@ -1,6 +1,6 @@
 /* data_0210153c (8 bytes, 4-aligned): string constant.
  * "len > 0" (7 chars + NUL).
- * Reader(s): func_02062e6c (relocs.txt from:0x02062ee0 kind:load
+ * Reader(s): Gt2_SendLastQueuedMessage (relocs.txt from:0x02062ee0 kind:load
  * to:0x0210153c).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x0210153c-0x02101544.

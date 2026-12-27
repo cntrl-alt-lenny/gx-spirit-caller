@@ -1,7 +1,5 @@
-/* Time_GetSlot: arithmetic right shift by 4 — `x >> 4` (signed).
- *
- *     mov r0, r0, asr #0x4
- *     bx  lr
- */
+#include "game/system_calls.h"
 
-int Time_GetSlot(int x) { return x >> 4; }
+int Time_GetSlot(int time) {
+    return time >> 4;
+}

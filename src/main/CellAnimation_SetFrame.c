@@ -1,7 +1,8 @@
-/* CellAnimation_SetFrame: minimal pass-through thunk to func_0207fd08. */
+#include "game/sprite_list.h"
 
-extern void func_0207fd08(void *p, int);
+/* Select the frame and update the current cell. */
+extern void func_0207fd08(CellAnimation *sprite, int frame);
 
-void CellAnimation_SetFrame(void *p, int arg1) {
-    func_0207fd08(p, arg1);
+void CellAnimation_SetFrame(CellAnimation *sprite, u16 frame) {
+    func_0207fd08(sprite, frame);
 }

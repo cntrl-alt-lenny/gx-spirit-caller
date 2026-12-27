@@ -1,6 +1,6 @@
 /* data_020feacc (32 bytes, 4-aligned): string constant.
  * "https://nas.nintendowifi.net/ac" (31 chars + NUL).
- * Reader(s): func_020421d8 (relocs.txt from:0x02043100 kind:load
+ * Reader(s): DwcNetCheck_RunWorker (relocs.txt from:0x02043100 kind:load
  * to:0x020feacc).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x020feacc-0x020feaec.

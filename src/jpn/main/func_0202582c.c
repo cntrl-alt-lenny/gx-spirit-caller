@@ -24,12 +24,12 @@ typedef struct {
     Field16a_02025880 field16a;
 } Obj02025880;
 
-int func_0202582c(Obj02025880 *arg0) {
-    if (arg0->field16a.bit2) {
-        return arg0->field16a.bit10;
+int func_0202582c(Obj02025880 *object) {
+    if (object->field16a.bit2) {
+        return object->field16a.bit10;
     }
-    if (arg0->field_a4 != 0) {
-        return arg0->field_a4->field60.bit1;
+    if (object->field_a4 != 0) {
+        return object->field_a4->field60.bit1;
     }
     return 0;
 }

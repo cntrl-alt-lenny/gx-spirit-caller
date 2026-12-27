@@ -13,12 +13,13 @@ struct CE288 {
 
 extern struct CE288 data_ov002_022ce1a8;
 
-extern int Ov002_CountFieldCardsIncludingBattle(int a);
-extern int Ov002_CountSlotsWhere(void *self, int (*fn)());
-extern void func_ov002_0226afa4(int a, unsigned short b);
-extern void func_ov002_0226af44(int a, unsigned short b, unsigned short c);
+extern int Ov002_CountFieldCardsIncludingBattle(int player);
+extern int Ov002_CountSlotsWhere(void *effect, int (*test)());
+extern void Ov002_RequestCardPrompt(int player, unsigned short effectId);
+extern void Ov002_RequestChooseEffectTarget(int player, unsigned short effectId,
+        unsigned short value);
 extern int Ov002_SendSlotToGrave(Self *self, int a, int b);
-extern int func_ov002_021f2bb8(void *self, int player, int idx);
+extern int Ov002_FitsSlotOtherOwnAffectedCard(void *self, int player, int slot);
 
 int Ov002_ResolveSpatialCollapse(Self *self) {
     int state = data_ov002_022ce1a8.f_5a8;
@@ -32,9 +33,9 @@ int Ov002_ResolveSpatialCollapse(Self *self) {
     case 0x7f: {
         int r = Ov002_CountFieldCardsIncludingBattle(f5ac);
         if (r <= 5) return 0x78;
-        r = Ov002_CountSlotsWhere(self, func_ov002_021f2bb8);
+        r = Ov002_CountSlotsWhere(self, Ov002_FitsSlotOtherOwnAffectedCard);
         if (r == 0) return 0x78;
-        func_ov002_0226afa4(f5ac, self->f_0);
+        Ov002_RequestCardPrompt(f5ac, self->f_0);
         return 0x7e;
     }
     case 0x7e: {
@@ -42,11 +43,11 @@ int Ov002_ResolveSpatialCollapse(Self *self) {
         unsigned short packed;
         r = Ov002_CountFieldCardsIncludingBattle(f5ac);
         if (r <= 5) return 0x78;
-        r = Ov002_CountSlotsWhere(self, func_ov002_021f2bb8);
+        r = Ov002_CountSlotsWhere(self, Ov002_FitsSlotOtherOwnAffectedCard);
         if (r == 0) return 0x78;
         packed = (unsigned char)(((unsigned)(self->f_2 << 0x1f) >> 0x1f)) |
                  ((unsigned char)(((unsigned)(self->f_2 << 0x1a) >> 0x1b)) << 8);
-        func_ov002_0226af44(f5ac, self->f_0, packed);
+        Ov002_RequestChooseEffectTarget(f5ac, self->f_0, packed);
         return 0x7d;
     }
     case 0x7d: {

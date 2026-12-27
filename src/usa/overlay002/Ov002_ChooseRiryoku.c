@@ -3,29 +3,29 @@ struct Self { u16 id; u16 player:1; u16 rest:15; };
 extern int data_ov002_022ce1a8[];
 extern int data_ov002_022cd664[];
 extern int data_ov002_022d008c[];
-extern int Ov002_CountFittingSlots(void *self);
-extern void func_ov002_021ae320(int a, int b);
-extern int func_ov002_0228de2c(struct Self *self, void *other, int id);
-extern void Ov002_StartSlotSelection(int arg0, int arg1, int arg2);
-extern int func_ov002_0223fc8c(void *arg0, int arg1, int arg2);
+extern int Ov002_CountFittingSlots(void *effect);
+extern void Ov002_ShowPrompt(int player, int text);
+extern int Ov002_AiChooseEffectTarget(struct Self *effect, void *previous, int policy);
+extern void Ov002_StartSlotSelection(int player, int selectionCard, int filter);
+extern int Ov002_FitsUnchosenSlot(void *arg0, int arg1, int arg2);
 extern int Ov002_IsTargetPicked(void);
-extern void Ov002_AddTarget(struct Self *self, int side, int slot);
+extern void Ov002_AddTarget(struct Self *effect, int player, int slot);
 int Ov002_ChooseRiryoku(struct Self *self, void *other) {
     switch (data_ov002_022ce1a8[0x16e]) {
     case 0:
         if (Ov002_CountFittingSlots(self) < 2) return 1;
-        func_ov002_021ae320(self->player, 0x92);
+        Ov002_ShowPrompt(self->player, 0x92);
         if (data_ov002_022cd664[self->player] == 1) {
-            func_ov002_0228de2c(self, other, self->id);
+            Ov002_AiChooseEffectTarget(self, other, self->id);
             data_ov002_022ce1a8[0x16e] += 2;
             return 0;
         }
-        Ov002_StartSlotSelection(self->player, self->id, (int)func_ov002_0223fc8c);
+        Ov002_StartSlotSelection(self->player, self->id, (int)Ov002_FitsUnchosenSlot);
         data_ov002_022ce1a8[0x16e]++;
         return 0;
     case 2:
-        func_ov002_021ae320(self->player, 0x93);
-        Ov002_StartSlotSelection(self->player, self->id, (int)func_ov002_0223fc8c);
+        Ov002_ShowPrompt(self->player, 0x93);
+        Ov002_StartSlotSelection(self->player, self->id, (int)Ov002_FitsUnchosenSlot);
         data_ov002_022ce1a8[0x16e]++;
         return 0;
     case 1:

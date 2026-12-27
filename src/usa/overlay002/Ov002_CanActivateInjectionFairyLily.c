@@ -1,6 +1,6 @@
 #include "ov002_core.h"
 
-extern int Ov002_SlotHasEffectValue(int b0, int fivebit, int f0, int d);
+extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 extern char gOv002_Battle[];
 
 struct Self022026f0 {

@@ -1,5 +1,5 @@
-extern int SOC_RecvFrom(int a, int b, int c, int d, void *e);
-extern int Gs_CheckSocketResult(int a0, int a1);
+extern int SOC_RecvFrom(int sock, int buf, int size, int flags, void *from);
+extern int Gs_CheckSocketResult(int result, int fallback);
 
 int func_02054ca0(int a, int b, int c, int d, unsigned char *e, int *f) {
     *e = (unsigned char)*f;

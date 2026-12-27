@@ -1,13 +1,13 @@
 /* Ov002_CanActivateDivineWrath: guard chain on arg1 (null, IsValue12D3Or147E, then
  * if arg1's field5 (bits1-5 of +2) >= 5 requires Card_IsMonster AND
  * Card_IsEffectMonster on arg1->f0), plus field5==13 excluded, then tail-call
- * func_ov002_021ff354(self, arg1). */
+ * Ov002_CanActivateWithDiscardCost(self, arg1). */
 #include "ov002_core.h"
 
-extern int IsValue12D3Or147E(int a0);
+extern int IsValue12D3Or147E(int card);
 extern int Card_IsMonster(int id);
 extern int Card_IsEffectMonster(int id);
-extern int func_ov002_021ff354(int self, int arg);
+extern int Ov002_CanActivateWithDiscardCost(int effect, int arg);
 
 int Ov002_CanActivateDivineWrath(int self, struct Ov002Self *arg1) {
     unsigned int field5;
@@ -29,5 +29,5 @@ int Ov002_CanActivateDivineWrath(int self, struct Ov002Self *arg1) {
     if (field5 == 13)
         return 0;
 
-    return func_ov002_021ff354(self, (int)arg1);
+    return Ov002_CanActivateWithDiscardCost(self, (int)arg1);
 }

@@ -5,28 +5,28 @@ struct State { char pad[0x5a8]; int state; int selected; };
 extern struct State data_ov002_022ce1a8;
 extern int data_ov002_022cd664[];
 
-extern int func_ov002_022574ac(void *arg0, int arg1);
-extern int func_ov002_022106c4(int a, int b, int c);
-extern void Ov002_AiPickTarget(int a, int b, int (*c)(int,int,int));
-extern void func_ov002_021ae320(int a, int b);
-extern void func_ov002_02259204(int arg0);
+extern int Ov002_RunCanActivateTest(void *effect, int context);
+extern int Ov002_GetOwnListableHandAction(int a, int b, int c);
+extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int,int,int));
+extern void Ov002_ShowPrompt(int player, int text);
+extern void func_ov002_02259204(int filter);
 extern int Ov002_IsTargetPicked(void);
-extern void Ov002_QueueShowHandCard(int arg0, int arg1);
-extern void func_ov002_0226b168(int player, int slot);
-extern void Ov002_SendHandCardToGrave(void *a, void *b, void *c);
-extern void Ov002_QueueRemoveSlotEffectForCopy(int arg0, int arg1, int arg2);
-extern void Ov002_QueueAddSlotEffectForCopy(int arg0, int arg1, int arg2, unsigned short arg3);
+extern void Ov002_QueueShowHandCard(int player, int copy);
+extern void Ov002_RequestDieRoll(int player, int slot);
+extern void Ov002_SendHandCardToGrave(int player, void *card, int flags);
+extern void Ov002_QueueRemoveSlotEffectForCopy(int copy, int effect, int all);
+extern void Ov002_QueueAddSlotEffectForCopy(int copy, int effect, int kind, unsigned short value);
 int Ov002_ResolveLevelConversionLab(struct Self *self, int arg1) {
     int selected, mode, value;
     Ov002CardWord *slot;
     switch (data_ov002_022ce1a8.state) {
     case 0x80:
-        if (func_ov002_022574ac(self, arg1) == 0) return 0;
+        if (Ov002_RunCanActivateTest(self, arg1) == 0) return 0;
         if (data_ov002_022cd664[self->side] == 1) {
-            Ov002_AiPickTarget(self->side, self->id, func_ov002_022106c4);
+            Ov002_AiPickTarget(self->side, self->id, Ov002_GetOwnListableHandAction);
         } else {
-            func_ov002_021ae320(self->side, 0x49);
-            func_ov002_02259204((int)func_ov002_022106c4);
+            Ov002_ShowPrompt(self->side, 0x49);
+            func_ov002_02259204((int)Ov002_GetOwnListableHandAction);
         }
         return 0x7f;
     case 0x7f:
@@ -37,7 +37,7 @@ int Ov002_ResolveLevelConversionLab(struct Self *self, int arg1) {
         Ov002_QueueShowHandCard(self->side, slot->index * 2 + slot->player);
         return 0x7e;
     case 0x7e:
-        func_ov002_0226b168(self->side, self->index);
+        Ov002_RequestDieRoll(self->side, self->index);
         return 0x7d;
     case 0x7d:
         mode = data_ov002_022cf08c.replyValues[0];

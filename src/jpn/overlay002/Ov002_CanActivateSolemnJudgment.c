@@ -22,8 +22,8 @@ struct F2498_Self {
     struct F2498_W w;
 };
 
-extern int Card_IsMonster(int x);
-extern int IsValue12D3Or147E(int x);
+extern int Card_IsMonster(int id);
+extern int IsValue12D3Or147E(int card);
 
 int Ov002_CanActivateSolemnJudgment(struct F2498_Self *self, struct F2498_Self *p) {
     unsigned int k;

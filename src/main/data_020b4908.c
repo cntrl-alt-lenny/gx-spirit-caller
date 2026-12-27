@@ -1,6 +1,6 @@
 /* data_020b4908 -- 256-entry signed-byte lookup table (256 bytes).
  *
- * Sole consumer func_0200da18.s reads it via 3 independent, reachable
+ * Sole consumer Object3d_DrawNode.s reads it via 3 independent, reachable
  * `ldrsb` (sign-extending byte load) sites, each with a runtime-variable
  * index sourced from another buffer -- computed-stride evidence, and
  * `ldrsb` (never `ldrb`) uniformly across all 3 sites indicates the

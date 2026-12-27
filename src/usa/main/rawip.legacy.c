@@ -15,22 +15,20 @@ int rawip(char *str, unsigned int *out) {
             return 0;
         }
         p = next;
-
         if ((unsigned int)octet > 0xff) {
             goto fail;
         }
         if (i == 3) {
             goto check3;
         }
-
         {
             unsigned char c = *(unsigned char *)p;
+
             p = p + 1;
             if (c != '.') {
                 goto fail;
             }
         }
-
     check3:
         if (i != 3) {
             goto success;
@@ -38,14 +36,11 @@ int rawip(char *str, unsigned int *out) {
         if (*(unsigned char *)p == 0) {
             goto success;
         }
-
     fail:
         return 0;
-
     success:
         val |= octet;
     }
-
     *out = val;
     return 1;
 }

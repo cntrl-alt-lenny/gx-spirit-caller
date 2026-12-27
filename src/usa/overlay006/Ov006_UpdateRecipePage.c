@@ -60,7 +60,7 @@ int Ov006_UpdateRecipePage(RecipePage *page) {
             page->ready = 1;
         }
         if (Ov006_UpdateRecipeList(page)) {
-            func_02023134();
+            LoadQueue_Reset();
             if (page->leaves) {
                 signals |= SIGNAL_CLOSE;
                 RECIPE_PAGE_MEMORY->place.purpose = RECIPE_PAGE_MEMORY->page.purpose;

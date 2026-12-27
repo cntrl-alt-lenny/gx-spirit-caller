@@ -1,16 +1,16 @@
-typedef struct Entity {
-    unsigned short id;
-    unsigned short turn : 1;
-} Entity;
+#include "game/ov002_ai.h"
+#include "game/ov002_decision_cards.h"
 
 extern int Ov002_CountInHand(int player, int code);
-extern int func_ov002_02281760(int e, int side, int one);
-extern int Ov002_CountFittingSlotsOf(int a, int b);
+extern int Ov002_AiCountPriorityMonsterTargets(int effect, int player, int one);
+extern int Ov002_CountFittingSlotsOf(int effect, int player);
 
-int Ov002_AiUsesArmedDragonLV7(Entity *e) {
-    if (Ov002_CountInHand(e->turn, 0x198c) != 0)
+int Ov002_AiUsesArmedDragonLV7(Ov002Effect *effect) {
+    if (Ov002_CountInHand(effect->player, ARMED_DRAGON_LV10) != 0) {
         return 0;
-    if (func_ov002_02281760((int)e, 1 - e->turn, 1) != 0)
+    }
+    if (Ov002_AiCountPriorityMonsterTargets((int)effect, 1 - effect->player, 1) != 0) {
         return 1;
-    return Ov002_CountFittingSlotsOf((int)e, 1 - e->turn) > 1;
+    }
+    return Ov002_CountFittingSlotsOf((int)effect, 1 - effect->player) > 1;
 }

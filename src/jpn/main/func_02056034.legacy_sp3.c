@@ -3,15 +3,15 @@ struct Node2 { char pad[0x1c]; int result; Node2 *next; };
 typedef Node2 Item;
 typedef struct Owner { char pad[0x1d8]; unsigned int state; char pad1dc[0x240]; int pending; char pad420[4]; Node2 *head; } Owner;
 typedef Owner Root2;
-extern void func_020552b0(void *p);
+extern void func_020552b0(unsigned int p);
 extern int func_020561f0(int *ctx);
 extern int func_020581d0(Owner **pp, int key);
-extern void func_02058654(Owner **pp, int flag);
+extern void func_02058654(Owner **self, int flag);
 extern int func_020588e0(void **a0);
 extern int func_0205bc98(Root2 **pp, Node2 **out, int key);
 extern void func_0205bce4(Owner **pp, Item *item);
-extern int func_0205bea4(Owner **pp, Item *item);
-extern int func_0205c7bc(Owner **pp);
+extern int func_0205bea4(Owner **pp, Item *src);
+extern int func_0205c7bc(Owner **ctx);
 extern int func_0205d9d4(Owner **pp);
 extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern char data_020ffc70[], data_020ffd68[], data_020ffd70[];
@@ -26,7 +26,7 @@ int func_02056034(Owner **pp, int wait) {
         do {
             result = func_020588e0((void **)pp);
             again = result == 0 && wait != 0 && o->state == 1;
-            if (again) func_020552b0((void *)10);
+            if (again) func_020552b0(10);
         } while (again);
         if (result != 0) {
             if (func_0205bc98(pp, &node, 1)) node->result = 4;

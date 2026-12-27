@@ -1,42 +1,40 @@
-typedef struct {
-    char pad[0x38];
-    int seed;
-} State_02009f50;
+#include "game/scene2d.h"
 
-extern State_02009f50 gSharedState;
-extern unsigned char gSave[];
-extern void func_020a9950(int seed);
-extern int func_020a991c(void);
+extern void func_020a9950(u32 seed); /* seed the generator with the frame number */
+extern int func_020a991c(void); /* next random value, 0 to 32767 */
+
+#define PACK_AT(base) ((SavedPack *)((base) + 0x156c))
 
 void PackShop_SellSome(void) {
     int i;
-    int dec;
-    unsigned char *p;
+    int sold;
+    unsigned char *base;
 
-    func_020a9950(gSharedState.seed);
-    p = gSave;
-    for (i = 0; i < 26; i++, p += 0x1c) {
-        switch (p[0x156c]) {
+    func_020a9950(gSharedState.frame);
+    /* Starting at packs changes the address calculation. Keep the save base here. */
+    base = (unsigned char *)&gSave;
+    for (i = 0; i < 26; i++, base += sizeof(SavedPack)) {
+        switch (PACK_AT(base)->state) {
         case 0:
             continue;
         case 1:
-            dec = func_020a991c() % 4;
+            sold = func_020a991c() % 4;
             break;
         case 2:
-            dec = func_020a991c() % 4 + 1;
+            sold = func_020a991c() % 4 + 1;
             break;
         case 3:
         case 4:
-            dec = func_020a991c() % 4 + 2;
+            sold = func_020a991c() % 4 + 2;
             break;
         default:
-            dec = 0;
+            sold = 0;
             break;
         }
-        if (p[0x156d] < dec) {
-            p[0x156d] = 0;
+        if (PACK_AT(base)->stock < sold) {
+            PACK_AT(base)->stock = 0;
         } else {
-            p[0x156d] = p[0x156d] - dec;
+            PACK_AT(base)->stock = PACK_AT(base)->stock - sold;
         }
     }
 }

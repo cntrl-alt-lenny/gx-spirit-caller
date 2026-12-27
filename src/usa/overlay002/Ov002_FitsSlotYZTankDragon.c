@@ -8,7 +8,7 @@ typedef struct {
     u16 rest : 15;
 } Card;
 
-extern int func_ov002_021c1e10(Card *self, int player, int slot);
+extern int func_ov002_021c1e10(Card *card, int side, int slot);
 
 int Ov002_FitsSlotYZTankDragon(Card *self, int player, int slot) {
     if (data_ov002_022cf08c.players[player & 1].slots[slot].card.id == 0) return 0;

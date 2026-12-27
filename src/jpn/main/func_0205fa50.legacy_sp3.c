@@ -16,8 +16,8 @@ typedef struct {
     int x140;
 } Stream;
 
-extern int GsMem_Alloc(int a);
-extern void Gpi_SetErrorString(void *p, char *msg);
+extern void *GsMem_Alloc(int size);
+extern void Gpi_SetErrorString(void *context, char *message);
 extern char data_02100d40[];
 
 int func_0205fa50(void *pp, Stream **out, int id) {

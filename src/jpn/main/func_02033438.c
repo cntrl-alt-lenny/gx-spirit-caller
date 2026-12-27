@@ -1,4 +1,4 @@
-/* func_02033438: bit-clear with early-return-on-clear.
+/* Wifi_LogOut: bit-clear with early-return-on-clear.
  *
  *     push   {r3, lr}
  *     ldr    r1, [r0, #0xeac]
@@ -21,7 +21,7 @@ struct func_02033488_struct {
     unsigned int f_eac;
 };
 
-int func_02033438(struct func_02033488_struct *p) {
+int Wifi_LogOut(struct func_02033488_struct *p) {
     if (!(p->f_eac & 1)) return -1;
     p->f_eac &= ~1u;
     func_02033868();

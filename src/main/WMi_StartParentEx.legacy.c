@@ -11,10 +11,10 @@ typedef struct {
     unsigned short field_150;
 } Obj_0209ee20_t;
 
-extern void WMi_SetCallbackTable(int a0, void *a1);
-extern int WMi_SendCommand(int id, unsigned short count, ...);
+extern void WMi_SetCallbackTable(int index, void *callback);
+extern int WMi_SendCommand(int command, unsigned short count, ...);
 
-int WMi_StartParentEx(void *a0, int a1) {
+int WMi_StartParentEx(void *callback, int a1) {
     Obj_0209ee20_t *obj;
     int result = WMi_CheckStateEx(1, 2);
 
@@ -26,7 +26,7 @@ int WMi_StartParentEx(void *a0, int a1) {
     obj->field_150 = 0;
     obj->field_14c = 0;
 
-    WMi_SetCallbackTable(8, a0);
+    WMi_SetCallbackTable(8, callback);
     result = WMi_SendCommand(8, 1, a1);
 
     return (result == 0) ? 2 : result;

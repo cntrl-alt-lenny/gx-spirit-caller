@@ -1,0 +1,50 @@
+#include "game/ov002_markers.h"
+#include <nnsys/g2d.h>
+
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef struct { int x, y; } Vec;
+typedef struct { u32 attr; u16 tile; u16 pad; Vec pos; } Sprite;
+extern struct { char pad[0x38]; u32 flags; } gSharedState;
+extern char data_ov002_022d0f98[];
+extern void func_ov002_021c820c(int side, int index, u16 *out);
+extern void Ov002_GetBoardPosition(Vec *out, void *board, int player, int area, int index);
+
+void Ov002_DrawSlotRelations(Ov002BoardMarkers *self) {
+    int player, slot;
+    int relation;
+    char *row;
+    Vec pos;
+    Sprite sprite;
+
+    if (self->cursor.area > FIELD_SLOT) {
+        return;
+    }
+    if (self->relations[0][0] == 0xffff) {
+        func_ov002_021c820c(self->cursor.player, self->cursor.area,
+                self->relations[0]);
+    }
+    row = (char *)self;
+    for (player = 0; player < 2; player++) {
+        for (slot = 0; slot <= FIELD_SLOT; slot++) {
+            relation = ((Ov002BoardMarkers *)row)->relations[0][slot];
+            if ((relation & 0x100) > 0) {
+                if (gSharedState.flags & 8) {
+                    relation = 6;
+                } else {
+                    relation &= 0xff;
+                }
+            }
+            if (relation != 0) {
+                Ov002_GetBoardPosition(&pos, self, player, slot, 0);
+                int tile = (relation - 1) * 0x100 + 0xb280;
+                sprite.pos.x = pos.x;
+                sprite.attr = (((pos.x - 8) & 0x1ff) << 16) | (((pos.y - 8) & 0xff) | 0x40002000);
+                sprite.tile = (tile / 128) | 0x1400;
+                sprite.pos.y = pos.y;
+                NNS_G2dEntryOamManagerOam(data_ov002_022d0f98, &sprite, 1);
+            }
+        }
+        row += sizeof(self->relations[0]);
+    }
+}

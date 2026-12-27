@@ -2,8 +2,8 @@
 
 extern void        *data_02101ca4;
 extern int          data_0219ebec;
-extern void  func_0206a2a0(void *ctx, int v);
-extern void  func_0206a9f4(void *ctx);
+extern void  func_0206a2a0(void *ctx, int value);
+extern void  GsServerList_Disconnect(void *ctx);
 extern unsigned int func_020aace8(void *h);
 
 typedef void (*VFn)(unsigned char *, int, int, int);
@@ -29,5 +29,5 @@ void func_0206b1e4(unsigned char *ctx) {
     }
 
     (*(VFn *)(ctx + 0x488))(ctx, 4, data_0219ebec, *(int *)(ctx + 0x494));
-    func_0206a9f4(ctx);
+    GsServerList_Disconnect(ctx);
 }

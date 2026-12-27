@@ -1,9 +1,10 @@
 #include <nitro/mi.h>
 
-typedef struct { unsigned int lo, hi; } Row;
+typedef struct {
+    unsigned int lo, hi;
+} Row;
 
-void ClearChar(unsigned char *base, int off, int idx, int w, int n, unsigned int val, int unit)
-{
+void ClearChar(unsigned char *base, int off, int idx, int w, int n, unsigned int val, int unit) {
     if (w == 8 && n == 8) {
         MIi_CpuClearFast(val, base, unit << 3);
         return;
@@ -15,6 +16,7 @@ void ClearChar(unsigned char *base, int off, int idx, int w, int n, unsigned int
         unsigned int v;
         unsigned int *p, *end;
         unsigned int c;
+
         m = ((~0u >> s) << (r + s)) >> r;
         p = (unsigned int *)base + idx;
         end = p + n;
@@ -35,9 +37,11 @@ void ClearChar(unsigned char *base, int off, int idx, int w, int n, unsigned int
         unsigned int ch;
         unsigned int s = off * 8;
         unsigned int r = 64 - (s + w * 8);
+
         left = ~0u >> s;
         if (r >= 32) {
             unsigned int t = r - 32;
+
             lo = (left << (s + t)) >> t;
         } else {
             lo = left << s;

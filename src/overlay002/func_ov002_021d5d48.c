@@ -5,7 +5,7 @@
  *     bx  ip
  */
 
-extern void Ov002_QueueLinkSlots(int a, int b, int c, int d);
+extern void Ov002_QueueLinkSlots(int flag, int b, int c, int mode);
 
 void func_ov002_021d5d48(int a, int b, int c) {
     Ov002_QueueLinkSlots(a, b, c, 0xa);

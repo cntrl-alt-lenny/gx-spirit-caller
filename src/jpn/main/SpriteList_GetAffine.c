@@ -1,24 +1,18 @@
-/* SpriteList_GetAffine: switch(sel) returns base ptr/0, then adds (i << 5).
- *   cmp r0,#1; beq -> data_02103c8c[0]
- *   cmp r0,#2; beq -> data_02103c8c[1]
- *   else 0
- *   result = base + (i << 5)   (add r0,r0,r1,lsl#5  accumulator-first)
- */
+#include "../game/sprite_list.h"
 
-extern int data_02103c8c[];
+Sprite *SpriteList_GetAffine(int engine, int index) {
+    SpriteQueue *queue;
 
-int SpriteList_GetAffine(int sel, int i) {
-    int base;
-    switch (sel) {
-    case 1:
-        base = data_02103c8c[0];
+    switch (engine) {
+    case ENGINE_MAIN:
+        queue = data_02103c8c[0];
         break;
-    case 2:
-        base = data_02103c8c[1];
+    case ENGINE_SUB:
+        queue = data_02103c8c[1];
         break;
     default:
-        base = 0;
+        queue = 0;
         break;
     }
-    return base + (i << 5);
+    return &queue->output[index * 4];
 }

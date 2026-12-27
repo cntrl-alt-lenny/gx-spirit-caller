@@ -4,6 +4,7 @@ unsigned short WM_GetDispersionScanPeriod(void) {
     unsigned char mac[12];
     unsigned short sum;
     int i;
+
     func_02093a20(mac);
     for (i = 0, sum = 0; i < 6; i++) {
         sum += mac[i];

@@ -9,16 +9,16 @@ typedef struct Rec {
     int f4;
 } Rec;
 
-extern Rec *NNS_SndArcGetPlayerInfo(int i);
-extern void NNS_SndPlayerSetPlayableSeqCount(int i, int v);
-extern void NNS_SndPlayerSetAllocatableChannel(int i, int v);
-extern int NNS_SndPlayerCreateHeap(int i, int a, int b);
+extern Rec *NNS_SndArcGetPlayerInfo(int idx);
+extern void NNS_SndPlayerSetPlayableSeqCount(int idx, int v);
+extern void NNS_SndPlayerSetAllocatableChannel(int idx, int v);
+extern int NNS_SndPlayerCreateHeap(int idx, int pool, int size);
 
-int NNS_SndArcPlayerSetup(int arg)
-{
+int NNS_SndArcPlayerSetup(int arg) {
     int i;
     Rec *r;
     int j;
+
     NNS_SndArcGetCurrent();
     for (i = 0; i < 0x20; i++) {
         r = NNS_SndArcGetPlayerInfo(i);

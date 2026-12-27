@@ -182,7 +182,7 @@ void Text_SetLanguage(int language);
 void Text_GetEndPoint(TextState *text, int *x, int *y);
 int Text_Measure(TextState *text, char *s, int x, int y, int size);
 void Text_DrawWithOutline(TextState *text, char *s, char *dest, int x, int y, int size);
-void func_020051f4(TextState *text, char *s, char *dest, int x, int y, int size);
+void Text_Draw8bpp(TextState *text, char *s, char *dest, int x, int y, int size);
 int Text_GetWidth(char *s, int size);
 void Screen_Reset(void);
 void SpriteList_Create(int flags);
@@ -500,16 +500,16 @@ void Ov015_OpenMail(int id, char **tiles) {
     Fill32(0, *tiles, used);
     Text_InitArea(&gTextState, screen->picture.width, screen->picture.height);
     Text_SetColours(12, 1);
-    func_020051f4(&gTextState, title, *tiles, 4, 1, 14);
+    Text_Draw8bpp(&gTextState, title, *tiles, 4, 1, 14);
     Text_GetEndPoint(&gTextState, &x, &y);
     Text_SetColours(15, 1);
-    func_020051f4(&gTextState, text, *tiles, 4, y + 17, 14);
+    Text_Draw8bpp(&gTextState, text, *tiles, 4, y + 17, 14);
     Text_GetEndPoint(&gTextState, &x, &y);
     if (x <= 4) used = y;
     else used = y + 14;
     if (mail->extra != 0) {
         extra = Duelist_GetShortName(mail->extra);
-        func_020051f4(&gTextState, extra, *tiles, indent, y + 17, 12);
+        Text_Draw8bpp(&gTextState, extra, *tiles, indent, y + 17, 12);
         Text_GetEndPoint(&gTextState, &x, &y);
         if (x <= 4) used = y;
         else used = y + 12;

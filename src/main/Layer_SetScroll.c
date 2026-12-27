@@ -1,14 +1,14 @@
-void Layer_SetScroll(unsigned int layer, unsigned int x, unsigned int y)
-{
+#include "game/graphics_file.h"
+
+void Layer_SetScroll(u32 layer, u32 x, u32 y) {
     switch (layer) {
-    case 0: *(unsigned int *)0x04000010 = (x & 0x1ff) | ((y << 16) & 0x1ff0000); break;
-    case 1: *(unsigned int *)0x04000014 = (x & 0x1ff) | ((y << 16) & 0x1ff0000); break;
-    case 2: *(unsigned int *)0x04000018 = (x & 0x1ff) | ((y << 16) & 0x1ff0000); break;
-    case 3: *(unsigned int *)0x0400001c = (x & 0x1ff) | ((y << 16) & 0x1ff0000); break;
-    case 5: *(unsigned int *)0x04001010 = (x & 0x1ff) | ((y << 16) & 0x1ff0000); break;
-    case 6: *(unsigned int *)0x04001014 = (x & 0x1ff) | ((y << 16) & 0x1ff0000); break;
-    case 7: *(unsigned int *)0x04001018 = (x & 0x1ff) | ((y << 16) & 0x1ff0000); break;
-    case 8: *(unsigned int *)0x0400101c = (x & 0x1ff) | ((y << 16) & 0x1ff0000); break;
+    case LAYER_BG0: REG_BG0OFS = SCROLL_X(x) | SCROLL_Y(y); break;
+    case LAYER_BG1: REG_BG1OFS = SCROLL_X(x) | SCROLL_Y(y); break;
+    case LAYER_BG2: REG_BG2OFS = SCROLL_X(x) | SCROLL_Y(y); break;
+    case LAYER_BG3: REG_BG3OFS = SCROLL_X(x) | SCROLL_Y(y); break;
+    case LAYER_DB_BG0: REG_DB_BG0OFS = SCROLL_X(x) | SCROLL_Y(y); break;
+    case LAYER_DB_BG1: REG_DB_BG1OFS = SCROLL_X(x) | SCROLL_Y(y); break;
+    case LAYER_DB_BG2: REG_DB_BG2OFS = SCROLL_X(x) | SCROLL_Y(y); break;
+    case LAYER_DB_BG3: REG_DB_BG3OFS = SCROLL_X(x) | SCROLL_Y(y); break;
     }
 }
-

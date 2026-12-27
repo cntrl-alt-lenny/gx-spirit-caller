@@ -1,23 +1,8 @@
-/* Ov002_AiUsesArmedDragonLV5: helper(self, 1-bit0, 1); bool tail.
- *
- * Variant V9b, size 0x2c. Bool-from-helper
- * recipe + arg variant.
- */
+#include "game/ov002_ai.h"
 
-struct F02296594_F2 {
-    unsigned short bit0 : 1;
-    unsigned short pad  : 5;
-    unsigned short tag6 : 6;
-    unsigned short rest : 4;
-};
+extern int Ov002_AiCountPriorityMonsterTargets(Ov002Effect *effect, unsigned int player,
+        unsigned int);
 
-struct F02296594_Self {
-    unsigned short f0;
-    struct F02296594_F2 f2;
-};
-
-extern int func_ov002_02281760(struct F02296594_Self *self, unsigned int v, unsigned int k);
-
-int Ov002_AiUsesArmedDragonLV5(struct F02296594_Self *self) {
-    return func_ov002_02281760(self, 1 - self->f2.bit0, 1) != 0;
+int Ov002_AiUsesArmedDragonLV5(Ov002Effect *effect) {
+    return Ov002_AiCountPriorityMonsterTargets(effect, 1 - effect->player, 1) != 0;
 }

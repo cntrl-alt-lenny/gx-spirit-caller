@@ -5,7 +5,7 @@ struct Ov002Self {
     u16 b0 : 1;
 };
 
-extern int func_ov002_021c1ef0(struct Ov002Self *self, int player, int idx);
+extern int func_ov002_021c1ef0(struct Ov002Self *card, int side, int slot);
 extern int func_ov002_021c1e44(struct Ov002Self *self, int player, int idx);
 
 int Ov002_FitsSlotBlockAttack(struct Ov002Self *self, int player, int idx) {

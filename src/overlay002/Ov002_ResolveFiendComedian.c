@@ -7,13 +7,13 @@ extern struct State data_ov002_022ce288;
 
 extern int data_ov002_022cd744[];
 
-extern int Ov002_CanActivateEffect(void *p, void *q);
-extern unsigned int Ov002_Random(unsigned int x);
-extern int func_ov002_021ae664(int x);
-extern void func_ov002_0226b22c(int arg0,int arg1,int arg2,int arg3);
+extern int Ov002_CanActivateEffect(void *effect, void *context);
+extern unsigned int Ov002_Random(unsigned int upperBound);
+extern int Ov002_AskForCoinChoice(int text);
+extern void Ov002_RequestCoinToss(int player,int slot,int count,int prediction);
 extern void func_ov002_021e2b3c(void);
 extern void func_ov002_021e2c5c(void);
-extern void Ov002_QueueRemoveFromPlayByGraveCopy(int arg0,void *arg1,int arg2);
+extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player,void *card,int opposing);
 extern void Ov002_SendDeckTopToGrave(int a, int b, int c);
 int Ov002_ResolveFiendComedian(struct Self *self, void *q) {
     switch(data_ov002_022ce288.state) {
@@ -21,10 +21,10 @@ int Ov002_ResolveFiendComedian(struct Self *self, void *q) {
         if(Ov002_CanActivateEffect(self,q)==0) return 0;
         if(data_ov002_022cd744[self->bits.side]==1)
             data_ov002_022cf16c.dialogResult=Ov002_Random(2);
-        else func_ov002_021ae664(0x38);
+        else Ov002_AskForCoinChoice(0x38);
         return 0x7f;
     case 0x7f:
-        func_ov002_0226b22c(self->bits.side,self->bits.slot,1,data_ov002_022cf16c.dialogResult);
+        Ov002_RequestCoinToss(self->bits.side,self->bits.slot,1,data_ov002_022cf16c.dialogResult);
         return 0x7e;
     case 0x7e:
         func_ov002_021e2b3c();

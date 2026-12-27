@@ -3,8 +3,8 @@ typedef struct {
     void *list;
 } obj_0206b778_t;
 
-extern int DArray_GetCount(void *p);
-extern void *DArray_GetItem(char *s, int index);
+extern int DArray_GetCount(void *array);
+extern void *DArray_GetItem(char *array, int index);
 
 int func_0206b704(obj_0206b778_t *o, int key) {
     int n = DArray_GetCount(o->list);

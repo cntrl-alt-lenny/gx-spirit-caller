@@ -1,6 +1,6 @@
 /* func_ov002_021ba4ec: query func_ov002_021ba38c into a local; if it found
  * something, hand the local to Ov002_AddToHand, else return 0. */
-extern int func_ov002_021ba38c(int a, int b, int *out);
+extern int func_ov002_021ba38c(int player, int index, int *out);
 extern int Ov002_AddToHand(int a, int *out);
 int func_ov002_021ba4ec(int arg0) {
     int local;

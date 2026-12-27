@@ -17,6 +17,7 @@ int Ov004_RunWarpSetup(void) {
     int length;
     u32 now;
     u8 *value;
+
     gOv004_WarpExchangeStep = 1;
     while (!done && gOv004_WarpStopping == 0) {
         OS_Sleep(500);
@@ -40,7 +41,7 @@ int Ov004_RunWarpSetup(void) {
             gOv004_WarpExchangeStep = 3;
             break;
         case 3:         /* open the socket */
-            socket = func_0206ee58(2, 2, 0);
+            socket = SOC_OpenSocket(2, 2, 0);
             if (socket < 0) {
                 result = -2;
                 done = 1;
@@ -51,7 +52,7 @@ int Ov004_RunWarpSetup(void) {
             local.family = 2;
             local.port = WARP_SWAP16(0xe601);
             local.address = 0;
-            result = func_0206ee2c(socket, &local);
+            result = SOC_BindSocket(socket, &local);
             if (result < 0) {
                 result = -2;
                 done = 1;
@@ -61,15 +62,19 @@ int Ov004_RunWarpSetup(void) {
             break;
         case 4:         /* wait for the first message */
             if (Ov004_GetWarpTime() >= gOv004_WarpDeadline) {
-                func_0206ec40(socket);
+                SOC_CloseSocket(socket);
                 result = -3;
                 done = 1;
                 break;
             }
             from.length = sizeof(from);
             Ov004_MakeWarpFirstKey(&gOv004_WarpFirstKey, &from);
-            if (SOC_RecvFrom(socket, &gOv004_WarpPacket, PACKET_SIZE, 4, &from) <= 0) break;
-            if (Ov004_CheckWarpFirstMessage(&gOv004_WarpPacket, &gOv004_WarpWantsMac) == 0) break;
+            if (SOC_RecvFrom(socket, &gOv004_WarpPacket, PACKET_SIZE, 4, &from) <= 0) {
+                break;
+            }
+            if (Ov004_CheckWarpFirstMessage(&gOv004_WarpPacket, &gOv004_WarpWantsMac) == 0) {
+                break;
+            }
             gOv004_WarpDeadline = Ov004_GetWarpTime() + 30000;
             gOv004_WarpExchangeStep = 5;
             gOv004_WarpStep = 4;
@@ -83,16 +88,18 @@ int Ov004_RunWarpSetup(void) {
             break;
         case 6:         /* wait for the access point's half of the key */
             if (Ov004_GetWarpTime() >= gOv004_WarpDeadline) {
-                func_0206ec40(socket);
+                SOC_CloseSocket(socket);
                 result = -4;
                 done = 1;
                 break;
             }
-            if (SOC_RecvFrom(socket, &gOv004_WarpPacket, PACKET_SIZE, 4, &from) > 0
-                && Ov004_ReadWarpPacket(&gOv004_WarpPacket, 3, (u8 *)&gOv004_WarpMessage,
-                                       (u8 *)&gOv004_WarpFirstKey) != 0) {
+            if (SOC_RecvFrom(socket, &gOv004_WarpPacket, PACKET_SIZE, 4, &from) > 0 &&
+                Ov004_ReadWarpPacket(&gOv004_WarpPacket, 3, (u8 *)&gOv004_WarpMessage,
+                                     (u8 *)&gOv004_WarpFirstKey) != 0) {
                 value = Ov004_GetFirstWarpItem(&gOv004_WarpMessage, &type, &length);
-                if (type != 0x101) break;
+                if (type != 0x101) {
+                    break;
+                }
                 now = Ov004_GetWarpTime();
                 __memcpy(gOv004_WarpSessionKey, value, 8);
                 Ov004_GetMd5(gOv004_WarpDigest, &now, sizeof(now));
@@ -103,14 +110,16 @@ int Ov004_RunWarpSetup(void) {
                 Ov004_ReportWarpStatus();
                 break;
             }
-            if (Ov004_GetWarpTime() >= sentAt + 1000) gOv004_WarpExchangeStep = 5;
+            if (Ov004_GetWarpTime() >= sentAt + 1000) {
+                gOv004_WarpExchangeStep = 5;
+            }
             break;
         case 7:         /* send our half */
             gOv004_WarpMessageSize = Ov004_MakeWarpMessage(&gOv004_WarpMessage, 0x102,
-                                                      gOv004_WarpDigest, 8);
+                                                           gOv004_WarpDigest, 8);
             gOv004_WarpSentSize = Ov004_MakeWarpPacket(&gOv004_WarpPacket, 4, &gOv004_WarpMessage,
-                                                      gOv004_WarpMessageSize,
-                                                      (u8 *)&gOv004_WarpFirstKey);
+                                                       gOv004_WarpMessageSize,
+                                                       (u8 *)&gOv004_WarpFirstKey);
             Ov004_SendWarpPacket(socket, &from, &gOv004_WarpPacket, gOv004_WarpSentSize);
             sentAt = Ov004_GetWarpTime();
             __builtin__clear(&gOv004_WarpReceived, sizeof(gOv004_WarpReceived));
@@ -134,7 +143,7 @@ int Ov004_RunWarpSetup(void) {
             if (Ov004_GetWarpTime() >= sentAt + 1000) {
                 tries++;
                 if (tries >= 10) {
-                    func_0206ec40(socket);
+                    SOC_CloseSocket(socket);
                     result = -2;
                     done = 1;
                     break;
@@ -144,9 +153,10 @@ int Ov004_RunWarpSetup(void) {
             break;
         case 9:         /* confirm them */
             gOv004_WarpMessageSize = Ov004_MakeWarpMessage(&gOv004_WarpMessage, 0x301,
-                                                      &gOv004_WarpHasName, 1);
+                                                           &gOv004_WarpHasName, 1);
             gOv004_WarpSentSize = Ov004_MakeWarpPacket(&gOv004_WarpPacket, 6, &gOv004_WarpMessage,
-                                                      gOv004_WarpMessageSize, gOv004_WarpSessionKey);
+                                                       gOv004_WarpMessageSize,
+                                                       gOv004_WarpSessionKey);
             if (Ov004_GetWarpDriverState() != 7) {
                 sentAt = Ov004_GetWarpTime() + 1000;
                 tries = 10;
@@ -170,7 +180,11 @@ int Ov004_RunWarpSetup(void) {
             break;
         }
     }
-    if (socket != 0) func_0206ec40(socket);
-    if (gOv004_WarpStopping != 0) result = -8;
+    if (socket != 0) {
+        SOC_CloseSocket(socket);
+    }
+    if (gOv004_WarpStopping != 0) {
+        result = -8;
+    }
     return result;
 }

@@ -4,8 +4,8 @@
 
 extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern int func_02054e54(void *p, int mode);
-extern int Gs_CloseSocket(void *p);
-extern void GsMem_Free(void *p);
+extern int Gs_CloseSocket(void *socket);
+extern void GsMem_Free(void *block);
 
 extern char data_02100ae8[];
 extern char data_02100ad8[];

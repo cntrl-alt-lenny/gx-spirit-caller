@@ -1,4 +1,3 @@
-/* USA: the puzzle state starts at 0x021b9790, 0x100 bytes earlier than in EUR. */
 /* The duel puzzles: their list, the page of the chosen one, and the way between them.
  *
  * /DataRoom/puzzletree.bin has the items of the list: three difficulties with fifteen puzzles each.
@@ -56,7 +55,7 @@ typedef struct {
     void *animationFile, *cellFile; /* 0x15c */
     AnimationBank *animationBank;
     CellBank *cellBank;
-    int iconCells[ICONS];
+    void *iconCells[ICONS];
     CellAnimation newIcon;          /* 0x180: "NEW" flashes */
     int gameText[15];               /* 0x1d4: the first word is the language */
     int textOffsets[TEXTS];

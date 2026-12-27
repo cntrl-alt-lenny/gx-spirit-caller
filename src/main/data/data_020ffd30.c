@@ -2,7 +2,7 @@
  * token.
  * "\\reason\\" (8 chars + NUL, zero-padded to 12 bytes (automatic from
  * array size > literal length)).
- * Reader(s): func_02055a84 (relocs.txt from:0x02055bfc kind:load
+ * Reader(s): Gp_RequestBuddy (relocs.txt from:0x02055bfc kind:load
  * to:0x020ffd30).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x020ffd30-0x020ffd3c.

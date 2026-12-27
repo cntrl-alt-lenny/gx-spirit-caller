@@ -30,12 +30,12 @@ typedef struct {
     int x;
     int y;
 } Entry;
-extern int func_02048094(void);
+extern int DwcLogin_GetUserData(void);
 extern int DWC_GetGsProfileId(int context, void *entry);
 extern int func_020530f0(void *p);
-extern int func_020556c4(void *a0, int a1, int *out);
-extern int func_02055744(void *a0, int id, Entry *out);
-extern int func_02045a74(char *key, char *out, char *text, int sep);
+extern int Gp_GetBuddyIndex(void *a0, int a1, int *out);
+extern int Gp_GetBuddyStatus(void *a0, int id, Entry *out);
+extern int Dwc_ReadDelimitedValue(char *key, char *out, char *text, int sep);
 extern long strtoul(char *s, char **end, int base);
 extern long long OS_GetTick(void);
 extern int func_0204d210(int a, int b);
@@ -87,7 +87,7 @@ int func_0204cf08(int a, int b, int c) {
             return 0;
         }
         looped = 1;
-        ctx = func_02048094();
+        ctx = DwcLogin_GetUserData();
         s1 = (Single *)DwcMatch_GetWork();
         s2 = (Single *)DwcMatch_GetWork();
         s3 = (Single *)DwcMatch_GetWork();
@@ -98,12 +98,12 @@ int func_0204cf08(int a, int b, int c) {
             if (id == DwcMatch_GetWork()->unkf4[i]) break;
         }
         if (i <= DwcMatch_GetWork()->count) continue;
-        r = func_020556c4(DwcMatch_GetWork()->unk0, id, &idx);
-        if ((r | func_02055744(DwcMatch_GetWork()->unk0, idx, &entry)) != 0) continue;
+        r = Gp_GetBuddyIndex(DwcMatch_GetWork()->unk0, id, &idx);
+        if ((r | Gp_GetBuddyStatus(DwcMatch_GetWork()->unk0, idx, &entry)) != 0) continue;
         if (entry.type != 4) continue;
-        i = func_02045a74(data_020ff8e8, n1, entry.text, 0x2f);
-        r = func_02045a74(data_020ff8ec, n2, entry.text, 0x2f);
-        k = func_02045a74(data_020ff8f0, n3, entry.text, 0x2f);
+        i = Dwc_ReadDelimitedValue(data_020ff8e8, n1, entry.text, 0x2f);
+        r = Dwc_ReadDelimitedValue(data_020ff8ec, n2, entry.text, 0x2f);
+        k = Dwc_ReadDelimitedValue(data_020ff8f0, n3, entry.text, 0x2f);
         if (i <= 0 || r <= 0 || k <= 0) continue;
         if (strtoul(n1, 0, 10) != 3) continue;
         if (strtoul(n2, 0, 10) != DwcMatch_GetWork()->unk16) continue;

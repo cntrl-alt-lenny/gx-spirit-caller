@@ -4,16 +4,16 @@
  *     stmdb sp!, {r3, lr}
  *     cmp   r0, #0x0
  *     ldmeqia sp!, {r3, pc}
- *     bl    func_020361fc
+ *     bl    Sound_StopLinkedEntries
  *     bl    func_02036260
  *     ldmia sp!, {r3, pc}
  */
 
-extern void func_020361fc(int x, int);
+extern void Sound_StopLinkedEntries(int x, int);
 extern void func_02036260(void);
 
 void func_02036248(int x, int arg1) {
     if (x == 0) return;
-    func_020361fc(x, arg1);
+    Sound_StopLinkedEntries(x, arg1);
     func_02036260();
 }

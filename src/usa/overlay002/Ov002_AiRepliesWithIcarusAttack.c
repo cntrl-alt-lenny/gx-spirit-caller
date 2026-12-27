@@ -1,17 +1,12 @@
-struct F02286f74_F2 {
-    unsigned short bit0 : 1;
-    unsigned short rest : 15;
-};
-struct F02286f74_Self {
-    unsigned short f0;
-    struct F02286f74_F2 f2;
-};
+#include "../game/ov002_ai.h"
 
-extern int func_ov002_02280870(unsigned int bit);
-extern int func_ov002_021f153c(unsigned int bit, int player, int idx);  /* helper2 takes this fn-ptr */
-extern int Ov002_CountSlotsWhere(void *self, int (*fn)());
+extern int Ov002_AiCompareBoards(unsigned int player);
+extern int Ov002_FitsSlotDestroyOpposingCardTarget(unsigned int effect, int player, int targetSlot);
+extern int Ov002_CountSlotsWhere(void *effect, int (*test)());
 
-int Ov002_AiRepliesWithIcarusAttack(struct F02286f74_Self *self) {
-    if (func_ov002_02280870(self->f2.bit0) < 0) return 0;
-    return Ov002_CountSlotsWhere(self, func_ov002_021f153c) >= 2;
+int Ov002_AiRepliesWithIcarusAttack(Ov002Effect *effect) {
+    if (Ov002_AiCompareBoards(effect->player) < 0) {
+        return 0;
+    }
+    return Ov002_CountSlotsWhere(effect, Ov002_FitsSlotDestroyOpposingCardTarget) >= 2;
 }

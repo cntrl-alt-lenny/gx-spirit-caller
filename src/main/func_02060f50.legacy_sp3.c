@@ -3,13 +3,13 @@
 
 extern int data_02101354;
 extern int data_0219e510;
-extern int data_0219e514;
+extern signed char *data_0219e514;
 extern int data_0219e524;
 
-extern void GsMem_Free(int);
+extern void GsMem_Free(void *block);
 extern int func_02054e54(int a, int b);
-extern int Gs_CloseSocket(int a);
-extern void func_02060520(void);
+extern int Gs_CloseSocket(int socket);
+extern void GsData_ClearRequests(void);
 
 void func_02060f50(void)
 {
@@ -19,7 +19,7 @@ void func_02060f50(void)
     }
 
     data_02101354 = -1;
-    func_02060520();
+    GsData_ClearRequests();
 
     if (data_0219e514 == 0)
         return;

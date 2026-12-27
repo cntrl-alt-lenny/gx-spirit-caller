@@ -2,7 +2,7 @@ typedef struct {
     void **items;
     void *ctx;
     char pad8[4];
-    int (*cb)(int param1, void *ctx);
+    int (*cb)(void *param1, void *ctx);
     int a2;
 } Self02054568;
 
@@ -22,14 +22,14 @@ typedef struct {
 } Entry;
 
 extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
-extern int func_0205d648(void **pp, int val, int *out);
-extern void func_020544f4(Self02054568 *self, int param1);
+extern int func_0205d648(void **pp, int val, void **out);
+extern void GsHash_SetItem(Self02054568 *self, void *param1);
 extern char data_02100c94[];
 extern char data_02100c9c[];
 
-int func_0205d684(char **pp, int key) {
+void *func_0205d684(char **pp, int key) {
     Pool *pool = (Pool *)(*pp + 0x428);
-    int found;
+    void *found;
 
     if (key <= 0) {
         Assert_Fail(data_02100c94, data_02100c9c, 0, 0x2b5);
@@ -49,7 +49,7 @@ int func_0205d684(char **pp, int key) {
         e.x10 = 0;
         e.x18 = 0;
         e.x14 = 0;
-        func_020544f4(pool->list, (int)&e);
+        GsHash_SetItem(pool->list, &e);
     }
     pool->count++;
     if (func_0205d648((void **)pp, key, &found) != 0) {

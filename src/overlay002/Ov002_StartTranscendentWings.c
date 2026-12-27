@@ -1,17 +1,19 @@
+#include "game/ov002_choice_ids.h"
+
 typedef struct { unsigned short id; unsigned short bit0:1; unsigned short rest:15; } Self;
 extern struct { char pad[0x5b4]; int state; } data_ov002_022ce288;
 extern struct { char pad[0xd70]; int a; int b; int c; } data_ov002_022d016c;
-extern void func_ov002_021ae400(int a, int b);
+extern void Ov002_ShowPrompt(int player, int text);
 extern int Ov002_SendSlotWithoutSourceId(void *arg0, int arg1, int arg2);
-extern int func_ov002_021f40f4(unsigned short *p);
-extern int Ov002_EffectFitsSlot(int a0, int a1, int a2);
-extern void Ov002_StartSlotSelection(int arg0, int arg1, int arg2);
+extern int Ov002_GetHandSendCostCount(unsigned short *p);
+extern int Ov002_EffectFitsSlot(int effect, int player, int slot);
+extern void Ov002_StartSlotSelection(int player, int selectionCard, int filter);
 extern int Ov002_IsTargetPicked(void);
-extern void func_ov002_0226aea8(int arg0, int arg1, int arg2, int arg3);
+extern void Ov002_RequestSendHandAsCost(int player, int count, int monstersOnly, int spellsOnly);
 int Ov002_StartTranscendentWings(Self *self) {
     switch (data_ov002_022ce288.state) {
     case 0:
-        func_ov002_021ae400(self->bit0, 0x3a);
+        Ov002_ShowPrompt(self->bit0, MSG_SEND_TO_GRAVE);
         Ov002_StartSlotSelection(self->bit0, self->id, (int)Ov002_EffectFitsSlot);
         data_ov002_022ce288.state++;
         return 0;
@@ -25,7 +27,7 @@ int Ov002_StartTranscendentWings(Self *self) {
             return 0;
         }
     case 2:
-        func_ov002_0226aea8(self->bit0, func_ov002_021f40f4(&self->id), 0, 0);
+        Ov002_RequestSendHandAsCost(self->bit0, Ov002_GetHandSendCostCount(&self->id), 0, 0);
         return 1;
     default:
         return 1;

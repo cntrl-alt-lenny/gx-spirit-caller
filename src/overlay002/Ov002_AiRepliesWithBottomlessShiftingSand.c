@@ -1,27 +1,24 @@
-/* Ov002_AiRepliesWithBottomlessShiftingSand: gate on func_ov002_02286978(self) then
- * Ov002_CountMonsters(!self->b0); resolve two out-params via
- * func_ov002_02280a1c (once with !self->b0, once with self->b0) and
- * compare them.
- */
-#include "ov002_core.h"
+#include "game/ov002_ai.h"
 
-extern int func_ov002_02286978(struct Ov002Self *self);
-extern int Ov002_CountMonsters(int a);
-extern void func_ov002_02280a1c(int bit, int *out1, int *out2, int flag);
+extern int Ov002_AiIsOpponentsEndPhase(Ov002Effect *effect);
+extern int Ov002_CountMonsters(int);
+extern void Ov002_AiGetHighestAttackAndDefense(int player, int *attack, int *defence,
+        int faceUpOnly);
 
-int Ov002_AiRepliesWithBottomlessShiftingSand(struct Ov002Self *self) {
-    int local1, local2, local0;
+int Ov002_AiRepliesWithBottomlessShiftingSand(Ov002Effect *effect) {
+    int opposingAttack, ownAttack, defence;
 
-    if (func_ov002_02286978(self) == 0)
+    if (Ov002_AiIsOpponentsEndPhase(effect) == 0) {
         goto fail;
-    if (Ov002_CountMonsters(1 - self->b0) == 0)
+    }
+    if (Ov002_CountMonsters(1 - effect->player) == 0) {
         goto fail;
-
-    func_ov002_02280a1c(1 - self->b0, &local1, &local0, 1);
-    func_ov002_02280a1c(self->b0, &local2, &local0, 1);
-
-    if (local1 >= local2)
+    }
+    Ov002_AiGetHighestAttackAndDefense(1 - effect->player, &opposingAttack, &defence, 1);
+    Ov002_AiGetHighestAttackAndDefense(effect->player, &ownAttack, &defence, 1);
+    if (opposingAttack >= ownAttack) {
         return 1;
+    }
 fail:
     return 0;
 }

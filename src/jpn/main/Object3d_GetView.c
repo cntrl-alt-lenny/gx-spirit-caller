@@ -1,0 +1,9 @@
+/* The draw loop selects one of two cameras. */
+extern char data_0218fc30[];
+
+void *Object3d_GetView(int index) {
+    if (index < 0 || index >= 2) {
+        return 0;
+    }
+    return data_0218fc30 + index * 0xb8;
+}

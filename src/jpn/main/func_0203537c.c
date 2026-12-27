@@ -23,7 +23,7 @@ typedef struct {
 extern char gSoundEntries[];
 
 extern void func_02036248(Obj_020353cc *e, int val);
-extern int func_02037d70(Obj_020353cc *self, int val, int zero);
+extern int Sound_SetVolume(Obj_020353cc *modeArg, int val, int zero);
 
 int func_0203537c(Obj_020353cc *self, int idArg) {
     unsigned int i;
@@ -66,7 +66,7 @@ int func_0203537c(Obj_020353cc *self, int idArg) {
 
         result = 1;
         if (e->f_26 > self->f_26) {
-            func_02037d70(self, e->f_26, 0);
+            Sound_SetVolume(self, e->f_26, 0);
         }
         func_02036248(e, -1);
     }

@@ -1,8 +1,8 @@
 extern void *DwcMatch_GetWork(void);
-extern void DwcMatch_SetState(int x);
+extern void DwcMatch_SetState(int state);
 extern int func_0204b0d0(int a0);
-extern void func_0204bb5c(int, int);
-extern void func_0204c40c(int);
+extern void func_0204bb5c(int id, int kind);
+extern void func_0204c40c(int action);
 #define BYTE(p,o) (((unsigned char *)(p))[o])
 #define WORD(p,o) (*(int *)((char *)(p) + (o)))
 #define HALF(p,o) (*(unsigned short *)((char *)(p) + (o)))

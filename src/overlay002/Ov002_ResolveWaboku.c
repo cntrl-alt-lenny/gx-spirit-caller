@@ -29,7 +29,7 @@ struct S02217418 {
     u16 b4hi : 13;
 };
 
-extern void Ov002_QueueSetPlayerFlag(int a0, int a1, int a2);
+extern void Ov002_QueueSetPlayerFlag(int player, int bit, int enabled);
 
 int Ov002_ResolveWaboku(struct S02217418 *self) {
     if (self->bit2) return 0;

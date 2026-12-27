@@ -3,7 +3,7 @@
  * previously-unclaimed gap as sibling data_ov002_022ca468 (see that
  * file for the full provenance).
  *
- * STRONG: sole consumer func_ov002_022a6e04.s indexes this array in
+ * STRONG: sole consumer Ov002_GetBoardPosition.s indexes this array in
  * parallel with data_ov002_022ca468 via the identical runtime selector
  * (`ldr r1,[r6,r9,lsl#2]`) for indices {0,1}; a 3rd fallback branch
  * hardcodes `mov r2,#0x8c` / `mov r1,#0x68` (140, 104) -- exactly

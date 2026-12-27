@@ -14,8 +14,8 @@ typedef struct {
 extern char gOv002_Battle[];
 extern unsigned short data_ov002_022cf1a2[];
 extern unsigned short data_ov002_022cf1a4[];
-extern int Ov002_GetSlotCardId(int player, int kind);
-extern int Card_IsDestinyHero(int a0);
+extern int Ov002_GetSlotCardId(int player, int slot);
+extern int Card_IsDestinyHero(int id);
 
 int Ov002_CanActivateDShield(SelfCc98 *self) {
     int f4, f20, rowOff;

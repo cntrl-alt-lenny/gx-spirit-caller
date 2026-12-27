@@ -1,17 +1,16 @@
-extern int Duelist_GetPerson(int);
-extern int func_02011a60(int);
+#include "../game/deck.h"
+
+extern int Duelist_GetPerson(int duelist);
+extern int Duelist_GetDeckChapterTier(int chapter);      /* phase for deck selection */
 extern int Story_GetChapter(void);
 extern int Story_GetPart(void);
-extern int Deck_ChooseForPerson(int a, int b, int c, int d, int e);
 
-int Duelist_ChooseDeck(int arg0, int unused1) {
-    int v1 = Duelist_GetPerson(arg0);
-    int v3;
-    int v4;
-    int v5;
+int Duelist_ChooseDeck(int duelist, int unused) {
+    int person = Duelist_GetPerson(duelist);
+    int phase, chapter, part;
 
-    v3 = func_02011a60(Story_GetChapter());
-    v4 = Story_GetChapter();
-    v5 = Story_GetPart();
-    return Deck_ChooseForPerson(v1, v3, v4, v5, 0);
+    phase = Duelist_GetDeckChapterTier(Story_GetChapter());
+    chapter = Story_GetChapter();
+    part = Story_GetPart();
+    return Deck_ChooseForPerson(person, phase, chapter, part, 0);
 }

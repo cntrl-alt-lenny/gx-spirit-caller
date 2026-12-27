@@ -1,12 +1,7 @@
-/* Ov002_CommandEnterDrawPhase: thunk — tail-call Ov002_EnterPhase with r0=0x0.
- *
- *     ldr ip, =
- *     mov r0, #0x0
- *     bx  ip
- */
+#include "game/ov002_command.h"
 
-extern void Ov002_EnterPhase(int a);
+extern void Ov002_EnterPhase(int phase);
 
 void Ov002_CommandEnterDrawPhase(void) {
-    Ov002_EnterPhase(0x0);
+    Ov002_EnterPhase(DRAW_PHASE);
 }

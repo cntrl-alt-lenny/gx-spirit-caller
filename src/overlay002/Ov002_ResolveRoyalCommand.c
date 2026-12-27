@@ -1,6 +1,6 @@
 #include "game/ov002_duel.h"
 
-extern int Card_GetFlipKind(int x);
+extern int Card_GetFlipKind(int id);
 
 struct Arg {
     u16 f0;

@@ -11,14 +11,14 @@ typedef struct A0_t A0_t;
 /* The global pointer is reloaded across selection updates in the original. */
 extern u8 *gMbWork;
 extern void func_02093bfc(void);
-extern void func_020a09c8(int);
+extern void func_020a09c8(int index);
 extern int func_020a0e9c(A0_t *a0);
-extern int func_020a202c(Result *, void *, int, void *);
+extern int func_020a202c(Result *out, void *ranges, int value, void *table);
 extern int func_020a2cbc(int a, int b, int c);
-extern int func_020a553c(Cache *, int, void *, int);
+extern int func_020a553c(Cache *ctx, int address, void *dst, int size);
 extern void func_020a56bc(Node *node, int value, void *arg, unsigned int priority);
 extern int func_020a584c(int *p);
-extern void *func_020a5c80(Cmd *, void *);
+extern void *func_020a5c80(Cmd *src, void *dst);
 int func_020a0bd8(void) {
     Result result;
     Cmd cmd;

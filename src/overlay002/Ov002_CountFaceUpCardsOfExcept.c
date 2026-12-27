@@ -1,5 +1,5 @@
-extern int Card_IsMonster(int x);
-extern int Ov002_GetSlotCardId(int player, int idx);
+extern int Card_IsMonster(int id);
+extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_SlotMatchesCardId(int a, int b, int c);
 extern unsigned char data_ov002_022cf16c[];
 int Ov002_CountFaceUpCardsOfExcept(int player, int want, int exclude)

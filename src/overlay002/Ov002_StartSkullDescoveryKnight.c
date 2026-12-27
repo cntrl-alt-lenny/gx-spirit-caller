@@ -4,8 +4,8 @@
  * forward to func_ov002_021deb28(bit0, field5). Always returns 1. */
 #include "ov002_core.h"
 
-extern int Ov002_FindCard(int val);
-extern int func_ov002_021df2c4(int flag);
+extern int Ov002_FindCard(int copy);
+extern int func_ov002_021df2c4(int idx);
 extern void func_ov002_021deb28(int bit0, int field5);
 
 int Ov002_StartSkullDescoveryKnight(struct Ov002Self *self) {

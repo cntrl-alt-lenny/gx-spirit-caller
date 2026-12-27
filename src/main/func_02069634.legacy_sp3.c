@@ -1,8 +1,8 @@
 typedef struct T_0206b7d8 T_0206b7d8;
-extern int func_02055000(int a0);
+extern int Gs_IsSocketReadable(int a0);
 extern int func_02054d4c(int unused0, int unused1, int unused2, int unused3);
 extern void func_02067870(void *obj, unsigned char *buf, int count);
-extern int func_02069720(void *obj);
+extern int GsServerList_ProcessListUpdates(void *obj);
 extern int func_02069ec4(T_0206b7d8 *o);
 extern void func_0206b258(unsigned char *ctx);
 struct Obj {
@@ -19,7 +19,7 @@ int func_02069634(struct Obj *o) {
  int result;
  int n;
  int old;
- if (func_02055000(o->socket) == 0) return 0;
+ if (Gs_IsSocketReadable(o->socket) == 0) return 0;
  old = o->size;
  n = func_02054d4c(o->socket, (int)(o->buf + old), 0x1000 - old, 0);
  if ((unsigned int)(n + 1) <= 1) {
@@ -33,7 +33,7 @@ int func_02069634(struct Obj *o) {
  }
  if (o->state == 3) result = func_02069ec4((T_0206b7d8 *)o);
  if (result != 0) return result;
- if (o->state == 2 && o->size > 0) return func_02069720(o);
+ if (o->state == 2 && o->size > 0) return GsServerList_ProcessListUpdates(o);
  return 0;
 }
 

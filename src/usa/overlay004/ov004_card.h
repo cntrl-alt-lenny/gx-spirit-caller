@@ -31,14 +31,14 @@ extern int data_021a17e0[];                 /* the projection */
 extern Mtx33 data_021a1894;                 /* the rotation of the model */
 #define GLB_PROJECTION_FLAGS 0x50
 #define GLB_BASE_FLAGS 0xa4
-extern void func_020821b8(const Vec3 *position);    /* they set the place and the size */
-extern void func_020821e0(const Vec3 *scale);
+extern void func_020821b8(const Vec3 *src);    /* they set the place and the size */
+extern void func_020821e0(const Vec3 *src);
 extern void SetPackedField9C(int lights, int mode, int cull, int polygonId, int alpha, int misc);
 extern void func_020852b4(CardModel *model, int cull);       /* for all its materials */
 extern void func_020852f4(CardModel *model, int lights);
 extern void func_0208e7a8(void);                    /* resets the geometry engine */
-extern void G3i_OrthoW_(int top, int bottom, int left, int right, int near, int far, int w,
-    int isLoaded, int *matrix);
+extern void G3i_OrthoW_(int top, int bottom, int nearz, int farz, int left, int right, int scale,
+    int load, int *out);
 extern void MTX_Identity33_(Mtx33 *matrix);
 extern void NNS_G3dDraw(CardDrawState *object);
 extern void NNS_G3dGlbLightColor(u32 light, u32 colour);
@@ -62,9 +62,9 @@ typedef struct {
     int textureOffset, paletteOffset;
     char unk2c[0x10];
 } PictureRequest;                           /* 0x3c bytes */
-extern int func_02022b20(PictureRequest *request);
-extern int func_02021ad4(void);             /* starts that */
-extern void func_02021b58(void);            /* ends it */
+extern int LoadQueue_AddOrReplace(PictureRequest *entry);
+extern int Script_InitSingleSharedSlot(void);             /* starts that */
+extern void Script_ClearSharedObjects(void);            /* ends it */
 extern int Script_CountFrame(void);             /* once a frame */
 extern int func_02021bd4(void);             /* does nothing */
 #define SOUND_GOT_IT 0x5f

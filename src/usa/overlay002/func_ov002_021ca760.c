@@ -1,58 +1,68 @@
-/* Ov002_CommandAttackMonster: handle the command that starts an attack: set up the battle and the effects that
- * wait for one. */
+#include "../game/ov002_command.h"
 #include "../game/ov002_battle.h"
-#include "../game/ov002_duel.h"
+#include "game/card_ids.h"
 
-typedef struct { u16 flags, slot, targetSlot, target; char pad[0x804]; int active, phase; } State;
-extern State data_ov002_022ce870;
-extern void func_ov002_021b204c(int idx, int val, int flag);
-extern void func_ov002_021b1e40(int a0, int a1, int a2, int a3, int a4);
-extern int func_ov002_021b2f34(int arg0, int arg1, int arg2);
-extern int Ov002_GetSlotCardId(int player, int idx);
-extern int Card_GetFlipKind(int x);
-extern void Ov002_SetPlayerFlag(int arg0, int arg1, int arg2);
+extern void Ov002_RemoveEffectsById(int index, int effectId, int removeAll);
+extern void Ov002_AppendSlotEffect(int player, int slot, int kindAndParameter, int pair, int value);
+extern int Ov002_CountSlotLinksById(int player, int slot, int sourceId);
+extern int Ov002_GetSlotCardId(int player, int slot);
+extern int Card_GetFlipKind(int id);
+extern void Ov002_SetPlayerFlag(int player, int bit, int enabled);
 extern void Ov002_SetDuelFlag(int bit, int set);
-extern int func_ov002_0229acd0(int a, int b, int c, int d);
-extern int Ov002_IsScreenCommandBusy(int arg);
+extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+extern int Ov002_IsScreenCommandBusy(int screen);
+
 void Ov002_CommandAttackMonster(void) {
     int i;
-    int player = (data_ov002_022ce870.flags & 0x8000) ? 1 : 0;
-    int slot = data_ov002_022ce870.slot;
-    int targetSlot = data_ov002_022ce870.targetSlot;
-    int target = data_ov002_022ce870.target;
-    if (data_ov002_022ce870.phase == 0) {
-        int value = data_ov002_022cf08c.players[player & 1].slots[slot].card.index * 2 + data_ov002_022cf08c.players[player & 1].slots[slot].card.player;
-        int tvalue = data_ov002_022cf08c.players[target & 1].slots[targetSlot].card.index * 2 + data_ov002_022cf08c.players[target & 1].slots[targetSlot].card.player;
+    int player = COMMAND_PLAYER;
+    int slot = COMMAND.a;
+    int targetSlot = COMMAND.b;
+    int targetPlayer = COMMAND.c;
+
+    if (COMMAND_QUEUE.step == 0) {
+        int attackerCopy = COPY(SLOT(player, slot).card);
+        int targetCopy = COPY(SLOT(targetPlayer, targetSlot).card);
         gOv002_Battle.direct = 0;
         gOv002_Battle.player = player;
-        gOv002_Battle.other = target;
+        gOv002_Battle.other = targetPlayer;
         gOv002_Battle.slot = slot;
         gOv002_Battle.otherSlot = targetSlot;
-        gOv002_Battle.packed = value;
-        gOv002_Battle.unk24 = 0;
-        gOv002_Battle.sides[1 - player].packed = tvalue;
-        func_ov002_021b204c(data_ov002_022cf08c.players[player & 1].slots[11].chain, 0x1846, 1);
-        if (data_ov002_022cf08c.players[target & 1].slots[targetSlot].active == 0 && data_ov002_022cf08c.players[target & 1].slots[targetSlot].value != 0) {
-            if (func_ov002_021b2f34(player, slot, 0x1846) != 0) func_ov002_021b1e40(player, 11, 4, 0x1846, 0);
+        gOv002_Battle.packed = attackerCopy;
+        gOv002_Battle.revealedId = 0;
+        gOv002_Battle.sides[1 - player].packed = targetCopy;
+        Ov002_RemoveEffectsById(SLOT(player, PLAYER_EFFECTS).chain, EFFECT_KEY_FACE_DOWN_TARGET, 1);
+        if (SLOT(targetPlayer, targetSlot).faceUp == 0 &&
+                SLOT(targetPlayer, targetSlot).battlePosition != 0) {
+            if (Ov002_CountSlotLinksById(player, slot, EFFECT_KEY_FACE_DOWN_TARGET) != 0) {
+                Ov002_AppendSlotEffect(player, PLAYER_EFFECTS, 4, EFFECT_KEY_FACE_DOWN_TARGET, 0);
+            }
             switch (Ov002_GetSlotCardId(player, slot)) {
             case 0x1433:
-                if ((data_ov002_022cf08c.players[player & 1].slots[slot].active & ~((data_ov002_022cf08c.players[player & 1].slots[slot].flags >> 6) & 1) & ~(((data_ov002_022cf08c.players[player & 1].slots[slot].flags >> 1) | (data_ov002_022cf08c.players[player & 1].slots[slot].flags >> 2)) & 1)) && Card_GetFlipKind(data_ov002_022cf08c.players[target & 1].slots[targetSlot].card.id) == 1)
-                    func_ov002_021b1e40(target, targetSlot, 3, 0x1433, 0);
+                if (EFFECT_ACTIVE(SLOT(player, slot).faceUp, SLOT(player, slot).flags) &&
+                        Card_GetFlipKind(SLOT(targetPlayer, targetSlot).card.id) == 1) {
+                    Ov002_AppendSlotEffect(targetPlayer, targetSlot, 3, 0x1433, 0);
+                }
                 break;
             case 0x152d:
-                if (player == target) break;
+                if (player == targetPlayer) {
+                    break;
+                }
             case 0x178d:
-                func_ov002_021b1e40(player, 11, 4, 0x1846, 0);
+                Ov002_AppendSlotEffect(player, PLAYER_EFFECTS, 4, EFFECT_KEY_FACE_DOWN_TARGET, 0);
                 break;
             }
         }
         for (i = 0; i <= 4; i++) {
-            if (i != slot && Ov002_GetSlotCardId(player, i) == 0x1a79) data_ov002_022cf08c.players[player & 1].slots[i].counter = 0;
+            if (i != slot && Ov002_GetSlotCardId(player, i) == ULTIMATE_TYRANNO) {
+                SLOT(player, i).counter = 0;
+            }
         }
         Ov002_SetPlayerFlag(player, 0x12, 1);
         Ov002_SetDuelFlag(1, 1);
-        func_ov002_0229acd0(11, slot, target, targetSlot);
-        data_ov002_022ce870.phase++;
+        Ov002_StartScreenCommand(11, slot, targetPlayer, targetSlot);
+        COMMAND_QUEUE.step++;
     }
-    if (Ov002_IsScreenCommandBusy(11) == 0) data_ov002_022ce870.active = 0;
+    if (Ov002_IsScreenCommandBusy(11) == 0) {
+        COMMAND_QUEUE.active = 0;
+    }
 }

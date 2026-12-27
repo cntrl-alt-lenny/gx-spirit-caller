@@ -1,8 +1,9 @@
+#include "game/ov002_areas.h"
 #include "ov002_core.h"
 
 extern int data_ov002_022cf0a0[];
-extern int Card_IsMonster(int x);
-extern int func_0202eee4(int a0);
+extern int Card_IsMonster(int id);
+extern int func_0202eee4(int card);
 
 void func_ov002_022506d8(int player, int unused1, int unused2) {
     int b0 = player & 1;
@@ -14,7 +15,7 @@ void func_ov002_022506d8(int player, int unused1, int unused2) {
         do {
             int id = row->id;
             if (Card_IsMonster(id) != 0 && func_0202eee4(id) != 0) {
-                Ov002_AddToCardList(player, 14, idx);
+                Ov002_AddToCardList(player, GRAVE, idx);
             }
             idx++;
             row++;

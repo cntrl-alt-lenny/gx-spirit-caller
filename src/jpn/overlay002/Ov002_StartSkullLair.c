@@ -1,3 +1,4 @@
+#include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
 
 typedef struct { u16 id; u16 side:1; u16 pad:11; u16 mode:2; u16 pad2:2; u16 f4,f6,count,limit; } Self;
@@ -8,24 +9,24 @@ extern struct State data_ov002_022ce1a8;
 
 extern int data_ov002_022cd664[];
 
-extern void func_ov002_021ae320(int a,int b);
-extern int Ov002_AskYesNo(int x);
-extern void Ov002_OpenCardList(int player,int phase,int card,int arg);
+extern void Ov002_ShowPrompt(int player,int text);
+extern int Ov002_AskYesNo(int text);
+extern void Ov002_OpenCardList(int player,int mode,int card,int filter);
 extern int *Ov002_GetChosenListCard(void);
-extern void func_ov002_021aff1c(s32 id);
-extern int Ov002_SlotHasEffect(int arg0,int arg1,int arg2);
+extern void Ov002_SelectListCardByOrder(s32 order);
+extern int Ov002_SlotHasEffect(int player,int slot,int effectId);
 extern int Ov002_CountMonsters(int arg0);
-extern int Ov002_CountMonstersInGrave(int self);
+extern int Ov002_CountMonstersInGrave(int player);
 extern int Ov002_GetSlotLevel(int player, int slot);
-extern void Ov002_QueueRemoveFromPlayByGraveCopy(int arg0,void *arg1,int arg2);
+extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player,void *card,int opposing);
 extern int Ov002_RemoveSlotFromPlay(int a,int b,int c,int unused3);
-extern int func_ov002_021f6850(struct Ov002Self *self,int player,int idx);
-extern int func_ov002_02203a9c(Self02203b8c *self, int arg1);
-extern int Ov002_CountFittingSlots(void *self);
-extern int Ov002_CountFittingSlotsOf(int a,int b);
-extern void Ov002_StartSlotSelection(int arg0,int arg1,int arg2);
+extern int Ov002_IsOwnOccupiedMonsterSlot(struct Ov002Self *self,int player,int idx);
+extern int Ov002_CanActivateRemoveMonstersByLevel(Self02203b8c *self, int arg1);
+extern int Ov002_CountFittingSlots(void *effect);
+extern int Ov002_CountFittingSlotsOf(int effect,int player);
+extern void Ov002_StartSlotSelection(int player,int selectionCard,int filter);
 extern int Ov002_IsTargetPicked(void);
-extern int func_ov002_02280604(int arg0,int arg1,int arg2,int limit);
+extern int Ov002_AiChooseListCards(int player,int effectId,int filter,int limit);
 int Ov002_StartSkullLair(Self *self, int arg1) {
     int limit, n;
     int low,high;
@@ -35,7 +36,7 @@ int Ov002_StartSkullLair(Self *self, int arg1) {
     case 0:
         if (self->mode==3) {
             data_ov002_022cf08c.dialogResult=1;
-        } else if (func_ov002_02203a9c(self, arg1)==2) {
+        } else if (Ov002_CanActivateRemoveMonstersByLevel(self, arg1)==2) {
             if (data_ov002_022cd664[self->side]==1) data_ov002_022cf08c.dialogResult=1;
             else Ov002_AskYesNo(0x10e);
         } else data_ov002_022cf08c.dialogResult=0;
@@ -47,7 +48,7 @@ int Ov002_StartSkullLair(Self *self, int arg1) {
         data_ov002_022ce1a8.step++;
         return 0;
     }
-    if (Ov002_SlotHasEffect(self->side,11,0x14a0)==0) {
+    if (Ov002_SlotHasEffect(self->side,PLAYER_EFFECTS,0x14a0)==0) {
         switch(data_ov002_022ce1a8.step) {
         case 2:
             if(data_ov002_022cd664[self->side]==1) {
@@ -63,12 +64,12 @@ int Ov002_StartSkullLair(Self *self, int arg1) {
                         if(Ov002_CountFittingSlotsOf((int)self,self->side)!=0) break;
                     }
                 }
-                func_ov002_02280604(self->side,self->id,0,limit);
+                Ov002_AiChooseListCards(self->side,self->id,0,limit);
                 data_ov002_022ce1a8.step=5;
                 data_ov002_022ce1a8.index=0;
                 return 0;
             }
-            func_ov002_021ae320(self->side,0xa4);
+            Ov002_ShowPrompt(self->side,0xa4);
             data_ov002_022ce1a8.step++;
             return 0;
         case 3:
@@ -86,7 +87,7 @@ int Ov002_StartSkullLair(Self *self, int arg1) {
             return 0;
         case 5:
             if(data_ov002_022ce1a8.index<data_ov002_022cf08c.dialogResult) {
-                func_ov002_021aff1c(data_ov002_022ce1a8.index+1);
+                Ov002_SelectListCardByOrder(data_ov002_022ce1a8.index+1);
                 Ov002_QueueRemoveFromPlayByGraveCopy(self->side,Ov002_GetChosenListCard(),0);
                 data_ov002_022ce1a8.index++;
                 return 0;
@@ -96,7 +97,7 @@ int Ov002_StartSkullLair(Self *self, int arg1) {
     } else {
         switch(data_ov002_022ce1a8.step) {
         case 2:
-            func_ov002_021ae320(self->side,0xa4);
+            Ov002_ShowPrompt(self->side,0xa4);
             data_ov002_022ce1a8.step++;
             data_ov002_022ce1a8.index=0;
             return 0;
@@ -123,7 +124,7 @@ int Ov002_StartSkullLair(Self *self, int arg1) {
                 data_ov002_022ce1a8.step=5;
                 return 0;
             }
-            Ov002_StartSlotSelection(self->side,self->id,(int)func_ov002_021f6850);
+            Ov002_StartSlotSelection(self->side,self->id,(int)Ov002_IsOwnOccupiedMonsterSlot);
             data_ov002_022ce1a8.step++;
             return 0;
         case 4:

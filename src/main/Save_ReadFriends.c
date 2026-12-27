@@ -1,55 +1,58 @@
 #include <nitro/mi.h>
 #include <nitro/os_lock.h>
 
-extern void *CARD_IsEnabled(void);
-/* The original calls these thunks with only r0 initialized. */
+#include "game/friend.h"
+
+/* These two labels must remain a word array and a scalar to match the load order. */
+extern int gSaveState[];
+extern u32 data_020c3f48;            /* largest lastMet value */
+extern int CARD_IsEnabled(void);
 extern void func_0209bfe4(int lock_id);
 extern void func_0209bfd4(int lock_id);
-extern int CARDi_RequestStreamCommand(int,int,int,int,int,int,int,int,int);
-extern int Save_GetChecksum(void *a, void *b);
-extern void *Save_HasError(void);
+extern int CARDi_RequestStreamCommand(int src, int dst, int length, int callback, int, int async,
+        int type, int retry, int mode);
+extern u32 Save_GetChecksum(void *data, u32 length);
+extern int Save_HasError(void);
 extern void ErrorScreen_HaltOnRead(void);
-extern int gSaveState[];
-extern unsigned int data_020c3f48;
-typedef struct {
-    char pad0[12];
-    unsigned int value;
-    char pad10[56];
-    int active;
-    char pad4c[8];
-} Entry;
-int Save_ReadFriends(Entry *p) {
+
+int Save_ReadFriends(Friend *friends) {
     int ok = 0;
-    int id;
-    unsigned int header[2];
-    unsigned int max;
+    int lock;
+    u32 header[2];
     int i;
+
     if (CARD_IsEnabled()) {
-        id = OS_GetLockID();
-        if (id != -3) {
-            func_0209bfe4((unsigned short)id);
+        lock = OS_GetLockID();
+        if (lock != -3) {
+            func_0209bfe4((u16)lock);
             gSaveState[1] |= !CARDi_RequestStreamCommand(0x8000, (int)header, 8, 0, 0, 0, 6, 1, 0);
             if (gSaveState[1] == 0 && header[0] == 0x59474652) {
-                gSaveState[1] |= !CARDi_RequestStreamCommand(0x8008, (int)p, 0x13b0, 0, 0, 0, 6, 1, 0);
-                if (header[1] == Save_GetChecksum(p, (void *)0x13b0))
+                gSaveState[1] |= !CARDi_RequestStreamCommand(0x8008, (int)friends,
+                    sizeof(Friend) * MAX_FRIENDS, 0, 0, 0, 6, 1, 0);
+                if (header[1] == Save_GetChecksum(friends, sizeof(Friend) * MAX_FRIENDS)) {
                     ok = 1;
+                }
             }
-            if (!ok) MI_CpuFill8(p, 0, 0x13b0);
-            func_0209bfd4(id & 0xffff);
-            OS_ReleaseLockID((unsigned int)id << 16 >> 16);
+            if (!ok) {
+                MI_CpuFill8(friends, 0, sizeof(Friend) * MAX_FRIENDS);
+            }
+            func_0209bfd4(lock & 0xffff);
+            OS_ReleaseLockID((u32)lock << 16 >> 16);
         }
     }
-    if (Save_HasError()) ErrorScreen_HaltOnRead();
+    if (Save_HasError()) {
+        ErrorScreen_HaltOnRead();
+    }
 
-    for (i = 0; i < 60; i++, p++) {
-        if (p->active) {
-            if (p->value > data_020c3f48) data_020c3f48 = p->value;
+    for (i = 0; i < MAX_FRIENDS; i++, friends++) {
+        if (friends->isUsed) {
+            if (friends->lastMet > data_020c3f48) {
+                data_020c3f48 = friends->lastMet;
+            }
         }
     }
-    if (gSaveState[1] == 0 && ok) return 1;
+    if (gSaveState[1] == 0 && ok) {
+        return 1;
+    }
     return 0;
 }
-
-
-
-

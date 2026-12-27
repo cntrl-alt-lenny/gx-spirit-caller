@@ -1,7 +1,7 @@
 /* data_02100408 (12 bytes, 4-aligned): GameSpy-style key/value protocol
  * token.
  * "\\challenge\\" (11 chars + NUL).
- * Reader(s): func_02058a08 (relocs.txt from:0x020590ac kind:load
+ * Reader(s): Gpi_HandleLoginReply (relocs.txt from:0x020590ac kind:load
  * to:0x02100408); func_0205938c (relocs.txt from:0x02059704 kind:load
  * to:0x02100408).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt

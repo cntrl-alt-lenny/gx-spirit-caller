@@ -14,9 +14,9 @@ struct Obj {
     u16 :1;
 };
 
-extern unsigned int Ov002_Random(unsigned int x);
-extern void func_ov002_021d8904(int player, int idx, int value);
-extern void func_ov002_021e16a4(int player, int id, int a, int b);
+extern unsigned int Ov002_Random(unsigned int upperBound);
+extern void func_ov002_021d8904(int player, int area, int copy);
+extern void func_ov002_021e16a4(int player, int id, int all, int flag);
 int Ov002_ResolveFusionGuard(struct Obj *self, struct Obj *other) {
     int n;
     Ov002CardWord *w;

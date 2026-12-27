@@ -2,7 +2,7 @@
  * token.
  * "\\userid\\" (8 chars + NUL, zero-padded to 12 bytes (automatic from
  * array size > literal length)).
- * Reader(s): func_02058a08 (relocs.txt from:0x020590b4 kind:load
+ * Reader(s): Gpi_HandleLoginReply (relocs.txt from:0x020590b4 kind:load
  * to:0x0210041c); func_0205938c (relocs.txt from:0x02059718 kind:load
  * to:0x0210041c).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt

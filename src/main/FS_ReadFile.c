@@ -1,5 +1,3 @@
-/* FS_ReadFile: thunk — `FSi_ReadFileCore` with r3 = mov #0x0. */
-
 typedef struct Node Node;
 
 extern int FSi_ReadFileCore(Node *self, int buffer, int size, int async);

@@ -1,6 +1,6 @@
 #include "ov002_core.h"
 
-extern int Ov002_GetSlotCardId(int player, int idx);
+extern int Ov002_GetSlotCardId(int player, int slot);
 
 int Ov002_CountActiveMonstersWithFlag18Of(int player, int want)
 {

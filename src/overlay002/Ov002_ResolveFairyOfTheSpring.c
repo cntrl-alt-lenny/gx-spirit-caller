@@ -8,10 +8,10 @@ struct S {
 
 extern int data_ov002_022ce288[];
 extern char data_ov002_022cf16c[];
-extern int Ov002_GetTargetCopy(struct S *self, int a);
-extern int Ov002_FindInGrave(unsigned int bit, int b);
-extern int func_ov002_021d7d0c(struct S *self, int a, void *p);
-extern void Ov002_AddPlayerEffect(unsigned int bit, u16 f0, int k, unsigned int v);
+extern int Ov002_GetTargetCopy(struct S *effect, int index);
+extern int Ov002_FindInGrave(unsigned int player, int copy);
+extern int func_ov002_021d7d0c(struct S *self, int player, void *card);
+extern void Ov002_AddPlayerEffect(unsigned int player, u16 f0, int k, unsigned int v);
 
 int Ov002_ResolveFairyOfTheSpring(struct S *self) {
     switch (data_ov002_022ce288[0x5a8 / 4]) {

@@ -28,13 +28,13 @@ struct F0220ad24_Self {
     struct F0220ad24_F4 f4;
 };
 
-extern int func_ov002_021f4004(struct F0220ad24_Self *self);
-extern int func_ov002_021ff080(unsigned int bit, int n, unsigned int field9,
-                                unsigned int z0, unsigned int z1);
-extern int func_ov002_0220d3e0(struct F0220ad24_Self *self, void *arg1);
+extern int Ov002_GetHandSendCostCount(struct F0220ad24_Self *self);
+extern int Ov002_HasSendableHandCost(unsigned int player, int remaining, unsigned int excluded,
+                                unsigned int check, unsigned int kind);
+extern int func_ov002_0220d3e0(struct F0220ad24_Self *effect, void *arg1);
 
 int Ov002_CanActivateTranscendentWings(struct F0220ad24_Self *self, void *arg1) {
-    int n = func_ov002_021f4004(self);
-    if (func_ov002_021ff080(self->f2.bit0, n, self->f4.field9, 0, 0) == 0) return 0;
+    int n = Ov002_GetHandSendCostCount(self);
+    if (Ov002_HasSendableHandCost(self->f2.bit0, n, self->f4.field9, 0, 0) == 0) return 0;
     return func_ov002_0220d3e0(self, arg1);
 }

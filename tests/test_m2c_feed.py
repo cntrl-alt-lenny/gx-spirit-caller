@@ -133,7 +133,7 @@ class TestResolveSymbol(unittest.TestCase):
     """Against the committed config/eur."""
 
     def test_resolve_by_name(self):
-        info = resolve_symbol("eur", "func_ov002_021aa4a0")
+        info = resolve_symbol("eur", "Ov002_DestroyMatchingEquips")
         self.assertEqual(info["module"], "ov002")
         self.assertEqual(info["isa"], "arm")
         self.assertEqual(info["addr"], 0x021AA4A0)
@@ -146,7 +146,7 @@ class TestResolveSymbol(unittest.TestCase):
 
     def test_address_disambiguated_by_module(self):
         info = resolve_symbol("eur", "0x021aa4a0", module_hint="ov002")
-        self.assertEqual(info["name"], "func_ov002_021aa4a0")
+        self.assertEqual(info["name"], "Ov002_DestroyMatchingEquips")
 
     def test_unknown_target_raises(self):
         with self.assertRaises(FeedError):
@@ -163,7 +163,7 @@ class TestResolveNamedFunctions(unittest.TestCase):
     LINES = {
         "arm9": "Task_Post kind:function(arm,size=0x40) addr:0x02006a00\nface kind:function(thumb,size=0x4) addr:0x02000100\n",
         "ov000": "Ov000_DrawText kind:function(arm,size=0x20) addr:0x021aa4a0\ngOv000_Text kind:bss addr:0x021aa500\n",
-        "ov002": "func_ov002_021aa4a0 kind:function(arm,size=0x20) addr:0x021aa4a0\n",
+        "ov002": "Ov002_DestroyMatchingEquips kind:function(arm,size=0x20) addr:0x021aa4a0\n",
     }
 
     def setUp(self):
@@ -490,7 +490,7 @@ class TestCliExitCodes(unittest.TestCase):
         self.assertEqual(rc, 1)
 
     def test_missing_objdump_exit_2(self):
-        rc = main(["--version", "eur", "func_ov002_021aa4a0",
+        rc = main(["--version", "eur", "Ov002_DestroyMatchingEquips",
                    "--objdump", "/no/such/objdump-binary-xyz"])
         self.assertEqual(rc, 2)
 

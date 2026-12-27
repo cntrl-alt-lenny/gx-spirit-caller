@@ -1,7 +1,7 @@
 #include <nitro/types.h>
 
 extern void *DwcMatch_GetWork(void);
-extern s32 func_0204b280(s32);
+extern s32 func_0204b280(s32 target);
 
 s32 func_0204c384(s32 *a0, u32 a1) {
     if (*(u8 *)((u8 *)DwcMatch_GetWork() + 0x1a6) != 0) {

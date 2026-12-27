@@ -1,9 +1,4 @@
-/* Ov002_CanActivateDShield: gate on self's packed "kind" field (bits [11:6] of the
- * u16 at +2) == 0x12, then on gOv002_Battle.f_4 matching self's bit0
- * flag and f_8==0, then on Card_IsDestinyHero(Ov002_GetSlotCardId(f_4,f_20))
- * being nonzero; finally checks the per-(f_4&1)-row, f_20-indexed cf0c2/cf0c4
- * sub-slot pair (20-byte stride), matching the established
- * data_ov002_022cf0c2 / data_ov002_022cf0c4 accessor idiom (Ov002_FitsSlotAcidTrapHole etc). */
+/* For the Destiny Hero slot, the first halfword tested must be zero and the next nonzero. */
 typedef struct {
     unsigned short f0;
     unsigned short b0 : 1;
@@ -14,8 +9,8 @@ typedef struct {
 extern char gOv002_Battle[];
 extern unsigned short data_ov002_022cf0c2[];
 extern unsigned short data_ov002_022cf0c4[];
-extern int Ov002_GetSlotCardId(int player, int kind);
-extern int Card_IsDestinyHero(int a0);
+extern int Ov002_GetSlotCardId(int player, int slot);
+extern int Card_IsDestinyHero(int id);
 
 int Ov002_CanActivateDShield(SelfCc98 *self) {
     int f4, f20, rowOff;

@@ -5,14 +5,15 @@ struct State { char pad[0x5b8]; int step; };
 extern struct State data_ov002_022ce288;
 
 extern int data_ov002_022cd744[];
-extern int Ov002_CountFittingSlots(void *self);
-extern void Ov002_AddTarget(struct Self *self,int side,int slot);
-extern int Ov002_EffectFitsSlot(int a0,int a1,int a2);
-extern int func_ov002_02280c40(int side,int other,int previous,int a,int b);
-extern int Ov002_AskYesNo(int x);
-extern void Ov002_StartSlotSelection(int arg0,int arg1,int arg2);
+extern int Ov002_CountFittingSlots(void *effect);
+extern void Ov002_AddTarget(struct Self *effect,int player,int slot);
+extern int Ov002_EffectFitsSlot(int effect,int player,int slot);
+extern int Ov002_AiFindStrongestMonster(int viewer,int player,int exclude,int useAttack,
+        int useDefence);
+extern int Ov002_AskYesNo(int text);
+extern void Ov002_StartSlotSelection(int player,int selectionCard,int filter);
 extern int Ov002_IsTargetPicked(void);
-extern int func_ov002_0223fd74(void *arg0,int arg1,int arg2);
+extern int Ov002_FitsUnchosenSlot(void *arg0,int arg1,int arg2);
 int Ov002_ChoosePenguinSoldier(struct Self *self) {
     switch(data_ov002_022ce288.step) {
     case 0:
@@ -25,7 +26,7 @@ int Ov002_ChoosePenguinSoldier(struct Self *self) {
                 count++;
             }
             for(;count<2;count++) {
-                previous=func_ov002_02280c40(self->side,1-self->side,previous,1,1);
+                previous=Ov002_AiFindStrongestMonster(self->side,1-self->side,previous,1,1);
                 if(previous>-1 && Ov002_EffectFitsSlot((int)self,1-self->side,previous)!=0)
                     Ov002_AddTarget(self,1-self->side,previous);
             }
@@ -36,7 +37,7 @@ int Ov002_ChoosePenguinSoldier(struct Self *self) {
         return 0;
     case 1:
         if(data_ov002_022cf16c.dialogResult==0) return 1;
-        Ov002_StartSlotSelection(self->side,self->id,(int)func_ov002_0223fd74);
+        Ov002_StartSlotSelection(self->side,self->id,(int)Ov002_FitsUnchosenSlot);
         data_ov002_022ce288.step++;
         return 0;
     case 2:
@@ -54,7 +55,7 @@ int Ov002_ChoosePenguinSoldier(struct Self *self) {
         return 0;
     case 4:
         if(data_ov002_022cf16c.dialogResult==0) return 1;
-        Ov002_StartSlotSelection(self->side,self->id,(int)func_ov002_0223fd74);
+        Ov002_StartSlotSelection(self->side,self->id,(int)Ov002_FitsUnchosenSlot);
         data_ov002_022ce288.step++;
         return 0;
     case 5:

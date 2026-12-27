@@ -1,12 +1,9 @@
-/* Ov002_ResolveFireDarts: dispatch on CE288.f_5a8: 0x7f sums three
- * d0d8c halfwords *100 and forwards to Ov002_DealEffectDamage; 0x80
- * extracts a 5-bit field from self+2 and forwards to
- * func_ov002_0226b184, returning 0x7f; anything else returns 0. */
+/* Roll three dice and deal the opponent 100 times the sum. */
 #include "ov002_core.h"
 
 extern char data_ov002_022d0d8c[];
-extern int Ov002_DealEffectDamage(int self, int arg1, int arg2);
-extern void func_ov002_0226b184(int arg0, int arg1, int arg2);
+extern int Ov002_DealEffectDamage(int card, int side, int amount);
+extern void Ov002_RequestMultipleDiceRolls(int player, int slot, int count);
 
 int Ov002_ResolveFireDarts(struct Ov002Self *self) {
     if (CE288->f_5a8 == 0x7f) {
@@ -18,7 +15,7 @@ int Ov002_ResolveFireDarts(struct Ov002Self *self) {
     {
         unsigned short raw = *(unsigned short *)((char *)self + 2);
         unsigned int field = (unsigned int)(raw << 26) >> 27;
-        func_ov002_0226b184(self->b0, field, 3);
+        Ov002_RequestMultipleDiceRolls(self->b0, field, 3);
         return 0x7f;
     }
 is_7f:

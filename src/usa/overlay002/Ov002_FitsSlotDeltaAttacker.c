@@ -1,9 +1,9 @@
 #include "../game/ov002_duel.h"
 
-extern int Ov002_GetSlotCardId(int a, int b);
+extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_IsNormalMonsterInSlot(int arg0, int arg1);
 extern int Ov002_SlotMatchesCardId(int a, int b, int c);
-extern int Card_IsToken(int unused0);
+extern int Card_IsToken(int id);
 struct Self { unsigned short f0; unsigned short side:1; };
 int Ov002_FitsSlotDeltaAttacker(struct Self *self, int player, int idx) {
 

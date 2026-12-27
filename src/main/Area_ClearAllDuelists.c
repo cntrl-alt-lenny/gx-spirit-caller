@@ -5,11 +5,11 @@ typedef struct {
     unsigned int rest : 23;
     char pad1[0x18 - 0xc];
 } Rec;
-
-struct Low8 { unsigned int b : 8; };
-
+struct Low8 {
+    unsigned int b : 8;
+};
 extern char *GetSystemWork(void);
-extern void SysWork_SetVisitEventSeen(int v);
+extern void SysWork_SetVisitEventSeen(int seen);
 
 void Area_ClearAllDuelists(void) {
     char *w = GetSystemWork();

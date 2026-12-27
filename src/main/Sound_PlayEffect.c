@@ -1,9 +1,10 @@
 extern int func_02034a84(int a);
-extern int func_02036d7c(int a, int b, int c, int d);
+extern int func_02036d7c(int idArg, int slot, int value, int flagsArg);
 extern unsigned short gSound[];
 
-int Sound_PlayEffect(int a0, int r1, int r2, int r3) {
-    if ((gSound[0x12/2] & 0x4000) == 0)
+int Sound_PlayEffect(int sound, int slot, int value, int flags) {
+    if ((gSound[0x12 / 2] & 0x4000) == 0) {
         return 0;
-    return func_02036d7c(func_02034a84(a0) | 0x1000000, r1, r2, r3 | 0x1400);
+    }
+    return func_02036d7c(func_02034a84(sound) | 0x1000000, slot, value, flags | 0x1400);
 }

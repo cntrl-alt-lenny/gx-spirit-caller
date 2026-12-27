@@ -1,3 +1,4 @@
+#include <nitro/mi.h>
 #include <nitro/os_cache.h>
 
 typedef unsigned char u8;
@@ -109,14 +110,13 @@ extern u16 data_021a9810, data_0210260c, data_02102610, data_02102614, data_0210
 extern Msg data_021a9820;
 
 extern void func_02093b08(void);
-extern void MI_DmaCopy16(u32 dmaNo, u32 src, u32 dest, u32 size);
-extern void MIi_CpuCopy16(int src, int dst, int size);
 extern int WM_SetPortCallback(int id, EventCb cb, int arg);
-extern int WM_StartConnectEx(int a, u16 *buf, void *src, u32 w, u16 extra);
-extern int WM_StartScan(int a0, Msg *msg);
-extern int WM_End(int a0);
-extern int WM_StartMPEx(void *a0, void *a1, int a2, int a3, u16 a4, u16 a5, u16 a6, int a7, int a8, int a9, int a10);
-extern int WM_SetLifeTime(int a, int b, int c, int d, u16 e);
+extern int WM_StartConnectEx(int callback, u16 *buf, void *src, u32 w, u16 extra);
+extern int WM_StartScan(int callback, Msg *msg);
+extern int WM_End(int callback);
+extern int WM_StartMPEx(void *callback, void *a1, int a2, int a3, u16 a4, u16 a5, u16 a6, int a7,
+        int a8, int a9, int a10);
+extern int WM_SetLifeTime(int callback, int b, int c, int d, u16 e);
 extern void func_020a34e8(u16 a, int b);
 extern int MBi_CommEnd(void);
 extern int func_020a5364(void);
@@ -137,16 +137,16 @@ static inline void storeScan(Work *s, ScanEvent *ev) {
             records[i].ev.f36 = ev->f36;
             records[i].ev.info = ev->info;
             DC_InvalidateRange(&s->records[i], 0xc0);
-            MI_DmaCopy16(data_021a9810, (u32)s->scanBuf, (u32)&s->records[i], 0xc0);
+            MI_DmaCopy16(data_021a9810, s->scanBuf, &s->records[i], 0xc0);
             s->f5ec = i;
             return;
         }
     }
     if (i < 16) {
         s->f5e0 = i + 1;
-        MIi_CpuCopy16((int)ev, (int)&records[i].ev, 0xb8);
+        MIi_CpuCopy16(ev, &records[i].ev, 0xb8);
         DC_InvalidateRange(&s->records[i], 0xc0);
-        MI_DmaCopy16(data_021a9810, (u32)s->scanBuf, (u32)&s->records[i], 0xc0);
+        MI_DmaCopy16(data_021a9810, s->scanBuf, &s->records[i], 0xc0);
         s->f5ec = i;
     }
 }

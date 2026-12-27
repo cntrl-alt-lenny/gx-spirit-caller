@@ -1,5 +1,5 @@
 /* push {r3, lr}
- *   bl func_02034134()
+ *   bl Wifi_GetLinkTask()
  *   cmp r0, #0; popeq
  *   add r0, r0, #0x48; add r0, r0, #0x400      ; ptr + 0x448 (split immediate)
  *   mov r1, #0; mov r2, #0x3c
@@ -9,10 +9,10 @@
 
 #include <nitro/mi.h>
 
-extern void *func_02034134(void);
+extern void *Wifi_GetLinkTask(void);
 
 void func_02034310(void) {
-    void *p = func_02034134();
+    void *p = Wifi_GetLinkTask();
     if (p == 0) return;
     MI_CpuFill8((char *)p + 0x448, 0, 0x3c);
 }

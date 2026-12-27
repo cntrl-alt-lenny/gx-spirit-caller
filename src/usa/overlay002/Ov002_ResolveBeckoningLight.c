@@ -18,13 +18,13 @@ struct Ce288 {
 
 extern struct Ce288 data_ov002_022ce1a8;
 
-extern void Ov002_OpenCardList(int a, int b, int c, int d);
-extern int func_ov002_021aff6c(int a);
+extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
+extern int Ov002_GetListCardByOrder(int order);
 extern void Ov002_DiscardHandCard(int arg0, int arg1, int arg2);
-extern int func_ov002_021d7c1c(void *self, int a, int b);
+extern int func_ov002_021d7c1c(void *self, int player, int card);
 extern void func_ov002_021e2a4c(void);
 extern void func_ov002_021e2b6c(void);
-extern int Ov002_CountListableCards(int a, u16 b, int c);
+extern int Ov002_CountListableCards(int player, u16 card, int filter);
 
 int Ov002_ResolveBeckoningLight(struct Self0222ccb8 *self) {
     switch (data_ov002_022ce1a8.f5a8 - 0x7d) {
@@ -65,7 +65,7 @@ int Ov002_ResolveBeckoningLight(struct Self0222ccb8 *self) {
         unsigned int local = data_ov002_022ce1a8.f5ac;
         unsigned int other = data_ov002_022cf08c.dialogResult;
         if (local < other) {
-            int r = func_ov002_021aff6c(local + 1);
+            int r = Ov002_GetListCardByOrder(local + 1);
             func_ov002_021d7c1c(self, self->f2.bit0, r);
             data_ov002_022ce1a8.f5ac++;
             return 0x7d;

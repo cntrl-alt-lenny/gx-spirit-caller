@@ -1,8 +1,8 @@
 #include <nitro/os_thread.h>
 #include <nitro/os_sync.h>
 
-extern void OS_GetLowEntropyData(void *p);
-extern void CPS_SslAddRandomSeed(void *a0, int a1);
+extern void OS_GetLowEntropyData(void *out);
+extern void CPS_SslAddRandomSeed(void *data, int size);
 extern void OS_Sleep(int delay);
 
 int func_02041dc8(char *self)

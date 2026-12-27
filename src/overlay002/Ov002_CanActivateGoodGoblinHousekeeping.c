@@ -12,7 +12,7 @@ struct Obj_0220a184 {
 };
 
 extern char data_ov002_022cf17c[];
-extern u32 Ov002_CountInGrave(u32 a, u32 b);
+extern u32 Ov002_CountInGrave(u32 side, u32 id);
 
 s32 Ov002_CanActivateGoodGoblinHousekeeping(struct Obj_0220a184 *p)
 {

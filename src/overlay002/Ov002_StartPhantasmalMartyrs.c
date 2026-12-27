@@ -17,7 +17,7 @@ extern struct F021fae7c_State data_ov002_022ce288;
 extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf178[];
 
-extern void Ov002_SendHandCardToGrave(unsigned int a, void *b, void *c);
+extern void Ov002_SendHandCardToGrave(int player, void *card, int flags);
 extern void func_ov002_021e2b3c(void);
 extern void func_ov002_021e2c5c(void);
 

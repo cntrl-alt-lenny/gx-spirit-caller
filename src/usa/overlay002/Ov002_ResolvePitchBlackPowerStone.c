@@ -5,7 +5,7 @@ extern int func_ov002_021b9d20(int arg0, int arg1);
 extern void func_ov002_021d90f0(int a, int b, int c);
 extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
 extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
-extern int func_ov002_02257564(int arg0, int arg1, int arg2);
+extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
 int Ov002_ResolvePitchBlackPowerStone(struct Node *self) {
     int packed, a, b;
     if (self->f12 == 0) return 0;
@@ -13,7 +13,7 @@ int Ov002_ResolvePitchBlackPowerStone(struct Node *self) {
         packed = Ov002_GetTargetSlot((struct node *)self, 0);
         a = packed & 0xff;
         b = ((u16)packed >> 8) & 0xff;
-        if (func_ov002_02257564((int)self, a, b) != 0) {
+        if (Ov002_EffectStillFitsSlot((int)self, a, b) != 0) {
             if (func_ov002_021b9d20(self->side, self->index) != 0) {
                 func_ov002_021d90f0(self->side, self->index, -1);
                 func_ov002_021d90f0(a, b, 1);

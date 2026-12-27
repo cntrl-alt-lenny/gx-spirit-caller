@@ -11,8 +11,8 @@ typedef struct {
 } Req;
 
 extern int func_0205bdec(void *obj, int a1, int a2, void **out, int a4, int a5, int a6);
-extern int func_0205fb14(Owner **pp, Req *req);
-extern int func_02056034(void *pp, int a1);
+extern int func_0205fb14(Owner **self, Req *req);
+extern int func_02056034(void *pp, int wait);
 
 int func_0205f9bc(Owner **pp, int a1, int a2, int a3, int a4) {
     Owner *o = *pp;

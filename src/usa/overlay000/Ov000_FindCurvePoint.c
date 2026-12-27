@@ -6,8 +6,8 @@ typedef struct {
     int m[16];
 } Matrix44;
 extern Matrix44 gOv000_HermiteMatrix;
-extern void MTX_Concat44(Matrix44 *a, Matrix44 *b, Matrix44 *product);
-extern void MTX_TransApply44(Matrix44 *matrix, Matrix44 *result, int x, int y, int z);
+extern void MTX_Concat44(Matrix44 *left, Matrix44 *right, Matrix44 *out);
+extern void MTX_TransApply44(Matrix44 *src, Matrix44 *dst, int x, int y, int z);
 
 void Ov000_FindCurvePoint(Vec3 *point, const Vec3 *start, const Vec3 *startTangent,
     const Vec3 *end, const Vec3 *endTangent, int time) {

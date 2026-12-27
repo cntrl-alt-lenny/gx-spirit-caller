@@ -1,22 +1,16 @@
-#include "ov002_core.h"
+#include "../game/ov002_chain.h"
 
-struct S02257704 {
-    char _pad0[8];
-    int f8;
-};
+extern u32 Ov002_GetSlotMaskWhere(void *effect, Ov002SlotTest test);
 
-extern struct S02257704 *func_ov002_0225737c(void *self);
-extern int func_ov002_02257668(void *self, int val);
-
-int Ov002_GetFittingSlots(void *self)
-{
-    struct S02257704 *r = func_ov002_0225737c(self);
+int Ov002_GetFittingSlots(void *effect) {
+    Ov002EffectRecord *record = Ov002_FindEffectRecord(effect);
     int result;
 
-    if (r == 0 || r->f8 == 0)
+    if (record == 0 || record->fitsSlot == 0) {
         return -1;
-    CE288->f_5c0 = 1;
-    result = func_ov002_02257668(self, r->f8);
-    CE288->f_5c0 = 0;
+    }
+    EFFECTS.recheckingSlot = 1;
+    result = Ov002_GetSlotMaskWhere(effect, record->fitsSlot);
+    EFFECTS.recheckingSlot = 0;
     return result;
 }

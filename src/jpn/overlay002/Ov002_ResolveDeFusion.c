@@ -8,22 +8,22 @@ extern struct State data_ov002_022ce1a8;
 extern int data_ov002_022cdba8[];
 extern int data_ov002_022cd664[];
 extern u16 Ov002_GetTargetSlot(struct node *, int);
-extern int Ov002_IsTargetStillThere(struct Node *, int, int *);
-extern int func_ov002_02257564(int, int, int);
+extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
+extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
 extern int Ov002_ReturnSlotToDeck(int, int, int);
 extern int func_ov002_021b9ac0(Ov002CardWord *);
-extern int func_ov002_0223b378(int);
-extern int Ov002_ListCards(int, int, int);
-extern int func_ov002_0223bbc4(int, int, int *);
-extern int Ov002_CountActiveCards(int);
-extern int Ov002_CountActiveCardsOf(int, int, int);
-extern int Ov002_FindInGrave(int, int);
-extern int func_ov002_021c3304(int, int, int);
+extern int Ov002_GetFusionMaterialCount(int fusionId);
+extern int Ov002_ListCards(int player, int card, int filter);
+extern int Ov002_CheckFusionMaterialArray(int, int, int *);
+extern int Ov002_CountActiveCards(int id);
+extern int Ov002_CountActiveCardsOf(int player, int id, int except);
+extern int Ov002_FindInGrave(int player, int copy);
+extern int func_ov002_021c3304(int player, int gravePlayer, int graveIndex);
 extern int Ov002_CanSpecialSummon(int a);
 extern int Ov002_CountFreeMonsterZones(int);
-extern int Ov002_AskYesNo(int);
+extern int Ov002_AskYesNo(int text);
 extern void func_ov002_021e2a4c(void);
-extern void func_ov002_0227acc8(int side, void *p, int c, int d);
+extern void func_ov002_0227acc8(int player, void *card, int faceUp, int sourceAndFlags);
 extern void func_ov002_021e2b6c(void);
 int Ov002_ResolveDeFusion(struct Self *self) {
  int lo, hi;
@@ -36,16 +36,16 @@ int Ov002_ResolveDeFusion(struct Self *self) {
   Ov002Slot *row;
   int required;
   if (!Ov002_IsTargetStillThere((struct Node *)self,0,0)) return 0;
-  if (!func_ov002_02257564((int)self,lo,hi)) return 0;
+  if (!Ov002_EffectStillFitsSlot((int)self,lo,hi)) return 0;
   row = data_ov002_022cf08c.players[lo & 1].slots;
   self->card = row[hi].card.id;
   self->value = row[hi].card.index * 2 + row[hi].card.player;
   Ov002_ReturnSlotToDeck((int)self,lo,hi);
   if (!func_ov002_021b9ac0(&row[hi].card)) return 0;
-  required = func_ov002_0223b378(self->card);
+  required = Ov002_GetFusionMaterialCount(self->card);
   self->count = Ov002_ListCards(self->side,self->id,self->value);
   if (self->count < required) return 0;
-  if (!func_ov002_0223bbc4(self->card,self->count,data_ov002_022cdba8)) return 0;
+  if (!Ov002_CheckFusionMaterialArray(self->card,self->count,data_ov002_022cdba8)) return 0;
   if (Ov002_CountActiveCards(0x159d)) {
    if (!Ov002_CountActiveCardsOf(self->side,0x158b,-1)) return 0;
   }
@@ -59,8 +59,8 @@ int Ov002_ResolveDeFusion(struct Self *self) {
   if (count > 0) {
   p = (Ov002Slot *)data_ov002_022cdba8;
   do {
-   int slot = Ov002_FindInGrave(self->side,p->card.index*2+p->card.player);
-   if (!func_ov002_021c3304(self->side,self->side,slot)) return 0;
+   int graveIndex = Ov002_FindInGrave(self->side,p->card.index*2+p->card.player);
+   if (!func_ov002_021c3304(self->side,self->side,graveIndex)) return 0;
    i++;
    p=(Ov002Slot *)((char *)p+4);
   } while (i<count);

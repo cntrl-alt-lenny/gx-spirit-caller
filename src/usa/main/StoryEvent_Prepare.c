@@ -1,42 +1,31 @@
-extern char *GetSystemWork(void);
-extern int func_020189f8(void *p);
-extern int StoryEvent_GetTrigger(char *obj);
-extern void func_02018694(char *obj);
-extern int func_0201b7ec(char *obj);
-extern int StoryEvent_CheckGoHome(char *obj);
-extern int StoryEvent_CheckGoToSchool(char *obj);
+#include "../game/system_work.h"
 
-typedef struct {
-    unsigned int lo8 : 8;
-    unsigned int byteA : 8;
-    unsigned int fieldB : 5;
-    unsigned int rest : 11;
-} Flags1c;
+extern int SysWork_GetDuelistThunk(void *p);
+extern int StoryEvent_GetTrigger(StoryRequest *event);
+extern void Story_DispatchChapter(StoryRequest *event);
+extern int StoryEvent_CheckDuelist(StoryRequest *event);
+extern int StoryEvent_CheckGoHome(StoryRequest *event);
+extern int StoryEvent_CheckGoToSchool(StoryRequest *event);
 
-void StoryEvent_Prepare(char *self) {
-    Flags1c *f;
-    int a, b, c;
+void StoryEvent_Prepare(StoryRequest *event) {
+    int duelist, home, school;
 
-    func_020189f8(GetSystemWork());
-    (void)StoryEvent_GetTrigger(self);
-
-    *(int *)(self + 0x10) = 0;
-    *(int *)(self + 0x8) = 0;
-    *(int *)self = 0;
-
-    f = (Flags1c *)(self + 0x1c);
-    f->byteA = 0xff;
-    f->fieldB = 0x1f;
-
-    func_02018694(self);
-
-    if (*(int *)(self + 0x8) != 0) return;
-
-    a = func_0201b7ec(self);
-    b = StoryEvent_CheckGoHome(self);
-    a |= b;
-    c = StoryEvent_CheckGoToSchool(self);
-    if ((a | c) == 0) {
-        *(unsigned int *)(self + 0x18) |= 0x1000000;
+    SysWork_GetDuelistThunk(GetSystemWork());
+    (void)StoryEvent_GetTrigger(event);
+    event->flags = 0;
+    event->chapterScript = 0;
+    event->script = 0;
+    event->value = -1;
+    event->kind = -1;
+    Story_DispatchChapter(event);
+    if (event->chapterScript != 0) {
+        return;
+    }
+    duelist = StoryEvent_CheckDuelist(event);
+    home = StoryEvent_CheckGoHome(event);
+    duelist |= home;
+    school = StoryEvent_CheckGoToSchool(event);
+    if ((duelist | school) == 0) {
+        event->flags18 |= 0x1000000;
     }
 }

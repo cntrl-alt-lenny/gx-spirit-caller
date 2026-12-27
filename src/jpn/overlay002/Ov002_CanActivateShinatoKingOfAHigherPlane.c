@@ -19,7 +19,7 @@ struct S022068c4 {
     u32 rest2 : 9;
 };
 
-extern int Card_IsMonster(int v);
+extern int Card_IsMonster(int id);
 
 int Ov002_CanActivateShinatoKingOfAHigherPlane(struct S022068c4 *self) {
     if (self->type == 0x16) {

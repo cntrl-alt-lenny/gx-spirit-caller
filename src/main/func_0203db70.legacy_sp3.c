@@ -1,7 +1,7 @@
 /* func_0203db70: dispatch on WCM_GetPhase()'s state (13-way, 0-12, all
  * cases listed to force jump-table lowering per C-87); most handlers'
  * return values are discarded and the function returns 0, except state
- * 0 (returns 1 with no call) and state 11 (calls func_0203c85c(0) and
+ * 0 (returns 1 with no call) and state 11 (calls DwcAp_RecordError(0) and
  * returns -1). Style B epilogue with a pure-padding sub sp,#4 (no r3
  * spill, no real local) => legacy_sp3 routing. */
 #include <nitro/wcm.h>
@@ -11,7 +11,7 @@ extern int WCM_CleanupAsync(void);
 extern int WCM_EndSearchAsync(void);
 extern int WCM_DisconnectAsync(void);
 extern int WCM_TerminateAsync(void);
-extern void func_0203c85c(int a);
+extern void DwcAp_RecordError(int a);
 
 int func_0203db70(void) {
     int v = WCM_GetPhase();
@@ -46,7 +46,7 @@ int func_0203db70(void) {
         WCM_TerminateAsync();
         break;
     case 11:
-        func_0203c85c(0);
+        DwcAp_RecordError(0);
         return -1;
     default:
         break;

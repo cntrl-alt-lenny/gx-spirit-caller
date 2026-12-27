@@ -1,7 +1,7 @@
 typedef unsigned short u16;
 
 extern char data_ov002_022cf08c[];
-extern int Ov002_GetSlotCardId(int player, int i);
+extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_CanIncreaseSlotCounter(int player, int i);
 
 int Ov002_CountSpellTrapsBelowCounterLimit(int player, int target) {

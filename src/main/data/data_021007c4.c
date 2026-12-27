@@ -1,7 +1,7 @@
 /* data_021007c4 (4 bytes, 4-aligned): OS_SPrintf-style format string.
  * "%d" (2 chars + NUL, zero-padded to 4 bytes (automatic from array size >
  * literal length)).
- * Reader(s): func_0205a974 (relocs.txt from:0x0205ade4 kind:load
+ * Reader(s): Gpi_SetProfileNumericField (relocs.txt from:0x0205ade4 kind:load
  * to:0x021007c4).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x021007c4-0x021007c8.

@@ -1,6 +1,6 @@
 typedef struct { unsigned int id : 13; unsigned int rest : 19; } Obj;
 typedef struct S { int pad0[2]; int f8; int fc; int f10; int pad14[8]; int f34; } S;
-extern int Ov002_GetSlotCardId(int self, int playerRow);
+extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_GetBattleCardIdBeforeAliases(Obj *p);
 extern int func_ov002_021bacd0(S *p);
 extern unsigned char data_ov002_022cf08c[];

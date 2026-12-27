@@ -27,7 +27,7 @@ struct node {
     void  *_0x18;      /* +0x18 */
 };
 
-extern void GsMem_Free(void *p);   /* free; real sig has 3 unused tail args */
+extern void GsMem_Free(void *block);   /* free; real sig has 3 unused tail args */
 extern void func_02059d1c(node_t *p);
 
 void func_0205d92c(node_t *p) {

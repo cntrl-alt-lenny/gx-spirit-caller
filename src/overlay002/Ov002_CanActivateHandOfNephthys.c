@@ -13,7 +13,7 @@ struct Func02209e00Self {
 };
 
 extern int Ov002_CanSpecialSummon(int a);
-extern int Ov002_CanTribute(unsigned int bit, unsigned int bit2, unsigned int field5);
+extern int Ov002_CanTribute(unsigned int self, unsigned int player, unsigned int slot);
 
 int Ov002_CanActivateHandOfNephthys(struct Func02209e00Self *self) {
     if (Ov002_CanSpecialSummon(self->f2.bit0) == 0)

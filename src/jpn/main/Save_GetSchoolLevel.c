@@ -1,7 +1,10 @@
-/* Save_GetSchoolLevel: read u16 at data_0210586c+0x52. */
+#include "game/types.h"
 
-extern char data_0210586c[];
+extern struct {
+    char pad00[0x52];
+    u16 level;                      /* gSave.level */
+} data_0210586c;
 
-unsigned int Save_GetSchoolLevel(void) {
-    return *(unsigned short *)(data_0210586c + 0x52);
+u32 Save_GetSchoolLevel(void) {
+    return data_0210586c.level;
 }

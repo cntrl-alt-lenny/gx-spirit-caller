@@ -4,7 +4,6 @@
  * hand back q->f_10[q->f_18] via out, advance f_18 with wraparound,
  * decrement the count, notify via OS_WakeupThread, and return 1.
  */
-
 #include <nitro/os_irq.h>
 
 typedef struct {
@@ -20,9 +19,11 @@ extern void OS_WakeupThread(queue_t *q);
 
 int OS_ReceiveMessage(queue_t *q, void **out, int flags) {
     int saved = OS_DisableIrq();
+
     if (q->f_1c == 0) {
         int block = flags & 1;
         void *tq = (char *)q + 8;
+
         for (;;) {
             if (block == 0) {
                 OS_RestoreIrq(saved);

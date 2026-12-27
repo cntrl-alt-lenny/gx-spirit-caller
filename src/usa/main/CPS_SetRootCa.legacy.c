@@ -2,13 +2,17 @@
  * Shares gOsThreadInfo with CPS_SocDatagramMode. Legacy 1.2/sp2p3 (predicated
  * stores). */
 extern char gOsThreadInfo[];
-void CPS_SetRootCa(int a0, int a1){
+
+void CPS_SetRootCa(int certificates, int count) {
     char *q = *(char **)(*(char **)(gOsThreadInfo + 4) + 0xa4);
     char *r;
-    if (!q) return;
+
+    if (!q) {
+        return;
+    }
     r = *(char **)(q + 12);
-    if (r){
-        *(int *)(r + 0x814) = a0;
-        *(int *)(r + 0x818) = a1;
+    if (r) {
+        *(int *)(r + 0x814) = certificates;
+        *(int *)(r + 0x818) = count;
     }
 }

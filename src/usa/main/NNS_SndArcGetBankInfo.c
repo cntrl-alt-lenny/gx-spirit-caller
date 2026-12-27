@@ -1,6 +1,17 @@
-typedef struct { int count; int entry[1]; } RelTable;
-typedef struct { char _pad[0x08]; int rel[8]; } Hdr;
-typedef struct { char _pad[0x8c]; Hdr *h; } Mgr;
+typedef struct {
+    int count;
+    int entry[1];
+} RelTable;
+
+typedef struct {
+    char _pad[0x08];
+    int rel[8];
+} Hdr;
+
+typedef struct {
+    char _pad[0x8c];
+    Hdr *h;
+} Mgr;
 
 extern Mgr *gSndArcCurrent;
 
@@ -16,13 +27,19 @@ void *NNS_SndArcGetBankInfo(int idx) {
     } else {
         t = (RelTable *)((char *)g->h + o);
     }
-    if (t == 0) return 0;
-    if (idx < 0) return 0;
-    if ((unsigned int)idx >= (unsigned int)t->count) return 0;
+    if (t == 0) {
+        return 0;
+    }
+    if (idx < 0) {
+        return 0;
+    }
+    if ((unsigned int)idx >= (unsigned int)t->count) {
+        return 0;
+    }
     v = t->entry[idx];
-
     {
         char *h_reload = (char *)g->h;
+
         if (v == 0) {
             result = 0;
         } else {

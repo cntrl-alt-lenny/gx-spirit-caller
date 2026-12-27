@@ -13,14 +13,14 @@ typedef struct {
     unsigned char _pad_480[0x5af - 0x480];
     unsigned char f5af;
 } Ctx;
-extern void CPSi_md5_init(void *p);
-extern void CPSi_md5_calc(void *p, int a, int n);
-extern void CPSi_md5_result(void *p, void *q);
-extern void CPSi_sha1_init(void *p);
-extern void CPSi_sha1_calc(void *p, int a, int n);
-extern void CPSi_sha1_result(void *p, void *q);
-extern int get_rootCA(Ctx *c, void *q);
-extern int validate_signature(Ctx *c, int r);
+extern void CPSi_md5_init(void *self);
+extern void CPSi_md5_calc(void *p, int data, int len);
+extern void CPSi_md5_result(void *context, void *output);
+extern void CPSi_sha1_init(void *self);
+extern void CPSi_sha1_calc(void *context, int data, int len);
+extern void CPSi_sha1_result(void *context, void *output);
+extern int get_rootCA(Ctx *c, void *key);
+extern int validate_signature(Ctx *ctx, int in);
 
 unsigned int auth_cert(Ctx *c) {
     unsigned int flag;

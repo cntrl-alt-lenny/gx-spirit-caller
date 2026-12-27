@@ -17,24 +17,24 @@ extern data_ce288_02242450_t data_ov002_022ce1a8;
 
 #define BIT0(x) (((unsigned)((x) << 31)) >> 31)
 
-extern void func_ov002_0229ce00(void *buf, int a, int b);
-extern void func_ov002_021ae320(int bit0, void *buf);
-extern int func_ov002_022422f4(void *p, int a, int b);
-extern void func_ov002_022592c0(int bit0, int field00, void *fp);
+extern void Ov002_FormatDialogNumber(void *destination, int format, int value);
+extern void Ov002_ShowPrompt(int player, void *text);
+extern int Ov002_FitsFreeZoneExceptLast(void *p, int a, int b);
+extern void Ov002_StartKind10SlotSelection(int player, int selectionCard, void *filter);
 extern int  Ov002_IsTargetPicked(void);
-extern void func_ov002_021d8680(int a, int b);
-extern void func_ov002_0223d9e0(void *p, int packed);
+extern void func_ov002_021d8680(int player, int area);
+extern void Ov002_AppendEffectChoice(void *self, int val);
 
 int Ov002_ChooseGroundCollapse(arg_02242450_t *p) {
     char local_buf[0x100];
 
     switch (data_ov002_022ce1a8.field_5b8) {
     case 0:
-        func_ov002_0229ce00(local_buf, 0x9b, 2);
-        func_ov002_021ae320(BIT0(p->field_02), local_buf);
+        Ov002_FormatDialogNumber(local_buf, 0x9b, 2);
+        Ov002_ShowPrompt(BIT0(p->field_02), local_buf);
         /* fall through */
     case 2:
-        func_ov002_022592c0(BIT0(p->field_02), p->field_00, func_ov002_022422f4);
+        Ov002_StartKind10SlotSelection(BIT0(p->field_02), p->field_00, Ov002_FitsFreeZoneExceptLast);
         data_ov002_022ce1a8.field_5b8++;
         return 0;
 
@@ -54,7 +54,7 @@ int Ov002_ChooseGroundCollapse(arg_02242450_t *p) {
             d70_byte = (unsigned char)d70;
             sum_byte = (unsigned char)sum;
             packed = d70_byte | (sum_byte << 8);
-            func_ov002_0223d9e0(p, packed);
+            Ov002_AppendEffectChoice(p, packed);
         }
         data_ov002_022ce1a8.field_5b8++;
         return 0;

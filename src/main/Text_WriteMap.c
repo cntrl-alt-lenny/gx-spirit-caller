@@ -1,17 +1,13 @@
-typedef struct {
-    unsigned int f_0;
-    unsigned int f_4;
-} Dims02001e94;
+#include "game/text.h"
 
-void Text_WriteMap(Dims02001e94 *p, unsigned short *dst, int val, int shift) {
-    unsigned int outer;
-    unsigned int j;
+void Text_WriteMap(TextState *text, u16 *map, int firstTile, int palette) {
+    u32 row, column;
 
-    for (outer = 0; outer < p->f_4; outer++) {
-        for (j = 0; j < p->f_0; j++) {
-            *dst++ = (unsigned short)(val | (shift << 12));
-            val++;
+    for (row = 0; row < text->height; row++) {
+        for (column = 0; column < text->width; column++) {
+            *map++ = (u16)(firstTile | MAP_PALETTE(palette));
+            firstTile++;
         }
-        dst += 0x20 - p->f_0;
+        map += MAP_COLUMNS - text->width;
     }
 }

@@ -16,7 +16,7 @@ extern char data_020ff888[];
 typedef struct { unsigned char kind, count; unsigned short port; unsigned int addr; int active; } Info;
 typedef struct { char pad[0x208]; unsigned int addr[32]; unsigned short port[32]; } Table;
 typedef struct { char pad[0xf4]; int entries[32]; } Entries;
-void func_0204991c(int code, int unused, Info *info, Info *self) {
+void DwcMatch_HandleNatResult(int code, int unused, Info *info, Info *self) {
     int index;
     char buf[12];
     if (DwcMatch_GetWork()->state != 6 && DwcMatch_GetWork()->state != 11) return;

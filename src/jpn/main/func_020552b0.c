@@ -6,8 +6,8 @@
  * a cross-TU function.
  */
 
-extern void OS_Sleep(void *p);
+extern void OS_Sleep(unsigned int delay);
 
-void func_020552b0(void *p) {
+void func_020552b0(unsigned int p) {
     OS_Sleep(p);
 }

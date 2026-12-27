@@ -1,10 +1,10 @@
 /* The thunk forwards r0 and r1, and its caller consumes the returned r0. */
 #include "../game/match_record.h"
 
-extern void *func_02068c54(void *, int);
-extern int func_020689ac(void *, void *, int);
-extern int func_02068968(void *p);
-extern unsigned short func_02068944(unsigned short *s);
+extern void *GsBrowser_GetServer(void *, int);
+extern int GsServer_GetIntField(void *, void *, int);
+extern int GsServer_GetAddress(void *p);
+extern unsigned short GsServer_GetPort(unsigned short *s);
 extern long long OS_GetTick(void);
 extern int func_0204ea5c(int, int, int, int, int *, int);
 extern char data_020ff8a0[];
@@ -26,13 +26,13 @@ int func_0204d210(int a, int b) {
         return 0;
     }
     if (DwcMatch_GetWork()->mode == 0) {
-        obj = func_02068c54(*(void **)((char *)DwcMatch_GetWork()+0xe4),0);
+        obj = GsBrowser_GetServer(*(void **)((char *)DwcMatch_GetWork()+0xe4),0);
         p = DwcMatch_GetWork();
-        p->unkf4[0] = func_020689ac(obj,data_020ff8a0,0);
+        p->unkf4[0] = GsServer_GetIntField(obj,data_020ff8a0,0);
         p = DwcMatch_GetWork();
-        p->unk24[0] = func_02068968(obj);
+        p->unk24[0] = GsServer_GetAddress(obj);
         p = DwcMatch_GetWork();
-        p->unka4[0] = func_02068944(obj);
+        p->unka4[0] = GsServer_GetPort(obj);
         p = DwcMatch_GetWork();
         p->unk1fc = DwcMatch_GetWork()->unkf4[0];
         count = 1;

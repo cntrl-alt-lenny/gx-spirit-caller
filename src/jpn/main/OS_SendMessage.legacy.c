@@ -1,6 +1,10 @@
 #include <nitro/os_irq.h>
 
-typedef struct Container { void *head; void *f04; } Container;
+typedef struct Container {
+    void *head;
+    void *f04;
+} Container;
+
 typedef struct Queue {
     Container send;
     Container receive;
@@ -9,21 +13,25 @@ typedef struct Queue {
     int first;
     int count;
 } Queue;
+
 extern void OS_SleepThread(void *q);
 extern void OS_WakeupThread(Container *c);
-int OS_SendMessage(Queue *q, void *message, int flags)
-{
+
+int OS_SendMessage(Queue *q, void *message, int flags) {
     int saved = OS_DisableIrq();
+
     if (q->capacity <= q->count) {
         int block = flags & 1;
+
         for (;;) {
             if (block == 0) {
                 OS_RestoreIrq(saved);
                 return 0;
             }
             OS_SleepThread(q);
-            if (q->capacity > q->count)
+            if (q->capacity > q->count) {
                 break;
+            }
         }
     }
     q->buffer[(q->first + q->count) % q->capacity] = message;

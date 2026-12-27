@@ -4,8 +4,8 @@ typedef struct {
 } T_02067154;
 
 extern int func_02054b98(int a0);
-extern T_02067154 *SOC_GetHostByName(int a0);
-extern int strcmp(void *p, int x);
+extern T_02067154 *SOC_GetHostByName(int name);
+extern int strcmp(void *left, int right);
 extern char data_021016a4[];
 
 int func_020670e0(int arg0, int b, void *cptr, int *d) {

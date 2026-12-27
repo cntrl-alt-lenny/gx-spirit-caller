@@ -75,7 +75,7 @@ struct MailScreen {
     void *animationFile, *cellFile;
     AnimationBank *animationBank;   /* 0x984 */
     CellBank *cellBank;
-    int iconCells[ICONS];
+    void *iconCells[ICONS];
     CellAnimation newIcon;          /* 0x998: "NEW" flashes */
     MessagePicture picture;         /* 0x9ec */
     int gameText[15];               /* 0xa3c: the first word is the language */
@@ -125,15 +125,15 @@ extern char data_02105989[];        /* another one, Save.name */
 extern int gGxDmaChannel;           /* the DMA channel for video memory; -1: copy without DMA */
 extern const char gOv015_LanguageMark[];                    /* "#" */
 
-void *Task_PostLocked(int size, int align, int flags);      /* allocates */
-char *STD_SearchString(char *string, const char *part);
-int File_Read(void *file, void *dest, int size);        /* reads from a file */
+void *Task_PostLocked(int size, int alignment, int group);      /* allocates */
+char *STD_SearchString(char *text, const char *pattern);
+int File_Read(void *file, void *dst, int length);        /* reads from a file */
 Mail *Mail_Get(int index);                             /* message 0 is the newest one */
 char *Duelist_GetShortName(int duelist);                           /* the first name */
 /* The first only finds out where a text ends, for Text_GetEndPoint; the second draws it into tiles
  * with 256 colours. */
 void Text_Measure(TextState *text, char *string, int x, int y, int size);
-void func_02005210(TextState *text, char *string, char *tiles, int x, int y, int size);
+void Text_Draw8bpp(TextState *text, char *string, char *tiles, int x, int y, int size);
 void func_0208f368(void);           /* before and after GXS_LoadBGExtPltt */
 void func_0208f2a8(void);
 
@@ -414,10 +414,10 @@ void Ov015_OpenMail(int id, char **tiles) {
 
     Text_InitArea(&gTextState, screen->picture.width, screen->picture.height);
     Text_SetColours(12, 1);
-    func_02005210(&gTextState, subject, *tiles, 4, 1, 14);
+    Text_Draw8bpp(&gTextState, subject, *tiles, 4, 1, 14);
     Text_GetEndPoint(&gTextState, &x, &y);
     Text_SetColours(15, 1);
-    func_02005210(&gTextState, text, *tiles, 4, y + 17, 14);
+    Text_Draw8bpp(&gTextState, text, *tiles, 4, y + 17, 14);
     Text_GetEndPoint(&gTextState, &x, &y);
     if (x <= 4) {
         used = y;
@@ -426,7 +426,7 @@ void Ov015_OpenMail(int id, char **tiles) {
     }
     if (mail->sender != 0) {
         sender = Duelist_GetShortName(mail->sender);
-        func_02005210(&gTextState, sender, *tiles, senderX, y + 17, 12);
+        Text_Draw8bpp(&gTextState, sender, *tiles, senderX, y + 17, 12);
         Text_GetEndPoint(&gTextState, &x, &y);
         if (x <= 4) {
             used = y;
@@ -831,7 +831,7 @@ int Ov015_StartMail(void) {
     Mail *mail;
 
     Fill32(0, screen, sizeof(MailScreen));
-    NNS_FndInitAllocatorForExpHeap(&gOv015_Allocator, (void *)data_02104f1c.heap, 4);
+    NNS_FndInitAllocatorForExpHeap(&gOv015_Allocator, data_02104f1c.heap, 4);
     Screen_Reset();
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
@@ -924,7 +924,7 @@ int Ov015_LoadMailGraphics(void) {
                 screen->iconCells[i] = screen->newIcon.cell;
                 break;
             default:
-                screen->iconCells[i] = (int)NNS_G2dGetCellDataByIdx(screen->cellBank,
+                screen->iconCells[i] = NNS_G2dGetCellDataByIdx(screen->cellBank,
                     gOv015_ListIcons[gSave.language][i]);
                 break;
             }
