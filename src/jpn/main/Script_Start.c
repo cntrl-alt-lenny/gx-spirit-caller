@@ -1,11 +1,12 @@
-/* Script_Start: guard on p->f4; if zero return 0, else clear bit0
- * of p->f0, set *(int*)data_02194260 = 1, return 1. */
-extern char data_02194260[];
+#include "../game/script_state.h"
 
-int Script_Start(int *p) {
-    int *q = (int *)data_02194260;
-    if (p[1] == 0) return 0;
-    p[0] &= ~1;
-    *q = 1;
+int Script_Start(Script *script) {
+    ScriptPlayer *player = &data_02194260;
+
+    if (script->commands == 0) {
+        return 0;
+    }
+    script->flags &= ~1;
+    player->state = PLAYER_RUNNING;
     return 1;
 }

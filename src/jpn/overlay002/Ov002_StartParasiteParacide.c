@@ -1,3 +1,5 @@
+#include "game/ov002_areas.h"
+
 /* Ov002_StartParasiteParacide: helper(bit0, 11, 0x12a1, field9); return 1. */
 
 struct F021f6068_F2 {
@@ -18,6 +20,6 @@ struct F021f6068_Self {
 extern void Ov002_QueueUpdateEffectNodeToClear(unsigned int bit, unsigned int k, unsigned int lit, unsigned int fld);
 
 int Ov002_StartParasiteParacide(struct F021f6068_Self *self) {
-    Ov002_QueueUpdateEffectNodeToClear(self->f2.bit0, 11, 0x12a1, self->f4.field9);
+    Ov002_QueueUpdateEffectNodeToClear(self->f2.bit0, PLAYER_EFFECTS, 0x12a1, self->f4.field9);
     return 1;
 }

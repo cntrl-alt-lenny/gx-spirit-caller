@@ -7,7 +7,7 @@ typedef struct {
     u16 rest : 10;
 } Arg;
 
-extern int Ov002_SlotHasEffect(u32 side, u32 idx, u32 a);
+extern int Ov002_SlotHasEffect(u32 player, u32 slot, u32 effectId);
 
 int Ov002_CanActivateMirageOfNightmare(Arg *p)
 {

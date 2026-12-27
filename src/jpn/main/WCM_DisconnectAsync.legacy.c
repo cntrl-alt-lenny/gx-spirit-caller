@@ -15,7 +15,7 @@ typedef struct {
     unsigned short result;
 } GxState;
 
-extern int WM_EndDCF(int a0);
+extern int WM_EndDCF(int callback);
 extern void WcmWmcbEndDCF(Obj_0207a1dc_t *a);
 extern GxState *gWcmWork;
 

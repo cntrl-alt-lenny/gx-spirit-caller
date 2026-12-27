@@ -1,4 +1,3 @@
-/* USA: cardModelFiles is at 0x022112d8, 0x260 bytes earlier than in EUR. */
 #include "ov004_card.h"
 
 int Ov004_CloseNewCard(void) {
@@ -9,7 +8,7 @@ int Ov004_CloseNewCard(void) {
     Ov004_CloseDialog(&gOv004_Dialog);
     GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -16);
     REG_DB_BLDCNT = 0;
-    func_02021b58();
+    Script_ClearSharedObjects();
     Ov004_FreeCardModel(gOv004_Scene.cardModelFiles);
     Ov004_FreeSprites(&gOv004_Scene.sprites);
     return 1;

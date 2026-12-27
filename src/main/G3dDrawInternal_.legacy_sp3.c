@@ -49,13 +49,16 @@ extern u32 data_021021c4[];
 extern u32 data_021021b8[];
 extern u32 data_021021d0[];
 extern void G3dDrawInternal_Loop_(Ctx *c);
-void G3dDrawInternal_(Ctx *c, struct Params *p)
-{
+
+void G3dDrawInternal_(Ctx *c, struct Params *p) {
     MIi_CpuClearFast(0, c, 0x188);
     c->active = 1;
     c->flags = 1;
-    if (p->code != 0) c->pc = p->code;
-    else c->pc = (u8 *)p->header + p->header->code;
+    if (p->code != 0) {
+        c->pc = p->code;
+    } else {
+        c->pc = (u8 *)p->header + p->header->code;
+    }
     c->params = p;
     c->data = (u8 *)p->header + 0x40;
     c->table1 = (u8 *)p->header + p->header->table1;
@@ -69,11 +72,21 @@ void G3dDrawInternal_(Ctx *c, struct Params *p)
         c->entries[p->index] = p->entry;
         c->kinds[p->index] = p->kind;
     }
-    if (p->flags & 1) c->flags |= 0x80;
-    if (p->flags & 2) c->flags |= 0x100;
-    if (p->flags & 4) c->flags |= 0x200;
-    if (p->flags & 8) c->flags |= 0x400;
-    if (p->callback != 0) p->callback(c);
+    if (p->flags & 1) {
+        c->flags |= 0x80;
+    }
+    if (p->flags & 2) {
+        c->flags |= 0x100;
+    }
+    if (p->flags & 4) {
+        c->flags |= 0x200;
+    }
+    if (p->flags & 8) {
+        c->flags |= 0x400;
+    }
+    if (p->callback != 0) {
+        p->callback(c);
+    }
     G3dDrawInternal_Loop_(c);
     p->flags &= ~1;
 }

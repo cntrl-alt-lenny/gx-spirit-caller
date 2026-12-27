@@ -2,5 +2,5 @@
 
 void Ov004_StartLogin(WifiTask *task) {
     TakeIsNew(task);
-    SetState(task, func_02033390(func_0203268c()) == 1 ? WIFI_WAIT_FOR_LOGIN : WIFI_ERROR);
+    SetState(task, Wifi_StartLogin(func_0203268c()) == 1 ? WIFI_WAIT_FOR_LOGIN : WIFI_ERROR);
 }

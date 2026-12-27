@@ -5,9 +5,11 @@ extern IrqCallback OSi_IrqCallbackTable[];
 
 void OS_SetIrqFunction(unsigned int mask, IrqCallback callback) {
     int index;
+
     for (index = 0; index < 22; index++, mask >>= 1) {
         if (mask & 1) {
             IrqCallbackInfo *entry = 0;
+
             if (index >= 8 && index <= 11) {
                 entry = &data_021a6274[index - 8];
             } else if (index >= 3 && index <= 6) {

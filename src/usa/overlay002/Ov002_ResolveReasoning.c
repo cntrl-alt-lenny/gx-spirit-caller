@@ -1,3 +1,6 @@
+#include "game/ov002_choice_ids.h"
+#include "game/ov002_areas.h"
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 struct Self { u16 id; u16 bit:1; u16 rest:15; };
@@ -10,26 +13,26 @@ struct Count { int count; char pad[0x864]; };
 extern struct Count data_ov002_022cf09c[];
 extern char data_ov002_022cf08c[];
 extern unsigned int Card_GetLevel(int id);
-extern int Card_IsMonster(int x);
+extern int Card_IsMonster(int id);
 extern int func_02030584(int arg);
-extern void func_ov002_021ae320(int a, int b);
-extern void func_ov002_021ae350(int a, const char *src);
+extern void Ov002_ShowPrompt(int player, int text);
+extern void Ov002_ShowOpponentSelection(int player, const char *selection);
 extern int Ov002_CountMonstersInDeck(int idx);
 extern int Ov002_CountFreeMonsterZones(int arg0);
-extern int func_ov002_021c97ac(int player, int kind, int extra);
+extern int func_ov002_021c97ac(int player, int area, int index);
 extern int Ov002_CanSpecialSummon(int a);
 extern int func_ov002_021ca360(int arg0, int arg1);
-extern void Ov002_QueueShowTargetAtDeckTop(int arg0);
-extern void Ov002_QueueSendCardId(int arg0, int arg1);
+extern void Ov002_QueueShowTargetAtDeckTop(int player);
+extern void Ov002_QueueSendCardId(int player, int cardId);
 extern void Ov002_SendDeckTopToGrave(int a, int b, int c);
 extern void Ov002_QueueFlipDeckTopDisplay(int player);
-extern void Ov002_QueueDeckShuffle(int arg0);
+extern void Ov002_QueueDeckShuffle(int player);
 extern void func_ov002_021e2a4c(void);
 extern void func_ov002_021e2b6c(void);
-extern void func_ov002_0226af64(int arg0);
-extern void func_ov002_0226b1a8(int arg0, int arg1, int arg2);
-extern void func_ov002_0227acc8(int side, void *p, int c, int d);
-extern void func_ov002_0229ce00(char *dst, const char *fmt, int val);
+extern void func_ov002_0226af64(int player);
+extern void Ov002_RequestNumber(int player, int effectId, int amount);
+extern void func_ov002_0227acc8(int player, void *card, int faceUp, int sourceAndFlags);
+extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
 int Ov002_ResolveReasoning(struct Self *self) {
     char buf[0x100];
 
@@ -38,12 +41,12 @@ int Ov002_ResolveReasoning(struct Self *self) {
         player = self->bit;
         if (data_ov002_022cf09c[player & 1].count == 0) return 0;
         if (Ov002_CountMonstersInDeck(player) == 0) return 0x64;
-        func_ov002_0226b1a8(1 - self->bit, self->id, 0);
+        Ov002_RequestNumber(1 - self->bit, self->id, 0);
         return 0x7f; }
     case 0x7f:
         data_ov002_022ce1a8.value = data_ov002_022d0d8c.value;
-        func_ov002_0229ce00(buf, (const char *)0x130, data_ov002_022d0d8c.value);
-        func_ov002_021ae350(self->bit, buf);
+        Ov002_FormatDialogNumber(buf, (const char *)0x130, data_ov002_022d0d8c.value);
+        Ov002_ShowOpponentSelection(self->bit, buf);
         return 0x7e;
     case 0x7e:
         func_ov002_021e2a4c();
@@ -57,7 +60,7 @@ int Ov002_ResolveReasoning(struct Self *self) {
             id = ((struct Card *)(base + 0x260))->id;
             flag = ((struct Card *)(base + 0x260))->bit;
             Ov002_QueueSendCardId(player, id);
-            if (func_ov002_021c97ac(player, 0xd, 0) == 0) Ov002_QueueFlipDeckTopDisplay(player);
+            if (func_ov002_021c97ac(player, DECK, 0) == 0) Ov002_QueueFlipDeckTopDisplay(player);
             Ov002_QueueShowTargetAtDeckTop(player);
             if (Card_IsMonster(id) != 0 && func_02030584(id) != 0) {
                 if (data_ov002_022ce1a8.value == Card_GetLevel(id)) {
@@ -79,7 +82,7 @@ int Ov002_ResolveReasoning(struct Self *self) {
         func_ov002_021e2b6c();
         return 0;
     case 0x64:
-        func_ov002_021ae320(self->bit, 0xd);
+        Ov002_ShowPrompt(self->bit, MSG_NO_DECK_TARGET);
         return 0x63;
     case 0x63:
         func_ov002_0226af64(1 - self->bit);

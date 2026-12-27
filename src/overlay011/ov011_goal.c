@@ -102,7 +102,7 @@ void Ov011_GoToGoal(int goal) {
     } else if (goal >= GOAL_PLACES) {
         area = gOv011_PlaceList[goal - GOAL_PLACES].area;
     } else {
-        area = func_0201b690(goal);
+        area = Duelist_GetMapPlace(goal);
     }
     map->goal = goal;
     switch (map->view) {

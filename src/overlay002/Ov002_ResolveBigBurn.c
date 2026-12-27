@@ -4,8 +4,8 @@ struct Self { unsigned short f0; unsigned short bit:1; unsigned short rest:15; }
 struct State { char pad[0x5a8]; int state; int count; };
 extern struct State data_ov002_022ce288;
 
-extern int Card_IsMonster(int x);
-extern void Ov002_QueueRemoveFromPlayByGraveCopy(int arg0, void *arg1, int arg2);
+extern int Card_IsMonster(int id);
+extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player, void *card, int opposing);
 extern void func_ov002_021e2b3c(void);
 extern void func_ov002_021e2c5c(void);
 int Ov002_ResolveBigBurn(struct Self *self) {

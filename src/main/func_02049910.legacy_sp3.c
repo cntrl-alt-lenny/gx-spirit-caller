@@ -1,5 +1,5 @@
 extern char *DwcMatch_GetWork(void);
-extern void DwcMatch_Fail(int a, int b);
+extern void DwcMatch_Fail(int kind, int detail);
 
 int func_02049910(int a0) {
     char *p;

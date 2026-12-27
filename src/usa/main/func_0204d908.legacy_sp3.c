@@ -8,7 +8,7 @@ typedef struct Mgr Mgr;
 extern int func_02046948(void);
 extern void func_0204b034(void);
 extern void DwcMatch_SetState(int);
-extern int func_020490ac(int);
+extern int DwcFriends_FindFriendIndex(int);
 extern int func_02046ad0(int);
 extern int func_0204b0c0(int,int);
 extern int func_0204b20c(int);
@@ -27,7 +27,7 @@ extern void *func_0204cdc8(int);
 extern int func_0204ce1c(void *);
 extern int func_0204cf08(int,int,int);
 /* The original consumes the dispatch targets' return in r0. */
-extern int func_0204d3c4(int);
+extern int DwcMatch_CheckCommandResult(int);
 extern void func_0204d3f4(u32,u32 *);
 extern int func_0204d440(int,int,int);
 extern int func_0204d600(int,int,int,int,int);
@@ -37,18 +37,18 @@ extern int func_0204ea5c(int,void *,int,int,const int *,int);
 extern int func_0204ecdc(int,u32,void *);
 extern int func_0204f034(int);
 extern int func_0204a93c(int);
-extern int func_0204aa80(int);
+extern int DwcMatch_CheckBrowserResult(int);
 extern void DwcMatch_Fail(int,int);
 extern int func_0206249c(void *);
-extern int func_020624bc(int *);
-extern void func_02065714(int);
-extern void func_02067368(Mgr *);
+extern int Gt2_CloseAllConnections(int *);
+extern void GsNat_CancelNegotiation(int);
+extern void GsReport_ReportStateChange(Mgr *);
 /* Thunk's preserved r0 is consumed by this caller. */
-extern void *func_02068c54(void *,int);
+extern void *GsBrowser_GetServer(void *,int);
 extern long long OS_GetTick(void);
 extern u64 _ll_udiv(u64,u64);
 typedef struct { u8 kind, count; u16 port; u32 addr; int active; } Info;
-extern void func_0204991c(int,int,Info *,Info *);
+extern void DwcMatch_HandleNatResult(int,int,Info *,Info *);
 extern void *data_0219dba4;
 typedef struct { char pad[0x24]; int arr24[32]; u16 arra4[40]; int entries[48]; } Entries;
 #define W(p,o) (*(int *)((char *)(p)+(o)))
@@ -56,8 +56,8 @@ typedef struct { char pad[0x24]; int arr24[32]; u16 arra4[40]; int entries[48]; 
 #define P(p,o) (*(void **)((char *)(p)+(o)))
 #define B(p,o) (*(u8 *)((char *)(p)+(o)))
 #define Q(p,o) (*(long long *)((char *)(p)+(o)))
-#define DISPATCH(x) func_0204d3c4(x)
-int func_0204d908(int a, void *b, int c, int d, int *e, int f) {
+#define DISPATCH(x) DwcMatch_CheckCommandResult(x)
+int DwcMatch_HandleMatchCommand(int a, void *b, int c, int d, int *e, int f) {
     int values[64];
     int id;
     struct { u8 kind, count; u16 port; u32 addr; } packet;
@@ -78,7 +78,7 @@ int func_0204d908(int a, void *b, int c, int d, int *e, int f) {
             DwcMatch_GetWork()->unk1d4=0;
             if (DISPATCH(func_0204d440((int)b,c,d))) return 0;
             if (DwcMatch_GetWork()->mode==2 && DwcMatch_GetWork()->unk464!=0) {
-                p=DwcMatch_GetWork(); v=func_020490ac((int)b);
+                p=DwcMatch_GetWork(); v=DwcFriends_FindFriendIndex((int)b);
                 ((void (*)(int,int))P(p,0x464))(v,DwcMatch_GetWork()->unk468);
             }
             values[0]=DwcMatch_GetWork()->unk14;
@@ -120,10 +120,10 @@ int func_0204d908(int a, void *b, int c, int d, int *e, int f) {
                 if(DISPATCH(func_0204c9fc())) return 0;
             }
             DwcMatch_SetState(6);
-            if(func_0204a93c(func_0204ecdc(0,0,func_02068c54(P(DwcMatch_GetWork(),0xe4),0)))) return 0;
+            if(func_0204a93c(func_0204ecdc(0,0,GsBrowser_GetServer(P(DwcMatch_GetWork(),0xe4),0)))) return 0;
         } else {
             DwcMatch_SetState(5);
-            if(func_0204aa80(func_0204f034((int)b))) return 0;
+            if(DwcMatch_CheckBrowserResult(func_0204f034((int)b))) return 0;
         }
         break;
     case 3:
@@ -147,7 +147,7 @@ int func_0204d908(int a, void *b, int c, int d, int *e, int f) {
         break;
     case 5:
         if(DwcMatch_GetWork()->unk17==0 || (int)b!=DwcMatch_GetWork()->unk20) break;
-        if(DwcMatch_GetWork()->mode==2 && DwcMatch_GetWork()->count==1 && (int)b==DwcMatch_GetWork()->unkf4[1]) func_020624bc(P(DwcMatch_GetWork()->unk4,0));
+        if(DwcMatch_GetWork()->mode==2 && DwcMatch_GetWork()->count==1 && (int)b==DwcMatch_GetWork()->unkf4[1]) Gt2_CloseAllConnections(P(DwcMatch_GetWork()->unk4,0));
         if(func_0204cbac((int)b)==0) return 0;
         break;
     case 6:
@@ -165,7 +165,7 @@ int func_0204d908(int a, void *b, int c, int d, int *e, int f) {
         packet.addr=f; packet.port=((n>>8)&255)|((n<<8)&0xff00);
         DwcMatch_GetWork()->unk18c=1;
         v=func_0206249c(P(DwcMatch_GetWork()->unk4,0));
-        func_0204991c(0,v,(Info *)&packet,(Info *)((char *)DwcMatch_GetWork()+0x18c));
+        DwcMatch_HandleNatResult(0,v,(Info *)&packet,(Info *)((char *)DwcMatch_GetWork()+0x18c));
         p=DwcMatch_GetWork(); W(p,0x184)=0; W(p,0x188)=0;
         break;
     case 7:
@@ -177,9 +177,9 @@ int func_0204d908(int a, void *b, int c, int d, int *e, int f) {
         }
         p=DwcMatch_GetWork(); ((Entries *)p)->entries[DwcMatch_GetWork()->unk14+1]=id;
         p=DwcMatch_GetWork(); B((char *)p+(DwcMatch_GetWork()->unk14+1),0x2c8)=byte;
-        func_02067368(DwcMatch_GetWork()->unk10);
+        GsReport_ReportStateChange(DwcMatch_GetWork()->unk10);
         if(DwcMatch_GetWork()->unk464) {
-            p=DwcMatch_GetWork(); v=func_020490ac(id);
+            p=DwcMatch_GetWork(); v=DwcFriends_FindFriendIndex(id);
             ((void (*)(int,int))P(p,0x464))(v,DwcMatch_GetWork()->unk468);
         }
         break;
@@ -205,7 +205,7 @@ int func_0204d908(int a, void *b, int c, int d, int *e, int f) {
         DwcMatch_GetWork()->unka4[slot]=e[4];
         DwcMatch_GetWork()->unk1b0=e[3]; DwcMatch_GetWork()->unk1ac=e[4];
         DwcMatch_SetState(5);
-        if(func_0204aa80(func_0204f034(id))) return 0;
+        if(DwcMatch_CheckBrowserResult(func_0204f034(id))) return 0;
         DwcMatch_GetWork()->unk1c0=0; DwcMatch_GetWork()->unk1b4=0;
         break;
     }
@@ -220,7 +220,7 @@ int func_0204d908(int a, void *b, int c, int d, int *e, int f) {
         if(DwcMatch_GetWork()->mode==0 || func_0204c310(e+1,e[0])) {
             DwcMatch_GetWork()->unk200=e[1]; DwcMatch_GetWork()->unk19f=0;
         } else DwcMatch_GetWork()->unk200=0;
-        if(DwcMatch_GetWork()->count!=0) func_020624bc(P(DwcMatch_GetWork()->unk4,0));
+        if(DwcMatch_GetWork()->count!=0) Gt2_CloseAllConnections(P(DwcMatch_GetWork()->unk4,0));
         else if(func_0204bdcc()) return 0;
         break;
     case 12:
@@ -259,7 +259,7 @@ int func_0204d908(int a, void *b, int c, int d, int *e, int f) {
             if((int)b!=DwcMatch_GetWork()->unkf4[i]) continue;
             if(e[0]==0) {
                 if(DwcMatch_GetWork()->state==11 || DwcMatch_GetWork()->state==12) { if(DISPATCH(func_0204bfd8())) return 0; }
-                if(DwcMatch_GetWork()->unk194!=0) { func_02065714(DwcMatch_GetWork()->unk194); DwcMatch_GetWork()->unk194=0; }
+                if(DwcMatch_GetWork()->unk194!=0) { GsNat_CancelNegotiation(DwcMatch_GetWork()->unk194); DwcMatch_GetWork()->unk194=0; }
                 func_0204be8c();
             } else {
                 p=DwcMatch_GetWork(); v=func_0204b0c0((int)b,0); W(p,0x1d4)|=1<<v;

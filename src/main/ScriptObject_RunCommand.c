@@ -1,139 +1,217 @@
-typedef struct {
-    unsigned *pc;
-    int timer;
-    char pad[0x40];
-    unsigned *active[4];
-    unsigned *stack[4];
-} State;
-extern int func_020214ac(void *p, unsigned *script);
-extern int func_020215ec(int a0);
-extern int Script_SetSharedValue(unsigned int idx, unsigned int v);
-extern int func_02022260(void *p, int idx, unsigned int v);
-extern int ScriptObject_Calculate(void *base, int op, int idx, int rhs);
-extern int ScriptObject_Compare(State *s, unsigned flags, int c, int b);
-extern int ScriptObject_ReadOperand(void *base, int mode, int val);
-int ScriptObject_RunCommand(State *s) {
+#include "game/script_state.h"
+
+/* Replace the script in the given slot, or the current one when slot is null. */
+extern int Script_ReplaceObjects(Script *obj, u32 *list);
+extern int ScriptObject_Calculate(ScriptObjectState *object, int operation, int index, int right);
+extern int ScriptObject_Compare(ScriptObjectState *object, u32 flags, int index, int right);
+
+enum {
+    CMD_CALL = 0x10,
+    CMD_RETURN = 0x11,
+    CMD_SKIP = 0x12,
+    CMD_STOP = 0xf0,
+    CMD_WAIT = 0xf2,
+    CMD_SET = 0xf5,
+    CMD_COPY = 0xf6,
+    CMD_CALCULATE = 0xf7,
+    CMD_JUMP = 0xf8,
+    CMD_BRANCH = 0xf9,
+    CMD_WAIT_UNTIL = 0xfa,
+    CMD_JUMP_IF = 0xfb,
+    CMD_ADD_EVENT = 0xfc,
+    CMD_CLEAR_EVENTS = 0xfd,
+    CMD_REPLACE = 0xfe,
+    CMD_REQUEST = 0xff,
+};
+
+/* Run the common commands until the object must wait (1) or its own command
+ * handler must take over (0). SET and COPY leave shared values 28 to 31 alone. */
+int ScriptObject_RunCommand(ScriptObjectState *object) {
     int stop = 0;
-    int done = 0;
-    unsigned *start = s->pc;
-    int mode5, mode6, mode9;
-    unsigned word;
+    int finished = 0;
+    u32 *start = object->pc;
+    int target, destination, branch;
+    u32 word;
     int i;
 
-    while (!stop && !done) {
-        word = *s->pc;
+    while (!stop && !finished) {
+        word = *object->pc;
         switch (word >> 24) {
-        case 0x12: s->pc++; break;
-        case 0xf0: stop = 1; break;
-        case 0x10:
-            for (i = 0; i < 4; i++) { if (!s->stack[i]) break; }
-            s->stack[i] = s->pc + 2;
-            s->pc = (unsigned *)s->pc[1];
+        case CMD_SKIP:
+            object->pc++;
             break;
-        case 0x11:
-            for (i = 3; i >= 0; i--) { if (s->stack[i]) break; }
-            s->pc = s->stack[i];
-            s->stack[i] = 0;
+        case CMD_STOP:
+            stop = 1;
             break;
-        case 0xf2:
-            if (s->timer < ScriptObject_ReadOperand(s, (word >> 16) & 0xff, (unsigned short)word)) stop = 1;
-            else s->pc++;
+        case CMD_CALL:
+            for (i = 0; i < SCRIPT_CALLS; i++) {
+                if (!object->stack[i]) {
+                    break;
+                }
+            }
+            object->stack[i] = object->pc + 2;
+            object->pc = (u32 *)object->pc[1];
             break;
-        case 0xf5: {
-            int count, val; unsigned short timeout;
-            mode5 = (word >> 16) & 0xff;
-            if (mode5 >= 0x20) func_02022260(s, mode5 - 0x20, (unsigned short)word);
-            else if (mode5 < 0x1c) Script_SetSharedValue(mode5, (unsigned short)word);
-            s->pc++;
+        case CMD_RETURN:
+            for (i = SCRIPT_CALLS - 1; i >= 0; i--) {
+                if (object->stack[i]) {
+                    break;
+                }
+            }
+            object->pc = object->stack[i];
+            object->stack[i] = 0;
+            break;
+        case CMD_WAIT:
+            if (object->timer < ScriptObject_ReadOperand(object, (word >> 16) & 0xff, (u16)word)) {
+                stop = 1;
+            } else {
+                object->pc++;
+            }
+            break;
+        case CMD_SET: {
+            target = (word >> 16) & 0xff;
+            if (target >= SCRIPT_SHARED_VALUES) {
+                ScriptObject_WriteLocalValue(object, target - SCRIPT_SHARED_VALUES, (u16)word);
+            } else if (target < 28) {
+                Script_SetSharedValue(target, (u16)word);
+            }
+            object->pc++;
             break;
         }
-        case 0xf6: {
-            int count, val; unsigned short timeout;
-            mode6 = (word >> 16) & 0xff;
-            val = word & 0xff;
-            if (mode6 >= 0x20) func_02022260(s, mode6 - 0x20, ScriptObject_ReadOperand(s, 1, val));
-            else if (mode6 < 0x1c) Script_SetSharedValue(mode6, ScriptObject_ReadOperand(s, 1, val));
-            s->pc++;
+        case CMD_COPY: {
+            int value;
+
+            destination = (word >> 16) & 0xff;
+            value = word & 0xff;
+            if (destination >= SCRIPT_SHARED_VALUES) {
+                ScriptObject_WriteLocalValue(object, destination - SCRIPT_SHARED_VALUES,
+                    ScriptObject_ReadOperand(object, OPERAND_VALUE, value));
+            } else if (destination < 28) {
+                Script_SetSharedValue(destination,
+                    ScriptObject_ReadOperand(object, OPERAND_VALUE, value));
+            }
+            object->pc++;
             break;
         }
-        case 0xf7: {
-            int mode, count, val; unsigned short timeout;
-            val = (short)ScriptObject_ReadOperand(s, (word >> 16) & 0xff, (unsigned short)s->pc[1]);
-            ScriptObject_Calculate(s, (word >> 8) & 0xff, word & 0xff, val);
-            s->pc += 2;
+        case CMD_CALCULATE: {
+            int value;
+
+            value = (short)ScriptObject_ReadOperand(object, (word >> 16) & 0xff,
+                (u16)object->pc[1]);
+            ScriptObject_Calculate(object, (word >> 8) & 0xff, word & 0xff, value);
+            object->pc += 2;
             break;
         }
-        case 0xf8: s->pc = (unsigned *)s->pc[1]; break;
-        case 0xf9: {
-            int count, val; unsigned short timeout;
-            mode9 = (word >> 16) & 0xff;
+        case CMD_JUMP:
+            object->pc = (u32 *)object->pc[1];
+            break;
+        case CMD_BRANCH: {
+            int count, value;
+
+            branch = (word >> 16) & 0xff;
             count = word & 0xff;
-            val = (short)ScriptObject_ReadOperand(s, 1, (word >> 8) & 0xff);
-            if (val < 0) stop = 1;
-            else if (val >= count) s->pc += count + 1;
-            else switch (mode9) {
-            case 0: s->pc = (unsigned *)s->pc[val + 1]; break;
+            value = (short)ScriptObject_ReadOperand(object, OPERAND_VALUE, (word >> 8) & 0xff);
+            if (value < 0) {
+                stop = 1;
+            } else if (value >= count) {
+                object->pc += count + 1;
+            } else {
+                switch (branch) {
+                case 0:
+                    object->pc = (u32 *)object->pc[value + 1];
+                    break;
+                case 1:
+                    for (i = 0; i < SCRIPT_CALLS; i++) {
+                        if (!object->stack[i]) {
+                            break;
+                        }
+                    }
+                    object->stack[i] = object->pc + count + 1;
+                    object->pc = (u32 *)object->pc[value + 1];
+                    break;
+                case 2:
+                    Script_ReplaceObjects(0, (u32 *)object->pc[value + 1]);
+                    Script_SetRequestFlags(REQUEST_REPLACED);
+                    stop = 1;
+                    break;
+                }
+            }
+            break;
+        }
+        case CMD_WAIT_UNTIL: {
+            int value;
+
+            value = (short)ScriptObject_ReadOperand(object, (word >> 16) & 0xff,
+                (u16)object->pc[1]);
+            if (!ScriptObject_Compare(object, (word >> 8) & 0xff, word & 0xff, value)) {
+                stop = 1;
+            } else {
+                object->pc += 2;
+            }
+            break;
+        }
+        case CMD_JUMP_IF: {
+            int value;
+            u16 timeout;
+
+            value = (short)ScriptObject_ReadOperand(object, (word >> 16) & 0xff,
+                (u16)object->pc[1]);
+            timeout = object->pc[1] >> 16;
+            if (ScriptObject_Compare(object, (word >> 8) & 0xff, word & 0xff, value)) {
+                object->pc = (u32 *)object->pc[2];
+            } else if (object->timer < timeout) {
+                stop = 1;
+            } else {
+                object->pc += 3;
+            }
+            break;
+        }
+        case CMD_ADD_EVENT:
+            for (i = 0; i < SCRIPT_EVENTS; i++) {
+                if (object->pc == object->events[i] || !object->events[i]) {
+                    break;
+                }
+            }
+            if (i < SCRIPT_EVENTS) {
+                object->events[i] = object->pc;
+            }
+            object->pc += 3;
+            break;
+        case CMD_CLEAR_EVENTS:
+            for (i = 0; i < SCRIPT_EVENTS; i++) {
+                object->events[i] = 0;
+            }
+            object->pc++;
+            break;
+        case CMD_REPLACE:
+            object->pc++;
+            Script_ReplaceObjects(0, (u32 *)*object->pc);
+            Script_SetRequestFlags(REQUEST_REPLACED);
+            stop = 1;
+            break;
+        case CMD_REQUEST:
+            switch (ScriptObject_ReadOperand(object, (word >> 16) & 0xff, (u16)word)) {
+            case 0:
+                Script_SetRequestFlags(REQUEST_CLOSE);
+                break;
             case 1:
-                for (i = 0; i < 4; i++) { if (!s->stack[i]) break; }
-                s->stack[i] = s->pc + count + 1;
-                s->pc = (unsigned *)s->pc[val + 1];
+                Script_SetRequestFlags(REQUEST_PAUSE);
                 break;
             case 2:
-                func_020214ac(0, (unsigned *)s->pc[val + 1]);
-                func_020215ec(8);
-                stop = 1;
+                Script_SetRequestFlags(REQUEST_START);
                 break;
             }
-            break;
-        }
-        case 0xfa: {
-            int mode, count, val; unsigned short timeout;
-            val = (short)ScriptObject_ReadOperand(s, (word >> 16) & 0xff, (unsigned short)s->pc[1]);
-            if (!ScriptObject_Compare(s, (word >> 8) & 0xff, word & 0xff, val)) stop = 1;
-            else s->pc += 2;
-            break;
-        }
-        case 0xfb: {
-            int mode, count, val; unsigned short timeout;
-            val = (short)ScriptObject_ReadOperand(s, (word >> 16) & 0xff, (unsigned short)s->pc[1]);
-            timeout = s->pc[1] >> 16;
-            if (ScriptObject_Compare(s, (word >> 8) & 0xff, word & 0xff, val)) s->pc = (unsigned *)s->pc[2];
-            else if (s->timer < timeout) stop = 1;
-            else s->pc += 3;
-            break;
-        }
-        case 0xfc:
-            for (i = 0; i < 4; i++) { if (s->pc == s->active[i] || !s->active[i]) break; }
-            if (i < 4) s->active[i] = s->pc;
-            s->pc += 3;
-            break;
-        case 0xfd:
-            for (i = 0; i < 4; i++) s->active[i] = 0;
-            s->pc++;
-            break;
-        case 0xfe:
-            s->pc++;
-            func_020214ac(0, (unsigned *)*s->pc);
-            func_020215ec(8);
             stop = 1;
+            object->pc++;
+            finished = 1;
             break;
-        case 0xff:
-            switch (ScriptObject_ReadOperand(s, (word >> 16) & 0xff, (unsigned short)word)) {
-            case 0: func_020215ec(1); break;
-            case 1: func_020215ec(2); break;
-            case 2: func_020215ec(4); break;
-            }
-            stop = 1;
-            s->pc++;
-            done = 1;
+        default:
+            finished = 1;
             break;
-        default: done = 1; break;
         }
-        if (s->pc != start) s->timer = 0;
+        if (object->pc != start) {
+            object->timer = 0;
+        }
     }
     return stop;
 }
-
-
-
-

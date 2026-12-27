@@ -1,0 +1,18 @@
+#include "game/ov002_effect_steps.h"
+
+extern void func_ov002_021d91e0(int, int, int);
+
+int Ov002_ResolveAddOneSelfCounter(Ov002Effect *effect) {
+    int player = effect->player;
+    int slot = effect->slot;
+    Ov002CardWord *card = &SLOT(player, slot).card;
+
+    if (effect->copy != COPY_AT(card)) {
+        return 0;
+    }
+    if (SLOT(player, slot).faceUp == 0) {
+        return 0;
+    }
+    func_ov002_021d91e0(player, slot, 1);
+    return 0;
+}

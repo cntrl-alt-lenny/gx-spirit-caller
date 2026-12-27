@@ -1,3 +1,4 @@
+#include "game/ov002_choice_ids.h"
 #include "game/ov002_duel.h"
 
 struct node; struct Node; struct S021ff3bc; struct Ov002Self;
@@ -8,23 +9,24 @@ extern struct State data_ov002_022ce288;
 
 extern int data_ov002_022cd744[];
 extern u16 Ov002_GetTargetSlot(struct node *, int);
-extern int Ov002_IsTargetStillThere(struct Node *, int, int *);
-extern int func_ov002_0225764c(int,int,int);
-extern int Ov002_CountSlotsWhere(void *self, int (*fn)());
-extern int func_ov002_021ea2b4(int,int,int);
-extern int func_ov002_021ff3bc(struct S021ff3bc *,int);
+extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
+extern int Ov002_EffectStillFitsSlot(int effect,int player,int slot);
+extern int Ov002_CountSlotsWhere(void *effect, int (*test)());
+extern int Ov002_CanDestroyOtherFaceUpSpellTrap(int card,int side,int slot);
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(struct S021ff3bc *effect,int);
 extern int func_ov002_021ca3f0(int,int);
-extern int func_ov002_021f4260(int,int);
-extern int func_ov002_021ae514(int,int,int,int,int,int);
-extern void func_ov002_0226b0d0(int,int,int);
+extern int Ov002_GetEffectOptionMessage(int id,int index);
+extern int Ov002_AskFromFourOptions(int text,int first,int second,int third,int fourth,int flags);
+extern void Ov002_RequestShowSelection(int player,int effectId,int selection);
 extern int func_ov002_021d5a08(struct Ov002Self *,int,int,u16,u16,u16);
-extern void func_ov002_021ae400(int,int);
-extern void Ov002_StartSlotSelection(int,int,int);
+extern void Ov002_ShowPrompt(int player,int text);
+extern void Ov002_StartSlotSelection(int player,int selectionCard,int filter);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_DestroySlot(int,int,int);
 extern int Ov002_FindFreeMonsterZone(int);
-extern void func_ov002_0227adb8(int side, void *p, int c, int d);
-extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void func_ov002_0227adb8(int player, void *card, int faceUp, int sourceAndFlags);
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+        unsigned short value);
 int func_ov002_02237f58(struct Self *p, int q) {
     int pair;
     int x,y;
@@ -37,10 +39,10 @@ int func_ov002_02237f58(struct Self *p, int q) {
     switch (data_ov002_022ce288.phase) {
     case 0x80:
         if (Ov002_IsTargetStillThere((struct Node *)p,0,0)==0) return 0;
-        if (func_ov002_0225764c((int)p,x,y)==0) return 0;
+        if (Ov002_EffectStillFitsSlot((int)p,x,y)==0) return 0;
         flags=1;
-        if(Ov002_CountSlotsWhere(p,func_ov002_021ea2b4)!=0) flags|=2;
-        if(func_ov002_021ff3bc((struct S021ff3bc *)p,q)!=0) {
+        if(Ov002_CountSlotsWhere(p,Ov002_CanDestroyOtherFaceUpSpellTrap)!=0) flags|=2;
+        if(Ov002_CanActivateSpecialSummonWithFreeZone((struct S021ff3bc *)p,q)!=0) {
             if(func_ov002_021ca3f0(p->side,0x19ed)!=0) flags|=4;
         }
         if(data_ov002_022cd744[p->side]==1) {
@@ -48,15 +50,15 @@ int func_ov002_02237f58(struct Self *p, int q) {
             else if(flags&2) data_ov002_022cf16c.dialogResult=1;
             else data_ov002_022cf16c.dialogResult=0;
         } else {
-            a=func_ov002_021f4260(p->id,0);
-            b=func_ov002_021f4260(p->id,1);
-            c=func_ov002_021f4260(p->id,2);
-            func_ov002_021ae514(0x103,a,b,c,0,flags);
+            a=Ov002_GetEffectOptionMessage(p->id,0);
+            b=Ov002_GetEffectOptionMessage(p->id,1);
+            c=Ov002_GetEffectOptionMessage(p->id,2);
+            Ov002_AskFromFourOptions(MSG_CHOOSE_EFFECT,a,b,c,0,flags);
         }
         return 0x7f;
     case 0x7f:
         p->choice=data_ov002_022cf16c.dialogResult+1;
-        func_ov002_0226b0d0(1-p->side,p->id,data_ov002_022cf16c.dialogResult);
+        Ov002_RequestShowSelection(1-p->side,p->id,data_ov002_022cf16c.dialogResult);
         return 0x7e;
     }
     switch(p->choice) {
@@ -66,8 +68,8 @@ int func_ov002_02237f58(struct Self *p, int q) {
     case 2:
         switch(data_ov002_022ce288.phase) {
         case 0x7e:
-            func_ov002_021ae400(p->side,0x8e);
-            Ov002_StartSlotSelection(p->side,p->id,(int)func_ov002_021ea2b4);
+            Ov002_ShowPrompt(p->side,0x8e);
+            Ov002_StartSlotSelection(p->side,p->id,(int)Ov002_CanDestroyOtherFaceUpSpellTrap);
             return 0x7d;
         case 0x7d:
             if(Ov002_IsTargetPicked()==0) return 0x7e;

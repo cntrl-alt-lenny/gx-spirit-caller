@@ -1,6 +1,6 @@
 #include <nnsys/fnd.h>
 
-extern void *NNS_FndAllocFromFrmHeapEx(void *pool, int size, int align);
+extern void *NNS_FndAllocFromFrmHeapEx(void *heap, int requested, int align);
 extern void *NNS_FndGetPrevListObject(void *list, void *object);
 
 void *NNS_SndHeapAlloc(void *self, int size, int param3, int param4, int param5) {

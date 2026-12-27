@@ -22,7 +22,7 @@ void Ov004_HandleError(WifiTask *task) {
         return;
     }
     if (func_02034160(task->errorText) != 0) {
-        func_02033488(func_0203268c());
+        Wifi_LogOut(func_0203268c());
         SetState(task, WIFI_LEAVE);
     } else {
         if (scene->screen == SCREEN_LIST) {

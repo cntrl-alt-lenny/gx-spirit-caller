@@ -1,0 +1,7 @@
+enum { DUEL_LINK_CHANNEL = 5 };
+
+extern int Link_Send(int channel, int data, int size);
+
+int Ov002_SendDuelLinkData(int packet, int byteCount) {
+    return Link_Send(DUEL_LINK_CHANNEL, packet, byteCount);
+}

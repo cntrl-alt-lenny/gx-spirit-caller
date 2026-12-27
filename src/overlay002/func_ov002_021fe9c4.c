@@ -11,14 +11,14 @@ struct State {
 };
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetIcon(int id);
-extern int Card_IsMonster(int x);
-extern int IsValue12D3Or147E(int a0);
-extern void func_ov002_021fdd9c(struct State *state);
+extern int Card_IsMonster(int id);
+extern int IsValue12D3Or147E(int card);
+extern void Ov002_CollectEffectNegationFlags(struct State *state);
 
 int func_ov002_021fe9c4(int player, int id)
 {
     struct State state;
-    func_ov002_021fdd9c(&state);
+    Ov002_CollectEffectNegationFlags(&state);
     if (IsValue12D3Or147E(id)) return 0;
     if (Card_GetType(id) == 0x17) {
         if (state.first[player] == 2 && id != 0x1302) return 1;

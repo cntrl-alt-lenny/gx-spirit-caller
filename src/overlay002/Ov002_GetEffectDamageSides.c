@@ -8,9 +8,9 @@ struct node {
 };
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 extern unsigned int Card_GetType(int id);
-extern int Ov002_GetSlotEffectValue(int arg0, int arg1, int arg2);
+extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
 extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
-extern void func_ov002_0220eb00(struct node *self, int *values);
+extern void Ov002_ComputeEffectLifePointChanges(struct node *self, int *out);
 extern char data_ov002_022d016c[];
 int Ov002_GetEffectDamageSides(struct node *self)
 {
@@ -201,7 +201,7 @@ int Ov002_GetEffectDamageSides(struct node *self)
  {
  int values[2];
  result = 0;
- func_ov002_0220eb00(self, values);
+ Ov002_ComputeEffectLifePointChanges(self, values);
  owner = self->owner;
  a = values[owner];
  if (a < 0) result |= 1;

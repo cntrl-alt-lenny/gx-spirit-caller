@@ -12,7 +12,7 @@ typedef struct {
     Player players[2];
     int timer, mode;
 } State;
-void func_ov002_022b4444(State *p) {
+void Ov002_DrawPortraitsAndTurn(State *p) {
     Sprite s, extra;
     int i, x, pos, cursor, n;
     void *queue;

@@ -9,7 +9,7 @@ extern struct Global data_ov002_022ce1a8;
 
 extern int Ov002_TryChangePosition(struct Ov002Self *self, int player, int idx, int arg3, int arg4);
 /* The 0x7f path forwards incoming r1, unused by the one-argument C callee. */
-extern int func_ov002_0220e68c(struct Card *self, int unused);
+extern int Ov002_ResolveEquipTarget(struct Card *effect, int unused);
 extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
 extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
 int Ov002_ResolveDShield(struct Card *self, int arg1) {
@@ -26,7 +26,7 @@ int Ov002_ResolveDShield(struct Card *self, int arg1) {
         }
         return 0x7f;
     case 0x7f:
-        return func_ov002_0220e68c(self, arg1);
+        return Ov002_ResolveEquipTarget(self, arg1);
     default:
         return 0;
     }

@@ -273,7 +273,7 @@ int Ov006_UpdateListButtons(ListPage *page, int buttons, int lists, int scrollBa
         if (disabled) {
             flags |= OBJECT_OFF;
         }
-        sprite = (void *)Script_FindObject(page->script, OBJECT_SPRITE, i + 43);
+        sprite = Script_FindObject(page->script, OBJECT_SPRITE, i + 43);
         x = button->x;
         y = button->y;
         if (view->scrolls && i == BUTTON_SCROLL_THUMB) {

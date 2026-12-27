@@ -1,7 +1,6 @@
-/* Keys_SetFastRepeat: write 2 bytes to global+0xb5e/0xb5f. */
+#include "../game/scene2d.h"
 
-extern char gSharedState[];
-void Keys_SetFastRepeat(int a, int b) {
-    gSharedState[0xb5e] = (char)a;
-    gSharedState[0xb5f] = (char)b;
+void Keys_SetFastRepeat(int delay, int interval) {
+    gSharedState.keys.fastDelay = (u8)delay;
+    gSharedState.keys.fastInterval = (u8)interval;
 }

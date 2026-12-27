@@ -11,8 +11,8 @@ typedef struct {
     int x458;
 } Session;
 
-extern int Gpi_AppendString(void *ctx, void *buf, char *s);
-extern int Gpi_AppendInt(void *a0, void *a1, int a2);
+extern int Gpi_AppendString(void *context, void *buffer, char *text);
+extern int Gpi_AppendInt(void *context, void *dst, int a2);
 extern char data_021009ac[];
 extern char data_021009c4[];
 extern char data_021007bc[];

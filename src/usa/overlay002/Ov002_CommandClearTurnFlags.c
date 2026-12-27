@@ -1,35 +1,28 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_command.h"
 
-typedef struct Misc {
-    unsigned short flags;
-    char pad[0x80a];
-    int f80c;
-} Misc;
+extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+extern void Ov002_ExpireTurnEffects(void);
 
-extern Misc data_ov002_022ce870;
-
-extern int func_ov002_0229acd0(int a, int b, int c, int d);
-extern void func_ov002_021b2718(void);
-
+/* The upper half of each flag word expires at the end of a turn. */
 void Ov002_CommandClearTurnFlags(void) {
-    int p;
+    int player;
     int i;
 
-    func_ov002_0229acd0(0x48, (data_ov002_022ce870.flags & 0x8000) ? 1 : 0, 0, 0);
-    for (p = 0; p < 2; p++) {
+    Ov002_StartScreenCommand(0x48, COMMAND_PLAYER, 0, 0);
+    for (player = 0; player < 2; player++) {
         for (i = 0; i <= 11; i++) {
-            data_ov002_022cf08c.players[p & 1].slots[i].flags = (unsigned short)data_ov002_022cf08c.players[p & 1].slots[i].flags;
+            SLOT(player, i).flags = (unsigned short)SLOT(player, i).flags;
         }
     }
-    data_ov002_022cf08c.flags = (unsigned short)data_ov002_022cf08c.flags;
-    for (p = 0; p < 2; p++) {
-        for (i = 0; i < data_ov002_022cf08c.players[p & 1].graveCount; i++) {
-            data_ov002_022cf08c.players[p & 1].grave[i].unk20 = 1;
+    DUEL.flags = (unsigned short)DUEL.flags;
+    for (player = 0; player < 2; player++) {
+        for (i = 0; i < DUEL.players[player & 1].graveCount; i++) {
+            DUEL.players[player & 1].grave[i].fromEarlierTurn = 1;
         }
-        for (i = 0; i < data_ov002_022cf08c.players[p & 1].removedCount; i++) {
-            data_ov002_022cf08c.players[p & 1].removed[i].unk20 = 1;
+        for (i = 0; i < DUEL.players[player & 1].removedCount; i++) {
+            DUEL.players[player & 1].removed[i].fromEarlierTurn = 1;
         }
     }
-    func_ov002_021b2718();
-    data_ov002_022ce870.f80c = 0;
+    Ov002_ExpireTurnEffects();
+    COMMAND_QUEUE.active = 0;
 }

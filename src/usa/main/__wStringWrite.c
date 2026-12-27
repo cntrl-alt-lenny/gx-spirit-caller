@@ -8,8 +8,10 @@ typedef struct {
 
 int __wStringWrite(Buffer *buf, int src, unsigned int count) {
     int result;
-    if (buf->pos + count > buf->size)
+
+    if (buf->pos + count > buf->size) {
         count = buf->size - buf->pos;
+    }
     result = wmemcpy((int)(buf->data + buf->pos), src, count);
     buf->pos += count;
     return result;

@@ -7,11 +7,11 @@ typedef struct {
 
 extern Data_021a0890 data_021a07b0;
 
-void WCMi_CpsifRecvCallback(char *a0) {
+void WCMi_CpsifRecvCallback(char *payload) {
     Fn fn = data_021a07b0.callback;
 
     if (fn == 0) {
         return;
     }
-    fn(a0 + 0x1e, a0 + 0x18, a0 + 0x2c, *(unsigned short *)(a0 + 0x6));
+    fn(payload + 0x1e, payload + 0x18, payload + 0x2c, *(unsigned short *)(payload + 0x6));
 }

@@ -7,8 +7,7 @@ struct Ctx {
 };
 extern void (*data_02102200[])(Ctx *, int);
 
-void G3dDrawInternal_Loop_(Ctx *c)
-{
+void G3dDrawInternal_Loop_(Ctx *c) {
     do {
         int op;
         c->flags &= ~0x40;

@@ -8,7 +8,7 @@ struct Ov002Slot {
 };
 
 extern char data_ov002_022cf08c[];
-extern int Ov002_SlotHasAttribute(int player, int idx, int val);
+extern int Ov002_SlotHasAttribute(int player, int idx, int bit);
 
 int Ov002_CountFaceUpMonstersOfAttributeExcept(int a0, int a1, int a2) {
     int i;

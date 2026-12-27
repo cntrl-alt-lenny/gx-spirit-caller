@@ -1,17 +1,12 @@
-/* Time_GetPartOfDay: 3-way classifier — returns 0 if x<0x90, 1 if x<0xc0,
- * else 2.
- *
- *     cmp r0, #0x90
- *     movlt r0, #0x0
- *     bxlt lr
- *     cmp r0, #0xc0
- *     movlt r0, #0x1
- *     movge r0, #0x2
- *     bx  lr
- */
+#include "game/system_calls.h"
 
-int Time_GetPartOfDay(int x) {
-    if (x < 0x90) return 0;
-    if (x < 0xc0) return 1;
+/* A day has sixteen slots of sixteen ticks. Music changes at slots 9 and 12. */
+int Time_GetPartOfDay(int time) {
+    if (time < 9 * 16) {
+        return 0;
+    }
+    if (time < 12 * 16) {
+        return 1;
+    }
     return 2;
 }

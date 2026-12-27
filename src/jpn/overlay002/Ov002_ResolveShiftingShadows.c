@@ -24,7 +24,7 @@ struct Func02231f2cSelf {
     unsigned short rest  : 15;
 };
 
-extern void func_ov002_021d8750(unsigned int bit, unsigned int bit_pos);
+extern void func_ov002_021d8750(unsigned int player, unsigned int mask);
 
 int Ov002_ResolveShiftingShadows(struct Func02231f2cSelf *self) {
     func_ov002_021d8750(self->bit0, 31);

@@ -15,9 +15,9 @@ typedef struct {
     int field_10;
 } Obj_0209f070_t;
 
-extern int WM_Init(int a0, int a2);
-extern void WMi_SetCallbackTable(int a0, int a1);
-extern int WMi_SendCommand(int a0, int a1, int a2, int a3, int a4);
+extern int WM_Init(int work, int a2);
+extern void WMi_SetCallbackTable(int index, int callback);
+extern int WMi_SendCommand(int command, int count, int a2, int a3, int a4);
 
 int WM_Initialize(void *buffer, void (*callback)(Callback *), int dma) {
     Obj_0209f070_t *obj;

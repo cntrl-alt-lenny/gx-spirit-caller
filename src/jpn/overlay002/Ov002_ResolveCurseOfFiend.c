@@ -17,7 +17,7 @@ struct Slot {
 extern char data_ov002_022cf08c[];
 extern int Ov002_TryChangePosition(struct Ov002Self *self, int player, int idx, int arg3, int arg4);
 extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
-extern void Ov002_QueueSetSlotFlag(int arg0, int arg1, int arg2, int arg3);
+extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 int Ov002_ResolveCurseOfFiend(struct Ov002Self *self) {
     int side, player, i;
     struct Slot *slot;

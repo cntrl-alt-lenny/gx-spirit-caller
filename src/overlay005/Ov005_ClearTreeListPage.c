@@ -7,5 +7,5 @@ void Ov005_ClearTreeListPage(TreeList *list, int page) {
     if (list->tiles[page] == 0) {
         return;
     }
-    MIi_CpuClearFast(0, (void *)list->tiles[page], list->width * list->height * TILE_SIZE);
+    MIi_CpuClearFast(0, list->tiles[page], list->width * list->height * TILE_SIZE);
 }

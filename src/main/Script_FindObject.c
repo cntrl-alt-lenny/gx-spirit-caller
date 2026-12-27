@@ -1,24 +1,19 @@
-typedef struct {
-    int key;
-    int val;
-    int pad;
-} Ent;
+#include "game/script_state.h"
 
-typedef struct {
-    char pad0[0x14];
-    int n;
-    Ent ents[1];
-} Obj;
-
-int Script_FindObject(Obj *o, int key, int idx) {
+/* The index counts only objects of the requested type. */
+void *Script_FindObject(Script *script, int type, int index) {
     int i;
-    int j = 0;
-    i = j;
-    while (i < o->n) {
-        Ent *e = &o->ents[i];
-        if (e->key == key) {
-            if (j == idx) return e->val;
-            j++;
+    int found = 0;
+
+    i = found;
+    while (i < script->count) {
+        ScriptEntry *entry = &script->entries[i];
+
+        if (entry->type == type) {
+            if (found == index) {
+                return entry->object;
+            }
+            found++;
         }
         i++;
     }

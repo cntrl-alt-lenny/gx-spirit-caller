@@ -6,12 +6,13 @@ extern void *func_020467e4(int i);
 extern void *func_02046760(int i);
 extern int func_0204a8bc(int code);
 extern int func_0204cc20(int a0);
-extern void DwcMatch_Fail(int a0, int a1);
-extern void func_0204c40c(int state);
+extern void DwcMatch_Fail(int kind, int detail);
+extern void func_0204c40c(int action);
 typedef struct { char pad[0x40]; int field_40; } Obj020624cc;
 extern void func_020624cc(Obj020624cc *self, int val);
 extern char *func_02064f84(unsigned int addr, int port, char *buf);
-extern int func_02062600(void *obj, void *out, char *addr, char *text, int a, int timeout, void *arg, int flag);
+extern int func_02062600(void *obj, void *out, char *name, char *text, int a, int timeout,
+        void *arg, int wait);
 extern char data_020ff968[];
 typedef struct { char pad[0x14]; volatile unsigned char index; char pad2[0x1fb]; unsigned int ips[32]; unsigned short ports[32]; } Context;
 #define B(p,n) (*(unsigned char *)((char *)(p)+(n)))

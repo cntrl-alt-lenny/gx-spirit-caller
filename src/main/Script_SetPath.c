@@ -1,10 +1,6 @@
-/* Script_SetPath: data[arg] = b; return 1; */
+#include "game/script_state.h"
 
-extern struct {
-    char pad0[0x10b4];
-    int handles[1];
-} gScriptShared;
-int Script_SetPath(int idx, int b) {
-    gScriptShared.handles[idx] = b;
+int Script_SetPath(int index, const char *path) {
+    gScriptShared.paths[index] = path;
     return 1;
 }

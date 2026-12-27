@@ -149,7 +149,7 @@ void Ov011_PlacePeople(void) {
 
         found = SysWork_GetNextMapMark(1);
         while (found) {
-            event = func_0201ac20(found);
+            event = MapMark_GetEntry(found);
             if (event->area == area) {
                 Ov011_SetPersonPosition(count, FX(event->x), FX(event->y));
                 Ov011_SetPersonPresent(count, 1);

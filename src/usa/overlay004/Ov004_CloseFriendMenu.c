@@ -1,4 +1,3 @@
-/* USA: sprites is at 0x02211230, 0x260 bytes earlier than in EUR. */
 #include "ov004_wifi_task.h"
 
 void Ov004_CloseFriendMenu(void) {
@@ -10,7 +9,7 @@ void Ov004_CloseFriendMenu(void) {
         return;
     }
     if (Link_IsHost() != 0) {
-        func_02033814(func_02032638());
+        Wifi_EndMatch(func_02032638());
     }
     func_02033868(func_02032638());
 }

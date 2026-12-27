@@ -12,12 +12,14 @@ struct Entry {
     Entry *next;
     unsigned char _pad_10[0xd0 - 0x10];
 };
+
 typedef struct {
     unsigned int count;
     Entry *first;
     Entry *last;
     Entry slots[1];
 } Head;
+
 typedef struct {
     unsigned char _pad_00[0x2270];
     Head *head;

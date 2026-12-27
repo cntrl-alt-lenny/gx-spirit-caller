@@ -1,8 +1,8 @@
 extern int parse_record(void *self);
 extern int send_server_hello(void *self);
-extern void create_key_block(int a);
+extern void create_key_block(int self);
 extern void send_change_cipher_spec_and_finished(void *self);
-extern int mustget_change_cipher_spec_and_finished(void *self);
+extern int mustget_change_cipher_spec_and_finished(void *context);
 
 int ssl_listen_try(void *self) {
     if (parse_record(self) != 1) {

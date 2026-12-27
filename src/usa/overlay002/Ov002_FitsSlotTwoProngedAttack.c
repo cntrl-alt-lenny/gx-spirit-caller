@@ -2,8 +2,8 @@
  * then report whether func_ov002_021c1e10 holds. */
 #include "../game/ov002_duel.h"
 
-extern int func_ov002_021c1fa4(void *self, int player, int idx, int d);
-extern int func_ov002_021c1e10(void *self, int player, int idx);
+extern int func_ov002_021c1fa4(void *card, int side, int slot, int check);
+extern int func_ov002_021c1e10(void *card, int side, int slot);
 int Ov002_FitsSlotTwoProngedAttack(void *self, int player, int idx) {
     Ov002Slot *sr;
     if (idx >= 5)

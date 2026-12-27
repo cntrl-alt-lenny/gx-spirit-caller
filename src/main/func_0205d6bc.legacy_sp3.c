@@ -1,13 +1,13 @@
-extern void *func_0205442c(void *handle, int *outparam);
+extern void *GsHash_FindItem(void *self, int *key);
 
-int func_0205d6bc(void **pp, int val, int *out) {
+int func_0205d6bc(void **pp, int val, void **out) {
     void *p = *pp;
     int buf[8];
     buf[0] = val;
     void *handle = *(void **)((char *)p + 0x428);
-    void *result = func_0205442c(handle, buf);
+    void *result = GsHash_FindItem(handle, buf);
     if (out != 0) {
-        *out = (int)result;
+        *out = result;
     }
     return result != 0;
 }

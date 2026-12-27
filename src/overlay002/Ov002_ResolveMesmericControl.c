@@ -1,5 +1,5 @@
 extern char data_ov002_022d016c[];
-extern void Ov002_AddPlayerEffect(int a, int b, int c, int d);
+extern void Ov002_AddPlayerEffect(int player, int b, int c, int d);
 
 struct Obj {
     unsigned short f0;

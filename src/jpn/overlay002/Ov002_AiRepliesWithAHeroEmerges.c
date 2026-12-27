@@ -1,14 +1,9 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_ai.h"
 
-typedef struct {
-    unsigned short pad;
-    unsigned short flag : 1;
-} S;
+extern unsigned int Ov002_CountMonstersInHand(unsigned int idx);
 
-extern unsigned int Ov002_CountMonstersInHand(unsigned int a);
+int Ov002_AiRepliesWithAHeroEmerges(Ov002Effect *effect) {
+    unsigned int n = Ov002_CountMonstersInHand(effect->player);
 
-int Ov002_AiRepliesWithAHeroEmerges(S *p)
-{
-    unsigned int n = Ov002_CountMonstersInHand(p->flag);
-    return data_ov002_022cf08c.players[p->flag & 1].handCount <= n * 2;
+    return DUEL.players[effect->player & 1].handCount <= n * 2;
 }

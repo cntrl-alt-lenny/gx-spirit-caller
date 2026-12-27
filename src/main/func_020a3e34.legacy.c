@@ -6,7 +6,7 @@
 #include <nitro/os_irq.h>
 
 extern char *data_021a98f8;
-extern int  func_020a3ed8(int a, int b, int c);
+extern int  func_020a3ed8(int parentSize, int childSize, int childCount);
 
 int func_020a3e34(int arg0, int arg1) {
     int saved = OS_DisableIrq();

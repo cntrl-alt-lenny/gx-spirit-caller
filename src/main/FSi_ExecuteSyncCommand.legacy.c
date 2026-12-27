@@ -8,8 +8,8 @@ typedef struct {
     int field_14;
 } Self_t;
 
-extern void *FSi_NextCommand(int a0);
-extern void FSi_ExecuteAsyncCommand(void *);
+extern void *FSi_NextCommand(int self);
+extern void FSi_ExecuteAsyncCommand(void *self);
 
 int FSi_ExecuteSyncCommand(Self_t *self) {
     int r;

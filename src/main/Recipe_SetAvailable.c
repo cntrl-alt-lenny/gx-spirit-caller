@@ -1,11 +1,10 @@
-extern unsigned int data_02105bb0[][2];
+extern unsigned int data_02105bb0[][2];       /* gSave.recipes */
 extern void func_02008c10(void);
 
-void Recipe_SetAvailable(int rec, int n, int val)
-{
-    unsigned int *p;
+void Recipe_SetAvailable(int group, int index, int available) {
+    unsigned int *bits;
 
-    p = data_02105bb0[rec];
+    bits = data_02105bb0[group];
     func_02008c10();
-    p[n / 32] = (p[n / 32] & ~(1 << (n % 32))) | (val << (n % 32));
+    bits[index / 32] = (bits[index / 32] & ~(1 << (index % 32))) | (available << (index % 32));
 }

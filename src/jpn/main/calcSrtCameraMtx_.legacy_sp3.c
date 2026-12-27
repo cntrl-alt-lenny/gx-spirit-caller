@@ -14,12 +14,11 @@ extern MtxFx43 data_021a1908;
 extern int data_021a1824;
 extern int data_021a1938;
 
-extern void MTX_Concat43(MtxFx33 *a, int *b, MtxFx43 *c);
+extern void MTX_Concat43(MtxFx33 *left, int *right, MtxFx43 *out);
 extern void MTX_ScaleApply43(MtxFx43 *src, MtxFx43 *dst, fx32 x, fx32 y, fx32 z);
-extern int MTX_Inverse43(MtxFx43 *a, int *b);
+extern int MTX_Inverse43(MtxFx43 *src, int *out);
 
-void calcSrtCameraMtx_(void)
-{
+void calcSrtCameraMtx_(void) {
     MTX_Concat43(&data_021a1894, &data_021a1824, &data_021a1908);
     MTX_ScaleApply43(&data_021a1908, &data_021a1908, gG3dGlobal.x, gG3dGlobal.y, gG3dGlobal.z);
     MTX_Inverse43(&data_021a1908, &data_021a1938);

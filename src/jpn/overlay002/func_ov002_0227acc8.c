@@ -1,15 +1,8 @@
-/* func_ov002_0227acc8: 5-arg call with arg3 promoted to stack
- * arg4 and constant 2 substituted in r3. Style B with r3-spill.
- *
- *     stmdb sp!, {r3, lr}
- *     str   r3, [sp, #0x0]               ; arg3 → stack arg4
- *     mov   r3, #0x2
- *     bl    func_ov002_0227ab74           ; (a, b, c, 2, arg3)
- *     ldmia sp!, {r3, pc}
- */
+#include "../game/ov002_summon.h"
 
-extern void func_ov002_0227ab74(int side, void *p, int c, int d, int e);
+extern void func_ov002_0227ab74(int player, Ov002CardWord *card, int faceUp, int position,
+        u32 sourceAndFlags);
 
-void func_ov002_0227acc8(int side, void *p, int c, int d) {
-    func_ov002_0227ab74(side, p, c, 2, d);
+void func_ov002_0227acc8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags) {
+    func_ov002_0227ab74(player, card, faceUp, ASK_POSITION, sourceAndFlags);
 }

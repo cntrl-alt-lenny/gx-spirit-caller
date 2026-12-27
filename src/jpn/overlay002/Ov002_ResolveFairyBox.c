@@ -1,10 +1,10 @@
 #include "../game/ov002_duel.h"
 
 struct Ov002Self;
-extern int func_ov002_021ae584(int x);
-extern unsigned int Ov002_Random(unsigned int x);
+extern int Ov002_AskForCoinChoice(int text);
+extern unsigned int Ov002_Random(unsigned int upperBound);
 extern int func_ov002_021d5918(struct Ov002Self *, int, int, u16, u16, u16);
-extern void func_ov002_0226b13c(int, int, int, int);
+extern void Ov002_RequestCoinToss(int player, int slot, int count, int prediction);
 
 extern char data_ov002_022ce1a8[];
 extern int gOv002_Battle[];
@@ -31,11 +31,11 @@ int Ov002_ResolveFairyBox(struct Input *self) {
         if (data_ov002_022cd664[player] == 1) {
             data_ov002_022cf08c.dialogResult = Ov002_Random(2);
         } else {
-            func_ov002_021ae584(0x38);
+            Ov002_AskForCoinChoice(0x38);
         }
         return 0x7f;
     case 0x7f:
-        func_ov002_0226b13c(player, slot, 1, data_ov002_022cf08c.dialogResult);
+        Ov002_RequestCoinToss(player, slot, 1, data_ov002_022cf08c.dialogResult);
         return 0x7e;
     case 0x7e:
         if (data_ov002_022cf08c.replyValues[1]) {

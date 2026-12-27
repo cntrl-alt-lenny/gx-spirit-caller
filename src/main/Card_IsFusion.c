@@ -1,6 +1,5 @@
-/* Card_IsFusion: returns `Card_GetFrame() == 3`. */
+#include "game/card_data.h"
 
-extern int Card_GetFrame(int);
-int Card_IsFusion(int arg0) {
-    return Card_GetFrame(arg0) == 3;
+int Card_IsFusion(int id) {
+    return Card_GetFrame(id) == 3;
 }

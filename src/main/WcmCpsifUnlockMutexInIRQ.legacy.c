@@ -8,14 +8,14 @@ typedef struct {
 
 extern void OS_IrqHandler(void);
 
-void WcmCpsifUnlockMutexInIRQ(Obj_0207c934 *a0) {
-    if (a0->field_8 != (void *)OS_IrqHandler) {
+void WcmCpsifUnlockMutexInIRQ(Obj_0207c934 *mutex) {
+    if (mutex->field_8 != (void *)OS_IrqHandler) {
         return;
     }
-    a0->field_c = a0->field_c - 1;
-    if (a0->field_c != 0) {
+    mutex->field_c = mutex->field_c - 1;
+    if (mutex->field_c != 0) {
         return;
     }
-    a0->field_8 = 0;
-    OS_WakeupThread(a0);
+    mutex->field_8 = 0;
+    OS_WakeupThread(mutex);
 }

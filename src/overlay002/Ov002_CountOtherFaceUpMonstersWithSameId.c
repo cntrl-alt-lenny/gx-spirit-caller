@@ -3,7 +3,7 @@ typedef unsigned int u32;
 
 extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf1a4[];
-extern int Ov002_GetSlotCardId(int, int);
+extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_SlotMatchesCardId(int, int, int);
 
 int Ov002_CountOtherFaceUpMonstersWithSameId(int a, int b) {

@@ -1,16 +1,49 @@
-/* data_ov002_022ca544 (88 bytes, 4-aligned): retyped from opaque bytes
- * to an unsigned short[44] array as part of cm-data-inference-7.
- *
- * STRONG: sole consumer func_ov002_022b0484.s:1101-1111 (label
- * `.L_ef4`) computes `base + idx*2` with `idx = caseId - 0x3a`, guarded
- * by two bounds checks (`caseId < 0x3a` / `caseId > 0x65`) that
- * independently prove exactly 44 valid indices -- matching 88/2 with
- * zero slack. relocs.txt confirms zero embedded pointers in the range.
- */
+#include "game/ov002_effect_cards.h"
 
+/* Card IDs for duel bonuses 0x3a through 0x65, in bonus order. */
 const unsigned short data_ov002_022ca544[44] = {
-    4073, 4375, 4380, 4386, 4398, 4748, 4998, 4999, 5000, 5002, 5230,
-    5556, 5701, 6126, 6205, 6024, 6082, 6397, 6405, 6481, 6487, 6540,
-    6563, 6564, 6565, 6569, 6639, 6739, 6833, 5677, 5754, 5795, 5839,
-    5852, 6056, 6090, 6222, 6285, 6675, 6899, 6905, 6911, 6916, 6917,
+    PERFECTLY_ULTIMATE_GREAT_MOTH,
+    WALL_SHADOW,
+    GATE_GUARDIAN,
+    0x1122,
+    METALZOA,
+    RED_EYES_BLACK_METAL_DRAGON,
+    OBELISK_THE_TORMENTOR,
+    SLIFER_THE_SKY_DRAGON,
+    THE_WINGED_DRAGON_OF_RA,
+    VALKYRION_THE_MAGNA_WARRIOR,
+    DARK_SAGE,
+    XYZ_DRAGON_CANNON,
+    EXODIA_NECROSS,
+    OJAMA_KING,
+    MOKEY_MOKEY_KING,
+    SPIRIT_OF_THE_PHARAOH,
+    BLUE_EYES_SHINING_DRAGON,
+    CYBER_END_DRAGON,
+    DARK_DREADROUTE,
+    WATER_DRAGON,
+    ELEMENTAL_HERO_TEMPEST,
+    ARMED_DRAGON_LV10,
+    URIA_LORD_OF_SEARING_FLAMES,
+    HAMON_LORD_OF_STRIKING_THUNDER,
+    RAVIEL_LORD_OF_PHANTASMS,
+    CYBER_LASER_DRAGON,
+    ELEMENTAL_HERO_ERIKSHIELER,
+    0x1a53,
+    CYBERDARK_DRAGON,
+    0x162d,
+    YU_JO_FRIENDSHIP,
+    DARK_SCORPION_COMBINATION,
+    0x16cf,
+    BLASTING_THE_RUINS,
+    0x17a8,
+    INFERNO_TEMPEST,
+    0x184e,
+    ELEMENTAL_BURST,
+    HERO_FLASH,
+    0x1af3,
+    MIRACULOUS_REBIRTH,
+    0x1aff,
+    ACCUMULATED_FORTUNE,
+    0x1b05,
 };

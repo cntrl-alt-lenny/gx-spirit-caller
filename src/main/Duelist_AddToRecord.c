@@ -1,17 +1,16 @@
-extern char *GetSystemWork(void);
-extern int Duelist_GetPerson(int id);
+#include "game/system_calls.h"
 
-void Duelist_AddToRecord(int id, int slot, int delta) {
-    char *sw = GetSystemWork();
-    int idx = Duelist_GetPerson(id) - 1;
-    unsigned char *p = (unsigned char *)(sw + idx * 0x18 + 0x14);
-    int v = p[slot] + delta;
+void Duelist_AddToRecord(int duelist, int result, int change) {
+    SavedSystem *system = SAVED_SYSTEM();
+    int person = Duelist_GetPerson(duelist);
+    u8 *results = system->people[person - 1].results;
+    int total = results[result] + change;
 
-    if (v > 255) {
-        p[slot] = 255;
-    } else if (v < 0) {
-        p[slot] = 0;
+    if (total > 255) {
+        results[result] = 255;
+    } else if (total < 0) {
+        results[result] = 0;
     } else {
-        p[slot] = v;
+        results[result] = total;
     }
 }

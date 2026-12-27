@@ -2,11 +2,16 @@
 
 typedef unsigned short u16;
 typedef unsigned int u32;
+struct Obj {
+    char pad[0x2c];
+    u32 f2c;
+    u16 f30;
+    u16 f32;
+    u32 f34;
+    int f38;
+};
 
-struct Obj { char pad[0x2c]; u32 f2c; u16 f30; u16 f32; u32 f34; int f38; };
-
-void NNS_G3dPlttLoad(struct Obj *o, int flag)
-{
+void NNS_G3dPlttLoad(struct Obj *o, int flag) {
     if (flag != 0) {
         GX_BeginLoadTexPltt();
     }

@@ -26,7 +26,7 @@ int Ov004_InitWifiTask(WifiTask *task) {
         data_020fe468 = 0;
     }
     func_0203301c(func_0203268c(), Ov004_OnLogin);
-    func_02032fc8(func_0203268c(), (void (*)(void))func_ov004_021d3ddc);
+    func_02032fc8(func_0203268c(), func_ov004_021d3ddc);
     func_02032fe4(func_0203268c(), Ov004_RateOpponent);
     return 0;
 }

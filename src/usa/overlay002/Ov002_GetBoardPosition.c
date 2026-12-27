@@ -1,0 +1,64 @@
+#include "../game/ov002_board.h"
+#include "../game/ov002_field.h"
+
+typedef struct { int x, y; } Point;
+typedef struct {
+    int pad;
+    unsigned int low : 3;
+    unsigned int offset : 2;
+    unsigned int rest : 27;
+} Flags;
+extern Flags gSave;
+extern int data_ov002_022cd65c[];
+extern const int data_ov002_022ca358[];
+extern const int data_ov002_022ca360[];
+extern void Ov002_GetPileBasePosition(Point *out, int player, int area);
+extern void Ov002_GetPileTopPosition(Point *pile, void *obj);
+extern void Ov002_GetHandCardPosition(Point *out, void *hand, int index);
+
+void Ov002_GetBoardPosition(Point *out, Ov002BoardEntries *board, int player, int area, int index) {
+    Point point;
+    int other = data_ov002_022cd65c[1] ^ 1;
+    int isOpponent = player == other;
+    int twiceOpponent = isOpponent * 2;
+    int direction = 1 - twiceOpponent;
+    unsigned int flags;
+    int slot;
+
+    switch (area) {
+    case FIELD_SLOT:
+        Ov002_GetPileBasePosition(out, player, area);
+        return;
+    case EXTRA_DECK:
+    case DECK:
+    case GRAVE:
+    case REMOVED:
+        Ov002_GetPileTopPosition(out, area < EXTRA_DECK ? 0 : &board->piles[player][area -
+                EXTRA_DECK]);
+        return;
+    case HAND:
+        Ov002_GetHandCardPosition(out, &board->hands[player], index);
+        return;
+    }
+    slot = area + index;
+    if (slot < FIELD_SLOT) {
+        int rowSide = player == other;
+        point.x = data_ov002_022ca358[rowSide] + (slot % MONSTER_SLOTS) * (direction * 28);
+        point.y = data_ov002_022ca360[rowSide] + (slot / MONSTER_SLOTS) * (direction * 29);
+    } else if (area <= LAST_MONSTER_SLOT) {
+        int rowSide = player == other;
+        point.x = data_ov002_022ca358[rowSide] + (area % MONSTER_SLOTS) * (direction * 28);
+        point.y = data_ov002_022ca360[rowSide];
+    } else {
+        point.x = 140;
+        point.y = 104;
+    }
+    flags = gSave.offset;
+    if (flags & 1) {
+        point.x -= 24;
+    }
+    if (flags & 2) {
+        point.y -= 16;
+    }
+    *out = point;
+}

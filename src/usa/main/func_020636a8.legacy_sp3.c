@@ -10,8 +10,8 @@ typedef struct {
 
 extern unsigned int func_02064430(unsigned char *data, int offset);
 extern int func_02064364(void *self);
-extern int DArray_GetCount(void *p);
-extern void *DArray_GetItem(char *s, int index);
+extern int DArray_GetCount(void *array);
+extern void *DArray_GetItem(char *array, int index);
 extern int func_0206440c(unsigned int a, unsigned int b);
 extern int func_020627c0(obj_0206371c_t *o, elem_0206371c_t *e);
 

@@ -1,16 +1,17 @@
-extern void *AllocFromHead_expheap(void *, int, int);
-extern void *AllocFromTail_expheap(void *, int, int);
+/* A negative alignment requests a block from the end of the heap. */
+extern void *AllocFromHead_expheap(void *, int size, int align);
+extern void *AllocFromTail_expheap(void *, int size, int align);
 
-void *NNS_FndAllocFromExpHeapEx(void *p, int a1, int a2) {
-    int size = a1;
+void *NNS_FndAllocFromExpHeapEx(void *heap, int requested, int align) {
+    int size = requested;
 
     if (size == 0) {
         size = 1;
     }
     size = (size + 3) & ~3;
-    if (a2 >= 0) {
-        return AllocFromHead_expheap(p, size, a2);
+    if (align >= 0) {
+        return AllocFromHead_expheap(heap, size, align);
     } else {
-        return AllocFromTail_expheap(p, size, -a2);
+        return AllocFromTail_expheap(heap, size, -align);
     }
 }

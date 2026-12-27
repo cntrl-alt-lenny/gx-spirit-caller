@@ -7,12 +7,12 @@ struct State { char pad[0x5a8]; int mode; };
 extern struct State data_ov002_022ce1a8;
 extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
 extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
-extern int func_ov002_02257564(int arg0, int arg1, int arg2);
+extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
 extern int Ov002_TryChangePosition(struct Ov002Self *self, int player, int idx, int arg3, int arg4);
 extern int func_ov002_021c1d64(Card021c1e44 *a0, int a1, int a2);
-extern int Ov002_CanTribute(int, int, int);
+extern int Ov002_CanTribute(int self, int player, int slot);
 extern int Ov002_TributeSlot(int a, int b, int c);
-extern int func_ov002_02210720(struct Node *, int);
+extern int Ov002_ResolveSpecialSummonFromHand(struct Node *effect, int previous);
 int Ov002_ResolveBubbleShuffle(struct Node *self, int arg) {
     int i;
     int pair;
@@ -23,7 +23,7 @@ int Ov002_ResolveBubbleShuffle(struct Node *self, int arg) {
         for (i = 0; i < self->hi; i++) {
             if (Ov002_IsTargetStillThere(self, i, 0)) {
                 pair = Ov002_GetTargetSlot((struct node *)self, i);
-                if (func_ov002_02257564((int)self, pair & 0xff, ((u16)pair >> 8) & 0xff) == 0) return 0;
+                if (Ov002_EffectStillFitsSlot((int)self, pair & 0xff, ((u16)pair >> 8) & 0xff) == 0) return 0;
             } else return 0;
         }
         for (i = 0; i < self->hi; i++) {
@@ -41,7 +41,7 @@ int Ov002_ResolveBubbleShuffle(struct Node *self, int arg) {
         return 0x7e;
     default:
         data_ov002_022ce1a8.mode += 2;
-        ret = func_ov002_02210720(self, arg);
+        ret = Ov002_ResolveSpecialSummonFromHand(self, arg);
         return ret != 0 ? ret - 2 : 0;
     }
 }

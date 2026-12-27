@@ -1,5 +1,3 @@
-/* NNS_SndArcSetCurrent: atomic-style swap of gSndArcCurrent; return previous value. */
-
 extern int gSndArcCurrent;
 
 int NNS_SndArcSetCurrent(int new_val) {

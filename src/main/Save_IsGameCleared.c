@@ -1,7 +1,5 @@
-/* Save_IsGameCleared: minimal pass-through thunk to SysWork_IsGameCleared. */
+#include "game/system_calls.h"
 
-extern unsigned int SysWork_IsGameCleared(void);
-
-unsigned int Save_IsGameCleared(void) {
+u32 Save_IsGameCleared(void) {
     return SysWork_IsGameCleared();
 }

@@ -30,7 +30,7 @@ int Ov006_InitTradeList(void) {
     if (gSave.language == LANGUAGE_JAPANESE) {
         Text_LoadFonts(FONTS);
     } else {
-        func_02001b18(FONTS_NOT_JAPANESE);
+        Text_LoadSingleByteFonts(FONTS_NOT_JAPANESE);
     }
     Text_LoadFontsTo(FONT_IN_MEMORY, gOv006_FontMemory, FONT_MEMORY_SIZE);
     Text_SetLanguage(gSave.language);

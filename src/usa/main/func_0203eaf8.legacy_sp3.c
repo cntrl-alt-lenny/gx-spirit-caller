@@ -3,17 +3,17 @@
  */
 #include <nitro/wcm.h>
 
-extern int func_0203c8b0(int a);
-extern int func_0203c838(void);
+extern int DwcAp_GetWorkBlock(int sel);
+extern int DwcAp_GetState(void);
 extern int func_0203e90c(int a);
 extern int func_0203e410(int a, int b);
-extern int func_0203e868(int a);
+extern int func_0203e868(int obj);
 extern int func_0203e6e0(int a);
 extern int func_0203e5c0(int a);
 
 int func_0203eaf8(void) {
-    int a = func_0203c8b0(0x10);
-    int b = func_0203c838();
+    int a = DwcAp_GetWorkBlock(0x10);
+    int b = DwcAp_GetState();
     int c = WCM_GetPhase();
     int r;
 

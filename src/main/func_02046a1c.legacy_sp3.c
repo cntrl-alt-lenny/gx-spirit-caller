@@ -10,7 +10,7 @@
 
 extern void *gDwcControl;      /* tested for NULL only */
 extern int   func_02046a5c(void **out);
-extern int   func_02046658(void *out, int r);
+extern int   func_02046658(void *arr, int count);
 
 int func_02046a1c(void) {
     void *out;

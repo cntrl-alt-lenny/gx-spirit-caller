@@ -3,7 +3,6 @@
  * inner->f70, dispatches SOCLi_SendCommandPacket with a mode-selected pointer,
  * runs an IRQ-guarded pair of calls, then sets bit 0x20 of f70.
  */
-
 #include <nitro/cps_soc.h>
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
@@ -20,7 +19,7 @@ typedef struct {
 
 extern void CPS_TcpShutdown(void);
 extern void CPS_TcpClose(void);
-extern int SOCLi_SendCommandPacket(void *a, int b);
+extern int SOCLi_SendCommandPacket(void *pipe, void *packet);
 extern int func_0206e4dc(void *a);
 extern void func_0206e4f4(void *a);
 
@@ -32,7 +31,9 @@ int SOCLi_CloseCallBack(void *arg0) {
 
     v = r4->f73;
     if (v != 0) {
-        if (v != 4) flag = 0;
+        if (v != 4) {
+            flag = 0;
+        }
     }
     if (flag != 0) {
         OS_JoinThread((char *)r4->f68 + 0x20);
@@ -40,18 +41,13 @@ int SOCLi_CloseCallBack(void *arg0) {
         CPS_TcpClose();
         CPS_SocRelease();
     }
-
     CPS_SocUnRegister();
-
     r4->f70 &= ~0x6;
-
     SOCLi_SendCommandPacket(r4->f73 == 2 ? r4->f68 : r4->f64, 0);
-
     saved = OS_DisableIrq();
     func_0206e4dc(r4);
     func_0206e4f4(r4);
     OS_RestoreIrq(saved);
-
     r4->f70 |= 0x20;
     return 0;
 }

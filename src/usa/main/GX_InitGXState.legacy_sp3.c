@@ -3,8 +3,7 @@ typedef unsigned short u16;
 
 extern u16 gVramBankState[];
 
-void GX_InitGXState(void)
-{
+void GX_InitGXState(void) {
     gVramBankState[0] = 0;
     gVramBankState[1] = 0;
     gVramBankState[2] = 0;

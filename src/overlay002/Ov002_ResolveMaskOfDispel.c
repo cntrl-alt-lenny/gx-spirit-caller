@@ -6,8 +6,9 @@ struct node;
 
 extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
 extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
-extern int func_ov002_0225764c(int arg0, int arg1, int arg2);
-extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+        unsigned short value);
 int Ov002_ResolveMaskOfDispel(struct Self *self) {
     unsigned int slot, side;
     slot = self->slot;
@@ -17,7 +18,7 @@ int Ov002_ResolveMaskOfDispel(struct Self *self) {
         unsigned int packed = Ov002_GetTargetSlot((struct node *)self, 0);
         int lo = packed & 0xff;
         int hi = ((u16)packed >> 8) & 0xff;
-        if (func_ov002_0225764c((int)self, lo, hi) != 0) {
+        if (Ov002_EffectStillFitsSlot((int)self, lo, hi) != 0) {
             Ov002_QueueAddSlotEffect(lo, hi, (u16)((u8)self->side | ((u8)self->slot << 8)), 6, 0);
             return 0;
         }

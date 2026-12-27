@@ -1,18 +1,3 @@
-/* OS_InitMutex: clear 4 fields with a redundant load between writes.
- *
- *     mov r2, #0x0
- *     str r2, [r0, #0x4]
- *     ldr r1, [r0, #0x4]       ; redundant load (read-after-write)
- *     str r1, [r0, #0x0]
- *     str r2, [r0, #0x8]
- *     str r2, [r0, #0xc]
- *     bx  lr
- *
- * The reload `ldr r1, [r0, #4]` after the immediately-prior `str r2, [r0, #4]`
- * looks redundant but is forced by reading a `volatile`-typed field —
- * mwcc cannot CSE the read away.
- */
-
 typedef struct {
     int          f_0;
     volatile int f_4;

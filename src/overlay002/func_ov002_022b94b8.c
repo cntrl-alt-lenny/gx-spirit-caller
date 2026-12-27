@@ -1,24 +1,30 @@
+#include "game/ov002_ai_cards.h"
+#include "game/ov002_field.h"
 #include "ov002_core.h"
 
 extern int Card_IsMonster(int id);
-extern int func_ov002_022bde90(int a);
+extern int func_ov002_022bde90(int cardId);
 extern char data_ov002_022cf1ac[];
 
-int func_ov002_022b94b8(int arg0, int arg1, int arg2, int arg3, int arg4) {
-    int r5 = arg1;
-    if (Card_IsMonster(arg1) == 0) {
-        if (arg3 >= 0 && arg4 >= 0) {
-            int off = (arg3 & 1) * 0x868;
-            unsigned int val = *(unsigned int *)((char *)data_ov002_022cf1ac + off + arg4 * 20);
-            if (!((val >> 10) & 1))
-                r5 = 0x1362;
+int func_ov002_022b94b8(int unused, int cardId, int allowFallback, int player, int slot) {
+    int lookupId = cardId;
+
+    if (Card_IsMonster(cardId) == 0) {
+        if (player >= 0 && slot >= 0) {
+            int playerOffset = (player & 1) * (int)sizeof(Ov002Player);
+            unsigned int flags = *(unsigned int *)((char *)data_ov002_022cf1ac + playerOffset +
+                    slot * (int)sizeof(Ov002Slot));
+            if (!((flags >> 10) & 1)) {
+                lookupId = MAGICAL_HATS;
+            }
         }
     }
-
-    int result = func_ov002_022bde90(r5);
-    if (arg2 == 0)
+    int result = func_ov002_022bde90(lookupId);
+    if (allowFallback == 0) {
         return result;
-    if (result != 0)
+    }
+    if (result != 0) {
         return result;
-    return func_ov002_022bde90(0xfa7);
+    }
+    return func_ov002_022bde90(BLUE_EYES_WHITE_DRAGON_0FA7);
 }

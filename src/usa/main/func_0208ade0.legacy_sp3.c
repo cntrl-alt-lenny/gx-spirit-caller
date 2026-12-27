@@ -12,7 +12,7 @@
 
 extern int data_021022e0;
 extern char data_021022f8[];
-extern void SNDi_SetSurroundDecay(int);
+extern void SNDi_SetSurroundDecay(int decay);
 extern void func_0208aba8(short *a, short *b, unsigned int size, void *state);
 extern void func_0208a9b0(short *a, short *b, unsigned int size, void *state);
 extern void func_0208a968(short *a, short *b, unsigned int size);

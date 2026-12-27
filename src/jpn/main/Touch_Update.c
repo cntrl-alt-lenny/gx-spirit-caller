@@ -1,65 +1,69 @@
-typedef struct { short x, y; unsigned short touch, extra; } Touch;
+#include "../game/touch.h"
+
 typedef struct {
-    int x, y, oldx, oldy, downx, downy, upx, upy;
-    unsigned int history;
-    int touch;
-    unsigned int held:1;
-    unsigned int down:1;
-    unsigned int up:1;
-    unsigned int pending:1;
-    unsigned int rest:28;
-} State;
-extern State data_02103c94;
+    short x, y;
+    u16 touch, status;
+} Sample;
+
 extern void TP_RequestSamplingAsync(void);
-extern int TP_WaitRawResult(Touch *p);
-extern void TP_GetCalibratedPoint(Touch *dst, const Touch *src);
+extern int TP_WaitRawResult(Sample *out);
+extern void TP_GetCalibratedPoint(Sample *dst, const Sample *src);
+
 void Touch_Update(void) {
-    Touch raw;
-    Touch t;
-    State *p = &data_02103c94;
+    Sample raw;
+    Sample sample;
+    TouchState *state = &data_02103c94;
+
     do {
         TP_RequestSamplingAsync();
     } while (TP_WaitRawResult(&raw) != 0);
-    TP_GetCalibratedPoint(&t, &raw);
-    p->up = 0;
-    p->down = p->up;
-    p->history <<= 1;
-    p->touch = t.touch;
-    if (t.touch != 0) {
-        switch (t.extra) {
+    TP_GetCalibratedPoint(&sample, &raw);
+    state->released = 0;
+    state->pressed = state->released;
+    state->history <<= 1;
+    state->rawHeld = sample.touch;
+    if (sample.touch != 0) {
+        switch (sample.status) {
         case 0:
-            if (p->oldx - (unsigned short)t.x > 2 || p->oldx - (unsigned short)t.x < -2 || p->oldx == (unsigned short)t.x) {
-                p->oldx = p->x;
-                p->x = (unsigned short)t.x;
+            if (state->previousX - (u16)sample.x > 2 ||
+                state->previousX - (u16)sample.x < -2 ||
+                state->previousX == (u16)sample.x) {
+                state->previousX = state->x;
+                state->x = (u16)sample.x;
             }
-            if (p->oldy - (unsigned short)t.y > 2 || p->oldy - (unsigned short)t.y < -2 || p->oldy == (unsigned short)t.y) {
-                p->oldy = p->y;
-                p->y = (unsigned short)t.y;
+            if (state->previousY - (u16)sample.y > 2 ||
+                state->previousY - (u16)sample.y < -2 ||
+                state->previousY == (u16)sample.y) {
+                state->previousY = state->y;
+                state->y = (u16)sample.y;
             }
             break;
-        case 1: case 2: case 3:
+        case 1:
+        case 2:
+        case 3:
             return;
         }
     }
-    if (p->held != t.touch) {
-        if ((p->upx != p->x && p->upy != p->y) || p->pending) {
-            switch (t.touch) {
+    if (state->held != sample.touch) {
+        /* If either coordinate matches the last release, wait one sample. */
+        if ((state->releaseX != state->x && state->releaseY != state->y) || state->pending) {
+            switch (sample.touch) {
             case 0:
-                p->up = 1;
-                p->upx = p->x;
-                p->upy = p->y;
+                state->released = 1;
+                state->releaseX = state->x;
+                state->releaseY = state->y;
                 break;
             case 1:
-                p->down = 1;
-                p->history |= 1;
-                p->downx = p->x;
-                p->downy = p->y;
+                state->pressed = 1;
+                state->history |= 1;
+                state->startX = state->x;
+                state->startY = state->y;
                 break;
             }
-            p->held = t.touch;
-            p->pending = 0;
+            state->held = sample.touch;
+            state->pending = 0;
         } else {
-            p->pending = 1;
+            state->pending = 1;
         }
     }
 }

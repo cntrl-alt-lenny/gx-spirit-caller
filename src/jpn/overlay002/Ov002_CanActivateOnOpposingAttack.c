@@ -1,0 +1,14 @@
+#include "../game/ov002_effect_steps.h"
+#include "../game/ov002_battle.h"
+
+int Ov002_CanActivateOnOpposingAttack(Ov002Effect *effect, int unusedContext) {
+    int event = effect->event;
+
+    if (event != EVENT_ATTACK) {
+        return 0;
+    }
+    if ((int)effect->value == 0) {
+        return 0;
+    }
+    return BATTLE.player != effect->player;
+}

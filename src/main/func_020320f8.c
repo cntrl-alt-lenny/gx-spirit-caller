@@ -7,8 +7,8 @@ typedef struct node_020320f8 {
     int                   c;
     int                   field_14;
     int                   d;
-    int                   e;
-    int                   f;
+    void                 *e;
+    void                (*f)(void);
 } node_020320f8_t;
 
 typedef struct {
@@ -20,7 +20,8 @@ typedef struct {
 
 extern node_020320f8_t *func_02032028(list_020320f8_t *l, int size);
 
-int func_020320f8(list_020320f8_t *l, int a, int b, int c, int d, int e, int f) {
+int func_020320f8(list_020320f8_t *l, unsigned short a, int b, int c, int d,
+                  void *e, void (*f)(void)) {
     node_020320f8_t *n;
 
     if (l == 0) {

@@ -1,11 +1,3 @@
-/* func_ov002_022bdcd0: signed halfword comparator — `*(short*)a - *(short*)b`.
- *
- *     ldrsh r2, [r0, #0x0]
- *     ldrsh r0, [r1, #0x0]
- *     sub   r0, r2, r0
- *     bx    lr
- */
-
-int func_ov002_022bdcd0(short *a, short *b) {
-    return *a - *b;
+int Ov002_CompareMiniMonsterIds(short *leftId, short *rightId) {
+    return *leftId - *rightId;
 }

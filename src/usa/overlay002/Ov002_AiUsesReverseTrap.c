@@ -1,30 +1,23 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_ai.h"
 
-typedef struct {
-    u16 pad;
-    u16 side : 1;
-    u16 idx : 5;
-} Ent;
+extern int Ov002_AiCompareBoards(int player);
 
-extern int func_ov002_02280870(int side);
+int Ov002_AiUsesReverseTrap(Ov002Effect *effect) {
+    int score;
+    int useCard;
 
-int Ov002_AiUsesReverseTrap(Ent *p)
-{
-    int r;
-    int ret;
-
-    if (p->idx >= 10) {
+    if (effect->slot >= FIELD_SLOT) {
         return 0;
     }
-    if (func_ov002_02280870(p->side) > 0) {
+    if (Ov002_AiCompareBoards(effect->player) > 0) {
         return 0;
     }
-    data_ov002_022cf08c.players[p->side & 1].slots[p->idx].active = 1;
-    r = func_ov002_02280870(p->side);
-    data_ov002_022cf08c.players[p->side & 1].slots[p->idx].active = 0;
-    ret = 0;
-    if (r > 0) {
-        ret = 1;
+    DUEL.players[effect->player & 1].slots[effect->slot].faceUp = 1;
+    score = Ov002_AiCompareBoards(effect->player);
+    DUEL.players[effect->player & 1].slots[effect->slot].faceUp = 0;
+    useCard = 0;
+    if (score > 0) {
+        useCard = 1;
     }
-    return ret;
+    return useCard;
 }

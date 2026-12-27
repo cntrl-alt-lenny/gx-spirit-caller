@@ -1,14 +1,15 @@
-/* func_ov002_021df6dc: post a 0x25 event (kind 3) via Ov002_QueueCommand, skipping 0 and
- * clamping arg1 to 0xFFFF. */
-typedef unsigned short u16;
-extern void Ov002_QueueCommand(u16 a, u16 b, u16 c, u16 d);
+#include "game/ov002_command_ids.h"
 
-void func_ov002_021df6dc(int arg0, int arg1) {
-    int v;
-    if (arg1 == 0)
+typedef unsigned short u16;
+extern void Ov002_QueueCommand(u16 command, u16 b, u16 c, u16 d);
+
+/* Queue life point loss of kind 3, capped at 65535. */
+void func_ov002_021df6dc(int player, int amount) {
+    int playerBit;
+    if (amount == 0)
         return;
-    if (arg1 > 0xFFFF)
-        arg1 = 0xFFFF;
-    v = (arg0 != 0) ? 0x8000 : 0;
-    Ov002_QueueCommand((u16)(v | 0x25), (u16)arg1, 3, 0);
+    if (amount > 0xFFFF)
+        amount = 0xFFFF;
+    playerBit = (player != 0) ? DUEL_CMD_PLAYER_BIT : 0;
+    Ov002_QueueCommand((u16)(playerBit | DUEL_CMD_LOSE_LIFE_POINTS), (u16)amount, 3, 0);
 }

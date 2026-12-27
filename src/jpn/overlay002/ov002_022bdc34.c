@@ -1,13 +1,6 @@
-/* func_ov002_022bdc34: clear 2 fields at offsets 0x0 and 0x4 —
- * reset the first two u32s of a struct.
- *
- *     mov r1, #0x0
- *     str r1, [r0, #0x0]
- *     str r1, [r0, #0x4]
- *     bx  lr
- */
+#include "../game/ov002_board.h"
 
-void func_ov002_022bdc34(int *obj) {
-    obj[0] = 0;
-    obj[1] = 0;
+void Ov002_ClearSpriteEffectSlot(Ov002SpriteEffect *slot) {
+    slot->script = 0;
+    slot->effectId = 0;
 }

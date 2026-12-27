@@ -1,7 +1,7 @@
 #pragma thumb on
 #include "ov004_aoss.h"
 
-extern int SOC_SendTo(int socket, const void *buf, int length, int flags, AossSockaddr *to);
+extern int SOC_SendTo(int sock, const void *buf, int len, int flags, AossSockaddr *to);
 
 /* sendto. */
 int Ov004_AossSendTo(int socket, const void *buf, int length, int flags, AossSockaddr *to,

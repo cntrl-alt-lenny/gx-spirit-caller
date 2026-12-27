@@ -8,10 +8,10 @@
 #include <nitro/pxi.h>
 
 extern char *WmGetCommandBuffer4Arm7(void);
-extern void func_02094688(void *dst, unsigned int src, unsigned int len);
+extern void func_02094688(const void *src, void *dst, unsigned int size);
 extern int data_021a8d30;
 
-int WMi_SendCommandDirect(int a0, int a1) {
+int WMi_SendCommandDirect(const void *command, int size) {
     char *result = WmGetCommandBuffer4Arm7();
     int r;
 
@@ -19,8 +19,8 @@ int WMi_SendCommandDirect(int a0, int a1) {
         return 8;
     }
 
-    func_02094688((void *)a0, (unsigned int)result, (unsigned int)a1);
-    DC_StoreRange(result, a1);
+    func_02094688(command, result, size);
+    DC_StoreRange(result, size);
     r = PXI_SendWordByFifo(0xa, (int)result, 0);
     OS_SendMessage(&data_021a8d30, result, 1);
 

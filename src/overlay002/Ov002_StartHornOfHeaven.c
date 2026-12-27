@@ -1,13 +1,8 @@
-/* Ov002_StartHornOfHeaven: pack two f14 bitfields into a u16 arg, 0226aff0(f2.bit0,
- * packed, 1); return 1. cls D (C-39c byte-pack).
- *   packed = (u16)((u8)f14.b9 | ((u8)f14.f10 << 8));
- * The (u8) casts force orig's and;and;orr lsl#8 (NOT mwcc's folded lsl#24;lsr#16).
- * NOTE: brief 229 catalogued this as a .s tier-wall; the brief 356/358 (u8) lever
- * (postdates 229) makes it byte-match under 2.0/sp1p5 (verified by compile). */
+/* Pack the two fields at offset 0x14 into separate bytes for Ov002_RequestTributeChoice. */
 typedef unsigned short u16;
 typedef unsigned char  u8;
 
-extern void func_ov002_0226aff0(int arg0, unsigned short arg1, int arg2);
+extern void Ov002_RequestTributeChoice(int player, unsigned short excludedLocation, int options);
 
 struct F021f6304_F2 {
     u16 bit0 : 1;
@@ -34,6 +29,6 @@ struct F021f6304 {
 };
 
 int Ov002_StartHornOfHeaven(struct F021f6304 *self) {
-    func_ov002_0226aff0(self->f2.bit0, (u16)((u8)self->f14.b9 | ((u8)self->f14.f10 << 8)), 1);
+    Ov002_RequestTributeChoice(self->f2.bit0, (u16)((u8)self->f14.b9 | ((u8)self->f14.f10 << 8)), 1);
     return 1;
 }

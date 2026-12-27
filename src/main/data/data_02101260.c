@@ -2,7 +2,7 @@
  * "value != NULL" (13 chars + NUL, zero-padded to 16 bytes (automatic from
  * array size > literal length)).
  * Reader(s): func_02060000 (relocs.txt from:0x020601c0 kind:load
- * to:0x02101260); func_020602c4 (relocs.txt from:0x020603c0 kind:load
+ * to:0x02101260); Gpi_CopyCommandValue (relocs.txt from:0x020603c0 kind:load
  * to:0x02101260).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x02101260-0x02101270.

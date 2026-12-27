@@ -1,3 +1,6 @@
+#include "game/ov002_choice_ids.h"
+#include "game/ov002_areas.h"
+
 typedef unsigned short u16;
 struct SelfDE04 {
     u16 f0;
@@ -8,45 +11,45 @@ struct SelfDE04 {
 };
 struct State { char pad[0x5b8]; int state; };
 extern struct State data_ov002_022ce288;
-extern void func_ov002_021ae400(int a, int b);
-extern void Ov002_OpenCardList(int a, int b, int c, int d);
+extern void Ov002_ShowPrompt(int player, int text);
+extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
 extern int *Ov002_GetChosenListCard(void);
-extern void func_ov002_0223de04(struct SelfDE04 *self, int arg1, int arg2, int arg3);
-extern int Ov002_CountListableCards(int self, int arg1, int arg2);
+extern void Ov002_AddListTarget(struct SelfDE04 *self, int arg1, int arg2, int arg3);
+extern int Ov002_CountListableCards(int player, int card, int filter);
 int Ov002_ChooseBookOfLife(struct SelfDE04 *self) {
     switch (data_ov002_022ce288.state) {
     case 0:
         if (Ov002_CountListableCards(self->side, self->f0, 0) == 0) return -1;
         if (Ov002_CountListableCards(self->side, self->f0, 1) == 0) return -1;
-        func_ov002_021ae400(self->side, 0x5e);
+        Ov002_ShowPrompt(self->side, MSG_LIST_TARGET);
         data_ov002_022ce288.state++;
         return 0;
     case 1:
-        Ov002_OpenCardList(self->side, 6, self->f0, 0);
+        Ov002_OpenCardList(self->side, LIST_CHOOSE_ONE, self->f0, 0);
         data_ov002_022ce288.state++;
         return 0;
     case 2: {
         int *a = Ov002_GetChosenListCard();
         int *b = Ov002_GetChosenListCard();
         int *c = Ov002_GetChosenListCard();
-        func_ov002_0223de04(self, (unsigned)(*a << 18) >> 31, 14,
+        Ov002_AddListTarget(self, (unsigned)(*a << 18) >> 31, GRAVE,
             ((unsigned)(*c << 2) >> 24) * 2 + ((unsigned)(*b << 18) >> 31));
         data_ov002_022ce288.state++;
         return 0;
     }
     case 3:
-        func_ov002_021ae400(self->side, 0x56);
+        Ov002_ShowPrompt(self->side, MSG_REMOVE_FROM_GRAVE);
         data_ov002_022ce288.state++;
         return 0;
     case 4:
-        Ov002_OpenCardList(self->side, 6, self->f0, 1);
+        Ov002_OpenCardList(self->side, LIST_CHOOSE_ONE, self->f0, 1);
         data_ov002_022ce288.state++;
         return 0;
     case 5: {
         int *a = Ov002_GetChosenListCard();
         int *b = Ov002_GetChosenListCard();
         int *c = Ov002_GetChosenListCard();
-        func_ov002_0223de04(self, (unsigned)(*a << 18) >> 31, 14,
+        Ov002_AddListTarget(self, (unsigned)(*a << 18) >> 31, GRAVE,
             ((unsigned)(*c << 2) >> 24) * 2 + ((unsigned)(*b << 18) >> 31));
         data_ov002_022ce288.state++;
         return 0;

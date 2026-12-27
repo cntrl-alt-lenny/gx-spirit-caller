@@ -1,7 +1,7 @@
 #include <nitro/cps_soc.h>
 
 extern void CPS_SocRegister(void *arg0);
-extern void CPS_SocDup(void *p);
+extern void CPS_SocDup(void *dst);
 extern void CPS_SetUdpCallback(int a);
 extern int SOCLi_UdpRecvCallback(void *src, unsigned int size, void *arg);
 

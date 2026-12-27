@@ -1,13 +1,3 @@
-/* NNSi_SndFaderIsFinished: returns 1 iff `p->f_8 >= p->f_c` (signed).
- *
- *     ldr r1, [r0, #0x8]
- *     ldr r0, [r0, #0xc]
- *     cmp r1, r0
- *     movge r0, #0x1
- *     movlt r0, #0x0
- *     bx  lr
- */
-
 typedef struct {
     char _pad[0x8];
     int  f_8;

@@ -1,19 +1,8 @@
-/* Ov002_AiUsesEarthquake: helper(bit0, 0x12d7) > 0.
- *
- *   bl helper(bit0, 0x12d7); cmp #0; movgt #1; movle #0; pop
- */
+#include "../game/ov002_ai.h"
+#include "game/ov002_decision_cards.h"
 
-struct F022953ec_F2 {
-    unsigned short bit0 : 1;
-    unsigned short rest : 15;
-};
-struct F022953ec_Self {
-    unsigned short pad0;
-    struct F022953ec_F2 f2;
-};
+extern int Ov002_CountSlotMatches(unsigned int self, unsigned int code);
 
-extern int Ov002_CountSlotMatches(unsigned int bit, unsigned int code);
-
-int Ov002_AiUsesEarthquake(struct F022953ec_Self *self) {
-    return Ov002_CountSlotMatches(self->f2.bit0, 0x12d7) > 0;
+int Ov002_AiUsesEarthquake(Ov002Effect *effect) {
+    return Ov002_CountSlotMatches(effect->player, TRAGEDY) > 0;
 }

@@ -1,5 +1,5 @@
 extern unsigned int Card_GetAttribute(int id);
-extern int Ov002_GetSlotCardId(int player, int kind);
+extern int Ov002_GetSlotCardId(int player, int slot);
 extern char data_ov002_022cf0cc[];
 extern char data_ov002_022cf0c4[];
 

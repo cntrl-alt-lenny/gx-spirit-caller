@@ -5,20 +5,21 @@ typedef struct {
     unsigned char _pad_09[0x28 - 9];
     int f28;
 } Conn;
-extern Conn *find_socket(void *a0, void *a1);
-extern void dt_syn_LISTEN(void *header, void *packet, Conn *c);
-extern void tcp_send_rst(void *a, void *b, void *c, int d);
 
-int find_specific_socket(void *a0, void *a1, void *a2) {
-    Conn *c = find_socket(a0, a1);
+extern Conn *find_socket(void *header, void *packet);
+extern void dt_syn_LISTEN(void *header, void *packet, Conn *connection);
+extern void tcp_send_rst(void *header, void *packet, void *base, int d);
+
+int find_specific_socket(void *header, void *packet, void *a2) {
+    Conn *c = find_socket(header, packet);
     if (c != 0) {
         if (c->f8 == 1) {
-            dt_syn_LISTEN(a0, a1, c);
+            dt_syn_LISTEN(header, packet, c);
         } else if ((unsigned char)(c->f8 + 253) <= 1) {
             c->f28 = c->f28 - 1;
-            dt_syn_LISTEN(a0, a1, c);
+            dt_syn_LISTEN(header, packet, c);
         } else {
-            tcp_send_rst(a0, a1, a2, 0);
+            tcp_send_rst(header, packet, a2, 0);
         }
         return 1;
     }

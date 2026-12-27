@@ -1,3 +1,4 @@
+#include "game/ov002_choice_ids.h"
 #include "game/ov002_duel.h"
 
 struct Arg {
@@ -11,11 +12,11 @@ struct State { char pad[0x5a8]; int state; };
 extern struct State data_ov002_022ce288;
 
 extern int data_ov002_022cd744[];
-extern void func_ov002_021ae400(int a, int b);
+extern void Ov002_ShowPrompt(int player, int text);
 extern int Ov002_DestroySlot(int arg0, int arg1, int arg2);
-extern int func_ov002_0225764c(int arg0, int arg1, int arg2);
-extern int Ov002_CountFittingSlots(void *self);
-extern void Ov002_StartSlotSelection(int arg0, int arg1, int arg2);
+extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
+extern int Ov002_CountFittingSlots(void *effect);
+extern void Ov002_StartSlotSelection(int player, int selectionCard, int filter);
 extern int Ov002_IsTargetPicked(void);
 int Ov002_ResolveSkullLair(struct Arg *p) {
     int key;
@@ -35,7 +36,7 @@ int Ov002_ResolveSkullLair(struct Arg *p) {
                 int player = p->player ^ (i == 0 ? 1 : 0);
 
                 for (j=0; j<=4; j++) {
-                    if (func_ov002_0225764c((int)p,player,j)) {
+                    if (Ov002_EffectStillFitsSlot((int)p,player,j)) {
                         Ov002_DestroySlot((int)p,player,j);
                         return 0;
                     }
@@ -43,8 +44,8 @@ int Ov002_ResolveSkullLair(struct Arg *p) {
             }
             return 0;
         }
-        func_ov002_021ae400(p->player,0x6d);
-        Ov002_StartSlotSelection(p->player,p->f0,(int)func_ov002_0225764c);
+        Ov002_ShowPrompt(p->player,MSG_DESTROY_MONSTER);
+        Ov002_StartSlotSelection(p->player,p->f0,(int)Ov002_EffectStillFitsSlot);
         return 0x7f;
     case 0x7f:
         if (Ov002_IsTargetPicked() == 0) return 0x80;

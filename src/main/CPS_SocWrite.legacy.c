@@ -7,19 +7,28 @@ typedef struct {
     unsigned char *buf;
     unsigned int len;
 } Conn;
-typedef struct { char pad[0xa4]; Conn *f_a4; } Mid;
-typedef struct { char pad[4]; Mid *ptr_4; } Root;
-extern Root gOsThreadInfo;
-extern unsigned int CPSi_SocWrite2(int a, unsigned int b, int c, int d);
 
-unsigned int CPS_SocWrite(int a, int b) {
+typedef struct {
+    char pad[0xa4];
+    Conn *f_a4;
+} Mid;
+
+typedef struct {
+    char pad[4];
+    Mid *ptr_4;
+} Root;
+
+extern Root gOsThreadInfo;
+extern unsigned int CPSi_SocWrite2(int first, unsigned int firstSize, int second, int secondSize);
+
+unsigned int CPS_SocWrite(int data, int size) {
     Conn *c = gOsThreadInfo.ptr_4->f_a4;
     unsigned int sent;
     unsigned int len;
 
     if (c != 0) {
         if (c->len != 0) {
-            sent = CPSi_SocWrite2((int)c->buf, c->len, a, b);
+            sent = CPSi_SocWrite2((int)c->buf, c->len, data, size);
             len = c->len;
             if (sent >= len) {
                 c->len = 0;
@@ -29,7 +38,7 @@ unsigned int CPS_SocWrite(int a, int b) {
             c->len = c->len - sent;
             return 0;
         }
-        return CPSi_SocWrite2(a, b, 0, 0);
+        return CPSi_SocWrite2(data, size, 0, 0);
     }
     return 0;
 }

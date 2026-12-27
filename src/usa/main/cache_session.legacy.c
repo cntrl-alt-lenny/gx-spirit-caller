@@ -12,6 +12,7 @@ typedef struct {
     unsigned char used;
     unsigned char _pad;
 } Entry;
+
 extern Entry data_021a063c[4];
 extern void func_02094688(void *src, void *dst, int n);
 
@@ -40,6 +41,7 @@ void cache_session(void *g, unsigned int key, unsigned int port) {
                 best = e;
             } else {
                 unsigned int age = now - e->stamp;
+
                 if (age > best_age) {
                     best_age = age;
                     best = e;

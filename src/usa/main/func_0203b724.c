@@ -5,10 +5,10 @@ typedef struct {
     unsigned char byte_bf;
 } self_t;
 
-extern int func_0203b108(self_t *self, int a2);
-extern int func_0203b368(self_t *self, int a1, int a2);
-extern void func_0203b664(self_t *self, void *p);
-extern int func_0203af08(self_t *self, int a1, int a2);
+extern int func_0203b108(self_t *self, int index);
+extern int func_0203b368(self_t *self, int buffers, int index);
+extern void func_0203b664(self_t *self, void *source);
+extern int func_0203af08(self_t *self, int buffers, int index);
 extern void func_0203aef4(void *p);
 
 int func_0203b724(self_t *self, int a1, int a2) {

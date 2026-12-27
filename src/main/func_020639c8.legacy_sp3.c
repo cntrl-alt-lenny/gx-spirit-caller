@@ -9,8 +9,8 @@ typedef struct {
     unsigned short seq;
 } Obj;
 typedef struct { int offset; int length; int type; unsigned short seq; } Item;
-extern void *DArray_GetItem(char *s, int index);
-extern int DArray_GetCount(void *p);
+extern void *DArray_GetItem(char *array, int index);
+extern int DArray_GetCount(void *array);
 extern void func_02063a4c(s_02063a4c_t *a0, pair_t *a1, int a2);
 extern int func_02063ca4(void *a0, int a1, void *a2, int a3);
 int func_020639c8(Obj *self) {

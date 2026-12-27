@@ -1,5 +1,3 @@
-/* SOCLi_ConsumeCPSBuffer: critsec — disable, conditional dispatch, restore (sp2p3 .legacy.c). */
-
 #include <nitro/os_irq.h>
 
 typedef struct inner_0206ccbc {
@@ -12,7 +10,7 @@ typedef struct {
     inner_0206ccbc_t   *f64;       /* +0x64 */
 } arg_0206ccbc_t;
 
-extern void CPS_SocConsume(void *p);
+extern void CPS_SocConsume(void *size);
 
 void *SOCLi_ConsumeCPSBuffer(arg_0206ccbc_t *arg) {
     inner_0206ccbc_t *p = arg->f64;

@@ -1,9 +1,9 @@
 /* func_0203d4d4: if p->f0==5 and p->f2!=0, set base[0xd14] by p->f8
  * (13->1,15->2,17->3,else 4); if p->f0==7, tail func_0203d34c(p->f4).
- * base = func_0203c8b0(0x10).
+ * base = DwcAp_GetWorkBlock(0x10).
  */
-extern char *func_0203c8b0(int sel);
-extern void func_0203d34c(void *p);
+extern char *DwcAp_GetWorkBlock(int sel);
+extern void func_0203d34c(void *rec);
 
 typedef struct {
     short f0;   /* ldrsh [r4]    */
@@ -14,7 +14,7 @@ typedef struct {
 
 void func_0203d4d4(Obj_d524 *p)
 {
-    char *base = func_0203c8b0(0x10);
+    char *base = DwcAp_GetWorkBlock(0x10);
     if (p->f0 == 5) {
         if (p->f2 == 0) return;
         switch (p->f8) {

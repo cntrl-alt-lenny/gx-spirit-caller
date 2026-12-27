@@ -1,7 +1,7 @@
 #include "game/ov022_core.h"
 
 /* Appends the sprites of one cell to a list and returns their number. */
-int Ov022_AddCellSprites(SpriteManager *manager, Sprite **out, int cell, int x, int y,
+int Ov022_AddCellSprites(SpriteManager *manager, Sprite **out, const void *cell, int x, int y,
     int affine) {
     int position[2];
     int free = NNS_G2dGetOamManagerOamCapacity(manager);

@@ -7,7 +7,7 @@ int Ov007_SetMonster(EffectView *view, int card) {
 
     sprintf(view->cardPath, gOv007_CardPathFormat, card);
     Script_SetSharedValue(SHARED_FLAGS, Script_GetSharedValue(SHARED_FLAGS) | FLAG_NEW_MONSTER);
-    object = (void *)Script_FindObject(view->card, OBJECT_3D, 2);
+    object = Script_FindObject(view->card, OBJECT_3D, 2);
     monster = Ov007_FindMonster(view, card);
     ScriptObject_SetValue(object, 14, monster->index);
     ScriptObject_SetValue(object, 15, monster->unk4);

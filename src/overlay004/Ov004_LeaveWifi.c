@@ -17,5 +17,5 @@ void Ov004_LeaveWifi(WifiTask *task) {
     } else {
         Ov004_SetNextScreen(SCREEN_LEAVE);
     }
-    func_02031d0c(task);
+    Task_EndNode(task);
 }

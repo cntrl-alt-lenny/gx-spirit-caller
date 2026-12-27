@@ -7,9 +7,9 @@
 #include "ov002_core.h"
 
 extern char data_ov002_022cf16c[];
-extern int func_ov002_021c1ef0(struct Ov002Self *self, int player, int idx);
+extern int func_ov002_021c1ef0(struct Ov002Self *card, int side, int slot);
 extern int Card_IsToken(int id);
-extern int Ov002_SlotHasEffect(int player, int idx, u16 f0);
+extern int Ov002_SlotHasEffect(int player, int slot, u16 effectId);
 
 int Ov002_FitsSlotMagicalHats(struct Ov002Self *self, int player, int idx) {
     char *row;

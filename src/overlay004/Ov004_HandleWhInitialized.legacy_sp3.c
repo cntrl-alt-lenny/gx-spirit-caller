@@ -1,6 +1,6 @@
 #include "ov004_wifi.h"
 
-extern int WM_SetIndCallback(void *arg);
+extern int WM_SetIndCallback(void *callback);
 
 void Ov004_HandleWhInitialized(WirelessReply *result) {
     int error;

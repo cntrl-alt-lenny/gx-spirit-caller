@@ -1,23 +1,24 @@
-extern int Card_GetPack(int v);
+/* Return -1 on overflow. An exactly full list has no terminator. */
+extern int Card_GetPack(int id);
 
-int Pack_ListCards(int val, int *out, int max) {
-    int i = 0xfa6;
-    int n = 0;
-    if (max == 0) {
+int Pack_ListCards(int pack, int *out, int capacity) {
+    int card = 4006;
+    int count = 0;
+    if (capacity == 0) {
         return -1;
     }
     do {
-        if (val == Card_GetPack(i)) {
-            if (n >= max) {
+        if (pack == Card_GetPack(card)) {
+            if (count >= capacity) {
                 return -1;
             }
-            out[n] = i;
-            n++;
+            out[count] = card;
+            count++;
         }
-        i++;
-    } while (i < 0x1b80);
-    if (n < max) {
-        out[n] = 0;
+        card++;
+    } while (card < 7040);
+    if (count < capacity) {
+        out[count] = 0;
     }
-    return n;
+    return count;
 }

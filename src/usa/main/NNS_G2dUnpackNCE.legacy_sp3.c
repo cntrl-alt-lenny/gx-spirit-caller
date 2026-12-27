@@ -12,11 +12,13 @@ typedef struct {
     int f10;
     int f14;
 } Hdr;
+
 typedef struct {
     int f0;
     int f4;
 } Item;
-extern int GetPtrOamArrayHead_(Hdr *h);
+
+extern int GetPtrOamArrayHead_(Hdr *manager);
 extern void UnPackExtendedData_(int p);
 
 void NNS_G2dUnpackNCE(Hdr *h) {
@@ -27,10 +29,12 @@ void NNS_G2dUnpackNCE(Hdr *h) {
     base = GetPtrOamArrayHead_(h);
     for (i = 0; i < h->count; i++) {
         Item *it = NNS_G2dGetCellDataByIdx(h, i);
+
         it->f4 = it->f4 + base;
     }
     if (h->fc != 0) {
         Item *b;
+
         h->fc = h->fc + (int)h;
         b = (Item *)h->fc;
         b->f4 = b->f4 + (int)b;

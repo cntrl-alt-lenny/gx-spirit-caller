@@ -1,11 +1,16 @@
-#include "ov002_core.h"
+#include "game/ov002_ai.h"
 
-extern int Ov002_CanStillEnterBattlePhase(int b0);
+extern int Ov002_CanStillEnterBattlePhase(int player);
 extern int Ov002_CountMonsters(int notb0);
-extern int func_ov002_02280b74(int b0, int b0again, int negone, int one, int zero);
+extern int Ov002_AiGetBestMonsterStat(int viewer, int player, int skipSlot, int useAttack,
+        int useDefence);
 
-int Ov002_AiUsesOverpoweringEye(struct Ov002Self *self) {
-    if (Ov002_CanStillEnterBattlePhase(self->b0) == 0) return 0;
-    if (Ov002_CountMonsters(1 - self->b0) == 0) return 0;
-    return func_ov002_02280b74(self->b0, self->b0, -1, 1, 0) >= 0x3e8;
+int Ov002_AiUsesOverpoweringEye(Ov002Effect *effect) {
+    if (Ov002_CanStillEnterBattlePhase(effect->player) == 0) {
+        return 0;
+    }
+    if (Ov002_CountMonsters(1 - effect->player) == 0) {
+        return 0;
+    }
+    return Ov002_AiGetBestMonsterStat(effect->player, effect->player, -1, 1, 0) >= 1000;
 }

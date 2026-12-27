@@ -9,10 +9,12 @@ struct Node {
     unsigned char _pad_08[4];
     Node *next;
 };
+
 typedef struct {
     unsigned char _pad_00[4];
     Node *first;
 } Head;
+
 typedef struct {
     unsigned char _pad_00[0x2270];
     Head *head;

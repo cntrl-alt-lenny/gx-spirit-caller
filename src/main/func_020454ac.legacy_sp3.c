@@ -1,4 +1,4 @@
-/* func_020454ac: identical shape to func_0204548c — blx-thunk
+/* func_020454ac: identical shape to Dwc_FreeMemory — blx-thunk
  * through function pointer data_0219dacc. 8 insns. sp3 signature.
  *
  *     stmdb sp!, {lr}

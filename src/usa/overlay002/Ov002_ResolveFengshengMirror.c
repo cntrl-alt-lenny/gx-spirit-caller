@@ -1,15 +1,16 @@
+#include "game/ov002_choice_ids.h"
 #include "../game/ov002_duel.h"
 
 struct Self { u16 id; u16 side:1; u16 rest:15; };
 struct State { char pad[0x5a8]; int state; };
 extern struct State data_ov002_022ce1a8;
 
-extern int Card_IsSpirit(unsigned int card);
-extern void func_ov002_021ae320(int a, int b);
+extern int Card_IsSpirit(unsigned int id);
+extern void Ov002_ShowPrompt(int player, int text);
 /* This call uses a numeric side selector in r0. */
 extern void Ov002_DiscardHandCard(int arg0, int arg1, int arg2);
-extern void Ov002_QueueSetHandOpen(int self_thing, int arg1);
-extern void func_ov002_0226aea4(int arg0, int arg1, int arg2);
+extern void Ov002_QueueSetHandOpen(int player, int open);
+extern void Ov002_RequestChooseOtherHandCard(int player, int effectId, int reveal);
 int Ov002_ResolveFengshengMirror(struct Self *self) {
     unsigned int i;
     unsigned int count;
@@ -19,7 +20,7 @@ int Ov002_ResolveFengshengMirror(struct Self *self) {
         if (count == 0) return 0;
         for (i=0; i < count; i++) {
             if (Card_IsSpirit(data_ov002_022cf08c.players[(1-self->side)&1].hand[i].id) != 0) {
-                func_ov002_0226aea4(self->side,self->id,1);
+                Ov002_RequestChooseOtherHandCard(self->side,self->id,1);
                 return 0x7f;
             }
             count = data_ov002_022cf08c.players[(1-self->side)&1].handCount;
@@ -32,7 +33,7 @@ int Ov002_ResolveFengshengMirror(struct Self *self) {
         Ov002_QueueSetHandOpen(1-self->side,1);
         return 0x63;
     case 0x63:
-        func_ov002_021ae320(self->side,0x11);
+        Ov002_ShowPrompt(self->side,MSG_NO_HAND_TARGET);
         return 0x62;
     case 0x62:
         Ov002_QueueSetHandOpen(1-self->side,0);

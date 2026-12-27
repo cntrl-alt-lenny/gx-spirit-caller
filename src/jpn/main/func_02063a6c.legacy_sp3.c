@@ -4,7 +4,7 @@
  * full relative to arg5 (early success, *out=1). After the actual
  * insert (func_02053ed4 with func_02063c1c as a callback) and a
  * sanity recount, updates an auxiliary range at a->field_44 via
- * func_02061364, then does extra bookkeeping via func_020628b8 that
+ * Gt2_AppendBytes, then does extra bookkeeping via func_020628b8 that
  * differs depending on whether the collection was empty beforehand.
  *
  * sp3 routing: clean 8-reg push {r4-r9,sl,lr} + sub sp,#0x10 in the
@@ -18,7 +18,7 @@ typedef struct {
     char pad_48[0x04];
     int field_4c;
     char pad_50[0x0c];
-    int field_5c;
+    void *field_5c;
     char pad_60[0x06];
     unsigned short field_66;
 } Obj_02063ae0_t;
@@ -28,10 +28,10 @@ typedef struct {
     unsigned short field_c;
 } Elem_02063ae0_t;
 
-extern void func_02053ed4(int handle, void *info, void *cb);
-extern Elem_02063ae0_t *DArray_GetItem(int handle, int index);
-extern int DArray_GetCount(int handle);
-extern void func_02061364(void *rangeptr, void *src, int n);
+extern void func_02053ed4(void *self, void *val, int (*cb)(void *, void *));
+extern Elem_02063ae0_t *DArray_GetItem(void *array, int index);
+extern int DArray_GetCount(void *array);
+extern void Gt2_AppendBytes(void *rangeptr, void *src, int n);
 extern int func_020614bc(void *rangeptr);
 extern int func_020628b8(Obj_02063ae0_t *a, unsigned short b, unsigned short c);
 extern int func_02063c1c(void *a, void *b);
@@ -78,7 +78,7 @@ int func_02063a6c(Obj_02063ae0_t *a, int b, int c, void *d, int arg5, int *out) 
         return 1;
     }
 
-    func_02061364(&a->field_44, d, arg5);
+    Gt2_AppendBytes(&a->field_44, d, arg5);
 
     if (count == 0) {
         if (func_020628b8(a, a->field_66, (unsigned short) (c - 1)) != 0) {

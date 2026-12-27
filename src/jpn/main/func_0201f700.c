@@ -1,28 +1,4 @@
-/* Wh_OnParentPacketsEnded: tag-based dispatch + helper (sp1p5 default — natural form).
- *
- *     push  {r3, lr}
- *     ldrh  r0, [r0, #0x2]
- *     cmp   r0, #0x0
- *     beq   .L_0201f770
- *     bl    Wh_SetError
- *     bl    Wh_Reset
- *     pop   {r3, pc}
- * .L_0201f770:
- *     bl    WH_StateInEndParent
- *     cmp   r0, #0x0
- *     popne {r3, pc}
- *     ldr   r0, .L_0201f79c
- *     ldr   r1, [r0, #0x38]
- *     cmp   r1, #0x0
- *     beq   .L_0201f794
- *     ldr   r0, .L_0201f7a0
- *     blx   r1
- * .L_0201f794:
- *     bl    Wh_Reset
- *     pop   {r3, pc}
- * .L_0201f79c: .word gWhConnectToFirst
- * .L_0201f7a0: .word data_020c64b8
- */
+/* Reset on error. Return immediately when WH_StateInEndParent reports nonzero. */
 
 typedef void (*fn_0201f754_t)(void *p);
 

@@ -8,12 +8,12 @@ struct Ov002SelfBitKind {
     unsigned short fieldC;
 };
 
-extern int func_ov002_02207b3c(void *self, void *arg1);
-extern int Ov002_CountFittingSlots(void *self);
+extern int Ov002_CanActivateSummonFromDeckOrList(void *effect, void *previous);
+extern int Ov002_CountFittingSlots(void *effect);
 extern int Ov002_CountFreeMonsterZonesFor(int unused, int b);
 
 int Ov002_CanActivateBondingH2O(struct Ov002SelfBitKind *self, void *arg1) {
-    if (func_ov002_02207b3c(self, arg1) == 0) {
+    if (Ov002_CanActivateSummonFromDeckOrList(self, arg1) == 0) {
         return 0;
     }
     if (self->kind != 0x23) {

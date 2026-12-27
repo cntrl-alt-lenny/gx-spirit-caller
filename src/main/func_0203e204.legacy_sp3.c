@@ -12,10 +12,10 @@ typedef struct {
 } game_0203e204_t;
 
 extern unsigned char data_020bec44[];
-extern void *func_0203c900(int a0);
+extern void *DwcAp_GetWorkBlock(int sel);
 
 int func_0203e204(entry_0203e204_t *rec) {
-    game_0203e204_t *g = func_0203c900(0x10);
+    game_0203e204_t *g = DwcAp_GetWorkBlock(0x10);
 
     if (g->mode == 0 || g->mode == 6) {
         if (strncmp(rec->name, data_020bec44, 8) == 0) {

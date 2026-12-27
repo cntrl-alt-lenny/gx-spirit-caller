@@ -1,3 +1,5 @@
+#include "game/ov002_areas.h"
+
 /* Ov002_ResolveLifeAbsorbingMachine: C-39 bit-extract, self passed LAST so the temp
  * register frees up (gotcha 7 — `mov r3, r0` to free r0 for bit0).
  * helper(bit0, 0xb, &func_02221ab8, self); return 0. The pool word is a
@@ -10,7 +12,7 @@
  *     mov   r1, #0xb
  *     lsl   r0, r0, #0x1f
  *     lsr   r0, r0, #0x1f        ; bit0
- *     bl    func_ov002_021b42e4
+ *     bl    Ov002_FindSlotNodeWhere
  *     mov   r0, #0x0
  *     pop   {r3, pc}
  */
@@ -24,9 +26,9 @@ struct S02221af8 {
 };
 
 extern int func_ov002_02221ab8(void *self, void *arg1);
-extern void *func_ov002_021b42e4(int a, int b, void *fn, struct S02221af8 *self);
+extern void *Ov002_FindSlotNodeWhere(int player, int slot, void *test, struct S02221af8 *context);
 
 int Ov002_ResolveLifeAbsorbingMachine(struct S02221af8 *self) {
-    func_ov002_021b42e4(self->bit0, 0xb, (void *)func_ov002_02221ab8, self);
+    Ov002_FindSlotNodeWhere(self->bit0, PLAYER_EFFECTS, (void *)func_ov002_02221ab8, self);
     return 0;
 }

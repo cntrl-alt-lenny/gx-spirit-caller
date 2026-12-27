@@ -1,10 +1,4 @@
-/* Fills two bytes at a time. The byte count must be even.
- * Written in assembly, same reason as Fill32: mwcc doesn't emit the
- * predicated `strlth {r0}` single-register conditional-store idiom
- * from any natural C loop form (see src/main/Fill32.c for the 4-byte-stride
- * sibling with the identical shape).
- */
-
+/* The size is in bytes. Each iteration fills one halfword. */
 asm void MIi_CpuClear16(int value, void *dst, unsigned int size) {
     nofralloc
     mov     r3, #0x0

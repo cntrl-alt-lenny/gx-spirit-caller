@@ -1,7 +1,7 @@
 extern void *gDwcControl;
 extern int Dwc_HasError(void);
 extern void func_020467f4(void);
-extern void func_020466f4(int type);
+extern void Dwc_SetSessionState(int type);
 extern void func_0205142c(int a0, int a1, void (*fn)(int a, int b, int c, int d, int e), int a2, int a3, int a4);
 extern void func_02046254(int a, int b, int c, int d, int e);
 
@@ -20,7 +20,7 @@ success:
     {
         void *v = gDwcControl;
         *(int *)((char *)v + 0x84) = a3;
-        func_020466f4(5);
+        Dwc_SetSessionState(5);
     }
     func_0205142c((a0 - 1) & 0xff, a1, func_02046254, 0, a4, a5);
     return 1;

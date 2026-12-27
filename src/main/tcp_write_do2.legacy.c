@@ -3,7 +3,7 @@
  * never re-materializes r0 on this path). Otherwise tail through a second
  * tcp_write_do(c,d,e,0) call. */
 
-extern int tcp_write_do(int a, int b, int c, int d);
+extern int tcp_write_do(int data, int remaining, int ctx, int single);
 
 int tcp_write_do2(int a, int b, int c, int d, int e, int f) {
     int result = tcp_write_do(a, b, e, f);

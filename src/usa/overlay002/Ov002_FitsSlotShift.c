@@ -1,7 +1,7 @@
 #include "ov002_core.h"
 
 extern char gOv002_Battle[];
-extern int Ov002_CanAttackMonster(int a, int b, int player, int idx, int e);
+extern int Ov002_CanAttackMonster(int a, int b, int player, int idx, int mode);
 
 int Ov002_FitsSlotShift(struct Ov002Self *self, int player, int idx) {
     if (idx >= 5) {

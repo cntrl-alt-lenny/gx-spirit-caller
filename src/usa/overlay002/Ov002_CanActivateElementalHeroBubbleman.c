@@ -1,7 +1,7 @@
 #include "../game/ov002_duel.h"
 
-extern int Ov002_CountActiveCardsOf(int a, int b, int c);
-extern int Ov002_CountFieldCardsIncludingBattle(int side);
+extern int Ov002_CountActiveCardsOf(int player, int id, int except);
+extern int Ov002_CountFieldCardsIncludingBattle(int player);
 
 typedef struct {
     unsigned short h0;

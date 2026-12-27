@@ -1,6 +1,5 @@
-/* Card_IsNormalMonster: returns `Card_GetKind() == 0`. */
+#include "../game/card_data.h"
 
-extern int Card_GetKind(int);
-int Card_IsNormalMonster(int arg0) {
-    return Card_GetKind(arg0) == 0;
+int Card_IsNormalMonster(int id) {
+    return Card_GetKind(id) == 0;
 }

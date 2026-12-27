@@ -1,14 +1,14 @@
 #include <nitro/dwc_friend.h>
 
-extern int func_0204918c(int i);
-extern void func_02048bc0(void *arr, int i, int j);
+extern int DwcFriends_GetFriendProfileId(int index);
+extern void func_02048bc0(void *table, int index, int j);
 extern void *gDwcFriends;
 
 int func_02048b08(void *arr, int count, int target) {
     int i;
 
     for (i = 0; i < count; i++) {
-        int val = func_0204918c(i);
+        int val = DwcFriends_GetFriendProfileId(i);
         if (val != 0 && val == target) {
             if (DWC_IsBuddyFriendData((char *)arr + count * 0xc) &&
                 !DWC_IsBuddyFriendData((char *)arr + i * 0xc)) {

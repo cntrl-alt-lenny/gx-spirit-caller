@@ -22,14 +22,14 @@ extern void func_02048050(void);
 extern void func_02048f98(void);
 extern void func_0204f798(void);
 extern void func_02052384(void);
-extern int func_02055f84(void *a, int b, int c, int d);
+extern int Gp_SetCallback(void *pp, int index, int c, int d);
 extern int func_02055fec(void *a);
-extern void func_02056038(void *a);
+extern void func_02056038(void *pp);
 extern void func_02060f50(void);
 extern void func_020627d8(int);
-extern void func_02065e40(void);
+extern void GsNat_FreeNegotiations(void);
 extern void func_02067354(int);
-extern void func_02068f54(int);
+extern void GsBrowser_FreeBrowser(int self);
 
 void func_02047408(void)
 {
@@ -44,18 +44,18 @@ void func_02047408(void)
 
     gDwcControl->f36c = 0;
     if (gDwcControl->f438 != 0) {
-        func_02068f54(gDwcControl->f438);
+        GsBrowser_FreeBrowser(gDwcControl->f438);
         gDwcControl->f438 = 0;
     }
 
-    func_02065e40();
+    GsNat_FreeNegotiations();
     func_02060f50();
 
     if (gDwcControl->f1c != 0) {
-        func_02055f84(&gDwcControl->f1c, 0, 0, 0);
-        func_02055f84(&gDwcControl->f1c, 3, 0, 0);
-        func_02055f84(&gDwcControl->f1c, 1, 0, 0);
-        func_02055f84(&gDwcControl->f1c, 2, 0, 0);
+        Gp_SetCallback(&gDwcControl->f1c, 0, 0, 0);
+        Gp_SetCallback(&gDwcControl->f1c, 3, 0, 0);
+        Gp_SetCallback(&gDwcControl->f1c, 1, 0, 0);
+        Gp_SetCallback(&gDwcControl->f1c, 2, 0, 0);
         func_02055fec(&gDwcControl->f1c);
         func_02056038(&gDwcControl->f1c);
         gDwcControl->f1c = 0;

@@ -3,8 +3,12 @@
 #include <nitro/os_sync.h>
 
 extern char data_0219ed20[];
-int SOCLi_AllocCommandPacket(int a0){
+
+int SOCLi_AllocCommandPacket(int wait) {
     int local;
-    if (OS_ReceiveMessage(data_0219ed20, &local, a0)) return local;
+
+    if (OS_ReceiveMessage(data_0219ed20, &local, wait)) {
+        return local;
+    }
     return 0;
 }

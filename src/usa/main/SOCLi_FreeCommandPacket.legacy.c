@@ -2,7 +2,10 @@
 #include <nitro/os_sync.h>
 
 extern char data_0219ec40[];
-void SOCLi_FreeCommandPacket(void *a0){
-    if (a0 == 0) return;
-    OS_SendMessage(data_0219ec40, a0, 0);
+
+void SOCLi_FreeCommandPacket(void *packet) {
+    if (packet == 0) {
+        return;
+    }
+    OS_SendMessage(data_0219ec40, packet, 0);
 }

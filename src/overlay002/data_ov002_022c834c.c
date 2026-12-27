@@ -3,7 +3,7 @@
  * (found while resolving the neighboring data_ov002_022c8368 cluster in
  * wave 8; the gap itself never investigated until now).
  *
- * STRONG: sole consumer func_ov002_022643e8.s indexes this array via
+ * STRONG: sole consumer Ov002_EndPhaseDestroyMatchingSlots.s indexes this array via
  * `ldr r6,[sl,r1,lsl#0x2]` (word stride), where the index is a
  * DuelStateSingleton (data_ov002_022d016c) persistent counter field
  * bound-checked against #0x2 both on entry and as the loop-continuation

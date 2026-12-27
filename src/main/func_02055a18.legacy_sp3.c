@@ -8,7 +8,7 @@ typedef struct {
 } Conn;
 
 extern int func_02056a58(Conn **pp, int key);
-extern void Gpi_SetErrorString(void *p, char *msg);
+extern void Gpi_SetErrorString(void *context, char *message);
 extern char data_020ffc10[];
 
 int func_02055a18(Conn **pp, int key) {

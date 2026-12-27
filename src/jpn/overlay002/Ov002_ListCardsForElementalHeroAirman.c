@@ -1,7 +1,8 @@
+#include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
 
 extern int Card_IsElementalOrDestinyHero(int id);
-extern void Ov002_AddToCardList(int player, int kind, int idx);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
 void Ov002_ListCardsForElementalHeroAirman(int player, int unused1, int unused2) {
     int side = player & 1;
@@ -12,7 +13,7 @@ void Ov002_ListCardsForElementalHeroAirman(int player, int unused1, int unused2)
         Ov002Player *base = &data_ov002_022cf08c.players[side];
         do {
             if (Card_IsElementalOrDestinyHero(row->id)) {
-                Ov002_AddToCardList(player, 13, idx);
+                Ov002_AddToCardList(player, DECK, idx);
             }
             idx++;
             row++;

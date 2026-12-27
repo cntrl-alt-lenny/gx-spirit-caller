@@ -4,7 +4,7 @@ struct S0221b23c {
     char _6[0x14 - 6];
     int f14;
 };
-extern void Ov002_QueueGainLifePoints(int bit0, u16 v);
+extern void Ov002_QueueGainLifePoints(int side, u16 amount);
 int Ov002_ResolveSebeksBlessing(struct S0221b23c *self) {
     if (self->bit2) return 0;
     Ov002_QueueGainLifePoints(self->bit0, self->f14);

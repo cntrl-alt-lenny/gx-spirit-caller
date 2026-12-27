@@ -1,10 +1,17 @@
 /* SNDi_SetAlarmHandler: stride-12 table store — TABLE[a0] = {a1, a2}; bump+return the
  * f8 byte. (Count field is UNSIGNED char -> ldrb.) Legacy 1.2/sp2p3. */
-extern unsigned char data_021a8220[];
-int SNDi_SetAlarmHandler(int a0, int a1, int a2){
-    unsigned char *e = data_021a8220 + a0 * 12;
-    *(int *)e = a1;
-    *(int *)(e + 4) = a2;
-    e[8]++;
-    return e[8];
+typedef struct {
+    void (*fn)(void *arg);
+    void *arg;
+    unsigned char tag;
+} Entry021a8220;
+
+extern Entry021a8220 data_021a8220[];
+
+int SNDi_SetAlarmHandler(int slot, void (*handler)(void *), void *a2) {
+    Entry021a8220 *e = &data_021a8220[slot];
+    e->fn = handler;
+    e->arg = a2;
+    e->tag++;
+    return e->tag;
 }

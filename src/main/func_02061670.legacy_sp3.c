@@ -13,7 +13,7 @@ struct Obj {
     Callback f28;
     Callback f2c;
 };
-extern void func_02064aa0(Obj *self);
+extern void Gt2_FreeSocket(Obj *self);
 extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern char data_021014dc[];
 extern char data_021014e4[];
@@ -35,7 +35,7 @@ int func_02061670(Obj *self, Obj *other, int a, int b, int c, void *d, int e, in
     self->f1c--;
     if (other) other->f24--;
     if (self->f14 && self->f1c == 0) {
-        func_02064aa0(self);
+        Gt2_FreeSocket(self);
         return 0;
     }
     return 1;

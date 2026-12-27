@@ -1,17 +1,17 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_command.h"
 
-extern unsigned char data_ov002_022ce950[];
+extern void Ov002_WriteSlotFlag(int player, int slot, int bit, int enabled);
+extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
 
-extern void Ov002_WriteSlotFlag(int arg0, int arg1, int arg2, int arg3);
-extern int func_ov002_0229ade0(int a, int b, int c, int d);
 void Ov002_CommandClearSlotFlagOne(void) {
-    int f = (*(unsigned short *)data_ov002_022ce950 & 0x8000) ? 1 : 0;
-    int i = (unsigned char)*(unsigned short *)(data_ov002_022ce950 + 2);
-    Ov002Slot *p = &data_ov002_022cf16c.players[f & 1].slots[i];
-    if (p->card.id != 0) {
-        p->serial = ++data_ov002_022cf16c.serial;
-        Ov002_WriteSlotFlag(f, i, 1, 0);
-        func_ov002_0229ade0(0x24, 0, 0, 0);
+    int player = (COMMAND.p & DUEL_CMD_PLAYER_BIT) ? 1 : 0;
+    int slot = (unsigned char)COMMAND.a;
+    Ov002Slot *card = &SLOT(player, slot);
+
+    if (card->card.id != 0) {
+        card->serial = ++DUEL.serial;
+        Ov002_WriteSlotFlag(player, slot, 1, 0);
+        Ov002_StartScreenCommand(0x24, 0, 0, 0);
     }
-    *(int *)(data_ov002_022ce950 + 0x80c) = 0;
+    COMMAND_QUEUE.active = 0;
 }

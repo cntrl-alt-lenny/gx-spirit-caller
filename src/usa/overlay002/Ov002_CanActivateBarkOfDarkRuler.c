@@ -2,7 +2,7 @@
 
 typedef unsigned short u16;
 
-extern int Ov002_GetSlotType(int a, int b);
+extern int Ov002_GetSlotType(int player, int slot);
 
 int Ov002_CanActivateBarkOfDarkRuler(struct Ov002Self *self) {
     u16 s2 = *(u16 *)((char *)self + 2);

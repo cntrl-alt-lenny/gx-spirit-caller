@@ -32,11 +32,11 @@ typedef struct {
 extern char data_ov002_022d0e6c[];
 
 extern unsigned int Card_GetType(int id);
-extern void func_ov002_021d8904(int player, int idx, int value);
+extern void func_ov002_021d8904(int player, int area, int copy);
 extern int func_ov002_021de598(int arg0, int arg1, int arg2);
-extern int func_ov002_021ff14c(int arg0, int arg1, int arg2, int arg3, int arg4);
-extern void func_ov002_0226ada4(int arg0, int arg1, int arg2, int arg3);
-extern void func_ov002_0226b094(int arg0, int arg1);
+extern int Ov002_HasDiscardCostCards(int arg0, int arg1, int arg2, int arg3, int arg4);
+extern void Ov002_RequestMagicDrainDiscard(int player, int count, int category, int opposingEffect);
+extern void Ov002_RequestCardPrompt(int player, int effectId);
 
 int Ov002_ResolveMagicDrain(Ov002_1d6ec_Self *self, Ov002_1d6ec_Info *info) {
     if (self->b2) {
@@ -53,17 +53,17 @@ int Ov002_ResolveMagicDrain(Ov002_1d6ec_Self *self, Ov002_1d6ec_Info *info) {
         goto ret_zero;
     }
 
-    if (func_ov002_021ff14c(1 - self->b0, 1, 0, 0, 1) == 0) {
+    if (Ov002_HasDiscardCostCards(1 - self->b0, 1, 0, 0, 1) == 0) {
         return 0x7e;
     }
-    func_ov002_0226b094(1 - self->b0, self->f0);
+    Ov002_RequestCardPrompt(1 - self->b0, self->f0);
     return 0x7f;
 
 state_7f:
     if (*(u16 *)(data_ov002_022d0e6c + 0xb0) == 0) {
         return 0x7e;
     }
-    func_ov002_0226ada4(1 - self->b0, 1, 7, 1);
+    Ov002_RequestMagicDrainDiscard(1 - self->b0, 1, 7, 1);
     return 0;
 
 state_7e:

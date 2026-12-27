@@ -1,22 +1,23 @@
-extern char gTextSettings[];
-extern void Text_SetPadding(void *p, int x, int y);
-extern void func_020033e0(int *stride, int code, int dst, int x, int y, int size);
-extern void Text_Layout(int a, int b, int c, int d, int e, int f, void *fn);
+#include "../game/text.h"
 
-void Text_DrawOwnWithDropShadow(void *a, int b, int c, int d, int e, int f) {
-    unsigned int t;
-    int hi;
+/* Draws in the selected colour. */
+extern void Text_DrawOwnGlyph(TextState *text, int code, char *dst, int x, int y,
+    int size);
 
-    t = *(unsigned int *)((char *)a + 0x24);
-    hi = (t << 11) >> 28;
-    *(unsigned int *)((char *)a + 0x24) = t | 0x10000;
-    t = (t << 7) >> 28;
-    *(int *)(gTextSettings + 0x10) = 1;
-    *(int *)(gTextSettings + 0x4) = t;
-    Text_SetPadding(a, 0, 0);
-    Text_Layout((int)a, b, c, d + 1, e + 1, f, func_020033e0);
-    *(int *)(gTextSettings + 0x10) = 0;
-    *(int *)(gTextSettings + 0x8) = hi;
-    Text_SetPadding(a, 1, 1);
-    Text_Layout((int)a, b, c, d, e, f, func_020033e0);
+void Text_DrawOwnWithDropShadow(TextState *text, char *string, char *tiles, int x, int y,
+    int size) {
+    /* Extract both colours from one copy of the style word to keep the load order. */
+    u32 style = text->style;
+    int colour = (style << 11) >> 28;
+
+    text->style = style | 0x10000;
+    style = (style << 7) >> 28;
+    gTextSettings.drawingShadow = 1;
+    gTextSettings.shadow = style;
+    Text_SetPadding(text, 0, 0);
+    Text_Layout(text, string, tiles, x + 1, y + 1, size, Text_DrawOwnGlyph);
+    gTextSettings.drawingShadow = 0;
+    gTextSettings.colour = colour;
+    Text_SetPadding(text, 1, 1);
+    Text_Layout(text, string, tiles, x, y, size, Text_DrawOwnGlyph);
 }

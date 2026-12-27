@@ -5,6 +5,7 @@ typedef struct {
     unsigned int used;
     unsigned char buf[64];
 } Sha1Ctx;
+
 extern void func_02094688(const void *src, void *dst, unsigned int size);
 extern void (*data_02102688)(Sha1Ctx *, const unsigned char *, unsigned int);
 
@@ -12,9 +13,14 @@ void DGT_Hash2SetSource(Sha1Ctx *ctx, const unsigned char *data, unsigned int le
     unsigned int lo;
     int blocks;
     unsigned char *buf = ctx->buf;
-    if (len == 0) return;
+
+    if (len == 0) {
+        return;
+    }
     lo = ctx->count_lo + (len << 3);
-    if (lo < ctx->count_lo) ctx->count_hi++;
+    if (lo < ctx->count_lo) {
+        ctx->count_hi++;
+    }
     ctx->count_hi += len >> 29;
     ctx->count_lo = lo;
     if (ctx->used != 0) {
@@ -47,5 +53,7 @@ void DGT_Hash2SetSource(Sha1Ctx *ctx, const unsigned char *data, unsigned int le
         }
     }
     ctx->used = len;
-    if (len != 0) func_02094688(data, buf, len);
+    if (len != 0) {
+        func_02094688(data, buf, len);
+    }
 }

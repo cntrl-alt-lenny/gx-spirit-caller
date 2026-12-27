@@ -2,16 +2,16 @@
 
 typedef struct { char pad0[0x10c]; int mode; char name[0x1f]; char text[0x15]; char path[0x33]; char extra[0x1f]; char pad1[0x42]; int state; } Owner;
 typedef struct { int f0, f4, active, fc, f10, f14, id, status; void *next; } Node;
-extern int GsMem_Alloc(int a);
+extern void *GsMem_Alloc(int size);
 extern char *func_02055224(char *str);
 extern int func_02056520(Owner **pp);
 extern int func_02056034(Owner **pp, int wait);
-extern void func_02058654(Owner **pp, int flag);
+extern void func_02058654(Owner **self, int flag);
 extern int func_02059928(Owner **pp, Node *node);
 extern int func_0205bdec(void *obj, int a1, int a2, void **out, int a4, int a5, int a6);
-extern int func_0205bea4(Owner **pp, Node *node);
-extern void Gpi_SetErrorString(void *p, char *msg);
-extern void Gpi_CopyString(char *dst, char *src, int n);
+extern int func_0205bea4(Owner **pp, Node *src);
+extern void Gpi_SetErrorString(void *context, char *message);
+extern void Gpi_CopyString(char *dst, char *src, int capacity);
 extern char data_021004dc[], data_021004f0[], data_02100424[];
 int func_020596d0(Owner **pp, char *name, char *text, char *path, char *extra, char *a, char *b, char *c, int mode, int flag, int active, int callback, int arg) {
     Owner *ctx = *pp;

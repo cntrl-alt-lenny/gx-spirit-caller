@@ -1,38 +1,23 @@
-/* PackText_LoadNames: early-out if a0<0 (after running PackText_Free's cleanup
- * unconditionally), else format a card value via two different templates
- * and post both handles into gCardData.p1's first two slots. */
+#include "game/card_data.h"
+#include "game/scene2d.h"
+
 #include <nitro/os_format.h>
 
-extern void PackText_Free(void);
-extern int  File_Load(char *s, int a, int b);
-extern int  data_020be77c[];
-extern char data_020c6b1c[];
-extern char data_020c6b30[];
+extern char *data_020be77c[];
+extern char data_020c6b1c[], data_020c6b30[];
 
-typedef struct Slots0202c3c8 {
-    int s0;            /* +0x0 */
-    int s4;            /* +0x4 */
-    int s8;            /* +0x8 */
-} Slots0202c3c8;
+void PackText_LoadNames(int language) {
+    char paths[0x40];
 
-typedef struct Ctx0202c3c8 {
-    char            _pad_00[0x4];
-    Slots0202c3c8  *p1;  /* +0x4 */
-} Ctx0202c3c8;
-
-extern Ctx0202c3c8 gCardData;
-
-void PackText_LoadNames(int a0) {
-    char buf[0x40];
     PackText_Free();
-    if (a0 < 0) {
+    if (language < 0) {
         return;
     }
-    int v = data_020be77c[a0];
-    OS_SPrintf(buf + 0x20, data_020c6b1c, v);
-    int h1 = File_Load(buf + 0x20, 4, 0);
-    gCardData.p1->s0 = h1;
-    OS_SPrintf(buf, data_020c6b30, v);
-    int h2 = File_Load(buf, 4, 0);
-    gCardData.p1->s4 = h2;
+    char *suffix = data_020be77c[language];
+    OS_SPrintf(paths + 0x20, data_020c6b1c, suffix);
+    void *offsets = File_Load(paths + 0x20, 4, 0);
+    gCardData.packs->offsets = offsets;
+    OS_SPrintf(paths, data_020c6b30, suffix);
+    void *names = File_Load(paths, 4, 0);
+    gCardData.packs->names = names;
 }

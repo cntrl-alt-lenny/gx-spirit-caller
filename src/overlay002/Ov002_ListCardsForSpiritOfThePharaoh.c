@@ -1,10 +1,11 @@
+#include "game/ov002_areas.h"
 #include "ov002_core.h"
 
 extern int Card_IsMonster(int id);
 extern int Card_GetFrame(int id);
 extern int Card_GetType(int id);
 extern unsigned int Card_GetLevel(int id);
-extern int func_ov002_021c33e4(int a, int b, int c);
+extern int func_ov002_021c33e4(int player, int gravePlayer, int graveIndex);
 extern char data_ov002_022cf180[];
 
 void Ov002_ListCardsForSpiritOfThePharaoh(int player, int arg1, int unused2) {
@@ -22,7 +23,7 @@ void Ov002_ListCardsForSpiritOfThePharaoh(int player, int arg1, int unused2) {
                     if (Card_GetType(id) == Card_GetType(arg1)) {
                         if ((int)Card_GetLevel(id) <= 2) {
                             if (func_ov002_021c33e4(player, player, idx) != 0) {
-                                Ov002_AddToCardList(player, 14, idx);
+                                Ov002_AddToCardList(player, GRAVE, idx);
                             }
                         }
                     }

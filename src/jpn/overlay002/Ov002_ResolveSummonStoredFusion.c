@@ -1,0 +1,25 @@
+#include "../game/ov002_effect_steps.h"
+
+extern int Ov002_FindInExtraDeckById(int player, int);
+extern int Ov002_CanSpecialSummon(int);
+extern int Ov002_CountFreeMonsterZones(int);
+extern void func_ov002_0227acc8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+
+int Ov002_ResolveSummonStoredFusion(Ov002Effect *effect) {
+    int extraIndex;
+
+    extraIndex = Ov002_FindInExtraDeckById(effect->player, effect->targets[0]);
+
+    if (((int (*)(int, int))Ov002_CanSpecialSummon)(effect->player,
+            effect->locationFlags) == 0) {
+        return 0;
+    }
+    if (Ov002_CountFreeMonsterZones(effect->player) == 0) {
+        return 0;
+    }
+    if (extraIndex >= 0) {
+        func_ov002_0227acc8(effect->player, &DUEL.players[effect->player & 1].extra[extraIndex], 1,
+                0);
+    }
+    return 0;
+}

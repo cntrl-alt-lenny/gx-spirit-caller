@@ -6,8 +6,8 @@
 struct slot { unsigned int id : 13; };
 
 extern char data_ov002_022cf16c[];
-extern int Card_GetFrame(int a);
-extern int func_ov002_021b9000(int a, int b);
+extern int Card_GetFrame(int id);
+extern int func_ov002_021b9000(int player, int slot);
 
 int Ov002_IsNormalMonsterInSlot(int arg0, int arg1) {
     char *base = data_ov002_022cf16c + (arg0 & 1) * 0x868;

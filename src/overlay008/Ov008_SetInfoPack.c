@@ -13,7 +13,7 @@ void Ov008_SetInfoPack(int pack, int always) {
     Ov008_StartPackText(0);
     Ov008_DrawPercent();
 
-    object = (void *)Script_FindObject(gOv008_InfoPointer->picture, OBJECT_3D, 2);
+    object = Script_FindObject(gOv008_InfoPointer->picture, OBJECT_3D, 2);
     ScriptObject_SetValue(object, VALUE_PICTURE, PATH_PICTURE);
     ScriptObject_SetValue(object, VALUE_FLAGS, 0x41);
     if (gSharedState.version == 0) {

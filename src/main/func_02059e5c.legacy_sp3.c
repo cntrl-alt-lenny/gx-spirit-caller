@@ -7,8 +7,8 @@ typedef struct {
 typedef struct { char pad[0xc]; Res * res; } Owner;
 typedef struct { char pad[0x100]; int enabled; } Context;
 extern void func_02059d90(Owner *p);
-extern int GsMem_Alloc(int a);
-extern int func_020552dc(void *self);
+extern void *GsMem_Alloc(int size);
+extern char *Gs_DuplicateString(void *self);
 int func_02059e5c(Context **ctx, Owner *p, Res *src) {
     Res *copy;
     if ((*ctx)->enabled == 0) return 1;
@@ -17,13 +17,13 @@ int func_02059e5c(Context **ctx, Owner *p, Res *src) {
     copy = p->res;
     if (copy != 0) {
         *copy = *src;
-        p->res->a = (void *)func_020552dc(src->a);
-        p->res->b = (void *)func_020552dc(src->b);
-        p->res->c = (void *)func_020552dc(src->c);
-        p->res->d = (void *)func_020552dc(src->d);
-        p->res->e = (void *)func_020552dc(src->e);
-        p->res->f = (void *)func_020552dc(src->f);
-        p->res->g = (void *)func_020552dc(src->g);
+        p->res->a = Gs_DuplicateString(src->a);
+        p->res->b = Gs_DuplicateString(src->b);
+        p->res->c = Gs_DuplicateString(src->c);
+        p->res->d = Gs_DuplicateString(src->d);
+        p->res->e = Gs_DuplicateString(src->e);
+        p->res->f = Gs_DuplicateString(src->f);
+        p->res->g = Gs_DuplicateString(src->g);
     }
     return p->res != 0;
 }

@@ -8,9 +8,9 @@
 extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf1a4[];
 extern char gOv002_Battle[];
-extern int Ov002_CanChangeControl(int slot, int index, int kind);
+extern int Ov002_CanChangeControl(int self, int idx, int id);
 extern int func_ov002_021c1e44(struct Ov002Self *self, int player, int idx);
-extern int func_ov002_021c1ef0(struct Ov002Self *self, int player, int idx);
+extern int func_ov002_021c1ef0(struct Ov002Self *card, int side, int slot);
 
 struct Slot13_021eaf7c { unsigned int flags : 13; };
 

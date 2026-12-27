@@ -9,20 +9,20 @@ int Ov021_ChooseCard(PairGame *game) {
     int flags;
 
     if (Script_GetSharedValue(SHARED_ROLL_FLAGS) & ROLL_NO_MORE_LINES) {
-        ScriptObject_SetValue((void *)Script_FindObject(game->script, OBJECT_3D, PAIR_OBJECT_CURSOR),
+        ScriptObject_SetValue(Script_FindObject(game->script, OBJECT_3D, PAIR_OBJECT_CURSOR),
             VALUE_ALPHA, 0);
         Ov021_DrawCardName(game);
         return 1;
     }
     if (game->delay > 0) {
         game->delay--;
-        ScriptObject_SetValue((void *)Script_FindObject(game->script, OBJECT_3D, PAIR_OBJECT_CURSOR),
+        ScriptObject_SetValue(Script_FindObject(game->script, OBJECT_3D, PAIR_OBJECT_CURSOR),
             VALUE_ALPHA, 0);
         Ov021_DrawCardName(game);
         return 1;
     }
 
-    ScriptObject_SetValue((void *)Script_FindObject(game->script, OBJECT_3D, PAIR_OBJECT_CURSOR),
+    ScriptObject_SetValue(Script_FindObject(game->script, OBJECT_3D, PAIR_OBJECT_CURSOR),
         VALUE_ALPHA, 31);
     int pressed = gKeys.pressed;
     int repeated = gKeys.repeated;
@@ -64,15 +64,15 @@ int Ov021_ChooseCard(PairGame *game) {
     }
 
     if (moved) {
-        cursor = (void *)Script_FindObject(game->script, OBJECT_3D, PAIR_OBJECT_CURSOR);
-        flags = func_02021668(cursor, VALUE_FLAGS) | OBJECT_MOVE;
+        cursor = Script_FindObject(game->script, OBJECT_3D, PAIR_OBJECT_CURSOR);
+        flags = ScriptObject_GetValueThunk(cursor, VALUE_FLAGS) | OBJECT_MOVE;
         ScriptObject_SetValue(cursor, VALUE_X, TILE_X(game->column));
         ScriptObject_SetValue(cursor, VALUE_Y, TILE_Y(game->row));
         ScriptObject_SetValue(cursor, VALUE_FLAGS, flags);
     }
     if (chosen && game->faceUp[game->column + game->row * COLUMNS] == 0) {
         Ov021_TurnCard(game);
-        ScriptObject_SetValue((void *)Script_FindObject(game->script, OBJECT_3D, PAIR_OBJECT_CURSOR),
+        ScriptObject_SetValue(Script_FindObject(game->script, OBJECT_3D, PAIR_OBJECT_CURSOR),
             VALUE_ALPHA, 0);
         game->stateDone = 1;
     }

@@ -16,11 +16,11 @@ struct F0221eea0_Self {
     struct F0221eea0_F2 f2;
 };
 
-extern int func_ov002_0220e518(struct F0221eea0_Self *self);
-extern void Ov002_QueueSetPlayerFlag(unsigned int bit, unsigned int z, unsigned int one);
+extern int Ov002_TryDestroyFirstTarget(struct F0221eea0_Self *self);
+extern void Ov002_QueueSetPlayerFlag(unsigned int player, unsigned int bit, unsigned int enabled);
 
 int Ov002_ResolveOfferingsToTheDoomed(struct F0221eea0_Self *self) {
-    func_ov002_0220e518(self);
+    Ov002_TryDestroyFirstTarget(self);
     Ov002_QueueSetPlayerFlag(self->f2.bit0, 0, 1);
     return 0;
 }

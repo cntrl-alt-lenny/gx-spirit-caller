@@ -1,14 +1,16 @@
-extern void func_02008bf4(void);
-extern int Save_EraseRecipe(void *);
-extern void Recipe_SetAvailable(int, void *, int);
+#include "../game/deck.h"
 
-int Recipe_Delete(int arg0, void *arg1) {
+extern void func_02008bf4(void);
+extern int Save_EraseRecipe(int slot);
+extern void Recipe_SetAvailable(int group, int index, int available);
+
+int Recipe_Delete(int group, int slot) {
     func_02008bf4();
-    switch (arg0) {
+    switch (group) {
     case 0:
-        return Save_EraseRecipe(arg1);
+        return Save_EraseRecipe(slot);
     case 1:
-        Recipe_SetAvailable(1, arg1, 0);
+        Recipe_SetAvailable(1, slot, 0);
         return 1;
     default:
         return 0;

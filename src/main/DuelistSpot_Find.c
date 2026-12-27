@@ -1,23 +1,24 @@
 typedef struct {
-    unsigned int a : 8;
-    unsigned int b : 4;
-    unsigned int c : 8;
-    unsigned int rest : 12;
-} Entry;
+    unsigned int chapter : 8;
+    unsigned int part : 4;
+    unsigned int duelist : 8;
+    unsigned int spot : 4;
+    unsigned int : 8;
+} DuelistSpot;
 
-extern Entry data_020c59ec[1];
+extern DuelistSpot data_020c59ec[1];
 extern int Story_GetChapter(void);
 extern int Story_GetPart(void);
 
-Entry *DuelistSpot_Find(int c) {
-    int a = Story_GetChapter();
-    int b = Story_GetPart();
+DuelistSpot *DuelistSpot_Find(int duelist) {
+    int chapter = Story_GetChapter();
+    int part = Story_GetPart();
     unsigned int i;
-    Entry *p = data_020c59ec;
+    DuelistSpot *entry = data_020c59ec;
 
-    for (i = 0; i < 1; i++, p++) {
-        if (p->a == a && p->b == b && p->c == c) {
-            return p;
+    for (i = 0; i < 1; i++, entry++) {
+        if (entry->chapter == chapter && entry->part == part && entry->duelist == duelist) {
+            return entry;
         }
     }
     return 0;

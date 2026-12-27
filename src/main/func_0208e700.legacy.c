@@ -1,7 +1,7 @@
 typedef unsigned int u32;
 
-extern int G3X_GetMtxStackLevelPJ(int *p);
-extern int G3X_GetMtxStackLevelPV(int *p);
+extern int G3X_GetMtxStackLevelPJ(int *level);
+extern int G3X_GetMtxStackLevelPV(int *level);
 
 void func_0208e700(void)
 {

@@ -1,8 +1,8 @@
 #include "../game/ov002_duel.h"
 
-extern int Ov002_GetSlotCardId(int player, int index);
-extern int Card_IsToken(int unused0);
-extern int Card_IsMonster(int x);
+extern int Ov002_GetSlotCardId(int player, int slot);
+extern int Card_IsToken(int id);
+extern int Card_IsMonster(int id);
 extern int Ov002_GetRemoveInsteadMask();
 int func_ov002_021c22cc(int player, int index) {
     int id = Ov002_GetSlotCardId(player, index);

@@ -1,6 +1,6 @@
 #include "ov002_core.h"
 
-extern int Ov002_GetSlotEffectValue(int player, int idx, int id);
+extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
 extern int Ov002_IsCardProhibited(int, int);
 
 int Ov002_GetSlotCardIdBeforeAliases(int player, int idx) {

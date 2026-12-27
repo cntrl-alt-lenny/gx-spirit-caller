@@ -2,8 +2,8 @@
  * null, or field_0->field_0x108 is nonzero. Otherwise notifies
  * func_020586c8(obj, 1) then func_02056594(obj).
  */
-extern void func_020586c8(void *a0, int a1);
-extern int func_02056594(void *a0);
+extern void func_020586c8(void *self, int flag);
+extern int func_02056594(void *pp);
 
 void func_02055e28(char *obj) {
     char *inner;

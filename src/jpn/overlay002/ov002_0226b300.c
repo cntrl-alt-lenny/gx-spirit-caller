@@ -1,7 +1,13 @@
-/* func_ov002_0226b300: u16 getter at data_ov002_022d0d8c[0xb2]. */
+#include "../game/ov002_turn.h"
 
-extern char data_ov002_022d0d8c[];
+/* Interior label for the request and reply arrays. */
+extern struct {
+    char pad0[0xa0];
+    u16 values[8];
+    u16 reply[8];
+} data_ov002_022d0d8c;
+#define REQUEST data_ov002_022d0d8c
 
-unsigned short func_ov002_0226b300(void) {
-    return *(unsigned short *)(data_ov002_022d0d8c + 0xb2);
+u16 Ov002_GetSecondReplyValue(void) {
+    return REQUEST.reply[1];
 }

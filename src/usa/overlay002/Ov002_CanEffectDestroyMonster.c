@@ -10,7 +10,7 @@ struct node {
 
 extern int Ov002_GetSlotAttack(int a, int b);
 extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
-extern int func_ov002_022578c0(void *self);
+extern int Ov002_CountFittingMonsterSlots(void *effect);
 int Ov002_CanEffectDestroyMonster(struct node *self) {
  int i;
  switch (self->kind) {
@@ -158,7 +158,7 @@ int Ov002_CanEffectDestroyMonster(struct node *self) {
  case 0x1923:
  case 0x19d5:
  case 0x1aa8:
- return func_ov002_022578c0(self)>0;
+ return Ov002_CountFittingMonsterSlots(self)>0;
  case 0x1388:
  case 0x14c3:
  case 0x15a8:

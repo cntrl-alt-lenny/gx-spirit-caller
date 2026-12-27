@@ -1,46 +1,51 @@
-typedef struct {
-    char pad[0x24];
-    unsigned int f24;
-} Arg_02005240;
-extern void Text_DrawWithOutline(int a0, char *a1, int a2, int a3, int a4, int a5);
-extern void Text_DrawOwn(Arg_02005240 *a0, int a1, int a2, int a3, int a4, int a5);
-extern void Text_SetColours(unsigned int a, unsigned int b);
-extern Arg_02005240 gTextState;
+#include "../game/text.h"
 
-void Text_DrawWithRuby(signed char *p, int a, int x, int y, int spacing) {
-    while (*p) {
-        if (*p == '$' && p[1] == 'R') {
-            int m = 0;
-            int n = 0;
+/* In $Rbase(ruby), centre both runs over the wider one. The delimiters become
+ * string terminators in the caller's copy. */
+void Text_DrawWithRuby(signed char *string, char *tiles, int x, int y, int size) {
+    while (*string) {
+        if (*string == '$' && string[1] == 'R') {
+            int rubyCount = 0;
+            int baseCount = 0;
             signed char *base;
             signed char *ruby;
-            int rw;
+            int rubyWidth;
             int width;
-            int bw;
-            p += 2;
-            base = p;
-            while (*p != '(') { p += 2; ++n; }
-            *p++ = 0;
-            ruby = p;
-            while (*p != ')') { p += 2; ++m; }
-            *p++ = 0;
-            bw = spacing * n;
-            width = bw < m * 8 ? m * 8 : bw;
-            rw = m * 8;
-            Text_DrawWithOutline((int)&gTextState, base, a, x + (width - bw) / 2, y + 8, spacing);
+            int baseWidth;
+
+            string += 2;
+            base = string;
+            while (*string != '(') {
+                string += 2;
+                ++baseCount;
+            }
+            *string++ = 0;
+            ruby = string;
+            while (*string != ')') {
+                string += 2;
+                ++rubyCount;
+            }
+            *string++ = 0;
+            baseWidth = size * baseCount;
+            width = baseWidth < rubyCount * 8 ? rubyCount * 8 : baseWidth;
+            rubyWidth = rubyCount * 8;
+            Text_DrawWithOutline(&gTextState, (char *)base, tiles,
+                x + (width - baseWidth) / 2, y + 8, size);
             Text_SetColours(15, 0);
-            Text_DrawOwn(&gTextState, (int)ruby, a, x + (width - rw) / 2, y, 8);
+            Text_DrawOwn(&gTextState, (char *)ruby, tiles,
+                x + (width - rubyWidth) / 2, y, 8);
             x += width;
         } else {
-            signed char *base = p;
+            signed char *base = string;
             int ch;
-            while ((ch = *p) != 0 && ch != '$') {
-                p += (ch < 0 ? 1 : 0) + 1;
+
+            while ((ch = *string) != 0 && ch != '$') {
+                string += (ch < 0 ? 1 : 0) + 1;
             }
-            *p = 0;
-            Text_DrawWithOutline((int)&gTextState, base, a, x, y + 8, spacing);
-            x = ((int *)&gTextState)[2];
-            *p = ch;
+            *string = 0;
+            Text_DrawWithOutline(&gTextState, (char *)base, tiles, x, y + 8, size);
+            x = gTextState.x;
+            *string = ch;
         }
     }
 }

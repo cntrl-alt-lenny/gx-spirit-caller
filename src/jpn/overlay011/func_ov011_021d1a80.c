@@ -18,7 +18,7 @@ extern char gOv011_Map[];
 extern signed char gOv011_GoalPoints[];
 extern signed char gOv011_PlaceList[];
 
-extern int func_0201b650(int a0);
+extern int Duelist_GetMapPlace(int a0);
 extern void Ov011_EndWalking(void);
 extern void Ov011_GoToGoalArea(int v);
 extern void Ov011_WalkToGoal(int idx);
@@ -37,7 +37,7 @@ void Ov011_GoToGoal(int idx) {
         v = *(signed char *)(gOv011_PlaceList + (idx - 0x66) * 2);
         goto have_v;
     }
-    v = func_0201b650(idx);
+    v = Duelist_GetMapPlace(idx);
 have_v:;
 
     *(int *)(b + 0x284) = (*(int *)(b + 0x284) & ~0xff000) | (((unsigned int)idx << 24) >> 12);

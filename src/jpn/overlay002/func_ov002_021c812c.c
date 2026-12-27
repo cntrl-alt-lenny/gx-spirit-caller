@@ -5,8 +5,8 @@ extern int data_ov002_022cd65c[];
 extern int Ov002_IsSlotProhibited(int, int);
 extern int func_ov002_021c26b8(int, int, unsigned int, unsigned int);
 extern int func_ov002_021c2770(int, int, int);
-extern void Ov002_ComputeCardStats(int, int, Ov002CardStats *);
-extern int func_ov002_021c7e68(Ov002CardStats *, int, int, int, int);
+extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *ctx);
+extern int func_ov002_021c7e68(Ov002CardStats *ctx, int side, int slot, int other, int index);
 void func_ov002_021c812c(int a, int b, u16 out[2][11]) {
     Ov002CardStats first;
     Ov002CardStats other;

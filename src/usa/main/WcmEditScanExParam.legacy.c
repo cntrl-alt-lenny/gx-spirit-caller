@@ -6,6 +6,7 @@ typedef struct {
     int f2264;
     unsigned char pad2268[0x1c];
 } Pre;
+
 typedef struct {
     unsigned char pad[0x2264];
     int f2264;
@@ -21,6 +22,7 @@ typedef struct {
     unsigned short f229a;
     char name[0x20];
 } GxState;
+
 extern GxState *gWcmWork;
 extern unsigned char data_020bed78[];
 extern unsigned char data_020bed88[];
@@ -28,8 +30,10 @@ extern unsigned char data_020bed90[];
 extern unsigned int WCM_UpdateOption(unsigned int flags);
 extern unsigned short WcmGetNextScanChannel(int x);
 extern void func_02094688(void *src, void *dst, int n);
-void WcmEditScanExParam(char *a, unsigned char *b,unsigned int c) {
+
+void WcmEditScanExParam(char *a, unsigned char *b, unsigned int c) {
     unsigned short v;
+
     WCM_UpdateOption(c);
     gWcmWork->f2288 = (int)((char *)gWcmWork + 0x1500);
     gWcmWork->f228c = 0x400;
@@ -50,9 +54,12 @@ void WcmEditScanExParam(char *a, unsigned char *b,unsigned int c) {
         gWcmWork->f229a = 0;
     } else {
         int i;
+
         func_02094688(b, gWcmWork->name, 0x20);
         for (i = 0; i < 0x20; i++) {
-            if (*b == 0) break;
+            if (*b == 0) {
+                break;
+            }
             b++;
         }
         gWcmWork->f229a = i;

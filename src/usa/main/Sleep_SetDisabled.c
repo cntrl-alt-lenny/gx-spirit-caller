@@ -1,7 +1,5 @@
-/* Sleep_SetDisabled: write u32 at gSaveState+0x0. */
+#include "../game/save_io.h"
 
-extern char gSaveState[];
-
-void Sleep_SetDisabled(void *p) {
-    *(void **)gSaveState = p;
+void Sleep_SetDisabled(int disabled) {
+    gSaveState.sleepDisabled = disabled;
 }

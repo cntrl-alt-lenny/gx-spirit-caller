@@ -1,8 +1,12 @@
-/* Pack seven arguments into the three halfwords after command 65 in Ov002_QueueCommand. */
+#include "game/ov002_command_ids.h"
+
 #include "ov002_core.h"
-void Ov002_QueueMoveCopyToSlot(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6) {
-    Ov002_QueueCommand(65,
-        (u16)((arg0 & 1) | ((unsigned)(arg1 << 27) >> 26) | ((unsigned)(arg2 << 22) >> 16)),
-        (u16)((arg3 & 1) | ((unsigned)(arg4 << 27) >> 26)),
-        (u16)((u8)arg5 | ((u8)arg6 << 8)));
+
+void Ov002_QueueMoveCopyToSlot(int sourcePlayer, int area, int copy, int targetPlayer, int slot,
+        int faceUp, int battlePosition) {
+    Ov002_QueueCommand(DUEL_CMD_MOVE_COPY_TO_SLOT,
+            (u16)((sourcePlayer & 1) | ((unsigned)(area << 27) >> 26) |
+                    ((unsigned)(copy << 22) >> 16)),
+            (u16)((targetPlayer & 1) | ((unsigned)(slot << 27) >> 26)),
+            (u16)((u8)faceUp | ((u8)battlePosition << 8)));
 }

@@ -4,8 +4,8 @@
  * -1 in func_02034c34.s (reset), read+cmp+rewritten in func_020379f8.s
  * (active/inactive dispatch + overwrite with the caller's own arg).
  * +0x4 (s32): a second, distinct field, written via a full 32-bit str
- * in func_02034d58.s with that function's own 4th argument; survives
- * func_02034d58's own trailing call to the func_02034c34 reset (which
+ * in Sound_InitArchiveAndHeap.s with that function's own 4th argument; survives
+ * Sound_InitArchiveAndHeap's own trailing call to the func_02034c34 reset (which
  * only clears +0x0). Both fields independently confirmed via
  * relocs.txt (3 relocations, one per consumer, no hidden/orphan
  * references) and the raw ROM's own static initializer, which matches

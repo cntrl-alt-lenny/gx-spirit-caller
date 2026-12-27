@@ -1,11 +1,12 @@
 #include <nitro/cps_big.h>
 
 extern void func_02094688(void *src, void *dst, int n);
-extern void CPSi_big_add(unsigned short *out, unsigned short *a, unsigned short *b, int capacity);
+extern void CPSi_big_add(unsigned short *out, unsigned short *left, unsigned short *right,
+        int capacity);
 extern int CPSi_big_sign(unsigned short *arr, int idx);
 
-void CPSi_big_modinv(unsigned short *out, unsigned short *a, unsigned short *b, int n, unsigned short *work)
-{
+void CPSi_big_modinv(unsigned short *out, unsigned short *a, unsigned short *b, int n,
+    unsigned short *work) {
     unsigned short *p1 = work + n;
     unsigned short *p2 = p1 + n;
     unsigned short *p3 = p2 + n;
@@ -13,6 +14,7 @@ void CPSi_big_modinv(unsigned short *out, unsigned short *a, unsigned short *b, 
     unsigned short *p5 = p4 + n;
     unsigned short *p6 = p5 + n;
     int bytes = n * 2;
+
     func_02094688(a, work, bytes);
     func_02094688(b, p2, bytes);
     *(unsigned short *)((char *)p2 + bytes) = 1;
@@ -28,4 +30,3 @@ void CPSi_big_modinv(unsigned short *out, unsigned short *a, unsigned short *b, 
     CPSi_big_add(p4, p4, b, n);
     CPSi_big_div(0, p4, b, out, n, p6);
 }
-

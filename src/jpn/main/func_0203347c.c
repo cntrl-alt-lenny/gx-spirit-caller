@@ -9,7 +9,7 @@ typedef struct {
 
 extern void *func_02045274(int *a, int *b);
 
-void *func_0203347c(obj_020334cc_t *o) {
+void *Wifi_CaptureError(obj_020334cc_t *o) {
     int a;
     int b;
     void *h;

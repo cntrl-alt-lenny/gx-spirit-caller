@@ -1,6 +1,6 @@
 extern char data_ov002_022cf1a4[];
-extern int Ov002_GetSlotCardId(int a, int b);
-extern int func_ov002_021b3618(int a, int b);
+extern int Ov002_GetSlotCardId(int player, int slot);
+extern int Ov002_GetEquippedSlot(int player, int slot);
 extern void Ov002_QueueRemoveSlotEffectByPair(int a, int b, int c, int d);
 
 void Ov002_UnlinkViserDesOnControlChange(int arg0, int arg1) {
@@ -14,7 +14,7 @@ void Ov002_UnlinkViserDesOnControlChange(int arg0, int arg1) {
         return;
     if (Ov002_GetSlotCardId(a, b) != 0x14ac)
         return;
-    r = func_ov002_021b3618(a, b);
+    r = Ov002_GetEquippedSlot(a, b);
     if (r == 0xffff)
         return;
     Ov002_QueueRemoveSlotEffectByPair(r & 0xff, ((unsigned short)r >> 8) & 0xff,

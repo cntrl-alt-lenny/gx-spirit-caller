@@ -1,39 +1,29 @@
-extern int Ov002_IsTargetStillThere(void *self, int flag, int *out);
-extern int func_ov002_02257564(void *self, int a, int b);
-extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+#include "../game/ov002_effect_steps.h"
 
-typedef struct {
-    unsigned short bit0 : 1;
-} Field2T;
+extern int Ov002_EffectStillFitsSlot(void *effect, int player, int slot);
 
-int func_ov002_0222f1c0(void *self) {
-    int local;
+int func_ov002_0222f1c0(Ov002Effect *effect) {
+    int target;
 
-    if (Ov002_IsTargetStillThere(self, 0, &local) == 0) {
+    if (Ov002_IsTargetStillThere(effect, 0, &target) == 0) {
         goto fail;
     }
-
     {
-        int byte0 = local & 0xff;
-        unsigned short lo16 = (unsigned short)local;
-        int byte1 = ((int)lo16 >> 8) & 0xff;
-
-        if (func_ov002_02257564(self, byte0, byte1) == 0) {
+        int player = target & 0xff;
+        unsigned short location = (unsigned short)target;
+        int slot = ((int)location >> 8) & 0xff;
+        if (Ov002_EffectStillFitsSlot(effect, player, slot) == 0) {
             goto fail;
         }
-
         {
-            unsigned short field0 = *(unsigned short *)((char *)self + 0);
+            unsigned short effectId = effect->id;
             int flag = 0;
-
-            if (field0 == 0x1a0b) {
-                flag = ((Field2T *)((char *)self + 2))->bit0;
+            if (effectId == GUARD_PENALTY) {
+                flag = effect->player;
             }
-
-            Ov002_QueueAddSlotEffect(byte0, byte1, field0, 1, (unsigned short)flag);
+            Ov002_QueueAddSlotEffect(player, slot, effectId, 1, (unsigned short)flag);
         }
     }
-
 fail:
     return 0;
 }

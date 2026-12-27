@@ -13,18 +13,17 @@ struct S020643ec_A0 {
 };
 
 extern int func_02062888(state_020628fc_t *p);
-extern int func_02064378(struct S020643ec_A0 *a0, void *a1, void *a2);
+/* Enum constants preserve the original order of the two conditional moves. */
+enum { FROM_STATE_6 = 0, FROM_OTHER_STATE = 1 };
+
+extern int func_02064378(struct S020643ec_A0 *a0, int a1, int a2);
 
 int func_02063d54(struct S020643ec_A0 *self) {
-    void *flag;
+    int flag;
     if (func_02062888((state_020628fc_t *)self) == 0) {
         return 0;
     }
-    if (self->f_c == 6) {
-        flag = 0;
-    } else {
-        flag = 1;
-    }
+    flag = self->f_c == 6 ? FROM_STATE_6 : FROM_OTHER_STATE;
     if (func_02064378(self, 2, flag) == 0) {
         return 0;
     } else {

@@ -4,7 +4,7 @@
  * standard (waves 8-10). Offset 0 is a relocated `char *name` field
  * (own static initializer is a link-time pointer to the next symbol),
  * written by the already-matched func_0204067c.c and read by 2 more
- * consumers (func_0204014c.s, func_020421d8.s), consumed via a
+ * consumers (func_0204014c.s, DwcNetCheck_RunWorker.s), consumed via a
  * strcmp-equivalent helper. Offsets 0xc/0x10/0x14 are write-only
  * (func_0204014c.s) with unproven semantics -- kept typed as plain
  * `int` per this symbol's own established precedent (data_02102120.c's

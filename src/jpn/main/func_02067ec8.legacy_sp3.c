@@ -27,11 +27,11 @@ struct obj_02067f3c {
 };
 
 extern int data_02101848[];
-extern int func_0206b3d8(signed char *s, int n);
-extern void func_02068ae0(void *p0, void *p1, void *rec);
-extern void func_020685b4(Node *rec, signed char *p, int len);
+extern int GsServerList_CStringSize(signed char *s, int n);
+extern void GsServer_SetStringField(void *rec, void *name, void *value);
+extern void GsServer_ParseGroupedFields(Node *rec, signed char *p, int len);
 extern unsigned int Gs_GetMilliseconds(void);
-extern int func_0206830c(List *list, Node *key);
+extern int GsQuery_RemoveServer(List *list, Node *key);
 
 void func_02067ec8(obj_02067f3c_t *o, Node *rec, signed char *p, int len) {
     int i;
@@ -44,21 +44,21 @@ void func_02067ec8(obj_02067f3c_t *o, Node *rec, signed char *p, int len) {
     len -= 5;
     if (rec->flags & 4) {
         for (i = 0; i < o->count; i++) {
-            n = func_0206b3d8(p, len);
+            n = GsServerList_CStringSize(p, len);
             if (n < 0) {
                 break;
             }
-            func_02068ae0(rec, (void *)data_02101848[o->types[i]], p);
+            GsServer_SetStringField(rec, (void *)data_02101848[o->types[i]], p);
             p += n;
             len -= n;
         }
         rec->flags |= 0x41;
     } else {
-        func_020685b4(rec, p, len);
+        GsServer_ParseGroupedFields(rec, p, len);
         rec->flags |= 0x43;
     }
     rec->flags &= 0xf3;
     rec->time = Gs_GetMilliseconds() - rec->time;
-    func_0206830c(&o->list, rec);
+    GsQuery_RemoveServer(&o->list, rec);
     o->cb(o, 0, rec, o->arg);
 }

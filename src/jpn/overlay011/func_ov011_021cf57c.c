@@ -6,9 +6,9 @@ extern struct Config gOv011_Map;
 extern char *GetSystemWork(void);
 extern int SysWork_GetNextScene(void);
 extern char *SysWork_GetStoryEvent(void);
-extern int func_0201be58(void);
-extern int func_0201bec4(char *);
-extern int func_0201bf0c(void);
+extern int Story_GetEventState(void);
+extern int StoryEvent_PreviewScript(char *);
+extern int StoryEvent_HasPendingEvent(void);
 extern void StoryEvent_SetTrigger(int);
 extern void Story_PrepareScript(void);
 extern void Ov000_SetWindowStyle(unsigned int);
@@ -45,7 +45,7 @@ void Ov011_UpdateScript(void) {
   if (Ov000_IsWindowMoving() == 0) {
    p->f1e4 = 0; p->f1ec = 0;
    if (p->mode == 1) {
-    func_0201bec4((char *)p + 0x1dc);
+    StoryEvent_PreviewScript((char *)p + 0x1dc);
     Story_PrepareScript();
     Ov000_StartScript(*(int *)SysWork_GetStoryEvent());
     *(u32 *)((char *)p + 0x278) &= ~0x10;
@@ -95,8 +95,8 @@ void Ov011_UpdateScript(void) {
   if (SysWork_GetNextScene()==0) {
    unsigned v, w;
    StoryEvent_SetTrigger(5);
-   v=func_0201bf0c();
-   w = func_0201be58();
+   v=StoryEvent_HasPendingEvent();
+   w = Story_GetEventState();
    p->flag = w | v;
    if ((*(u32 *)((char *)p+0x278)<<27)>>31 == 0) Ov011_PlacePeople();
    if (p->f264 && ((*(u32 *)((char *)p+0x278)<<27)>>31)==0 && ((*(u32 *)((char *)p+0x274)<<23)>>31)==0) Ov011_HideWindow();

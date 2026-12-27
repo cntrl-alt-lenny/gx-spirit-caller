@@ -1,5 +1,5 @@
 /* Only runs when self's field6 top byte == 3 (also the loop bound); after the loop, gates the final
- * Ov002_DestroySlots(self, mask) dispatch on func_ov002_021b4538(mask) == 3.
+ * Ov002_DestroySlots(self, mask) dispatch on Ov002_CountSetBits(mask) == 3.
  */
 typedef unsigned short u16;
 
@@ -11,9 +11,9 @@ struct Self {
     } f6;
 };
 
-extern int Ov002_IsTargetStillThere(void *self, int i, int *out);
-extern int func_ov002_02257564(void *self, int a, int b);
-extern int func_ov002_021b4538(int a);
+extern int Ov002_IsTargetStillThere(void *self, int idx, int *out);
+extern int Ov002_EffectStillFitsSlot(void *effect, int player, int slot);
+extern int Ov002_CountSetBits(int bits);
 extern int Ov002_DestroySlots(void *self, int mask);
 
 int Ov002_ResolveTwoProngedAttack(struct Self *self) {
@@ -29,12 +29,12 @@ int Ov002_ResolveTwoProngedAttack(struct Self *self) {
         if (Ov002_IsTargetStillThere(self, i, &out) != 0) {
             int lo = out & 0xff;
             int hi = ((u16)out >> 8) & 0xff;
-            if (func_ov002_02257564(self, lo, hi) != 0)
+            if (Ov002_EffectStillFitsSlot(self, lo, hi) != 0)
                 mask |= 1 << (hi + (lo << 4));
         }
     }
 
-    if (func_ov002_021b4538(mask) == 3)
+    if (Ov002_CountSetBits(mask) == 3)
         Ov002_DestroySlots(self, mask);
 
 tail:

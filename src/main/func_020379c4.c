@@ -9,7 +9,7 @@ typedef struct {
 } Sound;
 
 extern Sound gSound;
-extern void NNS_SndCaptureStopReverb(int a);
+extern void NNS_SndCaptureStopReverb(int frames);
 
 void func_020379c4(int a) {
     gSound.unk2 = 0;

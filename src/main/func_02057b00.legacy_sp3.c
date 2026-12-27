@@ -1,7 +1,7 @@
-extern void *func_020453cc(void *p, int size);
-extern void *func_02054bfc(int unused0);
+extern void *GsMem_ResizeBlock(void *p, int size);
+extern int Gs_GetSocketError(int unused0);
 extern int func_02054d4c(int unused0, int unused1, int unused2, int unused3);
-extern void Gpi_SetErrorString(void *p, char *msg);
+extern void Gpi_SetErrorString(void *context, char *message);
 extern void func_020604a4(int a, ...);
 extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern char data_021000d0[], data_02100100[], data_02100118[], data_0210012c[], data_02100140[], data_02100154[], data_02100164[], data_02100190[], data_021001b4[];
@@ -21,7 +21,7 @@ int func_02057b00(int *ctx, int sock, struct Buffer *buf, int *out, int *done, c
     do {
         if (used + 0x800 > size) {
             size = used + 0x800;
-            data = func_020453cc(data, size + 1);
+            data = GsMem_ResizeBlock(data, size + 1);
             if (!data) {
                 Gpi_SetErrorString(ctx, data_02100154);
                 return 1;
@@ -29,7 +29,7 @@ int func_02057b00(int *ctx, int sock, struct Buffer *buf, int *out, int *done, c
         }
         count = func_02054d4c(sock, (int)(data + used), size - used, 0);
         if (count == -1) {
-            int err = (int)func_02054bfc(sock);
+            int err = Gs_GetSocketError(sock);
             if (err != -6 && err != -26 && err != -76) {
                 Gpi_SetErrorString(ctx, data_02100164);
                 return 3;

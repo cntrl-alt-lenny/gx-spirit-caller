@@ -2,13 +2,17 @@
 
 typedef struct {
     unsigned char pad0[2];
-    unsigned char mode:4; unsigned char reserved:4;
+    unsigned char mode : 4;
+    unsigned char reserved : 4;
     unsigned char type, value;
     unsigned char pad1[0x64 - 5];
-    unsigned short flag:3; unsigned short rest:13;
+    unsigned short flag : 3;
+    unsigned short rest : 13;
 } BootConfig;
+
 void OS_GetOwnerInfo(unsigned char *out) {
     BootConfig *config = (BootConfig *)0x027ffc80;
+
     out[0] = config->flag;
     out[1] = config->mode;
     out[2] = config->type;

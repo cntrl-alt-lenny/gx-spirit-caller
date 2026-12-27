@@ -22,8 +22,8 @@ typedef struct P {
     u32 pad2 : 2;
 } P;
 
-extern P *Ov002_GetCardWord(int a, int, int);
-extern int func_ov002_021fca38(S *s);
+extern P *Ov002_GetCardWord(int player, int area, int index);
+extern int Ov002_IsActivationProhibited(S *self);
 
 int func_ov002_021c2850(int a, int n, int arg2) {
     P *p;
@@ -48,5 +48,5 @@ int func_ov002_021c2850(int a, int n, int arg2) {
     s.a = p->a;
     s.f = p->b + (p->c << 1);
     s.d = 0;
-    func_ov002_021fca38(&s);
+    Ov002_IsActivationProhibited(&s);
 }

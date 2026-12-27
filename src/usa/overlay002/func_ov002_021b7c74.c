@@ -1,3 +1,5 @@
+#include "game/card_ids.h"
+
 typedef unsigned short u16;
 typedef unsigned char u8;
 struct node {
@@ -14,7 +16,7 @@ struct node {
     union { int value; struct { unsigned pad:9; unsigned owner:1; unsigned rest:22; } bits; } f20;
 };
 extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
-extern int Card_IsMonster(int x);
+extern int Card_IsMonster(int id);
 int func_ov002_021b7c74(struct node *self)
 {
     int result = 0;
@@ -129,7 +131,7 @@ int func_ov002_021b7c74(struct node *self)
     case 0x167d:
     case 0x1713:
     case 0x195c:
-    case 0x198e:
+    case INFERNO_RECKLESS_SUMMON:
     case 0x19b1:
     case 0x1a05:
         return 0;

@@ -1,25 +1,44 @@
-typedef struct { int f0, f4, f8; int pad[4]; int f1c; } State;
-typedef struct { int f0, f4; int pad[8]; int f28; int tail[3]; } Entry;
-extern State gOv002_Battle;
-extern Entry gOv002_BattleSides[];
-extern int Ov002_SlotHasAttribute(int a, int b, int bit);
-int Ov002_GetBattleStatModifier(int id, int side) {
-    int a = gOv002_Battle.f0;
-    int b = gOv002_Battle.f4;
-    int index = side ? 1-a : a;
-    Entry *p = &gOv002_BattleSides[index];
-    switch (id) {
-    case 0x1184: return 1000 * (side && gOv002_Battle.f8 == 0 && Ov002_SlotHasAttribute(p->f0,p->f4,6));
-    case 0x1397: return 500 * (gOv002_Battle.f8 == 0 && Ov002_SlotHasAttribute(p->f0,p->f4,2));
-    case 0x1507: return 1000 * gOv002_Battle.f8;
-    case 0x1952: return 500 * gOv002_Battle.f8;
-    case 0x1508: return gOv002_Battle.f8 ? 0 : 1000;
-    case 0x17ed: return 1000 * (gOv002_Battle.f8 == 0 && Ov002_SlotHasAttribute(p->f0,p->f4,1));
-    case 0x18f2: return (side ? 500 : -500) * (gOv002_Battle.f8 == 0 && a != b);
-    case 0x1a7a: return 200 * (gOv002_Battle.f8 == 0 && a != b) * p->f28;
-    case 0x1aef: return 500 * (side && a != b && p->f4 == 4-gOv002_Battle.f1c);
-    case 0x10c6: return !side && Ov002_SlotHasAttribute(p->f0,p->f4,1);
-    case 0x1621: return !side && a != b;
-    default: return -1;
+#include "../game/ov002_battle.h"
+#include "game/card_ids.h"
+
+extern int Ov002_SlotHasAttribute(int player, int slot, int bit);
+
+/* Usually a signed ATK change. Dark Artist and 0x1621 return a yes/no condition
+ * for the caller to handle. Zero clears an old modifier, -1 leaves it alone. */
+int Ov002_GetBattleStatModifier(int cardId, int attacking) {
+    int player = BATTLE.player;
+    int other = BATTLE.other;
+    int opposingSide = attacking ? 1 - player : player;
+    Ov002BattleCard *opponent = &gOv002_BattleSides[opposingSide];
+
+    switch (cardId) {
+    case 0x1184:
+        return 1000 * (attacking && BATTLE.direct == 0 &&
+                       Ov002_SlotHasAttribute(opponent->player, opponent->slot, ATTR_WIND));
+    case LUMINOUS_SOLDIER:
+        return 500 * (BATTLE.direct == 0 &&
+                      Ov002_SlotHasAttribute(opponent->player, opponent->slot, ATTR_DARK));
+    case 0x1507:
+        return 1000 * BATTLE.direct;
+    case ETOILE_CYBER:
+        return 500 * BATTLE.direct;
+    case 0x1508:
+        return BATTLE.direct ? 0 : 1000;
+    case 0x17ed:
+        return 1000 * (BATTLE.direct == 0 &&
+                       Ov002_SlotHasAttribute(opponent->player, opponent->slot, ATTR_LIGHT));
+    case STEAMROID:
+        return (attacking ? 500 : -500) * (BATTLE.direct == 0 && player != other);
+    case 0x1a7a:
+        return 200 * (BATTLE.direct == 0 && player != other) * opponent->level;
+    case 0x1aef:
+        return 500 * (attacking && player != other &&
+                      opponent->slot == LAST_MONSTER_SLOT - BATTLE.slot);
+    case DARK_ARTIST:
+        return !attacking && Ov002_SlotHasAttribute(opponent->player, opponent->slot, ATTR_LIGHT);
+    case 0x1621:
+        return !attacking && player != other;
+    default:
+        return NO_MODIFIER_RULE;
     }
 }

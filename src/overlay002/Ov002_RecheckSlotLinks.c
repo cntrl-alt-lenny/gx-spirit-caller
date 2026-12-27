@@ -8,18 +8,19 @@ extern struct Player data_ov002_022cf16c[];
 struct Info { int a[11]; };
 struct Event { u16 id; u16 player:1; u16 slot:5; u16 pad:6; u16 type:2; u16 pad2:2; u16 pad3:6; u16 level:9; u16 pad4:1; u16 rest[7]; u32 tail; };
 extern unsigned int Card_GetType(int id);
-extern u16 func_ov002_021b3774(int,int,int,int);
-extern u16 func_ov002_021b3864(int,int,int,int);
-extern int Ov002_GetSlotCardId(int,int);
-extern int Ov002_CountActiveCardsOf(int,int,int);
-extern void Ov002_ComputeCardStats(int,int,struct Info *);
-extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern u16 Ov002_FindLinkSourceById(int side,int slot,int sourceId,int requireActive);
+extern u16 Ov002_FindActiveLinkSourceByFlag5(int side,int slot,int sourceId,int flag5);
+extern int Ov002_GetSlotCardId(int player,int slot);
+extern int Ov002_CountActiveCardsOf(int player,int id,int except);
+extern void Ov002_ComputeCardStats(int player,int slot,struct Info *ctx);
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+        unsigned short value);
 extern void Ov002_QueueRemoveSlotEffectByPair(int,int,int,int);
-extern void func_ov002_021d6258(int,int);
-extern void func_ov002_021d8904(int,int,int);
+extern void func_ov002_021d6258(int player,int slot);
+extern void func_ov002_021d8904(int player,int area,int copy);
 extern int Ov002_DestroySlotByCardId(int,int,int,int);
-extern void Ov002_QueueSetSlotFlag(int,int,int,int);
-extern int func_ov002_021e797c(struct Event *,int,int);
+extern void Ov002_QueueSetSlotFlag(int player,int slot,int bit,int enabled);
+extern int Ov002_MeetsEquipRules(struct Event *self,int player,int idx);
 int Ov002_RecheckSlotLinks(int player,int slot) {
     struct Node *node;
     int hi, id, lo;
@@ -35,9 +36,9 @@ int Ov002_RecheckSlotLinks(int player,int slot) {
     if (*(u16 *)(active + idx) == 0) {
         func_ov002_021d6258(player,slot);
     } else {
-    found = func_ov002_021b3774(player,slot,0x1660,1);
+    found = Ov002_FindLinkSourceById(player,slot,0x1660,1);
     count = Ov002_CountActiveCardsOf(player,0x14ca,-1);
-    other = func_ov002_021b3864(player,slot,0x184b,0);
+    other = Ov002_FindActiveLinkSourceByFlag5(player,slot,0x184b,0);
     Ov002_ComputeCardStats(player,slot,&info);
     next = *(u16 *)(data_ov002_022cf1a6 + (player & 1) * 0x868 + idx);
     if (next != 0) {
@@ -103,7 +104,7 @@ int Ov002_RecheckSlotLinks(int player,int slot) {
                 event.type = 1;
                 event.level = (u16)(data_ov002_022cf16c[lo & 1].cards[hi].half + (data_ov002_022cf16c[lo & 1].cards[hi].level << 1));
                 event.id = id;
-                if (func_ov002_021e797c(&event,player,slot) == 0) {
+                if (Ov002_MeetsEquipRules(&event,player,slot) == 0) {
                     Ov002_DestroySlotByCardId(lo,hi,0,0);
                     return 1;
                 }

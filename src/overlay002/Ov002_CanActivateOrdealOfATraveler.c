@@ -9,10 +9,10 @@ struct F02204ef0_Self {
     struct F02204ef0_F2 f2;
 };
 
-extern int func_ov002_021ff2c8(struct F02204ef0_Self *self, unsigned int bit);
-extern int func_ov002_022016bc(struct F02204ef0_Self *self, void *arg1);
+extern int Ov002_CountHandExceptSource(struct F02204ef0_Self *self, int bit);
+extern int Ov002_CanActivateOnOpposingAttack(struct F02204ef0_Self *effect, void *arg1);
 
 int Ov002_CanActivateOrdealOfATraveler(struct F02204ef0_Self *self, void *arg1) {
-    if (func_ov002_021ff2c8(self, self->f2.bit0) == 0) return 0;
-    return func_ov002_022016bc(self, arg1);
+    if (Ov002_CountHandExceptSource(self, self->f2.bit0) == 0) return 0;
+    return Ov002_CanActivateOnOpposingAttack(self, arg1);
 }

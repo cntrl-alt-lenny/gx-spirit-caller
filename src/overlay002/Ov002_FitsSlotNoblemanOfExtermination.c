@@ -27,8 +27,8 @@ typedef struct {
 extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf1a4[];
 extern int Ov002_IsTrapMonster(int player, int idx);
-extern int func_ov002_021c1ef0(Self021ebb34 *self, int player, int idx);
-extern int func_ov002_021c2084(Self021ebb34 *self, int player, int idx, int flag);
+extern int func_ov002_021c1ef0(Self021ebb34 *card, int side, int slot);
+extern int func_ov002_021c2084(Self021ebb34 *card, int side, int slot, int check);
 
 int Ov002_FitsSlotNoblemanOfExtermination(Self021ebb34 *self, int player, int idx) {
     if (idx < 5) {

@@ -6,103 +6,103 @@
 
         .section .data
 
-        .extern func_ov002_022483a4
+        .extern Ov002_ListCardsForNamedHandOrDeckSummon
         .extern Ov002_ListCardsForSangan
-        .extern func_ov002_022482c4
+        .extern Ov002_ListCardsForGraveTraps
         .extern Ov002_ListCardsForBigEye
-        .extern func_ov002_02248934
-        .extern func_ov002_022489c8
-        .extern func_ov002_02248ad8
-        .extern func_ov002_02248c00
-        .extern func_ov002_02248a74
+        .extern Ov002_ListCardsForGravePolymerization
+        .extern Ov002_ListCardsForDirectFusionSummons
+        .extern Ov002_ListCardsForNamedDeckSearch
+        .extern Ov002_ListCardsForGraveSpellRecovery
+        .extern Ov002_ListCardsForEntireExtraDeck
         .extern Ov002_ListCardsForWitchOfTheBlackForest
-        .extern func_ov002_02248fa8
-        .extern func_ov002_02248d64
-        .extern func_ov002_02248e78
-        .extern func_ov002_02248ef4
-        .extern func_ov002_02249074
-        .extern func_ov002_022490e0
-        .extern func_ov002_02249180
-        .extern func_ov002_02249228
+        .extern Ov002_ListCardsForNamedDeckSummon
+        .extern Ov002_ListCardsForEitherNamedGraveSummon
+        .extern Ov002_ListCardsForSameTypeHandSummon
+        .extern Ov002_ListCardsForUnmarkedDeckParasite
+        .extern Ov002_ListCardsForDragonHandSummon
+        .extern Ov002_ListCardsForHandOrFieldFusion
+        .extern Ov002_ListCardsForRevivalFromEitherGrave
+        .extern Ov002_ListCardsForOpponentGraveMonsters
         .extern Ov002_ListCardsForAncientTelescope
         .extern Ov002_ListCardsForSoulRelease
         .extern Ov002_ListCardsForLastWill
         .extern Ov002_ListCardsForPainfulChoice
-        .extern func_ov002_02249730
-        .extern func_ov002_02249830
-        .extern func_ov002_022498c8
-        .extern func_ov002_02249b40
-        .extern func_ov002_0224996c
+        .extern Ov002_ListCardsForAttributeSummonUpTo1500Atk
+        .extern Ov002_ListCardsForDeckFrameTwoMonsters
+        .extern Ov002_ListCardsForDeckSummonByExactId
+        .extern Ov002_ListCardsForOtherGraveRevival
+        .extern Ov002_ListCardsForDeckRitualSpells
         .extern Ov002_ListCardsForBackupSoldier
-        .extern func_ov002_0224af34
-        .extern func_ov002_022495cc
-        .extern func_ov002_02249aa0
+        .extern Ov002_ListCardsForHandSummonUpToLevelFour
+        .extern Ov002_ListCardsForSettableDeckSpellsAndTraps
+        .extern Ov002_ListCardsForOwnGraveRevival
         .extern Ov002_ListCardsForGraverobber
         .extern Ov002_ListCardsForDustTornado
         .extern Ov002_ListCardsForSerpentinePrincess
         .extern Ov002_ListCardsForChosenOne
         .extern func_ov002_02249ddc
-        .extern func_ov002_02249e80
+        .extern Ov002_ListCardsForRevivableFusionMaterials
         .extern Ov002_ListCardsForInsectImitation
-        .extern func_ov002_0224a038
-        .extern func_ov002_0224a0fc
+        .extern Ov002_ListCardsForOpponentGraveByAttribute
+        .extern Ov002_ListCardsForEntireDeckAndGrave
         .extern func_ov002_0224a1a4
-        .extern func_ov002_0224a244
-        .extern func_ov002_0224a498
-        .extern func_ov002_0224a530
+        .extern Ov002_ListCardsForFlaggedGraveSpells
+        .extern Ov002_ListCardsForSameTypeGraveCards
+        .extern Ov002_ListCardsForExactIdInHandOrDeck
         .extern Ov002_ListCardsForDarkSage
         .extern Ov002_ListCardsForCathedralOfNobles
         .extern Ov002_ListCardsForFoolishBurial
-        .extern func_ov002_0224a2e8
-        .extern func_ov002_0224a410
-        .extern func_ov002_0224a92c
-        .extern func_ov002_0224a9d8
+        .extern Ov002_ListCardsForNamedHandSummon
+        .extern Ov002_ListCardsForOwnGraveMonsters
+        .extern Ov002_ListCardsForSameAttributeGraveMonsters
+        .extern Ov002_ListCardsForGraveStatusTwo
         .extern Ov002_ListCardsForSkullLair
         .extern Ov002_ListCardsForMiracleDig
         .extern Ov002_ListCardsForRopeOfLife
         .extern Ov002_ListCardsForDramaticRescue
         .extern Ov002_ListCardsForThePuppetMagicOfDarkRuler
-        .extern func_ov002_0224afc8
+        .extern Ov002_ListCardsForDeckWarriorsUpToLevelFour
         .extern Ov002_ListCardsForTheWarriorReturningAlive
-        .extern func_ov002_0224b0f8
-        .extern func_ov002_0224b468
-        .extern func_ov002_0224b860
-        .extern func_ov002_0224b194
+        .extern Ov002_ListCardsForSameTypeHandCost
+        .extern Ov002_ListCardsForEntireOpponentGrave
+        .extern Ov002_ListCardsForDeckSpells
+        .extern Ov002_ListCardsForEntireOwnGrave
         .extern Ov002_ListCardsForAgido
-        .extern func_ov002_0224b2c8
-        .extern func_ov002_0224b37c
-        .extern func_ov002_0224b3b4
+        .extern Ov002_ListCardsForNormalGraveRevival
+        .extern Ov002_ListCardsForOwnDeckTop
+        .extern Ov002_ListCardsForPairedExtraDeckSummon
         .extern Ov002_ListCardsForLastTurn
-        .extern func_ov002_0224b5a4
+        .extern Ov002_ListCardsForDeclaredDeckKind
         .extern Ov002_ListCardsForPyramidTurtle
-        .extern func_ov002_0224baf0
+        .extern Ov002_ListCardsForSameTypeGraveRevival
         .extern Ov002_ListCardsForBookOfLife
         .extern Ov002_ListCardsForCallOfTheMummy
         .extern Ov002_ListCardsForToonTableOfContents
         .extern func_ov002_0224bba0
         .extern Ov002_ListCardsForHiddenSoldiers
-        .extern func_ov002_0224bcec
-        .extern func_ov002_0224bd68
-        .extern func_ov002_0224be54
-        .extern func_ov002_0224c1bc
+        .extern Ov002_ListCardsForLevelFourHandSummon
+        .extern Ov002_ListCardsForSameNameDeckSummon
+        .extern Ov002_ListCardsForGravekeepersUpTo1500Atk
+        .extern Ov002_ListCardsForGravekeeperRevival
         .extern Ov002_ListCardsForACatOfIllOmen
-        .extern func_ov002_0224c078
-        .extern func_ov002_0224bfd0
+        .extern Ov002_ListCardsForDeckFieldSpells
+        .extern Ov002_ListCardsForDeckExceptMarkedParasite
         .extern Ov002_ListCardsForMetamorphosis
         .extern Ov002_ListCardsForRopeOfSpirit
         .extern func_ov002_0224c358
         .extern Ov002_ListCardsForFrontlineBase
-        .extern func_ov002_0224c494
+        .extern Ov002_ListCardsForOpponentGraveRevival
         .extern Ov002_ListCardsForTributeDoll
-        .extern func_ov002_0224c5b4
+        .extern Ov002_ListCardsForNamedDeckGraveOrHandSummon
         .extern Ov002_ListCardsForApprenticeMagician
-        .extern func_ov002_0224c898
+        .extern Ov002_ListCardsForGraveSpellsForOpponentPick
         .extern Ov002_ListCardsForMagicalScientist
-        .extern func_ov002_0224cb6c
+        .extern Ov002_ListCardsForOpponentDeckTop
         .extern Ov002_ListCardsForEmblemOfDragonDestroyer
-        .extern func_ov002_0224cb14
+        .extern Ov002_ListCardsForTopThreeDeckCards
         .extern func_ov002_0224d7cc
-        .extern func_ov002_0224d850
+        .extern Ov002_ListCardsForGraveEquipsForSlot
         .extern Ov002_ListCardsForFairyOfTheSpring
         .extern Ov002_ListCardsForArsenalRobber
         .extern Ov002_ListCardsForMagicalDimension
@@ -111,52 +111,52 @@
         .extern Ov002_ListCardsForPandemonium
         .extern Ov002_ListCardsForArchfiendsRoar
         .extern Ov002_ListCardsForRayOfHope
-        .extern func_ov002_0224d0b4
-        .extern func_ov002_0224d108
-        .extern func_ov002_0224d204
-        .extern func_ov002_0224d28c
+        .extern Ov002_ListCardsForNormalHandMonsters
+        .extern Ov002_ListCardsForMonstersInBothGraves
+        .extern Ov002_ListCardsForOwnGraveSpells
+        .extern Ov002_ListCardsForLightOrDarkGraveCost
         .extern Ov002_ListCardsForRecycle
         .extern Ov002_ListCardsForPrimalSeed
-        .extern func_ov002_0224d428
+        .extern Ov002_ListCardsForVisibleRemovedSummons
         .extern Ov002_ListCardsForManjuOfTheTenThousandHands
         .extern Ov002_ListCardsForSalvage
-        .extern func_ov002_0224d630
+        .extern Ov002_ListCardsForDinosaurHandSummon
         .extern Ov002_ListCardsForJadeInsectWhistle
-        .extern func_ov002_0224d730
-        .extern func_ov002_0224d994
-        .extern func_ov002_0224daac
+        .extern Ov002_ListCardsForSameAttributeHandCost
+        .extern Ov002_ListCardsForPotOfGreedHandCost
+        .extern Ov002_ListCardsForLightMonsterHandCost
         .extern Ov002_ListCardsForMonsterGate
         .extern Ov002_ListCardsForNinjitsuArtOfTransformation
         .extern Ov002_ListCardsForBeckoningLight
         .extern Ov002_ListCardsForSpiritOfThePharaoh
         .extern func_ov002_0224de90
-        .extern func_ov002_0224df30
-        .extern func_ov002_0224dff4
+        .extern Ov002_ListCardsForNormalRevivalUpToLevelThree
+        .extern Ov002_ListCardsForDeckNormalsUpToLevelThree
         .extern Ov002_ListCardsForNightAssailant
         .extern Ov002_ListCardsForSoulReversal
         .extern Ov002_ListCardsForTheFirstSarcophagus
         .extern Ov002_ListCardsForHumanWaveTactics
-        .extern func_ov002_0224e2a8
+        .extern Ov002_ListCardsForTypeSummonUpTo1500Atk
         .extern Ov002_ListCardsForDarkFactoryOfMassProduction
         .extern Ov002_ListCardsForAbyssalDesignator
         .extern Ov002_ListCardsForTheGraveyardInTheFourthDimension
         .extern Ov002_ListCardsForTwoManCellBattle
         .extern Ov002_ListCardsForBigWaveSmallWave
         .extern Ov002_ListCardsForMagiciansCircle
-        .extern func_ov002_0224e814
+        .extern Ov002_ListCardsForNamedGraveGroupSummon
         .extern Ov002_ListCardsForMonsterReincarnation
         .extern Ov002_ListCardsForLightenTheLoad
         .extern func_ov002_0224e9cc
-        .extern func_ov002_0224ea54
+        .extern Ov002_ListCardsForSameAttributeTributeFusion
         .extern func_ov002_0224eca4
-        .extern func_ov002_0224ed60
+        .extern Ov002_ListCardsForGraveToDeckTop
         .extern Ov002_ListCardsForCentrifugalField
         .extern Ov002_ListCardsForFulfillmentOfTheContract
         .extern Ov002_ListCardsForReFusion
         .extern Ov002_ListCardsForBeastSoulSwap
         .extern Ov002_ListCardsForVampireGenesis
-        .extern func_ov002_0224f288
-        .extern func_ov002_0224f2fc
+        .extern Ov002_ListCardsForOtherHandGroupMember
+        .extern Ov002_ListCardsForOtherGraveSkullServants
         .extern Ov002_ListCardsForDoubleAttack
         .extern Ov002_ListCardsForBatteryCharger
         .extern Ov002_ListCardsForHeroSignal
@@ -165,16 +165,16 @@
         .extern Ov002_ListCardsForWroughtweiler
         .extern func_ov002_0224f7c4
         .extern Ov002_ListCardsForPowerBond
-        .extern func_ov002_0224f8d8
+        .extern Ov002_ListCardsForLevelFourDeckSummon
         .extern Ov002_ListCardsForBubbleShuffle
         .extern Ov002_ListCardsForFusionRecovery
-        .extern func_ov002_0224fa70
+        .extern Ov002_ListCardsForHeroFusionAndMaterials
         .extern Ov002_ListCardsForDragonsMirror
         .extern Ov002_ListCardsForSpiritualEarthArtKurogane
         .extern Ov002_ListCardsForARivalAppears
-        .extern func_ov002_0224fe40
-        .extern func_ov002_0224ff5c
-        .extern func_ov002_0225014c
+        .extern Ov002_ListCardsForActivatableGraveTraps
+        .extern Ov002_ListCardsForGraveEquipsForWarriors
+        .extern Ov002_ListCardsForTypeAndAttribute1500AtkMax
         .extern Ov002_ListCardsForDivineSwordPhoenixBlade
         .extern Ov002_ListCardsForLevelModulation
         .extern Ov002_ListCardsForWaterDragon
@@ -192,20 +192,20 @@
         .extern Ov002_ListCardsForAncientGearFactory
         .extern Ov002_ListCardsForAncientGearDrill
         .extern Ov002_ListCardsForDamageCondenser
-        .extern func_ov002_022511bc
+        .extern Ov002_ListCardsForSameTypeSearchUpTo1500Atk
         .extern Ov002_ListCardsForSymbolOfHeritage
-        .extern func_ov002_0225139c
-        .extern func_ov002_022514c8
+        .extern Ov002_ListCardsForSameNameDeckOrExtra
+        .extern Ov002_ListCardsForKuribohOrWingedKuriboh
         .extern Ov002_ListCardsForDestinyHeroCaptainTenacious
         .extern Ov002_ListCardsForDestinyHeroDreadmaster
-        .extern func_ov002_022516d8
+        .extern Ov002_ListCardsForDeckElementalHeroes
         .extern Ov002_ListCardsForOOversoul
         .extern Ov002_ListCardsForHEROFlash
         .extern Ov002_ListCardsForDTime
         .extern Ov002_ListCardsForDestinySignal
         .extern func_ov002_02251ac8
-        .extern func_ov002_02251b54
-        .extern func_ov002_02251c18
+        .extern Ov002_ListCardsForVisibleRemovedSameType
+        .extern Ov002_ListCardsForSameAttributeHandSummon
         .extern Ov002_ListCardsForCelestialTransformation
         .extern Ov002_ListCardsForMiraculousDescent
         .extern Ov002_ListCardsForVehicroidConnectionZone
@@ -227,7 +227,7 @@
         .extern Ov002_ListCardsForFossilExcavation
         .extern Ov002_ListCardsForSurvivalInstinct
         .extern Ov002_ListCardsForSeismicShockwave
-        .extern func_ov002_02252b20
+        .extern Ov002_ListCardsForGraveDragonsUpToLevelThree
         .extern Ov002_ListCardsForCyberdarkDragon
         .extern Ov002_ListCardsForRitualForegone
         .extern Ov002_ListCardsForInstantFusion
@@ -237,9 +237,9 @@
         .extern Ov002_ListCardsForReturnSoul
         .extern Ov002_ListCardsForDestinyDraw
         .extern Ov002_ListCardsForOverDestiny
-        .extern func_ov002_0225321c
-        .extern func_ov002_02259a64
-        .extern func_ov002_022532a8
+        .extern Ov002_ListCardsForNormalHandSummonLevelFiveUp
+        .extern Ov002_ListCardsForAvailableAreaActions
+        .extern Ov002_ListCardsForEntireSelectedArea
         .extern Ov002_StartBattlePhase
         .extern Ov002_ChooseAttacker
         .extern Ov002_ChooseAttackTarget
@@ -257,101 +257,101 @@
 
         .global data_ov002_022cac38
 data_ov002_022cac38:
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0xd6, 0x0f, 0x00, 0x00
         .word Ov002_ListCardsForSangan
         .byte 0x0c, 0x10, 0x00, 0x00
-        .word func_ov002_022482c4
+        .word Ov002_ListCardsForGraveTraps
         .byte 0x51, 0x10, 0x00, 0x00
         .word Ov002_ListCardsForBigEye
         .byte 0xe4, 0x10, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0x38, 0x11, 0x00, 0x00
-        .word func_ov002_02248934
+        .word Ov002_ListCardsForGravePolymerization
         .byte 0x4a, 0x11, 0x00, 0x00
-        .word func_ov002_022489c8
+        .word Ov002_ListCardsForDirectFusionSummons
         .byte 0x4f, 0x11, 0x00, 0x00
-        .word func_ov002_02248ad8
+        .word Ov002_ListCardsForNamedDeckSearch
         .byte 0x52, 0x11, 0x00, 0x00
-        .word func_ov002_02248c00
+        .word Ov002_ListCardsForGraveSpellRecovery
         .byte 0xa0, 0x11, 0x00, 0x00
-        .word func_ov002_02248a74
+        .word Ov002_ListCardsForEntireExtraDeck
         .byte 0xe4, 0x11, 0x00, 0x00
         .word Ov002_ListCardsForWitchOfTheBlackForest
         .byte 0x32, 0x12, 0x00, 0x00
-        .word func_ov002_02248fa8
+        .word Ov002_ListCardsForNamedDeckSummon
         .byte 0x93, 0x12, 0x00, 0x00
-        .word func_ov002_02248ad8
+        .word Ov002_ListCardsForNamedDeckSearch
         .byte 0x94, 0x12, 0x00, 0x00
-        .word func_ov002_02248d64
+        .word Ov002_ListCardsForEitherNamedGraveSummon
         .byte 0xa4, 0x12, 0x00, 0x00
-        .word func_ov002_02248e78
+        .word Ov002_ListCardsForSameTypeHandSummon
         .byte 0xa7, 0x12, 0x00, 0x00
-        .word func_ov002_02248ef4
+        .word Ov002_ListCardsForUnmarkedDeckParasite
         .byte 0xca, 0x12, 0x00, 0x00
-        .word func_ov002_02249074
+        .word Ov002_ListCardsForDragonHandSummon
         .byte 0xde, 0x12, 0x00, 0x00
-        .word func_ov002_02248fa8
+        .word Ov002_ListCardsForNamedDeckSummon
         .byte 0xe5, 0x12, 0x00, 0x00
-        .word func_ov002_022490e0
+        .word Ov002_ListCardsForHandOrFieldFusion
         .byte 0xea, 0x12, 0x00, 0x00
-        .word func_ov002_02249180
+        .word Ov002_ListCardsForRevivalFromEitherGrave
         .byte 0xed, 0x12, 0x00, 0x00
-        .word func_ov002_02249228
+        .word Ov002_ListCardsForOpponentGraveMonsters
         .byte 0xf4, 0x12, 0x00, 0x00
         .word Ov002_ListCardsForAncientTelescope
         .byte 0xf9, 0x12, 0x00, 0x00
         .word Ov002_ListCardsForSoulRelease
         .byte 0x03, 0x13, 0x00, 0x00
-        .word func_ov002_022490e0
+        .word Ov002_ListCardsForHandOrFieldFusion
         .byte 0x08, 0x13, 0x00, 0x00
-        .word func_ov002_02248ad8
+        .word Ov002_ListCardsForNamedDeckSearch
         .byte 0x15, 0x13, 0x00, 0x00
         .word Ov002_ListCardsForLastWill
         .byte 0x2f, 0x13, 0x00, 0x00
         .word Ov002_ListCardsForPainfulChoice
         .byte 0x33, 0x13, 0x00, 0x00
-        .word func_ov002_02249730
+        .word Ov002_ListCardsForAttributeSummonUpTo1500Atk
         .byte 0x34, 0x13, 0x00, 0x00
-        .word func_ov002_02249830
+        .word Ov002_ListCardsForDeckFrameTwoMonsters
         .byte 0x35, 0x13, 0x00, 0x00
-        .word func_ov002_02249730
+        .word Ov002_ListCardsForAttributeSummonUpTo1500Atk
         .byte 0x39, 0x13, 0x00, 0x00
-        .word func_ov002_022498c8
+        .word Ov002_ListCardsForDeckSummonByExactId
         .byte 0x3a, 0x13, 0x00, 0x00
-        .word func_ov002_022498c8
+        .word Ov002_ListCardsForDeckSummonByExactId
         .byte 0x3b, 0x13, 0x00, 0x00
-        .word func_ov002_02249b40
+        .word Ov002_ListCardsForOtherGraveRevival
         .byte 0x3c, 0x13, 0x00, 0x00
-        .word func_ov002_02249730
+        .word Ov002_ListCardsForAttributeSummonUpTo1500Atk
         .byte 0x3e, 0x13, 0x00, 0x00
-        .word func_ov002_02249730
+        .word Ov002_ListCardsForAttributeSummonUpTo1500Atk
         .byte 0x3f, 0x13, 0x00, 0x00
-        .word func_ov002_02249730
+        .word Ov002_ListCardsForAttributeSummonUpTo1500Atk
         .byte 0x41, 0x13, 0x00, 0x00
-        .word func_ov002_0224996c
+        .word Ov002_ListCardsForDeckRitualSpells
         .byte 0x42, 0x13, 0x00, 0x00
-        .word func_ov002_02249730
+        .word Ov002_ListCardsForAttributeSummonUpTo1500Atk
         .byte 0x59, 0x13, 0x00, 0x00
         .word Ov002_ListCardsForBackupSoldier
         .byte 0x5b, 0x13, 0x00, 0x00
-        .word func_ov002_0224af34
+        .word Ov002_ListCardsForHandSummonUpToLevelFour
         .byte 0x62, 0x13, 0x00, 0x00
-        .word func_ov002_022495cc
+        .word Ov002_ListCardsForSettableDeckSpellsAndTraps
         .byte 0x65, 0x13, 0x00, 0x00
-        .word func_ov002_02249aa0
+        .word Ov002_ListCardsForOwnGraveRevival
         .byte 0x66, 0x13, 0x00, 0x00
-        .word func_ov002_02249aa0
+        .word Ov002_ListCardsForOwnGraveRevival
         .byte 0x6a, 0x13, 0x00, 0x00
-        .word func_ov002_022498c8
+        .word Ov002_ListCardsForDeckSummonByExactId
         .byte 0x79, 0x13, 0x00, 0x00
         .word Ov002_ListCardsForGraverobber
         .byte 0x7c, 0x13, 0x00, 0x00
         .word Ov002_ListCardsForDustTornado
         .byte 0x7d, 0x13, 0x00, 0x00
-        .word func_ov002_02249aa0
+        .word Ov002_ListCardsForOwnGraveRevival
         .byte 0x9d, 0x13, 0x00, 0x00
-        .word func_ov002_02248ad8
+        .word Ov002_ListCardsForNamedDeckSearch
         .byte 0xa1, 0x13, 0x00, 0x00
         .word Ov002_ListCardsForSerpentinePrincess
         .byte 0xed, 0x13, 0x00, 0x00
@@ -359,13 +359,13 @@ data_ov002_022cac38:
         .byte 0xf5, 0x13, 0x00, 0x00
         .word func_ov002_02249ddc
         .byte 0xfe, 0x13, 0x00, 0x00
-        .word func_ov002_02249e80
+        .word Ov002_ListCardsForRevivableFusionMaterials
         .byte 0x0b, 0x14, 0x00, 0x00
         .word Ov002_ListCardsForInsectImitation
         .byte 0x3d, 0x14, 0x00, 0x00
-        .word func_ov002_0224a038
+        .word Ov002_ListCardsForOpponentGraveByAttribute
         .byte 0x45, 0x14, 0x00, 0x00
-        .word func_ov002_0224a0fc
+        .word Ov002_ListCardsForEntireDeckAndGrave
         .byte 0x46, 0x14, 0x00, 0x00
         .word func_ov002_0224a1a4
         .byte 0x49, 0x14, 0x00, 0x00
@@ -373,13 +373,13 @@ data_ov002_022cac38:
         .byte 0x4c, 0x14, 0x00, 0x00
         .word func_ov002_02249ddc
         .byte 0x52, 0x14, 0x00, 0x00
-        .word func_ov002_0224a244
+        .word Ov002_ListCardsForFlaggedGraveSpells
         .byte 0x57, 0x14, 0x00, 0x00
         .word func_ov002_02249ddc
         .byte 0x66, 0x14, 0x00, 0x00
-        .word func_ov002_0224a498
+        .word Ov002_ListCardsForSameTypeGraveCards
         .byte 0x68, 0x14, 0x00, 0x00
-        .word func_ov002_0224a530
+        .word Ov002_ListCardsForExactIdInHandOrDeck
         .byte 0x6e, 0x14, 0x00, 0x00
         .word Ov002_ListCardsForDarkSage
         .byte 0x6f, 0x14, 0x00, 0x00
@@ -387,31 +387,31 @@ data_ov002_022cac38:
         .byte 0x74, 0x14, 0x00, 0x00
         .word Ov002_ListCardsForFoolishBurial
         .byte 0x76, 0x14, 0x00, 0x00
-        .word func_ov002_0224a2e8
+        .word Ov002_ListCardsForNamedHandSummon
         .byte 0x80, 0x14, 0x00, 0x00
-        .word func_ov002_02249228
+        .word Ov002_ListCardsForOpponentGraveMonsters
         .byte 0x81, 0x14, 0x00, 0x00
-        .word func_ov002_022489c8
+        .word Ov002_ListCardsForDirectFusionSummons
         .byte 0x82, 0x14, 0x00, 0x00
-        .word func_ov002_0224a410
+        .word Ov002_ListCardsForOwnGraveMonsters
         .byte 0x83, 0x14, 0x00, 0x00
-        .word func_ov002_0224a92c
+        .word Ov002_ListCardsForSameAttributeGraveMonsters
         .byte 0x84, 0x14, 0x00, 0x00
-        .word func_ov002_0224a92c
+        .word Ov002_ListCardsForSameAttributeGraveMonsters
         .byte 0x85, 0x14, 0x00, 0x00
-        .word func_ov002_0224a92c
+        .word Ov002_ListCardsForSameAttributeGraveMonsters
         .byte 0x86, 0x14, 0x00, 0x00
-        .word func_ov002_0224a92c
+        .word Ov002_ListCardsForSameAttributeGraveMonsters
         .byte 0x87, 0x14, 0x00, 0x00
-        .word func_ov002_0224a92c
+        .word Ov002_ListCardsForSameAttributeGraveMonsters
         .byte 0x88, 0x14, 0x00, 0x00
-        .word func_ov002_02249aa0
+        .word Ov002_ListCardsForOwnGraveRevival
         .byte 0x8b, 0x14, 0x00, 0x00
-        .word func_ov002_0224a9d8
+        .word Ov002_ListCardsForGraveStatusTwo
         .byte 0x90, 0x14, 0x00, 0x00
         .word Ov002_ListCardsForSkullLair
         .byte 0x9c, 0x14, 0x00, 0x00
-        .word func_ov002_022490e0
+        .word Ov002_ListCardsForHandOrFieldFusion
         .byte 0x9e, 0x14, 0x00, 0x00
         .word Ov002_ListCardsForMiracleDig
         .byte 0xa7, 0x14, 0x00, 0x00
@@ -419,55 +419,55 @@ data_ov002_022cac38:
         .byte 0xb3, 0x14, 0x00, 0x00
         .word Ov002_ListCardsForDramaticRescue
         .byte 0xba, 0x14, 0x00, 0x00
-        .word func_ov002_022498c8
+        .word Ov002_ListCardsForDeckSummonByExactId
         .byte 0xc1, 0x14, 0x00, 0x00
         .word Ov002_ListCardsForThePuppetMagicOfDarkRuler
         .byte 0xc2, 0x14, 0x00, 0x00
-        .word func_ov002_02249228
+        .word Ov002_ListCardsForOpponentGraveMonsters
         .byte 0xc4, 0x14, 0x00, 0x00
-        .word func_ov002_0224afc8
+        .word Ov002_ListCardsForDeckWarriorsUpToLevelFour
         .byte 0xc6, 0x14, 0x00, 0x00
-        .word func_ov002_0224af34
+        .word Ov002_ListCardsForHandSummonUpToLevelFour
         .byte 0xd0, 0x14, 0x00, 0x00
-        .word func_ov002_0224afc8
+        .word Ov002_ListCardsForDeckWarriorsUpToLevelFour
         .byte 0xd2, 0x14, 0x00, 0x00
         .word Ov002_ListCardsForTheWarriorReturningAlive
         .byte 0xd7, 0x14, 0x00, 0x00
-        .word func_ov002_0224b0f8
+        .word Ov002_ListCardsForSameTypeHandCost
         .byte 0xdd, 0x14, 0x00, 0x00
-        .word func_ov002_022498c8
+        .word Ov002_ListCardsForDeckSummonByExactId
         .byte 0xe7, 0x14, 0x00, 0x00
-        .word func_ov002_0224b468
+        .word Ov002_ListCardsForEntireOpponentGrave
         .byte 0xea, 0x14, 0x00, 0x00
-        .word func_ov002_02248c00
+        .word Ov002_ListCardsForGraveSpellRecovery
         .byte 0xee, 0x14, 0x00, 0x00
-        .word func_ov002_0224b860
+        .word Ov002_ListCardsForDeckSpells
         .byte 0xef, 0x14, 0x00, 0x00
-        .word func_ov002_0224b194
+        .word Ov002_ListCardsForEntireOwnGrave
         .byte 0xf6, 0x14, 0x00, 0x00
         .word Ov002_ListCardsForAgido
         .byte 0xf7, 0x14, 0x00, 0x00
-        .word func_ov002_0224b2c8
+        .word Ov002_ListCardsForNormalGraveRevival
         .byte 0xfd, 0x14, 0x00, 0x00
-        .word func_ov002_0224b37c
+        .word Ov002_ListCardsForOwnDeckTop
         .byte 0x07, 0x15, 0x00, 0x00
-        .word func_ov002_0224b3b4
+        .word Ov002_ListCardsForPairedExtraDeckSummon
         .byte 0x08, 0x15, 0x00, 0x00
-        .word func_ov002_0224b3b4
+        .word Ov002_ListCardsForPairedExtraDeckSummon
         .byte 0x15, 0x15, 0x00, 0x00
-        .word func_ov002_0224b468
+        .word Ov002_ListCardsForEntireOpponentGrave
         .byte 0x1e, 0x15, 0x00, 0x00
         .word Ov002_ListCardsForLastTurn
         .byte 0x22, 0x15, 0x00, 0x00
-        .word func_ov002_0224b5a4
+        .word Ov002_ListCardsForDeclaredDeckKind
         .byte 0x29, 0x15, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0x2f, 0x15, 0x00, 0x00
         .word Ov002_ListCardsForPyramidTurtle
         .byte 0x31, 0x15, 0x00, 0x00
-        .word func_ov002_0224b860
+        .word Ov002_ListCardsForDeckSpells
         .byte 0x34, 0x15, 0x00, 0x00
-        .word func_ov002_0224baf0
+        .word Ov002_ListCardsForSameTypeGraveRevival
         .byte 0x36, 0x15, 0x00, 0x00
         .word Ov002_ListCardsForBookOfLife
         .byte 0x3b, 0x15, 0x00, 0x00
@@ -475,89 +475,89 @@ data_ov002_022cac38:
         .byte 0x62, 0x15, 0x00, 0x00
         .word Ov002_ListCardsForToonTableOfContents
         .byte 0x6a, 0x15, 0x00, 0x00
-        .word func_ov002_0224baf0
+        .word Ov002_ListCardsForSameTypeGraveRevival
         .byte 0x6d, 0x15, 0x00, 0x00
         .word func_ov002_0224bba0
         .byte 0x72, 0x15, 0x00, 0x00
         .word Ov002_ListCardsForHiddenSoldiers
         .byte 0x79, 0x15, 0x00, 0x00
-        .word func_ov002_0224bcec
+        .word Ov002_ListCardsForLevelFourHandSummon
         .byte 0x7a, 0x15, 0x00, 0x00
-        .word func_ov002_0224bd68
+        .word Ov002_ListCardsForSameNameDeckSummon
         .byte 0x85, 0x15, 0x00, 0x00
-        .word func_ov002_0224be54
+        .word Ov002_ListCardsForGravekeepersUpTo1500Atk
         .byte 0x8b, 0x15, 0x00, 0x00
-        .word func_ov002_0224c1bc
+        .word Ov002_ListCardsForGravekeeperRevival
         .byte 0x90, 0x15, 0x00, 0x00
         .word Ov002_ListCardsForACatOfIllOmen
         .byte 0x93, 0x15, 0x00, 0x00
-        .word func_ov002_0224c078
+        .word Ov002_ListCardsForDeckFieldSpells
         .byte 0x9c, 0x15, 0x00, 0x00
-        .word func_ov002_0224bfd0
+        .word Ov002_ListCardsForDeckExceptMarkedParasite
         .byte 0xa1, 0x15, 0x00, 0x00
-        .word func_ov002_0224c078
+        .word Ov002_ListCardsForDeckFieldSpells
         .byte 0xa3, 0x15, 0x00, 0x00
         .word Ov002_ListCardsForMetamorphosis
         .byte 0xac, 0x15, 0x00, 0x00
-        .word func_ov002_0224c1bc
+        .word Ov002_ListCardsForGravekeeperRevival
         .byte 0xb5, 0x15, 0x00, 0x00
         .word Ov002_ListCardsForRopeOfSpirit
         .byte 0xb6, 0x15, 0x00, 0x00
-        .word func_ov002_022498c8
+        .word Ov002_ListCardsForDeckSummonByExactId
         .byte 0xb9, 0x15, 0x00, 0x00
         .word func_ov002_0224c358
         .byte 0xbc, 0x15, 0x00, 0x00
-        .word func_ov002_0224a92c
+        .word Ov002_ListCardsForSameAttributeGraveMonsters
         .byte 0xd0, 0x15, 0x00, 0x00
-        .word func_ov002_0224a2e8
+        .word Ov002_ListCardsForNamedHandSummon
         .byte 0xd4, 0x15, 0x00, 0x00
-        .word func_ov002_0224a2e8
+        .word Ov002_ListCardsForNamedHandSummon
         .byte 0xdd, 0x15, 0x00, 0x00
-        .word func_ov002_0224b468
+        .word Ov002_ListCardsForEntireOpponentGrave
         .byte 0xe0, 0x15, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0xe2, 0x15, 0x00, 0x00
         .word Ov002_ListCardsForFrontlineBase
         .byte 0xe6, 0x15, 0x00, 0x00
-        .word func_ov002_0224c494
+        .word Ov002_ListCardsForOpponentGraveRevival
         .byte 0xed, 0x15, 0x00, 0x00
         .word Ov002_ListCardsForTributeDoll
         .byte 0x10, 0x16, 0x00, 0x00
-        .word func_ov002_0224c5b4
+        .word Ov002_ListCardsForNamedDeckGraveOrHandSummon
         .byte 0x11, 0x16, 0x00, 0x00
-        .word func_ov002_0224c5b4
+        .word Ov002_ListCardsForNamedDeckGraveOrHandSummon
         .byte 0x12, 0x16, 0x00, 0x00
         .word Ov002_ListCardsForApprenticeMagician
         .byte 0x16, 0x16, 0x00, 0x00
-        .word func_ov002_0224c898
+        .word Ov002_ListCardsForGraveSpellsForOpponentPick
         .byte 0x19, 0x16, 0x00, 0x00
         .word Ov002_ListCardsForMagicalScientist
         .byte 0x26, 0x16, 0x00, 0x00
-        .word func_ov002_02248ad8
+        .word Ov002_ListCardsForNamedDeckSearch
         .byte 0x28, 0x16, 0x00, 0x00
-        .word func_ov002_0224cb6c
+        .word Ov002_ListCardsForOpponentDeckTop
         .byte 0x29, 0x16, 0x00, 0x00
         .word Ov002_ListCardsForEmblemOfDragonDestroyer
         .byte 0x2c, 0x16, 0x00, 0x00
-        .word func_ov002_0224cb14
+        .word Ov002_ListCardsForTopThreeDeckCards
         .byte 0x30, 0x16, 0x00, 0x00
-        .word func_ov002_02248c00
+        .word Ov002_ListCardsForGraveSpellRecovery
         .byte 0x31, 0x16, 0x00, 0x00
-        .word func_ov002_02248d64
+        .word Ov002_ListCardsForEitherNamedGraveSummon
         .byte 0x38, 0x16, 0x00, 0x00
-        .word func_ov002_02248c00
+        .word Ov002_ListCardsForGraveSpellRecovery
         .byte 0x42, 0x16, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0x47, 0x16, 0x00, 0x00
         .word func_ov002_0224d7cc
         .byte 0x4a, 0x16, 0x00, 0x00
-        .word func_ov002_0224d850
+        .word Ov002_ListCardsForGraveEquipsForSlot
         .byte 0x56, 0x16, 0x00, 0x00
-        .word func_ov002_0224cb6c
+        .word Ov002_ListCardsForOpponentDeckTop
         .byte 0x5a, 0x16, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0x5b, 0x16, 0x00, 0x00
-        .word func_ov002_0224a2e8
+        .word Ov002_ListCardsForNamedHandSummon
         .byte 0x64, 0x16, 0x00, 0x00
         .word Ov002_ListCardsForFairyOfTheSpring
         .byte 0x6b, 0x16, 0x00, 0x00
@@ -565,9 +565,9 @@ data_ov002_022cac38:
         .byte 0x78, 0x16, 0x00, 0x00
         .word Ov002_ListCardsForMagicalDimension
         .byte 0x7d, 0x16, 0x00, 0x00
-        .word func_ov002_0224c5b4
+        .word Ov002_ListCardsForNamedDeckGraveOrHandSummon
         .byte 0x7e, 0x16, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0x86, 0x16, 0x00, 0x00
         .word Ov002_ListCardsForDarkScorpionMeanaeTheThorn
         .byte 0x89, 0x16, 0x00, 0x00
@@ -579,73 +579,73 @@ data_ov002_022cac38:
         .byte 0xa8, 0x16, 0x00, 0x00
         .word Ov002_ListCardsForRayOfHope
         .byte 0xb9, 0x16, 0x00, 0x00
-        .word func_ov002_0224a92c
+        .word Ov002_ListCardsForSameAttributeGraveMonsters
         .byte 0xbc, 0x16, 0x00, 0x00
-        .word func_ov002_0224d850
+        .word Ov002_ListCardsForGraveEquipsForSlot
         .byte 0xc0, 0x16, 0x00, 0x00
-        .word func_ov002_0224a92c
+        .word Ov002_ListCardsForSameAttributeGraveMonsters
         .byte 0xc1, 0x16, 0x00, 0x00
-        .word func_ov002_0224d0b4
+        .word Ov002_ListCardsForNormalHandMonsters
         .byte 0xc2, 0x16, 0x00, 0x00
-        .word func_ov002_0224d108
+        .word Ov002_ListCardsForMonstersInBothGraves
         .byte 0xc4, 0x16, 0x00, 0x00
-        .word func_ov002_0224d204
+        .word Ov002_ListCardsForOwnGraveSpells
         .byte 0xc5, 0x16, 0x00, 0x00
-        .word func_ov002_0224a92c
+        .word Ov002_ListCardsForSameAttributeGraveMonsters
         .byte 0xc6, 0x16, 0x00, 0x00
-        .word func_ov002_0224a92c
+        .word Ov002_ListCardsForSameAttributeGraveMonsters
         .byte 0xc7, 0x16, 0x00, 0x00
-        .word func_ov002_0224a92c
+        .word Ov002_ListCardsForSameAttributeGraveMonsters
         .byte 0xc8, 0x16, 0x00, 0x00
-        .word func_ov002_0224a92c
+        .word Ov002_ListCardsForSameAttributeGraveMonsters
         .byte 0xc9, 0x16, 0x00, 0x00
-        .word func_ov002_0224d28c
+        .word Ov002_ListCardsForLightOrDarkGraveCost
         .byte 0xcb, 0x16, 0x00, 0x00
-        .word func_ov002_0224d28c
+        .word Ov002_ListCardsForLightOrDarkGraveCost
         .byte 0xd5, 0x16, 0x00, 0x00
         .word Ov002_ListCardsForRecycle
         .byte 0xd6, 0x16, 0x00, 0x00
         .word Ov002_ListCardsForPrimalSeed
         .byte 0xd8, 0x16, 0x00, 0x00
-        .word func_ov002_0224d428
+        .word Ov002_ListCardsForVisibleRemovedSummons
         .byte 0xe4, 0x16, 0x00, 0x00
-        .word func_ov002_0224d28c
+        .word Ov002_ListCardsForLightOrDarkGraveCost
         .byte 0xf6, 0x16, 0x00, 0x00
-        .word func_ov002_02248e78
+        .word Ov002_ListCardsForSameTypeHandSummon
         .byte 0xf8, 0x16, 0x00, 0x00
-        .word func_ov002_02248c00
+        .word Ov002_ListCardsForGraveSpellRecovery
         .byte 0xfd, 0x16, 0x00, 0x00
-        .word func_ov002_0224a2e8
+        .word Ov002_ListCardsForNamedHandSummon
         .byte 0x0c, 0x17, 0x00, 0x00
         .word Ov002_ListCardsForManjuOfTheTenThousandHands
         .byte 0x12, 0x17, 0x00, 0x00
-        .word func_ov002_0224d428
+        .word Ov002_ListCardsForVisibleRemovedSummons
         .byte 0x13, 0x17, 0x00, 0x00
-        .word func_ov002_0224c5b4
+        .word Ov002_ListCardsForNamedDeckGraveOrHandSummon
         .byte 0x14, 0x17, 0x00, 0x00
         .word Ov002_ListCardsForSalvage
         .byte 0x15, 0x17, 0x00, 0x00
-        .word func_ov002_0224d630
+        .word Ov002_ListCardsForDinosaurHandSummon
         .byte 0x17, 0x17, 0x00, 0x00
         .word Ov002_ListCardsForJadeInsectWhistle
         .byte 0x27, 0x17, 0x00, 0x00
-        .word func_ov002_0224d730
+        .word Ov002_ListCardsForSameAttributeHandCost
         .byte 0x41, 0x17, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0x45, 0x17, 0x00, 0x00
-        .word func_ov002_0224d850
+        .word Ov002_ListCardsForGraveEquipsForSlot
         .byte 0x46, 0x17, 0x00, 0x00
-        .word func_ov002_0224b5a4
+        .word Ov002_ListCardsForDeclaredDeckKind
         .byte 0x48, 0x17, 0x00, 0x00
-        .word func_ov002_0224d994
+        .word Ov002_ListCardsForPotOfGreedHandCost
         .byte 0x54, 0x17, 0x00, 0x00
-        .word func_ov002_0224d730
+        .word Ov002_ListCardsForSameAttributeHandCost
         .byte 0x58, 0x17, 0x00, 0x00
-        .word func_ov002_0224daac
+        .word Ov002_ListCardsForLightMonsterHandCost
         .byte 0x5c, 0x17, 0x00, 0x00
         .word Ov002_ListCardsForMonsterGate
         .byte 0x64, 0x17, 0x00, 0x00
-        .word func_ov002_0224daac
+        .word Ov002_ListCardsForLightMonsterHandCost
         .byte 0x68, 0x17, 0x00, 0x00
         .word Ov002_ListCardsForNinjitsuArtOfTransformation
         .byte 0x69, 0x17, 0x00, 0x00
@@ -653,13 +653,13 @@ data_ov002_022cac38:
         .byte 0x88, 0x17, 0x00, 0x00
         .word Ov002_ListCardsForSpiritOfThePharaoh
         .byte 0x8a, 0x17, 0x00, 0x00
-        .word func_ov002_022482c4
+        .word Ov002_ListCardsForGraveTraps
         .byte 0x8c, 0x17, 0x00, 0x00
         .word func_ov002_0224de90
         .byte 0x95, 0x17, 0x00, 0x00
-        .word func_ov002_0224df30
+        .word Ov002_ListCardsForNormalRevivalUpToLevelThree
         .byte 0x96, 0x17, 0x00, 0x00
-        .word func_ov002_0224dff4
+        .word Ov002_ListCardsForDeckNormalsUpToLevelThree
         .byte 0x9a, 0x17, 0x00, 0x00
         .word Ov002_ListCardsForNightAssailant
         .byte 0xa2, 0x17, 0x00, 0x00
@@ -669,43 +669,43 @@ data_ov002_022cac38:
         .byte 0xb2, 0x17, 0x00, 0x00
         .word Ov002_ListCardsForHumanWaveTactics
         .byte 0xb7, 0x17, 0x00, 0x00
-        .word func_ov002_0224b2c8
+        .word Ov002_ListCardsForNormalGraveRevival
         .byte 0xbe, 0x17, 0x00, 0x00
-        .word func_ov002_0224d428
+        .word Ov002_ListCardsForVisibleRemovedSummons
         .byte 0xc3, 0x17, 0x00, 0x00
-        .word func_ov002_0224bcec
+        .word Ov002_ListCardsForLevelFourHandSummon
         .byte 0xc5, 0x17, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0xc9, 0x17, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0xd1, 0x17, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0xd2, 0x17, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0xd3, 0x17, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0xd5, 0x17, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0xd7, 0x17, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0xd8, 0x17, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0xd9, 0x17, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0xda, 0x17, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0xdd, 0x17, 0x00, 0x00
-        .word func_ov002_0224a2e8
+        .word Ov002_ListCardsForNamedHandSummon
         .byte 0xe5, 0x17, 0x00, 0x00
-        .word func_ov002_0224e2a8
+        .word Ov002_ListCardsForTypeSummonUpTo1500Atk
         .byte 0xe6, 0x17, 0x00, 0x00
-        .word func_ov002_0224e2a8
+        .word Ov002_ListCardsForTypeSummonUpTo1500Atk
         .byte 0xf1, 0x17, 0x00, 0x00
         .word Ov002_ListCardsForDarkFactoryOfMassProduction
         .byte 0xf4, 0x17, 0x00, 0x00
         .word Ov002_ListCardsForAbyssalDesignator
         .byte 0xf5, 0x17, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0xf7, 0x17, 0x00, 0x00
         .word Ov002_ListCardsForTheGraveyardInTheFourthDimension
         .byte 0xf8, 0x17, 0x00, 0x00
@@ -713,59 +713,59 @@ data_ov002_022cac38:
         .byte 0xf9, 0x17, 0x00, 0x00
         .word Ov002_ListCardsForBigWaveSmallWave
         .byte 0x07, 0x18, 0x00, 0x00
-        .word func_ov002_02248ad8
+        .word Ov002_ListCardsForNamedDeckSearch
         .byte 0x0b, 0x18, 0x00, 0x00
-        .word func_ov002_02248ad8
+        .word Ov002_ListCardsForNamedDeckSearch
         .byte 0x0c, 0x18, 0x00, 0x00
-        .word func_ov002_02248ad8
+        .word Ov002_ListCardsForNamedDeckSearch
         .byte 0x11, 0x18, 0x00, 0x00
-        .word func_ov002_0224bfd0
+        .word Ov002_ListCardsForDeckExceptMarkedParasite
         .byte 0x12, 0x18, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0x14, 0x18, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0x17, 0x18, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0x18, 0x18, 0x00, 0x00
         .word Ov002_ListCardsForMagiciansCircle
         .byte 0x20, 0x18, 0x00, 0x00
-        .word func_ov002_02249aa0
+        .word Ov002_ListCardsForOwnGraveRevival
         .byte 0x21, 0x18, 0x00, 0x00
-        .word func_ov002_0224a2e8
+        .word Ov002_ListCardsForNamedHandSummon
         .byte 0x22, 0x18, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0x3c, 0x18, 0x00, 0x00
-        .word func_ov002_02249228
+        .word Ov002_ListCardsForOpponentGraveMonsters
         .byte 0x3d, 0x18, 0x00, 0x00
-        .word func_ov002_0224e814
+        .word Ov002_ListCardsForNamedGraveGroupSummon
         .byte 0x45, 0x18, 0x00, 0x00
         .word Ov002_ListCardsForMonsterReincarnation
         .byte 0x47, 0x18, 0x00, 0x00
         .word Ov002_ListCardsForLightenTheLoad
         .byte 0x4c, 0x18, 0x00, 0x00
-        .word func_ov002_0224cb14
+        .word Ov002_ListCardsForTopThreeDeckCards
         .byte 0x5d, 0x18, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0x5e, 0x18, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0x64, 0x18, 0x00, 0x00
         .word func_ov002_0224e9cc
         .byte 0x67, 0x18, 0x00, 0x00
-        .word func_ov002_022498c8
+        .word Ov002_ListCardsForDeckSummonByExactId
         .byte 0x70, 0x18, 0x00, 0x00
-        .word func_ov002_0224ea54
+        .word Ov002_ListCardsForSameAttributeTributeFusion
         .byte 0x71, 0x18, 0x00, 0x00
-        .word func_ov002_0224ea54
+        .word Ov002_ListCardsForSameAttributeTributeFusion
         .byte 0x72, 0x18, 0x00, 0x00
-        .word func_ov002_0224ea54
+        .word Ov002_ListCardsForSameAttributeTributeFusion
         .byte 0x76, 0x18, 0x00, 0x00
         .word func_ov002_0224eca4
         .byte 0x79, 0x18, 0x00, 0x00
-        .word func_ov002_02249074
+        .word Ov002_ListCardsForDragonHandSummon
         .byte 0x7a, 0x18, 0x00, 0x00
-        .word func_ov002_0224ed60
+        .word Ov002_ListCardsForGraveToDeckTop
         .byte 0x7e, 0x18, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0x7f, 0x18, 0x00, 0x00
         .word Ov002_ListCardsForCentrifugalField
         .byte 0x80, 0x18, 0x00, 0x00
@@ -777,17 +777,17 @@ data_ov002_022cac38:
         .byte 0x95, 0x18, 0x00, 0x00
         .word Ov002_ListCardsForVampireGenesis
         .byte 0x9a, 0x18, 0x00, 0x00
-        .word func_ov002_0224a2e8
+        .word Ov002_ListCardsForNamedHandSummon
         .byte 0x9e, 0x18, 0x00, 0x00
-        .word func_ov002_0224f288
+        .word Ov002_ListCardsForOtherHandGroupMember
         .byte 0x9f, 0x18, 0x00, 0x00
-        .word func_ov002_02248ad8
+        .word Ov002_ListCardsForNamedDeckSearch
         .byte 0xa3, 0x18, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0xb4, 0x18, 0x00, 0x00
-        .word func_ov002_0224a498
+        .word Ov002_ListCardsForSameTypeGraveCards
         .byte 0xc5, 0x18, 0x00, 0x00
-        .word func_ov002_0224f2fc
+        .word Ov002_ListCardsForOtherGraveSkullServants
         .byte 0xcb, 0x18, 0x00, 0x00
         .word Ov002_ListCardsForDoubleAttack
         .byte 0xcc, 0x18, 0x00, 0x00
@@ -799,9 +799,9 @@ data_ov002_022cac38:
         .byte 0xda, 0x18, 0x00, 0x00
         .word Ov002_ListCardsForRockBombardment
         .byte 0xe0, 0x18, 0x00, 0x00
-        .word func_ov002_0224a92c
+        .word Ov002_ListCardsForSameAttributeGraveMonsters
         .byte 0xf4, 0x18, 0x00, 0x00
-        .word func_ov002_0224e2a8
+        .word Ov002_ListCardsForTypeSummonUpTo1500Atk
         .byte 0xf7, 0x18, 0x00, 0x00
         .word Ov002_ListCardsForWroughtweiler
         .byte 0xf8, 0x18, 0x00, 0x00
@@ -809,23 +809,23 @@ data_ov002_022cac38:
         .byte 0xfe, 0x18, 0x00, 0x00
         .word Ov002_ListCardsForPowerBond
         .byte 0x00, 0x19, 0x00, 0x00
-        .word func_ov002_0224f8d8
+        .word Ov002_ListCardsForLevelFourDeckSummon
         .byte 0x07, 0x19, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0x08, 0x19, 0x00, 0x00
         .word Ov002_ListCardsForBubbleShuffle
         .byte 0x0a, 0x19, 0x00, 0x00
-        .word func_ov002_02249aa0
+        .word Ov002_ListCardsForOwnGraveRevival
         .byte 0x18, 0x19, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0x19, 0x19, 0x00, 0x00
-        .word func_ov002_02248ad8
+        .word Ov002_ListCardsForNamedDeckSearch
         .byte 0x1e, 0x19, 0x00, 0x00
-        .word func_ov002_0224d428
+        .word Ov002_ListCardsForVisibleRemovedSummons
         .byte 0x1f, 0x19, 0x00, 0x00
         .word Ov002_ListCardsForFusionRecovery
         .byte 0x20, 0x19, 0x00, 0x00
-        .word func_ov002_0224fa70
+        .word Ov002_ListCardsForHeroFusionAndMaterials
         .byte 0x21, 0x19, 0x00, 0x00
         .word Ov002_ListCardsForDragonsMirror
         .byte 0x27, 0x19, 0x00, 0x00
@@ -833,27 +833,27 @@ data_ov002_022cac38:
         .byte 0x2b, 0x19, 0x00, 0x00
         .word Ov002_ListCardsForARivalAppears
         .byte 0x35, 0x19, 0x00, 0x00
-        .word func_ov002_0224fe40
+        .word Ov002_ListCardsForActivatableGraveTraps
         .byte 0x38, 0x19, 0x00, 0x00
-        .word func_ov002_0224ff5c
+        .word Ov002_ListCardsForGraveEquipsForWarriors
         .byte 0x39, 0x19, 0x00, 0x00
-        .word func_ov002_0225014c
+        .word Ov002_ListCardsForTypeAndAttribute1500AtkMax
         .byte 0x3a, 0x19, 0x00, 0x00
         .word Ov002_ListCardsForDivineSwordPhoenixBlade
         .byte 0x44, 0x19, 0x00, 0x00
         .word Ov002_ListCardsForLevelModulation
         .byte 0x4f, 0x19, 0x00, 0x00
-        .word func_ov002_022498c8
+        .word Ov002_ListCardsForDeckSummonByExactId
         .byte 0x51, 0x19, 0x00, 0x00
         .word Ov002_ListCardsForWaterDragon
         .byte 0x5c, 0x19, 0x00, 0x00
-        .word func_ov002_0224c5b4
+        .word Ov002_ListCardsForNamedDeckGraveOrHandSummon
         .byte 0x6a, 0x19, 0x00, 0x00
         .word func_ov002_02250458
         .byte 0x6f, 0x19, 0x00, 0x00
         .word Ov002_ListCardsForPotOfAvarice
         .byte 0x71, 0x19, 0x00, 0x00
-        .word func_ov002_02249e80
+        .word Ov002_ListCardsForRevivableFusionMaterials
         .byte 0x72, 0x19, 0x00, 0x00
         .word func_ov002_02250588
         .byte 0x73, 0x19, 0x00, 0x00
@@ -861,7 +861,7 @@ data_ov002_022cac38:
         .byte 0x74, 0x19, 0x00, 0x00
         .word func_ov002_022506d8
         .byte 0x78, 0x19, 0x00, 0x00
-        .word func_ov002_0224bd68
+        .word Ov002_ListCardsForSameNameDeckSummon
         .byte 0x79, 0x19, 0x00, 0x00
         .word Ov002_ListCardsForRollOut
         .byte 0x7c, 0x19, 0x00, 0x00
@@ -871,11 +871,11 @@ data_ov002_022cac38:
         .byte 0x8e, 0x19, 0x00, 0x00
         .word Ov002_ListCardsForInfernoRecklessSummon
         .byte 0x90, 0x19, 0x00, 0x00
-        .word func_ov002_02249aa0
+        .word Ov002_ListCardsForOwnGraveRevival
         .byte 0x96, 0x19, 0x00, 0x00
         .word Ov002_ListCardsForWhiteHornsD
         .byte 0xa7, 0x19, 0x00, 0x00
-        .word func_ov002_022498c8
+        .word Ov002_ListCardsForDeckSummonByExactId
         .byte 0xac, 0x19, 0x00, 0x00
         .word Ov002_ListCardsForMagnetCircleLV2
         .byte 0xad, 0x19, 0x00, 0x00
@@ -883,37 +883,37 @@ data_ov002_022cac38:
         .byte 0xae, 0x19, 0x00, 0x00
         .word Ov002_ListCardsForAncientGearDrill
         .byte 0xb1, 0x19, 0x00, 0x00
-        .word func_ov002_0224c5b4
+        .word Ov002_ListCardsForNamedDeckGraveOrHandSummon
         .byte 0xb5, 0x19, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0xb6, 0x19, 0x00, 0x00
         .word Ov002_ListCardsForDamageCondenser
         .byte 0xc0, 0x19, 0x00, 0x00
-        .word func_ov002_0224b468
+        .word Ov002_ListCardsForEntireOpponentGrave
         .byte 0xc5, 0x19, 0x00, 0x00
-        .word func_ov002_022511bc
+        .word Ov002_ListCardsForSameTypeSearchUpTo1500Atk
         .byte 0xca, 0x19, 0x00, 0x00
-        .word func_ov002_0224a498
+        .word Ov002_ListCardsForSameTypeGraveCards
         .byte 0xd7, 0x19, 0x00, 0x00
         .word Ov002_ListCardsForSymbolOfHeritage
         .byte 0xd8, 0x19, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0xdc, 0x19, 0x00, 0x00
-        .word func_ov002_0225139c
+        .word Ov002_ListCardsForSameNameDeckOrExtra
         .byte 0xdd, 0x19, 0x00, 0x00
-        .word func_ov002_0225139c
+        .word Ov002_ListCardsForSameNameDeckOrExtra
         .byte 0xec, 0x19, 0x00, 0x00
-        .word func_ov002_022514c8
+        .word Ov002_ListCardsForKuribohOrWingedKuriboh
         .byte 0xf4, 0x19, 0x00, 0x00
-        .word func_ov002_0224c494
+        .word Ov002_ListCardsForOpponentGraveRevival
         .byte 0x03, 0x1a, 0x00, 0x00
         .word Ov002_ListCardsForDestinyHeroCaptainTenacious
         .byte 0x05, 0x1a, 0x00, 0x00
         .word Ov002_ListCardsForDestinyHeroDreadmaster
         .byte 0x0c, 0x1a, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0x10, 0x1a, 0x00, 0x00
-        .word func_ov002_022516d8
+        .word Ov002_ListCardsForDeckElementalHeroes
         .byte 0x12, 0x1a, 0x00, 0x00
         .word Ov002_ListCardsForOOversoul
         .byte 0x13, 0x1a, 0x00, 0x00
@@ -923,27 +923,27 @@ data_ov002_022cac38:
         .byte 0x17, 0x1a, 0x00, 0x00
         .word Ov002_ListCardsForDestinySignal
         .byte 0x1a, 0x1a, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0x24, 0x1a, 0x00, 0x00
         .word func_ov002_02251ac8
         .byte 0x25, 0x1a, 0x00, 0x00
         .word func_ov002_02251ac8
         .byte 0x26, 0x1a, 0x00, 0x00
-        .word func_ov002_02251b54
+        .word Ov002_ListCardsForVisibleRemovedSameType
         .byte 0x2b, 0x1a, 0x00, 0x00
-        .word func_ov002_02251c18
+        .word Ov002_ListCardsForSameAttributeHandSummon
         .byte 0x2c, 0x1a, 0x00, 0x00
-        .word func_ov002_02251c18
+        .word Ov002_ListCardsForSameAttributeHandSummon
         .byte 0x2d, 0x1a, 0x00, 0x00
-        .word func_ov002_02251c18
+        .word Ov002_ListCardsForSameAttributeHandSummon
         .byte 0x2e, 0x1a, 0x00, 0x00
-        .word func_ov002_02251c18
+        .word Ov002_ListCardsForSameAttributeHandSummon
         .byte 0x31, 0x1a, 0x00, 0x00
         .word Ov002_ListCardsForCelestialTransformation
         .byte 0x36, 0x1a, 0x00, 0x00
         .word Ov002_ListCardsForMiraculousDescent
         .byte 0x42, 0x1a, 0x00, 0x00
-        .word func_ov002_0224e814
+        .word Ov002_ListCardsForNamedGraveGroupSummon
         .byte 0x5c, 0x1a, 0x00, 0x00
         .word Ov002_ListCardsForVehicroidConnectionZone
         .byte 0x5d, 0x1a, 0x00, 0x00
@@ -957,9 +957,9 @@ data_ov002_022cac38:
         .byte 0x6b, 0x1a, 0x00, 0x00
         .word Ov002_ListCardsForDestinyMirage
         .byte 0x6c, 0x1a, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0x76, 0x1a, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0x7b, 0x1a, 0x00, 0x00
         .word Ov002_ListCardsForFakeHero
         .byte 0x7c, 0x1a, 0x00, 0x00
@@ -983,33 +983,33 @@ data_ov002_022cac38:
         .byte 0x9b, 0x1a, 0x00, 0x00
         .word Ov002_ListCardsForFossilExcavation
         .byte 0xa1, 0x1a, 0x00, 0x00
-        .word func_ov002_0224d630
+        .word Ov002_ListCardsForDinosaurHandSummon
         .byte 0xa2, 0x1a, 0x00, 0x00
         .word Ov002_ListCardsForSurvivalInstinct
         .byte 0xa9, 0x1a, 0x00, 0x00
         .word Ov002_ListCardsForSeismicShockwave
         .byte 0xae, 0x1a, 0x00, 0x00
-        .word func_ov002_02252b20
+        .word Ov002_ListCardsForGraveDragonsUpToLevelThree
         .byte 0xaf, 0x1a, 0x00, 0x00
-        .word func_ov002_02252b20
+        .word Ov002_ListCardsForGraveDragonsUpToLevelThree
         .byte 0xb0, 0x1a, 0x00, 0x00
-        .word func_ov002_02252b20
+        .word Ov002_ListCardsForGraveDragonsUpToLevelThree
         .byte 0xb1, 0x1a, 0x00, 0x00
         .word Ov002_ListCardsForCyberdarkDragon
         .byte 0xd6, 0x1a, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0xd7, 0x1a, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0xdc, 0x1a, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0xdd, 0x1a, 0x00, 0x00
-        .word func_ov002_022483a4
+        .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0xf4, 0x1a, 0x00, 0x00
         .word Ov002_ListCardsForRitualForegone
         .byte 0xf5, 0x1a, 0x00, 0x00
         .word Ov002_ListCardsForInstantFusion
         .byte 0xf9, 0x1a, 0x00, 0x00
-        .word func_ov002_02249180
+        .word Ov002_ListCardsForRevivalFromEitherGrave
         .byte 0xfb, 0x1a, 0x00, 0x00
         .word Ov002_ListCardsForLevelDown
         .byte 0x17, 0x1b, 0x00, 0x00
@@ -1017,27 +1017,27 @@ data_ov002_022cac38:
         .byte 0x1d, 0x1b, 0x00, 0x00
         .word Ov002_ListCardsForBurialFromADifferentDimension
         .byte 0x1f, 0x1b, 0x00, 0x00
-        .word func_ov002_022516d8
+        .word Ov002_ListCardsForDeckElementalHeroes
         .byte 0x22, 0x1b, 0x00, 0x00
         .word Ov002_ListCardsForReturnSoul
         .byte 0x25, 0x1b, 0x00, 0x00
-        .word func_ov002_022498c8
+        .word Ov002_ListCardsForDeckSummonByExactId
         .byte 0x26, 0x1b, 0x00, 0x00
         .word Ov002_ListCardsForDestinyDraw
         .byte 0x27, 0x1b, 0x00, 0x00
         .word Ov002_ListCardsForOverDestiny
         .byte 0x44, 0x1b, 0x00, 0x00
-        .word func_ov002_0224b468
+        .word Ov002_ListCardsForEntireOpponentGrave
         .byte 0x53, 0x1b, 0x00, 0x00
-        .word func_ov002_0225321c
+        .word Ov002_ListCardsForNormalHandSummonLevelFiveUp
         .byte 0x62, 0x1b, 0x00, 0x00
-        .word func_ov002_0224ed60
+        .word Ov002_ListCardsForGraveToDeckTop
         .byte 0x65, 0x1b, 0x00, 0x00
-        .word func_ov002_0224b2c8
+        .word Ov002_ListCardsForNormalGraveRevival
         .byte 0xfe, 0xff, 0x00, 0x00
-        .word func_ov002_02259a64
+        .word Ov002_ListCardsForAvailableAreaActions
         .byte 0xff, 0xff, 0x00, 0x00
-        .word func_ov002_022532a8
+        .word Ov002_ListCardsForEntireSelectedArea
 
         .global gOv002_BattleSteps
 gOv002_BattleSteps:

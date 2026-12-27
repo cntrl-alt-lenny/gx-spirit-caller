@@ -1,7 +1,3 @@
-/* WCM_GetPhase: IRQ-bracketed null-checked load — return
- * `data->p ? data->p->f_2260 : 0` (offset = 0x2000 + 0x260).
- */
-
 #include <nitro/os_irq.h>
 
 typedef struct {

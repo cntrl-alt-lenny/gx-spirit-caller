@@ -1,29 +1,29 @@
 extern void *DwcMatch_GetWork(void);
-extern void func_02068ee0(int x);
-extern void func_02065dcc(void);
-extern void DwcMatch_SetState(int x);
-extern void func_0204543c(int a, int b, int c);
+extern void GsBrowser_FreeBrowser(int self);
+extern void GsNat_FreeNegotiations(void);
+extern void DwcMatch_SetState(int state);
+extern void Dwc_FreeMemory(int a, void *b, int c);
 extern void func_0204b2fc(void);
-extern int data_0219dbb0;
+extern void *data_0219dbb0;
 
 void func_0204f20c(void) {
-    int tmp;
+    void *tmp;
 
     if (DwcMatch_GetWork() == 0) {
         return;
     }
 
     if (*(int *)((char *)DwcMatch_GetWork() + 0xe4) != 0) {
-        func_02068ee0(*(int *)((char *)DwcMatch_GetWork() + 0xe4));
+        GsBrowser_FreeBrowser(*(int *)((char *)DwcMatch_GetWork() + 0xe4));
         *(int *)((char *)DwcMatch_GetWork() + 0xe4) = 0;
     }
 
-    func_02065dcc();
+    GsNat_FreeNegotiations();
     DwcMatch_SetState(0);
 
     tmp = data_0219dbb0;
     if (tmp != 0) {
-        func_0204543c(4, tmp, 0);
+        Dwc_FreeMemory(4, tmp, 0);
         data_0219dbb0 = 0;
     }
 

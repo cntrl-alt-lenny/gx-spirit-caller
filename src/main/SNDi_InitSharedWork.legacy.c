@@ -17,6 +17,7 @@ typedef struct {
 
 void SNDi_InitSharedWork(Table *t) {
     int i, j;
+
     t->b = 0;
     t->c = 0;
     t->d = 0;

@@ -1,5 +1,5 @@
 extern int DWC_CheckUserData(void *p);
-extern int DWC_CheckHasProfile(void *p);
+extern int DWC_CheckHasProfile(void *self);
 extern void func_02052c38(void *p);
 extern void func_02053158(void *p, int v);
 extern int func_02032748(void *self);

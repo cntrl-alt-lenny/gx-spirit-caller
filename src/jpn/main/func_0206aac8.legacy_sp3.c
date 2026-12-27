@@ -3,7 +3,7 @@
  * offset 0x84) via func_0206b408(p, p->arr[i]); then clear p->f480.
  * VERIFIED byte-exact under sp3: arr[255] sizing places f480 at 0x480 and
  * yields add r0,r5,r4,lsl#2; ldr [r0,#0x84]. */
-extern void func_0206b408(void *p, int v);
+extern void func_0206b408(void *self, int v);
 
 struct S {
     int  f0;

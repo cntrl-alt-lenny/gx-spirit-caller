@@ -3,7 +3,7 @@
  * func_ov002_021c1e10. */
 extern unsigned short data_ov002_022cf0c4[];
 extern unsigned short data_ov002_022cf0c2[];
-extern int func_ov002_021c1e10(void *self, int player, int idx);
+extern int func_ov002_021c1e10(void *card, int side, int slot);
 int Ov002_FitsSlotAcidTrapHole(void *self, int player, int idx) {
     if (idx >= 5)
         return 0;

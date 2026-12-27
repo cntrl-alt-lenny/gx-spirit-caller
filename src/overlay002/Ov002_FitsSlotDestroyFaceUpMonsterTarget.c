@@ -1,0 +1,23 @@
+#include "game/ov002_effect_steps.h"
+
+int Ov002_FitsSlotDestroyFaceUpMonsterTarget(Ov002Effect *effect, unsigned player, int slot) {
+    Ov002Slot *w;
+
+    if (slot >= MONSTER_SLOTS) {
+        return 0;
+    }
+    w = &SLOT(player, slot);
+    if (w->card.id == 0) {
+        return 0;
+    }
+    if (SLOT(player, slot).faceUp == 0) {
+        return 0;
+    }
+    if (func_ov002_021c1e44(effect, player, slot) != 0) {
+        return 0;
+    }
+    if (func_ov002_021c1ef0(effect, player, slot) == 0) {
+        return 0;
+    }
+    return func_ov002_021c2084(effect, player, slot, 1) != 0;
+}

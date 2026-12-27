@@ -1,23 +1,23 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_ai.h"
 
-struct Self { unsigned short f0; unsigned short b0 : 1; unsigned short mid : 14; unsigned short b15 : 1; };
+extern int Ov002_GetFittingSlotsInCurrentMode(int effect);
+extern int Ov002_AiPickSlotByScore(int player, unsigned int mask, int (*scoreSlot)(int, int));
+extern int Ov002_GetSlotBaseAttack(int, int);
+extern int Ov002_AiScoreByBaseAttack(int player, int slotIndex);
 
-extern int func_ov002_022575f0(int arg0);
-extern int func_ov002_0228c754(int arg0, unsigned int mask, int (*callback)(int, int));
-extern int Ov002_GetSlotBaseAttack(int a, int b);
-extern int func_ov002_0228da7c(int player, int idx);
-
-int Ov002_AiRepliesWithEdgeHammer(struct Self *self) {
+int Ov002_AiRepliesWithEdgeHammer(Ov002Effect *effect) {
     int mask;
-    int result;
-    self->b15 = 1;
-    mask = func_ov002_022575f0((int)self);
-    result = func_ov002_0228c754(1 - self->b0, mask, func_ov002_0228da7c);
-    self->b15 = 0;
-    if (result >= 0) {
-        int value = Ov002_GetSlotBaseAttack(1 - self->b0, result);
-        if (data_ov002_022cf08c.players[(1 - self->b0) & 1].lifePoints <= value)
+    int targetSlot;
+
+    effect->startOK = 1;
+    mask = Ov002_GetFittingSlotsInCurrentMode((int)effect);
+    targetSlot = Ov002_AiPickSlotByScore(1 - effect->player, mask, Ov002_AiScoreByBaseAttack);
+    effect->startOK = 0;
+    if (targetSlot >= 0) {
+        int baseAttack = Ov002_GetSlotBaseAttack(1 - effect->player, targetSlot);
+        if (DUEL.players[(1 - effect->player) & 1].lifePoints <= baseAttack) {
             return 1;
+        }
     }
     return 0;
 }

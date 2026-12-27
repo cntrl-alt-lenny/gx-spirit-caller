@@ -4,16 +4,16 @@ struct Self { u16 id; u16 side:1, slot:5, rest:10; u16 pad:6, value:9, tail:1; u
 struct Node;
 struct node;
 
-extern int func_ov002_0220e65c(void *x, int arg);
+extern int Ov002_ResolveDestroyTarget(void *effect, int arg);
 extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
 extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
-extern int func_ov002_02257564(int arg0, int arg1, int arg2);
+extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
 extern void Ov002_ChangeEquipTarget(int arg0, int arg1);
 int Ov002_ResolveCyberRaider(struct Self *self, int arg) {
     int packed;
     switch (self->state) {
     case 1:
-        return func_ov002_0220e65c(self, arg);
+        return Ov002_ResolveDestroyTarget(self, arg);
     case 2:
     {
         Ov002Slot *e = data_ov002_022cf08c.players[self->side & 1].slots;
@@ -22,7 +22,7 @@ int Ov002_ResolveCyberRaider(struct Self *self, int arg) {
             packed = Ov002_GetTargetSlot((struct node *)self, 0);
             int a = packed & 0xff;
             int b = ((u16)packed >> 8) & 0xff;
-            if (func_ov002_02257564((int)self, a, b)) {
+            if (Ov002_EffectStillFitsSlot((int)self, a, b)) {
                 Ov002_ChangeEquipTarget(packed & 0xffff, (u16)((u8)self->side | ((u8)self->slot << 8)));
             }
         }

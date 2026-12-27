@@ -1,37 +1,36 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_ai.h"
 
-struct Self {
-    u16 id;
-    u16 owner:1; u16 rest2:15;
-    u16 pad4:6; u16 index:9; u16 rest4:1;
-};
-
-extern int func_ov002_0227c678(int player, int level, int id);
+extern int func_ov002_0227c678(int player, int priority, int id);
 extern int Card_GetDeckLimit(int id);
-extern int func_ov002_022815a4(int id, int flag);
-int Ov002_AiUsesMagicalMallet(struct Self *self) {
+extern int func_ov002_022815a4(int id, int excludeConditional);
+
+int Ov002_AiUsesMagicalMallet(Ov002Effect *effect) {
     unsigned int i;
-    unsigned int cnt;
-    unsigned int b;
+    unsigned int handCount;
+    unsigned int player;
     int count = 0;
-    b = self->owner;
-    cnt = data_ov002_022cf16c.players[b & 1].handCount;
-    if (cnt <= 3) return 0;
+
+    player = effect->player;
+    handCount = DUEL.players[player & 1].handCount;
+    if (handCount <= 3) {
+        return 0;
+    }
     i = 0;
-    if (i < cnt) {
+    if (i < handCount) {
         do {
-            Ov002CardWord *card = &data_ov002_022cf16c.players[b & 1].hand[i];
-            if (self->index != card->index * 2 + card->player) {
+            Ov002CardWord *card = &DUEL.players[player & 1].hand[i];
+            if (effect->copy != COPY_AT(card)) {
                 int id = card->id;
-                if (func_ov002_0227c678(b, 1, id & 0xffff) == 0) {
-                    int level = Card_GetDeckLimit(id);
-                    if (level >= 3 && func_ov002_022815a4(id, 0) == 0)
+                if (func_ov002_0227c678(player, 1, id & 0xffff) == 0) {
+                    int limit = Card_GetDeckLimit(id);
+                    if (limit >= 3 && func_ov002_022815a4(id, 0) == 0) {
                         count++;
+                    }
                 }
             }
             i++;
-            b = self->owner;
-        } while (i < data_ov002_022cf16c.players[b & 1].handCount);
+            player = effect->player;
+        } while (i < DUEL.players[player & 1].handCount);
     }
     return count >= 2;
 }

@@ -1,4 +1,4 @@
-extern void func_020480b4(int a, int b);
+extern void DwcLogin_FailLogin(int a, int b);
 
 int func_02046498(int code) {
     int kind;
@@ -35,7 +35,7 @@ int func_02046498(int code) {
         break;
     }
     if (kind != 0) {
-        func_020480b4(kind, sub - 67000);
+        DwcLogin_FailLogin(kind, sub - 67000);
     }
     return code;
 }

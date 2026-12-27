@@ -1,6 +1,7 @@
-/* Card_HasMark: test bit a1 of the byte table indexed by Card_GetIndex(a0). */
-extern unsigned char data_02105eb8[];
-extern int Card_GetIndex(int);
-int Card_HasMark(int a0, int a1){
-    return (data_02105eb8[Card_GetIndex(a0)] & (1 << a1)) ? 1 : 0;
+#include "game/card_data.h"
+
+extern u8 data_02105eb8[];          /* gSave.cardMarks */
+
+int Card_HasMark(int id, int bit) {
+    return (data_02105eb8[Card_GetIndex(id)] & (1 << bit)) ? 1 : 0;
 }

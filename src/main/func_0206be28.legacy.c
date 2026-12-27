@@ -10,9 +10,9 @@
  *     bx    lr
  */
 
-extern int SOCLi_GetCtrlPipe(int a);
-extern int SOCLi_ExecCommandPacket(int a, int b);
+extern void *SOCLi_GetCtrlPipe(void *a);
+extern int SOCLi_ExecCommandPacket(void *self, void *b);
 
-int func_0206be28(int a, int b) {
+int func_0206be28(void *a, void *b) {
     return SOCLi_ExecCommandPacket(SOCLi_GetCtrlPipe(a), b);
 }

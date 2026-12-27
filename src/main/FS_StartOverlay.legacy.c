@@ -3,13 +3,18 @@
 
 typedef unsigned char u8;
 typedef unsigned int u32;
-typedef struct { u32 digest[5]; } Entry;
+typedef struct {
+    u32 digest[5];
+} Entry;
+
 static inline const Entry *hashTable(void) {
     extern Entry data_02102c44[];
+
     return data_02102c44;
 }
-extern u32 FSi_GetOverlayBinarySize(u8 *p);
-extern int FSi_CompareDigest(unsigned int expected, int a1, int a2);
+
+extern u32 FSi_GetOverlayBinarySize(u8 *overlay);
+extern int FSi_CompareDigest(unsigned int expected, int data, int size);
 extern void func_02093bfc(void);
 extern void MIi_UncompressBackward(void *p);
 
@@ -33,9 +38,11 @@ void FS_StartOverlay(Overlay *p) {
 
     if (*(unsigned short *)0x027ffc40 == 2) {
         int ok = 0;
+
         if (p->flags & 2) {
             extern Entry data_02102c44[];
             int span = (int)data_02102c44 - (int)hashTable();
+
             if (p->id < span / (int)sizeof(Entry)) {
                 ok = FSi_CompareDigest((u32)hashTable()[p->id].digest, (int)p->start, size);
             }
@@ -53,6 +60,8 @@ void FS_StartOverlay(Overlay *p) {
     cur = p->first;
     end = p->last;
     for (; cur < end; cur++) {
-        if (*cur) (*cur)();
+        if (*cur) {
+            (*cur)();
+        }
     }
 }

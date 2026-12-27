@@ -1,4 +1,4 @@
-typedef void (*fn_0207d320_t)(void *data, void *head, void *arg);
+typedef void (*fn_0207d320_t)(void *data, void *head, int arg);
 
 typedef struct node_0207d320 {
     char                    _pad[0xc];
@@ -10,7 +10,7 @@ typedef struct {
     node_0207d320_t   *first;           /* +0x2c */
 } head_0207d320_t;
 
-void func_0207d238(head_0207d320_t *head, fn_0207d320_t fn, void *arg) {
+void func_0207d238(head_0207d320_t *head, fn_0207d320_t fn, int arg) {
     node_0207d320_t *n = head->first;
     if (n == 0) return;
     do {

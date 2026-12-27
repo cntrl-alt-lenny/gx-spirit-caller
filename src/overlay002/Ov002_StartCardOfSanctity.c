@@ -16,7 +16,7 @@ struct G288 {
 extern struct G288 data_ov002_022ce288;
 
 extern int Ov002_RemoveSlotsFromPlay(struct S7f08 *self, unsigned int mask, int c);
-extern void func_ov002_021d7c88(int side, int b);
+extern void func_ov002_021d7c88(int self, int b);
 
 int Ov002_StartCardOfSanctity(struct S7f08 *self) {
     if (self->type == 0x23) return 1;

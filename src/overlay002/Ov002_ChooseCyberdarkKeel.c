@@ -8,9 +8,9 @@ struct FuncOv00202244cb4Self {
     } f2;
 };
 
-extern int func_ov002_0223fa20(struct FuncOv00202244cb4Self *self, int arg);
+extern int Ov002_ChooseListTarget(struct FuncOv00202244cb4Self *effect, int arg);
 
 int Ov002_ChooseCyberdarkKeel(struct FuncOv00202244cb4Self *self, int arg) {
     if (self->f2.tag6 != 6) return 1;
-    return func_ov002_0223fa20(self, arg);
+    return Ov002_ChooseListTarget(self, arg);
 }

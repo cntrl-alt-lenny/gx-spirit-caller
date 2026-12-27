@@ -6,7 +6,7 @@ typedef struct {
 } Obj;
 typedef struct Self02061798 Self02061798;
 typedef struct Self02061b60 Self02061b60;
-extern int DArray_GetCount(void *p);
+extern int DArray_GetCount(void *array);
 extern int func_02061724(Self02061798 *self, int arg1, void *arg2, int arg3, int arg4);
 extern int func_02061aec(Self02061b60 *self, void *a, int b, int c);
 extern int func_02064364(void *self);

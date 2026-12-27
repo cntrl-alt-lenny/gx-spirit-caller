@@ -23,7 +23,7 @@
 typedef void *(*alloc_02033054_t)(int size, int align);
 typedef void (*finish_02033054_t)(void *p);
 
-extern int func_02052bd4(void *);
+extern int func_02052bd4(void *self);
 extern int data_020fe468;
 
 int func_02033054(alloc_02033054_t alloc, finish_02033054_t finish, int unused2) {

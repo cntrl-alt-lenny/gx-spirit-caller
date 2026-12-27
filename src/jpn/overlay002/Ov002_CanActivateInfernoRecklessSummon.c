@@ -25,20 +25,20 @@ typedef struct {
 } Self;
 extern char data_ov002_022ce1a8[];
 
-extern int Ov002_CountMonstersWithFilters(int, int, int);
-extern int func_ov002_021ff2cc(S021ff3bc *p, int unused1);
-extern int Ov002_GetSlotCardId(int, int);
-extern int Card_IsToken(int unused0);
+extern int Ov002_CountMonstersWithFilters(int side, int, int);
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(S021ff3bc *effect, int unused1);
+extern int Ov002_GetSlotCardId(int player, int slot);
+extern int Card_IsToken(int id);
 extern int Ov002_GetSlotAttack(int a, int b);
-extern int func_ov002_0223f5dc(Self *);
-extern int Ov002_CountListableCards(void *self, int arg1, int arg2);
+extern int Ov002_GetCardListArgument(Self *self);
+extern int Ov002_CountListableCards(int player, int card, int filter);
 int Ov002_CanActivateInfernoRecklessSummon(Self *self, int arg) {
     unsigned int i, count;
     int n;
     char *p;
     int side, slot, card;
     if (Ov002_CountMonstersWithFilters(1-self->player,1,0)==0) return 0;
-    if (func_ov002_021ff2cc((S021ff3bc *)self,arg)==0) return 0;
+    if (Ov002_CanActivateSpecialSummonWithFreeZone((S021ff3bc *)self,arg)==0) return 0;
     n=*(int *)(data_ov002_022ce1a8+0x5d4);
     p=data_ov002_022ce1a8;
     count=0;
@@ -58,7 +58,7 @@ int Ov002_CanActivateInfernoRecklessSummon(Self *self, int arg) {
         if(Ov002_GetSlotAttack(side,slot)>0x5dc) return 0;
         self->card=card;
         if(data_ov002_022cf08c.players[self->player&1].deckCount==0) {
-            int v=func_ov002_0223f5dc(self);
+            int v=Ov002_GetCardListArgument(self);
             if(Ov002_CountListableCards(self->player,self->id,v)==0) return 0;
         }
         return 1;

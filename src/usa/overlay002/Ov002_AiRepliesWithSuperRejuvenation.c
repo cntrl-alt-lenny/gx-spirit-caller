@@ -1,16 +1,10 @@
-/* Ov002_AiRepliesWithSuperRejuvenation: helper(bit0, 11, 0x14e2, 2) > 0. */
+#include "../game/ov002_ai.h"
+#include "game/ov002_decision_cards.h"
 
-struct F022886d0_F2 {
-    unsigned short bit0 : 1;
-    unsigned short rest : 15;
-};
-struct F022886d0_Self {
-    unsigned short pad0;
-    struct F022886d0_F2 f2;
-};
+extern int Ov002_CountSlotEffectsByKind(unsigned int player, unsigned int slot,
+        unsigned int effectId,
+        unsigned int kind);
 
-extern int func_ov002_021b3d7c(unsigned int bit, unsigned int k, unsigned int lit, unsigned int two);
-
-int Ov002_AiRepliesWithSuperRejuvenation(struct F022886d0_Self *self) {
-    return func_ov002_021b3d7c(self->f2.bit0, 11, 0x14e2, 2) > 0;
+int Ov002_AiRepliesWithSuperRejuvenation(Ov002Effect *effect) {
+    return Ov002_CountSlotEffectsByKind(effect->player, PLAYER_EFFECTS, SUPER_REJUVENATION, 2) > 0;
 }

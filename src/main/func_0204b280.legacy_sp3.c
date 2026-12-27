@@ -1,5 +1,5 @@
 extern void *DwcMatch_GetWork(void);
-extern int func_0204918c(int a);
+extern int DwcFriends_GetFriendProfileId(int index);
 
 int func_0204b280(int target) {
     int i;
@@ -9,7 +9,7 @@ int func_0204b280(int target) {
     }
 
     for (i = 0; i < *(int *)((char *)DwcMatch_GetWork() + 0x344); i++) {
-        int ret = func_0204918c(*(unsigned char *)((char *)DwcMatch_GetWork() + i + 0x304));
+        int ret = DwcFriends_GetFriendProfileId(*(unsigned char *)((char *)DwcMatch_GetWork() + i + 0x304));
         if (ret > 0 && ret == target) {
             return 1;
         }

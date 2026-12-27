@@ -21,7 +21,7 @@ extern char data_021010f4[];
 
 extern int func_0205c2cc(int a, int c, int magic, int b);
 extern int func_02057cb8(int a, int b, int c);
-extern int func_0205c1e4(int a, int c, int e, int neg1);
+extern int func_0205c1e4(int ctx, int node, int e, int len);
 
 int func_0205fda4(int a, int b, int c, int d, int e) {
     unsigned char buf[0x20];

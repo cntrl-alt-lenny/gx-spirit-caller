@@ -1,39 +1,41 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_turn.h"
+#include "../game/ov002_battle.h"
 
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Card_IsFusion(int unused0);
-extern int func_0202ecb0(int id);
-extern int func_ov002_021e2fc4(int arg0, int arg1, int arg2);
-int func_ov002_02263b7c(int self, int arg) {
+extern int Card_IsFusion(int id);
+extern int func_0202ecb0(int card);
+extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
+
+int func_ov002_02263b7c(int turnPlayer, int effectValue) {
     unsigned i;
-    for (i = data_ov002_022cf08c.scanIndex; i < 10; i = ++data_ov002_022cf08c.scanIndex) {
+    for (i = DUEL.scanIndex; i < 2 * MONSTER_SLOTS; i = ++DUEL.scanIndex) {
         int player;
-        unsigned slot = i % 5;
-        player = self ^ (i / 5);
+        unsigned slot = i % MONSTER_SLOTS;
+        player = turnPlayer ^ (i / MONSTER_SLOTS);
         unsigned card;
-        Ov002Player *base = &data_ov002_022cf08c.players[player & 1];
-        Ov002Slot *p = base->slots;
-        card = p[slot].card.id;
+        Ov002Player *base = &DUEL.players[player & 1];
+        Ov002Slot *slots = base->slots;
+        card = slots[slot].card.id;
         int id = Ov002_GetSlotCardId(player, slot);
         if (Card_IsFusion(card) && func_0202ecb0(id)) {
             unsigned flags = base->slots[slot].flags;
-            unsigned value = base->slots[slot].active;
-            value &= ~((flags >> 6) & 1);
-            if (value & ~(((flags >> 1) | (flags >> 2)) & 1)) {
-                unsigned field;
-                unsigned sign;
-                Ov002CardWord *w = &p[slot].card;
-                unsigned short param;
-                sign = player << 31;
-                field = slot << 16;
+            unsigned faceUp = base->slots[slot].faceUp;
+            faceUp &= ~((flags >> 6) & 1);
+            if (faceUp & ~(((flags >> 1) | (flags >> 2)) & 1)) {
+                unsigned slotBits;
+                unsigned playerBits;
+                Ov002CardWord *word = &slots[slot].card;
+                u16 copy;
+                playerBits = player << 31;
+                slotBits = slot << 16;
                 unsigned packed;
-                sign &= 0x80000000;
-                sign |= 0xa200000;
-                field &= 0x1f0000;
-                packed = (unsigned short)id | (sign | field);
-                param = w->index * 2 + w->player;
-                if (func_ov002_021e2fc4(packed, (unsigned short)param, arg)) {
-                    ++data_ov002_022cf08c.scanIndex;
+                playerBits &= 0x80000000;
+                playerBits |= TRIGGER_BITS(EVENT_END_PHASE);
+                slotBits &= 0x1f0000;
+                packed = (u16)id | (playerBits | slotBits);
+                copy = COPY_AT(word);
+                if (Ov002_TryTriggerEffect(packed, (u16)copy, effectValue)) {
+                    ++DUEL.scanIndex;
                     return 0;
                 }
             }

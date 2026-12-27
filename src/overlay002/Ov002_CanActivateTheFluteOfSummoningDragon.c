@@ -1,6 +1,4 @@
-/* Ov002_CanActivateTheFluteOfSummoningDragon: field6==0x23 skips the Ov002_CountFaceUpCards(0x128b)
- * gate, then tail
- * 021ff46c(self, arg1). */
+/* Tag 0x23 skips the face-up card check before Ov002_CanActivateSummonFromHandList. */
 
 struct F02200400_F2 {
     unsigned short        : 6;
@@ -13,11 +11,11 @@ struct F02200400_Self {
 };
 
 extern int Ov002_CountFaceUpCards(int code);
-extern int func_ov002_021ff46c(struct F02200400_Self *self, int arg1);
+extern int Ov002_CanActivateSummonFromHandList(struct F02200400_Self *effect, int context);
 
 int Ov002_CanActivateTheFluteOfSummoningDragon(struct F02200400_Self *self, int arg1) {
     if (self->f2.field6 != 0x23) {
         if (Ov002_CountFaceUpCards(0x128b) == 0) return 0;
     }
-    return func_ov002_021ff46c(self, arg1);
+    return Ov002_CanActivateSummonFromHandList(self, arg1);
 }

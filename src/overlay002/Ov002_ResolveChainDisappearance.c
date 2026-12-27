@@ -1,19 +1,20 @@
+#include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
 
 struct Self { unsigned short a; unsigned short player:1; unsigned short flags:15; };
 
-extern int Ov002_GetFittingSlots(void *self);
+extern int Ov002_GetFittingSlots(void *effect);
 extern void func_ov002_021e2b3c(void);
 extern void func_ov002_021e2c5c(void);
 extern int Ov002_RemoveSlotsFromPlay(int a, int b, int c);
-extern int Card_HasSameName(int a, int b);
-extern void *Ov002_GetCardWord(int player, int kind, int extra);
+extern int Card_HasSameName(int first, int second);
+extern void *Ov002_GetCardWord(int player, int area, int index);
 extern void Ov002_QueueRemoveFromPlayByHandCopy(int player, void *card, int flag);
 extern void Ov002_QueueRemoveFromPlayByDeckId(int arg0,int arg1,int arg2,int arg3);
-extern int Card_IsToken(int unused0);
-extern int Card_IsFusion(int unused0);
-extern void Ov002_QueueWait(int arg0);
-extern void Ov002_QueueDeckShuffle(int arg0);
+extern int Card_IsToken(int id);
+extern int Card_IsFusion(int id);
+extern void Ov002_QueueWait(int threshold);
+extern void Ov002_QueueDeckShuffle(int player);
 int Ov002_ResolveChainDisappearance(struct Self *self) {
     int i, side;
     int j;
@@ -33,7 +34,7 @@ int Ov002_ResolveChainDisappearance(struct Self *self) {
                 int id = slot->card.id;
                 for (j = p->handCount - 1; j >= 0; j--) {
                     if (Card_HasSameName(p->hand[j].id, id)) {
-                        void *card = Ov002_GetCardWord(player, 11, j);
+                        void *card = Ov002_GetCardWord(player, HAND, j);
                         Ov002_QueueRemoveFromPlayByHandCopy(player, card, player != self->player ? 1 : 0);
                     }
                 }

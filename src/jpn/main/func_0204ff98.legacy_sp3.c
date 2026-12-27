@@ -7,7 +7,7 @@ typedef struct {
 } Ctx_0205000c;
 
 extern Ctx_0205000c *DwcMatch_GetWork(void);
-extern void func_02067368(void *);
+extern void GsReport_ReportStateChange(void *);
 
 void func_0204ff98(void) {
     if (DwcMatch_GetWork()->field_15 == 2) {
@@ -15,5 +15,5 @@ void func_0204ff98(void) {
     }
     DwcMatch_GetWork()->field_14 = 0;
     DwcMatch_GetWork()->field_16 = 0;
-    func_02067368(DwcMatch_GetWork()->field_10);
+    GsReport_ReportStateChange(DwcMatch_GetWork()->field_10);
 }

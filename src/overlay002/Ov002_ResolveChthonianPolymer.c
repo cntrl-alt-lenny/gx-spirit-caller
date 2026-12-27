@@ -15,12 +15,12 @@ struct Ov002Self {
     unsigned :23;
 };
 
-extern int Ov002_FindCard(int);
-extern int Ov002_CanChangeControl(int, int, int);
+extern int Ov002_FindCard(int copy);
+extern int Ov002_CanChangeControl(int self, int idx, int id);
 extern int func_ov002_021c1e44(Card021c1e44 *a0, int a1, int a2);
 extern int func_ov002_021d5a08(struct Ov002Self *arg0, int arg1,
                                int arg2, u16 arg3, u16 arg4, u16 arg5);
-extern void func_ov002_0226b11c(int unused0, int unused1);
+extern void Ov002_RequestChangeControl(int player, int slot);
 int Ov002_ResolveChthonianPolymer(struct Ov002Self *self) {
     int out = Ov002_FindCard(self->value);
     int p = out & 0xff;
@@ -30,7 +30,7 @@ int Ov002_ResolveChthonianPolymer(struct Ov002Self *self) {
         if (slot[i].card.index * 2 + slot[i].card.player == self->value) {
             func_ov002_021d5a08(self, p, i, self->id, 5, self->side);
             if (p != self->side && func_ov002_021c1e44((Card021c1e44 *)self, p, i) == 0 && Ov002_CanChangeControl(p, i, self->id) != 0) {
-                func_ov002_0226b11c(p, i);
+                Ov002_RequestChangeControl(p, i);
             }
         }
     }

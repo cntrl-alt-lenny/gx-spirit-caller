@@ -1,24 +1,3 @@
-/* NNS_GfdInitFrmPlttVramManager: store arg into allocator base, reset, then on a flag
- * install two function-pointer slots.
- *
- *   stmdb sp!, {r4, lr}
- *   ldr  r2, =data_021a08e4
- *   mov  r4, r1               ; cache flag
- *   str  r0, [r2, #0x8]       ; g.base = size
- *   bl   NNS_GfdResetFrmPlttVramState        ; reset allocator
- *   cmp  r4, #0x0
- *   ldmeqia sp!, {r4, pc}     ; flag==0 -> return
- *   ldr  r3, =NNS_GfdAllocFrmPlttVram
- *   ldr  r1, =data_021020fc
- *   ldr  r2, =NNS_GfdFreeFrmPlttVram
- *   ldr  r0, =data_02102100
- *   str  r3, [r1]             ; data_021020fc = NNS_GfdAllocFrmPlttVram
- *   str  r2, [r0]             ; data_02102100 = NNS_GfdFreeFrmPlttVram
- *   ldmia sp!, {r4, pc}
- *
- * data_021020fc / data_02102100 are void* slots (see their data .c).
- */
-
 typedef struct {
     int cur;   /* +0x0 */
     int end;   /* +0x4 */

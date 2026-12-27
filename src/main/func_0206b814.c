@@ -3,7 +3,7 @@ extern int func_0206b96c(void *a, void *b);
 extern int func_0206b8fc(void *a, void *b);
 extern int func_0206b88c(void *a, void *b);
 extern void *data_0219ecd4;
-extern void func_02053ddc(void *a, void *fn);
+extern void func_02053ddc(void *self, void *compare);
 
 void func_0206b814(void *self, int param2, int param3, int selector) {
     void *fnPtr;

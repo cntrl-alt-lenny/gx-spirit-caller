@@ -1,11 +1,9 @@
-/* CardData_SetWork: remembers the object at 0x0 of gCardData and clears it (60 bytes).
- * It returns nothing, but it is an int: Ov017_InitCloset and overlay 10's ov010_puzzles.c do not
- * match when it is declared void. */
+#include "game/card_data.h"
+
 #include <nitro/mi.h>
 
-extern char gCardData[];
-
-int CardData_SetWork(void *a0) {
-    *(void **)gCardData = a0;
-    Fill32(0, a0, 60);
+/* The result is unused. Declaring this void changes the callers in overlays 10 and 17. */
+int CardData_SetWork(CardFiles *files) {
+    gCardData.cards = files;
+    Fill32(0, files, sizeof(*files));
 }

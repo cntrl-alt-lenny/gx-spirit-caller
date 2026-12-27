@@ -49,7 +49,7 @@ int Ov006_CountPackCards(PackPage *page) {
     row->total = total + specialTotal;
     page->rowCount++;
     for (pack = 0; pack < PACKS; pack++) {
-        if (func_020092ac(pack) != 0) {
+        if (Save_TestPackFlag(pack) != 0) {
             int j;
             int cardCount;
             int ownedCount;

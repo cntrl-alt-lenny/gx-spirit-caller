@@ -10,8 +10,8 @@ struct Func02229ca4Self {
     unsigned short f0;
     struct Func02229ca4F2 f2;
 };
-extern int Ov002_SlotHasEffect(unsigned int bit, int kind, unsigned int f0);
-extern void Ov002_AddPlayerEffect(unsigned int bit, unsigned int f0, int c, int d);
+extern int Ov002_SlotHasEffect(unsigned int player, int slot, unsigned int effectId);
+extern void Ov002_AddPlayerEffect(unsigned int player, unsigned int f0, int c, int d);
 
 int Ov002_ResolveFinalCountdown(struct Func02229ca4Self *self) {
     if (Ov002_SlotHasEffect(self->f2.bit0, 0xB, self->f0) == 0)

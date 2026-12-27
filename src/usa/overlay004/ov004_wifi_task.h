@@ -108,7 +108,7 @@ typedef struct {
 } FriendWatch;                      /* 0x14 bytes */
 
 typedef struct {
-    char node[0x30];                /* for func_02031bc8 and func_02031cb8 */
+    char node[0x30];                /* for Task_ScheduleNode and Task_EndNode */
     int state;                      /* 0x30: WIFI_... */
     int unk34;
     int isNew;                      /* the state has just begun */
@@ -158,8 +158,8 @@ enum { ERROR_FRIEND_10 = 10, ERROR_FRIEND_11, ERROR_FRIEND_12, ERROR_FRIEND_FULL
 /* Tasks */
 /* Only the size is forwarded to the allocator. */
 extern int func_02031d2c(int size, int unused1, int unused2);
-extern u64 func_02031bc8(void *task, u64 flags, void (*run)(WifiTask *), void (*end)(void));
-extern void func_02031cb8(void *task);                          /* ends it */
+extern u64 Task_ScheduleNode(void *task, u64 flags, void (*run)(WifiTask *), void (*end)(void));
+extern void Task_EndNode(void *task);                          /* ends it */
 extern void func_02034704(void *memory, int size);              /* clears it */
 extern void func_020346ec(void);             /* ends main's own task for the link */
 
@@ -180,8 +180,8 @@ extern u64 func_020332b4(WifiSession *session);                 /* the player's 
 extern int func_020332c4(WifiSession *session, int useDefault); /* starts to connect */
 extern int func_020332f4(WifiSession *session);                 /* is that finished? */
 extern int func_02033304(WifiSession *session);                 /* below 0: an error */
-extern int func_02033340(WifiSession *session);                 /* logs in */
-extern int func_02033438(WifiSession *session);                 /* logs out */
+extern int Wifi_StartLogin(WifiSession *session);                 /* logs in */
+extern int Wifi_LogOut(WifiSession *session);                 /* logs out */
 extern int func_02033470(WifiSession *session);                 /* ends the connection */
 extern int func_020334ec(WifiSession *session);                 /* .error */
 extern int func_020334f4(WifiSession *session);                 /* .errorCode */
@@ -196,20 +196,20 @@ extern int func_02033768(WifiSession *session, int friend);     /* connects to o
 extern int func_020337ac(WifiSession *session);                 /* cancels it */
 extern int func_020337b8(WifiSession *session, int isClosed);   /* nobody else may come */
 extern void func_020337d8(WifiSession *session, int id, int value);      /* an option */
-extern void func_02033814(WifiSession *session);                /* ends the match */
+extern void Wifi_EndMatch(WifiSession *session);                /* ends the match */
 extern int func_02033868(WifiSession *session);                 /* ready for the next match */
 extern int func_02032ee4(WifiSession *session, int index, const FriendKey *key);    /* gives it */
 extern void func_02033bdc(FriendWatch *watch, int perFrame, int interval, int isOnce,
                           FriendStatus *status, FriendDetails *details);
 extern void func_02033c24(FriendWatch *watch, FriendKey *friends, int count, int unused);
 extern void func_02033cd8(FriendWatch *watch);                  /* ends it */
-extern void func_02033cec(SearchKey *key, const char *name, int value);
+extern void Wifi_InitSearchKey(SearchKey *key, const char *name, int value);
 extern void func_02033d28(SearchKey *keys, int count);          /* tells the library */
 extern int func_020340c4(int type, int code);                   /* the text for an error */
 extern int func_02034110(u32 text);                             /* is it the end? */
 extern int func_020455d0(void);                                 /* 4: connected */
 enum { INTERNET_CONNECTED = 4 };
-extern int func_02046a58(void);                 /* this player's number in the match */
+extern int Dwc_GetLocalPlayerId(void);                 /* this player's number in the match */
 extern int func_02046a74(void);                 /* how many players there are */
 extern int func_02049610(FriendIntroduction *text, int size);   /* tells the friends */
 extern int func_02051a3c(int candidate, const char *key, int fallback);     /* its value */

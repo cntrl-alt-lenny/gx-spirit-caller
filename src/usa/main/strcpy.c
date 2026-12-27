@@ -4,15 +4,20 @@ char *strcpy(char *dst, const char *src) {
     unsigned int align = (unsigned int)s & 3;
     unsigned int word;
     unsigned int bits;
+
     if (((unsigned int)d & 3) == align) {
         if (align != 0) {
-            if ((*d = *s) == 0) return dst;
+            if ((*d = *s) == 0) {
+                return dst;
+            }
             align = 3 - align;
             while (align != 0) {
-                if ((*++d = *++s) == 0) return dst;
-                --align;
+                if ((*++d = *++s) == 0) {
+                    return dst;
+                }
+                -- align;
             }
-            ++d;
+            ++ d;
             ++s;
         }
         word = *(const unsigned int *)s;
@@ -29,7 +34,9 @@ char *strcpy(char *dst, const char *src) {
             d += 4;
         }
     }
-    if ((*d = *s) == 0) return dst;
+    if ((*d = *s) == 0) {
+        return dst;
+    }
     do {
         ++s;
         ++d;

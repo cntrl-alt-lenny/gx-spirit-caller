@@ -18,7 +18,7 @@ extern unsigned char data_0219e398[];
 extern char data_0219e3a5[];
 extern void func_020552ac(void);
 extern int func_02053a40(int name, int port, unsigned char *addr);
-extern int func_02054e18(int unused0, int unused1, int unused2);
+extern int Gs_OpenSocket(int unused0, int unused1, int unused2);
 extern int func_020aace8(const char *s);
 extern void func_020539f0(void);
 void func_020538f8(char *name) {
@@ -33,7 +33,7 @@ void func_020538f8(char *name) {
         sprintf(buf, data_020ff9fc, name);
     }
     if (func_02053a40((int)(c ? (char *)data_0219e314 : buf), 0x6cfc, data_0219e398) == 0) return;
-    data_0219e394.x0 = func_02054e18(2, 2, 0);
+    data_0219e394.x0 = Gs_OpenSocket(2, 2, 0);
     if (data_0219e394.x0 == -1) return;
     data_0219e394.xc = 9;
     len = func_020aace8(name);

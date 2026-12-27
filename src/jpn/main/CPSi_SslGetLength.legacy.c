@@ -22,10 +22,10 @@ typedef struct {
 
 extern void try_fill_record(a0_t *a0);
 
-int CPSi_SslGetLength(a0_t *a0) {
-    ctx_t *ctx = a0->f_c;
+int CPSi_SslGetLength(a0_t *connection) {
+    ctx_t *ctx = connection->f_c;
     if (ctx->f_824 == 0 || ctx->f_456 == 0) {
-        try_fill_record(a0);
+        try_fill_record(connection);
     }
     if (ctx->f_824 != 0) {
         if (ctx->f_456 != 0) {
@@ -35,7 +35,7 @@ int CPSi_SslGetLength(a0_t *a0) {
     if (ctx->f_824 != 0) {
         goto ret0;
     }
-    if (a0->f_8 != 4) {
+    if (connection->f_8 != 4) {
         goto retm1;
     }
     if (ctx->f_455 != 9) {

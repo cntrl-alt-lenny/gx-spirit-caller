@@ -1,8 +1,9 @@
+#include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
 
-extern int Card_IsMonster(int a);
+extern int Card_IsMonster(int id);
 extern int Ov002_CardHasAttribute(int a, int b);
-extern void Ov002_AddToCardList(int player, int kind, int idx);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
 void Ov002_ListCardsForRayOfHope(int player, int unused1, int unused2) {
     unsigned int i = 0;
@@ -13,7 +14,7 @@ void Ov002_ListCardsForRayOfHope(int player, int unused1, int unused2) {
         do {
             int id = p->id;
             if (Card_IsMonster(id) != 0 && Ov002_CardHasAttribute(id, 1) != 0)
-                Ov002_AddToCardList(player, 14, i);
+                Ov002_AddToCardList(player, GRAVE, i);
             i++;
             p++;
         } while (i < data_ov002_022cf16c.players[side].graveCount);

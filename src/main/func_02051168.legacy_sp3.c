@@ -1,7 +1,7 @@
 typedef struct Mgr Mgr;
 extern void *DwcMatch_GetWork(void);
 extern void func_02067608(char *a0);
-extern void func_020673dc(Mgr *m);
+extern void GsReport_ReportStateChange(Mgr *m);
 
 void func_02051168(char *p) {
     if (p == 0) return;
@@ -17,13 +17,13 @@ void func_02051168(char *p) {
         case 4:
         case 6:
         case 11:
-            func_020673dc(*(Mgr **)((char *)DwcMatch_GetWork() + 0x10));
+            GsReport_ReportStateChange(*(Mgr **)((char *)DwcMatch_GetWork() + 0x10));
             break;
         }
         break;
     case 2:
         if (*(int *)((char *)DwcMatch_GetWork() + 0x1a0) == 11) {
-            func_020673dc(*(Mgr **)((char *)DwcMatch_GetWork() + 0x10));
+            GsReport_ReportStateChange(*(Mgr **)((char *)DwcMatch_GetWork() + 0x10));
         }
         break;
     }

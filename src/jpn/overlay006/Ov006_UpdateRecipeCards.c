@@ -49,7 +49,7 @@ int Ov006_UpdateRecipeCards(RecipePage *page, int load) {
             counts[0] = Ov006_GetShownCount(store, LIST_DECK, 1);
             counts[1] = Ov006_GetShownCount(store, LIST_SIDE, 1);
             counts[2] = Ov006_GetShownCount(store, LIST_FUSION, 1);
-            func_02023134();
+            LoadQueue_Reset();
         }
     }
     ScriptObject_SetValue(Script_FindObject(page->cards, OBJECT_SPRITE, 0), VALUE_FLAGS, OBJECT_SHOWN);

@@ -1,11 +1,11 @@
 extern char data_ov002_022ce288[];
 extern char data_ov002_022cf1a4[];
 extern char data_ov002_022cf1ac[];
-extern int Ov002_GetSlotCardId(int, int);
-extern int func_ov002_021b3240(int, int, int, int);
-extern int func_ov002_021b9000(int, int);
-extern int Ov002_CountActiveCardsOf(int, int, int);
-extern int Ov002_CountActiveCards(int);
+extern int Ov002_GetSlotCardId(int player, int slot);
+extern int Ov002_CountEnabledLinksFromPlayer(int player, int slot, int sourceId, int sourcePlayer);
+extern int func_ov002_021b9000(int player, int slot);
+extern int Ov002_CountActiveCardsOf(int player, int id, int except);
+extern int Ov002_CountActiveCards(int id);
 extern int Ov002_IsFieldSpell(int);
 
 int Ov002_GetSpellImmunityMask(int self, int idx) {
@@ -45,8 +45,8 @@ int Ov002_GetSpellImmunityMask(int self, int idx) {
         }
     }
     }
-    if (func_ov002_021b3240(self, idx, 0x1693, self) != 0) result |= 2;
-    if (func_ov002_021b3240(self, idx, 0x1693, 1-self) != 0) result |= 1;
+    if (Ov002_CountEnabledLinksFromPlayer(self, idx, 0x1693, self) != 0) result |= 2;
+    if (Ov002_CountEnabledLinksFromPlayer(self, idx, 0x1693, 1-self) != 0) result |= 1;
     if (func_ov002_021b9000(self, idx) == 0) {
         if (Ov002_CountActiveCards(0x1667) != 0) return 3;
         if (Ov002_CountActiveCardsOf(self, 0x17a1, -1) != 0) result |= 2;

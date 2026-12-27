@@ -1,0 +1,51 @@
+#include "game/ov002_choice_ids.h"
+#include "game/ov002_summon.h"
+
+extern void Ov002_ShowPrompt(int player, int text);
+extern int Ov002_SendSlotToGraveByCardId(int, int slot, int, unsigned short);
+extern void func_ov002_021e2b3c(void);
+extern void func_ov002_021e2c5c(void);
+extern void func_ov002_022592ec(int filter);
+extern int Ov002_IsTargetPicked(void);
+extern int Ov002_ChooseSummonTributes(void);
+extern int Ov002_FilterPairedSummonMaterial(int player, int area, int offset);
+extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
+
+int Ov002_SendPairedSummonMaterials(void) {
+    if (!SUMMON.specialSummon) {
+        return Ov002_ChooseSummonTributes();
+    }
+    switch (SUMMON.phase) {
+    case 0:
+        SUMMON.count = 0;
+        Ov002_ShowPrompt(SUMMON.player, MSG_SEND_TO_GRAVE);
+    case 2:
+        if (PLAYER_TYPE[SUMMON.player] == COMPUTER_PLAYER) {
+            Ov002_AiPickTarget(SUMMON.player, SUMMON.card, Ov002_FilterPairedSummonMaterial);
+        } else {
+            func_ov002_022592ec((int)Ov002_FilterPairedSummonMaterial);
+        }
+        SUMMON.phase++;
+        return 0;
+    case 1:
+    case 3:
+        if (!Ov002_IsTargetPicked()) {
+            return -1;
+        }
+        SUMMON.list[SUMMON.count++] =
+                (u8)DUEL.selectedPlayer | ((u8)(DUEL.selectedArea + DUEL.selectedIndex) << 8);
+        SUMMON.phase++;
+        return 0;
+    case 4:
+        func_ov002_021e2b3c();
+        Ov002_SendSlotToGraveByCardId((u8)SUMMON.list[0], (u8)(SUMMON.list[0] >> 8), 0, 0);
+        Ov002_SendSlotToGraveByCardId((u8)SUMMON.list[1], (u8)(SUMMON.list[1] >> 8), 0, 0);
+        func_ov002_021e2c5c();
+        SUMMON.count = 0;
+        SUMMON.phase++;
+        return 0;
+    case 5:
+        return 1;
+    }
+    return 0;
+}

@@ -6,7 +6,7 @@
 #include <nitro/os_time.h>
 
 extern int PM_ForceToPowerOff(void);
-extern void func_0209d394(int a0, int a1);
+extern void func_0209d394(int a0, int count);
 extern void func_02093b08(void);
 
 void CARD_TerminateForPulledOut(void) {

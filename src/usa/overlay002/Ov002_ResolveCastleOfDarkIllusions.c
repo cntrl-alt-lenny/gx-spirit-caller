@@ -7,8 +7,9 @@ struct Self {
 };
 
 extern int Ov002_GetSlotType(int player, int slot);
-extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
-extern void Ov002_QueueSetSlotFlag(int arg0, int arg1, int arg2, int arg3);
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+        unsigned short value);
+extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 int Ov002_ResolveCastleOfDarkIllusions(struct Self *self) {
     int side, slot;
     Ov002CardWord *p;

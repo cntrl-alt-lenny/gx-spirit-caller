@@ -2,19 +2,20 @@
 #include <nitro/mi.h>
 #include <runtime/string.h>
 
-extern int count_digits(short *arr, int n);
+extern int count_digits(short *digits, int n);
 extern void func_02094688(void *src, void *dst, int n);
 /* The three leading-limb helpers return both r0 and r1 to this caller. */
-extern unsigned long long get48bits_1(unsigned short *p);
+extern unsigned long long get48bits_1(unsigned short *digit);
 extern unsigned long long get48bits_2(unsigned short *p);
-extern unsigned long long get48bits_3(unsigned short *p);
+extern unsigned long long get48bits_3(unsigned short *last);
 extern unsigned long long get64bits(unsigned short *p);
 extern unsigned long long _ll_udiv(unsigned long long a, unsigned long long b);
-extern void CPSi_big_mult_small(unsigned short *out, unsigned short *in, unsigned int multiplier, int capacity);
-extern int CPSi_big_compare(unsigned short *a, unsigned short *b, int n);
+extern void CPSi_big_mult_small(unsigned short *out, unsigned short *in, unsigned int multiplier,
+    int capacity);
+extern int CPSi_big_compare(unsigned short *left, unsigned short *right, int n);
 
-void CPSi_big_div(unsigned short *quot, unsigned short *num, unsigned short *den, unsigned short *rem, int n, unsigned short *buf)
-{
+void CPSi_big_div(unsigned short *quot, unsigned short *num, unsigned short *den,
+    unsigned short *rem, int n, unsigned short *buf) {
     unsigned long long dtop;
     int nlen, dlen, pos;
     unsigned int q;
@@ -25,7 +26,6 @@ void CPSi_big_div(unsigned short *quot, unsigned short *num, unsigned short *den
     work = buf;
     r = work + n;
     t = r + n;
-
     MI_CpuFill8(r, 0, n * 4);
     nlen = count_digits((short *)num, n);
     dlen = count_digits((short *)den, n);
@@ -45,10 +45,14 @@ void CPSi_big_div(unsigned short *quot, unsigned short *num, unsigned short *den
             while (pos < n) {
                 memmove((signed char *)(r + 1), (signed char *)r, (n * 2 - 1) * 2);
                 q = _ll_udiv(get64bits(t + dlen), dtop);
-                if (q > 0xffff) q = 0xffff;
+                if (q > 0xffff) {
+                    q = 0xffff;
+                }
                 for (;;) {
                     CPSi_big_mult_small(work, den, (unsigned short)q, n);
-                    if (CPSi_big_compare(t, work, n) >= 0) break;
+                    if (CPSi_big_compare(t, work, n) >= 0) {
+                        break;
+                    }
                     q--;
                 }
                 CPSi_big_sub(t, t, work, n);
@@ -57,6 +61,10 @@ void CPSi_big_div(unsigned short *quot, unsigned short *num, unsigned short *den
             }
         }
     }
-    if (quot) func_02094688(r, quot, n * 2);
-    if (rem) func_02094688(t, rem, n * 2);
+    if (quot) {
+        func_02094688(r, quot, n * 2);
+    }
+    if (rem) {
+        func_02094688(t, rem, n * 2);
+    }
 }

@@ -1,4 +1,4 @@
-/* data_020cd460: the script that func_ov002_022b9da4 keeps as `cutIn`. */
+/* data_020cd460: the script that Ov002_UpdateBattleDamageEffect keeps as `cutIn`. */
 #include "game/script_player.h"
 
 extern char data_020cd488[];

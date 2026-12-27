@@ -1,14 +1,15 @@
-struct Ov002Self { unsigned short f0; unsigned short b0 : 1; };
-struct Ov002Slot { unsigned int id : 13; };
-extern char data_ov002_022cf08c[];
-extern int func_ov002_0228dad4(int bit0, int i);
-int Ov002_AiUsesLevelUp(struct Ov002Self *self) {
+#include "../game/ov002_ai.h"
+
+extern int Ov002_AiFindLevelUpCard(int player, int slotIndex);
+
+int Ov002_AiUsesLevelUp(Ov002Effect *effect) {
     int i;
-    for (i = 0; i <= 4; i++) {
-        char *row = data_ov002_022cf08c + (self->b0 & 1) * 0x868;
-        struct Ov002Slot *slot = (struct Ov002Slot *)(row + 0x30 + i * 0x14);
+
+    for (i = 0; i <= LAST_MONSTER_SLOT; i++) {
+        char *row = (char *)&DUEL + (effect->player & 1) * (int)sizeof(Ov002Player);
+        Ov002CardWord *slot = (Ov002CardWord *)(row + 0x30 + i * (int)sizeof(Ov002Slot));
         if (slot->id != 0) {
-            if (func_ov002_0228dad4(self->b0, i) != 0) {
+            if (Ov002_AiFindLevelUpCard(effect->player, i) != 0) {
                 return 1;
             }
         }

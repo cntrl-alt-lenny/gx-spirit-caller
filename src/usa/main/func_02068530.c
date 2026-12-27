@@ -9,7 +9,7 @@ struct F020685a4 {
     int f4;
 };
 
-extern void func_0206b408(int x, int y);
+extern void func_0206b408(void *self, int y);
 
 void func_02068530(struct F020685a4 *self) {
     func_0206b408(0, self->f0);

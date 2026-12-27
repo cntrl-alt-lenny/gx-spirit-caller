@@ -18,7 +18,7 @@ typedef struct {
 
 extern St gOv002_Battle;
 
-extern int Card_IsSpecialSummonOnly(int id);
+extern int Card_IsSpecialSummonOnly(int card);
 extern int Card_IsToken(int id);
 
 int Ov002_CanActivateBlastHeldByATribute(Obj *self) {

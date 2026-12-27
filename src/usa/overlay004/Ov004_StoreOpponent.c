@@ -1,4 +1,3 @@
-/* USA: friends is at 0x0220efc8, 0x260 bytes earlier than in EUR. */
 #include "../game/ov004_core.h"
 
 /* Puts the opponent's record into the list of friends: over the old one, into a free place, or over

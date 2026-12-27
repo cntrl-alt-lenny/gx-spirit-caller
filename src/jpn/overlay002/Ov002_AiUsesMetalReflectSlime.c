@@ -1,14 +1,8 @@
-/* Ov002_AiUsesMetalReflectSlime: func_ov002_02281884 for the card's own player and card 0x15a3. */
-typedef unsigned short u16;
+#include "../game/ov002_ai.h"
+#include "game/ov002_decision_cards.h"
 
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 rest : 15;
-} Card;
+extern int Ov002_AiHasCardInHandOrField(int player, int cardId);
 
-extern int func_ov002_02281884(int player, int id);
-
-int Ov002_AiUsesMetalReflectSlime(Card *self) {
-    return func_ov002_02281884(self->player, 0x15a3);
+int Ov002_AiUsesMetalReflectSlime(Ov002Effect *effect) {
+    return Ov002_AiHasCardInHandOrField(effect->player, METAMORPHOSIS);
 }

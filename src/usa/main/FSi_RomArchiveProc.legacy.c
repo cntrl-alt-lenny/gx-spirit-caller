@@ -1,6 +1,6 @@
 extern int data_021a823c;
-extern void CARD_UnlockRom(unsigned short v);
-extern void CARD_LockRom(unsigned short v);
+extern void CARD_UnlockRom(unsigned short lockId);
+extern void CARD_LockRom(unsigned short lockId);
 
 int FSi_RomArchiveProc(int unused, int cmd) {
     switch (cmd) {

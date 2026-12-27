@@ -1,7 +1,7 @@
 extern int func_0203dad4(void);
 extern int func_0203db20(void);
-extern void func_02043200(void);
-extern void func_02043280(void);
+extern void DwcNetCheck_StopWorker(void);
+extern void DwcNetCheck_FreeResources(void);
 
 int func_0203dbc0(unsigned char *p) {
     int r;
@@ -16,8 +16,8 @@ int func_0203dbc0(unsigned char *p) {
             return 1;
         }
     } else if (*p == 14) {
-        func_02043200();
-        func_02043280();
+        DwcNetCheck_StopWorker();
+        DwcNetCheck_FreeResources();
         *p = 12;
     } else if (*p < 18) {
         if (func_0203dad4() == 1) {

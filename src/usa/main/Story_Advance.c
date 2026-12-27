@@ -1,34 +1,24 @@
-typedef struct {
-    char pad0[0x8d8];
-    unsigned int flags8d8;
-    char pad1[0x91c - 0x8dc];
-    int field91c;
-    unsigned int field920;
-    unsigned int field924;
-    int field928;
-} SysWork;
+#include "../game/system_calls.h"
 
-extern void *GetSystemWork(void);
-extern unsigned int func_02013a1c(int v);
-extern void Story_AddChapters(int v);
+extern u32 Story_GetChapterPartLimit(int idx);    /* last part of this chapter */
 
-void Story_Advance(unsigned int n) {
-    SysWork *sw = GetSystemWork();
-    unsigned int limit = func_02013a1c(sw->field91c);
+void Story_Advance(u32 parts) {
+    SavedSystem *system = SAVED_SYSTEM();
+    u32 limit = Story_GetChapterPartLimit(system->chapter);
 
-    if (sw->field924 > 2) {
-        sw->field924 = sw->field924 - 1;
+    if (system->unk924 > 2) {
+        system->unk924 = system->unk924 - 1;
     } else {
-        sw->field924 = 1;
-        if (sw->field928 == 0) {
-            unsigned int next = sw->field920 + n;
+        system->unk924 = 1;
+        if (system->unk928 == 0) {
+            u32 next = system->part + parts;
             if (next <= limit) {
-                sw->field920 = next;
+                system->part = next;
             } else {
                 Story_AddChapters(1);
-                sw->field920 = 1;
+                system->part = 1;
             }
         }
     }
-    sw->flags8d8 = (sw->flags8d8 & ~1) | 1;
+    system->flags8d8 = (system->flags8d8 & ~1) | 1;
 }

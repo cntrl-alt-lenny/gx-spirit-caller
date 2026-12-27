@@ -11,7 +11,7 @@ struct Ctx {
 };
 typedef struct Arg { char pad[8]; int off; int len; } Arg;
 
-extern void NNS_G3dGeSendDL(char *a, int b);
+extern void NNS_G3dGeSendDL(char *ptr, int count);
 
 void func_0208428c(Ctx *c, int unused, Arg *a)
 {

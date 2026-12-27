@@ -1,13 +1,13 @@
-/* func_ov002_0226af64: If the per-player slot at data_ov002_022cf09c[(1-arg0)*0x868] is set, fire
- * func_ov002_0226ac08(arg0, 8, 0, 0); otherwise no-op. The (1-arg0)&1 index carries the explicit & 1
- * (gotcha 14) and the 0x868 player stride is a mul.
- */
+#include "../game/ov002_turn.h"
 
-extern void func_ov002_0226ac08(int arg0, int arg1, unsigned short arg2, unsigned short arg3);
-extern int data_ov002_022cf09c[];
+/* Deck counts begin at this label, one player record apart. */
+extern char data_ov002_022cf09c[];
 
-void func_ov002_0226af64(int arg0) {
-    if (*(int *)((char *)data_ov002_022cf09c + ((1 - arg0) & 1) * 0x868) == 0)
+extern void Ov002_StartPlayerRequest(int player, int kind, u16 first, u16 second);
+
+void func_ov002_0226af64(int player) {
+    if (*(int *)((char *)data_ov002_022cf09c + ((1 - player) & 1) * sizeof(Ov002Player)) == 0) {
         return;
-    func_ov002_0226ac08(arg0, 8, 0, 0);
+    }
+    Ov002_StartPlayerRequest(player, 8, 0, 0);
 }

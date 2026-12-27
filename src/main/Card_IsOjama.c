@@ -1,16 +1,18 @@
-int Card_IsOjama(int a0) {
-    switch (a0) {
-    case 0x166a:
-    case 0x1670:
-    case 0x1671:
-    case 0x1672:
-    case 0x1681:
-    case 0x16b3:
-    case 0x16b4:
-    case 0x16cf:
-    case 0x17ee:
-    case 0x1945:
-    case 0x1946:
+#include "game/card_ids.h"
+
+int Card_IsOjama(int id) {
+    switch (id) {
+    case 5738:
+    case OJAMA_TOKEN_1670:
+    case OJAMA_TOKEN_1671:
+    case OJAMA_TOKEN_1672:
+    case 5761:
+    case 5811:
+    case 5812:
+    case 5839:
+    case OJAMA_KING:
+    case OJAMUSCLE:
+    case 6470:
         return 1;
     }
     return 0;

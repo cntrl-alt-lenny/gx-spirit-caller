@@ -1,8 +1,8 @@
 #include <nitro/mi.h>
 
 extern char *gMbWork;
-extern int WM_Disconnect(void (*callback)(void *), unsigned int id);
-extern void func_020a4b6c(void *);
+extern int WM_Disconnect(void (*callback)(void *), unsigned int index);
+extern void func_020a4b6c(void *ev);
 extern void func_020a5d08(int a0);
 
 void MB_DisconnectChild(unsigned int id) {
@@ -10,9 +10,14 @@ void MB_DisconnectChild(unsigned int id) {
     int group;
     int offset;
     unsigned int mask;
+
     WM_Disconnect(func_020a4b6c, id);
-    if (id == 0) return;
-    if (id >= 16) return;
+    if (id == 0) {
+        return;
+    }
+    if (id >= 16) {
+        return;
+    }
     idx = id - 1;
     *(unsigned short *)(gMbWork + idx * 2 + 0x148a) = 0;
     MI_CpuFill8((int *)(gMbWork + 0x14a8) + idx, 0, 4);
@@ -34,8 +39,3 @@ void MB_DisconnectChild(unsigned int id) {
     }
     *(int *)(gMbWork + idx * 4 + 0x14e8) = 0;
 }
-
-
-
-
-

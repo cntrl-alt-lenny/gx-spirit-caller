@@ -1,26 +1,24 @@
-struct Self {
-    unsigned short f0;
-    unsigned short owner : 1;
-    unsigned short : 15;
-    unsigned short f4, f6;
-    unsigned short key, mask;
-};
+#include "../game/ov002_effect_steps.h"
+#include "../game/ov002_battle.h"
+
 extern int Ov002_CanTribute(int self, int player, int slot);
-extern int func_ov002_0223b340(int arg0, int arg1, int arg2);
-extern int func_ov002_0223b378(int key);
-extern int func_ov002_0223b3d4(int key, int idx);
-extern char data_ov002_022cf0c4[];
-int func_ov002_021f117c(struct Self *self, int player, int slot) {
+extern int Ov002_SlotMatchesFusionRequirement(int, int, int);
+extern int Ov002_GetFusionMaterialCount(int fusionId);
+extern int Ov002_GetFusionMaterialRequirement(int key, int idx);
+
+int func_ov002_021f117c(Ov002Effect *effect, int player, int slot) {
     int i, key, mask, count;
-    if (Ov002_CanTribute(self->owner, player, slot) != 0) {
-        if (self->owner == player || *(unsigned short *)(data_ov002_022cf0c4 + (player & 1) * 0x868 + slot * 20) != 0) {
-            key = self->key;
-            mask = self->mask;
-            count = func_ov002_0223b378(key);
+
+    if (Ov002_CanTribute(effect->player, player, slot) != 0) {
+        if (effect->player == player || ACTIVE(PLAYER_OFFSET(player), slot) != 0) {
+            key = effect->targets[0];
+            mask = effect->targets[1];
+            count = Ov002_GetFusionMaterialCount(key);
             for (i = 0; i < count; i++) {
                 if (!(mask & (1 << i))) {
-                    if (func_ov002_0223b340(func_ov002_0223b3d4(key, i), player, slot) != 0)
+                    if (Ov002_SlotMatchesFusionRequirement(Ov002_GetFusionMaterialRequirement(key, i), player, slot) != 0) {
                         return 1;
+                    }
                 }
             }
         }

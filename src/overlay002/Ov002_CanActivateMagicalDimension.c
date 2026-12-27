@@ -8,7 +8,7 @@ extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf178[];
 extern int Ov002_CountFaceUpMonstersOfType(int player, int attr);
 extern int Ov002_CanSpecialSummon(int a);
-extern int Ov002_CountListableCards(int a, int b, int c);
+extern int Ov002_CountListableCards(int player, int card, int filter);
 
 int Ov002_CanActivateMagicalDimension(struct S02206bf8 *self) {
     unsigned int i;

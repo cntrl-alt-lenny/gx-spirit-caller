@@ -1,7 +1,7 @@
 /* data_020fe708 (24 bytes, 4-aligned): OS_SPrintf-style format string.
  * "Nitro WiFi SDK/%d.%d" (20 chars + NUL, zero-padded to 24 bytes
  * (automatic from array size > literal length)).
- * Reader(s): func_0204068c (relocs.txt from:0x020409cc kind:load
+ * Reader(s): DwcAuth_AppendRequestFields (relocs.txt from:0x020409cc kind:load
  * to:0x020fe708).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x020fe708-0x020fe720.

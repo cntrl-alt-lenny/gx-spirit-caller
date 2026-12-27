@@ -10,7 +10,7 @@ int Ov004_ReadOldGameTradeReturn(void) {
         if (x >= 224 && x < 250 && y >= 164 && y < 190) {
             isPressed = 1;
             if (Touch_IsReleased() != 0) {
-                func_0201d370();
+                Wireless_RequestReset();
                 scene->isLeaving = isPressed;
                 scene->nextScreen = SCREEN_LIST;
                 Sound_PlayEffect(SOUND_RETURN, -1, 0, isPressed);
@@ -18,7 +18,7 @@ int Ov004_ReadOldGameTradeReturn(void) {
         }
     } else if (gKeys.pressed & KEY_B) {
         isPressed = 1;
-        func_0201d370();
+        Wireless_RequestReset();
         scene->isLeaving = isPressed;
         scene->nextScreen = SCREEN_LIST;
         Sound_PlayEffect(SOUND_RETURN, -1, 0, isPressed);

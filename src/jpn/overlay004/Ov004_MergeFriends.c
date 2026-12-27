@@ -1,4 +1,3 @@
-/* JPN: friends is at 0x0220efc8, 0x260 bytes earlier than in EUR. */
 #include "ov004_wifi_task.h"
 
 #define FRIEND_AT(i) ((ConnectScene *)((Friend *)scene + (i)))->friends[0]

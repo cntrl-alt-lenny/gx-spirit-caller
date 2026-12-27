@@ -1,82 +1,90 @@
-typedef struct { unsigned int flag0:1; unsigned int flag1:1; unsigned int rest:30; } Flags;
-typedef struct { unsigned int flag0:1; unsigned int rest:31; int field_4; } Arg0202142c;
-typedef struct { unsigned int *pc; int timer; char pad[0x40]; unsigned *active[4]; unsigned *stack[4]; } State;
-typedef struct Obj Obj;
-typedef struct Context Context;
-typedef struct { unsigned kind; union { State *state; Obj *obj; Context *context; } script; int unused; } Entry;
-typedef struct { Flags flags; int active; unsigned int requests; int cb; int arg; int count; Entry entries[128]; } Group;
-extern int func_0202142c(Arg0202142c *arg0);
-extern int Script_Start(int *p);
-extern int Script_Close(Group *p);
-extern int Script_CountFrame(void);
-extern int ScriptObject_RunCommand(State *s);
-extern int ScriptObject_ReadOperand(void *base, int mode, int val);
-extern int ScriptObject_Compare(State *s, unsigned flags, int c, int b);
-extern int func_0202359c(Obj *o);
-extern int func_020240bc(Context *o);
-extern int func_02024630(Obj *o);
-extern int func_02027180(Obj *o);
-extern int func_0202884c(Obj *o);
-extern int func_0202a320(Obj *o);
-typedef struct { int unknown; int index; char pad[0x2c]; Group groups[8]; } Manager;
+#include "game/script_state.h"
 
-int Script_UpdateAll(Manager *base) {
-    State *s;
+extern int ScriptPlayer_PauseUpdates(Script *slot);     /* pause */
+extern int ScriptObject_RunCommand(ScriptObjectState *object);
+extern int ScriptObject_Compare(ScriptObjectState *object, u32 flags, int index, int right);
+
+/* Per-frame updates for object types 1 to 6. */
+extern int Script_UpdateCamera(void *object);
+extern int Script_UpdateLights(void *object);
+extern int Script_UpdateModel(void *object);
+extern int Script_UpdateBackground(void *object);
+extern int Script_UpdateSprite(void *object);
+extern int Script_UpdateEffect(void *object);
+
+int Script_UpdateAll(ScriptPlayer *player) {
+    ScriptObjectState *object;
     int j;
-    Entry *e;
+    ScriptEntry *entry;
     unsigned *event;
     unsigned word;
-    Group *g;
+    Script *script;
     int i;
-    unsigned *old;
+    unsigned *previousPc;
     int value;
-    for (base->index = 0; base->index < 8; ++base->index) {
-        g = &base->groups[base->index];
-        if (g->active != 0 && g->flags.flag0 == 0) {
+
+    for (player->current = 0; player->current < SCRIPT_SLOTS; ++player->current) {
+        script = &player->slots[player->current];
+        if (script->commands != 0 && script->paused == 0) {
             i = 0;
-            if (g->count > 0) {
-                e = g->entries;
+            if (script->count > 0) {
+                entry = script->entries;
                 do {
-                    s = e->script.state;
-                    if (g->flags.flag1) {
-                        for (j = 0; j < 4; j++) {
-                            event = s->active[j];
+                    object = entry->object;
+                    if (script->checkEvents) {
+                        for (j = 0; j < SCRIPT_EVENTS; j++) {
+                            event = object->events[j];
                             if (event != 0) {
                                 word = event[0];
-                                value = (short)ScriptObject_ReadOperand(s, (word >> 16) & 0xff, (unsigned short)event[1]);
-                                if (ScriptObject_Compare(s, (word >> 8) & 0xff, word & 0xff, value)) {
-                                    s->pc = (unsigned int *)event[2];
-                                    for (j = 0; j < 4; j++) s->active[j] = 0;
-                                    s->timer = 0;
+                                value = (short)ScriptObject_ReadOperand(object,
+                                    (word >> 16) & 0xff, (u16)event[1]);
+                                if (ScriptObject_Compare(object, (word >> 8) & 0xff,
+                                    word & 0xff, value)) {
+                                    object->pc = (unsigned int *)event[2];
+                                    for (j = 0; j < SCRIPT_EVENTS; j++) {
+                                        object->events[j] = 0;
+                                    }
+                                    object->timer = 0;
                                 }
                             }
                         }
                     }
-                    switch (e->kind) {
+                    switch (entry->type) {
                     case 0:
-                        old = s->pc;
-                        while ((*s->pc >> 24) != 0xf0) {
-                            if (ScriptObject_RunCommand(s)) break;
+                        previousPc = object->pc;
+                        while ((*object->pc >> 24) != 0xf0) {
+                            if (ScriptObject_RunCommand(object)) {
+                                break;
+                            }
                         }
-                        if (s->pc != old) s->timer = 0;
-                        else ++s->timer;
+                        if (object->pc != previousPc) {
+                            object->timer = 0;
+                        } else {
+                            ++object->timer;
+                        }
                         break;
-                    case 1: func_0202359c(e->script.obj); break;
-                    case 2: func_020240bc(e->script.context); break;
-                    case 3: func_02024630(e->script.obj); break;
-                    case 4: func_02027180(e->script.obj); break;
-                    case 5: func_0202884c(e->script.obj); break;
-                    case 6: func_0202a320(e->script.obj); break;
+                    case 1: Script_UpdateCamera(entry->object); break;
+                    case 2: Script_UpdateLights(entry->object); break;
+                    case 3: Script_UpdateModel(entry->object); break;
+                    case 4: Script_UpdateBackground(entry->object); break;
+                    case 5: Script_UpdateSprite(entry->object); break;
+                    case 6: Script_UpdateEffect(entry->object); break;
                     }
-                    if (g->requests & 8) break;
+                    if (script->requests & REQUEST_REPLACED) {
+                        break;
+                    }
                     ++i;
-                    ++e;
-                } while (i < g->count);
+                    ++entry;
+                } while (i < script->count);
             }
-            if (g->requests & 1) Script_Close(g);
-            else if (g->requests & 4) Script_Start((int *)g);
-            else if (g->requests & 2) func_0202142c((Arg0202142c *)g);
-            g->requests = 0;
+            if (script->requests & REQUEST_CLOSE) {
+                Script_Close(script);
+            } else if (script->requests & REQUEST_START) {
+                Script_Start(script);
+            } else if (script->requests & REQUEST_PAUSE) {
+                ScriptPlayer_PauseUpdates(script);
+            }
+            script->requests = 0;
         }
     }
     Script_CountFrame();

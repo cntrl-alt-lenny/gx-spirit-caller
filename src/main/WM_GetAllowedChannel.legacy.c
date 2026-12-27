@@ -1,4 +1,3 @@
-/* WM_GetAllowedChannel: StyleA -> dc8c() ? 0x8000 : *(u16*)0x027ffcfa. */
 #include <nitro/wm.h>
 
 int WM_GetAllowedChannel(void) {

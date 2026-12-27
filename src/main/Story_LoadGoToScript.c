@@ -1,4 +1,5 @@
-extern char *GetSystemWork(void);
+#include "game/system_work.h"
+
 extern void *Ov000_LoadScriptByName(const char *name);
 extern char data_020c5cf4[];
 extern char data_020c5d08[];
@@ -8,33 +9,33 @@ extern char data_020c5d4c[];
 extern char data_020c5d60[];
 extern char data_020c5d78[];
 
-int Story_LoadGoToScript(int flags, int sub) {
-    char *sys;
+int Story_LoadGoToScript(int flags, int secondPart) {
+    SavedSystem *system;
 
-    sys = GetSystemWork();
-    if (flags & 0x4000) {
-        *(void **)(sys + 0x810) = Ov000_LoadScriptByName(data_020c5cf4);
-    } else if (flags & 0x8000) {
-        if (sub) {
-            *(void **)(sys + 0x810) = Ov000_LoadScriptByName(data_020c5d08);
+    system = SAVED_SYSTEM();
+    if (flags & STORY_GO_SCHOOL) {
+        system->event.script = Ov000_LoadScriptByName(data_020c5cf4);
+    } else if (flags & STORY_GO_SCHOOL_R) {
+        if (secondPart) {
+            system->event.script = Ov000_LoadScriptByName(data_020c5d08);
         } else {
-            *(void **)(sys + 0x810) = Ov000_LoadScriptByName(data_020c5d20);
+            system->event.script = Ov000_LoadScriptByName(data_020c5d20);
         }
-        *(int *)(sys + 0x918) = 4;
-    } else if (flags & 0x10000) {
-        if (sub) {
-            *(void **)(sys + 0x810) = Ov000_LoadScriptByName(data_020c5d38);
+        system->scriptStep = STORY_TRAVEL_NEXT;
+    } else if (flags & STORY_GO_TEST) {
+        if (secondPart) {
+            system->event.script = Ov000_LoadScriptByName(data_020c5d38);
         } else {
-            *(void **)(sys + 0x810) = Ov000_LoadScriptByName(data_020c5d4c);
+            system->event.script = Ov000_LoadScriptByName(data_020c5d4c);
         }
-        *(int *)(sys + 0x918) = 3;
-    } else if (flags & 0x20000) {
-        if (sub) {
-            *(void **)(sys + 0x810) = Ov000_LoadScriptByName(data_020c5d60);
-            *(int *)(sys + 0x918) = 3;
+        system->scriptStep = STORY_TEST_NEXT;
+    } else if (flags & STORY_GO_TEST_R) {
+        if (secondPart) {
+            system->event.script = Ov000_LoadScriptByName(data_020c5d60);
+            system->scriptStep = STORY_TEST_NEXT;
         } else {
-            *(void **)(sys + 0x810) = Ov000_LoadScriptByName(data_020c5d78);
-            *(int *)(sys + 0x918) = 4;
+            system->event.script = Ov000_LoadScriptByName(data_020c5d78);
+            system->scriptStep = STORY_TRAVEL_NEXT;
         }
     }
 

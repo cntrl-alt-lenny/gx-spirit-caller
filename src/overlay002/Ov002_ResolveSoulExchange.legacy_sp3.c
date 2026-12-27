@@ -14,8 +14,8 @@ struct Ov002Self {
     u16 bit2 : 1;
 };
 
-extern void Ov002_AddPlayerEffect(int bit0, u16 val0, int one, int zero);
-extern int Ov002_IsTargetStillThere(void *self, int a, int b);
+extern void Ov002_AddPlayerEffect(int player, u16 val0, int one, int zero);
+extern int Ov002_IsTargetStillThere(void *self, int idx, int out);
 extern unsigned short Ov002_GetTargetSlot(void *node, int idx);
 extern int func_ov002_021d5a08(struct Ov002Self *arg0, int arg1,
                                int arg2, u16 arg3, u16 arg4, u16 arg5);

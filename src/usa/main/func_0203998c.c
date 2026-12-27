@@ -18,11 +18,11 @@ typedef struct Node { int f0; struct Node *next; char pad[0x10]; void *link; } N
 typedef struct { Node *head; void *tail; } Slot;
 typedef struct { char pad[0x18]; Slot slot[1]; } Obj;
 extern Ctl data_0219c3a0;
-extern void *func_0203a7fc(int a0);
-extern Rec *func_02038fd0(char *, int, int, int);
+extern void *Sound_FindArchiveBlock(int a0);
+extern Rec *func_02038fd0(char *file, int id, int index, int flags);
 extern int SND_GetWaveDataCount(void *p);
 extern void func_02095f4c(Obj02096040 *arg0, char *source);
-extern int SND_GetNextInstData(char *, Entry *, Obj02096040 *);
+extern int SND_GetNextInstData(char *base, Entry *out, Obj02096040 *state);
 extern int SND_GetWaveDataAddress(char *arr, int idx);
 extern void SND_SetWaveDataAddress(char *param0, int param1, int param2);
 extern void SND_AssignWaveArc(Obj *o, int i, Node *t);
@@ -61,13 +61,13 @@ int func_0203998c(Task *task, int flags) {
     sync = flags & 0x8000;
     if (w == 0) return 1;
     entries = w->entries;
-    rec = func_0203a7fc(w->target);
+    rec = Sound_FindArchiveBlock(w->target);
     if (rec == 0) return 0;
     if (rec->state != 1) return 0;
     target = rec->payload;
     source = 0;
     if (!(task->flags & 0x70)) {
-        rec = func_0203a7fc(w->source);
+        rec = Sound_FindArchiveBlock(w->source);
         if (rec == 0) return 0;
         if (rec->state != 1) return 0;
         source = rec->payload;

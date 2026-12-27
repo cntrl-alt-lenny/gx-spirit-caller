@@ -1,58 +1,60 @@
+/* A person can have different duelist numbers at different points in the story. */
+#include "game/scene2d.h"
+
 extern const unsigned char data_020be6c4[88];
-extern char gSave[];
 
-int Duelist_GetForPerson(int a) {
-    int byte = data_020be6c4[a];
-    int year = *(int *)(gSave + 0x928);
-    int extra = *(int *)(gSave + 0x92c);
+int Duelist_GetForPerson(int person) {
+    int duelist = data_020be6c4[person];
+    int chapter = gSave.chapter;
+    int part = gSave.part;
 
-    switch (byte) {
+    switch (duelist) {
     case 2:
-        if (year >= 0x24) {
+        if (chapter >= 0x24) {
             return 0x4a;
         }
-        return byte;
+        return duelist;
     case 3:
-        if (year >= 0x29) {
+        if (chapter >= 0x29) {
             return 0x5e;
         }
-        return byte;
+        return duelist;
     case 5:
-        if (year >= 0x18) {
-            byte = 0x4b;
+        if (chapter >= 0x18) {
+            duelist = 0x4b;
         }
-        if (year >= 0x17 && extra >= 0x4) {
-            byte = 0x4b;
+        if (chapter >= 0x17 && part >= 0x4) {
+            duelist = 0x4b;
         }
-        return byte;
+        return duelist;
     case 7:
-        if (year >= 0x2c) {
-            byte = 0x3f;
+        if (chapter >= 0x2c) {
+            duelist = 0x3f;
         }
-        if (year >= 0x2b && extra >= 0x3) {
-            byte = 0x3f;
+        if (chapter >= 0x2b && part >= 0x3) {
+            duelist = 0x3f;
         }
-        return byte;
+        return duelist;
     case 0x49:
-        if (year < 0xa) {
-            byte = 0x2d;
+        if (chapter < 0xa) {
+            duelist = 0x2d;
         }
-        if (year != 0xa) {
-            return byte;
+        if (chapter != 0xa) {
+            return duelist;
         }
-        if (extra < 0x7) {
-            byte = 0x2d;
+        if (part < 0x7) {
+            duelist = 0x2d;
         }
-        return byte;
+        return duelist;
     case 0x3b:
-        if (year == 0x21 && extra == 3) {
-            byte = 0x3c;
+        if (chapter == 0x21 && part == 3) {
+            duelist = 0x3c;
         }
-        if (year == 0x21 && extra == 4) {
-            byte = 0x3d;
+        if (chapter == 0x21 && part == 4) {
+            duelist = 0x3d;
         }
-        return byte;
+        return duelist;
     default:
-        return byte;
+        return duelist;
     }
 }

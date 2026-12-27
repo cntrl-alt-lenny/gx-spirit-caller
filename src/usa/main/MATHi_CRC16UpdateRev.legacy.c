@@ -2,7 +2,8 @@
  * state = table[(state ^ *data++) & 0xff] ^ (state >> 8) for each of
  * `len` bytes, then stores the final state back through *state_ptr.
  */
-void MATHi_CRC16UpdateRev(unsigned short *table, unsigned short *state_ptr, unsigned char *data, unsigned int len) {
+void MATHi_CRC16UpdateRev(unsigned short *table, unsigned short *state_ptr, unsigned char *data,
+    unsigned int len) {
     unsigned int s = *state_ptr;
     unsigned int i;
 
@@ -10,6 +11,5 @@ void MATHi_CRC16UpdateRev(unsigned short *table, unsigned short *state_ptr, unsi
         s = table[(unsigned char)(s ^ *data)] ^ (s >> 8);
         data++;
     }
-
     *state_ptr = (unsigned short)s;
 }

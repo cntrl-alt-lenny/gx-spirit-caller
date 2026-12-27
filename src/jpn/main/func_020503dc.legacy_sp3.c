@@ -7,7 +7,7 @@ extern void DwcMatch_Fail(int a0, int a1);
 extern void func_020500a4(void);
 extern void func_0204c398(int state);
 extern int strtoul(char *s, int end, int base);
-/* Thunk source signatures omit forwarded arguments and the 62790 return. */
+/* A zero result from func_0206271c leads to DwcMatch_Fail. */
 extern void func_02062710(void *p, char *msg, int code);
 extern int func_0206271c(void *p, void *src);
 typedef struct { char pad[0x40]; int field_40; } Obj020624cc;

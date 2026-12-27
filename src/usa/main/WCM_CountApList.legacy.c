@@ -1,7 +1,3 @@
-/* WCM_CountApList: critsec — disable, query, conditional read, restore.
- * Try natural form with single-restore-at-end + goto-skip pattern.
- */
-
 #include <nitro/os_irq.h>
 #include <nitro/wcm.h>
 

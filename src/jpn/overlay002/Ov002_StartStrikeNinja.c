@@ -13,15 +13,15 @@ struct Entity {
 struct State { unsigned char pad[0x5b4]; int step; };
 extern struct State data_ov002_022ce1a8;
 
-extern void Ov002_AddPlayerEffect(int a, int b, int c, int d);
-extern int func_ov002_021f495c(struct Entity *e, int arg);
-extern int func_ov002_021faa84(struct Entity *e, int arg);
+extern void Ov002_AddPlayerEffect(int player, int b, int c, int d);
+extern int Ov002_StartMarkOncePerTurn(struct Entity *effect, int arg);
+extern int Ov002_StartRemoveChosenGraveCards(struct Entity *effect, int arg);
 
 void Ov002_StartStrikeNinja(struct Entity *e, int arg)
 {
     if (data_ov002_022ce1a8.step == 0) {
         Ov002_AddPlayerEffect(e->f0, 0x16b8, 1, e->g6);
-        func_ov002_021f495c(e, arg);
+        Ov002_StartMarkOncePerTurn(e, arg);
     }
-    func_ov002_021faa84(e, arg);
+    Ov002_StartRemoveChosenGraveCards(e, arg);
 }

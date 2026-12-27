@@ -1,3 +1,5 @@
+#include "game/ov002_areas.h"
+
 typedef unsigned int u32;
 struct Slot { u32 id:13; u32 flag:1; u32 pad:8; u32 index:8; u32 rest:2; };
 extern char data_ov002_022cf16c[];
@@ -5,10 +7,10 @@ extern char data_ov002_022cf178[];
 extern char data_ov002_022cf17c[];
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetLevel(int id);
-extern unsigned int func_ov002_021c38c4(int player, int index);
+extern unsigned int func_ov002_021c38c4(int side, int copy);
 extern int func_ov002_021ca440(int arg0, int arg1);
-extern int Ov002_SlotHasEffectValue(int arg0, int arg1, int arg2, int arg3);
-extern void Ov002_AddToCardList(int player, int kind, int index);
+extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForNinjitsuArtOfTransformation(int player, int unused, int limitArg) {
     unsigned int limit = limitArg;
     int offset = (player & 1) * 0x868;
@@ -24,8 +26,9 @@ void Ov002_ListCardsForNinjitsuArtOfTransformation(int player, int unused, int l
             if (type == 10 || type == 11 || type == 16) {
                 if (func_ov002_021c38c4(player, row->index * 2 + row->flag) <= limit) {
                     if (func_ov002_021ca440(player, id) != 0) {
-                        if (Ov002_SlotHasEffectValue(player, 11, 0x12a1, row->index * 2 + row->flag) == 0) {
-                            Ov002_AddToCardList(player, 11, i);
+                        if (Ov002_SlotHasEffectValue(player, PLAYER_EFFECTS, 0x12a1, row->index *
+                                2 + row->flag) == 0) {
+                            Ov002_AddToCardList(player, HAND, i);
                         }
                     }
                 }
@@ -46,8 +49,9 @@ void Ov002_ListCardsForNinjitsuArtOfTransformation(int player, int unused, int l
             if (type == 10 || type == 11 || type == 16) {
                 if (Card_GetLevel(id) <= limit) {
                     if (func_ov002_021ca440(player, id) != 0) {
-                        if (Ov002_SlotHasEffectValue(player, 11, 0x12a1, row->index * 2 + row->flag) == 0) {
-                            Ov002_AddToCardList(player, 13, i);
+                        if (Ov002_SlotHasEffectValue(player, PLAYER_EFFECTS, 0x12a1, row->index *
+                                2 + row->flag) == 0) {
+                            Ov002_AddToCardList(player, DECK, i);
                         }
                     }
                 }

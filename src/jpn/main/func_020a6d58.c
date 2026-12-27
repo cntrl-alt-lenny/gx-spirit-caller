@@ -21,10 +21,10 @@ typedef struct File {
     unsigned int avail;
 } File;
 
-extern int func_020acd20(File *p, int a);
+extern int func_020acd20(File *stream, int value);
 extern void __prep_buffer(File *p);
 extern int __flush_buffer(File *p, unsigned int *out);
-extern char *__memrchr(char *s, int c, unsigned int n);
+extern char *__memrchr(char *data, int value, unsigned int length);
 extern unsigned int _u32_div_f(unsigned int a, unsigned int b);
 
 unsigned int func_020a6d58(char *dst, unsigned int size, unsigned int count, File *p) {

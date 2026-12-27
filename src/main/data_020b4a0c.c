@@ -1,6 +1,6 @@
 /* data_020b4a0c -- 8-entry ascending threshold table (32 bytes).
  *
- * Sole consumer func_02011a94.s: copies the whole 32-byte blob to a
+ * Sole consumer Duelist_GetDeckChapterTier.s: copies the whole 32-byte blob to a
  * stack buffer, then scans it with a runtime loop counter
  * (`ldr r1,[ip,r0,lsl #2]`, computed 4-byte stride) to find the first
  * threshold exceeding an input value -- a classic "bracket lookup".

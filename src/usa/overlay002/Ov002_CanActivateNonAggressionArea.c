@@ -5,7 +5,7 @@ struct Obj {
     u16 bit0 : 1;
 };
 
-extern int func_ov002_021ff264(struct Obj *p, int q);
+extern int Ov002_CanActivateWithDiscardCost(struct Obj *effect, int q);
 
 int Ov002_CanActivateNonAggressionArea(struct Obj *p, int q) {
     if (data_ov002_022cf08c.turnPlayer != p->bit0) {
@@ -14,5 +14,5 @@ int Ov002_CanActivateNonAggressionArea(struct Obj *p, int q) {
     if (data_ov002_022cf08c.phase != 1) {
         return 0;
     }
-    return func_ov002_021ff264(p, q);
+    return Ov002_CanActivateWithDiscardCost(p, q);
 }

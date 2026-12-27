@@ -2,9 +2,9 @@
  * token.
  * "\\pic\\" (5 chars + NUL, zero-padded to 8 bytes (automatic from array
  * size > literal length)).
- * Reader(s): func_0205a18c (relocs.txt from:0x0205a954 kind:load
- * to:0x021008d4); func_0205a974 (relocs.txt from:0x0205ae2c kind:load
- * to:0x021008d4); func_0205af90 (relocs.txt from:0x0205b77c kind:load
+ * Reader(s): Gpi_SetProfileTextField (relocs.txt from:0x0205a954 kind:load
+ * to:0x021008d4); Gpi_SetProfileNumericField (relocs.txt from:0x0205ae2c kind:load
+ * to:0x021008d4); Gpi_HandleProfileReply (relocs.txt from:0x0205b77c kind:load
  * to:0x021008d4).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x021008d4-0x021008dc.

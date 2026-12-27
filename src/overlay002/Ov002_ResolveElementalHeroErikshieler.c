@@ -4,7 +4,7 @@ struct Global { char pad[0x5a8]; int state; int count; };
 extern struct Global data_ov002_022ce288;
 
 extern int Ov002_QueueMoveCopyRemovedToDeck(unsigned int arg0, unsigned int arg1);
-extern void Ov002_QueueDeckShuffle(int arg0);
+extern void Ov002_QueueDeckShuffle(int player);
 extern void func_ov002_021e2b3c(void);
 extern void func_ov002_021e2c5c(void);
 int Ov002_ResolveElementalHeroErikshieler(void) {

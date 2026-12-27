@@ -4,7 +4,6 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-
 typedef struct Context Context;
 typedef struct {
     char pad[0x10];
@@ -12,7 +11,6 @@ typedef struct {
     char pad14[0x18];
     u16 width, height;
 } Object;
-
 struct Context {
     u8 *pc;
     int pad4;
@@ -27,7 +25,10 @@ struct Context {
     u8 *data;
 };
 
-typedef struct { char pad[0xfc]; u32 flags; } State;
+typedef struct {
+    char pad[0xfc];
+    u32 flags;
+} State;
 
 extern int data_02102100[2];
 extern int data_02102104;
@@ -37,13 +38,11 @@ extern int data_021a18b8[], data_021a1894[];
 extern int *NNS_G3dGlbGetInvV(void);
 extern void NNS_G3dGetCurrentMtx(void *a0, void *a1);
 
-static inline u32 packTexCoord(int s, int t)
-{
+static inline u32 packTexCoord(int s, int t) {
     return (u16)(short)(s >> 8) | ((u16)(short)(t >> 8) << 16);
 }
 
-void NNSi_G3dFuncSbc_PRJMAP(Context *c)
-{
+void NNSi_G3dFuncSbc_PRJMAP(Context *c) {
     int mode, skip;
     int width, height;
     int initial[12];
@@ -66,7 +65,9 @@ void NNSi_G3dFuncSbc_PRJMAP(Context *c)
             c->callback(c);
             mode = c->callback ? c->mode : 0;
             skip = c->flags & 0x40;
-        } else skip = 0;
+        } else {
+            skip = 0;
+        }
         if (!skip) {
             width = c->obj->width;
             height = c->obj->height;
@@ -81,17 +82,27 @@ void NNSi_G3dFuncSbc_PRJMAP(Context *c)
             c->callback(c);
             mode = c->callback ? c->mode : 0;
             skip = c->flags & 0x40;
-        } else skip = 0;
+        } else {
+            skip = 0;
+        }
         if (!skip) {
             u8 *base = c->data;
             u8 *table = base + 4 + *(u16 *)(base + 10);
             u8 *entry = base + *(u32 *)(table + *(u16 *)table * c->pc[1] + 4);
             u16 flags = *(u16 *)(entry + 0x1e);
+
             if (flags & 0x2000) {
                 u8 *p = entry + 0x2c;
-                if (!(flags & 2)) p += 8;
-                if (!(flags & 4)) p += 4;
-                if (!(flags & 8)) p += 8;
+
+                if (!(flags & 2)) {
+                    p += 8;
+                }
+                if (!(flags & 4)) {
+                    p += 4;
+                }
+                if (!(flags & 8)) {
+                    p += 8;
+                }
                 NNS_G3dGeBufferOP_N(0x18, p, 0x10);
             }
         }
@@ -99,7 +110,9 @@ void NNSi_G3dFuncSbc_PRJMAP(Context *c)
             c->flags &= ~0x40;
             c->callback(c);
             skip = c->flags & 0x40;
-        } else skip = 0;
+        } else {
+            skip = 0;
+        }
         if (!skip) {
             if (gG3dGlobal.flags & 1) {
                 NNS_G3dGeBufferOP_N(0x1c, data_021a18b8, 3);
@@ -115,7 +128,8 @@ void NNSi_G3dFuncSbc_PRJMAP(Context *c)
             *(int *)0x04000440 = 0;
             *(int *)0x04000444 = 0;
             *(int *)0x04000454 = 0;
-            while (G3X_GetClipMtx(matrix)) {}
+            while (G3X_GetClipMtx(matrix)) {
+            }
             *(int *)0x04000448 = 1;
             *(int *)0x04000440 = 3;
             NNS_G3dGeBufferOP_N(0x16, matrix, 0x10);

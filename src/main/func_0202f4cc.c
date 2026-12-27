@@ -1,6 +1,6 @@
 /* func_0202f4cc — small contiguous-range membership via addls jump-table */
-int func_0202f4cc(int x) {
-    switch (x) {
+int func_0202f4cc(int card) {
+    switch (card) {
     case 0x1aaa:
     case 0x1aab:
     case 0x1aac:

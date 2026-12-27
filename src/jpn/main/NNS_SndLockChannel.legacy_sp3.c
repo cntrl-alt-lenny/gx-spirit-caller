@@ -1,8 +1,7 @@
 extern int data_021a4778;
-extern void SND_LockChannel(int a, int b);
+extern void SND_LockChannel(int channels, int b);
 
-int NNS_SndLockChannel(int mask)
-{
+int NNS_SndLockChannel(int mask) {
     if (mask == 0) {
         return 1;
     }

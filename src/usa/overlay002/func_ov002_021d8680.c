@@ -1,5 +1,9 @@
-/* func_ov002_021d8680: sibling of 021d864c — arg-pack kind 41. */
+#include "game/ov002_command_ids.h"
+
 #include "ov002_core.h"
-void func_ov002_021d8680(int arg0, int arg1) {
-    Ov002_QueueCommand((u16)((arg0 ? 0x8000 : 0) | 41), (u16)arg1, 0, 0);
+
+/* Show the area with no copy or ordinal supplied. */
+void func_ov002_021d8680(int player, int area) {
+    Ov002_QueueCommand((u16)((player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_SHOW_TARGET),
+            (u16)area, 0, 0);
 }

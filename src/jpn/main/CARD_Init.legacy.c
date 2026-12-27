@@ -7,8 +7,10 @@ extern void CARD_InitPulledOutCallback(void);
 
 void CARD_Init(void) {
     char *base = gCartridgeState;
-    if (*(int *)(base + 0x114) != 0)
+
+    if (*(int *)(base + 0x114) != 0) {
         return;
+    }
     *(int *)(base + 0x114) = 1;
     *(int *)(base + 0x24) = 0;
     *(int *)(base + 0x20) = *(int *)(base + 0x24);

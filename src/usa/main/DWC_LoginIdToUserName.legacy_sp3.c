@@ -4,7 +4,7 @@ typedef struct {
     unsigned int unk24;
 } Context;
 
-extern void DWCi_Acc_LoginIdToUserName(void *entry, unsigned int number, char *out);
+extern void DWCi_Acc_LoginIdToUserName(void *login, unsigned int number, char *out);
 
 void DWC_LoginIdToUserName(Context *context, void *entry, char *out) {
     DWCi_Acc_LoginIdToUserName(entry, context->unk24, out);

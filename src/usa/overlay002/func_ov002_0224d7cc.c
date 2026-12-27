@@ -1,7 +1,8 @@
+#include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
 
-extern int func_0202e5b8(int id);
-extern void Ov002_AddToCardList(int player, int kind, int idx);
+extern int func_0202e5b8(int card);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void func_ov002_0224d7cc(int player, int unused1, int unused2) {
     int side = player & 1;
     unsigned int idx = 0;
@@ -11,7 +12,7 @@ void func_ov002_0224d7cc(int player, int unused1, int unused2) {
         Ov002Player *base = &data_ov002_022cf08c.players[side];
         do {
             if (func_0202e5b8(row->id)) {
-                Ov002_AddToCardList(player, 13, idx);
+                Ov002_AddToCardList(player, DECK, idx);
             }
             idx++;
             row++;

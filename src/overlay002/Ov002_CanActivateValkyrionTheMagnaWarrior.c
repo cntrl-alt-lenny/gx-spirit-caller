@@ -7,8 +7,8 @@ struct S4a8 {
     unsigned short pad2 : 1;
 };
 
-extern int Ov002_CanTribute(int a, int b, int c);
-extern int Ov002_CountInGrave(int a, int b);
+extern int Ov002_CanTribute(int self, int player, int slot);
+extern int Ov002_CountInGrave(int side, int id);
 extern int Ov002_CanSpecialSummon(int a);
 extern int Ov002_CountFreeMonsterZonesFor(struct S4a8 *self, int a);
 

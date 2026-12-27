@@ -123,7 +123,6 @@ src/main/func_02065e14.legacy_sp3.c	runtime/string.h	memcmp	extern int memcmp(in
 src/main/func_02066e00.legacy_sp3.c	runtime/string.h	strcpy	extern void strcpy(void*buf,void*a2)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/func_02067154.legacy_sp3.c	runtime/string_compare.h	strcmp	extern int strcmp(void*p,int x)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/func_02068a20.legacy_sp3.c	runtime/stdio.h	atol	extern int atol()	cause	mixes numbers and addresses, or signed and unsigned text
-src/main/func_02068b1c.c	runtime/stdio.h	sprintf	extern void sprintf(rec_02068b1c_t*out,unsigned char*src)	cause	uses the returned object by its fields
 src/main/func_0207f138.legacy_sp3.c	nitro/mi.h	MIi_CpuClear16	extern void MIi_CpuClear16(int,int,int)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/func_02088620.legacy_sp3.c	nitro/os_cache.h	DC_InvalidateRange	extern void DC_InvalidateRange(int a,int b)	cause	mixes numbers and addresses, or signed and unsigned text
 src/main/func_02089ee8.legacy_sp3.c	nnsys/snd_arc_info.h	NNS_SndArcGetCurrent	extern int NNS_SndArcGetCurrent(void)	cause	mixes numbers and addresses, or signed and unsigned text

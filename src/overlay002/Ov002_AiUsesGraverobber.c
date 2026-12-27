@@ -1,26 +1,27 @@
-typedef unsigned short u16;
-typedef struct { u16 id; u16 side:1; u16 rest:15; int fields[5]; } Card;
-typedef struct { int id; int (*test)(Card *, int); } Entry;
+#include "game/ov002_ai.h"
+#include "game/ov002_decision_cards.h"
+
 extern unsigned int Card_GetType(int id);
 extern int Ov002_CountInGrave(int side, int id);
-extern int func_ov002_021fc3e8(Card *card, int arg);
-extern char data_ov002_022cf16c[];
-extern Entry data_ov002_022c9508[];
-extern int data_ov002_022cd524[];
-int Ov002_AiUsesGraverobber(Card *self) {
-    Card copy = *self;
+extern int Ov002_CanPlayHandOrSetCard(Ov002Effect *self, int other);
+
+extern const Ov002AiRule data_ov002_022c9508[];
+
+int Ov002_AiUsesGraverobber(Ov002Effect *effect) {
+    Ov002Effect copy = *effect;
     int i = 0;
-    if (*(int *)(data_ov002_022cf16c + (self->side & 1) * 0x868) <= 0x7d0) return 0;
+
+    if (DUEL.players[effect->player & 1].lifePoints <= 2000) {
+        return 0;
+    }
     do {
-        copy.id = data_ov002_022c9508[i].id;
-        if (Card_GetType(copy.id) == 0x16 &&
-            Ov002_CountInGrave(1 - self->side, copy.id) != 0 &&
-            data_ov002_022c9508[i].test(&copy, 0) != 0 &&
-            func_ov002_021fc3e8(&copy, 0) != 0) {
-            data_ov002_022cd524[4] = copy.id;
+        copy.id = data_ov002_022c9508[i].cardId;
+        if (Card_GetType(copy.id) == 0x16 && Ov002_CountInGrave(1 - effect->player, copy.id) != 0 &&
+                data_ov002_022c9508[i].test(&copy, 0) != 0 && Ov002_CanPlayHandOrSetCard(&copy, 0) != 0) {
+            AI_STATE.choice = copy.id;
             return 1;
         }
         i++;
-    } while (data_ov002_022c9508[i].id != 0x1379);
+    } while (data_ov002_022c9508[i].cardId != GRAVEROBBER);
     return 0;
 }

@@ -1,10 +1,12 @@
-extern unsigned char data_02105ae0[];
-extern int Card_GetIndex(int);
+#include "../game/card_data.h"
 
-unsigned char Card_GetOwnedCount(int arg0) {
-    int i = Card_GetIndex(arg0);
-    if (i % 2 == 0) {
-        return data_02105ae0[i / 2] & 0xf;
+extern u8 data_02105ae0[];          /* gSave.cardCounts */
+
+u8 Card_GetOwnedCount(int id) {
+    int index = Card_GetIndex(id);
+
+    if (index % 2 == 0) {
+        return data_02105ae0[index / 2] & 0xf;
     }
-    return (data_02105ae0[i / 2] & 0xf0) >> 4;
+    return (data_02105ae0[index / 2] & 0xf0) >> 4;
 }

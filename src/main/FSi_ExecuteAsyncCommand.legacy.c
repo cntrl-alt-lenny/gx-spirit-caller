@@ -3,7 +3,11 @@
 #include <nitro/os_sync.h>
 
 typedef struct Context Context;
-typedef struct Container { void *head; void *f04; } Container;
+typedef struct Container {
+    void *head;
+    void *f04;
+} Container;
+
 typedef struct Obj Obj;
 typedef Obj Node;
 struct Obj {
@@ -16,12 +20,21 @@ struct Obj {
 };
 extern Node *FSi_NextCommand(Context *self);
 
-static inline int is_async(Obj *obj) { if (obj->flags & 4) return 1; else return 0; }
+static inline int is_async(Obj *obj) {
+    if (obj->flags & 4) {
+        return 1;
+    } else {
+        return 0;
+    }
+}
 
 void FSi_ExecuteAsyncCommand(Obj *self) {
     Context *ctx = self->state;
     int irq;
-    if (!self) return;
+
+    if (!self) {
+        return;
+    }
     do {
         irq = OS_DisableIrq();
         self->flags |= 0x40;
@@ -32,8 +45,9 @@ void FSi_ExecuteAsyncCommand(Obj *self) {
         }
         self->flags |= 8;
         OS_RestoreIrq(irq);
-        if (FSi_TranslateCommand(self, self->type) == 6) return;
+        if (FSi_TranslateCommand(self, self->type) == 6) {
+            return;
+        }
         self = FSi_NextCommand(ctx);
     } while (self);
 }
-

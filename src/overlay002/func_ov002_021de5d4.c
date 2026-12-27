@@ -1,3 +1,5 @@
+#include "game/ov002_areas.h"
+
 struct QB {
     unsigned short h0;
     unsigned short bit : 1;
@@ -12,7 +14,7 @@ struct Q {
     int w14;
 };
 
-extern int Ov002_MoveSlotsByEffect(struct Q *q, int mask, int cmd, int arg);
+extern int Ov002_MoveSlotsByEffect(struct Q *q, int mask, int kind, int flags);
 
 static inline void Q_init(struct Q *p, int a) {
     int *ip = (int *)p;
@@ -29,5 +31,5 @@ int func_ov002_021de5d4(int a, int b, int c) {
     struct Q q;
     int mask = 1 << (b + a * 16);
     Q_init(&q, a);
-    return (mask & Ov002_MoveSlotsByEffect(&q, mask, 0xf, c)) != 0;
+    return (mask & Ov002_MoveSlotsByEffect(&q, mask, REMOVED, c)) != 0;
 }

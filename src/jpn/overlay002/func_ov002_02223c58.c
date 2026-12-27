@@ -1,12 +1,12 @@
-/* func_ov002_02223c58: unless cd314.unk14 is set, run Ov002_DestroySlot(arg0, cd314.unk4,
- * cd314.unk20). */
-#include "ov002_core.h"
-extern int Ov002_DestroySlot(void *arg0, int a, int b);
+#include "../game/ov002_effect_steps.h"
+#include "../game/ov002_battle.h"
 
-int func_ov002_02223c58(void *arg0) {
-    if (*(int *)(gOv002_Battle + 0x14) != 0)
+extern int Ov002_DestroySlot(void *, int, int);
+
+int func_ov002_02223c58(Ov002Effect *effect) {
+    if (BATTLE.shortRoute != 0) {
         return 0;
-    Ov002_DestroySlot(arg0, *(int *)(gOv002_Battle + 4),
-                        *(int *)(gOv002_Battle + 0x20));
+    }
+    Ov002_DestroySlot(effect, BATTLE.other, BATTLE.otherSlot);
     return 0;
 }

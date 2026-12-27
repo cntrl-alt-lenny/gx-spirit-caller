@@ -1,7 +1,7 @@
 #include "ov004_wifi.h"
 
 extern char *gOv004_FontPaths[];
-extern void NNS_G2dFontInitUTF16(Font *font, void *file);
+extern void NNS_G2dFontInitUTF16(Font *font, void *data);
 
 void Ov004_LoadFonts(void) {
     TextWork *work;

@@ -18,10 +18,11 @@ struct Ce288 {
 extern struct Ce288 data_ov002_022ce288;
 
 extern int data_ov002_022cd744[];
-extern int Ov002_Random(int a);
-extern int func_ov002_021ae664(int a);
-extern void func_ov002_0226b22c(int player, int field6, int c, int d);
-extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern int Ov002_Random(int upperBound);
+extern int Ov002_AskForCoinChoice(int text);
+extern void Ov002_RequestCoinToss(int player, int slot, int count, int prediction);
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+        unsigned short value);
 
 int Ov002_ResolveGoddessOfWhim(void *arg0_raw) {
     struct RecF4Bit2 *f4 = (struct RecF4Bit2 *)((char *)arg0_raw + 4);
@@ -48,7 +49,7 @@ int Ov002_ResolveGoddessOfWhim(void *arg0_raw) {
         if (data_ov002_022cd744[player] == 1) {
             data_ov002_022cf16c.dialogResult = Ov002_Random(2);
         } else {
-            func_ov002_021ae664(0x38);
+            Ov002_AskForCoinChoice(0x38);
         }
         return 0x7f;
     }
@@ -57,7 +58,7 @@ case_7f: {
         int player = f2->player;
         int field5 = f2->field5;
         int answer = data_ov002_022cf16c.dialogResult;
-        func_ov002_0226b22c(player, field5, 1, answer);
+        Ov002_RequestCoinToss(player, field5, 1, answer);
         return 0x7e;
     }
 

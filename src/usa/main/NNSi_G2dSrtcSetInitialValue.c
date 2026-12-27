@@ -1,10 +1,3 @@
-/* push {r4, lr}; mov r4, r0
- *   add r1, r4, #4; mov r0, #0; mov r2, #24
- *   bl MIi_CpuClear16       ; helper(0, &self->f4, 24)
- *   mov r0, #4096; str r0, [r4, #4]; str r0, [r4, #8]
- *   pop
- */
-
 #include <nitro/mi.h>
 
 struct F0207f8a0 {

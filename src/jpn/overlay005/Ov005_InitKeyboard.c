@@ -2,9 +2,9 @@
 
 /* Three ways to load the fonts, one bit for each: to the given memory, to memory of their own, and
  * without the Japanese letters. */
-extern void Text_LoadFontsTo(int fonts, char *memory, int size);
-extern void Text_LoadFonts(int fonts);
-extern void func_02001af8(int fonts);
+extern void Text_LoadFontsTo(int mask, char *dst, int size);
+extern void Text_LoadFonts(int mask);
+extern void Text_LoadSingleByteFonts(int mask);
 
 /* The colours of the names in Ov005_LoadKeyboardGraphics and Ov005_DrawKeys. */
 #define MAKE_PALETTE(n, to, from) \
@@ -67,7 +67,7 @@ int Ov005_InitKeyboard(void) {
             Text_LoadFonts(4);
         }
     } else {
-        func_02001af8(12);
+        Text_LoadSingleByteFonts(12);
     }
     MIi_CpuCopyFast(gTextPalette, BG_PALETTE(0), PALETTE_SIZE);
     MIi_CpuCopyFast(gTextPalette, DB_BG_PALETTE(0), PALETTE_SIZE);

@@ -1,5 +1,3 @@
-/* CPSi_SslClose: clear flag + optional dispatch + clear pointer (sp2p3). */
-
 typedef void (*fn_02074720_t)(void *q);
 
 typedef struct {

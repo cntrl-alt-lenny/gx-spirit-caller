@@ -1,7 +1,7 @@
 /* data_02100a44 (8 bytes, 4-aligned): GameSpy-style key/value protocol
  * token.
  * "\\pmask\\" (7 chars + NUL).
- * Reader(s): func_0205af90 (relocs.txt from:0x0205b774 kind:load
+ * Reader(s): Gpi_HandleProfileReply (relocs.txt from:0x0205b774 kind:load
  * to:0x02100a44).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x02100a44-0x02100a4c.

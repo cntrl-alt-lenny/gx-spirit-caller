@@ -1,7 +1,7 @@
 #include <nitro/os_irq.h>
 #include <nitro/wcm.h>
 
-extern int WM_PowerOff(int a0);
+extern int WM_PowerOff(int callback);
 extern void WcmWmcbCommon(void *self);
 extern void *gWcmWork;
 

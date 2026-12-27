@@ -7,7 +7,7 @@
  *     pop
  */
 extern char data_021014b8[];
-extern int memcmp(int arg, char *p, int n);
+extern int memcmp(int left, char *right, int count);
 
 int func_02065da0(int arg) {
     return memcmp(arg, data_021014b8, 6) == 0;

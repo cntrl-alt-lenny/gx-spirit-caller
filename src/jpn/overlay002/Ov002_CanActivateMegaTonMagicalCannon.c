@@ -15,11 +15,11 @@ struct F02206668_F2 {
 struct F02206668_Self { unsigned short f0; struct F02206668_F2 f2; };
 
 extern int Ov002_CountSpellCountersOf(unsigned int bit);
-extern int func_ov002_021f40a4(struct F02206668_Self *self);
+extern int Ov002_GetSpellCounterCost(struct F02206668_Self *self);
 
 int Ov002_CanActivateMegaTonMagicalCannon(struct F02206668_Self *self) {
     int n;
     if (self->f2.tag6 == 0x23) return 1;
     n = Ov002_CountSpellCountersOf(self->f2.bit0);
-    return n >= func_ov002_021f40a4(self);
+    return n >= Ov002_GetSpellCounterCost(self);
 }

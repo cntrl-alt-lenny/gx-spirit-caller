@@ -18,13 +18,15 @@ struct FuncOv002021eeea4Self {
     unsigned short f10;
 };
 
-extern int func_ov002_021eb614(struct FuncOv002021eeea4Self *self, int a, int b);
-extern int func_ov002_021ec73c(struct FuncOv002021eeea4Self *self, int a, int b);
+extern int Ov002_FitsSlotDestroyAllOtherSpellTraps(struct FuncOv002021eeea4Self *effect, int player,
+        int slot);
+extern int Ov002_FitsSlotOwnFaceUpGroupEffect(struct FuncOv002021eeea4Self *effect, int player,
+        int slot);
 
 void Ov002_FitsSlotAWingbeatOfGiantDragon(struct FuncOv002021eeea4Self *self, int a, int b) {
     if (self->f10) {
-        func_ov002_021eb614(self, a, b);
+        Ov002_FitsSlotDestroyAllOtherSpellTraps(self, a, b);
     } else {
-        func_ov002_021ec73c(self, a, b);
+        Ov002_FitsSlotOwnFaceUpGroupEffect(self, a, b);
     }
 }

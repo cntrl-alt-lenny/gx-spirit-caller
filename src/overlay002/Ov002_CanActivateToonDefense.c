@@ -9,8 +9,8 @@ typedef struct { u32 id:13; u32 rest:19; char tail[16]; } Entry;
 typedef struct { char pre[0x30]; Entry slots[5]; char tail[0x7d4]; } Table;
 extern Table data_ov002_022cf16c[];
 extern char data_ov002_022cf1a4[];
-extern int Card_IsToon(int unused0);
-extern int func_ov002_021b359c(int self, int arg1);
+extern int Card_IsToon(int id);
+extern int Ov002_CountFaceUpMonstersLinkedToId(int player, int sourceId);
 extern int Ov002_GetSlotLevel(int player, int slot);
 int Ov002_CanActivateToonDefense(Obj *self, Obj *other) {
     int side, slot;
@@ -28,7 +28,7 @@ int Ov002_CanActivateToonDefense(Obj *self, Obj *other) {
             if (Card_IsToon(data_ov002_022cf16c[side & 1].slots[slot].id) != 0 &&
                 *(u16 *)(data_ov002_022cf1a4 + sideOffset + slotOffset) != 0 &&
                 Ov002_GetSlotLevel(side, slot) <= 4 &&
-                func_ov002_021b359c(side, 0x1318) == 0) return 2;
+                Ov002_CountFaceUpMonstersLinkedToId(side, 0x1318) == 0) return 2;
         }
     }
     return self->mode == 0;

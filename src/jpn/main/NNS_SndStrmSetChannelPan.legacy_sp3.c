@@ -4,13 +4,13 @@ typedef struct {
     unsigned char bytes[1];
 } T_0208822c;
 
-extern void SND_SetChannelPan(int mask, int a1);
+extern void SND_SetChannelPan(int channels, int pan);
 
-void NNS_SndStrmSetChannelPan(T_0208822c *p, int index, int a1) {
+void NNS_SndStrmSetChannelPan(T_0208822c *stream, int channel, int pan) {
     unsigned char shift;
-    if (index > p->count - 1) {
+    if (channel > stream->count - 1) {
         return;
     }
-    shift = p->bytes[index];
-    SND_SetChannelPan(1 << shift, a1);
+    shift = stream->bytes[channel];
+    SND_SetChannelPan(1 << shift, pan);
 }

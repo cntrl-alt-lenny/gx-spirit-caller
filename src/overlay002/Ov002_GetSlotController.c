@@ -5,8 +5,8 @@ typedef struct Effect { unsigned short id; unsigned short type:4; unsigned short
 extern Effect data_ov002_022d0650[];
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetAttribute(int id);
-extern int Card_GetFlipKind(int x);
-extern int Ov002_GetSlotCardId(int player, int idx);
+extern int Card_GetFlipKind(int id);
+extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CountActiveCardsExceptSides(int a0, int a1, int a2);
 extern int Ov002_GetSpellImmunityMask(int self, int idx);

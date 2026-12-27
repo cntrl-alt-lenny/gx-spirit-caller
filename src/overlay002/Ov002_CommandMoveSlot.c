@@ -1,65 +1,74 @@
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef unsigned int u32;
-typedef struct { u16 player:1; u16 kind:5; u16 index:8; u16 b14:1; u16 b15:1; } Loc;
-typedef struct { u32 id:13; u32 flag13:1; u32 rest:8; u32 hi:8; u32 top:2; } Card;
-typedef struct { u16 a,src,dst,flags; char pad[0x804]; int active,state,unused; Card card; } State;
-typedef struct { Card card; u16 f4; u16 f6; u16 f8; u16 fa; u32 fc; u32 f10; } Slot;
-typedef struct { char pad[0x30]; Slot cards[12]; char tail[0x748]; } Player;
+#include "game/ov002_command.h"
+
 struct Ov002B2240Arg;
-extern State data_ov002_022ce950;
 extern int data_ov002_022cf168;
-extern Player data_ov002_022cf16c[];
+
 extern int data_ov002_022cd73c[];
-typedef struct { char pad[0xd4]; u32 mask; } Field;
-extern Field data_ov002_022d016c;
-extern void *Ov002_GetCardWord(int player,int kind,int extra);
-extern void Ov002_CopyCardWord(int *dst,const int *src);
-extern void func_ov002_021b0c04(int self,int arg1);
-extern void func_ov002_0229cd70(int a,int b,int c);
-extern void func_ov002_0229cd5c(void *dst, int size);
-extern void func_ov002_021b2e04(int from,u16 to);
-extern void func_ov002_021b2240(struct Ov002B2240Arg *self);
-extern int func_ov002_0229ade0(int a,int b,int c,int d);
+
+extern void *Ov002_GetCardWord(int player, int area, int index);
+extern void Ov002_CopyCardWord(int *dst, const int *src);
+extern void Ov002_AddToDuelRecord(int id, int amount);
+extern void Ov002_CopyDuelBytes(int destination, int source, int size);
+extern void Ov002_ClearDuelBytes(void *dst, int size);
+extern void Ov002_RetargetSlotLinks(int oldSource, u16 newSource);
+extern void Ov002_ClearMoveEffectsExcept164F(struct Ov002B2240Arg *slot);
+extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+
 void Ov002_CommandMoveSlot(void) {
- int src=data_ov002_022ce950.src;
- int a=(u8)src;
- int b=(u8)(src>>8);
- int dst=data_ov002_022ce950.dst;
- int c=(u8)dst;
- int d=(u8)(dst>>8);
- Loc from,to;
- switch(data_ov002_022ce950.state) {
- case 0:
-  if(b<=10 && d<=10) { data_ov002_022ce950.state++; return; }
-  data_ov002_022ce950.active=0; return;
- case 1:
-  Ov002_CopyCardWord(&data_ov002_022cf168,Ov002_GetCardWord(a,b,0));
-  if(c==data_ov002_022cd73c[1] && b<=4 && d<=4) func_ov002_021b0c04(0x2d,1);
-  from.player=(u16)a;
-  from.kind=(u16)b;
-  from.index=0;
-  from.b15=data_ov002_022cf16c[a&1].cards[b].f6;
-  from.b14=data_ov002_022cf16c[a&1].cards[b].f8;
-  to.player=(u16)c;
-  to.kind=(u16)d;
-  to.index=0;
-  to.b15=from.b15;
-  to.b14=from.b14;
-  if(d>=5) to.b15=0;
-  func_ov002_0229cd70((int)&data_ov002_022cf16c[c&1].cards[d],(int)(&data_ov002_022cf16c[a&1].cards[b]),20);
-  Ov002_CopyCardWord((int *)&data_ov002_022cf16c[c&1].cards[d],&data_ov002_022cf168);
-  func_ov002_0229cd5c(&data_ov002_022cf16c[a&1].cards[b],20);
-  data_ov002_022d016c.mask&=~(1<<(b+(a<<4)));
-  if(a!=c) data_ov002_022cf16c[c&1].cards[d].f10&=~0x200000;
-  func_ov002_021b2e04((u16)((u8)a|((u8)b<<8)),(u16)((u8)c|((u8)d<<8)));
-  if(d>=5) {
-   func_ov002_021b2240((struct Ov002B2240Arg *)&data_ov002_022cf16c[c&1].cards[d]);
-   data_ov002_022cf16c[c&1].cards[d].f6 = 0;
-   data_ov002_022cf16c[c&1].cards[d].fc = 0;
-  }
-  func_ov002_0229ade0(0x18,(u16)(data_ov002_022ce950.card.hi*2+data_ov002_022ce950.card.flag13),*(u16 *)&from,*(u16 *)&to);
-  data_ov002_022ce950.state++; return;
- default: data_ov002_022ce950.active=0; return;
- }
+    int src = COMMAND.a;
+    int sourcePlayer = (u8)src;
+    int sourceSlot = (u8)(src >> 8);
+    int dst = COMMAND.b;
+    int targetPlayer = (u8)dst;
+    int targetSlot = (u8)(dst >> 8);
+    Ov002CardLocation from, to;
+
+    switch (COMMAND_QUEUE.step) {
+    case 0:
+        if (sourceSlot <= 10 && targetSlot <= 10) {
+            COMMAND_QUEUE.step++;
+            return;
+        }
+        COMMAND_QUEUE.active = 0;
+        return;
+    case 1:
+        Ov002_CopyCardWord(&data_ov002_022cf168, Ov002_GetCardWord(sourcePlayer, sourceSlot, 0));
+        if (targetPlayer == data_ov002_022cd73c[1] && sourceSlot <= 4 && targetSlot <= 4) {
+            Ov002_AddToDuelRecord(0x2d, 1);
+        }
+        from.player = (u16)sourcePlayer;
+        from.area = (u16)sourceSlot;
+        from.index = 0;
+        from.battlePosition = SLOT(sourcePlayer, sourceSlot).battlePosition;
+        from.faceUp = SLOT(sourcePlayer, sourceSlot).faceUp;
+        to.player = (u16)targetPlayer;
+        to.area = (u16)targetSlot;
+        to.index = 0;
+        to.battlePosition = from.battlePosition;
+        to.faceUp = from.faceUp;
+        if (targetSlot >= 5) {
+            to.battlePosition = 0;
+        }
+        Ov002_CopyDuelBytes(
+                (int)&SLOT(targetPlayer, targetSlot), (int)(&SLOT(sourcePlayer, sourceSlot)), 20);
+        Ov002_CopyCardWord((int *)&SLOT(targetPlayer, targetSlot), &data_ov002_022cf168);
+        Ov002_ClearDuelBytes(&SLOT(sourcePlayer, sourceSlot), 20);
+        DUEL.leavingSlots &= ~(1 << (sourceSlot + (sourcePlayer << 4)));
+        if (sourcePlayer != targetPlayer) {
+            SLOT(targetPlayer, targetSlot).flags &= ~SLOT_POSITION_CHANGE_BLOCKED;
+        }
+        Ov002_RetargetSlotLinks((u16)((u8)sourcePlayer | ((u8)sourceSlot << 8)),
+                (u16)((u8)targetPlayer | ((u8)targetSlot << 8)));
+        if (targetSlot >= 5) {
+            Ov002_ClearMoveEffectsExcept164F((struct Ov002B2240Arg *)&SLOT(targetPlayer, targetSlot));
+            SLOT(targetPlayer, targetSlot).battlePosition = 0;
+            SLOT(targetPlayer, targetSlot).counter = 0;
+        }
+        Ov002_StartScreenCommand(0x18, (u16)COPY(COMMAND_QUEUE.card), *(u16 *)&from, *(u16 *)&to);
+        COMMAND_QUEUE.step++;
+        return;
+    default:
+        COMMAND_QUEUE.active = 0;
+        return;
+    }
 }

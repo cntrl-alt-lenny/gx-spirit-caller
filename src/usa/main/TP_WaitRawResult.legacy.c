@@ -1,7 +1,8 @@
 extern void TP_WaitBusy(int mask);
 
-typedef struct { unsigned short x, y; } Pair;
-
+typedef struct {
+    unsigned short x, y;
+} Pair;
 struct S0209a1b8 {
     unsigned char pad0[4];
     Pair a;

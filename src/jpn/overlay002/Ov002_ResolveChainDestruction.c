@@ -1,3 +1,4 @@
+#include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
 
 struct node { u16 id; u16 side:1, rest:15; u16 a:2, skip:1, b:13; u16 f6; u16 arr8[5]; u16 f18; };
@@ -5,16 +6,16 @@ struct State { char pad[0x5a8]; int state; };
 extern struct State data_ov002_022ce1a8;
 
 extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
-extern int Card_HasSameName(int a, int b);
-extern int Card_IsFusion(int unused0);
-extern int Card_IsToken(int unused0);
-extern void *Ov002_GetCardWord(int player, int kind, int extra);
+extern int Card_HasSameName(int first, int second);
+extern int Card_IsFusion(int id);
+extern int Card_IsToken(int id);
+extern void *Ov002_GetCardWord(int player, int area, int index);
 /* The original passes a player index, rather than a self pointer. */
 extern void Ov002_DestroyHandCard(int self, int a, int b, int c);
 extern void Ov002_DestroyDeckCard(int a, int b, int c);
 extern void Ov002_DestroyExtraDeckCard(int a, int b, int c);
-extern void Ov002_QueueDeckShuffle(int arg0);
-extern void Ov002_QueueWait(int arg0);
+extern void Ov002_QueueDeckShuffle(int player);
+extern void Ov002_QueueWait(int threshold);
 int Ov002_ResolveChainDestruction(struct node *p) {
     int side = (unsigned char)Ov002_GetTargetSlot(p,0);
     int card = p->arr8[2];
@@ -26,7 +27,7 @@ int Ov002_ResolveChainDestruction(struct node *p) {
         int i;
         for (i=data_ov002_022cf08c.players[side&1].handCount-1; (int)i>=0; i--) {
             if (Card_HasSameName(data_ov002_022cf08c.players[side&1].hand[i].id,card)) {
-                void *v = Ov002_GetCardWord(side,11,i);
+                void *v = Ov002_GetCardWord(side,HAND,i);
                 Ov002_DestroyHandCard(side,i,(int)v,side != p->side);
             }
         }

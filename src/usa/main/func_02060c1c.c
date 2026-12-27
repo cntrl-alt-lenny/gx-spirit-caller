@@ -1,7 +1,7 @@
-/* func_02060c1c: minimal pass-through thunk to func_02054f8c. */
+/* func_02060c1c: minimal pass-through thunk to Gs_IsSocketReadable. */
 
-extern int func_02054f8c(void *p);
+extern int Gs_IsSocketReadable(void *p);
 
 int func_02060c1c(void *p) {
-    return func_02054f8c(p);
+    return Gs_IsSocketReadable(p);
 }

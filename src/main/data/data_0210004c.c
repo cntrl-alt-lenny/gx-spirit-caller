@@ -1,7 +1,7 @@
 /* data_0210004c (12 bytes, 4-aligned): string constant.
  * "|signed|" (8 chars + NUL, zero-padded to 12 bytes (automatic from array
  * size > literal length)).
- * Reader(s): func_02056d1c (relocs.txt from:0x02057708 kind:load
+ * Reader(s): Gpi_HandleBuddyMessage (relocs.txt from:0x02057708 kind:load
  * to:0x0210004c).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x0210004c-0x02100058.

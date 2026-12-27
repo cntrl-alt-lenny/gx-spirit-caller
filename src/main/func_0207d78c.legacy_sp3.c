@@ -5,8 +5,8 @@ typedef struct { unsigned int start, end; } Range;
 typedef struct { unsigned short tag; unsigned short info; unsigned int size, f8, fc; } Hdr;
 typedef struct { unsigned short tag; unsigned short group:8; unsigned short pad:7; unsigned short used:1; unsigned int size, f8, fc; } Block;
 extern void GetRegionOfMBlock(Range *out, Hdr *p);
-extern char *InitMBlock(int *a0, int a1);
-extern int *InsertMBlock(int *a0, int *n, int *a2);
+extern char *InitMBlock(int *block, int tag);
+extern int *InsertMBlock(int *head, int *block, int *previous);
 extern int RemoveMBlock(int *o, int *n);
 unsigned int func_0207d78c(int *h, int *n, unsigned int addr, unsigned int size, unsigned short flag) {
     Range left, right, used;

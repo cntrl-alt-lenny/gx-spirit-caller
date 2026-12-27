@@ -3,6 +3,7 @@ struct s_020919ac_node {
     int flag;
     struct s_020919ac_node *next;
 };
+
 typedef struct s_020919ac_node Thread;
 struct Scheduler {
     unsigned short pending;
@@ -15,16 +16,20 @@ extern int data_021a62dc;
 extern struct Scheduler gOsThreadInfo;
 extern Thread **data_021a62e8;
 extern void (*data_021a62e4)(Thread *, Thread *);
-extern struct s_020919ac_node *OS_SelectThread(void);
+extern struct s_020919ac_node * OS_SelectThread(void);
 extern int OS_SaveContext(Thread *);
 extern void OS_LoadContext(Thread *);
-/* The assembly returns the processor mode in r0, consumed here. */
+
 extern int OS_GetProcMode(void);
+
 void OSi_RescheduleThread(void) {
     struct Scheduler *s;
     Thread *old;
     Thread *next;
-    if (data_021a62dc != 0) return;
+
+    if (data_021a62dc != 0) {
+        return;
+    }
     s = &gOsThreadInfo;
     if (s->disabled != 0 || OS_GetProcMode() == 0x12) {
         s->pending = 1;
@@ -32,12 +37,21 @@ void OSi_RescheduleThread(void) {
     }
     old = *data_021a62e8;
     next = OS_SelectThread();
-    if (old == next) return;
-    if (next == 0) return;
-    if (old->flag != 2 && OS_SaveContext(old) != 0) return;
-    if (data_021a62e4 != 0) data_021a62e4(old, next);
-    if (s->callback != 0) s->callback(old, next);
+    if (old == next) {
+        return;
+    }
+    if (next == 0) {
+        return;
+    }
+    if (old->flag != 2 && OS_SaveContext(old) != 0) {
+        return;
+    }
+    if (data_021a62e4 != 0) {
+        data_021a62e4(old, next);
+    }
+    if (s->callback != 0) {
+        s->callback(old, next);
+    }
     gOsThreadInfo.current = next;
     OS_LoadContext(next);
 }
-

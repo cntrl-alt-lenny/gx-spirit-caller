@@ -3,7 +3,7 @@
 #include <nitro/pm.h>
 
 extern void PMi_DummyCallback(int value, int *ptr);
-extern int PMi_SetLEDAsync(int a0, void (*cb)(int result, int *out), int *out);
+extern int PMi_SetLEDAsync(int mode, void (*callback)(int result, int *out), int *out);
 int func_0209b014(int a0) {
     int out;
     int r = PMi_SetLEDAsync(a0, PMi_DummyCallback, &out);

@@ -7,7 +7,7 @@ typedef struct {
     unsigned char buf[64];
 } Ctx;
 extern void func_02094688(void *src, void *dst, int n);
-extern void CPSi_md5_block(Ctx *c, void *block);
+extern void CPSi_md5_block(Ctx *ctx, void *block);
 
 void CPSi_md5_calc(Ctx *c, unsigned char *data, unsigned int len) {
     unsigned int i;

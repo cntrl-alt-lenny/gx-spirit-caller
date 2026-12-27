@@ -1,4 +1,4 @@
-extern int func_0201bec4(char *a);
+extern int StoryEvent_PreviewScript(char *a);
 extern char *Story_PrepareScript(void);
 extern char *SysWork_GetStoryEvent(void);
 extern void Ov000_StartScript(int a);
@@ -16,7 +16,7 @@ typedef struct {
 extern State data_ov011_021d3f20;
 int Ov011_RunStoryScript(void) {
     unsigned int value;
-    func_0201bec4(gOv011_Script);
+    StoryEvent_PreviewScript(gOv011_Script);
     Story_PrepareScript();
     Ov000_StartScript(*(int *)SysWork_GetStoryEvent());
     value = SysWork_GetTime();

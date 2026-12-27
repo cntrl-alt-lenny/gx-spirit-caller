@@ -16,12 +16,12 @@ typedef struct {
 } Singleton;
 
 extern Singleton *DwcMatch_GetWork(void);
-extern void DwcMatch_SetState(int x);
-extern int  func_0204aaf4(int);
-extern int  func_0204f0a8(int x);
+extern void DwcMatch_SetState(int state);
+extern int  DwcMatch_CheckBrowserResult(int code);
+extern int  DwcMatch_QueryServers(int x);
 extern int  func_0204d284(int a, int b);
-extern int  func_0204d438(int);
-extern void func_0204bf44(int x);
+extern int  DwcMatch_CheckCommandResult(int);
+extern void func_0204bf44(int action);
 
 int func_0204be40(void) {
     int result;
@@ -33,13 +33,13 @@ int func_0204be40(void) {
     if (DwcMatch_GetWork()->f208 != 0) {
         if (DwcMatch_GetWork()->f15 == 0) {
             DwcMatch_SetState(3);
-            result = func_0204f0a8(0);
-            if (func_0204aaf4(result) != 0)
+            result = DwcMatch_QueryServers(0);
+            if (DwcMatch_CheckBrowserResult(result) != 0)
                 return result;
         } else if (DwcMatch_GetWork()->f15 == 1) {
             DwcMatch_SetState(4);
             result = func_0204d284(DwcMatch_GetWork()->f208, 0);
-            if (func_0204d438(result) != 0)
+            if (DwcMatch_CheckCommandResult(result) != 0)
                 return result;
         }
     } else {

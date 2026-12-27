@@ -18,7 +18,7 @@ typedef struct {
 } ctx_020919d8_t;
 extern char data_0219cf90[];
 extern ctx_020919d8_t data_0219cfa8;
-extern int func_0203c0ec(void);
+extern void *func_0203c0ec(void);
 
 typedef struct { Obj *owner; } OwnerArg;
 void func_0203b9d4(int active, int unused, int *pos, int value, int arg4, OwnerArg ownerArg) {
@@ -30,7 +30,7 @@ void func_0203b9d4(int active, int unused, int *pos, int value, int arg4, OwnerA
         OS_WakeupThreadDirect(&data_0219cfa8);
         return;
     }
-    rec = (Record *)func_0203c0ec();
+    rec = func_0203c0ec();
     if (rec != 0) {
         rec->owner = (Obj *)owner;
         rec->x = pos[0];

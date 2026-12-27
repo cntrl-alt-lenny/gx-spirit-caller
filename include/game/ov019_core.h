@@ -194,14 +194,15 @@ extern int Ov019_CloseDialog(Dialog *dialog);
 extern int Ov019_UpdateDialog(Dialog *dialog);
 extern int Ov019_AddDialogSprites(Dialog *dialog);
 
-extern int Duelist_GetRecord(int duelist, int kind);
+extern int Duelist_GetRecord(int duelist, int result);
 extern int Duelist_GetPerson(int duelist);      /* the same number for all numbers of one person */
-extern int func_02018dcc(int duelist);      /* ListEntry.showPlace */
-extern int func_0201b690(int duelist);      /* ListEntry.place */
+extern int Duelist_IsPlaceVisible(int duelist);      /* ListEntry.showPlace */
+extern int Duelist_GetMapPlace(int duelist);      /* ListEntry.place */
 extern int Story_GetPhase(int chapter);      /* one of eight parts, from 1 */
-extern int Deck_ChooseForPerson(int duelist, int unk1, int chapter, int part, int unk4);    /* the deck */
-extern char *Deck_GetName(int deck);       /* its name */
-extern u32 Deck_GetLevel(int deck);         /* its level */
+/* the deck */
+extern int Deck_ChooseForPerson(int person, int phase, int chapter, int part, int firstOnly);
+extern char *Deck_GetName(int index);       /* its name */
+extern u32 Deck_GetLevel(int index);         /* its level */
 extern int Deck_LevelToStars(int level);        /* the number of stars */
 
 extern u32 SysWork_GetTime(void);             /* the time of the day */

@@ -9,7 +9,7 @@
  *     ldmia sp!, {r4, pc}
  */
 
-extern void GsMem_Free(void *p);
+extern void GsMem_Free(void *block);
 
 void func_0205c764(void **p) {
     GsMem_Free(*p);

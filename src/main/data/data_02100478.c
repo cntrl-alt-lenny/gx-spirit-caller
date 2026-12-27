@@ -2,7 +2,7 @@
  * token.
  * "\\uniquenick\\" (12 chars + NUL, zero-padded to 16 bytes (automatic from
  * array size > literal length)).
- * Reader(s): func_02058a08 (relocs.txt from:0x020590c8 kind:load
+ * Reader(s): Gpi_HandleLoginReply (relocs.txt from:0x020590c8 kind:load
  * to:0x02100478); func_020590f0 (relocs.txt from:0x02059374 kind:load
  * to:0x02100478); func_0205938c (relocs.txt from:0x0205970c kind:load
  * to:0x02100478).

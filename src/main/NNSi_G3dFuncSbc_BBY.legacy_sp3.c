@@ -5,10 +5,24 @@
 
 typedef unsigned char u8;
 typedef unsigned int u32;
-typedef struct { u8 pad[0xfc]; u32 f_fc; } state_021a18b8_t;
-struct Obj { u8 *pc; int pad4; u32 flags; char pad[0x20]; void (*cb)(struct Obj *); char pad30[0x64]; u8 state; };
-struct M44 { int m[16]; };
-struct Mtx43; struct Mtx44;
+typedef struct {
+    u8 pad[0xfc];
+    u32 f_fc;
+} state_021a18b8_t;
+struct Obj {
+    u8 *pc;
+    int pad4;
+    u32 flags;
+    char pad[0x20];
+    void (*cb)(struct Obj *);
+    char pad30[0x64];
+    u8 state;
+};
+struct M44 {
+    int m[16];
+};
+struct Mtx43;
+struct Mtx44;
 extern state_021a18b8_t gG3dGlobal;
 extern int data_021a1904[];
 extern int data_02102298[], data_0210229c[], data_021022a4[], data_021022c8[], data_021022d4[];
@@ -16,47 +30,66 @@ extern state_021a18b8_t *func_020820b8(void);
 extern state_021a18b8_t *func_020820f8(void);
 extern int *NNS_G3dGlbGetInvV(void);
 extern void MTX_Copy43To44_(struct Mtx43 *src, struct Mtx44 *dst);
-extern void MTX_Concat44(struct M44 *a, struct M44 *b, struct M44 *out);
+extern void MTX_Concat44(struct M44 *left, struct M44 *right, struct M44 *out);
 extern int VEC_Mag(int *v);
-void NNSi_G3dFuncSbc_BBY(struct Obj *o, int mode)
-{
+
+void NNSi_G3dFuncSbc_BBY(struct Obj *o, int mode) {
     int a, b;
     struct M44 matrix, tmp1, tmp2;
     int n = 2;
     int *pos = data_021022c8, *scale = data_021022d4, *out = data_021022a4;
     int state, busy;
+
     if (o->flags & 0x200) {
-        if (mode == 0x40 || mode == 0x60) n++;
-        if (mode == 0x20 || mode == 0x60) n++;
+        if (mode == 0x40 || mode == 0x60) {
+            n++;
+        }
+        if (mode == 0x20 || mode == 0x60) {
+            n++;
+        }
         o->pc += n;
         return;
     }
     if (mode == 0x40 || mode == 0x60) {
         n++;
         if (!(o->flags & 0x100)) {
-            if (mode == 0x40) a = o->pc[2];
-            else a = o->pc[3];
+            if (mode == 0x40) {
+                a = o->pc[2];
+            } else {
+                a = o->pc[3];
+            }
             NNS_G3dGeBufferOP_N(0x14, &a, 1);
         }
     }
-    if (o->cb != 0) state = o->state; else state = 0;
+    if (o->cb != 0) {
+        state = o->state;
+    } else {
+        state = 0;
+    }
     if (state == 1) {
         o->flags &= ~0x40;
         o->cb(o);
-        if (o->cb != 0) state = o->state; else state = 0;
+        if (o->cb != 0) {
+            state = o->state;
+        } else {
+            state = 0;
+        }
         busy = o->flags & 0x40;
-    } else busy = 0;
+    } else {
+        busy = 0;
+    }
     if (!(o->flags & 0x100) && !busy) {
         NNS_G3dGeFlushBuffer();
         *(volatile int *)0x04000400 = 0x151110;
         *(volatile int *)0x04000400 = 0;
         *(volatile int *)0x04000400 = 0;
-        while (G3X_GetClipMtx(matrix.m) != 0) {}
+        while (G3X_GetClipMtx(matrix.m) != 0) {
+        }
         if (gG3dGlobal.f_fc & 1) {
-            MTX_Copy43To44_((struct Mtx43 *)func_020820f8(), (struct Mtx44 *)&tmp1);
+            MTX_Copy43To44_((struct Mtx43 *)func_020820f8(), (struct Mtx44 *)& tmp1);
             MTX_Concat44(&matrix, &tmp1, &matrix);
         } else if (gG3dGlobal.f_fc & 2) {
-            MTX_Copy43To44_((struct Mtx43 *)data_021a1904, (struct Mtx44 *)&tmp2);
+            MTX_Copy43To44_((struct Mtx43 *)data_021a1904, (struct Mtx44 *)& tmp2);
             MTX_Concat44(&matrix, &tmp2, &matrix);
         }
         pos[0] = matrix.m[12];
@@ -86,13 +119,17 @@ void NNSi_G3dFuncSbc_BBY(struct Obj *o, int mode)
             MIi_CpuSend32(NNS_G3dGlbGetInvV(), (void *)0x04000400, 0x30);
             *(volatile int *)0x04000400 = 0x1b19;
             MIi_CpuSend32(data_021022a4, (void *)0x04000400, 0x3c);
-        } else MIi_CpuSend32(data_02102298, (void *)0x04000400, 0x48);
+        } else {
+            MIi_CpuSend32(data_02102298, (void *)0x04000400, 0x48);
+        }
     }
     if (state == 3) {
         o->flags &= ~0x40;
         o->cb(o);
         busy = o->flags & 0x40;
-    } else busy = 0;
+    } else {
+        busy = 0;
+    }
     if (mode == 0x20 || mode == 0x60) {
         n++;
         if (!busy && !(o->flags & 0x100)) {
@@ -102,6 +139,3 @@ void NNSi_G3dFuncSbc_BBY(struct Obj *o, int mode)
     }
     o->pc += n;
 }
-
-
-

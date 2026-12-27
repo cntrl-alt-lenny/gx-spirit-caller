@@ -16,7 +16,7 @@ typedef struct Rec_0208aa0c {
 } Rec_0208aa0c;
 
 extern Rec_0208aa0c data_021a5c5c[];
-extern void StopStrm(Rec_0208aa0c *rec, int arg);
+extern void StopStrm(Rec_0208aa0c *self, int arg);
 
 void func_0208a924(int arg) {
     int i;

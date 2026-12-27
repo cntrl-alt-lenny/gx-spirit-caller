@@ -1,22 +1,15 @@
-/* WMi_StartMP: validates a bunch of preconditions on a context
- * (returned by WMi_GetSystemWork()->field4), then builds a 0x30-byte
- * request packet (0xe tag, param1/param2>>1/param3/param4, plus a
- * 0x1c-byte payload copied from param5) and submits it via
- * WMi_SendCommandDirect. Returns an error code from the first failing check,
- * or 2 on submit failure, or the submit's own nonzero result.
- */
+/* Check the current state before building the request. */
 #include <nitro/mi.h>
 #include <nitro/os_cache.h>
 #include <nitro/wm.h>
 
 extern int WM_GetMPReceiveBufferSize(void);
 extern int WM_GetMPSendBufferSize(void);
-extern void WMi_SetCallbackTable(int code, void *param0);
-extern int WMi_SendCommandDirect(void *buf, int size);
+extern void WMi_SetCallbackTable(int index, void *callback);
+extern int WMi_SendCommandDirect(void *command, int size);
 
 int WMi_StartMP(void *param0, void *param1, int param2, int param3,
-                   unsigned short param4, void *param5)
-{
+                   unsigned short param4, void *param5) {
     char *r5;
     int rc;
 

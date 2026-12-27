@@ -23,9 +23,9 @@ typedef struct {
     u32 rest : 18;
 } E;
 
-extern int Ov002_FindCard(int idx);
-extern E *Ov002_GetCardWord(int b0, int b1, int hi);
-extern int Card_IsMonster(int x);
+extern int Ov002_FindCard(int copy);
+extern E *Ov002_GetCardWord(int player, int area, int index);
+extern int Card_IsMonster(int id);
 
 int Ov002_CanActivateMichizure(S *p) {
     if (p->kind == 0x16 || p->kind == 0x1b) {

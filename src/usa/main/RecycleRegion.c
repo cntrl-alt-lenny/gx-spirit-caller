@@ -18,8 +18,8 @@ typedef struct {
     unsigned int end;
 } Range;
 extern Node *RemoveMBlock(Heap *h, Node *n);
-extern Node *InitMBlock(Range *r, int tag);
-extern int *InsertMBlock(Heap *h, Node *n, Node *after);
+extern Node *InitMBlock(Range *block, int tag);
+extern int *InsertMBlock(Heap *head, Node *block, Node *previous);
 
 int RecycleRegion(Heap *h, Range *r) {
     Range t;

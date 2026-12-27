@@ -34,8 +34,8 @@ enum {
 };
 
 extern void string_put_char(TextSink *sink, char c);
-extern void string_fill_char(TextSink *sink, char c, int count);
-extern void string_put_string(TextSink *sink, const char *text, int count);
+extern void string_fill_char(TextSink *sink, char val, int count);
+extern void string_put_string(TextSink *sink, const char *source, int count);
 
 /* First byte of a two-byte Shift-JIS character: 0x81 to 0x9f or 0xe0 to 0xfc. */
 static inline int IsLeadByte(u8 c) {

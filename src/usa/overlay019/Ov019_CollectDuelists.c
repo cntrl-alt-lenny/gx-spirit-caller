@@ -47,8 +47,8 @@ void Ov019_CollectDuelists(DuelistList *list) {
         met = met > 0;
         if (Ov019_CanListDuelist(list, duelist, count + 1) && met) {
             entry->duelist = duelist;
-            entry->showPlace = func_02018d98(duelist);
-            entry->place = func_0201b650(i);
+            entry->showPlace = Duelist_IsPlaceVisible(duelist);
+            entry->place = Duelist_GetMapPlace(i);
             entry++;
             count++;
         }

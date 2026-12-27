@@ -8,11 +8,11 @@ struct S02203db4 {
     u16 rest : 15;
 };
 
-extern int Card_IsAmazoness(int arg0);
-extern int Ov002_CountFaceUpMonstersWhere(int bit, void *fn);
-extern int func_ov002_022015cc(struct S02203db4 *self, int arg);
+extern int Card_IsAmazoness(int id);
+extern int Ov002_CountFaceUpMonstersWhere(int player, void *fn);
+extern int Ov002_CanActivateOnOpposingAttack(struct S02203db4 *effect, int arg);
 
 int Ov002_CanActivateAmazonessArchers(struct S02203db4 *self, int arg) {
     if (Ov002_CountFaceUpMonstersWhere(self->bit0, (void *)Card_IsAmazoness) == 0) return 0;
-    return func_ov002_022015cc(self, arg);
+    return Ov002_CanActivateOnOpposingAttack(self, arg);
 }

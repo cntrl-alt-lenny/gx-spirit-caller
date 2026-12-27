@@ -1,28 +1,20 @@
-typedef struct {
-    unsigned short kind : 8;
-    unsigned short rest : 8;
-    unsigned short f2;
-    unsigned short b0 : 1;
-    unsigned short b1 : 1;
-    unsigned short b2 : 1;
-    unsigned short rest2 : 13;
-} Entry_0200a3b8;
+#include "../game/scene2d.h"
 
-extern Entry_0200a3b8 data_02106730[];
+extern SavedMail data_02106730[];      /* gSave.mail */
 
 int Mail_TakeNew(void) {
-    int r = 0;
-    Entry_0200a3b8 *e;
+    int found = 0;
+    SavedMail *message;
     int i;
 
-    e = data_02106730;
-    for (i = 0; i < 0x50; i++, e++) {
-        if (e->kind != 0) {
-            if (e->b2 == 0) {
-                e->b2 = 1;
-                r = 1;
+    message = data_02106730;
+    for (i = 0; i < SAVED_MAIL_COUNT; i++, message++) {
+        if (message->id != 0) {
+            if (message->announced == 0) {
+                message->announced = 1;
+                found = 1;
             }
         }
     }
-    return r;
+    return found;
 }

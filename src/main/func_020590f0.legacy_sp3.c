@@ -1,9 +1,9 @@
 extern int func_020aaddc(const char *s);
 extern void func_02054b00(int a0);
-extern int func_02054ad0(int low, int high);
-extern void func_020548f4(char *src, signed char *dst, int len, int mode);
-extern int Gpi_AppendString(void *ctx, void *buf, char *s);
-extern int Gpi_AppendInt(void *a0, void *a1, int unused2);
+extern int func_02054ad0(int lower, int upper);
+extern void Gs_EncodeBase64Variant(char *src, signed char *dst, int len, int mode);
+extern int Gpi_AppendString(void *context, void *buffer, char *text);
+extern int Gpi_AppendInt(void *context, void *dst, int unused2);
 extern char data_02100514[], data_02100520[], data_02100528[], data_02100530[], data_02100540[], data_0210054c[], data_0219e434[], data_02100558[], data_02100478[], data_02100568[], data_02100574[], data_02100364[];
 typedef struct { char pad[0x177]; char key[0x1f]; } Context;
 typedef struct { char pad[0x2c2]; char key[0x41]; } Other;
@@ -20,7 +20,7 @@ int func_020590f0(Context **owner, Other *other) {
         raw[i] = ctx->key[i] ^ (char)func_02054ad0(0, 255);
     }
     raw[i] = 0;
-    func_020548f4(raw, encoded, len, 1);
+    Gs_EncodeBase64Variant(raw, encoded, len, 1);
     Gpi_AppendString(owner, (char *)ctx + 0x1f4, data_02100514);
     Gpi_AppendString(owner, (char *)ctx + 0x1f4, data_02100520);
     Gpi_AppendString(owner, (char *)ctx + 0x1f4, ((char *)ctx + 0x144));
@@ -44,7 +44,7 @@ int func_020590f0(Context **owner, Other *other) {
             raw2[i] = other->key[i] ^ (char)func_02054ad0(0, 255);
         }
         raw2[i] = 0;
-        func_020548f4(raw2, encoded2, len2, 1);
+        Gs_EncodeBase64Variant(raw2, encoded2, len2, 1);
         Gpi_AppendString(owner, (char *)ctx + 0x1f4, data_02100568);
         Gpi_AppendString(owner, (char *)ctx + 0x1f4, (char *)encoded2);
     }

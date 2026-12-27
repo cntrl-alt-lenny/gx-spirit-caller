@@ -6,8 +6,8 @@ typedef struct {
 
 extern char data_ov002_022cf0c2[];
 
-extern int Ov002_IsTargetStillThere(S_t *a, int b, int *out);
-extern int Ov002_TryChangePosition(S_t *a, int b0, int b1, int b2, int b3);
+extern int Ov002_IsTargetStillThere(S_t *self, int idx, int *out);
+extern int Ov002_TryChangePosition(S_t *self, int player, int idx, int b2, int b3);
 
 int Ov002_ResolveBlockAttack(S_t *a) {
     int val;

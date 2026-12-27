@@ -1,6 +1,6 @@
 /* func_ov002_021e2c5c: per-tick countdown hub (33 band-callers).
  * Guarded by data_ov002_022ce288.f1496; if a card-list slot is in state 2,
- * fire func_ov002_021b1570(10, -1, &arg, 2) with arg=0; otherwise decrement
+ * fire Ov002_SendLinkMessage(10, -1, &arg, 2) with arg=0; otherwise decrement
  * the f1484 countdown. Sibling func_ov002_021e2b3c is the count-UP form.
  *
  * Struct externs are the anti-fold form (base + [#offset]); orig keeps the
@@ -14,7 +14,7 @@ struct ce288 { char _a[1484]; int f1484; char _b[8]; int f1496; };
 extern struct ce288 data_ov002_022ce288;
 
 extern int data_ov002_022cd744[];
-extern void func_ov002_021b1570(int a, int b, unsigned short *c, int d);
+extern void Ov002_SendLinkMessage(int message, int header, unsigned short *payload, int bytes);
 
 void func_ov002_021e2c5c(void) {
     unsigned short local;
@@ -24,6 +24,6 @@ void func_ov002_021e2c5c(void) {
         data_ov002_022ce288.f1484--;
     } else {
         local = 0;
-        func_ov002_021b1570(10, -1, &local, 2);
+        Ov002_SendLinkMessage(10, -1, &local, 2);
     }
 }

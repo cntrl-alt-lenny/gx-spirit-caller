@@ -2,8 +2,8 @@
  * Card_GetMaxCounters accepts the current Ov002_GetSlotCardId handle, returns the
  * int at row arg1 of player (arg0&1)'s cf0c8 table; else 0. */
 extern int data_ov002_022cf0c8[];
-extern int Ov002_GetSlotCardId(int a, int b);
-extern int Card_GetMaxCounters(int a);
+extern int Ov002_GetSlotCardId(int player, int slot);
+extern int Card_GetMaxCounters(int card);
 int func_ov002_021b9d20(int arg0, int arg1) {
     if (Card_GetMaxCounters(Ov002_GetSlotCardId(arg0, arg1)) == 0)
         return 0;

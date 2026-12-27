@@ -1,7 +1,3 @@
-/* NNS_G3dRenderObjInit: zero a 0x54-byte struct via Fill32, then store
- * arg1 to f_4 and three globals to f_c / f_14 / f_1c. sp3 signature.
- */
-
 #include <nitro/mi.h>
 
 extern int data_021020d4;

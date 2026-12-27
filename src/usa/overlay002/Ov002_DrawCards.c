@@ -5,8 +5,8 @@
  *     bx  ip
  */
 
-extern int Ov002_QueueDrawCards(int a, int b, int c);
+extern int Ov002_QueueDrawCards(int player, int count, int reason);
 
-int Ov002_DrawCards(int a, int b) {
-    return Ov002_QueueDrawCards(a, b, 0x1);
+int Ov002_DrawCards(int player, int count) {
+    return Ov002_QueueDrawCards(player, count, 0x1);
 }

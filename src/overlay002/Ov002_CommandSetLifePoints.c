@@ -1,31 +1,36 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_command.h"
 
-typedef struct { unsigned short flags, value; char pad[0x808]; int active, state; } Event;
-extern Event data_ov002_022ce950;
 extern int data_ov002_022cd73c[];
 
-extern int func_ov002_0229ade0(int a, int b, int c, int d);
-extern int Ov002_IsScreenCommandBusy(int arg);
-extern void func_ov002_021b0b54(int id, int value);
-extern void func_ov002_021b0bdc(void *self, int arg);
+extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+extern int Ov002_IsScreenCommandBusy(int screen);
+extern void Ov002_SetDuelRecord(int id, int value);
+extern void Ov002_UpdateDuelRecordMax(int id, int value);
+
 void Ov002_CommandSetLifePoints(void) {
-    int flag = (data_ov002_022ce950.flags & 0x8000) != 0;
-    int value = data_ov002_022ce950.value;
-    int old;
-    switch (data_ov002_022ce950.state) {
+    int player = COMMAND_PLAYER;
+    int lifePoints = COMMAND.a;
+    int previous;
+
+    switch (COMMAND_QUEUE.step) {
     case 0:
-        func_ov002_0229ade0(13, flag, value, 0);
-        ++data_ov002_022ce950.state;
+        Ov002_StartScreenCommand(13, player, lifePoints, 0);
+        ++COMMAND_QUEUE.step;
         break;
     case 1:
-        if (Ov002_IsScreenCommandBusy(13) != 0) return;
-        old = data_ov002_022cf16c.players[flag & 1].lifePoints;
-        data_ov002_022cf16c.players[flag & 1].lifePoints = value;
-        if (flag == data_ov002_022cd73c[1] && data_ov002_022cf16c.players[flag & 1].lifePoints < old)
-            func_ov002_021b0b54(54, 1);
-        func_ov002_021b0bdc((void *)19, data_ov002_022cf16c.players[data_ov002_022cd73c[1] & 1].lifePoints);
-        func_ov002_021b0bdc((void *)20, data_ov002_022cf16c.players[(data_ov002_022cd73c[1] ^ 1) & 1].lifePoints - data_ov002_022cf16c.players[data_ov002_022cd73c[1] & 1].lifePoints);
-        data_ov002_022ce950.active = 0;
+        if (Ov002_IsScreenCommandBusy(13) != 0) {
+            return;
+        }
+        previous = DUEL.players[player & 1].lifePoints;
+        DUEL.players[player & 1].lifePoints = lifePoints;
+        if (player == data_ov002_022cd73c[1] && DUEL.players[player & 1].lifePoints < previous) {
+            Ov002_SetDuelRecord(54, 1);
+        }
+        Ov002_UpdateDuelRecordMax(19, DUEL.players[data_ov002_022cd73c[1] & 1].lifePoints);
+        Ov002_UpdateDuelRecordMax(
+                20, DUEL.players[(data_ov002_022cd73c[1] ^ 1) & 1].lifePoints -
+                                    DUEL.players[data_ov002_022cd73c[1] & 1].lifePoints);
+        COMMAND_QUEUE.active = 0;
         break;
     }
 }

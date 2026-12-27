@@ -11,7 +11,7 @@ typedef struct {
 
 extern State *data_0219ebf4;
 extern int data_02101d18;
-extern int func_02068a40(Obj02068ab4 *self, int b, int c);
+extern int GsServer_GetStringField(Obj02068ab4 *self, int b, int c);
 /* The thunk forwards two comparison operands and its integer result. */
 extern int func_020b1864(int a, int b);
 
@@ -20,7 +20,7 @@ int func_0206b818(Obj02068ab4 **a, Obj02068ab4 **b) {
     int second;
     int result;
     
-    result = func_020b1864(func_02068a40(*a, data_0219ebf4->field_498, (int)&data_02101d18), func_02068a40(*b, data_0219ebf4->field_498, (unsigned int)&data_02101d18));
+    result = func_020b1864(GsServer_GetStringField(*a, data_0219ebf4->field_498, (int)&data_02101d18), GsServer_GetStringField(*b, data_0219ebf4->field_498, (unsigned int)&data_02101d18));
     if (data_0219ebf4->field_49c == 0) result = -result;
     return result;
 }

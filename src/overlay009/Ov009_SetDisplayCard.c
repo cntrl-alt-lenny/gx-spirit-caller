@@ -5,7 +5,7 @@ int Ov009_SetDisplayCard(Display *display, int card, int always) {
     if (card != display->card || always != 0) {
         display->card = card;
         {
-            void *object = (void *)Script_FindObject(display->script, OBJECT_3D, 2);
+            void *object = Script_FindObject(display->script, OBJECT_3D, 2);
 
             ScriptObject_SetValue(object, VALUE_PICTURE, PATH_CARD);
             ScriptObject_SetValue(object, VALUE_FLAGS, 0x41);

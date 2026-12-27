@@ -9,28 +9,32 @@ extern void RequestCommandProc(void);
 int SND_AllocCommand(int a) {
     int r;
 
-    if (IsCommandAvailable() == 0) return 0;
-
+    if (IsCommandAvailable() == 0) {
+        return 0;
+    }
     r = AllocCommand();
-    if (r != 0) return r;
-
-    if ((a & 1) == 0) return 0;
-
+    if (r != 0) {
+        return r;
+    }
+    if ((a & 1) == 0) {
+        return 0;
+    }
     if (SND_CountWaitingCommand() > 0) {
         a = 0;
-        while (SND_RecvCommandReply(a) != 0) { }
+        while (SND_RecvCommandReply(a) != 0) {
+        }
         r = AllocCommand();
-        if (r != 0) return r;
+        if (r != 0) {
+            return r;
+        }
     } else {
         SND_FlushCommand(1);
     }
-
     RequestCommandProc();
     a = 1;
     do {
         SND_RecvCommandReply(a);
         r = AllocCommand();
     } while (r == 0);
-
     return r;
 }

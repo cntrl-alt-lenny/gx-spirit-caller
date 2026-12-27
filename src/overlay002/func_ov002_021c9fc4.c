@@ -1,9 +1,9 @@
 #include "ov002_core.h"
 
-extern int Ov002_SlotHasEffect(int, int, int);
-extern int Ov002_SlotHasEffectValue(int, int, int, int);
-extern int Ov002_CountActiveCardsOf(int, int, int);
-extern int Ov002_CountActiveCards(int);
+extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
+extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
+extern int Ov002_CountActiveCardsOf(int player, int id, int except);
+extern int Ov002_CountActiveCards(int id);
 extern char data_ov002_022cf288[];
 
 int func_ov002_021c9fc4(int arg0) {

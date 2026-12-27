@@ -7,7 +7,7 @@
  *   mov r0, #0; pop
  */
 
-extern int Ov002_GetFittingSlots(void *);
+extern int Ov002_GetFittingSlots(void *effect);
 extern int Ov002_RemoveSlotsFromPlay(void *self, int n, int k);
 
 int Ov002_ResolveBottomlessTrapHole(void *self) {

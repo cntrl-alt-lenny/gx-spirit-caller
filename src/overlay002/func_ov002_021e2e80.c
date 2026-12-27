@@ -17,11 +17,11 @@ extern int data_ov002_022cd744[];
 typedef struct { Entry entries[48]; int count; u32 pad[3]; u32 count2; } Table;
 extern Table data_ov002_022ce288;
 extern Entry data_ov002_022ce588[];
-extern void func_ov002_021b1570(int a, int b, void *c, int n);
+extern void Ov002_SendLinkMessage(int message, int header, void *payload, int bytes);
 extern int Ov002_FindCopyByCardId(int a, u32 b);
-extern int Ov002_AllowsDuplicateTrigger(int a);
-extern void func_ov002_0229cd5c(void *dst, int size);
-void func_ov002_021e2e80(int mode, u32 packed, int index, u32 value) {
+extern int Ov002_AllowsDuplicateTrigger(int id);
+extern void Ov002_ClearDuelBytes(void *dst, int size);
+void func_ov002_021e2e80(int mode, u32 packed, int copy, u32 value) {
     int n;
     int i;
     Entry *scan;
@@ -29,14 +29,14 @@ void func_ov002_021e2e80(int mode, u32 packed, int index, u32 value) {
     u32 id;
     u16 buf[6];
     u16 side, flag14, flags, slot, kind;
-    if ((index >> 1) == 0)
-        index = (u16)Ov002_FindCopyByCardId((packed & 0x80000000) >> 31, (u16)packed);
+    if ((copy >> 1) == 0)
+        copy = (u16)Ov002_FindCopyByCardId((packed & 0x80000000) >> 31, (u16)packed);
     id = packed & 0xffff;
     if (id == 0) return;
     if (*(int *)(data_ov002_022d016c + 0xd0c) != 0 && data_ov002_022cd744[*(int *)(data_ov002_022d016c + 0xcec)] == 2) {
         buf[0] = mode; buf[1] = packed; buf[2] = (u32)packed >> 16;
-        buf[3] = value; buf[4] = value >> 16; buf[5] = index;
-        func_ov002_021b1570(20, -1, buf, 12);
+        buf[3] = value; buf[4] = value >> 16; buf[5] = copy;
+        Ov002_SendLinkMessage(20, -1, buf, 12);
         return;
     }
     if (mode != 0) {
@@ -47,14 +47,14 @@ void func_ov002_021e2e80(int mode, u32 packed, int index, u32 value) {
     } else {
         scan = data_ov002_022ce288.entries;
         for (i = 0; (u32)i < data_ov002_022ce288.count2; i++, scan++) {
-            if (index == ((u32)(scan->indexbits << 17) >> 23) && scan->id == id) {
+            if (copy == ((u32)(scan->indexbits << 17) >> 23) && scan->id == id) {
                 if (Ov002_AllowsDuplicateTrigger(scan->id) == 0) return;
             }
         }
         entry = &(data_ov002_022ce288.entries)[data_ov002_022ce288.count2];
         ++data_ov002_022ce288.count2;
     }
-    func_ov002_0229cd5c(entry, 24);
+    Ov002_ClearDuelBytes(entry, 24);
     entry->id = id;
     side = (packed & 0x80000000) >> 31;
     entry->side = side;
@@ -66,6 +66,6 @@ void func_ov002_021e2e80(int mode, u32 packed, int index, u32 value) {
     entry->flags = flags;
     entry->slot = slot;
     entry->kind = kind;
-    entry->indexbits = (entry->indexbits & 0xffff803f) | ((u32)index << 23 >> 17);
+    entry->indexbits = (entry->indexbits & 0xffff803f) | ((u32)copy << 23 >> 17);
     entry->value = value;
 }

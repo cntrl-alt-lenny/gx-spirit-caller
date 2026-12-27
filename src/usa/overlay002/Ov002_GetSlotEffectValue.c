@@ -1,10 +1,8 @@
-/* Ov002_GetSlotEffectValue: Cluster A 2-D 0x868 lookup → 021b3b30(v,arg2);
- * returns the matched node's f4, or -1 if none. */
-struct node { char _pad[4]; unsigned short f4; };
-extern unsigned short data_ov002_022cf0c6[];
-extern struct node *func_ov002_021b3b30(int a, int b);
-int Ov002_GetSlotEffectValue(int arg0, int arg1, int arg2) {
-    unsigned short v = *(unsigned short *)((char *)data_ov002_022cf0c6 + (arg0 & 1) * 0x868 + arg1 * 20);
-    struct node *r = func_ov002_021b3b30(v, arg2);
-    return r ? r->f4 : -1;
+#include "../game/ov002_effects.h"
+
+int Ov002_GetSlotEffectValue(int player, int slot, int effectId) {
+    unsigned short head = CHAIN(PLAYER_OFFSET(player), slot);
+    Ov002Node *node = Ov002_FindEffectNode(head, effectId);
+
+    return node ? node->value : -1;
 }

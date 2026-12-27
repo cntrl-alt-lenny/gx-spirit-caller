@@ -6,7 +6,7 @@ typedef struct {
 typedef int (*GetcFn)(void *a0, int a1, int a2);
 
 extern int __strtoul(int base, int limit, GetcFn fn, CharSrc_t *src,
-                          int *consumed, int *negFlag, int *overflowFlag);
+                          int *consumed, int *negative, int *overflow);
 extern int __StringRead(void *a0, int a1, int a2);
 extern int data_021aa380;
 

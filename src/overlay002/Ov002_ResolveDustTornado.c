@@ -14,19 +14,19 @@ extern char data_ov002_022cf16c[];
 extern int data_ov002_022cd744[];
 extern char data_ov002_022d016c[];
 extern char data_ov002_022d0e6c[];
-extern int Ov002_AskYesNo(int x);
+extern int Ov002_AskYesNo(int text);
 extern int func_ov002_021c9c48(int arg0);
-extern int Ov002_QueuePlaceSpellOrTrap(int player, int index, int flag);
-extern int func_ov002_0220e518(void *self);
-extern int Ov002_CountListableCards(void *self, int arg1, int arg2);
-extern void func_ov002_0226afb4(int arg0, int arg1);
+extern int Ov002_QueuePlaceSpellOrTrap(int player, int idx, int flag);
+extern int Ov002_TryDestroyFirstTarget(void *self);
+extern int Ov002_CountListableCards(int player, int card, int filter);
+extern void Ov002_RequestChooseHandCard(int player, int effectId);
 int Ov002_ResolveDustTornado(Obj *self) {
     u32 i;
     int found;
     if (self->disabled) return 0;
     switch (*(int *)(data_ov002_022ce288 + 0x5a8)) {
     case 0x80:
-        return func_ov002_0220e518(self) ? 0x7f : 0;
+        return Ov002_TryDestroyFirstTarget(self) ? 0x7f : 0;
     case 0x7f:
         if (*(u32 *)(data_ov002_022cf178 + (self->player & 1) * 0x868) == 0) return 0;
         if (func_ov002_021c9c48(self->player) == 0) return 0;
@@ -48,7 +48,7 @@ int Ov002_ResolveDustTornado(Obj *self) {
         return 0x7e;
     case 0x7e:
         if (*(int *)(data_ov002_022d016c + 0xd44) == 0) return 0;
-        func_ov002_0226afb4(self->player, self->id);
+        Ov002_RequestChooseHandCard(self->player, self->id);
         return 0x7d;
     case 0x7d:
         Ov002_QueuePlaceSpellOrTrap(self->player, *(u16 *)(data_ov002_022d0e6c + 0xb0), 0);

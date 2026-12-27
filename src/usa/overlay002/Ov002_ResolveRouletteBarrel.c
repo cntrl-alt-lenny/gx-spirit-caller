@@ -1,3 +1,4 @@
+#include "game/ov002_choice_ids.h"
 #include "../game/ov002_duel.h"
 
 struct Self { u16 id; u16 bit:1; u16 value:5; u16 rest:10; u16 pad[4]; u16 choice; };
@@ -5,13 +6,13 @@ struct State { char pad[0x5a8]; int state; };
 extern struct State data_ov002_022ce1a8;
 
 extern int data_ov002_022cd664[];
-extern int func_ov002_021e9d68(void *, int, int);
-extern void func_ov002_0226b184(int arg0, int arg1, int arg2);
-extern int func_ov002_02257844(void *self, int player, int (*fn)(void *, int, int));
-extern void func_ov002_021ae5c4(int p, unsigned int b, unsigned int c);
-extern int Ov002_CountSlotsWhere(void *self, int (*fn)());
-extern void func_ov002_021ae320(int a, int b);
-extern void Ov002_StartSlotSelection(int arg0, int arg1, int arg2);
+extern int Ov002_FitsSlotFaceUpGroupEffect(void *effect, int player, int slot);
+extern void Ov002_RequestMultipleDiceRolls(int player, int slot, int count);
+extern int Ov002_CountPlayerSlotsWhere(void *effect, int player, int (*test)(void *, int, int));
+extern void Ov002_AskBetweenDieRolls(int text, unsigned int count, unsigned int rollMask);
+extern int Ov002_CountSlotsWhere(void *effect, int (*test)());
+extern void Ov002_ShowPrompt(int player, int text);
+extern void Ov002_StartSlotSelection(int player, int selectionCard, int filter);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_DestroySlot(int arg0, int arg1, int arg2);
 int Ov002_ResolveRouletteBarrel(struct Self *self) {
@@ -19,7 +20,7 @@ int Ov002_ResolveRouletteBarrel(struct Self *self) {
     int i;
     switch (data_ov002_022ce1a8.state) {
     case 128:
-        func_ov002_0226b184(self->bit, self->value, 2);
+        Ov002_RequestMultipleDiceRolls(self->bit, self->value, 2);
         return 127;
     case 127:
         b = data_ov002_022cf08c.replyValues[1];
@@ -28,7 +29,7 @@ int Ov002_ResolveRouletteBarrel(struct Self *self) {
             if (data_ov002_022cd664[self->bit] == 1) {
                 if (a <= b) a = b;
                 self->choice = a;
-                if (func_ov002_02257844(self, 1-self->bit, func_ov002_021e9d68)) {
+                if (Ov002_CountPlayerSlotsWhere(self, 1-self->bit, Ov002_FitsSlotFaceUpGroupEffect)) {
                     data_ov002_022cf08c.dialogResult = 1 << a;
                 } else {
                     b = data_ov002_022cf08c.replyValues[1];
@@ -37,7 +38,7 @@ int Ov002_ResolveRouletteBarrel(struct Self *self) {
                     data_ov002_022cf08c.dialogResult = 1 << a;
                 }
             } else {
-                func_ov002_021ae5c4(0x140, 1, (1 << a) + (1 << b));
+                Ov002_AskBetweenDieRolls(0x140, 1, (1 << a) + (1 << b));
             }
         } else {
             data_ov002_022cf08c.dialogResult = 1 << a;
@@ -47,9 +48,9 @@ int Ov002_ResolveRouletteBarrel(struct Self *self) {
         for (i = 1; i <= 6; i++) {
             if (data_ov002_022cf08c.dialogResult & (1 << i)) self->choice = i;
         }
-        if (Ov002_CountSlotsWhere(self, func_ov002_021e9d68) == 0) return 0;
-        func_ov002_021ae320(self->bit, 0x6d);
-        Ov002_StartSlotSelection(self->bit, self->id, (int)func_ov002_021e9d68);
+        if (Ov002_CountSlotsWhere(self, Ov002_FitsSlotFaceUpGroupEffect) == 0) return 0;
+        Ov002_ShowPrompt(self->bit, MSG_DESTROY_MONSTER);
+        Ov002_StartSlotSelection(self->bit, self->id, (int)Ov002_FitsSlotFaceUpGroupEffect);
         return 125;
     case 125:
         if (Ov002_IsTargetPicked() == 0) return 126;

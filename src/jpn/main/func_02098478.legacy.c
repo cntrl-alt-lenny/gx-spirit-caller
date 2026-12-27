@@ -12,13 +12,15 @@ extern RomRegion data_021a824c;
 extern char data_021a8254[];
 extern char data_021023d8[];
 extern void CARD_Init(void);
-extern void FS_InitArchive(void *arc);
-extern int FS_RegisterArchiveName(void *arc, const char *name, int len);
+extern void FS_InitArchive(void *self);
+extern int FS_RegisterArchiveName(void *archive, const char *name, int length);
 extern void FS_SetArchiveProc(void *arc, int (*proc)(void *archive, int command), unsigned int flags);
-extern int FS_LoadArchive(void *arc, unsigned int base, unsigned int fat, unsigned int fatSize, unsigned int fnt, unsigned int fntSize, int (*read)(), int (*write)());
+extern int FS_LoadArchive(void *archive, unsigned int image, unsigned int fatOffset,
+        unsigned int fatSize, unsigned int nameOffset, unsigned int nameSize, int (*cb_a)(),
+        int (*cb_b)());
 extern int FSi_EmptyArchiveProc(void *archive, int command);
 extern int func_0209852c(void);
-extern int FSi_RomArchiveProc(void *archive, int command);
+extern int FSi_RomArchiveProc(void *archive, int cmd);
 extern int func_020985c4(void);
 extern int FSi_ReadRomCallback(int a0, int a1, int a2, int a3);
 

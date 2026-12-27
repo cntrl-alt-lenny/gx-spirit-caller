@@ -1,8 +1,5 @@
-/* Ov002_GetChosenListCard: return data_ov002_022cdba8 + 4 * data_ov002_022cdb98[2]. */
+#include "../game/ov002_list.h"
 
-extern int data_ov002_022cdb98[];
-extern int data_ov002_022cdba8[];
-
-int *Ov002_GetChosenListCard(void) {
-    return &data_ov002_022cdba8[data_ov002_022cdb98[2]];
+Ov002CardWord *Ov002_GetChosenListCard(void) {
+    return &LIST_CARDS[CARD_LIST.chosen];
 }

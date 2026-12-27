@@ -13,9 +13,9 @@ typedef struct {
 } Card021c1e44;
 
 extern unsigned int Card_GetType(int id);
-extern int Ov002_CountActiveCardsOf(int player, int code, int arg);
+extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 extern int func_ov002_021c1e44(Card021c1e44 *a0, int a1, int a2);
-extern int func_ov002_021c2084(Card021c1e44 *a0, int a1, int a2, int a3);
+extern int func_ov002_021c2084(Card021c1e44 *card, int side, int slot, int check);
 extern int func_ov002_021c2330(int self, int arg1, int id);
 int Ov002_CanMoveSlotByEffect(Card021c1e44 *a, int player, int slot, int mode, int check)
 {

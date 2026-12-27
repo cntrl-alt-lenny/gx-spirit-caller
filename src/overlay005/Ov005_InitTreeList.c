@@ -22,19 +22,19 @@ void Ov005_InitTreeList(TreeList *list, Tree *tree, const ScrollBarArea *window,
     list->background = background;
     switch (list->background) {
     case 0:
-        list->tiles[0] = (int)Vram_GetBankBaseCD() + TILE_SIZE;
+        list->tiles[0] = (char *)Vram_GetBankBaseCD() + TILE_SIZE;
         list->map = (int)G2S_GetBG0ScrPtr();
         break;
     case 1:
-        list->tiles[0] = (int)Vram_GetBankBaseE() + TILE_SIZE;
+        list->tiles[0] = (char *)Vram_GetBankBaseE() + TILE_SIZE;
         list->map = (int)G2S_GetBG1ScrPtr();
         break;
     case 2:
-        list->tiles[0] = (int)G2S_GetBG2CharPtr() + TILE_SIZE;
+        list->tiles[0] = (char *)G2S_GetBG2CharPtr() + TILE_SIZE;
         list->map = (int)G2S_GetBG2ScrPtr();
         break;
     case 3:
-        list->tiles[0] = (int)G2S_GetBG3CharPtr() + TILE_SIZE;
+        list->tiles[0] = (char *)G2S_GetBG3CharPtr() + TILE_SIZE;
         list->map = (int)G2S_GetBG3ScrPtr();
         break;
     }

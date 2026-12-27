@@ -2,9 +2,9 @@
 
 struct arg { unsigned short a; unsigned short b0 : 1; unsigned short b1 : 15; };
 
-extern int Card_IsMonster(int a);
+extern int Card_IsMonster(int id);
 extern int Ov002_GoesToGrave(int a);
-extern int Ov002_DealEffectDamage(struct arg *p, int b, int c);
+extern int Ov002_DealEffectDamage(struct arg *card, int side, int amount);
 extern void Ov002_SendDeckTopToGrave(int a, int b, int c);
 extern void func_ov002_021e2a4c(void);
 extern void func_ov002_021e2b6c(void);

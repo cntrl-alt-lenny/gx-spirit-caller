@@ -372,14 +372,14 @@ typedef struct {
     ListRow row;                    /* 0x50: what the console says about itself */
 } FoundConsole;
 extern void Wireless_ClearReceived(void);                /* forgets what has been received */
-extern int Wireless_Receive(int channel, void *packet);        /* receives; 0: nothing there */
-extern int Wireless_Send(int channel, void *packet, int size);  /* sends */
+extern int Wireless_Receive(int channel, void *out);        /* receives; 0: nothing there */
+extern int Wireless_Send(int channel, void *data, int size);  /* sends */
 extern int Wireless_IsConnected(void);                 /* is there a connection? */
 extern int Wireless_IsParent(void);                 /* is this the console that others joined? */
 extern int Wireless_GetLinkLevel(void);                 /* the strength of the signal */
 extern int Wireless_GetState(void);                 /* WIRELESS_... */
 extern int Wireless_GetActivity(void);                 /* LINK_... */
-extern void Wireless_SetActivity(int link);            /* sets it */
+extern void Wireless_SetActivity(int value);            /* sets it */
 extern int Wireless_HasActivity(void);                 /* is it above 0? */
 extern void Wireless_StartSearch(void);                /* looks for consoles */
 extern FoundConsole *Wireless_GetParent(int index);
@@ -388,13 +388,13 @@ extern void Wireless_JoinParent(int index);           /* joins one */
 extern void Wireless_BecomeParent(void);                /* waits for others */
 extern int Wireless_IsBusy(void);                 /* is it changing its state? */
 extern void Wireless_Search(void);                /* Wireless_StartSearch */
-extern void func_0201d370(void);                /* leaves, and looks again */
-extern void func_0201d384(void);                /* turns it off */
+extern void Wireless_RequestReset(void);                /* leaves, and looks again */
+extern void Wireless_RequestStop(void);                /* turns it off */
 extern void Wireless_Init(void);                /* starts it */
 extern void Wireless_Close(void);                /* ends it */
 extern int Wh_GetState(void);                 /* the state of the wireless part, 0: off */
 /* What a console says about itself, while it waits or joins. */
-extern void Wh_SetGameInfo(const void *row, int isWaiting);
+extern void Wh_SetGameInfo(const void *info, int open);
 
 /* The six give back the banks of video memory that GX_SetBankForBG and the others took. */
 extern int func_0208ced4(void);
@@ -405,14 +405,14 @@ extern int func_0208cf44(void);
 extern int func_0208cf58(void);
 
 /* Either kind of connection. */
-extern void func_02032624(int kind);            /* LINK_KIND_... */
+extern void Link_SetKind(int kind);            /* LINK_KIND_... */
 extern int Link_GetKind(void);                 /* which one */
 enum { LINK_KIND_NONE, LINK_KIND_WIRELESS, LINK_KIND_WIFI };
 extern int Link_IsConnected(void);                 /* is it still connected? */
 extern int Link_GetSignalStrength(void);                 /* the strength of the signal */
 extern int Link_IsHost(void);                 /* is this console the first one? */
-extern int Link_Send(int channel, void *packet, int size);  /* sends */
-extern int Link_Receive(int channel, void *packet);            /* receives */
+extern int Link_Send(int channel, void *data, int size);  /* sends */
+extern int Link_Receive(int channel, void *out);            /* receives */
 
 /* What the duel has to know about both players: the first index is the player's place there. */
 extern s8 data_02104c78[PLAYERS];               /* the language of the next */
@@ -429,9 +429,9 @@ typedef struct {
     char unkCC[0x3c];
 } Deck;                                         /* 0x108 bytes */
 extern Deck data_02104cf8[PLAYERS];
-extern void Duel_SetDeck(int index, const void *deckPacket);   /* a deck for the duel */
-extern void Duel_GetDeck(int index, void *deckPacket);
-extern int Recipe_Load(int kind, int number, char *deckPacket);   /* a recipe for a packet */
+extern void Duel_SetDeck(int player, const void *source);   /* a deck for the duel */
+extern void Duel_GetDeck(int player, void *destination);
+extern int Recipe_Load(int group, int index, char *recipe);   /* a recipe for a packet */
 
 /* Parts of the saved game that the code reaches by their own addresses. The one without
  * a size gives the order of loads that the original has. */
@@ -457,27 +457,27 @@ extern int Save_ReadFriends(Friend *friends);      /* loads the friends */
 extern int Save_WriteFriends(Friend *friends);      /* saves them */
 extern int func_02007218(void);                 /* the next number for Friend.lastMet */
 extern void DWC_CreateExchangeToken(WifiUserRecord *userData, FriendKey *key);
-extern int DWC_IsEqualFriendData(const void *a, const void *b);
+extern int DWC_IsEqualFriendData(const void *left, const void *right);
 
 /* Cards */
-extern char *Card_GetName(int card);           /* its name */
-extern int Card_GetDeckLimit(int card);             /* how many a deck may have */
-extern int Card_GetOwnedCount(int card);             /* how many the player has */
+extern char *Card_GetName(int id);           /* its name */
+extern int Card_GetDeckLimit(int id);             /* how many a deck may have */
+extern int Card_GetOwnedCount(int id);             /* how many the player has */
 #define MAX_COPIES 3
-extern void Card_Give(int card, int count); /* gives it to the player */
-extern void Card_Take(int card, int count); /* takes it away */
-extern void func_0202bc24(int card, int isNew);
-extern void *Card_LoadSmallPicture(int card);           /* loads its small picture; 0: the colours */
+extern void Card_Give(int id, int count); /* gives it to the player */
+extern void Card_Take(int id, int count); /* takes it away */
+extern void func_0202bc24(int card, int enabled);
+extern void *Card_LoadSmallPicture(int id);           /* loads its small picture; 0: the colours */
 extern int Card_GetPasswordPrice(int card);             /* its price */
 #define OLD_GAME_PRICE(card) (Card_GetPasswordPrice(card) * 7 / 10)
 
 /* The page with the text of a card, on two layers. */
 extern int *CardText_GetState(void);                /* is it shown? then the card */
-extern void CardText_Init(int layer1, int layer2);  /* sets it up */
+extern void CardText_Init(int background, int foreground);  /* sets it up */
 extern int func_0202c9a0(void);                 /* there is a card */
 extern int func_0202c9b0(void);                 /* is it shown? */
-extern void CardText_SetVisible(int shown);           /* shows or hides it */
-extern void CardText_SetCard(int card);            /* the text of this card */
+extern void CardText_SetVisible(int active);           /* shows or hides it */
+extern void CardText_SetCard(int id);            /* the text of this card */
 extern int CardText_HasMore(void);                 /* is there more text? */
 extern void CardText_TurnPage(void);                /* turns the page */
 extern int CardText_Update(void);                 /* updates */
@@ -487,17 +487,17 @@ extern int CardText_Draw(void);                 /* draws */
 extern void Touch_GetStartPoint(int *x, int *y);      /* where the stylus was put down */
 extern char *SpriteList_GetAffine(int engine, int index);  /* the matrix of turned sprites */
 extern int File_Exists(const char *path);     /* is there such a file? */
-extern void Text_LoadFontsTo(int fonts, void *memory, int size);   /* loads them to that place */
+extern void Text_LoadFontsTo(int mask, void *dst, int size);   /* loads them to that place */
 #define FONT_MEMORY_SIZE 0x80000
-extern void Text_LoadFonts(int size);
+extern void Text_LoadFonts(int mask);
 extern void *GraphicsFile_GetPalette(void *file);         /* the colours in a background file */
 /* Like SpriteList_AddCell, but the next frame of an animation. */
-extern void *SpriteList_AddAnimation(int engine, CellAnimation *sprite, int *position, int affine,
-    int doubleSize, void *matrix, int order, int priority, int pictureOffset, int paletteOffset,
+extern void *SpriteList_AddAnimation(int engine, CellAnimation *anim, int *position,
+        int affineIndex,
+    int doubleSize, void *matrix, int order, int priority, int pictureOffset, int palette,
     int mode, int mosaic);
-extern void *Task_PostLocked(int size, int align, int flags);   /* allocates */
 extern void Scene_SetFunction(SceneStep scene);     /* goes to a scene */
-extern void Overlay_Request(int overlay1, int overlay2, SceneStep scene);     /* the same */
+extern void Overlay_Request(int first, int second, SceneStep start);     /* the same */
 extern int Scene_ReturnToPrevious(void);                 /* back to the scene before */
 extern int Duel_RunScene(void);                 /* the duel */
 extern void MI_CpuCopy8(const void *src, void *dst, int size);

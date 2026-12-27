@@ -1,4 +1,4 @@
-/* func_020343fc: sequential subsystem-setup sequence. Each step gets a
+/* Wifi_SetUpGameSession: sequential subsystem-setup sequence. Each step gets a
  * fresh handle via func_02032638() (never cached across calls) and
  * configures it. Bails with -1 (calling func_02093b08() first) if either
  * the initial func_02033090 or the final func_02033584 call reports a
@@ -12,7 +12,7 @@ extern void  func_02033578(void *ctx, int a, int b);
 extern void  func_02032e2c(void *ctx, unsigned int tag);
 extern void  func_02033568(void *ctx, int n, void *a, void *b);
 extern void  func_02032f20(void *ctx, void *fp);
-extern int   func_020325f0(void *ctx, void *addr);
+extern int   Link_GetLocalPlayerId(void *ctx, void *addr);
 extern void  func_020339f8(void *ctx, int n, void *addr);
 extern int   func_02033584(void *ctx, int a, int b);
 
@@ -23,7 +23,7 @@ extern void func_020343e0(void);
 extern unsigned char data_020fe38c;
 extern unsigned char data_020fe398;
 
-int func_020343fc(void *p) {
+int Wifi_SetUpGameSession(void *p) {
     void *ctx;
     int r;
     char *r4;
@@ -51,7 +51,7 @@ int func_020343fc(void *p) {
     ctx = func_02032638();
     *(int *)((char *)ctx + 0xea8) = 0x7530;
     r4 = (char *)p + 0x84 + 0x400;
-    result = func_020325f0(ctx, (char *)p + 0x84);
+    result = Link_GetLocalPlayerId(ctx, (char *)p + 0x84);
     *(unsigned short *)((char *)p + 0x400 + 0x84) = result << 11;
     *(unsigned short *)(r4 + 2) = 0;
     *(unsigned short *)(r4 + 4) = 0;

@@ -23,7 +23,7 @@ typedef struct {
 } ctx_020320c8_t;
 
 extern void *data_0219b2b0;
-extern void func_02031f40(ctx_020320c8_t *p);
+extern void func_02031f40(ctx_020320c8_t *list);
 
 void func_020320c8(ctx_020320c8_t *p) {
     if (p != 0) {

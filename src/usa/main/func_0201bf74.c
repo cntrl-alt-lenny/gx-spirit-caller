@@ -11,7 +11,7 @@ extern RandomState data_02102b84;
 extern char gSave[];
 extern char *GetSystemWork(void);
 /* This caller uses the ID returned through the thunk from SysWork_GetDuelist. */
-extern int func_020189f8(void *p);
+extern int SysWork_GetDuelistThunk(void *p);
 extern int Duelist_IsFirstMeeting(int p0);
 extern void Duelist_SetMet(int a0, int v);
 extern int Story_GetChapter(void);
@@ -32,9 +32,9 @@ static inline unsigned int roll(void) {
     return (unsigned int)(((u64)(unsigned int)(data_02102b84.state >> 32) * 101) >> 32);
 }
 
-void func_0201bf74(void) {
+void StoryEvent_HandleMeeting(void) {
     char *s = GetSystemWork();
-    int id = func_020189f8(s);
+    int id = SysWork_GetDuelistThunk(s);
     int active = 0;
     int kind;
 

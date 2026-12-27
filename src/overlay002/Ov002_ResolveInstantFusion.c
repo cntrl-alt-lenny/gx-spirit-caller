@@ -1,20 +1,21 @@
+#include "game/ov002_choice_ids.h"
 #include "ov002_core.h"
 struct CardD9 { unsigned id:13; unsigned flag:1; unsigned rest:8; unsigned number:8; unsigned end:2; };
-extern void func_ov002_021ae400(int a, int b);
-extern void Ov002_OpenCardList(int player, int phase, int card, int arg);
+extern void Ov002_ShowPrompt(int player, int text);
+extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
 extern int *Ov002_GetChosenListCard(void);
-extern int func_ov002_0223bdb8(struct Ov002Self *self);
-extern int func_ov002_0223be40(struct Ov002Self *self, int arg1);
+extern int Ov002_CanActivateFusionFromList(struct Ov002Self *effect);
+extern int Ov002_ResolveFusionSummon(struct Ov002Self *effect, int previous);
 int Ov002_ResolveInstantFusion(struct Ov002Self *self, int arg1) {
     unsigned short flags = *(unsigned short *)((char *)self + 2);
     unsigned player = self->b0 ^ ((unsigned)(flags << 17) >> 31);
     switch (*(int *)(data_ov002_022ce288 + 0x5a8)) {
     case 0x80:
-        if (func_ov002_0223bdb8(self) == 0) return 0;
-        func_ov002_021ae400(self->b0, 0x5b);
+        if (Ov002_CanActivateFusionFromList(self) == 0) return 0;
+        Ov002_ShowPrompt(self->b0, MSG_CHOOSE_FUSION);
         return 0x7f;
     case 0x7f:
-        Ov002_OpenCardList(player, 6, self->f0, 0);
+        Ov002_OpenCardList(player, LIST_CHOOSE_ONE, self->f0, 0);
         return 0x7e;
     case 0x7e:
         *(int *)(data_ov002_022ce288 + 0x69c) = ((struct CardD9 *)Ov002_GetChosenListCard())->id;
@@ -28,7 +29,7 @@ int Ov002_ResolveInstantFusion(struct Ov002Self *self, int arg1) {
         *(int *)(data_ov002_022ce288 + 0x6b4) = 0;
         return 0x63;
     default:
-        return func_ov002_0223be40(self, arg1);
+        return Ov002_ResolveFusionSummon(self, arg1);
     }
 }
 

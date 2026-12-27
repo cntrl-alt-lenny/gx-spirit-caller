@@ -1,24 +1,25 @@
-/* Ov002_AiRepliesWithInjectionFairyLily: gOv002_Battle[0] and [1] must differ. Then
- * BOTH per-player u16 lookups in data_ov002_022cf0c2 (keyed by
- * [0]&1,[7]*20 and [1]&1,[8]*20 respectively) matter: the first must be 0,
- * and the result is whether the second is also 0. */
-extern int gOv002_Battle[];
+#include "../game/ov002_ai.h"
+#include "../game/ov002_battle.h"
+
 extern unsigned short data_ov002_022cf0c2[];
 
 int Ov002_AiRepliesWithInjectionFairyLily(void) {
-    int p0 = gOv002_Battle[0];
-    int p1 = gOv002_Battle[1];
+    int attacker = BATTLE.player;
+    int opponent = BATTLE.other;
 
-    if (p0 == p1)
+    if (attacker == opponent) {
         return 0;
-
-    {
-        unsigned short v1 = *(unsigned short *)((char *)data_ov002_022cf0c2 + (p0 & 1) * 0x868 + gOv002_Battle[7] * 20);
-        if (v1 != 0)
-            return 0;
     }
     {
-        unsigned short v2 = *(unsigned short *)((char *)data_ov002_022cf0c2 + (p1 & 1) * 0x868 + gOv002_Battle[8] * 20);
-        return v2 == 0;
+        unsigned short attackerPosition = *(unsigned short *)((char *)data_ov002_022cf0c2 +
+                (attacker & 1) * (int)sizeof(Ov002Player) + BATTLE.slot * 20);
+        if (attackerPosition != 0) {
+            return 0;
+        }
+    }
+    {
+        unsigned short targetPosition = *(unsigned short *)((char *)data_ov002_022cf0c2 +
+                (opponent & 1) * (int)sizeof(Ov002Player) + BATTLE.otherSlot * 20);
+        return targetPosition == 0;
     }
 }

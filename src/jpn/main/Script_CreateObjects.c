@@ -1,59 +1,58 @@
-typedef struct {
-    unsigned kind;
-    unsigned result;
-    unsigned arg;
-} Rec;
+#include "../game/script_state.h"
 
-extern unsigned func_02021bdc(unsigned a);
-extern unsigned func_020234a4(unsigned a);
-extern unsigned func_02023fd0(unsigned a);
-extern unsigned func_02024520(unsigned a);
-extern unsigned func_0202707c(unsigned a);
-extern unsigned func_0202873c(unsigned a);
-extern unsigned func_0202a228(unsigned a);
+/* One constructor per part type, in command order. */
+extern void *Script_CreateSharedObject(const void *script);
+extern void *Script_CreateCamera(const void *value);
+extern void *Script_CreateLightSet(const void *value);
+extern void *Script_CreateModel(const void *value);
+extern void *Script_CreateBackground(const void *value);
+extern void *Script_CreateSprite(const void *value);
+extern void *Script_CreateEffect(const void *value);
 
-int Script_CreateObjects(char *base, unsigned *list) {
-    int n;
-    Rec *r;
-    unsigned *p;
-    r = (Rec *)(base + 0x18);
-    p = list;
-    p++;
-    for (n = 0; n < 0x80; n++, r++) {
-        unsigned w = *p;
-        if ((w >> 24) == 0xf0) {
+int Script_CreateObjects(Script *script, const u32 *list) {
+    int count;
+    ScriptEntry *entry;
+    const u32 *commands;
+
+    entry = script->entries;
+    commands = list;
+    commands++;
+    for (count = 0; count < SCRIPT_OBJECTS; count++, entry++) {
+        u32 word = *commands;
+        if ((word >> 24) == (SCRIPT_END >> 24)) {
             break;
         }
-        r->arg = w;
-        r->kind = p[1];
-        p += 2;
-        switch (r->kind) {
+        entry->word = word;
+        entry->type = commands[1];
+        commands += 2;
+        switch (entry->type) {
         case 0:
-            r->result = func_02021bdc(r->arg);
+            entry->object = Script_CreateSharedObject(entry->commands);
             break;
         case 1:
-            r->result = func_020234a4(r->arg);
+            entry->object = Script_CreateCamera(entry->commands);
             break;
         case 2:
-            r->result = func_02023fd0(r->arg);
+            entry->object = Script_CreateLightSet(entry->commands);
             break;
         case 3:
-            r->result = func_02024520(r->arg);
+            entry->object = Script_CreateModel(entry->commands);
             break;
         case 4:
-            r->result = func_0202707c(r->arg);
+            entry->object = Script_CreateBackground(entry->commands);
             break;
         case 5:
-            r->result = func_0202873c(r->arg);
+            entry->object = Script_CreateSprite(entry->commands);
             break;
         case 6:
-            r->result = func_0202a228(r->arg);
+            entry->object = Script_CreateEffect(entry->commands);
             break;
         default:
-            n--;
-            r--;
+            /* Unknown parts consume two words without taking an entry. */
+            count--;
+            entry--;
             break;
         }
     }
-    return n;
+    return count;
 }

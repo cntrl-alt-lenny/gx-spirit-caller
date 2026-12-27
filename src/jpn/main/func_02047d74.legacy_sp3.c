@@ -1,8 +1,8 @@
 /* func_02047d74: register two sub-object addresses, stamp a 64-bit
  * timestamp + active flag, then hand the object off to func_02055dec;
- * on failure (func_02047f44 result == 0) overwrite field_4 with d.
+ * on failure (DwcLogin_CheckGpResult result == 0) overwrite field_4 with d.
  *
- * func_02055dec's return value chains directly into func_02047f44's
+ * func_02055dec's return value chains directly into DwcLogin_CheckGpResult's
  * argument with no intervening reload -- write it as a nested call, not
  * through a temporary, to match.
  */
@@ -18,9 +18,9 @@ struct S0219dc78 {
 };
 
 extern struct S0219dc78 *gDwcLogin;
-extern char *strcpy(void *self, int val);
-extern int func_02055dec(int a, void *b, void *c, int d, int e, int f, int g);
-extern int func_02047f44(int param);
+extern char *strcpy(void *dst, int src);
+extern int func_02055dec(int pp, void *b, void *c, int d, int e, int cb, int user);
+extern int DwcLogin_CheckGpResult(int param);
 
 void func_02047d74(int a, int b, int c, int d) {
     strcpy((char *)gDwcLogin + 0x48, a);
@@ -29,7 +29,7 @@ void func_02047d74(int a, int b, int c, int d) {
     gDwcLogin->field_34 = OS_GetTick();
     gDwcLogin->field_30 = 1;
 
-    if (func_02047f44(func_02055dec(gDwcLogin->field_0,
+    if (DwcLogin_CheckGpResult(func_02055dec(gDwcLogin->field_0,
                                      (char *)gDwcLogin + 0x48,
                                      (char *)gDwcLogin + 0x148,
                                      1, 0, c, 0)) == 0) {

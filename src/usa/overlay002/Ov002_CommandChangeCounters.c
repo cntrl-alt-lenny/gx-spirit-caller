@@ -1,62 +1,81 @@
-typedef unsigned short u16;
-typedef struct { u16 flags, slot; short delta; u16 kind; unsigned char pad[0x804]; int active, state; } State;
-extern State data_ov002_022ce870;
-extern unsigned char data_ov002_022cf0c8[], data_ov002_022cf08c[];
+#include "../game/ov002_command.h"
+
+extern unsigned char data_ov002_022cf0c8[];
 extern int data_ov002_022cd65c[];
-extern int Card_GetMaxCounters(int x);
+extern int Card_GetMaxCounters(int card);
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern void func_ov002_021b0b24(int self, int arg1);
-extern void func_ov002_021b1e40(int a0, int a1, int a2, int a3, int a4);
-extern int func_ov002_021b3d7c(int arg0, int arg1, int a2, int a3);
-extern void func_ov002_021b204c(int idx, int val, int flag);
-extern int func_ov002_0229acd0(int a, ...);
-extern int Ov002_IsScreenCommandBusy(int arg);
+extern void Ov002_AddToDuelRecord(int id, int amount);
+extern void Ov002_AppendSlotEffect(int player, int slot, int kindAndParameter, int pair, int value);
+extern int Ov002_CountSlotEffectsByKind(int player, int slot, int effectId, int kind);
+extern void Ov002_RemoveEffectsById(int index, int effectId, int removeAll);
+extern int Ov002_StartScreenCommand(int command, ...);
+extern int Ov002_IsScreenCommandBusy(int screen);
+
 void Ov002_CommandChangeCounters(void) {
-    int f = (data_ov002_022ce870.flags & 0x8000) ? 1 : 0;
-    int t = data_ov002_022ce870.slot;
-    int v = data_ov002_022ce870.delta;
-    int u = data_ov002_022ce870.kind;
+    int player = COMMAND_PLAYER;
+    int slot = COMMAND.a;
+    int change = COMMAND.delta;
+    int kind = COMMAND.c;
     int i;
-    int id = Ov002_GetSlotCardId(f, t);
-    switch (data_ov002_022ce870.state) {
+    int cardId = Ov002_GetSlotCardId(player, slot);
+
+    switch (COMMAND_QUEUE.step) {
     case 0:
-        if (id) {
-            if (u == 0) {
-                int max = Card_GetMaxCounters(id);
-                int *p = (int *)(data_ov002_022cf0c8 + (f & 1) * 0x868 + t * 0x14);
-                int old = *p;
-                int n = old + v;
-                if (n >= max) n = max;
-                if (n <= 0) n = 0;
-                *p = n;
-                if (f == data_ov002_022cd65c[1]) {
-                    if (v < 0) func_ov002_021b0b24(0x2f, old - n);
-                    else func_ov002_021b0b24(0x2e, n - old);
+        if (cardId) {
+            if (kind == 0) {
+                int limit = Card_GetMaxCounters(cardId);
+                int *counter =
+                        (int *)(data_ov002_022cf0c8 + (player & 1) * (int)sizeof(Ov002Player) +
+                                slot * (int)sizeof(Ov002Slot));
+                int previous = *counter;
+                int count = previous + change;
+                if (count >= limit) {
+                    count = limit;
                 }
-            } else if (u == 1) {
-                int *p = (int *)(data_ov002_022cf0c8 + (f & 1) * 0x868 + t * 0x14);
-                int n = *p + v;
-                if (n <= 0) n = 0;
-                *p = n;
-            } else if (v > 0) {
+                if (count <= 0) {
+                    count = 0;
+                }
+                *counter = count;
+                if (player == data_ov002_022cd65c[1]) {
+                    if (change < 0) {
+                        Ov002_AddToDuelRecord(0x2f, previous - count);
+                    } else {
+                        Ov002_AddToDuelRecord(0x2e, count - previous);
+                    }
+                }
+            } else if (kind == 1) {
+                int *counter =
+                        (int *)(data_ov002_022cf0c8 + (player & 1) * (int)sizeof(Ov002Player) +
+                                slot * (int)sizeof(Ov002Slot));
+                int count = *counter + change;
+                if (count <= 0) {
+                    count = 0;
+                }
+                *counter = count;
+            } else if (change > 0) {
 
-                for (i = 0; i < v; i++) func_ov002_021b1e40(f, t, 3, u, 0);
+                for (i = 0; i < change; i++) {
+                    Ov002_AppendSlotEffect(player, slot, 3, kind, 0);
+                }
             } else {
-                int n = func_ov002_021b3d7c(f, t, u, 3);
+                int count = Ov002_CountSlotEffectsByKind(player, slot, kind, 3);
 
-                n = n < -v ? n : -v;
-                for (i = 0; i < n; i++) {
-                    func_ov002_021b204c(*(u16 *)(data_ov002_022cf08c + (f & 1) * 0x868 + t * 0x14 + 0x3a), (u16)u, 0);
+                count = count < -change ? count : -change;
+                for (i = 0; i < count; i++) {
+                    Ov002_RemoveEffectsById(SLOT(player, slot).chain, (u16)kind, 0);
                 }
             }
-            func_ov002_0229acd0(0x25, (u16)((unsigned char)f | ((unsigned char)t << 8)), v, u);
+            Ov002_StartScreenCommand(
+                    0x25, (u16)((unsigned char)player | ((unsigned char)slot << 8)), change, kind);
         }
-        data_ov002_022ce870.state++;
+        COMMAND_QUEUE.step++;
         break;
     case 1:
-        if (Ov002_IsScreenCommandBusy(0x25)) return;
-        func_ov002_0229acd0(0x24, 0, 0, 0);
-        data_ov002_022ce870.active = 0;
+        if (Ov002_IsScreenCommandBusy(0x25)) {
+            return;
+        }
+        Ov002_StartScreenCommand(0x24, 0, 0, 0);
+        COMMAND_QUEUE.active = 0;
         break;
     }
 }

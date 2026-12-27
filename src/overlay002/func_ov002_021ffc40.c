@@ -14,7 +14,7 @@ struct node {
 
 extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
 extern unsigned int Card_GetType(int id);
-extern int func_ov002_021fd668(int player, int index, int id);
+extern int Ov002_CanPlaySetSlotById(int side, int slot, int id);
 int func_ov002_021ffc40(struct node *self, struct node *other) {
     int pair;
     int player, index;
@@ -41,7 +41,7 @@ int func_ov002_021ffc40(struct node *self, struct node *other) {
         if (id == 0) return 0;
         if (player == self->bit0 && index == self->index) return 0;
         if (Card_GetType(id) == 0x17) return 1;
-        func_ov002_021fd668(player, index, id);
+        Ov002_CanPlaySetSlotById(player, index, id);
         return 0;
     }
     case 0x11f0: {

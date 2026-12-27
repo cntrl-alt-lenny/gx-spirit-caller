@@ -1,36 +1,20 @@
+#include "../game/ov002_command.h"
+
 extern int data_ov002_022cd65c[];
-extern void func_ov002_0229cc30(void *entry);
+extern void func_ov002_0229cc30(void *entry); /* Empty in EUR. */
 
-typedef struct {
-    unsigned short f0;
-    unsigned short f1;
-    unsigned short f2;
-    unsigned short f3;
-} EntryT;
-
-typedef struct {
-    char header[8];
-    EntryT entries[256];
-    unsigned int count;
-} RingT;
-
-extern RingT data_ov002_022ce870;
-
-void Ov002_QueueCommand(unsigned short a0, unsigned short a1, unsigned short a2, unsigned short a3) {
-    if (*(int *)((char *)data_ov002_022cd65c + 0x8) == 3) {
+void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c) {
+    if (data_ov002_022cd65c[2] == 3) {
+        return;
+    }
+    if (COMMAND_QUEUE.count >= DUEL_QUEUE_CAPACITY) {
         return;
     }
 
-    if (data_ov002_022ce870.count >= 0x100) {
-        return;
-    }
-
-    data_ov002_022ce870.entries[data_ov002_022ce870.count].f0 = a0;
-    data_ov002_022ce870.entries[data_ov002_022ce870.count].f1 = a1;
-    data_ov002_022ce870.entries[data_ov002_022ce870.count].f2 = a2;
-    data_ov002_022ce870.entries[data_ov002_022ce870.count].f3 = a3;
-
-    func_ov002_0229cc30(&data_ov002_022ce870.entries[data_ov002_022ce870.count]);
-
-    data_ov002_022ce870.count += 1;
+    COMMAND_QUEUE.entries[COMMAND_QUEUE.count].p = command;
+    COMMAND_QUEUE.entries[COMMAND_QUEUE.count].a = a;
+    COMMAND_QUEUE.entries[COMMAND_QUEUE.count].b = b;
+    COMMAND_QUEUE.entries[COMMAND_QUEUE.count].c = c;
+    func_ov002_0229cc30(&COMMAND_QUEUE.entries[COMMAND_QUEUE.count]);
+    COMMAND_QUEUE.count++;
 }

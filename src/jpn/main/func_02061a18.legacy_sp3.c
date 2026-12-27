@@ -18,7 +18,7 @@ struct Self02061a8c {
 };
 
 extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
-extern void func_02064a2c(SubObj02061a8c *self);
+extern void Gt2_FreeSocket(SubObj02061a8c *self);
 
 extern char data_02101404[];
 extern char data_02101414[];
@@ -39,7 +39,7 @@ int func_02061a18(Self02061a8c *self, int arg1) {
     self->f24 -= 1;
     self->f8->f1c -= 1;
     if (self->f8->f14 != 0 && self->f8->f1c == 0) {
-        func_02064a2c(self->f8);
+        Gt2_FreeSocket(self->f8);
         return 0;
     }
     return 1;

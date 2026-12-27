@@ -2,7 +2,7 @@
  * buf[+0x18]. sp3.
  */
 
-extern void Ov002_ComputeCardStats(int a, int b, int *out);
+extern void Ov002_ComputeCardStats(int player, int slot, int *ctx);
 
 int Ov002_GetSlotDefense(int a, int b) {
     int buf[11];

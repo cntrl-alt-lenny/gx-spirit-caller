@@ -1,10 +1,11 @@
+#include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
 
-extern int Card_IsMonster(int x);
-extern int Card_GetFrame(int unused0);
-extern int func_ov002_021c37e4(int a, int b);
+extern int Card_IsMonster(int id);
+extern int Card_GetFrame(int id);
+extern int func_ov002_021c37e4(int side, int copy);
 extern int func_ov002_021ca360(int arg0, int arg1);
-extern void Ov002_AddToCardList(int player, int kind, int idx);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
 void Ov002_ListCardsForTwoManCellBattle(int player, int unused, int idx) {
     int id = data_ov002_022cf08c.players[player & 1].hand[idx].id;
@@ -12,5 +13,5 @@ void Ov002_ListCardsForTwoManCellBattle(int player, int unused, int idx) {
     if (Card_GetFrame(id) != 0) return;
     if (func_ov002_021c37e4(player, data_ov002_022cf08c.players[player & 1].hand[idx].index * 2 + data_ov002_022cf08c.players[player & 1].hand[idx].player) != 4) return;
     if (func_ov002_021ca360(player, id) == 0) return;
-    Ov002_AddToCardList(player, 11, idx);
+    Ov002_AddToCardList(player, HAND, idx);
 }

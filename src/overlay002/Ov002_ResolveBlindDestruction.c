@@ -17,14 +17,14 @@ typedef struct {
 
 extern GlobA data_ov002_022ce288;
 
-extern void func_ov002_0226b258(int player, int slot);
-extern int Ov002_GetFittingSlots(Obj *self);
+extern void Ov002_RequestDieRoll(int player, int slot);
+extern int Ov002_GetFittingSlots(Obj *effect);
 extern int Ov002_DestroySlots(Obj *self, int v);
 
 int Ov002_ResolveBlindDestruction(Obj *self) {
     switch (data_ov002_022ce288.state) {
     case 0x80:
-        func_ov002_0226b258(self->a, self->b);
+        Ov002_RequestDieRoll(self->a, self->b);
         return 0x7f;
     case 0x7f:
         self->f8 = data_ov002_022cf16c.replyValues[0];

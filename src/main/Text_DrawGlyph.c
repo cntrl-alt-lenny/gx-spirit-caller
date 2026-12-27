@@ -1,11 +1,13 @@
-extern int gTextSettings;
-extern void func_020037d0(int *, int, int, int, int, int);
-extern void func_02003a4c(int *, int, int, int, int, int);
+#include "game/text.h"
 
-void Text_DrawGlyph(int *a0, int a1, int a2, int a3, int a4, int a5) {
-    if (gTextSettings != 0) {
-        func_020037d0(a0, a1, a2, a3, a4, a5);
-        return;
+/* Half-width and Japanese glyphs, respectively. */
+extern void Text_DrawHalfWidthGlyph4bpp(TextState *text, int code, char *tiles, int x, int y, int size);
+extern void Text_DrawMixedGlyph4bpp(TextState *text, int code, char *tiles, int x, int y, int size);
+
+void Text_DrawGlyph(TextState *text, int code, char *tiles, int x, int y, int size) {
+    if (gTextSettings.halfWidth != 0) {
+        Text_DrawHalfWidthGlyph4bpp(text, code, tiles, x, y, size);
+    } else {
+        Text_DrawMixedGlyph4bpp(text, code, tiles, x, y, size);
     }
-    func_02003a4c(a0, a1, a2, a3, a4, a5);
 }

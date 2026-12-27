@@ -1,6 +1,6 @@
 /* func_0203a8dc: optionally clear a linked owner-back-pointer, then under
  * IRQ-disable run the two per-frame updates (NNS_FndRemoveListObject,
- * func_02038c98 — my own func_02038c98.c) and notify NNS_SndArcSetFileAddress
+ * Sound_FreeArchiveBlock — my own Sound_FreeArchiveBlock.c) and notify NNS_SndArcSetFileAddress
  * unless the packed 4-bit state (f14 bits 20-23) is one of 3 special
  * values. */
 #include <nitro/os_irq.h>
@@ -14,7 +14,7 @@ typedef struct Obj0203a8dc {
     unsigned int f14;  /* +0x14 */
 } Obj0203a8dc;
 
-extern void func_02038c98(void *obj, int flag);
+extern void Sound_FreeArchiveBlock(void *obj, int flag);
 extern char  data_0219c494[];
 
 void func_0203a8dc(Obj0203a8dc *obj) {
@@ -29,7 +29,7 @@ void func_0203a8dc(Obj0203a8dc *obj) {
     f14 = obj->f14;
     field = (f14 >> 20) & 0xf;
     NNS_FndRemoveListObject(data_0219c494, obj);
-    func_02038c98(obj, 1);
+    Sound_FreeArchiveBlock(obj, 1);
     if (!(field == 0xc || field == 0xd || field == 0x6)) {
         NNS_SndArcSetFileAddress(f14, 0);
     }

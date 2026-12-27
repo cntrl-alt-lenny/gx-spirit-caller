@@ -9,8 +9,7 @@ extern Pad gKeys;
 extern void Keys_Update(void);
 extern void Touch_Update(void);
 extern unsigned int Touch_IsPressed(void);
-extern void ErrorScreen_Show(int code);
-
+extern void ErrorScreen_Show(int error);
 /* Reports error 5, then waits for a touch or for button bit 0. */
 int ErrorScreen_ShowDamagedSave(void) {
     ErrorScreen_Show(5);

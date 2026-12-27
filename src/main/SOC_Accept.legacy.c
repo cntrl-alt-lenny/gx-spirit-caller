@@ -1,9 +1,9 @@
-extern int SOCL_Accept(void *a0, unsigned short *out0, unsigned int *out1);
+extern int SOCL_Accept(void *socket, unsigned short *port, unsigned int *address);
 
-int SOC_Accept(void *a0, void *dst) {
+int SOC_Accept(void *socket, void *dst) {
     unsigned short t0;
     unsigned int t1;
-    int result = SOCL_Accept(a0, &t0, &t1);
+    int result = SOCL_Accept(socket, &t0, &t1);
     if (result >= 0) {
         *(unsigned short *)((char *)dst + 0x2) =
             ((t0 >> 8) & 0xff) | ((t0 << 8) & 0xff00);

@@ -19,9 +19,9 @@ struct S0980 {
     int f_40;
     int f_44;
 };
-extern void CPSi_SocConsumeRaw(int arg0, struct S0980 *s);
-extern int CPSi_TcpReadRaw(int *out, void *arg1);
-extern void parse_record_in_buf(Context *ctx, u8 *buf);
+extern void CPSi_SocConsumeRaw(int size, struct S0980 *connection);
+extern int CPSi_TcpReadRaw(int *out, void *connection);
+extern void parse_record_in_buf(Context *ctx, u8 *packet);
 extern void func_02094688(const void *src, void *dst, int n);
 extern void *(*gCpsAlloc)(int);
 
@@ -30,8 +30,11 @@ void try_fill_record(struct S0980 *s) {
     int count;
     u8 *p;
     int complete;
+
     if (ctx->buffer == 0) {
-        if ((u32)s->f_44 < 5) return;
+        if ((u32)s->f_44 < 5) {
+            return;
+        }
         p = (u8 *)CPSi_TcpReadRaw(&count, s);
         count = (p[3] << 8) + p[4] + 5;
         if ((u32)count > 0x4805) {
@@ -47,7 +50,9 @@ void try_fill_record(struct S0980 *s) {
         ctx->used = 0;
         ctx->retained = 0;
     } else {
-        if (s->f_44 == 0) return;
+        if (s->f_44 == 0) {
+            return;
+        }
     }
     p = (u8 *)CPSi_TcpReadRaw(&count, s);
     if ((u32)count >= ctx->total - ctx->used) {
@@ -60,9 +65,10 @@ void try_fill_record(struct S0980 *s) {
     CPSi_SocConsumeRaw(count, s);
     if (complete) {
         parse_record_in_buf(ctx, ctx->buffer);
-        if (ctx->retained == 0) ctx->buffer = 0;
+        if (ctx->retained == 0) {
+            ctx->buffer = 0;
+        }
     } else {
         ctx->used = ctx->used + count;
     }
 }
-

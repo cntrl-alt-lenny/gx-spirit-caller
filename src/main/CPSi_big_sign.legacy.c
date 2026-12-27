@@ -1,4 +1,4 @@
-extern int count_digits(unsigned short *, int);
+extern int count_digits(unsigned short *digits, int);
 
 int CPSi_big_sign(unsigned short *arr, int idx) {
     unsigned short val = arr[idx - 1];

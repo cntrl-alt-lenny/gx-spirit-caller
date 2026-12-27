@@ -1,7 +1,7 @@
 /* data_02100e50 (12 bytes, 4-aligned): string constant.
  * "gpiSearch.c" (11 chars + NUL).
  * Reader(s): func_0205da48 (relocs.txt from:0x0205db9c kind:load
- * to:0x02100e50); func_0205dba4 (relocs.txt from:0x0205eaf8 kind:load
+ * to:0x02100e50); Gpi_ProcessSearchOperation (relocs.txt from:0x0205eaf8 kind:load
  * to:0x02100e50); func_0205fb88 (relocs.txt from:0x0205fd88 kind:load
  * to:0x02100e50).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt

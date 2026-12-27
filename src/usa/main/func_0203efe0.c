@@ -3,16 +3,16 @@
  * constant, then validate the second handle -- returning a status
  * code that depends on validation success. */
 
-extern void *func_0203c8b0(int a0);
+extern void *DwcAp_GetWorkBlock(int sel);
 extern void func_0203ed84(void *a0, void *a1, void *a2);
 extern int SOC_Startup(void *a0);
-extern void func_0203c80c(int a0);
+extern void DwcAp_RecordError(int a0);
 
 extern int data_0219ebfc;
 
 int func_0203efe0(void *a0) {
-    void *h1 = func_0203c8b0(1);
-    void *h4 = func_0203c8b0(4);
+    void *h1 = DwcAp_GetWorkBlock(1);
+    void *h4 = DwcAp_GetWorkBlock(4);
 
     func_0203ed84(h1, a0, h4);
     data_0219ebfc = 4;
@@ -21,6 +21,6 @@ int func_0203efe0(void *a0) {
         return 0xc;
     }
 
-    func_0203c80c(2);
+    DwcAp_RecordError(2);
     return 0x11;
 }

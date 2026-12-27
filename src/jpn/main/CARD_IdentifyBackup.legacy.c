@@ -1,15 +1,31 @@
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
-typedef struct { char pad[0x64]; unsigned int flag; } ctx_020919d8_t;
-typedef struct Container { void *head; void *f04; } Container;
-typedef struct { int result; int f4; int f8; int fc; void *f10; int f14; } Request;
+typedef struct {
+    char pad[0x64];
+    unsigned int flag;
+} ctx_020919d8_t;
+
+typedef struct Container {
+    void *head;
+    void *f04;
+} Container;
+
+typedef struct {
+    int result;
+    int f4;
+    int f8;
+    int fc;
+    void *f10;
+    int f14;
+} Request;
+
 typedef struct {
     Request *head;
-    char pad4[0x38-4];
+    char pad4[0x38 - 4];
     void (*callback)(void *);
     void *argument;
-    char pad40[0x104-0x40];
+    char pad40[0x104 - 0x40];
     int f104;
     int f108;
     Container queue;
@@ -17,25 +33,37 @@ typedef struct {
     char pad118[8];
     int f120;
 } Core;
-typedef struct { int f0; int f4; } Other;
+
+typedef struct {
+    int f0;
+    int f4;
+} Other;
+
 extern Core gCartridgeState;
 extern Other gOsThreadInfo;
 extern void func_02000b60(int unused0);
 extern void func_02093b08(void);
 extern void CARD_CheckEnabled(void);
-extern void func_0209c270(int a);
-extern int CARDi_Request(Core *p, int mode, int count);
+extern void func_0209c270(int command);
+extern int CARDi_Request(Core *p, int command, int count);
+
 int CARD_IdentifyBackup(int a) {
     Core *p = &gCartridgeState;
     int irq;
+
     void (*callback)(void *);
     void *argument;
+
     func_02000b60(0x02000c1c);
-    if (a == 0) func_02093b08();
+    if (a == 0) {
+        func_02093b08();
+    }
     CARD_CheckEnabled();
     irq = OS_DisableIrq();
     if (p->flags & 4) {
-        do { OS_SleepThread(&p->queue); } while (p->flags & 4);
+        do {
+            OS_SleepThread(&p->queue);
+        } while (p->flags & 4);
     }
     p->flags |= 4;
     p->callback = 0;
@@ -53,8 +81,12 @@ int CARD_IdentifyBackup(int a) {
     irq = OS_DisableIrq();
     p->flags &= ~0x4c;
     OS_WakeupThread(&p->queue);
-    if (p->flags & 0x10) OS_WakeupThreadDirect((ctx_020919d8_t *)((char *)p + 0x44));
+    if (p->flags & 0x10) {
+        OS_WakeupThreadDirect((ctx_020919d8_t *)((char *)p + 0x44));
+    }
     OS_RestoreIrq(irq);
-    if (callback != 0) callback(argument);
+    if (callback != 0) {
+        callback(argument);
+    }
     return p->head->result == 0;
 }

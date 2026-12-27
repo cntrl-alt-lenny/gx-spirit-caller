@@ -1,10 +1,11 @@
+#include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
 
-extern int Card_IsMonster(int x);
-extern int Card_IsLvMonster(int unused0);
+extern int Card_IsMonster(int id);
+extern int Card_IsLvMonster(int id);
 extern int func_ov002_021ca3f0(int arg0, int arg1);
 extern int func_ov002_021b9ba0(Ov002CardWord *p);
-extern void Ov002_AddToCardList(int player, int kind, int idx);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForLevelModulation(int player, int unused1, int unused2) {
     int b0 = player & 1;
     unsigned int i = 0;
@@ -15,7 +16,7 @@ void Ov002_ListCardsForLevelModulation(int player, int unused1, int unused2) {
             int id = row->id;
             if (Card_IsMonster(id) != 0 && Card_IsLvMonster(id) != 0 &&
                 func_ov002_021ca3f0(player, id) != 0 && func_ov002_021b9ba0(row) != 0) {
-                Ov002_AddToCardList(player, 14, i);
+                Ov002_AddToCardList(player, GRAVE, i);
             }
             i++;
             row++;

@@ -11,7 +11,7 @@ typedef struct {
 } Node0205be60;
 
 extern void *GsMem_Alloc(int size);
-extern void Gpi_SetErrorString(void *p, char *msg);
+extern void Gpi_SetErrorString(void *context, char *message);
 extern char data_02100b08;
 
 int func_0205be60(void *obj, int a1, int a2, void **out, int a4, int a5, int a6) {

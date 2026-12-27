@@ -1,8 +1,3 @@
-/* WM_SetParentParameter (main): pre-flight guard chain then a sequence of calls.
- * arg0 (r0) forwarded through; c (r1) is a context pointer.
- * Style A epilogue (sub sp #4 + pop{regs,lr}+bx lr) -> legacy tier.
- */
-
 #include <nitro/os_cache.h>
 #include <nitro/wm.h>
 
@@ -18,8 +13,8 @@ typedef struct {
     /* 0x36 */ unsigned short f_36;    /* y coord */
 } ctx_0209eee0_t;
 
-extern int  WMi_SendCommand(int a, int b, void *p);
-extern void WMi_SetCallbackTable(int idx, int b);
+extern int  WMi_SendCommand(int command, int count, void *p);
+extern void WMi_SetCallbackTable(int index, int callback);
 extern int WmCheckParentParameter(ctx_0209eee0_t *c);
 
 int WM_SetParentParameter(void (*callback)(Callback *), ctx_0209eee0_t *c) {

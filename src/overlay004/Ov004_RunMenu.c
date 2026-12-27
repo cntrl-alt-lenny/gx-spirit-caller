@@ -24,7 +24,7 @@ int Ov004_RunMenu(void) {
             Wireless_Search();
             Wireless_SetActivity(LINK_NOTHING);
         } else {
-            func_0201d384();
+            Wireless_RequestStop();
         }
         switch (IsDialogOpen()) {
         case 0:

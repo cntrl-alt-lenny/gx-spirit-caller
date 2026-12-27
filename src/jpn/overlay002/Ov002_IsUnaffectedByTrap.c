@@ -12,7 +12,7 @@
  *     ldmia sp!, {r4, pc}
  */
 
-extern int Ov002_GetTrapImmunityMask(int a, int b);
+extern int Ov002_GetTrapImmunityMask(int self, int idx);
 
 int Ov002_IsUnaffectedByTrap(int a, int b, int c) {
     return ((c + 1) & Ov002_GetTrapImmunityMask(a, b)) > 0;

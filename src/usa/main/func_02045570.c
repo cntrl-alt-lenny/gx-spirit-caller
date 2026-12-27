@@ -8,7 +8,7 @@ struct S0219dad0 {
 
 extern struct S0219dad0 *data_0219d9f0;
 extern int func_0203caf0(void);
-extern void OS_Sleep(int count);
+extern void OS_Sleep(int delay);
 
 void func_02045570(void) {
     if (data_0219d9f0 == 0) {

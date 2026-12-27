@@ -1,0 +1,68 @@
+#ifndef GAME_OV002_BOARD_H_
+#define GAME_OV002_BOARD_H_
+
+#include "game/types.h"
+
+enum { HAND_WINDOW = 8, CARD_MOVE_TICKS = 8, HAND_SHUFFLE_TICKS = 16 };
+
+/* The low halfword passed to the screen for a move or change of position. */
+typedef struct {
+    u16 player : 1;
+    u16 area : 5;
+    u16 index : 8;
+    u16 faceUp : 1;
+    u16 battlePosition : 1;
+} Ov002BoardLocation;
+
+typedef struct {
+    s8 active;
+    s8 extraRotation;
+    s8 angle;                   /* 32 steps per turn */
+    s8 flip;
+    short moveTicks;
+    short x, y;
+    Ov002BoardLocation location; /* 0x0a */
+    int cardId;
+    int flashTicks;
+} Ov002BoardCard;               /* 0x14 */
+
+typedef struct {
+    Ov002BoardCard cards[HAND_WINDOW];
+    int player;                 /* 0xa0 */
+    int count;
+    int first;
+    int unkAC, unkB0;
+    int shuffleTicks;
+    int unkB8;
+    u32 revealed[4];            /* 0xbc, indexed by absolute hand index */
+} Ov002HandView;                /* 0xcc */
+
+typedef struct {
+    Ov002BoardCard top, second;
+    Ov002BoardLocation location;
+    short count;
+} Ov002PileView;                /* 0x2c */
+
+typedef struct {
+    Ov002BoardCard field[2][11];
+    Ov002BoardCard extra[2][5]; /* 0x1b8 */
+    Ov002PileView piles[2][4];  /* 0x280 */
+    Ov002HandView hands[2];     /* 0x3e0 */
+} Ov002BoardEntries;
+
+enum { SPRITE_EFFECT_SLOTS = 16, SMALL_CARD_SLOTS = 53, SMALL_CARD_BACK = 0x12800 };
+
+typedef struct {
+    void *script;
+    int effectId;
+} Ov002SpriteEffect;
+
+extern void *Ov002_StartSpriteEffect(Ov002SpriteEffect *slots, int effectId, unsigned int packed,
+        const void *firstPosition, const void *secondPosition);
+
+typedef struct {
+    int cardIds[SMALL_CARD_SLOTS];
+    int ages[SMALL_CARD_SLOTS];
+} Ov002SmallCardCache;
+
+#endif /* GAME_OV002_BOARD_H_ */

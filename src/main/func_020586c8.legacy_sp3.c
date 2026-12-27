@@ -1,15 +1,15 @@
 #include <nitro/types.h>
 extern char data_02100350[], data_02100364[], data_0210036c[];
-extern void GsMem_Free(void *p);
+extern void GsMem_Free(void *block);
 extern int func_02054e54(int a, int b);
-extern int Gs_CloseSocket(int a);
-extern int func_02057980(int *self, int a, char *b, int *c, int d, char *e);
-extern int Gpi_AppendInt(int *a0, char *a1, int a2);
-extern int Gpi_AppendString(void *ctx, void *buf, char *s);
+extern int Gs_CloseSocket(int socket);
+extern int func_02057980(int *ctx, int sock, char *buf, int *out, int compact, char *name);
+extern int Gpi_AppendInt(int *context, char *dst, int a2);
+extern int Gpi_AppendString(void *context, void *buffer, char *text);
 extern int func_0205888c(void *pp, void *e);
-extern void func_0205bd58(int *self, int t);
+extern void func_0205bd58(int *pp, int item);
 extern void func_0205cab4(int *self, int *p);
-extern int func_0205d560(int *self, void *fn, int z);
+extern int func_0205d560(int *pp, void *fn, int z);
 typedef struct S {
     char pad0[0x198];
     int v198;

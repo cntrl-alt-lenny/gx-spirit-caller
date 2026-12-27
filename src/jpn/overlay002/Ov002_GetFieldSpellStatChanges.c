@@ -2,9 +2,9 @@
 #include "game/ov002_core.h"
 
 extern short data_ov002_022bdedc[][24];
-extern int Ov002_GetSlotCardId(int self, int arg1);
-extern int Card_IsGravekeeper(int x);
-extern int func_0202ecb0(int id);
+extern int Ov002_GetSlotCardId(int player, int slot);
+extern int Card_IsGravekeeper(int id);
+extern int func_0202ecb0(int card);
 u32 Ov002_GetFieldSpellStatChanges(Ov002CardStats *card, int side, int index, int other, int slot) {
     int id = data_ov002_022cf08c.players[side & 1].slots[index].card.id;
     int attack = 0;

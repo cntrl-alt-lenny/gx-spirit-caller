@@ -1,4 +1,3 @@
-/* USA: the address at offset 0x3000 in the scene is 0x0220e2a0, 0x260 earlier than in EUR. */
 #include "ov004_wifi_task.h"
 
 void Ov004_LeaveWifi(WifiTask *task) {
@@ -18,5 +17,5 @@ void Ov004_LeaveWifi(WifiTask *task) {
     } else {
         Ov004_SetNextScreen(SCREEN_LEAVE);
     }
-    func_02031cb8(task);
+    Task_EndNode(task);
 }

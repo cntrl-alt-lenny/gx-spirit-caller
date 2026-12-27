@@ -10,14 +10,12 @@
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License">
 </p>
 
-<p align="center">
-  A matching decompilation of <em>Yu-Gi-Oh! GX Spirit Caller</em> for the Nintendo DS — a
-  byte-identical ROM rebuilt from C source across all three regions
-  (EUR <code>AYXP</code> · USA <code>AYXE</code> · JPN <code>AYXJ</code>).
-  Built with <a href="https://github.com/AetiasHax/ds-decomp"><code>dsd</code></a>, an
-  <code>mwccarm</code>/<code>mwldarm</code> toolchain, and an
-  <a href="https://github.com/encounter/objdiff"><code>objdiff</code></a> feedback loop.
-</p>
+A matching decompilation of *Yu-Gi-Oh! GX Spirit Caller* for Nintendo DS.
+We rewrite the game in C so it rebuilds byte for byte. AI tools do most of the work.
+We use [dsd](https://github.com/AetiasHax/ds-decomp) to take the game apart and
+[objdiff](https://github.com/encounter/objdiff) to compare each compiled function
+with the original. A different AI model, or a fresh session, reviews the code and the evidence for names.
+A function can match exactly and still be hard to read.
 
 ## Progress
 
@@ -25,54 +23,56 @@
   <img src="https://raw.githubusercontent.com/cntrl-alt-lenny/gx-spirit-caller/progress-visuals/assets/progress-combined.svg" alt="Decompilation progress by region" width="660">
 </p>
 
-Two metrics, because they differ a lot:
+**European version (EUR), 27 Dec 2026** (source at `620d8eb93`).
+Run `python tools/progress.py --version eur` for code coverage or
+`python tools/progress.py --version eur --functions` for both function counts.
 
-- **Byte-matched** — code that rebuilds byte-identical from our source tree, *including `.s` assembly ships*. The round-trip goal: all three ROMs already pass `ninja sha1`.
-- **Decompiled to C** — code recovered as readable C. The reverse-engineering goal, and the harder road. The gap between the two bars is the `.s`→C work still ahead.
+| Measure | What it tells us |
+|---|---|
+| **99.18%** Natural-C | Share of code bytes (`.text`) in C/C++ files without assembly. It tells us nothing about names. |
+| **9,254 of 11,019** functions named | Symbols without an address in the name. The count can't verify names. |
+| **5,484** of those | The scan found no address names, `arg0`-style placeholders or assembly in these C/C++ definitions. A rough guide to readability. |
+
+**3 of 3 ROMs** (EUR, USA, JPN) matched with `ninja sha1` in the [27 Dec 2026 build](docs/batches/factory-1224-duel.md#checked)
+(`620d8eb93`). Matches include assembly. CI refreshes the charts from source and `delinks.txt` without building ROMs.
 
 <details>
-<summary>Per-region structural heatmaps (one cell per translation unit — sized by bytes, coloured by match)</summary>
+<summary>Heatmaps by region (one cell per source unit, sized by bytes and coloured by match)</summary>
 <br>
 <p align="center"><strong>EUR</strong><br><img src="https://raw.githubusercontent.com/cntrl-alt-lenny/gx-spirit-caller/progress-visuals/assets/progress-heatmap-eur.svg" alt="EUR heatmap" width="100%"></p>
 <p align="center"><strong>USA</strong><br><img src="https://raw.githubusercontent.com/cntrl-alt-lenny/gx-spirit-caller/progress-visuals/assets/progress-heatmap-usa.svg" alt="USA heatmap" width="100%"></p>
 <p align="center"><strong>JPN</strong><br><img src="https://raw.githubusercontent.com/cntrl-alt-lenny/gx-spirit-caller/progress-visuals/assets/progress-heatmap-jpn.svg" alt="JPN heatmap" width="100%"></p>
 </details>
 
-Visuals regenerate from committed `delinks.txt` on every merge — no baserom needed.
+## Read the code
+
+- [Count possible attack targets](src/overlay002/Ov002_CountAttackTargets.c)
+- [Split a friend code into three groups](src/overlay004/Ov004_SplitFriendCode.c)
+- [Decide which tutorials show NEW](src/overlay010/ov010_tutorial.c#L383-L415)
+- [Find the quiz answer the player touched](src/overlay020/ov020_quiz.c#L449-L479)
+
+[Map of the game and its overlays](docs/overlays.md)
 
 ## Build
 
+Supply your own clean dump. We distribute no ROMs or tool binaries.
+
 ```bash
-python tools/configure.py eur     # eur | usa | jpn  (verifies the baserom SHA-1)
-ninja sha1                        # round-trip build + verify byte-identical
+python tools/configure.py eur  # eur (AYXP), usa (AYXE) or jpn (AYXJ)
+ninja sha1
 ```
 
-You supply your own clean dump; this repo never ships ROMs. Full per-OS setup,
-project layout, conventions and the toolchain table are in
-**[BUILD.md](BUILD.md)**; how the source should read is in
-**[docs/source-style.md](docs/source-style.md)**; the rules for contributors and agents are in
-**[AGENTS.md](AGENTS.md)**.
-
-What each overlay and each part of main does: **[docs/overlays.md](docs/overlays.md)**.
-
-## How matching works
-
-1. Pick an unmatched function from `config/<ver>/**/symbols.txt`.
-2. Write C in `src/…`; `ninja` rebuilds and `ninja objdiff` diffs it; iterate to 100%.
-3. Rename the symbol to its real name once it matches.
-
-`ninja sha1` is the only project-level test that matters: if the rebuilt ROM
-hashes equal to the baserom, every byte is accounted for.
+See [setup and tool sources](BUILD.md), [source style](docs/source-style.md)
+and [contributor rules](AGENTS.md).
 
 ## Contributing
 
-Small, careful PRs are very welcome — a single unmatched function, a better
-symbol name (`func_020b3a7c` → `Duel_ShuffleDeck`), or a tooling fix. Open an
-issue first for structural changes. Good starting points are in
-[BUILD.md](BUILD.md) and [AGENTS.md](AGENTS.md).
+Small pull requests welcome. Start with one match or a name you can explain.
+Read the [matching workflow](BUILD.md#matching-workflow) and [review rules](AGENTS.md).
+Open an issue first for structural changes.
 
 ## Credits
 
 - [ds-decomp](https://github.com/AetiasHax/ds-decomp) — the dsd toolchain · [dqix](https://github.com/StanHash/dqix) — repo template · [objdiff](https://github.com/encounter/objdiff) — per-function diffing · [wibo](https://github.com/decompals/wibo) — Linux PE loader
-- Konami for the game. For educational and research purposes; we don't ship ROMs. Licensed under [MIT](LICENSE).
+- Konami made the game; this project is for education and research. Our work is under the [MIT licence](LICENSE).
 - Some files contain text by others under its own terms: see [THIRD-PARTY.md](THIRD-PARTY.md).

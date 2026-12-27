@@ -5,9 +5,9 @@
 
 extern int TP_GetUserInfo(u16 *out);
 extern void TP_SetCalibrateParam(short *calibration);
-extern void TP_RequestAutoSamplingStartAsync(u32 line, u32 frequency, void *samples, u32 count);
-extern void TP_WaitBusy(int commands);
-extern u32 TP_CheckError(u32 commands);
+extern void TP_RequestAutoSamplingStartAsync(u32 line, u32 frequency, void *entries, u32 count);
+extern void TP_WaitBusy(int mask);
+extern u32 TP_CheckError(u32 mask);
 
 void Ov004_InitInput(void) {
     u16 calibration[6];

@@ -14,7 +14,7 @@ struct F02033318 {
 };
 
 extern void func_0204593c(int *p);
-extern void func_020458d8(int n);
+extern void func_020458d8(int sel);
 extern void func_02045828(void);
 
 int func_02033318(struct F02033318 *self, int flag) {

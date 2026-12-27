@@ -1,5 +1,8 @@
-int Duelist_GetPerson(int x) {
-    switch (x) {
+#include "game/system_calls.h"
+
+/* Several duelist numbers can refer to the same saved person. */
+int Duelist_GetPerson(int duelist) {
+    switch (duelist) {
     case 2: case 0x4a: return 2;
     case 3: case 0x5e: return 3;
     case 5: case 0x4b: return 5;
@@ -12,8 +15,12 @@ int Duelist_GetPerson(int x) {
     case 0x3a: case 0x5f: return 0x3a;
     case 0x40: return 0x56;
     default:
-        if (x >= 0x41 && x <= 0x46) return x - 4;
-        if (x >= 0x4c && x <= 0x5d) return x - 8;
-        return x;
+        if (duelist >= 0x41 && duelist <= 0x46) {
+            return duelist - 4;
+        }
+        if (duelist >= 0x4c && duelist <= 0x5d) {
+            return duelist - 8;
+        }
+        return duelist;
     }
 }

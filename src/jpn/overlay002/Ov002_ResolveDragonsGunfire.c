@@ -9,10 +9,10 @@
  *     beq   .L_case2
  *     b     .L_default
  *  .L_case1:
- *     bl    func_ov002_02210014
+ *     bl    Ov002_ResolveLifePointChanges
  *     pop   {r3, pc}
  *  .L_case2:
- *     bl    func_ov002_0220e65c
+ *     bl    Ov002_ResolveDestroyTarget
  *     pop   {r3, pc}
  *  .L_default:
  *     mov   r0, #0x0
@@ -27,15 +27,15 @@ struct S022221a8 {
     unsigned short tag;
 };
 
-extern int func_ov002_02210014(void *self, int arg);
-extern int func_ov002_0220e65c(void *self, int arg);
+extern int Ov002_ResolveLifePointChanges(void *effect, int arg);
+extern int Ov002_ResolveDestroyTarget(void *effect, int arg);
 
 int Ov002_ResolveDragonsGunfire(struct S022221a8 *self, int arg) {
     switch (self->tag) {
     case 1:
-        return func_ov002_02210014(self, arg);
+        return Ov002_ResolveLifePointChanges(self, arg);
     case 2:
-        return func_ov002_0220e65c(self, arg);
+        return Ov002_ResolveDestroyTarget(self, arg);
     }
     return 0;
 }

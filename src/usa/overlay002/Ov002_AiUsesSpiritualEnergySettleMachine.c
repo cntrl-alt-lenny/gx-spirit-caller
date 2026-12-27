@@ -1,17 +1,12 @@
-/* if (helper1(self->f2.bit0, TAG) == 0) return 0;
- *   return helper2(self, self->f2.bit0) > 1;
- */
+#include "../game/ov002_ai.h"
 
-struct F02291fa8_F2 { unsigned short bit0 : 1; unsigned short rest : 15; };
-struct F02291fa8_Self { unsigned short f0; struct F02291fa8_F2 f2; };
+extern int Ov002_CountFaceUpMonstersWhere(unsigned int player, int (*fn)(int));
+extern int Ov002_CountHandExceptSource(Ov002Effect *, unsigned int bit);
+extern int Card_IsSpirit(int id);
 
-extern int Ov002_CountFaceUpMonstersWhere(unsigned int bit, int (*fnref)(int));
-extern int func_ov002_021ff1d8(struct F02291fa8_Self *self, unsigned int bit);
-extern int Card_IsSpirit(int);
-
-int Ov002_AiUsesSpiritualEnergySettleMachine(struct F02291fa8_Self *self) {
-    if (Ov002_CountFaceUpMonstersWhere(self->f2.bit0, Card_IsSpirit) != 0) {
-        return func_ov002_021ff1d8(self, self->f2.bit0) > 1;
+int Ov002_AiUsesSpiritualEnergySettleMachine(Ov002Effect *effect) {
+    if (Ov002_CountFaceUpMonstersWhere(effect->player, Card_IsSpirit) != 0) {
+        return Ov002_CountHandExceptSource(effect, effect->player) > 1;
     }
     return 0;
 }

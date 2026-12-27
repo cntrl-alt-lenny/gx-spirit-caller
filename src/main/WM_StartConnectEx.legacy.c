@@ -16,12 +16,11 @@ typedef struct Req {
     u16 pad3;
 } Req;
 
-extern void WMi_SetCallbackTable(int a, int b);
+extern void WMi_SetCallbackTable(int index, int callback);
 extern void func_02094688(void *src, void *dst, int n);
-extern int WMi_SendCommandDirect(void *p, int n);
+extern int WMi_SendCommandDirect(void *command, int size);
 
-int WM_StartConnectEx(int a, u16 *buf, void *src, u32 w, u16 extra)
-{
+int WM_StartConnectEx(int callback, u16 *buf, void *src, u32 w, u16 extra) {
     Req req;
     char *st;
     int r;
@@ -37,7 +36,7 @@ int WM_StartConnectEx(int a, u16 *buf, void *src, u32 w, u16 extra)
     st = WMi_GetSystemWork();
     *(u16 *)(st + 0x150) = 0;
     *(u32 *)(st + 0x14c) = 0;
-    WMi_SetCallbackTable(0xc, a);
+    WMi_SetCallbackTable(0xc, callback);
     req.type = 0xc;
     req.buf = buf;
     if (src != 0) {

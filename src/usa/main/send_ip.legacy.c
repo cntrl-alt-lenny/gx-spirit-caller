@@ -5,11 +5,13 @@ extern u16 data_0219edf0;
 extern u32 gOwnIpAddress;
 extern void send_ip_frag(void *header, u32 prefix, void *data, u32 length, u32 address, u32 offset);
 #define SWAP(x) (((x) >> 8) | ((x) << 8))
+
 void send_ip(void *header, u32 length, void *data, u32 size, u32 address, u8 protocol) {
     u8 *p = header;
     u16 offset = 0;
     u8 *cursor;
     u16 n;
+
     p[-20] = 0x45;
     p[-19] = 0;
     data_0219edf0++;
@@ -46,6 +48,7 @@ void send_ip(void *header, u32 length, void *data, u32 size, u32 address, u8 pro
     if (length + size > 0x5c8) {
         do {
             u32 amount = 0x5c8 - length;
+
             send_ip_frag(p, length, data, amount, address, offset | 0x2000);
             size -= amount;
             length = 0;
@@ -53,8 +56,8 @@ void send_ip(void *header, u32 length, void *data, u32 size, u32 address, u8 pro
             offset += 0xb9;
         } while (size > 0x5c8);
     }
-    if (length + size == 0) return;
+    if (length + size == 0) {
+        return;
+    }
     send_ip_frag(p, length, data, size, address, offset);
 }
-
-

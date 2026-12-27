@@ -1,7 +1,5 @@
-/* Deck_GetCount: const-return — `return 0x91`.
- *
- *     mov r0, #0x91
- *     bx  lr
- */
+#include "../game/deck.h"
 
-int Deck_GetCount(void) { return 0x91; }
+int Deck_GetCount(void) {
+    return DECK_COUNT;
+}

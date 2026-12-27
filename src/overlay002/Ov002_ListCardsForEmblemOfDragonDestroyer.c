@@ -1,9 +1,11 @@
+#include "game/ov002_areas.h"
+
 typedef unsigned int u32;
 struct Card { u32 id:13; u32 rest:19; };
-extern int Card_HasSameName(int id, int other);
+extern int Card_HasSameName(int first, int second);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 extern int Ov002_CountActiveCards(int id);
-extern void Ov002_AddToCardList(int player, int kind, int idx);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf17c[];
 extern char data_ov002_022cf180[];
@@ -20,7 +22,7 @@ void Ov002_ListCardsForEmblemOfDragonDestroyer(int player, int id, int unused2) 
         p = (struct Card *)(base + 0x260);
         do {
             if (Card_HasSameName(p->id, match))
-                Ov002_AddToCardList(player, 13, i);
+                Ov002_AddToCardList(player, DECK, i);
             i++;
             p++;
         } while (i < *(u32 *)(base + 0x10));
@@ -35,7 +37,7 @@ void Ov002_ListCardsForEmblemOfDragonDestroyer(int player, int id, int unused2) 
         p = (struct Card *)(base + 0x418);
         do {
             if (Card_HasSameName(p->id, match))
-                Ov002_AddToCardList(player, 14, i);
+                Ov002_AddToCardList(player, GRAVE, i);
             i++;
             p++;
         } while (i < *(u32 *)(base + 0x14));

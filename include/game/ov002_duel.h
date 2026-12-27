@@ -1,6 +1,6 @@
 /* game/ov002_duel.h: the state of the running duel, data_ov002_022cf16c.
  *
- * It is one object: func_ov002_021ae7b8 clears all 0x1dc0 bytes of it with one call. Each player's part
+ * It is one object: Ov002_ResetDuelState clears all 0x1dc0 bytes of it with one call. Each player's part
  * is 0x868 bytes.
  *
  * Proven: the sizes, and the offset and width of every named member (each is read or written there by
@@ -17,20 +17,21 @@ typedef struct {
     u32 player : 1;
     u32 marked : 1;
     u32 unk15 : 2;
-    u32 unk17 : 1;
-    u32 unk18 : 1;
-    u32 unk19 : 1;
-    u32 unk20 : 1;
+    u32 battleDestructionMark : 1;
+    u32 opposingEffect : 1;
+    u32 destroyed : 1;
+    u32 fromEarlierTurn : 1;
     u32 used : 1;
     u32 index : 8;
     u32 unk30 : 2;
 } Ov002CardWord;
 
+/* The older field names remain aliases for files that still use them. */
 typedef struct {
     Ov002CardWord card;
     u16 serial;                     /* 0x04: counts up with every card placed */
-    u16 value;                      /* 0x06 */
-    u16 active;                     /* 0x08 */
+    union { u16 battlePosition; u16 value; }; /* 0x06 */
+    union { u16 faceUp; u16 active; }; /* 0x08 */
     u16 chain;                      /* 0x0a: first entry in Ov002Duel.nodes */
     u32 counter;                    /* 0x0c */
     u32 flags;                      /* 0x10 */
@@ -45,9 +46,9 @@ typedef struct {
     u32 graveCount;                 /* 0x014 */
     u32 extraCount;                 /* 0x018 */
     u32 removedCount;               /* 0x01c */
-    int unk20;
+    int failedDraw;                 /* 0x020: tried to draw from an empty deck */
     char pad24[4];
-    int unk28;
+    int matchWinCard;               /* 0x028: lethal direct attack, checked for result 8 */
     int result;                     /* 0x02c: how the player won */
     Ov002Slot slots[12];            /* 0x030 */
     Ov002CardWord hand[80];         /* 0x120 */
@@ -63,17 +64,27 @@ typedef struct {
     u16 id : 13;
     u16 count : 2;
     u16 known : 1;
-    u16 unk2;
+    union { u16 chain; u16 unk2; };
 } Ov002CardRecord;
 
-/* One effect that acts on a slot; `next` is the following one in the slot's chain. */
+/* A slot or a card copy owns a list of lasting effects. Index zero ends the list.
+ * Kinds below 6 use an effect key. Links use the source player and slot instead. */
 typedef struct {
-    u16 pair;
+    union {
+        u16 pair;
+        u16 effectId;
+        u16 source;                 /* player in the low byte, slot in the high byte */
+    };
     union {
         struct {
             u16 kind : 4;
             u16 unk2 : 4;
             u16 unk3 : 8;
+        };
+        struct {
+            u16 : 4;
+            u16 parameter : 4;       /* countdown for kinds 1 and 2, options on links */
+            u16 : 8;
         };
         struct {
             u16 : 5;
@@ -83,7 +94,10 @@ typedef struct {
     };
     u16 value;
     u16 next;
-} Ov002Node;
+} Ov002Node;                        /* 8 bytes */
+
+#define OV002_NODE_COUNT 256
+#define OV002_COPY_COUNT 256
 
 typedef struct {
     Ov002Player players[2];
@@ -92,8 +106,8 @@ typedef struct {
     u32 removeInstead;              /* 0x10d8: which cards are removed from play instead of going to the grave */
     int fieldSpell;                 /* 0x10dc: id of the field spell in force, 0 for none */
     int over;                       /* 0x10e0 */
-    Ov002CardRecord records[256];   /* 0x10e4: by index * 2 + player */
-    Ov002Node nodes[256];           /* 0x14e4 */
+    Ov002CardRecord records[OV002_COPY_COUNT];   /* 0x10e4: by index * 2 + player */
+    Ov002Node nodes[OV002_NODE_COUNT];           /* 0x14e4 */
     int randomSeed;                 /* 0x1ce4 */
     int serial;                     /* 0x1ce8 */
     int turnPlayer;                 /* 0x1cec */
@@ -110,7 +124,7 @@ typedef struct {
     int duelStep;                   /* 0x1d18: index into the steps of a duel */
     int turnStep;                   /* 0x1d1c: index into the steps of a turn */
     u32 stepState;                  /* 0x1d20: state of the running duel or turn step */
-    u32 unk1d24;
+    union { u32 phaseSubstep; u32 unk1d24; };
     u32 scanIndex;                  /* 0x1d28: place in a list that a turn step works through */
     u32 battleStep;                 /* 0x1d2c: index into the steps of the battle phase */
     u32 battleStepState;            /* 0x1d30: state of the running battle step */

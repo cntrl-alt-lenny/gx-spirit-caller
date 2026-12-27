@@ -8,7 +8,7 @@ typedef struct {
 } Outer_02087df4;
 
 extern short data_020c31f8[];
-extern void SND_SetTrackVolume(int, int, int);
+extern void SND_SetTrackVolume(int tracks, int, int value);
 
 void func_02087df4(Outer_02087df4 *p, int a1, int a2) {
     Inner_02087df4 *inner = p->inner;

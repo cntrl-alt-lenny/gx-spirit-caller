@@ -1,3 +1,5 @@
+#include "game/ov002_areas.h"
+
 typedef struct {
     unsigned short id;
     unsigned short side:1;
@@ -6,14 +8,14 @@ typedef struct {
 } Card;
 extern char data_ov002_022cf1a4[];
 extern char data_ov002_022cf1ac[];
-extern int Card_IsMonster(int x);
-extern int Card_IsDestinyHero(int a0);
-extern int func_ov002_021b314c(int arg0, int arg1, int arg2);
-extern int func_ov002_021b3618(int player, int idx);
-extern int Ov002_SlotHasEffect(int arg0, int arg1, int arg2);
-extern int func_ov002_021b59b0(Card *card);
+extern int Card_IsMonster(int id);
+extern int Card_IsDestinyHero(int id);
+extern int Ov002_CountEffectiveSlotLinksById(int player, int slot, int sourceId);
+extern int Ov002_GetEquippedSlot(int player, int slot);
+extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
+extern int func_ov002_021b59b0(Card *self);
 extern int Ov002_IsTrapMonster(int a0, int a1);
-extern int Ov002_GetSlotCardId(int player, int idx);
+extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_CountActiveMonstersWithFlag18Of(int player, int want);
 int func_ov002_021c2084(Card *card, int side, int slot, int check)
 {
@@ -34,7 +36,7 @@ int func_ov002_021c2084(Card *card, int side, int slot, int check)
         case 0x150c:
             if (!((*(unsigned int *)(data_ov002_022cf1ac + off + pos) >> 6) & 1)) {
                 if (slot >= 5) {
-                    if (func_ov002_021b3618(side, slot) != 0xffff) return 0;
+                    if (Ov002_GetEquippedSlot(side, slot) != 0xffff) return 0;
                 }
             }
             break;
@@ -46,7 +48,7 @@ int func_ov002_021c2084(Card *card, int side, int slot, int check)
         }
         if (Ov002_SlotHasEffect(side, slot, 0x1a5c) != 0) return 0;
         if (check != 0 && slot <= 4) {
-            if (func_ov002_021b314c(side, slot, 0x150a) != 0) {
+            if (Ov002_CountEffectiveSlotLinksById(side, slot, 0x150a) != 0) {
                 int flags = func_ov002_021b59b0(card);
                 if (Ov002_IsTrapMonster(side, slot) == 0 || flags == 0 || (flags & 2)) return 0;
             }
@@ -56,7 +58,7 @@ int func_ov002_021c2084(Card *card, int side, int slot, int check)
         }
     } else {
         if (slot >= 5) {
-            if (Ov002_SlotHasEffect(0, 11, 0x153c) != 0) return 0;
+            if (Ov002_SlotHasEffect(0, PLAYER_EFFECTS, 0x153c) != 0) return 0;
         }
     }
     return 1;

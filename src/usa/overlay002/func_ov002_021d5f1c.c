@@ -1,9 +1,9 @@
 #include "../game/ov002_duel.h"
 
-extern int Ov002_GetSlotCardId(int a, int b);
+extern int Ov002_GetSlotCardId(int player, int slot);
 extern unsigned int Card_GetAttribute(int id);
 extern int Ov002_SlotHasAttribute(int a, int b, int bit);
-extern void Ov002_QueueUpdateEffectNode(int arg0, int arg1, int arg2, u16 arg3, u16 arg4);
+extern void Ov002_QueueUpdateEffectNode(int player, int slot, int node, u16 kind, u16 value);
 void func_ov002_021d5f1c(int arg0, int arg1) {
     int current = data_ov002_022cf08c.players[arg0 & 1].slots[arg1].chain;
     Ov002Node *node;

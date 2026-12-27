@@ -1,3 +1,4 @@
+#include "game/ov002_areas.h"
 #include "ov002_core.h"
 
 extern int Card_GetIcon(int id);
@@ -12,7 +13,7 @@ void func_ov002_0224ce2c(int player, int unused1, int unused2) {
         do {
             int id = row->id;
             if (Card_GetIcon(id) == 3) {
-                Ov002_AddToCardList(player, 13, idx);
+                Ov002_AddToCardList(player, DECK, idx);
             }
             idx++;
             row++;

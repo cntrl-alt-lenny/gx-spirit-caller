@@ -1,20 +1,11 @@
-typedef struct {
-    char _pad_00[0x8];
-    int field_8;
-    char _pad_0c[0x10 - 0xc];
-    unsigned int field_10;
-} Obj_0201bd30;
+#include "../game/system_calls.h"
 
-extern char *GetSystemWork(void);
-extern int SysWork_GetTimeSlot(void);
-extern int SysWork_IsWeekday(void);
-extern int SysWork_GetWeekday(void);
-extern unsigned int StoryEvent_GetTrigger(void *obj);
+extern u32 StoryEvent_GetTrigger(StoryRequest *event);
 
-int StoryEvent_CheckGoToSchool(Obj_0201bd30 *obj) {
-    char *sw = GetSystemWork();
+int StoryEvent_CheckGoToSchool(StoryRequest *event) {
+    SavedSystem *system = SAVED_SYSTEM();
 
-    if (!(obj->field_8 == 0 && *(int *)(sw + 0x918) == 0)) {
+    if (!(event->chapterScript == 0 && system->scriptStep == 0)) {
         goto done;
     }
     if (SysWork_GetTimeSlot() != 0) {
@@ -24,23 +15,23 @@ int StoryEvent_CheckGoToSchool(Obj_0201bd30 *obj) {
         goto done;
     }
 
-    if (StoryEvent_GetTrigger(obj) != 5) {
-        if (StoryEvent_GetTrigger(obj) != 4) {
+    if (StoryEvent_GetTrigger(event) != 5) {
+        if (StoryEvent_GetTrigger(event) != 4) {
             goto done;
         }
     }
 
     if (SysWork_GetWeekday() == 1) {
-        if (StoryEvent_GetTrigger(obj) == 4) {
-            obj->field_10 |= 0x20000;
+        if (StoryEvent_GetTrigger(event) == 4) {
+            event->flags |= STORY_GO_TEST_R;
         } else {
-            obj->field_10 |= 0x10000;
+            event->flags |= STORY_GO_TEST;
         }
     } else {
-        if (StoryEvent_GetTrigger(obj) == 4) {
-            obj->field_10 |= 0x8000;
+        if (StoryEvent_GetTrigger(event) == 4) {
+            event->flags |= STORY_GO_SCHOOL_R;
         } else {
-            obj->field_10 |= 0x4000;
+            event->flags |= STORY_GO_SCHOOL;
         }
     }
 

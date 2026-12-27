@@ -9,10 +9,10 @@ extern unsigned char data_0219dcb5[]; /* value is an int */
 extern unsigned char data_0219dcb6[];
 extern unsigned char data_0219dcb8[]; /* name */
 extern unsigned char data_0219dcbc[]; /* value */
-extern void func_0204548c(int a, int b, int c);
+extern void Dwc_FreeMemory(int a, void *b, int c);
 extern void *func_020454cc(int arg0, int arg1);
 extern int func_0204b3d0(void);
-extern void DwcMatch_Fail(int a0, int a1);
+extern void DwcMatch_Fail(int kind, int detail);
 extern void func_02067850(int idx, int val);
 extern int func_020aaddc(const char *s);
 
@@ -30,8 +30,8 @@ int func_02051c4c(unsigned int id, const char *s, int value) {
     *(unsigned char *)((int)data_0219dcb4 + off) = id;
     data_0219dcb5[off] = 0;
     *(unsigned short *)((int)data_0219dcb6 + off) = 0;
-    if (*(int *)(data_0219dcb8 + off) != 0)
-        func_0204548c(4, *(int *)(data_0219dcb8 + off), 0);
+    if (*(void **)(data_0219dcb8 + off) != 0)
+        Dwc_FreeMemory(4, *(void **)(data_0219dcb8 + off), 0);
     *(void **)(data_0219dcb8 + off) = func_020454cc(4, func_020aaddc(s) + 1);
     if (*(char **)(data_0219dcb8 + off) == 0) {
         DwcMatch_Fail(9, -0x13881);

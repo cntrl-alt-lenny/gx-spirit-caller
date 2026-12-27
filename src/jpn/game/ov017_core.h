@@ -283,10 +283,10 @@ extern u32 Player_GetNextLevelExp(int level);   /* the experience for the level 
 /* Cards. */
 extern int gCardTableLength;                       /* how many there are, and one more */
 extern u32 Card_GetId(int index);            /* the number of a card */
-extern char *Card_GetName(int card);           /* its name */
-extern int Card_GetFrame(int card);             /* its kind: 0 to 3 monster, 7 spell, 8 trap */
-extern int Card_IsToken(int card);             /* it is a token */
-extern int Card_WasObtained(int card);             /* the player has it */
+extern char *Card_GetName(int id);           /* its name */
+extern int Card_GetFrame(int id);             /* its kind: 0 to 3 monster, 7 spell, 8 trap */
+extern int Card_IsToken(int id);             /* it is a token */
+extern int Card_WasObtained(int id);             /* the player has it */
 extern int func_0202bb00(int card);             /* the player has used it; not certain */
 
 extern void func_020a985c(u32 seed);            /* starts the random numbers */

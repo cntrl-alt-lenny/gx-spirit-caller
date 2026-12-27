@@ -6,6 +6,7 @@ typedef struct {
 void string_fill_char(T_020915e4 *p, unsigned char val, int count) {
     unsigned int i;
     unsigned int clamped;
+
     if (count <= 0) {
         return;
     }

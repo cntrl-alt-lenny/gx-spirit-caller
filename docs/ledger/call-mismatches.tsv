@@ -1,167 +1,167 @@
 kind	function	defined_in	caller	reason
+declared	Ov002_GetBoardPosition	src/overlay002/Ov002_GetBoardPosition.c	src/overlay002/Ov002_DrawAttackArrows.c	original: a structure returned through a hidden first parameter
+declared	Ov002_GetDialogChoicePosition	src/overlay002/Ov002_GetDialogChoicePosition.c	src/overlay002/Ov002_HandleCardListTouch.c	original: a structure returned through a hidden first parameter
+declared	Ov002_GetDialogChoicePosition	src/overlay002/Ov002_GetDialogChoicePosition.c	src/overlay002/func_ov002_022ad5d8.cpp	original: a structure returned through a hidden first parameter
+declared	Ov002_GetPileBasePosition	src/overlay002/Ov002_GetPileBasePosition.c	src/overlay002/Ov002_GetPileTopPosition.c	original: a structure returned through a hidden first parameter
 declared	Text_Measure	src/main/Text_Measure.c	src/overlay020/ov020_quiz.c	it is void; the file matches only if one of three void calls has a result here
-declared	func_ov002_0229ea40	src/overlay002/func_ov002_0229ea40.c	src/overlay002/func_ov002_0229ec04.c	original: a structure returned through a hidden first parameter
-declared	func_ov002_022a2a40	src/overlay002/func_ov002_022a2a40.c	src/overlay002/func_ov002_022acd4c.c	original: a structure returned through a hidden first parameter
-declared	func_ov002_022a2a40	src/overlay002/func_ov002_022a2a40.c	src/overlay002/func_ov002_022ad5d8.cpp	original: a structure returned through a hidden first parameter
-declared	func_ov002_022a6e04	src/overlay002/func_ov002_022a6e04.c	src/overlay002/func_ov002_022a9144.c	original: a structure returned through a hidden first parameter
 declared	main	src/main/main.c	libs/runtime/include/runtime/runtime.h	library header; the standard form of main
-result	func_ov002_0229ea40	src/overlay002/func_ov002_0229ea40.c	src/overlay002/func_ov002_0229ec04.c	original: a structure returned through a hidden first parameter
-result	func_ov002_022a2a40	src/overlay002/func_ov002_022a2a40.c	src/overlay002/func_ov002_022acd4c.c	original: a structure returned through a hidden first parameter
-result	func_ov002_022a2a40	src/overlay002/func_ov002_022a2a40.c	src/overlay002/func_ov002_022ad5d8.cpp	original: a structure returned through a hidden first parameter
-result	func_ov002_022a6e04	src/overlay002/func_ov002_022a6e04.c	src/overlay002/func_ov002_022a9144.c	original: a structure returned through a hidden first parameter
-too few	func_02018a2c	src/main/func_02018a2c.c	src/main/Story_PrepareScript.c	the function does not read it, and this call does not set it
+result	Ov002_GetBoardPosition	src/overlay002/Ov002_GetBoardPosition.c	src/overlay002/Ov002_DrawAttackArrows.c	original: a structure returned through a hidden first parameter
+result	Ov002_GetDialogChoicePosition	src/overlay002/Ov002_GetDialogChoicePosition.c	src/overlay002/Ov002_HandleCardListTouch.c	original: a structure returned through a hidden first parameter
+result	Ov002_GetDialogChoicePosition	src/overlay002/Ov002_GetDialogChoicePosition.c	src/overlay002/func_ov002_022ad5d8.cpp	original: a structure returned through a hidden first parameter
+result	Ov002_GetPileBasePosition	src/overlay002/Ov002_GetPileBasePosition.c	src/overlay002/Ov002_GetPileTopPosition.c	original: a structure returned through a hidden first parameter
+too few	Gs_GetSocketError	src/main/Gs_GetSocketError.c	src/main/func_02045cb8.legacy_sp3.c	the function does not read it, and this call does not set it
+too few	Ov002_GetBoardPosition	src/overlay002/Ov002_GetBoardPosition.c	src/overlay002/Ov002_DrawAttackArrows.c	original: a structure returned through a hidden first parameter
+too few	Ov002_GetDialogChoicePosition	src/overlay002/Ov002_GetDialogChoicePosition.c	src/overlay002/Ov002_HandleCardListTouch.c	original: a structure returned through a hidden first parameter
+too few	Ov002_GetDialogChoicePosition	src/overlay002/Ov002_GetDialogChoicePosition.c	src/overlay002/func_ov002_022ad5d8.cpp	original: a structure returned through a hidden first parameter
+too few	Ov002_GetPileBasePosition	src/overlay002/Ov002_GetPileBasePosition.c	src/overlay002/Ov002_GetPileTopPosition.c	original: a structure returned through a hidden first parameter
+too few	SysWork_GetDuelistThunk	src/main/SysWork_GetDuelistThunk.c	src/main/Story_PrepareScript.c	the function does not read it, and this call does not set it
 too few	func_02033858	src/main/func_02033858.c	src/main/func_02034388.c	the function does not read it, and this call does not set it
-too few	func_02054bfc	src/main/func_02054bfc.c	src/main/func_02045cb8.legacy_sp3.c	the function does not read it, and this call does not set it
-too few	func_020622c8	src/main/func_020622c8.legacy.c	src/main/func_02062784.c	the function does not read it; the caller leaves the registers as they came
-too few	func_ov002_0229ea40	src/overlay002/func_ov002_0229ea40.c	src/overlay002/func_ov002_0229ec04.c	original: a structure returned through a hidden first parameter
-too few	func_ov002_022a2a40	src/overlay002/func_ov002_022a2a40.c	src/overlay002/func_ov002_022acd4c.c	original: a structure returned through a hidden first parameter
-too few	func_ov002_022a2a40	src/overlay002/func_ov002_022a2a40.c	src/overlay002/func_ov002_022ad5d8.cpp	original: a structure returned through a hidden first parameter
-too few	func_ov002_022a6e04	src/overlay002/func_ov002_022a6e04.c	src/overlay002/func_ov002_022a9144.c	original: a structure returned through a hidden first parameter
-too many	Ov005_ConstructScrollBarBase	src/overlay005/ov005_stubs.c	src/overlay010/Ov010_ConstructScrollBar.c	not read yet
-too many	Ov005_ConstructScrollBarBase	src/overlay005/ov005_stubs.c	src/overlay015/Ov015_ConstructScrollBar.c	not read yet
-too many	Ov005_DestructScrollBarBase	src/overlay005/ov005_stubs.c	src/overlay010/Ov010_DestructScrollBar.c	not read yet
-too many	Ov005_DestructScrollBarBase	src/overlay005/ov005_stubs.c	src/overlay015/Ov015_DestructScrollBar.c	not read yet
-too many	func_0206eecc	src/main/func_0206eecc.legacy.c	src/overlay004/Ov004_AossOpenSocket.thumb.c	some calls really set the argument, in others it is left over
-too many	func_0206eecc	src/main/func_0206eecc.legacy.c	src/overlay004/Ov004_RunWarpSetup.thumb.c	some calls really set the argument, in others it is left over
-too many	func_ov002_0220cdd4	src/overlay002/func_ov002_0220cdd4.c	src/overlay002/func_ov002_021facbc.c	the callers hand on their own second value; none sets one for this call
-too many	func_ov002_0220e77c	src/overlay002/func_ov002_0220e77c.c	src/overlay002/Ov002_ResolveDShield.c	the callers hand on their own second value; none sets one for this call
+too many	Ov002_CanActivateFusionFromList	src/overlay002/Ov002_CanActivateFusionFromList.c	src/overlay002/Ov002_ResolveFusionSummon.c	the callers hand on their own second value; none sets one for this call
+too many	Ov002_CanTributeAllOrUseCopyEffect	src/overlay002/Ov002_CanTributeAllOrUseCopyEffect.c	src/overlay002/Ov002_StartOptionalAfterCardChecks.c	the callers hand on their own second value; none sets one for this call
+too many	Ov002_ResolveEquipTarget	src/overlay002/Ov002_ResolveEquipTarget.c	src/overlay002/Ov002_ResolveDShield.c	the callers hand on their own second value; none sets one for this call
+too many	Ov002_ResolveSendActiveSelfToGrave	src/overlay002/Ov002_ResolveSendActiveSelfToGrave.c	src/overlay002/Ov002_ResolveRemoveFittingSlotsOrBurySelf.c	the callers hand on their own second value; none sets one for this call
+too many	Ov002_ResolveSendActiveSelfToGrave	src/overlay002/Ov002_ResolveSendActiveSelfToGrave.c	src/overlay002/Ov002_ResolveSendSelfToGraveOrDraw.c	the callers hand on their own second value; none sets one for this call
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_AskBetweenDieRolls.legacy.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_AskForAttribute.legacy.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_AskForCardPosition.legacy.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_AskForCoinChoice.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_AskForDieFaces.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_AskForMonsterType.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_AskForNumber.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_AskForPhase.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_AskFromFourOptions.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_AskYesNo.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_AskYesNoAboutCard.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_ChangeLifePoints.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_ChooseAttackTarget.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_ChooseAttacker.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_ChooseGateGuardianTributes.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_ChooseLavaGolemTributes.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_ChooseLowLevelOpposingTribute.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_ChooseMultiSpecialSummonTributes.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_ChoosePetitMothTribute.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_ChooseSpecialSummonTribute.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_ChooseSummonTributes.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_ChooseTributesForCard5097.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandAddSlotEffect.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandAttackDirectly.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandAttackMonster.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandCancelBattleDamage.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandCardActivation.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandChangeCounters.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandChangePosition.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandChangeTurn.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandClearSlotFlagOne.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandClearTurnFlags.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandCreateMonster.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandCycleHandHighlight.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandDeckShuffle.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandDestroyCard.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandDestroyInBattle.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandDrawCards.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandEndBattlePhase.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandFlipCard.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandFlipDeckTopDisplay.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandHandShuffle.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandHighlightCard.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandLinkSlots.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandLoseDuel.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandMoveCardFromSlot.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandMoveCopy.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandMoveCopyAndSetSummonFlags.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandMoveCopyToSlot.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandMoveSlot.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandNegateAttack.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandPlaceMonsterFromHand.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandPlaceSpellOrTrap.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandRecordFusionMaterial.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandRemoveFromPlay.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandRemoveSlotEffect.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandReorderDeckCard.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandReturnGraveToDeck.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandReverseDecks.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandSaveBattleSlot.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandSendCardId.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandSendChainSide.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandSendDeckTop.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandSendFlipNotice.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandSendScreen21.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandSendScreen3E.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandSendSummonNotice.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandSetDuelFlag.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandSetFieldSpell.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandSetHandOpen.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandSetLifePoints.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandSetPlayerFlag.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandSetSlotCounter.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandSetSlotFlag.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandSetSteelScorpionCount.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandSetUpCard.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandShowActiveCardEffects.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandShowAttackSelection.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandShowBattleDamage.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandShowCardEffect.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandShowChainLink.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandShowCoinTosses.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandShowDestinyBoardLetter.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandShowDestinyBoardWin.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandShowDieRoll.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandShowDuelResult.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandShowExodiaWin.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandShowFinalCountdownWin.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandShowFriendshipScreen.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandShowFusion.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandShowFusionMaterial.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandShowHandCard.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandShowResolvingLink.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandShowSummon.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandShowTarget.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandShowTimeUp.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandShowTributeSlot.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandShuffleMonsterSlots.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandStartDuel.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandSwapDecksAndGraves.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandSwapSlots.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandTributeCard.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandUpdateCounter.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandUpdateEffectNode.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_CommandUpdateSummonFlags.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_EnterPhase.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_FinishAttack.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_InitDuel.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_LoadPuzzleDuel.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_OpenCardList.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_RecheckAttackChoices.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_ResolveFusionSummon.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_RitualSpellMatchesMonster.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_RunEffectTargetRequest.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_RunFieldSelectionScreen.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_RunHandDiscardOrSendRequest.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_RunSummonChoices.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_RunTributeChoiceRequest.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_ShowOpponentSelection.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_ShowPrompt.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_ShowRitualTributePrompt.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_StartChooseTributesAndMarkUse.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_StartChooseTwoOrThreeTributes.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_StartDeSpellGermWeapon.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_StartElementalBurst.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_TributeForValkyrionTheMagnaWarrior.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/func_ov002_021ae4a0.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/func_ov002_021ae70c.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/func_ov002_021ae754.c	original: three words that the function reads as one structure
+too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/func_ov002_021ae770.c	original: three words that the function reads as one structure
+too many	Ov005_ConstructScrollBarBase	src/overlay005/ov005_stubs.c	src/overlay010/Ov010_ConstructScrollBar.c	The wrapper leaves the incoming bar in r0. The base returns immediately (bx lr), so a parameter is unproved.
+too many	Ov005_ConstructScrollBarBase	src/overlay005/ov005_stubs.c	src/overlay015/Ov015_ConstructScrollBar.c	The wrapper leaves the incoming bar in r0. The base returns immediately (bx lr), so a parameter is unproved.
+too many	Ov005_DestructScrollBarBase	src/overlay005/ov005_stubs.c	src/overlay010/Ov010_DestructScrollBar.c	The wrapper leaves the incoming bar in r0. The base returns immediately (bx lr), so a parameter is unproved.
+too many	Ov005_DestructScrollBarBase	src/overlay005/ov005_stubs.c	src/overlay015/Ov015_DestructScrollBar.c	The wrapper leaves the incoming bar in r0. The base returns immediately (bx lr), so a parameter is unproved.
+too many	SOC_OpenSocket	src/main/SOC_OpenSocket.legacy.c	src/overlay004/Ov004_AossOpenSocket.thumb.c	some calls really set the argument, in others it is left over
+too many	SOC_OpenSocket	src/main/SOC_OpenSocket.legacy.c	src/overlay004/Ov004_RunWarpSetup.thumb.c	some calls really set the argument, in others it is left over
+too many	func_ov002_02223d48	src/overlay002/func_ov002_02223d48.c	src/overlay002/Ov002_ResolvePickAttributesOrDestroyDefender.c	the callers hand on their own second value; none sets one for this call
 too many	func_ov002_02223d48	src/overlay002/func_ov002_02223d48.c	src/overlay002/func_ov002_0222edd8.c	the callers hand on their own second value; none sets one for this call
-too many	func_ov002_02223d48	src/overlay002/func_ov002_02223d48.c	src/overlay002/func_ov002_02235b74.c	the callers hand on their own second value; none sets one for this call
-too many	func_ov002_02237d60	src/overlay002/func_ov002_02237d60.c	src/overlay002/func_ov002_0222e5e4.c	the callers hand on their own second value; none sets one for this call
-too many	func_ov002_02237d60	src/overlay002/func_ov002_02237d60.c	src/overlay002/func_ov002_02237d38.c	the callers hand on their own second value; none sets one for this call
-too many	func_ov002_0223bdb8	src/overlay002/func_ov002_0223bdb8.c	src/overlay002/func_ov002_0223be40.c	the callers hand on their own second value; none sets one for this call
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_AskYesNo.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_ChangeLifePoints.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_ChooseAttackTarget.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_ChooseAttacker.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandAddSlotEffect.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandAttackDirectly.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandAttackMonster.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandCancelBattleDamage.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandCardActivation.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandChangeCounters.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandChangePosition.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandChangeTurn.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandClearSlotFlagOne.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandClearTurnFlags.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandCreateMonster.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandCycleHandHighlight.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandDeckShuffle.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandDestroyCard.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandDestroyInBattle.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandDrawCards.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandFlipCard.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandFlipDeckTopDisplay.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandHandShuffle.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandHighlightCard.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandLinkSlots.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandLoseDuel.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandMoveCardFromSlot.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandMoveCopy.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandMoveCopyToSlot.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandMoveSlot.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandPlaceSpellOrTrap.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandRemoveFromPlay.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandRemoveSlotEffect.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandReorderDeckCard.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandReturnGraveToDeck.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandReverseDecks.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandSendCardId.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandSendDeckTop.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandSetDuelFlag.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandSetFieldSpell.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandSetHandOpen.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandSetLifePoints.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandSetPlayerFlag.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandSetSlotCounter.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandSetSlotFlag.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandSetSteelScorpionCount.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandSetUpCard.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandShowActiveCardEffects.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandShowAttackSelection.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandShowBattleDamage.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandShowCardEffect.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandShowChainLink.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandShowCoinTosses.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandShowDestinyBoardLetter.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandShowDestinyBoardWin.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandShowDieRoll.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandShowDuelResult.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandShowExodiaWin.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandShowFinalCountdownWin.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandShowFusion.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandShowHandCard.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandShowSummon.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandShowTarget.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandShowTimeUp.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandShowTributeSlot.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandShuffleMonsterSlots.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandStartDuel.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandSwapDecksAndGraves.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandSwapSlots.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandTributeCard.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_CommandUpdateEffectNode.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_EnterPhase.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_FinishAttack.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_OpenCardList.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_RecheckAttackChoices.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_StartDeSpellGermWeapon.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/Ov002_StartElementalBurst.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae400.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae430.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae4a0.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae4bc.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae514.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae5d4.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae5f0.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae60c.legacy.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae638.legacy.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae664.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae680.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae6a4.legacy.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae6d0.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae70c.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae754.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae770.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae78c.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021ae89c.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021af5a0.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021b1254.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021cb0ac.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021cb270.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021cb30c.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021cfda8.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d0028.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d15b0.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d1690.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d1888.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d1ce8.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d22c8.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d2a18.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d2d18.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d2d88.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d30c8.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d3420.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021d35fc.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021f9978.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_021faf44.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_0223be40.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_02246e5c.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_0226b400.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_0226c368.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_0226c988.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_02271ab4.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_02272b98.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_02272d30.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_02272e84.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_0227332c.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_0227352c.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_022737dc.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_022745f0.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_02274880.c	original: three words that the function reads as one structure
-too many	func_ov002_0229ade0	src/overlay002/func_ov002_0229ade0.c	src/overlay002/func_ov002_02275ebc.c	original: three words that the function reads as one structure
 unproved	DWCi_Acc_SetFlags	src/main/DWCi_Acc_SetFlags.c	src/main/DWCi_Acc_SetFlags.c	no caller uses it: the result of the last call, handed on
 unproved	Gs_CloseSocket	src/main/Gs_CloseSocket.legacy_sp3.c	src/main/Gs_CloseSocket.legacy_sp3.c	no caller uses it: the result of the last call, handed on
+unproved	Ov002_AskForCoinChoice	src/overlay002/Ov002_AskForCoinChoice.c	src/overlay002/Ov002_AskForCoinChoice.c	no caller uses it: the result of the last call, handed on
 unproved	Ov005_ConstructScrollBarBase	src/overlay005/ov005_stubs.c	src/overlay005/ov005_stubs.c	Both callers leave the incoming bar in r0 and the empty function never reads it, so the argument is unproved.
 unproved	Ov005_DestructScrollBarBase	src/overlay005/ov005_stubs.c	src/overlay005/ov005_stubs.c	Both callers leave the incoming bar in r0 and the empty function never reads it, so the argument is unproved.
 unproved	func_02032014	src/main/func_02032014.c	src/main/func_02032014.c	no caller uses it: the result of the last call, handed on
@@ -176,6 +176,5 @@ unproved	func_0208ceac	src/main/func_0208ceac.c	src/main/func_0208ceac.c	no call
 unproved	func_0208cec0	src/main/func_0208cec0.c	src/main/func_0208cec0.c	no caller uses it: the result of the last call, handed on
 unproved	func_0208cf44	src/main/func_0208cf44.c	src/main/func_0208cf44.c	no caller uses it: the result of the last call, handed on
 unproved	func_0208cf58	src/main/func_0208cf58.c	src/main/func_0208cf58.c	no caller uses it: the result of the last call, handed on
-unproved	func_ov002_021ae664	src/overlay002/func_ov002_021ae664.c	src/overlay002/func_ov002_021ae664.c	no caller uses it: the result of the last call, handed on
 unproved	func_ov002_021ae70c	src/overlay002/func_ov002_021ae70c.c	src/overlay002/func_ov002_021ae70c.c	no caller uses it: the result of the last call, handed on
 unproved	snprintf	src/main/snprintf.c	src/main/snprintf.c	no caller uses it; the C standard has it

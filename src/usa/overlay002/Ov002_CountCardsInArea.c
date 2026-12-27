@@ -1,17 +1,18 @@
+#include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
 
 u32 Ov002_CountCardsInArea(u32 side, int kind)
 {
     switch (kind) {
-    case 12:
+    case EXTRA_DECK:
         return data_ov002_022cf08c.players[side & 1].extraCount;
-    case 13:
+    case DECK:
         return data_ov002_022cf08c.players[side & 1].deckCount;
-    case 14:
+    case GRAVE:
         return data_ov002_022cf08c.players[side & 1].graveCount;
-    case 15:
+    case REMOVED:
         return data_ov002_022cf08c.players[side & 1].removedCount;
-    case 11:
+    case HAND:
         return data_ov002_022cf08c.players[side & 1].handCount;
     }
     return data_ov002_022cf08c.players[side & 1].slots[kind].card.id != 0;

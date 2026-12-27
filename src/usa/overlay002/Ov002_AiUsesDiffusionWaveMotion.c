@@ -1,16 +1,15 @@
-typedef struct Entity {
-    unsigned short id;
-    unsigned short turn : 1;
-} Entity;
+#include "../game/ov002_ai.h"
 
-extern int Ov002_CanStillEnterBattlePhase(int side);
-extern int func_ov002_02280870(int side);
-extern int Ov002_CountMonsters(int side);
+extern int Ov002_CanStillEnterBattlePhase(int player);
+extern int Ov002_AiCompareBoards(int player);
+extern int Ov002_CountMonsters(int);
 
-int Ov002_AiUsesDiffusionWaveMotion(Entity *e) {
-    if (Ov002_CanStillEnterBattlePhase(e->turn) == 0)
+int Ov002_AiUsesDiffusionWaveMotion(Ov002Effect *effect) {
+    if (Ov002_CanStillEnterBattlePhase(effect->player) == 0) {
         return 0;
-    if (func_ov002_02280870(e->turn) <= 0)
+    }
+    if (Ov002_AiCompareBoards(effect->player) <= 0) {
         return 0;
-    return Ov002_CountMonsters(1 - e->turn) >= 3;
+    }
+    return Ov002_CountMonsters(1 - effect->player) >= 3;
 }

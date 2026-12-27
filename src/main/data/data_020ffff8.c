@@ -3,7 +3,7 @@
  * "\\msg\\" (5 chars + NUL, zero-padded to 8 bytes (automatic from array
  * size > literal length)).
  * Reader(s): func_02056c34 (relocs.txt from:0x02056d14 kind:load
- * to:0x020ffff8); func_02056d1c (relocs.txt from:0x02057704 kind:load
+ * to:0x020ffff8); Gpi_HandleBuddyMessage (relocs.txt from:0x02057704 kind:load
  * to:0x020ffff8).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x020ffff8-0x02100000.

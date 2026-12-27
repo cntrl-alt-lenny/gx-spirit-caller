@@ -1,4 +1,4 @@
-extern int Ov002_GetSlotCardId(int player, int kind);
+extern int Ov002_GetSlotCardId(int player, int slot);
 extern char data_ov002_022cf16c[];
 
 int Ov002_CountFaceUpMonstersWhere(int player, int (*fn)(int))

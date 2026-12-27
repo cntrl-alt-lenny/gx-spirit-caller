@@ -4,12 +4,12 @@
 typedef struct { char pad[0x80]; void *entries; } Inner;
 typedef struct { char pad[0xdfc]; Inner inner; } Context;
 
-extern int func_02032e6c(void *ctx, int arg);
+extern int func_02032e6c(void *ctx, void *arg);
 
 void func_02032724(Context *ctx) {
     Inner *inner = &ctx->inner;
 
     if (inner->entries == 0) return;
-    func_02032e6c(ctx, (int)inner->entries);
+    func_02032e6c(ctx, inner->entries);
     inner->entries = 0;
 }

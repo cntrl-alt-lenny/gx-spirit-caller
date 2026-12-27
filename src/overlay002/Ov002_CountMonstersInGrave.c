@@ -2,10 +2,10 @@ typedef unsigned int u32;
 typedef struct { u32 id : 13; u32 rest : 19; } Entry;
 extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf180[];
-extern int Card_IsMonster(int x);
+extern int Card_IsMonster(int id);
 
-int Ov002_CountMonstersInGrave(int self) {
-    int off = (self & 1) * 0x868;
+int Ov002_CountMonstersInGrave(int player) {
+    int off = (player & 1) * 0x868;
     u32 n = *(u32 *)(data_ov002_022cf180 + off);
     u32 i;
     int count;

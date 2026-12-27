@@ -1,7 +1,7 @@
 /* func_02068b94: C-42 — deref + field+helper + zero + helper.
  *
  *   push {r4, lr}; ldr r4, [r0]
- *   ldr r0, [r4, #24]; bl func_02054684
+ *   ldr r0, [r4, #24]; bl GsHash_FreeTable
  *   mov r1, #0; mov r0, r4; str r1, [r4, #24]
  *   bl GsMem_Free; pop
  */
@@ -11,12 +11,12 @@ struct F02068b94_X {
     int f24;
 };
 
-extern void func_02054684(int x);
-extern void GsMem_Free(struct F02068b94_X *p);
+extern void GsHash_FreeTable(int self);
+extern void GsMem_Free(struct F02068b94_X *block);
 
 void func_02068b94(struct F02068b94_X **pp) {
     struct F02068b94_X *p = *pp;
-    func_02054684(p->f24);
+    GsHash_FreeTable(p->f24);
     p->f24 = 0;
     GsMem_Free(p);
 }

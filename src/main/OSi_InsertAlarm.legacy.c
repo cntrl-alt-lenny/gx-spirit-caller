@@ -13,42 +13,45 @@ struct Alarm {
 };
 extern Alarm *data_021a66d4[2];
 extern u64 _ll_udiv(u64, u64);
-extern void OSi_SetTimer(Alarm *);
-void OSi_InsertAlarm(Alarm *a, u64 time) {
+extern void OSi_SetTimer(Alarm *alarm);
+
+void OSi_InsertAlarm(Alarm *alarm, u64 time) {
     Alarm *p;
-    if (a->period != 0) {
+
+    if (alarm->period != 0) {
         u64 now = OS_GetTick();
-        time = a->start;
+
+        time = alarm->start;
         if (time < now) {
-            u64 period = a->period;
+            u64 period = alarm->period;
+
             time += period * (_ll_udiv(now - time, period) + 1);
         }
     }
-    a->time = time;
+    alarm->time = time;
     for (p = data_021a66d4[0]; p; p = p->next) {
         if ((s64)(time - p->time) < 0) {
-            a->prev = p->prev;
-            p->prev = a;
-            a->next = p;
-            if (a->prev) {
-                a->prev->next = a;
+            alarm->prev = p->prev;
+            p->prev = alarm;
+            alarm->next = p;
+            if (alarm->prev) {
+                alarm->prev->next = alarm;
                 return;
             }
-            data_021a66d4[0] = a;
-            OSi_SetTimer(a);
+            data_021a66d4[0] = alarm;
+            OSi_SetTimer(alarm);
             return;
         }
     }
-    a->next = 0;
+    alarm->next = 0;
     p = data_021a66d4[1];
-    data_021a66d4[1] = a;
-    a->prev = p;
+    data_021a66d4[1] = alarm;
+    alarm->prev = p;
     if (p) {
-        p->next = a;
+        p->next = alarm;
         return;
     }
-    data_021a66d4[1] = a;
-    data_021a66d4[0] = a;
-    OSi_SetTimer(a);
+    data_021a66d4[1] = alarm;
+    data_021a66d4[0] = alarm;
+    OSi_SetTimer(alarm);
 }
-

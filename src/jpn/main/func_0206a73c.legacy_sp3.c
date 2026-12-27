@@ -1,8 +1,8 @@
 typedef struct { int f0, f4; char *entries; } Context;
 typedef struct { int f0, kind; } Entry;
-extern void *DArray_GetItem(char *s, int index);
-extern int DArray_GetCount(void *p);
-extern int func_0206b3d8(signed char *s, int n);
+extern void *DArray_GetItem(char *array, int index);
+extern int DArray_GetCount(void *array);
+extern int GsServerList_CStringSize(signed char *s, int n);
 extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern char data_02101cf4[];
 extern char data_02101cd0[];
@@ -27,7 +27,7 @@ int func_0206a73c(Context *ctx, unsigned char *s, int n) {
             c = *s++;
             n--;
             if (c == 0xff) {
-                int length = func_0206b3d8((signed char *)s, n);
+                int length = GsServerList_CStringSize((signed char *)s, n);
                 if (length == -1) return 0;
                 s += length;
                 n -= length;

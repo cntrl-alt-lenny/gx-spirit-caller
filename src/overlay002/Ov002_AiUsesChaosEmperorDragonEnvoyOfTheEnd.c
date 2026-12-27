@@ -1,18 +1,14 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_ai.h"
 
-typedef struct {
-    unsigned short pad;
-    unsigned short side : 1;
-} Obj;
+extern int Ov002_CountFieldCardsIncludingBattle(int player);
 
-extern int Ov002_CountFieldCardsIncludingBattle(int a);
+int Ov002_AiUsesChaosEmperorDragonEnvoyOfTheEnd(Ov002Effect *effect) {
+    int opponent;
+    int cardCount;
+    int firstFieldCount = Ov002_CountFieldCardsIncludingBattle(0);
 
-int Ov002_AiUsesChaosEmperorDragonEnvoyOfTheEnd(Obj *arg0) {
-    int idx;
-    int sum;
-    int a = Ov002_CountFieldCardsIncludingBattle(0);
-    sum = Ov002_CountFieldCardsIncludingBattle(1);
-    idx = (1 - arg0->side) & 1;
-    sum = a + sum + data_ov002_022cf16c.players[0].handCount + data_ov002_022cf16c.players[1].handCount;
-    return data_ov002_022cf16c.players[idx].lifePoints <= sum * 300;
+    cardCount = Ov002_CountFieldCardsIncludingBattle(1);
+    opponent = (1 - effect->player) & 1;
+    cardCount = firstFieldCount + cardCount + DUEL.players[0].handCount + DUEL.players[1].handCount;
+    return DUEL.players[opponent].lifePoints <= cardCount * 300;
 }

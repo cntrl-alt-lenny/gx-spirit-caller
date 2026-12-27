@@ -4,7 +4,7 @@
  * Early-out if head==0 or head->f8==0.
  */
 
-extern void func_02031f1c(void *node, int k);
+extern void func_02031f1c(void *ctx, int k);
 extern void func_02031e68(void *head, void *node);
 
 struct LNode_020322e8 {

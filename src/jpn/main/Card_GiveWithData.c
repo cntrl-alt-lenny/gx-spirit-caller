@@ -1,16 +1,9 @@
-typedef struct {
-    char pad[0x4];
-    unsigned int field4 : 3;
-    unsigned int pad2 : 29;
-} Data02104f4c_18a84;
+#include "../game/scene2d.h"
 
-extern Data02104f4c_18a84 gSave;
-extern void CardData_Load(unsigned int);
-extern void Card_Give(void *, void *);
-extern void CardData_Free(void);
+extern void Card_Give(int id, int count);
 
-void Card_GiveWithData(void *arg0, void *arg1) {
-    CardData_Load(gSave.field4);
-    Card_Give(arg0, arg1);
+void Card_GiveWithData(int card, int count) {
+    CardData_Load(gSave.language);
+    Card_Give(card, count);
     CardData_Free();
 }

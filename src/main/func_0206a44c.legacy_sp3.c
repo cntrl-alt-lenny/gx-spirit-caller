@@ -1,17 +1,17 @@
 #include "runtime/intrinsics.h"
 typedef struct { char pad[8]; int f8; unsigned short fc; } obj_020684b4_t;
 typedef struct { char pad[0x18]; int table; } rec_02068b54_t;
-typedef struct { int name, kind; } Entry;
-typedef struct { int f0, f4; char *entries; char pad[0x78]; int strings[0x100]; char pad2[0x24]; unsigned short kind; } Context;
-extern void *DArray_GetItem(char *s, int index);
-extern int DArray_GetCount(void *p);
+typedef struct { char *name; int kind; } Entry;
+typedef struct { int f0, f4; char *entries; char pad[0x78]; char *strings[0x100]; char pad2[0x24]; unsigned short kind; } Context;
+extern void *DArray_GetItem(char *array, int index);
+extern int DArray_GetCount(void *array);
 extern unsigned char func_0206849c(void *p);
 extern void func_020684a4(void *p, unsigned char value);
 extern void func_020684ac(void *p, int value);
 extern void func_020684b4(obj_020684b4_t *p, int a, unsigned short b);
 extern void func_020684c0(void *p, unsigned char value);
 extern void func_02068b1c(void *p0, void *p1, int value);
-extern void func_02068b54(rec_02068b54_t *rec, int name, int value);
+extern void GsServer_SetStringField(rec_02068b54_t *rec, void *name, void *value);
 extern int func_020aaddc(const char *s);
 
 int func_0206a44c(Context *ctx, void *rec, unsigned char *s, int n, int indexed) {
@@ -44,12 +44,12 @@ int func_0206a44c(Context *ctx, void *rec, unsigned char *s, int n, int indexed)
             Entry *entry = DArray_GetItem(ctx->entries, i);
             switch (entry->kind) {
             case 1:
-                func_02068b1c(rec, (void *)entry->name, *s);
+                func_02068b1c(rec, entry->name, *s);
                 s++; n--;
                 break;
             case 2:
                 __memcpy(&number, s, 2);
-                func_02068b1c(rec, (void *)entry->name, (unsigned short)(((number >> 8) & 0xff) | ((number << 8) & 0xff00)));
+                func_02068b1c(rec, entry->name, (unsigned short)(((number >> 8) & 0xff) | ((number << 8) & 0xff00)));
                 s += 2; n -= 2;
                 break;
             case 0: {
@@ -57,10 +57,10 @@ int func_0206a44c(Context *ctx, void *rec, unsigned char *s, int n, int indexed)
                 if (indexed) { c = *s++; n--; } else c = 0xff;
                 if (c == 0xff) {
                     int length;
-                    func_02068b54(rec, entry->name, (int)s);
+                    GsServer_SetStringField(rec, entry->name, s);
                     length = func_020aaddc((char *)s) + 1;
                     s += length; n -= length;
-                } else func_02068b54(rec, entry->name, ctx->strings[c]);
+                } else GsServer_SetStringField(rec, entry->name, ctx->strings[c]);
                 break;
             }
             }
@@ -72,7 +72,7 @@ int func_0206a44c(Context *ctx, void *rec, unsigned char *s, int n, int indexed)
             unsigned char *name = s;
             int length = func_020aaddc((char *)s) + 1;
             s += length; n -= length;
-            func_02068b54(rec, (int)name, (int)s);
+            GsServer_SetStringField(rec, name, s);
             length = func_020aaddc((char *)s) + 1;
             s += length; n -= length;
         }

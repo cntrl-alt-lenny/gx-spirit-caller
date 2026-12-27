@@ -9,9 +9,10 @@ extern struct Context gOv002_Battle;
 extern int data_ov002_022cd664[];
 
 struct S0223dad0;
-extern void func_ov002_0223d9e0(struct S0223dad0 *self, unsigned short val);
-extern void func_ov002_0226afe0(int arg0, int arg1, int arg2);
-extern int func_ov002_021ae434(int a, int b, int c, int d, int e, int f);
+extern void Ov002_AppendEffectChoice(struct S0223dad0 *self, unsigned short val);
+extern void Ov002_RequestShowSelection(int player, int effectId, int selection);
+extern int Ov002_AskFromFourOptions(int text, int first, int second, int third, int fourth,
+        int flags);
 int Ov002_ChoosePyramidEnergy(struct Self *self) {
     switch (data_ov002_022ce1a8.phase) {
     case 0:
@@ -23,13 +24,13 @@ int Ov002_ChoosePyramidEnergy(struct Self *self) {
                 data_ov002_022cf08c.dialogResult = data_ov002_022cf08c.players[side & 1].slots[gOv002_Battle.index].value;
             }
         } else {
-            func_ov002_021ae434(0x7f, 0x198, 0x199, 0, 0, 15);
+            Ov002_AskFromFourOptions(0x7f, 0x198, 0x199, 0, 0, 15);
         }
         data_ov002_022ce1a8.phase++;
         return 0;
     case 1:
-        func_ov002_0223d9e0((struct S0223dad0 *)self, (u16)(data_ov002_022cf08c.dialogResult + 1));
-        func_ov002_0226afe0(1 - self->side, self->f0, data_ov002_022cf08c.dialogResult);
+        Ov002_AppendEffectChoice((struct S0223dad0 *)self, (u16)(data_ov002_022cf08c.dialogResult + 1));
+        Ov002_RequestShowSelection(1 - self->side, self->f0, data_ov002_022cf08c.dialogResult);
         return 1;
     }
     return 0;

@@ -15,9 +15,9 @@ struct Row {
 };
 
 extern char data_ov002_022cf08c[];
-extern int func_ov002_0220e68c(struct St *);
+extern int Ov002_ResolveEquipTarget(struct St *effect);
 extern int Ov002_GetSlotAttack(int player, int i);
-extern void Ov002_QueueSetSlotCounter(int a, int b, int c);
+extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
 
 int func_ov002_0221e3a4(struct St *st)
 {
@@ -25,7 +25,7 @@ int func_ov002_0221e3a4(struct St *st)
     int off;
     int total;
     total = 0;
-    func_ov002_0220e68c(st);
+    Ov002_ResolveEquipTarget(st);
     i = total;
     off = i;
     do {

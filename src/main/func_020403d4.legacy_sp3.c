@@ -1,7 +1,7 @@
 #include <nitro/os_sync.h>
 
 extern void *data_0219d9d4;
-extern void func_02041ea0(int);
+extern void func_02041ea0(int self);
 
 void func_020403d4(void) {
     if (data_0219d9d4 == 0) {

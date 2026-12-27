@@ -1,7 +1,6 @@
 typedef unsigned int u32;
 
-int NNSi_G2dCalcRequiredOBJ(u32 x, u32 y)
-{
+int NNSi_G2dCalcRequiredOBJ(u32 x, u32 y) {
     u32 tx = x >> 3;
     u32 ty = y >> 3;
     u32 xb = x & 4;

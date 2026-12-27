@@ -2,7 +2,7 @@
 
 struct Self { u16 f0; u16 player:1; u16 rest:15; u16 low:6; u16 field:9; u16 top:1; };
 extern int Ov002_CanSpecialSummon(int a);
-extern int Ov002_FindInGrave(int player, int id);
+extern int Ov002_FindInGrave(int player, int copy);
 extern int func_ov002_021c23ac(int player, int index);
 extern int Ov002_GetSlotType(int player, int slot);
 extern int Ov002_GoesToGrave(int arg0);

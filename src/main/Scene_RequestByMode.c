@@ -1,30 +1,28 @@
-extern volatile int data_020c3bc0[];
+#include "game/scene.h"
 
+/* A table entry can be a callback address, an overlay index or -1. */
 typedef struct {
-    int f_0;
-    int f_4;
-    int f_8;
-    int f_c;
-} ent_020c4204_t;
-extern ent_020c4204_t data_020c4204[];
+    SceneStep callback;
+    int first, second, unk0c;
+} SceneOverlay;
 
-extern void Overlay_Request(int a, int b, int c);
+extern volatile int data_020c3bc0[];
+extern SceneOverlay data_020c4204[];
+extern void Overlay_Request(int first, int second, SceneStep start);
 
-int Scene_RequestByMode(int idx) {
-    int v = data_020c3bc0[idx];
-    if (v == -1)
+SceneStep Scene_RequestByMode(int mode) {
+    int index = data_020c3bc0[mode];
+    SceneOverlay *entry;
+
+    if (index == -1) {
         return 0;
-    if (v & 0xff000000) {
-        int v2 = data_020c3bc0[idx];
-        return v2;
     }
-    {
-        ent_020c4204_t *e = &data_020c4204[v];
-        if (e->f_4 >= 0)
-            Overlay_Request(e->f_4, e->f_8, 0);
+    if (index & 0xff000000) {
+        return (SceneStep)data_020c3bc0[mode];
     }
-    {
-        int v3 = data_020c3bc0[idx];
-        return data_020c4204[v3].f_0;
+    entry = &data_020c4204[index];
+    if (entry->first >= 0) {
+        Overlay_Request(entry->first, entry->second, 0);
     }
+    return data_020c4204[data_020c3bc0[mode]].callback;
 }

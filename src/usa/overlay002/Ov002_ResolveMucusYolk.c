@@ -22,7 +22,8 @@ typedef struct {
 extern char data_ov002_022cf08c[];
 extern char data_ov002_022cf0c4[];
 extern int data_ov002_022d008c[];
-extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+        unsigned short value);
 
 int Ov002_ResolveMucusYolk(Obj *self) {
     int side = self->side;

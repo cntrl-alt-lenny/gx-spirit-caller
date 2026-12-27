@@ -8,7 +8,10 @@ unsigned int wcstombs(char *dst, const unsigned short *src, unsigned int size) {
     unsigned int used = 0;
     int count;
     int buf;
-    if (dst == 0 || src == 0) return 0;
+
+    if (dst == 0 || src == 0) {
+        return 0;
+    }
     do {
         if (*src == 0) {
             dst[used] = 0;
@@ -16,17 +19,11 @@ unsigned int wcstombs(char *dst, const unsigned short *src, unsigned int size) {
         }
         out = (char *)&buf;
         count = wctomb((int)out, *src++);
-        if (used + count > size) break;
+        if (used + count > size) {
+            break;
+        }
         strncpy(dst + used, out, count);
         used += count;
     } while (used <= size);
     return used;
 }
-
-
-
-
-
-
-
-

@@ -37,7 +37,7 @@ extern State data_ov002_022d0eb8;
 extern int Player_GetNextLevelExp(int i);
 extern int Link_GetKind(void);
 extern int NNS_G2dEntryOamManagerOam(State *s, void *values, int count);
-extern void func_ov002_022b251c(int x, int y, int z, int s);
+extern void Ov002_DrawResultLabel(int x, int y, int z, int s);
 
 #define PARTNER ((gSave->partner & 0x1f00000) >> 20)
 #define DRAW NNS_G2dEntryOamManagerOam(&data_ov002_022d0eb8, &sprite, 1)
@@ -49,7 +49,7 @@ static inline void setTile(Sprite *p, int offset) {
     p->tile = (p->tile & ~0x3ff) | (offset / 128);
 }
 
-void func_ov002_022b25b8(Menu *self) {
+void Ov002_DrawDuelResults(Menu *self) {
     Sprite sprite;
     u16 *level;
     int *base;
@@ -171,8 +171,8 @@ void func_ov002_022b25b8(Menu *self) {
         setTile(&sprite, 0xfa80);
         DRAW;
     }
-    func_ov002_022b251c(0x80 - self->width / 2, 0, 0x10500, 7);
-    func_ov002_022b251c(0x1e, (gSave->language != 0) + 0x7c, 0x10e00, 8);
-    func_ov002_022b251c(0x1e, 0x9b, 0x11200, 9);
-    if (PARTNER) func_ov002_022b251c(0x1e, (gSave->language != 0) + 0x8c, 0x11600, 8);
+    Ov002_DrawResultLabel(0x80 - self->width / 2, 0, 0x10500, 7);
+    Ov002_DrawResultLabel(0x1e, (gSave->language != 0) + 0x7c, 0x10e00, 8);
+    Ov002_DrawResultLabel(0x1e, 0x9b, 0x11200, 9);
+    if (PARTNER) Ov002_DrawResultLabel(0x1e, (gSave->language != 0) + 0x8c, 0x11600, 8);
 }

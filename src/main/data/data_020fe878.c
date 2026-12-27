@@ -1,6 +1,6 @@
 /* data_020fe878 (28 bytes, 4-aligned): string constant.
  * "FREE result->entry[i].value" (27 chars + NUL).
- * Reader(s): func_020410ec (relocs.txt from:0x02041244 kind:load
+ * Reader(s): DwcHttp_AddResponseField (relocs.txt from:0x02041244 kind:load
  * to:0x020fe878).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x020fe878-0x020fe894.

@@ -17,9 +17,9 @@ struct Self02223440 {
     u16 f0c;
 };
 
-extern void func_ov002_021d8814(int player, int idx, int value);
+extern void func_ov002_021d8814(int player, int area, int copy);
 extern int func_ov002_021de4a8(void *arg0, int arg1, int arg2);
-extern int func_ov002_02216e4c(void *self);
+extern int Ov002_ResolveNegateAndDestroySummon(void *effect);
 
 int Ov002_ResolveRoyalOppression(struct Self02223440 *self, struct Arg02223440 *arg) {
     if (self->f0c == 0) {
@@ -30,7 +30,7 @@ int Ov002_ResolveRoyalOppression(struct Self02223440 *self, struct Arg02223440 *
         func_ov002_021d8814(arg->b0, arg->idx5, arg->val9);
         func_ov002_021de4a8(self, arg->b0, arg->idx5);
     } else {
-        return func_ov002_02216e4c(self);
+        return Ov002_ResolveNegateAndDestroySummon(self);
     }
     return 0;
 }

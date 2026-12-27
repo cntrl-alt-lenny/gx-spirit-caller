@@ -1,5 +1,5 @@
 extern char data_ov002_022cf16c[];
-extern int Ov002_GetSlotCardId(int a, int b);
+extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_IsFieldSpell(int a);
 
 int Ov002_HasDirectAttackBlocker(int arg0) {

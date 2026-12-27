@@ -1,0 +1,32 @@
+extern void *GsMem_Alloc(int size);
+extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
+extern void *DArray_CreateArray(int elemSize, int count, void (*extra)(void *));
+extern char data_020ffaa0[], data_020ffaac[], data_020ffab4[], data_020ffabc[], data_020ffac4[], data_020ffad0[], data_020ffadc[];
+typedef struct {
+    void ** items;
+    int count;
+    void (*extra)(void *);
+    int (*a3)(void *, int);
+    int (*a4)(void *, void *);
+} Obj;
+Obj *GsHash_CreateTable(int elemSize, int count, int capacity, int (*a3)(void *, int),
+                   int (*a4)(void *, void *), void (*extra)(void *)) {
+    Obj *obj;
+    int i;
+    if (a3 == 0) Assert_Fail(data_020ffab4, data_020ffaa0, 0, 0x38);
+    if (a4 == 0) Assert_Fail(data_020ffabc, data_020ffaa0, 0, 0x39);
+    if (elemSize == 0) Assert_Fail(data_020ffac4, data_020ffaa0, 0, 0x3a);
+    if (count == 0) Assert_Fail(data_020ffad0, data_020ffaa0, 0, 0x3b);
+    obj = (Obj *)GsMem_Alloc(0x14);
+    if (obj == 0) Assert_Fail(data_020ffaac, data_020ffaa0, 0, 0x3e);
+    obj->items = (void **)GsMem_Alloc(count * 4);
+    if (obj->items == 0) Assert_Fail(data_020ffadc, data_020ffaa0, 0, 0x41);
+    for (i = 0; i < count; i++) {
+        obj->items[i] = DArray_CreateArray(elemSize, capacity, extra);
+    }
+    obj->count = count;
+    obj->extra = extra;
+    obj->a4 = a4;
+    obj->a3 = a3;
+    return obj;
+}

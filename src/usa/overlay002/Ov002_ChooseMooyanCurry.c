@@ -14,9 +14,10 @@ extern struct Ce288 data_ov002_022ce1a8;
 
 extern int data_ov002_022cd664[];
 
-extern int func_ov002_021ae434(int a, int b, int c, int d, int e, int f);
-extern void func_ov002_0223d9e0(void *self, u16 v);
-extern void func_ov002_0226afe0(int a, int b, int c);
+extern int Ov002_AskFromFourOptions(int text, int first, int second, int third, int fourth,
+        int flags);
+extern void Ov002_AppendEffectChoice(void *self, u16 val);
+extern void Ov002_RequestShowSelection(int player, int effectId, int selection);
 
 struct Self0223fc08 {
     u16 f0;
@@ -30,14 +31,14 @@ int Ov002_ChooseMooyanCurry(struct Self0223fc08 *self) {
         if (data_ov002_022cd664[player] == 1) {
             data_ov002_022cf08c.dialogResult = 0;
         } else {
-            func_ov002_021ae434(0x67, 0x196, 0x197, 0, 0, 0xf);
+            Ov002_AskFromFourOptions(0x67, 0x196, 0x197, 0, 0, 0xf);
         }
         data_ov002_022ce1a8.f5b8++;
         return 0;
     }
     case 1: {
-        func_ov002_0223d9e0(self, (u16)(self->f2.player ^ data_ov002_022cf08c.dialogResult));
-        func_ov002_0226afe0(1 - self->f2.player, self->f0, data_ov002_022cf08c.dialogResult);
+        Ov002_AppendEffectChoice(self, (u16)(self->f2.player ^ data_ov002_022cf08c.dialogResult));
+        Ov002_RequestShowSelection(1 - self->f2.player, self->f0, data_ov002_022cf08c.dialogResult);
         data_ov002_022ce1a8.f5b8++;
         return 0;
     }

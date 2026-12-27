@@ -12,10 +12,10 @@ struct F02224dd0_Self {
     struct F02224dd0_F4 f4;
 };
 
-extern int Ov002_FindInGrave(unsigned int bit, unsigned int field9);
-extern int func_ov002_022117e0(struct F02224dd0_Self *self, int arg1);
+extern int Ov002_FindInGrave(unsigned int player, unsigned int copy);
+extern int Ov002_ResolveRandomOpponentDiscard(struct F02224dd0_Self *effect, int arg1);
 
 int Ov002_ResolveHelpoemer(struct F02224dd0_Self *self, int arg1) {
     if (Ov002_FindInGrave(self->f2.bit0, self->f4.field9) < 0) return 0;
-    return func_ov002_022117e0(self, arg1);
+    return Ov002_ResolveRandomOpponentDiscard(self, arg1);
 }

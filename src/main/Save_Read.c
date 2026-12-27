@@ -1,82 +1,75 @@
-#include <nitro/mi.h>
+#include "game/save_io.h"
+
 #include <nitro/os_lock.h>
 
-typedef unsigned int u32;
-typedef struct { int f0, error, f8, slot; } State;
-typedef struct { u32 magic, value, size, crc; } Header;
-extern int gSaveState[];
-extern unsigned char gSave[];
-extern int data_020c3f48[];
-extern int Save_Exists(void);
-extern int Save_DeleteAll(void);
-extern void *CARD_IsEnabled(void);
-extern void func_0209bfe4(int lock_id);
-extern void func_0209bfd4(int lock_id);
-extern int Save_GetChecksum(void *a, void *b);
-extern void *Task_PostLocked(int size, int align, int flags);
-extern void Task_InvokeLocked(void *p);
-extern int CARDi_RequestStreamCommand(int,int,int,int,int,int,int,int,int);
 extern void Save_FindRecipes(void);
-extern void *Save_HasError(void);
 extern void ErrorScreen_HaltOnRead(void);
+
+/* Try the newest slot first, then older copies. A short block holds compressed data. */
 int Save_Read(void) {
-    Header h;
+    SaveBlock header;
     int success = 0;
     u32 lock;
-    int i;
-    int slot;
-    int valid;
-    int buffer;
+    int i, slot, valid;
+    u32 *buffer;
     int address;
+
     if (Save_Exists() && CARD_IsEnabled()) {
         lock = OS_GetLockID();
         if (lock != -3) {
-            func_0209bfe4((unsigned short)lock);
-            for (i=0; i<8 && gSaveState[1]==0; i++) {
-                slot = (gSaveState[3]-i+8)%8;
-                address = (slot<<14)+0x20000;
-                gSaveState[1] |= CARDi_RequestStreamCommand(address,(int)&h,16,0,0,0,6,1,0)==0;
-                if (gSaveState[1]==0 && h.magic==0x59474454) {
-                    valid=1;
-                    if (h.size>0x1b0c) valid=0;
-                    else {
-                        buffer = Task_PostLocked(h.size,4,0);
-                        gSaveState[1] |= CARDi_RequestStreamCommand(address+16,buffer,h.size,0,0,0,6,1,0)==0;
-                        if (h.size==0x1b0c) {
-                            if(h.crc!=Save_GetChecksum((void *)buffer,h.size)) valid=0;
-                            else MIi_CpuCopy16(buffer,(int)gSave,h.size);
+            func_0209bfe4((u16)lock);
+            for (i = 0; i < SAVE_SLOTS && gSaveState.error == 0; i++) {
+                slot = (gSaveState.slot - i + SAVE_SLOTS) % SAVE_SLOTS;
+                address = SAVE_ADDRESS(slot);
+                gSaveState.error |= readSaveData(address, &header, sizeof(header)) == 0;
+                if (gSaveState.error == 0 && header.magic == SAVE_MAGIC) {
+                    valid = 1;
+                    if (header.length > SAVE_BYTES) {
+                        valid = 0;
+                    } else {
+                        buffer = Task_PostLocked(header.length, 4, 0);
+                        gSaveState.error |= readSaveData(address + sizeof(header), buffer,
+                            header.length) == 0;
+                        if (header.length == SAVE_BYTES) {
+                            if (header.checksum != Save_GetChecksum(buffer, header.length)) {
+                                valid = 0;
+                            } else {
+                                MIi_CpuCopy16(buffer, &gSave, header.length);
+                            }
                         } else {
-                            if ((*(u32 *)buffer>>8)==0x1b0c && h.crc==Save_GetChecksum((void *)buffer,h.size))
-                                MI_UncompressLZ8((void *)buffer,gSave);
-                            else valid=0;
+                            if ((*buffer >> 8) == SAVE_BYTES &&
+                                header.checksum == Save_GetChecksum(buffer, header.length)) {
+                                MI_UncompressLZ8(buffer, &gSave);
+                            } else {
+                                valid = 0;
+                            }
                         }
-                        Task_InvokeLocked((void *)buffer);
+                        Task_InvokeLocked(buffer);
                     }
-                    if(gSaveState[1]==0 && valid) {
-                        u32 value = h.value;
-                        gSaveState[3]=slot;
-                        data_020c3f48[2]=value;
-                        success=1;
+                    if (gSaveState.error == 0 && valid) {
+                        u32 sequence = header.sequence;
+
+                        gSaveState.slot = slot;
+                        SAVE_SEQUENCE = sequence;
+                        success = 1;
                         break;
                     }
                 }
             }
             func_0209bfd4(lock & 0xffff);
             OS_ReleaseLockID(lock);
-            if(success) Save_FindRecipes();
+            if (success) {
+                Save_FindRecipes();
+            }
         }
     }
-    if(Save_HasError()) ErrorScreen_HaltOnRead();
-    if(!success) {
-        gSaveState[3]=-1;
+    if (Save_HasError()) {
+        ErrorScreen_HaltOnRead();
+    }
+    if (!success) {
+        gSaveState.slot = -1;
         Save_DeleteAll();
         return 1;
     }
-    return gSaveState[1]==0;
+    return gSaveState.error == 0;
 }
-
-
-
-
-
-

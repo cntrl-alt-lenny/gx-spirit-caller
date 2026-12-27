@@ -270,14 +270,14 @@ extern int func_020aaddc(const char *s);                                /* strle
 
 /* The sockets. */
 extern u32 SOCL_GetHostID(void);                                         /* our address */
-extern void SOC_U32to4U8(u32 address, u8 *out);                        /* as four bytes */
-extern int func_0206ecb4(int socket);                                   /* closes */
-extern int SOC_RecvFrom(int socket, void *buf, int size, int flags,
+extern void SOC_U32to4U8(u32 address, u8 *dst);                        /* as four bytes */
+extern int SOC_CloseSocket(int socket);                                   /* closes */
+extern int SOC_RecvFrom(int sock, void *buf, int size, int flags,
                         WarpSockaddr *from);       /* receives */
-extern int func_0206eea0(int socket, WarpSockaddr *address);            /* binds */
-extern int func_0206eecc(int family, int type, int protocol);           /* opens */
-extern int SOC_SendTo(int socket, const void *data, int size, int flags, WarpSockaddr *to);
-extern int func_0206e7b0(void);                                         /* ends */
+extern int SOC_BindSocket(int socket, WarpSockaddr *src);            /* binds */
+extern int SOC_OpenSocket(int family, int sel, int protocol);           /* opens */
+extern int SOC_SendTo(int sock, const void *buf, int len, int flags, WarpSockaddr *to);
+extern int SOC_CleanUpSockets(void);                                         /* ends */
 extern int SOC_Startup(WarpSocketConfig *config);                     /* starts */
 
 #endif

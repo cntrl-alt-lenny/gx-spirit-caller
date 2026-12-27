@@ -1,12 +1,11 @@
-/* VBlank_SetWirelessCallback: IRQ-bracketed setter for gSharedState+0x8. */
-
 #include <nitro/os_irq.h>
+#include "../game/scene2d.h"
 
-extern char gSharedState[];
+#define REG_IE (*(volatile u32 *)0x04000210)
+#define VBLANK_IRQ 1u
 
-void VBlank_SetWirelessCallback(int value) {
-    volatile unsigned int *reg_ie = (volatile unsigned int *)0x04000210;
-    OS_SetIrqMask(*reg_ie & ~1u);
-    *(int *)(gSharedState + 0x8) = value;
-    OS_SetIrqMask(*reg_ie | 1u);
+void VBlank_SetWirelessCallback(void (*callback)(void)) {
+    OS_SetIrqMask(REG_IE & ~VBLANK_IRQ);
+    gSharedState.wirelessCallback = callback;
+    OS_SetIrqMask(REG_IE | VBLANK_IRQ);
 }

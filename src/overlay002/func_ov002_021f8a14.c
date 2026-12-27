@@ -6,8 +6,8 @@ struct Hdr8a14 {
     u16 b0 : 1;
 };
 
-extern int Card_GetType(int x);
-extern int func_ov002_021c23ac(int a, int b);
+extern int Card_GetType(int id);
+extern int func_ov002_021c23ac(int player, int index);
 extern int Ov002_GetSlotType(int player, int slot);
 extern int Ov002_GoesToGrave(int x);
 

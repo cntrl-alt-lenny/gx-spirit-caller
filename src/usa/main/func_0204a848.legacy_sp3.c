@@ -1,4 +1,4 @@
-extern void DwcMatch_Fail(void *a0, void *a1);
+extern void DwcMatch_Fail(int kind, int detail);
 
 int func_0204a848(int code) {
     int kind;
@@ -35,7 +35,7 @@ int func_0204a848(int code) {
         break;
     }
     if (kind != 0) {
-        DwcMatch_Fail((void *)kind, (void *)(sub - 87000));
+        DwcMatch_Fail(kind, (sub - 87000));
     }
     return code;
 }

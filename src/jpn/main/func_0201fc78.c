@@ -1,30 +1,4 @@
-/* WH_StateOutSetChildWEPKey: tag-based dispatch + arg9 helper (sp1p5 default — natural form).
- *
- *     push  {r3, lr}
- *     ldrh  r0, [r0, #0x2]
- *     cmp   r0, #0x0
- *     beq   .L_0201fcec
- *     bl    Wh_SetError
- *     mov   r0, #0x9
- *     bl    Wh_SetState
- *     pop   {r3, pc}
- * .L_0201fcec:
- *     bl    WH_StateInStartChild
- *     cmp   r0, #0x0
- *     popne {r3, pc}
- *     ldr   r0, .L_0201fd1c
- *     ldr   r1, [r0, #0x38]
- *     cmp   r1, #0x0
- *     beq   .L_0201fd10
- *     ldr   r0, .L_0201fd20
- *     blx   r1
- * .L_0201fd10:
- *     mov   r0, #0x9
- *     bl    Wh_SetState
- *     pop   {r3, pc}
- * .L_0201fd1c: .word gWhConnectToFirst
- * .L_0201fd20: .word data_020c65b8
- */
+/* A nonzero tag or a zero result from WH_StateInStartChild leads to state 9. */
 
 typedef void (*fn_0201fccc_t)(void *p);
 

@@ -24,12 +24,12 @@ typedef struct {
 extern Context *data_0219e3ec;
 extern int func_020469d0(int a0);
 extern int func_02046a5c(unsigned char **out);
-extern int func_02046ac4(void);
-extern int func_02051f1c(int unused0);
+extern int Dwc_GetLocalPlayerId(void);
+extern int DwcData_GetSendSpace(int unused0);
 /* The wrapper names its first argument void *self; this caller passes a byte slot ID. */
-extern void func_0205230c(int self, int a, int b, int c);
+extern void DwcData_SendToPlayer(int self, void *a, int b, int c);
 extern unsigned char func_02052350(int idx);
-extern void *func_0205236c(int idx);
+extern void *DwcData_GetPlayerSlot(int idx);
 extern u64 _ll_udiv(u64, u64);
 void func_02052424(void) {
     unsigned char *list;
@@ -44,7 +44,7 @@ void func_02052424(void) {
     for (i = 0; i < count; i++) {
         id = list[i];
         if (func_020469d0(id)) {
-            rec = func_0205236c(id);
+            rec = DwcData_GetPlayerSlot(id);
             if (data_0219e3ec->timer && rec->interval) {
                 now = OS_GetTick();
                 if ((unsigned int)_ll_udiv((now - rec->tick) << 6, 0x82ea) > rec->interval) {
@@ -53,12 +53,12 @@ void func_02052424(void) {
                 }
             }
         }
-        if (id != func_02046ac4() && func_02052350(id) == 1) {
-            rec = func_0205236c(id);
+        if (id != Dwc_GetLocalPlayerId() && func_02052350(id) == 1) {
+            rec = DwcData_GetPlayerSlot(id);
             size = data_0219e3ec->chunk;
             if (rec->length - rec->offset <= size) size = rec->length - rec->offset;
-            if (func_02051f1c(id) >= size) {
-                func_0205230c(id, (int)(rec->buffer + rec->offset), size, 1);
+            if (DwcData_GetSendSpace(id) >= size) {
+                DwcData_SendToPlayer(id, rec->buffer + rec->offset, size, 1);
                 rec->offset += size;
                 int length = rec->length;
                 if (rec->offset == length) {

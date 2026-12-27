@@ -1,32 +1,31 @@
-#include "ov002_core.h"
+#include "../game/ov002_ai.h"
 
-extern int Ov002_CountMonstersInGrave(int b0);
+extern int Ov002_CountMonstersInGrave(int player);
 extern int Ov002_GetSlotLevel(int player, int slot);
 
-struct Self02287d94 { unsigned short f0; unsigned short b0 : 1; };
+int Ov002_AiRepliesWithSkullLair(Ov002Effect *effect) {
+    int graveMonsters;
+    int slotIndex;
 
-int Ov002_AiRepliesWithSkullLair(struct Self02287d94 *self) {
-    int limit;
-    int idx;
-    limit = Ov002_CountMonstersInGrave(self->b0);
-    if (limit == 0) {
+    graveMonsters = Ov002_CountMonstersInGrave(effect->player);
+    if (graveMonsters == 0) {
         goto ret0;
     }
-    for (idx = 0; idx < 5; idx++) {
-        int notb0 = 1 - self->b0;
-        char *row = (char *)data_ov002_022cf08c + (notb0 & 1) * 0x868 + idx * 20;
-        struct Ov002Slot *slot = (struct Ov002Slot *)(row + 0x30);
+    for (slotIndex = 0; slotIndex < 5; slotIndex++) {
+        int opponent = 1 - effect->player;
+        char *row = (char *)&DUEL + (opponent & 1) * (int)sizeof(Ov002Player) + slotIndex * 20;
+        Ov002CardWord *slot = (Ov002CardWord *)(row + 0x30);
         int id = slot->id;
-        unsigned short flag = *(unsigned short *)(row + 0x38);
-        int r;
-        if (flag == 0 || id == 0) {
+        unsigned short faceUp = *(unsigned short *)(row + 0x38);
+        int level;
+        if (faceUp == 0 || id == 0) {
             continue;
         }
-        r = Ov002_GetSlotLevel(notb0, idx);
-        if (r == 0) {
+        level = Ov002_GetSlotLevel(opponent, slotIndex);
+        if (level == 0) {
             continue;
         }
-        if (r <= limit) {
+        if (level <= graveMonsters) {
             return 1;
         }
     }

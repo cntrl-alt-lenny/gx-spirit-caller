@@ -1,4 +1,3 @@
-/* USA: cardObject is at 0x022112e8, 0x260 bytes earlier than in EUR. */
 #include "ov004_card.h"
 
 extern const Vec3 gOv004_TradeCardPosition, gOv004_TradeCardScale;

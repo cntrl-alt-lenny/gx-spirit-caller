@@ -3,8 +3,8 @@
 
 typedef struct Callback Callback;
 
-extern void WMi_SetCallbackTable(int idx, int b);
-extern int WMi_SendCommand(int a0, int a1, int a2, void *a3);
+extern void WMi_SetCallbackTable(int index, int callback);
+extern int WMi_SendCommand(int command, int count, int a2, void *a3);
 
 int WM_SetWEPKey(void (*callback)(Callback *), int a1, void *a2) {
     int r;

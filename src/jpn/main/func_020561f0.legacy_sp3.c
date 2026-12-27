@@ -8,18 +8,18 @@ typedef struct Session { char pad[0x1d4]; int sock, state; RecvBuffer recv; int 
 typedef struct Owner Owner;
 typedef struct Root2 Root2;
 typedef struct Node2 Node2;
-extern void *func_0204537c(void *p, int size);
-extern void func_020552b0(void *p);
-extern int func_02056ca8(int *ctx, unsigned char *line);
+extern void *GsMem_ResizeBlock(void *p, int size);
+extern void func_020552b0(unsigned int p);
+extern int Gpi_HandleBuddyMessage(int *pp, unsigned char *input);
 extern int func_0205790c(void *ctx, int sock, SendBuffer *buf, int *out, int compact, char *name);
 extern int func_02057a8c(int *ctx, int sock, RecvBuffer *buf, int *out, int *done, char *name);
-extern void Gpi_QueueError(void *ctx, int a, int b);
+extern void Gpi_QueueError(void *context, int a, int kind);
 extern int func_0205ae58(Session **pp, void *out);
-extern int func_0205bbb0(int *ctx, Node2 *node, unsigned char *line);
+extern int func_0205bbb0(int *pp, Node2 *item, unsigned char *line);
 extern int func_0205bc58(Owner **pp);
 extern int func_0205bc98(Root2 **pp, Node2 **out, int key);
-extern void Gpi_SetErrorString(void *p, char *msg);
-extern void Gpi_SetError(int *a0, int a1, int a2);
+extern void Gpi_SetErrorString(void *context, char *message);
+extern void Gpi_SetError(int *context, int error, int message);
 extern int func_02060358(char **ctx, char *line, int check);
 extern void func_02060430(int a, ...);
 extern char data_020ffd74[], data_020ffd78[];
@@ -52,7 +52,7 @@ int func_020561f0(int *ctx) {
                 unsigned char *newbuf;
                 if (growth < 0x800) growth = 0x800;
                 s->capacity += growth;
-                newbuf = func_0204537c(s->line, s->capacity + 1);
+                newbuf = GsMem_ResizeBlock(s->line, s->capacity + 1);
                 if (newbuf == 0) {
                     Gpi_SetErrorString(ctx, data_020ffdb8);
                     return 1;
@@ -77,7 +77,7 @@ int func_020561f0(int *ctx) {
                     if (func_02060358((char **)ctx, (char *)p, 1) != 0) return 4;
                     p = s->line;
                     if (strncmp(p, data_020ffdf8, 4) == 0) {
-                        result = func_02056ca8(ctx, p);
+                        result = Gpi_HandleBuddyMessage(ctx, p);
                         if (result != 0) return result;
                     } else if (strncmp(p, data_020ffe00, 10) != 0) {
                         func_02060430((int)ctx, data_020ffe08);
@@ -92,7 +92,7 @@ int func_020561f0(int *ctx) {
             return 0;
         }
         result = func_0205bc58((Owner **)ctx);
-        if (result != 0) func_020552b0((void *)10);
+        if (result != 0) func_020552b0(10);
     } while (result != 0);
     return 0;
 }

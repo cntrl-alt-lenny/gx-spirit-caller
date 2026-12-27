@@ -1,9 +1,12 @@
+#include "game/ov002_areas.h"
+
 extern char data_ov002_022cf0cc[];
 extern char data_ov002_022cf0c8[];
 extern int Ov002_GetSlotCardIdBeforeAliases(int player, int idx);
-extern int Ov002_SlotHasEffect(int arg0, int arg1, int arg2);
+extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int func_ov002_021b30d8(int a0, int a1, int id, int a3);
+extern int Ov002_CountEffectiveLinksFromPlayer(int player, int slot, int sourceId,
+        int sourcePlayer);
 extern int Ov002_GetSpellImmunityMask(int self, int idx);
 extern int Ov002_GetTrapImmunityMask(int self, int idx);
 extern int Ov002_GetSlotType(int player, int slot);
@@ -32,7 +35,7 @@ int Ov002_HasPiercingDamage(int self, int idx) {
     if (Ov002_SlotHasEffect(self, idx, 0x1a0f) != 0) return 1;
     flag = Ov002_GetTrapImmunityMask(self, idx) & 1;
     if (flag <= 0) {
-        if (Ov002_SlotHasEffect(self, 11, 0x15f2) != 0) return 1;
+        if (Ov002_SlotHasEffect(self, PLAYER_EFFECTS, 0x15f2) != 0) return 1;
     }
     switch (Ov002_GetSlotType(self, idx)) {
     case 11: case 12: case 16:
@@ -48,11 +51,11 @@ int Ov002_HasPiercingDamage(int self, int idx) {
         if (id == 0xfcb || id == 0xfcc || id == 0x147b) {
             if (Ov002_CountActiveCardsOf(self, 0x187d, -1) != 0) return 1;
         }
-        if (func_ov002_021b30d8(self, idx, 0x1408, self) != 0) return 1;
-        if (func_ov002_021b30d8(self, idx, 0x1625, self) != 0) return 1;
-        if (func_ov002_021b30d8(self, idx, 0x1496, self) != 0) return 1;
-        if (func_ov002_021b30d8(self, idx, 0x15ce, self) != 0) return 1;
-        if (func_ov002_021b30d8(self, idx, 0x1620, self) != 0) return 1;
+        if (Ov002_CountEffectiveLinksFromPlayer(self, idx, 0x1408, self) != 0) return 1;
+        if (Ov002_CountEffectiveLinksFromPlayer(self, idx, 0x1625, self) != 0) return 1;
+        if (Ov002_CountEffectiveLinksFromPlayer(self, idx, 0x1496, self) != 0) return 1;
+        if (Ov002_CountEffectiveLinksFromPlayer(self, idx, 0x15ce, self) != 0) return 1;
+        if (Ov002_CountEffectiveLinksFromPlayer(self, idx, 0x1620, self) != 0) return 1;
     }
     return 0;
 }

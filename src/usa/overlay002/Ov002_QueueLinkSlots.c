@@ -1,12 +1,14 @@
+#include "game/ov002_command_ids.h"
+
 #include "../game/ov002_duel.h"
 
-extern int Ov002_GetSlotCardId(int a, int b);
-extern void Ov002_QueueCommand(u16 a, u16 b, u16 c, u16 d);
-extern void Ov002_QueueSetSlotCounter(int flag, int arg1, int arg2);
+extern int Ov002_GetSlotCardId(int player, int slot);
+extern void Ov002_QueueCommand(u16 command, u16 b, u16 c, u16 d);
+extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
 extern void func_ov002_021d9054(int arg0, int arg1, int arg2);
-extern int func_ov002_021e2fc4(int arg0, int arg1, int arg2);
-extern void Ov002_QueueSetSlotFlag(int arg0, int arg1, int arg2, int arg3);
-extern void func_ov002_02244efc(int a, u32 b);
+extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
+extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
+extern void Ov002_RecordEvent(int event, u32 details);
 void Ov002_QueueLinkSlots(int flag, u16 a, u16 b, int mode) {
  int p=(u8)a;
  int x=(u8)(a>>8);
@@ -20,7 +22,7 @@ void Ov002_QueueLinkSlots(int flag, u16 a, u16 b, int mode) {
   }
   func_ov002_021d9054(p,x,0);
  }
- Ov002_QueueCommand((u16)((flag?0x8000:0)|0x42),a,b,(u16)mode);
+ Ov002_QueueCommand((u16)((flag?DUEL_CMD_PLAYER_BIT:0)|DUEL_CMD_LINK_SLOTS),a,b,(u16)mode);
  {
  u32 f=data_ov002_022cf08c.players[q&1].slots[y].flags;
  int s=(f>>6)&1;
@@ -36,12 +38,12 @@ void Ov002_QueueLinkSlots(int flag, u16 a, u16 b, int mode) {
    u32 packed=(((u32)q<<31)&0x80000000)|0x200000;
    packed |= 0x30000000;
    packed |= (y<<16)&0x1f0000;
-   func_ov002_021e2fc4(packed|(u16)id,index,a|((u32)b<<16));
+   Ov002_TryTriggerEffect(packed|(u16)id,index,a|((u32)b<<16));
    break;
   }
   case 0x186b: Ov002_QueueSetSlotFlag(q,y,5,1); break;
   }
  }
  }
- func_ov002_02244efc(0x18,a|((u32)b<<16));
+ Ov002_RecordEvent(0x18,a|((u32)b<<16));
 }

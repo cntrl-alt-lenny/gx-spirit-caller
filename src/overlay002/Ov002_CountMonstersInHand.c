@@ -8,7 +8,7 @@ typedef struct {
 
 extern u8 data_ov002_022cf16c[];
 extern u8 data_ov002_022cf178[];
-extern int Card_IsMonster(int x);
+extern int Card_IsMonster(int id);
 
 int Ov002_CountMonstersInHand(int idx)
 {

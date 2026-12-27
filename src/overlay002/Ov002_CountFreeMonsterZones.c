@@ -10,9 +10,9 @@
  *   - return count;
  */
 
-extern int Ov002_IsZoneFreeIncludingBattle(int a, int b);
-extern int Ov002_CountActiveCards(int a);
-extern int Ov002_CountFieldCardsIncludingBattle(int a);
+extern int Ov002_IsZoneFreeIncludingBattle(int side, int idx);
+extern int Ov002_CountActiveCards(int id);
+extern int Ov002_CountFieldCardsIncludingBattle(int player);
 
 int Ov002_CountFreeMonsterZones(int arg0) {
     int i;

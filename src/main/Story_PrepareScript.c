@@ -1,120 +1,134 @@
-extern char *GetSystemWork(void);
+#include "game/scene2d.h"
+
+/* Set a flag for duelist 4 at place 106 during the first chapters. */
 extern void func_02013a64(void);
-/* This caller consumes the thunk return and passes fewer arguments than its C definition. */
-extern int func_02018a2c();
-extern void SysWork_SetNextScene(int value);
+/* Read the current duelist. This caller omits the unused argument. */
+extern int SysWork_GetDuelistThunk();
+extern void SysWork_SetNextScene(int scene);
 extern int Duelist_IsSpirit(int id);
 extern unsigned int SysWork_GetDuelResult(void);
 extern int SysWork_GetPlace(void);
-extern void SysWork_SetDuelist(int value);
-extern int Duelist_IsValid(int n);
+extern void SysWork_SetDuelist(int duelist);
+extern int Duelist_IsValid(int duelist);
+/* Check whether to switch to scene 7 after winning. */
 extern int func_020196d8(void);
 extern int Story_LoadGoHomeScript(void);
-extern int Story_LoadGoToScript(int flags, int sub);
-extern void StoryEvent_Prepare(char *self);
-extern void func_0201bfb4(void);
+extern int Story_LoadGoToScript(int flags, int secondPart);
+extern void StoryEvent_Prepare(StoryRequest *event);
+/* Prepare the meeting or duel with the current duelist. */
+extern void StoryEvent_HandleMeeting(void);
 extern void Story_StartChapterScript(void);
-extern void StoryEvent_HandleDuelEnd(char *self);
-/* The original caller passes an ID although the current C callee ignores it. */
+extern void StoryEvent_HandleDuelEnd(StoryRequest *event);
+/* The original caller passes a duelist ID although the current C callee ignores it. */
 extern void PlayerTitle_CheckSpirits(int id);
 extern void PlayerTitle_CheckRecipes(void);
 extern void PlayerTitle_CheckDuelists(int id);
-extern void Mail_CheckThirtyDuels(int a);
-extern void Ov000_RunScriptFile(char *data);
+extern void Mail_CheckThirtyDuels(int duelist);
+extern void Ov000_RunScriptFile(char *path);
 extern char data_020c5d90[];
-extern char gSave[];
-#define W(o) (*(unsigned int *)(s + o))
-typedef struct { unsigned int id:8; unsigned int rest:24; } Id;
-#define ID (((Id *)(s + 0x824))->id)
-char *Story_PrepareScript(void) {
-    char *s = GetSystemWork();
-    int saved;
-    W(0x8e8) &= ~0x80000;
-    W(0x8e8) &= ~0x100000;
-    switch (W(0x918)) {
-    case 3:
-        if (W(0x820) & 0x10000) Story_LoadGoToScript(0x10000, 1);
-        W(0x814) = 0;
-        W(0x918) = 0;
-        W(0x820) = 0;
-        break;
-    case 4:
-        if (W(0x820) & 0x8000) {
-            Story_LoadGoToScript(0x8000, 1);
-            W(0x918) = 0;
-            W(0x820) = 0;
-        } else if (W(0x820) & 0x20000) {
-            Story_LoadGoToScript(0x20000, 1);
-            W(0x918) = 3;
-            W(0x820) = 0x10000;
+
+StoryRequest *Story_PrepareScript(void) {
+    SavedSystem *system = SAVED_SYSTEM();
+    int duelResult;
+    int duelist;
+
+    system->showWindow = 0;
+    system->hideWindow = 0;
+    switch (system->scriptStep) {
+    case STORY_TEST_NEXT:
+        if (system->event.flags & STORY_GO_TEST) {
+            Story_LoadGoToScript(STORY_GO_TEST, 1);
         }
-        W(0x814) = 0;
+        system->event.nextScene = 0;
+        system->scriptStep = STORY_READY;
+        system->event.flags = 0;
         break;
-    case 1:
-        if (*(int *)(gSave + 0x938) == 1) {
-            W(0x918) = 2;
-            W(0x814) = 1;
+    case STORY_TRAVEL_NEXT:
+        if (system->event.flags & STORY_GO_SCHOOL_R) {
+            Story_LoadGoToScript(STORY_GO_SCHOOL_R, 1);
+            system->scriptStep = STORY_READY;
+            system->event.flags = 0;
+        } else if (system->event.flags & STORY_GO_TEST_R) {
+            Story_LoadGoToScript(STORY_GO_TEST_R, 1);
+            system->scriptStep = STORY_TEST_NEXT;
+            system->event.flags = STORY_GO_TEST;
+        }
+        system->event.nextScene = 0;
+        break;
+    case STORY_CHECK_DUEL:
+        if (gSave.spiritDuelPending == 1) {
+            system->scriptStep = STORY_AFTER_DUEL;
+            system->event.nextScene = 1;
         } else {
-            W(0x814) = 0;
-            W(0x918) = 0;
+            system->event.nextScene = 0;
+            system->scriptStep = STORY_READY;
             SysWork_SetDuelist(0);
         }
-        W(0x810) = 0;
+        system->event.script = 0;
         break;
-    case 2:
-        saved = SysWork_GetDuelResult();
-        PlayerTitle_CheckSpirits(ID);
-        PlayerTitle_CheckDuelists(ID);
+    case STORY_AFTER_DUEL:
+        duelResult = SysWork_GetDuelResult();
+        PlayerTitle_CheckSpirits(system->event.duelist);
+        PlayerTitle_CheckDuelists(system->event.duelist);
         PlayerTitle_CheckRecipes();
-        Mail_CheckThirtyDuels(ID);
-        StoryEvent_HandleDuelEnd(s + 0x810);
-        W(0x814) = 0;
-        W(0x918) = 0;
-        W(0x820) = 0;
-        if (Duelist_IsSpirit(ID)) W(0x8e8) |= 0x100000;
-        else W(0x8e8) |= 0x80000;
+        Mail_CheckThirtyDuels(system->event.duelist);
+        StoryEvent_HandleDuelEnd(&system->event);
+        system->event.nextScene = 0;
+        system->scriptStep = STORY_READY;
+        system->event.flags = 0;
+        if (Duelist_IsSpirit(system->event.duelist)) {
+            system->hideWindow = 1;
+        } else {
+            system->showWindow = 1;
+        }
         SysWork_SetDuelist(0);
-        if (saved == 1 && func_020196d8()) SysWork_SetNextScene(7);
+        if (duelResult == 1 && func_020196d8()) {
+            SysWork_SetNextScene(7);
+        }
         break;
     default:
         func_02013a64();
-        if (W(0x820) == 0 && W(0x818) == 0) StoryEvent_Prepare(s + 0x810);
-        W(0x828) &= ~0x2000000;
-        if (W(0x818) != 0) {
+        if (system->event.flags == 0 && system->event.chapterScript == 0) {
+            StoryEvent_Prepare(&system->event);
+        }
+        system->event.flags18 &= ~0x2000000;
+        if (system->event.chapterScript != 0) {
             Story_StartChapterScript();
-            W(0x820) = 0;
-            W(0x818) = 0;
-            W(0x828) |= 0x2000000;
+            system->event.flags = 0;
+            system->event.chapterScript = 0;
+            system->event.flags18 |= 0x2000000;
             SysWork_SetDuelist(0);
         } else {
-            saved = func_02018a2c();
-            if (Duelist_IsValid(saved) && SysWork_GetPlace() != 0x65) {
-                func_0201bfb4();
-            } else if (W(0x820) & 0x2000) {
+            duelist = SysWork_GetDuelistThunk();
+            if (Duelist_IsValid(duelist) && SysWork_GetPlace() != 101) {
+                StoryEvent_HandleMeeting();
+            } else if (system->event.flags & STORY_GO_HOME) {
                 Story_LoadGoHomeScript();
-                W(0x820) = 0;
-            } else if (W(0x820) & 0x4000) {
-                Story_LoadGoToScript(0x4000, 0);
-                W(0x820) = 0;
-            } else if (W(0x820) & 0x8000) {
-                Story_LoadGoToScript(0x8000, 0);
-            } else if (W(0x820) & 0x10000) {
-                Story_LoadGoToScript(0x10000, 0);
-            } else if (W(0x820) & 0x20000) {
-                Story_LoadGoToScript(0x20000, 0);
+                system->event.flags = 0;
+            } else if (system->event.flags & STORY_GO_SCHOOL) {
+                Story_LoadGoToScript(STORY_GO_SCHOOL, 0);
+                system->event.flags = 0;
+            } else if (system->event.flags & STORY_GO_SCHOOL_R) {
+                Story_LoadGoToScript(STORY_GO_SCHOOL_R, 0);
+            } else if (system->event.flags & STORY_GO_TEST) {
+                Story_LoadGoToScript(STORY_GO_TEST, 0);
+            } else if (system->event.flags & STORY_GO_TEST_R) {
+                Story_LoadGoToScript(STORY_GO_TEST_R, 0);
             } else {
-                W(0x820) = 0;
-                W(0x818) = 0;
+                system->event.flags = 0;
+                system->event.chapterScript = 0;
                 Ov000_RunScriptFile(data_020c5d90);
             }
-            if (Duelist_IsSpirit(saved)) W(0x8e8) |= 0x100000;
-            else W(0x8e8) |= 0x80000;
+            if (Duelist_IsSpirit(duelist)) {
+                system->hideWindow = 1;
+            } else {
+                system->showWindow = 1;
+            }
             SysWork_SetDuelist(0);
         }
-        W(0x81c) &= ~0xf;
-        W(0x828) &= ~0x1000000;
+        system->event.trigger = 0;
+        system->event.flags18 &= ~0x1000000;
         break;
     }
-    return s + 0x810;
+    return &system->event;
 }
-

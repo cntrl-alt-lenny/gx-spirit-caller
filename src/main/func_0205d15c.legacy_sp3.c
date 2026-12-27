@@ -32,20 +32,20 @@ extern char data_02100bc8[], data_02100cf8[], data_02100d00[], data_02100d08[];
 extern char data_02100d10[], data_02100cf0[], data_02100cb8[], data_02100d20[];
 extern char data_02100d30[], data_02100d28[], data_02100d54[], data_02100c68[], data_02100b64[];
 
-extern int func_0205c54c(void *pp, Node *node);
-extern int func_020601d0(void *pp, int sock, int *out);
-extern void Gpi_SetErrorString(void *p, char *msg);
+extern int func_0205c54c(void *pp, Node *req);
+extern int func_020601d0(void *ctx, int sock, int *status);
+extern void Gpi_SetErrorString(void *context, char *message);
 extern int func_0205d6bc(void *pp, int val, Conn **out);
-extern int Gpi_AppendString(void *ctx, void *buf, char *s);
-extern int Gpi_AppendInt(void *pp, void *buf, int v);
-extern void GsMem_Free(char *p);
-extern int func_0205d4c0(Conn *c);
+extern int Gpi_AppendString(void *context, void *buffer, char *text);
+extern int Gpi_AppendInt(void *context, void *dst, int v);
+extern void GsMem_Free(char *block);
+extern int func_0205d4c0(Conn *self);
 extern int func_0205d674(void *pp, Conn *c);
-extern int func_02057b00(void *pp, int sock, char **name, int *o1, int *o2, char *lit);
-extern int func_02057980(void *pp, int sock, void *buf, int *o, int a4, char *lit);
-extern int func_0205c6e4(void *pp, Node *n);
-extern char *strstr(char *s, char *t);
-extern int strncmp(char *a, char *b, int n);
+extern int func_02057b00(void *ctx, int sock, char **buf, int *out, int *done, char *name);
+extern int func_02057980(void *ctx, int sock, void *buf, int *out, int compact, char *name);
+extern int func_0205c6e4(void *pp, Node *req);
+extern char *strstr(char *haystack, char *needle);
+extern int strncmp(char *left, char *right, int count);
 extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 
 int func_0205d15c(void **pp, Node *node) {

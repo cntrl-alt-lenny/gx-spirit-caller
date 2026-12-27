@@ -2044,7 +2044,7 @@ class TestDelinksEntrySections(unittest.TestCase):
     """
 
     ENTRY = (
-        "#   src/usa/main/func_02023f28.c:\n"
+        "#   src/usa/main/Script_InitLightPool.c:\n"
         "#       complete\n"
         "#       .text start:0x02023f28 end:0x0202404c\n"
         "#       .bss start:0x0219a804 end:0x0219a80c\n"
@@ -2060,7 +2060,7 @@ class TestDelinksEntrySections(unittest.TestCase):
                 return table
             return wrapper
 
-        source = port_to_region.SRC_DIR / "main/func_02023f7c.c"
+        source = port_to_region.SRC_DIR / "main/Script_InitLightPool.c"
         out = io.StringIO()
         with (
             patch.object(find_region_siblings, "load_region", edited(
@@ -2102,7 +2102,7 @@ class TestDelinksEntrySections(unittest.TestCase):
         code, out = self._run_main(edit_funcs=self._move_second_function)
         self.assertEqual(code, 4)
         self.assertIn("REFUSED", out)
-        self.assertIn("func_02023f98 does not directly follow func_02023f28", out)
+        self.assertIn("Script_FreeLightPool does not directly follow Script_InitLightPool", out)
 
     def test_unresolved_data_range_is_refused(self):
         code, out = self._run_main(

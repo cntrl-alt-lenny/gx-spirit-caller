@@ -9,11 +9,12 @@ typedef struct {
 
 extern State *gDwcFriends;
 extern void func_0204844c(void *obj, void *req, void *unused2);
-extern int func_02055bfc(int a, int id, int b, int c, void (*cb)(void *obj, void *req, void *unused2), int d);
+extern int Gp_RequestProfile(int pp, int buf, int b, int c, void (*cb)(void *obj, void *req,
+        void *unused2), int user);
 
 void func_0204925c(int a, Request *req) {
     if (gDwcFriends->entries == 0) {
         return;
     }
-    func_02055bfc(a, req->id, 0, 0, func_0204844c, 0);
+    Gp_RequestProfile(a, req->id, 0, 0, func_0204844c, 0);
 }

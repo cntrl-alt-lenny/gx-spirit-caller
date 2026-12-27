@@ -9,8 +9,8 @@ typedef struct {
     unsigned short unused2 : 13;
 } halfword_bit2_t;
 
-extern int Ov002_CountTributableMonstersExcept(int inverted, int minus_one);
-extern void func_ov002_0226af00(int arg0, unsigned short arg1, int arg2);
+extern int Ov002_CountTributableMonstersExcept(int self, int excludeKey);
+extern void Ov002_RequestTributeChoice(int player, unsigned short excludedLocation, int options);
 
 int Ov002_ResolveShareThePain(void *a) {
     halfword_bit2_t *h4 = (halfword_bit2_t *)((char *)a + 4);
@@ -27,7 +27,7 @@ int Ov002_ResolveShareThePain(void *a) {
     {
         halfword_bit0_t *h2b = (halfword_bit0_t *)((char *)a + 2);
         int inverted2 = 1 - h2b->bit0;
-        func_ov002_0226af00(inverted2, 0xffff, 1);
+        Ov002_RequestTributeChoice(inverted2, 0xffff, 1);
         return 0;
     }
 }

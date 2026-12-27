@@ -1,7 +1,7 @@
 /* game/ov002_card_tables.h: the tables of overlay 2 that lead from a card number to its functions.
  *
  * Proven: the offsets, and what each function is called for, from the code that calls it.
- * func_ov002_02257464 searches the tables of CardEffect and func_ov002_02253638 the one of the cards
+ * Ov002_FindEffectRecord searches the tables of CardEffect and Ov002_FindCardListHandlerIndex the one of the cards
  * an effect offers, so these are sorted by card number. */
 #ifndef GAME_OV002_CARD_TABLES_H_
 #define GAME_OV002_CARD_TABLES_H_
@@ -34,6 +34,6 @@ typedef struct {
 } CardListEntry;                    /* 8 bytes */
 
 extern CardListEntry data_ov002_022cad34[391];
-int func_ov002_02253638(unsigned int key);
+int Ov002_FindCardListHandlerIndex(unsigned int key);
 
 #endif /* GAME_OV002_CARD_TABLES_H_ */

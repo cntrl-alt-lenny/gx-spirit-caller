@@ -1,6 +1,6 @@
 /* func_020673c4: periodic tick/update handler gated on a "now" value
  * from Gs_GetMilliseconds(a). Returns immediately if a->field_0 == -1.
- * Otherwise decides between 3 mutually-exclusive func_02065f9c(a,mode)
+ * Otherwise decides between 3 mutually-exclusive GsReport_SendServerReport(a,mode)
  * calls (mode 3, 1, or 0) based on elapsed-time deltas against
  * a->field_ac (all unsigned/wraparound-safe subtraction, magic
  * thresholds 10000/60000), with a special case: when the mode-3 path
@@ -31,7 +31,7 @@ typedef struct {
 } Obj_02067438_t;
 
 extern int Gs_GetMilliseconds(void);
-extern void func_02065f9c(Obj_02067438_t *a, int mode);
+extern void GsReport_SendServerReport(Obj_02067438_t *a, int mode);
 extern void func_020661b0(Obj_02067438_t *a);
 extern int data_021016b8;
 
@@ -57,7 +57,7 @@ void func_020673c4(Obj_02067438_t *a) {
     return;
 
 L_158:
-    func_02065f9c(a, 3);
+    GsReport_SendServerReport(a, 3);
     a->field_b8 += 1;
     goto L_1d4;
 
@@ -68,7 +68,7 @@ L_174:
     if ((unsigned int) (now - a->field_ac) <= 10000) {
         goto L_1a4;
     }
-    func_02065f9c(a, 1);
+    GsReport_SendServerReport(a, 1);
     goto L_1d4;
 
 L_1a4:
@@ -83,7 +83,7 @@ L_1a4:
     }
 
 L_1c8:
-    func_02065f9c(a, 0);
+    GsReport_SendServerReport(a, 0);
 
 L_1d4:
     if ((unsigned int) (now - a->field_b0) <= 20000) {

@@ -1,7 +1,7 @@
 /* func_0203459c: thunk — `Task_PostLocked` with r2 = 3. */
 
-extern int Task_PostLocked(int a, int b, int c);
+extern void *Task_PostLocked(int size, int alignment, int group);
 
-int func_0203459c(int a, int b, int _unused, int d) {
+void *func_0203459c(int a, int b) {
     return Task_PostLocked(a, b, 3);
 }

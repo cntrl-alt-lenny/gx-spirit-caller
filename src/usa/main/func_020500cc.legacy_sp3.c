@@ -1,6 +1,6 @@
 extern int func_0204e7f4(char *out, char *path, int count);
-extern int strtoul(char *s, int end, int base);
-extern int func_0204d908(int id, int a1, int a2, int a3, int *vals, int n);
+extern unsigned int strtoul(const char *str, char **endptr, int base);
+extern int DwcMatch_HandleMatchCommand(int id, int a1, int a2, int a3, int *vals, int n);
 
 void func_020500cc(int unused, int a1, char *path) {
     char buf[16];
@@ -13,5 +13,5 @@ void func_020500cc(int unused, int a1, char *path) {
         }
         vals[i] = strtoul(buf, 0, 10);
     }
-    func_0204d908(*(unsigned char *)path, a1, 0, 0, vals, i);
+    DwcMatch_HandleMatchCommand(*(unsigned char *)path, a1, 0, 0, vals, i);
 }

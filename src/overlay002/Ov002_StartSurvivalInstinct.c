@@ -1,3 +1,4 @@
+#include "game/ov002_choice_ids.h"
 #include "game/ov002_duel.h"
 
 typedef struct {
@@ -15,10 +16,10 @@ typedef struct {
 
 extern D022ce288 data_ov002_022ce288;
 
-extern void func_ov002_021ae400(int, int);
-extern void Ov002_OpenCardList(int, int, int, int);
-extern int func_ov002_021b004c(int);
-extern void Ov002_QueueRemoveFromPlayByGraveCopy(int, int, int);
+extern void Ov002_ShowPrompt(int player, int text);
+extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
+extern int Ov002_GetListCardByOrder(int order);
+extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player, int card, int opposing);
 extern void func_ov002_021e2b3c(void);
 extern void func_ov002_021e2c5c(void);
 
@@ -26,17 +27,17 @@ int Ov002_StartSurvivalInstinct(S021fbd90 *p) {
     unsigned int i;
     switch (data_ov002_022ce288.state) {
     case 0:
-        func_ov002_021ae400(p->bit0, 0x56);
+        Ov002_ShowPrompt(p->bit0, MSG_REMOVE_FROM_GRAVE);
         data_ov002_022ce288.state++;
         return 0;
     case 1:
-        Ov002_OpenCardList(p->bit0, 0x47, *(unsigned short *)p, 0);
+        Ov002_OpenCardList(p->bit0, LIST_ADJUSTED_ALL, *(unsigned short *)p, 0);
         data_ov002_022ce288.state++;
         return 0;
     case 2:
         func_ov002_021e2b3c();
         for (i = 0; i < data_ov002_022cf16c.dialogResult; i++) {
-            Ov002_QueueRemoveFromPlayByGraveCopy(p->bit0, func_ov002_021b004c(i + 1), 0);
+            Ov002_QueueRemoveFromPlayByGraveCopy(p->bit0, Ov002_GetListCardByOrder(i + 1), 0);
         }
         func_ov002_021e2c5c();
         p->field8 = data_ov002_022cf16c.dialogResult;

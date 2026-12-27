@@ -24,17 +24,17 @@ struct S0206238c {
     int field_c;      /* 0x0c */
     unsigned char pad_10[0x28 - 0x10];
     struct Block4_0206238c block28; /* 0x28, 16 bytes */
-    int field_38;        /* 0x38 */
+    void *field_38;        /* 0x38 */
     int field_3c;          /* 0x3c */
 };
 
-extern void func_02064db0(int *out1, int *out2);
-extern int GsMem_Alloc(int a);
+extern void func_02064db0(char **str, int *len);
+extern void *GsMem_Alloc(int size);
 extern unsigned char *func_02061150(void *arg);
 extern void *func_02061018(void *dst, void *src);
-extern int func_02062d88(void *self, void *arg);
+extern int func_02062d88(void *self, void *name);
 
-int func_0206238c(struct S0206238c *a, int b, int c, int *d) {
+int func_0206238c(struct S0206238c *a, char *b, int c, int *d) {
     int scratch[9];
 
     func_02064db0(&b, &c);
@@ -43,7 +43,7 @@ int func_0206238c(struct S0206238c *a, int b, int c, int *d) {
         if (a->field_38 == 0) {
             return 1;
         }
-        memcpy((void *)a->field_38, (signed char *)b, c);
+        memcpy(a->field_38, b, c);
         a->field_3c = c;
     }
 

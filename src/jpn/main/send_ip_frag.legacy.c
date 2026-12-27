@@ -6,17 +6,20 @@ typedef unsigned int u32;
 extern u32 gOwnIpAddress;
 extern u8 data_02101dd8[];
 extern u8 data_0219ee4c[];
-extern int calc_checksum(int a0, int a1);
+extern int calc_checksum(int data, int size);
 extern void send_ether(void *a0, void *a1, int a2, int a3, int a4, unsigned short a5);
-extern int is_multicast(unsigned int arg);
+extern int is_multicast(unsigned int address);
 extern void func_02094688(void *src, void *dst, int n);
-extern void put_in_buffer(void *a, void *b, unsigned char *packet, unsigned int size, void *extra, unsigned int extra_size);
-/* The IRQ primitive returns the prior mask in r0, which this caller uses. */
+extern void put_in_buffer(void *a, void *b, unsigned char *packet, unsigned int size, void *extra,
+    unsigned int extra_size);
+
 #define SWAP(x) (((x) >> 8) | ((x) << 8))
+
 void send_ip_frag(void *header, u32 prefix, void *data, u32 length, u32 address, u32 offset) {
     u8 *p = header;
     u16 n;
     int mask;
+
     n = prefix + 0x14 + length;
     *(u16 *)(p - 18) = SWAP(n);
     n = offset;
@@ -28,7 +31,9 @@ void send_ip_frag(void *header, u32 prefix, void *data, u32 length, u32 address,
         send_ether(p - 0x14, (void *)(prefix + 0x14), (int)data, length, address, 0x800);
     }
     if (address != 0x7f000001 && address != gOwnIpAddress) {
-        if (is_multicast(address) == 0) return;
+        if (is_multicast(address) == 0) {
+            return;
+        }
     }
     func_02094688(data_02101dd8, p - 0x1c, 8);
     mask = OS_DisableIrq();

@@ -15,13 +15,13 @@ struct Entry { unsigned int id:13; unsigned int rest:19; char pad[0x10]; };
 struct Side { char pad[0x30]; struct Entry entries[16]; char tail[0x6f8]; };
 extern struct State data_ov002_022ce1a8;
 extern struct Side data_ov002_022cf08c[];
-extern int Card_IsToken(int unused0);
+extern int Card_IsToken(int id);
 extern int Ov002_IsNormalMonsterInSlot(int arg0, int arg1);
 extern int func_ov002_021c1d64(Card021c1e44 *a0, int a1, int a2);
-extern void Ov002_QueueSetSlotCounter(int flag, int arg1, int arg2);
+extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
 extern void func_ov002_021dea38(int a, int b);
 extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
-extern int func_ov002_0223fa60(Self *self, int arg1);
+extern int Ov002_ChooseEquipTarget(Self *effect, int previous);
 static inline int high_byte(int packed) {
     return (u8)((u16)packed >> 8);
 }
@@ -32,7 +32,7 @@ int Ov002_ChooseSwordOfTheSoulEater(Self *self, int arg1) {
     int index;
     u16 value;
     if (data_ov002_022ce1a8.state != 10) {
-        if (func_ov002_0223fa60(self, arg1) != 0)
+        if (Ov002_ChooseEquipTarget(self, arg1) != 0)
             data_ov002_022ce1a8.state = 10;
         return 0;
     }

@@ -1,8 +1,8 @@
 #include <nitro/mi.h>
 
 typedef struct {
-    char          *name;
-    char         **aliases;
+    char *name;
+    char **aliases;
     unsigned short addrtype;
     unsigned short length;
     unsigned int **addr_list;
@@ -12,8 +12,8 @@ extern char data_0219ecdc[];
 extern hostent_0206ebe8_t data_0219ec84;
 extern unsigned int *data_0219ec7c[2];
 extern unsigned int data_0219ec70;
-extern unsigned int SOCL_Resolve(void *arg0);
-extern int STD_CopyLString(void *dst, void *src, int n);
+extern unsigned int SOCL_Resolve(void *name);
+extern int STD_CopyLString(void *dst, void *src, int size);
 
 hostent_0206ebe8_t *SOC_GetHostByName(char *name) {
     unsigned int addr = SOCL_Resolve(name);
@@ -24,7 +24,8 @@ hostent_0206ebe8_t *SOC_GetHostByName(char *name) {
     }
     MI_CpuFill8(data_0219ecdc, 0, 0x101);
     STD_CopyLString(data_0219ecdc, name, 0x101);
-    net = ((addr >> 24) & 0xff) | ((addr >> 8) & 0xff00) | ((addr << 8) & 0xff0000) | ((addr << 24) & 0xff000000);
+    net = ((addr >> 24) & 0xff) | ((addr >> 8) & 0xff00) | ((addr << 8) & 0xff0000) | ((addr <<
+        24) & 0xff000000);
     data_0219ec84.name = data_0219ecdc;
     data_0219ec84.aliases = 0;
     data_0219ec84.addrtype = 2;

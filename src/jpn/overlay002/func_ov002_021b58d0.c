@@ -1,3 +1,4 @@
+#include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
 
 struct node {
@@ -11,7 +12,7 @@ struct slot { u16 owner:1; u16 zone:5; u16 rest:10; };
 
 extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
 extern int Ov002_CountSpellsAndTraps(int a);
-extern int func_ov002_0225795c(int a);
+extern int Ov002_CountFittingSpellTrapSlots(int effect);
 int func_ov002_021b58d0(struct node *self) {
  int i;
  int pair;
@@ -135,7 +136,7 @@ int func_ov002_021b58d0(struct node *self) {
  case 0x1923:
  case 0x19d5:
  case 0x1aa8:
- if (func_ov002_0225795c((int)self)) return 6;
+ if (Ov002_CountFittingSpellTrapSlots((int)self)) return 6;
  break;
  case 0x1a35:
  for (i = 0; i < self->count; i++) {
@@ -157,7 +158,7 @@ int func_ov002_021b58d0(struct node *self) {
  case 0x14de:
  return self->arr8[0] == 1;
  case 0x162b:
- return ((struct slot *)self)[-11].zone >= 5 && ((struct slot *)self)[-11].zone <= 10;
+ return ((struct slot *)self)[-11].zone >= 5 && ((struct slot *)self)[-11].zone <= FIELD_SLOT;
  case 0x1a28:
  if (self->mode != 1) return 0;
  if (Ov002_CountSpellsAndTraps(1 - self->owner)) return 6;

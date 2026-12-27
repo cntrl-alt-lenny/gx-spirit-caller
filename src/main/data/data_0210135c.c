@@ -6,7 +6,7 @@
  * 33 44 ("\0ameSpy3D") -- trailing 7 bytes are unread zero padding to the
  * next symbol. Region is GameSpy SDK data (adjacent to embedded
  * gt2Auth.c/gt2Buffer.c/gt2Callback.c/gt2Main.c __FILE__ strings). Sibling:
- * data_0210136c (selected by func_02060520 instead).
+ * data_0210136c (selected by GsData_ClearRequests instead).
  * Not const: original section is .data (delinks.txt line 4), not .rodata.
  */
 signed char data_0210135c[16] = {

@@ -1,17 +1,10 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_ai.h"
 
-typedef struct {
-    u16 a;
-    u16 side : 1;
-    u16 rest : 15;
-} Arg;
+s32 Ov002_AiUsesBurningLand(Ov002Effect *effect) {
+    u32 side = effect->player;
 
-s32 Ov002_AiUsesBurningLand(Arg *p)
-{
-    u32 side = p->side;
-
-    if (data_ov002_022cf08c.players[(1 - side) & 1].lifePoints <= 500) {
+    if (DUEL.players[(1 - side) & 1].lifePoints <= 500) {
         return 1;
     }
-    return data_ov002_022cf08c.players[side & 1].lifePoints > 0x5dc;
+    return DUEL.players[side & 1].lifePoints > 1500;
 }

@@ -6,7 +6,7 @@
 #include "ov002_core.h"
 
 extern char data_ov002_022cf8f4[];
-extern int Ov002_FindCard(int val);
+extern int Ov002_FindCard(int copy);
 
 int Ov002_CanActivateDimensionhole(struct Ov002Self *self) {
     int field2 = (unsigned)(*(unsigned short *)((char *)self + 2) << 18) >> 30;

@@ -14,8 +14,8 @@ struct Obj {
     u16 :1;
 };
 
-extern void func_ov002_021d8904(int player, int idx, int value);
-extern int Ov002_DrawCards(int a, int b);
+extern void func_ov002_021d8904(int player, int area, int copy);
+extern int Ov002_DrawCards(int player, int count);
 extern void func_ov002_021e2b3c(void);
 extern void func_ov002_021e2c5c(void);
 int Ov002_ResolveDamagePolylizer(struct Obj *self, struct Obj *other) {

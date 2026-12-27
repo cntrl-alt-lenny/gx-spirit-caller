@@ -4,6 +4,7 @@ typedef struct Tbl {
     char pad0[8];
     unsigned int count;
 } Tbl;
+
 typedef struct Obj {
     char pad0[8];
     int f8;
@@ -23,9 +24,9 @@ typedef struct Obj {
 
 extern Obj *gSndArcCurrent;
 
-void NNS_SndArcInitOnMemory(Obj *p, char *base)
-{
+void NNS_SndArcInitOnMemory(Obj *p, char *base) {
     unsigned int i;
+
     Copy32(base, p, 0x30);
     p->f8c = p->f18 == 0 ? 0 : base + p->f18;
     p->f84 = p->f20 == 0 ? 0 : (Tbl *)(base + p->f20);
@@ -33,6 +34,7 @@ void NNS_SndArcInitOnMemory(Obj *p, char *base)
     for (i = 0; i < p->f84->count; i++) {
         char *e = (char *)p->f84 + 0xc + i * 16;
         int v = *(int *)e;
+
         *(char **)(e + 8) = v == 0 ? 0 : base + v;
     }
     p->f30 = 0;

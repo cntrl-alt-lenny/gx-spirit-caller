@@ -1,73 +1,111 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_command.h"
+#include "game/ov002_battle.h"
 
-typedef struct { unsigned short flags, index, value, bits; unsigned char pad[0x804]; int active; unsigned int state; } State;
-extern State data_ov002_022ce950;
-
-extern unsigned char gOv002_Battle[];
 extern unsigned char data_ov002_022cd73c[];
 
-extern int func_ov002_0229ade0(int,int,int,int);
-extern int Ov002_IsScreenCommandBusy(int);
-extern void Ov002_WriteSlotFlag(int,int,int,int);
-extern void Ov002_SetPlayerFlag(int,int,int);
-extern void func_ov002_021b2be8(int,int);
-extern unsigned int Card_GetType(int);
-extern void func_ov002_021b0c04(int self,int arg1);
+extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+extern int Ov002_IsScreenCommandBusy(int screen);
+extern void Ov002_WriteSlotFlag(int player, int slot, int bit, int enabled);
+extern void Ov002_SetPlayerFlag(int player, int bit, int enabled);
+extern void Ov002_ClearFaceDownEffects(int player, int slot);
+extern unsigned int Card_GetType(int id);
+extern void Ov002_AddToDuelRecord(int id, int amount);
 
 void Ov002_CommandFlipCard(void) {
- int i;
- int c;
- Ov002Slot *p;
- unsigned int id;
- int f;
- int flags; int a; int v; int b; int d;
- f = (data_ov002_022ce950.flags & 0x8000) ? 1 : 0;
- i = data_ov002_022ce950.index;
- id = data_ov002_022cf16c.players[f & 1].slots[i].card.id;
- p = &data_ov002_022cf16c.players[f & 1].slots[i];
- flags = data_ov002_022ce950.bits;
- a = flags & 1;
- b = flags & 2;
- c = flags & 4;
- d = flags & 8;
- v = data_ov002_022ce950.value;
- if (!id) { data_ov002_022ce950.active=0; return; }
- switch (data_ov002_022ce950.state) {
- case 0:
-  if(a) { *(int *)(gOv002_Battle+0x24)=id; func_ov002_0229ade0(0x47,f,id,0); }
-  if(c) func_ov002_0229ade0(0x47,f,id,1);
-  ++data_ov002_022ce950.state;
-  break;
- case 1:
-  if(Ov002_IsScreenCommandBusy(0x47)) return;
-  if(c) Ov002_WriteSlotFlag(f,i,1,1);
-  if(b) Ov002_WriteSlotFlag(f,i,2,1);
-  if(d) func_ov002_0229ade0(0x1a,(unsigned short)((f&1)|((i&31)<<1)|((v&1)<<14)|((p->value&1)<<15)),1,0);
-  else func_ov002_0229ade0(0x1a,(unsigned short)((f&1)|((i&31)<<1)|(((1-p->active)&1)<<14)|((p->value&1)<<15)),b?0:1,0);
-  ++data_ov002_022ce950.state;
-  break;
- case 2:
-  if(Ov002_IsScreenCommandBusy(0x1a)) return;
-  if(!d) {
-   p->active = p->active ? 0:1;
-   if(p->active) p->serial=++data_ov002_022cf16c.serial;
-   else {
-    func_ov002_021b2be8(f,i);
-    if(f==*(int *)(data_ov002_022cd73c+4) && i<=4) func_ov002_021b0c04(0x1c,1);
-   }
-   if(i<=4) Ov002_WriteSlotFlag(f,i,0x13,p->active);
-  }
-  if(c) {
-   if(Card_GetType(id)==0x16) Ov002_SetPlayerFlag(f,0x1a,1);
-   func_ov002_0229ade0(0x43,f,id,1);
-  }
-  data_ov002_022cf16c.players[f&1].slots[i].flags |= 0x100;
-  ++data_ov002_022ce950.state;
-  break;
- case 3:
-  if(Ov002_IsScreenCommandBusy(0x43)) return;
-  func_ov002_0229ade0(0x24,0,0,0);
-  data_ov002_022ce950.active=0;
-  break;
- }
+    int slot;
+    int activation;
+    Ov002Slot *entry;
+    unsigned int cardId;
+    int player;
+    int flags;
+    int battle;
+    int displayedFace;
+    int summon;
+    int display;
+
+    player = (COMMAND.p & DUEL_CMD_PLAYER_BIT) ? 1 : 0;
+    slot = COMMAND.a;
+    cardId = SLOT(player, slot).card.id;
+    entry = &SLOT(player, slot);
+    flags = COMMAND.c;
+    battle = flags & 1;
+    summon = flags & 2;
+    activation = flags & 4;
+    display = flags & 8;
+    displayedFace = COMMAND.b;
+    if (!cardId) {
+        COMMAND_QUEUE.active = 0;
+        return;
+    }
+    switch (COMMAND_QUEUE.ticks) {
+    case 0:
+        if (battle) {
+            BATTLE.revealedId = cardId;
+            Ov002_StartScreenCommand(0x47, player, cardId, 0);
+        }
+        if (activation) {
+            Ov002_StartScreenCommand(0x47, player, cardId, 1);
+        }
+        ++COMMAND_QUEUE.ticks;
+        break;
+    case 1:
+        if (Ov002_IsScreenCommandBusy(0x47)) {
+            return;
+        }
+        if (activation) {
+            Ov002_WriteSlotFlag(player, slot, 1, 1);
+        }
+        if (summon) {
+            Ov002_WriteSlotFlag(player, slot, 2, 1);
+        }
+        if (display) {
+            Ov002_StartScreenCommand(0x1a,
+                    (unsigned short)((player & 1) | ((slot & 31) << 1) |
+                                     ((displayedFace & 1) << 14) |
+                                     ((entry->battlePosition & 1) << 15)),
+                    1, 0);
+        } else {
+            Ov002_StartScreenCommand(0x1a,
+                    (unsigned short)((player & 1) | ((slot & 31) << 1) |
+                                     (((1 - entry->faceUp) & 1) << 14) |
+                                     ((entry->battlePosition & 1) << 15)),
+                    summon ? 0 : 1, 0);
+        }
+        ++COMMAND_QUEUE.ticks;
+        break;
+    case 2:
+        if (Ov002_IsScreenCommandBusy(0x1a)) {
+            return;
+        }
+        if (!display) {
+            entry->faceUp = entry->faceUp ? 0 : 1;
+            if (entry->faceUp) {
+                entry->serial = ++DUEL.serial;
+            } else {
+                Ov002_ClearFaceDownEffects(player, slot);
+                if (player == *(int *)(data_ov002_022cd73c + 4) && slot <= 4) {
+                    Ov002_AddToDuelRecord(0x1c, 1);
+                }
+            }
+            if (slot <= 4) {
+                Ov002_WriteSlotFlag(player, slot, 0x13, entry->faceUp);
+            }
+        }
+        if (activation) {
+            if (Card_GetType(cardId) == 0x16) {
+                Ov002_SetPlayerFlag(player, 0x1a, 1);
+            }
+            Ov002_StartScreenCommand(0x43, player, cardId, 1);
+        }
+        SLOT(player, slot).flags |= 0x100;
+        ++COMMAND_QUEUE.ticks;
+        break;
+    case 3:
+        if (Ov002_IsScreenCommandBusy(0x43)) {
+            return;
+        }
+        Ov002_StartScreenCommand(0x24, 0, 0, 0);
+        COMMAND_QUEUE.active = 0;
+        break;
+    }
 }

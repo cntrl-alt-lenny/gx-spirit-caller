@@ -4,7 +4,7 @@
  * yields a byte1(result)==0xf category. */
 #include "ov002_core.h"
 
-extern int Ov002_FindCard(int val);
+extern int Ov002_FindCard(int copy);
 
 int Ov002_CanActivateDifferentDimensionGate(struct Ov002Self *self) {
     int field2 = (unsigned)(*(unsigned short *)((char *)self + 2) << 18) >> 30;

@@ -1,7 +1,7 @@
 #include "ov002_core.h"
 
-extern int Ov002_GetSlotCardId(int a, int b);
-extern int Card_IsAmazoness(int a);
+extern int Ov002_GetSlotCardId(int player, int slot);
+extern int Card_IsAmazoness(int id);
 
 int Ov002_FitsSlotAmazonessSpellcaster(struct Ov002Self *self, int player, int idx) {
     if (idx >= 5)

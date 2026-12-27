@@ -7,25 +7,25 @@ extern struct State data_ov002_022ce288;
 extern struct Context gOv002_Battle;
 extern int data_ov002_022cd744[];
 
-extern void Ov002_AddTarget(struct Self *self, int side, int slot);
-extern void func_ov002_0223e21c(struct Self *self, int arg1);
-extern int Ov002_EffectFitsSlot(int a0, int a1, int a2);
-extern int Ov002_CountFittingSlots(void *self);
-extern void Ov002_StartSlotSelection(int arg0, int arg1, int arg2);
+extern void Ov002_AddTarget(struct Self *effect, int player, int slot);
+extern void Ov002_ShowFieldTargetPrompt(struct Self *self, int arg1);
+extern int Ov002_EffectFitsSlot(int effect, int player, int slot);
+extern int Ov002_CountFittingSlots(void *effect);
+extern void Ov002_StartSlotSelection(int player, int selectionCard, int filter);
 extern int Ov002_IsTargetPicked(void);
-extern int func_ov002_0228df3c(struct Self *self, int arg1, int arg2);
+extern int Ov002_AiChooseEffectTarget(struct Self *effect, int previous, int policy);
 int Ov002_ChooseDarkSpiritOfTheSilent(struct Self *self, int arg1) {
     switch (data_ov002_022ce288.state) {
     case 0:
         Ov002_AddTarget(self, gOv002_Battle.side, gOv002_Battle.slot);
         if (data_ov002_022cd744[self->side] == 1) {
-            return func_ov002_0228df3c(self, arg1, self->f0);
+            return Ov002_AiChooseEffectTarget(self, arg1, self->f0);
         }
         data_ov002_022ce288.state++;
         return 0;
     case 1:
         if (Ov002_CountFittingSlots(self) == 0) return 1;
-        func_ov002_0223e21c(self, arg1);
+        Ov002_ShowFieldTargetPrompt(self, arg1);
         Ov002_StartSlotSelection(self->side, self->f0, (int)Ov002_EffectFitsSlot);
         data_ov002_022ce288.state++;
         return 0;

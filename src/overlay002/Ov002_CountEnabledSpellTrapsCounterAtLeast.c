@@ -4,7 +4,7 @@
  * >= arg2 (unsigned). Returns the count. */
 #include "ov002_core.h"
 
-extern int Ov002_GetSlotCardId(int a, int b);
+extern int Ov002_GetSlotCardId(int player, int slot);
 
 int Ov002_CountEnabledSpellTrapsCounterAtLeast(int arg0, int arg1, int arg2) {
     int i;

@@ -1,7 +1,7 @@
-extern int Ov002_GetSlotCardId(int a0, int a1);
+extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_CountMonsters(int arg0);
 extern int func_ov002_021bdd00(int a0, int a1);
-extern int Ov002_PassesAttackRestrictions(int a0, int a1, int a2);
+extern int Ov002_PassesAttackRestrictions(int a0, int a1, int mode);
 extern unsigned char data_ov002_022cf0c2[];
 extern unsigned char data_ov002_022cf0c4[];
 extern unsigned char data_ov002_022cf0cc[];

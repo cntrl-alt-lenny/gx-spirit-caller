@@ -74,7 +74,7 @@ int Ov006_UpdateTimeAndDifference(ListPage *page, int showTime, int showDifferen
             picture += (magnitude % 10) % 10;
             x += magnitude >= 20 ? 4 : magnitude >= 10 ? 3 : 0;
         }
-        sprite = (void *)Script_FindObject(page->script, OBJECT_SPRITE, i + 100);
+        sprite = Script_FindObject(page->script, OBJECT_SPRITE, i + 100);
         ScriptObject_SetValue(sprite, VALUE_PICTURE, i);
         ScriptObject_SetValue(sprite, VALUE_X, x);
         ScriptObject_SetValue(sprite, VALUE_Y, y);

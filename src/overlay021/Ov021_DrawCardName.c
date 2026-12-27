@@ -1,6 +1,6 @@
 #include "game/ov021_core.h"
 
-extern int Card_GetName(int card);     /* its name; nothing for card 0 */
+extern char *Card_GetName(int id);     /* its name; nothing for card 0 */
 
 /* The name of the card under the cursor, when it is face up. */
 int Ov021_DrawCardName(PairGame *game) {
@@ -16,7 +16,7 @@ int Ov021_DrawCardName(PairGame *game) {
     } else {
         card = 0;
     }
-    name = (char *)Card_GetName(card);
+    name = Card_GetName(card);
     Text_InitArea(&game->text, 32, 2);
     Text_SetLanguage(gSave.language);
     Text_Draw(&game->text, name, tiles + 5 * TILE_SIZE, 2, 3, 12);

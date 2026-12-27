@@ -1,6 +1,5 @@
-/* Card_IsRitualMonster: returns `Card_GetFrame() == 2`. */
+#include "../game/card_data.h"
 
-extern int Card_GetFrame(int);
-int Card_IsRitualMonster(int arg0) {
-    return Card_GetFrame(arg0) == 2;
+int Card_IsRitualMonster(int id) {
+    return Card_GetFrame(id) == 2;
 }

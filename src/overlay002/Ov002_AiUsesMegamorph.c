@@ -1,29 +1,21 @@
-struct F_F2 {
-    unsigned short bit0 : 1;
-    unsigned short pad  : 15;
-};
+#include "game/ov002_ai.h"
+#include "game/ov002_decision_cards.h"
 
-struct F_Self {
-    unsigned short f0;
-    struct F_F2 f2;
-};
+extern int func_ov002_02280df4(Ov002Effect *effect, int player, int exclude, int allowFallback);
+extern int Ov002_CountSlotLinksById(int player, int slot, int sourceId);
+extern int Ov002_GetSlotAttack(int, int);
 
-extern char data_ov002_022cf16c[];
-extern int func_ov002_02280df4(struct F_Self *self, int a, int b, int c);
-extern int func_ov002_021b3014(int a, int b, int c);
-extern int Ov002_GetSlotAttack(int a, int b);
+int Ov002_AiUsesMegamorph(Ov002Effect *effect) {
+    int targetSlot;
+    unsigned int player = effect->player;
 
-int Ov002_AiUsesMegamorph(struct F_Self *self) {
-    int idx;
-    unsigned int b = self->f2.bit0;
-    if (*(int *)(data_ov002_022cf16c + (b & 1) * 0x868) <
-        *(int *)(data_ov002_022cf16c + ((1 - b) & 1) * 0x868)) {
-        idx = func_ov002_02280df4(self, self->f2.bit0, -1, 0);
-        if (func_ov002_021b3014(self->f2.bit0, idx, 0x1237)) {
-            idx = func_ov002_02280df4(self, self->f2.bit0, idx, 0);
+    if (DUEL.players[player & 1].lifePoints < DUEL.players[(1 - player) & 1].lifePoints) {
+        targetSlot = func_ov002_02280df4(effect, effect->player, -1, 0);
+        if (Ov002_CountSlotLinksById(effect->player, targetSlot, MEGAMORPH)) {
+            targetSlot = func_ov002_02280df4(effect, effect->player, targetSlot, 0);
         }
-        if (idx >= 0) {
-            if (Ov002_GetSlotAttack(self->f2.bit0, idx) >= 0x5dc) {
+        if (targetSlot >= 0) {
+            if (Ov002_GetSlotAttack(effect->player, targetSlot) >= 1500) {
                 return 1;
             }
         }

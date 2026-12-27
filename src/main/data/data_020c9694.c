@@ -1,6 +1,6 @@
 /* The monster models in card order. data_020c9690 counts the 614 cards before the -1 sentinel.
  * Ov006_FindCardModel.c and Ov007_FindMonster.c scan by id. Ov007_StartMenu, Ov007_ReadMenuKeys
- * and Ov007_WriteMenuText use the row number. Overlay 2 searches by id in func_ov002_022bddf0.
+ * and Ov007_WriteMenuText use the row number. Overlay 2 searches by id in Ov002_FindCardViewInfo.
  *
  * Each row is 0x18 bytes. See CardMonster in game/card_monster.h for the two sets of coordinates
  * read by Ov006_UpdateModel. Keep the last word intact here for the three relocations in rows

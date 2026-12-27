@@ -1,7 +1,12 @@
 #include <nitro/os_format.h>
 
-typedef struct { int w[3]; } Hdr3_t;
-typedef struct { int w[20]; } Tbl20_t;
+typedef struct {
+    int w[3];
+} ClerkTable;
+
+typedef struct {
+    int w[20];
+} ScriptTable;
 
 extern char data_020b59e0[];
 extern char data_020b5b30[];
@@ -9,20 +14,20 @@ extern char data_020c5c7c[];
 extern char data_020c5c90[];
 extern int Store_GetClerk(void);
 
-void Store_GetScriptPath(int a0, char *a1) {
+void Store_GetScriptPath(int script, char *path) {
     struct {
-        Hdr3_t header;
-        Tbl20_t table;
+        ClerkTable header;
+        ScriptTable table;
     } local;
-    int r7 = Store_GetClerk();
+    int clerk = Store_GetClerk();
 
-    local.header = *(Hdr3_t *)data_020b59e0;
-    local.table = *(Tbl20_t *)data_020b5b30;
-
-    if (a0 == 0) {
-        OS_SPrintf(a1, data_020c5c7c, local.table.w[a0]);
+    local.header = *(ClerkTable *)data_020b59e0;
+    local.table = *(ScriptTable *)data_020b5b30;
+    if (script == 0) {
+        OS_SPrintf(path, data_020c5c7c, local.table.w[script]);
     } else {
-        int idx = (r7 == 3) ? 10 : 0;
-        OS_SPrintf(a1, data_020c5c90, local.header.w[r7 - 1], local.table.w[a0 + idx]);
+        int offset = (clerk == 3) ? 10 : 0;
+
+        OS_SPrintf(path, data_020c5c90, local.header.w[clerk - 1], local.table.w[script + offset]);
     }
 }

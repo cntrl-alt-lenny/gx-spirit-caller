@@ -11,8 +11,8 @@ extern char data_0219e434[];
 extern u32 data_0219e964, data_0219e960;
 extern int Gs_GetMilliseconds(void);
 extern int func_02065d18(int a);
-extern u32 func_02065d4c(void);
-extern int func_02065dc0(int sock, unsigned int addr, int port, void *buf, int len);
+extern u32 GsNat_ChooseLocalAddress(void);
+extern int GsNat_SendDatagram(int sock, unsigned int addr, int port, void *buf, int len);
 extern int func_020aaddc(const char *s);
 void func_02065acc(Context *p) {
     u8 buffer[88];
@@ -26,10 +26,10 @@ void func_02065acc(Context *p) {
     b->value = p->fc;
     b->id = ((p->id >> 24) & 0xff) | ((p->id >> 8) & 0xff00) | ((p->id << 8) & 0xff0000) | ((p->id << 24) & 0xff000000);
     b->flag = p->other != -1;
-    a = func_02065d4c();
-    c = func_02065d4c();
-    d = func_02065d4c();
-    e = func_02065d4c();
+    a = GsNat_ChooseLocalAddress();
+    c = GsNat_ChooseLocalAddress();
+    d = GsNat_ChooseLocalAddress();
+    e = GsNat_ChooseLocalAddress();
     addr = ((d >> 24) & 0xff) | ((e >> 8) & 0xff00) | ((c << 8) & 0xff0000) | ((a << 24) & 0xff000000);
     buffer[15] = addr >> 24;
     buffer[16] = addr >> 16;
@@ -41,11 +41,11 @@ void func_02065acc(Context *p) {
     len = func_020aaddc(data_0219e434) + 22;
     if (b->flag && p->f14 == 0) {
         b->kind = 0;
-        func_02065dc0(p->other, data_0219e964, 0x6cfd, b, len);
+        GsNat_SendDatagram(p->other, data_0219e964, 0x6cfd, b, len);
     }
     if (p->f18 == 0) {
         b->kind = 1;
-        func_02065dc0(p->sock, data_0219e964, 0x6cfd, b, len);
+        GsNat_SendDatagram(p->sock, data_0219e964, 0x6cfd, b, len);
     }
     sock = b->flag ? p->other : p->sock;
     port = ((func_02065d18(b->flag ? p->other : p->sock) >> 8) & 0xff) | ((func_02065d18(sock) << 8) & 0xff00);
@@ -53,7 +53,7 @@ void func_02065acc(Context *p) {
     buffer[20] = port;
     if (p->f1c == 0) {
         b->kind = 2;
-        func_02065dc0(p->sock, data_0219e960, 0x6cfd, b, len);
+        GsNat_SendDatagram(p->sock, data_0219e960, 0x6cfd, b, len);
     }
     p->f28 = Gs_GetMilliseconds() + 0x1f4;
     p->f24 = 0x1e;

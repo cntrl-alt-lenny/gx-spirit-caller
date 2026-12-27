@@ -1,10 +1,10 @@
 /* func_0206b51c: iterate r6's field_0x4 collection, dereferencing each
  * slot's first word into func_0206b648; then flush and finalize. */
 
-extern int DArray_GetCount(void *a0);
-extern void *DArray_GetItem(void *a0, int a1);
-extern void func_0206b648(void *a0, int a1);
-extern void func_02053b88(void *a0);
+extern int DArray_GetCount(void *array);
+extern void *DArray_GetItem(void *array, int index);
+extern void func_0206b648(void *self, int a1);
+extern void func_02053b88(void *self);
 extern void func_0206b574(void *a0);
 
 struct S0206b590_Obj {

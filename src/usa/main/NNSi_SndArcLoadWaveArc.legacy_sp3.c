@@ -10,18 +10,18 @@ typedef struct {
     unsigned int hibyte : 8;
 } Packed0203a5d4;
 
-extern int LoadWaveArcTable(int a0, int a1, int a2);
-extern int func_02089d10(int a0, int a1, int a2);
+extern int LoadWaveArcTable(int idx, int pool, int flag);
+extern int func_02089d10(int obj0, int obj1, int flag);
 
-int NNSi_SndArcLoadWaveArc(int a0, unsigned int a1, int a2, int a3, int *a4) {
-    Packed0203a5d4 *obj = NNS_SndArcGetWaveArcInfo(a0);
+int NNSi_SndArcLoadWaveArc(int waveArchive, unsigned int flags, int a2, int a3, int *out) {
+    Packed0203a5d4 *obj = NNS_SndArcGetWaveArcInfo(waveArchive);
     int result;
 
     if (obj == 0) {
         return 5;
     }
 
-    if (a1 & 4) {
+    if (flags & 4) {
         if (obj->hibyte & 1) {
             result = LoadWaveArcTable(obj->low24, a2, a3);
         } else {
@@ -34,8 +34,8 @@ int NNSi_SndArcLoadWaveArc(int a0, unsigned int a1, int a2, int a3, int *a4) {
         result = NNS_SndArcGetFileAddress(obj->low24);
     }
 
-    if (a4 != 0) {
-        *a4 = result;
+    if (out != 0) {
+        *out = result;
     }
     return 0;
 }

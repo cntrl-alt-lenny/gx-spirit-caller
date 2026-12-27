@@ -9,7 +9,7 @@ struct State { char pad[0x5a8]; int phase; int count; };
 extern struct State data_ov002_022ce288;
 
 extern int func_ov002_021c23ac(int player, int index);
-extern void Ov002_SendHandCardToGrave(void *a, void *b, void *c);
+extern void Ov002_SendHandCardToGrave(int player, void *card, int flags);
 extern int Ov002_SendSlotsToGrave(int a, int b);
 extern int Ov002_DealEffectDamage(Card *card, int side, int amount);
 int Ov002_ResolveChaosEmperorDragonEnvoyOfTheEnd(Card *self) {

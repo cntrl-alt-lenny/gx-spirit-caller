@@ -1,12 +1,14 @@
-typedef unsigned short u16;
-struct Self { u16 f0; u16 b0 : 1; u16 rest : 15; };
+#include "../game/ov002_ai.h"
 
-extern int Ov002_CountMonsters(int x);
-extern int func_ov002_0227d9a8(int x);
+extern int Ov002_CountMonsters(int);
+extern int Ov002_AiRateLifeGain(int player);
 
-int Ov002_AiRepliesWithGiftOfTheMysticalElf(struct Self *self) {
-    int n = Ov002_CountMonsters(1 - self->b0);
-    n = n + Ov002_CountMonsters(self->b0);
-    if (n <= 2) return 0;
-    return func_ov002_0227d9a8(self->b0);
+int Ov002_AiRepliesWithGiftOfTheMysticalElf(Ov002Effect *effect) {
+    int n = Ov002_CountMonsters(1 - effect->player);
+
+    n = n + Ov002_CountMonsters(effect->player);
+    if (n <= 2) {
+        return 0;
+    }
+    return Ov002_AiRateLifeGain(effect->player);
 }

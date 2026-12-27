@@ -18,7 +18,7 @@ extern SceneStep gOv006_CardListSteps[];
 extern int gOv006_CardListPackTexts[3];
 
 /* The names and texts of the packs: where they live, loads them, frees them. */
-extern void PackText_SetWork(int *packText);
+extern void PackText_SetWork(int *files);
 extern void PackText_Load(int language);
 extern void PackText_Free(void);
 

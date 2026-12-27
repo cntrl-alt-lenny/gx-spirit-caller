@@ -5,7 +5,7 @@
  * loop (no separate failure value -- count is still 0). */
 #include "ov002_core.h"
 
-extern int Card_HasSameName(int id, int arg1);
+extern int Card_HasSameName(int first, int second);
 
 int Ov002_CountInDeck(int self, int arg1) {
     int off = (self & 1) * 0x868;

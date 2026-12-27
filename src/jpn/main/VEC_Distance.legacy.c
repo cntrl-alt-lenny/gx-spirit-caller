@@ -1,8 +1,7 @@
 typedef unsigned short u16;
 typedef long long s64;
 
-int VEC_Distance(int *a, int *b)
-{
+int VEC_Distance(int *a, int *b) {
     s64 s = (s64)(a[0] - b[0]) * (a[0] - b[0]);
     s += (s64)(a[1] - b[1]) * (a[1] - b[1]);
     s += (s64)(a[2] - b[2]) * (a[2] - b[2]);

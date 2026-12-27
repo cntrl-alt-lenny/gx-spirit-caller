@@ -21,10 +21,10 @@ typedef struct {
 } Slot;
 
 extern char data_ov002_022cf08c[];
-extern int Ov002_GetTargetCopy(Obj *self, int a);
-extern int Ov002_FindInGrave(int player, int a);
+extern int Ov002_GetTargetCopy(Obj *effect, int index);
+extern int Ov002_FindInGrave(int player, int copy);
 extern int func_ov002_021d7f20(Obj *self, int player, u32 *slot);
-extern void Ov002_AddPlayerEffect(int bit, u16 f0, int k, u16 idx);
+extern void Ov002_AddPlayerEffect(int player, u16 f0, int k, u16 idx);
 
 int Ov002_ResolveGraverobber(Obj *self) {
     int idx;

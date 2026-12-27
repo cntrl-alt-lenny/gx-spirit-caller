@@ -1,15 +1,8 @@
-/* FSi_ReadTable: set dev->+0x1c bit 0x200, dispatch through
- * dev->+0x50(dev, param1, param0->+0x4, param2). Result 0/1 clears the
- * bit back; result 6 spins OS_SleepThread(dev+0xc) under IRQ-disable
- * while the bit stays set, then returns dev->+0x24->+0x14. Any other
- * result (or the 0/1 case) just returns the raw dispatch result.
- * Always accumulates param0->+0x4 += param2 before returning. */
-
+/* Mark the table read as pending before invoking the archive callback. */
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
-int FSi_ReadTable(void *param0, int param1, int param2)
-{
+int FSi_ReadTable(void *param0, int param1, int param2) {
     void *dev = *(void **)param0;
     int result;
 

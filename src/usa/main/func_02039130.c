@@ -18,11 +18,11 @@ extern Entry *data_0219b21c;
 extern owner_0207d430_t *data_0219b250;
 extern char data_0219c3b4[];
 extern unsigned short *data_0219b23c;
-extern int func_02038c34(int heap, int size, int alignment);
-extern int func_02038e08(int, int, void *, int, int, int);
+extern void *func_02038c34(void *heap, int size, int alignment);
+extern int func_02038e08(int *pos, int id, void *dst, int size, int off, int base);
 extern void func_02038f60(thing_t *t);
 extern int func_02039940(int *a, Ref *b);
-extern void *func_0203a7fc(int a0);
+extern void *Sound_FindArchiveBlock(int a0);
 extern void func_0203a848(int a0);
 typedef owner_0207d430_t Owner;
 extern unsigned func_0207d2c4(Owner *p, int alignment);
@@ -62,12 +62,12 @@ Rec *func_02039130(Out *out, int a, int b, int flags) {
     if (!bp) return 0;
     fileid = bp->id;
     count = (unsigned short)data_0219b21c[b].b;
-    rec = func_0203a7fc(fileid);
+    rec = Sound_FindArchiveBlock(fileid);
     if (rec) rec->refs++;
     else {
         size = count * 4 + 0x3c;
         size2 = size + count * 4 + 4;
-        rec = (Rec *)func_02038c34((int)data_0219b250, size2 + 0x20, dir << 5);
+        rec = func_02038c34(data_0219b250, size2 + 0x20, dir << 5);
         if (!rec) return 0;
         DC_FlushRange(rec, size2 + 0x40);
         rec->id = fileid;
@@ -87,7 +87,7 @@ Rec *func_02039130(Out *out, int a, int b, int flags) {
         NNS_FndAppendListObject(data_0219c3b4, (char *)rec);
     }
     id = data_0219c3a0.index | 0x86f0000;
-    other = func_0203a7fc(id);
+    other = Sound_FindArchiveBlock(id);
     if (other) other->refs++;
     else {
         size = count * 4 + 0x34;
@@ -95,10 +95,10 @@ Rec *func_02039130(Out *out, int a, int b, int flags) {
         other = 0;
         if (flags & 0x1000) {
             if (func_0207d2c4(data_0219b250, 0x20) >= (unsigned)needed)
-                other = (Rec *)func_02038c34((int)data_0219b250, size, dir << 5);
+                other = func_02038c34(data_0219b250, size, dir << 5);
         } else {
             if ((unsigned)NNS_FndGetTotalFreeSizeForExpHeap(data_0219b250) >= (unsigned)needed)
-                other = (Rec *)func_02038c34((int)data_0219b250, size, dir << 5);
+                other = func_02038c34(data_0219b250, size, dir << 5);
         }
         if (!other) {
             rec->refs--;

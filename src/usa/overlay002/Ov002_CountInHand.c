@@ -2,7 +2,7 @@
 
 struct Rec3ae4 { unsigned int id : 13; unsigned int rest : 19; };
 
-extern int Card_HasSameName(int id, int arg);
+extern int Card_HasSameName(int first, int second);
 
 int Ov002_CountInHand(int arg0, int arg1) {
     int off = (arg0 & 1) * 0x868;

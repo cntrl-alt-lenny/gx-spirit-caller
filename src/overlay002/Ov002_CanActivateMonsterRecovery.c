@@ -1,3 +1,5 @@
+#include "game/ov002_areas.h"
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 
@@ -29,7 +31,7 @@ typedef struct {
 extern Side data_ov002_022cf16c[];
 extern char data_ov002_022cf178[];
 extern int Ov002_CountMonsters(int side);
-extern Ent *Ov002_GetCardWord(int side, int kind, int idx);
+extern Ent *Ov002_GetCardWord(int player, int area, int index);
 
 int Ov002_CanActivateMonsterRecovery(Arg *arg) {
     u32 cnt;
@@ -52,7 +54,7 @@ int Ov002_CanActivateMonsterRecovery(Arg *arg) {
             e = (Ent *)((char *)data_ov002_022cf16c[s & 1].ents + off);
             if (arg->val != e->top8 * 2 + e->b13) {
                 side = s;
-                if (s != Ov002_GetCardWord(s, 0xb, i)->b13) {
+                if (s != Ov002_GetCardWord(s, HAND, i)->b13) {
                     return 0;
                 }
             }

@@ -16,12 +16,12 @@ struct S022360ac {
 
 extern int Ov002_FindLastInGraveById(int player, int arg1);
 extern int Ov002_CanRemoveFromGrave(int arg0, int arg1);
-extern void Ov002_QueueRemoveFromPlayByGraveCopy(int arg0, void *arg1, int arg2);
+extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player, void *card, int opposing);
 extern int Ov002_RemoveSlotFromPlay(int a, int b, int c, int d);
 extern void func_ov002_021e2b3c(void);
 extern void func_ov002_021e2c5c(void);
-extern int Ov002_IsTargetStillThere(void *self, int flag, int *outPtr);
-extern int func_ov002_0225764c(int a, int b, int c);
+extern int Ov002_IsTargetStillThere(void *self, int idx, int *out);
+extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
 
 int Ov002_ResolveKarmaCut(struct S022360ac *self)
 {
@@ -39,7 +39,7 @@ int Ov002_ResolveKarmaCut(struct S022360ac *self)
         lo = val & 0xff;
         hi = (((u16)val) >> 8) & 0xff;
 
-        if (func_ov002_0225764c((int)self, lo, hi) == 0) {
+        if (Ov002_EffectStillFitsSlot((int)self, lo, hi) == 0) {
             goto fail128;
         }
         if (Ov002_RemoveSlotFromPlay((int)self, lo, hi, 0) == 0) {

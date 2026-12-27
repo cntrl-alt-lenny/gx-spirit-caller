@@ -13,7 +13,7 @@ typedef struct {
     int w;
     int h;
 } Size;
-extern int NNSi_G2dFontGetStringWidth(Ctx *c, int a1, const char *str, const char **end);
+extern int NNSi_G2dFontGetStringWidth(Ctx *c, int spacing, const char *str, const char **end);
 
 void NNSi_G2dFontGetTextRect(Size *out, Ctx *c, int a1, int spacing, const char *str) {
     Size res = {0, 0};

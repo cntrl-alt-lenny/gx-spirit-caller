@@ -10,8 +10,7 @@ typedef struct Obj {
     int  fc;    /* +0x0c */
 } Obj;
 
-int OS_TryLockMutex(Obj *o)
-{
+int OS_TryLockMutex(Obj *o) {
     int irq = OS_DisableIrq();
     int ret;
     int cur = *(int *)(gOsThreadInfo + 0x4);

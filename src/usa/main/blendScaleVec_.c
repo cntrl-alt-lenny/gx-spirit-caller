@@ -1,5 +1,4 @@
-void blendScaleVec_(int *a, int *b, int s, int flag)
-{
+void blendScaleVec_(int *a, int *b, int s, int flag) {
     if (flag != 0) {
         a[0] += s;
         a[1] += s;

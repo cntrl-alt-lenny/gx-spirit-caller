@@ -1,7 +1,7 @@
 /* data_021013f4 (4 bytes, 4-aligned): string constant.
  * "\\" (1 chars + NUL, zero-padded to 4 bytes (automatic from array size >
  * literal length)).
- * Reader(s): func_02060cbc (relocs.txt from:0x02060d84 kind:load
+ * Reader(s): GsData_FindReplyField (relocs.txt from:0x02060d84 kind:load
  * to:0x021013f4).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x021013f4-0x021013f8.

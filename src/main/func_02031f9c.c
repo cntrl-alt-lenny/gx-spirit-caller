@@ -10,7 +10,7 @@ typedef struct {
     node_02031f9c_t *first;
 } list_02031f9c_t;
 
-extern void func_02031f70(node_02031f9c_t *n, int a);
+extern void func_02031f70(node_02031f9c_t *ctx, int a);
 extern void func_02031ebc(list_02031f9c_t *l, node_02031f9c_t *n);
 
 void func_02031f9c(list_02031f9c_t *l) {

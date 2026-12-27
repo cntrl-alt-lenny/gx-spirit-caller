@@ -1,5 +1,5 @@
-extern int Ov002_GetSlotCardId(int a0, int a1);
-extern int Ov002_CanTribute(int a0, int a1, int a2);
+extern int Ov002_GetSlotCardId(int player, int slot);
+extern int Ov002_CanTribute(int self, int player, int slot);
 extern char data_ov002_022cf0cc[];
 extern char data_ov002_022cf0c4[];
 

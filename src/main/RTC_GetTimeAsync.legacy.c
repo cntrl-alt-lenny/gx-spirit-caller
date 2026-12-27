@@ -19,7 +19,7 @@ typedef struct {
 extern data_t data_021a8438;
 extern int RTCi_ReadRawTimeAsync(void);
 
-int RTC_GetTimeAsync(int a0, int a1, int a2) {
+int RTC_GetTimeAsync(int time, int callback, int a2) {
     int saved = OS_DisableIrq();
     if (data_021a8438.f_0 != 0) {
         OS_RestoreIrq(saved);
@@ -29,8 +29,8 @@ int RTC_GetTimeAsync(int a0, int a1, int a2) {
     OS_RestoreIrq(saved);
     data_021a8438.f_14 = 1;
     data_021a8438.f_18 = 0;
-    data_021a8438.f_8 = a0;
-    data_021a8438.f_4 = a1;
+    data_021a8438.f_8 = time;
+    data_021a8438.f_4 = callback;
     data_021a8438.f_10 = a2;
     int result = RTCi_ReadRawTimeAsync();
     return (result != 0) ? 0 : 3;

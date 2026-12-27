@@ -15,12 +15,13 @@ typedef struct {
     unsigned char b[6];
 } Packet;
 
-extern int WMi_SendCommandDirect(Packet *pkt, int size);
-extern void WMi_SetCallbackTable(int a, int b);
+extern int WMi_SendCommandDirect(Packet *command, int size);
+extern void WMi_SetCallbackTable(int index, int callback);
 
-int WM_StartScan(int a0, Msg *msg) {
+int WM_StartScan(int callback, Msg *msg) {
     Packet pkt;
     int rc;
+
     rc = WMi_CheckStateEx(3, 2, 3, 5);
     if (rc != 0) {
         return rc;
@@ -34,7 +35,7 @@ int WM_StartScan(int a0, Msg *msg) {
     if (msg->f4 < 1 || msg->f4 > 14) {
         return 6;
     }
-    WMi_SetCallbackTable(10, a0);
+    WMi_SetCallbackTable(10, callback);
     pkt.type = 10;
     pkt.f2 = msg->f4;
     pkt.f4 = msg->f0;

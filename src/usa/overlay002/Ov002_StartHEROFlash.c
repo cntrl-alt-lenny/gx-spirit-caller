@@ -10,8 +10,8 @@ struct FbSelf {
 extern int data_ov002_022be01c[];
 extern void func_ov002_021e2a4c(void);
 extern void func_ov002_021e2b6c(void);
-extern int Ov002_FindLastInGraveById(unsigned int bit, int code);
-extern void Ov002_QueueRemoveFromPlayByGraveCopy(int bit, void *ptr, int zero);
+extern int Ov002_FindLastInGraveById(unsigned int player, int code);
+extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player, void *card, int opposing);
 
 int Ov002_StartHEROFlash(struct FbSelf *self) {
     unsigned int i;

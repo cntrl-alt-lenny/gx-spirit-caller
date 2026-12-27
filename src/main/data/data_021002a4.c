@@ -1,7 +1,7 @@
 /* data_021002a4 (16 bytes, 4-aligned): string constant.
  * "Out of memory." (14 chars + NUL, zero-padded to 16 bytes (automatic from
  * array size > literal length)).
- * Reader(s): func_02058528 (relocs.txt from:0x020585d0 kind:load
+ * Reader(s): Gpi_QueueCallback (relocs.txt from:0x020585d0 kind:load
  * to:0x021002a4).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x021002a4-0x021002b4.

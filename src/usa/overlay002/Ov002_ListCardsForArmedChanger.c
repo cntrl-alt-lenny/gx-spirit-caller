@@ -1,13 +1,15 @@
+#include "game/ov002_areas.h"
+
 struct Card { unsigned id:13; unsigned side:1; unsigned pad:8; unsigned index:8; unsigned rest:2; };
 struct Player { char pad[0x120]; struct Card cards[190]; char tail[0x450]; };
 extern char data_ov002_022cf08c[];
 struct Count { unsigned int count; char pad[0x864]; };
 extern struct Count data_ov002_022cf0a0[];
 extern unsigned int Card_GetIcon(int id);
-extern int Card_GetAttackOrUnknown(int unused0);
-extern int Card_IsMonster(int x);
+extern int Card_GetAttackOrUnknown(int id);
+extern int Card_IsMonster(int id);
 extern int Ov002_GoesToGrave(int arg0);
-extern void Ov002_AddToCardList(int player, int kind, int idx);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForArmedChanger(int player, int unused, int argArg) {
     unsigned int arg = argArg;
     if (arg & 0x10000000) {
@@ -23,7 +25,7 @@ void Ov002_ListCardsForArmedChanger(int player, int unused, int argArg) {
             do {
                 int id = e->id;
                 if (Card_IsMonster(id) != 0 && (unsigned int)Card_GetAttackOrUnknown(id) <= limit)
-                    Ov002_AddToCardList(player, 14, i);
+                    Ov002_AddToCardList(player, GRAVE, i);
                 i++;
                 e++;
             } while (i < *(unsigned int *)(base + 0x14));
@@ -36,7 +38,7 @@ void Ov002_ListCardsForArmedChanger(int player, int unused, int argArg) {
         cards = (struct Card *)(off + (unsigned int)data_ov002_022cf08c + 0x120);
         if (Card_GetIcon(cards[arg].id) == 3) {
             if (Ov002_GoesToGrave(cards[arg].index * 2 + cards[arg].side) != 0)
-                Ov002_AddToCardList(player, 11, arg);
+                Ov002_AddToCardList(player, HAND, arg);
         }
     }
 }

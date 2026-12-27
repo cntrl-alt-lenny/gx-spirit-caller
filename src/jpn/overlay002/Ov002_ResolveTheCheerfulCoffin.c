@@ -12,10 +12,10 @@ struct State { char pad[0x5a8]; int state; int count; };
 extern struct State data_ov002_022ce1a8;
 extern int data_ov002_022cd664[];
 
-extern int func_ov002_022012e4(struct Self022013d4 *self, int arg1);
-extern int Ov002_AskYesNo(int x);
-extern void func_ov002_0226ac6c(int arg0, int arg1, int arg2, int arg3);
-extern int func_ov002_0227da20(int id, int flag, int enabled);
+extern int Ov002_CanActivateWithAnyMonsterInHand(struct Self022013d4 *self, int arg1);
+extern int Ov002_AskYesNo(int text);
+extern void Ov002_RequestDiscard(int player, int count, int monstersOnly, int opposingEffect);
+extern int func_ov002_0227da20(int id, int mode, int includeOptional);
 int Ov002_ResolveTheCheerfulCoffin(struct Self022013d4 *self, int arg1) {
     int player = self->b0;
     unsigned i, count;
@@ -26,7 +26,7 @@ int Ov002_ResolveTheCheerfulCoffin(struct Self022013d4 *self, int arg1) {
         return 0x7d;
     case 0x7f:
         if (data_ov002_022ce1a8.count == 0) return 0;
-        if (func_ov002_022012e4(self, arg1) == 0) return 0;
+        if (Ov002_CanActivateWithAnyMonsterInHand(self, arg1) == 0) return 0;
         if (data_ov002_022cd664[player] == 1) {
             data_ov002_022cf08c.dialogResult = 0;
             count = data_ov002_022cf08c.players[player & 1].handCount;
@@ -42,7 +42,7 @@ int Ov002_ResolveTheCheerfulCoffin(struct Self022013d4 *self, int arg1) {
     case 0x7e:
         return data_ov002_022cf08c.dialogResult ? 0x7d : 0;
     case 0x7d:
-        func_ov002_0226ac6c(player, 1, 1, 0);
+        Ov002_RequestDiscard(player, 1, 1, 0);
         --data_ov002_022ce1a8.count;
         return 0x7f;
     }

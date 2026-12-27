@@ -1,6 +1,6 @@
 #include "game/ov020_core.h"
 
-extern void *File_Load(void *path, int align, int flags);   /* loads a file into new memory */
+extern void *File_Load(void *path, int alignment, int group);   /* loads a file into new memory */
 
 /* Loads the file that says where each text of the quiz is. */
 void Ov020_LoadQuizIndex(int **index) {

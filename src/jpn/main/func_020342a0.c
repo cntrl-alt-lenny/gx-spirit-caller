@@ -1,7 +1,7 @@
-/* func_020342a0: p = func_02034134(); return p && (p->f440 || p->f444). */
-extern int *func_02034134(void);
+/* func_020342a0: p = Wifi_GetLinkTask(); return p && (p->f440 || p->f444). */
+extern int *Wifi_GetLinkTask(void);
 int func_020342a0(void){
-    int *p = func_02034134();
+    int *p = Wifi_GetLinkTask();
     if (!p) return 0;
     return (p[0x110] != 0 || p[0x111] != 0) ? 1 : 0;
 }

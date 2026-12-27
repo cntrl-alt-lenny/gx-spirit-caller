@@ -2,7 +2,7 @@
  * token.
  * "\\videocard2string\\" (18 chars + NUL, zero-padded to 20 bytes
  * (automatic from array size > literal length)).
- * Reader(s): func_0205a18c (relocs.txt from:0x0205a93c kind:load
+ * Reader(s): Gpi_SetProfileTextField (relocs.txt from:0x0205a93c kind:load
  * to:0x021008ac).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x021008ac-0x021008c0.

@@ -1,28 +1,24 @@
+/* Group zero holds saved recipes. The built-in deck table counts from one. */
 #include <nitro/mi.h>
 #include <runtime/string.h>
+#include "../game/deck.h"
+#include "../game/save_io.h"
 
-typedef struct {
-    char _pad_00[0x14];
-    unsigned int lowbits : 3;
-} Struct02104f3c;
-
-extern Struct02104f3c gSaveState;
 extern void func_02008bf4(void);
-extern int Save_ReadRecipe(int a1, void *a2);
-extern int Recipe_GetDeckName(int i);
-extern unsigned short Recipe_GetDeckFile(int i);
-extern int Deck_Load(void *p, int v);
+extern int Save_ReadRecipe(int slot, NamedDeck *recipe);
+extern char *Recipe_GetDeckName(int recipe);
+extern const char *Recipe_GetDeckFile(int recipe);
 
-int Recipe_Load(int mode, int a1, char *a2) {
+int Recipe_Load(int group, int index, NamedDeck *recipe) {
     func_02008bf4();
-    switch (mode) {
+    switch (group) {
     case 0:
-        return Save_ReadRecipe(a1, a2);
+        return Save_ReadRecipe(index, recipe);
     case 1:
-        MI_CpuFill8(a2, 0, 0x124);
-        *a2 = gSaveState.lowbits;
-        strcpy(a2 + 1, Recipe_GetDeckName(a1 + 1));
-        return Deck_Load(a2 + 0x1c, Recipe_GetDeckFile(a1 + 1));
+        MI_CpuFill8(recipe, 0, sizeof(*recipe));
+        recipe->language = gSaveState.data.language;
+        strcpy(recipe->name, Recipe_GetDeckName(index + 1));
+        return Deck_Load(&recipe->deck, Recipe_GetDeckFile(index + 1));
     default:
         return 0;
     }

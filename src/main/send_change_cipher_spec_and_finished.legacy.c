@@ -14,13 +14,13 @@ extern void *(*gCpsAlloc)(int);
 extern int (*gCpsFree)(void *);
 extern void func_02094688(void *dst, void *src, int n);
 extern void finished_md5(void *ctx, void *p, int zero);
-extern void finished_sha1(void *ctx, void *p, int zero);
-extern void update_digest(void *ctx, void *p, int n);
-extern char *make_ciphertext(void *ctx, void *p);
-extern int CPSi_TcpWrite2Raw(void *buf, void *p, int c, int d, void *param0);
+extern void finished_sha1(void *self, void *output, int zero);
+extern void update_digest(void *context, void *data, int size);
+extern char *make_ciphertext(void *ctx, void *packet);
+extern int CPSi_TcpWrite2Raw(void *first, void *firstSize, int second, int secondSize,
+        void *connection);
 
-void send_change_cipher_spec_and_finished(void *param0)
-{
+void send_change_cipher_spec_and_finished(void *param0) {
     Ctx02075394 *ctx = *(Ctx02075394 **)((char *)param0 + 0xc);
     unsigned char *buf = gCpsAlloc(0x83);
     char *r0;

@@ -17,7 +17,7 @@ struct SelfBits2 {
 
 extern char data_ov002_022cf0c2[];
 extern char data_ov002_022cf0c4[];
-extern int Ov002_IsTargetStillThere(void *self, int flag, int *outPtr);
+extern int Ov002_IsTargetStillThere(void *self, int idx, int *out);
 extern int Ov002_TryChangePosition(void *self, int player, int idx, int arg3, int arg4);
 
 int Ov002_ResolveStopDefense(struct SelfBits2 *self) {

@@ -19,7 +19,7 @@
  *     pop   {r4, r5, r6, pc}
  */
 
-extern int Gpi_AppendString(void *ctx, void *buf, char *s);
+extern int Gpi_AppendString(void *context, void *buffer, char *text);
 
 int func_0205ae4c(void *a, char *b, char *c) {
     char *base = *(char **)a;        /* kept in a callee-saved reg across both calls */

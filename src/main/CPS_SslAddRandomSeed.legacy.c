@@ -4,7 +4,7 @@
 extern char data_021a0708[];
 extern char data_021a0700[];
 
-void CPS_SslAddRandomSeed(void *a0, int a1) {
+void CPS_SslAddRandomSeed(void *data, int size) {
     char localbuf[0x60];
     int irq;
 
@@ -12,7 +12,7 @@ void CPS_SslAddRandomSeed(void *a0, int a1) {
     irq = OS_DisableIrq();
 
     CPSi_sha1_calc(localbuf, data_021a0708, 0x14);
-    CPSi_sha1_calc(localbuf, a0, a1);
+    CPSi_sha1_calc(localbuf, data, size);
     CPSi_sha1_result(localbuf, data_021a0708);
 
     OS_RestoreIrq(irq);

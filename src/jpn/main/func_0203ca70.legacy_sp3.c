@@ -5,7 +5,7 @@
  *     mov   r5, r0
  *     mov   r0, #0x1
  *     mov   r4, r1
- *     bl    func_0203c8b0
+ *     bl    DwcAp_GetWorkBlock
  *     ldrb  r1, [r0, #0x8]
  *     ands  r2, r1, r5
  *     addne sp, sp, #0x4
@@ -21,17 +21,17 @@
  *     pop   {r4, r5, pc}
  */
 
-typedef int (*fn_0203cac0_t)(int a, int b);
+typedef void *(*fn_0203cac0_t)(int a, int b);
 typedef struct {
     fn_0203cac0_t   fn;          /* +0x0 */
     char            _pad[0x4];
     unsigned char   flags;       /* +0x8 */
 } ctx_0203cac0_t;
 
-extern ctx_0203cac0_t *func_0203c8b0(int x);
+extern ctx_0203cac0_t *DwcAp_GetWorkBlock(int sel);
 
-int func_0203ca70(int mask, int arg1) {
-    ctx_0203cac0_t *ctx = func_0203c8b0(1);
+void *func_0203ca70(int mask, int arg1) {
+    ctx_0203cac0_t *ctx = DwcAp_GetWorkBlock(1);
     if (ctx->flags & mask) return 0;
     ctx->flags |= mask;
     return ctx->fn(mask, arg1);

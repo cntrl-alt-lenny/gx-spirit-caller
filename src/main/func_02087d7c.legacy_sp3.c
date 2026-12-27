@@ -9,7 +9,7 @@
  *
  * Brief 242 sub-shape 4 sibling — .legacy_sp3.c routing tier.
  */
-extern void func_02095130(unsigned char x, int, int);
+extern void func_02095130(unsigned char tracks, int, int value);
 
 void func_02087d7c(unsigned char **pp, int arg1, int arg2) {
     unsigned char *p = *pp;

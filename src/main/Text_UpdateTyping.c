@@ -1,27 +1,23 @@
-typedef struct Obj Obj;
-struct Obj {
-    int f0, f4, f8, fc;
-    char pad[12];
-    unsigned int delay:8, timer:8, size:9, rest:7;
-    unsigned int remaining:9, other:9, mode:4, rest20:10;
-    int f24;
-    signed char *data;
-    int f2c;
-    void (*callback)(Obj *, signed char *, int, unsigned int, int, unsigned int);
-};
-int Text_UpdateTyping(Obj *p) {
-    int result = 0;
-    if (p->data == 0) return 1;
-    if (p->timer-- == 0) {
-        p->timer = p->delay;
-        if (p->callback != 0) {
-            p->callback(p, p->data, p->f2c, p->size, p->fc, p->mode);
-            p->remaining = p->f8 - p->size;
-            if (*p->data == 0) p->data = 0;
-        }
+#include "game/text.h"
+
+/* The call after the last character reports completion. */
+int Text_UpdateTyping(TextState *text) {
+    int finished = 0;
+
+    if (text->rest == 0) {
+        return 1;
     }
-    else result = 0;
-    return result;
+    if (text->timer-- == 0) {
+        text->timer = text->delay;
+        if (text->draw != 0) {
+            text->draw(text, text->rest, text->tiles, text->startX, text->y, text->size);
+            text->cursor = text->x - text->startX;
+            if (*text->rest == 0) {
+                text->rest = 0;
+            }
+        }
+    } else {
+        finished = 0;
+    }
+    return finished;
 }
-
-

@@ -1,42 +1,44 @@
+#include "game/card_ids.h"
+
 int Card_GetLvFamily(int id) {
     switch (id) {
-    case 0x17d1:
-    case 0x1822:
-    case 0x185e:
-    case 0x18af:
+    case 6097:
+    case 6178:
+    case 6238:
+    case 6319:
         return 1;
-    case 0x17d2:
-    case 0x17d3:
-    case 0x17d4:
+    case HORUS_THE_BLACK_FLAME_DRAGON_LV4:
+    case HORUS_THE_BLACK_FLAME_DRAGON_LV6:
+    case HORUS_THE_BLACK_FLAME_DRAGON_LV8:
         return 2;
-    case 0x17d5:
-    case 0x17d6:
+    case 6101:
+    case 6102:
         return 3;
-    case 0x17d7:
-    case 0x17d8:
-    case 0x1823:
+    case MYSTIC_SWORDSMAN_LV2:
+    case MYSTIC_SWORDSMAN_LV4:
+    case MYSTIC_SWORDSMAN_LV6:
         return 4;
-    case 0x17d9:
-    case 0x17da:
-    case 0x17db:
-    case 0x198c:
+    case 6105:
+    case ARMED_DRAGON_LV5:
+    case 6107:
+    case ARMED_DRAGON_LV10:
         return 5;
-    case 0x1812:
-    case 0x1814:
-    case 0x1816:
+    case SILENT_SWORDSMAN_LV3:
+    case SILENT_SWORDSMAN_LV5:
+    case 6166:
         return 6;
-    case 0x1817:
-    case 0x181a:
+    case SILENT_MAGICIAN_LV4:
+    case 6170:
         return 7;
-    case 0x1906:
+    case 6406:
         return 8;
-    case 0x1ad6:
-    case 0x1ad7:
-    case 0x1ad8:
+    case 6870:
+    case 6871:
+    case 6872:
         return 9;
-    case 0x1adc:
-    case 0x1add:
-    case 0x1ade:
+    case 6876:
+    case 6877:
+    case 6878:
         return 10;
     default:
         return 0;

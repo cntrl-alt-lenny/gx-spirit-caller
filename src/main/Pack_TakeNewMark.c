@@ -1,20 +1,17 @@
-typedef struct {
-    char pad[0x19];
-    unsigned char flag;
-    char pad2[2];
-} Entry_02009a68;
+/* The byte after the collection percentage is the new mark. Reading it clears it. */
+#include "game/scene2d.h"
 
-extern Entry_02009a68 data_021064b8[];
-extern void Pack_UpdateState(int n);
+extern SavedPack data_021064b8[]; /* gSave.packs */
+extern void Pack_UpdateState(int pack);
 
-int Pack_TakeNewMark(int n) {
-    Entry_02009a68 *e;
+int Pack_TakeNewMark(int pack) {
+    SavedPack *entry;
 
-    if (n > 0) {
-        e = &data_021064b8[n - 1];
-        Pack_UpdateState(n);
-        if (e->flag == 1) {
-            e->flag = 0;
+    if (pack > 0) {
+        entry = &data_021064b8[pack - 1];
+        Pack_UpdateState(pack);
+        if (entry->unk19 == 1) {
+            entry->unk19 = 0;
             return 1;
         }
     }

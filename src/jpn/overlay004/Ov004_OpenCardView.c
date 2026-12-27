@@ -1,4 +1,3 @@
-/* JPN: allocator is at 0x022112c8, 0x260 bytes earlier than in EUR. */
 #include "ov004_card.h"
 
 extern void *Ov000_LoadModel(const char *path);     /* loads a model */
@@ -87,7 +86,7 @@ void Ov004_OpenCardView(void) {
     func_020852b4(*model, MODEL_CULL);
     func_020852f4(*model, MODEL_LIGHTS);
     REG_DISPCNT = (REG_DISPCNT & ~PLANES_MASK) | PLANES(PLANE_BG0 | PLANE_BG1);
-    func_02021ad4();
+    Script_InitSingleSharedSlot();
     REG_SWAP_BUFFERS = SWAP_W_BUFFER;
     ScriptPlayer_Init();
 

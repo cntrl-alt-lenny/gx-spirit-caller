@@ -1,5 +1,7 @@
-/* Ov002_QueueCommand receives command 0x0a and the low halfword of arg0. */
+#include "game/ov002_command_ids.h"
+
 #include "ov002_core.h"
-void Ov002_QueueWait(int arg0) {
-    Ov002_QueueCommand(0xa, (u16)arg0, 0, 0);
+
+void Ov002_QueueWait(int threshold) {
+    Ov002_QueueCommand(DUEL_CMD_WAIT, (u16)threshold, 0, 0);
 }

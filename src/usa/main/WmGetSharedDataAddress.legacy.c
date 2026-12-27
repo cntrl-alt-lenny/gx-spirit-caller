@@ -5,6 +5,6 @@ typedef struct {
 
 extern int func_020a66a4(int v);
 
-int WmGetSharedDataAddress(Grid *g, int a1, int a2, int bits) {
-    return g->stride * func_020a66a4(a1 & ((1 << bits) - 1)) + a2;
+void *WmGetSharedDataAddress(Grid *grid, int mask, char *data, int bits) {
+    return grid->stride * func_020a66a4(mask & ((1 << bits) - 1)) + data;
 }

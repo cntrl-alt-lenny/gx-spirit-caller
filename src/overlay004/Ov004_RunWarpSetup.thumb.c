@@ -41,7 +41,7 @@ int Ov004_RunWarpSetup(void) {
             gOv004_WarpExchangeStep = 3;
             break;
         case 3:         /* open the socket */
-            socket = func_0206eecc(2, 2, 0);
+            socket = SOC_OpenSocket(2, 2, 0);
             if (socket < 0) {
                 result = -2;
                 done = 1;
@@ -52,7 +52,7 @@ int Ov004_RunWarpSetup(void) {
             local.family = 2;
             local.port = WARP_SWAP16(0xe601);
             local.address = 0;
-            result = func_0206eea0(socket, &local);
+            result = SOC_BindSocket(socket, &local);
             if (result < 0) {
                 result = -2;
                 done = 1;
@@ -62,7 +62,7 @@ int Ov004_RunWarpSetup(void) {
             break;
         case 4:         /* wait for the first message */
             if (Ov004_GetWarpTime() >= gOv004_WarpDeadline) {
-                func_0206ecb4(socket);
+                SOC_CloseSocket(socket);
                 result = -3;
                 done = 1;
                 break;
@@ -88,7 +88,7 @@ int Ov004_RunWarpSetup(void) {
             break;
         case 6:         /* wait for the access point's half of the key */
             if (Ov004_GetWarpTime() >= gOv004_WarpDeadline) {
-                func_0206ecb4(socket);
+                SOC_CloseSocket(socket);
                 result = -4;
                 done = 1;
                 break;
@@ -143,7 +143,7 @@ int Ov004_RunWarpSetup(void) {
             if (Ov004_GetWarpTime() >= sentAt + 1000) {
                 tries++;
                 if (tries >= 10) {
-                    func_0206ecb4(socket);
+                    SOC_CloseSocket(socket);
                     result = -2;
                     done = 1;
                     break;
@@ -181,7 +181,7 @@ int Ov004_RunWarpSetup(void) {
         }
     }
     if (socket != 0) {
-        func_0206ecb4(socket);
+        SOC_CloseSocket(socket);
     }
     if (gOv004_WarpStopping != 0) {
         result = -8;

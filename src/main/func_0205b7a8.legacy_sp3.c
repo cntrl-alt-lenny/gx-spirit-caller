@@ -1,4 +1,4 @@
-extern void Gpi_CopyString(char *dst, char *src, int n);
+extern void Gpi_CopyString(char *dst, char *src, int capacity);
 typedef struct {
     char *s0, *s4, *s8, *sc, *s10, *s14;
     int f18;

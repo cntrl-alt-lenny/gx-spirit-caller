@@ -1,5 +1,5 @@
 extern int SOCLi_RoundUp4(unsigned short v);
-extern int SOCLi_GetSizeCommandPipe(void *p);
+extern int SOCLi_GetSizeCommandPipe(void *settings);
 
 int SOCLi_GetSizeSocket(void *self) {
     int acc = 0x80;

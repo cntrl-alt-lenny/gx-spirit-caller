@@ -1,33 +1,36 @@
-typedef unsigned short u16;
-typedef struct { u16 flags, f2, f4, f6; char pad[0x804]; int f80c, f810; } State;
-extern State data_ov002_022ce870;
+#include "../game/ov002_command.h"
+
 extern char data_ov002_022ca8b4[];
 extern int data_ov002_022cd65c[];
-extern int Card_GetName(int a0);
-extern void func_ov002_021ae320(int a, int b);
-extern int Ov002_AskYesNo(int x);
-extern int func_ov002_021ae3c0(int x, int y);
-extern int func_ov002_021ae6c8(void);
-extern void func_ov002_0229cc78(void *self, unsigned int arg1);
-extern void func_ov002_0229cca8(void *self, unsigned int arg1);
-extern void Ov002_FormatText(char *dst, const char *fmt, const char *str);
+extern char *Card_GetName(int id);
+extern void Ov002_ShowPrompt(int player, int text);
+extern int Ov002_AskYesNo(int text);
+extern int func_ov002_021ae3c0(int text, int replyMode);
+extern int Ov002_IsPromptBusy(void);
+extern void Ov002_CopyDialogText(void *destination, unsigned int text);
+extern void Ov002_AppendDialogText(void *destination, unsigned int text);
+extern void Ov002_FormatText(char *destination, const char *format, const char *replacement);
+
 void Ov002_CommandShowPrompt(void) {
-    char b[256], a[256];
-    int id = data_ov002_022ce870.f4;
-    int arg = data_ov002_022ce870.f6;
-    if (data_ov002_022ce870.f810 == 0) {
-        data_ov002_022ce870.f810++;
-        if (id >= 0xa9 && id <= 0xcb) {
-            func_ov002_0229cc78(b, id);
-            func_ov002_0229cca8(b, (unsigned int)data_ov002_022ca8b4);
-            func_ov002_0229cca8(b, 0xcc);
-            func_ov002_021ae3c0((int)b, 3);
-        } else if (id == 0x8c) {
-            Ov002_FormatText(a, (const char *)id, (const char *)Card_GetName(arg));
-            Ov002_AskYesNo((int)a);
+    char prompt[256], question[256];
+    int messageId = COMMAND.b;
+    int cardId = COMMAND.c;
+
+    if (COMMAND_QUEUE.step == 0) {
+        COMMAND_QUEUE.step++;
+        if (messageId >= 0xa9 && messageId <= 0xcb) {
+            Ov002_CopyDialogText(prompt, messageId);
+            Ov002_AppendDialogText(prompt, (unsigned int)data_ov002_022ca8b4);
+            Ov002_AppendDialogText(prompt, 0xcc);
+            func_ov002_021ae3c0((int)prompt, 3);
+        } else if (messageId == 0x8c) {
+            Ov002_FormatText(question, (const char *)messageId, Card_GetName(cardId));
+            Ov002_AskYesNo((int)question);
         } else {
-            func_ov002_021ae320(data_ov002_022cd65c[1], id);
+            Ov002_ShowPrompt(data_ov002_022cd65c[1], messageId);
         }
     }
-    if (func_ov002_021ae6c8() == 0) data_ov002_022ce870.f80c = 0;
+    if (Ov002_IsPromptBusy() == 0) {
+        COMMAND_QUEUE.active = 0;
+    }
 }

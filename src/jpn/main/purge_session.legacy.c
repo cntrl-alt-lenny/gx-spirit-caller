@@ -1,13 +1,21 @@
 #include <nitro/os_irq.h>
 #include <runtime/string.h>
 
-typedef struct { char pad[0x54]; int f54; unsigned short f58; unsigned char f5a; char pad5b; } Entry02077d08;
+typedef struct {
+    char pad[0x54];
+    int f54;
+    unsigned short f58;
+    unsigned char f5a;
+    char pad5b;
+} Entry02077d08;
+
 extern Entry02077d08 data_021a063c[4];
-void purge_session(void *packet)
-{
+
+void purge_session(void *packet) {
     int i;
     int state;
     Entry02077d08 *entry;
+
     state = OS_DisableIrq();
     entry = data_021a063c;
     for (i = 0; i < 4; i++, entry++) {

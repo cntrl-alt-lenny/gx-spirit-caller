@@ -1,5 +1,3 @@
-/* WCM_LockApList: critsec — check + flag-set with toggle (sp2p3 .legacy.c). */
-
 #include <nitro/os_irq.h>
 #include <nitro/wcm.h>
 
@@ -12,6 +10,7 @@ int WCM_LockApList(int new_val) {
     int saved = OS_DisableIrq();
     ctx_0207c7d0_t *q = WCMi_GetSystemWork();
     int prev;
+
     if (q == 0) {
         OS_RestoreIrq(saved);
         return 0;

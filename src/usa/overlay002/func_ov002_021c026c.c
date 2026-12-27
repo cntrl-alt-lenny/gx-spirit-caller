@@ -1,18 +1,20 @@
+#include "game/ov002_areas.h"
+
 extern char data_ov002_022cf08c[];
 extern char data_ov002_022cf0c4[];
 extern char data_ov002_022cf0c8[];
 extern char data_ov002_022cf0cc[];
-extern int func_ov002_021b306c(int arg0, int arg1, int arg2);
-extern int Ov002_SlotHasEffect(int arg0, int arg1, int arg2);
-extern int Ov002_GetSlotCardId(int a, int b);
+extern int Ov002_CountEffectiveSlotLinksById(int player, int slot, int sourceId);
+extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
+extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_HasFaceUpToonWorld(int arg);
 extern int Ov002_CountMonstersWithFilters(int side, int x, int y);
 extern int Ov002_CountSpellsAndTrapsWithFilters(int player, int a, int b, int extra);
 extern int Ov002_HasFaceUpToon(int player);
 extern int func_ov002_021bd120(int a);
 extern int Ov002_IsFieldSpell(int arg0);
-extern int Ov002_PassesDirectAttackRestrictions(int a, int b);
-extern int Ov002_GetTrapImmunityMask(int a, int b);
+extern int Ov002_PassesDirectAttackRestrictions(int player, int slot);
+extern int Ov002_GetTrapImmunityMask(int self, int idx);
 extern int Ov002_GetSlotAttack(int a, int b);
 struct Side { char b[0x868]; };
 struct Slot { unsigned int id:13; unsigned int rest:19; char pad[16]; };
@@ -20,10 +22,10 @@ int func_ov002_021c026c(int a, int b, int c) {
     int state = Ov002_GetTrapImmunityMask(a,b);
     int id;
     if (Ov002_PassesDirectAttackRestrictions(a,b) == 0) return 0;
-    if (func_ov002_021b306c(a,b,0x1561) != 0) return 2;
-    if (func_ov002_021b306c(a,b,0x1852) != 0) return 2;
+    if (Ov002_CountEffectiveSlotLinksById(a,b,0x1561) != 0) return 2;
+    if (Ov002_CountEffectiveSlotLinksById(a,b,0x1852) != 0) return 2;
     if ((state & 2) <= 0) {
-        if (Ov002_SlotHasEffect(a,11,0x17fd) != 0) return 2;
+        if (Ov002_SlotHasEffect(a,PLAYER_EFFECTS,0x17fd) != 0) return 2;
     }
     id = Ov002_GetSlotCardId(a,b);
     if (id == 0x14fe && c != 0) {
@@ -40,7 +42,7 @@ int func_ov002_021c026c(int a, int b, int c) {
             if (*(int *)(data_ov002_022cf0c8 + off + idx) != 0) return 0;
         }
     }
-    if (Ov002_SlotHasEffect(a,11,0x15ff) != 0) return 0;
+    if (Ov002_SlotHasEffect(a,PLAYER_EFFECTS,0x15ff) != 0) return 0;
     if (c != 0) {
         unsigned int v = *(unsigned int *)(data_ov002_022cf0cc + (a&1)*0x868 + b*20);
         unsigned int h = *(unsigned short *)(data_ov002_022cf0c4 + (a&1)*0x868 + b*20);
@@ -144,8 +146,8 @@ int func_ov002_021c026c(int a, int b, int c) {
     if (Ov002_SlotHasEffect(a,b,0x17aa) != 0) return 1;
     if (Ov002_SlotHasEffect(a,b,0x1893) != 0) return 1;
     if (Ov002_SlotHasEffect(a,b,0x1a13) != 0) return 1;
-    if (func_ov002_021b306c(a,b,0x1759) != 0) return 1;
-    if (func_ov002_021b306c(a,b,0x165d) != 0) return 1;
+    if (Ov002_CountEffectiveSlotLinksById(a,b,0x1759) != 0) return 1;
+    if (Ov002_CountEffectiveSlotLinksById(a,b,0x165d) != 0) return 1;
     return 0;
 }
 

@@ -1,13 +1,23 @@
-struct S { int pad0; int f4; int f8; int fc; };
-struct Size { int w; int h; };
+struct S {
+    int pad0;
+    int f4;
+    int f8;
+    int fc;
+};
+struct Size {
+    int w;
+    int h;
+};
+extern void NNSi_G2dFontGetTextRect(struct Size *out, int a, int b, int spacing, const char *str);
+extern void NNSi_G2dTextCanvasDrawTextAlign(struct S * canvas, int left, int a2, int width,
+        int colour,
+    int flags, const char *text);
 
-extern void NNSi_G2dFontGetTextRect(struct Size *out, int a, int b, int c, const char *d);
-extern void NNSi_G2dTextCanvasDrawTextAlign(struct S *a0, int a1, int a2, int a3, int a4, int flags, const char *x0);
-
-void NNSi_G2dTextCanvasDrawText(struct S *a0, int x, int y, int a3, int flags, const void *a5)
-{
+void NNSi_G2dTextCanvasDrawText(struct S * canvas, int x, int y, int colour, int flags,
+    const void *text) {
     struct Size sz;
-    NNSi_G2dFontGetTextRect(&sz, a0->f4, a0->f8, a0->fc, a5);
+
+    NNSi_G2dFontGetTextRect(&sz, canvas->f4, canvas->f8, canvas->fc, text);
     if (flags & 0x10) {
         x -= (sz.w + 1) / 2;
     } else if (flags & 0x20) {
@@ -18,5 +28,5 @@ void NNSi_G2dTextCanvasDrawText(struct S *a0, int x, int y, int a3, int flags, c
     } else if (flags & 4) {
         y -= sz.h;
     }
-    NNSi_G2dTextCanvasDrawTextAlign(a0, x, y, sz.w, a3, flags, a5);
+    NNSi_G2dTextCanvasDrawTextAlign(canvas, x, y, sz.w, colour, flags, text);
 }

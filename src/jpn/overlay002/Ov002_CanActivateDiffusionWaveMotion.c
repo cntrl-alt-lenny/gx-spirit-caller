@@ -6,7 +6,7 @@ struct Ov0262e0Self {
 };
 
 extern int Ov002_CountMonsters(int arg0);
-extern int Ov002_CanStillEnterBattlePhase(int arg0);
+extern int Ov002_CanStillEnterBattlePhase(int player);
 
 int Ov002_CanActivateDiffusionWaveMotion(struct Ov0262e0Self *self) {
     int result;

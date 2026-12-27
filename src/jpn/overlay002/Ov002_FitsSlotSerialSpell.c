@@ -2,7 +2,7 @@
  * refresh sink (args passed through, result returned), then stamp arg0 with
  * 0x183e. */
 #include "ov002_core.h"
-extern int Ov002_EffectFitsSlot(void *a, int b, int c);
+extern int Ov002_EffectFitsSlot(void *effect, int player, int slot);
 int Ov002_FitsSlotSerialSpell(void *arg0, int arg1, int arg2) {
     int r;
     *(u16 *)arg0 = *(u16 *)((char *)arg0 - 24);

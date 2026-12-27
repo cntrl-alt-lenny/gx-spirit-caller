@@ -7,7 +7,7 @@
 
 extern void func_02094688(void *dst, void *src, int n);
 extern void finished_md5(void *ctx, void *p, int zero);
-extern void finished_sha1(void *ctx, void *p, int zero);
+extern void finished_sha1(void *self, void *output, int zero);
 
 int rcv_finished(void *param0, void *param1) {
     char *ctx = (char *)param0;

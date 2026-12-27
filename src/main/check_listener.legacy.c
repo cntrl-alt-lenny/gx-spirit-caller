@@ -24,7 +24,7 @@ typedef struct {
 
 extern list_t gOsThreadInfo;
 
-sub_t *check_listener(void *r0, void *r1) {
+sub_t *check_listener(void *header, void *packet) {
     sub_t *ip;
     node_t *cur;
     unsigned short r5, r4;
@@ -43,7 +43,7 @@ sub_t *check_listener(void *r0, void *r1) {
             goto next;
         }
 
-        r5 = *(unsigned short *)((char *)r1 + 2);
+        r5 = *(unsigned short *)((char *)packet + 2);
         r4 = ip->fa;
         if (r4 != (unsigned short)((r5 >> 8) | (r5 << 8))) {
             goto next;
@@ -51,7 +51,7 @@ sub_t *check_listener(void *r0, void *r1) {
 
         r5 = ip->f18;
         if (r5 != 0) {
-            r4 = *(unsigned short *)r1;
+            r4 = *(unsigned short *)packet;
             if (r5 != (unsigned short)((r4 >> 8) | (r4 << 8))) {
                 goto next;
             }
@@ -59,8 +59,8 @@ sub_t *check_listener(void *r0, void *r1) {
 
         r2 = ip->f1c;
         if (r2 != 0) {
-            unsigned short a = *(unsigned short *)((char *)r0 + 0xc);
-            unsigned short b = *(unsigned short *)((char *)r0 + 0xe);
+            unsigned short a = *(unsigned short *)((char *)header + 0xc);
+            unsigned short b = *(unsigned short *)((char *)header + 0xe);
             unsigned int combined = ((unsigned int)(unsigned short)((a >> 8) | (a << 8)) << 16)
                                    | (unsigned short)((b >> 8) | (b << 8));
             if (r2 != combined) {

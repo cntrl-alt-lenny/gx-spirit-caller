@@ -17,7 +17,8 @@ void Ov008_OpenPack(int number) {
     for (i = 0; i < CARDS_IN_PACK; i++) {
         if (gOv008_OpeningPage.openAllTouched == 0) {
             OS_SPrintf(gOv008_OpeningPage.paths[i], gOv008_PathCardTexture, cards[i]);
-            Script_SetPath(i + 2, (int)gOv008_OpeningPage.paths[i]);
+            /* Passing the address through a word preserves the original loop registers. */
+            Script_SetPath(i + 2, (const char *)(u32)gOv008_OpeningPage.paths[i]);
             gOv008_OpeningPage.timer = OPENING_FRAMES;
             if (gOv008_OpeningPage.rarity == RARITY_RARE) {
                 gOv008_OpeningPage.timer -= OPENING_FRAMES - OPENING_FRAMES_RARE;

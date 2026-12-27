@@ -10,7 +10,7 @@ typedef struct {
 } Params;
 
 extern const Params gOv004_ConnectionTestParams;
-extern int func_0203cce8(Params *params);
+extern int DwcAp_InitConnection(Params *settings);
 extern void func_0203cabc(int arg0, void *arg1);
 
 void Ov004_StartConnectionTest(void) {
@@ -25,7 +25,7 @@ void Ov004_StartConnectionTest(void) {
     } else {
         params.unk_0a = settings->slot + 1;
     }
-    if (func_0203cce8(&params) == 0) {
+    if (DwcAp_InitConnection(&params) == 0) {
         func_02093b08();
     }
     if (linkType == 0) {

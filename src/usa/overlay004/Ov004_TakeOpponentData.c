@@ -1,4 +1,3 @@
-/* USA: opponent is at 0x0220ef74, 0x260 bytes earlier than in EUR. */
 #include "ov004_wifi_task.h"
 
 void Ov004_TakeOpponentData(int index, const char *packet) {

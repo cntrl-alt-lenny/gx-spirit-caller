@@ -4,7 +4,7 @@
 
 extern int  data_0219b328;
 extern int  data_0219b384;
-extern int  func_0203a370(int a, int b, int c);
+extern int  func_0203a370(int card, int flags, int player);
 
 int func_0203a578(int a0, int a1, int a2)
 {

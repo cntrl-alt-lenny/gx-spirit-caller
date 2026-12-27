@@ -1,12 +1,10 @@
-/* Card_GetDefenceOrUnknown: clone of Card_GetAttack with shift 0x1 + saturate-to-0xffff
- * variant.
- */
+#include "../game/card_data.h"
 
-extern unsigned int *Card_GetData(int);
+int Card_GetDefenceOrUnknown(int id) {
+    u32 tens = Card_GetData(id)->defence;
 
-int Card_GetDefenceOrUnknown(int arg0) {
-    unsigned int v = *Card_GetData(arg0);
-    unsigned int field = (v << 0x1) >> 0x17;
-    if (field == 0x1ff) return 0xffff;
-    return (int)field * 10;
+    if (tens == CARD_STAT_UNKNOWN) {
+        return 0xffff;
+    }
+    return (int)tens * 10;
 }

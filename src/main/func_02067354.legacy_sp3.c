@@ -6,19 +6,19 @@ typedef struct {
 } Conn;
 extern Conn *data_021015e0;
 extern Conn data_021015e4;
-extern void func_02066010(Conn *c, int mode);
-extern int Gs_CloseSocket(int unused0);
+extern void GsReport_SendServerReport(Conn *c, int mode);
+extern int Gs_CloseSocket(int socket);
 extern void func_0205531c(void);
-extern void GsMem_Free(int);
+extern void GsMem_Free(void *block);
 void func_02067354(Conn *c) {
  if (c == 0) c = data_021015e0;
- if (c->f_bc != 0) func_02066010(c, 2);
+ if (c->f_bc != 0) GsReport_SendServerReport(c, 2);
  if (c->sock != -1) {
   if (c->f_c4 != 0) Gs_CloseSocket(c->sock);
  }
  c->sock = -1;
  c->f_ac = 0;
  if (c->f_c4 != 0) func_0205531c();
- if (c != &data_021015e4) GsMem_Free((int)c);
+ if (c != &data_021015e4) GsMem_Free(c);
 }
 

@@ -1,5 +1,5 @@
 #include "ov002_core.h"
-extern int Card_HasSameName(int id, int arg);
+extern int Card_HasSameName(int first, int second);
 
 int Ov002_FindInDeckById(int player, int arg1) {
     int off = (player & 1) * 0x868;

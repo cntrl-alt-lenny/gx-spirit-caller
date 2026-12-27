@@ -1,94 +1,93 @@
-typedef struct {
-    unsigned int a, b, c;
-    unsigned short first[80];
-    unsigned short second[15];
-    unsigned short third[31];
-} Record;
-extern unsigned int Save_IsGameCleared(void);
-extern unsigned char Card_GetOwnedCount(int arg0);
+#include "../game/deck.h"
 
-int Deck_RemoveMissingCards(Record *p) {
-    unsigned int middle = p->b;
-    unsigned int total = p->a + p->c;
-    unsigned int left = middle + total;
-    unsigned int i, j;
-    int card, limit, count;
-    int card2;
-    unsigned int k;
-    int card3;
-    unsigned int l;
+#include "../game/card_data.h"
+
+/* The main and side decks share a copy limit. Return at least 1% if any card remains. */
+int Deck_RemoveMissingCards(DeckCards *deck) {
+    u32 sideCount = deck->sideCount;
+    u32 mainAndFusion = deck->count + deck->fusionCount;
+    u32 remaining = sideCount + mainAndFusion;
+    u32 i, j;
+    int card, owned, copies;
+    int sideCard;
+    u32 k;
+    int fusionCard;
+    u32 l;
+
     Save_IsGameCleared();
-    for (i = 0; i < p->a; i++) {
-        card = p->first[i];
+    for (i = 0; i < deck->count; i++) {
+        card = deck->cards[i];
         if (card != 0) {
-            limit = Card_GetOwnedCount(card);
-            count = 1;
-            if (limit < 1) {
-                p->first[i] = 0;
-                left--;
+            owned = Card_GetOwnedCount(card);
+            copies = 1;
+            if (owned < 1) {
+                deck->cards[i] = 0;
+                remaining--;
             }
-            for (j = i + 1; j < p->a; j++) {
-                if (card == p->first[j]) {
-                    count++;
-                    if (count > limit) {
-                        p->first[j] = 0;
-                        left--;
+            for (j = i + 1; j < deck->count; j++) {
+                if (card == deck->cards[j]) {
+                    copies++;
+                    if (copies > owned) {
+                        deck->cards[j] = 0;
+                        remaining--;
                     }
                 }
             }
-            for (j = 0; j < p->b; j++) {
-                if (card == p->second[j]) {
-                    count++;
-                    if (count > limit) {
-                        p->second[j] = 0;
-                        left--;
-                    }
-                }
-            }
-        }
-    }
-    for (k = 0; k < p->b; k++) {
-        card2 = p->second[k];
-        if (card2 != 0) {
-            limit = Card_GetOwnedCount(card2);
-            count = 1;
-            if (limit < 1) {
-                p->second[k] = 0;
-                left--;
-            }
-            for (j = k + 1; j < p->b; j++) {
-                if (card2 == p->second[j]) {
-                    count++;
-                    if (count > limit) {
-                        p->second[j] = 0;
-                        left--;
+            for (j = 0; j < deck->sideCount; j++) {
+                if (card == deck->side[j]) {
+                    copies++;
+                    if (copies > owned) {
+                        deck->side[j] = 0;
+                        remaining--;
                     }
                 }
             }
         }
     }
-    for (l = 0; l < p->c; l++) {
-        card3 = p->third[l];
-        if (card3 != 0) {
-            limit = Card_GetOwnedCount(card3);
-            count = 1;
-            if (limit < 1) {
-                p->third[l] = 0;
-                left--;
+    for (k = 0; k < deck->sideCount; k++) {
+        sideCard = deck->side[k];
+        if (sideCard != 0) {
+            owned = Card_GetOwnedCount(sideCard);
+            copies = 1;
+            if (owned < 1) {
+                deck->side[k] = 0;
+                remaining--;
             }
-            for (j = l + 1; j < p->c; j++) {
-                if (card3 == p->third[j]) {
-                    count++;
-                    if (count > limit) {
-                        p->third[j] = 0;
-                        left--;
+            for (j = k + 1; j < deck->sideCount; j++) {
+                if (sideCard == deck->side[j]) {
+                    copies++;
+                    if (copies > owned) {
+                        deck->side[j] = 0;
+                        remaining--;
                     }
                 }
             }
         }
     }
-    if (left != 0) {
-        if ((int)(left * 100) / (int)(middle + total) == 0) return 1;
+    for (l = 0; l < deck->fusionCount; l++) {
+        fusionCard = deck->fusion[l];
+        if (fusionCard != 0) {
+            owned = Card_GetOwnedCount(fusionCard);
+            copies = 1;
+            if (owned < 1) {
+                deck->fusion[l] = 0;
+                remaining--;
+            }
+            for (j = l + 1; j < deck->fusionCount; j++) {
+                if (fusionCard == deck->fusion[j]) {
+                    copies++;
+                    if (copies > owned) {
+                        deck->fusion[j] = 0;
+                        remaining--;
+                    }
+                }
+            }
+        }
     }
-    return (int)(left * 100) / (int)(middle + total);
+    if (remaining != 0) {
+        if ((int)(remaining * 100) / (int)(sideCount + mainAndFusion) == 0) {
+            return 1;
+        }
+    }
+    return (int)(remaining * 100) / (int)(sideCount + mainAndFusion);
 }

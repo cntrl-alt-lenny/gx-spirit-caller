@@ -1,3 +1,4 @@
+#include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
 
 struct Node0223def4 {
@@ -11,13 +12,14 @@ struct State { char pad[0x5a8]; int phase; int count; };
 extern struct State data_ov002_022ce1a8;
 
 extern int Ov002_CanRemoveFromGrave(int arg0,int arg1);
-extern int Ov002_FindCard(int arg);
-extern void *Ov002_GetCardWord(int player,int kind,int extra);
-extern void Ov002_QueueRemoveFromPlayByGraveCopy(int arg0,void *arg1,int arg2);
-extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern int Ov002_FindCard(int copy);
+extern void *Ov002_GetCardWord(int player,int area,int index);
+extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player,void *card,int opposing);
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+        unsigned short value);
 extern void func_ov002_021e2a4c(void);
 extern void func_ov002_021e2b6c(void);
-extern int Ov002_GetTargetCopy(struct Node0223def4 *self,int idx);
+extern int Ov002_GetTargetCopy(struct Node0223def4 *effect,int index);
 int Ov002_ResolveWhiteHornsD(struct Node0223def4 *self) {
     switch(data_ov002_022ce1a8.phase) {
     case 128:
@@ -29,7 +31,7 @@ int Ov002_ResolveWhiteHornsD(struct Node0223def4 *self) {
             for (i=self->count-1;i>=0;i--) {
                 u32 packed=Ov002_FindCard(Ov002_GetTargetCopy(self,i));
                 int kind=(unsigned char)((u16)packed >> 8);
-                if (kind==14) {
+                if (kind==GRAVE) {
                     Ov002CardWord *key=Ov002_GetCardWord((unsigned char)packed,kind,(u16)(packed>>16));
                     Ov002_QueueRemoveFromPlayByGraveCopy(key->player,key,self->player != key->player);
                     data_ov002_022ce1a8.count++;

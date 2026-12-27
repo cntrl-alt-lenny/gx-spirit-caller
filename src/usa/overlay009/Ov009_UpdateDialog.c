@@ -1,7 +1,7 @@
 #include "../game/ov009_core.h"
 
-extern void Card_Give(int card, int count);     /* adds cards to those of the player */
-extern void func_0202bbbc(int card, int on);        /* sets bit 6 of the card in the saved game */
+extern void Card_Give(int id, int count);     /* adds cards to those of the player */
+extern void func_0202bbbc(int card, int enabled); /* sets bit 6 of the card in the saved game */
 extern char data_021066cc[];             /* saved: how many cards were bought here */
 extern char data_021066ca[];             /* saved: the DP they cost */
 

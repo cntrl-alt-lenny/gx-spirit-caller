@@ -1,9 +1,3 @@
-/* SND_PushCommand: IRQ-bracketed linked-list "append node" — if
- * the tail (data_021a6678) is null, point head AND tail at the
- * new node; otherwise chain the new node onto the current tail
- * and update tail. Always: arg->next = NULL.
- */
-
 #include <nitro/os_irq.h>
 
 typedef struct list_node_3 {
@@ -13,15 +7,15 @@ typedef struct list_node_3 {
 extern list_node_3_t *data_021a6674;  /* head */
 extern list_node_3_t *data_021a6678;  /* tail */
 
-void SND_PushCommand(list_node_3_t *arg) {
+void SND_PushCommand(list_node_3_t *command) {
     int saved = OS_DisableIrq();
     if (data_021a6678 == 0) {
-        data_021a6678 = arg;
-        data_021a6674 = arg;
+        data_021a6678 = command;
+        data_021a6674 = command;
     } else {
-        data_021a6678->next = arg;
-        data_021a6678 = arg;
+        data_021a6678->next = command;
+        data_021a6678 = command;
     }
-    arg->next = 0;
+    command->next = 0;
     OS_RestoreIrq(saved);
 }

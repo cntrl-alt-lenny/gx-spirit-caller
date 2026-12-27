@@ -12,8 +12,8 @@
 
 extern char data_0219cf9c[];
 
-int func_0203c0ec(void) {
-    int r = NNS_FndGetNextListObject(data_0219cf9c, 0);
+void *func_0203c0ec(void) {
+    void *r = NNS_FndGetNextListObject(data_0219cf9c, 0);
     if (r != 0) NNS_FndRemoveListObject(data_0219cf9c, r);
     return r;
 }

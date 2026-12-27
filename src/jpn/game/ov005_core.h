@@ -49,7 +49,7 @@ extern ScrollBar gOv005_ScrollBar;
 
 /* Always clears gOv005_ScrollBar, even when overlays 10 and 15 pass their own bar. */
 extern int Ov005_ClearScrollBar(ScrollBar *);
-extern int Ov005_UpdateScrollBar(ScrollBar *scrollBar);
+extern int Ov005_UpdateScrollBar(ScrollBar *bar);
 extern int Ov005_GetScrollThumbPosition(ScrollBar *scrollBar);   /* in pixels, along the bar */
 
 /* A tree of numbered items, and a list on the lower screen that shows it: one row of 16 pixels for
@@ -123,7 +123,7 @@ typedef struct {
     int unk04, unk08;
     ScrollBarArea window;           /* 0x0c: pixels */
     u16 width, height;              /* tiles; four rows of tiles more than the window */
-    int tiles[2];                   /* 0x18: of the two pages */
+    char *tiles[2];                 /* 0x18: of the two pages */
     int map;
     u16 palette;
     u16 unk26;
@@ -133,7 +133,7 @@ typedef struct {
     u16 spriteCount;                /* 0x38: of the last frame */
     u16 iconSpacing;
     ListIcon *icons;
-    int *iconCells;                 /* 0x40 */
+    void **iconCells;                 /* 0x40 */
     void *animationBank;
     void *cellBank;
     int timer, duration;            /* 0x4c: of a scroll by one row */
@@ -196,7 +196,7 @@ extern void Ov005_ScrollTreeListUp(TreeList *list, int time);
 extern void Ov005_ScrollTreeListDown(TreeList *list, int time);
 extern void Ov005_SetTouchCallback(TreeList *list, void (*onTouch)(int id, ScrollBarArea *row));
 extern void Ov005_SetScrollCallback(TreeList *list, int (*onScrolled)(void));
-extern void Ov005_SetTreeListIcons(TreeList *list, int iconsPerRow, int *iconCells,
+extern void Ov005_SetTreeListIcons(TreeList *list, int iconsPerRow, void **iconCells,
     void *animationBank, void *cellBank);
 
 /* The keyboard: a scene of its own, on both screens, that changes a text. */

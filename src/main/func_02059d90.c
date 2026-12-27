@@ -21,7 +21,7 @@ typedef struct {
     Res *res;    /* +0x0c */
 } Owner;
 
-extern void GsMem_Free(void *p);
+extern void GsMem_Free(void *block);
 
 void func_02059d90(Owner *p) {
     if (p->res == 0) return;

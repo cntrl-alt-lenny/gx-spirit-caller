@@ -2,7 +2,7 @@
 
 extern void WaitByLoop(int count);
 extern int OS_ReadOwnerOfLockWord(int addr);
-extern int OS_TryLockCartridge(void *a);
+extern int OS_TryLockCartridge(void *lockId);
 
 typedef struct {
     int field_0;

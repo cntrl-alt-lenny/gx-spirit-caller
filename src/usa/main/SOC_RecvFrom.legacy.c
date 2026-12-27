@@ -3,19 +3,27 @@ typedef struct Address {
     unsigned char family;
     unsigned short port;
     unsigned int addr;
-} Address;
-/* A socket number is the address of its object. */
-extern int SOCLi_ReadFrom(void *self, int a, int b, unsigned short *port, unsigned int *addr, int flags);
+} Address; /* A socket number is the address of its object. */
+extern int SOCLi_ReadFrom(void *socket, int buffer, int size, unsigned short *port,
+        unsigned int *addr,
+    int flags);
+
 int SOC_RecvFrom(int sock, void *buf, int size, int flags, void *from) {
     unsigned short port;
     unsigned int addr;
     int ret;
     Address *dst;
+
     ret = SOCLi_ReadFrom((void *)sock, (int)buf, size, &port, &addr, flags);
-    if (ret < 0) return ret;
+    if (ret < 0) {
+        return ret;
+    }
     dst = from;
-    if (dst == 0) return ret;
+    if (dst == 0) {
+        return ret;
+    }
     dst->port = ((port >> 8) & 0xff) | ((port << 8) & 0xff00);
-    dst->addr = ((addr >> 24) & 0xff) | ((addr >> 8) & 0xff00) | ((addr << 8) & 0xff0000) | ((addr << 24) & 0xff000000);
+    dst->addr = ((addr >> 24) & 0xff) | ((addr >> 8) & 0xff00) | ((addr << 8) & 0xff0000) |
+        ((addr << 24) & 0xff000000);
     return ret;
 }

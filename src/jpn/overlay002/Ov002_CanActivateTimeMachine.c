@@ -26,13 +26,13 @@ typedef struct {
 extern State data_ov002_022ce1a8;
 extern Card data_ov002_022ce7a4[];
 extern int Ov002_CanSpecialSummon(int a);
-extern unsigned int Ov002_FindCard(int id);
+extern unsigned int Ov002_FindCard(int copy);
 extern int Ov002_FindFreeMonsterZone(int arg0);
-extern void *Ov002_GetCardWord(int player, int kind, int extra);
-extern int Card_IsMonster(int x);
-extern int func_ov002_021c3304(int side, int player, int extra);
-extern int Card_IsToon(int unused0);
-extern int Card_IsSpecialSummonOnly(int a);
+extern void *Ov002_GetCardWord(int player, int area, int index);
+extern int Card_IsMonster(int id);
+extern int func_ov002_021c3304(int player, int gravePlayer, int graveIndex);
+extern int Card_IsToon(int id);
+extern int Card_IsSpecialSummonOnly(int card);
 extern int Ov002_HasFaceUpToonWorld(int arg);
 int Ov002_CanActivateTimeMachine(Self *self) {
     int count = 0;

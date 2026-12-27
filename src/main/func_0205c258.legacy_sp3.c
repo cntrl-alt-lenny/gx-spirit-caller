@@ -1,11 +1,11 @@
 #include <runtime/stdio.h>
 
 extern char data_02100b54[], data_02100b64[], data_02100b74[], data_02100b70[];
-extern void Assert_Fail(int a, int b, int c, int d);
+extern void Assert_Fail(int expr, int file, int func, int line);
 extern int func_020aaddc(const char *s);
 extern int func_02057d2c(int a, int b, int c);
-extern int func_02054b9c(int *out);
-extern int func_02057d5c(int a, int b, int c, int len);
+extern int Gs_GetSeconds(int *out);
+extern int func_02057d5c(int ctx, int b, int data, int size);
 extern int func_02057e60(void *, void *, int);
 typedef struct { char pad[0x10]; int timer; } Node;
 int func_0205c258(void *ctx, Node *node, const char *s, int len) {
@@ -21,6 +21,6 @@ int func_0205c258(void *ctx, Node *node, const char *s, int len) {
     if (result != 0) return result;
     result = func_02057e60(ctx, node, 0);
     if (result != 0) return result;
-    node->timer = func_02054b9c(0) + 0x12c;
+    node->timer = Gs_GetSeconds(0) + 0x12c;
     return 0;
 }

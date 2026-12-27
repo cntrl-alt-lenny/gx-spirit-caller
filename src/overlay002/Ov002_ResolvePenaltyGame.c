@@ -7,7 +7,7 @@ struct Ov002Ent {
 };
 
 extern char data_ov002_022d016c[];
-extern void Ov002_AddPlayerEffect(int a, unsigned short b, unsigned short c, int d);
+extern void Ov002_AddPlayerEffect(int player, unsigned short b, unsigned short c, int d);
 
 int Ov002_ResolvePenaltyGame(struct Ov002Ent *p)
 {

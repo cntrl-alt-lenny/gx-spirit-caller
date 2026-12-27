@@ -6,10 +6,10 @@
  *   pop
  */
 
-extern int func_ov002_021f5fac(void *self);
-extern int func_ov002_021f48e0(void *self, void *arg1);
+extern int func_ov002_021f5fac(void *effect);
+extern int Ov002_StartPayLifePoints(void *effect, void *arg1);
 
 int Ov002_StartDarkMagicCurtain(void *self, void *arg1) {
     func_ov002_021f5fac(self);
-    return func_ov002_021f48e0(self, arg1);
+    return Ov002_StartPayLifePoints(self, arg1);
 }

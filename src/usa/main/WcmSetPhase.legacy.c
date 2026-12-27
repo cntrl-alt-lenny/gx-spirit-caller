@@ -6,20 +6,20 @@ extern void WcmKeepAliveAlarm(int x);
 
 extern void *gWcmWork;
 
-void WcmSetPhase(int a0) {
+void WcmSetPhase(int phase) {
     int irq = OS_DisableIrq();
     char *base = (char *)gWcmWork;
 
-    if (*(int *)(base + 0x2000 + 0x260) == 9 && a0 != 9) {
+    if (*(int *)(base + 0x2000 + 0x260) == 9 && phase != 9) {
         func_020933bc(base + 0x22cc);
     }
 
     base = (char *)gWcmWork;
     if (*(int *)(base + 0x2000 + 0x260) != 0xb) {
-        *(int *)(base + 0x2000 + 0x260) = a0;
+        *(int *)(base + 0x2000 + 0x260) = phase;
     }
 
-    if (a0 == 9) {
+    if (phase == 9) {
         base = (char *)gWcmWork;
         OS_SetAlarm(base + 0x22cc, 0x022f5341, (void *)WcmKeepAliveAlarm, 0);
     }

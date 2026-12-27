@@ -6,7 +6,7 @@ struct Global { char pad[0x484]; int count; };
 
 extern struct Global data_ov002_022ce1a8;
 extern struct History data_ov002_022ce4ac[];
-extern int func_ov002_0226ea58(int a, int b);
+extern int Ov002_GetNormalSummonOrSetMask(int player, int copy);
 int Ov002_CanActivateUltimateOffering(struct Node *self) {
  int active;
  int i, count;
@@ -17,7 +17,7 @@ int Ov002_CanActivateUltimateOffering(struct Node *self) {
   count = 0;
   i=0;
   if (i < data_ov002_022cf08c.players[self->owner & 1].handCount) do {
-   if (func_ov002_0226ea58(self->owner, data_ov002_022cf08c.players[self->owner & 1].hand[i].player + (data_ov002_022cf08c.players[self->owner & 1].hand[i].index << 1))) count++;
+   if (Ov002_GetNormalSummonOrSetMask(self->owner, data_ov002_022cf08c.players[self->owner & 1].hand[i].player + (data_ov002_022cf08c.players[self->owner & 1].hand[i].index << 1))) count++;
    i++; } while (i < data_ov002_022cf08c.players[self->owner & 1].handCount);
   if (count != 0) {
    for (i=data_ov002_022ce1a8.count-1; i>=0; i--) {

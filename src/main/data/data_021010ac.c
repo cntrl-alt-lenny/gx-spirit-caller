@@ -1,7 +1,7 @@
 /* data_021010ac (8 bytes, 4-aligned): string constant.
  * "usdone" (6 chars + NUL, zero-padded to 8 bytes (automatic from array
  * size > literal length)).
- * Reader(s): func_0205dba4 (relocs.txt from:0x0205f834 kind:load
+ * Reader(s): Gpi_ProcessSearchOperation (relocs.txt from:0x0205f834 kind:load
  * to:0x021010ac).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x021010ac-0x021010b4.

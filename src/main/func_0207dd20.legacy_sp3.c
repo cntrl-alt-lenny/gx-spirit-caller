@@ -5,8 +5,9 @@ struct V810;
 extern int IsValidArchiveBinary(hdr_0207de6c_t *hdr);
 extern void FS_InitArchive(struct V810 *self);
 extern int func_020aaddc(const char *s);
-extern int FS_RegisterArchiveName(node_t *a0, const char *a1, int a2);
-extern int FS_LoadArchive(Dev *dev, int a1, int a2, int a3, int a4, int a5, void *cb_a, void *cb_b);
+extern int FS_RegisterArchiveName(node_t *archive, const char *name, int length);
+extern int FS_LoadArchive(Dev *archive, int image, int fatOffset, int fatSize, int nameOffset,
+        int nameSize, void *cb_a, void *cb_b);
 extern void FS_ReleaseArchiveName(node_t *n);
 typedef struct { unsigned int magic; int size; } Block;
 typedef struct { unsigned int magic; unsigned short ver, n; unsigned int size; unsigned short offset, count; } Header;

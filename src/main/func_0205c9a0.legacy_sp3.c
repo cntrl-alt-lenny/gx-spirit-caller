@@ -12,12 +12,12 @@ typedef struct Teardown {
 } Teardown;
 typedef struct { char pad[0x434]; Teardown *head; } State;
 typedef struct { State *state; } Context;
-typedef struct { int base; int pad[3]; int kind; int offset; } Item;
+typedef struct { char *base; int pad[3]; int kind; int offset; } Item;
 struct Self02053e58;
-extern void func_02053e58(struct Self02053e58 *self, int idx);
-extern void *DArray_GetItem(char *s, int index);
-extern int DArray_GetCount(void *p);
-extern int func_02056c34(void *p, int a, int b, int c);
+extern void DArray_DeleteItem(struct Self02053e58 *self, int idx);
+extern void *DArray_GetItem(char *array, int index);
+extern int DArray_GetCount(void *array);
+extern int func_02056c34(void *pp, int a, int b, char *src);
 extern void func_0205cab4(void *unused, Teardown *p);
 extern void func_020604a4(int a, ...);
 extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
@@ -49,7 +49,7 @@ void func_0205c9a0(Context *ctx, Teardown *node) {
         item = DArray_GetItem(node->f38, 0);
         if (item->kind < 100)
             func_02056c34(ctx, node->fC, item->kind, item->base + item->offset);
-        func_02053e58((struct Self02053e58 *)node->f38, 0);
+        DArray_DeleteItem((struct Self02053e58 *)node->f38, 0);
     }
     func_0205cab4(ctx, node);
 }

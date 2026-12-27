@@ -6,10 +6,10 @@ typedef struct Ctx_0204bd8c {
 } Ctx_0204bd8c;
 
 extern Ctx_0204bd8c *DwcMatch_GetWork(void);
-extern void func_02062530(int *p);
+extern void Gt2_CloseAllConnections(int *p);
 
 void func_0204bd8c(void) {
     DwcMatch_GetWork()->byte_1a8 = 2;
-    func_02062530(*DwcMatch_GetWork()->field4);
+    Gt2_CloseAllConnections(*DwcMatch_GetWork()->field4);
     DwcMatch_GetWork()->byte_1a8 = 0;
 }

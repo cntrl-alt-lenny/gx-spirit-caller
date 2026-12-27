@@ -1,10 +1,11 @@
+#include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
 
-extern int Card_GetAttackOrUnknown(int unused0);
-extern int Card_IsMonster(int x);
+extern int Card_GetAttackOrUnknown(int id);
+extern int Card_IsMonster(int id);
 extern int func_ov002_021ca360(int arg0, int arg1);
-extern int Ov002_SlotHasEffectValue(int arg0, int arg1, int arg2, int arg3);
-extern void Ov002_AddToCardList(int player, int kind, int idx);
+extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForDamageCondenser(int a, int b, int limitArg) {
     u32 limit = limitArg;
     int player = a & 1;
@@ -18,8 +19,9 @@ void Ov002_ListCardsForDamageCondenser(int a, int b, int limitArg) {
         do {
             id = p->id;
             if (Card_IsMonster(id) != 0 && (u32)Card_GetAttackOrUnknown(id) <= limit && func_ov002_021ca360(a, id) != 0) {
-                if (Ov002_SlotHasEffectValue(a, 11, 0x12a1, p->index * 2 + p->player) == 0)
-                    Ov002_AddToCardList(a, 13, i);
+                if (Ov002_SlotHasEffectValue(a, PLAYER_EFFECTS, 0x12a1, p->index * 2 + p->player)
+                        == 0)
+                    Ov002_AddToCardList(a, DECK, i);
             }
             i++;
             p++;

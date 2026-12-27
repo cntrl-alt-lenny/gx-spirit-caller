@@ -29,9 +29,9 @@ typedef struct {
 extern CardService gCartridgeState;
 extern CardRequest data_021a8380;
 extern char data_021a8a00[];
-extern void func_02094688(const void *src, void *dst, unsigned int n);
-extern void PXI_SetFifoRecvCallback(int a, void *fn);
-extern void CARD_Enable(int a);
+extern void func_02094688(const void *src, void *dst, unsigned int size);
+extern void PXI_SetFifoRecvCallback(int slot, void *value);
+extern void CARD_Enable(int enabled);
 extern void CARDi_TaskThread(void);
 extern void CARDi_OnFifoRecv(int a, int b, int c);
 

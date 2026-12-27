@@ -1,8 +1,8 @@
 /* data_02100878 (4 bytes, 4-aligned): string constant.
  * "0" (1 chars + NUL, zero-padded to 4 bytes (automatic from array size >
  * literal length)).
- * Reader(s): func_0205a18c (relocs.txt from:0x0205a91c kind:load
- * to:0x02100878); func_0205a974 (relocs.txt from:0x0205adf8 kind:load
+ * Reader(s): Gpi_SetProfileTextField (relocs.txt from:0x0205a91c kind:load
+ * to:0x02100878); Gpi_SetProfileNumericField (relocs.txt from:0x0205adf8 kind:load
  * to:0x02100878).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x02100878-0x0210087c.

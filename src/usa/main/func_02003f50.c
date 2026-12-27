@@ -16,7 +16,7 @@ static inline int charWidth(unsigned char *widths, int ch) {
     return (widths[ch >> 1] >> ((ch & 1) << 2)) & 15;
 }
 
-void func_02003f50(Text *ctx, char *text, int a2, int x, int y, int size, void (*draw)(Text *, int, int, int, int, int)) {
+void Text_LayoutSingleByte(Text *ctx, char *text, int a2, int x, int y, int size, void (*draw)(Text *, int, int, int, int, int)) {
     unsigned char *widths;
     char *p;
     char *end;

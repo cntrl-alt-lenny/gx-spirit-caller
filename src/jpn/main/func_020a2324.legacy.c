@@ -7,9 +7,9 @@ extern unsigned char *gMbWork;
 extern unsigned char data_021a9764;
 /* The IRQ primitive returns the saved mask in r0. */
 extern int func_020a3540(void);
-extern void func_020a22a0(void *,void *);
+extern void func_020a22a0(void *out,void *src);
 extern void func_02094688(const void *,void *,int);
-extern int func_020a200c(void *,void *);
+extern int func_020a200c(void *out,void *in);
 extern void func_020a33ec(char *p,Input *in,void *extra);
 extern void func_020a3248(node_020a333c_t *node);
 extern int func_020a5784(void);

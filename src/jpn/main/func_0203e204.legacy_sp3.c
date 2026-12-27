@@ -11,14 +11,14 @@ typedef struct Obj0203e254 {
     unsigned char f_d10;  /* +0xd10 */
 } Obj0203e254;
 
-extern void *func_0203c8b0(int a);
+extern void *DwcAp_GetWorkBlock(int sel);
 extern int   func_0203e148(void *p);
 extern int   func_0203dea0(void *p);
 extern int   func_0203de5c(void *p);
 extern int   func_0203e050(void *p);
 
 int func_0203e204(int a0) {
-    void *raw = func_0203c8b0(0x10);
+    void *raw = DwcAp_GetWorkBlock(0x10);
     Obj0203e254 *obj = (Obj0203e254 *)raw;
     switch (a0) {
     case 0:

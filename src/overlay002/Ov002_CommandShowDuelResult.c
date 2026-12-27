@@ -1,68 +1,58 @@
-#include "game/ov002_duel.h"
-
-struct Ov002Ce950 {
-    unsigned short f_0;
-    unsigned short f_2;
-    unsigned short f_4;
-    unsigned short f_6;
-    char _pad0[0x80c - 8];
-    int f_80c;
-    int f_810;
-};
-extern struct Ov002Ce950 data_ov002_022ce950;
+#include "game/ov002_command.h"
 
 struct Ov002Cd73c {
     char _pad0[4];
-    int f_4;
+    int localPlayer;
     char _pad1[0x228 - 8];
-    int f_228;
+    int result;
 };
 extern struct Ov002Cd73c data_ov002_022cd73c;
 
-extern int func_ov002_0229ade0(int a, int b, int c, int d);
-extern int Ov002_IsScreenCommandBusy(int arg);
+extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+extern int Ov002_IsScreenCommandBusy(int screen);
 
+/* Winner codes 1 and 2 are relative to the console that sent the result. */
 void Ov002_CommandShowDuelResult(void) {
-    int bit15 = (data_ov002_022ce950.f_0 & 0x8000) ? 1 : 0;
-    int turn = data_ov002_022ce950.f_2;
+    int sender = COMMAND_PLAYER;
+    int winner = COMMAND.a;
 
-    if (data_ov002_022ce950.f_810 == 0) {
-        int rawFlag = data_ov002_022cd73c.f_4;
-        int toggled = rawFlag ^ 1;
-        int idx;
+    if (COMMAND_QUEUE.step == 0) {
+        int localPlayer = data_ov002_022cd73c.localPlayer;
+        int remotePlayer = localPlayer ^ 1;
+        int resultPlayer;
 
-        if (bit15 == toggled) {
-            switch (turn) {
+        if (sender == remotePlayer) {
+            switch (winner) {
             case 1:
-                turn = 2;
+                winner = 2;
                 break;
             case 2:
-                turn = 1;
+                winner = 1;
                 break;
             }
-            data_ov002_022cf16c.winner = turn;
-            data_ov002_022cf16c.players[0].result = data_ov002_022ce950.f_4;
-            data_ov002_022cf16c.players[1].result = data_ov002_022ce950.f_6;
+            DUEL.winner = winner;
+            DUEL.players[0].result = COMMAND.b;
+            DUEL.players[1].result = COMMAND.c;
         }
 
         {
-            int tableVal;
-            if (turn == 2) {
-                idx = toggled & 1;
-                tableVal = data_ov002_022cf16c.players[idx].result;
+            int result;
+            if (winner == 2) {
+                resultPlayer = remotePlayer & 1;
+                result = DUEL.players[resultPlayer].result;
             } else {
-                idx = rawFlag & 1;
-                tableVal = data_ov002_022cf16c.players[idx].result;
+                resultPlayer = localPlayer & 1;
+                result = DUEL.players[resultPlayer].result;
             }
-            data_ov002_022cd73c.f_228 = tableVal;
-            func_ov002_0229ade0(2, turn, tableVal, 0);
+            data_ov002_022cd73c.result = result;
+            Ov002_StartScreenCommand(2, winner, result, 0);
         }
 
-        data_ov002_022ce950.f_810 += 1;
+        COMMAND_QUEUE.step += 1;
         return;
     }
 
     if (Ov002_IsScreenCommandBusy(2) == 0) {
-        data_ov002_022ce950.f_80c = 0;
+        COMMAND_QUEUE.active = 0;
     }
 }

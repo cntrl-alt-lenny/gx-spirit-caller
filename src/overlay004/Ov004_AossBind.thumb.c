@@ -1,10 +1,10 @@
 #pragma thumb on
 #include "ov004_aoss.h"
 
-extern int func_0206eea0(int socket, AossSockaddr *address);
+extern int SOC_BindSocket(int socket, AossSockaddr *src);
 
 /* bind. The library takes the length from the address itself. */
 int Ov004_AossBind(int socket, AossSockaddr *address, int length) {
     address->length = length;
-    return func_0206eea0(socket, address);
+    return SOC_BindSocket(socket, address);
 }

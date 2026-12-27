@@ -1,8 +1,8 @@
 struct Buffer { char *data; int size; int used; };
 typedef struct { int status; int pad4; int sock; int result; int pad10[2]; struct Buffer buf; int field24; char queue[4]; } Req;
 extern int func_0205cf10(int *ctx, Req *req);
-extern int func_0205cbb8(int *ctx, Req *req);
-extern int func_0205d15c(int *ctx, Req *req);
+extern int func_0205cbb8(int *ctx, Req *peer);
+extern int func_0205d15c(int *pp, Req *node);
 extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern char data_02100c90[], data_02100b64[];
 int func_0205cb14(int *ctx, Req *req) {

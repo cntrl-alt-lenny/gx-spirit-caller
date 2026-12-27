@@ -4,7 +4,6 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef unsigned long long u64;
-
 typedef struct BaseTen {
     signed char negative;
     u8 unk01;
@@ -17,11 +16,11 @@ extern double func_020aff40(double x, double sign);
 extern double func_020b0044(double x, int exp);
 extern double func_020b0290(double base, double exp);
 extern void __str2dec(BaseTen *d, const char *s, int exp);
-extern int __equals_dec(BaseTen *a, BaseTen *b);
-extern int __less_dec(BaseTen *a, BaseTen *b);
-extern void __minus_dec(BaseTen *out, BaseTen *a, BaseTen *b);
-extern void __num2dec_internal(BaseTen *d, double x);
-extern int __fpclassifyd(double x);
+extern int __equals_dec(BaseTen *left, BaseTen *right);
+extern int __less_dec(BaseTen *left, BaseTen *right);
+extern void __minus_dec(BaseTen *difference, BaseTen *larger, BaseTen *smaller);
+extern void __num2dec_internal(BaseTen *out, double value);
+extern int __fpclassifyd(double value);
 extern double _dadd(double a, double b);
 extern double _dflt(int x);
 extern double _dfltu(unsigned int x);
@@ -29,7 +28,6 @@ extern double _dmul(double a, double b);
 extern double _dsub(double a, double b);
 extern double _f2d(float x);
 extern double _ddiv(double a, double b);
-
 extern float data_02102754;
 extern double data_02102a28[]; /* 1e1..1e8 */
 extern char data_02102b3c[];
@@ -46,24 +44,23 @@ double __dec2num(BaseTen *d) {
     if (d->used == 0) {
         return func_020aff40(0.0, d->negative == 0 ? 1.0 : -1.0);
     }
-
     switch (d->digitBytes[0]) {
     case '0':
         return func_020aff40(0.0, d->negative == 0 ? 1.0 : -1.0);
     case 'I':
         return func_020aff40(_f2d(data_02102754), d->negative == 0 ? 1.0 : -1.0);
-    case 'N': {
-        double result;
-        u64 *bits = (u64 *)&result;
-        *bits = 0x7ff0000000000000ULL;
-        if (d->negative) {
-            *bits |= 0x8000000000000000ULL;
-        }
-        *bits |= 0x0008000000000000ULL;
-        return result;
-    }
-    }
+        case 'N': {
+            double result;
+            u64 *bits = (u64 *)& result;
 
+            *bits = 0x7ff0000000000000ULL;
+            if (d->negative) {
+                *bits |= 0x8000000000000000ULL;
+            }
+            *bits |= 0x0008000000000000ULL;
+            return result;
+        }
+    }
     {
         BaseTen dec = *d;
         u8 *i = dec.digitBytes;
@@ -76,18 +73,16 @@ double __dec2num(BaseTen *d) {
         }
         dec.power10 += dec.used - 1;
         exponent = dec.power10;
-
         {
             BaseTen max;
+
             __str2dec(&max, data_02102b3c, 0x134);
             if (__less_dec(&max, &dec)) {
                 return func_020aff40(_f2d(data_02102754), d->negative == 0 ? 1.0 : -1.0);
             }
         }
-
         i = dec.digitBytes;
         guess = _dfltu(*i++);
-
         while (i < end) {
             u32 value = 0;
             int j;
@@ -109,7 +104,6 @@ double __dec2num(BaseTen *d) {
             guess = sum;
             exponent -= count;
         }
-
         if (exponent < 0) {
             DivideBy(&guess, func_020b0290(5.0, _dflt(-exponent)));
         } else {
@@ -117,13 +111,12 @@ double __dec2num(BaseTen *d) {
         }
         guess = func_020b0044(guess, exponent);
         if (__fpclassifyd(guess) == 2) {
-            *(u64 *)&guess = 0x7fefffffffffffffULL;
+            *(u64 *)& guess = 0x7fefffffffffffffULL;
         }
-
         {
             BaseTen low, high, lowDiff, highDiff;
             double next;
-            u64 *bits = (u64 *)&next;
+            u64 *bits = (u64 *)& next;
             int guessedLow = 0;
 
             __num2dec_internal(&low, guess);
@@ -132,22 +125,22 @@ double __dec2num(BaseTen *d) {
                     guessedLow = 1;
                 }
                 next = guess;
-
                 while (1) {
                     if (guessedLow) {
-                        ++*bits;
+                        ++* bits;
                         switch (__fpclassifyd(next)) {
                         case 2:
                             goto done;
                         }
                     } else {
-                        --*bits;
+                        --* bits;
                     }
                     __num2dec_internal(&high, next);
                     if (guessedLow && !__less_dec(&high, &dec)) {
                         /* low and high now bracket the decimal */
                     } else if (!guessedLow && !__less_dec(&dec, &high)) {
                         double swap;
+
                         lowDiff = low;
                         low = high;
                         high = lowDiff;
@@ -159,11 +152,10 @@ double __dec2num(BaseTen *d) {
                         guess = next;
                         continue;
                     }
-
                     __minus_dec(&lowDiff, &dec, &low);
                     __minus_dec(&highDiff, &high, &dec);
                     if (__equals_dec(&lowDiff, &highDiff)) {
-                        if (*(u64 *)&guess & 1) {
+                        if (*(u64 *)& guess & 1) {
                             guess = next;
                         }
                     } else if (!__less_dec(&lowDiff, &highDiff)) {
@@ -173,7 +165,6 @@ double __dec2num(BaseTen *d) {
                 }
             }
         }
-
     done:
         if (dec.negative) {
             guess = _dsub(0.0, guess);

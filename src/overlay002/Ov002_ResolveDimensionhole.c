@@ -1,3 +1,4 @@
+#include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
 
 struct Self { u16 id; u16 side:1, pad:11, mode:2, rest:2; char gap[16]; unsigned int value; };
@@ -7,16 +8,16 @@ struct node;
 extern struct { char pad[0x5a8]; int state; } data_ov002_022ce288;
 extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
 extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
-extern int func_ov002_0225764c(int arg0, int arg1, int arg2);
-extern int Ov002_RemoveSlotAndKeepEffects(void *self, int side, int slot, int mask);
-extern int Card_IsToken(int unused0);
-extern int Ov002_GetSlotController(int side, int slot, int mode);
+extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
+extern int Ov002_RemoveSlotAndKeepEffects(void *self, int side, int index, int flags);
+extern int Card_IsToken(int id);
+extern int Ov002_GetSlotController(int self, int idx, int mode);
 extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
-extern unsigned int Ov002_FindCard(int idx);
+extern unsigned int Ov002_FindCard(int copy);
 extern void Ov002_QueueMoveCopyToSlotWithEffects(int a0,int a1,int a2,int a3,int a4,int a5,int a6);
-extern int Card_IsMonster(int x);
+extern int Card_IsMonster(int id);
 extern int Ov002_DestroySlotByCardId(int arg0,int arg1,int arg2,int arg3);
-extern void Ov002_QueueSetSlotFlag(int arg0,int arg1,int arg2,int arg3);
+extern void Ov002_QueueSetSlotFlag(int player,int slot,int bit,int enabled);
 int Ov002_ResolveDimensionhole(struct Self *self) {
  int lo, hi;
  unsigned int raw;
@@ -26,7 +27,7 @@ int Ov002_ResolveDimensionhole(struct Self *self) {
    raw=Ov002_GetTargetSlot((struct node *)self,0);
    lo=(u8)raw;
    hi=(u8)((u16)raw >> 8);
-   if (func_ov002_0225764c((int)self,lo,hi)) {
+   if (Ov002_EffectStillFitsSlot((int)self,lo,hi)) {
     Ov002Slot *rows = data_ov002_022cf16c.players[lo&1].slots;
     int level=rows[hi].card.index*2+rows[hi].card.player;
     if (!Ov002_RemoveSlotAndKeepEffects(self,lo,hi,0x40)) return 0;
@@ -54,7 +55,7 @@ int Ov002_ResolveDimensionhole(struct Self *self) {
      u8 low=flags&15;
      side=(flags>>1)&1;
      { int bit=(flags>>2)&1;
-      Ov002_QueueMoveCopyToSlotWithEffects(lo,15,number,low&1,high,side,bit);
+      Ov002_QueueMoveCopyToSlotWithEffects(lo,REMOVED,number,low&1,high,side,bit);
      }
      return 0x7f;
     }

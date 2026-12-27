@@ -75,7 +75,7 @@ typedef struct {
     AnimationBank *animationBank;
     CellBank *cellBank;
     CellAnimation whirl;                /* 0x884 */
-    int menuCells[2][2];                /* 0x8d8: [choice][CELL_] */
+    void *menuCells[2][2];                /* 0x8d8: [choice][CELL_] */
     int gameText[15];                   /* 0x8e8: the texts, first their language */
     int scroll[8][2];                   /* 0x924: x and y in pixels, sent by Ov018_VBlank */
     u16 menuColours[16];                /* 0x964 */
@@ -271,7 +271,7 @@ void Ov018_BlinkColours(u16 *dest) {
 }
 
 /* Appends the sprites of one cell to a list and returns their number. */
-int Ov018_AddCellSprites(SpriteManager *manager, Sprite **out, int cell, int x, int y) {
+int Ov018_AddCellSprites(SpriteManager *manager, Sprite **out, const void *cell, int x, int y) {
     int position[2];
     int free = NNS_G2dGetOamManagerOamCapacity(manager);
     int count;

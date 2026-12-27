@@ -1,31 +1,60 @@
-extern int func_ov002_021be1f8(int, int, int);
-extern int Ov002_SlotHasEffect(int, int, int);
-extern int Ov002_CountActiveCards(int);
-extern int Ov002_IsCardActiveAt(int, int, int);
-extern int func_ov002_021b3f74(int, int, int, int);
-extern int func_ov002_021b306c(int, int, int);
-extern int func_ov002_021b34bc(int, int);
-extern int Ov002_IsUnaffectedBySpell(int, int, int);
-extern char data_ov002_022cf0c8[];
+#include "../game/ov002_battle.h"
+#include "game/card_ids.h"
 
-int Ov002_CanDeclineAttackReplay(int a, int b) {
-    int other;
-    if (func_ov002_021be1f8(a, b, 0) == 0) return 1;
-    if (Ov002_SlotHasEffect(a, 0xb, 0x15ff) != 0) return 0;
-    if (Ov002_SlotHasEffect(a, 0xb, 0x14a6) != 0) return 0;
-    if (Ov002_SlotHasEffect(a, 0xb, 0x1669) != 0) return 0;
-    if (Ov002_CountActiveCards(0x1443) != 0) return 0;
-    if (Ov002_IsCardActiveAt(a, b, 0x16bf) != 0) return 0;
-    if (Ov002_IsCardActiveAt(a, b, 0x1a79) != 0) {
-        if (*(int *)(data_ov002_022cf0c8 + (a & 1) * 0x868 + b * 0x14) != 0) return 0;
+extern int func_ov002_021be1f8(int player, int slot, int mode); /* Has a legal attack. */
+extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
+extern int Ov002_CountActiveCards(int id);
+extern int Ov002_IsCardActiveAt(int player, int slot, int id);
+extern int Ov002_SlotHasEffectKind(int player, int slot, int effectId, int kind);
+extern int Ov002_CountEffectiveSlotLinksById(int player, int slot, int sourceId);
+extern int Ov002_CountFaceUpMonstersLinkedToId(int player, int sourceId);
+extern int Ov002_IsUnaffectedBySpell(int player, int slot, int mode);
+
+/* Whether to allow backing out when choosing a new attack target. */
+int Ov002_CanDeclineAttackReplay(int player, int slot) {
+    int opponent;
+
+    if (func_ov002_021be1f8(player, slot, 0) == 0) {
+        return 1;
     }
-    if (func_ov002_021b3f74(a, b, 0x16cb, 4) != 0) return 0;
-    other = 1 - a;
-    if (Ov002_SlotHasEffect(other, 0xb, 0x177a) != 0) return 0;
-    if (func_ov002_021b306c(a, b, 0x1561) != 0) return 0;
-    if (func_ov002_021b306c(a, b, 0x1852) != 0) return 0;
-    if (func_ov002_021b34bc(other, 0x1318) != 0) {
-        if (Ov002_IsUnaffectedBySpell(a, b, 1) == 0) return 0;
+    if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, DIFFUSION_WAVE_MOTION) != 0) {
+        return 0;
+    }
+    if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, AMAZONESS_ARCHERS) != 0) {
+        return 0;
+    }
+    if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, STAUNCH_DEFENDER) != 0) {
+        return 0;
+    }
+    if (Ov002_CountActiveCards(0x1443) != 0) {
+        return 0;
+    }
+    if (Ov002_IsCardActiveAt(player, slot, BERSERK_GORILLA) != 0) {
+        return 0;
+    }
+    if (Ov002_IsCardActiveAt(player, slot, ULTIMATE_TYRANNO) != 0) {
+        if (DUEL.players[player & 1].slots[slot].counter != 0) {
+            return 0;
+        }
+    }
+    if (Ov002_SlotHasEffectKind(player, slot, BLACK_LUSTER_SOLDIER_ENVOY_OF_THE_BEGINNING, 4) != 0) {
+        return 0;
+    }
+
+    opponent = 1 - player;
+    if (Ov002_SlotHasEffect(opponent, PLAYER_EFFECTS, EARTHBOUND_SPIRITS_INVITATION) != 0) {
+        return 0;
+    }
+    if (Ov002_CountEffectiveSlotLinksById(player, slot, TOON_DEFENSE) != 0) {
+        return 0;
+    }
+    if (Ov002_CountEffectiveSlotLinksById(player, slot, ASTRAL_BARRIER) != 0) {
+        return 0;
+    }
+    if (Ov002_CountFaceUpMonstersLinkedToId(opponent, RING_OF_MAGNETISM) != 0) {
+        if (Ov002_IsUnaffectedBySpell(player, slot, 1) == 0) {
+            return 0;
+        }
     }
     return 1;
 }

@@ -348,11 +348,11 @@ extern int Ov016_AddDialogSprites(Dialog *dialog);
 /* The Wi-Fi library. */
 typedef struct DWCUserData DWCUserData;
 extern DWCUserData data_02105b70;           /* the player */
-extern u64 DWC_CreateFriendKey(DWCUserData *userData);  /* the player's own code, or 0 */
+extern u64 DWC_CreateFriendKey(DWCUserData *self);  /* the player's own code, or 0 */
 extern int DWC_CheckValidConsole(DWCUserData *userData);
-extern int DWC_CheckFriendKey(DWCUserData *userData, u64 code);
-extern void DWC_CreateFriendKeyToken(Friend *friend, u64 code);     /* starts a record */
-extern u64 DWC_GetFriendKey(Friend *friend);
+extern int DWC_CheckFriendKey(DWCUserData *userData, u64 key);
+extern void DWC_CreateFriendKeyToken(Friend *self, u64 key);     /* starts a record */
+extern u64 DWC_GetFriendKey(const void *friendData);
 
 extern int Save_ReadFriends(Friend *friends);  /* loads the friends */
 extern int Save_WriteFriends(Friend *friends);  /* saves them */

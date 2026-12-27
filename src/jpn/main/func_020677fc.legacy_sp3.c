@@ -1,4 +1,4 @@
-extern unsigned char func_02067844(void *obj, unsigned char val);
+extern unsigned char func_02067844(void *obj, unsigned char input);
 
 void func_020677fc(void *obj, unsigned char *buf, int count) {
     int i;

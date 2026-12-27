@@ -8,8 +8,8 @@ typedef struct {
     unsigned short pad15 : 1;
 } S021ff3bc;
 extern int Ov002_CanRemoveFromGrave(int arg0, int arg1);
-extern int Ov002_CountInGrave(int player, int code);
-extern int func_ov002_021ff2cc(S021ff3bc *p, int unused1);
+extern int Ov002_CountInGrave(int side, unsigned int id);
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(S021ff3bc *effect, int unused1);
 extern char data_ov002_022cf09c[];
 int Ov002_CanActivateHEROFlash(S021ff3bc *self, int arg1) {
     if (self->kind != 0x23) {
@@ -20,5 +20,5 @@ int Ov002_CanActivateHEROFlash(S021ff3bc *self, int arg1) {
         if (Ov002_CountInGrave(self->bit0, 0x1a12) == 0) return 0;
     }
     if (*(int *)(data_ov002_022cf09c + (self->bit0 & 1) * 0x868) == 0) return 0;
-    return func_ov002_021ff2cc(self, arg1);
+    return Ov002_CanActivateSpecialSummonWithFreeZone(self, arg1);
 }

@@ -1,3 +1,5 @@
+#include "game/card_ids.h"
+
 typedef unsigned short u16;
 typedef struct {
     u16 id;
@@ -9,7 +11,7 @@ typedef struct {
     u16 pad[4];
     u16 value;
 } Card;
-extern int Card_HasGenre(void *arg0, int arg1);
+extern int Card_HasGenre(int card, int genre);
 int func_ov002_021b8718(Card *p) {
     if (Card_HasGenre(p->id, 3)) {
         switch (p->id) {
@@ -53,7 +55,7 @@ int func_ov002_021b8718(Card *p) {
         case 0x1612:
         case 0x190a:
         case 0x197d:
-        case 0x1a0c:
+        case CLOCK_TOWER_PRISON:
         case 0x1a28:
         case 0x1a61:
         case 0x1a9f:

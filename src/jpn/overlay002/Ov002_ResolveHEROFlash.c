@@ -6,16 +6,16 @@ typedef struct {
     u16 pad : 15;
 } Obj;
 
-extern int func_ov002_02217f78(Obj *o);
-extern int Ov002_GetSlotCardId(int a, int b);
-extern int Card_IsElementalHero(int a);
+extern int Ov002_ResolveSummonDeckChoiceByPosition(Obj *effect);
+extern int Ov002_GetSlotCardId(int player, int slot);
+extern int Card_IsElementalHero(int id);
 extern int Ov002_IsNormalMonsterInSlot(int a, int b);
 extern int func_ov002_021d5918(Obj *o, int a, int b, unsigned short c,
                                unsigned short d, unsigned short e);
 
 int Ov002_ResolveHEROFlash(Obj *o)
 {
-    int r = func_ov002_02217f78(o);
+    int r = Ov002_ResolveSummonDeckChoiceByPosition(o);
     int i;
     if (r == 0) {
         for (i = 0; i <= 4; i++) {

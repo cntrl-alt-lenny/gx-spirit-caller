@@ -5,11 +5,12 @@ typedef struct {
 } Result0201a824;
 
 extern void *GetSystemWork(void);
-extern Result0201a824 *Duelist_GetState(int);
+extern Result0201a824 *Duelist_GetState(int duelist);
 
 int ReferenceRoom_IsOpen(void) {
-    Result0201a824 *p;
+    Result0201a824 *duelist;
+
     GetSystemWork();
-    p = Duelist_GetState(0x1b);
-    return p->byte0 == 0;
+    duelist = Duelist_GetState(0x1b);
+    return duelist->byte0 == 0;
 }

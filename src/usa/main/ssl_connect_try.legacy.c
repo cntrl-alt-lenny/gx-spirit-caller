@@ -1,17 +1,3 @@
-/* ssl_connect_try: state-machine step gated on parse_record(a)'s
- * result -- 9 means immediate success (return 1), 4 skips the retry
- * loop, otherwise retries parse_record while target->field_31==0.
- * Once out of the loop, branches on target->field_31: nonzero runs a
- * short cleanup+finalize path, zero runs a longer setup path
- * (including a conditional cache_session call gated on
- * target->field_30). Both paths converge on setting
- * target->field_455=8 and returning 0, unless mustget_change_cipher_spec_and_finished(a)
- * signals nonzero along the way (early return 1).
- *
- * legacy (sp2p3) routing: every exit is a separate pop{regs}+bx lr
- * (2-step, Style A) in the .s, not a fused pop{regs,pc}.
- */
-
 typedef struct {
     char pad_00[0x30];
     unsigned char field_30;
@@ -30,12 +16,12 @@ typedef struct {
 
 extern int send_client_hello(Obj_02074cdc_t *a);
 extern int parse_record(Obj_02074cdc_t *a);
-extern void create_key_block(Target_t *t);
-extern int mustget_change_cipher_spec_and_finished(Obj_02074cdc_t *a);
+extern void create_key_block(Target_t *self);
+extern int mustget_change_cipher_spec_and_finished(Obj_02074cdc_t *context);
 extern void send_change_cipher_spec_and_finished(Obj_02074cdc_t *a);
-extern void send_client_key_exchange(Obj_02074cdc_t *a);
-extern void create_master_secret(Target_t *t);
-extern void cache_session(Target_t *t, int field_1c, unsigned short field_18);
+extern void send_client_key_exchange(Obj_02074cdc_t *conn);
+extern void create_master_secret(Target_t *ctx);
+extern void cache_session(Target_t *t, int key, unsigned short port);
 
 int ssl_connect_try(Obj_02074cdc_t *a) {
     Target_t *t = a->target;

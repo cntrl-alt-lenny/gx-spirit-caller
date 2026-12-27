@@ -1,7 +1,7 @@
-extern int vsscanf(int a0, int a1, void *args);
+extern int vsscanf(int src, int format, void *args);
 
-int sscanf(int a0, int a1, ...) {
-    unsigned int addr = ((unsigned int)&a1 & ~3) + sizeof(a1);
+int sscanf(int src, int format, ...) {
+    unsigned int addr = ((unsigned int)&format & ~3) + sizeof(format);
     void *args = (void *)addr;
-    return vsscanf(a0, a1, args);
+    return vsscanf(src, format, args);
 }

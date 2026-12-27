@@ -1,6 +1,6 @@
 #include "game/ov009_core.h"
 
-extern int Card_GetName(int card);                 /* its name */
+extern char *Card_GetName(int id);                 /* its name */
 
 /* The text has tiles 0x168 and up in palette 7, the border tiles 0x15e to 0x166 in palette 8. */
 #define DIALOG_COLUMNS 28

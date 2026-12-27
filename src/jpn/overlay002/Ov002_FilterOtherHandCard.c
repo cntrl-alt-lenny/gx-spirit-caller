@@ -1,0 +1,9 @@
+#include "../game/ov002_turn.h"
+#include "../game/ov002_battle.h"
+
+int Ov002_FilterOtherHandCard(int player, int area) {
+    if (player != DUEL.requestPlayer && area == HAND) {
+        return PICK_TARGET_MASK;
+    }
+    return 0;
+}

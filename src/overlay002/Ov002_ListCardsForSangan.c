@@ -1,3 +1,5 @@
+#include "game/ov002_areas.h"
+
 typedef unsigned int u32;
 
 extern char data_ov002_022cf16c[];
@@ -5,8 +7,8 @@ extern u32 data_ov002_022cf17c[];
 
 extern int Card_IsMonster(u32 id);
 extern int Card_GetAttackOrUnknown(u32 id);
-extern int Ov002_SlotHasEffectValue(u32 a, u32 b, u32 c, u32 d);
-extern void Ov002_AddToCardList(u32 a, u32 b, u32 c);
+extern int Ov002_SlotHasEffectValue(u32 side, u32 slot, u32 effectId, u32 value);
+extern void Ov002_AddToCardList(u32 player, u32 area, u32 sourceIndex);
 
 typedef struct {
     u32 id : 13;
@@ -31,8 +33,8 @@ void Ov002_ListCardsForSangan(int sideArg, int unused1, int unused2)
     e = (Ent *)(base + 0x260);
     do {
         if (Card_IsMonster(e->id) != 0 && Card_GetAttackOrUnknown(e->id) <= 0x5dc) {
-            if (Ov002_SlotHasEffectValue(side, 0xb, 0x12a1, e->hi * 2 + e->bit) == 0) {
-                Ov002_AddToCardList(side, 0xd, i);
+            if (Ov002_SlotHasEffectValue(side, PLAYER_EFFECTS, 0x12a1, e->hi * 2 + e->bit) == 0) {
+                Ov002_AddToCardList(side, DECK, i);
             }
         }
         i++;

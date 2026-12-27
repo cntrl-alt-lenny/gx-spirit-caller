@@ -8,7 +8,7 @@ typedef struct {
 
 extern char data_ov002_022cf08c[];
 extern char data_ov002_022cf09c[];
-extern u32 Card_GetType(u32 a);
+extern u32 Card_GetType(u32 id);
 
 s32 func_ov002_021ba574(u32 a, u32 b)
 {

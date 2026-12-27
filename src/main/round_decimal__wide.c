@@ -9,14 +9,17 @@ void round_decimal__wide(BaseTen *value, int n) {
     signed char *base, *p, *end;
     signed char digit;
     int carry;
+
     if (n < 0) {
-reset_to_zero:
+    reset_to_zero:
         value->power10 = 0;
         value->used = 1;
         value->digitBytes[0] = '0';
         return;
     }
-    if (n >= value->used) return;
+    if (n >= value->used) {
+        return;
+    }
     base = value->digitBytes;
     p = base + n + 1;
     digit = *--p - '0';
@@ -25,8 +28,11 @@ reset_to_zero:
         do {
             --end;
         } while (end > p && *end == '0');
-        if (end == p) carry = p[-1] & 1;
-        else carry = 1;
+        if (end == p) {
+            carry = p[-1] & 1;
+        } else {
+            carry = 1;
+        }
     } else {
         carry = digit > 5;
     }
@@ -47,6 +53,8 @@ reset_to_zero:
         return;
     }
     /* Both zero-result paths share the reset and return. */
-    if (n == 0) goto reset_to_zero;
+    if (n == 0) {
+        goto reset_to_zero;
+    }
     value->used = n;
 }

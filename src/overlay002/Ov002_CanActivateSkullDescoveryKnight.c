@@ -9,7 +9,7 @@
  *     ldmia sp!, {r3, pc}
  */
 
-extern int Ov002_CountActiveCards(int magic);
+extern int Ov002_CountActiveCards(int id);
 
 int Ov002_CanActivateSkullDescoveryKnight(void) {
     return Ov002_CountActiveCards(0x13f2) == 0;

@@ -2,7 +2,7 @@
  * returns 0 when all three guards pass AND arg1<=4. */
 extern char data_ov002_022cf1a4[];
 extern char data_ov002_022cf1ac[];
-extern int Ov002_GetSlotCardId(int self, int arg1);
+extern int Ov002_GetSlotCardId(int player, int slot);
 
 int func_ov002_021c2330(int self, int arg1, int unused2) {
     int off = (self & 1) * 0x868;

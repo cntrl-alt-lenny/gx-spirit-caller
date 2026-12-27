@@ -1,3 +1,3 @@
-/* Does nothing: called by func_0204717c. */
+/* Does nothing: called by Dwc_UpdateSession. */
 void func_02046714(void) {
 }

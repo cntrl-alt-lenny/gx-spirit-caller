@@ -1,5 +1,3 @@
-/* WCM_SetRecvDCFCallback: IRQ-bracketed store of arg to data_021a07b0[+0x28]. */
-
 #include <nitro/os_irq.h>
 
 typedef struct {
@@ -9,8 +7,8 @@ typedef struct {
 
 extern state_021a0890_t data_021a07b0;
 
-void WCM_SetRecvDCFCallback(int arg) {
+void WCM_SetRecvDCFCallback(int callback) {
     int saved = OS_DisableIrq();
-    data_021a07b0.f_28 = arg;
+    data_021a07b0.f_28 = callback;
     OS_RestoreIrq(saved);
 }

@@ -9,9 +9,10 @@ struct F02244a50 {
     } f14;
 };
 
-extern void func_ov002_0223db04(struct F02244a50 *self, unsigned int bit9, unsigned int tag4);
+extern void Ov002_StoreFieldTargetCopy(struct F02244a50 *self, unsigned int side,
+        unsigned int slot);
 
 int Ov002_ChooseInfernoRecklessSummon(struct F02244a50 *self) {
-    func_ov002_0223db04(self, self->f14.bit9, self->f14.tag4);
+    Ov002_StoreFieldTargetCopy(self, self->f14.bit9, self->f14.tag4);
     return 1;
 }

@@ -14,7 +14,7 @@ struct Ov002Self {
 };
 extern int gOv002_Battle[];
 
-extern int func_ov002_021b34f4(int row_sel, int col_idx, int lo_want, int hi_want);
+extern int Ov002_GetSlotLinkKind(int player, int slot, int sourcePlayer, int sourceSlot);
 extern int func_ov002_021d5a08(struct Ov002Self *arg0, int arg1,
                                int arg2, u16 arg3, u16 arg4, u16 arg5);
 int Ov002_ResolveMirrorWall(struct Ov002Self *self) {
@@ -24,7 +24,7 @@ int Ov002_ResolveMirrorWall(struct Ov002Self *self) {
     if (self->flag) return 0;
     slot = &data_ov002_022cf16c.players[self->side & 1].slots[self->index].card;
     if (self->value != slot->player + (slot->index << 1)) return 0;
-    if ((u16)(self->kind + 0xffee) <= 2 && row != self->side && !func_ov002_021b34f4(row, col, self->side, self->index)) {
+    if ((u16)(self->kind + 0xffee) <= 2 && row != self->side && !Ov002_GetSlotLinkKind(row, col, self->side, self->index)) {
         func_ov002_021d5a08(self, row, col, (u16)((u8)self->side | ((u8)self->index << 8)), 7, 0);
     }
     return 0;

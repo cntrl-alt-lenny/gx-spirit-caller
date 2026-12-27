@@ -1,8 +1,15 @@
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
-typedef struct Container { void *head; void *f04; } Container;
-typedef struct Node { struct Node *next; } Node;
+typedef struct Container {
+    void *head;
+    void *f04;
+} Container;
+
+typedef struct Node {
+    struct Node *next;
+} Node;
+
 typedef struct Child {
     char pad[0x100];
     int f100;
@@ -11,6 +18,7 @@ typedef struct Child {
     char pad10a[2];
     Container f10c;
 } Child;
+
 typedef struct Object {
     char pad[0x64];
     Child *f64;
@@ -20,9 +28,14 @@ typedef struct Object {
     char f72;
     signed char f73;
 } Object;
-typedef struct Callbacks { char pad[0x1c]; void (*free)(void *); } Callbacks;
+
+typedef struct Callbacks {
+    char pad[0x1c];
+    void (*free)(void *);
+} Callbacks;
+
 extern Callbacks *data_0219ecd8;
-extern void SOCLi_FreeCommandPipe(void *a0);
+extern void SOCLi_FreeCommandPipe(void *pipe);
 extern int func_0206e550(int arg);
 extern int func_0206e4ec(int arg);
 
@@ -32,12 +45,17 @@ void SOCLi_CleanupSocket(Object *p) {
     Node *node;
     Node *next;
     int saved;
-    if (p == 0) return;
+
+    if (p == 0) {
+        return;
+    }
     p->f70 = 0;
     mode = p->f73;
     flag = 1;
     if (mode != 0) {
-        if (mode != 4) flag = 0;
+        if (mode != 4) {
+            flag = 0;
+        }
     }
     if (flag != 0) {
         SOCLi_FreeCommandPipe(p->f68);

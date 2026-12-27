@@ -1,0 +1,8 @@
+/* Chapter 45 keeps the initial check but sets no script. */
+#include "../game/system_work.h"
+
+void Story_HandleChapter45(StoryRequest *event) {
+    if (SAVED_SYSTEM()->unk8d8 == 0) {
+        return;
+    }
+}

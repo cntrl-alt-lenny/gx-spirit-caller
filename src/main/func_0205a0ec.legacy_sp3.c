@@ -3,8 +3,8 @@ typedef struct {
     int f_198;
 } obj_t;
 
-extern int Gpi_AppendString(void *ctx, void *buf, char *s);
-extern int Gpi_AppendInt(void *self, void *buf, int value);
+extern int Gpi_AppendString(void *context, void *buffer, char *text);
+extern int Gpi_AppendInt(void *context, void *dst, int value);
 
 extern char data_02100790[];
 extern char data_021007a8[];

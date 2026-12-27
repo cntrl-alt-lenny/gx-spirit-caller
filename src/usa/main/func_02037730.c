@@ -15,8 +15,8 @@ typedef struct {
 } Manager;
 extern Manager gSound;
 extern Node *data_0219b264[];
-extern void func_020361fc(struct S0203624c *p, int v);
-extern Node *func_020373c4(int a, int b, int c, int d, int e);
+extern void Sound_StopLinkedEntries(struct S0203624c *p, int v);
+extern Node *func_020373c4(int id, int flags, int value, int fade, int options);
 Node *func_02037730(int a, int b, int c, int d, int e, int f) {
     int flags;
     Node *q;
@@ -30,7 +30,7 @@ Node *func_02037730(int a, int b, int c, int d, int e, int f) {
     if (gSound.current >= 0) {
         q = data_0219b264[gSound.current];
         if ((q->flags & 0x200) && q->f5c != 0) {
-            func_020361fc(q->f5c, -1);
+            Sound_StopLinkedEntries(q->f5c, -1);
             q->f5c = 0;
         }
     }

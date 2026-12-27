@@ -7,23 +7,23 @@ struct Counters {
 extern char *GetSystemWork(void);
 
 void func_0201a32c(int n) {
-    char *w = GetSystemWork();
+    char *system = GetSystemWork();
     unsigned int v;
 
-    v = ((struct Counters *)(w + 0x8e4))->hi + n;
+    v = ((struct Counters *)(system + 0x8e4))->hi + n;
     if (v > 255) {
-        ((struct Counters *)(w + 0x8e4))->hi = 255;
+        ((struct Counters *)(system + 0x8e4))->hi = 255;
     } else {
-        ((struct Counters *)(w + 0x8e4))->hi = v;
+        ((struct Counters *)(system + 0x8e4))->hi = v;
     }
 
     if (n >= 10) {
         n = 15;
     }
-    v = ((struct Counters *)(w + 0x8e4))->mid + n;
+    v = ((struct Counters *)(system + 0x8e4))->mid + n;
     if (v > 255) {
-        ((struct Counters *)(w + 0x8e4))->mid = 255;
+        ((struct Counters *)(system + 0x8e4))->mid = 255;
     } else {
-        ((struct Counters *)(w + 0x8e4))->mid = v;
+        ((struct Counters *)(system + 0x8e4))->mid = v;
     }
 }

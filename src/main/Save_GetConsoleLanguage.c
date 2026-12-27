@@ -1,37 +1,28 @@
-/* Save_GetConsoleLanguage: fill a 0x50-byte stack buffer via OS_GetOwnerInfo, then
- * branch on gSharedState's mode field (+0x34). When mode==2, dispatch on
- * buf[0] via a dense switch (0,2-5 explicit; 1 falls under default along
- * with the out-of-range values) that remaps case2<->case3's return values;
- * otherwise a simple buf[0]==0 check.
- */
-typedef struct {
-    char _pad_034[0x34];
-    int  mode;      /* +0x34 */
-} state_021040ac_t;
+#include "game/scene2d.h"
 
-extern state_021040ac_t gSharedState;
+/* The European version swaps the console codes for French and German. */
 extern void OS_GetOwnerInfo(void *out);
 
 int Save_GetConsoleLanguage(void) {
-    unsigned char buf[0x50];
+    unsigned char owner[0x50];
 
-    OS_GetOwnerInfo(buf);
-    if (gSharedState.mode == 2) {
-        switch (buf[0]) {
-        case 2: return 3;
-        case 3: return 2;
-        case 4: return 4;
-        case 5: return 5;
-        case 0: return 0;
-        default: goto return_one;
+    OS_GetOwnerInfo(owner);
+    if (gSharedState.version == 2) {
+        switch (owner[0]) {
+        case 2: return LANGUAGE_FRENCH;
+        case 3: return LANGUAGE_GERMAN;
+        case 4: return LANGUAGE_ITALIAN;
+        case 5: return LANGUAGE_SPANISH;
+        case 0: return LANGUAGE_JAPANESE;
+        default: goto english;
         }
     }
 
-    switch (buf[0]) {
-    case 0: return 0;
-    default: goto return_one;
+    switch (owner[0]) {
+    case 0: return LANGUAGE_JAPANESE;
+    default: goto english;
     }
 
-return_one:
-    return 1;
+english:
+    return LANGUAGE_ENGLISH;
 }

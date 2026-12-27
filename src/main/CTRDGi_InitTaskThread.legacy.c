@@ -7,7 +7,7 @@
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
-extern void CTRDGi_InitTaskInfo(void *a);
+extern void CTRDGi_InitTaskInfo(void *task);
 extern void CTRDGi_TaskThread(void *ctx);
 extern void *data_021a9b08;
 extern char data_021a9b0c[];

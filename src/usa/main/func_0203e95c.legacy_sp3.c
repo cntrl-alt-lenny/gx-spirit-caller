@@ -1,18 +1,18 @@
 /* func_0203e95c: sp3-tier (no r3-spill, sub sp,#4, pop{regs,pc}
  * single-step). Allocates a 0x10-byte object, then per mode (3/4/5)
  * fetches a position pair via OS_GetTick (returned in r0:r1) and
- * dispatches func_0203e384 with mode-specific offsets/table lookups.
+ * dispatches DwcAp_StartSearch with mode-specific offsets/table lookups.
  */
 
 #include <nitro/os_time.h>
 
-extern void *func_0203c8b0(int size);
-extern void func_0203e384(void *a, void *b, int c, int d);
+extern void *DwcAp_GetWorkBlock(int sel);
+extern void DwcAp_StartSearch(void *a, void *b, int c, int d);
 extern char data_020bed88[];
 extern char data_020bed90[];
 
 void func_0203e95c(int mode) {
-    char *obj = (char *)func_0203c8b0(0x10);
+    char *obj = (char *)DwcAp_GetWorkBlock(0x10);
 
     switch (mode) {
     case 3: {
@@ -21,7 +21,7 @@ void func_0203e95c(int mode) {
         *(int *)(obj + 0xcb0) = (int)v;
         *(int *)(obj + 0xcb4) = (int)(v >> 32);
         sb = *(signed char *)(obj + 0xd00 + 0x11);
-        func_0203e384(data_020bed88, data_020bed90, sb, 0x200000);
+        DwcAp_StartSearch(data_020bed88, data_020bed90, sb, 0x200000);
         break;
     }
     case 4: {
@@ -34,7 +34,7 @@ void func_0203e95c(int mode) {
         idx = *(unsigned char *)(obj + 0xd0f);
         ip = idx * 0xc0;
         h = *(unsigned short *)(obj + ip + 0x4a6);
-        func_0203e384(obj + 0x474 + ip, obj + 0x47c + ip, h - 1, 0x300000);
+        DwcAp_StartSearch(obj + 0x474 + ip, obj + 0x47c + ip, h - 1, 0x300000);
         break;
     }
     case 5: {
@@ -45,7 +45,7 @@ void func_0203e95c(int mode) {
         *(int *)(obj + 0xcb4) = (int)(v >> 32);
         idx = *(unsigned char *)(obj + 0xd0f);
         sb = *(signed char *)(obj + 0xd00 + 0x11);
-        func_0203e384(data_020bed88, obj + 0x304 + idx * 0x24, sb, 0x300000);
+        DwcAp_StartSearch(data_020bed88, obj + 0x304 + idx * 0x24, sb, 0x300000);
         break;
     }
     }

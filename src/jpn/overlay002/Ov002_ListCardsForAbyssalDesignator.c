@@ -1,8 +1,9 @@
+#include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
 
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetAttribute(int id);
-extern void Ov002_AddToCardList(int player, int kind, int idx);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForAbyssalDesignator(int player, int unused, int key) {
     unsigned int i = 0;
     u8 hi, lo;
@@ -13,7 +14,7 @@ void Ov002_ListCardsForAbyssalDesignator(int player, int unused, int key) {
         do {
             int id = data_ov002_022cf08c.players[player & 1].hand[i].id;
             if (hi == Card_GetType(id) && lo == Card_GetAttribute(id)) {
-                Ov002_AddToCardList(player, 11, i);
+                Ov002_AddToCardList(player, HAND, i);
             }
             i++;
         } while (i < data_ov002_022cf08c.players[player & 1].handCount);

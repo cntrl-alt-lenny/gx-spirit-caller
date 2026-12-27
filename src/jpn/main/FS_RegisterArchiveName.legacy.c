@@ -25,14 +25,14 @@ extern list_ctl_t data_021a822c;
 extern int FS_FindArchive(const char *name, int length);
 extern int FSi_GetPackedName(const char *name, int length);
 
-int FS_RegisterArchiveName(node_t *a0, const char *a1, int a2) {
+int FS_RegisterArchiveName(node_t *archive, const char *name, int length) {
     int result = 0;
     int saved = OS_DisableIrq();
-    if (FS_FindArchive(a1, a2) == 0) {
+    if (FS_FindArchive(name, length) == 0) {
         node_t *head = data_021a8228;
         if (head == 0) {
-            data_021a8228 = a0;
-            data_021a822c.f_0 = a0;
+            data_021a8228 = archive;
+            data_021a822c.f_0 = archive;
             data_021a822c.f_8 = 0;
             data_021a822c.f_6 = 0;
             data_021a822c.f_4 = 0;
@@ -45,12 +45,12 @@ int FS_RegisterArchiveName(node_t *a0, const char *a1, int a2) {
                     next = cur->f_4;
                 } while (next != 0);
             }
-            cur->f_4 = a0;
-            a0->f_8 = cur;
+            cur->f_4 = archive;
+            archive->f_8 = cur;
         }
-        a0->f_0 = FSi_GetPackedName(a1, a2);
+        archive->f_0 = FSi_GetPackedName(name, length);
         result = 1;
-        a0->f_1c = a0->f_1c | 1;
+        archive->f_1c = archive->f_1c | 1;
     }
     OS_RestoreIrq(saved);
     return result;

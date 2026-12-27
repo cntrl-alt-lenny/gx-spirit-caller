@@ -5,7 +5,7 @@ but the scoring logic — size bucketing, claimed-interval membership,
 per-module aggregation, and the <0x100 ranking — is pure and tested here
 on fixtures (no config/build needed, so it runs in CI). One integration
 test confirms the real eur config parses + that brief-277's shipped hub
-`func_ov002_021ae400` is correctly counted MATCHED (it is claimed in
+`Ov002_ShowPrompt` is correctly counted MATCHED (it is claimed in
 delinks even though stale gap objects still list it).
 """
 
@@ -215,8 +215,8 @@ class TestIntegrationRealConfig(unittest.TestCase):
         pm = collect("eur", "ov002")
         self.assertIn("ov002", pm)
         names = {n for n, _, _ in pm["ov002"]}
-        # brief 277 shipped func_ov002_021ae400 → claimed in delinks → MATCHED
-        self.assertNotIn("func_ov002_021ae400", names)
+        # brief 277 shipped Ov002_ShowPrompt → claimed in delinks → MATCHED
+        self.assertNotIn("Ov002_ShowPrompt", names)
         # Pre-brief-583, this asserted the __sinit_* static-initializer
         # stubs still showed as unmatched residue — but that was itself a
         # symptom of the .text-only scan bug: those stubs live in `.init`

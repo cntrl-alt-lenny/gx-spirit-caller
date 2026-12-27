@@ -1,102 +1,104 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_fusion_effect.h"
 
-typedef struct { u32 id:13; u32 bit:1; u32 pad:8; u32 value:8; u32 top:2; } Card;
-typedef struct { u16 id; u16 side:1; u16 pad:13; u16 flip:1; u16 top:1; } Self;
-struct State { char pad0[0x494]; u32 start; u16 entries[128]; char pad1[0x10]; int state; char pad2[0xf0]; int key; int value; u32 max; int unk; u32 count; int flag; int slots[5]; };
-extern struct State data_ov002_022ce1a8;
+extern int func_02031630(int);
+extern void Ov002_SelectListCardByOrder(int order);
+extern int Ov002_CountFreeMonsterZones(int);
+extern int Ov002_ResolveFusionSummon(FusionSource *effect, int previous);
+extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
 
-extern int func_02031630(int x);
-extern void func_ov002_021ae320(int a, int b);
-extern void Ov002_OpenCardList(int player,int phase,int card,int arg);
-extern int *Ov002_GetChosenListCard(void);
-extern int func_ov002_021afac0(void);
-extern void func_ov002_021aff1c(int id);
-extern int Ov002_CountFreeMonsterZones(int a);
-extern int func_ov002_0223b378(int key);
-extern void func_ov002_0223b494(void);
-extern int func_ov002_0223b4dc(int a,int b);
-extern int func_ov002_0223b5fc(int a,int b,int c);
-extern int func_ov002_0223bd50(Self *self, void *);
-extern int Ov002_CountListableCards(int, int, int);
-extern int Ov002_CanActivateEffect(void *p, void *q);
-extern void func_ov002_0229ce00(char *dst,const char *fmt,int val);
-int func_ov002_0223ca50(Self *self, void *other)
-{
-    char buf[256];
-    u32 side = self->side ^ self->flip;
-    switch (data_ov002_022ce1a8.state) {
-    case 0x80:
-        if (Ov002_CanActivateEffect(self, other) == 0) return 0;
-        func_ov002_021ae320(side,0x5b);
+/* Choose materials from the list and hand off to the common Fusion resolver at step 0x64. */
+int func_ov002_0223ca50(FusionSource *effect, void *previous) {
+    char prompt[256];
+    u32 player = effect->player ^ effect->swapPlayer;
+
+    switch (FUSION.step) {
+    case RESOLVE_BEGIN:
+        if (Ov002_CanActivateEffect(effect, previous) == 0) {
+            return 0;
+        }
+        Ov002_ShowPrompt(player, MSG_CHOOSE_FUSION);
         return 0x7f;
     case 0x7f:
-        Ov002_OpenCardList(side,6,self->id,0);
+        Ov002_OpenCardList(player, LIST_CHOOSE_ONE, effect->id, 0);
         return 0x7e;
-    case 0x7e:
-    {
-        Card *p;
-        data_ov002_022ce1a8.key = ((Card *)Ov002_GetChosenListCard())->id;
-        p = (Card *)Ov002_GetChosenListCard();
-        data_ov002_022ce1a8.value = ((Card *)Ov002_GetChosenListCard())->value * 2 + p->bit;
-        data_ov002_022ce1a8.max = func_ov002_0223b378(data_ov002_022ce1a8.key);
-        data_ov002_022ce1a8.flag = func_02031630(data_ov002_022ce1a8.key) == 0;
-        data_ov002_022ce1a8.count = 0;
-        func_ov002_0223b494();
-        if (data_ov002_022ce1a8.key == 0x1a4e) func_ov002_021ae320(side,0x5c);
-        else {
-            func_ov002_0229ce00(buf,(const char *)12,data_ov002_022ce1a8.max);
-            func_ov002_021ae320(side,(int)buf);
+    case 0x7e: {
+        Ov002CardWord *cardWord;
+        FUSION.fusionId = Ov002_GetChosenListCard()->id;
+        cardWord = Ov002_GetChosenListCard();
+        FUSION.fusionCopy = Ov002_GetChosenListCard()->index * 2 + cardWord->player;
+        FUSION.required = Ov002_GetFusionMaterialCount(FUSION.fusionId);
+        FUSION.unk6b0 = func_02031630(FUSION.fusionId) == 0;
+        FUSION.index = 0;
+        Ov002_LoadFusionRequirements();
+        if (FUSION.fusionId == CHIMERATECH_OVERDRAGON) {
+            Ov002_ShowPrompt(player, MSG_CHOOSE_MATERIALS);
+        } else {
+            Ov002_FormatDialogNumber(prompt, (const char *)MSG_CHOOSE_MATERIAL_COUNT,
+                    FUSION.required);
+            Ov002_ShowPrompt(player, (int)prompt);
         }
         return 0x7d;
     }
     case 0x7d:
-        if (data_ov002_022ce1a8.key == 0x1a4e) {
-            if (data_ov002_022ce1a8.count >= 2) {
-                Ov002_OpenCardList(side,0x48,self->id,data_ov002_022ce1a8.key);
+        if (FUSION.fusionId == CHIMERATECH_OVERDRAGON) {
+            if (FUSION.index >= 2) {
+                Ov002_OpenCardList(player, 0x48, effect->id, FUSION.fusionId);
                 return 0x7c;
             }
-        } else if (Ov002_CountFreeMonsterZones(side) != 0 || data_ov002_022ce1a8.count != 0) {
-            if (data_ov002_022ce1a8.key == 0x157e) {
-                u32 n = 5 - data_ov002_022ce1a8.count;
-                if (n >= 32) n = 32;
-                Ov002_OpenCardList(side,n+6,self->id,data_ov002_022ce1a8.key);
+        } else if (Ov002_CountFreeMonsterZones(player) != 0 || FUSION.index != 0) {
+            if (FUSION.fusionId == 0x157e) {
+                u32 n = 5 - FUSION.index;
+                if (n >= 32) {
+                    n = 32;
+                }
+                Ov002_OpenCardList(player, n + 6, effect->id, FUSION.fusionId);
                 return 0x7c;
             } else {
-                u32 n = data_ov002_022ce1a8.max - data_ov002_022ce1a8.count;
-                if (n == Ov002_CountListableCards(side,self->id,data_ov002_022ce1a8.key)) {
-                    if (n >= 32) n = 32;
-                    Ov002_OpenCardList(side,n+6,self->id,data_ov002_022ce1a8.key);
+                u32 n = FUSION.required - FUSION.index;
+                if (n == Ov002_CountListableCards(player, effect->id, FUSION.fusionId)) {
+                    if (n >= 32) {
+                        n = 32;
+                    }
+                    Ov002_OpenCardList(player, n + 6, effect->id, FUSION.fusionId);
                     return 0x7c;
                 }
             }
         }
-        Ov002_OpenCardList(side,6,self->id,data_ov002_022ce1a8.key);
+        Ov002_OpenCardList(player, LIST_CHOOSE_ONE, effect->id, FUSION.fusionId);
         return 0x7c;
-    case 0x7c:
-    {
+    case 0x7c: {
         u32 i, n;
-        Card *p;
+        Ov002CardWord *cardWord;
         u32 id;
-        for (i=0; i < (n=data_ov002_022cf08c.dialogResult); i++) {
-            func_ov002_021aff1c(i+1);
-            id = ((Card *)Ov002_GetChosenListCard())->id;
-            if (func_ov002_021afac0() == 14) func_ov002_0223b4dc(id,1);
-            else func_ov002_0223b5fc(side,func_ov002_021afac0(),1);
-            p = (Card *)Ov002_GetChosenListCard();
-            data_ov002_022ce1a8.entries[(data_ov002_022ce1a8.start + data_ov002_022ce1a8.count)&127] = ((Card *)Ov002_GetChosenListCard())->value * 2 + p->bit;
-            data_ov002_022ce1a8.count++;
-        }
-        if (data_ov002_022ce1a8.count < data_ov002_022ce1a8.max) return 0x7d;
-        if (data_ov002_022ce1a8.key == 0x1a4e) {
-            if (data_ov002_022ce1a8.count == 2 && data_ov002_022ce1a8.count - n < 2) {
-                data_ov002_022ce1a8.slots[1] = 7;
-                if (Ov002_CountListableCards(side, self->id, data_ov002_022ce1a8.key) != 0) return 0x7d;
+        for (i = 0; i < (n = DUEL.dialogResult); i++) {
+            Ov002_SelectListCardByOrder(i + 1);
+            id = Ov002_GetChosenListCard()->id;
+            if (Ov002_GetChosenListArea() == GRAVE) {
+                Ov002_MatchFusionMaterialCard(id, 1);
+            } else {
+                Ov002_MatchFusionMaterialSlot(player, Ov002_GetChosenListArea(), 1);
             }
-            data_ov002_022ce1a8.max = data_ov002_022ce1a8.count;
+            cardWord = Ov002_GetChosenListCard();
+            FUSION.copies[(FUSION.start + FUSION.index) & 127] = Ov002_GetChosenListCard()->index *
+                    2 + cardWord->player;
+            FUSION.index++;
         }
-        data_ov002_022ce1a8.count = 0;
+        if (FUSION.index < FUSION.required) {
+            return 0x7d;
+        }
+        if (FUSION.fusionId == CHIMERATECH_OVERDRAGON) {
+            if (FUSION.index == 2 && FUSION.index - n < 2) {
+                FUSION.materialCodes[1] = 7;
+                if (Ov002_CountListableCards(player, effect->id, FUSION.fusionId) != 0) {
+                    return 0x7d;
+                }
+            }
+            FUSION.required = FUSION.index;
+        }
+        FUSION.index = 0;
         return 0x64;
     }
-    default: return func_ov002_0223bd50(self, other);
+    default:
+        return Ov002_ResolveFusionSummon(effect, (int)previous);
     }
 }

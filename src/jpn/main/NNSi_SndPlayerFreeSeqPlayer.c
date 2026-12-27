@@ -1,6 +1,4 @@
-/* NNSi_SndPlayerFreeSeqPlayer: minimal pass-through thunk to ShutdownPlayer. */
-
-extern void ShutdownPlayer(void *p);
+extern void ShutdownPlayer(void *player);
 
 void NNSi_SndPlayerFreeSeqPlayer(void *p) {
     ShutdownPlayer(p);

@@ -2,9 +2,9 @@
  * (field_0x488) with it and field_0x494, then run two follow-up
  * handlers. */
 
-extern void *DArray_GetItem(void *a0, int a1);
-extern void func_02053e58(void *a0, int a1);
-extern void func_0206b6bc(void *a0, int a1);
+extern void *DArray_GetItem(void *array, int index);
+extern void DArray_DeleteItem(void *self, int idx);
+extern void func_0206b6bc(void *self, int a1);
 
 struct S0206b670_Obj;
 typedef void (*Cb0206b670)(struct S0206b670_Obj *, int, int, int);
@@ -21,6 +21,6 @@ void func_0206b670(struct S0206b670_Obj *r6, int r5) {
 
     cb(r6, 2, r4, f_494);
 
-    func_02053e58(r6->f_4, r5);
+    DArray_DeleteItem(r6->f_4, r5);
     func_0206b6bc(r6, r4);
 }

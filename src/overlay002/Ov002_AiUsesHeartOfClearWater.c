@@ -1,18 +1,15 @@
-typedef struct {
-    unsigned short f0;
-    unsigned short b0 : 1;
-    unsigned short rest : 15;
-} S;
+#include "game/ov002_ai.h"
 
-extern int func_ov002_02280df4(S *p, int a, int b, int c);
-extern int Ov002_GetSlotAttack(int a, int b);
-extern int func_ov002_02291160(S *p, int b);
+extern int func_ov002_02280df4(Ov002Effect *effect, int player, int exclude, int allowFallback);
+extern int Ov002_GetSlotAttack(int, int);
+extern int Ov002_AiAcceptsFieldDuplicate(Ov002Effect *effect, Ov002Effect *previous);
 
-int Ov002_AiUsesHeartOfClearWater(S *p, int b) {
-    int idx = func_ov002_02280df4(p, p->b0, -1, 0);
-    if (idx >= 0) {
-        if (Ov002_GetSlotAttack(p->b0, idx) < 0x514) {
-            if (func_ov002_02291160(p, b) != 0) {
+int Ov002_AiUsesHeartOfClearWater(Ov002Effect *effect, Ov002Effect *previous) {
+    int target = func_ov002_02280df4(effect, effect->player, -1, 0);
+
+    if (target >= 0) {
+        if (Ov002_GetSlotAttack(effect->player, target) < 1300) {
+            if (Ov002_AiAcceptsFieldDuplicate(effect, previous) != 0) {
                 return 1;
             }
         }

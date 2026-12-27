@@ -6,7 +6,7 @@ struct node {
     u16 a:2; u16 b:1; u16 c:13;
 };
 
-extern int Ov002_IsTargetStillThere(void *self, int flag, int *outPtr);
+extern int Ov002_IsTargetStillThere(void *self, int idx, int *out);
 extern int Ov002_GetSlotAttack(int a, int b);
 extern int func_ov002_021d5918(void *self, int a1, int a2, u16 a3, u16 a4, u16 a5);
 

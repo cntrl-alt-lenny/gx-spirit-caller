@@ -11,7 +11,7 @@ typedef struct {
     u32 w[5];
 } Cfg;
 
-extern int func_ov002_021c1fa4(Cfg *cfg, int a, int b, int c);
+extern int func_ov002_021c1fa4(Cfg *card, int side, int slot, int check);
 
 int Ov002_CanOpposingCardDestroySlot(int a, int b, u16 c, int d, int e)
 {

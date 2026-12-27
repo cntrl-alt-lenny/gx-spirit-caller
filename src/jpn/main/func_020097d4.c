@@ -8,8 +8,8 @@ typedef struct {
 } Work_020097f0;
 extern State_020097f0 data_0210585c;
 extern Work_020097f0 gSaveState;
-extern int func_0201a3b8(void);
-extern int func_0201a464(void);
+extern int SysWork_CheckFirstShip(void);
+extern int SysWork_CheckSecondShip(void);
 
 unsigned int PackShop_GetPacksOnSale(void)
 {
@@ -42,11 +42,11 @@ unsigned int PackShop_GetPacksOnSale(void)
     if (gSaveState.value >= 24) flags |= 0x800;
     if (gSaveState.value >= 40) flags |= 0x40000;
     if (gSaveState.value >= 45) flags |= 0x100000;
-    if (func_0201a3b8()) {
+    if (SysWork_CheckFirstShip()) {
         if (gSaveState.value >= 11) flags |= 0x20;
         if (gSaveState.value >= 18) flags |= 0x8000;
     }
-    if (func_0201a464()) {
+    if (SysWork_CheckSecondShip()) {
         if (gSaveState.value >= 11) flags |= 0x2000;
         if (gSaveState.value >= 18) flags |= 0x10000;
     }

@@ -1,6 +1,9 @@
 #include <nitro/wcm.h>
 
-typedef struct { unsigned short pad0, state, pad4, pad6, kind, value, padc, result; } Event;
+typedef struct {
+    unsigned short pad0, state, pad4, pad6, kind, value, padc, result;
+} Event;
+
 extern void *gWcmWork;
 extern void WcmWmcbStartDCF(Event *self);
 extern void WcmNotify(int a, int b, int c, int d);
@@ -70,13 +73,17 @@ void WcmWmcbConnect(Event *self) {
         WcmSetPhase(8);
         WcmWmReset();
         return;
-    case 2: case 3: case 4: case 5: case 7: case 8: case 9: case 10:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
     default:
         WcmSetPhase(11);
         WcmNotify(7, (int)((char *)gWcmWork + 0x2140), 0, 0x81b);
         break;
     }
 }
-
-
-

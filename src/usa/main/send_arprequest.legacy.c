@@ -2,7 +2,7 @@
 #include <nitro/mi.h>
 
 extern void func_02094688(void *a, void *b, int n);
-extern void send_packet(char *a0, int a1, char *a2, int a3);
+extern void send_packet(char *packet, int size, char *extra, int extraSize);
 extern unsigned char data_0219ee4c[];
 extern unsigned int gOwnIpAddress;
 

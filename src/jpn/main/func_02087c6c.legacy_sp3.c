@@ -1,4 +1,4 @@
-extern void func_02095014(unsigned char x, int, int);
+extern void func_02095014(unsigned char tracks, int, int value);
 
 void func_02087c6c(unsigned char **pp, int arg1, int arg2) {
     unsigned char *p = *pp;

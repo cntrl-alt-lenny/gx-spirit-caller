@@ -8,10 +8,11 @@ struct Self0222c8dc {
 };
 
 extern char data_ov002_022d016c[];
-extern int Ov002_IsTargetStillThere(void *self, int flag, int *out1);
-extern int func_ov002_0225764c(int arg0, int arg1, int arg2);
-extern void Ov002_ComputeCardStats(int arg0, int arg1, void *out2);
-extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern int Ov002_IsTargetStillThere(void *self, int idx, int *out);
+extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
+extern void Ov002_ComputeCardStats(int player, int slot, void *ctx);
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+        unsigned short value);
 
 int Ov002_ResolveWeaponChange(struct Self0222c8dc *self) {
     int local1;
@@ -26,7 +27,7 @@ int Ov002_ResolveWeaponChange(struct Self0222c8dc *self) {
         int byte0 = local1 & 0xff;
         unsigned char byte1 = (unsigned char)(v16 >> 8);
 
-        if (func_ov002_0225764c((int)self, byte0, byte1) == 0) {
+        if (Ov002_EffectStillFitsSlot((int)self, byte0, byte1) == 0) {
             goto end;
         }
 

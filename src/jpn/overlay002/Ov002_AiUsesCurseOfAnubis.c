@@ -1,22 +1,20 @@
-struct Ov0293a5cSelf {
-    char _pad0[2];
-    unsigned short b0 : 1;
-};
+#include "../game/ov002_ai.h"
 
-extern int Ov002_CanStillEnterBattlePhase(int bit);
-extern int func_ov002_021be2a4(int bit, int i, int one);
+extern int Ov002_CanStillEnterBattlePhase(int player);
+extern int func_ov002_021be2a4(int bit, int, int one);
 
-int Ov002_AiUsesCurseOfAnubis(struct Ov0293a5cSelf *self) {
+int Ov002_AiUsesCurseOfAnubis(Ov002Effect *effect) {
     int i;
     int accum;
     int result;
 
     accum = 0;
-    result = Ov002_CanStillEnterBattlePhase(self->b0);
-    if (result == 0)
+    result = Ov002_CanStillEnterBattlePhase(effect->player);
+    if (result == 0) {
         return accum;
-    for (i = 0; i <= 4; i++) {
-        accum += func_ov002_021be2a4(self->b0, i, 1);
+    }
+    for (i = 0; i <= LAST_MONSTER_SLOT; i++) {
+        accum += func_ov002_021be2a4(effect->player, i, 1);
     }
     return (accum >= 2) ? 1 : 0;
 }

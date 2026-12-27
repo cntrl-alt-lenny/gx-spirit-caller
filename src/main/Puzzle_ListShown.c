@@ -1,6 +1,8 @@
+/* The low half identifies the puzzle. The high half gates it by school level. */
+#include "game/save_io.h"
 #include <nitro/mi.h>
 
-typedef struct Entry {
+typedef struct TreeItem {
     int unk0;
     int next;
     int unk8;
@@ -8,64 +10,68 @@ typedef struct Entry {
     int requirement;
     int unk14;
     int unk18;
-} Entry;
-typedef struct Resource {
+} TreeItem;
+
+typedef struct ItemTree {
     int unk0;
     unsigned int count;
     int unk8;
-    Entry entries[1];
-} Resource;
+    TreeItem entries[1];
+} ItemTree;
+
 typedef struct State {
     char pad0[0x62];
     unsigned short level;
 } State;
 
-extern int data_020c3f48[];
-extern unsigned char gSave[];
 extern unsigned int data_021067f4[];
 extern State data_0210593c;
 
-extern Resource *File_Load(int, int, int);
-extern void Task_Invoke(void *p);
-
-void Puzzle_ListShown(int *out)
-{
-    unsigned char *save = gSave;
-    Resource *resource;
+void Puzzle_ListShown(int *shown) {
+    Save *save = &gSave;
+    ItemTree *tree;
     int i;
-    Entry *entry;
+    TreeItem *entry;
     int ready;
     int level;
     int id;
     int bit;
     int word;
 
-    resource = File_Load(data_020c3f48[1], 4, 0);
-    Copy32(data_021067f4, out, 8);
-    entry = resource->entries + 1;
-    for (i = 1; i <= resource->count; i++) {
+    tree = File_Load(SAVE_GLOBALS.puzzle.path, 4, 0);
+    Copy32(data_021067f4, shown, sizeof(gSave.puzzlesShown));
+    entry = tree->entries + 1;
+    for (i = 1; i <= tree->count; i++) {
         id = (unsigned short)entry->requirement;
         level = (unsigned short)(entry->requirement >> 16);
         ready = 0;
         word = id >> 5;
         bit = 1 << (id & 31);
         if (entry->locked == 0) {
-            if (((int *)(save + 0x18a8))[word] & bit) {
+            if (save->puzzlesShown[word] & bit) {
                 entry++;
                 continue;
             }
-            /* out[word] as a byte offset: the indexed form does not match. */
-            if (*(int *)((char *)out + word * 4) & bit) {
+            /* shown[word] as a byte offset: the indexed form does not match. */
+            if (*(int *)((char *)shown + word * 4) & bit) {
                 entry++;
                 continue;
             }
             switch (level) {
-            case 0: ready = 1; break;
-            default: if (data_0210593c.level >= level + 1) ready = 1; break;
+            case 0:
+                ready = 1;
+                break;
+            default:
+                if (data_0210593c.level >= level + 1) {
+                    ready = 1;
+                }
+                break;
             }
-            if (ready == 1) *(int *)((char *)out + word * 4) |= bit;
+            if (ready == 1) {
+                *(int *)((char *)shown + word * 4) |= bit;
+            }
         }
         entry++;
     }
-    Task_Invoke(resource);
+    Task_Invoke(tree);
 }

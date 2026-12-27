@@ -1,22 +1,12 @@
-typedef struct {
-    char pad[0x8];
-    int field8;
-    char pad2[0x18 - 0xc];
-} Elem;
+#include "../game/system_calls.h"
 
-struct Low4 { unsigned int b : 4; };
-struct Low8 { unsigned int b : 8; };
+u32 Duelist_GetArea(int duelist) {
+    SavedSystem *system = SAVED_SYSTEM();
+    int person = Duelist_GetPerson(duelist);
+    DuelistState *state = &system->people[person - 1];
 
-extern char *GetSystemWork(void);
-extern int Duelist_GetPerson(int);
-
-unsigned int Duelist_GetArea(int arg0) {
-    char *sw = GetSystemWork();
-    int idx = Duelist_GetPerson(arg0) - 1;
-    Elem *e = (Elem *)(sw + idx * 0x18);
-
-    if (arg0 != 0) {
-        return ((struct Low8 *)&e->field8)->b;
+    if (duelist != 0) {
+        return state->area;
     }
-    return ((struct Low4 *)(sw + 0x8d0))->b;
+    return system->area;
 }

@@ -1,6 +1,4 @@
-; func_02094688 — whole-function ship-as-.s (GLOBAL_ASM endgame, brief 302):
-; the original disassembly emitted verbatim as a byte-exact mwasm TU.
-; For reg-alloc-walled functions with no C match (brief 294 endgame).
+; If the destination is odd, preserve the preceding byte in the first halfword store.
 
         .text
         .global func_02094688

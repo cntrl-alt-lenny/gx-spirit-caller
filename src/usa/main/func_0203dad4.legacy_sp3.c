@@ -1,5 +1,5 @@
 extern int SOCL_CalmDown(void);
-extern int func_0206e73c(void);
+extern int SOC_CleanUpSockets(void);
 
 int func_0203dad4(void) {
     int r;
@@ -7,7 +7,7 @@ int func_0203dad4(void) {
     if (SOCL_CalmDown() != 0) {
         return 0;
     }
-    r = func_0206e73c();
+    r = SOC_CleanUpSockets();
     if (r == 0 || r == -39) {
         return 1;
     }

@@ -1,7 +1,7 @@
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct { char pad[0x14]; u32 count; u32 other; u32 count2; u16 cards[95]; u16 cards2[21]; } Player;
-extern int func_02011730(void);
+extern int Duel_IsShadowDuel(void);
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetAttribute(int id);
 extern unsigned int Card_GetLevel(int id);
@@ -9,7 +9,7 @@ extern int Card_GetDeckLimit(int id);
 extern int Card_HasSameName(int a, int b);
 extern int Card_IsMonster(int x);
 extern int Card_IsEffectMonster(int unused0);
-extern int func_ov002_021b0a2c(int arg0);
+extern int Ov002_GetDuelRecord(int arg0);
 /* The existing void-pointer thunk declaration conflicts with its integer-ID
  * destination and the result consumed here. This is the assembly interface. */
 extern int func_ov002_021b0b48(int id);
@@ -28,13 +28,13 @@ extern u16 data_ov002_022ca434[];
 #define CARD(o,i) ((o)==0xde ? ((Player *)(data_ov002_022cd65c+offset))->cards2[i] : ((Player *)(data_ov002_022cd65c+offset))->cards[i])
 #define COUNT(sym) (*(u32 *)((sym) + offset))
 #define VAL(sym) (*(int *)((sym) + (G(4)&1)*0x868))
-int func_ov002_022b0348(int arg)
+int Ov002_GetDuelBonusCount(int arg)
 {
     u32 n, offset;
     switch(arg) {
     case 1: return S(0xd00)==1 ? 0 : S(0xcf0)+1;
     case 4:
-        if (func_02011730() && S(0xd0c)==0 && S(0xd00)!=2) return 1;
+        if (Duel_IsShadowDuel() && S(0xd0c)==0 && S(0xd00)!=2) return 1;
         return 0;
     case 5: return S(0xd0c);
     case 3: {
@@ -62,41 +62,41 @@ int func_ov002_022b0348(int arg)
     case 19: return (u32)(S(0xcf0)+1)<=5;
     case 22: { int v=VAL(data_ov002_022cf08c); int r=0; if(v>1000) return r; if(v>100) r=1; return r; }
     case 23: return VAL(data_ov002_022cf08c)<=100;
-    case 24: if(G(0x228)>=10) return 0; return !func_ov002_021b0a2c(0x36);
-    case 25: return func_ov002_021b0a2c(0x13)>=20000;
+    case 24: if(G(0x228)>=10) return 0; return !Ov002_GetDuelRecord(0x36);
+    case 25: return Ov002_GetDuelRecord(0x13)>=20000;
     case 27: { u32 v=VAL(data_ov002_022cf09c); int r=0; if(v>5) return r; if(v) r=1; return r; }
     case 28: return VAL(data_ov002_022cf09c)==0;
-    case 29: if(func_ov002_021b0a2c(0x1f)>=50) return 50; return func_ov002_021b0a2c(0x1f);
-    case 30: if(func_ov002_021b0a2c(0x21)>=50) return 50; return func_ov002_021b0a2c(0x21);
-    case 31: return !func_ov002_021b0a2c(0x39);
-    case 32: return !func_ov002_021b0a2c(0x3a);
-    case 33: return func_ov002_021b0a2c(0x23);
-    case 34: return func_ov002_021b0a2c(0x24);
-    case 35: return func_ov002_021b0a2c(0x18);
-    case 36: return !func_ov002_021b0a2c(0x19);
-    case 55: return func_ov002_021b0a2c(0x3b);
-    case 38: return func_ov002_021b0a2c(0);
-    case 39: { int v=func_ov002_021b0a2c(3); if(v>func_ov002_021b0a2c(1)) return func_ov002_021b0a2c(3); return func_ov002_021b0a2c(1); }
-    case 40: return func_ov002_021b0a2c(0x14);
-    case 41: return func_ov002_021b0a2c(6);
-    case 45: return func_ov002_021b0a2c(0xf);
-    case 46: return func_ov002_021b0a2c(0xd);
-    case 37: return func_ov002_021b0a2c(0x25);
-    case 47: return func_ov002_021b0a2c(0x26);
-    case 48: return func_ov002_021b0a2c(0x28);
-    case 49: return func_ov002_021b0a2c(0x29);
-    case 50: return func_ov002_021b0a2c(0x2b);
-    case 51: return func_ov002_021b0a2c(0x34);
-    case 52: if(func_ov002_021b0a2c(0x2e)>=50) return 50; return func_ov002_021b0a2c(0x2e);
-    case 53: return func_ov002_021b0a2c(0x31);
-    case 54: return func_ov002_021b0a2c(0x32);
+    case 29: if(Ov002_GetDuelRecord(0x1f)>=50) return 50; return Ov002_GetDuelRecord(0x1f);
+    case 30: if(Ov002_GetDuelRecord(0x21)>=50) return 50; return Ov002_GetDuelRecord(0x21);
+    case 31: return !Ov002_GetDuelRecord(0x39);
+    case 32: return !Ov002_GetDuelRecord(0x3a);
+    case 33: return Ov002_GetDuelRecord(0x23);
+    case 34: return Ov002_GetDuelRecord(0x24);
+    case 35: return Ov002_GetDuelRecord(0x18);
+    case 36: return !Ov002_GetDuelRecord(0x19);
+    case 55: return Ov002_GetDuelRecord(0x3b);
+    case 38: return Ov002_GetDuelRecord(0);
+    case 39: { int v=Ov002_GetDuelRecord(3); if(v>Ov002_GetDuelRecord(1)) return Ov002_GetDuelRecord(3); return Ov002_GetDuelRecord(1); }
+    case 40: return Ov002_GetDuelRecord(0x14);
+    case 41: return Ov002_GetDuelRecord(6);
+    case 45: return Ov002_GetDuelRecord(0xf);
+    case 46: return Ov002_GetDuelRecord(0xd);
+    case 37: return Ov002_GetDuelRecord(0x25);
+    case 47: return Ov002_GetDuelRecord(0x26);
+    case 48: return Ov002_GetDuelRecord(0x28);
+    case 49: return Ov002_GetDuelRecord(0x29);
+    case 50: return Ov002_GetDuelRecord(0x2b);
+    case 51: return Ov002_GetDuelRecord(0x34);
+    case 52: if(Ov002_GetDuelRecord(0x2e)>=50) return 50; return Ov002_GetDuelRecord(0x2e);
+    case 53: return Ov002_GetDuelRecord(0x31);
+    case 54: return Ov002_GetDuelRecord(0x32);
     case 21: if(G(0x228)>=10) return 0; return S(0xcec)!=G(4);
-    case 42: return func_ov002_021b0a2c(0x37);
-    case 43: if(G(0x228)!=1) return 0; if(func_ov002_021b0a2c(4)>0 && func_ov002_021b0a2c(2)==0) return 1; return 0;
-    case 44: if(G(0x228)!=1) return 0; if(func_ov002_021b0a2c(2)>0 && func_ov002_021b0a2c(4)==0) return 1; return 0;
-    case 20: if(G(0x228)!=1) return 0; return func_ov002_021b0a2c(0x38);
-    case 56: return func_ov002_021b0a2c(0x3c);
-    case 57: return func_ov002_021b0a2c(0x3d);
+    case 42: return Ov002_GetDuelRecord(0x37);
+    case 43: if(G(0x228)!=1) return 0; if(Ov002_GetDuelRecord(4)>0 && Ov002_GetDuelRecord(2)==0) return 1; return 0;
+    case 44: if(G(0x228)!=1) return 0; if(Ov002_GetDuelRecord(2)>0 && Ov002_GetDuelRecord(4)==0) return 1; return 0;
+    case 20: if(G(0x228)!=1) return 0; return Ov002_GetDuelRecord(0x38);
+    case 56: return Ov002_GetDuelRecord(0x3c);
+    case 57: return Ov002_GetDuelRecord(0x3d);
     case 102: {
         u32 i;
         offset=G(4)*0x108; if(COUNT(data_ov002_022cd678)!=0) return 0;
@@ -228,7 +228,7 @@ int func_ov002_022b0348(int arg)
         return 1;
     }
     case 26: { int v=VAL(data_ov002_022cf08c); int result=1; if(v!=0x1662 && v!=0x23d) result=0; return result; }
-    case 88: return func_ov002_021b0a2c(0x3e);
+    case 88: return Ov002_GetDuelRecord(0x3e);
     }
     if(arg>=0x3a && arg<=0x65) return func_ov002_021b0b48(data_ov002_022ca434[arg-0x3a]);
     return 0;

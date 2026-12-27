@@ -8,14 +8,14 @@ typedef unsigned int u32;
 typedef struct { int field_0; int field_4; } A1_t;
 struct s_020a5f10 { int f0; int f4; };
 extern void func_020a5d9c(void *a0, A1_t *a1);
-extern void CTRDGi_UnlockByProcessor(int a0, int *a1);
+extern void CTRDGi_UnlockByProcessor(int lockId, int *irq);
 extern int CTRDGi_RestoreAccessCycle(struct s_020a5f10 *self);
 extern void CTRDGi_ChangeLatestAccessCycle(int *out);
 extern int func_020a5f8c(void);
 extern void func_020a5d10(int arg);
 extern void DC_FlushAll(void);
 /* Assembly thunks consume the argument registers shown at their call sites. */
-extern void WaitByLoop(int);
+extern void WaitByLoop(int count);
 extern int data_021a985c;
 extern u16 data_021a9858[];
 typedef struct { u8 pad[0x80]; u8 payload[0x2c]; u32 code; u16 fB0; u8 padB2[3]; u8 bytes[3]; u8 padB8[6]; u16 id; } RomInfo;

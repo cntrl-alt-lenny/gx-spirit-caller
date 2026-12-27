@@ -1,4 +1,3 @@
-/* JPN: the address at offset 0x3000 in the scene is 0x0220e2a0, 0x260 earlier than in EUR. */
 #include "../game/ov004_core.h"
 
 /* This console is busy from now on, and the menu follows. */

@@ -14,12 +14,12 @@ typedef struct {
 struct node;
 struct Ov002Self;
 
-extern int Ov002_IsTargetStillThere(Self *, int, int *);
+extern int Ov002_IsTargetStillThere(Self *self, int idx, int *out);
 extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
-extern int func_ov002_0225764c(int arg0, int arg1, int arg2);
+extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
 extern int Ov002_TryChangePosition(struct Ov002Self *self, int player, int idx, int arg3, int arg4);
 extern void func_ov002_021d9144(int arg0, int arg1, int arg2);
-extern int Ov002_GetSlotCounterBelowLimit(int, int);
+extern int Ov002_GetSlotCounterBelowLimit(int player, int idx);
 extern int Ov002_DestroySlotByCardId(int arg0, int arg1, int arg2, int arg3);
 int Ov002_ResolveSparkBlaster(Self *self) {
     int lo, hi;
@@ -29,7 +29,7 @@ int Ov002_ResolveSparkBlaster(Self *self) {
         pair = Ov002_GetTargetSlot((struct node *)self, 0);
         lo = pair & 0xff;
         hi = ((u16)pair >> 8) & 0xff;
-        if (func_ov002_0225764c((int)self, lo, hi) != 0)
+        if (Ov002_EffectStillFitsSlot((int)self, lo, hi) != 0)
             Ov002_TryChangePosition((struct Ov002Self *)self, lo, hi, 0, 1);
     }
     entry = data_ov002_022cf16c.players[self->side & 1].slots;

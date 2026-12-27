@@ -2,18 +2,26 @@
 
 typedef union {
     unsigned int raw;
-    struct { unsigned int tag:5; unsigned int error:1; unsigned int data:26; } bits;
+    struct {
+        unsigned int tag : 5;
+        unsigned int error : 1;
+        unsigned int data : 26;
+    } bits;
 } Word;
+
 extern void (*data_021a8288[])(int, unsigned int, int);
+
 void PXIi_HandlerRecvFifoNotEmpty(void) {
     Word word;
     int status;
+
     for (;;) {
         if (*(volatile unsigned short *)0x04000184 & 0x4000) {
             *(volatile unsigned short *)0x04000184 |= 0xc000;
             status = -3;
         } else {
             int irq = OS_DisableIrq();
+
             if (*(volatile unsigned short *)0x04000184 & 0x100) {
                 OS_RestoreIrq(irq);
                 status = -4;
@@ -23,8 +31,12 @@ void PXIi_HandlerRecvFifoNotEmpty(void) {
                 status = 0;
             }
         }
-        if (status == -4) return;
-        if (status == -3) continue;
+        if (status == -4) {
+            return;
+        }
+        if (status == -3) {
+            continue;
+        }
         if (word.bits.tag != 0) {
             void (*handler)(int, unsigned int, int) = data_021a8288[word.bits.tag];
             if (handler != 0) {
@@ -35,6 +47,7 @@ void PXIi_HandlerRecvFifoNotEmpty(void) {
                     *(volatile unsigned short *)0x04000184 |= 0xc000;
                 } else {
                     int irq = OS_DisableIrq();
+
                     if (*(volatile unsigned short *)0x04000184 & 2) {
                         OS_RestoreIrq(irq);
                     } else {

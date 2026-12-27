@@ -3,5 +3,6 @@ extern unsigned int SOCL_GetHostID(void);
 unsigned int SOC_GetHostID(void) {
     unsigned int v = SOCL_GetHostID();
 
-    return ((v >> 24) & 0xff) | ((v >> 8) & 0xff00) | ((v << 8) & 0xff0000) | ((v << 24) & 0xff000000);
+    return ((v >> 24) & 0xff) | ((v >> 8) & 0xff00) | ((v << 8) & 0xff0000) | ((v << 24) &
+        0xff000000);
 }

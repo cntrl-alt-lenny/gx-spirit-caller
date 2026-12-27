@@ -2,7 +2,7 @@
 
 extern void func_0204bd18(void);
 extern void DwcMatch_Fail(int a, int b);
-extern void func_02065714(int a);
+extern void GsNat_CancelNegotiation(int a);
 extern void func_0204be8c(void);
 extern void DwcMatch_SetState(int a);
 extern int func_0204ce1c(int a);
@@ -26,7 +26,7 @@ mainwork:
     p->unk14 = DwcMatch_GetWork()->count;
     DwcMatch_GetWork()->unk200 = 0;
     if (DwcMatch_GetWork()->unk194 != 0) {
-        func_02065714(DwcMatch_GetWork()->unk194);
+        GsNat_CancelNegotiation(DwcMatch_GetWork()->unk194);
         DwcMatch_GetWork()->unk194 = 0;
     }
     if (DwcMatch_GetWork()->count != 0) {

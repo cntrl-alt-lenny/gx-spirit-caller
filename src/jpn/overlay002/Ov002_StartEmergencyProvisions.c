@@ -1,3 +1,4 @@
+#include "game/ov002_choice_ids.h"
 #include "../game/ov002_duel.h"
 
 typedef struct {
@@ -13,14 +14,14 @@ typedef struct { char pad[0x5b4]; int state; } State;
 extern State data_ov002_022ce1a8;
 
 extern int data_ov002_022cd664[];
-extern void func_ov002_021ae320(int a, int b);
+extern void Ov002_ShowPrompt(int player, int text);
 extern void Ov002_SendSlotsWithoutSourceId(unsigned short *p, int arg1);
-extern int func_ov002_021e7494(void *arg0, int arg1, int arg2);
-extern int Ov002_EffectFitsSlot(int a0, int a1, int a2);
-extern int Ov002_CountSlotsWhere(void *self, int (*fn)());
-extern void Ov002_StartSlotSelection(int arg0, int arg1, int arg2);
+extern int Ov002_EffectFitsUnmarkedSlot(void *effect, int player, int slot);
+extern int Ov002_EffectFitsSlot(int effect, int player, int slot);
+extern int Ov002_CountSlotsWhere(void *effect, int (*test)());
+extern void Ov002_StartSlotSelection(int player, int selectionCard, int filter);
 extern int Ov002_IsTargetPicked(void);
-extern void func_ov002_0225968c(int bit0, int val5, int val8, int flag);
+extern void Ov002_RecordSelectedAction(int player, int area, int index, int action);
 int Ov002_StartEmergencyProvisions(Self *self, Self *other) {
  int row, index, extra;
  switch (data_ov002_022ce1a8.state) {
@@ -28,16 +29,16 @@ int Ov002_StartEmergencyProvisions(Self *self, Self *other) {
   self->masks[1]=0;
   self->masks[0]=0;
   self->count=0;
-  func_ov002_021ae320(self->side,0x3a);
+  Ov002_ShowPrompt(self->side,MSG_SEND_TO_GRAVE);
   data_ov002_022ce1a8.state++;
  case 1:
   if (data_ov002_022cd664[self->side] == 1 && self->side == other->side && Ov002_EffectFitsSlot((int)self,other->side,other->index)) {
    data_ov002_022cf08c.selectionPlayer=self->side;
-   func_ov002_0225968c(other->side,other->index,0,0xb);
+   Ov002_RecordSelectedAction(other->side,other->index,0,0xb);
    data_ov002_022ce1a8.state++;
    return 0;
   }
-  Ov002_StartSlotSelection(self->side,self->id,(int)func_ov002_021e7494);
+  Ov002_StartSlotSelection(self->side,self->id,(int)Ov002_EffectFitsUnmarkedSlot);
   data_ov002_022ce1a8.state++;
   return 0;
  case 2:
@@ -52,7 +53,7 @@ int Ov002_StartEmergencyProvisions(Self *self, Self *other) {
     data_ov002_022ce1a8.state++;
     return 0;
    }
-   if (Ov002_CountSlotsWhere(self,func_ov002_021e7494) == 0) {
+   if (Ov002_CountSlotsWhere(self,Ov002_EffectFitsUnmarkedSlot) == 0) {
     data_ov002_022ce1a8.state++;
     return 0;
    }

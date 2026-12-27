@@ -1,46 +1,56 @@
-typedef struct { unsigned short flags, kind, id; unsigned char pad[0x806]; int active; int state; } State;
-extern State data_ov002_022ce870;
+#include "../game/ov002_command.h"
+
 extern char data_ov002_022cf0a0[];
 extern char data_ov002_022cf0a8[];
-extern unsigned int Ov002_FindCard(int id);
-extern int Ov002_FindInGrave(int player, int id);
+extern unsigned int Ov002_FindCard(int copy);
+extern int Ov002_FindInGrave(int player, int copy);
 extern int Ov002_FindInRemoved(unsigned int a, unsigned int b);
 extern void Ov002_MoveGraveCopyToEnd(int player, unsigned short id);
 extern void Ov002_MoveRemovedCopyToEnd(int player, unsigned short id);
-extern int func_ov002_0229acd0(int a, int b, int c, int d);
-extern int Ov002_IsScreenCommandBusy(int arg);
+extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+extern int Ov002_IsScreenCommandBusy(int screen);
 
 void Ov002_CommandHighlightCard(void) {
-    int f = (data_ov002_022ce870.flags & 0x8000) ? 1 : 0;
-    int t;
-    int v = data_ov002_022ce870.id;
-    t = data_ov002_022ce870.kind;
-    int u;
-    if (v == 0) u = 0;
-    else u = (unsigned short)(Ov002_FindCard(v) >> 16);
-    switch (data_ov002_022ce870.state) {
+    int player = COMMAND_PLAYER;
+    int area;
+    int copy = COMMAND.b;
+
+    area = COMMAND.a;
+    int index;
+    if (copy == 0) {
+        index = 0;
+    } else {
+        index = (unsigned short)(Ov002_FindCard(copy) >> 16);
+    }
+    switch (COMMAND_QUEUE.step) {
     case 0:
-        if (t == 14) {
-            if (Ov002_FindInGrave(f, v) != *(int *)(data_ov002_022cf0a0 + (f & 1) * 0x868) - 1) {
-                Ov002_MoveGraveCopyToEnd(f, (unsigned short)v);
-                func_ov002_0229acd0(0x16, f, t, v);
+        if (area == GRAVE) {
+            if (Ov002_FindInGrave(player, copy) !=
+                    *(int *)(data_ov002_022cf0a0 + (player & 1) * (int)sizeof(Ov002Player)) - 1) {
+                Ov002_MoveGraveCopyToEnd(player, (unsigned short)copy);
+                Ov002_StartScreenCommand(0x16, player, area, copy);
             }
         }
-        if (t == 15) {
-            if (Ov002_FindInRemoved(f, v) != *(int *)(data_ov002_022cf0a8 + (f & 1) * 0x868) - 1) {
-                Ov002_MoveRemovedCopyToEnd(f, (unsigned short)v);
-                func_ov002_0229acd0(0x16, f, t, v);
+        if (area == REMOVED) {
+            if (Ov002_FindInRemoved(player, copy) !=
+                    *(int *)(data_ov002_022cf0a8 + (player & 1) * (int)sizeof(Ov002Player)) - 1) {
+                Ov002_MoveRemovedCopyToEnd(player, (unsigned short)copy);
+                Ov002_StartScreenCommand(0x16, player, area, copy);
             }
         }
-        data_ov002_022ce870.state = data_ov002_022ce870.state + 1;
+        COMMAND_QUEUE.step = COMMAND_QUEUE.step + 1;
         break;
     case 1:
-        if (Ov002_IsScreenCommandBusy(0x16) != 0) return;
-        func_ov002_0229acd0(7, f, t, u);
-        data_ov002_022ce870.state = data_ov002_022ce870.state + 1;
+        if (Ov002_IsScreenCommandBusy(0x16) != 0) {
+            return;
+        }
+        Ov002_StartScreenCommand(7, player, area, index);
+        COMMAND_QUEUE.step = COMMAND_QUEUE.step + 1;
         break;
     case 2:
-        if (Ov002_IsScreenCommandBusy(7) == 0) data_ov002_022ce870.active = 0;
+        if (Ov002_IsScreenCommandBusy(7) == 0) {
+            COMMAND_QUEUE.active = 0;
+        }
         break;
     }
 }

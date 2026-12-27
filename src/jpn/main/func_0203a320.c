@@ -14,7 +14,7 @@ extern void func_02038eec(struct Obj_2038f3c *obj, int n, int r2);
 extern int func_0203a698(int a0, int a1, int a2);
 extern int func_0203a644(int a0, int a1, int a2);
 extern int func_0203a6f4(int a0, int a1, int a2);
-extern int func_0203a730(int a0, int a1, int a2);
+extern int func_0203a730(int a0, int idx, int a2);
 extern void *func_0203c6a8(int idx);
 extern int func_02039640(int p0, int p1, int p2);
 extern int func_0203998c(Task *task, int flags);

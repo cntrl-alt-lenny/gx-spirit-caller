@@ -1,6 +1,6 @@
 extern char data_ov002_022cf0cc[];
 extern char data_ov002_022cf0c4[];
-extern int Ov002_GetSlotCardId(int self, int arg1);
+extern int Ov002_GetSlotCardId(int player, int slot);
 extern int func_02031710(int);
 extern int Ov002_CountFaceUpMonstersOfAttribute(int player, int attr);
 

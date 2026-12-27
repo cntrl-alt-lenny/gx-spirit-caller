@@ -8,9 +8,9 @@ struct FuncOv00202208bb0Self {
     } f2;
 };
 
-extern int func_ov002_02208bfc(struct FuncOv00202208bb0Self *self, int arg);
+extern int Ov002_CanActivateSendSelfToLevelUp(struct FuncOv00202208bb0Self *self, int arg);
 
 int func_ov002_02208bb0(struct FuncOv00202208bb0Self *self, int arg) {
     if (self->f2.tag6 != 2) return 1;
-    return func_ov002_02208bfc(self, arg);
+    return Ov002_CanActivateSendSelfToLevelUp(self, arg);
 }

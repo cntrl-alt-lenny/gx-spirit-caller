@@ -1,49 +1,38 @@
-typedef struct {
-    unsigned short first;
-    unsigned short second;
-} card_pair_t;
+#include "../game/card_data.h"
 
-typedef struct card_inner {
-    char _pad_0x00[0x38];
-    card_pair_t *pairs;
-} card_inner_t;
+/* A link names either another card or a test for a group of cards.
+ * With no output buffer, stop at the first card the player has obtained. */
+typedef int (*CardTest)(int cardId);
+enum { LINK_COUNT = 412, TEST_COUNT = 35 };
+extern const CardTest data_020be6a0[TEST_COUNT];
 
-typedef struct card_ctx {
-    card_inner_t *p0;
-} card_ctx_t;
-
-typedef int (*card_test_t)(int id);
-
-extern card_ctx_t gCardData;
-extern card_test_t data_020be6a0[];
-extern int gCardTableLength;
-extern unsigned int Card_GetId(int id);
-extern int Card_WasObtained(int a);
-
-int Card_ListLinked(int id, unsigned short *out) {
-    int k;
-    card_pair_t *pairs;
-    card_test_t test;
+int Card_ListLinked(int cardId, unsigned short *out) {
+    int row;
+    CardLink *pairs;
+    CardTest test;
     int count;
-    int results[36];
-    int i;
-    int j;
+    /* The original accepts 35 too. No EUR link uses that index. */
+    int matches[36];
+    int index;
+    int link;
 
-    pairs = gCardData.p0->pairs;
+    pairs = gCardData.cards->links;
     count = 0;
-    for (i = 0; i < 35U; i++) {
-        results[i] = data_020be6a0[i](id);
+    for (index = 0; index < (unsigned int)TEST_COUNT; index++) {
+        matches[index] = data_020be6a0[index](cardId);
     }
+    index = gCardTableLength;
+    for (link = 0; link < LINK_COUNT; link++) {
+        unsigned int first = pairs[link].first;
 
-    i = gCardTableLength;
-    for (j = 0; j < 0x19c; j++) {
-        unsigned int first = pairs[j].first;
-        if (id == first) {
-            unsigned int second = pairs[j].second;
+        if (cardId == first) {
+            unsigned int second = pairs[link].second;
+
             if (second < 36) {
                 test = data_020be6a0[second];
-                for (k = 1; k < i; k++) {
-                    unsigned int card = Card_GetId(k);
+                for (row = 1; row < index; row++) {
+                    unsigned int card = Card_GetId(row);
+
                     if (Card_WasObtained(card) && test(card)) {
                         if (!out) {
                             return 1;
@@ -57,14 +46,15 @@ int Card_ListLinked(int id, unsigned short *out) {
                 }
                 out[count++] = second;
             }
-        } else if (id == pairs[j].second) {
+        } else if (cardId == pairs[link].second) {
             if (Card_WasObtained(first)) {
                 if (!out) {
                     return 1;
                 }
                 out[count++] = first;
             }
-        } else if (pairs[j].second < 36 && results[pairs[j].second] && Card_WasObtained(first)) {
+        } else if (pairs[link].second < 36 && matches[pairs[link].second] &&
+                   Card_WasObtained(first)) {
             if (!out) {
                 return 1;
             }

@@ -1,11 +1,16 @@
-struct Self0 { unsigned short f0; unsigned short bit0 : 1; unsigned short _r : 15; };
-extern int Ov002_CountFaceUpMonstersWhere(int bit0, void *fn);
-extern int Card_IsNormalMonster(int arg0);
-extern int func_ov002_02280870(int bit0);
-extern int func_ov002_02291050(struct Self0 *self, int arg1);
+#include "../game/ov002_ai.h"
 
-int Ov002_AiUsesDustBarrier(struct Self0 *self, int arg1) {
-    if (Ov002_CountFaceUpMonstersWhere(self->bit0, Card_IsNormalMonster) == 0) return 0;
-    if (func_ov002_02280870(self->bit0) <= 0) return 0;
-    return func_ov002_02291050(self, arg1);
+extern int Ov002_CountFaceUpMonstersWhere(int player, void *fn);
+extern int Card_IsNormalMonster(int id);
+extern int Ov002_AiCompareBoards(int player);
+extern int Ov002_AiAcceptsFieldDuplicate(Ov002Effect *effect, Ov002Effect *previous);
+
+int Ov002_AiUsesDustBarrier(Ov002Effect *effect, Ov002Effect *previous) {
+    if (Ov002_CountFaceUpMonstersWhere(effect->player, Card_IsNormalMonster) == 0) {
+        return 0;
+    }
+    if (Ov002_AiCompareBoards(effect->player) <= 0) {
+        return 0;
+    }
+    return Ov002_AiAcceptsFieldDuplicate(effect, previous);
 }

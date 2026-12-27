@@ -1,6 +1,6 @@
 extern int Ov002_CountFreeMonsterZonesFor(void *a, int i);
 extern int Ov002_CanSpecialSummon(int a);
-extern int Ov002_CountListableCards(int i, unsigned short val, int zero);
+extern int Ov002_CountListableCards(int player, unsigned short card, int filter);
 
 int Ov002_CanActivateDimensionFusion(void *a) {
     int i;

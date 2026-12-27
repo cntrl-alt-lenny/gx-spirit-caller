@@ -4,20 +4,22 @@
 typedef unsigned short u16;
 extern void GX_InitGXState(void);
 extern void func_02093bfc(void);
-extern void MI_DmaFill32(int channel, void *dst, int value, unsigned int size);
+extern void MI_DmaFill32(int dmaNo, void *src, int value, unsigned int size);
 extern u16 data_021a62fc;
 extern int gGxDmaChannel;
 
-void GX_Init(void)
-{
+void GX_Init(void) {
     int result;
+
     *(volatile u16 *)0x04000304 |= 0x8000;
     *(volatile u16 *)0x04000304 = (*(volatile u16 *)0x04000304 & 0xfffffdf1) | 0x20e;
     *(volatile u16 *)0x04000304 |= 1;
     GX_InitGXState();
     while (data_021a62fc == 0) {
         result = OS_GetLockID();
-        if (result == -3) func_02093bfc();
+        if (result == -3) {
+            func_02093bfc();
+        }
         data_021a62fc = result;
     }
     *(volatile u16 *)0x04000004 = 0;

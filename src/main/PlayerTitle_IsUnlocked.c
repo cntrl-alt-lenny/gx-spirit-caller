@@ -1,6 +1,7 @@
-extern unsigned int data_021059b8[];
+#include "game/types.h"
 
-int PlayerTitle_IsUnlocked(int n)
-{
-    return data_021059b8[n / 32] & (1 << (n % 32));
+extern u32 data_021059b8[];         /* gSave.titles */
+
+int PlayerTitle_IsUnlocked(int title) {
+    return data_021059b8[title / 32] & (1 << (title % 32));
 }

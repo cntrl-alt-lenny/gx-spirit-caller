@@ -2,7 +2,7 @@
  * "Out of memory." (14 chars + NUL, zero-padded to 16 bytes (automatic from
  * array size > literal length)).
  * Reader(s): func_02059f38 (relocs.txt from:0x0205a0e8 kind:load
- * to:0x02100780); func_0205af90 (relocs.txt from:0x0205b7a4 kind:load
+ * to:0x02100780); Gpi_HandleProfileReply (relocs.txt from:0x0205b7a4 kind:load
  * to:0x02100780).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x02100780-0x02100790.

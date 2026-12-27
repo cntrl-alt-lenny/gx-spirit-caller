@@ -1,26 +1,26 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_ai.h"
 
-struct NodeA { u16 f0; u16 side:1; u16 rest:15; u16 f4; u16 cnt:8; u16 hi:8; };
-
-extern int data_ov002_022cd444[];
-extern unsigned short Ov002_GetTargetSlot(void *node, int idx);
-extern int Ov002_GetTargetCopy(void *node, int idx);
+extern unsigned short Ov002_GetTargetSlot(void *node, int);
+extern int Ov002_GetTargetCopy(void *effect, int index);
 extern unsigned int Card_GetType(int id);
 
-int Ov002_AiRepliesWithGraverobber(struct NodeA *a, struct NodeA *b) {
+int Ov002_AiRepliesWithGraverobber(Ov002Effect *effect, Ov002Effect *previous) {
     int i;
-    if (!b)
+
+    if (!previous) {
         return 0;
-    if (b->side == a->side)
+    }
+    if (previous->player == effect->player) {
         return 0;
-    for (i = 0; i < b->cnt; i++) {
-        int v = Ov002_GetTargetSlot(b, i);
-        u16 w = v;
-        int hi = (w >> 8) & 0xff;
-        if ((v & 0xff) != a->side && hi == 0xe) {
-            int r = Ov002_GetTargetCopy(b, i);
-            if (Card_GetType(data_ov002_022cf08c.records[r].id) == 0x16) {
-                data_ov002_022cd444[4] = r;
+    }
+    for (i = 0; i < previous->targetCount; i++) {
+        int target = Ov002_GetTargetSlot(previous, i);
+        u16 packed = target;
+        int area = (packed >> 8) & 0xff;
+        if ((target & 0xff) != effect->player && area == GRAVE) {
+            int copy = Ov002_GetTargetCopy(previous, i);
+            if (Card_GetType(DUEL.records[copy].id) == CARD_TYPE_SPELL) {
+                AI_STATE.choice = copy;
                 return 1;
             }
         }

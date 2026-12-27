@@ -1,21 +1,22 @@
-/* Ov002_FilterAttackTarget: gate on a != cd314[0] and (arg1+arg2) <= 4, then call
- * Ov002_CanAttackMonster(cd314[0], cd314.f1c, a, arg1+arg2, 1); return 0x800 if nonzero. */
+#include "../game/ov002_battle.h"
 
-extern char gOv002_Battle[];
-extern int Ov002_CanAttackMonster(int a, int b, int c, int d, int e);
+extern int Ov002_CanAttackMonster(int player, int slot, int other, int target, int mode);
 
-int Ov002_FilterAttackTarget(int a, int arg1, int arg2)
-{
-    int g0 = *(int *)(gOv002_Battle + 0x0);
-    int sum;
+/* The selection handler expects a mask of actions allowed at this location. */
+int Ov002_FilterAttackTarget(int player, int area, int index) {
+    int attacker = BATTLE.player;
+    int slot;
 
-    if (a == g0)
-        goto ret0;
-    sum = arg1 + arg2;
-    if (sum > 4)
-        goto ret0;
-    if (Ov002_CanAttackMonster(g0, *(int *)(gOv002_Battle + 0x1c), a, sum, 1) != 0)
-        return 0x800;
-ret0:
+    if (player == attacker) {
+        goto invalid;
+    }
+    slot = area + index;
+    if (slot > LAST_MONSTER_SLOT) {
+        goto invalid;
+    }
+    if (Ov002_CanAttackMonster(attacker, BATTLE.slot, player, slot, 1) != 0) {
+        return PICK_TARGET_MASK;
+    }
+invalid:
     return 0;
 }

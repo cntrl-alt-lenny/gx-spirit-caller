@@ -1,7 +1,7 @@
 #include <nitro/os_time.h>
 
 extern void *DwcMatch_GetWork(void);
-extern int func_020529e8(int kind, int id, int data, int size);
+extern int func_020529e8(int kind, int id, void *data, int size);
 
 typedef struct {
     unsigned char pad0[0xd];
@@ -36,7 +36,7 @@ void func_0204bb5c(int id, int kind) {
         data[1] = ((State *)DwcMatch_GetWork())->value >> 8;
         break;
     }
-    func_020529e8(kind, id, (int)data, 4);
+    func_020529e8(kind, id, data, 4);
     p = DwcMatch_GetWork();
     time = OS_GetTick();
     p->timeLo = (int)time;

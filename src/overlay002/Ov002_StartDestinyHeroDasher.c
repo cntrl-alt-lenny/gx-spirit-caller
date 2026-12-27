@@ -1,3 +1,4 @@
+#include "game/ov002_choice_ids.h"
 #include "game/ov002_duel.h"
 
 typedef struct {
@@ -10,26 +11,26 @@ typedef struct { char pad[0x5b4]; int state; } State;
 extern State data_ov002_022ce288;
 extern int data_ov002_022cd744[];
 
-extern int func_ov002_021ff46c(Self *p, int unused1);
-extern int func_ov002_0227ddf8(Self *p);
-extern int func_ov002_021ae4bc(int self, int idx);
-extern void Ov002_QueueCardActivation(int arg0, int arg1, int idx);
-extern int Ov002_CountListableCards(void *self, int arg1, int arg2);
-extern void func_ov002_021ae400(int a, int b);
-extern void Ov002_AiPickTarget(int a, int b, int (*callback)(int,int,int));
-extern void func_ov002_022592ec(int arg0);
+extern int Ov002_CanActivateSummonFromHandList(Self *effect, int context);
+extern int Ov002_AiAnswerEffectPrompt(Self *effect);
+extern int Ov002_AskYesNoAboutCard(int question, int copy);
+extern void Ov002_QueueCardActivation(int player, int area, int copy);
+extern int Ov002_CountListableCards(int player, int card, int filter);
+extern void Ov002_ShowPrompt(int player, int text);
+extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int,int,int));
+extern void func_ov002_022592ec(int filter);
 extern int Ov002_IsTargetPicked(void);
-extern void Ov002_QueueShowHandCard(int arg0, int arg1);
+extern void Ov002_QueueShowHandCard(int player, int copy);
 extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
-extern int func_ov002_022107b4(int a, int b, int c);
+extern int Ov002_GetOwnListableHandAction(int a, int b, int c);
 int Ov002_StartDestinyHeroDasher(Self *p, int arg1) {
  unsigned int i;
  int last, count;
  switch(data_ov002_022ce288.state) {
  case 0:
-  if(func_ov002_021ff46c(p,arg1)==0) return -1;
-  if(data_ov002_022cd744[p->side]==1) data_ov002_022cf16c.dialogResult=func_ov002_0227ddf8(p);
-  else func_ov002_021ae4bc(250,p->slot);
+  if(Ov002_CanActivateSummonFromHandList(p,arg1)==0) return -1;
+  if(data_ov002_022cd744[p->side]==1) data_ov002_022cf16c.dialogResult=Ov002_AiAnswerEffectPrompt(p);
+  else Ov002_AskYesNoAboutCard(250,p->slot);
   data_ov002_022ce288.state++;
   return 0;
  case 1:
@@ -52,9 +53,9 @@ int Ov002_StartDestinyHeroDasher(Self *p, int arg1) {
   data_ov002_022ce288.state++;
   return 0;
  case 2:
-  func_ov002_021ae400(p->side,0x11e);
-  if(data_ov002_022cd744[p->side]==1) Ov002_AiPickTarget(p->side,p->id,func_ov002_022107b4);
-  else func_ov002_022592ec((int)func_ov002_022107b4);
+  Ov002_ShowPrompt(p->side,MSG_SUMMON_FROM_HAND);
+  if(data_ov002_022cd744[p->side]==1) Ov002_AiPickTarget(p->side,p->id,Ov002_GetOwnListableHandAction);
+  else func_ov002_022592ec((int)Ov002_GetOwnListableHandAction);
   data_ov002_022ce288.state++;
   return 0;
  case 3:

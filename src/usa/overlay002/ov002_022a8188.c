@@ -1,15 +1,6 @@
-/* func_ov002_022a8188: clear 2 fields at offsets 0x588 and 0x58c,
- * `obj[0x58c] = 0; obj[0x588] = 0;` order matches baserom emit
- * (store 0x58c first — that's why the literal sequence fits the
- * 0x0 in r1 once and reuses it).
- *
- *     mov r1, #0x0
- *     str r1, [r0, #0x58c]
- *     str r1, [r0, #0x588]
- *     bx  lr
- */
+#include "../game/ov002_markers.h"
 
-void func_ov002_022a8188(void *obj) {
-    *(int *)((char *)obj + 0x58c) = 0;
-    *(int *)((char *)obj + 0x588) = 0;
+void Ov002_ClearSelectableMasks(Ov002BoardMarkers *board) {
+    board->selectable[1] = 0;
+    board->selectable[0] = 0;
 }

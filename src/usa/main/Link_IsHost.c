@@ -1,13 +1,13 @@
 extern int Wireless_IsParent(void);
-extern int func_020325e0(void);
-extern int func_02046a58(void);
+extern int Link_ReadKind(void);
+extern int Dwc_GetLocalPlayerId(void);
 
 int Link_IsHost(void) {
-    switch (func_020325e0()) {
+    switch (Link_ReadKind()) {
     case 1:
         return Wireless_IsParent();
     case 2:
-        return func_02046a58() == 0;
+        return Dwc_GetLocalPlayerId() == 0;
     }
     return 0;
 }

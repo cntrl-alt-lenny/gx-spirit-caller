@@ -269,7 +269,6 @@ enum {
 #define COPY_SPRITE(sprite) \
     MIi_CpuCopy16(sprite, SpriteList_Add(ENGINE_SUB, 0), sizeof(Sprite))
 
-
 extern u32 Ov008_CountBits(u32 bits);
 extern int Ov008_Rand(void);
 extern int Ov008_IsTouched(int left, int top, int right, int bottom);
@@ -365,7 +364,7 @@ extern void Ov008_LoadPacksAndCards(void);
 extern void Ov008_LoadScrolledPacksAndCards(int count, int down);
 extern void Ov008_DrawOpeningPage(void);
 extern void Ov008_DrawBoughtPacks(void);
-extern void Ov008_DrawCards(int x, int y, int number);
+extern void Ov008_DrawCards(int packX, int packY, int number);
 extern void Ov008_DrawOpeningCursor(int row);
 
 /* The upper screen */
@@ -417,18 +416,17 @@ extern void PackShop_SellSome(void);                /* other customers buy somet
 extern u16 SysWork_GetDay(void);                 /* the day */
 extern u32 SysWork_GetTime(void);                 /* the time of the day, up to 255 */
 extern int Time_GetSlot(int time);             /* in 16 parts */
-extern void PackText_SetWork(int *packText);       /* gives the names and texts a place to live */
+extern void PackText_SetWork(int *files);       /* gives the names and texts a place to live */
 extern void PackText_Load(int language);        /* loads them */
 extern void PackText_Free(void);                /* frees them */
-extern char *PackText_GetName(int pack);           /* the name */
-extern char *PackText_GetText(int pack);           /* the text */
-extern int Pack_ListCards(int pack, int *cards, int max);    /* its cards, with a 0 at the end */
-extern u32 Card_GetRarity(int card);             /* its kind: 4, 3, 2 and 1 are special */
-extern int Card_WasObtained(int card);             /* the player has it */
-extern void Card_Give(int card, int count); /* both give it to the player */
-extern void func_0202bbec(int card, int count);
-extern void *Card_LoadSmallPicture(int card);           /* loads its small picture; 0: the colours */
-extern void *Task_PostLocked(int size, int align, int flags);       /* allocates, in fact */
+extern char *PackText_GetName(int index);           /* the name */
+extern char *PackText_GetText(int index);           /* the text */
+extern int Pack_ListCards(int pack, int *out, int capacity);    /* its cards, with a 0 at the end */
+extern u32 Card_GetRarity(int id);             /* its kind: 4, 3, 2 and 1 are special */
+extern int Card_WasObtained(int id);             /* the player has it */
+extern void Card_Give(int id, int count); /* both give it to the player */
+extern void func_0202bbec(int card, int enabled);
+extern void *Card_LoadSmallPicture(int id);           /* loads its small picture; 0: the colours */
 
 /* SHOP_FLAG_: the stock went down already at that time of the day. */
 #define SHOP_FLAG_TIME_8 0x8000
@@ -439,13 +437,13 @@ extern void Object3d_Update(void);                /* one frame */
 extern void Object3d_Draw(void);                /* draws */
 extern void Object3d_Init(int count);           /* makes room for objects */
 extern void Object3d_Finish(void);                /* frees it */
-extern int TextureVram_Init(u16 textureBanks, u16 paletteBanks, u32 unk2, u32 unk3, u32 unk4);
+extern int TextureVram_Init(u16 textureBanks, u16 paletteBanks, u32 size, u32 source, u32 unk4);
 #define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
 
 /* The card text of main (/Duel2D/page_lr) */
-extern void CardText_Init(int layer1, int layer2);          /* sets it up */
-extern void CardText_SetVisible(int shown);
-extern void CardText_SetCard(int card);
+extern void CardText_Init(int background, int foreground);          /* sets it up */
+extern void CardText_SetVisible(int active);
+extern void CardText_SetCard(int id);
 extern int CardText_HasMore(void);                 /* is there more text? */
 extern void CardText_TurnPage(void);                /* turns the page */
 extern int CardText_Update(void);                 /* updates */

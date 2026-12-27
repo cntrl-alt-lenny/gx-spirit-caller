@@ -1,6 +1,6 @@
 extern struct { char _pad[0xd0]; unsigned int f_d0; } data_ov002_022d008c;
-extern int func_ov002_02217798(void *a, void *b);
-extern int func_ov002_02220508(void *a, void *b);
+extern int Ov002_ResolveRedirectEffectTarget(void *effect, void *previous);
+extern int Ov002_ResolveRedirectAttackToStoredTarget(void *effect, void *b);
 
 struct S {
     char _pad[4];
@@ -18,7 +18,7 @@ int Ov002_ResolveShift(struct S *a, void *b) {
     }
     switch (a->f_a) {
     case 1:
-        return func_ov002_02217798(a, b);
+        return Ov002_ResolveRedirectEffectTarget(a, b);
     case 2:
         v = data_ov002_022d008c.f_d0;
         if (v & 1) {
@@ -27,7 +27,7 @@ int Ov002_ResolveShift(struct S *a, void *b) {
         if (((v >> 1) & 1) == 0) {
             return 0;
         }
-        return func_ov002_02220508(a, b);
+        return Ov002_ResolveRedirectAttackToStoredTarget(a, b);
     default:
         return 0;
     }

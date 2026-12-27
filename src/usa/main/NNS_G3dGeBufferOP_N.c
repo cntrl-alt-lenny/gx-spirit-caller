@@ -1,27 +1,27 @@
-/* data_021a4744 is volatile because the original reloads it at each of three
- * tests; a plain int is CSE'd by both compiler tiers and no longer matches. */
+/* Queue the command and its words together. Flush first if the whole command will not fit. */
 #include <nitro/mi.h>
 
-struct Buf { int count; int data[1]; };
-
+struct Buf {
+    int count;
+    int data[1];
+};
 extern struct Buf *data_021a4740;
 extern volatile int data_021a4744;
-
 extern void NNS_G3dGeWaitSendDL(void);
 extern void NNS_G3dGeFlushBuffer(void);
 
-void NNS_G3dGeBufferOP_N(int cmd, void *src, int n)
-{
+void NNS_G3dGeBufferOP_N(int command, void *parameters, int n) {
     if (data_021a4740 != 0) {
         if (data_021a4744 != 0) {
             int idx = data_021a4740->count;
+
             if ((unsigned)(idx + 1 + n) <= 0xc0) {
                 data_021a4740->count = idx + 1;
-                data_021a4740->data[idx] = cmd;
+                data_021a4740->data[idx] = command;
                 if (n == 0) {
                     return;
                 }
-                MIi_CpuCopyFast(src, &data_021a4740->data[data_021a4740->count], n * 4);
+                MIi_CpuCopyFast(parameters, &data_021a4740->data[data_021a4740->count], n * 4);
                 data_021a4740->count += n;
                 return;
             }
@@ -34,6 +34,6 @@ void NNS_G3dGeBufferOP_N(int cmd, void *src, int n)
     } else if (data_021a4744 != 0) {
         NNS_G3dGeWaitSendDL();
     }
-    *(int *)0x04000400 = cmd;
-    MIi_CpuSend32(src, (void *)0x04000400, n * 4);
+    *(int *)0x04000400 = command;
+    MIi_CpuSend32(parameters, (void *)0x04000400, n * 4);
 }

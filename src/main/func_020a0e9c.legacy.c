@@ -18,8 +18,8 @@ typedef struct {
     P5_t *field_14;
 } A0_t;
 
-extern int FS_FindArchive(void *a, int b);
-extern int FS_OpenFileDirect(void *self, int a1, int a2, int a3, int a4);
+extern int FS_FindArchive(void *name, int length);
+extern int FS_OpenFileDirect(void *file, int archive, int start, int end, int a4);
 
 int func_020a0e9c(A0_t *a0) {
     P4_t *p4 = a0->field_10;

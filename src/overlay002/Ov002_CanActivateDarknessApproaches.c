@@ -9,15 +9,15 @@ typedef struct {
     unsigned short pad4 : 1;
 } Card;
 
-extern int Ov002_CountActiveCards(int code);
-extern int func_ov002_021ff14c(int a, int b, int c, int d, int e);
+extern int Ov002_CountActiveCards(int id);
+extern int Ov002_HasDiscardCostCards(int a, int b, int c, int d, int e);
 
 int Ov002_CanActivateDarknessApproaches(Card *p) {
     if (Ov002_CountActiveCards(0x135d) != 0) {
         return 0;
     }
     if (p->kind != 0x23) {
-        if (func_ov002_021ff14c(p->side, 2, p->val, 0, 0) == 0) {
+        if (Ov002_HasDiscardCostCards(p->side, 2, p->val, 0, 0) == 0) {
             return 0;
         }
     }

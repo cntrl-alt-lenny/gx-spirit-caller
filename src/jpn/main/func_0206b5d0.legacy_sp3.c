@@ -10,8 +10,8 @@
  *     ldmia sp!, {pc}
  */
 
-extern int *DArray_GetItem(int x, int);
+extern void **DArray_GetItem(void *array, int index);
 
-int func_0206b5d0(int *p, int arg1) {
+void *func_0206b5d0(void **p, int arg1) {
     return *DArray_GetItem(p[1], arg1);
 }

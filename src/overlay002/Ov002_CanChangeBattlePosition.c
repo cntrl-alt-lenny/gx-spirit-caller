@@ -1,3 +1,5 @@
+#include "game/ov002_areas.h"
+
 struct Card { unsigned id:13; unsigned rest:19; };
 struct Entry { struct Card c; char pad[16]; };
 struct Player { char pad[48]; struct Entry cards[5]; char tail[2004]; };
@@ -9,18 +11,18 @@ extern char data_ov002_022cf1ac[];
 extern char data_ov002_022cf1a4[];
 extern struct G73c data_ov002_022cd73c;
 extern struct G16c data_ov002_022d016c;
-extern int Ov002_SlotHasEffect(int a, int b, int c);
-extern int func_ov002_021b314c(int a, int b, int c);
-extern int func_ov002_021b30ac(int a, int b, int c);
-extern int Ov002_GetSlotCardId(int a, int b);
+extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
+extern int Ov002_CountEffectiveSlotLinksById(int player, int slot, int sourceId);
+extern int Ov002_CountEnabledSlotLinksById(int player, int slot, int sourceId);
+extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountActiveCards(int a);
+extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CountActiveCardsExceptSides(int a, int b, int c);
-extern int Ov002_CountSpellTrapsBelowCounterLimit(int a, int b);
+extern int Ov002_CountSpellTrapsBelowCounterLimit(int player, int target);
 extern int Ov002_IsSlotProhibited(int a, int b);
-extern int Ov002_GetSpellImmunityMask(int a, int b);
-extern int Ov002_GetTrapImmunityMask(int a, int b);
-extern int Ov002_GetSlotType(int a, int b);
+extern int Ov002_GetSpellImmunityMask(int self, int idx);
+extern int Ov002_GetTrapImmunityMask(int self, int idx);
+extern int Ov002_GetSlotType(int player, int slot);
 
 int Ov002_CanChangeBattlePosition(int arg0, int arg1) {
     int r4 = arg0 & 1;
@@ -34,15 +36,15 @@ int Ov002_CanChangeBattlePosition(int arg0, int arg1) {
     }
     r4 = Ov002_GetSpellImmunityMask(arg0, arg1);
     r5 = Ov002_GetTrapImmunityMask(arg0, arg1);
-    if (!Ov002_SlotHasEffect(arg0, 0xb, 0x12ce)
-        && !Ov002_SlotHasEffect(arg0, 0xb, 0x131e)
+    if (!Ov002_SlotHasEffect(arg0, PLAYER_EFFECTS, 0x12ce)
+        && !Ov002_SlotHasEffect(arg0, PLAYER_EFFECTS, 0x131e)
         && !Ov002_SlotHasEffect(arg0, arg1, 0x17b3)
         && !Ov002_SlotHasEffect(arg0, arg1, 0x1990)
-        && !func_ov002_021b314c(arg0, arg1, 0x1103)
-        && !func_ov002_021b314c(arg0, arg1, 0x1243)
-        && !func_ov002_021b314c(arg0, arg1, 0x14b2)
-        && !func_ov002_021b314c(arg0, arg1, 0x1842)
-        && !func_ov002_021b30ac(arg0, arg1, 0x1743)) {
+        && !Ov002_CountEffectiveSlotLinksById(arg0, arg1, 0x1103)
+        && !Ov002_CountEffectiveSlotLinksById(arg0, arg1, 0x1243)
+        && !Ov002_CountEffectiveSlotLinksById(arg0, arg1, 0x14b2)
+        && !Ov002_CountEffectiveSlotLinksById(arg0, arg1, 0x1842)
+        && !Ov002_CountEnabledSlotLinksById(arg0, arg1, 0x1743)) {
         if (Ov002_CountActiveCards(0x1284) - (Ov002_GetSlotCardId(arg0, arg1) == 0x1284) <= 0) {
             if (!(Ov002_CountActiveCardsExceptSides(0x10ef, arg0, r5) != 0 && *(unsigned short *)(&(data_ov002_022cf1a4 + po)[eo]) != 0 && Ov002_GetSlotType(arg0, arg1) == 1)) {
                 if (!(Ov002_CountActiveCardsExceptSides(0x15fb, arg0, r5) != 0 && *(unsigned short *)(&(data_ov002_022cf1a4 + po)[eo]) != 0)) {

@@ -12,13 +12,13 @@ typedef struct {
 } Self;
 struct Node0223def4 { char _pad[8]; u16 arr8[5]; u16 f18; };
 
-extern int Ov002_FindInGrave(int player, int id);
+extern int Ov002_FindInGrave(int player, int copy);
 extern int func_ov002_021b9ba0(Ov002CardWord *p);
 extern int Ov002_CountFreeMonsterZones(int arg0);
 extern int Ov002_CanSpecialSummon(int a);
-extern int Ov002_DrawCards(int a, int b);
-extern int Ov002_GetTargetCopy(struct Node0223def4 *self, int idx);
-extern void func_ov002_0227adb8(int side, void *p, int c, int d);
+extern int Ov002_DrawCards(int player, int count);
+extern int Ov002_GetTargetCopy(struct Node0223def4 *effect, int index);
+extern void func_ov002_0227adb8(int player, void *card, int faceUp, int sourceAndFlags);
 int Ov002_ResolveLevelModulation(Self *self) {
     int side = self->player ^ self->flip;
     int index;

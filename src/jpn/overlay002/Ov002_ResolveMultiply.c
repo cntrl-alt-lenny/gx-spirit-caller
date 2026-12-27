@@ -8,7 +8,8 @@ extern int func_ov002_021ca310(int arg0, int arg1);
 extern int Ov002_CountFreeMonsterZones(int arg0);
 extern void func_ov002_021e2a4c(void);
 extern void func_ov002_021e2b6c(void);
-extern void func_ov002_0227ab74(int side, void *slot, int a, int b, unsigned int flags);
+extern void func_ov002_0227ab74(int player, void *card, int faceUp, int position,
+        unsigned int sourceAndFlags);
 int Ov002_ResolveMultiply(struct Obj *p) {
 
     if (p->skip) return 0;

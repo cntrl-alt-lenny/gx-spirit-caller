@@ -4,9 +4,9 @@
 struct Ov002Self { unsigned short f0; unsigned short b0 : 1; };
 struct F2Bits { unsigned short b0 : 1; unsigned short f1_5 : 5; };
 
-extern int Ov002_CountFaceUpCardsOfExcept(int bit0, int field0, int fivebit);
+extern int Ov002_CountFaceUpCardsOfExcept(int player, int want, int exclude);
 extern char data_ov002_022d016c[];
-extern int Ov002_CountActiveCardsOf(int a, int b, int c);
+extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 
 int Ov002_CanActivateCard7(struct Ov002Self *self) {
     struct F2Bits *f2 = (struct F2Bits *)((char *)self + 2);

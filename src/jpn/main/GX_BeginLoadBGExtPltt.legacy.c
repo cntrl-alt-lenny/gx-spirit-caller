@@ -3,8 +3,7 @@ extern int data_021a6254;
 extern int data_021a6250;
 extern int data_021a624c;
 
-void GX_BeginLoadBGExtPltt(void)
-{
+void GX_BeginLoadBGExtPltt(void) {
     int r = func_0208ce38();
     data_021a6254 = r;
     switch (r) {

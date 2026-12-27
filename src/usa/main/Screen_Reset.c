@@ -1,10 +1,8 @@
-/* Screen_Reset: shutdown/reset sequence. 11 subsystem teardown calls,
- * then GX_SetGraphicsMode(1,0,0), GXS_SetGraphicsMode(0), then zero a block of
- * display MMIO. r1 reaches 0x4001010 via +0x1000 from the 0x4000010 base;
- * 0x4001014 is a separate literal (engine B block).
- */
+#include "../game/scene2d.h"
+
 #include <nitro/gx.h>
 
+/* Reset the video memory banks before resetting the display modes. */
 extern int func_0208ce70(void);
 extern int func_0208cdc4(void);
 extern int func_0208ce5c(void);
@@ -18,8 +16,6 @@ extern int func_0208cdec(void);
 extern int func_0208cdd8(void);
 
 void Screen_Reset(void) {
-    volatile int *b = (volatile int *)0x4001014;
-
     func_0208ce70();
     func_0208cdc4();
     func_0208ce5c();
@@ -34,12 +30,12 @@ void Screen_Reset(void) {
     GX_SetGraphicsMode(1, 0, 0);
     GXS_SetGraphicsMode(0);
 
-    *(volatile int *)0x4000010 = 0;
-    *(volatile int *)0x4000014 = 0;
-    *(volatile int *)0x4000018 = 0;
-    *(volatile int *)0x400001c = 0;
-    *(volatile int *)0x4001010 = 0;
-    b[0] = 0;
-    b[1] = 0;
-    b[2] = 0;
+    REG_BG0OFS = 0;
+    REG_BG1OFS = 0;
+    REG_BG2OFS = 0;
+    REG_BG3OFS = 0;
+    REG_DB_BG0OFS = 0;
+    REG_DB_BG1OFS = 0;
+    REG_DB_BG2OFS = 0;
+    REG_DB_BG3OFS = 0;
 }

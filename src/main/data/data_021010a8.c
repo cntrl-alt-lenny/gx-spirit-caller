@@ -1,7 +1,7 @@
 /* data_021010a8 (4 bytes, 4-aligned): string constant.
  * "us" (2 chars + NUL, zero-padded to 4 bytes (automatic from array size >
  * literal length)).
- * Reader(s): func_0205dba4 (relocs.txt from:0x0205f830 kind:load
+ * Reader(s): Gpi_ProcessSearchOperation (relocs.txt from:0x0205f830 kind:load
  * to:0x021010a8).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x021010a8-0x021010ac.

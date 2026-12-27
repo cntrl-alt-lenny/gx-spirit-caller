@@ -1,10 +1,12 @@
-extern int gCardTableLength;
-extern unsigned char gSave[];
+#include "game/card_data.h"
+
+#include "game/scene2d.h"
 
 void Card_ClearNewMarks(void) {
-    int i;
-    int n = gCardTableLength;
-    for (i = 0; i < n; i++) {
-        gSave[0xf6c + i] &= ~8;
+    int index;
+    int length = gCardTableLength;
+
+    for (index = 0; index < length; index++) {
+        gSave.cardMarks[index] &= ~(1 << CARD_MARK_NEW);
     }
 }

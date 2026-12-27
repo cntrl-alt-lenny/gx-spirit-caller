@@ -2,7 +2,7 @@
 
 struct Card { u32 id:13; u32 side:1; u32 rest:8; u32 index:8; u32 tail:2; };
 
-extern void func_ov002_0229cc4c(void *dst, int size);
+extern void Ov002_ClearDuelBytes(void *dst, int size);
 extern void Ov002_CopyCardWord(int *dst, const int *src);
 extern void Ov002_WriteSlotFlag(int arg0, int arg1, int arg2, int arg3);
 
@@ -13,7 +13,7 @@ void Ov002_InitSpellOrTrapSlot(int player, int slot, struct Card *card, int valu
     u16 bits;
     u16 count;
 
-    func_ov002_0229cc4c(entry, 20);
+    Ov002_ClearDuelBytes(entry, 20);
     Ov002_CopyCardWord((int *)&entry->card, (const int *)card);
     entry->serial = ++data_ov002_022cf08c.serial;
     entry->value = 0;

@@ -5,7 +5,7 @@ typedef struct {
 
 extern Ctx_0204bf00 *DwcMatch_GetWork(void);
 extern void func_0204bd18(void);
-extern void func_0204bed0(int);
+extern void func_0204bed0(int action);
 
 void func_0204be8c(void) {
     if (DwcMatch_GetWork()->field_15 == 2) {

@@ -60,7 +60,7 @@ int Ov005_UpdateTreeList(TreeList *list, int time, void *manager, void *out) {
 
                 position[0] = FX(icon->x);
                 position[1] = FX(icon->y);
-                used = NNS_G2dMakeCellToOams(*(Sprite **)out, available,
+                used = NNS_G2dMakeCellToOams(*(Sprite **)out, (u16)available,
                     list->iconCells[icon->icon], 0, position, 0, 0);
                 available -= used;
                 *(Sprite **)out += used;

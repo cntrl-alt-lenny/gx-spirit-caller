@@ -10,14 +10,14 @@ typedef struct {
 
 extern u32 data_ov002_022ce288[];
 extern u16 data_ov002_022d0e6c[];
-extern void func_ov002_0226b258(int player, int slot);
+extern void Ov002_RequestDieRoll(int player, int slot);
 extern int Ov002_DestroySlot(u32 a, u32 b, u32 c);
 
 int Ov002_ResolveNeedleWall(Arg *p)
 {
     switch (*(u32 *)((char *)data_ov002_022ce288 + 0x5a8)) {
     case 0x80:
-        func_ov002_0226b258(p->a, p->b);
+        Ov002_RequestDieRoll(p->a, p->b);
         return 0x7f;
     case 0x7f: {
         u32 n = *(u16 *)((char *)data_ov002_022d0e6c + 0xb0);

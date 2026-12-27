@@ -1,4 +1,3 @@
-/* USA: textWidths is at 0x0220ef44, 0x260 bytes earlier than in EUR. */
 #include "../game/ov004_core.h"
 
 /* Draws a text, centred, into the memory of sprites with 32 by 16 pixels. */

@@ -4,8 +4,8 @@ typedef struct {
 } entry_02065fa8_t;
 
 extern void *data_0219e888;
-extern int DArray_GetCount(void *p);
-extern void *DArray_GetItem(char *s, int index);
+extern int DArray_GetCount(void *array);
+extern void *DArray_GetItem(char *array, int index);
 
 entry_02065fa8_t *func_02065f34(int key) {
     entry_02065fa8_t *e;

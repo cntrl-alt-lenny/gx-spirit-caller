@@ -1,4 +1,4 @@
-/* data_020e0e70: the first script that func_ov002_022b5590 opens. */
+/* data_020e0e70: the first script that Ov002_InitDuelEffects opens. */
 #include "game/script_player.h"
 
 extern char data_020e1090[];

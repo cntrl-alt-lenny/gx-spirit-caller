@@ -2,7 +2,7 @@
  * then SOCL_SocketIsInTrash (this last guard succeeds by returning 1). */
 
 extern int SOCL_SocketIsInvalid(int a0);
-extern int SOCL_SocketIsInTrash(int a0);
+extern int SOCL_SocketIsInTrash(int socket);
 
 int SOCL_IsClosed(int param0) {
     if (param0 < 0) {

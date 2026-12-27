@@ -13,7 +13,7 @@ typedef struct {
     Task sentinel;
 } Context;
 extern int OS_GetThreadPriority(void *p);
-extern int OS_SetThreadPriority(char *a0, void *a1);
+extern int OS_SetThreadPriority(char *thread, void *priority);
 extern void OS_SleepThread(void *q);
 extern void OS_ExitThread(void);
 void func_020a5828(Context *ctx) {

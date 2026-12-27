@@ -1,6 +1,5 @@
-/* Card_IsToken: returns `Card_GetKind() == 9`. */
+#include "../game/card_data.h"
 
-extern int Card_GetKind(int);
-int Card_IsToken(int arg0) {
-    return Card_GetKind(arg0) == 9;
+int Card_IsToken(int id) {
+    return Card_GetKind(id) == 9;
 }

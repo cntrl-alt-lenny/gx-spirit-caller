@@ -18,7 +18,7 @@ extern void func_0204c398(int);
 extern void *func_0204cdc8(int);
 extern void func_0204cf08(int,int,int);
 /* The original consumes r0 from this dispatcher, despite its C definition returning void. */
-extern int func_0204d3c4(int);
+extern int DwcMatch_CheckCommandResult(int);
 extern int func_0204ea5c(unsigned char, void *, int, int, const int *, int);
 extern u64 OS_GetTick(void);
 extern u64 _ll_udiv(u64,u64);
@@ -59,7 +59,7 @@ void func_0204ab88(void) {
     void *a=DwcMatch_GetWork();
     void *b=DwcMatch_GetWork();
     int r=func_0204ea5c(17,((Context *)a)->objects[i],((Context *)b)->words[i],DwcMatch_GetWork()->unka4[i],0,0);
-    if (func_0204d3c4(r)) return;
+    if (DwcMatch_CheckCommandResult(r)) return;
    }
   }
   data_0219dba4->stage++; return;
@@ -74,14 +74,14 @@ void func_0204ab88(void) {
   if (_ll_udiv((OS_GetTick()-t->tick)<<6,0x82ea)<(t->delay>>2)) return;
  }
  if (DwcMatch_GetWork()->unk1fc!=0) {
-  if (func_0204d3c4((int)func_0204cdc8(DwcMatch_GetWork()->unk1fc))) return;
+  if (DwcMatch_CheckCommandResult((int)func_0204cdc8(DwcMatch_GetWork()->unk1fc))) return;
  }
  DwcMatch_SetState(19);
  for(i=1;i<=DwcMatch_GetWork()->count;i++) {
   void *a=DwcMatch_GetWork();
   void *b=DwcMatch_GetWork();
   int r=func_0204ea5c(17,((Context *)a)->objects[i],((Context *)b)->words[i],DwcMatch_GetWork()->unka4[i],0,0);
-  if (func_0204d3c4(r)) return;
+  if (DwcMatch_CheckCommandResult(r)) return;
  }
  t=data_0219dba4; t->tick=OS_GetTick(); t->stage=1;
 }

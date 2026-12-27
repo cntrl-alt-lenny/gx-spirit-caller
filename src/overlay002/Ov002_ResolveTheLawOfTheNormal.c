@@ -4,9 +4,9 @@ struct Self { u16 kind; u16 side:1; u16 slot:5; u16 rest:10; };
 struct State { char pad[0x5a8]; int phase; };
 extern struct State data_ov002_022ce288;
 
-extern void Ov002_DiscardHandCard(void *arg0, int arg1, int arg2);
+extern void Ov002_DiscardHandCard(int arg0, int arg1, int arg2);
 extern int Ov002_DestroySlots(int a, int b);
-extern int Ov002_GetFittingSlots(void *self);
+extern int Ov002_GetFittingSlots(void *effect);
 int Ov002_ResolveTheLawOfTheNormal(struct Self *self) {
  switch (data_ov002_022ce288.phase) {
  case 0x80: {

@@ -1,5 +1,5 @@
 extern int func_020307b4(int a);
-extern int Card_IsSpecialSummonOnly(int a);
+extern int Card_IsSpecialSummonOnly(int card);
 extern int Ov002_CountFaceUpCardsOf(int player, int id);
 extern int func_020317e4(int a);
 extern int func_ov002_021ca310(int a, int b);

@@ -5,8 +5,8 @@
  *     bx  ip
  */
 
-extern int Ov002_QueueMoveCopyDeckToHand(int a, int b, int c);
+extern int Ov002_QueueMoveCopyDeckToHand(int a, void *rec, int c);
 
-int Ov002_AddDeckCardToHand(int a, int b) {
+int Ov002_AddDeckCardToHand(int a, void *b) {
     return Ov002_QueueMoveCopyDeckToHand(a, b, 0x1);
 }

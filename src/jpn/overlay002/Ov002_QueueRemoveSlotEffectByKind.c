@@ -1,11 +1,13 @@
-/* Ov002_QueueCommand receives command 55 with arg1 and arg3 packed together.
- * The fourth halfword includes the 0x100 flag. */
+#include "game/ov002_command_ids.h"
+
 #include "ov002_core.h"
-extern int func_ov002_021b3f74(int a, int, int, int);
-void Ov002_QueueRemoveSlotEffectByKind(int arg0, int arg1, int arg2, int arg3, int arg4) {
-    int r = func_ov002_021b3f74(arg0, arg1, arg2, arg3);
-    if (r == 0) return;
-    Ov002_QueueCommand((u16)((arg0 ? 0x8000 : 0) | 55),
-                               (u16)((u8)arg1 | ((u8)arg3 << 8)),
-                               (u16)arg2, (u16)((u8)arg4 | 0x100));
+extern int Ov002_SlotHasEffectKind(int player, int slot, int effectId, int kind);
+
+void Ov002_QueueRemoveSlotEffectByKind(int player, int slot, int effect, int kind, int all) {
+    int r = Ov002_SlotHasEffectKind(player, slot, effect, kind);
+    if (r == 0) {
+        return;
+    }
+    Ov002_QueueCommand((u16)((player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_REMOVE_SLOT_EFFECT),
+            (u16)((u8)slot | ((u8)kind << 8)), (u16)effect, (u16)((u8)all | 0x100));
 }

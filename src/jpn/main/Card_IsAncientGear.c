@@ -1,20 +1,22 @@
-int Card_IsAncientGear(int x) {
-    switch (x) {
-    case 0x18ab:
-    case 0x18ac:
-    case 0x18ad:
-    case 0x19aa:
-    case 0x19ad:
-    case 0x19ae:
-    case 0x19b2:
-    case 0x19bb:
-    case 0x1ab9:
-    case 0x1aba:
-    case 0x1abb:
-    case 0x1abc:
-    case 0x1b14:
-    case 0x1b15:
-    case 0x1b17:
+#include "game/card_ids.h"
+
+int Card_IsAncientGear(int id) {
+    switch (id) {
+    case ANCIENT_GEAR_GOLEM:
+    case 6316:
+    case ANCIENT_GEAR_SOLDIER:
+    case 6570:
+    case 6573:
+    case 6574:
+    case ANCIENT_GEAR_CASTLE:
+    case 6587:
+    case ANCIENT_GEAR_ENGINEER:
+    case 6842:
+    case 6843:
+    case ANCIENT_GEAR_FIST:
+    case 6932:
+    case 6933:
+    case 6935:
         return 1;
     }
     return 0;

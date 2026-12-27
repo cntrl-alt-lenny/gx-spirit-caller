@@ -1,7 +1,7 @@
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
-extern int FSi_ExecuteSyncCommand(void *dev);
+extern int FSi_ExecuteSyncCommand(void *self);
 
 typedef struct {
     char pad[0xc];

@@ -20,8 +20,7 @@ extern char data_021a5138[];
 extern void EndSleep_stream(void *p);
 extern void BeginSleep_stream(void *a0);
 
-void NNS_SndStrmInit(struct Obj *o)
-{
+void NNS_SndStrmInit(struct Obj *o) {
     if (data_021a5134 == 0) {
         NNS_FndInitList(data_021a5138, 0);
         data_021a5134 = 1;

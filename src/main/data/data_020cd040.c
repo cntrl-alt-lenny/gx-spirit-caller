@@ -1,4 +1,4 @@
-/* data_020cd040: the script that func_ov002_022b9da4 keeps as `supports`. */
+/* data_020cd040: the script that Ov002_UpdateBattleDamageEffect keeps as `supports`. */
 #include "game/script_player.h"
 
 extern char data_020cd0e8[];

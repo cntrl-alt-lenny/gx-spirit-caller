@@ -1,7 +1,7 @@
-/* func_02052bc4: thunk — `func_02052b34` with r1 = 1. */
+/* func_02052bc4: thunk — `DwcData_CanSendMessage` with r1 = 1. */
 
-extern int func_02052b34(int a, int b);
+extern int DwcData_CanSendMessage(int a, int b);
 
 int func_02052bc4(int a) {
-    return func_02052b34(a, 1);
+    return DwcData_CanSendMessage(a, 1);
 }

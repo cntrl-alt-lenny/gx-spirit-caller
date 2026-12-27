@@ -1,16 +1,6 @@
-/* func_ov002_02269aa0: hard-tier forwarder — calls func_ov002_022699c8 with
- * the caller's arg, then returns 0. Classic "delegate and report
- * failure/default" shape.
- *
- *     stmdb sp!, {r3, lr}
- *     bl    func_ov002_022699c8
- *     mov   r0, #0x0
- *     ldmia sp!, {r3, pc}
- */
+extern int Ov002_RunLinkEffectRequests(void);
 
-extern int func_ov002_022699c8(void);
-
-int func_ov002_02269aa0(void) {
-    func_ov002_022699c8();
+int Ov002_RunRemoteTurn(void) {
+    Ov002_RunLinkEffectRequests();
     return 0;
 }

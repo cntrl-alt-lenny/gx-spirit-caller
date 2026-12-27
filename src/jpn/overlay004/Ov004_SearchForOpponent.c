@@ -1,4 +1,3 @@
-/* JPN: the address at offset 0x3000 in the scene is 0x0220e2a0, 0x260 earlier than in EUR. */
 #include "ov004_wifi_task.h"
 
 extern const char *gOv004_WorldTypes[];     /* the number of SharedState.version as a text */
@@ -26,14 +25,14 @@ void Ov004_SearchForOpponent(WifiTask *task) {
         Ov004_OpenDialog(&gOv004_Dialog, GameText_Get(TEXT_SEARCHING), DIALOG_CANCEL);
         Ov004_OpenPanel(PLAYER_SELF);
         func_020337d8(func_02032638(), 2, 30000);
-        func_02033cec(&task->keys[KEY_DUEL_TYPE], gOv004_KeyGameType,
+        Wifi_InitSearchKey(&task->keys[KEY_DUEL_TYPE], gOv004_KeyGameType,
                       gOv004_Scene.settings[SEARCH_DUEL_TYPE] + FIRST_DUEL_TYPE);
-        func_02033cec(&task->keys[KEY_WORLD], gOv004_KeyWorldType, gSharedState.version);
-        func_02033cec(&task->keys[KEY_LEVEL], gOv004_KeyGameLevel,
+        Wifi_InitSearchKey(&task->keys[KEY_WORLD], gOv004_KeyWorldType, gSharedState.version);
+        Wifi_InitSearchKey(&task->keys[KEY_LEVEL], gOv004_KeyGameLevel,
                       GetLevelKey(gOv004_Scene.settings[SEARCH_LEVEL], data_0210586c->wifiLevel));
-        func_02033cec(&task->keys[KEY_LIMIT_OFF], gOv004_KeyLimitOff,
+        Wifi_InitSearchKey(&task->keys[KEY_LIMIT_OFF], gOv004_KeyLimitOff,
                       gOv004_Scene.hasForbiddenCard);
-        func_02033cec(&task->keys[KEY_ALL_WORLD], gOv004_KeyAllWorld,
+        Wifi_InitSearchKey(&task->keys[KEY_ALL_WORLD], gOv004_KeyAllWorld,
                       gOv004_Scene.settings[SEARCH_WORLD]);
         func_02033d28(task->keys, SEARCH_KEYS);
         task->isMatching = 0;

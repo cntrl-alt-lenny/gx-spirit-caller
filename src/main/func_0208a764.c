@@ -6,8 +6,8 @@ typedef struct Obj {
 } Obj;
 
 extern void FreeChannel(Obj *o);
-extern void RemoveCommandByPlayer(void *q, Obj *o);
-extern void FreePlayer(Obj *o);
+extern void RemoveCommandByPlayer(void *list, Obj *target);
+extern void FreePlayer(Obj *self);
 extern char data_021a5d30[];
 extern char *data_021a5840;
 

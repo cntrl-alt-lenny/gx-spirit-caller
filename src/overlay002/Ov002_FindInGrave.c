@@ -9,7 +9,7 @@ typedef struct {
 extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf180[];
 
-int Ov002_FindInGrave(int player, int id)
+int Ov002_FindInGrave(int player, int copy)
 {
     unsigned int i;
     int base = (player & 1) * 0x868;
@@ -19,7 +19,7 @@ int Ov002_FindInGrave(int player, int id)
         char *b = data_ov002_022cf16c + base;
         Entry *p = (Entry *)(b + 0x418);
         do {
-            if (id == p->hi * 2 + p->lo) {
+            if (copy == p->hi * 2 + p->lo) {
                 return i;
             }
             i++;

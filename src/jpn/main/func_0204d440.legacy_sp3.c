@@ -30,7 +30,7 @@ typedef struct {
 extern void func_0204afc0(int keep_start);
 extern int func_0204b28c(void);
 extern int func_0204ea5c(unsigned char type, void *arg1, int arg2, int arg3, const int *values, int count);
-extern void func_02067368(Mgr *m);
+extern void GsReport_ReportStateChange(Mgr *m);
 
 int func_0204d440(int a, int b, int c) {
     int args[2];
@@ -42,7 +42,7 @@ int func_0204d440(int a, int b, int c) {
     DwcMatch_GetWork()->unk20 = a;
     DwcMatch_GetWork()->unk1b4 = 0;
     DwcMatch_GetWork()->unk1c0 = 0;
-    func_02067368(((State *)DwcMatch_GetWork())->mgr);
+    GsReport_ReportStateChange(((State *)DwcMatch_GetWork())->mgr);
     DwcMatch_GetWork()->unk1fc = 0;
     DwcMatch_GetWork()->unkf4[DwcMatch_GetWork()->unk14 + 1] = a;
     DwcMatch_GetWork()->unk24[DwcMatch_GetWork()->unk14 + 1] = b;

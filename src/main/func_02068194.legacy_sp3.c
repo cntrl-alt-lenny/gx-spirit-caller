@@ -1,9 +1,9 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef struct { u8 kind, flags; u16 port; int addr; } Address;
-extern void func_0206844c(int *, int *);
+extern void GsQuery_AppendServer(int *, int *);
 extern int Gs_GetMilliseconds(void);
-extern int func_02054ca8(int, void *, int, int, Address *, int);
+extern int Gs_SendDatagram(int sock, void *buf, int len, int flags, Address *to, int tolen);
 extern void *__memcpy(void *, const void *, unsigned long);
 extern u8 data_02101d28[];
 extern u8 data_02101d38[];
@@ -11,7 +11,7 @@ void func_02068194(u8 *o, u8 *n) {
     u8 buf[260];
     Address a;
     int i, len;
-    func_0206844c((int *)(o + 8), (int *)n);
+    GsQuery_AppendServer((int *)(o + 8), (int *)n);
     *(int *)(n + 0x1c) = Gs_GetMilliseconds();
     a.flags = 2;
     if (n[0x14] & 0x20) return;
@@ -40,5 +40,5 @@ void func_02068194(u8 *o, u8 *n) {
     } else {
         a.addr = *(int *)n; a.port = *(u16 *)(n + 4);
     }
-    func_02054ca8(*(int *)(o + 0x20), buf, len, 0, &a, 8);
+    Gs_SendDatagram(*(int *)(o + 0x20), buf, len, 0, &a, 8);
 }

@@ -1,7 +1,9 @@
-extern int Card_IsDestinyHero(int a0);
-extern int func_ov002_021c37e4(int player, int index);
+#include "game/ov002_areas.h"
+
+extern int Card_IsDestinyHero(int id);
+extern int func_ov002_021c37e4(int side, int copy);
 extern int func_ov002_021ca360(int arg0, int arg1);
-extern void Ov002_AddToCardList(int player, int kind, int index);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 extern char data_ov002_022cf08c[];
 struct Slot {
     unsigned int id:13;
@@ -18,5 +20,5 @@ void Ov002_ListCardsForDSpirit(int player, int unused, int idx)
     if (Card_IsDestinyHero(id) == 0) return;
     if (func_ov002_021c37e4(player, row[idx].index * 2 + row[idx].flag) > 4) return;
     if (func_ov002_021ca360(player, id) == 0) return;
-    Ov002_AddToCardList(player, 11, idx);
+    Ov002_AddToCardList(player, HAND, idx);
 }

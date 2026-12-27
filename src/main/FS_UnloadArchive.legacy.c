@@ -2,7 +2,10 @@
 #include <nitro/os_irq.h>
 
 typedef struct Dev Dev;
-typedef struct Node { struct Node *prev; struct Node *next; } Node;
+typedef struct Node {
+    struct Node *prev;
+    struct Node *next;
+} Node;
 struct Dev {
     char pad[0x1c];
     volatile unsigned int flags;
@@ -13,24 +16,31 @@ struct Dev {
 };
 extern int FS_SuspendArchive(Dev *dev);
 extern int FS_ResumeArchive(Dev *self);
+
 static inline int acquire(Dev *dev, unsigned int flags) {
     return FS_SuspendArchive(dev);
 }
+
 int FS_UnloadArchive(Dev *dev) {
     int irq = OS_DisableIrq();
     int active = (dev->flags & 2) ? 1 : 0;
+
     if (active != 0) {
         int acquired = acquire(dev, dev->flags);
         Node *node;
+
         dev->flags |= 0x80;
         node = dev->head;
         while (node != 0) {
             Node *next = node->next;
+
             FSi_ReleaseCommand(node, 3);
             node = next;
         }
         dev->head = 0;
-        if (acquired != 0) FS_ResumeArchive(dev);
+        if (acquired != 0) {
+            FS_ResumeArchive(dev);
+        }
         dev->f28 = 0;
         dev->f2c = 0;
         dev->f30 = 0;

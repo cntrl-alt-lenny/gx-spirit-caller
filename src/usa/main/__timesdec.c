@@ -1,19 +1,17 @@
 #include "game/types.h"
 
-enum { DIGIT_LIMIT = 32 };
-
-/* The first of the used digits carries the highest power of ten. */
+enum {
+    DIGIT_LIMIT = 32
+}; /* The first of the used digits carries the highest power of ten. */
 typedef struct BaseTen {
-    /* 0x00 */ u8 negative;
-    /* 0x01 */ u8 unk01;
-    /* 0x02 */ short power10;
-    /* 0x04 */ u8 used;
-    /* 0x05 */ u8 digitBytes[DIGIT_LIMIT];
-} BaseTen;
-
-/* Adds one to the last of the first `count` digits, with carry. */
+    /* 0x00 */
+    u8 negative; /* 0x01 */
+    u8 unk01; /* 0x02 */
+    short power10; /* 0x04 */
+    u8 used; /* 0x05 */
+    u8 digitBytes[DIGIT_LIMIT];
+} BaseTen; /* Adds one to the last of the first `count` digits, with carry. */
 extern void __dorounddecup(BaseTen *number, int count);
-
 /* product = left * right, by long multiplication, one column of the result at a time.
  * What does not fit in 32 digits is rounded off; an exact half goes to the even digit. */
 void __timesdec(BaseTen *product, const BaseTen *left, const BaseTen *right) {
@@ -63,7 +61,6 @@ void __timesdec(BaseTen *product, const BaseTen *left, const BaseTen *right) {
         product->digitBytes[kept] = *out;
     }
     product->used = kept;
-
     if (out >= end || *out < 5) {
         return;
     }

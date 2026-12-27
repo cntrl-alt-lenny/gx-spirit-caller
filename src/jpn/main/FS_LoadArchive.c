@@ -18,28 +18,29 @@ typedef struct {
     void *cb_c;
 } Dev;
 
-int FS_LoadArchive(Dev *dev, int a1, int a2, int a3, int a4, int a5, void *cb_a, void *cb_b) {
+int FS_LoadArchive(Dev *archive, int image, int fatOffset, int fatSize, int nameOffset,
+    int nameSize, void *cb_a, void *cb_b) {
     void *c1;
     void *c2;
-    dev->f28 = a1;
-    dev->f30 = a3;
-    dev->f3c = a2;
-    dev->f2c = dev->f3c;
-    dev->f38 = a5;
-    dev->f40 = a4;
-    dev->f34 = dev->f40;
+    archive->f28 = image;
+    archive->f30 = fatSize;
+    archive->f3c = fatOffset;
+    archive->f2c = archive->f3c;
+    archive->f38 = nameSize;
+    archive->f40 = nameOffset;
+    archive->f34 = archive->f40;
     c1 = cb_a;
     if (c1 == 0) {
         c1 = FSi_ReadMemCallback;
     }
-    dev->cb_a = c1;
+    archive->cb_a = c1;
     c2 = cb_b;
     if (c2 == 0) {
         c2 = FSi_WriteMemCallback;
     }
-    dev->cb_b = c2;
-    dev->cb_c = dev->cb_a;
-    dev->f44 = 0;
-    dev->flags |= 2;
+    archive->cb_b = c2;
+    archive->cb_c = archive->cb_a;
+    archive->f44 = 0;
+    archive->flags |= 2;
     return 1;
 }

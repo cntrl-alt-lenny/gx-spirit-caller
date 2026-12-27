@@ -1,23 +1,7 @@
-/* Ov002_AiUsesExchange: helper(1-bit0); bool tail.
- *
- * Variant V2, size 0x28. Bool-from-helper
- * recipe + arg variant.
- */
+#include "game/ov002_ai.h"
 
-struct F02294054_F2 {
-    unsigned short bit0 : 1;
-    unsigned short pad  : 5;
-    unsigned short tag6 : 6;
-    unsigned short rest : 4;
-};
+extern int Ov002_AiFindExchangeCard(unsigned int opponentPlayer);
 
-struct F02294054_Self {
-    unsigned short f0;
-    struct F02294054_F2 f2;
-};
-
-extern int func_ov002_022818a4(unsigned int v);
-
-int Ov002_AiUsesExchange(struct F02294054_Self *self) {
-    return func_ov002_022818a4(1 - self->f2.bit0) >= 0;
+int Ov002_AiUsesExchange(Ov002Effect *effect) {
+    return Ov002_AiFindExchangeCard(1 - effect->player) >= 0;
 }

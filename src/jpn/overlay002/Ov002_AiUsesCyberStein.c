@@ -1,21 +1,15 @@
-/* Ov002_AiUsesCyberStein: gate on Ov002_CanStillEnterBattlePhase(b0); then require
- * Ov002_CountMonsters(!b0)<2; result is func_ov002_02281650(self,!b0,0)==0. */
-struct SelfB0 {
-    unsigned short _pad0;
-    unsigned short b0 : 1;
-};
+#include "../game/ov002_ai.h"
 
-extern int Ov002_CanStillEnterBattlePhase(int b0);
+extern int Ov002_CanStillEnterBattlePhase(int player);
 extern int Ov002_CountMonsters(int notB0);
-extern int func_ov002_02281650(void *self, int notB0, int zero);
+extern int Ov002_AiCountPriorityMonsterTargets(void *effect, int player, int);
 
-int Ov002_AiUsesCyberStein(void *self) {
-    struct SelfB0 *s = (struct SelfB0 *)self;
-
-    if (Ov002_CanStillEnterBattlePhase(s->b0) == 0)
+int Ov002_AiUsesCyberStein(Ov002Effect *effect) {
+    if (Ov002_CanStillEnterBattlePhase(effect->player) == 0) {
         return 0;
-    if (Ov002_CountMonsters(1 - s->b0) >= 2)
+    }
+    if (Ov002_CountMonsters(1 - effect->player) >= 2) {
         return 0;
-
-    return func_ov002_02281650(self, 1 - s->b0, 0) == 0;
+    }
+    return Ov002_AiCountPriorityMonsterTargets(effect, 1 - effect->player, 0) == 0;
 }

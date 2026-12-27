@@ -10,8 +10,8 @@ typedef struct {
 } Event;
 extern void *gWcmWork;
 extern void WcmNotify(int a, int b, int c, int d);
-extern void WCMi_CpsifRecvCallback(char *a0);
-extern void WCMi_ShelterRssi(int a0);
+extern void WCMi_CpsifRecvCallback(char *payload);
+extern void WCMi_ShelterRssi(int sample);
 
 void WcmWmcbStartDCF(Event *self) {
     switch (self->state) {

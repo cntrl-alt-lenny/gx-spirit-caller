@@ -1,13 +1,6 @@
-/* func_ov002_022885f4: predicate — `return arg1 != 0`. Arg 0 is
- * ignored; only arg 1 (r1) is tested.
- *
- *     cmp   r1, #0x0
- *     movne r0, #0x1
- *     moveq r0, #0x0
- *     bx    lr
- */
+#include "../game/ov002_ai.h"
 
-int func_ov002_022885f4(int unused, int flag) {
-    (void)unused;
-    return (flag != 0);
+int Ov002_AiHasLinkToReplyTo(Ov002Effect *effect, Ov002Effect *previous) {
+    (void)effect;
+    return (previous != 0);
 }

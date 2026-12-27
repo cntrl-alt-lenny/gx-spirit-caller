@@ -7,7 +7,7 @@ int Ov015_UpdateCursor(Cursor *cursor, int time, SpriteManager *manager, Sprite 
     int oldRow = cursor->row;
     int position[2];
     int x, y;
-    int cell;
+    const void *cell;
     int count;
     Sprite *sprite;
     int remaining, elapsed;

@@ -6,8 +6,8 @@ typedef struct {
     unsigned char ctx[0x10];
 } elem_02033d78_t;
 
-extern unsigned char func_02051bd8(unsigned char state, unsigned char *data, unsigned char *ctx);
-extern unsigned char func_02051a9c(unsigned char state, unsigned char *data, unsigned char *ctx);
+extern unsigned char func_02051bd8(unsigned char id, unsigned char *data, unsigned char *value);
+extern unsigned char func_02051a9c(unsigned char id, unsigned char *data, unsigned char *value);
 
 void func_02033d28(elem_02033d78_t *e, int n) {
     int i;

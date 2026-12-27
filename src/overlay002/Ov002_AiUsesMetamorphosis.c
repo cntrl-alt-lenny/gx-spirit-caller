@@ -1,23 +1,24 @@
-#include "ov002_core.h"
+#include "game/ov002_ai.h"
 
-typedef unsigned short u16;
-
-extern int Ov002_EffectFitsSlot(struct Ov002Self *self, int bit0, int k);
+extern int Ov002_EffectFitsSlot(Ov002Effect *effect, int player, int slot);
 extern int Card_IsFusion(int id);
 
-int Ov002_AiUsesMetamorphosis(struct Ov002Self *self) {
+int Ov002_AiUsesMetamorphosis(Ov002Effect *effect) {
     int k;
+
+    /* Direct bitfield reads change the generated code here. */
     for (k = 0; k <= 4; k++) {
-        u16 s2 = *(u16 *)((char *)self + 2);
-        int bit0 = (int)(((unsigned int)(s2 << 31)) >> 31);
-        if (Ov002_EffectFitsSlot(self, bit0, k) != 0) {
-            u16 s2b = *(u16 *)((char *)self + 2);
-            int bit0b = (int)(((unsigned int)(s2b << 31)) >> 31) & 1;
-            char *row = (char *)data_ov002_022cf16c + bit0b * 0x868;
-            struct Ov002Slot *slotp = (struct Ov002Slot *)(row + 0x30 + k * 0x14);
-            int id = slotp->id;
-            if (Card_IsFusion(id) == 0)
+        u16 location = effect->locationFlags;
+        int player = (int)(((unsigned int)(location << 31)) >> 31);
+        if (Ov002_EffectFitsSlot(effect, player, k) != 0) {
+            u16 secondLocation = effect->locationFlags;
+            int side = (int)(((unsigned int)(secondLocation << 31)) >> 31) & 1;
+            char *row = (char *)&DUEL + side * (int)sizeof(Ov002Player);
+            Ov002CardWord *card = (Ov002CardWord *)(row + 0x30 + k * (int)sizeof(Ov002Slot));
+            int id = card->id;
+            if (Card_IsFusion(id) == 0) {
                 return 1;
+            }
         }
     }
     return 0;

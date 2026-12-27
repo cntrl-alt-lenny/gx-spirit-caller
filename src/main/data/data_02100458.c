@@ -1,7 +1,7 @@
 /* data_02100458 (12 bytes, 4-aligned): GameSpy-style key/value protocol
  * token.
  * "\\profileid\\" (11 chars + NUL).
- * Reader(s): func_02058a08 (relocs.txt from:0x020590bc kind:load
+ * Reader(s): Gpi_HandleLoginReply (relocs.txt from:0x020590bc kind:load
  * to:0x02100458); func_0205938c (relocs.txt from:0x0205971c kind:load
  * to:0x02100458).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt

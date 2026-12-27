@@ -10,9 +10,9 @@ extern char data_ov002_022cf1a6[];
 extern Effect data_ov002_022d0650[];
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetAttribute(int id);
-extern int func_ov002_021b3618(int player, int idx);
+extern int Ov002_GetEquippedSlot(int player, int slot);
 extern int Ov002_GetSpellImmunityMask(int self, int idx);
-extern int Ov002_GetTrapImmunityMask(int, int);
+extern int Ov002_GetTrapImmunityMask(int self, int idx);
 
 int Ov002_GetSlotAttributeWithPriority(int self, int idx, int *out) {
     int rank;
@@ -40,7 +40,7 @@ int Ov002_GetSlotAttributeWithPriority(int self, int idx, int *out) {
     if (idx>=5) return result;
     if (*(u16 *)(data_ov002_022cf1a4+off+slot)==0) return result;
     if (id==0x19ed) {
-        int target=func_ov002_021b3618(self,idx);
+        int target=Ov002_GetEquippedSlot(self,idx);
         if (target!=0xffff) return Ov002_GetSlotAttributeWithPriority((unsigned char)target,(unsigned char)((u16)target>>8),0);
     }
     for(i=0;i<2;i++) {

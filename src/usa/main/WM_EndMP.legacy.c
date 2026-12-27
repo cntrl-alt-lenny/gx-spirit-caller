@@ -1,8 +1,3 @@
-/* WM_EndMP: sibling of WM_GetLinkLevel/WM_GetMPSendBufferSize family (WMi_GetSystemWork()
- * ->field_4 node). guard via WMi_CheckStateEx(2,9,0xa); bails 3 if
- * node[0xc]==0; otherwise notifies via WMi_SetCallbackTable(0x10,a0) and
- * submits WMi_SendCommand(0x10,0), translating a zero result to 2. */
-
 #include <nitro/os_cache.h>
 #include <nitro/wm.h>
 
@@ -12,8 +7,8 @@ typedef struct {
     unsigned char *field_4;
 } Obj_0209f21c_t;
 
-extern void WMi_SetCallbackTable(int a0, int a1);
-extern int WMi_SendCommand(int a0, int a1);
+extern void WMi_SetCallbackTable(int index, int callback);
+extern int WMi_SendCommand(int command, int count);
 
 int WM_EndMP(void (*callback)(Callback *)) {
     Obj_0209f21c_t *obj = WMi_GetSystemWork();

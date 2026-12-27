@@ -1,35 +1,28 @@
-typedef struct {
-    char pad[0xb4];
-    unsigned short count;
-} Gate_0200a2f4;
+#include "game/scene2d.h"
 
-typedef struct {
-    unsigned short kind : 8;
-    unsigned short rest : 8;
-    char pad[4];
-} Entry_0200a2f4;
+extern struct {
+    char pad00[0xb4];
+    u16 mailCount;
+} data_0210693c;
+extern SavedMail data_02106810[];      /* gSave.mail */
 
-extern Gate_0200a2f4 data_0210693c;
-extern char gSave[];
-extern Entry_0200a2f4 data_02106810[];
+/* Index zero is the most recent message. */
+SavedMail *Mail_Get(int index) {
+    Save *save = &gSave;
+    SavedMail *mail = data_02106810;
+    int slot;
+    SavedMail *message;
 
-Entry_0200a2f4 *Mail_Get(int a0) {
-    Gate_0200a2f4 *g = &data_0210693c;
-    char *ring = gSave;
-    Entry_0200a2f4 *tbl = data_02106810;
-    int idx;
-    Entry_0200a2f4 *e;
-
-    if (g->count == 0) {
+    if (data_0210693c.mailCount == 0) {
         return 0;
     }
-    if (a0 >= *(unsigned short *)(ring + 0x1aa4)) {
+    if (index >= save->mailCount) {
         return 0;
     }
-    idx = (*(unsigned short *)(ring + 0x1aa6) + (0x4f - a0)) % 0x50;
-    e = &tbl[idx];
-    if (e->kind == 0) {
+    slot = (save->nextMail + (SAVED_MAIL_COUNT - 1 - index)) % SAVED_MAIL_COUNT;
+    message = &mail[slot];
+    if (message->id == 0) {
         return 0;
     }
-    return e;
+    return message;
 }

@@ -4,12 +4,12 @@ typedef struct {
     unsigned char cur;
 } BitReader;
 
-int NNSi_G2dBitReaderRead(BitReader *s, int n)
-{
+int NNSi_G2dBitReaderRead(BitReader *s, int n) {
     int bits = s->bits;
     unsigned int cur = s->cur;
     unsigned int r;
     int k;
+
     if (bits < n) {
         unsigned char *p = s->p;
         k = n - bits;

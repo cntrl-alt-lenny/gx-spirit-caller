@@ -2,7 +2,7 @@
  * token.
  * "\\hasnetwork\\" (12 chars + NUL, zero-padded to 16 bytes (automatic from
  * array size > literal length)).
- * Reader(s): func_0205a974 (relocs.txt from:0x0205ae28 kind:load
+ * Reader(s): Gpi_SetProfileNumericField (relocs.txt from:0x0205ae28 kind:load
  * to:0x0210099c).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x0210099c-0x021009ac.

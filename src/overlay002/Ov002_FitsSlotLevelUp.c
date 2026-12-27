@@ -1,11 +1,11 @@
 extern char data_ov002_022cf1a4[];
-extern int Ov002_GetSlotCardId(int player, int index);
+extern int Ov002_GetSlotCardId(int player, int slot);
 /* This caller passes the card ID in r0; the current C callee ignores it. */
-extern int Card_IsLvMonster(int unused0);
-extern int func_0202f620(int id, int *out);
+extern int Card_IsLvMonster(int id);
+extern int func_0202f620(int card, int *out);
 extern int func_ov002_021c23ac(int player, int index);
 extern int Ov002_CountFreeMonsterZones(int arg0);
-extern int Ov002_IsZoneUsable(int player, int index);
+extern int Ov002_IsZoneUsable(int side, int slot);
 struct Self { unsigned short f0; unsigned short side:1; unsigned short pad:5; unsigned short kind:6; };
 int Ov002_FitsSlotLevelUp(struct Self *self, int player, int idx) {
     int id = Ov002_GetSlotCardId(player, idx);

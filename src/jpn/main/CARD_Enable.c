@@ -1,7 +1,5 @@
-/* CARD_Enable: write u32 at data_021a837c+0x0. */
+extern int data_021a837c;
 
-extern char data_021a837c[];
-
-void CARD_Enable(void *p) {
-    *(void **)data_021a837c = p;
+void CARD_Enable(int enabled) {
+    data_021a837c = enabled;
 }

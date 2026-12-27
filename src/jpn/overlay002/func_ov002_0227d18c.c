@@ -1,30 +1,33 @@
+#include "../game/ov002_ai.h"
+#include "game/ov002_decision_cards.h"
+
 int func_ov002_0227d18c(int id) {
     switch (id) {
-    case 0xfd6:
-    case 0x10d6:
-    case 0x10dd:
-    case 0x10df:
-    case 0x10e0:
-    case 0x10e7:
+    case SANGAN:
+    case AXE_OF_DESPAIR:
+    case BLACK_PENDANT:
+    case HORN_OF_LIGHT:
+    case HORN_OF_THE_UNICORN:
+    case MALEVOLENT_NUZZLER:
     case 0x1174:
     case 0x1185:
-    case 0x11e4:
-    case 0x1309:
-    case 0x130b:
-    case 0x1333:
-    case 0x1335:
-    case 0x1339:
-    case 0x133a:
+    case WITCH_OF_THE_BLACK_FOREST:
+    case SWORD_OF_DEEP_SEATED:
+    case THE_UNHAPPY_MAIDEN:
+    case GIANT_RAT:
+    case UFO_TURTLE:
+    case GIANT_GERM:
+    case NIMBLE_MOMONGA:
     case 0x133b:
-    case 0x133c:
-    case 0x133e:
-    case 0x133f:
-    case 0x1342:
-    case 0x13c7:
-    case 0x13e3:
+    case SHINING_ANGEL:
+    case MOTHER_GRIZZLY:
+    case FLYING_KAMAKIRI_1:
+    case MYSTIC_TOMATO:
+    case REVIVAL_JAM:
+    case ARCHFIEND_OF_GILFER:
     case 0x13e9:
     case 0x1435:
-    case 0x19fe:
+    case DANDYLION:
         return 1;
     default:
         return 0;

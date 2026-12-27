@@ -1,4 +1,5 @@
 /* func_02034570 — subsystem init: zero fields + chained setup calls */
+#include "../game/packet_queue.h"
 
 typedef struct {
     unsigned char _pad_00[0x30];
@@ -10,19 +11,17 @@ typedef struct {
 } Obj_020345c0;
 
 extern void func_02034124(Obj_020345c0 *p);
-extern int  func_020343fc(Obj_020345c0 *p);
+extern int  Wifi_SetUpGameSession(Obj_020345c0 *p);
 extern void func_02093b08(void);
-extern int  PacketQueue_GetCurrent(void);
-extern int  func_02031e58(void);
-extern int  func_02032638(void);
-extern void PacketQueue_Create(int a, void *cb1, void *cb2, int n);
-extern void func_02032020(int a, void *cb1, void *cb2);
-extern void func_02032fe4(int a, void *cb);
-extern void func_02032f3c(int a, void *cb);
-extern void func_02032fac(int a, void *cb);
-extern void func_02032f58(int a, void *cb);
-extern void func_02034704(void *dst, int n);
-extern int func_0203454c(int a, int b, int _unused, int d);
+extern void *func_02031e58(void);
+extern void *func_02032638(void);
+extern void func_02032020(void *a, Allocate alloc, Release cb2);
+extern void func_02032fe4(void *obj, void (*value)(int, unsigned char *, unsigned int));
+extern void func_02032f3c(void *obj, void (*value)(void));
+extern void func_02032fac(void *obj, void (*value)(int, int));
+extern void func_02032f58(void *obj, void (*value)(int, int));
+extern void func_02034704(void *self, int n);
+extern void *func_0203454c(int a, int b);
 extern void func_0203455c(void *p);
 extern void func_02034160(int ctx, unsigned char *buf, unsigned int size);
 extern void func_020341e8(void);
@@ -36,7 +35,7 @@ int func_02034570(Obj_020345c0 *p)
     p->f34 = 0;
     p->f3c = 0;
     p->f38 = 0;
-    if (func_020343fc(p) < 0) {
+    if (Wifi_SetUpGameSession(p) < 0) {
         func_02093b08();
         return -1;
     }

@@ -1,29 +1,31 @@
+#include "game/ov002_areas.h"
+
 typedef unsigned int u32;
 extern char data_ov002_022cd73c[], data_ov002_022d016c[];
 extern char data_ov002_022cf16c[], data_ov002_022cf178[], data_ov002_022cf17c[], data_ov002_022cf1a8[], data_ov002_022cf1ac[], data_ov002_022cf270[];
-extern int Ov002_GetSlotCardId(int,int);
+extern int Ov002_GetSlotCardId(int player,int slot);
 extern int Ov002_IsSlotProhibited(int,int);
-extern int Ov002_CountActiveCardsOf(int,int,int);
-extern void Ov002_ComputeCardStats(int,int,int*);
-extern int Ov002_GetSpellImmunityMask(int,int);
-extern int Ov002_GetTrapImmunityMask(int,int);
-extern int func_ov002_021b314c(int,int,int);
-extern int func_ov002_021b30ac(int,int,int);
+extern int Ov002_CountActiveCardsOf(int player,int id,int except);
+extern void Ov002_ComputeCardStats(int player,int slot,int*ctx);
+extern int Ov002_GetSpellImmunityMask(int self,int idx);
+extern int Ov002_GetTrapImmunityMask(int self,int idx);
+extern int Ov002_CountEffectiveSlotLinksById(int player,int slot,int sourceId);
+extern int Ov002_CountEnabledSlotLinksById(int player,int slot,int sourceId);
 extern int Ov002_CountEnabledSpellTrapsCounterAtLeast(int,int,int);
-extern int Ov002_CountSpellTrapsBelowCounterLimit(int,int);
+extern int Ov002_CountSpellTrapsBelowCounterLimit(int player,int target);
 extern int Ov002_CountActiveCardsExceptSides(int,int,int);
-extern int Ov002_CountActiveCards(int);
-extern int Ov002_GetSlotEffectValue(int,int,int);
-extern int Ov002_SlotHasEffect(int,int,int);
-extern int Ov002_SlotHasEffectValue(int,int,int,int);
-extern int func_ov002_021b4054(int,int,int,int);
-extern int Ov002_CountFieldCardsIncludingBattle(int);
+extern int Ov002_CountActiveCards(int id);
+extern int Ov002_GetSlotEffectValue(int player,int slot,int effectId);
+extern int Ov002_SlotHasEffect(int player,int slot,int effectId);
+extern int Ov002_SlotHasEffectValue(int side,int slot,int effectId,int value);
+extern int Ov002_SlotHasEffectKind(int player,int slot,int effectId,int kind);
+extern int Ov002_CountFieldCardsIncludingBattle(int player);
 extern int Ov002_HasDirectAttackBlocker(int);
-extern int Ov002_PassesDirectAttackRestrictions(int,int);
-extern int Ov002_CountEnabledCardsWithCounter(int,int,int);
-extern int func_ov002_021b4098(int,int,int);
+extern int Ov002_PassesDirectAttackRestrictions(int player,int slot);
+extern int Ov002_CountEnabledCardsWithCounter(int self,int,int);
+extern int Ov002_SlotHasCurrentTurnEffect(int player,int slot,int effectId);
 extern int Ov002_CountFaceUpMonstersOfTypeExcept(int,int,int);
-extern int Ov002_CountTributableMonstersExcept(int,int);
+extern int Ov002_CountTributableMonstersExcept(int self,int excludeKey);
 struct Slot { unsigned id:13; unsigned bit13:1; unsigned rest:8; unsigned kind:8; unsigned tail:2; };
 #define FLAGS (*(u32 *)(flags + idx))
 #define BLOCKED (((FLAGS >> 16)&1) || ((FLAGS >> 17)&1) || ((FLAGS >> 18)&1))
@@ -52,12 +54,12 @@ int Ov002_PassesAttackRestrictions(int a,int b,int mode) {
  Ov002_ComputeCardStats(a,b,card);
  kind=card[1]; level=card[4]; attack=card[5];
  m1=Ov002_GetSpellImmunityMask(a,b); m2=Ov002_GetTrapImmunityMask(a,b);
- if(func_ov002_021b314c(a,b,0x149d)) FAIL;
- if(func_ov002_021b314c(a,b,0x13f3)) FAIL;
- if(func_ov002_021b314c(a,b,0x1842)) FAIL;
- if(func_ov002_021b314c(a,b,0x1103)) FAIL;
- if(func_ov002_021b314c(a,b,0x1243)) FAIL;
- if(func_ov002_021b314c(a,b,0x14b2)) FAIL;
+ if(Ov002_CountEffectiveSlotLinksById(a,b,0x149d)) FAIL;
+ if(Ov002_CountEffectiveSlotLinksById(a,b,0x13f3)) FAIL;
+ if(Ov002_CountEffectiveSlotLinksById(a,b,0x1842)) FAIL;
+ if(Ov002_CountEffectiveSlotLinksById(a,b,0x1103)) FAIL;
+ if(Ov002_CountEffectiveSlotLinksById(a,b,0x1243)) FAIL;
+ if(Ov002_CountEffectiveSlotLinksById(a,b,0x14b2)) FAIL;
  c2=m2&2;
  if(c2<=0 && Ov002_CountEnabledSpellTrapsCounterAtLeast(1-a,0x1766,attack)) FAIL;
  b1=m1&1;
@@ -67,12 +69,12 @@ int Ov002_PassesAttackRestrictions(int a,int b,int mode) {
  if(Ov002_CountActiveCardsExceptSides(0x14a1,a,m1) && BLOCKED) FAIL;
  if(level>=4 && Ov002_CountActiveCardsExceptSides(0x140e,a,m2)) FAIL;
  if(Ov002_CountActiveCards(0x1469)) {
-  int v=Ov002_GetSlotEffectValue(a,11,0x1469);
+  int v=Ov002_GetSlotEffectValue(a,PLAYER_EFFECTS,0x1469);
   if(v>=0 && v!=((struct Slot *)(data_ov002_022cf16c+off+0x30+idx))->kind*2+((struct Slot *)(data_ov002_022cf16c+off+0x30+idx))->bit13) FAIL;
  }
- if(func_ov002_021b30ac(a,b,0x1280)) FAIL;
- if(func_ov002_021b30ac(a,b,0x128a)) FAIL;
- if(func_ov002_021b30ac(a,b,0x1743)) FAIL;
+ if(Ov002_CountEnabledSlotLinksById(a,b,0x1280)) FAIL;
+ if(Ov002_CountEnabledSlotLinksById(a,b,0x128a)) FAIL;
+ if(Ov002_CountEnabledSlotLinksById(a,b,0x1743)) FAIL;
  if(Ov002_CountActiveCards(0x1284)-(id==0x1284)>0) FAIL;
  other=1-a;
  if(Ov002_CountActiveCardsOf(other,0x1865,-1) && BLOCKED) FAIL;
@@ -87,20 +89,21 @@ int Ov002_PassesAttackRestrictions(int a,int b,int mode) {
  if(Ov002_SlotHasEffect(a,b,0x1af5)) FAIL;
  if(Ov002_SlotHasEffectValue(a,b,0x1819,0)) FAIL;
  if(Ov002_SlotHasEffectValue(a,b,0x1890,1)) FAIL;
- if(Ov002_SlotHasEffect(a,11,0x15ff) && !Ov002_SlotHasEffect(a,b,0x15ff)) FAIL;
- if(Ov002_SlotHasEffect(a,11,0x195b)) {
+ if(Ov002_SlotHasEffect(a,PLAYER_EFFECTS,0x15ff) && !Ov002_SlotHasEffect(a,b,0x15ff)) FAIL;
+ if(Ov002_SlotHasEffect(a,PLAYER_EFFECTS,0x195b)) {
   struct Slot *slot=(struct Slot *)(data_ov002_022cf16c+off+0x30);
-  if(((struct Slot *)((char *)slot+idx))->kind*2+((struct Slot *)((char *)slot+idx))->bit13!=Ov002_GetSlotEffectValue(a,11,0x195b)) FAIL;
+  if(((struct Slot *)((char *)slot+idx))->kind*2+((struct Slot *)((char *)slot+
+          idx))->bit13!=Ov002_GetSlotEffectValue(a,PLAYER_EFFECTS,0x195b)) FAIL;
  }
- if(func_ov002_021b4054(a,11,0x1a02,2)) FAIL;
- if(b1<=0 && Ov002_SlotHasEffect(a,11,0x1a0d)) FAIL;
+ if(Ov002_SlotHasEffectKind(a,PLAYER_EFFECTS,0x1a02,2)) FAIL;
+ if(b1<=0 && Ov002_SlotHasEffect(a,PLAYER_EFFECTS,0x1a0d)) FAIL;
  switch(id) {
  case 0xfa6: case 0xfa7:
-  if(!Ov002_SlotHasEffect(a,b,0x175b) && Ov002_SlotHasEffect(a,11,0x175b)) FAIL;
-  if(Ov002_SlotHasEffect(a,11,0x15e0) == 0) break;
+  if(!Ov002_SlotHasEffect(a,b,0x175b) && Ov002_SlotHasEffect(a,PLAYER_EFFECTS,0x175b)) FAIL;
+  if(Ov002_SlotHasEffect(a,PLAYER_EFFECTS,0x15e0) == 0) break;
   FAIL;
  case 0xff8:
-  if(Ov002_SlotHasEffect(a,11,0x17f6) == 0) break;
+  if(Ov002_SlotHasEffect(a,PLAYER_EFFECTS,0x17f6) == 0) break;
   FAIL;
  case 0x127d: case 0x127e: case 0x127f: case 0x12a5: case 0x1563: case 0x1564: case 0x1565: case 0x1566:
   if(face && BLOCKED) FAIL;
@@ -128,7 +131,7 @@ int Ov002_PassesAttackRestrictions(int a,int b,int mode) {
  if(!Ov002_HasDirectAttackBlocker(other) && !Ov002_PassesDirectAttackRestrictions(a,b)) FAIL;
  if(mode) {
   if(b2<=0 && Ov002_CountSpellTrapsBelowCounterLimit(other,0x1102)) FAIL;
-  if(kind!=7 && func_ov002_021b314c(a,b,0x130e)) FAIL;
+  if(kind!=7 && Ov002_CountEffectiveSlotLinksById(a,b,0x130e)) FAIL;
   if(attack>=0x5dc && Ov002_CountActiveCardsExceptSides(0x134a,a,m1)) FAIL;
   if(kind==10 && b2<=0 && Ov002_CountActiveCardsOf(other,0x12e0,-1)) FAIL;
   if(Ov002_SlotHasEffect(a,b,0x12d1)) FAIL;
@@ -146,8 +149,8 @@ int Ov002_PassesAttackRestrictions(int a,int b,int mode) {
   }
   if(attack>=0x76c && Ov002_CountActiveCards(0x1523)) FAIL;
   if(Ov002_SlotHasEffect(a,b,0x182c)) FAIL;
-  if(Ov002_SlotHasEffect(a,11,0x1886)) FAIL;
-  if(func_ov002_021b4098(a,11,0x172d)) FAIL;
+  if(Ov002_SlotHasEffect(a,PLAYER_EFFECTS,0x1886)) FAIL;
+  if(Ov002_SlotHasCurrentTurnEffect(a,PLAYER_EFFECTS,0x172d)) FAIL;
   switch(id) {
   case 0x1441: if(face == 0) break; FAIL;
   case 0x14db: if(!face) break; if(Ov002_CountFaceUpMonstersOfTypeExcept(a,1,b) != 0) break; FAIL;

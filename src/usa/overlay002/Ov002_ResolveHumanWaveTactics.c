@@ -1,3 +1,5 @@
+#include "game/ov002_choice_ids.h"
+#include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
 
 typedef struct {
@@ -12,34 +14,34 @@ typedef struct {
 struct State { char pad[0x5a8]; int state; int index; };
 extern struct State data_ov002_022ce1a8;
 
-extern void func_ov002_021ae320(int a, int b);
-extern void Ov002_OpenCardList(int player, int phase, int card, int arg);
-extern u32 *func_ov002_021aff6c(int id);
-extern int func_ov002_021b3d48(int arg0, int arg1, int arg2);
-extern int Ov002_FindInDeck(int side, int id);
+extern void Ov002_ShowPrompt(int player, int text);
+extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
+extern u32 *Ov002_GetListCardByOrder(int order);
+extern int Ov002_CountSlotEffects(int player, int slot, int effectId);
+extern int Ov002_FindInDeck(int side, int copy);
 extern int Ov002_CountFreeMonsterZones(int arg0);
 extern void Ov002_DestroyDeckCard(int a, int b, int c);
-extern void Ov002_QueueDeckShuffle(int arg0);
+extern void Ov002_QueueDeckShuffle(int player);
 extern void func_ov002_021e2a4c(void);
 extern void func_ov002_021e2b6c(void);
-extern int func_ov002_021ff2cc(S021ff3bc *p, int unused1);
-extern int Ov002_ListCards(int ctx, int card_id, int arg2);
-extern void func_ov002_0226af64(int arg0);
-extern void func_ov002_0227acc8(int side, void *p, int c, int d);
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(S021ff3bc *effect, int unused1);
+extern int Ov002_ListCards(int player, int card, int filter);
+extern void func_ov002_0226af64(int player);
+extern void func_ov002_0227acc8(int player, void *card, int faceUp, int sourceAndFlags);
 
 int Ov002_ResolveHumanWaveTactics(S021ff3bc *self, int arg1) {
     int n;
     S021ff3bc *p = self;
     u32 *entry;
-    n = func_ov002_021b3d48(p->bit0, 11, p->w0);
+    n = Ov002_CountSlotEffects(p->bit0, PLAYER_EFFECTS, p->w0);
     switch (data_ov002_022ce1a8.state) {
     case 128:
-        if (func_ov002_021ff2cc(p, arg1) == 0) return 0;
+        if (Ov002_CanActivateSpecialSummonWithFreeZone(p, arg1) == 0) return 0;
         if (Ov002_ListCards(p->bit0, p->w0, 0) == 0) {
-            func_ov002_021ae320(p->bit0, 13);
+            Ov002_ShowPrompt(p->bit0, MSG_NO_DECK_TARGET);
             return 100;
         } else {
-            func_ov002_021ae320(p->bit0, 48);
+            Ov002_ShowPrompt(p->bit0, MSG_SUMMON_FROM_DECK);
             return 127;
         }
     case 127:
@@ -55,11 +57,11 @@ int Ov002_ResolveHumanWaveTactics(S021ff3bc *self, int arg1) {
     case 125:
         if (data_ov002_022ce1a8.index < p->count) {
             if (Ov002_CountFreeMonsterZones(p->bit0) != 0) {
-                n = (int)func_ov002_021aff6c(data_ov002_022ce1a8.index + 1);
-                func_ov002_0227acc8(p->bit0, (void *)n, 1, p->w0 << 16);
+                entry = Ov002_GetListCardByOrder(data_ov002_022ce1a8.index + 1);
+                func_ov002_0227acc8(p->bit0, entry, 1, p->w0 << 16);
             } else {
-                entry = func_ov002_021aff6c(data_ov002_022ce1a8.index + 1);
-                n = Ov002_FindInDeck(p->bit0, (((*func_ov002_021aff6c(data_ov002_022ce1a8.index + 1) << 2) >> 24) * 2) + ((*entry << 18) >> 31));
+                entry = Ov002_GetListCardByOrder(data_ov002_022ce1a8.index + 1);
+                n = Ov002_FindInDeck(p->bit0, (((*Ov002_GetListCardByOrder(data_ov002_022ce1a8.index + 1) << 2) >> 24) * 2) + ((*entry << 18) >> 31));
                 Ov002_DestroyDeckCard(p->bit0, n, 0);
             }
             data_ov002_022ce1a8.index++;

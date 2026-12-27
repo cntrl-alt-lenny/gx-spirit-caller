@@ -25,7 +25,7 @@ struct F02203c90_Self {
     struct F02203c90_F2 f2;
 };
 
-extern int Ov002_CountMonstersInGrave(unsigned int bit0);
+extern int Ov002_CountMonstersInGrave(unsigned int player);
 
 int Ov002_CanActivateDealOfPhantom(struct F02203c90_Self *self) {
     return Ov002_CountMonstersInGrave(self->f2.bit0) > 0;

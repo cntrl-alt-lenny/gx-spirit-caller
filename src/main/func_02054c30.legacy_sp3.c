@@ -1,5 +1,5 @@
-extern int SOC_GetSockName(int, void *);
-extern int Gs_CheckSocketResult(int a0, int a1);
+extern int SOC_GetSockName(int self, void *out);
+extern int Gs_CheckSocketResult(int result, int fallback);
 
 int func_02054c30(int a, unsigned char *b, int *c) {
     int r;

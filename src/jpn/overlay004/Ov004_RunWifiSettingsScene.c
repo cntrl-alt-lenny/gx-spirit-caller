@@ -8,7 +8,7 @@ extern void Sound_Start(void);
 extern int Interrupts_DisableAll(void);                 /* turns all interrupts off */
 extern void VBlank_StartInterrupt(void);                /* and on, with the game's vertical blank */
 extern void func_02045570(void);
-extern void func_02045830(int kind);
+extern void func_02045830(int sel);
 extern int Ov004_RunSettingsProgram(int heap, int language, int options);
 #define PROGRAM_HEAP_SIZE 0x40000
 

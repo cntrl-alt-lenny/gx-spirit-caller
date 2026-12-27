@@ -18,7 +18,7 @@
  */
 
 extern void DisposeCallback(int a, int c, int d);
-extern void SND_InvalidateBankData(int a, int ab);
+extern void SND_InvalidateBankData(int start, int end);
 extern void SND_DestroyBank(int a);
 
 void func_02089c0c(int a, int b, int c, int d) {

@@ -2,7 +2,7 @@
  * "The connection has already been disconnected." (45 chars + NUL,
  * zero-padded to 48 bytes (automatic from array size > literal length)).
  * Reader(s): func_0205538c (relocs.txt from:0x02055418 kind:load
- * to:0x020ffc10); func_02055420 (relocs.txt from:0x02055634 kind:load
+ * to:0x020ffc10); Gp_SetStatus (relocs.txt from:0x02055634 kind:load
  * to:0x020ffc10); func_02055654 (relocs.txt from:0x020556c4 kind:load
  * to:0x020ffc10); +5 more reader(s), same relocs.txt to:0x020ffc10.
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt

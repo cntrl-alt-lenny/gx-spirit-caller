@@ -46,7 +46,7 @@ struct Func02206608Self {
     } f2;
 };
 
-extern int Card_IsMonster(unsigned int x);
+extern int Card_IsMonster(unsigned int id);
 extern int Ov002_CanEffectDestroyMonster(struct Func02206608Self *self);
 
 int Ov002_CanActivateMyBodyAsAShield(struct Func02206608Self *self,

@@ -1,16 +1,16 @@
 typedef struct {
     char _pad0[0x8];
-    int x8;
-    int xc;
+    char *x8;
+    char *xc;
 } Sub;
 
 typedef struct {
     char _pad0[0x8];
     Sub *x8;
     int xc;
-    int x10;
+    char *x10;
     int x14;
-    int x18;
+    char *x18;
 } Entry;
 
 typedef struct {
@@ -18,7 +18,7 @@ typedef struct {
     int x104;
 } Owner;
 
-extern void GsMem_Free(int a);
+extern void GsMem_Free(void *block);
 extern int func_0205d600(int **p, Entry *e);
 
 int func_02058818(Owner **pp, Entry *e) {
@@ -29,7 +29,7 @@ int func_02058818(Owner **pp, Entry *e) {
         e->x8->x8 = 0;
         GsMem_Free(e->x8->xc);
         e->x8->xc = 0;
-        GsMem_Free((int)e->x8);
+        GsMem_Free(e->x8);
         e->x8 = 0;
     }
     GsMem_Free(e->x10);

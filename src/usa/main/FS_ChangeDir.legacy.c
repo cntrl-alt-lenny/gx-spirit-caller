@@ -8,7 +8,7 @@ typedef struct {
 } list_ctl_t;
 
 extern list_ctl_t data_021a822c;
-extern int FSi_FindPath(void *ctx, const char *name, int a2, void *buf);
+extern int FSi_FindPath(void *ctx, const char *name, int a2, void *out);
 
 int FS_ChangeDir(const char *name) {
     list_ctl_t out;

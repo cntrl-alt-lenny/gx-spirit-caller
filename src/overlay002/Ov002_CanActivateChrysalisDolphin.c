@@ -11,10 +11,10 @@ struct Obj {
 
 extern int data_ov002_022cf17c[];
 extern int Ov002_CountFaceUpCards(int arg0);
-extern int Ov002_CanTribute(int a, int b, int c);
+extern int Ov002_CanTribute(int self, int player, int slot);
 extern int Ov002_CanSpecialSummon(int a);
-extern int func_ov002_0223f6c4(struct Obj *self);
-extern int Ov002_CountListableCards(int a, int b, int c);
+extern int Ov002_GetCardListArgument(struct Obj *self);
+extern int Ov002_CountListableCards(int player, int card, int filter);
 
 int Ov002_CanActivateChrysalisDolphin(struct Obj *self) {
     int setupresult;
@@ -29,7 +29,7 @@ int Ov002_CanActivateChrysalisDolphin(struct Obj *self) {
         return 0;
     }
     if (*(int *)((char *)data_ov002_022cf17c + (self->f2.x1 & 1) * 0x868) == 0) {
-        setupresult = func_ov002_0223f6c4(self);
+        setupresult = Ov002_GetCardListArgument(self);
         if (Ov002_CountListableCards(self->f2.x1, self->f0, setupresult) == 0) {
             return 0;
         }

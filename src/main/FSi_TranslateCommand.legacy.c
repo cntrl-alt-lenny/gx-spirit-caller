@@ -20,15 +20,25 @@ struct Obj {
     int result;
 };
 
-static inline int is_async(Obj *obj) { if (obj->flags & 4) return 1; else return 0; }
+static inline int is_async(Obj *obj) {
+    if (obj->flags & 4) {
+        return 1;
+    } else {
+        return 0;
+    }
+}
 
 int FSi_TranslateCommand(void *file, int index) {
     Obj *obj = file;
     int result;
     unsigned int bit = 1U << index;
     State *state = obj->state;
-    if (is_async(obj) != 0U) state->flags |= 0x200;
-    else state->flags |= 0x100;
+
+    if (is_async(obj) != 0U) {
+        state->flags |= 0x200;
+    } else {
+        state->flags |= 0x100;
+    }
     if (state->mask & bit) {
         result = state->callback(obj, index);
         switch (result) {
@@ -42,12 +52,18 @@ int FSi_TranslateCommand(void *file, int index) {
             result = 7;
             break;
         }
-    } else result = 7;
-    if (result == 7) result = data_020c35cc[index](obj);
+    } else {
+        result = 7;
+    }
+    if (result == 7) {
+        result = data_020c35cc[index](obj);
+    }
     if (result == 6) {
         if (is_async(obj) != 0U) {
             int saved = OS_DisableIrq();
-            while (state->flags & 0x200) OS_SleepThread(&state->queue);
+            while (state->flags & 0x200) {
+                OS_SleepThread(&state->queue);
+            }
             result = obj->result;
             OS_RestoreIrq(saved);
         }

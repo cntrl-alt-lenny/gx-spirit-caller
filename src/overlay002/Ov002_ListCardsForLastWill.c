@@ -1,3 +1,5 @@
+#include "game/ov002_areas.h"
+
 typedef struct {
     unsigned int id : 13;
     unsigned int flag : 1;
@@ -11,8 +13,8 @@ extern unsigned int data_ov002_022cf17c[];
 extern int Card_IsMonster(int id);
 extern int Card_GetAttackOrUnknown(int id);
 extern int func_ov002_021ca440(int player, int id);
-extern int Ov002_SlotHasEffectValue(int a, int b, int c, int d);
-extern void Ov002_AddToCardList(int a, int b, int c);
+extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
 void Ov002_ListCardsForLastWill(int player, int unused1, int unused2) {
     unsigned int i = 0;
@@ -27,8 +29,9 @@ void Ov002_ListCardsForLastWill(int player, int unused1, int unused2) {
             id = p->id;
             if (Card_IsMonster(id) != 0 && Card_GetAttackOrUnknown(id) <= 0x5dc &&
                 func_ov002_021ca440(player, id) != 0) {
-                if (Ov002_SlotHasEffectValue(player, 0xb, 0x12a1, p->kind * 2 + p->flag) == 0) {
-                    Ov002_AddToCardList(player, 0xd, i);
+                if (Ov002_SlotHasEffectValue(player, PLAYER_EFFECTS, 0x12a1, p->kind * 2 +
+                        p->flag) == 0) {
+                    Ov002_AddToCardList(player, DECK, i);
                 }
             }
             i++;

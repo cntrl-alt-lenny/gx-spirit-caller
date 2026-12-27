@@ -1,86 +1,105 @@
-#include "../game/ov002_duel.h"
-
-struct Self { u16 id; u16 side:1; u16 index:5; u16 rest:10; u16 pad4:6; u16 card:9; u16 pad5:1; u16 pad6; u16 masks[2]; u16 count; };
-struct State { char pad[0x5a8]; int state; int remaining; };
-extern struct State data_ov002_022ce1a8;
+#include "../game/ov002_effect_steps.h"
 
 extern int Card_IsElementalHero(int id);
-extern int Card_IsElementalOrDestinyHero(void *self);
+extern int Card_IsElementalOrDestinyHero(int id);
 extern int Ov002_CountFaceUpMonstersWhere(int player, int (*fn)(int));
-extern int func_ov002_021b414c(int arg0, int arg1);
-extern int Ov002_CountFaceUpSlotMatches(int self, int arg2);
-extern int Ov002_CountFittingSlots(void *self);
-extern int Ov002_CountSlotsWhere(void *self, int (*fn)());
-extern int func_ov002_021e7494(void *arg0, int arg1, int arg2);
-extern void Ov002_StartSlotSelection(int arg0, int arg1, int arg2);
+extern int Ov002_GetCopyEffectValue(int copy, int effectId);
+extern int Ov002_CountFaceUpSlotMatches(int self, int);
+extern int Ov002_CountSlotsWhere(void *effect, int (*test)());
+extern int Ov002_EffectFitsUnmarkedSlot(void *effect, int player, int slot);
 extern int Ov002_IsTargetPicked(void);
-extern void func_ov002_021d864c(int arg0, int arg1);
-extern int Ov002_DestroySlots(int a, int b);
-extern void func_ov002_0229ce00(char *dst, const char *fmt, int val);
-extern void func_ov002_021ae320(int a, int b);
-int func_ov002_022320f0(struct Self *self) {
+extern void func_ov002_021d864c(int player, int area);
+extern int Ov002_DestroySlots(int, int);
+extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
+
+int func_ov002_022320f0(Ov002Effect *effect) {
     char buffer[256];
     int count, mode, id;
-    id = self->id;
+
+    id = effect->id;
     count = 0;
     mode = 1;
     int n;
+
     switch (id) {
-    case 0x18e0: count = self->count; break;
-    case 0x1a11: count = Ov002_CountFaceUpMonstersWhere(self->side, Card_IsElementalHero); break;
-    case 0x1a28: count = func_ov002_021b414c(self->card, id); mode = 0; break;
+    case 0x18e0:
+        count = effect->targets[2];
+        break;
+    case R_RIGHTEOUS_JUSTICE:
+        count = Ov002_CountFaceUpMonstersWhere(effect->player, Card_IsElementalHero);
+        break;
+    case 0x1a28:
+        count = Ov002_GetCopyEffectValue(effect->copy, id);
+        mode = 0;
+        break;
     case 0x1a9f:
         count = Ov002_CountFaceUpSlotMatches(0, id);
         count += Ov002_CountFaceUpSlotMatches(1, id);
         break;
-    case 0x1a80: {
+    case ELEMENTAL_HERO_AIRMAN: {
         int index, offset;
         int side;
-        n = Ov002_CountFaceUpMonstersWhere(self->side, (int (*)(int))Card_IsElementalOrDestinyHero);
-        side = self->side;
+        n = Ov002_CountFaceUpMonstersWhere(effect->player,
+                Card_IsElementalOrDestinyHero);
+        side = effect->player;
         offset = 0x868 * (side & 1);
-        index = self->index * 20;
+        index = effect->slot * (int)sizeof(Ov002Slot);
         count = n;
-        if (data_ov002_022cf08c.players[self->side & 1].slots[self->index].card.index * 2 + data_ov002_022cf08c.players[self->side & 1].slots[self->index].card.player == self->card) {
-            if (data_ov002_022cf08c.players[self->side & 1].slots[self->index].active) count--;
+        if (SLOT(effect->player, effect->slot).card.index * 2 + SLOT(effect->player,
+                effect->slot).card.player == effect->copy) {
+            if (SLOT(effect->player, effect->slot).faceUp) {
+                count--;
+            }
         }
         mode = 0;
         break;
     }
     }
-    switch (data_ov002_022ce1a8.state) {
-    case 0x80:
-        self->masks[1] = 0;
-        self->masks[0] = 0;
-        if (count <= 0) return 0;
-        data_ov002_022ce1a8.remaining = count;
-        n = Ov002_CountFittingSlots(self);
-        if (n == 0) return 0;
-        if (mode && n < data_ov002_022ce1a8.remaining) return 0;
+    switch (EFFECTS.resolveResult) {
+    case RESOLVE_BEGIN:
+        effect->targets[1] = 0;
+        effect->targets[0] = 0;
+        if (count <= 0) {
+            return 0;
+        }
+        EFFECTS.targetIndex = count;
+        n = Ov002_CountFittingSlots(effect);
+        if (n == 0) {
+            return 0;
+        }
+        if (mode && n < EFFECTS.targetIndex) {
+            return 0;
+        }
         if (mode) {
-            func_ov002_0229ce00(buffer, (const char *)0x71, data_ov002_022ce1a8.remaining);
-            func_ov002_021ae320(self->side, (int)buffer);
+            Ov002_FormatDialogNumber(buffer, (const char *)0x71, EFFECTS.targetIndex);
+            Ov002_ShowPrompt(effect->player, (int)buffer);
         } else {
-            func_ov002_021ae320(self->side, 0x119);
+            Ov002_ShowPrompt(effect->player, MSG_DESTROY_CARD);
         }
         return 0x7f;
     case 0x7f:
-        if (Ov002_CountSlotsWhere(self, func_ov002_021e7494) == 0) return 0x7c;
-        Ov002_StartSlotSelection(self->side, self->id, (int)func_ov002_021e7494);
+        if (Ov002_CountSlotsWhere(effect, Ov002_EffectFitsUnmarkedSlot) == 0) {
+            return 0x7c;
+        }
+        Ov002_StartSlotSelection(effect->player, effect->id, (int)Ov002_EffectFitsUnmarkedSlot);
         return 0x7d;
     case 0x7d:
         if (Ov002_IsTargetPicked()) {
-            int side = data_ov002_022cf08c.selectedPlayer;
-            int bit = data_ov002_022cf08c.selectedArea + data_ov002_022cf08c.selectedIndex;
-            self->masks[side] |= 1 << bit;
+            int side = DUEL.selectedPlayer;
+            int bit = DUEL.selectedArea + DUEL.selectedIndex;
+            effect->targets[side] |= 1 << bit;
             func_ov002_021d864c(side, bit);
-            if (--data_ov002_022ce1a8.remaining) return 0x7f;
+            if (--EFFECTS.targetIndex) {
+                return 0x7f;
+            }
             return 0x7c;
         }
-        if (!mode && count != data_ov002_022ce1a8.remaining) return 0x7c;
+        if (!mode && count != EFFECTS.targetIndex) {
+            return 0x7c;
+        }
         return 0x7f;
     case 0x7c:
-        Ov002_DestroySlots((int)self, self->masks[0] | self->masks[1] << 16);
+        Ov002_DestroySlots((int)effect, effect->targets[0] | effect->targets[1] << 16);
         return 0;
     }
     return 0;

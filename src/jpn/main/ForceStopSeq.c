@@ -10,9 +10,9 @@ struct Func02087790Obj {
     unsigned char f3c;
 };
 
-extern void SND_SetPlayerVolume(int a, int b);
-extern void SND_StopSeq(int a);
-extern void ShutdownPlayer(void *p);
+extern void SND_SetPlayerVolume(int player, int volume);
+extern void SND_StopSeq(int player);
+extern void ShutdownPlayer(void *player);
 
 void ForceStopSeq(struct Func02087790Obj *p) {
     if (p->f2c == 2) {

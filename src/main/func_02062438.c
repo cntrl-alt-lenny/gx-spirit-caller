@@ -24,10 +24,10 @@ struct Func02062438Target {
     int f16;
 };
 
-extern int func_02064864(int, struct Func02062438Target **, int, int);
+extern int Gt2_CreateConnection(void *owner, struct Func02062438Target **out, int key, int kind);
 
-int func_02062438(int arg0, struct Func02062438Target **pp, int arg2, int arg3) {
-    int r = func_02064864(arg0, pp, arg2, arg3);
+int func_02062438(void *arg0, struct Func02062438Target **pp, int arg2, int arg3) {
+    int r = Gt2_CreateConnection(arg0, pp, arg2, arg3);
     if (r) return r;
     (*pp)->f12 = 2;
     (*pp)->f16 = 0;

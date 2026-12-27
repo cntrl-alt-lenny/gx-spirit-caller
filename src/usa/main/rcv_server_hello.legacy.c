@@ -3,8 +3,7 @@
 extern void func_02094688(const void *src, void *dst, int size);
 extern void purge_session(void *packet);
 
-void rcv_server_hello(unsigned char *self, unsigned char *data)
-{
+void rcv_server_hello(unsigned char *self, unsigned char *data) {
     unsigned int active;
     unsigned int length;
     data += 2;
@@ -30,5 +29,3 @@ void rcv_server_hello(unsigned char *self, unsigned char *data)
     *(unsigned short *)(self + 0x32) = (data[0] << 8) + data[1];
     self[0x455] = 2;
 }
-
-

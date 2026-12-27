@@ -1,6 +1,6 @@
-extern void decrypt_premaster_secret(void *self, int b, int c);
-extern void create_master_secret(void *self);
-extern void cache_session(void *self, int a, int b);
+extern void decrypt_premaster_secret(void *out, int in, int key);
+extern void create_master_secret(void *ctx);
+extern void cache_session(void *self, int key, int port);
 extern void create_key_block(void *self);
 
 void rcv_client_key_exchange(void *self, int b) {

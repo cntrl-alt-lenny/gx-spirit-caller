@@ -1,7 +1,7 @@
 /* data_020fe978 (24 bytes, 4-aligned): string constant.
  * "FREE http->lowrecvbuf" (21 chars + NUL, zero-padded to 24 bytes
  * (automatic from array size > literal length)).
- * Reader(s): func_020418ac (relocs.txt from:0x0204196c kind:load
+ * Reader(s): DwcHttp_CleanupRequest (relocs.txt from:0x0204196c kind:load
  * to:0x020fe978).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x020fe978-0x020fe990.

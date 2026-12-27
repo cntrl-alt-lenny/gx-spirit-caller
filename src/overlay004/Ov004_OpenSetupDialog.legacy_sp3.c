@@ -31,7 +31,7 @@ extern const UiPointColumn gOv004_SetupDialogTextHeights[DIALOG_LAYOUTS];
 extern const UiRect gOv004_SetupDialogSecondWindow;                    /* the second window */
 
 /* Layers seen in a part of the display, and whether the colour effect works there. */
-extern void Ov004_SetWindowPlanes(int display, u32 part, int layers, BOOL effect);
+extern void Ov004_SetWindowPlanes(int display, u32 window, int planes, BOOL effect);
 
 /* Makes the dialog below the screen and starts to slide it in. */
 void Ov004_OpenSetupDialog(int message, int layout, BOOL dims, int index, int digit) {

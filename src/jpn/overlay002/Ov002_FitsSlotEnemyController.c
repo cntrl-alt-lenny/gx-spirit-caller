@@ -6,8 +6,9 @@ struct Ov002Ef028Self {
     unsigned short f_c;
 };
 
-extern int Ov002_CanChangeControl(int a, int b, int c);
-extern int func_ov002_021eb210(struct Ov002Self *self, int player, int idx);
+extern int Ov002_CanChangeControl(int self, int idx, int id);
+extern int Ov002_FitsSlotOpposingFaceUpMonsterTarget(struct Ov002Self *effect, int player,
+        int slot);
 
 int Ov002_FitsSlotEnemyController(struct Ov002Ef028Self *self, int arg1, int arg2) {
     int result;
@@ -20,5 +21,5 @@ int Ov002_FitsSlotEnemyController(struct Ov002Ef028Self *self, int arg1, int arg
         if (result != 0)
             return 0;
     }
-    return func_ov002_021eb210((struct Ov002Self *)self, arg1, arg2);
+    return Ov002_FitsSlotOpposingFaceUpMonsterTarget((struct Ov002Self *)self, arg1, arg2);
 }

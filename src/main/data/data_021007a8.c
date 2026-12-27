@@ -2,7 +2,7 @@
  * token.
  * "\\profileid\\" (11 chars + NUL).
  * Reader(s): func_0205a0ec (relocs.txt from:0x0205a180 kind:load
- * to:0x021007a8); func_0205af90 (relocs.txt from:0x0205b724 kind:load
+ * to:0x021007a8); Gpi_HandleProfileReply (relocs.txt from:0x0205b724 kind:load
  * to:0x021007a8).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x021007a8-0x021007b4.

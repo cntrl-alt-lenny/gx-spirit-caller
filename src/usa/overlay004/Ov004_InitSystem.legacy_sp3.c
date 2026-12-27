@@ -10,7 +10,7 @@ extern u32 OS_IsAlarmAvailable(void);
 extern void func_0208c758();        /* sets up the displays */
 extern void FS_Init(u32 defaultDma);
 extern void TP_Init(void);
-extern int DWC_BM_Init(void *work);
+extern int DWC_BM_Init(void *self);
 
 /* Checks the libraries, keeps what the game had and starts all parts. */
 void Ov004_InitSystem(void) {

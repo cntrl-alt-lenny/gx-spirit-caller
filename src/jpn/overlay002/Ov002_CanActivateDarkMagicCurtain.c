@@ -1,6 +1,5 @@
-/* Ov002_CanActivateDarkMagicCurtain: 021ff2cc-query predicate — require the query and a set
- * cf09c slot, bail if f2's 6-bit field isn't 0x23 while the cf1a8 slot's bit16
- * is set, else accept. */
+/* Require a free zone for the summon and a non-zero count for this player. Tag 0x23 skips the final
+ * flag check. */
 
 struct Func0220052cF2 {
     unsigned short bit0 : 1;
@@ -14,13 +13,13 @@ struct Func0220052cSelf {
     struct Func0220052cF2 f2;
 };
 
-extern int func_ov002_021ff2cc(struct Func0220052cSelf *self, int);
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(struct Func0220052cSelf *effect, int);
 extern char data_ov002_022cf09c[];
 extern char data_ov002_022cf1a8[];
 
 int Ov002_CanActivateDarkMagicCurtain(struct Func0220052cSelf *self, int arg1) {
     int off;
-    if (func_ov002_021ff2cc(self, arg1) == 0)
+    if (Ov002_CanActivateSpecialSummonWithFreeZone(self, arg1) == 0)
         return 0;
     off = (self->f2.bit0 & 1) * 0x868;
     if (*(int *)(data_ov002_022cf09c + off) == 0)

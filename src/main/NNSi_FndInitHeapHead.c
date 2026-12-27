@@ -4,7 +4,7 @@
 
 #include <nnsys/fnd.h>
 
-extern int FindListContainHeap(void *a0);
+extern void *FindListContainHeap(void *key);
 
 extern int data_021a08d0;
 extern unsigned char data_021a08d4[];
@@ -20,25 +20,26 @@ union S0207d1e8_F20 {
 struct S0207d1e8_Obj {
     int f_0;    /* +0x0 */
     unsigned char _pad_4[0x18 - 0x4];
-    int f_18;     /* +0x18 */
-    int f_1c;       /* +0x1c */
+    void *f_18;     /* +0x18 */
+    void *f_1c;       /* +0x1c */
     union S0207d1e8_F20 f_20;   /* +0x20 */
 };
 
-void NNSi_FndInitHeapHead(struct S0207d1e8_Obj *a0, int a1, int a2, int a3, unsigned short a4) {
-    a0->f_0 = a1;
-    a0->f_18 = a2;
-    a0->f_1c = a3;
-    a0->f_20.raw = 0;
-    a0->f_20.bits.byte0 = 0;
-    a0->f_20.raw |= (a4 & 0xff);
+void NNSi_FndInitHeapHead(struct S0207d1e8_Obj *heap, int tag, void *start, void *end,
+    unsigned short flags) {
+    heap->f_0 = tag;
+    heap->f_18 = start;
+    heap->f_1c = end;
+    heap->f_20.raw = 0;
+    heap->f_20.bits.byte0 = 0;
+    heap->f_20.raw |= (flags & 0xff);
 
-    NNS_FndInitList((unsigned char *)a0 + 0xc, 4);
+    NNS_FndInitList((unsigned char *)heap + 0xc, 4);
 
     if (data_021a08d0 == 0) {
         NNS_FndInitList(data_021a08d4, 4);
         data_021a08d0 = 1;
     }
 
-    NNS_FndAppendListObject(FindListContainHeap(a0), a0);
+    NNS_FndAppendListObject(FindListContainHeap(heap), heap);
 }

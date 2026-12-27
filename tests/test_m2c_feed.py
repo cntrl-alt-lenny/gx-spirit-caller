@@ -133,7 +133,7 @@ class TestResolveSymbol(unittest.TestCase):
     """Against the committed config/eur."""
 
     def test_resolve_by_name(self):
-        info = resolve_symbol("eur", "func_ov002_021aa4a0")
+        info = resolve_symbol("eur", "Ov002_DestroyMatchingEquips")
         self.assertEqual(info["module"], "ov002")
         self.assertEqual(info["isa"], "arm")
         self.assertEqual(info["addr"], 0x021AA4A0)
@@ -146,7 +146,7 @@ class TestResolveSymbol(unittest.TestCase):
 
     def test_address_disambiguated_by_module(self):
         info = resolve_symbol("eur", "0x021aa4a0", module_hint="ov002")
-        self.assertEqual(info["name"], "func_ov002_021aa4a0")
+        self.assertEqual(info["name"], "Ov002_DestroyMatchingEquips")
 
     def test_unknown_target_raises(self):
         with self.assertRaises(FeedError):
@@ -163,7 +163,7 @@ class TestResolveNamedFunctions(unittest.TestCase):
     LINES = {
         "arm9": "Task_Post kind:function(arm,size=0x40) addr:0x02006a00\nface kind:function(thumb,size=0x4) addr:0x02000100\n",
         "ov000": "Ov000_DrawText kind:function(arm,size=0x20) addr:0x021aa4a0\ngOv000_Text kind:bss addr:0x021aa500\n",
-        "ov002": "func_ov002_021aa4a0 kind:function(arm,size=0x20) addr:0x021aa4a0\n",
+        "ov002": "Ov002_DestroyMatchingEquips kind:function(arm,size=0x20) addr:0x021aa4a0\n",
     }
 
     def setUp(self):
@@ -399,7 +399,7 @@ class TestBuildContext(unittest.TestCase):
         # m2ctx's include-only-extraction trick, not just its includes.
         self.assertIn("struct Ov002Self", text)
         self.assertIn("data_ov002_022cd744", text)
-        self.assertIn("func_ov002_0229ade0", text)
+        self.assertIn("Ov002_StartScreenCommand", text)
 
 
 class TestRunM2C(unittest.TestCase):
@@ -417,11 +417,11 @@ class TestRunM2C(unittest.TestCase):
         "m2ctx integration requires the gcc executable",
     )
     def test_context_yields_named_field_not_raw_cast(self):
-        # The brief-555 demo function: func_ov002_021ae400 reads
-        # data_ov002_022cd744[a] and calls func_ov002_0229ade0, both
+        # The brief-555 demo function: Ov002_ShowPrompt reads
+        # data_ov002_022cd744[a] and calls Ov002_StartScreenCommand, both
         # declared in ov002_core.h.
         s_text = render([
-            "00000000 <func_ov002_021ae400>:",
+            "00000000 <Ov002_ShowPrompt>:",
             "   0:\te92d4008 \tpush\t{r3, lr}",
             "   4:\te59f3018 \tldr\tr3, [pc, #24]\t@ 20 <.L_data>",
             "   8:\te1a02001 \tmov\tr2, r1",
@@ -431,19 +431,19 @@ class TestRunM2C(unittest.TestCase):
             "  18:\te3a01000 \tmov\tr1, #0",
             "  1c:\te1a03001 \tmov\tr3, r1",
             "  20:\te3a00031 \tmov\tr0, #49",
-            "  24:\teb000000 \tbl\t0 <func_ov002_0229ade0>",
-            "\t\t\t24: R_ARM_PC24\tfunc_ov002_0229ade0-0x8",
+            "  24:\teb000000 \tbl\t0 <Ov002_StartScreenCommand>",
+            "\t\t\t24: R_ARM_PC24\tOv002_StartScreenCommand-0x8",
             "  28:\te8bd8008 \tpop\t{r3, pc}",
             "0000002c <.L_data>:",
             "  2c:\t00000000                                ....",
             "\t\t\t2c: R_ARM_ABS32\tdata_ov002_022cd744",
-        ], "func_ov002_021ae400", thumb=False)
+        ], "Ov002_ShowPrompt", thumb=False)
 
-        without = run_m2c("func_ov002_021ae400", s_text, None)
+        without = run_m2c("Ov002_ShowPrompt", s_text, None)
         self.assertIn("?", without)  # unknown types, no context
 
         ctx_path = build_context("eur", "ov002")
-        with_ctx = run_m2c("func_ov002_021ae400", s_text, ctx_path)
+        with_ctx = run_m2c("Ov002_ShowPrompt", s_text, ctx_path)
         self.assertIn("data_ov002_022cd744[a]", with_ctx)  # named field, not *(&sym + …)
         self.assertNotIn("?", with_ctx)
 
@@ -490,7 +490,7 @@ class TestCliExitCodes(unittest.TestCase):
         self.assertEqual(rc, 1)
 
     def test_missing_objdump_exit_2(self):
-        rc = main(["--version", "eur", "func_ov002_021aa4a0",
+        rc = main(["--version", "eur", "Ov002_DestroyMatchingEquips",
                    "--objdump", "/no/such/objdump-binary-xyz"])
         self.assertEqual(rc, 2)
 

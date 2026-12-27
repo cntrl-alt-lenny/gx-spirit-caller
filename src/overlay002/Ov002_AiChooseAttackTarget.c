@@ -1,8 +1,10 @@
-extern void func_ov002_0228387c(int a);
-extern int  func_ov002_022848e0(int a, int b, int c, void *p, int e);
-extern char data_ov002_022cd71c[];
+#include "game/ov002_prediction.h"
 
-int Ov002_AiChooseAttackTarget(int a, int b, int c, int d) {
-    func_ov002_0228387c(a);
-    return func_ov002_022848e0(a, b, c, data_ov002_022cd71c, d);
+extern void Ov002_AiCacheBattleStats(int viewer);
+extern int Ov002_AiEvaluateAttackTargets(int player, int attacker, int checkCost,
+        Ov002AttackPrediction *out, int mandatory);
+
+int Ov002_AiChooseAttackTarget(int player, int attackerSlot, int checkCost, int mandatory) {
+    Ov002_AiCacheBattleStats(player);
+    return Ov002_AiEvaluateAttackTargets(player, attackerSlot, checkCost, &AI_ATTACK, mandatory);
 }

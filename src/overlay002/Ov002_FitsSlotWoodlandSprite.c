@@ -7,8 +7,9 @@ typedef struct {
     unsigned short pad6 : 10;
 } S021ec110;
 
-extern int func_ov002_021b33b0(int, int, int, int);
-extern int func_ov002_021c23ac(int, int);
+extern int Ov002_HasAttachmentFromSlot(int sourcePlayer, int sourceSlot, int player,
+        int targetSlot);
+extern int func_ov002_021c23ac(int player, int index);
 
 int Ov002_FitsSlotWoodlandSprite(S021ec110 *p, int arg1, int arg2) {
     if (arg2 < 5) {
@@ -17,7 +18,7 @@ int Ov002_FitsSlotWoodlandSprite(S021ec110 *p, int arg1, int arg2) {
     if (data_ov002_022cf16c.players[arg1 & 1].slots[arg2].card.id == 0) {
         return 0;
     }
-    if (func_ov002_021b33b0(arg1, arg2, p->bit0, p->field1_5) == 0) {
+    if (Ov002_HasAttachmentFromSlot(arg1, arg2, p->bit0, p->field1_5) == 0) {
         return 0;
     }
     return func_ov002_021c23ac(arg1, arg2) != 0;

@@ -1,6 +1,6 @@
 /* func_02046e80: guard on Dwc_HasError()==0 and gDwcControl->f24==3,
  * then write 3 fields into *gDwcControl (each a fresh reload of the
- * global — see func_020466f4.c's documented convention: writing
+ * global — see Dwc_SetSessionState.c's documented convention: writing
  * `gDwcControl->field` as separate statements, not cached in a
  * local, reproduces one fresh load per statement), then dispatch via
  * func_02051384.
@@ -12,7 +12,7 @@
  *     gDwcControl->f88 = a1;
  *     gDwcControl->f8c = a2;
  *     gDwcControl->f2c = 0;
- *     func_020466f4();
+ *     Dwc_SetSessionState();
  *     func_02051384((a0-1)&0xff, func_02046254, 0, a3, a4);
  *     return 1;
  */
@@ -30,7 +30,7 @@ typedef struct {
 extern Ctx02046e80 *gDwcControl;
 extern int Dwc_HasError(void);
 extern void func_020467f4(void);
-extern void func_020466f4(int arg);
+extern void Dwc_SetSessionState(int arg);
 extern void func_02046254(int a, int b, int c, int d, int e);
 extern void func_02051384(int a, void (*cb)(int a, int b, int c, int d, int e), int c, int d, int e);
 
@@ -46,7 +46,7 @@ success:
     gDwcControl->f88 = a1;
     gDwcControl->f8c = a2;
     gDwcControl->f2c = 0;
-    func_020466f4(5);
+    Dwc_SetSessionState(5);
 
     func_02051384((a0 - 1) & 0xff, func_02046254, 0, a3, a4);
     return 1;

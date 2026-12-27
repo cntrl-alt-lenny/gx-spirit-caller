@@ -11,6 +11,7 @@ extern char *gWcmWork;
 
 int WCM_Init(void *buffer, unsigned int size) {
     int saved = OS_DisableIrq();
+
     if (gWcmWork != 0) {
         OS_RestoreIrq(saved);
         return 1;
@@ -37,8 +38,12 @@ int WCM_Init(void *buffer, unsigned int size) {
     *(unsigned short *)(gWcmWork + 0x22f8) = 0;
     WcmInitOption();
     WCMi_InitCpsif();
-    if (func_020931e8() == 0) OS_InitTick();
-    if (OS_IsAlarmAvailable() == 0) OS_InitAlarm();
+    if (func_020931e8() == 0) {
+        OS_InitTick();
+    }
+    if (OS_IsAlarmAvailable() == 0) {
+        OS_InitAlarm();
+    }
     OS_CreateAlarm((int *)(gWcmWork + 0x22cc));
     OS_RestoreIrq(saved);
     return 0;

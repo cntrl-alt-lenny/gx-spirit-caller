@@ -1,33 +1,40 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_battle.h"
+#include "game/card_ids.h"
 
-extern int func_ov002_02259fb0(int player);
-extern void Ov002_QueueRemoveSlotEffect(int arg0, int arg1, int arg2, int arg3);
-extern void func_ov002_021ae320(int a, int b);
-extern void Ov002_QueueCommand(u16 a0, u16 a1, u16 a2, u16 a3);
-extern int func_ov002_021b40c4(int arg0, int arg1, int arg2);
-extern void Ov002_QueueUpdateEffectNodeToClear(int arg0, int arg1, int unused2, int unused3);
-extern int func_ov002_021e2fc4(int arg0, int arg1, int arg2);
+#define MSG_SKIP_BATTLE 0x136
 
+extern int Ov002_IsBattlePhaseSkipped(int player); /* Whether the Battle Phase is skipped. */
+extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
+extern void Ov002_ShowPrompt(int player, int text);
+extern void Ov002_QueueCommand(u16 command, u16 first, u16 second, u16 third);
+extern int Ov002_GetCurrentTurnEffectValue(int player, int slot, int effectId);
+extern void Ov002_QueueUpdateEffectNodeToClear(int player, int slot, int effect, int value);
+extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
+
+/* Start the phase, then consume one pending 0x1a7a effect per call. */
 int Ov002_StartBattlePhase(int player) {
-    int result;
-    switch (data_ov002_022cf08c.battleStepState) {
+    int value;
+
+    switch (DUEL.battleStepState) {
     case 0:
-        if (func_ov002_02259fb0(player)) {
-            Ov002_QueueRemoveSlotEffect(player, 0xb, 0x16a1, 1);
-            func_ov002_021ae320(player, 0x136);
-            data_ov002_022cf08c.battleStep = 13;
-            data_ov002_022cf08c.battleStepState = 0;
-            data_ov002_022cf08c.endAfterBattle = 1;
+        if (Ov002_IsBattlePhaseSkipped(player)) {
+            Ov002_QueueRemoveSlotEffect(player, PLAYER_EFFECTS, FROZEN_SOUL, 1);
+            Ov002_ShowPrompt(player, MSG_SKIP_BATTLE);
+            DUEL.battleStep = BATTLE_CLEANUP;
+            DUEL.battleStepState = 0;
+            DUEL.endAfterBattle = 1;
             return 0;
         }
-        Ov002_QueueCommand((u16)((player ? 0x8000 : 0) | 0x18), 1, 0, 0);
-        Ov002_QueueCommand((u16)((player ? 0x8000 : 0) | 0xf), 0, 0, 0);
-        data_ov002_022cf08c.battleStepState++;
+        Ov002_QueueCommand((u16)((player ? SECOND_PLAYER : 0) | DUEL_CMD_RESET_ATTACKS), 1, 0, 0);
+        Ov002_QueueCommand((u16)((player ? SECOND_PLAYER : 0) | DUEL_CMD_ENTER_BATTLE_PHASE), 0, 0,
+                0);
+        DUEL.battleStepState++;
+        /* Fall through. */
     case 1:
-        result = func_ov002_021b40c4(player, 0xb, 0x1a7a);
-        if (result >= 0) {
-            Ov002_QueueUpdateEffectNodeToClear(player, 0xb, 0x1a7a, result);
-            func_ov002_021e2fc4((((unsigned)player << 31) & 0x80000000) | 0x0a501a7a, 0, result);
+        value = Ov002_GetCurrentTurnEffectValue(player, PLAYER_EFFECTS, 0x1a7a);
+        if (value >= 0) {
+            Ov002_QueueUpdateEffectNodeToClear(player, PLAYER_EFFECTS, 0x1a7a, value);
+            Ov002_TryTriggerEffect((((u32)player << 31) & 0x80000000) | 0x0a501a7a, 0, value);
             return 0;
         }
         break;

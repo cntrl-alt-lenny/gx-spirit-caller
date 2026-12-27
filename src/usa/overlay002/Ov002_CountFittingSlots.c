@@ -1,28 +1,28 @@
-#include "ov002_core.h"
+#include "../game/ov002_effects.h"
+#include "../game/ov002_chain.h"
 
-struct Obj { char _pad[8]; int (*f8)(int, int, int); };
-
-extern struct Obj *func_ov002_0225737c(void *);
-
-int Ov002_CountFittingSlots(void *self) {
+int Ov002_CountFittingSlots(void *effect) {
     int count = 0;
-    struct Obj *r = func_ov002_0225737c(self);
+    Ov002EffectRecord *record = Ov002_FindEffectRecord(effect);
     int player;
 
-    CE288->f_5c0 = 0;
+    EFFECTS.recheckingSlot = 0;
 
-    if (r == 0 || r->f8 == 0)
+    if (record == 0 || record->fitsSlot == 0) {
         goto ret;
+    }
 
     for (player = 0; player < 2; player++) {
-        int idx;
-        char *p = (char *)data_ov002_022cf08c + (player & 1) * 0x868;
-        for (idx = 0; idx <= 10; idx++, p += 20) {
-            unsigned int field = *(unsigned int *)(p + 0x40);
-            if ((field >> 2) & 1)
+        int slot;
+        char *row = (char *)&DUEL.players[player & 1];
+        for (slot = 0; slot <= FIELD_SLOT; slot++, row += sizeof(Ov002Slot)) {
+            unsigned int flags = CURSOR_SLOT(row).flags;
+            if ((flags >> 2) & 1) {
                 continue;
-            if (r->f8((int)self, player, idx) != 0)
+            }
+            if (record->fitsSlot(effect, player, slot) != 0) {
                 count++;
+            }
         }
     }
 ret:

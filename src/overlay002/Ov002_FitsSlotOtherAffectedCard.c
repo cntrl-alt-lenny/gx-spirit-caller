@@ -1,0 +1,11 @@
+#include "game/ov002_effect_steps.h"
+
+int Ov002_FitsSlotOtherAffectedCard(Ov002Effect *effect, int player, int slot) {
+    if (SLOT(player, slot).card.id == 0) {
+        return 0;
+    }
+    if (COPY(SLOT(player, slot).card) == effect->copy) {
+        return 0;
+    }
+    return func_ov002_021c1e44(effect, player, slot) == 0;
+}

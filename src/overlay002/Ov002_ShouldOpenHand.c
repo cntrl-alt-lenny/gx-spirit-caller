@@ -2,8 +2,8 @@
  * Ov002_CountActiveCards, gated by the opponent index and D016C's rand_state. */
 #include "ov002_core.h"
 
-extern int Ov002_CountActiveCardsOf(int player, int code, int arg);
-extern int Ov002_CountActiveCards(int code);
+extern int Ov002_CountActiveCardsOf(int player, int id, int except);
+extern int Ov002_CountActiveCards(int id);
 
 int Ov002_ShouldOpenHand(int player) {
     int other = 1 - player;

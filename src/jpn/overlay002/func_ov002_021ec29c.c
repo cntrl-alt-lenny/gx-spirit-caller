@@ -1,17 +1,16 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_effect_steps.h"
 
-extern int func_ov002_021b3f74(int a0, int a1, int a2, int a3);
+extern int Ov002_SlotHasEffectKind(int player, int slot, int effectId, int kind);
 
-int func_ov002_021ec29c(unsigned short *a0, int a1, int a2) {
-
-    if (a2 >= 5) {
+int func_ov002_021ec29c(Ov002Effect *effect, int player, int slot) {
+    if (slot >= MONSTER_SLOTS) {
         return 0;
     }
-    if (data_ov002_022cf08c.players[a1 & 1].slots[a2].card.id == 0) {
+    if (SLOT(player, slot).card.id == 0) {
         return 0;
     }
-    if (data_ov002_022cf08c.players[a1 & 1].slots[a2].active == 0) {
+    if (SLOT(player, slot).faceUp == 0) {
         return 0;
     }
-    return func_ov002_021b3f74(a1, a2, *a0, 4) != 0;
+    return Ov002_SlotHasEffectKind(player, slot, effect->id, 4) != 0;
 }

@@ -1,16 +1,17 @@
 #include <nitro/mi.h>
 
-struct Buf { int count; int data[1]; };
-
+struct Buf {
+    int count;
+    int data[1];
+};
 extern struct Buf *data_021a4820;
 extern int data_021a4824;
-
 extern void NNS_G3dGeWaitSendDL(void);
 
-void NNS_G3dGeFlushBuffer(void)
-{
+void NNS_G3dGeFlushBuffer(void) {
     struct Buf *b;
     int n;
+
     if (data_021a4824 != 0) {
         NNS_G3dGeWaitSendDL();
     }

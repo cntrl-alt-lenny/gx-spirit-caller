@@ -4,7 +4,7 @@
  *     mov r0, r1
  *     bx ip
  */
-extern int func_02046ad0(int a);
+extern int func_02046ad0(int key);
 int func_02033858(int unused, int b) {
     return func_02046ad0(b);
 }

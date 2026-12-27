@@ -16,8 +16,8 @@ typedef struct Obj {
 extern int func_ov002_021b8f10(Obj *o);
 extern unsigned int Card_GetType(int id);
 extern int Ov002_IsTrapMonster(int a0, int a1);
-extern int func_ov002_021c1ef0(Obj *o, int player, int idx);
-extern int func_ov002_022018cc(void *arg0, int player, int idx);
+extern int func_ov002_021c1ef0(Obj *card, int side, int slot);
+extern int Ov002_IsAlternateEffectTarget(void *arg0, int player, int idx);
 extern char data_ov002_022cf1a4[];
 #define SLOT(o) (*(u16 *)(data_ov002_022cf1a4 + ((o)->player & 1) * 0x868 + (o)->index * 20))
 int Ov002_CanActivateFiendsHandMirror(Obj *self, Obj *other) {
@@ -32,7 +32,7 @@ int Ov002_CanActivateFiendsHandMirror(Obj *self, Obj *other) {
         for (player = 0; player < 2; player++) {
             for (idx = 0; idx <= 10; idx++) {
                 if (idx < 5 && !Ov002_IsTrapMonster(player, idx)) continue;
-                if (func_ov002_021c1ef0(self, player, idx) && func_ov002_022018cc(other, player, idx)) {
+                if (func_ov002_021c1ef0(self, player, idx) && Ov002_IsAlternateEffectTarget(other, player, idx)) {
                     SLOT(self) = saved;
                     return 1;
                 }

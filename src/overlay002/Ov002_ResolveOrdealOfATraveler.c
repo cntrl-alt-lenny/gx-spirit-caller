@@ -5,25 +5,25 @@ extern u32 data_ov002_022ce288[];
 
 extern int gOv002_Battle[];
 extern unsigned int Card_GetType(int id);
-extern int Card_IsMonster(int x);
-extern void func_ov002_021ae430(int a, const char *src);
+extern int Card_IsMonster(int id);
+extern void Ov002_ShowOpponentSelection(int player, const char *selection);
 extern int Ov002_ReturnSlotToHand(int a, int b, int c);
-extern void Ov002_QueueShowHandCard(int arg0, int arg1);
-extern const char *func_ov002_021f4260(int a, int b);
-extern void func_ov002_0226af78(int arg0, int arg1);
-extern void func_ov002_0226b0b0(int arg0, int arg1, int arg2);
+extern void Ov002_QueueShowHandCard(int player, int copy);
+extern const char *Ov002_GetEffectOptionMessage(int id, int index);
+extern void Ov002_RequestRandomHandChoice(int player, int removeCount);
+extern void Ov002_RequestCardPromptWithValue(int player, int effectId, int value);
 int Ov002_ResolveOrdealOfATraveler(Arg *p) {
     switch(data_ov002_022ce288[0x16a]) {
     case 0x80:
         if (data_ov002_022cf16c.players[p->player & 1].handCount == 0) return 0;
-        func_ov002_0226af78(p->player, 0);
+        Ov002_RequestRandomHandChoice(p->player, 0);
         return 0x7f;
     case 0x7f:
         data_ov002_022ce288[0x16b] = data_ov002_022cf16c.replyValues[0];
-        func_ov002_0226b0b0(1-p->player, p->value, data_ov002_022cf16c.replyValues[0]);
+        Ov002_RequestCardPromptWithValue(1-p->player, p->value, data_ov002_022cf16c.replyValues[0]);
         return 0x7e;
     case 0x7e:
-        func_ov002_021ae430(p->player,func_ov002_021f4260(p->value,data_ov002_022cf16c.replyValues[0]));
+        Ov002_ShowOpponentSelection(p->player,Ov002_GetEffectOptionMessage(p->value,data_ov002_022cf16c.replyValues[0]));
         return 0x7d;
     case 0x7d: {
         int id, ok;

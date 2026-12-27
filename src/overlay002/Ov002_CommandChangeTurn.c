@@ -1,21 +1,25 @@
-extern unsigned short data_ov002_022ce950[];
-extern struct { int pad[0x33b]; int fcec; int fcf0; int pad2; int fcf8; char pad3[0x20]; int fd1c; int fd20; } data_ov002_022d016c;
-extern struct { char _pad0[4]; int f4; } data_ov002_022cd73c;
-extern char data_ov002_022cf16c[];
-extern void func_ov002_021b0b54(int, int);
-extern int func_ov002_0229ade0(int, int, int, int);
+#include "game/ov002_command.h"
 
-void Ov002_CommandChangeTurn(void)
-{
-    int flag = (data_ov002_022ce950[0] & 0x8000) != 0;
-    int s;
-    data_ov002_022d016c.fcec ^= 1;
-    data_ov002_022d016c.fcf0 += 1;
-    data_ov002_022d016c.fd1c = 0;
-    data_ov002_022d016c.fd20 = 0;
-    data_ov002_022d016c.fcf8 = 7;
-    s = data_ov002_022cd73c.f4;
-    func_ov002_021b0b54(0x38, *(int *)(data_ov002_022cf16c + (s & 1) * 0x868) < *(int *)(data_ov002_022cf16c + ((s ^ 1) & 1) * 0x868));
-    func_ov002_0229ade0(5, 1 - flag, 0, 0);
-    *(int *)((char *)data_ov002_022ce950 + 0x80c) = 0;
+extern struct {
+    char _pad0[4];
+    int localPlayer;
+} data_ov002_022cd73c;
+
+extern void Ov002_SetDuelRecord(int id, int value);
+extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+
+void Ov002_CommandChangeTurn(void) {
+    int outgoingPlayer = COMMAND_PLAYER;
+    int localPlayer;
+
+    DUEL.turnPlayer ^= 1;
+    DUEL.turnCount += 1;
+    DUEL.turnStep = 0;
+    DUEL.stepState = 0;
+    DUEL.phase = 7;
+    localPlayer = data_ov002_022cd73c.localPlayer;
+    Ov002_SetDuelRecord(0x38, DUEL.players[localPlayer & 1].lifePoints <
+                                      DUEL.players[(localPlayer ^ 1) & 1].lifePoints);
+    Ov002_StartScreenCommand(5, 1 - outgoingPlayer, 0, 0);
+    COMMAND_QUEUE.active = 0;
 }

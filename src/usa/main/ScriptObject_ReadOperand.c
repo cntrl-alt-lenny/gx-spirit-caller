@@ -1,19 +1,20 @@
-extern int Script_GetSharedValue(int idx);
-extern int ScriptObject_GetValue(void *base, int i);
+#include "../game/script_state.h"
 
-int ScriptObject_ReadOperand(void *base, int mode, int val) {
-    int r = 0;
+/* Values 0 to 31 belong to the player. The rest belong to this object. */
+int ScriptObject_ReadOperand(ScriptObjectState *object, int mode, int operand) {
+    int result = 0;
+
     switch (mode) {
-    case 1:
-        if (val >= 0x20) {
-            r = ScriptObject_GetValue(base, val - 0x20);
+    case OPERAND_VALUE:
+        if (operand >= SCRIPT_SHARED_VALUES) {
+            result = ScriptObject_GetValue(object, operand - SCRIPT_SHARED_VALUES);
         } else {
-            r = Script_GetSharedValue(val);
+            result = Script_GetSharedValue(operand);
         }
         break;
-    case 0:
-        r = val;
+    case OPERAND_NUMBER:
+        result = operand;
         break;
     }
-    return r;
+    return result;
 }

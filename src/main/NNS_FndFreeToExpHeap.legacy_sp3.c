@@ -3,7 +3,7 @@
 typedef struct {
     int w[3];
 } Tmp;
-extern void GetRegionOfMBlock(Tmp *t, int a);
+extern void GetRegionOfMBlock(Tmp *out, int a);
 extern int RemoveMBlock(void *list, int a);
 extern int RecycleRegion(void *list, Tmp *t);
 

@@ -1,5 +1,5 @@
-extern int Ov002_CountActiveCards(int a);
-extern int Ov002_CountActiveCardsOf(int player, int code, int arg);
+extern int Ov002_CountActiveCards(int id);
+extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 
 int Ov002_GetRemoveInsteadMask(void) {
     int flags = 0;

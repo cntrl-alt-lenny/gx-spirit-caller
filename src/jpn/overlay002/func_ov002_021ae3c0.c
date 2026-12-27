@@ -1,7 +1,5 @@
-/* func_ov002_021ae3c0: tail-call func_ov002_0229acd0(0x31, 2, x, y). */
+#include "../game/ov002_prompt.h"
 
-extern int func_ov002_0229acd0(int a, int b, int c, int d);
-
-int func_ov002_021ae3c0(int x, int y) {
-    return func_ov002_0229acd0(0x31, 2, x, y);
+int func_ov002_021ae3c0(int text, int replyMode) {
+    return Ov002_StartScreenCommand(SCREEN_PROMPT, PROMPT_REPLY, text, replyMode);
 }

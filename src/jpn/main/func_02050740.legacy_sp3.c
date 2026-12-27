@@ -10,16 +10,16 @@ extern u64 _ll_udiv(u64,u64);
 extern void DwcMatch_Fail(int,int);
 extern int func_0204d210(int,int);
 /* The assembly consumes the dispatcher's r0 result, although its C definition returns void. */
-extern int func_0204d3c4(int);
+extern int DwcMatch_CheckCommandResult(int);
 extern int func_0204ce1c(void *);
 extern int func_0204f034(int);
-extern int func_0204aa80(int);
+extern int DwcMatch_CheckBrowserResult(int);
 extern int func_0204cae0(int);
 extern int func_0204cbac(int);
 extern void func_020500a4(void);
 extern int func_0204ea5c(unsigned char,void *,int,int,const int *,int);
 extern void func_0204be8c(void);
-extern void func_0204991c(int,int,void *,void *);
+extern void DwcMatch_HandleNatResult(int,int,void *,void *);
 extern int func_02068c98(char *);
 extern void func_020510f4(void *);
 extern void func_020654c8(void);
@@ -31,7 +31,7 @@ extern int func_0204f7ac(void);
 #define W(p,o) (*(int *)((char *)(p)+(o)))
 #define U(p,o) (*(unsigned int *)((char *)(p)+(o)))
 #define P(p,o) (*(void **)((char *)(p)+(o)))
-void func_02050740(int active) {
+void DwcMatch_UpdateMatch(int active) {
  u64 now;
  unsigned int delay;
  MatchRecord *a, *b, *c, *e;
@@ -56,7 +56,7 @@ void func_02050740(int active) {
     if (DwcMatch_GetWork()->mode==3) {
      DwcMatch_GetWork()->unk1a2++;
      if (DwcMatch_GetWork()->unk1a2>5) { DwcMatch_Fail(6,0xfffec5d2); return; }
-     if (func_0204d3c4(func_0204d210(DwcMatch_GetWork()->unkf4[0],0))) return;
+     if (DwcMatch_CheckCommandResult(func_0204d210(DwcMatch_GetWork()->unkf4[0],0))) return;
     } else {
      if (func_0204ce1c(0)==0) return;
     }
@@ -66,7 +66,7 @@ void func_02050740(int active) {
    delay=DwcMatch_GetWork()->count*3000+3000;
    now=OS_GetTick();
    if (_ll_udiv((now-DwcMatch_GetWork()->unk1b8)<<6,0x82ea)>=delay) {
-    if (func_0204d3c4(func_0204d210(DwcMatch_GetWork()->unkf4[0],0))) return;
+    if (DwcMatch_CheckCommandResult(func_0204d210(DwcMatch_GetWork()->unkf4[0],0))) return;
    }
   }
   break;
@@ -76,7 +76,7 @@ void func_02050740(int active) {
    else { if (DwcMatch_GetWork()->unke8==1) delay=1000; else delay=3000; }
    now=OS_GetTick();
    if (_ll_udiv((now-DwcMatch_GetWork()->unkec)<<6,0x82ea)>delay) {
-    if (func_0204aa80(func_0204f034(DwcMatch_GetWork()->unk1fc))) return;
+    if (DwcMatch_CheckBrowserResult(func_0204f034(DwcMatch_GetWork()->unk1fc))) return;
     DwcMatch_GetWork()->unke8=0;
    }
   }
@@ -97,7 +97,7 @@ void func_02050740(int active) {
      if (func_0204cae0(DwcMatch_GetWork()->unkf4[0])==0) return;
     } else {
      a=DwcMatch_GetWork(); b=DwcMatch_GetWork(); c=DwcMatch_GetWork(); d=DwcMatch_GetWork(); e=DwcMatch_GetWork();
-     if (func_0204d3c4(func_0204ea5c(6,a->unk44c,b->unk3c8,c->unk3c6,(int *)((char *)d+0x3cc),e->unk450))) return;
+     if (DwcMatch_CheckCommandResult(func_0204ea5c(6,a->unk44c,b->unk3c8,c->unk3c6,(int *)((char *)d+0x3cc),e->unk450))) return;
     }
    }
   }
@@ -125,7 +125,7 @@ void func_02050740(int active) {
      } else func_0204be8c();
     } else {
      a=DwcMatch_GetWork(); b=DwcMatch_GetWork(); c=DwcMatch_GetWork(); d=DwcMatch_GetWork(); e=DwcMatch_GetWork();
-     if (func_0204d3c4(func_0204ea5c(8,a->unk44c,b->unk3c8,c->unk3c6,(int *)((char *)d+0x3cc),e->unk450))) return;
+     if (DwcMatch_CheckCommandResult(func_0204ea5c(8,a->unk44c,b->unk3c8,c->unk3c6,(int *)((char *)d+0x3cc),e->unk450))) return;
     }
    }
   }
@@ -138,7 +138,7 @@ void func_02050740(int active) {
      if (func_0204cae0(DwcMatch_GetWork()->unkf4[0])==0) return;
     } else {
      a=DwcMatch_GetWork(); b=DwcMatch_GetWork(); c=DwcMatch_GetWork();
-     if (func_0204d3c4(func_0204ea5c(0x40,P(a,0xf4),b->unk24[0],c->unka4[0],0,0))) return;
+     if (DwcMatch_CheckCommandResult(func_0204ea5c(0x40,P(a,0xf4),b->unk24[0],c->unka4[0],0,0))) return;
      DwcMatch_GetWork()->unk1a5++;
      a=DwcMatch_GetWork();
      a->unk1f0=OS_GetTick()-0xbfc4c6;
@@ -151,7 +151,7 @@ void func_02050740(int active) {
   if (DwcMatch_GetWork()->unk17c!=0) {
    now=OS_GetTick();
    if (_ll_udiv((now-DwcMatch_GetWork()->unk17c)<<6,0x82ea)>10000)
-    func_0204991c(1,0,0,(char *)DwcMatch_GetWork()+0x18c);
+    DwcMatch_HandleNatResult(1,0,0,(char *)DwcMatch_GetWork()+0x18c);
   }
  }
  if (P(DwcMatch_GetWork(),0xe4)) func_02068c98(P(DwcMatch_GetWork(),0xe4));

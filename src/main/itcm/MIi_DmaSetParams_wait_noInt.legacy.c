@@ -3,12 +3,13 @@
 typedef unsigned int u32;
 typedef volatile unsigned int vu32;
 
-void MIi_DmaSetParams_wait_noInt(u32 dmaNo, u32 src, u32 dest, u32 ctrl) {
-    vu32 *p = (vu32 *)(dmaNo * 12 + 0x040000b0);
+void MIi_DmaSetParams_wait_noInt(u32 dmaNo, u32 src, void *dest, u32 ctrl) {
+    struct Channel { u32 source; void *destination; u32 control; };
+    volatile struct Channel *p = (volatile struct Channel *)(dmaNo * 12 + 0x040000b0);
 
-    *p = src;
-    p[1] = dest;
-    p[2] = ctrl;
+    p->source = src;
+    p->destination = dest;
+    p->control = ctrl;
     {
         u32 dummy = *(vu32 *)0x040000b0;
     }
@@ -16,9 +17,9 @@ void MIi_DmaSetParams_wait_noInt(u32 dmaNo, u32 src, u32 dest, u32 ctrl) {
         u32 dummy = *(vu32 *)0x040000b0;
     }
     if (dmaNo == 0) {
-        p[0] = 0;
-        p[1] = 0;
-        p[2] = 0x81400001;
+        p->source = 0;
+        p->destination = 0;
+        p->control = 0x81400001;
     }
     {
         u32 dummy = *(vu32 *)0x040000b0;

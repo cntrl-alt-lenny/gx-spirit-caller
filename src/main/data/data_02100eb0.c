@@ -2,7 +2,7 @@
  * token.
  * "\\namespaceid\\" (13 chars + NUL, zero-padded to 16 bytes (automatic
  * from array size > literal length)).
- * Reader(s): func_0205dba4 (relocs.txt from:0x0205eaa4 kind:load
+ * Reader(s): Gpi_ProcessSearchOperation (relocs.txt from:0x0205eaa4 kind:load
  * to:0x02100eb0).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x02100eb0-0x02100ec0.

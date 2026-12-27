@@ -7,7 +7,7 @@ struct S02205794 { char pad0[2]; struct S02205794F2 f2; };
 
 extern char data_ov002_022cf098[];
 extern int Ov002_CountFaceUpCardsOf(int player, int id);
-extern int Ov002_CountMonstersInHand(unsigned int bit0);
+extern int Ov002_CountMonstersInHand(unsigned int idx);
 
 int Ov002_CanActivateRoyalTribute(struct S02205794 *self) {
     if (self->f2.f6_11 != 0x23) {

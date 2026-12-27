@@ -4,7 +4,7 @@ typedef struct {
 } T_02065974;
 
 extern int func_02054b98(int a0);
-extern T_02065974 *SOC_GetHostByName(int a0);
+extern T_02065974 *SOC_GetHostByName(int name);
 
 int func_02065900(int a0) {
     int result;

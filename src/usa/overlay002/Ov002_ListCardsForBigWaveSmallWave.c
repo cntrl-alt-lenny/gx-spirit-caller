@@ -1,9 +1,9 @@
 #include "../game/ov002_duel.h"
 
-extern int Card_IsMonster(int x);
+extern int Card_IsMonster(int id);
 extern int Ov002_CardHasAttribute(int a, int b);
 extern int func_ov002_021ca360(int arg0, int arg1);
-extern void Ov002_AddToCardList(int player, int kind, int idx);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForBigWaveSmallWave(int side, int unused1, int unused2)
 {
     unsigned int i = 0;

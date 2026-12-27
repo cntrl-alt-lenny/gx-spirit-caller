@@ -1,76 +1,70 @@
-#include <nitro/g2.h>
-#include <nitro/mi.h>
-#include <nitro/os_format.h>
+#include "../game/ov006_core.h"
 
-typedef struct state_t state_t;
-typedef struct state_02001d98_t state_02001d98_t;
-extern void Text_InitArea(state_t *, int, int);
-extern void Text_SetLanguage(int);
-extern void Text_SetSpaceWidth(state_02001d98_t *, int);
-extern void Text_Draw(int, char *, int, int, int, int);
-extern int Text_GetWidthWithSpaces(char *, int, int);
-extern unsigned int Recipe_GetNumberOfPerson(int);
-extern int Duelist_GetPerson(int);
-extern char *GameText_Get(int id);
-extern int Ov006_HasRecipe(char *, int, int, int);
-extern char *Ov006_GetRecipe(char *, int, int);
-extern int Ov006_GetRecipeNumber(char *, int, int);
-extern char gOv006_CardStore[];
-extern char data_021058a9[];
-extern char gOv006_FormatRecipeSource[];
-extern struct Mode { int pad; unsigned int chan:3; } gSave;
-typedef struct { int cursor, start, c, d; } Entry;
-typedef struct {
-    char pad0[0x10];
-    char state[0x34];
-    char pad44[0x20];
-    int selection;
-    char pad68[0x34];
-    Entry entries[2];
-} List;
+extern const char gOv006_FormatRecipeSource[];
+extern int Recipe_GetNumberOfPerson(int person);
+extern int Duelist_GetPerson(int duelist);          /* one number for all the looks of a duelist */
+#define DUELISTS 96
 
-int Ov006_DrawRecipeSource(List *self) {
-    char *base = gOv006_CardStore;
-    char *vram = (char *)G2S_GetBG3CharPtr() + 0x5440;
-    char *p;
-    enum { FIRST, SECOND } sel;
-    int a, b, id, i, index, found;
+int Ov006_DrawRecipeSource(RecipePage *page) {
+    CardStore *store = &gOv006_CardStore;
+    char *tiles = (char *)G2S_GetBG3CharPtr() + RECIPE_SOURCE_TILE * TILE_SIZE;
+    Deck *recipe;
+    RecipeKind kind;
+    int first;
+    int row;
+    int id;
+    int i;
+    int duelist;
+    int found;
     int x;
-    char *s2;
-    char *s1;
-    char buf[64];
+    char *name;
+    char *label;
+    char text[64];
 
-    MIi_CpuClearFast(0, vram, 0xc00);
-    Text_InitArea((state_t *)self->state, 0x20, 0x12);
-    sel = !self->selection ? FIRST : SECOND;
-    if (sel != SECOND) return 1;
-
-    a = self->entries[self->selection].start;
-    b = self->entries[self->selection].cursor;
-    if (!Ov006_HasRecipe(base, sel, a + b, 0)) return 1;
-    p = Ov006_GetRecipe(base, sel, a + b);
+    MIi_CpuClearFast(0, tiles, MAP_COLUMNS * 3 * TILE_SIZE);
+    Text_InitArea(&page->text, MAP_COLUMNS, 18);
+    kind = GetRecipeKind(page);
+    if (kind != RECIPE_SAMPLE) {
+        return 1;
+    }
+    first = page->places[page->kind].first;
+    row = page->places[page->kind].row;
+    if (!Ov006_HasRecipe(store, kind, first + row, 0)) {
+        return 1;
+    }
+    recipe = Ov006_GetRecipe(store, kind, first + row);
     found = 0;
-    id = Ov006_GetRecipeNumber(base, sel, a + b);
-    for (i = 0; i < 0x60; i++) {
-        int n = Recipe_GetNumberOfPerson(Duelist_GetPerson(i)) - 1;
-        if (n >= 0 && n == id) { index = i; found = 1; break; }
+    id = Ov006_GetRecipeNumber(store, kind, first + row);
+    for (i = 0; i < DUELISTS; i++) {
+        int number = Recipe_GetNumberOfPerson(Duelist_GetPerson(i)) - 1;
+
+        if (number >= 0 && number == id) {
+            duelist = i;
+            found = 1;
+            break;
+        }
     }
     if (found) {
-        Text_SetLanguage((unsigned char)*p);
-        Text_SetSpaceWidth((state_02001d98_t *)self->state, 5);
-        s1 = GameText_Get(0x49c);
-        if (index == 0) s2 = data_021058a9;
-        else s2 = GameText_Get(index + 0x578);
-        if (gSave.chan == 0) {
-            OS_SPrintf(buf, gOv006_FormatRecipeSource, s1, s2);
-            Text_Draw((int)self->state, buf, (int)vram, 6, 6, 12);
+        Text_SetLanguage(recipe->language);
+        Text_SetSpaceWidth(&page->text, 5);
+        label = GameText_Get(TEXT_RECEIVED_FROM);
+        if (duelist == 0) {
+            name = gSave.name;
         } else {
-            Text_Draw((int)self->state, s1, (int)vram, 6, 0, 12);
-            x = 0xaa - Text_GetWidthWithSpaces(s2, 12, 5);
-            if (x < 1) x = 1;
-            Text_Draw((int)self->state, s2, (int)vram, x, 12, 12);
+            name = GameText_Get(duelist + TEXT_DUELISTS);
         }
-        Text_SetSpaceWidth((state_02001d98_t *)self->state, -1);
+        if (gSave.language == LANGUAGE_JAPANESE) {
+            OS_SPrintf(text, gOv006_FormatRecipeSource, label, name);
+            Text_Draw(&page->text, text, tiles, 6, 6, 12);
+        } else {
+            Text_Draw(&page->text, label, tiles, 6, 0, 12);
+            x = 170 - Text_GetWidthWithSpaces(name, 12, 5);
+            if (x < 1) {
+                x = 1;
+            }
+            Text_Draw(&page->text, name, tiles, x, 12, 12);
+        }
+        Text_SetSpaceWidth(&page->text, -1);
     }
     return 1;
 }

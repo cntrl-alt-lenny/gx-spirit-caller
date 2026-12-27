@@ -534,6 +534,44 @@ def summarize_delinks(config_dir: Path) -> dict | None:
     }
 
 
+def summarize_functions(config_dir: Path) -> dict[str, int]:
+    """Count function symbols and a lexical proxy for readability, per module.
+
+    Only count explicit definitions. Macros, headers and mangled C++ names
+    can hide definitions or placeholders. This cannot judge a name's accuracy.
+    """
+    from check_call_mismatches import blank, closing
+
+    address = re.compile(r"_[0-9a-fA-F]{8}\b")
+    placeholder = re.compile(r"\b(?:arg\d+|asm|__asm)\b")
+    definition = re.compile(r"(?m)^[\w \t*]+?\b(\w+)\s*\([^;{}]*\)\s*\{")
+    total = named = clear = 0
+    for symbols in config_dir.rglob("symbols.txt"):
+        names = re.findall(r"(?m)^\s*(\S+)\s+kind:function\b", symbols.read_text(encoding="utf-8"))
+        total += len(names)
+        full = [name for name in names if not address.search(name)]
+        named += len(full)
+        wanted = set(full)
+        found = set()
+        _, units = parse_delinks_file(symbols.with_name("delinks.txt"))
+        for unit in units:
+            path = ROOT / unit["source"]
+            if unit["status"] != "complete" or path.suffix not in (".c", ".cpp"):
+                continue
+            if not any(section == ".text" for section, _, _ in unit["sections"]):
+                continue
+            code = blank(path.read_text(encoding="utf-8"))
+            for match in definition.finditer(code):
+                if match[1] not in wanted:
+                    continue
+                end = closing(code, match.end() - 1)
+                body = code[match.start():end + 1]
+                if end >= 0 and not address.search(body) and not placeholder.search(body):
+                    found.add(match[1])
+        clear += sum(name in found for name in full)
+    return {"total_functions": total, "named_functions": named, "without_placeholders": clear}
+
+
 def summarize_data_readability(config_dir: Path) -> dict[str, int | float]:
     """Return build-free data naming and typed-array readability metrics.
 
@@ -1108,6 +1146,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Report decomp progress")
     ap.add_argument("--version", default="usa", help='Game version (default: "usa")')
     ap.add_argument("--json", action="store_true", help="Emit machine-readable JSON")
+    ap.add_argument("--functions", action="store_true",
+                    help="Count named symbols and C/C++ definitions without address names, argN or asm")
     ap.add_argument("--by-module", action="store_true",
                     help="Per-module code%% AND C%% table (build-free, "
                          "delinks.txt tier only — brief 587), plus the "
@@ -1122,6 +1162,20 @@ def main() -> int:
 
     report_path = ROOT / "build" / args.version / "report.json"
     config_dir  = ROOT / "config" / args.version
+
+    if args.functions:
+        counts = summarize_functions(config_dir)
+        total = counts["total_functions"]
+        if not total:
+            print(f"error: no function symbols under {config_dir}", file=sys.stderr)
+            return 2
+        if args.json:
+            print(json.dumps(counts, indent=2))
+        else:
+            print(f"{args.version} named function symbols: {counts['named_functions']} / {total}")
+            print(f"  of those, C/C++ definitions without address names, argN or asm: "
+                  f"{counts['without_placeholders']} (readability estimate only)")
+        return 0
 
     if args.canary:
         gaps = three_region_module_gaps(ROOT)

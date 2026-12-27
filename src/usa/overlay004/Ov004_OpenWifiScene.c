@@ -1,4 +1,3 @@
-/* USA: friends is at 0x0220efc8, 0x260 bytes earlier than in EUR. */
 #include "ov004_wifi_task.h"
 
 extern char gOv004_FontMemory[FONT_MEMORY_SIZE];

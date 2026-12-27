@@ -1,6 +1,6 @@
 #include "ov002_core.h"
 
-extern int Ov002_GetSlotType(int a, int b);
+extern int Ov002_GetSlotType(int player, int slot);
 
 struct SelfF2Bits { u16 bit0:1; u16 field5:5; u16 rest:10; };
 

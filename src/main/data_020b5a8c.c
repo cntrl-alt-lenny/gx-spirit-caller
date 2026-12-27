@@ -1,7 +1,7 @@
 /* data_020b5a8c -- 7-entry position table + 2-byte pad (44 bytes,
  * 4-aligned).
  *
- * Sole consumer func_0201ac60.c: `data_020b5a8c + (idx-1)*6` (computed,
+ * Sole consumer MapMark_GetEntry.c: `data_020b5a8c + (idx-1)*6` (computed,
  * runtime-variable stride). Bound proven code-side by the enumerator
  * SysWork_GetNextMapMark.c (`if (n >= 8) return 0; for (i=n;i<8;i++) ...`), which
  * caps every reachable idx to [1,7] -- 7 records, matching 7*6=42 of the
@@ -9,7 +9,7 @@
  * alignment padding, both zero in the committed literal). The one real
  * dereference site (src/overlay011/ov011_place_people.c) reads offset 0
  * as unsigned (id/key), offsets 2 and 4 as SIGNED halfwords, each <<12
- * before use (fixed-point x/y). NOTE: naming docs label func_0201ac60
+ * before use (fixed-point x/y). NOTE: naming docs label MapMark_GetEntry
  * "Card_GetNamePtr", contradicted
  * by this access pattern (no byte-loop/draw/copy call) -- likely stale,
  * flagged for a human to revisit, not corrected here.

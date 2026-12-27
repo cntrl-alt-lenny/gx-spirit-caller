@@ -5,9 +5,9 @@ typedef struct {
     char buffer[0x23c];
 } Context;
 
-extern void Gpi_CopyString(char *dst, char *src, int n);
-extern int Gpi_AppendInt(void *a0, void *a1, int unused2);
-extern int Gpi_AppendString(void *ctx, void *buf, char *s);
+extern void Gpi_CopyString(char *dst, char *src, int capacity);
+extern int Gpi_AppendInt(void *context, void *dst, int unused2);
+extern int Gpi_AppendString(void *context, void *buffer, char *text);
 extern char data_020fff0c[];
 extern char data_020ffea4[];
 extern char data_020fff14[];

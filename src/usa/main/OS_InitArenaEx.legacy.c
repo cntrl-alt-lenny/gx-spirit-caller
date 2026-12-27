@@ -1,7 +1,7 @@
 extern int func_02092a60(int a);
-extern void OS_SetArenaHi(int a, int b);
-extern int func_02092974(int a);
-extern void OS_SetArenaLo(int a, int b);
+extern void OS_SetArenaHi(int idx, int b);
+extern int func_02092974(int area);
+extern void OS_SetArenaLo(int idx, int b);
 extern int OS_GetConsoleType(void);
 extern void OS_SetProtectionRegion1(unsigned int val);
 extern void OS_SetProtectionRegion2(unsigned int val);

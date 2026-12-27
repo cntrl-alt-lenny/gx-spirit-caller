@@ -12,21 +12,21 @@ extern int Ov002_CountMonstersInHand(int idx);
 extern int Ov002_CountInHandAtOrAboveLevel(int arg0,int arg1);
 extern int Ov002_GetSlotAttack(int a,int b);
 extern int func_ov002_021fea18(struct Self *self);
-extern int func_ov002_0223f5dc(struct Self *self);
+extern int Ov002_GetCardListArgument(struct Self *self);
 /* This caller passes an integer side as the first argument. */
 extern int Ov002_CountListableCards(int side,int arg1,int arg2);
-extern int func_ov002_022575f0(int arg0);
+extern int Ov002_GetFittingSlotsInCurrentMode(int arg0);
 extern int Ov002_CountFittingSlotsOf(int a,int b);
-extern void func_ov002_0227afa0(int arg,int a,void *b);
+extern void Ov002_AiGetMonsterStats(int arg,int a,void *b);
 extern int func_ov002_0227da20(int id,int flag,int enabled);
 extern int func_ov002_0227dbf4(int val);
-extern int func_ov002_0227dc7c(int arg0,int (*fn)(int));
+extern int Ov002_AiCountEnabledMonstersByTest(int arg0,int (*fn)(int));
 extern int func_ov002_02280ce4(struct Self *,int,int,int);
-extern int func_ov002_0228c754(int arg0,unsigned int mask,int (*callback)(int,int));
-extern int func_ov002_0228dcd0(int a,int b);
+extern int Ov002_AiPickSlotByScore(int arg0,unsigned int mask,int (*callback)(int,int));
+extern int Ov002_AiScoreDefenseMinusAttack(int a,int b);
 /* The original caller also passes an unused second argument. */
 extern int func_ov002_02296e94(struct Self *p,int unused);
-int func_ov002_0227dd08(struct Self *self) {
+int Ov002_AiAnswerEffectPrompt(struct Self *self) {
     int side = self->side ^ self->flip;
     struct { int data[11]; } buf;
     int i;
@@ -60,10 +60,10 @@ int func_ov002_0227dd08(struct Self *self) {
     case 0x18e0: return Ov002_CountSpellsAndTraps(1-side)>0;
     case 0x1593: return ((struct Slot *)(data_ov002_022cf08c+(self->side&1)*0x868+0xf8))->id==0;
     case 0x1333: case 0x1335: case 0x133c: case 0x133e: case 0x133f: case 0x1342: case 0x18f4: case 0x1939:
-        if (func_ov002_0227dc7c(1-side,func_ov002_0227dbf4)) return 0;
-        return Ov002_CountListableCards(side,self->id,func_ov002_0223f5dc(self))>0;
+        if (Ov002_AiCountEnabledMonstersByTest(1-side,func_ov002_0227dbf4)) return 0;
+        return Ov002_CountListableCards(side,self->id,Ov002_GetCardListArgument(self))>0;
     case 0x1293: case 0x136a: case 0x139d: case 0x152f: case 0x15b6: case 0x1612: case 0x17c5: case 0x17e5: case 0x17e6: case 0x1807: case 0x180b: case 0x180c: case 0x183d: case 0x1867: case 0x1919: case 0x194f: case 0x19c5: case 0x1a1a:
-        return Ov002_CountListableCards(side,self->id,func_ov002_0223f5dc(self))>0;
+        return Ov002_CountListableCards(side,self->id,Ov002_GetCardListArgument(self))>0;
     case 0x16cb: case 0x17e3: case 0x1826: case 0x1861: case 0x19d3: case 0x19d4: {
 
         count=0;
@@ -74,7 +74,7 @@ int func_ov002_0227dd08(struct Self *self) {
 
         for (i=0;i<=4;i++,p++,row+=20) {
             if (p->id) {
-                func_ov002_0227afa0(other,i,&buf);
+                Ov002_AiGetMonsterStats(other,i,&buf);
                 if (value > (*(u16 *)(row+0x36) ? buf.data[6]:buf.data[5])) return 1;
                 count++;
             }
@@ -93,13 +93,13 @@ int func_ov002_0227dd08(struct Self *self) {
         return 0;
     }
     case 0x14c4: case 0x1a97:
-        if (Ov002_CountListableCards(side,self->id,func_ov002_0223f5dc(self))) return Ov002_CountMonstersInHand(side)<2;
+        if (Ov002_CountListableCards(side,self->id,Ov002_GetCardListArgument(self))) return Ov002_CountMonstersInHand(side)<2;
         return 0;
     case 0x1984:
         if (*(u32 *)(data_ov002_022cf09c+(side&1)*0x868)==1) return 1;
         return func_ov002_02296e94(self,0);
     case 0x16cd: return *(u32 *)(data_ov002_022cf09c+(side&1)*0x868)>=5;
-    case 0x175d: return func_ov002_0228c754(self->side,func_ov002_022575f0((int)self),func_ov002_0228dcd0)>=0;
+    case 0x175d: return Ov002_AiPickSlotByScore(self->side,Ov002_GetFittingSlotsInCurrentMode((int)self),Ov002_AiScoreDefenseMinusAttack)>=0;
     case 0x1a6d: case 0x1a6e: case 0x1a6f: case 0x1b4c: case 0x1b4d: case 0x1b4e: return 0;
     case 0x1a61:
         if (Ov002_CountInHandAtOrAboveLevel(self->side,5)) return 1;

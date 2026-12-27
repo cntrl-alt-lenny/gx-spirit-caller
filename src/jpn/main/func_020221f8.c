@@ -1,9 +1,5 @@
-/* Script_GetSharedValue: signed s16 lookup table[arg]. */
+#include "../game/script_state.h"
 
-extern struct {
-    char pad0[8];
-    short values[32];
-} gScriptShared;
-int Script_GetSharedValue(int idx) {
-    return gScriptShared.values[idx];
+int Script_GetSharedValue(int index) {
+    return gScriptShared.values[index];
 }

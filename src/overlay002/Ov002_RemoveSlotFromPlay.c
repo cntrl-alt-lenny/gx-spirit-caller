@@ -1,3 +1,5 @@
+#include "game/ov002_areas.h"
+
 /* Ov002_RemoveSlotFromPlay: C-42 — bit-set + 3-arg helper + tst-bool tail.
  *
  *   push {r4, lr}
@@ -9,10 +11,10 @@
  *   pop
  */
 
-extern int Ov002_MoveSlotsByEffect(int a, unsigned int mask, int k1, int);
+extern int Ov002_MoveSlotsByEffect(int a, unsigned int mask, int kind, int flags);
 
 int Ov002_RemoveSlotFromPlay(int a, int b, int c, int arg3) {
     int bit = c + (b << 4);
     unsigned int mask = 1u << bit;
-    return (Ov002_MoveSlotsByEffect(a, mask, 0xf, arg3) & mask) ? 1 : 0;
+    return (Ov002_MoveSlotsByEffect(a, mask, REMOVED, arg3) & mask) ? 1 : 0;
 }

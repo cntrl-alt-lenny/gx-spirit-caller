@@ -25,14 +25,14 @@ void Ov004_SearchForOpponent(WifiTask *task) {
         Ov004_OpenDialog(&gOv004_Dialog, GameText_Get(TEXT_SEARCHING), DIALOG_CANCEL);
         Ov004_OpenPanel(PLAYER_SELF);
         func_02033828(func_0203268c(), 2, 30000);
-        func_02033d3c(&task->keys[KEY_DUEL_TYPE], gOv004_KeyGameType,
+        Wifi_InitSearchKey(&task->keys[KEY_DUEL_TYPE], gOv004_KeyGameType,
                       gOv004_Scene.settings[SEARCH_DUEL_TYPE] + FIRST_DUEL_TYPE);
-        func_02033d3c(&task->keys[KEY_WORLD], gOv004_KeyWorldType, gSharedState.version);
-        func_02033d3c(&task->keys[KEY_LEVEL], gOv004_KeyGameLevel,
+        Wifi_InitSearchKey(&task->keys[KEY_WORLD], gOv004_KeyWorldType, gSharedState.version);
+        Wifi_InitSearchKey(&task->keys[KEY_LEVEL], gOv004_KeyGameLevel,
                       GetLevelKey(gOv004_Scene.settings[SEARCH_LEVEL], data_0210594c->wifiLevel));
-        func_02033d3c(&task->keys[KEY_LIMIT_OFF], gOv004_KeyLimitOff,
+        Wifi_InitSearchKey(&task->keys[KEY_LIMIT_OFF], gOv004_KeyLimitOff,
                       gOv004_Scene.hasForbiddenCard);
-        func_02033d3c(&task->keys[KEY_ALL_WORLD], gOv004_KeyAllWorld,
+        Wifi_InitSearchKey(&task->keys[KEY_ALL_WORLD], gOv004_KeyAllWorld,
                       gOv004_Scene.settings[SEARCH_WORLD]);
         func_02033d78(task->keys, SEARCH_KEYS);
         task->isMatching = 0;

@@ -1,6 +1,6 @@
 #include "ov002_core.h"
 
-extern int func_ov002_021c1e10(struct Ov002Self *self, int player, int idx);
+extern int func_ov002_021c1e10(struct Ov002Self *card, int side, int slot);
 
 int Ov002_FitsSlotCoveringFire(struct Ov002Self *self, int who, int idx) {
     if (idx >= 5) return 0;

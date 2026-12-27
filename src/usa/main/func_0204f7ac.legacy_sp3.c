@@ -11,7 +11,7 @@ typedef struct {
 extern void *DwcMatch_GetWork(void);
 extern void func_02045bd4(const char *key, const char *value, char *out, int sep);
 extern int func_02045b8c(const char *key, const char *value, char *out, int sep);
-extern int func_02048fc4(int id, char *a, char *b);
+extern int DwcFriends_SetPresence(int id, char *a, char *b);
 
 extern char data_020ff888[]; /* "%u" */
 extern char data_020ff978[]; /* "SCM" */
@@ -31,5 +31,5 @@ int func_0204f7ac(void) {
     func_02045b8c(data_020ff97c, num, text, '/');
     OS_SNPrintf(num, 12, data_020ff888, 3);
     func_02045b8c(data_020ff8e8, num, text, '/');
-    return func_02048fc4(6, text, 0);
+    return DwcFriends_SetPresence(6, text, 0);
 }

@@ -1,12 +1,9 @@
-/* Card_GetAttributeName: sentinel wrapper — idx==0 returns default string,
- * else call DialogText_Get with (idx + 0x212). Sibling of
- * Card_GetTypeName.
- */
-
 extern char data_020c69bc[];
-extern char *DialogText_Get(int idx);
+extern char *DialogText_Get(int index);
 
-char *Card_GetAttributeName(int idx) {
-    if (idx == 0) return data_020c69bc;
-    return DialogText_Get(idx + 0x212);
+char *Card_GetAttributeName(int attribute) {
+    if (attribute == 0) {
+        return data_020c69bc;
+    }
+    return DialogText_Get(attribute + 530);
 }

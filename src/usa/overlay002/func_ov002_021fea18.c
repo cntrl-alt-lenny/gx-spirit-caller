@@ -1,26 +1,28 @@
+#include "game/ov002_areas.h"
+
 typedef unsigned short u16;
 struct Card { unsigned int pad:21; unsigned int flag:1; unsigned int rest:10; };
 struct Self { u16 id; u16 player:1; u16 index:5; u16 pad:6; u16 mode:2; u16 rest:2; u16 pad4:6; u16 key:9; u16 rest4:1; };
 extern unsigned int Card_GetType(int id);
-extern int Card_IsMonster(int x);
-extern int Card_IsEffectMonster(int unused0);
-extern int Card_GetFlipKind(int);
-extern unsigned int Ov002_FindCard(int);
-extern int Ov002_SlotHasEffect(int,int,int);
-extern int func_ov002_021b3e2c(int,int,int);
-extern int Ov002_SlotHasEffectValue(int,int,int,int);
+extern int Card_IsMonster(int id);
+extern int Card_IsEffectMonster(int id);
+extern int Card_GetFlipKind(int id);
+extern unsigned int Ov002_FindCard(int copy);
+extern int Ov002_SlotHasEffect(int player,int slot,int effectId);
+extern int Ov002_BattleSlotHasEffect(int player,int slot,int effectId);
+extern int Ov002_SlotHasEffectValue(int side,int slot,int effectId,int value);
 extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CountActiveCardsOf(int player,int id,int except);
 extern int Ov002_CountMonstersIncludingBattle(int arg0);
-extern int func_ov002_021c97ac(int player,int kind,int extra);
-extern int Ov002_GetBattlePositionAt(int player,int kind,int extra);
-extern void *Ov002_GetCardWord(int player,int kind,int extra);
+extern int func_ov002_021c97ac(int player,int area,int index);
+extern int Ov002_GetBattlePositionAt(int player,int area,int index);
+extern void *Ov002_GetCardWord(int player,int area,int index);
 extern int func_ov002_021fe8d4(int player,int id);
-extern int func_ov002_021b7c74(struct Self *);
-extern int func_ov002_021b2f34(int arg0,int arg1,int arg2);
-extern int func_ov002_021b2f78(int arg0,int arg1,int arg2);
-extern int func_ov002_021b2fcc(int arg0,int arg1,int arg2);
-extern int func_ov002_021b3014(int arg0,int arg1,int arg2);
+extern int func_ov002_021b7c74(struct Self *self);
+extern int Ov002_CountSlotLinksById(int player,int slot,int sourceId);
+extern int Ov002_CountBattleLinksById(int player,int slot,int sourceId);
+extern int Ov002_CountEnabledSlotLinksById(int player,int slot,int sourceId);
+extern int Ov002_CountEnabledBattleLinksById(int player,int slot,int sourceId);
 int func_ov002_021fea18(struct Self *self) {
     unsigned int loc;
     int flags;
@@ -32,7 +34,7 @@ int func_ov002_021fea18(struct Self *self) {
             if ((unsigned char)((u16)loc >> 8) <= 4 && self->mode == 1) {
                 int extra = (u16)(loc >> 16);
                 if ((u16)extra) {
-                    if (func_ov002_021b3e2c(self->player,self->index,0x1433)) return 1;
+                    if (Ov002_BattleSlotHasEffect(self->player,self->index,0x1433)) return 1;
                 }
                 if (!(u16)extra) {
                     if (Ov002_SlotHasEffect(self->player,self->index,0x1433)) return 1;
@@ -46,22 +48,22 @@ int func_ov002_021fea18(struct Self *self) {
             int player = (unsigned char)loc;
             if (func_ov002_021c97ac(player,kind,argextra)) {
                 if (Ov002_CountActiveCards(0x166c)) return 1;
-                if (Ov002_SlotHasEffect(0,11,0x12bf)) {
+                if (Ov002_SlotHasEffect(0,PLAYER_EFFECTS,0x12bf)) {
                     if (Ov002_GetBattlePositionAt(player,kind,argextra)) return 1;
                 }
                 if ((u16)extra) {
-                    if (func_ov002_021b3e2c(player,kind,0x1944)) return 1;
-                    if (func_ov002_021b3014(player,kind,0x1a9b)) return 1;
-                    if (func_ov002_021b2f78(player,kind,0x1a6d)) return 1;
+                    if (Ov002_BattleSlotHasEffect(player,kind,0x1944)) return 1;
+                    if (Ov002_CountEnabledBattleLinksById(player,kind,0x1a9b)) return 1;
+                    if (Ov002_CountBattleLinksById(player,kind,0x1a6d)) return 1;
                 } else {
                     if (Ov002_SlotHasEffect(player,kind,0x1944)) return 1;
-                    if (func_ov002_021b2fcc(player,kind,0x1a9b)) return 1;
-                    if (func_ov002_021b2f34(player,kind,0x1a6d)) return 1;
+                    if (Ov002_CountEnabledSlotLinksById(player,kind,0x1a9b)) return 1;
+                    if (Ov002_CountSlotLinksById(player,kind,0x1a6d)) return 1;
                 }
             }
         }
         if (self->index <= 4 || self->index > 10) {
-            if (Ov002_SlotHasEffectValue(self->player,11,0x1679,1)) return 1;
+            if (Ov002_SlotHasEffectValue(self->player,PLAYER_EFFECTS,0x1679,1)) return 1;
         }
         if (loc != 0x1000) {
             if (((struct Card *)Ov002_GetCardWord((unsigned char)loc,(unsigned char)((u16)loc >> 8),(u16)(loc >> 16)))->flag) return 1;
@@ -80,7 +82,7 @@ int func_ov002_021fea18(struct Self *self) {
         }
     }
     if (!Card_IsMonster(self->id)) {
-        if (Ov002_SlotHasEffectValue(self->player,11,0x1679,2)) return 1;
+        if (Ov002_SlotHasEffectValue(self->player,PLAYER_EFFECTS,0x1679,2)) return 1;
     }
     if ((self->index >= 5 && self->index <= 10) || self->mode == 0) {
         if (func_ov002_021fe8d4(self->player,self->id)) return 1;

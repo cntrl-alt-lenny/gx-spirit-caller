@@ -20,7 +20,7 @@ typedef struct Entry68 {
 } Entry68;
 
 extern Entry68 *Sound_FindEntry(int id);
-extern void func_02087d2c(void *p, int v);
+extern void func_02087d2c(void *pp, int v);
 
 int func_02038168(int id, int v) {
     Entry68 *e = Sound_FindEntry(id);

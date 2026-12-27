@@ -1,5 +1,4 @@
-void parse_mss(unsigned char *packet, void *connection)
-{
+void parse_mss(unsigned char *packet, void *connection) {
     int remaining;
     unsigned char *option = packet + 20;
     *(unsigned short *)((char *)connection + 0x2e) = 536;

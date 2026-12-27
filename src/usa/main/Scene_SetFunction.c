@@ -1,20 +1,9 @@
-/* Scene_SetFunction: store-arg + zero-4-fields helper. Simple struct-init. */
+#include "../game/scene.h"
 
-typedef struct {
-    void *f_0;
-    char  _pad[0xb68];
-    int   f_b6c;
-    int   f_b70;
-    int   f_b74;
-    int   f_b78;
-} state_020057dc_t;
-
-extern state_020057dc_t gSharedState;
-
-void Scene_SetFunction(void *arg) {
-    gSharedState.f_0 = arg;
-    gSharedState.f_b6c = 0;
-    gSharedState.f_b70 = 0;
-    gSharedState.f_b74 = 0;
-    gSharedState.f_b78 = 0;
+void Scene_SetFunction(SceneStep scene) {
+    gSharedState.scene = scene;
+    gSharedState.step = 0;
+    gSharedState.part = 0;
+    gSharedState.unkb74 = 0;
+    gSharedState.unkb78 = 0;
 }

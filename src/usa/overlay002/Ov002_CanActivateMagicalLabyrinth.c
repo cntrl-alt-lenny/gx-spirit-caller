@@ -1,15 +1,15 @@
 /* Ov002_CanActivateMagicalLabyrinth: derive bit0/field[5:1] from self+0x2's u16 to
- * resolve an id via func_ov002_021b3538(bit0, field); split the id into
+ * resolve an id via Ov002_GetEquippedSlot(bit0, field); split the id into
  * (lo,hi) bytes; player = bit0 ^ bit14 (a THIRD bit of the same u16) is
  * used for the rest of the gate chain (Ov002_CanTribute,
  * Ov002_CountFreeMonsterZonesUncapped/Ov002_IsZoneUsable
  * alternation, Ov002_CanSpecialSummon), finishing on a per-player count-table nonzero
  * test.
  */
-extern int func_ov002_021b3538(int bit0, int field);
-extern int Ov002_CanTribute(int player, int lo, int hi);
-extern int Ov002_CountFreeMonsterZonesUncapped(int player);
-extern int Ov002_IsZoneUsable(int lo, int hi);
+extern int Ov002_GetEquippedSlot(int player, int slot);
+extern int Ov002_CanTribute(int self, int player, int slot);
+extern int Ov002_CountFreeMonsterZonesUncapped(int self);
+extern int Ov002_IsZoneUsable(int side, int slot);
 extern int Ov002_CanSpecialSummon(int a);
 extern char data_ov002_022cf09c[];
 
@@ -24,7 +24,7 @@ struct SelfFlags {
 int Ov002_CanActivateMagicalLabyrinth(void *self) {
     struct SelfFlags *flags = (struct SelfFlags *)((char *)self + 2);
     int player = flags->bit0 ^ flags->bit14;
-    int id = func_ov002_021b3538(flags->bit0, flags->field);
+    int id = Ov002_GetEquippedSlot(flags->bit0, flags->field);
     int lo, hi;
 
     if (id == 0xffff)

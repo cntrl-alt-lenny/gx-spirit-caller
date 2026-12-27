@@ -1,4 +1,3 @@
-/* JPN: the tutorial state starts at 0x021b9160, 0x100 bytes earlier than in EUR. */
 /* The tutorial: the list of its texts, the chosen text, and the way between them.
  *
  * /DataRoom/tutotree.bin has the items of the list. The group of an item holds two numbers. The
@@ -61,7 +60,7 @@ typedef struct {
     int *nameOffsets;
     char *names;                    /* those of TUTO_Name */
     TextPicture text;               /* 0x170 */
-    int iconCells[ICONS];
+    void *iconCells[ICONS];
     CellAnimation newIcon;          /* 0x1cc: "NEW" flashes */
     struct {
         u32 redraw : 1;
@@ -110,14 +109,14 @@ typedef struct {
 extern int gGxDmaChannel;           /* the DMA channel for video memory; -1: copy without DMA */
 extern char *data_020c3e74;         /* "/DataRoom/tutotree.bin" */
 
-extern char *STD_SearchString(char *string, char *part);
-extern int File_Read(File *file, void *dest, int size);     /* reads from a file */
+extern char *STD_SearchString(char *text, char *pattern);
+extern int File_Read(File *file, void *dst, int length);     /* reads from a file */
 /* Finds out what may be in the list, and what the player has read. */
 extern void Tutorial_ListShown(u32 *shown, u32 *read);
 /* The first only finds out where a text ends, for Text_GetEndPoint; the second draws it into tiles
  * with 256 colours. */
 extern void Text_Measure(TextState *text, char *string, int x, int y, int size);
-extern void func_020051f4(TextState *text, char *string, char *tiles, int x, int y, int size);
+extern void Text_Draw8bpp(TextState *text, char *string, char *tiles, int x, int y, int size);
 extern void func_0208f280(void);    /* before and after GXS_LoadBGExtPltt */
 extern void func_0208f1c0(void);
 
@@ -298,10 +297,10 @@ void Ov010_OpenTutorialPage(int id, char **tiles) {
 
     Text_InitArea(&gTextState, picture->width, picture->height);
     Text_SetColours(11, 1);
-    func_020051f4(&gTextState, name, *tiles, 4, 1, 14);
+    Text_Draw8bpp(&gTextState, name, *tiles, 4, 1, 14);
     Text_GetEndPoint(&gTextState, &x, &y);
     Text_SetColours(15, 1);
-    func_020051f4(&gTextState, text, *tiles, 4, y + 17, 12);
+    Text_Draw8bpp(&gTextState, text, *tiles, 4, y + 17, 12);
     Text_GetEndPoint(&gTextState, &x, &y);
     if (x <= 4) {
         bottom = y;

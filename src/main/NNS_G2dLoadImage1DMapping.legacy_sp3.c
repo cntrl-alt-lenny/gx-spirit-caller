@@ -9,12 +9,16 @@ typedef struct {
     int f10;
     void *f14;
 } Hdr;
+
 extern void func_0207f87c(int *base, int idx, int value);
-void NNS_G2dLoadImage1DMapping(Hdr *h, int a, int mode, int *out) {
+
+void NNS_G2dLoadImage1DMapping(Hdr *h, int offset, int mode, int *out) {
     unsigned int flags = h->f8;
     int v;
+
     switch (mode) {
-    case 0: break;
+    case 0:
+        break;
     case 1:
         *(unsigned int *)0x04000000 = (*(unsigned int *)0x04000000 & 0xffcfffef) | flags;
         break;
@@ -26,35 +30,63 @@ void NNS_G2dLoadImage1DMapping(Hdr *h, int a, int mode, int *out) {
     switch (mode) {
     case 0:
         GX_BeginLoadTex();
-        GX_LoadTex(h->f14, a, h->f10);
+        GX_LoadTex(h->f14, offset, h->f10);
         GX_EndLoadTex();
         break;
     case 1:
-        GX_LoadOBJ(h->f14, a, h->f10);
+        GX_LoadOBJ(h->f14, offset, h->f10);
         break;
     case 2:
-        GXS_LoadOBJ(h->f14, a, h->f10);
+        GXS_LoadOBJ(h->f14, offset, h->f10);
         break;
     }
     if (h->f8 == 0) {
         switch (h->f2) {
-        case 1: v = 0; break;
-        case 2: v = 1; break;
-        case 4: v = 2; break;
-        case 8: v = 3; break;
-        case 16: v = 4; break;
-        case 32: v = 5; break;
-        default: v = 0; break;
+        case 1:
+            v = 0;
+            break;
+        case 2:
+            v = 1;
+            break;
+        case 4:
+            v = 2;
+            break;
+        case 8:
+            v = 3;
+            break;
+        case 16:
+            v = 4;
+            break;
+        case 32:
+            v = 5;
+            break;
+        default:
+            v = 0;
+            break;
         }
         out[3] = v;
         switch (h->f0) {
-        case 1: v = 0; break;
-        case 2: v = 1; break;
-        case 4: v = 2; break;
-        case 8: v = 3; break;
-        case 16: v = 4; break;
-        case 32: v = 5; break;
-        default: v = 0; break;
+        case 1:
+            v = 0;
+            break;
+        case 2:
+            v = 1;
+            break;
+        case 4:
+            v = 2;
+            break;
+        case 8:
+            v = 3;
+            break;
+        case 16:
+            v = 4;
+            break;
+        case 32:
+            v = 5;
+            break;
+        default:
+            v = 0;
+            break;
         }
         out[4] = v;
     } else {
@@ -65,5 +97,5 @@ void NNS_G2dLoadImage1DMapping(Hdr *h, int a, int mode, int *out) {
     out[6] = 0;
     out[7] = 1;
     out[8] = h->f8;
-    func_0207f87c(out, mode, a);
+    func_0207f87c(out, mode, offset);
 }

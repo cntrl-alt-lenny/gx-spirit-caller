@@ -1,5 +1,5 @@
 /* func_02052350: indexed byte read at offset 0x1c of stride-0x30 record.
- * Sibling of func_02052334; offset differs by 1.
+ * Sibling of DwcData_GetReceiveState; offset differs by 1.
  *
  *     ldr r2, .L_02052368
  *     mov r1, #0x30

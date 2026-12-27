@@ -13,7 +13,7 @@ typedef struct {
 
 extern void func_02068120(void *self, int v);
 extern void func_020683b0(int *o, int *n);
-extern void func_020683d8(int *o, int *n);
+extern void GsQuery_AppendServer(int *o, int *n);
 
 void func_02067fc8(obj_0206803c_t *o, rec_0206803c_t *rec, int front, int mode) {
     rec->flags &= 0xc3;
@@ -31,6 +31,6 @@ void func_02067fc8(obj_0206803c_t *o, rec_0206803c_t *rec, int front, int mode) 
     if (front != 0) {
         func_020683b0(o->queue, (int *)rec);
     } else {
-        func_020683d8(o->queue, (int *)rec);
+        GsQuery_AppendServer(o->queue, (int *)rec);
     }
 }

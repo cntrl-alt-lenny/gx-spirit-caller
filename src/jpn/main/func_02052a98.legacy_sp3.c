@@ -5,8 +5,8 @@
  *     mov r0, #1; bl func_02052974(1, a, b, c)
  *     pop
  */
-extern int func_02052974(int k, int a, int b, int c);
+extern int func_02052974(int kind, int id, void *data, int size);
 
-int func_02052a98(int a, int b, int c) {
+int func_02052a98(int a, void *b, int c) {
     return func_02052974(1, a, b, c);
 }

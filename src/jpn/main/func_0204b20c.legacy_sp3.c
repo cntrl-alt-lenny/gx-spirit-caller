@@ -1,6 +1,6 @@
 #include "../game/match_record.h"
 
-extern int func_02049118(int a);
+extern int DwcFriends_GetFriendProfileId(int a);
 
 int func_0204b20c(int target) {
     int i;
@@ -10,7 +10,7 @@ int func_0204b20c(int target) {
     }
 
     for (i = 0; i < DwcMatch_GetWork()->unk33c; i++) {
-        int ret = func_02049118(*(unsigned char *)((char *)DwcMatch_GetWork() + i + 0x2fc));
+        int ret = DwcFriends_GetFriendProfileId(*(unsigned char *)((char *)DwcMatch_GetWork() + i + 0x2fc));
         if (ret > 0 && ret == target) {
             return 1;
         }

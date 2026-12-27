@@ -1,0 +1,85 @@
+#include "game/ov002_dialog.h"
+#include "../game/ov002_list.h"
+
+extern void Task_InvokeLocked(void *block);
+extern void *Task_PostLocked(int size, int alignment, int group);
+extern unsigned int Card_GetId(int index);
+extern int Card_WasObtained(int id);
+extern int func_0202badc(int card);
+extern int Card_IsMonster(int id);
+extern int Card_IsFusion(int id);
+extern int Card_IsToken(int id);
+extern int Ov002_GetCardListCount(void);
+extern int gCardTableLength;
+
+void Ov002_BuildCardListIndices(Ov002Dialog *dialog) {
+    int j;
+    int count;
+    int written;
+    unsigned int cardId;
+    int i;
+
+    if (dialog->entries != 0) {
+        Task_InvokeLocked(dialog->entries);
+        dialog->entries = 0;
+    }
+    if (dialog->cardIds != 0) {
+        Task_InvokeLocked(dialog->cardIds);
+        dialog->cardIds = 0;
+    }
+    switch (-dialog->mode) {
+    case LIST_DECLARE:
+    case DIALOG_DECLARE_NON_FUSION:
+    case DIALOG_DECLARE_MONSTER:
+        count = gCardTableLength;
+        dialog->cardIds = Task_PostLocked((count * 4), 4, 0);
+        break;
+    default:
+        dialog->entries = Task_PostLocked((Ov002_GetCardListCount() * 4), 4, 0);
+        for (j = 0; j < Ov002_GetCardListCount(); j++) {
+            dialog->entries[j] = j;
+        }
+        return;
+    }
+    written = 0;
+    switch (-dialog->mode) {
+    case LIST_DECLARE: {
+        int i;
+        unsigned int cardId;
+        for (i = 1; i < count; i++) {
+            cardId = Card_GetId(i);
+            if (Card_IsToken(cardId) == 0 && (Card_WasObtained(cardId) != 0 ||
+                    func_0202badc(cardId) != 0)) {
+                dialog->cardIds[written++] = cardId;
+            }
+        }
+        break;
+    }
+    case DIALOG_DECLARE_NON_FUSION: {
+        int i;
+        unsigned int cardId;
+        for (i = 1; i < count; i++) {
+            cardId = Card_GetId(i);
+            if (Card_IsToken(cardId) == 0 && Card_IsFusion(cardId) == 0 &&
+                    (Card_WasObtained(cardId) != 0 || func_0202badc(cardId) != 0)) {
+                dialog->cardIds[written++] = cardId;
+            }
+        }
+        break;
+    }
+    case DIALOG_DECLARE_MONSTER: {
+        int i;
+        unsigned int cardId;
+        for (i = 1; i < count; i++) {
+            cardId = Card_GetId(i);
+            if (Card_IsMonster(cardId) != 0 && Card_IsToken(cardId) == 0 &&
+                    Card_IsFusion(cardId) == 0 && (Card_WasObtained(cardId) != 0 ||
+                    func_0202badc(cardId) != 0)) {
+                dialog->cardIds[written++] = cardId;
+            }
+        }
+        break;
+    }
+    }
+    CARD_LIST.count = written;
+}

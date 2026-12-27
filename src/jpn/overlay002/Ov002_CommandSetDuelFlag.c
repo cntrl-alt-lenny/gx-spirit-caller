@@ -1,26 +1,16 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_command.h"
 
-typedef struct {
-    u16 flags;
-    u16 f2;
-    u16 f4;
-    char pad[0x806];
-    int f80c;
-} State;
+extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
 
-extern State data_ov002_022ce870;
+void Ov002_CommandSetDuelFlag(void) {
+    u16 enabled = COMMAND.b;
+    u16 bit = COMMAND.a;
 
-extern int func_ov002_0229acd0(int cmd, int a, int b, int c);
-
-void Ov002_CommandSetDuelFlag(void)
-{
-    u16 f4 = data_ov002_022ce870.f4;
-    u16 f2 = data_ov002_022ce870.f2;
-    if (f4 != 0) {
-        data_ov002_022cf08c.flags = data_ov002_022cf08c.flags | (1 << f2);
+    if (enabled != 0) {
+        DUEL.flags = DUEL.flags | (1 << bit);
     } else {
-        data_ov002_022cf08c.flags = data_ov002_022cf08c.flags & ~(1 << f2);
+        DUEL.flags = DUEL.flags & ~(1 << bit);
     }
-    func_ov002_0229acd0(0x24, 0, 0, 0);
-    data_ov002_022ce870.f80c = 0;
+    Ov002_StartScreenCommand(0x24, 0, 0, 0);
+    COMMAND_QUEUE.active = 0;
 }

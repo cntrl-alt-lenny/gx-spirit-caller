@@ -1,0 +1,39 @@
+#include "../game/ov002_effect_steps.h"
+
+extern s32 Ov002_FindInHand(u32, u32);
+extern void func_ov002_021d7b50(int, int);
+extern int Ov002_GetOwnListableHandAction(int, int, int);
+extern void func_ov002_02259204(int filter);
+extern int Ov002_IsTargetPicked(void);
+extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
+
+int Ov002_StartSendSelfAndChosenHandCard(Ov002Effect *effect) {
+    int index;
+
+    switch (EFFECTS.startState) {
+    case 0:
+        index = Ov002_FindInHand(effect->player, effect->copy);
+        if (index >= 0) {
+            func_ov002_021d7b50(effect->player, index);
+        }
+        EFFECTS.startState++;
+        return 0;
+    case 1:
+        Ov002_ShowPrompt(effect->player, MSG_SEND_TO_GRAVE);
+        if (PLAYER_TYPE[effect->player] == COMPUTER_PLAYER) {
+            Ov002_AiPickTarget(effect->player, 2, Ov002_GetOwnListableHandAction);
+        } else {
+            func_ov002_02259204((int)Ov002_GetOwnListableHandAction);
+        }
+        EFFECTS.startState++;
+        return 0;
+    case 2:
+        if (Ov002_IsTargetPicked() != 0) {
+            func_ov002_021d7b50(TURN.selectedPlayer, TURN.selectedIndex);
+            return 1;
+        }
+        EFFECTS.startState--;
+        return 0;
+    }
+    return 0;
+}

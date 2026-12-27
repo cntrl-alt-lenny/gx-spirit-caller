@@ -7,13 +7,13 @@ struct Card {
 };
 
 extern unsigned int Card_GetIcon(int id);
-extern int func_ov002_02257cac(struct Card *card);
+extern int Ov002_HasResolveEffectHandler(struct Card *effect);
 int func_ov002_021fd838(struct Card *card)
 {
     int type;
     if (card->blocked) return 0;
     if (card->allowed) return 1;
-    if (!func_ov002_02257cac(card)) return 0;
+    if (!Ov002_HasResolveEffectHandler(card)) return 0;
     if (card->check) {
         type = Card_GetIcon(card->id);
         switch (type) { case 2: case 3:

@@ -17,17 +17,20 @@ struct Blend {
     unsigned short entries[1];
 };
 extern void blendScaleVec_(int *a, int *b, int s, int flag);
-extern int func_0208bfa8(int unused0, int unused1);
-extern void VEC_CrossProduct(int *a, int *b, int *out);
-int NNSi_G3dAnmBlendJnt(Result *out, Blend *node, int index)
-{
+extern int func_0208bfa8(int numerator, int denominator);
+extern void VEC_CrossProduct(int *left, int *right, int *out);
+
+int NNSi_G3dAnmBlendJnt(Result *out, Blend *node, int index) {
     Result temp;
     Blend *p, *last;
     int total, count, scale;
     unsigned short entry;
+
     if (node->next == 0) {
         entry = node->entries[index];
-        if ((entry & 0x300) != 0x100) return 0;
+        if ((entry & 0x300) != 0x100) {
+            return 0;
+        }
         node->callback(out, node, entry & 0xff);
         return 1;
     }
@@ -42,7 +45,9 @@ int NNSi_G3dAnmBlendJnt(Result *out, Blend *node, int index)
         }
         p = p->next;
     } while (p != 0);
-    if (total == 0) return 0;
+    if (total == 0) {
+        return 0;
+    }
     if (count == 1) {
         last->callback(out, last, last->entries[index] & 0xff);
         return 1;
@@ -53,8 +58,11 @@ int NNSi_G3dAnmBlendJnt(Result *out, Blend *node, int index)
         entry = node->entries[index];
         if ((entry & 0x300) == 0x100 && node->weight > 0) {
             node->callback(&temp, node, entry & 0xff);
-            if (total == 0x1000) scale = node->weight;
-            else scale = func_0208bfa8(node->weight, total);
+            if (total == 0x1000) {
+                scale = node->weight;
+            } else {
+                scale = func_0208bfa8(node->weight, total);
+            }
             blendScaleVec_(out->a, temp.a, scale, temp.flags & 1);
             blendScaleVec_(out->b, temp.b, scale, temp.flags & 8);
             blendScaleVec_(out->c, temp.c, scale, temp.flags & 0x10);
@@ -84,4 +92,3 @@ int NNSi_G3dAnmBlendJnt(Result *out, Blend *node, int index)
     VEC_CrossProduct(out->z, out->x, out->y);
     return 1;
 }
-

@@ -8,24 +8,24 @@ struct Obj {
 struct Slot { u32 id:13; u32 rest:19; char pad[4]; u16 active; char tail[10]; };
 extern char data_ov002_022ce1a8[];
 
-extern char *Card_GetAttributeName(int idx);
-extern void func_ov002_021ae350(int a, const char *src);
+extern char *Card_GetAttributeName(int attribute);
+extern void Ov002_ShowOpponentSelection(int player, const char *selection);
 extern int Ov002_SlotHasAttribute(int a, int b, int bit);
 extern int Ov002_DestroySlots(int a, int b);
-extern void func_ov002_0226b000(int arg0, int arg1, int arg2, int arg3);
+extern void Ov002_RequestAttribute(int player, int effectId, int low, int high);
 int Ov002_ResolveEarthshaker(struct Obj *self) {
  int i, j, side, bit, mask;
  struct Slot *slot;
  if (self->disabled) return 0;
  switch (*(int *)(data_ov002_022ce1a8 + 0x5a8)) {
  case 0x80:
-  func_ov002_0226b000(self->side, self->id, 2, 0xff);
+  Ov002_RequestAttribute(self->side, self->id, 2, 0xff);
   return 0x7f;
  case 0x7f:
-  func_ov002_0226b000(1-self->side, self->id, 1, data_ov002_022cf08c.replyValues[0]);
+  Ov002_RequestAttribute(1-self->side, self->id, 1, data_ov002_022cf08c.replyValues[0]);
   return 0x7e;
  case 0x7e:
-  func_ov002_021ae350(self->side, Card_GetAttributeName(data_ov002_022cf08c.replyValues[1]));
+  Ov002_ShowOpponentSelection(self->side, Card_GetAttributeName(data_ov002_022cf08c.replyValues[1]));
   return 0x7d;
  case 0x7d:
   bit = data_ov002_022cf08c.replyValues[1];

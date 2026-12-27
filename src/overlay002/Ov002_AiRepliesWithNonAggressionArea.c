@@ -1,21 +1,15 @@
-/* Ov002_AiRepliesWithNonAggressionArea: gate on func_ov002_02281a74(b0); then require
- * func_ov002_02281760(self,!b0,0)==0; result is Ov002_CountMonsters(!b0)<2. */
-struct SelfB0 {
-    unsigned short _pad0;
-    unsigned short b0 : 1;
-};
+#include "game/ov002_ai.h"
 
-extern int func_ov002_02281a74(int b0);
-extern int func_ov002_02281760(void *self, int notB0, int zero);
+extern int func_ov002_02281a74(int player);
+extern int Ov002_AiCountPriorityMonsterTargets(void *effect, int player, int);
 extern int Ov002_CountMonsters(int notB0);
 
-int Ov002_AiRepliesWithNonAggressionArea(void *self) {
-    struct SelfB0 *s = (struct SelfB0 *)self;
-
-    if (func_ov002_02281a74(s->b0) == 0)
+int Ov002_AiRepliesWithNonAggressionArea(Ov002Effect *effect) {
+    if (func_ov002_02281a74(effect->player) == 0) {
         return 0;
-    if (func_ov002_02281760(self, 1 - s->b0, 0) != 0)
+    }
+    if (Ov002_AiCountPriorityMonsterTargets(effect, 1 - effect->player, 0) != 0) {
         return 0;
-
-    return Ov002_CountMonsters(1 - s->b0) < 2;
+    }
+    return Ov002_CountMonsters(1 - effect->player) < 2;
 }

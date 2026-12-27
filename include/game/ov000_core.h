@@ -221,7 +221,7 @@ typedef struct {
 
 /* Scripts */
 extern void Ov000_InitScripts(void);            /* starts them */
-extern void Ov000_StartScript(void *script);    /* runs one */
+extern void Ov000_StartScript(void *code);    /* runs one */
 extern void Ov000_RunScriptFile(const char *path);          /* loads and runs one */
 extern int Ov000_IsScriptDone(void);            /* no script runs */
 extern void Ov000_UpdateStory(void);            /* one frame of the script and the window */
@@ -233,8 +233,8 @@ extern void Ov000_SendGraphics(void);           /* in the vertical blank */
 extern void Ov000_SendPortraits(void);          /* the same */
 
 /* Of main: what the story does next */
-extern int func_0201be98(void);                 /* not 0: the story goes on here */
-extern int func_0201bf4c(void);                 /* the same; the difference is not known */
+extern int Story_GetEventState(void);                 /* not 0: the story goes on here */
+extern int StoryEvent_HasPendingEvent(void);                 /* the same; the difference is not known */
 extern char *Story_PrepareScript(void);               /* prepares its script */
 /* What a script talks about, at 0x810 of the work of the game system */
 typedef struct {
@@ -255,13 +255,13 @@ typedef struct {
 extern ScriptWork *SysWork_GetStoryEvent(void);
 #define SCRIPT_WORK() SysWork_GetStoryEvent()
 #define TRIGGER_ACADEMY 3
-extern u32 StoryEvent_GetTrigger(ScriptWork *work);     /* its trigger */
+extern u32 StoryEvent_GetTrigger(ScriptWork *event);     /* its trigger */
 extern void SysWork_SetNextScene(int scene);           /* sets nextScene */
 extern int SysWork_GetNextScene(void);                 /* not 0: another scene follows, like a duel */
 extern void func_0201b7fc(void);
-extern void StoryEvent_SetTrigger(int value);
+extern void StoryEvent_SetTrigger(int trigger);
 extern int SysWork_GetPartOfDay(void);                 /* the part of the day: 0 to 2 */
-extern void Text_LoadFonts(int fonts);           /* loads fonts, one bit for each */
+extern void Text_LoadFonts(int mask);           /* loads fonts, one bit for each */
 
 /* The main 3D engine */
 #define REG_DISP3DCNT (*(volatile u16 *)0x04000060)

@@ -4,14 +4,14 @@ struct Self { u16 id; u16 side:1; u16 rest:15; };
 extern struct { char pad[0x5a8]; int state, count, other; } data_ov002_022ce288;
 
 extern int data_ov002_022cd744[];
-extern void func_ov002_021ae400(int a, int b);
+extern void Ov002_ShowPrompt(int player, int text);
 extern void Ov002_QueueMoveCopyHandToDeck(int player, int index, unsigned int flag);
-extern int Ov002_DrawCards(int a, int b);
-extern void Ov002_QueueDeckShuffle(int arg0);
-extern int func_ov002_022107b4(int a, int b, int c);
-extern void func_ov002_022592ec(int arg0);
+extern int Ov002_DrawCards(int player, int count);
+extern void Ov002_QueueDeckShuffle(int player);
+extern int Ov002_GetOwnListableHandAction(int a, int b, int c);
+extern void func_ov002_022592ec(int filter);
 extern int Ov002_IsTargetPicked(void);
-extern void Ov002_AiPickTarget(int player, int id, int (*callback)(int,int,int));
+extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int,int,int));
 int Ov002_ResolveMagicalMallet(struct Self *self) {
  int player = self->side;
  switch (data_ov002_022ce288.state) {
@@ -20,13 +20,13 @@ int Ov002_ResolveMagicalMallet(struct Self *self) {
   data_ov002_022ce288.other = 0;
   player = self->side;
   if (!data_ov002_022cf16c.players[player & 1].handCount) return 0;
-  func_ov002_021ae400(player,0x1f);
+  Ov002_ShowPrompt(player,0x1f);
   return 0x7f;
  case 0x7f:
   if (!data_ov002_022cf16c.players[player & 1].handCount) return 0x7d;
   if (data_ov002_022cd744[player] == 1)
-   Ov002_AiPickTarget(player,self->id,func_ov002_022107b4);
-  else func_ov002_022592ec((int)func_ov002_022107b4);
+   Ov002_AiPickTarget(player,self->id,Ov002_GetOwnListableHandAction);
+  else func_ov002_022592ec((int)Ov002_GetOwnListableHandAction);
   return 0x7e;
  case 0x7e:
   if (Ov002_IsTargetPicked()) {

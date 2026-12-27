@@ -3,7 +3,7 @@
 #define SETTINGS_LED_PATTERN 15
 
 /* Returns zero after reading the light pattern. */
-extern int func_0209a92c(int *pattern);
+extern int func_0209a92c(int *value);
 extern int PMi_SendLEDPatternCommand(int pattern);
 
 /* Selects pattern 15 unless it is already active. */

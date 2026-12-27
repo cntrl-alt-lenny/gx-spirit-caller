@@ -1,18 +1,20 @@
-typedef struct {
-    char pad[0xa88];
-    int dirty;
-} State_02009758;
+#include "game/types.h"
 
-extern unsigned int data_021059b8[];
-extern State_02009758 gSaveState;
+/* The full save structure changes the order of the title and notification stores. */
+extern struct {
+    char pad00[0xa88];
+    int newTitle;
+} gSaveState;
 
-void PlayerTitle_Unlock(int n) {
-    int idx = n / 32;
-    int bit = n % 32;
+extern u32 data_021059b8[];         /* gSave.titles */
 
-    if (data_021059b8[idx] & (1 << bit)) {
+void PlayerTitle_Unlock(int title) {
+    int word = title / 32;
+    int bit = title % 32;
+
+    if (data_021059b8[word] & (1 << bit)) {
         return;
     }
-    data_021059b8[idx] |= 1 << bit;
-    gSaveState.dirty = 1;
+    data_021059b8[word] |= 1 << bit;
+    gSaveState.newTitle = 1;
 }

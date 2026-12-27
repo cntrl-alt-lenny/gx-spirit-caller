@@ -1,7 +1,7 @@
 typedef unsigned short u16;
 typedef long long s64;
-void VEC_Fx16Normalize(short *v, short *out)
-{
+
+void VEC_Fx16Normalize(short *v, short *out) {
     s64 s = (s64)(v[0] * v[0]);
     s += (s64)(v[1] * v[1]);
     s += (s64)(v[2] * v[2]);
@@ -20,4 +20,3 @@ void VEC_Fx16Normalize(short *v, short *out)
     out[1] = (scale * v[1] + 0x100000000000LL) >> 45;
     out[2] = (scale * v[2] + 0x100000000000LL) >> 45;
 }
-

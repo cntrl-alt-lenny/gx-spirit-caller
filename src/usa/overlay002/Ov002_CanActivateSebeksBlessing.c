@@ -18,7 +18,7 @@ struct Self {
     int f_14;
 };
 
-extern int func_ov002_021c1e10(struct Self *self, int player, int idx);
+extern int func_ov002_021c1e10(struct Self *card, int side, int slot);
 
 int Ov002_CanActivateSebeksBlessing(struct Self *self) {
     int f0;

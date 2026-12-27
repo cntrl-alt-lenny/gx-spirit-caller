@@ -4,7 +4,6 @@
 #include <nitro/fs.h>
 
 typedef unsigned int u32;
-
 typedef struct {
     u32 offset, length;
 } RomRegion;
@@ -15,7 +14,7 @@ typedef struct {
 } FileId;
 
 typedef struct {
-    char entry[0x20];           /* as in the table */
+    char entry[0x20]; /* as in the table */
     int processor;
     u32 fileTop, fileLength;
 } OverlayInfo;
@@ -25,18 +24,15 @@ typedef struct {
     u32 top, bottom;
     char pad2c[0x1c];
 } File;
-
 #define CARD_OVERLAYS_ARM9 ((const RomRegion *)0x027ffe50)     /* in the copy of the ROM header */
 #define CARD_OVERLAYS_ARM7 ((const RomRegion *)0x027ffe58)
-
-extern RomRegion data_021a8324;     /* the ARM9's table in memory */
-extern RomRegion data_021a832c;     /* the ARM7's */
-extern char data_021a8334[];        /* the archive of the game card */
-
+extern RomRegion data_021a8324; /* the ARM9's table in memory */
+extern RomRegion data_021a832c; /* the ARM7's */
+extern char data_021a8334[]; /* the archive of the game card */
 extern void func_02094688(const void *src, void *dst, u32 size);
-extern int FS_OpenFileFast(File *file, FileId id);
-extern int FSi_LoadOverlayInfoCore(OverlayInfo *info, int processor, u32 id, void *archive, u32 arm9Offset,
-                         u32 arm9Length, u32 arm7Offset, u32 arm7Length);
+extern int FS_OpenFileFast(File *self, FileId id);
+extern int FSi_LoadOverlayInfoCore(OverlayInfo *out, int mode, u32 index, void *ctx,
+    u32 base0, u32 size0, u32 base1, u32 size1);
 extern FileId FS_GetOverlayFileID(const OverlayInfo *info);
 
 int FS_LoadOverlayInfo(OverlayInfo *info, int processor, u32 id) {
@@ -46,11 +42,15 @@ int FS_LoadOverlayInfo(OverlayInfo *info, int processor, u32 id) {
         File file;
         u32 position = id * sizeof(info->entry);
 
-        if (position >= table->length) return 0;
+        if (position >= table->length) {
+            return 0;
+        }
         func_02094688((const void *)(table->offset + position), info, sizeof(info->entry));
         info->processor = processor;
         FS_InitFile(&file);
-        if (FS_OpenFileFast(&file, FS_GetOverlayFileID(info)) == 0) return 0;
+        if (FS_OpenFileFast(&file, FS_GetOverlayFileID(info)) == 0) {
+            return 0;
+        }
         info->fileTop = file.top;
         info->fileLength = file.bottom - file.top;
         FS_CloseFile(&file);
@@ -59,7 +59,7 @@ int FS_LoadOverlayInfo(OverlayInfo *info, int processor, u32 id) {
         const RomRegion *arm9 = CARD_OVERLAYS_ARM9;
         const RomRegion *arm7 = CARD_OVERLAYS_ARM7;
 
-        return FSi_LoadOverlayInfoCore(info, processor, id, data_021a8334, arm9->offset, arm9->length,
-                             arm7->offset, arm7->length);
+        return FSi_LoadOverlayInfoCore(info, processor, id, data_021a8334, arm9->offset,
+            arm9->length, arm7->offset, arm7->length);
     }
 }

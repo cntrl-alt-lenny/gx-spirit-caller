@@ -1,6 +1,6 @@
 /* func_0202f418 — range jump-table membership + two singleton compares */
-int func_0202f418(int x) {
-    switch (x) {
+int func_0202f418(int card) {
+    switch (card) {
     case 0x1a90:
     case 0x1a91:
     case 0x1a92:

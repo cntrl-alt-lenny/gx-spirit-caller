@@ -1,5 +1,5 @@
-int func_0202f110(int x) {
-    switch (x) {
+int func_0202f110(int card) {
+    switch (card) {
     case 0x152e:
     case 0x17c7:
     case 0x17c8:

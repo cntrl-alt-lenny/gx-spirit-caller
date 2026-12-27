@@ -1,42 +1,38 @@
-typedef struct {
-    char pad[0xa74];
-    unsigned int flags;
-} Mode_02009e9c;
+#include "../game/save_io.h"
 
-typedef struct {
-    char pad[0xa0];
-    unsigned short level;
-} Level_02009e9c;
+extern void Pack_DrawRarities(int pack);
+extern struct {
+    char pad00[0xa0];
+    u16 level;
+} data_0210585c;
 
-extern Mode_02009e9c gSaveState;
-extern unsigned char gSave[];
-extern Level_02009e9c data_0210585c;
-extern void Pack_DrawRarities(int n);
+#define PACK_AT(base) ((SavedPack *)((base) + 0x156c))
 
 void PackShop_TakeDelivery(void) {
     int i;
-    int x = 0;
-    unsigned char *p;
+    int bonus = 0;
+    unsigned char *base;
 
-    if (((gSaveState.flags & 0x1f00000) >> 20) - 1 == 2) {
+    if (((gSaveState.data.looks & LOOKS_SPIRIT) >> LOOKS_SPIRIT_SHIFT) - 1 == 2) {
         switch (data_0210585c.level) {
         case 0:
-            x = 5;
+            bonus = 5;
             break;
         case 1:
-            x = 10;
+            bonus = 10;
             break;
         case 2:
-            x = 20;
+            bonus = 20;
             break;
         }
     }
-    p = gSave;
-    for (i = 0; i < 26; i++, p += 0x1c) {
-        p[0x156d] = p[0x156d] + (x + p[0x156e]);
-        p[0x156e] = 0;
-        if (p[0x156d] > 0x32) {
-            p[0x156d] = 0x32;
+    /* Starting at packs changes the address calculation. Keep the save base here. */
+    base = (unsigned char *)&gSave;
+    for (i = 0; i < 26; i++, base += sizeof(SavedPack)) {
+        PACK_AT(base)->stock = PACK_AT(base)->stock + (bonus + PACK_AT(base)->delivery);
+        PACK_AT(base)->delivery = 0;
+        if (PACK_AT(base)->stock > 50) {
+            PACK_AT(base)->stock = 50;
         }
         Pack_DrawRarities(i + 1);
     }

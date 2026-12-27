@@ -9,8 +9,8 @@
  *     ldmia sp!, {r4, pc}
  */
 
-extern int Ov002_GetSlotCardId(int a, int b);
-extern int Card_HasSameName(int x, int y);
+extern int Ov002_GetSlotCardId(int player, int slot);
+extern int Card_HasSameName(int first, int second);
 
 int Ov002_SlotMatchesCardId(int a, int b, int c) {
     return Card_HasSameName(Ov002_GetSlotCardId(a, b), c);

@@ -2,7 +2,7 @@ extern int data_021a6548;
 
 extern unsigned int func_02092a60(unsigned int idx);
 extern void OS_SetArenaHi(unsigned int idx, unsigned int v);
-extern unsigned int func_02092974(unsigned int idx);
+extern unsigned int func_02092974(unsigned int area);
 extern void OS_SetArenaLo(unsigned int idx, unsigned int v);
 
 void OS_InitArena(void) {

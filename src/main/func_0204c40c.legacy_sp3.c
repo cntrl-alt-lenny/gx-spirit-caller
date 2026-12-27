@@ -1,25 +1,26 @@
 #include <nitro/os_time.h>
 
 extern void *DwcMatch_GetWork(void);
-extern void DwcMatch_SetState(int);
-extern int func_02049038(int, char *, char *);
-extern int func_02049120(int);
-extern int func_0204ab88(int);
+extern void DwcMatch_SetState(int state);
+extern int DwcFriends_SetPresence(int id, char *, char *);
+extern int DwcFriends_FindFriendIndex(int key);
+extern int DwcMatch_CheckGpResult(int);
 extern void func_0204b0a8(void);
 extern int func_0204b0d0(int);
-extern void func_0204bb5c(int, int);
+extern void func_0204bb5c(int id, int kind);
 extern void func_0204bf00(void);
 extern int func_0204cf7c(int, int, int);
-extern int func_0204d438(int);
-extern int func_0204ead0(unsigned char, void *, int, int, const int *, int);
+extern int DwcMatch_CheckCommandResult(int);
+extern int DwcMatch_SendMatchCommand(unsigned char type, void *, int, int, const int *values,
+        int count);
 extern void func_0204f280(void);
 extern int func_0204f820(void);
-extern void func_02065e40(void);
+extern void GsNat_FreeNegotiations(void);
 typedef struct Mgr Mgr;
-extern void func_020673dc(Mgr *);
+extern void GsReport_ReportStateChange(Mgr *);
 extern void func_02068cd8(char *);
 typedef struct F02068f54 F02068f54;
-extern void func_02068f54(F02068f54 *);
+extern void GsBrowser_FreeBrowser(F02068f54 *self);
 extern char data_020ff9c4[];
 extern unsigned char data_0219dc8c[];
 #define B(o) (*(unsigned char *)((char *)DwcMatch_GetWork()+(o)))
@@ -47,7 +48,7 @@ void func_0204c40c(unsigned int action) {
         } else {
             B(0x17)=0;
             W(0x20)=0;
-            func_020673dc(P(0x10));
+            GsReport_ReportStateChange(P(0x10));
             if (B(0x15)==0) DwcMatch_SetState(3);
             else if (B(0x15)==1) DwcMatch_SetState(4);
             else DwcMatch_SetState(10);
@@ -83,7 +84,7 @@ void func_0204c40c(unsigned int action) {
             if(B(0x15)!=2) cleanup=1;
         }
         if(W(0x1a0)!=16) {
-            if (func_0204d438(func_0204ead0(8,((void **)((char *)DwcMatch_GetWork()+0xf4))[B(0xd)],A(0x24)[B(0xd)],H(0xa4)[B(0xd)],values,count))!=0) return;
+            if (DwcMatch_CheckCommandResult(DwcMatch_SendMatchCommand(8,((void **)((char *)DwcMatch_GetWork()+0xf4))[B(0xd)],A(0x24)[B(0xd)],H(0xa4)[B(0xd)],values,count))!=0) return;
             B(0x3cd)=0;
         }
         break;
@@ -97,7 +98,7 @@ void func_0204c40c(unsigned int action) {
         if(B(0x15)==0 || B(0x15)==1) {B(0x17)=1;W(0x20)=W(0x200);}
         func_0204b0a8();
         if(B(0xd)>1) {
-            if(func_0204d438(func_0204ead0(9,P(0xf4),A(0x24)[0],H(0xa4)[0],&A(0xf4)[B(0xd)-1],1))!=0) return;
+            if(DwcMatch_CheckCommandResult(DwcMatch_SendMatchCommand(9,P(0xf4),A(0x24)[0],H(0xa4)[0],&A(0xf4)[B(0xd)-1],1))!=0) return;
         }
         break;
     case 3:
@@ -107,21 +108,21 @@ void func_0204c40c(unsigned int action) {
         cleanup=1;
         break;
     case 4:
-        if(B(0x15)!=2) func_02049038(2,data_020ff9c4,0);
+        if(B(0x15)!=2) DwcFriends_SetPresence(2,data_020ff9c4,0);
         {
             int zero = W(0x20c)==0;
 
             int key;
             char *p=DwcMatch_GetWork();
-            key=func_02049120(W(0x20c));
+            key=DwcFriends_FindFriendIndex(W(0x20c));
             (*(void (**)(int,int,int,int,int,int))(p+0x464))(0,0,zero,0,key,W(0x468));
         }
         if(B(0x15)==0 || B(0x15)==1) func_0204f280();
         else {
-            if(W(0xe4)!=0) {func_02068f54(P(0xe4));W(0xe4)=0;}
-            func_02065e40();
+            if(W(0xe4)!=0) {GsBrowser_FreeBrowser(P(0xe4));W(0xe4)=0;}
+            GsNat_FreeNegotiations();
             if(B(0x15)==2) {
-                if(func_0204ab88(func_0204f820())!=0) return;
+                if(DwcMatch_CheckGpResult(func_0204f820())!=0) return;
                 if(data_0219dc8c[0]==1) data_0219dc8c[1]=1;
                 DwcMatch_SetState(10);
             } else DwcMatch_SetState(1);

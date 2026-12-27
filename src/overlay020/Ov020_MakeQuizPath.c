@@ -12,7 +12,7 @@ extern const char *gOv020_QuizFiles[];
 extern const char gOv020_LanguageMark[];        /* "#" */
 extern const char gOv020_LanguageLetters[];     /* "JEGFIS" */
 
-extern char *STD_SearchString(char *string, const char *part);
+extern char *STD_SearchString(char *text, const char *pattern);
 
 /* Writes the path of one of the quiz files, with the letter of the current language in place of
  * the "#". */

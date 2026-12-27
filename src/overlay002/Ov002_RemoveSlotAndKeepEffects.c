@@ -1,3 +1,4 @@
+#include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
 
 struct Arg { u16 value; u16 side:1; u16 pad:13; u16 flip:1; u16 last:1; };
@@ -7,7 +8,7 @@ extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
 int Ov002_RemoveSlotAndKeepEffects(struct Arg *arg, int side, int index, int flags)
 {
     u32 mask = 1 << (index + (side << 4));
-    if (mask & Ov002_MoveSlotsByEffect(arg, mask, 15, flags)) {
+    if (mask & Ov002_MoveSlotsByEffect(arg, mask, REMOVED, flags)) {
         u16 next = data_ov002_022cf16c.players[side & 1].slots[index].chain;
         while (next != 0) {
             Ov002Node *entry = &data_ov002_022cf16c.nodes[next];

@@ -9,11 +9,11 @@ extern void *GetSystemWork(void);
 extern int SysWork_GetPartOfDay(void);
 
 int SysWork_CanSleep(void) {
-    SysWork0201be64 *sw = GetSystemWork();
+    SysWork0201be64 *system = GetSystemWork();
     if (SysWork_GetPartOfDay() != 2) {
         goto ret0;
     }
-    if (sw->bit24 == 0) {
+    if (system->bit24 == 0) {
         return 1;
     }
 ret0:

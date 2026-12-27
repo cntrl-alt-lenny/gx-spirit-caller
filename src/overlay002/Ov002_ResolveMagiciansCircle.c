@@ -5,16 +5,17 @@ struct Context { char pad[0x5a8]; int state; int index; };
 struct Record;
 extern struct Context data_ov002_022ce288;
 
-extern int Ov002_GetCardWordByCopy(int unused0);
+extern void *Ov002_GetCardWordByCopy(int copy);
 extern int Ov002_CountFreeMonsterZones(int arg0);
 extern int Ov002_CanSpecialSummon(int a);
-extern void Ov002_QueueDeckShuffle(int arg0);
+extern void Ov002_QueueDeckShuffle(int player);
 extern void func_ov002_021e2b3c(void);
 extern void func_ov002_021e2c5c(void);
-extern int Ov002_ListCards(int ctx, int card_id, int arg2);
-extern void func_ov002_0226b054(int arg0);
-extern void func_ov002_0226b194(int arg0, int arg1, int arg2);
-extern void func_ov002_0227ac64(int a, struct Record *b, int c, int d, unsigned int e);
+extern int Ov002_ListCards(int player, int card, int filter);
+extern void func_ov002_0226b054(int player);
+extern void Ov002_RequestCardListChoice(int player, int effectId, int value);
+extern void func_ov002_0227ac64(int player, struct Record *card, int faceUp, int position,
+        unsigned int sourceAndFlags);
 int Ov002_ResolveMagiciansCircle(struct Self *self) {
  int side = data_ov002_022cf16c.turnPlayer ^ data_ov002_022ce288.index;
  switch (data_ov002_022ce288.state) {
@@ -27,7 +28,7 @@ int Ov002_ResolveMagiciansCircle(struct Self *self) {
   if (Ov002_CanSpecialSummon(side) == 0) return 0x78;
   if (Ov002_CountFreeMonsterZones(side) == 0) return 0x78;
   if (Ov002_ListCards(side, self->id, 0) == 0) return 0x79;
-  func_ov002_0226b194(side, self->id, 0);
+  Ov002_RequestCardListChoice(side, self->id, 0);
   return 0x7e;
  case 0x7e:
   self->slots[side] = data_ov002_022cf16c.replyValues[1];
@@ -42,8 +43,8 @@ int Ov002_ResolveMagiciansCircle(struct Self *self) {
   return 0x77;
  case 0x77:
   if (self->slots[side] != 0) {
-   int record = Ov002_GetCardWordByCopy(self->slots[side]);
-   func_ov002_0227ac64(side, (struct Record *)record, 1, 0, (unsigned int)self->id << 16);
+   struct Record *record = Ov002_GetCardWordByCopy(self->slots[side]);
+   func_ov002_0227ac64(side, record, 1, 0, (unsigned int)self->id << 16);
   }
   if (++data_ov002_022ce288.index < 2) return 0x77;
   return 0x6e;

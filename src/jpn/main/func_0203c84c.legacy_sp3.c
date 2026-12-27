@@ -22,12 +22,12 @@ typedef struct {
     unsigned char     self;
 } game_0203c89c_t;
 
-extern void *func_0203c8b0(int a0);
+extern void *DwcAp_GetWorkBlock(int sel);
 extern unsigned int func_0203c7c4(unsigned int x);
 
 void func_0203c84c(unsigned char level) {
-    prof_0203c89c_t *p = func_0203c8b0(0x1);
-    game_0203c89c_t *g = func_0203c8b0(0x10);
+    prof_0203c89c_t *p = DwcAp_GetWorkBlock(0x1);
+    game_0203c89c_t *g = DwcAp_GetWorkBlock(0x10);
 
     p->level = level;
     if (level >= 0x10) {

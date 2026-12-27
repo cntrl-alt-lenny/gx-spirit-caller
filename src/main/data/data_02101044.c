@@ -1,7 +1,7 @@
 /* data_02101044 (4 bytes, 4-aligned): string constant.
  * "vr" (2 chars + NUL, zero-padded to 4 bytes (automatic from array size >
  * literal length)).
- * Reader(s): func_0205dba4 (relocs.txt from:0x0205eb3c kind:load
+ * Reader(s): Gpi_ProcessSearchOperation (relocs.txt from:0x0205eb3c kind:load
  * to:0x02101044).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x02101044-0x02101048.

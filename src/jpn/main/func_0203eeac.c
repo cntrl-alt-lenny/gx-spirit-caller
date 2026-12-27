@@ -3,11 +3,11 @@
  * field, tick a global, and on a specific state value flag a slot in a
  * side table before returning a state-derived status code. */
 
-extern void *func_0203c8b0(int a0);
-extern int func_020431bc(void);
+extern void *DwcAp_GetWorkBlock(int sel);
+extern int DwcNetCheck_GetStatus(void);
 extern int func_0203c7c4(int a0);
 extern int func_020431a4(void);
-extern void func_02043280(void);
+extern void DwcNetCheck_FreeResources(void);
 
 struct S0203eefc_A0 {
     unsigned char _pad_00[0xd0d];
@@ -27,14 +27,14 @@ int func_0203eeac(struct S0203eefc_A0 *a0) {
     struct S0203eefc_Handle *handle;
     int state;
 
-    handle = (struct S0203eefc_Handle *)func_0203c8b0(1);
-    state = func_020431bc();
+    handle = (struct S0203eefc_Handle *)DwcAp_GetWorkBlock(1);
+    state = DwcNetCheck_GetStatus();
     if (state != 0) {
         if (handle->f_15 == func_0203c7c4(a0->f_d0d)) {
             handle->f_10 = func_020431a4();
         }
 
-        func_02043280();
+        DwcNetCheck_FreeResources();
         if (state == 0xb) {
             return 0xf;
         }

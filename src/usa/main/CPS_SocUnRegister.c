@@ -1,5 +1,3 @@
-/* CPS_SocUnRegister: clear `(*data->ptr_4)->f_a4`. */
-
 typedef struct entry_a4 {
     char _pad[0xa4];
     int  field;

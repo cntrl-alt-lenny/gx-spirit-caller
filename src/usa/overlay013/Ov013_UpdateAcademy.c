@@ -94,7 +94,7 @@ int Ov013_UpdateAcademy(void) {
         StoryEvent_SetTrigger(3);
         SysWork_SetPlace(work->place + ACADEMY_FIRST_PLACE);
         Ov000_ShowFinger(1);
-        if (func_0201be58() != 0 || func_0201bf0c() != 0) {
+        if (Story_GetEventState() != 0 || StoryEvent_HasPendingEvent() != 0) {
             Ov000_SetScriptMenuBack(0);
             Story_PrepareScript();
             Ov000_StartScript(SCRIPT_WORK()->script);

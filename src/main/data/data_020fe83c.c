@@ -1,7 +1,7 @@
 /* data_020fe83c (32 bytes, 4-aligned): string constant.
  * "ALLOC result->entry[i].value" (28 chars + NUL, zero-padded to 32 bytes
  * (automatic from array size > literal length)).
- * Reader(s): func_020410ec (relocs.txt from:0x0204123c kind:load
+ * Reader(s): DwcHttp_AddResponseField (relocs.txt from:0x0204123c kind:load
  * to:0x020fe83c).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x020fe83c-0x020fe85c.

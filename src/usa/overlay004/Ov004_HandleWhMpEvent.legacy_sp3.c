@@ -7,7 +7,7 @@
 /* "DWCi_MOV_WH_StateInStartParentKeyShare failed\n" */
 extern const char gOv004_WhKeyShareFailedText[];
 
-extern int WM_StartDataSharing(RoundQueue *info, u32 port, u32 aids, int size, BOOL doubled);
+extern int WM_StartDataSharing(RoundQueue *info, u32 id, u32 mask, int stride, BOOL mode);
 
 /* Once packets can travel, start the exchange selected by the host. */
 void Ov004_HandleWhMpEvent(ExchangeNotice *notice) {

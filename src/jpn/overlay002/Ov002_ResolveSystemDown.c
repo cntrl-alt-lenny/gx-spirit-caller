@@ -6,12 +6,12 @@ extern State data_ov002_022ce1a8;
 
 extern void func_ov002_021e2a4c(void);
 extern void func_ov002_021e2b6c(void);
-extern int Ov002_GetFittingSlots(void *self);
+extern int Ov002_GetFittingSlots(void *effect);
 extern int Ov002_RemoveSlotsFromPlay(int a, int b, int c);
 extern int Ov002_CanRemoveFromGrave(int arg0, int arg1);
-extern int Card_IsMonster(int x);
+extern int Card_IsMonster(int id);
 extern unsigned int Card_GetType(int id);
-extern void Ov002_QueueRemoveFromPlayByGraveCopy(int arg0, void *arg1, int arg2);
+extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player, void *card, int opposing);
 int Ov002_ResolveSystemDown(Self *self) {
     int i, id;
     int state = data_ov002_022ce1a8.state;

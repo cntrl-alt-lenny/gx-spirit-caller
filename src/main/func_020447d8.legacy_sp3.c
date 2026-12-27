@@ -1,8 +1,8 @@
 #include <runtime/string.h>
 
-extern int DWC_BACKUPlCheckSsid(void *p);
+extern int DWC_BACKUPlCheckSsid(void *buf);
 extern int DWC_BACKUPlCheckAddress(void *p);
-extern void DWCi_BACKUPlConvMaskAddr(int a0, void *out);
+extern void DWCi_BACKUPlConvMaskAddr(int shift, void *out);
 extern int DWC_BACKUPlCheckIp(void *p, void *buf);
 extern char data_020bed1c[];
 

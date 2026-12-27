@@ -1,39 +1,31 @@
-#include <nitro/mi.h>
+#include "game/sprite_list.h"
 
-typedef struct {
-    char pad[0xa44];
-    int kind;
-    void *fn;
-} Pool_02005b74;
+extern void GXS_LoadOAM(void *dst, int off, u32 len);
+extern void GX_LoadOAM(void *dst, int src, u32 size);
 
-extern Pool_02005b74 *data_02103d6c[];
-extern void GXS_LoadOAM(void *dst, int off, unsigned int len);
-extern void GX_LoadOAM(void *dst, int src, unsigned int n);
-extern void SpriteList_Clear(int which);
+void SpriteList_Init(int engine) {
+    SpriteQueue *queue;
 
-void SpriteList_Init(int which) {
-    Pool_02005b74 *p;
-
-    switch (which) {
-    case 1:
-        p = data_02103d6c[0];
+    switch (engine) {
+    case ENGINE_MAIN:
+        queue = data_02103d6c[0];
         break;
-    case 2:
-        p = data_02103d6c[1];
+    case ENGINE_SUB:
+        queue = data_02103d6c[1];
         break;
     default:
-        p = 0;
+        queue = 0;
         break;
     }
-    MIi_CpuClear16(0, p, 0xa4c);
-    SpriteList_Clear(which);
-    p->kind = which;
-    switch (which) {
-    case 1:
-        p->fn = GX_LoadOAM;
+    MIi_CpuClear16(0, queue, sizeof(*queue));
+    SpriteList_Clear(engine);
+    queue->engine = engine;
+    switch (engine) {
+    case ENGINE_MAIN:
+        queue->send = GX_LoadOAM;
         break;
-    case 2:
-        p->fn = GXS_LoadOAM;
+    case ENGINE_SUB:
+        queue->send = GXS_LoadOAM;
         break;
     }
 }

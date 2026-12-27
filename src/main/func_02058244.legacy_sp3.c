@@ -12,7 +12,7 @@ typedef struct {
     Node *tail;
 } Owner;
 
-extern void func_02058334(Owner **pp, Node *n);
+extern void func_02058334(Owner **ctx, Node *n);
 
 int func_02058244(Owner **pp, int key) {
     Owner *o = *pp;

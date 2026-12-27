@@ -1,9 +1,3 @@
-/* AllocCommand: IRQ-bracketed pop-front of linked list at
- * data_021a666c. Returns the popped node (or NULL if empty).
- * If the new head is NULL, also clears the tail pointer
- * data_021a667c. Style A epilogue → .legacy.c.
- */
-
 #include <nitro/os_irq.h>
 
 typedef struct list_node_4 {

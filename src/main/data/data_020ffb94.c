@@ -1,7 +1,7 @@
 /* data_020ffb94 (8 bytes, 4-aligned): string constant.
  * "hashFn" (6 chars + NUL, zero-padded to 8 bytes (automatic from array
  * size > literal length)).
- * Reader(s): func_02054700 (relocs.txt from:0x02054824 kind:load
+ * Reader(s): GsHash_CreateTable (relocs.txt from:0x02054824 kind:load
  * to:0x020ffb94).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x020ffb94-0x020ffb9c.

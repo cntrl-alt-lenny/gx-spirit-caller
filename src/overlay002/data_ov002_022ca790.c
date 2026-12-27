@@ -1,4 +1,4 @@
-/* data_ov002_022ca790: the pictures that func_ov002_022b31a4 loads for the duel, each with its place
+/* data_ov002_022ca790: the pictures that Ov002_LoadDuelStatusSprites loads for the duel, each with its place
  * in the object tiles. */
 typedef struct {
     const char *path;

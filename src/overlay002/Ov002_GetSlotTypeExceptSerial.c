@@ -9,9 +9,9 @@ extern struct Node data_ov002_022d0650[];
 extern unsigned int Card_GetType(int id);
 extern int Ov002_GetSpellImmunityMask(int self, int idx);
 extern int Ov002_GetTrapImmunityMask(int self, int idx);
-extern int func_ov002_021b3618(int player, int idx);
-extern int Ov002_IsCardActiveAt(int a0,int a1,int a2);
-extern int Ov002_SlotHasEffectValue(int arg0,int arg1,int arg2,int arg3);
+extern int Ov002_GetEquippedSlot(int player, int slot);
+extern int Ov002_IsCardActiveAt(int player,int slot,int id);
+extern int Ov002_SlotHasEffectValue(int side,int slot,int effectId,int value);
 extern int Ov002_GetSlotType(int player, int slot);
 int Ov002_GetSlotTypeExceptSerial(int player,int slot,int exclude) {
  int i,side;
@@ -29,7 +29,7 @@ int Ov002_GetSlotTypeExceptSerial(int player,int slot,int exclude) {
  if(slot>=5) return (u16)result;
  if(data_ov002_022cf16c.players[player&1].slots[slot].active==0) return (u16)result;
  if(id==0x19ed) {
-  int pair=func_ov002_021b3618(player,slot);
+  int pair=Ov002_GetEquippedSlot(player,slot);
   if(pair!=0xffff) return Ov002_GetSlotType((u8)pair,(u8)((u16)pair>>8));
  }
  for(side=0;side<2;side++) {

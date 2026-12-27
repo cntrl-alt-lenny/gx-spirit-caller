@@ -7,8 +7,8 @@
 #include "ov002_core.h"
 
 extern char data_ov002_022cf16c[];
-extern int Ov002_CountActiveCards(int code);
-extern int Ov002_CanTribute(int arg0, int arg1, int arg2);
+extern int Ov002_CountActiveCards(int id);
+extern int Ov002_CanTribute(int self, int player, int slot);
 
 int Ov002_CountTributableMonstersExcept(int self, int excludeKey) {
     int player;

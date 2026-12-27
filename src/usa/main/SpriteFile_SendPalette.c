@@ -1,51 +1,41 @@
+#include "../game/sprite_list.h"
 #include <nitro/gx_load.h>
 #include <nitro/os_cache.h>
 
-struct S1ee1c {
-    int f_0;
-    int f_4;
-    char _pad[4];
-    int f_c;
-};
-
-struct OutS1ee1c {
-    int f_0;
-    int f_4;
-};
-
-extern void func_0208f2a4(void);
+/* Begin and end the sub engine transfer. */
 extern void func_0208f19c(void);
 extern void func_0208f0dc(void);
-extern void NNS_G2dSetImagePaletteLocation(struct OutS1ee1c *d, int c, int b);
+extern void NNS_G2dSetImagePaletteLocation(SpritePaletteLocation *location, int engine, int offset);
 
-void SpriteFile_SendPalette(struct S1ee1c *a, int b, int c, struct OutS1ee1c *d, int e) {
-    DC_FlushRange(a->f_c, e);
-    switch (c) {
-    case 1:
-        if (a->f_4 != 0) {
+void SpriteFile_SendPalette(SpritePalette *palette, int offset, int engine,
+    SpritePaletteLocation *location, int size) {
+    DC_FlushRange(palette->data, size);
+    switch (engine) {
+    case VRAM_2D_MAIN:
+        if (palette->extended != 0) {
             GX_BeginLoadOBJExtPltt();
-            GX_LoadOBJExtPltt(a->f_c, b, e);
+            GX_LoadOBJExtPltt(palette->data, offset, size);
             func_0208f2a4();
         } else {
-            GX_LoadOBJPltt(a->f_c, b, e);
+            GX_LoadOBJPltt(palette->data, offset, size);
         }
         break;
-    case 2:
-        if (a->f_4 != 0) {
+    case VRAM_2D_SUB:
+        if (palette->extended != 0) {
             func_0208f19c();
-            GXS_LoadOBJExtPltt(a->f_c, b, e);
+            GXS_LoadOBJExtPltt(palette->data, offset, size);
             func_0208f0dc();
         } else {
-            GXS_LoadOBJPltt(a->f_c, b, e);
+            GXS_LoadOBJPltt(palette->data, offset, size);
         }
         break;
     case 0:
         GX_BeginLoadTexPltt();
-        GX_LoadTexPltt(a->f_c, b, e);
+        GX_LoadTexPltt(palette->data, offset, size);
         GX_EndLoadTexPltt();
         break;
     }
-    d->f_0 = a->f_0;
-    d->f_4 = a->f_4;
-    NNS_G2dSetImagePaletteLocation(d, c, b);
+    location->format = palette->format;
+    location->extended = palette->extended;
+    NNS_G2dSetImagePaletteLocation(location, engine, offset);
 }

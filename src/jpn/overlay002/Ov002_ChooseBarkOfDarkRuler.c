@@ -5,12 +5,12 @@ struct Self;
 struct Global { char pad[0x5b8]; int state; };
 extern struct Global data_ov002_022ce1a8;
 
-extern int Ov002_EffectFitsSlot(int a0, int a1, int a2);
-extern void Ov002_AddTarget(struct Self *self, int side, int slot);
+extern int Ov002_EffectFitsSlot(int effect, int player, int slot);
+extern void Ov002_AddTarget(struct Self *effect, int player, int slot);
 extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
-extern void Ov002_ComputeCardStats(int side, int slot, int *out);
-extern void func_ov002_0226b1a8(int arg0, int arg1, int arg2);
-extern void Ov002_QueueLoseLifePointsAsCost(int arg0, int arg1);
+extern void Ov002_ComputeCardStats(int player, int slot, int *ctx);
+extern void Ov002_RequestNumber(int player, int effectId, int amount);
+extern void Ov002_QueueLoseLifePointsAsCost(int player, int amount);
 int Ov002_ChooseBarkOfDarkRuler(struct node *self) {
  int side, slot;
  int info[11];
@@ -42,7 +42,7 @@ int Ov002_ChooseBarkOfDarkRuler(struct node *self) {
    self->arr8[2]=0;
    return 1;
   }
-  func_ov002_0226b1a8(player,self->kind,amount);
+  Ov002_RequestNumber(player,self->kind,amount);
   data_ov002_022ce1a8.state++;
   return 0;
  case 11:

@@ -1,13 +1,16 @@
+#include "../game/graphics_file.h"
+
 extern int data_02191d50[2];
 
-void Layer_SetSpriteMapping(int arg0, int arg1) {
-    if (arg0 == 4) {
-        goto set0;
+void Layer_SetSpriteMapping(int layer, int mapping) {
+    /* Keep the main store last to preserve the branch order. */
+    if (layer == LAYER_OBJ) {
+        goto mainEngine;
     }
-    if (arg0 == 9) {
-        data_02191d50[1] = arg1;
+    if (layer == LAYER_DB_OBJ) {
+        data_02191d50[1] = mapping;
     }
     return;
-set0:
-    data_02191d50[0] = arg1;
+mainEngine:
+    data_02191d50[0] = mapping;
 }

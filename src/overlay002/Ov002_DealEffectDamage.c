@@ -13,8 +13,8 @@ typedef struct Card {
     u16 owner : 1;
     u16 unused6 : 15;
 } Card;
-extern int Ov002_QueueLoseLifePointsByEffect(int, int, int, u16);
-extern void func_ov002_0226ad5c(int, int, int, int);
+extern int Ov002_QueueLoseLifePointsByEffect(int side, int amount, int check, u16 card);
+extern void Ov002_RequestDiscard(int player, int count, int monstersOnly, int opposingEffect);
 int Ov002_DealEffectDamage(Card *card, int side, int amount) {
     if (card->active) {
         switch (card->effect) {
@@ -30,7 +30,7 @@ int Ov002_DealEffectDamage(Card *card, int side, int amount) {
             break;
         case 0x15ab:
             if (side == card->owner) {
-                func_ov002_0226ad5c(1 - side, 1, 0, (1 - side) != card->side);
+                Ov002_RequestDiscard(1 - side, 1, 0, (1 - side) != card->side);
                 return 0;
             }
             break;

@@ -1,11 +1,5 @@
-/* CellAnimation_GetFrameCount: chained u16 getter — `obj->_0x18->_0x0` (u16).
- *
- *     ldr  r0, [r0, #0x18]
- *     ldrh r0, [r0, #0x0]
- *     bx   lr
- */
+#include "../game/sprite_list.h"
 
-unsigned short CellAnimation_GetFrameCount(void *obj) {
-    void *inner = *(void **)((char *)obj + 0x18);
-    return *(unsigned short *)inner;
+u16 CellAnimation_GetFrameCount(CellAnimation *sprite) {
+    return sprite->control.sequence->frameCount;
 }

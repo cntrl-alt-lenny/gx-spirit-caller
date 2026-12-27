@@ -1,8 +1,7 @@
-/* func_0202cc8c: write `r0` to data->f_28, set data->f_2c = 1. */
+#include "game/card_text.h"
 
-extern char gCardText[];
-
-void func_0202cc8c(int v) {
-    *(int *)(gCardText + 0x28) = v;
-    *(int *)(gCardText + 0x2c) = 1;
+/* Changing which parts are visible forces a redraw even for the same card. */
+void func_0202cc8c(int mode) {
+    gCardText.mode = mode;
+    gCardText.redraw = 1;
 }

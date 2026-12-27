@@ -1,31 +1,20 @@
-typedef unsigned short u16;
+#include "../game/ov002_command.h"
 
-typedef struct {
-    u16 flags;
-    u16 f2;
-    u16 f4;
-    char pad[0x806];
-    int f80c;
-    int f810;
-} State;
+extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+extern int Ov002_IsScreenCommandBusy(int screen);
 
-extern State data_ov002_022ce870;
-extern int func_ov002_0229acd0(int cmd, int a, int b, int c);
-extern int Ov002_IsScreenCommandBusy(int arg);
+void Ov002_CommandShowDestinyBoardLetter(void) {
+    int player = COMMAND_PLAYER;
+    int step = COMMAND_QUEUE.step;
+    u16 ordinal = COMMAND.a;
+    u16 slot = COMMAND.b;
 
-void Ov002_CommandShowDestinyBoardLetter(void)
-{
-    int flag = (data_ov002_022ce870.flags & 0x8000) ? 1 : 0;
-    int n = data_ov002_022ce870.f810;
-    u16 b = data_ov002_022ce870.f2;
-    u16 c = data_ov002_022ce870.f4;
-
-    if (n == 0) {
-        func_ov002_0229acd0(0x3b, flag, c, b);
-        data_ov002_022ce870.f810++;
+    if (step == 0) {
+        Ov002_StartScreenCommand(0x3b, player, slot, ordinal);
+        COMMAND_QUEUE.step++;
     } else {
         if (Ov002_IsScreenCommandBusy(0x3b) == 0) {
-            data_ov002_022ce870.f80c = 0;
+            COMMAND_QUEUE.active = 0;
         }
     }
 }

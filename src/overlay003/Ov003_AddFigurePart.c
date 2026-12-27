@@ -9,7 +9,7 @@ void Ov003_AddFigurePart(Janken *janken, int side, int part, int animation, int 
     int picture;                    /* as in Ov003_LoadFigurePart */
     int engine;
     int palette;
-    int firstCell;
+    char *firstCell;
     int position[2];
     int *offsets;
 

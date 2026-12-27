@@ -8,7 +8,7 @@ int Ov004_CloseNewCard(void) {
     Ov004_CloseDialog(&gOv004_Dialog);
     GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -16);
     REG_DB_BLDCNT = 0;
-    func_02021bac();
+    Script_ClearSharedObjects();
     Ov004_FreeCardModel(gOv004_Scene.cardModelFiles);
     Ov004_FreeSprites(&gOv004_Scene.sprites);
     return 1;

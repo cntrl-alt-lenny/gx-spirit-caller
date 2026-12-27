@@ -1,3 +1,4 @@
+#include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
 
 struct State { char pad[0x494]; int index; u16 entries[128]; };
@@ -6,9 +7,9 @@ extern struct State data_ov002_022ce288;
 extern int Ov002_GetSlotLevel(int player, int slot);
 extern unsigned int Card_GetLevel(int id);
 extern unsigned int Card_GetType(int id);
-extern int func_ov002_021c33e4(int a, int b, int c);
-extern int func_ov002_0224ae3c(int n, int target);
-extern void Ov002_AddToCardList(int player, int kind, int idx);
+extern int func_ov002_021c33e4(int player, int gravePlayer, int graveIndex);
+extern int Ov002_CanMakeCardListLevelSum(int n, int target);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForThePuppetMagicOfDarkRuler(int player, int unused1, int unused2) {
  int flags[13];
  int n, i, k;
@@ -27,9 +28,9 @@ void Ov002_ListCardsForThePuppetMagicOfDarkRuler(int player, int unused1, int un
   int id = data_ov002_022cf16c.players[player & 1].grave[j].id;
   k = Card_GetLevel(id);
   if (Card_GetType(id) == 3 && func_ov002_021c33e4(player, player, j) != 0) {
-   if (flags[k] || func_ov002_0224ae3c(n - 1, k)) {
+   if (flags[k] || Ov002_CanMakeCardListLevelSum(n - 1, k)) {
     flags[k] = 1;
-    Ov002_AddToCardList(player, 14, j);
+    Ov002_AddToCardList(player, GRAVE, j);
    }
   }
   j++;

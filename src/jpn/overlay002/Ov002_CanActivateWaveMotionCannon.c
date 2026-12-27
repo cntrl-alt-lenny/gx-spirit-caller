@@ -14,7 +14,7 @@ struct F02206024_Self {
     unsigned short pad0;
     struct F02206024_F2 f2;
 };
-extern int func_ov002_021c22cc(unsigned int bit, unsigned int fld);
+extern int func_ov002_021c22cc(unsigned int player, unsigned int index);
 
 int Ov002_CanActivateWaveMotionCannon(struct F02206024_Self *self) {
     return func_ov002_021c22cc(self->f2.bit0, self->f2.fld5) != 0;

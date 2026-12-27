@@ -7,13 +7,13 @@ typedef struct {
     void *field_c;
 } A0Type_02074c74;
 
-extern int CPSi_TcpConnectRaw(A0Type_02074c74 *a0);
+extern int CPSi_TcpConnectRaw(A0Type_02074c74 *self);
 extern int ssl_connect_try(A0Type_02074c74 *a0);
 
-int CPSi_SslConnect(A0Type_02074c74 *a0) {
-    char *r4 = (char *)a0->field_c;
-    if (a0->field_8 != 4) {
-        if (CPSi_TcpConnectRaw(a0) != 0) {
+int CPSi_SslConnect(A0Type_02074c74 *connection) {
+    char *r4 = (char *)connection->field_c;
+    if (connection->field_8 != 4) {
+        if (CPSi_TcpConnectRaw(connection) != 0) {
             return 1;
         }
     }
@@ -25,5 +25,5 @@ int CPSi_SslConnect(A0Type_02074c74 *a0) {
         CPSi_sha1_init(p);
     }
     CPSi_md5_init(r4 + 0x3a4);
-    return ssl_connect_try(a0);
+    return ssl_connect_try(connection);
 }

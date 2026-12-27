@@ -4,7 +4,10 @@
 #include <nitro/os_irq.h>
 
 extern void func_02090774(int);
-void CTRDGi_UnlockByProcessor(int a0, int *a1){
-    if (*a1 == 0) func_02090774(a0);
-    OS_RestoreIrq(a1[1]);
+
+void CTRDGi_UnlockByProcessor(int lockId, int *irq) {
+    if (*irq == 0) {
+        func_02090774(lockId);
+    }
+    OS_RestoreIrq(irq[1]);
 }

@@ -5,8 +5,8 @@ typedef struct {
     int status;
 } State;
 
-extern void Gpi_SetErrorString(void *p, char *msg);
-extern int func_02056884(int *self, int value);
+extern void Gpi_SetErrorString(void *context, char *message);
+extern int func_02056884(int *pp, int key);
 extern char data_020ffc10[];
 
 int func_02055654(int *self, int value) {

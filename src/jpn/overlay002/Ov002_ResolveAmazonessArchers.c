@@ -3,9 +3,9 @@
 struct Ov002Self { u16 f0; u16 b0 : 1; };
 
 extern int func_ov002_021d5918(struct Ov002Self *, int, int, u16, u16, u16);
-extern void Ov002_FlipCardByEffect(struct Ov002Self *, int, int, int);
-extern int Ov002_TryChangePosition(struct Ov002Self *, int, int, int, int);
-extern void Ov002_AddPlayerEffect(int side, int, int, int);
+extern void Ov002_FlipCardByEffect(struct Ov002Self *self, int, int, int);
+extern int Ov002_TryChangePosition(struct Ov002Self *self, int player, int idx, int, int);
+extern void Ov002_AddPlayerEffect(int player, int, int, int);
 int Ov002_ResolveAmazonessArchers(struct Ov002Self *self) {
     unsigned int id;
     int i;

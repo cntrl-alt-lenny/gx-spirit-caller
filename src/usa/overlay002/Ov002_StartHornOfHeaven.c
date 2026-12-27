@@ -1,7 +1,8 @@
+/* Pack the two fields at offset 0x14 into separate bytes for Ov002_RequestTributeChoice. */
 typedef unsigned short u16;
 typedef unsigned char  u8;
 
-extern void func_ov002_0226af00(int arg0, unsigned short arg1, int arg2);
+extern void Ov002_RequestTributeChoice(int player, unsigned short excludedLocation, int options);
 
 struct F021f6304_F2 {
     u16 bit0 : 1;
@@ -28,6 +29,6 @@ struct F021f6304 {
 };
 
 int Ov002_StartHornOfHeaven(struct F021f6304 *self) {
-    func_ov002_0226af00(self->f2.bit0, (u16)((u8)self->f14.b9 | ((u8)self->f14.f10 << 8)), 1);
+    Ov002_RequestTributeChoice(self->f2.bit0, (u16)((u8)self->f14.b9 | ((u8)self->f14.f10 << 8)), 1);
     return 1;
 }

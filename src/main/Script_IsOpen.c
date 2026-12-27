@@ -1,5 +1,5 @@
-/* Script_IsOpen: return p->f_4 != 0 (boolean). */
+#include "game/script_state.h"
 
-int Script_IsOpen(void *p) {
-    return *(int *)((char *)p + 0x4) != 0;
+int Script_IsOpen(Script *script) {
+    return script->commands != 0;
 }

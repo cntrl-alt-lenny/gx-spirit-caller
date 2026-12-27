@@ -11,23 +11,24 @@ typedef struct {
 } handle_t;
 
 extern int OS_DisableInterrupts_IrqAndFiq(void);
-extern void OS_RestoreInterrupts_IrqAndFiq(int saved);
+extern void OS_RestoreInterrupts_IrqAndFiq(int state);
 
-int OSi_DoUnlockByWord(int a0, handle_t *a1, void (*a2)(void), int a3) {
-    if (a0 != a1->f_4) {
+int OSi_DoUnlockByWord(int lockId, handle_t *lock, void (*callback)(void), int a3) {
+    if (lockId != lock->f_4) {
         return -2;
     }
     int saved;
+
     if (a3 != 0) {
         saved = OS_DisableInterrupts_IrqAndFiq();
     } else {
         saved = OS_DisableIrq();
     }
-    a1->f_4 = 0;
-    if (a2 != 0) {
-        a2();
+    lock->f_4 = 0;
+    if (callback != 0) {
+        callback();
     }
-    a1->f_0 = 0;
+    lock->f_0 = 0;
     if (a3 != 0) {
         OS_RestoreInterrupts_IrqAndFiq(saved);
     } else {

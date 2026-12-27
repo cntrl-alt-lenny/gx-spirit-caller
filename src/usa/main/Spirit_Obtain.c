@@ -1,14 +1,11 @@
-extern int Duelist_GetPerson(int x);
-extern void Card_GiveWithData(void *arg0, void *arg1);
-typedef struct {
-    char pad[0xa74];
-    unsigned int flags;
-} State;
-extern State gSave;
+#include "../game/scene2d.h"
+
+extern int Duelist_GetPerson(int duelist);
+extern void Card_GiveWithData(int card, int count);
 extern const unsigned short data_020b594e[];
 
-void Spirit_Obtain(int x) {
-    int n = Duelist_GetPerson(x) - 0x44;
-    gSave.flags |= 1 << n;
-    Card_GiveWithData(data_020b594e[n], 1);
+void Spirit_Obtain(int duelist) {
+    int index = Duelist_GetPerson(duelist) - 68;
+    gSave.anySpirit |= 1 << index;
+    Card_GiveWithData(data_020b594e[index], 1);
 }

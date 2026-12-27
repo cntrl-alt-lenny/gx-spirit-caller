@@ -2,7 +2,7 @@
 #include <nitro/os_sync.h>
 
 extern void func_02000b60(int a);
-extern void CARDi_SetTask(void (*cb)(void *));
+extern void CARDi_SetTask(void (*task)(void *));
 extern void CARDi_RequestStreamCommandCore(void *core);
 
 typedef struct {
@@ -32,9 +32,11 @@ typedef struct {
 extern Core gCartridgeState;
 extern Other gOsThreadInfo;
 
-int CARDi_RequestStreamCommand(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8) {
+int CARDi_RequestStreamCommand(int src, int dst, int length, int callback, int arg, int async,
+    int type, int retry, int mode) {
     Core *const p = &gCartridgeState;
     int irq;
+
     func_02000b60(0x02000c1c);
     irq = OS_DisableIrq();
     if (p->flags & 4) {
@@ -43,17 +45,17 @@ int CARDi_RequestStreamCommand(int a0, int a1, int a2, int a3, int a4, int a5, i
         } while (p->flags & 4);
     }
     p->flags |= 4;
-    p->f38 = a3;
-    p->f3c = a4;
+    p->f38 = callback;
+    p->f3c = arg;
     OS_RestoreIrq(irq);
-    p->f1c = a0;
-    p->f20 = a1;
-    p->f24 = a2;
-    p->f2c = a6;
-    p->f30 = a7;
-    p->f34 = a8;
-    if (a5 != 0) {
-        CARDi_SetTask((void (*)(void *))CARDi_RequestStreamCommandCore);
+    p->f1c = src;
+    p->f20 = dst;
+    p->f24 = length;
+    p->f2c = type;
+    p->f30 = retry;
+    p->f34 = mode;
+    if (async != 0) {
+        CARDi_SetTask((void (*)(void *)) CARDi_RequestStreamCommandCore);
         return 1;
     }
     gCartridgeState.f104 = gOsThreadInfo.f4;

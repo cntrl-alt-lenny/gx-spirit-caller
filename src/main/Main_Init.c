@@ -4,41 +4,39 @@
 #include <nitro/rtc.h>
 #include <nitro/pxi.h>
 
+#include "game/main_loop.h"
+
 extern void OS_Init(void);
 extern void OS_InitAlarm(void);
 extern void func_0208c840(void);
 extern void GX_Init(void);
-extern void Touch_Init(void);
 extern void VBlank_StartInterrupt(void);
 extern void FS_Init(int);
-extern unsigned int OS_GetArenaLo(unsigned int);
-extern unsigned int OS_GetArenaHi(unsigned int);
+extern unsigned int OS_GetArenaLo(unsigned int idx);
+extern unsigned int OS_GetArenaHi(unsigned int idx);
 extern void Sound_Start(void);
 extern void Memory_Init(void);
 extern int func_02034a48(void);
 extern void func_020318b8(void);
-extern void func_0203192c(void *);
-extern void func_0203193c(void *);
-extern int Memory_AllocIrqOff(void *);
-extern void Task_InvokeLockedIrq(void *);
-extern int Scene_Run(void);
-extern void Scene_SetFunction(void *);
+extern void func_0203192c(void *fn);
+extern void func_0203193c(void *fn);
+extern void *Memory_AllocIrqOff(int size);
+extern void Task_InvokeLockedIrq(void *block);
 extern void *func_0209bfc8(void);
 extern void Save_Init(void);
-extern int func_0208cc90(void);
 extern void func_02085054(int *);
-extern void func_02093820(void);
-extern void *Save_WasDamaged(void);
+extern int Save_WasDamaged(void);
 extern int ErrorScreen_ShowDamagedSave(void);
-extern char gSharedState[];
 extern int gGxDmaChannel;
-extern int gOsThreadInfo[];
-struct State { int f0; char pad[0x338]; int region; };
-extern struct State data_02103da4;
+extern struct {
+    int unk00;
+    void *thread;
+} gOsThreadInfo;
 extern int data_02186afc;
 extern int data_02103da8;
+
 void Main_Init(void) {
-    MIi_CpuClear16(0, (int)gSharedState, 0xe70);
+    MIi_CpuClear16(0, &gSharedState, sizeof(gSharedState));
     OS_Init();
     OS_InitTick();
     OS_InitAlarm();
@@ -47,9 +45,9 @@ void Main_Init(void) {
     GX_Init();
     PXI_Init();
     RTC_Init();
-    *(unsigned short *)0x04000304 &= ~0x8000;
+    REG_POWCNT1 &= ~LCD_SWAP;
     Touch_Init();
-    data_02103da4.f0 = gOsThreadInfo[1];
+    data_02103da4->thread = gOsThreadInfo.thread;
     VBlank_StartInterrupt();
     FS_Init(2);
     OS_GetArenaLo(4);
@@ -63,17 +61,19 @@ void Main_Init(void) {
     func_0203193c(Task_InvokeLockedIrq);
     Scene_SetFunction(Scene_Run);
     switch (((unsigned char *)func_0209bfc8())[0xf]) {
-    case 'J': data_02103da4.region = 0; break;
-    case 'E': data_02103da4.region = 1; break;
-    case 'P': data_02103da4.region = 2; break;
+    case 'J': data_02103da4->shared.version = 0; break;
+    case 'E': data_02103da4->shared.version = 1; break;
+    case 'P': data_02103da4->shared.version = 2; break;
     }
     Save_Init();
-    *(unsigned short *)0x04000304 = (*(unsigned short *)0x04000304 & 0xfffffdf1) | 0x20e;
-    GX_SetBankForLCDC(0x1ff);
-    MIi_CpuClearFast(0, (void *)0x06800000, 0xa4000);
+    REG_POWCNT1 = (REG_POWCNT1 & 0xfffffdf1) | 0x20e;
+    GX_SetBankForLCDC(VRAM_ALL_BANKS);
+    MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
     func_0208cc90();
     func_02085054(&data_02103da8);
     GX_VBlankIntr(1);
     func_02093820();
-    if (Save_WasDamaged()) ErrorScreen_ShowDamagedSave();
+    if (Save_WasDamaged()) {
+        ErrorScreen_ShowDamagedSave();
+    }
 }

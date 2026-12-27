@@ -1,4 +1,4 @@
-/* data_020ce380: the script that func_ov002_022b5180 opens. */
+/* data_020ce380: the script that Ov002_SetCardTextVisible opens. */
 #include "game/script_player.h"
 
 extern char data_020ce390[];

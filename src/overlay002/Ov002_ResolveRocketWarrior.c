@@ -9,7 +9,8 @@ struct Ov002SlotFull {
 };
 
 extern char data_ov002_022cd42c[];
-extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+        unsigned short value);
 
 int Ov002_ResolveRocketWarrior(struct Ov002Self *self) {
     int f4 = *(int *)(gOv002_Battle + 4);

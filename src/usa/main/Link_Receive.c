@@ -1,13 +1,13 @@
-extern int Wireless_Receive(int a, int b);
-extern int func_020325e0(void);
-extern int func_020348f8(int a, int b);
+extern int Wireless_Receive(int channel, unsigned short *out);
+extern int Link_ReadKind(void);
+extern int func_020348f8(int channel, char *out);
 
-int Link_Receive(int a, int b) {
-    switch (func_020325e0()) {
+int Link_Receive(int channel, void *out) {
+    switch (Link_ReadKind()) {
     case 1:
-        return Wireless_Receive(a, b);
+        return Wireless_Receive(channel, out);
     case 2:
-        return func_020348f8(a, b);
+        return func_020348f8(channel, out);
     }
     return 0;
 }

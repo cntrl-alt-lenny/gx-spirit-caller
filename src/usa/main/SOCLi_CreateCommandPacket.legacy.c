@@ -11,17 +11,17 @@ typedef struct {
     unsigned char field_d;
 } Obj_0206bf94_t;
 
-extern Obj_0206bf94_t *SOCLi_AllocCommandPacket(int a0);
+extern Obj_0206bf94_t *SOCLi_AllocCommandPacket(int wait);
 
-Obj_0206bf94_t *SOCLi_CreateCommandPacket(void *a0, char *a1, int a2) {
-    Obj_0206bf94_t *result = SOCLi_AllocCommandPacket(a2);
+Obj_0206bf94_t *SOCLi_CreateCommandPacket(void *callback, char *socket, int wait) {
+    Obj_0206bf94_t *result = SOCLi_AllocCommandPacket(wait);
     if (result == 0) {
         return result;
     }
-    result->field_0 = a0;
-    result->field_4 = a1;
+    result->field_0 = callback;
+    result->field_4 = socket;
     result->field_8 = 0;
-    result->field_c = *(signed char *)(a1 + 0x73);
-    result->field_d = (unsigned char)a2;
+    result->field_c = *(signed char *)(socket + 0x73);
+    result->field_d = (unsigned char)wait;
     return result;
 }

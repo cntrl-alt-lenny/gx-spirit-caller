@@ -1,32 +1,21 @@
-/* func_ov002_02296fa4: side-selected table lookup (data_ov002_022cf16c
- * row + func_ov002_0220eb00's local[side]) gates two Ov002_CountActiveCardsOf
- * threshold checks (0x1964, 0x1982).
- */
-#include "ov002_core.h"
+#include "game/ov002_ai.h"
 
-extern void func_ov002_0220eb00(void *p, int *out);
-extern int Ov002_CountActiveCardsOf(int a, int b, int c);
+extern void Ov002_ComputeEffectLifePointChanges(void *self, int *out);
+extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 
-typedef struct {
-    unsigned short pad0;
-    unsigned short side : 1;
-} Ov002_02296fa4_Arg;
+int func_ov002_02296fa4(Ov002Effect *effect, int unused) {
+    int lifeChange[2];
+    int opponent;
+    int remainingLife;
 
-int func_ov002_02296fa4(Ov002_02296fa4_Arg *p, int unused1) {
-    int local[2];
-    int inv;
-    int val;
-
-    func_ov002_0220eb00(p, local);
-    inv = 1 - p->side;
-    val = *(int *)(data_ov002_022cf16c + (inv & 1) * 0x868) + local[inv];
-    if (val <= 0) {
+    Ov002_ComputeEffectLifePointChanges(effect, lifeChange);
+    opponent = 1 - effect->player;
+    remainingLife = DUEL.players[opponent & 1].lifePoints + lifeChange[opponent];
+    if (remainingLife <= 0) {
         return 1;
     }
-
-    if (Ov002_CountActiveCardsOf(p->side, 0x1964, -1) != 0) {
+    if (Ov002_CountActiveCardsOf(effect->player, 0x1964, -1) != 0) {
         return 1;
     }
-
-    return Ov002_CountActiveCardsOf(p->side, 0x1982, -1) != 0;
+    return Ov002_CountActiveCardsOf(effect->player, 0x1982, -1) != 0;
 }

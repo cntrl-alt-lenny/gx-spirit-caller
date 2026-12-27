@@ -1,3 +1,5 @@
+#include "game/ov002_command_ids.h"
+
 #include "../game/ov002_duel.h"
 
 struct node { char pad[8]; u16 arr8[5]; u16 f18; };
@@ -9,15 +11,16 @@ struct State { char pad[0x5a8]; int state; int slot; int flag; };
 extern struct State data_ov002_022ce1a8;
 
 extern u16 Ov002_GetTargetSlot(struct node *, int);
-extern int Ov002_IsTargetStillThere(struct Node *, int, int *);
-extern int func_ov002_02257564(int, int, int);
-extern u16 func_ov002_021b38e4(int, int, int);
-extern int func_ov002_021ff2cc(S021ff3bc *, int);
-extern int Ov002_SlotHasEffect(int, int, int);
+extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
+extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
+extern u16 func_ov002_021b38e4(int player, int slot, int requireActive);
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(S021ff3bc *effect, int);
+extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_FindFreeMonsterZone(int);
-extern void func_ov002_0227acc8(int side, void *p, int c, int d);
-extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
-extern void Ov002_QueueCommand(u16, u16, u16, u16);
+extern void func_ov002_0227acc8(int player, void *card, int faceUp, int sourceAndFlags);
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+        unsigned short value);
+extern void Ov002_QueueCommand(u16 command, u16, u16, u16);
 extern void func_ov002_021e2a4c(void);
 extern void func_ov002_021e2b6c(void);
 int Ov002_ResolveCombinationAttack(struct Self *self, int arg) {
@@ -31,11 +34,11 @@ int Ov002_ResolveCombinationAttack(struct Self *self, int arg) {
         func_ov002_021e2a4c();
         return 0x7f;
     case 0x7f:
-        if (func_ov002_02257564((int)self, side, index) != 0) {
+        if (Ov002_EffectStillFitsSlot((int)self, side, index) != 0) {
             pair = func_ov002_021b38e4(side, index, 0);
             side = (u8)pair;
             index = ((int)(u16)pair >> 8) & 0xff;
-            if (func_ov002_021ff2cc((S021ff3bc *)self, arg) != 0) {
+            if (Ov002_CanActivateSpecialSummonWithFreeZone((S021ff3bc *)self, arg) != 0) {
                 data_ov002_022ce1a8.flag = Ov002_SlotHasEffect(side, index, 0xfb6);
                 data_ov002_022ce1a8.slot = Ov002_FindFreeMonsterZone(self->bit0);
                 func_ov002_0227acc8(side, &data_ov002_022cf08c.players[side & 1].slots[index], 1, 0);
@@ -49,7 +52,8 @@ int Ov002_ResolveCombinationAttack(struct Self *self, int arg) {
         return 0x7f;
     case 0x7d:
         if (data_ov002_022cf08c.players[side & 1].slots[index].card.id != 0)
-            Ov002_QueueCommand((u16)((side ? 0x8000 : 0) | 0x1b), (u16)index, 0, 0);
+            Ov002_QueueCommand((u16)((side ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_SET_ATTACK_USED),
+                    (u16)index, 0, 0);
         func_ov002_021e2b6c();
         return 0;
     default: return 0;

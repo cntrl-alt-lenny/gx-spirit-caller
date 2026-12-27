@@ -1,5 +1,5 @@
-extern int SOC_Accept(int, void *);
-extern int Gs_CheckSocketResult(int a0, int a1);
+extern int SOC_Accept(int socket, void *dst);
+extern int Gs_CheckSocketResult(int result, int fallback);
 
 int func_02054cf4(int a, unsigned char *b, int *c) {
     int r;

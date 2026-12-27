@@ -1,7 +1,7 @@
 #include <nitro/os_format.h>
 #include <runtime/string_compare.h>
 
-extern int func_020416f8(void *arg0, const char *arg1, const char *arg2);
+extern int func_020416f8(void *self, const char *arg1, const char *value);
 extern int func_020aaddc(const char *s);
 
 extern char data_020fe7f0[];

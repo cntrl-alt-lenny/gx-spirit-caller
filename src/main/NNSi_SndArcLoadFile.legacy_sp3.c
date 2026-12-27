@@ -1,12 +1,12 @@
 extern int NNS_SndArcGetFileSize(int idx);
-extern int NNS_SndHeapAlloc(int e, int n, int b, int c, int d);
-extern int NNS_SndArcReadFile(int a, int p, int n, int z);
+extern int NNS_SndHeapAlloc(int self, int size, int b, int c, int d);
+extern int NNS_SndArcReadFile(int idx, int dst, int n, int off);
 extern void DC_StoreRange(int p, int n);
 
-int NNSi_SndArcLoadFile(int a0, int a1, int a2, int a3, int a4)
-{
+int NNSi_SndArcLoadFile(int a0, int a1, int a2, int a3, int a4) {
     int n;
     int p;
+
     n = NNS_SndArcGetFileSize(a0);
     if (n == 0) {
         return 0;

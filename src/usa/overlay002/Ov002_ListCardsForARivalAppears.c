@@ -1,3 +1,4 @@
+#include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
 
 struct Slot {
@@ -11,10 +12,10 @@ struct State { char pad[0x48c]; struct Context *context; };
 struct Context { char pad[0xc]; unsigned short value; };
 
 extern struct State data_ov002_022ce1a8;
-extern int Card_IsMonster(int x);
-extern int func_ov002_021c37e4(int player, int index);
+extern int Card_IsMonster(int id);
+extern int func_ov002_021c37e4(int side, int copy);
 extern int func_ov002_021ca360(int arg0, int arg1);
-extern void Ov002_AddToCardList(int player, int kind, int idx);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForARivalAppears(int player, int unused, int idx) {
     int stride = 0x868;
     Ov002Player *base = data_ov002_022cf08c.players;
@@ -27,5 +28,5 @@ void Ov002_ListCardsForARivalAppears(int player, int unused, int idx) {
     if (Card_IsMonster(id) == 0) return;
     if (func_ov002_021c37e4(player, slots[idx].hi * 2 + slots[idx].lo) != data_ov002_022ce1a8.context->value) return;
     if (func_ov002_021ca360(player, id) == 0) return;
-    Ov002_AddToCardList(player, 11, idx);
+    Ov002_AddToCardList(player, HAND, idx);
 }

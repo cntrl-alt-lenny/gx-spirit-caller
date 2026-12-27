@@ -1,6 +1,4 @@
-/* func_020622c8: if self->field_c == 4, run a param-mutating callback
- * pair and mark state 6; otherwise no-op. */
-
+/* A length of -1 includes the terminating zero in the message length. */
 typedef struct {
     char _pad_c[0xc];
     int field_c;   /* +0xc */
@@ -8,14 +6,18 @@ typedef struct {
     int field_14;  /* +0x14 */
 } Obj020622c8;
 
-extern void func_02064db0(int *out1, int *out2);
-extern int func_02062ba4(Obj020622c8 *self, int a, int b);
+extern void func_02064db0(char **str, int *len);
+extern int func_02062ba4(unsigned char *self, void *data, int len);
 
-void func_020622c8(Obj020622c8 *self, int p1, int p2, int p3) {
+void func_020622c8(void *p, char *message, int length) {
+    Obj020622c8 *self = p;
+
     self->field_14 = 0;
-    if (self->field_c != 4) return;
+    if (self->field_c != 4) {
+        return;
+    }
 
-    func_02064db0(&p1, &p2);
-    func_02062ba4(self, p1, p2);
+    func_02064db0(&message, &length);
+    func_02062ba4(p, message, length);
     self->field_c = 6;
 }

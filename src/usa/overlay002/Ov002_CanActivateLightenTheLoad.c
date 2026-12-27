@@ -10,13 +10,13 @@ typedef struct {
 extern int data_ov002_022d008c[];
 extern char data_ov002_022cf098[];
 extern char data_ov002_022cf08c[];
-extern int func_ov002_021ff230(void *, int);
-extern int Ov002_CountActiveCardsOf(int a, int b, int c);
-extern int Ov002_CountListableCards(int a, int b, int c);
+extern int Ov002_CanActivateOncePerTurn(void *effect, int);
+extern int Ov002_CountActiveCardsOf(int player, int id, int except);
+extern int Ov002_CountListableCards(int player, int card, int filter);
 
 int Ov002_CanActivateLightenTheLoad(Obj *self, int arg1) {
     u32 i;
-    if (func_ov002_021ff230(self, arg1) == 0) {
+    if (Ov002_CanActivateOncePerTurn(self, arg1) == 0) {
         return 0;
     }
     if (*(int *)((char *)data_ov002_022d008c + 0xcf8) != 0) {

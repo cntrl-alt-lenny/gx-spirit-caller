@@ -9,12 +9,13 @@ struct Self {
  u32 key:9; u32 flag9:1; u32 pad14:4; u32 flag14:1; u32 rest14:17;
 };
 struct Record { u32 card:13; u32 bit:1; u32 pad:8; u32 value:8; u32 pad2:2; };
-extern int Ov002_FindCard(u32 key);
+extern int Ov002_FindCard(u32 copy);
 extern int Ov002_CountFreeMonsterZones(int arg0);
 extern int Ov002_CanSpecialSummon(int a);
-extern int func_ov002_021c33e4(int a, int b, int c);
-extern void *Ov002_GetCardWord(int player, int kind, int extra);
-extern void func_ov002_0227ac64(int a, struct Record *b, int c, int d, u32 e);
+extern int func_ov002_021c33e4(int player, int gravePlayer, int graveIndex);
+extern void *Ov002_GetCardWord(int player, int area, int index);
+extern void func_ov002_0227ac64(int player, struct Record *card, int faceUp, int position,
+        u32 sourceAndFlags);
 int Ov002_ResolveTimeMachine(struct Self *self) {
  int packed;
  int player, kind, extra;

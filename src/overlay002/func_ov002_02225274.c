@@ -1,22 +1,21 @@
-extern int Ov002_IsTargetStillThere(void *a, int b, int c);
-extern unsigned short Ov002_GetTargetSlot(void *self, int arg1);
-extern int func_ov002_0225764c(void *a0, int a1, int a2);
-extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
+#include "game/ov002_effect_steps.h"
 
-int func_ov002_02225274(unsigned short *a0) {
-    int r;
-    int byte0, byte1;
+extern int Ov002_EffectStillFitsSlot(void *effect, int player, int slot);
 
-    if (Ov002_IsTargetStillThere(a0, 0, 0) == 0) {
+int func_ov002_02225274(Ov002Effect *effect) {
+    int target;
+    int player, slot;
+
+    if (Ov002_IsTargetStillThere(effect, 0, 0) == 0) {
         goto done;
     }
-    r = Ov002_GetTargetSlot(a0, 0);
-    byte0 = r & 0xff;
-    byte1 = ((unsigned short)r >> 8) & 0xff;
-    if (func_ov002_0225764c(a0, byte0, byte1) == 0) {
+    target = Ov002_GetTargetSlot(effect, 0);
+    player = target & 0xff;
+    slot = ((unsigned short)target >> 8) & 0xff;
+    if (Ov002_EffectStillFitsSlot(effect, player, slot) == 0) {
         goto done;
     }
-    Ov002_QueueAddSlotEffect(byte0, byte1, *a0, 3, 0);
+    Ov002_QueueAddSlotEffect(player, slot, effect->id, 3, 0);
 done:
     return 0;
 }

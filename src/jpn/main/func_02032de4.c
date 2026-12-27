@@ -1,20 +1,4 @@
-/* func_02032de4: dispatch with retval + cleanup-on-nonzero (sp1p5 default).
- *
- *     push  {r3, r4, r5, lr}
- *     mov   r5, r1                ; r5 = arg1 (preserve)
- *     ldr   r3, [r0, #0xeb4]      ; r3 = ctx->fn
- *     mov   r0, r5                ; r0 = arg1 (1st arg of fn)
- *     mov   r1, r2                ; r1 = arg2 (2nd arg of fn)
- *     blx   r3                    ; r0 = fn(arg1, arg2)
- *     movs  r4, r0                ; r4 = result; set flags
- *     beq   .L_02032e64
- *     mov   r2, r5                ; r2 = arg1
- *     mov   r1, #0x0
- *     bl    MI_CpuFill8         ; MI_CpuFill8(result, 0, arg1)
- * .L_02032e64:
- *     mov   r0, r4
- *     pop   {r3, r4, r5, pc}
- */
+/* Zero the returned buffer if the callback supplies one. */
 
 typedef void *(*fn_02032e38_t)(void *a, int b);
 

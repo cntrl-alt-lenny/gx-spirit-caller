@@ -16,7 +16,7 @@
 
 extern int func_020aaddc(const char *s);
 extern void func_02094688(const void *src, void *dst, int n);
-extern int func_0205538c(void *a, void *c, char *buf);
+extern int func_0205538c(void *pp, void *c, char *buf);
 extern char data_020ff9d4[];
 extern char data_020ff9dc[];
 extern char data_020ff9e4[];

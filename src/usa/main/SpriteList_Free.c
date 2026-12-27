@@ -1,43 +1,18 @@
-/* SpriteList_Free: 3-way switch (1 → field0, 2 → field4, default → 0)
- * then tail-call Task_InvokeLocked. Each case branches to a shared
- * tail-call setup.
- *
- *     cmp r0, #0x1
- *     beq .L_case1
- *     cmp r0, #0x2
- *     beq .L_case2
- *     b   .L_default
- *  .L_case1:
- *     ldr r0, .L_data
- *     ldr r0, [r0, #0x0]
- *     b   .L_tail
- *  .L_case2:
- *     ldr r0, .L_data
- *     ldr r0, [r0, #0x4]
- *     b   .L_tail
- *  .L_default:
- *     mov r0, #0x0
- *  .L_tail:
- *     ldr ip, .L_Task_InvokeLocked
- *     bx  ip
- *  .L_data:                .word data_02103c8c
- *  .L_Task_InvokeLocked:   .word Task_InvokeLocked
- */
+#include "../game/sprite_list.h"
 
-typedef struct {
-    int f_0;
-    int f_4;
-} state_02005c60_t;
+void SpriteList_Free(int engine) {
+    SpriteQueue *queue;
 
-extern state_02005c60_t data_02103c8c;
-extern void Task_InvokeLocked(int x);
-
-void SpriteList_Free(int kind) {
-    int arg;
-    switch (kind) {
-    case 1: arg = data_02103c8c.f_0; break;
-    case 2: arg = data_02103c8c.f_4; break;
-    default: arg = 0; break;
+    switch (engine) {
+    case ENGINE_MAIN:
+        queue = data_02103c8c[0];
+        break;
+    case ENGINE_SUB:
+        queue = data_02103c8c[1];
+        break;
+    default:
+        queue = 0;
+        break;
     }
-    Task_InvokeLocked(arg);
+    Task_InvokeLocked(queue);
 }

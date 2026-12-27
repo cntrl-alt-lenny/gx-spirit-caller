@@ -16,7 +16,7 @@ struct Ov002F14Id {
 
 extern char gOv002_Battle[];
 extern char data_ov002_022cd34c[];
-extern int Ov002_FindCard(int a);
+extern int Ov002_FindCard(int copy);
 extern int Ov002_DestroySlot(int arg0, int arg1, int arg2);
 
 int func_ov002_02225614(struct Ov002SelfBitKind *self) {

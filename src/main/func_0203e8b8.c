@@ -8,7 +8,7 @@
  * plain duplicate "return 3;" gets if-converted instead of branching).
  * Otherwise bump a saturating signed counter (field_d11, volatile —
  * needs a genuine re-read per C-73, not CSE'd); >=0xd hands off to
- * func_0203e540, otherwise resets field_cb0 and notifies func_0203e3d4. */
+ * func_0203e540, otherwise resets field_cb0 and notifies DwcAp_StartSearch. */
 #include <nitro/os_time.h>
 
 typedef struct {
@@ -19,8 +19,8 @@ typedef struct {
 } Obj0203e8b8;
 
 extern long long _ll_udiv(int lo, int hi, unsigned int c, int d);
-extern int        func_0203e540(void *p, int a1);
-extern void       func_0203e3d4(int a0, int a1, int a2, int a3);
+extern int        func_0203e540(void *p, int state);
+extern void       DwcAp_StartSearch(int a0, int a1, int a2, int a3);
 extern char       data_020bee7c[];
 extern char       data_020bee84[];
 
@@ -34,7 +34,7 @@ int func_0203e8b8(Obj0203e8b8 *obj) {
         return func_0203e540(obj, 3);
     }
     obj->field_cb0 = OS_GetTick();
-    func_0203e3d4((int)data_020bee7c, (int)data_020bee84, obj->field_d11, 0x200000);
+    DwcAp_StartSearch((int)data_020bee7c, (int)data_020bee84, obj->field_d11, 0x200000);
 ret3:
     return 3;
 }

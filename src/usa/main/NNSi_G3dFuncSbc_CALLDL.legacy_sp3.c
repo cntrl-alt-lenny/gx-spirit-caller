@@ -10,12 +10,12 @@ struct Ctx {
     u8 st;
 };
 
-extern void NNS_G3dGeSendDL(u8 *a, int b);
+extern void NNS_G3dGeSendDL(u8 *ptr, int count);
 
-void NNSi_G3dFuncSbc_CALLDL(Ctx *c)
-{
+void NNSi_G3dFuncSbc_CALLDL(Ctx *c) {
     int st;
     int m;
+
     if (c->cb != 0) {
         st = c->st;
     } else {

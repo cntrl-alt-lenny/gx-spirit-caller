@@ -1,6 +1,5 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
-
 typedef struct {
     unsigned char *p;
     signed char bits;
@@ -17,16 +16,14 @@ typedef struct {
 
 extern int NNSi_G2dBitReaderRead(BitReader *s, int n);
 
-static inline void BitReader_Init(BitReader *r, u8 *src)
-{
+static inline void BitReader_Init(BitReader *r, u8 *src) {
     r->p = src;
     r->bits = 0;
     r->cur = 0;
 }
 
 /* Draw one 8x8 tile's worth of a packed glyph into a 4bpp or 8bpp tile. */
-void LetterChar(Args *a)
-{
+void LetterChar(Args *a) {
     int x = a->x;
     int y = a->y;
     u32 left, right;
@@ -66,6 +63,7 @@ void LetterChar(Args *a)
             NNSi_G2dBitReaderRead(&reader, offset % 8);
             for (pos = left; pos < right; pos += 4) {
                 u32 value = NNSi_G2dBitReaderRead(&reader, bits);
+
                 if (value != 0) {
                     word = (word & ~(0xf << pos)) | ((base4 + value) << pos);
                 }
@@ -88,11 +86,13 @@ void LetterChar(Args *a)
             NNSi_G2dBitReaderRead(&reader, offset % 8);
             for (shift = left; shift < right; shift += 8) {
                 u32 value = NNSi_G2dBitReaderRead(&reader, bits);
+
                 if (value != 0) {
                     if (shift < 32) {
                         lo = (lo & ~(0xff << shift)) | ((base + value) << shift);
                     } else {
                         u32 s = shift - 32;
+
                         hi = (hi & ~(0xff << s)) | ((base + value) << s);
                     }
                 }

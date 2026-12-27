@@ -10,10 +10,10 @@ typedef struct {
     int x134;
 } Entry;
 
-extern void Gpi_SetErrorString(void *p, char *msg);
+extern void Gpi_SetErrorString(void *context, char *message);
 extern int func_0205fa50(void *pp, Entry **out, int id);
 extern int func_0205f9bc(void *pp, Entry *e, int a, int b, int c);
-extern void Gpi_CopyString(char *dst, char *src, int n);
+extern void Gpi_CopyString(char *dst, char *src, int capacity);
 extern char *func_02055224(char *str);
 extern char data_02100ff4[];
 

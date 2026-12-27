@@ -1,9 +1,10 @@
+#include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
 
-extern int Card_IsMonster(int x);
-extern int Card_IsDestinyHero(int a0);
-extern int func_ov002_021c33e4(int player, int side, int index);
-extern void Ov002_AddToCardList(int player, int kind, int index);
+extern int Card_IsMonster(int id);
+extern int Card_IsDestinyHero(int id);
+extern int func_ov002_021c33e4(int player, int gravePlayer, int graveIndex);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
 void Ov002_ListCardsForDestinyMirage(int player, int unused1, int unused2) {
     unsigned int i;
@@ -21,8 +22,8 @@ void Ov002_ListCardsForDestinyMirage(int player, int unused1, int unused2) {
         base = &data_ov002_022cf16c.players[side];
         do {
             int id = row->id;
-            if (Card_IsMonster(id) != 0 && Card_IsDestinyHero(id) != 0 && row->unk20 == 0 && row->unk19 != 0 && func_ov002_021c33e4(player, player, i) != 0) {
-                Ov002_AddToCardList(player, 14, i);
+            if (Card_IsMonster(id) != 0 && Card_IsDestinyHero(id) != 0 && row->fromEarlierTurn == 0 && row->destroyed != 0 && func_ov002_021c33e4(player, player, i) != 0) {
+                Ov002_AddToCardList(player, GRAVE, i);
             }
             i++;
             row++;
@@ -37,8 +38,8 @@ void Ov002_ListCardsForDestinyMirage(int player, int unused1, int unused2) {
         row2 = base2->grave;
         do {
             int id = row2->id;
-            if (Card_IsMonster(id) != 0 && Card_IsDestinyHero(id) != 0 && row2->unk20 == 0 && row2->unk19 != 0 && func_ov002_021c33e4(player, other, j) != 0) {
-                Ov002_AddToCardList(other, 14, j);
+            if (Card_IsMonster(id) != 0 && Card_IsDestinyHero(id) != 0 && row2->fromEarlierTurn == 0 && row2->destroyed != 0 && func_ov002_021c33e4(player, other, j) != 0) {
+                Ov002_AddToCardList(other, GRAVE, j);
             }
             j++;
             row2++;

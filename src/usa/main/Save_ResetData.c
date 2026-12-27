@@ -1,48 +1,45 @@
-#include <nitro/mi.h>
+#include "../game/save_io.h"
 
 extern void SysWork_Init(void);
-extern int Save_GetConsoleLanguage(void);
 extern void Save_SetOwnerName(void);
 extern void Save_SetStarterDeck(void);
 extern void Mail_ResetOpen(void);
-extern void Mail_SendSpecial(int mode);
-extern void func_02007f1c(void);
+extern void Mail_SendSpecial(int index);
+extern void Save_ResetFlags(void);
 
-extern char gSave[];
-extern char gSaveState[];
-extern char data_02105e5c[];
-
-typedef struct {
-    char pad_0[0x62];
-    short field_62;
-    char pad_64[0x68 - 0x64];
-    short field_68;
-} T0210593c;
-
-extern T0210593c data_0210585c;
+/* These labels address parts of gSave from different bases. */
+extern struct {
+    char pad00[0x62];
+    short level;
+    char pad64[4];
+    short wifiLevel;
+} data_0210585c;
+extern struct {
+    char pad00[0x858];
+    int shopDay;
+} data_02105e5c;
 
 void Save_ResetData(void) {
-    unsigned int v;
+    unsigned int language;
 
-    MI_CpuFill8(gSave, 0, 0x1b0c);
+    MI_CpuFill8(&gSave, 0, SAVE_BYTES);
     SysWork_Init();
 
-    data_0210585c.field_62 = 1;
-    data_0210585c.field_68 = 1;
-    *(int *)(gSaveState + 0xa70) = 500;
+    data_0210585c.level = 1;
+    data_0210585c.wifiLevel = 1;
+    gSaveState.data.points = 500;
 
-    v = Save_GetConsoleLanguage();
-    *(unsigned int *)(gSaveState + 0x14) =
-        (*(unsigned int *)(gSaveState + 0x14) & ~7) | (v & 7);
+    language = Save_GetConsoleLanguage();
+    gSaveState.data.language = language;
 
     Save_SetOwnerName();
 
-    *(int *)(data_02105e5c + 0x858) = -1;
+    data_02105e5c.shopDay = -1;
 
     Save_SetStarterDeck();
     Mail_ResetOpen();
     Mail_SendSpecial(2);
     Mail_SendSpecial(1);
     Mail_SendSpecial(0);
-    func_02007f1c();
+    Save_ResetFlags();
 }

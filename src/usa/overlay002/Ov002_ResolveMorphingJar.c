@@ -11,7 +11,7 @@ struct State { char pad[0x5a8]; int mode; };
 extern struct State data_ov002_022ce1a8;
 
 extern void Ov002_DiscardHandCard(int side, int arg1, int arg2);
-extern int Ov002_DrawCards(int a, int b);
+extern int Ov002_DrawCards(int player, int count);
 extern void func_ov002_021e2a4c(void);
 extern void func_ov002_021e2b6c(void);
 int Ov002_ResolveMorphingJar(Obj *self) {

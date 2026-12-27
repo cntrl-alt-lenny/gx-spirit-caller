@@ -7,10 +7,10 @@ extern int data_ov002_022cd664[];
 extern struct { char pad[0xd44]; int result; } data_ov002_022d008c;
 extern struct { char pad[0xb2]; u16 flag; } data_ov002_022d0d8c;
 extern struct { int f0; int f4; char pad[0x14]; int f1c; int f20; } gOv002_Battle;
-extern int func_ov002_0220b168(struct Obj *obj, int arg1);
-extern unsigned int Ov002_Random(unsigned int x);
-extern int func_ov002_021ae584(int x);
-extern void func_ov002_0226b13c(int arg0, int arg1, int arg2, int arg3);
+extern int Ov002_CanActivateOnAttackOfFaceUpDefender(struct Obj *obj, int arg1);
+extern unsigned int Ov002_Random(unsigned int upperBound);
+extern int Ov002_AskForCoinChoice(int text);
+extern void Ov002_RequestCoinToss(int player, int slot, int count, int prediction);
 extern int Ov002_TryChangePosition(struct Ov002Self *self, int player, int idx, int arg3, int arg4);
 extern int Ov002_GetSlotAttack(int a, int b);
 extern int Ov002_GetSlotDefense(int a, int b);
@@ -19,15 +19,15 @@ int Ov002_ResolvePrepareToStrikeBack(struct Obj *self, int arg1) {
  int amount;
  switch (data_ov002_022ce1a8.state) {
  case 0x80:
-  if (!func_ov002_0220b168(self, arg1)) return 0;
+  if (!Ov002_CanActivateOnAttackOfFaceUpDefender(self, arg1)) return 0;
   if (data_ov002_022cd664[self->side] == 1) {
    data_ov002_022d008c.result = Ov002_Random(2);
   } else {
-   func_ov002_021ae584(0x38);
+   Ov002_AskForCoinChoice(0x38);
   }
   return 0x7f;
  case 0x7f:
-  func_ov002_0226b13c(self->side, self->slot, 1, data_ov002_022d008c.result);
+  Ov002_RequestCoinToss(self->side, self->slot, 1, data_ov002_022d008c.result);
   return 0x7e;
  case 0x7e:
   if (data_ov002_022d0d8c.flag) {

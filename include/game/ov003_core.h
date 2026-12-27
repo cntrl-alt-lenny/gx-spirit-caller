@@ -238,8 +238,8 @@ extern int Link_GetKind(void);                     /* LINK_... */
 extern int Link_GetSignalStrength(void);                     /* the strength of the signal */
 extern int Link_IsConnected(void);                     /* is it still connected? */
 extern int Link_IsHost(void);                     /* is this console the first one? */
-extern int Link_Send(int channel, void *message, int size);     /* sends */
-extern int Link_Receive(int channel, void *message);               /* receives */
+extern int Link_Send(int channel, void *data, int size);     /* sends */
+extern int Link_Receive(int channel, void *out);               /* receives */
 
 /* Random numbers: where they start, and the next one. */
 extern void func_020a9950(u32 seed);
@@ -247,11 +247,11 @@ extern int func_020a991c(void);
 
 extern void func_0207fce8(CellAnimation *sprite);   /* starts its animation again */
 extern int CellAnimation_IsPlaying(CellAnimation *sprite);    /* does it still play? */
-extern int Duelist_IsSpirit(int duelist);              /* is it a spirit? */
+extern int Duelist_IsSpirit(int id);              /* is it a spirit? */
 extern int Duelist_GetStars(int duelist);              /* the number of stars, from 1 */
-extern int Deck_LevelToStars(int strength);             /* the same for a strength */
-extern int Deck_FindByName(char *deck);               /* the number of a deck */
-extern u32 Deck_GetLevel(int deck);                 /* its strength */
+extern int Deck_LevelToStars(int level);             /* the same for a strength */
+extern int Deck_FindByName(char *name);               /* the number of a deck */
+extern u32 Deck_GetLevel(int index);                 /* its strength */
 
 /* Texts of the game. */
 enum {

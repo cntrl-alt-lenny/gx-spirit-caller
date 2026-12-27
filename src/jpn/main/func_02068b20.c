@@ -1,5 +1,5 @@
 /* push {r4, lr}; ldr r4, [r0]
- *   ldr r0, [r4, #24]; bl func_02054610
+ *   ldr r0, [r4, #24]; bl GsHash_FreeTable
  *   mov r1, #0; mov r0, r4; str r1, [r4, #24]
  *   bl GsMem_Free; pop
  */
@@ -9,12 +9,12 @@ struct F02068b94_X {
     int f24;
 };
 
-extern void func_02054610(int x);
-extern void GsMem_Free(struct F02068b94_X *p);
+extern void GsHash_FreeTable(int self);
+extern void GsMem_Free(struct F02068b94_X *block);
 
 void func_02068b20(struct F02068b94_X **pp) {
     struct F02068b94_X *p = *pp;
-    func_02054610(p->f24);
+    GsHash_FreeTable(p->f24);
     p->f24 = 0;
     GsMem_Free(p);
 }

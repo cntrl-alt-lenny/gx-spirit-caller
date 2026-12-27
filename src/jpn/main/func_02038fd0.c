@@ -5,10 +5,10 @@ typedef unsigned char u8;
 struct Entry { int a,b,c,size,e; u32 key; int offset; u8 refs,state,type,mode; };
 struct File { u8 pad[8]; int end; u8 padc[0x2c]; u32 count; int offsets[2]; };
 extern int SND_GetWaveDataAddress(char *arr, int idx);
-extern void *func_0203a7fc(int a0);
-extern int func_02038c34(int heap, int size, int alignment);
-extern int func_02038e08(void *ctx, u32 key, void *dst, int size, int start, int offset);
-extern int data_0219b250;
+extern void *Sound_FindArchiveBlock(int a0);
+extern void *func_02038c34(void *heap, int size, int alignment);
+extern int func_02038e08(void *pos, u32 id, void *dst, int size, int off, int base);
+extern void *data_0219b250;
 extern char data_0219c3b4;
 extern unsigned short data_0219c3a0;
 struct Entry *func_02038fd0(struct File *file, u32 id, u32 index, u32 flags) {
@@ -35,14 +35,14 @@ struct Entry *func_02038fd0(struct File *file, u32 id, u32 index, u32 flags) {
         entry = (struct Entry *)(ptr - 0x20);
         entry->refs++;
     } else {
-        entry = func_0203a7fc(key);
+        entry = Sound_FindArchiveBlock(key);
         if (entry) {
             entry->refs++;
         } else {
             row = (struct File *)((u32 *)file + (file->count + index));
             offset = row->offsets[0];
             size = ((index < file->count - 1) ? row->offsets[1] : file->end) - offset;
-            entry = (struct Entry *)func_02038c34(data_0219b250, size + 0x20, direction << 5);
+            entry = func_02038c34(data_0219b250, size + 0x20, direction << 5);
             if (!entry) return 0;
             entry->key = key;
             entry->c = 0;

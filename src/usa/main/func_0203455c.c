@@ -13,7 +13,7 @@
  * exact same bytes — both parse to this idiom.
  */
 
-extern void Task_InvokeLocked(void *p);
+extern void Task_InvokeLocked(void *block);
 
 void func_0203455c(void *p) {
     if (p == 0) return;

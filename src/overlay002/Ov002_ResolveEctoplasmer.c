@@ -8,19 +8,19 @@ typedef struct Card {
 } Card;
 extern char data_ov002_022ce288[];
 
-extern int Card_GetAttack(int unused0);
+extern int Card_GetAttack(int id);
 extern int func_ov002_021c1e44(Card021c1e44 *a0, int a1, int a2);
 extern int Ov002_TributeSlot(int a, int b, int c);
 extern int Ov002_DealEffectDamage(Card *card, int side, int amount);
-extern int Ov002_CountFittingSlots(void *self);
-extern void func_ov002_0226b034(int arg0, int arg1, int arg2);
+extern int Ov002_CountFittingSlots(void *effect);
+extern void Ov002_RequestChooseEffectTarget(int player, int effectId, int value);
 int Ov002_ResolveEctoplasmer(Card *self) {
  int player, slot, amount;
  int pair;
  switch (*(int *)(data_ov002_022ce288 + 0x5a8)) {
  case 0x80:
   if (Ov002_CountFittingSlots(self) == 0) return 0;
-  func_ov002_0226b034(data_ov002_022cf16c.turnPlayer, self->id, self->side);
+  Ov002_RequestChooseEffectTarget(data_ov002_022cf16c.turnPlayer, self->id, self->side);
   return 0x7f;
  case 0x7f:
   pair = data_ov002_022cf16c.replyValues[0];

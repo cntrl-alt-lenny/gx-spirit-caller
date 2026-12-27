@@ -1,4 +1,3 @@
-/* JPN: the session flags are at 0xeac, eight bytes earlier than in EUR. */
 #include "ov004_wifi_task.h"
 
 /* Waits until the library has brought the friends up to date. */

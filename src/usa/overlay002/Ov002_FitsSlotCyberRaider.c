@@ -8,10 +8,11 @@ typedef struct {
     unsigned short kind;
 } Header;
 
-extern int func_ov002_021c1e10(void *a0, int a1, int a2);
-extern int func_ov002_021b32d0(int a1, int a2, int player, int slot);
-extern int func_ov002_021b39e0(int a1, int a2, int player, int slot);
-extern int func_ov002_021ef32c(int unused0, int a1, int a2);
+extern int func_ov002_021c1e10(void *card, int side, int slot);
+extern int Ov002_HasAttachmentFromSlot(int sourcePlayer, int sourceSlot, int player,
+        int targetSlot);
+extern int Ov002_CanRetargetEquip(int player, int slot, int targetPlayer, int targetSlot);
+extern int Ov002_FitsSlotCardAttachedToMonster(int unused0, int a1, int a2);
 int Ov002_FitsSlotCyberRaider(Header *a0, int a1, int a2) {
     int player;
     int slot;
@@ -24,12 +25,12 @@ int Ov002_FitsSlotCyberRaider(Header *a0, int a1, int a2) {
             p = data_ov002_022cf08c.players[player & 1].slots;
             for (slot = 0; slot <= 4; slot++, p++) {
                 if (p->card.id != 0) {
-                    if (func_ov002_021b32d0(a1, a2, player, slot) != 0) {
+                    if (Ov002_HasAttachmentFromSlot(a1, a2, player, slot) != 0) {
 
                         if (player == a0->flags.side && (int)a0->flags.slot == slot) {
                         } else
                         {
-                            if (func_ov002_021b39e0(a1, a2, a0->flags.side, ((Header *)a0)->flags.slot) != 0) return 1;
+                            if (Ov002_CanRetargetEquip(a1, a2, a0->flags.side, ((Header *)a0)->flags.slot) != 0) return 1;
                         }
                         return 0;
                     }
@@ -37,7 +38,7 @@ int Ov002_FitsSlotCyberRaider(Header *a0, int a1, int a2) {
             }
         }
     } else {
-        return func_ov002_021ef32c((int)a0, a1, a2);
+        return Ov002_FitsSlotCardAttachedToMonster((int)a0, a1, a2);
     }
     return 0;
 }

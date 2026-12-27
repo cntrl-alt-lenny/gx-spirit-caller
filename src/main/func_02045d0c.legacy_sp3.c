@@ -1,7 +1,7 @@
 /* func_02045d0c: a connection to another console was closed.
  *
  * mode is volatile: the original reads it again for each test (so also func_02046254,
- * func_02046a5c, func_02046ae0 and func_0204717c). */
+ * func_02046a5c, func_02046ae0 and Dwc_UpdateSession). */
 typedef struct Obj {
     char pad0[0x40];
     int field_40;
@@ -35,21 +35,21 @@ extern Context *gDwcControl;
 extern int data_0219daf4[];
 extern char data_020ff908[];
 
-extern void func_0204525c(int, int);
-extern int func_02046694(int);
-extern void func_020466f4(int);
-extern int func_02049038(int, char *, char *);
-extern int func_02049120(int);
+extern void Dwc_SetError(int, int);
+extern int func_02046694(int code);
+extern void Dwc_SetSessionState(int);
+extern int DwcFriends_SetPresence(int id, char *, char *);
+extern int DwcFriends_FindFriendIndex(int key);
 extern int func_0204f778(int);
 extern int func_0204f820(void);
-extern int func_0204fa7c(int, int);
-extern int func_0204fc9c(void *);
-extern int func_0204fcc0(void *a, int b, int unused2);
+extern int func_0204fa7c(int index, int count);
+extern int func_0204fc9c(void *self);
+extern int func_0204fcc0(int a, int b, int unused2);
 extern void func_0205000c(void);
-extern void func_02052398(int);
-extern int func_02062498(Obj *);
-extern void func_02065e40(void);
-extern void func_020673dc(Mgr *);
+extern void func_02052398(int idx);
+extern unsigned char *func_02062498(Obj *);
+extern void GsNat_FreeNegotiations(void);
+extern void GsReport_ReportStateChange(Mgr *);
 
 void func_02045d0c(Obj *obj, int reason) {
     int index;
@@ -78,7 +78,7 @@ void func_02045d0c(Obj *obj, int reason) {
         break;
     }
     if (action == 0) {
-        record = (unsigned char *)func_02062498(obj);
+        record = func_02062498(obj);
         if (!record) return;
         index = record[1];
         enabled = 1;
@@ -100,9 +100,9 @@ void func_02045d0c(Obj *obj, int reason) {
         func_0204fc9c((void *)entry);
         return;
     }
-    if (func_0204fcc0((void *)action, code, entry)) return;
+    if (func_0204fcc0(action, code, entry)) return;
     if (action != 0) {
-        func_0204525c(action, code);
+        Dwc_SetError(action, code);
         return;
     }
     if (gDwcControl->unk2d == 0 && (gDwcControl->mode == 2 || gDwcControl->mode == 3)) {
@@ -115,26 +115,26 @@ void func_02045d0c(Obj *obj, int reason) {
     }
     if (gDwcControl->mode == 2) {
         if (gDwcControl->unk2d == 0) func_0204f820();
-        else if (gDwcControl->count == 0) func_02049038(1, data_020ff908, 0);
+        else if (gDwcControl->count == 0) DwcFriends_SetPresence(1, data_020ff908, 0);
     } else if (gDwcControl->count == 0) {
-        func_02049038(1, data_020ff908, 0);
+        DwcFriends_SetPresence(1, data_020ff908, 0);
     }
     if (gDwcControl->mode == 0 || gDwcControl->mode == 1) {
         gDwcControl->saved = gDwcControl->remaining;
-        func_020673dc(gDwcControl->manager);
+        GsReport_ReportStateChange(gDwcControl->manager);
     }
     context = gDwcControl;
     if (context->callback != 0 && enabled != 0) {
         int result, arg;
 
         enabled = reason == 0 ? 1 : 0;
-        result = func_02049120(entry);
+        result = DwcFriends_FindFriendIndex(entry);
         arg = context->callbackArg;
         gDwcControl->callback(action, enabled, special, index, result, arg);
     }
     if (gDwcControl->unk2d == 0 && gDwcControl->mode == 2) return;
     if (gDwcControl->count != 0) return;
-    func_02065e40();
+    GsNat_FreeNegotiations();
     func_0205000c();
-    func_020466f4(3);
+    Dwc_SetSessionState(3);
 }

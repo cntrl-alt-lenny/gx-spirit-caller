@@ -5,7 +5,7 @@
 
 extern void func_02094688(void *dst, void *src, int n);
 extern int func_0203c814(int a0);
-extern int func_0203ed80(void *a0);
+extern int DwcAp_ReadIpv4Address(void *a0);
 extern int func_0203ed2c(int a0);
 
 extern unsigned char data_020bec8c[0x58];
@@ -63,11 +63,11 @@ void func_0203edd4(struct S0203edd4_A0 *a0, struct S0203edd4_A1 *a1, struct S020
 
     if (entry->f_c0 != 0) {
         a2->f_c = 0;
-        a2->f_10 = func_0203ed80(&entry->f_c0);
+        a2->f_10 = DwcAp_ReadIpv4Address(&entry->f_c0);
         a2->f_14 = func_0203ed2c(entry->f_d0);
-        a2->f_18 = func_0203ed80(&entry->f_c4);
-        a2->f_1c = func_0203ed80(&entry->f_c8);
-        a2->f_20 = func_0203ed80(&entry->f_cc);
+        a2->f_18 = DwcAp_ReadIpv4Address(&entry->f_c4);
+        a2->f_1c = DwcAp_ReadIpv4Address(&entry->f_c8);
+        a2->f_20 = DwcAp_ReadIpv4Address(&entry->f_cc);
     } else {
         a2->f_c = 1;
         a2->f_10 = 0;

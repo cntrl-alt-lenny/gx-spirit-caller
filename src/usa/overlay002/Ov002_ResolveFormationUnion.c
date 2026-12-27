@@ -9,18 +9,20 @@ struct Player { int pad, side; };
 extern struct State data_ov002_022ce1a8;
 extern struct Player data_ov002_022cd65c;
 
-extern void func_ov002_021b0b24(int self, int arg1);
-extern int Ov002_SlotHasEffect(int arg0, int arg1, int arg2);
+extern void Ov002_AddToDuelRecord(int id, int amount);
+extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_FindFreeMonsterZone(int arg0);
 extern int Ov002_FindFreeSpellZone(int self);
 extern int Ov002_CanSpecialSummon(int a);
-extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
-extern void Ov002_QueueLinkSlots(int, int, int, int);
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+        unsigned short value);
+extern void Ov002_QueueLinkSlots(int flag, int, int, int mode);
 extern int func_ov002_021dec64(int arg0, int arg1, int arg2, int arg3, int arg4);
 extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
 extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
-extern int func_ov002_02257564(int arg0, int arg1, int arg2);
-extern void func_ov002_0227ab74(int a, Ov002CardWord *b, int c, int d, unsigned e);
+extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
+extern void func_ov002_0227ab74(int player, Ov002CardWord *card, int faceUp, int position,
+        unsigned sourceAndFlags);
 int Ov002_ResolveFormationUnion(struct Self *self) {
     int pair, a, b, c, d;
     switch (data_ov002_022ce1a8.state) {
@@ -37,15 +39,15 @@ int Ov002_ResolveFormationUnion(struct Self *self) {
                 c = (u8)pair;
                 d = ((int)(u16)pair >> 8) & 0xff;
                 self->mode = 1;
-                if (func_ov002_02257564((int)self, a, b) == 0) return 0;
+                if (Ov002_EffectStillFitsSlot((int)self, a, b) == 0) return 0;
                 self->mode = 3;
-                if (func_ov002_02257564((int)self, c, d) == 0) return 0;
+                if (Ov002_EffectStillFitsSlot((int)self, c, d) == 0) return 0;
                 data_ov002_022ce1a8.flag = Ov002_SlotHasEffect(a, b, 0xfb6);
                 data_ov002_022ce1a8.slot = Ov002_FindFreeSpellZone(self->side);
                 if (data_ov002_022ce1a8.slot >= 0) {
                     func_ov002_021dec64((int)self, a, b, a, data_ov002_022ce1a8.slot);
                     Ov002_QueueLinkSlots(self->side, (u16)((u8)a | ((u8)data_ov002_022ce1a8.slot << 8)), (u16)((u8)c | ((u8)d << 8)), 11);
-                    if (self->side == data_ov002_022cd65c.side) func_ov002_021b0b24(0x30, 1);
+                    if (self->side == data_ov002_022cd65c.side) Ov002_AddToDuelRecord(0x30, 1);
                     return 0x7f;
                 }
             }
@@ -55,7 +57,7 @@ int Ov002_ResolveFormationUnion(struct Self *self) {
                 pair = Ov002_GetTargetSlot((struct node *)self, 0);
                 a = (u8)pair;
                 b = ((int)(u16)pair >> 8) & 0xff;
-                if (func_ov002_02257564((int)self, a, b) != 0) {
+                if (Ov002_EffectStillFitsSlot((int)self, a, b) != 0) {
                     data_ov002_022ce1a8.flag = Ov002_SlotHasEffect(a, b, 0xfb6);
                     data_ov002_022ce1a8.slot = Ov002_FindFreeMonsterZone(self->side);
                     if (data_ov002_022ce1a8.slot >= 0 && Ov002_CanSpecialSummon(self->side) != 0) {

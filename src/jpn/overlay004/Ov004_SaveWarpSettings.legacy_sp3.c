@@ -1,6 +1,6 @@
 #include "ov004_wifi.h"
 
-extern int Ov004_GetWarpSettings(WarpSettings *settings);
+extern int Ov004_GetWarpSettings(WarpSettings *out);
 
 void Ov004_SaveWarpSettings(void) {
     WarpSettings settings;

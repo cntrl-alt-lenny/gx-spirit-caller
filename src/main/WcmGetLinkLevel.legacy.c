@@ -1,8 +1,3 @@
-/* WcmGetLinkLevel: threshold ladder (class B) returning 0/1/2/3 by unsigned
- * thresholds of WCMi_GetRssiAverage(). cmp/movcs/bcs cascade == if/else-if with
- * UNSIGNED compares (>=). Style A epilogue with sub-sp, push {lr} ->
- * `.legacy.c` (mwcc 1.2/sp2p3). Default 0 then conditional moves. */
-
 extern unsigned int WCMi_GetRssiAverage(void);
 
 int WcmGetLinkLevel(void) {

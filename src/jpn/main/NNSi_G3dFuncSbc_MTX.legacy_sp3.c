@@ -13,8 +13,7 @@ struct Obj {
     u8 state;
 };
 
-void NNSi_G3dFuncSbc_MTX(struct Obj *o)
-{
+void NNSi_G3dFuncSbc_MTX(struct Obj *o) {
     if (!(o->flags & 0x200) && (o->flags & 1)) {
         u8 st;
         int busy;

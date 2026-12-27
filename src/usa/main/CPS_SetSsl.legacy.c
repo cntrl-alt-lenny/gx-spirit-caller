@@ -2,9 +2,13 @@
  * Legacy 1.2/sp2p3 (predicated store). */
 extern char gOsThreadInfo[];
 extern void func_02000b60(void *);
-void CPS_SetSsl(int a0){
+
+void CPS_SetSsl(int enabled) {
     char *q;
+
     func_02000b60((void *)0x02000c04);
     q = *(char **)(*(char **)(gOsThreadInfo + 4) + 0xa4);
-    if (q) *(char *)(q + 9) = (char)a0;
+    if (q) {
+        *(char *)(q + 9) = (char)enabled;
+    }
 }

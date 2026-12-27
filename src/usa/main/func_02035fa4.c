@@ -1,5 +1,5 @@
 extern unsigned char gSound[];
-extern void func_02037c04(int a, int b, int c);
+extern void func_02037c04(int index, int target, int frames);
 extern void func_0203ab4c(int a);
 
 struct CardDef_02035ff4 {

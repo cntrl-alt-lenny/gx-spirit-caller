@@ -6,10 +6,15 @@ extern IrqCallback OSi_IrqCallbackTable[];
 IrqCallback OS_GetIrqFunction(unsigned int mask) {
     int index = 0;
     IrqCallback *entry = OSi_IrqCallbackTable;
+
     do {
         if (mask & 1) {
-            if (index >= 8 && index <= 11) return data_021a6274[index - 8].callback;
-            if (index >= 3 && index <= 6) return data_021a6274[index + 1].callback;
+            if (index >= 8 && index <= 11) {
+                return data_021a6274[index - 8].callback;
+            }
+            if (index >= 3 && index <= 6) {
+                return data_021a6274[index + 1].callback;
+            }
             return *entry;
         }
         index++;

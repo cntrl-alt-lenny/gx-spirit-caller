@@ -1,9 +1,6 @@
-/* func_0202b46c: thunk — tail-call `Card_HasSameName(0xfe4, arg)`. Sibling
- * of func_0202b43c (0xfa7); identical 4-insn + 2-pool-word shape.
- */
+/* Name comparison used by the linked-card table. */
+extern int Card_HasSameName(int first, int second);
 
-extern int Card_HasSameName(int id, int arg);
-
-int func_0202b46c(int arg) {
-    return Card_HasSameName(0xfe4, arg);
+int func_0202b46c(int card) {
+    return Card_HasSameName(0xfe4, card);
 }

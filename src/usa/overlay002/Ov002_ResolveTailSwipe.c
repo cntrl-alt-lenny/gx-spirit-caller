@@ -9,15 +9,15 @@ extern struct State data_ov002_022ce1a8;
 extern int data_ov002_022cd664[];
 extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
 extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
-extern int func_ov002_02257564(int arg0, int arg1, int arg2);
+extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
 extern int Ov002_GetSlotLevel(int player, int slot);
-extern int Ov002_CountSlotsWhere(void *self, int (*fn)());
-extern int func_ov002_021e7494(void *arg0, int arg1, int arg2);
-extern void func_ov002_021ae320(int a, int b);
-extern int Ov002_AskYesNo(int x);
-extern void Ov002_StartSlotSelection(int arg0, int arg1, int arg2);
+extern int Ov002_CountSlotsWhere(void *effect, int (*test)());
+extern int Ov002_EffectFitsUnmarkedSlot(void *effect, int player, int slot);
+extern void Ov002_ShowPrompt(int player, int text);
+extern int Ov002_AskYesNo(int text);
+extern void Ov002_StartSlotSelection(int player, int selectionCard, int filter);
 extern int Ov002_IsTargetPicked(void);
-extern void func_ov002_021d864c(int arg0, int arg1);
+extern void func_ov002_021d864c(int player, int area);
 extern int Ov002_ReturnSlotsToHand(int a, int b);
 int Ov002_ResolveTailSwipe(struct Self *self) {
     switch (data_ov002_022ce1a8.step) {
@@ -30,7 +30,7 @@ int Ov002_ResolveTailSwipe(struct Self *self) {
             a = result & 0xff;
             half = (unsigned short)result;
             b = (half >> 8) & 0xff;
-            if (func_ov002_02257564((int)self, a, b) != 0) {
+            if (Ov002_EffectStillFitsSlot((int)self, a, b) != 0) {
                 self->masks[1] = 0;
                 self->masks[0] = 0;
                 self->value = Ov002_GetSlotLevel(a, b);
@@ -41,9 +41,9 @@ int Ov002_ResolveTailSwipe(struct Self *self) {
         return 0;
     }
     case 0x7f:
-        if (Ov002_CountSlotsWhere(self, func_ov002_021e7494) == 0) return 0x7c;
+        if (Ov002_CountSlotsWhere(self, Ov002_EffectFitsUnmarkedSlot) == 0) return 0x7c;
         if (data_ov002_022ce1a8.count == 0) {
-            func_ov002_021ae320(self->player, 0x61);
+            Ov002_ShowPrompt(self->player, 0x61);
             data_ov002_022cf08c.dialogResult = 1;
         } else {
             if (data_ov002_022cd664[self->player] == 1) data_ov002_022cf08c.dialogResult = 1;
@@ -52,7 +52,7 @@ int Ov002_ResolveTailSwipe(struct Self *self) {
         return 0x7e;
     case 0x7e:
         if (data_ov002_022cf08c.dialogResult == 0) return 0x7c;
-        Ov002_StartSlotSelection(self->player, self->id, (int)func_ov002_021e7494);
+        Ov002_StartSlotSelection(self->player, self->id, (int)Ov002_EffectFitsUnmarkedSlot);
         return 0x7d;
     case 0x7d:
         if (Ov002_IsTargetPicked() != 0) {

@@ -1,7 +1,7 @@
 #include "../game/match_record.h"
 
 extern void func_0204ea5c(int a, int b, int c, int d, int *e, int f);
-extern int func_0204d3c4(void);
+extern int DwcMatch_CheckCommandResult(void);
 extern long long OS_GetTick(void);
 
 int func_0204b7dc(int a0, int a1) {
@@ -14,7 +14,7 @@ int func_0204b7dc(int a0, int a1) {
         flag = 0;
     }
     func_0204ea5c(a1, a0, 0, 0, &extra, flag);
-    if (func_0204d3c4() != 0) {
+    if (DwcMatch_CheckCommandResult() != 0) {
         return 0;
     }
     {

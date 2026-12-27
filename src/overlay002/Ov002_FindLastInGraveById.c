@@ -1,6 +1,6 @@
 #include "ov002_core.h"
 
-extern int Card_HasSameName(int id, int arg1);
+extern int Card_HasSameName(int first, int second);
 extern char data_ov002_022cf180[];
 
 int Ov002_FindLastInGraveById(int player, int arg1) {

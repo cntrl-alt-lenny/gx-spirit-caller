@@ -13,7 +13,8 @@ struct F0222a23c_Self {
     struct F0222a23c_F2 f2;
 };
 
-extern void Ov002_AddPlayerEffect(unsigned int v, unsigned short f0, unsigned int k, unsigned int z);
+extern void Ov002_AddPlayerEffect(unsigned int player, unsigned short f0, unsigned int k,
+        unsigned int z);
 
 int Ov002_ResolveFrozenSoul(struct F0222a23c_Self *self) {
     Ov002_AddPlayerEffect(1 - self->f2.bit0, self->f0, 5, 0);

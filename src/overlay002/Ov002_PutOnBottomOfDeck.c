@@ -3,7 +3,7 @@
  * the cf17c count (post-call re-read forced by aliasing). */
 extern int data_ov002_022cf17c[];
 extern char data_ov002_022cf16c[];
-extern void Ov002_CopyCardWord(int *slot, int arg1);
+extern void Ov002_CopyCardWord(int *dst, int src);
 void Ov002_PutOnBottomOfDeck(int arg0, int arg1) {
     int idx = (arg0 & 1) * 0x868;
     int count = *(int *)((char *)data_ov002_022cf17c + idx);

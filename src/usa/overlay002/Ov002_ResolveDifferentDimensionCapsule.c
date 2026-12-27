@@ -1,15 +1,17 @@
+#include "game/ov002_choice_ids.h"
 #include "../game/ov002_duel.h"
 
 struct Self { u16 id; u16 bit:1; u16 slot:5; u16 rest:10; u16 flags:6; u16 value:9; u16 spare:1; };
 
 extern struct { char pad[0x5a8]; int state; } data_ov002_022ce1a8;
-extern void func_ov002_021ae320(int a, int b);
-extern void Ov002_OpenCardList(int a, int b, int c, int d);
+extern void Ov002_ShowPrompt(int player, int text);
+extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
 extern int *Ov002_GetChosenListCard(void);
-extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
-extern void Ov002_QueueRemoveFromPlayByDeckCopy(int arg0, int arg1, int arg2);
-extern void Ov002_QueueDeckShuffle(int arg0);
-extern int Ov002_ListCards(int ctx, int card_id, int arg2);
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+        unsigned short value);
+extern void Ov002_QueueRemoveFromPlayByDeckCopy(int player, int copy, int flags);
+extern void Ov002_QueueDeckShuffle(int player);
+extern int Ov002_ListCards(int player, int card, int filter);
 int Ov002_ResolveDifferentDimensionCapsule(struct Self *self) {
     Ov002CardWord *p;
     unsigned int value;
@@ -20,10 +22,10 @@ int Ov002_ResolveDifferentDimensionCapsule(struct Self *self) {
             *(u16 *)((char *)self + 4) |= 8;
             return 0;
         }
-        func_ov002_021ae320(self->bit, 0x5e);
+        Ov002_ShowPrompt(self->bit, MSG_LIST_TARGET);
         return 0x7f;
     case 0x7f:
-        Ov002_OpenCardList(self->bit, 6, self->id, 0);
+        Ov002_OpenCardList(self->bit, LIST_CHOOSE_ONE, self->id, 0);
         return 0x7e;
     case 0x7e:
         p = (Ov002CardWord *)Ov002_GetChosenListCard();

@@ -2,11 +2,11 @@
 
 extern void *DwcMatch_GetWork(void);
 extern int func_020469b4(void);
-extern void func_0204bb5c(int, int);
+extern void func_0204bb5c(int id, int kind);
 extern int func_0204bc4c(int mask);
 extern void func_0204bd8c(void);
-extern void func_0204bf44(int);
-extern void func_0204c40c(int);
+extern void func_0204bf44(int action);
+extern void func_0204c40c(int action);
 /* This caller passes the entry in r0 although the existing C callee ignores it. */
 extern int func_0204cb54(int entry);
 extern int func_0204cc20(int a0);

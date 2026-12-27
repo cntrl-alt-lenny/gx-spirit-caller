@@ -7,8 +7,8 @@ struct Ov002Self {
  u16 pad6:8; u16 count:8;
 };
 
-extern int Ov002_IsTargetStillThere(void *ptr, int flag, void *outPtr);
-extern int func_ov002_02257564(int arg0, int arg1, int arg2);
+extern int Ov002_IsTargetStillThere(void *self, int idx, void *out);
+extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
 extern int func_ov002_021d5918(struct Ov002Self *arg0, int arg1,
                                int arg2, u16 arg3, u16 arg4, u16 arg5);
 int Ov002_ResolveXingZhenHu(struct Ov002Self *self) {
@@ -20,7 +20,7 @@ int Ov002_ResolveXingZhenHu(struct Ov002Self *self) {
   if (Ov002_IsTargetStillThere(self, i, &local) != 0) {
    int a = (int)local & 0xff;
    int b = ((unsigned short)local >> 8) & 0xff;
-   if (func_ov002_02257564((int)self, a, b) != 0) {
+   if (Ov002_EffectStillFitsSlot((int)self, a, b) != 0) {
     func_ov002_021d5918(self, a, b, (u16)((u8)self->side | ((u8)self->slot << 8)), 0x16, 0);
    }
   }

@@ -1,15 +1,15 @@
 #include <nitro/os_time.h>
 
 extern void *DwcMatch_GetWork(void);
-extern void DwcMatch_SetState(int x);
+extern void DwcMatch_SetState(int state);
 extern int func_0204b850(int a0, int a1);
 extern int func_0204bdc4(int a0);
 extern void func_0204bf00(void);
-extern void func_0204bf44(int a);
+extern void func_0204bf44(int action);
 extern int func_0204cf7c(int a, int b, int c);
-extern void func_02065788(int unused0);
+extern void GsNat_CancelNegotiation(int unused0);
 typedef struct Mgr Mgr;
-extern void func_020673dc(Mgr *m);
+extern void GsReport_ReportStateChange(Mgr *m);
 #define B(o) (*(unsigned char *)((char *)DwcMatch_GetWork() + (o)))
 #define W(o) (*(int *)((char *)DwcMatch_GetWork() + (o)))
 typedef struct { char pad[0xf4]; int entries[32]; } EntryCtx;
@@ -25,7 +25,7 @@ int func_0204cc20(int a0) {
     if (flag != 0) {
         B(0x17) = 0;
         W(0x20) = 0;
-        func_020673dc(*(Mgr **)((char *)DwcMatch_GetWork() + 0x10));
+        GsReport_ReportStateChange(*(Mgr **)((char *)DwcMatch_GetWork() + 0x10));
     }
     if (B(0xd) < 31) {
         p = DwcMatch_GetWork();
@@ -33,7 +33,7 @@ int func_0204cc20(int a0) {
     }
     B(0x3cc) = 0xff;
     if (W(0x19c) != 0) {
-        func_02065788(W(0x19c));
+        GsNat_CancelNegotiation(W(0x19c));
         W(0x19c) = 0;
     }
     p = DwcMatch_GetWork();

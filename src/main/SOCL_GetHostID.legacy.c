@@ -1,5 +1,5 @@
 extern int OS_GetProcMode(void);
-extern void OS_Sleep(int param0);
+extern void OS_Sleep(int delay);
 extern int gOwnIpAddress;
 extern int data_0219ece4;
 extern int data_0219ece0;

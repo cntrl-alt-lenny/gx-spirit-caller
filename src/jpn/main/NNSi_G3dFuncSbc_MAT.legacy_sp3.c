@@ -10,9 +10,10 @@ typedef struct Obj {
     char padae[0x2a];
     u8 *data;
 } Obj;
+
 extern void (*data_02102110[])(Obj *, int, u8 *, int);
-void NNSi_G3dFuncSbc_MAT(Obj *o, int arg)
-{
+
+void NNSi_G3dFuncSbc_MAT(Obj *o, int arg) {
     u32 flags = o->flags;
     if (!(flags & 0x200)) {
         int id = o->pc[1];
@@ -29,4 +30,3 @@ void NNSi_G3dFuncSbc_MAT(Obj *o, int arg)
     }
     o->pc += 2;
 }
-

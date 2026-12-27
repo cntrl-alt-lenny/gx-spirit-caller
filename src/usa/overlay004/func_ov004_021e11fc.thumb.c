@@ -1,11 +1,13 @@
 #pragma thumb on
 #include "ov004_warp.h"
+
 /* Turns the settings received into those handed out. Returns 1, or -7 when they make
  * no sense. */
 int Ov004_ConvertWarpSettings(void) {
     int result = 1;
     int i;
     char buffer[0x21];
+
     strcpy(gOv004_WarpSettings.name, gOv004_WarpReceived.settings.name);
     switch (gOv004_WarpReceived.settings.security) {
     case 0:

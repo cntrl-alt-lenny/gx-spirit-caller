@@ -17,7 +17,7 @@ struct F02203864_Self {
     struct F02203864_F2 f2;
 };
 extern int Ov002_CanSpecialSummon(int a);
-extern int func_ov002_021c23ac(unsigned int bit, unsigned int fld);
+extern int func_ov002_021c23ac(unsigned int player, unsigned int index);
 
 int Ov002_CanActivateCathedralOfNobles(struct F02203864_Self *self) {
     if (Ov002_CanSpecialSummon(self->f2.bit0) == 0) return 0;

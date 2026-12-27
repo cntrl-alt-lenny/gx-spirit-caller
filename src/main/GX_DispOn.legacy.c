@@ -4,10 +4,10 @@ extern u16 data_02102498;
 extern u16 data_021a6300;
 #define REG_DISPCNT (*(volatile u32 *)0x04000000)
 
-void GX_DispOn(void)
-{
+void GX_DispOn(void) {
     u16 mode = data_021a6300;
     u32 m;
+
     data_02102498 = 1;
     m = mode;
     if (m != 0) {

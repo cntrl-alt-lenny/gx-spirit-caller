@@ -2,12 +2,12 @@
 
 extern int func_0206249c(int);
 extern int func_020624b4(int);
-extern int func_02067610(void *, int, int, int, int, int, int, void *, void *, void *, void *, void *, void *, int);
+extern int GsReport_InitReporting(void *, int, int, int, int, int, int, void *, void *, void *, void *, void *, void *, int);
 extern int func_0204a998(int);
 extern void func_020675c8(int, void *);
 extern int func_020675f8(int, void *);
 extern int func_020675e0(int, void *);
-extern void func_02067368(int);
+extern void GsReport_ReportStateChange(int);
 extern void func_02049cfc(void);
 extern void func_02049e10(void);
 extern void func_02049ec4(void);
@@ -32,7 +32,7 @@ int func_020515a4(int arg) {
         int x = func_0206249c(*(int *)W(4));
         int y = func_020624b4(*(int *)W(4));
         MatchRecord *b = DwcMatch_GetWork();
-        ret = func_02067610(a + 0x10, x, y, b->unk2ec, DwcMatch_GetWork()->unk2f0, 1, 1,
+        ret = GsReport_InitReporting(a + 0x10, x, y, b->unk2ec, DwcMatch_GetWork()->unk2f0, 1, 1,
                             func_02049fb0, func_02049fac, func_02049fa8, func_02049f00, func_02049ef8, func_02049eec, 0);
         (void)0;
         if (ret == 0) break;
@@ -46,6 +46,6 @@ int func_020515a4(int arg) {
     func_020675c8(W(0x10), func_02049ec4);
     func_020675f8(W(0x10), func_02049e10);
     func_020675e0(W(0x10), func_02049cfc);
-    func_02067368(W(0x10));
+    GsReport_ReportStateChange(W(0x10));
     return ret;
 }

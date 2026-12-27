@@ -1,34 +1,36 @@
-extern int gSharedState[];
+#include "../game/scene2d.h"
 
-int Array_FindSorted(const void *key, char *base, int n, int size, int (*cmp)(const void *, const void *))
-{
-    char *p;
-    int mid;
-    int lo;
-    int hi;
-    int r;
+/* Return the first matching index, or count on a miss. In the latter case
+ * searchPlace still records the last index tested. */
+int Array_FindSorted(const void *key, char *base, int count, int size,
+    int (*compare)(const void *, const void *)) {
+    char *entry;
+    int middle;
+    int low;
+    int high;
+    int order;
 
-    lo = 0;
-    hi = n - 1;
+    low = 0;
+    high = count - 1;
     do {
-        mid = (hi + lo) / 2;
-        p = base + size * mid;
-        r = cmp(key, p);
-        if (r == 0) {
-            mid--;
-            while (p > base && cmp(key, base + mid * size) == 0) {
-                p = base + size * (unsigned int)mid;
-                mid--;
+        middle = (high + low) / 2;
+        entry = base + size * middle;
+        order = compare(key, entry);
+        if (order == 0) {
+            middle--;
+            while (entry > base && compare(key, base + middle * size) == 0) {
+                entry = base + size * (unsigned int)middle;
+                middle--;
             }
-            gSharedState[10] = mid + 1;
-            return mid + 1;
+            gSharedState.searchPlace = middle + 1;
+            return middle + 1;
         }
-        if (r < 0) {
-            hi = mid - 1;
+        if (order < 0) {
+            high = middle - 1;
         } else {
-            lo = mid + 1;
+            low = middle + 1;
         }
-    } while (hi >= lo);
-    gSharedState[10] = mid;
-    return n;
+    } while (high >= low);
+    gSharedState.searchPlace = middle;
+    return count;
 }

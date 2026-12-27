@@ -1,3 +1,4 @@
+#include "game/ov002_areas.h"
 #include "ov002_core.h"
 
 extern int data_ov002_022cf0a0[];
@@ -13,7 +14,7 @@ void Ov002_ListCardsForMonsterReincarnation(int player, int unused1, int unused2
         do {
             int id = row->id;
             if (Card_IsMonster(id) != 0) {
-                Ov002_AddToCardList(player, 14, idx);
+                Ov002_AddToCardList(player, GRAVE, idx);
             }
             idx++;
             row++;

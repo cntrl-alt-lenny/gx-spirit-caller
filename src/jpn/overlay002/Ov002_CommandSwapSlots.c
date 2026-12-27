@@ -1,65 +1,92 @@
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef unsigned int u32;
-typedef struct { u16 player:1, kind:5, index:8, b14:1, b15:1; } Loc;
-typedef struct { u32 id:13, flag13:1, b14:1, mode:2, b17:1, b18:1, b19:1, b20:1, b21:1, hi:8, top:2; } Card;
-typedef struct { Card card; char pad[16]; } Entry;
-typedef struct { char pad[48]; Entry cards[12]; char tail[0x748]; } Player;
-typedef struct { u16 a,src,dst,id; char pad[0x804]; int active,state,unused; Card card; } State;
-extern State data_ov002_022ce870;
-extern char data_ov002_022cf08c[];
+#include "../game/ov002_command.h"
+
+typedef struct {
+    u32 pad0 : 21;
+    u32 positionChangeBlocked : 1;
+    u32 pad22 : 10;
+} SlotFlags;
+
+/* Byte indexing keeps the original order of the slot address calculations. */
+#define SLOT_ADDRESS(player, slot)                                                                 \
+    ((char *)&DUEL + ((player) & 1) * (int)sizeof(Ov002Player) + 0x30 +                            \
+            (slot) * (int)sizeof(Ov002Slot))
+
 extern char data_ov002_022cf0cc[], data_ov002_022cf0c2[], data_ov002_022cf0c4[];
-extern void func_ov002_021b0b24(int self,int arg1);
-extern void func_ov002_021b2d24(int from,u16 to);
-extern int func_ov002_0229acd0(int a,int b,int c,int d);
-extern void func_ov002_0229cc60(int a,int b,int c);
-static inline void copyEntry(const Entry *src, Entry *dst) {
- func_ov002_0229cc60((int)dst,(int)src,sizeof(Entry));
+extern void Ov002_AddToDuelRecord(int id, int amount);
+extern void Ov002_RetargetSlotLinks(int oldSource, u16 newSource);
+extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+extern void Ov002_CopyDuelBytes(int destination, int source, int size);
+static inline void copyEntry(const Ov002Slot *src, Ov002Slot *dst) {
+    Ov002_CopyDuelBytes((int)dst, (int)src, sizeof(Ov002Slot));
 }
+
 void Ov002_CommandSwapSlots(void) {
- int a=data_ov002_022ce870.src & 0xff;
- int b=(data_ov002_022ce870.src >> 8) & 0xff;
- int c=data_ov002_022ce870.dst & 0xff;
- int d=(data_ov002_022ce870.dst >> 8) & 0xff;
- Entry tmp;
- Loc from,to;
- switch(data_ov002_022ce870.state) {
- case 0:
-  if (!((Entry *)(data_ov002_022cf08c+(a&1)*0x868+0x30+b*20))->card.id) {data_ov002_022ce870.active=0; return;}
-  if (!((Entry *)(data_ov002_022cf08c+(c&1)*0x868+0x30+d*20))->card.id) {data_ov002_022ce870.active=0; return;}
-  copyEntry((Entry *)(data_ov002_022cf08c+(c&1)*0x868+0x30+d*20),&tmp);
-  copyEntry((Entry *)(data_ov002_022cf08c+(a&1)*0x868+0x30+b*20),(Entry *)(data_ov002_022cf08c+(c&1)*0x868+0x30+d*20));
-  copyEntry(&tmp,(Entry *)(data_ov002_022cf08c+(a&1)*0x868+0x30+b*20));
-  ((Card *)(data_ov002_022cf0cc+(a&1)*0x868+b*20))->b21=0;
-  ((Card *)(data_ov002_022cf0cc+(c&1)*0x868+d*20))->b21=0;
-  func_ov002_021b2d24((u16)((u8)a | ((u8)b<<8)),(u16)((u8)(c+2) | ((u8)d<<8)));
-  func_ov002_021b2d24((u16)((u8)c | ((u8)d<<8)),(u16)((u8)a | ((u8)b<<8)));
-  func_ov002_021b2d24((u16)((u8)(c+2) | ((u8)d<<8)),(u16)((u8)c | ((u8)d<<8)));
-  data_ov002_022ce870.id=((Entry *)(data_ov002_022cf08c+(a&1)*0x868+0x30+b*20))->card.id;
-  data_ov002_022ce870.card.id=((Entry *)(data_ov002_022cf08c+(c&1)*0x868+0x30+d*20))->card.id;
-  ((Entry *)(data_ov002_022cf08c+(a&1)*0x868+0x30+b*20))->card.id=0;
-  ((Entry *)(data_ov002_022cf08c+(c&1)*0x868+0x30+d*20))->card.id=0;
-  data_ov002_022ce870.state++;
-  return;
- case 1:
-  if (b<=4 && d<=4) func_ov002_021b0b24(0x2d,1);
-  from.player=(u16)a;
-  from.kind=(u16)b;
-  from.index=0;
-  from.b15=*(u16 *)(data_ov002_022cf0c2+(a&1)*0x868+b*20);
-  from.b14=*(u16 *)(data_ov002_022cf0c4+(a&1)*0x868+b*20);
-  to.player=(u16)c;
-  to.kind=(u16)d;
-  to.index=0;
-  to.b15=*(u16 *)(data_ov002_022cf0c2+(c&1)*0x868+d*20);
-  to.b14=*(u16 *)(data_ov002_022cf0c4+(c&1)*0x868+d*20);
-  func_ov002_0229acd0(0x19,0,*(u16 *)&from,*(u16 *)&to);
-  data_ov002_022ce870.state++;
-  return;
- case 2:
-  ((Entry *)(data_ov002_022cf08c+(a&1)*0x868+0x30+b*20))->card.id=data_ov002_022ce870.id;
-  ((Entry *)(data_ov002_022cf08c+(c&1)*0x868+0x30+d*20))->card.id=data_ov002_022ce870.card.id;
-  break;
- }
- data_ov002_022ce870.active=0;
+    int firstPlayer = COMMAND.a & 0xff;
+    int firstSlot = (COMMAND.a >> 8) & 0xff;
+    int secondPlayer = COMMAND.b & 0xff;
+    int secondSlot = (COMMAND.b >> 8) & 0xff;
+    Ov002Slot tmp;
+    Ov002CardLocation from, to;
+
+    switch (COMMAND_QUEUE.step) {
+    case 0:
+        if (!((Ov002Slot *)SLOT_ADDRESS(firstPlayer, firstSlot))->card.id) {
+            COMMAND_QUEUE.active = 0;
+            return;
+        }
+        if (!((Ov002Slot *)SLOT_ADDRESS(secondPlayer, secondSlot))->card.id) {
+            COMMAND_QUEUE.active = 0;
+            return;
+        }
+        copyEntry((Ov002Slot *)SLOT_ADDRESS(secondPlayer, secondSlot), &tmp);
+        copyEntry((Ov002Slot *)SLOT_ADDRESS(firstPlayer, firstSlot),
+                (Ov002Slot *)SLOT_ADDRESS(secondPlayer, secondSlot));
+        copyEntry(&tmp, (Ov002Slot *)SLOT_ADDRESS(firstPlayer, firstSlot));
+        ((SlotFlags *)(data_ov002_022cf0cc + (firstPlayer & 1) * (int)sizeof(Ov002Player) +
+                       firstSlot * (int)sizeof(Ov002Slot)))
+                ->positionChangeBlocked = 0;
+        ((SlotFlags *)(data_ov002_022cf0cc + (secondPlayer & 1) * (int)sizeof(Ov002Player) +
+                       secondSlot * (int)sizeof(Ov002Slot)))
+                ->positionChangeBlocked = 0;
+        Ov002_RetargetSlotLinks((u16)((u8)firstPlayer | ((u8)firstSlot << 8)),
+                (u16)((u8)(secondPlayer + 2) | ((u8)secondSlot << 8)));
+        Ov002_RetargetSlotLinks((u16)((u8)secondPlayer | ((u8)secondSlot << 8)),
+                (u16)((u8)firstPlayer | ((u8)firstSlot << 8)));
+        Ov002_RetargetSlotLinks((u16)((u8)(secondPlayer + 2) | ((u8)secondSlot << 8)),
+                (u16)((u8)secondPlayer | ((u8)secondSlot << 8)));
+        COMMAND.c = ((Ov002Slot *)SLOT_ADDRESS(firstPlayer, firstSlot))->card.id;
+        COMMAND_QUEUE.card.id = ((Ov002Slot *)SLOT_ADDRESS(secondPlayer, secondSlot))->card.id;
+        ((Ov002Slot *)SLOT_ADDRESS(firstPlayer, firstSlot))->card.id = 0;
+        ((Ov002Slot *)SLOT_ADDRESS(secondPlayer, secondSlot))->card.id = 0;
+        COMMAND_QUEUE.step++;
+        return;
+    case 1:
+        if (firstSlot <= 4 && secondSlot <= 4) {
+            Ov002_AddToDuelRecord(0x2d, 1);
+        }
+        from.player = (u16)firstPlayer;
+        from.area = (u16)firstSlot;
+        from.index = 0;
+        from.battlePosition =
+                *(u16 *)(data_ov002_022cf0c2 + (firstPlayer & 1) * (int)sizeof(Ov002Player) +
+                         firstSlot * (int)sizeof(Ov002Slot));
+        from.faceUp = *(u16 *)(data_ov002_022cf0c4 + (firstPlayer & 1) * (int)sizeof(Ov002Player) +
+                               firstSlot * (int)sizeof(Ov002Slot));
+        to.player = (u16)secondPlayer;
+        to.area = (u16)secondSlot;
+        to.index = 0;
+        to.battlePosition =
+                *(u16 *)(data_ov002_022cf0c2 + (secondPlayer & 1) * (int)sizeof(Ov002Player) +
+                         secondSlot * (int)sizeof(Ov002Slot));
+        to.faceUp = *(u16 *)(data_ov002_022cf0c4 + (secondPlayer & 1) * (int)sizeof(Ov002Player) +
+                             secondSlot * (int)sizeof(Ov002Slot));
+        Ov002_StartScreenCommand(0x19, 0, *(u16 *)&from, *(u16 *)&to);
+        COMMAND_QUEUE.step++;
+        return;
+    case 2:
+        ((Ov002Slot *)SLOT_ADDRESS(firstPlayer, firstSlot))->card.id = COMMAND.c;
+        ((Ov002Slot *)SLOT_ADDRESS(secondPlayer, secondSlot))->card.id = COMMAND_QUEUE.card.id;
+        break;
+    }
+    COMMAND_QUEUE.active = 0;
 }

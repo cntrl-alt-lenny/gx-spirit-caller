@@ -9,7 +9,7 @@ typedef struct Entity {
 } Entity;
 
 extern int data_ov002_022d016c[];
-extern int Ov002_CountFaceUpSlotMatches(int a, int x);
+extern int Ov002_CountFaceUpSlotMatches(int self, int x);
 
 int Ov002_CanActivateVolcanicEruption(Entity *p)
 {

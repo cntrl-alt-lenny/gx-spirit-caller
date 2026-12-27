@@ -1,137 +1,246 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_ai.h"
+#include "game/ov002_decision_cards.h"
 
-extern int Card_IsHarpie(int);
-extern int Ov002_CountInDeck(int,int);
-extern int Ov002_CountActiveCardsOf(int,int,int);
-extern int Ov002_CountActiveCards(int);
+extern int Card_IsHarpie(int id);
+extern int Ov002_CountInDeck(int self, int);
+extern int Ov002_CountActiveCardsOf(int player, int id, int except);
+extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CountFaceUpCardsOf(int player, int id);
-extern int Ov002_CountFaceUpSlotMatches(int,int);
-extern int Ov002_CountSlotMatches(int,int);
+extern int Ov002_CountFaceUpSlotMatches(int self, int);
+extern int Ov002_CountSlotMatches(int self, int);
 extern int Ov002_CountMonsters(int);
-extern int Ov002_CountFaceUpMonstersWhere(int,int (*)(int));
-extern int Ov002_CountMonstersWithFilters(int,int,int);
-extern int Ov002_CountMonstersByFaceAndPosition(int,unsigned short,unsigned short);
-extern int Ov002_CountSpellsAndTrapsWithFilters(int,int,int,int);
-extern int Ov002_CountSetSpellTraps(int);
-extern int Ov002_CountInGraveByType(int,int);
+extern int Ov002_CountFaceUpMonstersWhere(int player, int (*fn)(int));
+extern int Ov002_CountMonstersWithFilters(int side, int, int);
+extern int Ov002_CountMonstersByFaceAndPosition(int side, unsigned short, unsigned short);
+extern int Ov002_CountSpellsAndTrapsWithFilters(int player, int, int, int extra);
+extern int Ov002_CountSetSpellTraps(int player);
+extern int Ov002_CountInGraveByType(int player, int);
 extern int Ov002_IsFieldSpell(int);
-extern int Ov002_IsEquipCardAt(int,int,int);
-extern int Ov002_CountInGrave(int,int);
-extern int Ov002_CountInHand(int,int);
-extern int Ov002_CountListableCards(int,int,int);
-extern int func_ov002_02254fd0(int);
-extern int func_ov002_02280870(int);
-extern int func_ov002_02281810(int,int);
-extern int func_ov002_02281884(int player, int id);
+extern int Ov002_IsEquipCardAt(int player, int slot, int id);
+extern int Ov002_CountInGrave(int side, unsigned int id);
+extern int Ov002_CountInHand(int, int);
+extern int Ov002_CountListableCards(int player, int card, int filter);
+extern int Ov002_HasFaceUpNonLightMonster(int player);
+extern int Ov002_AiCompareBoards(int player);
+extern int Ov002_AiHasCardInDeckHandGraveOrField(int player, int cardId);
+extern int Ov002_AiHasCardInHandOrField(int player, int cardId);
 
-int func_ov002_0227c588(int player, int level, int id) {
+int func_ov002_0227c588(int player, int priority, int id) {
     switch (id) {
-    case 0xfb7: case 0xfb8: case 0xfb9: case 0xfba: case 0xfbb:
-        return func_ov002_02281810(player,0x1645) == 0;
-    case 0x1386: case 0x1387: case 0x1388: case 0x16ec: case 0x1725:
-    case 0x1729: case 0x1985: case 0x1986: case 0x1b2e: case 0x1b2f:
+    case RIGHT_LEG_OF_THE_FORBIDDEN_ONE:
+    case LEFT_LEG_OF_THE_FORBIDDEN_ONE:
+    case RIGHT_ARM_OF_THE_FORBIDDEN_ONE:
+    case LEFT_ARM_OF_THE_FORBIDDEN_ONE:
+    case EXODIA_THE_FORBIDDEN_ONE:
+        return Ov002_AiHasCardInDeckHandGraveOrField(player, EXODIA_NECROSS) == 0;
+    case OBELISK_THE_TORMENTOR:
+    case SLIFER_THE_SKY_DRAGON:
+    case THE_WINGED_DRAGON_OF_RA:
+    case VICTORY_DRAGON:
+    case 0x1725:
+    case 0x1729:
+    case 0x1985:
+    case 0x1986:
+    case 0x1b2e:
+    case 0x1b2f:
         return 1;
     }
-    if (level > 0) {
-        switch(id) {
-        case 0x10f6: case 0x10f7:
-        case 0x1102: case 0x1246: case 0x1281: case 0x12be: case 0x12ea:
-        case 0x12ec: case 0x12fc: case 0x12fe: case 0x12ff: case 0x1317:
-        case 0x131b: case 0x1322: case 0x1468: case 0x14f0:
+    /* Discards use priority 1. The first summon pass also checks priority 2. */
+    if (priority > 0) {
+        switch (id) {
+        case DARK_HOLE:
+        case RAIGEKI:
+        case SWORDS_OF_REVEALING_LIGHT:
+        case HARPIES_FEATHER_DUSTER:
+        case RELINQUISHED:
+        case TOON_WORLD:
+        case MONSTER_REBORN:
+        case POT_OF_GREED:
+        case CHANGE_OF_HEART:
+        case MAGIC_JAMMER:
+        case SEVEN_TOOLS_OF_THE_BANDIT:
+        case MIRROR_FORCE:
+        case HEAVY_STORM:
+        case SNATCH_STEAL:
+        case DESTINY_BOARD:
+        case EXCHANGE_OF_THE_SPIRIT:
             return 1;
-        case 0x1331:
-            if (func_ov002_02280870(player) > 0) return 1;
+        case CYBER_JAR:
+            if (Ov002_AiCompareBoards(player) > 0) {
+                return 1;
+            }
             break;
-        case 0xfd6: case 0x11e4:
-            if (level == 1) return 1;
+        case SANGAN:
+        case WITCH_OF_THE_BLACK_FOREST:
+            if (priority == 1) {
+                return 1;
+            }
             break;
-        case 0x179a:
-            if (data_ov002_022cf08c.phase == 5) return 1;
+        case NIGHT_ASSAILANT:
+            if (DUEL.phase == END_PHASE) {
+                return 1;
+            }
             break;
-        case 0x1906:
-            if (Ov002_CountInDeck(player,id) == 0 && Ov002_CountSlotMatches(player,0x1907) != 0) return 1;
+        case WINGED_KURIBOH_LV10:
+            if (Ov002_CountInDeck(player, id) == 0 && Ov002_CountSlotMatches(player,
+                    TRANSCENDENT_WINGS) != 0) {
+                return 1;
+            }
             break;
-        case 0x1497: case 0x1498: case 0x1499: case 0x149a:
-            if (Ov002_CountInDeck(player,id) == 0 && Ov002_CountInHand(player,id) <= 1) return 1;
+        case SPIRIT_MESSAGE_I:
+        case SPIRIT_MESSAGE_N:
+        case SPIRIT_MESSAGE_A:
+        case SPIRIT_MESSAGE_L:
+            if (Ov002_CountInDeck(player, id) == 0 && Ov002_CountInHand(player, id) <= 1) {
+                return 1;
+            }
             break;
         }
     }
-    if (level > 1) {
-        switch(id) {
-        case 0xfe0: return func_ov002_02281884(player,0x12c5) == 0;
-        case 0x12bb: case 0x157b: return Ov002_CountMonstersWithFilters(1-player,1,0) == 0;
-        case 0x11ed: {
-            int result = 0; int other = 1-player;
-            if (Ov002_CountActiveCardsOf(other,0x1102,-1) == 0) {
-                int count = Ov002_CountInHand(other,0x1102);
-                if (count + Ov002_CountInGrave(other,0x1102) > 0) result = 1;
+    if (priority > 1) {
+        switch (id) {
+        case KURIBOH:
+            return Ov002_AiHasCardInHandOrField(player, MULTIPLY) == 0;
+        case COPYCAT:
+        case DARK_JEROID:
+            return Ov002_CountMonstersWithFilters(1 - player, 1, 0) == 0;
+        case WEATHER_REPORT: {
+            int result = 0;
+            int other = 1 - player;
+            if (Ov002_CountActiveCardsOf(other, SWORDS_OF_REVEALING_LIGHT, -1) == 0) {
+                int count = Ov002_CountInHand(other, SWORDS_OF_REVEALING_LIGHT);
+                if (count + Ov002_CountInGrave(other, SWORDS_OF_REVEALING_LIGHT) > 0) {
+                    result = 1;
+                }
             }
             return result;
         }
-        case 0xfce: {
-            int result = 0; int other = 1-player;
-            if (Ov002_CountActiveCardsOf(other,0x10ef,-1) == 0) {
-                int count = Ov002_CountInHand(other,0x10ef);
-                if (count + Ov002_CountInGrave(other,0x10ef) > 0) result = 1;
+        case DRAGON_PIPER: {
+            int result = 0;
+            int other = 1 - player;
+            if (Ov002_CountActiveCardsOf(other, DRAGON_CAPTURE_JAR, -1) == 0) {
+                int count = Ov002_CountInHand(other, DRAGON_CAPTURE_JAR);
+                if (count + Ov002_CountInGrave(other, DRAGON_CAPTURE_JAR) > 0) {
+                    result = 1;
+                }
             }
             return result;
         }
-        case 0x1152: return Ov002_CountInGraveByType(player,0x16) == 0;
-        case 0x100c: return Ov002_CountInGraveByType(player,0x17) == 0;
-        case 0x1086: case 0x10b0: case 0x11f0: return Ov002_CountSetSpellTraps(1-player) == 0;
-        case 0x12a8: case 0x13cd: case 0x1709: case 0x1706:
-            if (Ov002_IsFieldSpell(0x10f4) == 0) {
-                int count = Ov002_CountInHand(player,0x10f4);
-                if (count + Ov002_CountInGrave(player,0x10f4) > 0) return 1;
+        case MAGICIAN_OF_FAITH:
+            return Ov002_CountInGraveByType(player, CARD_TYPE_SPELL) == 0;
+        case MASK_OF_DARKNESS:
+            return Ov002_CountInGraveByType(player, CARD_TYPE_TRAP) == 0;
+        case TRAP_MASTER:
+        case PRINCESS_OF_TSURUGI:
+        case GREENKAPPA:
+            return Ov002_CountSetSpellTraps(1 - player) == 0;
+        case 0x12a8:
+        case THE_LEGENDARY_FISHERMAN:
+        case CANNONBALL_SPEAR_SHELLFISH:
+        case TORPEDO_FISH:
+            if (Ov002_IsFieldSpell(UMI) == 0) {
+                int count = Ov002_CountInHand(player, UMI);
+                if (count + Ov002_CountInGrave(player, UMI) > 0) {
+                    return 1;
+                }
             }
             return 0;
-        case 0x1129: case 0x1133: case 0x1134: case 0x114c: case 0x118e: case 0x1221:
-            return Ov002_CountActiveCards(0x140e) == 0;
-        case 0xfb6: return func_ov002_02280870(player) > 0;
-        case 0x147a: return Ov002_CountFaceUpCardsOf(player,0x146f) == 0;
-        case 0x14cb: case 0x174d: return Ov002_CountMonsters(1-player) == 0;
-        case 0x1505: return Ov002_CountMonsters(1-player) == 1;
-        case 0x158b: return Ov002_CountSlotMatches(player,id) > 0;
-        case 0x185f: {
-            int result = 0; int other = 1-player;
-            if (!Ov002_CountMonstersByFaceAndPosition(other,result,1)) { if (!Ov002_CountSpellsAndTrapsWithFilters(other,result,1,1)) result = 1; }
+        case 0x1129:
+        case 0x1133:
+        case 0x1134:
+        case JINZO_7:
+        case 0x118e:
+        case 0x1221:
+            return Ov002_CountActiveCards(GRAVITY_BIND) == 0;
+        case TIME_WIZARD:
+            return Ov002_AiCompareBoards(player) > 0;
+        case MYSTICAL_BEAST_SERKET:
+            return Ov002_CountFaceUpCardsOf(player, CATHEDRAL_OF_NOBLES) == 0;
+        case EXILED_FORCE:
+        case ZABORG_THE_THUNDER_MONARCH:
+            return Ov002_CountMonsters(1 - player) == 0;
+        case ASURA_PRIEST:
+            return Ov002_CountMonsters(1 - player) == 1;
+        case 0x158b:
+            return Ov002_CountSlotMatches(player, id) > 0;
+        case GRANMARG_THE_ROCK_MONARCH: {
+            int result = 0;
+            int other = 1 - player;
+            if (!Ov002_CountMonstersByFaceAndPosition(other, result, 1)) {
+                if (!Ov002_CountSpellsAndTrapsWithFilters(other, result, 1, 1)) {
+                    result = 1;
+                }
+            }
             return result;
         }
-        case 0x179a: return Ov002_CountInGrave(player,0x179a) > 0;
-        case 0x185d: return Ov002_CountMonsters(player) == 0;
-        case 0x118a: return func_ov002_02281884(player,0x142a) == 0;
-        case 0x1298: {
-            int i; int other = 1-player; Ov002Slot *p = &data_ov002_022cf08c.players[other & 1].slots[5];
-            for (i=5;i<10;i++,p++) {
-                if (Ov002_IsEquipCardAt(other,i,p->card.id) != 0) return 0;
+        case NIGHT_ASSAILANT:
+            return Ov002_CountInGrave(player, NIGHT_ASSAILANT) > 0;
+        case HAND_OF_NEPHTHYS:
+            return Ov002_CountMonsters(player) == 0;
+        case AMEBA:
+            return Ov002_AiHasCardInHandOrField(player, CREATURE_SWAP) == 0;
+        case CYBER_RAIDER: {
+            int i;
+            int other = 1 - player;
+            Ov002Slot *slot = &DUEL.players[other & 1].slots[5];
+            for (i = 5; i < 10; i++, slot++) {
+                if (Ov002_IsEquipCardAt(other, i, slot->card.id) != 0) {
+                    return 0;
+                }
             }
-            p = &data_ov002_022cf08c.players[player & 1].slots[5];
-            for (i=5;i<10;i++,p++) {
-                if (Ov002_IsEquipCardAt(player,i,p->card.id) != 0) return 1;
+            slot = &DUEL.players[player & 1].slots[5];
+            for (i = 5; i < 10; i++, slot++) {
+                if (Ov002_IsEquipCardAt(player, i, slot->card.id) != 0) {
+                    return 1;
+                }
             }
             break;
         }
-        case 0x13a4:
-            if (func_ov002_02254fd0(player) != 0) return 1;
+        case THUNDER_NYAN_NYAN:
+            if (Ov002_HasFaceUpNonLightMonster(player) != 0) {
+                return 1;
+            }
             break;
-        case 0x1807:
-            if (Ov002_CountSlotMatches(player,0x1807) != 0 && (Ov002_CountInHand(player,0x180b) != 0 || Ov002_CountInHand(player,0x180c) != 0)) return 1;
+        case GREEN_GADGET:
+            if (Ov002_CountSlotMatches(player, GREEN_GADGET) != 0 && (Ov002_CountInHand(player,
+                    RED_GADGET) != 0 || Ov002_CountInHand(player, YELLOW_GADGET) != 0)) {
+                return 1;
+            }
             break;
-        case 0x1918: return Ov002_CountInGrave(player,0x1919) == 0;
+        case DES_FROG:
+            return Ov002_CountInGrave(player, T_A_D_P_O_L_E) == 0;
         case 0x1526:
-            if (Ov002_CountMonstersWithFilters(1-player,1,0) < 2 && func_ov002_02280870(player) > 0) return 1;
+            if (Ov002_CountMonstersWithFilters(1 - player, 1, 0) < 2 &&
+                    Ov002_AiCompareBoards(player) > 0) {
+                return 1;
+            }
             return 0;
-        case 0x18f7: return Ov002_CountInGrave(player,0x12e5) == 0;
+        case WROUGHTWEILER:
+            return Ov002_CountInGrave(player, POLYMERIZATION) == 0;
         case 0x1914:
-            if (Ov002_CountFaceUpSlotMatches(0,0x1784) == 0 && Ov002_CountFaceUpSlotMatches(1,0x1784) == 0) return 1;
+            if (Ov002_CountFaceUpSlotMatches(0, 0x1784) == 0 && Ov002_CountFaceUpSlotMatches(1,
+                    0x1784) == 0) {
+                return 1;
+            }
             return 0;
-        case 0x18f6: return Ov002_CountMonsters(player) > 0;
-        case 0x19bc:
-            if (Ov002_CountInHand(player,0x18f6) == 0 && Ov002_CountSlotMatches(player,0x18f6) == 0 && func_ov002_02281884(player,0x19b5) == 0 && Ov002_CountSlotMatches(player,0x1870) == 0) return 1;
+        case CYBER_DRAGON:
+            return Ov002_CountMonsters(player) > 0;
+        case PROTO_CYBER_DRAGON:
+            if (Ov002_CountInHand(player, CYBER_DRAGON) == 0 && Ov002_CountSlotMatches(player,
+                    CYBER_DRAGON) == 0 && Ov002_AiHasCardInHandOrField(player, 0x19b5) == 0 &&
+                    Ov002_CountSlotMatches(player, THE_LIGHT_HEX_SEALED_FUSION) == 0) {
+                return 1;
+            }
             return 0;
-        case 0x1a1e: return Ov002_CountFaceUpMonstersWhere(player,Card_IsHarpie) == 0;
-        case 0x1aae: case 0x1aaf: case 0x1ab0:
-            if (Ov002_CountInHand(player,id) <= 1 && Ov002_CountListableCards(player,id,0) == 0) return 1;
+        case 0x1a1e:
+            return Ov002_CountFaceUpMonstersWhere(player, Card_IsHarpie) == 0;
+        case CYBERDARK_HORN:
+        case CYBERDARK_EDGE:
+        case CYBERDARK_KEEL:
+            if (Ov002_CountInHand(player, id) <= 1 && Ov002_CountListableCards(player, id,
+                    0) == 0) {
+                return 1;
+            }
             break;
         }
     }

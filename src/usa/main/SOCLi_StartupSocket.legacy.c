@@ -12,9 +12,9 @@ typedef struct {
 } Vt_0206c380_t;
 
 extern Vt_0206c380_t *data_0219ebf8;
-extern void *SOCLi_GetSizeSocket(void *param0);
+extern void *SOCLi_GetSizeSocket(void *self);
 extern void MI_CpuFill8(void *a, int b, void *c);
-extern char *SOCLi_InitSocket(void *a, void *b);
+extern char *SOCLi_InitSocket(void *obj, void *desc);
 extern void func_0206e51c(void *a);
 
 void *SOCLi_StartupSocket(void *param0) {

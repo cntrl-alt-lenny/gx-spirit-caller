@@ -29,9 +29,9 @@ Per-region sequence (the canonical CLAUDE.md re-verify command):
     [--clean: clean generated outputs; preserve downloaded tools]
     ninja sha1
 
-Then once: `tools/check_references.py` for the regions just built and
-`tools/check_fake_matches.py` (source lint, plus its check of the built objects),
-both hard gates (round 005: the factory acts on one verdict, so a separate
+Then once: `tools/check_references.py` for the regions just built,
+`tools/check_fake_matches.py` and `tools/check_call_mismatches.py --check`,
+all hard gates (round 005: the factory acts on one verdict, so a separate
 evidence step it could skip is not a check); then `pytest -q tests` (a hard
 gate). `--invariants`
 additionally runs tools/check_match_invariants.py as an ADVISORY report (it
@@ -340,7 +340,7 @@ def run_tests(invariants: bool) -> bool:
 
 
 def run_checkers(regions: list[str], *, source_lint: bool) -> dict[str, int]:
-    """Run the reference check and the fake-match lint; return name -> exit code.
+    """Run the reference, fake-match and call checks; return name -> exit code.
 
     The reference check needs the built regions. The lint always reads the
     source and, with built regions, the built objects too. Exit 0 is a pass,
@@ -359,6 +359,11 @@ def run_checkers(regions: list[str], *, source_lint: bool) -> dict[str, int]:
             cmd += ["--version", ver]
         codes["fake-matches"] = run(cmd).returncode
         print(f"[fake-matches] exit {codes['fake-matches']}", flush=True)
+        cmd = [PY, "tools/check_call_mismatches.py", "--check"]
+        for ver in regions:
+            cmd += ["--version", ver]
+        codes["call-mismatches"] = run(cmd).returncode
+        print(f"[call-mismatches] exit {codes['call-mismatches']}", flush=True)
     return codes
 
 
@@ -551,10 +556,10 @@ def _gate(ap: argparse.ArgumentParser, args: argparse.Namespace) -> int:
     # read only what the regions above built; a failed build has nothing to read.
     checkers: dict[str, int] = {}
     if regions and not failed:
-        print(f"\n{'=' * 20} reference check + fake-match lint {'=' * 20}", flush=True)
+        print(f"\n{'=' * 20} references, fake matches and calls {'=' * 20}", flush=True)
         checkers = run_checkers(regions, source_lint=True)
     elif not regions:
-        print(f"\n{'=' * 20} fake-match lint {'=' * 20}", flush=True)
+        print(f"\n{'=' * 20} fake matches and calls {'=' * 20}", flush=True)
         checkers = run_checkers([], source_lint=True)
 
     tests_ok = True

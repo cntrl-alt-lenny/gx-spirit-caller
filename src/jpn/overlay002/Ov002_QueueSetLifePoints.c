@@ -1,13 +1,14 @@
-/* Ov002_QueueSetLifePoints: post a 0x26 event (high bit set when arg0) via
- * Ov002_QueueCommand, clamping arg1 to 0xFFFF. */
+#include "game/ov002_command_ids.h"
+
 typedef unsigned short u16;
 
-extern void Ov002_QueueCommand(u16 a, u16 b, u16 c, u16 d);
+extern void Ov002_QueueCommand(u16 command, u16 b, u16 c, u16 d);
 
-void Ov002_QueueSetLifePoints(int arg0, int arg1) {
+void Ov002_QueueSetLifePoints(int player, int lifePoints) {
     int v;
-    if (arg1 > 0xFFFF)
-        arg1 = 0xFFFF;
-    v = (arg0 != 0) ? 0x8000 : 0;
-    Ov002_QueueCommand((u16)(v | 0x26), (u16)arg1, 0, 0);
+    if (lifePoints > 0xFFFF) {
+        lifePoints = 0xFFFF;
+    }
+    v = (player != 0) ? DUEL_CMD_PLAYER_BIT : 0;
+    Ov002_QueueCommand((u16)(v | DUEL_CMD_SET_LIFE_POINTS), (u16)lifePoints, 0, 0);
 }

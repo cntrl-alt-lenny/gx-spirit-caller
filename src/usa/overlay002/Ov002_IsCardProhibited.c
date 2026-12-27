@@ -2,8 +2,8 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 
 extern char data_ov002_022cf08c[];
-extern int Card_HasSameName(int, int);
-extern int Ov002_SlotHasEffectValue(int, int, int, int);
+extern int Card_HasSameName(int first, int second);
+extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 
 #define SZ 0x868
 

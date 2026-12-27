@@ -10,15 +10,15 @@ struct Self {
 struct State { char pad[0x5b4]; int step; };
 extern struct State data_ov002_022ce288;
 
-extern void func_ov002_0226b298(int arg0, int arg1, int arg2);
-extern void Ov002_QueueLoseLifePointsAsCost(int arg0, int arg1);
-extern void Ov002_QueueSetSlotCounter(int flag, int arg1, int arg2);
+extern void Ov002_RequestNumber(int player, int effectId, int amount);
+extern void Ov002_QueueLoseLifePointsAsCost(int player, int amount);
+extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
 
 int Ov002_StartWallOfRevealingLight(struct Self *self) {
     int amount;
     switch (data_ov002_022ce288.step) {
     case 0:
-        func_ov002_0226b298(self->side, self->id, 0);
+        Ov002_RequestNumber(self->side, self->id, 0);
         data_ov002_022ce288.step++;
         return 0;
     case 1:

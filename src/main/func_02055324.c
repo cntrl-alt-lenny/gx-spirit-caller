@@ -12,8 +12,8 @@
  * minimal case.
  */
 
-extern void OS_Sleep(void *p);
+extern void OS_Sleep(unsigned int delay);
 
-void func_02055324(void *p) {
+void func_02055324(unsigned int p) {
     OS_Sleep(p);
 }

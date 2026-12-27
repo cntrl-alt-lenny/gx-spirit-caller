@@ -1,11 +1,13 @@
+#include "game/ov002_areas.h"
+
 struct Slot { unsigned id:13; unsigned side:1; unsigned pad:8; unsigned index:8; unsigned rest:2; };
 struct Entry { unsigned index:9; unsigned player:1; unsigned rest:22; };
 extern char data_ov002_022cf08c;
 extern char data_ov002_022ce1a8[];
 extern struct Entry data_ov002_022ce7a4[];
-extern int Card_IsMonster(int x);
+extern int Card_IsMonster(int id);
 extern int func_ov002_021ca360(int arg0, int arg1);
-extern void Ov002_AddToCardList(int player, int kind, int idx);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForDestinyHeroDasher(int playerArg, int unused, int idxArg) {
     unsigned player = playerArg;
     unsigned idx = idxArg;
@@ -33,7 +35,7 @@ void Ov002_ListCardsForDestinyHeroDasher(int playerArg, int unused, int idxArg) 
         entry = data_ov002_022ce7a4;
         do {
             if (*(unsigned char *)(p + 0x5dc) == 0x19 && player == entry->player && key == entry->index) {
-                Ov002_AddToCardList(player, 11, idx);
+                Ov002_AddToCardList(player, HAND, idx);
                 break;
             }
             i++;

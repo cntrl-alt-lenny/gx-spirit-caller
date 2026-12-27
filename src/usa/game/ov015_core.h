@@ -33,7 +33,7 @@ typedef struct {
     u32 moved : 1;                  /* value has to be worked out again */
     u32 disabled : 1;               /* it does not move */
     u32 : 30;
-    int cells[BAR_CELLS];           /* 0x74 */
+    void *cells[BAR_CELLS];           /* 0x74 */
     int touched[SCROLL_AREAS + 1];  /* the areas, and the thumb where it is now */
 } RangeScrollBar;                   /* 0xa4 bytes */
 extern RangeScrollBar gOv015_ScrollBar;
@@ -63,7 +63,7 @@ enum { PUSH_UP, PUSH_DOWN, PUSH_LET_GO };                           /* states of
 enum { SWITCH_OFF, SWITCH_ON, SWITCH_TURNS_OFF, SWITCH_TURNS_ON };  /* and the second kind */
 enum { CALL_NEVER, CALL_ON_RELEASE, CALL_ON_TOUCH };
 typedef struct {
-    int cells[2];                   /* plain, pressed */
+    void *cells[2];                   /* plain, pressed */
     int kind;
     int state;
     int touched;

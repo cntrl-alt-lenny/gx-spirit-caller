@@ -1,7 +1,7 @@
 /* data_02101738 (12 bytes, 4-aligned): string constant.
  * "publicip" (8 chars + NUL, zero-padded to 12 bytes (automatic from array
  * size > literal length)).
- * Reader(s): func_02066010 (relocs.txt from:0x0206621c kind:load
+ * Reader(s): GsReport_SendServerReport (relocs.txt from:0x0206621c kind:load
  * to:0x02101738).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x02101738-0x02101744.

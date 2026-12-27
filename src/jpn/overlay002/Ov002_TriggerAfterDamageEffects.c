@@ -1,93 +1,140 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_battle.h"
+#include "game/card_ids.h"
 
-typedef struct S { int f0,f4,f8,fc,f10; int pad14[6]; int f2c,f30,f34; } S;
-struct G { int f0,f4,f8,fc,f10,f14,f18,f1c,f20,f24; };
-struct Bits { u32 id:9,side:1,slot:4,flag:1,face:1,a:1,b:1,rest:14; };
-typedef union { struct Bits b; u32 raw; } Extra;
-extern S gOv002_BattleSides[];
-extern struct G gOv002_Battle;
-
-extern int Card_GetFlipKind(int);
-extern int func_ov002_021bacd0(S *);
+extern int Card_GetFlipKind(int id);
+extern int func_ov002_021bacd0(Ov002BattleCard *card);
 extern int Ov002_GetSlotType(int player, int slot);
-extern void Ov002_QueueCommand(u16,u16,u16,u16);
-extern void Ov002_QueueAddSlotEffect(int arg0, int arg1, unsigned short arg2, int arg3, unsigned short arg4);
-extern void Ov002_QueueCardActivation(int,int,int);
-extern int func_ov002_021e2fc4(int,int,int);
-extern int func_ov002_021fd72c(u32,u16,int);
-extern int func_ov002_0225499c(void);
-extern int func_ov002_022560f8(void);
+extern void Ov002_QueueCommand(u16 command, u16 first, u16 second, u16 third);
+extern void Ov002_QueueAddSlotEffect(int player, int slot, u16 effect, int kind, u16 value);
+extern void Ov002_QueueCardActivation(int player, int area, int copy);
+extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
+extern int Ov002_CheckPackedEffectActivation(u32 packed, u16 value, int extra);
+extern int Ov002_ApplyDuplicateRule1343(void);
+extern int Ov002_RecheckReaperDestruction(void);
+
+/* Using the macro directly changes the compiled instructions. */
 static inline u32 pack(u32 player, u32 slot, int card) {
-    return ((player << 31) & 0x80000000) | 0x2a200000 | ((slot << 16) & 0x1f0000) | (u16)card;
+    return CARD_TRIGGER(AFTER_DAMAGE_TRIGGER, player, slot, card);
 }
-int Ov002_TriggerAfterDamageEffects(int side) {
-    S *p = &gOv002_BattleSides[side];
-    int other = gOv002_Battle.f4;
-    S *q = &gOv002_BattleSides[1-side];
-    u32 packed;
-    int flag;
-    Extra extra;
-    if (gOv002_Battle.f8 != 0) return 1;
-    switch (data_ov002_022cf08c.battleStepState) {
+
+/* Check both monsters' effects after damage, then the target's flip effect. */
+int Ov002_TriggerAfterDamageEffects(int player) {
+    Ov002BattleCard *attacker = &gOv002_BattleSides[player];
+    int other = BATTLE.other;
+    Ov002BattleCard *target = &gOv002_BattleSides[1 - player];
+    u32 event;
+    int trigger;
+    FlipEvent extra;
+
+    if (BATTLE.direct != 0) {
+        return 1;
+    }
+
+    switch (DUEL.battleStepState) {
     case 0:
-        if (func_ov002_0225499c() != 0) return 0;
-        if (func_ov002_022560f8() != 0) return 0;
-        packed = pack(other, gOv002_Battle.f20, q->f10);
-        if (q->f10 == 0x1770 && gOv002_Battle.f24 != 0)
-            func_ov002_021e2fc4(packed,(u16)q->fc,0);
-        data_ov002_022cf08c.battleStepState++;
+        if (Ov002_ApplyDuplicateRule1343() != 0) {
+            return 0;
+        }
+        if (Ov002_RecheckReaperDestruction() != 0) {
+            return 0;
+        }
+        event = pack(other, BATTLE.otherSlot, target->id);
+        if (target->id == MARSHMALLON && BATTLE.revealedId != 0) {
+            Ov002_TryTriggerEffect(event, (u16)target->packed, 0);
+        }
+        DUEL.battleStepState++;
         return 0;
+
     case 1:
-        packed = pack(side, gOv002_Battle.f1c, p->f10);
-        flag = 0;
-        switch (p->f10) {
-        case 0x10a6: flag=1; break;
-        case 0x112f: case 0x1135:
-            if (func_ov002_021bacd0(p)) {
-                Ov002_QueueCardActivation(side,gOv002_Battle.f1c,p->fc);
-                Ov002_QueueCommand((other ? 0x8000:0)|0x47,(u16)gOv002_Battle.f20,5,0);
+        event = pack(player, BATTLE.slot, attacker->id);
+        trigger = 0;
+        switch (attacker->id) {
+        case D_D_WARRIOR:
+            trigger = 1;
+            break;
+        case 0x112f:
+        case 0x1135:
+            if (func_ov002_021bacd0(attacker)) {
+                Ov002_QueueCardActivation(player, BATTLE.slot, attacker->packed);
+                Ov002_QueueCommand((other ? SECOND_PLAYER : 0) | DUEL_CMD_SET_STEEL_SCORPION_COUNT,
+                        (u16)BATTLE.otherSlot, 5, 0);
             }
             break;
-        case 0x15d9: case 0x18e6: flag=q->f2c; break;
-        case 0x1657: if(side!=other)flag=1; break;
-        case 0x172c: flag=p->f2c!=0 && side!=other; break;
-        case 0x1866: flag = !q->f2c; break;
+        case 0x15d9:
+        case 0x18e6:
+            trigger = target->destroy;
+            break;
+        case D_D_WARRIOR_LADY:
+            if (player != other) {
+                trigger = 1;
+            }
+            break;
+        case D_D_ASSAILANT:
+            trigger = attacker->destroy != 0 && player != other;
+            break;
+        case 0x1866:
+            trigger = !target->destroy;
+            break;
         }
-        if (flag) func_ov002_021e2fc4(packed,(u16)p->fc,0);
-        packed = pack(other, gOv002_Battle.f20, q->f10);
-        flag=0;
-        switch(q->f10) {
-        case 0x10a6: case 0x1310: case 0x14f1: flag=1; break;
-        case 0x1130:
-            if(func_ov002_021bacd0(q) && Ov002_GetSlotType(side,gOv002_Battle.f1c)!=7) {
-                Ov002_QueueCardActivation(other,gOv002_Battle.f20,q->fc);
-                Ov002_QueueCommand((side ? 0x8000:0)|0x47,(u16)gOv002_Battle.f1c,3,0);
+        if (trigger) {
+            Ov002_TryTriggerEffect(event, (u16)attacker->packed, 0);
+        }
+
+        event = pack(other, BATTLE.otherSlot, target->id);
+        trigger = 0;
+        switch (target->id) {
+        case D_D_WARRIOR:
+        case WALL_OF_ILLUSION:
+        case 0x14f1:
+            trigger = 1;
+            break;
+        case STEEL_SCORPION:
+            if (func_ov002_021bacd0(target) && Ov002_GetSlotType(player, BATTLE.slot) != 7) {
+                Ov002_QueueCardActivation(other, BATTLE.otherSlot, target->packed);
+                Ov002_QueueCommand((player ? SECOND_PLAYER : 0) | DUEL_CMD_SET_STEEL_SCORPION_COUNT,
+                        (u16)BATTLE.slot, 3, 0);
             }
             break;
         case 0x1208:
-            if(func_ov002_021bacd0(q) && Ov002_GetSlotType(side,gOv002_Battle.f1c)!=2) {
-                Ov002_QueueCardActivation(other,gOv002_Battle.f20,q->fc);
-                Ov002_QueueAddSlotEffect(gOv002_Battle.f0,gOv002_Battle.f1c,(u16)q->f10,0x21,0);
+            if (func_ov002_021bacd0(target) && Ov002_GetSlotType(player, BATTLE.slot) != 2) {
+                Ov002_QueueCardActivation(other, BATTLE.otherSlot, target->packed);
+                Ov002_QueueAddSlotEffect(BATTLE.player, BATTLE.slot, (u16)target->id, 0x21, 0);
             }
             break;
-        case 0x13b1: flag=p->f2c!=0 && side!=other; break;
-        case 0x15d9: case 0x18e6: flag=p->f2c; break;
-        case 0x1657: if(side!=other)flag=1; break;
-        case 0x172c: flag=q->f2c!=0 && side!=other; break;
-        case 0x1866: flag = !p->f2c; break;
+        case TIMEATER:
+            trigger = attacker->destroy != 0 && player != other;
+            break;
+        case 0x15d9:
+        case 0x18e6:
+            trigger = attacker->destroy;
+            break;
+        case D_D_WARRIOR_LADY:
+            if (player != other) {
+                trigger = 1;
+            }
+            break;
+        case D_D_ASSAILANT:
+            trigger = target->destroy != 0 && player != other;
+            break;
+        case 0x1866:
+            trigger = !attacker->destroy;
+            break;
         }
-        if(flag)func_ov002_021e2fc4(packed,(u16)q->fc,0);
-        if(gOv002_Battle.f24 != 0 && Card_GetFlipKind(gOv002_Battle.f24) != 0) {
-            extra.b.id=q->fc;
-            extra.b.side=other;
-            extra.b.slot=q->f4;
-            extra.b.face=1;
-            extra.b.flag=q->f8;
-            extra.b.a=0;
-            extra.b.b=0;
-            if(func_ov002_021fd72c(packed,(u16)extra.b.id,extra.raw)) {
-                Ov002_QueueCommand((other?0x8000:0)|0x61,(u16)gOv002_Battle.f24,1,0);
-                func_ov002_021e2fc4(packed,(u16)q->fc,extra.raw);
+        if (trigger) {
+            Ov002_TryTriggerEffect(event, (u16)target->packed, 0);
+        }
+        if (BATTLE.revealedId != 0 && Card_GetFlipKind(BATTLE.revealedId) != 0) {
+            extra.bits.copy = target->packed;
+            extra.bits.player = other;
+            extra.bits.slot = target->slot;
+            extra.bits.revealed = 1;
+            extra.bits.mode = target->mode;
+            extra.bits.unk16 = 0;
+            extra.bits.unk17 = 0;
+            if (Ov002_CheckPackedEffectActivation(event, (u16)extra.bits.copy, extra.packed)) {
+                Ov002_QueueCommand((other ? SECOND_PLAYER : 0) | DUEL_CMD_FLIP_EFFECT,
+                        (u16)BATTLE.revealedId, 1, 0);
+                Ov002_TryTriggerEffect(event, (u16)target->packed, extra.packed);
             }
         }
         return 1;

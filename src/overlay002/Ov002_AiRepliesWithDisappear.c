@@ -1,39 +1,23 @@
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "game/ov002_ai.h"
 
-struct Node {
-    u16 f0;
-    u16 side : 1;
-    u16 rest : 15;
-    u16 f4;
-    u16 cnt : 8;
-    u16 cnthi : 8;
-};
+extern unsigned short Ov002_GetTargetSlot(void *node, int);
+extern u32 Ov002_GetTargetCopy(void *effect, int index);
 
-struct Glob {
-    u32 f0, f4, f8, fc;
-    u32 f10;
-};
-
-extern struct Glob data_ov002_022cd524;
-extern unsigned short Ov002_GetTargetSlot(void *node, int idx);
-extern u32 Ov002_GetTargetCopy(void *node, int idx);
-
-int Ov002_AiRepliesWithDisappear(struct Node *a, struct Node *b)
-{
+int Ov002_AiRepliesWithDisappear(Ov002Effect *effect, Ov002Effect *previous) {
     int i;
 
-    if (!b)
+    if (!previous) {
         return 0;
-    if (b->side == a->side)
+    }
+    if (previous->player == effect->player) {
         return 0;
-    for (i = 0; i < b->cnt; i++) {
-        int r = Ov002_GetTargetSlot(b, i);
-        u16 v = r;
-        int type = (v >> 8) & 0xff;
-        if ((r & 0xff) != a->side && type == 0xe) {
-            data_ov002_022cd524.f10 = Ov002_GetTargetCopy(b, i);
+    }
+    for (i = 0; i < previous->targetCount; i++) {
+        int target = Ov002_GetTargetSlot(previous, i);
+        u16 packed = target;
+        int area = (packed >> 8) & 0xff;
+        if ((target & 0xff) != effect->player && area == GRAVE) {
+            AI_STATE.choice = Ov002_GetTargetCopy(previous, i);
             return 1;
         }
     }

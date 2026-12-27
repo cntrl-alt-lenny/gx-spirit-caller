@@ -1,4 +1,4 @@
-extern int strcmp(const char *a, const char *b);
+extern int strcmp(const char *left, const char *right);
 
 typedef struct {
     const char *key;

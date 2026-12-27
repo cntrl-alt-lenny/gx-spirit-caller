@@ -4,7 +4,7 @@ extern char data_ov002_022cf16c[];
 extern char data_ov002_022cf178[];
 extern unsigned short data_ov002_022d0e6c[];
 extern void Ov002_DestroyHandCard(int self, int a, int b, int c);
-extern void func_ov002_0226af78(int a, int b);
+extern void Ov002_RequestRandomHandChoice(int player, int removeCount);
 
 int Ov002_ResolveElementalHeroAquaNeos(struct S *p) {
     int idx;
@@ -12,7 +12,7 @@ int Ov002_ResolveElementalHeroAquaNeos(struct S *p) {
     case 0x80:
         idx = 1 - p->b;
         if (*(int *)(data_ov002_022cf178 + (idx & 1) * 0x868) == 0) return 0;
-        func_ov002_0226af78(idx, 0);
+        Ov002_RequestRandomHandChoice(idx, 0);
         return 0x7f;
     case 0x7f:
         idx = 1 - p->b;

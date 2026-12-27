@@ -1,7 +1,7 @@
-/* func_0205d600: thunk — `func_02054454(*(int *)(*p + 0x428))`. */
+/* func_0205d600: thunk — `GsHash_DeleteItem(*(void **)(*p + 0x428))`. */
 
-extern int func_02054454(int v, int);
+extern int GsHash_DeleteItem(void *self, void *value);
 
-int func_0205d600(int **p, int arg1) {
-    return func_02054454(*(int *)((char *)*p + 0x428), arg1);
+int func_0205d600(int **p, void *arg1) {
+    return GsHash_DeleteItem(*(void **)((char *)*p + 0x428), arg1);
 }

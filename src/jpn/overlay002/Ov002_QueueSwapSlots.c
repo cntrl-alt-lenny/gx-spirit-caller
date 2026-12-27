@@ -1,7 +1,10 @@
+#include "game/ov002_command_ids.h"
+
 #include "../game/ov002_duel.h"
 
 extern void Ov002_UnlinkViserDesOnControlChange(int arg0, int arg1);
-extern void Ov002_QueueCommand(unsigned short a0, unsigned short a1, unsigned short a2, unsigned short a3);
+extern void Ov002_QueueCommand(unsigned short command, unsigned short a1, unsigned short a2,
+        unsigned short a3);
 extern void Ov002_TriggerControlChangeEffects(int arg0, int arg1);
 void Ov002_QueueSwapSlots(int flag, unsigned short arg1, unsigned short arg2) {
     unsigned char a = arg1;
@@ -13,7 +16,8 @@ void Ov002_QueueSwapSlots(int flag, unsigned short arg1, unsigned short arg2) {
     if (id1 == 0 || id2 == 0) return;
     Ov002_UnlinkViserDesOnControlChange(arg1, arg2);
     Ov002_UnlinkViserDesOnControlChange(arg2, arg1);
-    Ov002_QueueCommand((unsigned short)((flag ? 0x8000 : 0) | 0x3e), arg1, arg2, 0);
+    Ov002_QueueCommand((unsigned short)((flag ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_SWAP_SLOTS),
+            arg1, arg2, 0);
     Ov002_TriggerControlChangeEffects(arg1, arg2);
     Ov002_TriggerControlChangeEffects(arg2, arg1);
 }

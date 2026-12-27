@@ -1,6 +1,6 @@
 #include "../game/ov005_local.h"
 
-extern void Text_DrawGlyph(TextState *text, int letter, u8 *tiles, int x, int y, int size);
+extern void Text_DrawGlyph(TextState *text, int code, u8 *tiles, int x, int y, int size);
 
 #define KEY_TILES 0x1e80            /* in the memory of the sprites */
 #define KEY_SIZE (4 * TILE_SIZE)

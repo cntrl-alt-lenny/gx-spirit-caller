@@ -62,7 +62,7 @@ int Ov006_OpenRecipeList(RecipePage *page) {
     path = page->cardPaths[0];
     for (i = 0; i < RECIPE_CARDS; i++) {
         path[0] = 0;
-        Script_SetPath(i, (int)path);
+        Script_SetPath(i, path);
         path += sizeof(page->cardPaths[0]);
     }
     store = &gOv006_CardStore;

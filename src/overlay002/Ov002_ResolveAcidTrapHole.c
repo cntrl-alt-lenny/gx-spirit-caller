@@ -7,14 +7,14 @@ struct State { char pad[0x5a8]; int action; };
 extern struct State data_ov002_022ce288;
 
 extern u16 Ov002_GetTargetSlot(struct node *, int);
-extern int Ov002_IsTargetStillThere(struct Node *, int, int *);
-extern void Ov002_FlipCardByEffect(struct Ov002Self *, int, int, int);
-extern void Ov002_QueueSetSlotFlag(int, int, int, int);
-extern void Ov002_QueueSendCardId(int, int);
-extern void Ov002_QueueWait(int);
-extern void func_ov002_02253ea4(int, int);
+extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
+extern void Ov002_FlipCardByEffect(struct Ov002Self *self, int, int, int);
+extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
+extern void Ov002_QueueSendCardId(int player, int cardId);
+extern void Ov002_QueueWait(int threshold);
+extern void Ov002_UpdatePumpking(int standbyPlayer, int skip);
 extern int Ov002_GetSlotDefense(int, int);
-extern int Ov002_TryDestroySlot(struct Ov002Self *, int, int);
+extern int Ov002_TryDestroySlot(struct Ov002Self *self, int player, int idx);
 extern void func_ov002_021e2b3c(void);
 extern void func_ov002_021e2c5c(void);
 int Ov002_ResolveAcidTrapHole(struct Ov002Self *self) {
@@ -39,7 +39,7 @@ int Ov002_ResolveAcidTrapHole(struct Ov002Self *self) {
  case 0x7f:
   Ov002_QueueSendCardId(player, id);
   Ov002_QueueWait(30);
-  func_ov002_02253ea4(-1, 0);
+  Ov002_UpdatePumpking(-1, 0);
   return 0x7e;
  case 0x7e:
   if (Ov002_GetSlotDefense(player, row) > 2000) {

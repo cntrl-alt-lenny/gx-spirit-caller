@@ -1,10 +1,14 @@
-struct Obj { int f0; int pad4; int f8; int fc; int f10; };
-
+struct Obj {
+    int f0;
+    int pad4;
+    int f8;
+    int fc;
+    int f10;
+};
 extern int SND_IsFinishedCommandTag(int a);
 extern int SND_GetChannelStatus(void);
 
-int NNS_SndWaveOutIsPlaying(struct Obj *o)
-{
+int NNS_SndWaveOutIsPlaying(struct Obj *o) {
     if (o->f8 == 0) {
         return 0;
     }

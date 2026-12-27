@@ -3,7 +3,7 @@
 extern const char gOv004_PathSoundDataSdat[];
 
 extern void NNS_SndInit(void);
-extern void NNS_SndArcInitOnMemory(void *work, void *file);
+extern void NNS_SndArcInitOnMemory(void *work, void *base);
 extern int NNS_SndArcPlayerSetup(int heap);
 /* Clears the sound handle. */
 extern void func_02087ec8(void **handle);

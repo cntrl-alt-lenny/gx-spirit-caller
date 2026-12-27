@@ -1,14 +1,15 @@
-typedef unsigned short u16;
-typedef struct { u16 f0; u16 b0 : 1; } Self022885ec;
+#include "../game/ov002_ai.h"
 
-extern int func_ov002_02280870(int b0);
-extern int func_ov002_02281650(Self022885ec *self, int notb0, int one);
-extern int func_ov002_022816e4(int notb0);
+extern int Ov002_AiCompareBoards(int player);
+extern int Ov002_AiCountPriorityMonsterTargets(Ov002Effect *effect, int player, int one);
+extern int Ov002_AiCountPrioritySpellsAndTraps(int player);
 
-int Ov002_AiRepliesWithVolcanicEruption(Self022885ec *self) {
-    if (func_ov002_02280870(self->b0) >= 0)
+int Ov002_AiRepliesWithVolcanicEruption(Ov002Effect *effect) {
+    if (Ov002_AiCompareBoards(effect->player) >= 0) {
         return 0;
-    int r1 = func_ov002_02281650(self, 1 - self->b0, 1);
-    int r2 = func_ov002_022816e4(1 - self->b0);
-    return (r1 + r2) != 0;
+    }
+    int monsters = Ov002_AiCountPriorityMonsterTargets(effect, 1 - effect->player, 1);
+    int backRow = Ov002_AiCountPrioritySpellsAndTraps(1 - effect->player);
+
+    return (monsters + backRow) != 0;
 }

@@ -4,12 +4,12 @@
  * Card_IsMonster result must agree with (idx < 5) to continue, then a
  * chain of self/player/idx gate checks (021c1e10, 021c1d64, 021c1fa4).
  */
-extern int Ov002_GetSlotCardId(int player, int idx);
+extern int Ov002_GetSlotCardId(int player, int slot);
 extern int func_ov002_021b7ad8(int id);
 extern int Card_IsMonster(int id);
-extern int func_ov002_021c1e10(void *self, int player, int idx);
+extern int func_ov002_021c1e10(void *card, int side, int slot);
 extern int func_ov002_021c1d64(void *self, int player, int idx);
-extern int func_ov002_021c1fa4(void *self, int player, int idx, int d);
+extern int func_ov002_021c1fa4(void *card, int side, int slot, int check);
 extern char data_ov002_022cf0c4[];
 
 int Ov002_FitsSlotDoubleSnare(void *self, int player, int idx) {

@@ -1,42 +1,24 @@
-#include "ov002_core.h"
+#include "game/ov002_battle.h"
 
-extern char data_ov002_022d0250[];
-extern int  Ov002_CanAttackMonster(int a, int b, int c, int d, int e);
+extern int Ov002_CanAttackMonster(int player, int slot, int other, int target, int mode);
 
-typedef struct {
-    int header0;
-    int header4;
-    int computedArr[5];
-    int tableArr[5];
-    int resultArr[5];
-} OutSelf;
+/* A replay depends on the whole choice of targets, including the empty slots. */
+void Ov002_SaveAttackChoices(AttackSnapshot *snapshot) {
+    int slot;
+    u32 copy;
+    Ov002CardWord *card;
 
-void Ov002_SaveAttackChoices(void *selfPtr) {
-    OutSelf *self = selfPtr;
-    int i;
-    unsigned int rowVal;
-    unsigned int computed;
-    unsigned int tableVal;
-    unsigned char *row;
+    card = &DUEL.players[BATTLE.player & 1].slots[BATTLE.slot].card;
+    copy = COPY_AT(card);
+    snapshot->attackerCopy = copy;
+    snapshot->attackerCount = DUEL.records[copy].count;
 
-    row = data_ov002_022cf16c + (*(int *)(gOv002_Battle) & 1) * 0x868 + 0x30;
-    row = row + *(int *)(gOv002_Battle + 0x1c) * 20;
-    rowVal = *(unsigned int *)row;
-    computed = ((rowVal << 2) >> 24) * 2 + ((rowVal << 18) >> 31);
-    self->header0 = computed;
-    tableVal = *(unsigned short *)(data_ov002_022d0250 + computed * 4);
-    self->header4 = (tableVal << 17) >> 30;
-
-    for (i = 0; i < 5; i++) {
-        row = data_ov002_022cf16c + (*(int *)(gOv002_Battle + 0x4) & 1) * 0x868 + 0x30;
-        row = row + i * 20;
-        rowVal = *(unsigned int *)row;
-        computed = ((rowVal << 2) >> 24) * 2 + ((rowVal << 18) >> 31);
-        self->computedArr[i] = computed;
-        tableVal = *(unsigned short *)(data_ov002_022d0250 + computed * 4);
-        self->tableArr[i] = (tableVal << 17) >> 30;
-        self->resultArr[i] = Ov002_CanAttackMonster(
-            *(int *)(gOv002_Battle), *(int *)(gOv002_Battle + 0x1c),
-            *(int *)(gOv002_Battle + 0x4), i, 0);
+    for (slot = 0; slot < MONSTER_SLOTS; slot++) {
+        card = &DUEL.players[BATTLE.other & 1].slots[slot].card;
+        copy = COPY_AT(card);
+        snapshot->targetCopy[slot] = copy;
+        snapshot->targetCount[slot] = DUEL.records[copy].count;
+        snapshot->canAttack[slot] =
+            Ov002_CanAttackMonster(BATTLE.player, BATTLE.slot, BATTLE.other, slot, 0);
     }
 }

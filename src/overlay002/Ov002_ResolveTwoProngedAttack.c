@@ -1,9 +1,9 @@
-/* Ov002_ResolveTwoProngedAttack: gated variant of the func_ov002_022123fc family
- * (same Ov002_IsTargetStillThere/func_ov002_0225764c mask-accumulate shape,
+/* Ov002_ResolveTwoProngedAttack: gated variant of the Ov002_ResolveDestroyUpToTwoTargets family
+ * (same Ov002_IsTargetStillThere/Ov002_EffectStillFitsSlot mask-accumulate shape,
  * "DECL-ORDER: i+out before mask" + "(u16)out>>8 3-shift" recipe). Only
  * runs when self's field6 top byte == 3 (also the loop bound); after the
  * loop, gates the final Ov002_DestroySlots(self, mask) dispatch on
- * func_ov002_021b4618(mask) == 3. */
+ * Ov002_CountSetBits(mask) == 3. */
 typedef unsigned short u16;
 
 struct Self {
@@ -14,9 +14,9 @@ struct Self {
     } f6;
 };
 
-extern int Ov002_IsTargetStillThere(void *self, int i, int *out);
-extern int func_ov002_0225764c(void *self, int a, int b);
-extern int func_ov002_021b4618(int a);
+extern int Ov002_IsTargetStillThere(void *self, int idx, int *out);
+extern int Ov002_EffectStillFitsSlot(void *effect, int player, int slot);
+extern int Ov002_CountSetBits(int bits);
 extern int Ov002_DestroySlots(void *self, int mask);
 
 int Ov002_ResolveTwoProngedAttack(struct Self *self) {
@@ -32,12 +32,12 @@ int Ov002_ResolveTwoProngedAttack(struct Self *self) {
         if (Ov002_IsTargetStillThere(self, i, &out) != 0) {
             int lo = out & 0xff;
             int hi = ((u16)out >> 8) & 0xff;
-            if (func_ov002_0225764c(self, lo, hi) != 0)
+            if (Ov002_EffectStillFitsSlot(self, lo, hi) != 0)
                 mask |= 1 << (hi + (lo << 4));
         }
     }
 
-    if (func_ov002_021b4618(mask) == 3)
+    if (Ov002_CountSetBits(mask) == 3)
         Ov002_DestroySlots(self, mask);
 
 tail:

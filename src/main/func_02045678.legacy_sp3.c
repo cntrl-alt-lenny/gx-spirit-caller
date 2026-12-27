@@ -8,7 +8,7 @@ struct S0219dad0 {
 
 extern struct S0219dad0 *data_0219dad0;
 extern int func_0203cbc0(void);
-extern void func_0204525c(int a0, int a1);
+extern void Dwc_SetError(int a0, int a1);
 
 int func_02045678(void) {
     int result;
@@ -26,11 +26,11 @@ int func_02045678(void) {
     }
     if (result < 0) {
         if (result >= -10) {
-            func_0204525c(9, result - 700);
+            Dwc_SetError(9, result - 700);
             data_0219dad0->field_4 = 8;
             return 8;
         }
-        func_0204525c(5, result);
+        Dwc_SetError(5, result);
         data_0219dad0->field_4 = 7;
         return 7;
     }

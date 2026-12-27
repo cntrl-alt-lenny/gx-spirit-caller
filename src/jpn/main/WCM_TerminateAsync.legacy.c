@@ -4,12 +4,12 @@
 #include <nitro/wm_state.h>
 
 extern int WMi_GetStatusAddress(void);
-extern int WM_Disable(int a0);
-extern int WM_PowerOff(int a0);
+extern int WM_Disable(int callback);
+extern int WM_PowerOff(int callback);
 typedef struct Callback Callback;
 extern int WM_Reset(void (*callback)(Callback *));
-extern void WcmWmcbCommon(void *event);
-extern void WcmWcmbReset(void *event);
+extern void WcmWmcbCommon(void *self);
+extern void WcmWcmbReset(void *self);
 extern unsigned char *gWcmWork;
 
 int WCM_TerminateAsync(void) {

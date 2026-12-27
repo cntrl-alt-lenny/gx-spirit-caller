@@ -3,15 +3,15 @@
 typedef struct Owner Owner;
 typedef struct { int first, second; } Pair;
 struct Owner { unsigned char bytes[0x1a4]; Pair slots[6]; char tail[0x2bc]; };
-extern int GsMem_Alloc(int a);
-extern void GsMem_Free(int a);
+extern void *GsMem_Alloc(int size);
+extern void GsMem_Free(void *block);
 extern int func_0205d8d0(Owner **pp);
 extern void func_02060430(int a, ...);
 extern int func_02056520(Owner **pp);
 extern void func_02056680(void **a0);
 extern void func_020552ac(void);
 extern int Gs_GetMilliseconds(void);
-extern void func_020a985c(void *p);
+extern void func_020a985c(unsigned int seed);
 extern char data_020ffe60[];
 #define I(o) (*(int *)((char *)p + (o)))
 int func_020566c8(Owner **out, int a, int b) {
@@ -31,7 +31,7 @@ int func_020566c8(Owner **out, int a, int b) {
     I(0x46c) = a;
     I(0x470) = b;
     if (func_0205d8d0(&p) == 0) {
-        GsMem_Free((int)p);
+        GsMem_Free(p);
         p = 0;
         return 1;
     }
@@ -48,7 +48,7 @@ int func_020566c8(Owner **out, int a, int b) {
         return result;
     }
     func_020552ac();
-    func_020a985c((void *)Gs_GetMilliseconds());
+    func_020a985c(Gs_GetMilliseconds());
     *out = p;
     return 0;
 }

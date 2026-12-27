@@ -1,7 +1,7 @@
 extern int func_02046a5c(int *out);
-extern int func_02046ac4(void);
+extern int Dwc_GetLocalPlayerId(void);
 extern int func_02052818(int a, int b, int c);
-extern int func_020526b8(int idx, int arg1);
+extern int DwcData_SetPlayerTimeout(int idx, int arg1);
 
 typedef struct {
     char pad[0xea4];
@@ -20,7 +20,7 @@ void func_020327e4(Context *ctx) {
     skipped = 0;
     for (i = 0; i < count; i++) {
         int item = ((unsigned char *)list)[i];
-        if (item == func_02046ac4()) {
+        if (item == Dwc_GetLocalPlayerId()) {
             skipped++;
         } else {
             int stride = ctx->stride;
@@ -28,7 +28,7 @@ void func_020327e4(Context *ctx) {
             int offset = i - skipped;
             base += offset * stride;
             func_02052818(item, base, stride);
-            func_020526b8(((unsigned char *)list)[i], ctx->value);
+            DwcData_SetPlayerTimeout(((unsigned char *)list)[i], ctx->value);
         }
     }
 }

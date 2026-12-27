@@ -22,7 +22,7 @@ struct F0220C830_Self {
     struct F0220C830_F14 f14;
 };
 
-extern int Card_IsMonster(int x);
+extern int Card_IsMonster(int id);
 
 int Ov002_CanActivateOptionHunter(struct F0220C830_Self *self) {
     if (self->f2.tag6 == 0x16) {

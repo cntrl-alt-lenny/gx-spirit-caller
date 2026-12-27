@@ -1,6 +1,6 @@
 /* data_020feaa0 (32 bytes, 4-aligned): string constant.
  * "ALLOC DWCnetcheck->body_wayport" (31 chars + NUL).
- * Reader(s): func_020421d8 (relocs.txt from:0x02043158 kind:load
+ * Reader(s): DwcNetCheck_RunWorker (relocs.txt from:0x02043158 kind:load
  * to:0x020feaa0).
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x020feaa0-0x020feac0.

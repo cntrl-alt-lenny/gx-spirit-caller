@@ -1,90 +1,107 @@
-typedef unsigned short u16;
-typedef struct Rec { unsigned int id:13; unsigned int flag13:1; unsigned int b14:3; unsigned int b17:1; unsigned int b18:1; unsigned int b19:1; unsigned int b20:1; unsigned int b21:1; unsigned int hi:8; unsigned int pad:2; } Rec;
-typedef struct { u16 player:1; u16 kind:5; u16 extra:8; u16 flag14:1; u16 flag15:1; } Packed;
-typedef struct { u16 flags, kind, dest, id; char pad[0x804]; int active, state, timer; Rec card; } State;
-extern State data_ov002_022ce870;
+#include "../game/ov002_command.h"
+#include "game/card_ids.h"
+
 extern int data_ov002_022cd65c[];
-extern Rec data_ov002_022cf088;
+extern Ov002CardWord data_ov002_022cf088;
 extern char data_ov002_022cf1a8[];
 extern unsigned int Card_GetLevel(int id);
-extern int Card_IsMonster(int x);
-extern int Card_IsToken(int x);
-extern void func_ov002_021b0b24(int self, int arg1);
-extern void func_ov002_021b1e40(int a0,int a1,int a2,int a3,int a4);
-extern void Ov002_CopyCardWord(int *dst,const int *src);
-extern unsigned int Ov002_FindCard(int id);
-extern void Ov002_RemoveCardAt(int player,int kind,int extra);
-extern void Ov002_PlaceCardAt(int arg0,int kind,int v,struct Rec *p);
-extern void Ov002_AddToActiveCardCounters(int player,int arg1,int arg2);
-extern void Ov002_SetActiveCardFlag5(int player,int arg);
-extern void *Ov002_GetCardWord(int player,int kind,int extra);
-extern int Ov002_GetBattlePositionAt(int player,int kind,int extra);
-extern int func_ov002_021c97ac(int player,int kind,int extra);
-extern int func_ov002_0229acd0(int a,int b,int c,int d);
-extern int Ov002_IsScreenCommandBusy(int arg);
+extern int Card_IsMonster(int id);
+extern int Card_IsToken(int id);
+extern void Ov002_AddToDuelRecord(int id, int amount);
+extern void Ov002_AppendSlotEffect(int player, int slot, int kindAndParameter, int pair, int value);
+extern void Ov002_CopyCardWord(int *dst, const int *src);
+extern unsigned int Ov002_FindCard(int copy);
+extern void Ov002_RemoveCardAt(int player, int kind, int extra);
+extern void Ov002_PlaceCardAt(int player, int kind, int options, Ov002CardWord *card);
+extern void Ov002_AddToActiveCardCounters(int player, int arg1, int arg2);
+extern void Ov002_SetActiveCardFlag5(int player, int arg);
+extern void *Ov002_GetCardWord(int player, int area, int index);
+extern int Ov002_GetBattlePositionAt(int player, int area, int index);
+extern int func_ov002_021c97ac(int player, int area, int index);
+extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
+extern int Ov002_IsScreenCommandBusy(int screen);
+
 void Ov002_CommandTributeCard(void) {
-    int player = (data_ov002_022ce870.flags & 0x8000) ? 1 : 0;
-    int kind = data_ov002_022ce870.kind;
-    int dest = data_ov002_022ce870.dest;
-    int id = data_ov002_022ce870.id;
-    int extra = (u16)(Ov002_FindCard(id) >> 16);
-    Rec *p;
-    Packed from, to;
-    switch (data_ov002_022ce870.state) {
+    int player = COMMAND_PLAYER;
+    int area = COMMAND.a;
+    int destination = COMMAND.b;
+    int copy = COMMAND.c;
+    int index = (u16)(Ov002_FindCard(copy) >> 16);
+    Ov002CardWord *card;
+    Ov002CardLocation from, to;
+
+    switch (COMMAND_QUEUE.step) {
     case 0:
-        if (Ov002_IsScreenCommandBusy(0x2a) != 0) return;
-        data_ov002_022ce870.state++;
+        if (Ov002_IsScreenCommandBusy(0x2a) != 0) {
+            return;
+        }
+        COMMAND_QUEUE.step++;
         break;
     case 1:
-        func_ov002_0229acd0(0x2a,player,kind,id);
-        data_ov002_022ce870.state++;
-        data_ov002_022ce870.timer = 0;
+        Ov002_StartScreenCommand(0x2a, player, area, copy);
+        COMMAND_QUEUE.step++;
+        COMMAND_QUEUE.scratch = 0;
         break;
     case 2:
-        if (Ov002_IsScreenCommandBusy(0x2a) != 0) return;
-        data_ov002_022ce870.state++;
+        if (Ov002_IsScreenCommandBusy(0x2a) != 0) {
+            return;
+        }
+        COMMAND_QUEUE.step++;
         break;
     case 3:
-        p = Ov002_GetCardWord(player,kind,extra);
-        p->b20 = 0;
-        p->b17 = 0;
-        p->b19 = 0;
-        p->b18 = 0;
-        if (dest == 15) p->b21 = 0;
-        if (dest == 14 && Card_IsToken(p->id) == 0) {
-            if (kind < 5 && dest == 14 && Card_IsMonster(p->id) != 0) {
-                if (player == p->flag13) *(unsigned int *)(data_ov002_022cf1a8 + (player & 1) * 0x868) |= 0x2000000;
-                if ((int)Card_GetLevel(p->id) >= 8) func_ov002_021b1e40(player,11,1,0x165a,0);
-                Ov002_AddToActiveCardCounters(0,0x14bf,1 << (p->flag13 << 3));
-                Ov002_AddToActiveCardCounters(1,0x14bf,1 << (p->flag13 << 3));
+        card = Ov002_GetCardWord(player, area, index);
+        card->fromEarlierTurn = 0;
+        card->battleDestructionMark = 0;
+        card->destroyed = 0;
+        card->opposingEffect = 0;
+        if (destination == REMOVED) {
+            card->used = 0;
+        }
+        if (destination == GRAVE && Card_IsToken(card->id) == 0) {
+            if (area < 5 && destination == GRAVE && Card_IsMonster(card->id) != 0) {
+                if (player == card->player) {
+                    *(unsigned int *)(data_ov002_022cf1a8 +
+                                      (player & 1) * (int)sizeof(Ov002Player)) |= 0x2000000;
+                }
+                if ((int)Card_GetLevel(card->id) >= 8) {
+                    Ov002_AppendSlotEffect(player, PLAYER_EFFECTS, 1, 0x165a, 0);
+                }
+                Ov002_AddToActiveCardCounters(0, FATAL_ABACUS, 1 << (card->player << 3));
+                Ov002_AddToActiveCardCounters(1, FATAL_ABACUS, 1 << (card->player << 3));
             }
-            Ov002_AddToActiveCardCounters(0,0x1361,1 << (p->flag13 << 3));
-            Ov002_AddToActiveCardCounters(1,0x1361,1 << (p->flag13 << 3));
-            if (Card_IsMonster(p->id) != 0) Ov002_SetActiveCardFlag5(1-p->flag13,0x1574);
+            Ov002_AddToActiveCardCounters(0, SKULL_INVITATION, 1 << (card->player << 3));
+            Ov002_AddToActiveCardCounters(1, SKULL_INVITATION, 1 << (card->player << 3));
+            if (Card_IsMonster(card->id) != 0) {
+                Ov002_SetActiveCardFlag5(1 - card->player, COFFIN_SELLER);
+            }
         }
-        if (dest == 15 && Card_IsToken(p->id) == 0) {
-            Ov002_AddToActiveCardCounters(0,0x16da,1);
-            Ov002_AddToActiveCardCounters(1,0x16da,1);
+        if (destination == REMOVED && Card_IsToken(card->id) == 0) {
+            Ov002_AddToActiveCardCounters(0, SOUL_ABSORPTION, 1);
+            Ov002_AddToActiveCardCounters(1, SOUL_ABSORPTION, 1);
         }
-        if (player == data_ov002_022cd65c[1]) func_ov002_021b0b24(0x1e,1);
-        Ov002_CopyCardWord((int *)&data_ov002_022cf088,(const int *)p);
+        if (player == data_ov002_022cd65c[1]) {
+            Ov002_AddToDuelRecord(0x1e, 1);
+        }
+        Ov002_CopyCardWord((int *)&data_ov002_022cf088, (const int *)card);
         from.player = (u16)player;
-        from.kind = (u16)kind;
-        from.extra = (u16)extra;
-        from.flag15 = (u16)Ov002_GetBattlePositionAt(from.player,from.kind,from.extra);
-        from.flag14 = (u16)func_ov002_021c97ac(from.player,from.kind,from.extra);
-        to.player = (u16)data_ov002_022ce870.card.flag13;
-        to.kind = (u16)dest;
-        to.extra = (u16)(dest != 13);
-        Ov002_RemoveCardAt(from.player,from.kind,from.extra);
-        Ov002_PlaceCardAt(to.player,to.kind,dest == 15 ? 0 : to.extra,&data_ov002_022cf088);
-        to.flag15 = (u16)Ov002_GetBattlePositionAt(to.player,to.kind,to.extra);
-        to.flag14 = (u16)func_ov002_021c97ac(to.player,to.kind,to.extra);
-        func_ov002_0229acd0(0x18,0x80000 | (u16)(data_ov002_022ce870.card.hi * 2 + data_ov002_022ce870.card.flag13),*(u16 *)&from,*(u16 *)&to);
-        data_ov002_022ce870.state++;
+        from.area = (u16)area;
+        from.index = (u16)index;
+        from.battlePosition = (u16)Ov002_GetBattlePositionAt(from.player, from.area, from.index);
+        from.faceUp = (u16)func_ov002_021c97ac(from.player, from.area, from.index);
+        to.player = (u16)COMMAND_QUEUE.card.player;
+        to.area = (u16)destination;
+        to.index = (u16)(destination != DECK);
+        Ov002_RemoveCardAt(from.player, from.area, from.index);
+        Ov002_PlaceCardAt(
+                to.player, to.area, destination == REMOVED ? 0 : to.index, &data_ov002_022cf088);
+        to.battlePosition = (u16)Ov002_GetBattlePositionAt(to.player, to.area, to.index);
+        to.faceUp = (u16)func_ov002_021c97ac(to.player, to.area, to.index);
+        Ov002_StartScreenCommand(
+                0x18, 0x80000 | (u16)COPY(COMMAND_QUEUE.card), *(u16 *)&from, *(u16 *)&to);
+        COMMAND_QUEUE.step++;
         break;
     default:
-        data_ov002_022ce870.active = 0;
+        COMMAND_QUEUE.active = 0;
         break;
     }
 }

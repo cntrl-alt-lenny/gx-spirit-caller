@@ -12,7 +12,7 @@
  *     ldmia sp!, {r4, pc}
  */
 
-extern int NNS_G2dSetAnimCtrlCurrentFrame(void *p, int);
+extern int NNS_G2dSetAnimCtrlCurrentFrame(void *controller, int frame);
 extern void ApplyCurrentAnimResult_(void *p);
 
 void func_0207fc20(void *p, int arg1) {

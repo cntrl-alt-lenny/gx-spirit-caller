@@ -2,9 +2,9 @@
  * callee. Style A → .legacy.c.
  */
 
-extern int SOCLi_GetCtrlPipe(int a);
-extern int SOCLi_SendCommandPacket(int a, int b);
+extern void *SOCLi_GetCtrlPipe(void *a);
+extern int SOCLi_SendCommandPacket(void *pipe, void *packet);
 
-int func_0206bed8(int a, int b) {
+int func_0206bed8(void *a, void *b) {
     return SOCLi_SendCommandPacket(SOCLi_GetCtrlPipe(a), b);
 }

@@ -3,6 +3,7 @@
 
 extern unsigned char *data_021a6260;
 extern int gGxDmaChannel;
+
 void GX_LoadTexPltt(const void *source, unsigned int offset, unsigned int size) {
     unsigned char *destination = data_021a6260 + offset;
     int channel = gGxDmaChannel;

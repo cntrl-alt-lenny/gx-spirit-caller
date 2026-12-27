@@ -1,7 +1,7 @@
 extern int Ov002_CountActiveCards(int id);
 extern int func_02031838(int x);
 extern unsigned int Card_GetAttribute(int id);
-extern int func_ov002_021b34f4(int row_sel, int col_idx, int lo_want, int hi_want);
+extern int Ov002_GetSlotLinkKind(int player, int slot, int sourcePlayer, int sourceSlot);
 extern int Ov002_CanTributeForSummon(int a0, int a1, int a2);
 extern int Ov002_CountsAsTwoTributes(int self, int id, int player, int slot);
 extern int Ov002_GetSlotAttack(int a, int b);
@@ -36,7 +36,7 @@ int Ov002_CountTributesForSummon(int self, int id, int check)
                     r = own + 0x64;
                     for (; i < 10; q += 0x14, r += 0x14, i++) {
                         if (func_02031838(id) == ((struct Slot *)q)->id && *(unsigned short *)(r + 0x38)) {
-                            if (func_ov002_021b34f4(player, slot, self, i) == 0) valid = 1;
+                            if (Ov002_GetSlotLinkKind(player, slot, self, i) == 0) valid = 1;
                         }
                     }
                 }

@@ -1,16 +1,18 @@
-int Card_IsDestinyHero(int a0) {
-    switch (a0) {
-    case 0x1a02:
-    case 0x1a03:
-    case 0x1a04:
-    case 0x1a05:
-    case 0x1a60:
-    case 0x1a61:
-    case 0x1a62:
-    case 0x1a63:
-    case 0x1a64:
-    case 0x1a65:
-    case 0x1b25:
+#include "game/card_ids.h"
+
+int Card_IsDestinyHero(int id) {
+    switch (id) {
+    case 6658:
+    case 6659:
+    case 6660:
+    case DESTINY_HERO_DREADMASTER:
+    case 6752:
+    case DESTINY_HERO_DASHER:
+    case 6754:
+    case 6755:
+    case DESTINY_HERO_FEAR_MONGER:
+    case 6757:
+    case 6949:
         return 1;
     }
     return 0;

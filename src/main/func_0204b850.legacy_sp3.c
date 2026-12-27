@@ -1,8 +1,8 @@
 #include <nitro/os_time.h>
 
 extern void *DwcMatch_GetWork(void);
-extern int func_0204ead0(int a, int b, int c, int d, int *e, int f);
-extern int func_0204d438(int);
+extern int DwcMatch_SendMatchCommand(int type, int b, int c, int d, int *values, int count);
+extern int DwcMatch_CheckCommandResult(int);
 
 int func_0204b850(int a0, int a1) {
     int extra;
@@ -13,7 +13,7 @@ int func_0204b850(int a0, int a1) {
     } else {
         flag = 0;
     }
-    if (func_0204d438(func_0204ead0(a1, a0, 0, 0, &extra, flag)) != 0) {
+    if (DwcMatch_CheckCommandResult(DwcMatch_SendMatchCommand(a1, a0, 0, 0, &extra, flag)) != 0) {
         return 0;
     }
     {

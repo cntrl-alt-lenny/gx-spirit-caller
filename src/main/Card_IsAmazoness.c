@@ -1,15 +1,17 @@
-int Card_IsAmazoness(int arg0) {
-    switch (arg0) {
-    case 0x143e:
-    case 0x144b:
-    case 0x14a4:
-    case 0x14a6:
-    case 0x14ab:
-    case 0x14af:
-    case 0x14b0:
-    case 0x160d:
-    case 0x160e:
-    case 0x160f:
+#include "game/card_ids.h"
+
+int Card_IsAmazoness(int id) {
+    switch (id) {
+    case 5182:
+    case 5195:
+    case 5284:
+    case AMAZONESS_ARCHERS:
+    case 5291:
+    case 5295:
+    case 5296:
+    case 5645:
+    case 5646:
+    case AMAZONESS_TIGER:
         return 1;
     default:
         return 0;

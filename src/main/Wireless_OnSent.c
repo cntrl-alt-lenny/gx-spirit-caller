@@ -28,10 +28,10 @@ typedef struct { u16 data[PACKET_SIZE / 2]; } Packet;
 extern const u16 data_020be71c[];
 
 extern void VBlank_SetWirelessCallback(void (*callback)(void));
-extern BOOL Wh_StartScan(void (*callback)(ParentInfo *), const u16 *bssid, u16 channel);
+extern BOOL Wh_StartScan(void (*callback)(ParentInfo *), const u16 *mac, u16 channel);
 extern int Wh_StopScan(void);
-extern void Wh_SetGameGroup(u32 ggid);
-extern void Wh_SetLog(void (*trace)(const char *format, ...));
+extern void Wh_SetGameGroup(u32 gameGroup);
+extern void Wh_SetLog(void (*callback)(const char *format, ...));
 extern u16 Wh_GetPresentPlayers(void);
 extern int Wh_GetState(void);
 extern int Wh_GetRole(void);
@@ -39,7 +39,7 @@ extern void func_0202048c(ParentInfo *parent);
 extern int Wh_MeasureChannels(void);
 extern u16 Wh_ChooseChannel(void);
 extern BOOL Wh_Init(void);
-extern BOOL Wh_StartAsParent(int mode, u16 tgid, u16 channel);
+extern BOOL Wh_StartAsParent(int mode, u16 sessionId, u16 channel);
 extern int Wh_StartAsChild(int mode, ParentInfo *parent);
 extern void Wh_SetReceiver(void (*callback)(u16 aid, void *data, u16 size));
 extern BOOL Wh_SendData(const void *data, int size, void (*done)(BOOL ok));
@@ -373,11 +373,11 @@ void Wireless_Search(void) {
     Wireless_StartSearch();
 }
 
-void func_0201d370(void) {
+void Wireless_RequestReset(void) {
     sMode = 2;
 }
 
-void func_0201d384(void) {
+void Wireless_RequestStop(void) {
     sMode = 0;
 }
 

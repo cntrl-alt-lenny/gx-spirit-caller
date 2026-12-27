@@ -4,9 +4,9 @@
 typedef unsigned short u16;
 extern void func_ov002_021e2a4c(void);
 extern void func_ov002_021e2b6c(void);
-extern int  Ov002_GetFittingSlots(void *self);
+extern int  Ov002_GetFittingSlots(void *effect);
 extern int  Ov002_DestroySlots(void *self, int n);
-extern int Ov002_DealEffectDamage(void *self, int a, int b);
+extern int Ov002_DealEffectDamage(void *card, int side, int amount);
 
 struct Self22624 { u16 _0; u16 b0:1; u16 :15; };
 

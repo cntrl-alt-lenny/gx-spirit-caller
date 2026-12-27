@@ -1,3 +1,5 @@
+#include "game/ov002_areas.h"
+
 typedef unsigned short u16;
 struct Card { unsigned int id:13; unsigned int flag:1; unsigned int pad:8; unsigned int index:8; unsigned int tail:2; };
 struct Player { char pad[0x120]; struct Card cards[80]; char tail[0x608]; };
@@ -5,12 +7,12 @@ struct State { char pad[0x494]; int idx; u16 tbl[128]; };
 extern struct State data_ov002_022ce1a8;
 extern char data_ov002_022cf08c[];
 extern unsigned int data_ov002_022cf0a0[];
-extern int Card_IsMonster(int x);
-extern int Card_IsAncientGear(int x);
+extern int Card_IsMonster(int id);
+extern int Card_IsAncientGear(int id);
 extern unsigned int Card_GetLevel(int id);
-extern int func_ov002_021c37e4(int side, int index);
-extern int func_ov002_0224ad54(int n, int target);
-extern void Ov002_AddToCardList(int player, int kind, int idx);
+extern int func_ov002_021c37e4(int side, int copy);
+extern int Ov002_CanMakeCardListLevelSum(int n, int target);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForAncientGearFactory(int player, int unused, int argArg) {
     unsigned int arg = argArg;
     int counts[13];
@@ -56,7 +58,7 @@ void Ov002_ListCardsForAncientGearFactory(int player, int unused, int argArg) {
                     n++;
                 }
             }
-            if (func_ov002_0224ad54(n-1,target-j)==0) counts[j]=0;
+            if (Ov002_CanMakeCardListLevelSum(n-1,target-j)==0) counts[j]=0;
         }
     }
     i=0;
@@ -68,7 +70,7 @@ void Ov002_ListCardsForAncientGearFactory(int player, int unused, int argArg) {
         do {
             int id=entry->id;
             if (Card_IsMonster(id)!=0 && Card_IsAncientGear(id)!=0 && counts[Card_GetLevel(id)]!=0)
-                Ov002_AddToCardList(player,14,i);
+                Ov002_AddToCardList(player,GRAVE,i);
             i++;
             entry++;
         } while (i<*(unsigned int *)(base+0x14));

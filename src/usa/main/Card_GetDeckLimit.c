@@ -1,16 +1,18 @@
+#include "../game/card_data.h"
+
+/* Two labels in the same table, at the card number and at its limit. */
 typedef struct {
-    unsigned short key;
-    unsigned short val;
-} Ent;
+    u16 value;
+    u16 pad2;
+} LimitColumn;
+extern LimitColumn data_020be72c[98], data_020be72e[98];
 
-extern Ent data_020be72c[];
-extern Ent data_020be72e[];
+int Card_GetDeckLimit(int id) {
+    u32 i;
 
-int Card_GetDeckLimit(int key) {
-    unsigned int i;
-    for (i = 0; i < 0x62; i++) {
-        if (key == data_020be72c[i].key) {
-            return data_020be72e[i].key;
+    for (i = 0; i < 98; i++) {
+        if (id == data_020be72c[i].value) {
+            return data_020be72e[i].value;
         }
     }
     return 3;

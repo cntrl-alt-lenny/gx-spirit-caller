@@ -7,7 +7,7 @@
 #include <nnsys/g3d_ge.h>
 
 extern void MTX_Copy44To43_(void *dst43, void *src44);
-extern int G3X_GetVectorMtx(void *a1);
+extern int G3X_GetVectorMtx(void *out);
 
 void NNS_G3dGetCurrentMtx(void *a0, void *a1) {
     unsigned char mtxbuf[0x40];

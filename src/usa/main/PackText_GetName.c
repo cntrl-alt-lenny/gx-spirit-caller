@@ -1,27 +1,8 @@
-/* PackText_GetName: stride-8 indexed table read on `gCardData.p1`.
- *
- * Sibling of DialogText_Get on the inner pointer at offset 4 (instead
- * of the offset-0 anchor `p0`). The compound `lsl #1` + `lsl #2` is
- * mwcc's emit for `idx * 2` indexed by an int* — `int*` access scales
- * the resulting product by 4 again.
- *
- * The `ldmia r2, {r1, r2}` fusion fires because table+base sit at
- * offsets 0 and 4 of the inner struct.
- */
+#include "../game/card_data.h"
 
-typedef struct {
-    int  *table;          /* +0x0 */
-    char *base;           /* +0x4 */
-} card_inner3_t;
+char *PackText_GetName(int index) {
+    PackFiles *files = gCardData.packs;
 
-typedef struct {
-    char           _pad[0x4];
-    card_inner3_t *p1;
-} card_ctx3_t;
-
-extern card_ctx3_t gCardData;
-
-char *PackText_GetName(int idx) {
-    card_inner3_t *p = gCardData.p1;
-    return p->base + p->table[idx * 2];
+    /* Indexing the pairs as words keeps the original two shifts. */
+    return files->names + files->words[index * 2];
 }

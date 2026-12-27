@@ -13,7 +13,7 @@ typedef struct {
 extern u32 gOv002_Battle;
 
 extern int Ov002_CountMonsters(int side);
-extern int Ov002_CountFittingSlots(S *p);
+extern int Ov002_CountFittingSlots(S *effect);
 
 int Ov002_CanActivateSupercharge(S *p) {
     if (p->kind != 0x12)

@@ -1,17 +1,18 @@
-extern void *AllocFromHead_frmheap(void *, int, int);
-extern void *AllocFromTail_frmheap(void *, int, int);
+/* A negative alignment requests a block from the end of the heap. */
+extern void *AllocFromHead_frmheap(void *, int size, int align);
+extern void *AllocFromTail_frmheap(void *, int size, int align);
 
-void *NNS_FndAllocFromFrmHeapEx(char *p, int a1, int a2) {
-    int size = a1;
-    char *q = p + 0x24;
+void *NNS_FndAllocFromFrmHeapEx(char *heap, int requested, int align) {
+    int size = requested;
+    char *q = heap + 0x24;
 
     if (size == 0) {
         size = 1;
     }
     size = (size + 3) & ~3;
-    if (a2 >= 0) {
-        return AllocFromHead_frmheap(q, size, a2);
+    if (align >= 0) {
+        return AllocFromHead_frmheap(q, size, align);
     } else {
-        return AllocFromTail_frmheap(q, size, -a2);
+        return AllocFromTail_frmheap(q, size, -align);
     }
 }

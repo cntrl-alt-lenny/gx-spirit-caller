@@ -1,34 +1,34 @@
-extern struct { int player; int phase; int result; } data_ov002_022cdb98;
-extern unsigned short data_ov002_022cdba8[];
-extern unsigned short data_ov002_022cdfa8[];
-extern int data_ov002_022cd664[];
-extern int func_ov002_021afa10(void);
-extern int Ov002_ListCards(int ctx, int card_id, int arg2);
-extern int func_ov002_02280594(int a, int b, int c);
-extern int func_ov002_02280604(int arg0, int arg1, int arg2, int limit);
-extern int func_ov002_02280684(int arg0, int arg1, int arg2, int arg3);
-extern int func_ov002_0228072c(int player, int id);
-extern int func_ov002_0229acd0(int command, ...);
-extern void func_ov002_0229cc4c(void *dst, int size);
+#include "../game/ov002_list.h"
+#include "../game/ov002_prompt.h"
 
-void Ov002_OpenCardList(int player, int phase, int card, int arg) {
-    data_ov002_022cdb98.player = player;
-    data_ov002_022cdb98.phase = phase;
-    data_ov002_022cdb98.result = 0;
-    func_ov002_0229cc4c(data_ov002_022cdba8, 0x200);
-    func_ov002_0229cc4c(data_ov002_022cdfa8, 0x100);
-    Ov002_ListCards(player, card, arg);
-    if (phase >= 6 && data_ov002_022cd664[player] == 1) {
-        if (phase == 6 || phase == 0x4a) {
-            func_ov002_02280594(player, card, arg);
-        } else if (phase > 6 && phase <= 0x26) {
-            func_ov002_02280604(player, card, arg, func_ov002_021afa10());
-        } else if (phase > 0x27 && phase <= 0x48) {
-            func_ov002_02280684(player, card, arg, func_ov002_021afa10());
-        } else if (phase >= 0x4b) {
-            func_ov002_0228072c(player, card);
+extern int Ov002_GetListSelectionLimit(void);
+extern int Ov002_ListCards(int player, int card, int filter);
+extern int Ov002_AiChooseOneListCard(int player, int effectId, int filter);
+extern int Ov002_AiChooseListCards(int player, int effectId, int filter, int limit);
+extern int Ov002_AiChooseListCardsWithAdjustedLimit(int player, int effectId, int filter,
+        int requested);
+extern int Ov002_AiChooseDeclaredCardId(int player, int id);
+extern void Ov002_ClearDuelBytes(void *dst, int size);
+
+void Ov002_OpenCardList(int player, int mode, int card, int filter) {
+    CARD_LIST.player = player;
+    CARD_LIST.mode = mode;
+    CARD_LIST.chosen = 0;
+    Ov002_ClearDuelBytes(LIST_CARDS, 0x200);
+    Ov002_ClearDuelBytes(LIST_AREAS, 0x100);
+    Ov002_ListCards(player, card, filter);
+    if (mode >= LIST_CHOOSE_ONE && PLAYER_TYPE[player] == COMPUTER_PLAYER) {
+        if (mode == LIST_CHOOSE_ONE || mode == LIST_HIDDEN) {
+            Ov002_AiChooseOneListCard(player, card, filter);
+        } else if (mode > LIST_CHOOSE_ONE && mode <= LIST_FIXED_ALL) {
+            Ov002_AiChooseListCards(player, card, filter, Ov002_GetListSelectionLimit());
+        } else if (mode > LIST_ADJUSTED_BASE && mode <= (LIST_ADJUSTED_ALL + 1)) {
+            Ov002_AiChooseListCardsWithAdjustedLimit(
+                    player, card, filter, Ov002_GetListSelectionLimit());
+        } else if (mode >= LIST_DECLARE) {
+            Ov002_AiChooseDeclaredCardId(player, card);
         }
     } else {
-        func_ov002_0229acd0(0x32, player, phase, 0);
+        Ov002_StartScreenCommand(SCREEN_CARD_LIST, player, mode, 0);
     }
 }

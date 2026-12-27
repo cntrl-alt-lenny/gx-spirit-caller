@@ -1,6 +1,4 @@
-/* Ov002_CanActivatePhantasmalMartyrs (ov002): guard chain (022069a8; Ov002_CanSpecialSummon(b0);
- * 021ca310(b0,0x19ba); Ov002_CountFreeMonsterZones(b0)>=3) then a type6==0x23 fast accept,
- * else two Ov002_CountFaceUpCardsOf OR-checks. */
+/* The cost and summon checks still apply to tag 0x23. It skips only the face-up card tests. */
 typedef unsigned short u16;
 
 typedef struct {
@@ -11,7 +9,7 @@ typedef struct {
     u16 pad : 4;
 } Card0220c1e4;
 
-extern int func_ov002_022069a8(Card0220c1e4 *s);
+extern int Ov002_CanActivateWithHandSendCost(Card0220c1e4 *effect);
 extern int Ov002_CanSpecialSummon(int a);
 extern int func_ov002_021ca310(int a, int id);
 extern int Ov002_CountFreeMonsterZones(int a);
@@ -19,7 +17,7 @@ extern int Ov002_CountFaceUpCardsOf(int player, int id);
 
 int Ov002_CanActivatePhantasmalMartyrs(Card0220c1e4 *s)
 {
-    if (!func_ov002_022069a8(s))
+    if (!Ov002_CanActivateWithHandSendCost(s))
         return 0;
     if (!Ov002_CanSpecialSummon(s->b0))
         return 0;

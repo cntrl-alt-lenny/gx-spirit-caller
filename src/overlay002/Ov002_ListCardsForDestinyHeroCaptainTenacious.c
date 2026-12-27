@@ -1,8 +1,9 @@
+#include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
 
-extern u32 Ov002_FindCard(int card);
-extern int func_ov002_021c33e4(int a, int b, int c);
-extern void Ov002_AddToCardList(int player, int kind, int idx);
+extern u32 Ov002_FindCard(int copy);
+extern int func_ov002_021c33e4(int player, int gravePlayer, int graveIndex);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForDestinyHeroCaptainTenacious(int a, int b, int c) {
     u16 n = data_ov002_022cf16c.players[a & 1].slots[c].chain;
     while (n != 0) {
@@ -14,7 +15,7 @@ void Ov002_ListCardsForDestinyHeroCaptainTenacious(int a, int b, int c) {
                 u8 player = v;
                 u16 idx = v >> 16;
                 if (func_ov002_021c33e4(a, player, idx) != 0)
-                    Ov002_AddToCardList(player, 14, idx);
+                    Ov002_AddToCardList(player, GRAVE, idx);
             }
         }
     }

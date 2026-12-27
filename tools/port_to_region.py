@@ -1790,6 +1790,23 @@ def main() -> int:
     refs[(main_func_ref.kind, main_func_ref.module,
           main_func_ref.addr)] = main_func_ref
 
+    # A second named definition in the same unit need not have an extern.
+    # Use the unit's text ranges to distinguish its functions from callers.
+    eur_sections = eur_unit_sections(args.source, main_func_ref.module)
+    eur_funcs = eur.get(main_func_ref.module, [])
+    unit_funcs = [
+        f for f in eur_funcs
+        if any(name == ".text" and start <= f.addr < end
+               for name, start, end in eur_sections)
+    ]
+    if len(unit_funcs) > 1:
+        words = set(re.findall(r"\b\w+\b", _strip_c_comments_and_literals(source_text)))
+        for func in unit_funcs:
+            if func.name in words and not is_placeholder_function_name(func.name):
+                key = ("func", main_func_ref.module, func.addr)
+                refs.setdefault(key, SymbolRef(text=func.name, kind="func",
+                                               module=main_func_ref.module, addr=func.addr))
+
     resolutions: list[Resolution] = []
     for ref in refs.values():
         if (ref.kind == main_func_ref.kind
@@ -1925,12 +1942,7 @@ def main() -> int:
         sections = [
             (".text", target_func.addr, target_func.addr + target_func.size)
         ]
-        eur_sections = eur_unit_sections(args.source, main_func_ref.module)
-        eur_funcs = eur.get(main_func_ref.module, [])
-        n_funcs = sum(
-            1 for f in eur_funcs for name, start, end in eur_sections
-            if name == ".text" and start <= f.addr < end
-        )
+        n_funcs = len(unit_funcs)
         if len(eur_sections) > 1 or n_funcs > 1:
             try:
                 sections = compute_target_sections(

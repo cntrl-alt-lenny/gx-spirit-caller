@@ -1,5 +1,3 @@
-/* NNSi_SndCaptureInit: zero two globals. */
-
 extern int data_021a5124;
 extern int data_021a516c;
 

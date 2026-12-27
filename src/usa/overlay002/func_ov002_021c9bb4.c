@@ -1,8 +1,8 @@
-extern int Ov002_SlotHasEffect(int, int, int);
-extern int Ov002_SlotHasEffectValue(int, int, int, int);
-extern int func_ov002_021b3fb8(int, int, int);
-extern int Ov002_CountActiveCardsOf(int, int, int);
-extern int Ov002_CountActiveCards(int);
+extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
+extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
+extern int Ov002_SlotHasCurrentTurnEffect(int player, int slot, int effectId);
+extern int Ov002_CountActiveCardsOf(int player, int id, int except);
+extern int Ov002_CountActiveCards(int id);
 extern int func_ov002_021c9d34(int);
 
 int func_ov002_021c9bb4(int arg0) {
@@ -10,7 +10,7 @@ int func_ov002_021c9bb4(int arg0) {
         (func_ov002_021c9d34(arg0) == 0)) {
         return 0;
     }
-    if (func_ov002_021b3fb8(arg0, 0xB, 0x15AD) != 0) {
+    if (Ov002_SlotHasCurrentTurnEffect(arg0, 0xB, 0x15AD) != 0) {
         return 0;
     }
     if (Ov002_SlotHasEffectValue(arg0, 0xB, 0x1679, 1) != 0) {

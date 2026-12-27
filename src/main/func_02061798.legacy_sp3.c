@@ -4,7 +4,7 @@
  * both are already nonzero; self->f24 and self->f8->f1c are bumped as
  * busy/recursion counters around the callback call; on the way out, if
  * self->f8 is "active but idle" (f14!=0 && f1c==0), fire the teardown
- * func_02064aa0(self->f8). */
+ * Gt2_FreeSocket(self->f8). */
 
 typedef struct {
     char _pad_14[0x14];
@@ -26,8 +26,8 @@ struct Self02061798 {
 };
 
 extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
-extern void *DArray_GetItem(void *p, int idx);
-extern void func_02064aa0(SubObj02061798 *self);
+extern void *DArray_GetItem(void *array, int index);
+extern void Gt2_FreeSocket(SubObj02061798 *self);
 
 extern char data_021014e4[];
 extern char data_021014f4[];
@@ -59,7 +59,7 @@ keep_both:
     self->f8->f1c -= 1;
 
     if (self->f8->f14 != 0 && self->f8->f1c == 0) {
-        func_02064aa0(self->f8);
+        Gt2_FreeSocket(self->f8);
         return 0;
     }
     return 1;

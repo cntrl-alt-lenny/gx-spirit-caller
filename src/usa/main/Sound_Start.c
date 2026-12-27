@@ -1,15 +1,13 @@
-/* Sound_Start — stack-arg call, guard, then two more calls (clean wrapper). */
+extern int Sound_Init(void *name, void *base, int size, int priority, int limit);
+extern void VBlank_SetSoundCallback(void (*callback)(void));
+extern void func_02035198(void);     /* runs on each vertical blank */
+extern int func_020379a8(int id);
+extern int data_020c3ec0;
+extern int data_02106978;
 
-extern int  Sound_Init(void *a, void *b, int c, int d, int e);
-extern void VBlank_SetSoundCallback(void *fn);
-extern void func_02035198(void);
-extern int func_020379a8(int v);
-extern int  data_020c3ec0;
-extern int  data_02106978;
-
-void Sound_Start(void)
-{
-    if (Sound_Init(&data_020c3ec0, &data_02106978, 0x80000, 0xa, 0x18))
-        VBlank_SetSoundCallback((void *)func_02035198);
+void Sound_Start(void) {
+    if (Sound_Init(&data_020c3ec0, &data_02106978, 0x80000, 10, 24)) {
+        VBlank_SetSoundCallback(func_02035198);
+    }
     func_020379a8(1);
 }

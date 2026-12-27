@@ -8,7 +8,7 @@ typedef struct {
     unsigned char b_b;
 } state_b_t;
 
-extern void *func_0203c900(int sel);
+extern void *DwcAp_GetWorkBlock(int sel);
 extern int func_0203c848(void);
 extern int func_0203dde8(int n);
 extern int func_0203dde0(void);
@@ -17,7 +17,7 @@ extern int func_0203dc94(Obj *p);
 
 int func_0203de2c(void)
 {
-    void *p = func_0203c900(1);
+    void *p = DwcAp_GetWorkBlock(1);
     int n = func_0203c848();
     if (n < 4) return func_0203dde8(n);
     if (n < 5) return func_0203dde0();

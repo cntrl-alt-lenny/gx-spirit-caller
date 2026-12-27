@@ -1,6 +1,5 @@
-/* Card_IsSpirit: returns `Card_GetKind() == 7`. */
+#include "../game/card_data.h"
 
-extern int Card_GetKind(int);
-int Card_IsSpirit(int arg0) {
-    return Card_GetKind(arg0) == 7;
+int Card_IsSpirit(int id) {
+    return Card_GetKind(id) == 7;
 }

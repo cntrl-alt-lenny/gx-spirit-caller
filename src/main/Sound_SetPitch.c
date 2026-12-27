@@ -22,23 +22,23 @@ extern int func_020386f4(void *obj, int target, int frames);
 extern void NNS_SndPlayerSetTrackPitch(void **handle, unsigned int trackMask, int pitch);
 
 int Sound_SetPitch(int id, int target, int frames, int relative) {
-    ent_020380dc_t *e = Sound_FindEntry(id);
+    ent_020380dc_t *entry = Sound_FindEntry(id);
 
-    if (e == 0) {
+    if (entry == 0) {
         return 0;
     }
-    if (((e->id >> 20) & 0xf) == 4) {
+    if (((entry->id >> 20) & 0xf) == 4) {
         return 0;
     }
     if (relative != 0) {
-        target += e->base;
+        target += entry->base;
     }
     if (frames != 0) {
-        func_020386f4(&e->anim, target, frames);
+        func_020386f4(&entry->anim, target, frames);
     } else {
-        e->base = target;
-        if (!(e->flags & 0x6000)) {
-            NNS_SndPlayerSetTrackPitch(&e->handle, 0xffff, target);
+        entry->base = target;
+        if (!(entry->flags & 0x6000)) {
+            NNS_SndPlayerSetTrackPitch(&entry->handle, 0xffff, target);
         }
     }
     return 1;

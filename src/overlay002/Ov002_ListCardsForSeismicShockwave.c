@@ -1,3 +1,4 @@
+#include "game/ov002_areas.h"
 #include "ov002_core.h"
 
 extern int data_ov002_022cf180[];
@@ -13,7 +14,7 @@ void Ov002_ListCardsForSeismicShockwave(int player, int unused1, int unused2) {
         do {
             int id = row->id;
             if (Card_GetType(id) == 9) {
-                Ov002_AddToCardList(player, 14, idx);
+                Ov002_AddToCardList(player, GRAVE, idx);
             }
             idx++;
             row++;

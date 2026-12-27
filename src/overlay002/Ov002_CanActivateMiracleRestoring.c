@@ -10,13 +10,13 @@
  *     bl    Ov002_CountSpellCountersOf       ; helper1(bit0)
  *     mov   r4, r0                    ; r4 = n (saved across helper2)
  *     mov   r0, r6                    ; helper2(self)
- *     bl    func_ov002_021f4194
+ *     bl    Ov002_GetSpellCounterCost
  *     cmp   r4, r0                    ; cmp n with helper2_ret
  *     movlt r0, #0
  *     poplt {r4, r5, r6, pc}          ; if n < helper2_ret: return 0
  *     mov   r0, r6                    ; r0 = self
  *     mov   r1, r5                    ; r1 = arg1
- *     bl    func_ov002_021ff400       ; helper3(self, arg1)
+ *     bl    Ov002_CanActivateSpecialSummonFromList       ; helper3(self, arg1)
  *     pop   {r4, r5, r6, pc}
  *
  * Brief 232 deferred this pick — natural recipe ships byte-identical.
@@ -40,11 +40,11 @@ struct Func0220673cSelf {
 };
 
 extern int Ov002_CountSpellCountersOf(unsigned int bit);
-extern int func_ov002_021f4194(struct Func0220673cSelf *self);
-extern int func_ov002_021ff400(struct Func0220673cSelf *self, int arg);
+extern int Ov002_GetSpellCounterCost(struct Func0220673cSelf *self);
+extern int Ov002_CanActivateSpecialSummonFromList(struct Func0220673cSelf *effect, int arg);
 
 int Ov002_CanActivateMiracleRestoring(struct Func0220673cSelf *self, int arg1) {
     int n = Ov002_CountSpellCountersOf(self->f2.bit0);
-    if (n < func_ov002_021f4194(self)) return 0;
-    return func_ov002_021ff400(self, arg1);
+    if (n < Ov002_GetSpellCounterCost(self)) return 0;
+    return Ov002_CanActivateSpecialSummonFromList(self, arg1);
 }

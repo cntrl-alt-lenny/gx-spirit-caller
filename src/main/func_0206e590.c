@@ -6,7 +6,7 @@
  *     bx ip
  */
 
-extern void func_0206e580(void *data, int arg);
+extern void func_0206e580(void *head, int new_node);
 extern char data_0219ed48[];
 
 void func_0206e590(int arg) {

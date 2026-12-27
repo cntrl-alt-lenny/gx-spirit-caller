@@ -1,4 +1,4 @@
-extern int Ov002_CanAttackMonster(int a, int b, int c, int d, int e);
+extern int Ov002_CanAttackMonster(int a, int b, int c, int d, int mode);
 
 int Ov002_CountAttackTargets(int a, int b) {
     int i;

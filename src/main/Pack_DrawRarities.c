@@ -1,31 +1,23 @@
-/* Pack_DrawRarities: fill pack n's 2-bit rarity slots. Every block of ten slots
- * draws from a fresh set of weights, and so does the remainder. */
-typedef struct {
-    unsigned char unk;
-    unsigned char count;
-    unsigned short pad;
-    unsigned int words[4];
-    char rest[8];
-} Entry;
-typedef struct { char pad[0x38]; void *seed; } Seed;
-typedef struct { char pad[0xa74]; unsigned int flags; } Mode;
-typedef struct { char pad[0xf8]; unsigned short level; } Level;
+/* Draw without replacement from each set of ten. Each copy uses two bits in the save. */
+#include "game/save_io.h"
 
-extern Entry data_021064b8[];
-extern Seed gSharedState;
-extern Mode gSaveState;
-extern Level data_0210593c;
-extern void func_020a9950(void *p);
-extern int func_020a991c(void);
+extern SavedPack data_021064b8[]; /* gSave.packs */
+extern struct {
+    char pad00[0xf8];
+    u16 level;
+} data_0210593c;
+
+extern void func_020a9950(u32 seed); /* seed the generator with the frame number */
+extern int func_020a991c(void); /* next value, 0 to 32767 */
 
 static inline void init_weights(int *weights) {
-    unsigned int mode = gSaveState.flags;
+    unsigned int spirit = gSaveState.data.looks;
 
     weights[0] = 7;
     weights[1] = 2;
     weights[2] = 1;
-    mode = (mode & 0x1f00000) >> 20;
-    if (mode == 14) {
+    spirit = (spirit & LOOKS_SPIRIT) >> LOOKS_SPIRIT_SHIFT;
+    if (spirit == 14) {
         switch (data_0210593c.level) {
         case 0:
             weights[0] = 6;
@@ -46,48 +38,50 @@ static inline void init_weights(int *weights) {
     }
 }
 
-void Pack_DrawRarities(int n) {
-    Entry *e;
-    int total, block, j, done, remain;
+void Pack_DrawRarities(int pack) {
+    SavedPack *entry;
+    int blocks, block, j, drawn, remain;
     int weights[3];
-    int index, pos;
+    int rarity, slot;
 
-    if (n == 0) return;
-    func_020a9950(gSharedState.seed);
-    e = &data_021064b8[n - 1];
-    pos = 0;
-    e->words[3] = 0;
-    e->words[2] = 0;
-    e->words[1] = 0;
-    e->words[0] = 0;
-    total = e->count / 10;
-    for (block = 0; block < total; block++) {
+    if (pack == 0) {
+        return;
+    }
+    func_020a9950(gSharedState.frame);
+    entry = &data_021064b8[pack - 1];
+    slot = 0;
+    entry->rarities[3] = 0;
+    entry->rarities[2] = 0;
+    entry->rarities[1] = 0;
+    entry->rarities[0] = 0;
+    blocks = entry->stock / 10;
+    for (block = 0; block < blocks; block++) {
         init_weights(weights);
         for (j = 0; j < 10; j++) {
-            done = 0;
-            while (!done) {
-                index = func_020a991c() % 3;
-                if (weights[index] > 0) {
-                    e->words[pos / 16] |= (index + 1) << ((pos % 16) * 2);
-                    weights[index]--;
-                    done = 1;
+            drawn = 0;
+            while (!drawn) {
+                rarity = func_020a991c() % 3;
+                if (weights[rarity] > 0) {
+                    entry->rarities[slot / 16] |= (rarity + 1) << ((slot % 16) * 2);
+                    weights[rarity]--;
+                    drawn = 1;
                 }
             }
-            pos++;
+            slot++;
         }
     }
-    remain = e->count - total * 10;
+    remain = entry->stock - blocks * 10;
     init_weights(weights);
     for (j = 0; j < remain; j++) {
-        done = 0;
-        while (!done) {
-            index = func_020a991c() % 3;
-            if (weights[index] > 0) {
-                e->words[pos / 16] |= (index + 1) << ((pos % 16) * 2);
-                weights[index]--;
-                done = 1;
+        drawn = 0;
+        while (!drawn) {
+            rarity = func_020a991c() % 3;
+            if (weights[rarity] > 0) {
+                entry->rarities[slot / 16] |= (rarity + 1) << ((slot % 16) * 2);
+                weights[rarity]--;
+                drawn = 1;
             }
         }
-        pos++;
+        slot++;
     }
 }

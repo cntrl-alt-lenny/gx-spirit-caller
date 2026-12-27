@@ -3,7 +3,7 @@
 struct Ov002Self { unsigned short f0; unsigned short b0 : 1; };
 typedef struct { unsigned short f0; unsigned short flag0 : 1; unsigned short field : 5; unsigned short : 10; } Card021c1e44;
 
-extern int Card_IsToken(int unused0);
+extern int Card_IsToken(int id);
 extern int func_ov002_021c9dac(int player);
 extern int func_ov002_021c1e44(Card021c1e44 *a0, int a1, int a2);
 extern void Ov002_FlipCardByEffect(struct Ov002Self *self, int arg1, int arg2, int arg3);
