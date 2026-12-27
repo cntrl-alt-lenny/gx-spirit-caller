@@ -282,6 +282,195 @@ save without ending the day. So a player can visit the shop, save, buy ten copie
 ones, switch off without saving and buy only those. Which card of that rarity comes out is drawn again each time
 ([`Ov008_DealCards`](../src/overlay008/Ov008_DealCards.c)). The code is the same in EUR, USA and JPN.
 
+**101. A "%" in the name of a deck or recipe.**
+[`Ov006_CloseDeckNameEntry`](../src/overlay006/ov006_deck_edit.c) and `Ov006_CloseRecipeNameEntry` hand the
+typed name to [`sprintf`](../src/main/sprintf.c) as the pattern, with no values for it. The keyboard's page of
+signs has "%" in every language but Japanese, whose own sign is harmless. "100% dragon" becomes "100 2ragon",
+because "% d" asks for a number. "100% spell" asks for a text and reads it from address 2, which lies outside
+the memory the game opens, so the game should stop with the changes unsaved. A width such as "%40d" writes 40
+characters into a name of 25, over the number of cards behind it. [`Recipe_Save`](../src/main/Recipe_Save.c)
+stores that at once, and the next start throws the recipe away
+([`Save_ReadRecipe`](../src/main/Save_ReadRecipe.c)). "100%", "100%!" and "100% Dragon" stay right. The same
+calls are in USA and JPN.
+
+**102. A sleeping spirit can be worn.** In the closet, the entry under the cursor is put on at once
+([`Ov017_TryChoice`](../src/overlay017/Ov017_TryChoice.c)), but not while the scroll bar is held. On B,
+[`Ov017_PressListButton`](../src/overlay017/Ov017_PressListButton.c) puts the old spirit back only if the entry
+under the cursor is a different one, and does not look at what is worn. Only OK checks that a spirit is awake
+and sends the old one to rest. With six spirits or more: touch the sleeping spirit, hold the scroll bar and move
+the list until the spirit worn before is under the cursor, and press B while still holding. The sleeping spirit
+stays on and is saved, and the old one needs no rest.
+
+**103. "Reset Deck" forgets the first deck.** Opening a list of recipes packs the changed deck
+([`Ov006_KeepDeck`](../src/overlay006/Ov006_KeepDeck.c)). Every way out writes that pack over the deck as it was
+at the start ([`Ov006_RestoreDeck`](../src/overlay006/Ov006_RestoreDeck.c)), the only copy that
+[`Ov006_RunRecipeRequest`](../src/overlay006/Ov006_RunRecipeRequest.c) can reset to. So after a look at the
+recipes, "Reset Deck" keeps the changes.
+
+**104. Taking a card out of a list that is not shown.**
+[`Ov006_MoveSelectedCard`](../src/overlay006/Ov006_MoveSelectedCard.c) asks how many copies of the card are
+left, but in the list on the page instead of the one the card leaves. Unless that number is one, the scroll
+position is not corrected. If the deck shrinks from 41 cards to 40 that way, from the trunk's page and with the
+deck scrolled to the end, its first row is out of reach, as in case 92.
+
+**105. Most attack traps cannot answer a second attack in a row.** For Black Luster Soldier - Envoy of the
+Beginning, Element Dragon and Ruin, Queen of Oblivion,
+[`Ov002_FinishAttack`](../src/overlay002/Ov002_FinishAttack.c) starts the second attack with the mark of a
+repeated one, meant for an attack that has to choose again.
+[`Ov002_ResolveAttackDeclaration`](../src/overlay002/Ov002_ResolveAttackDeclaration.c) then reports it with the
+value 0, which [`Ov002_CanActivateOnOpposingAttack`](../src/overlay002/Ov002_CanActivateOnOpposingAttack.c) and
+[`Ov002_CanActivateTargetAttacker`](../src/overlay002/Ov002_CanActivateTargetAttacker.c) refuse. Mirror Force,
+Sakuretsu Armor, Magic Cylinder, Negate Attack, Draining Shield, Dimension Wall and others cannot be played.
+[`Ov002_PaySpellAttackCosts`](../src/overlay002/Ov002_PaySpellAttackCosts.c) also treats the attack as paid, so
+Toll and Gravekeeper's Servant take nothing. This holds for both players.
+
+**106. Two upkeep cards look at the same life points.** Skull Archfiend of Lightning and Degenerate Circuit each
+cost 500 life points in the Standby Phase, or are destroyed.
+[`Ov002_RunStandbyPhase`](../src/overlay002/Ov002_RunStandbyPhase.c) tests all of them in one go, and the
+payments are only carried out afterwards. With two of them and 500 to 999 life points both tests pass, both are
+paid, and the player loses the duel instead of one card. At exactly 500 one card is enough. Pandemonium lifts
+the cost of the Archfiend only. Cards such as Messenger of Peace are paid one after the other, and only with
+life points to spare.
+
+**107. Last Turn can start with an old mark.**
+[`Ov002_ChooseAttacker`](../src/overlay002/Ov002_ChooseAttacker.c) clears the mark of a repeated attack for
+ordinary attacks, but not for the battle of Last Turn. If the last attack before it had the mark,
+[`Ov002_ChooseAttackTarget`](../src/overlay002/Ov002_ChooseAttackTarget.c) asks whether to go on. If the
+attacker, the opponent of the player of Last Turn, says no, both monsters stay and the duel is a draw. This
+needs a rare order of events.
+
+**108. Rows that cannot be chosen in a list of consoles.** The lists of consoles and of Wi-Fi friends keep five
+rows in memory, at the row number modulo 5 ([`Ov004_DrawConsole`](../src/overlay004/Ov004_DrawConsole.c),
+[`Ov004_DrawFriend`](../src/overlay004/Ov004_DrawFriend.c)). The test whether a row is free uses modulo 4
+([`Ov004_ReadConsoles`](../src/overlay004/Ov004_ReadConsoles.c),
+[`Ov004_ReadFriends`](../src/overlay004/Ov004_ReadFriends.c)). With five entries, the last is judged by an empty
+place and the A Button does nothing. The stylus works only on the top of the row, before the list is scrolled
+down to it, and only if the first entry is free. The last of six, seven or eight entries has the same trouble.
+In longer lists another row decides whether the last can be chosen.
+
+**109. The deciding duel of a Wi-Fi match is lost.** A Wi-Fi match against an opponent found by the search has
+40 minutes. If it is level after that, or after three duels, [`Duel_RunScene`](../src/main/Duel_RunScene.c) asks
+for a short extra duel. On the way it passes through the Wi-Fi menu again, where
+[`Ov004_CloseWifiScene`](../src/overlay004/Ov004_CloseWifiScene.c) sets the kind of duel anew and knows only
+single duel and match. A match between friends has no limit and ends in a draw instead. A normal duel follows,
+and if the time had run out it has no limit any more. After three duels
+[`Ov002_StartRoundBanner`](../src/overlay002/Ov002_StartRoundBanner.c) also wants a picture "round 4", which no
+region has. What that does on a console was not established. The time can also run out unnoticed:
+[`Ov002_UpdateDuelTimers`](../src/overlay002/Ov002_UpdateDuelTimers.c) reports it once, and
+[`Ov002_MarkDuelTimeUp`](../src/overlay002/Ov002_MarkDuelTimeUp.c) drops the report while a message between the
+consoles is on its way. If that happens on both, the match goes on without a limit.
+
+**110. The name of a Wi-Fi friend is not always saved.** When a friend added by code is seen for the first time,
+[`Ov004_GetFriendEntry`](../src/overlay004/Ov004_GetFriendEntry.c) takes over the name and marks the list for
+saving. In the next frame the name is known and the same line takes the mark away. Without a connection to that
+friend or another change to the list, the saved list keeps showing the code.
+
+**111. Three small slips in the menus.** In the lists of friends and duelists and in the closet, the scroll bar
+is not told when the stylus is lifted while a button is held, so the next touch anywhere goes on dragging
+([`Ov005_UpdateScrollBar`](../src/overlay005/Ov005_UpdateScrollBar.c)). After the cards of a recipe have been
+shown, "Change Deck Name" ends in the list of recipes instead of the menu (`Ov006_CloseDeckEditRecipePage` in
+[`ov006_deck_edit.c`](../src/overlay006/ov006_deck_edit.c)). In the tutorials, a tap on the return button while
+the pictures fade repeats its sound in every frame ([`ov010_tutorial.c`](../src/overlay010/ov010_tutorial.c)).
+
+**112. Two interrupted saves can block all later ones.** The game has eight places and writes each save twice,
+with a number that goes up. [`Save_CheckBackup`](../src/main/Save_CheckBackup.c) takes the last place with the
+highest number, even if that block is broken. [`Save_Read`](../src/main/Save_Read.c) goes back from there to a
+good block and takes its older number, so the next save gets the number of the broken block. If that one lies in
+the last place, it wins the tie each time and the old save is loaded. That needs two power cuts at certain
+points. A second save in the same session cures it. In a model of these functions, one cut never lost a good
+save, and 16 of 1,024 combinations of two cuts gave this fault.
+
+**113. More than 255 duels against one friend.** The [record of a friend](../include/game/friend.h) has one byte
+each for wins, losses and draws. [`Ov004_OpenWifiScene`](../src/overlay004/Ov004_OpenWifiScene.c) and
+[`Ov004_DrawUpperScreen`](../src/overlay004/Ov004_DrawUpperScreen.c) count on without a limit, so the 256th win
+gives 0. The list shows 99 at most.
+
+**114. One French answer is not split (EUR).** When Professor Banner's visit ends in a question,
+`U72_S4501_BEBTL.bysc` offers text 914. In French that is `Oui\Non`, with a backslash where 169 other questions
+have a new line. Both answers stand on one line, although the menu has two.
+
+**115. Two wrong numbers in Spanish card texts (EUR).** Senri Eye asks for 1000 life points in Spanish and 100
+in the other languages, which is what [`Ov002_GetLifePointCost`](../src/overlay002/Ov002_GetLifePointCost.c)
+takes. Helios Tris Megistus promises 200 points for each monster removed from play and 300 in the other
+languages, which is what [`Ov002_ComputeCardStats`](../src/overlay002/Ov002_ComputeCardStats.c) gives.
+
+**122. The computer can hang on Magical Mallet.** While the card resolves, the computer puts back only cards it
+finds of little use ([`Ov002_AiPickTarget`](../src/overlay002/Ov002_AiPickTarget.c)). If it chooses none,
+[`Ov002_ResolveMagicalMallet`](../src/overlay002/Ov002_ResolveMagicalMallet.c) starts the choice again, with the
+same hand and the same answer, for ever. It plays the card only with two suitable cards in hand
+([`Ov002_AiUsesMagicalMallet`](../src/overlay002/Ov002_AiUsesMagicalMallet.c)), but a card chained by the player
+can take them away, such as Crush Card Virus. If only cards it wants to keep are left, the duel stops. An empty
+hand is safe.
+
+**123. The computer takes back a Fusion Monster.** For The Warrior Returning Alive, Monster Reincarnation and
+Wroughtweiler, [`Ov002_AiShouldAvoidListCard`](../src/overlay002/Ov002_AiShouldAvoidListCard.c) asks whether the
+card being played is a Fusion Monster, not the one in the list. So it never avoids one. The strongest Warrior or
+monster in the Graveyard may be a Fusion Monster, which goes to the Fusion Deck instead of the hand, and the
+card is wasted. Wroughtweiler's list holds the Elemental Hero Fusion Monsters too, but it still brings back
+Polymerization.
+
+**124. The computer sets Hero Ring but does not use it.**
+[`Ov002_AiTestAttackDeclarationReply`](../src/overlay002/Ov002_AiTestAttackDeclarationReply.c) hands the
+defender's ATK or DEF to [`Ov002_EffectFitsSlot`](../src/overlay002/Ov002_EffectFitsSlot.c) where the number of
+its place belongs. The test then reads far away from the monster and practically always fails.
+
+**125. The computer misjudges D.D. Assailant.**
+[`Ov002_AiPredictAttack`](../src/overlay002/Ov002_AiPredictAttack.c) asks whether a monster will be destroyed
+before the result of the battle has been put in, so the answer is always no. An attack by a stronger monster on
+a D.D. Assailant counts as a plain win, although both are removed from play. That changes its choice only if the
+attack does no damage, as against a monster in Defense Position, since any damage makes an attack good enough.
+The computer also does not see that its own D.D. Assailant or D.D. Warrior Lady would take the other monster
+along.
+
+**126. The computer defends with the wrong monster in mind.** In
+[`Ov002_AiTestDamageStepReply`](../src/overlay002/Ov002_AiTestDamageStepReply.c), Limiter Removal is tested on
+the attacker, which is never a monster of its own, when the player attacks. So the computer does not use it
+then, even if it would win the duel. For Shrink it halves the ATK of its own monster in the sum, while the card
+would go on the attacker. A monster with 1500 attacked by one with 2800 could be saved, but the sum says no.
+Bark of Dark Ruler looks at the wrong monster too.
+
+**127. The computer's Ring of Destruction changes its target.**
+[`Ov002_AiRepliesWithRingOfDestruction`](../src/overlay002/Ov002_AiRepliesWithRingOfDestruction.c) also says yes
+if the computer's own strongest monster has enough ATK to finish the player and not itself. The target is chosen
+later, and [`Ov002_AiChooseEffectTarget`](../src/overlay002/Ov002_AiChooseEffectTarget.c) takes the player's
+strongest monster first. So the computer can miss its win, or destroy a monster whose ATK is enough to bring
+itself to zero as well.
+
+**128. Two wrong sums for the last life points.**
+[`Ov002_AiShouldUseBurnCard`](../src/overlay002/Ov002_AiShouldUseBurnCard.c) compares the player's life points
+with the damage, but damage is a negative number here. The test for a winning Ookazi never succeeds, and with a
+Dark Room of Nightmare still in its hand or Deck the computer keeps the card. For Mass Driver,
+[`Ov002_AiShouldTributeForFixedDamage`](../src/overlay002/Ov002_AiShouldTributeForFixedDamage.c) counts 500 for
+each monster, but the card gives 400. At 900 life points the computer tributes two monsters and the player
+survives with 100.
+
+**129. The French exam marks right answers as wrong (EUR).** In 14 of the 256 exam questions that can be asked,
+the French text does not fit the answers, which are those of the other languages.
+[`ov020_quiz.c`](../src/overlay020/ov020_quiz.c) only knows which file an answer came from. Seven name another
+card: question 45 (Imperial Order for Jinzo), 80 (Dark Hole for Graceful Charity), 89 (United We Stand for Mage
+Power), 94 (Metamorphosis for Lightning Vortex), 105 (Mirror Force for Magic Cylinder), 155 (Rush Recklessly for
+Human-Wave Tactics) and 210 (Divine Sword - Phoenix Blade for Insect Armor with Laser Cannon). Six ask for the
+opposite: 95, 96, 110, 125, 140 and 203. For example, 203 asks for the highest Level and takes the lowest.
+Question 173 says Limited for Semi-Limited and takes 2. In question 90, a right and a wrong answer have the same
+text. One such question can spoil an exam with ten right answers.
+
+**130. One Italian and one German exam question lost their "not" (EUR).** Italian question 56 asks which card
+can stop Exiled Force, and German question 68 from where a monster can be Special Summoned. Both take the one
+answer that cannot, and mark the three that can as wrong. No such fault was found in English and Spanish. The
+Japanese questions were not read for sense.
+
+**131. A touch held past the end of the time in the exam.** Touching an answer sets a mark that
+[`ov020_quiz.c`](../src/overlay020/ov020_quiz.c) only clears when the stylus is lifted while an answer can be
+chosen, or on A. If the time runs out first, the mark goes into the next question. There the page button does
+not react to touch, and lifting the stylus anywhere takes the answer under the cursor. The USA and JPN files
+have the same lines.
+
+**133. Jaden has nothing to say in chapter 25.** In the first part of chapter 25 the schedule puts Jaden on the
+map from time 160, but [`Story_HandleChapter25`](../src/main/Story_HandleChapter25.c) has the scene only from
+192. In between, [`StoryEvent_HandleMeeting`](../src/main/StoryEvent_HandleMeeting.c) asks for an ordinary
+meeting script. The first of these for Jaden belongs to chapter 45, so nothing is loaded and nothing is said.
+The scene comes later in the evening.
+
 ## Only in USA and JPN
 
 **48. R in the pack shop makes the wrong pack free.** The shop keeps the ordered copies
@@ -421,6 +610,18 @@ from their own hand, not from the other's.
 [`Ov002_ListCardsForHandSummonUpToLevelFour`](../src/overlay002/Ov002_ListCardsForHandSummonUpToLevelFour.c)
 limits Major Riot to Level 4. The English texts may be what is wrong.
 
+**116. The opponent's choice of who starts is shown wrongly.** From the second duel of a match on, the loser
+chooses who begins, unless the last duel was a draw. [`Ov003_PlayJanken`](../src/overlay003/Ov003_PlayJanken.c)
+skips the hands and with them the line that sets the first choice for both consoles. On the waiting one,
+[`Ov003_AddOrderBars`](../src/overlay003/Ov003_AddOrderBars.c) should then light the second row until the
+opponent moves. The final choice is sent and is right.
+
+**132. A Monday without an exam.** [`StoryEvent_Prepare`](../src/main/StoryEvent_Prepare.c) looks at the story
+first and leaves if it has a scene, so [`StoryEvent_CheckGoToSchool`](../src/main/StoryEvent_CheckGoToSchool.c)
+does not start the exam. If chapter 33 ends from Friday to Sunday, the first scene of chapter 34
+([`Story_HandleChapter34`](../src/main/Story_HandleChapter34.c)) takes that Monday morning, and nothing makes up
+for the exam. This may be meant.
+
 ## Open questions
 
 **35. Spare bits in four battle events.** [`Ov002_ResolveDamageCalculation`](../src/overlay002/Ov002_ResolveDamageCalculation.c) and [`Ov002_TriggerAfterDamageEffects`](../src/overlay002/Ov002_TriggerAfterDamageEffects.c) set 18
@@ -500,6 +701,12 @@ the answer arrives ([`Ov004_ReadTradePacket`](../src/overlay004/Ov004_ReadTradeP
 saved. If one is switched off in between, one card would exist twice and the other would be gone. Both saves
 start within a few frames, so this needs exact timing. It was not tried.
 
+**117. One copy of friends and recipes.** [`Save_WriteFriends`](../src/main/Save_WriteFriends.c) and
+[`Save_WriteRecipe`](../src/main/Save_WriteRecipe.c) write the check value first and then the data over the old
+data. If the power goes in between, [`Save_ReadFriends`](../src/main/Save_ReadFriends.c) empties the list of up
+to 60 friends, and a recipe is dropped. The main save has older copies to go back to, these have none. That is
+weak rather than wrong.
+
 ## Reports explained by the code · no fault found
 
 - **21. Summon score.** [`Ov002_AiCountInfernoRecklessSummonChoices`](../src/overlay002/Ov002_AiCountInfernoRecklessSummonChoices.c) leaves the count from [`Ov002_CountListableCards`](../src/overlay002/Ov002_CountListableCards.c) in the return register despite the recovered `void` declaration.
@@ -520,3 +727,7 @@ start within a few frames, so this needs exact timing. It was not tried.
 - **71. A long duel moves the clock.** [`Ov002_FinishDuelScene`](../src/overlay002/Ov002_FinishDuelScene.c) adds two units of time per turn. [`SysWork_AddTime`](../src/main/SysWork_AddTime.c) stops at the end of the day.
 - **72. Another spirit on each visit.** [`Ov011_PlacePeople`](../src/overlay011/ov011_place_people.c) places the duelists again each time an area is entered, so leaving and returning repeats the draw.
 - **73. Etoile Cyber.** [`Ov002_GetBattleStatModifier`](../src/overlay002/Ov002_GetBattleStatModifier.c) adds 500 for a direct attack, as the card says, not the reported 600.
+- **118. Untranslated messages.** Twelve duel messages (numbers 325–327 and 330–338) hold a filler text in French, German, Italian and Spanish. Only 325 is used, by [`Ov002_ChooseAdjacentFreeMonsterZone`](../src/overlay002/Ov002_ChooseAdjacentFreeMonsterZone.c) and [`Ov002_ChooseTargetThenAdjacentZone`](../src/overlay002/Ov002_ChooseTargetThenAdjacentZone.c), for cards `0x1aef`, `0x1af1` and `0x1afd`, which the game does not have.
+- **119. Empty gift lists.** Many people have no list of cards to give, and no end mark. [`StoryEvent_CheckDuelist`](../src/main/StoryEvent_CheckDuelist.c) lets only people give a card whose place on the map is known, and those without a list never get that.
+- **120. Puzzle files.** Eight of the 45 puzzles state a wrong number of cards. [`Ov002_ParsePuzzleLine`](../src/overlay002/Ov002_ParsePuzzleLine.c) ignores it and counts the cards.
+- **121. Banned cards.** 22 decks of opponents hold cards that the game's own list forbids or limits, such as Pot of Greed. The limits are only applied to the player's deck.
