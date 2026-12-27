@@ -285,33 +285,36 @@ ones, switch off without saving and buy only those. Which card of that rarity co
 **101. A "%" in the name of a deck or recipe.**
 [`Ov006_CloseDeckNameEntry`](../src/overlay006/ov006_deck_edit.c) and `Ov006_CloseRecipeNameEntry` hand the
 typed name to [`sprintf`](../src/main/sprintf.c) as the pattern, with no values for it. The keyboard's page of
-signs has "%" in every language but Japanese, whose own sign is harmless. "100% dragon" becomes "100 2ragon",
+signs has "%" in every language but Japanese, whose own sign is harmless. "100% dark" becomes "100 2ark",
 because "% d" asks for a number. "100% spell" asks for a text and reads it from address 2, which lies outside
 the memory the game opens, so the game should stop with the changes unsaved. A width such as "%40d" writes 40
 characters into a name of 25, over the number of cards behind it. [`Recipe_Save`](../src/main/Recipe_Save.c)
 stores that at once, and the next start throws the recipe away
-([`Save_ReadRecipe`](../src/main/Save_ReadRecipe.c)). "100%", "100%!" and "100% Dragon" stay right. The same
-calls are in USA and JPN.
+([`Save_ReadRecipe`](../src/main/Save_ReadRecipe.c)). "100%", "100%!" and "100% Deck" stay right. The same calls
+are in USA and JPN.
 
 **102. A sleeping spirit can be worn.** In the closet, the entry under the cursor is put on at once
 ([`Ov017_TryChoice`](../src/overlay017/Ov017_TryChoice.c)), but not while the scroll bar is held. On B,
 [`Ov017_PressListButton`](../src/overlay017/Ov017_PressListButton.c) puts the old spirit back only if the entry
 under the cursor is a different one, and does not look at what is worn. Only OK checks that a spirit is awake
-and sends the old one to rest. With six spirits or more: touch the sleeping spirit, hold the scroll bar and move
-the list until the spirit worn before is under the cursor, and press B while still holding. The sleeping spirit
-stays on and is saved, and the old one needs no rest.
+and sends the old one to rest. That needs six spirits or more, and the two not further apart in the list than
+their number less five. Touch the sleeping spirit, lift the stylus, hold the scroll bar and move the list until
+the spirit worn before is under the cursor, and press B while still holding. The sleeping spirit stays on and is
+saved, and the old one needs no rest.
 
 **103. "Reset Deck" forgets the first deck.** Opening a list of recipes packs the changed deck
-([`Ov006_KeepDeck`](../src/overlay006/Ov006_KeepDeck.c)). Every way out writes that pack over the deck as it was
-at the start ([`Ov006_RestoreDeck`](../src/overlay006/Ov006_RestoreDeck.c)), the only copy that
-[`Ov006_RunRecipeRequest`](../src/overlay006/Ov006_RunRecipeRequest.c) can reset to. So after a look at the
-recipes, "Reset Deck" keeps the changes.
+([`Ov006_KeepDeck`](../src/overlay006/Ov006_KeepDeck.c)). Leaving the list writes that pack over the deck as it
+was at the start ([`Ov006_RestoreDeck`](../src/overlay006/Ov006_RestoreDeck.c)), the only copy used by
+[`Ov006_RunRecipeRequest`](../src/overlay006/Ov006_RunRecipeRequest.c) for a reset. The saved game still has the
+first deck, but it is not read. So after a look at the recipes, "Reset Deck" keeps the changes, and after
+loading a recipe it gives that recipe.
 
 **104. Taking a card out of a list that is not shown.**
-[`Ov006_MoveSelectedCard`](../src/overlay006/Ov006_MoveSelectedCard.c) asks how many copies of the card are
-left, but in the list on the page instead of the one the card leaves. Unless that number is one, the scroll
-position is not corrected. If the deck shrinks from 41 cards to 40 that way, from the trunk's page and with the
-deck scrolled to the end, its first row is out of reach, as in case 92.
+[`Ov006_MoveSelectedCard`](../src/overlay006/Ov006_MoveSelectedCard.c) asks how many copies are left at the
+place the card came from, but looks at that place in the list on the page instead of the list the card leaves.
+Unless that number is one, the scroll position is not corrected. If the deck shrinks from 41 cards to 40 that
+way, from the trunk's page and with the deck shown as pictures and scrolled to the end, its first row is out of
+reach, as in case 92.
 
 **105. Most attack traps cannot answer a second attack in a row.** For Black Luster Soldier - Envoy of the
 Beginning, Element Dragon and Ruin, Queen of Oblivion,
@@ -375,19 +378,21 @@ the pictures fade repeats its sound in every frame ([`ov010_tutorial.c`](../src/
 **112. Two interrupted saves can block all later ones.** The game has eight places and writes each save twice,
 with a number that goes up. [`Save_CheckBackup`](../src/main/Save_CheckBackup.c) takes the last place with the
 highest number, even if that block is broken. [`Save_Read`](../src/main/Save_Read.c) goes back from there to a
-good block and takes its older number, so the next save gets the number of the broken block. If that one lies in
-the last place, it wins the tie each time and the old save is loaded. That needs two power cuts at certain
-points. A second save in the same session cures it. In a model of these functions, one cut never lost a good
-save, and 16 of 1,024 combinations of two cuts gave this fault.
+good block and takes its older number. The save command
+([`Ov000_CmdSaveGame`](../src/overlay000/Ov000_CmdSaveGame.c)) runs the check again and moves on from the broken
+block, but keeps the older number. So the next save gets the number of the broken block and does not write over
+it. If that one lies in the last place, it wins the tie each time and the old save is loaded. That needs two
+power cuts at certain points. A second save in the same session cures it. In a model of these functions, one cut
+never lost a good save, and 16 of 1,024 combinations of two cuts gave this fault.
 
-**113. More than 255 duels against one friend.** The [record of a friend](../include/game/friend.h) has one byte
+**113. More than 255 wins against one friend.** The [record of a friend](../include/game/friend.h) has one byte
 each for wins, losses and draws. [`Ov004_OpenWifiScene`](../src/overlay004/Ov004_OpenWifiScene.c) and
 [`Ov004_DrawUpperScreen`](../src/overlay004/Ov004_DrawUpperScreen.c) count on without a limit, so the 256th win
 gives 0. The list shows 99 at most.
 
-**114. One French answer is not split (EUR).** When Professor Banner's visit ends in a question,
-`U72_S4501_BEBTL.bysc` offers text 914. In French that is `Oui\Non`, with a backslash where 169 other questions
-have a new line. Both answers stand on one line, although the menu has two.
+**114. One French answer is not split (EUR).** When Professor Banner asks for a duel, `U72_S4501_BEBTL.bysc`
+offers text 914. In French that is `Oui\Non`, with a backslash where 169 other questions have a new line. Both
+answers stand on one line, although the menu has two.
 
 **115. Two wrong numbers in Spanish card texts (EUR).** Senri Eye asks for 1000 life points in Spanish and 100
 in the other languages, which is what [`Ov002_GetLifePointCost`](../src/overlay002/Ov002_GetLifePointCost.c)
@@ -728,6 +733,7 @@ weak rather than wrong.
 - **72. Another spirit on each visit.** [`Ov011_PlacePeople`](../src/overlay011/ov011_place_people.c) places the duelists again each time an area is entered, so leaving and returning repeats the draw.
 - **73. Etoile Cyber.** [`Ov002_GetBattleStatModifier`](../src/overlay002/Ov002_GetBattleStatModifier.c) adds 500 for a direct attack, as the card says, not the reported 600.
 - **118. Untranslated messages.** Twelve duel messages (numbers 325–327 and 330–338) hold a filler text in French, German, Italian and Spanish. Only 325 is used, by [`Ov002_ChooseAdjacentFreeMonsterZone`](../src/overlay002/Ov002_ChooseAdjacentFreeMonsterZone.c) and [`Ov002_ChooseTargetThenAdjacentZone`](../src/overlay002/Ov002_ChooseTargetThenAdjacentZone.c), for cards `0x1aef`, `0x1af1` and `0x1afd`, which the game does not have.
-- **119. Empty gift lists.** Many people have no list of cards to give, and no end mark. [`StoryEvent_CheckDuelist`](../src/main/StoryEvent_CheckDuelist.c) lets only people give a card whose place on the map is known, and those without a list never get that.
+- **119. Empty gift lists.** Many people have an empty list of cards to give, followed by two lists without an end mark. In [`StoryEvent_CheckDuelist`](../src/main/StoryEvent_CheckDuelist.c) people give cards after a duel only if their place on the map is known, and these people never get that. The three who give cards in another way have proper lists.
 - **120. Puzzle files.** Eight of the 45 puzzles state a wrong number of cards. [`Ov002_ParsePuzzleLine`](../src/overlay002/Ov002_ParsePuzzleLine.c) ignores it and counts the cards.
-- **121. Banned cards.** 22 decks of opponents hold cards that the game's own list forbids or limits, such as Pot of Greed. The limits are only applied to the player's deck.
+- **121. Forbidden cards.** 22 of the 143 deck files break the game's own list: 21 have one forbidden card, such as Pot of Greed, and one has two copies of a limited card. The list is only applied to the player's deck. Whether an opponent uses each of these decks was not checked.
+- **134. A deck cannot be called "Dragon".** [`Ov005_IsTextAllowed`](../src/overlay005/Ov005_IsTextAllowed.c) refuses a name if any word in it starts with a bad word, and the list for Latin letters has "drag". So "Dragon" is "not allowed" in all three games. The check works as written. The list is just too strict for this game.

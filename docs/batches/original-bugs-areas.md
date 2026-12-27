@@ -2,7 +2,7 @@
 
 Documentation only, started from `main` at 9288555e65. No source, configuration or tool changed.
 
-**Result:** [`docs/original-bugs.md`](../original-bugs.md) has new cases from 101 on, from areas that the
+**Result:** [`docs/original-bugs.md`](../original-bugs.md) has 34 new cases, 101–134, from areas that the
 earlier batches had not searched.
 
 | Area | Cases |
@@ -11,7 +11,7 @@ earlier batches had not searched.
 | Duel rules | 105–107 |
 | Wireless and Wi-Fi play | 108–110, 113, 116 |
 | Saving | 112, 117 |
-| Texts and data files | 114, 115, 118–121 |
+| Texts and data files | 114, 115, 118–121, 134 |
 | The computer opponent | 122–128 |
 | The exam, the story and the calendar | 129–133 |
 
@@ -22,7 +22,9 @@ earlier batches had not searched.
 - Texts were compared between the five European languages: placeholders, numbers in card texts, exam
   questions and Yes/No answers. Decks, puzzles and reward lists were read from the extracted files.
 - For case 112, a model of the save functions was run through 1,024 combinations of two power cuts.
-- The new entries were then given to reviewers who tried to disprove them. Their corrections are in the text.
+- Cases 101–128 were then given to reviewers who tried to disprove them. None fell, but about half needed a
+  correction, which is in the text. The word filter that refuses "Dragon" (134) turned up that way. Cases
+  129–134 had no such review.
 
 ## Not proved
 
