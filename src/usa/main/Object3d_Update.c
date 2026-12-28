@@ -112,7 +112,7 @@ typedef struct Object3d {
 } Object3d;
 
 typedef Object3d Obj_0200dd58;
-extern void Object3d_ProcessRemoval(Obj_0200dd58 *object);
+extern void Object3d_ProcessRemoval(Object3d *object);
 extern int Object3d_SetMatrixAnimationMode(Object3d *object, unsigned int mode, unsigned int val, int flag);
 extern int Object3d_SetColourAnimationMode(Object3d *object, unsigned int mode, int val, int flag);
 extern int Object3d_SetTextureFrameMode(Object3d *object, unsigned int mode, int val, int flag);

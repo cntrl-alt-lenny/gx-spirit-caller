@@ -3,6 +3,6 @@
 char *Ov003_GetPlayerName(Janken *janken, int side) {
     int index = SIDE_INDEX(side);
 
-    Text_SetLanguage(data_02104b98[index]);
-    return data_02104b9a[index];
+    Text_SetLanguage(gSharedState_NameLanguages[index]);
+    return gSharedState_PlayerNames[index];
 }

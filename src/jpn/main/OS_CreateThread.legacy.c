@@ -1,67 +1,51 @@
 #include <nitro/mi.h>
 #include <nitro/os_irq.h>
+#include <nitro/os_thread.h>
 
-typedef struct T {
-    char _p0[4];
-    int f4;
-    char _p8[0x3c - 8];
-    int f3c;
-    char _p40[0x64 - 0x40];
-    int f64;
-    char _p68[4];
-    int f6c;
-    int f70;
-    int f74;
-    int f78;
-    int f7c;
-    int f80;
-    int f84;
-    int f88;
-    int f8c;
-    int *f90;
-    int *f94;
-    int f98;
-    int f9c;
-    int fa0;
-    int fa4[3];
-    int fb0;
-} T;
+/* Written at both ends of the stack. */
+#define STACK_TOP_MARKER 0xfddb597d
+#define STACK_BOTTOM_MARKER 0x7bf9dd5b
 
-extern void OS_SetThreadDestructor(void *, int value);
+extern void OS_SetThreadDestructor(OSThread *thread, void (*destructor)(int value));
 extern void OS_ExitThread(void);
-extern void OSi_InsertThreadToList(T *node);
-extern int OSi_GetUnusedThreadId(void);
-extern void OS_InitContext(T *, int, int);
+extern void OSi_InsertThreadToList(OSThread *thread);
+extern unsigned int OSi_GetUnusedThreadId(void);
+extern void OS_InitContext(OSThread *thread, void (*entry)(), void *stackTop);
 
-void OS_CreateThread(T *thread, int entry, int arg, int *stackTop, int stackSize, int priority) {
+/* Makes a thread that will run entry(arg) and end when entry returns. It waits until something
+ * wakes it. stackTop is the end of the stack, stackSize its bytes. */
+void OS_CreateThread(OSThread *thread, void (*entry)(), void *arg, void *stackTop, int stackSize,
+    int priority) {
     int irq = OS_DisableIrq();
-    int *bot;
-    int id = OSi_GetUnusedThreadId();
-    thread->f70 = priority;
-    thread->f6c = id;
-    thread->f64 = 0;
-    thread->f74 = 0;
+    u32 *stackBottom;
+    unsigned int id = OSi_GetUnusedThreadId();
+
+    thread->priority = priority;
+    thread->id = id;
+    thread->state = OS_THREAD_WAITING;
+    thread->unk74 = 0;
     OSi_InsertThreadToList(thread);
-    thread->f94 = stackTop;
-    bot = (int *)((char *)stackTop - stackSize);
-    thread->f90 = bot;
-    thread->f98 = 0;
-    thread->f94[-1] = 0xfddb597d;
-    *thread->f90 = 0x7bf9dd5b;
-    thread->fa0 = 0;
-    thread->f9c = thread->fa0;
-    OS_InitContext(thread, entry, (int)stackTop - 4);
-    thread->f4 = arg;
-    thread->f3c = (int)OS_ExitThread;
-    Fill32(0, (char *)bot + 4, stackSize - 8);
-    thread->f84 = 0;
-    thread->f88 = 0;
-    thread->f8c = 0;
-    OS_SetThreadDestructor(thread, 0);
-    thread->f78 = 0;
-    thread->f80 = 0;
-    thread->f7c = thread->f80;
-    Fill32(0, thread->fa4, 12);
-    thread->fb0 = 0;
+    thread->stackTop = stackTop;
+    stackBottom = (u32 *)((char *)stackTop - stackSize);
+    thread->stackBottom = stackBottom;
+    thread->unk98 = 0;
+    thread->stackTop[-1] = STACK_TOP_MARKER;
+    *thread->stackBottom = STACK_BOTTOM_MARKER;
+    /* here and below, the original stores the second pointer, then reloads it for the first */
+    thread->joiners.tail = NULL;
+    thread->joiners.head = thread->joiners.tail;
+    OS_InitContext(thread, entry, (char *)stackTop - 4);
+    thread->r[0] = (u32)arg;
+    thread->r[14] = (u32)OS_ExitThread; /* where entry returns to */
+    Fill32(0, stackBottom + 1, stackSize - 8);
+    thread->wantedMutex = NULL;
+    thread->mutexes.head = NULL;
+    thread->mutexes.tail = NULL;
+    OS_SetThreadDestructor(thread, NULL);
+    thread->queue = NULL;
+    thread->next = NULL;
+    thread->prev = thread->next;
+    Fill32(0, &thread->socket, sizeof(thread->socket) + sizeof(thread->unkA8));
+    thread->sleepAlarm = NULL;
     OS_RestoreIrq(irq);
 }

@@ -1,6 +1,6 @@
 #include "game/ov006_core.h"
 
-extern const u32 data_020fdb90[], data_020fdd80[];      /* the scripts */
+extern const u32 gPackPageFrameScript[], gPackPageListScript[];      /* the scripts */
 
 int Ov006_OpenPackPage(PackPage *page) {
     page->ready = 0;
@@ -18,11 +18,11 @@ int Ov006_OpenPackPage(PackPage *page) {
         page->places[0].scrolls = page->places[0].count > PACK_ROWS ? 1 : 0;
     }
     if (page->frame == 0) {
-        page->frame = Script_Open(data_020fdb90);
+        page->frame = Script_Open(gPackPageFrameScript);
         Script_Start(page->frame);
     }
     if (page->list == 0) {
-        page->list = Script_Open(data_020fdd80);
+        page->list = Script_Open(gPackPageListScript);
         Script_Start(page->list);
     }
     Ov006_UpdatePackBackground(page);

@@ -10,21 +10,21 @@ extern int Card_IsMonster(int id);
 extern int Card_IsArchfiend(int id);
 extern int Card_IsElementalHero(int id);
 extern int Card_IsAncientGear(int id);
-extern int func_02030584(int arg);
-extern int func_020317e4(int);
+extern int Card_CanBeNormalSummoned(int arg);
+extern int Card_GetCardNeededForSummon(int x);
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CountFaceUpCardsOf(int player, int id);
-extern int Ov002_CountEnabledCardsWithCounter(int self, int, int);
-extern int Ov002_CountMonsters(int);
+extern int Ov002_CountEnabledCardsWithCounter(int player, int cardId, int counter);
+extern int Ov002_CountMonsters(int player);
 extern int Ov002_CountFaceUpMonstersWhere(int player, int (*fn)(int));
-extern int Ov002_CountFreeMonsterZones(int);
-extern int Ov002_CountTributesForSummon(int self, int id, int check);
-extern int Ov002_IsCardProhibited(int, int);
-extern int func_ov002_021c37e4(int side, int copy);
-extern int func_ov002_021c9b08(int, int);
-extern int func_ov002_021c9bb4(int);
-extern int func_ov002_021c9d34(int);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CountTributesForSummon(int player, int cardId, int checkNeededCard);
+extern int Ov002_IsCardProhibited(int cardId, int copy);
+extern int Ov002_GetHandCardLevel(int side, int copy);
+extern int Ov002_PassesCardBanAndLifePointChecks(int arg0, int arg1);
+extern int Ov002_CanSetMonster(int arg0);
+extern int Ov002_IsNormalSummonAllowed(int player);
 extern int Ov002_HasThreeSameTypeTributes(int player, int card);
 extern int Ov002_HasAlternativeSummonTribute(int summoner, int cardId);
 extern int Ov002_CanUseElementalHeroNecroshade(int player, int copy);
@@ -49,20 +49,20 @@ int Ov002_GetNormalSummonOrSetMaskByMode(int player, int copy, int mode, int opt
         }
         return 0;
     }
-    if (!func_ov002_021c9b08(player, id)) {
+    if (!Ov002_PassesCardBanAndLifePointChecks(player, id)) {
         if (player == DUEL_INFO.localPlayer) {
             DUEL.unk1d80 = 0x17;
         }
         return 0;
     }
-    if (!func_02030584(id)) {
+    if (!Card_CanBeNormalSummoned(id)) {
         return 0;
     }
     if (Ov002_CountActiveCards(LIGHT_OF_INTERVENTION)) {
         summonMask = NORMAL_SUMMON_MASK | SET_MONSTER_MASK;
         setMask = 0;
     }
-    if (!func_ov002_021c9d34(player)) {
+    if (!Ov002_IsNormalSummonAllowed(player)) {
         summonMask = 0;
         if (player == DUEL_INFO.localPlayer) {
             DUEL.unk1d80 = 0x11;
@@ -74,7 +74,7 @@ int Ov002_GetNormalSummonOrSetMaskByMode(int player, int copy, int mode, int opt
             DUEL.unk1d80 = 0x11;
         }
     }
-    if (!func_ov002_021c9bb4(player)) {
+    if (!Ov002_CanSetMonster(player)) {
         setMask = 0;
     }
     switch (id) {
@@ -137,7 +137,7 @@ int Ov002_GetNormalSummonOrSetMaskByMode(int player, int copy, int mode, int opt
     case 0x164d:
     case 0x164e:
     case 0x164f:
-        if (!Ov002_CountFaceUpCardsOf(player, func_020317e4(id))) {
+        if (!Ov002_CountFaceUpCardsOf(player, Card_GetCardNeededForSummon(id))) {
             summonMask = 0;
         }
         break;
@@ -234,7 +234,7 @@ int Ov002_GetNormalSummonOrSetMaskByMode(int player, int copy, int mode, int opt
     if (mode == 2) {
         return actions;
     }
-    switch (func_ov002_021c37e4(player, copy)) {
+    switch (Ov002_GetHandCardLevel(player, copy)) {
     case 0:
     case 1:
     case 2:

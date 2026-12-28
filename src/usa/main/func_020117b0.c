@@ -1,6 +1,6 @@
 extern short data_020b4c6c[][8];
 extern unsigned short data_020b4a28[];
-extern int func_020a9828(void);
+extern int rand(void);
 int Deck_ChooseForPerson(int a, int b, int c, int d, int e) {
     int value = data_020b4c6c[a][b];
     unsigned short index;
@@ -19,7 +19,7 @@ int Deck_ChooseForPerson(int a, int b, int c, int d, int e) {
     if (e == 1) return p[1];
     switch (index) {
     default:
-        return (p + func_020a9828() % count)[1];
+        return (p + rand() % count)[1];
     case 8:
     case 9:
         if (c == 4 && d == 7) return p[2];
@@ -35,9 +35,9 @@ int Deck_ChooseForPerson(int a, int b, int c, int d, int e) {
             if (d == 2) return p[2];
             if (d == 3) return p[1];
             if (d == 4) return p[3];
-            return (p + func_020a9828() % count)[1];
+            return (p + rand() % count)[1];
         }
-        return (p + func_020a9828() % count)[1];
+        return (p + rand() % count)[1];
     case 24:
         if (c == 23 && d >= 5) return p[2];
         return p[1];

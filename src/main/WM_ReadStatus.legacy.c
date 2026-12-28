@@ -1,30 +1,20 @@
-/* WM_ReadStatus: fetch the singleton node via WMi_GetSystemWork; bail with
- * WMi_CheckInitialized's own result if it's already signalled, or with 6 if
- * the caller passed no buffer. Otherwise notify + block-copy the
- * node's field_4 buffer into the caller's buffer.
- */
-
+/* WM_ReadStatus: copies the first WM_STATUS_COPY_SIZE bytes of the library's status. */
+#include "game/wireless_library.h"
 #include <nitro/mi.h>
+#include <nitro/os_cache.h>
 #include <nitro/wm.h>
 
-typedef struct {
-    char _pad_0[4];
-    int *field_4;
-} Node_0209e788;
+int WM_ReadStatus(void *status) {
+    WmWork *work = WMi_GetSystemWork();
+    int result = WMi_CheckInitialized();
 
-extern int   DC_InvalidateRange(int p, int k);
-
-int WM_ReadStatus(void *buf) {
-    Node_0209e788 *node = (Node_0209e788 *)WMi_GetSystemWork();
-    int r = WMi_CheckInitialized();
-
-    if (r != 0) {
-        return r;
+    if (result != 0) {
+        return result;
     }
-    if (buf == 0) {
-        return 6;
+    if (status == 0) {
+        return WM_ERRCODE_INVALID_PARAM;
     }
-    DC_InvalidateRange((int)node->field_4, 0x7c0);
-    MIi_CpuCopyFast(node->field_4, buf, 0x7c0);
-    return 0;
+    DC_InvalidateRange(work->status, WM_STATUS_COPY_SIZE);
+    MIi_CpuCopyFast(work->status, status, WM_STATUS_COPY_SIZE);
+    return WM_ERRCODE_SUCCESS;
 }

@@ -8,85 +8,88 @@
 
 #include "../game/scene.h"
 
-MemoryState data_02104e3c = {0};
+MemoryState gMemoryState = {0};
+
+/* An entry of the overlay table. */
 typedef struct {
     int id, disableDma;
 } OverlayInfo;
 typedef struct {
     int disableDma, pad4;
 } OverlayDma;
-typedef struct {
+/* FsFile of game/file_system.h, which cannot be included here. */
+typedef struct FsFile {
     char pad00[0x24];
-    int start;
-    int end;
+    int start, end;                     /* 0x24: of the file in the cartridge */
     int position;
     char pad30[0x18];
 } File;
+/* In a path the marker stands for the letter of a language. */
 typedef struct {
-    int unk00;
-    int unk04;
-    unsigned short unk08;
-    u8 unk0a;
-    u8 unk0b;
-    u8 unk0c;
-    u8 unk0d;
-    u8 unk0e;
-} Unpacker;
-typedef struct {
-    char *marker;
-    char pad04[4];
-    char *fallback;
+    char *marker;                       /* "#" */
+    char *japanese;                     /* "j" */
+    char *english;                      /* "e", tried when a file has no other version */
 } LanguagePaths;
-extern LanguagePaths data_020c3d88;
-extern char *data_020c3d8c[8];
-extern OverlayInfo data_020c3da4[];
-extern OverlayDma data_020c3da8[];
-extern char data_020c3e64[];                  /* ".LZ" */
-extern void *NNS_FndCreateExpHeapEx(void *address, unsigned int len, int options);
-extern void *OS_AllocFromArenaLo(int idx, int size, int alignment);
-extern int OS_GetArenaLo(int idx);
-extern int OS_GetArenaHi(int idx);
+
+#define IRQ_IPC_RECEIVE 0x40000         /* the interrupt of the FIFO from the other processor */
+/* A compressed file starts with a word whose upper 24 bits are the unpacked size. */
+#define UNPACKED_SIZE(header) ((unsigned)(header) >> 8)
+
+extern LanguagePaths gLanguagePathMarker;
+extern char *gLanguagePathLetters[6];          /* the letters, by gSave.language */
+extern OverlayInfo gOverlayTable_Id[];
+extern OverlayDma gOverlayTable_DisableDma[];      /* the same table from its second word */
+extern char gLzPathMarker[];            /* ".LZ", in the name of a compressed file */
+extern void *NNS_FndCreateExpHeapEx(void *address, unsigned int len, unsigned short flags);
+extern void *OS_AllocFromArenaLo(unsigned int idx, unsigned int size,
+        unsigned int alignment);
+extern unsigned int OS_GetArenaLo(unsigned int idx);
+extern unsigned int OS_GetArenaHi(unsigned int idx);
 extern int FS_TryLoadTable(void *buffer, int size);
 extern int FS_UnloadOverlay(int target, int id);
-extern int FS_SetDefaultDMA(int newval);
+extern int FS_SetDefaultDMA(int channel);
 extern int File_Read(File *file, void *dst, int length);
-extern int Overlay_LoadAndStart(int type);      /* load the overlay by ID */
-extern unsigned func_0207d2c4(void *heap, int alignment);  /* largest available block */
-/* Feed a chunk to the unpacker, and initialise it from a file header. */
-extern int func_020947fc(Unpacker *p, void *src, int len);
-extern void func_020948fc(Unpacker *p, void *dst, int *header);
+extern int Overlay_LoadAndStart(int id);
+struct FndHeapHead;
+extern unsigned Heap_GetLargestAlignedSpace(struct FndHeapHead *heap, int alignment); /* largest
+                                                                                  * free block */
+extern int Compression_UnpackLzChunk(Unpacker *unpacker, void *src, int length);
+extern void Compression_InitLzUnpacker(Unpacker *unpacker, void *dst, int *header);
 extern void DC_StoreAll(void);
 extern void func_020067dc(void);
 int String_GetLength(const char *s);
 int String_Find(const char *text, const char *pattern);
 
+/* Makes the heap of the free main memory and loads the file table of the cartridge. */
 void Memory_Init(void) {
-    MemoryState *memory = &data_02104e3c;
+    MemoryState *memory = &gMemoryState;
     int low, high, size, tableSize;
 
     Fill32(0, memory, sizeof(MemoryState));
-    data_02104e3c.secondId = -1;
-    data_02104e3c.loadedId = -1;
+    gMemoryState.secondId = -1;
+    gMemoryState.loadedId = -1;
     low = OS_GetArenaLo(0);
     high = OS_GetArenaHi(0);
     size = (high & ~3) - ((low + 3) & ~3);
-    data_02104e3c.heap = NNS_FndCreateExpHeapEx(OS_AllocFromArenaLo(0, size, 4), size, 0);
-    OS_EnableIrqMask(0x40000);
+    gMemoryState.heap = NNS_FndCreateExpHeapEx(OS_AllocFromArenaLo(0, size, 4), size, 0);
+    OS_EnableIrqMask(IRQ_IPC_RECEIVE);
     tableSize = FS_TryLoadTable(0, 0);
     FS_TryLoadTable(Task_PostLocked(tableSize, 4, 4), tableSize);
 }
 
-int Overlay_Load(int i) {
-    if (data_020c3da8[i].disableDma == 1) {
+/* Loads the overlay of a table entry and starts it. */
+int Overlay_Load(int index) {
+    if (gOverlayTable_DisableDma[index].disableDma == 1) {
         FS_SetDefaultDMA(-1);
     } else {
         FS_SetDefaultDMA(2);
     }
-    return Overlay_LoadAndStart(data_020c3da4[i].id);
+    return Overlay_LoadAndStart(gOverlayTable_Id[index].id);
 }
 
+/* Replaces the loaded overlays by the requested ones. */
 void Overlay_LoadRequested(void) {
-    MemoryState *memory = &data_02104e3c;
+    MemoryState *memory = &gMemoryState;
     int firstId = memory->loadedId;
     int secondId = memory->secondId;
     int first = memory->requested;
@@ -110,9 +113,9 @@ void Overlay_LoadRequested(void) {
         return;
     }
     memory->loaded = 1;
-    memory->loadedId = data_020c3da4[first].id;
+    memory->loadedId = gOverlayTable_Id[first].id;
     if (second != -1) {
-        memory->secondId = data_020c3da4[second].id;
+        memory->secondId = gOverlayTable_Id[second].id;
     } else {
         memory->secondId = -1;
     }
@@ -132,21 +135,21 @@ int File_Exists(const char *path) {
     return opened;
 }
 
-/* Opens the file in the player's language, or in the default one if there is none. Returns the
- * path of the opened file, or null. */
+/* Opens the file in the player's language, or in English if there is none. name takes the
+ * changed path. Returns the path of the opened file, or null. */
 const char *File_OpenForLanguage(File *file, const char *path, char *name) {
-    int marker = String_Find(path, data_020c3d88.marker);
+    int markerAt = String_Find(path, gLanguagePathMarker.marker);
     int result;
 
-    if (marker != -1) {
+    if (markerAt != -1) {
         strcpy(name, path);
         path = name;
-        name[marker] = *data_020c3d8c[gSave.language];
+        name[markerAt] = *gLanguagePathLetters[gSave.language];
     }
     FS_InitFile(file);
     result = FS_OpenFile(file, path);
-    if (result == 0 && marker != -1) {
-        name[marker] = *data_020c3d88.fallback;
+    if (result == 0 && markerAt != -1) {
+        name[markerAt] = *gLanguagePathMarker.english;
         result = FS_OpenFile(file, path);
     }
     if (result == 0) {
@@ -164,16 +167,16 @@ void *File_Load(const char *path, int alignment, int group) {
     void *dst;
     int compressed;
 
-    compressed = String_Find(File_OpenForLanguage(&file, path, name), data_020c3e64) != -1;
+    compressed = String_Find(File_OpenForLanguage(&file, path, name), gLzPathMarker) != -1;
     if (compressed) {
         int size = file.end - file.start;
-        int offset = 4;
+        int offset = sizeof(header);
         int available;
 
         File_Read(&file, &header, offset);
         DC_StoreRange(&header, offset);
-        dst = Task_PostLocked((unsigned)header >> 8, alignment, group);
-        available = func_0207d2c4(data_02104e3c.heap, offset);
+        dst = Task_PostLocked(UNPACKED_SIZE(header), alignment, group);
+        available = Heap_GetLargestAlignedSpace(gMemoryState.heap, offset);
         if (available >= size) {
             void *buffer = Task_PostLocked(size, alignment, group);
             FS_SeekFile(&file, 0, 0);
@@ -184,22 +187,22 @@ void *File_Load(const char *path, int alignment, int group) {
         } else {
             void *buffer;
             int n;
-            /* Stream the compressed data when the whole file will not fit. */
+            /* Unpack in chunks when the whole file will not fit. */
             int limit = (unsigned)available > (unsigned)size - 4 ? size - 4 : available;
 
             buffer = Task_PostLocked(limit, alignment, group);
-            func_020948fc(&unpacker, dst, &header);
+            Compression_InitLzUnpacker(&unpacker, dst, &header);
             for (; offset < size; offset += n) {
                 n = limit <= size - offset ? limit : size - offset;
                 FS_SeekFile(&file, offset, 0);
                 File_Read(&file, buffer, n);
                 DC_StoreRange(buffer, n);
-                func_020947fc(&unpacker, buffer, n);
+                Compression_UnpackLzChunk(&unpacker, buffer, n);
             }
             FS_CloseFile(&file);
             Task_InvokeLocked(buffer);
         }
-        DC_FlushRange(dst, (unsigned)header >> 8);
+        DC_FlushRange(dst, UNPACKED_SIZE(header));
         return dst;
     } else {
         int size = file.end - file.start;
@@ -228,12 +231,12 @@ int File_FitsMemory(const char *path, int alignment) {
     if (opened == 0) {
         return 0;
     }
-    compressed = String_Find(opened, data_020c3e64) != -1;
-    available = func_0207d2c4(data_02104e3c.heap, alignment);
+    compressed = String_Find(opened, gLzPathMarker) != -1;
+    available = Heap_GetLargestAlignedSpace(gMemoryState.heap, alignment);
     if (compressed) {
-        File_Read(&file, &header, 4);
-        DC_StoreRange(&header, 4);
-        available = available >= (header >> 8);
+        File_Read(&file, &header, sizeof(header));
+        DC_StoreRange(&header, sizeof(header));
+        available = available >= UNPACKED_SIZE(header);
     } else {
         available = (unsigned)(file.end - file.start) <= available;
     }
@@ -254,15 +257,15 @@ int File_LoadTo(const char *path, void *dst, int unused) {
     if (opened == 0) {
         return 0;
     }
-    compressed = String_Find(opened, data_020c3e64) != -1;
+    compressed = String_Find(opened, gLzPathMarker) != -1;
     if (compressed) {
         int size = file.end - file.start;
-        int offset = 4;
+        int offset = sizeof(header);
         int available;
 
         File_Read(&file, &header, offset);
         DC_StoreRange(&header, offset);
-        available = func_0207d2c4(data_02104e3c.heap, offset);
+        available = Heap_GetLargestAlignedSpace(gMemoryState.heap, offset);
         if (available >= size) {
             void *buffer = Task_PostLocked(size, offset, 0);
             FS_SeekFile(&file, 0, 0);
@@ -273,23 +276,23 @@ int File_LoadTo(const char *path, void *dst, int unused) {
         } else {
             void *buffer;
             int n;
-            /* Stream the compressed data when the whole file will not fit. */
+            /* Unpack in chunks when the whole file will not fit. */
             int limit = (unsigned)available > (unsigned)size - 4 ? size - 4 : available;
 
             buffer = Task_PostLocked(limit, 4, 0);
-            func_020948fc(&unpacker, dst, &header);
+            Compression_InitLzUnpacker(&unpacker, dst, &header);
             for (; offset < size; offset += n) {
                 n = limit <= size - offset ? limit : size - offset;
                 FS_SeekFile(&file, offset, 0);
                 File_Read(&file, buffer, n);
                 DC_StoreRange(buffer, n);
-                func_020947fc(&unpacker, buffer, n);
+                Compression_UnpackLzChunk(&unpacker, buffer, n);
             }
             FS_CloseFile(&file);
             Task_InvokeLocked(buffer);
         }
-        DC_StoreRange(dst, (unsigned)header >> 8);
-        return (unsigned)header >> 8;
+        DC_StoreRange(dst, UNPACKED_SIZE(header));
+        return UNPACKED_SIZE(header);
     } else {
         int size = file.end - file.start;
         File_Read(&file, dst, size);
@@ -332,18 +335,19 @@ int String_Find(const char *text, const char *pattern) {
     return -1;
 }
 
-/* Asks for a change of overlays. */
+/* Asks for a change of overlays: two indices of the overlay table (second may be -1) and the
+ * function that runs after it, or null. */
 void Overlay_Request(int first, int second, int (*start)(void)) {
-    data_02104e3c.requested = first;
-    data_02104e3c.requestedSecond = second;
-    data_02104e3c.pending = 1;
-    data_02104e3c.start = start;
+    gMemoryState.requested = first;
+    gMemoryState.requestedSecond = second;
+    gMemoryState.pending = 1;
+    gMemoryState.start = start;
 }
 
 /* Does the change, if one was asked for. */
 void Overlay_RunRequest(void) {
-    MemoryState *memory = &data_02104e3c;
-    if (!data_02104e3c.pending) {
+    MemoryState *memory = &gMemoryState;
+    if (!gMemoryState.pending) {
         return;
     }
     Memory_FreeGroups();

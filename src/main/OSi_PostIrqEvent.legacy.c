@@ -1,18 +1,20 @@
 #include "game/irq_callback.h"
 #include <nitro/os_irq.h>
 
-extern unsigned char data_027e0000[]; /* the start of the DTCM; interrupt flags at +0x3ff8 */
-extern unsigned short data_021024a0[]; /* slot → bit-shift table */
-void OSi_PostIrqEvent(int idx) {
-    int mask = 1 << data_021024a0[idx];
-    IrqCallback callback = data_021a6354[idx].callback;
+extern unsigned short gOsiDmaTimerIrqBits[]; /* the bit of each slot's interrupt */
 
-    data_021a6354[idx].callback = 0;
+/* The interrupt of a DMA channel (slot 0 to 3) or a timer (4 to 7): calls its callback once and
+ * records the interrupt. Unless the slot says otherwise, the interrupt is switched off. */
+void OSi_PostIrqEvent(int slot) {
+    int mask = 1 << gOsiDmaTimerIrqBits[slot];
+    IrqCallback callback = gOsiDmaTimerCallbacks[slot].callback;
+
+    gOsiDmaTimerCallbacks[slot].callback = 0;
     if (callback != 0) {
-        callback(data_021a6354[idx].arg);
+        callback(gOsiDmaTimerCallbacks[slot].arg);
     }
-    *(unsigned int *)((unsigned int)data_027e0000 + 0x3ff8) |= mask;
-    if (data_021a6354[idx].enabled != 0) {
+    IRQ_CHECK_FLAGS |= mask;
+    if (gOsiDmaTimerCallbacks[slot].enabled != 0) {
         return;
     }
     OS_DisableIrqMask(mask);

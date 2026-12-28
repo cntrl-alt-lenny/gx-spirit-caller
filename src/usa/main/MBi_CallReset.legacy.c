@@ -1,15 +1,15 @@
-extern unsigned char *data_021a9818;
+#include "../game/wireless_library.h"
 
-typedef struct Callback Callback;
-extern int WM_Reset(void (*callback)(Callback *));
-extern void func_020a34e8(unsigned short, int);
+extern unsigned char *gMbCommWork;
+
+extern void Mb_ReportWirelessError(unsigned short, int);
 
 int MBi_CallReset(void) {
-    int r = WM_Reset(*(void (**)(Callback *))(data_021a9818 + 0x508));
+    int r = WM_Reset(*(WmCallback *)(gMbCommWork + 0x508));
 
-    func_020a34e8(1, r);
-    if (r == 2) {
-        r = 0;
+    Mb_ReportWirelessError(1, r);
+    if (r == WM_ERRCODE_OPERATING) {
+        r = WM_ERRCODE_SUCCESS;
     }
     return r;
 }

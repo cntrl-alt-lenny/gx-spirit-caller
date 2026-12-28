@@ -62,7 +62,7 @@ void Ov003_AddCoins(Janken *janken) {
                 cursor3 = coin;                     /* COIN_CURSOR_RED */
                 engine = ENGINE_MAIN;
                 if (gSharedState.frame % 30 == 0) {
-                    janken->opponentHand = func_020a9828() % HANDS;
+                    janken->opponentHand = rand() % HANDS;
                 }
                 hand3 = janken->opponentHand;
             }
@@ -94,7 +94,7 @@ void Ov003_AddCoins(Janken *janken) {
                 if (Link_GetKind() != LINK_NONE && data->handReceived == 0) {
                     cursor = COIN_CURSOR_RED;
                     if (gSharedState.frame % 30 == 0) {
-                        janken->opponentHand = func_020a9828() % HANDS;
+                        janken->opponentHand = rand() % HANDS;
                     }
                     hand = janken->opponentHand;
                 }
@@ -130,7 +130,7 @@ void Ov003_AddCoins(Janken *janken) {
                     cursor = COIN_CURSOR_RED;
                     engine = ENGINE_MAIN;
                     if (gSharedState.frame % 30 == 0) {
-                        janken->opponentHand = func_020a9828() % HANDS;
+                        janken->opponentHand = rand() % HANDS;
                     }
                     hand = janken->opponentHand;
                 }

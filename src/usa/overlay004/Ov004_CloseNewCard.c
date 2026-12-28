@@ -1,7 +1,7 @@
 #include "ov004_card.h"
 
 int Ov004_CloseNewCard(void) {
-    func_0208e2f4(&REG_DB_BLDCNT, PLANE_BG2 | PLANE_BG3 | PLANE_OBJ, -16);
+    G2x_SetPlaneBrightness(&REG_DB_BLDCNT, PLANE_BG2 | PLANE_BG3 | PLANE_OBJ, -16);
     GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
     Ov004_OpenDialog(&gOv004_Dialog, GameText_Get(TEXT_SAVING), DIALOG_AT_ONCE);
     Save_Write();

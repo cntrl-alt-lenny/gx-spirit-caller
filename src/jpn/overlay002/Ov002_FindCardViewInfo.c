@@ -8,22 +8,22 @@ typedef struct {
     u16 pad[11];
 } CardView;
 
-extern CardView data_020c95b4[];
-extern u32 data_020c95b0;
-extern u16 func_0202bc5c(int value);
-extern int Array_FindSorted(void *key, void *base, u32 count, u32 size, void *compare);
+extern CardView gCardModels[];
+extern u32 gCardModelCount;
+extern int Card_GetMonsterVisualId(int value);
+extern int Array_FindSorted(void *key, void *base, int count, int size, void *compare);
 extern int Ov002_CompareCardViewIds(short *leftId, short *rightId);
 
 CardView *Ov002_FindCardViewInfo(int cardId) {
-    CardView *table = data_020c95b4;
+    CardView *table = gCardModels;
     int index;
     CardView search;
 
     Fill32(0, &search, sizeof(search));
-    search.id = func_0202bc5c(cardId);
-    index = Array_FindSorted(&search, table, (u16)data_020c95b0, sizeof(search),
+    search.id = Card_GetMonsterVisualId(cardId);
+    index = Array_FindSorted(&search, table, (u16)gCardModelCount, sizeof(search),
             Ov002_CompareCardViewIds);
-    if (index >= 0 && (u32)index < data_020c95b0) {
+    if (index >= 0 && (u32)index < gCardModelCount) {
         return &table[index];
     }
     return 0;

@@ -1,23 +1,18 @@
-typedef unsigned short u16;
-struct S {
-    u16 id;
-    u16 side : 1;
-    u16 slot : 5;
-    u16 rest : 10;
-};
-extern char data_ov002_022ce288[];
-extern int Ov002_ResolveSummonNamedListChoice(struct S *effect, int previous);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
-        unsigned short value);
-int Ov002_ResolveNinjitsuArtOfTransformation(struct S *self, int arg) {
-    if (*(int *)(data_ov002_022ce288 + 0x5a8) != 1) {
-        return Ov002_ResolveSummonNamedListChoice(self, arg);
+#include "game/ov002_effect_steps.h"
+
+extern int Ov002_ResolveSummonNamedListChoice(Ov002Effect *effect, Ov002Effect *previous);
+
+/* After a summon the common steps return 1 and leave the monster's zone in targetIndex. Then the
+ * monster gets a link to this card: kind 7 with parameter 1. */
+int Ov002_ResolveNinjitsuArtOfTransformation(Ov002Effect *effect, Ov002Effect *previous) {
+    if (EFFECTS.resolveResult != 1) {
+        return Ov002_ResolveSummonNamedListChoice(effect, previous);
     } else {
-        unsigned int side = self->side;
-        unsigned char slot = (unsigned char)self->slot;
-        u16 packed = (u16)((unsigned char)side | (slot << 8));
-        Ov002_QueueAddSlotEffect(side, *(int *)(data_ov002_022ce288 + 0x5ac), packed, 0x17, 0);
+        u32 player = effect->player;
+        u8 slot = (u8)effect->slot;
+        u16 source = (u16)((u8)player | (slot << 8));
+
+        Ov002_QueueAddSlotEffect(player, EFFECTS.targetIndex, source, 0x17, 0);
         return 0;
     }
 }
-

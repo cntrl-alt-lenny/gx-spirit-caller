@@ -1,29 +1,24 @@
-/* Inserts node into a singly linked list, ascending by unsigned key.
+#include <nitro/os_thread.h>
+
+extern OSThreadInfo gOsThreadInfo;
+
+/* Puts a thread into the list of all threads, before those whose priority number is not lower.
  * cur has to be declared before prev and head to match. */
-extern char gOsThreadInfo[];
-
-typedef struct Node {
-    char _pad00[0x68];
-    struct Node *next;
-    char _pad6c[0x70 - 0x6c];
-    unsigned int key;
-} Node;
-
-void OSi_InsertThreadToList(Node *node) {
-    Node *cur;
-    Node *prev = 0;
-    Node *head = *(Node **)(gOsThreadInfo + 0x8);
+void OSi_InsertThreadToList(OSThread *thread) {
+    OSThread *cur;
+    OSThread *prev = NULL;
+    OSThread *head = gOsThreadInfo.list;
 
     cur = head;
-    while (cur != 0 && cur->key < node->key) {
+    while (cur != NULL && cur->priority < thread->priority) {
         prev = cur;
-        cur = cur->next;
+        cur = cur->nextInList;
     }
-    if (prev == 0) {
-        node->next = head;
-        *(Node **)(gOsThreadInfo + 0x8) = node;
+    if (prev == NULL) {
+        thread->nextInList = head;
+        gOsThreadInfo.list = thread;
     } else {
-        node->next = prev->next;
-        prev->next = node;
+        thread->nextInList = prev->nextInList;
+        prev->nextInList = thread;
     }
 }

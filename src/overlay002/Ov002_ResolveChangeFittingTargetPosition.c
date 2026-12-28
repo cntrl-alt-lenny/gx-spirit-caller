@@ -1,8 +1,8 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_EffectStillFitsSlot(void *effect, int player, int slot);
+extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
-extern int Ov002_TryChangePosition(void *self, int player, int idx, int, int);
+extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int idx, int arg3, int arg4);
 
 int Ov002_ResolveChangeFittingTargetPosition(Ov002Effect *effect) {
     if (Ov002_IsTargetStillThere(effect, 0, 0) == 0) {

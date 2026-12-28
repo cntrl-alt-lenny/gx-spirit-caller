@@ -1,36 +1,31 @@
-typedef unsigned short u16;
-typedef unsigned char u8;
-struct Node;
-struct node;
-struct Self { u16 id; u16 side:1; u16 rest:15; };
-struct Global { char pad[0x5a8]; int state; };
-extern struct Global data_ov002_022ce288;
-extern char data_ov002_022cf178[];
-extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
-extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
-extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
-extern int Ov002_SendSlotToGrave(int a, int b, int c);
+#include "game/ov002_effect_steps.h"
+
+extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
+extern int Ov002_SendSlotToGrave(Ov002Effect *effect, int player, int slot);
 extern void Ov002_RequestMercilessCrossoutHandSend(int player, int opposingEffect, int count);
-int Ov002_ResolveMercilessCrossout(struct Self *self) {
- int ret, x, y;
- int side;
- switch (data_ov002_022ce288.state) {
- case 0x80:
-  if (Ov002_IsTargetStillThere((struct Node *)self, 0, 0)) {
-   ret = Ov002_GetTargetSlot((struct node *)self, 0);
-   x = (u8)ret;
-   y = (u8)((u16)ret >> 8);
-   if (Ov002_EffectStillFitsSlot((int)self, x, y)) {
-    Ov002_SendSlotToGrave((int)self, x, y);
-    return 0x7f;
-   }
-  }
-  return 0;
- case 0x7f:
-  side = 1 - self->side;
-  if (*(int *)(data_ov002_022cf178 + (side & 1) * 0x868))
-   Ov002_RequestMercilessCrossoutHandSend(side, 1, 1);
-  return 0;
- }
- return 0;
+
+int Ov002_ResolveMercilessCrossout(Ov002Effect *effect) {
+    int target, player, slot;
+    int other;
+
+    switch (EFFECTS.resolveResult) {
+    case RESOLVE_BEGIN:
+        if (Ov002_IsTargetStillThere(effect, 0, 0)) {
+            target = Ov002_GetTargetSlot(effect, 0);
+            player = (u8)target;
+            slot = (u8)((u16)target >> 8);
+            if (Ov002_EffectStillFitsSlot(effect, player, slot)) {
+                Ov002_SendSlotToGrave(effect, player, slot);
+                return 0x7f;
+            }
+        }
+        return 0;
+    case 0x7f:
+        other = 1 - effect->player;
+        if (DUEL.players[other & 1].handCount) {
+            Ov002_RequestMercilessCrossoutHandSend(other, 1, 1);
+        }
+        return 0;
+    }
+    return 0;
 }

@@ -1,15 +1,16 @@
 #include "game/ov002_ai.h"
+#include "game/ov002_core.h"
 #include "game/ov002_decision_cards.h"
 
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Card_GetFlipKind(int id);
-extern int Ov002_CountMonsters(int);
+extern int Ov002_CountMonsters(int player);
 extern int Ov002_CountFaceUpCardsOf(int player, int id);
 extern int Ov002_CountFaceUpMonstersOfType(int player, int attr);
-extern void Ov002_ComputeCardStats(int player, int slot, int *ctx);
+extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *ctx);
 extern int Ov002_AiWeighBattlePosition(int player, int attack, int defense);
 extern int Ov002_AiFindPreferredTribute(int player, int forSummon);
-extern int Ov002_GetSlotBaseAttack(int, int);
+extern int Ov002_GetSlotBaseAttack(int a, int b);
 
 int Ov002_AiChooseSlotPosition(int player, int slot) {
     int stats[AI_STAT_WORDS];
@@ -116,11 +117,11 @@ int Ov002_AiChooseSlotPosition(int player, int slot) {
         }
     }
     if (DUEL.players[player & 1].slots[slot].faceUp != 0) {
-        Ov002_ComputeCardStats(player, slot, stats);
+        Ov002_ComputeCardStats(player, slot, (Ov002CardStats *)stats);
     } else {
         /* Reveal only while computing this monster's stats. */
         DUEL.players[player & 1].slots[slot].faceUp = 1;
-        Ov002_ComputeCardStats(player, slot, stats);
+        Ov002_ComputeCardStats(player, slot, (Ov002CardStats *)stats);
         DUEL.players[player & 1].slots[slot].faceUp = 0;
     }
     position = Ov002_AiWeighBattlePosition(player, stats[AI_STAT_ATTACK], stats[AI_STAT_DEFENCE]);

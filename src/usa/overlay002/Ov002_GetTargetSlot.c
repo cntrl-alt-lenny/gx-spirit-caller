@@ -1,30 +1,28 @@
-/* Ov002_GetTargetSlot: read a (bit0, bits1-4) pair out of a u16 slot
- * (leaf, 27 band-callers). For arg1 in [0,5) the slot is arg0->arr8[arg1];
- * otherwise it indexes the shared data_ov002_022ce640 table at
- * (arg0->f18 + arg1 - 5) mod 128. Returns bit0 in byte 0 and the 4-bit
- * field (bits 1-4) in byte 1.
- */
+#include "../game/ov002_effect_steps.h"
 
-typedef unsigned short u16;
-typedef unsigned char u8;
+enum { OWN_TARGETS = 5, EXTRA_TARGETS = 128 };
 
-struct node {
-    char _pad[8];
-    u16 arr8[5];   /* offset 8 */
-    u16 f18;       /* offset 18 */
-};
+/* A target on the field. The copy number is above these bits. */
+typedef struct {
+    u16 player : 1;
+    u16 slot : 4;
+    u16 : 11;
+} TargetPlace;
 
-typedef struct { u16 b0:1; u16 b1_4:4; u16 _rest:11; } VBits;
+/* EFFECTS.extraTargets, a ring shared by all effects. */
+extern u16 gOv002_ExtraTargets[];
 
-extern u16 data_ov002_022ce640[];
+/* The place of a target: the player in the low byte, the slot in the high byte. The first five
+ * targets are in the effect, the others in the ring. */
+u16 Ov002_GetTargetSlot(Ov002Effect *effect, int index) {
+    TargetPlace *place;
 
-u16 Ov002_GetTargetSlot(struct node *arg0, int arg1) {
-    VBits *p;
-    if (arg1 < 5) {
-        p = (VBits *)&arg0->arr8[arg1];
+    if (index < OWN_TARGETS) {
+        place = (TargetPlace *)&effect->targets[index];
     } else {
-        int idx = (arg0->f18 + arg1 - 5) % 128;
-        p = (VBits *)&data_ov002_022ce640[idx];
+        int extraIndex = (effect->targetBase + index - OWN_TARGETS) % EXTRA_TARGETS;
+
+        place = (TargetPlace *)&gOv002_ExtraTargets[extraIndex];
     }
-    return (u8)p->b0 | ((u8)p->b1_4 << 8);
+    return (u8)place->player | ((u8)place->slot << 8);
 }

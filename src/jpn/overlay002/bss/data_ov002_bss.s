@@ -2,23 +2,23 @@
 
         .bss
 
-        .global data_ov002_022cd220
-data_ov002_022cd220:
+        .global gOv002_Selection
+gOv002_Selection:
         .space 0xa
-        .global data_ov002_022cd22a
-data_ov002_022cd22a:
+        .global gOv002_Selection_TributeCopies
+gOv002_Selection_TributeCopies:
         .space 0x6
-        .global data_ov002_022cd230
-data_ov002_022cd230:
+        .global gOv002_Summon_List
+gOv002_Summon_List:
         .space 0x8
-        .global data_ov002_022cd238
-data_ov002_022cd238:
+        .global gOv002_Summon_Phase
+gOv002_Summon_Phase:
         .space 0x4
-        .global data_ov002_022cd23c
-data_ov002_022cd23c:
+        .global gOv002_DuelRecordCounters
+gOv002_DuelRecordCounters:
         .space 0xd4
-        .global data_ov002_022cd310
-data_ov002_022cd310:
+        .global gOv002_DuelRecordBits
+gOv002_DuelRecordBits:
         .space 0x4
         .global gOv002_Battle
 gOv002_Battle:
@@ -26,35 +26,35 @@ gOv002_Battle:
         .global gOv002_BattleSides
 gOv002_BattleSides:
         .space 0x4
-        .global data_ov002_022cd344
-data_ov002_022cd344:
+        .global gOv002_BattleSides_Slot
+gOv002_BattleSides_Slot:
         .space 0x4
-        .global data_ov002_022cd348
-data_ov002_022cd348:
+        .global gOv002_BattleSides_Defending
+gOv002_BattleSides_Defending:
         .space 0x4
-        .global data_ov002_022cd34c
-data_ov002_022cd34c:
+        .global gOv002_BattleSides_CardCopy
+gOv002_BattleSides_CardCopy:
         .space 0x8
-        .global data_ov002_022cd354
-data_ov002_022cd354:
+        .global gOv002_BattleSides_BaseAttack
+gOv002_BattleSides_BaseAttack:
         .space 0x4
-        .global data_ov002_022cd358
-data_ov002_022cd358:
+        .global gOv002_BattleStats_BaseDefense
+gOv002_BattleStats_BaseDefense:
         .space 0x4
-        .global data_ov002_022cd35c
-data_ov002_022cd35c:
+        .global gOv002_BattleStats_Attack
+gOv002_BattleStats_Attack:
         .space 0x4
-        .global data_ov002_022cd360
-data_ov002_022cd360:
+        .global gOv002_BattleStats_Defense
+gOv002_BattleStats_Defense:
         .space 0x4
-        .global data_ov002_022cd364
-data_ov002_022cd364:
+        .global gOv002_BattleSides_Type
+gOv002_BattleSides_Type:
         .space 0x8
-        .global data_ov002_022cd36c
-data_ov002_022cd36c:
+        .global gOv002_BattleDestroyed
+gOv002_BattleDestroyed:
         .space 0x4
-        .global data_ov002_022cd370
-data_ov002_022cd370:
+        .global gOv002_BattleSides_SelfDestroy
+gOv002_BattleSides_SelfDestroy:
         .space 0x4
         .global data_ov002_022cd374
 data_ov002_022cd374:
@@ -62,8 +62,8 @@ data_ov002_022cd374:
         .global gOv002_BattleDamage
 gOv002_BattleDamage:
         .space 0x4
-        .global data_ov002_022cd3b4
-data_ov002_022cd3b4:
+        .global gOv002_BattleDamage_Source
+gOv002_BattleDamage_Source:
         .space 0x4
         .global data_ov002_022cd3b8
 data_ov002_022cd3b8:
@@ -71,8 +71,8 @@ data_ov002_022cd3b8:
         .global data_ov002_022cd3bc
 data_ov002_022cd3bc:
         .space 0x4
-        .global data_ov002_022cd3c0
-data_ov002_022cd3c0:
+        .global gOv002_BattleDamage_TargetSlot
+gOv002_BattleDamage_TargetSlot:
         .space 0x18
         .global gOv002_SavedBattleSlots
 gOv002_SavedBattleSlots:
@@ -92,209 +92,209 @@ gOv002_SavedTargetCopies:
         .global gOv002_SavedTargetCounts
 gOv002_SavedTargetCounts:
         .space 0x28
-        .global data_ov002_022cd444
-data_ov002_022cd444:
+        .global gOv002_AiState
+gOv002_AiState:
         .space 0x14
-        .global data_ov002_022cd458
-data_ov002_022cd458:
+        .global gOv002_AiState_BattleStats
+gOv002_AiState_BattleStats:
         .space 0xc
-        .global data_ov002_022cd464
-data_ov002_022cd464:
+        .global gOv002_AiCachedFlags
+gOv002_AiCachedFlags:
         .space 0x4
-        .global data_ov002_022cd468
-data_ov002_022cd468:
+        .global gOv002_AiCachedLevels
+gOv002_AiCachedLevels:
         .space 0x4
-        .global data_ov002_022cd46c
-data_ov002_022cd46c:
+        .global gOv002_AiCachedAttacks
+gOv002_AiCachedAttacks:
         .space 0x4
-        .global data_ov002_022cd470
-data_ov002_022cd470:
+        .global gOv002_AiCachedDefences
+gOv002_AiCachedDefences:
         .space 0x1b8
-        .global data_ov002_022cd628
-data_ov002_022cd628:
+        .global gOv002_AiState_AttackScores
+gOv002_AiState_AttackScores:
         .space 0x14
         .global data_ov002_022cd63c
 data_ov002_022cd63c:
         .space 0x20
-        .global data_ov002_022cd65c
-data_ov002_022cd65c:
+        .global gOv002_DuelInfo
+gOv002_DuelInfo:
         .space 0x8
-        .global data_ov002_022cd664
-data_ov002_022cd664:
+        .global gOv002_PlayerTypes
+gOv002_PlayerTypes:
         .space 0xc
-        .global data_ov002_022cd670
-data_ov002_022cd670:
+        .global gOv002_DuelInfo_StartingDecks
+gOv002_DuelInfo_StartingDecks:
         .space 0x8
         .global data_ov002_022cd678
 data_ov002_022cd678:
         .space 0x100
-        .global data_ov002_022cd778
-data_ov002_022cd778:
+        .global gOv002_DuelInfo_Player1StartingDeck
+gOv002_DuelInfo_Player1StartingDeck:
         .space 0x110
-        .global data_ov002_022cd888
-data_ov002_022cd888:
+        .global gOv002_LinkBuffer
+gOv002_LinkBuffer:
         .space 0x2
-        .global data_ov002_022cd88a
-data_ov002_022cd88a:
+        .global gOv002_LinkBuffer_Args
+gOv002_LinkBuffer_Args:
         .space 0x2
-        .global data_ov002_022cd88c
-data_ov002_022cd88c:
+        .global gOv002_LinkBuffer_Payload
+gOv002_LinkBuffer_Payload:
         .space 0x2fc
-        .global data_ov002_022cdb88
-data_ov002_022cdb88:
+        .global gOv002_LinkState
+gOv002_LinkState:
         .space 0x4
-        .global data_ov002_022cdb8c
-data_ov002_022cdb8c:
+        .global gOv002_ReceivedCommand
+gOv002_ReceivedCommand:
         .space 0x8
-        .global data_ov002_022cdb94
-data_ov002_022cdb94:
+        .global gOv002_LinkHandlerStep
+gOv002_LinkHandlerStep:
         .space 0x2
-        .global data_ov002_022cdb96
-data_ov002_022cdb96:
+        .global gOv002_LinkAnswerSteps
+gOv002_LinkAnswerSteps:
         .space 0x2
-        .global data_ov002_022cdb98
-data_ov002_022cdb98:
+        .global gOv002_CardList
+gOv002_CardList:
         .space 0x10
-        .global data_ov002_022cdba8
-data_ov002_022cdba8:
+        .global gOv002_CardListCards
+gOv002_CardListCards:
         .space 0x400
-        .global data_ov002_022cdfa8
-data_ov002_022cdfa8:
+        .global gOv002_CardListAreas
+gOv002_CardListAreas:
         .space 0x200
-        .global data_ov002_022ce1a8
-data_ov002_022ce1a8:
+        .global gOv002_Chain
+gOv002_Chain:
         .space 0x300
-        .global data_ov002_022ce4a8
-data_ov002_022ce4a8:
+        .global gOv002_ChainLinks
+gOv002_ChainLinks:
         .space 0x2
-        .global data_ov002_022ce4aa
-data_ov002_022ce4aa:
+        .global gOv002_Chain_LinkLocations
+gOv002_Chain_LinkLocations:
         .space 0x2
-        .global data_ov002_022ce4ac
-data_ov002_022ce4ac:
+        .global gOv002_ChainLinks_CopyFlags
+gOv002_ChainLinks_CopyFlags:
         .space 0x194
-        .global data_ov002_022ce640
-data_ov002_022ce640:
+        .global gOv002_ExtraTargets
+gOv002_ExtraTargets:
         .space 0x143
-        .global data_ov002_022ce783
-data_ov002_022ce783:
+        .global gOv002_Chain_EventsOneBased
+gOv002_Chain_EventsOneBased:
         .space 0x1d
         .global data_ov002_022ce7a0
 data_ov002_022ce7a0:
         .space 0x4
-        .global data_ov002_022ce7a4
-data_ov002_022ce7a4:
+        .global gOv002_Chain_EventDetails
+gOv002_Chain_EventDetails:
         .space 0xb8
-        .global data_ov002_022ce85c
-data_ov002_022ce85c:
+        .global gOv002_FusionMaterials
+gOv002_FusionMaterials:
         .space 0x14
-        .global data_ov002_022ce870
-data_ov002_022ce870:
+        .global gOv002_CommandQueue
+gOv002_CommandQueue:
         .space 0x8
-        .global data_ov002_022ce878
-data_ov002_022ce878:
+        .global gOv002_CommandQueue_Entries
+gOv002_CommandQueue_Entries:
         .space 0x2
-        .global data_ov002_022ce87a
-data_ov002_022ce87a:
+        .global gOv002_CommandQueue_Entries_A
+gOv002_CommandQueue_Entries_A:
         .space 0x2
         .global data_ov002_022ce87c
 data_ov002_022ce87c:
         .space 0x2
-        .global data_ov002_022ce87e
-data_ov002_022ce87e:
+        .global gOv002_CommandQueue_ArgC
+gOv002_CommandQueue_ArgC:
         .space 0x80a
-        .global data_ov002_022cf088
-data_ov002_022cf088:
+        .global gOv002_MovingCard
+gOv002_MovingCard:
         .space 0x4
-        .global data_ov002_022cf08c
-data_ov002_022cf08c:
+        .global gOv002_Duel
+gOv002_Duel:
         .space 0x4
-        .global data_ov002_022cf090
-data_ov002_022cf090:
+        .global gOv002_Duel_NextCopyIndex
+gOv002_Duel_NextCopyIndex:
         .space 0x4
-        .global data_ov002_022cf094
-data_ov002_022cf094:
+        .global gOv002_Duel_LastIndex
+gOv002_Duel_LastIndex:
         .space 0x4
-        .global data_ov002_022cf098
-data_ov002_022cf098:
+        .global gOv002_HandCounts
+gOv002_HandCounts:
         .space 0x4
-        .global data_ov002_022cf09c
-data_ov002_022cf09c:
+        .global gOv002_Duel_DeckCount
+gOv002_Duel_DeckCount:
         .space 0x4
-        .global data_ov002_022cf0a0
-data_ov002_022cf0a0:
+        .global gOv002_Duel_GraveCount
+gOv002_Duel_GraveCount:
         .space 0x4
-        .global data_ov002_022cf0a4
-data_ov002_022cf0a4:
+        .global gOv002_Duel_ExtraCount
+gOv002_Duel_ExtraCount:
         .space 0x4
-        .global data_ov002_022cf0a8
-data_ov002_022cf0a8:
+        .global gOv002_Duel_RemovedCounts
+gOv002_Duel_RemovedCounts:
         .space 0x4
-        .global data_ov002_022cf0ac
-data_ov002_022cf0ac:
+        .global gOv002_Duel_FailedDraw
+gOv002_Duel_FailedDraw:
         .space 0x8
         .global data_ov002_022cf0b4
 data_ov002_022cf0b4:
         .space 0x4
-        .global data_ov002_022cf0b8
-data_ov002_022cf0b8:
+        .global gOv002_Duel_PlayerResult
+gOv002_Duel_PlayerResult:
         .space 0x4
-        .global data_ov002_022cf0bc
-data_ov002_022cf0bc:
+        .global gOv002_Duel_Slots
+gOv002_Duel_Slots:
         .space 0x4
-        .global data_ov002_022cf0c0
-data_ov002_022cf0c0:
+        .global gOv002_Duel_SlotSerial
+gOv002_Duel_SlotSerial:
         .space 0x2
-        .global data_ov002_022cf0c2
-data_ov002_022cf0c2:
+        .global gOv002_Duel_BattlePosition
+gOv002_Duel_BattlePosition:
         .space 0x2
-        .global data_ov002_022cf0c4
-data_ov002_022cf0c4:
+        .global gOv002_Duel_SlotActive
+gOv002_Duel_SlotActive:
         .space 0x2
-        .global data_ov002_022cf0c6
-data_ov002_022cf0c6:
+        .global gOv002_SlotEffectChains
+gOv002_SlotEffectChains:
         .space 0x2
-        .global data_ov002_022cf0c8
-data_ov002_022cf0c8:
+        .global gOv002_Duel_SlotCounter
+gOv002_Duel_SlotCounter:
         .space 0x4
-        .global data_ov002_022cf0cc
-data_ov002_022cf0cc:
+        .global gOv002_Duel_SlotFlags
+gOv002_Duel_SlotFlags:
         .space 0xc0
-        .global data_ov002_022cf18c
-data_ov002_022cf18c:
+        .global gOv002_Duel_FieldZoneFaceUp
+gOv002_Duel_FieldZoneFaceUp:
         .space 0x4
-        .global data_ov002_022cf190
-data_ov002_022cf190:
+        .global gOv002_Duel_FieldZoneCounter
+gOv002_Duel_FieldZoneCounter:
         .space 0x4
-        .global data_ov002_022cf194
-data_ov002_022cf194:
+        .global gOv002_Duel_FieldZoneFlags
+gOv002_Duel_FieldZoneFlags:
         .space 0xe
-        .global data_ov002_022cf1a2
-data_ov002_022cf1a2:
+        .global gOv002_Duel_PlayerEffectHead
+gOv002_Duel_PlayerEffectHead:
         .space 0x6
-        .global data_ov002_022cf1a8
-data_ov002_022cf1a8:
+        .global gOv002_Duel_PlayerFlags
+gOv002_Duel_PlayerFlags:
         .space 0x4
-        .global data_ov002_022cf1ac
-data_ov002_022cf1ac:
+        .global gOv002_Duel_Hand
+gOv002_Duel_Hand:
         .space 0x140
-        .global data_ov002_022cf2ec
-data_ov002_022cf2ec:
+        .global gOv002_Duel_Deck
+gOv002_Duel_Deck:
         .space 0x140
-        .global data_ov002_022cf42c
-data_ov002_022cf42c:
+        .global gOv002_Duel_ExtraDeck
+gOv002_Duel_ExtraDeck:
         .space 0x78
-        .global data_ov002_022cf4a4
-data_ov002_022cf4a4:
+        .global gOv002_Duel_Grave
+gOv002_Duel_Grave:
         .space 0x1b8
-        .global data_ov002_022cf65c
-data_ov002_022cf65c:
+        .global gOv002_Duel_RemovedCards
+gOv002_Duel_RemovedCards:
         .space 0x1b8
-        .global data_ov002_022cf814
-data_ov002_022cf814:
+        .global gOv002_Duel_RemovedValues
+gOv002_Duel_RemovedValues:
         .space 0x110
-        .global data_ov002_022cf924
-data_ov002_022cf924:
+        .global gOv002_Duel_Player1Monsters
+gOv002_Duel_Player1Monsters:
         .space 0x68
         .global data_ov002_022cf98c
 data_ov002_022cf98c:
@@ -302,23 +302,23 @@ data_ov002_022cf98c:
         .global data_ov002_022d008c
 data_ov002_022d008c:
         .space 0xe4
-        .global data_ov002_022d0170
-data_ov002_022d0170:
+        .global gOv002_DuelCardRecords
+gOv002_DuelCardRecords:
         .space 0x2
         .global data_ov002_022d0172
 data_ov002_022d0172:
         .space 0x2
-        .global data_ov002_022d0174
-data_ov002_022d0174:
+        .global gOv002_Duel_CardRecordsFrom1
+gOv002_Duel_CardRecordsFrom1:
         .space 0x318
         .global data_ov002_022d048c
 data_ov002_022d048c:
         .space 0xe4
-        .global data_ov002_022d0570
-data_ov002_022d0570:
+        .global gOv002_Duel_EffectNodes
+gOv002_Duel_EffectNodes:
         .space 0x6
-        .global data_ov002_022d0576
-data_ov002_022d0576:
+        .global gOv002_Duel_EffectNodes_Next
+gOv002_Duel_EffectNodes_Next:
         .space 0x2
         .global data_ov002_022d0578
 data_ov002_022d0578:
@@ -326,53 +326,53 @@ data_ov002_022d0578:
         .global data_ov002_022d057a
 data_ov002_022d057a:
         .space 0x80a
-        .global data_ov002_022d0d84
-data_ov002_022d0d84:
+        .global gOv002_Duel_Phase
+gOv002_Duel_Phase:
         .space 0x8
-        .global data_ov002_022d0d8c
-data_ov002_022d0d8c:
+        .global gOv002_DuelRequestAndReply
+gOv002_DuelRequestAndReply:
         .space 0x4
-        .global data_ov002_022d0d90
-data_ov002_022d0d90:
+        .global gOv002_Duel_DuelKind
+gOv002_Duel_DuelKind:
         .space 0x9c
-        .global data_ov002_022d0e2c
-data_ov002_022d0e2c:
+        .global gOv002_RequestValues
+gOv002_RequestValues:
         .space 0x10
-        .global data_ov002_022d0e3c
-data_ov002_022d0e3c:
+        .global gOv002_RequestReplyValues
+gOv002_RequestReplyValues:
         .space 0x10
-        .global data_ov002_022d0e4c
-data_ov002_022d0e4c:
+        .global gOv002_DuelScene
+gOv002_DuelScene:
         .space 0x10
-        .global data_ov002_022d0e5c
-data_ov002_022d0e5c:
+        .global gOv002_CardDataWork
+gOv002_CardDataWork:
         .space 0x3c
-        .global data_ov002_022d0e98
-data_ov002_022d0e98:
+        .global gOv002_MonsterPictureWork
+gOv002_MonsterPictureWork:
         .space 0x4
-        .global data_ov002_022d0e9c
-data_ov002_022d0e9c:
+        .global gOv002_DuelSpriteOamManager
+gOv002_DuelSpriteOamManager:
         .space 0x1c
-        .global data_ov002_022d0eb8
-data_ov002_022d0eb8:
+        .global gOv002_BoardOamManager
+gOv002_BoardOamManager:
         .space 0x1c
-        .global data_ov002_022d0ed4
-data_ov002_022d0ed4:
+        .global gOv002_MainBg2Transform
+gOv002_MainBg2Transform:
         .space 0x10
-        .global data_ov002_022d0ee4
-data_ov002_022d0ee4:
+        .global gOv002_MainBg3Transform
+gOv002_MainBg3Transform:
         .space 0x10
-        .global data_ov002_022d0ef4
-data_ov002_022d0ef4:
+        .global gOv002_SubBg2Transform
+gOv002_SubBg2Transform:
         .space 0x10
         .global data_ov002_022d0f04
 data_ov002_022d0f04:
         .space 0x28
-        .global data_ov002_022d0f2c
-data_ov002_022d0f2c:
+        .global gOv002_CardRotationAffines
+gOv002_CardRotationAffines:
         .space 0x8
-        .global data_ov002_022d0f34
-data_ov002_022d0f34:
+        .global gOv002_SmallCardCache
+gOv002_SmallCardCache:
         .space 0xa6
         .global data_ov002_022d0fda
 data_ov002_022d0fda:

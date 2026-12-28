@@ -9,14 +9,14 @@ int Ov019_InitDuelistList(void) {
     Screen_Reset();
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
-    func_0208cba8();
+    GX_DisableBankForLCDC();
 
     REG_BLDCNT = 0;
     REG_DB_BLDCNT = 0;
     G2x_SetBlendAlpha_(&REG_BLDCNT, 0, 0, 0, 0);
     G2x_SetBlendAlpha_(&REG_DB_BLDCNT, 0, 0, 0, 0);
-    func_0208e2f4(&REG_BLDCNT, 0, 0);
-    func_0208e2f4(&REG_DB_BLDCNT, 0, 0);
+    G2x_SetPlaneBrightness(&REG_BLDCNT, 0, 0);
+    G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0, 0);
     REG_POWCNT1 |= LCD_SWAP;
 
     GX_SetGraphicsMode(1, 0, 0);

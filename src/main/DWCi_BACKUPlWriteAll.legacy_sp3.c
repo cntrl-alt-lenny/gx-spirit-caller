@@ -1,30 +1,30 @@
+/* DWCi_BACKUPlWriteAll: write the four pages of the Wi-Fi settings to the backup memory, each until
+ * it reads back right. Return 1 if DwcBackup_FinishWrite agrees at the end. */
+#include "game/dwc_session.h"
 #include "game/types.h"
 #include <nitro/math_crc.h>
 
-extern u32 data_0219da78;
+extern u32 gDwcBackupWifiAddress;       /* address of the first page in the backup memory */
+
 extern void DwcBackup_WriteBytes(u32 destination, u32 length, void *address);
 extern int verify(void *expected, u32 source, u32 length, void *scratch);
-extern int func_02043b70(void);
-struct Block_02044384 {
-    char pad[0xfe];
-    short v;
-};
+extern int DwcBackup_FinishWrite(void);
 
-int DWCi_BACKUPlWriteAll(void *self) {
-    struct Block_02044384 *blocks = (struct Block_02044384 *)self;
+int DWCi_BACKUPlWriteAll(DwcSettingsWork *work) {
+    DwcSettingsPage *pages = work->pages;
     int i;
-    u32 q = data_0219da78;
-    void *p = self;
+    u32 destination = gDwcBackupWifiAddress;
+    DwcSettingsPage *page = work->pages;
 
-    for (i = 0; i < 4; i++) {
-        int val = MATH_CalcCRC16((char *)self + 0x500, p, 0xfe);
+    for (i = 0; i < DWC_SETTINGS_PAGES; i++) {
+        int crc = MATH_CalcCRC16(work->crcTable, page, DWC_PAGE_CRC_SIZE);
 
-        blocks[i].v = (short)val;
+        pages[i].crc = crc;
         do {
-            DwcBackup_WriteBytes(q, 0x100, p);
-        } while (verify(p, q, 0x100, (char *)self + 0x400) == 0);
-        p = (char *)p + 0x100;
-        q += 0x100;
+            DwcBackup_WriteBytes(destination, sizeof(*page), page);
+        } while (verify(page, destination, sizeof(*page), work->check) == 0);
+        page++;
+        destination += sizeof(*page);
     }
-    return func_02043b70() != 0;
+    return DwcBackup_FinishWrite() != 0;
 }

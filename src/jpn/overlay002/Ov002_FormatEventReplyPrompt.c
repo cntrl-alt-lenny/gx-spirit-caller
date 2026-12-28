@@ -2,7 +2,7 @@
 #include "../game/ov002_turn.h"
 #include "../game/ov002_battle.h"
 
-extern unsigned char data_ov002_022cabbc[];
+extern unsigned char gOv002_DialogLineBreak[];
 typedef union {
     unsigned int raw;
     struct {
@@ -161,7 +161,7 @@ void Ov002_FormatEventReplyPrompt(unsigned short *prompt) {
             break;
         }
         if (*prompt != 0) {
-            Ov002_AppendDialogText(prompt, (unsigned int)data_ov002_022cabbc);
+            Ov002_AppendDialogText(prompt, (unsigned int)gOv002_DialogLineBreak);
         }
     }
     Ov002_AppendDialogText(prompt, 0x10d);

@@ -4,7 +4,7 @@ int Ov002_CountEffectNodes(int index, int effectId) {
     int count = 0;
 
     while (index != 0) {
-        Ov002Node *entry = &data_ov002_022d0570[index];
+        Ov002Node *entry = &gOv002_Duel_EffectNodes[index];
         unsigned int kind = entry->kind;
         int next = entry->next;
 

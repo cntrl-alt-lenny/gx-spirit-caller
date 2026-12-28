@@ -1,7 +1,7 @@
 #include "ov002_core.h"
 
-extern int Card_GetType(int id);
-extern int Card_GetIcon(int id);
+extern unsigned int Card_GetType(int id);
+extern unsigned int Card_GetIcon(int id);
 extern int Ov002_CountHandExceptSource(void *self, int b0);
 
 struct Ov002PackedSelf {

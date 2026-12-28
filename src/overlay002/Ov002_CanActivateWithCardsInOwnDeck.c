@@ -1,9 +1,9 @@
 #include "game/ov002_effect_steps.h"
 
-extern char data_ov002_022cf17c[];
+extern char gOv002_Duel_DeckCount[];
 
 int Ov002_CanActivateWithCardsInOwnDeck(Ov002Effect *effect) {
     int player = (effect->player ^ effect->swapPlayer) & 1;
 
-    return *(int *)(data_ov002_022cf17c + player * (int)sizeof(Ov002Player)) != 0;
+    return *(int *)(gOv002_Duel_DeckCount + player * (int)sizeof(Ov002Player)) != 0;
 }

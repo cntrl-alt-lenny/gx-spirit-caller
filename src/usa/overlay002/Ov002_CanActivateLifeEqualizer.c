@@ -2,8 +2,8 @@
  * least 8000 in either direction. */
 #include "ov002_core.h"
 int Ov002_CanActivateLifeEqualizer(void) {
-    int b = *(int *)(data_ov002_022cf08c + 2152);
-    int a = *(int *)data_ov002_022cf08c;
+    int b = *(int *)(gOv002_Duel + 2152);
+    int a = *(int *)gOv002_Duel;
     if (a - b >= 8000) return 1;
     return b - a >= 8000;
 }

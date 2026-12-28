@@ -10,6 +10,6 @@
         .global data_021a0df4
 data_021a0df4:
         .space 0x40
-        .global data_021a0e34
-data_021a0e34:
+        .global gNNS_G2dOamManagerBuffer1
+gNNS_G2dOamManagerBuffer1:
         .space 0x100

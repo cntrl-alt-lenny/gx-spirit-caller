@@ -1,12 +1,11 @@
 /* Use a temporary matrix when the output overlaps an input. */
-typedef struct {
-    int m[12];
-} Mtx;
+#include "game/object3d.h"
+
 #define MUL(a,b) ((int)(((long long)(a) * (b)) >> 12))
 
-void Object3d_MultiplyMatrices(Mtx *a, Mtx *b, Mtx *dst) {
-    Mtx tmp;
-    Mtx *out = (dst == a || dst == b) ? &tmp : dst;
+void Object3d_MultiplyMatrices(Matrix43 *a, Matrix43 *b, Matrix43 *dst) {
+    Matrix43 tmp;
+    Matrix43 *out = (dst == a || dst == b) ? &tmp : dst;
 
     out->m[0] = MUL(a->m[0], b->m[0]) + MUL(a->m[3], b->m[1]) + MUL(a->m[6], b->m[2]);
     out->m[1] = MUL(a->m[1], b->m[0]) + MUL(a->m[4], b->m[1]) + MUL(a->m[7], b->m[2]);

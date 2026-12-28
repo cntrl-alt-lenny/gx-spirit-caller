@@ -1,10 +1,10 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_battle.h"
 
-extern void Ov002_QueueCommand(u16 command, u16, u16, u16);
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov002_RequestDamageStep(unsigned int markAttackUsed);
 
-int Ov002_ResolveRedirectAttackToStoredTarget(Ov002Effect *effect, int unusedPrevious) {
+int Ov002_ResolveRedirectAttackToStoredTarget(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     switch (EFFECTS.resolveResult) {
     case RESOLVE_BEGIN:
         if (effect->effectNegated) {

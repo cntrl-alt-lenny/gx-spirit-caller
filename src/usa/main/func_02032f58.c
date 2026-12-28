@@ -1,9 +1,10 @@
 #include <nitro/os_irq.h>
+#include "../game/wifi_session.h"
 
-/* Set the word at 0xec8 with interrupts off. One of eight such setters from func_02032f20 on. */
-void func_02032f58(void *obj, int value) {
-    int saved = OS_DisableIrq();
+/* The function to call when the friend update finds a friend twice. */
+void func_02032f58(WifiSession *session, void (*callback)(int, int)) {
+    int irq = OS_DisableIrq();
 
-    *(int *)((char *)obj + 0xec8) = value;
-    OS_RestoreIrq(saved);
+    session->friendRemovedCallback = callback;
+    OS_RestoreIrq(irq);
 }

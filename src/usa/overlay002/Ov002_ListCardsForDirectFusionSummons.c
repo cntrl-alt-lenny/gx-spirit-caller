@@ -1,8 +1,8 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int func_020307b4(int id);
-extern int func_02030b30(int);
-extern int func_ov002_021ca310(int, int);
+extern int Card_CanSpecialSummonByEffect(int id);
+extern int Card_AllowsFusionSummon(int a0);
+extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 
 void Ov002_ListCardsForDirectFusionSummons(int player, int unusedEffectId, int unusedFilter) {
     u32 side = player & 1;
@@ -13,7 +13,7 @@ void Ov002_ListCardsForDirectFusionSummons(int player, int unusedEffectId, int u
         row = DUEL.players[side].extra;
         do {
             int id = row->id;
-            if (func_020307b4(id) && func_02030b30(id) && func_ov002_021ca310(player, id)) {
+            if (Card_CanSpecialSummonByEffect(id) && Card_AllowsFusionSummon(id) && Ov002_IsSummonTypeAndAttributeAllowed(player, id)) {
                 Ov002_AddToCardList(player, EXTRA_DECK, i);
             }
             i++;

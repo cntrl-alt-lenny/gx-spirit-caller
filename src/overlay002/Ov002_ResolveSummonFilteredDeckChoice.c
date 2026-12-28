@@ -1,12 +1,12 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_CountFreeMonsterZones(int);
-extern int Ov002_CanSpecialSummon(int);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CanSpecialSummon(int a);
 extern void Ov002_QueueDeckShuffle(int player);
-extern void func_ov002_0226b054(int player);
+extern void Ov002_RequestShowOtherDeck(int player);
 extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
-int Ov002_ResolveSummonFilteredDeckChoice(Ov002Effect *effect, int unusedPrevious) {
+int Ov002_ResolveSummonFilteredDeckChoice(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     int filter;
     Ov002CardWord *chosen;
 
@@ -40,7 +40,7 @@ int Ov002_ResolveSummonFilteredDeckChoice(Ov002Effect *effect, int unusedPreviou
         func_ov002_0227adb8(effect->player, chosen, 1, effect->id << 16);
         return 0x64;
     case 0x6e:
-        func_ov002_0226b054(1 - effect->player);
+        Ov002_RequestShowOtherDeck(1 - effect->player);
         return 0x64;
     case 0x64:
         Ov002_QueueDeckShuffle(effect->player);

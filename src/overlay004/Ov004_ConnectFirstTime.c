@@ -12,17 +12,17 @@ void Ov004_ConnectFirstTime(WifiTask *task) {
         Ov004_OpenDialog(&gOv004_Dialog, Ov004_GetWifiText(0, WIFI_TEXT_CONNECTING),
                          DIALOG_NO_BUTTON);
         if (gSave.nameLanguage == LANGUAGE_JAPANESE) {
-            Ov004_ShiftJisToUnicode(data_02105989, name);
+            Ov004_ShiftJisToUnicode(gSave_Name, name);
         } else {
-            Ov004_Cp1252ToUnicode(data_02105989, name);
+            Ov004_Cp1252ToUnicode(gSave_Name, name);
         }
-        func_020332a4(func_0203268c(), name);
-        if (func_02033318(func_0203268c(), 1) < 0) {
+        Wifi_SetPlayerName(Wifi_GetSession(), name);
+        if (Wifi_StartConnection(Wifi_GetSession(), 1) < 0) {
             SetState(task, WIFI_ERROR);
         }
     }
-    if (func_02033344(func_0203268c()) != 0) {
-        if (func_02033354(func_0203268c()) < 0) {
+    if (Wifi_PollConnection(Wifi_GetSession()) != 0) {
+        if (Wifi_CaptureConnectionError(Wifi_GetSession()) < 0) {
             SetState(task, WIFI_ERROR);
             return;
         }

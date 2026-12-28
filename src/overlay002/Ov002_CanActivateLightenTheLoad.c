@@ -1,37 +1,30 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov002_effect_steps.h"
+#include "game/ov002_battle.h"
+#include "game/ov002_turn.h"
 
-typedef struct {
-    u16 f0;
-    u16 bit0 : 1;
-    u16 rest : 15;
-} Obj;
-
-extern int data_ov002_022d016c[];
-extern char data_ov002_022cf178[];
-extern char data_ov002_022cf16c[];
-extern int Ov002_CanActivateOncePerTurn(void *effect, int);
+extern int Ov002_CanActivateOncePerTurn(Ov002Effect *effect, Ov002Effect *unusedContext);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountListableCards(int player, int card, int filter);
+extern char gOv002_HandCounts[]; /* The first player's hand count. */
 
-int Ov002_CanActivateLightenTheLoad(Obj *self, int arg1) {
+/* Once per turn, with a listable card in the hand. Protector of the Sanctuary stops it outside
+ * the draw phase. */
+int Ov002_CanActivateLightenTheLoad(Ov002Effect *effect, Ov002Effect *context) {
     u32 i;
-    if (Ov002_CanActivateOncePerTurn(self, arg1) == 0) {
+
+    if (Ov002_CanActivateOncePerTurn(effect, context) == 0) {
         return 0;
     }
-    if (*(int *)((char *)data_ov002_022d016c + 0xcf8) != 0) {
-        if (Ov002_CountActiveCardsOf(1 - self->bit0, 0x178b, -1) != 0) {
-            return 0;
-        }
+    if (TURN.phase != DRAW_PHASE &&
+            Ov002_CountActiveCardsOf(1 - effect->player, PROTECTOR_OF_THE_SANCTUARY, -1) != 0) {
+        return 0;
     }
     i = 0;
-    if (i < *(u32 *)(data_ov002_022cf178 + (self->bit0 & 1) * 0x868)) {
+    if (i < *(u32 *)(gOv002_HandCounts + PLAYER_OFFSET(effect->player))) {
         do {
-            if (Ov002_CountListableCards(self->bit0, self->f0, i) != 0) {
+            if (Ov002_CountListableCards(effect->player, effect->id, i) != 0) {
                 return 1;
             }
-            i++;
-        } while (i < *(u32 *)(data_ov002_022cf16c + (self->bit0 & 1) * 0x868 + 0xc));
+        } while (++i < DUEL.players[effect->player & 1].handCount);
     }
     return 0;
 }

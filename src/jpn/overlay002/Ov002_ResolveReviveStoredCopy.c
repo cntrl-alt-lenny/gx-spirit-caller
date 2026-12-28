@@ -1,10 +1,10 @@
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef unsigned char u8;
-extern char data_ov002_022cf08c[];
-extern int Ov002_FindCard(int copy);
+extern char gOv002_Duel[];
+extern unsigned int Ov002_FindCard(unsigned int copy);
 extern int Ov002_CountFreeMonsterZones(int a);
-extern int func_ov002_021c3304(int player, int gravePlayer, int graveIndex);
+extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 extern int Ov002_CanSpecialSummon(int a);
 extern void func_ov002_0227acc8(int player, void *card, int faceUp, int sourceAndFlags);
 
@@ -29,8 +29,8 @@ int Ov002_ResolveReviveStoredCopy(Card *c) {
         u8 b1 = (u16)v >> 8;
         u16 hi = v >> 16;
         if (b1 == 0xe) {
-            if (func_ov002_021c3304(c->bit0, b0, hi) != 0) {
-                func_ov002_0227acc8(c->bit0, (b0 & 1) * 0x868 + data_ov002_022cf08c + 0x418 + (hi << 2), 1, 0);
+            if (Ov002_CanSpecialSummonFromGrave(c->bit0, b0, hi) != 0) {
+                func_ov002_0227acc8(c->bit0, (b0 & 1) * 0x868 + gOv002_Duel + 0x418 + (hi << 2), 1, 0);
             }
         }
     }

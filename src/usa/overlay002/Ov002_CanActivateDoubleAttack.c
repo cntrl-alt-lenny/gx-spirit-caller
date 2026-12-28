@@ -1,10 +1,15 @@
-/* Return 2 if the other hand card can be listed, or 0 if activation fails. */
-extern char data_ov002_022d008c[];
-extern int Ov002_CanActivateWithListableOtherHandCard(void *effect, int x);
+#include "../game/ov002_effect_steps.h"
+#include "../game/ov002_turn.h"
 
-int Ov002_CanActivateDoubleAttack(void *self, int x) {
-    unsigned short v = *(unsigned short *)((char *)self + 2);
-    if (((unsigned)(v << 0x14) >> 0x1a) == 0x23) return 0;
-    if (*(int *)(data_ov002_022d008c + 0xcf8) != 2) return 0;
-    return Ov002_CanActivateWithListableOtherHandCard(self, x) ? 2 : 0;
+extern int Ov002_CanActivateWithListableOtherHandCard(Ov002Effect *effect, Ov002Effect *unusedContext);
+
+/* Only in the first main phase, with another card in hand that the effect can use. */
+int Ov002_CanActivateDoubleAttack(Ov002Effect *effect, Ov002Effect *previous) {
+    if (effect->event == EVENT_USE_SPELL_TRAP_TABLE) {
+        return 0;
+    }
+    if (TURN.phase != MAIN_PHASE_1) {
+        return 0;
+    }
+    return Ov002_CanActivateWithListableOtherHandCard(effect, previous) ? 2 : 0;
 }

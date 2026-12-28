@@ -1,14 +1,14 @@
 #include "../game/ov002_command.h"
 
 struct Ov002B2240Arg;
-extern int data_ov002_022cf088;
+extern Ov002CardWord gOv002_MovingCard;
 
-extern int data_ov002_022cd65c[];
+extern int gOv002_DuelInfo[];
 
 extern void *Ov002_GetCardWord(int player, int area, int index);
-extern void Ov002_CopyCardWord(int *dst, const int *src);
+extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
 extern void Ov002_AddToDuelRecord(int id, int amount);
-extern void Ov002_CopyDuelBytes(int destination, int source, int size);
+extern void Ov002_CopyDuelBytes(void *destination, const void *source, int size);
 extern void Ov002_ClearDuelBytes(void *dst, int size);
 extern void Ov002_RetargetSlotLinks(int oldSource, u16 newSource);
 extern void Ov002_ClearMoveEffectsExcept164F(struct Ov002B2240Arg *slot);
@@ -32,8 +32,8 @@ void Ov002_CommandMoveSlot(void) {
         COMMAND_QUEUE.active = 0;
         return;
     case 1:
-        Ov002_CopyCardWord(&data_ov002_022cf088, Ov002_GetCardWord(sourcePlayer, sourceSlot, 0));
-        if (targetPlayer == data_ov002_022cd65c[1] && sourceSlot <= 4 && targetSlot <= 4) {
+        Ov002_CopyCardWord(&gOv002_MovingCard, Ov002_GetCardWord(sourcePlayer, sourceSlot, 0));
+        if (targetPlayer == gOv002_DuelInfo[1] && sourceSlot <= 4 && targetSlot <= 4) {
             Ov002_AddToDuelRecord(0x2d, 1);
         }
         from.player = (u16)sourcePlayer;
@@ -49,9 +49,8 @@ void Ov002_CommandMoveSlot(void) {
         if (targetSlot >= 5) {
             to.battlePosition = 0;
         }
-        Ov002_CopyDuelBytes(
-                (int)&SLOT(targetPlayer, targetSlot), (int)(&SLOT(sourcePlayer, sourceSlot)), 20);
-        Ov002_CopyCardWord((int *)&SLOT(targetPlayer, targetSlot), &data_ov002_022cf088);
+        Ov002_CopyDuelBytes(&SLOT(targetPlayer, targetSlot), &SLOT(sourcePlayer, sourceSlot), 20);
+        Ov002_CopyCardWord(&SLOT(targetPlayer, targetSlot).card, &gOv002_MovingCard);
         Ov002_ClearDuelBytes(&SLOT(sourcePlayer, sourceSlot), 20);
         DUEL.leavingSlots &= ~(1 << (sourceSlot + (sourcePlayer << 4)));
         if (sourcePlayer != targetPlayer) {

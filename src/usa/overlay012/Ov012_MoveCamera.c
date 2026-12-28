@@ -63,7 +63,7 @@ int Ov012_InitRoom(void) {
     Screen_Reset();
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
-    func_0208cba8();
+    GX_DisableBankForLCDC();
     MIi_CpuClearFast(OAM_HIDDEN, MAIN_OAM, OAM_SIZE);
     MIi_CpuClearFast(0, BG_PALETTE(0), PALETTES_SIZE);
     Ov000_InitScreens();
@@ -83,7 +83,7 @@ int Ov012_InitRoom(void) {
     REG_SWAP_BUFFERS = 2;
     G3X_SetClearColor(0, 31, 0x7fff, 63, 0);
     REG_VIEWPORT = 0xbfff0000;                  /* 256 x 192 */
-    NNS_FndInitAllocatorForExpHeap(&gOv012_Room.allocator, data_02104e3c.heap, 4);
+    NNS_FndInitAllocatorForExpHeap(&gOv012_Room.allocator, gMemoryState.heap, 4);
     NNS_GfdInitFrmTexVramManager(2, 1);
     NNS_GfdInitFrmPlttVramManager(0x10000, 1);
 
@@ -371,17 +371,17 @@ int Ov012_StartRoom(void) {
     Ov012_LoadBackground(gOv012_Room.view);
 
     files = gOv012_RoomFiles.sprites;
-    func_0201e78c();
+    Sprite_DoNothing();
     SpriteSet_Load(&gOv012_Room.animations[0], &gOv012_Room.cells[0], gOv012_Room.sprites, 0, 0,
         ENGINE_MAIN, &files.files[0], 0, 0x3e, gOv012_Room.loaded);
-    func_0201e78c();
+    Sprite_DoNothing();
     SpriteSet_Load(&gOv012_Room.animations[1], &gOv012_Room.cells[1], gOv012_Room.personSprites,
         0x3ac0, 0x3e, ENGINE_MAIN, &files.files[1], 0, 0x40, gOv012_Room.personLoaded);
-    func_0201e78c();
+    Sprite_DoNothing();
     SpriteSet_Load(&gOv012_Room.animations[2], &gOv012_Room.cells[2], gOv012_Room.mapButtonSprites,
         0x5ac0, 0x7e, ENGINE_MAIN, &files.files[2], 0, 0x20, gOv012_Room.mapButtonLoaded);
     weekdayFiles = gOv012_WeekdayFiles;
-    func_0201e78c();
+    Sprite_DoNothing();
     SpriteSet_Load(&gOv012_Room.weekdayAnimations, &gOv012_Room.weekdayCells,
         gOv012_Room.weekdaySprites, 0x1d680, 0x40, ENGINE_SUB, &weekdayFiles, 0, 0x20,
         gOv012_Room.weekdayLoaded);
@@ -821,10 +821,10 @@ int Ov012_UpdateRoom(void) {
                     } else {
                         if (SYSTEM_WORK()->staysUp) {
                             /* one of four, by chance */
-                            data_02102b84.state = data_02102b84.multiplier * data_02102b84.state
-                                + data_02102b84.increment;
+                            gRandom.state = gRandom.multiplier * gRandom.state
+                                + gRandom.increment;
                             OS_SPrintf(path, gOv012_PathNoSleepFormat,
-                                (u32)(((unsigned long long)(u32)(data_02102b84.state >> 32) * 4)
+                                (u32)(((unsigned long long)(u32)(gRandom.state >> 32) * 4)
                                     >> 32) + 1);
                         } else {
                             OS_SPrintf(path, gOv012_PathNoSleepYet);
@@ -906,7 +906,7 @@ void Ov012_FreeRoom(void) {
     Ov012_FreeHitMap();
     Ov000_FreePath(gOv012_Room.unusedPath);
     Ov000_FreePath(gOv012_Room.cameraPath);
-    func_ov000_021aade4(gOv012_Room.unk190);
+    Ov000_ResetOwnerAndFreePath(gOv012_Room.unk190);
     SpriteSet_Free(gOv012_Room.animations[0], gOv012_Room.sprites, gOv012_Room.loaded);
     SpriteSet_Free(gOv012_Room.animations[1], gOv012_Room.personSprites, gOv012_Room.personLoaded);
     SpriteSet_Free(gOv012_Room.animations[2], gOv012_Room.mapButtonSprites,

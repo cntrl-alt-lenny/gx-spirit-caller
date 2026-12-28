@@ -2,20 +2,20 @@
 #include "game/ov002_duel.h"
 
 extern int Card_IsMonster(int id);
-extern int func_0202ef38(int card);
+extern int Card_IsInSet1961(int card);
 extern unsigned int Card_GetLevel(int id);
 extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
 void func_ov002_02250540(int player, int unused1, int unused2) {
     int b0 = player & 1;
     unsigned int idx = 0;
-    unsigned int cnt = data_ov002_022cf16c.players[b0].deckCount;
+    unsigned int cnt = gOv002_Duel.players[b0].deckCount;
     if (cnt > idx) {
-        Ov002CardWord *row = data_ov002_022cf16c.players[b0].deck;
-        Ov002Player *base = &data_ov002_022cf16c.players[b0];
+        Ov002CardWord *row = gOv002_Duel.players[b0].deck;
+        Ov002Player *base = &gOv002_Duel.players[b0];
         do {
             int id = row->id;
-            if (Card_IsMonster(id) != 0 && func_0202ef38(id) != 0 && (int)Card_GetLevel(id) <= 4) {
+            if (Card_IsMonster(id) != 0 && Card_IsInSet1961(id) != 0 && (int)Card_GetLevel(id) <= 4) {
                 Ov002_AddToCardList(player, DECK, idx);
             }
             idx++;

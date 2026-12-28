@@ -1,39 +1,28 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_effect_steps.h"
 
-struct Node {
-    unsigned short id;
-    unsigned short side:1;
-    unsigned short index:5;
-    unsigned short :10;
-    unsigned short :2;
-    unsigned short blocked:1;
-    unsigned short :3;
-    unsigned short value:9;
-    unsigned short :1;
-};
+extern int Ov002_SendSlotToGrave(Ov002Effect *effect, int player, int slot);
 
+int Ov002_ResolveSendMarkedMonstersToGrave(Ov002Effect *effect) {
+    Ov002Slot *source;
+    int i, side, slot;
 
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_SendSlotToGrave(int a, int b, int c);
-int Ov002_ResolveSendMarkedMonstersToGrave(int arg) {
-
-
-    struct Node *self = (struct Node *)arg;
-    Ov002Slot *slot;
-    int i, side, j;
-    if (self->blocked) return 0;
-
-    slot = &data_ov002_022cf08c.players[self->side & 1].slots[self->index];
-    if (self->value != slot->card.index * 2 + slot->card.player) return 0;
+    if (effect->effectNegated) {
+        return 0;
+    }
+    source = &DUEL.players[effect->player & 1].slots[effect->slot];
+    if (effect->copy != source->card.index * 2 + source->card.player) {
+        return 0;
+    }
     i = 0;
     do {
-        side = data_ov002_022cf08c.turnPlayer ^ i;
-        j = 0;
+        side = DUEL.turnPlayer ^ i;
+        slot = 0;
         do {
-            if (Ov002_SlotHasEffect(side, j, 0x12ea))
-                Ov002_SendSlotToGrave(arg, side, j);
-            j++;
-        } while (j < 5);
+            if (Ov002_SlotHasEffect(side, slot, 0x12ea)) {
+                Ov002_SendSlotToGrave(effect, side, slot);
+            }
+            slot++;
+        } while (slot < 5);
         i++;
     } while (i < 2);
     return 0;

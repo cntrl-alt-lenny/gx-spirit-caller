@@ -1,18 +1,23 @@
-typedef struct Obj {
-    char pad0[0x120];
-    int f120;
-} Obj;
+#include "game/library_objects.h"
 
-extern void NNS_SndStrmFreeChannel(Obj *self);
+/* The channel count at 0x120 lies in SndArcStrmPlayer.unk11c. */
+typedef struct {
+    SndStrm strm;
+    char pad70[0x120 - 0x70];
+    int channelRefs;
+} PlayerChannels;
 
-void FreeChannel(Obj *o) {
-    int c = o->f120;
+extern void NNS_SndStrmFreeChannel(SndStrm *stream);
+
+void FreeChannel(SndArcStrmPlayer *player) {
+    PlayerChannels *o = (PlayerChannels *)player;
+    int c = o->channelRefs;
     if (c == 0) {
         return;
     }
-    o->f120 = c - 1;
-    if (o->f120 != 0) {
+    o->channelRefs = c - 1;
+    if (o->channelRefs != 0) {
         return;
     }
-    NNS_SndStrmFreeChannel(o);
+    NNS_SndStrmFreeChannel(&o->strm);
 }

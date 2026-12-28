@@ -1,35 +1,31 @@
 #include <nitro/fs_inner.h>
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
+#include "../game/file_system.h"
 
-extern int FSi_NextCommand(void *self);
-extern void FSi_ExecuteAsyncCommand(int self);
+/* A read that returned FS_RESULT_ASYNC has ended. For an asynchronous command this ends the command
+ * and starts the next one, for a synchronous one it wakes the thread that waits. */
+void FS_NotifyArchiveAsyncEnd(FSArchive *archive, int result) {
+    if ((archive->flags & FS_ARCHIVE_ASYNC_WAIT) != 0) {
+        FsFile *file = archive->pendingList;
 
-void FS_NotifyArchiveAsyncEnd(void *self, int param2) {
-    int flags = *(volatile int *)((char *)self + 0x1c);
-    if ((flags & 0x100) != 0) {
-        int f2 = *(volatile int *)((char *)self + 0x1c);
-        void *obj = *(void **)((char *)self + 0x24);
-        f2 &= ~0x100;
-        *(int *)((char *)self + 0x1c) = f2;
-        FSi_ReleaseCommand(obj, param2);
+        archive->flags &= ~FS_ARCHIVE_ASYNC_WAIT;
+        FSi_ReleaseCommand(file, result);
         {
-            int ret = FSi_NextCommand(self);
-            if (ret == 0) {
+            FsFile *next = FSi_NextCommand(archive);
+
+            if (next == 0) {
                 return;
             }
-            FSi_ExecuteAsyncCommand(ret);
+            FSi_ExecuteAsyncCommand(next);
         }
     } else {
-        void *obj = *(void **)((char *)self + 0x24);
-        int state = OS_DisableIrq();
-        *(int *)((char *)obj + 0x14) = param2;
-        {
-            int f2 = *(int *)((char *)self + 0x1c);
-            f2 &= ~0x200;
-            *(int *)((char *)self + 0x1c) = f2;
-        }
-        OS_WakeupThread((char *)self + 0xc);
-        OS_RestoreIrq(state);
+        FsFile *file = archive->pendingList;
+        int irq = OS_DisableIrq();
+
+        file->result = result;
+        archive->flags &= ~FS_ARCHIVE_SYNC_WAIT;
+        OS_WakeupThread(&archive->syncQueue);
+        OS_RestoreIrq(irq);
     }
 }

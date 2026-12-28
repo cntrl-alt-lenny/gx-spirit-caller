@@ -8,20 +8,20 @@ data_02105e5c:
         .global data_02105e6c
 data_02105e6c:
         .space 0x55c
-        .global data_021063c8
-data_021063c8:
+        .global gSave_DuelBonusSeenBits
+gSave_DuelBonusSeenBits:
         .space 0x10
-        .global data_021063d8
-data_021063d8:
+        .global gSave_Packs
+gSave_Packs:
         .space 0x1
         .global data_021063d9
 data_021063d9:
         .space 0x13
-        .global data_021063ec
-data_021063ec:
+        .global gSave_PackFirstDay
+gSave_PackFirstDay:
         .space 0x4
-        .global data_021063f0
-data_021063f0:
+        .global gSave_PackPercent
+gSave_PackPercent:
         .space 0x1
         .global data_021063f1
 data_021063f1:
@@ -32,35 +32,35 @@ data_0210665c:
         .global data_0210666c
 data_0210666c:
         .space 0x5e
-        .global data_021066ca
-data_021066ca:
+        .global gSave_PasswordPointsSpent
+gSave_PasswordPointsSpent:
         .space 0x2
-        .global data_021066cc
-data_021066cc:
+        .global gSave_PasswordCardsBought
+gSave_PasswordCardsBought:
         .space 0x8
         .global data_021066d4
 data_021066d4:
         .space 0x20
-        .global data_021066f4
-data_021066f4:
+        .global gSave_TutorialRead
+gSave_TutorialRead:
         .space 0x20
-        .global data_02106714
-data_02106714:
+        .global gSave_PuzzlesShown
+gSave_PuzzlesShown:
         .space 0x8
-        .global data_0210671c
-data_0210671c:
+        .global gSave_PuzzlesPlayed
+gSave_PuzzlesPlayed:
         .space 0x8
-        .global data_02106724
-data_02106724:
+        .global gSave_PuzzlesSolved
+gSave_PuzzlesSolved:
         .space 0x8
-        .global data_0210672c
-data_0210672c:
+        .global gSave_TutorialCompleteBits
+gSave_TutorialCompleteBits:
         .space 0x2
-        .global data_0210672e
-data_0210672e:
+        .global gSave_PuzzleCompletionFlags
+gSave_PuzzleCompletionFlags:
         .space 0x2
-        .global data_02106730
-data_02106730:
+        .global gSave_Mail
+gSave_Mail:
         .space 0x12c
         .global data_0210685c
 data_0210685c:
@@ -68,14 +68,14 @@ data_0210685c:
         .global data_0210686c
 data_0210686c:
         .space 0xa8
-        .global data_02106914
-data_02106914:
+        .global gSave_OpenMail
+gSave_OpenMail:
         .space 0x58
         .global data_0210696c
 data_0210696c:
         .space 0xc
-        .global data_02106978
-data_02106978:
+        .global gSoundWorkMemory
+gSoundWorkMemory:
         .space 0xaf7f
         .global data_021118f7
 data_021118f7:

@@ -1,6 +1,5 @@
-extern char *GetSystemWork(void);
+#include "game/system_work.h"
 
-unsigned int SysWork_GetBackgroundVariant(void) {
-    int v = *(int *)(GetSystemWork() + 0x8f8);
-    return (unsigned int)(v << 10) >> 29;
+u32 SysWork_GetBackgroundVariant(void) {
+    return SAVED_SYSTEM()->backgroundVariant;
 }

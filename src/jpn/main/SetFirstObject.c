@@ -1,11 +1,12 @@
-/* SetFirstObject: seed a node — clear the (a1+idx) slot pair (idx = a0->fa u16),
- * point a0->f0/f4 at a1, bump the a0->f8 count. */
-void SetFirstObject(int *list, char *object) {
-    int idx = *(unsigned short *)((char *)list + 10);
+#include "game/library_objects.h"
 
-    *(int *)(object + idx + 4) = 0;
-    *(int *)(object + idx) = 0;
-    list[0] = (int)object;
-    list[1] = (int)object;
-    *(unsigned short *)((char *)list + 8) += 1;
+/* Makes object the only one of an empty list. */
+void SetFirstObject(FndList *list, void *object) {
+    FndLink *link = FND_LINK(list, object);
+
+    link->next = 0;
+    link->prev = 0;
+    list->head = object;
+    list->tail = object;
+    list->count++;
 }

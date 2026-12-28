@@ -1,6 +1,6 @@
 #include "game/ov002_ai.h"
 
-extern int Ov002_CountListableCards(int player, u16 card, int filter);
+extern int Ov002_CountListableCards(int player, int card, int filter);
 
 int Ov002_AiUsesDarkMagicCurtain(Ov002Effect *effect) {
     int lifePoints = DUEL.players[effect->player & 1].lifePoints;

@@ -1,5 +1,9 @@
-void FreeHead(void *p) {
-    void *sub = (void *)((char *)p + 0x24);
-    *(unsigned int *)sub = *(unsigned int *)((char *)p + 0x18);
-    *(unsigned int *)((char *)sub + 0x8) = 0;
+#include "game/library_objects.h"
+
+/* Frees everything taken from the start of a frame heap. */
+void FreeHead(FndHeapHead *heap) {
+    FndFrmHeapBody *body = (FndFrmHeapBody *)(heap + 1);
+
+    body->headAlloc = heap->start;
+    body->states = 0;
 }

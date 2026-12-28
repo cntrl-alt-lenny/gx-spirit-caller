@@ -1,35 +1,22 @@
-/* Ov002_CanActivateSebeksBlessing: self's +0x2 halfword carries both an asymmetric
- * 6-bit dispatch field (bits 6-11, must equal 15) and a bit0 flag; guard
- * chain against gOv002_Battle fields, then forward (self, f_0,
- * f_1c) to the accessor-guard sink (matches ov002_core.h's documented
- * func_ov002_021c1e10(self,player,idx) signature exactly), then report
- * whether self->f_14 is nonzero. */
-extern char gOv002_Battle[];
+#include "../game/ov002_effect_steps.h"
+#include "../game/ov002_battle.h"
 
-union F2 {
-    unsigned short raw;
-    struct { unsigned short b0 : 1; } bits;
-};
+/* The player's own direct attack must have dealt damage, and the attacker must be a valid target. */
+int Ov002_CanActivateSebeksBlessing(Ov002Effect *effect) {
+    int attackingPlayer;
 
-struct Self {
-    unsigned short f0;
-    union F2 f2;
-    char _pad[0x10];
-    int f_14;
-};
-
-extern int func_ov002_021c1e10(struct Self *card, int side, int slot);
-
-int Ov002_CanActivateSebeksBlessing(struct Self *self) {
-    int f0;
-    if (((unsigned)(self->f2.raw << 20) >> 26) != 15)
+    if (effect->event != EVENT_DAMAGE) {
         return 0;
-    f0 = *(int *)gOv002_Battle;
-    if (f0 != self->f2.bits.b0)
+    }
+    attackingPlayer = BATTLE.player;
+    if (attackingPlayer != effect->player) {
         return 0;
-    if (*(int *)(gOv002_Battle + 8) == 0)
+    }
+    if (BATTLE.direct == 0) {
         return 0;
-    if (func_ov002_021c1e10(self, f0, *(int *)(gOv002_Battle + 0x1c)) == 0)
+    }
+    if (Ov002_CanTargetSlot(effect, attackingPlayer, BATTLE.slot) == 0) {
         return 0;
-    return (unsigned short)self->f_14 != 0;
+    }
+    return (u16)effect->value != 0; /* The low half of the event value is the damage. */
 }

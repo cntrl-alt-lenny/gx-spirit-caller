@@ -1,10 +1,14 @@
-/* NNS_G2dCharCanvasInitForOBJ1D: looks up two bytes in data_020beedc, by the logarithms of height and width (3 at
+/* NNS_G2dCharCanvasInitForOBJ1D: looks up two bytes in gObjMaxSizeShifts, by the logarithms of height and width (3 at
  * most), and calls InitCharCanvas with them in one word.
  *
  * Kept as assembly: it uses the clz instruction, which the compiler does not make from plain C. */
 
-extern void InitCharCanvas(void *dst, int a, int b, int c, int p0, int p4, int p8, int pc, int p10);
-extern unsigned char data_020beedc[4][4][2];
+struct CharCanvas;
+extern void InitCharCanvas(struct CharCanvas *dst, void *a, int b, int c, int p0,
+        void (*draw)(void *, void *, int, int, int, void *),
+        void (*clear)(void *, unsigned int),
+        void (*clearArea)(void *, unsigned int, int, int, int, int), int p10);
+extern unsigned char gObjMaxSizeShifts[4][4][2];
 extern void DrawGlyph1D(void *img, void *out, int x, int y, int n, void *src);
 extern void ClearContinuous(void *img, unsigned int v);
 extern void ClearArea1D(void *s, unsigned int color, int x, int y, int w, int h);
@@ -23,7 +27,7 @@ asm void NNS_G2dCharCanvasInitForOBJ1D(void *canvas, int chars, int width, int h
     movge r6, #0x3
     clzlt r4, r4
     rsblt r6, r4, #0x1f
-    ldr r4, =data_020beedc
+    ldr r4, =gObjMaxSizeShifts
     ldr r5, [sp, #0x28]
     add r4, r4, r6, lsl #0x3
     ldrb r6, [r4, ip, lsl #0x1]

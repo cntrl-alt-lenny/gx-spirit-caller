@@ -6,12 +6,12 @@ typedef struct Node {
 } Node;
 
 extern int SNDi_GetFinishedCommandTag(void);
-extern int data_021a6750;
-extern int data_021a6760;
-extern Node *data_021a6770[];
-extern Node *data_021a675c;
-extern int data_021a6768;
-extern Node *data_021a674c;
+extern int gSndFinishedCommandTag;
+extern int gSNDi_ReplyReadIndex;
+extern Node *gSndFlushedCommands[];
+extern Node *gSndFreeCommandTail;
+extern int gSndWaitingCommandListCount;
+extern Node *gSndFreeCommands;
 
 Node *SND_RecvCommandReply(int arg) {
     int saved;
@@ -23,39 +23,39 @@ Node *SND_RecvCommandReply(int arg) {
     saved = OS_DisableIrq();
     if (arg & 1) {
         v = SNDi_GetFinishedCommandTag();
-        if (data_021a6750 == v) {
+        if (gSndFinishedCommandTag == v) {
             do {
                 OS_RestoreIrq(saved);
                 OS_SpinWait(100);
                 saved = OS_DisableIrq();
                 v = SNDi_GetFinishedCommandTag();
-            } while (data_021a6750 == v);
+            } while (gSndFinishedCommandTag == v);
         }
     } else {
         v = SNDi_GetFinishedCommandTag();
-        if (data_021a6750 == v) {
+        if (gSndFinishedCommandTag == v) {
             OS_RestoreIrq(saved);
             return 0;
         }
     }
-    idx = data_021a6760;
-    node = data_021a6770[idx];
-    data_021a6760 = idx + 1;
+    idx = gSNDi_ReplyReadIndex;
+    node = gSndFlushedCommands[idx];
+    gSNDi_ReplyReadIndex = idx + 1;
     if (idx + 1 > 8) {
-        data_021a6760 = 0;
+        gSNDi_ReplyReadIndex = 0;
     }
     tail = node;
     while (tail->next != 0) {
         tail = tail->next;
     }
-    if (data_021a675c != 0) {
-        data_021a675c->next = node;
+    if (gSndFreeCommandTail != 0) {
+        gSndFreeCommandTail->next = node;
     } else {
-        data_021a674c = node;
+        gSndFreeCommands = node;
     }
-    data_021a675c = tail;
-    data_021a6768 -= 1;
-    data_021a6750 += 1;
+    gSndFreeCommandTail = tail;
+    gSndWaitingCommandListCount -= 1;
+    gSndFinishedCommandTag += 1;
     OS_RestoreIrq(saved);
     return node;
 }

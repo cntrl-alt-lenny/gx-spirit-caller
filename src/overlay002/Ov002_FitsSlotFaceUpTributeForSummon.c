@@ -2,10 +2,10 @@
 #include "game/ov002_battle.h"
 
 extern int Card_IsNinja(int id);
-extern int Ov002_SlotMatchesCardId(int, int, int);
-extern int Ov002_IsZoneUsable(int side, int slot);
-extern int Ov002_CountFreeMonsterZones(int);
-extern int Ov002_CanTribute(int self, int player, int slot);
+extern int Ov002_SlotMatchesCardId(int a, int b, int c);
+extern int Ov002_IsZoneUsable(int player, int slot);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
 
 int Ov002_FitsSlotFaceUpTributeForSummon(Ov002Effect *effect, int player, int slot) {
     if (effect->event == EVENT_USE_SPELL_TRAP_TABLE) {
@@ -16,7 +16,7 @@ int Ov002_FitsSlotFaceUpTributeForSummon(Ov002Effect *effect, int player, int sl
     }
     int slotOffset = slot * (int)sizeof(Ov002Slot);
     int playerOffset = (player & 1) * (int)sizeof(Ov002Player);
-    char *row = data_ov002_022cf1a4 + playerOffset;
+    char *row = gOv002_Duel_SlotActive + playerOffset;
 
     if (*(unsigned short *)(slotOffset + row) == 0) {
         return 0;

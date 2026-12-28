@@ -1,30 +1,30 @@
 #include "game/ov002_markers.h"
+#include "game/ov002_turn.h"
 
-typedef unsigned int u32;
-typedef int s32;
-
+/* The first two words of the save. */
 typedef struct {
-    s32 unk0;
-    u32 unk4;
-} Data;
+    u32 playTime;
+    u32 language : 3, unk3 : 2, : 27;
+} SaveStart;
 
-extern Data gSave;
-extern Data data_ov002_022cd73c;
+extern SaveStart gSave;
 
-s32 Ov002_GetBackRowSlotAtX(s32 unused, s32 player, s32 x) {
-    s32 column;
-    if (((gSave.unk4 << 27) >> 30) & 1) {
+/* The back-row slot under screen column x on the given player's side; the other side counts from
+ * right to left. */
+int Ov002_GetBackRowSlotAtX(int unused, int player, int x) {
+    int column;
+    if (gSave.unk3 & 1) {
         x += 24;
     }
     column = (x - 70) / 28;
     if (column <= 0) {
         column = 0;
     }
-    if (column > 4) {
-        column = 4;
+    if (column > FIELD_SLOT - FIRST_BACK_ROW - 1) {
+        column = FIELD_SLOT - FIRST_BACK_ROW - 1;
     }
-    if (player == (data_ov002_022cd73c.unk4 ^ 1)) {
-        return 9 - column;
+    if (player == (DUEL_INFO.localPlayer ^ 1)) {
+        return FIELD_SLOT - 1 - column;
     }
     return column + FIRST_BACK_ROW;
 }

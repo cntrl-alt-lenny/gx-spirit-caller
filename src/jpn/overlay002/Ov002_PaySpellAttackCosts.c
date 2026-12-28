@@ -4,7 +4,7 @@
 #define IGNORE_OPPOSING_SPELLS 0x2
 #define TOLL_COST 500
 
-extern int Ov002_GetSpellImmunityMask(int self, int idx); /* Spell immunity mask. */
+extern int Ov002_GetSpellImmunityMask(int player, int slot); /* Spell immunity mask. */
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 extern void Ov002_QueueShowActiveCardEffects(int player, int cardId);
 extern void Ov002_SendDeckTopToGrave(int player, int count, int mode); /* From the top of the deck. */

@@ -1,13 +1,13 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_ReturnSlotToHand(int, int, int);
-extern int Ov002_ReturnSlotToDeck(int, int, int);
+extern int Ov002_ReturnSlotToHand(Ov002Effect *effect, int player, int slot);
+extern int Ov002_ReturnSlotToDeck(Ov002Effect *effect, int player, int slot);
 extern void Ov002_QueueDeckShuffle(int player);
-extern void func_ov002_021e2ae4(void);
-extern void func_ov002_021e2b6c(void);
-extern int Ov002_ResolveLifePointChanges(void *effect, int);
+extern void Ov002_BeginEventGroupKeepingEvents(void);
+extern void Ov002_EndEventGroup(void);
+extern int Ov002_ResolveLifePointChanges(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 
-int Ov002_ResolveChangeLifeAndRecycleByChain(Ov002Effect *effect, int previous) {
+int Ov002_ResolveChangeLifeAndRecycleByChain(Ov002Effect *effect, Ov002Effect *previous) {
     switch (EFFECTS.resolveResult) {
     case RESOLVE_BEGIN:
         Ov002_ResolveLifePointChanges(effect, previous);
@@ -20,14 +20,14 @@ int Ov002_ResolveChangeLifeAndRecycleByChain(Ov002Effect *effect, int previous) 
         if (EFFECTS.current == 0) {
             return 0;
         }
-        func_ov002_021e2ae4();
+        Ov002_BeginEventGroupKeepingEvents();
         if (EFFECTS.current + 1 >= 4) {
-            Ov002_ReturnSlotToHand((int)effect, effect->player, effect->slot);
+            Ov002_ReturnSlotToHand(effect, effect->player, effect->slot);
         } else {
-            Ov002_ReturnSlotToDeck((int)effect, effect->player, effect->slot);
+            Ov002_ReturnSlotToDeck(effect, effect->player, effect->slot);
             Ov002_QueueDeckShuffle(effect->copy & 1);
         }
-        func_ov002_021e2b6c();
+        Ov002_EndEventGroup();
         return 0;
     }
     }

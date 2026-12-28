@@ -28,15 +28,15 @@ void Ov004_UpdateFade(UiTask *task, void *arg) {
         level = -level;
     }
     if (fade == &gOv004_Fades->fades[0]) {
-        func_0208e254(&REG_DB_BLDCNT, level);
+        Blend_UpdateBrightness(&REG_DB_BLDCNT, level);
     } else {
-        func_0208e254(&REG_BLDCNT, level);
+        Blend_UpdateBrightness(&REG_BLDCNT, level);
     }
     if (fade->frame >= fade->frames) {
         if (fade == &gOv004_Fades->fades[0]) {
-            func_0208e254(&REG_DB_BLDCNT, ends.level[fade->kind]);
+            Blend_UpdateBrightness(&REG_DB_BLDCNT, ends.level[fade->kind]);
         } else {
-            func_0208e254(&REG_BLDCNT, ends.level[fade->kind]);
+            Blend_UpdateBrightness(&REG_BLDCNT, ends.level[fade->kind]);
         }
         fade->running = FALSE;
         Ov004_RemoveTask(UI_TASKS_VBLANK, task);

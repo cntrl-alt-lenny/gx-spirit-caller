@@ -1,63 +1,52 @@
 #include <nitro/os_irq.h>
 #include <nitro/wcm.h>
-
-typedef struct {
-    char pad[2];
-    unsigned short state;
-} Obj_0207a1dc_t;
-
-typedef struct {
-    char pad0[0x2260];
-    int state;
-    char pad1[7];
-    unsigned char flag;
-    char pad2[0x14];
-    unsigned short result;
-} GxState;
+#include "game/library_objects.h"
+#include "../game/wireless_library.h"
 
 extern int WM_EndDCF(int callback);
-extern void WcmWmcbEndDCF(Obj_0207a1dc_t *a);
-extern GxState *gWcmWork;
+extern void WcmWmcbEndDCF(WmEvent *event);
+extern WcmWork *gWcmWork;
 
 int WCM_DisconnectAsync(void) {
     int mask = OS_DisableIrq();
-    GxState *g = gWcmWork;
-    if (g == 0) {
+    WcmWork *work = gWcmWork;
+
+    if (work == 0) {
         OS_RestoreIrq(mask);
-        return 1;
+        return WCM_RESULT_FAILED;
     }
-    switch (g->state) {
-    case 10:
+    switch (work->phase) {
+    case WCM_PHASE_DISCONNECTING:
         OS_RestoreIrq(mask);
-        return 2;
-    case 3:
+        return WCM_RESULT_IN_PROGRESS;
+    case WCM_PHASE_IDLE:
         OS_RestoreIrq(mask);
-        return 0;
+        return WCM_RESULT_OK;
     default:
         OS_RestoreIrq(mask);
-        return 1;
-    case 9:
+        return WCM_RESULT_FAILED;
+    case WCM_PHASE_CONNECTED:
         break;
     }
-    if (g->flag == 1) {
-        WcmSetPhase(10);
-        gWcmWork->result = 6;
+    if (work->resetting == 1) {
+        WcmSetPhase(WCM_PHASE_DISCONNECTING);
+        gWcmWork->notifyId = WCM_NOTICE_DISCONNECT;
     } else {
         switch (WM_EndDCF((int)WcmWmcbEndDCF)) {
-        case 2:
-            WcmSetPhase(10);
-            gWcmWork->result = 6;
+        case WM_ERRCODE_OPERATING:
+            WcmSetPhase(WCM_PHASE_DISCONNECTING);
+            gWcmWork->notifyId = WCM_NOTICE_DISCONNECT;
             break;
-        case 8:
+        case WM_ERRCODE_FIFO_ERROR:
             OS_RestoreIrq(mask);
-            return 4;
-        case 3:
+            return WCM_RESULT_FIFO_ERROR;
+        case WM_ERRCODE_ILLEGAL_STATE:
         default:
-            WcmSetPhase(11);
+            WcmSetPhase(WCM_PHASE_FATAL);
             OS_RestoreIrq(mask);
-            return 7;
+            return WCM_RESULT_FATAL;
         }
     }
     OS_RestoreIrq(mask);
-    return 3;
+    return WCM_RESULT_STARTED;
 }

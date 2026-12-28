@@ -29,7 +29,7 @@ void Ov008_FinishOpeningPage(void) {
     }
     for (i = 0; i < gOv008_OpeningPage.count * CARDS_IN_PACK; i++) {
         Card_Give(gOv008_OpeningPage.cards[i], 1);
-        func_0202bb98(gOv008_OpeningPage.cards[i], 1);
+        Card_SetPackMark(gOv008_OpeningPage.cards[i], 1);
     }
     Task_InvokeLocked(gOv008_OpeningPage.cards);
     gOv008_OpeningPage.cards = 0;

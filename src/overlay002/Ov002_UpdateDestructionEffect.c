@@ -1,9 +1,10 @@
 #include "game/ov002_animation.h"
 #include <runtime/stdio.h>
 
-extern char data_ov002_022ccfd8[];
-extern char data_ov002_022ccfec[];
-extern int Sound_PlayEffect(int sound, int slot, int value, int flags);
+extern char gOv002_CardPictureNameFormat[];
+extern char gOv002_SharedCardEffectPath[];
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 static inline int contains(Ov002SpriteEffect *p, int i) {
     for (; i < SPRITE_EFFECT_SLOTS; i++, p++) {
@@ -17,15 +18,15 @@ static inline int contains(Ov002SpriteEffect *p, int i) {
 int Ov002_UpdateDestructionEffect(Ov002Animation *self) {
     switch (self->step) {
     case 0:
-        Ov002_StartSpriteEffect(data_ov002_022d28fc, 0x33, 0, &self->position, 0);
-        sprintf(self->effects[0].path, data_ov002_022ccfd8, self->cardId);
-        sprintf(self->effects[1].path, data_ov002_022ccfec);
-        data_ov002_022d1af8.visible = 0;
+        Ov002_StartSpriteEffect(gOv002_SpriteEffects, 0x33, 0, &self->position, 0);
+        sprintf(self->effects[0].path, gOv002_CardPictureNameFormat, self->cardId);
+        sprintf(self->effects[1].path, gOv002_SharedCardEffectPath);
+        gOv002_DuelStatus.visible = 0;
         self->step = 1;
         self->timer = 0;
         break;
     case 1: {
-        Ov002SpriteEffect *p = data_ov002_022d28fc;
+        Ov002SpriteEffect *p = gOv002_SpriteEffects;
         if (self->timer == 15) {
             Sound_PlayEffect(0x34, -1, 0, 1);
         }
@@ -37,7 +38,7 @@ int Ov002_UpdateDestructionEffect(Ov002Animation *self) {
         break;
     }
     case 2:
-        data_ov002_022d1af8.visible = 1;
+        gOv002_DuelStatus.visible = 1;
         self->recovery = EFFECT_RECOVERY_TICKS;
         self->hideCardTicks = 3;
         self->mode = DUEL_EFFECT_NONE;

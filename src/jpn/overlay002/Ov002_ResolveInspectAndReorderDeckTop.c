@@ -1,46 +1,47 @@
-#include "game/ov002_areas.h"
-#include "game/ov002_command_ids.h"
+#include "../game/ov002_effect_steps.h"
 
-#include "../game/ov002_duel.h"
-
-struct Self { u16 id; u16 player:1; u16 rest:15; };
-struct State { char pad[0x5a8]; int state; int result; };
-extern struct State data_ov002_022ce1a8;
-
-extern int data_ov002_022cd664[];
 extern int Card_IsMonster(int id);
-extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
 extern int Ov002_AskFromFourOptions(int text, int first, int second, int third, int fourth,
-        int flags);
-extern void Ov002_QueueCommand(unsigned short command, unsigned short a1, unsigned short a2,
-        unsigned short a3);
+        u32 flags);
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov002_RequestShowSelection(int player, int effectId, int selection);
-int Ov002_ResolveInspectAndReorderDeckTop(struct Self *self) {
-    switch (data_ov002_022ce1a8.state) {
-    case 0x80:
-        if (data_ov002_022cf08c.players[self->player & 1].deckCount == 0) return 0;
-        if (data_ov002_022cd664[self->player] == 0)
-            Ov002_OpenCardList(self->player, 5, self->id, 0);
+
+/* Shows the player the top card of the deck. If there is another card, they may send the top one to
+ * the bottom. The computer keeps it if the deck of player (id & 1) has a monster on top, whoever
+ * plays. targetIndex holds the choice: 0 keeps the card. */
+int Ov002_ResolveInspectAndReorderDeckTop(Ov002Effect *effect) {
+    switch (EFFECTS.resolveResult) {
+    case RESOLVE_BEGIN:
+        if (DUEL.players[effect->player & 1].deckCount == 0) {
+            return 0;
+        }
+        if (PLAYER_TYPE[effect->player] == 0) {
+            Ov002_OpenCardList(effect->player, 5, effect->id, 0);
+        }
         return 0x7f;
     case 0x7f:
-        if (data_ov002_022cf08c.players[self->player & 1].deckCount < 2) return 0;
-        if (data_ov002_022cd664[self->player] == 1) {
-            data_ov002_022cf08c.dialogResult = Card_IsMonster(data_ov002_022cf08c.players[self->id & 1].deck[0].id) == 0;
+        if (DUEL.players[effect->player & 1].deckCount < 2) {
+            return 0;
+        }
+        if (PLAYER_TYPE[effect->player] == COMPUTER_PLAYER) {
+            /* The original takes the deck from the card id here, not from the player. */
+            DUEL.dialogResult = Card_IsMonster(DUEL.players[effect->id & 1].deck[0].id) == 0;
         } else {
             Ov002_AskFromFourOptions(0x126, 0x1b6, 0x1b7, 0, 0, 15);
         }
         return 0x7e;
     case 0x7e:
-        data_ov002_022ce1a8.result = data_ov002_022cf08c.dialogResult;
-        Ov002_RequestShowSelection(1 - self->player, self->id, data_ov002_022cf08c.dialogResult);
+        EFFECTS.targetIndex = DUEL.dialogResult;
+        Ov002_RequestShowSelection(1 - effect->player, effect->id, DUEL.dialogResult);
         return 0x7d;
     case 0x7d:
-        if (data_ov002_022ce1a8.result != 0) {
-            u32 player = self->player;
+        if (EFFECTS.targetIndex != 0) {
+            u32 player = effect->player;
             u32 playerBit = player ? DUEL_CMD_PLAYER_BIT : 0;
-            Ov002CardWord *card = data_ov002_022cf08c.players[player & 1].deck;
+            Ov002CardWord *card = DUEL.players[player & 1].deck;
+
             Ov002_QueueCommand((u16)(DUEL_CMD_REORDER_DECK_CARD | playerBit), DECK,
-                    (u16)(card->index * 2 + card->player), 1);
+                    (u16)COPY_AT(card), 1);
         }
         return 0;
     default:

@@ -1,15 +1,21 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_effect_steps.h"
 
-typedef struct { unsigned short id; unsigned short side:1; unsigned short rest:15; } Card;
-typedef Card Card021c1e44;
-
-extern int func_ov002_021c1ef0(Card *card, int side, int slot);
-extern int func_ov002_021c1e44(Card021c1e44 *a0, int a1, int a2);
-int Ov002_FitsSlotStopDefense(Card *self, int player, int idx) {
-    if (idx >= 5) return 0;
-    if (player == self->side) return 0;
-    if (data_ov002_022cf16c.players[player & 1].slots[idx].card.id == 0) return 0;
-    if (func_ov002_021c1ef0(self, player, idx) == 0) return 0;
-    if (func_ov002_021c1e44(self, player, idx) != 0) return 0;
-    return data_ov002_022cf16c.players[player & 1].slots[idx].value != 0;
+/* A defence position monster of the other player that the effect can target and affect. */
+int Ov002_FitsSlotStopDefense(Ov002Effect *effect, int player, int slot) {
+    if (slot >= MONSTER_SLOTS) {
+        return 0;
+    }
+    if (player == effect->player) {
+        return 0;
+    }
+    if (DUEL.players[player & 1].slots[slot].card.id == 0) {
+        return 0;
+    }
+    if (Ov002_CanTargetSlot(effect, player, slot) == 0) {
+        return 0;
+    }
+    if (Ov002_IsSlotUnaffectedByEffect(effect, player, slot) != 0) {
+        return 0;
+    }
+    return DUEL.players[player & 1].slots[slot].battlePosition != 0;
 }

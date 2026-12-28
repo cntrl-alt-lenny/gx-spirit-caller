@@ -10,8 +10,8 @@ extern int gOv006_PopupDestructor[3];
 #pragma section INIT begin
 
 void __sinit_ov006_021cb8c0(void) {
-    Ov006_ConstructPopup(&data_ov006_0225de1c);
-    __register_global_object(&data_ov006_0225de1c, (void (*)(void *))Ov006_DestroyPopup,
+    Ov006_ConstructPopup(&gOv006_Popup);
+    __register_global_object(&gOv006_Popup, (void (*)(void *))Ov006_DestroyPopup,
         gOv006_PopupDestructor);
 }
 

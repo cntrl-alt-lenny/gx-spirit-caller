@@ -1,18 +1,33 @@
-#include "game/ov002_screen.h"
+#include "../game/ov002_animation.h"
+#include "../game/script_player.h"
 
-typedef struct { unsigned short side:1, area:5, index:8, rest:2; } EffectLocation;
-typedef union { EffectLocation bits; unsigned short raw; } PackedLocation;
-extern char data_ov002_022d1830[];
-extern int Ov002_GetDuelEffectPosition(char *effects, int player, int area, int index, void *out);
-extern int Script_Close(void *slot);
-#define FIELD(o) (*(int *)(effects + (o)))
-#define LOCATION(o) (*(EffectLocation *)(effects + (o)))
-#define SAME_ZONE(a,bits) ((a).side == (bits).side && (a).area == (bits).area)
+/* Interior label, 0x500 into the board: its cursor and the location last asked for. */
+extern struct {
+    char pad0[0x90];
+    Ov002BoardLocation cursor;
+    Ov002BoardLocation requested;
+} data_ov002_022d1830;
+
+extern int Ov002_GetDuelEffectPosition(Ov002Animation *effects, int player, int area, int index,
+        Ov002EffectPoint *out);
+
+/* Copied through the raw halfword: a structure assignment compiles to more code. */
+typedef union {
+    Ov002BoardLocation bits;
+    u16 raw;
+} PackedLocation;
+
+#define ANIMATION ((Ov002Animation *)effects)
+#define RAW(location) (*(u16 *)&(location))
+#define SAME_ZONE(a, b) ((a).player == (b).player && (a).area == (b).area)
+
+/* Starts one of the DUEL_EFFECT animations; effects is the Ov002Animation. Effects on one card take
+ * its location from the screen command and look up where it lies. */
 int Ov002_StartDuelEffect(char *effects, int mode, int argument) {
-    FIELD(0xc54) = mode;
-    FIELD(0xc58) = argument;
-    FIELD(0xc60) = 0;
-    FIELD(0xc64) = 0;
+    ANIMATION->mode = mode;
+    ANIMATION->argument = argument;
+    ANIMATION->step = 0;
+    ANIMATION->timer = 0;
     switch (mode) {
     case DUEL_EFFECT_SUMMON:
     case DUEL_EFFECT_BATTLE_DAMAGE:
@@ -28,61 +43,66 @@ int Ov002_StartDuelEffect(char *effects, int mode, int argument) {
     case DUEL_EFFECT_HAND_SHUFFLE:
     case DUEL_EFFECT_MONSTER_SHUFFLE: {
         PackedLocation location;
-        location.raw = *(unsigned short *)(data_ov002_022d1830 + 0x90);
-        *(unsigned short *)(effects + 0xc68) = location.raw;
-        Ov002_GetDuelEffectPosition(effects, location.bits.side, location.bits.area,
-                location.bits.index, effects + 0xc80);
+
+        location.raw = RAW(data_ov002_022d1830.cursor);
+        RAW(ANIMATION->selected) = location.raw;
+        Ov002_GetDuelEffectPosition(ANIMATION, location.bits.player, location.bits.area,
+                location.bits.index, &ANIMATION->position);
     }
         break;
     case DUEL_EFFECT_ACTIVATION:
     case DUEL_EFFECT_DESTRUCTION:
     case DUEL_EFFECT_TURN_COUNTER: {
         PackedLocation location;
-        location.raw = *(unsigned short *)(data_ov002_022d1830 + 0x92);
-        *(unsigned short *)(effects + 0xc68) = location.raw;
-        Ov002_GetDuelEffectPosition(effects, location.bits.side, location.bits.area,
-                location.bits.index, effects + 0xc80);
+
+        location.raw = RAW(data_ov002_022d1830.requested);
+        RAW(ANIMATION->selected) = location.raw;
+        Ov002_GetDuelEffectPosition(ANIMATION, location.bits.player, location.bits.area,
+                location.bits.index, &ANIMATION->position);
     }
         break;
     case DUEL_EFFECT_CARD_MOVE: {
         PackedLocation location;
-        location.raw = *(unsigned short *)(effects + 0xc6a);
-        *(unsigned short *)(effects + 0xc68) = location.raw;
-        Ov002_GetDuelEffectPosition(effects, location.bits.side, location.bits.area,
-                location.bits.index, effects + 0xc80);
+
+        location.raw = RAW(ANIMATION->from);
+        RAW(ANIMATION->selected) = location.raw;
+        Ov002_GetDuelEffectPosition(ANIMATION,location.bits.player, location.bits.area,
+                location.bits.index, &ANIMATION->position);
     }
         break;
     }
     if (mode == DUEL_EFFECT_SUMMON) {
-        FIELD(0xd30) = FIELD(0xc58) == 2;
+        ANIMATION->created = ANIMATION->argument == 2;
     }
     if (mode == DUEL_EFFECT_NEGATION) {
-        FIELD(0xcf8) = SAME_ZONE(LOCATION(0xc68), LOCATION(0xc74)) || SAME_ZONE(LOCATION(0xc68),
-                LOCATION(0xc76));
+        ANIMATION->sameZone = SAME_ZONE(ANIMATION->selected, ANIMATION->current[0]) ||
+                SAME_ZONE(ANIMATION->selected, ANIMATION->current[1]);
     } else if (mode != DUEL_EFFECT_BATTLE_DESTRUCTION) {
-        FIELD(0xcf8) = 0;
+        ANIMATION->sameZone = 0;
     }
     if (mode == DUEL_EFFECT_CARD_MOVE) {
-        FIELD(0xcd4) = 10;
+        ANIMATION->moveDelay = 10;
     }
     if (mode == DUEL_EFFECT_COUNTER) {
-        FIELD(0xd0c) = (unsigned char)(((unsigned short)((unsigned)FIELD(0xc58) >> 16)) >> 8);
+        ANIMATION->counterKind =
+                (unsigned char)(((unsigned short)((unsigned)ANIMATION->argument >> 16)) >> 8);
     }
+    /* A card leaving a zone that one of the two tasks stands for closes that task. */
     if (((mode == DUEL_EFFECT_DESTRUCTION || mode == DUEL_EFFECT_REMOVAL ||
             mode == DUEL_EFFECT_MATERIAL || mode == DUEL_EFFECT_CARD_MOVE) &&
-            SAME_ZONE(LOCATION(0xc6a), ((EffectLocation *)(effects +
-            0xc74))[LOCATION(0xc6a).side])) || mode == DUEL_EFFECT_EXODIA) {
-        if (((void **)(effects + 0xd50))[LOCATION(0xc6a).side] != 0) {
-            if (((void **)(effects + 0xd50))[LOCATION(0xc6a).side] != (void *)-1) {
-                Script_Close(((void **)(effects + 0xd50))[LOCATION(0xc6a).side]);
-                ((void **)(effects + 0xd50))[LOCATION(0xc6a).side] = (void *)-1;
+            SAME_ZONE(ANIMATION->from, ANIMATION->current[ANIMATION->from.player])) ||
+            mode == DUEL_EFFECT_EXODIA) {
+        if (ANIMATION->tasks[ANIMATION->from.player] != 0) {
+            if (ANIMATION->tasks[ANIMATION->from.player] != (void *)-1) {
+                Script_Close((Script *)ANIMATION->tasks[ANIMATION->from.player]);
+                ANIMATION->tasks[ANIMATION->from.player] = (void *)-1;
             }
-            ((EffectLocation *)(effects + 0xc74))[LOCATION(0xc6a).side].side = LOCATION(0xc6a).side;
-            ((EffectLocation *)(effects + 0xc74))[LOCATION(0xc6a).side].area = 31;
-            ((EffectLocation *)(effects + 0xc78))[LOCATION(0xc6a).side].side = LOCATION(0xc6a).side;
-            ((EffectLocation *)(effects + 0xc78))[LOCATION(0xc6a).side].area = LOCATION(0xc6a).area;
+            ANIMATION->current[ANIMATION->from.player].player = ANIMATION->from.player;
+            ANIMATION->current[ANIMATION->from.player].area = 31;
+            ANIMATION->last[ANIMATION->from.player].player = ANIMATION->from.player;
+            ANIMATION->last[ANIMATION->from.player].area = ANIMATION->from.area;
         }
     }
-    FIELD(0xd3c) = 0;
+    ANIMATION->battleActive = 0;
     return 1;
 }

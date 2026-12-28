@@ -3,20 +3,21 @@
 extern int Card_IsSpecialSummonOnly(int card);
 extern int Ov002_CountSlotEffects(int player, int slot, int effectId);
 extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_CountFreeMonsterZones(int);
-extern int func_ov002_021c33e4(int player, int gravePlayer, int graveIndex);
-extern int Ov002_LacksPlayerEffect1A1B(int);
-extern int Ov002_CanSpecialSummon(int);
-extern void Ov002_AddPlayerEffect(int player, int, int, int);
-extern void func_ov002_021e2b3c(void);
-extern void func_ov002_021e2c5c(void);
-extern void func_ov002_0227ac64(int player, Ov002CardWord *card, int faceUp, int position,
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
+extern int Ov002_LacksPlayerEffect1A1B(int arg);
+extern int Ov002_CanSpecialSummon(int a);
+extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
+extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp, int position,
         u32 sourceAndFlags);
 extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
-int Ov002_ResolveReviveForBothPlayers(Ov002Effect *effect, int unusedPrevious) {
+int Ov002_ResolveReviveForBothPlayers(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     int player = (u8)Ov002_GetTargetSlot(effect, EFFECTS.targetIndex);
-    int idx;
+    int canSummon;
+    int graveIndex;
     Ov002CardWord *card;
 
     if (effect->effectNegated) {
@@ -25,17 +26,18 @@ int Ov002_ResolveReviveForBothPlayers(Ov002Effect *effect, int unusedPrevious) {
     switch (EFFECTS.resolveResult) {
     case RESOLVE_BEGIN:
         EFFECTS.targetIndex = 0;
-        idx = Ov002_CanSpecialSummon(0);
+        canSummon = Ov002_CanSpecialSummon(0);
         /* This step uses the die counter as a mask of players allowed to summon. */
-        EFFECTS.dieAttempt = idx | (Ov002_CanSpecialSummon(1) << 1);
-        func_ov002_021e2b3c();
+        EFFECTS.dieAttempt = canSummon | (Ov002_CanSpecialSummon(1) << 1);
+        Ov002_BeginEventGroup();
         return 0x7f;
     case 0x7f:
         if (EFFECTS.targetIndex < effect->unk7 && Ov002_CountFreeMonsterZones(player) != 0 &&
                 ((EFFECTS.dieAttempt >> player) & 1)) {
-            idx = Ov002_FindInGrave(player, Ov002_GetTargetCopy(effect, EFFECTS.targetIndex));
-            if (idx >= 0 && func_ov002_021c33e4(player, player, idx) != 0) {
-                card = &DUEL.players[player & 1].grave[idx];
+            graveIndex = Ov002_FindInGrave(player,
+                    Ov002_GetTargetCopy(effect, EFFECTS.targetIndex));
+            if (graveIndex >= 0 && Ov002_CanSpecialSummonFromGrave(player, player, graveIndex) != 0) {
+                card = &DUEL.players[player & 1].grave[graveIndex];
                 switch (effect->id) {
                 case 0x133b:
                     if (card->id == effect->id) {
@@ -49,11 +51,11 @@ int Ov002_ResolveReviveForBothPlayers(Ov002Effect *effect, int unusedPrevious) {
                     break;
                 case THE_SHALLOW_GRAVE:
                     if (Ov002_LacksPlayerEffect1A1B(player) != 0) {
-                        func_ov002_0227ac64(player, card, 0, 1, effect->id << 16);
+                        Ov002_StartSpecialSummon(player, card, 0, 1, effect->id << 16);
                     }
                     break;
                 case THE_GRAVE_OF_ENKINDLING:
-                    func_ov002_0227ac64(player, card, 1, 1, effect->id << 16);
+                    Ov002_StartSpecialSummon(player, card, 1, 1, effect->id << 16);
                     break;
                 }
             }
@@ -63,7 +65,7 @@ int Ov002_ResolveReviveForBothPlayers(Ov002Effect *effect, int unusedPrevious) {
         EFFECTS.targetIndex++;
         return EFFECTS.targetIndex >= 2 ? 100 : 0x7f;
     case 100:
-        func_ov002_021e2c5c();
+        Ov002_EndEventGroup();
         return 0;
     }
     return 0;

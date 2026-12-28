@@ -1,10 +1,9 @@
 #include "../game/ov002_effect_steps.h"
 
 extern char *Card_GetName(int id);
-extern void Ov002_AddTarget(Ov002Effect *effect, int player, int slot);
-extern int Ov002_FitsAlternateMonsterTarget(int, int, int);
-extern int Ov002_FitsSameSideAlternateMonster(void *, int, int);
-extern int func_ov002_02240e5c(void *, int, int);
+extern int Ov002_FitsAlternateMonsterTarget(Ov002Effect *effect, int, int);
+extern int Ov002_FitsSameSideAlternateMonster(Ov002Effect *effect, int, int);
+extern int Ov002_FitsAlternateSpellOrTrap(Ov002Effect *effect, int player, int slot);
 extern int Ov002_IsTargetPicked(void);
 extern void Ov002_FormatText(char *destination, int format, const char *replacement);
 
@@ -20,7 +19,7 @@ int Ov002_ChooseReplacementEffectTarget(Ov002Effect *effect, Ov002Effect *previo
         callback = (int)Ov002_FitsSameSideAlternateMonster;
         break;
     case FIENDS_HAND_MIRROR:
-        callback = (int)func_ov002_02240e5c;
+        callback = (int)Ov002_FitsAlternateSpellOrTrap;
         break;
     }
     switch (EFFECTS.choiceState) {

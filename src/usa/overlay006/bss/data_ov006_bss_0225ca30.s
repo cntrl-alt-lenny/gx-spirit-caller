@@ -14,6 +14,6 @@ gOv006_RecipePageDestructor:
         .global gOv006_RecipePagePlace
 gOv006_RecipePagePlace:
         .space 0x10
-        .global data_ov006_0225ca78
-data_ov006_0225ca78:
+        .global gOv006_RecipePagePlace_Places
+gOv006_RecipePagePlace_Places:
         .space 0x20

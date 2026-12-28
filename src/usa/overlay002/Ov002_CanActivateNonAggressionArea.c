@@ -5,13 +5,14 @@ struct Obj {
     u16 bit0 : 1;
 };
 
-extern int Ov002_CanActivateWithDiscardCost(struct Obj *effect, int q);
+struct Ov002Effect;
+extern int Ov002_CanActivateWithDiscardCost(struct Obj *effect, struct Ov002Effect *q);
 
-int Ov002_CanActivateNonAggressionArea(struct Obj *p, int q) {
-    if (data_ov002_022cf08c.turnPlayer != p->bit0) {
+int Ov002_CanActivateNonAggressionArea(struct Obj *p, struct Ov002Effect *q) {
+    if (gOv002_Duel.turnPlayer != p->bit0) {
         return 0;
     }
-    if (data_ov002_022cf08c.phase != 1) {
+    if (gOv002_Duel.phase != 1) {
         return 0;
     }
     return Ov002_CanActivateWithDiscardCost(p, q);

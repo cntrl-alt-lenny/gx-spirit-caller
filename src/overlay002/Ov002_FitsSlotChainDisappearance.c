@@ -4,20 +4,20 @@ struct Obj { u16 a, b; u16 pad:6; u16 kind:9; u16 rest:1; u16 c; u16 flag; };
 struct Entry { u32 pad:9; u32 owner:1; u32 state:4; u32 rest:18; };
 struct State { u8 pad[0x5d4]; u32 count; u8 gap[4]; u8 tags[1]; };
 
-extern struct State data_ov002_022ce288;
-extern struct Entry data_ov002_022ce884[];
+extern struct State gOv002_Chain;
+extern struct Entry gOv002_Chain_EventDetails[];
 extern int Ov002_GetSlotAttack(int a, int b);
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 int Ov002_FitsSlotChainDisappearance(struct Obj *obj, int side, int state) {
     u32 i;
-    if (data_ov002_022cf16c.players[side & 1].slots[state].card.id == 0) return 0;
+    if (gOv002_Duel.players[side & 1].slots[state].card.id == 0) return 0;
     if (state >= 5) return 0;
-    if (data_ov002_022cf16c.players[side & 1].slots[state].active == 0) return 0;
+    if (gOv002_Duel.players[side & 1].slots[state].active == 0) return 0;
     if (Ov002_GetSlotAttack(side, state) > 1000) return 0;
     if (obj->flag == 0) {
-        for (i = 0; i < data_ov002_022ce288.count; i++) {
-            switch (data_ov002_022ce288.tags[i]) { case 6: case 7: case 8:
-                if (side == data_ov002_022ce884[i].owner && state == data_ov002_022ce884[i].state) return 1;
+        for (i = 0; i < gOv002_Chain.count; i++) {
+            switch (gOv002_Chain.tags[i]) { case 6: case 7: case 8:
+                if (side == gOv002_Chain_EventDetails[i].owner && state == gOv002_Chain_EventDetails[i].state) return 1;
             }
         }
     } else {

@@ -7,7 +7,7 @@ typedef struct {
     unsigned int flags : 16;
 } Object;
 typedef struct { unsigned int id : 8; unsigned int rest : 24; } Id;
-extern RandomState data_02102b84;
+extern RandomState gRandom;
 extern char gSave[];
 extern char *GetSystemWork(void);
 /* This caller uses the ID returned through the thunk from SysWork_GetDuelist. */
@@ -19,7 +19,7 @@ extern int Story_GetPart(void);
 extern int Duelist_IsSpirit(int id);
 extern void SysWork_SetDuelist(int value);
 extern int Spirit_GetEffect(int a);
-extern void func_0201a36c(void);
+extern void SysWork_Clear8E4HighByte(void);
 extern void *Story_LoadDuelistScript(int a, int b);
 extern void Duelist_GiveCard(Object *obj, int kind);
 extern int Ov000_HasScript(int a, int b, int id, int kind);
@@ -28,8 +28,8 @@ extern int Ov000_HasScript(int a, int b, int id, int kind);
 #define ID (((Id *)(s + 0x824))->id)
 
 static inline unsigned int roll(void) {
-    data_02102b84.state = data_02102b84.multiplier * data_02102b84.state + data_02102b84.increment;
-    return (unsigned int)(((u64)(unsigned int)(data_02102b84.state >> 32) * 101) >> 32);
+    gRandom.state = gRandom.multiplier * gRandom.state + gRandom.increment;
+    return (unsigned int)(((u64)(unsigned int)(gRandom.state >> 32) * 101) >> 32);
 }
 
 void StoryEvent_HandleMeeting(void) {
@@ -41,7 +41,7 @@ void StoryEvent_HandleMeeting(void) {
     if (W(0x820) & 0x10) {
         Duelist_GiveCard((Object *)(s + 0x810), id);
         Duelist_SetMet(id, 1);
-        func_0201a36c();
+        SysWork_Clear8E4HighByte();
     } else {
         if (W(0x820) & 0x80) {
             kind = 0;

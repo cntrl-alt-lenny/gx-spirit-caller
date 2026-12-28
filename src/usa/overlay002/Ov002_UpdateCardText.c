@@ -1,9 +1,8 @@
 #include "../game/ov002_view.h"
+#include "../game/script_player.h"
 
 extern int CardText_Update(void);
-extern void *Script_FindObject(void *script, int type, int index);
-extern int func_0202c94c(void);
-extern void ScriptObject_SetValue(void *object, int index, int value);
+extern int CardText_IsEnabled(void);
 
 void Ov002_UpdateCardText(Ov002CardText *view) {
     void *handle;
@@ -12,5 +11,5 @@ void Ov002_UpdateCardText(Ov002CardText *view) {
         return;
     }
     handle = Script_FindObject(view->script, 3, 0);
-    ScriptObject_SetValue(handle, 0, func_0202c94c() != 0);
+    ScriptObject_SetValue(handle, 0, CardText_IsEnabled() != 0);
 }

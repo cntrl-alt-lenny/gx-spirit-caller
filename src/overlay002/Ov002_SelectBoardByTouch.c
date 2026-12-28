@@ -1,24 +1,31 @@
+#include "game/scene2d.h"
 #include "game/ov002_markers.h"
+#include "game/ov002_turn.h"
 
-typedef unsigned short u16;
+/* The local player's half of the field in pixels, without the shift for the layout. The other half
+ * is the same, turned around. */
+enum {
+    FIELD_WIDTH = 280, FIELD_HEIGHT = 208, HALF_TOP = 104, FIRST_ROW_Y = 105,
+    SLOTS_X = 70, SLOT_WIDTH = 28, SLOT_HEIGHT = 29, SIDE_WIDTH = 24,
+    SLOTS_WIDTH = 5 * SLOT_WIDTH
+};
 
-typedef struct { int f0; unsigned int f4; } Data;
-extern Data gSave;
-extern Data data_ov002_022cd73c;
-extern int Ov002_HitTestHand(void *hand, int x, int y);
-extern int Ov002_ScrollHandToCard(void *hand, int index);
+extern int Ov002_HitTestHand(Ov002HandView *hand, int x, int y);
+extern int Ov002_ScrollHandToCard(Ov002HandView *hand, int index);
 extern void Ov002_RefreshSelectableCards(Ov002BoardMarkers *board, int reset);
 
+/* Moves the cursor to the touched card or zone. Returns 0 when the point is beside all of them. */
 int Ov002_SelectBoardByTouch(Ov002BoardMarkers *self, int x, int y) {
     int i, handIndex;
     Ov002HandView *hand;
-    unsigned int flags;
+    unsigned int layout;
     int side, dx, dy;
 
     for (i = 0, hand = self->entries.hands; i < 2; i++, hand++) {
         handIndex = Ov002_HitTestHand(hand, x, y);
         if (handIndex >= 0) {
             Ov002Cursor cursor;
+
             if (Ov002_ScrollHandToCard(&self->entries.hands[i], handIndex)) {
                 Ov002_RefreshSelectableCards(self, 0);
             }
@@ -31,58 +38,61 @@ int Ov002_SelectBoardByTouch(Ov002BoardMarkers *self, int x, int y) {
             return 1;
         }
     }
-    side = data_ov002_022cd73c.f4;
-    flags = (gSave.f4 << 27) >> 30;
-    if (flags & 1) {
+    side = DUEL_INFO.localPlayer;
+    layout = gSave.duelLayout;
+    if (layout & 1) {
         x += 24;
     }
-    if (flags & 2) {
+    if (layout & 2) {
         y += 16;
     }
-    if (y < 104) {
-        x = 280 - x;
+    if (y < HALF_TOP) {
+        x = FIELD_WIDTH - x;
         side ^= 1;
-        y = 208 - y;
+        y = FIELD_HEIGHT - y;
     }
-    dx = x - 70;
-    if (dx >= - 24) {
+    dx = x - SLOTS_X;
+    if (dx >= -SIDE_WIDTH) {
         if (dx < 0) {
             Ov002Cursor cursor;
-            dy = y - 105;
-            if (dy >= 0 && dy < 58) {
+
+            dy = y - FIRST_ROW_Y;
+            if (dy >= 0 && dy < 2 * SLOT_HEIGHT) {
                 cursor.player = side;
-                cursor.area = dy < 29 ? FIELD_SLOT : EXTRA_DECK;
+                cursor.area = dy < SLOT_HEIGHT ? FIELD_SLOT : EXTRA_DECK;
                 cursor.index = 0;
                 cursor.visible = 1;
                 cursor.unk15 = 0;
                 self->cursor.raw = cursor.raw;
                 return 1;
             }
-        } else if (dx < 140) {
-            int col = dx / 28;
+        } else if (dx < SLOTS_WIDTH) {
+            int column = dx / SLOT_WIDTH;
             Ov002Cursor cursor;
-            dy = y - 105;
-            if (dx % 28 == 0 || dy % 29 == 0) {
+
+            dy = y - FIRST_ROW_Y;
+            if (dx % SLOT_WIDTH == 0 || dy % SLOT_HEIGHT == 0) {
                 return 0;
             }
-            if (dy >= 0 && dy < 58) {
+            if (dy >= 0 && dy < 2 * SLOT_HEIGHT) {
                 cursor.player = side;
-                cursor.area = col + (dy < 29 ? 0 : FIRST_BACK_ROW);
+                cursor.area = column + (dy < SLOT_HEIGHT ? 0 : FIRST_BACK_ROW);
                 cursor.index = 0;
                 cursor.visible = 1;
                 cursor.unk15 = 0;
                 self->cursor.raw = cursor.raw;
                 return 1;
             }
-        } else if (dx < 164) {
+        } else if (dx < SLOTS_WIDTH + SIDE_WIDTH) {
             Ov002Cursor cursor;
-            dy = y - 105;
-            if (dx % 28 == 0 || dy % 29 == 0) {
+
+            dy = y - FIRST_ROW_Y;
+            if (dx % SLOT_WIDTH == 0 || dy % SLOT_HEIGHT == 0) {
                 return 0;
             }
-            if (dy >= 0 && dy < 58) {
+            if (dy >= 0 && dy < 2 * SLOT_HEIGHT) {
                 cursor.player = side;
-                cursor.area = dy < 29 ? GRAVE : DECK;
+                cursor.area = dy < SLOT_HEIGHT ? GRAVE : DECK;
                 cursor.index = 0;
                 cursor.visible = 1;
                 cursor.unk15 = 0;
@@ -91,11 +101,12 @@ int Ov002_SelectBoardByTouch(Ov002BoardMarkers *self, int x, int y) {
             }
         } else if (dx < 187) {
             Ov002Cursor cursor;
-            dy = y - 105;
-            if (dx == 164 || dy % 29 == 0) {
+
+            dy = y - FIRST_ROW_Y;
+            if (dx == SLOTS_WIDTH + SIDE_WIDTH || dy % SLOT_HEIGHT == 0) {
                 return 0;
             }
-            if (dy >= 0 && dy < 29) {
+            if (dy >= 0 && dy < SLOT_HEIGHT) {
                 cursor.player = side;
                 cursor.area = REMOVED;
                 cursor.index = 0;

@@ -5,10 +5,10 @@ extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForOtherGraveSkullServants(int player, int unused, int category) {
     int side = player & 1;
     unsigned int i = 0;
-    unsigned int count = data_ov002_022cf16c.players[side].graveCount;
+    unsigned int count = gOv002_Duel.players[side].graveCount;
     if (i < count) {
         Ov002CardWord *row;
-        row = data_ov002_022cf16c.players[side].grave;
+        row = gOv002_Duel.players[side].grave;
         do {
             if ((row->id == 0xfbe || row->id == 0x18c5) &&
                 category != row->index * 2 + row->player) {
@@ -16,6 +16,6 @@ void Ov002_ListCardsForOtherGraveSkullServants(int player, int unused, int categ
             }
             i++;
             row++;
-        } while (i < data_ov002_022cf16c.players[side].graveCount);
+        } while (i < gOv002_Duel.players[side].graveCount);
     }
 }

@@ -9,7 +9,7 @@
 
 extern char *WmGetCommandBuffer4Arm7(void);
 extern void func_02094688(const void *src, void *dst, unsigned int size);
-extern int data_021a8d30;
+extern int gWmCommandBufferQueue;
 
 int WMi_SendCommandDirect(const void *command, int size) {
     char *result = WmGetCommandBuffer4Arm7();
@@ -22,7 +22,7 @@ int WMi_SendCommandDirect(const void *command, int size) {
     func_02094688(command, result, size);
     DC_StoreRange(result, size);
     r = PXI_SendWordByFifo(0xa, (int)result, 0);
-    OS_SendMessage(&data_021a8d30, result, 1);
+    OS_SendMessage(&gWmCommandBufferQueue, result, 1);
 
     return (r < 0) ? 8 : 2;
 }

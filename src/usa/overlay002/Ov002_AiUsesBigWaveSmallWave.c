@@ -1,8 +1,8 @@
 #include "../game/ov002_ai.h"
 
-extern s32 Ov002_AiCompareBoards(u32 player);
+extern s32 Ov002_AiCompareBoards(int player);
 extern s32 Ov002_CountFittingSlots(Ov002Effect *effect);
-extern s32 Ov002_CountListableCards(u32 player, u16 card, s32 filter);
+extern s32 Ov002_CountListableCards(int player, int card, s32 filter);
 
 s32 Ov002_AiUsesBigWaveSmallWave(Ov002Effect *effect) {
     s32 targets;

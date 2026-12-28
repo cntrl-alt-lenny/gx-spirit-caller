@@ -3,7 +3,7 @@
 
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Card_IsFusion(int id);
-extern int func_0202ed04(int card);
+extern int Card_IsInNeosGroup(int card);
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 
 int func_ov002_02263c64(int turnPlayer, int effectValue) {
@@ -17,7 +17,7 @@ int func_ov002_02263c64(int turnPlayer, int effectValue) {
         Ov002Slot *slots = base->slots;
         card = slots[slot].card.id;
         int id = Ov002_GetSlotCardId(player, slot);
-        if (Card_IsFusion(card) && func_0202ed04(id)) {
+        if (Card_IsFusion(card) && Card_IsInNeosGroup(id)) {
             unsigned flags = base->slots[slot].flags;
             unsigned faceUp = base->slots[slot].faceUp;
             faceUp &= ~((flags >> 6) & 1);

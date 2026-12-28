@@ -2,9 +2,9 @@
 
 /* Returns 0 when the card has no model. */
 CardMonster *Ov006_FindCardModel(ModelView *view, int card) {
-    CardMonster *monster = data_020c95b4;
+    CardMonster *monster = gCardModels;
 
-    card = func_0202bc5c(card);
+    card = Card_GetMonsterVisualId(card);
     while (monster->id >= 0) {
         if (monster->id == card) {
             return monster;

@@ -5,10 +5,11 @@ struct F0220d5f4_F2 {
 };
 struct F0220d5f4_Self { unsigned short f0; struct F0220d5f4_F2 f2; };
 
-extern int Ov002_SlotHasEffect(unsigned int player, unsigned int slot, unsigned short effectId);
-extern int Ov002_CanActivateExtraAttack(struct F0220d5f4_Self *effect, int context);
+extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
+struct Ov002Effect;
+extern int Ov002_CanActivateExtraAttack(struct F0220d5f4_Self *effect, struct Ov002Effect *context);
 
-int Ov002_CanActivateExtraAttackWithSlotMark(struct F0220d5f4_Self *self, int arg1) {
+int Ov002_CanActivateExtraAttackWithSlotMark(struct F0220d5f4_Self *self, struct Ov002Effect *arg1) {
     if (Ov002_SlotHasEffect(self->f2.bit0, self->f2.multi5, self->f0) == 0) return 0;
     return Ov002_CanActivateExtraAttack(self, arg1);
 }

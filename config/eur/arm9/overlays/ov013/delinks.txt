@@ -11,7 +11,7 @@ src/overlay013/Ov013_InitAcademy.c:
     complete
     .text start:0x021c9d74 end:0x021c9ff8
 
-src/overlay013/func_ov013_021c9ff8.c:
+src/overlay013/Ov013_FreeOptionalWorkBlock.c:
     complete
     .text start:0x021c9ff8 end:0x021ca024
 
@@ -64,11 +64,11 @@ src/overlay013/Ov013_RunAcademyScene.c:
     complete
     .text start:0x021cb700 end:0x021cb750
 
-src/overlay013/data_ov013_021cb750.c:
+src/overlay013/gOv013_AcademyFiles.c:
     complete
     .rodata start:0x021cb750 end:0x021cb7b4
 
-src/overlay013/data_ov013_021cb7b4.c:
+src/overlay013/gOv013_RoomMenus.c:
     complete
     .rodata start:0x021cb7b4 end:0x021cb91c
 

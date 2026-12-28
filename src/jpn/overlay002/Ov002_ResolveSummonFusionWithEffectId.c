@@ -1,8 +1,8 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_CountFreeMonsterZones(int);
+extern int Ov002_CountFreeMonsterZones(int arg0);
 extern int Ov002_CountTributableMonstersExcept(int self, int excludeKey);
-extern int Ov002_CanSpecialSummon(int);
+extern int Ov002_CanSpecialSummon(int a);
 extern void Ov002_RequestTributeChoice(int player, unsigned short excludedLocation, int options);
 extern void func_ov002_0227acc8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 

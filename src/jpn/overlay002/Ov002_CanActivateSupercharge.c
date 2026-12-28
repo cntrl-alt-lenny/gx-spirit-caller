@@ -12,7 +12,7 @@ typedef struct {
 
 extern u32 gOv002_Battle;
 
-extern int Ov002_CountMonsters(int side);
+extern int Ov002_CountMonsters(int player);
 extern int Ov002_CountFittingSlots(S *effect);
 
 int Ov002_CanActivateSupercharge(S *p) {
@@ -22,7 +22,7 @@ int Ov002_CanActivateSupercharge(S *p) {
         return 0;
     if (gOv002_Battle != 1 - p->side)
         return 0;
-    if (data_ov002_022cf08c.players[p->side & 1].deckCount < 2)
+    if (gOv002_Duel.players[p->side & 1].deckCount < 2)
         return 0;
     if (Ov002_CountMonsters(p->side) != 0) {
         int a = Ov002_CountMonsters(p->side);

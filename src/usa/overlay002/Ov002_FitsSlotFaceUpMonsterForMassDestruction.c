@@ -1,16 +1,27 @@
 #include "../game/ov002_effect_steps.h"
 
+enum {
+    TYPE_FIEND = 3,
+    TYPE_ROCK = 6,
+    TYPE_MACHINE = 7,
+    TYPE_FISH = 8,
+    TYPE_INSECT = 10,
+    TYPE_WARRIOR = 15,
+    TYPE_SPELLCASTER = 18
+};
+
 extern int Ov002_GetSlotLevel(int player, int slot);
-extern int Ov002_GetSlotAttribute(int, int);
+extern int Ov002_GetSlotAttribute(int player, int slot);
 extern int Ov002_CountOccupiedAttachments(int player, int targetSlot);
-extern int Ov002_GetSlotDefense(int, int);
+extern int Ov002_GetSlotDefense(int player, int slot);
 extern int Card_IsOjama(int id);
-extern int Ov002_SlotHasAttribute(int, int, int bit);
+extern int Ov002_SlotHasAttribute(int player, int slot, int attribute);
 extern unsigned int Card_GetAttribute(int id);
 
+/* A face-up monster that the effect can destroy and that belongs to the kind this card destroys. */
 int Ov002_FitsSlotFaceUpMonsterForMassDestruction(Ov002Effect *effect, int player, int slot) {
     int type;
-    unsigned short id;
+    u16 id;
 
     if (slot >= MONSTER_SLOTS) {
         return 0;
@@ -21,7 +32,7 @@ int Ov002_FitsSlotFaceUpMonsterForMassDestruction(Ov002Effect *effect, int playe
     if (SLOT(player, slot).faceUp == 0) {
         return 0;
     }
-    if (func_ov002_021c1d64(effect, player, slot) != 0) {
+    if (Ov002_IsSlotUnaffectedByEffect(effect, player, slot) != 0) {
         return 0;
     }
     if (func_ov002_021c1fa4(effect, player, slot, 0) == 0) {
@@ -36,33 +47,33 @@ int Ov002_FitsSlotFaceUpMonsterForMassDestruction(Ov002Effect *effect, int playe
     case REALLY_ETERNAL_REST:
         return Ov002_CountOccupiedAttachments(player, slot) > 0;
     case BURST_BREATH:
-        return Ov002_GetSlotDefense(player, slot) <= * (unsigned short *)((char *)effect + 8);
+        return Ov002_GetSlotDefense(player, slot) <= effect->targets[0];
     case WARRIOR_ELIMINATION:
-        return type == 15;
+        return type == TYPE_WARRIOR;
     case ACID_RAIN:
-        return type == 7;
+        return type == TYPE_MACHINE;
     case ERADICATING_AEROSOL:
-        return type == 10;
+        return type == TYPE_INSECT;
     case BREATH_OF_LIGHT:
-        return type == 6;
+        return type == TYPE_ROCK;
     case ETERNAL_DRAUGHT:
-        return type == 8;
+        return type == TYPE_FISH;
     case LAST_DAY_OF_WITCH:
-        return type == 18;
+        return type == TYPE_SPELLCASTER;
     case EXILE_OF_THE_WICKED:
-        return type == 3;
+        return type == TYPE_FIEND;
     case TRIBE_INFECTING_VIRUS:
+        /* The declared type. */
         return type == effect->targets[0];
     case OJAMUSCLE:
         if (Card_IsOjama(Ov002_GetSlotCardId(player, slot)) != 0) {
-            if ((unsigned short)((unsigned char)player | ((unsigned char)slot <<
-                    8)) != Ov002_GetTargetSlot(effect, 0)) {
+            if ((u16)((u8)player | ((u8)slot << 8)) != Ov002_GetTargetSlot(effect, 0)) {
                 return 1;
             }
         }
         return 0;
     case WEED_OUT:
-        if (SLOT(player, slot).value != 0) {
+        if (SLOT(player, slot).battlePosition != 0) {
             return 0;
         }
         return Ov002_GetSlotLevel(player, slot) == 3;
@@ -74,8 +85,9 @@ int Ov002_FitsSlotFaceUpMonsterForMassDestruction(Ov002Effect *effect, int playe
     case 0x1b48:
     case 0x1b49:
     case 0x1b4a: {
-        int value = Ov002_GetSlotAttribute(player, slot);
-        return value != Card_GetAttribute(id);
+        /* Every attribute but that of the card itself. */
+        int attribute = Ov002_GetSlotAttribute(player, slot);
+        return attribute != Card_GetAttribute(id);
     }
     }
     return 0;

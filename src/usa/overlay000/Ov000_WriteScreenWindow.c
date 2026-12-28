@@ -3,7 +3,7 @@
 #define WINDOW_EDGES(first, last) ((((first) << 8) & 0xff00) | ((last) & 0xff))
 
 void Ov000_WriteScreenWindow(int screen, int window, int inside, int outside) {
-    ScreenRect rect = data_ov000_021c7460[screen].windows[window].rect;
+    ScreenRect rect = gOv000_ScreenWindows[screen].windows[window].rect;
 
     switch (screen) {
     case 0:

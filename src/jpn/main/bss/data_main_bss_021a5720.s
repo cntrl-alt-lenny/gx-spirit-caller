@@ -5,12 +5,12 @@
         .global gSndArcCurrent
 gSndArcCurrent:
         .space 0x4
-        .global data_021a5724
-data_021a5724:
+        .global gSndArcWaveArcHeader
+gSndArcWaveArcHeader:
         .space 0x3c
         .global data_021a5760
 data_021a5760:
         .space 0x4
-        .global data_021a5764
-data_021a5764:
+        .global gSndStreamFreeCommandBuffers
+gSndStreamFreeCommandBuffers:
         .space 0x4d4

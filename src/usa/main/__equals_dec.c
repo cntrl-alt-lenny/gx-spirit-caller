@@ -1,16 +1,9 @@
-typedef unsigned char u8;
-typedef short s16;
-struct BaseTen {
-    u8 negative;
-    u8 unk01;
-    s16 power10;
-    u8 used;
-    u8 digitBytes[32];
-};
+/* Whether two numbers have the same magnitude; the signs are not compared. */
+#include "game/base_ten.h"
 
-int __equals_dec(struct BaseTen *left, struct BaseTen *right) {
+int __equals_dec(const BaseTen *left, const BaseTen *right) {
     int i;
-    int n;
+    int shared;
 
     if (left->digitBytes[0] == 0) {
         return right->digitBytes[0] == 0;
@@ -19,20 +12,21 @@ int __equals_dec(struct BaseTen *left, struct BaseTen *right) {
         return left->digitBytes[0] == 0;
     }
     if (left->power10 == right->power10) {
-        n = left->used;
+        shared = left->used;
         i = 0;
-        if (n > right->used) {
-            n = right->used;
+        if (shared > right->used) {
+            shared = right->used;
         }
-        for (; i < n; i++) {
+        for (; i < shared; i++) {
             if (left->digitBytes[i] != right->digitBytes[i]) {
                 return 0;
             }
         }
-        if (n == left->used) {
+        /* The rest of the longer one must be zeros. */
+        if (shared == left->used) {
             left = right;
         }
-        for (; i < ((volatile struct BaseTen *)left)->used; i++) {
+        for (; i < left->used; i++) {
             if (left->digitBytes[i] != 0) {
                 return 0;
             }

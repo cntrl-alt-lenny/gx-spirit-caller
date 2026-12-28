@@ -2,12 +2,12 @@
 
 #include <nnsys/fnd_heap.h>
 
-extern int func_0207d21c(void *block);      /* allocation group */
+extern unsigned int Heap_GetBlockGroup(void *block);      /* allocation group */
 
 void Memory_FreeIfGroup(void *block, void *heap, int group) {
-    if (group != func_0207d21c(block)) {
+    if (group != Heap_GetBlockGroup(block)) {
         return;
     }
-    data_02104e3c.blocks--;
+    gMemoryState.blocks--;
     NNS_FndFreeToExpHeap(heap, block);
 }

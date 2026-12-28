@@ -7,7 +7,7 @@
 
 typedef long long s64;
 #define FX_MUL(a, b) ((int)(((s64)(a) * (b) + 0x800) >> 12))
-extern int func_0208bfa8(int numerator, int denominator);         /* a / b with 12 fraction bits */
+extern int Fx_Divide(int numerator, int denominator);         /* a / b with 12 fraction bits */
 extern int FX_Sqrt(int value);
 extern short FX_Atan2(int y, int x);            /* radians, 12 fraction bits */
 #define RADIANS_TO_ANGLE(r) ((short)(((s64)(r) * 0x28be60db9391LL + 0x80000000000LL) >> 44))
@@ -54,7 +54,7 @@ typedef struct ListedBlock {
 extern ListedBlock *gOv000_BlockList;
 
 /* Something with a path; only overlay 12 has one, and never uses it. */
-typedef struct {
+typedef struct PathOwner {
     int unk00;
     char pad04[0x40];
     u32 : 31, unk44_31 : 1;
@@ -124,7 +124,7 @@ extern Fade gOv000_Fade;
 extern struct {
     ScreenWindow windows[2];
     int unk18[5];
-} data_ov000_021c7540[2];
+} gOv000_ScreenWindows[2];
 extern void Ov000_WriteScreenWindow(int screen, int window, int inside, int outside);
 extern void Ov000_WriteWindowMode(int screen, int mode);
 extern void Ov000_StopBrightnessEffect(int screen);
@@ -235,7 +235,7 @@ typedef struct {
     u32 size;
     void *colours;
 } PaletteData;
-typedef struct {
+typedef struct Portrait {
     AnimationBank *animations;
     CellBank *cells;
     CellAnimation *sprites[EXPRESSIONS * PARTS];            /* 0x08 */
@@ -393,7 +393,7 @@ extern CommandName gOv000_CommandNames[COMMANDS];
 extern struct {
     int argumentCount;
     char pad04[256];
-} data_ov000_021b6ac4[];            /* gOv000_CommandNames[0].argumentCount */
+} gOv000_CommandNames_ArgumentCount[];            /* gOv000_CommandNames[0].argumentCount */
 extern int (*gOv000_Commands[COMMANDS])(int *args);
 
 extern void *Ov000_GetScript(void);
@@ -447,17 +447,17 @@ extern char gOv000_PackedTextsFormat[];
 /* The tags of Ov000_FillInNames */
 extern char gOv000_PlayerNameTag[], gOv000_OwnCardTag[], gOv000_YourCardTag[];
 extern char gOv000_YourPackTag[];
-extern char data_02105989[];                    /* gSave.name */
+extern char gSave_Name[];                    /* gSave.name */
 extern char *Card_GetName(int id);           /* its name */
 extern void PackText_LoadNames(int language);        /* loads the names of the packs */
 extern void PackText_Free(void);                /* frees them */
 extern char *PackText_GetName(int index);           /* and gives one */
 extern char *Duelist_GetShortName(int duelist);
 extern void PackText_SetWork(void *files);      /* of the names of the packs */
-extern const char *const data_020be77c[];       /* "JPN", "ENG", ... by language, for the paths */
+extern const char *const gLanguageSuffixes[];       /* "JPN", "ENG", ... by language, for the paths */
 
 /* What the commands use of main and of the map, overlay 11 */
-extern int data_02105884[];                     /* numbers for the scripts, in the saved game */
+extern int gSave_ScriptFlags[];                     /* numbers for the scripts, in the saved game */
 extern int SysWork_GetTimeSlot(void);                 /* the time of the day in 16 steps */
 extern void SysWork_SetTimeSlot(int slot);            /* sets it */
 extern void SysWork_AddTime(int ticks);          /* lets time pass, to the end of the day at most */
@@ -527,8 +527,8 @@ extern u16 gOv000_ShiftedColours[256];              /* and as they are shown */
 extern char *GraphicsFile_FindBlock(void *file, u32 tag);
 extern int File_Exists(const char *path);         /* is there such a file? */
 extern u32 SysWork_GetBackgroundVariant(void);
-extern void func_0208f368(void);                    /* before and after the extended palettes of */
-extern void func_0208f2a8(void);                    /* the sub engine's layers are loaded */
+extern void Vram_BeginSubBgPaletteLoad(void);                    /* before and after the extended palettes of */
+extern void Vram_EndSubBgPaletteLoad(void);                    /* the sub engine's layers are loaded */
 
 /* Colours with 5 bits for red, green and blue, and with components from 0 to FX(255) */
 static inline void SplitColour(u16 colour, int *r, int *g, int *b) {
@@ -667,16 +667,16 @@ typedef struct {
 } Story;                            /* 0x2b4 bytes */
 extern Story gOv000_Story;
 /* Parts of it that have a label of their own */
-extern Background data_ov000_021c7594;
-extern StoryWindow data_ov000_021c75c4;
-extern CellBank *data_ov000_021c75c8;               /* window.iconCells */
-extern CellAnimation *data_ov000_021c75cc[ICONS];           /* window.icons */
-extern CellAnimation *data_ov000_021c7604[2];       /* window.cursors */
-extern CellAnimation *data_ov000_021c760c[WINDOW_BUTTONS];      /* window.buttons */
-extern Label data_ov000_021c763c;                   /* window.label */
-extern char data_ov000_021c7660[];                  /* window.choicesCopy */
-extern Ov000Button data_ov000_021c7718[BACK_BUTTONS];       /* window.backButton */
-extern TextState data_ov000_021c7770;               /* window.textState */
+extern Background gOv000_Story_Background;
+extern StoryWindow gOv000_Story_Window;
+extern CellBank *gOv000_Story_IconCells;               /* window.iconCells */
+extern CellAnimation *gOv000_Story_Icons[ICONS];           /* window.icons */
+extern CellAnimation *gOv000_Story_Cursors[2];       /* window.cursors */
+extern CellAnimation *gOv000_WindowButtons[WINDOW_BUTTONS];      /* window.buttons */
+extern Label gOv000_Story_WindowLabel;                   /* window.label */
+extern char gOv000_Story_ChoicesCopy[];                  /* window.choicesCopy */
+extern Ov000Button gOv000_BackButtons[BACK_BUTTONS];       /* window.backButton */
+extern TextState gOv000_Story_TextState;               /* window.textState */
 /* Where the letters are in the layer when textTiles is 0 */
 #define NAME_TILES 0x20
 #define TEXT_TILES 0x4a0

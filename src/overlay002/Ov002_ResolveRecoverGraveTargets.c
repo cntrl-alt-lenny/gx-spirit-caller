@@ -1,9 +1,9 @@
 #include "game/ov002_effect_steps.h"
 
-extern void func_ov002_021e2b3c(void);
-extern void func_ov002_021e2c5c(void);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
 extern int Ov002_FindInGrave(int player, int copy);
-extern int func_ov002_021d7d0c(Ov002Effect *self, int player, int *card);
+extern int Ov002_ReturnGraveCardToHandOrExtra(Ov002Effect *effect, u32 player, Ov002CardWord *card);
 
 /* Recover the last remaining target first. The copy may have left the Graveyard. */
 int Ov002_ResolveRecoverGraveTargets(Ov002Effect *effect) {
@@ -11,19 +11,19 @@ int Ov002_ResolveRecoverGraveTargets(Ov002Effect *effect) {
 
     switch (EFFECTS.resolveResult) {
     case RESOLVE_BEGIN:
-        func_ov002_021e2b3c();
+        Ov002_BeginEventGroup();
     case 0x7f:
         if (effect->targetCount != 0) {
             copyOrIndex = Ov002_GetTargetCopy(effect, effect->targetCount - 1);
             copyOrIndex = Ov002_FindInGrave(effect->player, copyOrIndex);
             if (copyOrIndex >= 0) {
-                func_ov002_021d7d0c(effect, effect->player, (int *)&DUEL.players[effect->player &
-                        1].grave[copyOrIndex]);
+                Ov002_ReturnGraveCardToHandOrExtra(effect, effect->player,
+                        &DUEL.players[effect->player & 1].grave[copyOrIndex]);
             }
             effect->targetCount = (unsigned short)(effect->targetCount + 0xffff);
             return 0x7f;
         }
-        func_ov002_021e2c5c();
+        Ov002_EndEventGroup();
     }
     return 0;
 }

@@ -6,16 +6,16 @@ typedef struct {
     int             flag;        /* +0xc */
 } ctx_020a6b54_t;
 
-extern ctx_020a6b54_t data_021a9f30;
+extern ctx_020a6b54_t gExitState;
 extern void __destroy_global_chain(void);
-extern void __exit(void *p);
+extern void __exit(int p);
 
-void exit(void *arg) {
-    if (data_021a9f30.flag == 0) {
+void exit(int arg) {
+    if (gExitState.flag == 0) {
         __destroy_global_chain();
-        if (data_021a9f30.fn != 0) {
-            data_021a9f30.fn();
-            data_021a9f30.fn = 0;
+        if (gExitState.fn != 0) {
+            gExitState.fn();
+            gExitState.fn = 0;
         }
     }
     __exit(arg);

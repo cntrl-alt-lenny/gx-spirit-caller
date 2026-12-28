@@ -9,15 +9,15 @@ typedef struct {
     short duration;
     short elapsed;
 } FadeState;
-FadeState data_02186978 = { 0 };
+FadeState gObject3dFade = { 0 };
 extern float _fflt(int x);
 extern float _fdiv(float a, float b);
 extern float _fmul(float a, float b);
 extern int _ffix(float x);
-extern void func_0208e2f4(volatile u16 *ptr, fx32 a, fx32 brightness);
+extern void G2x_SetPlaneBrightness(volatile u16 *ptr, fx32 a, fx32 brightness);
 
 void Object3d_UpdateFade(void) {
-    FadeState *fade = &data_02186978;
+    FadeState *fade = &gObject3dFade;
     int duration;
     int start;
     float ratio;
@@ -35,5 +35,5 @@ void Object3d_UpdateFade(void) {
         start = fade->start;
         fade->value = start + _ffix(_fmul(ratio, _fflt(fade->end - start)));
     }
-    func_0208e2f4((volatile unsigned short *)0x4000050, 3, fade->value);
+    G2x_SetPlaneBrightness((volatile unsigned short *)0x4000050, 3, fade->value);
 }

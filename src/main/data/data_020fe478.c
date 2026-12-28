@@ -6,6 +6,6 @@
  * No outgoing relocs in this span (plain text, not pointers) -- relocs.txt
  * cross-checked over 0x020fe478-0x020fe480.
  * Not const: ground truth section is .data (delinks.txt); matches this
- * wave's canonical non-const char[] convention (data_ov008_021b275c.c).
+ * wave's canonical non-const char[] convention (gOv008_CardPicturePathFormat.c).
  */
 char data_020fe478[8] = "1A1iB2";

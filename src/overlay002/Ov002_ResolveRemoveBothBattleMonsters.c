@@ -1,8 +1,8 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_battle.h"
 
-extern int Ov002_QueueRemoveFromPlayInBattleBuffer(Ov002Effect *card, int idx, int flags);
-extern int Ov002_RemoveSlotFromPlay(int, int, int, int);
+extern int Ov002_QueueRemoveFromPlayInBattleBuffer(Ov002Effect *effect, int combatant, int flags);
+extern int Ov002_RemoveSlotFromPlay(Ov002Effect *effect, int player, int slot, int flags);
 
 int Ov002_ResolveRemoveBothBattleMonsters(Ov002Effect *effect) {
     int i;
@@ -16,7 +16,7 @@ int Ov002_ResolveRemoveBothBattleMonsters(Ov002Effect *effect) {
             int pos = p->slot;
             Ov002Slot *obj = &SLOT(side, pos);
             if (p->packed == COPY(obj->card)) {
-                Ov002_RemoveSlotFromPlay((int)effect, side, pos, 0);
+                Ov002_RemoveSlotFromPlay(effect, side, pos, 0);
             }
         }
     }

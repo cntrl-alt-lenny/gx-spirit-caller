@@ -74,7 +74,7 @@ extern int Script_QueueBackgroundLoad(Obj *object);
 extern int Script_UpdateBackgroundPlanes(Obj *p);
 extern int Script_SetBackgroundPriority(Obj *o);
 extern int GraphicsLoad_Init(Sub *load);
-extern unsigned int func_0208cc08(void);
+extern unsigned int Vram_GetBgExtPaletteBanks(void);
 #define REG16(addr) (*(u16 *)(addr))
 
 static inline void SetBG0Control(ScreenSize size, ColorMode color, ScreenBase scr, CharBase chr,
@@ -142,11 +142,11 @@ int Script_ResetBackground(Obj *object, Request *r) {
     switch (object->kind) {
     case 0:
         SetBG0Control((ScreenSize) r->screenSize, (ColorMode) r->colorMode, SCR_BASE_0000,
-            (CharBase)(bank + 1), func_0208cc08() == 0x20 ? EXT_PLTT_01 : EXT_PLTT_23);
+            (CharBase)(bank + 1), Vram_GetBgExtPaletteBanks() == 0x20 ? EXT_PLTT_01 : EXT_PLTT_23);
         break;
     case 1:
         SetBG1Control((ScreenSize) r->screenSize, (ColorMode) r->colorMode, SCR_BASE_1000,
-            (CharBase)(bank + 1), func_0208cc08() == 0x20 ? EXT_PLTT_01 : EXT_PLTT_23);
+            (CharBase)(bank + 1), Vram_GetBgExtPaletteBanks() == 0x20 ? EXT_PLTT_01 : EXT_PLTT_23);
         break;
     case 2:
         SetBG2Control((ScreenSize) r->screenSize, (ColorMode) r->colorMode, SCR_BASE_2000,
@@ -185,11 +185,11 @@ int Script_ResetBackground(Obj *object, Request *r) {
     switch (object->kind) {
     case 0:
         object->sub.mode = 0;
-        object->sub.color = func_0208cc08() == 0x20 ? 0 : 2;
+        object->sub.color = Vram_GetBgExtPaletteBanks() == 0x20 ? 0 : 2;
         break;
     case 1:
         object->sub.mode = 1;
-        object->sub.color = func_0208cc08() == 0x20 ? 1 : 3;
+        object->sub.color = Vram_GetBgExtPaletteBanks() == 0x20 ? 1 : 3;
         break;
     case 2:
         object->sub.mode = 2;

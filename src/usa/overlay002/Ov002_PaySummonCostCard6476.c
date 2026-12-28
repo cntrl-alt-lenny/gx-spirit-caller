@@ -1,10 +1,10 @@
 #include "../game/ov002_summon.h"
 
-extern char data_ov002_022cf098[];
+extern char gOv002_HandCounts[];
 enum { ASK_ONE = 10, DISCARD_REST = 15 };
 
 extern int Ov002_ChooseSummonTributes(void);
-extern void func_ov002_021d792c(int player, int match);
+extern void Ov002_DiscardHandCardAsCost(int player, int match);
 
 /* After the tribute, discard one card per call, keeping the copy being summoned. */
 int Ov002_PaySummonCostCard6476(void) {
@@ -32,7 +32,7 @@ chooseTribute: {
 discardRest: {
     u32 player = SUMMON.player;
     int playerOffset = (player & 1) * sizeof(Ov002Player);
-    if (*(u32 *)(data_ov002_022cf098 + playerOffset) <= 1) {
+    if (*(u32 *)(gOv002_HandCounts + playerOffset) <= 1) {
         goto done;
     }
     {
@@ -40,7 +40,7 @@ discardRest: {
         u32 copyIndex = (u32)(firstWord << 2) >> 24;
         u32 owner = (u32)(firstWord << 18) >> 31;
         u32 firstCopy = owner + (copyIndex << 1);
-        func_ov002_021d792c((int)player, (firstCopy == SUMMON.copy) ? 1 : 0);
+        Ov002_DiscardHandCardAsCost((int)player, (firstCopy == SUMMON.copy) ? 1 : 0);
     }
     return 0;
 }

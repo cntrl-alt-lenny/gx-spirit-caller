@@ -1,46 +1,57 @@
-#include "game/ov002_areas.h"
+#include "../game/ov002_effect_steps.h"
 
-struct Slot { unsigned id:13; unsigned side:1; unsigned pad:8; unsigned index:8; unsigned rest:2; };
-struct Entry { unsigned index:9; unsigned player:1; unsigned rest:22; };
-extern char data_ov002_022cf08c;
-extern char data_ov002_022ce1a8[];
-extern struct Entry data_ov002_022ce7a4[];
+/* The details of event 25, as Ov002_QueueDrawCards records them. */
+typedef struct {
+    u32 copy : 9;
+    u32 player : 1;
+    u32 hasReason : 1;
+    u32 : 21;
+} DrawEvent;
+
+extern DrawEvent gOv002_Chain_EventDetails[];
 extern int Card_IsMonster(int id);
-extern int func_ov002_021ca360(int arg0, int arg1);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
-void Ov002_ListCardsForDestinyHeroDasher(int playerArg, int unused, int idxArg) {
-    unsigned player = playerArg;
-    unsigned idx = idxArg;
-    struct Slot *slots;
+extern int Ov002_CanSpecialSummonCard(int player, int cardId);
+
+/* The hand card at index filter, if it is a monster that can be Special Summoned and one of the
+ * collected draw events (25) names its copy. */
+void Ov002_ListCardsForDestinyHeroDasher(int player, int unusedCard, int filter) {
+    unsigned int side = player;
+    unsigned int index = filter;
+    Ov002CardWord *hand;
     int id;
-    int base;
-    unsigned i;
-    char *p;
-    struct Entry *entry;
-    unsigned count;
-    int key;
-    unused = player & 1;
-    unused *= 0x868;
-    base = (int)&data_ov002_022cf08c;
-    unused += base;
-    slots = (struct Slot *)(unused + 0x120);
-    id = slots[idx].id;
-    if (Card_IsMonster(id) == 0) return;
-    if (func_ov002_021ca360(player, id) == 0) return;
-    key = slots[idx].index * 2 + slots[idx].side;
-    p = data_ov002_022ce1a8;
-    count = *(unsigned *)(p + 0x5d4);
+    unsigned int i;
+    u8 *cursor;
+    DrawEvent *event;
+    unsigned int count;
+    int copy;
+    int offset;
+
+    offset = (side & 1) * (int)sizeof(Ov002Player);
+    hand = (Ov002CardWord *)(offset + (int)&DUEL);
+    hand = (Ov002CardWord *)((char *)hand + 0x120);
+    id = hand[index].id;
+    if (Card_IsMonster(id) == 0) {
+        return;
+    }
+    if (Ov002_CanSpecialSummonCard(side, id) == 0) {
+        return;
+    }
+    copy = COPY(hand[index]);
+    cursor = (u8 *)&EFFECTS;
+    count = EFFECTS.eventCount;
     i = 0;
     if (i < count) {
-        entry = data_ov002_022ce7a4;
+        event = gOv002_Chain_EventDetails;
         do {
-            if (*(unsigned char *)(p + 0x5dc) == 0x19 && player == entry->player && key == entry->index) {
-                Ov002_AddToCardList(player, HAND, idx);
+            /* cursor moves a byte at a time, so this reads events[i]. */
+            if (((Ov002Chain *)cursor)->events[0] == 0x19 && side == event->player &&
+                    copy == event->copy) {
+                Ov002_AddToCardList(side, HAND, index);
                 break;
             }
             i++;
-            p++;
-            entry++;
+            cursor++;
+            event++;
         } while (i < count);
     }
 }

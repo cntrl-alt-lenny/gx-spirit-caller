@@ -1,34 +1,24 @@
 #include "game/ov002_ai.h"
 
-enum { SLOTS_OFFSET = 0x30, POSITION_OFFSET = 0x36 };
+extern void Ov002_AiGetMonsterStats(int player, int slot, int *stats);
 
-extern void Ov002_AiGetMonsterStats(int player, int slot, void *stats);
-
+/* The highest of the player's monsters: ATK in attack position, DEF in defence position. */
 int Ov002_AiGetHighestPositionStat(int player) {
-    int i;
-    char *cursor;
-    char *row;
+    int slot;
+    int stat;
     int highest;
     int stats[AI_STAT_WORDS];
 
-    row = (char *)&DUEL + (player & 1) * sizeof(Ov002Player);
     highest = 0;
-    i = 0;
-    cursor = row + SLOTS_OFFSET;
-    for (; i < MONSTER_SLOTS; i++, cursor += sizeof(Ov002Slot), row += sizeof(Ov002Slot)) {
-        int id = ((Ov002Slot *)cursor)->card.id;
-        if (id != 0) {
-            Ov002_AiGetMonsterStats(player, i, stats);
-            if (*(unsigned short *)(row + POSITION_OFFSET) != 0) {
-                int stat = stats[AI_STAT_DEFENCE];
-                if (highest <= stat) {
-                    highest = stat;
-                }
+    for (slot = 0; slot < MONSTER_SLOTS; slot++) {
+        if (SLOT(player, slot).card.id != 0) {
+            Ov002_AiGetMonsterStats(player, slot, stats);
+            if (SLOT(player, slot).battlePosition != 0) {
+                stat = stats[AI_STAT_DEFENCE];
+                highest = highest > stat ? highest : stat;
             } else {
-                int stat = stats[AI_STAT_ATTACK];
-                if (highest <= stat) {
-                    highest = stat;
-                }
+                stat = stats[AI_STAT_ATTACK];
+                highest = highest > stat ? highest : stat;
             }
         }
     }

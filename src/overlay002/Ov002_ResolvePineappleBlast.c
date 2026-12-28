@@ -1,44 +1,29 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_chain.h"
 
-typedef short s16;
+extern int Ov002_CountMonsters(int player);
+extern int Ov002_DestroySlot(Ov002Effect *effect, int player, int slot);
+extern int Ov002_FitsSlotDestroyOpposingMonsters(Ov002Effect *effect, int player, int slot);
+extern int Ov002_CountSlotsWhere(void *effect, Ov002SlotTest test);
+extern void Ov002_RequestChooseEffectTarget(int player, int effectId, int value);
 
-typedef struct {
-    u16 id;
-    u16 b : 1;
-    u16 rest : 15;
-} Unit;
-
-typedef struct {
-    char pad[0x5a8];
-    s32 state;
-} State;
-
-extern State data_ov002_022ce288;
-
-extern s32 Ov002_CountMonsters(s32 a);
-extern int Ov002_DestroySlot(Unit *u, s32 a, s32 b);
-extern int Ov002_FitsSlotDestroyOpposingMonsters(void *effect, int player, int targetSlot);
-extern int Ov002_CountSlotsWhere(void *effect, int (*test)());
-extern void Ov002_RequestChooseEffectTarget(s32 player, s32 effectId, s32 value);
-
-s32 Ov002_ResolvePineappleBlast(Unit *u)
-{
-    s32 a = Ov002_CountMonsters(1 - u->b);
-    if (a <= Ov002_CountMonsters(u->b)) {
+int Ov002_ResolvePineappleBlast(Ov002Effect *effect) {
+    int count = Ov002_CountMonsters(1 - effect->player);
+    if (count <= Ov002_CountMonsters(effect->player)) {
         return 0;
     }
-    switch (data_ov002_022ce288.state) {
+    switch (EFFECTS.resolveResult) {
     case 0x80:
         return 0x7f;
     case 0x7f:
-        if (Ov002_CountSlotsWhere(u, Ov002_FitsSlotDestroyOpposingMonsters) == 0) {
+        if (Ov002_CountSlotsWhere(effect,
+                (Ov002SlotTest)Ov002_FitsSlotDestroyOpposingMonsters) == 0) {
             return 0;
         }
-        Ov002_RequestChooseEffectTarget(1 - u->b, u->id, 0);
+        Ov002_RequestChooseEffectTarget(1 - effect->player, effect->id, 0);
         return 0x7e;
     case 0x7e: {
-        s32 v = data_ov002_022cf16c.replyValues[0];
-        Ov002_DestroySlot(u, v & 0xff, (v >> 8) & 0xff);
+        int target = DUEL.replyValues[0];
+        Ov002_DestroySlot(effect, target & 0xff, (target >> 8) & 0xff);
         return 0x7f;
     }
     default:

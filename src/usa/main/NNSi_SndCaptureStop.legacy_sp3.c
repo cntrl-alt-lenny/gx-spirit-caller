@@ -10,16 +10,17 @@ struct S {
     int f28;
     int f2c;
 };
-extern struct S data_021a516c;
-extern char data_021a512c[];
-extern void SND_StopTimer(int channels, int capture, int alarms, int d);
-extern void NNS_SndUnlockCapture(int mask);
+extern struct S gNNSi_SndCaptureState;
+extern char gSndCaptureMessageQueue[];
+extern void SND_StopTimer(int channels, int capture, unsigned int alarms, int d);
+extern void NNS_SndUnlockCapture(unsigned int mask);
 extern void NNS_SndUnlockChannel(int a);
 extern void NNS_SndFreeAlarm(int bit);
-extern void SND_SetOutputSelector(int a, int b, int c, int d);
+extern void SND_SetOutputSelector(int leftSource, int rightSource, int channel1NotMixed,
+    int channel3NotMixed);
 
 void NNSi_SndCaptureStop(void) {
-    struct S *s = &data_021a516c;
+    struct S *s = &gNNSi_SndCaptureState;
     int ok;
     int mask;
 
@@ -38,7 +39,7 @@ void NNSi_SndCaptureStop(void) {
 
         SND_FlushCommand(1);
         SND_WaitForCommandProc(t);
-        while (OS_ReceiveMessage(data_021a512c, 0, 0) != 0) {
+        while (OS_ReceiveMessage(gSndCaptureMessageQueue, 0, 0) != 0) {
         }
     }
     if (s->f28 != 0) {

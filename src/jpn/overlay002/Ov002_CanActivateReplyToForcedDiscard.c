@@ -1,26 +1,28 @@
-#include "ov002_core.h"
+#include "../game/ov002_chain.h"
 
-struct SelfB4 {
-    u16 f0;
-    u16 b0 : 1;
-    u16 pad0 : 11;
-    u16 twobit : 2;
-    u16 pad1 : 2;
-    u16 pad2 : 6;
-    u16 field9 : 9;
-    u16 pad3 : 1;
-};
+/* Bits of Ov002_GetDiscardSides, seen from the player of that effect. */
+enum { DISCARDS_OWN_HAND = 1, DISCARDS_OTHER_HAND = 2 };
 
-extern int Ov002_GoesToGrave(int field9);
+extern int Ov002_GoesToGrave(int arg0);
 extern int Card_IsMonster(int id);
-extern int Ov002_GetDiscardSides(struct SelfB4 *other);
+extern int Ov002_GetDiscardSides(Ov002Effect *);
 
-int Ov002_CanActivateReplyToForcedDiscard(struct SelfB4 *self, struct SelfB4 *other) {
-    if (Ov002_GoesToGrave(self->field9) == 0) return 0;
-    if (other == 0) return 0;
-    if (other->b0 == self->b0) return 0;
-    if (Card_IsMonster(other->f0) == 0) {
-        if (other->twobit != 0) return 0;
+/* Answers an opposing effect that makes this side discard. This card must be able to go to the
+ * Graveyard. A Spell or Trap can only be answered when it is played (category 0). */
+int Ov002_CanActivateReplyToForcedDiscard(Ov002Effect *effect, Ov002Effect *previous) {
+    if (Ov002_GoesToGrave(effect->copy) == 0) {
+        return 0;
     }
-    return (Ov002_GetDiscardSides(other) & 2) > 0;
+    if (previous == 0) {
+        return 0;
+    }
+    if (previous->player == effect->player) {
+        return 0;
+    }
+    if (Card_IsMonster(previous->id) == 0) {
+        if (previous->category != 0) {
+            return 0;
+        }
+    }
+    return (Ov002_GetDiscardSides(previous) & DISCARDS_OTHER_HAND) > 0;
 }

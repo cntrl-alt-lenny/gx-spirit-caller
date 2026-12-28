@@ -21,7 +21,7 @@ void Ov014_LoadHair(CharaMakePlayer *player) {
         player->parts[PART_HAIR].files[1] = 0;
         player->parts[PART_HAIR].files[0] = 0;
     }
-    func_0201e78c();
+    Sprite_DoNothing();
     SpriteSet_Load(&player->parts[PART_HAIR].animationBank, &player->parts[PART_HAIR].cellBank,
         &player->parts[PART_HAIR].sprite, 0, 0, ENGINE_MAIN, (SpriteFiles *)files, 1, -1,
         player->parts[PART_HAIR].files);

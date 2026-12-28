@@ -6,25 +6,30 @@
 
 #include "../game/main_loop.h"
 
+/* SharedState.version, by the last letter of the game code. */
+enum { GAME_JAPANESE, GAME_USA, GAME_EUROPEAN };
+#define HEADER_REGION 0xf               /* offset of that letter in the cartridge header */
+#define POWER_GRAPHICS 0x20e            /* of POWCNT1: both 2D engines and the 3D engine */
+
 extern void OS_Init(void);
 extern void OS_InitAlarm(void);
 extern void func_0208c758(void);
 extern void GX_Init(void);
 extern void VBlank_StartInterrupt(void);
-extern void FS_Init(int);
+extern void FS_Init(u32 dmaChannel);
 extern unsigned int OS_GetArenaLo(unsigned int idx);
 extern unsigned int OS_GetArenaHi(unsigned int idx);
 extern void Sound_Start(void);
 extern void Memory_Init(void);
-extern int func_020349f8(void);
-extern void func_02031864(void);
-extern void func_020318d8(void *fn);
-extern void func_020318e8(void *fn);
+extern int Wifi_InitSavedSettingsWithCallbacks(void);
+extern void Task_InitQueues(void);
+extern void Task_SetAllocator(void *(*fn)(int arg));
+extern void Task_SetRemovalCallback(void (*fn)(void *node));
 extern void *Memory_AllocIrqOff(int size);
 extern void Task_InvokeLockedIrq(void *block);
-extern void *func_0209bed4(void);
+extern void *Cartridge_GetHeaderCopy(void);       /* the cartridge header */
 extern void Save_Init(void);
-extern void func_02084f6c(int *);
+extern void G3d_InstallCommandBuffer(int *);
 extern int Save_WasDamaged(void);
 extern int ErrorScreen_ShowDamagedSave(void);
 extern int gGxDmaChannel;
@@ -33,8 +38,9 @@ extern struct {
     void *thread;
 } gOsThreadInfo;
 extern int data_02186a1c;
-extern int data_02103cc8;
+extern int gG3dCommandBuffer;               /* the command buffer of the 3D library */
 
+/* Starts the hardware, the libraries and the game's own parts, up to the first scene. */
 void Main_Init(void) {
     MIi_CpuClear16(0, &gSharedState, sizeof(gSharedState));
     OS_Init();
@@ -47,32 +53,32 @@ void Main_Init(void) {
     RTC_Init();
     REG_POWCNT1 &= ~LCD_SWAP;
     Touch_Init();
-    data_02103cc4->thread = gOsThreadInfo.thread;
+    gMainThread->thread = gOsThreadInfo.thread;
     VBlank_StartInterrupt();
     FS_Init(2);
     OS_GetArenaLo(4);
     OS_GetArenaHi(4);
     Sound_Start();
     Memory_Init();
-    func_020349f8();
+    Wifi_InitSavedSettingsWithCallbacks();
     data_02186a1c = 0;
-    func_02031864();
-    func_020318d8(Memory_AllocIrqOff);
-    func_020318e8(Task_InvokeLockedIrq);
+    Task_InitQueues();
+    Task_SetAllocator(Memory_AllocIrqOff);
+    Task_SetRemovalCallback(Task_InvokeLockedIrq);
     Scene_SetFunction(Scene_Run);
-    switch (((unsigned char *)func_0209bed4())[0xf]) {
-    case 'J': data_02103cc4->shared.version = 0; break;
-    case 'E': data_02103cc4->shared.version = 1; break;
-    case 'P': data_02103cc4->shared.version = 2; break;
+    switch (((unsigned char *)Cartridge_GetHeaderCopy())[HEADER_REGION]) {
+    case 'J': gMainThread->shared.version = GAME_JAPANESE; break;
+    case 'E': gMainThread->shared.version = GAME_USA; break;
+    case 'P': gMainThread->shared.version = GAME_EUROPEAN; break;
     }
     Save_Init();
-    REG_POWCNT1 = (REG_POWCNT1 & 0xfffffdf1) | 0x20e;
+    REG_POWCNT1 = (REG_POWCNT1 & ~POWER_GRAPHICS) | POWER_GRAPHICS;
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
-    func_0208cba8();
-    func_02084f6c(&data_02103cc8);
+    GX_DisableBankForLCDC();
+    G3d_InstallCommandBuffer(&gG3dCommandBuffer);
     GX_VBlankIntr(1);
-    func_0209372c();
+    Os_WaitForVBlank();
     if (Save_WasDamaged()) {
         ErrorScreen_ShowDamagedSave();
     }

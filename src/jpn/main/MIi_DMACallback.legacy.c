@@ -1,30 +1,18 @@
+#include "../game/dma.h"
 #include <nitro/os_irq.h>
 
-typedef unsigned int u32;
-typedef struct {
-    int flag;
-    int field4;
-    int field8;
-    int fieldc;
-    void (*callback)(void *);
-    void *arg;
-    u32 mode;
-    void (*irq)(void);
-} State;
-
-extern State data_021a6630;
-
+/* The interrupt after the last part of MI_SendGXCommandAsync: turns the FIFO interrupt off, puts
+ * back its mode and handler, then calls the caller's function. */
 void MIi_DMACallback(void *unused) {
-    void (*callback)(void *);
+    IrqCallback callback;
     void *arg;
 
-    OS_DisableIrqMask(0x200000);
-    *(volatile u32 *)0x04000600 = (data_021a6630.mode << 30) | (*(volatile u32 *)0x04000600 &
-        ~0xc0000000u);
-    OS_SetIrqFunction(0x200000, data_021a6630.irq);
-    data_021a6630.flag = 0;
-    callback = data_021a6630.callback;
-    arg = data_021a6630.arg;
+    OS_DisableIrqMask(IRQ_GX_FIFO);
+    REG_GXSTAT = (gMiGxCommandState.savedIrqMode << 30) | (REG_GXSTAT & ~GXSTAT_IRQ_MASK);
+    OS_SetIrqFunction(IRQ_GX_FIFO, gMiGxCommandState.savedHandler);
+    gMiGxCommandState.busy = 0;
+    callback = gMiGxCommandState.callback;
+    arg = gMiGxCommandState.arg;
     if (callback != 0) {
         callback(arg);
     }

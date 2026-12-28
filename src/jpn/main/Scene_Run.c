@@ -4,7 +4,7 @@ extern void Mail_SendSpecial(int index);
 extern void SysWork_SetGameCleared(u32 cleared);
 extern void Duelist_SetPosition(int duelist, int x, int y);
 extern void SysWork_SetArea(int area);
-extern void func_0201a2f8(int result);   /* handles the result of mode 44 */
+extern void SysWork_AddShipAndRarePoints(int result);   /* handles the result of mode 44 */
 
 /* Scene_Run uses the callback address as the base for both adjacent objects. */
 typedef struct {
@@ -12,13 +12,16 @@ typedef struct {
     SceneRandom random;
 } SceneStorage;
 
-#define SCENE_RANDOM (((SceneStorage *)&data_02102b80)->random)
+#define SCENE_RANDOM (((SceneStorage *)&gSceneCallback)->random)
 
+/* Ticks the current scene. When it ends, the next mode starts; the modes with a case here do
+ * something first, most of them choose another mode. The identical cases are separate in the
+ * original's jump table. */
 int Scene_Run(void) {
     SharedState *shared = &gSharedState;
 
-    if (data_02102b80.callback != 0) {
-        if ((data_02102b80.callback)() != 0) {
+    if (gSceneCallback.callback != 0) {
+        if ((gSceneCallback.callback)() != 0) {
             switch (shared->mode) {
             case 2:
                 Scene_LeaveTitle();
@@ -64,14 +67,14 @@ int Scene_Run(void) {
                 Duelist_SetPosition(0, 0xd8000, 0xe4000);
                 SysWork_SetArea(2);
                 Scene_Push();
-                shared->mode = 0x25;
+                shared->mode = 37;
                 break;
             case 38: Scene_Reset(); break;
             case 36: Scene_Reset(); break;
             case 42: shared->mode = Scene_Pop() - 1; break;
             case 46: shared->mode = Scene_Pop() - 1; break;
             case 44:
-                func_0201a2f8(gSharedState.result);
+                SysWork_AddShipAndRarePoints(gSharedState.result);
                 shared->mode = Scene_Pop() - 1;
                 break;
             case 48: shared->mode = Scene_Pop() - 1; break;
@@ -84,7 +87,7 @@ int Scene_Run(void) {
         }
         return 0;
     } else {
-        data_02102b80.callback = Scene_RequestByMode(shared->mode);
+        gSceneCallback.callback = Scene_RequestByMode(shared->mode);
     }
     return 0;
 }

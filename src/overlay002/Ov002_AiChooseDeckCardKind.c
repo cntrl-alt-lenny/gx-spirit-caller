@@ -2,8 +2,8 @@
 
 extern unsigned int Card_GetType(int id);
 extern int Card_IsMonster(int id);
-extern int Ov002_CountMonstersInDeck(int idx);
-extern int func_ov002_021ba654(unsigned int, unsigned int);
+extern int Ov002_CountMonstersInDeck(int player);
+extern int Ov002_CountInDeckByType(unsigned int player, unsigned int type);
 
 int Ov002_AiChooseDeckCardKind(unsigned int player) {
     unsigned int i;
@@ -30,7 +30,7 @@ int Ov002_AiChooseDeckCardKind(unsigned int player) {
         } while (i < DUEL.players[player & 1].graveCount);
     }
     if (spells > monsters && spells >= traps) {
-        if (func_ov002_021ba654(player, CARD_TYPE_SPELL)) {
+        if (Ov002_CountInDeckByType(player, CARD_TYPE_SPELL)) {
             return 1;
         }
     }

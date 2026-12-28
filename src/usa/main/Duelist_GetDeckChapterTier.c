@@ -2,10 +2,10 @@ typedef struct {
     int v[8];
 } Thresholds;
 
-extern const Thresholds data_020b4918;
+extern const Thresholds gDeckChapterTierThresholds;
 
 int Duelist_GetDeckChapterTier(int chapter) {
-    Thresholds thresholds = data_020b4918;
+    Thresholds thresholds = gDeckChapterTierThresholds;
     int phase = 0;
 
     if (chapter < thresholds.v[0]) {

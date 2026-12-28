@@ -1,8 +1,8 @@
 #include "game/card_text.h"
 #include <runtime/stdio.h>
 
-extern TextState data_0219ad78;
-extern char data_020c6d6c[], data_020c6d70[];
+extern TextState gCardTextTextState;
+extern char gCardUnknownTypeName[], gCardTextTypeLineFormat[];
 extern void *Card_ReadText(int card);
 extern char *DialogText_Get(int index);
 extern char *Card_GetTypeName(int type);
@@ -93,12 +93,12 @@ int CardText_Draw(void) {
         char *rest;
 
         if (gCardText.hasMore != 0 && *(rest = gCardText.description.rest) != 0) {
-            Text_InitArea(&data_0219ad78, 19, 19);
+            Text_InitArea(&gCardTextTextState, 19, 19);
             gCardText.description.y = 4;
             gCardText.description.flags |= TEXT_ONE_LINE;
             gCardText.description.rest = rest;
         } else {
-            Text_InitArea(&data_0219ad78, 19, 19);
+            Text_InitArea(&gCardTextTextState, 19, 19);
             gCardText.description.y = 4;
             if (Card_IsMonster(gCardText.id) != 0) {
                 u32 type = Card_GetType(gCardText.id);
@@ -106,26 +106,26 @@ int CardText_Draw(void) {
                 char *typeName, *prefix, *kindName;
 
                 if (type == 0) {
-                    typeName = data_020c6d6c;
+                    typeName = gCardUnknownTypeName;
                 } else {
                     typeName = Card_GetTypeName(type);
                 }
                 prefix = DialogText_Get(525);
                 kindName = Card_GetKindName(kind);
-                sprintf(heading, data_020c6d70, prefix, typeName, kindName, DialogText_Get(526));
-                Text_DrawWithOutline(&data_0219ad78, heading, tiles + 0x2000, 2, 4, 12);
+                sprintf(heading, gCardTextTypeLineFormat, prefix, typeName, kindName, DialogText_Get(526));
+                Text_DrawWithOutline(&gCardTextTextState, heading, tiles + 0x2000, 2, 4, 12);
             }
             gCardText.description.flags |= TEXT_ONE_LINE;
             gCardText.description.rest = Card_ReadText(gCardText.id);
         }
-        Text_WriteMap(&data_0219ad78, Layer_GetMap(gCardText.foreground) + 3 * 32 + 12, 0x127, 1);
+        Text_WriteMap(&gCardTextTextState, Layer_GetMap(gCardText.foreground) + 3 * 32 + 12, 0x127, 1);
         gCardText.phase++;
         break;
     }
     case PAGE_DRAW:
-        Text_DrawWithOutline(&data_0219ad78, gCardText.description.rest, tiles + 0x2000,
+        Text_DrawWithOutline(&gCardTextTextState, gCardText.description.rest, tiles + 0x2000,
             2, gCardText.description.y, 12);
-        if (Text_IsFinished(&data_0219ad78) != 0) {
+        if (Text_IsFinished(&gCardTextTextState) != 0) {
             gCardText.phase = PAGE_IDLE;
         } else if ((u32)gCardText.description.y > 140) {
             gCardText.hasMore = 1;
@@ -133,6 +133,6 @@ int CardText_Draw(void) {
         }
         break;
     }
-    func_0202d1d8(gCardText.hasMore);
+    CardText_DrawPageIndicator(gCardText.hasMore);
     return 1;
 }

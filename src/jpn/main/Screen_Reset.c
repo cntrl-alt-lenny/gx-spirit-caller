@@ -3,30 +3,30 @@
 #include <nitro/gx.h>
 
 /* Reset the video memory banks before resetting the display modes. */
-extern int func_0208ce70(void);
-extern int func_0208cdc4(void);
-extern int func_0208ce5c(void);
-extern int func_0208cdb0(void);
-extern int func_0208ce38(void);
-extern int func_0208ce14(void);
+extern int Vram_ResetBgBanks(void);
+extern int Vram_ResetSubBgBanks(void);
+extern int Vram_ResetObjBanks(void);
+extern int Vram_ResetSubObjBanks(void);
+extern int Vram_ResetBgExtPaletteBanks(void);
+extern int Vram_ResetObjExtPaletteBanks(void);
 extern int GX_ResetBankForSubBGExtPltt(void);
 extern int GX_ResetBankForSubOBJExtPltt(void);
-extern int func_0208ce00(void);
-extern int func_0208cdec(void);
-extern int func_0208cdd8(void);
+extern int Vram_ResetTextureBanks(void);
+extern int Vram_ResetTexturePaletteBanks(void);
+extern int Vram_ResetClearImageBanks(void);
 
 void Screen_Reset(void) {
-    func_0208ce70();
-    func_0208cdc4();
-    func_0208ce5c();
-    func_0208cdb0();
-    func_0208ce38();
-    func_0208ce14();
+    Vram_ResetBgBanks();
+    Vram_ResetSubBgBanks();
+    Vram_ResetObjBanks();
+    Vram_ResetSubObjBanks();
+    Vram_ResetBgExtPaletteBanks();
+    Vram_ResetObjExtPaletteBanks();
     GX_ResetBankForSubBGExtPltt();
     GX_ResetBankForSubOBJExtPltt();
-    func_0208ce00();
-    func_0208cdec();
-    func_0208cdd8();
+    Vram_ResetTextureBanks();
+    Vram_ResetTexturePaletteBanks();
+    Vram_ResetClearImageBanks();
     GX_SetGraphicsMode(1, 0, 0);
     GXS_SetGraphicsMode(0);
 

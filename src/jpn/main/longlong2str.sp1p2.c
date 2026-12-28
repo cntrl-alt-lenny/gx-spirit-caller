@@ -1,11 +1,10 @@
+#include "game/base_ten.h"
+
 typedef unsigned long long u64;
-typedef struct {
-    unsigned char pad, sign, precision, alternate, length, conversion;
-    int width, digits;
-} Format;
+
 /* 64-bit version of long2str: format an integer backwards from `end`; 0 if it
  * does not fit. */
-char *longlong2str(u64 value, char *end, Format format) {
+char *longlong2str(u64 value, char *end, PrintfFormat format) {
     u64 base;
     char *p = end;
     int negative = 0;
@@ -14,7 +13,7 @@ char *longlong2str(u64 value, char *end, Format format) {
     int conversion = format.conversion;
 
     *--p = '\0';
-    if (value == 0 && format.digits == 0) {
+    if (value == 0 && format.precision == 0) {
         if (!format.alternate || conversion != 'o') {
             return p;
         }
@@ -61,19 +60,19 @@ char *longlong2str(u64 value, char *end, Format format) {
         *--p = '0';
         ++count;
     }
-    if (format.pad == 2) {
-        format.digits = format.width;
+    if (format.justify == 2) {
+        format.precision = format.width;
         if (negative || format.sign) {
-            --format.digits;
+            --format.precision;
         }
         if (base == 16 && format.alternate) {
-            format.digits -= 2;
+            format.precision -= 2;
         }
     }
-    if (format.digits + (end - p) > 509) {
+    if (format.precision + (end - p) > 509) {
         return 0;
     }
-    while (count < format.digits) {
+    while (count < format.precision) {
         *--p = '0';
         ++count;
     }

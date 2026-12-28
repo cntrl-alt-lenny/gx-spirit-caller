@@ -1,6 +1,6 @@
 #include "../game/ov002_command.h"
 
-extern int data_ov002_022cd65c[];
+extern int gOv002_DuelInfo[];
 
 extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
 extern int Ov002_IsScreenCommandBusy(int screen);
@@ -23,13 +23,13 @@ void Ov002_CommandSetLifePoints(void) {
         }
         previous = DUEL.players[player & 1].lifePoints;
         DUEL.players[player & 1].lifePoints = lifePoints;
-        if (player == data_ov002_022cd65c[1] && DUEL.players[player & 1].lifePoints < previous) {
+        if (player == gOv002_DuelInfo[1] && DUEL.players[player & 1].lifePoints < previous) {
             Ov002_SetDuelRecord(54, 1);
         }
-        Ov002_UpdateDuelRecordMax(19, DUEL.players[data_ov002_022cd65c[1] & 1].lifePoints);
+        Ov002_UpdateDuelRecordMax(19, DUEL.players[gOv002_DuelInfo[1] & 1].lifePoints);
         Ov002_UpdateDuelRecordMax(
-                20, DUEL.players[(data_ov002_022cd65c[1] ^ 1) & 1].lifePoints -
-                                    DUEL.players[data_ov002_022cd65c[1] & 1].lifePoints);
+                20, DUEL.players[(gOv002_DuelInfo[1] ^ 1) & 1].lifePoints -
+                                    DUEL.players[gOv002_DuelInfo[1] & 1].lifePoints);
         COMMAND_QUEUE.active = 0;
         break;
     }

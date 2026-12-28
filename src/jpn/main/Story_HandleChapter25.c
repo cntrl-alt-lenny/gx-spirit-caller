@@ -1,11 +1,5 @@
-/* Chapter 25. */
-#include "../game/system_work.h"
-
-extern int SysWork_GetPartOfDay(void);
-extern unsigned int SysWork_GetDuelResult(void);
-extern int SysWork_GetDuelist(void);
-extern void SysWork_MarkStoryDay(void);
-extern unsigned int StoryEvent_GetTrigger(StoryRequest *event);
+/* Chapter 25. Its first part opens the northern part of the map for its duel. */
+#include "../game/system_calls.h"
 
 void Story_HandleChapter25(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();
@@ -15,43 +9,44 @@ void Story_HandleChapter25(StoryRequest *event) {
     }
     switch (system->part) {
     case 1:
-        switch (system->unk924) {
+        switch (system->partStep) {
         case 1:
-            system->unk924 = 4;
+            system->partStep = 4;
+            /* fallthrough */
         case 4:
             if (SysWork_GetDuelist() != 1) {
                 break;
             }
-            if (SysWork_GetPartOfDay() != 2) {
+            if (SysWork_GetPartOfDay() != PART_OF_DAY_NIGHT) {
                 break;
             }
-            event->chapterScript = 0x00190100;
-            *(int *)((char *)system + 0x8e0) = (*(int *)((char *)system + 0x8e0) & ~1) | 1;
-            *(int *)(GetSystemWork() + 0x8f8) |= 0x1000;
+            event->chapterScript = CHAPTER_SCRIPT(25, 1, 0);
+            system->storyChosen = 1;
+            SAVED_SYSTEM()->northOpen = 1;
             break;
         case 3:
             if (system->storyChosen != 0) {
                 break;
             }
-            if (SysWork_GetDuelResult() == 0) {
-                event->chapterScript = 0x00190101;
+            if (SysWork_GetDuelResult() == RESULT_WON) {
+                event->chapterScript = CHAPTER_SCRIPT(25, 1, 1);
                 break;
             } else {
-                event->chapterScript = 0x00190102;
+                event->chapterScript = CHAPTER_SCRIPT(25, 1, 2);
                 break;
             }
         case 2:
-            event->chapterScript = 0x00190103;
-            *(int *)(GetSystemWork() + 0x8f8) &= ~0x1000;
+            event->chapterScript = CHAPTER_SCRIPT(25, 1, 3);
+            SAVED_SYSTEM()->northOpen = 0;
             break;
         }
         break;
     case 2:
-        if (StoryEvent_GetTrigger(event) != 4) {
+        if (StoryEvent_GetTrigger(event) != STORY_TRIGGER_ROOM) {
             return;
         }
-        event->chapterScript = 0x00190200;
-        *(int *)((char *)system + 0x900) &= ~0x1000000;
+        event->chapterScript = CHAPTER_SCRIPT(25, 2, 0);
+        system->staysUp = 0;
         SysWork_MarkStoryDay();
         return;
     }

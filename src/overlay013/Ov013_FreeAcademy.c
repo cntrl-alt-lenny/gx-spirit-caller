@@ -4,7 +4,7 @@
 void Ov013_FreeAcademy(void) {
     VBlank_ClearCallback();
     Ov000_FreeBlockList();
-    func_ov013_021c9ff8();
+    Ov013_FreeOptionalWorkBlock();
     Ov000_SetCursorSounds(0);
     GameText_Free();
     SpriteList_Free(ENGINE_MAIN);

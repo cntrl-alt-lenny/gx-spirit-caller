@@ -1,13 +1,13 @@
-extern int Sound_Init(void *name, void *base, int size, int priority, int limit);
+extern int Sound_Init(char *name, char *base, int size, int priority, int limit);
 extern void VBlank_SetSoundCallback(void (*callback)(void));
-extern void func_02035198(void);     /* runs on each vertical blank */
-extern int func_020379a8(int id);
-extern int data_020c3ec0;
-extern int data_02106978;
+extern void Sound_CountVBlank(void);     /* runs on each vertical blank */
+extern int Sound_SetCaptureEffect(int id);
+extern char gSoundDirectory[];
+extern char gSoundWorkMemory[];
 
 void Sound_Start(void) {
-    if (Sound_Init(&data_020c3ec0, &data_02106978, 0x80000, 10, 24)) {
-        VBlank_SetSoundCallback(func_02035198);
+    if (Sound_Init(gSoundDirectory, gSoundWorkMemory, 0x80000, 10, 24)) {
+        VBlank_SetSoundCallback(Sound_CountVBlank);
     }
-    func_020379a8(1);
+    Sound_SetCaptureEffect(1);
 }

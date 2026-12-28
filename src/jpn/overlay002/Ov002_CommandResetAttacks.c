@@ -1,15 +1,19 @@
 #include "../game/ov002_command.h"
 #include "../game/ov002_battle.h"
+#include "../game/ov002_effects.h"
 #include "game/card_ids.h"
 
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern void Ov002_RemoveEffectsById(int index, int effectId, int removeAll);
-extern int Ov002_CountMonsters(int);
-extern void Ov002_WriteSlotFlag(int player, int slot, int bit, int enabled);
+extern int Ov002_CountMonsters(int player);
+extern void Ov002_WriteSlotFlag(int arg0, int arg1, int arg2, int arg3);
 extern void Ov002_AppendSlotEffect(int player, int slot, int kindAndParameter, int pair, int value);
-extern int Ov002_IsCardActiveAt(int player, int slot, int id);
-extern int func_ov002_021be1f8(int, int, int);
+extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
+extern int Ov002_HasAttackOption(int player, int slot, int mode);
 
+/* Prepare the player's monsters for a new battle phase. If the opponent has two or more monsters,
+ * each gets flag 25 and the opponent one effect 0x197d for it. If the opponent has any monster,
+ * an active Ultimate Tyranno in attack position that can attack a monster or directly gets counter 1.
+ * That test runs with the phase set to Battle. */
 void Ov002_CommandResetAttacks(void) {
     int player;
     int i;
@@ -25,15 +29,15 @@ void Ov002_CommandResetAttacks(void) {
     field = &DUEL.players[player & 1];
     cursor = (char *)field;
     for (i = 0; i <= LAST_MONSTER_SLOT; i++, cursor += sizeof(Ov002Slot)) {
-        ((Ov002Player *)cursor)->slots[0].flags &= ~SLOT_ATTACK_USED;
-        ((Ov002Player *)cursor)->slots[0].flags &= ~SLOT_SECOND_ATTACK_USED;
+        CURSOR_SLOT(cursor).flags &= ~SLOT_ATTACK_USED;
+        CURSOR_SLOT(cursor).flags &= ~SLOT_SECOND_ATTACK_USED;
         switch (Ov002_GetSlotCardId(player, i)) {
         case 0x186c:
         case ELEMENTAL_HERO_AVIAN:
         case 0x19c1:
         case CHIMERATECH_OVERDRAGON:
-            Ov002_RemoveEffectsById(((Ov002Player *)cursor)->slots[0].chain,
-                    (unsigned short)Ov002_GetSlotCardId(player, i), 1);
+            Ov002_RemoveEffectsById(CURSOR_SLOT(cursor).chain,
+                    (u16)Ov002_GetSlotCardId(player, i), 1);
             break;
         }
     }
@@ -43,7 +47,7 @@ void Ov002_CommandResetAttacks(void) {
         slot = DUEL.players[other & 1].slots;
         for (j = 0; j <= LAST_MONSTER_SLOT; j++, slot++) {
             if (slot->card.id) {
-                Ov002_WriteSlotFlag(other, j, 0x19, 1);
+                Ov002_WriteSlotFlag(other, j, 25, 1);
                 Ov002_AppendSlotEffect(other, PLAYER_EFFECTS, 1, 0x197d, 0);
             }
         }
@@ -55,8 +59,8 @@ void Ov002_CommandResetAttacks(void) {
         for (j = 0, cursor = (char *)field; j <= LAST_MONSTER_SLOT;
                 j++, cursor += sizeof(Ov002Slot)) {
             if (Ov002_IsCardActiveAt(player, j, ULTIMATE_TYRANNO) != 0 &&
-                    ((Ov002Player *)cursor)->slots[0].battlePosition == 0) {
-                if (func_ov002_021be1f8(player, j, 1) != 0) {
+                    CURSOR_SLOT(cursor).battlePosition == 0) {
+                if (Ov002_HasAttackOption(player, j, 1) != 0) {
                     attackMask |= 1 << j;
                 }
             }
@@ -64,7 +68,7 @@ void Ov002_CommandResetAttacks(void) {
         for (j = 0, cursor = (char *)field; j <= LAST_MONSTER_SLOT;
                 j++, cursor += sizeof(Ov002Slot)) {
             if (attackMask & (1 << j)) {
-                ((Ov002Player *)cursor)->slots[0].counter = 1;
+                CURSOR_SLOT(cursor).counter = 1;
             }
         }
         DUEL.phase = savedPhase;

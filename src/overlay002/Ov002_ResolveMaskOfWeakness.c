@@ -1,19 +1,17 @@
-#include "ov002_core.h"
+#include "game/ov002_effect_steps.h"
 
-extern int Ov002_IsTargetStillThere(void *self, int idx, int out);
-extern int func_ov002_021d5a08(struct Ov002Self *arg0, int arg1, int arg2,
-                               u16 arg3, unsigned short arg4, unsigned short arg5);
+extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
+        u16 kind, u16 value);
 
-int Ov002_ResolveMaskOfWeakness(struct Ov002Self *self) {
-    if (Ov002_IsTargetStillThere(self, 0, 0) == 0) goto done;
-    {
-        unsigned int packed = Ov002_GetTargetSlot((struct node *)self, 0);
-        int lo = packed & 0xff;
-        int hi = ((unsigned short)packed >> 8) & 0xff;
-        u16 val = *(u16 *)((char *)data_ov002_022cf1a4 + (lo & 1) * 0x868 + hi * 20);
-        if (val == 0) goto done;
-        func_ov002_021d5a08(self, lo, hi, self->f0, 2, 700);
+int Ov002_ResolveMaskOfWeakness(Ov002Effect *effect) {
+    if (Ov002_IsTargetStillThere(effect, 0, 0) != 0) {
+        u32 target = Ov002_GetTargetSlot(effect, 0);
+        int player = target & 0xff;
+        int slot = ((u16)target >> 8) & 0xff;
+
+        if (SLOT(player, slot).faceUp != 0) {
+            Ov002_TryAddSlotEffect(effect, player, slot, effect->id, 2, 700);
+        }
     }
-done:
     return 0;
 }

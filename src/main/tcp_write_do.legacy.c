@@ -1,46 +1,37 @@
+/* Sends data in segments, within the peer's window and without waiting for its answers. With
+ * `single` one byte at most. Returns the size of the last segment, 0 if it ended
+ * without one, for example because the wait took too many steps. */
 #include <nitro/os_sync.h>
 
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef struct {
-    u8 pad[8];
-    u8 state;
-    u8 pad9[0x23];
-    u16 pending;
-    u16 window;
-    u32 pos;
-    u32 sequence;
-} Conn;
+#include "game/cps.h"
 
-extern u16 data_0219eec8;
-extern void send_tcp(void *data, u32 size, char *ctx, u32 flags, u32 unused);
+extern u16 gCpsMss;
 
 static inline u32 minimum(u32 a, u32 b) {
     return b < a ? b : a;
 }
 
-int tcp_write_do(char *data, u32 remaining, Conn *ctx, int single) {
-    u32 allowance = single ? 1 : ctx->pending;
-    u32 timeout = ctx->sequence * 2 + 4;
-    u32 last = ctx->sequence;
+int tcp_write_do(char *data, u32 remaining, CpsSocket *socket, int single) {
+    u32 allowance = single ? 1 : socket->peerWindow;
+    u32 timeout = socket->segmentCount * 2 + 4;
+    u32 last = socket->segmentCount;
     u32 count;
 
-    while (remaining != 0 && ctx->state == 4) {
+    while (remaining != 0 && socket->state == CPS_STATE_ESTABLISHED) {
         u32 current;
 
-        count = ctx->window;
+        count = socket->peerMss;
         if (count >= allowance) {
             count = allowance;
         }
-        if (data_0219eec8 < count) {
-            count = data_0219eec8;
+        if (gCpsMss < count) {
+            count = gCpsMss;
         }
         if (!single) {
             count &= ~1U;
         }
         count = minimum(count, remaining);
-        current = ctx->sequence;
+        current = socket->segmentCount;
         timeout += current - last;
         last = current;
         if (timeout-- == 0) {
@@ -50,7 +41,7 @@ int tcp_write_do(char *data, u32 remaining, Conn *ctx, int single) {
             break;
         }
         allowance -= count;
-        send_tcp(data, count, (char *)ctx, 0x18, 0);
+        send_tcp(data, count, socket, TCP_ACK | TCP_PSH, 0);
         OS_YieldThread();
         data += count;
         remaining -= count;

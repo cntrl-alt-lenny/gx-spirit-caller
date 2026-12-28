@@ -1,31 +1,25 @@
-typedef struct {
-    char   _pad[0xe78];
-    void  *handle;
-    int    handle_a;
-    int    handle_b;
-    char   _pad2[0x38];
-    void (*callback)(void *h, int a, int b);
-} obj_020334cc_t;
+#include "../game/wifi_session.h"
 
-extern void *func_02045274(int *a, int *b);
+extern int Dwc_GetErrorDetails(int *errorCode, int *errorType);
 
-void *Wifi_CaptureError(obj_020334cc_t *o) {
-    int a;
-    int b;
-    void *h;
+/* Keeps the library's first error and tells the game about it, once. Returns the error, or 0. */
+int Wifi_CaptureError(WifiSession *session) {
+    int errorCode;
+    int errorType;
+    int error;
 
-    if (o->handle != 0) {
-        return o->handle;
+    if (session->error != 0) {
+        return session->error;
     }
-    h = func_02045274(&a, &b);
-    if (h == 0) {
+    error = Dwc_GetErrorDetails(&errorCode, &errorType);
+    if (error == 0) {
         return 0;
     }
-    o->handle = h;
-    o->handle_a = a;
-    o->handle_b = b;
-    if (o->callback != 0) {
-        o->callback(h, a, b);
+    session->error = error;
+    session->errorCode = errorCode;
+    session->errorType = errorType;
+    if (session->errorCallback != 0) {
+        session->errorCallback(error, errorCode, errorType);
     }
-    return h;
+    return error;
 }

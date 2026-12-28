@@ -3,7 +3,7 @@
 #include "game/ov002_chain.h"
 
 extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
-extern int Ov002_FindCard(unsigned int copy);
+extern unsigned int Ov002_FindCard(unsigned int copy);
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
 

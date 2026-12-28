@@ -1,18 +1,21 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_effect_steps.h"
 
-typedef struct {
-    unsigned short f0;
-    unsigned short flag0 : 1;
-    unsigned short field : 5;
-    unsigned short : 10;
-} Card021c1e44;
-extern int func_ov002_021c1d64(Card021c1e44 *a0, int a1, int a2);
-
-int Ov002_FitsSlotShiftingShadows(Card021c1e44 *self, int player, int idx) {
-    if (idx >= 5) return 0;
-    if (data_ov002_022cf08c.players[player & 1].slots[idx].card.id == 0) return 0;
-    if (player != self->flag0) return 0;
-    if (data_ov002_022cf08c.players[player & 1].slots[idx].active != 0) return 0;
-    if (data_ov002_022cf08c.players[player & 1].slots[idx].value == 0) return 0;
-    return func_ov002_021c1d64(self, player, idx) == 0;
+/* An own face-down Defense Position monster that the effect reaches. */
+int Ov002_FitsSlotShiftingShadows(Ov002Effect *effect, int player, int slot) {
+    if (slot >= MONSTER_SLOTS) {
+        return 0;
+    }
+    if (SLOT(player, slot).card.id == 0) {
+        return 0;
+    }
+    if (player != effect->player) {
+        return 0;
+    }
+    if (SLOT(player, slot).faceUp != 0) {
+        return 0;
+    }
+    if (SLOT(player, slot).battlePosition == 0) {
+        return 0;
+    }
+    return Ov002_IsSlotUnaffectedByEffect(effect, player, slot) == 0;
 }

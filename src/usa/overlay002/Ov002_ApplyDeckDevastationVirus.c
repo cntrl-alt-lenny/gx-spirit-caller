@@ -3,9 +3,9 @@
 
 extern int Ov002_SlotHasEffectKind(int player, int slot, int effectId, int kind);
 extern int Ov002_FindInHand(int, int);
-extern void Ov002_QueueUpdateEffectNodeToClear(int, int, int, int);
+extern void Ov002_QueueUpdateEffectNodeToClear(int player, int slot, int effectId, int value);
 extern void Ov002_QueueShowCardEffect(int player, int cardId);
-extern void Ov002_DestroyHandCard(int self, int, Ov002CardWord *, int);
+extern void Ov002_DestroyHandCard(int player, int index, const Ov002CardWord *card, int opposing);
 
 int Ov002_ApplyDeckDevastationVirus(void) {
     int changed, pass, side;

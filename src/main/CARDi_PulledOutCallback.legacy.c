@@ -1,24 +1,29 @@
-extern int data_021a8d20;
-extern int (*data_021a8d24)(void);
-extern void func_02093bfc(void);
+extern int gCartridgePulledOut;
+extern int (*gCardPulledOutCallback)(void);
+extern void OS_HaltForever(void);
 extern void CARD_TerminateForPulledOut(void);
 
-void CARDi_PulledOutCallback(int a0, int cmd, int a2) {
-    int r;
-    if ((cmd & 0x3f) == 0x11) {
-        if (data_021a8d20 != 0) {
+#define PULLED_OUT_MESSAGE 0x11
+
+/* The other processor says that the card is gone. The first time, the program ends unless the
+ * callback returns 0; later messages of this kind are ignored. */
+void CARDi_PulledOutCallback(int tag, unsigned int data, int flag) {
+    int terminate;
+
+    if ((data & 0x3f) == PULLED_OUT_MESSAGE) {
+        if (gCartridgePulledOut != 0) {
             return;
         }
-        r = 1;
-        data_021a8d20 = 1;
-        if (data_021a8d24 != 0) {
-            r = data_021a8d24();
+        terminate = 1;
+        gCartridgePulledOut = 1;
+        if (gCardPulledOutCallback != 0) {
+            terminate = gCardPulledOutCallback();
         }
-        if (r == 0) {
+        if (terminate == 0) {
             return;
         }
         CARD_TerminateForPulledOut();
         return;
     }
-    func_02093bfc();
+    OS_HaltForever();
 }

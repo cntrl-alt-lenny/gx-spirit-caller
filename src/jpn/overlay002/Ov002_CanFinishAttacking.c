@@ -1,17 +1,19 @@
 #include "../game/ov002_turn.h"
-#include "../game/ov002_battle.h"
+#include "../game/ov002_effects.h"
 #include "game/card_ids.h"
 
 extern int Ov002_CanStillEnterBattlePhase(int player);
 extern int Ov002_IsBattlePhaseSkipped(int player);
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
-extern int Ov002_IsCardActiveAt(int player, int slot, int id);
+extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern int Ov002_CountActiveCards(int id);
-extern int func_ov002_021be1f8(int, int, int);
-extern int func_ov002_021be2a4(int, int, int);
-extern int Ov002_CanAttackMonster(int, int, int, int, int mode);
+extern int Ov002_HasAttackOption(int player, int slot, int mode);
+extern int Ov002_CanAttack(int player, int slot, int mode);
+extern int Ov002_CanAttackMonster(int player, int slot, int targetPlayer, int targetSlot,
+        int checkRestrictions);
 
+/* 0 while a card still forces one of the player's monsters to attack, 1 otherwise. */
 int Ov002_CanFinishAttacking(int player) {
     int attacker, target;
     int opponent;
@@ -32,7 +34,7 @@ int Ov002_CanFinishAttacking(int player) {
         case -1:
         case 1:
             for (attacker = 0; attacker < MONSTER_SLOTS; attacker++) {
-                if (func_ov002_021be2a4(player, attacker, 1) != 0) {
+                if (Ov002_CanAttack(player, attacker, 1) != 0) {
                     for (target = 0; target <= LAST_MONSTER_SLOT; target++) {
                         if (Ov002_CanAttackMonster(player, attacker, opponent, target, 1) != 0) {
                             return 0;
@@ -49,24 +51,24 @@ int Ov002_CanFinishAttacking(int player) {
             Ov002_SlotHasEffect(player, PLAYER_EFFECTS, AMAZONESS_ARCHERS) != 0 ||
             Ov002_CountActiveCards(0x1443) != 0) {
         for (attacker = 0; attacker < MONSTER_SLOTS; attacker++) {
-            if (func_ov002_021be1f8(player, attacker, 1) != 0) {
+            if (Ov002_HasAttackOption(player, attacker, 1) != 0) {
                 return 0;
             }
         }
     }
     for (attacker = 0; attacker < MONSTER_SLOTS; attacker++) {
         if (Ov002_IsCardActiveAt(player, attacker, BERSERK_GORILLA) != 0) {
-            if (func_ov002_021be1f8(player, attacker, 1) != 0) {
+            if (Ov002_HasAttackOption(player, attacker, 1) != 0) {
                 return 0;
             }
         }
     }
-    row = (char *)&DUEL.players[player & 1];
+    row = ROW_BYTES(player);
     opponent = 1 - player;
     for (attacker = 0; attacker < MONSTER_SLOTS; attacker++, row += sizeof(Ov002Slot)) {
         if (Ov002_IsCardActiveAt(player, attacker, ULTIMATE_TYRANNO) != 0 &&
-                ((Ov002Slot *)(row + 0x30))->counter != 0) {
-            if (func_ov002_021be2a4(player, attacker, 1) != 0) {
+                CURSOR_SLOT(row).counter != 0) {
+            if (Ov002_CanAttack(player, attacker, 1) != 0) {
                 for (target = 0; target <= LAST_MONSTER_SLOT; target++) {
                     if (Ov002_CanAttackMonster(player, attacker, opponent, target, 1) != 0) {
                         return 0;

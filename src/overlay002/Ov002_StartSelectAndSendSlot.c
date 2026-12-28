@@ -1,6 +1,6 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_SendSlotWithoutSourceId(void *, int, int);
+extern int Ov002_SendSlotWithoutSourceId(Ov002Effect *effect, int player, int slot);
 extern int Ov002_IsTargetPicked(void);
 
 int Ov002_StartSelectAndSendSlot(Ov002Effect *effect) {

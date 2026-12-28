@@ -1,7 +1,7 @@
 #include "../game/ov002_ai.h"
 
 extern int Ov002_AiIsOpponentsEndPhase(Ov002Effect *effect);
-extern int Ov002_CountMonsters(int);
+extern int Ov002_CountMonsters(int player);
 extern void Ov002_AiGetHighestAttackAndDefense(int player, int *attack, int *defence,
         int faceUpOnly);
 

@@ -2,18 +2,18 @@
 #include "../game/ov002_battle.h"
 #include "../game/ov002_chain.h"
 
-extern char data_ov002_022cf0c2[];
+extern char gOv002_Duel_BattlePosition[];
 #define SUMMON_COPY(entry) ((entry).card.player + (entry).card.index * 2)
 static inline u32 SummonTrigger(u32 player, u32 slot, u32 event, u16 id) {
-    return ((player << 31) & 0x80000000) | ((event << 25) & 0x7e000000) | 0x200000 |
+    return ((player << 31) & 0x80000000) | ((event << 25) & 0x7e000000) | TRIGGER_BITS(0) |
            ((slot << 16) & 0x1f0000) | id;
 }
 extern int Card_HasSameName(int first, int second);
 extern void Ov002_SendShortLinkMessage(int message, int first, int second, int third);
 extern int Ov002_CountSlotEffectsByValue(int player, int slot, int effectId, int value);
-extern int Ov002_IsCardActiveAt(int player, int slot, int id);
-extern int Ov002_IsSlotFaceUpWithoutFlags1Or2(int player, int idx);
-extern int Ov002_IsUnaffectedBySpell(int, int, int);
+extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
+extern int Ov002_IsSlotFaceUpWithoutFlags1Or2(int player, int slot);
+extern int Ov002_IsUnaffectedBySpell(int a, int b, int c);
 extern int Ov002_GetSlotLevel(int player, int slot);
 extern int Ov002_GetSlotType(int player, int slot);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
@@ -21,12 +21,12 @@ extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect
 extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
 extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
 extern void Ov002_QueueSetSlotCounterByAddition(int player, int slot, u32 amount);
-extern int Ov002_DestroySlotByCardId(int, int, int, int);
+extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
 extern void Ov002_QueueShowCardEffect(int player, int cardId);
 extern int Ov002_QueueLoseLifePointsByEffect(int side, int amount, int check, int card);
-extern void func_ov002_021e2ae4(void);
-extern void func_ov002_021e2b6c(void);
+extern void Ov002_BeginEventGroupKeepingEvents(void);
+extern void Ov002_EndEventGroup(void);
 extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 extern void Ov002_RecordEvent(int event, u32 details);
@@ -83,7 +83,7 @@ int Ov002_RunSummon(void) {
             id = SLOT(summon->player, summon->slot).card.id;
             if (id) {
                 int flags;
-                faceUp = *(u16 *)((char *)data_ov002_022cf0c4 + PLAYER_OFFSET(summon->player) +
+                faceUp = *(u16 *)((char *)gOv002_Duel_SlotActive + PLAYER_OFFSET(summon->player) +
                                   slotOffset);
                 flags = summon->flags;
                 event.player = summon->player;
@@ -148,7 +148,7 @@ int Ov002_RunSummon(void) {
                         }
                     }
                     if (!Ov002_IsUnaffectedBySpell(summon->player, summon->slot, 0) &&
-                            !*(u16 *)(data_ov002_022cf0c2 + PLAYER_OFFSET(summon->player) +
+                            !*(u16 *)(gOv002_Duel_BattlePosition + PLAYER_OFFSET(summon->player) +
                                       SLOT_OFFSET(summon->slot))) {
                         int player, i, pass;
                         for (pass = 0; pass < 2; pass++) {
@@ -245,21 +245,21 @@ int Ov002_RunSummon(void) {
                         if (count) {
                             int i;
                             Ov002_QueueShowCardEffect(summon->player, DORA_OF_FATE);
-                            func_ov002_021e2ae4();
+                            Ov002_BeginEventGroupKeepingEvents();
                             for (i = 0; i < count; i++) {
                                 Ov002_QueueLoseLifePointsByEffect(
                                         1 - summon->player, (level + 1) * 500, 1, DORA_OF_FATE);
                             }
-                            func_ov002_021e2b6c();
+                            Ov002_EndEventGroup();
                         }
                         Ov002_QueueRemoveSlotEffect(
                                 summon->player, PLAYER_EFFECTS, DORA_OF_FATE, 1);
                     }
                     if (id == 0x133d || id == NUVIA_THE_WICKED) {
                         Ov002_QueueCardActivation(summon->player, summon->slot, summon->copy);
-                        func_ov002_021e2ae4();
+                        Ov002_BeginEventGroupKeepingEvents();
                         Ov002_DestroySlotByCardId(summon->player, summon->slot, 0, 0);
-                        func_ov002_021e2b6c();
+                        Ov002_EndEventGroup();
                     }
                 }
             }

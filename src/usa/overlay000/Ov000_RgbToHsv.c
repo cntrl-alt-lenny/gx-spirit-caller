@@ -13,7 +13,7 @@ void Ov000_RgbToHsv(int r, int g, int b, int *h, volatile int *s, int *v) {
     }
     *v = max / 255;
     delta = max - min;
-    *s = max == 0 ? 0 : func_0208bec0(delta, max);
+    *s = max == 0 ? 0 : Fx_Divide(delta, max);
     if (*s == 0) {
         *s = 0;
         *h = 0;
@@ -22,19 +22,19 @@ void Ov000_RgbToHsv(int r, int g, int b, int *h, volatile int *s, int *v) {
         if (delta == 0) {
             *h = 0;
         } else {
-            *h = func_0208bec0(g - b, delta);
+            *h = Fx_Divide(g - b, delta);
         }
     } else if (g == max) {
         if (delta == 0) {
             *h = FX(2);
         } else {
-            *h = func_0208bec0(b - r, delta) + FX(2);
+            *h = Fx_Divide(b - r, delta) + FX(2);
         }
     } else if (b == max) {
         if (delta == 0) {
             *h = FX(4);
         } else {
-            *h = func_0208bec0(r - g, delta) + FX(4);
+            *h = Fx_Divide(r - g, delta) + FX(4);
         }
     }
     *h *= 60;

@@ -1,12 +1,15 @@
-void NNS_G3dMdlSetMdlLightEnableFlag(char *r0, int r1, int r2) {
-    char *lr = r0 + *(int *)(r0 + 0x8);
-    int idx1 = *(unsigned short *)(lr + 0xa);
-    char *ip = lr + 4;
-    int idx2 = *(unsigned short *)(ip + idx1);
-    char *e = ip + idx1 + idx2 * r1;
-    char *t = lr + *(int *)(e + 4);
-    unsigned int v = *(unsigned int *)(t + 0xc);
+#include "game/library_objects.h"
 
-    v = (v & ~0xf) | r2;
-    *(unsigned int *)(t + 0xc) = v;
+/* Sets the lights (bits 0-3 of the polygon attributes) of one material of a model. */
+void NNS_G3dMdlSetMdlLightEnableFlag(G3dModel *model, int material, int lights) {
+    char *materials = (char *)model + model->materialOffset;
+    int offset = ((G3dMaterialSet *)materials)->materials.entriesOffset;
+    char *dict = (char *)&((G3dMaterialSet *)materials)->materials;
+    G3dDictEntries *entries = (G3dDictEntries *)(dict + offset);
+    unsigned char *entry = entries->data + entries->entrySize * material;
+    G3dMaterial *data = (G3dMaterial *)(materials + *(int *)entry);
+    unsigned int attr = data->polygonAttr;
+
+    attr = (attr & ~0xf) | lights;
+    data->polygonAttr = attr;
 }

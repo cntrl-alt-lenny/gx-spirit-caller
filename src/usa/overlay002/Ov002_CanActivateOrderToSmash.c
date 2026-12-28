@@ -1,6 +1,9 @@
-extern int Ov002_CountSlotsWhere(void *effect, int (*test)());
-extern int Ov002_FitsSlotDestroyOpposingSpellTrapTarget(void *effect, int player, int slot);
+#include "../game/ov002_chain.h"
 
-int Ov002_CanActivateOrderToSmash(void *self) {
-    return Ov002_CountSlotsWhere(self, Ov002_FitsSlotDestroyOpposingSpellTrapTarget) > 0;
+extern int Ov002_CountSlotsWhere(void *effect, Ov002SlotTest test);
+extern int Ov002_FitsSlotDestroyOpposingSpellTrapTarget(Ov002Effect *effect, int player, int slot);
+
+int Ov002_CanActivateOrderToSmash(Ov002Effect *effect) {
+    return Ov002_CountSlotsWhere(effect,
+                   (Ov002SlotTest)Ov002_FitsSlotDestroyOpposingSpellTrapTarget) > 0;
 }

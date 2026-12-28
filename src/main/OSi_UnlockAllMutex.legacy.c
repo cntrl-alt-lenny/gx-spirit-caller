@@ -1,17 +1,21 @@
 #include <nitro/os_sync.h>
+#include <nitro/os_thread.h>
 
-extern void *OSi_RemoveMutexLinkFromQueue(void *queue);
+extern OSMutex *OSi_RemoveMutexLinkFromQueue(OSMutexQueue *queue);
 
-void OSi_UnlockAllMutex(void *self) {
-    void *queue;
-    if (*(int *)((char *)self + 0x88) == 0) {
+/* Frees all mutexes that the thread holds, however often it has locked them. */
+void OSi_UnlockAllMutex(OSThread *thread) {
+    OSMutexQueue *queue;
+
+    if (thread->mutexes.head == NULL) {
         return;
     }
-    queue = (char *)self + 0x88;
+    queue = &thread->mutexes;
     do {
-        void *obj = OSi_RemoveMutexLinkFromQueue(queue);
-        *(int *)((char *)obj + 0xc) = 0;
-        *(int *)((char *)obj + 0x8) = 0;
-        OS_WakeupThread(obj);
-    } while (*(int *)((char *)self + 0x88) != 0);
+        OSMutex *mutex = OSi_RemoveMutexLinkFromQueue(queue);
+
+        mutex->count = 0;
+        mutex->thread = NULL;
+        OS_WakeupThread(&mutex->waiting);
+    } while (thread->mutexes.head != NULL);
 }

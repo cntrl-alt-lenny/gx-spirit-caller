@@ -1,42 +1,34 @@
-#include "game/ov002_choice_ids.h"
-#include "game/ov002_duel.h"
+#include "game/ov002_effect_steps.h"
 
-struct Flags { u16 bit0:1; u16 slot:5; u16 rest:10; };
-struct Self { u16 id; struct Flags flags; };
-struct State { char pad[0x5b4]; int step; };
-extern struct State data_ov002_022ce288;
-
-extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_StartSlotSelection(int player, int selectionCard, int filter);
 extern int Ov002_IsTargetPicked(void);
-extern int Ov002_EffectFitsSlot(int effect, int player, int slot);
-extern int Ov002_SendSlotWithoutSourceId(void *arg0, int arg1, int arg2);
-extern void func_ov002_021e2b3c(void);
-extern void func_ov002_021e2c5c(void);
-int Ov002_StartCathedralOfNobles(struct Self *self) {
-    switch (data_ov002_022ce288.step) {
+extern int Ov002_SendSlotWithoutSourceId(Ov002Effect *effect, int player, int slot);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
+
+int Ov002_StartCathedralOfNobles(Ov002Effect *effect) {
+    switch (EFFECTS.startState) {
     case 0:
-        Ov002_ShowPrompt(self->flags.bit0, MSG_SEND_TO_GRAVE);
-        Ov002_StartSlotSelection(self->flags.bit0, self->id, (int)Ov002_EffectFitsSlot);
-        data_ov002_022ce288.step++;
+        Ov002_ShowPrompt(effect->player, MSG_SEND_TO_GRAVE);
+        Ov002_StartSlotSelection(effect->player, effect->id, (int)Ov002_EffectFitsSlot);
+        EFFECTS.startState++;
         return 0;
     case 1:
         if (Ov002_IsTargetPicked()) {
-            data_ov002_022ce288.step++;
+            EFFECTS.startState++;
             return 0;
         } else {
-            data_ov002_022ce288.step--;
+            EFFECTS.startState--;
             return 0;
         }
     case 2: {
-        int c, b, a;
-        a = data_ov002_022cf16c.selectedPlayer;
-        b = data_ov002_022cf16c.selectedArea;
-        c = data_ov002_022cf16c.selectedIndex;
-        func_ov002_021e2b3c();
-        Ov002_SendSlotWithoutSourceId(self, a, b + c);
-        Ov002_SendSlotWithoutSourceId(self, self->flags.bit0, self->flags.slot);
-        func_ov002_021e2c5c();
+        int index, area, player;
+        player = DUEL.selectedPlayer;
+        area = DUEL.selectedArea;
+        index = DUEL.selectedIndex;
+        Ov002_BeginEventGroup();
+        Ov002_SendSlotWithoutSourceId(effect, player, area + index);
+        Ov002_SendSlotWithoutSourceId(effect, effect->player, effect->slot);
+        Ov002_EndEventGroup();
         return 1;
     }
     }

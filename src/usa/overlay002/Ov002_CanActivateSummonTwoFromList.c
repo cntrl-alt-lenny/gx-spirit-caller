@@ -10,7 +10,7 @@ struct Func02205278Self {
 
 extern int Ov002_CanSpecialSummon(int a);
 extern int Ov002_CountFreeMonsterZones(int bit);
-extern int Ov002_CountListableCards(unsigned int player, unsigned int card, int filter);
+extern int Ov002_CountListableCards(int player, int card, int filter);
 
 int Ov002_CanActivateSummonTwoFromList(struct Func02205278Self *self) {
     if (Ov002_CanSpecialSummon(self->f2.bit0) == 0)

@@ -6,18 +6,18 @@ extern Ov002Slot gOv002_SavedBattleSlots[], gOv002_SavedTargetSlot;
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetIcon(int id);
 extern int Card_IsMonster(int id);
-extern int func_02031208(int);
+extern int Card_TracksSpellActivation(int x);
 extern int Ov002_DecideDuelWinner(void);
 extern void Ov002_SendLinkMessage(int message, int header, void *payload, int bytes);
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_GetBattleCardIdBeforeAliases(Ov002Slot *);
-extern void Ov002_QueueCommand(u16 command, u16, u16, u16);
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
         unsigned short value);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern int func_ov002_021e2e38(Ov002Effect *self);
-extern void func_ov002_021e2e80(int mode, u32 packed, int copy, u32 value);
+extern int Ov002_IsRemoteEffect(Ov002Effect *self);
+extern void Ov002_QueuePackedEffect(int queue, u32 trigger, int copy, u32 value);
 extern int Ov002_ShouldShowChainActivation(Ov002Effect *link);
 extern int Ov002_CanReplyToChainLink(Ov002Effect *link);
 extern int Ov002_RunChainReply(Ov002Effect *link, int side);
@@ -28,9 +28,9 @@ extern int Ov002_RecheckFieldEffects(void);
 extern int Ov002_StartEffect(void *effect, int previous);
 extern int Ov002_HasStartEffectHandler(Ov002Effect *effect);
 extern int Ov002_HasChooseEffectHandler(Ov002Effect *effect);
-extern int Ov002_RunEffectChoice(void *effect, int previous);
+extern int Ov002_RunEffectChoice(Ov002Effect *effect, Ov002Effect *previous);
 extern int Ov002_ShouldHighlightChainCard(Ov002Effect *effect);
-extern void Ov002_CopyDuelBytes(int destination, int source, int size);
+extern void Ov002_CopyDuelBytes(void *destination, const void *source, int size);
 
 /* Start and Choose each wait on zero, succeed on a positive result and fail on a negative. */
 int Ov002_BuildChain(void) {
@@ -84,7 +84,7 @@ int Ov002_BuildChain(void) {
                         continue;
                     }
                     if (Card_GetType(link->id) == CARD_TYPE_SPELL) {
-                        if (func_02031208(id)) {
+                        if (Card_TracksSpellActivation(id)) {
                             trackActivation = 1;
                         }
                         switch (id) {
@@ -137,13 +137,13 @@ int Ov002_BuildChain(void) {
             EFFECTS.buildState += 2;
             return 1;
         }
-        if (func_ov002_021e2e38(link)) {
+        if (Ov002_IsRemoteEffect(link)) {
             Ov002_SendLinkMessage(LINK_START, EFFECTS.current, link, sizeof(Ov002Effect));
         }
         EFFECTS.buildState++;
         EFFECTS.handlerState = 0;
     case 3:
-        if (!func_ov002_021e2e38(link)) {
+        if (!Ov002_IsRemoteEffect(link)) {
             result = Ov002_StartEffect(link, (int)previous);
             if (result) {
                 link->startOK = (u16)(result > 0);
@@ -165,14 +165,14 @@ int Ov002_BuildChain(void) {
             EFFECTS.buildState += 2;
             return 1;
         }
-        if (func_ov002_021e2e38(link)) {
+        if (Ov002_IsRemoteEffect(link)) {
             Ov002_SendLinkMessage(LINK_CHOOSE, EFFECTS.current, link, sizeof(Ov002Effect));
         }
         EFFECTS.buildState++;
         EFFECTS.handlerState = 0;
     case 5:
-        if (!func_ov002_021e2e38(link)) {
-            result = Ov002_RunEffectChoice(link, (int)previous);
+        if (!Ov002_IsRemoteEffect(link)) {
+            result = Ov002_RunEffectChoice(link, previous);
             if (result) {
                 link->choiceOK = (u16)(result > 0);
                 LINK_BUFFER.flags |= 0x800;
@@ -244,7 +244,7 @@ int Ov002_BuildChain(void) {
                 return 1;
             }
             for (i = EFFECTS.current; i < EFFECTS.count; i++) {
-                Ov002_CopyDuelBytes((int)&LINKS[i], (int)&LINKS[i + 1], sizeof(Ov002Effect));
+                Ov002_CopyDuelBytes(&LINKS[i], &LINKS[i + 1], sizeof(Ov002Effect));
             }
         }
         if (EFFECTS.current < EFFECTS.count) {
@@ -267,7 +267,7 @@ int Ov002_BuildChain(void) {
         return 1;
     case 8:
         while (EFFECTS.scan < count) {
-            Ov002LinkLocation *entry = &data_ov002_022ce58a[EFFECTS.scan];
+            Ov002LinkLocation *entry = &gOv002_Chain_LinkLocations[EFFECTS.scan];
             int location = entry->slot;
             Ov002_QueueCommand(
                     (u16)((entry->player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_SHOW_CHAIN_LINK),
@@ -298,7 +298,7 @@ int Ov002_BuildChain(void) {
                               (((u32)slot << 16) & 0x1f0000) | SKULL_DESCOVERY_KNIGHT;
                     copy = COPY(SLOT(side, slot).card);
                     if (Ov002_CheckPackedEffectActivation(trigger, (u16)copy, added)) {
-                        func_ov002_021e2e80(APPEND_REPLY, trigger, (u16)copy, added);
+                        Ov002_QueuePackedEffect(APPEND_REPLY, trigger, (u16)copy, added);
                         added++;
                     }
                 }
@@ -309,7 +309,7 @@ int Ov002_BuildChain(void) {
                               (((u32)BATTLE.slot << 16) & 0x1f0000) | SKULL_DESCOVERY_KNIGHT;
                     copy = COPY(BATTLE.savedSlots[0].card);
                     if (Ov002_CheckPackedEffectActivation(trigger, (u16)copy, added)) {
-                        func_ov002_021e2e80(APPEND_REPLY, trigger, (u16)copy, added);
+                        Ov002_QueuePackedEffect(APPEND_REPLY, trigger, (u16)copy, added);
                         added++;
                     }
                 }
@@ -320,7 +320,7 @@ int Ov002_BuildChain(void) {
                               (((u32)BATTLE.otherSlot << 16) & 0x1f0000) | SKULL_DESCOVERY_KNIGHT;
                     copy = COPY(BATTLE.savedSlots[1].card);
                     if (Ov002_CheckPackedEffectActivation(trigger, (u16)copy, added)) {
-                        func_ov002_021e2e80(APPEND_REPLY, trigger, (u16)copy, added);
+                        Ov002_QueuePackedEffect(APPEND_REPLY, trigger, (u16)copy, added);
                         added++;
                     }
                 }

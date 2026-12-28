@@ -51,7 +51,7 @@ enum {
 
 /* Called once a frame while the camera moves; timer counts the move down. */
 typedef int (*CameraCallback)(u16 *timer);
-typedef struct {
+typedef struct Camera {
     int fovySin, fovyCos;           /* of the field of view */
     int aspect, nearClip, farClip;
     int unk14, unk18, unk1c, unk20; /* a guess: the edges of the screen in pixels */
@@ -112,7 +112,7 @@ extern void Ov000_FinishPath(CurvePath *path, int mode);    /* finds the tangent
 extern void Ov000_GetPathPoint(Vec3 *point, const CurvePath *path, int time);
 extern int Ov000_GetPathLength(CurvePath *path, short start, short end, short step);
 extern void Ov000_FreePath(CurvePath *path);
-extern void func_ov000_021aaec4(void *owner);   /* frees the path at 0x50 of it */
+extern void Ov000_ResetOwnerAndFreePath(void *owner);   /* frees the path at 0x50 of it */
 
 /* A button on the touch screen, a rectangle or, with height 0, a circle. */
 enum { BUTTON_IDLE, BUTTON_PRESSED };       /* state */

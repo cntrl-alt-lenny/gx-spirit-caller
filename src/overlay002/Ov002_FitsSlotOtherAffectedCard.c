@@ -7,5 +7,5 @@ int Ov002_FitsSlotOtherAffectedCard(Ov002Effect *effect, int player, int slot) {
     if (COPY(SLOT(player, slot).card) == effect->copy) {
         return 0;
     }
-    return func_ov002_021c1e44(effect, player, slot) == 0;
+    return Ov002_IsSlotUnaffectedByEffect(effect, player, slot) == 0;
 }

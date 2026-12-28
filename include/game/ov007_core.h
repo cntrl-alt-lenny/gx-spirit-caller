@@ -1,6 +1,6 @@
 /* game/ov007_core.h: overlay 7, the viewer for attack effects.
  *
- * A tool of the developers: the table of scenes in main (data_020c4204) calls it "attack effect",
+ * A tool of the developers: the table of scenes in main (gSceneTable) calls it "attack effect",
  * and its Japanese menu on the lower screen "effect view". The upper screen shows the card of a
  * monster in 3D, and the A button plays an attack on it. The player of scripts (script_player.h)
  * draws both; the menu chooses the kind of attack, its size and position, whether it is
@@ -16,7 +16,7 @@
 enum { VIEWER_START, VIEWER_RUN, VIEWER_DONE };
 
 /* The menu. */
-typedef struct {
+typedef struct EffectMenu {
     TextState text;
     int state;                      /* 0x34 */
     int timer;                      /* frames in this state */
@@ -24,12 +24,12 @@ typedef struct {
     int size;                       /* small, middle, large */
     int position;                   /* left, middle, right */
     int isReflected;
-    int monster;                    /* 0x4c: the line of data_020c9694 */
+    int monster;                    /* 0x4c: the line of gCardModels */
 } EffectMenu;                       /* 0x50 bytes */
 extern EffectMenu gOv007_Menu;
 
 /* The upper screen. */
-typedef struct {
+typedef struct EffectView {
     Script *card;
     Script *effect;                 /* 0 when no attack runs */
     int state;

@@ -191,7 +191,7 @@ other compared public projects. The last column names a function that shows it.
 | The right side of a sum comes first (1.2) | That is the compiler's order of evaluation | `GetCharIndex1D` |
 | Load, store, load, store before a call | The arguments are separate | `func_0205cbb8`, call of `func_0205fd94` |
 | Load, load, store, store before a call | A structure is copied or passed by value | `func_0205cbb8`, `callback` |
-| A test whose result is not used | An `if` whose body was compiled out | `Story_HandleChapter45`, `func_ov002_022b3434` |
+| A test whose result is not used | An `if` whose body was compiled out | `Story_HandleChapter45`, `Ov002_UpdateTurnPlayerStub` |
 | One instruction that C cannot express, such as `clz` | A one-line inline helper in the original, not a function in assembly. Whether we write such helpers is not decided | `NNS_G2dCharCanvasInitForOBJ1D` |
 
 ## Source shape
@@ -230,7 +230,7 @@ other compared public projects. The last column names a function that shows it.
   pointer, as a small inline accessor does: `getIndex` in `Sound_UpdatePlayback`.
   Without the `const` there, one load is gone. If the original repeats the load
   in several functions, make that one struct member `volatile`, not the whole
-  struct or pointer (`mode` in `func_02045d0c`). Re-reading through an output
+  struct or pointer (`type` of the match record in `Dwc_HandlePeerDisconnect`). Re-reading through an output
   pointer, not a local, does the same for out-parameters.
 - **Tier:** all.
 - **Source:** `docs/research/codegen-walls.md` C-3 and C-73, and

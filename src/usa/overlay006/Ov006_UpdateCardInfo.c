@@ -16,7 +16,7 @@ int Ov006_UpdateCardInfo(CardInfo *info) {
             } else {
                 part = 0;
             }
-            func_0202cc38(part);
+            CardText_SetView(part);
             info->viewChanged = 0;
         }
         CardText_SetCard(info->card);

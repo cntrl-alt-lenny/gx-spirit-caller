@@ -1,26 +1,31 @@
-#include "game/ov002_areas.h"
-#include "../game/ov002_duel.h"
+#include "../game/ov002_effect_choices.h"
+#include "game/card_ids.h"
 
-extern unsigned int Card_GetLevel(int id);
+extern u32 Card_GetLevel(int id);
 extern int Card_IsMonster(int id);
-extern int func_ov002_021ca360(int arg0, int arg1);
+extern int Ov002_CanSpecialSummonCard(int player, int cardId);
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
-void Ov002_ListCardsForRopeOfSpirit(int player, int unused1, int unused2)
-{
-    unsigned int i = 0;
+/* List the Level 4 monsters in the deck that can be summoned, except a copy recorded for Parasite
+ * Paracide. */
+void Ov002_ListCardsForRopeOfSpirit(int player, int unusedCard, int unusedFilter) {
+    u32 deckIndex = 0;
     int id;
-    Ov002CardWord *slot;
-    if (data_ov002_022cf08c.players[player & 1].deckCount <= i) return;
-    slot = data_ov002_022cf08c.players[player & 1].deck;
+    Ov002CardWord *card;
+
+    if (DUEL.players[player & 1].deckCount <= deckIndex) {
+        return;
+    }
+    card = DUEL.players[player & 1].deck;
     do {
-        id = slot->id;
-        if (Card_IsMonster(id) != 0 && Card_GetLevel(id) == 4 && func_ov002_021ca360(player,
-                id) != 0 && Ov002_SlotHasEffectValue(player, PLAYER_EFFECTS, 0x12a1, slot->index *
-                2 + slot->player) == 0)
-            Ov002_AddToCardList(player, DECK, i);
-        i++;
-        slot++;
-    } while (i < data_ov002_022cf08c.players[player & 1].deckCount);
+        id = card->id;
+        if (Card_IsMonster(id) != 0 && Card_GetLevel(id) == 4 &&
+                Ov002_CanSpecialSummonCard(player, id) != 0 &&
+                Ov002_SlotHasEffectValue(player, PLAYER_EFFECTS, PARASITE_PARACIDE,
+                COPY_AT(card)) == 0) {
+            Ov002_AddToCardList(player, DECK, deckIndex);
+        }
+        deckIndex++;
+        card++;
+    } while (deckIndex < DUEL.players[player & 1].deckCount);
 }

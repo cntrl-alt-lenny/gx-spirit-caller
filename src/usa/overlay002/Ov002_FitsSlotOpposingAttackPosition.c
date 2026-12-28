@@ -1,26 +1,27 @@
 #include "../game/ov002_effect_steps.h"
 
-extern unsigned short data_ov002_022cf0c2[];
+extern char gOv002_Duel_BattlePosition[];
 
-int Ov002_FitsSlotOpposingAttackPosition(Ov002Effect *effect, int targetPlayer, int targetSlot) {
-    int player;
-    char *slotBase;
-    Ov002CardWord *slot;
+/* An opposing monster in Attack Position. */
+int Ov002_FitsSlotOpposingAttackPosition(Ov002Effect *effect, int player, int slot) {
+    int side;
+    char *row;
+    Ov002CardWord *card;
 
-    if (targetSlot >= 5) {
+    if (slot >= MONSTER_SLOTS) {
         return 0;
     }
-    player = targetPlayer & 1;
-    slotBase = ((char *)&DUEL) + player * (int)sizeof(Ov002Player);
-    slotBase = slotBase + targetSlot * (int)sizeof(Ov002Slot);
-    slot = (Ov002CardWord *)(slotBase + 0x30);
+    side = player & 1;
+    row = (char *)&DUEL + side * (int)sizeof(Ov002Player);
+    row = row + slot * (int)sizeof(Ov002Slot);
+    card = (Ov002CardWord *)(row + 0x30);
 
-    if (slot->id == 0) {
+    if (card->id == 0) {
         return 0;
     }
-    if (targetPlayer == effect->player) {
+    if (player == effect->player) {
         return 0;
     }
-    return *(unsigned short *)((char *)data_ov002_022cf0c2 + player * (int)sizeof(Ov002Player) +
-            targetSlot * (int)sizeof(Ov002Slot)) == 0;
+    return *(u16 *)(gOv002_Duel_BattlePosition + side * (int)sizeof(Ov002Player) +
+            slot * (int)sizeof(Ov002Slot)) == 0;
 }

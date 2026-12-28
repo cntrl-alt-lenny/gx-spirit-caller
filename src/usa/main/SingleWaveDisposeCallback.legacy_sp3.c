@@ -1,10 +1,12 @@
-extern int SND_GetWaveDataAddress(int arr, int idx);
-extern void SND_SetWaveDataAddress(int a, int b, int c);
+#include "game/library_objects.h"
+
+extern int SND_GetWaveDataAddress(SndWaveArc *waveArc, int index);
+extern void SND_SetWaveDataAddress(SndWaveArc *waveArc, int index, int address);
 extern void SND_InvalidateWaveData(int start, int end);
 
-void SingleWaveDisposeCallback(int a0, int a1, int a2, int a3) {
-    if (SND_GetWaveDataAddress(a2, a3) == a0) {
-        SND_SetWaveDataAddress(a2, a3, 0);
+void SingleWaveDisposeCallback(void *memory, int size, int waveArc, int index) {
+    if (SND_GetWaveDataAddress((SndWaveArc *)waveArc, index) == (int)memory) {
+        SND_SetWaveDataAddress((SndWaveArc *)waveArc, index, 0);
     }
-    SND_InvalidateWaveData(a0, a0 + a1);
+    SND_InvalidateWaveData((int)memory, (int)memory + size);
 }

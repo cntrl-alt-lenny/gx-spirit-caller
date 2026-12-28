@@ -1,24 +1,20 @@
 #include <nitro/os_sync.h>
+#include "game/library_objects.h"
 
-typedef struct {
-    unsigned char active;
-    char pad_01[3];
-    int field_4;
-    int field_8;
-    char pad_0c[0x24 - 0xc];
-    int field_24;
-} Data_021a0890_0207cd7c;
-
-extern Data_021a0890_0207cd7c data_021a0890;
-extern char data_021a089c[];
+/* Seen here as one WcmCpsifWork, though it spans three data: gWcmCpsifWork (0x00, 4 bytes),
+ * gWCM_SendDcfThreadQueue (0x04, 8 bytes) and gWcmCpsifMutex (0x0c: the mutex, then sendResult and
+ * recvCallback). The code reaches the fields from the first one's address; with three separate
+ * objects the bytes differ. */
+extern WcmCpsifWork gWcmCpsifWork;
+extern char gWcmCpsifMutex[]; /* gWcmCpsifWork.mutex */
 
 void WCMi_InitCpsif(void) {
-    if (data_021a0890.active != 0) {
+    if (gWcmCpsifWork.initialized != 0) {
         return;
     }
-    data_021a0890.active = 1;
-    data_021a0890.field_24 = 0;
-    data_021a0890.field_8 = 0;
-    data_021a0890.field_4 = 0;
-    OS_InitMutex(data_021a089c);
+    gWcmCpsifWork.initialized = 1;
+    gWcmCpsifWork.sendResult = 0;
+    gWcmCpsifWork.sendQueueTail = 0;
+    gWcmCpsifWork.sendQueueHead = 0;
+    OS_InitMutex(gWcmCpsifMutex);
 }

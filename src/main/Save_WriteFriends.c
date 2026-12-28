@@ -15,13 +15,13 @@ int Save_WriteFriends(Friend *friends) {
         if (lock != -3) {
             header[0] = FRIEND_MAGIC;
             header[1] = Save_GetChecksum(friends, FRIEND_BYTES);
-            func_0209bfe4((u16)lock);
+            Cartridge_LockBackup((u16)lock);
             if ((gSaveState.error |= !readSaveData(0, &status, 4)) == 0) {
                 if ((gSaveState.error |= !writeSaveData(FRIEND_ADDRESS, header, 8)) == 0) {
                     gSaveState.error |= !writeSaveData(FRIEND_ADDRESS + 8, friends, FRIEND_BYTES);
                 }
             }
-            func_0209bfd4(lock & 0xffff);
+            Cartridge_UnlockBackup(lock & 0xffff);
             OS_ReleaseLockID((u32)lock << 16 >> 16);
         }
     }

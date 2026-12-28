@@ -40,9 +40,11 @@ typedef struct {
     Range ranges[3];
 } Globals;
 
-extern Globals data_0218cae8;
-extern Node *TextureVram_InsertByAddress(Node *node, Node *at);
-extern void func_02010e98(void);
+extern Globals gTextureVram;
+struct VramBlock;                   /* Node in game/object3d.h */
+extern struct VramBlock *TextureVram_InsertByAddress(struct VramBlock *block,
+                                                     struct VramBlock *after);
+extern void TextureVram_FatalErrorStub(void);
 
 static inline int findRange(Globals *g, Query *q) {
     u32 i;
@@ -55,7 +57,7 @@ static inline int findRange(Globals *g, Query *q) {
         }
     }
     if (found < 0) {
-        func_02010e98();
+        TextureVram_FatalErrorStub();
         for (;;) {
         }
     }
@@ -75,7 +77,7 @@ static inline Node *findSlot(Node *pool) {
 
 int TextureVram_AcquireBlock(void *arg, Node *node, int kind, int locked, int skip) {
     Query *q = 0;
-    Globals *g = &data_0218cae8;
+    Globals *g = &gTextureVram;
     Other *other = 0;
     Node *pool;
     Node **head;
@@ -141,7 +143,7 @@ int TextureVram_AcquireBlock(void *arg, Node *node, int kind, int locked, int sk
             node->next = *head;
             *head = node;
         } else {
-            TextureVram_InsertByAddress(node, *head);
+            TextureVram_InsertByAddress((struct VramBlock *)node, (struct VramBlock *)*head);
         }
     }
     node->refs++;

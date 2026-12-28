@@ -1,20 +1,22 @@
-typedef unsigned short u16;
+#include "game/ov002_field.h"
 
-extern char data_ov002_022cf16c[];
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CanIncreaseSlotCounter(int player, int i);
+extern int Ov002_CanIncreaseSlotCounter(int player, int slot);
 
-int Ov002_CountSpellTrapsBelowCounterLimit(int player, int target) {
-    int i;
+/* Counts the player's active copies of a Spell or Trap that can still take a counter. */
+int Ov002_CountSpellTrapsBelowCounterLimit(int player, int cardId) {
+    int slot;
     int count = 0;
-    char *row = data_ov002_022cf16c + (player & 1) * 0x868 + 0x64;
-    for (i = 5; i <= 10; i++, row += 0x14) {
-        int r = Ov002_GetSlotCardId(player, i);
-        if (r > 0 && r == target) {
-            unsigned int f40 = *(unsigned int *)(row + 0x40);
-            u16 f38 = *(u16 *)(row + 0x38);
-            if ((f38 & ~((f40 >> 6) & 1) & ~(((f40 >> 1) | (f40 >> 2)) & 1)) != 0) {
-                if (Ov002_CanIncreaseSlotCounter(player, i) != 0) {
+
+    for (slot = FIRST_BACK_ROW; slot <= FIELD_SLOT; slot++) {
+        int slotCardId = Ov002_GetSlotCardId(player, slot);
+
+        if (slotCardId > 0 && slotCardId == cardId) {
+            u32 flags = SLOT(player, slot).flags;
+            u16 faceUp = SLOT(player, slot).faceUp;
+
+            if (EFFECT_ACTIVE(faceUp, flags) != 0) {
+                if (Ov002_CanIncreaseSlotCounter(player, slot) != 0) {
                     count++;
                 }
             }

@@ -1,15 +1,5 @@
 /* Chapter 30. */
-#include "game/system_work.h"
-
-extern void SysWork_SetMusic(unsigned int music);
-extern void SysWork_ClearMusic(void);
-extern unsigned int SysWork_GetDuelResult(void);
-extern int SysWork_GetPlace(void);
-extern void Academy_ClosePlace(int place);
-extern void MapPlace_Open(int place);
-extern void MapPlace_Close(int place);
-extern void SysWork_MarkStoryDay(void);
-extern unsigned int StoryEvent_GetTrigger(StoryRequest *event);
+#include "game/system_calls.h"
 
 void Story_HandleChapter30(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();
@@ -19,55 +9,55 @@ void Story_HandleChapter30(StoryRequest *event) {
     }
     switch (system->part) {
     case 1:
-        if (StoryEvent_GetTrigger(event) != 3) {
+        if (StoryEvent_GetTrigger(event) != STORY_TRIGGER_ACADEMY) {
             return;
         }
-        if (SysWork_GetPlace() != 0x7a) {
+        if (SysWork_GetPlace() != ACADEMY_INFIRMARY) {
             return;
         }
-        event->chapterScript = 0x001e0100;
-        Academy_ClosePlace(0x7a);
+        event->chapterScript = CHAPTER_SCRIPT(30, 1, 0);
+        Academy_ClosePlace(ACADEMY_INFIRMARY);
         return;
     case 2:
-        if (StoryEvent_GetTrigger(event) == 4) {
-            event->chapterScript = 0x001e0200;
+        if (StoryEvent_GetTrigger(event) == STORY_TRIGGER_ROOM) {
+            event->chapterScript = CHAPTER_SCRIPT(30, 2, 0);
         }
         return;
     case 3:
-        event->chapterScript = 0x001e0300;
-        *(int *)((char *)system + 0x900) |= 0x1000000;
-        SysWork_SetMusic(0x14);
-        MapPlace_Open(0xc);
+        event->chapterScript = CHAPTER_SCRIPT(30, 3, 0);
+        system->staysUp = 1;
+        SysWork_SetMusic(20);
+        MapPlace_Open(MAP_HAUNTED_DORM);
         return;
     case 4:
-        switch (system->unk924) {
+        switch (system->partStep) {
         case 1:
-            system->unk924 = 4;
+            system->partStep = 4;
+            /* fallthrough */
         case 4:
-            if (SysWork_GetPlace() != 0x71) {
+            if (SysWork_GetPlace() != PLACE_ON_MAP(MAP_HAUNTED_DORM)) {
                 return;
             }
-            event->chapterScript = 0x001e0400;
+            event->chapterScript = CHAPTER_SCRIPT(30, 4, 0);
             SysWork_ClearMusic();
-            *(int *)((char *)system + 0x8e0) = (*(int *)((char *)system + 0x8e0) & ~1) | 1;
+            system->storyChosen = 1;
             return;
         case 3:
             if (system->storyChosen != 0) {
                 return;
             }
-            if (SysWork_GetDuelResult() == 0) {
-                event->chapterScript = 0x001e0401;
+            if (SysWork_GetDuelResult() == RESULT_WON) {
+                event->chapterScript = CHAPTER_SCRIPT(30, 4, 1);
                 return;
             } else {
-                event->chapterScript = 0x001e0402;
+                event->chapterScript = CHAPTER_SCRIPT(30, 4, 2);
                 return;
             }
-            return;
         case 2:
-            event->chapterScript = 0x001e0403;
-            *(int *)((char *)system + 0x900) &= ~0x1000000;
+            event->chapterScript = CHAPTER_SCRIPT(30, 4, 3);
+            system->staysUp = 0;
             SysWork_MarkStoryDay();
-            MapPlace_Close(0xc);
+            MapPlace_Close(MAP_HAUNTED_DORM);
             return;
         }
         return;

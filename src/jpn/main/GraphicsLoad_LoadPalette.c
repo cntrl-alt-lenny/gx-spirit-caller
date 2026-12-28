@@ -2,52 +2,55 @@
 
 #include <nitro/os_cache.h>
 
-extern void func_0208f0dc(void);
-extern void func_0208f19c(void);
-extern void func_0208f1c0(void);
-extern void func_0208f280(void);
+extern void Vram_EndSubSpritePaletteLoad(void);
+extern void Vram_BeginSubSpritePaletteLoad(void);
+extern void Vram_EndSubBgPaletteLoad(void);
+extern void Vram_BeginSubBgPaletteLoad(void);
 extern void GX_EndLoadBGExtPltt(void);
 extern void GX_LoadBGExtPltt(void *src, int offset, int size);
 extern void GX_BeginLoadBGExtPltt(void);
 
+#define EXTENDED_SLOT_SIZE 0x2000       /* 16 palettes of 256 colours */
+
 int GraphicsLoad_LoadPalette(BackgroundLoad *load, PaletteBlock *palette) {
-    int count;
+    int size;
     int slot;
 
-    /* A non-zero override gives the byte count, and slots 4 to 7 are negative. */
+    /* The request can give the size in bytes itself. */
     if (load->unk20 == 0) {
-        count = palette->count << 1;
+        size = palette->count * sizeof(palette->colours[0]);
     } else {
-        count = load->unk20;
+        size = load->unk20;
     }
+    /* This is load->extendedSlot, but with its sign: 4 to 7 are negative and load nothing. */
     slot = (load->placement << 15) >> 29;
 
     if (load->paletteOffset < 0 || slot < 0) {
         return 0;
     }
-    if (count == 0) {
+    if (size == 0) {
         return 0;
     }
 
-    DC_FlushRange(palette->colours, count);
+    DC_FlushRange(palette->colours, size);
 
     switch (load->layer) {
     case LAYER_OBJ:
         if (load->useExtendedPalette != 0) {
             GX_BeginLoadOBJExtPltt();
-            GX_LoadOBJExtPltt(palette->colours, load->paletteOffset + (slot << 13), count);
-            func_0208f2a4();
+            GX_LoadOBJExtPltt(palette->colours, load->paletteOffset + slot * EXTENDED_SLOT_SIZE, size);
+            Vram_EndSpritePaletteLoad();
         } else {
-            GX_LoadOBJPltt(palette->colours, load->paletteOffset, count);
+            GX_LoadOBJPltt(palette->colours, load->paletteOffset, size);
         }
         break;
     case LAYER_DB_OBJ:
         if (load->useExtendedPalette != 0) {
-            func_0208f19c();
-            GXS_LoadOBJExtPltt(palette->colours, load->paletteOffset + (slot << 13), count);
-            func_0208f0dc();
+            Vram_BeginSubSpritePaletteLoad();
+            GXS_LoadOBJExtPltt(palette->colours, load->paletteOffset + slot * EXTENDED_SLOT_SIZE, size);
+            Vram_EndSubSpritePaletteLoad();
         } else {
-            GXS_LoadOBJPltt(palette->colours, load->paletteOffset, count);
+            GXS_LoadOBJPltt(palette->colours, load->paletteOffset, size);
         }
         break;
     case LAYER_BG0:
@@ -56,10 +59,10 @@ int GraphicsLoad_LoadPalette(BackgroundLoad *load, PaletteBlock *palette) {
     case LAYER_BG3:
         if (load->useExtendedPalette != 0) {
             GX_BeginLoadBGExtPltt();
-            GX_LoadBGExtPltt(palette->colours, load->paletteOffset + (slot << 13), count);
+            GX_LoadBGExtPltt(palette->colours, load->paletteOffset + slot * EXTENDED_SLOT_SIZE, size);
             GX_EndLoadBGExtPltt();
         } else {
-            GX_LoadBGPltt(palette->colours, load->paletteOffset, count);
+            GX_LoadBGPltt(palette->colours, load->paletteOffset, size);
         }
         break;
     case LAYER_DB_BG0:
@@ -67,11 +70,11 @@ int GraphicsLoad_LoadPalette(BackgroundLoad *load, PaletteBlock *palette) {
     case LAYER_DB_BG2:
     case LAYER_DB_BG3:
         if (load->useExtendedPalette != 0) {
-            func_0208f280();
-            GXS_LoadBGExtPltt(palette->colours, load->paletteOffset + (slot << 13), count);
-            func_0208f1c0();
+            Vram_BeginSubBgPaletteLoad();
+            GXS_LoadBGExtPltt(palette->colours, load->paletteOffset + slot * EXTENDED_SLOT_SIZE, size);
+            Vram_EndSubBgPaletteLoad();
         } else {
-            GXS_LoadBGPltt(palette->colours, load->paletteOffset, count);
+            GXS_LoadBGPltt(palette->colours, load->paletteOffset, size);
         }
         break;
     default:

@@ -10,7 +10,7 @@ struct Obj {
 
 int Ov002_GetOwnListableHandAction(int a, int b, int c)
 {
-    struct Obj *p = *(struct Obj **)(data_ov002_022ce288 + 0x48c);
+    struct Obj *p = *(struct Obj **)(gOv002_Chain + 0x48c);
     if (a == (p->a ^ p->c) && b == 11) {
         int v = p->f0;
         if (v == 0x183e) {

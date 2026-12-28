@@ -13,14 +13,15 @@ struct Obj {
 };
 
 extern unsigned int Card_GetType(int id);
-extern int Ov002_CountFaceUpMonstersOfTypeExcept(int side, unsigned int attr, int skip);
-int Ov002_CanActivateTriage(struct Obj *self, int arg) {
+extern int Ov002_CountFaceUpMonstersOfTypeExcept(int player, int type, int exceptSlot);
+struct Ov002Effect;
+int Ov002_CanActivateTriage(struct Obj *self, struct Ov002Effect *arg) {
     unsigned int attr;
     if (arg != 0) return 0;
     switch (self->type) { case 0x1f: case 0x20: case 0x21:
         attr = self->side & 1;
-        if (data_ov002_022cf16c.players[attr].slots[self->slot].card.id != 0) {
-            attr = Card_GetType(data_ov002_022cf16c.records[self->card].id);
+        if (gOv002_Duel.players[attr].slots[self->slot].card.id != 0) {
+            attr = Card_GetType(gOv002_Duel.records[self->card].id);
             if (Ov002_CountFaceUpMonstersOfTypeExcept(0, attr, self->side == 0 ? self->slot : -1) != 0) return 1;
             if (Ov002_CountFaceUpMonstersOfTypeExcept(1, attr, self->side == 1 ? self->slot : -1) != 0) return 1;
         }

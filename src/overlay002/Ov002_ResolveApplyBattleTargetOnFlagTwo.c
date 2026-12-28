@@ -1,28 +1,27 @@
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "game/ov002_effect_steps.h"
+#include "game/ov002_turn.h"
 
-extern unsigned int data_ov002_022d016c[];
-extern char data_ov002_022cf1a4[];
+extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
+        u16 kind, u16 value);
 
-extern int Ov002_IsTargetStillThere(u16 *self, int idx, int out);
-extern unsigned short Ov002_GetTargetSlot(u16 *p, int a);
-extern int func_ov002_021d5a08(u16 *p, int a, int b, u16 c, u16 d, u16 e);
+/* Only while bit 1 of the duel flags is set and bit 0 (a battle is worked out) is clear. */
+int Ov002_ResolveApplyBattleTargetOnFlagTwo(Ov002Effect *effect) {
+    u32 flags = TURN.flags;
 
-int Ov002_ResolveApplyBattleTargetOnFlagTwo(u16 *p) {
-    unsigned int flags = data_ov002_022d016c[0xd0 / 4];
     if (flags & 1) {
         return 0;
     }
     if (!((flags >> 1) & 1)) {
         return 0;
     }
-    if (Ov002_IsTargetStillThere(p, 0, 0)) {
-        int r0 = Ov002_GetTargetSlot(p, 0);
-        int lo = (u8)r0;
-        u16 r = r0;
-        int hi = (u8)(r >> 8);
-        if (*(u16 *)(data_ov002_022cf1a4 + (lo & 1) * 0x868 + hi * 0x14) != 0) {
-            func_ov002_021d5a08(p, lo, hi, *p, 4, 0);
+    if (Ov002_IsTargetStillThere(effect, 0, 0)) {
+        int target = Ov002_GetTargetSlot(effect, 0);
+        int player = (u8)target;
+        u16 location = target;
+        int slot = (u8)(location >> 8);
+
+        if (SLOT(player, slot).faceUp != 0) {
+            Ov002_TryAddSlotEffect(effect, player, slot, effect->id, 4, 0);
         }
     }
     return 0;

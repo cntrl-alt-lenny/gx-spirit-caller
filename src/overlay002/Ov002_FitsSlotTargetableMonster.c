@@ -10,5 +10,5 @@ int Ov002_FitsSlotTargetableMonster(Ov002Effect *effect, int player, int slot) {
     if (sr->card.id == 0) {
         return 0;
     }
-    return func_ov002_021c1ef0(effect, player, slot) != 0;
+    return Ov002_CanTargetSlot(effect, player, slot) != 0;
 }

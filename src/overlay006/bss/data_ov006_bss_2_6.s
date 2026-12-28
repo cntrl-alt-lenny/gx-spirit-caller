@@ -2,6 +2,6 @@
 
         .bss
 
-        .global data_ov006_0224f2e8
-data_ov006_0224f2e8:
+        .global gOv006_LimitListScene
+gOv006_LimitListScene:
         .space 0xc

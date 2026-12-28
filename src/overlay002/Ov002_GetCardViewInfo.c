@@ -3,7 +3,7 @@
 
 typedef struct CardView CardView;
 
-extern char data_ov002_022cf1ac[];
+extern char gOv002_Duel_SlotFlags[];
 extern int Card_IsMonster(int id);
 extern CardView *Ov002_FindCardViewInfo(int cardId);
 
@@ -11,7 +11,7 @@ CardView *Ov002_GetCardViewInfo(void *unused, int id, int allowFallback, int pla
     CardView *result;
 
     if (Card_IsMonster(id) == 0 && player >= 0 && slot >= 0) {
-        if (!((*(unsigned int *)(data_ov002_022cf1ac + (player & 1) * (int)sizeof(Ov002Player) +
+        if (!((*(unsigned int *)(gOv002_Duel_SlotFlags + (player & 1) * (int)sizeof(Ov002Player) +
                 slot * (int)sizeof(Ov002Slot)) >> 10) & 1)) {
             id = MAGICAL_HATS;
         }

@@ -29,14 +29,14 @@ struct SockAddr {
     int addr;
 };
 
-extern const char *data_0219ecd0;
-extern char data_02101dfc[];
+extern const char *gGsListServerHostOverride;
+extern char gGsServerListHostFormat[];
 
-extern int func_0206b1f8(const signed char *s, unsigned int divisor);
-extern int func_02054c0c(int a);
+extern int GsServerList_HashName(const signed char *s, unsigned int divisor);
+extern int Gs_ParseIpv4Address(char *text);
 extern hostent_0206ebe8_t *SOC_GetHostByName(char *name);
 extern int Gs_OpenSocket(int unused0, int unused1, int unused2);
-extern int func_02054db8(int sock, struct SockAddr *addr, int len);
+extern int Gs_ConnectSocket(int sock, struct SockAddr *addr, unsigned char len);
 extern int Gs_CloseSocket(int socket);
 
 int GsServerList_ConnectToListServer(struct Ctx *ctx) {
@@ -47,15 +47,15 @@ int GsServerList_ConnectToListServer(struct Ctx *ctx) {
     int hash;
     hostent_0206ebe8_t *he;
 
-    hash = func_0206b1f8(ctx->name, 0x14);
-    if (data_0219ecd0 != 0) {
-        strcpy(buf, data_0219ecd0);
+    hash = GsServerList_HashName(ctx->name, 0x14);
+    if (gGsListServerHostOverride != 0) {
+        strcpy(buf, gGsListServerHostOverride);
     } else {
-        sprintf(buf, data_02101dfc, ctx->name, hash);
+        sprintf(buf, gGsServerListHostFormat, ctx->name, hash);
     }
     sa.family = 2;
     sa.port = 0xee70;
-    sa.addr = func_02054c0c((int)buf);
+    sa.addr = Gs_ParseIpv4Address(buf);
     if (sa.addr == -1) {
         he = SOC_GetHostByName(buf);
         if (he == 0) {
@@ -72,7 +72,7 @@ int GsServerList_ConnectToListServer(struct Ctx *ctx) {
             return 1;
         }
     }
-    if (func_02054db8(ctx->sock, &sa, 8) == 0) {
+    if (Gs_ConnectSocket(ctx->sock, &sa, 8) == 0) {
         return 0;
     }
     Gs_CloseSocket(ctx->sock);

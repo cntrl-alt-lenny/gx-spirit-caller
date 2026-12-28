@@ -32,7 +32,7 @@ int Ov009_InitDisplay(Display *display) {
     Task_Invoke(load.file);
 
     files = gOv009_DisplayFiles;
-    func_0201e7e0();
+    Sprite_DoNothing();
     SpriteSet_Load(&display->animationBank, &display->cellBank, &display->animation, 0xc00, 0,
         VRAM_2D_MAIN, &files, 0, 4 * PALETTE_SIZE, display->files);
     return 1;

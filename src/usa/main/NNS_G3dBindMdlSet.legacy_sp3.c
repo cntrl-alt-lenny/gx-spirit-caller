@@ -1,28 +1,28 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-struct Pack {
-    char pad0[8];
-    u8 pad8;
-    u8 count;
-    char pad1[4];
-    u16 off;
-};
-extern int NNS_G3dBindMdlTex(void *base, void *obj);
-extern int NNS_G3dBindMdlPltt(void *p, void *ctx);
+#include "game/library_objects.h"
 
-int NNS_G3dBindMdlSet(struct Pack *a, void *ctx) {
-    u32 i;
+/* The model block of a resource file. */
+typedef struct ModelSet {
+    unsigned int signature;
+    unsigned int size;
+    G3dDictionary models; /* 0x08: the data of an entry is the offset of a model */
+} ModelSet;
+
+extern int NNS_G3dBindMdlTex(G3dModel *model, G3dTex *tex);
+extern int NNS_G3dBindMdlPltt(G3dModel *model, G3dTex *tex);
+
+/* Binds the textures and palettes of every model; 0 if any name was not found. */
+int NNS_G3dBindMdlSet(ModelSet *modelSet, G3dTex *tex) {
+    unsigned int i;
     int ok = 1;
 
-    for (i = 0; i < a->count; i++) {
-        u16 off = a->off;
-        u16 stride = *(u16 *)((char *)a + 8 + off);
-        char *e = (char *)a + 8 + off + stride * i;
-        void *p = (char *)a + *(u32 *)(e + 4);
+    for (i = 0; i < modelSet->models.entryCount; i++) {
+        unsigned short offset = modelSet->models.entriesOffset;
+        unsigned short entrySize = *(unsigned short *)((char *)&modelSet->models + offset);
+        char *entry = (char *)&modelSet->models + offset + entrySize * i;
+        G3dModel *model = (G3dModel *)((char *)modelSet + *(unsigned int *)(entry + 4));
 
-        ok &= NNS_G3dBindMdlTex(p, ctx);
-        ok &= NNS_G3dBindMdlPltt(p, ctx);
+        ok &= NNS_G3dBindMdlTex(model, tex);
+        ok &= NNS_G3dBindMdlPltt(model, tex);
     }
     return ok;
 }

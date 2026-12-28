@@ -1,4 +1,4 @@
-extern void func_02095180(int player, unsigned int trackMask, int pitch);
+extern void Snd_WriteTrackPitch(int player, unsigned int trackMask, int pitch);
 
 void NNS_SndPlayerSetTrackPitch(void **handle, unsigned int trackMask, int pitch) {
     unsigned char *p = *handle;
@@ -6,5 +6,5 @@ void NNS_SndPlayerSetTrackPitch(void **handle, unsigned int trackMask, int pitch
     if (p == 0) {
         return;
     }
-    func_02095180(p[60], trackMask, pitch);
+    Snd_WriteTrackPitch(p[60], trackMask, pitch);
 }

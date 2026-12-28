@@ -1,13 +1,13 @@
 #include "ov004_wifi.h"
 #include <nitro/os_irq.h>
 
-extern int func_020a1c48(u32 x, u32 mode);
-extern void MB_DisconnectChild(u32 id);
+extern int Mb_RequestChildAction(u32 child, u32 action);
+extern void MB_DisconnectChild(u32 child);
 
 void Ov004_AcceptMbChild(u16 id) {
     u16 mask;
     int irq;
-    if (func_020a1c48(id, 1)) return;
+    if (Mb_RequestChildAction(id, 1)) return;
     mask = ~(1 << id);
     irq = OS_DisableIrq();
     gOv004_MbWork->status.connected &= mask;

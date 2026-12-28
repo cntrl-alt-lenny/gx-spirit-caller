@@ -1,28 +1,24 @@
 /* Keep the pool header initialised here. The code needs two references to its address. */
 #include <nitro/mi.h>
 
-typedef struct {
-    const void *active;
-    char rest[0xdc];
-} Entry;
+#include "game/script_objects.h"
 
 typedef struct {
-    Entry *entries;
+    ScriptBackground *entries;
     int count;
 } Pool;
 
 extern void *Task_PostLocked(int size, int alignment, int group);
 extern void Task_InvokeLocked(void *block);
-extern int Script_ReleaseBackground(Entry *o);
-Pool data_0219a924 = { 0 };
+Pool gScriptBackgroundPool = { 0 };
 
 int Script_InitBackgroundPool(int count) {
-    Pool *pool = &data_0219a924;
+    Pool *pool = &gScriptBackgroundPool;
 
     Fill32(0, pool, sizeof(Pool));
     pool->count = count;
     if (pool->entries == 0) {
-        int size = pool->count * sizeof(Entry);
+        int size = pool->count * sizeof(ScriptBackground);
 
         pool->entries = Task_PostLocked(size, 4, 0);
         Fill32(0, pool->entries, size);
@@ -31,11 +27,11 @@ int Script_InitBackgroundPool(int count) {
 }
 
 int Script_FreeBackgroundPool(void) {
-    Pool *pool = &data_0219a924;
+    Pool *pool = &gScriptBackgroundPool;
     int i;
 
     for (i = 0; i < pool->count; i++) {
-        if (pool->entries[i].active != 0) {
+        if (pool->entries[i].state.pc != 0) {
             Script_ReleaseBackground(&pool->entries[i]);
         }
     }
@@ -48,13 +44,13 @@ int Script_FreeBackgroundPool(void) {
     return 1;
 }
 
-Entry *Script_CreateBackground(const void *value) {
-    Pool *pool = &data_0219a924;
-    Entry *slot;
+ScriptBackground *Script_CreateBackground(const void *value) {
+    Pool *pool = &gScriptBackgroundPool;
+    ScriptBackground *slot;
     int i;
 
     for (i = 0; i < pool->count; i++) {
-        if (pool->entries[i].active == 0) {
+        if (pool->entries[i].state.pc == 0) {
             break;
         }
     }
@@ -62,7 +58,7 @@ Entry *Script_CreateBackground(const void *value) {
         return 0;
     }
     slot = &pool->entries[i];
-    Fill32(0, slot, sizeof(Entry));
-    slot->active = value;
+    Fill32(0, slot, sizeof(ScriptBackground));
+    slot->state.pc = (u32 *)value;
     return slot;
 }

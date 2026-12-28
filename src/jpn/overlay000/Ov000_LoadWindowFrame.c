@@ -7,7 +7,7 @@
 
 void Ov000_LoadWindowFrame(int first) {
     BackgroundLoad load;
-    StoryWindow *window = &data_ov000_021c74e4;
+    StoryWindow *window = &gOv000_Story_Window;
 
     if (first == 0) {
         REG_DB_BG2CNT = (REG_DB_BG2CNT & BGCNT_KEEP) | (BG_MAP(1) | BG_256_COLOURS | BG_TILES(1));

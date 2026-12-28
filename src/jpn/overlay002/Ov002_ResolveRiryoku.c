@@ -1,32 +1,36 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_effect_steps.h"
 
-struct node {
-    u16 kind;
-    u16 pad2;
-    u16 a:2; u16 b:1; u16 c:13;
-};
+extern int Ov002_GetSlotAttack(int player, int slot);
+extern int Ov002_TryAddSlotEffect(Ov002Effect *self, int player, int slot, u16 keyOrSource,
+        u16 kind, u16 value);
 
-extern int Ov002_IsTargetStillThere(void *self, int idx, int *out);
-extern int Ov002_GetSlotAttack(int a, int b);
-extern int func_ov002_021d5918(void *self, int a1, int a2, u16 a3, u16 a4, u16 a5);
+/* Both targets get an effect holding half the first one's attack, in tens. It sets the first one's
+ * attack to that; bit 0 of the value marks the second, which adds it instead. */
+int Ov002_ResolveRiryoku(Ov002Effect *effect) {
+    int second, first;
+    int firstPlayer, firstSlot, secondPlayer, secondSlot, half, value;
 
-int Ov002_ResolveRiryoku(struct node *self) {
-    int tmp, v1, v0;
-    int a, b, c, d, n, i;
-    if (self->b) return 0;
-    if (Ov002_IsTargetStillThere(self, 0, &v0) != 0) {
-        if (Ov002_IsTargetStillThere(self, 1, &v1) != 0) {
-            a = v0 & 0xff;
-            b = ((u16)v0 >> 8) & 0xff;
-            c = v1 & 0xff;
-            d = ((u16)v1 >> 8) & 0xff;
-            n = (Ov002_GetSlotAttack(a, b) + 1) >> 1;
-            if (data_ov002_022cf08c.players[a & 1].slots[b].active == 0) return 0;
-            if (data_ov002_022cf08c.players[c & 1].slots[d].active == 0) return 0;
-            i = n / 10;
-            i = i * 2;
-            func_ov002_021d5918(self, a, b, self->kind, 2, (u16)i);
-            func_ov002_021d5918(self, c, d, self->kind, 2, (u16)(i + 1));
+    if (effect->effectNegated) {
+        return 0;
+    }
+    if (Ov002_IsTargetStillThere(effect, 0, &first) != 0) {
+        if (Ov002_IsTargetStillThere(effect, 1, &second) != 0) {
+            firstPlayer = first & 0xff;
+            firstSlot = ((u16)first >> 8) & 0xff;
+            secondPlayer = second & 0xff;
+            secondSlot = ((u16)second >> 8) & 0xff;
+            half = (Ov002_GetSlotAttack(firstPlayer, firstSlot) + 1) >> 1;
+            if (SLOT(firstPlayer, firstSlot).faceUp == 0) {
+                return 0;
+            }
+            if (SLOT(secondPlayer, secondSlot).faceUp == 0) {
+                return 0;
+            }
+            value = half / 10;
+            value = value * 2;
+            Ov002_TryAddSlotEffect(effect, firstPlayer, firstSlot, effect->id, 2, (u16)value);
+            Ov002_TryAddSlotEffect(effect, secondPlayer, secondSlot, effect->id, 2,
+                    (u16)(value + 1));
         }
     }
     return 0;

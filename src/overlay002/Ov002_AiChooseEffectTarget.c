@@ -10,30 +10,30 @@ struct Battle {
 extern struct Battle gOv002_Battle;
 
 extern int Card_IsSpecialSummonOnly(int card);
-extern int Ov002_FindFaceUpSpellOrTrap(int arg0, int arg1);
-extern int Ov002_CountOtherFaceUpMonstersWithSameId(int a, int b);
+extern int Ov002_FindFaceUpSpellOrTrap(int player, int cardId);
+extern int Ov002_CountOtherFaceUpMonstersWithSameId(int player, int slot);
 extern int Ov002_GetSlotAttack(int a, int b);
 extern int Ov002_GetSlotDefense(int a, int b);
 extern void Ov002_AddTarget(Ov002Effect *effect, int player, int slot);
-extern u16 Ov002_GetTargetSlot(Ov002Effect *effect, int arg1);
+extern u16 Ov002_GetTargetSlot(Ov002Effect *effect, int index);
 extern int Ov002_CountListableCards(int player, int card, int filter);
-extern int Ov002_GetFittingSlotsInCurrentMode(int effect);
+extern int Ov002_GetFittingSlotsInCurrentMode(Ov002Effect *effect);
 extern void Ov002_AiGetMonsterStats(int player, int slot, int *stats);
 extern int Ov002_AiGetBestMonsterStat(int viewer, int player, int skipSlot, int useAttack,
         int useDefence);
-extern int func_ov002_02280df4(Ov002Effect *effect, int player, int exclude, int allowFallback);
+extern int Ov002_AiPickEquipTarget(Ov002Effect *effect, int player, int exclude, int allowFallback);
 extern int Ov002_AiPickMaskedMonsterByStats(int player, u32 mask, int attackOrder,
         int defenceOrder);
 extern int Ov002_AiPickStrongestByPosition(int player, u32 mask, int position);
 /* This wrapper forwards the slot from Ov002_AiPickMaskedMonsterByStats in r0. */
-extern int Ov002_AiPickFittingMonsterExcept(int effect, int player, int attackOrder,
+extern int Ov002_AiPickFittingMonsterExcept(Ov002Effect *effect, int player, int attackOrder,
         int defenceOrder, int skipSlot);
 extern int Ov002_AiPickSlotByScore(int player, u32 mask, Ov002AiScore scoreSlot);
 extern int func_ov002_0228cdc0(int player, u32 mask, int excludeConditional);
 extern int Ov002_AiPickWeakNonPrioritySlot(int player, u32 mask);
-extern int Ov002_AiChooseRandomFittingTarget(void *effect, int player);
-extern int func_ov002_0228d9ec(int player, int slotIndex);
-extern int func_ov002_0228da54(int player, int slotIndex);
+extern int Ov002_AiChooseRandomFittingTarget(Ov002Effect *effect, int player);
+extern int Ov002_AiScoreFaceDownFlipMonster(int player, int slotIndex);
+extern int Ov002_AiScoreFaceUpFlipMonster(int player, int slot);
 /* These scoring callbacks receive the player and slot from Ov002_AiPickSlotByScore. */
 extern int Ov002_AiScoreByBaseAttack(int player, int slotIndex);
 extern int Ov002_AiScoreSlotWithoutFlag8(int player, int slotIndex);
@@ -45,7 +45,7 @@ extern int Ov002_AiScoreAttackAgainst2000(int player, int slotIndex);
 /* Equip effects can pass Legendary Sword as a shared targeting policy. */
 int Ov002_AiChooseEffectTarget(Ov002Effect *effect, Ov002Effect *previous, int policy) {
     int slot, side, otherOffset, j;
-    u32 mask = Ov002_GetFittingSlotsInCurrentMode((int)effect);
+    u32 mask = Ov002_GetFittingSlotsInCurrentMode(effect);
 
     if (!mask) {
         return 1;
@@ -115,13 +115,13 @@ int Ov002_AiChooseEffectTarget(Ov002Effect *effect, Ov002Effect *previous, int p
             }
             break;
         }
-        slot = func_ov002_02280df4(effect, side, -1, 1);
+        slot = Ov002_AiPickEquipTarget(effect, side, -1, 1);
         if (slot >= 0) {
             Ov002_AddTarget(effect, side, slot);
             return 1;
         }
         side = 1 - side;
-        slot = func_ov002_02280df4(effect, side, -1, 1);
+        slot = Ov002_AiPickEquipTarget(effect, side, -1, 1);
         if (slot >= 0) {
             Ov002_AddTarget(effect, side, slot);
             return 1;
@@ -231,7 +231,7 @@ int Ov002_AiChooseEffectTarget(Ov002Effect *effect, Ov002Effect *previous, int p
         }
         break;
     case BOOK_OF_TAIYOU:
-        slot = Ov002_AiPickSlotByScore(effect->player, mask, func_ov002_0228d9ec);
+        slot = Ov002_AiPickSlotByScore(effect->player, mask, Ov002_AiScoreFaceDownFlipMonster);
         if (slot >= 0) {
             Ov002_AddTarget(effect, effect->player, slot);
             return 1;
@@ -250,7 +250,7 @@ int Ov002_AiChooseEffectTarget(Ov002Effect *effect, Ov002Effect *previous, int p
             Ov002_AddTarget(effect, effect->player, effect->slot);
             return 1;
         }
-        slot = Ov002_AiPickFittingMonsterExcept((int)effect, effect->player, 1, 1, -1);
+        slot = Ov002_AiPickFittingMonsterExcept(effect, effect->player, 1, 1, -1);
         if (slot >= 0) {
             Ov002_AddTarget(effect, effect->player, slot);
             return 1;
@@ -266,10 +266,10 @@ int Ov002_AiChooseEffectTarget(Ov002Effect *effect, Ov002Effect *previous, int p
     case ORDER_TO_CHARGE:
     case ORDER_TO_SMASH:
         side = 1 - effect->player;
-        slot = Ov002_AiPickFittingMonsterExcept((int)effect, side, 1, 1, -1);
+        slot = Ov002_AiPickFittingMonsterExcept(effect, side, 1, 1, -1);
         if (slot < 0) {
             side = 1 - side;
-            slot = Ov002_AiPickFittingMonsterExcept((int)effect, side, -1, -1, -1);
+            slot = Ov002_AiPickFittingMonsterExcept(effect, side, -1, -1, -1);
         }
         if (slot >= 0) {
             Ov002_AddTarget(effect, side, slot);
@@ -284,10 +284,10 @@ int Ov002_AiChooseEffectTarget(Ov002Effect *effect, Ov002Effect *previous, int p
     case H_HEATED_HEART:
     case COMMON_SOUL:
         side = effect->player;
-        slot = Ov002_AiPickFittingMonsterExcept((int)effect, side, 1, 1, -1);
+        slot = Ov002_AiPickFittingMonsterExcept(effect, side, 1, 1, -1);
         if (slot < 0) {
             side = 1 - side;
-            slot = Ov002_AiPickFittingMonsterExcept((int)effect, side, -1, -1, -1);
+            slot = Ov002_AiPickFittingMonsterExcept(effect, side, -1, -1, -1);
         }
         if (slot >= 0) {
             Ov002_AddTarget(effect, side, slot);
@@ -296,7 +296,7 @@ int Ov002_AiChooseEffectTarget(Ov002Effect *effect, Ov002Effect *previous, int p
         break;
     case COVERING_FIRE:
     case OJAMUSCLE:
-        slot = Ov002_AiPickFittingMonsterExcept((int)effect, effect->player, 1, 0, -1);
+        slot = Ov002_AiPickFittingMonsterExcept(effect, effect->player, 1, 0, -1);
         if (slot >= 0) {
             Ov002_AddTarget(effect, effect->player, slot);
             return 1;
@@ -414,10 +414,10 @@ int Ov002_AiChooseEffectTarget(Ov002Effect *effect, Ov002Effect *previous, int p
     case RING_OF_DESTRUCTION:
     case MAKIU:
         side = 1 - effect->player;
-        slot = Ov002_AiPickFittingMonsterExcept((int)effect, side, 1, 0, -1);
+        slot = Ov002_AiPickFittingMonsterExcept(effect, side, 1, 0, -1);
         if (slot < 0) {
             side = 1 - side;
-            slot = Ov002_AiPickFittingMonsterExcept((int)effect, side, 1, 0, -1);
+            slot = Ov002_AiPickFittingMonsterExcept(effect, side, 1, 0, -1);
         }
         if (slot >= 0) {
             Ov002_AddTarget(effect, side, slot);
@@ -425,7 +425,7 @@ int Ov002_AiChooseEffectTarget(Ov002Effect *effect, Ov002Effect *previous, int p
         }
         break;
     case DARK_SPIRIT_OF_THE_SILENT:
-        slot = Ov002_AiPickFittingMonsterExcept((int)effect, 1 - effect->player, -1, 1, -1);
+        slot = Ov002_AiPickFittingMonsterExcept(effect, 1 - effect->player, -1, 1, -1);
         if (slot >= 0) {
             Ov002_AddTarget(effect, 1 - effect->player, slot);
             return 1;
@@ -455,7 +455,7 @@ int Ov002_AiChooseEffectTarget(Ov002Effect *effect, Ov002Effect *previous, int p
         }
         break;
     case ASSAULT_ON_GHQ:
-        slot = Ov002_AiPickSlotByScore(effect->player, mask, func_ov002_0228da54);
+        slot = Ov002_AiPickSlotByScore(effect->player, mask, Ov002_AiScoreFaceUpFlipMonster);
         if (slot >= 0) {
             Ov002_AddTarget(effect, effect->player, slot);
             return 1;
@@ -518,7 +518,7 @@ int Ov002_AiChooseEffectTarget(Ov002Effect *effect, Ov002Effect *previous, int p
     case TSUKUYOMI:
     case 0x172a:
     case 0x178e:
-        slot = Ov002_AiPickSlotByScore(effect->player, mask, func_ov002_0228da54);
+        slot = Ov002_AiPickSlotByScore(effect->player, mask, Ov002_AiScoreFaceUpFlipMonster);
         if (slot >= 0) {
             Ov002_AddTarget(effect, effect->player, slot);
             return 1;

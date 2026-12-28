@@ -1,18 +1,16 @@
-/* CPS_SetRootCa: chase global->f4->fa4->f12; if non-null, store a0/a1 at f814/f818.
- * Shares gOsThreadInfo with CPS_SocDatagramMode. Legacy 1.2/sp2p3 (predicated
- * stores). */
-extern char gOsThreadInfo[];
+/* Sets the root certificates for the SSL connection of the running thread's socket. */
+#include "game/cps.h"
 
-void CPS_SetRootCa(int certificates, int count) {
-    char *q = *(char **)(*(char **)(gOsThreadInfo + 4) + 0xa4);
-    char *r;
+void CPS_SetRootCa(CpsSslPublicKey **rootCas, int count) {
+    CpsSocket *socket = gOsThreadInfo.current->socket;
+    CpsSsl *ssl;
 
-    if (!q) {
+    if (!socket) {
         return;
     }
-    r = *(char **)(q + 12);
-    if (r) {
-        *(int *)(r + 0x814) = certificates;
-        *(int *)(r + 0x818) = count;
+    ssl = socket->ssl;
+    if (ssl) {
+        ssl->rootCas = rootCas;
+        ssl->rootCaCount = count;
     }
 }

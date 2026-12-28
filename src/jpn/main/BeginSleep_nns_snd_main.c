@@ -1,7 +1,7 @@
 #include <nitro/snd.h>
 
 extern void NNSi_SndCaptureBeginSleep(void);
-extern void SND_StopTimer(int channels, int capture, int alarms, int d);
+extern void SND_StopTimer(int channels, int capture, unsigned int alarms, int d);
 
 void BeginSleep_nns_snd_main(void) {
     int saved;

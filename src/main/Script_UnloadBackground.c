@@ -1,34 +1,23 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "game/script_objects.h"
+
 extern int Script_UpdateBackgroundPlanes(void *p);
-extern int Script_FreeMotionSlot(int index);
 extern void Task_InvokeLocked(void *block);
 
-typedef struct Obj27ddc {
-    char _p0[0xcc];
-    short cc; /* 0xcc signed handle, -1=none */
-    char _p1[0xcf - 0xce];
-    u8 cf; /* 0xcf flag byte */
-    void *d0; /* 0xd0 */
-    char _p2[0xde - 0xd4];
-    u16 b0 : 1, b1 : 1; /* 0xde */
-} Obj27ddc;
+int Script_UnloadBackground(ScriptBackground *background) {
+    int slot;
 
-int Script_UnloadBackground(Obj27ddc *p) {
-    int h;
-
-    p->b1 = 0;
-    Script_UpdateBackgroundPlanes(p);
-    h = p->cc;
-    if (h >= 0) {
-        Script_FreeMotionSlot(h);
-        p->cc = -1;
-        p->cf &= ~1;
+    background->visible = 0;
+    Script_UpdateBackgroundPlanes(background);
+    slot = background->motion.slot;
+    if (slot >= 0) {
+        Script_FreeMotionSlot(slot);
+        background->motion.slot = -1;
+        background->motion.active = 0;
     }
-    if (p->d0) {
-        Task_InvokeLocked(p->d0);
-        p->d0 = 0;
+    if (background->paletteBuffer) {
+        Task_InvokeLocked(background->paletteBuffer);
+        background->paletteBuffer = 0;
     }
-    p->b0 = 0;
+    background->active = 0;
     return 1;
 }

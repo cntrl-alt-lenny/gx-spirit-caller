@@ -65,7 +65,7 @@ void Ov011_PlacePeople(void) {
     StoryEvent *event;
     int dx, dy;
 
-    switch (data_ov011_021d4000.work.view) {
+    switch (gOv011_MapScene.work.view) {
     case VIEW_AREA:
         area = map->area;
         SysWork_SetArea(area);

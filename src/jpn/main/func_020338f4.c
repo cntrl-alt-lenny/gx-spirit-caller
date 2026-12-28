@@ -1,36 +1,32 @@
-/* func_020338f4: for each of obj->count bit-indices not equal to
- * Dwc_GetLocalPlayerId()'s current value and set in the a1 bitmask, run the
- * per-index gate func_02052b50; if it passes, run func_02046964 — a
- * miss there just clears the bit and keeps scanning, but a HIT there
- * bails out the whole function immediately returning 0. Otherwise
- * (loop exhausted) tail-calls the 3-arg forward function. */
-typedef struct Obj02033944 {
-    char         pad_e98[0xe98];
-    unsigned int count;  /* +0xe98 */
-} Obj02033944;
+#include "../game/wifi_session.h"
 
 extern int Dwc_GetLocalPlayerId(void);
-extern int func_02052b50(int a);
-extern int func_02046964(int a);
-extern int func_02052900(int a, int b, int c);
+extern int DwcData_CanSendMessageType1(int playerId);         /* can a message to the player be sent? */
+extern int Dwc_IsPlayerConnected(int playerId);
+/* Sends to the other players of the mask; returns the mask without those that failed. */
+extern unsigned int DwcData_ProcessRemotePlayerMask(unsigned int mask, void *data, int size);
 
-int func_020338f4(Obj02033944 *obj, int a1, int a2, int a3) {
+/* Sends the data to the other players of the mask once all of them can take it. Returns the mask
+ * without those it did not go to, or 0 while a connected one is still busy. This player's own bit
+ * is not cleared. */
+int Wifi_TrySendReliable(WifiSession *session, unsigned int mask, void *data, int size) {
     int i;
-    for (i = 0; i < obj->count; i++) {
+
+    for (i = 0; i < session->maxPlayers; i++) {
         if (i == Dwc_GetLocalPlayerId()) {
             continue;
         }
-        if (!(a1 & (1 << i))) {
+        if (!(mask & (1 << i))) {
             continue;
         }
-        if (func_02052b50((unsigned char)i) != 0) {
+        if (DwcData_CanSendMessageType1((unsigned char)i) != 0) {
             continue;
         }
-        if (func_02046964(i & 0xff) == 0) {
-            a1 &= ~(1 << i);
+        if (Dwc_IsPlayerConnected(i & 0xff) == 0) {
+            mask &= ~(1 << i);
             continue;
         }
         return 0;
     }
-    return func_02052900(a1, a2, a3);
+    return DwcData_ProcessRemotePlayerMask(mask, data, size);
 }

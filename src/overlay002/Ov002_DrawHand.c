@@ -1,13 +1,12 @@
-#include "game/ov002_field.h"
+#include "game/ov002_turn.h"
 #include "game/ov002_view.h"
 #include <nnsys/g2d.h>
 
 typedef struct { unsigned int attr; unsigned short tile, pad; } Sprite;
 typedef struct { int pad; unsigned int unused:3, flags:2, rest:27; } State;
 extern State gSave;
-extern int data_ov002_022cd73c[];
-extern int data_ov002_022ca390[];
-extern char data_ov002_022d0f98[];
+extern int gOv002_HandCardY[];
+extern char gOv002_BoardOamManager[];
 extern void Ov002_DrawBoardCard(Ov002BoardCard *card);
 
 static inline void position(Sprite *s, int x, int y) {
@@ -44,6 +43,7 @@ static inline unsigned int has_next(Ov002HandView *hand) {
     return result;
 }
 
+/* Draws the visible cards of a hand and the two scroll arrows; unkB8 is -1 or 1 to light one. */
 void Ov002_DrawHand(Ov002HandView *hand) {
     int i;
     Ov002BoardCard *card = hand->cards;
@@ -56,8 +56,8 @@ void Ov002_DrawHand(Ov002HandView *hand) {
     s.tile = 0x1800;
     if (has_prev(hand)) {
         int x, y;
-        y = data_ov002_022ca390[hand->player == (data_ov002_022cd73c[1] ^ 1)] - 16;
-        if (hand->player == (data_ov002_022cd73c[1] ^ 1)) {
+        y = gOv002_HandCardY[hand->player == (DUEL_INFO.localPlayer ^ 1)] - 16;
+        if (hand->player == (DUEL_INFO.localPlayer ^ 1)) {
             x = 230;
             s.attr &= 0xc1fffcff;
         } else {
@@ -66,12 +66,12 @@ void Ov002_DrawHand(Ov002HandView *hand) {
         }
         position(&s, x, y);
         s.tile = (s.tile & 0xfffffc00) | (((hand->unkB8 == -1) * 512 + 1024) / 128);
-        NNS_G2dEntryOamManagerOam(data_ov002_022d0f98, &s, 1);
+        NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &s, 1);
     }
     if (has_next(hand)) {
         int x, y;
-        y = data_ov002_022ca390[hand->player == (data_ov002_022cd73c[1] ^ 1)] - 16;
-        if (hand->player == (data_ov002_022cd73c[1] ^ 1)) {
+        y = gOv002_HandCardY[hand->player == (DUEL_INFO.localPlayer ^ 1)] - 16;
+        if (hand->player == (DUEL_INFO.localPlayer ^ 1)) {
             x = 34;
             s.attr = (s.attr & 0xc1fffcff) | 0x10000000;
         } else {
@@ -80,7 +80,7 @@ void Ov002_DrawHand(Ov002HandView *hand) {
         }
         position(&s, x, y);
         s.tile = (s.tile & 0xfffffc00) | (((hand->unkB8 == 1) * 512 + 1024) / 128);
-        NNS_G2dEntryOamManagerOam(data_ov002_022d0f98, &s, 1);
+        NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &s, 1);
     }
     hand->unkB8 = 0;
 }

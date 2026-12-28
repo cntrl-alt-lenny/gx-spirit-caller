@@ -1,52 +1,41 @@
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef struct {
-    u16 f_0;
-    u16 bit0:1;
-    u16 index:5;
-    u16 pad1:6;
-    u16 hibits:2;
-    u16 pad2:2;
-} Self;
-typedef Self Card021c1e44;
-struct node { char pad[8]; u16 arr8[5]; u16 f18; };
-struct State { char pad[0x5b8]; int state; };
-struct Entry { unsigned int id:13; unsigned int rest:19; char pad[0x10]; };
-struct Side { char pad[0x30]; struct Entry entries[16]; char tail[0x6f8]; };
-extern struct State data_ov002_022ce1a8;
-extern struct Side data_ov002_022cf08c[];
+#include "../game/ov002_effect_steps.h"
+
+enum { TARGET_CHOSEN = 10 };
+
 extern int Card_IsToken(int id);
-extern int Ov002_IsNormalMonsterInSlot(int arg0, int arg1);
-extern int func_ov002_021c1d64(Card021c1e44 *a0, int a1, int a2);
+extern int Ov002_IsNormalMonsterInSlot(int player, int slot);
 extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
-extern void func_ov002_021dea38(int a, int b);
-extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
-extern int Ov002_ChooseEquipTarget(Self *effect, int previous);
-static inline int high_byte(int packed) {
+extern void Ov002_TributeOwnSlot(int player, int slot);
+extern int Ov002_ChooseEquipTarget(Ov002Effect *effect, Ov002Effect *previous);
+
+static inline int highByte(int packed) {
     return (u8)((u16)packed >> 8);
 }
-int Ov002_ChooseSwordOfTheSoulEater(Self *self, int arg1) {
-    int i;
-    int count;
+
+/* After the equip target, tribute every other Normal Monster of the player that the effect can reach and
+ * that is no token. The counter of this card keeps their number. */
+int Ov002_ChooseSwordOfTheSoulEater(Ov002Effect *effect, Ov002Effect *previous) {
+    int slot, count;
     int offset;
-    int index;
-    u16 value;
-    if (data_ov002_022ce1a8.state != 10) {
-        if (Ov002_ChooseEquipTarget(self, arg1) != 0)
-            data_ov002_022ce1a8.state = 10;
+    int targetSlot;
+
+    if (EFFECTS.choiceState != TARGET_CHOSEN) {
+        if (Ov002_ChooseEquipTarget(effect, previous) != 0) {
+            EFFECTS.choiceState = TARGET_CHOSEN;
+        }
         return 0;
     }
-    index = high_byte(Ov002_GetTargetSlot((struct node *)self, 0));
+    targetSlot = highByte(Ov002_GetTargetSlot(effect, 0));
     count = 0;
-    for (i = 0, offset = 0; i <= 4; i++, offset += 0x14) {
-        int id = ((struct Entry *)((char *)data_ov002_022cf08c[self->bit0 & 1].entries + offset))->id;
-        if (i != index && id != 0 && Card_IsToken(id) == 0 &&
-            Ov002_IsNormalMonsterInSlot(self->bit0, i) != 0 &&
-            func_ov002_021c1d64(self, self->bit0, i) == 0) {
-            func_ov002_021dea38(self->bit0, i);
+    for (slot = 0, offset = 0; slot <= LAST_MONSTER_SLOT; slot++, offset += sizeof(Ov002Slot)) {
+        int id = ((Ov002Slot *)((char *)DUEL.players[effect->player & 1].slots + offset))->card.id;
+        if (slot != targetSlot && id != 0 && Card_IsToken(id) == 0 &&
+                Ov002_IsNormalMonsterInSlot(effect->player, slot) != 0 &&
+                Ov002_IsSlotUnaffectedByEffect(effect, effect->player, slot) == 0) {
+            Ov002_TributeOwnSlot(effect->player, slot);
             count++;
         }
     }
-    Ov002_QueueSetSlotCounter(self->bit0, self->index, count);
+    Ov002_QueueSetSlotCounter(effect->player, effect->slot, count);
     return 1;
 }

@@ -6,7 +6,7 @@ extern char gOv004_NoText[];
 void Ov004_ShowFriendError(WifiTask *task) {
     char *text;
 
-    switch (func_020334ec(func_02032638())) {
+    switch (Wifi_GetError(Wifi_GetSession())) {
     case ERROR_FRIEND_10:
         Ov004_OpenDialog(&gOv004_Dialog, gOv004_NoText, DIALOG_OK | DIALOG_SECOND_LOOK);
         break;
@@ -26,5 +26,5 @@ void Ov004_ShowFriendError(WifiTask *task) {
         break;
     }
     SetState(task, WIFI_WAIT_THEN_MENU);
-    func_02033504(func_02032638());
+    Wifi_CleanUpAndClearError(Wifi_GetSession());
 }

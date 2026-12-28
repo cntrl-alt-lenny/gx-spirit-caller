@@ -1,8 +1,9 @@
-/* Gt2_CloseAllConnections: tail-call GsHash_VisitItems(p->_c, &func_020624d8, 0). */
+/* Closes every connection of the socket at once. */
+#include "../game/datagrams.h"
 
-extern void func_020624d8(int *p);
-extern void GsHash_VisitItems(int a, void (*fn)(int *p), int c);
+extern void Gt2_CloseTableEntry(int *p);
+extern void GsHash_VisitItems(HashTable *table, void (*fn)(int *p), void *c);
 
-void Gt2_CloseAllConnections(int *p) {
-    GsHash_VisitItems(p[3], func_020624d8, 0);
+void Gt2_CloseAllConnections(Gt2Socket *socket) {
+    GsHash_VisitItems(socket->connections, Gt2_CloseTableEntry, 0);
 }

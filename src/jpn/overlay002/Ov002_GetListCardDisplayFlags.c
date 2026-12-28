@@ -1,18 +1,29 @@
 #include "../game/ov002_list.h"
-#include "../game/ov002_chain.h"
+#include "../game/ov002_effect_steps.h"
 
-extern char data_ov002_022cf814[];
-enum { LIST_OTHER_PLAYER = 0x8000, LIST_TARGETED = 0x1000, LIST_AREA_MASK = 0x3f };
+enum {
+    LIST_FROM_FIELD = 1,
+    LIST_FROM_HAND = 2,
+    LIST_FROM_DECK = 4,
+    LIST_FROM_GRAVE = 8,
+    LIST_FROM_EXTRA_DECK = 16,
+    LIST_FROM_REMOVED = 32,
+    LIST_AREA_MASK = 0x3f,
+    LIST_USED = 0x40,
+    LIST_CANNOT_SUMMON = 0x80,
+    LIST_TARGETED = 0x1000,
+    LIST_OTHER_PLAYER = 0x8000
+};
+
 extern int Card_IsMonster(int id);
-extern u32 Ov002_FindCard(int copy);
+extern u32 Ov002_FindCard(u32 copy);
 extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_FindInRemoved(u32, u32);
-extern int func_ov002_021c3304(int player, int gravePlayer, int graveIndex);
-extern int func_ov002_021c3528(int, int, int);
-struct node;
-extern u16 Ov002_GetTargetSlot(struct node *, int);
-extern int Ov002_GetTargetCopy(Ov002Effect *effect, int index);
+extern s32 Ov002_FindInRemoved(u32 player, u32 copy);
+extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
+extern int Ov002_CanSpecialSummonFromRemoved(int player, int cardPlayer, int index);
 
+/* Where a card of the open list is, and the marks it gets. A hidden list shows only the area and
+ * the owner. */
 int Ov002_GetListCardDisplayFlags(int index) {
     Ov002CardWord *cards = LIST_CARDS;
     int link, target;
@@ -22,38 +33,42 @@ int Ov002_GetListCardDisplayFlags(int index) {
 
     switch (area) {
     default:
-        flags = 1;
+        flags = LIST_FROM_FIELD;
         break;
     case HAND:
-        flags = 2;
+        flags = LIST_FROM_HAND;
         break;
     case DECK:
-        flags = 4;
+        flags = LIST_FROM_DECK;
         break;
     case GRAVE:
-        flags = 8;
+        flags = LIST_FROM_GRAVE;
         break;
     case EXTRA_DECK:
-        flags = 16;
+        flags = LIST_FROM_EXTRA_DECK;
         break;
     case REMOVED:
-        flags = 32;
+        flags = LIST_FROM_REMOVED;
         break;
     case 16:
         flags = 0;
         break;
     }
-    if (Card_IsMonster(cards[index].id) && (unsigned)(area - GRAVE) <= 1) {
+    if (Card_IsMonster(cards[index].id) && (area == GRAVE || area == REMOVED)) {
         if (area == GRAVE) {
             int pileIndex = Ov002_FindInGrave(cards[index].player, COPY(cards[index]));
-            if (func_ov002_021c3304(DUEL_INFO.localPlayer, cards[index].player, pileIndex) == 0) {
-                flags |= 0x80;
+
+            if (Ov002_CanSpecialSummonFromGrave(DUEL_INFO.localPlayer, cards[index].player,
+                        pileIndex) == 0) {
+                flags |= LIST_CANNOT_SUMMON;
             }
         }
         if (area == REMOVED) {
             int pileIndex = Ov002_FindInRemoved(cards[index].player, COPY(cards[index]));
-            if (func_ov002_021c3528(DUEL_INFO.localPlayer, cards[index].player, pileIndex) == 0) {
-                flags |= 0x80;
+
+            if (Ov002_CanSpecialSummonFromRemoved(DUEL_INFO.localPlayer, cards[index].player,
+                        pileIndex) == 0) {
+                flags |= LIST_CANNOT_SUMMON;
             }
         }
         switch (cards[index].unk15) {
@@ -66,14 +81,14 @@ int Ov002_GetListCardDisplayFlags(int index) {
         }
     }
     if (cards[index].used) {
-        flags |= 0x40;
+        flags |= LIST_USED;
     }
     if (area == REMOVED) {
         u32 location = Ov002_FindCard(COPY(cards[index]));
+
         if ((u8)((u16)location >> 8) == REMOVED) {
-            int value =
-                    (u8) * (u16 *)(data_ov002_022cf814 + ((u8)location & 1) * sizeof(Ov002Player) +
-                                   (u16)(location >> 16) * 2);
+            int value = (u8)DUEL.players[(u8)location & 1].removedValues[(u16)(location >> 16)];
+
             switch (value) {
             case 0x40:
                 flags |= 0x400;
@@ -89,8 +104,10 @@ int Ov002_GetListCardDisplayFlags(int index) {
         for (target = 0; target < effect->targetCount; target++) {
             int targetCopy = Ov002_GetTargetCopy(effect, target);
             int copy = COPY(cards[index]);
+
             if (targetCopy == copy) {
-                u32 location = Ov002_GetTargetSlot((struct node *)effect, target);
+                u32 location = Ov002_GetTargetSlot(effect, target);
+
                 if (area == (u8)((u16)location >> 8)) {
                     flags |= LIST_TARGETED;
                 }
@@ -99,6 +116,7 @@ int Ov002_GetListCardDisplayFlags(int index) {
     }
     {
         int player = cards[index].player;
+
         if (CARD_LIST.mode == LIST_HIDDEN) {
             flags &= LIST_AREA_MASK;
         }

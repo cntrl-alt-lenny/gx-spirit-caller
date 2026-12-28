@@ -1,9 +1,9 @@
 #include "../game/ov002_chain.h"
 
-extern Ov002EffectRecord data_ov002_022c346c[];
-extern Ov002EffectRecord data_ov002_022c07b4[];
-extern Ov002EffectRecord data_ov002_022be09c[];
-extern Ov002EffectRecord data_ov002_022bf2b4[];
+extern Ov002EffectRecord gOv002_Category0Effects[];
+extern Ov002EffectRecord gOv002_Category1EffectRecords[];
+extern Ov002EffectRecord gOv002_Category2EffectRecords[];
+extern Ov002EffectRecord gOv002_PlayerStartedEffects[];
 
 /* Category 2 uses the first table for event 35. Each table is sorted by card ID. */
 Ov002EffectRecord *Ov002_FindEffectRecord(Ov002Effect *effect) {
@@ -14,24 +14,24 @@ Ov002EffectRecord *Ov002_FindEffectRecord(Ov002Effect *effect) {
 
     switch (effect->category) {
     case 0:
-        table = data_ov002_022c346c;
+        table = gOv002_Category0Effects;
         high = 811;
         break;
     case 1:
-        table = data_ov002_022c07b4;
+        table = gOv002_Category1EffectRecords;
         high = 476;
         break;
     case 2:
         if (effect->event == 35) {
-            table = data_ov002_022c346c;
+            table = gOv002_Category0Effects;
             high = 811;
         } else {
-            table = data_ov002_022be09c;
+            table = gOv002_Category2EffectRecords;
             high = 192;
         }
         break;
     case 3:
-        table = data_ov002_022bf2b4;
+        table = gOv002_PlayerStartedEffects;
         high = 223;
         break;
     }

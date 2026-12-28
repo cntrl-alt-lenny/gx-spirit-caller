@@ -1,10 +1,10 @@
 #include "../game/ov002_battle.h"
 #include "game/card_ids.h"
 
-extern int func_ov002_021be1f8(int player, int slot, int mode); /* Has a legal attack. */
+extern int Ov002_HasAttackOption(int player, int slot, int mode); /* Has a legal attack. */
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_CountActiveCards(int id);
-extern int Ov002_IsCardActiveAt(int player, int slot, int id);
+extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern int Ov002_SlotHasEffectKind(int player, int slot, int effectId, int kind);
 extern int Ov002_CountEffectiveSlotLinksById(int player, int slot, int sourceId);
 extern int Ov002_CountFaceUpMonstersLinkedToId(int player, int sourceId);
@@ -14,7 +14,7 @@ extern int Ov002_IsUnaffectedBySpell(int player, int slot, int mode);
 int Ov002_CanDeclineAttackReplay(int player, int slot) {
     int opponent;
 
-    if (func_ov002_021be1f8(player, slot, 0) == 0) {
+    if (Ov002_HasAttackOption(player, slot, 0) == 0) {
         return 1;
     }
     if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, DIFFUSION_WAVE_MOTION) != 0) {

@@ -1,60 +1,47 @@
-#include "../game/ov002_duel.h"
-#include "ov002_core.h"
+#include "../game/ov002_battle.h"
+#include "../game/ov002_effect_steps.h"
 
-struct Ov002SelfBitKind {
-    unsigned short f_0;
-    unsigned short b0 : 1;
-    unsigned short _pad1 : 5;
-    unsigned short kind : 6;
-    unsigned short _pad2 : 4;
-};
+typedef struct {
+    u32 copy : 9;
+} EventCopy;
 
-struct Ov002F14Id {
-    unsigned int id9 : 9;
-};
+extern char gOv002_BattleSides_CardCopy[]; /* sides[0].packed of the battle */
 
-extern char gOv002_Battle[];
-extern char data_ov002_022cd34c[];
-
-extern int Ov002_FindCard(int copy);
-extern int Ov002_GetSlotAttack(int a, int b);
+extern u32 Ov002_FindCard(u32 copy);
+extern int Ov002_GetSlotAttack(int player, int slot);
 extern int Card_GetAttack(int id);
-extern int Ov002_DealEffectDamage(void *card, int side, int amount);
+extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
 
-int Ov002_ResolveDealRecordedAttackDamage(struct Ov002SelfBitKind *self) {
-    int result;
-    int rec;
+/* After a destruction: the other player takes damage equal to the ATK of the battle card that is
+ * not the one in the event value, its current ATK in a monster slot and else its printed ATK. */
+int Ov002_ResolveDealRecordedAttackDamage(Ov002Effect *effect) {
+    int location;
+    int copy;
 
-    if (self->kind != 0x16) {
-        goto end;
-    }
-
-    {
-        int match;
-        if (*(int *)(gOv002_Battle + 0x38)
-            == ((struct Ov002F14Id *)((char *)self + 0x14))->id9) {
-            match = 1;
-        } else {
-            match = 0;
+    if (effect->event == EVENT_DESTROYED) {
+        {
+            int side;
+            if (BATTLE.sides[0].packed == ((EventCopy *)&effect->value)->copy) {
+                side = 1;
+            } else {
+                side = 0;
+            }
+            copy = *(int *)(gOv002_BattleSides_CardCopy + side * sizeof(Ov002BattleCard));
+            location = Ov002_FindCard(copy);
         }
-        rec = *(int *)(data_ov002_022cd34c + match * 0x38);
-        result = Ov002_FindCard(rec);
-    }
+        {
+            u16 halfLocation = (u16)location;
+            u32 slot = (u8)(halfLocation >> 8);
+            int attack;
 
-    {
-        unsigned short u = (unsigned short)result;
-        unsigned int byte1 = (unsigned char)(u >> 8);
-        int r0;
-
-        if (byte1 <= 4) {
-            r0 = Ov002_GetSlotAttack((unsigned char)result, byte1);
-        } else {
-            Ov002CardRecord *slot = &data_ov002_022cf08c.records[rec];
-            r0 = Card_GetAttack(slot->id);
+            if (slot <= LAST_MONSTER_SLOT) {
+                attack = Ov002_GetSlotAttack((u8)location, slot);
+            } else {
+                Ov002CardRecord *record = &DUEL.records[copy];
+                attack = Card_GetAttack(record->id);
+            }
+            Ov002_DealEffectDamage(effect, 1 - effect->player, attack);
         }
-        Ov002_DealEffectDamage(self, 1 - self->b0, r0);
     }
-
-end:
     return 0;
 }

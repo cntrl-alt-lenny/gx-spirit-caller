@@ -1,7 +1,7 @@
-/* func_02037a68: minimal pass-through thunk to func_02037a20. */
+/* func_02037a68: minimal pass-through thunk to Sound_WakeAndCheckLoadOrLowBuffer. */
 
-extern int func_02037a20(int lock);
+extern int Sound_WakeAndCheckLoadOrLowBuffer(int lock);
 
 int func_02037a68(int p) {
-    return func_02037a20(p);
+    return Sound_WakeAndCheckLoadOrLowBuffer(p);
 }

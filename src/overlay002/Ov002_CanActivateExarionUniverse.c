@@ -1,43 +1,22 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov002_effect_steps.h"
+#include "game/ov002_battle.h"
 
-typedef struct {
-    u16 f0;
-    u16 bit0 : 1;
-    u16 idx : 5;
-    u16 kind : 6;
-    u16 pad : 4;
-} Obj;
-
-typedef struct {
-    int pad0;
-    int a;
-    int b;
-    int pad1[4];
-    int c;
-    int d;
-} St;
-
-extern St gOv002_Battle;
-extern int data_ov002_022d016c[];
-extern char data_ov002_022cf1a2[];
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-
-int Ov002_CanActivateExarionUniverse(Obj *self) {
-    if ((u16)(self->kind + 0xffee) <= 1) {
-        if (*(int *)((char *)data_ov002_022d016c + 0xcec) != self->bit0) {
+/* Once, while this card attacks a monster in defence position on its player's own turn. */
+int Ov002_CanActivateExarionUniverse(Ov002Effect *effect) {
+    if (effect->event == EVENT_ATTACK || effect->event == EVENT_REPLY) {
+        if (TURN.turnPlayer != effect->player) {
             return 0;
         }
-        if (*(int *)((char *)&gOv002_Battle + 0x1c) != self->idx) {
+        if (BATTLE.slot != effect->slot) {
             return 0;
         }
-        if (Ov002_SlotHasEffect(self->bit0, self->idx, self->f0) != 0) {
+        if (Ov002_SlotHasEffect(effect->player, effect->slot, effect->id) != 0) {
             return 0;
         }
-        if (gOv002_Battle.b != 0) {
+        if (BATTLE.direct != 0) {
             return 0;
         }
-        return *(u16 *)(data_ov002_022cf1a2 + (gOv002_Battle.a & 1) * 0x868 + gOv002_Battle.d * 0x14) != 0;
+        return SLOT(BATTLE.other, BATTLE.otherSlot).battlePosition != 0;
     }
     return 0;
 }

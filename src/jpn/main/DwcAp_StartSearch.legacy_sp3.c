@@ -1,8 +1,11 @@
-/* DwcAp_StartSearch: clamp a2 to 12, look it up in data_020beb64, OR with a3, and
- * forward to WCM_SearchAsync(a0,a1,merged). legacy_sp3 tier (1.2/sp4). */
-extern int data_020beb64[];
-extern int WCM_SearchAsync(int, int, int options);
-void DwcAp_StartSearch(int a0, int a1, int a2, int a3){
-    if (a2 > 12) a2 = 12;
-    WCM_SearchAsync(a0, a1, a3 | data_020beb64[a2]);
+extern const int gDwcApSearchChannelMasks[13]; /* one option word per channel number */
+extern int WCM_SearchAsync(int a, int b, unsigned int options);     /* a, b: the two addresses */
+
+/* Starts a search of the wireless manager on a channel, numbered from 0 (above 12 counts as
+ * 12). */
+void DwcAp_StartSearch(const void *bssid, const void *ssid, int channel, int options) {
+    if (channel > 12) {
+        channel = 12;
+    }
+    WCM_SearchAsync((int)bssid, (int)ssid, options | gDwcApSearchChannelMasks[channel]);
 }

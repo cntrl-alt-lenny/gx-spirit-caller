@@ -1,73 +1,82 @@
+#include "../game/ov002_battle.h"
 #include "game/ov002_choice_ids.h"
-#include "game/ov002_areas.h"
+#include "../game/ov002_effect_steps.h"
 
-typedef unsigned short u16;
-typedef unsigned int u32;
-struct Self { u16 id; u16 bit:1; u16 rest:15; };
-struct Card { u32 id:13; u32 bit:1; u32 rest:18; };
-struct State { char pad[0x5a8]; int state; unsigned int value; };
-struct Data { char pad[0xb0]; u16 value; };
-extern struct State data_ov002_022ce1a8;
-extern struct Data data_ov002_022d0d8c;
-struct Count { int count; char pad[0x864]; };
-extern struct Count data_ov002_022cf09c[];
-extern char data_ov002_022cf08c[];
 extern unsigned int Card_GetLevel(int id);
 extern int Card_IsMonster(int id);
-extern int func_02030584(int arg);
-extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_ShowOpponentSelection(int player, const char *selection);
-extern int Ov002_CountMonstersInDeck(int idx);
-extern int Ov002_CountFreeMonsterZones(int arg0);
-extern int func_ov002_021c97ac(int player, int area, int index);
-extern int Ov002_CanSpecialSummon(int a);
-extern int func_ov002_021ca360(int arg0, int arg1);
+extern int Card_CanBeNormalSummoned(int id);
+extern void Ov002_ShowOpponentSelection(int player, int selection);
+extern int Ov002_CountMonstersInDeck(int player);
+extern int Ov002_CountFreeMonsterZones(int player);
+extern int Ov002_IsCardVisible(int player, int area, int index);
+extern int Ov002_CanSpecialSummon(int player);
+extern int Ov002_CanSpecialSummonCard(int player, int cardId);
 extern void Ov002_QueueShowTargetAtDeckTop(int player);
 extern void Ov002_QueueSendCardId(int player, int cardId);
-extern void Ov002_SendDeckTopToGrave(int a, int b, int c);
+extern void Ov002_SendDeckTopToGrave(int player, int count, int opposing);
 extern void Ov002_QueueFlipDeckTopDisplay(int player);
 extern void Ov002_QueueDeckShuffle(int player);
-extern void func_ov002_021e2a4c(void);
-extern void func_ov002_021e2b6c(void);
-extern void func_ov002_0226af64(int player);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
+extern void Ov002_RequestShowOtherDeck(int player);
 extern void Ov002_RequestNumber(int player, int effectId, int amount);
-extern void func_ov002_0227acc8(int player, void *card, int faceUp, int sourceAndFlags);
+extern void func_ov002_0227acc8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
-int Ov002_ResolveReasoning(struct Self *self) {
-    char buf[0x100];
 
-    switch (data_ov002_022ce1a8.state) {
-    case 0x80: { unsigned int player;
-        player = self->bit;
-        if (data_ov002_022cf09c[player & 1].count == 0) return 0;
-        if (Ov002_CountMonstersInDeck(player) == 0) return 0x64;
-        Ov002_RequestNumber(1 - self->bit, self->id, 0);
-        return 0x7f; }
+/* The other player declares a level. Cards go from the top of the Deck to the Graveyard until a
+ * monster that can be Normal Summoned turns up. It is summoned if its level was not declared and
+ * it can be Special Summoned; otherwise it goes to the Graveyard too. */
+int Ov002_ResolveReasoning(Ov002Effect *effect) {
+    char message[0x100];
+
+    switch (EFFECTS.resolveResult) {
+    case RESOLVE_BEGIN: {
+        u32 player;
+        player = effect->player;
+        if (DUEL.players[player & 1].deckCount == 0) {
+            return 0;
+        }
+        if (Ov002_CountMonstersInDeck(player) == 0) {
+            return 100;
+        }
+        Ov002_RequestNumber(1 - effect->player, effect->id, 0);
+        return 0x7f;
+    }
     case 0x7f:
-        data_ov002_022ce1a8.value = data_ov002_022d0d8c.value;
-        Ov002_FormatDialogNumber(buf, (const char *)0x130, data_ov002_022d0d8c.value);
-        Ov002_ShowOpponentSelection(self->bit, buf);
+        EFFECTS.targetIndex = DUEL.replyValues[0];
+        /* A format below 0x10000 is a dialog text number. */
+        Ov002_FormatDialogNumber(message, (const char *)0x130, DUEL.replyValues[0]);
+        Ov002_ShowOpponentSelection(effect->player, (int)message);
         return 0x7e;
     case 0x7e:
-        func_ov002_021e2a4c();
+        Ov002_BeginEventGroup();
         return 0x7d;
-    case 0x7d: { unsigned int player; char *base; unsigned int id; unsigned int flag; unsigned int offset;
-        player = self->bit;
-        offset = 0x868 * (player & 1);
-        if (data_ov002_022cf09c[player & 1].count != 0) {
-            base = data_ov002_022cf08c + offset;
+    case 0x7d: {
+        u32 player;
+        Ov002Player *row;
+        u32 id;
+        u32 owner;
+        u32 offset;
+        player = effect->player;
+        offset = PLAYER_OFFSET(player);
+        if (DUEL.players[player & 1].deckCount != 0) {
+            row = (Ov002Player *)((char *)&DUEL + offset);
 
-            id = ((struct Card *)(base + 0x260))->id;
-            flag = ((struct Card *)(base + 0x260))->bit;
+            id = row->deck[0].id;
+            owner = row->deck[0].player;
             Ov002_QueueSendCardId(player, id);
-            if (func_ov002_021c97ac(player, DECK, 0) == 0) Ov002_QueueFlipDeckTopDisplay(player);
+            if (Ov002_IsCardVisible(player, DECK, 0) == 0) {
+                Ov002_QueueFlipDeckTopDisplay(player);
+            }
             Ov002_QueueShowTargetAtDeckTop(player);
-            if (Card_IsMonster(id) != 0 && func_02030584(id) != 0) {
-                if (data_ov002_022ce1a8.value == Card_GetLevel(id)) {
+            if (Card_IsMonster(id) != 0 && Card_CanBeNormalSummoned(id) != 0) {
+                if (EFFECTS.targetIndex == Card_GetLevel(id)) {
                     Ov002_SendDeckTopToGrave(player, 1, 0);
                 } else {
-                    if (Ov002_CountFreeMonsterZones(self->bit) != 0 && Ov002_CanSpecialSummon(self->bit) != 0 && func_ov002_021ca360(self->bit, id) != 0) {
-                        func_ov002_0227acc8(flag, base + 0x260, 1, 0);
+                    if (Ov002_CountFreeMonsterZones(effect->player) != 0 &&
+                            Ov002_CanSpecialSummon(effect->player) != 0 &&
+                            Ov002_CanSpecialSummonCard(effect->player, id) != 0) {
+                        func_ov002_0227acc8(owner, row->deck, 1, 0);
                     } else {
                         Ov002_SendDeckTopToGrave(player, 1, 0);
                     }
@@ -77,18 +86,19 @@ int Ov002_ResolveReasoning(struct Self *self) {
                 return 0x7d;
             }
         }
-        return 0x7c; }
+        return 0x7c;
+    }
     case 0x7c:
-        func_ov002_021e2b6c();
+        Ov002_EndEventGroup();
         return 0;
-    case 0x64:
-        Ov002_ShowPrompt(self->bit, MSG_NO_DECK_TARGET);
-        return 0x63;
-    case 0x63:
-        func_ov002_0226af64(1 - self->bit);
-        return 0x62;
-    case 0x62:
-        Ov002_QueueDeckShuffle(self->bit);
+    case 100:
+        Ov002_ShowPrompt(effect->player, MSG_NO_DECK_TARGET);
+        return 99;
+    case 99:
+        Ov002_RequestShowOtherDeck(1 - effect->player);
+        return 98;
+    case 98:
+        Ov002_QueueDeckShuffle(effect->player);
         return 0;
     }
     return 0;

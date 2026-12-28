@@ -1,56 +1,67 @@
+/* DwcFriends_HandleAuthorisedProfile: the profile of a player who accepted this one as a friend.
+ * Mark the saved friends with this profile as accepted, and tell the game unless any saved friend
+ * was marked before. */
+#include "game/dwc_session.h"
 #include <nitro/dwc_friend.h>
 #include <runtime/string_compare.h>
 
-typedef unsigned char u8;
-typedef struct { int words[3]; } Entry;
-typedef struct { char pad[0x14]; int count; Entry *entries; } State;
-typedef struct { int state; int id; char pad[0x86]; u8 name[1]; } Request;
-extern State *gDwcFriends;
 extern void *DwcLogin_GetUserData(void);
-extern int func_020489f8(Entry *table, int count, int key);
-extern void func_02048fac(int index);
-extern void DWC_LoginIdToUserName(void *context, void *entry, char *out);
-extern int DWC_GetGsProfileId(void *self, void *entry);
-extern int func_02053644(void *friendData);
-void DwcFriends_HandleAuthorisedProfile(void *obj, Request *req, void *unused2) {
+extern int DwcFriends_FindAndMergeDuplicates(DwcRecord *friends, int friendCount, int profileId);
+extern void DwcFriends_NotifyFriendChange(int friendIndex);
+extern void DWC_LoginIdToUserName(DwcUserData *userData, void *loginId, char *out);
+extern int DWC_GetGsProfileId(DwcUserData *userData, DwcRecord *friendRecord);
+extern int Dwc_GetFriendDataType(const void *friendRecord);
+
+/* The record of the loop. The original keeps its offset beside the index. */
+#define RECORD ((DwcRecord *)((char *)gDwcFriends->friends + offset))
+
+void DwcFriends_HandleAuthorisedProfile(GpConnection **gp, GpProfileReply *profile, void *arg) {
     int i;
-    int found = 0;
-    int ok = 1;
+    int isFound = 0;
+    int isNew = 1;
     int offset;
-    int id;
-    char buf[0x15];
-    if (req->state != 0) return;
+    int profileId;
+    int friendIndex;
+    char userName[DWC_USER_NAME_SIZE];
+
+    if (profile->result != 0) {
+        return;
+    }
     i = 0;
-    if (gDwcFriends->count > 0) {
+    if (gDwcFriends->friendCount > 0) {
         offset = 0;
         do {
-            if (func_02053644((char *)gDwcFriends->entries + offset) == 1) {
-                DWC_LoginIdToUserName(DwcLogin_GetUserData(), (char *)gDwcFriends->entries + offset, buf);
-                if (strcmp((const u8 *)buf, req->name) == 0) {
-                    DWC_SetGsProfileId((char *)gDwcFriends->entries + offset, req->id);
-                    DWCi_SetBuddyFriendData((char *)gDwcFriends->entries + offset);
-                    found = 1;
+            if (Dwc_GetFriendDataType(RECORD) == DWC_RECORD_LOGIN_ID) {
+                DWC_LoginIdToUserName(DwcLogin_GetUserData(), RECORD, userName);
+                if (strcmp((unsigned char *)userName, (unsigned char *)profile->lastName) == 0) {
+                    DWC_SetGsProfileId(RECORD, profile->profileId);
+                    DWCi_SetBuddyFriendData(RECORD);
+                    isFound = 1;
                 }
-            } else if (func_02053644((char *)gDwcFriends->entries + offset) == 3 || func_02053644((char *)gDwcFriends->entries + offset) == 2) {
-                if (DWC_IsBuddyFriendData((char *)gDwcFriends->entries + offset) == 1) {
-                    ok = 0;
+            } else if (Dwc_GetFriendDataType(RECORD) == DWC_RECORD_PROFILE_ID
+                       || Dwc_GetFriendDataType(RECORD) == DWC_RECORD_FRIEND_KEY) {
+                if (DWC_IsBuddyFriendData(RECORD) == 1) {
+                    isNew = 0;
                 } else {
-                    id = req->id;
-                    if (id == DWC_GetGsProfileId(DwcLogin_GetUserData(), (char *)gDwcFriends->entries + offset)) {
-                        DWC_SetGsProfileId((char *)gDwcFriends->entries + offset, id);
-                        DWCi_SetBuddyFriendData((char *)gDwcFriends->entries + offset);
-                        found = 1;
+                    profileId = profile->profileId;
+                    if (profileId == DWC_GetGsProfileId(DwcLogin_GetUserData(), RECORD)) {
+                        DWC_SetGsProfileId(RECORD, profileId);
+                        DWCi_SetBuddyFriendData(RECORD);
+                        isFound = 1;
                     }
                 }
             }
             i++;
-            offset += 12;
-        } while (i < gDwcFriends->count);
+            offset += sizeof(DwcRecord);
+        } while (i < gDwcFriends->friendCount);
     }
-    if (found == 0) return;
-    {
-        int r = func_020489f8(gDwcFriends->entries, gDwcFriends->count, req->id);
-        if (ok) func_02048fac(r);
+    if (isFound == 0) {
+        return;
     }
-    *((char *)gDwcFriends + 0x1d) = 1;
+    friendIndex =
+        DwcFriends_FindAndMergeDuplicates(gDwcFriends->friends, gDwcFriends->friendCount, profile->profileId);
+    if (isNew) {
+        DwcFriends_NotifyFriendChange(friendIndex);
+    }
+    gDwcFriends->isChanged = 1;
 }

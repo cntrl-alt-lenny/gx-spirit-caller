@@ -36,13 +36,13 @@ extern int Ov002_TriggerHarpiesHuntingGround(void);
 extern int Ov002_UpdateMiracleJurassicEgg(void);
 extern void Ov002_UpdateFieldRecords(void);
 extern int Ov002_ShouldOpenHand(int player);
-extern int func_ov002_021d500c(int self, int slot);
+extern int Ov002_RecheckSlotControl(int player, int slot);
 extern int Ov002_RecheckSlotLinks(int player, int slot);
-extern void func_ov002_021d5f1c(int, int);
+extern void Ov002_ConvertControlLinks(int player, int slot);
 extern void Ov002_QueueSetHandOpen(int player, int open);
 extern void Ov002_QueueHandShuffle(int player);
-extern void func_ov002_021e2ae4(void);
-extern void func_ov002_021e2b6c(void);
+extern void Ov002_BeginEventGroupKeepingEvents(void);
+extern void Ov002_EndEventGroup(void);
 extern int Ov002_TriggerEffectFromCounter(int cardId);
 extern int Ov002_TriggerMarkedCardEffect(int cardId);
 extern void Ov002_UpdatePumpking(int standbyPlayer, int skip);
@@ -60,7 +60,7 @@ int Ov002_RecheckFieldEffects(void) {
     if (TURN.linked != 0 && PLAYER_TYPE[TURN.turnPlayer] == REMOTE_PLAYER) {
         return 0;
     }
-    func_ov002_021e2ae4();
+    Ov002_BeginEventGroupKeepingEvents();
     if (Ov002_UpdateDisabledSlotEffects() || Ov002_RecheckFieldSpell() || Ov002_RecheckBattlePositions()) {
         goto cleanup;
     }
@@ -111,10 +111,10 @@ int Ov002_RecheckFieldEffects(void) {
         for (slot = 0; slot < MONSTER_SLOTS;
                 slot++, entry += sizeof(Ov002Slot), cursor += sizeof(Ov002Slot)) {
             if (((Ov002CardWord *)entry)->id) {
-                if (*(unsigned short *)(cursor + 0x38) == 0) {
-                    func_ov002_021d5f1c(player, slot);
+                if (CURSOR_SLOT(cursor).faceUp == 0) {
+                    Ov002_ConvertControlLinks(player, slot);
                 }
-                if (Ov002_RecheckSlotLinks(player, slot) || func_ov002_021d500c(player, slot)) {
+                if (Ov002_RecheckSlotLinks(player, slot) || Ov002_RecheckSlotControl(player, slot)) {
                     goto cleanup;
                 }
             }
@@ -125,11 +125,11 @@ int Ov002_RecheckFieldEffects(void) {
             Ov002_TriggerMarkedCardEffect(0x1875)) {
         goto cleanup;
     }
-    func_ov002_021e2b6c();
+    Ov002_EndEventGroup();
     TURN.recheckField = 0;
     TURN.recheckCount = 0;
     return 0;
 cleanup:
-    func_ov002_021e2b6c();
+    Ov002_EndEventGroup();
     return 1;
 }

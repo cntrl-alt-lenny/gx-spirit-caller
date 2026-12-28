@@ -10,7 +10,7 @@ int Ov002_FitsSlotDestroyAllMonsters(Ov002Effect *effect, int player, int slot) 
     if (sr->card.id == 0) {
         return 0;
     }
-    if (func_ov002_021c1e44(effect, player, slot) != 0) {
+    if (Ov002_IsSlotUnaffectedByEffect(effect, player, slot) != 0) {
         return 0;
     }
     return func_ov002_021c2084(effect, player, slot, 0) != 0;

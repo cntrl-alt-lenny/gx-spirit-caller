@@ -1,10 +1,10 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_GetCaptureSource(int side, int slot);
+extern u16 Ov002_GetCaptureSource(int side, int slot);
 extern int Ov002_FindFreeSpellZone(int self);
-extern int Ov002_CanActivateOncePerTurn(void *effect, int);
+extern int Ov002_CanActivateOncePerTurn(Ov002Effect *effect, Ov002Effect *unusedContext);
 
-int Ov002_CanActivateCaptureMonster(Ov002Effect *effect, int context) {
+int Ov002_CanActivateCaptureMonster(Ov002Effect *effect, Ov002Effect *context) {
     int player = effect->player;
     int slot = effect->slot;
 

@@ -5,7 +5,7 @@ typedef struct {
 } State;
 extern State *gDwcLogin;
 extern void Dwc_SetError(int a0, int a1);
-extern void func_02047fb8(void);
+extern void DwcLogin_ClearFields04And30(void);
 
 void DwcLogin_FailLogin(int a0, int a1) {
     if (gDwcLogin == 0) return;
@@ -14,5 +14,5 @@ void DwcLogin_FailLogin(int a0, int a1) {
     if (gDwcLogin->callback != 0) {
         gDwcLogin->callback(a0, 0, gDwcLogin->arg);
     }
-    func_02047fb8();
+    DwcLogin_ClearFields04And30();
 }

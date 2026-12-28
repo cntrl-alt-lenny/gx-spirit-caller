@@ -1,3 +1,4 @@
+#include "game/deck_cards.h"
 #include "../game/ov002_list.h"
 #include "../game/ov002_prompt.h"
 
@@ -7,23 +8,23 @@ typedef struct {
 } DuelSetup;
 #define SETUP (*(DuelSetup *)&DUEL_INFO)
 enum { SCREEN_LIFE_POINTS = 13, SCREEN_REFRESH_PILE = 20 };
-extern char data_ov002_022cd670[], data_ov002_022cd778[];
+extern DeckCards gOv002_DuelInfo_StartingDecks[], gOv002_DuelInfo_Player1StartingDeck[];
 
 extern void Ov002_ResetDuelState(void);
-extern void func_ov002_021ba754(int player, void *in);
-extern void Ov002_ShuffleDeck(int side);
+extern void Ov002_InitPlayerDecks(int player, DeckCards *lists);
+extern void Ov002_ShuffleDeck(int player);
 
 extern void Ov002_QueueStoredCommands(int allCommands);
-extern void Ov002_QueueCommand(unsigned short command, unsigned short, unsigned short,
-        unsigned short);
+extern void Ov002_QueueCommand(unsigned short command, unsigned short a, unsigned short b,
+        unsigned short c);
 
 /* Shuffle the starting player's deck first. Stored commands can replace the opening draws. */
 int Ov002_InitDuel(void) {
     Ov002_ResetDuelState();
     DUEL.players[0].lifePoints = 8000;
     DUEL.players[1].lifePoints = 8000;
-    func_ov002_021ba754(0, data_ov002_022cd670);
-    func_ov002_021ba754(1, data_ov002_022cd778);
+    Ov002_InitPlayerDecks(0, gOv002_DuelInfo_StartingDecks);
+    Ov002_InitPlayerDecks(1, gOv002_DuelInfo_Player1StartingDeck);
     DUEL.randomSeed = SETUP.randomSeed;
     Ov002_ShuffleDeck(SETUP.startingPlayer);
     Ov002_ShuffleDeck(1 - SETUP.startingPlayer);

@@ -1,16 +1,16 @@
 #include <nitro/os_sync.h>
 
-extern int data_021a6650;
-extern int data_021a6654;
+extern int gSndInitDone;
+extern int gSndMutex;
 extern void SND_CommandInit(void);
 extern void SND_AlarmInit(void);
 
 void SND_Init(void) {
-    if (data_021a6650 != 0) {
+    if (gSndInitDone != 0) {
         return;
     }
-    data_021a6650 = 1;
-    OS_InitMutex(&data_021a6654);
+    gSndInitDone = 1;
+    OS_InitMutex(&gSndMutex);
     SND_CommandInit();
     SND_AlarmInit();
 }

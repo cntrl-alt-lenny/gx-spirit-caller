@@ -16,7 +16,7 @@ struct F2208ad4_Self {
     unsigned char pad[16];
     struct F2208ad4_F14 f14;
 };
-extern int Ov002_CanRemoveFromGrave(unsigned int a, unsigned int b);
+extern int Ov002_CanRemoveFromGrave(int a, int b);
 
 int Ov002_CanActivateInfernoTempest(struct F2208ad4_Self *self) {
     if (self->f2.kind == 0xf) {

@@ -26,11 +26,12 @@ typedef struct {
     unsigned short port;
     unsigned int id;
 } Address;
-extern int func_02054ca0(int a, int b, int c, int d, unsigned char *e, int *f);
+extern int Gs_ReceiveDatagram(int sock, void *buffer, int size, int flags, unsigned char *from,
+                              int *fromLen);
 extern int Gs_IsSocketReadable(int a0);
 extern int func_02067e18(obj_02067f3c_t *, Node *, signed char *, int);
 extern void GsQuery_HandleTextReply(obj_02067f3c_t *, Node *, signed char *, int);
-extern void func_02067ec8(obj_02067f3c_t *o, Node *rec, signed char *p, int len);
+extern void GsQuery_HandleBinaryReply(obj_02067f3c_t *o, Node *rec, signed char *p, int len);
 void GsQuery_ReceiveReplies(obj_02067f3c_t *o, int reply) {
     signed char buffer[0x800];
     Address addr;
@@ -38,7 +39,7 @@ void GsQuery_ReceiveReplies(obj_02067f3c_t *o, int reply) {
     int sock = reply ? o->reply : o->normal;
     if (Gs_IsSocketReadable(sock) == 0) return;
     do {
-        int len = func_02054ca0(sock, (int)buffer, 0x7ff, 0, (unsigned char *)&addr, &addrlen);
+        int len = Gs_ReceiveDatagram(sock, buffer, 0x7ff, 0, (unsigned char *)&addr, &addrlen);
         Node *n;
         if (len == -1) return;
         buffer[len] = 0;
@@ -49,7 +50,7 @@ void GsQuery_ReceiveReplies(obj_02067f3c_t *o, int reply) {
                 if (reply) {
                     if (func_02067e18(o, n, buffer, len)) break;
                 } else {
-                    if (o->mode == 1) func_02067ec8(o, n, buffer, len);
+                    if (o->mode == 1) GsQuery_HandleBinaryReply(o, n, buffer, len);
                     else GsQuery_HandleTextReply(o, n, buffer, len);
                     break;
                 }
@@ -57,3 +58,4 @@ void GsQuery_ReceiveReplies(obj_02067f3c_t *o, int reply) {
         }
     } while (Gs_IsSocketReadable(sock));
 }
+

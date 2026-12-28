@@ -1,6 +1,6 @@
 #include "../game/ov002_view.h"
 
-extern char data_ov002_022d1330[];
+extern char gOv002_BoardView[];
 extern void Ov002_ClearSelectableMasks(void *board);
 
 void Ov002_SetActionMenuActive(Ov002ActionMenu *menu, u16 active) {
@@ -19,5 +19,5 @@ void Ov002_SetActionMenuActive(Ov002ActionMenu *menu, u16 active) {
             menu->actions[i] = -1;
         }
     }
-    Ov002_ClearSelectableMasks(data_ov002_022d1330);
+    Ov002_ClearSelectableMasks(gOv002_BoardView);
 }

@@ -1,24 +1,46 @@
 #include <nitro/mi.h>
 
+/* The console's settings in shared memory, as far as this file reads them. */
 typedef struct {
-    unsigned char pad0[2];
-    unsigned char mode : 4;
-    unsigned char reserved : 4;
-    unsigned char type, value;
-    unsigned char pad1[0x64 - 5];
-    unsigned short flag : 3;
-    unsigned short rest : 13;
-} BootConfig;
+    unsigned char unk00[2];
+    unsigned char unk02_0 : 4;
+    unsigned char unk02_4 : 4;
+    unsigned char birthMonth;     /* 0x03 (guess: which of the two is the month) */
+    unsigned char birthDay;       /* 0x04 */
+    unsigned char unk05;
+    unsigned short nickname[10];  /* 0x06 */
+    unsigned char nicknameLength; /* 0x1a */
+    unsigned char unk1b;
+    unsigned short comment[26];   /* 0x1c (guess) */
+    unsigned char commentLength;  /* 0x50 */
+    unsigned char unk51[0x13];
+    unsigned short language : 3;  /* 0x64 */
+    unsigned short unk64_3 : 13;
+} ConsoleSettings;
 
-void OS_GetOwnerInfo(unsigned char *out) {
-    BootConfig *config = (BootConfig *)0x027ffc80;
+#define CONSOLE_SETTINGS ((ConsoleSettings *)0x027ffc80)
 
-    out[0] = config->flag;
-    out[1] = config->mode;
-    out[2] = config->type;
-    out[3] = config->value;
-    *(unsigned short *)(out + 0x18) = *((unsigned char *)config + 0x1a);
-    *(unsigned short *)(out + 0x4e) = *((unsigned char *)config + 0x50);
-    MIi_CpuCopy16((unsigned char *)config + 6, out + 4, 0x14);
-    MIi_CpuCopy16((unsigned char *)config + 0x1c, out + 0x1a, 0x34);
+typedef struct OwnerInfo {
+    unsigned char language;
+    unsigned char unk01;
+    unsigned char birthMonth;
+    unsigned char birthDay;
+    unsigned short nickname[10];   /* 0x04 */
+    unsigned short nicknameLength; /* 0x18 */
+    unsigned short comment[26];    /* 0x1a */
+    unsigned short commentLength;  /* 0x4e */
+} OwnerInfo;                       /* 0x50 bytes */
+
+/* What the owner has entered in the console's own menu. */
+void OS_GetOwnerInfo(OwnerInfo *out) {
+    ConsoleSettings *settings = CONSOLE_SETTINGS;
+
+    out->language = settings->language;
+    out->unk01 = settings->unk02_0;
+    out->birthMonth = settings->birthMonth;
+    out->birthDay = settings->birthDay;
+    out->nicknameLength = settings->nicknameLength;
+    out->commentLength = settings->commentLength;
+    MIi_CpuCopy16(settings->nickname, out->nickname, sizeof(out->nickname));
+    MIi_CpuCopy16(settings->comment, out->comment, sizeof(out->comment));
 }

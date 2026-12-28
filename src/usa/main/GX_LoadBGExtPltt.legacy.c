@@ -2,12 +2,12 @@
 #include <nitro/mi_dma.h>
 
 extern int gGxDmaChannel;
-extern int data_021a624c;
-extern int data_021a6250;
+extern int gGxBgExtPlttStartOffset;
+extern int gGxBgExtPlttLoadAddress;
 
 void GX_LoadBGExtPltt(void *src, int offset, int size) {
-    int base0 = data_021a6250;
-    int base1 = data_021a624c;
+    int base0 = gGxBgExtPlttLoadAddress;
+    int base1 = gGxBgExtPlttStartOffset;
     char *dst = ((char *)base0 + offset) - base1;
     int handle = gGxDmaChannel;
     if (handle != -1) {

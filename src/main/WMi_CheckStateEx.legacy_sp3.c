@@ -6,7 +6,7 @@ typedef struct {
     unsigned short *id;
 } Table;
 
-extern Table *data_021a8d2c;
+extern Table *gWmSystemWork;
 
 int WMi_CheckStateEx(int count, ...) {
     char *ap;
@@ -16,8 +16,8 @@ int WMi_CheckStateEx(int count, ...) {
     if (rc != 0) {
         return rc;
     }
-    DC_InvalidateRange(data_021a8d2c->id, 2);
-    id = *data_021a8d2c->id;
+    DC_InvalidateRange(gWmSystemWork->id, 2);
+    id = *gWmSystemWork->id;
     ap = (char *)((((int)&count) & ~3) + 4);
     result = 3;
     if (count == 0) {

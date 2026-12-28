@@ -185,7 +185,7 @@ int Ov016_InitFriendInfo(FriendInfo *info) {
     n = INFO_TITLE_TILE;
     showTiles(map, n, INFO_COLUMNS, 2);
 
-    func_ov016_021b8608(info, friend);
+    Ov016_LoadFriendPictures(info, friend);
     Ov016_DrawFriendInfo(info, friend);
     info->x = -160;
     info->y = 96;

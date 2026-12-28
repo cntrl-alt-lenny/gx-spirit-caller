@@ -3,7 +3,7 @@
 
 enum { TWO_MAN_CELL_BATTLE = 0x17f8 };
 
-extern int Ov002_IsCardActiveAt(int player, int slot, int id);
+extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 

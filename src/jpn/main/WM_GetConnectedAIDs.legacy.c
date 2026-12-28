@@ -5,11 +5,11 @@ typedef struct {
     int  f_14c;
 } state_021a8d2c_inner_t;
 
-extern state_021a8d2c_inner_t *data_021a8c4c;
+extern state_021a8d2c_inner_t *gWmSystemWork;
 
 unsigned short WM_GetConnectedAIDs(void) {
     int saved = OS_DisableIrq();
-    int v = data_021a8c4c ? data_021a8c4c->f_14c : 0;
+    int v = gWmSystemWork ? gWmSystemWork->f_14c : 0;
     OS_RestoreIrq(saved);
     return (unsigned short)v;
 }

@@ -1,37 +1,33 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-extern u32 gOwnIpAddress;
-extern unsigned short calc_checksum_do(unsigned char *p, unsigned int n, unsigned int sum);
-extern unsigned int invert_checksum(unsigned int sum);
-extern void send_ip(void *header, u32 length, void *data, u32 size, u32 address, u8 protocol);
-#define SWAP(x) (((x) >> 8) | ((x) << 8))
-void send_udp(u8 *data, u32 size, void *ctx) {
-    u8 *obj = *(u8 **)((u8 *)ctx + 0x4c);
-    u8 *p = obj + 0x22;
+/* Sends one UDP datagram from the socket to its remote end. */
+#include "../game/cps.h"
+
+void send_udp(u8 *data, u32 size, CpsSocket *socket) {
+    u8 *frame = socket->sendBuffer;
+    u8 *p = frame + CPS_TRANSPORT_OFFSET;
     u16 n;
     int sum;
+
     n = (u16)(gOwnIpAddress >> 16);
-    *(u16 *)(p - 12) = SWAP(n);
+    ((CpsPseudoHeader *)p)[-1].source[0] = NET_SWAP16(n);
     n = (u16)gOwnIpAddress;
-    *(u16 *)(p - 10) = SWAP(n);
-    n = (u16)(*(u32 *)((u8 *)ctx + 0x1c) >> 16);
-    *(u16 *)(p - 8) = SWAP(n);
-    n = (u16)*(u32 *)((u8 *)ctx + 0x1c);
-    *(u16 *)(p - 6) = SWAP(n);
-    *(u16 *)(p - 4) = 0x1100;
-    n = size + 8;
-    *(u16 *)(p + 4) = SWAP(n);
-    *(u16 *)(p - 2) = *(u16 *)(p + 4);
-    n = *(u16 *)((u8 *)ctx + 0x18);
-    *(u16 *)(p + 2) = SWAP(n);
-    n = *(u16 *)((u8 *)ctx + 0xa);
-    *(u16 *)((u8 *)obj + 0x22) = SWAP(n);
-    *(u16 *)(p + 6) = 0;
-    sum = calc_checksum_do(p - 12, 20, 0);
+    ((CpsPseudoHeader *)p)[-1].source[1] = NET_SWAP16(n);
+    n = (u16)(socket->remoteAddress >> 16);
+    ((CpsPseudoHeader *)p)[-1].destination[0] = NET_SWAP16(n);
+    n = (u16)socket->remoteAddress;
+    ((CpsPseudoHeader *)p)[-1].destination[1] = NET_SWAP16(n);
+    ((CpsPseudoHeader *)p)[-1].protocol = IP_PROTOCOL_UDP << 8;
+    n = size + sizeof(CpsUdpHeader);
+    ((CpsUdpHeader *)p)->length = NET_SWAP16(n);
+    ((CpsPseudoHeader *)p)[-1].length = ((CpsUdpHeader *)p)->length;
+    n = socket->remotePort;
+    ((CpsUdpHeader *)p)->destinationPort = NET_SWAP16(n);
+    n = socket->localPort;
+    ((CpsUdpHeader *)(frame + CPS_TRANSPORT_OFFSET))->sourcePort = NET_SWAP16(n);
+    ((CpsUdpHeader *)p)->checksum = 0;
+    sum = calc_checksum_do(p - sizeof(CpsPseudoHeader),
+        sizeof(CpsPseudoHeader) + sizeof(CpsUdpHeader), 0);
     sum = calc_checksum_do(data, size, sum);
     sum = invert_checksum((u16)sum);
-    *(u16 *)(p + 6) = SWAP(sum);
-    send_ip(p, 8, data, size, *(u32 *)((u8 *)ctx + 0x1c), 0x11);
+    ((CpsUdpHeader *)p)->checksum = NET_SWAP16(sum);
+    send_ip(p, sizeof(CpsUdpHeader), data, size, socket->remoteAddress, IP_PROTOCOL_UDP);
 }
-

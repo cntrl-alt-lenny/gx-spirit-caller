@@ -1,21 +1,23 @@
 #include "game/ov002_view.h"
 #include "game/ov002_field.h"
 
-extern char data_ov002_022d1910[];
-extern char data_ov002_022d1410[];
-extern short data_ov002_022cccc0[][3];
+/* A label inside the board view that starts at gOv002_BoardView. */
+extern struct { char pad[0x90]; Ov002Selection cursor; } data_ov002_022d1910;
+extern Ov002BoardEntries gOv002_BoardView;
+extern short gOv002_PictureIndexByArea[][3];
 
-int Ov002_GetCardPictureOffsets(void *effects, int *pictureOffset, int *paletteOffset) {
+/* The column of the selected card picks one of three pairs of offsets. For a hand card it is the
+ * place in the visible part of the hand, modulo 3. For other areas a table gives it. */
+int Ov002_GetCardPictureOffsets(void *unusedEffects, int *pictureOffset, int *paletteOffset) {
     Ov002Selection selected;
     int column;
-    char *base = data_ov002_022d1410;
+    Ov002BoardEntries *board = &gOv002_BoardView;
 
-    selected.raw = *(unsigned short *)(data_ov002_022d1910 + 0x90);
+    selected.raw = data_ov002_022d1910.cursor.raw;
     if (selected.location.area == HAND) {
-        column = (selected.location.index - *(int *)(base + selected.location.player * 0xcc +
-                0x488)) % 3;
+        column = (selected.location.index - board->hands[selected.location.player].first) % 3;
     } else {
-        column = data_ov002_022cccc0[selected.location.area][0];
+        column = gOv002_PictureIndexByArea[selected.location.area][0];
     }
     switch (column) {
     case 0:

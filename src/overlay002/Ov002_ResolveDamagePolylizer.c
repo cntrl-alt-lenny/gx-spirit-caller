@@ -14,22 +14,22 @@ struct Obj {
     u16 :1;
 };
 
-extern void func_ov002_021d8904(int player, int area, int copy);
+extern void Ov002_DisableSlotCopyAndShowNegation(int player, int area, int copy);
 extern int Ov002_DrawCards(int player, int count);
-extern void func_ov002_021e2b3c(void);
-extern void func_ov002_021e2c5c(void);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
 int Ov002_ResolveDamagePolylizer(struct Obj *self, struct Obj *other) {
     int n;
     Ov002CardWord *w;
     other->bit1 = 1;
     other->bit2 = other->bit1;
     other->bit3 = other->bit2;
-    w = &data_ov002_022cf16c.players[other->player & 1].slots[other->index].card;
+    w = &gOv002_Duel.players[other->player & 1].slots[other->index].card;
     if (w->player + (w->index << 1) == other->value)
-        func_ov002_021d8904(other->player, other->index, other->value);
-    func_ov002_021e2b3c();
+        Ov002_DisableSlotCopyAndShowNegation(other->player, other->index, other->value);
+    Ov002_BeginEventGroup();
     for (n = 0; n < 2; n++)
-        Ov002_DrawCards(data_ov002_022cf16c.turnPlayer ^ n, 1);
-    func_ov002_021e2c5c();
+        Ov002_DrawCards(gOv002_Duel.turnPlayer ^ n, 1);
+    Ov002_EndEventGroup();
     return 0;
 }

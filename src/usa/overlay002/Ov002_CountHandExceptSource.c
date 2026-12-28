@@ -1,18 +1,11 @@
-typedef struct {
-    char pad0[2];
-    unsigned short bit0 : 1;
-    unsigned short pad1 : 15;
-    unsigned short pad4_0_6 : 6;
-    unsigned short field6_9 : 9;
-    unsigned short pad4_15 : 1;
-} S021ff2c8;
+#include "../game/ov002_chain.h"
 
-extern int Ov002_FindInHand(int, int);
-extern char data_ov002_022cf098[];
+extern int Ov002_FindInHand(unsigned int player, unsigned int copy);
 
-int Ov002_CountHandExceptSource(S021ff2c8 *p, int arg1) {
-    int result = Ov002_FindInHand(arg1, p->field6_9);
-    int idx = p->bit0 & 1;
-    int tableval = *(int *)(data_ov002_022cf098 + idx * 0x868);
-    return tableval - (result >= 0);
+/* The number of cards in the hand of the effect's player, less one if this card is in player's
+ * hand. */
+int Ov002_CountHandExceptSource(Ov002Effect *effect, int player) {
+    int index = Ov002_FindInHand(player, effect->copy);
+    int handCount = DUEL.players[effect->player & 1].handCount;
+    return handCount - (index >= 0);
 }

@@ -1,36 +1,41 @@
-extern char *GetSystemWork(void);
-extern int Duelist_ListClosetItems(int duelist, void *items);
-extern int Duelist_GetMissingItems(int duelist);
+#include "../game/system_calls.h"
+
+extern int Duelist_ListClosetItems(int duelist, u8 *items);
+extern u32 Duelist_GetMissingItems(int duelist);
 extern int Spirit_GetEffect(int id);
 extern int Duelist_GetDuelCount(int duelist);
-extern signed char data_020b5a8c[];
+extern const CharParam gDuelistParams[];
 
-int Duelist_GetClosetItemChance(int i) {
-    unsigned char buf[4];
-    int mask;
-    int j;
+/* Disks are items from 16 on, but no duelist gives number 16: the player starts with it. */
+#define FIRST_REWARD_DISK 17
+
+/* The item comes when a roll of 0 to 100 is below the result. Every ten duels against the duelist
+ * add one; the spirit's effect depends on whether the first missing item is a duel disk or
+ * clothes. */
+int Duelist_GetClosetItemChance(int duelist) {
+    u8 items[4];
+    int missing;
+    int i;
     int bit;
-    int r4;
-    int q;
-    signed char *entry;
-    signed char field6;
+    int effect;
+    int duelBonus;
+    const CharParam *param;
 
-    (void) GetSystemWork();
-    r4 = 0;
-    Duelist_ListClosetItems(i, buf);
-    mask = Duelist_GetMissingItems(i);
-    for (bit = 1, j = r4; j < 2; j++, bit <<= 1) {
-        if (mask & bit) {
-            if (buf[j] >= 0x11) {
-                r4 = Spirit_GetEffect(0xe);
+    GetSystemWork();
+    effect = 0;
+    Duelist_ListClosetItems(duelist, items);
+    missing = Duelist_GetMissingItems(duelist);
+    for (bit = 1, i = effect; i < 2; i++, bit <<= 1) {
+        if (missing & bit) {
+            if (items[i] >= FIRST_REWARD_DISK) {
+                effect = Spirit_GetEffect(14);
             } else {
-                r4 = Spirit_GetEffect(0xf);
+                effect = Spirit_GetEffect(15);
             }
             break;
         }
     }
-    entry = data_020b5a8c + i * 7;
-    q = Duelist_GetDuelCount(i) / 10;
-    field6 = entry[6];
-    return q + field6 + r4;
+    param = &gDuelistParams[duelist];
+    duelBonus = Duelist_GetDuelCount(duelist) / 10;
+    return duelBonus + param->closetItemChance + effect;
 }

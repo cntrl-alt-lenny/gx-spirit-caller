@@ -5,7 +5,7 @@
 
 void Ov000_AddButtonSprite(int button, int frame, int priority, int order, Point *position,
     int mode) {
-    CellAnimation *sprite = data_ov000_021c752c[button];
+    CellAnimation *sprite = gOv000_WindowButtons[button];
 
     if (frame != -1) {
         CellAnimation_SetFrame(sprite, (u16)frame);

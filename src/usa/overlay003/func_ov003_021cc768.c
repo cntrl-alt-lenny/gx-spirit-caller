@@ -2,21 +2,22 @@ typedef struct { int pad[3]; int count, choice; } State;
 typedef struct { int pad[17]; int choice; } Global;
 typedef struct { unsigned short x,y; unsigned char w,h; } Rect;
 extern Global gOv003_SceneState;
-extern int data_02104c0c[];
+extern int gDuelPlayerControls[];
 extern char gSharedState[];
 extern unsigned short gKeys[];
 extern Rect gOv003_Buttons[];
 extern void *Touch_IsHeldRaw(void);
 extern int Link_GetKind(void);
 extern int Link_IsHost(void);
-extern int Sound_PlayEffect(int,int,int,int);
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int,int,int,int);
 extern int Ov003_IsTouchInRect(int,void *);
 extern int Ov003_IsReleaseInRect(int,void *);
 int Ov003_ChooseHand(int arg) {
     Global *g = &gOv003_SceneState;
     State *s = (State *)arg;
     int i;
-    if (data_02104c0c[*(int *)(gSharedState+0xc3c)] == 1) {
+    if (gDuelPlayerControls[*(int *)(gSharedState+0xc3c)] == 1) {
         g->choice = !Link_IsHost();
         s->choice = g->choice;
         return 1;

@@ -12,12 +12,13 @@ struct Link {
 struct Obj {
     int f0;
     int f4;
-    int *f8;
+    struct SndHeap *f8;
     struct Link *fc;
     int f10;
 };
-extern struct Ent data_021a4cb4[];
-extern void NNS_SndHeapDestroy(int *p);
+extern struct Ent gNNSi_SndPlayers[];
+struct SndHeap;
+extern void NNS_SndHeapDestroy(struct SndHeap *p);
 
 void PlayerHeapDisposeCallback(struct Obj *o) {
     struct Link *l;
@@ -31,5 +32,5 @@ void PlayerHeapDisposeCallback(struct Obj *o) {
         l->f8 = 0;
         return;
     }
-    NNS_FndRemoveListObject(data_021a4cb4[o->f10].list, o);
+    NNS_FndRemoveListObject(gNNSi_SndPlayers[o->f10].list, o);
 }

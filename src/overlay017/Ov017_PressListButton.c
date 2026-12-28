@@ -13,9 +13,9 @@ int Ov017_PressListButton(ChoiceList *list) {
             choice = CHOICE_AT_CURSOR(list);
             if (list->before != choice && list->before > 0) {
                 if (gSave.spiritStates[choice - 1].rest == 0) {
-                    func_020a9950(gSharedState.frame);
+                    Runtime_SetRandomSeed(gSharedState.frame);
                     (gSave.spiritStates + list->before - 1)->rest =
-                        func_020a991c() % 8 + 14;
+                        rand() % 8 + 14;
                 } else {
                     PLAY_SOUND(SOUND_UNABLE);
                     return 0;

@@ -13,7 +13,7 @@ struct F0220c2f4_Self {
     struct F0220c2f4_F2 f2;
 };
 
-extern int Ov002_CountInGrave(unsigned int side, unsigned int id);
+extern int Ov002_CountInGrave(int side, unsigned int id);
 
 int Ov002_CanActivateWithCard19A7InGrave(struct F0220c2f4_Self *self) {
     return Ov002_CountInGrave(self->f2.bit0, 0x19a7) != 0;

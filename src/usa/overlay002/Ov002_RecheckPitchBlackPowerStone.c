@@ -3,9 +3,11 @@
 #include "game/card_ids.h"
 #include "../game/ov002_chain.h"
 
-extern int func_ov002_021b9d20(int, int);
-extern int Ov002_DestroySlotByCardId(int, int, int, int);
+extern int func_ov002_021b9d20(int player, int slot);
+extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 
+/* Tries to destroy the first face-up Pitch-Black Power Stone without counters that passes the flag
+ * checks, the turn player's first. Returns 1 if it tried, whether or not the card went. */
 int Ov002_RecheckPitchBlackPowerStone(void) {
     int player, slot, pass;
 
@@ -14,7 +16,7 @@ int Ov002_RecheckPitchBlackPowerStone(void) {
         char *cursor, *base;
         player = TURN.turnPlayer ^ pass;
         base = ROW_BYTES(player);
-        card = (Ov002Slot *)(base + 0x94);
+        card = &((Ov002Player *)base)->slots[FIRST_BACK_ROW];
         cursor = base + SLOT_OFFSET(FIRST_BACK_ROW);
         for (slot = FIRST_BACK_ROW; slot < FIELD_SLOT;
                 slot++, card++, cursor += sizeof(Ov002Slot)) {

@@ -1,78 +1,107 @@
-typedef struct Owner Owner;
-typedef struct { char pad[4]; int field_4; } Obj;
-typedef struct { int id; } Request2;
-typedef struct { int key; int f4; int source; } Request;
-typedef struct {
- int f0;
- char pad4[0x18];
- Owner *owner;
- int f20;
- unsigned int state;
- char pad28[0x78];
- int a0;
- char pada4[0x2c0];
- void *cleanup;
- char f368;
- volatile unsigned char mode;
- char pad36a[2];
- unsigned char pending;
-} State;
-extern State *gDwcControl;
-extern int Dwc_HasError(void);
-extern int func_02046670(void);
-extern void func_02045fec(int, Request *request, int);
-extern void func_02046154(int, Obj *);
-extern int Dwc_CheckGpResult(int code);
-extern void Dwc_SetSessionState(int);
+/* Dwc_UpdateSession: one step of all that goes on online; the game calls it again and again. */
+#include "../game/dwc_session.h"
+#include "../game/datagrams.h"
+
+/* From Gs_PollAvailability; 0: no answer yet. SERVER_GO_ON also comes if there was no socket or no
+ * answer in time. The last two come from two bits of the answer. */
+enum { SERVER_GO_ON = 1, SERVER_REFUSED_BIT_0, SERVER_REFUSED_BIT_1 };
+
+extern int Dwc_HandleLinkLoss(void);
+extern void Dwc_HandleBuddyMessage(GpConnection **gp, GpMessage *message, int unused);
+extern void Dwc_HandleGpError(GpConnection **gp, GpError *error, int unused);
+extern int Dwc_CheckGpResult(int result);
 extern void func_0204666c(void);
-extern void DwcLogin_FailLogin(int, int);
+extern void DwcLogin_FailLogin(int error, int detail);
 extern void DwcLogin_UpdateLogin(void);
-extern void func_020481c8(void);
-extern void func_02049178(int, Request *req);
-extern void func_0204925c(int, Request2 *req);
+extern void DwcLogin_StartLogin(void);
+struct GpStatusEvent;
+extern void DwcFriends_NotifyBuddyStatus(GpConnection **gp, struct GpStatusEvent *event);
+extern void DwcFriends_HandleBuddyRequest(GpConnection **gp, void *event);
 extern void DwcFriends_UpdateFriends(void);
-extern void DwcMatch_UpdateMatch(int active);
-extern void func_020523b0(void);
-extern int func_02053700(void);
-extern int Gp_SetCallback(Owner **pp, int index, void *, int);
-extern int func_02055ff4(Owner **out, int a, int b);
-extern void func_020672e0(void *);
+extern void DwcMatch_UpdateMatch(int runMatchLogic);
+extern void DwcData_UpdateTransfers(void);
+extern int Gs_PollAvailability(void);
+extern int Gp_SetCallback(GpConnection **gp, int event, int callback, int arg);
+extern int Gp_InitConnection(GpConnection **gp, int productId, int unk2);
+extern void GsReport_StopReporting(GsReport *report);
+
 void Dwc_UpdateSession(void) {
- if (func_02046670() != 0) func_0204666c();
- if (gDwcControl == 0) return;
- if (gDwcControl->state == 0) return;
- if (Dwc_HasError() != 0) return;
- switch (gDwcControl->state) {
- case 1:
-  switch (func_02053700()) {
-  case 1:
-   if (Dwc_CheckGpResult(func_02055ff4(&gDwcControl->owner, gDwcControl->a0, 0)) != 0) return;
-   if (Dwc_CheckGpResult(Gp_SetCallback(&gDwcControl->owner, 0, func_02046154, 0)) != 0) return;
-   if (Dwc_CheckGpResult(Gp_SetCallback(&gDwcControl->owner, 3, func_02045fec, 0)) != 0) return;
-   if (Dwc_CheckGpResult(Gp_SetCallback(&gDwcControl->owner, 1, func_0204925c, 0)) != 0) return;
-   if (Dwc_CheckGpResult(Gp_SetCallback(&gDwcControl->owner, 2, func_02049178, 0)) != 0) return;
-   Dwc_SetSessionState(2);
-   func_020481c8();
-   break;
-  case 2: DwcLogin_FailLogin(3, -20110); return;
-  case 3: DwcLogin_FailLogin(4, -20101); return;
-  }
-  break;
- case 2: DwcLogin_UpdateLogin(); break;
- case 3:
- case 4: DwcFriends_UpdateFriends(); DwcMatch_UpdateMatch(0); break;
- case 5: DwcMatch_UpdateMatch(1); DwcFriends_UpdateFriends(); break;
- case 6:
-  func_020523b0();
-  DwcFriends_UpdateFriends();
-  if (gDwcControl->mode == 2 || gDwcControl->mode == 3) DwcMatch_UpdateMatch(1);
-  else if (gDwcControl->f0 != 0) DwcMatch_UpdateMatch(0);
-  break;
- }
- if (gDwcControl->pending != 1) return;
- if (gDwcControl->cleanup != 0) {
-  func_020672e0(gDwcControl->cleanup);
-  gDwcControl->cleanup = 0;
- }
- gDwcControl->pending = 0;
+    if (Dwc_HandleLinkLoss() != 0) {
+        func_0204666c();
+    }
+    if (gDwcControl == 0) {
+        return;
+    }
+    if (gDwcControl->state == DWC_SESSION_IDLE) {
+        return;
+    }
+    if (Dwc_HasError() != 0) {
+        return;
+    }
+    switch (gDwcControl->state) {
+    case DWC_SESSION_CHECKING_SERVER:
+        switch (Gs_PollAvailability()) {
+        case SERVER_GO_ON:
+            if (Dwc_CheckGpResult(
+                    Gp_InitConnection(&gDwcControl->gp, gDwcControl->login.productId, 0)) != 0) {
+                return;
+            }
+            if (Dwc_CheckGpResult(Gp_SetCallback(&gDwcControl->gp, GP_EVENT_ERROR,
+                                                 (int)Dwc_HandleGpError, 0)) != 0) {
+                return;
+            }
+            if (Dwc_CheckGpResult(Gp_SetCallback(&gDwcControl->gp, GP_EVENT_MESSAGE,
+                                                 (int)Dwc_HandleBuddyMessage, 0)) != 0) {
+                return;
+            }
+            if (Dwc_CheckGpResult(Gp_SetCallback(&gDwcControl->gp, GP_EVENT_BUDDY_REQUEST,
+                                                 (int)DwcFriends_HandleBuddyRequest, 0)) != 0) {
+                return;
+            }
+            if (Dwc_CheckGpResult(Gp_SetCallback(&gDwcControl->gp, GP_EVENT_STATUS,
+                                                 (int)DwcFriends_NotifyBuddyStatus, 0)) != 0) {
+                return;
+            }
+            Dwc_SetSessionState(DWC_SESSION_LOGGING_IN);
+            DwcLogin_StartLogin();
+            break;
+        case SERVER_REFUSED_BIT_0:
+            DwcLogin_FailLogin(3, -20110);
+            return;
+        case SERVER_REFUSED_BIT_1:
+            DwcLogin_FailLogin(4, -20101);
+            return;
+        }
+        break;
+    case DWC_SESSION_LOGGING_IN:
+        DwcLogin_UpdateLogin();
+        break;
+    case DWC_SESSION_ONLINE:
+    case DWC_SESSION_UPDATING_FRIENDS:
+        DwcFriends_UpdateFriends();
+        DwcMatch_UpdateMatch(0);
+        break;
+    case DWC_SESSION_MATCHING:
+        DwcMatch_UpdateMatch(1);
+        DwcFriends_UpdateFriends();
+        break;
+    case DWC_SESSION_MATCHED:
+        DwcData_UpdateTransfers();
+        DwcFriends_UpdateFriends();
+        if (gDwcControl->match.type == DWC_MATCH_HOST
+            || gDwcControl->match.type == DWC_MATCH_JOIN) {
+            DwcMatch_UpdateMatch(1);
+        } else if (gDwcControl->socket != 0) {
+            DwcMatch_UpdateMatch(0);
+        }
+        break;
+    }
+    if (gDwcControl->match.isReportOver != 1) {
+        return;
+    }
+    if (gDwcControl->match.report != 0) {
+        GsReport_StopReporting(gDwcControl->match.report);
+        gDwcControl->match.report = 0;
+    }
+    gDwcControl->match.isReportOver = 0;
 }

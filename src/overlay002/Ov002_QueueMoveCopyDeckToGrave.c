@@ -1,63 +1,93 @@
-#include "game/ov002_areas.h"
+#include "game/ov002_field.h"
 #include "game/ov002_command_ids.h"
+#include "game/ov002_decision_cards.h"
 
-#include "game/ov002_duel.h"
+/* Ov002_QueueSendDeckTop records it too, also for cards that are removed from play instead. */
+#define EVENT_SENT_FROM_DECK 0x1c
+/* That event in bits 25 to 30, category 2 (off the field) and the grave as the place. */
+#define SENT_FROM_DECK_TRIGGER (0x4e0000 | 0x38000000)
 
-union Event {
-    u32 value;
+#define TYPE_DINOSAUR 9             /* Inferred: Miracle Jurassic Egg asks for it. */
+
+typedef union {
+    u32 packed;
     struct {
         u32 copy : 9;
         u32 player : 1;
-        u32 flag : 1;
+        u32 unk10 : 1;
         u32 sourcePlayer : 1;
-        u32 kind : 4;
-        u32 rest : 16;
-    } b;
-};
+        u32 area : 4;
+        u32 pad16 : 16;
+    } bits;
+} SentEvent;
 
-extern unsigned int Card_GetType(int id);
+extern u32 Card_GetType(int id);
 extern int Card_IsFusion(int id);
-extern int Ov002_IsCardActiveAt(int player,int slot,int id);
-extern void Ov002_QueueCommand(u16 command,u16 a1,u16 a2,u16 a3);
-extern void Ov002_QueueCardActivation(int player,int area,int copy);
-extern void Ov002_AddPlayerEffect(int player,int a,int b,int c);
-extern void Ov002_QueueSetSlotFlag(int player,int slot,int bit,int enabled);
-extern int Ov002_TryTriggerEffect(int trigger,int copy,int value);
-extern void Ov002_RecordEvent(int event,u32 details);
-void Ov002_QueueMoveCopyDeckToGrave(int arg0,int copy,int arg2) {
-    int player;
+extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
+extern void Ov002_QueueCardActivation(int player, int area, int copy);
+extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
+extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
+extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
+extern void Ov002_RecordEvent(int event, u32 details);
+
+/* Fusion Monsters come from the Fusion Deck. The card goes to its owner's grave, where some cards
+ * trigger, three of them only when the opponent's effect sent them. */
+void Ov002_QueueMoveCopyDeckToGrave(int player, int copy, int opposingEffect) {
+    int owner;
     int id;
-    id = data_ov002_022cf16c.records[copy].id;
-    player = copy & 1;
-    union Event event;
+    int area;
+    SentEvent event;
 
-    int kind = Card_IsFusion(id) ? 12 : 13;
-    event.b.sourcePlayer = arg0 ^ arg2;
-    event.b.player = arg0;
-    event.b.kind = GRAVE;
-    event.b.copy = copy;
-    event.b.flag = 0;
+    id = DUEL.records[copy].id;
+    owner = copy & 1;
+    area = Card_IsFusion(id) ? EXTRA_DECK : DECK;
+    event.bits.sourcePlayer = player ^ opposingEffect;
+    event.bits.player = player;
+    event.bits.area = GRAVE;
+    event.bits.copy = copy;
+    event.bits.unk10 = 0;
 
-    Ov002_QueueCommand(DUEL_CMD_MOVE_COPY, (u16)((arg0 & 1) | ((kind & 31) << 1) |
-            ((copy & 1023) << 6)), (player & 1) | 0x5c, arg2 ? 1 : 0);
+    /* 0x5c is the grave as the target area, with index 1. Ov002_PlaceCardAt ignores the index for
+     * the grave: the card goes to its end. */
+    Ov002_QueueCommand(DUEL_CMD_MOVE_COPY,
+            (u16)((player & 1) | ((area & 31) << 1) | ((copy & 1023) << 6)),
+            (owner & 1) | 0x5c, opposingEffect ? 1 : 0);
     switch (id) {
-    case 0x14a5:
-        Ov002_QueueCardActivation(player,GRAVE,copy);
-    case 0x16f9:
-        Ov002_AddPlayerEffect(player,(u16)id,1,(u16)copy);
+    case MAKYURA_THE_DESTRUCTOR:
+        Ov002_QueueCardActivation(owner, GRAVE, copy);
+        /* fall through */
+    case MANTICORE_OF_DARKNESS:
+        Ov002_AddPlayerEffect(owner, (u16)id, 1, (u16)copy);
         break;
-    case 0x106d: case 0x1653: case 0x1655:
-        if (!arg2) break;
-    case 0x1185: case 0x12a2: case 0x1309: case 0x13e3: case 0x1687: case 0x16f5: case 0x17c5: case 0x19fe:
-        Ov002_TryTriggerEffect(((player << 31) & 0x80000000) | 0x4e0000 | 0x38000000 | (u16)id,
-                (u16)copy,event.value);
+    case 0x106d:
+    case DESPAIR_FROM_THE_DARK:
+    case 0x1655:
+        if (!opposingEffect) {
+            break;
+        }
+        /* fall through */
+    case 0x1185:
+    case SKULL_MARK_LADYBUG:
+    case SWORD_OF_DEEP_SEATED:
+    case ARCHFIEND_OF_GILFER:
+    case 0x1687:
+    case 0x16f5:
+    case 0x17c5:
+    case DANDYLION:
+        Ov002_TryTriggerEffect(
+                ((owner << 31) & 0x80000000) | SENT_FROM_DECK_TRIGGER | (u16)id,
+                (u16)copy, event.packed);
         break;
     }
-    if (Card_GetType(id) == 9) {
-        int i;
-        for (i=0;i<=4;i++) {
-            if (Ov002_IsCardActiveAt(player,i,0x1a8d)) Ov002_QueueSetSlotFlag(player,i,5,1);
+    if (Card_GetType(id) == TYPE_DINOSAUR) {
+        int slot;
+
+        for (slot = 0; slot <= LAST_MONSTER_SLOT; slot++) {
+            if (Ov002_IsCardActiveAt(owner, slot, MIRACLE_JURASSIC_EGG)) {
+                Ov002_QueueSetSlotFlag(owner, slot, 5, 1);
+            }
         }
     }
-    Ov002_RecordEvent(0x1c,event.value);
+    Ov002_RecordEvent(EVENT_SENT_FROM_DECK, event.packed);
 }

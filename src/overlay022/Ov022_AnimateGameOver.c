@@ -145,8 +145,8 @@ int Ov022_AnimateGameOver(void) {
     }
 
     {
-        Sprite *listSprites = game->screens[0].sprites;
-        SpriteManager *manager = &game->screens[0].manager;
+        Sprite *listSprites = game->screens[UPPER].sprites;
+        SpriteManager *manager = &game->screens[UPPER].manager;
         for (i = 0; i < 2; i++) {
             if (counts[i] > 0) {
                 NNS_G2dEntryOamManagerOam(manager, listSprites, (u16)counts[i]);

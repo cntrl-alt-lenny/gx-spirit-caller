@@ -13,7 +13,7 @@ struct F02226838_Self {
     struct F02226838_F2 f2;
 };
 
-extern void Ov002_SendDeckTopToGrave(unsigned int v, unsigned int one, unsigned int one2);
+extern void Ov002_SendDeckTopToGrave(int v, int one, int one2);
 
 int Ov002_ResolveMillOneOpponentCard(struct F02226838_Self *self) {
     Ov002_SendDeckTopToGrave(1 - self->f2.bit0, 1, 1);

@@ -1,4 +1,5 @@
-extern int Ov002_CanAttackMonster(int a, int b, int c, int d, int mode);
+extern int Ov002_CanAttackMonster(int player, int slot, int targetPlayer, int targetSlot,
+        int checkRestrictions);
 
 int Ov002_CountAttackTargets(int a, int b) {
     int i;

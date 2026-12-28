@@ -3,7 +3,7 @@
 
 extern int Ov002_GetEquippedSlot(int player, int slot);
 
-int func_ov002_0220d884(Ov002Effect *effect) {
+int Ov002_CanActivateAgainstOtherCombatant(Ov002Effect *effect) {
     int side = DUEL.turnPlayer;
     Ov002BattleCard *turnCard = &gOv002_BattleSides[side];
     Ov002BattleCard *otherCard = &gOv002_BattleSides[1 - side];

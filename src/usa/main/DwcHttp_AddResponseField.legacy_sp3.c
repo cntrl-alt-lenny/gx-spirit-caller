@@ -1,35 +1,39 @@
 #include <runtime/string.h>
+#include "../game/dwc_http.h"
 
-extern char data_020fe73c[];
-extern char data_020fe75c[];
-extern char data_020fe77c[];
-extern char data_020fe798[];
-extern int func_020aace8(const char *s);
-typedef void *(*AllocFn)(const char *label, int size);
-typedef void (*FreeFn)(const char *label, void *p, int line);
-typedef struct { char *first; char *second; } Entry;
-typedef struct { Entry *entries; int capacity; int count; } Table;
-int DwcHttp_AddResponseField(char *self, Table *table, const char *first, const char *second) {
-    AllocFn alloc_fn = *(AllocFn *)(self + 0x1010);
-    FreeFn free_fn = *(FreeFn *)(self + 0x1014);
-    if (table->count > table->capacity) return 0;
-    table->entries[table->count].first = alloc_fn(data_020fe73c, func_020aace8(first) + 1);
-    if (table->entries[table->count].first != 0) {
-        table->entries[table->count].second = alloc_fn(data_020fe75c, func_020aace8(second) + 1);
-        if (table->entries[table->count].second != 0) {
-            strcpy(table->entries[table->count].first, first);
-            strcpy(table->entries[table->count].second, second);
-            table->count++;
+extern char gDwcHttpAllocLabelTag[]; /* "ALLOC result->entry[i].label" */
+extern char gDwcHttp_AllocValueTag[]; /* "ALLOC result->entry[i].value" */
+extern char gDwcHttpFreeEntryLabelTag[]; /* "FREE result->entry[i].label" */
+extern char gDwcHttp_FreeValueTag[]; /* "FREE result->entry[i].value" */
+extern int func_020aace8(const char *s); /* the length of a text */
+
+/* Appends copies of label and value. Returns 0 on failure. A list that is exactly full is still
+ * written to: the test is count > capacity. */
+int DwcHttp_AddResponseField(DwcHttp *http, DwcHttpResult *result, const char *label,
+                             const char *value) {
+    DwcHttpAllocFunc allocFunc = http->params.alloc;
+    DwcHttpFreeFunc freeFunc = http->params.free;
+
+    if (result->count > result->capacity) {
+        return 0;
+    }
+    result->entry[result->count].label = allocFunc(gDwcHttpAllocLabelTag, func_020aace8(label) + 1);
+    if (result->entry[result->count].label != 0) {
+        result->entry[result->count].value = allocFunc(gDwcHttp_AllocValueTag, func_020aace8(value) + 1);
+        if (result->entry[result->count].value != 0) {
+            strcpy(result->entry[result->count].label, label);
+            strcpy(result->entry[result->count].value, value);
+            result->count++;
             return 1;
         }
     }
-    if (table->entries[table->count].first != 0) {
-        free_fn(data_020fe77c, table->entries[table->count].first, 0);
-        table->entries[table->count].first = 0;
+    if (result->entry[result->count].label != 0) {
+        freeFunc(gDwcHttpFreeEntryLabelTag, result->entry[result->count].label, 0);
+        result->entry[result->count].label = 0;
     }
-    if (table->entries[table->count].second != 0) {
-        free_fn(data_020fe798, table->entries[table->count].second, 0);
-        table->entries[table->count].second = 0;
+    if (result->entry[result->count].value != 0) {
+        freeFunc(gDwcHttp_FreeValueTag, result->entry[result->count].value, 0);
+        result->entry[result->count].value = 0;
     }
     return 0;
 }

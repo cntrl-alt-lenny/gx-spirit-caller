@@ -14,16 +14,15 @@ typedef struct {
 } State;
 
 typedef struct {
-    u32 a, b, c;
-} Entry;
-
-typedef struct {
     int a, b, x, y, e, f, g, h;
 } Record;
 
-typedef struct {
-    int type, id, mode;
-} Query;
+/* As in game/script_objects.h. */
+typedef struct ScriptLoadCancel {
+    int match;
+    void *owner;
+    int parts;
+} ScriptLoadCancel;
 
 typedef struct Obj {
     u32 *script;
@@ -43,14 +42,21 @@ typedef struct Obj {
     u16 active : 1, visible : 1, b2 : 1, b3 : 1, busy : 1;
 } Obj;
 
+/* game/script_objects.h: the same background, its head, its motion and its position. */
+struct ScriptBackground;
+struct ScriptObjectState;
+struct ScriptMotion;
+struct ScriptVec;
 extern int ScriptObject_RunCommand(Obj *object);
 extern void *Script_GetSharedHandle(int index);
 extern int ScriptObject_ReadOperand(void *object, int mode, int operand);
-extern int Script_RunMotionCommand(Entry **script, State *state, Vec *out);
-extern int Script_UpdateMotion(char *base, State *state, Vec *out);
-extern int LoadQueue_CancelParts(Query *q);
+extern int Script_RunMotionCommand(struct ScriptObjectState *object, struct ScriptMotion *motion,
+    struct ScriptVec *value);
+extern int Script_UpdateMotion(struct ScriptObjectState *object, struct ScriptMotion *motion,
+    struct ScriptVec *value);
+extern int LoadQueue_CancelParts(ScriptLoadCancel *cancel);
 extern int Script_ResetBackground(Obj *object, Record *);
-extern int Script_UnloadBackground(Obj *);
+extern int Script_UnloadBackground(struct ScriptBackground *background);
 extern int Script_QueueBackgroundLoad(Obj *object);
 extern int Script_UpdateBackgroundPlanes(Obj *);
 extern int Script_SetBackgroundPriority(Obj *);
@@ -119,14 +125,14 @@ int Script_UpdateBackground(Obj *o) {
             }
         case 0x73:
             if (o->busy) {
-                Query q;
+                ScriptLoadCancel q;
 
-                q.type = 0;
-                q.id = (int)o;
-                q.mode = 0;
+                q.match = 0;
+                q.owner = o;
+                q.parts = 0;
                 LoadQueue_CancelParts(&q);
             }
-            Script_UnloadBackground(o);
+            Script_UnloadBackground((struct ScriptBackground *)o);
             o->script++;
             break;
         case 0x74:
@@ -146,7 +152,8 @@ int Script_UpdateBackground(Obj *o) {
             o->script += 3;
             break;
         case 0x77:
-            if (Script_RunMotionCommand((Entry **)o, state, pos)) {
+            if (Script_RunMotionCommand((struct ScriptObjectState *)o,
+                (struct ScriptMotion *)state, (struct ScriptVec *)pos)) {
                 stop = 1;
             }
             break;
@@ -221,7 +228,8 @@ int Script_UpdateBackground(Obj *o) {
         }
     }
     if (o->active && o->state.flag) {
-        Script_UpdateMotion((char *)o, &o->state, &o->pos);
+        Script_UpdateMotion((struct ScriptObjectState *)o, (struct ScriptMotion *)&o->state,
+            (struct ScriptVec *)&o->pos);
     }
     o->count++;
     return 1;

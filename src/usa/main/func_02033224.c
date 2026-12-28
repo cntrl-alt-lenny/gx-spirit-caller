@@ -1,16 +1,13 @@
-/* func_02033224: run func_020530e4 and func_02052bc4 on the object at +0x40 of the inner structure,
- * then func_02032718 on the whole context. */
-extern void func_020530e4(void *, int);
-extern void func_02052bc4(void *);
-extern void func_02032718(void *);
+#include "../game/wifi_session.h"
 
-typedef struct { char pad[0x40]; int unk40; } Inner;
-typedef struct { int unk0; char pad4[0xdf0]; Inner inner; } Context;
+extern void Dwc_CreateUserRecord(DwcUserData *userData, int gameCode);
+extern void func_02052bc4(DwcUserData *userData);
 
-void func_02033224(Context *ctx) {
-    Inner *inner = &ctx->inner;
+/* Makes the user data anew and clears the buddy flags of the friends, whose records stay. */
+void Wifi_ResetUserRecord(WifiSession *session) {
+    WifiPlayer *player = &session->player;
 
-    func_020530e4(&inner->unk40, ctx->unk0);
-    func_02052bc4(&inner->unk40);
-    func_02032718(ctx);
+    Dwc_CreateUserRecord(&player->userData, session->gameCode);
+    func_02052bc4(&player->userData);
+    Wifi_ClearBuddyFlags(session);
 }

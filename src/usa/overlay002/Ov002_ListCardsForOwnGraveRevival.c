@@ -1,26 +1,26 @@
-#include "../game/ov002_effect_steps.h"
+#include "../game/ov002_effect_choices.h"
 
-extern int data_ov002_022cf0a0[];
 extern int Card_IsMonster(int id);
-extern int func_ov002_021c3304(int player, int gravePlayer, int graveIndex);
+/* Can the player Special Summon this card from the grave? */
+extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 
-void Ov002_ListCardsForOwnGraveRevival(int player, int unusedEffectId, int unusedFilter) {
+/* List the monsters in the player's own grave that can be summoned. */
+void Ov002_ListCardsForOwnGraveRevival(int player, int unusedCard, int unusedFilter) {
     int side = player & 1;
-    unsigned int index = 0;
-    unsigned int count = *(unsigned int *)((char *)data_ov002_022cf0a0 + side *
-            (int)sizeof(Ov002Player));
+    u32 graveIndex;
+    Ov002CardWord *card;
 
-    if (count > index) {
-        Ov002CardWord *row = (Ov002CardWord *)(((char *)&DUEL) + side * (int)sizeof(Ov002Player) +
-                0x418);
-        char *base = ((char *)&DUEL) + side * (int)sizeof(Ov002Player);
-        do {
-            int id = row->id;
-            if (Card_IsMonster(id) != 0 && func_ov002_021c3304(player, player, index) != 0) {
-                Ov002_AddToCardList(player, GRAVE, index);
-            }
-            index++;
-            row++;
-        } while (index < *(unsigned int *)(base + 0x14));
+    graveIndex = 0;
+    if (DUEL.players[side].graveCount <= graveIndex) {
+        return;
     }
+    card = DUEL.players[side].grave;
+    do {
+        if (Card_IsMonster(card->id) != 0 &&
+                Ov002_CanSpecialSummonFromGrave(player, player, graveIndex) != 0) {
+            Ov002_AddToCardList(player, GRAVE, graveIndex);
+        }
+        graveIndex++;
+        card++;
+    } while (graveIndex < DUEL.players[side].graveCount);
 }

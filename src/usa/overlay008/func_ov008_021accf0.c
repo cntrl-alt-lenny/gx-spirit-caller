@@ -5,7 +5,8 @@ typedef struct {
 } State;
 extern State gOv008_PackList;
 extern unsigned short data_ov008_021b2b60[];
-extern int Sound_PlayEffect(int a0, int r1, int r2, int r3);
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int a0, int r1, int r2, int r3);
 void Ov008_ChooseTouchedColumn(int x) {
     int count = data_ov008_021b2b60[45];
     int step;

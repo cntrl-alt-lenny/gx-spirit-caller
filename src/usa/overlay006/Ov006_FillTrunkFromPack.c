@@ -1,6 +1,6 @@
 #include "../game/ov006_core.h"
 
-/* One copy of each card of a pack; pack 0 is every card that the player has seen. */
+/* One copy of each card of a pack; pack 0 is every card that the player has obtained. */
 int Ov006_FillTrunkFromPack(CardStore *store, int pack) {
     int i;
     int count;

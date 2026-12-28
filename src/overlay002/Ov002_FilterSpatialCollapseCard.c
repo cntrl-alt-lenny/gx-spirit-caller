@@ -6,10 +6,10 @@ extern struct {
     char pad0[0xa0];
     u16 values[8];
     u16 reply[8];
-} data_ov002_022d0e6c;
-#define REQUEST data_ov002_022d0e6c
+} gOv002_DuelRequestAndReply;
+#define REQUEST gOv002_DuelRequestAndReply
 
-extern int Ov002_IsUnaffectedByTrap(int, int, int);
+extern int Ov002_IsUnaffectedByTrap(int a, int b, int c);
 
 int Ov002_FilterSpatialCollapseCard(int player, int area, int index) {
     u16 excluded, location;

@@ -9,7 +9,7 @@ typedef struct {
 
 extern void Ov002_SelectListCardByOrder(int order);
 extern Ov002CardWord *Ov002_GetListCardByOrder(int order);
-extern int Ov002_CountFreeMonsterZones(int);
+extern int Ov002_CountFreeMonsterZones(int arg0);
 extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
 
 int Ov002_ChooseMultipleListTargets(Ov002Effect *effect, Ov002Effect *previous) {

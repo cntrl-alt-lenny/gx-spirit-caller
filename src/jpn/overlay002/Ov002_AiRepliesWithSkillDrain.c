@@ -1,8 +1,8 @@
 #include "../game/ov002_ai.h"
 #include "../game/ov002_turn.h"
 
-extern int Ov002_CountMonsters(int);
-extern int Ov002_CountMonstersWithFilters(int side, int, int);
+extern int Ov002_CountMonsters(int player);
+extern int Ov002_CountMonstersWithFilters(int side, int x, int y);
 
 int Ov002_AiRepliesWithSkillDrain(Ov002Effect *effect) {
     int result;

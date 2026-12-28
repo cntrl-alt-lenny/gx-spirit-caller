@@ -1,6 +1,9 @@
-extern int NNS_G2dResetAnimCtrlState(void *p);
+#include "game/scene2d.h"
 
-int NNS_G2dBindAnimCtrl(void *p, const void *b) {
-    *(const void **)((char *)p + 0x18) = b;
-    return NNS_G2dResetAnimCtrlState(p);
+extern int NNS_G2dResetAnimCtrlState(AnimationControl *control);
+
+/* Gives the control a sequence and resets it (NNS_G2dResetAnimCtrlState). */
+int NNS_G2dBindAnimCtrl(void *animation, const void *sequence) {
+    ((AnimationControl *)animation)->sequence = (SpriteSequence *)sequence;
+    return NNS_G2dResetAnimCtrlState((AnimationControl *)animation);
 }

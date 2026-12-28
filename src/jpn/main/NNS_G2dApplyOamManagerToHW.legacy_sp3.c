@@ -12,10 +12,10 @@ typedef struct {
 } State;
 
 typedef unsigned char Bank[0x540];
-extern Bank data_021a0814[];
-extern void (*data_021020b8[])(void *, int, u32);
-extern void GX_LoadOAM(void *dst, int src, unsigned int n);
-extern void GXS_LoadOAM(void *dst, int off, u32 len);
+extern Bank gNNS_G2dOamManagerBuffers[];
+extern void (*gNNS_G2dCopySpriteFuncs[])(void *, int, u32);
+extern void GX_LoadOAM(const void *src, unsigned int offset, unsigned int size);
+extern void GXS_LoadOAM(const void *src, unsigned int offset, u32 size);
 
 static inline int valid_range(State *s) {
     int valid = 0;
@@ -31,7 +31,7 @@ static inline int valid_range(State *s) {
 void NNS_G2dApplyOamManagerToHW(State *s) {
     if (s->active) {
         int index = s->index;
-        unsigned char *ptr = data_021a0814[index] + 0x100 + s->first * 8;
+        unsigned char *ptr = gNNS_G2dOamManagerBuffers[index] + 0x100 + s->first * 8;
         u16 size = (s->last - s->first + 1) * 8;
         u16 off = s->first << 3;
 
@@ -45,13 +45,13 @@ void NNS_G2dApplyOamManagerToHW(State *s) {
             break;
         }
     } else {
-        unsigned char *base = data_021a0814[s->index] + 0x100;
+        unsigned char *base = gNNS_G2dOamManagerBuffers[s->index] + 0x100;
         unsigned char *ptr = (unsigned char *)(base + s->first * 8);
         u16 count = s->last - s->first + 1;
         u16 off = s->first << 3;
         u16 i;
 
-        void (*copy)(void *, int, u32) = data_021020b8[s->index];
+        void (*copy)(void *, int, u32) = gNNS_G2dCopySpriteFuncs[s->index];
         for (i = 0; i < count; i++) {
             copy(ptr, off, 6);
             off += 8;
@@ -61,14 +61,14 @@ void NNS_G2dApplyOamManagerToHW(State *s) {
             u32 base = s->index;
 
             base *= 0x540;
-            base += (u32)data_021a0814;
+            base += (u32)gNNS_G2dOamManagerBuffers;
             base += 0x100;
             unsigned char *ptr = (unsigned char *)(base + s->start * 32);
             u16 count = ((State *)s)->end - s->start + 1;
             u16 off = s->start << 5;
             u16 i;
 
-            void (*copy)(void *, int, u32) = data_021020b8[s->index];
+            void (*copy)(void *, int, u32) = gNNS_G2dCopySpriteFuncs[s->index];
             for (i = 0; i < count; i++) {
                 copy(ptr + 6, off + 6, 2);
                 copy(ptr + 14, off + 14, 2);

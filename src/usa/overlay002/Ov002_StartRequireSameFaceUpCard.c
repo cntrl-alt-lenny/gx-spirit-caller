@@ -14,12 +14,12 @@ int Ov002_StartRequireSameFaceUpCard(Arg *p)
 {
     int a = p->a & 1;
     int b = p->b;
-    Ov002CardWord *w = &data_ov002_022cf08c.players[a].slots[b].card;
+    Ov002CardWord *w = &gOv002_Duel.players[a].slots[b].card;
 
     if (p->c != w->index * 2 + w->player) {
         return -1;
     }
-    if (data_ov002_022cf08c.players[a].slots[b].active != 0) {
+    if (gOv002_Duel.players[a].slots[b].active != 0) {
         return 1;
     }
     return -1;

@@ -1,7 +1,7 @@
 #include "../game/ov002_effect_steps.h"
 
 extern unsigned int Card_GetType(int id);
-extern int Ov002_IsTrapMonster(int, int);
+extern int Ov002_IsTrapMonster(int player, int slot);
 
 int Ov002_FitsSlotTrapOrSetDestruction(Ov002Effect *effect, int player, int slot) {
     unsigned int id;
@@ -18,7 +18,7 @@ int Ov002_FitsSlotTrapOrSetDestruction(Ov002Effect *effect, int player, int slot
     if (slot == FIELD_SLOT) {
         return 0;
     }
-    if (func_ov002_021c1e10(effect, player, slot) == 0) {
+    if (Ov002_CanTargetSlot(effect, player, slot) == 0) {
         return 0;
     }
     if (func_ov002_021c1fa4(effect, player, slot, 1) == 0) {

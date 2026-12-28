@@ -8,7 +8,7 @@ struct S0220cff8 {
 };
 
 int Ov002_CanActivateDuringEnemyBattlePhase(struct S0220cff8 *self) {
-    if (self->f2.bit0 == data_ov002_022cf08c.turnPlayer)
+    if (self->f2.bit0 == gOv002_Duel.turnPlayer)
         return 0;
-    return data_ov002_022cf08c.phase == 3;
+    return gOv002_Duel.phase == 3;
 }

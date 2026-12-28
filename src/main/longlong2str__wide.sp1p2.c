@@ -1,14 +1,11 @@
+#include "game/base_ten.h"
+
 typedef unsigned short u16;
-typedef unsigned char u8;
 typedef unsigned long long u64;
-typedef struct {
-    u8 align, sign, precision_set, alternate, length;
-    u16 conversion;
-    int width, digits;
-} Format;
+
 /* 64-bit version of long2str__wide (wide characters): format an integer backwards
  * from `end`; 0 if it does not fit. */
-u16 *longlong2str__wide(u64 value, u16 *end, Format format) {
+u16 *longlong2str__wide(u64 value, u16 *end, WidePrintfFormat format) {
     u16 conversion = format.conversion;
     int negative = 0;
     u64 base;
@@ -17,7 +14,7 @@ u16 *longlong2str__wide(u64 value, u16 *end, Format format) {
     int count = 0;
 
     *--p = '\0';
-    if (value == 0 && format.digits == 0) {
+    if (value == 0 && format.precision == 0) {
         if (!format.alternate || conversion != 'o') {
             return p;
         }
@@ -64,19 +61,19 @@ u16 *longlong2str__wide(u64 value, u16 *end, Format format) {
         *--p = '0';
         ++count;
     }
-    if (format.align == 2) {
-        format.digits = format.width;
+    if (format.justify == 2) {
+        format.precision = format.width;
         if (negative || format.sign) {
-            --format.digits;
+            --format.precision;
         }
         if (base == 16 && format.alternate) {
-            format.digits -= 2;
+            format.precision -= 2;
         }
     }
-    if ((end - p) + format.digits > 509) {
+    if ((end - p) + format.precision > 509) {
         return 0;
     }
-    while (count < format.digits) {
+    while (count < format.precision) {
         *--p = '0';
         ++count;
     }

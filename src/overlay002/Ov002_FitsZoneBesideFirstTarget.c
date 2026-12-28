@@ -1,14 +1,20 @@
-struct node;
-extern unsigned short Ov002_GetTargetSlot(struct node *arg0, int idx);
-extern int Ov002_IsZoneFreeIncludingBattle(int side, int idx);
+#include "game/ov002_effect_steps.h"
 
-int Ov002_FitsZoneBesideFirstTarget(void *arg0, int arg1, int arg2) {
-    int packed = Ov002_GetTargetSlot(arg0, 0);
-    int kind = (unsigned char)((unsigned short)packed >> 8);
-    if (arg2 > 4) return 0;
-    if (arg2 != kind - 1 && arg2 != kind + 1) goto ret0;
-    if (Ov002_IsZoneFreeIncludingBattle(arg1, arg2) == 0) return 0;
-    return 1;
-ret0:
+extern int Ov002_IsZoneFreeIncludingBattle(int player, int slot);
+
+/* A free monster zone of either player whose number is one off that of the first target's slot. */
+int Ov002_FitsZoneBesideFirstTarget(Ov002Effect *effect, int player, int slot) {
+    int target = Ov002_GetTargetSlot(effect, 0);
+    int targetSlot = (u8)((u16)target >> 8);
+
+    if (slot > LAST_MONSTER_SLOT) {
+        return 0;
+    }
+    if (slot == targetSlot - 1 || slot == targetSlot + 1) {
+        if (Ov002_IsZoneFreeIncludingBattle(player, slot) == 0) {
+            return 0;
+        }
+        return 1;
+    }
     return 0;
 }

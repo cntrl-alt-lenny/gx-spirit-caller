@@ -1,9 +1,8 @@
-#include "game/ov002_dialog.h"
+#include "../game/ov002_dialog.h"
 
 #include <nitro/g2.h>
 
 extern void Ov002_GetDialogButtonSize(Ov002DialogButton *button, s32 *width, s32 *height);
-extern int data_ov002_022ca2cc[][2];
 
 static inline int isPressed(Ov002DialogButton *button) {
     if (button->active != 0 && button->pressTicks != 0) {
@@ -13,10 +12,12 @@ static inline int isPressed(Ov002DialogButton *button) {
     }
 }
 
+/* Write the map of a button. Its two pictures follow each other: plain, then highlighted.
+ * A pressed button switches between them every four ticks. */
 void Ov002_DrawDialogButton(Ov002DialogButton *button) {
     int width, height;
-    int frame, tile;
-    char *base;
+    int picture, tile;
+    char *map;
     int y, x;
 
     if (button->active == 0 || button->label == DIALOG_PHASE_BUTTON) {
@@ -24,22 +25,22 @@ void Ov002_DrawDialogButton(Ov002DialogButton *button) {
     }
     Ov002_GetDialogButtonSize(button, &width, &height);
     if (isPressed(button)) {
-        frame = !(button->pressTicks & 4);
+        picture = !(button->pressTicks & 4);
     } else {
-        frame = button->highlight;
+        picture = button->highlight;
     }
-    tile = (frame * ((width / 8 * height) / 8) + button->tiles / 64) |
-            (data_ov002_022ca2cc[button->label][0] << 12);
+    tile = (picture * ((width / 8 * height) / 8) + button->tiles / 64) |
+            (gOv002_DialogButtonKinds.kinds[button->label].palette << 12);
     if (button->label >= DIALOG_PREVIOUS) {
-        base = (char *)G2S_GetBG2ScrPtr();
+        map = (char *)G2S_GetBG2ScrPtr();
     } else {
-        base = (char *)G2S_GetBG3ScrPtr();
+        map = (char *)G2S_GetBG3ScrPtr();
     }
     for (y = 0; y < height / 8; y++) {
         for (x = 0; x < width / 8; x++) {
             int row = button->y + y;
-            int col = button->x + x;
-            ((u16 *)(base + (row << 6)))[col] = tile;
+            int column = button->x + x;
+            ((u16 *)(map + (row << 6)))[column] = tile;
             tile++;
         }
     }

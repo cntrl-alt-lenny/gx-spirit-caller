@@ -1,7 +1,7 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_EffectStillFitsSlot(void *effect, int player, int slot);
-extern int Ov002_RemoveSlotFromPlay(void *, int, int, int);
+extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
+extern int Ov002_RemoveSlotFromPlay(Ov002Effect *effect, int player, int slot, int flags);
 
 int Ov002_ResolveRemoveTargetFromPlay(Ov002Effect *effect) {
     int out;

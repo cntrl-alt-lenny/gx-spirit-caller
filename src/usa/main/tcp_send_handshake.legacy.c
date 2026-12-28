@@ -1,24 +1,17 @@
-typedef struct {
-    char pad_00[0x1c];
-    int field_1c;
-} func_02072398_t;
+/* Sends a segment without data. On the receive thread, when an ARP answer is needed first, it
+ * only asks for one and the segment is not sent. */
+#include "../game/cps.h"
 
-extern char gOsThreadInfo[];
-extern char data_0219f098[];
 extern int no_need_inq(int address);
-extern void send_tcp(void *data, unsigned int size, func_02072398_t *ctx, unsigned int flags,
-        unsigned int e);
-extern int get_targetip(int address);
-extern void send_arprequest(unsigned int ip);
 
-void tcp_send_handshake(func_02072398_t *connection, int flags, int a2) {
-    if (no_need_inq(connection->field_1c) == 0) {
-        if (*(char **)(gOsThreadInfo + 4) == data_0219f098) {
-            goto pathA;
+void tcp_send_handshake(CpsSocket *socket, int flags, int unused) {
+    if (no_need_inq(socket->remoteAddress) == 0) {
+        if (gOsThreadInfo.current == &gCpsTcpipThread) {
+            goto ask;
         }
     }
-    send_tcp(0, 0, connection, flags, a2);
+    send_tcp(NULL, 0, socket, flags, unused);
     return;
-pathA:
-    send_arprequest(get_targetip(connection->field_1c));
+ask:
+    send_arprequest(get_targetip(socket->remoteAddress));
 }

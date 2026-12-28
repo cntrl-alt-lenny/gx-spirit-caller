@@ -1,0 +1,23 @@
+/* G3d_GetModelViewMatrix: shape-clone of G3d_GetInverseModelViewMatrix — same lazy-init pattern
+ * on gG3dGlobal.f_fc, but returns a different state object
+ * (&gG3dGlobal_SrtCameraMtx instead of &gNNS_G3dGlb_InvSrtCameraMtx).
+ */
+
+#include <nitro/types.h>
+
+typedef struct {
+    u8 _pad[0xfc];
+    u32 f_fc;
+} state_021a18b8_t;
+
+extern state_021a18b8_t gG3dGlobal;
+extern state_021a18b8_t gG3dGlobal_SrtCameraMtx;
+extern void calcSrtCameraMtx_(void);
+
+state_021a18b8_t *G3d_GetModelViewMatrix(void) {
+    if (!(gG3dGlobal.f_fc & 0x80)) {
+        calcSrtCameraMtx_();
+        gG3dGlobal.f_fc |= 0x80;
+    }
+    return &gG3dGlobal_SrtCameraMtx;
+}

@@ -36,7 +36,7 @@ static inline void CoverDiagonally(u16 *map, int limit, int uncovers, int tile, 
 }
 
 void Ov000_UpdateBackground(void) {
-    Background *background = &data_ov000_021c74b4;
+    Background *background = &gOv000_Story_Background;
     int change = gOv000_Story.background.change;
     int time = gOv000_Story.background.time;
 

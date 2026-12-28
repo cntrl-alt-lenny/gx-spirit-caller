@@ -1,9 +1,10 @@
-extern int data_02101dc0;
-extern char data_0219f098[], data_0219efd8[];
-extern int OS_SetThreadPriority(char *thread, void *priority);
+#include <nitro/os_thread.h>
 
-void CPS_SetThreadPriority(void *value) {
-    data_02101dc0 = (int)value;
-    OS_SetThreadPriority(data_0219f098, value);
-    OS_SetThreadPriority(data_0219efd8, value);
+extern int gCPS_ThreadPriority;
+extern OSThread gCpsTcpipThread, gCpsMaintenanceThread;
+
+void CPS_SetThreadPriority(unsigned int priority) {
+    gCPS_ThreadPriority = priority;
+    OS_SetThreadPriority(&gCpsTcpipThread, priority);
+    OS_SetThreadPriority(&gCpsMaintenanceThread, priority);
 }

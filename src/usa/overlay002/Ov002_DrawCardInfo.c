@@ -1,7 +1,7 @@
 #include "../game/ov002_view.h"
 #include "game/ov002_card_info.h"
 #include "../game/ov002_turn.h"
-#include "game/ov002_dialog.h"
+#include "../game/ov002_dialog.h"
 #include "game/ov002_extra_cards.h"
 #include <nitro/g2.h>
 
@@ -10,8 +10,8 @@ enum { DIGIT_ZERO = 0x91, UNKNOWN_STAT = 0x9e, MAX_SHOWN_STAT = 99999 };
 
 extern struct { int f0; unsigned int :3; unsigned int mode:2; unsigned int :27; } gSave;
 extern struct { char pad[0x90]; Ov002BoardLocation input; } data_ov002_022d1830;
-extern Ov002BoardEntries data_ov002_022d1330;
-extern Ov002Dialog data_ov002_022d10dc;
+extern Ov002BoardEntries gOv002_BoardView;
+extern Ov002Dialog gOv002_Dialog;
 extern struct { char pad[0x38]; unsigned int f; } gSharedState;
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetAttribute(int id);
@@ -20,22 +20,22 @@ extern unsigned int Card_GetIcon(int id);
 extern int Card_GetAttackOrUnknown(int id);
 extern int Card_GetDefenceOrUnknown(int id);
 extern int Card_IsMonster(int id);
-extern int Ov002_GetSlotCounterBelowLimit(int player, int idx);
-extern int Ov002_GetLowestSteelScorpionValue(int arg0, int arg1);
+extern int Ov002_GetSlotCounterBelowLimit(int player, int slot);
+extern int Ov002_GetLowestSteelScorpionValue(int player, int slot);
 extern int func_ov002_021b9d20(int arg0, int arg1);
 extern int func_ov002_021b9d68(int player, int slot);
-extern int Ov002_CountMagicReflectorCounters(int, int);
-extern int func_ov002_021c37e4(int side, int copy);
+extern int Ov002_CountMagicReflectorCounters(int a, int b);
+extern int Ov002_GetHandCardLevel(int side, int copy);
 extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *ctx);
-extern int Ov002_ComputeSlotLevel(int self, int idx, int mode);
+extern int Ov002_ComputeSlotLevel(int player, int slot, int baseOnly);
 extern Ov002BoardCard *Ov002_FetchBoardCardEntry(Ov002BoardEntries *board, int player, int area,
         int index);
 extern void Ov002_LoadCardTypeIcon(Ov002CardInfo *info, int kind);
 extern void Ov002_LoadSpellTrapIcon(Ov002CardInfo *info, int icon);
 extern void Ov002_LoadCardAttributeIcon(Ov002CardInfo *info, int attribute);
-extern void Ov002_LoadCounterChoiceIcon(void *info, int choice);
+extern void Ov002_LoadCounterChoiceIcon(Ov002CardInfo *info, int choice);
 extern void Ov002_DrawCardInfoName(Ov002CardInfo *info, unsigned int packedName);
-extern void Ov002_DrawPileInfo(Ov002CardInfo *info, Ov002BoardLocation *input);
+extern void Ov002_DrawPileInfo(Ov002CardInfo *info, Ov002BoardLocation *location);
 
 /* Draw the numbers from right to left. The name scrolls in the space left over. */
 void Ov002_DrawCardInfo(Ov002CardInfo *info) {
@@ -49,7 +49,7 @@ void Ov002_DrawCardInfo(Ov002CardInfo *info) {
     row = (int)gSave.mode / 2 ? 22 : 0;
     input = data_ov002_022d1830.input;
     id = 0;
-    entry = Ov002_FetchBoardCardEntry(&data_ov002_022d1330, input.player, input.area, input.index);
+    entry = Ov002_FetchBoardCardEntry(&gOv002_BoardView, input.player, input.area, input.index);
     if (entry && entry->active) {
         Ov002BoardLocation flags, other;
         flags = entry->location;
@@ -58,8 +58,8 @@ void Ov002_DrawCardInfo(Ov002CardInfo *info) {
             id = entry->cardId;
         }
     }
-    if (data_ov002_022d0e4c.inputState == 2 && (int)data_ov002_022d10dc.choice > 0) {
-        id = data_ov002_022d10dc.choice;
+    if (gOv002_DuelScene.inputState == 2 && (int)gOv002_Dialog.choice > 0) {
+        id = gOv002_Dialog.choice;
         input.area = 16;
     }
     switch (input.area) {
@@ -92,7 +92,7 @@ void Ov002_DrawCardInfo(Ov002CardInfo *info) {
                     info->stats.kind = Card_GetType(id);
                     if (input.area == HAND) {
                         Ov002CardWord *hand = DUEL.players[input.player & 1].hand;
-                        info->stats.unk10 = func_ov002_021c37e4(input.player,
+                        info->stats.unk10 = Ov002_GetHandCardLevel(input.player,
                                 hand[input.index].index * 2 + hand[input.index].player);
                     }
                 }

@@ -2,8 +2,9 @@
 #include "../game/ov002_animation.h"
 #include <runtime/stdio.h>
 
-extern char data_ov002_022ccee4[];
-extern int Sound_PlayEffect(int sound, int slot, int value, int flags);
+extern char gOv002_CardPictureNameFormat[];
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 static inline int contains(int i, Ov002SpriteEffect *p) {
     for (; i < SPRITE_EFFECT_SLOTS; i++, p++) {
@@ -45,16 +46,16 @@ int Ov002_UpdateTurnCounterEffect(Ov002Animation *self) {
         if (id == FINAL_COUNTDOWN) {
             flags |= 0x400;
         }
-        Ov002_StartSpriteEffect(data_ov002_022d281c, 14, flags, &self->position, 0);
-        sprintf(self->effects[0].path, data_ov002_022ccee4, self->cardId);
-        data_ov002_022d1a18.visible = 0;
+        Ov002_StartSpriteEffect(gOv002_SpriteEffects, 14, flags, &self->position, 0);
+        sprintf(self->effects[0].path, gOv002_CardPictureNameFormat, self->cardId);
+        gOv002_DuelStatus.visible = 0;
         self->outsideBoard = !onBoard;
         self->step = 1;
         self->timer = 0;
         break;
     }
     case 1: {
-        Ov002SpriteEffect *p = data_ov002_022d281c;
+        Ov002SpriteEffect *p = gOv002_SpriteEffects;
         if (self->cardId == FINAL_COUNTDOWN) {
             if (self->timer == 18) {
                 Sound_PlayEffect(0x5b, -1, 0, 1);
@@ -69,7 +70,7 @@ int Ov002_UpdateTurnCounterEffect(Ov002Animation *self) {
         break;
     }
     case 2:
-        data_ov002_022d1a18.visible = 1;
+        gOv002_DuelStatus.visible = 1;
         self->outsideBoard = 0;
         self->recovery = EFFECT_RECOVERY_TICKS;
         self->mode = DUEL_EFFECT_NONE;

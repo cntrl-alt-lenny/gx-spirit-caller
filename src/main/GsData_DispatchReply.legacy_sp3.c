@@ -1,38 +1,38 @@
 extern int strncmp(void *left, void *right, int count);
-extern void func_02060ad4(void *self, int offset);
-extern void func_02060a3c(void *self, int offset);
+extern void GsData_HandleAuthReply(void *self, int offset);
+extern void GsData_HandleProfileIdReply(void *self, int offset);
 extern void GsData_HandleGetDataReply(void *self, int offset);
-extern void func_020608b4(void *self, int offset);
+extern void GsData_HandleSetDataReply(void *self, int offset);
 
-extern char data_0210137c[];
-extern char data_02101388[];
-extern char data_02101394[];
-extern char data_021013a0[];
+extern char gGsDataAuthReplyKey[];
+extern char gGsDataProfileIdReplyKey[];
+extern char gGsDataGetReplyTag[];
+extern char gGsDataSetReplyKey[];
 
 void GsData_DispatchReply(char *self, int offset) {
     self[offset] = 0;
 
-    if (strncmp(self, data_0210137c, 8) == 0) {
-        func_02060ad4(self, offset);
+    if (strncmp(self, gGsDataAuthReplyKey, 8) == 0) {
+        GsData_HandleAuthReply(self, offset);
         return;
     }
-    if (strncmp(self, data_02101388, 9) == 0) {
-        func_02060a3c(self, offset);
+    if (strncmp(self, gGsDataProfileIdReplyKey, 9) == 0) {
+        GsData_HandleProfileIdReply(self, offset);
         return;
     }
-    if (strncmp(self, data_02101388, 9) == 0) {
-        func_02060a3c(self, offset);
+    if (strncmp(self, gGsDataProfileIdReplyKey, 9) == 0) {
+        GsData_HandleProfileIdReply(self, offset);
         return;
     }
-    if (strncmp(self, data_02101394, 8) == 0) {
+    if (strncmp(self, gGsDataGetReplyTag, 8) == 0) {
         GsData_HandleGetDataReply(self, offset);
         return;
     }
     {
-        int r = strncmp(self, data_021013a0, 8);
+        int r = strncmp(self, gGsDataSetReplyKey, 8);
         if (r != 0) {
             return;
         }
     }
-    func_020608b4(self, offset);
+    GsData_HandleSetDataReply(self, offset);
 }

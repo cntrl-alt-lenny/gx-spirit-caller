@@ -10,11 +10,12 @@ struct SelfB5B4 {
 };
 
 extern int Ov002_CanTributeAllOrUseCopyEffect(struct SelfB5B4 *self);
-extern int Ov002_StartOptionalActivation(struct SelfB5B4 *effect, int previous);
+struct Ov002Effect;
+extern int Ov002_StartOptionalActivation(struct SelfB5B4 *effect, struct Ov002Effect *previous);
 extern int Ov002_GetSlotType(int player, int slot);
-extern int Ov002_TributeOwnSlots(int b0, int mask);
+extern int Ov002_TributeOwnSlots(int player, int mask);
 
-int Ov002_StartOptionalTributeAllOwnMonsters(struct SelfB5B4 *self, int arg1) {
+int Ov002_StartOptionalTributeAllOwnMonsters(struct SelfB5B4 *self, struct Ov002Effect *arg1) {
     int kind;
     int count;
     int i;

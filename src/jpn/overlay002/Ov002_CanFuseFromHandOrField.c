@@ -1,47 +1,47 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef union { u32 word; struct { u32 id:13; u32 rest:19; } bits; } Entry;
-struct S {
-    char pad0[0x494];
-    int head;
-    u16 entries[128];
-    char pad1[0x104];
-    int key, f6a0, count, f6a8, used, flag;
-};
-extern struct S data_ov002_022ce1a8;
+#include "../game/ov002_fusion_effect.h"
+
+#define FRAME_FUSION 3
+
 extern int Card_GetFrame(int id);
-extern int func_02030b30(int a0);
-extern int func_02031630(int x);
-extern int Ov002_IsCardProhibited(int a, int b);
-extern int Ov002_GetFusionMaterialCount(int fusionId);
-extern void Ov002_LoadFusionRequirements(void);
-extern Entry *Ov002_FindHandOrFieldFusionMaterial(int a);
-extern int Ov002_FindInHand(u32 a, u32 b);
-extern int Ov002_MatchFusionMaterialCard(int cardId, int use);
-extern int Ov002_FindCard(int copy);
-extern int Ov002_MatchFusionMaterialSlot(int player, int slot, int use);
-int Ov002_CanFuseFromHandOrField(int arg0, int arg1)
-{
+extern int Card_AllowsFusionSummon(int a0);
+extern int Card_AllowsFusionSubstitute(int x);
+extern int Ov002_IsCardProhibited(int cardId, int copy);
+extern void *Ov002_FindHandOrFieldFusionMaterial(int a);
+extern s32 Ov002_FindInHand(u32 player, u32 copy);
+extern u32 Ov002_FindCard(u32 copy);
+
+/* Whether the player's hand and monsters hold all materials of the Fusion Monster. Records the
+ * copies it would use in FUSION.copies. */
+int Ov002_CanFuseFromHandOrField(int player, int fusionId) {
     int i;
-    Entry *p;
-    int result;
-    if (Card_GetFrame(arg1) != 3) return 0;
-    if (Ov002_IsCardProhibited(arg1, -1) != 0) return 0;
-    if (func_02030b30(arg1) == 0) return 0;
-    data_ov002_022ce1a8.key = arg1;
-    data_ov002_022ce1a8.count = Ov002_GetFusionMaterialCount(arg1);
-    data_ov002_022ce1a8.used = 0;
-    data_ov002_022ce1a8.flag = func_02031630(arg1) == 0;
+
+    if (Card_GetFrame(fusionId) != FRAME_FUSION) {
+        return 0;
+    }
+    if (Ov002_IsCardProhibited(fusionId, -1) != 0) {
+        return 0;
+    }
+    if (Card_AllowsFusionSummon(fusionId) == 0) {
+        return 0;
+    }
+    FUSION.fusionId = fusionId;
+    FUSION.required = Ov002_GetFusionMaterialCount(fusionId);
+    FUSION.index = 0;
+    FUSION.unk6b0 = Card_AllowsFusionSubstitute(fusionId) == 0; /* 1 rules out substitutes */
     Ov002_LoadFusionRequirements();
-    for (i = 0; i < data_ov002_022ce1a8.count; i++) {
-        p = Ov002_FindHandOrFieldFusionMaterial(arg0);
-        if (p == 0) return 0;
-        data_ov002_022ce1a8.entries[(u32)(data_ov002_022ce1a8.head + data_ov002_022ce1a8.used++) % 128] = ((p->word << 2) >> 24) * 2 + ((p->word << 18) >> 31);
-        if (Ov002_FindInHand(arg0, ((p->word << 2) >> 24) * 2 + ((p->word << 18) >> 31)) >= 0) {
-            Ov002_MatchFusionMaterialCard(p->bits.id, 1);
+    for (i = 0; i < (int)FUSION.required; i++) {
+        Ov002CardWord *card = Ov002_FindHandOrFieldFusionMaterial(player);
+
+        if (card == 0) {
+            return 0;
+        }
+        FUSION.copies[(FUSION.start + FUSION.index++) % 128] = COPY(*card);
+        if (Ov002_FindInHand(player, COPY(*card)) >= 0) {
+            Ov002_MatchFusionMaterialCard(card->id, 1);
         } else {
-            result = Ov002_FindCard(((p->word << 2) >> 24) * 2 + ((p->word << 18) >> 31));
-            Ov002_MatchFusionMaterialSlot(result & 255, ((u16)result >> 8) & 255, 1);
+            int location = Ov002_FindCard(COPY(*card));
+
+            Ov002_MatchFusionMaterialSlot((u8)location, (u8)((u16)location >> 8), 1);
         }
     }
     return 1;

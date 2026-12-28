@@ -1,25 +1,19 @@
 #include "game/ov002_effect_steps.h"
 
-typedef struct {
-    u32 graveCount;
-    char pad4[0x864];
-} Counts;
-
-extern Counts data_ov002_022cf180[];
 extern int Card_HasSameName(int first, int second);
-extern int func_ov002_021ca3f0(int, int);
+extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 
+/* Cards in the player's graveyard with one of the two names that belong to the effect. */
 void Ov002_ListCardsForEitherNamedGraveSummon(int player, int effectId, int unusedFilter) {
-    u32 side = player;
-    u32 idOrPlayer = effectId;
+    u32 idOrSide = effectId;    /* one variable for both keeps the original registers */
     int ids[2];
     u32 i;
     int j;
-    Ov002CardWord *e;
-    char *base;
+    Ov002CardWord *card;
+    char *owner;
     int id;
 
-    switch (idOrPlayer) {
+    switch (idOrSide) {
     case CHIMERA_THE_FLYING_MYTHICAL_BEAST:
         ids[0] = GAZELLE_THE_KING_OF_MYTHICAL_BEASTS;
         ids[1] = BERFOMET;
@@ -30,21 +24,22 @@ void Ov002_ListCardsForEitherNamedGraveSummon(int player, int effectId, int unus
         break;
     }
     i = 0;
-    idOrPlayer = side & 1;
-    if (i >= data_ov002_022cf180[idOrPlayer].graveCount) {
+    idOrSide = player & 1;
+    if (i >= DUEL.players[idOrSide].graveCount) {
         return;
     }
-    base = ((char *)&DUEL) + idOrPlayer * (int)sizeof(Ov002Player);
-    e = (Ov002CardWord *)(base + 0x418);
+    owner = (char *)&DUEL + idOrSide * (int)sizeof(Ov002Player);
+    card = ((Ov002Player *)owner)->grave;
     do {
         for (j = 0; j < 2; j++) {
             id = ids[j];
-            if (Card_HasSameName(e->id, id) != 0 && func_ov002_021ca3f0(side, id) != 0) {
-                Ov002_AddToCardList(side, GRAVE, i);
+            if (Card_HasSameName(card->id, id) != 0 &&
+                    Ov002_IsSummonTypeAndAttributeAllowed(player, id) != 0) {
+                Ov002_AddToCardList(player, GRAVE, i);
                 break;
             }
         }
         i++;
-        e++;
-    } while (i < *(u32 *)(base + 0x14));
+        card++;
+    } while (i < ((Ov002Player *)owner)->graveCount);
 }

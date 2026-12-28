@@ -1,33 +1,29 @@
-#include "game/ov002_choice_ids.h"
+#include "game/ov002_effect_steps.h"
 
-typedef struct { unsigned short id; unsigned short bit0:1; unsigned short rest:15; } Self;
-extern struct { char pad[0x5b4]; int state; } data_ov002_022ce288;
-extern struct { char pad[0xd70]; int a; int b; int c; } data_ov002_022d016c;
-extern void Ov002_ShowPrompt(int player, int text);
-extern int Ov002_SendSlotWithoutSourceId(void *arg0, int arg1, int arg2);
+extern int Ov002_SendSlotWithoutSourceId(Ov002Effect *effect, int player, int slot);
 extern int Ov002_GetHandSendCostCount(unsigned short *p);
-extern int Ov002_EffectFitsSlot(int effect, int player, int slot);
-extern void Ov002_StartSlotSelection(int player, int selectionCard, int filter);
 extern int Ov002_IsTargetPicked(void);
 extern void Ov002_RequestSendHandAsCost(int player, int count, int monstersOnly, int spellsOnly);
-int Ov002_StartTranscendentWings(Self *self) {
-    switch (data_ov002_022ce288.state) {
+
+int Ov002_StartTranscendentWings(Ov002Effect *effect) {
+    switch (EFFECTS.startState) {
     case 0:
-        Ov002_ShowPrompt(self->bit0, MSG_SEND_TO_GRAVE);
-        Ov002_StartSlotSelection(self->bit0, self->id, (int)Ov002_EffectFitsSlot);
-        data_ov002_022ce288.state++;
+        Ov002_ShowPrompt(effect->player, MSG_SEND_TO_GRAVE);
+        Ov002_StartSlotSelection(effect->player, effect->id, (int)Ov002_EffectFitsSlot);
+        EFFECTS.startState++;
         return 0;
     case 1:
         if (Ov002_IsTargetPicked()) {
-            Ov002_SendSlotWithoutSourceId(self, data_ov002_022d016c.a, data_ov002_022d016c.b + data_ov002_022d016c.c);
-            data_ov002_022ce288.state++;
+            Ov002_SendSlotWithoutSourceId(effect, DUEL.selectedPlayer,
+                    DUEL.selectedArea + DUEL.selectedIndex);
+            EFFECTS.startState++;
             return 0;
         } else {
-            data_ov002_022ce288.state--;
+            EFFECTS.startState--;
             return 0;
         }
     case 2:
-        Ov002_RequestSendHandAsCost(self->bit0, Ov002_GetHandSendCostCount(&self->id), 0, 0);
+        Ov002_RequestSendHandAsCost(effect->player, Ov002_GetHandSendCostCount(&effect->id), 0, 0);
         return 1;
     default:
         return 1;

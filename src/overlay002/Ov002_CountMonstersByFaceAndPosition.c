@@ -22,13 +22,13 @@ typedef struct {
     char pad2[0x868 - 0x30 - 5 * sizeof(Slot)];
 } Side;
 
-extern Side data_ov002_022cf16c[];
+extern Side gOv002_Duel[];
 
 int Ov002_CountMonstersByFaceAndPosition(int side, u16 x, u16 y)
 {
     int count = 0;
     int i;
-    Side *s = data_ov002_022cf16c + (side & 1);
+    Side *s = gOv002_Duel + (side & 1);
     for (i = 0; i < 5; i++) {
         if (s->slots[i].f.id != 0) {
             if (x == s->slots[i].a && y == s->slots[i].b) {

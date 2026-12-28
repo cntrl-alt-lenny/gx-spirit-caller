@@ -1,15 +1,10 @@
-typedef struct {
-    char _pad_8[0x8];
-    int f_8;
-    char _pad_18[0x18 - 0x8 - 4];
-    int f_18;
-} state_8_18_t;
+#include "game/library_objects.h"
 
-void NNS_G3dTexSetTexKey(state_8_18_t *p, int a, int b) {
-    if (a != 0) {
-        p->f_8 = a;
+void NNS_G3dTexSetTexKey(G3dTex *tex, int texKey, int tex4x4Key) {
+    if (texKey != 0) {
+        tex->texKey = texKey;
     }
-    if (b != 0) {
-        p->f_18 = b;
+    if (tex4x4Key != 0) {
+        tex->tex4x4Key = tex4x4Key;
     }
 }

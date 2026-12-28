@@ -5,10 +5,10 @@ typedef struct {
     Fn callback;
 } Data_021a0890;
 
-extern Data_021a0890 data_021a0890;
+extern Data_021a0890 gWcmCpsifWork;
 
 void WCMi_CpsifRecvCallback(char *payload) {
-    Fn fn = data_021a0890.callback;
+    Fn fn = gWcmCpsifWork.callback;
 
     if (fn == 0) {
         return;

@@ -1,41 +1,32 @@
-/* Object3d_CreateNodeAnimation — alloc a 0x18 task, zero it, then store six fields (base+off and plain). */
-
+#include "../game/object3d.h"
 #include <nitro/mi.h>
 
-extern void *Task_PostLocked(int size, int alignment, int group);
+/* The offsets count from the start of the file. */
+typedef struct NodeAnimationFile {
+    char pad00[0x18];
+    int frameCount;
+    int unk1c;
+    int scaleOffset;                /* 0x20 */
+    int unk24;
+    int rotationOffset;             /* 0x28 */
+    int unk2c;
+    int translationOffset;          /* 0x30 */
+    int unk34;
+    int trackOffset;                /* 0x38 */
+} NodeAnimationFile;
 
-typedef struct {
-    char _p[0x18];
-    int  f18;   /* 0x18 */
-    int  _p1;   /* 0x1c */
-    int  f20;   /* 0x20 */
-    int  _p2;   /* 0x24 */
-    int  f28;   /* 0x28 */
-    int  _p3;   /* 0x2c */
-    int  f30;   /* 0x30 */
-    int  f34;   /* 0x34 */
-    int  f38;   /* 0x38 */
-} Src13;
+/* The movement of a model's nodes; the values stay in the file. */
+NodeAnimation *Object3d_CreateNodeAnimation(NodeAnimationFile *file) {
+    NodeAnimation *animation = Task_PostLocked(sizeof(NodeAnimation), 4, 0);
 
-typedef struct {
-    int   f0;    /* 0x0 */
-    char *f4;    /* 0x4 */
-    char *f8;    /* 0x8 */
-    char *fc;    /* 0xc */
-    int   f10;   /* 0x10 */
-    char *f14;   /* 0x14 */
-} Dst13;
-
-Dst13 *Object3d_CreateNodeAnimation(Src13 *file) {
-    Dst13 *tables = (Dst13 *)Task_PostLocked(0x18, 4, 0);
-    if (tables) {
-        Fill32(0, tables, 0x18);
-        tables->f0  = file->f18;
-        tables->f4  = (char *)file + file->f20;
-        tables->f8  = (char *)file + file->f28;
-        tables->fc  = (char *)file + file->f30;
-        tables->f10 = file->f34;
-        tables->f14 = (char *)file + file->f38;
+    if (animation) {
+        Fill32(0, animation, sizeof(NodeAnimation));
+        animation->frameCount = file->frameCount;
+        animation->scales = (int *)((char *)file + file->scaleOffset);
+        animation->rotations = (int *)((char *)file + file->rotationOffset);
+        animation->translations = (int *)((char *)file + file->translationOffset);
+        animation->unk10 = file->unk34;
+        animation->tracks = (NodeTrack *)((char *)file + file->trackOffset);
     }
-    return tables;
+    return animation;
 }

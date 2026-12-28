@@ -1,35 +1,17 @@
+/* Walks one DER item of an X.509 certificate and everything inside it, filling in `ssl`.
+ * `mode` 0 keeps the public key as the server's; 2 takes only the public key, into issuerKey; any
+ * other value keeps no key. `index` is the item's place in its sequence. Returns 1 on an error. */
 #include <runtime/string.h>
 
-typedef unsigned char u8;
-typedef struct {
-    u8 pad0[0x458];
-    int f458, f45c;
-    u8 *f460, *f464;
-    u8 pad468[0x1c];
-    int f484;
-    u8 *f488;
-    int f48c;
-    u8 *f490;
-    u8 b494[0x100];
-    int f594;
-    u8 b598[8];
-    int f5a0;
-    u8 *f5a4;
-    int f5a8;
-    u8 f5ac, f5ad, f5ae, f5af;
-    char b5b0[0x100], b6b0[0x100], b7b0[0x50];
-    u8 pad800[0xc];
-    unsigned int f80c;
-} Ctx;
+#include "../game/cps.h"
 
-extern int cert_item_len(unsigned char **pp);
+extern int cert_item_len(u8 **pp);
 extern void make_dn(char *dst, char *src, int n);
-extern int parse_time(unsigned char *table, int kind);
-extern void func_02094688(const void *src, void *dst, int n);
-extern int func_020aace8(const char *s);
-extern unsigned char *data_02101e20[];
+extern int parse_time(u8 *table, int kind);
+extern int func_020aace8(const char *s); /* the length of a string */
+extern void *gCpsCertOids[6];           /* the object identifiers, indexed by CPS_OID_... */
 
-int cert_item(Ctx *c, u8 **pp, int depth, int index, int mode) {
+int cert_item(CpsSsl *ssl, u8 **pp, int depth, int index, int mode) {
     unsigned int kind;
     int n;
     int tag;
@@ -42,13 +24,13 @@ int cert_item(Ctx *c, u8 **pp, int depth, int index, int mode) {
     p = *pp;
     tag = *p++;
     n = cert_item_len(&p);
-    if (n < 0 || n > 0x7d0) {
+    if (n < 0 || n > 2000) {
         return 1;
     }
     kind = tag & 0x1f;
     switch (kind) {
-    case 2:
-        if (c->f5ad) {
+    case 2: /* INTEGER: inside a public key, the modulus and the exponent */
+        if (ssl->pendingKeyOid) {
             if (index == 0) {
                 while (*p == 0) {
                     n--;
@@ -56,12 +38,12 @@ int cert_item(Ctx *c, u8 **pp, int depth, int index, int mode) {
                 }
                 if (mode != 0) {
                     if (mode == 2) {
-                        c->f484 = n;
-                        c->f488 = p;
+                        ssl->issuerKey.modulusLength = n;
+                        ssl->issuerKey.modulus = p;
                     }
-                } else if (n <= 0x100) {
-                    func_02094688(p, c->b494, n);
-                    c->f594 = n;
+                } else if (n <= (int)sizeof(ssl->modulus)) {
+                    func_02094688(p, ssl->modulus, n);
+                    ssl->modulusLength = n;
                 }
             } else if (index == 1) {
                 while (*p == 0) {
@@ -70,131 +52,129 @@ int cert_item(Ctx *c, u8 **pp, int depth, int index, int mode) {
                 }
                 if (mode != 0) {
                     if (mode == 2) {
-                        c->f48c = n;
-                        c->f490 = p;
+                        ssl->issuerKey.exponentLength = n;
+                        ssl->issuerKey.exponent = p;
                     }
-                } else if (n <= 8) {
-                    func_02094688(p, c->b598, n);
-                    c->f5a0 = n;
+                } else if (n <= (int)sizeof(ssl->exponent)) {
+                    func_02094688(p, ssl->exponent, n);
+                    ssl->exponentLength = n;
                 }
             }
         }
         p += n;
         break;
-    case 3:
+    case 3: /* BIT STRING: the signature, or the public key */
         if (depth == 1 && mode != 2) {
-            c->f5a4 = p + 1;
-            c->f5a8 = n - 1;
+            ssl->signature = p + 1;
+            ssl->signatureLength = n - 1;
         }
-        if (c->f5ad) {
+        if (ssl->pendingKeyOid) {
             p++;
-            if (cert_item(c, &p, depth, 0, mode)) {
+            if (cert_item(ssl, &p, depth, 0, mode)) {
                 return 1;
             }
-            c->f5ad = 0;
+            ssl->pendingKeyOid = 0;
         } else {
             p += n;
         }
         break;
-        case 6: {
-            value = p;
-            for (i = 0; i < 6; i++) {
-                s = data_02101e20[i];
-                if (memcmp(value, s, func_020aace8((char *)s)) == 0) {
-                    switch (i) {
-                    case 1:
-                    case 2:
-                        if (mode == 0) {
-                            c->f45c = i;
-                        }
-                        c->f5ad = i;
-                        break;
-                    case 3:
-                    case 4:
-                        if (mode != 2) {
-                            c->f458 = i;
-                        }
-                        break;
-                    case 5:
-                        if (mode != 2) {
-                            c->f5ae = i;
-                        }
-                        break;
+    case 6: /* OBJECT IDENTIFIER */
+        value = p;
+        for (i = 0; i < 6; i++) {
+            s = gCpsCertOids[i];
+            if (memcmp(value, s, func_020aace8((char *)s)) == 0) {
+                switch (i) {
+                case CPS_OID_KEY_1:
+                case CPS_OID_KEY_2:
+                    if (mode == 0) {
+                        ssl->keyOid = i;
+                    }
+                    ssl->pendingKeyOid = i;
+                    break;
+                case CPS_OID_MD5_SIGNATURE:
+                case CPS_OID_SHA1_SIGNATURE:
+                    if (mode != 2) {
+                        ssl->signatureOid = i;
+                    }
+                    break;
+                case CPS_OID_COMMON_NAME:
+                    if (mode != 2) {
+                        ssl->pendingNameOid = i;
                     }
                     break;
                 }
+                break;
             }
-            p += n;
-            break;
         }
-    case 12:
+        p += n;
+        break;
+    case 12: /* the string types */
     case 19:
     case 20:
     case 22:
         if (mode != 2) {
-            if (c->f5ac) {
-                make_dn(c->b6b0, (char *)p, n);
-                if (c->f5ae == 5 && n <= 0x4f) {
-                    func_02094688(p, c->b7b0, n);
-                    c->b7b0[n] = 0;
+            if (ssl->pastDates) {
+                make_dn(ssl->subject, (char *)p, n);
+                if (ssl->pendingNameOid == CPS_OID_COMMON_NAME &&
+                    n <= (int)sizeof(ssl->commonName) - 1) {
+                    func_02094688(p, ssl->commonName, n);
+                    ssl->commonName[n] = 0;
                 }
             } else {
-                make_dn(c->b5b0, (char *)p, n);
+                make_dn(ssl->issuer, (char *)p, n);
             }
         }
-        c->f5ae = 0;
+        ssl->pendingNameOid = 0;
         p += n;
         break;
-    case 23:
+    case 23: /* UTCTime and GeneralizedTime: first notBefore, then notAfter */
     case 24:
         if (mode != 2) {
             unsigned int value = parse_time(p, kind);
 
             if (index == 0) {
-                if (c->f80c >= value) {
-                    c->f5af = 1;
+                if (ssl->date >= value) {
+                    ssl->dateValid = 1;
                 }
             } else {
-                if (c->f80c > value) {
-                    c->f5af = 0;
+                if (ssl->date > value) {
+                    ssl->dateValid = 0;
                 }
             }
         }
         p += n;
-        c->f5ac = 1;
+        ssl->pastDates = 1;
         break;
-        case 16: {
-            if (depth == 0 && index == 0 && mode != 2) {
-                c->f460 = p;
-            }
-            end = p + n;
-            for (i = 0; p < end;) {
-                int result = cert_item(c, &p, depth + 1, i, mode);
+    case 16: /* SEQUENCE: the first one inside the certificate is the signed part */
+        if (depth == 0 && index == 0 && mode != 2) {
+            ssl->signedStart = p;
+        }
+        end = p + n;
+        for (i = 0; p < end;) {
+            int result = cert_item(ssl, &p, depth + 1, i, mode);
 
-                i++;
-                if (result) {
-                    return 1;
-                }
+            i++;
+            if (result) {
+                return 1;
             }
-            if (depth == 1 && index == 0 && mode != 2) {
-                c->f464 = p;
-            }
-            break;
         }
-        case 17: {
-            end = p + n;
-            while (p < end) {
-                if (cert_item(c, &p, depth + 1, 0, mode)) {
-                    return 1;
-                }
-            }
-            break;
+        if (depth == 1 && index == 0 && mode != 2) {
+            ssl->signedEnd = p;
         }
+        break;
+    case 17: /* SET */
+        end = p + n;
+        while (p < end) {
+            if (cert_item(ssl, &p, depth + 1, 0, mode)) {
+                return 1;
+            }
+        }
+        break;
     default:
-        if (tag == 0xa0) {
+        if (tag == 0xa0) { /* the tagged version number */
             end = p + n;
             while (p < end) {
-                if (cert_item(c, &p, depth + 1, 0, mode)) {
+                if (cert_item(ssl, &p, depth + 1, 0, mode)) {
                     return 1;
                 }
             }

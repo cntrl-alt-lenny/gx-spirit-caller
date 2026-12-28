@@ -15,14 +15,14 @@ struct S02204084 {
     u16 b14_15 : 2;
 };
 
-extern char data_ov002_022cf08c[];
+extern char gOv002_Duel[];
 extern int Ov002_CountFaceUpMonstersOfType(int player, int attr);
 extern int Ov002_CanRemoveFromGrave(int a, int b);
-extern int Ov002_CountListableCards(unsigned int player, u16 card, int filter);
+extern int Ov002_CountListableCards(int player, int card, int filter);
 
 int Ov002_CanActivateSoulDemolition(struct S02204084 *self) {
     if (Ov002_CountFaceUpMonstersOfType(self->bit0, 3) != 0 &&
-        *(int *)(data_ov002_022cf08c + (self->bit0 & 1) * 0x868) > 0x1f4) {
+        *(int *)(gOv002_Duel + (self->bit0 & 1) * 0x868) > 0x1f4) {
         if (Ov002_CanRemoveFromGrave(self->bit0, 1 - self->bit0) != 0) {
             if (Ov002_CountListableCards(self->bit0, self->f0, 0) != 0) {
                 return 2;

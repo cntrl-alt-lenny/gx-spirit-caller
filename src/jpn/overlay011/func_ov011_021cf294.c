@@ -13,12 +13,12 @@ typedef struct {
     unsigned int b : 4;
     unsigned int unused2 : 15;
 } State;
-extern State data_ov011_021d3f20;
+extern State gOv011_MapScene;
 int Ov011_RunStoryScript(void) {
     unsigned int value;
     StoryEvent_PreviewScript(gOv011_Script);
     Story_PrepareScript();
     Ov000_StartScript(*(int *)SysWork_GetStoryEvent());
     value = SysWork_GetTime();
-    return Ov011_GetSpotField(data_ov011_021d3f20.a, data_ov011_021d3f20.b, value);
+    return Ov011_GetSpotField(gOv011_MapScene.a, gOv011_MapScene.b, value);
 }

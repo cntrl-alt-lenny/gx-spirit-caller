@@ -1,20 +1,18 @@
-typedef unsigned short u16;
+#include "game/ov002_effect.h"
+
 typedef unsigned char u8;
-typedef unsigned int u32;
 
-struct node {
-    char _pad[6];
-    u16 cnt;
-};
+extern u16 Ov002_GetTargetSlot(Ov002Effect *effect, int index);
 
-extern u16 Ov002_GetTargetSlot(struct node *n, int i);
+/* targetCount, read with the shift pair that the bytes need. */
+#define TARGET_COUNT(effect) ((int)((u32)(*(u16 *)((char *)(effect) + 6) << 24) >> 24))
 
-int Ov002_HasChosenSlot(struct node *n, u32 a, u32 b) {
+int Ov002_HasChosenSlot(Ov002Effect *n, u32 a, u32 b) {
     int i;
     u16 key;
     u8 lo, hi;
     i = 0;
-    if ((int)((u32)(n->cnt << 24) >> 24) > 0) {
+    if (TARGET_COUNT(n) > 0) {
         lo = a;
         hi = b;
         key = (u16)(lo | (hi << 8));
@@ -23,7 +21,7 @@ int Ov002_HasChosenSlot(struct node *n, u32 a, u32 b) {
                 return 1;
             }
             i++;
-        } while (i < (int)((u32)(n->cnt << 24) >> 24));
+        } while (i < TARGET_COUNT(n));
     }
     return 0;
 }

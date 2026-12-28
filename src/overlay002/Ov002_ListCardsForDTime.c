@@ -10,8 +10,8 @@ void Ov002_ListCardsForDTime(int a, int unused, int limitArg) {
     u32 i = 0;
     Ov002CardWord *p;
     Ov002Player *base;
-    if (i < data_ov002_022cf16c.players[player].deckCount) {
-        base = &data_ov002_022cf16c.players[(u32)player];
+    if (i < gOv002_Duel.players[player].deckCount) {
+        base = &gOv002_Duel.players[(u32)player];
         p = base->deck;
         do {
             u32 id = p->id;

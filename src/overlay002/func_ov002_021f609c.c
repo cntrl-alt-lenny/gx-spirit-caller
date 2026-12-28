@@ -1,7 +1,6 @@
 #include "game/ov002_effect_steps.h"
 
-extern void Ov002_AddPlayerEffect( unsigned int player, unsigned int, unsigned int constant1,
-        unsigned int field9);
+extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
 
 int func_ov002_021f609c(Ov002Effect *effect) {
     if (effect->event != EVENT_USE_SPELL_TRAP_TABLE) {

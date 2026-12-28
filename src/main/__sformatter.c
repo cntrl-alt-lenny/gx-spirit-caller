@@ -8,9 +8,9 @@ typedef struct {
     unsigned char set[32];
 } ScanFormat;
 
-extern const unsigned short data_020c3754[];
-extern float data_02102838;
-extern const char *func_020a9960(const char *input, ScanFormat *out);
+extern const unsigned short gCharClasses[];
+extern float gFloatNanBits;
+extern const char *Runtime_ParseScanFormat(const char *input, ScanFormat *out);
 extern int mbtowc(int dst, int src, int length);
 extern u32 __strtoul(int base, int limit, CharSource fn, void *src, int *consumed, int *negative,
         int *overflow);
@@ -24,7 +24,7 @@ static inline int SPACE(int c) {
     if (c < 0 || c >= 128) {
         return 0;
     }
-    return data_020c3754[c] & 0x100;
+    return gCharClasses[c] & 0x100;
 }
 
 int __sformatter(CharSource read, void *context, const char *format, char *args, int secure) {
@@ -60,7 +60,7 @@ int __sformatter(CharSource read, void *context, const char *format, char *args,
         if (fc >= 0 && fc < 128) {
             outside = 0;
         }
-        space = outside ? 0 : (data_020c3754[fc] & 0x100);
+        space = outside ? 0 : (gCharClasses[fc] & 0x100);
         if (space) {
             do {
                 fc = *++format;
@@ -68,7 +68,7 @@ int __sformatter(CharSource read, void *context, const char *format, char *args,
                 if (fc >= 0 && fc < 128) {
                     outside = 0;
                 }
-                space = outside ? 0 : (data_020c3754[fc] & 0x100);
+                space = outside ? 0 : (gCharClasses[fc] & 0x100);
             } while (space);
             if (!failed) {
                 while (ch = read(context, 0, 0), SPACE(ch)) {
@@ -90,7 +90,7 @@ int __sformatter(CharSource read, void *context, const char *format, char *args,
                 ++format;
             }
         } else {
-            format = func_020a9960(format, &f);
+            format = Runtime_ParseScanFormat(format, &f);
             if (!f.suppress && f.conversion != '%') {
                 args += 4;
                 dest = ((void **)args)[-1];
@@ -259,7 +259,7 @@ int __sformatter(CharSource read, void *context, const char *format, char *args,
             case 'g':
             case 'G':
                 if (failed) {
-                    real = _f2d(data_02102838);
+                    real = _f2d(gFloatNanBits);
                 } else {
                     real = __strtold(f.width, read, context, &count, &overflow);
                     if (!count) {
@@ -267,7 +267,7 @@ int __sformatter(CharSource read, void *context, const char *format, char *args,
                             goto done;
                         }
                         failed = 1;
-                        real = _f2d(data_02102838);
+                        real = _f2d(gFloatNanBits);
                     } else {
                         chars += count;
                     }

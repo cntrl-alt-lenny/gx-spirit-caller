@@ -24,7 +24,7 @@ typedef struct {
         u32 word;                   /* the end marker is checked before using the pointer */
     };
 } ScriptEntry;
-typedef struct {
+typedef struct Script {
     union {
         u32 flags;
         struct {
@@ -45,7 +45,7 @@ typedef struct {
     int limits[SCRIPT_TYPES];
     Script slots[SCRIPT_SLOTS];     /* 0x34 */
 } ScriptPlayer;                     /* 0x30f4 bytes */
-extern ScriptPlayer data_02194340;
+extern ScriptPlayer gScriptPlayer;
 
 enum { OBJECT_BACKGROUND = 4, OBJECT_3D = 3 };      /* types */
 enum {

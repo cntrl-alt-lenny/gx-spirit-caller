@@ -3,7 +3,7 @@
 
 enum { BURNING_LAND = 0x1406 };
 
-extern int Ov002_IsCardActiveAt(int player, int slot, int id);
+extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
 extern int Ov002_QueueLoseLifePointsByEffect(int side, int amount, int check, int card);
 

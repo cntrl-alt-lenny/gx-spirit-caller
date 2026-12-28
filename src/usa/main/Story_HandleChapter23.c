@@ -1,25 +1,10 @@
-/* Chapter 23. */
-#include "../game/system_work.h"
-
-extern int SysWork_GetTimeSlot(void);
-extern int SysWork_IsWeekday(void);
-extern int SysWork_IsMondayToThursday(void);
-extern unsigned short SysWork_GetDay(void);
-extern unsigned int Save_GetSchoolLevel(void);
-extern unsigned int SysWork_GetDuelResult(void);
-extern int SysWork_GetPlace(void);
-extern void SysWork_SetSecondShipEnabled(unsigned int value);
-extern void SysWork_OpenPlace(int place);
-extern void Academy_ClosePlace(int place);
-extern void SysWork_SetBackgroundVariant(unsigned int value);
-extern char *MapPlace_GetBits(void);
-extern void SysWork_MarkStoryDay(void);
-extern unsigned int StoryEvent_GetTrigger(StoryRequest *event);
+/* Chapter 23. It opens the place of the first ship for a while; its last part enables the second
+ * ship. */
+#include "../game/system_calls.h"
 
 void Story_HandleChapter23(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();
-    int *flags;
-    int x;
+    u32 *openPlaces;
 
     if (system->unk8d8 == 0) {
         return;
@@ -35,15 +20,15 @@ void Story_HandleChapter23(StoryRequest *event) {
             return;
         }
         if ((int)Save_GetSchoolLevel() >= 15) {
-            event->chapterScript = 0x00170100;
+            event->chapterScript = CHAPTER_SCRIPT(23, 1, 0);
         }
         break;
     case 2:
-        event->chapterScript = 0x00170200;
+        event->chapterScript = CHAPTER_SCRIPT(23, 2, 0);
         SysWork_MarkStoryDay();
         break;
     case 3:
-        if ((unsigned int)SysWork_GetDay() < (unsigned int)(system->storyDay + 1)) {
+        if (SysWork_GetDay() < system->storyDay + 1) {
             return;
         }
         if (SysWork_IsWeekday() == 0) {
@@ -52,61 +37,60 @@ void Story_HandleChapter23(StoryRequest *event) {
         if (SysWork_GetTimeSlot() != 5) {
             return;
         }
-        event->chapterScript = 0x00170300;
-        SysWork_OpenPlace(0x7b);
-        flags = (int *)MapPlace_GetBits();
-        *flags |= 0x2000;
+        event->chapterScript = CHAPTER_SCRIPT(23, 3, 0);
+        SysWork_OpenPlace(ACADEMY_OFFICIAL_FIELD);
+        openPlaces = MapPlace_GetBits();
+        *openPlaces |= PLACE_BIT_FIRST_SHIP;
         break;
     case 4:
-        event->chapterScript = 0x00170400;
-        *(int *)((char *)system + 0x900) |= 0x1000000;
+        event->chapterScript = CHAPTER_SCRIPT(23, 4, 0);
+        system->staysUp = 1;
         break;
     case 5:
-        switch (system->unk924) {
+        switch (system->partStep) {
         case 0:
             break;
         case 1:
-            system->unk924 = 4;
+            system->partStep = 4;
+            /* fallthrough */
         case 4:
-            if (StoryEvent_GetTrigger(event) != 3) {
+            if (StoryEvent_GetTrigger(event) != STORY_TRIGGER_ACADEMY) {
                 return;
             }
-            if (SysWork_GetPlace() != 0x7b) {
+            if (SysWork_GetPlace() != ACADEMY_OFFICIAL_FIELD) {
                 return;
             }
-            event->chapterScript = 0x00170500;
-            x = *(int *)((char *)system + 0x8e0);
-            x = (x & ~1) | 1;
-            *(int *)((char *)system + 0x8e0) = x;
-            flags = (int *)MapPlace_GetBits();
-            *flags &= ~0x2000;
+            event->chapterScript = CHAPTER_SCRIPT(23, 5, 0);
+            system->storyChosen = 1;
+            openPlaces = MapPlace_GetBits();
+            *openPlaces &= ~PLACE_BIT_FIRST_SHIP;
             break;
         case 3:
             if (system->storyChosen != 0) {
                 return;
             }
-            if (SysWork_GetDuelResult() == 0) {
-                event->chapterScript = 0x00170504;
+            if (SysWork_GetDuelResult() == RESULT_WON) {
+                event->chapterScript = CHAPTER_SCRIPT(23, 5, 4);
                 if (system->keepStoryDay == 0) {
-                    system->unk924 -= 1;
+                    --system->partStep;
                 }
-                *(int *)((char *)system + 0x900) &= ~0x1000000;
-                Academy_ClosePlace(0x7b);
+                system->staysUp = 0;
+                Academy_ClosePlace(ACADEMY_OFFICIAL_FIELD);
             } else {
-                event->chapterScript = 0x00170502;
+                event->chapterScript = CHAPTER_SCRIPT(23, 5, 2);
             }
             break;
         case 2:
-            event->chapterScript = 0x00170503;
+            event->chapterScript = CHAPTER_SCRIPT(23, 5, 3);
             if (system->keepStoryDay == 0) {
                 system->part = 5;
-                system->unk924 = 5;
+                system->partStep = 5;
             }
             break;
         }
         break;
     case 6:
-        event->chapterScript = 0x00170600;
+        event->chapterScript = CHAPTER_SCRIPT(23, 6, 0);
         SysWork_MarkStoryDay();
         SysWork_SetBackgroundVariant(1);
         SysWork_SetSecondShipEnabled(1);

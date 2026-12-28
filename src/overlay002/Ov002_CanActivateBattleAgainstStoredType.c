@@ -17,12 +17,12 @@ typedef struct {
     int d;
 } Pair;
 
-extern char data_ov002_022cf1a8[];
+extern char gOv002_Duel_SlotCounter[];
 extern Pair gOv002_Battle;
 extern int Ov002_GetSlotType(int player, int slot);
 
 int Ov002_CanActivateBattleAgainstStoredType(Obj *self) {
-    int val = *(int *)(data_ov002_022cf1a8 + (self->bit0 & 1) * 0x868 + self->idx * 0x14);
+    int val = *(int *)(gOv002_Duel_SlotCounter + (self->bit0 & 1) * 0x868 + self->idx * 0x14);
     u32 bit = self->bit0;
     u32 idx = self->idx;
     int r;

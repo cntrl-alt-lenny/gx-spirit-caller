@@ -1,12 +1,10 @@
-int GetPtrOamArrayHead_(int *manager) {
-    unsigned short flag = *(unsigned short *)((char *)manager + 0x2);
-    if (flag & 1) {
-        unsigned short f0 = *(unsigned short *)manager;
-        int f4 = *(int *)((char *)manager + 0x4);
-        return f4 + (f0 << 4);
+#include "game/library_objects.h"
+
+/* The end of the cells of a cell bank, where their OBJ data starts. */
+int GetPtrOamArrayHead_(G2dCellBank *bank) {
+    if (bank->flags & G2D_CELL_BANK_BOUNDS) {
+        return (int)bank->cells + bank->cellCount * 16;
     } else {
-        unsigned short f0 = *(unsigned short *)manager;
-        int f4 = *(int *)((char *)manager + 0x4);
-        return f4 + (f0 << 3);
+        return (int)bank->cells + bank->cellCount * 8;
     }
 }

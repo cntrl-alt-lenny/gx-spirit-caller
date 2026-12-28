@@ -1,49 +1,40 @@
 #include <nitro/os_sync.h>
+#include <nitro/os_thread.h>
+#include "game/sound_state.h"
 
-typedef struct {
-    char _pad_00[0x12];
-    unsigned short field_12;
-    char _pad_14[0x1c];
-    int field_30;
-    char _pad_34[0x1c];
-    void *field_50;
-} data_0219b2e0_t;
+extern OSMutex gSoundStreamMutex;
+extern OSMutex gSoundLoaderMutex;
+extern OSThread gSoundLoaderThread;
+extern OSThread gSoundStreamThread;
 
-extern data_0219b2e0_t gSound;
-extern int data_0219b36c;
-extern int data_0219b384;
-extern int data_0219b490;
-extern int data_0219d088;
-
-extern int Sound_FadeOut(unsigned int id, int frames);
-extern int func_020378c8(int a, int b);
 extern void NNS_SndStopSoundAll(void);
-extern void func_020379ec(void);
-extern void func_020379c4(int);
-extern void func_02088e6c(void);
-extern int func_02088d7c(void);
-extern void func_02088d8c(void);
-extern void NNS_SndHeapDestroy(void *);
-extern void OS_DestroyThread(void *);
-extern void func_0207d4d0(void *);
+extern void Sound_StopCaptureEffect(void);        /* stops the capture effect */
+extern void Snd_StopCaptureMode2(void);
+extern int Snd_IsCaptureActive(void);
+extern void Snd_StopCaptureThread(void);
+struct SndHeap;
+extern void NNS_SndHeapDestroy(struct SndHeap *p);
+extern void OS_DestroyThread(OSThread *thread);
+extern void Heap_Finalise(void *heap);
 
+/* Stops all sounds and the stream, load and capture threads, and gives up the heaps. */
 void Sound_Shutdown(void) {
-    Sound_FadeOut(0x08f00004, 0);
-    func_020378c8(-1, 0);
+    Sound_FadeOut(SOUND_ALL, 0);
+    Sound_UnloadData(-1, 0);
     NNS_SndStopSoundAll();
-    func_020379ec();
-    func_020379c4(0);
-    func_02088e6c();
-    OS_LockMutex(&data_0219b36c);
-    OS_DestroyThread(&data_0219d088);
-    OS_UnlockMutex(&data_0219b36c);
-    OS_LockMutex(&data_0219b384);
-    OS_DestroyThread(&data_0219b490);
-    OS_UnlockMutex(&data_0219b384);
-    while (func_02088d7c() != 0) {
+    Sound_StopCaptureEffect();
+    Sound_StopReverb(0);
+    Snd_StopCaptureMode2();
+    OS_LockMutex(&gSoundStreamMutex);
+    OS_DestroyThread(&gSoundStreamThread);
+    OS_UnlockMutex(&gSoundStreamMutex);
+    OS_LockMutex(&gSoundLoaderMutex);
+    OS_DestroyThread(&gSoundLoaderThread);
+    OS_UnlockMutex(&gSoundLoaderMutex);
+    while (Snd_IsCaptureActive() != 0) {
     }
-    func_02088d8c();
-    gSound.field_12 = 0;
-    func_0207d4d0(gSound.field_50);
-    NNS_SndHeapDestroy((void *)gSound.field_30);
+    Snd_StopCaptureThread();
+    gSound.flags = 0;
+    Heap_Finalise(gSound.heap);
+    NNS_SndHeapDestroy(gSound.soundHeap);
 }

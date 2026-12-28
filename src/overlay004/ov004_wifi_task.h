@@ -78,7 +78,7 @@ typedef struct {
 enum { KEY_DUEL_TYPE, KEY_WORLD, KEY_LEVEL, KEY_LIMIT_OFF, KEY_ALL_WORLD, SEARCH_KEYS };
 #define ANY_LEVEL 1000              /* is added to the level in the key */
 
-/* The friends that are connected. func_02033c74 asks for a few in each frame. */
+/* The friends that are connected. Wifi_UpdateFriendWatch asks for a few in each frame. */
 enum { FRIEND_OFFLINE, FRIEND_BUSY = 2, FRIEND_WAITS = 6 };     /* FriendStatus.state */
 typedef struct {
     s8 friend;                      /* the number of the record */
@@ -132,8 +132,8 @@ typedef struct {
 } WifiTask;                         /* 0x4138 bytes */
 extern WifiTask *gOv004_WifiTask;
 
-/* Nothing but the parts that this overlay uses. func_0203268c gives the object. */
-#define SESSION_LOGGED_IN 1
+/* Nothing but the parts that this overlay uses. Wifi_GetSession gives the object. */
+#define SESSION_UPDATE_ENABLED 1            /* Wifi_StartLogin has been called */
 #define SESSION_FRIENDS_CHANGED 0x100       /* they have to be saved */
 #define SESSION_UPDATES_FRIENDS 0x200
 #define SESSION_MATCH_ENDED 0x1000
@@ -155,70 +155,70 @@ enum { ERROR_FRIEND_10 = 10, ERROR_FRIEND_11, ERROR_FRIEND_12, ERROR_FRIEND_FULL
 
 /* Tasks */
 /* Only the size is forwarded to the allocator. */
-extern void *func_02031d80(int size, int unused1, int unused2);
+extern void *Task_AllocMemory(int size, int unused1, int unused2);
 extern u64 Task_ScheduleNode(void *node, u64 flags, void (*on_run)(WifiTask *),
-        void (*check)(void));
+        int (*check)(void *));
 extern void Task_EndNode(void *node);                          /* ends it */
-extern void func_02034754(void *self, int size);              /* clears it */
-extern void func_0203473c(void);             /* ends main's own task for the link */
+extern void Task_ClearMemory(void *self, int size);              /* clears it */
+extern void Wifi_RequestLinkTaskStop(void);             /* ends main's own task for the link */
 
 /* Main's part of the Wi-Fi library, the session */
-extern WifiSession *func_0203268c(void);
-extern int func_02032e8c(WifiSession *self, WifiUserRecord *userData);          /* takes it */
-extern int func_02032ec4(WifiSession *self, WifiUserRecord *userData);          /* gives it */
-extern int func_02032efc(WifiSession *self, int index, FriendKey *key);      /* takes it */
+extern WifiSession *Wifi_GetSession(void);
+extern int Wifi_SetUserRecord(WifiSession *self, WifiUserRecord *userData);          /* takes it */
+extern int Wifi_GetUserRecord(WifiSession *self, WifiUserRecord *userData);          /* gives it */
+extern int Wifi_SetFriendKey(WifiSession *self, int index, FriendKey *key);      /* takes it */
 extern void func_02032fc8(WifiSession *obj, int (*value)(void));
-extern void func_02032fe4(WifiSession *obj, int (*value)(int candidate));
-extern void func_0203301c(WifiSession *obj, void (*value)(void));
-extern int func_0203309c(WifiUserRecord *userData, u32 gameCode);  /* checks it; 1: made anew */
-extern int func_020331f8(WifiSession *session);                 /* record for this console? */
-extern int func_0203320c(WifiSession *ctx);                 /* was it ever connected? */
-extern void func_02033278(WifiSession *ctx);                /* makes the user data anew */
-extern void func_020332a4(WifiSession *session, const u16 *src);
-extern u64 func_02033308(WifiSession *session);                 /* the player's friend code */
-extern int func_02033318(WifiSession *self, int flag); /* starts to connect */
-extern int func_02033344(WifiSession *session);                 /* is that finished? */
-extern int func_02033354(WifiSession *session);                 /* below 0: an error */
-extern int Wifi_StartLogin(WifiSession *self);                 /* logs in */
+extern void Wifi_SetRatingCallback(WifiSession *obj, int (*value)(int candidate));
+extern void Wifi_SetLoginCallback(WifiSession *session, void (*callback)(int profileId));
+extern int Wifi_EnsureUserRecord(WifiUserRecord *userData, int gameCode);  /* 1 if newly made */
+extern int Wifi_CheckConsole(WifiSession *session);                 /* record for this console? */
+extern int Wifi_CheckOrResetUserProfile(WifiSession *session);                 /* was it ever connected? */
+extern void Wifi_ResetUserRecord(WifiSession *session);                /* makes the user data anew */
+extern void Wifi_SetPlayerName(WifiSession *session, const u16 *name);
+extern u64 Wifi_GetFriendCode(WifiSession *session);                 /* the player's friend code */
+extern int Wifi_StartConnection(WifiSession *session, int useServer2); /* starts to connect */
+extern int Wifi_PollConnection(WifiSession *session);                 /* is that finished? */
+extern int Wifi_CaptureConnectionError(WifiSession *session);                 /* below 0: an error */
+extern int Wifi_StartLogin(WifiSession *session);                 /* logs in */
 extern int Wifi_LogOut(WifiSession *session);                 /* logs out */
-extern int func_020334c0(WifiSession *session);                 /* ends the connection */
-extern int func_0203353c(WifiSession *session);                 /* .error */
-extern int func_02033544(WifiSession *session);                 /* .errorCode */
-extern int func_0203354c(WifiSession *session);                 /* .errorType */
-extern void func_02033554(WifiSession *obj);                /* clears the error */
-extern int func_02033654(WifiSession *session);                 /* how many friends there are */
-extern int func_020336a4(WifiSession *session);                 /* must the user data be saved? */
-extern void func_020336b8(WifiSession *session);                /* they are saved */
-extern int func_02033718(WifiSession *session, int players, const char *filter);    /* searches */
-extern int func_02033770(WifiSession *session, int players);    /* lets friends come */
-extern int func_020337b8(WifiSession *session, int friend);     /* connects to one */
-extern int func_020337fc(WifiSession *session);                 /* cancels it */
-extern int func_02033808(WifiSession *session, int set);   /* nobody else may come */
-extern void func_02033828(WifiSession *session, int id, int value);      /* an option */
-extern void Wifi_EndMatch(WifiSession *session);                /* ends the match */
-extern int func_020338b8(WifiSession *session);                 /* ready for the next match */
-extern int func_02032f38(WifiSession *self, int index, const FriendKey *key);    /* gives it */
-extern void func_02033c2c(FriendWatch *watch, int perFrame, int interval, int flag,
+extern int Wifi_StepDisconnect(WifiSession *session);                 /* ends the connection */
+extern int Wifi_GetError(WifiSession *session);                 /* .error */
+extern int Wifi_GetErrorCode(WifiSession *session);                 /* .errorCode */
+extern int Wifi_GetErrorType(WifiSession *session);                 /* .errorType */
+extern void Wifi_CleanUpAndClearError(WifiSession *session);                /* clears the error */
+extern int Wifi_CountFriends(WifiSession *session);                 /* how many friends there are */
+extern int Wifi_IsUserRecordDirty(WifiSession *session);                 /* must the user data be saved? */
+extern void Wifi_MarkUserRecordSaved(WifiSession *session);                /* they are saved */
+extern int Wifi_SearchForOpponent(WifiSession *session, int playerCount, const char *filter);    /* searches */
+extern int Wifi_WaitForFriend(WifiSession *session, int playerCount);    /* lets friends come */
+extern int Wifi_JoinFriend(WifiSession *session, int friendIndex);     /* connects to one */
+extern int Wifi_CancelMatch(WifiSession *session);                 /* cancels it */
+extern int Wifi_CloseMatchToNewPlayers(WifiSession *session, int isClosed);   /* nobody else may come */
+extern void Wifi_SetSearchOption(WifiSession *session, int minPlayers, int timeout);      /* an option */
+extern int Wifi_EndMatch(WifiSession *session);                 /* ends the match */
+extern int Wifi_ResetMatch(WifiSession *session);                 /* ready for the next match */
+extern int Wifi_GetFriendKey(WifiSession *session, int index, FriendKey *key);       /* gives it */
+extern void Wifi_StartFriendWatch(FriendWatch *watch, int perFrame, int interval, int flag,
                           FriendStatus *status, FriendDetails *details);
-extern void func_02033c74(FriendWatch *watch, FriendKey *friends, int count, int unused);
-extern void func_02033d28(FriendWatch *watch);                  /* ends it */
+extern void Wifi_UpdateFriendWatch(FriendWatch *watch, FriendKey *friends, int count, int unused);
+extern void Wifi_StopFriendWatch(FriendWatch *watch);                  /* ends it */
 extern void Wifi_InitSearchKey(SearchKey *key, const char *src, int value);
-extern void func_02033d78(SearchKey *keys, int count);          /* tells the library */
-extern int func_02034114(int type, int code);                   /* the text for an error */
-extern int func_02034160(u32 text);                             /* is it the end? */
-extern int func_02045678(void);                                 /* 4: connected */
+extern void Wifi_RegisterSearchKeys(SearchKey *keys, int count);          /* tells the library */
+extern int Wifi_FindErrorText(int type, int code);                   /* the text for an error */
+extern int Wifi_ShouldLogOutForError(u32 text);                             /* is it the end? */
+extern int Dwc_UpdateConnectionStatus(void);                                 /* 4: connected */
 enum { INTERNET_CONNECTED = 4 };
 extern int Dwc_GetLocalPlayerId(void);                 /* this player's number in the match */
-extern int func_02046ae0(void);                 /* how many players there are */
-extern int func_02049684(FriendIntroduction *text, int size);   /* tells the friends */
-extern int func_02051ab0(int candidate, const char *key, int fallback);     /* its value */
-extern void func_02093bfc(void);                /* stops the console */
+extern int Dwc_GetPlayerCount(void);                 /* how many players there are */
+extern int DwcFriends_SetEncodedLocation(FriendIntroduction *text, int size);   /* tells the friends */
+extern int DwcMatch_GetServerInt(int candidate, const char *key, int fallback);     /* its value */
+extern void OS_HaltForever(void);                /* stops the console */
 
-/* Main's own task for the link, func_0203467c starts it. */
-extern u64 func_0203467c(void);
-extern int func_020342f0(void);                 /* is a friend waiting? */
-extern u8 *func_02034344(void);                 /* which friends are the same as another one */
-extern void func_02034360(void);                /* forgets that */
+/* Main's own task for the link, Wifi_StartLinkTask starts it. */
+extern u64 Wifi_StartLinkTask(void);
+extern int Wifi_HasWaitingFriend(void);                 /* is a friend waiting? */
+extern u8 *Wifi_GetDuplicateFriendMap(void);                 /* which friends are the same as another one */
+extern void Wifi_ClearDuplicateFriendMap(void);                /* forgets that */
 
 /* Sets the next state. */
 static inline void SetState(WifiTask *task, int state) {
@@ -240,7 +240,7 @@ extern void Ov004_SetWifiTask(WifiTask *task);
 extern WifiTask *Ov004_GetWifiTask(void);
 extern int Ov004_InitWifiTask(WifiTask *task);
 extern void Ov004_RunWifiTask(WifiTask *task);
-extern void Ov004_EndWifiTask(void);
+extern int Ov004_EndWifiTask(void *node);
 extern void Ov004_WaitThenGoTo(WifiTask *task, int state, int frames);
 extern char *Ov004_GetWifiText(int unused, int index);
 extern void Ov004_FormatError(char *text, int size, int code, int unused, int index,
@@ -250,7 +250,7 @@ extern void Ov004_ShowFriendError(WifiTask *task);
 extern int Ov004_LoadUserInfo(WifiTask *task);
 extern int Ov004_SaveWifiData(WifiTask *task, int parts);
 enum { SAVE_USER_INFO = 1, SAVE_FRIENDS = 2 };
-extern void Ov004_OnLogin(void);
+extern void Ov004_OnLogin(int profileId);
 extern int Ov004_RateOpponent(int candidate);
 extern int Ov004_CheckMatching(WifiTask *task);
 extern void Ov004_GoOnAfterLogin(WifiTask *task);

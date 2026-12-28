@@ -1,9 +1,10 @@
 typedef unsigned short u16;
 struct S0220b6dc { u16 f0; u16 bit0:1; u16 rest:15; };
-extern char data_ov002_022cf09c[];
-extern int Ov002_CanActivateSpecialSummonFromList(struct S0220b6dc *effect, int arg1);
-int Ov002_CanActivateLevelModulation(struct S0220b6dc *self, int arg1) {
-    unsigned int v = *(unsigned int *)(data_ov002_022cf09c + ((1 - self->bit0) & 1) * 0x868);
+extern char gOv002_Duel_DeckCount[];
+struct Ov002Effect;
+extern int Ov002_CanActivateSpecialSummonFromList(struct S0220b6dc *effect, struct Ov002Effect *arg1);
+int Ov002_CanActivateLevelModulation(struct S0220b6dc *self, struct Ov002Effect *arg1) {
+    unsigned int v = *(unsigned int *)(gOv002_Duel_DeckCount + ((1 - self->bit0) & 1) * 0x868);
     if (v < 2) return 0;
     return Ov002_CanActivateSpecialSummonFromList(self, arg1);
 }

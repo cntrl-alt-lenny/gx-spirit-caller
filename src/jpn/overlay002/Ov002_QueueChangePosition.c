@@ -32,15 +32,15 @@ int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int limit, in
     union PayloadWord payload;
     if (idx >= 5) return 0;
     if (id != 0) {
-        battlePosition = data_ov002_022cf08c.players[player & 1].slots[idx].battlePosition;
-        wasFaceUp = data_ov002_022cf08c.players[player & 1].slots[idx].faceUp;
+        battlePosition = gOv002_Duel.players[player & 1].slots[idx].battlePosition;
+        wasFaceUp = gOv002_Duel.players[player & 1].slots[idx].faceUp;
         wasInAttackPosition = battlePosition == 0;
         payload.b.player = player;
         payload.b.index = idx;
         payload.b.wasInAttackPosition = wasInAttackPosition;
         payload.b.faceUp = wasFaceUp ^ toggleFace;
-        payload.b.copy = data_ov002_022cf08c.players[player & 1].slots[idx].card.index * 2 +
-                data_ov002_022cf08c.players[player & 1].slots[idx].card.player;
+        payload.b.copy = gOv002_Duel.players[player & 1].slots[idx].card.index * 2 +
+                gOv002_Duel.players[player & 1].slots[idx].card.player;
         payload.b.other = other;
         payload.b.zero = 0;
         if (limit != 0) limit = limit <= Card_GetFlipKind(id);
@@ -66,16 +66,16 @@ int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int limit, in
         if (limit && toggleFace != 0 && wasFaceUp == 0 && Card_GetFlipKind(id) != 0) {
             if ((id == 0x1174 || id == 0x133b) && Ov002_CountActiveCards(0x148e) == 0)
                 Ov002_QueueAddSlotEffect(player, idx, 0x1174, 2, 0);
-            data_ov002_022cf08c.players[player & 1].slots[idx].faceUp = 1;
+            gOv002_Duel.players[player & 1].slots[idx].faceUp = 1;
             Ov002_TryTriggerEffect(((((u32)player << 31) & 0x80000000) | 0x6200000) | 0x10000000 |
                     ((idx << 16) & 0x1f0000) | (u16)id, (u16)payload.b.copy, payload.bits);
-            data_ov002_022cf08c.players[player & 1].slots[idx].faceUp = 0;
+            gOv002_Duel.players[player & 1].slots[idx].faceUp = 0;
         }
         if (wasInAttackPosition) {
-            int current = data_ov002_022cf08c.players[player & 1].slots[idx].chain;
+            int current = gOv002_Duel.players[player & 1].slots[idx].chain;
             if (current != 0) {
                 do {
-                    Ov002Node *node = &data_ov002_022cf08c.nodes[current];
+                    Ov002Node *node = &gOv002_Duel.nodes[current];
                     current = node->next;
                     if (node->kind < 6 && node->pair == 0x1a0b)
                         Ov002_AddPlayerEffect(node->value, 0x1a0b, 1, 0);

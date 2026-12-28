@@ -1,23 +1,23 @@
 #include <nnsys/g3d_ge.h>
 
-typedef struct {
-    unsigned int flags;
-} Obj_020856a0_t;
+#include "game/library_objects.h"
 
-void NNSi_G3dSendJointSRTBasic(Obj_020856a0_t *a0) {
-    unsigned int flags = a0->flags;
+/* Sends the transform of a joint to the geometry engine, leaving out what changes nothing. */
+void NNSi_G3dSendJointSRTBasic(const G3dJointResult *joint) {
+    int flags = joint->flags;
 
-    if (!(flags & 4)) {
-        if (!(flags & 2)) {
-            NNS_G3dGeBufferOP_N(0x19, (char *)a0 + 0x28, 0xc);
+    if (!(flags & G3D_JOINT_TRANS_ZERO)) {
+        if (!(flags & G3D_JOINT_ROT_ZERO)) {
+            /* MTX_MULT_4x3: the rotation and the translation behind it */
+            NNS_G3dGeBufferOP_N(0x19, joint->rotation, 12);
         } else {
-            NNS_G3dGeBufferOP_N(0x1c, (char *)a0 + 0x4c, 3);
+            NNS_G3dGeBufferOP_N(0x1c, joint->translation, 3); /* MTX_TRANS */
         }
-    } else if (!(flags & 2)) {
-        NNS_G3dGeBufferOP_N(0x1a, (char *)a0 + 0x28, 9);
+    } else if (!(flags & G3D_JOINT_ROT_ZERO)) {
+        NNS_G3dGeBufferOP_N(0x1a, joint->rotation, 9); /* MTX_MULT_3x3 */
     }
 
-    if (!(a0->flags & 1)) {
-        NNS_G3dGeBufferOP_N(0x1b, (char *)a0 + 0x4, 3);
+    if (!(joint->flags & G3D_JOINT_SCALE_ONE)) {
+        NNS_G3dGeBufferOP_N(0x1b, joint->scale, 3); /* MTX_SCALE */
     }
 }

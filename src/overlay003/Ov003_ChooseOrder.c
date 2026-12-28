@@ -7,7 +7,7 @@ int Ov003_ChooseOrder(Janken *janken) {
     JankenData *data = &gOv003_SceneState;
     int old, i;
 
-    switch (data_02104cec[gSharedState.player ^ (data->result < 0)]) {
+    switch (gDuelPlayerControls[gSharedState.player ^ (data->result < 0)]) {
     case CONTROL_COMPUTER:
         /* It goes up and down for a while, and takes the first turn three times out of four. */
         old = data->order;
@@ -15,7 +15,7 @@ int Ov003_ChooseOrder(Janken *janken) {
         if (janken->timer < 32) {
             data->order = (janken->timer / 8) & 1;
         } else {
-            data->order = (func_020a991c() % 4) > 0;
+            data->order = (rand() % 4) > 0;
         }
         if (data->order != old) {
             Ov003_SendOrder(janken, data->order, 0);

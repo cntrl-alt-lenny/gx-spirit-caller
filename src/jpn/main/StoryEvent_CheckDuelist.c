@@ -5,8 +5,8 @@ typedef unsigned long long u64;
 struct Rng {
     u64 state, mult, add;
 };
-extern struct Rng data_02102b84;
-extern signed char data_020b5a8c[];
+extern struct Rng gRandom;
+extern signed char gDuelistParams[];
 extern int SysWork_GetDuelistThunk(void *p);
 extern unsigned int StoryEvent_GetTrigger(StoryRequest *event);
 extern int Duelist_GetPerson(int duelist);
@@ -24,13 +24,13 @@ extern int Duelist_IsPlaceVisible(int duelist);
 extern int Duelist_CanRollPlaceReveal(int duelist);
 extern int Duelist_GetPlaceRevealChance(int);
 extern int Duelist_GetBaseRecipeChance(int duelist);
-extern int func_02018d64(int duelist);
+extern int Duelist_HasReceivedRecipe(int duelist);
 extern int Duelist_GetRecipeRewardChance(int id);
 extern int Duelist_GetCardGiftChance(int duelist);
 
-#define RANDOM() (data_02102b84.state = \
-    data_02102b84.mult * data_02102b84.state + data_02102b84.add, \
-    (unsigned int)(((u64)(unsigned int)(data_02102b84.state >> 32) * 101) >> 32))
+#define RANDOM() (gRandom.state = \
+    gRandom.mult * gRandom.state + gRandom.add, \
+    (unsigned int)(((u64)(unsigned int)(gRandom.state >> 32) * 101) >> 32))
 
 int StoryEvent_CheckDuelist(StoryRequest *event) {
     int duelist = SysWork_GetDuelistThunk(GetSystemWork());
@@ -51,7 +51,7 @@ int StoryEvent_CheckDuelist(StoryRequest *event) {
         }
         chapter = Story_GetChapter();
         if (Ov000_HasDuelScript(chapter, Story_GetPart(), duelist, 1)) {
-            if (data_020b5a8c[duelist * 7] == 2) {
+            if (gDuelistParams[duelist * 7] == 2) {
                 event->flags |= 0x200;
             } else {
                 event->flags |= 0x100;
@@ -81,7 +81,7 @@ int StoryEvent_CheckDuelist(StoryRequest *event) {
                 event->flags |= 4;
             }
         } else if (Duelist_IsPlaceVisible(duelist)) {
-            if (Duelist_GetBaseRecipeChance(duelist) && !func_02018d64(duelist)) {
+            if (Duelist_GetBaseRecipeChance(duelist) && !Duelist_HasReceivedRecipe(duelist)) {
                 roll = RANDOM();
                 if (roll < Duelist_GetRecipeRewardChance(duelist)) {
                     event->flags |= 8;

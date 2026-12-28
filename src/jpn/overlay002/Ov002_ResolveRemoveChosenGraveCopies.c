@@ -1,48 +1,58 @@
-#include "../game/ov002_duel.h"
-
-struct Self { u16 id; u16 bit:1; u16 rest:15; };
-struct State { char pad[0x5a8]; int state; int count; };
-extern struct State data_ov002_022ce1a8;
+#include "../game/ov002_effect_steps.h"
 
 extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_CanRemoveFromGrave(int arg0, int arg1);
+extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
 extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player, void *card, int opposing);
-extern void func_ov002_021e2a4c(void);
-extern void func_ov002_021e2b6c(void);
-extern int Ov002_ListCards(int player, int card, int filter);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
 extern void Ov002_RequestCardPrompt(int player, int effectId);
 extern void Ov002_RequestCardListChoice(int player, int effectId, int value);
-int Ov002_ResolveRemoveChosenGraveCopies(struct Self *self) {
-    int player = data_ov002_022cf08c.turnPlayer ^ data_ov002_022ce1a8.count;
+
+/* Each player in turn, the turn player first, may remove cards from the other's graveyard. The
+ * reply holds how many, then their copies. targetIndex counts the players. */
+int Ov002_ResolveRemoveChosenGraveCopies(Ov002Effect *effect) {
+    int player = DUEL.turnPlayer ^ EFFECTS.targetIndex;
     int i;
-    int opponent;
-    switch (data_ov002_022ce1a8.state) {
-    case 128:
-        data_ov002_022ce1a8.count = 0;
-        func_ov002_021e2a4c();
-    case 127:
-        if (Ov002_CanRemoveFromGrave(self->bit, 1-player) == 0) return 100;
-        if (Ov002_ListCards(player, self->id, 0) == 0) return 100;
-        Ov002_RequestCardPrompt(player, self->id);
-        return 126;
-    case 126:
-        if (data_ov002_022cf08c.replyValues[0] == 0) return 100;
-        Ov002_RequestCardListChoice(player, self->id, 3);
-        return 125;
-    case 125:
-        i = 0;
-        if (i < data_ov002_022cf08c.replyValues[0]) {
-            opponent = 1-player;
-            do {
-                int index = Ov002_FindInGrave(opponent, data_ov002_022cf08c.replyValues[i + 1]);
-                Ov002_QueueRemoveFromPlayByGraveCopy(opponent, &data_ov002_022cf08c.players[opponent & 1].grave[index], 1);
-                i++;
-            } while (i < data_ov002_022cf08c.replyValues[0]);
+    int other;
+
+    switch (EFFECTS.resolveResult) {
+    case RESOLVE_BEGIN:
+        EFFECTS.targetIndex = 0;
+        Ov002_BeginEventGroup();
+        /* fall through */
+    case 0x7f:
+        if (Ov002_CanRemoveFromGrave(effect->player, 1 - player) == 0) {
+            return 0x64;
         }
-        return 100;
-    case 100:
-        if (++data_ov002_022ce1a8.count < 2) return 127;
-        func_ov002_021e2b6c();
+        if (Ov002_ListCards(player, effect->id, 0) == 0) {
+            return 0x64;
+        }
+        Ov002_RequestCardPrompt(player, effect->id);
+        return 0x7e;
+    case 0x7e:
+        if (DUEL.replyValues[0] == 0) {
+            return 0x64;
+        }
+        Ov002_RequestCardListChoice(player, effect->id, 3);
+        return 0x7d;
+    case 0x7d:
+        i = 0;
+        if (i < DUEL.replyValues[0]) {
+            other = 1 - player;
+            do {
+                int index = Ov002_FindInGrave(other, DUEL.replyValues[i + 1]);
+
+                Ov002_QueueRemoveFromPlayByGraveCopy(other, &DUEL.players[other & 1].grave[index],
+                        1);
+                i++;
+            } while (i < DUEL.replyValues[0]);
+        }
+        return 0x64;
+    case 0x64:
+        if (++EFFECTS.targetIndex < 2) {
+            return 0x7f;
+        }
+        Ov002_EndEventGroup();
         return 0;
     default:
         return 0;

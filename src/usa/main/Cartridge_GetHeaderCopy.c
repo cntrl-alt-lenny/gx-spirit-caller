@@ -1,0 +1,5 @@
+/* Cartridge_GetHeaderCopy: return const pointer 0x27ffa80. */
+
+void *Cartridge_GetHeaderCopy(void) {
+    return (void *)0x27ffa80;
+}

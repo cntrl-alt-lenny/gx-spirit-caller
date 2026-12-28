@@ -1,17 +1,19 @@
-#include "../game/ov002_effect_steps.h"
 #include "../game/ov002_battle.h"
+#include "../game/ov002_effect_steps.h"
 
-extern int Ov002_SendSlotToGraveByCardId(unsigned int bit, unsigned int slot, int, int);
+extern int Ov002_SendSlotToGraveByCardId(int player, int slot, int opposing,
+        unsigned short cardId);
 
-int Ov002_ResolveSendActiveSelfToGrave(Ov002Effect *effect) {
-    char *rowBase = ((char *)&DUEL) + (effect->player & 1) * (int)sizeof(Ov002Player) + 0x30;
-    Ov002CardWord *row = (Ov002CardWord *)(rowBase + effect->slot * (int)sizeof(Ov002Slot));
-    if (effect->copy != COPY_AT(row)) {
+/* Asks to send the card to the graveyard, if it is still in its slot and face up. The move can
+ * still turn into a removal from play. */
+int Ov002_ResolveSendActiveSelfToGrave(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
+    char *slots = (char *)&DUEL + PLAYER_OFFSET(effect->player) + 0x30;
+    Ov002CardWord *card = (Ov002CardWord *)(slots + SLOT_OFFSET(effect->slot));
+
+    if (effect->copy != COPY_AT(card)) {
         return 0;
     }
-    if (*(unsigned short *)((char *)data_ov002_022cf0c4 + (effect->player & 1) *
-            (int)sizeof(Ov002Player) +
-            effect->slot * (int)sizeof(Ov002Slot)) == 0) {
+    if (ACTIVE(PLAYER_OFFSET(effect->player), effect->slot) == 0) {
         return 0;
     }
     Ov002_SendSlotToGraveByCardId(effect->player, effect->slot, 0, 0);

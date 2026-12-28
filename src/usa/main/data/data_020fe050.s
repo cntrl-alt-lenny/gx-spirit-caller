@@ -13,8 +13,8 @@
         .extern data_020fe264
         .extern data_020fe270
 
-        .global data_020fe050
-data_020fe050:
+        .global gPopupScript
+gPopupScript:
         .byte 0x00, 0x00, 0x00, 0xf1
         .word data_020fe178
         .byte 0x05, 0x00, 0x00, 0x00

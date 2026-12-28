@@ -6,10 +6,10 @@ extern unsigned int Card_GetAttribute(int id);
 extern unsigned int Card_GetLevel(int id);
 extern int Card_IsSpecialSummonOnly(int card);
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_GetSlotController(int self, int idx, int mode);
+extern int Ov002_GetSlotController(int player, int slot, int keptOnly);
 extern int Ov002_CountEnabledSlotLinksById(int player, int slot, int sourceId);
-extern void Ov002_AiGetMonsterStats(int player, int slot, int stats);
-extern int func_ov002_02281494(int id, int excludeConditional);
+extern void Ov002_AiGetMonsterStats(int player, int slot, int *stats);
+extern int Ov002_AiIsPriorityCard(int id, int excludeConditional);
 extern int Ov002_AiPickMaskedMonsterByStats(int player, unsigned int mask, int attackOrder,
         int defenceOrder);
 extern int Ov002_AiPickRandomSlot(int player, unsigned int mask);
@@ -97,14 +97,14 @@ int func_ov002_0228cf9c(int player, u32 mask, int limitTo1400) {
     }
     for (i = 0; i < count; i++) {
         int slot = candidates[i];
-        if (func_ov002_02281494(DUEL.players[player & 1].slots[slot].card.id, 0)) {
+        if (Ov002_AiIsPriorityCard(DUEL.players[player & 1].slots[slot].card.id, 0)) {
             excluded |= 1 << (slot + baseShift);
         }
     }
     result = Ov002_AiPickMaskedMonsterByStats(player, mask ^ excluded, -1, -1);
     if (limitTo1400) {
         if (result >= 0) {
-            Ov002_AiGetMonsterStats(player, result, (int)stats);
+            Ov002_AiGetMonsterStats(player, result, stats);
             if ((stats[AI_STAT_ATTACK] > stats[AI_STAT_DEFENCE] ? stats[AI_STAT_ATTACK] :
                     stats[AI_STAT_DEFENCE]) <= 1400) {
                 return result;

@@ -1,104 +1,147 @@
-#include "../game/match_record.h"
+/* DwcMatch_HandleNatResult: the try to get through the routers to another console has ended. If it
+ * worked, one side connects to the address that was found and the other waits for that. If not, try
+ * once more or give up on this player. */
+#include "../game/dwc_session.h"
+#include "../game/datagrams.h"
+#include <nitro/os_format.h>
+#include <nitro/os_time.h>
 
-extern void DwcMatch_SetState(int);
-extern int func_0204989c(int);
-extern int func_0204a848(int);
-extern int func_0204a8ec(int);
-extern int func_0204a93c(int);
-extern int func_0204cae0(int);
-extern int func_0204cbac(int);
-extern int func_0204ec1c(void *);
-extern int func_0206258c(int, void *, char *, char *, int, int, int, int);
-extern char *func_02064f10(unsigned int, int, char *);
-extern int OS_SNPrintf(char *, unsigned int, const char *, ...);
-extern long long OS_GetTick(void);
-extern char data_020ff888[];
-typedef struct { unsigned char kind, count; unsigned short port; unsigned int addr; int active; } Info;
-typedef struct { char pad[0x208]; unsigned int addr[32]; unsigned short port[32]; } Table;
-typedef struct { char pad[0xf4]; int entries[32]; } Entries;
-void DwcMatch_HandleNatResult(int code, int unused, Info *info, Info *self) {
+/* DwcMatch_CheckConnectResult reports result 1 as DWC_ERROR_FATAL. */
+enum { CONNECT_TIMEOUT = 5000, CONNECT_FATAL = 1 };
+/* From func_0204a8ec */
+enum { NAT_FAILED = 1, NAT_FAILED_TRY_AGAIN = 2 };
+
+/* The port comes in network order. */
+#define SWAP_BYTES(value) ((((value) >> 8) & 0xff) | (((value) << 8) & 0xff00))
+
+extern char gDwcMatchNumberFormat[];        /* "%u" */
+
+extern void DwcMatch_SetState(int state);
+extern int DwcMatch_HandleNatFailure(int isNoMatter);
+extern int DwcMatch_CheckConnectResult(int result);
+extern int func_0204a8ec(int result);
+extern int DwcMatch_CheckNatResult(int result);
+extern int DwcMatch_RestartOrFail(int unused);
+extern int DwcMatch_RecoverPeerFailure(int profileId);
+extern int DwcMatch_StartNatNegotiation(struct DwcMatchNat *nat); /* a DwcNatPeer */
+extern char *Gt2_FormatEndpoint(unsigned int address, int port, char *text);
+
+void DwcMatch_HandleNatResult(int result, int unused, DwcNatAddress *found, DwcNatPeer *nat) {
     int index;
-    char buf[12];
-    if (DwcMatch_GetWork()->state != 6 && DwcMatch_GetWork()->state != 11) return;
-    if (self == 0) return;
-    if (code == 0) {
-        self->active = 0;
-        DwcMatch_GetWork()->unk14++;
-        index = DwcMatch_GetWork()->unk14;
-        if (self->kind != 0) {
+    char profileText[12];
+    DwcMatchWork *work;
+
+    if (DWC_MATCH->state != DWC_MATCH_STATE_NAT
+        && DWC_MATCH->state != DWC_MATCH_STATE_HOST_NAT) {
+        return;
+    }
+    if (nat == 0) {
+        return;
+    }
+    if (result == 0) {
+        nat->cookie = 0;
+        DWC_MATCH->numPlayers++;
+        index = DWC_MATCH->numPlayers;
+        if (nat->side != 0) {
             unsigned short port;
-            void *ctx;
-            void *base;
-            char *address;
-            int result;
-            ((Table *)DwcMatch_GetWork())->addr[index] = info->addr;
-            port = info->port;
-            DwcMatch_GetWork()->unk288[index] = ((port >> 8) & 0xff) | ((port << 8) & 0xff00);
-            DwcMatch_GetWork()->unk174 = 0;
-            DwcMatch_GetWork()->unk178 = 0;
-            ctx = DwcMatch_GetWork();
-            *(int *)((char *)ctx + 0x17c) = 0;
-            *(int *)((char *)ctx + 0x180) = 0;
-            if (DwcMatch_GetWork()->state == 11) DwcMatch_SetState(12);
-            else DwcMatch_SetState(7);
-            DwcMatch_GetWork()->unkc = 0;
-            OS_SNPrintf(buf, 12, data_020ff888, DwcMatch_GetWork()->unk1f8);
-            ctx = DwcMatch_GetWork();
-            base = DwcMatch_GetWork();
-            address = func_02064f10(((Table *)base)->addr[index], DwcMatch_GetWork()->unk288[index], 0);
-            result = func_0206258c(**(int **)((char *)ctx + 4), 0, address, buf, -1, 5000, DwcMatch_GetWork()->unk8, 0);
-            if (result == 1) { func_0204a848(result); return; }
-            if (result == 0) return;
-            if (func_0204cbac(DwcMatch_GetWork()->unkf4[index]) == 0) return;
-        } else {
-            void *ctx;
-            long long time;
-            if (info != 0) {
-                unsigned short port;
-                index = index - 1;
-                ((Table *)DwcMatch_GetWork())->addr[index] = info->addr;
-                port = info->port;
-                DwcMatch_GetWork()->unk288[index] = ((port >> 8) & 0xff) | ((port << 8) & 0xff00);
+            DwcMatchWork *peers;
+            char *endpoint;
+            int connectResult;
+
+            DWC_MATCH->connectAddresses[index] = found->address;
+            port = found->port;
+            DWC_MATCH->connectPorts[index] = SWAP_BYTES(port);
+            DWC_MATCH->natRepeats = 0;
+            DWC_MATCH->natCookie = 0;
+            DWC_MATCH->natTick = 0;
+            if (DWC_MATCH->state == DWC_MATCH_STATE_HOST_NAT) {
+                DwcMatch_SetState(DWC_MATCH_STATE_HOST_CONNECT);
+            } else {
+                DwcMatch_SetState(DWC_MATCH_STATE_CONNECT);
             }
-            ctx = DwcMatch_GetWork();
-            time = OS_GetTick();
-            *(long long *)((char *)ctx + 0x184) = time;
-            DwcMatch_SetState(7);
+            DWC_MATCH->connectRetries = 0;
+            OS_SNPrintf(profileText, sizeof(profileText), gDwcMatchNumberFormat,
+                        DWC_MATCH->profileId);
+            work = DwcMatch_GetWork();
+            peers = DwcMatch_GetWork();
+            endpoint = Gt2_FormatEndpoint(peers->connectAddresses[index],
+                                          DWC_MATCH->connectPorts[index], 0);
+            connectResult = Gt2_ConnectToPeer(*work->socket, 0, endpoint, profileText, -1,
+                                              CONNECT_TIMEOUT,
+                                              DWC_MATCH->socketCallbacks, 0);
+            if (connectResult == CONNECT_FATAL) {
+                DwcMatch_CheckConnectResult(connectResult);
+                return;
+            }
+            if (connectResult == 0) {
+                return;
+            }
+            if (DwcMatch_RecoverPeerFailure(DWC_MATCH->peerIds[index]) == 0) {
+                return;
+            }
+        } else {
+            if (found != 0) {
+                unsigned short port;
+
+                index = index - 1;
+                DWC_MATCH->connectAddresses[index] = found->address;
+                port = found->port;
+                DWC_MATCH->connectPorts[index] = SWAP_BYTES(port);
+            }
+            work = DwcMatch_GetWork();
+            work->connectTick = OS_GetTick();
+            DwcMatch_SetState(DWC_MATCH_STATE_CONNECT);
         }
     } else {
-        int result;
-        if (self->active == 0) return;
-        result = func_0204a8ec(code);
-        if (result != 2 && result != 1) return;
-        if (self->kind == 0) {
-            if (result == 1 || (result == 2 && self->count >= 1)) {
-                void *ctx;
-                self->active = 0;
-                if (func_0204989c(0) == 0) return;
-                ctx = DwcMatch_GetWork();
-                if (func_0204cae0(((Entries *)ctx)->entries[DwcMatch_GetWork()->count]) == 0) return;
+        int failure;
+
+        if (nat->cookie == 0) {
+            return;
+        }
+        failure = func_0204a8ec(result);
+        if (failure != NAT_FAILED_TRY_AGAIN && failure != NAT_FAILED) {
+            return;
+        }
+        if (nat->side == 0) {
+            if (failure == NAT_FAILED
+                || (failure == NAT_FAILED_TRY_AGAIN && nat->retries >= 1)) {
+                nat->cookie = 0;
+                if (DwcMatch_HandleNatFailure(0) == 0) {
+                    return;
+                }
+                work = DwcMatch_GetWork();
+                if (DwcMatch_RestartOrFail(work->peerIds[DWC_MATCH->peerCount]) == 0) {
+                    return;
+                }
             } else {
-                self->count++;
-                if (func_0204a93c(func_0204ec1c(self)) == 0) return;
+                nat->retries++;
+                if (DwcMatch_CheckNatResult(DwcMatch_StartNatNegotiation(nat)) == 0) {
+                    return;
+                }
             }
         } else {
-            void *ctx = DwcMatch_GetWork();
-            long long time = OS_GetTick();
-            *(long long *)((char *)ctx + 0x17c) = time;
-            if (result == 1 || (result == 2 && DwcMatch_GetWork()->unk174 >= 1)) {
-                self->active = 0;
-                if (DwcMatch_GetWork()->mode == 3 || DwcMatch_GetWork()->mode == 2) {
-                    if (func_0204989c(1) == 0) return;
+            work = DwcMatch_GetWork();
+            work->natTick = OS_GetTick();
+            if (failure == NAT_FAILED
+                || (failure == NAT_FAILED_TRY_AGAIN && DWC_MATCH->natRepeats >= 1)) {
+                nat->cookie = 0;
+                if (DWC_MATCH->type == DWC_MATCH_JOIN
+                    || DWC_MATCH->type == DWC_MATCH_HOST) {
+                    if (DwcMatch_HandleNatFailure(1) == 0) {
+                        return;
+                    }
                 } else {
-                    if (func_0204989c(0) == 0) return;
+                    if (DwcMatch_HandleNatFailure(0) == 0) {
+                        return;
+                    }
                 }
-                DwcMatch_GetWork()->unk174 = 0;
-                DwcMatch_GetWork()->unk178 = 0;
-                ctx = DwcMatch_GetWork();
-                *(int *)((char *)ctx + 0x17c) = 0;
-                *(int *)((char *)ctx + 0x180) = 0;
-                ctx = DwcMatch_GetWork();
-                if (func_0204cbac(((Entries *)ctx)->entries[DwcMatch_GetWork()->count + 1]) == 0) return;
+                DWC_MATCH->natRepeats = 0;
+                DWC_MATCH->natCookie = 0;
+                DWC_MATCH->natTick = 0;
+                work = DwcMatch_GetWork();
+                if (DwcMatch_RecoverPeerFailure(work->peerIds[DWC_MATCH->peerCount + 1]) == 0) {
+                    return;
+                }
             }
         }
     }

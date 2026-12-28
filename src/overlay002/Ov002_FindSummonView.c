@@ -1,0 +1,26 @@
+#include "game/ov002_summon_view.h"
+#include <nitro/mi.h>
+
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+extern SummonView gSummonViews[];
+extern u32 gSummonViewCount;
+extern int Card_GetMonsterVisualId(int value);
+extern int Array_FindSorted(void *key, void *base, int count, int size, void *compare);
+extern int Ov002_CompareSummonViewIds(short *leftId, short *rightId);
+
+SummonView *Ov002_FindSummonView(int cardId) {
+    SummonView *table = gSummonViews;
+    int index;
+    SummonView search;
+
+    Fill32(0, &search, sizeof(search));
+    search.id = Card_GetMonsterVisualId(cardId);
+    index = Array_FindSorted(&search, table, (u16)gSummonViewCount, sizeof(search),
+            Ov002_CompareSummonViewIds);
+    if (index >= 0 && (u32)index < gSummonViewCount) {
+        return &table[index];
+    }
+    return 0;
+}

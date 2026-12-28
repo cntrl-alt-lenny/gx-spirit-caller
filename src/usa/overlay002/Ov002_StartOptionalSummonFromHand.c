@@ -1,10 +1,10 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, int);
-extern int Ov002_StartOptionalActivation(Ov002Effect *effect, int previous);
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
+extern int Ov002_StartOptionalActivation(Ov002Effect *effect, Ov002Effect *previous);
 extern void Ov002_RequestCardPrompt(int player, int effectId);
 
-int Ov002_StartOptionalSummonFromHand(Ov002Effect *effect, int previous) {
+int Ov002_StartOptionalSummonFromHand(Ov002Effect *effect, Ov002Effect *previous) {
     int side = effect->player ^ effect->swapPlayer;
     unsigned int i;
 

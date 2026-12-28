@@ -15,11 +15,11 @@ typedef struct {
     u16 areaAndOrder[LIST_CAPACITY];
 } Ov002CardList;
 
-extern Ov002CardList data_ov002_022cdb98;
-extern Ov002CardWord data_ov002_022cdba8[];
-extern u16 data_ov002_022cdfa8[];
-#define CARD_LIST data_ov002_022cdb98
-#define LIST_CARDS data_ov002_022cdba8
-#define LIST_AREAS data_ov002_022cdfa8
+extern Ov002CardList gOv002_CardList;
+extern Ov002CardWord gOv002_CardListCards[];
+extern u16 gOv002_CardListAreas[];
+#define CARD_LIST gOv002_CardList
+#define LIST_CARDS gOv002_CardListCards
+#define LIST_AREAS gOv002_CardListAreas
 
 #endif /* GAME_OV002_LIST_H_ */

@@ -1,105 +1,77 @@
 #include <nitro/mi.h>
 
+#include "game/object3d.h"
+
+/* The links at the start of a VramBlock. */
 typedef struct list_node {
     struct list_node *prev;
     struct list_node *next;
 } list_node_t;
 
-typedef struct Node {
-    list_node_t link;
-    int f8;
-    unsigned int used : 1;
-    unsigned int locked : 1;
-    unsigned int skip : 1;
-    unsigned int refs : 9;
-    unsigned int addr : 20;
-    int f10;
-} Node;
-
-typedef struct {
-    signed char type;
-    char pad[11];
-    unsigned int size;
-    char pad10[8];
-    unsigned int addr;
-} Query;
-
-typedef struct {
-    unsigned int start, end;
-} Range;
-
-typedef struct {
-    char pad[0x1900];
-    Node *buckets[3];
-    Node *list;
-    Node *other;
-    unsigned int count;
-    Range ranges[3];
-} Globals;
-
-extern Globals data_0218cbc8;
 extern int List_Unlink(list_node_t *node);
-/* The assembly implementation accepts value, destination and byte count. */
-extern void func_02010eb4(void);
+extern void TextureVram_FatalErrorStub(void);
 
-int TextureVram_ReleaseBlock(void *arg, Node *node, int kind) {
-    Query *q = 0;
-    Globals *g = &data_0218cbc8;
-    void *other = 0;
-    Node **head;
+/* One user less for the block of a texture or palette (`kind`: VRAM_KIND_...). Without users it is
+ * freed, unless it is locked. */
+int TextureVram_ReleaseBlock(void *item, VramBlock *block, int kind) {
+    ModelTexture *texture = 0;
+    TextureVram *vram = &gTextureVram;
+    ModelPalette *palette = 0;
+    VramBlock **head;
 
-    if (arg == 0) {
+    if (item == 0) {
         return 0;
     }
-    if (node == 0) {
+    if (block == 0) {
         return 0;
     }
-    if (node->refs != 0) {
-        node->refs--;
+    if (block->users != 0) {
+        block->users--;
     }
-    if (node->refs != 0) {
+    if (block->users != 0) {
         return 1;
     }
-    if (node->locked != 0) {
+    if (block->locked != 0) {
         return 1;
     }
     switch (kind) {
-    case 0:
-        q = arg;
+    case VRAM_KIND_TEXTURE:
+        texture = item;
         break;
-    case 1:
-        other = arg;
+    case VRAM_KIND_PALETTE:
+        palette = item;
         break;
     default:
         return 0;
     }
-    if (q != 0) {
-        if (q->type == 5) {
-            head = &g->list;
+    if (texture != 0) {
+        if (texture->format == TEXTURE_FORMAT_COMPRESSED) {
+            head = &vram->compressed;
         } else {
             int found = -1;
-            unsigned int i;
+            u32 i;
 
-            for (i = 0; i < g->count; i++) {
-                if (q->addr >= g->ranges[i].start && q->addr + q->size <= g->ranges[i].end) {
+            for (i = 0; i < vram->rangeCount; i++) {
+                if (texture->address >= vram->ranges[i].start &&
+                    texture->address + texture->pixelBytes <= vram->ranges[i].end) {
                     found = i;
                     break;
                 }
             }
             if (found < 0) {
-                func_02010eb4();
+                TextureVram_FatalErrorStub();
                 for (;;) {
                 }
             }
-            head = &g->buckets[found];
+            head = &vram->textures[found];
         }
-    } else if (other != 0) {
-        head = &g->other;
+    } else if (palette != 0) {
+        head = &vram->palettes;
     }
-    if (*head == node) {
-        *head = (Node *)node->link.prev;
+    if (*head == block) {
+        *head = block->next;
     }
-    List_Unlink(&node->link);
-    Fill32(0, node, 0x14);
+    List_Unlink((list_node_t *)block);
+    Fill32(0, block, sizeof(VramBlock));
     return 1;
 }

@@ -1,55 +1,64 @@
-#include "game/ov002_areas.h"
-#include "game/ov002_duel.h"
+#include "game/ov002_effect_choices.h"
+#include "game/card_ids.h"
 
 extern int Card_IsMonster(int id);
-extern int func_02030808(int a);
-extern int func_02030b84(int a0);
-extern int func_ov002_021ca440(int arg0, int arg1);
-extern int func_ov002_021ca3f0(int arg0, int arg1);
+extern int Card_CanSpecialSummonByEffect(int a);
+extern int Card_AllowsFusionSummon(int a0);
+extern int Ov002_CanSpecialSummonCard(int player, int cardId);
+extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
-void Ov002_ListCardsForCathedralOfNobles(int player, int unused1, int unused2) {
-    unsigned idx = 0;
-    if (data_ov002_022cf16c.players[player & 1].handCount > idx) {
-        Ov002CardWord *row = data_ov002_022cf16c.players[player & 1].hand;
-        Ov002Player *base = &data_ov002_022cf16c.players[player & 1];
+
+/* List the monsters in the hand, deck and Fusion Deck that can be summoned. A copy recorded for
+ * Parasite Paracide is left out of the deck's. */
+void Ov002_ListCardsForCathedralOfNobles(int player, int unusedCard, int unusedFilter) {
+    u32 i = 0;
+
+    if (DUEL.players[player & 1].handCount > i) {
+        Ov002CardWord *card = DUEL.players[player & 1].hand;
+        Ov002Player *owner = &DUEL.players[player & 1];
+
         do {
-            int id = row->id;
-            if (Card_IsMonster(id) != 0 && func_ov002_021ca440(player, id) != 0) {
-                Ov002_AddToCardList(player, HAND, idx);
+            int id = card->id;
+
+            if (Card_IsMonster(id) != 0 && Ov002_CanSpecialSummonCard(player, id) != 0) {
+                Ov002_AddToCardList(player, HAND, i);
             }
-            idx++;
-            row++;
-        } while (idx < base->handCount);
+            i++;
+            card++;
+        } while (i < owner->handCount);
     }
-    idx = 0;
-    if (data_ov002_022cf16c.players[player & 1].deckCount > idx) {
+    i = 0;
+    if (DUEL.players[player & 1].deckCount > i) {
         int id;
-        Ov002CardWord *row = data_ov002_022cf16c.players[player & 1].deck;
-        Ov002Player *base = &data_ov002_022cf16c.players[player & 1];
+        Ov002CardWord *card = DUEL.players[player & 1].deck;
+        Ov002Player *owner = &DUEL.players[player & 1];
+
         do {
-            id = row->id;
-            if (Card_IsMonster(id) != 0 && func_ov002_021ca440(player, id) != 0) {
-                if (Ov002_SlotHasEffectValue(player, PLAYER_EFFECTS, 0x12a1, row->index * 2 +
-                        row->player) == 0) {
-                    Ov002_AddToCardList(player, DECK, idx);
+            id = card->id;
+            if (Card_IsMonster(id) != 0 && Ov002_CanSpecialSummonCard(player, id) != 0) {
+                if (Ov002_SlotHasEffectValue(player, PLAYER_EFFECTS, PARASITE_PARACIDE,
+                        COPY_AT(card)) == 0) {
+                    Ov002_AddToCardList(player, DECK, i);
                 }
             }
-            idx++;
-            row++;
-        } while (idx < base->deckCount);
+            i++;
+            card++;
+        } while (i < owner->deckCount);
     }
-    idx = 0;
-    if (data_ov002_022cf16c.players[player & 1].extraCount > idx) {
-        Ov002CardWord *row = data_ov002_022cf16c.players[player & 1].extra;
-        Ov002Player *base = &data_ov002_022cf16c.players[player & 1];
+    i = 0;
+    if (DUEL.players[player & 1].extraCount > i) {
+        Ov002CardWord *card = DUEL.players[player & 1].extra;
+        Ov002Player *owner = &DUEL.players[player & 1];
+
         do {
-            int id = row->id;
-            if (func_02030808(id) != 0 && func_02030b84(id) != 0 && func_ov002_021ca3f0(player, id) != 0) {
-                Ov002_AddToCardList(player, EXTRA_DECK, idx);
+            int id = card->id;
+
+            if (Card_CanSpecialSummonByEffect(id) != 0 && Card_AllowsFusionSummon(id) != 0 &&
+                    Ov002_IsSummonTypeAndAttributeAllowed(player, id) != 0) {
+                Ov002_AddToCardList(player, EXTRA_DECK, i);
             }
-            idx++;
-            row++;
-        } while (idx < base->extraCount);
+            i++;
+            card++;
+        } while (i < owner->extraCount);
     }
 }

@@ -1,5 +1,5 @@
-extern void func_02094688(int src, int dst, int size);
+extern void func_02094688(const void *src, void *dst, int size);
 
-void Ov002_CopyDuelBytes(int destination, int source, int size) {
+void Ov002_CopyDuelBytes(void *destination, const void *source, int size) {
     func_02094688(source, destination, size);
 }

@@ -1,26 +1,19 @@
 #include <nitro/dwc_friend.h>
 #include <nitro/mi.h>
 
-struct S12_02052e30 {
-    int w0, w1, w2;
-};
+#include "../game/dwc_match.h"
 
-struct S02052e30 {
-    unsigned char pad_00[0x4];
-    struct S12_02052e30 sub; /* 0x4 */
-    unsigned char pad_10[0x1c - 0x10];
-    int field_1c;             /* 0x1c */
-};
+extern int DWCi_Acc_IsAuthentic(void *userData);
+extern void DWCi_Acc_SetGsProfileId(void *friendData, int profileId);
 
-extern int DWCi_Acc_IsAuthentic(void *p);
-extern void DWCi_Acc_SetGsProfileId(void *p, int value);
-
-void DWC_CreateExchangeToken(struct S02052e30 *a, struct S12_02052e30 *b) {
-    MI_CpuFill8(b, 0, 0xc);
-    if (DWCi_Acc_IsAuthentic(a) == 0) {
-        *b = a->sub;
+/* The friend record to hand to others: the temporary login id while there is no account yet, else
+ * one of type 3 with the server profile id. */
+void DWC_CreateExchangeToken(DwcUserData *userData, FriendKey *token) {
+    MI_CpuFill8(token, 0, sizeof(FriendKey));
+    if (DWCi_Acc_IsAuthentic(userData) == 0) {
+        *token = userData->tempLoginId;
         return;
     }
-    DWCi_Acc_SetGsProfileId(b, a->field_1c);
-    DWCi_Acc_SetFlag_DataType(b, 3);
+    DWCi_Acc_SetGsProfileId(token, userData->profileId);
+    DWCi_Acc_SetFlag_DataType(token, 3);
 }

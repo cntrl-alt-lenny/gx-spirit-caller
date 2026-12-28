@@ -1,15 +1,5 @@
 /* Chapter 32. */
-#include "../game/system_work.h"
-
-extern void SysWork_SetMusic(unsigned int music);
-extern unsigned int SysWork_GetDuelResult(void);
-extern int SysWork_GetPlace(void);
-extern void SysWork_SetDuelist(int duelist);
-extern int SysWork_GetDuelist(void);
-extern void SysWork_AddMapMark(int place);
-extern void SysWork_RemoveMapMark(int place);
-extern void MapPlace_Open(int place);
-extern void SysWork_MarkStoryDay(void);
+#include "../game/system_calls.h"
 
 void Story_HandleChapter32(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();
@@ -19,7 +9,7 @@ void Story_HandleChapter32(StoryRequest *event) {
     }
     switch (system->part) {
     case 1:
-        if (SysWork_GetPlace() != 0x65) {
+        if (SysWork_GetPlace() != MAP_EVENT_PLACE) {
             return;
         }
         if (SysWork_GetDuelist() != 4) {
@@ -27,86 +17,88 @@ void Story_HandleChapter32(StoryRequest *event) {
         }
         SysWork_RemoveMapMark(4);
         SysWork_AddMapMark(2);
-        event->chapterScript = 0x00200100;
+        event->chapterScript = CHAPTER_SCRIPT(32, 1, 0);
         return;
     case 2:
-        switch (system->unk924) {
+        switch (system->partStep) {
         case 1:
-            system->unk924 = 4;
+            system->partStep = 4;
+            /* fallthrough */
         case 4:
-            if (SysWork_GetPlace() != 0x65) {
+            if (SysWork_GetPlace() != MAP_EVENT_PLACE) {
                 return;
             }
             if (SysWork_GetDuelist() != 2) {
                 return;
             }
-            event->chapterScript = 0x00200200;
-            *(int *)((char *)system + 0x8e0) = (*(int *)((char *)system + 0x8e0) & ~1) | 1;
-            *(int *)((char *)system + 0x900) |= 0x1000000;
+            event->chapterScript = CHAPTER_SCRIPT(32, 2, 0);
+            system->storyChosen = 1;
+            system->staysUp = 1;
             return;
         case 3:
             if (system->storyChosen != 0) {
                 return;
             }
-            if (SysWork_GetDuelResult() == 0) {
-                event->chapterScript = 0x00200204;
+            if (SysWork_GetDuelResult() == RESULT_WON) {
+                event->chapterScript = CHAPTER_SCRIPT(32, 2, 4);
                 if (system->keepStoryDay == 0) {
-                    --system->unk924;
+                    --system->partStep;
                 }
                 SysWork_MarkStoryDay();
                 return;
             } else {
-                event->chapterScript = 0x00200202;
+                event->chapterScript = CHAPTER_SCRIPT(32, 2, 2);
                 return;
             }
         case 2:
-            event->chapterScript = 0x00200203;
+            event->chapterScript = CHAPTER_SCRIPT(32, 2, 3);
             if (system->keepStoryDay == 0) {
                 system->part = 2;
-                system->unk924 = 5;
+                system->partStep = 5;
             }
             SysWork_SetDuelist(0);
             return;
         }
         break;
     case 3:
-        switch (system->unk924) {
+        switch (system->partStep) {
         case 1:
-            system->unk924 = 4;
+            system->partStep = 4;
+            /* fallthrough */
         case 4:
-            if (SysWork_GetPlace() != 0x65) {
+            if (SysWork_GetPlace() != MAP_EVENT_PLACE) {
                 return;
             }
             if (SysWork_GetDuelist() != 2) {
                 return;
             }
-            event->chapterScript = 0x00200300;
-            *(int *)((char *)system + 0x8e0) = (*(int *)((char *)system + 0x8e0) & ~1) | 1;
+            event->chapterScript = CHAPTER_SCRIPT(32, 3, 0);
+            system->storyChosen = 1;
             return;
         case 3:
             if (system->storyChosen != 0) {
                 return;
             }
-            if (SysWork_GetDuelResult() == 0) {
-                event->chapterScript = 0x00200304;
-                MapPlace_Open(0xb);
+            if (SysWork_GetDuelResult() == RESULT_WON) {
+                event->chapterScript = CHAPTER_SCRIPT(32, 3, 4);
+                MapPlace_Open(MAP_SPIRIT_GATES);
                 SysWork_RemoveMapMark(2);
                 if (system->keepStoryDay == 0) {
-                    --system->unk924;
+                    --system->partStep;
                 }
-                SysWork_SetMusic(0x14);
+                SysWork_SetMusic(20);
                 return;
             } else {
-                event->chapterScript = 0x00200302;
+                event->chapterScript = CHAPTER_SCRIPT(32, 3, 2);
                 return;
             }
         case 2:
-            event->chapterScript = 0x00200303;
+            event->chapterScript = CHAPTER_SCRIPT(32, 3, 3);
             if (system->keepStoryDay != 0) {
                 return;
             }
             system->part = 3;
-            system->unk924 = 5;
+            system->partStep = 5;
             return;
         }
         return;

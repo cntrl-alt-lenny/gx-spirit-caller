@@ -1,25 +1,25 @@
-extern int DWC_CheckUserData(void *p);
-extern int DWC_CheckHasProfile(void *p);
-extern void func_02052bc4(void *p);
-extern void func_020530e4(void *p, int v);
-extern void func_020326f4(void *self);
+#include "../game/wifi_session.h"
 
-typedef struct { char pad[0x40]; int unk40; } Inner;
-typedef struct { int unk0; char pad4[0xdf0]; Inner inner; } Context;
+extern int DWC_CheckUserData(DwcUserData *userData);
+extern int DWC_CheckHasProfile(DwcUserData *userData);
+extern void func_02052bc4(DwcUserData *userData);
+extern void Dwc_CreateUserRecord(DwcUserData *userData, int gameCode);
 
-int func_020331b8(Context *ctx) {
-    Inner *inner = &ctx->inner;
+/* Returns 1 if the user data is good and has a profile. Bad user data is made anew, and the friend
+ * list is cleared with it. */
+int Wifi_CheckOrResetUserProfile(WifiSession *session) {
+    WifiPlayer *player = &session->player;
 
-    if (DWC_CheckUserData(&inner->unk40)) {
-        if (DWC_CheckHasProfile(&inner->unk40)) {
-            func_02052bc4(&inner->unk40);
+    if (DWC_CheckUserData(&player->userData)) {
+        if (DWC_CheckHasProfile(&player->userData)) {
+            func_02052bc4(&player->userData);
             return 1;
         }
-        func_02052bc4(&inner->unk40);
+        func_02052bc4(&player->userData);
         return 0;
     }
-    func_020530e4(&inner->unk40, ctx->unk0);
-    func_02052bc4(&inner->unk40);
-    func_020326f4(ctx);
+    Dwc_CreateUserRecord(&player->userData, session->gameCode);
+    func_02052bc4(&player->userData);
+    Wifi_ClearFriendList(session);
     return 0;
 }

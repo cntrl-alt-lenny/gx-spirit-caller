@@ -1,18 +1,5 @@
 /* Chapter 13. */
-#include "game/system_work.h"
-
-extern int SysWork_GetPartOfDay(void);
-extern void SysWork_SetMusic(unsigned int music);
-extern void SysWork_ClearMusic(void);
-extern unsigned short SysWork_GetDay(void);
-extern int SysWork_GetWeekday();
-extern unsigned int Save_GetSchoolLevel(void);
-extern unsigned int SysWork_GetDuelResult(void);
-extern int SysWork_GetPlace(void);
-extern void MapPlace_Open(int place);
-extern void MapPlace_Close(int place);
-extern void SysWork_MarkStoryDay(void);
-extern unsigned int StoryEvent_GetTrigger(StoryRequest *event);
+#include "game/system_calls.h"
 
 void Story_HandleChapter13(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();
@@ -27,78 +14,78 @@ void Story_HandleChapter13(StoryRequest *event) {
         if ((int)Save_GetSchoolLevel() < 9) {
             return;
         }
-        if (SysWork_GetPartOfDay() != 2) {
+        if (SysWork_GetPartOfDay() != PART_OF_DAY_NIGHT) {
             return;
         }
-        if (StoryEvent_GetTrigger(event) != 4) {
+        if (StoryEvent_GetTrigger(event) != STORY_TRIGGER_ROOM) {
             return;
         }
-        if (SysWork_GetWeekday() == 6 || SysWork_GetWeekday() == 0 || SysWork_GetWeekday() == 1 ||
-            SysWork_GetWeekday() == 2) {
-            event->chapterScript = 0xd0100;
-            *(unsigned int *)((char *)system + 0x900) |= 0x1000000;
+        if (SysWork_GetWeekday() == SATURDAY || SysWork_GetWeekday() == SUNDAY
+                || SysWork_GetWeekday() == MONDAY || SysWork_GetWeekday() == TUESDAY) {
+            event->chapterScript = CHAPTER_SCRIPT(13, 1, 0);
+            system->staysUp = 1;
         }
         break;
     case 2:
-        if (StoryEvent_GetTrigger(event) != 5) {
+        if (StoryEvent_GetTrigger(event) != STORY_TRIGGER_MAP) {
             return;
         }
-        event->chapterScript = 0xd0200;
+        event->chapterScript = CHAPTER_SCRIPT(13, 2, 0);
         SysWork_MarkStoryDay();
-        *(unsigned int *)((char *)system + 0x900) &= ~0x1000000;
+        system->staysUp = 0;
         break;
     case 3:
-        if (StoryEvent_GetTrigger(event) != 4) {
+        if (StoryEvent_GetTrigger(event) != STORY_TRIGGER_ROOM) {
             return;
         }
-        if ((unsigned int)SysWork_GetDay() < (unsigned int)(system->storyDay + 1)) {
+        if (SysWork_GetDay() < system->storyDay + 1) {
             return;
         }
-        if (SysWork_GetPartOfDay() != 2) {
+        if (SysWork_GetPartOfDay() != PART_OF_DAY_NIGHT) {
             return;
         }
-        event->chapterScript = 0xd0300;
-        *(unsigned int *)((char *)system + 0x900) |= 0x1000000;
-        SysWork_SetMusic(0x13);
-        MapPlace_Open(0xc);
+        event->chapterScript = CHAPTER_SCRIPT(13, 3, 0);
+        system->staysUp = 1;
+        SysWork_SetMusic(19);
+        MapPlace_Open(MAP_HAUNTED_DORM);
         break;
     case 4:
-        if (SysWork_GetPlace() != 0x71) {
+        if (SysWork_GetPlace() != PLACE_ON_MAP(MAP_HAUNTED_DORM)) {
             return;
         }
-        event->chapterScript = 0xd0400;
+        event->chapterScript = CHAPTER_SCRIPT(13, 4, 0);
         SysWork_ClearMusic();
         break;
     case 5:
-        switch (system->unk924) {
+        switch (system->partStep) {
         case 0:
             break;
         case 1:
-            system->unk924 = 4;
+            system->partStep = 4;
+            /* fallthrough */
         case 4:
-            event->chapterScript = 0xd0500;
-            *(unsigned int *)((char *)system + 0x8e0) = (*(unsigned int *)((char *)system + 0x8e0) &
-                ~1) | 1;
+            event->chapterScript = CHAPTER_SCRIPT(13, 5, 0);
+            system->storyChosen = 1;
             break;
         case 3:
             if (system->storyChosen != 0) {
                 return;
             }
-            if (SysWork_GetDuelResult() == 0) {
-                event->chapterScript = 0xd0501;
+            if (SysWork_GetDuelResult() == RESULT_WON) {
+                event->chapterScript = CHAPTER_SCRIPT(13, 5, 1);
             } else {
-                event->chapterScript = 0xd0502;
+                event->chapterScript = CHAPTER_SCRIPT(13, 5, 2);
                 if (system->keepStoryDay == 0) {
                     system->part = 5;
-                    system->unk924 = 5;
+                    system->partStep = 5;
                 }
             }
             break;
         case 2:
-            event->chapterScript = 0xd0503;
+            event->chapterScript = CHAPTER_SCRIPT(13, 5, 3);
             SysWork_MarkStoryDay();
-            *(unsigned int *)((char *)system + 0x900) &= ~0x1000000;
-            MapPlace_Close(0xc);
+            system->staysUp = 0;
+            MapPlace_Close(MAP_HAUNTED_DORM);
             break;
         }
         break;

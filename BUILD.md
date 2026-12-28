@@ -62,7 +62,7 @@ Matching one function by hand:
    for main, `config/<ver>/arm9/overlays/ov<NNN>/delinks.txt` for an overlay):
 
    ```text
-   src/main/func_020467f4.legacy_sp3.c:
+   src/main/Dwc_ClearConnections.legacy_sp3.c:
        complete
        .text start:0x020467f4 end:0x02046828
    ```

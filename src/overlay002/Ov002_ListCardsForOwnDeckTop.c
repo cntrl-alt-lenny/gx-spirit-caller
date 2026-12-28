@@ -4,7 +4,7 @@
  * entry to the Ov002_AddToCardList list sink. */
 #include "ov002_core.h"
 void Ov002_ListCardsForOwnDeckTop(int player, int unused1, int unused2) {
-    if (*(int *)((char *)data_ov002_022cf17c + (player & 1) * 0x868) == 0)
+    if (*(int *)((char *)gOv002_Duel_DeckCount + (player & 1) * 0x868) == 0)
         return;
     Ov002_AddToCardList(player, DECK, 0);
 }

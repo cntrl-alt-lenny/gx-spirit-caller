@@ -1,19 +1,16 @@
-/* Release an active object using the cleanup routine selected by bit two. */
-extern int Script_FreeModelMotions(void *p);
-extern int Script_FreeModelResources(void *p);
+#include "../game/script_objects.h"
 
-int Script_ReleaseModel(void *p) {
-    unsigned short h;
-
-    if (*(int *)p == 0) {
+/* A mesh has only its motions to free. A model from an archive also frees the files that it has not
+ * borrowed, and marks its 3D object for removal, which happens some frames later. */
+int Script_ReleaseModel(ScriptModel *model) {
+    if (model->state.pc == 0) {
         return 0;
     }
-    h = *(unsigned short *)((char *)p + 0x16a);
-    if ((unsigned)(h << 29) >> 31) {
-        Script_FreeModelMotions(p);
+    if (model->isMesh) {
+        Script_FreeModelMotions(model);
     } else {
-        Script_FreeModelResources(p);
+        Script_FreeModelResources(model);
     }
-    *(int *)p = 0;
+    model->state.pc = 0;
     return 1;
 }

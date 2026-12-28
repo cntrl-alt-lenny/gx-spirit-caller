@@ -8,7 +8,7 @@ extern void DC_InvalidateRange(unsigned int addr, unsigned int len);
 typedef void (*IrqCallback)(int);
 extern void CARDi_SetCardDma(void);
 extern void CARDi_OnReadCard(void);
-extern char func_01ff8000[];
+extern char File_ReadRomLocked[];
 
 typedef struct {
     char pad0[0x1c];
@@ -24,7 +24,7 @@ typedef struct {
 } Hw;
 
 extern Cart gCartridgeState;
-extern Hw *data_021026d8;
+extern Hw *gCardRomHeader;
 
 typedef struct {
     int f0;
@@ -49,7 +49,7 @@ int CARDi_TryReadCardDma(Req *out) {
         int overlaps = 1;
         unsigned int inITCM = 0;
         unsigned int end = addr + len;
-        if (end > (unsigned int)func_01ff8000 && addr < 0x2000000) {
+        if (end > (unsigned int)File_ReadRomLocked && addr < 0x2000000) {
             inITCM = 1;
         }
         if (inITCM == 0 && (cur >= end || cur + 0x4000 <= addr)) {
@@ -69,7 +69,7 @@ int CARDi_TryReadCardDma(Req *out) {
             ok = 1;
         }
     }
-    out->ctrl = (data_021026d8->w60 & ~0x7000000) | 0xa1000000;
+    out->ctrl = (gCardRomHeader->w60 & ~0x7000000) | 0xa1000000;
     if (ok) {
         int irq = OS_DisableIrq();
         IC_InvalidateRange(addr, len);

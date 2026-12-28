@@ -1,45 +1,61 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_effect_steps.h"
+#include "game/ov002_summon.h"
 
-struct self_t { unsigned short id; unsigned short b0:1; unsigned short rest:15; unsigned short f4; unsigned short f6; };
-struct Event { unsigned int pad:9; unsigned int player:1; unsigned int idx:4; unsigned int flag:1; unsigned int blocked:1; unsigned int other:1; unsigned int rest:15; };
+#define EVENTS_OFFSET 0x5dc             /* of Ov002Chain.events */
 
-extern char data_ov002_022ce288[];
-extern struct Event data_ov002_022ce884[];
-extern int func_ov002_021c1ef0(struct self_t *card, int side, int slot);
-extern int Ov002_FitsSlotTargetableOwnMonster(struct self_t *effect, int player, int slot);
-typedef int (*Callback02257888)(struct self_t *self, int player, int idx);
-extern int Ov002_CountSlotsWhereExcept(void *effect, Callback02257888 test, int exceptLocation);
-int Ov002_FitsSlotDDTrapHole(struct self_t *self, int player, int idx) {
+extern Ov002SummonEvent gOv002_Chain_EventDetails[];
+extern int Ov002_FitsSlotTargetableOwnMonster(Ov002Effect *effect, int player, int slot);
+extern int Ov002_CountSlotsWhereExcept(void *effect, Ov002SlotTest test, int exceptLocation);
+
+/* The first target (none stored yet) is a face-down Defense Position monster that the opponent
+ * just Special Summoned or Set, with an own target left besides it. The second is an own
+ * monster. */
+int Ov002_FitsSlotDDTrapHole(Ov002Effect *effect, int player, int slot) {
     unsigned int i;
-    unsigned char *p;
-    struct Event *event;
+    u8 *cursor;
+    Ov002SummonEvent *event;
     unsigned int count;
-    if (((unsigned int)self->f6 << 16 >> 24) == 0) {
-        if (data_ov002_022cf16c.players[player & 1].slots[idx].card.id == 0) return 0;
-        if (idx >= 5) return 0;
-        if (data_ov002_022cf16c.players[player & 1].slots[idx].active != 0) return 0;
-        if (data_ov002_022cf16c.players[player & 1].slots[idx].value == 0) return 0;
-        if (func_ov002_021c1ef0(self, player, idx) == 0) return 0;
-        p = (unsigned char *)data_ov002_022ce288;
+    if (effect->unk7 == 0) {
+        if (SLOT(player, slot).card.id == 0) {
+            return 0;
+        }
+        if (slot >= MONSTER_SLOTS) {
+            return 0;
+        }
+        if (SLOT(player, slot).faceUp != 0) {
+            return 0;
+        }
+        if (SLOT(player, slot).battlePosition == 0) {
+            return 0;
+        }
+        if (Ov002_CanTargetSlot(effect, player, slot) == 0) {
+            return 0;
+        }
+        cursor = (u8 *)&EFFECTS;
         i = 0;
-        count = *(unsigned int *)(p + 0x5d4);
+        count = EFFECTS.eventCount;
         if (i < count) {
-
-        event = data_ov002_022ce884;
-        do {
-            if ((unsigned char)(p[0x5dc] + 0xf8) <= 1) {
-                if (player == event->player && idx == event->idx) {
-                    if (1 - self->b0 == (player ^ event->other) && event->blocked == 0 && event->flag != 0) {
-                        unsigned short packed = (unsigned char)player | ((unsigned char)idx << 8);
-                        return Ov002_CountSlotsWhereExcept(self, Ov002_FitsSlotTargetableOwnMonster, packed) > 0;
+            event = gOv002_Chain_EventDetails;
+            do {
+                /* cursor moves a byte at a time, so this reads events[i]: a Special Summon or a
+                 * Set. The original adds the complement instead of subtracting. */
+                if ((u8)(cursor[EVENTS_OFFSET] + (0x100 - EVENT_SPECIAL_SUMMON)) <= 1) {
+                    if (player == event->player && slot == event->slot) {
+                        if (1 - effect->player == (player ^ event->opposingSide) &&
+                                event->faceUp == 0 && event->position != 0) {
+                            u16 location = (u8)player | ((u8)slot << 8);
+                            return Ov002_CountSlotsWhereExcept(effect,
+                                    Ov002_FitsSlotTargetableOwnMonster, location) > 0;
+                        }
                     }
                 }
-            }
-            i++; p++; event++;
-        } while (i < count);
+                i++;
+                cursor++;
+                event++;
+            } while (i < count);
         }
     } else {
-        return Ov002_FitsSlotTargetableOwnMonster(self, player, idx);
+        return Ov002_FitsSlotTargetableOwnMonster(effect, player, slot);
     }
     return 0;
 }

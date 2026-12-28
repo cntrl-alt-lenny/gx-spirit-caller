@@ -1,16 +1,16 @@
-#include "game/ov002_dialog.h"
+#include "../game/ov002_dialog.h"
 
 #include <nitro/os_format.h>
 
-extern char data_ov002_022cba64[];
-extern struct { char *name; int pad; } data_ov002_022ca2c8[];
-extern int File_Load(void *path, int alignment, int group);
+extern char gOv002_DialogButtonPathFormat[];
+extern struct { char *name; int pad; } gOv002_DialogButtonNames[];
+extern void *File_Load(void *path, int alignment, int group);
 extern int GraphicsLoad_Init(void *load);
 extern int GraphicsLoad_Run(void *load);
-extern void Task_Invoke(int block);
+extern void Task_Invoke(void *block);
 
 typedef struct {
-    int f0;
+    struct GraphicsFile *file;
     int f4;
     int f8;
     int fc;
@@ -25,7 +25,7 @@ void Ov002_InitDialogButton(Ov002DialogButton *button, int x, int y, int label, 
         int value) {
     char path[0x20];
     LoadRequest cfg;
-    int file;
+    struct GraphicsFile *file;
 
     button->active = 1;
     button->pressTicks = 0;
@@ -39,14 +39,14 @@ void Ov002_InitDialogButton(Ov002DialogButton *button, int x, int y, int label, 
     if (label == DIALOG_PHASE_BUTTON) {
         return;
     }
-    OS_SPrintf(path, data_ov002_022cba64, data_ov002_022ca2c8[label].name);
+    OS_SPrintf(path, gOv002_DialogButtonPathFormat, gOv002_DialogButtonNames[label].name);
     GraphicsLoad_Init(&cfg);
     file = File_Load(path, 4, 0);
-    cfg.f0 = file;
+    cfg.file = file;
     cfg.f14 = (cfg.f14 & ~0xf) | (((unsigned short)(label >= DIALOG_PREVIOUS ? 7 : 8)) & 0xf);
     cfg.f8 = -1;
     cfg.fc = tiles;
     cfg.f10 = cfg.f8;
     GraphicsLoad_Run(&cfg);
-    Task_Invoke(cfg.f0);
+    Task_Invoke(cfg.file);
 }

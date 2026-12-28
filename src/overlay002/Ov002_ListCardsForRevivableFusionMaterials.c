@@ -2,32 +2,35 @@
 #include "game/ov002_effects.h"
 
 extern int Ov002_FindInGrave(int player, int copy);
-extern int func_ov002_021c33e4(int player, int gravePlayer, int graveIndex);
+extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 
-void Ov002_ListCardsForRevivableFusionMaterials(int player, int unusedEffectId, int filter) {
-    int r;
-    Ov002Node *tbl;
-    u32 n;
-    Ov002Player *base;
+/* Goes through the Polymerization entries in the record of a copy. Each names another copy, which
+ * is listed if it is in the player's graveyard, can be summoned and has unk15 set. */
+void Ov002_ListCardsForRevivableFusionMaterials(int player, int unusedEffectId, int copy) {
+    int graveIndex;
+    Ov002Node *nodes;
+    u32 next;
+    Ov002Player *owner;
 
-    n = DUEL.records[filter].chain;
-    if (n == 0) {
+    next = DUEL.records[copy].chain;
+    if (next == 0) {
         return;
     }
-    base = &DUEL.players[player & 1];
-    tbl = data_ov002_022d0650;
+    owner = &DUEL.players[player & 1];
+    nodes = gOv002_Duel_EffectNodes;
     do {
-        Ov002Node *p = &tbl[n];
-        n = p->next;
-        if (p->kind < FIRST_LINK_KIND && p->effectId == POLYMERIZATION) {
-            r = Ov002_FindInGrave(player, p->value);
-            if (r >= 0) {
-                if (func_ov002_021c33e4(player, player, r) != 0) {
-                    if ((base->grave[r].unk15) != 0) {
-                        Ov002_AddToCardList(player, GRAVE, r);
+        Ov002Node *node = &nodes[next];
+
+        next = node->next;
+        if (node->kind < FIRST_LINK_KIND && node->effectId == POLYMERIZATION) {
+            graveIndex = Ov002_FindInGrave(player, node->value);
+            if (graveIndex >= 0) {
+                if (Ov002_CanSpecialSummonFromGrave(player, player, graveIndex) != 0) {
+                    if (owner->grave[graveIndex].unk15 != 0) {
+                        Ov002_AddToCardList(player, GRAVE, graveIndex);
                     }
                 }
             }
         }
-    } while (n != 0);
+    } while (next != 0);
 }

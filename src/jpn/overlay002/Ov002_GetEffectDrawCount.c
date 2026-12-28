@@ -13,7 +13,7 @@ struct Obj {
 
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_CountFieldCardsIncludingBattle(int player);
-extern int Ov002_CountInGrave(int side, int id);
+extern int Ov002_CountInGrave(int side, u32 id);
 int Ov002_GetEffectDrawCount(struct Obj *self) {
  int result=0;
  switch(self->id) {
@@ -27,14 +27,14 @@ int Ov002_GetEffectDrawCount(struct Obj *self) {
  case 0x1a5b: case 0x1b04: case 0x1b26:
  result=2; break;
  case 0x1748: case 0x1790: result=3; break;
- case 0x1567: result=2-data_ov002_022cf08c.players[self->side & 1].handCount; break;
- case 0x1501: result=5-data_ov002_022cf08c.players[self->side & 1].handCount; break;
+ case 0x1567: result=2-gOv002_Duel.players[self->side & 1].handCount; break;
+ case 0x1501: result=5-gOv002_Duel.players[self->side & 1].handCount; break;
  case 0x1776: result=self->fieldc==1?1:2; break;
  case 0x17d6: result=Ov002_SlotHasEffect(self->side,PLAYER_EFFECTS,self->id)+1; break;
  case 0x1888: result=Ov002_CountInGrave(self->side,self->id)+1; break;
  case 0x18f9:
- if (data_ov002_022cf08c.players[self->side & 1].handCount==0) {
- Ov002CardWord *slot = &data_ov002_022cf08c.players[self->side & 1].slots[self->index].card;
+ if (gOv002_Duel.players[self->side & 1].handCount==0) {
+ Ov002CardWord *slot = &gOv002_Duel.players[self->side & 1].slots[self->index].card;
  int count=Ov002_CountFieldCardsIncludingBattle(self->side);
  if(count==(self->value==slot->index*2+slot->player)) result=2;
  }

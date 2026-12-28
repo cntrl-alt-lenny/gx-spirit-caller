@@ -2,57 +2,63 @@
 
 extern int Ov002_FindInGrave(int player, int copy);
 extern void *Ov002_GetCardWordByCopy(int copy);
-extern int Ov002_CountFreeMonsterZones(int);
-extern int func_ov002_021c3304(int player, int gravePlayer, int graveIndex);
-extern int Ov002_CanSpecialSummon(int);
-extern void func_ov002_021e2a4c(void);
-extern void func_ov002_021e2b6c(void);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
+extern int Ov002_CanSpecialSummon(int a);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
 extern void func_ov002_0227acc8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
+/* Start only if there are zones for the whole group and every chosen target is still in the grave
+ * and can be summoned. Then try to summon the group, one monster a call. unk7 counts the chosen
+ * targets. */
 int Ov002_ResolveReviveCompleteMaterialGroup(Ov002Effect *effect) {
-    int n;
+    int groupSize;
+    int i;
 
     switch (effect->id) {
     case VALKYRION_THE_MAGNA_WARRIOR:
-        n = 3;
+        groupSize = 3;
         break;
     case 0x156a:
-        n = 2;
+        groupSize = 2;
         break;
     case 0x18a4:
-        n = 3;
+        groupSize = 3;
         break;
     }
     switch (EFFECTS.resolveResult) {
     case RESOLVE_BEGIN:
-        if (Ov002_CountFreeMonsterZones(effect->player) < n) {
+        if (Ov002_CountFreeMonsterZones(effect->player) < groupSize) {
             return 0;
         }
         if (Ov002_CanSpecialSummon(effect->player) == 0) {
             return 0;
         }
-        for (n = 0; n < effect->unk7; n++) {
-            int copy = Ov002_GetTargetCopy(effect, n);
-            int index = Ov002_FindInGrave(effect->player, copy);
-            if (index < 0) {
+        for (i = 0; i < effect->unk7; i++) {
+            int copy = Ov002_GetTargetCopy(effect, i);
+            int graveIndex = Ov002_FindInGrave(effect->player, copy);
+
+            if (graveIndex < 0) {
                 return 0;
             }
-            if (func_ov002_021c3304(effect->player, effect->player, index) == 0) {
+            if (Ov002_CanSpecialSummonFromGrave(effect->player, effect->player, graveIndex) == 0) {
                 return 0;
             }
         }
         EFFECTS.targetIndex = 0;
-        func_ov002_021e2a4c();
+        Ov002_BeginEventGroup();
         return 0x7f;
     case 0x7f: {
         int copy = Ov002_GetTargetCopy(effect, EFFECTS.targetIndex);
         Ov002CardWord *card = Ov002_GetCardWordByCopy(copy);
+
         func_ov002_0227acc8(effect->player, card, 1, effect->id << 16);
-    }
         EFFECTS.targetIndex++;
-        return EFFECTS.targetIndex < n ? 0x7f : 0x7e;
+        return EFFECTS.targetIndex < groupSize ? 0x7f : 0x7e;
+    }
     case 0x7e:
-        func_ov002_021e2b6c();
+        Ov002_EndEventGroup();
         return 0;
     }
     return 0;

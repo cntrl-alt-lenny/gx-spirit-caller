@@ -3,7 +3,7 @@
 #include "game/ov000_story.h"
 
 void Ov000_ClearText(void) {
-    StoryWindow *window = &data_ov000_021c75c4;
+    StoryWindow *window = &gOv000_Story_Window;
     int tiles = gOv000_Story.window.textTiles ? window->textTiles : TEXT_TILES;
 
     MIi_CpuClearFast(0, (void *)(tiles + (int)Layer_GetTiles(LAYER_DB_BG3)),

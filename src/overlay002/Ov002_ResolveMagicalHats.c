@@ -1,110 +1,157 @@
 #include "game/ov002_choice_ids.h"
-#include "game/ov002_duel.h"
+#include "game/ov002_effect_steps.h"
 
-struct Ov002Self {
- u16 f0; u16 b0:1; u16 rest2:15;
- u16 pad4:2; u16 blocked:1; u16 rest4:13;
- u16 pad6;
- u16 arr8[4]; u16 saved;
-};
-struct Self; struct Node; struct node; struct Record;
-struct Slot { u16 side:1; u16 kind:4; u16 number:9; u16 state:2; };
-struct Ent { u32 number:9; u32 side:1; u32 slot:4; u32 face:1; u32 active:1; u32 flag:1; u32 flag2:1; u32 rest:14; };
-struct Global { char pad[0x5a8]; int state; int count; int value; };
-extern struct Global data_ov002_022ce288;
+/* A card's word as the event details. */
+typedef struct {
+    u32 copy : 9;
+    u32 player : 1;
+    u32 slot : 4;
+    u32 position : 1;
+    u32 faceUp : 1;
+    u32 unk16 : 1;
+    u32 unk17 : 1;
+    u32 pad18 : 14;
+} HatsEvent;
 
-extern void Ov002_ShowPrompt(int player, int text);
+/* targets[0] starts as the chosen target: bits 5 to 13 hold its copy. */
+typedef struct {
+    u16 : 5;
+    u16 copy : 9;
+    u16 : 2;
+} HatsTarget;
+
+struct Record;
+
 extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
-extern int *Ov002_GetChosenListCard(void);
-extern void Ov002_SelectListCardByOrder(s32 order);
+extern Ov002CardWord *Ov002_GetChosenListCard(void);
+extern void Ov002_SelectListCardByOrder(int order);
 extern int Ov002_CountActiveCards(int id);
 extern int Ov002_FindFreeMonsterZone(int arg0);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
-        unsigned short value);
-extern int Ov002_TryChangePosition(struct Ov002Self *self, int player, int idx, int arg3, int arg4);
-extern void func_ov002_021d6c98(struct Ov002Self *self, int player, int idx);
-extern void func_ov002_021d8840(unsigned player, unsigned mask);
+extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int idx, int arg3, int arg4);
+extern void Ov002_TrySetFaceDownDefence(Ov002Effect *effect, int player, int idx);
+extern void Ov002_QueueShuffleMonsterSlots(unsigned player, unsigned mask);
 extern void Ov002_QueueDeckShuffle(int player);
 extern void Ov002_QueueWait(int threshold);
-extern void func_ov002_021e2b3c(void);
-extern void func_ov002_021e2c5c(void);
-extern int Ov002_CanActivateSetTwoCardsDuringEnemyBattle(struct Self *self, int arg1);
-extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
-extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
+extern int Ov002_CanActivateSetTwoCardsDuringEnemyBattle(Ov002Effect *effect, Ov002Effect *previous);
 extern void Ov002_RecordEvent(int event, u32 details);
 extern int Ov002_ListCards(int player, int card, int filter);
-extern void func_ov002_0226b054(int player);
-extern void func_ov002_0227ac64(int player, struct Record *card, int faceUp, int position,
+extern void Ov002_RequestShowOtherDeck(int player);
+extern void Ov002_StartSpecialSummon(int player, struct Record *card, int faceUp, int position,
         u32 sourceAndFlags);
-int Ov002_ResolveMagicalHats(struct Ov002Self *self, int arg1) {
- struct Ent entry;
- int packed, count, idx;
- int i, j, event;
- if (self->blocked) return 0;
- switch (data_ov002_022ce288.state) {
- case 128:
-  if (!Ov002_CanActivateSetTwoCardsDuringEnemyBattle((struct Self *)self, arg1)) return 0;
-  if (!Ov002_IsTargetStillThere((struct Node *)self, 0, 0)) return 0;
-  if (Ov002_ListCards(self->b0, self->f0, 0)<2) {
-   Ov002_ShowPrompt(self->b0, MSG_NO_DECK_TARGET); return 110;
-  }
-  self->saved = ((struct Slot *)&self->arr8[0])->number;
-  packed = Ov002_GetTargetSlot((struct node *)self, 0);
-  self->arr8[0] = (unsigned char)((u16)packed>>8);
-  return 126;
- case 126:
-  Ov002_ShowPrompt(self->b0, 32); return 125;
- case 125:
-  Ov002_OpenCardList(self->b0, 8, self->f0, 0); return 124;
- case 124:
-  idx = self->arr8[0];
-  data_ov002_022ce288.value = data_ov002_022cf16c.players[self->b0 & 1].slots[idx].active+(data_ov002_022cf16c.players[self->b0 & 1].slots[idx].value<<1);
-  if (Ov002_CountActiveCards(0x135d)) {
-   if (data_ov002_022cf16c.players[self->b0 & 1].slots[self->arr8[0]].value == 0)
-    Ov002_TryChangePosition(self, self->b0, self->arr8[0], 0, 0);
-  } else func_ov002_021d6c98(self, self->b0, self->arr8[0]);
-  data_ov002_022ce288.count = 0; return 123;
- case 123:
-  count = data_ov002_022ce288.count;
-  if (count<2) {
-   idx = Ov002_FindFreeMonsterZone(self->b0);
-   Ov002_SelectListCardByOrder(count+1);
-   Ov002_QueueWait(15);
-   func_ov002_0227ac64(self->b0, (struct Record *)Ov002_GetChosenListCard(), 0, 1, 0);
-   self->arr8[count+1] = idx;
-   data_ov002_022ce288.count++; return 123;
-  }
-  data_ov002_022ce288.count = 0; return 122;
- case 122:
-  for (i = 0; i < 3; i++) Ov002_QueueAddSlotEffect(self->b0, self->arr8[i], self->f0, 1, 0);
-  return 121;
- case 121:
-  func_ov002_021d8840(self->b0, (1<<self->arr8[0])|(1<<self->arr8[1])|(1<<self->arr8[2]));
-  return 120;
- case 120:
-  func_ov002_021e2b3c();
-  for (j = 0; j < 3; j++) {
-   idx = self->arr8[j];
-   entry.side = self->b0;
-   entry.slot = idx;
-   entry.active = data_ov002_022cf16c.players[self->b0 & 1].slots[idx].active;
-   entry.face = data_ov002_022cf16c.players[self->b0 & 1].slots[idx].value;
-   entry.number = data_ov002_022cf16c.players[self->b0 & 1].slots[idx].card.index*2+data_ov002_022cf16c.players[self->b0 & 1].slots[idx].card.player;
-   entry.flag = 0; entry.flag2 = 0;
-   if (entry.number == self->saved) {
-    if (data_ov002_022ce288.value != entry.active+(entry.face<<1)) {
-     event = 0;
-     if (entry.active != (data_ov002_022ce288.value&1)) {
-      if (!entry.active) event = 9;
-     } else event = 11;
-     if (event) Ov002_RecordEvent((u16)event, *(u32 *)&entry);
+
+/* Puts two cards from the deck beside the target, all face down, and shuffles their zones. With
+ * Light of Intervention the target is not turned face down and the two come face up.
+ * targets[0] to [2] are the three zones and targets[4] the target's copy. EFFECTS.targetIndex
+ * counts the cards placed and EFFECTS.dieAttempt keeps the target's face and position. */
+int Ov002_ResolveMagicalHats(Ov002Effect *effect, Ov002Effect *context) {
+    HatsEvent details;
+    int packed, count, slot;
+    int i, j, event;
+
+    if (effect->effectNegated) {
+        return 0;
     }
-   } else Ov002_RecordEvent(8, *(u32 *)&entry);
-  }
-  func_ov002_021e2c5c();
-  Ov002_QueueDeckShuffle(self->b0); return 0;
- case 110: func_ov002_0226b054(1-self->b0); return 100;
- case 100: Ov002_QueueDeckShuffle(self->b0); return 0;
- default: return 0;
- }
+    switch (EFFECTS.resolveResult) {
+    case 128:
+        if (!Ov002_CanActivateSetTwoCardsDuringEnemyBattle(effect, context)) {
+            return 0;
+        }
+        if (!Ov002_IsTargetStillThere(effect, 0, 0)) {
+            return 0;
+        }
+        if (Ov002_ListCards(effect->player, effect->id, 0) < 2) {
+            Ov002_ShowPrompt(effect->player, MSG_NO_DECK_TARGET);
+            return 110;
+        }
+        effect->targets[4] = ((HatsTarget *)&effect->targets[0])->copy;
+        packed = Ov002_GetTargetSlot(effect, 0);
+        effect->targets[0] = (u8)((u16)packed >> 8);
+        return 126;
+    case 126:
+        Ov002_ShowPrompt(effect->player, 32);
+        return 125;
+    case 125:
+        Ov002_OpenCardList(effect->player, 8, effect->id, 0);
+        return 124;
+    case 124:
+        slot = effect->targets[0];
+        EFFECTS.dieAttempt = DUEL.players[effect->player & 1].slots[slot].active +
+                (DUEL.players[effect->player & 1].slots[slot].value << 1);
+        if (Ov002_CountActiveCards(LIGHT_OF_INTERVENTION)) {
+            if (DUEL.players[effect->player & 1].slots[effect->targets[0]].value == 0) {
+                Ov002_TryChangePosition(effect, effect->player, effect->targets[0], 0, 0);
+            }
+        } else {
+            Ov002_TrySetFaceDownDefence(effect, effect->player, effect->targets[0]);
+        }
+        EFFECTS.targetIndex = 0;
+        return 123;
+    case 123:
+        count = EFFECTS.targetIndex;
+        if (count < 2) {
+            slot = Ov002_FindFreeMonsterZone(effect->player);
+            Ov002_SelectListCardByOrder(count + 1);
+            Ov002_QueueWait(15);
+            Ov002_StartSpecialSummon(effect->player,
+                    (struct Record *)Ov002_GetChosenListCard(), 0, 1, 0);
+            effect->targets[count + 1] = slot;
+            EFFECTS.targetIndex++;
+            return 123;
+        }
+        EFFECTS.targetIndex = 0;
+        return 122;
+    case 122:
+        for (i = 0; i < 3; i++) {
+            Ov002_QueueAddSlotEffect(effect->player, effect->targets[i], effect->id, 1, 0);
+        }
+        return 121;
+    case 121:
+        Ov002_QueueShuffleMonsterSlots(effect->player,
+                (1 << effect->targets[0]) | (1 << effect->targets[1]) |
+                        (1 << effect->targets[2]));
+        return 120;
+    case 120:
+        Ov002_BeginEventGroup();
+        for (j = 0; j < 3; j++) {
+            slot = effect->targets[j];
+            details.player = effect->player;
+            details.slot = slot;
+            details.faceUp = DUEL.players[effect->player & 1].slots[slot].active;
+            details.position = DUEL.players[effect->player & 1].slots[slot].value;
+            details.copy = DUEL.players[effect->player & 1].slots[slot].card.index * 2 +
+                    DUEL.players[effect->player & 1].slots[slot].card.player;
+            details.unk16 = 0;
+            details.unk17 = 0;
+            if (details.copy == effect->targets[4]) {
+                if (EFFECTS.dieAttempt != details.faceUp + (details.position << 1)) {
+                    event = 0;
+                    if (details.faceUp != (EFFECTS.dieAttempt & 1)) {
+                        if (!details.faceUp) {
+                            event = 9;
+                        }
+                    } else {
+                        event = 11;
+                    }
+                    if (event) {
+                        Ov002_RecordEvent((u16)event, *(u32 *)&details);
+                    }
+                }
+            } else {
+                Ov002_RecordEvent(8, *(u32 *)&details);
+            }
+        }
+        Ov002_EndEventGroup();
+        Ov002_QueueDeckShuffle(effect->player);
+        return 0;
+    case 110:
+        Ov002_RequestShowOtherDeck(1 - effect->player);
+        return 100;
+    case 100:
+        Ov002_QueueDeckShuffle(effect->player);
+        return 0;
+    default:
+        return 0;
+    }
 }

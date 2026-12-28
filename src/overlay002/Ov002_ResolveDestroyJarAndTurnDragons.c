@@ -1,40 +1,51 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_effect_steps.h"
+#include "game/ov002_effects.h"
 
-struct Ov002Self { unsigned short f0; unsigned short f2; unsigned short pad:2, blocked:1, rest:13; };
-extern char data_ov002_022ce288[];
+enum { TYPE_DRAGON = 1 };
 
-extern int Ov002_GetSlotType(int player, int slot);
-extern int Ov002_TryChangePosition(struct Ov002Self *self, int player, int idx, int arg3, int arg4);
-extern int Ov002_DestroySlots(int a, int b);
-int Ov002_ResolveDestroyJarAndTurnDragons(struct Ov002Self *self) {
-    int mask, side, idx, shift;
-    if (self->blocked) return 0;
-    switch (*(int *)(data_ov002_022ce288 + 0x5a8)) {
-    case 0x80:
+extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot, int toggleFace,
+        int limit);
+extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
+
+/* Destroys every face-up Dragon Capture Jar. If there was one, destroyed or not, face-up Dragons
+ * in defence position then change to attack, except those unaffected by this card. */
+int Ov002_ResolveDestroyJarAndTurnDragons(Ov002Effect *effect) {
+    int mask, side, slot, shift;
+
+    if (effect->effectNegated) {
+        return 0;
+    }
+    switch (EFFECTS.resolveResult) {
+    case RESOLVE_BEGIN:
         mask = 0;
         for (side = 0, shift = 0; side < 2; side++, shift += 16) {
-            idx = 5;
-            for (; idx < 10; idx++) {
-                if (data_ov002_022cf16c.players[side & 1].slots[idx].card.id == 0x10ef && data_ov002_022cf16c.players[side & 1].slots[idx].active)
-                    mask |= 1 << (idx + shift);
+            slot = FIRST_BACK_ROW;
+            for (; slot < FIELD_SLOT; slot++) {
+                if (SLOT(side, slot).card.id == DRAGON_CAPTURE_JAR && SLOT(side, slot).faceUp) {
+                    mask |= 1 << (slot + shift);
+                }
             }
         }
-        Ov002_DestroySlots((int)self, mask);
+        Ov002_DestroySlots(effect, mask);
         return mask ? 0x7f : 1;
     case 0x7f: {
-        int side;
-        Ov002Slot *card;
-        char *base;
-        int player, idx;
-        for (side = 0; side < 2; side++) {
-            player = data_ov002_022cf16c.turnPlayer ^ side;
-            card = data_ov002_022cf16c.players[player & 1].slots;
-            base = (char *)&data_ov002_022cf16c.players[player & 1];
-            for (idx = 0; idx < 5; idx++) {
-                if (card->card.id && *(unsigned short *)(base + 0x38) && *(unsigned short *)(base + 0x36) && Ov002_GetSlotType(player, idx) == 1)
-                    Ov002_TryChangePosition(self, player, idx, 0, 0);
-                card++;
-                base += 20;
+        int i;
+        Ov002Slot *entry;
+        char *cursor;
+        int player, monsterSlot;
+
+        for (i = 0; i < 2; i++) {
+            player = DUEL.turnPlayer ^ i;
+            entry = DUEL.players[player & 1].slots;
+            cursor = ROW_BYTES(player);
+            for (monsterSlot = 0; monsterSlot < MONSTER_SLOTS; monsterSlot++) {
+                if (entry->card.id && CURSOR_SLOT(cursor).faceUp &&
+                        CURSOR_SLOT(cursor).battlePosition &&
+                        Ov002_GetSlotType(player, monsterSlot) == TYPE_DRAGON) {
+                    Ov002_TryChangePosition(effect, player, monsterSlot, 0, 0);
+                }
+                entry++;
+                cursor += sizeof(Ov002Slot);
             }
         }
         return 1;

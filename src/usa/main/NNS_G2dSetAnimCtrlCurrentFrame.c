@@ -1,4 +1,4 @@
-extern int SetAnimCtrlCurrentFrameImpl_(void *p, int idx);
+extern int SetAnimCtrlCurrentFrameImpl_(void *p, unsigned int idx);
 
 typedef struct {
     char  _pad[0xc];

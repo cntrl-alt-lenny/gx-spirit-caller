@@ -18,9 +18,9 @@ typedef struct {
     short first[SPRITE_ORDERS];
     u16 pada42;
     int engine;
-    void (*send)(void *sprites, int offset, u32 size);
+    void (*send)(const void *sprites, unsigned int offset, u32 size);
 } SpriteQueue;                      /* 0xa4c bytes */
-extern SpriteQueue *data_02103d6c[2];
+extern SpriteQueue *gSpriteQueues[2];
 
 extern void SpriteList_Init(int engine);
 extern void SpriteList_HideAll(int engine);
@@ -29,16 +29,16 @@ extern Sprite *SpriteList_GetAffine(int engine, int index);
 extern void SpriteList_MakeMatrix(int scaleX, int scaleY, int angle, int *matrix);
 
 /* Temporary hardware attributes before applying the offsets of a sprite set. */
-extern Sprite data_02191e38[32];
+extern Sprite gSpriteListOamBuffer[32];
 extern int Layer_GetSpriteMapping(int layer);
 extern int Layer_GetSpriteLayer(int engine);
 
-typedef struct {
+typedef struct SpritePalette {
     int format, extended;
     int unk08;
     void *data;
 } SpritePalette;
-typedef struct {
+typedef struct SpritePaletteLocation {
     int format, extended;
     int location[3];
 } SpritePaletteLocation;

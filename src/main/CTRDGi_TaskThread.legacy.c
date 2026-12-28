@@ -21,7 +21,7 @@ typedef struct Flags {
 } Flags;
 
 extern Flags data_021a9b0c;
-extern int data_021a9b08;
+extern int gCtrdgTaskThread;
 
 void CTRDGi_TaskThread(Ctx *ctx) {
     Msg m;
@@ -43,7 +43,7 @@ void CTRDGi_TaskThread(Ctx *ctx) {
         if (m.fn1 != 0) {
             m.fn1(&m);
         }
-        if (data_021a9b08 == 0) {
+        if (gCtrdgTaskThread == 0) {
             break;
         }
         ctx->msg = 0;

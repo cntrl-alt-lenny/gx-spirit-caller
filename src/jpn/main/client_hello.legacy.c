@@ -1,45 +1,39 @@
-/* client_hello: parse a type-3 option record into the connection state:
- * copy the 32-byte name, then (when the length byte is 0x20) a second
- * 32-byte name, and pick the matching entry for the trailing list. */
-typedef struct {
-    unsigned char _pad_00[0x30];
-    unsigned char f30;
-    unsigned char _pad_31;
-    unsigned short f32;
-    unsigned char _pad_34[0x455 - 0x34];
-    unsigned char f455;
-} Ctx;
-extern int version_ok(int a, int b);
-extern void func_02094688(void *src, void *dst, int n);
-extern void find_session_from_id(Ctx *c);
-extern int select_method(void *p, int n, int m);
+/* Server: reads a ClientHello of major version 3, looks up the session it names and picks a
+ * cipher suite. */
+#include "../game/cps.h"
 
-void client_hello(Ctx *c, unsigned char *p) {
-    unsigned char *q;
-    unsigned char *e;
-    int n;
-    unsigned short r;
+extern int version_ok(int major, int minor);
+extern void find_session_from_id(CpsSsl *ssl);
+extern u16 select_method(void *list, int count, int stride);
+
+void client_hello(CpsSsl *ssl, u8 *p) {
+    u8 *sessionId;
+    u8 *end;
+    int idLength;
+    u16 suite;
 
     if (version_ok(p[0], p[1]) == 0) {
         return;
     }
-    func_02094688(p + 2, (char *)c + 0x34, 0x20);
-    n = p[0x22];
-    q = p + 0x23;
-    if (n != 0x20) {
-        c->f30 = 0;
+    func_02094688(p + 2, ssl->clientRandom, CPS_SSL_RANDOM_SIZE);
+    idLength = p[0x22];
+    sessionId = p + 0x23;
+    if (idLength != CPS_SSL_SESSION_ID_SIZE) {
+        ssl->hasSessionId = 0;
     } else {
-        func_02094688(q, (char *)c + 0x74, 0x20);
-        find_session_from_id(c);
+        func_02094688(sessionId, ssl->at74.sessionId, CPS_SSL_SESSION_ID_SIZE);
+        find_session_from_id(ssl);
     }
-    e = q + n;
+    end = sessionId + idLength;
     {
-        int hi = q[n];
-        int lo = e[1];
-        r = select_method(e + 2, ((hi << 8) + lo) / 2, 2);
+        int high = sessionId[idLength];
+        int low = end[1];
+        int selected = select_method(end + 2, ((high << 8) + low) / 2, 2);
+
+        suite = (u16)selected;
     }
-    c->f32 = r;
-    if (r != 0) {
-        c->f455 = 1;
+    ssl->cipherSuite = suite;
+    if (suite != 0) {
+        ssl->state = CPS_SSL_CLIENT_HELLO;
     }
 }

@@ -3,7 +3,7 @@
 
 void Ov000_DrawMenuCursor(u32 choice) {
     const MenuLine *lines = gOv000_MenuLayouts[gOv000_Story.window.size].choices;
-    StoryWindow *window = &data_ov000_021c75c4;
+    StoryWindow *window = &gOv000_Story_Window;
 
     if (gOv000_Story.window.cursorTime) {
         if (window->cursorTime < 16) {
@@ -11,15 +11,14 @@ void Ov000_DrawMenuCursor(u32 choice) {
         } else {
             window->cursorTime -= 16;
         }
+        /* A quarter of a sine wave while the time goes from 255 down to 0: fast, then slow. */
         {
             int angle = ((255 - (int)window->cursorTime) << 14) / 255;
             s64 sine = SINE(angle);
             window->cursor.x = window->cursorStart.x
-                + (int)((((lines[choice - 1].x << 12) - window->cursorStart.x) * sine + 0x800)
-                    >> 12);
+                + FX_MUL(FX(lines[choice - 1].x) - window->cursorStart.x, sine);
             window->cursor.y = window->cursorStart.y
-                + (int)((sine * (((lines[choice - 1].y - 1) << 12) - window->cursorStart.y) + 0x800)
-                    >> 12);
+                + FX_MUL(sine, FX(lines[choice - 1].y - 1) - window->cursorStart.y);
         }
     }
     Ov000_AddCursorSprite(window->confirmed, -1, 1, 16, &window->cursor, 1);

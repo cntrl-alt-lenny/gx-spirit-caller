@@ -1,14 +1,14 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_ai_cards.h"
 
-extern char data_ov002_022cf178[];
+extern char gOv002_HandCounts[];
 
 extern int Ov002_AiGetTargetMask(Ov002AiFilter filter);
 extern void Ov002_RecordSelectedAction(int player, int area, int index, int action);
 extern void Ov002_ClearSelectionAction(void);
-extern int func_ov002_0227c678(int player, int priority, int id);
+extern int Ov002_AiShouldKeepCard(int player, int priority, int id);
 extern int Card_GetDeckLimit(int id);
-extern int func_ov002_022815a4(int id, int excludeConditional);
+extern int Ov002_AiIsPriorityCard(int id, int excludeConditional);
 /* The unsigned division helper returns the remainder in the high word. */
 extern unsigned long long _u32_div_f(u32, u32);
 extern u32 Ov002_Random(u32 upperBound);
@@ -24,16 +24,12 @@ extern int Ov002_AiPickDiscard(int player, Ov002AiFilter filter, int flag, int e
 extern int Ov002_AiScoreCreatureSwapTarget(int player, int slotIndex);
 extern int Ov002_AiScorePatricianTarget(int player, int slotIndex);
 extern int Ov002_AiScoreLowAttackSlot(int player, int slotIndex);
-extern void Ov002_AiCountInfernoRecklessSummonChoices(void *player, int slotIndex);
+extern int Ov002_AiCountInfernoRecklessSummonChoices(int player, int slotIndex);
 extern int Ov002_AiScoreByHandLevel(int player, int handIndex);
 extern int Ov002_AiScoreOpposingHandCard(int player, int handIndex);
 extern int Ov002_CountFaceUpCardsOf(int player, int id);
-extern int Ov002_CountInHand(int, int);
-extern int Ov002_FindInHandById(int player, int);
-typedef union {
-    void (*effect)(void *, int);
-    Ov002AiScore score;
-} ScoreCallback;
+extern int Ov002_CountInHand(int player, int cardId);
+extern int Ov002_FindInHandById(int player, int cardId);
 
 /* The caller passes either a selection kind or a card ID. */
 
@@ -175,13 +171,13 @@ void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter) {
         Ov002Player *state;
         u32 offset = (player & 1) * sizeof(Ov002Player);
         u32 i = 0;
-        if (i < *(u32 *)(data_ov002_022cf178 + offset)) {
+        if (i < *(u32 *)(gOv002_HandCounts + offset)) {
             state = &DUEL.players[player & 1];
             card = state->hand;
             do {
                 id = card->id;
-                if (func_ov002_0227c678(player, 1, id & 0xffff) == 0 &&
-                        Card_GetDeckLimit(id) >= 3 && func_ov002_022815a4(id, 0) == 0) {
+                if (Ov002_AiShouldKeepCard(player, 1, id & 0xffff) == 0 &&
+                        Card_GetDeckLimit(id) >= 3 && Ov002_AiIsPriorityCard(id, 0) == 0) {
                     Ov002_RecordSelectedAction(player, HAND, i, AI_TARGET_ACTION);
                     return;
                 }
@@ -192,16 +188,14 @@ void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter) {
         Ov002_ClearSelectionAction();
         return;
     }
-    case INFERNO_RECKLESS_SUMMON: {
-        ScoreCallback cb;
-        cb.effect = Ov002_AiCountInfernoRecklessSummonChoices;
-        slotOrIndex = Ov002_AiPickSlotByScore(player, mask, cb.score);
+    case INFERNO_RECKLESS_SUMMON:
+        slotOrIndex = Ov002_AiPickSlotByScore(player, mask,
+                Ov002_AiCountInfernoRecklessSummonChoices);
         if (slotOrIndex >= 0) {
             Ov002_RecordSelectedAction(player, slotOrIndex, 0, AI_TARGET_ACTION);
             return;
         }
         break;
-    }
     case CELESTIAL_TRANSFORMATION:
         slotOrIndex = Ov002_AiPickHandCardByScore(player, filter, Ov002_AiScoreByHandLevel);
         if (Ov002_CountFaceUpCardsOf(player, SOITSU)) {

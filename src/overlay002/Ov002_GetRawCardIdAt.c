@@ -1,34 +1,31 @@
-#include "game/ov002_areas.h"
+#include "game/ov002_battle.h"
 
-typedef struct { unsigned int value : 13; unsigned int rest : 19; } Card;
-extern int gOv002_Battle[];
-extern Card gOv002_SavedBattleSlots[];
-extern Card gOv002_SavedTargetSlot[];
-extern char data_ov002_022cf16c[];
+extern Ov002Slot gOv002_SavedBattleSlots[];     /* BATTLE.savedSlots */
+extern Ov002Slot gOv002_SavedTargetSlot;        /* BATTLE.savedSlots[1] */
 
+/* The card id in a pile or slot. Past the last slot, a saved battle card is meant. */
 int Ov002_GetRawCardIdAt(int player, int area, int index) {
-    int sum;
-    Card *p;
+    int slot;
+    Ov002CardWord *card;
     switch (area) {
     case EXTRA_DECK:
-        return ((Card *)(data_ov002_022cf16c + (player & 1) * 0x868 + index * 4 + 0x3a0))->value;
+        return DUEL.players[player & 1].extra[index].id;
     case DECK:
-        return ((Card *)(data_ov002_022cf16c + (player & 1) * 0x868 + index * 4 + 0x260))->value;
+        return DUEL.players[player & 1].deck[index].id;
     case GRAVE:
-        return ((Card *)(data_ov002_022cf16c + (player & 1) * 0x868 + index * 4 + 0x418))->value;
+        return DUEL.players[player & 1].grave[index].id;
     case REMOVED:
-        return ((Card *)(data_ov002_022cf16c + (player & 1) * 0x868 + index * 4 + 0x5d0))->value;
+        return DUEL.players[player & 1].removed[index].id;
     case HAND:
-        return ((Card *)(data_ov002_022cf16c + (player & 1) * 0x868 + index * 4 + 0x120))->value;
+        return DUEL.players[player & 1].hand[index].id;
     }
-    sum = area + index;
-    if (sum > FIELD_SLOT) {
-        if (player == gOv002_Battle[0] && area == gOv002_Battle[7])
-            p = gOv002_SavedBattleSlots;
+    slot = area + index;
+    if (slot > FIELD_SLOT) {
+        if (player == BATTLE.player && area == BATTLE.slot)
+            card = &gOv002_SavedBattleSlots[0].card;
         else
-            p = gOv002_SavedTargetSlot;
-        return p->value;
+            card = &gOv002_SavedTargetSlot.card;
+        return card->id;
     }
-    return ((Card *)(data_ov002_022cf16c + (player & 1) * 0x868 + sum * 0x14 + 0x30))->value;
+    return DUEL.players[player & 1].slots[slot].card.id;
 }
-

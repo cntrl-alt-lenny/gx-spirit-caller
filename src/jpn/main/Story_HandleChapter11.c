@@ -1,14 +1,8 @@
 /* Chapter 11. */
-#include "../game/system_work.h"
-
-extern int SysWork_GetDay(void);
-extern int SysWork_GetDuelResult(void);
-extern unsigned int StoryEvent_GetTrigger(StoryRequest *event);
+#include "../game/system_calls.h"
 
 void Story_HandleChapter11(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();
-    int s;
-    int x;
 
     if (system->unk8d8 == 0) {
         return;
@@ -17,40 +11,31 @@ void Story_HandleChapter11(StoryRequest *event) {
         return;
     }
 
-    s = system->unk924;
-    if (s == 1) {
-        goto state1;
-    }
-    if (s == 2) {
-        goto state2;
-    }
-    if (s == 3) {
-        goto state3;
-    }
-    return;
-
-state1:
-    system->unk924 = 3;
-state3:
-    if (StoryEvent_GetTrigger(event) != 4) {
+    switch (system->partStep) {
+    default:                                /* first, to match */
         return;
-    }
-    if ((unsigned int)SysWork_GetDay() < (unsigned int)(system->storyDay + 1)) {
+    case 1:
+        system->partStep = 3;
+        /* fallthrough */
+    case 3:
+        if (StoryEvent_GetTrigger(event) != STORY_TRIGGER_ROOM) {
+            return;
+        }
+        if (SysWork_GetDay() < system->storyDay + 1) {
+            return;
+        }
+        event->chapterScript = CHAPTER_SCRIPT(11, 1, 0);
+        system->storyChosen = 1;
         return;
-    }
-    event->chapterScript = 0x000b0100;
-    x = *(int *)((char *)system + 0x8e0);
-    x = (x & ~1) | 1;
-    *(int *)((char *)system + 0x8e0) = x;
-    return;
-
-state2:
-    if (system->storyChosen != 0) {
+    case 2:
+        if (system->storyChosen != 0) {
+            return;
+        }
+        if (SysWork_GetDuelResult() == RESULT_WON) {
+            event->chapterScript = CHAPTER_SCRIPT(11, 1, 2);
+        } else {
+            event->chapterScript = CHAPTER_SCRIPT(11, 1, 1);
+        }
         return;
-    }
-    if (SysWork_GetDuelResult() == 0) {
-        event->chapterScript = 0x000b0102;
-    } else {
-        event->chapterScript = 0x000b0101;
     }
 }

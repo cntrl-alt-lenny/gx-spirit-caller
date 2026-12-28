@@ -1,31 +1,33 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_battle.h"
 
-extern char data_ov002_022cf178[], data_ov002_022cf17c[];
-#define DECK_COUNT(p) (*(u32 *)(data_ov002_022cf17c + PLAYER_OFFSET(p)))
+extern char gOv002_HandCounts[], gOv002_Duel_DeckCount[];
+#define DECK_COUNT(p) (*(u32 *)(gOv002_Duel_DeckCount + PLAYER_OFFSET(p)))
 
 extern int Ov002_CountTributableMonstersExcept(int self, int excludeKey);
-extern int Ov002_CanActivateUnionEquipOrSummon(void *effect, int context);
+extern int Ov002_CanActivateUnionEquipOrSummon(Ov002Effect *effect, Ov002Effect *context);
 extern int Ov002_CountActiveCards(int id);
-extern int Ov002_TargetsOneMonsterSlot(Ov002Effect *);
+extern int Ov002_TargetsOneMonsterSlot(Ov002Effect *effect);
 extern int Ov002_HasSendableHandCost(int player, int remaining, int excluded, int check, int kind);
 extern int Ov002_FindFreeSpellZone(int self);
-extern int Ov002_CanSpecialSummon(int);
-extern int Ov002_CountFreeMonsterZones(int);
-extern int Ov002_CountInGrave(int side, unsigned int id);
+extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CountInGrave(int side, u32 id);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountFittingSlotsOf(int effect, int player);
+extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
 extern int Ov002_GetEffectOptionMessage(int id, int index);
 extern int Ov002_AskFromFourOptions(int text, int first, int second, int third, int fourth,
         u32 flags);
 extern void Ov002_RequestShowSelection(int player, int effectId, int selection);
-extern void Ov002_RequestTributeChoice(int player, unsigned short excludedLocation, int options);
-extern int Ov002_StartPayLifePoints(void *effect, int);
-extern int Ov002_StartMarkOncePerTurn(void *effect, int);
+extern void Ov002_RequestTributeChoice(int player, u16 excludedLocation, int options);
+extern int Ov002_StartPayLifePoints(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+extern int Ov002_StartMarkOncePerTurn(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 extern int Ov002_GetEquippedSlot(int player, int slot);
-extern void func_ov002_021deb28(int, int);
+extern void Ov002_TributeOwnSlot(int a, int b);
 extern void Ov002_RequestSendHandAsCost(int player, int count, int monstersOnly, int spellsOnly);
 
+/* Ask which of the card's two effects to use, store the answer (1 or 2) in targets[2], and pay for
+ * it. Bits 0 and 1 of `flags` say that the first and second effect are possible. */
 int Ov002_StartChooseEffectAndPayCost(Ov002Effect *effect, Ov002Effect *previous) {
     int message = MSG_CHOOSE_EFFECT;
     int flags = 0;
@@ -65,7 +67,7 @@ int Ov002_StartChooseEffectAndPayCost(Ov002Effect *effect, Ov002Effect *previous
             message = MSG_CHOOSE_DECK;
             break;
         case 0x15cf:
-            if (Ov002_CanActivateUnionEquipOrSummon(effect, (int)previous)) {
+            if (Ov002_CanActivateUnionEquipOrSummon(effect, previous)) {
                 flags |= 1;
             }
             if (TURN.phase == MAIN_PHASE_1) {
@@ -76,7 +78,7 @@ int Ov002_StartChooseEffectAndPayCost(Ov002Effect *effect, Ov002Effect *previous
             break;
         case 0x15d3:
         case 0x1916:
-            if (Ov002_CanActivateUnionEquipOrSummon(effect, (int)previous)) {
+            if (Ov002_CanActivateUnionEquipOrSummon(effect, previous)) {
                 flags |= 1;
             }
             if (Ov002_SlotHasEffect(effect->player, effect->slot, 0x15d3) == 0) {
@@ -136,7 +138,7 @@ int Ov002_StartChooseEffectAndPayCost(Ov002Effect *effect, Ov002Effect *previous
                     flags |= 1;
                 }
             }
-            if (*(u32 *)(data_ov002_022cf178 + ((1 - effect->player) & 1) * 0x868)) {
+            if (*(u32 *)(gOv002_HandCounts + PLAYER_OFFSET(1 - effect->player))) {
                 flags |= 2;
             }
             break;
@@ -148,14 +150,14 @@ int Ov002_StartChooseEffectAndPayCost(Ov002Effect *effect, Ov002Effect *previous
         if (PLAYER_TYPE[effect->player] == COMPUTER_PLAYER) {
             switch (effect->id) {
             case CYBER_RAIDER:
-                if (Ov002_CountFittingSlotsOf((int)effect, 1 - effect->player)) {
+                if (Ov002_CountFittingSlotsOf(effect, 1 - effect->player)) {
                     TURN.dialogResult = 1;
                 } else {
                     TURN.dialogResult = 0;
                 }
                 break;
             case DRAGONS_GUNFIRE:
-                if ((flags & 2) && Ov002_CountFittingSlotsOf((int)effect, 1 - effect->player)) {
+                if ((flags & 2) && Ov002_CountFittingSlotsOf(effect, 1 - effect->player)) {
                     TURN.dialogResult = 1;
                 } else {
                     TURN.dialogResult = 0;
@@ -198,17 +200,17 @@ int Ov002_StartChooseEffectAndPayCost(Ov002Effect *effect, Ov002Effect *previous
             }
             break;
         case CARD_SHUFFLE:
-            Ov002_StartPayLifePoints(effect, (int)previous);
-            Ov002_StartMarkOncePerTurn(effect, (int)previous);
+            Ov002_StartPayLifePoints(effect, previous);
+            Ov002_StartMarkOncePerTurn(effect, previous);
             break;
         case 0x15cf:
             if (effect->targets[2] == 1) {
-                Ov002_StartMarkOncePerTurn(effect, (int)previous);
+                Ov002_StartMarkOncePerTurn(effect, previous);
             }
             if (effect->targets[2] == 2) {
                 int key = Ov002_GetEquippedSlot(effect->player, effect->slot);
                 Ov002Slot *entry;
-                func_ov002_021deb28(effect->player, effect->slot);
+                Ov002_TributeOwnSlot(effect->player, effect->slot);
                 entry = &DUEL.players[(unsigned char)key &
                         1].slots[(short)(unsigned char)((u16)key >> 8)];
                 effect->targets[3] = COPY(entry->card);
@@ -217,7 +219,7 @@ int Ov002_StartChooseEffectAndPayCost(Ov002Effect *effect, Ov002Effect *previous
         case 0x15d3:
         case 0x1916:
             if (effect->targets[2] == 1) {
-                Ov002_StartMarkOncePerTurn(effect, (int)previous);
+                Ov002_StartMarkOncePerTurn(effect, previous);
             }
             if (effect->targets[2] == 2) {
                 Ov002_QueueAddSlotEffect(effect->player, effect->slot, 0x15d3, 2, 0);
@@ -229,7 +231,7 @@ int Ov002_StartChooseEffectAndPayCost(Ov002Effect *effect, Ov002Effect *previous
             }
             break;
         case JUDGMENT_OF_PHARAOH:
-            Ov002_StartPayLifePoints(effect, (int)previous);
+            Ov002_StartPayLifePoints(effect, previous);
             break;
         }
         return 1;

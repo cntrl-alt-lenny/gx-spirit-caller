@@ -8,11 +8,11 @@ extern int Card_IsAncientGear(int id);
 extern void Ov002_ShowPrompt(int player, int text);
 extern int Ov002_AskYesNoAboutCard(int question, int copy);
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern int Ov002_FindCopyByCardId(int, unsigned int);
-extern int Ov002_CountFreeMonsterZones(int);
-extern void func_ov002_021dea38(int, int);
+extern int Ov002_FindCopyByCardId(int a, unsigned int b);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern void Ov002_TributeOwnSlot(int a, int b);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern void func_ov002_02259204(int filter);
+extern void func_ov002_02259204(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_GetNormalSummonOrSetMaskByMode(int player, int copy, int mode, int option);
 extern int Ov002_FilterAncientGearCastle(int player, int area, int index);
@@ -42,7 +42,7 @@ int Ov002_OfferAncientGearCastle(void) {
         } else {
             DUEL.dialogResult = 0;
         }
-        data_ov002_022cd238.phase++;
+        gOv002_Summon_Phase.phase++;
         return 0;
     case 1:
         if (!DUEL.dialogResult) {
@@ -61,9 +61,9 @@ int Ov002_OfferAncientGearCastle(void) {
         if (PLAYER_TYPE[SUMMON.player] == COMPUTER_PLAYER) {
             Ov002_AiPickTarget(SUMMON.player, 1, Ov002_FilterAncientGearCastle);
         } else {
-            func_ov002_02259204((int)Ov002_FilterAncientGearCastle);
+            func_ov002_02259204(Ov002_FilterAncientGearCastle);
         }
-        data_ov002_022cd238.phase++;
+        gOv002_Summon_Phase.phase++;
         return 0;
     case 2: {
         int player;
@@ -76,8 +76,8 @@ int Ov002_OfferAncientGearCastle(void) {
         slot = DUEL.selectedArea + DUEL.selectedIndex;
         slots = DUEL.players[player & 1].slots;
         Ov002_QueueCardActivation(player, slot, COPY(slots[slot].card));
-        func_ov002_021dea38(player, slot);
-        data_ov002_022cd238.phase++;
+        Ov002_TributeOwnSlot(player, slot);
+        gOv002_Summon_Phase.phase++;
         return 0;
     }
     case 3:

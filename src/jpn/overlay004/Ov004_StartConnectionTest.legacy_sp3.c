@@ -1,35 +1,29 @@
 #include "ov004_wifi.h"
+#include "../game/dwc_session.h"
 
-typedef struct {
-    void *(*alloc)(int unused, u32 size);
-    void (*release)(int unused, void *ptr);
-    u8 unk_08;
-    u8 unk_09;
-    u8 unk_0a;
-    u8 unk_0b;
-} Params;
-
-extern const Params gOv004_ConnectionTestParams;
-extern int DwcAp_InitConnection(Params *settings);
-extern void func_0203cabc(int arg0, void *arg1);
+extern const DwcLinkSettings gOv004_ConnectionTestParams;
+extern int DwcAp_InitConnection(DwcLinkSettings *settings);
+extern void DwcAp_CopyTestSettings(int index, void *page);
 
 void Ov004_StartConnectionTest(void) {
     WifiProfile *settings = Ov004_GetProfile();
-    int linkType;
-    Params params;
+    /* What led to the test: 0 the slot's settings screen (its settings are not saved yet), 1 a
+     * set-up that saved them (access point list, AOSS, WARP), 2 the USB connector. */
+    int source;
+    DwcLinkSettings params;
 
     Copy32(&gOv004_ConnectionTestParams, &params, sizeof(params));
-    Ov004_GetScreenArgs(0, &linkType);
-    if (linkType == 2) {
-        params.unk_0a = 4;
+    Ov004_GetScreenArgs(0, &source);
+    if (source == 2) {
+        params.unk0a = 4;
     } else {
-        params.unk_0a = settings->slot + 1;
+        params.unk0a = settings->slot + 1;
     }
     if (DwcAp_InitConnection(&params) == 0) {
-        func_02093b08();
+        OS_HaltForever();
     }
-    if (linkType == 0) {
-        func_0203cabc(settings->slot, settings);
+    if (source == 0) {
+        DwcAp_CopyTestSettings(settings->slot, settings);
     }
     Ov004_AddTask(UI_TASKS_FRAME, Ov004_CheckConnectionTest, 0, UI_TASK_PRIORITY);
 }

@@ -1,12 +1,13 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int func_ov002_021c22cc(int player, int index);
-extern int Ov002_SlotHasAttribute(int, int, int bit);
-extern int Ov002_SlotMatchesCardId(int, int, int);
+extern int Ov002_CanSlotGoToGrave(int player, int index);
+extern int Ov002_SlotHasAttribute(int a, int b, int bit);
+extern int Ov002_SlotMatchesCardId(int a, int b, int c);
 extern unsigned int Card_GetType(int id);
 extern int Card_IsRoid(int id);
-extern int func_0202f3bc(int card);
+extern int Card_IsChrysalis(int card);
 
+/* Whether the effect can pick the slot: an own face-up monster that passes its card's rule. */
 int Ov002_FitsSlotOwnFaceUpMonsterByRule(Ov002Effect *effect, int player, int slot) {
     if (slot >= MONSTER_SLOTS) {
         return 0;
@@ -19,18 +20,18 @@ int Ov002_FitsSlotOwnFaceUpMonsterByRule(Ov002Effect *effect, int player, int sl
     }
     switch (effect->id) {
     case 0x17e1:
-        if (func_ov002_021c22cc(player, slot) == 0) {
+        if (Ov002_CanSlotGoToGrave(player, slot) == 0) {
             return 0;
         }
         {
-            Ov002Slot *s = &SLOT(player, slot);
-            if (COPY(s->card) == effect->copy) {
+            Ov002Slot *own = &SLOT(player, slot);
+            if (COPY(own->card) == effect->copy) {
                 return 0;
             }
         }
         return Ov002_SlotHasAttribute(player, slot, 4);
     case TRICKYS_MAGIC_4:
-        if (func_ov002_021c22cc(player, slot) == 0) {
+        if (Ov002_CanSlotGoToGrave(player, slot) == 0) {
             return 0;
         }
         return Ov002_SlotMatchesCardId(player, slot, THE_TRICKY);
@@ -38,6 +39,7 @@ int Ov002_FitsSlotOwnFaceUpMonsterByRule(Ov002Effect *effect, int player, int sl
         if (Ov002_GetSlotType(player, slot) != 15) {
             return 0;
         }
+        /* once a card is chosen, the monster must be able to be equipped with it */
         if (effect->targets[0] != 0) {
             Ov002Effect equip;
             int *words = (int *)&equip;
@@ -85,7 +87,7 @@ int Ov002_FitsSlotOwnFaceUpMonsterByRule(Ov002Effect *effect, int player, int sl
         }
         return 0;
     case CONTACT:
-        return func_0202f3bc(Ov002_GetSlotCardId(player, slot));
+        return Card_IsChrysalis(Ov002_GetSlotCardId(player, slot));
     }
     return 1;
 }

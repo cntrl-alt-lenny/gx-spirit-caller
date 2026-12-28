@@ -1,27 +1,28 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_effect_steps.h"
 
-typedef struct {
-    u16 id;
-    u16 side:1; u16 pad:5; u16 kind:6; u16 rest:4;
-    u16 pad4:6; u16 field6_9:9; u16 pad5:1;
-} S021ff2c8;
+extern int Ov002_CanRemoveSlotFromPlay(int player, int slot, int unused2);
+extern int Ov002_CountHandExceptSource(Ov002Effect *effect, int player);
 
-extern int func_ov002_021c2330(int self, int arg1, ...);
-extern int Ov002_CountHandExceptSource(S021ff2c8 *p, int arg1);
-int Ov002_CanActivateCardOfSanctity(S021ff2c8 *self) {
+/* Needs two cards in the Deck. With the Spell/Trap table event nothing else is checked. Otherwise
+ * the first other card on the field must be removable from play. With no other card there, another
+ * card in hand is enough. */
+int Ov002_CanActivateCardOfSanctity(Ov002Effect *effect) {
     int i;
     u32 base;
-    Ov002Slot *p;
+    Ov002Slot *slot;
     int offset;
-    int side = self->side;
-    if (data_ov002_022cf16c.players[side & 1].deckCount < 2) return 0;
-    if (self->kind != 0x23) {
-        p = data_ov002_022cf16c.players[side & 1].slots;
-        for (i = 0, offset = 0, base = (u32)p; i <= 10; i++, p++, offset += 20) {
-            if (p->card.id != 0 && self->field6_9 != ((Ov002Slot *)(base + offset))->card.index * 2 + ((Ov002Slot *)(base + offset))->card.player)
-                return func_ov002_021c2330(side, i, 0) != 0;
+    int player = effect->player;
+    if (DUEL.players[player & 1].deckCount < 2) return 0;
+    if (effect->event != EVENT_USE_SPELL_TRAP_TABLE) {
+        slot = DUEL.players[player & 1].slots;
+        for (i = 0, offset = 0, base = (u32)slot; i <= FIELD_SLOT;
+                i++, slot++, offset += sizeof(Ov002Slot)) {
+            if (slot->card.id != 0 &&
+                    effect->copy != COPY(((Ov002Slot *)(base + offset))->card)) {
+                return Ov002_CanRemoveSlotFromPlay(player, i, 0) != 0;
+            }
         }
-        return Ov002_CountHandExceptSource(self, side) != 0;
+        return Ov002_CountHandExceptSource(effect, player) != 0;
     }
     return 1;
 }

@@ -1,13 +1,8 @@
-typedef struct {
-    int field0;
-    char pad[0x10 - 4];
-    unsigned short field10;
-    unsigned short field12;
-} T_0207f8f8;
+#include "game/library_objects.h"
 
-void NNSi_G2dSrtcSetSRTRotZ(T_0207f8f8 *p, unsigned short value) {
-    if (p->field0 == 1) {
-        p->field12 |= 4;
-        p->field10 = value;
+void NNSi_G2dSrtcSetSRTRotZ(G2dSrtControl *srt, unsigned short rotZ) {
+    if (srt->type == G2D_SRT_ENABLED) {
+        srt->flags |= G2D_SRT_ROTZ;
+        srt->rotZ = rotZ;
     }
 }

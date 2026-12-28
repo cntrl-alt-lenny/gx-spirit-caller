@@ -2,7 +2,7 @@
 #include "game/ov002_chain.h"
 
 /* Queue a flip for the occupied slot. */
-extern void func_ov002_021d677c(int, int);
+extern void Ov002_QueueFlipCardForActivation(int player, int slot);
 extern void Ov002_AppendChainReply(u32 trigger, int copy, void *previous);
 extern void Ov002_QueueEffectForEvent(u32 trigger, int copy);
 
@@ -15,7 +15,7 @@ void Ov002_ActivateSelectedFieldCard(int previous) {
     /* Test activation face up while the flip command is still queued. */
     if (wasFaceUp == 0) {
         category = 0;
-        func_ov002_021d677c(player, slot);
+        Ov002_QueueFlipCardForActivation(player, slot);
         SLOT(player, slot).faceUp = 1;
     }
     if (previous != 0) {

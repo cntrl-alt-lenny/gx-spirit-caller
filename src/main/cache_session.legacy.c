@@ -13,7 +13,7 @@ typedef struct {
     unsigned char _pad;
 } Entry;
 
-extern Entry data_021a071c[4];
+extern Entry gSslSessionCache[4];
 extern void func_02094688(void *src, void *dst, int n);
 
 void cache_session(void *g, unsigned int key, unsigned int port) {
@@ -26,10 +26,10 @@ void cache_session(void *g, unsigned int key, unsigned int port) {
 
     irq = OS_DisableIrq();
     now = (unsigned int)(OS_GetTick() >> 16);
-    best = data_021a071c;
+    best = gSslSessionCache;
     best_age = 0;
     i = 0;
-    e = data_021a071c;
+    e = gSslSessionCache;
     for (; i < 4; i++, e++) {
         if (e->used != 0 && key != 0 && key == e->key && port != 0 && port == e->port) {
             best = e;

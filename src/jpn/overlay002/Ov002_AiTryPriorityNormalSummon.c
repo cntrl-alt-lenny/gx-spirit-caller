@@ -1,12 +1,12 @@
 #include "../game/ov002_prediction.h"
 #include "game/ov002_decision_cards.h"
 
-extern int func_ov002_021c9d34(int);
+extern int Ov002_IsNormalSummonAllowed(int player);
 extern int Ov002_GetNormalSummonOrSetMask(int player, int copy);
-extern int Ov002_CountMonsters(int);
-extern int Ov002_CountTributesForSummon(int self, int id, int check);
-extern int Ov002_CountSpellsAndTraps(int);
-extern int Ov002_CountSlotMatches(int self, int);
+extern int Ov002_CountMonsters(int player);
+extern int Ov002_CountTributesForSummon(int player, int cardId, int checkNeededCard);
+extern int Ov002_CountSpellsAndTraps(int a);
+extern int Ov002_CountSlotMatches(int self, int arg2);
 extern int Ov002_AiHasCardInHandOrField(int player, int cardId);
 extern int Ov002_CountTributableMonstersExcept(int self, int excludeKey);
 extern int Ov002_CountListableCards(int player, int card, int filter);
@@ -18,7 +18,7 @@ int Ov002_AiTryPriorityNormalSummon(int player) {
     Ov002CardWord *card;
     int opponent;
 
-    if (func_ov002_021c9d34(player) == 0) {
+    if (Ov002_IsNormalSummonAllowed(player) == 0) {
         return 0;
     }
     i = 0;

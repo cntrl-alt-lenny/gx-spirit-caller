@@ -1,10 +1,12 @@
-typedef int OSIntrMode;
-extern OSIntrMode OS_DisableIrq(void);
-extern OSIntrMode OS_RestoreIrq(OSIntrMode);
-extern void func_02094688(int a, int b, int c);
-int func_02032e70(char *self, int a1) {
-    OSIntrMode old = OS_DisableIrq();
-    func_02094688((int)((char *)self + 0xe34), (int)(a1), 64);
-    OS_RestoreIrq(old);
+#include <nitro/os_irq.h>
+
+#include "../game/wifi_session.h"
+
+/* Copies the player's DwcUserData, to be saved. Always returns 0. */
+int Wifi_GetUserRecord(WifiSession *session, void *userData) {
+    int irq = OS_DisableIrq();
+
+    func_02094688(&session->player.userData, userData, sizeof(DwcUserData));
+    OS_RestoreIrq(irq);
     return 0;
 }

@@ -3,14 +3,14 @@
 
 extern int Card_GetAttack(int id);
 extern int Card_GetDefence(int id);
-extern int func_ov002_021b9ac0(Ov002CardWord *);
-extern int Ov002_CountMonsters(int);
-extern int Ov002_CountFreeMonsterZones(int);
-extern int Ov002_CanSpecialSummon(int);
+extern int Ov002_PassesRevivalMarkCheck(Ov002CardWord *);
+extern int Ov002_CountMonsters(int player);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CanSpecialSummon(int a);
 extern int Ov002_GetFusionMaterialCount(int fusionId);
 extern int Ov002_CheckFusionMaterialArray(int, int, Ov002CardWord *);
 extern int Ov002_ListCards(int player, int card, int filter);
-extern int Ov002_EffectFitsSlot(int effect, int player, int slot);
+extern int Ov002_EffectFitsSlot(Ov002Effect *effect, int player, int slot);
 
 int Ov002_AiUsesDeFusion(Ov002Effect *effect) {
     int i;
@@ -22,8 +22,8 @@ int Ov002_AiUsesDeFusion(Ov002Effect *effect) {
         return 0;
     }
     for (i = 0; i <= LAST_MONSTER_SLOT; i++) {
-        if (Ov002_EffectFitsSlot((int)effect, effect->player, i)) {
-            if (func_ov002_021b9ac0(&DUEL.players[effect->player & 1].slots[i].card)) {
+        if (Ov002_EffectFitsSlot(effect, effect->player, i)) {
+            if (Ov002_PassesRevivalMarkCheck(&DUEL.players[effect->player & 1].slots[i].card)) {
                 Ov002Player *base = &DUEL.players[effect->player & 1];
                 unsigned flags = base->slots[i].flags;
                 if (((flags >> 22) & 1) + ((flags >> 23) & 1)) {

@@ -1,10 +1,12 @@
+#include "game/script_objects.h"
+
 extern int Script_FreeEffectMotions(void *);
 
-int Script_ReleaseEffect(int *p) {
-    if (*p == 0) {
+int Script_ReleaseEffect(ScriptEffect *effect) {
+    if (effect->state.pc == 0) {
         return 0;
     }
-    *p = 0;
-    Script_FreeEffectMotions(p);
+    effect->state.pc = 0;
+    Script_FreeEffectMotions(effect);
     return 1;
 }

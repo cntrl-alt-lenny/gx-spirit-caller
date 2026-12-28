@@ -29,7 +29,7 @@ typedef union {
     struct { u16 value, key; };
 } Ov002SortEntry;
 
-typedef struct {
+typedef struct Ov002ListView {
     int active, mode;
     char pad8[0x18];
     int index, count, scroll;

@@ -1,49 +1,63 @@
+/* DwcLogin_HandleProfileReply: during the first login, this player's profile came from the presence
+ * server. If it bears no user name yet, write ours to it and read it back until it is there; then
+ * the login ID is ours for good and the login starts again with it. If the profile already bears a
+ * name, the login ID belongs to somebody else: try another one. */
+#include "../game/dwc_session.h"
 #include <runtime/string_compare.h>
 
-typedef unsigned char u8;
-typedef struct { unsigned int a,b,c; } Tri;
-typedef struct { char pad[0x10]; Tri hdr; int f1c; unsigned int f20; char pad1[0x18]; int f3c; } Obj;
-typedef struct { char pad[0x108]; int x108; char pad10c[0xcc]; int x1d8; } Conn;
-typedef struct { int words[0x81]; } Result;
-typedef void (*ResultCb)(Conn **pp, Result *res, void *user);
-extern char *gDwcLogin;
-extern int data_0219db94;
-extern void (*data_0219db9c)(void *,void *,int);
-extern void DWCi_Acc_LoginIdToUserName(void *login, unsigned int a1, char *out);
-extern void DWCi_Acc_SetLoginIdToUserData(Obj *self, Tri *src, int val);
-extern int func_02055b90(Conn **pp, int command, char *value);
-extern int Gp_RequestProfile(Conn **pp, void *buf, int a2, int a3, ResultCb cb, void *user);
-extern void func_02055db4(char *obj);
-extern int DwcLogin_CheckGpResult(int param);
-extern void DwcLogin_StartAuthentication(void *cb, int arg);
-extern void func_02047e14(int a, int b, int unused, int d);
-void DwcLogin_HandleProfileReply(Conn **pp, Result *res, void *user) {
-    char first[21];
-    char second[21];
-    char third[21];
-    char *g;
-    if (res->words[0] != 0) return;
-    if (*(int *)(gDwcLogin+4)==3) {
-        if (*(signed char *)((char *)res+0x8e)==0) {
-            DWCi_Acc_LoginIdToUserName(*(char **)(gDwcLogin+0x1c)+4, *(unsigned int *)(gDwcLogin+0xc), first);
-            if (DwcLogin_CheckGpResult(func_02055b90(pp,0x705,first))) return;
-            *(int *)(gDwcLogin+4)=4;
-            if (DwcLogin_CheckGpResult(Gp_RequestProfile(pp,(void *)res->words[1],0,0,DwcLogin_HandleProfileReply,0))) return;
+extern int gDwcLoginCallbackArg;                   /* argument of gDwcLoginAuthCallback */
+extern DwcAuthCallback gDwcLoginAuthCallback;       /* goes on after the authentication */
+
+extern void DWCi_Acc_LoginIdToUserName(void *loginId, unsigned int gameCode, char *userName);
+extern void DWCi_Acc_SetLoginIdToUserData(DwcUserData *userData, DwcRecord *loginId,
+                                          int profileId);
+extern int Gp_SetProfileField(GpConnection **gp, int field, char *value);
+extern void Gp_Disconnect(char *gp);
+extern int DwcLogin_CheckGpResult(int result);
+extern void DwcLogin_StartAuthentication(DwcAuthCallback callback, int arg);
+extern void DwcLogin_StartPresenceLogin(char *authToken, char *challenge, int unused);
+
+void DwcLogin_HandleProfileReply(GpConnection **gp, GpProfileReply *profile, void *arg) {
+    char newName[DWC_USER_NAME_SIZE];
+    char wantedName[DWC_USER_NAME_SIZE];
+    char finalName[DWC_USER_NAME_SIZE];     /* made, but not used */
+    DwcLoginWork *login;
+
+    if (profile->result != 0) {
+        return;
+    }
+    if (gDwcLogin->state == DWC_LOGIN_FIRST_CONNECTING) {
+        if (profile->lastName[0] == 0) {
+            DWCi_Acc_LoginIdToUserName(&gDwcLogin->userData->tempLoginId, gDwcLogin->gameCode,
+                                       newName);
+            if (DwcLogin_CheckGpResult(Gp_SetProfileField(gp, GP_FIELD_LAST_NAME, newName))) {
+                return;
+            }
+            gDwcLogin->state = DWC_LOGIN_NAMING_PROFILE;
+            if (DwcLogin_CheckGpResult(Gp_RequestProfile(gp, profile->profileId, 0, 0,
+                                                         DwcLogin_HandleProfileReply, 0))) {
+                return;
+            }
         } else {
-            func_02055db4((char *)pp);
-            DwcLogin_StartAuthentication((void *)func_02047e14,0);
-            *(int *)(gDwcLogin+4)=1;
+            Gp_Disconnect((char *)gp);
+            DwcLogin_StartAuthentication(DwcLogin_StartPresenceLogin, 0);
+            gDwcLogin->state = DWC_LOGIN_AUTHENTICATING;
         }
-    } else if (*(int *)(gDwcLogin+4)==4) {
-        DWCi_Acc_LoginIdToUserName(*(char **)(gDwcLogin+0x1c)+4, *(unsigned int *)(gDwcLogin+0xc), second);
-        if (strcmp((u8 *)res+0x8e,(u8 *)second)==0) {
-            DWCi_Acc_LoginIdToUserName(gDwcLogin+0x3c,*(unsigned int *)(gDwcLogin+0xc),third);
-            DWCi_Acc_SetLoginIdToUserData(*(Obj **)(gDwcLogin+0x1c),(Tri *)(gDwcLogin+0x3c),res->words[1]);
-            func_02055db4((char *)pp);
-            g=gDwcLogin;
-            data_0219db9c(g+0x48,g+0x148,data_0219db94);
+    } else if (gDwcLogin->state == DWC_LOGIN_NAMING_PROFILE) {
+        DWCi_Acc_LoginIdToUserName(&gDwcLogin->userData->tempLoginId, gDwcLogin->gameCode,
+                                   wantedName);
+        if (strcmp((unsigned char *)profile->lastName, (unsigned char *)wantedName) == 0) {
+            DWCi_Acc_LoginIdToUserName(&gDwcLogin->tempLoginId, gDwcLogin->gameCode, finalName);
+            DWCi_Acc_SetLoginIdToUserData(gDwcLogin->userData, &gDwcLogin->tempLoginId,
+                                          profile->profileId);
+            Gp_Disconnect((char *)gp);
+            login = gDwcLogin;
+            gDwcLoginAuthCallback(login->authToken, login->challenge, gDwcLoginCallbackArg);
         } else {
-            if (DwcLogin_CheckGpResult(Gp_RequestProfile(pp,(void *)res->words[1],0,0,DwcLogin_HandleProfileReply,0))) return;
+            if (DwcLogin_CheckGpResult(Gp_RequestProfile(gp, profile->profileId, 0, 0,
+                                                         DwcLogin_HandleProfileReply, 0))) {
+                return;
+            }
         }
     }
 }

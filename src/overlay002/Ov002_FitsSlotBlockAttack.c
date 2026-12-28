@@ -1,34 +1,30 @@
 #include "game/ov002_duel.h"
+#include "game/ov002_effect.h"
 
-struct Ov002Self {
-    u16 f0;
-    u16 b0 : 1;
-};
+extern int Ov002_CanTargetSlot(Ov002Effect *effect, int player, int slot);
+extern int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *effect, int player, int slot);
 
-extern int func_ov002_021c1ef0(struct Ov002Self *card, int side, int slot);
-extern int func_ov002_021c1e44(struct Ov002Self *self, int player, int idx);
-
-int Ov002_FitsSlotBlockAttack(struct Ov002Self *self, int player, int idx) {
+int Ov002_FitsSlotBlockAttack(Ov002Effect *effect, int player, int idx) {
 
     if (idx >= 5) {
         return 0;
     }
-    if (player == self->b0) {
+    if (player == effect->player) {
         return 0;
     }
 
-    if (data_ov002_022cf16c.players[player & 1].slots[idx].card.id == 0) {
+    if (gOv002_Duel.players[player & 1].slots[idx].card.id == 0) {
         return 0;
     }
-    if (data_ov002_022cf16c.players[player & 1].slots[idx].active == 0) {
+    if (gOv002_Duel.players[player & 1].slots[idx].active == 0) {
         return 0;
     }
 
-    if (func_ov002_021c1ef0(self, player, idx) == 0) {
+    if (Ov002_CanTargetSlot(effect, player, idx) == 0) {
         return 0;
     }
-    if (func_ov002_021c1e44(self, player, idx) != 0) {
+    if (Ov002_IsSlotUnaffectedByEffect(effect, player, idx) != 0) {
         return 0;
     }
-    return (data_ov002_022cf16c.players[player & 1].slots[idx].value == 0) ? 1 : 0;
+    return (gOv002_Duel.players[player & 1].slots[idx].value == 0) ? 1 : 0;
 }

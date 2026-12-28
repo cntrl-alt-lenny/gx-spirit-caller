@@ -1,8 +1,8 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_CountFreeMonsterZonesFor(Ov002Effect *, int);
-extern int Ov002_CanSpecialSummon(int);
-extern int func_ov002_021ca310(int, int);
+extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
+extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 
 int Ov002_CanActivateSummonSheepOrLambTokens(Ov002Effect *effect) {
     int need = 0;
@@ -28,5 +28,5 @@ int Ov002_CanActivateSummonSheepOrLambTokens(Ov002Effect *effect) {
     if (Ov002_CanSpecialSummon(effect->player) == 0) {
         return 0;
     }
-    return func_ov002_021ca310(effect->player, id) != 0;
+    return Ov002_IsSummonTypeAndAttributeAllowed(effect->player, id) != 0;
 }

@@ -1,4 +1,4 @@
-/* Does nothing: func_0204ec1c takes its address. The name is the address, so each region has its
+/* Does nothing: DwcMatch_StartNatNegotiation takes its address. Each region has its
  * own file. */
-void func_02049cf8(void) {
+void DwcMatch_NatCallbackStub(void) {
 }

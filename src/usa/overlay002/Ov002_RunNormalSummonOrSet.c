@@ -1,22 +1,23 @@
 #include "../game/ov002_summon.h"
 #include "../game/ov002_battle.h"
+#include "game/ov002_core.h"
 
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetAttribute(int id);
-extern int func_0202eeb4(int card);
+extern int Card_IsBatteryman(int card);
 extern void Ov002_AskForCardPosition(int text, unsigned int copy, unsigned int faceUp);
 extern u32 Ov002_FindCard(u32 copy);
-extern int Ov002_IsCardActiveAt(int player, int slot, int id);
-extern int Ov002_IsSlotFaceUpWithoutFlags1Or2(int player, int idx);
-extern void Ov002_ComputeCardStats(int player, int slot, int *ctx);
-extern int Ov002_GetSlotBaseAttack(int, int);
-extern int Ov002_SlotHasAttribute(int, int, int bit);
-extern void Ov002_QueueCommand(u16 command, u16, u16, u16);
+extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
+extern int Ov002_IsSlotFaceUpWithoutFlags1Or2(int player, int slot);
+extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *ctx);
+extern int Ov002_GetSlotBaseAttack(int a, int b);
+extern int Ov002_SlotHasAttribute(int a, int b, int bit);
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
         unsigned short value);
 extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
-extern void func_ov002_021d92f0(int, int, int);
-extern int Ov002_TributeOwnSlots(int, int);
+extern void func_ov002_021d92f0(int a, int b, int c);
+extern int Ov002_TributeOwnSlots(int player, int mask);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
 extern void Ov002_QueueShowCardEffect(int player, int cardId);
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
@@ -25,7 +26,7 @@ extern void Ov002_TriggerMysteriousPuppeteer(int summonPlayer, int summonSlot);
 extern void Ov002_ApplyRoyalWritOfTaxation(int cardId);
 extern int Ov002_RunSummonResponseEvent(int event);
 extern int Ov002_AiChooseSummonPosition(int player, int cardId, int faceUp, int tributeCount,
-        int tributes, int specialSummon);
+        u16 *tributes, int specialSummon);
 
 int Ov002_RunNormalSummonOrSet(void) {
     Ov002Selection *summon = &SUMMON;
@@ -43,12 +44,12 @@ int Ov002_RunNormalSummonOrSet(void) {
         if (summon->position == ASK_POSITION) {
             if (PLAYER_TYPE[summon->player] == COMPUTER_PLAYER) {
                 DUEL.dialogResult = Ov002_AiChooseSummonPosition(summon->player, summon->card,
-                        summon->faceUp, summon->count, (int)summon->list, 0);
+                        summon->faceUp, summon->count, summon->list, 0);
             } else {
                 Ov002_AskForCardPosition(0xf7, summon->copy, summon->faceUp);
             }
         }
-        data_ov002_022cd238.phase++;
+        gOv002_Summon_Phase.phase++;
         return 0;
     case 1: {
         int i;
@@ -108,7 +109,8 @@ int Ov002_RunNormalSummonOrSet(void) {
                 defence = 0;
                 for (i = 0; i < distinctCount; i++) {
                     location = uniqueSlots[i];
-                    Ov002_ComputeCardStats((u8)location, (u8)((u16)location >> 8), stats);
+                    Ov002_ComputeCardStats((u8)location, (u8)((u16)location >> 8),
+                            (Ov002CardStats *)stats);
                     attack += stats[7];
                     defence += stats[8];
                 }
@@ -154,7 +156,7 @@ int Ov002_RunNormalSummonOrSet(void) {
             }
             break;
         case 0x1a1d:
-            if (summon->count && func_0202eeb4(DUEL.records[summon->refs[0]].id)) {
+            if (summon->count && Card_IsBatteryman(DUEL.records[summon->refs[0]].id)) {
                 Ov002_QueueSetSlotCounter(
                         summon->player, summon->slot, DUEL.records[summon->refs[0]].id * 10);
             }
@@ -179,7 +181,7 @@ int Ov002_RunNormalSummonOrSet(void) {
             }
             break;
         }
-        data_ov002_022cd238.phase++;
+        gOv002_Summon_Phase.phase++;
         return 0;
     }
     case 2:
@@ -204,7 +206,7 @@ int Ov002_RunNormalSummonOrSet(void) {
         Ov002_QueueCommand(
                 (summon->player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_UPDATE_SUMMON_FLAGS,
                 summon->slot, SUMMON.flags, summon->count);
-        data_ov002_022cd238.phase++;
+        gOv002_Summon_Phase.phase++;
         return 0;
     case 9: {
         int i, distinctCount;
@@ -367,7 +369,7 @@ int Ov002_RunNormalSummonOrSet(void) {
                 }
             }
         }
-        data_ov002_022cd238.phase++;
+        gOv002_Summon_Phase.phase++;
         return 0;
     }
     }

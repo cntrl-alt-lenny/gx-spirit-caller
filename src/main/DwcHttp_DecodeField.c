@@ -1,17 +1,21 @@
-extern char *func_02040de8(void *table, const char *key);
-extern int func_020aaddc(const char *s);
-extern int func_02043728(const char *src, int len, char *dst, unsigned size);
+#include "game/dwc_http.h"
 
-int DwcHttp_DecodeField(void *self, const char *key, char *buf, unsigned size) {
-    char *s = func_02040de8(self, key);
-    int n;
-    if (s == 0) {
+extern int func_020aaddc(const char *s);    /* the length of a text */
+extern int Dwc_DecodeBase64Variant(const char *src, int len, char *dst, unsigned int size);
+
+/* Decodes a field of the reply into `buf`, with a final zero if there is room for it. Returns what
+ * Dwc_DecodeBase64Variant returns, or 0 if there is no such field. */
+int DwcHttp_DecodeField(DwcHttp *http, const char *label, char *buf, unsigned int size) {
+    char *value = DwcHttp_FindField(http, label);
+    int length;
+
+    if (value == 0) {
         return 0;
     }
-    n = func_02043728(s, func_020aaddc(s), buf, size);
-    if (n == -1 || (unsigned)n >= size) {
-        return n;
+    length = Dwc_DecodeBase64Variant(value, func_020aaddc(value), buf, size);
+    if (length == -1 || (unsigned int)length >= size) {
+        return length;
     }
-    buf[n] = 0;
-    return n;
+    buf[length] = 0;
+    return length;
 }

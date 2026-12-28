@@ -1,36 +1,34 @@
+/* Takes a segment with FIN and without ACK. `size` is the length of the data. */
 #include <nitro/os_sync.h>
 
-extern void *find_socket(int header, int packet);
-extern void tck_send_ack(void *connection, int b);
-extern void tck_send_finack(void *connection, int b);
-extern void  tcp_send_rst(int header, int packet, int base, int d);
+#include "game/cps.h"
 
-void dt_fin(int header, int packet, int size) {
-    char *ptr = (char *)find_socket(header, packet);
+void dt_fin(CpsIpHeader *header, CpsTcpHeader *packet, int size) {
+    CpsSocket *socket = find_socket(header, packet);
 
-    if (ptr == 0) {
+    if (socket == NULL) {
         return;
     }
 
-    switch (*(unsigned char *)(ptr + 0x8)) {
-    case 7:
-        *(int *)(ptr + 0x24) += 1;
-        tck_send_ack(ptr, 0);
-        *(unsigned char *)(ptr + 0x8) = 9;
+    switch (socket->state) {
+    case CPS_STATE_FIN_WAIT_1:
+        socket->receiveSequence += 1;
+        tck_send_ack(socket, 0);
+        socket->state = CPS_STATE_CLOSING;
         break;
-    case 8:
-        *(int *)(ptr + 0x24) += 1;
-        tck_send_ack(ptr, 0);
-        *(unsigned char *)(ptr + 0x8) = 0;
-        if (*(int *)(ptr + 0x4) == 2) {
-            *(int *)(ptr + 0x4) = 0;
-            OS_WakeupThreadDirect(*(void **)ptr);
+    case CPS_STATE_FIN_WAIT_2:
+        socket->receiveSequence += 1;
+        tck_send_ack(socket, 0);
+        socket->state = CPS_STATE_CLOSED;
+        if (socket->wait == CPS_WAIT_STREAM) {
+            socket->wait = CPS_WAIT_NONE;
+            OS_WakeupThreadDirect(socket->thread);
         }
         break;
-    case 4:
-        *(int *)(ptr + 0x24) += 1;
-        tck_send_finack(ptr, 0);
-        *(unsigned char *)(ptr + 0x8) = 6;
+    case CPS_STATE_ESTABLISHED:
+        socket->receiveSequence += 1;
+        tck_send_finack(socket, 0);
+        socket->state = CPS_STATE_LAST_ACK;
         break;
     default:
         tcp_send_rst(header, packet, size, 0);

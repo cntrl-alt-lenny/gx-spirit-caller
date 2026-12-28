@@ -1,17 +1,16 @@
-/* CPS_SocUse: q = global->f4->fa4; if non-null, point q->f0 back at f4 and
- * clear f8/f44/f60/f38. (Shares gOsThreadInfo with CPS_SocDatagramMode.) */
-extern char gOsThreadInfo[];
+/* Takes the registered socket into use by the running thread, closed and empty. */
+#include "game/cps.h"
 
 void CPS_SocUse(void) {
-    char *p = *(char **)(gOsThreadInfo + 4);
-    char *q = *(char **)(p + 0xa4);
+    OSThread *thread = gOsThreadInfo.current;
+    CpsSocket *socket = thread->socket;
 
-    if (!q) {
+    if (!socket) {
         return;
     }
-    *(int *)q = (int)p;
-    *(char *)(q + 8) = 0;
-    *(int *)(q + 0x44) = 0;
-    *(int *)(q + 0x60) = 0;
-    *(int *)(q + 0x38) = 0;
+    socket->thread = thread;
+    socket->state = CPS_STATE_CLOSED;
+    socket->receiveLength = 0;
+    socket->pendingLength = 0;
+    socket->udpCallback = NULL;
 }

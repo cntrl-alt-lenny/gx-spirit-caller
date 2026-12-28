@@ -1,67 +1,61 @@
+/* Makes the SSL 3.0 key block from the master secret and both random values, points the MAC
+ * secrets and keys into it and starts both RC4 streams. */
 #include <nitro/cps_hash.h>
 
-typedef struct {
-    unsigned char pad[0x14];
-    unsigned int count_hi, count_lo;
-    unsigned char buf[64];
-} ShaCtx;
+#include "game/cps.h"
 
-typedef struct {
-    unsigned char pad[0x10];
-    unsigned int count_lo, count_hi;
-    unsigned char buf[64];
-} MdCtx;
+extern void CPSi_rc4_init(u8 *ctx, u8 *key, int length);
 
-extern void CPSi_rc4_init(void *ctx, unsigned char *key, int length);
-
-void create_key_block(unsigned char *self) {
-    int a, b, c;
+void create_key_block(CpsSsl *ssl) {
+    int macSize, keySize, ivSize;
     int total;
-    int i, j, offset;
-    unsigned char buf[21];
-    unsigned char *ctx;
+    int i, j;
+    u8 buf[1 + CPS_SHA1_SIZE]; /* the label letter, then the SHA-1 digest */
+    void *hash;
 
-    switch (*(unsigned short *)(self + 0x32)) {
-    case 4:
-        a = 16;
-        b = 16;
-        c = 0;
+    switch (ssl->cipherSuite) {
+    case SSL_RSA_RC4_128_MD5:
+        macSize = CPS_MD5_SIZE;
+        keySize = CPS_RC4_KEY_SIZE;
+        ivSize = 0;
         break;
-    case 5:
-        a = 20;
-        b = 16;
-        c = 0;
+    case SSL_RSA_RC4_128_SHA:
+        macSize = CPS_SHA1_SIZE;
+        keySize = CPS_RC4_KEY_SIZE;
+        ivSize = 0;
         break;
     }
-    total = (a + b + c) * 2;
-    for (i = 0; i * 16 < total; i++) {
-        ctx = self + 0x348;
-        CPSi_sha1_init((unsigned int *)ctx);
-        buf[0] = i + 0x41;
+    total = (macSize + keySize + ivSize) * 2;
+    for (i = 0; i * CPS_MD5_SIZE < total; i++) {
+        hash = &ssl->sha1;
+        CPSi_sha1_init(hash);
+        /* "A", "BB", "CCC" ... */
+        buf[0] = i + 'A';
         for (j = 0; j < i + 1; j++) {
-            CPSi_sha1_calc((ShaCtx *)ctx, buf, 1);
+            CPSi_sha1_calc(hash, buf, 1);
         }
-        CPSi_sha1_calc((ShaCtx *)ctx, self, 0x30);
-        CPSi_sha1_calc((ShaCtx *)ctx, self + 0x54, 0x20);
-        CPSi_sha1_calc((ShaCtx *)ctx, self + 0x34, 0x20);
-        CPSi_sha1_result(ctx, buf + 1);
-        ctx = self + 0x3fc;
-        CPSi_md5_init((unsigned int *)ctx);
-        CPSi_md5_calc((MdCtx *)ctx, self, 0x30);
-        CPSi_md5_calc((MdCtx *)ctx, buf + 1, 0x14);
-        CPSi_md5_result((char *)ctx, (char *)(self + 0x74 + i * 16));
+        CPSi_sha1_calc(hash, ssl->masterSecret, CPS_SSL_SECRET_SIZE);
+        CPSi_sha1_calc(hash, ssl->serverRandom, CPS_SSL_RANDOM_SIZE);
+        CPSi_sha1_calc(hash, ssl->clientRandom, CPS_SSL_RANDOM_SIZE);
+        CPSi_sha1_result(hash, buf + 1);
+        hash = &ssl->md5;
+        CPSi_md5_init(hash);
+        CPSi_md5_calc(hash, ssl->masterSecret, CPS_SSL_SECRET_SIZE);
+        CPSi_md5_calc(hash, buf + 1, CPS_SHA1_SIZE);
+        CPSi_md5_result(hash, ssl->at74.keyBlock + i * CPS_MD5_SIZE);
     }
-    if (self[0x454]) {
-        *(unsigned char **)(self + 0x1d4) = self + 0x74;
-        *(unsigned char **)(self + 0x1d8) = *(unsigned char **)(self + 0x1d4) + a * 2;
-        *(unsigned char **)(self + 0xbc) = self + 0x74 + a;
-        *(unsigned char **)(self + 0xc0) = *(unsigned char **)(self + 0xbc) + a + b;
+    /* two MAC secrets, then two keys, each time the client's first */
+    if (ssl->isServer) {
+        ssl->readMacSecret = ssl->at74.keyBlock;
+        ssl->readKey = ssl->readMacSecret + macSize * 2;
+        ssl->at74.keys.writeMacSecret = ssl->at74.keyBlock + macSize;
+        ssl->at74.keys.writeKey = ssl->at74.keys.writeMacSecret + macSize + keySize;
     } else {
-        *(unsigned char **)(self + 0xbc) = self + 0x74;
-        *(unsigned char **)(self + 0xc0) = *(unsigned char **)(self + 0xbc) + a * 2;
-        *(unsigned char **)(self + 0x1d4) = self + 0x74 + a;
-        *(unsigned char **)(self + 0x1d8) = *(unsigned char **)(self + 0x1d4) + a + b;
+        ssl->at74.keys.writeMacSecret = ssl->at74.keyBlock;
+        ssl->at74.keys.writeKey = ssl->at74.keys.writeMacSecret + macSize * 2;
+        ssl->readMacSecret = ssl->at74.keyBlock + macSize;
+        ssl->readKey = ssl->readMacSecret + macSize + keySize;
     }
-    CPSi_rc4_init(self + 0x1e0, *(unsigned char **)(self + 0x1d8), 16);
-    CPSi_rc4_init(self + 0xc8, *(unsigned char **)(self + 0xc0), 16);
+    CPSi_rc4_init((u8 *)&ssl->readCipher, ssl->readKey, CPS_RC4_KEY_SIZE);
+    CPSi_rc4_init((u8 *)&ssl->writeCipher, ssl->at74.keys.writeKey, CPS_RC4_KEY_SIZE);
 }

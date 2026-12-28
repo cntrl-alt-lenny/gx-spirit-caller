@@ -290,11 +290,30 @@ def _fnv1a_24(name: str) -> int:
     return h & 0x00ffffff
 
 
+def read_symbol_addresses(config_dir: Path) -> dict[str, int]:
+    """Name -> address from every `symbols.txt` below `config_dir`.
+
+    A name that stands for two different addresses (in two overlays) is
+    left out: it would be a guess.
+    """
+    found: dict[str, int] = {}
+    doubtful: set[str] = set()
+    for path in sorted(config_dir.rglob("symbols.txt")):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            m = re.match(r"(\S+) .*\baddr:0x([0-9a-fA-F]+)", line)
+            if m:
+                address = int(m.group(2), 16)
+                if found.setdefault(m.group(1), address) != address:
+                    doubtful.add(m.group(1))
+    return {name: a for name, a in found.items() if name not in doubtful}
+
+
 def resolve_symbol_address(
     name: str,
     st_value: int,
     st_shndx: int,
     section_bases_by_idx: dict[int, int],
+    addresses: dict[str, int] | None = None,
 ) -> int:
     """Return the fictional virtual address for this symbol.
 
@@ -304,6 +323,8 @@ def resolve_symbol_address(
          - 8-hex-digit suffix in the name (optionally followed by
            `_alias`, e.g. `data_0219a92c_alias`) → use that hex, so an
            alias symbol resolves identically to the symbol it aliases.
+         - A name in `addresses` (from `symbols.txt`) → that address, so
+           `gTable + 8` equals the label the original has at that place.
          - Otherwise → `NAME_HASH_BASE | FNV-1a(name)`.
       3. In-section symbol — `section_bases_by_idx[st_shndx] +
          st_value` (where the per-file section index has been
@@ -316,6 +337,8 @@ def resolve_symbol_address(
         m = _NAME_ADDR_RE.search(name)
         if m:
             return int(m.group(1), 16)
+        if addresses and name in addresses:
+            return addresses[name]
         return NAME_HASH_BASE | _fnv1a_24(name)
     if st_shndx in section_bases_by_idx:
         return (section_bases_by_idx[st_shndx] + st_value) & 0xffffffff
@@ -502,6 +525,7 @@ def resolve_elf_relocs(
     buf: bytes,
     *,
     section_bases: dict[str, int] | None = None,
+    addresses: dict[str, int] | None = None,
 ) -> bytes:
     """Apply R_ARM_ABS32 + R_ARM_PC24 relocations targeting allocated
     `SHF_ALLOC` sections to fictional virtual base addresses, strip
@@ -628,7 +652,7 @@ def resolve_elf_relocs(
             )[0]
             sym_name = _read_cstring(strtab, st_name)
             sym_addr = resolve_symbol_address(
-                sym_name, st_value, st_shndx, section_bases_by_idx,
+                sym_name, st_value, st_shndx, section_bases_by_idx, addresses,
             )
             # For REL (no explicit addend), the addend lives in
             # the relocated field. For R_ARM_ABS32 REL: read the
@@ -700,6 +724,7 @@ def _resolve_one(
     src: Path,
     *,
     section_bases: dict[str, int] | None = None,
+    addresses: dict[str, int] | None = None,
 ) -> Path:
     """Read `src`, resolve relocations, write `<src>.resolved` and
     return the sidecar path.
@@ -711,7 +736,7 @@ def _resolve_one(
     the resolved sidecar (or vice versa) without filename clashes.
     """
     buf = src.read_bytes()
-    out = resolve_elf_relocs(buf, section_bases=section_bases)
+    out = resolve_elf_relocs(buf, section_bases=section_bases, addresses=addresses)
     dst = _resolved_path(src)
     dst.write_bytes(out)
     return dst
@@ -744,6 +769,7 @@ def process_objdiff_json(
     processed = 0
     skipped = 0
     failures: list[tuple[str, str]] = []
+    by_region: dict[str, dict[str, int]] = {}
     for unit in units:
         target_rel = unit.get("target_path", "")
         base_rel = unit.get("base_path", "")
@@ -764,12 +790,18 @@ def process_objdiff_json(
                 f"target={target_path}, base={base_path}",
             ))
             continue
+        m = re.match(r"build/(\w+)/", base_rel.replace("\\", "/"))
+        region = m.group(1) if m else ""
+        if region not in by_region:
+            by_region[region] = (
+                read_symbol_addresses(project_root / "config" / region) if region else {}
+            )
         try:
             resolved_target = _resolve_one(
-                target_path, section_bases=section_bases,
+                target_path, section_bases=section_bases, addresses=by_region[region],
             )
             resolved_base = _resolve_one(
-                base_path, section_bases=section_bases,
+                base_path, section_bases=section_bases, addresses=by_region[region],
             )
         except ResolveRelocsError as e:
             failures.append((unit.get("name", "?"), str(e)))

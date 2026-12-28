@@ -2,29 +2,29 @@
 
 struct Self { unsigned short f0; unsigned short bit:1; unsigned short rest:15; };
 struct State { char pad[0x5a8]; int state; int count; };
-extern struct State data_ov002_022ce288;
+extern struct State gOv002_Chain;
 
 extern int Card_IsMonster(int id);
 extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player, void *card, int opposing);
-extern void func_ov002_021e2b3c(void);
-extern void func_ov002_021e2c5c(void);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
 int Ov002_ResolveBigBurn(struct Self *self) {
     int current;
     int player;
     Ov002Player *list;
-    int state = data_ov002_022ce288.state;
-    player = data_ov002_022cf16c.turnPlayer;
-    { int count = data_ov002_022ce288.count;
+    int state = gOv002_Chain.state;
+    player = gOv002_Duel.turnPlayer;
+    { int count = gOv002_Chain.count;
     player ^= count;
     switch (state) {
     case 0x80:
-        data_ov002_022ce288.count = 0;
-        func_ov002_021e2b3c();
+        gOv002_Chain.count = 0;
+        Ov002_BeginEventGroup();
         return 0x7f;
     case 0x7f: {
-        current = data_ov002_022cf16c.players[player & 1].graveCount - 1;
+        current = gOv002_Duel.players[player & 1].graveCount - 1;
         if (current >= 0) {
-        list = &data_ov002_022cf16c.players[player & 1];
+        list = &gOv002_Duel.players[player & 1];
         do {
             if (Card_IsMonster(list->grave[current].id) != 0) {
                 Ov002_QueueRemoveFromPlayByGraveCopy(player, &list->grave[current], player != self->bit);
@@ -35,9 +35,9 @@ int Ov002_ResolveBigBurn(struct Self *self) {
         return 0x78;
     }
     case 0x78:
-        data_ov002_022ce288.count = count + 1;
+        gOv002_Chain.count = count + 1;
         if (count + 1 < 2) return 0x7f;
-        func_ov002_021e2c5c();
+        Ov002_EndEventGroup();
         return 0;
     }
     return 0;

@@ -1,69 +1,75 @@
 #include <nitro/types.h>
 #include <runtime/string_compare.h>
+#include "../game/buddy_service.h"
 
-extern char data_020ffb30[], data_020ffb60[], data_020ffb6c[], data_020ffb98[], data_020ffbb0[], data_020ffbc8[], data_020ffbd4[], data_020ffbe4[];
-extern int Gpi_AppendInt(void *context, void *dst, int unused2);
-extern int Gpi_AppendString(void *context, void *buffer, char *text);
-extern void Gpi_SetErrorString(void *context, char *message);
-extern void Gpi_CopyString(char *dst, char *src, int capacity);
-typedef struct State {
-    char pad0[0x108];
-    int busy;
-    char pad1[0x8c];
-    int value;
-    char pad2[0x3c];
-    int status;
-    char pad3[0x18];
-    char output[0x20];
-    int mode;
-    char first[0x100];
-    char second[0x100];
-} State;
-int Gp_SetStatus(State **self, int mode, char *first, char *second) {
-    State *state;
-    char a[0x100];
-    char b[0x100];
+extern char gGpiDisconnectedError[];
+extern char gGpi_SessKeyKey[];    /* \sesskey\ */
+extern char gGpFinalTag[];    /* \final\ */
+extern char gGpInvalidStatusStringError[];
+extern char gGpInvalidLocationError[];
+extern char gGpiStatusKey[];    /* \status\ */
+extern char gGpStatStringKey[];    /* \statstring\ */
+extern char gGpLocationStringKey[];    /* \locstring\ */
+
+/* Tells the server what the buddies see. Backslashes in the texts become slashes, because a
+ * backslash begins a key in the protocol. Nothing is sent when nothing has changed. */
+int Gp_SetStatus(GpConnection **connection, int status, char *statusString, char *locationString) {
+    GpConnection *c;
+    char newStatus[GP_STATUS_SIZE];
+    char newLocation[GP_STATUS_SIZE];
     char *p;
-    if (self == 0 || (state = *self) == 0) return 2;
-    if (state->busy != 0) return 0;
-    if (state->status == 4) {
-        Gpi_SetErrorString(self, data_020ffb30);
-        return 2;
+
+    if (connection == 0 || (c = *connection) == 0) {
+        return GP_INVALID_CALL;
     }
-    if (first == 0) {
-        Gpi_SetErrorString(self, data_020ffb98);
-        return 2;
+    if (c->isIdle != 0) {
+        return GP_NO_ERROR;
     }
-    if (second == 0) {
-        Gpi_SetErrorString(self, data_020ffbb0);
-        return 2;
+    if (c->connectState == GPI_DISCONNECTED) {
+        Gpi_SetErrorString(connection, gGpiDisconnectedError);
+        return GP_INVALID_CALL;
     }
-    Gpi_CopyString(a, first, 0x100);
-    if (*a) {
-        p = a;
+    if (statusString == 0) {
+        Gpi_SetErrorString(connection, gGpInvalidStatusStringError);
+        return GP_INVALID_CALL;
+    }
+    if (locationString == 0) {
+        Gpi_SetErrorString(connection, gGpInvalidLocationError);
+        return GP_INVALID_CALL;
+    }
+    Gpi_CopyString(newStatus, statusString, GP_STATUS_SIZE);
+    if (*newStatus) {
+        p = newStatus;
         do {
-            if (*p == '\\') *p = '/';
+            if (*p == '\\') {
+                *p = '/';
+            }
         } while (*++p);
     }
-    Gpi_CopyString(b, second, 0x100);
-    if (*b) {
-        p = b;
+    Gpi_CopyString(newLocation, locationString, GP_STATUS_SIZE);
+    if (*newLocation) {
+        p = newLocation;
         do {
-            if (*p == '\\') *p = '/';
+            if (*p == '\\') {
+                *p = '/';
+            }
         } while (*++p);
     }
-    if (mode == state->mode && strcmp((u8 *)a, (u8 *)state->first) == 0 && strcmp((u8 *)b, (u8 *)state->second) == 0) return 0;
-    state->mode = mode;
-    Gpi_CopyString(state->first, a, 0x100);
-    Gpi_CopyString(state->second, b, 0x100);
-    Gpi_AppendString(self, (char *)state + 0x1f4, data_020ffbc8);
-    Gpi_AppendInt(self, (char *)state + 0x1f4, mode);
-    Gpi_AppendString(self, (char *)state + 0x1f4, data_020ffb60);
-    Gpi_AppendInt(self, (char *)state + 0x1f4, state->value);
-    Gpi_AppendString(self, (char *)state + 0x1f4, data_020ffbd4);
-    Gpi_AppendString(self, (char *)state + 0x1f4, a);
-    Gpi_AppendString(self, (char *)state + 0x1f4, data_020ffbe4);
-    Gpi_AppendString(self, (char *)state + 0x1f4, b);
-    Gpi_AppendString(self, (char *)state + 0x1f4, data_020ffb6c);
-    return 0;
+    if (status == c->status && strcmp((u8 *)newStatus, (u8 *)c->statusString) == 0 &&
+        strcmp((u8 *)newLocation, (u8 *)c->locationString) == 0) {
+        return GP_NO_ERROR;
+    }
+    c->status = status;
+    Gpi_CopyString(c->statusString, newStatus, GP_STATUS_SIZE);
+    Gpi_CopyString(c->locationString, newLocation, GP_STATUS_SIZE);
+    Gpi_AppendString(connection, &c->outputBuffer, gGpiStatusKey);
+    Gpi_AppendInt(connection, &c->outputBuffer, status);
+    Gpi_AppendString(connection, &c->outputBuffer, gGpi_SessKeyKey);
+    Gpi_AppendInt(connection, &c->outputBuffer, c->sessionKey);
+    Gpi_AppendString(connection, &c->outputBuffer, gGpStatStringKey);
+    Gpi_AppendString(connection, &c->outputBuffer, newStatus);
+    Gpi_AppendString(connection, &c->outputBuffer, gGpLocationStringKey);
+    Gpi_AppendString(connection, &c->outputBuffer, newLocation);
+    Gpi_AppendString(connection, &c->outputBuffer, gGpFinalTag);
+    return GP_NO_ERROR;
 }

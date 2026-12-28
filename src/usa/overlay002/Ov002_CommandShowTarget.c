@@ -8,13 +8,13 @@ typedef struct {
     volatile int index;
 } History;
 
-extern History data_ov002_022ce1a8;
-extern unsigned short data_ov002_022ce640[];
+extern History gOv002_Chain;
+extern unsigned short gOv002_ExtraTargets[];
 extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_FindInRemoved(unsigned int a, unsigned int b);
-extern int Ov002_FindInHand(unsigned int a, unsigned int b);
-extern void Ov002_MoveGraveCopyToEnd(int player, unsigned short id);
-extern void Ov002_MoveRemovedCopyToEnd(int player, unsigned short id);
+extern int Ov002_FindInRemoved(unsigned int player, unsigned int copy);
+extern int Ov002_FindInHand(unsigned int player, unsigned int copy);
+extern void Ov002_MoveGraveCopyToEnd(int player, int copy);
+extern void Ov002_MoveRemovedCopyToEnd(int player, unsigned short copy);
 extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
 extern int Ov002_IsScreenCommandBusy(int screen);
 
@@ -51,8 +51,8 @@ void Ov002_CommandShowTarget(void) {
             rec.kind = (unsigned short)area;
             rec.copy = (unsigned short)copy;
             rec.type = DUEL.records[rec.copy].count;
-            data_ov002_022ce640[data_ov002_022ce1a8.index] = *(unsigned short *)&rec;
-            data_ov002_022ce1a8.index = (data_ov002_022ce1a8.index + 1) & 0x7f;
+            gOv002_ExtraTargets[gOv002_Chain.index] = *(unsigned short *)&rec;
+            gOv002_Chain.index = (gOv002_Chain.index + 1) & 0x7f;
         }
         if (area != HAND) {
             handIndex = 0;

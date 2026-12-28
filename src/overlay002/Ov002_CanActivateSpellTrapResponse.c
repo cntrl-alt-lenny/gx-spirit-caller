@@ -4,20 +4,21 @@
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetIcon(int id);
 extern int Card_IsMonster(int id);
-extern int func_02031358(int);
+extern int Card_IsResponseTargetFor12DA(int x);
 extern int IsValue12D3Or147E(int card);
-extern int func_ov002_021b59b0(Ov002Effect *self);
+extern int func_ov002_021b59b0(Ov002Effect *effect);
 extern int Ov002_TargetsOneMonsterSlot(Ov002Effect *);
 extern int Ov002_CountFaceUpCardsOf(int player, int id);
-extern int Ov002_CanTribute(int self, int player, int slot);
-extern int Ov002_CountSpellCountersOf(int);
+extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
+extern int Ov002_CountSpellCountersOf(int player);
 extern int Ov002_GetSpellCounterCost(u16 *);
-extern int Ov002_HasDiscardCostCards(int player, int count, int excludedCopy, int useKind1, int useKind7);
+extern int Ov002_HasDiscardCostCards(int player, int count, int excludedCopy, int monstersOnly,
+        int spellsOnly);
 extern int Ov002_HasSendableHandCost(int player, int remaining, int excluded, int check, int kind);
-extern int Ov002_CountHandExceptSource(void *, int);
-extern int Ov002_CanActivateWithDiscardCost(void *effect, int);
-extern int Ov002_CanActivateWithListableOtherHandCard(Ov002Effect *effect, Ov002Effect *);
-extern char data_ov002_022cf178[];
+extern int Ov002_CountHandExceptSource(Ov002Effect *effect, int player);
+extern int Ov002_CanActivateWithDiscardCost(Ov002Effect *effect, Ov002Effect *unusedContext);
+extern int Ov002_CanActivateWithListableOtherHandCard(Ov002Effect *effect, Ov002Effect *unusedContext);
+extern char gOv002_HandCounts[];
 
 /* The previous link must come from the Spell/Trap table on the field. */
 int Ov002_CanActivateSpellTrapResponse(Ov002Effect *effect, Ov002Effect *previous) {
@@ -60,7 +61,7 @@ int Ov002_CanActivateSpellTrapResponse(Ov002Effect *effect, Ov002Effect *previou
         if (Card_GetType(previous->id) != CARD_TYPE_SPELL) {
             return 0;
         }
-        return Ov002_CanActivateWithDiscardCost(effect, (int)previous);
+        return Ov002_CanActivateWithDiscardCost(effect, previous);
     case SEVEN_TOOLS_OF_THE_BANDIT:
         return Card_GetType(previous->id) == CARD_TYPE_TRAP;
     case TRAP_JAMMER:
@@ -83,7 +84,7 @@ int Ov002_CanActivateSpellTrapResponse(Ov002Effect *effect, Ov002Effect *previou
         if (Card_GetType(previous->id) != CARD_TYPE_SPELL) {
             return 0;
         }
-        if (Ov002_CanActivateWithDiscardCost(effect, (int)previous) == 0) {
+        if (Ov002_CanActivateWithDiscardCost(effect, previous) == 0) {
             return 0;
         }
         switch (func_ov002_021b59b0(previous)) {
@@ -227,12 +228,12 @@ int Ov002_CanActivateSpellTrapResponse(Ov002Effect *effect, Ov002Effect *previou
         }
         return Ov002_CanActivateWithListableOtherHandCard(effect, previous);
     case 0x12da:
-        if (func_02031358(previous->id) == 0) {
+        if (Card_IsResponseTargetFor12DA(previous->id) == 0) {
             return 0;
         }
         switch (previous->id) {
         case THE_CHEERFUL_COFFIN:
-            if (*(int *)(data_ov002_022cf178 + ((1 - effect->player) & 1) * 0x868) == 0) {
+            if (*(int *)(gOv002_HandCounts + ((1 - effect->player) & 1) * 0x868) == 0) {
                 return 0;
             }
             break;

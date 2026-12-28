@@ -1,5 +1,5 @@
-extern int SOCLi_ExecCommandPacket(void *self, char *);
+#include <game/sockets.h>
 
-int SOCLi_ExecCommandPacketInSendPipe(int *p, void *packet) {
-    return SOCLi_ExecCommandPacket(*(void **)((char *)p + 0x68), packet);
+int SOCLi_ExecCommandPacketInSendPipe(Socket *socket, CommandPacket *packet) {
+    return SOCLi_ExecCommandPacket(socket->sendPipe, packet);
 }

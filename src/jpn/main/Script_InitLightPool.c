@@ -14,10 +14,10 @@ typedef struct {
 extern void *Task_PostLocked(int size, int alignment, int group);
 extern void Task_InvokeLocked(void *block);
 extern int Script_ResetLights(Entry *o);
-Pool data_0219a804 = { 0 };
+Pool gScriptLightPool = { 0 };
 
 int Script_InitLightPool(int count) {
-    Pool *pool = &data_0219a804;
+    Pool *pool = &gScriptLightPool;
 
     Fill32(0, pool, sizeof(Pool));
     pool->count = count;
@@ -31,7 +31,7 @@ int Script_InitLightPool(int count) {
 }
 
 int Script_FreeLightPool(void) {
-    Pool *pool = &data_0219a804;
+    Pool *pool = &gScriptLightPool;
 
     if (pool->entries != 0) {
         Task_InvokeLocked(pool->entries);
@@ -41,7 +41,7 @@ int Script_FreeLightPool(void) {
 }
 
 Entry *Script_CreateLightSet(const void *value) {
-    Pool *pool = &data_0219a804;
+    Pool *pool = &gScriptLightPool;
     Entry *slot;
     int i;
 

@@ -1,33 +1,35 @@
 #include <nnsys/snd.h>
+#include "game/library_objects.h"
 
-extern char data_021a524c[];
-extern void NNSi_SndFaderUpdate(void *p);
-extern int NNSi_SndFaderIsFinished(void *p);
-extern void SND_SetChannelVolume(void *channels, int volume, int c);
+extern SndCapture gNNSi_SndCaptureState;
+extern void NNSi_SndFaderUpdate(SndFader *fader);
+extern int NNSi_SndFaderIsFinished(SndFader *fader);
+extern void SND_SetChannelVolume(int channels, int volume, int shift);
 
+/* Once a frame, for reverb: moves the volume and stops the capture when the fade out ends. */
 void NNSi_SndCaptureMain(void) {
-    char *d = data_021a524c;
-    char *p;
-    int v;
+    SndCapture *capture = &gNNSi_SndCaptureState;
+    SndFader *fader;
+    int volume;
 
-    if (*(int *)d == 0) {
+    if (capture->active == 0) {
         return;
     }
-    if (*(int *)(d + 4) != 0) {
+    if (capture->type != SND_CAPTURE_REVERB) {
         return;
     }
-    p = d + 0x3c;
-    NNSi_SndFaderUpdate(p);
-    if (*(int *)(d + 0x4c) != 0) {
-        if (NNSi_SndFaderIsFinished(p) != 0) {
+    fader = &capture->fader;
+    NNSi_SndFaderUpdate(fader);
+    if (capture->fadingOut != 0) {
+        if (NNSi_SndFaderIsFinished(fader) != 0) {
             NNSi_SndCaptureStop();
             return;
         }
     }
-    v = NNSi_SndFaderGet(p) >> 8;
-    if (v == *(int *)(d + 0x50)) {
+    volume = NNSi_SndFaderGet(fader) >> 8;
+    if (volume == capture->volume) {
         return;
     }
-    SND_SetChannelVolume(*(void **)(d + 0x24), v, 0);
-    *(int *)(d + 0x50) = v;
+    SND_SetChannelVolume(capture->timerChannels, volume, 0);
+    capture->volume = volume;
 }

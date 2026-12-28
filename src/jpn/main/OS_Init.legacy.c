@@ -3,12 +3,12 @@
 #include <nitro/pxi.h>
 
 extern void OS_InitArena(void);
-extern void func_02090a6c(void);
+extern void Os_InitLocks(void);
 extern void OS_InitArenaEx(void);
 extern void OS_InitIrqTable(void);
 extern void OS_SetIrqStackChecker(void);
 extern void OS_InitException(void);
-extern void func_02094b7c(void);
+extern void OS_GiveWramToArm7AndStopDma0(void);
 extern void OS_InitVAlarm(void);
 extern void OSi_InitVramExclusive(void);
 extern void OS_InitThread(void);
@@ -20,12 +20,12 @@ extern void PM_Init(void);
 void OS_Init(void) {
     OS_InitArena();
     PXI_Init();
-    func_02090a6c();
+    Os_InitLocks();
     OS_InitArenaEx();
     OS_InitIrqTable();
     OS_SetIrqStackChecker();
     OS_InitException();
-    func_02094b7c();
+    OS_GiveWramToArm7AndStopDma0();
     OS_InitVAlarm();
     OSi_InitVramExclusive();
     OS_InitThread();

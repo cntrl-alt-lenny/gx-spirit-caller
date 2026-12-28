@@ -1,147 +1,121 @@
-typedef unsigned int u32;
-typedef struct {
-    int x, y, z;
-} Vec;
+#include "../game/script_objects.h"
 
-typedef struct {
-    Vec v;
-    short id;
-    signed char mode;
-    unsigned char flag : 1;
-    unsigned char flags : 7;
-} State;
+enum {
+    EFFECT_FADE_BRIGHTNESS = 0xa0,
+    EFFECT_OPEN_WINDOW,
+    EFFECT_CLOSE_WINDOW,
+    EFFECT_SET_WINDOW,
+    EFFECT_MOVE_WINDOW_START,
+    EFFECT_MOVE_WINDOW_END,
+    EFFECT_SET_WINDOW_INSIDE,
+    EFFECT_SET_WINDOW_OUTSIDE,
+    EFFECT_FADE_BLEND,
+    EFFECT_SET_BLEND_PLANES,
+    EFFECT_SET_BLEND_TYPE
+};
 
-typedef struct {
-    u32 a, b, c;
-} Entry;
+/* The value of an operand, read as the current command says. */
+#define OPERAND(half) \
+    ScriptObject_ReadOperand(&effect->state, OPERAND_MODE(*effect->state.pc), (u16)(half))
 
-typedef struct Obj0202ab64 Obj0202ab64;
-typedef struct Obj0202aba0 Obj0202aba0;
-typedef struct {
-    char pad[0xdc];
-    short mode;
-    unsigned short x, y;
-} Acec;
+int Script_UpdateEffect(ScriptEffect *effect) {
+    u32 *start = effect->state.pc;
+    int stop = 0;
 
-typedef struct {
-    u32 *pc;
-    int count;
-    char pad[0x60];
-    Vec v0, v1, v2, v3;
-    State s0, s1, s2, s3;
-    int mode;
-    short dc, de, e0, e2, e4, e6, e8;
-    unsigned short active : 1;
-    unsigned short rest : 15;
-} Obj;
-
-extern int ScriptObject_RunCommand(Obj *object);
-extern int ScriptObject_ReadOperand(void *object, int mode, int operand);
-extern int Script_RunMotionCommand(Entry **script, State *state, Vec *out);
-extern int Script_UpdateMotion(char *base, State *state, Vec *out);
-extern int Script_EnableWindowEffect(Obj0202ab64 *self);
-extern int Script_DisableWindowEffect(Obj0202aba0 *self);
-extern int Script_SetWindowMasks(Acec *object);
-
-int Script_UpdateEffect(Obj *o) {
-    u32 *start = o->pc;
-    int done = 0;
-    while (!done && !ScriptObject_RunCommand(o)) {
-        switch (*o->pc >> 24) {
-        case 0xa0:
-            o->mode = 1;
-            if (Script_RunMotionCommand((Entry **)&o->pc, &o->s0, &o->v0)) {
-                done = 1;
+    while (!stop && !ScriptObject_RunCommand(&effect->state)) {
+        switch (COMMAND(*effect->state.pc)) {
+        case EFFECT_FADE_BRIGHTNESS:
+            effect->mode = SCRIPT_EFFECT_BRIGHTNESS;
+            if (Script_RunMotionCommand(&effect->state, &effect->brightnessMotion,
+                &effect->brightness)) {
+                stop = 1;
             }
             break;
-        case 0xa1:
-            o->dc = ScriptObject_ReadOperand(o, (*o->pc >> 16) & 255, (unsigned short) * o->pc);
-            Script_EnableWindowEffect((Obj0202ab64 *)o);
-            o->pc++;
+        case EFFECT_OPEN_WINDOW:
+            effect->window = OPERAND(*effect->state.pc);
+            Script_EnableWindowEffect(effect);
+            effect->state.pc++;
             break;
-        case 0xa2:
-            Script_DisableWindowEffect((Obj0202aba0 *)o);
-            o->pc++;
+        case EFFECT_CLOSE_WINDOW:
+            Script_DisableWindowEffect(effect);
+            effect->state.pc++;
             break;
-            case 0xa3: {
-                Vec *v1 = &o->v1;
-                Vec *v2 = &o->v2;
+        case EFFECT_SET_WINDOW: {
+            ScriptVec *windowStart = &effect->windowStart;
+            ScriptVec *windowEnd = &effect->windowEnd;
 
-                v1->x = (short)ScriptObject_ReadOperand(o, (*o->pc >> 16) & 255,
-                    (unsigned short)o->pc[1]) << 4;
-                v1->y = (short)ScriptObject_ReadOperand(o, (*o->pc >> 16) & 255,
-                    (unsigned short)(o->pc[1] >> 16)) << 4;
-                o->s1.v = *v1;
-                v2->x = (short)ScriptObject_ReadOperand(o, (*o->pc >> 16) & 255,
-                    (unsigned short)o->pc[2]) << 4;
-                v2->y = (short)ScriptObject_ReadOperand(o, (*o->pc >> 16) & 255,
-                    (unsigned short)(o->pc[2] >> 16)) << 4;
-                o->s2.v = *v2;
-                o->pc += 3;
-                break;
-            }
-        case 0xa4:
-            if (Script_RunMotionCommand((Entry **)&o->pc, &o->s1, &o->v1)) {
-                done = 1;
-            }
-            break;
-        case 0xa5:
-            if (Script_RunMotionCommand((Entry **)&o->pc, &o->s2, &o->v2)) {
-                done = 1;
-            }
-            break;
-        case 0xa6:
-            o->de = ScriptObject_ReadOperand(o, (*o->pc >> 16) & 255, (unsigned short) * o->pc);
-            Script_SetWindowMasks((Acec *)o);
-            o->pc++;
-            break;
-        case 0xa7:
-            o->e0 = ScriptObject_ReadOperand(o, (*o->pc >> 16) & 255, (unsigned short) * o->pc);
-            Script_SetWindowMasks((Acec *)o);
-            o->pc++;
-            break;
-        case 0xa8:
-            o->mode = 3;
-            if (Script_RunMotionCommand((Entry **)&o->pc, &o->s3, &o->v3)) {
-                done = 1;
-            }
-            break;
-            case 0xa9: {
-                int a, b, c;
-
-                a = ScriptObject_ReadOperand(o, (*o->pc >> 16) & 255, (unsigned short) * o->pc);
-                b = ScriptObject_ReadOperand(o, (*o->pc >> 16) & 255, (unsigned short)o->pc[1]);
-                c = ScriptObject_ReadOperand(o, (*o->pc >> 16) & 255, (unsigned short)(o->pc[1] >>
-                    16));
-                o->e2 = a;
-                o->e4 = b;
-                o->e6 = c;
-                o->pc += 2;
-                break;
-            }
-        case 0xaa:
-            o->e8 = ScriptObject_ReadOperand(o, (*o->pc >> 16) & 255, (unsigned short) * o->pc);
-            o->pc++;
+            windowStart->x = (short)OPERAND(effect->state.pc[1]) << 4;
+            windowStart->y = (short)OPERAND(effect->state.pc[1] >> 16) << 4;
+            effect->windowStartMotion.from = *windowStart;
+            windowEnd->x = (short)OPERAND(effect->state.pc[2]) << 4;
+            windowEnd->y = (short)OPERAND(effect->state.pc[2] >> 16) << 4;
+            effect->windowEndMotion.from = *windowEnd;
+            effect->state.pc += 3;
             break;
         }
-        if (o->pc != start) {
-            o->count = 0;
+        case EFFECT_MOVE_WINDOW_START:
+            if (Script_RunMotionCommand(&effect->state, &effect->windowStartMotion,
+                &effect->windowStart)) {
+                stop = 1;
+            }
+            break;
+        case EFFECT_MOVE_WINDOW_END:
+            if (Script_RunMotionCommand(&effect->state, &effect->windowEndMotion,
+                &effect->windowEnd)) {
+                stop = 1;
+            }
+            break;
+        case EFFECT_SET_WINDOW_INSIDE:
+            effect->windowInside = OPERAND(*effect->state.pc);
+            Script_SetWindowMasks(effect);
+            effect->state.pc++;
+            break;
+        case EFFECT_SET_WINDOW_OUTSIDE:
+            effect->windowOutside = OPERAND(*effect->state.pc);
+            Script_SetWindowMasks(effect);
+            effect->state.pc++;
+            break;
+        case EFFECT_FADE_BLEND:
+            effect->mode = SCRIPT_EFFECT_BLEND;
+            if (Script_RunMotionCommand(&effect->state, &effect->blendMotion, &effect->blend)) {
+                stop = 1;
+            }
+            break;
+        case EFFECT_SET_BLEND_PLANES: {
+            int engine, first, second;
+
+            engine = OPERAND(*effect->state.pc);
+            first = OPERAND(effect->state.pc[1]);
+            second = OPERAND(effect->state.pc[1] >> 16);
+            effect->engine = engine;
+            effect->blendFirst = first;
+            effect->blendSecond = second;
+            effect->state.pc += 2;
+            break;
+        }
+        case EFFECT_SET_BLEND_TYPE:
+            effect->blendType = OPERAND(*effect->state.pc);
+            effect->state.pc++;
+            break;
+        }
+        if (effect->state.pc != start) {
+            effect->state.timer = 0;
         }
     }
-    if (o->active) {
-        if (o->s0.flag) {
-            Script_UpdateMotion((char *)o, &o->s0, &o->v0);
+    if (effect->active) {
+        if (effect->brightnessMotion.active) {
+            Script_UpdateMotion(&effect->state, &effect->brightnessMotion, &effect->brightness);
         }
-        if (o->s1.flag) {
-            Script_UpdateMotion((char *)o, &o->s1, &o->v1);
+        if (effect->windowStartMotion.active) {
+            Script_UpdateMotion(&effect->state, &effect->windowStartMotion, &effect->windowStart);
         }
-        if (o->s2.flag) {
-            Script_UpdateMotion((char *)o, &o->s2, &o->v2);
+        if (effect->windowEndMotion.active) {
+            Script_UpdateMotion(&effect->state, &effect->windowEndMotion, &effect->windowEnd);
         }
-        if (o->s3.flag) {
-            Script_UpdateMotion((char *)o, &o->s3, &o->v3);
+        if (effect->blendMotion.active) {
+            Script_UpdateMotion(&effect->state, &effect->blendMotion, &effect->blend);
         }
     }
-    o->count++;
+    effect->state.timer++;
     return 1;
 }

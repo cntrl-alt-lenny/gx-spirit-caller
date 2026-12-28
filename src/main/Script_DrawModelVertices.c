@@ -41,9 +41,9 @@ typedef struct {
     short start, end, value, pad32, counter;
 } State;
 
-extern State data_0219a8ec;
+extern State gScriptModelPool;
 extern short gSinCosTable[];
-extern int data_020c68cc[];
+extern int gTextureSizeTexels[];
 extern int Script_GetBillboardMatrix(blob48_02023244_t *dst);
 extern void MTX_RotX33_(S0208b190 *p, int b, int a);
 extern void MTX_RotY33_(S0208b190 *p, int b, int a);
@@ -58,7 +58,7 @@ int Script_DrawModelVertices(Obj *o) {
 
     UV *uv = o->uv;
     int poly = 0;
-    State *state = &data_0219a8ec;
+    State *state = &gScriptModelPool;
     int a, i, j, k, n;
 
     *(volatile int *)0x04000444 = 0;
@@ -160,8 +160,8 @@ int Script_DrawModelVertices(Obj *o) {
                     for (j = 0; j < 4; j++) {
                         n = j + k;
                         if (o->texture && o->uv) {
-                            short u = (short)((data_020c68cc[o->us] * uv[n].u) >> 8);
-                            short t = (short)((data_020c68cc[o->vs] * uv[n].v) >> 8);
+                            short u = (short)((gTextureSizeTexels[o->us] * uv[n].u) >> 8);
+                            short t = (short)((gTextureSizeTexels[o->vs] * uv[n].v) >> 8);
 
                             *(volatile int *)0x04000488 = (unsigned short)u | ((unsigned short)t <<
                                 16);

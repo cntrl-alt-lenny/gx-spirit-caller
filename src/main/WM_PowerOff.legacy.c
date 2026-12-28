@@ -1,7 +1,7 @@
 #include <nitro/wm.h>
 
 extern void WMi_SetCallbackTable(int index, int callback);
-extern int WMi_SendCommand(int command, int count);
+extern int WMi_SendCommand(int command, unsigned short count, ...);
 
 int WM_PowerOff(int callback) {
     int r = WMi_CheckStateEx(1, 2);

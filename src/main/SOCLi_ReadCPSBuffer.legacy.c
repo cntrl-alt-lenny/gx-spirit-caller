@@ -1,31 +1,27 @@
-/* SOCLi_ReadCPSBuffer: resolve p0's root (+0x64) -> obj (+0xc4) / base (+0xf8),
- * compute delta = obj->+0x44 - base. Negative delta reports -1 and bails;
- * otherwise report obj's +0xa/+0x18/+0x1c fields plus delta, and when
- * delta is nonzero OR obj->+0x8==4, return obj->+0x40 + base. */
-int SOCLi_ReadCPSBuffer(void *p0, int *out_delta, unsigned short *out_a, unsigned short *out_18,
-    int *out_1c) {
-    void *root = *(void **)((char *)p0 + 0x64);
-    void *obj = *(void **)((char *)root + 0xc4);
-    int base = *(int *)((char *)root + 0xf8);
-    int delta = *(int *)((char *)obj + 0x44) - base;
+#include <game/sockets.h>
 
-    if (delta < 0) {
-        goto negative;
+/* Finds the received bytes that have not been read yet and returns their address, also when there
+ * are none but the connection stands (*size 0). Returns 0 when there are none and it does not
+ * (*size 0), or when more bytes count as read than are there (*size -1).
+ * It uses the CpsSocket that the receive thread has registered. */
+int SOCLi_ReadCPSBuffer(Socket *socket, int *size, u16 *localPort, u16 *remotePort,
+                        int *remoteAddress) {
+    RecvPipe *recvPipe = socket->recvPipe;
+    CpsSocket *cps = recvPipe->pipe.thread.socket;
+    int consumed = recvPipe->consumed;
+    int unread = cps->recvLength - consumed;
+
+    if (unread >= 0) {
+        *localPort = cps->localPort;
+        *remotePort = cps->remotePort;
+        *remoteAddress = cps->remoteAddress;
+        *size = unread;
+        if (unread == 0 && cps->state != CPS_STATE_CONNECTED) {
+            return 0;
+        }
+    } else {
+        *size = -1;
+        return 0;
     }
-    *out_a = *(unsigned short *)((char *)obj + 0xa);
-    *out_18 = *(unsigned short *)((char *)obj + 0x18);
-    *out_1c = *(int *)((char *)obj + 0x1c);
-    *out_delta = delta;
-    if (delta != 0) {
-        goto shared;
-    }
-    if (*(unsigned char *)((char *)obj + 0x8) == 4) {
-        goto shared;
-    }
-    return 0;
-negative:
-    *out_delta = -1;
-    return 0;
-shared:
-    return *(int *)((char *)obj + 0x40) + base;
+    return (int)cps->recvBuffer.data + consumed;
 }

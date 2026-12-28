@@ -3,7 +3,7 @@
 
 extern int Ov002_CountSlotMatches(int self, int code);
 extern int Ov002_CountMonsters(int player);
-extern int Ov002_CountInHand(int player, int code);
+extern int Ov002_CountInHand(int player, int cardId);
 extern int Ov002_AiCompareBoards(int player);
 
 int Ov002_AiUsesMindControl(Ov002Effect *effect) {

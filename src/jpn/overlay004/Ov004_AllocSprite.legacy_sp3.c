@@ -24,7 +24,7 @@ UiSprite *Ov004_AllocSprite(int display, int count, int fromStart) {
             cur = next;
         }
         if (cur == &gOv004_Sprites[display].last) {
-            func_02093b08();
+            OS_HaltForever();
         }
     } else {
         for (cur = &gOv004_Sprites[display].last; cur != &gOv004_Sprites[display].first;) {
@@ -40,7 +40,7 @@ UiSprite *Ov004_AllocSprite(int display, int count, int fromStart) {
             cur = prev;
         }
         if (cur == &gOv004_Sprites[display].first) {
-            func_02093b08();
+            OS_HaltForever();
         }
     }
     OS_EnableIrqMask(irq);

@@ -11,7 +11,7 @@ typedef struct {
     int rawHeld;
     u32 held : 1, pressed : 1, released : 1, pending : 1, : 28;
 } TouchState;                       /* 0x2c bytes */
-extern TouchState data_02103c94;
+extern TouchState gTouchState;
 
 #define RECENT_PRESSES 0x3fffffff   /* last 30 samples */
 extern u32 Bits_Count(u32 value);

@@ -1,28 +1,24 @@
 #include <nnsys/snd.h>
+#include "game/library_objects.h"
 
-typedef struct {
-    int field_0;
-    int field_4;
-    char pad_8[0x4c - 8];
-    int field_4c;
-} data_021a524c_t;
+extern SndCapture gNNSi_SndCaptureState;
 
-extern data_021a524c_t data_021a524c;
-
+/* Stops reverb, at once when frames is 0, else after a fade out. */
 void NNS_SndCaptureStopReverb(int frames) {
-    data_021a524c_t *p = &data_021a524c;
-    if (p->field_0 == 0) {
-        goto ret1;
+    SndCapture *capture = &gNNSi_SndCaptureState;
+
+    if (capture->active == 0) {
+        goto ret1; /* the two gotos are needed for the match */
     }
-    if (p->field_4 != 0) {
+    if (capture->type != SND_CAPTURE_REVERB) {
         goto ret2;
     }
     if (frames == 0) {
         NNSi_SndCaptureStop();
         return;
     }
-    NNSi_SndFaderSet((char *)p + 0x3c, 0, frames);
-    p->field_4c = 1;
+    NNSi_SndFaderSet(&capture->fader, 0, frames);
+    capture->fadingOut = 1;
     return;
 ret1:
     return;

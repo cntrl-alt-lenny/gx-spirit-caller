@@ -6,6 +6,7 @@
 #include "ov002_field.h"
 #include "ov002_command_ids.h"
 #include "card_ids.h"
+#include "ov002_effect.h"
 
 /* Shared markers can use another card's ID, even if that card is absent. */
 enum {
@@ -22,39 +23,6 @@ enum { QUEUE_PENDING = 0, APPEND_REPLY = 1 };
 enum { SELECT_EVENT_REPLY = 4, SELECT_CHAIN_REPLY = 5, ACTION_ACTIVATE = 3 };
 
 typedef struct {
-    u16 id;
-    union {
-        u16 locationFlags;
-        struct {
-            u16 player : 1;
-            u16 slot : 5;
-            u16 event : 6;
-            u16 category : 2;        /* selects the handler table */
-            u16 swapPlayer : 1;      /* XOR with player for the acting side */
-            u16 startOK : 1;
-        };
-    };
-    union {
-        u16 copyFlags;
-        struct {
-            u16 choiceOK : 1;
-            u16 activationNegated : 1;
-            u16 effectNegated : 1;
-            u16 sendToGrave : 1;
-            u16 unk4 : 1;
-            u16 unk5 : 1;
-            u16 copy : 9;
-            u16 unk15 : 1;
-        };
-    };
-    u16 targetCount : 8;
-    u16 unk7 : 8;
-    u16 targets[5];                 /* further targets use the shared ring at 022ce720 */
-    u16 targetBase;
-    u32 value;                      /* 0x14: event details or effect-specific data */
-} Ov002Effect;                      /* 0x18 bytes, also sent over the link */
-
-typedef struct {
     Ov002Effect pending[MAX_PENDING_EFFECTS];
     Ov002Effect links[MAX_CHAIN_LINKS]; /* 0x300: separately addressed at 022ce588 */
     int count;                      /* 0x480: links remaining */
@@ -65,7 +33,10 @@ typedef struct {
     };
     Ov002Effect *effect;
     u32 pendingCount;
-    char pad494[4];
+    union {
+        char pad494[4];
+        int nextExtraTarget;        /* 0x494: next place to write in extraTargets */
+    };
     u16 extraTargets[128];          /* 0x498 */
     int building;                   /* 0x598 */
     int buildState;
@@ -99,10 +70,10 @@ typedef struct {
     char pad6ac[0x1c];
 } Ov002Chain;                       /* 0x6c8 bytes, cleared by Ov002_ResetDuelState */
 
-extern Ov002Chain data_ov002_022ce288;
-extern Ov002Effect data_ov002_022ce588[];
-#define EFFECTS data_ov002_022ce288
-#define LINKS data_ov002_022ce588
+extern Ov002Chain gOv002_Chain;
+extern Ov002Effect gOv002_ChainLinks[];
+#define EFFECTS gOv002_Chain
+#define LINKS gOv002_ChainLinks
 
 /* This interior label keeps the original references to the second halfword. */
 typedef struct {
@@ -111,10 +82,10 @@ typedef struct {
     u16 : 10;
     u16 pad2[11];
 } Ov002LinkLocation;
-extern Ov002LinkLocation data_ov002_022ce58a[];
+extern Ov002LinkLocation gOv002_Chain_LinkLocations[];
 
-typedef int (*Ov002EffectHandler)(void *effect, int context);
-typedef int (*Ov002SlotTest)(void *effect, int player, int slot);
+typedef int (*Ov002EffectHandler)(Ov002Effect *effect, Ov002Effect *previous);
+typedef int (*Ov002SlotTest)(Ov002Effect *effect, int player, int slot);
 
 typedef struct {
     u32 id;

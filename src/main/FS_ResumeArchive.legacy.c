@@ -1,25 +1,18 @@
 #include <nitro/os_irq.h>
+#include "game/file_system.h"
 
-extern int FSi_NextCommand(void *self);
-extern void FSi_ExecuteAsyncCommand(int self);
-
-typedef struct {
-    char pad[0x1c];
-    unsigned int flags;
-} Device;
-
-int FS_ResumeArchive(Device *self) {
-    int task = 0;
+int FS_ResumeArchive(FSArchive *archive) {
+    FsFile *file = 0;
     int irq = OS_DisableIrq();
-    int locked = (self->flags & 8) ? 1 : 0;
+    int locked = (archive->flags & FS_ARCHIVE_SUSPENDED) ? 1 : 0;
     int unlocked = (locked == 0) ? 1 : 0;
     if (!unlocked) {
-        self->flags &= ~8;
-        task = FSi_NextCommand(self);
+        archive->flags &= ~FS_ARCHIVE_SUSPENDED;
+        file = FSi_NextCommand(archive);
     }
     OS_RestoreIrq(irq);
-    if (task != 0) {
-        FSi_ExecuteAsyncCommand(task);
+    if (file != 0) {
+        FSi_ExecuteAsyncCommand(file);
     }
     return unlocked;
 }

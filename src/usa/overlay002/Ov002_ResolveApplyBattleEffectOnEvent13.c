@@ -8,9 +8,10 @@ struct FuncOv00202221f9cSelf {
     } f2;
 };
 
-extern int Ov002_ResolveApplySelfBattleEffect(struct FuncOv00202221f9cSelf *effect, int arg);
+struct Ov002Effect;
+extern int Ov002_ResolveApplySelfBattleEffect(struct FuncOv00202221f9cSelf *effect, struct Ov002Effect *arg);
 
-int Ov002_ResolveApplyBattleEffectOnEvent13(struct FuncOv00202221f9cSelf *self, int arg) {
+int Ov002_ResolveApplyBattleEffectOnEvent13(struct FuncOv00202221f9cSelf *self, struct Ov002Effect *arg) {
     if (self->f2.tag6 != 0xd) return 0;
     return Ov002_ResolveApplySelfBattleEffect(self, arg);
 }

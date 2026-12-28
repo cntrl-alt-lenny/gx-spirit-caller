@@ -13,30 +13,30 @@ typedef struct {
     unsigned short *out;
 } Result;
 
-extern unsigned short data_021a83cc;
-extern int data_021a83e4[4];
-extern Result data_021a840c[5];
-extern state_021_4clear_t data_021a83f4;
-extern int data_021a83dc;
-extern void PXI_SetFifoRecvCallback(int slot, int value);
-extern void PMi_CommonCallback(int, int word, int error);
+extern unsigned short gPmInitialised;
+extern int gPmiWork[4];
+extern Result gPMi_RegisterReadRequests[5];
+extern state_021_4clear_t gPmiMutex;
+extern int gPmLcdOffFrame;
+extern void PXI_SetFifoRecvCallback(int slot, void (*value)(int, unsigned int, int));
+extern void PMi_CommonCallback(int unused, unsigned int word, int error);
 
 void PM_Init(void) {
     int i;
 
-    if (data_021a83cc != 0) {
+    if (gPmInitialised != 0) {
         return;
     }
-    data_021a83cc = 1;
-    data_021a83e4[0] = 0;
-    data_021a83e4[1] = 0;
+    gPmInitialised = 1;
+    gPmiWork[0] = 0;
+    gPmiWork[1] = 0;
     PXI_Init();
     while (PXI_IsCallbackReady(8, 1) == 0) {
     }
-    PXI_SetFifoRecvCallback(8, (int)PMi_CommonCallback);
+    PXI_SetFifoRecvCallback(8, PMi_CommonCallback);
     for (i = 0; i < 5; i++) {
-        data_021a840c[i].ready = 0;
+        gPMi_RegisterReadRequests[i].ready = 0;
     }
-    OS_InitMutex(&data_021a83f4);
-    data_021a83dc = *(int *)0x027ffc3c;
+    OS_InitMutex(&gPmiMutex);
+    gPmLcdOffFrame = *(int *)0x027ffc3c;
 }

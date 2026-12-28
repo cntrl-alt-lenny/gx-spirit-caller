@@ -1,22 +1,26 @@
-#include "ov002_core.h"
+#include "game/ov002_effects.h"
 
 extern int Ov002_GetEquippedSlot(int player, int slot);
-extern int Ov002_GetSlotLinkKind(int player, int slot, int sourcePlayer, int sourceSlot);
-extern void Ov002_QueueRemoveSlotEffectByPair(int lo2, int hi2, int arg0, int one);
-extern void Ov002_QueueLinkSlots(int flag, int arg0, int arg1, int mode);
+extern void Ov002_QueueRemoveSlotEffectByPair(int player, int slot, int source, int all);
+/* a and b are u16 in the definition; with that the call here does not match. */
+extern void Ov002_QueueLinkSlots(int flag, int a, int b, int mode);
 
-void Ov002_ChangeEquipTarget(int arg0, int arg1) {
-    int lo = arg0 & 0xff;
-    int hi = (arg0 >> 8) & 0xff;
+/* Moves the link of an equip card to another slot and keeps its kind. Both arguments hold the
+ * player in the low byte and the slot in the high byte. */
+void Ov002_ChangeEquipTarget(int equip, int target) {
+    int player = (u8)equip;
+    int slot = (equip >> 8) & 0xff;
     int kind;
-    int result = Ov002_GetEquippedSlot(lo, hi);
-    if (result == 0xffff) {
-        kind = 10;
+    int oldTarget = Ov002_GetEquippedSlot(player, slot);
+
+    if (oldTarget == NO_LINK) {
+        kind = FIRST_ATTACHMENT_KIND;
     } else {
-        int lo2 = result & 0xff;
-        int hi2 = (result >> 8) & 0xff;
-        kind = Ov002_GetSlotLinkKind(lo2, hi2, lo, hi);
-        Ov002_QueueRemoveSlotEffectByPair(lo2, hi2, arg0, 1);
+        int oldPlayer = (u8)oldTarget;
+        int oldSlot = (oldTarget >> 8) & 0xff;
+
+        kind = Ov002_GetSlotLinkKind(oldPlayer, oldSlot, player, slot);
+        Ov002_QueueRemoveSlotEffectByPair(oldPlayer, oldSlot, equip, 1);
     }
-    Ov002_QueueLinkSlots(lo, arg0, arg1, kind);
+    Ov002_QueueLinkSlots(player, equip, target, kind);
 }

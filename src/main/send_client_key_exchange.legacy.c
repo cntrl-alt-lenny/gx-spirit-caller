@@ -1,103 +1,90 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef struct {
-    u8 start[0x455];
-    u8 state;
-    u8 pad[0x3e];
-    u8 modulus[0x100];
-    int size;
-    u8 exponent[8];
-    int exponent_size;
-} Context;
+/* Client: makes the premaster secret, sends it encrypted with the server's RSA public key and adds
+ * the message to the handshake digests. */
+#include "game/cps.h"
 
-typedef struct {
-    u8 pad[0xc];
-    Context *ctx;
-} Conn;
-
-extern void *(*gCpsAlloc)(int);
-extern void (*gCpsFree)(void *);
 extern void set_random(unsigned char *dst, int len);
-extern void func_02094688(const void *src, void *dst, int n);
 extern void CPSi_big_from_char(unsigned short *out, unsigned char *in, int length, int capacity);
 extern int enter_computebound(void);
 extern void exit_computebound(int id);
-extern void CPSi_big_power(u16 *out, u16 *base, u16 *exp, int count, u16 *mod);
-extern int CPSi_TcpWrite2Raw(int first, u32 firstSize, int second, int secondSize,
-        Conn *connection);
-extern void update_digest(char *context, const void *data, int size);
+extern void CPSi_big_power(unsigned short *out, unsigned short *base, unsigned short *exp, int n,
+    unsigned short *mod);
 
-void send_client_key_exchange(Conn *conn) {
-    Context *ctx = conn->ctx;
-    u16 *work;
-    u16 *exp;
-    u16 *mod;
+void send_client_key_exchange(CpsSocket *socket) {
+    CpsSsl *ssl = socket->ssl;
+    u16 *result;
+    u16 *exponent;
+    u16 *modulus;
     int i;
-    u16 *in;
-    int count;
-    int saved;
-    u8 *packet, *dst;
-    u8 *input;
+    u16 *message;
+    int digits;
+    int priority;
+    u8 *packet, *p;
+    u8 *block;
     int size;
 
-    ctx->start[0] = 3;
-    ctx->start[1] = 0;
-    set_random(ctx->start + 2, 0x2e);
-    size = ctx->size;
-    count = (size * 2) / 2;
-    input = gCpsAlloc(size);
-    if (input == 0) {
-        ctx->state = 9;
+    /* The premaster secret: the version, 3.0, then random bytes. */
+    ssl->masterSecret[0] = 3;
+    ssl->masterSecret[1] = 0;
+    set_random(ssl->masterSecret + 2, CPS_SSL_SECRET_SIZE - 2);
+    size = ssl->modulusLength;
+    digits = (size * 2) / 2;
+    block = gCpsAlloc(size);
+    if (block == 0) {
+        ssl->state = CPS_SSL_FAILED;
         return;
     }
-    input[0] = 0;
-    input[1] = 2;
-    set_random(input + 2, size - 0x33);
-    input[size - 0x31] = 0;
-    func_02094688(ctx, input + size - 0x30, 0x30);
-    work = gCpsAlloc(count * 8);
-    if (work == 0) {
-        gCpsFree(input);
-        ctx->state = 9;
+    /* Padded to the size of the modulus: 0, 2, random bytes that are not 0, 0, the secret. */
+    block[0] = 0;
+    block[1] = 2;
+    set_random(block + 2, size - (CPS_SSL_SECRET_SIZE + 3));
+    block[size - (CPS_SSL_SECRET_SIZE + 1)] = 0;
+    func_02094688(ssl->masterSecret, block + size - CPS_SSL_SECRET_SIZE, CPS_SSL_SECRET_SIZE);
+    /* Four long numbers of `digits` 16-bit digits. */
+    result = gCpsAlloc(digits * 8);
+    if (result == 0) {
+        gCpsFree(block);
+        ssl->state = CPS_SSL_FAILED;
         return;
     }
-    in = work + count;
-    exp = in + count;
-    mod = exp + count;
-    CPSi_big_from_char(in, input, size, count);
-    CPSi_big_from_char(exp, ctx->exponent, ctx->exponent_size, count);
-    CPSi_big_from_char(mod, ctx->modulus, size, count);
-    saved = enter_computebound();
-    CPSi_big_power(work, in, exp, count, mod);
-    exit_computebound(saved);
+    message = result + digits;
+    exponent = message + digits;
+    modulus = exponent + digits;
+    CPSi_big_from_char(message, block, size, digits);
+    CPSi_big_from_char(exponent, ssl->exponent, ssl->exponentLength, digits);
+    CPSi_big_from_char(modulus, ssl->modulus, size, digits);
+    priority = enter_computebound();
+    CPSi_big_power(result, message, exponent, digits, modulus);
+    exit_computebound(priority);
     packet = gCpsAlloc(size + 0x49);
     if (packet == 0) {
-        gCpsFree(input);
-        gCpsFree(work);
-        ctx->state = 9;
+        gCpsFree(block);
+        gCpsFree(result);
+        ssl->state = CPS_SSL_FAILED;
         return;
     }
-    packet[0] = 0x16;
+    /* Record header, then handshake header. */
+    packet[0] = SSL_HANDSHAKE;
     packet[1] = 3;
     packet[2] = 0;
-    packet[3] = (size + 4) >> 8;
-    packet[4] = size + 4;
-    packet[5] = 0x10;
+    packet[3] = (size + SSL_HANDSHAKE_HEADER_SIZE) >> 8;
+    packet[4] = size + SSL_HANDSHAKE_HEADER_SIZE;
+    packet[5] = SSL_CLIENT_KEY_EXCHANGE;
     packet[6] = size >> 16;
     packet[7] = size >> 8;
     packet[8] = size;
-    dst = packet + 9;
+    /* The result, most significant byte first. */
+    p = packet + SSL_RECORD_HEADER_SIZE + SSL_HANDSHAKE_HEADER_SIZE;
     if (size & 1) {
-        *dst++ = work[size / 2];
+        *p++ = result[size / 2];
     }
     for (i = size / 2 - 1; i >= 0; i--) {
-        *dst++ = work[i] >> 8;
-        *dst++ = work[i];
+        *p++ = result[i] >> 8;
+        *p++ = result[i];
     }
-    CPSi_TcpWrite2Raw((int)packet, size + 9, 0, 0, conn);
-    update_digest((char *)ctx, packet + 5, size + 4);
+    CPSi_TcpWrite2Raw(packet, size + SSL_RECORD_HEADER_SIZE + SSL_HANDSHAKE_HEADER_SIZE, 0, 0,
+                      socket);
+    update_digest((char *)ssl, packet + SSL_RECORD_HEADER_SIZE, size + SSL_HANDSHAKE_HEADER_SIZE);
     gCpsFree(packet);
-    gCpsFree(work);
-    gCpsFree(input);
+    gCpsFree(result);
+    gCpsFree(block);
 }

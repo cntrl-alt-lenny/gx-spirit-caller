@@ -5,7 +5,8 @@
 
 extern u8 gOv004_StylusFrames;
 
-extern void TP_GetCalibratedPoint(Touch *dst, const Touch *src);
+struct TouchSample;                 /* Touch in game/touch_panel.h */
+extern void TP_GetCalibratedPoint(struct TouchSample *result, const struct TouchSample *raw);
 extern u32 TP_GetLatestIndexInAuto(void);
 
 /* Takes the newest of the last four samples that is a touch, and works out whether the stylus was
@@ -23,7 +24,8 @@ void Ov004_ReadStylus(void) {
                                                               TOUCH_SAMPLES)) {
         if (gOv004_Input->samples[index].touch == 1 && gOv004_Input->samples[index].invalid == 0) {
             held = TRUE;
-            TP_GetCalibratedPoint(&touch, &gOv004_Input->samples[index]);
+            TP_GetCalibratedPoint((struct TouchSample *)&touch,
+                                  (struct TouchSample *)&gOv004_Input->samples[index]);
             Ov004_SetPoint(touch.x, touch.y, &gOv004_Input->point);
             break;
         }

@@ -1,37 +1,24 @@
-#include "ov002_core.h"
+#include "../game/ov002_chain.h"
 
-struct F6View {
-    u16 lo : 8;
-    u16 hi : 8;
-};
+extern int Ov002_IsZoneFreeIncludingBattle(int player, int slot);
 
-extern int Ov002_IsZoneFreeIncludingBattle(int side, int idx);
-
-int Ov002_FitsUnusedOpponentMonsterZone(struct Ov002Self *self, int player, int idx) {
+/* A free monster zone of the other player that is not among the zones chosen so far. */
+int Ov002_FitsUnusedOpponentMonsterZone(Ov002Effect *effect, int player, int slot) {
     int i;
-    int count;
-    unsigned short packed;
 
-    if (player == self->b0)
+    if (player == effect->player) {
         return 0;
-    if (idx > 4)
+    }
+    if (slot > LAST_MONSTER_SLOT) {
         return 0;
-    if (Ov002_IsZoneFreeIncludingBattle(player, idx) == 0)
+    }
+    if (Ov002_IsZoneFreeIncludingBattle(player, slot) == 0) {
         return 0;
-
-    i = 0;
-    count = ((unsigned)(*(unsigned short *)((char *)self + 6) << 16)) >> 24;
-    if (count <= 0)
-        goto ret1;
-
-    packed = (unsigned short)((unsigned char)player | ((unsigned char)idx << 8));
-
-    do {
-        if (packed == ((unsigned short *)self)[i + 4])
+    }
+    for (i = 0; i < effect->unk7; i++) {
+        if ((u16)((u8)player | ((u8)slot << 8)) == effect->targets[i]) {
             return 0;
-        i++;
-    } while (i < count);
-
-ret1:
+        }
+    }
     return 1;
 }

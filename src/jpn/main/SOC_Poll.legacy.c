@@ -1,11 +1,13 @@
+struct Socket;
+
 typedef struct {
-    void *sock;
+    struct Socket *sock;
     short events;
     short revents;
 } poll_0206e5a8_t;
 
-extern int SOCL_GetStatus(void *self);
-extern void OS_Sleep(int delay);
+extern int SOCL_GetStatus(struct Socket *socket);
+extern void OS_Sleep(unsigned int delay);
 
 int SOC_Poll(poll_0206e5a8_t *fds, unsigned int n, long long timeout) {
     int finite = timeout != -1;

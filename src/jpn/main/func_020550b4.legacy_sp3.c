@@ -1,11 +1,16 @@
-extern int func_02054c04(int a0, int a1, int a2, void *dst, int *countPtr);
+extern int Gs_GetSocketOptionStub(int socket, int level, int option, void *value, int *size);
 
-int func_020550b4(int sock) {
-    int val;
-    int len = 4;
+/* The numbers are those of BSD sockets. */
+#define SOL_SOCKET 0xffff
+#define SO_SNDBUF 0x1001
 
-    if (func_02054c04(sock, 0xffff, 0x1001, &val, &len) == -1) {
+/* Asks for the size of the send buffer; see Gs_GetSocketOptionStub: the answer is always 0. */
+int func_020550b4(int socket) {
+    int value;
+    int size = sizeof(value);
+
+    if (Gs_GetSocketOptionStub(socket, SOL_SOCKET, SO_SNDBUF, &value, &size) == -1) {
         return -1;
     }
-    return val;
+    return value;
 }

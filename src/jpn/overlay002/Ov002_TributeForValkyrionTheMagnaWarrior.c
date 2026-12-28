@@ -2,16 +2,16 @@
 #include "../game/ov002_prompt.h"
 
 enum { SCREEN_PICK_TRIBUTE = 0x28 };
-extern int data_ov002_022c84f4[];
+extern int gOv002_ValkyrionTributeCards[];
 /* Interior label at SUMMON.refs. */
-extern u16 data_ov002_022cd22a[];
+extern u16 gOv002_Selection_TributeCopies[];
 
 extern char *Card_GetName(int id);
 extern void Ov002_ShowPrompt(int player, int text);
-extern int Ov002_FindCard(int copy);
+extern unsigned int Ov002_FindCard(unsigned int copy);
 extern void Ov002_TributeHandCard(int player, int index, int flag);
-extern int Ov002_TributeOwnSlots(int, int);
-extern void func_ov002_02259204(int filter);
+extern int Ov002_TributeOwnSlots(int player, int mask);
+extern void func_ov002_02259204(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_FilterValkyrionTheMagnaWarriorTribute(int player, int area, int index);
 extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
@@ -27,25 +27,25 @@ int Ov002_TributeForValkyrionTheMagnaWarrior(void) {
             Ov002_AiPickTarget(
                     SUMMON.player, SUMMON.card, Ov002_FilterValkyrionTheMagnaWarriorTribute);
         } else {
-            Ov002_FormatText(text, 0xd3, Card_GetName(data_ov002_022c84f4[SUMMON.count]));
+            Ov002_FormatText(text, 0xd3, Card_GetName(gOv002_ValkyrionTributeCards[SUMMON.count]));
             Ov002_ShowPrompt(SUMMON.player, (int)text);
-            func_ov002_02259204((int)Ov002_FilterValkyrionTheMagnaWarriorTribute);
+            func_ov002_02259204(Ov002_FilterValkyrionTheMagnaWarriorTribute);
         }
-        data_ov002_022cd238.phase++;
+        gOv002_Summon_Phase.phase++;
         return 0;
     case 1:
         if (Ov002_IsTargetPicked() != 0) {
-            data_ov002_022cd22a[SUMMON.count] = TURN.selectedCopy;
+            gOv002_Selection_TributeCopies[SUMMON.count] = TURN.selectedCopy;
             Ov002_StartScreenCommand(
                     SCREEN_PICK_TRIBUTE, TURN.selectedPlayer, TURN.selectedArea, TURN.selectedCopy);
             if (++SUMMON.count < 3) {
-                data_ov002_022cd238.phase--;
+                gOv002_Summon_Phase.phase--;
                 return 0;
             }
-            data_ov002_022cd238.phase++;
+            gOv002_Summon_Phase.phase++;
             return 0;
         }
-        data_ov002_022cd238.phase--;
+        gOv002_Summon_Phase.phase--;
         return 0;
     case 2: {
         int i;
@@ -60,7 +60,7 @@ int Ov002_TributeForValkyrionTheMagnaWarrior(void) {
             }
         }
         Ov002_TributeOwnSlots(SUMMON.player, tributeMask);
-        data_ov002_022cd238.phase++;
+        gOv002_Summon_Phase.phase++;
         return 0;
     }
     case 3:

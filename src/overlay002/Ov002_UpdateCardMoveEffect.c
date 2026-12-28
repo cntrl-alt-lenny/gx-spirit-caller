@@ -2,14 +2,14 @@
 #include <runtime/stdio.h>
 
 extern char data_ov002_022cd000[];
-extern char data_ov002_022cd07c[];
+extern char gOv002_CardMoveSecondPicturePath[];
 extern int Ov002_GetDuelEffectPosition(Ov002Animation *effects, int player, int area, int index,
-        void *out);
+        Ov002EffectPoint *out);
 
 int Ov002_UpdateCardMoveEffect(Ov002Animation *self) {
     switch (self->step) {
     case 0: {
-        Ov002SpriteEffect *array = data_ov002_022d28fc;
+        Ov002SpriteEffect *array = gOv002_SpriteEffects;
         int flags = (self->from.battlePosition ? 1 : 0) | (self->from.faceUp ? 2 : 0) |
                 (self->from.area == HAND ? 4 : 0) | (self->to.battlePosition ? 16 : 0) |
                 (self->to.faceUp ? 32 : 0) | (self->to.area == HAND ? 64 : 0);
@@ -25,7 +25,7 @@ int Ov002_UpdateCardMoveEffect(Ov002Animation *self) {
         }
         Ov002_StartSpriteEffect(array, 0x49, flags, &self->start, &self->end);
         sprintf(self->extra[0].path, data_ov002_022cd000, self->cardId);
-        sprintf(self->extra[1].path, data_ov002_022cd07c);
+        sprintf(self->extra[1].path, gOv002_CardMoveSecondPicturePath);
         self->step = 1;
         self->timer = 0;
     }

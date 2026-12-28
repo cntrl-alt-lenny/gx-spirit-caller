@@ -3,19 +3,19 @@
 #include <nitro/pm.h>
 
 /* Take the banks away from one use. */
-extern int func_0208cc68(void);
-extern int func_0208cc54(void);
-extern int func_0208cb94(void);
-extern int func_0208cb80(void);
+extern int Vram_DisableBgBanks(void);
+extern int Vram_DisableObjBanks(void);
+extern int Vram_DisableSubBgBanks(void);
+extern int Vram_DisableSubObjBanks(void);
 
 extern void GX_SetBankForClearImage(int banks);
 
 /* Gives the banks back to the uses that Ov004_SaveVideoBanks found. */
 void Ov004_RestoreVideoBanks(void) {
-    func_0208cc68();
-    func_0208cc54();
-    func_0208cb94();
-    func_0208cb80();
+    Vram_DisableBgBanks();
+    Vram_DisableObjBanks();
+    Vram_DisableSubBgBanks();
+    Vram_DisableSubObjBanks();
     Ov004_ClearVideoMemory();
 
     GX_SetBankForBG(gOv004_OldVideoBanks.bg);

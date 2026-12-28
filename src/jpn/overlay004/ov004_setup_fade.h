@@ -9,8 +9,8 @@
 
 /* Colour effect: planes that change, and brightness from -16, black, to 16,
  * white. The second leaves the planes as they are. */
-extern void func_0208e2f4(volatile u16 *reg, int planes, int brightness);
-extern void func_0208e254(volatile u16 *reg, int brightness);
+extern void G2x_SetPlaneBrightness(volatile u16 *reg, int planes, int brightness);
+extern void Blend_UpdateBrightness(volatile u16 *reg, int brightness);
 
 enum {
     UI_FADE_FROM_BLACK,

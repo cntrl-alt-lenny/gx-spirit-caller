@@ -14,7 +14,7 @@ enum { FIRST_LINK_KIND = 6, FIRST_ATTACHMENT_KIND = 10, CAPTURE_LINK = 13 };
 /* Interior labels used for walks that start at the chain head or the node table. */
 extern char data_ov002_022cd4c2[];
 extern char data_ov002_022d0252[];
-extern Ov002Node data_ov002_022d0650[];
+extern Ov002Node gOv002_Duel_EffectNodes[];
 #define SAVED_CHAIN(side) (*(u16 *)(data_ov002_022cd4c2 + SLOT_OFFSET(side)))
 #define COPY_CHAIN(copy) (*(u16 *)(data_ov002_022d0252 + (copy) * (int)sizeof(Ov002CardRecord)))
 

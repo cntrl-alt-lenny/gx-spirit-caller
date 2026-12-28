@@ -1,5 +1,5 @@
 /* DwcLogin_GetUserData: returns `data->p ? data->p->f_1c : 0`.
- * Same shape as func_020469b4 on a different data global, different offset.
+ * Same shape as Dwc_GetSessionState on a different data global, different offset.
  *
  *     ldr r0, .L_02048120
  *     ldr r0, [r0, #0x0]

@@ -6,8 +6,8 @@ typedef unsigned int u32;
 typedef struct { int x, y; } Vec;
 typedef struct { u32 attr; u16 tile; u16 pad; Vec pos; } Sprite;
 extern struct { char pad[0x38]; u32 flags; } gSharedState;
-extern char data_ov002_022d0eb8[];
-extern void func_ov002_021c812c(int side, int index, u16 *out);
+extern char gOv002_BoardOamManager[];
+extern void Ov002_BuildSlotRelations(int side, int index, u16 *out);
 extern void Ov002_GetBoardPosition(Vec *out, void *board, int player, int area, int index);
 
 void Ov002_DrawSlotRelations(Ov002BoardMarkers *self) {
@@ -21,7 +21,7 @@ void Ov002_DrawSlotRelations(Ov002BoardMarkers *self) {
         return;
     }
     if (self->relations[0][0] == 0xffff) {
-        func_ov002_021c812c(self->cursor.player, self->cursor.area,
+        Ov002_BuildSlotRelations(self->cursor.player, self->cursor.area,
                 self->relations[0]);
     }
     row = (char *)self;
@@ -42,7 +42,7 @@ void Ov002_DrawSlotRelations(Ov002BoardMarkers *self) {
                 sprite.attr = (((pos.x - 8) & 0x1ff) << 16) | (((pos.y - 8) & 0xff) | 0x40002000);
                 sprite.tile = (tile / 128) | 0x1400;
                 sprite.pos.y = pos.y;
-                NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8, &sprite, 1);
+                NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &sprite, 1);
             }
         }
         row += sizeof(self->relations[0]);

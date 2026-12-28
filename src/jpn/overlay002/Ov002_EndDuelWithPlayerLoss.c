@@ -1,7 +1,7 @@
 #include "../game/ov002_turn.h"
 
-extern void Ov002_QueueCommand(unsigned short command, unsigned short, unsigned short,
-        unsigned short);
+extern void Ov002_QueueCommand(unsigned short command, unsigned short a, unsigned short b,
+        unsigned short c);
 
 void Ov002_EndDuelWithPlayerLoss(int loser) {
     int winner;

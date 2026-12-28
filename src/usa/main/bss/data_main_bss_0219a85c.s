@@ -5,12 +5,12 @@
         .global gCardData
 gCardData:
         .space 0xc
-        .global data_0219a868
-data_0219a868:
+        .global gTextReadBuffer
+gTextReadBuffer:
         .space 0x400
         .global gCardText
 gCardText:
         .space 0x30
-        .global data_0219ac98
-data_0219ac98:
+        .global gCardTextTextState
+gCardTextTextState:
         .space 0x40

@@ -4,16 +4,16 @@
 typedef void *(*Allocate)(int, int);
 typedef void (*Release)(void *);
 
-typedef struct {
+typedef struct PacketQueue {
     unsigned int head, tail, size;
     unsigned char *buffer;
     Allocate allocate;
     Release release;
 } PacketQueue;
 
-extern PacketQueue *data_0219b2b4;
+extern PacketQueue *gCurrentPacketQueue;
 
-void func_02032344(PacketQueue *obj, Allocate allocate, Release release);
+void PacketQueue_SetAllocator(PacketQueue *obj, Allocate allocate, Release release);
 PacketQueue *PacketQueue_GetCurrent(void);
 void PacketQueue_Create(PacketQueue *queue, Allocate allocate, Release release, int size);
 void PacketQueue_Free(PacketQueue *queue);

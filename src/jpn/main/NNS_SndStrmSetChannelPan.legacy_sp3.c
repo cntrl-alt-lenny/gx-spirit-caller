@@ -1,16 +1,12 @@
-typedef struct {
-    char pad[0x48];
-    int count;
-    unsigned char bytes[1];
-} T_0208822c;
+#include "game/library_objects.h"
 
 extern void SND_SetChannelPan(int channels, int pan);
 
-void NNS_SndStrmSetChannelPan(T_0208822c *stream, int channel, int pan) {
+void NNS_SndStrmSetChannelPan(SndStrm *stream, int channel, int pan) {
     unsigned char shift;
-    if (channel > stream->count - 1) {
+    if (channel > stream->channelCount - 1) {
         return;
     }
-    shift = stream->bytes[channel];
+    shift = stream->channelNo[channel];
     SND_SetChannelPan(1 << shift, pan);
 }

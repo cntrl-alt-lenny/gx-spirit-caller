@@ -12,12 +12,12 @@ typedef struct {
     int state;
 } Data;
 
-extern Data data_ov002_022ce288;
+extern Data gOv002_Chain;
 extern void Ov002_QueueCommand(u16 command, u16 b, u16 c, u16 d);
 extern void Ov002_QueueDeckShuffle(int player);
 
 int Ov002_ResolvePenguinKnight(Obj *self) {
-    switch (data_ov002_022ce288.state) {
+    switch (gOv002_Chain.state) {
     case 0x80:
         return 0x7f;
     case 0x7f:

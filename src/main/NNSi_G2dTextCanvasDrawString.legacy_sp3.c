@@ -1,32 +1,32 @@
-struct Host;
-struct Src {
-    int pad;
-    int (*next)(const char **pos);
-};
-struct Cur {
-    struct Host *host;
-    struct Src *src;
-    int step;
-};
-extern int NNS_G2dCharCanvasDrawChar(void *h, void *o, int x, int a3, int a4, int key);
+#include "game/library_objects.h"
 
-void NNSi_G2dTextCanvasDrawString(struct Cur *cur, int x, int a2, int a3, const char *a4,
-    const char **out) {
-    int step = cur->step;
-    struct Src *src = cur->src;
-    const char *pos = a4;
+/* A G2dFont with the function that reads its strings. */
+typedef struct {
+    G2dFontInfo *info;
+    unsigned short (*getNextChar)(const char **pos); /* gives the next character, steps over it */
+} FontWithReader;
 
-    int (*next)(const char **)= src->next;
-    int c = next(&pos);
-    while (c != 0) {
-        if (c == 10) {
+extern int NNS_G2dCharCanvasDrawChar(void *charCanvas, void *font, int x, int y, int colour,
+    unsigned short key);
+
+/* Draws one line of text. *end is where the next line starts, 0 after the last one. */
+void NNSi_G2dTextCanvasDrawString(G2dTextCanvas *canvas, int x, int y, int colour,
+    const char *text, const char **end) {
+    int hSpace = canvas->hSpace;
+    FontWithReader *font = (FontWithReader *)canvas->font;
+    const char *pos = text;
+
+    unsigned short (*getNextChar)(const char **) = font->getNextChar;
+    unsigned short character = getNextChar(&pos);
+    while (character != 0) {
+        if (character == '\n') {
             break;
         }
-        x += NNS_G2dCharCanvasDrawChar(cur->host, src, x, a2, a3, c);
-        x += step;
-        c = next(&pos);
+        x += NNS_G2dCharCanvasDrawChar(canvas->charCanvas, font, x, y, colour, character);
+        x += hSpace;
+        character = getNextChar(&pos);
     }
-    if (out != 0) {
-        *out = (c == 10) ? pos : 0;
+    if (end != 0) {
+        *end = (character == '\n') ? pos : 0;
     }
 }

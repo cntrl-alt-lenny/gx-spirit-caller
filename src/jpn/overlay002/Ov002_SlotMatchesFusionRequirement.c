@@ -1,9 +1,12 @@
-/* Ov002_SlotMatchesFusionRequirement: for arg0 <= 20, 1 iff Ov002_GetSlotType(arg1, arg2) equals
- * arg0; else hand (arg1, arg2, arg0) to Ov002_SlotMatchesCardId. */
-#include "ov002_core.h"
 extern int Ov002_GetSlotType(int player, int slot);
 extern int Ov002_SlotMatchesCardId(int a, int b, int c);
-int Ov002_SlotMatchesFusionRequirement(int arg0, int arg1, int arg2) {
-    if (arg0 <= 20) return Ov002_GetSlotType(arg1, arg2) == arg0;
-    return Ov002_SlotMatchesCardId(arg1, arg2, arg0);
+
+#define LAST_TYPE_REQUIREMENT 20
+
+/* A requirement up to 20 is a monster type, a larger one the ID of a card. */
+int Ov002_SlotMatchesFusionRequirement(int requirement, int player, int slot) {
+    if (requirement <= LAST_TYPE_REQUIREMENT) {
+        return Ov002_GetSlotType(player, slot) == requirement;
+    }
+    return Ov002_SlotMatchesCardId(player, slot, requirement);
 }

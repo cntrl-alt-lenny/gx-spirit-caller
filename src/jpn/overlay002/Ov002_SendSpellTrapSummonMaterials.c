@@ -3,8 +3,8 @@
 #include "../game/ov002_chain.h"
 
 extern void Ov002_ShowPrompt(int player, int text);
-extern int Ov002_SendSlotsToGrave(int, int);
-extern void func_ov002_02259204(int filter);
+extern int Ov002_SendSlotsToGrave(Ov002Effect *effect, int mask);
+extern void func_ov002_02259204(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_FilterSpellTrapSummonMaterial(int player, int area, int index);
 extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
@@ -18,7 +18,7 @@ int Ov002_SendSpellTrapSummonMaterials(void) {
         if (PLAYER_TYPE[SUMMON.player] == COMPUTER_PLAYER) {
             Ov002_AiPickTarget(SUMMON.player, SUMMON.card, Ov002_FilterSpellTrapSummonMaterial);
         } else {
-            func_ov002_02259204((int)Ov002_FilterSpellTrapSummonMaterial);
+            func_ov002_02259204(Ov002_FilterSpellTrapSummonMaterial);
         }
         SUMMON.phase = 1;
         return 0;
@@ -52,7 +52,7 @@ int Ov002_SendSpellTrapSummonMaterials(void) {
             u16 location = SUMMON.list[i];
             slotMask |= 1 << ((u8)(location >> 8) + ((u8)location << 4));
         }
-        Ov002_SendSlotsToGrave((int)&card, slotMask);
+        Ov002_SendSlotsToGrave(&card, slotMask);
         SUMMON.count = 0;
         SUMMON.phase++;
         return 0;

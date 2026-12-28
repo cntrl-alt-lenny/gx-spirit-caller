@@ -1,6 +1,10 @@
 #include "game/text.h"
 
-/* Test the next character before allowing a line break. */
+/* Shift_JIS opening brackets: they do not end a line. */
+#define SJIS_OPEN_PARENTHESIS 0x8169
+#define SJIS_OPEN_CORNER_BRACKET 0x8175
+
+/* Whether a character may not begin a line. */
 extern int Text_IsForbiddenLineStart(u8 *text);
 
 /* Wrap to the next line, then draw there or stop. A direct break
@@ -8,6 +12,9 @@ extern int Text_IsForbiddenLineStart(u8 *text);
 #define NEW_LINE() x = ctx->margin; y += lineHeight; if (!ctx->oneLine) { goto drawGlyph; } break
 #define SKIP_CHAR(p) do { p += 2; } while (*p == '@')
 
+/* Draws text of one- and two-byte characters, looking some characters ahead before a line
+ * ends. '@' and a digit set the colour, '\t' indents the following lines to here, '\r' ends
+ * the indent. */
 void Text_LayoutMixedWidth(TextState *ctx, char *text, char *tiles, int baseX, int y, int size,
     DrawGlyph draw) {
     int x;
@@ -101,12 +108,12 @@ void Text_LayoutMixedWidth(TextState *ctx, char *text, char *tiles, int baseX, i
                 SKIP_CHAR(scan);
                 if (Text_IsForbiddenLineStart((u8 *)scan)) {
                     NEW_LINE();
-                } else if (code == 0x8169 || code == 0x8175) {
+                } else if (code == SJIS_OPEN_PARENTHESIS || code == SJIS_OPEN_CORNER_BRACKET) {
                     NEW_LINE();
                 }
             } else if (right + size * 3 + rightMargin > ctx->width * 8) {
                 scan = text;
-                if (code == 0x8169 || code == 0x8175) {
+                if (code == SJIS_OPEN_PARENTHESIS || code == SJIS_OPEN_CORNER_BRACKET) {
                     SKIP_CHAR(scan);
                     if (*scan != 0) {
                         SKIP_CHAR(scan);
@@ -125,7 +132,7 @@ void Text_LayoutMixedWidth(TextState *ctx, char *text, char *tiles, int baseX, i
                 }
             } else if (right + size * 4 + rightMargin > ctx->width * 8) {
                 scan = text;
-                if (code == 0x8169 || code == 0x8175) {
+                if (code == SJIS_OPEN_PARENTHESIS || code == SJIS_OPEN_CORNER_BRACKET) {
                     SKIP_CHAR(scan);
                     if (*scan != 0) {
                         SKIP_CHAR(scan);

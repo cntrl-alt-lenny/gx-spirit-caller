@@ -5,8 +5,8 @@ int Ov002_CountInGrave(int side, u32 id)
 {
     int result = 0;
     u32 i;
-    for (i = 0; i < data_ov002_022cf08c.players[side & 1].graveCount; i++) {
-        if (data_ov002_022cf08c.players[side & 1].grave[i].id == id) result++;
+    for (i = 0; i < gOv002_Duel.players[side & 1].graveCount; i++) {
+        if (gOv002_Duel.players[side & 1].grave[i].id == id) result++;
     }
     return result;
 }

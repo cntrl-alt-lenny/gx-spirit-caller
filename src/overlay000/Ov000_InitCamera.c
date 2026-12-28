@@ -1,8 +1,8 @@
 #include "game/ov000_story.h"
 
-/* The field of view is entry 215 of the sines and cosines, about 19 degrees; data_020bf280 is entry
+/* The field of view is entry 215 of the sines and cosines, about 19 degrees; gSinCosTable_From192 is entry
  * 192 of the same table. */
-extern const short data_020bf280[][2];
+extern const short gSinCosTable_From192[][2];
 
 void Ov000_InitCamera(int unk140_4, int unk140_9) {
     Camera *camera;
@@ -13,8 +13,8 @@ void Ov000_InitCamera(int unk140_4, int unk140_9) {
     camera = gOv000_Camera;
     Fill32(0, camera, 4);           /* four bytes only, not the whole camera */
 
-    camera->fovySin = data_020bf280[215 - 192][0];
-    camera->fovyCos = data_020bf280[215 - 192][1];
+    camera->fovySin = gSinCosTable_From192[215 - 192][0];
+    camera->fovyCos = gSinCosTable_From192[215 - 192][1];
     camera->aspect = 0x1555;        /* 4/3 */
     camera->nearClip = FX(1);
     camera->farClip = FX(512);

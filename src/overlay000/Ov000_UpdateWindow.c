@@ -18,7 +18,7 @@ static inline void MoveWindow(int time) {
 }
 
 void Ov000_UpdateWindow(void) {
-    StoryWindow *window = &data_ov000_021c75c4;
+    StoryWindow *window = &gOv000_Story_Window;
     int phase = gOv000_Story.window.phase;
     int time;
 

@@ -86,7 +86,7 @@ int Ov019_InitList(DuelistList *list) {
     }
 
     files = gOv019_PdaSpriteFiles;
-    func_0201e78c();
+    Sprite_DoNothing();
     SpriteSet_Load(&list->sprites.animationBank, &list->sprites.cellBank, list->sprites.sprites, 0,
         0, ENGINE_SUB, &files, 1, EXTENDED_PALETTE_SIZE, list->sprites.files);
     Palette_MakeGradient(colours, 0x2800, 0x76f4);

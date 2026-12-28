@@ -1,20 +1,16 @@
 #include <nitro/os_irq.h>
+#include "game/file_system.h"
 
-typedef struct Node {
-    int key;
-    struct Node *next;
-} Node;
+extern unsigned int FSi_GetPackedName(const char *name, int length);
+extern FSArchive *gFsArchiveList;
 
-extern int FSi_GetPackedName(int, int);
-extern Node *data_021a8308;
-
-Node *FS_FindArchive(int name, int length) {
+FSArchive *FS_FindArchive(const char *name, int length) {
     int key = FSi_GetPackedName(name, length);
     int irqState = OS_DisableIrq();
-    Node *node = data_021a8308;
-    while (node != 0 && node->key != key) {
-        node = node->next;
+    FSArchive *archive = gFsArchiveList;
+    while (archive != 0 && (int)archive->name != key) {
+        archive = archive->next;
     }
     OS_RestoreIrq(irqState);
-    return node;
+    return archive;
 }

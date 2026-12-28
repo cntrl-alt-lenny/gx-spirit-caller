@@ -1,64 +1,53 @@
 #include "game/ov002_banner.h"
+#include "game/scene2d.h"
 
-typedef struct {
-    void *task;
-    int unk4;
-    int unk8;
-    int offset;
-    unsigned short paletteOffset;
-    unsigned short unk12;
-    unsigned short flags;
-    unsigned short unk16;
-    unsigned int bankFlags;
-    unsigned int a : 8;
-    unsigned int b : 8;
-    unsigned char pad[8];
-} Obj;
-extern int GraphicsLoad_Init(Obj *load);
-extern int GraphicsLoad_Run(Obj *load);
-extern void *File_Load(void *path, int alignment, int group);
-extern void Task_Invoke(void *block);
-extern char data_ov002_022cbe40[];
-extern char data_ov002_022cbe58[];
+extern char gOv002_DuelBannerBgPath[];
+extern char gOv002_DuelBannerSpritesPath[];
 
+/* The halfword of layer and useExtendedPalette. */
+#define LAYER_BITS(load) (*(&(load).spriteCount + 1))
+
+/* No banner is shown yet. Loads one file for two background layers and one for the sprites. */
 void Ov002_InitDuelBanners(Ov002Banner *banner) {
-    Obj background;
-    Obj sprites;
-
+    BackgroundLoad first;
+    BackgroundLoad second;
     void *task;
+    unsigned int flags;
+
     banner->mode = BANNER_NONE;
     banner->index = 0;
     banner->step = 0;
-    task = File_Load(data_ov002_022cbe40, 4, 0);
-    GraphicsLoad_Init(&background);
-    background.task = task;
-    background.unk8 = -1;
-    background.offset = -1;
-    background.flags = (background.flags & ~0xf) | 7;
-    background.flags |= 0x10;
-    background.bankFlags = (background.bankFlags & ~0x1c000) | 0x8000;
-    background.paletteOffset = 0x200;
-    GraphicsLoad_Run(&background);
-    GraphicsLoad_Init(&background);
-    background.unk8 = -1;
-    background.offset = -1;
-    background.flags = (background.flags & ~0xf) | 8;
-    background.flags |= 0x10;
-    background.bankFlags = (background.bankFlags & ~0x1c000) | 0xc000;
-    background.task = task;
-    background.paletteOffset = 0x200;
-    GraphicsLoad_Run(&background);
-    Task_Invoke(background.task);
-    task = File_Load(data_ov002_022cbe58, 4, 0);
-    GraphicsLoad_Init(&sprites);
-    unsigned int flags = sprites.flags;
-    sprites.unk8 = -1;
-    sprites.offset = -1;
-    sprites.flags = (flags & ~0xf) | 9;
-    sprites.flags |= 0x10;
-    sprites.bankFlags &= ~0x1c000;
-    sprites.task = task;
-    sprites.paletteOffset = 0xe00;
-    GraphicsLoad_Run(&sprites);
-    Task_Invoke(sprites.task);
+    task = File_Load(gOv002_DuelBannerBgPath, 4, 0);
+    GraphicsLoad_Init(&first);
+    first.file = task;
+    first.map = -1;
+    first.tileOffset = -1;
+    first.layer = LAYER_DB_BG2;
+    first.useExtendedPalette = 1;
+    first.extendedSlot = 2;
+    first.paletteOffset = 0x200;
+    GraphicsLoad_Run(&first);
+    GraphicsLoad_Init(&first);
+    first.map = -1;
+    first.tileOffset = -1;
+    first.layer = LAYER_DB_BG3;
+    first.useExtendedPalette = 1;
+    first.extendedSlot = 3;
+    first.file = task;
+    first.paletteOffset = 0x200;
+    GraphicsLoad_Run(&first);
+    Task_Invoke(first.file);
+    task = File_Load(gOv002_DuelBannerSpritesPath, 4, 0);
+    GraphicsLoad_Init(&second);
+    /* second.layer = LAYER_DB_OBJ, with the read before the other stores as in the original. */
+    flags = LAYER_BITS(second);
+    second.map = -1;
+    second.tileOffset = -1;
+    LAYER_BITS(second) = (flags & ~0xf) | LAYER_DB_OBJ;
+    second.useExtendedPalette = 1;
+    second.extendedSlot = 0;
+    second.file = task;
+    second.paletteOffset = 0xe00;
+    GraphicsLoad_Run(&second);
+    Task_Invoke(second.file);
 }

@@ -2,8 +2,8 @@
 #include "game/ov002_decision_cards.h"
 
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CanChangeBattlePosition(int, int);
-extern int func_ov002_021c031c(int player, int slot);
+extern int Ov002_CanChangeBattlePosition(int player, int slot);
+extern int Ov002_CanAttackDirectlyWithoutBlockers(int player, int slot);
 extern int Ov002_AiChooseSlotPosition(int player, int slot);
 extern int Ov002_AiGetHighestCachedAttackExcept(int player, int exclude, int checkRestrictions);
 
@@ -15,7 +15,7 @@ int Ov002_AiShouldAttemptAttack(int player, int attacker, int target, int checkC
     if (!((DUEL.players[player & 1].slots[attacker].flags >> 6) & 1)) {
         switch (Ov002_GetSlotCardId(player, attacker)) {
         case JIRAI_GUMO:
-            if (!func_ov002_021c031c(player, attacker) || CACHED_ATTACK(player,
+            if (!Ov002_CanAttackDirectlyWithoutBlockers(player, attacker) || CACHED_ATTACK(player,
                     attacker) < DUEL.players[opponent & 1].lifePoints) {
                 if (checkCost && DUEL.players[player & 1].lifePoints > 4000) {
                     return 0;
@@ -105,7 +105,7 @@ int Ov002_AiShouldAttemptAttack(int player, int attacker, int target, int checkC
             }
         }
     } else {
-        Ov002CachedStat *attacks = data_ov002_022cd54c[player];
+        Ov002CachedStat *attacks = gOv002_AiCachedAttacks[player];
         if (attacks[attacker].value >= DUEL.players[opponent & 1].lifePoints) {
             return 1;
         }

@@ -1,35 +1,43 @@
-#include "game/ov002_areas.h"
-#include "game/ov002_duel.h"
-
-struct Card { u16 id; u16 side:1; u16 rest:15; u16 pad:6; u16 number:9; u16 last:1; };
-struct node { char _pad[8]; u16 arr8[5]; u16 f18; };
-struct Slot { u16 side:1; u16 kind:4; u16 number:9; u16 state:2; };
-struct Node { char pad[6]; struct { u16 lo:8; u16 hi:8; } count; struct Slot slots[5]; u16 start; };
+#include "game/ov002_effect_steps.h"
 
 extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_FindFreeSpellZone(int self);
-extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
-extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
-extern void Ov002_QueueMoveCopyToSlot(int sourcePlayer,int area,int copy,int targetPlayer,int slot,
-        int faceUp,int battlePosition);
-extern void func_ov002_021d5d48(int a, int b, int c);
-extern int Ov002_IsUnaffectedBySpell(int a,int b,int c);
-extern int Ov002_CanChangeControl(int self,int idx,int id);
-extern void Ov002_RequestChangeControl(int player,int slot);
-int Ov002_ResolveDarkNecrofear(struct Card *self) {
-    int side, kind, dest;
-    int pair;
-    if (Ov002_FindInGrave(self->side,self->number)<0) return 0;
-    if (Ov002_FindFreeSpellZone(self->side)==-1) return 0;
-    if (Ov002_IsTargetStillThere((struct Node *)self,0,0)) {
-        pair=Ov002_GetTargetSlot((struct node *)self,0);
-        side=(u8)pair;
-        kind=(u8)((u16)pair>>8);
-        if (side!=self->side && data_ov002_022cf16c.players[side&1].slots[kind].card.id!=0 && data_ov002_022cf16c.players[side&1].slots[kind].active!=0) {
-            dest=Ov002_FindFreeSpellZone(self->side);
-            Ov002_QueueMoveCopyToSlot(self->side,GRAVE,self->number,self->side,dest,1,0);
-            func_ov002_021d5d48(self->side,(u16)((u8)self->side|((u8)dest<<8)),(u16)((u8)side|((u8)kind<<8)));
-            if (side!=self->side && Ov002_IsUnaffectedBySpell(side,kind,side!=self->side)==0 && Ov002_CanChangeControl(side,kind,self->id)!=0) Ov002_RequestChangeControl(side,kind);
+extern int Ov002_FindFreeSpellZone(int player);
+extern void Ov002_QueueMoveCopyToSlot(int sourcePlayer, int area, int copy, int targetPlayer,
+        int slot, int faceUp, int battlePosition);
+extern void Ov002_QueueEquipLink(int player, int source, int target);   /* link of kind 10 */
+extern int Ov002_IsUnaffectedBySpell(int player, int slot, int opposing);
+extern int Ov002_CanChangeControl(int player, int slot, int cardId);
+extern void Ov002_RequestChangeControl(int player, int slot);
+
+/* Moves this card from the Graveyard to a back-row zone, links it to the opposing face-up target
+ * and asks for control of that monster if nothing prevents it. */
+int Ov002_ResolveDarkNecrofear(Ov002Effect *effect) {
+    int targetPlayer, targetSlot, zone;
+    int target;
+
+    if (Ov002_FindInGrave(effect->player, effect->copy) < 0) {
+        return 0;
+    }
+    if (Ov002_FindFreeSpellZone(effect->player) == -1) {
+        return 0;
+    }
+    if (Ov002_IsTargetStillThere(effect, 0, 0)) {
+        target = Ov002_GetTargetSlot(effect, 0);
+        targetPlayer = (u8)target;
+        targetSlot = (u8)((u16)target >> 8);
+        if (targetPlayer != effect->player && SLOT(targetPlayer, targetSlot).card.id != 0 &&
+                SLOT(targetPlayer, targetSlot).faceUp != 0) {
+            zone = Ov002_FindFreeSpellZone(effect->player);
+            Ov002_QueueMoveCopyToSlot(effect->player, GRAVE, effect->copy, effect->player, zone, 1,
+                    0);
+            Ov002_QueueEquipLink(effect->player, (u16)((u8)effect->player | ((u8)zone << 8)),
+                    (u16)((u8)targetPlayer | ((u8)targetSlot << 8)));
+            if (targetPlayer != effect->player &&
+                    Ov002_IsUnaffectedBySpell(targetPlayer, targetSlot,
+                            targetPlayer != effect->player) == 0 &&
+                    Ov002_CanChangeControl(targetPlayer, targetSlot, effect->id) != 0) {
+                Ov002_RequestChangeControl(targetPlayer, targetSlot);
+            }
         }
     }
     return 0;

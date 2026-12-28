@@ -8,9 +8,9 @@ void Ov002_ListCardsForUnmarkedDeckParasite(int arg0, int unused1, int unused2) 
     unsigned int i = 0;
     Ov002CardWord *p;
 
-    if (data_ov002_022cf08c.players[arg0 & 1].deckCount <= i)
+    if (gOv002_Duel.players[arg0 & 1].deckCount <= i)
         return;
-    p = data_ov002_022cf08c.players[arg0 & 1].deck;
+    p = gOv002_Duel.players[arg0 & 1].deck;
     do {
         if (p->id == 0x12a1) {
             if (Ov002_SlotHasEffectValue(arg0, PLAYER_EFFECTS, 0x12a1, p->index * 2 + p->player)
@@ -20,5 +20,5 @@ void Ov002_ListCardsForUnmarkedDeckParasite(int arg0, int unused1, int unused2) 
         }
         i++;
         p++;
-    } while (i < data_ov002_022cf08c.players[arg0 & 1].deckCount);
+    } while (i < gOv002_Duel.players[arg0 & 1].deckCount);
 }

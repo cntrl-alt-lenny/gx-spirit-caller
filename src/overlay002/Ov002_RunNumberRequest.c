@@ -1,7 +1,7 @@
 #include "game/ov002_turn.h"
 #include "game/card_ids.h"
 
-extern int data_ov002_022cd524;
+extern int gOv002_AiState;
 enum { REASONING = 0x159a, WALL_OF_REVEALING_LIGHT = 0x1766 };
 
 extern void Ov002_AskForNumber(int text, int secondText, int minimum, int maximum);
@@ -39,7 +39,7 @@ int Ov002_RunNumberRequest(int player, int effectId, int amount) {
             }
             maximum = spendableLP / 1000;
             if (PLAYER_TYPE[player] == COMPUTER_PLAYER) {
-                data_ov002_022cd524 = player;
+                gOv002_AiState = player;
                 aiLimit = (Ov002_AiGetHighestEligibleAttack(1 - player, -1, 0) + 999) / 1000;
                 if (aiLimit <= 3) {
                     aiLimit = 3;

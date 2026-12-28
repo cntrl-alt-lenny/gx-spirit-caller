@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 
-int Ov002_CanActivateWithListableOtherHandCard(Ov002Effect *effect, int unusedContext) {
+int Ov002_CanActivateWithListableOtherHandCard(Ov002Effect *effect, Ov002Effect *unusedContext) {
     u32 i;
 
     if (effect->event != EVENT_USE_SPELL_TRAP_TABLE) {

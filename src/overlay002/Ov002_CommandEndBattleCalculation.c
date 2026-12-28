@@ -2,7 +2,7 @@
 #include "game/card_ids.h"
 
 extern void Ov002_RemoveEffectsByKindAndPair(int index, int pair, int kind, int removeAll);
-extern void func_ov002_021b2ab4(void);
+extern void Ov002_ClearBattleEffects(void);
 
 /* If bit 0 is set, remove kind 1 Hero Spirit effects from both players. */
 void Ov002_CommandEndBattleCalculation(void) {
@@ -11,6 +11,6 @@ void Ov002_CommandEndBattleCalculation(void) {
         Ov002_RemoveEffectsByKindAndPair(DUEL.players[1].slots[PLAYER_EFFECTS].chain, HERO_SPIRIT, 1, 1);
     }
     DUEL.flags &= ~1;
-    func_ov002_021b2ab4();
+    Ov002_ClearBattleEffects();
     COMMAND_QUEUE.active = 0;
 }

@@ -1,7 +1,7 @@
 #include "game/ov002_effect_steps.h"
 
 extern unsigned int Card_GetType(int id);
-extern int Card_GetIcon(u16 id);
+extern unsigned int Card_GetIcon(int id);
 
 int Ov002_CanActivateRespondBySpellTrapIcon(Ov002Effect *effect, Ov002Effect *previous) {
     if (previous == 0) {

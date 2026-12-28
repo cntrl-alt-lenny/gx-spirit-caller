@@ -1,36 +1,26 @@
-/* Ov002_CanActivateDimensionhole: guard on self's 2-bit field (bits12-13 of +2) == 2;
- * call Ov002_FindCard(self->+0x14 >> 3), decompose the result into
- * byte0 (low byte), byte1 (bits8-15 of the low u16) and hi (upper u16).
- * byte1 must be 0xf; then look up cf8f4[bit0(byte0)*0x868 + hi*2] and
- * check its low byte against 0x40. */
-#include "ov002_core.h"
+#include "game/ov002_effect_steps.h"
 
-extern char data_ov002_022cf8f4[];
-extern int Ov002_FindCard(int copy);
+extern u32 Ov002_FindCard(u32 copy);
 
-int Ov002_CanActivateDimensionhole(struct Ov002Self *self) {
-    int field2 = (unsigned)(*(unsigned short *)((char *)self + 2) << 18) >> 30;
-    int result;
-    unsigned short lo, hi;
-    int byte1, byte0, bit0;
-    unsigned short val2;
+/* Only as an off-field trigger. The value holds a copy number from bit 3 up: that copy must be
+ * removed from play, with 0x40 in the low byte of its removed value. */
+int Ov002_CanActivateDimensionhole(Ov002Effect *effect) {
+    u32 location;
+    int player;
+    int area;
+    u16 index;
 
-    if (field2 != 2)
+    if (effect->category != OFF_FIELD_TRIGGER) {
         return 0;
-
-    result = Ov002_FindCard((unsigned int)(*(int *)((char *)self + 0x14)) >> 3);
-    lo = (unsigned short)result;
-    byte1 = (lo >> 8) & 0xff;
-    byte0 = result & 0xff;
-    hi = (unsigned short)((unsigned int)result >> 16);
-    if (byte1 != 0xf)
-        goto fail;
-
-    bit0 = byte0 & 1;
-    val2 = *(unsigned short *)(data_ov002_022cf8f4 + bit0 * 0x868 + hi * 2);
-    if ((val2 & 0xff) == 0x40)
-        return 1;
-
-fail:
+    }
+    location = Ov002_FindCard(effect->value >> 3);
+    player = (u8)location;
+    area = (u8)((u16)location >> 8);
+    index = location >> 16;
+    if (area == REMOVED) {
+        if ((u8)DUEL.players[player & 1].removedValues[index] == 0x40) {
+            return 1;
+        }
+    }
     return 0;
 }

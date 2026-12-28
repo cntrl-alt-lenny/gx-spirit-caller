@@ -5,7 +5,8 @@ typedef struct {
     unsigned int addr;
 } sockaddr_0206ee40_t;
 
-extern int SOCL_Connect(void *socket, unsigned short port, unsigned int address);
+struct Socket;
+extern int SOCL_Connect(struct Socket *socket, unsigned short port, unsigned int address);
 
 int SOC_Connect(void *s, sockaddr_0206ee40_t *sa) {
     unsigned int a = sa->addr;

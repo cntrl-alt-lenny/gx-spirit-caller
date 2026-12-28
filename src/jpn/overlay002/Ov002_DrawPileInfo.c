@@ -1,55 +1,53 @@
+#include "../game/ov002_board.h"
 #include "game/ov002_card_info.h"
+#include "../game/ov002_turn.h"
 #include <nitro/g2.h>
 #include <nitro/mi.h>
 
-typedef struct {
-    unsigned int a,b;
-    unsigned char pad8[0x14];
-    struct { unsigned int low8:8; unsigned int:24; };
-    unsigned char pad20[4];
-    struct { unsigned int:17; unsigned int mid4:4; unsigned int:11; };
-} state_t;
-typedef struct { char pad[0x24]; unsigned int f24; } Arg_02005188;
-extern void Text_InitArea(state_t *text, int width, int height);
-extern void Text_Draw8bppWithPalette(Arg_02005188 *text, char *string, char *tiles, int a3, int a4,
+typedef struct TextState TextState;
+
+enum { FIRST_PILE_TEXT = 0x246 };
+
+extern TextState gTextState;
+extern struct { int unk0; u32 : 3, mode : 2, : 27; } gSave;
+extern void Text_InitArea(TextState *text, int width, int height);
+extern void Text_Draw8bppWithPalette(TextState *text, char *string, char *tiles, int x, int y,
         int size);
 extern char *DialogText_Get(int index);
 extern int Ov002_GetPileCount(int player, int area);
-extern unsigned char gTextState[];
-extern struct { int f0; unsigned int :3; unsigned int mode:2; unsigned int :27; } gSave;
-extern struct { int f0; int localPlayer; } data_ov002_022cd65c;
-typedef struct { unsigned short player:1; unsigned short area:5; unsigned short :10; } Input;
 
-void Ov002_DrawPileInfo(Ov002CardInfo *info, Input *input) {
-    int band;
-    int index;
+/* Show the text of a pile in place of a card name. Modes 2 and 3 use the two lowest rows of the screen.
+ * The negative number in info->name says which pile, with how many cards, is on show. */
+void Ov002_DrawPileInfo(Ov002CardInfo *info, Ov002BoardLocation *location) {
+    int row;
+    int pile;
     int opposing;
     int player, area;
-    unsigned short key;
-    char *base;
-    unsigned short *dest;
+    u16 shown;
+    char *tiles;
+    u16 *map;
     int y, x, tile;
 
-    band = (int)gSave.mode / 2 ? 22 : 0;
-    player = input->player;
-    area = input->area;
-    opposing = (data_ov002_022cd65c.localPlayer ^ 1) == player;
-    index = opposing + (area - 12) * 2;
-    key = (unsigned char)(index + 10) | ((unsigned char)Ov002_GetPileCount(player, area) << 8);
-    if (info->name == -key) {
+    row = (int)gSave.mode / 2 ? 22 : 0;
+    player = location->player;
+    area = location->area;
+    opposing = (DUEL_INFO.localPlayer ^ 1) == player;
+    pile = opposing + (area - EXTRA_DECK) * 2;
+    shown = (u8)(pile + 10) | ((u8)Ov002_GetPileCount(player, area) << 8);
+    if (info->name == -shown) {
         return;
     }
-    info->name = -key;
-    base = Vram_GetBankBaseCD();
-    Text_InitArea((state_t *)gTextState, 62, 2);
-    MIi_CpuClearFast(0, base + 64, 0x1f00);
-    Text_Draw8bppWithPalette((Arg_02005188 *)gTextState, DialogText_Get(index + 0x246), base + 64,
-            1, 3, 12);
-    dest = (unsigned short *)((char *)G2S_GetBG0ScrPtr() + band * 64);
+    info->name = -shown;
+    tiles = Vram_GetBankBaseCD();
+    Text_InitArea(&gTextState, 62, 2);
+    MIi_CpuClearFast(0, tiles + 64, 0x1f00);
+    Text_Draw8bppWithPalette(&gTextState, DialogText_Get(pile + FIRST_PILE_TEXT), tiles + 64, 1, 3,
+            12);
+    map = (u16 *)((char *)G2S_GetBG0ScrPtr() + row * 64);
     tile = 1;
     for (y = 0; y < 2; y++) {
         for (x = 0; x < 32; x++) {
-            *dest++ = tile++;
+            *map++ = tile++;
         }
         tile += 30;
     }

@@ -8,10 +8,11 @@ struct F02226be0Self {
     } f2;
 };
 
-extern int Ov002_ResolveRandomOpponentDiscard(struct F02226be0Self *effect, int arg);
-extern int Ov002_ResolveSpecialSummonFromHand(struct F02226be0Self *effect, int previous);
+struct Ov002Effect;
+extern int Ov002_ResolveRandomOpponentDiscard(struct F02226be0Self *effect, struct Ov002Effect *arg);
+extern int Ov002_ResolveSpecialSummonFromHand(struct F02226be0Self *effect, struct Ov002Effect *previous);
 
-int Ov002_ResolveDiscardOrSummonFromHand(struct F02226be0Self *self, int arg) {
+int Ov002_ResolveDiscardOrSummonFromHand(struct F02226be0Self *self, struct Ov002Effect *arg) {
     if (self->f2.tag6 == 0xf) {
         return Ov002_ResolveRandomOpponentDiscard(self, arg);
     }

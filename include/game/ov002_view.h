@@ -10,12 +10,12 @@ typedef struct {
     int cardText, unkCC, inputState, inputDelay, music, clock;
 } Ov002Scene;
 
-typedef struct {
+typedef struct Ov002CardText {
     void *script;
     u32 pictureOffset, paletteOffset;
 } Ov002CardText;
 
-typedef struct {
+typedef struct Ov002DuelStatus {
     int enabled, visible, unk8, turnPlayer;
     int phase, previousPhase, unk18, playerScale, phaseScale;
     int unk24, unk28;
@@ -36,7 +36,7 @@ enum {
     ARROW_TURN_END = 128, ARROW_MOVE_END = 256
 };
 
-typedef struct {
+typedef struct Ov002BoardView {
     Ov002BoardEntries entries;
     int previewTicks, missedTouch, tick, opponentWait;
     char pad588[8];
@@ -55,7 +55,7 @@ typedef struct {
 
 enum { ACTION_BUTTONS = 3, NO_ACTION_AREA = 31 };
 
-typedef struct {
+typedef struct Ov002ActionMenu {
     u16 active;
     Ov002Selection selection;
     char pad4[0x18];
@@ -63,10 +63,10 @@ typedef struct {
     int unk28, current, changed, unk34, hover, count, pressed, timer;
 } Ov002ActionMenu;              /* 0x48 */
 
-extern Ov002Scene data_ov002_022d0f2c;
-extern Ov002Banner data_ov002_022d1400;
-extern Ov002ActionMenu data_ov002_022d1a9c;
-extern Ov002DuelStatus data_ov002_022d1af8;
-extern Ov002CardText data_ov002_022d1b64;
+extern Ov002Scene gOv002_DuelScene;
+extern Ov002Banner gOv002_DuelBanner;
+extern Ov002ActionMenu gOv002_ActionMenu;
+extern Ov002DuelStatus gOv002_DuelStatus;
+extern Ov002CardText gOv002_CardTextView;
 
 #endif /* GAME_OV002_VIEW_H_ */

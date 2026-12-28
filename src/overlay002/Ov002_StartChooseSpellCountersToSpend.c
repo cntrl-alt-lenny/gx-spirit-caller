@@ -2,10 +2,10 @@
 
 extern int Ov002_GetSpellCounterCost(u16 *);
 extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
-extern void Ov002_StartKind10SlotSelection(int player, int selectionCard, int filter);
-extern int Ov002_IsOwnSpellCounterSource(void *, int side, int idx);
+extern void Ov002_StartKind10SlotSelection(int player, int selectionCard, Ov002SlotTest filter);
+extern int Ov002_IsOwnSpellCounterSource(Ov002Effect *effect, int side, int idx);
 extern int Ov002_IsTargetPicked(void);
-extern void func_ov002_021d91e0(int, int, int);
+extern void func_ov002_021d91e0(int a, int b, int c);
 
 int Ov002_StartChooseSpellCountersToSpend(Ov002Effect *effect) {
     char buf[256];
@@ -21,7 +21,7 @@ int Ov002_StartChooseSpellCountersToSpend(Ov002Effect *effect) {
         EFFECTS.startState++;
         return 0;
     case 1:
-        Ov002_StartKind10SlotSelection(effect->player, effect->id, (int)Ov002_IsOwnSpellCounterSource);
+        Ov002_StartKind10SlotSelection(effect->player, effect->id, Ov002_IsOwnSpellCounterSource);
         EFFECTS.startState++;
         return 0;
     case 2:

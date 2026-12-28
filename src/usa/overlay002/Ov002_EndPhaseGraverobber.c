@@ -6,7 +6,7 @@ extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 extern void Ov002_QueueShowCardEffect(int player, int cardId);
 extern void Ov002_DiscardHandCard(int side, int, int);
-extern int Ov002_SendSlotToGraveByCardId(int, int slot, int, unsigned short);
+extern int Ov002_SendSlotToGraveByCardId(int p, int slot, int q, unsigned short v);
 extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
 
 int Ov002_EndPhaseGraverobber(int turnPlayer) {

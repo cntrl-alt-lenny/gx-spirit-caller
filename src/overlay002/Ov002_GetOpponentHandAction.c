@@ -9,11 +9,12 @@ typedef struct {
     Inner_ov002_02216530 *ptr;
 } Outer_ov002_02216530;
 
-extern Outer_ov002_02216530 data_ov002_022ce288;
+extern Outer_ov002_02216530 gOv002_Chain;
 
-int Ov002_GetOpponentHandAction(int a0, int a1) {
-    if (a0 != data_ov002_022ce288.ptr->bit0) {
-        if (a1 == 0xb) {
+/* A selection filter: any card in the other player's hand may be picked. */
+int Ov002_GetOpponentHandAction(int player, int area, int unusedIndex) {
+    if (player != gOv002_Chain.ptr->bit0) {
+        if (area == 0xb) {
             return 0x800;
         }
     }

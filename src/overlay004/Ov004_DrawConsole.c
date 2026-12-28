@@ -12,7 +12,7 @@ void Ov004_DrawConsole(int index) {
     char path[32];
     BackgroundLoad portrait;
     Sprite sprite;
-    int y, top, frame;
+    int y, top, frame, colour;
     void *file;
 
     if (kind) {
@@ -39,17 +39,17 @@ void Ov004_DrawConsole(int index) {
                 Ov004_LoadConsolesText(slot + 1, (char *)row->name.text, 128);
                 scene->isRowOldGame[slot] = 0;
             }
-            frame = 1;
+            colour = 1;
             if (row->kind == ROW_SELF) {
-                frame = 0;
+                colour = 0;
             }
             if (scene->isRowOldGame[slot]) {
-                frame = 2;
+                colour = 2;
             }
             if (row->kind >= ROW_FIRST_CARD) {
-                frame = 3;
+                colour = 3;
             }
-            Ov004_DrawConsolePanel(index, frame + 4);
+            Ov004_DrawConsolePanel(index, colour + 4);
             if (scene->isRowOldGame[slot]) {
                 if (row->oldGame.language == LANGUAGE_JAPANESE) {
                     OS_SPrintf(path, gOv004_PathChrNTj);

@@ -1,9 +1,9 @@
 extern char *GetSystemWork(void);
-extern char data_020b5a8c[];
+extern char gDuelistParams[];
 
 int Duelist_GetBaseRecipeChance(int duelist) {
     char *entry;
     (void)GetSystemWork();
-    entry = data_020b5a8c + duelist * 7;
+    entry = gDuelistParams + duelist * 7;
     return (signed char)entry[4];
 }

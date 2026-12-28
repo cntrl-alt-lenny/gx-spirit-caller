@@ -20,15 +20,16 @@ typedef struct Ctx {
     u16 f150;
 } Ctx;
 
-extern u16 data_021a8d28;
-extern Ctx *data_021a8d2c;
-extern u8 data_021a8d30[];
-extern u8 data_021a8d50[];
-extern u16 data_021a8dc0[];
-extern void MI_DmaFill32(u32 dmaNo, void *src, int value, u32 size);
-extern void PXI_SetFifoRecvCallback(int slot, void *value);
+extern u16 gWmInitialized;
+extern Ctx *gWmSystemWork;
+extern u8 gWmCommandBufferQueue[];
+extern u8 gWmCommandBufferMessages[];
+extern u16 gWmCommandBuffers[];
+extern void MI_DmaFill32(u32 dmaNo, void *src, u32 value, u32 size);
+extern void PXI_SetFifoRecvCallback(int slot, void (*value)(int, unsigned int, int));
 extern void WmClearFifoRecvFlag(void);
-extern void WmReceiveFifo(int unused, void *msg, int flag);
+typedef union WmEvent WmEvent;
+extern void WmReceiveFifo(int tag, WmEvent *event, int flag);
 
 int WmInitCore(u8 *buf, u32 mode, u32 size) {
     u32 irq;
@@ -37,7 +38,7 @@ int WmInitCore(u8 *buf, u32 mode, u32 size) {
     u16 *p;
 
     irq = OS_DisableIrq();
-    if (data_021a8d28 != 0) {
+    if (gWmInitialized != 0) {
         OS_RestoreIrq(irq);
         return 3;
     }
@@ -60,28 +61,28 @@ int WmInitCore(u8 *buf, u32 mode, u32 size) {
     }
     DC_InvalidateRange(buf, size);
     MI_DmaFill32(mode, buf, 0, size);
-    data_021a8d2c = (Ctx *)buf;
-    data_021a8d2c->p0 = (u32)buf + 0x200;
-    data_021a8d2c->p4 = data_021a8d2c->p0 + 0x300;
-    data_021a8d2c->pC = data_021a8d2c->p4 + 0x800;
-    data_021a8d2c->p10 = data_021a8d2c->pC + 0x100;
+    gWmSystemWork = (Ctx *)buf;
+    gWmSystemWork->p0 = (u32)buf + 0x200;
+    gWmSystemWork->p4 = gWmSystemWork->p0 + 0x300;
+    gWmSystemWork->pC = gWmSystemWork->p4 + 0x800;
+    gWmSystemWork->p10 = gWmSystemWork->pC + 0x100;
     WmClearFifoRecvFlag();
-    data_021a8d2c->f14 = mode;
-    data_021a8d2c->f14C = 0;
-    data_021a8d2c->f150 = 0;
+    gWmSystemWork->f14 = mode;
+    gWmSystemWork->f14C = 0;
+    gWmSystemWork->f150 = 0;
     for (i = 0; i < 16; i++) {
-        data_021a8d2c->tabCC[i] = 0;
-        data_021a8d2c->tab10C[i] = 0;
+        gWmSystemWork->tabCC[i] = 0;
+        gWmSystemWork->tab10C[i] = 0;
     }
-    OS_InitMessageQueue(data_021a8d30, data_021a8d50, 10);
-    for (p = data_021a8dc0, j = 0; j < 10; j++) {
+    OS_InitMessageQueue(gWmCommandBufferQueue, gWmCommandBufferMessages, 10);
+    for (p = gWmCommandBuffers, j = 0; j < 10; j++) {
         *p = 0x8000;
         DC_StoreRange(p, 2);
-        OS_SendMessage(data_021a8d30, p, 1);
+        OS_SendMessage(gWmCommandBufferQueue, p, 1);
         p += 0x80;
     }
-    PXI_SetFifoRecvCallback(10, WmReceiveFifo);
-    data_021a8d28 = 1;
+    PXI_SetFifoRecvCallback(10, (void (*)(int, unsigned int, int))WmReceiveFifo);
+    gWmInitialized = 1;
     OS_RestoreIrq(irq);
     return 0;
 }

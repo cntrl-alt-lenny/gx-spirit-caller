@@ -1,11 +1,7 @@
 #include <nitro/fs_inner.h>
+#include "game/file_system.h"
 
-typedef struct Node {
-    int key;
-    struct Node *next;
-    int pad[5];
-    unsigned flags;
-} Node;
+typedef FSArchive Node;
 
 typedef struct Path {
     Node *node;
@@ -23,32 +19,33 @@ typedef struct Context {
     int value;
 } Context;
 
-extern Node *FS_FindArchive(const unsigned char *name, int length);
-extern Path data_021a830c;
+extern FSArchive *FS_FindArchive(const char *name, int length);
+extern Path gFsCurrentDir;
 
 static inline int has_flag(Node *node) {
     return (node->flags & 2) ? 1 : 0;
 }
 
-int FSi_FindPath(Context *ctx, const unsigned char *name, int a2, int out) {
+int FSi_FindPath(FsFile *file, const unsigned char *name, void *fileId, FsDirPosition *dir) {
+    Context *ctx = (Context *)file;
     Path path;
     int i;
     Node *node;
 
     if (*name == '/' || *name == '\\') {
-        path.node = data_021a830c.node;
+        path.node = gFsCurrentDir.node;
         path.a = 0;
         path.c = 0;
         path.b = 0;
         name++;
     } else {
-        path = data_021a830c;
+        path = gFsCurrentDir;
         for (i = 0; i <= 3; i++) {
             if (name[i] == 0 || name[i] == '/' || name[i] == '\\') {
                 break;
             }
             if (name[i] == ':') {
-                node = FS_FindArchive(name, i);
+                node = FS_FindArchive((const char *)name, i);
                 if (node == 0) {
                     return 0;
                 }
@@ -70,12 +67,12 @@ int FSi_FindPath(Context *ctx, const unsigned char *name, int a2, int out) {
     ctx->node = path.node;
     ctx->name = name;
     ctx->path = path;
-    if (out != 0) {
+    if (dir != 0) {
         ctx->mode = 1;
-        ctx->value = out;
+        ctx->value = (int)dir;
     } else {
         ctx->mode = 0;
-        ctx->value = a2;
+        ctx->value = (int)fileId;
     }
     return FSi_SendCommand(ctx, 4);
 }

@@ -15,21 +15,21 @@ struct Ent {
     u32 rest : 19;
 };
 
-extern s32 data_ov002_022ce1a8[];
+extern s32 gOv002_Chain[];
 
 extern void Ov002_ShowPrompt(s32 player, s32 text);
 extern void Ov002_OpenCardList(s32 player, s32 mode, s32 card, s32 filter);
 extern struct Ent *Ov002_GetChosenListCard(void);
-extern void func_ov002_021e15b4(s32 player, s32 id, s32 all, s32 flag);
+extern void Ov002_SendDeckCardsToGraveOrRemoveById(s32 player, s32 id, s32 all, s32 flag);
 
-s32 func_ov002_02212964(struct Hdr *arg)
+s32 Ov002_ResolveExtraDeckChoiceToGraveOrRemove(struct Hdr *arg)
 {
     if (arg->b2) {
         return 0;
     }
-    switch (data_ov002_022ce1a8[0x5a8 / 4]) {
+    switch (gOv002_Chain[0x5a8 / 4]) {
     case 0x80:
-        if (data_ov002_022cf08c.players[arg->b0 & 1].extraCount == 0) {
+        if (gOv002_Duel.players[arg->b0 & 1].extraCount == 0) {
             return 0;
         }
         Ov002_ShowPrompt(arg->b0, 0x1b);
@@ -40,7 +40,7 @@ s32 func_ov002_02212964(struct Hdr *arg)
     case 0x7e: {
         s32 lo = Ov002_GetChosenListCard()->lo;
         s32 z = 0;
-        func_ov002_021e15b4(arg->b0, lo, z, z);
+        Ov002_SendDeckCardsToGraveOrRemoveById(arg->b0, lo, z, z);
         return 0;
     }
     }

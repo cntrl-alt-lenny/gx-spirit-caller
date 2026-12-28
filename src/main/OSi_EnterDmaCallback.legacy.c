@@ -6,7 +6,7 @@
 void OSi_EnterDmaCallback(int channel, IrqCallback callback, void *arg) {
     unsigned int mask = 1 << (channel + 8);
 
-    data_021a6354[channel].callback = callback;
-    data_021a6354[channel].arg = arg;
-    data_021a6354[channel].enabled = OS_EnableIrqMask(mask) & mask;
+    gOsiDmaTimerCallbacks[channel].callback = callback;
+    gOsiDmaTimerCallbacks[channel].arg = arg;
+    gOsiDmaTimerCallbacks[channel].enabled = OS_EnableIrqMask(mask) & mask;
 }

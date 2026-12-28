@@ -1,97 +1,110 @@
+#include "game/scene2d.h"
 #include "game/ov002_status.h"
-#include <nnsys/g2d.h>
+#include "game/ov002_turn.h"
 
-typedef unsigned int u32;
-typedef unsigned short u16;
-extern char gSharedState[], data_ov002_022d016c[], data_ov002_022d0f7c[];
-extern int data_ov002_022cd73c[];
-extern int func_020a991c(void);
+#define SHAPE_MASK 0xfe00ff00               /* everything but the position */
+#define TILE_MASK 0x3ff
+#define SIZE_MASK 0xc000c000
 
+extern char gOv002_DuelSpriteOamManager[];
+extern int rand(void);
+
+/* Draw both portraits, which shake at the start of some changes of the life points, then the turn
+ * number on its plate, at the side of the player whose turn it is. */
 void Ov002_DrawPortraitsAndTurn(Ov002StatusPanel *status) {
     Ov002StatusSprite sprite, extra;
-    int i, x, tile, pos, cursor, n;
+    int i, x, tile, plateX, digitX, turn;
+    void *manager;
 
-    void *queue;
-    sprite.attr = 0xc0002000;
-    sprite.tile = 0x400;
+    sprite.attr = ATTR01_64X64 | ATTR01_256_COLOURS;
+    sprite.tile = ATTR2_PRIORITY(1);
     for (i = 0; i < 2; i++) {
-        if (i == (data_ov002_022cd73c[1] ^ 1)) {
-            x = (4 - status->slide) * 16 + 0xcf;
+        if (i == (DUEL_INFO.localPlayer ^ 1)) {
+            x = (STATUS_SLIDE_END - status->slide) * 16 + 207;
             tile = 0xa0;
         } else {
-            int enabled;
-            x = 1 - ((4 - status->slide) << 4);
+            int hasMark;
+
+            x = 1 - ((STATUS_SLIDE_END - status->slide) << 4);
             tile = 0x20;
-            enabled = 1;
-            if (*(int *)(gSharedState + 0xb88) != 1 && *(int *)(gSharedState + 0xb88) != 2) {
-                enabled = 0;
+            hasMark = 1;
+            if (gSharedState.duelType != 1 && gSharedState.duelType != 2) {
+                hasMark = 0;
             }
-            if (enabled) {
-                extra.attr = 0x40002001 | ((x & 511) << 16);
+            if (hasMark) {
+                extra.attr = ATTR01_16X16 | ATTR01_256_COLOURS | ATTR01_Y(1) | ATTR01_X(x);
                 extra.tile = 0x19c;
-                NNS_G2dEntryOamManagerOam(data_ov002_022d0f7c, &extra, 1);
+                NNS_G2dEntryOamManagerOam(gOv002_DuelSpriteOamManager, &extra, 1);
             }
         }
-        if (status->changeTimer > 128 && status->change[i] != 0 && (status->changeMode == 1 ||
-                (unsigned int)status->changeMode == 2)) {
-            x += func_020a991c() % 5 - 2;
+        if (status->changeTimer > LIFE_COUNT_START && status->change[i] != 0 &&
+                (status->changeMode == 1 || (u32)status->changeMode == 2)) {
+            x += rand() % 5 - 2;
         }
-        sprite.attr = ((x & 511) << 16) | ((sprite.attr & 0xfe00ff00) | 1);
-        sprite.tile = (sprite.tile & ~0x3ff) | tile;
-        NNS_G2dEntryOamManagerOam(data_ov002_022d0f7c, &sprite, 1);
+        sprite.attr = ATTR01_X(x) | ((sprite.attr & SHAPE_MASK) | ATTR01_Y(1));
+        sprite.tile = (sprite.tile & ~TILE_MASK) | tile;
+        NNS_G2dEntryOamManagerOam(gOv002_DuelSpriteOamManager, &sprite, 1);
     }
     if (status->turnPlayer < 0) {
         return;
     }
-    if ((status->playerScale > 128) ^ (status->turnPlayer == (data_ov002_022cd73c[1] ^ 1))) {
-        int a = status->playerScale - 128;
-        if (a < 0) {
-            a = -a;
+
+    /* While playerScale is above 128 the plate is on the other side. Near 128 it is moved out. */
+    if ((status->playerScale > 128) ^ (status->turnPlayer == (DUEL_INFO.localPlayer ^ 1))) {
+        int distance = status->playerScale - 128;
+
+        if (distance < 0) {
+            distance = -distance;
         }
         {
-            int b = (4 - status->slide) * 16 + 0xce;
-            pos = b + (64 - a / 2);
+            int edge = (STATUS_SLIDE_END - status->slide) * 16 + 206;
+
+            plateX = edge + (64 - distance / 2);
         }
     } else {
-        int a = status->playerScale - 128;
-        if (a < 0) {
-            a = -a;
+        int distance = status->playerScale - 128;
+
+        if (distance < 0) {
+            distance = -distance;
         }
-        pos = -(((4 - status->slide) << 4) + (64 - a / 2));
+        plateX = -(((STATUS_SLIDE_END - status->slide) << 4) + (64 - distance / 2));
     }
-    cursor = pos;
-    n = *(unsigned int *)(data_ov002_022d016c + 0xcf0) + 1;
-    if ((unsigned int)n >= 99) {
-        n = 99;
+
+    digitX = plateX;
+    turn = TURN.turnCount + 1;
+    if ((u32)turn >= 99) {
+        turn = 99;
     }
-    sprite.attr = 0x2000;
-    sprite.tile = 0x400;
-    cursor -= 15;
-    if (n != 0) {
-        queue = data_ov002_022d0f7c;
+    sprite.attr = ATTR01_256_COLOURS;
+    sprite.tile = ATTR2_PRIORITY(1);
+    digitX -= 15;
+    if (turn != 0) {
+        manager = gOv002_DuelSpriteOamManager;
         do {
-            int t = 0x2400 + (n % 10) * 64;
-            sprite.attr = (((cursor + 40) & 511) << 16) | ((sprite.attr & 0xfe00ff00) | 0x2a);
-            sprite.tile = (sprite.tile & ~0x3ff) | (t / 32);
-            NNS_G2dEntryOamManagerOam(queue, &sprite, 1);
-            cursor -= 7;
-            n /= 10;
-        } while (n != 0);
+            int offset = 0x2400 + (turn % 10) * 64;
+
+            sprite.attr = ATTR01_X(digitX + 40) | ((sprite.attr & SHAPE_MASK) | ATTR01_Y(42));
+            sprite.tile = (sprite.tile & ~TILE_MASK) | (offset / TILE_SIZE);
+            NNS_G2dEntryOamManagerOam(manager, &sprite, 1);
+            digitX -= 7;
+            turn /= 10;
+        } while (turn != 0);
     }
-    sprite.attr = (sprite.attr & 0x3fff3fff) | 0xc0004000;
-    sprite.tile = (sprite.tile & ~0xf000) | 0xf000;
-    sprite.attr &= ~0xc00;
-    sprite.attr &= ~0x2000;
-    sprite.tile &= ~0x3ff;
-    sprite.attr = (sprite.attr & 0xfe00ff00) | 0x12 | ((pos & 511) << 16);
-    NNS_G2dEntryOamManagerOam(data_ov002_022d0f7c, &sprite, 1);
-    sprite.attr = (sprite.attr & 0xfe00ff00) | ((pos & 511) << 16);
-    NNS_G2dEntryOamManagerOam(data_ov002_022d0f7c, &sprite, 1);
-    if ((status->playerScale > 128) ^ (status->turnPlayer == data_ov002_022cd73c[1])) {
-        *(u16 *)0x050003fe = 0x7a6e;
-        *(u16 *)0x050003fc = 0x69c9;
+
+    sprite.attr = (sprite.attr & ~SIZE_MASK) | ATTR01_64X32;
+    sprite.tile = (sprite.tile & ~ATTR2_PALETTE_MASK) | ATTR2_PALETTE(15);
+    sprite.attr &= ~ATTR01_MODE_MASK;
+    sprite.attr &= ~ATTR01_256_COLOURS;
+    sprite.tile &= ~TILE_MASK;
+    sprite.attr = (sprite.attr & SHAPE_MASK) | ATTR01_Y(18) | ATTR01_X(plateX);
+    NNS_G2dEntryOamManagerOam(gOv002_DuelSpriteOamManager, &sprite, 1);
+    sprite.attr = (sprite.attr & SHAPE_MASK) | ATTR01_X(plateX);
+    NNS_G2dEntryOamManagerOam(gOv002_DuelSpriteOamManager, &sprite, 1);
+    if ((status->playerScale > 128) ^ (status->turnPlayer == DUEL_INFO.localPlayer)) {
+        OBJ_PALETTE(15)[15] = 0x7a6e;
+        OBJ_PALETTE(15)[14] = 0x69c9;
     } else {
-        *(u16 *)0x050003fe = 0x459e;
-        *(u16 *)0x050003fc = 0x3519;
+        OBJ_PALETTE(15)[15] = 0x459e;
+        OBJ_PALETTE(15)[14] = 0x3519;
     }
 }

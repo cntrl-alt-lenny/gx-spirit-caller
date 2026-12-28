@@ -23,7 +23,7 @@ extern RecipeView gOv006_RecipeView;
 extern SceneStep gOv006_RecipeViewSteps[];
 
 /* gOv006_RecipePagePlace.places: the original also has this address by itself. */
-extern ListPlace data_ov006_0225cb98[2];
+extern ListPlace gOv006_RecipePagePlace_Places[2];
 
 /* From the main menu. */
 int Ov006_RunRecipeViewScene(void) {
@@ -89,7 +89,7 @@ static inline void ResetPlace(void) {
         } else {
             gOv006_RecipePagePlace.places[i].count = OWN_RECIPES;
         }
-        data_ov006_0225cb98[i].scrolls =
+        gOv006_RecipePagePlace_Places[i].scrolls =
             (gOv006_RecipePagePlace.places[i].count > RECIPE_ROWS) ? 1 : 0;
     }
 }

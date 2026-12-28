@@ -8,7 +8,7 @@ int Ov013_InitAcademy(void) {
     Screen_Reset();
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
-    func_0208cc90();
+    GX_DisableBankForLCDC();
     MIi_CpuClearFast(OAM_HIDDEN, MAIN_OAM, OAM_SIZE);
     MIi_CpuClearFast(0, BG_PALETTE(0), PALETTES_SIZE);
     Ov000_InitScreens();
@@ -25,10 +25,10 @@ int Ov013_InitAcademy(void) {
     REG_DISP3DCNT = (REG_DISP3DCNT & ~0x3000) | 0x10;
     REG_DISP3DCNT &= 0xcffb;
     REG_DISP3DCNT = (REG_DISP3DCNT & ~0x3000) | 8;
-    REG_SWAP_BUFFERS = 2;
+    REG_SWAP_BUFFERS = 2;                       /* the depth buffer has W values */
     G3X_SetClearColor(0, 31, 0x7fff, 63, 0);
     REG_VIEWPORT = 0xbfff0000;                  /* 256 x 192 */
-    NNS_FndInitAllocatorForExpHeap(&gOv013_Allocator, data_02104f1c.heap, 4);
+    NNS_FndInitAllocatorForExpHeap(&gOv013_Allocator, gMemoryState.heap, 4);
     NNS_GfdInitFrmTexVramManager(2, 1);
     NNS_GfdInitFrmPlttVramManager(0x10000, 1);
 

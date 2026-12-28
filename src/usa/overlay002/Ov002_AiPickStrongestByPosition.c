@@ -1,7 +1,7 @@
 #include "../game/ov002_ai.h"
 
 extern unsigned int Ov002_Random(unsigned int upperBound);
-extern void Ov002_AiGetMonsterStats(int player, int slot, int stats);
+extern void Ov002_AiGetMonsterStats(int player, int slot, int *stats);
 
 int Ov002_AiPickStrongestByPosition(int player, unsigned int mask, int position) {
     int candidates[FIELD_SLOT + 1];
@@ -32,7 +32,7 @@ int Ov002_AiPickStrongestByPosition(int player, unsigned int mask, int position)
         do {
             slot = candidates[i];
             if (position < 0 || position == row->slots[slot].battlePosition) {
-                Ov002_AiGetMonsterStats(player, slot, (int)stats);
+                Ov002_AiGetMonsterStats(player, slot, stats);
                 score = row->slots[slot].battlePosition != 0 ? stats[AI_STAT_DEFENCE] :
                         stats[AI_STAT_ATTACK];
                 if (bestScore < 0 || score > bestScore) {

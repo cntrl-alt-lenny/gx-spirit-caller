@@ -1,7 +1,7 @@
 #include "../game/ov014_core.h"
 
 /* Loads the sprites of the character: hair, face, clothes and duel disk. The first time each of
- * them is number 1. */
+ * them is number 1; clothes and disk always are, and their paths have that number in them. */
 int Ov014_InitPlayer(CharaMakePlayer *player) {
     char paths[4][PATH_SIZE];
     char *files[4];                 /* a SpriteFiles, filled in a loop */
@@ -24,7 +24,7 @@ int Ov014_InitPlayer(CharaMakePlayer *player) {
     for (int i = 0; i < 4; i++) {
         files[i] = paths[i];
     }
-    func_0201e78c();
+    Sprite_DoNothing();
     SpriteSet_Load(&player->parts[PART_HAIR].animationBank, &player->parts[PART_HAIR].cellBank,
         &player->parts[PART_HAIR].sprite, 0, 0, ENGINE_MAIN, (SpriteFiles *)files, 1,
         EXTENDED_PALETTE_SIZE, player->parts[PART_HAIR].files);
@@ -36,7 +36,7 @@ int Ov014_InitPlayer(CharaMakePlayer *player) {
     for (int i = 0; i < 4; i++) {
         files[i] = paths[i];
     }
-    func_0201e78c();
+    Sprite_DoNothing();
     SpriteSet_Load(&player->parts[PART_FACE].animationBank, &player->parts[PART_FACE].cellBank,
         &player->parts[PART_FACE].sprite, FACE_PICTURE_OFFSET, PART_FACE * EXTENDED_PALETTE_SIZE,
         ENGINE_MAIN, (SpriteFiles *)files, 1, EXTENDED_PALETTE_SIZE,
@@ -50,7 +50,7 @@ int Ov014_InitPlayer(CharaMakePlayer *player) {
     for (int i = 0; i < 4; i++) {
         files[i] = paths[i];
     }
-    func_0201e78c();
+    Sprite_DoNothing();
     SpriteSet_Load(&player->parts[PART_CLOTHES].animationBank, &player->parts[PART_CLOTHES].cellBank,
         &player->parts[PART_CLOTHES].sprite, CLOTHES_PICTURE_OFFSET,
         PART_CLOTHES * EXTENDED_PALETTE_SIZE, ENGINE_MAIN, (SpriteFiles *)files, 1,
@@ -64,7 +64,7 @@ int Ov014_InitPlayer(CharaMakePlayer *player) {
     for (int i = 0; i < 4; i++) {
         files[i] = paths[i];
     }
-    func_0201e78c();
+    Sprite_DoNothing();
     SpriteSet_Load(&player->parts[PART_DISK].animationBank, &player->parts[PART_DISK].cellBank,
         &player->parts[PART_DISK].sprite, DISK_PICTURE_OFFSET, PART_DISK * EXTENDED_PALETTE_SIZE,
         ENGINE_MAIN, (SpriteFiles *)files, 1, EXTENDED_PALETTE_SIZE,

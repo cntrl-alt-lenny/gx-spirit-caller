@@ -1,8 +1,8 @@
 #include "../game/ov002_effects.h"
 
-extern int Ov002_IsCardActiveAt(int player, int slot, int id);
-extern int Ov002_CountFaceUpSlotMatches(int self, int);
-extern int Ov002_DestroySlotByCardId(int, int, int, int);
+extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
+extern int Ov002_CountFaceUpSlotMatches(int player, int cardId);
+extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 
 int Ov002_Destroy1914Without1784(void) {
     int player, slot, pass;

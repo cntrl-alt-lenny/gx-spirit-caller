@@ -1,23 +1,22 @@
-extern int make_ciphertext(void *ctx, void *packet);
-extern int CPSi_TcpWrite2Raw(void *first, int firstSize, int second, int secondSize,
-        void *connection);
+/* Sends the close_notify alert on an established connection and ends the SSL state. */
+#include "../game/cps.h"
 
-void CPSi_SslShutdown(void *conn) {
-    unsigned char *ctx = *(unsigned char **)((char *)conn + 12);
+void CPSi_SslShutdown(CpsSocket *socket) {
+    CpsSsl *ssl = socket->ssl;
 
-    if (ctx[0x455] == 8) {
-        unsigned char message[28];
+    if (ssl->state == CPS_SSL_ESTABLISHED) {
+        u8 message[28];
         int length;
 
-        message[0] = 21;
-        message[1] = 3;
+        message[0] = SSL_ALERT;
+        message[1] = 3; /* version 3.0 */
         message[2] = 0;
-        message[3] = 0;
+        message[3] = 0; /* length 2 */
         message[4] = 2;
-        message[5] = 1;
-        message[6] = 0;
-        length = make_ciphertext(ctx, message);
-        CPSi_TcpWrite2Raw(message, length, 0, 0, conn);
+        message[5] = 1; /* warning */
+        message[6] = 0; /* close_notify */
+        length = make_ciphertext(ssl, message);
+        CPSi_TcpWrite2Raw(message, length, NULL, 0, socket);
     }
-    ctx[0x455] = 0;
+    ssl->state = CPS_SSL_NONE;
 }

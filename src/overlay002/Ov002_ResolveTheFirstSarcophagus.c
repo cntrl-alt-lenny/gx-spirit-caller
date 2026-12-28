@@ -1,83 +1,107 @@
+#include "game/ov002_effect_steps.h"
+#include "game/ov002_battle.h"
 #include "game/ov002_choice_ids.h"
-#include "game/ov002_areas.h"
-#include "game/ov002_duel.h"
 
-typedef struct Card {
- u16 id;
- u16 side:1, slot:5, kind:6, pad2:2, flipped:1, pad3:1;
- u16 p4:2, blocked:1, p5:3, value:9, p6:1;
- u16 pad[3]; u16 count;
-} Card;
-struct Entry { u32 id:13, flag:1, pad:8, value:8, tail:2; int rest[4]; };
-struct State { char pad[0x5a8]; int state; int index; };
-
-extern struct State data_ov002_022ce288;
 extern int Ov002_FindFreeSpellZone(int self);
-extern int Ov002_ListCards(int player, int card, int filter);
-extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
-extern int Ov002_GetChosenListArea(void);
-extern int *Ov002_GetChosenListCard(void);
-extern void Ov002_QueueMoveCopyToSlot(int sourcePlayer,int area,int copy,int targetPlayer,int slot,
-        int faceUp,int battlePosition);
-extern int Ov002_SlotHasEffectValue(int side,int slot,int effectId,int value);
-extern void Ov002_QueueShowCardEffect(int player,int cardId);
-extern int Ov002_DealEffectDamage(Card *card,int side,int amount);
+extern void Ov002_QueueMoveCopyToSlot(int sourcePlayer, int area, int copy, int targetPlayer, int slot,
+        int faceUp, int battlePosition);
+extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
+extern void Ov002_QueueShowCardEffect(int player, int cardId);
+extern int Ov002_DealEffectDamage(Ov002Effect *card, int side, int amount);
 extern void Ov002_QueueDeckShuffle(int player);
-extern int Ov002_PlaceDeckCardById(int,int,int);
-extern void Ov002_QueueSetSlotCounter(int player,int slot,int value);
-extern int Ov002_FindFaceUpSpellOrTrap(int arg0,int arg1);
-extern int Ov002_TryTriggerEffect(int trigger,int copy,int value);
-extern void Ov002_QueueSetHandOpen(int player,int open);
-extern void func_ov002_0226b054(int player);
-extern int Ov002_ResolveSummonNamedListChoice(Card *effect,int previous);
-int Ov002_ResolveTheFirstSarcophagus(Card *self, int arg1) {
- int side, slot, kind, card, dest;
- struct Entry *entry;
- if (self->blocked) return 0;
- if (self->kind == 5) {
-  side = self->side;
-  slot = self->slot;
-  kind = data_ov002_022cf16c.players[side & 1].slots[slot].counter;
-  card = 1;
-  dest = Ov002_FindFreeSpellZone(side);
-  if (self->value != data_ov002_022cf16c.players[self->side & 1].slots[self->slot].card.index * 2 + data_ov002_022cf16c.players[self->side & 1].slots[self->slot].card.player) return 0;
-  switch (kind) { case 0: card = 0x17ae; break; case 1: card = 0x17ad; break; }
-  switch (data_ov002_022ce288.state) {
-  case 128:
-   if (Ov002_ListCards(self->side,self->id,card) == 0) {
-    Ov002_ShowPrompt(self->side,MSG_NO_DECK_TARGET); return 0;
-   } else {
-    Ov002_ShowPrompt(side,246); data_ov002_022ce288.index=1; return 127;
-   }
-  case 127:
-   Ov002_OpenCardList(self->side,LIST_CHOOSE_ONE,self->id,card); return 126;
-  case 126:
-   switch (Ov002_GetChosenListArea()) {
-   case 11:
-    entry = (struct Entry *)Ov002_GetChosenListCard();
-    slot = ((struct Entry *)Ov002_GetChosenListCard())->value * 2 + entry->flag;
-    Ov002_QueueMoveCopyToSlot(side,HAND,slot,side,dest,1,0);
-    if (Ov002_SlotHasEffectValue(side,PLAYER_EFFECTS,0x1379,slot) != 0) {
-     Ov002_QueueShowCardEffect(side,0x1379); Ov002_DealEffectDamage(self,side,2000);
+extern int Ov002_PlaceDeckCardById(int player, int cardId, int slot);
+extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
+extern int Ov002_FindFaceUpSpellOrTrap(int player, int cardId);
+extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
+extern void Ov002_QueueSetHandOpen(int player, int open);
+extern void Ov002_RequestShowOtherDeck(int player);
+extern int Ov002_ResolveSummonNamedListChoice(Ov002Effect *effect, Ov002Effect *previous);
+
+/* In event 5 the source places card 0x17ae, on a later use card 0x17ad, from the hand or deck in a
+ * Spell and Trap zone; its slot counter says which is next. Otherwise, with targets[2] set, the
+ * effect resolves as a summon from a list choice. */
+int Ov002_ResolveTheFirstSarcophagus(Ov002Effect *effect, Ov002Effect *previous) {
+    int player, slot, counter, cardId, zone, copy;
+    Ov002CardWord *card;
+
+    if (effect->effectNegated) {
+        return 0;
     }
-    if (data_ov002_022ce288.index != 0) Ov002_QueueDeckShuffle(side);
-    break;
-   case 13:
-    Ov002_PlaceDeckCardById(side,(u16)card,dest); Ov002_QueueDeckShuffle(side); break;
-   }
-   return 120;
-  case 120:
-   if (kind < 2) Ov002_QueueSetSlotCounter(side,slot,kind+1);
-   if (Ov002_FindFaceUpSpellOrTrap(side,0x17ae) >= 0 && Ov002_FindFaceUpSpellOrTrap(side,0x17ad) >= 0) {
-    Ov002_TryTriggerEffect(((side << 31) & 0x80000000) | 0x200000 | ((slot << 16) & 0x1f0000) | self->id,(u16)(data_ov002_022cf16c.players[side & 1].slots[slot].card.index * 2 + data_ov002_022cf16c.players[side & 1].slots[slot].card.player),0);
-   }
-   return 0;
-  case 110: Ov002_QueueSetHandOpen(side,1); return 109;
-  case 109: func_ov002_0226b054(1-side); return 108;
-  case 108: Ov002_QueueSetHandOpen(side,0); return 100;
-  case 100: Ov002_QueueDeckShuffle(side); return 0;
-  }
- } else if (self->count != 0) return Ov002_ResolveSummonNamedListChoice(self,arg1);
- return 0;
+    if (effect->event == 5) {
+        player = effect->player;
+        slot = effect->slot;
+        counter = DUEL.players[player & 1].slots[slot].counter;
+        cardId = 1;
+        zone = Ov002_FindFreeSpellZone(player);
+        if (effect->copy !=
+                DUEL.players[effect->player & 1].slots[effect->slot].card.index * 2 +
+                        DUEL.players[effect->player & 1].slots[effect->slot].card.player) {
+            return 0;
+        }
+        switch (counter) {
+        case 0: cardId = 0x17ae; break;
+        case 1: cardId = 0x17ad; break;
+        }
+        switch (EFFECTS.resolveResult) {
+        case RESOLVE_BEGIN:
+            if (Ov002_ListCards(effect->player, effect->id, cardId) == 0) {
+                Ov002_ShowPrompt(effect->player, MSG_NO_DECK_TARGET);
+                return 0;
+            } else {
+                Ov002_ShowPrompt(player, 246);
+                EFFECTS.targetIndex = 1; /* shuffle even if the card comes from the hand */
+                return 0x7f;
+            }
+        case 0x7f:
+            Ov002_OpenCardList(effect->player, LIST_CHOOSE_ONE, effect->id, cardId);
+            return 0x7e;
+        case 0x7e:
+            switch (Ov002_GetChosenListArea()) {
+            case HAND:
+                card = Ov002_GetChosenListCard();
+                copy = Ov002_GetChosenListCard()->index * 2 + card->player;
+                Ov002_QueueMoveCopyToSlot(player, HAND, copy, player, zone, 1, 0);
+                if (Ov002_SlotHasEffectValue(player, PLAYER_EFFECTS, GRAVEROBBER, copy) != 0) {
+                    Ov002_QueueShowCardEffect(player, GRAVEROBBER);
+                    Ov002_DealEffectDamage(effect, player, 2000);
+                }
+                if (EFFECTS.targetIndex != 0) {
+                    Ov002_QueueDeckShuffle(player);
+                }
+                break;
+            case DECK:
+                Ov002_PlaceDeckCardById(player, (u16)cardId, zone);
+                Ov002_QueueDeckShuffle(player);
+                break;
+            }
+            return 0x78;
+        case 0x78:
+            if (counter < 2) {
+                Ov002_QueueSetSlotCounter(player, slot, counter + 1);
+            }
+            if (Ov002_FindFaceUpSpellOrTrap(player, 0x17ae) >= 0 &&
+                    Ov002_FindFaceUpSpellOrTrap(player, 0x17ad) >= 0) {
+                Ov002_TryTriggerEffect(SLOT_TRIGGER(player, slot, effect->id),
+                        (u16)(DUEL.players[player & 1].slots[slot].card.index * 2 +
+                                DUEL.players[player & 1].slots[slot].card.player),
+                        0);
+            }
+            return 0;
+        case 0x6e:
+            Ov002_QueueSetHandOpen(player, 1);
+            return 0x6d;
+        case 0x6d:
+            Ov002_RequestShowOtherDeck(1 - player);
+            return 0x6c;
+        case 0x6c:
+            Ov002_QueueSetHandOpen(player, 0);
+            return 0x64;
+        case 0x64:
+            Ov002_QueueDeckShuffle(player);
+            return 0;
+        }
+    } else if (effect->targets[2] != 0) {
+        return Ov002_ResolveSummonNamedListChoice(effect, previous);
+    }
+    return 0;
 }

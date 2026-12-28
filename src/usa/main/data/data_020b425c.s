@@ -10,11 +10,11 @@
         .extern exit
         .extern __exit
         .extern nan
-        .extern func_020a6bec
+        .extern Runtime_FlushAllStreams
         .extern Assert_Fail
         .extern __flush_buffer
-        .extern func_020a6d58
-        .extern func_020a7008
+        .extern Runtime_WriteStream
+        .extern Runtime_FlushStream
         .extern mbtowc
         .extern wctomb
         .extern mbstowcs
@@ -32,16 +32,16 @@
         .extern vsnprintf
         .extern snprintf
         .extern sprintf
-        .extern func_020a96c4
+        .extern Runtime_SortArray
         .extern __sformatter
         .extern data_020b4234
         .extern vsscanf
         .extern sscanf
-        .extern func_020aabb8
+        .extern Runtime_RaiseSignal
         .extern __strtold
         .extern data_020b423c
-        .extern func_020ac288
-        .extern func_020ac368
+        .extern Runtime_ParseDouble
+        .extern Runtime_ParseDoubleValue
         .extern __strtoul
         .extern __strtoull
         .extern strtoul
@@ -60,9 +60,9 @@
         .extern vswprintf
         .extern __ieee754_pow
         .extern data_020b4254
-        .extern func_020aff88
-        .extern func_020b0044
-        .extern func_020b0290
+        .extern Runtime_SplitDoubleExponent
+        .extern Runtime_ScaleDoubleByPowerOfTwo
+        .extern Runtime_Power
         .extern __rounddec
         .extern __ull2dec
         .extern __timesdec
@@ -72,11 +72,11 @@
         .extern __num2dec
         .extern __dec2num
         .extern scalbn
-        .extern func_020b4104
-        .extern func_020b4154
+        .extern Runtime_ReadConsole
+        .extern Runtime_WriteConsole
         .extern __call_static_initializers
         .extern __destroy_global_chain
-        .extern func_020b4220
+        .extern Runtime_ExitProcess
 
         .global data_020b425c
 data_020b425c:
@@ -89,15 +89,15 @@ data_020b425c:
         .byte 0x29, 0x01, 0x00, 0x00, 0x00, 0x03, 0x20, 0x00
         .word nan
         .byte 0x19, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-        .word func_020a6bec
+        .word Runtime_FlushAllStreams
         .byte 0x69, 0x00, 0x00, 0x00, 0x00, 0x3f, 0x40, 0x00
         .word Assert_Fail
         .byte 0x3d, 0x00, 0x00, 0x00, 0x00, 0x01, 0x20, 0x00
         .word __flush_buffer
         .byte 0x89, 0x00, 0x00, 0x00, 0x00, 0x03, 0x20, 0x00
-        .word func_020a6d58
+        .word Runtime_WriteStream
         .byte 0xb1, 0x02, 0x00, 0x00, 0x00, 0xff, 0x60, 0x00
-        .word func_020a7008
+        .word Runtime_FlushStream
         .byte 0xe9, 0x00, 0x00, 0x00, 0x00, 0x01, 0x10, 0x00
         .word mbtowc
         .byte 0x1d, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0x00
@@ -132,7 +132,7 @@ data_020b425c:
         .byte 0x29, 0x00, 0x00, 0x00, 0x20, 0x00, 0x30, 0x00
         .word sprintf
         .byte 0x2d, 0x00, 0x00, 0x00, 0x20, 0x00, 0x30, 0x00
-        .word func_020a96c4
+        .word Runtime_SortArray
         .byte 0x65, 0x01, 0x00, 0x00, 0x00, 0xff, 0x70, 0x00
         .word __sformatter
         .byte 0x54, 0x0d, 0x00, 0x00
@@ -141,14 +141,14 @@ data_020b425c:
         .byte 0x55, 0x00, 0x00, 0x00, 0x00, 0x00, 0x20, 0x00
         .word sscanf
         .byte 0x29, 0x00, 0x00, 0x00, 0x20, 0x00, 0x30, 0x00
-        .word func_020aabb8
+        .word Runtime_RaiseSignal
         .byte 0x31, 0x01, 0x00, 0x00, 0x00, 0x03, 0x20, 0x00
         .word __strtold
         .byte 0x4c, 0x12, 0x00, 0x00
         .word data_020b423c
-        .word func_020ac288
+        .word Runtime_ParseDouble
         .byte 0xe1, 0x00, 0x00, 0x00, 0x00, 0x0f, 0x50, 0x00
-        .word func_020ac368
+        .word Runtime_ParseDoubleValue
         .byte 0x11, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
         .word __strtoul
         .byte 0xe9, 0x03, 0x00, 0x00, 0x00, 0xff, 0x60, 0x00
@@ -183,11 +183,11 @@ data_020b425c:
         .word __ieee754_pow
         .byte 0x88, 0x11, 0x00, 0x00
         .word data_020b4254
-        .word func_020aff88
+        .word Runtime_SplitDoubleExponent
         .byte 0xbd, 0x00, 0x00, 0x00, 0x20, 0x01, 0x30, 0x00
-        .word func_020b0044
+        .word Runtime_ScaleDoubleByPowerOfTwo
         .byte 0x4d, 0x02, 0x00, 0x00, 0x20, 0x01, 0x30, 0x00
-        .word func_020b0290
+        .word Runtime_Power
         .byte 0x0d, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
         .word __rounddec
         .byte 0x41, 0x00, 0x00, 0x00, 0x00, 0x03, 0x20, 0x00
@@ -208,15 +208,15 @@ data_020b425c:
         .word data_020b425c
         .word scalbn
         .byte 0x2d, 0x00, 0x00, 0x00, 0x00, 0x01, 0x20, 0x00
-        .word func_020b4104
+        .word Runtime_ReadConsole
         .byte 0x51, 0x00, 0x00, 0x00, 0x00, 0x0f, 0x30, 0x00
-        .word func_020b4154
+        .word Runtime_WriteConsole
         .byte 0x35, 0x00, 0x00, 0x00, 0x00, 0x07, 0x20, 0x00
         .word __call_static_initializers
         .byte 0x2d, 0x00, 0x00, 0x00, 0x00, 0x01, 0x10, 0x00
         .word __destroy_global_chain
         .byte 0x45, 0x00, 0x00, 0x00, 0x00, 0x03, 0x20, 0x00
-        .word func_020b4220
+        .word Runtime_ExitProcess
         .byte 0x0d, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
         .byte 0x10, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00
         .byte 0x08, 0x00, 0x00, 0x00, 0xe0, 0xe0, 0xe0, 0xe0

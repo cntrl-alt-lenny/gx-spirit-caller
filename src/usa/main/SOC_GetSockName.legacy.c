@@ -1,23 +1,23 @@
-extern int SOCL_GetHostID(void);
+#include <game/sockets.h>
 
-int SOC_GetSockName(void *self, unsigned char *out) {
-    unsigned int addr;
+/* The console's own address and the socket's local port; both 0 while there is no address. */
+int SOC_GetSockName(Socket *socket, SocketAddress *out) {
+    unsigned int address;
     int port;
-    int h;
+    int localPort;
 
-    if (self == 0) {
-        return -0x27;
+    if (socket == 0) {
+        return SOCL_ERROR_NOT_OPEN;
     }
-    addr = SOCL_GetHostID();
-    port = self ? *(unsigned short *)((char *)self + 0x74) : 0;
-    if (addr == 0) {
+    address = SOCL_GetHostID();
+    port = socket ? socket->localPort : 0;
+    if (address == 0) {
         port = 0;
     }
-    h = (unsigned short)port;
-    out[0] = 8;
-    out[1] = 2;
-    *(unsigned short *)(out + 2) = ((h >> 8) & 0xff) | ((h << 8) & 0xff00);
-    *(unsigned int *)(out + 4) = ((addr >> 24) & 0xff) | ((addr >> 8) & 0xff00) | ((addr << 8) &
-        0xff0000) | ((addr << 24) & 0xff000000);
+    localPort = (unsigned short)port;
+    out->size = sizeof(SocketAddress);
+    out->family = SOCKET_ADDRESS_FAMILY_INET;
+    out->port = SOC_SWAP16(localPort);
+    out->address = SOC_SWAP32(address);
     return 0;
 }

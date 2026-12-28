@@ -4,6 +4,7 @@ void Ov005_SetTouchCallback(TreeList *list, void (*onTouch)(int id, ScrollBarAre
     list->onTouch = onTouch;
 }
 
-void Ov005_SetScrollCallback(TreeList *list, int (*onScrolled)(void)) {
+struct SoundEntry;
+void Ov005_SetScrollCallback(TreeList *list, struct SoundEntry *(*onScrolled)(void)) {
     list->onScrolled = onScrolled;
 }

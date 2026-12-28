@@ -6,16 +6,16 @@ int Ov004_CheckMatching(WifiTask *task) {
 
     flag = IsDialogOpen();
     if (flag == 0) {
-        if (func_020337ac(func_02032638()) != 0) {
+        if (Wifi_CancelMatch(Wifi_GetSession()) != 0) {
             return 0;
         }
     }
     if (task->isMatching == 0) {
         return 0;
     }
-    flag = (func_02032638()->flags & SESSION_MATCH_ENDED) ? 1 : 0;
+    flag = (Wifi_GetSession()->flags & SESSION_MATCH_ENDED) ? 1 : 0;
     if (flag == 1) {
-        flag = (func_02032638()->flags & SESSION_MATCH_FOUND) ? 1 : 0;
+        flag = (Wifi_GetSession()->flags & SESSION_MATCH_FOUND) ? 1 : 0;
         if (flag == 1) {
             SetState(task, WIFI_EXCHANGE);
             return 1;

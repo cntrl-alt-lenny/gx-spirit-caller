@@ -12,8 +12,8 @@ typedef struct {
     char tail[12];
 } Desc;
 
-extern char data_ov002_022cc77c[], data_ov002_022cc794[], data_ov002_022cc764[];
-extern void *data_ov002_022ca4d0[], *data_ov002_022ca4c8[];
+extern char gOv002_ActionMenuCursorPath[], data_ov002_022cc794[], gOv002_ActionButtonPathFormat[];
+extern void *data_ov002_022ca4d0[], *gOv002_ActAndOperatingPaths[];
 extern int gTextPalette[];
 extern void *File_Load(void *path, int alignment, int group);
 extern int GraphicsLoad_Init(Obj *load);
@@ -35,7 +35,7 @@ void Ov002_InitActionMenu(Ov002ButtonPanel *self) {
     for (i = 0; i < 3; i++) {
         self->keys[i] = self->actions[i] = -1;
     }
-    task = File_Load(data_ov002_022cc77c, 4, 0);
+    task = File_Load(gOv002_ActionMenuCursorPath, 4, 0);
     GraphicsLoad_Init((Obj *)&a);
     a.task = task;
     a.flags = (a.flags & ~0xf) | 9;
@@ -53,7 +53,7 @@ void Ov002_InitActionMenu(Ov002ButtonPanel *self) {
     Task_Invoke(task);
     dest = 0x5f80;
     for (j = 0; j < 5; j++) {
-        OS_SPrintf(name, data_ov002_022cc764, data_ov002_022ca4d0[j]);
+        OS_SPrintf(name, gOv002_ActionButtonPathFormat, data_ov002_022ca4d0[j]);
         task = File_Load(name, 4, 0);
         GraphicsLoad_Init((Obj *)&c);
         c.task = task;
@@ -66,7 +66,7 @@ void Ov002_InitActionMenu(Ov002ButtonPanel *self) {
     }
     MIi_CpuCopyFast(gTextPalette, (int *)0x050006e0, 0x20);
     for (j = 0; j < 2; j++) {
-        task = File_Load(data_ov002_022ca4c8[j], 4, 0);
+        task = File_Load(gOv002_ActAndOperatingPaths[j], 4, 0);
         GraphicsLoad_Init((Obj *)&d);
         d.flags = (d.flags & ~0xf) | 9;
         d.task = task;

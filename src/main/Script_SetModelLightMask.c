@@ -1,16 +1,13 @@
-struct Obj {
-    char pad[0x16a];
-    unsigned short low : 12;
-    unsigned short flags : 4;
-};
+#include "game/script_objects.h"
 
-int Script_SetModelLightMask(struct Obj *obj, int idx, int value) {
-    if (idx < 0) {
-        obj->flags = value ? 15 : 0;
-    } else if (value) {
-        obj->flags = obj->flags | (1 << idx);
+/* A negative index changes all four lights at once. */
+int Script_SetModelLightMask(ScriptModel *model, int index, int on) {
+    if (index < 0) {
+        model->lightMask = on ? 15 : 0;
+    } else if (on) {
+        model->lightMask = model->lightMask | (1 << index);
     } else {
-        obj->flags = obj->flags & ~(1 << idx);
+        model->lightMask = model->lightMask & ~(1 << index);
     }
     return 1;
 }

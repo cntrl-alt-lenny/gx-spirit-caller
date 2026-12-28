@@ -1,22 +1,10 @@
-/* Chapter 21. */
-#include "../game/system_work.h"
+/* Chapter 21. A menu in the script of its third part can put the duel off. */
+#include "../game/system_calls.h"
 
-extern int SysWork_GetTimeSlot(void);
-extern int SysWork_IsWeekday(void);
-extern unsigned short SysWork_GetDay(void);
-extern unsigned int Save_GetSchoolLevel(void);
-extern unsigned int SysWork_GetDuelResult(void);
-extern void SysWork_SetPlace(unsigned int place);
-extern int SysWork_GetPlace(void);
-extern void SysWork_OpenPlace(int place);
-extern void Academy_ClosePlace(int place);
-extern void SysWork_MarkStoryDay(void);
-extern unsigned int StoryEvent_GetTrigger(StoryRequest *event);
-extern unsigned Ov000_GetMenuChoice(void);
+extern u32 Ov000_GetMenuChoice(void);
 
 void Story_HandleChapter21(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();
-    int x;
 
     if (system->unk8d8 == 0) {
         return;
@@ -32,107 +20,103 @@ void Story_HandleChapter21(StoryRequest *event) {
         if ((int)Save_GetSchoolLevel() < 13) {
             return;
         }
-        if ((unsigned int)SysWork_GetDay() < (unsigned int)(system->storyDay + 1)) {
+        if (SysWork_GetDay() < system->storyDay + 1) {
             return;
         }
-        event->chapterScript = 0x00150100;
-        x = *(int *)((char *)system + 0x900);
-        x |= 0x1000000;
-        *(int *)((char *)system + 0x900) = x;
-        SysWork_OpenPlace(0x7b);
+        event->chapterScript = CHAPTER_SCRIPT(21, 1, 0);
+        system->staysUp = 1;
+        SysWork_OpenPlace(ACADEMY_OFFICIAL_FIELD);
         break;
     case 2:
-        switch (system->unk924) {
+        switch (system->partStep) {
         case 0:
             break;
         case 1:
-            system->unk924 = 5;
+            system->partStep = 5;
+            /* fallthrough */
         case 5:
-            if (StoryEvent_GetTrigger(event) != 3) {
+            if (StoryEvent_GetTrigger(event) != STORY_TRIGGER_ACADEMY) {
                 return;
             }
-            if (SysWork_GetPlace() != 0x7b) {
+            if (SysWork_GetPlace() != ACADEMY_OFFICIAL_FIELD) {
                 return;
             }
-            event->chapterScript = 0x00150200;
-            x = *(int *)((char *)system + 0x8e0);
-            x = (x & ~1) | 1;
-            *(int *)((char *)system + 0x8e0) = x;
+            event->chapterScript = CHAPTER_SCRIPT(21, 2, 0);
+            system->storyChosen = 1;
             break;
         case 4:
             if (system->storyChosen != 0) {
                 return;
             }
-            if (SysWork_GetDuelResult() == 0) {
-                event->chapterScript = 0x00150201;
+            if (SysWork_GetDuelResult() == RESULT_WON) {
+                event->chapterScript = CHAPTER_SCRIPT(21, 2, 1);
                 if (system->keepStoryDay == 0) {
-                    system->unk924 -= 1;
+                    --system->partStep;
                 }
             } else {
-                event->chapterScript = 0x00150202;
+                event->chapterScript = CHAPTER_SCRIPT(21, 2, 2);
             }
             break;
         case 3:
-            event->chapterScript = 0x00150203;
+            event->chapterScript = CHAPTER_SCRIPT(21, 2, 3);
             if (system->keepStoryDay == 0) {
                 system->part = 2;
-                system->unk924 = 6;
+                system->partStep = 6;
             }
             break;
         case 2:
-            event->chapterScript = 0x00150204;
+            event->chapterScript = CHAPTER_SCRIPT(21, 2, 4);
             SysWork_MarkStoryDay();
             SysWork_SetPlace(0);
             break;
         }
         break;
     case 3:
-        switch (system->unk924) {
+        switch (system->partStep) {
         case 0:
             break;
         case 1:
-            system->unk924 = 4;
+            system->partStep = 4;
+            /* fallthrough */
         case 4:
-            if (StoryEvent_GetTrigger(event) != 3) {
+            if (StoryEvent_GetTrigger(event) != STORY_TRIGGER_ACADEMY) {
                 return;
             }
-            if (SysWork_GetPlace() != 0x7b) {
+            if (SysWork_GetPlace() != ACADEMY_OFFICIAL_FIELD) {
                 return;
             }
-            event->chapterScript = 0x00150300;
-            x = *(int *)((char *)system + 0x8e0);
-            x = (x & ~1) | 1;
-            *(int *)((char *)system + 0x8e0) = x;
+            event->chapterScript = CHAPTER_SCRIPT(21, 3, 0);
+            system->storyChosen = 1;
             break;
         case 3:
             if (Ov000_GetMenuChoice() == 2) {
-                system->chapter = 0x15;
+                system->chapter = 21;
                 system->part = 3;
-                system->unk924 = 1;
-                *(int *)((char *)system + 0x8e0) |= 4;
+                system->partStep = 1;
+                system->dispatchAgain = 1;
                 SysWork_SetPlace(0);
                 return;
             }
             if (system->storyChosen != 0) {
                 return;
             }
-            if (SysWork_GetDuelResult() == 0) {
-                event->chapterScript = 0x00150304;
-                *(int *)((char *)system + 0x900) &= ~0x1000000;
+            if (SysWork_GetDuelResult() == RESULT_WON) {
+                event->chapterScript = CHAPTER_SCRIPT(21, 3, 4);
+                system->staysUp = 0;
                 SysWork_MarkStoryDay();
-                Academy_ClosePlace(0x7b);
+                Academy_ClosePlace(ACADEMY_OFFICIAL_FIELD);
                 if (system->keepStoryDay == 0) {
-                    system->unk924 -= 1;
+                    --system->partStep;
                 }
             } else {
-                event->chapterScript = 0x00150302;
+                event->chapterScript = CHAPTER_SCRIPT(21, 3, 2);
             }
             break;
         case 2:
-            event->chapterScript = 0x00150303;
+            event->chapterScript = CHAPTER_SCRIPT(21, 3, 3);
             if (system->keepStoryDay == 0) {
                 system->part = 3;
-                system->unk924 = 5;
+                system->partStep = 5;
             }
             break;
         }

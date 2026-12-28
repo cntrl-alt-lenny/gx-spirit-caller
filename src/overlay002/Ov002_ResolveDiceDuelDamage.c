@@ -1,36 +1,26 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov002_effect.h"
 
-typedef struct {
-    u16 f0;
-    u16 b0 : 1;
-    u16 b1 : 5;
-    u16 b6 : 10;
-    u16 f4;
-    u16 f6;
-    u16 f8[2];
-} Param;
-
-extern struct { char pad0[0x5a8]; int state; u32 count; } data_ov002_022ce288;
+/* targets[0] and targets[1] of the effect keep the die of each player. */
+extern struct { char pad0[0x5a8]; int state; u32 count; } gOv002_Chain;
 extern struct { char pad0[0xcec]; u32 side; } data_ov002_022d016c;
-extern struct { char pad0[0xb0]; u16 val; } data_ov002_022d0e6c;
+extern struct { char pad0[0xb0]; u16 val; } gOv002_DuelRequestAndReply;
 
 extern void Ov002_RequestDieRoll(int player, int slot);
-extern int Ov002_DealEffectDamage(Param *card, int side, int amount);
+extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
 
-int Ov002_ResolveDiceDuelDamage(Param *p)
+int Ov002_ResolveDiceDuelDamage(Ov002Effect *p)
 {
-    int state = data_ov002_022ce288.state;
-    u32 side = data_ov002_022d016c.side ^ data_ov002_022ce288.count;
+    int state = gOv002_Chain.state;
+    u32 side = data_ov002_022d016c.side ^ gOv002_Chain.count;
 
     switch (state) {
     case 0x80:
-        data_ov002_022ce288.count = 0;
+        gOv002_Chain.count = 0;
         return 0x7f;
     case 0x7f: {
         int r;
-        if (side == p->b0) {
-            r = p->b1;
+        if (side == p->player) {
+            r = p->slot;
         } else {
             r = -1;
         }
@@ -41,16 +31,16 @@ int Ov002_ResolveDiceDuelDamage(Param *p)
         int idx;
         int t;
         int n;
-        p->f8[side] = data_ov002_022d0e6c.val;
-        n = ++data_ov002_022ce288.count;
+        p->targets[side] = gOv002_DuelRequestAndReply.val;
+        n = ++gOv002_Chain.count;
         if (n < 2) {
             return 0x7f;
         }
-        if (p->f8[0] == p->f8[1]) {
+        if (p->targets[0] == p->targets[1]) {
             return 0x80;
         }
-        idx = (p->f8[0] > p->f8[1]);
-        t = p->f8[1 - idx];
+        idx = (p->targets[0] > p->targets[1]);
+        t = p->targets[1 - idx];
         Ov002_DealEffectDamage(p, idx, t == 6 ? 0x1770 : t * 500);
         return 0;
     }

@@ -1,6 +1,8 @@
-extern void NNSi_G2dSrtcSetInitialValue(int *self);
+#include "game/library_objects.h"
 
-void NNSi_G2dSrtcInitControl(int *p, int x) {
-    *p = x;
-    NNSi_G2dSrtcSetInitialValue(p);
+extern void NNSi_G2dSrtcSetInitialValue(G2dSrtControl *control);
+
+void NNSi_G2dSrtcInitControl(G2dSrtControl *control, int type) {
+    control->type = type;
+    NNSi_G2dSrtcSetInitialValue(control);
 }

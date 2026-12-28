@@ -149,7 +149,7 @@ extern void Object3d_SetTextureParameters(Obj *obj, Texture *s, Entry *t, int mo
 extern void Object3d_SetPaletteBase(unsigned int x, int mode);
 extern short gObject3dState[];
 extern const short gSinCosTable[];
-extern const int data_020b4914;
+extern const int gFixedPointShift;
 #define REG_MTX_MODE     (*(volatile u32 *)0x04000440)
 #define REG_MTX_IDENTITY (*(volatile u32 *)0x04000454)
 #define REG_POLYGON_ATTR (*(volatile u32 *)0x040004a4)
@@ -310,10 +310,10 @@ int Object3d_ApplyMaterial(Obj *object, int materialIndex) {
         h = tex->height;
         sinv = gSinCosTable[(angle >> 4) * 2];
         cosv = gSinCosTable[(angle >> 4) * 2 + 1];
-        a = fxMul(v[2], sinv, data_020b4914);
-        b = fxMul(v[2], cosv, data_020b4914);
-        c = fxMul(v[3], sinv, data_020b4914);
-        d = fxMul(v[3], cosv, data_020b4914);
+        a = fxMul(v[2], sinv, gFixedPointShift);
+        b = fxMul(v[2], cosv, gFixedPointShift);
+        c = fxMul(v[3], sinv, gFixedPointShift);
+        d = fxMul(v[3], cosv, gFixedPointShift);
         DC_StoreRange(&a, 4);
         DC_StoreRange(&b, 4);
         DC_StoreRange(&c, 4);
@@ -327,9 +327,9 @@ int Object3d_ApplyMaterial(Obj *object, int materialIndex) {
         matrix[6] = 0;
         matrix[7] = 0;
         matrix[8] = 0;
-        matrix[9] = (-a - b + v[2]) * w * 8 - fxMul(v[2], v[0], data_020b4914 - 4) * w;
-        matrix[10] = (c - d + v[3] + (2 << data_020b4914)) * h * 8 + fxMul(v[3], v[1],
-            data_020b4914 - 4) * h;
+        matrix[9] = (-a - b + v[2]) * w * 8 - fxMul(v[2], v[0], gFixedPointShift - 4) * w;
+        matrix[10] = (c - d + v[3] + (2 << gFixedPointShift)) * h * 8 + fxMul(v[3], v[1],
+            gFixedPointShift - 4) * h;
         matrix[11] = 0;
         DC_StoreRange(matrix, 0x30);
         G3_LoadMtx43(matrix);

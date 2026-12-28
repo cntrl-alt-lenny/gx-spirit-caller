@@ -1,25 +1,16 @@
-/* func_02033604 — count nonzero results over a counted array */
+#include <nitro/dwc_friend.h>
 
-typedef struct {
-    unsigned char _e[0xc];   /* element stride 0xc */
-} Elem_02033654;
+#include "../game/wifi_session.h"
 
-typedef struct {
-    unsigned char _pad_00[0xe74];
-    Elem_02033654 *base;     /* +0xe74 */
-    unsigned char _pad_e80[0xea4 - 0xe78];
-    int n;                   /* +0xea4 */
-} Obj_02033654;
-
-extern int DWC_IsValidFriendData(Elem_02033654 *e);
-
-int func_02033604(Obj_02033654 *p)
-{
+/* The number of friend records in use. */
+int Wifi_CountFriends(WifiSession *session) {
     int i;
     int count = 0;
-    for (i = 0; i < p->n; i++) {
-        if (DWC_IsValidFriendData(&p->base[i]))
+
+    for (i = 0; i < session->friendCount; i++) {
+        if (DWC_IsValidFriendData(&session->player.friends[i])) {
             count++;
+        }
     }
     return count;
 }

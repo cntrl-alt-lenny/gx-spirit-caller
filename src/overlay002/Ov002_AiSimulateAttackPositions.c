@@ -1,8 +1,8 @@
 #include "game/ov002_prediction.h"
 
 extern int Card_GetFlipKind(int id);
-extern int Ov002_CanChangeBattlePosition(int, int);
-extern int func_ov002_021c9fc4(int);
+extern int Ov002_CanChangeBattlePosition(int player, int slot);
+extern int Ov002_CanPlayerFlipSummon(int player);
 
 void Ov002_AiSimulateAttackPositions(int player) {
     int i;
@@ -14,7 +14,7 @@ void Ov002_AiSimulateAttackPositions(int player) {
             continue;
         }
         if (DUEL.players[player & 1].slots[i].faceUp == 0) {
-            if (func_ov002_021c9fc4(player) == 0) {
+            if (Ov002_CanPlayerFlipSummon(player) == 0) {
                 continue;
             }
         }

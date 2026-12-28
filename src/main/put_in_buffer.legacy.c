@@ -1,72 +1,92 @@
-extern unsigned char *data_0219ef24;
-extern volatile unsigned int data_0219ef28;
-extern volatile unsigned int data_0219eef4;
-extern volatile unsigned int data_0219eefc;
-extern unsigned char data_02101eb8[];
-extern void func_02094688(void *src, void *dst, int n);
+#include "game/cps.h"
 
-void put_in_buffer(void *a, void *b, unsigned char *packet, unsigned int size, void *extra,
-    unsigned int extra_size) {
-    unsigned short length;
+#define LLC_SNAP_SIZE 8
+#define LLC_SNAP_TYPE 6 /* where the type field starts */
+
+/* A frame in the receive ring: its length in a halfword, then an Ethernet frame. */
+#define RING_DESTINATION 2
+#define RING_SOURCE (RING_DESTINATION + CPS_MAC_SIZE)
+#define RING_TYPE (RING_SOURCE + CPS_MAC_SIZE)
+
+extern u8 *gCPS_ReceiveBuffer;
+extern volatile u32 gCpsReceiveBufferSize;
+extern volatile u32 gCpsReceiveWriteOffset;
+extern volatile u32 gCpsReceiveReadOffset;
+extern u8 gLlcSnapIpHeader[];
+
+/* Stores a frame in the receive ring: its length, the destination and source MAC addresses, then
+ * `packet` from its type field on and `data`. Drops it when it is no IP or ARP packet or when the
+ * ring is full. */
+void put_in_buffer(void *source, void *destination, unsigned char *packet, unsigned int size,
+    void *data, unsigned int dataSize) {
+    u16 length;
     unsigned int next;
 
-    if (data_0219ef24 == 0) {
+    if (gCPS_ReceiveBuffer == 0) {
         return;
     }
-    if (data_0219ef28 == 0) {
+    if (gCpsReceiveBufferSize == 0) {
         return;
     }
-    if (size + extra_size < 8) {
+    if (size + dataSize < LLC_SNAP_SIZE) {
         return;
     }
-    if (size + extra_size > 0x5e4) {
+    if (size + dataSize > LLC_SNAP_SIZE + 1500) {
         return;
     }
-    if (packet[0] != data_02101eb8[0]) {
+    if (packet[0] != gLlcSnapIpHeader[0]) {
         return;
     }
-    if (packet[1] != data_02101eb8[1]) {
+    if (packet[1] != gLlcSnapIpHeader[1]) {
         return;
     }
-    if (packet[2] != data_02101eb8[2]) {
+    if (packet[2] != gLlcSnapIpHeader[2]) {
         return;
     }
-    if (packet[6] != 8) {
+    if (packet[LLC_SNAP_TYPE] != ETHER_TYPE_IP >> 8) {
         return;
     }
-    if (packet[7] != 0 && packet[7] != 6) {
+    if (packet[LLC_SNAP_TYPE + 1] != (ETHER_TYPE_IP & 0xff) &&
+        packet[LLC_SNAP_TYPE + 1] != (ETHER_TYPE_ARP & 0xff)) {
         return;
     }
-    length = (size + extra_size + 9) & ~1;
-    next = data_0219eef4 + length;
-    if (data_0219eef4 < data_0219eefc) {
-        if (data_0219eefc <= next) {
+    /* The stored bytes, rounded up to an even number. */
+    length = (size + dataSize + RING_TYPE - LLC_SNAP_TYPE + 1) & ~1;
+    next = gCpsReceiveWriteOffset + length;
+    if (gCpsReceiveWriteOffset < gCpsReceiveReadOffset) {
+        if (gCpsReceiveReadOffset <= next) {
             return;
         }
     }
-    if (next == data_0219ef28) {
+    if (next == gCpsReceiveBufferSize) {
         next = 0;
-        if (data_0219eefc == 0) {
+        if (gCpsReceiveReadOffset == 0) {
             return;
         }
-    } else if (next > data_0219ef28) {
+    } else if (next > gCpsReceiveBufferSize) {
         next = length;
-        if (data_0219eefc <= length) {
+        if (gCpsReceiveReadOffset <= length) {
             return;
         }
     }
-    if (data_0219eef4 + length > data_0219ef28) {
-        if (data_0219ef28 - data_0219eef4 >= 2) {
-            *(unsigned short *)(data_0219ef24 + data_0219eef4) = 0;
+    if (gCpsReceiveWriteOffset + length > gCpsReceiveBufferSize) {
+        /* A length of 0 sends the reader back to the start. */
+        if (gCpsReceiveBufferSize - gCpsReceiveWriteOffset >= 2) {
+            *(u16 *)(gCPS_ReceiveBuffer + gCpsReceiveWriteOffset) = 0;
         }
-        data_0219eef4 = 0;
+        gCpsReceiveWriteOffset = 0;
     }
-    *(unsigned short *)(data_0219ef24 + data_0219eef4) = length;
-    func_02094688(b, data_0219ef24 + data_0219eef4 + 2, 6);
-    func_02094688(a, data_0219ef24 + data_0219eef4 + 8, 6);
-    func_02094688(packet + 6, data_0219ef24 + data_0219eef4 + 14, size - 6);
-    if (extra != 0 && extra_size != 0) {
-        func_02094688(extra, data_0219ef24 + data_0219eef4 + 8 + size, extra_size);
+    *(u16 *)(gCPS_ReceiveBuffer + gCpsReceiveWriteOffset) = length;
+    func_02094688(destination, gCPS_ReceiveBuffer + gCpsReceiveWriteOffset + RING_DESTINATION,
+                  CPS_MAC_SIZE);
+    func_02094688(source, gCPS_ReceiveBuffer + gCpsReceiveWriteOffset + RING_SOURCE, CPS_MAC_SIZE);
+    func_02094688(packet + LLC_SNAP_TYPE,
+                  gCPS_ReceiveBuffer + gCpsReceiveWriteOffset + RING_TYPE, size - LLC_SNAP_TYPE);
+    if (data != 0 && dataSize != 0) {
+        func_02094688(data,
+                      gCPS_ReceiveBuffer + gCpsReceiveWriteOffset + (RING_TYPE - LLC_SNAP_TYPE) +
+                          size,
+                      dataSize);
     }
-    data_0219eef4 = next;
+    gCpsReceiveWriteOffset = next;
 }

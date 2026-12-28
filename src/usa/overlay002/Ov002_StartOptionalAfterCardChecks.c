@@ -1,11 +1,11 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_CountFreeSpellZones(int);
-extern int Ov002_StartOptionalActivation(Ov002Effect *effect, void *previous);
-extern int Ov002_CanActivateWithListableCard(void *effect, void *);
-extern int Ov002_CanActivateSummonWithSameIdInHand(void *self, int);
+extern int Ov002_CountFreeSpellZones(int player);
+extern int Ov002_StartOptionalActivation(Ov002Effect *effect, Ov002Effect *previous);
+extern int Ov002_CanActivateWithListableCard(Ov002Effect *effect, Ov002Effect *previous);
+extern int Ov002_CanActivateSummonWithSameIdInHand(Ov002Effect *self, Ov002Effect *previous);
 extern int Ov002_CanReviveWaterDragonMaterials(Ov002Effect *self, void *);
-extern int Ov002_CanSummonSourceFromHand(void *self, int);
+extern int Ov002_CanSummonSourceFromHand(Ov002Effect *effect, Ov002Effect *context);
 /* This caller forwards its second argument. The callee reads only the first. */
 extern int Ov002_CanTributeAllOrUseCopyEffect(void *self, void *);
 
@@ -26,12 +26,12 @@ int Ov002_StartOptionalAfterCardChecks(Ov002Effect *effect, Ov002Effect *previou
         break;
     case WATAPON:
     case 0x197d:
-        if (Ov002_CanSummonSourceFromHand(effect, (int)previous) == 0) {
+        if (Ov002_CanSummonSourceFromHand(effect, previous) == 0) {
             return -1;
         }
         break;
     case 0x190a:
-        if (Ov002_CanActivateSummonWithSameIdInHand(effect, (int)previous) == 0) {
+        if (Ov002_CanActivateSummonWithSameIdInHand(effect, previous) == 0) {
             return -1;
         }
         break;

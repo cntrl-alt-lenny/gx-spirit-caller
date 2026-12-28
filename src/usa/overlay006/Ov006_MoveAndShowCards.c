@@ -1,6 +1,7 @@
 #include "../game/ov006_core.h"
 
-/* The same, and what the page shows of both lists changes with it. */
+/* Moves copies of a card as Ov006_MoveCards does, and brings what the page shows of both lists up to
+ * date. Returns 0 when the card could not be moved. */
 int Ov006_MoveAndShowCards(CardStore *store, int to, int from, int card, int amount) {
     CardEntry *entries;
     int j;
@@ -15,8 +16,8 @@ int Ov006_MoveAndShowCards(CardStore *store, int to, int from, int card, int amo
         return 0;
     }
     /* &store->shownCounts[from] and [to]; written like that the sum is made in another order. */
-    fromCount = (u16 *)((char *)store + from * 2 + 0xc662);
-    toCount = (u16 *)((char *)store + to * 2 + 0xc662);
+    fromCount = (u16 *)((char *)store + from * 2 + (u32)((CardStore *)0)->shownCounts);
+    toCount = (u16 *)((char *)store + to * 2 + (u32)((CardStore *)0)->shownCounts);
     for (i = 0; i < LISTS; i++) {
         if (i == to || i == from) {
             Ov006_FilterList(store, i);

@@ -6,4 +6,4 @@
  * automatically; no `__attribute__((section))` needed.
  */
 
-int data_ov002_022ccf50 = 0x776264;
+int gOv002_MiniMonsterOwnDefenceAlt = 0x776264;

@@ -1,8 +1,8 @@
 #include "game/card_data.h"
 #include "game/scene2d.h"
 
-extern char data_020c6a74[];
+extern char gCardLinkPath[];
 
 void Card_LoadLinks(void) {
-    gCardData.cards->links = File_Load(data_020c6a74, 4, 0);
+    gCardData.cards->links = File_Load(gCardLinkPath, 4, 0);
 }

@@ -1,11 +1,11 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_CountFreeMonsterZones(int);
-extern int Ov002_LacksPlayerEffect1A1B(int);
-extern int Ov002_CanSpecialSummon(int);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_LacksPlayerEffect1A1B(int arg);
+extern int Ov002_CanSpecialSummon(int a);
 extern void Ov002_QueueDeckShuffle(int player);
-extern void func_ov002_0226b054(int player);
-extern void func_ov002_0227ac64(int player, Ov002CardWord *card, int faceUp, int position,
+extern void Ov002_RequestShowOtherDeck(int player);
+extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp, int position,
         u32 sourceAndFlags);
 extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
@@ -70,16 +70,16 @@ int Ov002_ResolveSummonDeckChoiceByPosition(Ov002Effect *effect) {
             func_ov002_0227adb8(player, Ov002_GetChosenListCard(), 1, id << 16);
             break;
         case APPRENTICE_MAGICIAN:
-            func_ov002_0227ac64(player, Ov002_GetChosenListCard(), 0, 1, 0);
+            Ov002_StartSpecialSummon(player, Ov002_GetChosenListCard(), 0, 1, 0);
             break;
         default:
-            func_ov002_0227ac64(player, Ov002_GetChosenListCard(), 1, 0, 0);
+            Ov002_StartSpecialSummon(player, Ov002_GetChosenListCard(), 1, 0, 0);
             break;
         }
     }
         return 0x78;
     case 0x7b:
-        func_ov002_0226b054(1 - player);
+        Ov002_RequestShowOtherDeck(1 - player);
         return 0x78;
     case 0x78:
         Ov002_QueueDeckShuffle(player);

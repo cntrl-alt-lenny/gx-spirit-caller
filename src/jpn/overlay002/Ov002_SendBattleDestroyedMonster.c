@@ -1,16 +1,16 @@
 #include "../game/ov002_battle.h"
 
 extern void Ov002_QueueCommand(u16 command, u16 first, u16 second, u16 third);
-extern void func_ov002_021d9738(u32 event, Ov002Slot *self, int, int flags);
+extern void func_ov002_021d9738(u32 event, Ov002Slot *self, int arg2, unsigned int flags);
 extern void Ov002_RecordEvent(int event, u32 details);
-extern void Ov002_QueueDependentDepartures(Ov002Slot *self, int player, int slot, int mode);
+extern void Ov002_QueueDependentDepartures(Ov002Slot *self, int player, int slot, int flags);
 
 /* The field slot has already been cleared. Use the saved monster for its effects. */
 void Ov002_SendBattleDestroyedMonster(Ov002Slot *saved, u32 event) {
     DestructionEvent *details = (DestructionEvent *)&event;
     int player = details->controller;
     int slot = details->slot;
-    int opposingPlayers = details->otherPlayer != player;
+    int opposingPlayers = details->sourcePlayer !=player;
     int destination = details->destination;
     int toGrave = destination == GRAVE;
     int flags;

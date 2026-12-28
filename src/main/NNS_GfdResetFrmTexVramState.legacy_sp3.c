@@ -1,4 +1,4 @@
-/* NNS_GfdResetFrmTexVramState: refresh the five 0x18-byte slots at data_02102120: slot i
+/* NNS_GfdResetFrmTexVramState: refresh the five 0x18-byte slots at gGfdFrmTexVramRegions: slot i
  * is enabled (f8 = 1) while i < count (count + 1 when count > 1), and its
  * range is (0, 0x10000) when fc is set, else (0, 0x20000). */
 typedef struct {
@@ -9,16 +9,16 @@ typedef struct {
     int f10;
     int f14;
 } Slot;
-extern unsigned short data_021a08e0;
-extern Slot data_02102120[5];
+extern unsigned short gGfdTexVramSlotCount;
+extern Slot gGfdFrmTexVramRegions[5];
 
 void NNS_GfdResetFrmTexVramState(void) {
     int count;
     int i;
     Slot *s;
 
-    count = data_021a08e0;
-    s = data_02102120;
+    count = gGfdTexVramSlotCount;
+    s = gGfdFrmTexVramRegions;
     if ((unsigned int)count > 1) {
         count++;
     }

@@ -3,7 +3,7 @@
 #define FIRST_GOD 4998                      /* the card numbers 4998 to 5000 */
 
 /* Each card with a limit is twice in the trunk, so that one stays there when the other goes to the
- * list of its limit. The three gods are only there when the player has seen them. */
+ * list of its limit. The three gods are only there when the player has obtained them. */
 int Ov006_InitStoreForLimitList(CardStore *store) {
     int i;
     int j;

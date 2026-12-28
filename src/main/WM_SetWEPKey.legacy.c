@@ -1,31 +1,30 @@
+/* WM_SetWEPKey: sets the encryption key of the radio; mode 0 uses none. */
+#include "game/wireless_library.h"
 #include <nitro/os_cache.h>
 #include <nitro/wm.h>
 
-typedef struct Callback Callback;
+#define WEP_KEY_SIZE 0x50
 
-extern void WMi_SetCallbackTable(int index, int callback);
-extern int WMi_SendCommand(int command, int count, int a2, void *a3);
+int WM_SetWEPKey(WmCallback callback, int mode, void *key) {
+    int result;
 
-int WM_SetWEPKey(void (*callback)(Callback *), int a1, void *a2) {
-    int r;
-
-    r = WMi_CheckIdle();
-    if (r != 0) {
-        return r;
+    result = WMi_CheckIdle();
+    if (result != 0) {
+        return result;
     }
-    if ((unsigned int)a1 > 3) {
-        return 6;
+    if ((unsigned int)mode > 3) {
+        return WM_ERRCODE_INVALID_PARAM;
     }
-    if (a1 != 0) {
-        if (a2 == 0) {
-            return 6;
+    if (mode != 0) {
+        if (key == 0) {
+            return WM_ERRCODE_INVALID_PARAM;
         }
-        DC_StoreRange(a2, 0x50);
+        DC_StoreRange(key, WEP_KEY_SIZE);
     }
-    WMi_SetCallbackTable(0x14, (int)callback);
-    r = WMi_SendCommand(0x14, 2, a1, a2);
-    if (r == 0) {
-        r = 2;
+    WMi_SetCallbackTable(WM_COMMAND_SET_WEP_KEY, (int)callback);
+    result = WMi_SendCommand(WM_COMMAND_SET_WEP_KEY, 2, mode, key);
+    if (result == 0) {
+        result = WM_ERRCODE_OPERATING;
     }
-    return r;
+    return result;
 }

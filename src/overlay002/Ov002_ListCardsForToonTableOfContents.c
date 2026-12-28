@@ -1,22 +1,16 @@
-#include "game/ov002_areas.h"
-#include "ov002_core.h"
+#include "game/ov002_effect_steps.h"
 
 extern int Card_HasToonName(int id);
 
-void Ov002_ListCardsForToonTableOfContents(int player, int unused1, int unused2) {
-    int b0 = player & 1;
-    unsigned int idx = 0;
-    unsigned int cnt = *(unsigned int *)((char *)data_ov002_022cf17c + b0 * 0x868);
-    if (cnt > idx) {
-        struct Ov002Slot *row = (struct Ov002Slot *)((char *)data_ov002_022cf16c + b0 * 0x868 + 0x260);
-        char *base = (char *)data_ov002_022cf16c + b0 * 0x868;
+void Ov002_ListCardsForToonTableOfContents(int player, int unusedEffectId, int unusedFilter) {
+    u32 i = 0;
+
+    if (DUEL.players[player & 1].deckCount > i) {
         do {
-            int id = row->id;
-            if (Card_HasToonName(id) != 0) {
-                Ov002_AddToCardList(player, DECK, idx);
+            if (Card_HasToonName(DUEL.players[player & 1].deck[i].id) != 0) {
+                Ov002_AddToCardList(player, DECK, i);
             }
-            idx++;
-            row++;
-        } while (idx < *(unsigned int *)(base + 0x10));
+            i++;
+        } while (i < DUEL.players[player & 1].deckCount);
     }
 }

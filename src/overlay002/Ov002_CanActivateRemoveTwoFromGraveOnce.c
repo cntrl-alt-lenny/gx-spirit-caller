@@ -16,11 +16,12 @@ struct F022070e4_Self {
     struct F022070e4_F2 f2;
 };
 
-extern int Ov002_CanActivateOncePerTurn(struct F022070e4_Self *effect, int);
-extern int Ov002_CanRemoveFromGrave(unsigned int a, unsigned int b);
-extern int Ov002_CountListableCards(unsigned int player, unsigned short card, unsigned int filter);
+struct Ov002Effect;
+extern int Ov002_CanActivateOncePerTurn(struct F022070e4_Self *effect, struct Ov002Effect *previous);
+extern int Ov002_CanRemoveFromGrave(int a, int b);
+extern int Ov002_CountListableCards(int player, int card, int filter);
 
-int Ov002_CanActivateRemoveTwoFromGraveOnce(struct F022070e4_Self *self, int arg1) {
+int Ov002_CanActivateRemoveTwoFromGraveOnce(struct F022070e4_Self *self, struct Ov002Effect *arg1) {
     if (Ov002_CanActivateOncePerTurn(self, arg1) == 0) return 0;
     if (Ov002_CanRemoveFromGrave(self->f2.bit0, self->f2.bit0) == 0) return 0;
     return Ov002_CountListableCards(self->f2.bit0, self->f0, 0) >= 2;

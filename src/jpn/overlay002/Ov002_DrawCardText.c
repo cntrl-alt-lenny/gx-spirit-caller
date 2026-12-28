@@ -2,12 +2,12 @@
 
 extern int CardText_Draw(void);
 extern int func_ov002_022a1674(void *dialog);
-extern int func_ov002_022b848c(void *p);
-extern void func_0208e7a8(void);
+extern int Ov002_DoesPictureBlockCardText(void *p);
+extern void G3d_ResetDrawingState(void);
 extern void G3i_OrthoW_(int top, int bottom, int nearz, int farz, int left, int right, int scale,
         int load, void *out);
-extern char data_ov002_022d10dc[];
-extern char data_ov002_022d1a9c[];
+extern char gOv002_Dialog[];
+extern char gOv002_DuelEffects[];
 #define HW(a) (*(volatile u32 *)(a))
 
 /* The picture offset is in bytes. The two fields use units of 8 and 16 bytes. */
@@ -15,12 +15,12 @@ void Ov002_DrawCardText(Ov002CardText *view) {
     if (CardText_Draw() == 0) {
         return;
     }
-    if (func_ov002_022a1674(data_ov002_022d10dc) == 0) {
-        if (func_ov002_022b848c(data_ov002_022d1a9c) != 0) {
+    if (func_ov002_022a1674(gOv002_Dialog) == 0) {
+        if (Ov002_DoesPictureBlockCardText(gOv002_DuelEffects) != 0) {
             return;
         }
     }
-    func_0208e7a8();
+    G3d_ResetDrawingState();
     G3i_OrthoW_(0, 0xc0000, 0, 0x100000, -0x400000, 0x400000, 0x400000, 1, 0);
     HW(0x04000444) = 0;
     HW(0x04000470) = 0x32000;

@@ -1,7 +1,7 @@
 #include "../game/text.h"
 #include <nitro/os_format.h>
 
-extern char *data_020c3be8[];
+extern char *gFontPathFormats[];
 
 void Text_LoadFonts(int mask) {
     char path[32];
@@ -18,10 +18,10 @@ void Text_LoadFonts(int mask) {
                 if (font >= FONT_MONO_FIRST) {
                     format = 1;
                 }
-                OS_SPrintf(path, data_020c3be8[format], data_020b45ec[font][column]);
+                OS_SPrintf(path, gFontPathFormats[format], gFontFileNames[font][column]);
                 sheet = File_Load(path, 4, FONT_GROUP);
                 if (sheet != 0) {
-                    data_02102c24[font][column] = sheet;
+                    gTextFontSheets[font][column] = sheet;
                 }
             }
         }

@@ -1,76 +1,58 @@
-typedef struct {
-    char pad[0xc];
-    int a;
-    short b;
-    short pad12;
-    unsigned short mode : 4;
-    unsigned short flag : 1;
-} Sub;
+#include "../game/script_objects.h"
 
-typedef struct {
-    int type;
-    signed char name[0x20];
-    int a, b;
-    Sub *sub;
-    void (*callback)(int);
-    int arg;
-    void *data;
-} Entry;
-
-typedef struct {
-    char pad[0x74];
-    short end, start;
-} Queue;
-
-extern char gScriptShared[];
 extern void Task_Invoke(void *block);
 
-int LoadQueue_AddOrReplace(Entry *entry) {
-    char *base = gScriptShared;
-    Entry *e;
+#define LOAD(request) ((BackgroundLoad *)(request)->out)
+
+/* Queues a load. One already queued for the same place is replaced. */
+int LoadQueue_AddOrReplace(ScriptLoadRequest *request) {
+    ScriptShared *shared = &gScriptShared;
+    ScriptLoadRequest *entry;
     int i, found;
 
-    if (!entry->name[0]) {
+    if (!request->name[0]) {
         return 0;
     }
-    if (((Queue *)(base + 0x3400))->start != ((Queue *)(base + 0x3400))->end) {
-        i = ((Queue *)(base + 0x3400))->start;
+    if (shared->loadStart != shared->loadEnd) {
+        i = shared->loadStart;
         found = 0;
-        while (i != ((Queue *)(base + 0x3400))->end) {
-            e = &((Entry *)(base + 0x12b4))[i];
-            switch (e->type) {
-            case 0:
-                found = e->type == entry->type && e->a == entry->a && e->b == entry->b;
+        while (i != shared->loadEnd) {
+            entry = &shared->loads[i];
+            switch (entry->type) {
+            case LOAD_TEXTURE:
+                found = entry->type == request->type && entry->texture == request->texture &&
+                    entry->palette == request->palette;
                 break;
-            case 1:
-            case 2:
-                found = e->type == entry->type && e->sub->mode == entry->sub->mode &&
-                    e->sub->a == entry->sub->a && e->sub->b == entry->sub->b &&
-                    e->sub->flag == entry->sub->flag;
+            case LOAD_BACKGROUND:
+            case LOAD_SPRITE:
+                found = entry->type == request->type && LOAD(entry)->layer == LOAD(request)->layer &&
+                    LOAD(entry)->tileOffset == LOAD(request)->tileOffset &&
+                    LOAD(entry)->paletteOffset == LOAD(request)->paletteOffset &&
+                    LOAD(entry)->useExtendedPalette == LOAD(request)->useExtendedPalette;
                 break;
             }
             if (found) {
-                if (e->data) {
-                    Task_Invoke(e->data);
+                if (entry->data) {
+                    Task_Invoke(entry->data);
                 }
-                *e = *entry;
+                *entry = *request;
                 return 1;
             }
             i++;
-            if (i >= 0x90) {
+            if (i >= SCRIPT_LOADS) {
                 i = 0;
             }
         }
     }
-    if (((Queue *)(base + 0x3400))->end == ((Queue *)(base + 0x3400))->start - 1 ||
-        (((Queue *)(base + 0x3400))->end == 0x8f && ((Queue *)(base + 0x3400))->start == 0)) {
+    if (shared->loadEnd == shared->loadStart - 1 ||
+        (shared->loadEnd == SCRIPT_LOADS - 1 && shared->loadStart == 0)) {
         return 0;
     }
-    e = &((Entry *)(base + 0x12b4))[((Queue *)(base + 0x3400))->end];
-    *e = *entry;
-    ((Queue *)(base + 0x3400))->end++;
-    if (((Queue *)(base + 0x3400))->end >= 0x90) {
-        ((Queue *)(base + 0x3400))->end = 0;
+    entry = &shared->loads[shared->loadEnd];
+    *entry = *request;
+    shared->loadEnd++;
+    if (shared->loadEnd >= SCRIPT_LOADS) {
+        shared->loadEnd = 0;
     }
     return 1;
 }

@@ -6,9 +6,9 @@ void Ov004_HandleFatalError(WifiTask *task) {
 
     isNew = TakeIsNew(task);
     if (isNew) {
-        type = func_0203354c(func_0203268c());
-        code = func_02033544(func_0203268c());
-        task->errorText = func_02034114(type, code);
+        type = Wifi_GetErrorType(Wifi_GetSession());
+        code = Wifi_GetErrorCode(Wifi_GetSession());
+        task->errorText = Wifi_FindErrorText(type, code);
         Ov004_ShowError(task, code, 0, task->errorText, GameText_Get(TEXT_FATAL_ERROR));
     }
 }

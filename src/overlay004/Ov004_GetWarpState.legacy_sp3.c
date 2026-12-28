@@ -17,7 +17,7 @@ int Ov004_GetWarpState(void) {
         return 2;
     case 6:
         if (Ov004_GetWarpSettings(&settings) != 1) {
-            func_02093bfc();
+            OS_HaltForever();
         }
         if (settings.security >= 0 && settings.security <= 3 && settings.keyIndex == 1) {
             return 3;

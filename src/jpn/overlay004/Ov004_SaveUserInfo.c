@@ -2,7 +2,7 @@
 
 void Ov004_SaveUserInfo(WifiTask *task) {
     TakeIsNew(task);
-    func_02033668(func_02032638());
+    Wifi_MarkUserRecordSaved(Wifi_GetSession());
     Ov004_SaveWifiData(task, SAVE_USER_INFO);
     SetState(task, WIFI_USER_INFO_SAVED);
 }

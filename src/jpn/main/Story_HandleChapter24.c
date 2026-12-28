@@ -1,15 +1,5 @@
 /* Chapter 24. */
-#include "../game/system_work.h"
-
-extern int SysWork_GetTimeSlot(void);
-extern int SysWork_GetDay(void);
-extern int SysWork_IsWeekday(void);
-extern int SysWork_IsMondayToThursday(void);
-extern int SysWork_GetPlace(void);
-extern void SysWork_OpenPlace(int place);
-extern void Academy_ClosePlace(int place);
-extern void SysWork_MarkStoryDay(void);
-extern unsigned int StoryEvent_GetTrigger(StoryRequest *event);
+#include "../game/system_calls.h"
 
 void Story_HandleChapter24(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();
@@ -20,18 +10,18 @@ void Story_HandleChapter24(StoryRequest *event) {
 
     switch (system->part) {
     case 1:
-        if (StoryEvent_GetTrigger(event) != 4) {
+        if (StoryEvent_GetTrigger(event) != STORY_TRIGGER_ROOM) {
             return;
         }
         if (SysWork_IsMondayToThursday() == 0) {
             return;
         }
-        if ((unsigned int)SysWork_GetDay() < (unsigned int)(system->storyDay + 2)) {
+        if (SysWork_GetDay() < system->storyDay + 2) {
             return;
         }
-        event->chapterScript = 0x00180100;
+        event->chapterScript = CHAPTER_SCRIPT(24, 1, 0);
         SysWork_MarkStoryDay();
-        *(int *)((char *)system + 0x8f8) |= 0x800;
+        system->secondShipEnabled = 1;
         return;
     case 2:
         if (SysWork_IsWeekday() == 0) {
@@ -40,25 +30,25 @@ void Story_HandleChapter24(StoryRequest *event) {
         if (SysWork_GetTimeSlot() != 5) {
             return;
         }
-        if ((unsigned int)SysWork_GetDay() < (unsigned int)(system->storyDay + 1)) {
+        if (SysWork_GetDay() < system->storyDay + 1) {
             return;
         }
-        if (StoryEvent_GetTrigger(event) != 5) {
+        if (StoryEvent_GetTrigger(event) != STORY_TRIGGER_MAP) {
             return;
         }
-        event->chapterScript = 0x00180200;
-        SysWork_OpenPlace(0x78);
-        *(int *)((char *)system + 0x900) |= 0x1000000;
+        event->chapterScript = CHAPTER_SCRIPT(24, 2, 0);
+        SysWork_OpenPlace(ACADEMY_CHANCELLORS_OFFICE);
+        system->staysUp = 1;
         return;
     case 3:
-        if (StoryEvent_GetTrigger(event) != 3) {
+        if (StoryEvent_GetTrigger(event) != STORY_TRIGGER_ACADEMY) {
             return;
         }
-        if (SysWork_GetPlace() != 0x78) {
+        if (SysWork_GetPlace() != ACADEMY_CHANCELLORS_OFFICE) {
             return;
         }
-        event->chapterScript = 0x00180300;
-        Academy_ClosePlace(0x78);
+        event->chapterScript = CHAPTER_SCRIPT(24, 3, 0);
+        Academy_ClosePlace(ACADEMY_CHANCELLORS_OFFICE);
         return;
     }
 }

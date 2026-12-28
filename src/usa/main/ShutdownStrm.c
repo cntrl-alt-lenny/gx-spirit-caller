@@ -1,10 +1,12 @@
 #include <nnsys/fnd.h>
+#include "game/library_objects.h"
 
-extern char data_021a5058[];
+extern FndList gSndStrmList;
 extern void NNS_SndFreeAlarm(int bit);
 
-void ShutdownStrm(char *a0) {
-    NNS_SndFreeAlarm(*(int *)(a0 + 0x40));
-    NNS_FndRemoveListObject(data_021a5058, a0);
-    *(int *)(a0 + 0x24) &= ~1;
+/* Undoes NNS_SndStrmSetup for a stream that does not play. */
+void ShutdownStrm(SndStrm *strm) {
+    NNS_SndFreeAlarm(strm->alarmNo);
+    NNS_FndRemoveListObject(&gSndStrmList, strm);
+    strm->flags &= ~SND_STRM_SET_UP;
 }

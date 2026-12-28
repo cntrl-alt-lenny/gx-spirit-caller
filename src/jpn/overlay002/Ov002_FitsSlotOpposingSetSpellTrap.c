@@ -1,22 +1,18 @@
-/* Ov002_FitsSlotOpposingSetSpellTrap: slot id guard, then arg0->b0 vs player guard, then
- * (idx<5) Ov002_IsTrapMonster(player,idx) guard, then final cf0c4 u16==0. */
-#include "ov002_core.h"
+#include "../game/ov002_chain.h"
 
-extern int Ov002_IsTrapMonster(int player, int idx);
+extern int Ov002_IsTrapMonster(int player, int slot);
 
-int Ov002_FitsSlotOpposingSetSpellTrap(struct Ov002Self *arg0, int player, int idx) {
-    int poff = (player & 1) * 0x868;
-    int ioff = idx * 0x14;
-    struct Ov002Slot *slot = (struct Ov002Slot *)(data_ov002_022cf08c + poff + 0x30 + ioff);
-    if (slot->id == 0)
+/* An opposing face-down card outside the monster zones, or a face-down Trap Monster in one. */
+int Ov002_FitsSlotOpposingSetSpellTrap(Ov002Effect *effect, int player, int slot) {
+    if (SLOT(player, slot).card.id == 0)
         return 0;
-    if (player == arg0->b0)
+    if (player == effect->player)
         return 0;
-    if (idx < 5) {
-        if (Ov002_IsTrapMonster(player, idx) == 0)
+    if (slot < MONSTER_SLOTS) {
+        if (Ov002_IsTrapMonster(player, slot) == 0)
             return 0;
     }
-    if (*(unsigned short *)(data_ov002_022cf0c4 + poff + ioff) != 0)
+    if (SLOT(player, slot).faceUp != 0)
         return 0;
     return 1;
 }

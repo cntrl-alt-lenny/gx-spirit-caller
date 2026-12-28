@@ -223,9 +223,9 @@ typedef struct {
     int unk0c;
 } Allocator;
 
-typedef struct {
+typedef struct FsFile {
     int unk00[18];
-} File;
+} File;                             /* an open file of game/file_system.h */
 
 typedef struct {
     int phase;
@@ -342,7 +342,7 @@ extern struct {
 extern struct {
     char pad00[0x1c];
     int heap;
-} data_02104f1c;
+} gMemoryState;
 extern Save gSave;
 extern TextState gTextState;
 
@@ -379,8 +379,9 @@ extern int Touch_IsHeldRaw(void);                 /* touched now */
 extern u32 Touch_IsReleased(void);                 /* let go since the last frame */
 
 /* Sound */
-extern int Sound_PlayEffect(int sound, int slot, int value, int flags);   /* plays a sound effect */
-extern int Sound_PlayMusic(int music, int flags, int value, int fade);   /* starts music */
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);   /* plays a sound effect */
+extern struct SoundEntry *Sound_PlayMusic(int music, int flags, int value, int fade);   /* starts music */
 extern int Sound_FadeOut(u32 id, int frames);            /* fades a group of sounds out */
 
 /* Backgrounds and sprites */
@@ -401,7 +402,7 @@ extern u32 NNS_G2dMakeCellToOams(Sprite *out, u32 count, const void *cell, void 
         int *offset,
     u16 idx, int dbl);
 extern void NNS_G2dInitOamManagerModule(void);                            /* empties both lists of sprites */
-extern int func_0207f138(SpriteManager *manager, u16 first, u16 count, int index); /* sets up */
+extern int G2d_ReserveSpriteSlots(SpriteManager *manager, u16 first, u16 count, int screen); /* sets up */
 extern int NNS_G2dGetOamManagerOamCapacity(SpriteManager *manager);           /* how many sprites are free */
 extern int NNS_G2dEntryOamManagerOam(SpriteManager *manager, Sprite *entries, u16 count); /* adds */
 extern void NNS_G2dApplyOamManagerToHW(SpriteManager *manager);          /* sends the last frame */
@@ -410,9 +411,9 @@ extern void NNS_G2dResetOamManagerBuffer(SpriteManager *manager);          /* st
 /* Screens and video memory */
 extern void Screen_Reset(void);                /* resets the video memory and the scrolling */
 extern void SpriteList_Create(int engines);
-extern int func_0208cc90(void);                 /* and no longer */
+extern int GX_DisableBankForLCDC(void);                 /* and no longer */
 
-extern int func_020a991c(void);                 /* rand */
+extern int rand(void);                 /* rand */
 extern void PlayerTitle_Unlock(int title);
 
 void Ov020_LoadSpriteGraphics(int set, int vram, int pictureOffset, int coloursOffset);
@@ -1066,7 +1067,7 @@ int Ov020_InitQuiz(void) {
     REG_DISPCNT = REG_DISPCNT & ~PLANES_MASK;
     REG_DB_DISPCNT = REG_DB_DISPCNT & ~PLANES_MASK;
     Fill32(0, q, sizeof(Quiz));
-    NNS_FndInitAllocatorForExpHeap(&gOv020_Allocator, data_02104f1c.heap, 4);
+    NNS_FndInitAllocatorForExpHeap(&gOv020_Allocator, gMemoryState.heap, 4);
     NNS_G2dInitImageProxy(gOv020_ImageProxy);
     NNS_G2dInitImagePaletteProxy(gOv020_PaletteProxy);
     Screen_Reset();
@@ -1074,7 +1075,7 @@ int Ov020_InitQuiz(void) {
     /* Clear the video memory, both lists of sprites and the palettes. */
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, (void *)0x06800000, 0xa4000);
-    func_0208cc90();
+    GX_DisableBankForLCDC();
     NNS_G2dInitAnimCtrl(&gOv020_Quiz.unusedControl);
     MIi_CpuClearFast(ATTR0_HIDDEN, (void *)0x07000000, 0x400);
     MIi_CpuClearFast(ATTR0_HIDDEN, (void *)0x07000400, 0x400);
@@ -1117,8 +1118,8 @@ int Ov020_InitQuiz(void) {
     REG_DISPCNT = (REG_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
     NNS_G2dInitOamManagerModule();
-    func_0207f138(&gOv020_Quiz.screens[0].manager, 0, 128, 0);
-    func_0207f138(&gOv020_Quiz.screens[1].manager, 0, 128, 1);
+    G2d_ReserveSpriteSlots(&gOv020_Quiz.screens[0].manager, 0, 128, 0);
+    G2d_ReserveSpriteSlots(&gOv020_Quiz.screens[1].manager, 0, 128, 1);
     gOv020_Quiz.phase = PHASE_FADE_IN;
 
     /* With the right spirit some rounds have three answers instead of four. */
@@ -1141,8 +1142,8 @@ int Ov020_InitQuiz(void) {
         q->answerCounts[i] = 4;
     }
     for (i = 0; i < 100; i++) {
-        a = func_020a991c() % ROUNDS;
-        b = func_020a991c() % ROUNDS;
+        a = rand() % ROUNDS;
+        b = rand() % ROUNDS;
         swap = q->answerCounts[a];
         q->answerCounts[a] = q->answerCounts[b];
         q->answerCounts[b] = swap;
@@ -1188,8 +1189,8 @@ int Ov020_InitQuiz(void) {
             if (counts[j] != 0) {
                 int t;
                 for (t = 0; t < QUESTION_NUMBERS * 2; t++) {
-                    u16 *first = cur + func_020a991c() % counts[j];
-                    u16 *second = cur + func_020a991c() % counts[j];
+                    u16 *first = cur + rand() % counts[j];
+                    u16 *second = cur + rand() % counts[j];
                     swap = *first;
                     *first = *second;
                     *second = swap;
@@ -1199,8 +1200,8 @@ int Ov020_InitQuiz(void) {
         }
         MIi_CpuCopy16(list, q->questions, sizeof(q->questions));
         for (i = 0; i < 100; i++) {
-            u16 from = func_020a991c() % ROUNDS;
-            u16 to = func_020a991c() % ROUNDS;
+            u16 from = rand() % ROUNDS;
+            u16 to = rand() % ROUNDS;
             swap = q->questions[from];
             q->questions[from] = q->questions[to];
             q->questions[to] = swap;
@@ -1212,7 +1213,7 @@ int Ov020_InitQuiz(void) {
     initial = *(const Order *)gOv020_WrongAnswerTexts;
     for (k = 0; k < ROUNDS; k++) {
         if (Ov020_ReadQuizText(q->questions[k], PART_SECOND_RIGHT_ANSWER, 0)) {
-            q->answers[k][0] = func_020a991c() & 1;
+            q->answers[k][0] = rand() & 1;
         } else {
             q->answers[k][0] = 0;
         }
@@ -1220,8 +1221,8 @@ int Ov020_InitQuiz(void) {
             int m;
             shuffled = initial;
             for (m = 0; m < 100; m++) {
-                u16 from = func_020a991c() & 3;
-                u16 to = func_020a991c() & 3;
+                u16 from = rand() & 3;
+                u16 to = rand() & 3;
                 swap = shuffled.texts[from];
                 shuffled.texts[from] = shuffled.texts[to];
                 shuffled.texts[to] = swap;
@@ -1717,8 +1718,8 @@ int Ov020_RunQuizRounds(void) {
             if (q->answerCounts[q->round - 1] != 0) {
                 int round = q->round - 1;
                 for (i = 0; i < 100; i++) {
-                    int a = func_020a991c() % q->answerCounts[q->round - 1];
-                    int b = func_020a991c() % q->answerCounts[q->round - 1];
+                    int a = rand() % q->answerCounts[q->round - 1];
+                    int b = rand() % q->answerCounts[q->round - 1];
                     u16 swap = q->answers[round][a];
                     q->answers[round][a] = q->answers[round][b];
                     q->answers[round][b] = swap;

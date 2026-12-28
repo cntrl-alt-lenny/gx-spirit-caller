@@ -1,15 +1,8 @@
-typedef struct {
-    unsigned short w0;
-    unsigned short bit0 : 1;
-    unsigned short field1_5 : 5;
-    unsigned short pad6 : 10;
-} S021f639c;
+#include "../game/ov002_effect_steps.h"
 
-extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
-        unsigned short value);
-extern int Ov002_StartPayLifePoints(S021f639c *effect, int);
+extern int Ov002_StartPayLifePoints(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 
-int Ov002_StartInjectionFairyLily(S021f639c *p, int arg1) {
-    Ov002_QueueAddSlotEffect(p->bit0, p->field1_5, p->w0, 4, 0);
-    return Ov002_StartPayLifePoints(p, arg1);
+int Ov002_StartInjectionFairyLily(Ov002Effect *effect, Ov002Effect *previous) {
+    Ov002_QueueAddSlotEffect(effect->player, effect->slot, effect->id, 4, 0);
+    return Ov002_StartPayLifePoints(effect, previous);
 }

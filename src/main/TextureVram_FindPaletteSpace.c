@@ -26,7 +26,7 @@ typedef struct {
 } Globals;
 
 extern Heads data_0218dbc8;
-extern Globals data_0218cbc8;
+extern Globals gTextureVram;
 
 unsigned int TextureVram_FindPaletteSpace(Query *q) {
     Globals *g;
@@ -36,7 +36,7 @@ unsigned int TextureVram_FindPaletteSpace(Query *q) {
     unsigned int size;
 
     node = data_0218dbc8.head;
-    g = &data_0218cbc8;
+    g = &gTextureVram;
     if (node == 0) {
         return g->start;
     }

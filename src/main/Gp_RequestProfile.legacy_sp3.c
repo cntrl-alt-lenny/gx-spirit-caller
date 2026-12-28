@@ -1,39 +1,34 @@
-typedef struct {
-    char _pad0[0x108];
-    int x108;
-    char _pad10c[0xcc];
-    int x1d8;
-} Conn;
+#include "game/buddy_service.h"
 
-typedef struct {
+/* The empty answer of an idle connection; it only matches when cleared as words. */
+typedef union {
     int words[0x81];
-} Result;
+    GpProfileReply reply;
+} IdleReply;
 
-typedef void (*ResultCb)(Conn **pp, Result *res, void *user);
+extern char gGpiDisconnectedError[];
+extern char gGpNoCallbackError[];
 
-extern void Gpi_SetErrorString(void *context, char *message);
-extern int func_02059f38(Conn **pp, void *value, int mode, int wait, ResultCb cb, void *user);
-extern char data_020ffc10[];
-extern char data_020ffc54[];
+int Gp_RequestProfile(GpConnection **connection, int profileId, int useStored, int wait,
+                      GpProfileCallback callback, void *user) {
+    GpConnection *c;
 
-int Gp_RequestProfile(Conn **pp, void *buf, int a2, int a3, ResultCb cb, void *user) {
-    Conn *c;
-
-    if (pp == 0 || (c = *pp) == 0 || buf == 0) {
-        return 2;
+    if (connection == 0 || (c = *connection) == 0 || profileId == 0) {
+        return GP_INVALID_CALL;
     }
-    if (cb == 0) {
-        Gpi_SetErrorString(pp, data_020ffc54);
-        return 2;
+    if (callback == 0) {
+        Gpi_SetErrorString(connection, gGpNoCallbackError);
+        return GP_INVALID_CALL;
     }
-    if (c->x108 != 0) {
-        Result res = {0};
-        cb(pp, &res, user);
-        return 0;
+    if (c->isIdle != 0) {
+        IdleReply idle = {0};
+        callback(connection, &idle.reply, user);
+        return GP_NO_ERROR;
     }
-    if (c->x1d8 == 4) {
-        Gpi_SetErrorString(pp, data_020ffc10);
-        return 2;
+    if (c->connectState == GPI_DISCONNECTED) {
+        Gpi_SetErrorString(connection, gGpiDisconnectedError);
+        return GP_INVALID_CALL;
     }
-    return func_02059f38(pp, buf, a2, a3, cb, user);
+    return Gpi_RequestProfileInfo(connection, profileId, useStored, wait,
+                                  (GpCallbackFunction)callback, user);
 }

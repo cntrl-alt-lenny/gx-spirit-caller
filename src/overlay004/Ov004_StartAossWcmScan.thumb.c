@@ -14,7 +14,7 @@ int Ov004_StartAossWcmScan(const u8 *bssid, const u8 *name, int nameLength, u32 
         gOv004_AossScanBssid = gOv004_AossScanBssidBuffer;
     } else {
         MI_CpuFill8(gOv004_AossScanBssidBuffer, 0xff, 6);
-        gOv004_AossScanBssid = data_020bee7c;
+        gOv004_AossScanBssid = gWcmAnyBssid;
     }
     if (name != 0 && nameLength > 0 && nameLength <= 0x20) {
         for (i = 0; i < nameLength; i++) {
@@ -26,7 +26,7 @@ int Ov004_StartAossWcmScan(const u8 *bssid, const u8 *name, int nameLength, u32 
         gOv004_AossScanName = gOv004_AossScanNameBuffer;
     } else {
         MI_CpuFill8(gOv004_AossScanNameBuffer, 0xff, 0x20);
-        gOv004_AossScanName = data_020bee84;
+        gOv004_AossScanName = gWcmAnyNetworkName;
     }
     if (gOv004_AossDriverState == 3) {
         if (WCM_SearchAsync(gOv004_AossScanBssid, gOv004_AossScanName, gOv004_AossScanMode) == 3) {

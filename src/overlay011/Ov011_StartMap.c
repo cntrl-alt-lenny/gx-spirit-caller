@@ -20,20 +20,20 @@ int Ov011_StartMap(void) {
     REG_BG3CNT = (REG_BG3CNT & ~BGCNT_PRIORITY) | 2;
 
     files = gOv011_MapFiles;
-    func_0201e7e0();
+    Sprite_DoNothing();
     SpriteSet_Load(&gOv011_PersonAnimations, &gOv011_PersonCells, gOv011_PersonSprites, 0, 0,
         ENGINE_MAIN, &files.files[FILES_PERSON], 0, 2 * PALETTE_SIZE, gOv011_PersonLoaded);
-    func_0201e7e0();
+    Sprite_DoNothing();
     SpriteSet_Load(&gOv011_ButtonAnimations, &gOv011_ButtonCells, gOv011_ButtonSprites, 0x2000, 0x40,
         ENGINE_MAIN, &files.files[FILES_BUTTON], 0, PALETTE_SIZE, gOv011_ButtonLoaded);
-    func_0201e7e0();
+    Sprite_DoNothing();
     SpriteSet_Load(&gOv011_RadarAnimations, &gOv011_RadarCells, gOv011_RadarSprites, 0x4000, 0x60,
         ENGINE_MAIN, &files.files[FILES_RADAR], 0, 3 * PALETTE_SIZE, gOv011_RadarLoaded);
-    func_0201e7e0();
+    Sprite_DoNothing();
     SpriteSet_Load(&gOv011_EventAnimations, &gOv011_EventCells, gOv011_EventSprites, 0xdd80, 0x160,
         ENGINE_MAIN, &files.files[FILES_EVENT], 0, 2 * PALETTE_SIZE, gOv011_EventLoaded);
     weekday = gOv011_WeekdayFiles;
-    func_0201e7e0();
+    Sprite_DoNothing();
     SpriteSet_Load(&gOv011_WeekdayAnimations, &gOv011_WeekdayCells, gOv011_WeekdaySprites, 0x1d680,
         0x40, ENGINE_SUB, &weekday, 0, PALETTE_SIZE, gOv011_WeekdayLoaded);
 
@@ -43,7 +43,7 @@ int Ov011_StartMap(void) {
     Ov000_RunWindowFree();
     Ov011_LoadHitMap();
     Text_LoadFonts(0x80);
-    CardData_SetWork(data_ov011_021d4000.gameText);
+    CardData_SetWork(gOv011_MapScene.gameText);
     Ov000_InitScripts();
     GameText_Load(gSave.language);
 

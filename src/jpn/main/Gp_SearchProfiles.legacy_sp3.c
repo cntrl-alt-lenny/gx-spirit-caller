@@ -1,38 +1,28 @@
-typedef struct {
-    char _pad0[0x108];
-    int x108;
-} Conn;
+#include "../game/buddy_service.h"
 
-typedef struct {
-    int x0;
-    int x4;
-    int x8;
-    int xc;
-} Status;
+extern char gGpNoCallbackError[];
 
-typedef void (*StatusCb)(Conn **pp, Status *st, void *user);
+/* Looks for profiles with all the given values; null or 0 for a value that does not matter. At
+ * least one value must be given. */
+int Gp_SearchProfiles(GpConnection **connection, char *nick, char *uniqueNick, char *email,
+                      char *firstName, char *lastName, int icquin, int wait,
+                      GpSearchCallback callback, void *user) {
+    GpConnection *c;
 
-extern void Gpi_SetErrorString(void *context, char *message);
-extern int func_0205f7d0(Conn **pp, int a1, int a2, int a3, int a4, int a5, int a6, int a7,
-                         int a8, StatusCb cb, void *user);
-extern char data_020ffb74[];
-
-int Gp_SearchProfiles(Conn **pp, int a1, int a2, int a3, int a4, int a5, int a6, int a7,
-                  StatusCb cb, void *user) {
-    Conn *c;
-
-    if (pp == 0 || (c = *pp) == 0) {
-        return 2;
+    if (connection == 0 || (c = *connection) == 0) {
+        return GP_INVALID_CALL;
     }
-    if (cb == 0) {
-        Gpi_SetErrorString(pp, data_020ffb74);
-        return 2;
+    if (callback == 0) {
+        Gpi_SetErrorString(connection, gGpNoCallbackError);
+        return GP_INVALID_CALL;
     }
-    if (c->x108 != 0) {
-        Status st = {0};
-        st.x8 = 0x601;
-        cb(pp, &st, user);
-        return 0;
+    if (c->isIdle != 0) {
+        GpProfileSearchReply reply = {0};
+
+        reply.more = GP_SEARCH_COMPLETE;
+        callback(connection, &reply, user);
+        return GP_NO_ERROR;
     }
-    return func_0205f7d0(pp, a1, a2, a3, a4, a5, a6, 0, a7, cb, user);
+    return Gpi_StartProfileSearch(connection, nick, uniqueNick, email, firstName, lastName, icquin,
+                                  0, wait, (GpCallbackFunction)callback, user);
 }

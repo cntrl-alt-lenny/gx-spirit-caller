@@ -13,13 +13,13 @@ struct Func02206b88Self {
 };
 
 extern int Ov002_CanSpecialSummon(int a);
-extern int func_ov002_021ca3f0(int bit, int code);
-extern int Ov002_CountFreeMonsterZonesFor(struct Func02206b88Self *self, int v);
+extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
+extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
 
 int Ov002_CanActivateOjamaTrio(struct Func02206b88Self *self) {
     if (Ov002_CanSpecialSummon(self->f2.bit0) == 0)
         return 0;
-    if (func_ov002_021ca3f0(self->f2.bit0, 0x1670) == 0)
+    if (Ov002_IsSummonTypeAndAttributeAllowed(self->f2.bit0, 0x1670) == 0)
         return 0;
     return Ov002_CountFreeMonsterZonesFor(self, 1 - self->f2.bit0) >= 3;
 }

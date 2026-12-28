@@ -1,6 +1,6 @@
-/* func_02048300: 2-deref read of word at offset 0x20. */
+#include "game/dwc_session.h"
 
-extern char *gDwcFriends;
+/* DwcFriendsWork.unk20: DwcFriends_InitWork clears it; what sets it is not known. */
 int func_02048300(void) {
-    return *(int *)(gDwcFriends + 0x20);
+    return gDwcFriends->unk20;
 }

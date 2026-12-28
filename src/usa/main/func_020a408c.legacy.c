@@ -1,10 +1,10 @@
-extern void func_02093a20(unsigned char *out);
+extern void OS_GetMacAddress(unsigned char *out);
 
 unsigned int func_020a408c(void) {
     unsigned char mac[12];
     unsigned int sum;
     int i;
-    func_02093a20(mac);
+    OS_GetMacAddress(mac);
     for (i = 0, sum = 0; i < 6; i++) {
         sum += mac[i];
     }

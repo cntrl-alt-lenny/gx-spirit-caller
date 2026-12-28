@@ -8,7 +8,7 @@ enum { REQUEST_CLOSE = 1, REQUEST_PAUSE = 2, REQUEST_START = 4, REQUEST_REPLACED
 enum { OPERAND_NUMBER, OPERAND_VALUE };
 enum { SCRIPT_EVENTS = 4, SCRIPT_CALLS = 4, SCRIPT_ITEMS = 256 };
 
-typedef struct {
+typedef struct ScriptObjectState {
     u32 *pc;
     int timer;
     short values[32];
@@ -19,15 +19,33 @@ typedef struct {
 typedef struct {
     int id, unk04[3];
 } ScriptItemState;
+
+enum { LOAD_TEXTURE, LOAD_BACKGROUND, LOAD_SPRITE };    /* ScriptLoadRequest.type */
+enum { SCRIPT_LOADS = 0x90 };
+
+/* A file a script object waits for. */
+typedef struct ScriptLoadRequest {
+    int type;
+    signed char name[0x20];
+    int texture, palette;           /* where in video memory, -1: leave it out */
+    void **out;                     /* not for textures: the load record, its file comes first */
+    void (*callback)(void *arg);
+    void *arg;                      /* the object that waits */
+    void *data;                     /* the file while it is in memory */
+} ScriptLoadRequest;                /* 0x3c bytes */
+
 typedef struct {
     u32 frame;
     u32 seed;                       /* starts with the low half of the frame count */
     short values[SCRIPT_SHARED_VALUES];
     ScriptItemState items[SCRIPT_ITEMS];
-    char pad1048[0x68];
+    ScriptObjectState objects[1];   /* 0x1048: the shared ones; limit says how many are used */
     int limit;
     const char *paths[69];          /* highest index set by the duel effects is 68 */
-    char pad11c8[0x22e0];
+    char pad11c8[0xec];
+    ScriptLoadRequest loads[SCRIPT_LOADS];      /* 0x12b4: a ring */
+    short loadEnd, loadStart;       /* 0x3474 */
+    int billboardMatrix[12];        /* 0x3478 */
 } ScriptShared;                     /* 0x34a8 bytes */
 extern ScriptShared gScriptShared;
 

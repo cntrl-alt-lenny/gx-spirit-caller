@@ -1,22 +1,22 @@
 #include "game/ov002_prediction.h"
 
 extern int Card_IsMonster(int id);
-extern int Ov002_CountFreeMonsterZones(int);
-extern int Ov002_CountsAsTwoTributes(int self, int id, int player, int slot);
-extern int func_ov002_021c38c4(int side, int copy);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CountsAsTwoTributes(int summoner, int id, int player, int slot);
+extern int Ov002_GetHandCardLevel(int side, int copy);
 extern int Ov002_GetNormalSummonOrSetMask(int player, int copy);
 extern int Ov002_AiWeighBattlePosition(int player, int attack, int defense);
 extern int Ov002_AiGetCardPositionPreference(int player, int id, int faceUp, int specialSummon);
-extern int func_ov002_0227c678(int player, int priority, u16 id);
+extern int Ov002_AiShouldKeepCard(int player, int priority, int id);
 extern int Ov002_AiFindPreferredTribute(int player, int forSummon);
 extern int Ov002_AiPickNextTribute(int player, int cardId, int mode, int chosenCount, u16 *chosen);
 extern int Ov002_AiGetTributeCount(int player, int copy, int checkSet);
 extern void Ov002_AiGetHighestAttackAndDefense(int player, int *attack, int *defence,
         int faceUpOnly);
-extern void Ov002_AiPredictSummonedStats(int player, int id, int tributeCount, void *tributes,
+extern void Ov002_AiPredictSummonedStats(int player, int id, int tributeCount, u16 *tributes,
         int *stats);
 extern int func_ov002_0228635c(int player, int card);
-extern int func_ov002_0228c460(int player);
+extern int Ov002_AiAtRiskOfLethalAttack(int player);
 
 int Ov002_AiPickMonsterToSummonOrSet(int player, int *setMonster) {
     int stats[AI_STAT_WORDS];
@@ -51,7 +51,7 @@ int Ov002_AiPickMonsterToSummonOrSet(int player, int *setMonster) {
             if (Card_IsMonster(id) == 0) {
                 continue;
             }
-            if (func_ov002_0227c678(player, 2, (u16)id) != 0) {
+            if (Ov002_AiShouldKeepCard(player, 2, (u16)id) != 0) {
                 continue;
             }
             summonMask = Ov002_GetNormalSummonOrSetMask(player, COPY(row->hand[i]));
@@ -121,7 +121,7 @@ int Ov002_AiPickMonsterToSummonOrSet(int player, int *setMonster) {
     }
     if (Ov002_CountFreeMonsterZones(player)) {
         unsigned int card;
-        int priority = func_ov002_0228c460(player) ? 1 : 2;
+        int priority = Ov002_AiAtRiskOfLethalAttack(player) ? 1 : 2;
         i = 0;
         if (i < DUEL.players[player & 1].handCount) {
             row = &DUEL.players[player & 1];
@@ -130,10 +130,10 @@ int Ov002_AiPickMonsterToSummonOrSet(int player, int *setMonster) {
                 if (!Card_IsMonster(card)) {
                     continue;
                 }
-                if (func_ov002_021c38c4(player, COPY(row->hand[i])) > 4) {
+                if (Ov002_GetHandCardLevel(player, COPY(row->hand[i])) > 4) {
                     continue;
                 }
-                if (func_ov002_0227c678(player, priority, (u16)card)) {
+                if (Ov002_AiShouldKeepCard(player, priority, (u16)card)) {
                     continue;
                 }
                 summonMask = Ov002_GetNormalSummonOrSetMask(player, COPY(row->hand[i]));

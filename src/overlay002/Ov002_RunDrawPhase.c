@@ -6,27 +6,33 @@ extern void Ov002_ShowPrompt(int player, int text);
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_SlotHasCurrentTurnEffectValue(int player, int slot, int effectId, int value);
 extern int Ov002_GetCurrentTurnEffectValue(int player, int slot, int effectId);
-extern int Ov002_IsCardActiveAt(int player, int slot, int id);
+extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern void Ov002_QueueCommand(u16 command, u16, u16, u16);
-extern void Ov002_QueueUpdateEffectNodeToClear(int, int, int, int);
-extern void Ov002_DiscardHandCard(int, int, int);
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
+extern void Ov002_QueueUpdateEffectNodeToClear(int player, int slot, int effectId, int value);
+extern void Ov002_DiscardHandCard(int player, int handIndex, int opposing);
 extern void Ov002_QueueShowCardEffect(int player, int cardId);
 extern int Ov002_QueueDrawCards(int player, int count, int reason);
-extern void Ov002_AddPlayerEffect(int player, int, int, int);
-extern void func_ov002_021e2b3c(void);
-extern void func_ov002_021e2c5c(void);
+extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
 extern void Ov002_QueueSetPlayerFlag(int player, int bit, int enabled);
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 extern void Ov002_RecordEvent(int event, u32 details);
 extern void Ov002_StartLocalSelection(int kind);
-extern int func_ov002_022628e4(int);
+extern int Ov002_IsLockedByYataGarasu(int a);
 
+/* Trigger words of cards that are not in a slot: category 2, with the area in place of the slot. */
+#define OFF_FIELD_TRIGGER_BITS(event, area) (((event) << 25) | (2 << 21) | ((area) << 16))
+enum { ACTION_DRAW = 12 };                      /* DUEL.selectedAction */
+
+/* The steps of the Draw Phase. Steps 7 and 8 repeat until no chain comes. Returns 1 when the phase
+ * is over or skipped. */
 int Ov002_RunDrawPhase(void) {
     int player = DUEL.turnPlayer;
     u32 flags = SLOT(player, PLAYER_EFFECTS).flags;
     int skipTurn = (flags >> 24) & 1;
-    int blockedOrGraveIndex;
+    int blockedOrGraveIndex;                    /* step 0: the draw is skipped; step 3: an index */
     int skipDraw;
     int copy;
     Ov002Player *row;
@@ -41,7 +47,7 @@ int Ov002_RunDrawPhase(void) {
     case 0:
         skipDraw = blockedOrGraveIndex | Ov002_SlotHasEffect(player, PLAYER_EFFECTS, YATA_GARASU);
         if (skipDraw | Ov002_SlotHasEffect(player, PLAYER_EFFECTS, RECKLESS_GREED)) {
-            if (PLAYER_TYPE[player] == COMPUTER_PLAYER && func_ov002_022628e4(player)) {
+            if (PLAYER_TYPE[player] == COMPUTER_PLAYER && Ov002_IsLockedByYataGarasu(player)) {
                 Ov002_QueueCommand(
                         (u16)((player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_LOSE_DUEL), 5, 0, 0);
             } else if (skipTurn) {
@@ -68,12 +74,12 @@ int Ov002_RunDrawPhase(void) {
             side = player ^ (pass == 0 ? 1 : 0);
             if (Ov002_SlotHasEffect(side, PLAYER_EFFECTS, 0x1504)) {
                 Ov002_QueueShowCardEffect(1 - side, 0x1504);
-                func_ov002_021e2b3c();
+                Ov002_BeginEventGroup();
                 for (handIndex = DUEL.players[side & 1].handCount - 1; handIndex >= 0;
                         handIndex--) {
                     Ov002_DiscardHandCard(side, handIndex, 1);
                 }
-                func_ov002_021e2c5c();
+                Ov002_EndEventGroup();
             }
         }
         DUEL.stepState++;
@@ -82,7 +88,9 @@ int Ov002_RunDrawPhase(void) {
     case 2:
         copy = Ov002_GetCurrentTurnEffectValue(player, PLAYER_EFFECTS, 0x14fd);
         if (copy >= 0) {
-            Ov002_TryTriggerEffect((((u32)player << 31) & 0x80000000) | 0x025014fd, (u16)copy, 0);
+            Ov002_TryTriggerEffect((((u32)player << 31) & 0x80000000) |
+                            (OFF_FIELD_TRIGGER_BITS(EVENT_DRAW, NO_EFFECT_SLOT) | 0x14fd),
+                    (u16)copy, 0);
             Ov002_QueueUpdateEffectNodeToClear(player, PLAYER_EFFECTS, 0x14fd, copy);
             return 0;
         }
@@ -103,7 +111,7 @@ int Ov002_RunDrawPhase(void) {
             for (slot = 0, card = row->slots; slot <= LAST_MONSTER_SLOT; slot++, card++) {
                 if (Ov002_IsCardActiveAt(player, slot, 0x14c4)) {
                     Ov002_TryTriggerEffect(
-                            trigger | 0x200000 | (((u32)slot << 16) & 0x1f0000) | 0x14c4,
+                            trigger | TRIGGER_BITS(0) | (((u32)slot << 16) & 0x1f0000) | 0x14c4,
                             (u16)(COPY(card->card)), 0);
                 }
             }
@@ -111,14 +119,14 @@ int Ov002_RunDrawPhase(void) {
                     otherSlot++, otherEntry++) {
                 if (Ov002_IsCardActiveAt(player, otherSlot, 0x1a97)) {
                     Ov002_TryTriggerEffect(
-                            trigger | 0x200000 | (((u32)otherSlot << 16) & 0x1f0000) | 0x1a97,
+                            trigger | TRIGGER_BITS(0) | (((u32)otherSlot << 16) & 0x1f0000) | 0x1a97,
                             (u16)(COPY(otherEntry->card)), 0);
                 }
             }
             blockedOrGraveIndex = DUEL.players[player & 1].graveCount - 1;
             if (blockedOrGraveIndex >= 0) {
                 graveCard = &row->grave[blockedOrGraveIndex];
-                trigger |= (0x004e0000 | MAGICAL_BLAST);
+                trigger |= OFF_FIELD_TRIGGER_BITS(0, GRAVE) | MAGICAL_BLAST;
                 do {
                     if (graveCard->id == MAGICAL_BLAST) {
                         Ov002_TryTriggerEffect(trigger, (u16)(COPY_AT(graveCard)), 0);
@@ -142,7 +150,7 @@ int Ov002_RunDrawPhase(void) {
         return 0;
     case 5:
         if (DUEL.selectionDone) {
-            if (DUEL.selectedAction == 12) {
+            if (DUEL.selectedAction == ACTION_DRAW) {
                 DUEL.stepState++;
                 return 0;
             }

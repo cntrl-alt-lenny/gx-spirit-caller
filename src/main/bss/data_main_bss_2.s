@@ -10,11 +10,11 @@
 
         .bss
 
-        .global data_02105884
-data_02105884:
+        .global gSave_ScriptFlags
+gSave_ScriptFlags:
         .space 0x80
-        .global data_02105904
-data_02105904:
+        .global gSave_SceneStack
+gSave_SceneStack:
         .space 0x38
         .global data_0210593c
 data_0210593c:
@@ -22,44 +22,44 @@ data_0210593c:
         .global data_0210594c
 data_0210594c:
         .space 0x3d
-        .global data_02105989
-data_02105989:
+        .global gSave_Name
+gSave_Name:
         .space 0x15
-        .global data_0210599e
-data_0210599e:
+        .global gSave_Level
+gSave_Level:
         .space 0x2
-        .global data_021059a0
-data_021059a0:
+        .global gSave_Experience
+gSave_Experience:
         .space 0x4
-        .global data_021059a4
-data_021059a4:
+        .global gSave_WifiLevel
+gSave_WifiLevel:
         .space 0x4
-        .global data_021059a8
-data_021059a8:
+        .global gSave_WifiExperience
+gSave_WifiExperience:
         .space 0x10
-        .global data_021059b8
-data_021059b8:
+        .global gSave_PlayerTitleBits
+gSave_PlayerTitleBits:
         .space 0xe
         .global data_021059c6
 data_021059c6:
         .space 0x2
-        .global data_021059c8
-data_021059c8:
+        .global gSave_DuelCounts
+gSave_DuelCounts:
         .space 0x4
-        .global data_021059cc
-data_021059cc:
+        .global gSave_SpiritStates
+gSave_SpiritStates:
         .space 0x2
         .global data_021059ce
 data_021059ce:
         .space 0x2
-        .global data_021059d0
-data_021059d0:
+        .global gSave_SpiritStates_Points
+gSave_SpiritStates_Points:
         .space 0x7c
         .global data_02105a4c
 data_02105a4c:
         .space 0x1
-        .global data_02105a4d
-data_02105a4d:
+        .global gSave_DeckName
+gSave_DeckName:
         .space 0x1b
         .global data_02105a68
 data_02105a68:

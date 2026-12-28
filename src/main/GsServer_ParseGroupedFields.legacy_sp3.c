@@ -1,14 +1,14 @@
 #include "runtime/intrinsics.h"
 #include <runtime/stdio.h>
 
-typedef struct { char _0[0x18]; int table; } rec_02068b54_t;
-extern void GsServer_SetStringField(rec_02068b54_t *rec, void *name, void *value);
+struct GsServer;
+extern void GsServer_SetStringField(struct GsServer *server, char *name, char *value);
 extern int GsServerList_CStringSize(signed char *s, int n);
 extern int func_020aaddc(const char *s);
-extern const char data_02101d54[];
+extern const char gGsServerRowKeyFormat[];
 typedef struct { unsigned char a, b; } BytePair;
 
-void GsServer_ParseGroupedFields(rec_02068b54_t *rec, signed char *p, int n) {
+void GsServer_ParseGroupedFields(struct GsServer *rec, signed char *p, int n) {
     int len;
     signed char *key;
     signed char *names;
@@ -27,7 +27,7 @@ void GsServer_ParseGroupedFields(rec_02068b54_t *rec, signed char *p, int n) {
             signed char *value = p;
             p += len;
             n -= len;
-            GsServer_SetStringField(rec, key, value);
+            GsServer_SetStringField(rec, (char *)key, (char *)value);
         }
     }
     p++;
@@ -55,8 +55,8 @@ void GsServer_ParseGroupedFields(rec_02068b54_t *rec, signed char *p, int n) {
             for(col=0;col<count;col++) {
                 len=GsServerList_CStringSize(p,n);
                 if(len<0) return;
-                sprintf(buf,data_02101d54,key,row);
-                GsServer_SetStringField(rec,buf,p);
+                sprintf(buf,gGsServerRowKeyFormat,key,row);
+                GsServer_SetStringField(rec,buf,(char *)p);
                 p+=len;
                 n-=len;
                 key+=func_020aaddc((const char *)key)+1;

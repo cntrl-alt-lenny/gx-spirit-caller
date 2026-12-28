@@ -1,45 +1,41 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef struct {
-    u16 value;
-    u16 player : 1;
-    u16 rest : 15;
-} Arg;
-extern u32 data_ov002_022ce288[];
-extern char data_ov002_022cf178[];
-extern u16 data_ov002_022d0e6c[];
-extern int Ov002_CountMonsters(int arg0);
+#include "game/ov002_effect_steps.h"
+
+extern int Ov002_CountMonsters(int player);
 extern void Ov002_RequestCardPrompt(int player, int effectId);
-extern const char *Ov002_GetEffectOptionMessage(int id, int index);
-extern void Ov002_ShowOpponentSelection(int player, const char *selection);
+extern int Ov002_GetEffectOptionMessage(int id, int index);
+extern void Ov002_ShowOpponentSelection(int player, int selection);
 extern void Ov002_RequestRandomDiscard(int player, int opposingEffect, int count);
 extern void Ov002_RequestChooseEffectTarget(int player, int effectId, int value);
-extern int Ov002_DestroySlot(int arg0, int arg1, int arg2);
+extern int Ov002_DestroySlot(Ov002Effect *effect, int player, int slot);
 
-int Ov002_ResolveDarkCoffin(Arg *p) {
-    switch (*(u32 *)((char *)data_ov002_022ce288 + 0x5a8)) {
-    case 0x80:
-        if (*(int *)(data_ov002_022cf178 + ((1 - p->player) & 1) * 0x868) != 0 || Ov002_CountMonsters(1 - p->player) != 0) {
-            Ov002_RequestCardPrompt(1 - p->player, p->value);
+/* The opponent chooses: discard one random card, or pick one of their monsters to be destroyed. */
+int Ov002_ResolveDarkCoffin(Ov002Effect *effect) {
+    switch (EFFECTS.resolveResult) {
+    case RESOLVE_BEGIN:
+        if (DUEL.players[(1 - effect->player) & 1].handCount != 0 ||
+                Ov002_CountMonsters(1 - effect->player) != 0) {
+            Ov002_RequestCardPrompt(1 - effect->player, effect->id);
             return 0x7f;
         }
         return 0;
     case 0x7f:
-        Ov002_ShowOpponentSelection(p->player, Ov002_GetEffectOptionMessage(p->value, *(u16 *)((char *)data_ov002_022d0e6c + 0xb0)));
+        Ov002_ShowOpponentSelection(effect->player,
+                Ov002_GetEffectOptionMessage(effect->id, DUEL.replyValues[0]));
         return 0x7e;
     case 0x7e:
-        switch (*(u16 *)((char *)data_ov002_022d0e6c + 0xb0)) {
+        switch (DUEL.replyValues[0]) {
         case 0:
-            Ov002_RequestRandomDiscard(1 - p->player, 1, 1);
+            Ov002_RequestRandomDiscard(1 - effect->player, 1, 1);
             return 0;
         case 1:
-            Ov002_RequestChooseEffectTarget(1 - p->player, p->value, 0);
+            Ov002_RequestChooseEffectTarget(1 - effect->player, effect->id, 0);
             break;
         }
         return 0x7d;
     case 0x7d: {
-        int n = *(u16 *)((char *)data_ov002_022d0e6c + 0xb0);
-        Ov002_DestroySlot((int)p, n & 0xff, (n >> 8) & 0xff);
+        int target = DUEL.replyValues[0]; /* player in the low byte, slot in the high byte */
+
+        Ov002_DestroySlot(effect, target & 0xff, (target >> 8) & 0xff);
         return 0;
     }
     }

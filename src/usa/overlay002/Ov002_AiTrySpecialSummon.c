@@ -5,12 +5,13 @@ extern int Card_IsMonster(int id);
 extern void *Ov002_GetListCard(int index);
 extern int Ov002_GetCardListCount(void);
 extern int Ov002_GetVisibleListCardId(int index);
-extern int Ov002_CountSlotMatches(int self, int);
-extern int Ov002_CountMonsters(int);
-extern int Ov002_CountMonstersByFace(int side, int val);
-extern int Ov002_CountSpellsAndTrapsWithFilters(int player, int, int, int extra);
+extern int Ov002_CountSlotMatches(int self, int arg2);
+extern int Ov002_CountMonsters(int player);
+extern int Ov002_CountMonstersByFace(int player, int faceUp);
+extern int Ov002_CountSpellsAndTrapsWithFilters(int player, int countFaceUp, int countFaceDown,
+        int includeFieldZone);
 extern int Ov002_CountMonstersInGrave(int player);
-extern int Ov002_CountInHand(int, int);
+extern int Ov002_CountInHand(int player, int cardId);
 extern int Ov002_ListCards(int player, int card, int filter);
 extern int Ov002_CountListableCards(int player, int card, int filter);
 extern void Ov002_RecordSelectedAction(int player, int area, int index, int action);

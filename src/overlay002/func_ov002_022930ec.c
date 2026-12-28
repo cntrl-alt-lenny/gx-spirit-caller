@@ -1,26 +1,26 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
 
-extern int func_ov002_0228c460(int player);
-extern int Ov002_EffectFitsSlot(int effect, int player, int slot);
-extern int func_ov002_021c1e44(Ov002Effect *, int, int);
-extern int Ov002_CanChangeControl(int self, int idx, int id);
+extern int Ov002_AiAtRiskOfLethalAttack(int player);
+extern int Ov002_EffectFitsSlot(Ov002Effect *effect, int player, int slot);
+extern int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *, int, int);
+extern int Ov002_CanChangeControl(int player, int slot, int cardId);
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_GetSlotAttack(int, int);
+extern int Ov002_GetSlotAttack(int a, int b);
 
 int func_ov002_022930ec(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     int i;
     int excluded2, excluded1, minimum;
 
-    if (func_ov002_0228c460(effect->player) != 0) {
+    if (Ov002_AiAtRiskOfLethalAttack(effect->player) != 0) {
         return 1;
     }
     excluded2 = SPIRIT_REAPER;
     excluded1 = GEARFRIED_THE_IRON_KNIGHT;
     minimum = 1800;
     for (i = 0; i < MONSTER_SLOTS; i++) {
-        if (Ov002_EffectFitsSlot((int)effect, 1 - effect->player, i) != 0 &&
-                func_ov002_021c1e44(effect, 1 - effect->player, i) == 0 &&
+        if (Ov002_EffectFitsSlot(effect, 1 - effect->player, i) != 0 &&
+                Ov002_IsSlotUnaffectedByEffect(effect, 1 - effect->player, i) == 0 &&
                 Ov002_CanChangeControl(1 - effect->player, i, effect->id) != 0) {
             int id = Ov002_GetSlotCardId(1 - effect->player, i);
             switch (id) {

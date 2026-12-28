@@ -6,8 +6,8 @@ extern struct {
     char pad0[0xa0];
     u16 values[8];
     u16 reply[8];
-} data_ov002_022d0d8c;
-#define REQUEST data_ov002_022d0d8c
+} gOv002_DuelRequestAndReply;
+#define REQUEST gOv002_DuelRequestAndReply
 
 enum { THE_SHALLOW_GRAVE = 0x1365 };
 

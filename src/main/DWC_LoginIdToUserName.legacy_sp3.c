@@ -1,11 +1,8 @@
-/* DWC_LoginIdToUserName: DWCi_Acc_LoginIdToUserName with the number the context keeps at 0x24. */
-typedef struct {
-    char pad0[0x24];
-    unsigned int unk24;
-} Context;
+#include "game/dwc_match.h"
 
-extern void DWCi_Acc_LoginIdToUserName(void *login, unsigned int number, char *out);
+extern void DWCi_Acc_LoginIdToUserName(void *loginId, unsigned int gameCode, char *userName);
 
-void DWC_LoginIdToUserName(Context *context, void *entry, char *out) {
-    DWCi_Acc_LoginIdToUserName(entry, context->unk24, out);
+/* The account user name of a login id, for this game. */
+void DWC_LoginIdToUserName(DwcUserData *userData, FriendKey *loginId, char *out) {
+    DWCi_Acc_LoginIdToUserName(loginId, userData->gameCode, out);
 }

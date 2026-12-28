@@ -2,7 +2,7 @@
 #include "game/card_ids.h"
 
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_FindFaceUpSpellOrTrap(int, int);
+extern int Ov002_FindFaceUpSpellOrTrap(int player, int cardId);
 
 int Ov002_HasCompleteDestinyBoard(int player) {
     if (Ov002_CountActiveCardsOf(player, DESTINY_BOARD, -1) == 0) {

@@ -1,23 +1,22 @@
-#include "ov002_core.h"
+#include "game/ov002_battle.h"
+#include "game/ov002_effect_steps.h"
 
-extern char gOv002_Battle[];
-extern int Ov002_CanAttackMonster(int a, int b, int player, int idx, int mode);
+extern int Ov002_CanAttackMonster(int player, int slot, int targetPlayer, int targetSlot,
+        int checkRestrictions);
 
-int Ov002_FitsSlotShift(struct Ov002Self *self, int player, int idx) {
-    if (idx >= 5) {
+/* Another monster of the player that the attacker could attack in place of the present target. */
+int Ov002_FitsSlotShift(Ov002Effect *effect, int player, int slot) {
+    if (slot >= MONSTER_SLOTS) {
         return 0;
     }
-    if (self->b0 != player) {
+    if (effect->player != player) {
         return 0;
     }
-    if (func_ov002_021c1ef0(self, player, idx) == 0) {
+    if (Ov002_CanTargetSlot(effect, player, slot) == 0) {
         return 0;
     }
-    if (*(int *)(gOv002_Battle + 0x4) == player &&
-        *(int *)(gOv002_Battle + 0x20) == idx) {
+    if (BATTLE.other == player && BATTLE.otherSlot == slot) {
         return 0;
     }
-    return Ov002_CanAttackMonster(*(int *)(gOv002_Battle + 0x0),
-                                *(int *)(gOv002_Battle + 0x1c),
-                                player, idx, 0);
+    return Ov002_CanAttackMonster(BATTLE.player, BATTLE.slot, player, slot, 0);
 }

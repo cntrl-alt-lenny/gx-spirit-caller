@@ -6,9 +6,9 @@
  * return bool" shape with an extracted field.
  */
 
-extern char data_ov011_021d3f20[];
+extern char gOv011_MapScene[];
 
 int Ov011_IsScriptOver(void) {
-    int v = *(int *)(data_ov011_021d3f20 + 0x2b0);
+    int v = *(int *)(gOv011_MapScene + 0x2b0);
     return (((unsigned int)(v << 3) >> 24) == 0);
 }

@@ -1,30 +1,27 @@
 #include "game/ov002_duel.h"
+#include "game/ov002_effect.h"
 
-typedef struct Card {
- u16 id; u16 side:1; u16 unused2:13; u16 flipped:1; u16 unused3:1;
- u16 unused4:5; u16 active:1; u16 unused5:10; u16 pad[9]; u16 effect; u16 owner:1; u16 unused6:15;
-} Card;
 struct State { char pad[0x5a8]; int phase; };
-extern struct State data_ov002_022ce288;
+extern struct State gOv002_Chain;
 
 extern unsigned int Card_GetLevel(int id);
 extern int Card_IsMonster(int id);
 extern int Ov002_GoesToGrave(int arg0);
-extern int Ov002_DealEffectDamage(Card *card, int side, int amount);
+extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
 extern void Ov002_RequestRandomDiscard(int player, int opposingEffect, int count);
-int Ov002_ResolveThestalosTheFirestormMonarch(Card *card) {
- switch(data_ov002_022ce288.phase) {
+int Ov002_ResolveThestalosTheFirestormMonarch(Ov002Effect *card) {
+ switch(gOv002_Chain.phase) {
  case 0x80: {
-  int side=1-card->side;
-  if(data_ov002_022cf16c.players[side&1].handCount==0) return 0;
+  int side=1-card->player;
+  if(gOv002_Duel.players[side&1].handCount==0) return 0;
   Ov002_RequestRandomDiscard(side,1,1);
   return 0x7f;
  }
  case 0x7f:
-  if(Ov002_GoesToGrave(data_ov002_022cf16c.replyValues[0])!=0) {
-   int id=data_ov002_022cf16c.records[data_ov002_022cf16c.replyValues[0]].id;
+  if(Ov002_GoesToGrave(gOv002_Duel.replyValues[0])!=0) {
+   int id=gOv002_Duel.records[gOv002_Duel.replyValues[0]].id;
    if(Card_IsMonster(id)!=0) {
-    Ov002_DealEffectDamage(card,1-card->side,Card_GetLevel(id)*100);
+    Ov002_DealEffectDamage(card,1-card->player,Card_GetLevel(id)*100);
    }
   }
   return 0;

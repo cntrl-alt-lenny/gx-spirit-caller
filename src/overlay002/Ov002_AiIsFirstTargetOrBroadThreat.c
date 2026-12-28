@@ -1,7 +1,7 @@
 #include "game/ov002_ai.h"
 
 extern u16 Ov002_GetTargetSlot(Ov002Effect *, int);
-extern int func_ov002_021b59b0(Ov002Effect *self);
+extern int func_ov002_021b59b0(Ov002Effect *effect);
 
 int Ov002_AiIsFirstTargetOrBroadThreat(Ov002Effect *effect, Ov002Effect *previous) {
     int target;

@@ -17,7 +17,7 @@ struct State {
     unsigned short flags;
     unsigned short active;
 };
-extern struct State data_021a8394;
+extern struct State gTpWork;
 
 void TP_RequestAutoSamplingStartAsync(unsigned int a, unsigned int b, Entry *entries,
     unsigned int n) {
@@ -26,7 +26,7 @@ void TP_RequestAutoSamplingStartAsync(unsigned int a, unsigned int b, Entry *ent
     unsigned int i;
 
     {
-        struct State *p = &data_021a8394;
+        struct State *p = &gTpWork;
 
         p->entries = entries;
         p->count = 0;
@@ -46,13 +46,13 @@ void TP_RequestAutoSamplingStartAsync(unsigned int a, unsigned int b, Entry *ent
     }
     if (!(unsigned char)ok) {
         OS_RestoreIrq(state);
-        data_021a8394.flags |= 2;
-        if (data_021a8394.callback != 0) {
-            data_021a8394.callback(1, 4, 0);
+        gTpWork.flags |= 2;
+        if (gTpWork.callback != 0) {
+            gTpWork.callback(1, 4, 0);
         }
         return;
     }
-    data_021a8394.active |= 2;
-    ((unsigned short *)&data_021a8394)[26] &= ~2;
+    gTpWork.active |= 2;
+    ((unsigned short *)&gTpWork)[26] &= ~2;
     OS_RestoreIrq(state);
 }

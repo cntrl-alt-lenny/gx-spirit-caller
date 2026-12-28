@@ -1,4 +1,4 @@
-#include "game/ov002_dialog.h"
+#include "../game/ov002_dialog.h"
 
 typedef struct { int x, y; } Pair;
 extern int Ov002_GetCardListCount(void);

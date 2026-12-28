@@ -1,31 +1,95 @@
 #include <nitro/os_format.h>
+#include "game/dwc_http.h"
 
-extern int func_020aaddc(const char *s);
-extern int wcslen(const unsigned short *s);
-extern int DwcHttp_AppendFormField(char *self, const char *s, const void *src, unsigned int size);
-extern int func_020416f8(void *self, const char *, const char *value);
-extern char data_020fe68c[], data_020fe698[], data_020fe6a0[], data_020fe6a8[], data_020fe6b0[], data_020fe6b8[], data_020fe6c0[], data_020fe6c8[], data_020fe6d0[], data_020fe6d8[], data_020fe6e0[], data_020fe6e8[], data_020fe6f0[], data_020fe6f8[], data_020fe700[], data_020fe708[], data_020fe720[], data_020fe72c[];
-int DwcAuth_AppendRequestFields(char *self, const char *in, int flag) {
-    char buf[0x21];
-    OS_SNPrintf(buf, 0x21, data_020fe68c, 1, 2);
-    if (DwcHttp_AppendFormField(self, data_020fe698, buf, func_020aaddc(buf))) return 0;
-    if (DwcHttp_AppendFormField(self, data_020fe6a0, in, func_020aaddc(in))) return 0;
-    if (DwcHttp_AppendFormField(self, data_020fe6a8, in + 0xe, func_020aaddc(in + 0xe))) return 0;
-    if (DwcHttp_AppendFormField(self, data_020fe6b0, in + 0x41, func_020aaddc(in + 0x41))) return 0;
-    if (DwcHttp_AppendFormField(self, data_020fe6b8, in + 0x6f, func_020aaddc(in + 0x6f))) return 0;
-    if (DwcHttp_AppendFormField(self, data_020fe6c0, in + 0x15, func_020aaddc(in + 0x15))) return 0;
-    if (DwcHttp_AppendFormField(self, data_020fe6c8, in + 0x1a, func_020aaddc(in + 0x1a))) return 0;
-    if (DwcHttp_AppendFormField(self, data_020fe6d0, in + 0x1d, func_020aaddc(in + 0x1d))) return 0;
-    if (DwcHttp_AppendFormField(self, data_020fe6d8, in + 0x1f, func_020aaddc(in + 0x1f))) return 0;
-    if (DwcHttp_AppendFormField(self, data_020fe6e0, in + 0x2c, func_020aaddc(in + 0x2c))) return 0;
-    if (DwcHttp_AppendFormField(self, data_020fe6e8, in + 0x2f, func_020aaddc(in + 0x2f))) return 0;
-    if (DwcHttp_AppendFormField(self, data_020fe6f0, in + 0x34, func_020aaddc(in + 0x34))) return 0;
-    if (DwcHttp_AppendFormField(self, data_020fe6f8, in + 0x7e, wcslen((const unsigned short *)(in + 0x7e)) * 2)) return 0;
-    if (flag == 1) {
-        if (DwcHttp_AppendFormField(self, data_020fe700, in + 0x4e, func_020aaddc(in + 0x4e))) return 0;
+extern int func_020aaddc(const char *s); /* the length of a text */
+extern int wcslen(const u16 *s);
+
+extern char gDwcAuthSdkVersionFormat[]; /* "%03d%03d" */
+extern char gDwcAuthSdkVersionKey[]; /* "sdkver" */
+extern char gDwcAuthUserIdKey[]; /* "userid" */
+extern char gDwcAuthPasswdKey[]; /* "passwd" */
+extern char gDwcAuthBssidKey[]; /* "bssid" */
+extern char gDwcAuthApInfoKey[]; /* "apinfo" */
+extern char gDwcAuthGameCodeKey[]; /* "gamecd" */
+extern char gDwcAuthMakerCodeKey[]; /* "makercd" */
+extern char gDwcAuthUnitCodeKey[]; /* "unitcd" */
+extern char gDwcAuthMacAddressFieldName[]; /* "macadr" */
+extern char gDwcAuthLangKey[]; /* "lang" */
+extern char gDwcAuthBirthKey[]; /* "birth" */
+extern char gDwcAuthDevTimeKey[]; /* "devtime" */
+extern char gDwcAuthDevNameKey[]; /* "devname" */
+extern char gDwcAuthSsidFieldName[]; /* "ssid" */
+extern char gDwcAuthUserAgentFormat[]; /* "Nitro WiFi SDK/%d.%d" */
+extern char gDwcAuthUserAgentHeader[]; /* "User-Agent" */
+extern char gDwcAuthGameCodeHeader[]; /* "HTTP_X_GAMECD" */
+
+/* Adds the device's form fields and two headers to the request. Returns 1, or 0 on failure. */
+int DwcAuth_AppendRequestFields(DwcHttp *http, const DwcAuthDeviceFields *fields, int withSsid) {
+    char text[0x21];
+
+    OS_SNPrintf(text, sizeof(text), gDwcAuthSdkVersionFormat, 1, 2);
+    if (DwcHttp_AppendFormField(http, gDwcAuthSdkVersionKey, text, func_020aaddc(text))) {
+        return 0;
     }
-    OS_SNPrintf(buf, 0x21, data_020fe708, 1, 2);
-    if (func_020416f8(self, data_020fe720, buf)) return 0;
-    if (func_020416f8(self, data_020fe72c, in + 0x15)) return 0;
+    if (DwcHttp_AppendFormField(http, gDwcAuthUserIdKey, fields->userid,
+                                func_020aaddc(fields->userid))) {
+        return 0;
+    }
+    if (DwcHttp_AppendFormField(http, gDwcAuthPasswdKey, fields->passwd,
+                                func_020aaddc(fields->passwd))) {
+        return 0;
+    }
+    if (DwcHttp_AppendFormField(http, gDwcAuthBssidKey, fields->bssid,
+                                func_020aaddc(fields->bssid))) {
+        return 0;
+    }
+    if (DwcHttp_AppendFormField(http, gDwcAuthApInfoKey, fields->apinfo,
+                                func_020aaddc(fields->apinfo))) {
+        return 0;
+    }
+    if (DwcHttp_AppendFormField(http, gDwcAuthGameCodeKey, fields->gamecd,
+                                func_020aaddc(fields->gamecd))) {
+        return 0;
+    }
+    if (DwcHttp_AppendFormField(http, gDwcAuthMakerCodeKey, fields->makercd,
+                                func_020aaddc(fields->makercd))) {
+        return 0;
+    }
+    if (DwcHttp_AppendFormField(http, gDwcAuthUnitCodeKey, fields->unitcd,
+                                func_020aaddc(fields->unitcd))) {
+        return 0;
+    }
+    if (DwcHttp_AppendFormField(http, gDwcAuthMacAddressFieldName, fields->macadr,
+                                func_020aaddc(fields->macadr))) {
+        return 0;
+    }
+    if (DwcHttp_AppendFormField(http, gDwcAuthLangKey, fields->lang, func_020aaddc(fields->lang))) {
+        return 0;
+    }
+    if (DwcHttp_AppendFormField(http, gDwcAuthBirthKey, fields->birth,
+                                func_020aaddc(fields->birth))) {
+        return 0;
+    }
+    if (DwcHttp_AppendFormField(http, gDwcAuthDevTimeKey, fields->devtime,
+                                func_020aaddc(fields->devtime))) {
+        return 0;
+    }
+    if (DwcHttp_AppendFormField(http, gDwcAuthDevNameKey, fields->devname,
+                                wcslen(fields->devname) * 2)) {
+        return 0;
+    }
+    if (withSsid == 1) {
+        if (DwcHttp_AppendFormField(http, gDwcAuthSsidFieldName, fields->ssid,
+                                    func_020aaddc(fields->ssid))) {
+            return 0;
+        }
+    }
+    OS_SNPrintf(text, sizeof(text), gDwcAuthUserAgentFormat, 1, 2);
+    if (DwcHttp_InsertHeader(http, gDwcAuthUserAgentHeader, text)) {
+        return 0;
+    }
+    if (DwcHttp_InsertHeader(http, gDwcAuthGameCodeHeader, fields->gamecd)) {
+        return 0;
+    }
     return 1;
 }

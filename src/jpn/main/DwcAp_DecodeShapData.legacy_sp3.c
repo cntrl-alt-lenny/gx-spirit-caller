@@ -2,13 +2,13 @@ typedef struct {
     unsigned char order[0x18];
 } perm_0203f590_t;
 
-extern perm_0203f590_t data_020bec10;
-extern signed char *data_020fe408;
-extern signed char *data_020fe3fc;
-extern int DwcAp_DecodeBase64(void *src, unsigned char *dst, int len, int cap);
+extern perm_0203f590_t gDwcApShapByteOrder;
+extern signed char *gDwcApShapKeyPointer;
+extern signed char *gDwcApShapFinalXorKey;
+extern int DwcAp_DecodeBase64(void *src, unsigned char *dst, unsigned int len, unsigned int cap);
 
 void DwcAp_DecodeShapData(void *in, unsigned char *out) {
-    perm_0203f590_t perm = data_020bec10;
+    perm_0203f590_t perm = gDwcApShapByteOrder;
     unsigned char from;
     unsigned char cur;
     unsigned char next;
@@ -18,7 +18,7 @@ void DwcAp_DecodeShapData(void *in, unsigned char *out) {
 
     DwcAp_DecodeBase64(in, out, 0x20, 0x18);
     for (i = 0; i < 0x18; i++) {
-        out[i] ^= data_020fe408[i];
+        out[i] ^= gDwcApShapKeyPointer[i];
     }
     for (i = 0; i < 0x18; i++) {
         from = i;
@@ -35,6 +35,6 @@ void DwcAp_DecodeShapData(void *in, unsigned char *out) {
         }
     }
     for (i = 0; i < 0x18; i++) {
-        out[i] ^= data_020fe3fc[i];
+        out[i] ^= gDwcApShapFinalXorKey[i];
     }
 }

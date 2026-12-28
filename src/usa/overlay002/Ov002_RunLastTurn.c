@@ -6,18 +6,19 @@
 extern void Ov002_ShowPrompt(int player, int text);
 extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
 extern Ov002CardWord *Ov002_GetChosenListCard(void);
-extern int Ov002_CountFreeMonsterZones(int);
-extern int func_ov002_021be2a4(int, int, int);
-extern int Ov002_CanAttackMonster(int, int, int, int, int mode);
-extern int Ov002_CanSpecialSummon(int);
-extern void Ov002_QueueCommand(unsigned short command, unsigned short, unsigned short,
-        unsigned short);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CanAttack(int player, int slot, int mode);
+extern int Ov002_CanAttackMonster(int player, int slot, int targetPlayer, int targetSlot,
+        int checkRestrictions);
+extern int Ov002_CanSpecialSummon(int a);
+extern void Ov002_QueueCommand(unsigned short command, unsigned short a, unsigned short b,
+        unsigned short c);
 extern int Ov002_CountListableCards(int player, int card, int filter);
 extern int Ov002_IsBattlePhaseAllowed(int player);
-extern int Ov002_RunBattleStep(int);
+extern int Ov002_RunBattleStep(int a);
 extern int Ov002_FindLastTurnAttacker(int player);
 extern int Ov002_FindLastTurnDefender(int player);
-extern void func_ov002_0227ab74(int player, Ov002CardWord *card, int faceUp, int position,
+extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp, int position,
         u32 sourceAndFlags);
 
 /* A battle already in progress resumes without another phase entry command. */
@@ -44,7 +45,7 @@ int Ov002_RunLastTurn(void) {
         DUEL.lastTurnState++;
         return 0;
     case 3:
-        func_ov002_0227ab74(player, Ov002_GetChosenListCard(), 1, 0, (LAST_TURN << 16));
+        Ov002_StartSpecialSummon(player, Ov002_GetChosenListCard(), 1, 0, (LAST_TURN << 16));
         DUEL.lastTurnState++;
         return 0;
     case 4:
@@ -53,7 +54,7 @@ int Ov002_RunLastTurn(void) {
             other = 1 - player;
             defenderSlot = Ov002_FindLastTurnDefender(other);
             if (attackerSlot >= 0 && defenderSlot >= 0 &&
-                    func_ov002_021be2a4(player, attackerSlot, 1) &&
+                    Ov002_CanAttack(player, attackerSlot, 1) &&
                     Ov002_CanAttackMonster(player, attackerSlot, other, defenderSlot, 1)) {
                 DUEL.lastTurnState++;
                 return 0;

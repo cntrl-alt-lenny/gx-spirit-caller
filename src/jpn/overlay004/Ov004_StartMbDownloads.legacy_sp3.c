@@ -1,7 +1,7 @@
 #include "ov004_wifi.h"
 #include <nitro/os_irq.h>
 
-extern void MB_DisconnectChild(u32 id);
+extern void MB_DisconnectChild(u32 child);
 
 void Ov004_StartMbDownloads(void) {
     u16 id;

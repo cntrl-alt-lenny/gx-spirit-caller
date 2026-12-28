@@ -4,13 +4,13 @@
 #include "game/deck.h"
 #include "game/save_io.h"
 
-extern void func_02008c10(void);
+extern void Recipe_DoNothing(void);
 extern int Save_ReadRecipe(int slot, NamedDeck *recipe);
 extern char *Recipe_GetDeckName(int recipe);
 extern const char *Recipe_GetDeckFile(int recipe);
 
 int Recipe_Load(int group, int index, NamedDeck *recipe) {
-    func_02008c10();
+    Recipe_DoNothing();
     switch (group) {
     case 0:
         return Save_ReadRecipe(index, recipe);

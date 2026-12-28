@@ -1,11 +1,12 @@
-/* The call relies on the incoming third argument surviving until sprintf. */
 #include <runtime/stdio.h>
+#include "game/buddy_service.h"
 
-extern unsigned char data_021001c8[];
-extern int Gpi_AppendString(void *context, void *buffer, char *text);
+extern char gGpiAppendIntFormat[];    /* %d */
 
-int Gpi_AppendInt(void *context, void *dst, int unused2) {
-    unsigned char buf[0x14];
-    sprintf(buf, data_021001c8);
-    return Gpi_AppendString(context, dst, buf);
+/* Gpi_AppendString for a number. */
+int Gpi_AppendInt(GpConnection **connection, GpBuffer *buffer, int value) {
+    char text[0x14];
+
+    sprintf(text, gGpiAppendIntFormat, value);
+    return Gpi_AppendString(connection, buffer, text);
 }

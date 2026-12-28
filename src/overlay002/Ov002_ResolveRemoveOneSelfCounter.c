@@ -1,17 +1,17 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_battle.h"
 
-extern void func_ov002_021d93e0(unsigned int bit, unsigned int multi, int sentinel);
+extern void func_ov002_021d93e0(int a, int b, int c); /* changes the counters of a slot by c */
 
+/* Asks to take one counter off the source, if it is still the same copy and face up. The helper
+ * does nothing if there is no counter or Card_HasUncappedCounters rejects the card. */
 int Ov002_ResolveRemoveOneSelfCounter(Ov002Effect *effect) {
-    char *rowBase = ((char *)&DUEL) + (effect->player & 1) * (int)sizeof(Ov002Player) + 0x30;
-    Ov002CardWord *row = (Ov002CardWord *)(rowBase + effect->slot * (int)sizeof(Ov002Slot));
-    if (effect->copy != COPY_AT(row)) {
+    if (effect->copy !=
+            DUEL.players[effect->player & 1].slots[effect->slot].card.index * 2 +
+                    DUEL.players[effect->player & 1].slots[effect->slot].card.player) {
         return 0;
     }
-    if (*(unsigned short *)((char *)data_ov002_022cf1a4 + (effect->player & 1) *
-            (int)sizeof(Ov002Player) +
-            effect->slot * (int)sizeof(Ov002Slot)) == 0) {
+    if (DUEL.players[effect->player & 1].slots[effect->slot].faceUp == 0) {
         return 0;
     }
     func_ov002_021d93e0(effect->player, effect->slot, ~0);

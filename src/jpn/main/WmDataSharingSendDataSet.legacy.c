@@ -1,64 +1,46 @@
+/* WmDataSharingSendDataSet: on the parent, sends the set being filled if nobody's data is missing,
+ * and prepares another one. */
+#include "../game/wireless_library.h"
 #include <nitro/mi.h>
 #include <nitro/os_irq.h>
 
 typedef unsigned short u16;
-typedef struct State {
-    u16 blocks[4][256];
-    u16 values[4];
-    u16 index;
-    u16 next;
-    u16 field80c;
-    u16 mask;
-    u16 stride;
-    u16 field812;
-    u16 size;
-    u16 field816;
-    u16 mode;
-    u16 field81a;
-    u16 status;
-} State;
 
-typedef struct Event Event;
-extern int WMi_GetMPReadyAIDs(void);
-extern int WM_SetMPDataToPortEx(int callback, int a1, void *data, unsigned int size,
-        unsigned short a4,
-    unsigned short a5, unsigned short a6);
-extern void WmDataSharingSetDataCallback(Event *event);
-
-void WmDataSharingSendDataSet(State *s, int flag) {
+/* `leaveOut` 1: the set goes out without bit 0 (the parent) in its aids. */
+void WmDataSharingSendDataSet(WmDataSharing *sharing, int leaveOut) {
     int irq = OS_DisableIrq();
 
-    if (s->blocks[s->index][0] == 0) {
-        u16 old;
-        int bits = WMi_GetMPReadyAIDs();
+    if (sharing->sets[sharing->fillIndex].aids == 0) {
+        u16 full;
+        int ready = WMi_GetMPReadyAIDs();
 
-        old = s->index;
-        u16 next = (old + 1) & 3;
-        u16 clear;
+        full = sharing->fillIndex;
+        u16 next = WM_NEXT_SHARED_SET(full);
+        u16 cleared;
         int result;
 
-        if (s->mode == 1) {
-            clear = (next + 1) & 3;
+        if (sharing->isDouble == 1) {
+            cleared = WM_NEXT_SHARED_SET(next);
         } else {
-            clear = next;
+            cleared = next;
         }
-        MIi_CpuClear16(0, s->blocks[clear], 0x200);
-        s->blocks[clear][0] = s->mask & (bits | 1);
-        s->index = next;
-        s->blocks[old][0] = s->mask;
-        if (flag == 1) {
-            s->blocks[old][0] &= ~1;
+        MIi_CpuClear16(0, &sharing->sets[cleared], sizeof(WmSharedSet));
+        sharing->sets[cleared].aids = sharing->aids & (ready | 1);
+        sharing->fillIndex = next;
+        sharing->sets[full].aids = sharing->aids;
+        if (leaveOut == 1) {
+            sharing->sets[full].aids &= ~1;
         }
         OS_RestoreIrq(irq);
-        result = WM_SetMPDataToPortEx((int)WmDataSharingSetDataCallback, (int)s, s->blocks[old],
-            s->size, (u16)(s->mask & bits), s->field816, 1);
-        if (result == 7) {
-            s->values[old] = 0xffff;
-            s->next = (s->next + 1) & 3;
-        } else if (result == 0) {
+        result = WM_SetMPDataToPortEx(WmDataSharingSetDataCallback, sharing, &sharing->sets[full],
+            sharing->setSize, (u16)(sharing->aids & ready), sharing->port, 1);
+        if (result == WM_ERRCODE_NO_CHILD) {
+            sharing->sequences[full] = WM_NO_SEQUENCE;
+            sharing->sentIndex = WM_NEXT_SHARED_SET(sharing->sentIndex);
+        } else if (result == WM_ERRCODE_SUCCESS) {
             return;
-        } else if (result != 2) {
-            s->status = 5;
+        } else if (result != WM_ERRCODE_OPERATING) {
+            sharing->status = WM_SHARING_FAILED;
         }
     } else {
         OS_RestoreIrq(irq);

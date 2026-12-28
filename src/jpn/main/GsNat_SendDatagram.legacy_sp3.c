@@ -1,17 +1,11 @@
-typedef struct {
-    unsigned char  len;
-    unsigned char  family;
-    unsigned short port;
-    unsigned int   addr;
-} sockaddr_02065dc0_t;
+#include "../game/datagrams.h"
 
-extern int Gs_SendDatagram(int sock, void *buf, int len, int flags, sockaddr_02065dc0_t *to, int tolen);
+/* Sends to an address in network byte order and a port in host byte order. */
+int GsNat_SendDatagram(int socket, unsigned int address, int port, void *data, int size) {
+    SocketAddress to;
 
-int GsNat_SendDatagram(int sock, unsigned int addr, int port, void *buf, int len) {
-    sockaddr_02065dc0_t sa;
-
-    sa.addr = addr;
-    sa.family = 2;
-    sa.port = ((port >> 8) & 0xff) | ((port << 8) & 0xff00);
-    return Gs_SendDatagram(sock, buf, len, 0, &sa, 8);
+    to.address = address;
+    to.family = ADDRESS_FAMILY_IPV4;
+    to.port = SWAP_BYTES_16(port);
+    return Gs_SendDatagram(socket, data, size, 0, &to, 8);
 }

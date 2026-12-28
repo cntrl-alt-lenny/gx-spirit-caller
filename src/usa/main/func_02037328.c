@@ -1,23 +1,20 @@
-/* func_02037328: P-9 early-return — negative-flag path + array lookup + 0xff sentinel. */
+#include "../game/sound_state.h"
 
-typedef struct {
-    char                _pad[0x34];
-    unsigned char      *array;       /* +0x34 */
-} container_02037378_t;
+/* The sound to start along with `music`: `link`, or if that is negative the one the definition of
+ * a sequence names in `param`. A negative `link` stays as it is for other music. 0xff means none
+ * and is returned as -1, also when `link` itself is 0xff. */
+int func_02037328(int music, int link) {
+    int result = link;
 
-extern container_02037378_t gSound;
-extern unsigned int func_02034a34(int);
+    if (link < 0) {
+        unsigned int id = Sound_NormaliseSoundId(music);
 
-int func_02037328(int arg0, int arg1) {
-    int v = arg1;
-    if (arg1 < 0) {
-        unsigned int x = func_02034a34(arg0);
-        if ((x & 0x01000000) == 0 && ((x >> 0x14) & 0xf) == 1) {
-            unsigned short idx = (unsigned short)x;
-            unsigned char *p = &gSound.array[idx * 0xc];
-            v = p[6];
+        if ((id & SOUND_ID_EFFECT) == 0 && SOUND_ID_KIND(id) == SOUND_KIND_SEQUENCE) {
+            SoundDef *def = &gSound.defs[(unsigned short)id];
+
+            result = def->param;
         }
     }
-    if (v == 0xff) v = -1;
-    return v;
+    if (result == 0xff) result = -1;
+    return result;
 }

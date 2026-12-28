@@ -1,6 +1,6 @@
 #include "../game/ov002_command.h"
 
-extern void Ov002_RemoveLinksBySource(int index, int source, int removeAll);
+extern void Ov002_RemoveLinksBySource(int index, u16 source, int removeAll);
 extern void Ov002_RemoveEffectsById(int index, int effectId, int removeAll);
 extern void Ov002_RemoveEffectsByKindAndPair(int index, int pair, int kind, int removeAll);
 extern int Ov002_StartScreenCommand(int command, int args, int b, int c);

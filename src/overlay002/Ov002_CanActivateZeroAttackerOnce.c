@@ -15,7 +15,7 @@ int Ov002_CanActivateZeroAttackerOnce(Ov002Effect *effect) {
 
         if (attacker == 1 - effect->player && BATTLE.other == effect->player &&
                 BATTLE.otherSlot == effect->slot) {
-            if (func_ov002_021c1ef0(effect, attacker, BATTLE.slot) != 0) {
+            if (Ov002_CanTargetSlot(effect, attacker, BATTLE.slot) != 0) {
                 return 1;
             }
         }

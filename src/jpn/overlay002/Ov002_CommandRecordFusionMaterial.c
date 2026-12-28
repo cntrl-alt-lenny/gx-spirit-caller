@@ -13,17 +13,17 @@ typedef union {
     } b;
 } Packed;
 
-extern Packed data_ov002_022cdba8[];
+extern Packed gOv002_CardListCards[];
 extern struct {
     unsigned short id : 13;
     unsigned short rest : 3;
     u16 other;
-} data_ov002_022d0170[];
-extern char data_ov002_022cf0a0[];
+} gOv002_DuelCardRecords[];
+extern char gOv002_Duel_GraveCount[];
 extern void *Ov002_GetCardWordByCopy(int copy);
-extern int Ov002_FindCard(int copy);
+extern unsigned int Ov002_FindCard(unsigned int copy);
 extern int Ov002_FindInGrave(int player, int copy);
-extern void Ov002_MoveGraveCopyToEnd(int player, u16 id);
+extern void Ov002_MoveGraveCopyToEnd(int player, int copy);
 extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
 extern int Ov002_IsScreenCommandBusy(int screen);
 static inline int pack(u16 hi, u16 lo) {
@@ -42,13 +42,13 @@ void Ov002_CommandRecordFusionMaterial(void) {
     case 0: {
         Packed *p = Ov002_GetCardWordByCopy(copy);
         if (p) {
-            data_ov002_022cdba8[materialIndex] = *p;
+            gOv002_CardListCards[materialIndex] = *p;
         } else {
             Packed v = {0};
-            v.b.id = data_ov002_022d0170[copy].id;
+            v.b.id = gOv002_DuelCardRecords[copy].id;
             v.b.bit13 = copy;
             v.b.hi = copy >> 1;
-            data_ov002_022cdba8[materialIndex] = v;
+            gOv002_CardListCards[materialIndex] = v;
         }
     }
         if (area == 0x10) {
@@ -62,7 +62,7 @@ void Ov002_CommandRecordFusionMaterial(void) {
         }
         COMMAND_QUEUE.step++;
         if (area == GRAVE) {
-            if (*(int *)(data_ov002_022cf0a0 + (player & 1) * (int)sizeof(Ov002Player)) - 1 !=
+            if (*(int *)(gOv002_Duel_GraveCount + (player & 1) * (int)sizeof(Ov002Player)) - 1 !=
                     Ov002_FindInGrave(player, copy)) {
                 Ov002_MoveGraveCopyToEnd(player, (u16)copy);
                 Ov002_StartScreenCommand(0x16, player, area, copy);

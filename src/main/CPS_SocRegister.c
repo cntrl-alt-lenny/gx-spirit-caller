@@ -1,8 +1,6 @@
-/* CPS_SocRegister: 2-deref store at offset 0xa4 (data->f_4 → ptr → [+0xa4] = arg). */
+/* Gives the running thread its socket. */
+#include "game/cps.h"
 
-extern char gOsThreadInfo[];
-
-void CPS_SocRegister(int v) {
-    char *p = *(char **)(gOsThreadInfo + 0x4);
-    *(int *)(p + 0xa4) = v;
+void CPS_SocRegister(CpsSocket *socket) {
+    gOsThreadInfo.current->socket = socket;
 }

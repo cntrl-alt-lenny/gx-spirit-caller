@@ -23,18 +23,17 @@ A function can match exactly and still be hard to read.
   <img src="https://raw.githubusercontent.com/cntrl-alt-lenny/gx-spirit-caller/progress-visuals/assets/progress-combined.svg" alt="Decompilation progress by region" width="660">
 </p>
 
-**European version (EUR), 27 Dec 2026** (source at `620d8eb93`).
+**European version (EUR), 28 Dec 2026**.
 Run `python tools/progress.py --version eur` for code coverage or
 `python tools/progress.py --version eur --functions` for both function counts.
 
 | Measure | What it tells us |
 |---|---|
 | **99.18%** Natural-C | Share of code bytes (`.text`) in C/C++ files without assembly. It tells us nothing about names. |
-| **9,254 of 11,019** functions named | Symbols without an address in the name. The count can't verify names. |
-| **5,484** of those | The scan found no address names, `arg0`-style placeholders or assembly in these C/C++ definitions. A rough guide to readability. |
+| **10,823 of 11,019** functions named | Symbols without an address in the name. The count can't verify names. |
+| **9,780** of those | The scan found no address names, `arg0`-style placeholders or assembly in these C/C++ definitions. A rough guide to readability. |
 
-**3 of 3 ROMs** (EUR, USA, JPN) matched with `ninja sha1` in the [27 Dec 2026 build](docs/batches/factory-1224-duel.md#checked)
-(`620d8eb93`). Matches include assembly. CI refreshes the charts from source and `delinks.txt` without building ROMs.
+**3 of 3 ROMs** (EUR, USA, JPN) matched with `ninja sha1` in the [28 Dec 2026 build](docs/batches/factory-1228-names-types.md#checked). Matches include assembly. CI refreshes the charts from source and `delinks.txt` without building ROMs.
 
 <details>
 <summary>Heatmaps by region (one cell per source unit, sized by bytes and coloured by match)</summary>

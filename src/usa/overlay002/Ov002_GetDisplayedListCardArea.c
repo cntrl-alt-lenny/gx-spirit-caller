@@ -1,7 +1,7 @@
-#include "game/ov002_dialog.h"
+#include "../game/ov002_dialog.h"
 #include "../game/ov002_list.h"
 
-extern int Ov002_GetListCardArea(int index);
+extern unsigned int Ov002_GetListCardArea(int index);
 
 int Ov002_GetDisplayedListCardArea(Ov002Dialog *dialog, int index) {
     int listKind = -dialog->mode;

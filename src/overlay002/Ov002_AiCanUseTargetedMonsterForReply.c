@@ -2,10 +2,10 @@
 #include "game/ov002_decision_cards.h"
 
 extern u16 Ov002_GetTargetSlot(Ov002Effect *, int);
-extern int Ov002_EffectFitsSlot(int effect, int player, int slot);
+extern int Ov002_EffectFitsSlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_GetSlotLevel(int player, int slot);
 extern int Ov002_CountListableCards(int player, int card, int filter);
-extern int Ov002_CountSpellsAndTraps(int);
+extern int Ov002_CountSpellsAndTraps(int a);
 
 int Ov002_AiCanUseTargetedMonsterForReply(Ov002Effect *effect, Ov002Effect *previous) {
     int i;
@@ -22,8 +22,7 @@ int Ov002_AiCanUseTargetedMonsterForReply(Ov002Effect *effect, Ov002Effect *prev
         pair = Ov002_GetTargetSlot(previous, i);
         side = (u8)pair;
         slot = (u8)((u16)pair >> 8);
-        if (side == effect->player && slot <= 4 && Ov002_EffectFitsSlot((int)effect, side,
-                slot) != 0) {
+        if (side == effect->player && slot <= 4 && Ov002_EffectFitsSlot(effect, side, slot) != 0) {
             switch (effect->id) {
             case NINJITSU_ART_OF_TRANSFORMATION:
                 if (Ov002_CountListableCards(effect->player, effect->id, Ov002_GetSlotLevel(side,

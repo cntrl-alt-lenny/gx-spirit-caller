@@ -1,18 +1,22 @@
-int SOCLi_GetReadBufferOccpiedSize(void *self) {
-    int result;
-    void *p;
-    p = *(void **)((char *)self + 0x64);
-    result = 0;
-    if (p != 0) {
-        signed char mode = *(signed char *)((char *)self + 0x73);
-        if (mode == 1) {
-            void *q = *(void **)((char *)p + 0x104);
-            if (q != 0) {
-                result = *(unsigned short *)((char *)q + 4);
+#include <game/sockets.h>
+
+/* The bytes that a read would find: the first datagram, or the unread data of a stream. */
+int SOCLi_GetReadBufferOccpiedSize(Socket *socket) {
+    int size;
+    RecvPipe *recvPipe;
+
+    recvPipe = socket->recvPipe;
+    size = 0;
+    if (recvPipe != 0) {
+        signed char type = socket->type;
+        if (type == SOCKET_DATAGRAM) {
+            ReceivedDatagram *datagram = recvPipe->firstDatagram;
+            if (datagram != 0) {
+                size = datagram->size;
             }
-        } else if (mode == 0 || mode == 4) {
-            result = *(int *)((char *)self + 0x44) - *(int *)((char *)p + 0xf8);
+        } else if (type == SOCKET_STREAM || type == SOCKET_STREAM_DIRECT) {
+            size = socket->cps.recvLength - recvPipe->consumed;
         }
     }
-    return result;
+    return size;
 }

@@ -1,7 +1,7 @@
 #include "game/ov002_ai.h"
 
 extern unsigned int Ov002_Random(unsigned int upperBound);
-extern int func_ov002_022815a4(int id, int excludeConditional);
+extern int Ov002_AiIsPriorityCard(int id, int excludeConditional);
 extern int Ov002_AiPickMaskedMonsterByStats(int player, unsigned int mask, int attackOrder,
         int defenceOrder);
 extern int Ov002_AiPickRandomSlot(int player, unsigned int mask);
@@ -31,7 +31,7 @@ int Ov002_AiPickWeakNonPrioritySlot(int player, unsigned int mask) {
     for (i = 0; i < count; i++) {
         slot = candidates[i];
         unsigned int card = SLOT(player, slot).card.id;
-        if (func_ov002_022815a4(card, 0)) {
+        if (Ov002_AiIsPriorityCard(card, 0)) {
             rejected |= 1u << (slot + player * AI_MASK_SHIFT);
         }
     }

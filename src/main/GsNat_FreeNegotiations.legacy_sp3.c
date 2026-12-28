@@ -1,10 +1,11 @@
-extern void *data_0219e968;
-extern void DArray_FreeArray(void *);
+struct DArray;
+extern struct DArray *gGsNatNegotiations;
+extern void DArray_FreeArray(struct DArray *array);
 
 void GsNat_FreeNegotiations(void) {
-    if (data_0219e968 == 0) {
+    if (gGsNatNegotiations == 0) {
         return;
     }
-    DArray_FreeArray(data_0219e968);
-    data_0219e968 = 0;
+    DArray_FreeArray(gGsNatNegotiations);
+    gGsNatNegotiations = 0;
 }

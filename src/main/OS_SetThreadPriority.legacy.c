@@ -1,36 +1,39 @@
 #include <nitro/os_irq.h>
+#include <nitro/os_thread.h>
 
-extern void OSi_InsertThreadToList(void *node);
+extern void OSi_InsertThreadToList(OSThread *thread);
 extern void OSi_RescheduleThread(void);
-extern char gOsThreadInfo[];
-extern char data_021a63e0[];
+extern OSThreadInfo gOsThreadInfo;
+extern OSThread gOsIdleThread;
 
-int OS_SetThreadPriority(char *thread, void *priority) {
-    char *cur = *(char **)(gOsThreadInfo + 0x8);
-    char *prev = 0;
-    int state = OS_DisableIrq();
+/* The list is sorted by priority, so a thread whose priority changes is taken out and put in again.
+ * Returns 0 when it is not in the list or is the idle thread, else 1. */
+int OS_SetThreadPriority(OSThread *thread, u32 priority) {
+    OSThread *cur = gOsThreadInfo.list;
+    OSThread *prev = NULL;
+    int irq = OS_DisableIrq();
 
-    while (cur != 0 && cur != thread) {
+    while (cur != NULL && cur != thread) {
         prev = cur;
-        cur = *(char **)(cur + 0x68);
+        cur = cur->nextInList;
     }
 
-    if (cur == 0 || cur == data_021a63e0) {
-        OS_RestoreIrq(state);
+    if (cur == NULL || cur == &gOsIdleThread) {
+        OS_RestoreIrq(irq);
         return 0;
     }
 
-    if (*(void **)(cur + 0x70) != priority) {
-        if (prev == 0) {
-            *(char **)(gOsThreadInfo + 0x8) = *(char **)(thread + 0x68);
+    if (cur->priority != priority) {
+        if (prev == NULL) {
+            gOsThreadInfo.list = thread->nextInList;
         } else {
-            *(char **)(prev + 0x68) = *(char **)(thread + 0x68);
+            prev->nextInList = thread->nextInList;
         }
-        *(void **)(thread + 0x70) = priority;
+        thread->priority = priority;
         OSi_InsertThreadToList(thread);
         OSi_RescheduleThread();
     }
 
-    OS_RestoreIrq(state);
+    OS_RestoreIrq(irq);
     return 1;
 }

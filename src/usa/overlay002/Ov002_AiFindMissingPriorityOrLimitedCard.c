@@ -3,7 +3,7 @@
 
 extern int Ov002_AiIsListCardSelected(int index);
 extern int Ov002_AiHasCardInHandOrField(int player, int cardId);
-extern int func_ov002_02281494(int id, int excludeConditional);
+extern int Ov002_AiIsPriorityCard(int id, int excludeConditional);
 extern int Card_GetDeckLimit(int id);
 
 int Ov002_AiFindMissingPriorityOrLimitedCard(int player) {
@@ -18,7 +18,7 @@ int Ov002_AiFindMissingPriorityOrLimitedCard(int player) {
         if (Ov002_AiHasCardInHandOrField(player, id) != 0) {
             continue;
         }
-        if (func_ov002_02281494(id, 0) != 0) {
+        if (Ov002_AiIsPriorityCard(id, 0) != 0) {
             return listIndex;
         }
         if (Card_GetDeckLimit(id) < 3) {

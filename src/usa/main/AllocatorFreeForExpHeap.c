@@ -1,6 +1,12 @@
-/* AllocatorFreeForExpHeap: the "free" function of an allocator (data_020bedb0). Its heap is at 4. */
+/* The "free" function of an allocator (gExpHeapAllocatorFunctions). */
 #include <nnsys/fnd_heap.h>
 
+/* The start of an allocator. */
+typedef struct {
+    const void *functions;
+    void *heap; /* 0x4 */
+} Allocator;
+
 void AllocatorFreeForExpHeap(void *allocator, void *block) {
-    NNS_FndFreeToExpHeap(*(void **)((char *)allocator + 0x4), block);
+    NNS_FndFreeToExpHeap(((Allocator *)allocator)->heap, block);
 }

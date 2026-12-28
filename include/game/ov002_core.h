@@ -7,7 +7,7 @@
 /* Working stats of one card on the field. Ov002_ComputeBaseCardStats fills in the id
  * and the base values, Ov002_ComputeCardStats the rest. A set bit in a mask
  * switches off effects from the card's own side (1) or the other side (2). */
-typedef struct {
+typedef struct Ov002CardStats {
     int id;
     int kind;           /* 0x04 */
     int unk08;

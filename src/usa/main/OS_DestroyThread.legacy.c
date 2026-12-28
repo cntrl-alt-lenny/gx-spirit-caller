@@ -1,33 +1,35 @@
-/* Destroy a thread with interrupts masked. The current thread needs its own exit path. */
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
+#include <nitro/os_thread.h>
 
-extern int gOsThreadInfo;
+extern OSThreadInfo gOsThreadInfo;
 extern void OS_RescheduleThread(void);
 extern void OSi_ExitThread_Destroy(void);
-extern void OSi_CancelThreadAlarmForSleep(void *thread);
-extern void OSi_RemoveThreadFromList(void *node);
+extern void OSi_CancelThreadAlarmForSleep(OSThread *thread);
+extern void OSi_RemoveThreadFromList(OSThread *thread);
 extern void *OSi_RemoveSpecifiedLinkFromQueue(void *list, void *target);
-extern void OSi_UnlockAllMutex(void *self);
+extern void OSi_UnlockAllMutex(OSThread *thread);
 
-void OS_DestroyThread(void *param0) {
-    void *field78;
-    int irq_state = OS_DisableIrq();
+/* Ends a thread from outside: frees its mutexes and wakes the threads that wait for its end. The
+ * thread that runs ends itself, and that call does not return. */
+void OS_DestroyThread(OSThread *thread) {
+    OSThreadQueue *queue;
+    int irq = OS_DisableIrq();
 
-    if (*(void **)((char *)&gOsThreadInfo + 0x4) == param0) {
+    if (gOsThreadInfo.current == thread) {
         OSi_ExitThread_Destroy();
     }
     OS_DisableScheduler();
-    OSi_UnlockAllMutex(param0);
-    OSi_CancelThreadAlarmForSleep(param0);
-    field78 = *(void **)((char *)param0 + 0x78);
-    if (field78 != 0) {
-        OSi_RemoveSpecifiedLinkFromQueue(field78, param0);
+    OSi_UnlockAllMutex(thread);
+    OSi_CancelThreadAlarmForSleep(thread);
+    queue = thread->queue;
+    if (queue != NULL) {
+        OSi_RemoveSpecifiedLinkFromQueue(queue, thread);
     }
-    OSi_RemoveThreadFromList(param0);
-    *(int *)((char *)param0 + 0x64) = 2;
-    OS_WakeupThread((char *)param0 + 0x9c);
+    OSi_RemoveThreadFromList(thread);
+    thread->state = OS_THREAD_ENDED;
+    OS_WakeupThread(&thread->joiners);
     OS_EnableScheduler();
-    OS_RestoreIrq(irq_state);
+    OS_RestoreIrq(irq);
     OS_RescheduleThread();
 }

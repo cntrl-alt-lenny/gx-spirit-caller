@@ -1,30 +1,33 @@
 #include "game/ov002_areas.h"
-#include "game/ov002_duel.h"
+#include "game/ov002_field.h"
 
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetLevel(int id);
-extern int func_ov002_021ca440(int arg0, int arg1);
+extern int Ov002_CanSpecialSummonCard(int player, int cardId); /* may this card be Special Summoned? */
 extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
-void Ov002_ListCardsForMiracleJurassicEgg(int player, int unused, int limitArg) {
-    unsigned int limit = limitArg;
+/* Lists the Deck's Dinosaurs (type 9) up to maxLevel that may be summoned. */
+void Ov002_ListCardsForMiracleJurassicEgg(int player, int unusedEffectId, int maxLevel) {
     int side = player & 1;
-    unsigned int idx = 0;
-    unsigned int count = data_ov002_022cf16c.players[side].deckCount;
-    if (count > idx) {
-        Ov002CardWord *row = data_ov002_022cf16c.players[side].deck;
-        Ov002Player *base = &data_ov002_022cf16c.players[side];
+    unsigned int i = 0;
+    unsigned int count = DUEL.players[side].deckCount;
+
+    if (count > i) {
+        Ov002CardWord *card = DUEL.players[side].deck;
+        Ov002Player *duelist = &DUEL.players[side];
+
         do {
-            int id = row->id;
+            int id = card->id;
+
             if (Card_GetType(id) == 9) {
-                if (Card_GetLevel(id) <= limit) {
-                    if (func_ov002_021ca440(player, id) != 0) {
-                        Ov002_AddToCardList(player, DECK, idx);
+                if (Card_GetLevel(id) <= maxLevel) {
+                    if (Ov002_CanSpecialSummonCard(player, id) != 0) {
+                        Ov002_AddToCardList(player, DECK, i);
                     }
                 }
             }
-            idx++;
-            row++;
-        } while (idx < base->deckCount);
+            i++;
+            card++;
+        } while (i < duelist->deckCount);
     }
 }

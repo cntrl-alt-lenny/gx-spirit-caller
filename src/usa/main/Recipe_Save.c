@@ -1,11 +1,11 @@
 #include "../game/deck.h"
 
-extern void func_02008bf4(void);
+extern void Recipe_DoNothing(void);
 extern void Recipe_SetAvailable(int group, int index, int available);
 extern int Save_WriteRecipe(int slot, NamedDeck *recipe);
 
 int Recipe_Save(int group, int slot, NamedDeck *recipe) {
-    func_02008bf4();
+    Recipe_DoNothing();
     switch (group) {
     case 0:
         return Save_WriteRecipe(slot, recipe);

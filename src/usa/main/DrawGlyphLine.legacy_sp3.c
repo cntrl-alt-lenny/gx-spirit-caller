@@ -32,7 +32,7 @@ typedef struct Img {
     u32 stride;
 } Img;
 
-typedef struct Args {
+typedef struct GlyphTile {
     u8 *ptr;
     int q;
     int x;
@@ -42,10 +42,10 @@ typedef struct Args {
     int area;
     int b6;
     int depth;
-    int last;
+    u32 colorBase;
 } Args;
 
-extern void LetterChar(Args *a);
+extern void LetterChar(struct GlyphTile *a);
 
 void DrawGlyphLine(Img *img, Outer **out, int x, int y, int n, Src *src) {
     Args a;
@@ -104,7 +104,7 @@ void DrawGlyphLine(Img *img, Outer **out, int x, int y, int n, Src *src) {
     ylow = y - ch * 8;
     a.q = src->q;
     a.w = w;
-    a.last = n - 1;
+    a.colorBase = n - 1;
     a.h = h;
     a.b6 = (*out)->info->b6;
     a.depth = img->depth;

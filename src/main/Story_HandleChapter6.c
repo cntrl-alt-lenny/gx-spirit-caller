@@ -1,14 +1,5 @@
 /* Chapter 6. */
-#include "game/system_work.h"
-
-extern int SysWork_GetPartOfDay(void);
-extern unsigned int StoryEvent_GetTrigger(StoryRequest *event);
-extern unsigned short SysWork_GetDay(void);
-extern unsigned int SysWork_GetDuelResult(void);
-extern int SysWork_GetPlace(void);
-extern void SysWork_SetPlace(unsigned int place);
-extern void SysWork_MarkStoryDay(void);
-extern void Mail_SendSpecial(int index);
+#include "game/system_calls.h"
 
 void Story_HandleChapter6(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();
@@ -18,56 +9,56 @@ void Story_HandleChapter6(StoryRequest *event) {
     }
     switch (system->part) {
     case 1:
-        if (SysWork_GetPartOfDay() != 2) {
+        if (SysWork_GetPartOfDay() != PART_OF_DAY_NIGHT) {
             return;
         }
-        if (StoryEvent_GetTrigger(event) != 4) {
+        if (StoryEvent_GetTrigger(event) != STORY_TRIGGER_ROOM) {
             return;
         }
-        if ((unsigned int)SysWork_GetDay() < (unsigned int)(system->storyDay + 1)) {
+        if (SysWork_GetDay() < system->storyDay + 1) {
             return;
         }
-        *(unsigned int *)((char *)system + 0x900) |= 0x1000000;
-        event->chapterScript = 0x60100;
+        system->staysUp = 1;
+        event->chapterScript = CHAPTER_SCRIPT(6, 1, 0);
         if (system->keepStoryDay != 0) {
             return;
         }
         Mail_SendSpecial(11);
         return;
     case 2:
-        switch (system->unk924) {
+        switch (system->partStep) {
         case 0:
             break;
         case 1:
-            system->unk924 = 4;
+            system->partStep = 4;
+            /* fallthrough */
         case 4:
-            if (SysWork_GetPlace() != 0x6b) {
+            if (SysWork_GetPlace() != PLACE_ON_MAP(MAP_GIRLS_DORM)) {
                 return;
             }
-            event->chapterScript = 0x60200;
-            *(unsigned int *)((char *)system + 0x8e0) = (*(unsigned int *)((char *)system + 0x8e0) &
-                ~1) | 1;
+            event->chapterScript = CHAPTER_SCRIPT(6, 2, 0);
+            system->storyChosen = 1;
             return;
         case 3:
             if (system->storyChosen != 0) {
                 return;
             }
-            if (SysWork_GetDuelResult() == 0) {
-                event->chapterScript = 0x60204;
+            if (SysWork_GetDuelResult() == RESULT_WON) {
+                event->chapterScript = CHAPTER_SCRIPT(6, 2, 4);
                 if (system->keepStoryDay == 0) {
-                    --system->unk924;
+                    --system->partStep;
                 }
                 SysWork_MarkStoryDay();
-                *(unsigned int *)((char *)system + 0x900) &= ~0x1000000;
+                system->staysUp = 0;
             } else {
-                event->chapterScript = 0x60202;
+                event->chapterScript = CHAPTER_SCRIPT(6, 2, 2);
             }
             return;
         case 2:
-            event->chapterScript = 0x60203;
+            event->chapterScript = CHAPTER_SCRIPT(6, 2, 3);
             if (system->keepStoryDay == 0) {
                 system->part = 2;
-                system->unk924 = 5;
+                system->partStep = 5;
             }
             if (system->keepStoryDay != 0) {
                 return;
@@ -77,8 +68,8 @@ void Story_HandleChapter6(StoryRequest *event) {
         }
         break;
     case 3:
-        if (StoryEvent_GetTrigger(event) == 4) {
-            event->chapterScript = 0x60205;
+        if (StoryEvent_GetTrigger(event) == STORY_TRIGGER_ROOM) {
+            event->chapterScript = CHAPTER_SCRIPT(6, 2, 5);
         }
         return;
     }

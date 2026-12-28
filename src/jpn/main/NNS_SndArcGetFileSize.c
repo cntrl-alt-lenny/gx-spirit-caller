@@ -1,11 +1,13 @@
-extern char *gSndArcCurrent;
+#include "game/library_objects.h"
 
-unsigned int NNS_SndArcGetFileSize(unsigned int idx) {
-    char *base = gSndArcCurrent;
-    char *arr = *(char **)(base + 0x84);
+extern SndArc *gSndArcCurrent;
 
-    if (idx >= *(unsigned int *)(arr + 0x8)) {
+/* 0 for a number the current archive does not have. */
+unsigned int NNS_SndArcGetFileSize(unsigned int file) {
+    SndArcFat *fat = (SndArcFat *)gSndArcCurrent->fat;
+
+    if (file >= fat->count) {
         return 0;
     }
-    return *(unsigned int *)(arr + idx * 0x10 + 0x10);
+    return fat->files[file].size;
 }

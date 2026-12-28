@@ -17,7 +17,7 @@ int Save_Read(void) {
     if (Save_Exists() && CARD_IsEnabled()) {
         lock = OS_GetLockID();
         if (lock != -3) {
-            func_0209bef0((u16)lock);
+            Cartridge_LockBackup((u16)lock);
             for (i = 0; i < SAVE_SLOTS && gSaveState.error == 0; i++) {
                 slot = (gSaveState.slot - i + SAVE_SLOTS) % SAVE_SLOTS;
                 address = SAVE_ADDRESS(slot);
@@ -56,7 +56,7 @@ int Save_Read(void) {
                     }
                 }
             }
-            func_0209bee0(lock & 0xffff);
+            Cartridge_UnlockBackup(lock & 0xffff);
             OS_ReleaseLockID(lock);
             if (success) {
                 Save_FindRecipes();

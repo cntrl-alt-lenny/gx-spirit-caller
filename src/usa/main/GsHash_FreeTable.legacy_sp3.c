@@ -1,23 +1,17 @@
-extern char data_020ffaac[];
-extern char data_020ffaa0[];
-extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
-extern void DArray_FreeArray(void *p);
-extern void GsMem_Free(void *block);
+#include "../game/buddy_service.h"
 
-typedef struct {
-    void **items;   /* +0x0 */
-    int count;      /* +0x4 */
-} Self02054684;
+extern char gGsHashTableAssertText[];
+extern char gGsHashFileName[];
 
-void GsHash_FreeTable(Self02054684 *self) {
+void GsHash_FreeTable(HashTable *table) {
     int i;
 
-    if (self == 0) Assert_Fail(data_020ffaac, data_020ffaa0, 0, 0x51);
-    if (self == 0) return;
+    if (table == 0) Assert_Fail(gGsHashTableAssertText, gGsHashFileName, 0, 0x51);
+    if (table == 0) return;
 
-    for (i = 0; i < self->count; i++) {
-        DArray_FreeArray(self->items[i]);
+    for (i = 0; i < table->bucketCount; i++) {
+        DArray_FreeArray(table->buckets[i]);
     }
-    GsMem_Free(self->items);
-    GsMem_Free(self);
+    GsMem_Free(table->buckets);
+    GsMem_Free(table);
 }

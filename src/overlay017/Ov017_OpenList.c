@@ -185,7 +185,7 @@ int Ov017_OpenList(ChoiceList *list, int kind) {
     load.bottom = 16;
     load.useArea = 1;
     load.y = 1;
-    func_02093820();
+    Os_WaitForVBlank();
     GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
 

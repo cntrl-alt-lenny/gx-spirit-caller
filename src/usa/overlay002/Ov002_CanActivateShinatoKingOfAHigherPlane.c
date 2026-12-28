@@ -26,7 +26,7 @@ int Ov002_CanActivateShinatoKingOfAHigherPlane(struct S022068c4 *self) {
         if (self->b9 == self->bit0) return 0;
         if (!self->b14) return 0;
         if (self->kind != 0xe) return 0;
-        return Card_IsMonster(data_ov002_022cf08c.records[self->idx].id) != 0;
+        return Card_IsMonster(gOv002_Duel.records[self->idx].id) != 0;
     }
     return 0;
 }

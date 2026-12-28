@@ -2,8 +2,8 @@
 #include <nitro/mi.h>
 #include <nitro/os_format.h>
 
-extern char *data_020be8d0[];
-extern char data_020c6c30[];
+extern char *gAttributeFileNames[];
+extern char gCardAttributePicturePathFormat[];
 
 void CardText_LoadAttributePicture(int attribute) {
     char path[32];
@@ -16,7 +16,7 @@ void CardText_LoadAttributePicture(int attribute) {
     if (attribute == 0) {
         goto clear;
     }
-    OS_SPrintf(path, data_020c6c30, data_020be8d0[attribute - 1]);
+    OS_SPrintf(path, gCardAttributePicturePathFormat, gAttributeFileNames[attribute - 1]);
     GraphicsLoad_Init(&load);
     load.file = File_Load(path, 4, 0);
     load.layer = gCardText.foreground;

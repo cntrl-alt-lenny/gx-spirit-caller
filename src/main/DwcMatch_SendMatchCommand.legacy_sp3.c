@@ -2,48 +2,54 @@
 #include <nitro/os_format.h>
 #include <nitro/os_time.h>
 
-extern void *DwcMatch_GetWork(void);
-extern int func_0204e9b8(int command, int addr, int port, const int *values, int count);
-extern int func_0204e914(void *, int, void *, char *);
-extern void func_02094688(const void *, void *, int);
-extern char data_020ff968[];
-extern char data_020ff9e8[];
-int DwcMatch_SendMatchCommand(unsigned char type, void *arg1, int arg2, int arg3, const int *values, int count) {
-    char buffer[0x200];
-    char temp[0x10];
+#include "game/dwc_match.h"
+
+extern int DwcMatch_SendBuddyCommand(void *gpConnection, int command, int profileId,
+                                     char *message);
+extern void func_02094688(const void *source, void *destination, int size); /* copies bytes */
+extern char gDwcMatchNumberFormat[]; /* "%u" */
+extern char gDwcMatchNextNumberFormat[]; /* "/%u" */
+
+/* Sends a match command through the server list or as a buddy message, and keeps the ones that
+ * may have to be sent again. */
+int DwcMatch_SendMatchCommand(unsigned char command, int profileId, int address, int port,
+                              const int *values, int count) {
+    char message[0x200];
+    char number[0x10];
     int result;
     int length = 0;
     int i;
-    if (*((unsigned char *)DwcMatch_GetWork() + 0x15) == 0 ||
-        ((*((unsigned char *)DwcMatch_GetWork() + 0x15) == 3 ||
-          *((unsigned char *)DwcMatch_GetWork() + 0x1a6) != 0) && type == 6)) {
-        result = func_0204e9b8(type, arg2, arg3, values, count);
+    DwcMatchWork *work;
+
+    if (DWC_MATCH->matchType == DWC_MATCH_ANYBODY ||
+        ((DWC_MATCH->matchType == DWC_MATCH_JOIN || DWC_MATCH->unk1a6 != 0) &&
+         command == DWC_CMD_CONNECT_DIRECT)) {
+        result = DwcMatch_SendServerCommand(command, address, port, values, count);
     } else {
         if (values != 0 && count != 0) {
-            length = OS_SNPrintf(buffer, 0x200, data_020ff968, values[0]);
+            length = OS_SNPrintf(message, sizeof(message), gDwcMatchNumberFormat, values[0]);
             for (i = 1; i < count; i++) {
-                int n = OS_SNPrintf(temp, 0x10, data_020ff9e8, values[i]);
-                func_02094688(temp, buffer + length, n);
-                length += n;
+                int added = OS_SNPrintf(number, sizeof(number), gDwcMatchNextNumberFormat, values[i]);
+                func_02094688(number, message + length, added);
+                length += added;
             }
         }
-        buffer[length] = 0;
-        result = func_0204e914(*(void **)DwcMatch_GetWork(), type, arg1, buffer);
+        message[length] = 0;
+        result = DwcMatch_SendBuddyCommand(DWC_MATCH->gpConnection, command, profileId, message);
     }
-    if (type == 2 || type == 6 || (unsigned char)(type + 0xf8) <= 1) {
-        char *g;
-        *((unsigned char *)DwcMatch_GetWork() + 0x3cc) = type;
-        *(unsigned short *)((char *)DwcMatch_GetWork() + 0x3ce) = arg3;
-        *(int *)((char *)DwcMatch_GetWork() + 0x3d0) = arg2;
-        *(void **)((char *)DwcMatch_GetWork() + 0x454) = arg1;
-        *(int *)((char *)DwcMatch_GetWork() + 0x458) = count;
-        g = DwcMatch_GetWork();
-        *(unsigned long long *)(g + 0x45c) = OS_GetTick();
+    if (command == DWC_CMD_RESERVE_OK || command == DWC_CMD_CONNECT_DIRECT ||
+        command == DWC_CMD_PEER_ENTRY || command == DWC_CMD_PEER_ENTRY_ACK) {
+        DWC_MATCH->resend.command = command;
+        DWC_MATCH->resend.port = port;
+        DWC_MATCH->resend.address = address;
+        DWC_MATCH->resend.profileId = profileId;
+        DWC_MATCH->resend.count = count;
+        work = DWC_MATCH;
+        work->resend.tick = OS_GetTick();
         if (values != 0 && count != 0) {
-            void *dest = (char *)DwcMatch_GetWork() + 0x3d4;
-            Copy32(values, dest, count * 4);
+            int *saved = DWC_MATCH->resend.values;
+            Copy32(values, saved, count * sizeof(int));
         }
     }
     return result;
 }
-

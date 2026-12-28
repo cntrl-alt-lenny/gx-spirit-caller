@@ -1,8 +1,8 @@
 #include <nitro/os_irq.h>
 
 extern void PXIi_HandlerRecvFifoNotEmpty(void);
-extern unsigned short data_021a81a4;
-extern void (*data_021a81a8[])(int, unsigned int, int);
+extern unsigned short gPxiFifoInitialised;
+extern void (*gPxiFifoCallbacks[])(int, unsigned int, int);
 
 typedef struct {
     char pad[0x388];
@@ -13,13 +13,13 @@ void PXI_InitFifo(void) {
     int irq = OS_DisableIrq();
     int i;
 
-    if (data_021a81a4 == 0) {
-        data_021a81a4 = 1;
+    if (gPxiFifoInitialised == 0) {
+        gPxiFifoInitialised = 1;
         int *block = (int *)0x027ffc00;
 
         block[226] = 0;
         for (i = 0; i < 32; i++) {
-            data_021a81a8[i] = 0;
+            gPxiFifoCallbacks[i] = 0;
         }
         *(volatile unsigned short *)0x04000184 = 0xc408;
         OS_ResetRequestIrqMask(0x40000);

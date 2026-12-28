@@ -1,6 +1,6 @@
 #include "../game/ov002_duel.h"
 
-extern int func_ov002_021c22cc(int player, int index);
+extern int Ov002_CanSlotGoToGrave(int player, int index);
 extern int Ov002_GetSlotLevel(int player, int slot);
 
 struct Card2d38 {
@@ -22,11 +22,11 @@ int Ov002_FitsSlotSendWithinLevelTwelve(struct Card2d38 *card, int player, int i
     if (idx >= 5) {
         return 0;
     }
-    slot = &data_ov002_022cf08c.players[player & 1].slots[idx].card;
+    slot = &gOv002_Duel.players[player & 1].slots[idx].card;
     if (slot->id == 0) {
         return 0;
     }
-    if (func_ov002_021c22cc(player, idx) == 0) {
+    if (Ov002_CanSlotGoToGrave(player, idx) == 0) {
         return 0;
     }
     v = Ov002_GetSlotLevel(player, idx);

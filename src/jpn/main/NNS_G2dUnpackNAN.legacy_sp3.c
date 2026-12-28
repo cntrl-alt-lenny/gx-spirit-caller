@@ -1,73 +1,74 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef struct {
-    int ptr;
-    int other;
-} Pair;
+#include "game/library_objects.h"
 
+/* An animation bank as loaded: the pointers are still offsets. */
 typedef struct {
-    u16 count, flags;
-    int f4, f8;
-    Pair *items;
-} Entry;
+    unsigned short sequenceCount;
+    unsigned short unk02;
+    int sequences; /* 0x04: from the bank */
+    int frames;    /* 0x08 */
+    int contents;  /* 0x0c */
+    int unk10;
+    int extended;  /* 0x14: a block with more data per sequence and frame, 0 if none */
+} AnimBankFile;
 
+/* The data of that block; its offsets count from its own start. */
 typedef struct {
-    u16 count, flags;
-    int f4, f8, fc, f10, f14;
-} Header;
-
-typedef struct {
-    u16 count, flags;
-    int data;
-    int *items;
-} SubEntry;
+    unsigned short frameCount;
+    unsigned short unk02;
+    int unk04;   /* an offset */
+    int *frames; /* an offset for each frame */
+} ExtendedSequence;
 
 typedef struct {
-    u16 count, flags;
-    SubEntry *entries;
-} SubHeader;
+    unsigned short sequenceCount;
+    unsigned short unk02;
+    ExtendedSequence *sequences;
+} ExtendedBank;
 
-void NNS_G2dUnpackNAN(Header *h) {
-    u16 i, j;
-    Entry *entries;
-    char *base8, *basec;
+/* Turns the offsets of a loaded animation bank into pointers. */
+void NNS_G2dUnpackNAN(void *bank) {
+    AnimBankFile *file = (AnimBankFile *)bank;
+    unsigned short i, j;
+    G2dAnimSequence *sequences;
+    char *frames, *contents;
 
-    h->f4 += (int)h;
-    h->f8 += (int)h;
-    h->fc += (int)h;
-    entries = (Entry *)h->f4;
-    base8 = (char *)h->f8;
-    basec = (char *)h->fc;
-    for (i = 0; i < h->count; i++) {
-        entries[i].items = (Pair *)(base8 + (int)entries[i].items);
-        for (j = 0; j < entries[i].count; j++) {
-            entries[i].items[j].ptr = (int)(basec + entries[i].items[j].ptr);
+    file->sequences += (int)file;
+    file->frames += (int)file;
+    file->contents += (int)file;
+    sequences = (G2dAnimSequence *)file->sequences;
+    frames = (char *)file->frames;
+    contents = (char *)file->contents;
+    for (i = 0; i < file->sequenceCount; i++) {
+        sequences[i].frames = (G2dAnimFrame *)(frames + (int)sequences[i].frames);
+        for (j = 0; j < sequences[i].frameCount; j++) {
+            sequences[i].frames[j].content = (void *)(contents + (int)sequences[i].frames[j].content);
         }
     }
-    if (h->f14 != 0) {
-        u32 a;
-        int b;
-        SubHeader *s;
+    if (file->extended != 0) {
+        unsigned int sequenceNo;
+        int frameNo;
+        ExtendedBank *extended;
 
-        h->f14 += (int)h;
-        s = (SubHeader *)(*(int *)&h->f14 + 8);
-        s->entries = (SubEntry *)((int)s->entries + (int)s);
-        for (a = 0; (u32)a < s->count; a++) {
-            SubEntry *e = &s->entries[a];
+        file->extended += (int)file;
+        extended = (ExtendedBank *)(*(int *)&file->extended + 8); /* past the block header */
+        extended->sequences = (ExtendedSequence *)((int)extended->sequences + (int)extended);
+        for (sequenceNo = 0; sequenceNo < extended->sequenceCount; sequenceNo++) {
+            ExtendedSequence *sequence = &extended->sequences[sequenceNo];
 
-            e->data += (int)s;
-            e->items = (int *)((int)e->items + (int)s);
-            b = 0;
-            if ((u32)b < e->count) {
-                u32 offset = 0;
+            sequence->unk04 += (int)extended;
+            sequence->frames = (int *)((int)sequence->frames + (int)extended);
+            /* written out with its own byte offset: a plain for loop compiles differently */
+            frameNo = 0;
+            if ((unsigned int)frameNo < sequence->frameCount) {
+                unsigned int offset = 0;
 
                 do {
-                    int *items = e->items;
+                    int *items = sequence->frames;
 
-                    b++;
-                    *(int *)((char *)items + offset) += (int)s;
+                    frameNo++;
+                    *(int *)((char *)items + offset) += (int)extended;
                     offset += 4;
-                } while ((u32)b < e->count);
+                } while ((unsigned int)frameNo < sequence->frameCount);
             }
         }
     }

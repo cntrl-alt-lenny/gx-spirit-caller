@@ -2,101 +2,101 @@
 
         .bss
 
-        .global data_021a5c50
-data_021a5c50:
+        .global gSndStreamCommandList
+gSndStreamCommandList:
         .space 0xc
-        .global data_021a5c5c
-data_021a5c5c:
+        .global gSndArcStrmPlayers
+gSndArcStrmPlayers:
         .space 0x5c0
-        .global data_021a621c
-data_021a621c:
+        .global gGxVramLockId
+gGxVramLockId:
         .space 0x4
-        .global data_021a6220
-data_021a6220:
+        .global gGxDisplayMode
+gGxDisplayMode:
         .space 0x4
         .global gVramBankState
 gVramBankState:
         .space 0x2
-        .global data_021a6226
-data_021a6226:
+        .global gVramBankState_Bg
+gVramBankState_Bg:
         .space 0x2
-        .global data_021a6228
-data_021a6228:
+        .global gGxVramObjBank
+gGxVramObjBank:
         .space 0x2
-        .global data_021a622a
-data_021a622a:
+        .global gGxArm7VramBanks
+gGxArm7VramBanks:
         .space 0x2
-        .global data_021a622c
-data_021a622c:
+        .global gVramBankState_Texture
+gVramBankState_Texture:
         .space 0x2
-        .global data_021a622e
-data_021a622e:
+        .global gVramBankState_TexturePltt
+gVramBankState_TexturePltt:
         .space 0x2
-        .global data_021a6230
-data_021a6230:
+        .global gVramBankState_ClearImage
+gVramBankState_ClearImage:
         .space 0x2
-        .global data_021a6232
-data_021a6232:
+        .global gVramBankState_BgExtPltt
+gVramBankState_BgExtPltt:
         .space 0x2
-        .global data_021a6234
-data_021a6234:
+        .global gVramBankState_ObjExtPltt
+gVramBankState_ObjExtPltt:
         .space 0x2
-        .global data_021a6236
-data_021a6236:
+        .global gVramBankState_SubBg
+gVramBankState_SubBg:
         .space 0x2
-        .global data_021a6238
-data_021a6238:
+        .global gGxVramSubObjBank
+gGxVramSubObjBank:
         .space 0x2
-        .global data_021a623a
-data_021a623a:
+        .global gGxVramSubBgExtPlttBank
+gGxVramSubBgExtPlttBank:
         .space 0x2
-        .global data_021a623c
-data_021a623c:
+        .global gVramBankState_SubObjExtPltt
+gVramBankState_SubObjExtPltt:
         .space 0x4
-        .global data_021a6240
-data_021a6240:
+        .global gGxSubBgExtPlttSavedBank
+gGxSubBgExtPlttSavedBank:
         .space 0x4
-        .global data_021a6244
-data_021a6244:
+        .global gObjExtPlttAddress
+gObjExtPlttAddress:
         .space 0x4
-        .global data_021a6248
-data_021a6248:
+        .global gGxObjExtPlttBank
+gGxObjExtPlttBank:
         .space 0x4
-        .global data_021a624c
-data_021a624c:
+        .global gGxBgExtPlttStartOffset
+gGxBgExtPlttStartOffset:
         .space 0x4
-        .global data_021a6250
-data_021a6250:
+        .global gGxBgExtPlttLoadAddress
+gGxBgExtPlttLoadAddress:
         .space 0x4
-        .global data_021a6254
-data_021a6254:
+        .global gGX_LoadBgExtPlttBank
+gGX_LoadBgExtPlttBank:
         .space 0x4
-        .global data_021a6258
-data_021a6258:
+        .global gGxSubObjExtPlttLoadBank
+gGxSubObjExtPlttLoadBank:
         .space 0x4
-        .global data_021a625c
-data_021a625c:
+        .global gGxLoadTexFirstAddr
+gGxLoadTexFirstAddr:
         .space 0x4
-        .global data_021a6260
-data_021a6260:
+        .global gGxTexPlttLoadAddress
+gGxTexPlttLoadAddress:
         .space 0x4
-        .global data_021a6264
-data_021a6264:
+        .global gGxTexPlttLoadBank
+gGxTexPlttLoadBank:
         .space 0x4
-        .global data_021a6268
-data_021a6268:
+        .global gGxLoadTexBanks
+gGxLoadTexBanks:
         .space 0x4
-        .global data_021a626c
-data_021a626c:
+        .global gGxLoadTexSecondAddress
+gGxLoadTexSecondAddress:
         .space 0x4
-        .global data_021a6270
-data_021a6270:
+        .global gGxTexFirstBlockSize
+gGxTexFirstBlockSize:
         .space 0x4
-        .global data_021a6274
-data_021a6274:
+        .global gOsiDmaTimerCallbacks
+gOsiDmaTimerCallbacks:
         .space 0x4
-        .global data_021a6278
-data_021a6278:
+        .global gOsiDmaTimerCallbacks_Enabled
+gOsiDmaTimerCallbacks_Enabled:
         .space 0x4
         .global data_021a627c
 data_021a627c:
@@ -104,69 +104,69 @@ data_021a627c:
         .global data_021a62a4
 data_021a62a4:
         .space 0x4
-        .global data_021a62a8
-data_021a62a8:
+        .global gOsiDmaTimerCallbacks_TimerEnabled
+gOsiDmaTimerCallbacks_TimerEnabled:
         .space 0x4
-        .global data_021a62ac
-data_021a62ac:
+        .global gOsiDmaTimerCallbacks_TimerArg
+gOsiDmaTimerCallbacks_TimerArg:
         .space 0x28
-        .global data_021a62d4
-data_021a62d4:
+        .global gOsLocksInitDone
+gOsLocksInitDone:
         .space 0x4
-        .global data_021a62d8
-data_021a62d8:
+        .global gOsExitThreadStack
+gOsExitThreadStack:
         .space 0x4
-        .global data_021a62dc
-data_021a62dc:
+        .global gOsSchedulerLockCount
+gOsSchedulerLockCount:
         .space 0x4
-        .global data_021a62e0
-data_021a62e0:
+        .global gOsLastThreadId
+gOsLastThreadId:
         .space 0x4
-        .global data_021a62e4
-data_021a62e4:
+        .global gOsSwitchThreadCallback
+gOsSwitchThreadCallback:
         .space 0x4
-        .global data_021a62e8
-data_021a62e8:
+        .global gOsCurrentThreadPtr
+gOsCurrentThreadPtr:
         .space 0x4
-        .global data_021a62ec
-data_021a62ec:
+        .global gOsThreadAvailable
+gOsThreadAvailable:
         .space 0x4
         .global gOsThreadInfo
 gOsThreadInfo:
         .space 0x4
-        .global data_021a62f4
-data_021a62f4:
+        .global gOsThreadInfo_CurrentThread
+gOsThreadInfo_CurrentThread:
         .space 0xc
-        .global data_021a6300
-data_021a6300:
+        .global gOsIdleThread
+gOsIdleThread:
         .space 0xc0
-        .global data_021a63c0
-data_021a63c0:
+        .global gOsMainThread
+gOsMainThread:
         .space 0x188
-        .global data_021a6548
-data_021a6548:
+        .global gOsArenaInitialized
+gOsArenaInitialized:
         .space 0x4
-        .global data_021a654c
-data_021a654c:
+        .global gOsExtendedArenaEnabled
+gOsExtendedArenaEnabled:
         .space 0x4
-        .global data_021a6550
-data_021a6550:
+        .global gOsiExceptionUserHandler
+gOsiExceptionUserHandler:
         .space 0x4
-        .global data_021a6554
-data_021a6554:
+        .global gOsiExceptionUserHandlerArg
+gOsiExceptionUserHandlerArg:
         .space 0x4
-        .global data_021a6558
-data_021a6558:
+        .global gOsPreviousExceptionHandler
+gOsPreviousExceptionHandler:
         .space 0x4
-        .global data_021a655c
-data_021a655c:
+        .global gOsiExceptionContext
+gOsiExceptionContext:
         .space 0x80
-        .global data_021a65dc
-data_021a65dc:
+        .global gOsReservedTimers
+gOsReservedTimers:
         .space 0x4
-        .global data_021a65e0
-data_021a65e0:
+        .global gOSi_IsTickInitialised
+gOSi_IsTickInitialised:
         .space 0x4
-        .global data_021a65e4
-data_021a65e4:
+        .global gOsTickResetPending
+gOsTickResetPending:
         .space 0x4

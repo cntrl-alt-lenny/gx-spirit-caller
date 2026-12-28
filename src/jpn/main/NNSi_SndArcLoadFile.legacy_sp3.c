@@ -1,26 +1,33 @@
-extern int NNS_SndArcGetFileSize(int idx);
-extern int NNS_SndHeapAlloc(int self, int size, int b, int c, int d);
-extern int NNS_SndArcReadFile(int idx, int dst, int n, int off);
-extern void DC_StoreRange(int p, int n);
+#include <nitro/os_cache.h>
 
-int NNSi_SndArcLoadFile(int a0, int a1, int a2, int a3, int a4) {
-    int n;
-    int p;
+#include "game/library_objects.h"
 
-    n = NNS_SndArcGetFileSize(a0);
-    if (n == 0) {
+extern unsigned int NNS_SndArcGetFileSize(unsigned int file);
+extern void *NNS_SndHeapAlloc(SndHeap *heap, int size, SndHeapDisposeCallback dispose, int arg1,
+    int arg2);
+extern int NNS_SndArcReadFile(unsigned int file, void *dst, unsigned int size, int offset);
+
+/* Reads a file of the sound archive into a block of the sound heap; dispose, arg1 and arg2 go
+ * with the block. Returns its address, 0 on failure. */
+int NNSi_SndArcLoadFile(int file, SndHeapDisposeCallback dispose, int arg1, int arg2,
+    SndHeap *heap) {
+    unsigned int size;
+    void *memory;
+
+    size = NNS_SndArcGetFileSize(file);
+    if (size == 0) {
         return 0;
     }
-    if (a4 == 0) {
+    if (heap == 0) {
         return 0;
     }
-    p = NNS_SndHeapAlloc(a4, n + 0x20, a1, a2, a3);
-    if (p == 0) {
+    memory = NNS_SndHeapAlloc(heap, size + 0x20, dispose, arg1, arg2);
+    if (memory == 0) {
         return 0;
     }
-    if (n != NNS_SndArcReadFile(a0, p, n, 0)) {
+    if (size != NNS_SndArcReadFile(file, memory, size, 0)) {
         return 0;
     }
-    DC_StoreRange(p, n);
-    return p;
+    DC_StoreRange(memory, size);
+    return (int)memory;
 }

@@ -1,21 +1,8 @@
 /* Chapter 17. */
-#include "game/system_work.h"
-
-extern int SysWork_GetPartOfDay(void);
-extern int SysWork_GetTimeSlot(void);
-extern int SysWork_IsWeekday(void);
-extern void SysWork_SetMusic(unsigned int music);
-extern void SysWork_ClearMusic(void);
-extern unsigned short SysWork_GetDay(void);
-extern unsigned int SysWork_GetDuelResult(void);
-extern int SysWork_GetPlace(void);
-extern void MapPlace_Open(int place);
-extern void SysWork_MarkStoryDay(void);
-extern unsigned int StoryEvent_GetTrigger(StoryRequest *event);
+#include "game/system_calls.h"
 
 void Story_HandleChapter17(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();
-    int x;
 
     if (system->unk8d8 == 0) {
         return;
@@ -30,62 +17,61 @@ void Story_HandleChapter17(StoryRequest *event) {
         if (SysWork_GetTimeSlot() != 5) {
             return;
         }
-        if ((unsigned int)SysWork_GetDay() < (unsigned int)(system->storyDay + 1)) {
+        if (SysWork_GetDay() < system->storyDay + 1) {
             return;
         }
-        event->chapterScript = 0x00110100;
-        *(int *)((char *)system + 0x900) |= 0x1000000;
+        event->chapterScript = CHAPTER_SCRIPT(17, 1, 0);
+        system->staysUp = 1;
         break;
     case 2:
-        if (SysWork_GetPartOfDay() != 2) {
+        if (SysWork_GetPartOfDay() != PART_OF_DAY_NIGHT) {
             return;
         }
-        if (StoryEvent_GetTrigger(event) != 4) {
+        if (StoryEvent_GetTrigger(event) != STORY_TRIGGER_ROOM) {
             return;
         }
-        event->chapterScript = 0x00110200;
-        MapPlace_Open(4);
-        SysWork_SetMusic(0x13);
+        event->chapterScript = CHAPTER_SCRIPT(17, 2, 0);
+        MapPlace_Open(MAP_POWER_PLANT);
+        SysWork_SetMusic(19);
         break;
     case 3:
-        switch (system->unk924) {
+        switch (system->partStep) {
         case 0:
             break;
         case 1:
-            system->unk924 = 4;
+            system->partStep = 4;
+            /* fallthrough */
         case 4:
-            if (SysWork_GetPlace() != 0x69) {
+            if (SysWork_GetPlace() != PLACE_ON_MAP(MAP_POWER_PLANT)) {
                 return;
             }
-            event->chapterScript = 0x00110300;
+            event->chapterScript = CHAPTER_SCRIPT(17, 3, 0);
             SysWork_ClearMusic();
-            x = *(int *)((char *)system + 0x8e0);
-            x = (x & ~1) | 1;
-            *(int *)((char *)system + 0x8e0) = x;
+            system->storyChosen = 1;
             break;
         case 3:
             if (system->storyChosen != 0) {
                 return;
             }
-            if (SysWork_GetDuelResult() == 0) {
-                event->chapterScript = 0x00110301;
+            if (SysWork_GetDuelResult() == RESULT_WON) {
+                event->chapterScript = CHAPTER_SCRIPT(17, 3, 1);
             } else {
-                event->chapterScript = 0x00110302;
+                event->chapterScript = CHAPTER_SCRIPT(17, 3, 2);
             }
             break;
         case 2:
-            event->chapterScript = 0x00110303;
+            event->chapterScript = CHAPTER_SCRIPT(17, 3, 3);
             SysWork_MarkStoryDay();
-            *(int *)((char *)system + 0x900) &= ~0x1000000;
+            system->staysUp = 0;
             break;
         }
         break;
     case 4:
-        if ((unsigned int)SysWork_GetDay() < (unsigned int)(system->storyDay + 1)) {
+        if (SysWork_GetDay() < system->storyDay + 1) {
             return;
         }
         if (SysWork_GetTimeSlot() == 5) {
-            event->chapterScript = 0x00110400;
+            event->chapterScript = CHAPTER_SCRIPT(17, 4, 0);
         }
         break;
     }

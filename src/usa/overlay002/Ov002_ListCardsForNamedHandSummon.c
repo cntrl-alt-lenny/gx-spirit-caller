@@ -1,7 +1,7 @@
 #include "../game/ov002_effect_steps.h"
 
 extern int Card_HasSameName(int first, int second);
-extern int func_ov002_021ca310(int, int);
+extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 
 void Ov002_ListCardsForNamedHandSummon(int player, int effectId, int filter) {
     int replacement;
@@ -36,7 +36,7 @@ void Ov002_ListCardsForNamedHandSummon(int player, int effectId, int filter) {
     if (Card_HasSameName(id, replacement) == 0) {
         return;
     }
-    if (func_ov002_021ca310(player, replacement) == 0) {
+    if (Ov002_IsSummonTypeAndAttributeAllowed(player, replacement) == 0) {
         return;
     }
     Ov002_AddToCardList(player, HAND, filter);

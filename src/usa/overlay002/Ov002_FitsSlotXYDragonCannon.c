@@ -1,20 +1,27 @@
-#include "ov002_core.h"
+#include "../game/ov002_effect_steps.h"
+#include "../game/ov002_battle.h"
 
-int Ov002_FitsSlotXYDragonCannon(struct Ov002Self *arg0, int player, int idx) {
-    int poff = (player & 1) * 0x868;
-    int ioff = idx * 0x14;
-    struct Ov002Slot *slot = (struct Ov002Slot *)(data_ov002_022cf08c + poff + 0x30 + ioff);
-    if (slot->id == 0)
+extern int Ov002_IsTrapMonster(int player, int slot);
+
+/* An opposing face-up Spell or Trap card, trap monsters included, that can be targeted and
+ * destroyed. */
+int Ov002_FitsSlotXYDragonCannon(Ov002Effect *effect, int player, int slot) {
+    int row = PLAYER_OFFSET(player);
+    int offset = SLOT_OFFSET(slot);
+    char *base = (char *)&DUEL + row;
+    char *cards = base + 0x30;
+    Ov002CardWord *card = (Ov002CardWord *)(cards + offset);
+    if (card->id == 0)
         return 0;
-    if (player == arg0->b0)
+    if (player == effect->player)
         return 0;
-    if (idx < 5) {
-        if (Ov002_IsTrapMonster(player, idx) == 0)
+    if (slot < MONSTER_SLOTS) {
+        if (Ov002_IsTrapMonster(player, slot) == 0)
             return 0;
     }
-    if (*(unsigned short *)(data_ov002_022cf0c4 + poff + ioff) == 0)
+    if (*(u16 *)(gOv002_Duel_SlotActive + row + offset) == 0)
         return 0;
-    if (func_ov002_021c1e10(arg0, player, idx) == 0)
+    if (Ov002_CanTargetSlot(effect, player, slot) == 0)
         return 0;
-    return func_ov002_021c1fa4(arg0, player, idx, 1) != 0;
+    return func_ov002_021c1fa4(effect, player, slot, 1) != 0;
 }

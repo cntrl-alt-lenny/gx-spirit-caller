@@ -1,26 +1,27 @@
 #include "../game/ov002_duel.h"
 
-extern void Ov002_CopyCardWord(int *dst, const int *src);
+extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
 extern int Ov002_CardWordsEqual(int *a, int *b);
 extern void Ov002_ClearDuelBytes(void *dst, int size);
-int func_ov002_021c3714(int player, int *value) {
+int Ov002_RemoveFromHand(int player, int *value) {
     unsigned int index = 0;
     player &= 1;
-    if (index < data_ov002_022cf08c.players[player].handCount) {
+    if (index < gOv002_Duel.players[player].handCount) {
         do {
-            if (Ov002_CardWordsEqual((int *)&data_ov002_022cf08c.players[player].hand[index], value)) {
-                --data_ov002_022cf08c.players[player].handCount;
-                if (index < data_ov002_022cf08c.players[player].handCount) {
+            if (Ov002_CardWordsEqual((int *)&gOv002_Duel.players[player].hand[index], value)) {
+                --gOv002_Duel.players[player].handCount;
+                if (index < gOv002_Duel.players[player].handCount) {
                     do {
-                        Ov002_CopyCardWord((int *)&data_ov002_022cf08c.players[player].hand[index], (int *)&data_ov002_022cf08c.players[player].hand[index + 1]);
+                        Ov002_CopyCardWord(&gOv002_Duel.players[player].hand[index],
+                                &gOv002_Duel.players[player].hand[index + 1]);
                         ++index;
-                    } while (index < data_ov002_022cf08c.players[player].handCount);
+                    } while (index < gOv002_Duel.players[player].handCount);
                 }
-                Ov002_ClearDuelBytes(&data_ov002_022cf08c.players[player].hand[data_ov002_022cf08c.players[player].handCount], 4);
+                Ov002_ClearDuelBytes(&gOv002_Duel.players[player].hand[gOv002_Duel.players[player].handCount], 4);
                 return 1;
             }
             ++index;
-        } while (index < data_ov002_022cf08c.players[player].handCount);
+        } while (index < gOv002_Duel.players[player].handCount);
     }
     return 0;
 }

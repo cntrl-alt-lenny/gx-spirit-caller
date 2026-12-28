@@ -1,14 +1,17 @@
-typedef long long s64;
+#include <nitro/types.h>
+
 struct Vec {
-    int x, y, z;
+    fx32 x, y, z;
 };
 
-void VEC_CrossProduct(struct Vec *left, struct Vec *right, struct Vec *out) {
-    s64 x = (s64)left->y * right->z - (s64)left->z * right->y;
-    s64 y = (s64)left->z * right->x - (s64)left->x * right->z;
-    s64 z = (s64)left->x * right->y - (s64)left->y * right->x;
+/* result = left x right. An fx32 has 12 fraction bits: each difference of two products has 24 and
+ * is rounded back to 12. */
+void VEC_CrossProduct(struct Vec *left, struct Vec *right, struct Vec *result) {
+    fx64 x = (fx64)left->y * right->z - (fx64)left->z * right->y;
+    fx64 y = (fx64)left->z * right->x - (fx64)left->x * right->z;
+    fx64 z = (fx64)left->x * right->y - (fx64)left->y * right->x;
 
-    out->x = (int)((x + 0x800) >> 12);
-    out->y = (int)((y + 0x800) >> 12);
-    out->z = (int)((z + 0x800) >> 12);
+    result->x = (int)((x + 0x800) >> 12);
+    result->y = (int)((y + 0x800) >> 12);
+    result->z = (int)((z + 0x800) >> 12);
 }

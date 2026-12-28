@@ -1,26 +1,23 @@
-#include "game/ov002_areas.h"
-#include "game/ov002_duel.h"
+#include "game/ov002_field.h"
 
-extern unsigned int Card_GetType(int id);
-extern unsigned int Card_GetLevel(int id);
+#define TYPE_SPELLCASTER 0x12       /* Inferred from the cards that ask for it. */
+
+extern u32 Card_GetType(int id);
+extern u32 Card_GetLevel(int id);
 extern int Card_IsMonster(int id);
-extern int func_ov002_021ca440(int arg0, int arg1);
+extern int Ov002_CanSpecialSummonCard(int player, int cardId);
 extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
-void Ov002_ListCardsForApprenticeMagician(int player, int unused1, int unused2) {
+/* Spellcasters of Level 2 or lower in the deck that pass the summon check. */
+void Ov002_ListCardsForApprenticeMagician(int player, int unusedCard, int unusedFilter) {
     u32 i;
-    int side = player & 1;
-    i = 0;
-    if (data_ov002_022cf16c.players[side].deckCount <= i) return;
-    {
-        Ov002CardWord *p;
-        p = data_ov002_022cf16c.players[side].deck;
-        do {
-            int id = p->id;
-            if (Card_IsMonster(id) && (int)Card_GetLevel(id) <= 2 && Card_GetType(id) == 0x12 && func_ov002_021ca440(player, id))
-                Ov002_AddToCardList(player, DECK, i);
-            i++;
-            p++;
-        } while (i < data_ov002_022cf16c.players[side].deckCount);
+
+    for (i = 0; i < DUEL.players[player & 1].deckCount; i++) {
+        int id = DUEL.players[player & 1].deck[i].id;
+
+        if (Card_IsMonster(id) && (int)Card_GetLevel(id) <= 2 &&
+                Card_GetType(id) == TYPE_SPELLCASTER && Ov002_CanSpecialSummonCard(player, id)) {
+            Ov002_AddToCardList(player, DECK, i);
+        }
     }
 }

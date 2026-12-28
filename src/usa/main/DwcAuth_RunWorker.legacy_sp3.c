@@ -1,71 +1,94 @@
+#include <nitro/types.h>
 #include <nitro/os_sync.h>
 #include <nitro/os_time.h>
+#include "../game/dwc_http.h"
 
-typedef unsigned long long u64;
-extern char *data_0219d8f4;
-extern void DwcAuth_SetStatus(int a);
+extern void DwcAuth_SetStatus(int status);
 extern int DwcAuth_ProcessReply(void);
-extern int func_020400fc(int arg);
-extern void DwcHttp_CleanupRequest(void *self);
 extern void OS_Sleep(unsigned int delay);
-extern u64 _ll_udiv(u64 a, u64 b);
+extern unsigned long long _ll_udiv(unsigned long long a, unsigned long long b);
 
+/* The login's thread: waits for each request and either ends with a status or, 5 seconds later,
+ * sends the request again. */
 void DwcAuth_RunWorker(void) {
     int retries = 0;
-    int mode;
+    int readWifiInfo;
     int status;
-    u64 start;
+    unsigned long long start;
+
     for (;;) {
-        if (*(int *)(*(char **)(data_0219d8f4 + 0x1314) + 0x1ba0) != 0)
-            OS_JoinThread(*(char **)(data_0219d8f4 + 0x1314) + 0x1b34);
-        status = *(int *)(*(char **)(data_0219d8f4 + 0x1314) + 0x1020);
-        if (status != 8) {
-            *(int *)(data_0219d8f4 + 0x1008) = 0x4e84;
-            status = *(int *)(*(char **)(data_0219d8f4 + 0x1314) + 0x1020);
-            if (status == 7) { DwcAuth_SetStatus(20); return; }
+        if (gDwcAuthWork->http->thread.id != 0) {
+            OS_JoinThread(&gDwcAuthWork->http->thread);
+        }
+        status = gDwcAuthWork->http->result;
+        if (status != DWC_HTTP_DONE) {
+            gDwcAuthWork->result.code = DWC_AUTH_CODE_ERROR;
+            status = gDwcAuthWork->http->result;
+            if (status == DWC_HTTP_STOPPED) {
+                DwcAuth_SetStatus(DWC_AUTH_STOPPED);
+                return;
+            }
             if (retries > 2) {
-                if (status == 2) { DwcAuth_SetStatus(9); return; }
-                if (status == 3) { DwcAuth_SetStatus(11); return; }
-                DwcAuth_SetStatus(13); return;
+                if (status == DWC_HTTP_ERROR_RESOLVE) {
+                    DwcAuth_SetStatus(DWC_AUTH_ERROR_RESOLVE);
+                    return;
+                }
+                if (status == DWC_HTTP_ERROR_CONNECT) {
+                    DwcAuth_SetStatus(DWC_AUTH_ERROR_CONNECT);
+                    return;
+                }
+                DwcAuth_SetStatus(13);
+                return;
             }
             ++retries;
-            mode = 1;
+            readWifiInfo = 1;
         } else {
             status = DwcAuth_ProcessReply();
             switch (status) {
-            case 21: DwcAuth_SetStatus(21); return;
+            case DWC_AUTH_DONE:
+                DwcAuth_SetStatus(DWC_AUTH_DONE);
+                return;
             case 16:
-                if (retries > 2) { DwcAuth_SetStatus(16); return; }
+                if (retries > 2) {
+                    DwcAuth_SetStatus(16);
+                    return;
+                }
                 ++retries;
-                mode = 0;
+                readWifiInfo = 0;
                 break;
-            case 17: DwcAuth_SetStatus(status); return;
+            case 17:
+                DwcAuth_SetStatus(status);
+                return;
             default:
-                if (retries >= 2) { DwcAuth_SetStatus(status); return; }
+                if (retries >= 2) {
+                    DwcAuth_SetStatus(status);
+                    return;
+                }
                 ++retries;
-                mode = 1;
+                readWifiInfo = 1;
                 break;
             }
         }
         start = OS_GetTick();
-        while (_ll_udiv((OS_GetTick() - start) << 6, 0x82ea) < 5000) {
-            OS_LockMutex(data_0219d8f4 + 0x13d8);
-            if (*(int *)(data_0219d8f4 + 0x13f0) == 1) {
-                *(int *)(data_0219d8f4 + 0x1008) = 0x4e84;
-                OS_UnlockMutex(data_0219d8f4 + 0x13d8);
-                DwcAuth_SetStatus(20); return;
+        while (_ll_udiv((OS_GetTick() - start) << 6, 33514) < 5000) {
+            OS_LockMutex(&gDwcAuthWork->mutex);
+            if (gDwcAuthWork->stop == 1) {
+                gDwcAuthWork->result.code = DWC_AUTH_CODE_ERROR;
+                OS_UnlockMutex(&gDwcAuthWork->mutex);
+                DwcAuth_SetStatus(DWC_AUTH_STOPPED);
+                return;
             }
-            OS_UnlockMutex(data_0219d8f4 + 0x13d8);
+            OS_UnlockMutex(&gDwcAuthWork->mutex);
             OS_Sleep(5000);
         }
-        DwcHttp_CleanupRequest(*(void **)(data_0219d8f4 + 0x1314));
-        OS_LockMutex(data_0219d8f4 + 0x13d8);
-        *(int *)(data_0219d8f4 + 0x1004) = func_020400fc(mode);
-        if (*(int *)(data_0219d8f4 + 0x1004) != 0) {
-            *(int *)(data_0219d8f4 + 0x1008) = 0x4e84;
-            OS_UnlockMutex(data_0219d8f4 + 0x13d8);
+        DwcHttp_CleanupRequest(gDwcAuthWork->http);
+        OS_LockMutex(&gDwcAuthWork->mutex);
+        gDwcAuthWork->status = DwcAuth_SendRequest(readWifiInfo);
+        if (gDwcAuthWork->status != 0) {
+            gDwcAuthWork->result.code = DWC_AUTH_CODE_ERROR;
+            OS_UnlockMutex(&gDwcAuthWork->mutex);
             return;
         }
-        OS_UnlockMutex(data_0219d8f4 + 0x13d8);
+        OS_UnlockMutex(&gDwcAuthWork->mutex);
     }
 }

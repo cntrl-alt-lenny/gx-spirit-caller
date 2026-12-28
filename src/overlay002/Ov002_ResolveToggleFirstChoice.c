@@ -1,8 +1,11 @@
-/* Ov002_ResolveToggleFirstChoice: unless arg0's bit2 (of +4) is set, toggle arg1's +8 u16
- * between 0 and 1; always return 0. */
-#include "ov002_core.h"
-int Ov002_ResolveToggleFirstChoice(void *arg0, void *arg1) {
-    if ((unsigned)(*(u16 *)((char *)arg0 + 4) << 29) >> 31) return 0;
-    *(u16 *)((char *)arg1 + 8) = (*(u16 *)((char *)arg1 + 8) == 0);
+#include "game/ov002_chain.h"
+
+/* Unless this effect is negated, turns the first choice of the previous effect from 0 to 1, and any
+ * other value to 0. */
+int Ov002_ResolveToggleFirstChoice(Ov002Effect *effect, Ov002Effect *previous) {
+    if (effect->effectNegated) {
+        return 0;
+    }
+    previous->targets[0] = previous->targets[0] == 0;
     return 0;
 }

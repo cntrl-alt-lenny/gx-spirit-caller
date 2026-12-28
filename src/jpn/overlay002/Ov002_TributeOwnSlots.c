@@ -1,20 +1,11 @@
-#include "game/ov002_areas.h"
+#include "../game/ov002_chain.h"
 
-extern int Ov002_MoveSlotsByEffect(void *self, int mask, int kind, int flags);
+extern u32 Ov002_MoveSlotsByEffect(Ov002Effect *arg, u32 mask, int kind, int flags);
 
-struct Ov002SelfArg {
-    unsigned short f0;
-    unsigned short b0 : 1;
-    unsigned short : 15;
-    unsigned int w1;
-    unsigned int w2;
-    unsigned int w3;
-    unsigned int w4;
-    unsigned int w5;
-};
-
-int Ov002_TributeOwnSlots(int arg0, int arg1) {
-    struct Ov002SelfArg s = {0};
-    s.b0 = (unsigned short)arg0;
-    return Ov002_MoveSlotsByEffect(&s, arg1, GRAVE, 0x1000);
+/* Asks to send the slots in the mask to the grave as the player's Tributes; a card can be removed
+ * from play instead. An empty effect of that player stands for the source. */
+int Ov002_TributeOwnSlots(int player, int mask) {
+    Ov002Effect effect = {0};
+    effect.player = (u16)player;
+    return Ov002_MoveSlotsByEffect(&effect, mask, GRAVE, 0x1000);
 }

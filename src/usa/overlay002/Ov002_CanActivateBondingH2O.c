@@ -8,11 +8,12 @@ struct Ov002SelfBitKind {
     unsigned short fieldC;
 };
 
+struct Ov002Effect;
 extern int Ov002_CanActivateSummonFromDeckOrList(void *effect, void *previous);
 extern int Ov002_CountFittingSlots(void *effect);
-extern int Ov002_CountFreeMonsterZonesFor(int unused, int b);
+extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
 
-int Ov002_CanActivateBondingH2O(struct Ov002SelfBitKind *self, void *arg1) {
+int Ov002_CanActivateBondingH2O(struct Ov002SelfBitKind *self, struct Ov002Effect *arg1) {
     if (Ov002_CanActivateSummonFromDeckOrList(self, arg1) == 0) {
         return 0;
     }
@@ -26,7 +27,7 @@ int Ov002_CanActivateBondingH2O(struct Ov002SelfBitKind *self, void *arg1) {
             return 0;
         }
     } else {
-        if (Ov002_CountFreeMonsterZonesFor((int)self, self->b0) == 0) {
+        if (Ov002_CountFreeMonsterZonesFor(self,self->b0) == 0) {
             return 0;
         }
     }

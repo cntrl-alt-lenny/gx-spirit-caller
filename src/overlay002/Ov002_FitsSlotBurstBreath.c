@@ -1,5 +1,6 @@
 /* A non-zero high byte at offset 6 switches the test from tribute to destruction. */
 
+struct Ov002Effect;
 extern int Ov002_FitsSlotFaceUpMonsterForMassDestruction(void *effect, int player, int slot);
 extern int Ov002_FitsSlotTributeByStats(void *effect, int player, int slot);
 

@@ -1,12 +1,12 @@
 #include "game/ov002_effects.h"
 
-extern int Ov002_IsCardActiveAt(int player, int slot, int id);
+extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern int Ov002_CountEnabledSlotLinksById(int player, int slot, int sourceId);
-extern int Ov002_CountOtherFaceUpMonstersWithSameId(int, int);
+extern int Ov002_CountOtherFaceUpMonstersWithSameId(int player, int slot);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
         unsigned short value);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern unsigned int func_ov002_021de41c(int, int, int);
+extern unsigned int Ov002_DestroySlotsByCardId(int a, int b, int c);
 extern void Ov002_QueueShowActiveCardEffects(int player, int cardId);
 
 int Ov002_ApplyDuplicateRule1343(void) {
@@ -45,7 +45,7 @@ int Ov002_ApplyDuplicateRule1343(void) {
                     int side = DUEL.turnPlayer ^
                                (Ov002_CountActiveCardsOf(DUEL.turnPlayer, 0x1343, -1) == 0);
                     Ov002_QueueShowActiveCardEffects(-1, 0x1343);
-                    func_ov002_021de41c(side, 0x1343, duplicates);
+                    Ov002_DestroySlotsByCardId(side, 0x1343, duplicates);
                     return 1;
                 }
                 return 0;

@@ -1,5 +1,5 @@
 typedef void (*fn_0206e940_t)(int x, int *header_ptr, int header_val);
-extern fn_0206e940_t data_0219ec74;
+extern fn_0206e940_t gSocFree;
 
 void FreeFunc_SOCL(void *p) {
     int *hdr;
@@ -8,5 +8,5 @@ void FreeFunc_SOCL(void *p) {
         return;
     }
     hdr = (int *)p - 1;
-    data_0219ec74(0, hdr, *hdr);
+    gSocFree(0, hdr, *hdr);
 }

@@ -1,98 +1,85 @@
+#include <game/sockets.h>
 #include <nitro/mi.h>
 
-typedef struct Config {
-    int mode;
-    int pad[5];
-    int (*alloc)(int);
-    int f1c;
-    int f20;
-    int size;
-    int buffer;
-    void *value;
-    int width;
-    int height;
-} Config;
+/* What CPS_Startup is given. */
+typedef struct {
+    int mode; /* 1 when the address is set by hand, 0 with DHCP */
+    void *(*alloc)(unsigned int size);
+    void (*free)(void *block);
+    void (*notify)(void); /* 0x0c */
+    int (*linkIsOn)(void);
+    unsigned long long seed; /* 0x14: of the random numbers; 0 takes the tick count */
+    void *receiveBuffer;
+    unsigned int receiveBufferSize; /* 0x20 */
+    unsigned int mss;
+    int requestedIpAddress; /* 0x28: asked of the DHCP server */
+    int pollSleepTime;
+} CpsSettings;
 
-typedef struct State {
-    int mode;
-    int (*alloc)(int);
-    int f8;
-    void (*callback)(void);
-    int (*ready)(void);
-    int f14;
-    int f18;
-    int buffer;
-    int size;
-    int width;
-    int f28;
-    int f2c;
-} State;
-
-extern Config *data_0219ebf8;
-extern State data_0219ec0c;
-extern int data_0219ebfc, data_0219ec00, data_0219ec04, gOwnIpAddress;
-extern short data_02101d84[];
+extern CpsSettings gSOCLi_CpsSettings;
+extern int data_0219ebfc, gSoclSavedIpAddress, gSOCLi_DhcpState;
 extern int SOCL_LinkIsOn(void);
 extern void SOCLi_DhcpTimeout(void);
 extern void SOCLi_SetMyIP(void);
 extern void SOCLi_TrashSocket(void);
-extern void CPSi_RecvCallbackFunc(int a, int b, int c, int d);
-extern void CPS_SetThreadPriority(void *value);
+extern void CPSi_RecvCallbackFunc(void *source, void *destination, unsigned char *packet,
+                                  unsigned int size);
+extern void CPS_SetThreadPriority(unsigned int priority);
 extern void CPS_SetScavengerCallback(void *p);
-extern void CPS_Startup(State *p);
+extern void CPS_Startup(CpsSettings *settings);
 extern void WCM_SetRecvDCFCallback(int callback);
 
+/* Starts the protocol stack as gSoclConfig asks, filling in the defaults. */
 void SOCLi_StartupCPS(void) {
-    State *s = &data_0219ec0c;
-    Config *cfg = data_0219ebf8;
-    int width, height;
-    void *value;
+    CpsSettings *settings = &gSOCLi_CpsSettings;
+    SoclConfig *config = gSoclConfig;
+    int mtu, streamBufferSize;
+    unsigned int priority;
 
-    MI_CpuFill8(s, 0, 0x30);
-    s->alloc = cfg->alloc;
-    s->f8 = cfg->f1c;
-    s->ready = SOCL_LinkIsOn;
-    s->f14 = 0;
-    s->f18 = 0;
-    s->f2c = data_0219ebfc;
-    if (cfg->size) {
-        s->size = cfg->size;
+    MI_CpuFill8(settings, 0, sizeof(CpsSettings));
+    settings->alloc = config->alloc;
+    settings->free = config->free;
+    settings->linkIsOn = SOCL_LinkIsOn;
+    settings->seed = 0;
+    settings->pollSleepTime = data_0219ebfc;
+    if (config->receiveBufferSize) {
+        settings->receiveBufferSize = config->receiveBufferSize;
     } else {
-        s->size = 0x4000;
+        settings->receiveBufferSize = 0x4000;
     }
-    if (cfg->buffer) {
-        s->buffer = cfg->buffer;
+    if (config->receiveBuffer) {
+        settings->receiveBuffer = config->receiveBuffer;
     } else {
-        s->buffer = data_0219ebf8->alloc(s->size);
+        settings->receiveBuffer = gSoclConfig->alloc(settings->receiveBufferSize);
     }
-    width = cfg->width;
-    height = cfg->height;
-    if (!width) {
-        width = 0x240;
+    mtu = config->unk30;
+    streamBufferSize = config->streamRecvBufferSize;
+    if (!mtu) {
+        mtu = 0x240;
     }
-    if (!height) {
-        height = 0x10c0;
+    if (!streamBufferSize) {
+        streamBufferSize = 0x10c0;
     }
-    s->width = width - 0x28;
-    data_02101d84[1] = height;
-    data_02101d84[2] = height / 2;
+    settings->mss = mtu - 0x28; /* less the IP and TCP headers */
+    gSoclSocketConfig.recvBufferSize = streamBufferSize;
+    gSoclSocketConfig.consumeLimit = streamBufferSize / 2;
     gOwnIpAddress = 0;
-    if (cfg->mode) {
-        data_0219ec04 = 1;
-        s->mode = 0;
-        s->callback = SOCLi_DhcpTimeout;
-        s->f28 = data_0219ec00;
+    if (config->useDhcp) {
+        gSOCLi_DhcpState = 1;
+        settings->mode = 0;
+        settings->notify = SOCLi_DhcpTimeout;
+        settings->requestedIpAddress = gSoclSavedIpAddress;
     } else {
-        data_0219ec04 = 0;
-        s->mode = 1;
-        s->callback = SOCLi_SetMyIP;
+        gSOCLi_DhcpState = 0;
+        settings->mode = 1;
+        settings->notify = SOCLi_SetMyIP;
     }
-    value = cfg->value;
-    if (!value) {
-        value = (void *)0xb;
+    priority = config->unk2c; /* the thread priority */
+    if (!priority) {
+        priority = 0xb;
     }
-    CPS_SetThreadPriority(value);
+    CPS_SetThreadPriority(priority);
     WCM_SetRecvDCFCallback((int)CPSi_RecvCallbackFunc);
     CPS_SetScavengerCallback(SOCLi_TrashSocket);
-    CPS_Startup(s);
+    CPS_Startup(settings);
 }

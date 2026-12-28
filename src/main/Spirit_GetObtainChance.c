@@ -1,19 +1,16 @@
-typedef struct {
-    char pad[2];
-    signed char field2;
-    char pad2[4];
-} Elem0201a0e0;
+#include "game/system_calls.h"
 
-extern char *GetSystemWork(void);
 extern int Duelist_GetDuelCount(int duelist);
-extern Elem0201a0e0 data_020b5b80[];
+extern const CharParam gDuelistParams[];
 
+/* The spirit joins when a roll of 0 to 100 is below the result. Every two duels against it add
+ * one. */
 int Spirit_GetObtainChance(int duelist) {
     int duels;
-    Elem0201a0e0 *p;
+    const CharParam *param;
 
     GetSystemWork();
     duels = Duelist_GetDuelCount(duelist);
-    p = &data_020b5b80[duelist];
-    return p->field2 + (duels >> 1);
+    param = &gDuelistParams[duelist];
+    return param->spiritChance + (duels >> 1);
 }

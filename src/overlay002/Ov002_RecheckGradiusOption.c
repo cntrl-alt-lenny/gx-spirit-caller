@@ -1,9 +1,9 @@
 #include "game/ov002_effects.h"
 #include "game/card_ids.h"
 
-extern int Ov002_IsCardActiveAt(int player, int slot, int id);
+extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern int Ov002_GetEquippedSlot(int player, int slot);
-extern int Ov002_DestroySlotByCardId(int, int, int, int);
+extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 
 int Ov002_RecheckGradiusOption(void) {
     int pass, player, slot;

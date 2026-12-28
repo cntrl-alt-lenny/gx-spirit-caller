@@ -119,7 +119,7 @@ int Ov016_OpenCodeInput(CodeInput *input) {
     Task_Invoke(load.file);
 
     files = gOv016_FcUeFiles;
-    func_0201e7e0();
+    Sprite_DoNothing();
     SpriteSet_Load(&input->animationBank, &input->cellBank, input->sprites, 0, 0, ENGINE_MAIN,
         &files, 1, EXTENDED_PALETTE_SIZE, input->files);
     GraphicsLoad_Init(&load);
@@ -138,7 +138,7 @@ int Ov016_OpenCodeInput(CodeInput *input) {
     GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
 
-    rest = DWC_CreateFriendKey(&data_02105b70);
+    rest = DWC_CreateFriendKey(&gSave_DwcUserData);
     if (rest) {
         int low, high;
 

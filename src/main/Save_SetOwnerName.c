@@ -2,24 +2,26 @@
 #include <runtime/string.h>
 #include "game/save_io.h"
 
-extern const char data_020c3f8c[];
-extern const char data_020c3f90[];
-extern char data_02105989[];
-extern void OS_GetOwnerInfo(unsigned char *out);
+extern const char gDefaultOwnerNameJapanese[];
+extern const char gDefaultOwnerName[];
+extern char gSave_Name[];
+/* OS_GetOwnerInfo's record, as far as this file reads it: the nickname and its length. */
+struct OwnerInfo {
+    unsigned int header;
+    unsigned short text[10];
+    unsigned short count;
+    unsigned char rest[0x36];
+};
+extern void OS_GetOwnerInfo(struct OwnerInfo *out);
 extern void *__memcpy(void *dst, const void *src, unsigned long n);
 
 void Save_SetOwnerName(void) {
-    struct {
-        unsigned int header;
-        unsigned short text[10];
-        unsigned short count;
-        unsigned char rest[0x36];
-    } info;
+    struct OwnerInfo info;
     char out[0x20];
     char *dst = out;
     int i;
 
-    OS_GetOwnerInfo((unsigned char *)&info);
+    OS_GetOwnerInfo(&info);
     if (gSaveState.data.language == LANGUAGE_JAPANESE) {
         for (i = 0; i < info.count; i++) {
             int code = info.text[i];
@@ -326,12 +328,12 @@ void Save_SetOwnerName(void) {
     *dst = 0;
     if (out[0] == 0) {
         if (gSaveState.data.language == LANGUAGE_JAPANESE) {
-            __memcpy(data_02105989, data_020c3f8c, 3);
+            __memcpy(gSave_Name, gDefaultOwnerNameJapanese, 3);
         } else {
-            __memcpy(data_02105989, data_020c3f90, 2);
+            __memcpy(gSave_Name, gDefaultOwnerName, 2);
         }
     } else {
-        strncpy(data_02105989, out, 20);
+        strncpy(gSave_Name, out, 20);
         gSaveState.data.name[20] = 0;
     }
     gSaveState.data.nameLanguage = (unsigned char)gSaveState.data.language;

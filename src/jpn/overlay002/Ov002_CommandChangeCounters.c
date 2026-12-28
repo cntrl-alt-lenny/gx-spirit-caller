@@ -1,7 +1,7 @@
 #include "../game/ov002_command.h"
 
-extern unsigned char data_ov002_022cf0c8[];
-extern int data_ov002_022cd65c[];
+extern unsigned char gOv002_Duel_SlotCounter[];
+extern int gOv002_DuelInfo[];
 extern int Card_GetMaxCounters(int card);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern void Ov002_AddToDuelRecord(int id, int amount);
@@ -25,7 +25,7 @@ void Ov002_CommandChangeCounters(void) {
             if (kind == 0) {
                 int limit = Card_GetMaxCounters(cardId);
                 int *counter =
-                        (int *)(data_ov002_022cf0c8 + (player & 1) * (int)sizeof(Ov002Player) +
+                        (int *)(gOv002_Duel_SlotCounter + (player & 1) * (int)sizeof(Ov002Player) +
                                 slot * (int)sizeof(Ov002Slot));
                 int previous = *counter;
                 int count = previous + change;
@@ -36,7 +36,7 @@ void Ov002_CommandChangeCounters(void) {
                     count = 0;
                 }
                 *counter = count;
-                if (player == data_ov002_022cd65c[1]) {
+                if (player == gOv002_DuelInfo[1]) {
                     if (change < 0) {
                         Ov002_AddToDuelRecord(0x2f, previous - count);
                     } else {
@@ -45,7 +45,7 @@ void Ov002_CommandChangeCounters(void) {
                 }
             } else if (kind == 1) {
                 int *counter =
-                        (int *)(data_ov002_022cf0c8 + (player & 1) * (int)sizeof(Ov002Player) +
+                        (int *)(gOv002_Duel_SlotCounter + (player & 1) * (int)sizeof(Ov002Player) +
                                 slot * (int)sizeof(Ov002Slot));
                 int count = *counter + change;
                 if (count <= 0) {

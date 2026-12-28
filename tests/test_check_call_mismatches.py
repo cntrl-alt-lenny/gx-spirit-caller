@@ -82,6 +82,7 @@ class TestCallMismatches(unittest.TestCase):
                      "(void)nothing(); return 0;", "for (;;) nothing();",
                      "CLOSE(1)\n nothing(); return 0;", "if (x) FAIL nothing(); return 0;",
                      "switch (x) { case 1:\n next: nothing(); goto next; } return 0;",
+                     "switch (x) { case 1 | 2:\n case (4 + 1): nothing(); } return 0;",
                      "again: nothing(); goto again;"):
             self.assertEqual(self._body(body), [], body)
 

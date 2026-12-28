@@ -1,6 +1,6 @@
 typedef unsigned short u16;
-extern int func_0208bfa8(int numerator, int denominator);
-extern const short data_020c3084[130];
+extern int Fx_Divide(int numerator, int denominator);
+extern const short gAtanIndexTable[130];
 
 u16 FX_Atan2Idx(int x, int y) {
     int base, add, n;
@@ -78,7 +78,7 @@ u16 FX_Atan2Idx(int x, int y) {
         return 0;
     }
     if (add) {
-        return base + data_020c3084[func_0208bfa8(n, y) >> 5];
+        return base + gAtanIndexTable[Fx_Divide(n, y) >> 5];
     }
-    return base - data_020c3084[func_0208bfa8(n, y) >> 5];
+    return base - gAtanIndexTable[Fx_Divide(n, y) >> 5];
 }

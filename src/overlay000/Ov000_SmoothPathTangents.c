@@ -26,9 +26,9 @@ void Ov000_SmoothPathTangents(CurvePath *path) {
         VEC_Add(&before, &after, &mean);
         timeBefore = path->points[i - 1].duration;
         timeAfter = path->points[i].duration;
-        mean.x = func_0208bfa8(mean.x, timeBefore + timeAfter);
-        mean.y = func_0208bfa8(mean.y, timeBefore + timeAfter);
-        mean.z = func_0208bfa8(mean.z, timeBefore + timeAfter);
+        mean.x = Fx_Divide(mean.x, timeBefore + timeAfter);
+        mean.y = Fx_Divide(mean.y, timeBefore + timeAfter);
+        mean.z = Fx_Divide(mean.z, timeBefore + timeAfter);
         SetTangent(&path->points[i - 1], &previous);
         previous.x = mean.x;
         previous.y = mean.y;

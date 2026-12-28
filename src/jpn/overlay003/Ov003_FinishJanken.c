@@ -29,10 +29,10 @@ int Ov003_FinishJanken(void) {
         subScroll[1] = 0;
         subScroll[2] = 0;
         subScroll[3] = 0;
-        /* REG_BLDCNT */
-        func_0208e2f4((volatile u16 *)((char *)subScroll - 0xfc0), 0x3f, -16);
     }
-    func_0208e2f4(&REG_DB_BLDCNT, 0x3f, -16);
+    /* Both screens black. */
+    G2x_SetPlaneBrightness(&REG_BLDCNT, 0x3f, -16);
+    G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0x3f, -16);
     gSharedState.firstPlayer = gSharedState.player ^ gOv003_SceneState.order;
     Scene_SetFunction(Duel_RunScene);
     return 1;

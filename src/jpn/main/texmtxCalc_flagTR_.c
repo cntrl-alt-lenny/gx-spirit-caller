@@ -1,27 +1,11 @@
-typedef unsigned short u16;
-struct Src {
-    char pad[0x18];
-    int f18;
-    int f1c;
-    char pad20[0xe];
-    u16 f2e;
-};
-struct Dst {
-    int f0;
-    int f4;
-    char padc[8];
-    int f10;
-    int f14;
-    char pad18[0x18];
-    int f30;
-    int f34;
-};
+#include "game/library_objects.h"
 
-void texmtxCalc_flagTR_(struct Dst *d, struct Src *s) {
-    d->f0 = s->f18;
-    d->f14 = s->f1c;
-    d->f4 = 0;
-    d->f30 = 0;
-    d->f34 = s->f2e * (s->f1c * -2 + 0x2000) * 8;
-    d->f10 = 0;
+/* The texture matrix of a material without translation and rotation: scale only. */
+void texmtxCalc_flagTR_(int texMtx[4][4], const G3dMatResult *material) {
+    texMtx[0][0] = material->scaleS;
+    texMtx[1][1] = material->scaleT;
+    texMtx[0][1] = 0;
+    texMtx[3][0] = 0;
+    texMtx[3][1] = material->height * (material->scaleT * -2 + 0x2000) * 8;
+    texMtx[1][0] = 0;
 }

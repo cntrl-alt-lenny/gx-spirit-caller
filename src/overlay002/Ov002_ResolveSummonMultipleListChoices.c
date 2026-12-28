@@ -1,13 +1,13 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_CanActivateSpecialSummonFromList(Ov002Effect *effect, int);
-extern int Ov002_CountFreeMonsterZones(int);
-extern void func_ov002_021e2b3c(void);
-extern void func_ov002_021e2c5c(void);
+extern int Ov002_CanActivateSpecialSummonFromList(Ov002Effect *effect, Ov002Effect *unusedContext);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
 extern Ov002CardWord *Ov002_GetListCardByOrder(int order);
 extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
-int Ov002_ResolveSummonMultipleListChoices(Ov002Effect *effect, int previous) {
+int Ov002_ResolveSummonMultipleListChoices(Ov002Effect *effect, Ov002Effect *previous) {
     int side = effect->player ^ effect->swapPlayer;
 
     switch (EFFECTS.resolveResult) {
@@ -32,7 +32,7 @@ int Ov002_ResolveSummonMultipleListChoices(Ov002Effect *effect, int previous) {
         Ov002_OpenCardList(side, (effect->targets[1] < 0x20 ? effect->targets[1] : 0x20) + 6,
                 effect->id, 0);
         effect->targets[0] = 0;
-        func_ov002_021e2b3c();
+        Ov002_BeginEventGroup();
         return 0x7d;
     case 0x7d: {
         if (effect->targets[0] < effect->targets[1]) {
@@ -41,7 +41,7 @@ int Ov002_ResolveSummonMultipleListChoices(Ov002Effect *effect, int previous) {
             effect->targets[0]++;
             return 0x7d;
         }
-        func_ov002_021e2c5c();
+        Ov002_EndEventGroup();
         return 0;
     }
     default:

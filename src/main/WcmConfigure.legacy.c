@@ -1,25 +1,30 @@
 #include <nitro/mi.h>
+#include "game/library_objects.h"
 
-typedef unsigned int u32;
-extern unsigned char *gWcmWork;
+/* The bytes from an address to the next multiple of four. */
+#define BYTES_TO_ALIGN(address) ((4 - ((address) & 3)) & 3)
 
-void WcmConfigure(u32 *p, int arg) {
-    if (p == 0) {
-        *(u32 *)(gWcmWork + 0x226c) = 3;
-        *(u32 *)(gWcmWork + 0x2270) = 0;
-        *(u32 *)(gWcmWork + 0x2274) = 0;
-        *(u32 *)(gWcmWork + 0x2278) = 0;
+extern WcmWork *gWcmWork;
+
+/* Keeps the callback and the settings, and clears the buffer for the access point list. A buffer
+ * too small for the list's head is not used. */
+void WcmConfigure(const WcmConfig *config, void (*notify)(void *event)) {
+    if (config == 0) {
+        gWcmWork->dmaNo = 3;
+        gWcmWork->apList = 0;
+        gWcmWork->apListSize = 0;
+        gWcmWork->apListMode = 0;
     } else {
-        *(u32 *)(gWcmWork + 0x226c) = p[0] & 3;
-        if (((4 - (p[1] & 3)) & 3) + 12 > p[2]) {
-            *(u32 *)(gWcmWork + 0x2270) = 0;
-            *(u32 *)(gWcmWork + 0x2274) = 0;
+        gWcmWork->dmaNo = config->dmaNo & 3;
+        if (BYTES_TO_ALIGN(config->apListBuffer) + sizeof(WcmApList) > config->apListSize) {
+            gWcmWork->apList = 0;
+            gWcmWork->apListSize = 0;
         } else {
-            *(u32 *)(gWcmWork + 0x2270) = (p[1] + 3) & ~3;
-            *(u32 *)(gWcmWork + 0x2274) = p[2] - ((4 - (p[1] & 3)) & 3);
-            MI_CpuFill8(*(void **)(gWcmWork + 0x2270), 0, *(u32 *)(gWcmWork + 0x2274));
+            gWcmWork->apList = (WcmApList *)((config->apListBuffer + 3) & ~3);
+            gWcmWork->apListSize = config->apListSize - BYTES_TO_ALIGN(config->apListBuffer);
+            MI_CpuFill8(gWcmWork->apList, 0, gWcmWork->apListSize);
         }
-        *(u32 *)(gWcmWork + 0x2278) = p[3];
+        gWcmWork->apListMode = config->apListMode;
     }
-    *(u32 *)(gWcmWork + 0x227c) = arg;
+    gWcmWork->notify = notify;
 }

@@ -8,7 +8,7 @@ typedef struct {
     void *fn_c;
 } Desc;
 
-extern Desc data_0210268c;
+extern Desc gDgtHash2HmacTemplate;
 extern void DGT_Hash2GetDigest(void *ctx, unsigned char *out);
 extern void DGT_Hash2SetSource(void *ctx, const unsigned char *data, unsigned int len);
 extern void DGT_Hash2Reset(void *ctx);
@@ -18,7 +18,7 @@ void DGT_Hash2CalcHmac(int output, int data, int size, int key, int keySize) {
     char small[0x14];
     Desc desc;
     char large[0x68];
-    desc = data_0210268c;
+    desc = gDgtHash2HmacTemplate;
     desc.buf_a = large;
     desc.buf_b = small;
     desc.fn_a = DGT_Hash2Reset;

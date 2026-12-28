@@ -2,7 +2,7 @@
 #include "game/ov000_story.h"
 
 void Ov000_TurnHue(void) {
-    Background *background = &data_ov000_021c7594;
+    Background *background = &gOv000_Story_Background;
     u16 *src, *dest;
     int r, g, b, h, s, v;
     int i, hue;

@@ -2,23 +2,27 @@
 #include "game/card_ids.h"
 
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_GetSlotCounterBelowLimit(int player, int idx);
-extern int Ov002_CountFaceUpCards(int);
+extern int Ov002_GetSlotCounterBelowLimit(int player, int slot);
+extern int Ov002_CountFaceUpCards(int id);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
         unsigned short value);
 extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
-extern void func_ov002_021d9144(int, int, int);
+extern void Ov002_QueueIncrementOrResetSlotCounter(int player, int slot, int increment);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
 extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 
+/* For each face-up Pumpking (flag bits 1 and 2 clear). With a face-up Castle of Dark Illusions it
+ * gets flag 5, and in its controller's Standby Phase counts up to four turns, with one more effect
+ * for each. Flag 6 stops the flag and the effect, skip only the effect. Without the castle flag,
+ * effects and counter are cleared. standbyPlayer is -1 outside the Standby Phase. */
 void Ov002_UpdatePumpking(int standbyPlayer, int skip) {
     int player, slot, enabled;
     char *cursor;
     Ov002Slot *entry;
 
     for (player = 0; player < 2; player++) {
-        cursor = (char *)(ROW_BYTES(player));
-        entry = (Ov002Slot *)((char *)cursor + 0x30);
+        cursor = ROW_BYTES(player);
+        entry = &CURSOR_SLOT(cursor);
         for (slot = 0; slot < MONSTER_SLOTS; slot++) {
             if (Ov002_GetSlotCardId(player, slot) == PUMPKING_THE_KING_OF_GHOSTS &&
                     CURSOR_SLOT(cursor).faceUp != 0 &&
@@ -32,7 +36,7 @@ void Ov002_UpdatePumpking(int standbyPlayer, int skip) {
                     }
                     if (player == standbyPlayer &&
                             Ov002_GetSlotCounterBelowLimit(player, slot) < 4) {
-                        func_ov002_021d9144(player, slot, 1);
+                        Ov002_QueueIncrementOrResetSlotCounter(player, slot, 1);
                         if (enabled && skip == 0) {
                             Ov002_QueueCardActivation(player, slot, COPY(entry->card));
                             Ov002_QueueAddSlotEffect(
@@ -42,7 +46,7 @@ void Ov002_UpdatePumpking(int standbyPlayer, int skip) {
                 } else {
                     Ov002_QueueSetSlotFlag(player, slot, 5, 0);
                     Ov002_QueueRemoveSlotEffect(player, slot, PUMPKING_THE_KING_OF_GHOSTS, 1);
-                    func_ov002_021d9144(player, slot, 0);
+                    Ov002_QueueIncrementOrResetSlotCounter(player, slot, 0);
                 }
             }
             cursor = cursor + sizeof(Ov002Slot);

@@ -1,38 +1,24 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_effect_steps.h"
+#include "game/ov002_battle.h"
 
-typedef struct {
-    unsigned short flag : 1;
-    unsigned short rest : 15;
-} Hdr;
-
-typedef struct {
-    int a;
-    char pad[0x18];
-    int b;
-} Sel;
-
-extern int func_ov002_021c1ef0(void *card, int side, int slot);
-
-extern Sel gOv002_Battle;
-
-int Ov002_FitsSlotDarkSpiritOfTheSilent(void *a0, int a1, int a2) {
-
-    if (a2 >= 5) {
+/* An opposing face-up monster that can be targeted and is not the current attacker. */
+int Ov002_FitsSlotDarkSpiritOfTheSilent(Ov002Effect *effect, int player, int slot) {
+    if (slot >= MONSTER_SLOTS) {
         return 0;
     }
-    if (a1 == ((Hdr *)((char *)a0 + 2))->flag) {
+    if (player == effect->player) {
         return 0;
     }
-    if (data_ov002_022cf16c.players[a1 & 1].slots[a2].active == 0) {
+    if (DUEL.players[player & 1].slots[slot].active == 0) {
         return 0;
     }
-    if (data_ov002_022cf16c.players[a1 & 1].slots[a2].card.id == 0) {
+    if (DUEL.players[player & 1].slots[slot].card.id == 0) {
         return 0;
     }
-    if (func_ov002_021c1ef0(a0, a1, a2) == 0) {
+    if (Ov002_CanTargetSlot(effect, player, slot) == 0) {
         return 0;
     }
-    if (gOv002_Battle.a == a1 && gOv002_Battle.b == a2) {
+    if (BATTLE.player == player && BATTLE.slot == slot) {
         return 0;
     }
     return 1;

@@ -7,12 +7,12 @@ typedef union {
 } BattleStats;
 
 /* Separate labels keep the original loads for the two sides' stats. */
-extern int data_ov002_022cd348[]; /* mode */
-extern int data_ov002_022cd35c[]; /* atk */
-extern int data_ov002_022cd360[]; /* def */
-extern int data_ov002_022cd36c[]; /* destroy */
+extern int gOv002_BattleSides_Defending[]; /* mode */
+extern int gOv002_BattleStats_Attack[]; /* atk */
+extern int gOv002_BattleStats_Defense[]; /* def */
+extern int gOv002_BattleDestroyed[]; /* destroy */
 #define SIDE_FIELD(label, offset) (*(int *)((char *)(label) + (offset)))
-#define DESTROYED(side) SIDE_FIELD(data_ov002_022cd36c, (side) * (int)sizeof(Ov002BattleCard))
+#define DESTROYED(side) SIDE_FIELD(gOv002_BattleDestroyed, (side) * (int)sizeof(Ov002BattleCard))
 extern int Card_GetFlipKind(int id);
 extern int Ov002_HaveBattleParticipantsChanged(void);
 extern void Ov002_RefreshBattleStats(int apply); /* Refresh battle stats. */
@@ -143,10 +143,10 @@ int Ov002_ResolveDamageCalculation(int player) {
                 (u16)BATTLE.sides[0].id, (u16)BATTLE.sides[1].id, 0);
         Ov002_RefreshBattleStats(2);
         if (BATTLE.shortRoute == 0) {
-            comparison.stats[0] = SIDE_FIELD(data_ov002_022cd35c, attackerOffset);
-            comparison.stats[1] = SIDE_FIELD(data_ov002_022cd348, targetOffset)
-                                    ? SIDE_FIELD(data_ov002_022cd360, targetOffset)
-                                    : SIDE_FIELD(data_ov002_022cd35c, targetOffset);
+            comparison.stats[0] = SIDE_FIELD(gOv002_BattleStats_Attack, attackerOffset);
+            comparison.stats[1] = SIDE_FIELD(gOv002_BattleSides_Defending, targetOffset)
+                                    ? SIDE_FIELD(gOv002_BattleStats_Defense, targetOffset)
+                                    : SIDE_FIELD(gOv002_BattleStats_Attack, targetOffset);
             if (BATTLE.direct == 0) {
                 if (attacker->id == KINETIC_SOLDIER || attacker->id == 0x14cc ||
                         attacker->id == 0x152d) {

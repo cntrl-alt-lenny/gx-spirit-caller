@@ -3,7 +3,7 @@
 
 extern int Card_IsMonster(int id);
 extern int Card_IsDestinyHero(int id);
-extern int func_ov002_021c3304(int player, int gravePlayer, int graveIndex);
+extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
 void Ov002_ListCardsForDestinyMirage(int player, int unused1, int unused2) {
@@ -15,14 +15,14 @@ void Ov002_ListCardsForDestinyMirage(int player, int unused1, int unused2) {
     int other;
     unsigned int j;
     int side = player & 1;
-    unsigned int count = data_ov002_022cf08c.players[side].graveCount;
+    unsigned int count = gOv002_Duel.players[side].graveCount;
     i = 0;
     if (i < count) {
-        row = data_ov002_022cf08c.players[side].grave;
-        base = &data_ov002_022cf08c.players[side];
+        row = gOv002_Duel.players[side].grave;
+        base = &gOv002_Duel.players[side];
         do {
             int id = row->id;
-            if (Card_IsMonster(id) != 0 && Card_IsDestinyHero(id) != 0 && row->fromEarlierTurn == 0 && row->destroyed != 0 && func_ov002_021c3304(player, player, i) != 0) {
+            if (Card_IsMonster(id) != 0 && Card_IsDestinyHero(id) != 0 && row->fromEarlierTurn == 0 && row->destroyed != 0 && Ov002_CanSpecialSummonFromGrave(player, player, i) != 0) {
                 Ov002_AddToCardList(player, GRAVE, i);
             }
             i++;
@@ -31,14 +31,14 @@ void Ov002_ListCardsForDestinyMirage(int player, int unused1, int unused2) {
     }
     other = 1 - player;
     side = other & 1;
-    count = data_ov002_022cf08c.players[side].graveCount;
+    count = gOv002_Duel.players[side].graveCount;
     j = 0;
     if (j < count) {
-        base2 = &data_ov002_022cf08c.players[side];
+        base2 = &gOv002_Duel.players[side];
         row2 = base2->grave;
         do {
             int id = row2->id;
-            if (Card_IsMonster(id) != 0 && Card_IsDestinyHero(id) != 0 && row2->fromEarlierTurn == 0 && row2->destroyed != 0 && func_ov002_021c3304(player, other, j) != 0) {
+            if (Card_IsMonster(id) != 0 && Card_IsDestinyHero(id) != 0 && row2->fromEarlierTurn == 0 && row2->destroyed != 0 && Ov002_CanSpecialSummonFromGrave(player, other, j) != 0) {
                 Ov002_AddToCardList(other, GRAVE, j);
             }
             j++;

@@ -8,9 +8,9 @@ typedef struct node {
 } node_t;
 
 extern int SOCL_Close(node_t *self);
-extern node_t *data_0219ec08; /* active head */
-extern node_t *data_0219ec68; /* list head   */
-extern int data_0219ec6c;
+extern node_t *gSoclStartupSocket; /* active head */
+extern node_t *gSoclSocketList; /* list head   */
+extern int gSoclTrashSockets;
 
 int SOCL_CloseAll(void) {
     node_t *cur;
@@ -18,9 +18,9 @@ int SOCL_CloseAll(void) {
 
     for (;;) {
         saved = OS_DisableIrq();
-        cur = data_0219ec68;
+        cur = gSoclSocketList;
         if (cur != 0) {
-            node_t *n = data_0219ec08;
+            node_t *n = gSoclStartupSocket;
 
             do {
                 if (cur != n && !(cur->m70 & 0x10)) {
@@ -35,15 +35,15 @@ int SOCL_CloseAll(void) {
         }
         SOCL_Close(cur);
     }
-    if (data_0219ec68 != 0) {
-        if (data_0219ec68 != data_0219ec08) {
+    if (gSoclSocketList != 0) {
+        if (gSoclSocketList != gSoclStartupSocket) {
             goto ret_bad;
         }
-        if (data_0219ec68->m7c != 0) {
+        if (gSoclSocketList->m7c != 0) {
             goto ret_bad;
         }
     }
-    if (data_0219ec6c == 0) {
+    if (gSoclTrashSockets == 0) {
         return 0;
     }
 ret_bad:

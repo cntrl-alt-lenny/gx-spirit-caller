@@ -13,5 +13,5 @@ void Ov004_FillAossHeader(AossMessage *message, int command, int size, int flags
     message->flags = Ov004_AossHtons(flags);
     message->checksum = checksum;
     message->type = type;
-    Ov004_AossMemcpy(&message->id, id, 8);
+    Ov004_AossMemcpy(&message->id, id, sizeof(message->id));
 }

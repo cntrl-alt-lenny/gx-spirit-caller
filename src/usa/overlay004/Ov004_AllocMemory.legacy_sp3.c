@@ -10,7 +10,7 @@ void *Ov004_AllocMemory(u32 size, int align) {
     mask = OS_DisableIrqMask(IRQ_VBLANK);
     block = NNS_FndAllocFromExpHeapEx(gOv004_Heap, size, align);
     if (!block) {
-        func_02093b08();
+        OS_HaltForever();
     }
     OS_EnableIrqMask(mask);
     return block;

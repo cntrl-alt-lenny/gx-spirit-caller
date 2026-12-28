@@ -1,29 +1,30 @@
 #include <nnsys/fnd.h>
+#include "game/library_objects.h"
 
-extern void NNS_FndPrependListObject(void *hdr, void *b);
+extern void NNS_FndPrependListObject(FndList *list, void *object);
 
+/* Puts object in front of before; at the end when before is NULL. */
 void NNS_FndInsertListObject(void *list, void *before, void *object) {
     if (before == 0) {
         NNS_FndAppendListObject(list, object);
         return;
     }
-    if (before == *(void **)list) {
-        NNS_FndPrependListObject(list, object);
+    if (before == ((FndList *)list)->head) {
+        NNS_FndPrependListObject((FndList *)list, object);
         return;
     }
     {
-        unsigned short off = *(unsigned short *)((char *)list + 0xa);
-        char *aLink = (char *)before + off;
-        char *bLink = (char *)object + off;
-        void *aNext = *(void **)aLink;
-        *(void **)bLink = aNext;
-        *(void **)(bLink + 4) = before;
-        *(void **)((char *)aNext + off + 4) = object;
-        off = *(volatile unsigned short *)((char *)list + 0xa);
-        *(void **)((char *)before + off) = object;
-        {
-            unsigned short *countPtr = (unsigned short *)((char *)list + 8);
-            *countPtr = *countPtr + 1;
-        }
+        unsigned short offset = ((FndList *)list)->linkOffset;
+        FndLink *beforeLink = (FndLink *)((char *)before + offset);
+        FndLink *objectLink = (FndLink *)((char *)object + offset);
+        void *prev = beforeLink->prev;
+
+        objectLink->prev = prev;
+        objectLink->next = before;
+        ((FndLink *)((char *)prev + offset))->next = object;
+        /* The offset is read from memory again. */
+        offset = *(volatile unsigned short *)&((FndList *)list)->linkOffset;
+        ((FndLink *)((char *)before + offset))->prev = object;
+        ((FndList *)list)->count++;
     }
 }

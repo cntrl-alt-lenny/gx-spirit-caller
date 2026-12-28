@@ -1,7 +1,7 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_EffectStillFitsSlot(void *effect, int player, int slot);
-extern void Ov002_QueueChangeCountersByEffect(int, int, int, int);
+extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
+extern void Ov002_QueueChangeCountersByEffect(int player, int slot, int amount, int effectId);
 
 int Ov002_ResolveAddTargetCounterByEffect(Ov002Effect *effect) {
     unsigned int target;

@@ -1,7 +1,7 @@
 #include "game/ov002_turn.h"
 
 extern int func_ov002_021b1cf0(void);
-extern void Ov002_QueueCommand(u16 command, u16, u16, u16);
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 
 void Ov002_MarkDuelTimeUp(void) {
     if (TURN.timeUpTurn == 0xffff) {

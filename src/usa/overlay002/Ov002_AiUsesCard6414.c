@@ -2,7 +2,7 @@
 
 extern int Ov002_AiCanPayDiscard(Ov002Effect *effect, Ov002Effect *previous);
 extern int Ov002_CanStillEnterBattlePhase(int player);
-extern int Ov002_EffectFitsSlot(void *effect, int player, int slot);
+extern int Ov002_EffectFitsSlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_AiScoreAttackAgainst2000(int player, int slotIndex);
 
 int Ov002_AiUsesCard6414(Ov002Effect *effect, Ov002Effect *previous) {

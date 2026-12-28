@@ -1,12 +1,12 @@
-extern unsigned int data_021a4854;
+extern unsigned int gSndAlarmUseMask;
 
 int NNS_SndAllocAlarm(void) {
     int i;
     unsigned int bit = 1;
 
     for (i = 0; i < 8; i++) {
-        if (!(data_021a4854 & bit)) {
-            data_021a4854 |= bit;
+        if (!(gSndAlarmUseMask & bit)) {
+            gSndAlarmUseMask |= bit;
             return i;
         }
         bit <<= 1;

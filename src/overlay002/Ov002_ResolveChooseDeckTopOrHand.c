@@ -1,13 +1,13 @@
 #include "game/ov002_effect_steps.h"
 
 extern int Ov002_AskYesNo(int text);
-extern int Ov002_CountFaceUpCards(int);
-extern void Ov002_QueueCommand(u16 command, u16, u16, u16);
+extern int Ov002_CountFaceUpCards(int arg0);
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern int Ov002_AddDeckCardToHand(int, void *);
 extern void Ov002_QueueFlipDeckTopDisplay(int player);
 extern void Ov002_QueueDeckShuffle(int player);
 extern void Ov002_QueueWait(int threshold);
-extern void func_ov002_0226b054(int player);
+extern void Ov002_RequestShowOtherDeck(int player);
 extern void Ov002_RequestShowSelection(int player, int effectId, int selection);
 
 int Ov002_ResolveChooseDeckTopOrHand(Ov002Effect *effect) {
@@ -56,7 +56,7 @@ int Ov002_ResolveChooseDeckTopOrHand(Ov002Effect *effect) {
         }
         return 100;
     case 120:
-        func_ov002_0226b054(1 - effect->player);
+        Ov002_RequestShowOtherDeck(1 - effect->player);
         return 100;
     case 100:
         Ov002_QueueDeckShuffle(effect->player);

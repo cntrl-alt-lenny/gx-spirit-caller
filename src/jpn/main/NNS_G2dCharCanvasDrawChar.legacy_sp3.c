@@ -32,20 +32,20 @@ typedef struct Out {
     char *q;
 } Out;
 
-extern u16 NNS_G2dFontFindGlyphIndex(Obj *o, u16 key);
-extern s8 *NNS_G2dFontGetCharWidthsFromIndex(Obj *o, u16 key);
+extern u16 NNS_G2dFontFindGlyphIndex(Obj *o, u32 key);
+extern s8 *NNS_G2dFontGetCharWidthsFromIndex(Obj *o, u32 key);
 
-int NNS_G2dCharCanvasDrawChar(Host *h, Obj *o, int x, int a3, int a4, u16 key) {
+int NNS_G2dCharCanvasDrawChar(Host *charCanvas, Obj *font, int x, int y, int colour, u16 key) {
     Out out;
-    u16 idx = NNS_G2dFontFindGlyphIndex(o, key);
+    u16 idx = NNS_G2dFontFindGlyphIndex(font, key);
 
     if (idx == 0xffff) {
-        idx = o->tab->first;
+        idx = font->tab->first;
     }
-    out.p = NNS_G2dFontGetCharWidthsFromIndex(o, idx);
-    out.q = o->tab->sub->data + idx * o->tab->sub->stride;
-    h->fn(h, o, x + out.p[0], a3, a4, &out);
-    if (o->flag != 0) {
+    out.p = NNS_G2dFontGetCharWidthsFromIndex(font, idx);
+    out.q = font->tab->sub->data + idx * font->tab->sub->stride;
+    charCanvas->fn(charCanvas, font, x + out.p[0], y, colour, &out);
+    if (font->flag != 0) {
         return out.p[0] + (u8)out.p[1];
     }
     return out.p[2];

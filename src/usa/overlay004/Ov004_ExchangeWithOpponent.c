@@ -1,7 +1,11 @@
 #include "ov004_wifi_task.h"
 
-extern int data_0219b1fc;
+extern int gWifiExchangeStarted;
 #define WIFI_TIME 144000                    /* 40 minutes, in frames */
+/* The values that ov003_core.h names */
+#define CONTROL_PLAYER 0                    /* gDuelPlayerControls: this console */
+#define CONTROL_REMOTE 2                    /* the other console */
+#define FIRST_PLAYER_WINNER 2               /* gSharedState.firstPlayer: rock, paper, scissors */
 
 /* Prepares the duel, and exchanges the decks. */
 void Ov004_ExchangeWithOpponent(WifiTask *task) {
@@ -11,32 +15,32 @@ void Ov004_ExchangeWithOpponent(WifiTask *task) {
     if (isNew) {
         int me;
 
-        data_0219b1fc = 1;
+        gWifiExchangeStarted = 1;
         me = Dwc_GetLocalPlayerId() ? 1 : 0;
         gSharedState.player = me;
-        data_02104c0c[me] = 0;
-        data_02104c0c[1 - me] = 2;
+        gDuelPlayerControls[me] = CONTROL_PLAYER;
+        gDuelPlayerControls[1 - me] = CONTROL_REMOTE;
         gSharedState.duelStep = 0;
         gSharedState.duelType = gOv004_Scene.settings[SEARCH_DUEL_TYPE];
         gSharedState.timedDuel = 1;
         gSharedState.timeLimit = gSharedState.duelType == 0 ? -1 : WIFI_TIME;
-        gSharedState.unkbc4[0] = 0;
-        gSharedState.unkbc4[1] = 0;
-        gSharedState.unkbbc[0] = 0;
-        gSharedState.unkbbc[1] = 0;
-        gSharedState.firstPlayer = 2;
-        data_02104b98[me] = gSave.nameLanguage;
-        strcpy(data_02104b9a[me], data_021058a9);
+        gSharedState.deckIds[0] = 0;
+        gSharedState.deckIds[1] = 0;
+        gSharedState.duelists[0] = 0;
+        gSharedState.duelists[1] = 0;
+        gSharedState.firstPlayer = FIRST_PLAYER_WINNER;
+        gSharedState_NameLanguages[me] = gSave.nameLanguage;
+        strcpy(gSharedState_PlayerNames[me], gSave_Name);
         Duel_SetDeck(me, data_0210596c);
         if (Dwc_GetLocalPlayerId() != 0) {
             Ov004_SendPlayerDataWifi(PACKET_PLAYER);
         }
     }
-    if (func_02046a74() < 2) {
+    if (Dwc_GetPlayerCount() < 2) {
         SetState(task, WIFI_ERROR);
         return;
     }
-    if (gOv004_Scene.answer == 0) {
+    if (gOv004_Scene.answer == ANSWER_NONE) {
         return;
     }
     Ov004_WaitThenGoTo(task, WIFI_LEAVE_FOR_DUEL, 120);

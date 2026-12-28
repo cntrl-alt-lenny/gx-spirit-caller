@@ -9,12 +9,12 @@ int Ov002_AnswerLinkStartEffectRequest(void) {
     Ov002Effect *current = &LINKS[index];
     Ov002Effect *previous = index > 0 ? current - 1 : 0;
 
-    switch (data_ov002_022cdb88.first.start) {
+    switch (gOv002_LinkState.first.start) {
     case 0: {
-        unsigned short next = data_ov002_022cdb88.first.start + 1;
+        unsigned short next = gOv002_LinkState.first.start + 1;
         EFFECTS.startState = 0;
         EFFECTS.handlerState = 0;
-        data_ov002_022cdb88.first.start = next;
+        gOv002_LinkState.first.start = next;
     }
     case 1: {
         int result;
@@ -23,7 +23,7 @@ int Ov002_AnswerLinkStartEffectRequest(void) {
         if (result != 0) {
             unsigned short done = result > 0 ? 1 : 0;
             current->startOK = done;
-            data_ov002_022cdb94.start++;
+            gOv002_LinkHandlerStep.start++;
         }
         return 0;
     }

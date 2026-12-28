@@ -3,8 +3,8 @@
 #include <nitro/os_cache.h>
 
 /* Begin and end the sub engine transfer. */
-extern void func_0208f19c(void);
-extern void func_0208f0dc(void);
+extern void Vram_BeginSubSpritePaletteLoad(void);
+extern void Vram_EndSubSpritePaletteLoad(void);
 extern void NNS_G2dSetImagePaletteLocation(SpritePaletteLocation *location, int engine, int offset);
 
 void SpriteFile_SendPalette(SpritePalette *palette, int offset, int engine,
@@ -15,16 +15,16 @@ void SpriteFile_SendPalette(SpritePalette *palette, int offset, int engine,
         if (palette->extended != 0) {
             GX_BeginLoadOBJExtPltt();
             GX_LoadOBJExtPltt(palette->data, offset, size);
-            func_0208f2a4();
+            Vram_EndSpritePaletteLoad();
         } else {
             GX_LoadOBJPltt(palette->data, offset, size);
         }
         break;
     case VRAM_2D_SUB:
         if (palette->extended != 0) {
-            func_0208f19c();
+            Vram_BeginSubSpritePaletteLoad();
             GXS_LoadOBJExtPltt(palette->data, offset, size);
-            func_0208f0dc();
+            Vram_EndSubSpritePaletteLoad();
         } else {
             GXS_LoadOBJPltt(palette->data, offset, size);
         }

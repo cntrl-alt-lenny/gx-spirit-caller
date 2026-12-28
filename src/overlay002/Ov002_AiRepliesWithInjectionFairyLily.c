@@ -1,25 +1,17 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_battle.h"
 
-extern unsigned short data_ov002_022cf1a2[];
-
+/* Yes when the two players of the battle differ and both battling monsters are in attack
+ * position. */
 int Ov002_AiRepliesWithInjectionFairyLily(void) {
     int attacker = BATTLE.player;
-    int opponent = BATTLE.other;
+    int defender = BATTLE.other;
 
-    if (attacker == opponent) {
+    if (attacker == defender) {
         return 0;
     }
-    {
-        unsigned short attackerPosition = *(unsigned short *)((char *)data_ov002_022cf1a2 +
-                (attacker & 1) * (int)sizeof(Ov002Player) + BATTLE.slot * 20);
-        if (attackerPosition != 0) {
-            return 0;
-        }
+    if (SLOT(attacker, BATTLE.slot).battlePosition != 0) {
+        return 0;
     }
-    {
-        unsigned short targetPosition = *(unsigned short *)((char *)data_ov002_022cf1a2 +
-                (opponent & 1) * (int)sizeof(Ov002Player) + BATTLE.otherSlot * 20);
-        return targetPosition == 0;
-    }
+    return SLOT(defender, BATTLE.otherSlot).battlePosition == 0;
 }

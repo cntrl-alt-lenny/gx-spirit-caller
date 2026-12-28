@@ -1,20 +1,21 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_GetLifePointCost(Ov002Effect *card);
-extern int Ov002_StartOptionalActivation(void *effect, int previous);
+extern int Ov002_GetLifePointCost(Ov002Effect *effect);
+extern int Ov002_StartOptionalActivation(Ov002Effect *effect, Ov002Effect *previous);
 extern void Ov002_QueueLoseLifePointsAsCost(int player, int amount);
 
-int Ov002_StartOptionalLifePointCost(Ov002Effect *effect, int previous) {
+/* Returns -1 if paying would leave no life points. Else the player may refuse, or pays. */
+int Ov002_StartOptionalLifePointCost(Ov002Effect *effect, Ov002Effect *previous) {
     int player = effect->player ^ effect->swapPlayer;
-    int n = Ov002_GetLifePointCost(effect);
-    int r;
+    int cost = Ov002_GetLifePointCost(effect);
+    int result;
 
-    if (*(int *)(((char *)&DUEL) + (player & 1) * (int)sizeof(Ov002Player)) <= n) {
+    if (DUEL.players[player & 1].lifePoints <= cost) {
         return -1;
     }
-    r = Ov002_StartOptionalActivation(effect, previous);
-    if (r == 1) {
-        Ov002_QueueLoseLifePointsAsCost(player, n);
+    result = Ov002_StartOptionalActivation(effect, previous);
+    if (result == 1) {
+        Ov002_QueueLoseLifePointsAsCost(player, cost);
     }
-    return r;
+    return result;
 }

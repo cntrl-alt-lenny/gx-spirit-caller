@@ -1,7 +1,7 @@
 #include <nitro/dwc_friend.h>
 
 extern int DWCi_Acc_GetGsProfileId(void *p);
-extern int DWCi_Acc_GetPlayerId(void *p);
+extern int DWCi_Acc_GetPlayerId(void *loginId);
 
 int DWC_IsEqualFriendData(void *left, void *right) {
     int ta = DWCi_Acc_GetFlag_DataType(left);

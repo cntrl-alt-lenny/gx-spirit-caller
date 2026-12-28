@@ -1,28 +1,19 @@
-#include "game/ov002_areas.h"
+#include "../game/ov002_effect_steps.h"
 
-typedef struct { unsigned int id : 13; unsigned int rest : 19; } Card;
-extern char data_ov002_022cf08c[];
-extern unsigned int data_ov002_022cf0a0[];
 extern int Card_IsMonster(int id);
 extern int Card_GetAttackOrUnknown(int id);
 extern int Card_IsEffectMonster(int id);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
-void Ov002_ListCardsForBackupSoldier(int player, int unused1, int unused2) {
-    unsigned int i = 0;
-    int off = (player & 1) * 0x868;
-    int id;
-    Card *p;
-    char *row;
-    if (*(unsigned int *)((char *)data_ov002_022cf0a0 + off) > i) {
-        row = data_ov002_022cf08c + off;
-        p = (Card *)(row + 0x418);
-        do {
-            id = p->id;
-            if (Card_IsMonster(id) != 0 && Card_GetAttackOrUnknown(id) <= 0x5dc && Card_IsEffectMonster(id) == 0) {
-                Ov002_AddToCardList(player, GRAVE, i);
-            }
-            i++;
-            p++;
-        } while (i < *(unsigned int *)(row + 0x14));
+
+/* Monsters without an effect and with at most 1500 ATK in the player's graveyard. */
+void Ov002_ListCardsForBackupSoldier(int player, int unusedEffectId, int unusedFilter) {
+    u32 i;
+
+    for (i = 0; i < DUEL.players[player & 1].graveCount; i++) {
+        int id = DUEL.players[player & 1].grave[i].id;
+
+        if (Card_IsMonster(id) != 0 && Card_GetAttackOrUnknown(id) <= 1500 &&
+                Card_IsEffectMonster(id) == 0) {
+            Ov002_AddToCardList(player, GRAVE, i);
+        }
     }
 }

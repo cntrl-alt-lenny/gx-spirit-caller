@@ -1,33 +1,23 @@
-typedef unsigned int u32;
-typedef unsigned char u8;
+#include "game/ov002_field.h"
 
-typedef struct {
-    u32 id : 13;
-    u32 rest : 19;
-} Slot;
-
-extern u8 data_ov002_022cf16c[];
-extern u8 data_ov002_022cf178[];
 extern int Card_IsMonster(int id);
 
-int Ov002_CountMonstersInHand(int idx)
-{
-    u32 off = (idx & 1) * 0x868;
+int Ov002_CountMonstersInHand(int player) {
     u32 i = 0;
     int count = 0;
-    Slot *p;
-    u8 *e;
+    Ov002CardWord *card;
+    Ov002Player *state;
 
-    if (i < *(u32 *)(data_ov002_022cf178 + off)) {
-        e = data_ov002_022cf16c + off;
-        p = (Slot *)(e + 0x120);
+    if (i < DUEL.players[player & 1].handCount) {
+        state = &DUEL.players[player & 1];
+        card = state->hand;
         do {
-            if (Card_IsMonster(p->id) != 0) {
+            if (Card_IsMonster(card->id) != 0) {
                 count++;
             }
             i++;
-            p++;
-        } while (i < *(u32 *)(e + 0xc));
+            card++;
+        } while (i < state->handCount);
     }
     return count;
 }

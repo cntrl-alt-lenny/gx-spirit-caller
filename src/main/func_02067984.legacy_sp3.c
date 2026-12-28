@@ -1,10 +1,10 @@
 /* func_02067984: RC4-style key schedule. keylen==0 defers to
- * func_02067a4c(). Otherwise inits sbox[0..255]=i, then for j=255..0 calls
- * func_02067a94 (an externalized j-accumulator step) to get a swap index
+ * GsCipher_InitDefaultState(). Otherwise inits sbox[0..255]=i, then for j=255..0 calls
+ * GsServerList_PickKeyedIndex (an externalized j-accumulator step) to get a swap index
  * and swaps sbox[j]/sbox[idx]. Finally derives 5 extra bytes at
  * sbox[0x100..0x104] from early sbox entries. */
-extern void func_02067a4c(unsigned char *);
-extern int func_02067a94(unsigned char *table, int limit, unsigned char *key,
+extern void GsCipher_InitDefaultState(unsigned char *);
+extern int GsServerList_PickKeyedIndex(unsigned char *table, int limit, unsigned char *key,
                           unsigned int length, unsigned char *state, int *index);
 
 void func_02067984(unsigned char *sbox, unsigned char *key, unsigned int keylen) {
@@ -14,7 +14,7 @@ void func_02067984(unsigned char *sbox, unsigned char *key, unsigned int keylen)
     unsigned char local_8;
 
     if (keylen < 1) {
-        func_02067a4c(sbox);
+        GsCipher_InitDefaultState(sbox);
         return;
     }
 
@@ -26,7 +26,7 @@ void func_02067984(unsigned char *sbox, unsigned char *key, unsigned int keylen)
     local_8 = 0;
 
     for (j = 0xff; j >= 0; j--) {
-        int idx = func_02067a94(sbox, j, key, keylen, &local_8, &local_c);
+        int idx = GsServerList_PickKeyedIndex(sbox, j, key, keylen, &local_8, &local_c);
         unsigned char sj = sbox[j];
         unsigned char sidx = sbox[idx];
         sbox[j] = sidx;

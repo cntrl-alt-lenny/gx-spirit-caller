@@ -4,9 +4,9 @@ typedef struct {
     int base;
 } Data021a08e4;
 
-extern Data021a08e4 data_021a08e4;
+extern Data021a08e4 gGfdFrmPlttVramState;
 
 void NNS_GfdResetFrmPlttVramState(void) {
-    data_021a08e4.cur = 0;
-    data_021a08e4.end = data_021a08e4.base;
+    gGfdFrmPlttVramState.cur = 0;
+    gGfdFrmPlttVramState.end = gGfdFrmPlttVramState.base;
 }

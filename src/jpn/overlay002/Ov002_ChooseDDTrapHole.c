@@ -1,49 +1,39 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_effect_steps.h"
 
-struct Self {
-    unsigned short id;
-    unsigned short bit : 1;
-    unsigned short rest : 15;
-};
-struct State { char pad[0x5b8]; int state; };
-extern struct State data_ov002_022ce1a8;
-
-extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_AddTarget(struct Self *effect, int player, int slot);
-extern int Ov002_FitsUnchosenSlot(void *arg0, int arg1, int arg2);
-extern int Ov002_EffectFitsSlot(int effect, int player, int slot);
-extern void Ov002_StartSlotSelection(int player, int selectionCard, int filter);
+extern void Ov002_AddTarget(Ov002Effect *effect, int player, int slot);
+extern int Ov002_FitsUnchosenSlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_IsTargetPicked(void);
 
-int Ov002_ChooseDDTrapHole(struct Self *self) {
-    int side, slot;
-    switch (data_ov002_022ce1a8.state) {
+/* The first monster that fits becomes a target without asking; the player picks the second one. */
+int Ov002_ChooseDDTrapHole(Ov002Effect *effect) {
+    int player, slot;
+
+    switch (EFFECTS.choiceState) {
     case 0:
-        for (side = 0; side < 2; side++) {
-            for (slot = 0; slot <= 4; slot++) {
-                if (Ov002_EffectFitsSlot((int)self, side, slot)) {
-                    Ov002_AddTarget(self, side, slot);
-                    data_ov002_022ce1a8.state++;
+        for (player = 0; player < 2; player++) {
+            for (slot = 0; slot <= LAST_MONSTER_SLOT; slot++) {
+                if (Ov002_EffectFitsSlot(effect, player, slot)) {
+                    Ov002_AddTarget(effect, player, slot);
+                    EFFECTS.choiceState++;
                     return 0;
                 }
             }
         }
         return 1;
     case 1:
-        Ov002_ShowPrompt(self->bit, 0x7b);
-        data_ov002_022ce1a8.state++;
+        Ov002_ShowPrompt(effect->player, 0x7b);
+        EFFECTS.choiceState++;
         return 0;
     case 2:
-        Ov002_StartSlotSelection(self->bit, self->id, (int)Ov002_FitsUnchosenSlot);
-        data_ov002_022ce1a8.state++;
+        Ov002_StartSlotSelection(effect->player, effect->id, (int)Ov002_FitsUnchosenSlot);
+        EFFECTS.choiceState++;
         return 0;
     case 3:
         if (Ov002_IsTargetPicked()) {
-            Ov002_AddTarget(self, data_ov002_022cf08c.selectedPlayer,
-                data_ov002_022cf08c.selectedArea + data_ov002_022cf08c.selectedIndex);
+            Ov002_AddTarget(effect, DUEL.selectedPlayer, DUEL.selectedArea + DUEL.selectedIndex);
             return 1;
         }
-        data_ov002_022ce1a8.state -= 2;
+        EFFECTS.choiceState -= 2;
         return 0;
     default:
         return 1;

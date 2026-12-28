@@ -1,9 +1,9 @@
 #include "../game/ov002_ai.h"
 
 extern int gSharedState[];
-extern int data_ov002_022cd65c[];
-extern int data_02104b88[];
-extern int data_ov002_022d0e4c[];
+extern int gOv002_DuelInfo[];
+extern int gSharedState_DuelistIds[];
+extern int gOv002_DuelScene[];
 
 int Ov002_ChooseDuelMusic(void) {
     int leadTrack = 8;
@@ -17,9 +17,9 @@ int Ov002_ChooseDuelMusic(void) {
     if (duelKind == 3) {
         return 27;
     }
-    player = data_ov002_022cd65c[1];
+    player = gOv002_DuelInfo[1];
     opponent = player ^ 1;
-    switch (data_02104b88[opponent]) {
+    switch (gSharedState_DuelistIds[opponent]) {
     case 0:
         track = gSharedState[782] & 7;
         if (track > 5) {
@@ -147,7 +147,7 @@ int Ov002_ChooseDuelMusic(void) {
         break;
     }
     bias = 0;
-    switch (data_ov002_022d0e4c[54]) {
+    switch (gOv002_DuelScene[54]) {
     case 8:
     case 10:
         bias = 1;

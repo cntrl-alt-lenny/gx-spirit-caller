@@ -1,48 +1,51 @@
 #include "../game/ov002_animation.h"
 #include <runtime/stdio.h>
 
-extern int data_ov002_022ccb54[];
-extern char data_ov002_022ccee4[];
-extern int Sound_PlayEffect(int sound, int slot, int value, int flags);
-extern int Sound_SetVolume(int modeArg, void *arg1, void *arg2);
+extern int gOv002_ExodiaCardIds[];
+extern char gOv002_CardPictureNameFormat[];
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
+extern int Sound_SetVolume(int id, int volume, unsigned short frames);
 
-static inline int contains(int i, Ov002SpriteEffect *p) {
-    for (; i < SPRITE_EFFECT_SLOTS; i++, p++) {
-        if (p->script && p->effectId == 0x15) {
+static inline int IsFirstEffectRunning(int i, Ov002SpriteEffect *effect) {
+    for (; i < SPRITE_EFFECT_SLOTS; i++, effect++) {
+        if (effect->script && effect->effectId == 0x15) {
             return 1;
         }
     }
     return 0;
 }
 
+/* One frame of the Exodia win animation. Returns 0 once it is over. */
 int Ov002_UpdateExodiaEffect(Ov002Animation *self) {
     switch (self->step) {
     case 0:
-        data_ov002_022d1a18.visible = 0;
+        gOv002_DuelStatus.visible = 0;
         self->step = 1;
         self->timer = 0;
         break;
     case 1:
         if (self->timer == 8) {
-            Sound_SetVolume(data_ov002_022d0e4c.music, 0, 30);
+            Sound_SetVolume(gOv002_DuelScene.music, 0, 30);
         }
         if (self->timer == 39) {
             Sound_PlayEffect(0x2d, -1, 0, 1);
         }
         if (self->timer >= 45) {
             int i;
-            char *dest;
-            Ov002_StartSpriteEffect(data_ov002_022d281c, 0x15, 0, 0, 0);
-            dest = (char *)self->effects;
-            for (i = 0; i < 5; i++, dest += sizeof(Ov002Picture)) {
-                sprintf(dest, data_ov002_022ccee4, data_ov002_022ccb54[i]);
+            char *path;
+            Ov002_StartSpriteEffect(gOv002_SpriteEffects, 0x15, 0, 0, 0);
+            path = (char *)self->effects;
+            /* The picture paths of the five pieces of Exodia. */
+            for (i = 0; i < 5; i++, path += sizeof(Ov002Picture)) {
+                sprintf(path, gOv002_CardPictureNameFormat, gOv002_ExodiaCardIds[i]);
             }
             self->step = 2;
             self->timer = 0;
         }
         break;
     case 2: {
-        Ov002SpriteEffect *p = data_ov002_022d281c;
+        Ov002SpriteEffect *effects = gOv002_SpriteEffects;
         if (self->timer == 55 || self->timer == 70 || self->timer == 85 || self->timer == 100 ||
                 self->timer == 115) {
             Sound_PlayEffect(0x52, -1, 0, 1);
@@ -50,10 +53,10 @@ int Ov002_UpdateExodiaEffect(Ov002Animation *self) {
         if (self->timer == 190) {
             Sound_PlayEffect(0x50, -1, 0, 1);
         }
-        if (contains(0, p)) {
+        if (IsFirstEffectRunning(0, effects)) {
             break;
         }
-        Ov002_StartSpriteEffect(p, 0x16, 0, 0, 0);
+        Ov002_StartSpriteEffect(effects, 0x16, 0, 0, 0);
         self->step = 3;
         self->timer = 0;
         break;
@@ -74,7 +77,7 @@ int Ov002_UpdateExodiaEffect(Ov002Animation *self) {
         }
         break;
     case 5:
-        data_ov002_022d1a18.visible = 1;
+        gOv002_DuelStatus.visible = 1;
         self->recovery = EFFECT_RECOVERY_TICKS;
         self->mode = DUEL_EFFECT_NONE;
         return 0;

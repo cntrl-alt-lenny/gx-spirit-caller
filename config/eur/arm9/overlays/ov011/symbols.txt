@@ -148,7 +148,7 @@ Ov011_IsPersonPresent kind:function(arm,size=0x20) addr:0x021d11f0
 Ov011_IsPersonUsed kind:function(arm,size=0x20) addr:0x021d1210
 Ov011_SetPersonFound kind:function(arm,size=0x6c) addr:0x021d1230
 Ov011_IsPersonFound kind:function(arm,size=0x20) addr:0x021d129c
-func_ov011_021d12bc kind:function(arm,size=0x4) addr:0x021d12bc
+Ov011_DoNothing kind:function(arm,size=0x4) addr:0x021d12bc
 Ov011_SortPeople kind:function(arm,size=0x174) addr:0x021d12c0
 Ov011_LoadPersonIcon kind:function(arm,size=0xe0) addr:0x021d1434
 Ov011_DrawPerson kind:function(arm,size=0x370) addr:0x021d1514
@@ -322,14 +322,14 @@ gOv011_PathSitaMapButtonNcer kind:data(any) addr:0x021d3eb0
 gOv011_PathSitaMapButtonNanr kind:data(any) addr:0x021d3ecc
 gOv011_PathSitaMapButtonNcgr kind:data(any) addr:0x021d3ee8
 gOv011_PathSitaMapButtonNclr kind:data(any) addr:0x021d3f04
-data_ov011_021d3f20 kind:data(any) addr:0x021d3f20
+gOv011_PathKitaArukiAtari kind:data(any) addr:0x021d3f20
 gOv011_PathTyuouArukiAtari kind:data(any) addr:0x021d3f3c
 gOv011_PathNisiArukiAtari2 kind:data(any) addr:0x021d3f58
 gOv011_PathMinamiArukiAtari kind:data(any) addr:0x021d3f74
 gOv011_PathHigasiArukiAtari kind:data(any) addr:0x021d3f90
 gOv011_PathNoPerson kind:data(any) addr:0x021d3fac
-data_ov011_021d3fcc kind:data(any) addr:0x021d3fcc
-data_ov011_021d4000 kind:bss addr:0x021d4000
+gOv011_PathFaceIcon kind:data(any) addr:0x021d3fcc
+gOv011_MapScene kind:bss addr:0x021d4000
 gOv011_Map kind:bss addr:0x021d403c
 gOv011_Allocator kind:bss addr:0x021d40ac
 gOv011_WeekdayAnimations kind:bss addr:0x021d40bc
@@ -360,5 +360,5 @@ gOv011_People kind:bss addr:0x021d4660
 gOv011_PeopleY kind:bss addr:0x021d4664
 gOv011_PeopleIconTiles kind:bss addr:0x021d4670
 gOv011_PeopleIconPalettes kind:bss addr:0x021d4674
-data_ov011_021d4800 kind:bss addr:0x021d4800
+gOv011_WalkGridDestructor kind:bss addr:0x021d4800
 gOv011_WalkGrid kind:bss addr:0x021d480c

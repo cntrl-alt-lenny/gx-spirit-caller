@@ -24,7 +24,8 @@ extern void Ov008_ScrollPackList(int x);
 extern void Ov008_ChooseTouchedColumn(int x);
 extern void Ov008_OrderAll(void);
 extern void Ov008_OrderNone(void);
-extern int Sound_PlayEffect(int a0, int r1, int r2, int r3);
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int a0, int r1, int r2, int r3);
 extern int Ov008_HasMorePackText(void);
 void Ov008_TouchPackList(void) {
     int x, y;

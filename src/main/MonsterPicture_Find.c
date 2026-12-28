@@ -12,10 +12,10 @@ typedef struct {
     Entry *entries;
 } Table;
 
-extern int func_0202c518(unsigned short *a, unsigned short *b);
+extern int MonsterPicture_CompareIds(unsigned short *a, unsigned short *b);
 extern int Array_FindSorted(void *key, void *base, int count, int size,
     int (*compare)(unsigned short *, unsigned short *));
-extern int data_020c7b40;
+extern int gMiniMonsterCount;
 extern struct {
     int pad[2];
     Table *table;
@@ -31,7 +31,7 @@ int MonsterPicture_Find(signed char *path) {
         (path[12] - '0');
     Fill32(0, &key, 12);
     key.key = cardId;
-    index = Array_FindSorted(&key, gCardData.table->entries, (u16)data_020c7b40, 12, func_0202c518);
+    index = Array_FindSorted(&key, gCardData.table->entries, (u16)gMiniMonsterCount, 12, MonsterPicture_CompareIds);
     entry = &gCardData.table->entries[index];
     if (index < 0) {
         return 0;

@@ -8,12 +8,12 @@
 typedef enum { BACK_TILES = 2, FRONT_TILES = 5 } BackgroundTiles;
 
 void Ov000_LoadBackground(int variant, int picture, int partOfDay) {
-    Background *background = &data_ov000_021c7594;
+    Background *background = &gOv000_Story_Background;
     BackgroundTiles frontTiles = FRONT_TILES;
     BackgroundTiles backTiles = BACK_TILES;
     BackgroundLoad load;
     char path[32];
-    char *colours;
+    u16 *colours;
 
     gOv000_Story.background.frontLoaded = 0;
     if (gOv000_Story.background.backFile) {
@@ -43,9 +43,10 @@ void Ov000_LoadBackground(int variant, int picture, int partOfDay) {
 
     Ov000_WriteBackgroundPath(variant, picture, partOfDay, 0, path);
     REG_DB_BG0CNT = (REG_DB_BG0CNT & BGCNT_KEEP) | (BG_MAP(6) | BG_256_COLOURS)
-        | (frontTiles << 2) | BG_SLOT_PLUS_2;
-    MIi_CpuClearFast(0, (char *)Layer_GetMap(LAYER_DB_BG0) + 0x800, 0x800);
-    MIi_CpuClearFast(0, Layer_GetTiles(LAYER_DB_BG0), 0x20);
+        | BG_TILES(frontTiles) | BG_SLOT_PLUS_2;
+    MIi_CpuClearFast(0, (char *)Layer_GetMap(LAYER_DB_BG0) + MAP_SIZE, MAP_SIZE);
+    /* 32 bytes: half a tile, as this layer has 256 colours. */
+    MIi_CpuClearFast(0, Layer_GetTiles(LAYER_DB_BG0), 32);
     GraphicsLoad_Init(&load);
     load.file = File_Load(path, 4, 0);
     load.layer = LAYER_DB_BG0;
@@ -58,9 +59,9 @@ void Ov000_LoadBackground(int variant, int picture, int partOfDay) {
     load.extendedSlot = 7;
     GraphicsLoad_Run(&load);
     REG_DB_BG0CNT = (REG_DB_BG0CNT & ~BGCNT_PRIORITY) | 2;
-    colours = GraphicsFile_FindBlock(load.file, FILE_PART_PALETTE);
-    Copy32(colours + 12, gOv000_BackgroundColours, 0x200);
-    Copy32(colours + 12, gOv000_ShiftedColours, 0x200);
+    colours = FILE_COLOURS(load.file);
+    Copy32(colours, gOv000_BackgroundColours, EXTENDED_PALETTE_SIZE);
+    Copy32(colours, gOv000_ShiftedColours, EXTENDED_PALETTE_SIZE);
     background->flags |= FRONT_LOADED | FRONT_COLOURS_WAITING;
     Task_InvokeLocked(load.file);
 
@@ -70,9 +71,9 @@ void Ov000_LoadBackground(int variant, int picture, int partOfDay) {
     case EFFECT_TURNING:
     case EFFECT_4:
         REG_DB_BG1CNT = (REG_DB_BG1CNT & BGCNT_KEEP) | (BG_MAP(7) | BG_256_COLOURS)
-            | (backTiles << 2) | BG_SLOT_PLUS_2;
+            | BG_TILES(backTiles) | BG_SLOT_PLUS_2;
         Ov000_WriteBackgroundPath(variant, picture, partOfDay, background->effect, path);
-        MIi_CpuClearFast(0, Layer_GetMap(LAYER_DB_BG1), 0x800);
+        MIi_CpuClearFast(0, Layer_GetMap(LAYER_DB_BG1), MAP_SIZE);
         GraphicsLoad_Init(&load);
         load.file = File_Load(path, 4, 0);
         load.layer = LAYER_DB_BG1;
@@ -80,7 +81,7 @@ void Ov000_LoadBackground(int variant, int picture, int partOfDay) {
         load.y = 0;
         load.map = 0;
         load.tileOffset = 0;
-        load.paletteOffset = 0x200;
+        load.paletteOffset = EXTENDED_PALETTE_SIZE;
         load.useExtendedPalette = 1;
         load.extendedSlot = 7;
         GraphicsLoad_Run(&load);
@@ -88,9 +89,9 @@ void Ov000_LoadBackground(int variant, int picture, int partOfDay) {
         Ov000_ShowPlanes(1, PLANE_BG1);
         background->backColoursWaiting = 1;
         REG_DB_BG1CNT = (REG_DB_BG1CNT & ~BGCNT_PRIORITY) | 3;
-        colours = GraphicsFile_FindBlock(load.file, FILE_PART_PALETTE);
-        background->backColours = Task_PostLocked(0x200, 4, 0);
-        Copy32(colours + 12, background->backColours, 0x200);
+        colours = FILE_COLOURS(load.file);
+        background->backColours = Task_PostLocked(EXTENDED_PALETTE_SIZE, 4, 0);
+        Copy32(colours, background->backColours, EXTENDED_PALETTE_SIZE);
         break;
     case EFFECT_NONE:
     default:

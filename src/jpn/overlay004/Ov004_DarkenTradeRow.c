@@ -15,7 +15,7 @@ void Ov004_DarkenTradeRow(int isOn) {
             REG_DB_WIN0V = WINDOW_LIMITS(0, 76);
         }
         REG_DB_DISPCNT = (REG_DB_DISPCNT & ~WINDOWS_MASK) | WINDOW_0_ON;
-        func_0208e2f4(&REG_DB_BLDCNT, PLANE_BG1 | PLANE_BG2, -8);
+        G2x_SetPlaneBrightness(&REG_DB_BLDCNT, PLANE_BG1 | PLANE_BG2, -8);
     } else {
         REG_DB_DISPCNT &= ~WINDOWS_MASK;
         REG_DB_BLDCNT = 0;

@@ -1,25 +1,23 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "../game/vram_banks.h"
 
-extern u16 gVramBankState[];
-
+/* Takes every VRAM bank from its use and switches it off. */
 void GX_InitGXState(void) {
-    gVramBankState[0] = 0;
-    gVramBankState[1] = 0;
-    gVramBankState[2] = 0;
-    gVramBankState[3] = 0;
-    gVramBankState[4] = 0;
-    gVramBankState[5] = 0;
-    gVramBankState[6] = 0;
-    gVramBankState[7] = 0;
-    gVramBankState[8] = 0;
-    gVramBankState[9] = 0;
-    gVramBankState[10] = 0;
-    gVramBankState[11] = 0;
-    gVramBankState[12] = 0;
-    *(int *)0x04000240 = 0;
-    *(u8 *)0x04000244 = 0;
-    *(u8 *)0x04000245 = 0;
-    *(u8 *)0x04000246 = 0;
-    *(u16 *)0x04000248 = 0;
+    gVramBankState[VRAM_USE_LCDC] = 0;
+    gVramBankState[VRAM_USE_BG] = 0;
+    gVramBankState[VRAM_USE_OBJ] = 0;
+    gVramBankState[VRAM_USE_ARM7] = 0;
+    gVramBankState[VRAM_USE_TEX] = 0;
+    gVramBankState[VRAM_USE_TEX_PLTT] = 0;
+    gVramBankState[VRAM_USE_CLEAR_IMAGE] = 0;
+    gVramBankState[VRAM_USE_BG_EXT_PLTT] = 0;
+    gVramBankState[VRAM_USE_OBJ_EXT_PLTT] = 0;
+    gVramBankState[VRAM_USE_SUB_BG] = 0;
+    gVramBankState[VRAM_USE_SUB_OBJ] = 0;
+    gVramBankState[VRAM_USE_SUB_BG_EXT_PLTT] = 0;
+    gVramBankState[VRAM_USE_SUB_OBJ_EXT_PLTT] = 0;
+    REG_VRAMCNT_ABCD = 0;
+    REG_VRAMCNT_E = 0;
+    REG_VRAMCNT_F = 0;
+    REG_VRAMCNT_G = 0;
+    REG_VRAMCNT_HI = 0;
 }

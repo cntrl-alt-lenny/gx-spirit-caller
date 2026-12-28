@@ -12,13 +12,13 @@ struct Self980 {
     u16      : 4;
 };
 
-extern char data_ov002_022cf288[];
+extern char gOv002_Duel_PlayerFlags[];
 
 int Ov002_CanActivateMisfortune(struct Self980 *self)
 {
     if (self->kind == 0x23)
         goto ret1;
-    if ((*(u32 *)(data_ov002_022cf288 + (self->b0 & 1) * 0x868) >> 0x12) & 1)
+    if ((*(u32 *)(gOv002_Duel_PlayerFlags + (self->b0 & 1) * 0x868) >> 0x12) & 1)
         return 0;
 ret1:
     return 1;

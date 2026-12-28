@@ -18,18 +18,18 @@ typedef struct {
     char text[5];
 } String5;
 
-extern u8 data_020c36d4[];
-extern unsigned short data_020c3754[];
-extern const String5 data_020c387c; /* "NAN(" */
-extern const String9 data_020c3881; /* "INFINITY" */
-extern float data_02102834;
-extern double data_0210283c; /* nan(): the definition does not read the NaN text */
+extern u8 gUpperCaseTable[];
+extern unsigned short gCharClasses[];
+extern const String5 gNanString; /* "NAN(" */
+extern const String9 gStrtoldInfinity; /* "INFINITY" */
+extern int gFloatInfinity; /* the bits of +infinity as a float */
+extern double gDoubleInfinity; /* nan(): the definition does not read the NaN text */
 extern double nan(const char *tag);
 extern double __dec2num(BaseTen *);
 extern double _f2d(float);
 extern float _fsub(float, float);
-#define CLASS(c,mask) (((c)<0 || (c)>=128) ? 0 : (data_020c3754[(c)] & (mask)))
-#define UPPER(c) (((c)<0 || (c)>=128) ? (c) : data_020c36d4[(c)])
+#define CLASS(c,mask) (((c)<0 || (c)>=128) ? 0 : (gCharClasses[(c)] & (mask)))
+#define UPPER(c) (((c)<0 || (c)>=128) ? (c) : gUpperCaseTable[(c)])
 #define NEXT() (count++, read(ctx,0,0))
 
 typedef struct {
@@ -89,13 +89,14 @@ double __strtold(int max, int (*read)(void *, int, int), void *ctx, int *consume
             break;
             case 0x4000: {
                 int i = 1;
-                String9 infcopy = data_020c3881;
+                String9 infcopy = gStrtoldInfinity;
                 while (i < 8 && infcopy.text[i] == UPPER(c)) {
                     i++;
                     c = NEXT();
                 }
                 if (i == 3 || i == 8) {
-                    value = negative ? _f2d(_fsub(0.0f, data_02102834)) : _f2d(data_02102834);
+                    value = negative ? _f2d(_fsub(0.0f, *(float *)&gFloatInfinity))
+                                     : _f2d(*(float *)&gFloatInfinity);
                     *consumed = spaces + i + signcount;
                     return value;
                 }
@@ -104,7 +105,7 @@ double __strtold(int max, int (*read)(void *, int, int), void *ctx, int *consume
             }
             case 0x2000: {
                 int i = 1, n = 0;
-                String5 nancopy = data_020c387c;
+                String5 nancopy = gNanString;
 
                 {
                     char payload[32] = { 0 };
@@ -416,9 +417,9 @@ double __strtold(int max, int (*read)(void *, int, int), void *ctx, int *consume
                 return 0.0;
             }
             if (!negative) {
-                return data_0210283c;
+                return gDoubleInfinity;
             }
-            return 0.0 - data_0210283c;
+            return 0.0 - gDoubleInfinity;
         }
         decimal.power10 = exponent;
         value = __dec2num(&decimal);
@@ -426,7 +427,7 @@ double __strtold(int max, int (*read)(void *, int, int), void *ctx, int *consume
             *overflow = 1;
         } else if (value > 0x1.fffffffffffffp1023) {
             *overflow = 1;
-            value = data_0210283c;
+            value = gDoubleInfinity;
         }
         if (negative && (state & 0xe2c)) {
             value = 0.0 - value;

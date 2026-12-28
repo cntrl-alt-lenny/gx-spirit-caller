@@ -1,7 +1,7 @@
 typedef unsigned int u32;
 struct Source { char pad[0x2a0]; int mode; char pad2[0x18]; u32 value:8; u32 rest:24; };
 struct State { char pad[0x268]; u32 low:5; u32 kind:4; u32 mid:4; u32 other:4; u32 rest:15; int unused; u32 value:8; u32 upper:24; };
-extern struct Source data_ov011_021d3f20;
+extern struct Source gOv011_MapScene;
 extern struct State gOv011_Map;
 extern unsigned char data_ov011_021d3493[];
 extern unsigned char data_ov011_021d349b[];
@@ -16,9 +16,9 @@ extern void Ov000_ClearName(void);
 extern void Ov000_SetPortraitsTalking(int, int);
 void Ov011_ShowChoiceText(void) {
  struct State *s = &gOv011_Map;
- int value = data_ov011_021d3f20.value;
+ int value = gOv011_MapScene.value;
  int n;
- switch(data_ov011_021d3f20.mode) {
+ switch(gOv011_MapScene.mode) {
  case 1:
   n = data_ov011_021d3493[s->kind];
   if(s->value) {

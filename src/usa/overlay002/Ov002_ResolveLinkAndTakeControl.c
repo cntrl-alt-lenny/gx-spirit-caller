@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_EffectStillFitsSlot(void *effect, int player, int slot);
+extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 extern void Ov002_RequestChangeControl(int player, int slot);
 
 int Ov002_ResolveLinkAndTakeControl(Ov002Effect *effect) {

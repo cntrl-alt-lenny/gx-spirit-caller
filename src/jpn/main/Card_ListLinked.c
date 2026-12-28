@@ -4,7 +4,7 @@
  * With no output buffer, stop at the first card the player has obtained. */
 typedef int (*CardTest)(int cardId);
 enum { LINK_COUNT = 412, TEST_COUNT = 35 };
-extern const CardTest data_020be6a0[TEST_COUNT];
+extern const CardTest gCardLinkGroupTests[TEST_COUNT];
 
 int Card_ListLinked(int cardId, unsigned short *out) {
     int row;
@@ -19,7 +19,7 @@ int Card_ListLinked(int cardId, unsigned short *out) {
     pairs = gCardData.cards->links;
     count = 0;
     for (index = 0; index < (unsigned int)TEST_COUNT; index++) {
-        matches[index] = data_020be6a0[index](cardId);
+        matches[index] = gCardLinkGroupTests[index](cardId);
     }
     index = gCardTableLength;
     for (link = 0; link < LINK_COUNT; link++) {
@@ -29,7 +29,7 @@ int Card_ListLinked(int cardId, unsigned short *out) {
             unsigned int second = pairs[link].second;
 
             if (second < 36) {
-                test = data_020be6a0[second];
+                test = gCardLinkGroupTests[second];
                 for (row = 1; row < index; row++) {
                     unsigned int card = Card_GetId(row);
 

@@ -1,37 +1,29 @@
-/* Release the resource when the last holder unlocks it. */
+/* CARDi_UnlockResource: undoes one CARDi_LockResource. The last one frees the card and wakes the
+ * threads that wait for it. */
+#include "game/card_service.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
-typedef struct {
-    int *field_0;
-    char pad_4[4];
-    int field_8;
-    int field_c;
-    char field_10[8];
-    int field_18;
-} Data_021a84c0_t;
-
-extern Data_021a84c0_t gCartridgeState;
-extern void func_02093bfc(void);
+extern void OS_HaltForever(void);
 
 void CARDi_UnlockResource(int lockId, int resource) {
-    Data_021a84c0_t *p = &gCartridgeState;
+    CardService *service = &gCartridgeState;
     int saved = OS_DisableIrq();
 
-    if (p->field_8 != lockId || p->field_c == 0) {
-        func_02093bfc();
+    if (service->holderId != lockId || service->lockDepth == 0) {
+        OS_HaltForever();
     } else {
-        if (p->field_18 != resource) {
-            func_02093bfc();
+        if (service->resource != resource) {
+            OS_HaltForever();
         }
-        p->field_c -= 1;
-        if (p->field_c == 0) {
-            p->field_8 = ~2;
-            p->field_18 = 0;
-            OS_WakeupThread(&p->field_10);
+        service->lockDepth -= 1;
+        if (service->lockDepth == 0) {
+            service->holderId = CARD_NO_HOLDER;
+            service->resource = CARD_RESOURCE_NONE;
+            OS_WakeupThread(&service->lockQueue);
         }
     }
 
-    *p->field_0 = 0;
+    service->request->result = 0;
     OS_RestoreIrq(saved);
 }

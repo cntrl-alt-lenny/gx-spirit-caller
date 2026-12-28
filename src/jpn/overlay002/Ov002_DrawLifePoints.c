@@ -1,15 +1,15 @@
 #include "game/ov002_status.h"
 #include <nnsys/g2d.h>
 
-extern int data_ov002_022cd65c[];
-extern unsigned char data_ov002_022d0e9c[];
+extern int gOv002_DuelInfo[];
+extern unsigned char gOv002_DuelSpriteOamManager[];
 
 void Ov002_DrawLifePoints(Ov002StatusPanel *self, int side) {
     int digits[5];
     Ov002StatusSprite digit, icon, bar;
     int y, x, value, i, cursor, n, reverse;
 
-    x = side == (data_ov002_022cd65c[1] ^ 1) ? 0xa8 : 0x33;
+    x = side == (gOv002_DuelInfo[1] ^ 1) ? 0xa8 : 0x33;
     y = (4 - self->slide) * - 3;
     value = self->lifePoints[side];
     if (value >= 99999) {
@@ -27,32 +27,32 @@ void Ov002_DrawLifePoints(Ov002StatusPanel *self, int side) {
         cursor -= 7;
         digit.attr = (digit.attr & 0xfe00ff00) | ((y + 1) & 0xff) | ((cursor & 0x1ff) << 16);
         digit.tile = (digit.tile & ~0x3ff) | ((0x2400 + (digits[i] << 6)) / 32);
-        NNS_G2dEntryOamManagerOam(data_ov002_022d0e9c, &digit, 1);
+        NNS_G2dEntryOamManagerOam(gOv002_DuelSpriteOamManager, &digit, 1);
     }
     icon.attr = ((x & 0x1ff) << 16) | ((y & 0xff) | 0x40002000);
-    if (side == (data_ov002_022cd65c[1] ^ 1)) {
+    if (side == (gOv002_DuelInfo[1] ^ 1)) {
         reverse = 1;
     } else {
         reverse = 0;
     }
     icon.tile = (0x2700 + reverse * 0x180) / 32;
-    NNS_G2dEntryOamManagerOam(data_ov002_022d0e9c, &icon, 1);
+    NNS_G2dEntryOamManagerOam(gOv002_DuelSpriteOamManager, &icon, 1);
     icon.attr = (icon.attr & 0xfe00ff00) | (y & 0xff) | (((x + 15) & 0x1ff) << 16);
-    NNS_G2dEntryOamManagerOam(data_ov002_022d0e9c, &icon, 1);
+    NNS_G2dEntryOamManagerOam(gOv002_DuelSpriteOamManager, &icon, 1);
     icon.attr = (icon.attr & 0xfe00ff00) | (y & 0xff) | (((x + 21) & 0x1ff) << 16);
     icon.attr = (icon.attr & 0xc1fffcff) | 0x10000000;
-    NNS_G2dEntryOamManagerOam(data_ov002_022d0e9c, &icon, 1);
+    NNS_G2dEntryOamManagerOam(gOv002_DuelSpriteOamManager, &icon, 1);
     cursor = 0x58;
     n = self->lifePoints[side];
     if (n >= 8000) {
         n = 8000;
     }
     n = (n + 99) / 100;
-    reverse = side == (data_ov002_022cd65c[1] ^ 1);
+    reverse = side == (gOv002_DuelInfo[1] ^ 1);
     bar.attr = 0x6000;
     bar.tile = (0x2680 + reverse * 0x180) / 32;
     y += reverse * 4;
-    if (side == (data_ov002_022cd65c[1] ^ 1)) {
+    if (side == (gOv002_DuelInfo[1] ^ 1)) {
         cursor += 0x50;
         while (n > 0) {
             cursor -= 16;
@@ -60,7 +60,7 @@ void Ov002_DrawLifePoints(Ov002StatusPanel *self, int side) {
                 cursor += 16 - n;
             }
             bar.attr = (bar.attr & 0xfe00ff00) | (y & 0xff) | ((cursor & 0x1ff) << 16);
-            NNS_G2dEntryOamManagerOam(data_ov002_022d0e9c, &bar, 1);
+            NNS_G2dEntryOamManagerOam(gOv002_DuelSpriteOamManager, &bar, 1);
             n -= 16;
         }
     } else {
@@ -69,7 +69,7 @@ void Ov002_DrawLifePoints(Ov002StatusPanel *self, int side) {
                 cursor -= 16 - n;
             }
             bar.attr = (bar.attr & 0xfe00ff00) | (y & 0xff) | ((cursor & 0x1ff) << 16);
-            NNS_G2dEntryOamManagerOam(data_ov002_022d0e9c, &bar, 1);
+            NNS_G2dEntryOamManagerOam(gOv002_DuelSpriteOamManager, &bar, 1);
             n -= 16;
             cursor += 16;
         }

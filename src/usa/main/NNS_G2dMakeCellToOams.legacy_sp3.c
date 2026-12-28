@@ -23,8 +23,8 @@ typedef struct {
     Entry *entries;
 } Cell;
 
-extern const u16 data_020bedd0[][4];
-extern const u16 data_020bedb8[][4];
+extern const u16 gObjShapeWidths[][4];
+extern const u16 gObjShapeHeights[][4];
 
 static inline int getX(const Oam *p) {
     s16 x = (p->word & 0x01ff0000) >> 16;
@@ -58,16 +58,16 @@ static inline void addHalfSize(const Oam *p, Vec *pos) {
     int shape = (v & 0xc000) >> 14;
     u32 sz = (v & 0xc0000000) >> 30;
 
-    pos->x += data_020bedd0[shape][sz] << 11;
-    pos->y += data_020bedb8[shape][sz] << 11;
+    pos->x += gObjShapeWidths[shape][sz] << 11;
+    pos->y += gObjShapeHeights[shape][sz] << 11;
 }
 
 static inline void correct(const Oam *p, Vec *pos, const Mtx *m, int dbl) {
     int v = p->word & 0xc000c000;
     int shape = (v & 0xc000) >> 14;
     u32 sz = (v & 0xc0000000) >> 30;
-    int hw = data_020bedd0[shape][sz] >> 1;
-    int hh = data_020bedb8[shape][sz] >> 1;
+    int hw = gObjShapeWidths[shape][sz] >> 1;
+    int hh = gObjShapeHeights[shape][sz] >> 1;
 
     pos->x = pos->x + ((int) -(u32)(hw << 12) + m->a * hw + m->c * hh);
     pos->y = pos->y + ((int) -(u32)(hh << 12) + m->b * hw + m->d * hh);

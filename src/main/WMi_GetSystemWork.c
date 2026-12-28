@@ -1,5 +1,5 @@
-extern void *data_021a8d2c;
+extern void *gWmSystemWork;
 
 void *WMi_GetSystemWork(void) {
-    return data_021a8d2c;
+    return gWmSystemWork;
 }

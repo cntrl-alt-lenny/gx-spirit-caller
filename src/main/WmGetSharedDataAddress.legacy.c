@@ -3,8 +3,8 @@ typedef struct {
     unsigned short stride;
 } Grid;
 
-extern int func_020a66a4(int v);
+extern unsigned char Math_CountSetBits(unsigned int bits);
 
 void *WmGetSharedDataAddress(Grid *grid, int mask, char *data, int bits) {
-    return grid->stride * func_020a66a4(mask & ((1 << bits) - 1)) + data;
+    return grid->stride * Math_CountSetBits(mask & ((1 << bits) - 1)) + data;
 }

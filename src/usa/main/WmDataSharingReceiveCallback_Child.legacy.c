@@ -1,73 +1,53 @@
 #include <nitro/mi.h>
 #include <nitro/wm_state.h>
 
-typedef unsigned short u16;
-typedef struct State {
-    char data[0x800];
-    u16 values[4];
-    u16 index;
-    char pad80a[0xa];
-    u16 size;
-    char pad816[6];
-    u16 status;
-} State;
+#include "../game/wireless_library.h"
 
-typedef struct Event {
-    u16 unknown0;
-    u16 type;
-    u16 code;
-    char pad6[6];
-    u16 *data;
-    u16 size;
-    char pad12[8];
-    u16 value;
-    State *state;
-} Event;
+/* The port callback of a child that shares data: keeps the set that the parent sent. */
+void WmDataSharingReceiveCallback_Child(WmEvent *event) {
+    WmDataSharing *sharing = (WmDataSharing *)event->port.arg;
 
-void WmDataSharingReceiveCallback_Child(Event *event) {
-    State *state = event->state;
-
-    if (state == 0) {
+    if (sharing == 0) {
         return;
     }
-    if (event->type == 0) {
-        switch (event->code) {
-        case 7:
+    if (event->port.error == WM_ERRCODE_SUCCESS) {
+        switch (event->port.state) {
+        case WM_STATECODE_CONNECTED:
             break;
-        case 9:
+        case WM_STATECODE_DISCONNECTED:
             break;
-            case 21: {
+            case WM_STATECODE_PORT_RECV: {
                 unsigned int size;
-                unsigned int mask;
-                u16 *data;
+                unsigned int aids;
+                unsigned short *data;
 
-                data = event->data;
-                size = event->size;
-                mask = *data;
-                int bit = WM_GetAID();
+                data = event->port.data;
+                size = event->port.length;
+                aids = *data;
+                int aid = WM_GetAID();
 
-                if (size != state->size) {
-                    if (size > 0x200) {
-                        size = 0x200;
+                if (size != sharing->setSize) {
+                    if (size > sizeof(WmSharedSet)) {
+                        size = sizeof(WmSharedSet);
                     }
                 }
                 if (size < 4) {
                     return;
                 }
-                if (!(mask & (1 << bit))) {
+                if (!(aids & (1 << aid))) {
                     return;
                 }
-                MIi_CpuCopy16(data, state->data + (state->index << 9), size);
-                state->values[state->index] = event->value >> 1;
-                state->index = (state->index + 1) & 3;
+                MIi_CpuCopy16(data, &sharing->sets[sharing->fillIndex], size);
+                sharing->sequences[sharing->fillIndex] = event->port.sequence >> 1;
+                sharing->fillIndex = WM_NEXT_SHARED_SET(sharing->fillIndex);
                 break;
             }
-        case 25:
+        case WM_STATECODE_PORT_INIT:
             break;
-        case 26:
+        case WM_STATECODE_DISCONNECTED_FROM_MYSELF:
             break;
         }
     } else {
-        state->status = 5;
+        sharing->status = WM_SHARING_FAILED;
     }
 }

@@ -1,28 +1,24 @@
-/* WCM_Finish: IRQ-guarded guard chain. If gWcmWork is set and
- * its field at +0x2260 equals 1, clear gWcmWork and return 0;
- * otherwise return 1. Never assessed as a C-match target before this
- * round (brief 655 review found no duplicate-address evidence).
- */
-
 #include <nitro/os_irq.h>
+#include "game/library_objects.h"
 
-extern void *gWcmWork;
+extern WcmWork *gWcmWork;
 
+/* Gives up the work area of WCM_Init. Returns WCM_RESULT_FAILED while the manager is started. */
 int WCM_Finish(void) {
-    int saved = OS_DisableIrq();
-    void *p = gWcmWork;
+    int irq = OS_DisableIrq();
+    WcmWork *work = gWcmWork;
 
-    if (p == 0) {
-        OS_RestoreIrq(saved);
-        return 1;
+    if (work == 0) {
+        OS_RestoreIrq(irq);
+        return WCM_RESULT_FAILED;
     }
 
-    if (*(int *)((char *)p + 0x2260) != 1) {
-        OS_RestoreIrq(saved);
-        return 1;
+    if (work->phase != WCM_PHASE_INITIALIZED) {
+        OS_RestoreIrq(irq);
+        return WCM_RESULT_FAILED;
     }
 
     gWcmWork = 0;
-    OS_RestoreIrq(saved);
-    return 0;
+    OS_RestoreIrq(irq);
+    return WCM_RESULT_OK;
 }

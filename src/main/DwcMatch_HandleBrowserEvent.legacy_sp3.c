@@ -1,90 +1,145 @@
+/* DwcMatch_HandleBrowserEvent: the server list, where consoles that look for a match stand, has
+ * sent something. When a list is complete, go on with what it was asked for; if what was wanted is
+ * not in it, ask again later. Three results are tested only to return either way, as in the
+ * original. */
+#include "game/dwc_session.h"
 #include <nitro/os_time.h>
 
-extern void *DwcMatch_GetWork(void);
+enum { EVENT_SERVER_FOUND = 0, EVENT_LIST_COMPLETE = 4, EVENT_ERROR = 5 };
+enum { ASK_AGAIN_LATER = 2 };
+
+extern unsigned char gDwcMatchPidKey[];       /* "dwc_pid" */
+
+struct GsServer;
+
 extern void DwcMatch_SetState(int state);
-extern void func_0204a4ec(int);
-extern int GsBrowser_GetServerCount(void *);
-extern void *GsBrowser_GetServer(void *, int);
-extern void GsBrowser_RemoveServer(void *browser, void *server);
-extern int func_0204b1a4(void *self);
-extern int GsServer_GetAddress(void *);
-extern unsigned short GsServer_GetPort(unsigned short *);
-extern int func_0204a2ec(int);
-extern void func_0204a174(void);
-extern int func_0204d284(int,int);
-extern int DwcMatch_CheckCommandResult(int);
-extern int func_0204ca70(void);
-extern void *func_0204ce3c(int);
-extern int func_0204cf7c(int,int,int);
-extern int func_0204ed50(int mode,unsigned int value,void *item);
-extern int func_0204a9b0(int code);
-extern int DwcMatch_CheckBrowserResult(int code);
-extern int DwcMatch_QueryServers(int);
-extern int GsServer_GetIntField(void *self,void *name,int fallback);
-extern char data_020ff980[];
-#define W(p,o) (*(int *)((char *)(p)+(o)))
-#define H(p,o) (*(unsigned short *)((char *)(p)+(o)))
-#define B(p,o) (*(unsigned char *)((char *)(p)+(o)))
-#define Q(p,o) (*(long long *)((char *)(p)+(o)))
-void DwcMatch_HandleBrowserEvent(void *self, int event, int arg) {
- int i, v;
- void *item, *p;
- switch (event) {
- case 0: func_0204a4ec(arg); return;
- case 4:
- {
-  for (i=0; i<GsBrowser_GetServerCount(self); i++) {
-   item=GsBrowser_GetServer(self,i);
-   if (!func_0204b1a4(item)) { GsBrowser_RemoveServer(self,item); i--; }
-  }
-  switch (W(DwcMatch_GetWork(),0x1a0)) {
-  case 2:
-   for (i=0; i<GsBrowser_GetServerCount(self); i++) {
-    item=GsBrowser_GetServer(self,i);
-    if (W(DwcMatch_GetWork(),0x1c) && W(DwcMatch_GetWork(),0x1c)==GsServer_GetAddress(item) && H(DwcMatch_GetWork(),0x1a) && H(DwcMatch_GetWork(),0x1a)==GsServer_GetPort(item)) break;
-   }
-   if (i<GsBrowser_GetServerCount(self)) {
-    DwcMatch_SetState(3); W(DwcMatch_GetWork(),0x204)=0;
-    if (DwcMatch_CheckBrowserResult(DwcMatch_QueryServers(W(DwcMatch_GetWork(),0x204)))) return; return;
-   }
-   W(DwcMatch_GetWork(),0xe8)=2; p=DwcMatch_GetWork(); Q(p,0xec)=OS_GetTick(); return;
-  case 3:
-   func_0204a2ec(1); func_0204a174();
-   if (GsBrowser_GetServerCount(self)) {
-    if (DwcMatch_CheckCommandResult(func_0204d284(0,0))) return;
-    DwcMatch_SetState(4); W(DwcMatch_GetWork(),0xe8)=0; return;
-   }
-   W(DwcMatch_GetWork(),0xe8)=2; p=DwcMatch_GetWork(); Q(p,0xec)=OS_GetTick(); return;
-  case 5:
-   if (GsBrowser_GetServerCount(self)) {
-    do {
-     item=GsBrowser_GetServer(self,0);
-     v=GsServer_GetAddress(item);
-     if (v==W(DwcMatch_GetWork(),0x1b8)) {
-      v=GsServer_GetPort(item);
-      if (v==H(DwcMatch_GetWork(),0x1b4)) break;
-     }
-     GsBrowser_RemoveServer(self,item);
-    } while (GsBrowser_GetServerCount(self));
-   }
-   if (GsBrowser_GetServerCount(self)) {
-    v=GsServer_GetIntField(GsBrowser_GetServer(self,0),data_020ff980,0);
-    if (B(DwcMatch_GetWork(),0x15)==1 && v==W(DwcMatch_GetWork(),0xf4)) {
-     if (func_0204a2ec(0)) {
-      if (B(DwcMatch_GetWork(),0xd) && DwcMatch_CheckCommandResult(func_0204ca70())) return;
-     } else {
-      if (DwcMatch_CheckCommandResult((int)func_0204ce3c(W(DwcMatch_GetWork(),0xf4)))) return;
-      DwcMatch_SetState(4);
-      if (DwcMatch_CheckCommandResult(func_0204cf7c(0,0,W(DwcMatch_GetWork(),0xf4)))) return; return;
-     }
+extern void DwcMatch_IgnoreBrowserEvent0(void *unused0);
+extern int GsBrowser_GetServerCount(struct GsBrowser *browser);
+extern struct GsServer *GsBrowser_GetServer(struct GsBrowser *browser, int index);
+extern void GsBrowser_RemoveServer(struct GsBrowser *browser, struct GsServer *server);
+extern int DwcMatch_CheckServerFields(void *server);
+extern int GsServer_GetAddress(void *server);
+struct GsServer;
+extern unsigned short GsServer_GetPort(struct GsServer *server);
+extern int DwcMatch_FilterServers(int isSorting);
+extern void DwcMatch_PromoteWeightedServer(void);
+extern int DwcMatch_RequestMatch(int profileId, int sendLater);
+extern int DwcMatch_CheckCommandResult(int result);
+extern int DwcMatch_SendHostChangeAndDisconnect(void);
+extern int DwcMatch_CancelPeerRequest(int profileId);
+extern int DwcMatch_RequestNextFriendMatch(int unk0, int unk1, int profileId);
+extern int DwcMatch_StartPeerConnection(int side, unsigned int cookie, void *server);
+extern int DwcMatch_CheckNatResult(int result);
+extern int DwcMatch_CheckBrowserResult(int result);
+extern int DwcMatch_QueryServers(int profileId);
+extern int GsServer_GetIntField(struct GsServer *server, const unsigned char *name, int fallback);
+
+void DwcMatch_HandleBrowserEvent(struct GsBrowser *browser, int event,
+                                 struct GsServer *newServer, void *unused) {
+    int i;
+    int value;
+    struct GsServer *server;
+    DwcMatchWork *work;
+
+    switch (event) {
+    case EVENT_SERVER_FOUND:
+        DwcMatch_IgnoreBrowserEvent0(newServer);
+        return;
+    case EVENT_LIST_COMPLETE:
+        for (i = 0; i < GsBrowser_GetServerCount(browser); i++) {
+            server = GsBrowser_GetServer(browser, i);
+            if (!DwcMatch_CheckServerFields(server)) {
+                GsBrowser_RemoveServer(browser, server);
+                i--;
+            }
+        }
+        switch (DWC_MATCH->state) {
+        case DWC_MATCH_STATE_FIND_SELF:
+            for (i = 0; i < GsBrowser_GetServerCount(browser); i++) {
+                server = GsBrowser_GetServer(browser, i);
+                if (DWC_MATCH->publicAddress
+                    && DWC_MATCH->publicAddress == GsServer_GetAddress(server)
+                    && DWC_MATCH->publicPort
+                    && DWC_MATCH->publicPort == GsServer_GetPort(server)) {
+                    break;
+                }
+            }
+            if (i < GsBrowser_GetServerCount(browser)) {
+                DwcMatch_SetState(DWC_MATCH_STATE_SEARCH);
+                DWC_MATCH->requestedId = 0;
+                if (DwcMatch_CheckBrowserResult(
+                        DwcMatch_QueryServers(DWC_MATCH->requestedId))) {
+                    return;
+                }
+                return;
+            }
+            DWC_MATCH->queryDelay = ASK_AGAIN_LATER;
+            work = DwcMatch_GetWork();
+            work->queryTick = OS_GetTick();
+            return;
+        case DWC_MATCH_STATE_SEARCH:
+            DwcMatch_FilterServers(1);
+            DwcMatch_PromoteWeightedServer();
+            if (GsBrowser_GetServerCount(browser)) {
+                if (DwcMatch_CheckCommandResult(DwcMatch_RequestMatch(0, 0))) {
+                    return;
+                }
+                DwcMatch_SetState(DWC_MATCH_STATE_REQUEST);
+                DWC_MATCH->queryDelay = 0;
+                return;
+            }
+            DWC_MATCH->queryDelay = ASK_AGAIN_LATER;
+            work = DwcMatch_GetWork();
+            work->queryTick = OS_GetTick();
+            return;
+        case DWC_MATCH_STATE_LOOK_UP:
+            while (GsBrowser_GetServerCount(browser)) {
+                server = GsBrowser_GetServer(browser, 0);
+                value = GsServer_GetAddress(server);
+                if (value == DWC_MATCH->wantedAddress) {
+                    value = GsServer_GetPort(server);
+                    if (value == DWC_MATCH->wantedPort) {
+                        break;
+                    }
+                }
+                GsBrowser_RemoveServer(browser, server);
+            }
+            if (GsBrowser_GetServerCount(browser)) {
+                value = GsServer_GetIntField(GsBrowser_GetServer(browser, 0), gDwcMatchPidKey, 0);
+                if (DWC_MATCH->type == DWC_MATCH_FRIENDS
+                    && value == DWC_MATCH->peerIds[0]) {
+                    if (DwcMatch_FilterServers(0)) {
+                        if (DWC_MATCH->peerCount
+                            && DwcMatch_CheckCommandResult(DwcMatch_SendHostChangeAndDisconnect())) {
+                            return;
+                        }
+                    } else {
+                        if (DwcMatch_CheckCommandResult(
+                                (int)DwcMatch_CancelPeerRequest(DWC_MATCH->peerIds[0]))) {
+                            return;
+                        }
+                        DwcMatch_SetState(DWC_MATCH_STATE_REQUEST);
+                        if (DwcMatch_CheckCommandResult(DwcMatch_RequestNextFriendMatch(
+                                0, 0, DWC_MATCH->peerIds[0]))) {
+                            return;
+                        }
+                        return;
+                    }
+                }
+                DwcMatch_SetState(DWC_MATCH_STATE_NAT);
+                if (DwcMatch_CheckNatResult(
+                        DwcMatch_StartPeerConnection(0, 0, GsBrowser_GetServer(browser, 0)))) {
+                    return;
+                }
+                return;
+            }
+            DWC_MATCH->queryDelay = ASK_AGAIN_LATER;
+            work = DwcMatch_GetWork();
+            work->queryTick = OS_GetTick();
+            return;
+        }
+        return;
+    case EVENT_ERROR:
+        return;
     }
-    DwcMatch_SetState(6); if (func_0204a9b0(func_0204ed50(0,0,GsBrowser_GetServer(self,0)))) return; return;
-   }
-   W(DwcMatch_GetWork(),0xe8)=2; p=DwcMatch_GetWork(); Q(p,0xec)=OS_GetTick(); return;
-  }
- }
- case 5: return;
- }
 }
-
-

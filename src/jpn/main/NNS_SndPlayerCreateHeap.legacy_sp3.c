@@ -10,9 +10,10 @@ struct Blk {
     int fc;
     int f10;
 };
-extern struct Ent data_021a4bd4[];
+extern struct Ent gNNSi_SndPlayers[];
 extern void PlayerHeapDisposeCallback(void *o);
-extern struct Blk *NNS_SndHeapAlloc(void *self, int size, int p3, int p4, int p5);
+struct SndHeap;
+extern struct Blk *NNS_SndHeapAlloc(struct SndHeap *heap, int size, int dispose, int p4, int p5);
 extern void *NNS_SndHeapCreate(void *ptr, int size);
 
 int NNS_SndPlayerCreateHeap(int idx, void *pool, int size) {
@@ -31,6 +32,6 @@ int NNS_SndPlayerCreateHeap(int idx, void *pool, int size) {
         return 0;
     }
     b->f8 = r;
-    NNS_FndAppendListObject(data_021a4bd4[idx].list, b);
+    NNS_FndAppendListObject(gNNSi_SndPlayers[idx].list, b);
     return 1;
 }

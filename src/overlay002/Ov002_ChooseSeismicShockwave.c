@@ -1,48 +1,38 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_effect_steps.h"
 
-typedef struct {
-    unsigned short f_0;
-    unsigned short b0 : 1;
-    unsigned short _rest2 : 15;
-} Ov002Self_02244bb0;
-
-typedef struct {
-    char _pad0[0x5b8];
-    int f_5b8;
-} Ov002Ce288_02244bb0;
-extern Ov002Ce288_02244bb0 data_ov002_022ce288;
-
-extern void Ov002_ShowPrompt(int player, int text);
-extern int Ov002_FitsUnusedOpponentSpellZone(void *self, int arg1, int arg2);
-extern void Ov002_StartKind10SlotSelection(int player, int selectionCard, int (*filter)(void *self,
-        int arg1, int arg2));
+extern int Ov002_FitsUnusedOpponentSpellZone(Ov002Effect *effect, int player, int slot);
+extern void Ov002_StartKind10SlotSelection(int player, int selectionCard, Ov002SlotTest filter);
 extern int Ov002_IsTargetPicked(void);
-extern void func_ov002_021d8770(int player, int area);
-extern void Ov002_AppendEffectChoice(Ov002Self_02244bb0 *self, unsigned short val);
+extern void Ov002_QueueShowTargetZone(int player, int area);
 
-int Ov002_ChooseSeismicShockwave(Ov002Self_02244bb0 *self) {
-    switch (data_ov002_022ce288.f_5b8) {
+/* Choose three different free Spell and Trap zones of the opponent, one after the other. States 0,
+ * 2 and 4 start a selection. States 1, 3 and 5 store the picked zone, or go back one state if none
+ * was picked. */
+int Ov002_ChooseSeismicShockwave(Ov002Effect *effect) {
+    switch (EFFECTS.choiceState) {
     case 0:
-        Ov002_ShowPrompt(self->b0, 0x144);
+        Ov002_ShowPrompt(effect->player, 0x144);
         /* fall through */
     case 2:
     case 4:
-        Ov002_StartKind10SlotSelection(self->b0, self->f_0, Ov002_FitsUnusedOpponentSpellZone);
-        data_ov002_022ce288.f_5b8++;
+        Ov002_StartKind10SlotSelection(effect->player, effect->id,
+                Ov002_FitsUnusedOpponentSpellZone);
+        EFFECTS.choiceState++;
         return 0;
 
     case 1:
     case 3:
     case 5:
         if (Ov002_IsTargetPicked()) {
-            int a = data_ov002_022cf16c.selectedPlayer;
-            int b = data_ov002_022cf16c.selectedArea + data_ov002_022cf16c.selectedIndex;
-            func_ov002_021d8770(a, b);
-            Ov002_AppendEffectChoice(self, (unsigned short)((unsigned char)a | ((unsigned char)b << 8)));
-            data_ov002_022ce288.f_5b8++;
+            int player = DUEL.selectedPlayer;
+            int slot = DUEL.selectedArea + DUEL.selectedIndex;
+
+            Ov002_QueueShowTargetZone(player, slot);
+            Ov002_AppendEffectChoice(effect, (u16)((u8)player | ((u8)slot << 8)));
+            EFFECTS.choiceState++;
             return 0;
         } else {
-            data_ov002_022ce288.f_5b8--;
+            EFFECTS.choiceState--;
             return 0;
         }
 

@@ -1,42 +1,67 @@
-typedef struct { char pad[0x14]; unsigned char flags, flags2; } Rec;
-typedef struct { char pad0[0x10]; int active; char pad14[0x2c]; int f40; char pad44[8]; int f4c; char pad50[0x49c]; int f4ec; char pad4f0[0x130]; int f620, f624, f628; unsigned short f62c; char pad62e[2]; void (*callback)(void *, int, Rec *, int); int arg; } Obj;
-typedef struct { int a; void *p; } Context;
-typedef struct { char _0[0x14]; unsigned char flags; } rec_0206803c_t;
-typedef struct { char _0[4]; int max; char _8[8]; int active; int queue[2]; } obj_0206803c_t;
-struct S;
-extern int DArray_GetCount(void *array);
-extern void func_02067ae0(void *self, int param2);
-extern void func_02067fc8(obj_0206803c_t *o, rec_0206803c_t *rec, int front, int mode);
-extern void func_020680a0(void *p, int value);
-extern void GsServerList_Disconnect(struct S *p);
-void GsBrowser_HandleListEvent(Context *ctx, unsigned int state, Rec *rec, Obj *o) {
+#include "../game/server_browser.h"
+
+/* The browser's callback of its server list: queries new servers and tells the game. */
+void GsBrowser_HandleListEvent(GsServerList *list, int event, GsServer *server, void *arg) {
+    GsBrowser *browser = arg;
     int mode;
-    switch (state) {
-    case 0:
-        o->callback(o, 0, rec, o->arg);
-        if ((rec->flags & 3) && (rec->flags & 0x40)) break;
-        if (rec->flags & 0x2c) break;
-        if (o->f624) break;
-        if (rec->flags2 & 1) {
-            if (!o->f4c || !o->f40) mode = 1;
-            else mode = 0;
-        } else mode = 2;
-        func_02067fc8((obj_0206803c_t *)o, (rec_0206803c_t *)rec, 0, mode);
+
+    switch (event) {
+    case GS_LIST_EVENT_ADDED:
+        browser->callback(browser, GS_BROWSER_SERVER_ADDED, server, browser->arg);
+        if ((server->state & (GS_SERVER_HAS_BASIC | GS_SERVER_HAS_FULL))
+            && (server->state & GS_SERVER_REPLIED)) {
+            break;
+        }
+        if (server->state
+            & (GS_SERVER_BASIC_PENDING | GS_SERVER_FULL_PENDING | GS_SERVER_UNK20)) {
+            break;
+        }
+        if (browser->noQueries) {
+            break;
+        }
+        if (server->listFlags & GS_ENTRY_QUERYABLE) {
+            if (!browser->list.state || !browser->engine.numRequestedKeys) {
+                mode = GS_QUERY_FULL;
+            } else {
+                mode = GS_QUERY_BASIC;
+            }
+        } else {
+            mode = GS_QUERY_NONE;
+        }
+        GsQuery_ScheduleQuery(&browser->engine, server, 0, mode);
         break;
-    case 1:
-        if (!(rec->flags & 0x43)) o->callback(o, 2, rec, o->arg);
-        else o->callback(o, 1, rec, o->arg);
+    case GS_LIST_EVENT_UPDATED:
+        if (!(server->state
+              & (GS_SERVER_HAS_BASIC | GS_SERVER_HAS_FULL | GS_SERVER_REPLIED))) {
+            browser->callback(browser, GS_BROWSER_UPDATE_FAILED, server, browser->arg);
+        } else {
+            browser->callback(browser, GS_BROWSER_SERVER_UPDATED, server, browser->arg);
+        }
         break;
-    case 2:
-        if (rec->flags & 0x2c) func_02067ae0(o, (int)rec);
-        o->callback(o, 3, rec, o->arg);
+    case GS_LIST_EVENT_REMOVED:
+        if (server->state
+            & (GS_SERVER_BASIC_PENDING | GS_SERVER_FULL_PENDING | GS_SERVER_UNK20)) {
+            GsQuery_CancelServerQuery(&browser->engine, server);
+        }
+        browser->callback(browser, GS_BROWSER_SERVER_REMOVED, server, browser->arg);
         break;
-    case 3:
-        if (o->f620) GsServerList_Disconnect((struct S *)ctx);
-        if (!DArray_GetCount(ctx->p) || !o->active) o->callback(o, 4, 0, o->arg);
+    case GS_LIST_EVENT_COMPLETE:
+        if (browser->disconnectOnComplete) {
+            GsServerList_Disconnect(list);
+        }
+        if (!DArray_GetCount(list->servers) || !browser->engine.active.count) {
+            browser->callback(browser, GS_BROWSER_COMPLETE, 0, browser->arg);
+        }
         break;
-    case 5: o->callback(o, 5, 0, o->arg); break;
-    case 6: func_020680a0(o, o->f4ec); break;
+    case GS_LIST_EVENT_ERROR:
+        browser->callback(browser, GS_BROWSER_ERROR, 0, browser->arg);
+        break;
+    case GS_LIST_EVENT_PUBLIC_ADDRESS:
+        GsQuery_SetPublicAddress(&browser->engine, browser->list.publicAddress);
+        break;
     }
-    if (rec && *(int *)rec == o->f628 && *(unsigned short *)((char *)rec + 4) == o->f62c) o->f628 = 0;
+    if (server && server->address == browser->awaitedAddress
+        && server->port == browser->awaitedPort) {
+        browser->awaitedAddress = 0;
+    }
 }

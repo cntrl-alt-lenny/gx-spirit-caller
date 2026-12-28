@@ -1,8 +1,6 @@
-typedef struct {
-    int m[12];
-} Mtx;
+#include "../game/object3d.h"
 
-void Object3d_CopyMatrix(Mtx *src, Mtx *dst) {
+void Object3d_CopyMatrix(Matrix43 *src, Matrix43 *dst) {
     if (src == dst) {
         return;
     }

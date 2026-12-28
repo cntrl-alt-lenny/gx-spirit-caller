@@ -1,7 +1,7 @@
 #include "../game/ov002_ai.h"
 
 extern int Ov002_CanStillEnterBattlePhase(int player);
-extern int Ov002_AiCompareBoards(unsigned int player);
+extern int Ov002_AiCompareBoards(int player);
 extern int Ov002_CountMonstersByPosition(unsigned int side, unsigned int id);
 
 int Ov002_AiUsesHHeatedHeart(Ov002Effect *effect) {

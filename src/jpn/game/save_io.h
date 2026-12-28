@@ -20,12 +20,12 @@ enum { SAVE_SLOTS = 8, SAVE_RECIPES = 50 };
 #define SAVE_ADDRESS(slot) (0x20000 + (slot) * 0x4000)
 
 /* Save_Read and Save_Write load the counter relative to the lastMet word.
- * The following two words belong to data_020c3e6c. */
+ * The following two words belong to gPuzzleTreeFile. */
 typedef struct {
     const char *path;
     u32 saveCount;
 } PuzzleTreePath;
-extern PuzzleTreePath data_020c3e6c;
+extern PuzzleTreePath gPuzzleTreeFile;
 typedef struct {
     u32 lastMet;
     PuzzleTreePath puzzle;
@@ -45,8 +45,8 @@ extern void Save_ResetData(void);
 extern int Save_DeleteAll(void);
 extern u32 Save_GetChecksum(void *data, u32 length);
 extern int CARD_IsEnabled(void);
-extern void func_0209bef0(u16 lock_id); /* acquire the card before a transfer */
-extern void func_0209bee0(u16 lock_id); /* release it afterwards */
+extern void Cartridge_LockBackup(u16 lock_id); /* acquire the card before a transfer */
+extern void Cartridge_UnlockBackup(u16 lock_id); /* release it afterwards */
 extern int CARDi_RequestStreamCommand(u32 src, u32 dst, u32 length, int callback, int arg,
     int async, int type, int retry, int mode);
 

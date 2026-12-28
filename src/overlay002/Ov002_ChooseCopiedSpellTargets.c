@@ -1,12 +1,14 @@
 /* Ov002_ChooseCopiedSpellTargets: sub-shape 3 sibling.
  *
  * Same shape + same recipe as Ov002_ResolveSerialSpell but different helper. */
-extern int Ov002_RunEffectChoice(unsigned short *effect, unsigned short *previous);
+#include "game/ov002_effect.h"
 
-int Ov002_ChooseCopiedSpellTargets(unsigned short *dst, unsigned short *src) {
+extern int Ov002_RunEffectChoice(Ov002Effect *effect, Ov002Effect *previous);
+
+int Ov002_ChooseCopiedSpellTargets(Ov002Effect *dst, Ov002Effect *src) {
     int r;
-    *dst = *src;
+    dst->id = src->id;
     r = Ov002_RunEffectChoice(dst, src);
-    *dst = 0x183e;
+    dst->id = 0x183e;
     return r;
 }

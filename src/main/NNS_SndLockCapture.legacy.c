@@ -1,9 +1,9 @@
-extern int data_021a4850;
+extern int gSndLockedCaptureMask;
 
 int NNS_SndLockCapture(int a0) {
-    if (a0 & data_021a4850) {
+    if (a0 & gSndLockedCaptureMask) {
         return 0;
     }
-    data_021a4850 |= a0;
+    gSndLockedCaptureMask |= a0;
     return 1;
 }

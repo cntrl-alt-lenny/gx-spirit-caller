@@ -26,7 +26,7 @@ extern Entry data_ov008_021b2670[];
 typedef struct { char pad[0x34]; int mode; } State;
 extern State gSharedState;
 extern const signed char gOv008_PathPackJapanese[];
-extern const signed char data_ov008_021b2560[];
+extern const signed char gOv008_PathPack[];
 void Ov008_LoadPackPicture(int index, int slot) {
     Obj obj;
     signed char name[0x20];
@@ -35,7 +35,7 @@ void Ov008_LoadPackPicture(int index, int slot) {
     if (gSharedState.mode == 0) {
         OS_SPrintf(name, gOv008_PathPackJapanese, id);
     } else {
-        OS_SPrintf(name, data_ov008_021b2560, id);
+        OS_SPrintf(name, gOv008_PathPack, id);
     }
     GraphicsLoad_Init(&obj);
     obj.task = File_Load(name, 4, 0);

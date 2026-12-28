@@ -1,10 +1,10 @@
-/* func_ov002_021b9e48: sibling of func_ov002_021b9e00 with the func_020312a0
+/* func_ov002_021b9e48: sibling of func_ov002_021b9e00 with the Card_HasUncappedCounters
  * gate. */
-extern int data_ov002_022cf1a8[];
+extern int gOv002_Duel_SlotCounter[];
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int func_020312a0(int a);
+extern int Card_HasUncappedCounters(int a);
 int func_ov002_021b9e48(int player, int slot) {
-    if (func_020312a0(Ov002_GetSlotCardId(player, slot)) == 0)
+    if (Card_HasUncappedCounters(Ov002_GetSlotCardId(player, slot)) == 0)
         return 0;
-    return *(int *)((char *)data_ov002_022cf1a8 + (player & 1) * 0x868 + slot * 20);
+    return *(int *)((char *)gOv002_Duel_SlotCounter + (player & 1) * 0x868 + slot * 20);
 }

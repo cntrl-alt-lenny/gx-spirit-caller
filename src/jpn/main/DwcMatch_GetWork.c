@@ -1,5 +1,5 @@
-extern void *data_0219dba8;
+extern void *gDwcMatchWork;
 
 void *DwcMatch_GetWork(void) {
-    return data_0219dba8;
+    return gDwcMatchWork;
 }

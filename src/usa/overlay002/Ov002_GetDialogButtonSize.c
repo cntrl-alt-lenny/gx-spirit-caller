@@ -1,4 +1,4 @@
-#include "game/ov002_dialog.h"
+#include "../game/ov002_dialog.h"
 
 static inline s32 isWide(Ov002DialogButton *button) {
     return button->label == 6 || button->label == 9;

@@ -3,8 +3,8 @@
 #include "../game/ov002_chain.h"
 
 extern unsigned int Card_GetType(int id);
-extern int Ov002_IsTrapMonster(int, int);
-extern int func_ov002_021c22cc(int player, int index);
+extern int Ov002_IsTrapMonster(int player, int slot);
+extern int Ov002_CanSlotGoToGrave(int player, int index);
 
 int Ov002_FilterUriaLordOfSearingFlamesTrap(int player, int area, int index) {
     int slot = area + index;
@@ -26,7 +26,7 @@ int Ov002_FilterUriaLordOfSearingFlamesTrap(int player, int area, int index) {
         return 0;
     }
     if (slot >= FIRST_BACK_ROW || Ov002_IsTrapMonster(player, slot) != 0) {
-        if (func_ov002_021c22cc(player, slot) != 0) {
+        if (Ov002_CanSlotGoToGrave(player, slot) != 0) {
             return PICK_TARGET_MASK;
         }
     }

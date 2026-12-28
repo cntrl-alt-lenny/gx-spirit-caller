@@ -7,7 +7,7 @@ struct State {
     unsigned short flags;
     unsigned short active;
 };
-extern struct State data_021a82b4;
+extern struct State gTpWork;
 
 void TP_RequestAutoSamplingStopAsync(void) {
     int state = OS_DisableIrq();
@@ -15,13 +15,13 @@ void TP_RequestAutoSamplingStopAsync(void) {
 
     if (!ok) {
         OS_RestoreIrq(state);
-        data_021a82b4.flags |= 4;
-        if (data_021a82b4.callback != 0) {
-            data_021a82b4.callback(2, 4, 0);
+        gTpWork.flags |= 4;
+        if (gTpWork.callback != 0) {
+            gTpWork.callback(2, 4, 0);
         }
         return;
     }
-    data_021a82b4.active |= 4;
-    ((unsigned short *)&data_021a82b4)[26] &= ~4;
+    gTpWork.active |= 4;
+    ((unsigned short *)&gTpWork)[26] &= ~4;
     OS_RestoreIrq(state);
 }

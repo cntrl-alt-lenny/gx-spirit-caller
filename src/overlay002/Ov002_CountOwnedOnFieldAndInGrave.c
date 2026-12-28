@@ -10,7 +10,7 @@ int Ov002_CountOwnedOnFieldAndInGrave(int player, int id) {
     Ov002Player *row;
     Ov002Slot *slot;
     for (side = 0; side < 2; side++) {
-        slot = data_ov002_022cf16c.players[side & 1].slots;
+        slot = gOv002_Duel.players[side & 1].slots;
         for (i = 0; i <= 10; i++, slot++) {
             if (player == slot->card.player) {
                 if (Card_HasSameName(slot->card.id, id)) count++;
@@ -19,8 +19,8 @@ int Ov002_CountOwnedOnFieldAndInGrave(int player, int id) {
     }
     masked = player & 1;
     i = 0;
-    if ((unsigned int)i < data_ov002_022cf16c.players[player & 1].graveCount) {
-        row = &data_ov002_022cf16c.players[masked];
+    if ((unsigned int)i < gOv002_Duel.players[player & 1].graveCount) {
+        row = &gOv002_Duel.players[masked];
         p = row->grave;
         do {
             if (Card_HasSameName(p->id, id)) count++;

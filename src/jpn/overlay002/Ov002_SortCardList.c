@@ -1,4 +1,4 @@
-#include "game/ov002_list_view.h"
+#include "../game/ov002_list_view.h"
 
 extern int Ov002_GetDisplayedListCardId(Ov002ListView *dialog, int index);
 extern void Ov002_MergeSortCardList(Ov002ListView *list, int lo, int hi);

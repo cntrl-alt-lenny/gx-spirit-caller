@@ -8,75 +8,75 @@
 
         .bss
 
-        .global data_0219ed5c
-data_0219ed5c:
+        .global gSocHostAddressList
+gSocHostAddressList:
         .space 0x8
-        .global data_0219ed64
-data_0219ed64:
+        .global gSocHostEntry
+gSocHostEntry:
         .space 0x10
-        .global data_0219ed74
-data_0219ed74:
+        .global gSocInetNtoaBuffer
+gSocInetNtoaBuffer:
         .space 0x10
-        .global data_0219ed84
-data_0219ed84:
+        .global gSocStartupConfig
+gSocStartupConfig:
         .space 0x38
-        .global data_0219edbc
-data_0219edbc:
+        .global gSocHostEntryName
+gSocHostEntryName:
         .space 0x104
-        .global data_0219eec0
-data_0219eec0:
+        .global gCpsSendFailed
+gCpsSendFailed:
         .space 0x4
-        .global data_0219eec4
-data_0219eec4:
+        .global gCpsIpConflict
+gCpsIpConflict:
         .space 0x4
-        .global data_0219eec8
-data_0219eec8:
+        .global gCpsMss
+gCpsMss:
         .space 0x4
-        .global data_0219eecc
-data_0219eecc:
+        .global gCpsPingSequence
+gCpsPingSequence:
         .space 0x4
-        .global data_0219eed0
-data_0219eed0:
+        .global gCpsIpPacketId
+gCpsIpPacketId:
         .space 0x4
-        .global data_0219eed4
-data_0219eed4:
+        .global gCpsLastLocalPort
+gCpsLastLocalPort:
         .space 0x4
         .global data_0219eed8
 data_0219eed8:
         .space 0x4
-        .global data_0219eedc
-data_0219eedc:
+        .global gCpsStartMode
+gCpsStartMode:
         .space 0x4
         .global gCpsAlloc
 gCpsAlloc:
         .space 0x4
-        .global data_0219eee4
-data_0219eee4:
+        .global gCpsNotify
+gCpsNotify:
         .space 0x4
-        .global data_0219eee8
-data_0219eee8:
+        .global gSubnetMask
+gSubnetMask:
         .space 0x4
-        .global data_0219eeec
-data_0219eeec:
+        .global gDhcpServerAddress
+gDhcpServerAddress:
         .space 0x4
-        .global data_0219eef0
-data_0219eef0:
+        .global gCpsPollSleepTime
+gCpsPollSleepTime:
         .space 0x4
-        .global data_0219eef4
-data_0219eef4:
+        .global gCpsReceiveWriteOffset
+gCpsReceiveWriteOffset:
         .space 0x4
-        .global data_0219eef8
-data_0219eef8:
+        .global gGatewayIpAddress
+gGatewayIpAddress:
         .space 0x4
-        .global data_0219eefc
-data_0219eefc:
+        .global gCpsReceiveReadOffset
+gCpsReceiveReadOffset:
         .space 0x4
-        .global data_0219ef00
-data_0219ef00:
+        .global gDhcpRequestedIpAddress
+gDhcpRequestedIpAddress:
         .space 0x4
-        .global data_0219ef04
-data_0219ef04:
+        .global gDhcpRetryDelay
+gDhcpRetryDelay:
         .space 0x4
-        .global data_0219ef08
-data_0219ef08:
+        .global gCpsScavengerCallback
+gCpsScavengerCallback:
         .space 0x4

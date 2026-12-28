@@ -1,8 +1,13 @@
 #include <nitro/os_sync.h>
+#include <nitro/os_thread.h>
 
-void OSi_SleepAlarmCallback(void **obj) {
-    void *p = obj[0];
-    obj[0] = 0;
-    *(int *)((char *)p + 0xb0) = 0;
-    OS_WakeupThreadDirect(p);
+/* The alarm of OS_Sleep rings: clears its thread variable, which ends the wait, and wakes the
+ * thread. */
+void OSi_SleepAlarmCallback(void *arg) {
+    OSThread **sleeper = arg; /* the thread variable */
+    OSThread *thread = *sleeper;
+
+    *sleeper = NULL;
+    thread->sleepAlarm = NULL;
+    OS_WakeupThreadDirect(thread);
 }

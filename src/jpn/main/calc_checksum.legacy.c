@@ -1,6 +1,8 @@
-extern int calc_checksum_do(int a0, int a1, int sum);
-extern int invert_checksum(unsigned short sum);
+/* The Internet checksum of one block, as it goes into a header; 0 is given as 0xffff. */
+#include "../game/cps.h"
 
-int calc_checksum(int data, int size) {
-    return invert_checksum((unsigned short)calc_checksum_do(data, size, 0));
+int calc_checksum(u8 *data, int size) {
+    int sum = calc_checksum_do(data, size, 0);
+
+    return invert_checksum((u16)sum);
 }

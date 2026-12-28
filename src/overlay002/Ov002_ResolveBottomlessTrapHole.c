@@ -1,17 +1,10 @@
-/* Ov002_ResolveBottomlessTrapHole: C-42 — 0-arg helper + 3-arg helper(self, ret, 2) + return 0.
- *
- *   push {r4, lr}; mov r4, r0
- *   bl Ov002_GetFittingSlots()
- *   mov r1, r0; mov r0, r4; mov r2, #2
- *   bl Ov002_RemoveSlotsFromPlay(self, ret, 2)
- *   mov r0, #0; pop
- */
+#include "game/ov002_chain.h"
 
 extern int Ov002_GetFittingSlots(void *effect);
-extern int Ov002_RemoveSlotsFromPlay(void *self, int n, int k);
+extern int Ov002_RemoveSlotsFromPlay(Ov002Effect *effect, int mask, int flags);
 
-int Ov002_ResolveBottomlessTrapHole(void *self) {
-    int n = Ov002_GetFittingSlots(self);
-    Ov002_RemoveSlotsFromPlay(self, n, 2);
+int Ov002_ResolveBottomlessTrapHole(Ov002Effect *effect) {
+    int mask = Ov002_GetFittingSlots(effect);
+    Ov002_RemoveSlotsFromPlay(effect, mask, 2);
     return 0;
 }

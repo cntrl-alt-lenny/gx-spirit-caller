@@ -1,25 +1,30 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
 
-extern u16 data_ov002_022cf1a4[];
-extern Ov002CardRecord data_ov002_022d0254[];
+extern u16 gOv002_Duel_SlotActive[];
+extern Ov002CardRecord gOv002_Duel_CardRecordsFrom1[];
 extern unsigned int Card_GetType(int id);
 extern unsigned int Ov002_Random(unsigned int upperBound);
 extern int Ov002_GetSlotType(int player, int slot);
 extern int Ov002_AiFindStrongestMonster(int viewer, int player, int exclude, int useAttack,
         int useDefence);
 
-int Ov002_AiChooseMonsterType(int player, int effectId) {
+/* Monster types run from 1 to this. */
+enum { MONSTER_TYPES = 20 };
+
+/* The monster type the computer declares for a card. */
+int Ov002_AiChooseMonsterType(int player, int cardId) {
     int monsterType = 0;
-    int i, opponent, index;
+    int i, opponent, slot;
     int recordId;
     Ov002CardRecord *record;
-    Ov002Slot *ids;
+    Ov002Slot *slots;
     char *row;
 
-    switch (effectId) {
+    switch (cardId) {
     case DNA_SURGERY:
-        for (i = 1, record = data_ov002_022d0254; i < 256; i++) {
+        /* the type that one of the player's own cards is built around, in copy order */
+        for (i = 1, record = gOv002_Duel_CardRecordsFrom1; i < 256; i++) {
             if ((i & 1) == player) {
                 recordId = record->id;
                 switch (recordId) {
@@ -164,37 +169,39 @@ int Ov002_AiChooseMonsterType(int player, int effectId) {
         }
         break;
     case THE_REGULATION_OF_TRIBE:
+        /* the type of the other player's monster with the highest estimated ATK */
         opponent = 1 - player;
-        index = Ov002_AiFindStrongestMonster(player, opponent, -1, 1, 0);
-        if (index >= 0) {
-            row = (char *)&DUEL.players[opponent & 1] + index * sizeof(Ov002Slot);
+        slot = Ov002_AiFindStrongestMonster(player, opponent, -1, 1, 0);
+        if (slot >= 0) {
+            row = (char *)&DUEL.players[opponent & 1] + slot * sizeof(Ov002Slot);
             monsterType = Card_GetType(((Ov002Slot *)(row + 0x30))->card.id);
         }
         break;
     case TRIBE_INFECTING_VIRUS:
+        /* the other player's strongest monster if face up, else their first face-up one, else its own */
         opponent = 1 - player;
-        index = Ov002_AiFindStrongestMonster(player, opponent, -1, 1, 1);
-        if (index >= 0 && *(u16 *)((char *)data_ov002_022cf1a4 + (opponent & 1) * 0x868 + index *
-                0x14) != 0) {
-            monsterType = Ov002_GetSlotType(opponent, index);
+        slot = Ov002_AiFindStrongestMonster(player, opponent, -1, 1, 1);
+        if (slot >= 0 && *(u16 *)((char *)gOv002_Duel_SlotActive + (opponent & 1) * sizeof(Ov002Player) +
+                slot * sizeof(Ov002Slot)) != 0) {
+            monsterType = Ov002_GetSlotType(opponent, slot);
         }
         if (monsterType == 0) {
             row = (char *)&DUEL.players[opponent & 1];
-            ids = (Ov002Slot *)(row + 0x30);
-            for (i = 0; i <= LAST_MONSTER_SLOT; i++, ids++, row += sizeof(Ov002Slot)) {
-                if (ids->card.id != 0 && *(u16 *)(row + 0x38) != 0) {
+            slots = (Ov002Slot *)(row + 0x30);
+            for (i = 0; i <= LAST_MONSTER_SLOT; i++, slots++, row += sizeof(Ov002Slot)) {
+                if (slots->card.id != 0 && *(u16 *)(row + 0x38) != 0) {
                     monsterType = Ov002_GetSlotType(opponent, i);
                     break;
                 }
             }
         }
         if (monsterType == 0) {
-            Ov002Slot *ids2;
-            char *row2;
-            row2 = (char *)&DUEL.players[player & 1];
-            ids2 = (Ov002Slot *)(row2 + 0x30);
-            for (i = 0; i <= LAST_MONSTER_SLOT; i++, ids2++, row2 += sizeof(Ov002Slot)) {
-                if (ids2->card.id != 0 && *(u16 *)(row2 + 0x38) != 0) {
+            Ov002Slot *ownSlots;
+            char *ownRow;
+            ownRow = (char *)&DUEL.players[player & 1];
+            ownSlots = (Ov002Slot *)(ownRow + 0x30);
+            for (i = 0; i <= LAST_MONSTER_SLOT; i++, ownSlots++, ownRow += sizeof(Ov002Slot)) {
+                if (ownSlots->card.id != 0 && *(u16 *)(ownRow + 0x38) != 0) {
                     monsterType = Ov002_GetSlotType(player, i);
                     break;
                 }
@@ -202,8 +209,8 @@ int Ov002_AiChooseMonsterType(int player, int effectId) {
         }
         break;
     }
-    if (monsterType == 0 || monsterType > 20) {
-        monsterType = Ov002_Random(20) + 1;
+    if (monsterType == 0 || monsterType > MONSTER_TYPES) {
+        monsterType = Ov002_Random(MONSTER_TYPES) + 1;
     }
     return monsterType;
 }

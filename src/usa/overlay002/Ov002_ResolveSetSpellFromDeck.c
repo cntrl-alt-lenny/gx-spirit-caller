@@ -5,11 +5,11 @@ extern int Ov002_FindFreeSpellZone(int self);
 extern void Ov002_QueueFlipCardDisplay(int player, int slot, int faceUp);
 extern void Ov002_QueueMoveCopyToSlot(int sourcePlayer, int area, int copy, int targetPlayer,
         int slot, int faceUp, int battlePosition);
-extern int Ov002_DestroySlotByCardId(int, int, int, int);
+extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 extern void Ov002_QueueSendCardId(int player, int cardId);
 extern void Ov002_QueueDeckShuffle(int player);
 extern void Ov002_QueueWait(int threshold);
-extern void func_ov002_0226af64(int player);
+extern void Ov002_RequestShowOtherDeck(int player);
 
 int Ov002_ResolveSetSpellFromDeck(Ov002Effect *effect) {
     switch (EFFECTS.resolveResult) {
@@ -45,7 +45,7 @@ int Ov002_ResolveSetSpellFromDeck(Ov002Effect *effect) {
         Ov002_QueueFlipCardDisplay(effect->player, EFFECTS.targetIndex, 0);
         return 100;
     case 120:
-        func_ov002_0226af64(1 - effect->player);
+        Ov002_RequestShowOtherDeck(1 - effect->player);
         return 100;
     case 100:
         Ov002_QueueDeckShuffle(effect->player);

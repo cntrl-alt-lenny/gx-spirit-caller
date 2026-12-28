@@ -34,7 +34,7 @@ int Ov006_DrawCardPack(ListPage *page) {
     pack = Card_GetPack(card);
     Text_SetLanguage(gSave.language);
     Text_SetSpaceWidth(&page->text, 5);
-    if (pack != 0 && (Save_TestPackFlag(pack - 1) != 0 || func_0202bbac(card) != 0)) {
+    if (pack != 0 && (Save_TestPackFlag(pack - 1) != 0 || Card_HasPackMark(card) != 0)) {
         label = GameText_Get(TEXT_FOUND_IN);
         name = PackText_GetName(pack);
     } else {

@@ -1,28 +1,24 @@
-#include "game/ov002_areas.h"
+#include "game/ov002_effect_steps.h"
 
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-
-typedef struct Obj {
-    u32 pad[5];
-    u32 id : 9;
-} Obj;
-
-extern char data_ov002_022cf16c[];
 extern u32 Ov002_FindCard(u32 copy);
-extern int func_ov002_021d7d0c(void *self, u32 player, void *card);
+extern int Ov002_ReturnGraveCardToHandOrExtra(Ov002Effect *effect, u32 player, Ov002CardWord *card);
 
-int Ov002_ResolveRecoverLocatedGraveCopy(Obj *obj)
-{
-    u32 v = Ov002_FindCard(obj->id);
-    u16 lo = v;
-    u32 hi = v >> 16;
-    u32 kind = (lo >> 8) & 0xff;
-    u32 idx = v & 0xff;
-    u16 h = hi;
-    if (kind == GRAVE) {
-        func_ov002_021d7d0c(obj, idx, data_ov002_022cf16c + (idx & 1) * 0x868 + 0x418 + h * 4);
+/* How this effect reads Ov002Effect.value. */
+typedef struct {
+    u32 copy : 9;
+    u32 : 23;
+} CopyValue;
+
+int Ov002_ResolveRecoverLocatedGraveCopy(Ov002Effect *effect) {
+    u32 found = Ov002_FindCard(((CopyValue *)&effect->value)->copy);
+    u16 place = found;
+    u32 high = found >> 16;
+    u32 area = (place >> 8) & 0xff;
+    u32 player = found & 0xff;
+    u16 index = high;
+
+    if (area == GRAVE) {
+        Ov002_ReturnGraveCardToHandOrExtra(effect, player, &DUEL.players[player & 1].grave[index]);
     }
     return 0;
 }

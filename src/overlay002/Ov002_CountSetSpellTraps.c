@@ -1,22 +1,16 @@
-#include "ov002_core.h"
+#include "game/ov002_battle.h"
 
+/* Face-down cards in the player's five Spell and Trap zones. */
 int Ov002_CountSetSpellTraps(int player) {
-    char *row;
-    int i;
-    char *id_ptr;
-    char *slot_ptr;
-    int result;
+    int slot;
+    int count;
 
-    result = 0;
-    row = data_ov002_022cf16c + (player & 1) * 0x868;
-    i = 5;
-    id_ptr = row + 0x94;
-    slot_ptr = row + 0x64;
-    for (; i < 10; i++) {
-        if (((struct Ov002Slot *)id_ptr)->id != 0 && *(u16 *)(slot_ptr + 0x38) == 0)
-            result++;
-        id_ptr += 0x14;
-        slot_ptr += 0x14;
+    count = 0;
+    for (slot = FIRST_BACK_ROW; slot < FIELD_SLOT; slot++) {
+        if (DUEL.players[player & 1].slots[slot].card.id != 0 &&
+                DUEL.players[player & 1].slots[slot].faceUp == 0) {
+            count++;
+        }
     }
-    return result;
+    return count;
 }

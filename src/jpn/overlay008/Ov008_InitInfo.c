@@ -30,6 +30,6 @@ void Ov008_InitInfo(void) {
     GraphicsLoad_Run(&load);
     Task_Invoke(file);
 
-    gOv008_InfoPointer->background = Script_Open(data_020f84f0);
+    gOv008_InfoPointer->background = Script_Open(gShopInfoBackgroundScript);
     Script_Start(gOv008_InfoPointer->background);
 }

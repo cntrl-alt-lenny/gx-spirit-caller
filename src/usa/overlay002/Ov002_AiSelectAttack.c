@@ -4,17 +4,20 @@
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountMonsters(int);
+extern int Ov002_CountMonsters(int player);
 extern int Ov002_CountMonstersByPosition(unsigned int side, unsigned int id);
-extern int func_ov002_021be1f8(int, int, int);
-extern int Ov002_HasPiercingDamage(int self, int idx);
+extern int Ov002_HasAttackOption(int player, int slot, int mode);
+extern int Ov002_HasPiercingDamage(int player, int slot);
 extern int func_ov002_0227dbf4(int cardId);
-extern int func_ov002_022813e0(int id);
-extern int func_ov002_022837f8(int player, int source, int target);
+extern int Ov002_AiIsRiskyBattleTarget(int id);
+extern int Ov002_AiPredictRemovalByEffect(int player, int source, int target);
 extern int Ov002_AiEvaluateAttackTargets(int player, int attacker, int checkCost,
         Ov002AttackPrediction *out, int mandatory);
-extern void Ov002_CopyDuelBytes(void *destination, void *source, int size);
+extern void Ov002_CopyDuelBytes(void *destination, const void *source, int size);
 
+/* Chooses the computer's next attack and leaves it in AI_ATTACK; 0 when there is none it wants.
+ * mode AI_SIMULATE leaves out some monsters that have attacked; above 0 a rejected attack is taken
+ * too. */
 int Ov002_AiSelectAttack(int player, int mode) {
     int slots[MONSTER_SLOTS];
     int count;
@@ -26,35 +29,37 @@ int Ov002_AiSelectAttack(int player, int mode) {
     Ov002Slot *target;
     int slot;
 
-    AI_STATE.unk1FC = 0;
+    AI_STATE.acceptable = 0;
     AI_STATE.direct = 0;
-    AI_STATE.unk210 = 0;
+    AI_STATE.damageTaken = 0;
     AI_STATE.damage = 0;
     AI_STATE.removeAttacker = 0;
     AI_STATE.removeTarget = 0;
     count = 0;
     for (i = 0; i < MONSTER_SLOTS; i++) {
-        if (!func_ov002_021be1f8(player, i, 1)) {
+        if (!Ov002_HasAttackOption(player, i, 1)) {
             continue;
         }
-        if (mode < 0 && ((DUEL.players[player & 1].slots[i].flags >> 22) & 1)) {
+        /* bit 22: SLOT_ATTACK_USED */
+        if (mode < 0 && ((SLOT(player, i).flags >> 22) & 1)) {
             unsigned int flags, faceUp;
             int id;
+
             if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, DIFFUSION_WAVE_MOTION)) {
                 continue;
             }
             if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, FEATHER_SHOT)) {
                 continue;
             }
-            flags = DUEL.players[player & 1].slots[i].flags;
-            faceUp = DUEL.players[player & 1].slots[i].faceUp;
+            flags = SLOT(player, i).flags;
+            faceUp = SLOT(player, i).faceUp;
             faceUp &= ~((flags >> 6) & 1);
             if (faceUp & ~(((flags >> 1) | (flags >> 2)) & 1)) {
                 id = Ov002_GetSlotCardId(player, i);
                 if (func_ov002_0227dbf4(id)) {
                     switch (id) {
                     case ULTIMATE_TYRANNO:
-                        if (DUEL.players[player & 1].slots[i].counter) {
+                        if (SLOT(player, i).counter) {
                             continue;
                         }
                         break;
@@ -81,7 +86,7 @@ int Ov002_AiSelectAttack(int player, int mode) {
             if (attack >= 0xffff) {
                 attack = 0xffff;
             }
-            if (!((DUEL.players[player & 1].slots[slot].flags >> 6) & 1)) {
+            if (!((SLOT(player, slot).flags >> 6) & 1)) {
                 switch (Ov002_GetSlotCardId(player, slot)) {
                 case ASURA_PRIEST:
                 case 0x1644:
@@ -146,15 +151,14 @@ int Ov002_AiSelectAttack(int player, int mode) {
                 case SASUKE_SAMURAI_4:
                 case DRILLROID:
                 case 0x1963:
-                case 0x19c2: {
-                    for (k = 0, target = DUEL.players[(1 - player) & 1].slots; k < 5; target++,
-                            k++) {
-                        if (target->card.id && func_ov002_022837f8(player, slot, k)) {
+                case 0x19c2:
+                    for (k = 0, target = DUEL.players[(1 - player) & 1].slots; k < MONSTER_SLOTS;
+                            target++, k++) {
+                        if (target->card.id && Ov002_AiPredictRemovalByEffect(player, slot, k)) {
                             score--;
                             break;
                         }
                     }
-                }
                     break;
                 case CYBER_BLADER:
                     if (Ov002_CountMonsters((1 - player)) == 2) {
@@ -192,30 +196,30 @@ int Ov002_AiSelectAttack(int player, int mode) {
         maximiseDamage = 1;
     }
     {
-        int defending = 0, ordinaryAttackers = 0, priorityAttackers = 0;
-        {
-            for (i = 0; i < MONSTER_SLOTS; i++) {
-                if (DUEL.players[(1 - player) & 1].slots[i].card.id) {
-                    if (DUEL.players[(1 - player) & 1].slots[i].battlePosition) {
-                        defending++;
-                    } else if (!func_ov002_022813e0(DUEL.players[(1 - player) &
-                            1].slots[i].card.id)) {
-                        ordinaryAttackers++;
-                    } else {
-                        priorityAttackers++;
-                    }
+        /* the opponent's monsters, by position; those in attack position by risk */
+        int defending = 0, safeTargets = 0, riskyTargets = 0;
+
+        for (i = 0; i < MONSTER_SLOTS; i++) {
+            if (SLOT(1 - player, i).card.id) {
+                if (SLOT(1 - player, i).battlePosition) {
+                    defending++;
+                } else if (!Ov002_AiIsRiskyBattleTarget(SLOT(1 - player, i).card.id)) {
+                    safeTargets++;
+                } else {
+                    riskyTargets++;
                 }
             }
         }
-        if (defending && ordinaryAttackers == 1 && priorityAttackers == 0) {
+        if (defending && safeTargets == 1 && riskyTargets == 0) {
             maximiseDamage = 1;
         }
     }
     {
         Ov002AttackPrediction candidate;
+
         for (i = 0; i < count; i++) {
             if (Ov002_AiEvaluateAttackTargets(player, slots[i], 1, &candidate, 0)) {
-                if (!AI_STATE.unk1FC || candidate.damageDealt > AI_STATE.damage) {
+                if (!AI_STATE.acceptable ||candidate.damageDealt > AI_STATE.damage) {
                     Ov002_CopyDuelBytes(&AI_ATTACK, &candidate, sizeof(Ov002AttackPrediction));
                     if (!maximiseDamage) {
                         return 1;
@@ -224,13 +228,14 @@ int Ov002_AiSelectAttack(int player, int mode) {
             }
         }
     }
-    if (maximiseDamage && AI_STATE.unk1FC) {
+    if (maximiseDamage && AI_STATE.acceptable) {
         return 1;
     }
-    /* A mandatory attack can use defending target rejected on the first pass. */
+    /* A mandatory attack can use a target that was rejected on the first pass. */
     if (mode > 0) {
         for (i = count - 1; i >= 0; i--) {
             Ov002AttackPrediction fallback;
+
             if (Ov002_AiEvaluateAttackTargets(player, slots[i], 1, &fallback, 1)) {
                 Ov002_CopyDuelBytes(&AI_ATTACK, &fallback, sizeof(Ov002AttackPrediction));
                 return 1;

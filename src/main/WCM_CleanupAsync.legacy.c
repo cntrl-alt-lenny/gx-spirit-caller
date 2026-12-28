@@ -1,42 +1,47 @@
 #include <nitro/os_irq.h>
 #include <nitro/wcm.h>
+#include "game/library_objects.h"
+#include "game/wireless_library.h"
 
 extern int WM_PowerOff(int callback);
-extern void WcmWmcbCommon(void *self);
-extern void *gWcmWork;
+extern void WcmWmcbCommon(WmEvent *event);
+extern WcmWork *gWcmWork;
 
+/* Undoes WCM_StartupAsync: from the idle phase back to the one after WCM_Init. Returns a
+ * WCM_RESULT_. */
 int WCM_CleanupAsync(void) {
     int irq = OS_DisableIrq();
+
     if (gWcmWork == 0) {
         OS_RestoreIrq(irq);
-        return 1;
+        return WCM_RESULT_FAILED;
     }
-    switch (*(int *)((char *)gWcmWork + 0x2260)) {
-    case 4:
+    switch (gWcmWork->phase) {
+    case WCM_PHASE_CLEANING_UP:
         OS_RestoreIrq(irq);
-        return 2;
-    case 1:
+        return WCM_RESULT_IN_PROGRESS;
+    case WCM_PHASE_INITIALIZED:
         OS_RestoreIrq(irq);
-        return 0;
+        return WCM_RESULT_OK;
     default:
         OS_RestoreIrq(irq);
-        return 1;
-    case 3:
+        return WCM_RESULT_FAILED;
+    case WCM_PHASE_IDLE:
         switch (WM_PowerOff((int)WcmWmcbCommon)) {
-        case 2:
-            WcmSetPhase(4);
-            *(unsigned short *)((char *)gWcmWork + 0x2280) = 2;
+        case WM_ERRCODE_OPERATING:
+            WcmSetPhase(WCM_PHASE_CLEANING_UP);
+            gWcmWork->notifyId = WCM_NOTICE_CLEANUP;
             break;
-        case 8:
+        case WM_ERRCODE_FIFO_ERROR:
             OS_RestoreIrq(irq);
-            return 4;
-        case 3:
+            return WCM_RESULT_FIFO_ERROR;
+        case WM_ERRCODE_ILLEGAL_STATE:
         default:
-            WcmSetPhase(0xb);
+            WcmSetPhase(WCM_PHASE_FATAL);
             OS_RestoreIrq(irq);
-            return 7;
+            return WCM_RESULT_FATAL;
         }
         OS_RestoreIrq(irq);
-        return 3;
+        return WCM_RESULT_STARTED;
     }
 }

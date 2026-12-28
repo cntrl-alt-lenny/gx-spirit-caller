@@ -2,12 +2,12 @@ typedef struct {
     char *v[18];
 } Table;
 
-extern Table data_020b5ae8;
+extern Table gSpiritDuelistNames;
 extern int Duelist_IsSpirit(int id);
 extern char *GameText_Get(int id);
 
 char *Duelist_GetNameVariant(int duelist, int shortName) {
-    Table names = data_020b5ae8;
+    Table names = gSpiritDuelistNames;
     int base;
 
     if (Duelist_IsSpirit(duelist) != 0) {

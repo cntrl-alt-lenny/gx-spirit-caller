@@ -2,8 +2,8 @@
 #include <nitro/mi.h>
 #include <nitro/os_format.h>
 
-extern char *data_020be9ac[];
-extern char data_020c6cf8[];
+extern char *gCardIconFileNames[];
+extern char gCardTextIconPathFormat[];
 
 void CardText_LoadIconPicture(int icon) {
     BackgroundLoad load;
@@ -14,7 +14,7 @@ void CardText_LoadIconPicture(int icon) {
     }
     gCardText.icon = icon + 22;
     if (icon != 0) {
-        OS_SPrintf(path, data_020c6cf8, data_020be9ac[icon - 1]);
+        OS_SPrintf(path, gCardTextIconPathFormat, gCardIconFileNames[icon - 1]);
         GraphicsLoad_Init(&load);
         load.file = File_Load(path, 4, 0);
         load.layer = gCardText.foreground;

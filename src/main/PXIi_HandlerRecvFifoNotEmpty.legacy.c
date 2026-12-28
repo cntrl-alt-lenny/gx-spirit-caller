@@ -9,7 +9,7 @@ typedef union {
     } bits;
 } Word;
 
-extern void (*data_021a8288[])(int, unsigned int, int);
+extern void (*gPxiFifoCallbacks[])(int, unsigned int, int);
 
 void PXIi_HandlerRecvFifoNotEmpty(void) {
     Word word;
@@ -38,7 +38,7 @@ void PXIi_HandlerRecvFifoNotEmpty(void) {
             continue;
         }
         if (word.bits.tag != 0) {
-            void (*handler)(int, unsigned int, int) = data_021a8288[word.bits.tag];
+            void (*handler)(int, unsigned int, int) = gPxiFifoCallbacks[word.bits.tag];
             if (handler != 0) {
                 handler(word.bits.tag, word.bits.data, word.bits.error);
             } else if (word.bits.error == 0) {

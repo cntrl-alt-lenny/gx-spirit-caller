@@ -1,17 +1,12 @@
-typedef struct {
-    char pad0[2];
-    unsigned short bit0 : 1;
-    unsigned short field1_5 : 5;
-    unsigned short pad6 : 10;
-    char pad2[4];
-    unsigned short field8;
-} S021f9910;
+#include "game/ov002_effect_steps.h"
 
-extern void func_ov002_021deb28(int, int);
-extern unsigned short Ov002_GetSlotCounterBelowLimit(int player, int idx);
+extern void Ov002_TributeOwnSlot(int player, int slot);
+extern int Ov002_GetSlotCounterBelowLimit(int player, int slot);
 
-int Ov002_StartTributeSelfAndReadCounter(S021f9910 *p) {
-    func_ov002_021deb28(p->bit0, p->field1_5);
-    p->field8 = Ov002_GetSlotCounterBelowLimit(p->bit0, p->field1_5);
+/* The tribute is only queued, so the counter can still be read. The effect summons that many
+ * tokens. */
+int Ov002_StartTributeSelfAndReadCounter(Ov002Effect *effect) {
+    Ov002_TributeOwnSlot(effect->player, effect->slot);
+    effect->targets[0] = Ov002_GetSlotCounterBelowLimit(effect->player, effect->slot);
     return 1;
 }

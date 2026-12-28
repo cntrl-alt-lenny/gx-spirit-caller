@@ -1,8 +1,8 @@
 #include <nitro/mi.h>
 
-extern int data_021020d4;
-extern int data_021020d0;
-extern int data_021020cc;
+extern int gG3dDefaultBlendMatFunc;
+extern int gG3dAnmBlendJntFunc;
+extern int gG3dDefaultBlendVisFunc;
 
 typedef struct {
     char _pad0[0x4];
@@ -18,8 +18,8 @@ typedef struct {
 
 void NNS_G3dRenderObjInit(state_0208205c_t *p, int arg) {
     Fill32(0, p, 0x54);
-    p->f_c = data_021020d4;
-    p->f_14 = data_021020d0;
-    p->f_1c = data_021020cc;
+    p->f_c = gG3dDefaultBlendMatFunc;
+    p->f_14 = gG3dAnmBlendJntFunc;
+    p->f_1c = gG3dDefaultBlendVisFunc;
     p->f_4 = arg;
 }

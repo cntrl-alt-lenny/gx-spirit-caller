@@ -8,9 +8,9 @@ typedef struct {
 extern void *(*gCpsAlloc)(int);
 extern void (*gCpsFree)(void *);
 extern void func_02094688(const void *src, void *dst, int n);
-extern u32 make_ciphertext(void *ctx, u8 *packet);
-extern u32 CPSi_TcpWrite2Raw(void *first, u32 firstSize, int second, int secondSize,
-        Conn *connection);
+struct CpsSsl;
+extern int make_ciphertext(struct CpsSsl *ssl, u8 *record);
+extern int CPSi_TcpWrite2Raw(void *first, u32 firstSize, u8 *second, int secondSize, Conn *socket);
 
 int CPSi_SslWrite2(u8 *a, u32 n, u8 *b, int m, Conn *conn) {
     void *ctx = conn->ctx;

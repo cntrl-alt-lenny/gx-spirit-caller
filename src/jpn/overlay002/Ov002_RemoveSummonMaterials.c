@@ -6,7 +6,7 @@
 typedef struct {
     u32 phase : 8, count : 8, : 16;
 } RemovalStep;
-#define REMOVAL (*(RemovalStep *)&data_ov002_022cd238)
+#define REMOVAL (*(RemovalStep *)&gOv002_Summon_Phase)
 
 extern char *Card_GetTypeName(int type);
 extern char *Card_GetAttributeName(int attribute);
@@ -17,9 +17,9 @@ extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
 extern Ov002CardWord *Ov002_GetListCardByOrder(int order);
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player, void *card, int opposing);
-extern int func_ov002_021de4e4(int, int, int);
-extern void func_ov002_021e2a4c(void);
-extern void func_ov002_021e2b6c(void);
+extern int Ov002_RemoveOwnSlotFromPlay(int a, int b, int c);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
 extern void Ov002_StartKind9CardSelection(int filter);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_GetSummonRemovalCountPerPass(int cardId);
@@ -36,7 +36,7 @@ int Ov002_RemoveSummonMaterials(void) {
     int required;
     switch (SUMMON.phase) {
     case 0:
-        func_ov002_021e2a4c();
+        Ov002_BeginEventGroup();
     case 4:
         required = Ov002_GetSummonRemovalCountPerPass(SUMMON.card);
         switch (SUMMON.card) {
@@ -86,7 +86,7 @@ int Ov002_RemoveSummonMaterials(void) {
                     (SUMMON.part1 < 0x20 ? SUMMON.part1 : 0x20) + LIST_CHOOSE_ONE, SUMMON.card,
                     SUMMON.part2);
         }
-        data_ov002_022cd238.phase++;
+        gOv002_Summon_Phase.phase++;
         SUMMON.part1 = 0;
         return 0;
     case 2:
@@ -96,7 +96,7 @@ int Ov002_RemoveSummonMaterials(void) {
                     SUMMON.player, Ov002_GetListCardByOrder(SUMMON.part1), 0);
             return 0;
         } else {
-            data_ov002_022cd238.phase++;
+            gOv002_Summon_Phase.phase++;
         }
         return 0;
     case 3:
@@ -113,7 +113,7 @@ int Ov002_RemoveSummonMaterials(void) {
             SUMMON.list[0] = DUEL.dialogResult;
             break;
         }
-        func_ov002_021e2b6c();
+        Ov002_EndEventGroup();
         SUMMON.count = 0;
         return 1;
     case 5:
@@ -122,18 +122,18 @@ int Ov002_RemoveSummonMaterials(void) {
         } else {
             Ov002_StartKind9CardSelection((int)Ov002_FilterSummonRemovalMonster);
         }
-        data_ov002_022cd238.phase++;
+        gOv002_Summon_Phase.phase++;
         return 0;
     case 6:
         if (Ov002_IsTargetPicked()) {
-            func_ov002_021de4e4(DUEL.selectedPlayer, DUEL.selectedArea + DUEL.selectedIndex, 0);
+            Ov002_RemoveOwnSlotFromPlay(DUEL.selectedPlayer, DUEL.selectedArea + DUEL.selectedIndex, 0);
             REMOVAL.count--;
             if (SUMMON.part1 == 0) {
                 SUMMON.phase = 3;
                 return 0;
             }
         }
-        data_ov002_022cd238.phase--;
+        gOv002_Summon_Phase.phase--;
         return 0;
     }
     return 0;

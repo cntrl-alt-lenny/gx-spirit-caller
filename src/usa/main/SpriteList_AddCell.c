@@ -23,10 +23,10 @@ Sprite *SpriteList_AddCell(int engine, const void *cell, int *position, u16 affi
     } else {
         palette = (int)colours >> 5;
     }
-    count = NNS_G2dMakeCellToOams(data_02191d58, 32, cell, matrix, position, affine, doubleSize);
+    count = NNS_G2dMakeCellToOams(gSpriteListOamBuffer, 32, cell, matrix, position, affine, doubleSize);
     for (i = 0; i < count; i++) {
         result = SpriteList_Add(engine, order);
-        MIi_CpuCopy16(&data_02191d58[count - i - 1], result, SPRITE_SIZE);
+        MIi_CpuCopy16(&gSpriteListOamBuffer[count - i - 1], result, SPRITE_SIZE);
         result->tile += baseTile >> shift;
         result->palette += palette;
         result->priority = priority;

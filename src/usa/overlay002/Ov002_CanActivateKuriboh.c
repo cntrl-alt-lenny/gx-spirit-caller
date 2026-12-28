@@ -1,4 +1,6 @@
-/* On the opponent's turn in phase 3, kind 14 checks the player against bit 21. */
+/* Ov002_CanActivateKuriboh: gate chain -- arg1 must be 0, D016C.f_cec must
+ * differ from self->b0, D016C.f_cf8 must be 3, self's 6-bit kind field
+ * must be 0xe; then return whether self->b0 equals bit 21 of self->f_14. */
 #include "ov002_core.h"
 
 struct Ov002SelfKind {
@@ -11,7 +13,8 @@ struct Ov002SelfKind {
     int f_14;
 };
 
-int Ov002_CanActivateKuriboh(struct Ov002SelfKind *self, int arg1) {
+struct Ov002Effect;
+int Ov002_CanActivateKuriboh(struct Ov002SelfKind *self, struct Ov002Effect *arg1) {
     int b0;
     if (arg1 != 0) {
         return 0;

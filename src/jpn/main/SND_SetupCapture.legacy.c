@@ -1,6 +1,8 @@
 #include <nitro/snd.h>
 
-void SND_SetupCapture(int capture, int a1, int buffer, int words, int a4, int a5, int a6) {
-    PushCommand_impl(17, buffer, words, (capture << 31) | (a1 << 30) | (a4 << 29) | (a5 << 28) |
-        (a6 << 27), 0);
+/* format: 1 for 8-bit samples. The five options are packed into one word of the command. */
+void SND_SetupCapture(int capture, int format, int buffer, int words, int loop, int unk5,
+    int unk6) {
+    PushCommand_impl(17, buffer, words, (capture << 31) | (format << 30) | (loop << 29) |
+        (unk5 << 28) | (unk6 << 27), 0);
 }

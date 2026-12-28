@@ -11,7 +11,7 @@ typedef union {
     Ov002CardWord bits;
 } PackedVal;
 
-extern G73c data_ov002_022cd65c;
+extern G73c gOv002_DuelInfo;
 extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
 extern int Ov002_IsScreenCommandBusy(int screen);
 extern PackedVal *Ov002_GetListCard(int index);
@@ -59,7 +59,7 @@ state_default:
     if (Ov002_IsScreenCommandBusy(0x35) != 0) {
         return;
     }
-    if (player == data_ov002_022cd65c.localPlayer) {
+    if (player == gOv002_DuelInfo.localPlayer) {
         Ov002_AddToDuelRecord(0x23, 1);
     }
     COMMAND_QUEUE.active = 0;

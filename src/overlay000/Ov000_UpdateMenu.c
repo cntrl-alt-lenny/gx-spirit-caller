@@ -2,7 +2,7 @@
 #include "game/ov000_story.h"
 
 void Ov000_UpdateMenu(void) {
-    StoryWindow *window = &data_ov000_021c75c4;
+    StoryWindow *window = &gOv000_Story_Window;
     int time;
 
     if (gOv000_Story.window.menuPhase >= MENU_PHASE_OPENS

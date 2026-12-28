@@ -6,9 +6,9 @@
  */
 #include "ov002_core.h"
 
-extern char data_ov002_022cf08c[];
+extern char gOv002_Duel[];
 extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CanTribute(int self, int player, int slot);
+extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
 
 int Ov002_CountTributableMonstersExcept(int self, int excludeKey) {
     int player;
@@ -22,7 +22,7 @@ int Ov002_CountTributableMonstersExcept(int self, int excludeKey) {
     }
 
     for (player = 0; player < 2; player++) {
-        p = (char *)data_ov002_022cf08c + (player & 1) * 0x868 + 0x30;
+        p = (char *)gOv002_Duel + (player & 1) * 0x868 + 0x30;
         for (slot = 0; slot < 5; slot++, p += 20) {
             if (((struct Ov002Slot *)p)->id == 0) continue;
             if (excludeKey == (u16)((u8)player | ((u8)slot << 8))) continue;

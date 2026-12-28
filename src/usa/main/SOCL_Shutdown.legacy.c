@@ -1,43 +1,29 @@
-typedef struct {
-    char _0[0x68];
-    char *owner;
-    char _6c[0x4];
-    volatile short flags;
-    signed char mode;
-} sock_0206dad8_t;
+#include <game/sockets.h>
 
-extern int SOCL_SocketIsInvalid(int a0);
-extern void *SOCLi_CreateCommandPacket(void *callback, char *socket, int wait);
-extern int SOCLi_ShutdownCallBack(void *p);
-extern int SOCLi_ExecCommandPacketInSendPipe(int *p, void *packet);
+/* Marks the socket as shut down: a stream can neither read nor write from here on, even when the
+ * result is an error. The end of the connection is queued behind the data still to be sent. */
+int SOCL_Shutdown(Socket *socket) {
+    SendPipe *sendPipe;
+    CommandPacket *packet;
 
-int SOCL_Shutdown(sock_0206dad8_t *s) {
-    char *o;
-    void *r;
-
-    if (SOCL_SocketIsInvalid((int)s) != 0) {
-        return -0x1c;
+    if (SOCL_SocketIsInvalid((int)socket) != 0) {
+        return SOCL_ERROR_INVALID;
     }
-    int flag = 0;
-
-    if (s != 0) {
-        flag = (s->flags & 0x1) != 0;
+    if (!Socket_IsOpen(socket)) {
+        return SOCL_ERROR_NOT_OPEN;
     }
-    if (!flag) {
-        return -0x27;
+    if (!(socket->flags & SOCKET_FLAG_CONNECTED) || (socket->flags & SOCKET_FLAG_SHUT_DOWN)) {
+        return SOCL_ERROR_NOT_CONNECTED;
     }
-    if (!(s->flags & 0x4) || (s->flags & 0x8)) {
-        return -0x38;
-    }
-    s->flags |= 0x8;
-    o = s->owner;
-    if (o != 0 && *(char **)(o + 0x10c) != 0) {
-        r = SOCLi_CreateCommandPacket((void *)SOCLi_ShutdownCallBack, *(char **)(o + 0x10c),
-            s->mode);
-        if (r == 0) {
-            return -0x21;
+    socket->flags |= SOCKET_FLAG_SHUT_DOWN;
+    sendPipe = socket->sendPipe;
+    if (sendPipe != 0 && sendPipe->socket != 0) {
+        packet = SOCLi_CreateCommandPacket(SOCLi_ShutdownCallBack, sendPipe->socket,
+                                           socket->blocking);
+        if (packet == 0) {
+            return SOCL_ERROR_NO_PACKET;
         }
-        return SOCLi_ExecCommandPacketInSendPipe(*(int **)(o + 0x10c), r);
+        return SOCLi_ExecCommandPacketInSendPipe(sendPipe->socket, packet);
     }
     return 0;
 }

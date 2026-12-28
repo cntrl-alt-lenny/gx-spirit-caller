@@ -8,7 +8,7 @@ void Ov011_PlacePlayer(void) {
     const MapPoint *point;
     int x, y;
 
-    if (data_ov011_021d4000.work.view == VIEW_AREA) {
+    if (gOv011_MapScene.work.view == VIEW_AREA) {
         point = &gOv011_AreaEntrances[map->area - 1];
     } else {
         point = &gOv011_IslandPositions[map->playerArea - 1];
@@ -25,17 +25,17 @@ void Ov011_PlacePlayer(void) {
 
 /* Opens an area with the player at a point of it, in pixels. */
 void Ov011_EnterAreaAt(int area, int x, int y) {
-    data_ov011_021d4000.work.playerArea = area;
-    data_ov011_021d4000.work.area = data_ov011_021d4000.work.playerArea;
+    gOv011_MapScene.work.playerArea = area;
+    gOv011_MapScene.work.area = gOv011_MapScene.work.playerArea;
     Ov011_OpenView(VIEW_AREA);
     x = FX(x);
     y = FX(y);
-    data_ov011_021d4000.work.playerX = x;
-    data_ov011_021d4000.work.playerY = y;
-    data_ov011_021d4000.work.pathTime = PATH_END;
-    data_ov011_021d4000.work.hasPath = 0;
-    data_ov011_021d4000.work.targetX = x;
-    data_ov011_021d4000.work.targetY = y;
+    gOv011_MapScene.work.playerX = x;
+    gOv011_MapScene.work.playerY = y;
+    gOv011_MapScene.work.pathTime = PATH_END;
+    gOv011_MapScene.work.hasPath = 0;
+    gOv011_MapScene.work.targetX = x;
+    gOv011_MapScene.work.targetY = y;
     Ov011_CentreOnTarget();
 }
 
@@ -44,16 +44,16 @@ void Ov011_PutPlayerAtRedDorm(void) {
     int x = FX(gOv011_WestArea.entrances[0].x);
     int y = FX(gOv011_WestArea.entrances[0].y);
 
-    data_ov011_021d4000.work.playerX = x;
-    data_ov011_021d4000.work.playerY = y;
-    data_ov011_021d4000.work.pathTime = PATH_END;
-    data_ov011_021d4000.work.hasPath = 0;
-    data_ov011_021d4000.work.targetX = x;
-    data_ov011_021d4000.work.targetY = y;
+    gOv011_MapScene.work.playerX = x;
+    gOv011_MapScene.work.playerY = y;
+    gOv011_MapScene.work.pathTime = PATH_END;
+    gOv011_MapScene.work.hasPath = 0;
+    gOv011_MapScene.work.targetX = x;
+    gOv011_MapScene.work.targetY = y;
 }
 
 void Ov011_StartWalking(void) {
-    MapScene *scene = &data_ov011_021d4000;
+    MapScene *scene = &gOv011_MapScene;
     MapWork *map = &gOv011_Map;
 
     scene->work.walking = WALK_NOW;
@@ -63,21 +63,21 @@ void Ov011_StartWalking(void) {
 }
 
 void Ov011_EndWalking(void) {
-    data_ov011_021d4000.work.walking = WALK_NOT;
+    gOv011_MapScene.work.walking = WALK_NOT;
 }
 
 /* The player is at the end of the path, or there is none. */
 int Ov011_HasArrived(void) {
     MapWork *map = &gOv011_Map;
 
-    if (data_ov011_021d4000.work.walking == WALK_ARRIVED || map->hasPath == 0) {
+    if (gOv011_MapScene.work.walking == WALK_ARRIVED || map->hasPath == 0) {
         return 1;
     }
     return 0;
 }
 
 int Ov011_IsNotWalking(void) {
-    return data_ov011_021d4000.work.walking != WALK_NOW;
+    return gOv011_MapScene.work.walking != WALK_NOW;
 }
 
 #define PLAYER_SPEED FX(2)          /* pixels in a frame */

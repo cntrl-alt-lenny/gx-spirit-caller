@@ -23,7 +23,7 @@ int Ov002_RunSummonResponseEvent(int event) {
         }
         SUMMON.part1 = 0;
         SUMMON.part2 = 0;
-        data_ov002_022cd238.phase++;
+        gOv002_Summon_Phase.phase++;
         if (DUEL.linked != 0 && PLAYER_TYPE[DUEL.turnPlayer] == REMOTE_PLAYER) {
             Ov002_SendLinkMessage(LINK_SELECTION, -1, &SUMMON, sizeof(SUMMON));
             SUMMON.choosingSummon = 0;

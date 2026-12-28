@@ -7,10 +7,10 @@ struct S4a8 {
     unsigned short pad2 : 1;
 };
 
-extern int Ov002_CanTribute(int self, int player, int slot);
-extern int Ov002_CountInGrave(int side, int id);
+extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
+extern int Ov002_CountInGrave(int side, unsigned int id);
 extern int Ov002_CanSpecialSummon(int a);
-extern int Ov002_CountFreeMonsterZonesFor(struct S4a8 *self, int a);
+extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
 
 int Ov002_CanActivateValkyrionTheMagnaWarrior(struct S4a8 *self) {
     int id = self->b0 ^ self->b14;

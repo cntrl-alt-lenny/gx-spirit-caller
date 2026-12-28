@@ -2,30 +2,31 @@
 #include "game/ov002_decision_cards.h"
 
 extern int Card_IsHarpie(int id);
-extern int Ov002_CountInDeck(int self, int);
+extern int Ov002_CountInDeck(int player, int cardId);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CountFaceUpCardsOf(int player, int id);
-extern int Ov002_CountFaceUpSlotMatches(int self, int);
-extern int Ov002_CountSlotMatches(int self, int);
-extern int Ov002_CountMonsters(int);
+extern int Ov002_CountFaceUpSlotMatches(int player, int cardId);
+extern int Ov002_CountSlotMatches(int self, int arg2);
+extern int Ov002_CountMonsters(int player);
 extern int Ov002_CountFaceUpMonstersWhere(int player, int (*fn)(int));
-extern int Ov002_CountMonstersWithFilters(int side, int, int);
-extern int Ov002_CountMonstersByFaceAndPosition(int side, unsigned short, unsigned short);
-extern int Ov002_CountSpellsAndTrapsWithFilters(int player, int, int, int extra);
+extern int Ov002_CountMonstersWithFilters(int side, int x, int y);
+extern int Ov002_CountMonstersByFaceAndPosition(int side, unsigned short x, unsigned short y);
+extern int Ov002_CountSpellsAndTrapsWithFilters(int player, int countFaceUp, int countFaceDown,
+        int includeFieldZone);
 extern int Ov002_CountSetSpellTraps(int player);
-extern int Ov002_CountInGraveByType(int player, int);
-extern int Ov002_IsFieldSpell(int);
+extern int Ov002_CountInGraveByType(int player, int type);
+extern int Ov002_IsFieldSpell(int arg0);
 extern int Ov002_IsEquipCardAt(int player, int slot, int id);
 extern int Ov002_CountInGrave(int side, unsigned int id);
-extern int Ov002_CountInHand(int, int);
+extern int Ov002_CountInHand(int player, int cardId);
 extern int Ov002_CountListableCards(int player, int card, int filter);
 extern int Ov002_HasFaceUpNonLightMonster(int player);
 extern int Ov002_AiCompareBoards(int player);
 extern int Ov002_AiHasCardInDeckHandGraveOrField(int player, int cardId);
 extern int Ov002_AiHasCardInHandOrField(int player, int cardId);
 
-int func_ov002_0227c588(int player, int priority, int id) {
+int Ov002_AiShouldKeepCard(int player, int priority, int id) {
     switch (id) {
     case RIGHT_LEG_OF_THE_FORBIDDEN_ONE:
     case LEFT_LEG_OF_THE_FORBIDDEN_ONE:

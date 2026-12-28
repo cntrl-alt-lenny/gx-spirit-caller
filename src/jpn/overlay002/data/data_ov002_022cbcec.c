@@ -6,4 +6,4 @@
  * automatically; no `__attribute__((section))` needed.
  */
 
-int data_ov002_022cbcec = 0x7064;
+int gOv002_PhaseBannerDrawName = 0x7064;

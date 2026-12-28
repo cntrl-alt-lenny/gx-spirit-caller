@@ -1,29 +1,31 @@
-#include "game/ov002_areas.h"
-#include "game/ov002_duel.h"
+#include "game/ov002_field.h"
 
-extern char data_ov002_022cf17c[];
-
+extern char gOv002_Duel_DeckCount[];
 extern int Card_HasSameName(int first, int second);
-extern void Ov002_QueueMoveCopyToSlot(int sourcePlayer,int area,int copy,int targetPlayer,int slot,
-        int faceUp,int battlePosition);
-int Ov002_PlaceDeckCardById(int arg0,int arg1,int arg2) {
+extern void Ov002_QueueMoveCopyToSlot(int sourcePlayer, int area, int copy, int targetPlayer,
+        int slot, int faceUp, int battlePosition);
+
+/* Moves the first card of that name from the deck to the slot, face up. Returns 0 if none is
+ * there. */
+int Ov002_PlaceDeckCardById(int player, int cardId, int slot) {
     int i;
-    Ov002CardWord *p;
-    Ov002Player *s;
-    int player = arg0 & 1;
+    Ov002CardWord *card;
+    Ov002Player *state;
+    int side = player & 1;
+
     i = 0;
-    if (i < *(u32 *)(data_ov002_022cf17c + player * 0x868)) {
-        s = &data_ov002_022cf16c.players[player];
-        p = s->deck;
+    if (i < *(u32 *)(gOv002_Duel_DeckCount + side * (int)sizeof(Ov002Player))) {
+        state = &DUEL.players[side];
+        card = state->deck;
         do {
-            if (Card_HasSameName(p->id,arg1)) {
-                Ov002_QueueMoveCopyToSlot(arg0,DECK,s->deck[i].player + (s->deck[i].index << 1),
-                        arg0,arg2,1,0);
+            if (Card_HasSameName(card->id, cardId)) {
+                Ov002_QueueMoveCopyToSlot(player, DECK,
+                        state->deck[i].player + (state->deck[i].index << 1), player, slot, 1, 0);
                 return 1;
             }
             i++;
-            p++;
-        } while (i < s->deckCount);
+            card++;
+        } while (i < state->deckCount);
     }
     return 0;
 }

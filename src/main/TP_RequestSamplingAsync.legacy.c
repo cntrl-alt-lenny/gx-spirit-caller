@@ -7,7 +7,7 @@ struct S0209a210 {
     volatile unsigned short f34;
     volatile unsigned short f36;
 };
-extern struct S0209a210 data_021a8394;
+extern struct S0209a210 gTpWork;
 
 void TP_RequestSamplingAsync(void) {
     int state = OS_DisableIrq();
@@ -15,14 +15,14 @@ void TP_RequestSamplingAsync(void) {
 
     if (!ok) {
         OS_RestoreIrq(state);
-        data_021a8394.f34 |= 1;
-        if (data_021a8394.f0 != 0) {
-            data_021a8394.f0(0, 4, 0);
+        gTpWork.f34 |= 1;
+        if (gTpWork.f0 != 0) {
+            gTpWork.f0(0, 4, 0);
         }
         return;
     }
 
-    data_021a8394.f36 |= 1;
-    data_021a8394.f34 &= ~1;
+    gTpWork.f36 |= 1;
+    gTpWork.f34 &= ~1;
     OS_RestoreIrq(state);
 }

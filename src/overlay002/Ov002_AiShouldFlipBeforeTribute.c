@@ -1,10 +1,11 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
 
-extern int Ov002_CanFlipSummon(int, int);
+extern int Ov002_CanFlipSummon(int a, int b);
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CountSpellsAndTrapsWithFilters(int player, int, int, int extra);
-extern int Ov002_CountFittingSlotsOf(int effect, int player);
+extern int Ov002_CountSpellsAndTrapsWithFilters(int player, int countFaceUp, int countFaceDown,
+        int includeFieldZone);
+extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
 extern int Card_GetFlipKind(int id);
 
 int Ov002_AiShouldFlipBeforeTribute(int player, int slotIndex) {
@@ -45,7 +46,7 @@ int Ov002_AiShouldFlipBeforeTribute(int player, int slotIndex) {
             effect.slot = (u16)slotIndex;
             effect.copy = (u16)(COPY(slot[slotIndex].card));
             effect.category = 1;
-            if (Ov002_CountFittingSlotsOf((int)&effect, 1 - player) == 0) {
+            if (Ov002_CountFittingSlotsOf(&effect, 1 - player) == 0) {
                 return 0;
             }
             break;

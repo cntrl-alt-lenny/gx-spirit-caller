@@ -12,13 +12,14 @@ extern const char gOv004_ArchiveName[];
 extern const char gOv004_ArchivePath[];
 extern const char gOv004_ArchiveRootFormat[];
 
-extern void FS_SetArchiveProc(Archive *archive, int (*proc)(void *archive, int command), u32 flags);
-extern u32 FS_LoadArchiveTables(Archive *archive, void *tables, u32 limit);
-extern int FS_LoadArchive(Archive *archive, int image, int fatOffset, int fatSize, int nameOffset,
-        int nameSize,
-                          void *cb_a, void *cb_b);
-extern int FS_RegisterArchiveName(Archive *archive, const char *name, int length);
-extern void FS_InitArchive(Archive *self);
+extern void FS_SetArchiveProc(struct FSArchive *archive, int (*proc)(void *archive, int command),
+        u32 modeBits);
+extern u32 FS_LoadArchiveTables(struct FSArchive *archive, void *tables, u32 limit);
+extern int FS_LoadArchive(struct FSArchive *archive, unsigned int image, unsigned int fatOffset,
+        unsigned int fatSize, unsigned int nameOffset, unsigned int nameSize, void *readFunc,
+        void *writeFunc);
+extern int FS_RegisterArchiveName(struct FSArchive *archive, const char *name, int length);
+extern void FS_InitArchive(struct FSArchive *archive);
 extern int FS_ChangeDir(const char *name);
 
 /* Mounts "rom:/dwc/utility.bin" as the archive "dwc" and makes it the current directory. The file
@@ -35,7 +36,7 @@ void Ov004_OpenArchive(void) {
 
     FS_InitFile(&file);
     if (!FS_OpenFile(&file, gOv004_ArchivePath)) {
-        func_02093bfc();
+        OS_HaltForever();
     }
     gOv004_Files->lockId = OS_GetLockID();
 
@@ -46,12 +47,12 @@ void Ov004_OpenArchive(void) {
 
     FS_InitArchive(&gOv004_Files->archive);
     if (!FS_RegisterArchiveName(&gOv004_Files->archive, gOv004_ArchiveName, 3)) {
-        func_02093bfc();
+        OS_HaltForever();
     }
     FS_SetArchiveProc(&gOv004_Files->archive, Ov004_HandleArchiveCommand, 0x602);
     if (!FS_LoadArchive(&gOv004_Files->archive, base, fat.offset, fat.length, fnt.offset,
                         fnt.length, Ov004_ReadArchive, Ov004_FailArchiveWrite)) {
-        func_02093bfc();
+        OS_HaltForever();
     }
 
     size = FS_LoadArchiveTables(&gOv004_Files->archive, 0, 0);

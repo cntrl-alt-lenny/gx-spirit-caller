@@ -1,28 +1,32 @@
 #include "game/scene.h"
 
-/* A table entry can be a callback address, an overlay index or -1. */
+/* An entry of the scene table. overlay and secondOverlay are indices for Overlay_Request. */
 typedef struct {
     SceneStep callback;
-    int first, second, unk0c;
-} SceneOverlay;
+    int overlay, secondOverlay;     /* overlay -1: nothing to load */
+    const char *label;              /* the name of the scene, in Shift_JIS */
+} SceneEntry;
 
-extern volatile int data_020c3bc0[];
-extern SceneOverlay data_020c4204[];
+/* By mode: -1 (no scene), the address of a callback (its top byte is not zero) or an index into
+ * the scene table. volatile: the original reads it again for each use. */
+extern volatile int gSceneModeTargets[];
+extern SceneEntry gSceneTable[];
 extern void Overlay_Request(int first, int second, SceneStep start);
 
+/* The callback of a scene mode, asking for its overlays first; 0 for a mode without one. */
 SceneStep Scene_RequestByMode(int mode) {
-    int index = data_020c3bc0[mode];
-    SceneOverlay *entry;
+    int index = gSceneModeTargets[mode];
+    SceneEntry *entry;
 
     if (index == -1) {
         return 0;
     }
     if (index & 0xff000000) {
-        return (SceneStep)data_020c3bc0[mode];
+        return (SceneStep)gSceneModeTargets[mode];
     }
-    entry = &data_020c4204[index];
-    if (entry->first >= 0) {
-        Overlay_Request(entry->first, entry->second, 0);
+    entry = &gSceneTable[index];
+    if (entry->overlay >= 0) {
+        Overlay_Request(entry->overlay, entry->secondOverlay, 0);
     }
-    return data_020c4204[data_020c3bc0[mode]].callback;
+    return gSceneTable[gSceneModeTargets[mode]].callback;
 }

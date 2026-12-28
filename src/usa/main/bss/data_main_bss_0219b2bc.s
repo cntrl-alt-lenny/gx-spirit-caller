@@ -5,15 +5,15 @@
         .global data_0219b2bc
 data_0219b2bc:
         .space 0x18
-        .global data_0219b2d4
-data_0219b2d4:
+        .global gSoundListener
+gSoundListener:
         .space 0x1c
-        .global data_0219b2f0
-data_0219b2f0:
+        .global gSoundCategoryVolumes
+gSoundCategoryVolumes:
         .space 0xc
-        .global data_0219b2fc
-data_0219b2fc:
+        .global gSoundCategoryVolumes_Scale
+gSoundCategoryVolumes_Scale:
         .space 0x24
-        .global data_0219b320
-data_0219b320:
+        .global gSoundArchive
+gSoundArchive:
         .space 0x90

@@ -4,7 +4,7 @@
 
 extern unsigned int Card_GetIcon(int id);
 extern unsigned int Card_GetType(int id);
-extern int func_ov002_021c22cc(int player, int index);
+extern int Ov002_CanSlotGoToGrave(int player, int index);
 
 int Ov002_FilterHamonLordOfStrikingThunderSpell(int player, int area, int index) {
     int slot = area + index;
@@ -31,7 +31,7 @@ int Ov002_FilterHamonLordOfStrikingThunderSpell(int player, int area, int index)
     if (Card_GetType(id) != CARD_TYPE_SPELL) {
         return 0;
     }
-    if (func_ov002_021c22cc(player, slot) != 0) {
+    if (Ov002_CanSlotGoToGrave(player, slot) != 0) {
         return PICK_TARGET_MASK;
     }
     return 0;

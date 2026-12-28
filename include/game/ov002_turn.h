@@ -9,7 +9,8 @@
 typedef struct {
     char pad0[0xd0];
     u32 flags;
-    char padd4[12];
+    u32 leavingSlots;               /* 0xd4: DUEL.leavingSlots */
+    char padd8[8];
     int over;
     char pade4[0xc00];
     u32 randomSeed;
@@ -66,15 +67,16 @@ typedef struct {
     int unk0;
     int localPlayer;
     int playerType[2];
-    char pad10[0x214];
+    int startingPlayer;             /* 0x10: as gSharedState.firstPlayer */
+    char pad14[0x210];
     int winner;
     int result;
 } Ov002DuelInfo;
 
-extern Ov002DuelInfo data_ov002_022cd73c;
-extern int data_ov002_022cd744[];
-#define DUEL_INFO data_ov002_022cd73c
-#define PLAYER_TYPE data_ov002_022cd744
+extern Ov002DuelInfo gOv002_DuelInfo;
+extern int gOv002_PlayerTypes[];
+#define DUEL_INFO gOv002_DuelInfo
+#define PLAYER_TYPE gOv002_PlayerTypes
 
 enum { COMPUTER_PLAYER = 1, REMOTE_PLAYER = 2 };
 enum { PUZZLE_DUEL = 3, PHASE_ACTION_BASE = 13 };
@@ -137,8 +139,8 @@ typedef struct {
     char pad304[12];
 } Ov002LinkBuffer;
 
-extern Ov002LinkBuffer data_ov002_022cd968;
-#define LINK_BUFFER data_ov002_022cd968
+extern Ov002LinkBuffer gOv002_LinkBuffer;
+#define LINK_BUFFER gOv002_LinkBuffer
 
 /* Link requests reset one byte at a time. The handlers also address each
  * halfword through its own label. */
@@ -157,9 +159,9 @@ extern struct {
     char pad4[8];
     Ov002LinkStart first;
     Ov002LinkChoiceResolve second;
-} data_ov002_022cdc68;
-extern Ov002LinkStart data_ov002_022cdc74;
-extern Ov002LinkChoiceResolve data_ov002_022cdc76;
+} gOv002_LinkState;
+extern Ov002LinkStart gOv002_LinkHandlerStep;
+extern Ov002LinkChoiceResolve gOv002_LinkAnswerSteps;
 
 enum {
     LINK_PLACEMENT_DONE = 2,

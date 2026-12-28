@@ -6,9 +6,9 @@
 #include <nitro/mi.h>
 
 extern int gGxDmaChannel;
-extern void MI_DmaFill32Async(int channel, void *destination, unsigned int value, unsigned int size,
-    unsigned int callback, unsigned int extra2);
-extern void MI_DmaFill32(int dmaNo, void *src, unsigned int value, unsigned int size);
+extern void MI_DmaFill32Async(int channel, void *destination, unsigned int value,
+        unsigned int size, unsigned int callback, void *extra2);
+extern void MI_DmaFill32(unsigned int dmaNo, void *src, unsigned int value, unsigned int size);
 
 void G3X_InitTable(void) {
     int i;

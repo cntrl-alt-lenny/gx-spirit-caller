@@ -1,23 +1,16 @@
-struct s_020115a8 {
-    int a;       /* offset 0x00 */
-    int z0, z1, z2;
-    int b;       /* offset 0x10 */
-    int z3, z4, z5;
-    int c;       /* offset 0x20 */
-    int z6, z7, z8;
-};
+#include "game/object3d.h"
 
-void Object3d_MakeScaleMatrix(struct s_020115a8 *p, int v1, int v2, int v3) {
-    p->a = v1;
-    p->z0 = 0;
-    p->z1 = 0;
-    p->z2 = 0;
-    p->b = v2;
-    p->z3 = 0;
-    p->z4 = 0;
-    p->z5 = 0;
-    p->c = v3;
-    p->z6 = 0;
-    p->z7 = 0;
-    p->z8 = 0;
+void Object3d_MakeScaleMatrix(Matrix43 *matrix, int x, int y, int z) {
+    matrix->m[0] = x;
+    matrix->m[1] = 0;
+    matrix->m[2] = 0;
+    matrix->m[3] = 0;
+    matrix->m[4] = y;
+    matrix->m[5] = 0;
+    matrix->m[6] = 0;
+    matrix->m[7] = 0;
+    matrix->m[8] = z;
+    matrix->m[9] = 0;
+    matrix->m[10] = 0;
+    matrix->m[11] = 0;
 }

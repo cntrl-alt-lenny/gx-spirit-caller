@@ -1,28 +1,22 @@
 #include <nitro/snd.h>
+#include "game/library_objects.h"
 
-typedef struct {
-    void *field_0;
-    char pad_4[0x24 - 4];
-    int field_24;
-    int field_28;
-    int field_2c;
-} data_021a524c_0208881c_t;
+extern SndCapture gNNSi_SndCaptureState;
+extern void SND_StopTimer(int channels, int captures, unsigned int alarms, int flags);
 
-extern data_021a524c_0208881c_t data_021a524c;
-extern void SND_StopTimer(int channels, int capture, unsigned int alarms, int a3);
-
+/* Before sleep: stops the capture and waits for it. */
 void NNSi_SndCaptureBeginSleep(void) {
-    data_021a524c_0208881c_t *p = &data_021a524c;
-    unsigned int mask;
-    int result;
+    SndCapture *capture = &gNNSi_SndCaptureState;
+    unsigned int alarms;
+    int tag;
 
-    if (p->field_0 == 0) {
+    if (capture->active == 0) {
         return;
     }
 
-    mask = (p->field_2c >= 0) ? (1u << p->field_2c) : 0;
-    SND_StopTimer(p->field_24, p->field_28, mask, 0);
-    result = SND_GetCurrentCommandTag();
+    alarms = (capture->alarmNo >= 0) ? (1u << capture->alarmNo) : 0;
+    SND_StopTimer(capture->timerChannels, capture->captureMask, alarms, 0);
+    tag = SND_GetCurrentCommandTag();
     SND_FlushCommand(1);
-    SND_WaitForCommandProc(result);
+    SND_WaitForCommandProc(tag);
 }

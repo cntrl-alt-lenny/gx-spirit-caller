@@ -3,7 +3,7 @@
 
 extern int Ov002_AskYesNo(int text);
 extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountTributesForSummon(int self, int id, int check);
+extern int Ov002_CountTributesForSummon(int player, int cardId, int checkNeededCard);
 extern int Ov002_CheckEffectActivation(Ov002Effect *self, Ov002Effect *other);
 extern int Ov002_ChooseSummonTributes(void);
 

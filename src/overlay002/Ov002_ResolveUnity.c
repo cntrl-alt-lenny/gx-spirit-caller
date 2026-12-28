@@ -16,7 +16,7 @@ int Ov002_ResolveUnity(struct S022297e0 *self) {
             int i;
             int sum = 0;
             for (i = 0; i <= 4; i++) {
-                if (data_ov002_022cf16c.players[self->bit0 & 1].slots[i].active != 0) {
+                if (gOv002_Duel.players[self->bit0 & 1].slots[i].active != 0) {
                     sum += Ov002_GetSlotBaseDefense(self->bit0, i);
                 }
             }

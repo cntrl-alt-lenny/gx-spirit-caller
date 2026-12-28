@@ -1,14 +1,14 @@
 #include "game/ov002_effect_steps.h"
 
-extern void Ov002_AddPlayerEffect(unsigned int player, unsigned int, unsigned int,
-        unsigned short field9);
+extern void Ov002_AddPlayerEffect(int player, int effectId, int kind, int value);
 
+/* Super Rejuvenation keeps its own copy as the value of the effect, the other cards keep 0. */
 int Ov002_ResolveApplyPlayerEffect(Ov002Effect *effect) {
-    unsigned int copy = 0;
+    u32 value = 0;
 
     if (effect->id == SUPER_REJUVENATION) {
-        copy = effect->copy;
+        value = effect->copy;
     }
-    Ov002_AddPlayerEffect(effect->player, effect->id, 1, copy);
+    Ov002_AddPlayerEffect(effect->player, effect->id, 1, (u16)value);
     return 0;
 }

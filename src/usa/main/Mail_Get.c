@@ -4,12 +4,12 @@ extern struct {
     char pad00[0xb4];
     u16 mailCount;
 } data_0210685c;
-extern SavedMail data_02106730[];      /* gSave.mail */
+extern SavedMail gSave_Mail[];      /* gSave.mail */
 
 /* Index zero is the most recent message. */
 SavedMail *Mail_Get(int index) {
     Save *save = &gSave;
-    SavedMail *mail = data_02106730;
+    SavedMail *mail = gSave_Mail;
     int slot;
     SavedMail *message;
 

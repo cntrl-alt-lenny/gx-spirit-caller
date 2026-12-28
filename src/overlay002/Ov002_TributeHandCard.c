@@ -12,12 +12,12 @@ void Ov002_TributeHandCard(int player, int index, int flag) {
     Ov002CardWord *cards;
     Ov002_PayChainEnergyCost(player);
     if (flag != 0 && Ov002_CountActiveCards(0x19da) != 0) {
-        if (Card_IsFusion(data_ov002_022cf16c.players[player & 1].hand[index].id) != 0)
+        if (Card_IsFusion(gOv002_Duel.players[player & 1].hand[index].id) != 0)
             kind = EXTRA_DECK;
         else
             kind = DECK;
     }
-    cards = data_ov002_022cf16c.players[player & 1].hand;
+    cards = gOv002_Duel.players[player & 1].hand;
     Ov002_QueueHandCardDeparture(player, &cards[index], 0x1000, kind, 0, 0);
     if (Card_GetType(cards[index].id) == 1)
         Ov002_AddPlayerEffect(player, 0x14e2, 2, 0);

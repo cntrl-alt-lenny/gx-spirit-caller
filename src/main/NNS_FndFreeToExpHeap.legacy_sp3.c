@@ -4,7 +4,9 @@ typedef struct {
     int w[3];
 } Tmp;
 extern void GetRegionOfMBlock(Tmp *out, int a);
-extern int RemoveMBlock(void *list, int a);
+struct FndMBlock;
+struct FndMBlockList;
+extern struct FndMBlock *RemoveMBlock(struct FndMBlockList *list, struct FndMBlock *block);
 extern int RecycleRegion(void *list, Tmp *t);
 
 void NNS_FndFreeToExpHeap(char *o, int p) {
@@ -13,6 +15,6 @@ void NNS_FndFreeToExpHeap(char *o, int p) {
     int a = p - 0x10;
 
     GetRegionOfMBlock(&t, a);
-    RemoveMBlock(q + 8, a);
+    RemoveMBlock((struct FndMBlockList *)(q + 8), (struct FndMBlock *)a);
     RecycleRegion(q, &t);
 }

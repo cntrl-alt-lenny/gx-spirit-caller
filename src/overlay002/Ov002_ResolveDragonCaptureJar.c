@@ -1,35 +1,31 @@
-#include "ov002_core.h"
-struct Self {
- unsigned short f0;
- unsigned short side:1, row:5, pad2:10;
- unsigned short pad4:2, disabled:1, pad5:3, value:9, pad6:1;
-};
-struct Entry {
- unsigned int id:13, low:1, pad:8, high:8, rest:2;
- unsigned short x4, x6, x8;
- char tail[10];
-};
-struct Row { char pad[0x30]; struct Entry entry; };
-extern char data_ov002_022cf16c[];
-extern int Ov002_GetSlotType(int player, int slot);
-extern int Ov002_TryChangePosition(struct Ov002Self *self, int player, int idx, int arg3, int arg4);
-int Ov002_ResolveDragonCaptureJar(struct Self *self) {
- int player, idx;
- struct Row *row;
- struct Entry *entry;
- if (self->disabled) return 0;
- entry = (struct Entry *)(data_ov002_022cf16c + (self->side & 1)*0x868 + 0x30);
- if (self->value != entry[self->row].high*2 + entry[self->row].low) return 0;
- for (player=0;player<2;player++) {
-  row = (struct Row *)(data_ov002_022cf16c + (player & 1)*0x868);
-  entry = &row->entry;
-  for (idx=0;idx<5;idx++,row = (struct Row *)((char *)row + 0x14),entry++) {
-   if (row->entry.x8 != 0 && row->entry.x6 == 0 && entry->id != 0 && Ov002_GetSlotType(player,idx) == 1)
-    Ov002_TryChangePosition((struct Ov002Self *)self,player,idx,0,0);
-  }
- }
- return 0;
+#include "game/ov002_effects.h"
+#include "game/ov002_effect_steps.h"
+
+extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int idx, int arg3, int arg4);
+
+/* Tries to turn each face-up, attack-position monster of type 1 (Dragon) to Defence Position. One
+ * that the effect does not affect stays as it is. */
+int Ov002_ResolveDragonCaptureJar(Ov002Effect *effect) {
+    int player, i;
+    char *cursor;
+    Ov002CardWord *card;
+
+    if (effect->effectNegated) {
+        return 0;
+    }
+    if (effect->copy != COPY(SLOT(effect->player, effect->slot).card)) {
+        return 0;
+    }
+    for (player = 0; player < 2; player++) {
+        cursor = ROW_BYTES(player);
+        card = &CURSOR_SLOT(cursor).card;
+        for (i = 0; i < MONSTER_SLOTS; i++, cursor += sizeof(Ov002Slot),
+                card = (Ov002CardWord *)((char *)card + sizeof(Ov002Slot))) {
+            if (CURSOR_SLOT(cursor).active != 0 && CURSOR_SLOT(cursor).battlePosition == 0 &&
+                    card->id != 0 && Ov002_GetSlotType(player, i) == 1) {
+                Ov002_TryChangePosition(effect, player, i, 0, 0);
+            }
+        }
+    }
+    return 0;
 }
-
-
-

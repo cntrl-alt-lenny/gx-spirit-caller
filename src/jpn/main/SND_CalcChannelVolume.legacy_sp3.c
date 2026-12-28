@@ -1,4 +1,4 @@
-extern const unsigned char data_020c3204[];
+extern const unsigned char gSndTenthDbVolumeTable[];
 
 unsigned short SND_CalcChannelVolume(int v) {
     int level;
@@ -8,7 +8,7 @@ unsigned short SND_CalcChannelVolume(int v) {
     } else if (v > 0) {
         v = 0;
     }
-    base = data_020c3204[v + 723];
+    base = gSndTenthDbVolumeTable[v + 723];
     if (v < -240) {
         level = 3;
     } else if (v < -120) {

@@ -4,7 +4,7 @@ enum { TRIBE_INFECTING_VIRUS = 0x161c };
 
 extern int Ov002_AskForMonsterType(int text, int typeMask);
 extern int Ov002_GetSlotType(int player, int slot);
-extern int Ov002_AiChooseMonsterType(int player, int effectId);
+extern int Ov002_AiChooseMonsterType(int player, int cardId);
 
 int Ov002_RunMonsterTypeRequest(int player, int effectId) {
     int types;

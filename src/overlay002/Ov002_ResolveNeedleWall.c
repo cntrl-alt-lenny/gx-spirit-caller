@@ -1,30 +1,20 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov002_chain.h"
 
-typedef struct {
-    u16 pad0;
-    u16 a : 1;
-    u16 b : 5;
-    u16 rest : 10;
-} Arg;
-
-extern u32 data_ov002_022ce288[];
-extern u16 data_ov002_022d0e6c[];
 extern void Ov002_RequestDieRoll(int player, int slot);
-extern int Ov002_DestroySlot(u32 a, u32 b, u32 c);
+extern int Ov002_DestroySlot(Ov002Effect *effect, int player, int slot);
 
-int Ov002_ResolveNeedleWall(Arg *p)
+int Ov002_ResolveNeedleWall(Ov002Effect *effect)
 {
-    switch (*(u32 *)((char *)data_ov002_022ce288 + 0x5a8)) {
+    switch (EFFECTS.resolveResult) {
     case 0x80:
-        Ov002_RequestDieRoll(p->a, p->b);
+        Ov002_RequestDieRoll(effect->player, effect->slot);
         return 0x7f;
     case 0x7f: {
-        u32 n = *(u16 *)((char *)data_ov002_022d0e6c + 0xb0);
-        if (n == 6) {
+        u32 roll = DUEL.replyValues[0];
+        if (roll == 6) {
             return 0x80;
         }
-        Ov002_DestroySlot((u32)p, 1 - p->a, n - 1);
+        Ov002_DestroySlot(effect, 1 - effect->player, roll - 1);
         return 0;
     }
     }

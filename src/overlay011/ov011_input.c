@@ -3,7 +3,7 @@
 
 /* The player goes to the chosen area; if it is there already the view changes at once. */
 void Ov011_GoToArea(void) {
-    MapScene *scene = &data_ov011_021d4000;
+    MapScene *scene = &gOv011_MapScene;
     MapWork *map = &gOv011_Map;
 
     scene->work.step = STEP_WALK_TO_AREA;
@@ -18,7 +18,7 @@ void Ov011_GoToArea(void) {
 int Ov011_ConfirmChoice(void) {
     MapWork *map = &gOv011_Map;
 
-    switch (data_ov011_021d4000.work.view) {
+    switch (gOv011_MapScene.work.view) {
     case VIEW_ISLAND:
         if (map->area != 0 && map->area == map->highlight) {
             if (map->area != map->playerArea) {
@@ -51,9 +51,9 @@ int Ov011_ConfirmChoice(void) {
 }
 
 void Ov011_LeaveArea(void) {
-    data_ov011_021d4000.work.busy = 1;
-    data_ov011_021d4000.work.viewTimer = 0;
-    data_ov011_021d4000.work.step = STEP_LEAVE_AREA;
+    gOv011_MapScene.work.busy = 1;
+    gOv011_MapScene.work.viewTimer = 0;
+    gOv011_MapScene.work.step = STEP_LEAVE_AREA;
 }
 
 #define KEY_SPEED FX(3)
@@ -65,7 +65,7 @@ void Ov011_LeaveArea(void) {
 void Ov011_ReadInput(void) {
     MapWork *map = &gOv011_Map;
 
-    if (data_ov011_021d4000.work.confirmed) {
+    if (gOv011_MapScene.work.confirmed) {
         return;
     }
     if (map->phase != PHASE_CHOOSING) {

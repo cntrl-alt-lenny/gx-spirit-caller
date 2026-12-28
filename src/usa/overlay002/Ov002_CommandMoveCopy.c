@@ -1,28 +1,30 @@
 #include "../game/ov002_command.h"
+#include "../game/ov002_records.h"
+#include "game/ov002_screen.h"
+#include "../game/ov002_turn.h"
 #include "game/card_ids.h"
 
-extern char data_ov002_022cf0a0[], data_ov002_022cf0a8[], data_ov002_022cf098[];
-extern Ov002CardWord data_ov002_022cf088;
-extern int data_ov002_022cd65c[];
-extern int Card_IsMonster(int id);
+extern Ov002CardWord gOv002_MovingCard;
 
-extern void Ov002_AddToDuelRecord(int id, int amount);
-extern void Ov002_CopyCardWord(int *dst, const int *src);
+extern int Card_IsMonster(int id);
+extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
 extern u32 Ov002_FindCard(int copy);
 extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_FindInRemoved(u32 a, u32 b);
+extern s32 Ov002_FindInRemoved(u32 player, u32 copy);
 extern void Ov002_RemoveCardAt(int player, int kind, int extra);
-extern void Ov002_PlaceCardAt(int player, int kind, int options, Ov002CardWord *card);
-extern void Ov002_AddToActiveCardCounters(int player, int arg1, int arg2);
-extern void Ov002_SetActiveCardFlag5(int player, int arg);
-extern void Ov002_MoveGraveCopyToEnd(int player, u16 id);
-extern void Ov002_MoveRemovedCopyToEnd(int player, u16 id);
+extern void Ov002_PlaceCardAt(int arg0, int kind, int v, Ov002CardWord *p);
+extern void Ov002_AddToActiveCardCounters(int player, int cardId, int amount);
+extern void Ov002_SetActiveCardFlag5(int player, int cardId);
+extern void Ov002_MoveGraveCopyToEnd(int player, int copy);
+extern void Ov002_MoveRemovedCopyToEnd(int player, u16 copy);
 extern void *Ov002_GetCardWord(int player, int area, int index);
 extern int Ov002_GetBattlePositionAt(int player, int area, int index);
-extern int func_ov002_021c97ac(int player, int area, int index);
+extern int Ov002_IsCardVisible(int player, int area, int index);
 extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
 extern int Ov002_IsScreenCommandBusy(int screen);
 
+/* The source names the copy in place of an index. A card in the graveyard or among the removed
+ * cards first moves to the end of its pile. The command ends if the copy is no longer there. */
 void Ov002_CommandMoveCopy(void) {
     Ov002MoveLocation src = COMMAND.source;
     int player = src.player;
@@ -41,23 +43,21 @@ void Ov002_CommandMoveCopy(void) {
     switch (COMMAND_QUEUE.step) {
     case 0:
         if (area == GRAVE) {
-            if (*(u32 *)(data_ov002_022cf0a0 + (player & 1) * (int)sizeof(Ov002Player)) - 1 !=
-                    Ov002_FindInGrave(player, copy)) {
+            if (DUEL.players[player & 1].graveCount - 1 != Ov002_FindInGrave(player, copy)) {
                 Ov002_MoveGraveCopyToEnd(player, (u16)copy);
-                Ov002_StartScreenCommand(0x16, player, area, copy);
+                Ov002_StartScreenCommand(SCREEN_REORDER_PILE, player, area, copy);
             }
         }
         if (area == REMOVED) {
-            if (*(u32 *)(data_ov002_022cf0a8 + (player & 1) * (int)sizeof(Ov002Player)) - 1 !=
-                    Ov002_FindInRemoved(player, copy)) {
+            if (DUEL.players[player & 1].removedCount - 1 != Ov002_FindInRemoved(player, copy)) {
                 Ov002_MoveRemovedCopyToEnd(player, (u16)copy);
-                Ov002_StartScreenCommand(0x16, player, area, copy);
+                Ov002_StartScreenCommand(SCREEN_REORDER_PILE, player, area, copy);
             }
         }
         COMMAND_QUEUE.step++;
         break;
     case 1:
-        if (Ov002_IsScreenCommandBusy(0x16)) {
+        if (Ov002_IsScreenCommandBusy(SCREEN_REORDER_PILE)) {
             return;
         }
         if ((location & 0xff) != player || (((u16)location >> 8) & 0xff) != area) {
@@ -88,12 +88,11 @@ void Ov002_CommandMoveCopy(void) {
                 Ov002_SetActiveCardFlag5(1 - card->player, COFFIN_SELLER);
             }
         }
-        Ov002_CopyCardWord((int *)&data_ov002_022cf088, (const int *)card);
+        Ov002_CopyCardWord(&gOv002_MovingCard, card);
         if (targetArea == HAND) {
-            targetIndex =
-                    *(int *)(data_ov002_022cf098 + (targetPlayer & 1) * (int)sizeof(Ov002Player));
+            targetIndex = DUEL.players[targetPlayer & 1].handCount;
         }
-        if (player == (data_ov002_022cd65c[1] ^ 1) && (flags & 1)) {
+        if (player == (DUEL_INFO.localPlayer ^ 1) && (flags & 1)) {
             if (targetArea == REMOVED) {
                 Ov002_AddToDuelRecord(0x26, 1);
                 if (Card_IsMonster(COMMAND_QUEUE.card.id) && !(flags & 0x80)) {
@@ -108,7 +107,7 @@ void Ov002_CommandMoveCopy(void) {
         from.area = (u16)area;
         from.index = (u16)index;
         from.battlePosition = (u16)Ov002_GetBattlePositionAt(from.player, from.area, from.index);
-        from.faceUp = (u16)func_ov002_021c97ac(from.player, from.area, from.index);
+        from.faceUp = (u16)Ov002_IsCardVisible(from.player, from.area, from.index);
         to.player = (u16)targetPlayer;
         to.area = (u16)targetArea;
         to.index = (u16)targetIndex;
@@ -118,11 +117,12 @@ void Ov002_CommandMoveCopy(void) {
             if (flags & 0x80) {
                 placement = 0x80;
             }
-            Ov002_PlaceCardAt(to.player, to.area, placement, &data_ov002_022cf088);
+            Ov002_PlaceCardAt(to.player, to.area, placement, &gOv002_MovingCard);
         }
         to.battlePosition = (u16)Ov002_GetBattlePositionAt(to.player, to.area, to.index);
-        to.faceUp = (u16)func_ov002_021c97ac(to.player, to.area, to.index);
-        Ov002_StartScreenCommand(0x18, (u16)COPY(COMMAND_QUEUE.card), *(u16 *)&from, *(u16 *)&to);
+        to.faceUp = (u16)Ov002_IsCardVisible(to.player, to.area, to.index);
+        Ov002_StartScreenCommand(SCREEN_MOVE_CARD, (u16)COPY(COMMAND_QUEUE.card), *(u16 *)&from,
+                *(u16 *)&to);
         COMMAND_QUEUE.step++;
         break;
     case 2:

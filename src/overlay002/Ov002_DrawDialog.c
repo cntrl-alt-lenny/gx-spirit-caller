@@ -9,10 +9,10 @@ typedef struct { int x, y; } Point;
 typedef struct { u32 attr; u16 tile, pad; } Sprite;
 typedef struct { char pad[4]; unsigned lo:3; unsigned b2:2; } Glob;
 extern Glob gSave;
-extern struct { unsigned short key:13; unsigned short rest:3; u16 pad; } data_ov002_022d0250[];
-extern Ov002SmallCardCache data_ov002_022d1014;
-extern char data_ov002_022d0f98[];
-extern struct { int f0, f4; } data_ov002_022d100c;
+extern struct { unsigned short key:13; unsigned short rest:3; u16 pad; } gOv002_DuelCardRecords[];
+extern Ov002SmallCardCache gOv002_SmallCardCache;
+extern char gOv002_BoardOamManager[];
+extern struct { int f0, f4; } gOv002_CardRotationAffines;
 extern int Ov002_GetRemainingRitualLevel(void);
 extern unsigned short Ov002_GetSecondReplyValue(void);
 extern int Ov002_AcquireSmallCardTiles(Ov002SmallCardCache *cache, int cardId);
@@ -84,8 +84,8 @@ void Ov002_DrawDialog(Ov002Dialog *dialog) {
         {
             u16 flag = dialog->bits >> 16;
             {
-                u32 t = (u32)Ov002_AcquireSmallCardTiles(&data_ov002_022d1014,
-                        data_ov002_022d0250[(u16)dialog->bits].key) >> 7;
+                u32 t = (u32)Ov002_AcquireSmallCardTiles(&gOv002_SmallCardCache,
+                        gOv002_DuelCardRecords[(u16)dialog->bits].key) >> 7;
                 coords.sprite.attr = 0x80002400;
                 coords.sprite.tile = t;
             }
@@ -109,7 +109,7 @@ void Ov002_DrawDialog(Ov002Dialog *dialog) {
             j = frame(&dialog->buttons[0]);
             x = coords.p.x - 16 + j;
             pos(&coords.sprite, x, y);
-            NNS_G2dEntryOamManagerOam(data_ov002_022d0f98, &coords.sprite, 1);
+            NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &coords.sprite, 1);
             {
                 Point t;
                 int y, x, enabled;
@@ -130,13 +130,13 @@ void Ov002_DrawDialog(Ov002Dialog *dialog) {
             j = frame(&dialog->buttons[1]);
             x = coords.p.x - 16 + j;
             pos(&coords.sprite, x, y);
-            coords.sprite.attr = ((u32)data_ov002_022d100c.f4 << 25) | (0x100 |
+            coords.sprite.attr = ((u32)gOv002_CardRotationAffines.f4 << 25) | (0x100 |
                     (coords.sprite.attr & 0xc1fffcff));
             if (flag == 0) {
-                tile(&coords.sprite, (u32)Ov002_AcquireSmallCardTiles(&data_ov002_022d1014, 0) >>
+                tile(&coords.sprite, (u32)Ov002_AcquireSmallCardTiles(&gOv002_SmallCardCache, 0) >>
                         7);
             }
-            NNS_G2dEntryOamManagerOam(data_ov002_022d0f98, &coords.sprite, 1);
+            NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &coords.sprite, 1);
         }
         break;
     case PROMPT_OPTIONS: {
@@ -150,21 +150,21 @@ void Ov002_DrawDialog(Ov002Dialog *dialog) {
         x = spacing * dialog->index + 32;
         y = Ov002_GetDialogTop(dialog) + (dialog->row << 3);
         set(&sprite, x, y, 0x19b);
-        NNS_G2dEntryOamManagerOam(data_ov002_022d0f98, &sprite, 1);
+        NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &sprite, 1);
         y = Ov002_GetDialogTop(dialog) + (dialog->row << 3);
         pos(&sprite, x + 32, y);
         tile(&sprite, 0x19f);
-        NNS_G2dEntryOamManagerOam(data_ov002_022d0f98, &sprite, 1);
+        NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &sprite, 1);
         for (i = dialog->index + 1; i < dialog->count; i++) {
             optionX = i * spacing + 32;
             y = Ov002_GetDialogTop(dialog) + (dialog->row << 3);
             pos(&sprite, optionX, y);
             tile(&sprite, 0x193);
-            NNS_G2dEntryOamManagerOam(data_ov002_022d0f98, &sprite, 1);
+            NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &sprite, 1);
             y = Ov002_GetDialogTop(dialog) + (dialog->row << 3);
             pos(&sprite, optionX + 32, y);
             tile(&sprite, 0x197);
-            NNS_G2dEntryOamManagerOam(data_ov002_022d0f98, &sprite, 1);
+            NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &sprite, 1);
         }
         {
             int k, optionX;
@@ -173,11 +173,11 @@ void Ov002_DrawDialog(Ov002Dialog *dialog) {
                 y = Ov002_GetDialogTop(dialog) + (dialog->row << 3);
                 pos(&sprite, optionX, y);
                 tile(&sprite, 0x193);
-                NNS_G2dEntryOamManagerOam(data_ov002_022d0f98, &sprite, 1);
+                NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &sprite, 1);
                 y = Ov002_GetDialogTop(dialog) + (dialog->row << 3);
                 pos(&sprite, optionX + 32, y);
                 tile(&sprite, 0x197);
-                NNS_G2dEntryOamManagerOam(data_ov002_022d0f98, &sprite, 1);
+                NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &sprite, 1);
             }
         }
         break;

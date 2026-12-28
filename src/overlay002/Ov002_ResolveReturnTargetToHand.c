@@ -1,9 +1,9 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_EffectStillFitsSlot(void *effect, int player, int slot);
-extern int Ov002_ReturnSlotToHand(void *, int, int);
+extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
+extern int Ov002_ReturnSlotToHand(Ov002Effect *effect, int player, int slot);
 
-int Ov002_ResolveReturnTargetToHand(Ov002Effect *effect, int unusedPrevious) {
+int Ov002_ResolveReturnTargetToHand(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     int packed;
     int player;
     int slot;

@@ -8,14 +8,14 @@ extern int Card_GetAttack(int id);
 extern int Card_IsDestinyHero(int id);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_CountFaceUpMonstersOfType(int player, int attr);
-extern int Ov002_CountMonstersByPosition(unsigned side, unsigned id);
-extern int func_ov002_021be2a4(int a0, int a1, int a2);
+extern int Ov002_CountMonstersByPosition(u32 side, u32 id);
+extern int Ov002_CanAttack(int player, int slot, int mode);
 extern int Ov002_CountMonstersInGrave(int player);
 extern int Ov002_GetSlotAttack(int a, int b);
 extern int Ov002_GetSlotDefense(int a, int b);
 extern int Ov002_GetSlotBaseDefense(int a, int b);
-extern int Ov002_EffectFitsSlot(int effect, int player, int slot);
-extern int func_ov002_0227d18c(int id);
+extern int Ov002_EffectFitsSlot(Ov002Effect *effect, int player, int slot);
+extern int Ov002_AiIsGraveBenefitCard(int id);
 extern int Ov002_AiCanPayDiscard(Ov002Effect *effect, Ov002Effect *previous);
 
 static inline int positive(int value) { return value < 0 ? 0 : value; }
@@ -65,7 +65,7 @@ int Ov002_AiTestDamageStepReply(Ov002Effect *effect, Ov002Effect *previous) {
             break;
         case BARK_OF_DARK_RULER:
             attackChange = -DUEL.players[owner & 1].lifePoints;
-            if (func_ov002_0227d18c(DUEL.players[target & 1].slots[targetSlot].card.id)) {
+            if (Ov002_AiIsGraveBenefitCard(DUEL.players[target & 1].slots[targetSlot].card.id)) {
                 return 0;
             }
             if (DUEL.players[target & 1].slots[targetSlot].battlePosition) {
@@ -105,9 +105,9 @@ int Ov002_AiTestDamageStepReply(Ov002Effect *effect, Ov002Effect *previous) {
                 if (side == owner) {
                     int count = 0;
                     if (!DUEL.players[side & 1].slots[slot].battlePosition &&
-                            Ov002_EffectFitsSlot((int)effect, side, slot)) {
+                            Ov002_EffectFitsSlot(effect, side, slot)) {
                         for (i = 0; i <= LAST_MONSTER_SLOT; i++) {
-                            if (Ov002_EffectFitsSlot((int)effect, owner, i) && !DUEL.players[owner &
+                            if (Ov002_EffectFitsSlot(effect, owner, i) && !DUEL.players[owner &
                                     1].slots[i].battlePosition) {
                                 count += 1 + (DUEL.players[owner &
                                         1].slots[i].card.id == CYBER_TWIN_DRAGON);
@@ -119,7 +119,7 @@ int Ov002_AiTestDamageStepReply(Ov002Effect *effect, Ov002Effect *previous) {
                     }
                 } else {
                     if (!DUEL.players[target & 1].slots[targetSlot].battlePosition &&
-                            Ov002_EffectFitsSlot((int)effect, side, slot)) {
+                            Ov002_EffectFitsSlot(effect, side, slot)) {
                         int a = Ov002_GetSlotAttack(target, targetSlot);
                         int b = Ov002_GetSlotAttack(side, slot);
                         if (a * 2 - b >= DUEL.players[(1 - owner) & 1].lifePoints) {
@@ -138,7 +138,7 @@ int Ov002_AiTestDamageStepReply(Ov002Effect *effect, Ov002Effect *previous) {
             break;
         case COVERING_FIRE:
             for (i = 0; i <= LAST_MONSTER_SLOT; i++) {
-                if (Ov002_EffectFitsSlot((int)effect, owner, i)) {
+                if (Ov002_EffectFitsSlot(effect, owner, i)) {
                     int a = Ov002_GetSlotAttack(owner, i);
                     attackChange = a > attackChange ? a : attackChange;
                 }
@@ -163,7 +163,7 @@ int Ov002_AiTestDamageStepReply(Ov002Effect *effect, Ov002Effect *previous) {
         if (direct) {
             int count = 0;
             for (i = 0; i <= LAST_MONSTER_SLOT; i++) {
-                count += func_ov002_021be2a4(side, i, 1);
+                count += Ov002_CanAttack(side, i, 1);
             }
             if (count > 1) {
                 switch (effect->id) {

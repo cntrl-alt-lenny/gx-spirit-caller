@@ -16,7 +16,7 @@ void *Ov004_LoadFile(const char *path, u32 *outSize, int align) {
     Ov004_TakeFromPool(gOv004_Files->pool);
     FS_InitFile(&file);
     if (!FS_OpenFile(&file, path)) {
-        func_02093bfc();
+        OS_HaltForever();
     }
     size = file.bottom - file.top;
     if (outSize) {

@@ -1,34 +1,29 @@
+/* WM_SetDCFData: sends data to a MAC address, over an access point. */
+#include "game/wireless_library.h"
 #include <nitro/os_cache.h>
 #include <nitro/wm.h>
 
-typedef struct {
-    int field_0;
-    char *field_4;
-} Context;
-
-extern void WMi_SetCallbackTable(int index, int callback);
 extern void func_02094688(const void *src, void *dst, unsigned int size);
-extern int WMi_SendCommand(int command, unsigned short count, int arg2, int arg3, int unused4, ...);
 
-int WM_SetDCFData(int callback, const void *a1, void *data, unsigned int size) {
-    Context *ctx = WMi_GetSystemWork();
+int WM_SetDCFData(WmCallback callback, const void *mac, void *data, unsigned int size) {
+    WmWork *work = WMi_GetSystemWork();
     int result;
-    int words[2];
+    int macWords[2];
 
-    result = WMi_CheckStateEx(1, 11);
+    result = WMi_CheckStateEx(1, WM_STATE_CHILD_DCF);
     if (result != 0) {
         return result;
     }
-    DC_InvalidateRange(ctx->field_4 + 0x10, 4);
-    if (*(int *)(ctx->field_4 + 0x10) == 0) {
-        return 3;
+    DC_InvalidateRange(&work->status->dcfStarted, sizeof(work->status->dcfStarted));
+    if (work->status->dcfStarted == 0) {
+        return WM_ERRCODE_ILLEGAL_STATE;
     }
-    if (size > 0x5e4) {
-        return 6;
+    if (size > WM_DCF_DATA_MAX) {
+        return WM_ERRCODE_INVALID_PARAM;
     }
     DC_StoreRange(data, size);
-    WMi_SetCallbackTable(0x12, callback);
-    func_02094688(a1, words, 6);
-    result = WMi_SendCommand(0x12, 4, words[0], words[1], (int)data, size);
-    return result == 0 ? 2 : result;
+    WMi_SetCallbackTable(WM_COMMAND_SET_DCF_DATA, (int)callback);
+    func_02094688(mac, macWords, 6);
+    result = WMi_SendCommand(WM_COMMAND_SET_DCF_DATA, 4, macWords[0], macWords[1], data, size);
+    return result == 0 ? WM_ERRCODE_OPERATING : result;
 }

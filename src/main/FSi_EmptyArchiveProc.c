@@ -1,1 +1,3 @@
-int FSi_EmptyArchiveProc(void *unused0, int unused1) { return 4; }
+#include "game/file_system.h"
+
+int FSi_EmptyArchiveProc(FsFile *file, int command) { return 4; }

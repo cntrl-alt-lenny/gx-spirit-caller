@@ -1,36 +1,27 @@
-/* The request gives the number of digits at +2. In the output the same offset
- * holds the power of ten of the last digit after conversion to characters. */
-typedef struct {
-    unsigned char unk00;
-    short requestedDigits;
-} DigitRequest;
-
-typedef struct {
-    unsigned char negative, unk01;
-    short power10;
-    unsigned char used, digitBytes[32];
-} BaseTen;
+/* A double as `requestedDigits` decimal characters, at most 32. `out->power10` is the power of ten
+ * of the last one. Infinity and NaN stay as __num2dec_internal leaves them. */
+#include "game/base_ten.h"
 
 extern void __num2dec_internal(BaseTen *out, double value);
-extern void __rounddec(BaseTen *, int count);
+extern void __rounddec(BaseTen *number, int count);
 
-void __num2dec(const DigitRequest *fmt, double value, BaseTen *p) {
-    int count = fmt->requestedDigits;
+void __num2dec(const DigitRequest *request, double value, BaseTen *out) {
+    int count = request->requestedDigits;
     int i;
 
-    __num2dec_internal(p, value);
-    if (p->digitBytes[0] > 9) {
+    __num2dec_internal(out, value);
+    if (out->digitBytes[0] > 9) {
         return;
     }
-    if (count > 32) {
-        count = 32;
+    if (count > BASE_TEN_DIGITS) {
+        count = BASE_TEN_DIGITS;
     }
-    __rounddec(p, count);
-    while (p->used < count) {
-        p->digitBytes[p->used++] = 0;
+    __rounddec(out, count);
+    while (out->used < count) {
+        out->digitBytes[out->used++] = 0;
     }
-    p->power10 -= p->used - 1;
-    for (i = 0; i < p->used; i++) {
-        p->digitBytes[i] += 0x30;
+    out->power10 -= out->used - 1;
+    for (i = 0; i < out->used; i++) {
+        out->digitBytes[i] += '0';
     }
 }

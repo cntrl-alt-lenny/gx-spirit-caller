@@ -3,7 +3,7 @@
 typedef long long s64;
 typedef unsigned long long u64;
 /* These wrappers leave the hardware division result in r0 and r0/r1. */
-extern int func_0208bfa8(int numerator, int denominator);
+extern int Fx_Divide(int numerator, int denominator);
 extern s64 FX_GetDivResultFx64c(void);
 extern s64 _ll_sdiv(s64 numerator, s64 denominator);
 
@@ -14,7 +14,7 @@ void G3i_PerspectiveW_(int a, int b, int aspect, int nearz, int farz, int scale,
     int *port;
     int nf;
 
-    cot = func_0208bfa8(b, a);
+    cot = Fx_Divide(b, a);
     if (scale != 0x1000) {
         cot = (cot * scale) / 0x1000;
     }

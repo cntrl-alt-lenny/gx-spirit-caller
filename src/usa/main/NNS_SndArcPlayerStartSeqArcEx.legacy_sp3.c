@@ -1,32 +1,37 @@
-extern void *NNS_SndArcGetSeqArcInfo(void *idx);
-extern void *NNS_SndArcGetFileAddress(void *idx);
-extern void *NNSi_SndSeqArcGetSeqInfo(void *result2, void *f);
-extern int StartSeqArc(void *a, int idx, int c, int id, void *result3, void *result2, void *e,
-    void *f);
+#include <nnsys/snd_arc.h>
 
-int NNS_SndArcPlayerStartSeqArcEx(void *a, int b, int c, int d, void *e, void *f) {
-    void *r1, *result2, *result3;
+#include "game/library_objects.h"
 
-    r1 = NNS_SndArcGetSeqArcInfo(e);
-    if (r1 == 0) {
+extern void *NNS_SndArcGetSeqArcInfo(int idx); /* starts with the file number */
+extern void *NNSi_SndSeqArcGetSeqInfo(void *seqArc, int index); /* a SndSeqArcSeqInfo, or 0 */
+extern int StartSeqArc(SndHandle *handle, int playerGroup, int bankNo, int priority,
+    SndSeqArcSeqInfo *info, SndSeqFile *seqArc, int seqArcNo, int index);
+
+/* Like NNS_SndArcPlayerStartSeqArc; a negative player group, bank or priority takes the
+ * sequence's own. */
+int NNS_SndArcPlayerStartSeqArcEx(SndHandle *handle, int playerGroup, int bankNo, int priority,
+    int seqArcNo, int index) {
+    unsigned int *arcInfo = NNS_SndArcGetSeqArcInfo(seqArcNo);
+
+    if (arcInfo == 0) {
         return 0;
     }
-    result2 = NNS_SndArcGetFileAddress(*(void **)r1);
-    if (result2 == 0) {
+    void *seqArc = (void *)NNS_SndArcGetFileAddress(*arcInfo);
+    if (seqArc == 0) {
         return 0;
     }
-    result3 = NNSi_SndSeqArcGetSeqInfo(result2, f);
-    if (result3 == 0) {
+    SndSeqArcSeqInfo *info = NNSi_SndSeqArcGetSeqInfo(seqArc, index);
+    if (info == 0) {
         return 0;
     }
-    if (d < 0) {
-        d = *((unsigned char *)result3 + 8);
+    if (priority < 0) {
+        priority = info->playerPriority;
     }
-    if (c < 0) {
-        c = *(unsigned short *)((char *)result3 + 4);
+    if (bankNo < 0) {
+        bankNo = info->bankNo;
     }
-    if (b < 0) {
-        b = *((unsigned char *)result3 + 9);
+    if (playerGroup < 0) {
+        playerGroup = info->playerNo;
     }
-    return StartSeqArc(a, b, c, d, result3, result2, e, f);
+    return StartSeqArc(handle, playerGroup, bankNo, priority, info, seqArc, seqArcNo, index);
 }

@@ -1,14 +1,16 @@
+#include <nitro/gx_load.h>
 #include <nitro/mi.h>
 
-typedef unsigned int u32;
+#define PLTT_OBJ 0x05000200 /* the main engine's sprite palette */
 
 extern int gGxDmaChannel;
 
-void GX_LoadOBJPltt(void *src, int offset, u32 size) {
-    int handle = gGxDmaChannel;
-    if (handle != -1 && size > 0x1c) {
-        MI_DmaCopy16(handle, src, (void *)(offset + 0x05000200), size);
+void GX_LoadOBJPltt(const void *src, unsigned int offset, unsigned int size) {
+    int channel = gGxDmaChannel;
+
+    if (channel != -1 && size > 0x1c) {
+        MI_DmaCopy16(channel, src, (void *)(offset + PLTT_OBJ), size);
     } else {
-        MIi_CpuCopy16(src, (void *)(offset + 0x05000200), size);
+        MIi_CpuCopy16(src, (void *)(offset + PLTT_OBJ), size);
     }
 }

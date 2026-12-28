@@ -26,7 +26,7 @@ enum {
     SCROLL_AREAS
 };
 
-typedef struct {
+typedef struct ScrollBar {
     int horizontal;
     int value;                      /* the first row on the screen */
     int max;
@@ -64,7 +64,7 @@ typedef struct {
     int unk18;
 } TreeItem;                         /* 0x1c bytes */
 
-typedef struct {
+typedef struct TreeFile {
     char tag[4];                    /* "ITTM" */
     int count;
     int size;
@@ -73,7 +73,7 @@ typedef struct {
 } TreeFile;
 
 enum { ITEM_SHOWN = 1, ITEM_OPEN = 2, ITEM_NEW = 4 };       /* states of an item */
-typedef struct {
+typedef struct Tree {
     void *file;                     /* 0 when the tree was not loaded from a file */
     TreeFile *header;
     TreeItem *items;
@@ -84,7 +84,7 @@ typedef struct {
 } Tree;                             /* 0x1c bytes */
 
 /* A place among the children of an item. */
-typedef struct {
+typedef struct ChildCursor {
     TreeItem *first;
     TreeItem *next;                 /* the first one again behind the last */
     int unk8;                       /* not used */
@@ -94,7 +94,7 @@ typedef struct {
 enum { LIST_STILL, LIST_GOES_UP, LIST_GOES_DOWN };
 
 /* An item that the list shows, at any place; id 0 is behind the last one. */
-typedef struct {
+typedef struct ListRow {
     char *text;
     int id;
     short drawnY;                   /* in the picture of 256 lines, -1 if it is not there */
@@ -118,7 +118,7 @@ typedef struct {
     char pad0c[0x54];
 } ListIcon;                         /* 0x60 bytes */
 
-typedef struct {
+typedef struct TreeList {
     Tree *tree;
     int unk04, unk08;
     ScrollBarArea window;           /* 0x0c: pixels */
@@ -148,7 +148,7 @@ typedef struct {
     u16 unk5e;
     ListRow *rows;                  /* 0x60 */
     void (*onTouch)(int id, ScrollBarArea *row);
-    int (*onScrolled)(void);        /* after a scroll by one row */
+    struct SoundEntry *(*onScrolled)(void);        /* after a scroll by one row */
     /* The text of an item, and its icons: numbers in iconCells or NO_ICON. */
     char *(*getRow)(int id, int *icon1, int *icon2);
 } TreeList;                         /* 0x70 bytes */
@@ -195,7 +195,8 @@ extern int Ov005_FindItemRow(TreeList *list, int id);   /* of all rows; -1 if it
 extern void Ov005_ScrollTreeListUp(TreeList *list, int time);
 extern void Ov005_ScrollTreeListDown(TreeList *list, int time);
 extern void Ov005_SetTouchCallback(TreeList *list, void (*onTouch)(int id, ScrollBarArea *row));
-extern void Ov005_SetScrollCallback(TreeList *list, int (*onScrolled)(void));
+struct SoundEntry;
+extern void Ov005_SetScrollCallback(TreeList *list, struct SoundEntry *(*onScrolled)(void));
 extern void Ov005_SetTreeListIcons(TreeList *list, int iconsPerRow, void **iconCells,
     void *animationBank, void *cellBank);
 
@@ -203,7 +204,7 @@ extern void Ov005_SetTreeListIcons(TreeList *list, int iconsPerRow, void **iconC
 typedef enum {                      /* what it asks for */
     KEYBOARD_NAME,
     KEYBOARD_DECK,                  /* the name of a deck */
-    KEYBOARD_RECIPE,
+    KEYBOARD_RECIPE,                
     KEYBOARD_FIRST_NAME,            /* from here on the player cannot go back */
     KEYBOARD_CONFIRMED_NAME         /* asks "Is this OK?" at the end */
 } KeyboardKind;

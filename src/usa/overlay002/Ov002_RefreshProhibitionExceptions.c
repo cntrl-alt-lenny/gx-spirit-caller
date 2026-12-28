@@ -2,7 +2,7 @@
 #include "game/card_ids.h"
 
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern int Ov002_SlotMatchesCardId(int, int, int);
+extern int Ov002_SlotMatchesCardId(int a, int b, int c);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
         unsigned short value);
 extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);

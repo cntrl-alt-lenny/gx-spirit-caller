@@ -1,22 +1,24 @@
 #include <nitro/os_sync.h>
+#include "../game/dwc_http.h"
 
-extern int data_0219d90c;
-extern void DwcHttp_RunRequestThread(char *self);
+/* A copy of params.otherServer; no code of the main program seen here reads it. */
+extern int gDwcHttpUsesOtherServer;
 
-void DwcHttp_StartRequestThread(void *self, int a1) {
-    *(int *)((char *)self + 0x1c0c) = 0;
-    OS_InitMutex((char *)self + 0x1bf4);
-    OS_InitMutex((char *)self + 0x1a14);
-    if (*(int *)((char *)self + 0x1018) == 1) {
-        data_0219d90c = 1;
+void DwcHttp_StartRequestThread(DwcHttp *http, int priority) {
+    http->stop = 0;
+    OS_InitMutex(&http->stopMutex);
+    OS_InitMutex(&http->lengthMutex);
+    if (http->params.otherServer == 1) {
+        gDwcHttpUsesOtherServer = 1;
     } else {
-        data_0219d90c = 0;
+        gDwcHttpUsesOtherServer = 0;
     }
-    if (*(int *)((char *)self + 0x1ba0) != 0) {
-        if (OS_IsThreadTerminated((char *)self + 0x1b34) == 0) {
+    if (http->thread.id != 0) {
+        if (OS_IsThreadTerminated(&http->thread) == 0) {
             return;
         }
     }
-    OS_CreateThread((char *)self + 0x1b34, DwcHttp_RunRequestThread, self, (char *)self + 0x1000, 0x1000, a1);
-    OS_WakeupThreadDirect((void *)((unsigned int)self + 0x1b34));
+    OS_CreateThread(&http->thread, DwcHttp_RunRequestThread, http,
+                    http->threadStack + DWC_THREAD_STACK_SIZE, DWC_THREAD_STACK_SIZE, priority);
+    OS_WakeupThreadDirect(&http->thread);
 }

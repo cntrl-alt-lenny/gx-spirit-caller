@@ -18,13 +18,13 @@ typedef struct {
     short *ticks[3];             /* Negative terminator, one list per strength. */
 } Ov002AttackAnimation;           /* 0x18 */
 
-typedef struct {
+typedef struct Ov002EffectPoint {
     int x, y, z;
 } Ov002EffectPoint;
 
 /* InitDuelEffects clears 0xd74 bytes. StartDuelEffect sets the mode and argument
  * and resets the step and frame before UpdateDuelEffects starts polling. */
-typedef struct {
+typedef struct Ov002Animation {
     void *main, *sub, *cutIn, *supports;
     int tick;
     Ov002Picture entries[46], stats[10], battle[2], effects[6], preview[3], extra[2];
@@ -53,7 +53,7 @@ typedef struct {
     int taskIndex, effect[2], strength[2], sound[2];
 } Ov002Animation;
 
-extern Ov002SpriteEffect data_ov002_022d28fc[];
-extern Ov002AttackAnimation data_ov002_022cce28[];
+extern Ov002SpriteEffect gOv002_SpriteEffects[];
+extern Ov002AttackAnimation gOv002_AttackAnimations[];
 
 #endif /* GAME_OV002_ANIMATION_H_ */

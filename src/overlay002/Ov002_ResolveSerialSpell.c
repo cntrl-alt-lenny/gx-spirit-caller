@@ -14,7 +14,7 @@
  * post-bl, AND (b) helper takes both args (dst, src). The
  * combination forces r2 for the u16 temp and r1 for the LIT load.
  */
-extern int Ov002_ResolveEffect(unsigned short *effect, unsigned short *previous);
+extern int Ov002_ResolveEffect(void *effect, void *previous);
 
 int Ov002_ResolveSerialSpell(unsigned short *dst, unsigned short *src) {
     int r;

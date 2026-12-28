@@ -5,8 +5,8 @@
         .text
         .extern OS_DisableIrq
         .extern OS_RestoreIrq
-        .extern data_021a83d8
-        .extern data_021a83e0
+        .extern gPmSleepCallbackList
+        .extern gPmWakeCallbackList
         .extern OS_DisableIrqMask
         .extern OS_SetIrqMask
         .extern OS_SpinWait
@@ -16,10 +16,10 @@
         .extern PMi_SetLCDPower
         .extern PM_GetBackLight
         .extern PM_ForceToPowerOff
-        .extern func_0209af48
-        .extern func_0209b014
+        .extern Pm_SetBacklight
+        .extern Pm_SetLed
         .extern PMi_SendSleepStart
-        .extern func_020a5f8c
+        .extern Cartridge_CheckIdentity
         .global PM_GoSleepMode
         .arm
 PM_GoSleepMode:
@@ -58,7 +58,7 @@ PM_GoSleepMode:
 .L_170:
     ands r0, sl, #0x10
     beq .L_184
-    bl func_020a5f8c
+    bl Cartridge_CheckIdentity
     cmp r0, #0x0
     biceq sl, sl, #0x10
 .L_184:
@@ -73,7 +73,7 @@ PM_GoSleepMode:
     bl PM_GetBackLight
     mov r0, #0x2
     mov r1, #0x0
-    bl func_0209af48
+    bl Pm_SetBacklight
     ldr r2, _LIT5
     ldr r0, [r2]
     str r0, [sp, #0x14]
@@ -144,7 +144,7 @@ PM_GoSleepMode:
     b .L_2b8
 .L_2b0:
     mov r0, #0x1
-    bl func_0209b014
+    bl Pm_SetLed
 .L_2b8:
     mov r1, #0x4000000
     ldr r0, _LIT4
@@ -169,7 +169,7 @@ PM_GoSleepMode:
     add sp, sp, #0x1c
     ldmia sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
     bx lr
-_LIT0: .word data_021a83d8
+_LIT0: .word gPmSleepCallbackList
 _LIT1: .word 0x04000208
 _LIT2: .word 0x003fffff
 _LIT3: .word 0x027ffc40
@@ -177,4 +177,4 @@ _LIT4: .word 0x04001000
 _LIT5: .word 0x027ffc3c
 _LIT6: .word 0x00996a00
 _LIT7: .word 0x04000214
-_LIT8: .word data_021a83e0
+_LIT8: .word gPmWakeCallbackList

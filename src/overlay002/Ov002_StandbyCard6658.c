@@ -3,8 +3,8 @@
 #include "game/ov002_chain.h"
 
 extern int Ov002_GetCurrentTurnEffectValue(int player, int slot, int effectId);
-extern void Ov002_QueueUpdateEffectNodeToClear(int, int, int, int);
-extern int Ov002_TryTriggerEffect(unsigned int trigger, int copy, int value);
+extern void Ov002_QueueUpdateEffectNodeToClear(int player, int slot, int effectId, int value);
+extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 
 int Ov002_StandbyCard6658(int turnPlayer) {
     int savedValue = Ov002_GetCurrentTurnEffectValue(turnPlayer, PLAYER_EFFECTS, 0x1a02);

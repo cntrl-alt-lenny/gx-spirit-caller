@@ -1,25 +1,19 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_effect_steps.h"
 
-struct Self0220c0b8 {
-    unsigned short id;
-    unsigned short side : 1;
-    unsigned short rest : 15;
-};
+extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
 
-extern int Ov002_CanRemoveFromGrave(int arg0, int arg1);
-extern int Ov002_CountListableCards(int player, int card, int filter);
+/* The filter given to the list here is a hand index: one of the hand cards must have something to
+ * list. */
+int Ov002_CanActivateAncientGearFactory(Ov002Effect *effect) {
+    int handIndex;
 
-int Ov002_CanActivateAncientGearFactory(struct Self0220c0b8 *self) {
-    int i;
-    if (Ov002_CanRemoveFromGrave(self->side, self->side) == 0)
+    if (Ov002_CanRemoveFromGrave(effect->player, effect->player) == 0) {
         return 0;
-    i = 0;
-    if (i < data_ov002_022cf16c.players[self->side & 1].handCount) {
-        do {
-            if (Ov002_CountListableCards(self->side, self->id, i) != 0)
-                return 1;
-            i++;
-        } while (i < data_ov002_022cf16c.players[self->side & 1].handCount);
+    }
+    for (handIndex = 0; handIndex < DUEL.players[effect->player & 1].handCount; handIndex++) {
+        if (Ov002_CountListableCards(effect->player, effect->id, handIndex) != 0) {
+            return 1;
+        }
     }
     return 0;
 }

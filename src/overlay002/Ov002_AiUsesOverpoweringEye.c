@@ -1,7 +1,7 @@
 #include "game/ov002_ai.h"
 
 extern int Ov002_CanStillEnterBattlePhase(int player);
-extern int Ov002_CountMonsters(int notb0);
+extern int Ov002_CountMonsters(int player);
 extern int Ov002_AiGetBestMonsterStat(int viewer, int player, int skipSlot, int useAttack,
         int useDefence);
 

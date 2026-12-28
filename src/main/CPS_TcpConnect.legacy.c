@@ -1,37 +1,21 @@
-/* CPS_TcpConnect: guard on gOsThreadInfo's f_a4 object; dispatch to one of
- * two handlers based on its field_9 flag byte, tail-calling either and
- * returning its result. p==0 returns 1. */
+/* Connects the running thread's socket. Returns 0 on success, nonzero on failure. */
+#include "game/cps.h"
 
-typedef struct {
-    unsigned char _pad_00[0x9];
-    unsigned char field_9;
-} Obj_02070d34_t;
-
-typedef struct {
-    unsigned char _pad_00[0xa4];
-    Obj_02070d34_t *f_a4;
-} Intermediate_02070d34_t;
-
-typedef struct {
-    unsigned char _pad_00[4];
-    Intermediate_02070d34_t *ptr_4;
-} Data_021a63d0_02070d34_t;
-
-extern Data_021a63d0_02070d34_t gOsThreadInfo;
-extern int CPSi_SslConnect(Obj_02070d34_t *connection);
-extern int CPSi_TcpConnectRaw(Obj_02070d34_t *self);
+extern int CPSi_SslConnect(CpsSocket *socket);
+extern int CPSi_TcpConnectRaw(CpsSocket *socket);
 
 int CPS_TcpConnect(void) {
-    Obj_02070d34_t *p = gOsThreadInfo.ptr_4->f_a4;
-    if (p == 0) {
+    CpsSocket *socket = gOsThreadInfo.current->socket;
+
+    if (socket == NULL) {
         goto ret1;
     }
-    if (p->field_9 == 0) {
-        goto call2;
+    if (socket->useSsl == 0) {
+        goto raw;
     }
-    return CPSi_SslConnect(p);
-call2:
-    return CPSi_TcpConnectRaw(p);
+    return CPSi_SslConnect(socket);
+raw:
+    return CPSi_TcpConnectRaw(socket);
 ret1:
     return 1;
 }

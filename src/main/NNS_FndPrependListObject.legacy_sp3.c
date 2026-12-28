@@ -1,23 +1,19 @@
-extern void SetFirstObject(char *list, char *object);
+#include "game/library_objects.h"
 
-void NNS_FndPrependListObject(char *r0, char *r1) {
-    unsigned short off;
-    char *oldHead;
+extern void SetFirstObject(FndList *list, void *object);
 
-    if (*(int *)r0 == 0) {
-        SetFirstObject(r0, r1);
+void NNS_FndPrependListObject(FndList *list, void *object) {
+    if (list->head == 0) {
+        SetFirstObject(list, object);
         return;
     }
+    {
+        FndLink *link = FND_LINK(list, object);
 
-    off = *(unsigned short *)(r0 + 0xa);
-    *(int *)(r1 + off) = 0;
-    *(int *)(r1 + off + 4) = *(int *)r0;
-
-    off = *(unsigned short *)(r0 + 0xa);
-    oldHead = *(char **)r0;
-    *(int *)(oldHead + off) = (int)r1;
-
-    *(int *)r0 = (int)r1;
-
-    *(unsigned short *)(r0 + 0x8) += 1;
+        link->prev = 0;
+        link->next = list->head;
+    }
+    FND_LINK(list, list->head)->prev = object;
+    list->head = object;
+    list->count++;
 }

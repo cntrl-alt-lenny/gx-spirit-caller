@@ -1,28 +1,16 @@
 #include <nitro/fs_inner.h>
+#include "game/file_system.h"
 
-typedef struct {
-    int a;
-    int b;
-} Pair;
-
-typedef struct {
-    char pad0[8];
-    int ctx;
-    unsigned int flags;
-    char pad1[0x30 - 0x10];
-    Pair rec;
-} Self;
-
-int FS_OpenFileFast(Self *self, Pair p) {
-    if (p.a == 0) {
+int FS_OpenFileFast(FsFile *file, FsFileId id) {
+    if (id.archive == 0) {
         return 0;
     }
-    self->ctx = p.a;
-    self->rec = p;
-    if (FSi_SendCommand(self, 6) == 0) {
+    file->archive = id.archive;
+    file->arg.openById = id;
+    if (FSi_SendCommand(file, FS_COMMAND_OPEN_BY_ID) == 0) {
         return 0;
     }
-    self->flags |= 0x10;
-    self->flags &= ~0x20;
+    file->flags |= FS_FILE_IS_FILE;
+    file->flags &= ~FS_FILE_IS_DIR;
     return 1;
 }

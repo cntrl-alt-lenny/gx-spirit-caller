@@ -1,10 +1,10 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
 
-extern char data_ov002_022cf288[];
-extern int Ov002_CountMonsters(int bit0);
-extern int Ov002_CountInHand(int bit0, unsigned short);
-extern int Ov002_CountInHandAtOrAboveLevel(unsigned int bit0, unsigned int);
+extern char gOv002_Duel_PlayerFlags[];
+extern int Ov002_CountMonsters(int player);
+extern int Ov002_CountInHand(int player, int cardId);
+extern int Ov002_CountInHandAtOrAboveLevel(int player, int level);
 extern int Ov002_AiCompareBoards(int player);
 
 int Ov002_AiUsesFiendsSanctuary(Ov002Effect *effect) {
@@ -13,7 +13,7 @@ int Ov002_AiUsesFiendsSanctuary(Ov002Effect *effect) {
             return 1;
         }
     }
-    int flags = *(int *)(data_ov002_022cf288 + (effect->player & 1) * (int)sizeof(Ov002Player));
+    int flags = *(int *)(gOv002_Duel_PlayerFlags + (effect->player & 1) * (int)sizeof(Ov002Player));
 
     if ((((unsigned int)flags >> 17) & 1) == 0) {
         if (Ov002_CountInHandAtOrAboveLevel(effect->player, 5) != 0) {

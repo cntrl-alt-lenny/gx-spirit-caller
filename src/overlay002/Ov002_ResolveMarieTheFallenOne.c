@@ -1,21 +1,12 @@
-/* Ov002_ResolveMarieTheFallenOne: C-39b sibling of 0220bcdc with different tail. */
+#include "game/ov002_effect_steps.h"
 
-struct F0221ee5c_F2 { unsigned short bit0 : 1; unsigned short rest : 15; };
-struct F0221ee5c_F4 {
-    unsigned short pad6   : 6;
-    unsigned short field9 : 9;
-    unsigned short top    : 1;
-};
-struct F0221ee5c_Self {
-    unsigned short f0;
-    struct F0221ee5c_F2 f2;
-    struct F0221ee5c_F4 f4;
-};
+extern int Ov002_FindInGrave(int player, int copy);
+extern int Ov002_ResolveLifePointChanges(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 
-extern int Ov002_FindInGrave(unsigned int player, unsigned int copy);
-extern int Ov002_ResolveLifePointChanges(struct F0221ee5c_Self *effect, int arg1);
-
-int Ov002_ResolveMarieTheFallenOne(struct F0221ee5c_Self *self, int arg1) {
-    if (Ov002_FindInGrave(self->f2.bit0, self->f4.field9) < 0) return 0;
-    return Ov002_ResolveLifePointChanges(self, arg1);
+/* Only while this copy is still in the Graveyard. */
+int Ov002_ResolveMarieTheFallenOne(Ov002Effect *effect, Ov002Effect *previous) {
+    if (Ov002_FindInGrave(effect->player, effect->copy) < 0) {
+        return 0;
+    }
+    return Ov002_ResolveLifePointChanges(effect, previous);
 }

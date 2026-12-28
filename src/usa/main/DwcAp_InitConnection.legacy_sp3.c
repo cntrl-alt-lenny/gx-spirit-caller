@@ -2,97 +2,69 @@
  * blocks through the caller's functions, clears them, copies the settings and
  * starts the wireless manager. Returns 1, or 0 when that did not start. */
 #include <nitro/mi.h>
+#include "../game/dwc_session.h"
+#include "game/library_objects.h"
 
-typedef int (*AllocFn)(int block, int size);
-typedef void (*FreeFn)(int block, void *p, int size);
-
-/* The caller's settings. */
+/* Block 8: DwcNetCheckConfig of game/dwc_http.h, what DwcNetCheck_StartCheck is given. That header
+ * cannot be included beside game/dwc_session.h: both define DwcAuthConfig. The check gives the
+ * same two functions a name where the search gives them a block. */
+typedef void *(*CheckAllocFunc)(const char *name, int size);
+typedef void (*CheckFreeFunc)(const char *name, void *block, int size);
 typedef struct {
-    AllocFn alloc;
-    FreeFn free;
-    unsigned char dmaNumber;
-    unsigned char mode;
-    unsigned char unkA;
-    unsigned char unkB;
-} Settings;
-
-typedef struct {
-    AllocFn alloc;
-    FreeFn free;
-    unsigned char allocated;        /* one bit for each block */
-    unsigned char unk9;
-    unsigned char padA[12];
-    unsigned char unk16;
-    unsigned char pad17;
-} Context;
-
-typedef struct {
-    unsigned char pad0[0xd0a];
-    unsigned char dmaNumber;
-    unsigned char mode : 2;
-    unsigned char modeRest : 6;
-    unsigned char unkC : 4;
-    unsigned char unkC4 : 2;
-    unsigned char unkCRest : 2;
-    unsigned char padD[0xb];
-} Search;
-
-typedef struct {
-    AllocFn alloc;
-    FreeFn free;
+    CheckAllocFunc alloc;
+    CheckFreeFunc free;
     int unk8;
-} Callbacks;
+} CheckConfig;
 
-extern Search *data_0219d8d8;
-extern void *data_0219d8dc;         /* the wireless manager's work memory */
-extern void *data_0219d8e0;
-extern Callbacks *data_0219d8e4;
-extern Context *data_0219d8e8;
+extern DwcApWork *gDwcApSearch;
+extern void *gDwcAp_WorkBlock2;                 /* block 2: the wireless manager's work memory */
+extern DwcApSocketSettings *data_0219d8e0;
+extern CheckConfig *gDwcApCallbacks;
+extern DwcApContext *gDwcApContext;
 
-/* Hand-written assembly that takes these three arguments. */
-extern void func_0203c918(void);                    /* frees the blocks */
-extern void *func_0203ca70(int mask, int size);      /* allocates one */
-extern int DWCi_BM_GetApInfo(void *search);
+extern void DwcAp_FreeWorkBlocks(void);
+extern void *DwcAp_AllocateWorkBlock(int block, int size);
+extern int DWCi_BM_GetApInfo(void *arg);
 extern int WCM_Init(void *buffer, unsigned int size);
 
-int DwcAp_InitConnection(Settings *settings) {
-    Context *ctx;
-    Search *search;
-    Callbacks *callbacks;
+int DwcAp_InitConnection(DwcLinkSettings *settings) {
+    DwcApContext *context;
+    DwcApWork *work;
+    CheckConfig *checkConfig;
     int result;
 
-    data_0219d8e8 = (Context *)settings->alloc(1, 0x18);
-    Fill32(0, data_0219d8e8, 0x18);
-    ctx = data_0219d8e8;
-    ctx->alloc = settings->alloc;
-    ctx->free = settings->free;
-    ctx->unk9 = 1;
-    ctx->unk16 = 1;
-    ctx->allocated = 1;
+    gDwcApContext = (DwcApContext *)settings->alloc(1, sizeof(DwcApContext));
+    Fill32(0, gDwcApContext, sizeof(DwcApContext));
+    context = gDwcApContext;
+    context->alloc = settings->alloc;
+    context->free = settings->free;
+    context->unk09 = 1;
+    context->unk16 = 1;
+    context->allocated = 1;
 
-    data_0219d8d8 = func_0203ca70(0x10, 0xd18);
-    data_0219d8dc = func_0203ca70(2, 0x2300);
-    data_0219d8e0 = func_0203ca70(4, 0x58);
-    data_0219d8e4 = func_0203ca70(8, 0xc);
-    Fill32(0, data_0219d8d8, 0xd18);
-    Fill32(0, data_0219d8dc, 0x2300);
-    Fill32(0, data_0219d8e0, 0x58);
-    Fill32(0, data_0219d8e4, 0xc);
+    gDwcApSearch = DwcAp_AllocateWorkBlock(0x10, sizeof(DwcApWork));
+    gDwcAp_WorkBlock2 = DwcAp_AllocateWorkBlock(2, WCM_WORK_MIN_SIZE);
+    data_0219d8e0 = DwcAp_AllocateWorkBlock(4, sizeof(DwcApSocketSettings));
+    gDwcApCallbacks = DwcAp_AllocateWorkBlock(8, sizeof(CheckConfig));
+    Fill32(0, gDwcApSearch, sizeof(DwcApWork));
+    Fill32(0, gDwcAp_WorkBlock2, WCM_WORK_MIN_SIZE);
+    Fill32(0, data_0219d8e0, sizeof(DwcApSocketSettings));
+    Fill32(0, gDwcApCallbacks, sizeof(CheckConfig));
 
-    search = data_0219d8d8;
-    search->dmaNumber = settings->dmaNumber;
-    search->mode = settings->mode;
-    callbacks = data_0219d8e4;
-    callbacks->alloc = settings->alloc;
-    callbacks->free = settings->free;
-    callbacks->unk8 = 0;
-    search->unkC = settings->unkA;
-    search->unkC4 = settings->unkB;
-    DWCi_BM_GetApInfo(search);
+    work = gDwcApSearch;
+    work->dmaNumber = settings->dmaNumber;
+    work->mode = settings->mode;
+    checkConfig = gDwcApCallbacks;
+    checkConfig->alloc = (CheckAllocFunc)settings->alloc;
+    checkConfig->free = (CheckFreeFunc)settings->free;
+    checkConfig->unk8 = 0;
+    work->unkA = settings->unk0a;
+    work->unkB = settings->unk0b;
+    DWCi_BM_GetApInfo(work);
 
-    result = WCM_Init(data_0219d8dc, 0x2300);
+    result = WCM_Init(gDwcAp_WorkBlock2, WCM_WORK_MIN_SIZE);
     if (result == 1 || result >= 4) {
-        func_0203c918();
+        DwcAp_FreeWorkBlocks();
         return 0;
     }
     return 1;

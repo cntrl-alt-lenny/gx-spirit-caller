@@ -1,42 +1,39 @@
-extern char data_020fe8ec[];
-extern char data_020fe8f0[];
-extern int func_020aaddc(const char *s);
-extern int OS_SNPrintf(signed char *buffer, int bufsz, const signed char *format, ...);
-extern int func_020438b8(const void *src, unsigned int len, char *dst, unsigned int capacity);
-typedef struct {
-    char *data;
-    char *cur;
-    char *end;
-    int size;
-} Buffer;
-extern int func_020413b0(char *self, Buffer *buf, int extra);
-int DwcHttp_AppendFormField(char *self, const char *s, const void *src, unsigned int size) {
-    int len;
-    Buffer *buf;
+#include <nitro/os_format.h>
+#include "game/dwc_http.h"
+
+extern char gDwcHttpFirstFieldFormat[];             /* "%s=" */
+extern char gDwcHttpNextFieldFormat[];             /* "&%s=" */
+extern int func_020aaddc(const char *s); /* the length of a text */
+extern int Dwc_EncodeBase64Variant(const void *src, unsigned int size, char *dst,
+                                   unsigned int capacity);
+
+/* Appends "name=" and src in the variant of Base64 to the request. Returns 0, or 1 on failure. */
+int DwcHttp_AppendFormField(DwcHttp *http, const char *name, const void *src, unsigned int size) {
+    int encodedSize;
+    DwcHttpBuffer *buf;
     const char *format;
     int needed;
     int room;
     int n;
-    buf = (Buffer *)(self + 0x19f4);
-    format = *(int *)(self + 0x19f0) == 0 ? data_020fe8ec : data_020fe8f0;
-    ++*(int *)(self + 0x19f0);
-    len = func_020438b8(src, size, 0, 0);
-    needed = func_020aaddc(format) - 2 + func_020aaddc(s) + len;
+
+    buf = &http->request;
+    format = http->formFieldCount == 0 ? gDwcHttpFirstFieldFormat : gDwcHttpNextFieldFormat;
+    ++http->formFieldCount;
+    encodedSize = Dwc_EncodeBase64Variant(src, size, 0, 0);
+    needed = func_020aaddc(format) - 2 + func_020aaddc(name) + encodedSize;
     room = buf->end - buf->cur;
     if (needed > room) {
-        if (func_020413b0(self, buf, needed - room + 1) == 0) {
+        if (DwcHttp_GrowBuffer(http, buf, needed - room + 1) == 0) {
             return 1;
         }
         room = buf->end - buf->cur;
     }
-    n = OS_SNPrintf((signed char *)buf->cur, room, (const signed char *)format, s);
+    n = OS_SNPrintf(buf->cur, room, format, name);
     buf->cur += n;
-    if (func_020438b8(src, size, buf->cur, buf->end - buf->cur - 1) < 0) {
+    if (Dwc_EncodeBase64Variant(src, size, buf->cur, buf->end - buf->cur - 1) < 0) {
         return 1;
     }
-    buf->cur += len;
+    buf->cur += encodedSize;
     *buf->cur = 0;
     return 0;
 }
-
-

@@ -2,8 +2,8 @@
 #include "../game/ov002_summon.h"
 #include "../game/ov002_chain.h"
 
-extern int Ov002_IsTrapMonster(int, int);
-extern int func_ov002_021c22cc(int player, int index);
+extern int Ov002_IsTrapMonster(int player, int slot);
+extern int Ov002_CanSlotGoToGrave(int player, int index);
 
 int Ov002_FilterMaterialForCard6600(int player, int area, int index) {
     Ov002Slot *entry;
@@ -27,7 +27,7 @@ int Ov002_FilterMaterialForCard6600(int player, int area, int index) {
         }
     }
 
-    if (func_ov002_021c22cc(player, slot) != 0) {
+    if (Ov002_CanSlotGoToGrave(player, slot) != 0) {
         return PICK_TARGET_MASK;
     }
 

@@ -3,20 +3,10 @@
  * Variant V5, size 0x2c.
  */
 
-struct F02201a40_F2 {
-    unsigned short bit0 : 1;
-    unsigned short pad  : 5;
-    unsigned short tag6 : 6;
-    unsigned short rest : 4;
-};
+#include "../game/ov002_effect.h"
 
-struct F02201a40_Self {
-    unsigned short f0;
-    struct F02201a40_F2 f2;
-};
+extern int Ov002_CountListableCards(int player, int card, int filter);
 
-extern int Ov002_CountListableCards(unsigned int player, unsigned int card, unsigned int filter);
-
-int Ov002_CanActivateWithFiveListableCards(struct F02201a40_Self *self, int unused1) {
-    return Ov002_CountListableCards(self->f2.bit0, self->f0, 0) >= 5;
+int Ov002_CanActivateWithFiveListableCards(Ov002Effect *self, Ov002Effect *unused1) {
+    return Ov002_CountListableCards(self->player, self->id, 0) >= 5;
 }

@@ -1,40 +1,38 @@
-#include "game/ov002_areas.h"
-#include "../game/ov002_duel.h"
+#include "../game/ov002_effect_steps.h"
 
-struct SelfDE04 { u16 f0; u16 side:1; u16 rest:15; char pad[8]; u16 fc; };
-struct State { char pad[0x5b8]; int state; };
-extern struct State data_ov002_022ce1a8;
-
-extern int Ov002_CanRemoveFromGrave(int arg0, int arg1);
-extern int Ov002_CountListableCards(int player, int card, int filter);
+extern int Ov002_CanRemoveFromGrave(int player, int graveOwner);
 extern void Ov002_RequestCardListChoice(int player, int effectId, int value);
-extern void Ov002_AddListTarget(struct SelfDE04 *self, int arg1, int arg2, int arg3);
-int Ov002_ChooseSoulDemolition(struct SelfDE04 *self) {
-    if (self->fc == 0) return 1;
-    switch (data_ov002_022ce1a8.state) {
+
+/* The player picks a listed card, then the opponent does. Each pick is skipped if cards cannot be
+ * removed from that Graveyard or none is listed. targets[2] holds the answer to the offer: with 0
+ * nothing is chosen. */
+int Ov002_ChooseSoulDemolition(Ov002Effect *effect) {
+    if (effect->targets[2] == 0) {
+        return 1;
+    }
+    switch (EFFECTS.choiceState) {
     case 0:
-        if (Ov002_CanRemoveFromGrave(self->side, 1 - self->side) != 0 &&
-            Ov002_CountListableCards(self->side, self->f0, 0) != 0) {
-            Ov002_RequestCardListChoice(self->side, self->f0, 0);
-            data_ov002_022ce1a8.state++;
+        if (Ov002_CanRemoveFromGrave(effect->player, 1 - effect->player) != 0 &&
+                Ov002_CountListableCards(effect->player, effect->id, 0) != 0) {
+            Ov002_RequestCardListChoice(effect->player, effect->id, 0);
+            EFFECTS.choiceState++;
             return 0;
         }
-        data_ov002_022ce1a8.state += 2;
+        EFFECTS.choiceState += 2;
     case 2:
-        if (Ov002_CanRemoveFromGrave(self->side, self->side) != 0 &&
-            Ov002_CountListableCards(1 - self->side, self->f0, 0) != 0) {
-            Ov002_RequestCardListChoice(1 - self->side, self->f0, 0);
-            data_ov002_022ce1a8.state++;
+        if (Ov002_CanRemoveFromGrave(effect->player, effect->player) != 0 &&
+                Ov002_CountListableCards(1 - effect->player, effect->id, 0) != 0) {
+            Ov002_RequestCardListChoice(1 - effect->player, effect->id, 0);
+            EFFECTS.choiceState++;
             return 0;
         }
-        data_ov002_022ce1a8.state += 2;
+        EFFECTS.choiceState += 2;
     case 4:
         return 1;
     case 1:
     case 3:
-        Ov002_AddListTarget(self, data_ov002_022cf08c.replyValues[1] & 1, GRAVE,
-                data_ov002_022cf08c.replyValues[1]);
-        data_ov002_022ce1a8.state++;
+        Ov002_AddListTarget(effect, DUEL.replyValues[1] & 1, GRAVE, DUEL.replyValues[1]);
+        EFFECTS.choiceState++;
         return 0;
     }
     return 0;

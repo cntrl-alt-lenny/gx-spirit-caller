@@ -1,10 +1,10 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
 
-extern int func_ov002_021b59b0(Ov002Effect *self);
+extern int func_ov002_021b59b0(Ov002Effect *effect);
 extern u16 Ov002_GetTargetSlot(Ov002Effect *, int);
-extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
-extern int Ov002_CountFittingSlotsOf(int effect, int player);
+extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
+extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
 
 int Ov002_AiShouldCounterOpposingThreat(Ov002Effect *effect, Ov002Effect *previous) {
     if (!previous) {
@@ -35,8 +35,8 @@ int Ov002_AiShouldCounterOpposingThreat(Ov002Effect *effect, Ov002Effect *previo
         return 1;
     case 4:
     case 6: {
-        int count = Ov002_CountFittingSlotsOf((int)previous, effect->player);
-        return count - Ov002_EffectStillFitsSlot((int)previous, effect->player, effect->slot) > 0;
+        int count = Ov002_CountFittingSlotsOf(previous, effect->player);
+        return count - Ov002_EffectStillFitsSlot(previous, effect->player, effect->slot) > 0;
     }
     default:
         return 1;

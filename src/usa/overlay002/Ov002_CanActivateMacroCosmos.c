@@ -1,8 +1,11 @@
-/* Ov002_CanActivateMacroCosmos: 2 when busy (Ov002_CanActivateSummonWithZoneAndDeckOrList), else 1 iff the 2-bit
- * state field (bits 12..13 of +2) is 0. */
-#include "ov002_core.h"
-extern int Ov002_CanActivateSummonWithZoneAndDeckOrList(void *effect, int context);
-int Ov002_CanActivateMacroCosmos(void *arg0, int arg1) {
-    if (Ov002_CanActivateSummonWithZoneAndDeckOrList(arg0, arg1) != 0) return 2;
-    return ((unsigned)(*(u16 *)((char *)arg0 + 2) << 18) >> 30) == 0;
+#include "../game/ov002_chain.h"
+
+extern int Ov002_CanActivateSummonWithZoneAndDeckOrList(Ov002Effect *effect, Ov002Effect *context);
+
+/* Returns 2 when the Special Summon can be offered. Otherwise only category 0 can activate. */
+int Ov002_CanActivateMacroCosmos(Ov002Effect *effect, Ov002Effect *context) {
+    if (Ov002_CanActivateSummonWithZoneAndDeckOrList(effect, context) != 0) {
+        return 2;
+    }
+    return effect->category == 0;
 }

@@ -1,11 +1,11 @@
-/* Link_ReadKind: returns the value stored at `data_0219b1d8`.
+/* Link_ReadKind: returns the value stored at `gLinkKind`.
  * The link routines switch on this mode.
  *
  * 3 ARM instructions + 1 literal-pool word, 0x10 bytes.
  */
 
-extern int data_0219b1d8;
+extern int gLinkKind;
 
 int Link_ReadKind(void) {
-    return data_0219b1d8;
+    return gLinkKind;
 }

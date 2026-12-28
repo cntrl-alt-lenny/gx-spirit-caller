@@ -1,19 +1,40 @@
-#include "game/ov002_areas.h"
+#include "game/ov002_battle.h"
+#include "game/ov002_chain.h"
 
-typedef unsigned short u16;
-struct Context { u16 f0; u16 bit0:1; u16 rest:15; u16 f4; u16 f6; u16 flags; };
-extern char data_ov002_022ce288[];
-extern char data_ov002_022cf16c[];
-int Ov002_GetUnusedDarkScorpionAction(int player, int kind, int index) {
-    struct Context *p = *(struct Context **)(data_ov002_022ce288 + 0x48c);
-    if (player == p->bit0 && kind == HAND) {
-        int card = (unsigned)(*(int *)(data_ov002_022cf16c + (player & 1) * 0x868 + index * 4 + 0x120) << 19) >> 19;
-        switch (card) {
-        case 0x1531: if (!(p->flags & 1)) return 0x800; break;
-        case 0x161e: if (!(p->flags & 2)) return 0x800; break;
-        case 0x1656: if (!(p->flags & 4)) return 0x800; break;
-        case 0x1685: if (!(p->flags & 8)) return 0x800; break;
-        case 0x1686: if (!(p->flags & 0x10)) return 0x800; break;
+/* Selection filter: allow the hand cards of these five that the running effect has not summoned yet.
+ * Ov002_ResolveSummonDistinctDarkScorpions keeps one bit for each card in targets[0]. */
+int Ov002_GetUnusedDarkScorpionAction(int player, int area, int index) {
+    Ov002Effect *effect = EFFECTS.effect;
+
+    if (player == effect->player && area == HAND) {
+        int id = DUEL.players[player & 1].hand[index].id;
+
+        switch (id) {
+        case DARK_SCORPION_BURGLARS:
+            if (!(effect->targets[0] & 1)) {
+                return PICK_TARGET_MASK;
+            }
+            break;
+        case CLIFF_THE_TRAP_REMOVER:
+            if (!(effect->targets[0] & 2)) {
+                return PICK_TARGET_MASK;
+            }
+            break;
+        case DARK_SCORPION_CHICK_THE_YELLOW:
+            if (!(effect->targets[0] & 4)) {
+                return PICK_TARGET_MASK;
+            }
+            break;
+        case DARK_SCORPION_GORG_THE_STRONG:
+            if (!(effect->targets[0] & 8)) {
+                return PICK_TARGET_MASK;
+            }
+            break;
+        case DARK_SCORPION_MEANAE_THE_THORN:
+            if (!(effect->targets[0] & 0x10)) {
+                return PICK_TARGET_MASK;
+            }
+            break;
         }
     }
     return 0;

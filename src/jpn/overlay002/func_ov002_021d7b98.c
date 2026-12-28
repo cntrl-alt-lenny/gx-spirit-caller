@@ -9,7 +9,8 @@ struct SlotId {
 };
 
 extern void *Ov002_GetCardWord(int player, int area, int index);
-extern void Ov002_QueueRemoveFromPlayByHandCopy(int player, void *card, int flag);
+struct Ov002CardWord;
+extern void Ov002_QueueRemoveFromPlayByHandCopy(int player, struct Ov002CardWord *card, int flags);
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 extern void Ov002_QueueShowCardEffect(int player, int cardId);
 extern int Ov002_QueueLoseLifePointsByEffect(int side, int amount, int check, int card);

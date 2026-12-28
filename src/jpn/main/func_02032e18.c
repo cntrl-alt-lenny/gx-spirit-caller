@@ -1,8 +1,5 @@
-/* func_02032e18: indirect-call dispatcher — invoke `p->f_eb8(arg)`. */
+#include "../game/wifi_session.h"
 
-typedef int (*method_t)(int arg);
-
-int func_02032e18(void *p, int arg) {
-    method_t fn = *(method_t *)((char *)p + 0xeb8);
-    return fn(arg);
+void Wifi_FreeBlock(WifiSession *session, void *block) {
+    session->free(block);
 }

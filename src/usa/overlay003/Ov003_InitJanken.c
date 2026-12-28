@@ -10,7 +10,7 @@ int Ov003_InitJanken(void) {
     Screen_Reset();
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
-    func_0208cba8();
+    GX_DisableBankForLCDC();
     {
         u16 power = REG_POWCNT1;
 
@@ -51,11 +51,11 @@ int Ov003_InitJanken(void) {
     Text_SetLanguage(gSave.language);
     OS_InitTick();
     Ov003_LoadGraphics(&gOv003_Janken);
-    func_0208e2f4(&REG_BLDCNT, 0, 0);
-    func_0208e2f4(&REG_DB_BLDCNT, 0, 0);
+    G2x_SetPlaneBrightness(&REG_BLDCNT, 0, 0);
+    G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0, 0);
     GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, 0);
     GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
-    func_020a985c(gSharedState.frame);
+    Runtime_SetRandomSeed(gSharedState.frame);
 
     REG_BG3CNT = (REG_BG3CNT & ~BGCNT_PRIORITY) | 3;
     REG_BG2CNT = (REG_BG2CNT & ~BGCNT_PRIORITY) | 2;

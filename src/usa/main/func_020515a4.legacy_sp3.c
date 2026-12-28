@@ -1,51 +1,51 @@
-#include "../game/match_record.h"
+#include "../game/dwc_match.h"
+#include "../game/datagrams.h"
 
-extern int func_0206249c(int);
-extern int func_020624b4(int);
-extern int GsReport_InitReporting(void *, int, int, int, int, int, int, void *, void *, void *, void *, void *, void *, int);
-extern int func_0204a998(int);
-extern void func_020675c8(int, void *);
-extern int func_020675f8(int, void *);
-extern int func_020675e0(int, void *);
-extern void GsReport_ReportStateChange(int);
-extern void func_02049cfc(void);
-extern void func_02049e10(void);
-extern void func_02049ec4(void);
-extern void func_02049eec(void);
-extern int func_02049ef8(void);
-extern void func_02049f00(void);
-extern void func_02049fa8(void);
-extern void func_02049fac(void);
-extern void func_02049fb0(void);
+extern int Gt2_GetSocketHandle(void *socket);
+extern unsigned short Gt2_GetLocalPort(void *socket);
+extern int DwcMatch_CheckReportingResult(int result);
+extern void DwcMatch_HandleServerCommands(unsigned char *data, int size, void *user);
+extern void DwcMatch_HandleNatId(unsigned int cookie, void *user);
+extern void DwcMatch_SetPublicAddress(unsigned int address, unsigned short port, void *user);
+extern void DwcMatch_OnReportError(int error, char *message, void *user);
+extern int DwcMatch_CountReportEntries(int kind, void *user);
+extern void DwcMatch_ListReportKeys(int kind, GsReportKeyList *keys, void *user);
+extern void DwcMatch_SkipGroup2KeyReport(int key, int index, GsReportBuffer *report, void *user);
+extern void func_02049fac(int key, int index, GsReportBuffer *report, void *user);
+extern void DwcMatch_WriteReportValue(int key, GsReportBuffer *report, void *user);
 
-#define W(o) (*(int *)((char *)DwcMatch_GetWork() + (o)))
-
-int func_020515a4(int arg) {
+/* Starts reporting this console to the server list under `profileId`; it stands there only some
+ * time later. Returns 0 on success, and also if it reports already: then `profileId` is unused. */
+int DwcMatch_InitServerReporting(int profileId) {
     int i;
-    int ret;
-    if (W(0x10) != 0) {
+    int result;
+
+    if (DWC_MATCH->report != 0) {
         return 0;
     }
-    DwcMatch_GetWork()->unk1f8 = arg;
+    DWC_MATCH->ownProfileId = profileId;
     for (i = 0; i < 5; i++) {
-        char *a = (char *)DwcMatch_GetWork();
-        int x = func_0206249c(*(int *)W(4));
-        int y = func_020624b4(*(int *)W(4));
-        MatchRecord *b = DwcMatch_GetWork();
-        ret = GsReport_InitReporting(a + 0x10, x, y, b->unk2ec, DwcMatch_GetWork()->unk2f0, 1, 1,
-                            func_02049fb0, func_02049fac, func_02049fa8, func_02049f00, func_02049ef8, func_02049eec, 0);
-        (void)0;
-        if (ret == 0) break;
-        if (ret != 3 || i == 4) {
-            func_0204a998(ret);
-            return ret;
+        DwcMatchWork *work = DWC_MATCH;
+        int socketHandle = Gt2_GetSocketHandle(*DWC_MATCH->socket);
+        int port = Gt2_GetLocalPort(*DWC_MATCH->socket);
+        DwcMatchWork *nameWork = DWC_MATCH;
+
+        result = GsReport_InitReporting(&work->report, socketHandle, port,
+                                        nameWork->gameName, DWC_MATCH->secretKey, 1, 1,
+                                        DwcMatch_WriteReportValue, func_02049fac,
+                                        DwcMatch_SkipGroup2KeyReport, DwcMatch_ListReportKeys,
+                                        DwcMatch_CountReportEntries, DwcMatch_OnReportError, 0);
+        if (result == 0) break;
+        if (result != 3 || i == 4) {
+            DwcMatch_CheckReportingResult(result);
+            return result;
         }
     }
-    DwcMatch_GetWork()->unk1c = 0;
-    *(short *)((char *)DwcMatch_GetWork() + 0x1a) = 0;
-    func_020675c8(W(0x10), func_02049ec4);
-    func_020675f8(W(0x10), func_02049e10);
-    func_020675e0(W(0x10), func_02049cfc);
-    GsReport_ReportStateChange(W(0x10));
-    return ret;
+    DWC_MATCH->publicAddress = 0;
+    DWC_MATCH->publicPort = 0;
+    GsReport_SetAddressCallback(DWC_MATCH->report, DwcMatch_SetPublicAddress);
+    GsReport_SetNatCookieCallback(DWC_MATCH->report, DwcMatch_HandleNatId);
+    GsReport_SetClientMessageCallback(DWC_MATCH->report, DwcMatch_HandleServerCommands);
+    GsReport_ReportStateChange(DWC_MATCH->report);
+    return result;
 }

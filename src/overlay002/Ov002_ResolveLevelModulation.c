@@ -1,37 +1,35 @@
-#include "game/ov002_duel.h"
-
-typedef struct {
-    u16 field0;
-    u16 player : 1;
-    u16 unused1 : 13;
-    u16 flip : 1;
-    u16 unused2 : 1;
-    u16 field4;
-    u16 low : 8;
-    u16 high : 8;
-} Self;
-struct Node0223def4 { char _pad[8]; u16 arr8[5]; u16 f18; };
+#include "game/ov002_effect_steps.h"
 
 extern int Ov002_FindInGrave(int player, int copy);
-extern int func_ov002_021b9ba0(Ov002CardWord *p);
+extern int Ov002_PassesRevivalMarkCheck(Ov002CardWord *); /* 0 if Special-Summon-only and not marked */
 extern int Ov002_CountFreeMonsterZones(int arg0);
 extern int Ov002_CanSpecialSummon(int a);
 extern int Ov002_DrawCards(int player, int count);
-extern int Ov002_GetTargetCopy(struct Node0223def4 *effect, int index);
-extern void func_ov002_0227adb8(int player, void *card, int faceUp, int sourceAndFlags);
-int Ov002_ResolveLevelModulation(Self *self) {
-    int side = self->player ^ self->flip;
-    int index;
-    Ov002CardWord *entry;
-    Ov002_DrawCards(1 - self->player, 2);
-    if (!Ov002_CountFreeMonsterZones(side)) return 0;
-    if (!Ov002_CanSpecialSummon(side)) return 0;
-    if (self->high == 1) {
-        index = Ov002_FindInGrave(side, Ov002_GetTargetCopy((struct Node0223def4 *)self, 0));
-        if (index >= 0) {
-            entry = &data_ov002_022cf16c.players[side & 1].grave[index];
-            if (!func_ov002_021b9ba0(entry)) return 0;
-            func_ov002_0227adb8(side, entry, 1, self->field0 << 16);
+/* Special Summons a card. The player chooses the position. */
+extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+
+/* The opponent draws two cards. Then the chosen monster is summoned from the Graveyard if it is
+ * still there and the player can summon it. */
+int Ov002_ResolveLevelModulation(Ov002Effect *effect) {
+    int player = effect->player ^ effect->swapPlayer;
+    int graveIndex;
+    Ov002CardWord *card;
+
+    Ov002_DrawCards(1 - effect->player, 2);
+    if (!Ov002_CountFreeMonsterZones(player)) {
+        return 0;
+    }
+    if (!Ov002_CanSpecialSummon(player)) {
+        return 0;
+    }
+    if (effect->unk7 == 1) {
+        graveIndex = Ov002_FindInGrave(player, Ov002_GetTargetCopy(effect, 0));
+        if (graveIndex >= 0) {
+            card = &DUEL.players[player & 1].grave[graveIndex];
+            if (!Ov002_PassesRevivalMarkCheck(card)) {
+                return 0;
+            }
+            func_ov002_0227adb8(player, card, 1, effect->id << 16);
         }
     }
     return 0;

@@ -10,12 +10,12 @@ int Ov002_FitsSlotMindHaxorz(struct Obj *obj, unsigned int player, unsigned int 
 {
     Ov002CardWord *slot;
 
-    slot = &data_ov002_022cf16c.players[player & 1].slots[kind].card;
+    slot = &gOv002_Duel.players[player & 1].slots[kind].card;
     if (slot->id == 0) {
         return 0;
     }
     if (obj->player == player) {
         return 0;
     }
-    return data_ov002_022cf16c.players[player & 1].slots[kind].active == 0;
+    return gOv002_Duel.players[player & 1].slots[kind].active == 0;
 }

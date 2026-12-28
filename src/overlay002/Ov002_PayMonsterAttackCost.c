@@ -4,15 +4,16 @@
 enum { MSG_CALL_COIN = 0x38, MSG_PICK_TRIBUTE = 0xe0 };
 enum { ASK_TRIBUTE = 100, TAKE_TRIBUTE, RECHECK_ATTACK, TOSS_COIN = 200, CHECK_COIN };
 
-extern int func_ov002_021be384(int player, int slot, int mode);
-extern void Ov002_QueueCommand(u16 command, u16 first, u16 second, u16 third);
+extern int Ov002_CanAttack(int player, int slot, int mode);
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern void Ov002_QueueLoseLifePointsAsCost(int player, int amount);
+/* Queues a loss of life points that is not marked as a cost. */
 extern void func_ov002_021df7cc(int player, int amount);
 extern void Ov002_ShowPrompt(int player, int text);
 extern int Ov002_AskForCoinChoice(int text);
-extern void func_ov002_021deb28(int, int);
-extern void func_ov002_022592ec(int filter);
+extern void Ov002_TributeOwnSlot(int player, int slot);
+extern void func_ov002_022592ec(Ov002AiFilter filter);
 extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
 extern int Ov002_FilterAttackTribute(int player, int area, int index);
 extern int Ov002_RecheckAttackChoices(void);
@@ -25,7 +26,7 @@ int Ov002_PayMonsterAttackCost(int player) {
         if (BATTLE.monsterCostHandled != 0) {
             return 1;
         }
-        if (func_ov002_021be384(player, BATTLE.slot, 1) == 0) {
+        if (Ov002_CanAttack(player, BATTLE.slot, 1) == 0) {
             Ov002_QueueCommand((u16)((player != 0 ? SECOND_PLAYER : 0) | DUEL_CMD_SET_ATTACK_USED),
                     (u16)BATTLE.slot, 1, 0);
             DUEL.battleStep = CHOOSE_ATTACKER;
@@ -40,8 +41,8 @@ int Ov002_PayMonsterAttackCost(int player) {
             row = PLAYER_OFFSET(player);
             offset = SLOT_OFFSET(BATTLE.slot);
 
-            flags = *(u32 *)(data_ov002_022cf1ac + row + offset);
-            faceUp = *(u16 *)(data_ov002_022cf1a4 + row + offset);
+            flags = *(u32 *)(gOv002_Duel_SlotFlags + row + offset);
+            faceUp = *(u16 *)(gOv002_Duel_SlotActive + row + offset);
 
             if (EFFECT_ACTIVE(faceUp, flags) != 0) {
                 switch (Ov002_GetSlotCardId(player, BATTLE.slot)) {
@@ -60,7 +61,7 @@ int Ov002_PayMonsterAttackCost(int player) {
                     DUEL.battleStepState = ASK_TRIBUTE;
                     return 0;
                 case JIRAI_GUMO:
-                    if (data_ov002_022cd744[player] == COMPUTER) {
+                    if (gOv002_PlayerTypes[player] == COMPUTER) {
                         DUEL.dialogResult = 0;
                     } else {
                         Ov002_AskForCoinChoice(MSG_CALL_COIN);
@@ -74,17 +75,17 @@ int Ov002_PayMonsterAttackCost(int player) {
 
     case ASK_TRIBUTE:
         Ov002_ShowPrompt(player, MSG_PICK_TRIBUTE);
-        if (data_ov002_022cd744[player] == COMPUTER) {
+        if (gOv002_PlayerTypes[player] == COMPUTER) {
             Ov002_AiPickTarget(player, 1, Ov002_FilterAttackTribute);
         } else {
-            func_ov002_022592ec((int)Ov002_FilterAttackTribute);
+            func_ov002_022592ec(Ov002_FilterAttackTribute);
         }
         DUEL.battleStepState++;
         return 0;
 
     case TAKE_TRIBUTE:
         if (DUEL.selectionDone != 0 && DUEL.selectedAction == PICK_TARGET) {
-            func_ov002_021deb28(DUEL.selectedPlayer, DUEL.selectedArea + DUEL.selectedIndex);
+            Ov002_TributeOwnSlot(DUEL.selectedPlayer, DUEL.selectedArea + DUEL.selectedIndex);
             DUEL.battleStepState++;
             return 0;
         }

@@ -7,14 +7,14 @@ void Ov002_ListCardsForGravePolymerization(int player, int unused1, int unused2)
 {
     u32 side = player & 1;
     u32 i = 0;
-    if (data_ov002_022cf16c.players[side].graveCount > i) {
+    if (gOv002_Duel.players[side].graveCount > i) {
         Ov002CardWord *row;
-        row = data_ov002_022cf16c.players[side].grave;
+        row = gOv002_Duel.players[side].grave;
         do {
             if (Card_HasSameName(row->id, 0x12e5))
                 Ov002_AddToCardList(player, GRAVE, i);
             i++;
             row++;
-        } while (i < data_ov002_022cf16c.players[side].graveCount);
+        } while (i < gOv002_Duel.players[side].graveCount);
     }
 }

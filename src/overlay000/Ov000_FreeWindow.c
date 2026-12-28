@@ -3,7 +3,7 @@
 
 void Ov000_FreeWindow(void) {
     void *frameFile = gOv000_Story.window.frameFile;
-    StoryWindow *window = &data_ov000_021c75c4;
+    StoryWindow *window = &gOv000_Story_Window;
 
     if (frameFile != 0) {
         Task_InvokeLocked(window->frameFile);

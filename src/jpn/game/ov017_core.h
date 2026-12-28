@@ -84,7 +84,7 @@ enum { CHOOSE_CLOTHES, CHOOSE_DISK, CHOOSE_SPIRIT, CHOOSE_TITLE, MENU_BACK, MENU
 enum { MENU_FADE_IN, MENU_RUN, MENU_FADE_OUT };
 enum { PAGE_STATUS, PAGE_LIST };
 
-typedef struct {
+typedef struct ClosetMenu {
     int state;
     int page;
     int timer;                      /* of the fade; while a list is open: 1 when it closes */
@@ -98,7 +98,7 @@ enum { LIST_COMING, LIST_RUN, LIST_GOING };
 enum { LIST_OK, LIST_BACK };
 
 #define ROWS 5                      /* on the screen */
-typedef struct {
+typedef struct ChoiceList {
     int state;
     u32 kind;                       /* CHOOSE_... */
     int timer;
@@ -154,7 +154,7 @@ enum { CHANGED_CLOTHES = 4, CHANGED_DISK = 8, CHANGED_SPIRIT = 0x10, CHANGED_TIT
 
 enum { PART_HAIR, PART_FACE, PART_CLOTHES, PART_DISK, PART_SPIRIT, PARTS };
 
-typedef struct {
+typedef struct ClosetPlayer {
     FigureSprites parts[PARTS];
     u8 hair, face, clothes, disk;   /* 0x1cc */
     u16 spirit;
@@ -231,7 +231,7 @@ extern int Ov017_InitMenu(ClosetMenu *menu);
 extern int Ov017_FreeMenuSprites(ClosetMenu *menu);
 extern int Ov017_AddMenuSprites(ClosetMenu *menu);
 extern int Ov017_UpdateMenu(ClosetMenu *menu);
-extern void Ov017_ShowStatus(int);     /* takes nothing, but its callers give it the menu */
+extern void Ov017_ShowStatus(int unused0);     /* takes nothing, but its callers give it the menu */
 extern int Ov017_ReadMenuInput(ClosetMenu *menu);
 extern int Ov017_PressMenuButton(ClosetMenu *menu);
 /* A frame of -1 plays the animation. */
@@ -247,12 +247,12 @@ extern void Ov017_AddTextSprites(int x, int y, int tile, int palette, int width)
 
 /* A list. */
 extern int Ov017_OpenList(ChoiceList *list, int kind);
-extern int Ov017_CloseList(int);       /* does not use it; its caller has the list in r0 */
+extern int Ov017_CloseList(int unused0);       /* does not use it; its caller has the list in r0 */
 extern int Ov017_AddListSprites(ChoiceList *list);
 extern int Ov017_UpdateList(ChoiceList *list);
 extern int Ov017_PressListButton(ChoiceList *list);
 extern void Ov017_ShowEffectWindow(ChoiceList *list);
-extern void Ov017_HideEffectWindow(int);   /* does not use it; its caller has the list in r0 */
+extern void Ov017_HideEffectWindow(int unused0);   /* does not use it; its caller has the list in r0 */
 extern void Ov017_DrawSpiritEffect(ChoiceList *list);
 extern char *Ov017_GetChoiceName(ChoiceList *list, int index);
 extern int Ov017_GetTouchedRow(ChoiceList *list);
@@ -286,10 +286,10 @@ extern u32 Card_GetId(int index);            /* the number of a card */
 extern char *Card_GetName(int id);           /* its name */
 extern int Card_GetFrame(int id);             /* its kind: 0 to 3 monster, 7 spell, 8 trap */
 extern int Card_IsToken(int id);             /* it is a token */
-extern int Card_WasObtained(int id);             /* the player has it */
-extern int func_0202bb00(int card);             /* the player has used it; not certain */
+extern int Card_WasObtained(int id);             /* not 0: the player has obtained it */
+extern int Card_HasDuelUseMark(int card);             /* the player has used it; not certain */
 
-extern void func_020a985c(u32 seed);            /* starts the random numbers */
-extern int func_020a9828(void);                 /* a random number */
+extern void Runtime_SetRandomSeed(u32 seed);            /* starts the random numbers */
+extern int rand(void);                 /* a random number */
 
 #endif /* GAME_OV017_CORE_H_ */

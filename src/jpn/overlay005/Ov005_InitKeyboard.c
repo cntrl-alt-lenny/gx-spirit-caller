@@ -22,7 +22,7 @@ int Ov005_InitKeyboard(void) {
     Screen_Reset();
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
-    func_0208cba8();
+    GX_DisableBankForLCDC();
     REG_POWCNT1 |= LCD_SWAP;
 
     GX_SetGraphicsMode(1, 0, 0);

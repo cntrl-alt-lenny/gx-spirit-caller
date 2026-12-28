@@ -10,8 +10,8 @@ struct F022081b0_Self {
     struct F022081b0_F2 f2;
 };
 
-extern char data_ov002_022cf17c[];
-extern int Ov002_CountTributableMonstersExcept(unsigned int self, int excludeKey);
+extern char gOv002_Duel_DeckCount[];
+extern int Ov002_CountTributableMonstersExcept(int self, int excludeKey);
 
 int Ov002_CanActivateMonsterGate(struct F022081b0_Self *self) {
     if (self->f2.tag6 != 0x23) {
@@ -19,7 +19,7 @@ int Ov002_CanActivateMonsterGate(struct F022081b0_Self *self) {
             return 0;
         }
     }
-    if (*(int *)(data_ov002_022cf17c + (self->f2.bit0 & 1) * 0x868) == 0) {
+    if (*(int *)(gOv002_Duel_DeckCount + (self->f2.bit0 & 1) * 0x868) == 0) {
         return 0;
     }
     return 1;

@@ -1,8 +1,8 @@
 #include "game/ov002_ai.h"
 
-extern int Ov002_CountFreeMonsterZonesFor(Ov002Effect *, int notbit0);
-extern int Ov002_CountMonsters(int notbit0);
-extern unsigned short Ov002_GetTargetSlot(void *, int);
+extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
+extern int Ov002_CountMonsters(int player);
+extern unsigned short Ov002_GetTargetSlot(Ov002Effect *effect, int index);
 
 int Ov002_AiRepliesWithOjamaTrio(Ov002Effect *effect, Ov002Effect *previous) {
     int target;

@@ -4,10 +4,10 @@ enum { MASK_OF_RESTRICT = 0x13f2 };
 
 extern unsigned int Card_GetType(int id);
 extern int Ov002_CountActiveCards(int id);
-extern int Ov002_IsZoneUsable(int side, int slot);
-extern int Ov002_FindFreeMonsterZone(int);
-extern int Ov002_CanTributeForSummon(int, int, int);
-extern int Ov002_CountsAsTwoTributes(int self, int id, int player, int slot);
+extern int Ov002_IsZoneUsable(int player, int slot);
+extern int Ov002_FindFreeMonsterZone(int arg0);
+extern int Ov002_CanTributeForSummon(int player, int slotPlayer, int slot);
+extern int Ov002_CountsAsTwoTributes(int summoner, int id, int player, int slot);
 extern int Ov002_GetSlotType(int player, int slot);
 
 int Ov002_HasThreeSameTypeTributes(int player, int card) {

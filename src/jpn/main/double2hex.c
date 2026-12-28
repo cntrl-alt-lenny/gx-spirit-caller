@@ -1,147 +1,128 @@
-typedef struct {
-    unsigned char mode, sign, pad, alternate, length, conversion;
-    unsigned short reserved;
-    int width, precision;
-} Format;
+/* The %a and %A conversions, written backwards from `end`. A finite number other than zero is
+ * "0x1.<hex digits>p<exponent>", without the point for precision 0 unless '#' is given; zero,
+ * infinity and NaN are fixed texts. Returns the first character, or 0 for a precision over
+ * PRINTF_CONVERSION_MAX. */
+#include <runtime/intrinsics.h>
 
-typedef struct {
-    unsigned char unk00;
-    short requestedDigits;
-} DigitRequest;
+#include "game/base_ten.h"
 
-typedef struct {
-    signed char negative;
-    short power10;
-    unsigned char used;
-    unsigned char digitBytes[32];
-} BaseTen;
+extern char gHexFloatZeroText[];
+extern char gNegativeInfinityUpper[], gMinusInfLowerText[], gUpperNegativeNanText[],
+    gMinusNanLowerText[], gInfText[], gInfinityText[], gNanUpperString[], gNanStringLower[];
+extern void __num2dec(const DigitRequest *request, double value, BaseTen *out);
+extern double Runtime_AbsoluteDouble(double value);
+extern char *long2str(unsigned int value, char *end, PrintfFormat format);
 
-typedef struct {
-    char bytes[6];
-} S6;
-
-typedef struct {
-    char bytes[5];
-} S5;
-
-typedef struct {
-    char bytes[4];
-} S4;
-
-extern void *__memcpy(void *, const void *, unsigned long);
-extern S6 data_02102980;
-extern S5 data_02102988, data_02102990, data_021029a0, data_021029a8;
-extern S4 data_02102998, data_0210299c, data_021029b0, data_021029b4;
-extern void __num2dec(const DigitRequest *fmt, double value, BaseTen *p);
-extern double func_020aff68(double value);
-extern char *long2str(int value, char *end, Format format);
-
-char *double2hex(double value, char *end, Format format) {
-    DigitRequest df;
-    Format ef;
-    BaseTen dec;
+char *double2hex(double value, char *end, PrintfFormat format) {
+    DigitRequest request;
+    PrintfFormat exponentFormat;
+    BaseTen decimal;
     int i;
     signed char *bytes;
-    unsigned char *bits;
+    unsigned char *mantissa;
     int remaining;
     int bit;
     unsigned char digit;
-    signed char temp;
+    signed char swap;
     unsigned int exponent;
     char *p;
     double number = value;
 
-    if (format.precision > 0x1fd) {
+    if (format.precision > PRINTF_CONVERSION_MAX) {
         return 0;
     }
-    df.unk00 = 0;
-    df.requestedDigits = 32;
-    __num2dec(&df, number, &dec);
-    if (0.0 == func_020aff68(value)) {
+    request.unk00 = 0;
+    request.requestedDigits = BASE_TEN_DIGITS;
+    __num2dec(&request, number, &decimal);
+    if (0.0 == Runtime_AbsoluteDouble(value)) {
         p = end - 6;
-        __memcpy(p, &data_02102980, 6);
+        __memcpy(p, gHexFloatZeroText, 6);
         return p;
     }
-    if (dec.digitBytes[0] == 'I') {
-        if (dec.negative) {
+    if (decimal.digitBytes[0] == 'I') {
+        if (decimal.negative) {
             p = end - 5;
             if (format.conversion == 'A') {
-                __memcpy(p, &data_02102988, 5);
+                __memcpy(p, gNegativeInfinityUpper, 5);
                 return p;
             } else {
-                __memcpy(p, &data_02102990, 5);
+                __memcpy(p, gMinusInfLowerText, 5);
                 return p;
             }
         } else {
             p = end - 4;
             if (format.conversion == 'A') {
-                __memcpy(p, &data_02102998, 4);
+                __memcpy(p, gInfText, 4);
                 return p;
             } else {
-                __memcpy(p, &data_0210299c, 4);
+                __memcpy(p, gInfinityText, 4);
                 return p;
             }
         }
     }
-    if (dec.digitBytes[0] == 'N') {
-        if (dec.negative) {
+    if (decimal.digitBytes[0] == 'N') {
+        if (decimal.negative) {
             p = end - 5;
             if (format.conversion == 'A') {
-                __memcpy(p, &data_021029a0, 5);
+                __memcpy(p, gUpperNegativeNanText, 5);
                 return p;
             } else {
-                __memcpy(p, &data_021029a8, 5);
+                __memcpy(p, gMinusNanLowerText, 5);
                 return p;
             }
         } else {
             p = end - 4;
             if (format.conversion == 'A') {
-                __memcpy(p, &data_021029b0, 4);
+                __memcpy(p, gNanUpperString, 4);
                 return p;
             } else {
-                __memcpy(p, &data_021029b4, 4);
+                __memcpy(p, gNanStringLower, 4);
                 return p;
             }
         }
     }
-    ef.mode = 1;
-    ef.sign = 1;
-    ef.pad = 0;
-    ef.alternate = 0;
-    ef.length = 0;
-    ef.width = 0;
-    ef.precision = 1;
-    ef.conversion = 'd';
+    /* How long2str is to write the exponent: signed decimal, at least one digit. */
+    exponentFormat.justify = 1;
+    exponentFormat.sign = PRINTF_SIGN_PLUS;
+    exponentFormat.hasPrecision = 0;
+    exponentFormat.alternate = 0;
+    exponentFormat.length = 0;
+    exponentFormat.width = 0;
+    exponentFormat.precision = 1;
+    exponentFormat.conversion = 'd';
+    /* Turn the double round, so that its most significant byte comes first. */
     bytes = (signed char *)&value;
     for (i = 0; i < 4; i++) {
-        temp = bytes[i];
+        swap = bytes[i];
         bytes[i] = bytes[7 - i];
-        bytes[7 - i] = temp;
+        bytes[7 - i] = swap;
     }
     exponent = (unsigned int)((unsigned char *)&value)[0] << 25;
     exponent |= (unsigned int)((unsigned char *)&value)[1] << 17;
     exponent = (exponent >> 21) & 0x7ff;
-    p = long2str(exponent - 0x3ff, end, ef);
+    p = long2str(exponent - 0x3ff, end, exponentFormat);
     if (format.conversion == 'a') {
         *--p = 'p';
     } else {
         *--p = 'P';
     }
-    bits = (unsigned char *)&value;
+    /* `bit` is the lowest bit of the next digit, counted from the sign; bits 0 to 11 are the
+     * sign and exponent. */
+    mantissa = (unsigned char *)&value;
     bit = format.precision * 4 + 11;
     for (remaining = format.precision; remaining >= 1; remaining--, bit -= 4) {
         if (bit < 64) {
-            digit = bits[bit >> 3] >> (7 - (bit & 7));
+            digit = mantissa[bit >> 3] >> (7 - (bit & 7));
             if ((bit & ~7) != ((bit - 4) & ~7)) {
-                digit |= (bits[(bit >> 3) - 1] << 8) >> (7 - (bit & 7));
+                digit |= (mantissa[(bit >> 3) - 1] << 8) >> (7 - (bit & 7));
             }
             digit &= 15;
             if (digit < 10) {
                 digit += '0';
             } else if (format.conversion == 'a') {
-                digit += 0x57;
+                digit += 'a' - 10;
             } else {
-                digit += 0x37;
+                digit += 'A' - 10;
             }
         } else {
             digit = '0';
@@ -158,11 +139,11 @@ char *double2hex(double value, char *end, Format format) {
         *--p = 'X';
     }
     *--p = '0';
-    if (dec.negative) {
+    if (decimal.negative) {
         *--p = '-';
-    } else if (format.sign == 1) {
+    } else if (format.sign == PRINTF_SIGN_PLUS) {
         *--p = '+';
-    } else if (format.sign == 2) {
+    } else if (format.sign == PRINTF_SIGN_SPACE) {
         *--p = ' ';
     }
     return p;

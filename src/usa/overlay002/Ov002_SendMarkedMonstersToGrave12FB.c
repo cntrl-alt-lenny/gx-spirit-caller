@@ -4,8 +4,8 @@
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 extern int Ov002_CountActiveCards(int id);
-extern int Ov002_IsUnaffectedByTrap(int, int, int);
-extern int Ov002_SendSlotToGraveByCardId(int, int slot, int, unsigned short);
+extern int Ov002_IsUnaffectedByTrap(int a, int b, int c);
+extern int Ov002_SendSlotToGraveByCardId(int p, int slot, int q, unsigned short v);
 extern void Ov002_QueueShowActiveCardEffects(int player, int cardId);
 
 int Ov002_SendMarkedMonstersToGrave12FB(void) {

@@ -4,14 +4,14 @@ typedef struct {
 } Data_021a18b8_02082198;
 
 extern Data_021a18b8_02082198 gG3dGlobal;
-extern int data_021a1824;
-extern int data_021a18d8;
+extern int gNNS_G3dGlb_CameraMtx;
+extern int gG3dGlb_InvViewMtx;
 extern int MTX_Inverse43(int *src, int *out);
 
 int *NNS_G3dGlbGetInvV(void) {
     if ((gG3dGlobal.flags & 8) == 0) {
-        MTX_Inverse43(&data_021a1824, &data_021a18d8);
+        MTX_Inverse43(&gNNS_G3dGlb_CameraMtx, &gG3dGlb_InvViewMtx);
         gG3dGlobal.flags |= 8;
     }
-    return &data_021a18d8;
+    return &gG3dGlb_InvViewMtx;
 }

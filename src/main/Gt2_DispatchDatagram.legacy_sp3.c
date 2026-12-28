@@ -1,67 +1,57 @@
 #include <runtime/string.h>
 
-typedef struct Obj Obj;
-struct Obj {
-    char pad0[0xc];
-    int f0c;
-    char pad10[0x10];
-    int f20;
-    char pad24[8];
-    int f2c;
-};
-extern int data_02101530;
-extern int *func_02064d10(void *p, int a, short b);
-extern int func_02061670(Obj *self, int *other, int a, int b, int c, void *d, int e, int mode);
-extern int func_02061578(Obj *self, int a, int b, void *c, int d, int *out);
-extern int func_02062438(Obj *a, int **pp, int b, int c);
-extern int func_020628b0(void *self, int b, short c);
-extern int func_020628fc(int *p);
-extern int func_02064208(int *o, void *a, int b);
-extern int func_020643d8(void *self);
-extern int func_02063854(int *self, int type, unsigned char *data, int len);
-extern int func_02063548(int *o, int kind, unsigned char *p, int len);
+#include "game/datagrams.h"
 
-int Gt2_DispatchDatagram(Obj *self, unsigned char *data, int len, int a, short b) {
-    int *entry;
-    int out;
-    int flag;
-    int *e;
-    int kind;
+extern int gGt2MessageMagic;
+extern int Gt2_HandleControlMessage(Gt2Connection *connection, int type, unsigned char *packet,
+                                    int size);
 
-    entry = func_02064d10(self, a, b);
-    if (self->f2c != 0) {
-        if (func_02061670(self, entry, a, b, 0, data, len, 0) == 0) {
+/* Handles one datagram that has arrived. One from an address without a connection is first offered
+ * to the game (unknownPeer); if that does not take it, only a challenge opens a connection, and only
+ * if the game listens for connections. */
+int Gt2_DispatchDatagram(Gt2Socket *socket, unsigned char *data, int size, int address,
+                         unsigned short port) {
+    Gt2Connection *connection;
+    int isForGame;
+    int hasMagic;
+    Gt2Connection *current;
+    int type;
+
+    connection = Gt2_FindConnection(socket, address, port);
+    if (socket->receivedDatagram != 0) {
+        if (Gt2_NotifyPacket(socket, connection, address, port, 0, data, size, 0) == 0) {
             return 0;
         }
     }
-    if (len > 2 && memcmp(data, &data_02101530, 2) == 0) {
-        flag = 1;
+    if (size > 2 && memcmp(data, &gGt2MessageMagic, 2) == 0) {
+        hasMagic = 1;
     } else {
-        flag = 0;
+        hasMagic = 0;
     }
-    if (entry == 0) {
-        if (func_02061578(self, a, b, data, len, &out) == 0) {
+    if (connection == 0) {
+        if (Gt2_HandleUnknownSender(socket, address, port, data, size, &isForGame) == 0) {
             return 0;
         }
-        if (out != 0) {
+        if (isForGame != 0) {
             return 1;
         }
-        if (flag == 0 || data[2] != 1) {
-            if (flag == 0 || data[2] != 0x68) {
-                if (func_020628b0(self, a, b) == 0) {
+        if (hasMagic == 0 || data[2] != GT2_MESSAGE_CHALLENGE) {
+            if (hasMagic == 0 || data[2] != GT2_MESSAGE_CLOSED) {
+                if (Gt2_SendDisconnectNotice(socket, address, port) == 0) {
                     return 0;
                 }
             }
             return 1;
         }
-        if (self->f20 == 0) {
+        if (socket->connectAttempt == 0) {
             return 1;
         }
         {
-            int r = func_02062438(self, &entry, a, b);
-            if (r != 0) {
-                if (r != 5) {
-                    if (func_020628b0(self, a, b) == 0) {
+            int result = Gt2_CreateIncomingConnection(socket, &connection, address, port);
+
+            if (result != 0) {
+                if (result != GT2_DUPLICATE_ADDRESS) {
+                    if (Gt2_SendDisconnectNotice(socket, address, port) == 0) {
                         return 0;
                     }
                 }
@@ -69,35 +59,36 @@ int Gt2_DispatchDatagram(Obj *self, unsigned char *data, int len, int a, short b
             }
         }
     }
-    e = entry;
-    if (e[3] == 7) {
-        if (flag == 0 || data[2] != 0x68) {
-            if (func_020628fc(e) == 0) {
+    current = connection;
+    if (current->state == GT2_STATE_CLOSED) {
+        if (hasMagic == 0 || data[2] != GT2_MESSAGE_CLOSED) {
+            if (Gt2_NotifyPeerOfDisconnect(current) == 0) {
                 return 0;
             }
         }
         return 1;
     }
-    if (flag != 0 && len >= 4) {
-        if (memcmp(data + 2, &data_02101530, 2) == 0) {
+    /* The magic bytes twice: the game's own data (see Gt2_SendUnreliableData). */
+    if (hasMagic != 0 && size >= 4) {
+        if (memcmp(data + 2, &gGt2MessageMagic, 2) == 0) {
             data += 2;
-            len -= 2;
-            flag = 0;
+            size -= 2;
+            hasMagic = 0;
         }
     }
-    if (flag == 0) {
-        if (func_02064208(e, data, len) != 0) return 1;
+    if (hasMagic == 0) {
+        if (Gt2_DeliverUnreliableMessage(current, data, size) != 0) return 1;
         return 0;
     }
-    kind = data[2];
-    if (kind < 0) {
-        if (func_020643d8(e) != 0) return 1;
+    type = data[2];
+    if (type < 0) {
+        if (Gt2_CloseOnProtocolError(current) != 0) return 1;
         return 0;
     }
-    if (kind < 8) {
-        if (func_02063854(e, kind, data, len) != 0) return 1;
+    if (type < 8) {
+        if (Gt2_HandleReliableMessage(current, type, data, size) != 0) return 1;
         return 0;
     }
-    if (func_02063548(e, kind, data, len) != 0) return 1;
+    if (Gt2_HandleControlMessage(current, type, data, size) != 0) return 1;
     return 0;
 }

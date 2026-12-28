@@ -1,8 +1,0 @@
-#include "game/ov002_ai.h"
-
-int func_ov002_0228a974(Ov002Effect *effect, Ov002Effect *previous) {
-    if (previous == 0) {
-        return 0;
-    }
-    return previous->player != effect->player;
-}

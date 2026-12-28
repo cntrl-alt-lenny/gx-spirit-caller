@@ -13,7 +13,7 @@ typedef struct {
 } arg_0201fccc_t;
 
 extern container_0201fccc_t gWhConnectToFirst;
-extern void *data_020c65b8;
+extern void *gWhWepKeyStartChildFailedLog;
 extern void Wh_SetError(unsigned int tag);
 extern int  WH_StateInStartChild(void);
 extern void Wh_SetState(int x);
@@ -26,7 +26,7 @@ void WH_StateOutSetChildWEPKey(arg_0201fccc_t *arg) {
     }
     if (WH_StateInStartChild() != 0) return;
     if (gWhConnectToFirst.fn != 0) {
-        gWhConnectToFirst.fn(&data_020c65b8);
+        gWhConnectToFirst.fn(&gWhWepKeyStartChildFailedLog);
     }
     Wh_SetState(9);
 }

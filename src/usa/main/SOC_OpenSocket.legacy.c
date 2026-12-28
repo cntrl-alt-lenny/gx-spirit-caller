@@ -1,12 +1,10 @@
-extern int SOCL_CreateSocket(void *p);
+#include <game/sockets.h>
 
-extern int data_02101d6c;
-extern int data_02101d84;
-
+/* Returns a new stream socket when sel is 1, otherwise a datagram socket. */
 int SOC_OpenSocket(int a0, int sel) {
     if (sel == 1) {
-        return SOCL_CreateSocket(&data_02101d84);
+        return SOCL_CreateSocket(&gSoclSocketConfig);
     } else {
-        return SOCL_CreateSocket(&data_02101d6c);
+        return SOCL_CreateSocket(&gSoclDatagramSocketConfig);
     }
 }

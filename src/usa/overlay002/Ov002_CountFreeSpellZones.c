@@ -1,23 +1,29 @@
-/* Ov002_CountFreeSpellZones: count how many of Ov002_IsZoneEmptyAndUsable(arg0,i) for i in [5,10)
- * are nonzero; if Ov002_CountActiveCards(0x16df) is set, possibly recompute the count
- * via Ov002_CountFieldCardsIncludingBattle(arg0), then clamp to >=0. */
-extern int Ov002_IsZoneEmptyAndUsable(int arg0, int arg1);
+#include "../game/ov002_field.h"
+#include "game/ov002_ai_cards.h"
+
+#define SPATIAL_COLLAPSE_LIMIT 5    /* cards a player may have on the field under it */
+
+extern int Ov002_IsZoneEmptyAndUsable(int player, int slot);
 extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CountFieldCardsIncludingBattle(int player);
 
-int Ov002_CountFreeSpellZones(int arg0) {
-    int i;
-    int result = 0;
-    for (i = 5; i < 10; i++) {
-        if (Ov002_IsZoneEmptyAndUsable(arg0, i) != 0)
-            result++;
-    }
-    if (Ov002_CountActiveCards(0x16df) != 0) {
-        if (result >= 5 - Ov002_CountFieldCardsIncludingBattle(arg0)) {
-            result = 5 - Ov002_CountFieldCardsIncludingBattle(arg0);
+/* Free, usable back-row zones, limited by Spatial Collapse when it is active. */
+int Ov002_CountFreeSpellZones(int player) {
+    int slot;
+    int count = 0;
+
+    for (slot = FIRST_BACK_ROW; slot < FIELD_SLOT; slot++) {
+        if (Ov002_IsZoneEmptyAndUsable(player, slot) != 0) {
+            count++;
         }
-        if (result <= 0)
-            result = 0;
     }
-    return result;
+    if (Ov002_CountActiveCards(SPATIAL_COLLAPSE) != 0) {
+        if (count >= SPATIAL_COLLAPSE_LIMIT - Ov002_CountFieldCardsIncludingBattle(player)) {
+            count = SPATIAL_COLLAPSE_LIMIT - Ov002_CountFieldCardsIncludingBattle(player);
+        }
+        if (count <= 0) {
+            count = 0;
+        }
+    }
+    return count;
 }

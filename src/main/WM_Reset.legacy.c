@@ -1,16 +1,13 @@
 #include <nitro/wm.h>
+#include "game/wireless_library.h"
 
-typedef struct Callback Callback;
-extern void WMi_SetCallbackTable(int index, int callback);
-extern int WMi_SendCommand(int command, int count);
-
-int WM_Reset(void (*callback)(Callback *)) {
+int WM_Reset(WmCallback callback) {
     int r = WMi_CheckIdle();
 
     if (r != 0) {
         return r;
     }
-    WMi_SetCallbackTable(1, (int)callback);
-    r = WMi_SendCommand(1, 0);
-    return r == 0 ? 2 : r;
+    WMi_SetCallbackTable(WM_COMMAND_RESET, (int)callback);
+    r = WMi_SendCommand(WM_COMMAND_RESET, 0);
+    return r == 0 ? WM_ERRCODE_OPERATING : r;
 }

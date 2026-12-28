@@ -7,10 +7,10 @@ typedef struct {
     u32 offset;
 } Slot;
 
-extern Slot *data_02102104[2];
-extern Slot *data_0210210c[5];
-extern Slot data_02102138;
-extern Slot data_02102150;
+extern Slot *gGfdPairedTextureSearchOrder[2];
+extern Slot *gGfdNormalTextureSearchOrder[5];
+extern Slot gGfdFrmTexVramRegion1;
+extern Slot gGfdFrmTexVramRegion2;
 
 static inline int front(u32 size, u32 *address) {
     int i;
@@ -19,7 +19,7 @@ static inline int front(u32 size, u32 *address) {
     u32 half = size >> 1;
 
     for (i = 0; i < 2; i++) {
-        s = data_02102104[i];
+        s = gGfdPairedTextureSearchOrder[i];
         if (s->enabled == 0) {
             continue;
         }
@@ -28,10 +28,10 @@ static inline int front(u32 size, u32 *address) {
         }
         switch (s->kind) {
         case 0:
-            other = &data_02102138;
+            other = &gGfdFrmTexVramRegion1;
             break;
         case 3:
-            other = &data_02102150;
+            other = &gGfdFrmTexVramRegion2;
             break;
         default:
             other = 0;
@@ -59,7 +59,7 @@ static inline int back(u32 size, u32 *address) {
     int i;
 
     for (i = 0; i < 5; i++) {
-        Slot *s = data_0210210c[i];
+        Slot *s = gGfdNormalTextureSearchOrder[i];
 
         if (s->enabled == 0) {
             continue;

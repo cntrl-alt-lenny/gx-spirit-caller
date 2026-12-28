@@ -1,244 +1,401 @@
+/* The connection check, on its own thread:
+ * 1. GET the connection test page: it answers 200, or a hot spot redirects with 302.
+ * 2. With no user id yet, log in; the request asks for an account ("acctcreate"). After a 200 the
+ *    console is then connected.
+ * 3. After a 302, send the saved reply, status and headers included, to the login server as "HTML"
+ *    with "action=parse".
+ * 4. The server answers with a url, data and maybe a wait time: POST data to url, keep the answer,
+ *    wait, and start again. If the test is still redirected, send that answer with "action=message"
+ *    and stop. */
 #include <nitro/os_sync.h>
 #include <runtime/stdio.h>
 #include <runtime/string.h>
 #include <runtime/string_compare.h>
+#include "../game/dwc_http.h"
 
-typedef unsigned char u8;
-typedef void *(*Alloc)(const char *, int);
-typedef void (*Free)(void *, void *, int);
-typedef struct Config { int words[16]; void *(*alloc)(void *, unsigned int); int tail; } Config;
-typedef struct { const char *key; char *value; } KeyValue;
-typedef struct { char pad[0x1a34]; KeyValue entries[0x20]; } Table;
-typedef struct { unsigned long long a,b; unsigned short info; char tail[2]; } Record;
-typedef struct { char *url; int mode,size; Alloc alloc; Free free; int flag,timeout; } Params;
-extern char *data_0219d910, *data_0219d91c;
-extern int data_0219d914,data_0219d918,data_021aa380;
-extern Params data_0219d920;
-extern Config data_0219d93c;
-extern void *gOsThreadInfo[2];
-extern char *data_020fe934,*data_020fe47c;
-extern char data_020fe9e0[],data_020fe9ec[],data_020fea0c[],data_020fea14[],data_020fea1c[],data_020fea2c[],data_020fe95c[],data_020fea4c[],data_020fea54[],data_020fe978[],data_020fea5c[],data_020fea68[],data_020fea6c[],data_020fea74[],data_020fe994[],data_020fe9a0[],data_020fe9b0[],data_020fe9c0[],data_020fea7c[],data_020fea88[],data_020fea94[];
-extern void func_02040208(int *out);
-extern int func_0204029c(void);
-extern void func_020402ec(void),DwcAuth_FreeResources(void);
-extern int func_020404dc(Config *config,void *);
-extern int DwcAuth_AppendRequestFields(char *self,const char *in,int flag);
-extern int func_02040c48(void *);
-extern int DwcHttp_DecodeField(void *self,const char *key,char *buf,unsigned size);
-extern char *func_02040d98(Table *table,const char *key);
-extern int DwcHttp_ParseResponse(void *self,int flag);
-extern int func_020414dc(char *self,const char *);
-extern int DwcHttp_AppendFormField(char *self,const char *,const void *src,unsigned size);
-extern void DwcHttp_CleanupRequest(char *self);
-extern void DwcHttp_StartRequestThread(void *self,int);
-extern int func_02041f80(void *),DwcHttp_InitRequest(char *self,Params *params);
-extern void DwcNetCheck_SetStatus(int value),DWCi_BM_GetWiFiInfo(Record *rec),
-        OS_Sleep(unsigned int delay);
-extern int func_020aace8(const char *);
-#define I(p,o) (*(int *)((char *)(p)+(o)))
-#define P(p,o) (*(char **)((char *)(p)+(o)))
-#define CLOSE(n) { DwcHttp_CleanupRequest(data_0219d91c); DwcNetCheck_SetStatus(n); goto cleanup; }
-#define STATUS(n) { DwcNetCheck_SetStatus(n); goto cleanup; }
+#define MAX_WAIT_MS 180000
+
+extern int gDwcNetCheck_AcceptsFailures; /* 1 lets several failures count as connected */
+extern int gDwcNetCheck_IsRedirected; /* 1 after a 302: the login request then carries the SSID */
+extern int gErrno; /* 0x22 after atol when the number does not fit */
+extern DwcHttpParams gDwcNetCheckHttpParam;
+extern DwcAuthConfig gDwcNetCheckAuthConfig;
+extern OSThreadInfo gOsThreadInfo;
+extern char *gDwcNetCheckUrl; /* "http://conntest.nintendowifi.net/" */
+
+extern char gDwcNetCheckAllocBody302Tag[]; /* "ALLOC DWCnetcheck->body_302" */
+extern char gDwcNetCheckFreeBody302Tag[]; /* "FREE DWCnetcheck->body_302" */
+extern char gDwcNetCheckAllocUrlTag[]; /* "ALLOC url" */
+extern char gDwcNetCheckAllocDataLenTag[]; /* "ALLOC data_len" */
+extern char gDwcNetCheckAllocWaitTag[]; /* "ALLOC wait_len" */
+extern char gDwcNetCheckAllocBodyWayportLabel[]; /* "ALLOC DWCnetcheck->body_wayport" */
+extern char gDwcNetCheckHttpResultKey[]; /* "httpresult" */
+extern char gDwcNetCheckDefaultAuthUrl[]; /* "https://nas.nintendowifi.net/ac" */
+extern char gDwcNetCheckActionKey[]; /* "action" */
+extern char gDwcNetCheckMessageValue[]; /* "message" */
+extern char gDwcNetCheckHotSpotResponseKey[]; /* "HotSpotResponse" */
+extern char gDwcNetCheckFreeBodyWayportLabel[]; /* "FREE DWCnetcheck->body_wayport" */
+extern char gDwcNetCheckParseAction[]; /* "parse" */
+extern char gDwcNetCheckHtmlFieldName[]; /* "HTML" */
+extern char gDwcNetCheckReturnCodeKey[]; /* "returncd" */
+extern char gDwcNetCheckUrlKey[]; /* "url" */
+extern char gDwcNetCheckDataKey[]; /* "data" */
+extern char gDwcNetCheckWaitKey[]; /* "wait" */
+extern char gDwcNetCheckFreeUrlTag[]; /* "FREE url" */
+extern char gDwcNetCheckFreeDataTag[]; /* "FREE data" */
+extern char gDwcNetCheckFreeWaitTag[]; /* "FREE wait" */
+
+extern void DwcAuth_CopyResult(DwcAuthResult *out);
+extern int DwcAuth_LoadDeviceFields(DwcAuthDeviceFields *out);
+extern int DwcHttp_AppendRequestText(DwcHttp *http, const char *text);
+extern void OS_Sleep(unsigned int delay);
+extern int func_020aace8(const char *s); /* the length of a text */
+
+/* Ends the thread with a status; CLOSE first releases what the request holds
+ * (DwcHttp_CleanupRequest). */
+#define CLOSE(n)                                  \
+    {                                             \
+        DwcHttp_CleanupRequest(gDwcNetCheckHttp);    \
+        DwcNetCheck_SetStatus(n);                 \
+        goto cleanup;                             \
+    }
+#define STATUS(n)                 \
+    {                             \
+        DwcNetCheck_SetStatus(n); \
+        goto cleanup;             \
+    }
+
 void DwcNetCheck_RunWorker(void) {
-    char *url=0;
+    char *url = 0;
     int code;
-    Alloc alloc=*(Alloc *)(data_0219d910+0x1108);
-    Free free=*(Free *)(data_0219d910+0x110c);
-    char *body=0;
+    DwcHttpAllocFunc allocFunc = gDwcNetCheckWork->config.alloc;
+    DwcHttpFreeFunc freeFunc = gDwcNetCheckWork->config.free;
+    char *body = 0;
     char *s;
-    int nurl;
-    int nbody;
-    char *delay=0;
-    int ndelay;
+    int urlSize;
+    int bodySize;
+    char *waitText = 0;
+    int waitSize;
     int n;
     int wait;
     char *copy;
-    char tiny[4];
-    Record rec;
-    int result[0x71];
-    char info[0x94];
+    char returncd[4];
+    DwcWifiInfo wifiInfo;
+    DwcAuthResult authResult;
+    DwcAuthDeviceFields fields;
+
     for (;;) {
-        data_0219d920.mode=1;
-        data_0219d920.size=0x1000;
-        data_0219d920.alloc=alloc;
-        data_0219d920.timeout=20000;
-        data_0219d920.free=free;
-        data_0219d920.url=data_020fe934;
-        I(data_0219d910,0x1004)=-2;
-        if(DwcHttp_InitRequest(data_0219d91c,&data_0219d920)) CLOSE(1)
-        if(func_02041f80(data_0219d91c)) CLOSE(1)
-        DwcHttp_StartRequestThread(data_0219d91c,OS_GetThreadPriority(gOsThreadInfo[1])-1);
-        if(I(data_0219d91c,0x1ba0)) OS_JoinThread(data_0219d91c+0x1b34);
-        switch(I(data_0219d91c,0x1020)) {
-        case 2: I(data_0219d910,0x1004)=-1;
-        default: CLOSE(3)
-        case 8: break;
+        gDwcNetCheckHttpParam.method = DWC_HTTP_GET;
+        gDwcNetCheckHttpParam.recvSize = 0x1000;
+        gDwcNetCheckHttpParam.alloc = allocFunc;
+        gDwcNetCheckHttpParam.timeout = 20000;
+        gDwcNetCheckHttpParam.free = freeFunc;
+        gDwcNetCheckHttpParam.url = gDwcNetCheckUrl;
+        gDwcNetCheckWork->errorCode = -2;
+        if (DwcHttp_InitRequest(gDwcNetCheckHttp, &gDwcNetCheckHttpParam)) {
+            CLOSE(DWC_NETCHECK_ERROR_REQUEST)
         }
-        if(DwcHttp_ParseResponse(data_0219d91c,0)!=1) CLOSE(2)
-        code=atol(func_02040d98((Table *)data_0219d91c,data_020fe9e0));
-        if(data_021aa380==0x22) STATUS(2)
-        if(code!=200) {
-            if(code==302) {
-            data_0219d918=1;
-            if(P(data_0219d910,0x1118)) {
-                I(data_0219d910,0x1004)=-6;
-                DwcHttp_CleanupRequest(data_0219d91c);
-                data_0219d920.url=data_020fe47c;
-                data_0219d920.mode=0;
-                data_0219d920.size=0x200;
-                data_0219d920.alloc=alloc;
-                data_0219d920.free=free;
-                data_0219d920.timeout=20000;
-                if(strcmp((u8 *)data_020fe47c,(u8 *)data_020fe9ec)) data_0219d920.flag=1;
-                if(DwcHttp_InitRequest(data_0219d91c,&data_0219d920)) CLOSE(1)
-                if(!func_02040c48(info) || !DwcAuth_AppendRequestFields(data_0219d91c,info,1)) CLOSE(8)
-                if(DwcHttp_AppendFormField(data_0219d91c,data_020fea0c,data_020fea14,7) ||
-            ((s=P(data_0219d910,0x1118)), DwcHttp_AppendFormField(data_0219d91c,data_020fea1c,s,func_020aace8(s)))) CLOSE(8)
-                free(data_020fea2c,P(data_0219d910,0x1118),0);
-                P(data_0219d910,0x1118)=0;
-                if(func_02041f80(data_0219d91c)) CLOSE(1)
-                DwcHttp_StartRequestThread(data_0219d91c,OS_GetThreadPriority(gOsThreadInfo[1])-1);
-                if(I(data_0219d91c,0x1ba0)) OS_JoinThread(data_0219d91c+0x1b34);
-                switch(I(data_0219d91c,0x1020)) {
-                case 2: I(data_0219d910,0x1004)=-1;
-                default: CLOSE(3)
-                case 8: break;
-                }
-                CLOSE(7)
-            }
-            s=P(data_0219d91c,0x1a04);
-            if(!s) CLOSE(2)
-            P(data_0219d910,0x1114)=alloc(data_020fe95c,func_020aace8(s)+1);
-            copy=P(data_0219d910,0x1114);
-            if(!copy) CLOSE(4)
-            strncpy(copy,s,func_020aace8(s));
-            } else CLOSE(10)
+        if (DwcHttp_FinishHeaders(gDwcNetCheckHttp)) {
+            CLOSE(DWC_NETCHECK_ERROR_REQUEST)
         }
-        DwcHttp_CleanupRequest(data_0219d91c);
-        DWCi_BM_GetWiFiInfo(&rec);
-        if(rec.a==0) {
-            I(data_0219d910,0x1004)=-3;
-            *(unsigned short *)&data_0219d93c=0;
-            *((char *)&data_0219d93c+0x34)=0;
-            data_0219d93c.alloc=*(void *(**)(void *, unsigned int))(data_0219d910+0x1108);
-            *(Free *)((char *)&data_0219d93c+0x44)=*(Free *)(data_0219d910+0x110c);
-            if(func_020404dc(&data_0219d93c,data_0219d91c)) STATUS(5)
-            func_020402ec();
-            if(func_0204029c()!=21) {
-                if(func_0204029c()==9) I(data_0219d910,0x1004)=-1;
-                else {
-                    func_02040208(result);
-                    if(data_0219d914==1 && (result[0]==-23302 || func_0204029c()==11)) {
-                        I(data_0219d910,0x1004)=0;
-                        DwcAuth_FreeResources();
-                        STATUS(11)
+        DwcHttp_StartRequestThread(gDwcNetCheckHttp,
+                                   OS_GetThreadPriority(gOsThreadInfo.current) - 1);
+        if (gDwcNetCheckHttp->thread.id) {
+            OS_JoinThread(&gDwcNetCheckHttp->thread);
+        }
+        switch (gDwcNetCheckHttp->result) {
+        case DWC_HTTP_ERROR_RESOLVE:
+            gDwcNetCheckWork->errorCode = -1;
+        default:
+            CLOSE(DWC_NETCHECK_ERROR_CONNECT)
+        case DWC_HTTP_DONE:
+            break;
+        }
+        if (DwcHttp_ParseResponse(gDwcNetCheckHttp, 0) != 1) {
+            CLOSE(DWC_NETCHECK_ERROR_REPLY)
+        }
+        code = atol(DwcHttp_FindField(gDwcNetCheckHttp, gDwcNetCheckHttpResultKey));
+        if (gErrno == 0x22) {
+            STATUS(DWC_NETCHECK_ERROR_REPLY)
+        }
+        if (code != 200) {
+            if (code == 302) {
+                gDwcNetCheck_IsRedirected = 1;
+                if (gDwcNetCheckWork->bodyWayport) {
+                    gDwcNetCheckWork->errorCode = -6;
+                    DwcHttp_CleanupRequest(gDwcNetCheckHttp);
+                    gDwcNetCheckHttpParam.url = gDwcAuth_HttpParams.url;
+                    gDwcNetCheckHttpParam.method = DWC_HTTP_POST;
+                    gDwcNetCheckHttpParam.recvSize = 0x200;
+                    gDwcNetCheckHttpParam.alloc = allocFunc;
+                    gDwcNetCheckHttpParam.free = freeFunc;
+                    gDwcNetCheckHttpParam.timeout = 20000;
+                    if (strcmp((u8 *)gDwcAuth_HttpParams.url, (u8 *)gDwcNetCheckDefaultAuthUrl)) {
+                        gDwcNetCheckHttpParam.otherServer = 1;
                     }
-                    I(data_0219d910,0x1004)=result[0];
+                    if (DwcHttp_InitRequest(gDwcNetCheckHttp, &gDwcNetCheckHttpParam)) {
+                        CLOSE(DWC_NETCHECK_ERROR_REQUEST)
+                    }
+                    if (!DwcAuth_LoadDeviceFields(&fields) ||
+                        !DwcAuth_AppendRequestFields(gDwcNetCheckHttp, &fields, 1)) {
+                        CLOSE(DWC_NETCHECK_ERROR_FIELD)
+                    }
+                    if (DwcHttp_AppendFormField(gDwcNetCheckHttp, gDwcNetCheckActionKey, gDwcNetCheckMessageValue, 7) ||
+                        ((s = gDwcNetCheckWork->bodyWayport),
+                         DwcHttp_AppendFormField(gDwcNetCheckHttp, gDwcNetCheckHotSpotResponseKey, s,
+                                                 func_020aace8(s)))) {
+                        CLOSE(DWC_NETCHECK_ERROR_FIELD)
+                    }
+                    freeFunc(gDwcNetCheckFreeBodyWayportLabel, gDwcNetCheckWork->bodyWayport, 0);
+                    gDwcNetCheckWork->bodyWayport = 0;
+                    if (DwcHttp_FinishHeaders(gDwcNetCheckHttp)) {
+                        CLOSE(DWC_NETCHECK_ERROR_REQUEST)
+                    }
+                    DwcHttp_StartRequestThread(gDwcNetCheckHttp,
+                                               OS_GetThreadPriority(gOsThreadInfo.current) - 1);
+                    if (gDwcNetCheckHttp->thread.id) {
+                        OS_JoinThread(&gDwcNetCheckHttp->thread);
+                    }
+                    switch (gDwcNetCheckHttp->result) {
+                    case DWC_HTTP_ERROR_RESOLVE:
+                        gDwcNetCheckWork->errorCode = -1;
+                    default:
+                        CLOSE(DWC_NETCHECK_ERROR_CONNECT)
+                    case DWC_HTTP_DONE:
+                        break;
+                    }
+                    CLOSE(DWC_NETCHECK_HOTSPOT_ANSWERED)
+                }
+                s = gDwcNetCheckHttp->reply.buffer;
+                if (!s) {
+                    CLOSE(DWC_NETCHECK_ERROR_REPLY)
+                }
+                gDwcNetCheckWork->body302 = allocFunc(gDwcNetCheckAllocBody302Tag, func_020aace8(s) + 1);
+                copy = gDwcNetCheckWork->body302;
+                if (!copy) {
+                    CLOSE(DWC_NETCHECK_ERROR_MEMORY)
+                }
+                strncpy(copy, s, func_020aace8(s));
+            } else {
+                CLOSE(DWC_NETCHECK_ERROR_HTTP_STATUS)
+            }
+        }
+        DwcHttp_CleanupRequest(gDwcNetCheckHttp);
+        DWCi_BM_GetWiFiInfo(&wifiInfo);
+        if (wifiInfo.userId == 0) {
+            gDwcNetCheckWork->errorCode = -3;
+            gDwcNetCheckAuthConfig.ingamesn[0] = 0;
+            gDwcNetCheckAuthConfig.gsbrcd[0] = 0;
+            gDwcNetCheckAuthConfig.alloc = gDwcNetCheckWork->config.alloc;
+            gDwcNetCheckAuthConfig.free = gDwcNetCheckWork->config.free;
+            if (DwcAuth_StartRequest(&gDwcNetCheckAuthConfig, gDwcNetCheckHttp)) {
+                STATUS(DWC_NETCHECK_ERROR_AUTH_START)
+            }
+            DwcAuth_WaitForWorker();
+            if (DwcAuth_GetStatus() != DWC_AUTH_DONE) {
+                if (DwcAuth_GetStatus() == DWC_AUTH_ERROR_RESOLVE) {
+                    gDwcNetCheckWork->errorCode = -1;
+                } else {
+                    DwcAuth_CopyResult(&authResult);
+                    /* -23302: the login server answered with HTTP status 302. */
+                    if (gDwcNetCheck_AcceptsFailures == 1 &&
+                        (authResult.code == -23302 ||
+                         DwcAuth_GetStatus() == DWC_AUTH_ERROR_CONNECT)) {
+                        gDwcNetCheckWork->errorCode = 0;
+                        DwcAuth_FreeResources();
+                        STATUS(DWC_NETCHECK_CONNECTED)
+                    }
+                    gDwcNetCheckWork->errorCode = authResult.code;
                 }
                 DwcAuth_FreeResources();
-                STATUS(6)
+                STATUS(DWC_NETCHECK_ERROR_AUTH)
             }
             DwcAuth_FreeResources();
         }
-        if(code==200) { I(data_0219d910,0x1004)=0; STATUS(11) }
-        I(data_0219d910,0x1004)=-4;
-        data_0219d920.alloc=alloc;
-        data_0219d920.mode=0;
-        data_0219d920.free=free;
-        data_0219d920.size=0x1000;
-        data_0219d920.timeout=40000;
-        data_0219d920.url=data_020fe47c;
-        if(strcmp((u8 *)data_020fe47c,(u8 *)data_020fe9ec)) data_0219d920.flag=1;
-        if(DwcHttp_InitRequest(data_0219d91c,&data_0219d920)) CLOSE(1)
-        if(!func_02040c48(info) || !DwcAuth_AppendRequestFields(data_0219d91c,info,1)) CLOSE(8)
-        if(DwcHttp_AppendFormField(data_0219d91c,data_020fea0c,data_020fea4c,5) ||
-            ((s=P(data_0219d910,0x1114)), DwcHttp_AppendFormField(data_0219d91c,data_020fea54,s,func_020aace8(s)))) CLOSE(8)
-        free(data_020fe978,P(data_0219d910,0x1114),0);
-        P(data_0219d910,0x1114)=0;
-        if(func_02041f80(data_0219d91c)) CLOSE(1)
-        DwcHttp_StartRequestThread(data_0219d91c,OS_GetThreadPriority(gOsThreadInfo[1])-1);
-        if(I(data_0219d91c,0x1ba0)) OS_JoinThread(data_0219d91c+0x1b34);
-        switch(I(data_0219d91c,0x1020)) {
-        case 3:
-            DwcHttp_CleanupRequest(data_0219d91c);
-            if(data_0219d914==1) { I(data_0219d910,0x1004)=0; STATUS(11) }
-            STATUS(3)
-        case 2: I(data_0219d910,0x1004)=-1;
-        default: CLOSE(3)
-        case 8: break;
+        if (code == 200) {
+            gDwcNetCheckWork->errorCode = 0;
+            STATUS(DWC_NETCHECK_CONNECTED)
         }
-        if(DwcHttp_ParseResponse(data_0219d91c,0)!=1) CLOSE(2)
-        code=atol(func_02040d98((Table *)data_0219d91c,data_020fe9e0));
-        if(data_021aa380==0x22) CLOSE(2)
-        if(code!=200) {
-            DwcHttp_CleanupRequest(data_0219d91c);
-            if(data_0219d914==1 && code==302) { I(data_0219d910,0x1004)=0; STATUS(11) }
-            STATUS(2)
+        gDwcNetCheckWork->errorCode = -4;
+        gDwcNetCheckHttpParam.alloc = allocFunc;
+        gDwcNetCheckHttpParam.method = DWC_HTTP_POST;
+        gDwcNetCheckHttpParam.free = freeFunc;
+        gDwcNetCheckHttpParam.recvSize = 0x1000;
+        gDwcNetCheckHttpParam.timeout = 40000;
+        gDwcNetCheckHttpParam.url = gDwcAuth_HttpParams.url;
+        if (strcmp((u8 *)gDwcAuth_HttpParams.url, (u8 *)gDwcNetCheckDefaultAuthUrl)) {
+            gDwcNetCheckHttpParam.otherServer = 1;
         }
-        if(DwcHttp_DecodeField(data_0219d91c,data_020fea5c,tiny,4)<=0) CLOSE(9)
-        n=atol(tiny);
-        if(data_021aa380==0x22) CLOSE(9)
-        if(data_0219d914==1 && n==114) { I(data_0219d910,0x1004)=0; STATUS(11) }
-        if(n>=100) CLOSE(6)
-        nurl=DwcHttp_DecodeField(data_0219d91c,data_020fea68,0,0);
-        if(nurl<=0) CLOSE(9)
-        nbody=DwcHttp_DecodeField(data_0219d91c,data_020fea6c,0,0);
-        if(nbody<=0) CLOSE(9)
-        ndelay=DwcHttp_DecodeField(data_0219d91c,data_020fea74,0,0);
-        url=alloc(data_020fe994,nurl+1);
-        if(!url) CLOSE(4)
-        body=alloc(data_020fe9a0,nbody+1);
-        if(!body) CLOSE(4)
-        if(ndelay>0) {
-            delay=alloc(data_020fe9b0,ndelay+1);
-            if(!delay) CLOSE(4)
+        if (DwcHttp_InitRequest(gDwcNetCheckHttp, &gDwcNetCheckHttpParam)) {
+            CLOSE(DWC_NETCHECK_ERROR_REQUEST)
         }
-        n=DwcHttp_DecodeField(data_0219d91c,data_020fea68,url,nurl+1);
-        if(n<0) CLOSE(9)
-        url[n]=0;
-        n=DwcHttp_DecodeField(data_0219d91c,data_020fea6c,body,nbody+1);
-        if(n<0) CLOSE(9)
-        body[n]=0;
-        wait=0;
-        if(ndelay>0) {
-            n=DwcHttp_DecodeField(data_0219d91c,data_020fea74,delay,ndelay+1);
-            if(n<0) CLOSE(9)
-            delay[n]=0;
-            n=atol(delay);
-            if(data_021aa380==0x22) CLOSE(9)
-            wait=n*1000;
-            if(wait>180000) wait=180000;
+        if (!DwcAuth_LoadDeviceFields(&fields) ||
+            !DwcAuth_AppendRequestFields(gDwcNetCheckHttp, &fields, 1)) {
+            CLOSE(DWC_NETCHECK_ERROR_FIELD)
         }
-        DwcHttp_CleanupRequest(data_0219d91c);
-        I(data_0219d910,0x1004)=-5;
-        data_0219d920.alloc=alloc;
-        data_0219d920.url=url;
-        data_0219d920.free=free;
-        data_0219d920.mode=0;
-        data_0219d920.size=0x1000;
-        data_0219d920.timeout=120000;
-        if(DwcHttp_InitRequest(data_0219d91c,&data_0219d920)) CLOSE(1)
-        if(func_020414dc(data_0219d91c,body)) CLOSE(8)
-        if(func_02041f80(data_0219d91c)) CLOSE(1)
-        DwcHttp_StartRequestThread(data_0219d91c,OS_GetThreadPriority(gOsThreadInfo[1])-1);
-        if(I(data_0219d91c,0x1ba0)) OS_JoinThread(data_0219d91c+0x1b34);
-        switch(I(data_0219d91c,0x1020)) {
-        case 2: I(data_0219d910,0x1004)=-1;
-        default: CLOSE(3)
-        case 8: break;
+        if (DwcHttp_AppendFormField(gDwcNetCheckHttp, gDwcNetCheckActionKey, gDwcNetCheckParseAction, 5) ||
+            ((s = gDwcNetCheckWork->body302),
+             DwcHttp_AppendFormField(gDwcNetCheckHttp, gDwcNetCheckHtmlFieldName, s, func_020aace8(s)))) {
+            CLOSE(DWC_NETCHECK_ERROR_FIELD)
         }
-        if(DwcHttp_ParseResponse(data_0219d91c,1)!=1) CLOSE(2)
-        s=P(data_0219d91c,0x1a04);
-        if(!s) CLOSE(2)
-        P(data_0219d910,0x1118)=alloc(data_020fe9c0,func_020aace8(s)+1);
-        copy=P(data_0219d910,0x1118);
-        if(!copy) CLOSE(4)
-        strncpy(copy,s,func_020aace8(s));
-        DwcHttp_CleanupRequest(data_0219d91c);
+        freeFunc(gDwcNetCheckFreeBody302Tag, gDwcNetCheckWork->body302, 0);
+        gDwcNetCheckWork->body302 = 0;
+        if (DwcHttp_FinishHeaders(gDwcNetCheckHttp)) {
+            CLOSE(DWC_NETCHECK_ERROR_REQUEST)
+        }
+        DwcHttp_StartRequestThread(gDwcNetCheckHttp,
+                                   OS_GetThreadPriority(gOsThreadInfo.current) - 1);
+        if (gDwcNetCheckHttp->thread.id) {
+            OS_JoinThread(&gDwcNetCheckHttp->thread);
+        }
+        switch (gDwcNetCheckHttp->result) {
+        case DWC_HTTP_ERROR_CONNECT:
+            DwcHttp_CleanupRequest(gDwcNetCheckHttp);
+            if (gDwcNetCheck_AcceptsFailures == 1) {
+                gDwcNetCheckWork->errorCode = 0;
+                STATUS(DWC_NETCHECK_CONNECTED)
+            }
+            STATUS(DWC_NETCHECK_ERROR_CONNECT)
+        case DWC_HTTP_ERROR_RESOLVE:
+            gDwcNetCheckWork->errorCode = -1;
+        default:
+            CLOSE(DWC_NETCHECK_ERROR_CONNECT)
+        case DWC_HTTP_DONE:
+            break;
+        }
+        if (DwcHttp_ParseResponse(gDwcNetCheckHttp, 0) != 1) {
+            CLOSE(DWC_NETCHECK_ERROR_REPLY)
+        }
+        code = atol(DwcHttp_FindField(gDwcNetCheckHttp, gDwcNetCheckHttpResultKey));
+        if (gErrno == 0x22) {
+            CLOSE(DWC_NETCHECK_ERROR_REPLY)
+        }
+        if (code != 200) {
+            DwcHttp_CleanupRequest(gDwcNetCheckHttp);
+            if (gDwcNetCheck_AcceptsFailures == 1 && code == 302) {
+                gDwcNetCheckWork->errorCode = 0;
+                STATUS(DWC_NETCHECK_CONNECTED)
+            }
+            STATUS(DWC_NETCHECK_ERROR_REPLY)
+        }
+        if (DwcHttp_DecodeField(gDwcNetCheckHttp, gDwcNetCheckReturnCodeKey, returncd, sizeof(returncd)) <= 0) {
+            CLOSE(DWC_NETCHECK_ERROR_PARSE_REPLY)
+        }
+        n = atol(returncd);
+        if (gErrno == 0x22) {
+            CLOSE(DWC_NETCHECK_ERROR_PARSE_REPLY)
+        }
+        if (gDwcNetCheck_AcceptsFailures == 1 && n == 114) {
+            gDwcNetCheckWork->errorCode = 0;
+            STATUS(DWC_NETCHECK_CONNECTED)
+        }
+        if (n >= 100) {
+            CLOSE(DWC_NETCHECK_ERROR_AUTH)
+        }
+        urlSize = DwcHttp_DecodeField(gDwcNetCheckHttp, gDwcNetCheckUrlKey, 0, 0);
+        if (urlSize <= 0) {
+            CLOSE(DWC_NETCHECK_ERROR_PARSE_REPLY)
+        }
+        bodySize = DwcHttp_DecodeField(gDwcNetCheckHttp, gDwcNetCheckDataKey, 0, 0);
+        if (bodySize <= 0) {
+            CLOSE(DWC_NETCHECK_ERROR_PARSE_REPLY)
+        }
+        waitSize = DwcHttp_DecodeField(gDwcNetCheckHttp, gDwcNetCheckWaitKey, 0, 0);
+        url = allocFunc(gDwcNetCheckAllocUrlTag, urlSize + 1);
+        if (!url) {
+            CLOSE(DWC_NETCHECK_ERROR_MEMORY)
+        }
+        body = allocFunc(gDwcNetCheckAllocDataLenTag, bodySize + 1);
+        if (!body) {
+            CLOSE(DWC_NETCHECK_ERROR_MEMORY)
+        }
+        if (waitSize > 0) {
+            waitText = allocFunc(gDwcNetCheckAllocWaitTag, waitSize + 1);
+            if (!waitText) {
+                CLOSE(DWC_NETCHECK_ERROR_MEMORY)
+            }
+        }
+        n = DwcHttp_DecodeField(gDwcNetCheckHttp, gDwcNetCheckUrlKey, url, urlSize + 1);
+        if (n < 0) {
+            CLOSE(DWC_NETCHECK_ERROR_PARSE_REPLY)
+        }
+        url[n] = 0;
+        n = DwcHttp_DecodeField(gDwcNetCheckHttp, gDwcNetCheckDataKey, body, bodySize + 1);
+        if (n < 0) {
+            CLOSE(DWC_NETCHECK_ERROR_PARSE_REPLY)
+        }
+        body[n] = 0;
+        wait = 0;
+        if (waitSize > 0) {
+            n = DwcHttp_DecodeField(gDwcNetCheckHttp, gDwcNetCheckWaitKey, waitText, waitSize + 1);
+            if (n < 0) {
+                CLOSE(DWC_NETCHECK_ERROR_PARSE_REPLY)
+            }
+            waitText[n] = 0;
+            n = atol(waitText);
+            if (gErrno == 0x22) {
+                CLOSE(DWC_NETCHECK_ERROR_PARSE_REPLY)
+            }
+            /* The reply counts in seconds. */
+            wait = n * 1000;
+            if (wait > MAX_WAIT_MS) {
+                wait = MAX_WAIT_MS;
+            }
+        }
+        DwcHttp_CleanupRequest(gDwcNetCheckHttp);
+        gDwcNetCheckWork->errorCode = -5;
+        gDwcNetCheckHttpParam.alloc = allocFunc;
+        gDwcNetCheckHttpParam.url = url;
+        gDwcNetCheckHttpParam.free = freeFunc;
+        gDwcNetCheckHttpParam.method = DWC_HTTP_POST;
+        gDwcNetCheckHttpParam.recvSize = 0x1000;
+        gDwcNetCheckHttpParam.timeout = 120000;
+        if (DwcHttp_InitRequest(gDwcNetCheckHttp, &gDwcNetCheckHttpParam)) {
+            CLOSE(DWC_NETCHECK_ERROR_REQUEST)
+        }
+        if (DwcHttp_AppendRequestText(gDwcNetCheckHttp, body)) {
+            CLOSE(DWC_NETCHECK_ERROR_FIELD)
+        }
+        if (DwcHttp_FinishHeaders(gDwcNetCheckHttp)) {
+            CLOSE(DWC_NETCHECK_ERROR_REQUEST)
+        }
+        DwcHttp_StartRequestThread(gDwcNetCheckHttp,
+                                   OS_GetThreadPriority(gOsThreadInfo.current) - 1);
+        if (gDwcNetCheckHttp->thread.id) {
+            OS_JoinThread(&gDwcNetCheckHttp->thread);
+        }
+        switch (gDwcNetCheckHttp->result) {
+        case DWC_HTTP_ERROR_RESOLVE:
+            gDwcNetCheckWork->errorCode = -1;
+        default:
+            CLOSE(DWC_NETCHECK_ERROR_CONNECT)
+        case DWC_HTTP_DONE:
+            break;
+        }
+        if (DwcHttp_ParseResponse(gDwcNetCheckHttp, 1) != 1) {
+            CLOSE(DWC_NETCHECK_ERROR_REPLY)
+        }
+        s = gDwcNetCheckHttp->reply.buffer;
+        if (!s) {
+            CLOSE(DWC_NETCHECK_ERROR_REPLY)
+        }
+        gDwcNetCheckWork->bodyWayport = allocFunc(gDwcNetCheckAllocBodyWayportLabel, func_020aace8(s) + 1);
+        copy = gDwcNetCheckWork->bodyWayport;
+        if (!copy) {
+            CLOSE(DWC_NETCHECK_ERROR_MEMORY)
+        }
+        strncpy(copy, s, func_020aace8(s));
+        DwcHttp_CleanupRequest(gDwcNetCheckHttp);
         OS_Sleep(wait);
     }
 cleanup:
-    if(url) free(data_020fea7c,url,0);
-    if(body) free(data_020fea88,body,0);
-    if(delay) free(data_020fea94,delay,0);
+    if (url) {
+        freeFunc(gDwcNetCheckFreeUrlTag, url, 0);
+    }
+    if (body) {
+        freeFunc(gDwcNetCheckFreeDataTag, body, 0);
+    }
+    if (waitText) {
+        freeFunc(gDwcNetCheckFreeWaitTag, waitText, 0);
+    }
 }

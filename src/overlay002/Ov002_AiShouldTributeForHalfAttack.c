@@ -1,6 +1,6 @@
 #include "game/ov002_ai.h"
 
-extern int Ov002_GetSlotAttack(int, int);
+extern int Ov002_GetSlotAttack(int a, int b);
 extern int Ov002_AiFindPreferredTribute(int player, int forSummon);
 
 int Ov002_AiShouldTributeForHalfAttack(Ov002Effect *effect) {

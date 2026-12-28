@@ -1,4 +1,4 @@
-extern unsigned int WCMi_GetRssiAverage(void);
+extern int WCMi_GetRssiAverage(void);
 
 int WcmGetLinkLevel(void) {
     unsigned int v = WCMi_GetRssiAverage();

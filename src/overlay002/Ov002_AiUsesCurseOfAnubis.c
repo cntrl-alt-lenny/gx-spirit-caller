@@ -1,7 +1,7 @@
 #include "game/ov002_ai.h"
 
 extern int Ov002_CanStillEnterBattlePhase(int player);
-extern int func_ov002_021be384(int bit, int, int one);
+extern int Ov002_CanAttack(int player, int slot, int mode);
 
 int Ov002_AiUsesCurseOfAnubis(Ov002Effect *effect) {
     int i;
@@ -14,7 +14,7 @@ int Ov002_AiUsesCurseOfAnubis(Ov002Effect *effect) {
         return accum;
     }
     for (i = 0; i <= LAST_MONSTER_SLOT; i++) {
-        accum += func_ov002_021be384(effect->player, i, 1);
+        accum += Ov002_CanAttack(effect->player, i, 1);
     }
     return (accum >= 2) ? 1 : 0;
 }

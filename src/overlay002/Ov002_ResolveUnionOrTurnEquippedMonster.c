@@ -2,9 +2,9 @@
 
 extern int Ov002_GetEquippedSlot(int player, int slot);
 extern int Ov002_TryChangePosition(Ov002Effect *self, int player, int idx, int, int);
-extern int func_ov002_02226268(void *effect, int);
+extern int Ov002_ResolveUnionEquipOrSummon(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 
-int Ov002_ResolveUnionOrTurnEquippedMonster(Ov002Effect *effect, int previous) {
+int Ov002_ResolveUnionOrTurnEquippedMonster(Ov002Effect *effect, Ov002Effect *previous) {
     int player, idx, result;
     Ov002CardWord *slot;
 
@@ -20,5 +20,5 @@ int Ov002_ResolveUnionOrTurnEquippedMonster(Ov002Effect *effect, int previous) {
                 0);
         return 0;
     }
-    return func_ov002_02226268(effect, previous);
+    return Ov002_ResolveUnionEquipOrSummon(effect, previous);
 }

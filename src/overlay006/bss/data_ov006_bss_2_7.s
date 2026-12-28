@@ -8,8 +8,8 @@ gOv006_CardListPackTexts:
         .global gOv006_ClearSave
 gOv006_ClearSave:
         .space 0xc
-        .global data_ov006_0224f398
-data_ov006_0224f398:
+        .global gOv006_ClearSave_Request
+gOv006_ClearSave_Request:
         .space 0xc
         .global gOv006_ClearSaveTexts
 gOv006_ClearSaveTexts:
@@ -26,21 +26,21 @@ gOv006_CardStoreDestructor:
         .global gOv006_Filters
 gOv006_Filters:
         .space 0x2
-        .global data_ov006_0224f402
-data_ov006_0224f402:
+        .global gOv006_Filters_Frame
+gOv006_Filters_Frame:
         .space 0x2
-        .global data_ov006_0224f404
-data_ov006_0224f404:
+        .global gOv006_Filters_Level
+gOv006_Filters_Level:
         .space 0x2
-        .global data_ov006_0224f406
-data_ov006_0224f406:
+        .global gOv006_Filters_Attribute
+gOv006_Filters_Attribute:
         .space 0x2
-        .global data_ov006_0224f408
-data_ov006_0224f408:
+        .global gOv006_Filters_Type
+gOv006_Filters_Type:
         .space 0x2
-        .global data_ov006_0224f40a
-data_ov006_0224f40a:
+        .global gOv006_Filters_Icon
+gOv006_Filters_Icon:
         .space 0x2
-        .global data_ov006_0224f40c
-data_ov006_0224f40c:
+        .global gOv006_Filters_Genre
+gOv006_Filters_Genre:
         .space 0x3c

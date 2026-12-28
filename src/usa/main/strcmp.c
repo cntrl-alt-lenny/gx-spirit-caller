@@ -1,23 +1,28 @@
+/* strcmp on unsigned bytes. When both texts are equally far from a word boundary it compares word by
+ * word, and byte by byte again from the first word that differs or may hold the NUL. */
 #include <nitro/types.h>
 
+#define BYTE_HIGH_BITS 0x80808080
+#define MINUS_ONE_PER_BYTE 0xfefefeff 
+
 int strcmp(const u8 *left, const u8 *right) {
-    u32 c, d;
+    u32 c, other;
     int diff;
-    u32 n;
+    u32 offset;
 
     c = *left;
     diff = c - *right;
     if (diff) {
         return diff;
     }
-    n = (u32)left & 3;
-    if (((u32)right & 3) == n) {
-        if (n) {
+    offset = (u32)left & 3;
+    if (((u32)right & 3) == offset) {
+        if (offset) {
             if (!c) {
                 return 0;
             }
-            n = 3 - n;
-            while (n) {
+            offset = 3 - offset;
+            while (offset) {
                 c = *++left;
                 diff = c - *++right;
                 if (diff) {
@@ -26,22 +31,22 @@ int strcmp(const u8 *left, const u8 *right) {
                 if (!c) {
                     return 0;
                 }
-                -- n;
+                -- offset;
             }
             ++ left;
             ++right;
         }
         c = *(const u32 *)left;
-        d = *(const u32 *)right;
-        if ((c + 0xfefefeff) & ~c & 0x80808080) {
+        other = *(const u32 *)right;
+        if ((c + MINUS_ONE_PER_BYTE) & ~c & BYTE_HIGH_BITS) {
             goto byte_compare;
         }
-        while (c == d) {
+        while (c == other) {
             left += 4;
             right += 4;
             c = *(const u32 *)left;
-            d = *(const u32 *)right;
-            if ((c + 0xfefefeff) & 0x80808080) {
+            other = *(const u32 *)right;
+            if ((c + MINUS_ONE_PER_BYTE) & BYTE_HIGH_BITS) {
                 goto byte_compare;
             }
         }

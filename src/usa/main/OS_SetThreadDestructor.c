@@ -1,3 +1,6 @@
-void OS_SetThreadDestructor(void *p, int value) {
-    *(int *)((char *)p + 0xb4) = value;
+#include <nitro/os_thread.h>
+
+/* OSi_ExitThread calls destructor with the exit value; NULL for none. */
+void OS_SetThreadDestructor(OSThread *thread, void (*destructor)(int value)) {
+    thread->destructor = destructor;
 }

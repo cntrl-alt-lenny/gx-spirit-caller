@@ -10,8 +10,9 @@ struct Ov002287Self {
     u16 end : 1;
 };
 extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
-extern int Ov002_ResolveReviveSelf(struct Ov002287Self *effect, int unused1);
-int Ov002_ResolveMarkPlayerOrReviveSelf(struct Ov002287Self *self, int unused1) {
+struct Ov002Effect;
+extern int Ov002_ResolveReviveSelf(struct Ov002287Self *effect, struct Ov002Effect *unused1);
+int Ov002_ResolveMarkPlayerOrReviveSelf(struct Ov002287Self *self, struct Ov002Effect *unused1) {
     if (self->mode != 2) {
         Ov002_AddPlayerEffect(self->side, self->id, 0x11, self->value);
         return 0;

@@ -14,7 +14,7 @@ void Ov004_UpdateConsolesWaiting(void) {
     scene->list[0].kind = ROW_SELF;
     scene->list[0].language = gSave.nameLanguage;
     scene->list[0].looks = gSave.looks;
-    strcpy((char *)scene->list[0].name.text, data_02105989);
+    strcpy((char *)scene->list[0].name.text, gSave_Name);
     for (i = 1; i < LIST_ROWS; i++) {
         scene->list[i].kind = ROW_EMPTY;
     }

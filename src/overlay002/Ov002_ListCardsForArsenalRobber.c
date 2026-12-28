@@ -9,15 +9,15 @@ void Ov002_ListCardsForArsenalRobber(int player, int unused1, int unused2)
     u32 i = 0;
     Ov002CardWord *card;
 
-    if (i >= data_ov002_022cf16c.players[player & 1].deckCount) {
+    if (i >= gOv002_Duel.players[player & 1].deckCount) {
         return;
     }
-    card = data_ov002_022cf16c.players[player & 1].deck;
+    card = gOv002_Duel.players[player & 1].deck;
     do {
         if (Card_GetIcon(card->id) == 3) {
             Ov002_AddToCardList(player, DECK, i);
         }
         i++;
         card++;
-    } while (i < data_ov002_022cf16c.players[player & 1].deckCount);
+    } while (i < gOv002_Duel.players[player & 1].deckCount);
 }

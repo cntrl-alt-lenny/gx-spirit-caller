@@ -4,7 +4,7 @@
 
 #include "types.h"
 
-/* data_ov002_022cd300 is one object: Ov002_ResetDuelState clears all 0x1c bytes
+/* gOv002_Selection is one object: Ov002_ResetDuelState clears all 0x1c bytes
  * of it with one call, and 32 functions reach its last word through its start.
  *
  * Proven: the size, and the offset and width of every named member (each is read
@@ -66,6 +66,6 @@ typedef struct {
     u32 part3 : 8;
 } Ov002Selection;               /* 0x1c bytes */
 
-extern Ov002Selection data_ov002_022cd300;
+extern Ov002Selection gOv002_Selection;
 
 #endif /* GAME_OV002_SELECTION_H_ */

@@ -1,4 +1,4 @@
-#include "game/ov002_dialog.h"
+#include "../game/ov002_dialog.h"
 
 void Ov002_UpdateDialogButton(Ov002DialogButton *button) {
     if (button->active == 0) {

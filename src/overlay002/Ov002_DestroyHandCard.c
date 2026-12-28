@@ -1,15 +1,10 @@
 #include "game/ov002_areas.h"
+#include "game/ov002_duel.h"
 
-/* Ov002_DestroyHandCard: C-42 — arg-insert thunk (insert 11 as 2nd arg, shift others).
- *
- *   push {r3, lr}
- *   mov ip, r2; str r3, [sp]; mov r2, r1; mov r3, ip; mov r1, #11
- *   bl helper(self, 11, a, b, c)
- *   pop
- */
+extern void Ov002_QueueDestroyCardOutsideField(int player, int area, int unused,
+        const Ov002CardWord *card, int opposing);
 
-extern void Ov002_QueueDestroyCardOutsideField(void *side, int area, int a, int card, int opposing);
-
-void Ov002_DestroyHandCard(void *self, int a, int b, int c) {
-    Ov002_QueueDestroyCardOutsideField(self, HAND, a, b, c);
+/* Queues the destruction of a card in the hand of player. */
+void Ov002_DestroyHandCard(int player, int index, const Ov002CardWord *card, int opposing) {
+    Ov002_QueueDestroyCardOutsideField(player, HAND, index, card, opposing);
 }

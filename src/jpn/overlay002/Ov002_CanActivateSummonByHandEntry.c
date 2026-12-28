@@ -1,29 +1,18 @@
 #include "../game/ov002_effect_steps.h"
 
-extern char data_ov002_022cf098[];
-extern int Ov002_CanSpecialSummon(int);
+extern int Ov002_CanSpecialSummon(int player);
 
+/* The filter of these lists is a place in the hand: one of the hand cards must be listed. */
 int Ov002_CanActivateSummonByHandEntry(Ov002Effect *effect) {
-    int player;
-    unsigned int idx;
-    unsigned int count;
+    u32 handIndex;
 
-    player = effect->player;
-    if (((int (*)(int))Ov002_CanSpecialSummon)(player) == 0) {
+    if (Ov002_CanSpecialSummon(effect->player) == 0) {
         return 0;
     }
-    player = effect->player;
-    count = *(int *)(data_ov002_022cf098 + (player & 1) * (int)sizeof(Ov002Player));
-    idx = 0;
-    if (count > idx) {
-        do {
-            if (Ov002_CountListableCards(player, effect->id, idx) != 0) {
-                return 1;
-            }
-            idx++;
-            player = effect->player;
-        } while (idx < *(unsigned int *)(((char *)&DUEL) + (player & 1) * (int)sizeof(Ov002Player) +
-                0xc));
+    for (handIndex = 0; handIndex < DUEL.players[effect->player & 1].handCount; handIndex++) {
+        if (Ov002_CountListableCards(effect->player, effect->id, handIndex) != 0) {
+            return 1;
+        }
     }
     return 0;
 }

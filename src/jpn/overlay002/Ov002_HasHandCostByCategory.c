@@ -6,9 +6,9 @@ extern int Card_IsMonster(int id);
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 int Ov002_HasHandCostByCategory(int player, int remaining, int excluded, int kind) {
     u32 i = 0;
-    if (i < data_ov002_022cf08c.players[player & 1].handCount) {
+    if (i < gOv002_Duel.players[player & 1].handCount) {
     Ov002CardWord *entry;
-    Ov002Player *state = &data_ov002_022cf08c.players[player & 1];
+    Ov002Player *state = &gOv002_Duel.players[player & 1];
     entry = state->hand;
     do {
         int id = entry->id;

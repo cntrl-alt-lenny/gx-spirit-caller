@@ -4,7 +4,8 @@ extern void Touch_GetPoint(int *out_a, int *out_b);
 extern unsigned int Touch_IsPressed(void);
 extern unsigned int Touch_IsReleased(void);
 extern unsigned int Touch_IsHeld(void);
-extern int Sound_PlayEffect(int sound, int slot, int value, int flags);
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern int Ov002_HitTestDialogButton(Ov002DialogButton *button, int x, int y);
 extern void Ov002_PressDialogButton(Ov002DialogButton *button);
 extern int Ov002_IsDialogChoiceEnabled(Ov002Dialog *dialog, int index);
@@ -12,7 +13,7 @@ extern void Ov002_DrawDialogChoice(Ov002Dialog *dialog, int index);
 extern int Ov002_GetDialogTop(Ov002Dialog *dialog);
 extern void Ov002_HandleCardListTouch(Ov002Dialog *dialog);
 typedef struct { int v[2]; } Pair;
-extern Pair data_ov002_022ca3d0;
+extern Pair gOv002_ResultTouchRowY;
 
 void Ov002_HandleDialogTouch(Ov002Dialog *dialog) {
     int x, y;
@@ -86,7 +87,7 @@ void Ov002_HandleDialogTouch(Ov002Dialog *dialog) {
         }
         break;
     case PROMPT_RESULT: {
-        Pair positions = data_ov002_022ca3d0;
+        Pair positions = gOv002_ResultTouchRowY;
         for (i = 0; i < 2; i++) {
             if (y >= positions.v[i] && y < positions.v[i] + 16) {
                 oldIndex = i + 1;

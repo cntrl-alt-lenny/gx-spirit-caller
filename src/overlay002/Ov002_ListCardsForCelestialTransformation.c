@@ -1,18 +1,22 @@
-#include "game/ov002_areas.h"
+#include "game/ov002_effect_steps.h"
 
-/* Ov002_ListCardsForCelestialTransformation: kind-11 post if the idx card maps nonzero, is type 17,
- * and func_ov002_021ca440 holds. */
-#include "ov002_core.h"
 extern int Card_IsMonster(int id);
-extern int Card_GetType(int id);
-extern int func_ov002_021ca440(int player, int id);
-void Ov002_ListCardsForCelestialTransformation(int player, int arg1, int idx) {
-    int id = ((struct Ov002Slot *)((char *)data_ov002_022cf16c + (player & 1) * 0x868 + idx * 4 + 288))->id;
-    if (Card_IsMonster(id) == 0)
+extern u32 Card_GetType(int id);
+extern int Ov002_CanSpecialSummonCard(int player, int cardId);
+
+/* The filter is a place in the hand: list that card if it is a monster of type 17 that can be Special
+ * Summoned. */
+void Ov002_ListCardsForCelestialTransformation(int player, int unusedCard, int handIndex) {
+    int id = DUEL.players[player & 1].hand[handIndex].id;
+
+    if (Card_IsMonster(id) == 0) {
         return;
-    if (Card_GetType(id) != 17)
+    }
+    if (Card_GetType(id) != 17) {
         return;
-    if (func_ov002_021ca440(player, id) == 0)
+    }
+    if (Ov002_CanSpecialSummonCard(player, id) == 0) {
         return;
-    Ov002_AddToCardList(player, HAND, idx);
+    }
+    Ov002_AddToCardList(player, HAND, handIndex);
 }

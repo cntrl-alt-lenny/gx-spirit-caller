@@ -1,10 +1,10 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_battle.h"
 
-extern int Ov002_CanActivateOncePerTurn(Ov002Effect *effect, int);
+extern int Ov002_CanActivateOncePerTurn(Ov002Effect *effect, Ov002Effect *unusedContext);
 
-int func_ov002_0220721c(Ov002Effect *effect, int context) {
-    unsigned int flags = *(unsigned int *)(data_ov002_022cf0cc + (effect->player & 1) *
+int func_ov002_0220721c(Ov002Effect *effect, Ov002Effect *context) {
+    unsigned int flags = *(unsigned int *)(gOv002_Duel_SlotFlags + (effect->player & 1) *
             (int)sizeof(Ov002Player) +
             effect->slot * (int)sizeof(Ov002Slot));
     if (((flags >> 22) & 1) + ((flags >> 23) & 1) != 0) {

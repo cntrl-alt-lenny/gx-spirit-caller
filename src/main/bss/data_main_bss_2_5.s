@@ -10,9 +10,9 @@
 
         .bss
 
-        .global data_02105bb0
-data_02105bb0:
+        .global gSave_Recipes
+gSave_Recipes:
         .space 0x10
-        .global data_02105bc0
-data_02105bc0:
+        .global gSave_OwnedCardCounts
+gSave_OwnedCardCounts:
         .space 0x2f8

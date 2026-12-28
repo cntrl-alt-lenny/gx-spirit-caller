@@ -1,22 +1,20 @@
-extern char gOsThreadInfo[];
+#include <nitro/os_thread.h>
 
-typedef struct Node {
-    char _pad00[0x68];
-    struct Node *next;
-} Node;
+extern OSThreadInfo gOsThreadInfo;
 
-void OSi_RemoveThreadFromList(Node *node) {
-    Node *cur;
-    Node *prev = 0;
+/* Takes a thread out of the list of all threads. It must be in the list: that is not checked. */
+void OSi_RemoveThreadFromList(OSThread *thread) {
+    OSThread *cur;
+    OSThread *prev = NULL;
 
-    cur = *(Node **)(gOsThreadInfo + 0x8);
-    while (cur != 0 && cur != node) {
+    cur = gOsThreadInfo.list;
+    while (cur != NULL && cur != thread) {
         prev = cur;
-        cur = cur->next;
+        cur = cur->nextInList;
     }
-    if (prev == 0) {
-        *(Node **)(gOsThreadInfo + 0x8) = node->next;
+    if (prev == NULL) {
+        gOsThreadInfo.list = thread->nextInList;
     } else {
-        prev->next = node->next;
+        prev->nextInList = thread->nextInList;
     }
 }

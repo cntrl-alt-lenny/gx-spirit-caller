@@ -1,5 +1,5 @@
-extern int data_0219dac0;
+extern int gDwcErrorKind;
 
 int Dwc_HasError(void) {
-    return data_0219dac0 != 0;
+    return gDwcErrorKind != 0;
 }

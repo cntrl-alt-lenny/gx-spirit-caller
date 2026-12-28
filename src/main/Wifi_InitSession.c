@@ -1,42 +1,48 @@
 #include <nitro/mi.h>
 
-typedef void *(*alloc_t)(int size, int align);
-typedef void (*finish_t)(void *p);
-typedef struct { char _pad[0xebc]; alloc_t fn; } ctx_02032e38_t;
-typedef struct {
-    char pad[0xeac];
-    int count;
-    int timeout;
-    char pad2[8];
-    alloc_t alloc;
-    finish_t finish;
-} context_t;
-extern int data_020fe468;
-extern void Link_SetKind(int p);
-extern void func_0203267c(void *p);
-extern void *func_0203269c(int a, int b, int c);
-extern int func_020326bc(int a, void *b);
-extern int func_020326d4(ctx_02032e38_t *ctx, int count);
-extern int func_02033054(alloc_t alloc, finish_t finish, ...);
-extern void func_020454f0(int a, int b);
+#include "game/wifi_session.h"
 
-int Wifi_InitSession(context_t *ctx, int count, alloc_t alloc, finish_t finish) {
+#define MAX_FRIEND_RECORDS 64
+
+extern int gWifiUserInfoStatus;             /* below 0: the saved settings are not read yet */
+extern void Link_SetKind(int kind);
+extern void Wifi_SetSession(WifiSession *session);
+extern void *Wifi_AllocateSessionMemory(int a, int b, int c);
+extern void Wifi_FreeSessionMemory(int kind, void *block);
+extern int Wifi_AllocateFriendList(WifiSession *session, int count);
+extern int Wifi_InitSavedSettings(void *(*alloc)(int size, int align), void (*free)(void *block),
+        int unused2);
+extern void Dwc_SetMemoryCallbacks(int alloc, int free);
+
+/* Makes the session, unless one is given, and reads the saved Wi-Fi settings. Returns below 0 when
+ * memory is short or the settings cannot be read. */
+int Wifi_InitSession(WifiSession *session, int friendCount, void *(*alloc)(int size, int align),
+                     void (*free)(void *block)) {
     int result;
-    if (ctx == 0) {
-        ctx = alloc(0xfa4, 4);
-        if (ctx == 0) return -1;
-        MI_CpuFill8(ctx, 0, 0xfa4);
-        ctx->alloc = alloc;
-        if (count > 0x40) count = 0x40;
-        ctx->finish = finish;
-        ctx->timeout = 0x7530;
-        ctx->count = count;
-        if (func_020326d4((ctx_02032e38_t *)ctx, count) < 0) return -1;
-        func_0203267c(ctx);
+
+    if (session == 0) {
+        session = alloc(sizeof(WifiSession), 4);
+        if (session == 0) {
+            return -1;
+        }
+        MI_CpuFill8(session, 0, sizeof(WifiSession));
+        session->alloc = alloc;
+        if (friendCount > MAX_FRIEND_RECORDS) {
+            friendCount = MAX_FRIEND_RECORDS;
+        }
+        session->free = free;
+        session->timeout = 30000;
+        session->friendCount = friendCount;
+        if (Wifi_AllocateFriendList(session, friendCount) < 0) {
+            return -1;
+        }
+        Wifi_SetSession(session);
     }
     Link_SetKind(2);
-    result = data_020fe468;
-    if (result < 0) result = func_02033054(alloc, finish, 0);
-    func_020454f0((int)func_0203269c, (int)func_020326bc);
+    result = gWifiUserInfoStatus;
+    if (result < 0) {
+        result = Wifi_InitSavedSettings(alloc, free, 0);
+    }
+    Dwc_SetMemoryCallbacks((int)Wifi_AllocateSessionMemory, (int)Wifi_FreeSessionMemory);
     return result;
 }

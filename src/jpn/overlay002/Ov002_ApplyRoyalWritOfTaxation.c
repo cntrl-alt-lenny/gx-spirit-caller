@@ -4,7 +4,7 @@
 extern int Card_HasSameName(int first, int second);
 extern void Ov002_QueueShowCardEffect(int player, int cardId);
 extern int Ov002_QueueLoseLifePointsByEffect(int side, int amount, int check, int card);
-extern void Ov002_QueueUpdateEffectNodeToClear(int, int, int, int);
+extern void Ov002_QueueUpdateEffectNodeToClear(int player, int slot, int effectId, int value);
 
 void Ov002_ApplyRoyalWritOfTaxation(int cardId) {
     int pass, side;

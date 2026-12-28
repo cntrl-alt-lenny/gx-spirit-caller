@@ -2,19 +2,22 @@
 
 struct Card { unsigned short id; unsigned short side : 1; unsigned short rest : 15; };
 struct State { char pad[0x5a8]; int mode; };
-extern struct State data_ov002_022ce1a8;
+extern struct State gOv002_Chain;
 extern void Ov002_ShowPrompt(int player, int text);
 extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
-extern int *Ov002_GetChosenListCard(void);
+struct Ov002CardWord;
+extern struct Ov002CardWord *Ov002_GetChosenListCard(void);
 extern int Ov002_CountFreeMonsterZones(int arg0);
 extern int Ov002_CanSpecialSummon(int a);
 extern void Ov002_QueueSetHandOpen(int player, int open);
 extern void Ov002_QueueDeckShuffle(int player);
 extern int Ov002_ListCards(int player, int card, int filter);
-extern void func_ov002_0226af64(int player);
-extern void func_ov002_0227acc8(int player, void *card, int faceUp, int sourceAndFlags);
+extern void Ov002_RequestShowOtherDeck(int player);
+struct Ov002CardWord;
+extern void func_ov002_0227acc8(int player, struct Ov002CardWord *card, int faceUp,
+        int sourceAndFlags);
 int Ov002_ResolveCathedralOfNobles(struct Card *self) {
-    switch (data_ov002_022ce1a8.mode) {
+    switch (gOv002_Chain.mode) {
     case 0x80:
         if (Ov002_CountFreeMonsterZones(self->side) == 0) return 0;
         if (Ov002_CanSpecialSummon(self->side) == 0) return 0;
@@ -35,7 +38,7 @@ int Ov002_ResolveCathedralOfNobles(struct Card *self) {
         Ov002_QueueSetHandOpen(self->side, 1);
         return 0x6d;
     case 0x6d:
-        func_ov002_0226af64(1 - self->side);
+        Ov002_RequestShowOtherDeck(1 - self->side);
         return 0x6c;
     case 0x6c:
         Ov002_QueueSetHandOpen(self->side, 0);
@@ -46,3 +49,4 @@ int Ov002_ResolveCathedralOfNobles(struct Card *self) {
     }
     return 0;
 }
+

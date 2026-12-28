@@ -22,7 +22,7 @@ enum { OFF_FIELD_TRIGGER = 2, EVENT_USE_SPELL_TRAP_TABLE = 35 };
 int Ov002_GetTargetCopy(Ov002Effect *effect, int index);
 u16 Ov002_GetTargetSlot(Ov002Effect *effect, int index);
 int Ov002_IsTargetStillThere(Ov002Effect *self, int idx, int *out);
-int Ov002_EffectFitsSlot(int effect, int player, int slot);
+int Ov002_EffectFitsSlot(Ov002Effect *effect, int player, int slot);
 int Ov002_CountFittingSlots(void *effect);
 int Ov002_GetSlotType(int player, int slot);
 void Ov002_StartSlotSelection(int player, int selectionCard, int filter);
@@ -30,8 +30,8 @@ void Ov002_QueueAddSlotEffect(int player, int slot, u16 effect, int kind, u16 va
 int Ov002_SlotHasEffect(int player, int slot, int effectId);
 
 /* Slot checks for immunity, targeting, destruction and equipping, respectively. */
-int func_ov002_021c1d64(Ov002Effect *effect, int player, int slot);
-int func_ov002_021c1e10(Ov002Effect *card, int side, int slot);
+int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *effect, int player, int slot);
+int Ov002_CanTargetSlot(Ov002Effect *effect, int player, int slot);
 int func_ov002_021c1fa4(Ov002Effect *card, int side, int slot, int check);
 int Ov002_MeetsEquipRules(Ov002Effect *self, int player, int idx);
 

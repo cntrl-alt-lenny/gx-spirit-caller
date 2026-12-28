@@ -1,20 +1,11 @@
-extern char *GetSystemWork(void);
+#include "game/system_calls.h"
 
-int SysWork_IsFirstShipDue(int arg) {
-    char *state;
+/* The first ship comes on weekday 0, with enough points. It does not need the second ship. */
+int SysWork_IsFirstShipDue(int weekday) {
+    SavedSystem *system = SAVED_SYSTEM();
 
-    state = GetSystemWork();
-    if (arg != 0) {
-        goto zero;
+    if (weekday == 0 && system->shipPoints >= SHIP_POINTS_DUE) {
+        return 1;
     }
-    {
-        unsigned int v = *(int *)(state + 0x8e4);
-        unsigned int byte2 = (v << 8) >> 24;
-
-        if (byte2 >= 0xf) {
-            return 1;
-        }
-    }
-zero:
     return 0;
 }

@@ -1,26 +1,18 @@
-typedef unsigned short u16;
-extern int data_ov002_022cf17c[];
-extern int data_ov002_022cf188[];
-extern int data_ov002_022cf180[];
+#include "game/ov002_effect_steps.h"
 
-struct Self02207528 {
-    u16 f_0;
-    u16 b0 : 1;
-    u16 : 5;
-    u16 kind : 6;
-    u16 : 4;
-};
+/* Needs two cards in the Deck. Unless used through the Spell/Trap table, also at least four removed
+ * cards and an empty Graveyard. */
+int Ov002_CanActivateChaosGreed(Ov002Effect *effect) {
+    int player = effect->player & 1;
 
-int Ov002_CanActivateChaosGreed(struct Self02207528 *self) {
-    int b0 = self->b0 & 1;
-    if ((unsigned)(*(int *)((char *)data_ov002_022cf17c + b0 * 0x868)) < 2)
+    if (DUEL.players[player].deckCount < 2) {
         return 0;
-    if (self->kind == 0x23)
+    }
+    if (effect->event == EVENT_USE_SPELL_TRAP_TABLE) {
         return 1;
-    if ((unsigned)(*(int *)((char *)data_ov002_022cf188 + b0 * 0x868)) < 4)
-        goto ret0;
-    if (*(int *)((char *)data_ov002_022cf180 + b0 * 0x868) == 0)
+    }
+    if (DUEL.players[player].removedCount >= 4 && DUEL.players[player].graveCount == 0) {
         return 1;
-ret0:
+    }
     return 0;
 }

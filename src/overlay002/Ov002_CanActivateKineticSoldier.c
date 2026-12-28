@@ -1,18 +1,15 @@
-#include "ov002_core.h"
+#include "game/ov002_effect_steps.h"
+#include "game/ov002_battle.h"
 
-extern int Ov002_GetSlotType(int player, int slot);
+enum { TYPE_WARRIOR = 15 };
 
-struct SelfF2Bits { u16 bit0:1; u16 field5:5; u16 rest:10; };
-
-int Ov002_CanActivateKineticSoldier(void *self) {
-    struct SelfF2Bits *bits = (struct SelfF2Bits *)((char *)self + 2);
-    if (*(int *)(gOv002_Battle + 0x0) == bits->bit0 &&
-        *(int *)(gOv002_Battle + 0x1c) == bits->field5) {
-        return Ov002_GetSlotType(*(int *)(gOv002_Battle + 0x4), *(int *)(gOv002_Battle + 0x20)) == 0xf;
+/* The card is in this battle, on either side, and fights a Warrior. */
+int Ov002_CanActivateKineticSoldier(Ov002Effect *effect) {
+    if (BATTLE.player == effect->player && BATTLE.slot == effect->slot) {
+        return Ov002_GetSlotType(BATTLE.other, BATTLE.otherSlot) == TYPE_WARRIOR;
     }
-    if (*(int *)(gOv002_Battle + 0x4) == bits->bit0 &&
-        *(int *)(gOv002_Battle + 0x20) == bits->field5) {
-        return Ov002_GetSlotType(*(int *)(gOv002_Battle + 0x0), *(int *)(gOv002_Battle + 0x1c)) == 0xf;
+    if (BATTLE.other == effect->player && BATTLE.otherSlot == effect->slot) {
+        return Ov002_GetSlotType(BATTLE.player, BATTLE.slot) == TYPE_WARRIOR;
     }
     return 0;
 }

@@ -1,15 +1,12 @@
-#include "game/ov002_areas.h"
+#include "../game/ov002_chain.h"
 
-/* ldrh r4, [r5]; mov r3, #0; mov r2, #14; strh r3, [r5]
- *   bl Ov002_MoveSlotsByEffect(self, r1_unchanged, 14, 0)
- *   strh r4, [r5]; pop
- */
+extern u32 Ov002_MoveSlotsByEffect(Ov002Effect *arg, u32 mask, int kind, int flags);
 
-extern unsigned int Ov002_MoveSlotsByEffect(void *self, int mask, int kind, int flags);
-
+/* Like Ov002_SendSlotsToGrave, but the effect's card id, the halfword at p, reads 0 during the
+ * call. */
 void Ov002_SendSlotsWithoutSourceId(unsigned short *p, int arg1) {
     unsigned short saved = *p;
     *p = 0;
-    Ov002_MoveSlotsByEffect(p, arg1, GRAVE, 0);
+    Ov002_MoveSlotsByEffect((Ov002Effect *)p, arg1, GRAVE, 0);
     *p = saved;
 }

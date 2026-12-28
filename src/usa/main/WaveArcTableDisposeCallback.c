@@ -1,7 +1,7 @@
-extern void DisposeCallback(int a, int b, int c);
-extern void SND_DestroyWaveArc(int obj);
+extern void DisposeCallback(int memory, int arc, int file);
+extern void SND_DestroyWaveArc(void *waveArc);
 
-void WaveArcTableDisposeCallback(int a, int unused, int b, int c) {
-    DisposeCallback(a, b, c);
-    SND_DestroyWaveArc(a);
+void WaveArcTableDisposeCallback(void *memory, int size, int arc, int file) {
+    DisposeCallback((int)memory, arc, file);
+    SND_DestroyWaveArc(memory);
 }

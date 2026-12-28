@@ -72,7 +72,7 @@ src/overlay022/gOv022_Messages.c:
     complete
     .rodata start:0x021ab8e4 end:0x021ab98c
 
-src/overlay022/data_ov022_021ab9a0.c:
+src/overlay022/gOv022_GameOverFilePaths.c:
     complete
     .data start:0x021ab9a0 end:0x021ab9bc
 

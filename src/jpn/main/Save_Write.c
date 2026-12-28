@@ -3,7 +3,7 @@
 #include <nitro/os_lock.h>
 
 extern void Scene_RecordCurrent(void);
-extern u32 func_02094a30(void *src, u32 size, u8 *dst); /* compress, zero on failure */
+extern u32 Compression_PackLz(void *src, u32 size, u8 *dst); /* compress, zero on failure */
 extern void ErrorScreen_HaltOnWrite(void);
 
 /* The checksum covers the bytes as stored, including compression when it succeeds. */
@@ -20,7 +20,7 @@ int Save_Write(void) {
     header.magic = SAVE_MAGIC;
     header.sequence = ++SAVE_SEQUENCE;
     data = buffer;
-    header.length = func_02094a30(&gSave, SAVE_BYTES, buffer);
+    header.length = Compression_PackLz(&gSave, SAVE_BYTES, buffer);
     if (header.length == 0) {
         header.length = SAVE_BYTES;
         data = &gSave;
@@ -29,7 +29,7 @@ int Save_Write(void) {
     if (CARD_IsEnabled() != 0) {
         lock = OS_GetLockID();
         if (lock != -3) {
-            func_0209bef0(lock & 0xffff);
+            Cartridge_LockBackup(lock & 0xffff);
             error = gSaveState.error |= !CARDi_RequestStreamCommand(0, (u32)&copy,
                 sizeof(copy), 0, 0, 0, 6, 1, 0);
             for (copy = 0; copy < 2 && error == 0; copy++) {
@@ -46,7 +46,7 @@ int Save_Write(void) {
                     break;
                 }
             }
-            func_0209bee0((u16)lock);
+            Cartridge_UnlockBackup((u16)lock);
             OS_ReleaseLockID((u16)lock);
         }
     }

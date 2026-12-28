@@ -319,7 +319,7 @@ int Ov005_AddKeyboardSprites(Keyboard *keyboard) {
         ADD_CELL(cell, 1, 2);
     }
     if ((int)keyboard->kind < KEYBOARD_FIRST_NAME) {        /* (int) to match */
-        button = data_ov005_021b1976;
+        button = gOv005_KeyboardCommandButtons;
         cell = CELL_RETURN;
         if (keyboard->input == INPUT_KEYS && Ov005_IsTouchInRect(keyboard, button)) {
             cell++;

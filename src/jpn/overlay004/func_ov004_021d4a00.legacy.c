@@ -1,4 +1,4 @@
-/* Does nothing: its address is in the table gOv004_WifiStates. The name is the address, so each
+/* Does nothing: its address is in the table gOv004_WifiStates. Each
  * region has its own file. */
 void Ov004_WifiUnused22(void) {
 }

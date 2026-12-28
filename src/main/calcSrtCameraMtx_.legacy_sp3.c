@@ -9,17 +9,21 @@ typedef struct {
 } Scale_021a18b8;
 
 extern Scale_021a18b8 gG3dGlobal;
-extern MtxFx33 data_021a1974;
-extern MtxFx43 data_021a19e8;
-extern int data_021a1904;
-extern int data_021a1a18;
+extern MtxFx33 gG3dGlobal_ModelRotation;
+extern MtxFx43 gG3dGlobal_SrtCameraMtx;
+extern int gNNS_G3dGlb_CameraMtx;
+extern int gNNS_G3dGlb_InvSrtCameraMtx;
 
-extern void MTX_Concat43(MtxFx33 *left, int *right, MtxFx43 *out);
+struct Matrix43;
+extern void MTX_Concat43(struct Matrix43 *left, struct Matrix43 *right, struct Matrix43 *out);
 extern void MTX_ScaleApply43(MtxFx43 *src, MtxFx43 *dst, fx32 x, fx32 y, fx32 z);
 extern int MTX_Inverse43(MtxFx43 *src, int *out);
 
 void calcSrtCameraMtx_(void) {
-    MTX_Concat43(&data_021a1974, &data_021a1904, &data_021a19e8);
-    MTX_ScaleApply43(&data_021a19e8, &data_021a19e8, gG3dGlobal.x, gG3dGlobal.y, gG3dGlobal.z);
-    MTX_Inverse43(&data_021a19e8, &data_021a1a18);
+    /* the rotation is followed by the translation: together a 4x3 matrix */
+    MTX_Concat43((struct Matrix43 *)&gG3dGlobal_ModelRotation,
+                 (struct Matrix43 *)&gNNS_G3dGlb_CameraMtx,
+                 (struct Matrix43 *)&gG3dGlobal_SrtCameraMtx);
+    MTX_ScaleApply43(&gG3dGlobal_SrtCameraMtx, &gG3dGlobal_SrtCameraMtx, gG3dGlobal.x, gG3dGlobal.y, gG3dGlobal.z);
+    MTX_Inverse43(&gG3dGlobal_SrtCameraMtx, &gNNS_G3dGlb_InvSrtCameraMtx);
 }

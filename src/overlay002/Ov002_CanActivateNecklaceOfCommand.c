@@ -1,18 +1,15 @@
-struct Ov0220980cSelf {
-    char _pad0[2];
-    unsigned short b0 : 1;
-};
+#include "game/ov002_chain.h"
 
-extern char data_ov002_022cf17c[];
-extern char data_ov002_022cf178[];
+/* A card in the player's Deck or in the opponent's hand. */
+int Ov002_CanActivateNecklaceOfCommand(Ov002Effect *effect) {
+    unsigned int player = effect->player;
 
-int Ov002_CanActivateNecklaceOfCommand(struct Ov0220980cSelf *self) {
-    unsigned bit0 = self->b0;
-
-    if (*(int *)(data_ov002_022cf17c + (bit0 & 1) * 0x868) != 0)
-        goto ret1;
-    if (*(int *)(data_ov002_022cf178 + ((1 - bit0) & 1) * 0x868) == 0)
+    if (DUEL.players[player & 1].deckCount != 0) {
+        goto yes;
+    }
+    if (DUEL.players[(1 - player) & 1].handCount == 0) {
         return 0;
-ret1:
+    }
+yes:
     return 1;
 }

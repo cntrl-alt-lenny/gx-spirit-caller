@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 
-int Ov002_ResolveApplySelfBattleEffect(Ov002Effect *effect, int unusedPrevious) {
+int Ov002_ResolveApplySelfBattleEffect(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     int side = effect->player;
     int idx = effect->slot;
     Ov002CardWord *slot = &SLOT(side, idx).card;

@@ -2,7 +2,7 @@
 
 enum { METAMORPHOSIS = 0x15a3 };
 
-extern int Ov002_CountInHand(int, int);
+extern int Ov002_CountInHand(int player, int cardId);
 extern int Ov002_HasRequiredSummonMonster(int player, int cardId);
 
 int Ov002_CanSummonElementalHeroNeoBubbleman(int player, int cardId) {

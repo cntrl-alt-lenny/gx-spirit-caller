@@ -2,7 +2,7 @@
 #include "game/card_ids.h"
 
 extern int Card_GetFlipKind(int id);
-extern int func_ov002_021badb0(Ov002BattleCard *card);
+extern int Ov002_IsBattleCardEffectEnabled(Ov002BattleCard *card);
 extern int Ov002_GetSlotType(int player, int slot);
 extern void Ov002_QueueCommand(u16 command, u16 first, u16 second, u16 third);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, u16 effect, int kind, u16 value);
@@ -13,8 +13,8 @@ extern int Ov002_ApplyDuplicateRule1343(void);
 extern int Ov002_RecheckReaperDestruction(void);
 
 /* Using the macro directly changes the compiled instructions. */
-static inline u32 pack(u32 player, u32 slot, int card) {
-    return CARD_TRIGGER(AFTER_DAMAGE_TRIGGER, player, slot, card);
+static inline u32 pack(u32 player, u32 slot, int cardId) {
+    return CARD_TRIGGER(AFTER_DAMAGE_TRIGGER, player, slot, cardId);
 }
 
 /* Check both monsters' effects after damage, then the target's flip effect. */
@@ -54,7 +54,7 @@ int Ov002_TriggerAfterDamageEffects(int player) {
             break;
         case 0x112f:
         case 0x1135:
-            if (func_ov002_021badb0(attacker)) {
+            if (Ov002_IsBattleCardEffectEnabled(attacker)) {
                 Ov002_QueueCardActivation(player, BATTLE.slot, attacker->packed);
                 Ov002_QueueCommand((other ? SECOND_PLAYER : 0) | DUEL_CMD_SET_STEEL_SCORPION_COUNT,
                         (u16)BATTLE.otherSlot, 5, 0);
@@ -89,14 +89,16 @@ int Ov002_TriggerAfterDamageEffects(int player) {
             trigger = 1;
             break;
         case STEEL_SCORPION:
-            if (func_ov002_021badb0(target) && Ov002_GetSlotType(player, BATTLE.slot) != 7) {
+            if (Ov002_IsBattleCardEffectEnabled(target) &&
+                    Ov002_GetSlotType(player, BATTLE.slot) != 7) {
                 Ov002_QueueCardActivation(other, BATTLE.otherSlot, target->packed);
                 Ov002_QueueCommand((player ? SECOND_PLAYER : 0) | DUEL_CMD_SET_STEEL_SCORPION_COUNT,
                         (u16)BATTLE.slot, 3, 0);
             }
             break;
         case 0x1208:
-            if (func_ov002_021badb0(target) && Ov002_GetSlotType(player, BATTLE.slot) != 2) {
+            if (Ov002_IsBattleCardEffectEnabled(target) &&
+                    Ov002_GetSlotType(player, BATTLE.slot) != 2) {
                 Ov002_QueueCardActivation(other, BATTLE.otherSlot, target->packed);
                 Ov002_QueueAddSlotEffect(BATTLE.player, BATTLE.slot, (u16)target->id, 0x21, 0);
             }

@@ -6,11 +6,13 @@
  *   pop
  */
 
-extern int Ov002_StartOptionalActivation(void *effect, int previous);
-extern int Ov002_StartTributeSelf(void *effect, int arg);
+#include "../game/ov002_effect.h"
 
-int Ov002_StartOptionalSelfTribute(void *self, int arg) {
-    int n = Ov002_StartOptionalActivation(self, arg);
+extern int Ov002_StartOptionalActivation(Ov002Effect *effect, Ov002Effect *previous);
+extern int Ov002_StartTributeSelf(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+
+int Ov002_StartOptionalSelfTribute(Ov002Effect *effect, Ov002Effect *previous) {
+    int n = Ov002_StartOptionalActivation(effect, previous);
     if (n != 1) return n;
-    return Ov002_StartTributeSelf(self, arg);
+    return Ov002_StartTributeSelf(effect, previous);
 }

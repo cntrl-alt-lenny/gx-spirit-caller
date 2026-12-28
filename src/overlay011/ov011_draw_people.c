@@ -14,7 +14,7 @@ void Ov011_SortPeople(void) {
     signed char a, b;
 
     for (i = 0; i < PEOPLE; i++) {
-        func_ov011_021d12bc(&people[i]);
+        Ov011_DoNothing(&people[i]);
     }
     for (i = 0; i < PEOPLE; i++) {
         if (people[i].used) {
@@ -58,13 +58,13 @@ void Ov011_LoadPersonIcon(MapPerson *person, int onlyPalette) {
     switch (onlyPalette) {
     case 0:
         load.useExtendedPalette = 1;
-        OS_SPrintf(path, data_ov011_021d3fcc, person->duelist);
+        OS_SPrintf(path, gOv011_PathFaceIcon, person->duelist);
         load.file = File_Load(path, 4, 0);
         break;
     case 1:
         load.tileOffset = -1;
         load.map = -1;
-        OS_SPrintf(path, data_ov011_021d3fcc, 1);
+        OS_SPrintf(path, gOv011_PathFaceIcon, 1);
         load.file = File_Load(path, 4, 0);
         break;
     default:

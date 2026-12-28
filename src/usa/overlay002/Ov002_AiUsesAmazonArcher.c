@@ -1,6 +1,6 @@
 #include "../game/ov002_ai.h"
 
-extern int Ov002_CountMonsters(int bit0);
+extern int Ov002_CountMonsters(int player);
 
 int Ov002_AiUsesAmazonArcher(Ov002Effect *effect) {
     int opponentLife = DUEL.players[(1 - effect->player) & 1].lifePoints;

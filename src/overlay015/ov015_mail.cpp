@@ -121,21 +121,25 @@ extern struct {
     char pad00[0xa4];
     u16 count;
 } data_0210694c;                    /* a part of the saved game: how many messages there are */
-extern char data_02105989[];        /* another one, Save.name */
+extern char gSave_Name[];        /* another one, Save.name */
 extern int gGxDmaChannel;           /* the DMA channel for video memory; -1: copy without DMA */
 extern const char gOv015_LanguageMark[];                    /* "#" */
 
 void *Task_PostLocked(int size, int alignment, int group);      /* allocates */
 char *STD_SearchString(char *text, const char *pattern);
-int File_Read(void *file, void *dst, int length);        /* reads from a file */
+/* An open file of game/file_system.h, which cannot be included here. */
+struct FsFile {
+    char unk00[0x48];
+};
+int File_Read(FsFile *file, void *dst, int length);      /* reads from a file */
 Mail *Mail_Get(int index);                             /* message 0 is the newest one */
 char *Duelist_GetShortName(int duelist);                           /* the first name */
 /* The first only finds out where a text ends, for Text_GetEndPoint; the second draws it into tiles
  * with 256 colours. */
 void Text_Measure(TextState *text, char *string, int x, int y, int size);
 void Text_Draw8bpp(TextState *text, char *string, char *tiles, int x, int y, int size);
-void func_0208f368(void);           /* before and after GXS_LoadBGExtPltt */
-void func_0208f2a8(void);
+void Vram_BeginSubBgPaletteLoad(void);           /* before and after GXS_LoadBGExtPltt */
+void Vram_EndSubBgPaletteLoad(void);
 
 void Ov015_GetMailPath(char *path, int file);
 void Ov015_LoadSubjects(MailIndex **index, char **subjects);
@@ -149,7 +153,8 @@ void Ov015_CloseMail(char **tiles);
 char *Ov015_GetMailRow(int id, int *newIcon, int *letterIcon);
 void Ov015_OnReturnButton(int state);
 void Ov015_OnRowTouched(int id, ScrollBarArea *row);
-int Ov015_OnListScrolled(void);
+struct SoundEntry;
+struct SoundEntry *Ov015_OnListScrolled(void);
 int Ov015_UpdateList(SpriteManager *manager, Sprite **out);
 void Ov015_ReadListKeys(void);
 int Ov015_DrawList(SpriteManager *manager, Sprite **out);
@@ -264,7 +269,7 @@ char *Ov015_GetSubject(int message) {
 /* Reads the text of a message into dest and returns its size; without dest, only the size. */
 int Ov015_ReadMessage(int message, void *dest) {
     char path[0x40];
-    char file[0x48];
+    FsFile file;
     MailScreen *screen = &gOv015_MailScreen;
     MailIndex *row;
     int offset, size;
@@ -278,13 +283,13 @@ int Ov015_ReadMessage(int message, void *dest) {
     if (dest == 0) {
         return size;
     }
-    FS_InitFile(file);
+    FS_InitFile(&file);
     Ov015_GetMailPath(path, MAIL_FILE_TEXT);
-    FS_OpenFile(file, path);
-    FS_SeekFile(file, offset, 0);
+    FS_OpenFile(&file, path);
+    FS_SeekFile(&file, offset, 0);
     DC_FlushRange(dest, 0x200);
-    File_Read(file, dest, size);
-    FS_CloseFile(file);
+    File_Read(&file, dest, size);
+    FS_CloseFile(&file);
     return size;
 }
 
@@ -319,10 +324,10 @@ int Ov015_InsertPlayerName(char *dest, char *src) {
             length += 2;
         } else if (c == '^') {
             if (src[1] == 'p') {
-                int nameLength = Strlen(data_02105989);
+                int nameLength = Strlen(gSave_Name);
 
                 if (dest != 0) {
-                    STD_CopyString(dest, data_02105989);
+                    STD_CopyString(dest, gSave_Name);
                     dest += nameLength;
                 }
                 length += nameLength;
@@ -559,7 +564,7 @@ void Ov015_OnRowTouched(int id, ScrollBarArea *row) {
     }
 }
 
-int Ov015_OnListScrolled(void) {
+struct SoundEntry *Ov015_OnListScrolled(void) {
     return PLAY_SOUND(SOUND_CURSOR);
 }
 
@@ -831,11 +836,11 @@ int Ov015_StartMail(void) {
     Mail *mail;
 
     Fill32(0, screen, sizeof(MailScreen));
-    NNS_FndInitAllocatorForExpHeap(&gOv015_Allocator, data_02104f1c.heap, 4);
+    NNS_FndInitAllocatorForExpHeap(&gOv015_Allocator, gMemoryState.heap, 4);
     Screen_Reset();
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
-    func_0208cc90();
+    GX_DisableBankForLCDC();
     NNS_G2dInitAnimCtrl(&gOv015_MailScreen.control);
     Text_LoadHalfWidthFonts(15);
     Ov015_InitSpriteProxies();
@@ -853,7 +858,7 @@ int Ov015_StartMail(void) {
     REG_DISPCNT = (REG_DISPCNT & ~SPRITE_MAPPING_MASK) | 0x10;
     SpriteList_Create(ENGINE_MAIN);
     NNS_G2dInitOamManagerModule();
-    func_0207f138(&gOv015_MailScreen.spriteLists[0].manager, 0, 128, 0);
+    G2d_ReserveSpriteSlots(&gOv015_MailScreen.spriteLists[0].manager, 0, 128, 0);
 
     MIi_CpuClearFast(ATTR0_HIDDEN, SUB_OAM, OAM_SIZE);
     MIi_CpuClearFast(0, DB_BG_PALETTE(0), PALETTES_SIZE);
@@ -867,7 +872,7 @@ int Ov015_StartMail(void) {
     SpriteList_Create(ENGINE_SUB);
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
     NNS_G2dInitOamManagerModule();
-    func_0207f138(&gOv015_MailScreen.spriteLists[1].manager, 0, 128, 1);
+    G2d_ReserveSpriteSlots(&gOv015_MailScreen.spriteLists[1].manager, 0, 128, 1);
 
     Ov015_LoadSubjects(&gOv015_MailScreen.index, &gOv015_MailScreen.subjects);
     gOv015_MailScreen.bar = &gOv015_ScrollBar;
@@ -996,14 +1001,14 @@ int Ov015_LoadMailGraphics(void) {
 
         oldChannel = gGxDmaChannel;
         gGxDmaChannel = -1;
-        func_0208f368();
+        Vram_BeginSubBgPaletteLoad();
         for (j = 0; j < 8; j++) {
             Palette_MakeGradient(palette, texts.colours[j], 0);
             DC_FlushRange(palette, PALETTE_SIZE);
             GXS_LoadBGExtPltt(palette, 0x100 + j * PALETTE_SIZE, PALETTE_SIZE);
         }
     }
-    func_0208f2a8();
+    Vram_EndSubBgPaletteLoad();
     gGxDmaChannel = oldChannel;
 
     gOv015_MailScreen.fadeLength = SCREEN_FADE;

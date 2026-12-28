@@ -1,107 +1,94 @@
+/* Processes a complete record, decrypting it once the peer has changed cipher. Application data
+ * stays in the buffer for CPSi_SslRead; every other record is freed. */
 #include <nitro/mi.h>
 
-typedef unsigned char u8;
-typedef unsigned int u32;
-typedef struct Ctx {
-    u8 pad0[0x1d4];
-    void *f1d4;
-    u8 pad1d8[0x10c];
-    u8 f2e4[8];
-    u8 pad2ec[0x168];
-    u8 f454;
-    u8 state;
-    u8 f456;
-    u8 pad457[0x3cd];
-    u8 *f824;
-    u32 f828;
-    u32 f82c;
-} Ctx;
+#include "game/cps.h"
 
-extern void (*gCpsFree)(void *);
-extern void update_digest(char *context, const void *data, int size);
-extern int make_plaintext(char *ctx, u8 *packet);
-extern int rcv_finished(void *param0, void *param1);
-extern void rcv_client_key_exchange(void *self, int b);
-extern void client_hello(Ctx *c, unsigned char *p);
-extern void rcv_server_hello(Ctx *self, u8 *data);
-extern void rcv_certificate(Ctx *c, u8 *p);
+extern int rcv_finished(CpsSsl *ssl, u8 *digests);
+extern void rcv_client_key_exchange(CpsSsl *ssl, u8 *secret);
+extern void client_hello(CpsSsl *ssl, u8 *p);
+extern void rcv_server_hello(u8 *ssl, u8 *p);
+extern void rcv_certificate(CpsSsl *ssl, u8 *p);
 
-void parse_record_in_buf(Ctx *ctx, u8 *packet) {
+void parse_record_in_buf(CpsSsl *ssl, u8 *record) {
     u8 *p;
     u32 type;
     u32 length;
     u32 size;
 
-    if (ctx->state == 9) {
-        gCpsFree(packet);
+    if (ssl->state == CPS_SSL_FAILED) {
+        gCpsFree(record);
         return;
     }
-    length = (packet[3] << 8) + packet[4] + 5;
-    type = packet[0];
-    if (((u8)(ctx->state + 0xf9) <= 1 && type != 21) || (type == 21 && length > 7)) {
-        length = make_plaintext((char *)ctx, packet);
+    length = (record[3] << 8) + record[4] + SSL_RECORD_HEADER_SIZE;
+    type = record[0];
+    /* CPS_SSL_CHANGE_CIPHER or CPS_SSL_ESTABLISHED; a longer alert is encrypted too */
+    if (((u8)(ssl->state + 0xf9) <= 1 && type != SSL_ALERT) ||
+        (type == SSL_ALERT && length > SSL_RECORD_HEADER_SIZE + 2)) {
+        length = make_plaintext(ssl, record);
     }
-    p = packet + 5;
-    length -= 5;
+    p = record + SSL_RECORD_HEADER_SIZE;
+    length -= SSL_RECORD_HEADER_SIZE;
     switch (type) {
-    case 20:
-        if (ctx->f1d4 == 0) {
-            ctx->state = 9;
+    case SSL_CHANGE_CIPHER_SPEC:
+        if (ssl->readMacSecret == NULL) {
+            ssl->state = CPS_SSL_FAILED;
         } else {
-            MI_CpuFill8(ctx->f2e4, 0, 8);
-            ctx->state = 7;
+            MI_CpuFill8(ssl->readSequence, 0, sizeof(ssl->readSequence));
+            ssl->state = CPS_SSL_CHANGE_CIPHER;
         }
         break;
-    case 21:
-        if (p[0] == 2) {
-            ctx->state = 9;
+    case SSL_ALERT:
+        if (p[0] == 2) { /* fatal */
+            ssl->state = CPS_SSL_FAILED;
         }
         break;
-    case 22:
+    case SSL_HANDSHAKE:
         do {
-            int subtype = p[0];
+            int message = p[0];
 
             size = (p[1] << 16) + (p[2] << 8) + p[3];
-            p += 4;
-            switch (subtype) {
-            case 1:
-                if (ctx->f454 != 0 && ctx->state == 0) {
-                    client_hello(ctx, p);
+            p += SSL_HANDSHAKE_HEADER_SIZE;
+            switch (message) {
+            case SSL_CLIENT_HELLO:
+                if (ssl->isServer != 0 && ssl->state == CPS_SSL_NONE) {
+                    client_hello(ssl, p);
                 }
                 break;
-            case 16:
-                rcv_client_key_exchange(ctx, (int)p);
+            case SSL_CLIENT_KEY_EXCHANGE:
+                rcv_client_key_exchange(ssl, p);
                 break;
-            case 2:
-                rcv_server_hello(ctx, p);
+            case SSL_SERVER_HELLO:
+                rcv_server_hello((u8 *)ssl, p);
                 break;
-            case 11:
-                rcv_certificate(ctx, p);
+            case SSL_CERTIFICATE:
+                rcv_certificate(ssl, p);
                 break;
-            case 14:
-                ctx->state = 4;
+            case SSL_SERVER_HELLO_DONE:
+                ssl->state = CPS_SSL_SERVER_HELLO_DONE;
                 break;
-            case 20:
-                rcv_finished(ctx, p);
+            case SSL_FINISHED:
+                rcv_finished(ssl, p);
                 break;
             default:
-                ctx->state = 9;
+                ssl->state = CPS_SSL_FAILED;
                 break;
             }
-            update_digest((char *)ctx, p - 4, size + 4);
+            update_digest((char *)ssl, p - SSL_HANDSHAKE_HEADER_SIZE,
+                size + SSL_HANDSHAKE_HEADER_SIZE);
             p += size;
-            length -= size + 4;
-        } while (length != 0 && ctx->state != 9);
+            length -= size + SSL_HANDSHAKE_HEADER_SIZE;
+        } while (length != 0 && ssl->state != CPS_SSL_FAILED);
         break;
-    case 23:
-        ctx->f824 = packet;
-        ctx->f82c = 5;
-        ctx->f828 = length + 5;
-        ctx->f456 = 1;
+    case SSL_APPLICATION_DATA:
+        ssl->record = record;
+        ssl->recordPosition = SSL_RECORD_HEADER_SIZE;
+        ssl->recordLength = length + SSL_RECORD_HEADER_SIZE;
+        ssl->hasData = 1;
         return;
     default:
-        ctx->state = 9;
+        ssl->state = CPS_SSL_FAILED;
         break;
     }
-    gCpsFree(packet);
+    gCpsFree(record);
 }

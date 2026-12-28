@@ -4,4 +4,4 @@ typedef struct {
     int field8;
 } T_020a5d74;
 
-T_020a5d74 data_021a9848;
+T_020a5d74 gMbPieceSizes;

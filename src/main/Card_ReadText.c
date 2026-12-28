@@ -3,25 +3,28 @@
 #include <nitro/fs.h>
 #include <nitro/os_cache.h>
 
-extern char data_020c6a4c[];
-extern char data_0219a948[];
+extern char gCardDescPath[];
+extern char gTextReadBuffer[];
+
+/* An open file of game/file_system.h, which cannot be included here. */
+typedef struct FsFile { char unk00[0x48]; } FsFile;
 
 extern int LocalizedFile_Open(void *file, void *path);
-extern int File_Read(void *file, void *dst, int length);
+extern int File_Read(FsFile *file, void *dst, int length);
 
 void *Card_ReadText(int card) {
-    char file[0x48];
+    FsFile file;
     int index = Card_GetIndex(card);
     TextOffsets *offsets = &gCardData.cards->offsets[index];
     int start = offsets->text;
     int length = offsets[1].text - start;
 
-    FS_InitFile(file);
-    LocalizedFile_Open(file, data_020c6a4c);
-    FS_SeekFile(file, start, 0);
-    DC_FlushRange(data_0219a948, 0x400);
-    File_Read(file, data_0219a948, length);
-    FS_CloseFile(file);
+    FS_InitFile(&file);
+    LocalizedFile_Open(&file, gCardDescPath);
+    FS_SeekFile(&file, start, 0);
+    DC_FlushRange(gTextReadBuffer, 0x400);
+    File_Read(&file, gTextReadBuffer, length);
+    FS_CloseFile(&file);
 
-    return data_0219a948;
+    return gTextReadBuffer;
 }

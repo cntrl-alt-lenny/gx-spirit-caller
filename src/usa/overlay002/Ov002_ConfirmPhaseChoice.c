@@ -2,12 +2,13 @@
 
 extern void Ov002_SelectPhase(int phase);
 extern void Ov002_SetCardTextView(int showText);
-extern void Ov002_SetActionMenuActive(void *menu, int active);
-extern int Sound_PlayEffect(int sound, int slot, int value, int flags);
+extern void Ov002_SetActionMenuActive(Ov002ActionMenu *menu, unsigned short active);
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
-int Ov002_ConfirmPhaseChoice(void *menu, int phase) {
+struct SoundEntry *Ov002_ConfirmPhaseChoice(void *menu, int phase) {
     Ov002_SelectPhase(phase);
-    if (data_ov002_022d0e4c.cardText != 0) {
+    if (gOv002_DuelScene.cardText != 0) {
         Ov002_SetCardTextView(0);
     }
     Ov002_SetActionMenuActive(menu, 0);

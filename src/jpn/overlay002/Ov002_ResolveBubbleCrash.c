@@ -1,72 +1,72 @@
-#include "ov002_core.h"
+#include "../game/ov002_chain.h"
 
-typedef unsigned short u16;
-
-struct S02223244 { u16 b0 : 1; u16 f1 : 5; };
-
-extern int  Ov002_CountFieldCardsIncludingBattle(int player);
-extern int Ov002_CountSlotsWhere(void *effect, int (*test)());
+extern int Ov002_CountFieldCardsIncludingBattle(int player);
+extern int Ov002_CountSlotsWhere(void *effect, Ov002SlotTest test);
 extern void Ov002_RequestCardPrompt(int player, int effectId);
 extern void Ov002_RequestChooseEffectTarget(int player, int effectId, int value);
-extern int  Ov002_FindInHand(unsigned int bit, unsigned int field9);
+extern int Ov002_FindInHand(u32 player, u32 copy);
 extern void Ov002_SendHandCardToGrave(int player, void *card, int flags);
-extern int  Ov002_SendSlotToGrave(int a, int b, int c);
-extern int Ov002_FitsSlotOtherOwnAffectedCard(void *self, int player, int slot);
-extern char data_ov002_022d0d8c[];
+extern int Ov002_SendSlotToGrave(Ov002Effect *effect, int player, int slot);
+extern int Ov002_FitsSlotOtherOwnAffectedCard(Ov002Effect *effect, int player, int slot);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
 
-int Ov002_ResolveBubbleCrash(struct Ov002Self *self) {
-    int state = CE288->f_5a8;
-    int player = CE288->f_5ac;
+int Ov002_ResolveBubbleCrash(Ov002Effect *effect) {
+    int state = EFFECTS.resolveResult;
+    int player = EFFECTS.targetIndex;
 
     switch (state) {
     case 0x80:
-        CE288->f_5ac = D016C->f_cec;
-        func_ov002_021e2a4c();
+        EFFECTS.targetIndex = DUEL.turnPlayer;
+        Ov002_BeginEventGroup();
         return 0x7f;
-
     case 0x7f: {
-        unsigned int row = *(unsigned int *)(data_ov002_022cf098 + (player & 1) * 0x868);
-        unsigned int total = row + Ov002_CountFieldCardsIncludingBattle(player);
-        if (total <= 5) return 0x78;
-        if (row == 0) {
-            if (Ov002_CountSlotsWhere(self, Ov002_FitsSlotOtherOwnAffectedCard) == 0) return 0x78;
+        u32 hand = DUEL.players[player & 1].handCount;
+        u32 total = hand + Ov002_CountFieldCardsIncludingBattle(player);
+        if (total <= 5) {
+            return 0x78;
         }
-        Ov002_RequestCardPrompt(player, self->f0);
+        if (hand == 0) {
+            if (Ov002_CountSlotsWhere(effect,
+                    (Ov002SlotTest)Ov002_FitsSlotOtherOwnAffectedCard) == 0) {
+                return 0x78;
+            }
+        }
+        Ov002_RequestCardPrompt(player, effect->id);
         return 0x7e;
     }
-
     case 0x7e: {
-        unsigned int row = *(unsigned int *)(data_ov002_022cf098 + (player & 1) * 0x868);
-        unsigned int total = row + Ov002_CountFieldCardsIncludingBattle(player);
-        if (total <= 5) return 0x78;
-        if (row == 0) {
-            if (Ov002_CountSlotsWhere(self, Ov002_FitsSlotOtherOwnAffectedCard) == 0) return 0x78;
+        u32 hand = DUEL.players[player & 1].handCount;
+        u32 total = hand + Ov002_CountFieldCardsIncludingBattle(player);
+        if (total <= 5) {
+            return 0x78;
         }
-        {
-            struct S02223244 *s2 = (struct S02223244 *)((char *)self + 2);
-            Ov002_RequestChooseEffectTarget(player, self->f0, (u16)((unsigned char)s2->b0 | ((unsigned char)s2->f1 << 8)));
+        if (hand == 0) {
+            if (Ov002_CountSlotsWhere(effect,
+                    (Ov002SlotTest)Ov002_FitsSlotOtherOwnAffectedCard) == 0) {
+                return 0x78;
+            }
         }
+        Ov002_RequestChooseEffectTarget(player, effect->id,
+                (u16)((u8)effect->player | ((u8)effect->slot << 8)));
         return 0x7d;
     }
-
     case 0x7d: {
-        int val = Ov002_FindInHand(player, *(u16 *)(data_ov002_022d0d8c + 0xb2));
-        if (val >= 0) {
-            int *row = (int *)(data_ov002_022cf08c + (player & 1) * 0x868 + 0x120);
-            Ov002_SendHandCardToGrave(player, row + val, 0);
+        int index = Ov002_FindInHand(player, DUEL.replyValues[1]);
+        if (index >= 0) {
+            Ov002_SendHandCardToGrave(player, &DUEL.players[player & 1].hand[index], 0);
         } else {
-            int byte = (*(u16 *)(data_ov002_022d0d8c + 0xb0) >> 8) & 0xff;
-            Ov002_SendSlotToGrave((int)self, player, byte);
+            int slot = (DUEL.replyValues[0] >> 8) & 0xff;
+            Ov002_SendSlotToGrave(effect, player, slot);
         }
         return 0x7e;
     }
-
     case 0x78:
-        if (player == D016C->f_cec) {
-            CE288->f_5ac = player ^ 1;
+        if (player == DUEL.turnPlayer) {
+            EFFECTS.targetIndex = player ^ 1;
             return 0x7f;
         }
-        func_ov002_021e2b6c();
+        Ov002_EndEventGroup();
         return 0;
     }
     return 0;

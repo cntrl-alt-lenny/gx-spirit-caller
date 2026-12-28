@@ -16,9 +16,9 @@ void PacketQueue_Create(PacketQueue *queue, Allocate allocate, Release release, 
         MI_CpuFill8(queue, 0, 0x18);
     }
     irq = OS_DisableIrq();
-    data_0219b2b4 = queue;
+    gCurrentPacketQueue = queue;
     OS_RestoreIrq(irq);
-    func_02032344(queue, allocate, release);
+    PacketQueue_SetAllocator(queue, allocate, release);
     queue->size = size;
     buffer = queue->allocate(size, 0x20);
     queue->buffer = buffer;

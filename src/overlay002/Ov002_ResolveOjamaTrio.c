@@ -1,37 +1,41 @@
-struct Self { unsigned short f0; unsigned short side:1; unsigned short rest:15; };
-struct State { char pad[0x5a8]; int state; unsigned int count; };
-struct Slot { unsigned int id:13; unsigned int rest:19; };
-extern struct State data_ov002_022ce288;
-extern unsigned int data_ov002_022be154[];
-extern int Ov002_CanActivateEffect(void *effect, void *context);
-extern int func_ov002_021ca3f0(int arg0, int arg1);
-extern void func_ov002_021e2b3c(void);
-extern void func_ov002_021e2c5c(void);
-extern void func_ov002_0227ac64(int player, void *card, int faceUp, int position,
-        unsigned int sourceAndFlags);
-int Ov002_ResolveOjamaTrio(struct Self *self, void *q) {
+#include "game/ov002_chain.h"
 
-    int result;
-    switch (data_ov002_022ce288.state) {
+extern unsigned int gOv002_OjamaTokenIds[];
+extern int Ov002_CanActivateEffect(void *effect, void *context);
+extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
+extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp, int position,
+        u32 sourceAndFlags);
+
+/* Summons three Ojama Tokens to the opponent's field. */
+int Ov002_ResolveOjamaTrio(Ov002Effect *effect, Ov002Effect *context) {
+
+    int allowed;
+    switch (EFFECTS.resolveResult) {
     case 0x80:
-        if (Ov002_CanActivateEffect(self, q) == 0) return 0;
-        result = func_ov002_021ca3f0(self->side, 0x1670);
-        if (result == 0) return 0;
-        func_ov002_021e2b3c();
-        data_ov002_022ce288.count = 0;
+        if (Ov002_CanActivateEffect(effect, context) == 0) {
+            return 0;
+        }
+        allowed = Ov002_IsSummonTypeAndAttributeAllowed(effect->player, OJAMA_TOKEN_1670);
+        if (allowed == 0) {
+            return 0;
+        }
+        Ov002_BeginEventGroup();
+        EFFECTS.targetIndex = 0;
         return 0x7f;
     case 0x7f: {
-        if (data_ov002_022ce288.count >= 3) return 0x7e;
-        struct Slot slot = {0};
-        slot.id = data_ov002_022be154[data_ov002_022ce288.count];
-        func_ov002_0227ac64(1 - self->side, &slot, 1, 1, (self->f0 << 16) | 0x11);
-        data_ov002_022ce288.count++;
+        if ((u32)EFFECTS.targetIndex >= 3) {
+            return 0x7e;
+        }
+        Ov002CardWord token = {0};
+        token.id = gOv002_OjamaTokenIds[EFFECTS.targetIndex];
+        Ov002_StartSpecialSummon(1 - effect->player, &token, 1, 1, (effect->id << 16) | 0x11);
+        EFFECTS.targetIndex++;
         return 0x7f;
     }
     case 0x7e:
-        func_ov002_021e2c5c();
+        Ov002_EndEventGroup();
     }
     return 0;
 }
-
-

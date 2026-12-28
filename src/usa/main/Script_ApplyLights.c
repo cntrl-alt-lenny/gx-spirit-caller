@@ -7,10 +7,10 @@ typedef struct {
     short v[16];
 } Obj;
 
-extern Quad data_020be638;
+extern Quad gScriptLightIds;
 
 int Script_ApplyLights(Obj *o) {
-    Quad q = data_020be638;
+    Quad q = gScriptLightIds;
     int i;
     short *p = o->v;
 

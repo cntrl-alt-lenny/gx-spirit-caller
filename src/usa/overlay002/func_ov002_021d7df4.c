@@ -1,35 +1,34 @@
+#include "game/ov002_areas.h"
+#include "../game/ov002_chain.h"
 #include "game/ov002_command_ids.h"
 
-#include "../game/ov002_duel.h"
-
-struct SlotId { u32 id:13; u32 flag13:1; u32 pad:8; u32 val8:8; u32 pad30:2; };
-struct State { u16 pad; u16 player:1; u16 rest:15; };
-extern int Ov002_FindInRemoved(u32 a, u32 b);
+extern int Ov002_FindInRemoved(u32 player, u32 copy);
 extern int Card_IsFusion(int id);
-extern void Ov002_QueueCommand(u16 command, u16 a1, u16 a2, u16 a3);
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov002_QueueShowHandCard(int player, int copy);
-struct PlayerData { u32 value; char rest[0x864]; };
 
-int func_ov002_021d7df4(struct State *self, u32 player, struct SlotId *slot) {
-    u32 value;
-    u16 flag;
-    u32 different;
-    u32 kind;
-    u16 p1;
-    u16 p2;
-    struct PlayerData *entry;
-    u32 composite;
-    if (Ov002_FindInRemoved(player, slot->flag13 + (slot->val8 << 1)) >= 0) {
-        different = self->player == player ? 0 : 1;
-        flag = player & 1;
-        value = data_ov002_022cf08c.players[flag].handCount;
-        kind = Card_IsFusion(slot->id) ? 0xc : 0xb;
-        composite = slot->flag13 + (slot->val8 << 1);
-        p1 = (u16)(((composite << 22) >> 16) | (flag | 0x1e));
-        p2 = (u16)((flag | ((kind << 27) >> 26)) | ((value << 22) >> 16));
-        Ov002_QueueCommand(DUEL_CMD_MOVE_COPY, p1, p2, different);
-        if (Card_IsFusion(slot->id) == 0)
-            Ov002_QueueShowHandCard(self->player, slot->flag13 + (slot->val8 << 1));
+/* Returns a removed card to the hand, or a Fusion monster to the Extra Deck. 0 if it is not among
+ * the removed cards. */
+int Ov002_QueueMoveCopyRemovedToHandOrExtra(Ov002Effect *effect, u32 player, Ov002CardWord *card) {
+    u32 handCount;
+    u16 side;
+    u32 opposingEffect;
+    u32 area;
+    u16 from;
+    u16 to;
+    u32 copy;
+    if (Ov002_FindInRemoved(player, card->player + (card->index << 1)) >= 0) {
+        opposingEffect = effect->player == player ? 0 : 1;
+        side = player & 1;
+        handCount = DUEL.players[side].handCount;
+        area = Card_IsFusion(card->id) ? EXTRA_DECK : HAND;
+        copy = card->player + (card->index << 1);
+        /* The two halfwords are Ov002MoveLocation: player, area, index. */
+        from = (u16)(((copy << 22) >> 16) | (side | (REMOVED << 1)));
+        to = (u16)((side | ((area << 27) >> 26)) | ((handCount << 22) >> 16));
+        Ov002_QueueCommand(DUEL_CMD_MOVE_COPY, from, to, opposingEffect);
+        if (Card_IsFusion(card->id) == 0)
+            Ov002_QueueShowHandCard(effect->player, card->player + (card->index << 1));
         return 1;
     }
     return 0;

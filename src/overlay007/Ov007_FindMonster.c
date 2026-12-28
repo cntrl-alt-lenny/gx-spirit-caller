@@ -1,9 +1,9 @@
 #include "game/ov007_core.h"
 
 CardMonster *Ov007_FindMonster(EffectView *view, int card) {
-    CardMonster *monster = data_020c9694;
+    CardMonster *monster = gCardModels;
 
-    card = func_0202bcb0(card);
+    card = Card_GetMonsterVisualId(card);
     while (monster->id >= 0) {
         if (monster->id == card) {
             return monster;

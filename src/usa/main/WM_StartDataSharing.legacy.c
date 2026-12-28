@@ -1,102 +1,84 @@
+/* WM_StartDataSharing: begins to share `stride` bytes from this console and each console in `aids`
+ * over a port. The parent starts by sending one empty set, or two when `isDouble`. */
+#include "../game/wireless_library.h"
 #include <nitro/mi.h>
 #include <nitro/wm.h>
 #include <nitro/wm_state.h>
 
 typedef unsigned short u16;
-typedef struct Event Event;
-typedef struct State {
-    u16 data[4][0x100];
-    u16 values[4];
-    u16 index;
-    u16 completed;
-    u16 unknown;
-    u16 mask;
-    u16 stride;
-    u16 count;
-    u16 size;
-    u16 id;
-    u16 mode;
-    u16 pad;
-    u16 status;
-} State;
 
-extern int WMi_GetMPReadyAIDs(void);
-extern int WM_SetPortCallback(int id, void (*cb)(Event *), int arg);
-extern int WM_SetMPDataToPortEx(void (*callback)(Event *), void *a1, void *data, unsigned int size,
-    unsigned short a4, unsigned short a5, unsigned short a6);
-extern void WmDataSharingReceiveCallback_Child(Event *event);
-extern void WmDataSharingReceiveCallback_Parent(Event *event);
-extern void WmDataSharingSetDataCallback(Event *event);
-extern unsigned char func_020a66a4(unsigned int x);
+extern void WmDataSharingReceiveCallback_Child(WmEvent *event);
+extern void WmDataSharingReceiveCallback_Parent(WmEvent *event);
+extern unsigned char Math_CountSetBits(unsigned int x);
 
-int WM_StartDataSharing(State *p, unsigned int id, unsigned int mask, int stride, int mode) {
-    int bit;
-    int peers = 1;
-    int rc;
+int WM_StartDataSharing(WmDataSharing *sharing, unsigned int port, unsigned int aids, int stride,
+    int isDouble) {
+    int ownAid;
+    int readyAids = 1;
+    int result;
     int i;
-    u16 *buf;
     int count;
-    u16 enabled;
+    u16 allAids;
 
-    rc = WMi_CheckStateEx(2, 9, 10);
-    if (rc != 0) {
-        return rc;
+    result = WMi_CheckStateEx(2, WM_STATE_PARENT_MP, WM_STATE_CHILD_MP);
+    if (result != 0) {
+        return result;
     }
-    if (p == 0) {
-        return 6;
+    if (sharing == 0) {
+        return WM_ERRCODE_INVALID_PARAM;
     }
-    if (id >= 16) {
-        return 6;
+    if (port >= WM_PORT_COUNT) {
+        return WM_ERRCODE_INVALID_PARAM;
     }
-    if (mask == 0) {
-        return 6;
+    if (aids == 0) {
+        return WM_ERRCODE_INVALID_PARAM;
     }
-    bit = WM_GetAID();
-    if (bit == 0) {
-        peers = WMi_GetMPReadyAIDs();
+    ownAid = WM_GetAID();
+    if (ownAid == 0) {
+        readyAids = WMi_GetMPReadyAIDs();
     }
-    MIi_CpuClearFast(0, p, 0x820);
-    p->index = 0;
-    p->completed = 0;
-    p->unknown = 0;
-    p->stride = stride;
-    p->id = id;
-    p->mask = 0;
-    p->mode = mode != 0;
-    enabled = (u16)(mask | (1 << bit));
-    p->mask = enabled;
-    count = func_020a66a4(enabled);
-    p->count = count;
-    p->size = stride * count;
-    if (p->size > 0x1fc) {
-        p->mask = 0;
-        return 6;
+    MIi_CpuClearFast(0, sharing, sizeof(WmDataSharing));
+    sharing->fillIndex = 0;
+    sharing->sentIndex = 0;
+    sharing->readIndex = 0;
+    sharing->stride = stride;
+    sharing->port = port;
+    sharing->aids = 0;
+    sharing->isDouble = isDouble != 0;
+    allAids = (u16)(aids | (1 << ownAid));
+    sharing->aids = allAids;
+    count = Math_CountSetBits(allAids);
+    sharing->count = count;
+    sharing->setSize = stride * count;
+    if (sharing->setSize > sizeof(sharing->sets[0].data)) {
+        sharing->aids = 0;
+        return WM_ERRCODE_INVALID_PARAM;
     }
-    p->size += 4;
-    p->status = 1;
-    if (bit == 0) {
-        for (i = 0; i < 4; i++) {
-            p->data[i][0] = p->mask & (peers | 1);
+    sharing->setSize += 4;      /* the two halfwords before the data */
+    sharing->status = WM_SHARING_RUNNING;
+    if (ownAid == 0) {
+        for (i = 0; i < WM_SHARED_SET_COUNT; i++) {
+            sharing->sets[i].aids = sharing->aids & (readyAids | 1);
         }
-        WM_SetPortCallback(id, WmDataSharingReceiveCallback_Parent, (int)p);
-        for (i = 0; i < (p->mode == 1 ? 2 : 1); i++) {
-            u16 ready;
+        WM_SetPortCallback(port, WmDataSharingReceiveCallback_Parent, (int)sharing);
+        for (i = 0; i < (sharing->isDouble == 1 ? 2 : 1); i++) {
+            u16 receivers;
 
-            p->index = (p->index + 1) & 3;
-            ready = p->mask & peers;
-            rc = WM_SetMPDataToPortEx(WmDataSharingSetDataCallback, p, p->data[i], p->size, ready,
-                p->id, 1);
-            if (rc == 7) {
-                p->values[i] = 0xffff;
-                p->completed = (p->completed + 1) & 3;
-            } else if (rc != 0 && rc != 2) {
-                p->status = 5;
-                return 1;
+            sharing->fillIndex = WM_NEXT_SHARED_SET(sharing->fillIndex);
+            receivers = sharing->aids & readyAids;
+            result = WM_SetMPDataToPortEx(WmDataSharingSetDataCallback, sharing,
+                &sharing->sets[i], sharing->setSize, receivers, sharing->port, 1);
+            if (result == WM_ERRCODE_NO_CHILD) {
+                sharing->sequences[i] = WM_NO_SEQUENCE;
+                sharing->sentIndex = WM_NEXT_SHARED_SET(sharing->sentIndex);
+            } else if (result != WM_ERRCODE_SUCCESS && result != WM_ERRCODE_OPERATING) {
+                sharing->status = WM_SHARING_FAILED;
+                return WM_ERRCODE_FAILED;
             }
         }
     } else {
-        p->completed = 3;
-        WM_SetPortCallback(id, WmDataSharingReceiveCallback_Child, (int)p);
+        sharing->sentIndex = WM_SHARED_SET_COUNT - 1;
+        WM_SetPortCallback(port, WmDataSharingReceiveCallback_Child, (int)sharing);
     }
-    return 0;
+    return WM_ERRCODE_SUCCESS;
 }

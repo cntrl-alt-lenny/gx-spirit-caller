@@ -1,31 +1,26 @@
-/* PMi_SendSleepStart: bail 1 if PMi_Lock() is 0. Otherwise clear
- * data_021a82f0, kick off PMi_SendPxiData(0x03006000), busy-wait on
- * data_021a82f0 becoming nonzero, clear both data_021a82f0 and
- * data_021a82f4, run PMi_SetLCDPower(0,2,0,0), then send two packed
- * command words built from a0/a1 via PMi_SendPxiData. */
-
+#include "../game/power.h"
 #include <nitro/pm.h>
 
-extern int PMi_SetLCDPower(int mode, int a1, int skip, int flag);
+extern int PMi_SetLCDPower(int mode, int a, int skip, int flag);
 
-extern volatile int data_021a82f0;
-extern volatile int data_021a82f4;
-
-int PMi_SendSleepStart(int a0, int a1) {
+/* Announces the sleep, waits for the answer, switches the screens off and sends the sleep request.
+ * flags (8 bits) and value (16 bits) come from PM_GoSleepMode. Returns 1 when another request runs,
+ * else 0. */
+int PMi_SendSleepStart(int flags, int value) {
     if (PMi_Lock() == 0) {
         return 1;
     }
 
-    data_021a82f0 = 0;
-    PMi_SendPxiData(0x03006000);
+    gPMi_SleepStartReceived = 0;
+    PMi_SendPxiData(PM_WORD_FIRST | PM_WORD_LAST | PM_COMMAND(PM_SLEEP_START));
 
-    while (data_021a82f0 == 0) {
+    while (gPMi_SleepStartReceived == 0) {
     }
-    data_021a82f0 = 0;
+    gPMi_SleepStartReceived = 0;
     data_021a82f4 = 0;
-    PMi_SetLCDPower(0, 2, 0, 0);
+    PMi_SetLCDPower(0, 2, 0, 0); /* off, the power light to state 2, without waiting for it */
 
-    PMi_SendPxiData((a0 & 0xff) | 0x02006100);
-    PMi_SendPxiData((a1 & 0xffff) | 0x01010000);
+    PMi_SendPxiData((flags & 0xff) | (PM_WORD_FIRST | PM_COMMAND(PM_SLEEP)));
+    PMi_SendPxiData((value & 0xffff) | (PM_WORD_LAST | PM_WORD_SECOND));
     return 0;
 }

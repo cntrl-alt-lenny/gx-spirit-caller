@@ -1,28 +1,24 @@
-#include "../game/ov002_duel.h"
-
-typedef struct {
-    char pad0[2];
-    unsigned short bit0 : 1;
-    unsigned short pad1 : 15;
-} S021efa38;
+#include "../game/ov002_chain.h"
 
 extern int Card_IsToken(int id);
-extern int func_ov002_021c22cc(int player, int index);
+/* Whether the slot's card can go to the Graveyard; 0 for a Token. */
+extern int Ov002_CanSlotGoToGrave(int player, int index);
 
-int Ov002_FitsSlotOwnTokenOrSendableMonster(S021efa38 *p, int arg1, int arg2) {
-    int field;
-    if (p->bit0 != arg1) {
+int Ov002_FitsSlotOwnTokenOrSendableMonster(Ov002Effect *effect, int player, int slot) {
+    int id;
+
+    if (effect->player != player) {
         return 0;
     }
-    if (arg2 >= 5) {
+    if (slot >= MONSTER_SLOTS) {
         return 0;
     }
-    field = data_ov002_022cf08c.players[arg1 & 1].slots[arg2].card.id;
-    if (field == 0) {
+    id = SLOT(player, slot).card.id;
+    if (id == 0) {
         return 0;
     }
-    if (Card_IsToken(field) != 0) {
+    if (Card_IsToken(id) != 0) {
         return 1;
     }
-    return func_ov002_021c22cc(arg1, arg2) != 0;
+    return Ov002_CanSlotGoToGrave(player, slot) != 0;
 }

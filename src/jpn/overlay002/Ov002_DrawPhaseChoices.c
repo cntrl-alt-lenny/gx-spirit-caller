@@ -1,4 +1,4 @@
-#include "game/ov002_dialog.h"
+#include "../game/ov002_dialog.h"
 #include <nitro/g2.h>
 
 typedef unsigned int u32;
@@ -19,7 +19,7 @@ typedef struct {
     unsigned int r:15;
     char tail[0x0c];
 } Desc;
-extern char data_ov002_022cbbb0[], data_ov002_022cbbcc[];
+extern char gOv002_PhaseChoicesBasePath[], gOv002_PhaseDialogPath2[];
 extern void *File_Load(void *path, int alignment, int group);
 extern void Task_Invoke(void *block);
 typedef struct { char pad[0x1c]; unsigned int a:8; unsigned int b:8; } Obj;
@@ -32,7 +32,7 @@ void Ov002_DrawPhaseChoices(Ov002Dialog *self) {
     int i, j, k;
 
     GraphicsLoad_Init((Obj *)&load);
-    void *t = File_Load(data_ov002_022cbbb0, 4, 0);
+    void *t = File_Load(gOv002_PhaseChoicesBasePath, 4, 0);
     load.task = t;
     load.flags = 8;
     load.a = 4;
@@ -45,7 +45,7 @@ void Ov002_DrawPhaseChoices(Ov002Dialog *self) {
     GraphicsLoad_Run(&load);
     Task_Invoke(load.task);
     GraphicsLoad_Init((Obj *)&load);
-    load.task = File_Load(data_ov002_022cbbcc, 4, 0);
+    load.task = File_Load(gOv002_PhaseDialogPath2, 4, 0);
     load.flags = 8;
     load.src = (int)&self->work;
     load.dst = tileOffset + 0x1800;

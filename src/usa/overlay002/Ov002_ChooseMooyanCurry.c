@@ -1,4 +1,5 @@
 #include "../game/ov002_duel.h"
+#include "../game/ov002_effect.h"
 
 struct RecF2 {
     u16 player : 1;
@@ -10,13 +11,12 @@ struct Ce288 {
     int f5b8;
 };
 
-extern struct Ce288 data_ov002_022ce1a8;
+extern struct Ce288 gOv002_Chain;
 
-extern int data_ov002_022cd664[];
+extern int gOv002_PlayerTypes[];
 
 extern int Ov002_AskFromFourOptions(int text, int first, int second, int third, int fourth,
-        int flags);
-extern void Ov002_AppendEffectChoice(void *self, u16 val);
+        u32 flags);
 extern void Ov002_RequestShowSelection(int player, int effectId, int selection);
 
 struct Self0223fc08 {
@@ -25,21 +25,21 @@ struct Self0223fc08 {
 };
 
 int Ov002_ChooseMooyanCurry(struct Self0223fc08 *self) {
-    switch (data_ov002_022ce1a8.f5b8) {
+    switch (gOv002_Chain.f5b8) {
     case 0: {
         int player = self->f2.player;
-        if (data_ov002_022cd664[player] == 1) {
-            data_ov002_022cf08c.dialogResult = 0;
+        if (gOv002_PlayerTypes[player] == 1) {
+            gOv002_Duel.dialogResult = 0;
         } else {
             Ov002_AskFromFourOptions(0x67, 0x196, 0x197, 0, 0, 0xf);
         }
-        data_ov002_022ce1a8.f5b8++;
+        gOv002_Chain.f5b8++;
         return 0;
     }
     case 1: {
-        Ov002_AppendEffectChoice(self, (u16)(self->f2.player ^ data_ov002_022cf08c.dialogResult));
-        Ov002_RequestShowSelection(1 - self->f2.player, self->f0, data_ov002_022cf08c.dialogResult);
-        data_ov002_022ce1a8.f5b8++;
+        Ov002_AppendEffectChoice((Ov002Effect *)self, (u16)(self->f2.player ^ gOv002_Duel.dialogResult));
+        Ov002_RequestShowSelection(1 - self->f2.player, self->f0, gOv002_Duel.dialogResult);
+        gOv002_Chain.f5b8++;
         return 0;
     }
     default:

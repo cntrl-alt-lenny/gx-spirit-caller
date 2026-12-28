@@ -20,7 +20,8 @@ static inline void StartScan(void) {
 }
 
 static inline void StartJoin(void) {
-    if (WCM_ConnectAsync(gOv004_AossJoinDesc, gOv004_AossJoinKey, gOv004_AossJoinMode) != 3) {
+    if (WCM_ConnectAsync((struct WcmBssDesc *)gOv004_AossJoinDesc, gOv004_AossJoinKey,
+                         gOv004_AossJoinMode) != 3) {
         Failed();
     }
 }

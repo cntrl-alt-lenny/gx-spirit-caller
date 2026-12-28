@@ -1,9 +1,11 @@
+/* swprintf: writes into `data` at most `size` wide characters, the terminator included. */
 extern int vswprintf(unsigned short *data, unsigned int size, const unsigned short *format,
     void *args);
 
-int swprintf(unsigned short *a0, unsigned int a1, const unsigned short *a2, ...) {
-    unsigned int addr = ((unsigned int)&a2 & ~3) + sizeof(a2);
-    void *args = (void *)addr;
+int swprintf(unsigned short *data, unsigned int size, const unsigned short *format, ...) {
+    /* The arguments after format. */
+    unsigned int address = ((unsigned int)&format & ~3) + sizeof(format);
+    void *args = (void *)address;
 
-    return vswprintf(a0, a1, a2, args);
+    return vswprintf(data, size, format, args);
 }

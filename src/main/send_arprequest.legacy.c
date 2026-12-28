@@ -1,30 +1,29 @@
-/* send_arprequest: broadcast an ARP request (42-byte frame) for ip. */
+/* Broadcasts an ARP request for the address. */
 #include <nitro/mi.h>
 
-extern void func_02094688(void *a, void *b, int n);
-extern void send_packet(char *packet, int size, char *extra, int extraSize);
-extern unsigned char data_0219ef2c[];
-extern unsigned int gOwnIpAddress;
+#include "game/cps.h"
 
-static inline unsigned short Swap16(int value) { return (value >> 8) | (value << 8); }
+void send_arprequest(u32 ip) {
+    struct {
+        CpsEtherHeader ether;
+        CpsArpPacket arp;
+    } frame;
+    u32 own;
 
-void send_arprequest(unsigned int ip) {
-    unsigned char buf[0x2a];
-    unsigned int own;
-
-    MI_CpuFill8(buf, 0, 0x2a);
-    MI_CpuFill8(buf, 0xff, 6);
-    func_02094688(data_0219ef2c, buf + 6, 6);
-    *(unsigned short *)(buf + 0xc) = 0x608;
-    buf[0xf] = 1;
-    buf[0x15] = 1;
-    buf[0x10] = 8;
-    *(unsigned short *)(buf + 0x12) = 0x406;
-    func_02094688(data_0219ef2c, buf + 0x16, 6);
+    MI_CpuFill8(&frame, 0, sizeof(frame));
+    MI_CpuFill8(frame.ether.destination, 0xff, CPS_MAC_SIZE);
+    func_02094688(gOwnMacAddress, frame.ether.source, CPS_MAC_SIZE);
+    frame.ether.type = Net_Swap16(ETHER_TYPE_ARP);
+    /* one byte each: the frame is already zero */
+    ((u8 *)&frame.arp.hardwareType)[1] = 1;
+    ((u8 *)&frame.arp.operation)[1] = ARP_REQUEST;
+    ((u8 *)&frame.arp.protocolType)[0] = ETHER_TYPE_IP >> 8;
+    frame.arp.addressSizes = Net_Swap16(0x604);
+    func_02094688(gOwnMacAddress, frame.arp.senderMac, CPS_MAC_SIZE);
     own = gOwnIpAddress;
-    *(unsigned short *)(buf + 0x1c) = Swap16((unsigned short)(own >> 16));
-    *(unsigned short *)(buf + 0x1e) = Swap16((unsigned short)own);
-    *(unsigned short *)(buf + 0x26) = Swap16((unsigned short)(ip >> 16));
-    *(unsigned short *)(buf + 0x28) = Swap16((unsigned short)ip);
-    send_packet((char *)buf, 0x2a, 0, 0);
+    frame.arp.senderIp[0] = Net_Swap16((u16)(own >> 16));
+    frame.arp.senderIp[1] = Net_Swap16((u16)own);
+    frame.arp.targetIp[0] = Net_Swap16((u16)(ip >> 16));
+    frame.arp.targetIp[1] = Net_Swap16((u16)ip);
+    send_packet(&frame, sizeof(frame), NULL, 0);
 }

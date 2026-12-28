@@ -20,7 +20,7 @@ void Ov004_DrawRequest(void) {
             MIi_CpuCopyFast(scene->windowMap, (char *)G2S_GetBG2ScrPtr() + REQUEST_MAP,
                             REQUEST_MAP_SIZE);
             Text_SetLanguage(gSharedState.nameLanguages[1]);
-            Ov004_LoadConsolesText(2, data_02104bb4, 128);
+            Ov004_LoadConsolesText(2, gSharedState_Player1Name, 128);
             OS_SPrintf(path, gOv004_PathEditN, PORTRAIT((int)gSharedState.opponentLooks));
             file = File_Load(path, 4, 0);
             GraphicsLoad_Init(&portrait);

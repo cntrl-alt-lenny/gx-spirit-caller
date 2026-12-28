@@ -1,12 +1,12 @@
 #include "game/ov002_prediction.h"
 #include "game/ov002_decision_cards.h"
 
-extern int func_ov002_021c38c4(int side, int copy);
+extern int Ov002_GetHandCardLevel(int side, int copy);
 extern int Ov002_GetNormalSummonOrSetMaskByMode(int player, int copy, int mode, int option);
 
 int Ov002_AiGetTributeCount(int player, int copy, int checkSet) {
     int id = DUEL.records[copy].id;
-    int level = func_ov002_021c38c4(player, copy);
+    int level = Ov002_GetHandCardLevel(player, copy);
     int mask;
 
     switch (id) {

@@ -1,123 +1,85 @@
 #include <nitro/os_cache.h>
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
+#include "../game/card_service.h"
 
-typedef unsigned int u32;
-typedef struct {
-    int *buffer;
-    int command;
-    char pad[0x10c];
-    u32 flags;
-} Context;
-
-typedef struct {
-    char pad[0x64];
-    unsigned int flag;
-} ctx_020919d8_t;
-
-typedef struct Container {
-    void *head;
-    void *f04;
-} Container;
-
-typedef struct {
-    int *head;
-    char pad[0x18];
-    char *src;
-    char *dst;
-    unsigned int size;
-    int f28;
-    int command;
-    int count;
-    int mode;
-    void (*callback)(void *);
-    void *arg;
-    char pad40[0xcc];
-    Container queue;
-    volatile unsigned int flags;
-    char pad118[8];
-    char buffer[256];
-} Core;
-
-extern void func_02000b60(int);
-extern void func_02094688(const void *, void *, int);
+extern void func_02000b60(void *unused); /* empty */
+extern void func_02094688(const void *src, void *dst, unsigned int size); /* copies bytes */
 extern int CARD_GetBackupSectorSize(void);
-extern int CARDi_Request(Context *, int command, int count);
+extern int CARDi_Request(CardService *p, int command, int count);
 
-void CARDi_RequestStreamCommandCore(Core *p) {
-    int command = p->command;
-    int mode = p->mode;
-    int count = p->count;
-    unsigned int limit = 0x100;
-    unsigned int n;
-    int irq;
+/* Carries out the backup operation that CARDi_RequestStreamCommand set up, in pieces no larger
+ * than the buffer, or than a sector for request 11. Then calls the callback. */
+void CARDi_RequestStreamCommandCore(CardService *service) {
+    int request = service->backupRequest;
+    int mode = service->backupMode;
+    int tries = service->backupTries;
+    unsigned int limit = sizeof(service->buffer);
+    unsigned int size;
 
-    void (*cb)(void *);
-    void *arg;
-
-    func_02000b60(0x02000c1c);
-    if (command == 11) {
+    func_02000b60((void *)0x02000c1c);
+    if (request == 11) {
         limit = CARD_GetBackupSectorSize();
     }
     do {
-        n = p->size;
-        if (limit < n) {
-            n = limit;
+        size = service->remaining;
+        if (limit < size) {
+            size = limit;
         }
-        p->head[5] = n;
-        if (p->flags & 0x40) {
-            p->flags &= ~0x40;
-            p->head[0] = 7;
+        service->request->size = size;
+        if (service->flags & CARD_FLAG_CANCELLED) {
+            service->flags &= ~CARD_FLAG_CANCELLED;
+            service->request->result = CARD_RESULT_CANCELLED;
             break;
         }
         switch (mode) {
-        case 0:
-            DC_InvalidateRange(p->buffer, n);
-            p->head[3] = (int)p->src;
-            p->head[4] = (int)p->buffer;
+        case CARD_MODE_READ:
+            DC_InvalidateRange(service->buffer, size);
+            service->request->source = service->source;
+            service->request->dest = (unsigned int)service->buffer;
             break;
-        case 1:
-        case 2:
-            func_02094688(p->src, p->buffer, n);
-            DC_FlushRange(p->buffer, n);
+        case CARD_MODE_WRITE:
+        case CARD_MODE_WRITE_VERIFY:
+            func_02094688((const void *)service->source, service->buffer, size);
+            DC_FlushRange(service->buffer, size);
             DC_WaitWriteBufferEmpty();
-            p->head[3] = (int)p->buffer;
-            p->head[4] = (int)p->dst;
+            service->request->source = (int)service->buffer;
+            service->request->dest = service->dest;
             break;
-        case 3:
-            p->head[3] = (int)p->src;
-            p->head[4] = (int)p->dst;
-            break;
-        }
-        if (!CARDi_Request((Context *)p, command, count)) {
+        case CARD_MODE_DIRECT:
+            service->request->source = service->source;
+            service->request->dest = service->dest;
             break;
         }
-        if (mode == 2) {
-            if (!CARDi_Request((Context *)p, 9, 1)) {
+        if (!CARDi_Request(service, request, tries)) {
+            break;
+        }
+        if (mode == CARD_MODE_WRITE_VERIFY) {
+            if (!CARDi_Request(service, CARD_REQUEST_VERIFY, 1)) {
                 break;
             }
-        } else if (mode == 0) {
-            func_02094688(p->buffer, p->dst, n);
+        } else if (mode == CARD_MODE_READ) {
+            func_02094688(service->buffer, (void *)service->dest, size);
         }
-        p->src += n;
-        p->dst += n;
-        p->size -= n;
-    } while (p->size != 0);
+        service->source += size;
+        service->dest += size;
+        service->remaining -= size;
+    } while (service->remaining != 0);
     {
-        void (*cb)(void *)= p->callback;
-        void *arg;
+        void (*callback)(void *) = service->callback;
+        void *argument;
         int irq;
 
-        arg = p->arg;
+        argument = service->callbackArg;
         irq = OS_DisableIrq();
-        p->flags &= ~0x4c;
-        OS_WakeupThread(&p->queue);
-        if (p->flags & 0x10) {
-            OS_WakeupThreadDirect((ctx_020919d8_t *)((char *)p + 0x44));
+        service->flags &= ~(CARD_FLAG_CANCELLED | CARD_FLAG_TASK_SET | CARD_FLAG_BUSY);
+        OS_WakeupThread(&service->busyQueue);
+        if (service->flags & 0x10) {
+            OS_WakeupThreadDirect(&service->taskThread);
         }
         OS_RestoreIrq(irq);
-        if (cb) {
-            cb(arg);
+        if (callback) {
+            callback(argument);
         }
     }
 }

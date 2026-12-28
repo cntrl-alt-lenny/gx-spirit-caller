@@ -1,13 +1,13 @@
 typedef unsigned int u32;
-extern unsigned char data_02101e54[];
-extern u32 data_02101ed4[];
-extern void func_02078344(void *dst, const void *src, int size);
+extern unsigned char gCpsMd5WordOrder[];
+extern u32 gCpsMd5StepConstants[];
+extern void Cps_CopyMd5BlockBytes(void *dst, const void *src, int size);
 #define ROT(x,n) (((x) << (n)) | ((x) >> (32-(n))))
 #define F(b,c,d) ((d) ^ ((b) & ((c) ^ (d))))
 #define G(b,c,d) ((c) ^ ((d) & ((b) ^ (c))))
 #define H(b,c,d) ((d) ^ ((b) ^ (c)))
 #define I(b,c,d) ((c) ^ ((b) | ~(d)))
-#define STEP(f,a,b,c,d,k,s) a = b + ROT(a + (data_02101ed4[k] + (f(b,c,d) + x[data_02101e54[k]])),s)
+#define STEP(f,a,b,c,d,k,s) a = b + ROT(a + (gCpsMd5StepConstants[k] + (f(b,c,d) + x[gCpsMd5WordOrder[k]])),s)
 
 void CPSi_md5_block(u32 *ctx, void *block) {
     u32 a, b, c, d;
@@ -18,7 +18,7 @@ void CPSi_md5_block(u32 *ctx, void *block) {
     b = ctx[1];
     c = ctx[2];
     d = ctx[3];
-    func_02078344(x, block, 0x40);
+    Cps_CopyMd5BlockBytes(x, block, 0x40);
     i = 0;
     for (j = 0; j < 4; i += 4, j++) {
         STEP(F, a, b, c, d, i, 7);

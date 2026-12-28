@@ -1,20 +1,22 @@
-/* Ov002_FitsSlotAncientLamp: guard chain (idx range, self->b0 vs player, row-id,
- * core.h sink 021c1e10 pass-through) then a final cd314 dual-field check. */
-#include "ov002_core.h"
+#include "../game/ov002_effect_steps.h"
+#include "../game/ov002_battle.h"
 
-int Ov002_FitsSlotAncientLamp(struct Ov002Self *self, int player, int idx) {
-    char *row;
-
-    if (idx >= 5)
+/* A monster of the other player that can be targeted, except the attacking one. */
+int Ov002_FitsSlotAncientLamp(Ov002Effect *effect, int player, int slot) {
+    if (slot >= MONSTER_SLOTS) {
         return 0;
-    if (player == self->b0)
+    }
+    if (player == effect->player) {
         return 0;
-    row = data_ov002_022cf08c + (player & 1) * 0x868 + idx * 0x14;
-    if (((struct Ov002Slot *)(row + 0x30))->id == 0)
+    }
+    if (DUEL.players[player & 1].slots[slot].card.id == 0) {
         return 0;
-    if (func_ov002_021c1e10(self, player, idx) == 0)
+    }
+    if (Ov002_CanTargetSlot(effect, player, slot) == 0) {
         return 0;
-    if (*(int *)gOv002_Battle == player && *(int *)(gOv002_Battle + 0x1c) == idx)
+    }
+    if (BATTLE.player == player && BATTLE.slot == slot) {
         return 0;
+    }
     return 1;
 }

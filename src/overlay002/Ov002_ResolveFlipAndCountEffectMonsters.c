@@ -1,30 +1,29 @@
 #include "game/ov002_effect_steps.h"
 
-extern void Ov002_FlipCardByEffect(Ov002Effect *self, int, int, int);
-extern int Ov002_DealEffectDamage(Ov002Effect *card, int side, int amount);
+extern void Ov002_FlipCardByEffect(const Ov002Effect *effect, int arg1, int arg2, int arg3);
+extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
 extern void Ov002_QueueGainLifePoints(int side, int amount);
-extern int func_ov002_021b9000(int player, int slot);
-extern int Ov002_IsFaceUpEffectMonster(void *self, int player, int idx);
-extern int Ov002_CountSlotsWhere(void *effect, int (*test)());
+extern int Ov002_IsEffectMonsterInSlot(int player, int slot);
+extern int Ov002_IsFaceUpEffectMonster(Ov002Effect *unusedEffect, int player, int slot);
+extern int Ov002_CountSlotsWhere(void *effect, Ov002SlotTest test);
 
+/* Flip all face-down monsters in defence position. The effect monsters among them and those that
+ * were already face up set the damage of Ceasefire or the gain of The Spell Absorbing Life. Only
+ * the count of those already face up skips slots with flag bit 2. */
 int Ov002_ResolveFlipAndCountEffectMonsters(Ov002Effect *effect) {
-    int i, player, j, count;
-    Ov002CardWord *id;
-    char *base;
+    int i, player, slot, count;
+
     count = Ov002_CountSlotsWhere(effect, Ov002_IsFaceUpEffectMonster);
     for (i = 0; i < 2; i++) {
         player = TURN.turnPlayer ^ i;
-        base = ((char *)&DUEL) + (player & 1) * (int)sizeof(Ov002Player);
-        id = (Ov002CardWord *)(base + 0x30);
-        for (j = 0; j < 5; j++) {
-            if (id->id && *(u16 *)(base + 0x38) == 0 && *(u16 *)(base + 0x36) != 0) {
-                Ov002_FlipCardByEffect(effect, player, j, 2);
-                if (func_ov002_021b9000(player, j)) {
+        for (slot = 0; slot < MONSTER_SLOTS; slot++) {
+            if (SLOT(player, slot).card.id && SLOT(player, slot).faceUp == 0 &&
+                    SLOT(player, slot).battlePosition != 0) {
+                Ov002_FlipCardByEffect(effect, player, slot, 2);
+                if (Ov002_IsEffectMonsterInSlot(player, slot)) {
                     count++;
                 }
             }
-            id = (Ov002CardWord *)((char *)id + 0x14);
-            base += 0x14;
         }
     }
     switch (effect->id) {

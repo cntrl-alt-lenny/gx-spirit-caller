@@ -1,19 +1,19 @@
-#include "../game/ov002_effect_steps.h"
 #include "../game/ov002_battle.h"
 
-extern char data_ov002_022cf0c2[];
+extern char gOv002_Duel_BattlePosition[];
 
+/* An attack on a face-down monster in Defense Position. */
 int Ov002_CanActivateAgainstFaceDownDefender(void) {
-    int idx;
-    int stride;
+    int row;
+    int slotOffset;
 
     if (BATTLE.direct != 0) {
         return 0;
     }
-    idx = (BATTLE.other & 1) * 0x868;
-    stride = BATTLE.otherSlot * 20;
-    if (*(unsigned short *)(data_ov002_022cf0c4 + idx + stride) != 0) {
+    row = PLAYER_OFFSET(BATTLE.other);
+    slotOffset = SLOT_OFFSET(BATTLE.otherSlot);
+    if (*(u16 *)(gOv002_Duel_SlotActive + row + slotOffset) != 0) {
         return 0;
     }
-    return *(unsigned short *)(data_ov002_022cf0c2 + idx + stride) != 0;
+    return *(u16 *)(gOv002_Duel_BattlePosition + row + slotOffset) != 0;
 }

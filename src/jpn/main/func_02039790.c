@@ -1,54 +1,51 @@
 #include <nitro/fs.h>
 #include <nitro/mi.h>
 #include <nnsys/fnd.h>
+#include "../game/sound.h"
 
-typedef struct { int f_0, f_4; unsigned short h_8, h_a; } state_4cl_t;
-typedef struct { int field_0, field_4, field_8, field_c, field_10; char pad14[4]; int field_18, field_1c; } Obj_t;
-typedef struct { unsigned short f0, f2, f4, pad6; int f8, fc, f10; } Ctl;
-typedef struct { int f0, f4, f8; } Entry;
-typedef struct { int f0, f4, f8, fc, f10; char pad14[0x44]; unsigned char f58; char pad59[3]; } Rec;
-extern Ctl data_0219c3a0;
-extern state_4cl_t data_0219c3b4;
-extern Entry data_0219c3c0[];
-extern Rec data_0219c408[];
-int func_02039790(void *arg, int mode) {
-    int buf[18];
-    Entry *entry = data_0219c3c0;
-    Rec *rec = data_0219c408;
+extern SoundReadSlot gSoundReadSlots[];
+
+/* Sets up loading: the block list, the read slots and the requests. Without either path it sets
+ * direct mode; vowPath is only tested. */
+int func_02039790(const char *path, const char *vowPath) {
+    int file[18];
+    SoundReadSlot *slot = gSoundReadSlots;
+    SoundLoadRequest *request = gSoundLoadRequests;
     int i;
-    NNS_FndInitList(&data_0219c3b4, 0);
-    data_0219c3a0.f10 = 0;
-    data_0219c3a0.fc = 0;
-    data_0219c3a0.f0 = 0;
-    data_0219c3a0.f2 = 0;
-    data_0219c3a0.f0 = 0;
-    if (arg == 0 && mode == 0) {
-        data_0219c3a0.f4 = 1;
-        for (i = 0; i < 6; i++, entry++) {
-            entry->f0 = 0;
-            entry->f4 = 0;
+
+    NNS_FndInitList(gSoundArchiveBlocks, 0);
+    gSoundLoadState.idCursor = 0;
+    gSoundLoadState.blockCursor = 0;
+    gSoundLoadState.requestFlags = 0;
+    gSoundLoadState.isBusy = 0;
+    gSoundLoadState.requestFlags = 0;
+    if (path == 0 && vowPath == 0) {
+        gSoundLoadState.isDirect = 1;
+        for (i = 0; i < SOUND_READ_SLOT_COUNT; i++, slot++) {
+            slot->romBase = 0;
+            slot->owner = 0;
         }
-        data_0219c3a0.f8 = 0;
+        gSoundLoadState.romBase = 0;
     } else {
-        data_0219c3a0.f4 = 0;
-        if (arg != 0) {
-            FS_InitFile((Obj_t *)buf);
-            FS_OpenFile(buf, arg);
-            for (i = 6; i > 0; i--, entry++) {
-                entry->f0 = buf[9];
-                entry->f4 = 0;
+        gSoundLoadState.isDirect = 0;
+        if (path != 0) {
+            FS_InitFile(file);
+            FS_OpenFile(file, path);
+            for (i = SOUND_READ_SLOT_COUNT; i > 0; i--, slot++) {
+                slot->romBase = file[9];    /* where the file starts on the card */
+                slot->owner = 0;
             }
-            data_0219c3a0.f8 = buf[9];
-            FS_CloseFile(buf);
+            gSoundLoadState.romBase = file[9];
+            FS_CloseFile(file);
         }
     }
-    for (i = 0; i < 32; i++, rec++) {
-        MI_CpuFill8(rec, 0, 0x5c);
-        rec->f4 = 0;
-        rec->f58 = 0;
-        rec->f0 = 0;
-        rec->f10 = 0;
-        rec->fc = 0;
+    for (i = 0; i < SOUND_LOAD_REQUEST_COUNT; i++, request++) {
+        MI_CpuFill8(request, 0, sizeof(SoundLoadRequest));
+        request->soundId = 0;
+        request->state = 0;
+        request->unk0 = 0;
+        request->bankWork = 0;
+        request->unkc = 0;
     }
     return 1;
 }

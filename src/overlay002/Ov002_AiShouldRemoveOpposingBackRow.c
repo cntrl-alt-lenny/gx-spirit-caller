@@ -1,11 +1,12 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
 
-extern int Ov002_CountSpellsAndTrapsWithFilters(int player, int, int, int extra);
+extern int Ov002_CountSpellsAndTrapsWithFilters(int player, int countFaceUp, int countFaceDown,
+        int includeFieldZone);
 extern int Ov002_AiIsFirstTargetOrBroadThreat(Ov002Effect *effect, Ov002Effect *previous);
 extern unsigned int Card_GetIcon(int id);
 extern int Card_GetDeckLimit(int id);
-extern int func_ov002_022815a4(int id, int excludeConditional);
+extern int Ov002_AiIsPriorityCard(int id, int excludeConditional);
 
 int Ov002_AiShouldRemoveOpposingBackRow(Ov002Effect *effect, Ov002Effect *previous) {
     if (previous == 0) {
@@ -46,7 +47,7 @@ int Ov002_AiShouldRemoveOpposingBackRow(Ov002Effect *effect, Ov002Effect *previo
             return 1;
         }
         player = previous->player & 1;
-        if (func_ov002_022815a4(DUEL.players[player].slots[previous->slot].card.id, 1)) {
+        if (Ov002_AiIsPriorityCard(DUEL.players[player].slots[previous->slot].card.id, 1)) {
             return 1;
         }
         break;

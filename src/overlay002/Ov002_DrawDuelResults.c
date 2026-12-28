@@ -1,8 +1,4 @@
 #include "game/ov002_rewards.h"
-/* Draw one page of the menu with sprites: the player's level and the points still
- * missing for the next one, the same for the spirit if there is one, the points,
- * the scroll arrows and bar, and the labels. Numbers are drawn from the right,
- * one digit at a time. */
 #include <nnsys/g2d.h>
 
 typedef unsigned int u32;
@@ -11,7 +7,8 @@ typedef struct { u16 from, to, current; } Area;
 typedef struct { int index; Area slots, extra; u16 id; int active; } State;
 typedef struct { u32 attr; u16 tile; } Sprite;
 
-typedef struct { char pad0[0xbac]; int unkbac; } Work;
+/* The part of SharedState that is read here. */
+typedef struct { char pad0[0xbac]; int opponentFriend; } Work;     /* negative: not a friend */
 typedef struct {
     int unk0;
     u32 language : 3; u32 : 29;
@@ -23,18 +20,20 @@ typedef struct { u16 level, unk2; int points; } Spirit;
 
 extern Work gSharedState;
 extern Save gSave[];                /* one object; only the array form matches */
-extern u16 data_0210599e, data_021059a4;    /* the level, and a second one */
-extern int data_021059a0, data_021059a8;    /* the points of each */
-extern Spirit data_021059cc[];
-extern struct { int points, next; } data_021059d0[];  /* the .points of each spirit */
-extern u16 data_ov002_022cc822[][4];        /* points needed, by spirit and level */
-extern State data_ov002_022d0f98;
-extern int Player_GetNextLevelExp(int level);
+extern u16 gSave_Level, gSave_WifiLevel;
+extern int gSave_Experience, gSave_WifiExperience;    /* the second belongs to the Wi-Fi level */
+extern Spirit gSave_SpiritStates[];
+extern struct { int points, next; } gSave_SpiritStates_Points[];  /* the .points of each spirit */
+extern u16 gOv002_SpiritLevelExpThresholds[][4];        /* points needed, by spirit and level */
+extern State gOv002_BoardOamManager;
+extern unsigned int Player_GetNextLevelExp(int level);
 extern int Link_GetKind(void);
 extern void Ov002_DrawResultLabel(int x, int y, int tileOffset, int palette);
 
+#define LINK_WIFI 2
+#define USES_WIFI_LEVEL (Link_GetKind() == LINK_WIFI && gSharedState.opponentFriend < 0)
 #define SPIRIT ((gSave->spirit & 0x1f00000) >> 20)
-#define DRAW NNS_G2dEntryOamManagerOam(&data_ov002_022d0f98, &sprite, 1)
+#define DRAW NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &sprite, 1)
 
 static inline void setPos(Sprite *p, int x, int y) {
     p->attr = (p->attr & 0xfe00ff00) | (y & 0xff) | ((x & 0x1ff) << 16);
@@ -44,6 +43,8 @@ static inline void setTile(Sprite *p, int offset) {
     p->tile = (p->tile & ~0x3ff) | (offset / 128);
 }
 
+/* Draws the sprites over the duel results: levels, the points missing for the next one, the
+ * player's points, the scroll bar and the labels. Numbers are drawn from the last digit on. */
 void Ov002_DrawDuelResults(Ov002Rewards *self) {
     Sprite sprite;
     u16 *level;
@@ -57,8 +58,8 @@ void Ov002_DrawDuelResults(Ov002Rewards *self) {
     }
     sprite.attr = 0x40000000;
     sprite.tile = 0x8000;
-    level = (Link_GetKind() == 2 && gSharedState.unkbac < 0) ? &data_021059a4 : &data_0210599e;
-    experience = (Link_GetKind() == 2 && gSharedState.unkbac < 0) ? &data_021059a8 : &data_021059a0;
+    level = USES_WIFI_LEVEL ? &gSave_WifiLevel : &gSave_Level;
+    experience = USES_WIFI_LEVEL ? &gSave_WifiExperience : &gSave_Experience;
     n = *level;
     if ((u32)n > 99) {
         n = 99;
@@ -91,11 +92,11 @@ void Ov002_DrawDuelResults(Ov002Rewards *self) {
         u32 rank;
         int *points;
         index = SPIRIT;
-        rank = *(u16 *)((char *)data_021059cc + (index - 1) * 8);
+        rank = *(u16 *)((char *)gSave_SpiritStates + (index - 1) * 8);
         if (rank > 2) {
             rank = 2;
         }
-        points = (int *)((char *)data_021059d0 + (index - 1) * 8);
+        points = (int *)((char *)gSave_SpiritStates_Points + (index - 1) * 8);
         n = rank + 1;
         x = 0x66;
         do {
@@ -105,11 +106,11 @@ void Ov002_DrawDuelResults(Ov002Rewards *self) {
             x -= 10;
             n /= 10;
         } while (n != 0);
-        rank = *(u16 *)((char *)data_021059cc + (index - 1) * 8);
+        rank = *(u16 *)((char *)gSave_SpiritStates + (index - 1) * 8);
         n = *points;
         {
             int cursor, value;
-            value = *(u16 *)((char *)data_ov002_022cc822 + index * 8 + rank * 2) - n;
+            value = *(u16 *)((char *)gOv002_SpiritLevelExpThresholds + index * 8 + rank * 2) - n;
             if (value < 0) {
                 value = 0;
             }

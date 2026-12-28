@@ -1,51 +1,36 @@
-extern int SOCL_SocketIsInvalid(int a0);
-extern int SOCL_CreateSocket(void *param0);
-extern int SOCL_Bind(char *socket, unsigned short port);
-extern int SOCL_ListenAccept(char *socket, int a, int b);
-extern char data_02101d84[];
+#include <game/sockets.h>
 
-int SOCL_Accept(char *socket, int port, int address) {
+/* Makes a new stream socket on the same local port and waits there for a connection. Returns the
+ * new socket. */
+int SOCL_Accept(Socket *socket, u16 *remotePort, unsigned int *remoteAddress) {
     if (SOCL_SocketIsInvalid((int)socket) != 0) {
-        return -0x1c;
+        return SOCL_ERROR_INVALID;
     }
-    int flag = 0;
+    if (!Socket_IsOpen(socket)) {
+        return SOCL_ERROR_NOT_OPEN;
+    }
+    if (socket->flags & SOCKET_FLAG_BOUND) {
+        return SOCL_ERROR_INVALID;
+    }
+    if (!Socket_IsStream(socket)) {
+        return SOCL_ERROR_INVALID;
+    }
+    if (socket->blocking != 1) {
+        return SOCL_ERROR_WOULD_BLOCK;
+    }
+    int accepted = SOCL_CreateSocket(&gSoclSocketConfig);
 
-    if (socket != 0) {
-        flag = (*(short *)(socket + 0x70) & 1) != 0;
+    if (accepted < 0) {
+        return accepted;
     }
-    if (!flag) {
-        return -0x27;
-    }
-    if (*(short *)(socket + 0x70) & 2) {
-        return -0x1c;
-    }
-    signed char st = *(signed char *)(socket + 0x73);
-    int flag2 = 1;
-
-    if (st != 0) {
-        if (st != 4) {
-            flag2 = 0;
-        }
-    }
-    if (!flag2) {
-        return -0x1c;
-    }
-    if (*(signed char *)(socket + 0x72) != 1) {
-        return -6;
-    }
-    int handle = SOCL_CreateSocket(data_02101d84);
-
-    if (handle < 0) {
-        return handle;
-    }
-    int result = SOCL_Bind((char *)handle, *(unsigned short *)(socket + 0x74));
+    int result = SOCL_Bind((Socket *)accepted, socket->localPort);
 
     if (result < 0) {
         return result;
     }
-    result = SOCL_ListenAccept((char *)handle, port, address);
+    result = SOCL_ListenAccept((Socket *)accepted, remotePort, remoteAddress);
     if (result < 0) {
         return result;
     }
-    return handle;
+    return accepted;
 }

@@ -2,12 +2,12 @@
 #include "game/ov002_summon.h"
 
 /* Interior label at the first slot's counter. */
-extern char data_ov002_022cf1a8[];
+extern char gOv002_Duel_SlotCounter[];
 enum { MASK_OF_RESTRICT = 0x13f2 };
 
 extern int Ov002_CountActiveCards(int id);
-extern int Ov002_IsCardActiveAt(int player, int slot, int id);
-extern int func_ov002_021c38c4(int side, int copy);
+extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
+extern int Ov002_GetHandCardLevel(int side, int copy);
 
 int Ov002_FilterAncientGearCastle(int player, int area, int index) {
     int slot = area + index;
@@ -28,10 +28,10 @@ int Ov002_FilterAncientGearCastle(int player, int area, int index) {
         goto ret0;
     }
     {
-        int level = func_ov002_021c38c4(SUMMON.player, SUMMON.copy);
+        int level = Ov002_GetHandCardLevel(SUMMON.player, SUMMON.copy);
         int required = (level >= 7 ? 1 : 0) + 1;
         int playerOffset = (SUMMON.player & 1) * sizeof(Ov002Player);
-        int counters = *(int *)(data_ov002_022cf1a8 + playerOffset + slot * sizeof(Ov002Slot));
+        int counters = *(int *)(gOv002_Duel_SlotCounter + playerOffset + slot * sizeof(Ov002Slot));
         if ((u32)counters >= (u32)required) {
             return PICK_TARGET_MASK;
         }

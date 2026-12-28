@@ -1,15 +1,13 @@
-/* FS_InitArchive: Family G memset + gotcha-17 volatile re-read tail. */
+/* FS_InitArchive: clears the archive and empties its two thread queues. */
 #include <nitro/mi.h>
+#include <nitro/fs_archive.h>
 
-struct V810 {
-    int f0, f4, f8;
-    volatile int f12, f16, f20, f24;
-};
+void FS_InitArchive(FSArchive *archive) {
+    volatile FSArchive *queues = archive; /* volatile: each tail is read back for the head */
 
-void FS_InitArchive(struct V810 *self) {
-    MI_CpuFill8(self, 0, 92);
-    self->f16 = 0;
-    self->f12 = self->f16;
-    self->f24 = 0;
-    self->f20 = self->f24;
+    MI_CpuFill8(archive, 0, sizeof(*archive));
+    queues->syncQueue.tail = 0;
+    queues->syncQueue.head = queues->syncQueue.tail;
+    queues->waitQueue.tail = 0;
+    queues->waitQueue.head = queues->waitQueue.tail;
 }

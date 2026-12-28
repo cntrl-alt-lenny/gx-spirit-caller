@@ -10,21 +10,21 @@ int Ov004_ConnectToWifi(WifiTask *task) {
         Ov004_OpenDialog(&gOv004_Dialog, Ov004_GetWifiText(0, WIFI_TEXT_CONNECTING),
                          DIALOG_NO_BUTTON);
         if (gSave.nameLanguage == LANGUAGE_JAPANESE) {
-            Ov004_ShiftJisToUnicode(data_021058a9, name);
+            Ov004_ShiftJisToUnicode(gSave_Name, name);
         } else {
-            Ov004_Cp1252ToUnicode(data_021058a9, name);
+            Ov004_Cp1252ToUnicode(gSave_Name, name);
         }
-        func_02033250(func_02032638(), name);
-        if (func_020332c4(func_02032638(), 1) < 0) {
+        Wifi_SetPlayerName(Wifi_GetSession(), name);
+        if (Wifi_StartConnection(Wifi_GetSession(), 1) < 0) {
             SetState(task, WIFI_ERROR);
             return 0;
         }
     }
-    isDone = func_020332f4(func_02032638());
+    isDone = Wifi_PollConnection(Wifi_GetSession());
     if (isDone == 0) {
         return isDone;
     }
-    if (func_02033304(func_02032638()) < 0) {
+    if (Wifi_CaptureConnectionError(Wifi_GetSession()) < 0) {
         SetState(task, WIFI_ERROR);
         return 0;
     }

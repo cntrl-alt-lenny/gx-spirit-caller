@@ -5,7 +5,7 @@
  *     bx  ip
  */
 
-extern int Ov002_CountFaceUpMonstersOfTypeExcept(int player, int attr, int exclude);
+extern int Ov002_CountFaceUpMonstersOfTypeExcept(int player, int type, int exceptSlot);
 
 int Ov002_CountFaceUpMonstersOfType(int player, int attr) {
     return Ov002_CountFaceUpMonstersOfTypeExcept(player, attr, -1);

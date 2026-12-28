@@ -20,14 +20,14 @@ typedef struct { u32 type : 8; u32 size : 24; } Packed;
 #define BLOCK_BYTES 0x1b0c
 #define BLOCK_ADDRESS(i) (0x20000 + (i) * 0x4000)
 
-extern u8 data_020c3eb4[];
+extern u8 gSaveHeaderMagic[];
 extern int CARD_IsEnabled(void);
-extern void func_0209bef0(u16 lock_id);
-extern void func_0209bee0(u16 lock_id);
+extern void Cartridge_LockBackup(u16 lock_id);
+extern void Cartridge_UnlockBackup(u16 lock_id);
 extern int CARD_IdentifyBackup(int type);
-extern int CARDi_RequestStreamCommand(u32 src, u32 dst, u32 length, void *callback, void *arg, int async,
-                         int type, int retry, int mode);
-extern void *Task_PostLocked(u32 size, int alignment, int group);
+extern int CARDi_RequestStreamCommand(int src, int dst, int length, int callback, int arg,
+        int async, int type, int retry, int mode);
+extern void *Task_PostLocked(int size, int alignment, int group);
 extern void Task_InvokeLocked(void *block);
 extern u32 Save_GetChecksum(void *data, u32 length);
 extern int Save_HasError(void);
@@ -60,11 +60,11 @@ int Save_CheckBackup(void) {
     if (CARD_IsEnabled() != 0) {
         id = OS_GetLockID();
         if (id != -3) {
-            func_0209bef0(id);
+            Cartridge_LockBackup(id);
             CARD_IdentifyBackup(0x1202);
             sError |= !ReadBackup(0, &header, sizeof(header));
             if (sError == 0) {
-                if (strncmp(header.name, data_020c3eb4, 8) == 0
+                if (strncmp(header.name, gSaveHeaderMagic, 8) == 0
                     && (u8)((header.version & 0xf0) >> 4) == 2) {
                     sInvalid = 1;
                     newest = 0;
@@ -106,7 +106,7 @@ int Save_CheckBackup(void) {
                         sInvalid = 0;
                     }
                 } else {
-                    strncpy((char *)header.name, (const char *)data_020c3eb4, 8);
+                    strncpy((char *)header.name, (const char *)gSaveHeaderMagic, 8);
                     header.version = 0x20;
                     sError |= !WriteBackup(0, &header, sizeof(header));
                     MI_CpuFill8(&block, 0, sizeof(block));
@@ -115,7 +115,7 @@ int Save_CheckBackup(void) {
                     }
                 }
             }
-            func_0209bee0(id);
+            Cartridge_UnlockBackup(id);
             OS_ReleaseLockID(id);
         }
     }

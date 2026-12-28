@@ -19,16 +19,17 @@ typedef struct {
     int predictedDamage;        /* 0x1e0 */
     int attackScores[MONSTER_SLOTS]; /* zero if unused, else last damage plus one */
     int direct;                 /* 0x1f8 */
-    int unk1FC;
+    int acceptable;             /* 0x1fc: the chosen prediction was judged acceptable; a
+                                 * mandatory attack may leave it 0 */
     int attackerSlot;
     int targetSlot;
     int removeAttacker;
     int removeTarget;
-    int unk210;
+    int damageTaken;            /* 0x210 */
     int damage;                 /* 0x214 */
 } Ov002AiState;
 
-extern Ov002AiState data_ov002_022cd444;
-#define AI_STATE data_ov002_022cd444
+extern Ov002AiState gOv002_AiState;
+#define AI_STATE gOv002_AiState
 
 #endif /* GAME_OV002_AI_STATE_H_ */

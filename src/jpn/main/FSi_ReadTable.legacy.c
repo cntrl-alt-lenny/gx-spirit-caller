@@ -1,40 +1,40 @@
-/* Mark the table read as pending before invoking the archive callback. */
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
+#include "../game/file_system.h"
 
-int FSi_ReadTable(void *param0, int param1, int param2) {
-    void *dev = *(void **)param0;
+/* Reads from a table of an archive and moves the cursor past what was asked for. Returns once the
+ * read has ended, with its result: the data is there only if that is FS_RESULT_OK. */
+int FSi_ReadTable(FsTableCursor *cursor, void *dst, int size) {
+    FSArchive *archive = cursor->archive;
     int result;
 
-    *(int *)((char *)dev + 0x1c) |= 0x200;
+    archive->flags |= FS_ARCHIVE_SYNC_WAIT;
 
     {
-        int (*fn)(void *, int, int, int) = *(void **)((char *)dev + 0x50);
-        result = fn(dev, param1, *(int *)((char *)param0 + 0x4), param2);
+        FsArchiveRead *read = archive->callbackC;
+        result = read(archive, dst, cursor->offset, size);
     }
 
     switch (result) {
-    case 0:
-    case 1:
-        *(int *)((char *)dev + 0x1c) &= ~0x200;
+    case FS_RESULT_OK:
+    case FS_RESULT_FAILED:
+        archive->flags &= ~FS_ARCHIVE_SYNC_WAIT;
         break;
 
-    case 6: {
-        int irq_state = OS_DisableIrq();
+    case FS_RESULT_ASYNC: {
+        int irq = OS_DisableIrq();
 
-        if ((*(int *)((char *)dev + 0x1c) & 0x200) != 0) {
-            do {
-                OS_SleepThread((char *)dev + 0xc);
-            } while ((*(int *)((char *)dev + 0x1c) & 0x200) != 0);
+        while ((archive->flags & FS_ARCHIVE_SYNC_WAIT) != 0) {
+            OS_SleepThread(&archive->syncQueue);
         }
 
-        OS_RestoreIrq(irq_state);
-        result = *(int *)((char *)(*(void **)((char *)dev + 0x24)) + 0x14);
+        OS_RestoreIrq(irq);
+        result = ((FsFile *)archive->pendingList)->result;
         break;
     }
     }
 
-    *(int *)((char *)param0 + 0x4) += param2;
+    cursor->offset += size;
 
     return result;
 }

@@ -10,7 +10,7 @@ extern const u16 gOv004_MacAddressFormat[];     /* L"%02X-%02X-%02X-%02X-%02X-%0
 extern const u16 gOv004_WifiIdFormat[];     /* L"%04d-%04d-%04d-%04d" */
 extern const u16 gOv004_NoWifiId[];     /* L"-------------------" */
 
-extern void func_02093a20(u8 *mac);
+extern void OS_GetMacAddress(u8 *dst);
 extern void DWCi_BM_GetWiFiInfo(ConsoleIdentity *rec);
 /* Shows the console's MAC address and Wi-Fi identity on the lower screen. */
 void Ov004_ShowSystemInfo(void) {
@@ -22,7 +22,7 @@ void Ov004_ShowSystemInfo(void) {
     u64 id;
     int i;
 
-    func_02093a20(mac);
+    OS_GetMacAddress(mac);
     swprintf(text, LINE_LENGTH, gOv004_MacAddressFormat, mac[0], mac[1], mac[2], mac[3], mac[4],
              mac[5]);
     Ov004_DrawTextInBox(canvas, gOv004_MacAddressArea.x, gOv004_MacAddressArea.y,

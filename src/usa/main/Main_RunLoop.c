@@ -4,6 +4,13 @@
 
 #include "../game/main_loop.h"
 
+/* The word the other processor fills with the X and Y buttons and the lid. */
+#define KEYS_FROM_ARM7 (*(u16 *)0x027fffa8)
+#define LID_CLOSED 0x8000
+
+/* LoadQueue_Run: read the next file, or only copy one that is in memory. */
+enum { LOADS_READ = 1, LOADS_COPY = 2 };
+
 extern struct {
     char pad00[0x5a];
     u16 held;                       /* gKeys.held */
@@ -27,7 +34,7 @@ extern int Object3d_MovePendingPalette(void);
 extern int TextureVram_ProcessUpload(void);
 extern int Object3d_UploadAdjustedPalette(void);
 
-/* Tick the scene, sleep until vertical blank, then spend the remaining time on loads. */
+/* Ticks the scene, sleeps until vertical blank, then spends the remaining time on loads. */
 void Main_RunLoop(void) {
     int elapsed, playTime, pending;
 
@@ -37,7 +44,7 @@ void Main_RunLoop(void) {
         Overlay_RunRequest();
         Wireless_Update();
         Task_RunQueues();
-        if ((*(unsigned short *)0x027fffa8 & 0x8000) >> 15) {
+        if ((KEYS_FROM_ARM7 & LID_CLOSED) >> 15) {
             PM_SetLCDPower(0);
             if (Sleep_IsDisabled() == 0 && Link_GetKind() == 0) {
                 PM_GoSleepMode(12, 0, 0);
@@ -46,50 +53,56 @@ void Main_RunLoop(void) {
         } else {
             PM_SetLCDPower(1);
         }
-        if (data_02103cc4->shared.scene) {
-            data_02103cc4->shared.scene();
+        if (gMainThread->shared.scene) {
+            gMainThread->shared.scene();
         }
+        /* Soft reset: only without a link, and only after a frame in which not all of its keys were
+         * held. */
         if (Link_GetKind() == 0) {
             if ((data_02104ac4.held & RESET_KEYS) == RESET_KEYS) {
-                if (data_02103cc4->shared.resetEnabled &&
+                if (gMainThread->shared.resetEnabled &&
                     (OS_GetConsoleType() & 0xf0000000) == 0x80000000) {
                     Wireless_Shutdown();
-                    func_0209372c();
-                    func_0209372c();
-                    func_0209372c();
+                    Os_WaitForVBlank();
+                    Os_WaitForVBlank();
+                    Os_WaitForVBlank();
                     PM_SetLCDPower(0);
                     OS_Sleep(300);
                     OS_ResetSystem(1);
                 }
             } else {
-                data_02103cc4->shared.resetEnabled = 1;
+                gMainThread->shared.resetEnabled = 1;
             }
         }
         Sound_UpdatePlaybackThunk();
-        LoadQueue_Run(1);
+        LoadQueue_Run(LOADS_READ);
         OS_SleepThread(0);
         playTime = gSave.playTime;
-        elapsed = data_02103cc4->shared.vblanks;
-        data_02103cc4->shared.interruptFlags = 0;
-        data_02103cc4->shared.extraFrames = elapsed - 1;
-        data_02103cc4->shared.vblanks = 0;
+        elapsed = gMainThread->shared.vblanks;
+        gMainThread->shared.interruptFlags = 0;
+        gMainThread->shared.extraFrames = elapsed - 1;
+        gMainThread->shared.vblanks = 0;
         playTime += elapsed;
-        data_02103cc4->shared.frame++;
-        pending = data_02103cc4->shared.unk020;
+        gMainThread->shared.frame++;
+        pending = gMainThread->shared.unk020;
         gSave.playTime = playTime;
         if (pending) {
             while (Object3d_MovePendingTexture() || Object3d_MovePendingPalette()) {}
-            data_02103cc4->shared.unk020 = 0;
+            gMainThread->shared.unk020 = 0;
         }
-        if (data_02103cc4->shared.unk01c) {
-            while (TextureVram_ProcessUpload() || Object3d_UploadAdjustedPalette() || LoadQueue_Run(2) || LoadQueue_Run(1)) {}
-            data_02103cc4->shared.unk01c = 0;
+        if (gMainThread->shared.unk01c) {
+            /* Finish all uploads and loads before the next tick. */
+            while (TextureVram_ProcessUpload() || Object3d_UploadAdjustedPalette() ||
+                LoadQueue_Run(LOADS_COPY) || LoadQueue_Run(LOADS_READ)) {}
+            gMainThread->shared.unk01c = 0;
         } else {
+            /* Upload while the screens are not being drawn. */
             while ((int)REG_SCANLINE >= 191 && (int)REG_SCANLINE < 208) {
-                if (data_02103cc4->shared.poll && data_02103cc4->shared.poll()) {
+                if (gMainThread->shared.poll && gMainThread->shared.poll()) {
                     break;
                 }
-                if (!TextureVram_ProcessUpload() && !Object3d_UploadAdjustedPalette() && !LoadQueue_Run(2)) {
+                if (!TextureVram_ProcessUpload() && !Object3d_UploadAdjustedPalette() &&
+                    !LoadQueue_Run(LOADS_COPY)) {
                     break;
                 }
             }

@@ -17,7 +17,7 @@ void Ov000_LoadPortraitFiles(Portrait *portrait, char **paths, int paletteSize) 
         files[3] = 0;
     }
     portrait->paletteSize = paletteSize;
-    func_0201e7e0();
+    Sprite_DoNothing();
     engine = Layer_GetSpriteEngine(portrait->layer);
     SpriteSet_Load(&portrait->animations, &portrait->cells, portrait->sprites,
         portrait->pictureOffset, portrait->paletteOffset, engine, (SpriteFiles *)files,

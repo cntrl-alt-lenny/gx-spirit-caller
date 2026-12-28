@@ -1,5 +1,9 @@
-extern char gG3dGlobal[];
+#include "game/library_objects.h"
 
-void NNS_G3dGlbMaterialColorSpecEmi(int a0, int a1, int a2) {
-    *(int *)(gG3dGlobal + 152) = a0 | (a1 << 16) | ((a2 != 0) << 15);
+extern G3dGlobal gG3dGlobal;
+
+/* The word goes to the SPE_EMI geometry command, where bit 15 asks for the shininess table to be
+ * used. */
+void NNS_G3dGlbMaterialColorSpecEmi(int specular, int emission, int useShininessTable) {
+    gG3dGlobal.specEmi = specular | (emission << 16) | ((useShininessTable != 0) << 15);
 }

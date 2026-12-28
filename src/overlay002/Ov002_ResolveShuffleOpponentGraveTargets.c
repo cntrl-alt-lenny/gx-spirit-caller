@@ -21,7 +21,7 @@ int Ov002_ResolveShuffleOpponentGraveTargets(struct Node0223def4 *self) {
         int index = Ov002_FindInGrave(1 - self->player, copy);
         if (index >= 0) {
             int player = 1 - self->player;
-            Ov002CardWord *p = data_ov002_022cf16c.players[player & 1].grave;
+            Ov002CardWord *p = gOv002_Duel.players[player & 1].grave;
             Ov002_QueueMoveCopyGraveToDeck(player, p[index].index * 2 + p[index].player, 1);
         }
         self->count = (u16)(self->count + 0xffff);

@@ -1,70 +1,65 @@
-typedef struct {
-    char pad[0xb88];
-    int mode;
-    int unkB8C;
-    unsigned int rounds;
-    int unkB94;
-    int unkB98;
-    int result;
-    char pad_ba0[0x14];
-    int extra;
-} DuelState;
-typedef struct {
-    int unk0;
-    int player;
-    int unk8;
-    int unkC;
-    int state;
-} RoundState;
-extern DuelState gSharedState;
-extern RoundState data_ov002_022cd65c;
-extern unsigned int data_02104b60[];
+#include "../game/scene2d.h"
+#include "../game/ov002_turn.h"
+#include "game/ov002_result.h"
 
+/* DUEL_INFO.startingPlayer goes back to gSharedState.firstPlayer after the duel. These values make
+ * the next scene decide who begins, as FIRST_PLAYER_... in ov003_core.h. */
+enum { PICK_WINNER = 2, PICK_PLAYER_SAYS, PICK_OPPONENT_SAYS };
+
+extern u32 gSharedState_DuelWinsInMatch[];
+
+/* A single duel only records its result. A match ends with two wins or RESULT_MATCH_WIN. After its
+ * third game, or when no time is left, more wins decide; a tie is a draw only without a time limit.
+ * Until then no result is set: after a lost game the loser says who begins, after a drawn one
+ * the next scene plays for it. */
 void Ov002_RecordDuelResult(int result, int reason) {
-    int matchMode = 1;
+    int isMatch = 1;
 
-    if (gSharedState.mode != 1 && gSharedState.mode != 2) {
-        matchMode = 0;
+    if (gSharedState.duelType != 1 && gSharedState.duelType != 2) {
+        isMatch = 0;
     }
-    if (matchMode == 0) {
-        gSharedState.result = result;
+    if (isMatch == 0) {
+        gSharedState.duelResult = result;
         return;
     }
     switch (result) {
-    case 1:
-        if (++data_02104b60[data_ov002_022cd65c.player] >= 2 || reason == 8) {
-            gSharedState.result = 1;
+    case WIN_LOCAL:
+        if (++gSharedState_DuelWinsInMatch[DUEL_INFO.localPlayer] >= 2 ||
+                reason == RESULT_MATCH_WIN) {
+            gSharedState.duelResult = WIN_LOCAL;
             return;
         }
-        data_ov002_022cd65c.state = 4;
+        DUEL_INFO.startingPlayer = PICK_OPPONENT_SAYS;
         break;
-    case 2:
-        if (++data_02104b60[data_ov002_022cd65c.player ^ 1] >= 2 || reason == 8) {
-            gSharedState.result = 2;
+    case WIN_OTHER:
+        if (++gSharedState_DuelWinsInMatch[DUEL_INFO.localPlayer ^ 1] >= 2 ||
+                reason == RESULT_MATCH_WIN) {
+            gSharedState.duelResult = WIN_OTHER;
             return;
         }
-        data_ov002_022cd65c.state = 3;
+        DUEL_INFO.startingPlayer = PICK_PLAYER_SAYS;
         break;
     default:
-        data_ov002_022cd65c.state = 2;
+        DUEL_INFO.startingPlayer = PICK_WINNER;
         break;
     }
-    if (gSharedState.rounds < 2 && gSharedState.extra != 0) {
+    if (gSharedState.gameNumber < 2 && gSharedState.timeLimit != 0) {
         return;
     }
     {
-        int difference = data_02104b60[data_ov002_022cd65c.player] -
-                data_02104b60[data_ov002_022cd65c.player ^ 1];
-        if (difference > 0) {
-            gSharedState.result = 1;
+        int lead = gSharedState_DuelWinsInMatch[DUEL_INFO.localPlayer] -
+                gSharedState_DuelWinsInMatch[DUEL_INFO.localPlayer ^ 1];
+
+        if (lead > 0) {
+            gSharedState.duelResult = WIN_LOCAL;
             return;
         }
-        if (difference < 0) {
-            gSharedState.result = 2;
+        if (lead < 0) {
+            gSharedState.duelResult = WIN_OTHER;
             return;
         }
-        if (gSharedState.extra < 0) {
-            gSharedState.result = 3;
+        if (gSharedState.timeLimit < 0) {
+            gSharedState.duelResult = WIN_DRAW;
         }
     }
 }

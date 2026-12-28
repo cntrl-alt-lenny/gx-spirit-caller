@@ -14,27 +14,27 @@ struct Word {
     u32 active : 1;
     u32 rest : 16;
 };
-extern const struct Pairs data_ov002_022be160;
-extern struct Word data_ov002_022ce884[];
-extern int Ov002_FindCopyByCardId(int, u32);
-extern int Ov002_FindInDeckById(int player, int);
-extern int Ov002_FindInHandById(int player, int);
+extern const struct Pairs gOv002_PairedEventsInit;
+extern struct Word gOv002_Chain_EventDetails[];
+extern int Ov002_FindCopyByCardId(int a, u32 b);
+extern int Ov002_FindInDeckById(int player, int id);
+extern int Ov002_FindInHandById(int player, int cardId);
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 extern u32 Ov002_IsEffectCopyQueued(u32 player, u32 slot, u32 copy);
 
 int Ov002_Trigger17C9ForPairedEvents(void) {
-    struct Pairs pairs = data_ov002_022be160;
+    struct Pairs pairs = gOv002_PairedEventsInit;
     u32 eventIndex;
     int side;
     for (eventIndex = 0; eventIndex < EFFECTS.eventCount; eventIndex++) {
-        if (EFFECTS.events[eventIndex] == 0x1b && data_ov002_022ce884[eventIndex].active) {
-            u32 id = DUEL.records[data_ov002_022ce884[eventIndex].copy].id;
+        if (EFFECTS.events[eventIndex] == 0x1b && gOv002_Chain_EventDetails[eventIndex].active) {
+            u32 id = DUEL.records[gOv002_Chain_EventDetails[eventIndex].copy].id;
             switch (id) {
             case 0x17c7:
-                pairs.byPlayer[data_ov002_022ce884[eventIndex].side].first = eventIndex;
+                pairs.byPlayer[gOv002_Chain_EventDetails[eventIndex].side].first = eventIndex;
                 break;
             case 0x17c8:
-                pairs.byPlayer[data_ov002_022ce884[eventIndex].side].second = eventIndex;
+                pairs.byPlayer[gOv002_Chain_EventDetails[eventIndex].side].second = eventIndex;
                 break;
             }
         }

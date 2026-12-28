@@ -7,7 +7,8 @@ typedef struct {
     u16 f6;
 } ScanEntry;
 
-extern ScanEntry *Ov002_FindFusionRecipe(int key);
+/* Defined with a u16 key. With that here the id is cut to 16 bits first, which does not match. */
+extern void *Ov002_FindFusionRecipe(int key);
 
 int Ov002_GetFusionMaterialRequirement(int key, int idx)
 {

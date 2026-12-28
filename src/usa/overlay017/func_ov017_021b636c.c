@@ -23,7 +23,8 @@ typedef struct {
 } Menu;
 extern Data gOv017_Player;
 extern Flags data_ov017_021b8894;
-extern int Sound_PlayEffect(int a0, int r1, int r2, int r3);
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int a0, int r1, int r2, int r3);
 extern void Ov017_DrawSpiritEffect(Menu *p);
 int Ov017_TryChoice(Menu *p) {
     unsigned int value;

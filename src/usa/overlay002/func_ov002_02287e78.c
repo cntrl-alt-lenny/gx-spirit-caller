@@ -1,10 +1,10 @@
 #include "../game/ov002_ai.h"
 
 extern int Card_GetFlipKind(int id);
-extern int Ov002_CanChangeBattlePosition(int, int);
-extern int Ov002_GetSlotAttack(int, int);
+extern int Ov002_CanChangeBattlePosition(int player, int slot);
+extern int Ov002_GetSlotAttack(int a, int b);
 
-int func_ov002_02287e78(Ov002Effect *effect) {
+int Ov002_AiShouldResetFlipMonster(Ov002Effect *effect) {
     int i;
 
     for (i = 0; i <= LAST_MONSTER_SLOT; i++) {

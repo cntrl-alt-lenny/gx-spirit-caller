@@ -1,4 +1,6 @@
-/* Does nothing: func_020515a4 takes its address. The name is the address, so each region has its
+/* Does nothing: DwcMatch_InitServerReporting takes its address. Each region has its
  * own file. */
-void func_02049fa8(void) {
+#include "../game/datagrams.h"
+
+void DwcMatch_SkipGroup2KeyReport(int key, int index, GsReportBuffer *report, void *user) {
 }

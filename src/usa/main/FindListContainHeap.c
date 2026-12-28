@@ -1,8 +1,8 @@
-extern char data_021a07f4[];
+extern char gRootHeapList[];
 extern char *FindContainHeap(char *node, void *key);
 
 char *FindListContainHeap(void *key) {
-    char *root = data_021a07f4;
+    char *root = gRootHeapList;
     char *r;
 
     r = FindContainHeap(root, key);

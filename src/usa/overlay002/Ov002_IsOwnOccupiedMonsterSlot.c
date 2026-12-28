@@ -7,6 +7,6 @@ int Ov002_IsOwnOccupiedMonsterSlot(struct Ov002Self *self, int player, int idx) 
         return 0;
     if (idx > 4)
         return 0;
-    Ov002Slot *slot = &data_ov002_022cf08c.players[player & 1].slots[idx];
+    Ov002Slot *slot = &gOv002_Duel.players[player & 1].slots[idx];
     return slot->card.id != 0;
 }

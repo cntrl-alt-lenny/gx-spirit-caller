@@ -1,18 +1,19 @@
 #include "game/ov002_effect_steps.h"
 
-extern int data_ov002_022cf180[];
+extern char gOv002_Duel_GraveCount[];
 
 void Ov002_ListCardsForEntireOpponentGrave(int player, int unusedEffectId, int unusedFilter) {
     unsigned int i = 0;
-    unsigned int p = 1 - player;
-    unsigned int n = *(unsigned int *)((char *)data_ov002_022cf180 + (p & 1) *
+    unsigned int opponent = 1 - player;
+    unsigned int count = *(unsigned int *)(gOv002_Duel_GraveCount + (opponent & 1) *
             (int)sizeof(Ov002Player));
 
-    if (i >= n) {
+    if (i >= count) {
         return;
     }
     do {
-        Ov002_AddToCardList(p, GRAVE, i);
+        Ov002_AddToCardList(opponent, GRAVE, i);
         i++;
-    } while (i < *(unsigned int *)(((char *)&DUEL) + (p & 1) * (int)sizeof(Ov002Player) + 0x14));
+    } while (i < ((Ov002Player *)((char *)&DUEL +
+            (opponent & 1) * (int)sizeof(Ov002Player)))->graveCount);
 }

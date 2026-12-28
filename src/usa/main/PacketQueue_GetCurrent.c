@@ -5,7 +5,7 @@
 
 PacketQueue *PacketQueue_GetCurrent(void) {
     int irq = OS_DisableIrq();
-    PacketQueue *queue = data_0219b1d4;
+    PacketQueue *queue = gCurrentPacketQueue;
     OS_RestoreIrq(irq);
     return queue;
 }

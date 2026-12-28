@@ -3,7 +3,7 @@
 extern int IsCommandAvailable(void);
 extern int AllocCommand(void);
 extern int SND_CountWaitingCommand(void);
-extern int SND_RecvCommandReply(int x);
+extern void *SND_RecvCommandReply(int x);
 extern void RequestCommandProc(void);
 
 int SND_AllocCommand(int a) {

@@ -1,11 +1,6 @@
 #include "game/ov002_battle.h"
-#include "game/card_ids.h"
-
-extern int data_ov002_022cd73c[];
-extern struct {
-    char pad0[0x488];
-    int unk488;
-} data_ov002_022ce288;
+#include "game/ov002_chain.h"
+#include "game/ov002_turn.h"
 
 extern int Ov002_RecheckAttackChoices(void);
 extern int Ov002_CountActiveCards(int id);
@@ -13,12 +8,12 @@ extern int Ov002_GetSlotLinkKind(int player, int slot, int sourcePlayer, int sou
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Card_IsElementalHero(int id);
 extern int Ov002_CountFaceUpMonstersWhere(int player, int (*fn)(int));
-extern int Ov002_IsUnaffectedByTrap(int, int, int);
+extern int Ov002_IsUnaffectedByTrap(int a, int b, int c);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, u16 effect, int kind, u16 value);
 extern void Ov002_QueueShowCardEffect(int player, int cardId);
 extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
-extern int Ov002_IsCardActiveAt(int player, int slot, int id);
+extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern void Ov002_QueueCommand(u16 command, u16 first, u16 second, u16 third);
 extern void Ov002_QueueSetDuelFlag(int bit, int val);
 extern int Ov002_GetSlotCardId(int player, int slot);
@@ -135,7 +130,7 @@ int Ov002_ResolveAttackDeclaration(int player) {
                 }
                 }
             }
-            if (player == data_ov002_022cd73c[1]) {
+            if (player == DUEL_INFO.localPlayer) {
                 Ov002_AddToDuelRecord(12, 1);
             }
         }
@@ -183,8 +178,8 @@ int Ov002_ResolveAttackDeclaration(int player) {
                 case 0x1aca:
                     if (BATTLE.replay == 0) {
                         triggerEffect = 1;
-                        break;
-                }
+                    }
+                    break;
                 }
                 if (triggerEffect) {
                     Ov002CardWord *source = (Ov002CardWord *)((char *)&DUEL + rowOffset +
@@ -223,14 +218,14 @@ int Ov002_ResolveAttackDeclaration(int player) {
                         u32 header = trigger | (((u32)slot << 16) & 0x1f0000);
 
                         Ov002_TryTriggerEffect(header | (u16)id, (u16)COPY_AT(source), newDeclaration);
-                        break;
-                }
+                    }
+                    break;
                 }
                 }
             }
         }
         Ov002_RecordEvent(EVENT_ATTACK, BATTLE.replay == 0 ? 1 : 0);
-        data_ov002_022ce288.unk488 = 0;
+        EFFECTS.chainLength = 0;
         DUEL.battleStepState++;
         return 0;
 
@@ -238,11 +233,12 @@ int Ov002_ResolveAttackDeclaration(int player) {
         if (Ov002_RecheckAttackChoices()) {
             return 0;
         }
-        if (data_ov002_022ce288.unk488 == 0) {
+        /* After a chain the players can reply again. */
+        if (EFFECTS.chainLength == 0) {
             return 1;
         }
         Ov002_RecordEvent(EVENT_REPLY, 0);
-        data_ov002_022ce288.unk488 = 0;
+        EFFECTS.chainLength = 0;
         return 0;
     }
     return 1;

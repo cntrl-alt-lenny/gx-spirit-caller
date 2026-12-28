@@ -1,37 +1,26 @@
-#include "game/script_state.h"
+#include "game/script_objects.h"
 
 #include <nitro/mi.h>
 
-typedef struct Obj27144 Obj27144;
-typedef struct Obj28804 Obj28804;
-ScriptPlayer data_02194340 = {0};
+ScriptPlayer gScriptPlayer = {0};
 
 extern int Script_UpdateAll(ScriptPlayer *player);
 extern int Script_DrawAll(ScriptPlayer *player);
 /* Each object type has its own setup, release and close routines. */
 extern int Script_ClearSharedObjects(void);
-extern int Script_ReleaseSharedObject(int *p);
 extern int Script_InitCameraPool(int count);
 extern int Script_FreeCameraPool(void);
-extern int Script_ReleaseCamera(int *p);
 extern int Script_InitLightPool(int count);
 extern int Script_FreeLightPool(void);
-extern int Script_ReleaseLightSet(int *value);
-extern int Script_InitModelPool(int count);
-extern int Script_FreeModelPool(void);
-extern int Script_ReleaseModel(void *p);
 extern int Script_InitBackgroundPool(int count);
 extern int Script_FreeBackgroundPool(void);
-extern int Script_ReleaseBackground(Obj27144 *p);
 extern int Script_InitSpritePool(int count);
 extern int Script_FreeSpritePool(void);
-extern int Script_ReleaseSprite(Obj28804 *p);
 extern int Script_InitEffectPool(int count);
 extern int Script_FreeEffectPool(void);
-extern int Script_ReleaseEffect(int *p);
 
 int ScriptPlayer_Update(void) {
-    ScriptPlayer *player = &data_02194340;
+    ScriptPlayer *player = &gScriptPlayer;
 
     switch (player->state) {
     case PLAYER_STOPPED: break;
@@ -42,7 +31,7 @@ int ScriptPlayer_Update(void) {
 }
 
 int ScriptPlayer_Draw(void) {
-    ScriptPlayer *player = &data_02194340;
+    ScriptPlayer *player = &gScriptPlayer;
 
     switch (player->state) {
     case PLAYER_STOPPED: break;
@@ -53,22 +42,22 @@ int ScriptPlayer_Draw(void) {
 }
 
 int ScriptPlayer_SetOption(int option, int value) {
-    data_02194340.options[option] = value;
+    gScriptPlayer.options[option] = value;
     return 1;
 }
 
 /* Read a player option. */
 int ScriptPlayer_GetOption(int option) {
-    return data_02194340.options[option];
+    return gScriptPlayer.options[option];
 }
 
 int ScriptPlayer_SetObjectLimit(int type, int count) {
-    data_02194340.limits[type] = count;
+    gScriptPlayer.limits[type] = count;
     return 1;
 }
 
 Script *Script_Open(const u32 *script) {
-    ScriptPlayer *player = &data_02194340;
+    ScriptPlayer *player = &gScriptPlayer;
     Script *slot;
     int i = 0;
 
@@ -112,7 +101,7 @@ Script *Script_Open(const u32 *script) {
 }
 
 int Script_Close(Script *slot) {
-    ScriptPlayer *player = &data_02194340;
+    ScriptPlayer *player = &gScriptPlayer;
     int i;
     ScriptEntry *entry;
     if (player->state == PLAYER_STOPPED) {
@@ -156,7 +145,7 @@ int Script_Close(Script *slot) {
 
 /* Pause the slot and keep drawing the other scripts. */
 int ScriptPlayer_PauseUpdates(Script *slot) {
-    ScriptPlayer *player = &data_02194340;
+    ScriptPlayer *player = &gScriptPlayer;
     if (player->state != PLAYER_RUNNING) {
         return 1;
     }

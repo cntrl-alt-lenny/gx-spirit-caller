@@ -1,6 +1,6 @@
 #include <nitro/snd.h>
 
-extern int  SND_RecvCommandReply(int a);
+extern void *SND_RecvCommandReply(int a);
 extern void NNSi_SndPlayerMain(void);
 extern void NNSi_SndCaptureMain(void);
 extern void NNSi_SndArcStrmMain(void);

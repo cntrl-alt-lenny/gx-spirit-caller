@@ -5,10 +5,10 @@ Sprite *SpriteList_GetAffine(int engine, int index) {
 
     switch (engine) {
     case ENGINE_MAIN:
-        queue = data_02103c8c[0];
+        queue = gSpriteQueues[0];
         break;
     case ENGINE_SUB:
-        queue = data_02103c8c[1];
+        queue = gSpriteQueues[1];
         break;
     default:
         queue = 0;

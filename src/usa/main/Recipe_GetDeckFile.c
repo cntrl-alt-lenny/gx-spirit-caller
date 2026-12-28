@@ -1,6 +1,6 @@
 extern const char *Deck_GetFile(int index);
-extern unsigned short data_020b4938[];
+extern unsigned short gRecipeDeckNumbers[];
 
 const char *Recipe_GetDeckFile(int recipe) {
-    return Deck_GetFile(data_020b4938[recipe]);
+    return Deck_GetFile(gRecipeDeckNumbers[recipe]);
 }

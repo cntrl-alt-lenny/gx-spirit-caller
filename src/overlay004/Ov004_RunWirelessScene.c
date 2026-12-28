@@ -1,10 +1,10 @@
 #include "game/ov004_core.h"
 
-extern const SceneStep data_ov004_02209ac0[];   /* the steps of the scene, and 0 */
+extern const SceneStep gOv004_WirelessSceneSteps[];   /* the steps of the scene, and 0 */
 
 /* The scene for DS wireless communications. */
 int Ov004_RunWirelessScene(void) {
-    SceneStep step = data_ov004_02209ac0[gSharedState.step];
+    SceneStep step = gOv004_WirelessSceneSteps[gSharedState.step];
 
     if (step != 0) {
         if (step() != 0) {

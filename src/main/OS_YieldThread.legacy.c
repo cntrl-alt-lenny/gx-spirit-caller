@@ -1,56 +1,52 @@
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
+#include <nitro/os_thread.h>
 
-extern char gOsThreadInfo[];
+extern OSThreadInfo gOsThreadInfo;
 
-typedef struct Node {
-    char _pad00[0x68];
-    struct Node *next; /* +0x68 */
-    char _pad6c[0x70 - 0x6c];
-    int key; /* +0x70 */
-} Node;
-
+/* Lets the other threads of the same priority run first: puts the thread that runs behind the last
+ * of them in the list. */
 void OS_YieldThread(void) {
-    Node *self = *(Node **)(gOsThreadInfo + 0x4);
-    Node *prev_of_self;
-    Node *match;
-    int count;
+    OSThread *self = gOsThreadInfo.current;
+    OSThread *beforeSelf;
+    OSThread *lastEqual;
+    int equalCount;
     int irq;
-    Node *cur;
-    Node *last;
+    OSThread *cur;
+    OSThread *prev;
 
-    prev_of_self = 0;
-    match = 0;
-    count = 0;
+    beforeSelf = NULL;
+    lastEqual = NULL;
+    equalCount = 0;
     irq = OS_DisableIrq();
-    cur = *(Node **)(gOsThreadInfo + 0x8);
-    last = 0;
-    if (cur != 0) {
-        int self_key = self->key;
+    cur = gOsThreadInfo.list;
+    prev = NULL;
+    if (cur != NULL) {
+        u32 priority = self->priority;
 
         do {
             if (cur == self) {
-                prev_of_self = last;
+                beforeSelf = prev;
             }
-            if (self_key == cur->key) {
-                match = cur;
-                count = count + 1;
+            if (priority == cur->priority) {
+                lastEqual = cur;
+                equalCount++;
             }
-            last = cur;
-            cur = cur->next;
-        } while (cur != 0);
+            prev = cur;
+            cur = cur->nextInList;
+        } while (cur != NULL);
     }
-    if (count <= 1 || match == self) {
+    if (equalCount <= 1 || lastEqual == self) {
         OS_RestoreIrq(irq);
         return;
     }
-    if (prev_of_self == 0) {
-        *(Node **)(gOsThreadInfo + 0x8) = self->next;
+    if (beforeSelf == NULL) {
+        gOsThreadInfo.list = self->nextInList;
     } else {
-        prev_of_self->next = self->next;
+        beforeSelf->nextInList = self->nextInList;
     }
-    self->next = match->next;
-    match->next = self;
+    self->nextInList = lastEqual->nextInList;
+    lastEqual->nextInList = self;
     OSi_RescheduleThread();
     OS_RestoreIrq(irq);
 }

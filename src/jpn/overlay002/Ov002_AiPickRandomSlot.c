@@ -1,6 +1,6 @@
 #include "../game/ov002_ai.h"
 
-extern int Ov002_Random(int upperBound);
+extern unsigned int Ov002_Random(unsigned int upperBound);
 
 int Ov002_AiPickRandomSlot(int player, unsigned int mask) {
     int candidates[FIELD_SLOT + 1];

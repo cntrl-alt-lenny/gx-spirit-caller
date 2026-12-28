@@ -12,5 +12,5 @@ void Ov008_SetInfoCard(int card, int always) {
     object = Script_FindObject(gOv008_InfoPointer->picture, OBJECT_3D, 2);
     ScriptObject_SetValue(object, VALUE_PICTURE, PATH_PICTURE);
     ScriptObject_SetValue(object, VALUE_FLAGS, 0x41);
-    OS_SPrintf(gOv008_InfoPointer->path, data_ov008_021b275c, gOv008_InfoPointer->card);
+    OS_SPrintf(gOv008_InfoPointer->path, gOv008_CardPicturePathFormat, gOv008_InfoPointer->card);
 }

@@ -32,7 +32,7 @@ int Ov002_CanActivateOptionHunter(struct F0220C830_Self *self) {
         if (self->f14.kind != 0xe) {
             return 0;
         }
-        return Card_IsMonster(data_ov002_022cf16c.records[self->f14.idx].id) != 0;
+        return Card_IsMonster(gOv002_Duel.records[self->f14.idx].id) != 0;
     }
     return 0;
 }

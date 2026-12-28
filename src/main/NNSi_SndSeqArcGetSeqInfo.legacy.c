@@ -3,19 +3,19 @@ typedef struct Obj {
     unsigned int count;
 } Obj;
 
-void *NNSi_SndSeqArcGetSeqInfo(Obj *o, int i) {
+void *NNSi_SndSeqArcGetSeqInfo(void *seqArc, int index) {
     char *base;
     int off;
     char *p;
 
-    if (i < 0) {
+    if (index < 0) {
         return 0;
     }
-    if ((unsigned int)i >= o->count) {
+    if ((unsigned int)index >= ((Obj *)seqArc)->count) {
         return 0;
     }
-    off = i * 12;
-    base = (char *)o + 0x20;
+    off = index * 12;
+    base = (char *)seqArc + 0x20;
     p = base + off;
     if (*(int *)p == -1) {
         p = 0;

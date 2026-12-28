@@ -1,8 +1,8 @@
 #include "../game/ov002_command.h"
 
 extern unsigned int Ov002_Random(unsigned int upperBound);
-extern void Ov002_RetargetSlotLinks(u16 oldSource, u16 newSource);
-extern void Ov002_CopyDuelBytes(int destination, int source, int size);
+extern void Ov002_RetargetSlotLinks(int oldSource, u16 newSource);
+extern void Ov002_CopyDuelBytes(void *destination, const void *source, int size);
 extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
 extern int Ov002_IsScreenCommandBusy(int screen);
 static inline u16 pack(int side, int slot) {
@@ -43,12 +43,10 @@ void Ov002_CommandShuffleMonsterSlots(void) {
             Ov002_RetargetSlotLinks(pack(side, original[i]), pack(side + 2, original[i]));
         }
         for (i = 0; i < count; i++) {
-            Ov002_CopyDuelBytes(
-                    (int)(saved + original[i] * 20), (int)(&SLOT(side, original[i])), 20);
+            Ov002_CopyDuelBytes(saved + original[i] * 20, &SLOT(side, original[i]), 20);
         }
         for (i = 0; i < count; i++) {
-            Ov002_CopyDuelBytes(
-                    (int)(&SLOT(side, shuffled[i])), (int)(saved + original[i] * 20), 20);
+            Ov002_CopyDuelBytes(&SLOT(side, shuffled[i]), saved + original[i] * 20, 20);
         }
         for (i = 0; i < count; i++) {
             Ov002_RetargetSlotLinks(pack(side + 2, original[i]), pack(side, shuffled[i]));

@@ -1,7 +1,7 @@
 #include "../game/ov002_chain.h"
 
-extern void func_ov002_021e2d90(int mode, int packed, int copy, int value);
+extern void Ov002_QueuePackedEffect(int mode, u32 packed, int copy, u32 value);
 
 void Ov002_QueueEffectWithoutValue(int trigger, int copy) {
-    func_ov002_021e2d90(QUEUE_PENDING, trigger, copy, 0);
+    Ov002_QueuePackedEffect(QUEUE_PENDING, trigger, copy, 0);
 }

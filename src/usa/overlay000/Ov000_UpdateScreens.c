@@ -117,10 +117,10 @@ void Ov000_UpdateScreens(void) {
 
                 switch (i) {
                 case 0:
-                    func_0208e2f4(&REG_BLDCNT, planes, brightness);
+                    G2x_SetPlaneBrightness(&REG_BLDCNT, planes, brightness);
                     break;
                 case 1:
-                    func_0208e2f4(&REG_DB_BLDCNT, planes, brightness);
+                    G2x_SetPlaneBrightness(&REG_DB_BLDCNT, planes, brightness);
                     break;
                 }
             }
@@ -145,10 +145,10 @@ void Ov000_UpdateScreens(void) {
 
                 switch (i) {
                 case 0:
-                    func_0208e2f4(&REG_BLDCNT, planes, brightness);
+                    G2x_SetPlaneBrightness(&REG_BLDCNT, planes, brightness);
                     break;
                 case 1:
-                    func_0208e2f4(&REG_DB_BLDCNT, planes, brightness);
+                    G2x_SetPlaneBrightness(&REG_DB_BLDCNT, planes, brightness);
                     break;
                 }
             }

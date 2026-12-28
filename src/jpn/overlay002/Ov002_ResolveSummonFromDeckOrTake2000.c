@@ -1,22 +1,19 @@
-/* After Ov002_ResolveSummonFilteredDeckChoice, a zero result and a zero field at offset 14 cause
- * 2000 damage. */
+#include "../game/ov002_effect_steps.h"
 
-typedef unsigned short u16;
+extern int Ov002_ResolveSummonFilteredDeckChoice(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
 
-struct Self { u16 f0; u16 b0 : 1; u16 : 15; };
-
-extern char data_ov002_022ce1a8[];
-extern int Ov002_ResolveSummonFilteredDeckChoice(struct Self *effect, int);
-extern int Ov002_DealEffectDamage(struct Self *card, int side, int amount);
-
-int Ov002_ResolveSummonFromDeckOrTake2000(struct Self *self, int arg1)
-{
+/* targets[3] is set at step 0x7e, where the chosen card is summoned. If that step never came, the
+ * player takes 2000 damage at the end. */
+int Ov002_ResolveSummonFromDeckOrTake2000(Ov002Effect *effect, Ov002Effect *previous) {
     int result;
 
-    result = Ov002_ResolveSummonFilteredDeckChoice(self, arg1);
-    if (*(int *)(data_ov002_022ce1a8 + 0x5a8) == 0x7e)
-        *(u16 *)((char *)self + 0xe) = 1;
-    if (result == 0 && *(u16 *)((char *)self + 0xe) == 0)
-        Ov002_DealEffectDamage(self, self->b0, 0x7d0);
+    result = Ov002_ResolveSummonFilteredDeckChoice(effect, previous);
+    if (EFFECTS.resolveResult == 0x7e) {
+        effect->targets[3] = 1;
+    }
+    if (result == 0 && effect->targets[3] == 0) {
+        Ov002_DealEffectDamage(effect, effect->player, 2000);
+    }
     return result;
 }

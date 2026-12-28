@@ -1,8 +1,11 @@
-/* func_ov002_021ded54: test bit (arg2 + arg1*16) of the mask returned by
- * Ov002_MoveSlotsByEffect(arg0, mask, arg4, sameplayer?0:0x40000). */
-#include "ov002_core.h"
-extern int Ov002_MoveSlotsByEffect(int a, int mask, int kind, int flags);
-int func_ov002_021ded54(int arg0, int arg1, int arg2, int arg3, int arg4) {
-    int mask = 1 << (arg2 + arg1 * 16);
-    return (Ov002_MoveSlotsByEffect(arg0, mask, arg4, arg1 != arg3 ? 262144 : 0) & mask) != 0;
+#include "game/ov002_chain.h"
+
+extern u32 Ov002_MoveSlotsByEffect(Ov002Effect *arg, u32 mask, int kind, int flags);
+
+/* Requests a move of one slot's card to the area `kind`, with flag 0x40000 if player and
+ * otherPlayer differ. Returns 1 if the slot changed. */
+int func_ov002_021ded54(Ov002Effect *effect, int player, int slot, int otherPlayer, int kind) {
+    int mask = 1 << (slot + player * 16);
+    return (Ov002_MoveSlotsByEffect(effect, mask, kind, player != otherPlayer ? 0x40000 : 0)
+            & mask) != 0;
 }

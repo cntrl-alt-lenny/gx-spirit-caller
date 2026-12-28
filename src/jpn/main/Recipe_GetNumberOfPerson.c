@@ -1,7 +1,7 @@
 /* Recipe_GetNumberOfPerson: u16 lookup table[arg]. */
 
-extern unsigned short data_020b497a[];
+extern unsigned short gRecipeNumberByPerson[];
 
 unsigned int Recipe_GetNumberOfPerson(int person) {
-    return data_020b497a[person];
+    return gRecipeNumberByPerson[person];
 }

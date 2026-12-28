@@ -1,12 +1,11 @@
-typedef int s32;
+#include "../game/ov002_chain.h"
 
-extern char data_ov002_022ce1a8[];
-extern s32 Ov002_CanActivateWithDistinctChainIds(s32 a, s32 b);
+extern int Ov002_CanActivateWithDistinctChainIds(Ov002Effect *effect, Ov002Effect *b);
 
-s32 Ov002_CanActivateMysticalWindTyphoon(s32 a, s32 b)
-{
-    if (*(s32 *)(data_ov002_022ce1a8 + 0x484) + 1 < 3) {
+/* Needs the chain index to be 2 or more, then tests the chain's card ids. */
+int Ov002_CanActivateMysticalWindTyphoon(Ov002Effect *effect, Ov002Effect *context) {
+    if (EFFECTS.current + 1 < 3) {
         return 0;
     }
-    return Ov002_CanActivateWithDistinctChainIds(a, b) != 0;
+    return Ov002_CanActivateWithDistinctChainIds(effect, context) != 0;
 }

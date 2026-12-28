@@ -1,16 +1,16 @@
 #include "game/ov002_summon.h"
 #include "game/ov002_battle.h"
 
-extern int func_02030608(int);
+extern int Card_AllowsSpecialSummonResponse(int a);
 extern void Ov002_AskForCardPosition(int text, unsigned int copy, unsigned int faceUp);
-extern void Ov002_QueueCommand(u16 command, u16, u16, u16);
-extern int Ov002_TributeOwnSlots(int, int);
-extern void Ov002_AddPlayerEffect(int player, int, int, int);
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
+extern int Ov002_TributeOwnSlots(int player, int mask);
+extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
 extern void Ov002_QueueDeckShuffle(int player);
 extern int Ov002_RunSummonResponseEvent(int event);
 extern int Ov002_RunSpecialSummonPlacement(void);
 extern int Ov002_AiChooseSummonPosition(int player, int cardId, int faceUp, int tributeCount,
-        int tributes, int specialSummon);
+        u16 *tributes, int specialSummon);
 
 int Ov002_RunSelectedSpecialSummon(void) {
     Ov002Selection *summon = &SUMMON;
@@ -20,12 +20,12 @@ int Ov002_RunSelectedSpecialSummon(void) {
         if (summon->position == ASK_POSITION) {
             if (PLAYER_TYPE[summon->player] == COMPUTER_PLAYER) {
                 DUEL.dialogResult = Ov002_AiChooseSummonPosition(summon->player, summon->card,
-                        summon->faceUp, summon->count, (int)summon->list, 1);
+                        summon->faceUp, summon->count, summon->list, 1);
             } else {
                 Ov002_AskForCardPosition(0xf7, summon->copy, summon->faceUp);
             }
         }
-        data_ov002_022cd318.phase++;
+        gOv002_Summon_Phase.phase++;
         return 0;
     case 1: {
         int tributeMask;
@@ -56,7 +56,7 @@ int Ov002_RunSelectedSpecialSummon(void) {
             tributeMask |= 1 << (((tribute >> 8) & 0xff) + ((int)(unsigned char)tribute << 4));
         }
         Ov002_TributeOwnSlots(summon->player, tributeMask);
-        data_ov002_022cd318.phase++;
+        gOv002_Summon_Phase.phase++;
         return 0;
     }
     case 2: {
@@ -88,7 +88,7 @@ int Ov002_RunSelectedSpecialSummon(void) {
                             ((battlePosition & 1) << 15)),
                     (u16)summon->copy, amount);
         }
-        if (func_02030608(summon->card)) {
+        if (Card_AllowsSpecialSummonResponse(summon->card)) {
             SUMMON.phase = 3;
         } else {
             SUMMON.phase = 8;

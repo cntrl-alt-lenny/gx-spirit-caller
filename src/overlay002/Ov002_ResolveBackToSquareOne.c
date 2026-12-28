@@ -1,26 +1,17 @@
-/* Ov002_ResolveBackToSquareOne: guard on Ov002_IsTargetStillThere(0,&local); split local
- * (via a 16-bit narrowing) into low/high bytes (a,b); if
- * Ov002_EffectStillFitsSlot(ptr,a,b) succeeds, forward to Ov002_ReturnSlotToDeck.
- * Always returns 0. */
-extern int Ov002_IsTargetStillThere(void *self, int idx, void *out);
-extern int Ov002_EffectStillFitsSlot(void *effect, int player, int slot);
-extern int Ov002_ReturnSlotToDeck(void *ptr, int a, int b);
+#include "game/ov002_effect_steps.h"
 
-int Ov002_ResolveBackToSquareOne(void *ptr) {
-    unsigned int local;
+extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
+extern int Ov002_ReturnSlotToDeck(Ov002Effect *effect, int player, int slot);
 
-    if (Ov002_IsTargetStillThere(ptr, 0, &local) == 0)
-        goto return_zero;
+int Ov002_ResolveBackToSquareOne(Ov002Effect *effect) {
+    int location;
 
-    {
-        int a = (int)local & 0xff;
-        int b = ((unsigned short)local >> 8) & 0xff;
-
-        if (Ov002_EffectStillFitsSlot(ptr, a, b) == 0)
-            goto return_zero;
-
-        Ov002_ReturnSlotToDeck(ptr, a, b);
+    if (Ov002_IsTargetStillThere(effect, 0, &location) != 0) {
+        int player = location & 0xff;
+        int slot = ((u16)location >> 8) & 0xff;
+        if (Ov002_EffectStillFitsSlot(effect, player, slot) != 0) {
+            Ov002_ReturnSlotToDeck(effect, player, slot);
+        }
     }
-return_zero:
     return 0;
 }

@@ -1,26 +1,30 @@
-#include <nitro/types.h>
+/* The character reader over a string, for __strtoul, __strtold and __sformatter. */
+#include "game/string_source.h"
 
-s32 __StringRead(void *a0, s32 a1, s32 a2) {
-    switch (a2) {
-    case 0: {
-        char *p = *(char **)a0;
-        char c = *p;
-        if (c == 0) {
-            *(s32 *)((u8 *)a0 + 4) = 1;
+int __StringRead(void *context, int ch, int action) {
+    StringSource *source = (StringSource *)context;
+
+    switch (action) {
+    case READ_GET: {
+        char next = *source->cursor;
+
+        if (next == 0) {
+            source->atEnd = 1;
             return -1;
         }
-        *(char **)a0 = p + 1;
-        return (u8)c;
+        source->cursor++;
+        return (unsigned char)next;
     }
-    case 1:
-        if (*(s32 *)((u8 *)a0 + 4) == 0) {
-            *(s32 *)a0 = *(s32 *)a0 - 1;
+    case READ_UNGET:
+        /* Ungetting the end only clears the flag. */
+        if (source->atEnd == 0) {
+            source->cursor--;
         } else {
-            *(s32 *)((u8 *)a0 + 4) = 0;
+            source->atEnd = 0;
         }
-        return a1;
-    case 2:
-        return *(s32 *)((u8 *)a0 + 4);
+        return ch;
+    case READ_AT_END:
+        return source->atEnd;
     default:
         return 0;
     }

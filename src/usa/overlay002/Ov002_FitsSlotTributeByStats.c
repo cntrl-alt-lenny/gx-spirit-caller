@@ -1,20 +1,23 @@
 #include "../game/ov002_effect_steps.h"
+#include "game/ov002_core.h"
 
-extern int Ov002_CanTribute(int self, int player, int slot);
-extern int Ov002_SlotMatchesCardId(int, int, int);
-extern int Ov002_CountSlotsWhere(void *effect, int (*test)());
-extern void Ov002_ComputeCardStats(int player, int slot, int *ctx);
+extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
+extern int Ov002_SlotMatchesCardId(int a, int b, int c);
+extern int Ov002_CountSlotsWhere(void *effect, Ov002SlotTest test);
+extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *ctx);
 extern int Card_IsToken(int id), Card_IsArchfiend(int id);
 extern unsigned int Ov002_CountSetBits(unsigned int bits);
-extern int Ov002_SlotHasAttribute(int, int, int bit);
+extern int Ov002_SlotHasAttribute(int a, int b, int bit);
 extern int Ov002_CountSlotsWhereExcept(void *effect, Ov002SlotTest test, int exceptLocation);
-extern int Ov002_FitsSlotDestroyFaceUpTargetByRule(void *effect, int player, int targetSlot),
-        Ov002_FitsSlotFaceUpMonsterForMassDestruction(void *effect, int player, int slot),
-        Ov002_FitsSlotOwnFaceUpTargetByCardRule(void *effect, int player, int slot),
-        Ov002_FitsSlotDestroyMonsterTarget(void *effect, int player, int targetSlot),
-        Ov002_FitsSlotDestroyOtherSpellTrap(void *effect, int player, int slot),
-        Ov002_FitsSlotDestroyOtherCardTarget(void *self, int player, int idx),
-        Ov002_FitsSlotDestroyOpposingMonsterTarget(void *effect, int player, int slot);
+extern int Ov002_FitsSlotDestroyFaceUpTargetByRule(Ov002Effect *effect, int player,
+        int targetSlot);
+extern int Ov002_FitsSlotFaceUpMonsterForMassDestruction(Ov002Effect *effect, int player,
+        int slot);
+extern int Ov002_FitsSlotOwnFaceUpTargetByCardRule(Ov002Effect *effect, int player, int slot);
+extern int Ov002_FitsSlotDestroyMonsterTarget(Ov002Effect *effect, int player, int targetSlot);
+extern int Ov002_FitsSlotDestroyOtherSpellTrap(Ov002Effect *effect, int player, int slot);
+extern int Ov002_FitsSlotDestroyOtherCardTarget(Ov002Effect *effect, int player, int slot);
+extern int Ov002_FitsSlotDestroyOpposingMonsterTarget(Ov002Effect *effect, int player, int slot);
 
 int Ov002_FitsSlotTributeByStats(Ov002Effect *effect, int player, int slot) {
     int buf[11];
@@ -25,7 +28,7 @@ int Ov002_FitsSlotTributeByStats(Ov002Effect *effect, int player, int slot) {
     }
     if (Ov002_CanTribute(effect->player, player, slot) != 0) {
         if (effect->player == player || SLOT(player, slot).faceUp != 0) {
-            Ov002_ComputeCardStats(player, slot, buf);
+            Ov002_ComputeCardStats(player, slot, (Ov002CardStats *)buf);
             id = effect->id;
             switch (id) {
             case CRUSH_CARD_VIRUS:

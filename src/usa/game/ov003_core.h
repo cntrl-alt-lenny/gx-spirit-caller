@@ -18,13 +18,13 @@
 enum { SIDE_PLAYER, SIDE_OPPONENT, SIDES };
 #define SIDE_INDEX(side) (gSharedState.player ^ (side))
 #define SIDE_ENGINE(side) ((side) != SIDE_PLAYER ? ENGINE_MAIN : ENGINE_SUB)
-extern int data_02104b88[SIDES];            /* the duelist; 0 for a human player */
-extern int data_02104c0c[SIDES];            /* CONTROL_... */
-extern int data_02104b60[SIDES];            /* duels won in this match */
-extern s8 data_02104b98[SIDES];             /* the language of the next */
-extern char data_02104b9a[SIDES][26];       /* names */
-extern s8 data_02104bce[SIDES];
-extern char data_02104bd0[SIDES][26];       /* decks */
+extern int gSharedState_DuelistIds[SIDES];            /* the duelist; 0 for a human player */
+extern int gDuelPlayerControls[SIDES];            /* CONTROL_... */
+extern int gSharedState_DuelWinsInMatch[SIDES];            /* duels won in this match */
+extern s8 gSharedState_NameLanguages[SIDES];             /* the language of the next */
+extern char gSharedState_PlayerNames[SIDES][26];       /* names */
+extern s8 gSharedState_DeckLanguages[SIDES];
+extern char gSharedState_DeckNames[SIDES][26];       /* decks */
 enum { CONTROL_PLAYER, CONTROL_COMPUTER, CONTROL_REMOTE };
 
 /* Duelists with something special, named as in ov019_core.h. */
@@ -147,7 +147,7 @@ typedef struct {
     ChoiceSprites bar, cursor;
 } OrderSet;
 
-typedef struct {
+typedef struct Janken {
     int state;
     int step;
     int phase;                      /* of the step */
@@ -174,7 +174,7 @@ extern Janken gOv003_Janken;
 #define ORDER_CHOSEN_X 96
 
 /* Areas on the touch screen: the three coins, then the two rows of the order. */
-typedef struct {
+typedef struct JankenButton {
     u16 x, y;
     u8 width, height;
 } JankenButton;
@@ -242,10 +242,10 @@ extern int Link_Send(int channel, void *data, int size);     /* sends */
 extern int Link_Receive(int channel, void *out);               /* receives */
 
 /* Random numbers: where they start, and the next one. */
-extern void func_020a985c(u32 seed);
-extern int func_020a9828(void);
+extern void Runtime_SetRandomSeed(u32 seed);
+extern int rand(void);
 
-extern void func_0207fc00(CellAnimation *sprite);   /* starts its animation again */
+extern void G2d_RestartCellAnimation(CellAnimation *sprite);   /* starts its animation again */
 extern int CellAnimation_IsPlaying(CellAnimation *sprite);    /* does it still play? */
 extern int Duelist_IsSpirit(int id);              /* is it a spirit? */
 extern int Duelist_GetStars(int duelist);              /* the number of stars, from 1 */

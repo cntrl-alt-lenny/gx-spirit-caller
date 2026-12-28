@@ -1,19 +1,17 @@
 #include "../game/ov002_turn.h"
 #include "../game/ov002_chain.h"
 
-extern char data_ov002_022cf098[];
-#define HAND_COUNT(p) (*(u32 *)(data_ov002_022cf098 + ((p) & 1) * sizeof(Ov002Player)))
-
-extern int Ov002_CanActivateSlotAgainstEffect(int player, int side, int zone, int other);
-extern int Ov002_CanActivateHandAgainstEffect(int player, int index, int other);
+extern int Ov002_CanActivateSlotAgainstEffect(int player, int side, int zone, Ov002Effect *other);
+extern int Ov002_CanActivateHandAgainstEffect(int player, int index, Ov002Effect *other);
 extern int Ov002_GetAreaViewMask(int player, int area);
 
-int Ov002_GetChainReplyActionMask(int previousLink, int player, int area, u32 index) {
+/* What the choosing player may do with a card in reply to the previous link, one bit per action. */
+int Ov002_GetChainReplyActionMask(Ov002Effect *previousLink, int player, int area, u32 index) {
     int actions = 0;
 
     switch (area) {
     case HAND:
-        if (index >= *(u32 *)(data_ov002_022cf098 + (player & 1) * 0x868)) {
+        if (index >= DUEL.players[player & 1].handCount) {
             return 0;
         }
         if (TURN.selectionPlayer == player) {
@@ -29,7 +27,8 @@ int Ov002_GetChainReplyActionMask(int previousLink, int player, int area, u32 in
         actions |= Ov002_GetAreaViewMask(player, area);
         break;
     default:
-        if (Ov002_CanActivateSlotAgainstEffect(TURN.selectionPlayer, player, area + index, previousLink) != 0) {
+        if (Ov002_CanActivateSlotAgainstEffect(TURN.selectionPlayer, player, area + index,
+                    previousLink) != 0) {
             actions |= 1 << ACTION_ACTIVATE;
         }
         break;

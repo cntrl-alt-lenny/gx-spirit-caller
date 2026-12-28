@@ -6,4 +6,4 @@
  * automatically; no `__attribute__((section))` needed.
  */
 
-int data_02102b30 = 0x3436;
+int gTwoExpDigits6 = 0x3436;

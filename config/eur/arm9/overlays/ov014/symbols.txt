@@ -8,7 +8,7 @@ Ov014_InitMenu kind:function(arm,size=0xc0) addr:0x021b274c
 Ov014_FinishMenu kind:function(arm,size=0xfc) addr:0x021b280c
 Ov014_AddMenuSprites kind:function(arm,size=0x5e4) addr:0x021b2908
 Ov014_UpdateMenu kind:function(arm,size=0xcc) addr:0x021b2eec
-func_ov014_021b2fb8 kind:function(arm,size=0x488) addr:0x021b2fb8
+Ov014_InitLowerScreen kind:function(arm,size=0x488) addr:0x021b2fb8
 Ov014_IsButtonTouched kind:function(arm,size=0xb0) addr:0x021b3440
 Ov014_IsButtonReleased kind:function(arm,size=0x78) addr:0x021b34f0
 Ov014_ReadMenuInput kind:function(arm,size=0x234) addr:0x021b3568
@@ -65,7 +65,7 @@ gOv014_PathFaceNcer kind:data(any) addr:0x021b4eb4
 gOv014_PathFaceNanr kind:data(any) addr:0x021b4ed4
 gOv014_PathFaceNcgr kind:data(any) addr:0x021b4ef4
 gOv014_PathFaceNclr kind:data(any) addr:0x021b4f14
-data_ov014_021b4f20 kind:data(any) addr:0x021b4f20 ambiguous
+gOv014_PathFaceNclr_Rest kind:data(any) addr:0x021b4f20 ambiguous
 gOv014_PathWearNcer kind:data(any) addr:0x021b4f34
 gOv014_PathWearNanr kind:data(any) addr:0x021b4f54
 gOv014_PathWearNcgr kind:data(any) addr:0x021b4f74

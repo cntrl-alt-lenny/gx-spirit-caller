@@ -1,6 +1,6 @@
 /* data_02102ad8 (12 bytes, 4-aligned): UTF-16LE wide string "-NAN\0"
  * + 1 trailing alignment-pad unit (uppercase, signed) -- member 6 of
- * 9 in the same family as data_02102ac8 (see that file for the full
+ * 9 in the same family as gWideInfString (see that file for the full
  * family map). The extra pad unit past the null terminator is dead
  * weight for wcscpy's copy loop (it stops at the first 0x0000)
  * but is real ROM content required to keep the next symbol 4-aligned

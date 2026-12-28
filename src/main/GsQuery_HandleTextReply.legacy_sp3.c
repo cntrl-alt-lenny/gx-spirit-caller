@@ -21,13 +21,13 @@ struct Obj {
     void (*cb)(Obj *, int, Node *, int);
     int arg;
 };
-extern unsigned char data_02101d20[];
-extern void func_0206880c(Node *rec, unsigned char *);
+extern unsigned char gGsQueryFinalTag[];
+extern void GsServer_ParseTextFields(Node *rec, unsigned char *);
 extern int Gs_GetMilliseconds(void);
 extern int GsQuery_RemoveServer(List *list, Node *key);
 void GsQuery_HandleTextReply(Obj *o, Node *n, unsigned char *p, int unused3) {
-    int found = strstr(p, data_02101d20) != 0;
-    func_0206880c(n, p);
+    int found = strstr(p, gGsQueryFinalTag) != 0;
+    GsServer_ParseTextFields(n, p);
     if (!found) return;
     if (n->flags & 4) n->flags |= 0x41;
     else n->flags |= 0x42;

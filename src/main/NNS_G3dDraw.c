@@ -1,44 +1,34 @@
 #include <nitro/mi.h>
+#include "game/library_objects.h"
 
-typedef unsigned int u32;
+extern G3dRenderState *gG3dRenderState;
+extern void updateHintVec_(unsigned int *hints, G3dAnmObj *anm);
+extern void G3dDrawInternal_(G3dRenderState *state, G3dRenderObj *obj);
 
-struct Node;
-struct Obj {
-    u32 flags;
-    int pad4;
-    struct Node *f8;
-    int padc;
-    struct Node *f10;
-    int pad14;
-    struct Node *f18;
-};
+/* Draws a model. The render state is the one gG3dRenderState points to, else one on the stack. */
+void NNS_G3dDraw(G3dRenderObj *obj) {
+    G3dRenderState state;
 
-extern void *data_021a1b1c;
-extern void updateHintVec_(void *bits, struct Node *n);
-extern void G3dDrawInternal_(void *a, struct Obj *o);
-
-void NNS_G3dDraw(struct Obj *o) {
-    char buf[0x188];
-    if ((o->flags & 0x10) == 0x10) {
-        Fill32(0, (char *)o + 0x3c, 8);
-        Fill32(0, (char *)o + 0x44, 8);
-        Fill32(0, (char *)o + 0x4c, 8);
-        if (o->f8 != 0) {
-            updateHintVec_((char *)o + 0x3c, o->f8);
+    if ((obj->flags & G3D_OBJ_HINTS_OLD) == G3D_OBJ_HINTS_OLD) {
+        Fill32(0, obj->matHints, sizeof(obj->matHints));
+        Fill32(0, obj->jntHints, sizeof(obj->jntHints));
+        Fill32(0, obj->visHints, sizeof(obj->visHints));
+        if (obj->matAnm != 0) {
+            updateHintVec_(obj->matHints, obj->matAnm);
         }
-        if (o->f10 != 0) {
-            updateHintVec_((char *)o + 0x44, o->f10);
+        if (obj->jntAnm != 0) {
+            updateHintVec_(obj->jntHints, obj->jntAnm);
         }
-        if (o->f18 != 0) {
-            updateHintVec_((char *)o + 0x4c, o->f18);
+        if (obj->visAnm != 0) {
+            updateHintVec_(obj->visHints, obj->visAnm);
         }
-        o->flags &= ~0x10;
+        obj->flags &= ~G3D_OBJ_HINTS_OLD;
     }
-    if (data_021a1b1c != 0) {
-        G3dDrawInternal_(data_021a1b1c, o);
+    if (gG3dRenderState != 0) {
+        G3dDrawInternal_(gG3dRenderState, obj);
         return;
     }
-    data_021a1b1c = buf;
-    G3dDrawInternal_(buf, o);
-    data_021a1b1c = 0;
+    gG3dRenderState = &state;
+    G3dDrawInternal_(&state, obj);
+    gG3dRenderState = 0;
 }

@@ -1,8 +1,9 @@
-/* NNSi_SndArcLoadSeq: resolve a node via NNS_SndArcGetSeqInfo, validate via
- * NNSi_SndArcLoadBank, then dispatch to func_02089e00 (odd a1) or NNS_SndArcGetFileAddress
+/* NNSi_SndArcLoadSeq: resolve a node via NNS_SndArcGetSeqInfo, load its bank with
+ * NNSi_SndArcLoadBank, then dispatch to Snd_GetOrLoadSequence (odd a1) or NNS_SndArcGetFileAddress
  * (even a1), writing the result through an optional out-param.
  */
 
+#include <nnsys/snd_arc.h>
 #include <nnsys/snd_arc_info.h>
 
 typedef struct {
@@ -10,9 +11,8 @@ typedef struct {
     unsigned short f_4;
 } node_t;
 
-extern int NNSi_SndArcLoadBank(int id, int flags, int c, int d, int out);
-extern int func_02089e00(void *a, int b, int c);
-extern int NNS_SndArcGetFileAddress(void *idx);
+extern int NNSi_SndArcLoadBank(int id, unsigned int flags, int c, int d, int *out);
+extern int Snd_GetOrLoadSequence(void *a, int b, int c);
 
 int NNSi_SndArcLoadSeq(int sequence, int flags, int a2, int a3, int *out) {
     node_t *n = NNS_SndArcGetSeqInfo(sequence);
@@ -26,12 +26,12 @@ int NNSi_SndArcLoadSeq(int sequence, int flags, int a2, int a3, int *out) {
     int val;
 
     if (flags & 1) {
-        val = func_02089e00(n->f_0, a2, a3);
+        val = Snd_GetOrLoadSequence(n->f_0, a2, a3);
         if (val == 0) {
             return 6;
         }
     } else {
-        val = NNS_SndArcGetFileAddress(n->f_0);
+        val = NNS_SndArcGetFileAddress((unsigned int)n->f_0);
     }
     if (out != 0) {
         *out = val;

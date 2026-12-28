@@ -4,7 +4,7 @@
 
 /* --- dominant data bases (declare `extern char foo[]`; gotcha 2: char[] so
  *     `base + off` is the address, no extra deref) ----------------------- */
-extern char data_ov011_021d3f20[];   /* primary camera/view state struct    */
+extern char gOv011_MapScene[];   /* primary camera/view state struct    */
 extern char gOv011_Map[];   /* secondary view state (parallel)     */
 extern char gOv011_PersonSprites[];   /* handle table, indexed [idx << 2]    */
 extern char gOv011_Buttons[];   /* actor table, stride 0x14            */
@@ -13,7 +13,7 @@ extern char gOv011_PeopleY[];   /* parallel coord array Y, stride 0x28  */
 extern char gOv011_PeopleIconTiles[];   /* parallel coord array X', stride 0x28 */
 extern char gOv011_PeopleIconPalettes[];   /* parallel coord array Y', stride 0x28 */
 
-/* --- data_ov011_021d3f20 field map (byte offsets; § = byte-verified) ----
+/* --- gOv011_MapScene field map (byte offsets; § = byte-verified) ----
  *   +0x114 / +0x118  handle ptrs, freed via NNS_G2dTickCellAnimation(h, 0x1000)   §
  *   +0x174           handle ptr, guarded-freed                         §
  *   +0x238 / +0x23c  view origin x / y (fixed-point .12)
@@ -35,7 +35,7 @@ extern char gOv011_PeopleIconPalettes[];   /* parallel coord array Y', stride 0x
  *   GetSystemWork() -> u32*             NitroSDK system work area
  */
 
-/* WALL (do NOT grind): multi-field RMW *leaves* on data_ov011_021d3f20 that
+/* WALL (do NOT grind): multi-field RMW *leaves* on gOv011_MapScene that
  * hold a mask constant or a second base across >=2 field RMWs. mwcc pools the
  * field ADDRESS into a register (instead of `[base, #off]`), shifting reg
  * allocation; no source phrasing recovers it (3 forms tried). Reverted

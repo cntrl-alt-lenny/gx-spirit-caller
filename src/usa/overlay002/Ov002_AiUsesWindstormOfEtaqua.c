@@ -1,8 +1,9 @@
 #include "../game/ov002_ai.h"
+#include "game/ov002_core.h"
 
 extern void Ov002_AiGetHighestAttackAndDefense(int player, int *attack, int *defence,
         int faceUpOnly);
-extern void Ov002_ComputeCardStats(int player, int slot, int *ctx);
+extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *ctx);
 
 int Ov002_AiUsesWindstormOfEtaqua(Ov002Effect *effect) {
     int out[11];
@@ -15,7 +16,7 @@ int Ov002_AiUsesWindstormOfEtaqua(Ov002Effect *effect) {
         int side = 1 - effect->player;
         if (DUEL.players[side & 1].slots[i].card.id != 0 && DUEL.players[side &
                 1].slots[i].faceUp != 0) {
-            Ov002_ComputeCardStats(side, i, out);
+            Ov002_ComputeCardStats(side, i, (Ov002CardStats *)out);
             if (DUEL.players[(1 - effect->player) & 1].slots[i].battlePosition != 0) {
                 if (out[6] > limit && out[5] < limit) {
                     return 1;

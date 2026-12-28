@@ -1,28 +1,29 @@
 #include "../game/ov002_effect_steps.h"
 
 extern int Ov002_AskYesNo(int text);
-extern void Ov002_AddTarget(Ov002Effect *effect, int player, int slot);
-extern int Ov002_CountSlotsWhere(void *effect, int (*test)());
-extern int Ov002_CountFittingSlotsOf(int effect, int player);
+extern int Ov002_CountSlotsWhere(void *effect, Ov002SlotTest test);
+extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
 extern int Ov002_IsTargetPicked(void);
-extern int Ov002_FitsUnchosenSlot(void *, int, int);
+extern int Ov002_FitsUnchosenSlot(Ov002Effect *effect, int player, int slot);
 
+/* Choose up to two or three different targets. Before each further one, ask whether to go on; the
+ * computer goes on while the opponent has more fitting slots than were chosen (unk7). */
 int Ov002_ChooseOptionalDistinctTargets(Ov002Effect *effect) {
-    int limit, message, other;
-    int next;
+    int limit, firstMessage, askFirst;
+    int nextMessage;
 
-    other = 0;
+    askFirst = 0;
     switch (effect->id) {
     case MOBIUS_THE_FROST_MONARCH:
         limit = 2;
-        message = MSG_DESTROY_SPELL_TRAP;
-        next = 0x21;
+        firstMessage = MSG_DESTROY_SPELL_TRAP;
+        nextMessage = 0x21;
         break;
     case 0x17ec:
         limit = 3;
-        other = 1;
-        message = MSG_ASK_RETURN_MONSTER;
-        next = 0x75;
+        askFirst = 1;
+        firstMessage = MSG_ASK_RETURN_MONSTER;
+        nextMessage = 0x75;
         break;
     }
     switch (EFFECTS.choiceState) {
@@ -30,14 +31,14 @@ int Ov002_ChooseOptionalDistinctTargets(Ov002Effect *effect) {
         if (Ov002_CountFittingSlots(effect) == 0) {
             return 1;
         }
-        if (other) {
+        if (askFirst) {
             if (PLAYER_TYPE[effect->player] == COMPUTER_PLAYER) {
                 DUEL.dialogResult = 1;
             } else {
-                Ov002_AskYesNo(message);
+                Ov002_AskYesNo(firstMessage);
             }
         } else {
-            Ov002_ShowPrompt(effect->player, message);
+            Ov002_ShowPrompt(effect->player, firstMessage);
             DUEL.dialogResult = 1;
         }
         EFFECTS.choiceState++;
@@ -67,10 +68,10 @@ int Ov002_ChooseOptionalDistinctTargets(Ov002Effect *effect) {
         return 0;
     case 3:
         if (PLAYER_TYPE[effect->player] == COMPUTER_PLAYER) {
-            DUEL.dialogResult = Ov002_CountFittingSlotsOf((int)effect, 1 -
-                    effect->player) > effect->unk7;
+            DUEL.dialogResult =
+                    Ov002_CountFittingSlotsOf(effect, 1 - effect->player) > effect->unk7;
         } else {
-            Ov002_AskYesNo(next);
+            Ov002_AskYesNo(nextMessage);
         }
         EFFECTS.choiceState++;
         return 0;

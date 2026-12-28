@@ -1,72 +1,61 @@
 /* Chapter 15. */
-#include "game/system_work.h"
-
-extern unsigned short SysWork_GetDay(void);
-extern unsigned int SysWork_GetDuelResult(void);
-extern int SysWork_GetPlace(void);
-extern int SysWork_GetDuelist(void);
-extern void SysWork_AddMapMark(int place);
-extern void SysWork_RemoveMapMark(int place);
-extern void SysWork_MarkStoryDay(void);
-extern unsigned int StoryEvent_GetTrigger(StoryRequest *event);
+#include "game/system_calls.h"
 
 void Story_HandleChapter15(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();
-    int x;
 
     if (system->unk8d8 == 0) {
         return;
     }
     switch (system->part) {
     case 1:
-        switch (system->unk924) {
+        switch (system->partStep) {
         case 0:
             break;
         case 1:
-            if ((unsigned int)SysWork_GetDay() >= (unsigned int)(system->storyDay + 3)) {
+            if (SysWork_GetDay() >= system->storyDay + 3) {
                 SysWork_AddMapMark(2);
             }
+            /* fallthrough */
         case 4:
-            if (SysWork_GetPlace() != 0x65) {
+            if (SysWork_GetPlace() != MAP_EVENT_PLACE) {
                 return;
             }
             if (SysWork_GetDuelist() != 2) {
                 return;
             }
             SysWork_RemoveMapMark(2);
-            event->chapterScript = 0xf0100;
+            event->chapterScript = CHAPTER_SCRIPT(15, 1, 0);
             if (system->keepStoryDay == 0) {
                 system->part = 1;
-                system->unk924 = 4;
+                system->partStep = 4;
             }
-            x = *(int *)((char *)system + 0x8e0);
-            x = (x & ~1) | 1;
-            *(int *)((char *)system + 0x8e0) = x;
+            system->storyChosen = 1;
             break;
         case 3:
             if (system->storyChosen != 0) {
                 return;
             }
-            if (SysWork_GetDuelResult() == 0) {
-                event->chapterScript = 0xf0101;
+            if (SysWork_GetDuelResult() == RESULT_WON) {
+                event->chapterScript = CHAPTER_SCRIPT(15, 1, 1);
             } else {
-                event->chapterScript = 0xf0102;
+                event->chapterScript = CHAPTER_SCRIPT(15, 1, 2);
             }
             break;
         case 2:
-            event->chapterScript = 0xf0103;
+            event->chapterScript = CHAPTER_SCRIPT(15, 1, 3);
             SysWork_MarkStoryDay();
             break;
         }
         break;
     case 2:
-        if ((unsigned int)SysWork_GetDay() < (unsigned int)(system->storyDay + 3)) {
+        if (SysWork_GetDay() < system->storyDay + 3) {
             return;
         }
-        if (StoryEvent_GetTrigger(event) != 4) {
+        if (StoryEvent_GetTrigger(event) != STORY_TRIGGER_ROOM) {
             return;
         }
-        event->chapterScript = 0xf0200;
+        event->chapterScript = CHAPTER_SCRIPT(15, 2, 0);
         SysWork_AddMapMark(1);
         break;
     }

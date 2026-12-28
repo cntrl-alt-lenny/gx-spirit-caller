@@ -1,11 +1,11 @@
-struct s_0208a8bc {
+struct SndArcStrmPlayer {
     char _pad_000[0x110];
     volatile int f110;
     char _pad_114[0x14c - 0x110 - 4];
     int *f14c;
 };
 
-void FreePlayer(struct s_0208a8bc *self) {
+void FreePlayer(struct SndArcStrmPlayer *self) {
     if (self->f14c != 0) {
         *self->f14c = 0;
         self->f14c = 0;

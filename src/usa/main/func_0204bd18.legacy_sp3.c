@@ -1,9 +1,11 @@
-#include "../game/match_record.h"
+#include "../game/dwc_match.h"
 
-extern void Gt2_CloseAllConnections(int *p);
+struct Gt2Socket;
+extern void Gt2_CloseAllConnections(struct Gt2Socket *socket);
 
-void func_0204bd18(void) {
-    DwcMatch_GetWork()->unk1a0 = 2;
-    Gt2_CloseAllConnections(*((int **)DwcMatch_GetWork()->unk4));
-    DwcMatch_GetWork()->unk1a0 = 0;
+/* closeState is 2 meanwhile. */
+void DwcMatch_CloseAllPeers(void) {
+    DWC_MATCH->closeState = 2;
+    Gt2_CloseAllConnections(*DWC_MATCH->socket);
+    DWC_MATCH->closeState = 0;
 }

@@ -5,7 +5,8 @@
  *     bx  ip
  */
 
-extern int Ov002_QueueMoveCopyDeckToHand(int a, void *rec, int c);
+struct Ov002CardWord;
+extern int Ov002_QueueMoveCopyDeckToHand(int player, struct Ov002CardWord *card, int show);
 
 int Ov002_AddDeckCardToHand(int a, void *b) {
     return Ov002_QueueMoveCopyDeckToHand(a, b, 0x1);

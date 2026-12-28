@@ -23,7 +23,7 @@ struct obj_02067c58 {
     int           arg;
 };
 
-extern unsigned int Gs_GetMilliseconds(void);
+extern int Gs_GetMilliseconds(void);
 extern Node02067c58 *GsQuery_PopServer(List02067c58 *list);
 
 void GsQuery_ExpireQueries(obj_02067c58_t *o) {

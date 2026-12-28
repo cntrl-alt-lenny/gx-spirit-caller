@@ -14,10 +14,6 @@ typedef struct {
 } State;
 
 typedef struct {
-    u32 a, b, c;
-} Entry;
-
-typedef struct {
     void *name;
     unsigned char mode;
     char pad[3];
@@ -56,27 +52,37 @@ typedef struct Obj {
     u16 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, rest : 9;
 } Obj;
 
-typedef struct {
-    int type, id, mode;
-} Query;
+/* As in game/script_objects.h. */
+typedef struct ScriptLoadCancel {
+    int match;
+    void *owner;
+    int parts;
+} ScriptLoadCancel;
 
 extern void Task_InvokeLocked(void *block);
 extern void *Task_PostLocked(int size, int alignment, int group);
 extern int ScriptObject_RunCommand(Obj *object);
 extern void *Script_GetSharedHandle(int index);
 extern int ScriptObject_ReadOperand(void *object, int mode, int operand);
-extern int Script_RunMotionCommand(Entry **script, State *state, Vec *out);
-extern int Script_UpdateMotion(char *base, State *state, Vec *out);
-extern int LoadQueue_CancelParts(Query *);
+struct ScriptSprite;
+struct ScriptObjectState;
+struct ScriptMotion;
+struct ScriptVec;
+extern int Script_RunMotionCommand(struct ScriptObjectState *object, struct ScriptMotion *motion,
+    struct ScriptVec *value);
+extern int Script_UpdateMotion(struct ScriptObjectState *object, struct ScriptMotion *motion,
+    struct ScriptVec *value);
+extern int LoadQueue_CancelParts(ScriptLoadCancel *cancel);
+/* game/script_objects.h: the same sprite, its head, its motion and its position. */
 extern int Script_ResetSprite(Obj *, Arg *);
-extern int Script_UnloadSprite(Obj *object);
+extern int Script_UnloadSprite(struct ScriptSprite *sprite);
 extern int Script_QueueSpriteLoad(Obj *object);
 extern int Script_LoadAnimatedSprite(Obj *, Input *in, int idx);
-extern int Script_UnloadAnimatedSprite(Obj *);
+extern int Script_UnloadAnimatedSprite(struct ScriptSprite *sprite);
 extern int Script_TickCellAnimations(Obj *);
 extern int Script_SetCellPlayback(Obj *object, int, int, int index, int);
 extern int Script_SetAnimationMask(Obj *object, int index, int on);
-extern int Script_UploadSpritePalette(Obj *, void *, int, int);
+extern int Script_UploadSpritePalette(struct ScriptSprite *sprite, void *, int, int);
 extern int Script_SetSpritePaletteTransition(Obj *, int start, int count);
 
 int Script_UpdateSprite(Obj *o) {
@@ -173,17 +179,17 @@ int Script_UpdateSprite(Obj *o) {
             }
             case 0x86: {
                 if (o->b6) {
-                    Query q;
+                    ScriptLoadCancel q;
 
-                    q.type = 0;
-                    q.id = (int)o;
-                    q.mode = 0;
+                    q.match = 0;
+                    q.owner = o;
+                    q.parts = 0;
                     LoadQueue_CancelParts(&q);
                 }
                 if (o->b2) {
-                    Script_UnloadSprite(o);
+                    Script_UnloadSprite((struct ScriptSprite *)o);
                 } else {
-                    Script_UnloadAnimatedSprite(o);
+                    Script_UnloadAnimatedSprite((struct ScriptSprite *)o);
                 }
                 o->script++;
                 break;
@@ -204,7 +210,8 @@ int Script_UpdateSprite(Obj *o) {
             o->script += 3;
             break;
         case 0x8a:
-            if (Script_RunMotionCommand((Entry **)o, &o->state, pos)) {
+            if (Script_RunMotionCommand((struct ScriptObjectState *)o,
+                (struct ScriptMotion *)&o->state, (struct ScriptVec *)pos)) {
                 stop = 1;
             }
             break;
@@ -283,7 +290,7 @@ int Script_UpdateSprite(Obj *o) {
                 void *p = Task_PostLocked(size, 4, 0);
 
                 MIi_CpuClear16((u16)(a | (b << 5) | (c << 10)), (int)p, size);
-                Script_UploadSpritePalette(o, p, y + (int)offset, size);
+                Script_UploadSpritePalette((struct ScriptSprite *)o, p, y + (int)offset, size);
                 Task_InvokeLocked(p);
                 o->script += 5;
             }
@@ -312,7 +319,8 @@ int Script_UpdateSprite(Obj *o) {
         Script_TickCellAnimations(o);
     }
     if (o->b0 && o->state.flag) {
-        Script_UpdateMotion((char *)o, &o->state, &o->pos);
+        Script_UpdateMotion((struct ScriptObjectState *)o, (struct ScriptMotion *)&o->state,
+            (struct ScriptVec *)&o->pos);
     }
     o->timer++;
     return 1;

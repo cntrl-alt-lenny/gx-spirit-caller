@@ -25,6 +25,18 @@ typedef struct {
 } Ov002DialogButton;            /* 0x20 */
 
 typedef struct {
+    int palette;
+    const char *name;
+} Ov002ButtonKind;
+
+typedef struct {
+    Ov002ButtonKind kinds[17];  /* by Ov002DialogButton.label */
+    int last;                   /* what it is for is not known */
+} Ov002ButtonKinds;
+
+extern const Ov002ButtonKinds gOv002_DialogButtonKinds;
+
+typedef struct {
     int unk0, unk4;
     int unk8, unkC, unk10;
     u8 shown;
@@ -35,7 +47,7 @@ typedef struct {
     int top, min, max, pageSize;
 } Ov002DialogScroll;
 
-typedef struct {
+typedef struct Ov002Dialog {
     int active, mode;
     u32 bits;                   /* Depends on the prompt. */
     int mask;

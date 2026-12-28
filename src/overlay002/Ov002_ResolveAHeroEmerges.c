@@ -1,32 +1,40 @@
-#include "game/ov002_duel.h"
-
-struct Self { unsigned short id; unsigned short side:1; unsigned short rest:15; };
-extern char data_ov002_022ce288[];
+#include "game/ov002_effect_steps.h"
 
 extern int Card_IsMonster(int id);
-extern int Ov002_CountFreeMonsterZones(int arg0);
-extern int Ov002_CanSpecialSummon(int a);
-extern int func_ov002_021ca440(int arg0, int arg1);
-extern void Ov002_DiscardHandCard(int arg0, int arg1, int arg2);
+extern int Ov002_CountFreeMonsterZones(int player);
+extern int Ov002_CanSpecialSummon(int player);
+extern int Ov002_CanSpecialSummonCard(int player, int cardId);
+extern void Ov002_DiscardHandCard(int player, int handIndex, int opposing);
 extern void Ov002_RequestChooseOtherHandCard(int player, int effectId, int reveal);
-extern void func_ov002_0227adb8(int player, void *card, int faceUp, int sourceAndFlags);
-int Ov002_ResolveAHeroEmerges(struct Self *self) {
-    int slot;
-    int card;
-    switch (*(int *)(data_ov002_022ce288 + 0x5a8)) {
-    case 0x80:
-        if (!Ov002_CountFreeMonsterZones(self->side)) return 0;
-        if (!Ov002_CanSpecialSummon(self->side)) return 0;
-        if (!data_ov002_022cf16c.players[self->side & 1].handCount) return 0;
-        Ov002_RequestChooseOtherHandCard(1 - self->side, self->id, 0);
+extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+
+/* The other player picks a card of the hand: a monster that may be summoned is summoned, any other
+ * card is discarded. */
+int Ov002_ResolveAHeroEmerges(Ov002Effect *effect) {
+    int handIndex;
+    int cardId;
+
+    switch (EFFECTS.resolveResult) {
+    case RESOLVE_BEGIN:
+        if (!Ov002_CountFreeMonsterZones(effect->player)) {
+            return 0;
+        }
+        if (!Ov002_CanSpecialSummon(effect->player)) {
+            return 0;
+        }
+        if (!DUEL.players[effect->player & 1].handCount) {
+            return 0;
+        }
+        Ov002_RequestChooseOtherHandCard(1 - effect->player, effect->id, 0);
         return 0x7f;
     case 0x7f:
-        slot = data_ov002_022cf16c.replyValues[0];
-        card = data_ov002_022cf16c.players[self->side & 1].hand[slot].id;
-        if (Card_IsMonster(card) && func_ov002_021ca440(self->side, card)) {
-            func_ov002_0227adb8(self->side, &data_ov002_022cf16c.players[self->side & 1].hand[slot], 1, 0);
+        handIndex = DUEL.replyValues[0];
+        cardId = DUEL.players[effect->player & 1].hand[handIndex].id;
+        if (Card_IsMonster(cardId) && Ov002_CanSpecialSummonCard(effect->player, cardId)) {
+            func_ov002_0227adb8(effect->player, &DUEL.players[effect->player & 1].hand[handIndex],
+                    1, 0);
         } else {
-            Ov002_DiscardHandCard(self->side, slot, 0);
+            Ov002_DiscardHandCard(effect->player, handIndex, 0);
         }
         return 0;
     }

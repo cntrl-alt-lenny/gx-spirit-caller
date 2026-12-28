@@ -1,18 +1,19 @@
-/* RemoveMBlock: doubly-linked-list unlink. Splice node `n` out (next at +8,
- * prev at +12); patch neighbour links or the head/tail holder `o`; return next. */
-int RemoveMBlock(int *o, int *n) {
-    int next = n[2];
-    int prev = n[3];
+#include "game/library_objects.h"
 
-    if (next) {
-        ((int *)next)[3] = prev;
-    } else {
-        o[0] = prev;
-    }
+/* Return the preceding block so the caller can insert a replacement after it. */
+FndMBlock *RemoveMBlock(FndMBlockList *list, FndMBlock *block) {
+    FndMBlock *prev = block->prev;
+    FndMBlock *next = block->next;
+
     if (prev) {
-        ((int *)prev)[2] = next;
+        prev->next = next;
     } else {
-        o[1] = next;
+        list->head = next;
     }
-    return next;
+    if (next) {
+        next->prev = prev;
+    } else {
+        list->tail = prev;
+    }
+    return prev;
 }

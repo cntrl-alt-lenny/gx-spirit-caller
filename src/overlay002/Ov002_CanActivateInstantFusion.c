@@ -30,10 +30,11 @@ struct F0220dc9c_Self {
     struct F0220dc9c_F2 f2;
 };
 
-extern int Ov002_SlotHasEffect(unsigned int player, int slot, unsigned short effectId);
-extern int Ov002_CanActivateSpecialSummonFromList(struct F0220dc9c_Self *effect, int arg1);
+extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
+struct Ov002Effect;
+extern int Ov002_CanActivateSpecialSummonFromList(struct F0220dc9c_Self *effect, struct Ov002Effect *arg1);
 
-int Ov002_CanActivateInstantFusion(struct F0220dc9c_Self *self, int arg1) {
+int Ov002_CanActivateInstantFusion(struct F0220dc9c_Self *self, struct Ov002Effect *arg1) {
     if (Ov002_SlotHasEffect(self->f2.bit0, PLAYER_EFFECTS, self->f0) != 0) return 0;
     return Ov002_CanActivateSpecialSummonFromList(self, arg1);
 }

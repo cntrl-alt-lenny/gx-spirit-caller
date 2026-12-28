@@ -1,66 +1,46 @@
-/* The card thread shares the request buffer with callers. A caller can take
- * the same resource repeatedly. The last release wakes the waiting threads. */
+#include "../game/card_service.h"
 #include <nitro/mi.h>
 #include <nitro/os_cache.h>
 #include <nitro/os_sync.h>
 
-typedef struct {
-    int unk00[24];
-} CardRequest;
+/* 2 when the program did not start from the game card (guess: from download play). */
+#define BOOT_SOURCE (*(unsigned short *)0x027ffc40)
+#define BOOT_WITHOUT_CARD 2
+#define CARD_FIFO_TAG 11
 
-typedef struct {
-    void *first;
-    void *last;
-} CardWaiters;
-
-typedef struct {
-    CardRequest *request;
-    int commandNumber;
-    volatile int holderId;             /* +08, -3 when free */
-    volatile int claimDepth;
-    CardWaiters waitingForRelease;
-    int resourceId;
-    char unk1c[0x28];
-    char taskThread[0xc4];
-    int taskPriority;
-    CardWaiters waitingForCompletion;  /* +10c, CARDi_WaitAsync sleeps here */
-} CardService;
-
-extern CardService gCartridgeState;
-extern CardRequest data_021a8380;
-extern char data_021a8a00[];
+extern char gCartridgeRomOffset[];    /* the end of gCartridgeState, so of the thread's stack */
 extern void func_02094688(const void *src, void *dst, unsigned int size);
-extern void PXI_SetFifoRecvCallback(int slot, void *value);
-extern void CARD_Enable(int enabled);
-extern void CARDi_TaskThread(void);
-extern void CARDi_OnFifoRecv(int a, int b, int c);
+extern void PXI_SetFifoRecvCallback(int slot, void (*value)(int, unsigned int, int));
 
 static inline void FillMem(void *dst, unsigned int value, unsigned int size) {
     MIi_CpuClearFast(value, dst, size);
 }
 
-static inline void InitQueue(CardWaiters *q) {
-    q->first = q->last = 0;
+static inline void InitQueue(OSThreadQueue *queue) {
+    queue->head = queue->tail = 0;
 }
 
 void CARDi_InitCommon(void) {
-    CardService *p = &gCartridgeState;
-    p->holderId = -3;
-    p->claimDepth = 0;
-    p->resourceId = 0;
-    p->request = &data_021a8380;
-    FillMem(&data_021a8380, 0, sizeof(data_021a8380));
-    DC_FlushRange(&data_021a8380, sizeof(data_021a8380));
-    if (*(unsigned short *)0x027ffc40 != 2) {
+    CardService *service = &gCartridgeState;
+
+    service->holderId = CARD_NO_HOLDER;
+    service->lockDepth = 0;
+    service->resource = CARD_RESOURCE_NONE;
+    service->request = &gCardRequest;
+    FillMem(&gCardRequest, 0, sizeof(gCardRequest));
+    DC_FlushRange(&gCardRequest, sizeof(gCardRequest));
+    if (BOOT_SOURCE != BOOT_WITHOUT_CARD) {
+        /* keep a copy of the ROM header */
         func_02094688((void *)0x027ffe00, (void *)0x027ffa80, 0x160);
     }
-    InitQueue(&p->waitingForRelease);
-    InitQueue(&p->waitingForCompletion);
-    p->taskPriority = 4;
-    OS_CreateThread(p->taskThread, CARDi_TaskThread, 0, data_021a8a00, 0x400, p->taskPriority);
-    OS_WakeupThreadDirect(p->taskThread);
-    PXI_SetFifoRecvCallback(0xb, CARDi_OnFifoRecv);
-    if (*(unsigned short *)0x027ffc40 != 2) {
+    InitQueue(&service->lockQueue);
+    InitQueue(&service->busyQueue);
+    service->taskPriority = 4;
+    OS_CreateThread(&service->taskThread, CARDi_TaskThread, 0, gCartridgeRomOffset,
+        sizeof(service->taskStack), service->taskPriority);
+    OS_WakeupThreadDirect(&service->taskThread);
+    PXI_SetFifoRecvCallback(CARD_FIFO_TAG, (void (*)(int, unsigned int, int))CARDi_OnFifoRecv);
+    if (BOOT_SOURCE != BOOT_WITHOUT_CARD) {
         CARD_Enable(1);
     }
 }

@@ -4,7 +4,7 @@ extern int Ov004_StopWarpClient(void);
 
 void Ov004_EndWarp(void) {
     if (Ov004_StopWarpClient() != 1) {
-        func_02093b08();
+        OS_HaltForever();
     }
     Ov004_FreeAndClear(&gOv004_WarpStatus);
 }

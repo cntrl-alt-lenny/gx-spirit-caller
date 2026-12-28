@@ -21,7 +21,7 @@ int Ov007_InitEffectViewer(void) {
     Screen_Reset();
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
-    func_0208cc90();
+    GX_DisableBankForLCDC();
     GX_SetBankForBG(VRAM_F | VRAM_G);
     GX_SetBankForTex(VRAM_A | VRAM_B);
     GX_SetBankForTexPltt(VRAM_E);

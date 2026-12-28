@@ -1,36 +1,29 @@
-typedef unsigned short u16;
+#include "game/ov002_effect_steps.h"
+#include "game/ov002_extra_cards.h"
 
-struct Obj {
-    u16 f0;
-    struct {
-        u16 x1 : 1;
-        u16 x2 : 5;
-        u16 _rest : 10;
-    } f2;
-};
-
-extern int data_ov002_022cf17c[];
-extern int Ov002_CountFaceUpCards(int arg0);
-extern int Ov002_CanTribute(int self, int player, int slot);
-extern int Ov002_CanSpecialSummon(int a);
-extern int Ov002_GetCardListArgument(struct Obj *self);
+extern char gOv002_Duel_DeckCount[];
+extern int Ov002_CountFaceUpCards(int id);
+extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
+extern int Ov002_CanSpecialSummon(int player);
 extern int Ov002_CountListableCards(int player, int card, int filter);
 
-int Ov002_CanActivateChrysalisDolphin(struct Obj *self) {
-    int setupresult;
+/* Needs Neo Space, a tributable source card and a player who may Special Summon. With an empty Deck
+ * there must also be a listable card. */
+int Ov002_CanActivateChrysalisDolphin(Ov002Effect *effect) {
+    int filter;
 
-    if (Ov002_CountFaceUpCards(0x1a77) == 0) {
+    if (Ov002_CountFaceUpCards(NEO_SPACE) == 0) {
         return 0;
     }
-    if (Ov002_CanTribute(self->f2.x1, self->f2.x1, self->f2.x2) == 0) {
+    if (Ov002_CanTribute(effect->player, effect->player, effect->slot) == 0) {
         return 0;
     }
-    if (Ov002_CanSpecialSummon(self->f2.x1) == 0) {
+    if (Ov002_CanSpecialSummon(effect->player) == 0) {
         return 0;
     }
-    if (*(int *)((char *)data_ov002_022cf17c + (self->f2.x1 & 1) * 0x868) == 0) {
-        setupresult = Ov002_GetCardListArgument(self);
-        if (Ov002_CountListableCards(self->f2.x1, self->f0, setupresult) == 0) {
+    if (*(u32 *)(gOv002_Duel_DeckCount + (effect->player & 1) * (int)sizeof(Ov002Player)) == 0) {
+        filter = Ov002_GetCardListArgument(effect);
+        if (Ov002_CountListableCards(effect->player, effect->id, filter) == 0) {
             return 0;
         }
     }

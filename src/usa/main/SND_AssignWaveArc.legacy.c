@@ -1,65 +1,52 @@
 #include <nitro/os_cache.h>
 
-extern void func_020951dc(void);
-extern void func_020951f0(void);
+#include "game/library_objects.h"
 
-typedef struct Node {
-    int f0;
-    struct Node *next;
-    char pad[0x10];
-    void *link;
-} Node;
+extern void Snd_UnlockMutex(void);
+extern void Snd_LockMutex(void);
 
-typedef struct {
-    Node *head;
-    void *tail;
-} Slot;
+/* Gives slot `slot` of the bank a wave archive, and moves the slot from the old archive's list of
+ * users to the new one's. */
+void SND_AssignWaveArc(SndBank *bank, int slot, SndWaveArc *waveArc) {
+    SndWaveArcLink *link;
+    SndWaveArc *head;
+    SndWaveArcLink *n;
 
-typedef struct {
-    char pad[0x18];
-    Slot slot[1];
-} Obj;
-
-void SND_AssignWaveArc(Obj *o, int i, Node *t) {
-    Slot *slot;
-    Node *head;
-    Node *n;
-
-    func_020951f0();
-    head = o->slot[i].head;
+    Snd_LockMutex();
+    head = bank->waveArcLink[slot].waveArc;
     if (head != 0) {
-        if (t == head) {
-            func_020951dc();
+        if (waveArc == head) {
+            Snd_UnlockMutex();
             return;
         }
-        slot = &o->slot[i];
-        n = head->link;
-        if ((Node *)slot == n) {
-            head->link = o->slot[i].tail;
-            DC_StoreRange(o->slot[i].head, 0x3c);
+        link = &bank->waveArcLink[slot];
+        n = head->firstLink;
+        if (link == n) {
+            head->firstLink = bank->waveArcLink[slot].next;
+            DC_StoreRange(bank->waveArcLink[slot].waveArc, 0x3c);
         } else {
             if (n != 0) {
                 do {
-                    Node *nx = n->next;
+                    SndWaveArcLink *nx = n->next;
 
-                    if ((Node *)slot == nx) {
+                    if (link == nx) {
                         break;
                     }
                     n = nx;
                 } while (n != 0);
             }
-            n->next = o->slot[i].tail;
+            n->next = bank->waveArcLink[slot].next;
             DC_StoreRange(n, 8);
         }
     }
     {
-        void *old = t->link;
+        SndWaveArcLink *old = waveArc->firstLink;
 
-        t->link = &o->slot[i];
-        o->slot[i].tail = old;
-        o->slot[i].head = t;
+        waveArc->firstLink = &bank->waveArcLink[slot];
+        bank->waveArcLink[slot].next = old;
+        bank->waveArcLink[slot].waveArc = waveArc;
     }
-    func_020951dc();
-    DC_StoreRange(o, 0x3c);
-    DC_StoreRange(t, 0x3c);
+    Snd_UnlockMutex();
+    DC_StoreRange(bank, 0x3c);
+    DC_StoreRange(waveArc, 0x3c);
 }

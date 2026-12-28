@@ -1,8 +1,8 @@
 #include "../game/ov002_effect_steps.h"
 
 extern int Ov002_QueueMoveCopyGraveToDeck(int player, int copy, int flag);
-extern int func_ov002_021d7c1c(Ov002Effect *self, int player, Ov002CardWord *card);
-extern void Ov002_AddPlayerEffect(int player, int, int, int);
+extern int Ov002_ReturnGraveCardToHandOrExtra(Ov002Effect *effect, u32 player, Ov002CardWord *card);
+extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
 
 int Ov002_ResolveChooseGraveRecoveryOrReturn(Ov002Effect *effect) {
     int player;
@@ -48,7 +48,7 @@ int Ov002_ResolveChooseGraveRecoveryOrReturn(Ov002Effect *effect) {
                     Ov002_GetChosenListCard()->index * 2 + row->player, 0);
             break;
         case THE_FORGIVING_MAIDEN:
-            func_ov002_021d7c1c(effect, effect->player, Ov002_GetChosenListCard());
+            Ov002_ReturnGraveCardToHandOrExtra(effect, effect->player, Ov002_GetChosenListCard());
             break;
         }
         return 0;

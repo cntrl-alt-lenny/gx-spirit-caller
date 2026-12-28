@@ -303,7 +303,7 @@ int Ov013_UpdateAcademy(void) {
         break;
     case STEP_ROOM_MENU:
         if (work->timer >= 30) {
-            roomMenus = data_ov013_021cb6d4;
+            roomMenus = gOv013_RoomMenus;
             a = work->roomObject - 1;
             c = roomMenus.menus[a].size;
             if (c == -1) {

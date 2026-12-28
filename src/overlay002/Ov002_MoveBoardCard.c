@@ -3,8 +3,10 @@
 #include "game/ov002_view.h"
 
 extern int Card_IsToken(int id);
-extern int Sound_PlayEffect(int sound, int slot, int value, int flags);
-extern void *Ov002_FetchBoardCardEntry(Ov002BoardEntries *board, int player, int area, int index);
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
+extern Ov002BoardCard *Ov002_FetchBoardCardEntry(Ov002BoardEntries *board, int player, int area,
+        int index);
 extern void Ov002_AddCardToHandView(Ov002HandView *hand, Ov002BoardCard *src);
 extern void Ov002_RemoveCardFromHandView(Ov002HandView *hand, int index);
 extern void Ov002_AddCardToPileView(Ov002PileView *pile, Ov002BoardCard *src, int onTop);

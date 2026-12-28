@@ -1,5 +1,7 @@
 #include "game/text.h"
 
+#define CHAR_ELLIPSIS 0x85      /* in Windows-1252 (guess) */
+
 static inline int charWidth(u8 *widths, int ch) {
     return (widths[ch >> 1] >> ((ch & 1) << 2)) & 15;
 }
@@ -88,12 +90,12 @@ void Text_LayoutSingleByte(TextState *ctx, char *text, char *tiles, int x, int y
             }
         }
         switch (c) {
-        case ',': case '-': case '.': case '/': case 0x85: end = next; break;
+        case ',': case '-': case '.': case '/': case CHAR_ELLIPSIS: end = next; break;
         }
         if (end == 0) {
             do {
                 switch ((u8)*next) {
-                case ',': case '-': case '.': case '/': case 0x85:
+                case ',': case '-': case '.': case '/': case CHAR_ELLIPSIS:
                     next++;
                     end = next;
                     break;
@@ -130,7 +132,7 @@ void Text_LayoutSingleByte(TextState *ctx, char *text, char *tiles, int x, int y
 
             while (scan != 0 && (c = (u8)*scan) != 0) {
                 switch (c) {
-                case ',': case '-': case '.': case '/': case 0x85:
+                case ',': case '-': case '.': case '/': case CHAR_ELLIPSIS:
                     wordWidth += advance ? advance : charWidth(widths, c);
                     scan = 0;
                     break;

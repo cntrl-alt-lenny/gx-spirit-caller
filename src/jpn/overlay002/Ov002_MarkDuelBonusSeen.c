@@ -1,4 +1,4 @@
-extern unsigned int data_021063c8[];
+extern unsigned int gSave_DuelBonusSeenBits[];
 
 void Ov002_MarkDuelBonusSeen(int bonus) {
     unsigned int *seen;
@@ -7,7 +7,7 @@ void Ov002_MarkDuelBonusSeen(int bonus) {
     if (bonus <= 7) {
         return;
     }
-    seen = data_021063c8;
+    seen = gSave_DuelBonusSeenBits;
     word = bonus / 0x20;
     seen[word] = seen[word] | (1u << (bonus % 0x20));
 }

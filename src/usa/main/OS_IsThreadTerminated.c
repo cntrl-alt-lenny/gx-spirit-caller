@@ -1,3 +1,5 @@
-int OS_IsThreadTerminated(void *p) {
-    return *(int *)((char *)p + 0x64) == 2;
+#include <nitro/os_thread.h>
+
+int OS_IsThreadTerminated(OSThread *thread) {
+    return thread->state == OS_THREAD_ENDED;
 }

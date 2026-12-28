@@ -3,7 +3,7 @@
 #include "game/ov000_story.h"
 
 void Ov000_ReadTextKeys(void) {
-    StoryWindow *window = &data_ov000_021c75c4;
+    StoryWindow *window = &gOv000_Story_Window;
 
     if (!(gKeys.pressed & KEY_A) && !Touch_IsPressed()) {
         return;

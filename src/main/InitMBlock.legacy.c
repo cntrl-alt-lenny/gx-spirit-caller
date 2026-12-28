@@ -1,12 +1,13 @@
-/* InitMBlock: init the buffer at *a0 — f0(u16)=a1, f2=0, f4 = a0->f4 -
- * (p+16), f8=f12=0; return p. Legacy 1.2/sp2p3. */
-char *InitMBlock(int *block, int tag) {
-    char *p = (char *)* block;
+#include "game/library_objects.h"
 
-    *(unsigned short *)p = tag;
-    *(unsigned short *)(p + 2) = 0;
-    *(int *)(p + 4) = block[1] - (int)(p + 16);
-    *(int *)(p + 8) = 0;
-    *(int *)(p + 12) = 0;
-    return p;
+/* Writes a block header over the region [region[0], region[1]). */
+FndMBlock *InitMBlock(void **region, int signature) {
+    FndMBlock *block = (FndMBlock *)region[0];
+
+    block->signature = signature;
+    block->attribute = 0;
+    block->size = (int)region[1] - (int)(block + 1);
+    block->prev = 0;
+    block->next = 0;
+    return block;
 }

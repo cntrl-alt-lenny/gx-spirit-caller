@@ -1,7 +1,8 @@
-extern int func_020aaddc(const char *s);
-extern int func_020580a0(void *ctx, void *buf, char *src, int count);
+#include "game/buddy_service.h"
 
-int Gpi_AppendString(void *context, void *buffer, char *text) {
-    int r = func_020aaddc(text);
-    return func_020580a0(context, buffer, text, r);
+/* Gpi_AppendBytes for a text, without its final zero. */
+int Gpi_AppendString(GpConnection **connection, GpBuffer *buffer, char *text) {
+    int length = func_020aaddc(text);
+
+    return Gpi_AppendBytes(connection, buffer, text, length);
 }

@@ -1,26 +1,20 @@
 #include <nnsys/fnd.h>
+#include "game/library_objects.h"
 
-struct Func020875e0Obj {
-    char _pad00[0x4];
-    void *f4;
-    char _pad08[0x35];
-    unsigned char f3d;
-};
-
-extern char data_021a4868[];
-extern void InsertPrioList(void *p);
+extern char gSndSeqPlayerPriorityList[];
+extern void InsertPrioList(SndSeqPlayer *player);
 extern void InsertPlayerList(void *a, void *p);
 
-void SetPlayerPriority(struct Func020875e0Obj *p, int flag) {
-    void *old = p->f4;
-    if (old != 0) {
-        NNS_FndRemoveListObject(old, p);
-        p->f4 = 0;
+void SetPlayerPriority(SndSeqPlayer *player, int priority) {
+    SndPlayerGroup *group = player->group;
+    if (group != 0) {
+        NNS_FndRemoveListObject(group, player);
+        player->group = 0;
     }
-    NNS_FndRemoveListObject(data_021a4868, p);
-    p->f3d = (unsigned char)flag;
-    if (old != 0) {
-        InsertPlayerList(old, p);
+    NNS_FndRemoveListObject(gSndSeqPlayerPriorityList, player);
+    player->priority = (unsigned char)priority;
+    if (group != 0) {
+        InsertPlayerList(group, player);
     }
-    InsertPrioList(p);
+    InsertPrioList(player);
 }

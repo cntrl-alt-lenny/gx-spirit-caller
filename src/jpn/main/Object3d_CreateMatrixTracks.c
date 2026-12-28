@@ -1,84 +1,70 @@
+#include "../game/object3d.h"
 #include <nitro/mi.h>
 
-extern void *Task_PostLocked(int size, int alignment, int group);
+/* The offsets count from the start of the file. */
+typedef struct {
+    int active;
+    u16 unk4, unk6;
+    int curveOffset;                /* of five FileCurve */
+} FileTrack;
 
 typedef struct {
-    int value;
-    int unused;
-    char *a;
-    char *b;
-} Item;
+    int keyCount;
+    int unk4;
+    int valueOffset, durationOffset;
+} FileCurve;
 
-typedef struct {
-    int value;
-    unsigned short a, b;
-    Item **items;
-} Entry;
-
-typedef struct {
+typedef struct MatrixTrackFile {
+    char pad00[0x18];
     int count;
-    Entry **entries;
-} Result;
+    int trackOffset;
+} MatrixTrackFile;
 
-typedef struct {
-    int value;
-    unsigned short a, b;
-    int offset;
-} DiskEntry;
-
-typedef struct {
-    int value;
-    int unused;
-    int a, b;
-} DiskItem;
-
-typedef struct {
-    char pad[0x18];
-    int count;
-    int offset;
-} Header;
-
-Result *Object3d_CreateMatrixTracks(Header *src) {
-    Result *out = (Result *)Task_PostLocked(8, 4, 0);
+/* The movement of the textures of a model, one track for each material. Returns 0 when there is no
+ * room; what it has allocated by then is not freed. */
+MatrixTracks *Object3d_CreateMatrixTracks(MatrixTrackFile *file) {
+    MatrixTracks *out = Task_PostLocked(sizeof(MatrixTracks), 4, 0);
     int count;
     int i, j;
-    DiskItem *items;
-    DiskEntry *entry;
+    FileCurve *curves;
+    FileTrack *track;
 
     if (out) {
-        Fill32(0, out, 8);
-        count = src->count;
+        Fill32(0, out, sizeof(MatrixTracks));
+        count = file->count;
         out->count = count;
-        out->entries = (Entry **)Task_PostLocked((count * 4), 4, 0);
-        if (!out->entries) {
+        out->tracks = Task_PostLocked(count * sizeof(MatrixTrack *), 4, 0);
+        if (!out->tracks) {
             goto fail;
         }
         for (i = 0; i < count; i++) {
-            out->entries[i] = (Entry *)Task_PostLocked(12, 4, 0);
-            if (!out->entries[i]) {
+            out->tracks[i] = Task_PostLocked(sizeof(MatrixTrack), 4, 0);
+            if (!out->tracks[i]) {
                 goto fail;
             }
-            out->entries[i]->items = (Item **)Task_PostLocked(20, 4, 0);
-            if (!out->entries[i]->items) {
+            out->tracks[i]->curves = Task_PostLocked(MATRIX_CURVES * sizeof(MatrixCurve *), 4, 0);
+            if (!out->tracks[i]->curves) {
                 goto fail;
             }
-            for (j = 0; j < 5; j++) {
-                out->entries[i]->items[j] = (Item *)Task_PostLocked(16, 4, 0);
-                if (!out->entries[i]->items[j]) {
+            for (j = 0; j < MATRIX_CURVES; j++) {
+                out->tracks[i]->curves[j] = Task_PostLocked(sizeof(MatrixCurve), 4, 0);
+                if (!out->tracks[i]->curves[j]) {
                     goto fail;
                 }
             }
         }
-        entry = (DiskEntry *)((char *)src + src->offset);
-        for (i = 0; i < count; i++, entry++) {
-            items = (DiskItem *)((char *)src + entry->offset);
-            out->entries[i]->value = entry->value;
-            out->entries[i]->a = entry->a;
-            out->entries[i]->b = entry->b;
-            for (j = 0; j < 5; j++) {
-                out->entries[i]->items[j]->value = items[j].value;
-                out->entries[i]->items[j]->a = (char *)src + items[j].a;
-                out->entries[i]->items[j]->b = (char *)src + items[j].b;
+        track = (FileTrack *)((char *)file + file->trackOffset);
+        for (i = 0; i < count; i++, track++) {
+            curves = (FileCurve *)((char *)file + track->curveOffset);
+            out->tracks[i]->active = track->active;
+            out->tracks[i]->unk4 = track->unk4;
+            out->tracks[i]->unk6 = track->unk6;
+            for (j = 0; j < MATRIX_CURVES; j++) {
+                out->tracks[i]->curves[j]->keyCount = curves[j].keyCount;
+                out->tracks[i]->curves[j]->values =
+                    (float *)((char *)file + curves[j].valueOffset);
+                out->tracks[i]->curves[j]->durations =
+                    (u16 *)((char *)file + curves[j].durationOffset);
             }
         }
     }

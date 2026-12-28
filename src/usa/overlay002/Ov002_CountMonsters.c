@@ -1,16 +1,14 @@
-extern char data_ov002_022cf08c[];
+#include "../game/ov002_field.h"
 
-struct Ov002Slot0 { unsigned int id : 13; char _pad[16]; }; /* 0x14 */
-
-int Ov002_CountMonsters(int arg0) {
-    struct Ov002Slot0 *p =
-        (struct Ov002Slot0 *)((char *)data_ov002_022cf08c +
-                              (arg0 & 1) * 0x868 + 0x30);
+/* Occupied monster zones of the player. */
+int Ov002_CountMonsters(int player) {
     int i;
     int count = 0;
-    for (i = 0; i < 5; i++) {
-        if (p[i].id)
+
+    for (i = 0; i < MONSTER_SLOTS; i++) {
+        if (DUEL.players[player & 1].slots[i].card.id != 0) {
             count++;
+        }
     }
     return count;
 }

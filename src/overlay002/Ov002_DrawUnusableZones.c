@@ -2,9 +2,9 @@
 
 #include <nnsys/g2d.h>
 
-extern int Ov002_IsZoneUsable(int side, int slot);
+extern int Ov002_IsZoneUsable(int player, int slot);
 extern void Ov002_GetBoardPosition(int *out, void *board, int player, int area, int index);
-extern char data_ov002_022d0f98[];
+extern char gOv002_BoardOamManager[];
 
 struct ZoneMarker {
     int outX;
@@ -46,7 +46,7 @@ void Ov002_DrawUnusableZones(Ov002BoardMarkers *self) {
                 marker.outY2 = marker.outY;
                 marker.packed = (marker.packed & 0xfe00ff00) | ((marker.outY - 0x10) & 0xff) |
                         (unsigned)((marker.outX - 0x10) << 23) >> 7;
-                NNS_G2dEntryOamManagerOam(data_ov002_022d0f98, &marker.packed, 1);
+                NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &marker.packed, 1);
             }
         }
     }

@@ -5,29 +5,29 @@ enum { FENGSHENG_MIRROR = 0x1509, TRAP_DUSTSHOOT = 0x1546, NEO_SPACIAN_AQUA_DOLP
 
 extern void Ov002_ShowPrompt(int player, int text);
 extern unsigned int Ov002_Random(unsigned int upperBound);
-extern void Ov002_QueueCommand(unsigned short command, unsigned short, unsigned short,
-        unsigned short);
+extern void Ov002_QueueCommand(unsigned short command, unsigned short a, unsigned short b,
+        unsigned short c);
 extern void Ov002_QueueShowTargetCopy(int player, int area, int copy);
 extern void Ov002_QueueSetHandOpen(int player, int open);
-extern void func_ov002_02259204(int filter);
+extern void func_ov002_02259204(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
-extern int Ov002_FilterOtherHandCard(int player, int area);
+extern int Ov002_FilterOtherHandCard(int player, int area, int unusedIndex);
 extern int Ov002_FilterFengshengMirrorSpirit(int player, int area, int index);
 extern int Ov002_FilterOtherHandMonster(int player, int area, int index);
-extern void Ov002_AiPickTarget(int player, int policy, int filter);
+extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
 
 int Ov002_RunChooseOtherHandCardRequest(int player, int effectId, int reveal) {
-    int filter = (int)Ov002_FilterOtherHandCard;
+    int (*filter)(int, int, int) = Ov002_FilterOtherHandCard;
     int opponent;
     Ov002CardWord *card;
     switch (effectId) {
     case FENGSHENG_MIRROR:
-        filter = (int)Ov002_FilterFengshengMirrorSpirit;
+        filter = Ov002_FilterFengshengMirrorSpirit;
         break;
     case 0x14ab:
     case TRAP_DUSTSHOOT:
     case NEO_SPACIAN_AQUA_DOLPHIN:
-        filter = (int)Ov002_FilterOtherHandMonster;
+        filter = Ov002_FilterOtherHandMonster;
         break;
     }
     switch (DUEL.requestState) {

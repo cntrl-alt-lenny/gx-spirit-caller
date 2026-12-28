@@ -8,9 +8,9 @@ typedef struct {
     const char *path;
     u16 person, name, level, unk0a;
 } DeckInfo;
-extern const DeckInfo data_020b51dc[DECK_COUNT];
+extern const DeckInfo gDeckRecords[DECK_COUNT];
 
-typedef struct {
+typedef struct NamedDeck {
     u8 language;
     char name[25];
     u8 pad1a[2];
@@ -24,9 +24,9 @@ extern int Deck_RemoveMissingCards(DeckCards *deck);
 extern int Duelist_GetForPerson(u32 person);
 extern u32 Save_IsGameCleared(void);
 
-extern s8 data_02104bce[];           /* gSharedState.deckNameLanguages */
-extern char data_02104bd0[][26];     /* gSharedState.deckNames */
-extern DeckCards data_02104c18[];    /* gSharedState.decks */
+extern s8 gSharedState_DeckLanguages[];           /* gSharedState.deckNameLanguages */
+extern char gSharedState_DeckNames[][26];     /* gSharedState.deckNames */
+extern DeckCards gDuelDecks[];    /* gSharedState.decks */
 extern void func_02094688(const void *src, void *dst, u32 size);   /* copy the deck */
 
 #endif /* GAME_DECK_H_ */

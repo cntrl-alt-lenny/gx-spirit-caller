@@ -1,36 +1,43 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-struct Card { u16 id; u16 side:1; u16 pad:5; u16 kind:6; u16 rest:4; };
-struct Row { u32 id:13; u32 rest:19; char pad[4]; u16 value; char tail[10]; };
-extern char data_ov002_022cf08c[];
-extern int Ov002_GetSlotAttack(int a, int b);
-extern int Ov002_GetSlotDefense(int a, int b);
-extern int Ov002_DestroySlots(int a, int b);
-extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
-extern int Ov002_IsTargetStillThere(struct Card *self, int idx, int *out);
-extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
-int Ov002_ResolveMakiu(struct Card *self) {
- int packed;
- int side, slot, value, i, mask;
- struct Row *row;
- char *base;
- int bit, other;
- if (self->kind != 0x23) Ov002_AddPlayerEffect(self->side, self->id, 1, 0);
- if (Ov002_IsTargetStillThere(self, 0, &packed)) {
-  side = (unsigned char)packed;
-  slot = (unsigned char)((u16)packed >> 8);
-  if (Ov002_EffectStillFitsSlot((int)self, side, slot)) {
-   value = Ov002_GetSlotAttack(side, slot);
-   other = 1 - side;
-   base = data_ov002_022cf08c + (other & 1) * 0x868;
-   mask = 0;
-   for (i = 0, row = (struct Row *)(base + 0x30), bit = other * 16; i < 5; i++, row++, base += 20, bit++) {
-    if (row->id && *(u16 *)(base + 0x38)) {
-     if (Ov002_GetSlotDefense(other, i) <= value) mask |= 1 << bit;
+#include "../game/ov002_effect_steps.h"
+#include "../game/ov002_effects.h"
+
+extern int Ov002_GetSlotAttack(int player, int slot);
+extern int Ov002_GetSlotDefense(int player, int slot);
+extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
+extern void Ov002_AddPlayerEffect(int player, int effectId, int kind, int value);
+extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
+
+/* Requests destruction of the face-up monsters opposite the target whose DEF is not above the
+ * target's ATK. */
+int Ov002_ResolveMakiu(Ov002Effect *effect) {
+    int target;
+    int player, slot, attack, i, slotMask;
+    Ov002Slot *card;
+    char *cursor;
+    int bit, other;
+
+    if (effect->event != EVENT_USE_SPELL_TRAP_TABLE) {
+        Ov002_AddPlayerEffect(effect->player, effect->id, 1, 0);
     }
-   }
-   Ov002_DestroySlots((int)self, mask);
-  }
- }
- return 0;
+    if (Ov002_IsTargetStillThere(effect, 0, &target)) {
+        player = (u8)target;
+        slot = (u8)((u16)target >> 8);
+        if (Ov002_EffectStillFitsSlot(effect, player, slot)) {
+            attack = Ov002_GetSlotAttack(player, slot);
+            other = 1 - player;
+            slotMask = 0;
+            cursor = ROW_BYTES(other);
+            card = &CURSOR_SLOT(cursor);
+            bit = other * 16;
+            for (i = 0; i < MONSTER_SLOTS; i++, card++, cursor += sizeof(Ov002Slot), bit++) {
+                if (card->card.id && CURSOR_SLOT(cursor).faceUp) {
+                    if (Ov002_GetSlotDefense(other, i) <= attack) {
+                        slotMask |= 1 << bit;
+                    }
+                }
+            }
+            Ov002_DestroySlots(effect, slotMask);
+        }
+    }
+    return 0;
 }

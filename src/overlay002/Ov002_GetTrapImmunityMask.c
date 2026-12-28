@@ -1,20 +1,33 @@
-extern char data_ov002_022ce288[];
-extern char data_ov002_022cf1a4[];
-extern char data_ov002_022cf1ac[];
+#include "game/ov002_battle.h"
+#include "game/ov002_chain.h"
+#include "game/ov002_decision_cards.h"
+
 extern int Ov002_GetSlotCardId(int player, int slot);
 
-int Ov002_GetTrapImmunityMask(int self, int idx) {
-    int id = Ov002_GetSlotCardId(self, idx);
-    if (id == 0) return 0;
-    if (idx >= 5) return 0;
-    if (*(int *)(data_ov002_022ce288 + 0x5c4) != 0) return 0;
-    if (*(unsigned short *)(data_ov002_022cf1a4 + (self & 1) * 0x868 + idx * 20) == 0) return 0;
-    if (((*(unsigned int *)(data_ov002_022cf1ac + (self & 1) * 0x868 + idx * 20) >> 6) & 1) == 0) {
-        if ((((*(unsigned int *)(data_ov002_022cf1ac + (self & 1) * 0x868 + idx * 20) >> 1) |
-              (*(unsigned int *)(data_ov002_022cf1ac + (self & 1) * 0x868 + idx * 20) >> 2)) & 1) == 0) {
+/* 3 for a face-up monster of three card ids whose slot flags 1, 2 and 6 are clear, else 0. Callers test
+ * bit 0 for the effects of the card's own side and bit 1 for those of the other side. Always 0 while
+ * the word at EFFECTS.pad5c4 is set. */
+int Ov002_GetTrapImmunityMask(int player, int slot) {
+    int id = Ov002_GetSlotCardId(player, slot);
+
+    if (id == 0) {
+        return 0;
+    }
+    if (slot >= MONSTER_SLOTS) {
+        return 0;
+    }
+    if (*(int *)EFFECTS.pad5c4 != 0) {
+        return 0;
+    }
+    if (ACTIVE(PLAYER_OFFSET(player), slot) == 0) {
+        return 0;
+    }
+    if (((FLAGS(PLAYER_OFFSET(player), slot) >> 6) & 1) == 0) {
+        if ((((FLAGS(PLAYER_OFFSET(player), slot) >> 1) |
+              (FLAGS(PLAYER_OFFSET(player), slot) >> 2)) & 1) == 0) {
             switch (id) {
             case 0x1437:
-            case 0x194e:
+            case ELEMENTAL_HERO_WILDHEART:
             case 0x19c3:
                 return 3;
             }

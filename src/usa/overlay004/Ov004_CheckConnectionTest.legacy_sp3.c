@@ -2,11 +2,11 @@
 
 extern u8 gOv004_TestSucceeded;
 
-extern int func_0203cb70(void);
-extern int func_0203cc08(void);
+extern int DwcAp_GetConnectionStatus(void);
+extern int DwcAp_StepConnection(void);
 
 void Ov004_CheckConnectionTest(UiTask *task, void *arg) {
-    int result = func_0203cc08();
+    int result = DwcAp_StepConnection();
     if (result == 0) {
         return;
     }
@@ -16,7 +16,7 @@ void Ov004_CheckConnectionTest(UiTask *task, void *arg) {
         gOv004_TestSucceeded = 1;
         Ov004_PlaySound(UI_SOUND_TEST_SUCCESS);
     } else {
-        Ov004_SetTestError(func_0203cb70());
+        Ov004_SetTestError(DwcAp_GetConnectionStatus());
         Ov004_PlaySound(UI_SOUND_FAILURE);
     }
     Ov004_SetScreen(Ov004_FadeOutConnectionTest);

@@ -4,10 +4,10 @@
  * the area. */
 void Ov011_ShowChoiceText(void) {
     MapWork *map = &gOv011_Map;
-    int highlight = data_ov011_021d4000.work.highlight;
+    int highlight = gOv011_MapScene.work.highlight;
     int first;
 
-    switch (data_ov011_021d4000.work.view) {
+    switch (gOv011_MapScene.work.view) {
     case VIEW_AREA:
         first = gOv011_SpotTexts[map->area];
         if (map->touchedPlace) {

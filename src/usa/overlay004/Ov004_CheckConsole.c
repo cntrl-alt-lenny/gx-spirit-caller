@@ -3,6 +3,6 @@
 /* Do the user data belong to this console? */
 void Ov004_CheckConsole(WifiTask *task) {
     TakeIsNew(task);
-    SetState(task, func_020331a4(func_02032638()) == 1 ? WIFI_ASK_TO_CONNECT
+    SetState(task, Wifi_CheckConsole(Wifi_GetSession()) == 1 ? WIFI_ASK_TO_CONNECT
                                                        : WIFI_USER_INFO_DIFFERS);
 }

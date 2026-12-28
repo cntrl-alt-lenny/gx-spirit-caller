@@ -5,7 +5,7 @@
 
 void Ov000_DrawText(char *text, int waits) {
     int memory;
-    StoryWindow *window = &data_ov000_021c75c4;
+    StoryWindow *window = &gOv000_Story_Window;
     int tiles, delay;
 
     if (text != 0) {

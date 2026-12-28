@@ -1,75 +1,62 @@
+/* Collects IP fragments. Returns the packet itself when it is not a fragment, the rebuilt packet
+ * when this was the last missing piece, else NULL. For a rebuilt packet *complete is 1 and the
+ * caller frees the block, which starts sizeof(CpsEtherHeader) before the packet. */
 #include <nitro/os_time.h>
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef struct Fragment {
-    u32 address;
-    u16 count, id, end, length;
-    u16 starts[8], ends[8];
-    u32 time;
-    u8 *payload, *buffer;
-} Fragment;
+#include "../game/cps.h"
 
-extern Fragment data_0219f458[8];
-extern void *(*gCpsAlloc)(u32);
-extern void (*gCpsFree)(void *);
-extern void func_02094688(const void *src, void *dst, unsigned int size);
-
-static inline u16 swap16(int x) {
-    return (x >> 8) | (x << 8);
-}
+extern CpsReassembly gIpFragments[CPS_REASSEMBLY_COUNT];
 
 u8 *check_frag(u8 *packet, int *complete) {
     u16 id;
     u32 offset, header;
-    Fragment *empty = 0;
-    Fragment *entry;
-    u32 address, flags, size, total, last;
+    CpsReassembly *empty = NULL;
+    CpsReassembly *entry;
+    u32 address, fragment, size, total, last;
     u32 count, end, i, j, covered;
 
     *complete = 0;
-    flags = swap16(*(u16 *)(packet + 6));
-    if (!(flags & 0x3fff)) {
+    fragment = Net_Swap16(((CpsIpHeader *)packet)->fragment);
+    if (!(fragment & (IP_MORE_FRAGMENTS | IP_FRAGMENT_OFFSET))) {
         return packet;
     }
     header = (packet[0] & 15) * 4;
-    address = (swap16(*(u16 *)(packet + 12)) << 16) | swap16(*(u16 *)(packet + 14));
-    id = *(u16 *)(packet + 4);
-    for (i = 0, entry = data_0219f458; i < 8; i++, entry++) {
-        if (entry->count && entry->address == address && entry->id == id) {
+    address = Net_Read32(((CpsIpHeader *)packet)->source);
+    id = ((CpsIpHeader *)packet)->id;
+    for (i = 0, entry = gIpFragments; i < CPS_REASSEMBLY_COUNT; i++, entry++) {
+        if (entry->count && entry->source == address && entry->id == id) {
             break;
         }
         if (!entry->count && !empty) {
             empty = entry;
         }
     }
-    size = swap16(*(u16 *)(packet + 2)) - header;
-    offset = flags & 0x1fff;
+    size = Net_Swap16(((CpsIpHeader *)packet)->totalLength) - header;
+    offset = fragment & IP_FRAGMENT_OFFSET;
     total = size + offset * 8;
-    if (i == 8) {
-        if (!empty || total > 0x1000) {
-            return 0;
+    if (i == CPS_REASSEMBLY_COUNT) {
+        if (!empty || total > CPS_REASSEMBLY_SIZE) {
+            return NULL;
         }
         entry = empty;
-        empty->buffer = gCpsAlloc(header + 0x100e);
+        empty->buffer = gCpsAlloc(header + (sizeof(CpsEtherHeader) + CPS_REASSEMBLY_SIZE));
         if (!empty->buffer) {
-            return 0;
+            return NULL;
         }
-        empty->address = address;
+        empty->source = address;
         empty->id = id;
         empty->end = 0;
-        empty->time = (u32)(OS_GetTick() >> 16);
-        empty->payload = empty->buffer + 14 + header;
-        func_02094688(packet, empty->buffer + 14, header);
+        empty->tick = (unsigned int)(OS_GetTick() >> 16);
+        empty->payload = empty->buffer + sizeof(CpsEtherHeader) + header;
+        func_02094688(packet, empty->buffer + sizeof(CpsEtherHeader), header);
     }
-    if (entry->count == 8 || total > 0x1000) {
+    if (entry->count == CPS_FRAGMENT_COUNT || total > CPS_REASSEMBLY_SIZE) {
         entry->count = 0;
         gCpsFree(entry->buffer);
-        return 0;
+        return NULL;
     }
     last = offset + ((size + 7) >> 3);
-    if (!(flags & 0x2000)) {
+    if (!(fragment & IP_MORE_FRAGMENTS)) {
         entry->length = total;
         entry->end = last;
     }
@@ -79,7 +66,7 @@ u8 *check_frag(u8 *packet, int *complete) {
     func_02094688(packet + header, entry->payload + offset * 8, size);
     end = entry->end;
     if (!end) {
-        return 0;
+        return NULL;
     }
     count = entry->count;
     covered = 0;
@@ -93,10 +80,11 @@ u8 *check_frag(u8 *packet, int *complete) {
         }
     }
     if (covered < end) {
-        return 0;
+        return NULL;
     }
-    packet = entry->buffer + 14;
-    *(u16 *)(packet + 2) = swap16((u16)(entry->length + ((packet[0] & 15) * 4)));
+    packet = entry->buffer + sizeof(CpsEtherHeader);
+    ((CpsIpHeader *)packet)->totalLength =
+        Net_Swap16((u16)(entry->length + ((packet[0] & 15) * 4)));
     entry->count = 0;
     *complete = 1;
     return packet;

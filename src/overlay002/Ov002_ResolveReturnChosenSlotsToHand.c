@@ -1,7 +1,7 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_EffectStillFitsSlot(void *effect, int player, int slot);
-extern int Ov002_ReturnSlotsToHand(void *, int mask);
+extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
+extern int Ov002_ReturnSlotsToHand(Ov002Effect *effect, int mask);
 
 int Ov002_ResolveReturnChosenSlotsToHand(Ov002Effect *effect) {
     int k, mask;

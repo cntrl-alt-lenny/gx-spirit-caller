@@ -1,41 +1,42 @@
-typedef struct Ctx02032a34 Ctx02032a34;
-extern void func_02032888(int, int, int, int, void *, void *);
-extern void func_02032a34(int, int, Ctx02032a34 *ctx);
-extern void func_02032c44(void *, int idx);
-extern void func_02032cc8(void *, void *, void *);
-extern void func_02032cfc(void *);
-extern void func_02032d2c(void *, void *);
-extern int func_02046c60(int, int);
-extern int func_0204706c(unsigned short *text, int, int, int);
-extern void Dwc_InitSession(void *ctx, void *user, int productId, const char *gameName,
-        const char *secretKey, int sendBufferSize, int receiveBufferSize, int friendList,
-        int friendCount);
-extern int DwcData_SetPlayerTimeout(int idx, int);
-extern int func_02052798(int);
-extern int func_020527b8(int);
-extern int func_020527d8(int);
-extern int func_020527f8(int);
-int Wifi_StartLogin(char *self)
-{
-    char *sub = self + 0xdfc;
+#include "game/wifi_session.h"
+
+/* A connection was closed. */
+extern void Wifi_OnConnectionClosed(int a, int b, int c, int d, int e, int arg);
+extern void func_02032c44(int latency, int playerId);
+extern void Wifi_ForwardReceivedData(int playerId, void *data, int size); /* data was received */
+extern void func_02032cfc(int playerId);                       /* a player timed out */
+extern void func_02032d2c(int size, int playerId);             /* data was sent */
+extern int Dwc_SetClosedCallback(DwcClosedCallback callback, int arg);    /* when a connection is closed */
+extern int Dwc_StartLogin(unsigned short *playerName, int unused, DwcLoginCallback callback,
+                          int arg);
+extern void Dwc_InitSession(DwcSession *dwc, DwcUserData *userData, int productId,
+                            const char *gameName, const char *secretKey, int sendBufferSize,
+                            int receiveBufferSize, DwcRecord *friends, int friendCount);
+extern int DwcData_SetPlayerTimeout(int playerId, int timeout);
+extern int DwcData_SetPingCallback(int pingCallback);
+extern int DwcData_SetTimeoutCallback(int callback);
+extern int DwcData_SetReceiveCallback(int callback);
+extern int DwcData_SetSendCallback(int callback);
+
+/* Starts the library's session and the login, with the functions that pass its events on. */
+int Wifi_StartLogin(WifiSession *session) {
+    WifiPlayer *player = &session->player;
     int i;
     int result;
-    Dwc_InitSession(self + 4, sub + 0x40,
-        *(int *)(self + 0xe8c), *(char **)(self + 0xe90),
-        *(char **)(self + 0xe94), *(int *)(self + 0xe98),
-        *(int *)(self + 0xe9c), *(int *)(sub + 0x80),
-        *(int *)(self + 0xeac));
-    func_02046c60((int)func_02032888, (int)self);
-    func_020527d8((int)func_02032cc8);
-    func_020527b8((int)func_02032cfc);
-    for (i = 0; i < *(int *)(self + 0xea0); i++)
+
+    Dwc_InitSession(&session->dwc, &player->userData, session->productId, session->gameName,
+                    session->secretKey, session->sendBufferSize, session->receiveBufferSize,
+                    player->friends, session->friendCount);
+    Dwc_SetClosedCallback(Wifi_OnConnectionClosed, (int)session);
+    DwcData_SetReceiveCallback((int)Wifi_ForwardReceivedData);
+    DwcData_SetTimeoutCallback((int)func_02032cfc);
+    for (i = 0; i < (int)session->maxPlayers; i++) {
         DwcData_SetPlayerTimeout((unsigned char)i, 0);
-    func_020527f8((int)func_02032d2c);
-    func_02052798((int)func_02032c44);
-    *(unsigned int *)(self + 0xeb4) &= ~0x100;
-    result = func_0204706c((unsigned short *)(sub + 0xc), 0, (int)func_02032a34, (int)self);
-    *(unsigned int *)(self + 0xeb4) |= 1;
+    }
+    DwcData_SetSendCallback((int)func_02032d2c);
+    DwcData_SetPingCallback((int)func_02032c44);
+    session->flags &= ~SESSION_FRIENDS_CHANGED;
+    result = Dwc_StartLogin(player->playerName, 0, Wifi_HandleLoginResult, (int)session);
+    session->flags |= SESSION_UPDATE_ENABLED;
     return result;
 }
-
-

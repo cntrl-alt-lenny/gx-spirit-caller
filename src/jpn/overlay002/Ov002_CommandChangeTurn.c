@@ -3,7 +3,7 @@
 extern struct {
     char _pad0[4];
     int localPlayer;
-} data_ov002_022cd65c;
+} gOv002_DuelInfo;
 
 extern void Ov002_SetDuelRecord(int id, int value);
 extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
@@ -17,7 +17,7 @@ void Ov002_CommandChangeTurn(void) {
     DUEL.turnStep = 0;
     DUEL.stepState = 0;
     DUEL.phase = 7;
-    localPlayer = data_ov002_022cd65c.localPlayer;
+    localPlayer = gOv002_DuelInfo.localPlayer;
     Ov002_SetDuelRecord(0x38, DUEL.players[localPlayer & 1].lifePoints <
                                       DUEL.players[(localPlayer ^ 1) & 1].lifePoints);
     Ov002_StartScreenCommand(5, 1 - outgoingPlayer, 0, 0);

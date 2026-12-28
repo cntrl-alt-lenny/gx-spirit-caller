@@ -15,9 +15,9 @@ typedef struct {
     int f4;
 } Out;
 
-extern void func_0208f38c(void);
-extern void func_0208f284(void);
-extern void func_0208f1c4(void);
+extern void Vram_EndSpritePaletteLoad(void);
+extern void Vram_BeginSubSpritePaletteLoad(void);
+extern void Vram_EndSubSpritePaletteLoad(void);
 extern void NNS_G2dSetImagePaletteLocation(Out *out, int mode, int a);
 
 void NNS_G2dLoadPalette(Hdr *h, int offset, int mode, Out *out) {
@@ -30,16 +30,16 @@ void NNS_G2dLoadPalette(Hdr *h, int offset, int mode, Out *out) {
         if (h->f4 != 0) {
             GX_BeginLoadOBJExtPltt();
             GX_LoadOBJExtPltt(p, offset, n);
-            func_0208f38c();
+            Vram_EndSpritePaletteLoad();
         } else {
             GX_LoadOBJPltt(p, offset, n);
         }
         break;
     case 2:
         if (h->f4 != 0) {
-            func_0208f284();
+            Vram_BeginSubSpritePaletteLoad();
             GXS_LoadOBJExtPltt(p, offset, n);
-            func_0208f1c4();
+            Vram_EndSubSpritePaletteLoad();
         } else {
             GXS_LoadOBJPltt(p, offset, n);
         }

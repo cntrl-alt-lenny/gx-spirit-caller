@@ -1,6 +1,6 @@
 #include "game/save_io.h"
 
-extern unsigned int data_02105bb0[];
+extern unsigned int gSave_Recipes[];
 extern int Save_ReadRecipe(int slot, void *recipe);
 
 void Save_FindRecipes(void) {
@@ -8,7 +8,7 @@ void Save_FindRecipes(void) {
     int i;
     char recipe[0x124];
 
-    available = data_02105bb0;
+    available = gSave_Recipes;
     i = 0;
     available[1] = 0;
     available[0] = 0;

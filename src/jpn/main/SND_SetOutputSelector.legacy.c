@@ -1,5 +1,8 @@
 #include <nitro/snd.h>
 
-void SND_SetOutputSelector(int a0, int a1, int a2, int a3) {
-    PushCommand_impl(25, a0, a1, a2, a3);
+/* Picks what the two speakers get; the last two flags keep channels 1 and 3 out of the mix. That
+ * the first of them is channel 1's is a guess: the calls set and clear both together. */
+void SND_SetOutputSelector(int leftSource, int rightSource, int channel1NotMixed,
+    int channel3NotMixed) {
+    PushCommand_impl(25, leftSource, rightSource, channel1NotMixed, channel3NotMixed);
 }

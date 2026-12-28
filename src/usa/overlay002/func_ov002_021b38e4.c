@@ -2,7 +2,7 @@
 
 extern int Card_IsUnion(int id);
 
-u16 func_ov002_021b38e4(int player, int slot, int requireActive) {
+u16 Ov002_FindAttachedUnion(int player, int slot, int requireActive) {
     u16 index = SLOT(player, slot).chain;
 
     if (index != 0) {

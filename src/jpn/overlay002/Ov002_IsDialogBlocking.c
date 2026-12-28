@@ -1,4 +1,4 @@
-#include "game/ov002_dialog.h"
+#include "../game/ov002_dialog.h"
 
 int Ov002_IsDialogBlocking(Ov002Dialog *dialog) {
     switch (dialog->mode) {

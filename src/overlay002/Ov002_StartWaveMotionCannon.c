@@ -1,17 +1,11 @@
-typedef struct {
-    char pad0[2];
-    unsigned short bit0 : 1;
-    unsigned short field1_5 : 5;
-    unsigned short pad6 : 10;
-    char pad2[6];
-    unsigned short fielda;
-} S021f81cc;
+#include "game/ov002_chain.h"
 
-extern unsigned short Ov002_GetSlotCounterBelowLimit(int player, int idx);
-extern int Ov002_SendSlotWithoutSourceId(S021f81cc *, int, int);
+extern int Ov002_GetSlotCounterBelowLimit(int player, int slot);
+extern int Ov002_SendSlotWithoutSourceId(Ov002Effect *effect, int player, int slot);
 
-int Ov002_StartWaveMotionCannon(S021f81cc *p) {
-    p->fielda = Ov002_GetSlotCounterBelowLimit(p->bit0, p->field1_5);
-    Ov002_SendSlotWithoutSourceId(p, p->bit0, p->field1_5);
+/* targets[1] keeps the counter of the slot, read before the card leaves. */
+int Ov002_StartWaveMotionCannon(Ov002Effect *effect) {
+    effect->targets[1] = Ov002_GetSlotCounterBelowLimit(effect->player, effect->slot);
+    Ov002_SendSlotWithoutSourceId(effect, effect->player, effect->slot);
     return 1;
 }

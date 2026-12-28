@@ -1,9 +1,9 @@
 #include "../game/ov002_effect_steps.h"
 
 extern int Ov002_CountInGrave(int side, unsigned int id);
-extern void Ov002_SendDeckTopToGrave(int, int, int);
+extern void Ov002_SendDeckTopToGrave(int a, int b, int c);
 
-int Ov002_ResolveMillOpponentDeck(Ov002Effect *effect, int unusedPrevious) {
+int Ov002_ResolveMillOpponentDeck(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     int r = 1;
 
     switch (effect->id) {

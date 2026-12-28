@@ -1,16 +1,16 @@
-extern char data_ov002_022cf170[];
-extern char data_ov002_022cf174[];
+#include "game/ov002_field.h"
 
-int Ov002_TakeNextCardIndex(int bit0) {
-    int idx = (bit0 & 1) * 0x868;
-    int old = *(int *)(data_ov002_022cf170 + idx);
-    unsigned int inc = old + 1;
+/* Returns the player's next card number and counts on. Before OV002_COPY_COUNT / 2 it goes back
+ * to lastIndex + 2, above the starting cards, without checking that the number is unused. */
+int Ov002_TakeNextCardIndex(int player) {
+    int index = DUEL.players[player & 1].nextIndex;
+    unsigned int next = index + 1;
 
-    *(int *)(data_ov002_022cf170 + idx) = inc;
-    if (inc < 0x80) {
-        return old;
+    DUEL.players[player & 1].nextIndex = next;
+    if (next < OV002_COPY_COUNT / 2) {
+        return index;
     }
 
-    *(int *)(data_ov002_022cf170 + idx) = *(int *)(data_ov002_022cf174 + idx) + 2;
-    return old;
+    DUEL.players[player & 1].nextIndex = DUEL.players[player & 1].lastIndex + 2;
+    return index;
 }

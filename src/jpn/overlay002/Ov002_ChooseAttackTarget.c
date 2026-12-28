@@ -17,20 +17,21 @@ extern int Ov002_CountEnabledSlotLinksById(int player, int slot, int sourceId);
 extern int Ov002_CountFaceUpMonstersLinkedToId(int player, int sourceId);
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_IsCardActiveAt(int player, int slot, int id);
+extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountFaceUpCards(int);
-extern int Ov002_CanAttackMonster(int player, int slot, int other, int target, int mode);
-extern int Ov002_CountAttackTargets(int, int);
-extern int func_ov002_021c023c(int player, int slot);
-extern int func_ov002_021c026c(int player, int slot, int mode);
-extern int Ov002_IsUnaffectedBySpell(int, int, int);
+extern int Ov002_CountFaceUpCards(int arg0);
+extern int Ov002_CanAttackMonster(int player, int slot, int targetPlayer, int targetSlot,
+        int checkRestrictions);
+extern int Ov002_CountAttackTargets(int a, int b);
+extern int Ov002_CanAttackDirectlyWithoutBlockers(int player, int slot);
+extern int Ov002_GetDirectAttackEffectMode(int player, int slot, int includeOwn);
+extern int Ov002_IsUnaffectedBySpell(int a, int b, int c);
 extern void Ov002_QueueCommand(u16 command, u16 first, u16 second, u16 third);
 extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
 extern void Ov002_QueueShowActiveCardEffects(int player, int cardId);
 extern void Ov002_AddPlayerEffect(int player, int effect, int first, int second);
-extern void func_ov002_02259204(int filter);
+extern void func_ov002_02259204(Ov002AiFilter filter);
 extern void Ov002_StartKind9CardSelection(int filter);
 extern int Ov002_CanFinishAttacking(int player);
 extern int Ov002_CanDeclineAttackReplay(int player, int slot);
@@ -57,7 +58,7 @@ int Ov002_ChooseAttackTarget(int player) {
         if (BATTLE.replay) {
             if (Ov002_CanDeclineAttackReplay(player, BATTLE.slot) == 0) {
                 DUEL.dialogResult = 1;
-            } else if (data_ov002_022cd664[player] == COMPUTER) {
+            } else if (gOv002_PlayerTypes[player] == COMPUTER) {
                 DUEL.dialogResult = Ov002_AiChooseAttackTarget(player, BATTLE.slot, 0, 0);
             } else {
                 Ov002_AskYesNo(MSG_REPLAY);
@@ -72,7 +73,7 @@ int Ov002_ChooseAttackTarget(int player) {
             Ov002_CancelAttackSelection(player, BATTLE.slot);
             return 0;
         }
-        if (func_ov002_021c023c(player, BATTLE.slot) != 0) {
+        if (Ov002_CanAttackDirectlyWithoutBlockers(player, BATTLE.slot) != 0) {
             BATTLE.direct = 1;
             DUEL.battleStepState = DECLARE_ATTACK;
             return 0;
@@ -105,7 +106,7 @@ int Ov002_ChooseAttackTarget(int player) {
             DUEL.battleStepState = CHOOSE_MONSTER;
             return 0;
         }
-        switch (func_ov002_021c026c(player, BATTLE.slot, 1)) {
+        switch (Ov002_GetDirectAttackEffectMode(player, BATTLE.slot, 1)) {
         case 2:
             BATTLE.direct = 1;
             DUEL.battleStepState = DECLARE_ATTACK;
@@ -141,7 +142,7 @@ int Ov002_ChooseAttackTarget(int player) {
                 DUEL.battleStepState = DECLARE_ATTACK;
                 return 0;
             }
-            if (data_ov002_022cd664[player] == COMPUTER) {
+            if (gOv002_PlayerTypes[player] == COMPUTER) {
                 DUEL.dialogResult = 1;
             } else {
                 Ov002_AskYesNo(MSG_DIRECT_ATTACK);
@@ -186,15 +187,15 @@ int Ov002_ChooseAttackTarget(int player) {
                 return 0;
             }
         }
-        if (data_ov002_022cd664[player] == COMPUTER) {
+        if (gOv002_PlayerTypes[player] == COMPUTER) {
             if (BATTLE.replay) {
                 canCancel = Ov002_CanDeclineAttackReplay(player, BATTLE.slot);
             } else {
                 canCancel = Ov002_CanFinishAttacking(player);
             }
             if (Ov002_AiChooseAttackTarget(player, BATTLE.slot, 1, canCancel == 0) != 0) {
-                BATTLE.direct = data_ov002_022cd444.direct;
-                BATTLE.otherSlot = data_ov002_022cd444.targetSlot;
+                BATTLE.direct = gOv002_AiState.direct;
+                BATTLE.otherSlot = gOv002_AiState.targetSlot;
                 DUEL.battleStepState = DECLARE_ATTACK;
                 return 0;
             }
@@ -209,10 +210,10 @@ int Ov002_ChooseAttackTarget(int player) {
             }
         }
         if (BATTLE.replay && Ov002_CanDeclineAttackReplay(player, BATTLE.slot) == 0 &&
-                func_ov002_021c026c(player, BATTLE.slot, 1) != 1) {
+                Ov002_GetDirectAttackEffectMode(player, BATTLE.slot, 1) != 1) {
             Ov002_StartKind9CardSelection((int)Ov002_FilterAttackTarget);
         } else {
-            func_ov002_02259204((int)Ov002_FilterAttackTarget);
+            func_ov002_02259204(Ov002_FilterAttackTarget);
         }
         DUEL.battleStepState++;
         return 0;
@@ -241,9 +242,9 @@ int Ov002_ChooseAttackTarget(int player) {
                     (u16)BATTLE.slot, 1, 0);
             BATTLE.otherSlot = DIRECT_SLOT;
             cardId = Ov002_GetSlotCardId(player, BATTLE.slot);
-            if ((cardId == 0x1a41 || cardId == CYBERDARK_EDGE) && func_ov002_021c023c(player,
-                    BATTLE.slot) == 0 && func_ov002_021c026c(player, BATTLE.slot, 1) != 0 &&
-                    func_ov002_021c026c(player, BATTLE.slot, 0) == 0) {
+            if ((cardId == 0x1a41 || cardId == CYBERDARK_EDGE) && Ov002_CanAttackDirectlyWithoutBlockers(player,
+                    BATTLE.slot) == 0 && Ov002_GetDirectAttackEffectMode(player, BATTLE.slot, 1) != 0 &&
+                    Ov002_GetDirectAttackEffectMode(player, BATTLE.slot, 0) == 0) {
                 Ov002_AddPlayerEffect(player, (u16)Ov002_GetSlotCardId(player, BATTLE.slot), 4, 0);
             }
             return 1;

@@ -3,7 +3,7 @@
 
 extern int Ov002_CanStillEnterBattlePhase(int player);
 extern int Ov002_CanFinishAttacking(int player);
-extern int Ov002_AiChooseAttacker(int player, void *mandatory);
+extern int Ov002_AiChooseAttacker(int player, int mandatory);
 extern int Ov002_AiTryBattleCards(int player, int willAttack);
 extern void Ov002_RecordEvent(int event, unsigned int details);
 extern int Ov002_RunBattleStep(int a);

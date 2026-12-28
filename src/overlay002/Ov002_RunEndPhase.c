@@ -2,30 +2,31 @@
 #include "game/ov002_effects.h"
 #include "game/ov002_chain.h"
 
-extern int (*data_ov002_022c841c[])(int);
-extern int (*data_ov002_022c8390[])(int);
-extern int (*data_ov002_022c8354[])(int);
+extern int (*gOv002_EndPhaseSteps[])(int);
+extern int (*gOv002_EndPhaseRepeatedHandlers[])(int);
+extern int (*gOv002_EndPhaseStep20Handlers[])(int);
 extern int Ov002_CheckLastTurnLoneSide(int player);
-extern void Ov002_QueueCommand(u16 command, u16, u16, u16);
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov002_RecordEvent(int event, u32 details);
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CanIncreaseSlotCounter(int, int);
-extern void func_ov002_021d9144(int, int, int);
+extern int Ov002_CanIncreaseSlotCounter(int arg0, int arg1);
+extern void Ov002_QueueIncrementOrResetSlotCounter(int player, int slot, int increment);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
 extern char *Card_GetName(int id);
-extern void Ov002_FormatText(char *destination, const char *format, const char *replacement);
+extern void Ov002_FormatText(char *destination, int format, const char *replacement);
 extern int Ov002_AskYesNo(int text);
 extern void Ov002_RequestDiscard(int player, int count, int monstersOnly, int opposingEffect);
-extern int Ov002_DestroySlotByCardId(int, int, int, int);
+extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 extern int Ov002_GetEquippedSlot(int player, int slot);
-extern int Ov002_CountCounters1A90(int, int);
-extern int Ov002_IsUnaffectedByTrap(int, int, int);
-extern void Ov002_QueueChangeCountersByEffect(int, int, int, int);
-extern int Ov002_GetSlotCounterBelowLimit(int player, int idx);
-extern int func_02030ea4(int id);
-extern int Ov002_CanOpposingCardDestroySlot(int, int, u16, int, int);
-extern int func_ov002_021de940(int, int slot, int, u16 val);
-extern int Ov002_GetLowestSteelScorpionValue(int, int);
+extern int Ov002_CountCounters1A90(int a, int b);
+extern int Ov002_IsUnaffectedByTrap(int a, int b, int c);
+extern void Ov002_QueueChangeCountersByEffect(int player, int slot, int amount, int effectId);
+extern int Ov002_GetSlotCounterBelowLimit(int player, int slot);
+extern int Card_GetSlotCounterLimit(int id);
+extern int Ov002_CanOpposingCardDestroySlot(int player, int slot, int cardId, int sourceSlot,
+        int check);
+extern int Ov002_ReturnSlotToHandByCardId(int p, int slot, int q, u16 val);
+extern int Ov002_GetLowestSteelScorpionValue(int player, int slot);
 
 int Ov002_RunEndPhase(void) {
     int player = DUEL.turnPlayer;
@@ -71,7 +72,7 @@ int Ov002_RunEndPhase(void) {
                     if (DUEL.scanIndex >= FIRST_BACK_ROW &&
                             !((SLOT(player, slot).flags >> 6) & 1) &&
                             Ov002_CanIncreaseSlotCounter(player, slot) != 0) {
-                        func_ov002_021d9144(player, slot, 1);
+                        Ov002_QueueIncrementOrResetSlotCounter(player, slot, 1);
                         DUEL.scanIndex++;
                         return 0;
                     }
@@ -89,8 +90,7 @@ int Ov002_RunEndPhase(void) {
                                 if (PLAYER_TYPE[player] == COMPUTER_PLAYER) {
                                     DUEL.dialogResult = 1;
                                 } else {
-                                    Ov002_FormatText(prompt, (const char *)0xee,
-                                            Card_GetName(id));
+                                    Ov002_FormatText(prompt, 0xee, Card_GetName(id));
                                     Ov002_AskYesNo((int)prompt);
                                 }
                             } else {
@@ -141,10 +141,10 @@ int Ov002_RunEndPhase(void) {
                 int id = SLOT((1 - player), slot).card.id;
                 if (id == SWORDS_OF_REVEALING_LIGHT || id == NIGHTMARE_S_STEELCAGE ||
                         id == BIG_EVOLUTION_PILL) {
-                    func_ov002_021d9144((1 - player), slot, 1);
+                    Ov002_QueueIncrementOrResetSlotCounter((1 - player), slot, 1);
                     if (!skipTurn) {
                         int counter = Ov002_GetSlotCounterBelowLimit((1 - player), slot);
-                        if (counter + 1 == func_02030ea4(id)) {
+                        if (counter + 1 == Card_GetSlotCounterLimit(id)) {
                             Ov002_DestroySlotByCardId((1 - player), slot, 0, 0);
                         }
                     }
@@ -168,7 +168,7 @@ int Ov002_RunEndPhase(void) {
                     targetPlayer = (unsigned char)target;
                     targetSlot = (unsigned char)(target >> 8);
                     if (targetPlayer == player) {
-                        func_ov002_021d9144(other, slot, 1);
+                        Ov002_QueueIncrementOrResetSlotCounter(other, slot, 1);
                         if (!skipTurn && !((SLOT(other, slot).flags >> 6) & 1) &&
                                 Ov002_GetSlotCounterBelowLimit(other, slot) + 1 == 2) {
                             int result = 0;
@@ -181,7 +181,7 @@ int Ov002_RunEndPhase(void) {
                             }
                             SLOT(other, slot).card.id = EKIBYO_DRAKMORD;
                             if (result) {
-                                func_ov002_021de940(other, slot, 0, 0);
+                                Ov002_ReturnSlotToHandByCardId(other, slot, 0, 0);
                             }
                         }
                     }
@@ -224,7 +224,7 @@ int Ov002_RunEndPhase(void) {
     case 11:
         /* Resume this table at the handler that yielded. */
         while (DUEL.phaseSubstep < 42) {
-            if (data_ov002_022c841c[DUEL.phaseSubstep](player) == 0) {
+            if (gOv002_EndPhaseSteps[DUEL.phaseSubstep](player) == 0) {
                 return 0;
             }
             DUEL.scanIndex = 0;
@@ -240,7 +240,7 @@ int Ov002_RunEndPhase(void) {
             u32 handler;
             DUEL.scanIndex = 0;
             for (handler = 0; handler < 35; handler++) {
-                if (data_ov002_022c8390[handler](player) == 0) {
+                if (gOv002_EndPhaseRepeatedHandlers[handler](player) == 0) {
                     return 0;
                 }
                 DUEL.scanIndex = 0;
@@ -252,7 +252,7 @@ int Ov002_RunEndPhase(void) {
         return 0;
     case 20:
         while (DUEL.phaseSubstep < 5) {
-            if (data_ov002_022c8354[DUEL.phaseSubstep](player) == 0) {
+            if (gOv002_EndPhaseStep20Handlers[DUEL.phaseSubstep](player) == 0) {
                 return 0;
             }
             DUEL.scanIndex = 0;

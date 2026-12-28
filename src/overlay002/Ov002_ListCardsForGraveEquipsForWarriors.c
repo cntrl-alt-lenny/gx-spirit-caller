@@ -23,7 +23,7 @@ void Ov002_ListCardsForGraveEquipsForWarriors(int player, int unused1, int unuse
  m.owner = player;
  m.slot = 11;
  m.mode = 0;
- pl = &data_ov002_022cf16c.players[player & 1];
+ pl = &gOv002_Duel.players[player & 1];
  for (i = 0; i <= 4; i++) {
   if (pl->slots[i].card.id && pl->slots[i].active && Ov002_GetSlotType(player, i) == 0xf) {
    any = 1;
@@ -34,7 +34,7 @@ void Ov002_ListCardsForGraveEquipsForWarriors(int player, int unused1, int unuse
  }
  if (!any) return;
  i = 0;
- if (i < data_ov002_022cf16c.players[player & 1].graveCount) {
+ if (i < gOv002_Duel.players[player & 1].graveCount) {
  do {
   Ov002CardWord *c = &pl->grave[i];
   int id = c->id;
@@ -49,6 +49,6 @@ void Ov002_ListCardsForGraveEquipsForWarriors(int player, int unused1, int unuse
    }
   }
   i++;
- } while (i < data_ov002_022cf16c.players[player & 1].graveCount);
+ } while (i < gOv002_Duel.players[player & 1].graveCount);
  }
 }
