@@ -181,6 +181,10 @@ src/overlay021/gOv021_CreditsSteps.c:
     complete
     .data start:0x021abea0 end:0x021abeb8
 
+src/overlay021/data/ov021_rollText.c:
+    complete
+    .data start:0x021abeb8 end:0x021ac874
+
 src/overlay021/gOv021_RollPictures.c:
     complete
     .data start:0x021ac874 end:0x021ac8a0
@@ -224,6 +228,10 @@ src/overlay021/gOv021_RollTextsJapanese.c:
 src/overlay021/gOv021_RollLines.c:
     complete
     .data start:0x021acb20 end:0x021ace14
+
+src/overlay021/data/ov021_formats.c:
+    complete
+    .data start:0x021ace58 end:0x021ace80
 
 src/overlay021/gOv021_Credits.c:
     complete

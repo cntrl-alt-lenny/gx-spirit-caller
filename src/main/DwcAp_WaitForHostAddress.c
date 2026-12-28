@@ -5,8 +5,7 @@ extern unsigned int SOC_GetHostID(void);
 extern void DwcAp_ApplyDnsServers(DwcApWork *work);
 extern unsigned long long _ll_udiv(unsigned long long a, unsigned long long b);
 
-/* State 12: waits for an address of our own. Returns 13 to check the connection (15, no check,
- * when unkB is 1), 12 while waiting, and 11 after 10 seconds, marking the found network. */
+/* Allow ten seconds for an address. Setting 1 skips the subsequent connection check. */
 int DwcAp_WaitForHostAddress(DwcApWork *work) {
     if (SOC_GetHostID()) {
         DwcAp_ApplyDnsServers(work);

@@ -1,7 +1,7 @@
 #include "game/ov002_chain.h"
 
 extern int Ov002_GetSlotCounterBelowLimit(int player, int slot);
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CanSpecialSummon(int player);
 extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId); /* whether the player may summon the card */
 extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
 extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);

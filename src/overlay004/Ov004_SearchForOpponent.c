@@ -1,13 +1,12 @@
 #include "ov004_wifi_task.h"
 
-extern const char *gOv004_WorldTypes[];     /* the number of SharedState.version as a text */
 /* The names of the keys, */
 extern char gOv004_KeyGameLevel[];
-extern const char gOv004_KeyGameType[], gOv004_KeyWorldType[];
-extern const char gOv004_KeyLimitOff[], gOv004_KeyAllWorld[];
+extern char gOv004_KeyGameType[], gOv004_KeyWorldType[];
+extern char gOv004_KeyLimitOff[], gOv004_KeyAllWorld[];
 /* and the parts of the filter: "game_type = '%d'" and what follows it. */
-extern const char gOv004_FilterGameType[], gOv004_FilterWorldType[], gOv004_FilterMyWorld[];
-extern const char gOv004_FilterAllWorld[], gOv004_FilterLimitOff[];
+extern char gOv004_FilterGameType[], gOv004_FilterWorldType[], gOv004_FilterMyWorld[];
+extern char gOv004_FilterAllWorld[], gOv004_FilterLimitOff[];
 #define FIRST_DUEL_TYPE 1000
 
 static inline int GetLevelKey(int isAnyLevel, int level) {

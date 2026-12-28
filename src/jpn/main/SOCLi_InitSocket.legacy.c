@@ -1,7 +1,6 @@
 #include <game/sockets.h>
 
-/* Lays out the pipes and buffers behind the socket, in the block of SOCLi_GetSizeSocket bytes, and
- * starts the pipes' threads. Returns the end of the block. */
+/* Lay out private pipes in the socket allocation. A socket without send space shares a pipe. */
 char *SOCLi_InitSocket(Socket *socket, SocketSettings *settings) {
     char *cursor = (char *)(socket + 1);
     RecvPipe *recvPipe;
@@ -11,14 +10,14 @@ char *SOCLi_InitSocket(Socket *socket, SocketSettings *settings) {
     socket->blocking = settings->blocking;
     if (settings->recvBufferSize) {
         socket->recvPipe = (RecvPipe *)cursor;
-        ((RecvPipe *)cursor)->consumeLimit = settings->consumeLimit;
         recvPipe = (RecvPipe *)cursor;
+        recvPipe->consumeLimit = settings->consumeLimit;
         cursor = SOCLi_InitCommandPipe(cursor + sizeof(RecvPipe), (CommandPipe *)cursor,
                                        &settings->recv);
         cursor = SOCLi_InitSocketBuffer(cursor, &socket->cps.recvBuffer,
-                                                settings->recvBufferSize);
+            settings->recvBufferSize);
         cursor = SOCLi_InitSocketBuffer(cursor, &socket->cps.unk50,
-                                                settings->unk08);
+            settings->unk08);
         recvPipe->datagramBytesLimit = settings->datagramBytesLimit;
         recvPipe->readers.head = recvPipe->readers.tail = 0;
     }
@@ -26,16 +25,16 @@ char *SOCLi_InitSocket(Socket *socket, SocketSettings *settings) {
         socket->sendPipe = gSoclStartupSocket->sendPipe;
     } else {
         socket->sendPipe = (SendPipe *)cursor;
-        ((SendPipe *)cursor)->socket = socket;
         sendPipe = (SendPipe *)cursor;
+        sendPipe->socket = socket;
         cursor = SOCLi_InitCommandPipe(cursor + sizeof(SendPipe), (CommandPipe *)cursor,
                                        &settings->send);
         cursor = SOCLi_InitSocketBuffer(cursor, &socket->cps.sendBuffer,
-                                                settings->sendBufferSize);
+            settings->sendBufferSize);
         cursor = SOCLi_InitSocketBuffer(cursor, &socket->cps.writeBuffer,
-                                                settings->writeBufferSize);
+            settings->writeBufferSize);
         cursor = SOCLi_InitSocketBuffer(cursor, &sendPipe->ring,
-                                                settings->ringSize);
+            settings->ringSize);
         sendPipe->writers.head = sendPipe->writers.tail = 0;
     }
     return cursor;

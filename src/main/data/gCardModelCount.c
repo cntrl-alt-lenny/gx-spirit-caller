@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "game/card_monster.h"
 
-int gCardModelCount = 0x266;
+u32 gCardModelCount = 614;

@@ -9,11 +9,12 @@ extern void Ov002_AskForCardPosition(int text, unsigned int copy, unsigned int f
 extern u32 Ov002_FindCard(u32 copy);
 extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern int Ov002_IsSlotFaceUpWithoutFlags1Or2(int player, int slot);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *ctx);
-extern int Ov002_GetSlotBaseAttack(int a, int b);
+extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
+extern int Ov002_GetSlotBaseAttack(int player, int slot);
 extern int Ov002_SlotHasAttribute(int a, int b, int bit);
 extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
+        int kindAndParameter,
         unsigned short value);
 extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
 extern void Ov002_QueueChangeUncappedCounters(int a, int b, int c);

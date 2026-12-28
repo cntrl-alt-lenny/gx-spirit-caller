@@ -4,16 +4,16 @@
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetAttribute(int id);
 extern int Card_IsPhantomBeast(int card);
-extern int Card_GetCardNeededForSummon(int x);
+extern int Card_GetCardNeededForSummon(int cardId);
 extern int Ov002_GetSlotLinkKind(int player, int slot, int sourcePlayer, int sourceSlot);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_IsZoneUsable(int player, int slot);
-extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CountFreeMonsterZones(int player);
 extern int Ov002_CanTributeForSummon(int player, int slotPlayer, int slot);
 extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
-extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_GetSlotAttack(int player, int slot);
 extern int Ov002_GetSlotType(int player, int slot);
-extern int Ov002_SlotHasAttribute(int a, int b, int bit);
+extern int Ov002_SlotHasAttribute(int player, int slot, int bit);
 
 /* Selection filter for the next tribute of the pending summon. */
 int Ov002_FilterSummonTribute(int player, int area, int index) {

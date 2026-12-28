@@ -1,3 +1,5 @@
+#include "game/language_paths.h"
+
 /* Loader of overlays and files. Its state is defined here, because the original loads the address
  * twice in three functions. mwccarm 2.0 does that only in the file that defines the variable. */
 #include <nitro/fs.h>
@@ -7,33 +9,17 @@
 #include <runtime/string.h>
 
 #include "game/scene.h"
+#include "game/overlay_table.h"
 
 MemoryState gMemoryState = {0};
 
-/* An entry of the overlay table. */
-typedef struct {
-    int id, disableDma;
-} OverlayInfo;
-typedef struct {
-    int disableDma, pad4;
-} OverlayDma;
 #include "game/fs_file.h"
 typedef FsFile File;
-/* In a path the marker stands for the letter of a language. */
-typedef struct {
-    char *marker;                       /* "#" */
-    char *japanese;                     /* "j" */
-    char *english;                      /* "e", tried when a file has no other version */
-} LanguagePaths;
 
 #define IRQ_IPC_RECEIVE 0x40000         /* the interrupt of the FIFO from the other processor */
 /* A compressed file starts with a word whose upper 24 bits are the unpacked size. */
 #define UNPACKED_SIZE(header) ((unsigned)(header) >> 8)
 
-extern LanguagePaths gLanguagePathMarker;
-extern char *gLanguagePathLetters[6];          /* the letters, by gSave.language */
-extern OverlayInfo gOverlayTable_Id[];
-extern OverlayDma gOverlayTable_DisableDma[];      /* the same table from its second word */
 extern char gLzPathMarker[];            /* ".LZ", in the name of a compressed file */
 extern void *NNS_FndCreateExpHeapEx(void *address, unsigned int len, unsigned short flags);
 extern void *OS_AllocFromArenaLo(unsigned int idx, unsigned int size,
@@ -42,7 +28,7 @@ extern unsigned int OS_GetArenaLo(unsigned int idx);
 extern unsigned int OS_GetArenaHi(unsigned int idx);
 extern int FS_TryLoadTable(void *buffer, int size);
 extern int FS_UnloadOverlay(int target, int id);
-extern int FS_SetDefaultDMA(int channel);
+extern int FS_SetDefaultDMA(int newval);
 extern int File_Read(struct FsFile *file, void *dst, int length);
 extern int Overlay_LoadAndStart(int id);
 struct FndHeapHead;
@@ -74,12 +60,12 @@ void Memory_Init(void) {
 
 /* Loads the overlay of a table entry and starts it. */
 int Overlay_Load(int index) {
-    if (gOverlayTable_DisableDma[index].disableDma == 1) {
+    if (*(int *)((char *)&gOverlayTable_DisableDma + index * sizeof(OverlayInfo)) == 1) {
         FS_SetDefaultDMA(-1);
     } else {
         FS_SetDefaultDMA(2);
     }
-    return Overlay_LoadAndStart(gOverlayTable_Id[index].id);
+    return Overlay_LoadAndStart(OVERLAY_TABLE[index].id);
 }
 
 /* Replaces the loaded overlays by the requested ones. */
@@ -108,9 +94,9 @@ void Overlay_LoadRequested(void) {
         return;
     }
     memory->loaded = 1;
-    memory->loadedId = gOverlayTable_Id[first].id;
+    memory->loadedId = OVERLAY_TABLE[first].id;
     if (second != -1) {
-        memory->secondId = gOverlayTable_Id[second].id;
+        memory->secondId = OVERLAY_TABLE[second].id;
     } else {
         memory->secondId = -1;
     }
@@ -133,7 +119,7 @@ int File_Exists(const char *path) {
 /* Opens the file in the player's language, or in English if there is none. name takes the
  * changed path. Returns the path of the opened file, or null. */
 const char *File_OpenForLanguage(File *file, const char *path, char *name) {
-    int markerAt = String_Find(path, gLanguagePathMarker.marker);
+    int markerAt = String_Find(path, gLanguagePathMarker);
     int result;
 
     if (markerAt != -1) {
@@ -144,7 +130,8 @@ const char *File_OpenForLanguage(File *file, const char *path, char *name) {
     FS_InitFile(file);
     result = FS_OpenFile(file, path);
     if (result == 0 && markerAt != -1) {
-        name[markerAt] = *gLanguagePathMarker.english;
+        /* The original reaches the English letter from the preceding marker label. */
+        name[markerAt] = *(&gLanguagePathMarker)[2];
         result = FS_OpenFile(file, path);
     }
     if (result == 0) {

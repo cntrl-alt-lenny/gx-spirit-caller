@@ -7,7 +7,7 @@
 #define TWIN_SWORDS_OF_FLASHING_LIGHT_TRYCE 0x1661
 
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_IsFieldSpell(int id);
+extern int Ov002_IsFieldSpell(int cardId);
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_CountMonsters(int player);
 extern int Ov002_SlotHasEffectKind(int player, int slot, int effectId, int kind);

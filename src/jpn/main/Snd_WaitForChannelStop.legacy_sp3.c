@@ -1,20 +1,19 @@
 #include <nitro/snd.h>
 
+#include "game/sound_handle.h"
+
 typedef struct Obj {
-    int f0;
-    int pad4;
-    int f8;
-    int fc;
-    int f10;
+    WaveChannel wave;
+    int commandFinished;
+    int tag;
 } Obj;
 
 extern int SND_GetChannelStatus(void);
 
-void Snd_WaitForChannelStop(Obj *o)
-{
-    if (o->f8 == 0) {
+void Snd_WaitForChannelStop(Obj *handle) {
+    if (handle->wave.active == 0) {
         int tag;
-        if (!((1 << o->f0) & SND_GetChannelStatus())) {
+        if (!((1 << handle->wave.channel) & SND_GetChannelStatus())) {
             return;
         }
         tag = SND_GetCurrentCommandTag();
@@ -22,9 +21,9 @@ void Snd_WaitForChannelStop(Obj *o)
         SND_WaitForCommandProc(tag);
         return;
     }
-    if (o->fc == 0) {
-        SND_WaitForCommandProc(o->f10);
-        o->fc = 1;
+    if (handle->commandFinished == 0) {
+        SND_WaitForCommandProc(handle->tag);
+        handle->commandFinished = 1;
     }
-    while ((1 << o->f0) & SND_GetChannelStatus()) {}
+    while ((1 << handle->wave.channel) & SND_GetChannelStatus()) {}
 }

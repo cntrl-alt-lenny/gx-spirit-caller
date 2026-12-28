@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "game/data_strings.h"
 
-int gSslMasterSecretLabelCcc = 0x434343;
+char gSslMasterSecretLabelCcc[4] = "CCC";

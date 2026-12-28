@@ -1,3 +1,7 @@
+#include "game/float_constants.h"
+
+#include "game/character_tables.h"
+
 #include "game/string_source.h"
 
 typedef unsigned char u8;
@@ -20,14 +24,11 @@ typedef struct {
     char text[5];
 } String5;
 
-extern u8 gUpperCaseTable[];
-extern unsigned short gCharClasses[];
 extern const String5 gNanString; /* "NAN(" */
 extern const String9 gStrtoldInfinity; /* "INFINITY" */
 extern int gFloatInfinity; /* the bits of +infinity as a float */
-extern double gDoubleInfinity; /* nan(): the definition does not read the NaN text */
-extern double nan(const char *tag);
-extern double __dec2num(BaseTen *);
+extern double nan(const char *tag);  /* The definition ignores the NaN text. */
+extern double __dec2num(const BaseTen *decimal);
 extern double _f2d(float);
 extern float _fsub(float, float);
 #define CLASS(c,mask) (((c)<0 || (c)>=128) ? 0 : (gCharClasses[(c)] & (mask)))
@@ -419,9 +420,9 @@ double __strtold(int max, CharSource read, void *ctx, int *consumed, int *overfl
                 return 0.0;
             }
             if (!negative) {
-                return gDoubleInfinity;
+                return gDoubleInfinity.value;
             }
-            return 0.0 - gDoubleInfinity;
+            return 0.0 - gDoubleInfinity.value;
         }
         decimal.power10 = exponent;
         value = __dec2num(&decimal);
@@ -429,7 +430,7 @@ double __strtold(int max, CharSource read, void *ctx, int *consumed, int *overfl
             *overflow = 1;
         } else if (value > 0x1.fffffffffffffp1023) {
             *overflow = 1;
-            value = gDoubleInfinity;
+            value = gDoubleInfinity.value;
         }
         if (negative && (state & 0xe2c)) {
             value = 0.0 - value;

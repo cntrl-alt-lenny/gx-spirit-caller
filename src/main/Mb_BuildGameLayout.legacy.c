@@ -1,8 +1,8 @@
+#include "game/system_values.h"
+
 /* Mb_BuildGameLayout: tells a child where the parts of the program go. The sub processor's part may
  * first go to the memory from 0x022c0000 on. */
 #include "game/download_play.h"
-
-extern const int gMbSegmentKinds[MB_SEGMENT_COUNT];
 
 void Mb_BuildGameLayout(MbLayout *layout, MbImage *image) {
     int loadAddress = 0x022c0000;

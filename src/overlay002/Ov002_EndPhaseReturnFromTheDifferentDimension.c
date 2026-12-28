@@ -3,7 +3,7 @@
 #include "game/card_ids.h"
 
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_IsUnaffectedByTrap(int a, int b, int c);
+extern int Ov002_IsUnaffectedByTrap(int player, int slot, int opposingEffect);
 extern int Ov002_RemoveOwnSlotFromPlay(int a, int b, int c);
 extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
 

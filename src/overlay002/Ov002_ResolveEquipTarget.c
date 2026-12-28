@@ -1,7 +1,7 @@
 #include "game/ov002_effect_steps.h"
 
 extern unsigned int Card_GetType(int id);
-extern void Ov002_QueueEquipLink(int player, int source, int target);
+extern void Ov002_QueueEquipLink(int player, int packedSource, int packedTarget);
 extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
 extern int Ov002_CanChangeControl(int player, int slot, int cardId);
 extern void Ov002_RequestChangeControl(int player, int slot);

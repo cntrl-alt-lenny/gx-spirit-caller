@@ -2,7 +2,7 @@
 
 typedef unsigned short u16;
 extern char gOv002_Duel_DeckCount[];
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CanSpecialSummon(int player);
 int Ov002_CanActivateConscription(Ov002Effect *self) {
     unsigned int v = *(unsigned int *)(gOv002_Duel_DeckCount + ((1 - self->player) & 1) * 0x868);
     if (v == 0) return 0;

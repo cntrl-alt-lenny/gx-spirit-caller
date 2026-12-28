@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "game/data_strings.h"
 
-int gWhNewStateFormat = 0xa7325;
+char gWhNewStateFormat[4] = "%s\n";

@@ -1,3 +1,5 @@
+#include "../game/data_strings.h"
+
 /* The tutorial: the list of its texts, the chosen text, and the way between them.
  *
  * /DataRoom/tutotree.bin has the items of the list. The group of an item holds two numbers. The
@@ -106,9 +108,8 @@ typedef FsFile File;
 #define MAX_MOSAIC 15
 
 extern int gGxDmaChannel;           /* the DMA channel for video memory; -1: copy without DMA */
-extern char *gTutorialTreePath;         /* "/DataRoom/tutotree.bin" */
 
-extern char *STD_SearchString(char *text, char *pattern);
+extern char *STD_SearchString(char *text, const char *pattern);
 extern int File_Read(struct FsFile *file, void *dst, int length);     /* reads from a file */
 /* Finds out what may be in the list, and what the player has read. */
 extern void Tutorial_ListShown(u32 *shown, u32 *read);
@@ -149,7 +150,7 @@ int gOv010_HeadingOffsets[HEADINGS] = {0};
 Tutorial gOv010_Tutorial = {0};
 Sprite gOv010_TutorialSprites[128] = {0};
 
-extern char *Ov010_GetTutorialRow(int id, int *newIcon, int *branchIcon);
+extern char *Ov010_GetTutorialRow(int itemIndex, int *newIcon, int *branchIcon);
 
 /* How far the list scrolls: the part that does not fit, rounded up to whole rows. */
 int Ov010_GetTutorialScrollMax(void) {
@@ -164,14 +165,14 @@ int Ov010_GetTutorialScrollMax(void) {
     return max;
 }
 
-/* Opens or closes an item with others below it: item id, or with -1 the one in a row of the
- * screen. Returns 1 when it is open now. */
-int Ov010_ToggleTutorialBranch(int row, int id) {
+/* Toggle the branch at a tree index. For any negative itemIndex, look up the
+ * visible row's tree index. Return 1 if the branch is now open. */
+int Ov010_ToggleTutorialBranch(int row, int itemIndex) {
     Tutorial *tutorial = &gOv010_Tutorial;
-    int chosen = id;
+    int chosen = itemIndex;
     int opened;
 
-    if (id < 0) {
+    if (itemIndex < 0) {
         chosen = Ov005_GetItemInRow(tutorial->list, row);
     }
     if (Ov005_GetItemState(tutorial->tree, chosen, ITEM_OPEN) != 0) {
@@ -266,7 +267,7 @@ static inline void freePicture(TextPicture *picture) {
 
 /* Draws the name and the text of an item into a new picture, *tiles, and shows its first rows in
  * place of the list. */
-void Ov010_OpenTutorialPage(int id, char **tiles) {
+void Ov010_OpenTutorialPage(int itemIndex, char **tiles) {
     Tutorial *tutorial = &gOv010_Tutorial;
     TextPicture *picture = &gOv010_Tutorial.text;
     char *vram, *name, *text;
@@ -274,9 +275,9 @@ void Ov010_OpenTutorialPage(int id, char **tiles) {
     int x, y, bottom, size, row;
     u16 count, tile;
 
-    row = (u16)(Ov005_GetItemGroup(gOv010_Tutorial.tree, id) >> 16);
+    row = (u16)(Ov005_GetItemGroup(gOv010_Tutorial.tree, itemIndex) >> 16);
     vram = Vram_GetBankBaseCD();
-    name = Ov010_GetTutorialRow(id, 0, 0);
+    name = Ov010_GetTutorialRow(itemIndex, 0, 0);
     text = Task_PostLocked(Ov010_GetTutorialTextSize(KIND_TEXT, row), 4, 0);
     picture->width = TEXT_WIDTH;
     Ov010_ReadTutorialText(KIND_TEXT, (TextPlace *)text, row);
@@ -348,7 +349,7 @@ void Ov010_OnTutorialCardPage(int state) {
 }
 
 /* A touch of a row that is wholly on the screen: chooses it, or opens it if it is chosen. */
-void Ov010_OnTutorialTouched(int id, ScrollBarArea *row) {
+void Ov010_OnTutorialTouched(int itemIndex, ScrollBarArea *row) {
     Tutorial *tutorial = &gOv010_Tutorial;
     int rowHeight = Ov005_GetRowHeight(gOv010_Tutorial.list);
     int index = 0;
@@ -367,7 +368,7 @@ void Ov010_OnTutorialTouched(int id, ScrollBarArea *row) {
         return;
     }
     Ov010_SetCursorRow(&tutorial->cursor, index);
-    tutorial->chosen = id;
+    tutorial->chosen = itemIndex;
     PLAY_SOUND(SOUND_CURSOR);
 }
 
@@ -376,17 +377,17 @@ struct SoundEntry *Ov010_OnTutorialScrolled(void) {
     return PLAY_SOUND(SOUND_CURSOR);
 }
 
-static inline int hasBit(u32 *bits, int id) {
-    return (bits[id >> 5] & (1 << (id & 31))) ? 1 : 0;
+static inline int hasBit(u32 *bits, int itemIndex) {
+    return (bits[itemIndex >> 5] & (1 << (itemIndex & 31))) ? 1 : 0;
 }
 
 /* What the list shows for an item: its text, "NEW" until the player has read it, and an arrow when
  * there are others below it. */
-char *Ov010_GetTutorialRow(int id, int *newIcon, int *branchIcon) {
+char *Ov010_GetTutorialRow(int itemIndex, int *newIcon, int *branchIcon) {
     Tutorial *tutorial = &gOv010_Tutorial;
     char *text;
-    int heading = Ov005_GetItemValue(gOv010_Tutorial.tree, id);
-    u16 row = Ov005_GetItemGroup(gOv010_Tutorial.tree, id) >> 16;
+    int heading = Ov005_GetItemValue(gOv010_Tutorial.tree, itemIndex);
+    u16 row = Ov005_GetItemGroup(gOv010_Tutorial.tree, itemIndex) >> 16;
 
     if (heading != 0) {
         text = tutorial->headings + gOv010_HeadingOffsets[heading - FIRST_HEADING];
@@ -394,7 +395,7 @@ char *Ov010_GetTutorialRow(int id, int *newIcon, int *branchIcon) {
         text = tutorial->names + tutorial->nameOffsets[row];
     }
     if (newIcon != 0) {
-        int read = hasBit(gSave.tutorialRead, id);
+        int read = hasBit(gSave.tutorialRead, itemIndex);
 
         if (read == 0) {
             *newIcon = ICON_NEW;
@@ -403,9 +404,9 @@ char *Ov010_GetTutorialRow(int id, int *newIcon, int *branchIcon) {
         }
     }
     if (branchIcon != 0) {
-        if (Ov005_GetChildCount(tutorial->tree, id) == 0) {
+        if (Ov005_GetChildCount(tutorial->tree, itemIndex) == 0) {
             *branchIcon = NO_ICON;
-        } else if (Ov005_GetItemState(tutorial->tree, id, ITEM_OPEN) != 0) {
+        } else if (Ov005_GetItemState(tutorial->tree, itemIndex, ITEM_OPEN) != 0) {
             *branchIcon = ICON_OPEN;
         } else {
             *branchIcon = ICON_CLOSED;
@@ -482,11 +483,11 @@ int Ov010_UpdateTutorialList(Sprite **out) {
 int Ov010_ReadTutorialListKeys(void) {
     Tutorial *tutorial = &gOv010_Tutorial;
     int page = gOv010_Tutorial.page;
-    int id, row, parent, count, i;
+    int itemIndex, row, parent, count, i;
 
     if (gOv010_Tutorial.cursor.state == CURSOR_STILL && tutorial->list->direction == LIST_STILL) {
         row = tutorial->cursor.row;
-        id = Ov005_GetItemInRow(tutorial->list, row);
+        itemIndex = Ov005_GetItemInRow(tutorial->list, row);
         if (gKeys.pressed & KEY_B) {
             tutorial->flags.back = 1;
         } else if (gKeys.pressed & KEY_A) {
@@ -501,8 +502,8 @@ int Ov010_ReadTutorialListKeys(void) {
                 Ov005_ScrollTreeListDown(tutorial->list, ROW_TIME);
             }
         } else if (gKeys.repeated & KEY_RIGHT) {
-            if (Ov005_GetChildCount(tutorial->tree, id) > 0) {
-                if (!Ov005_GetItemState(tutorial->tree, id, ITEM_OPEN)) {
+            if (Ov005_GetChildCount(tutorial->tree, itemIndex) > 0) {
+                if (!Ov005_GetItemState(tutorial->tree, itemIndex, ITEM_OPEN)) {
                     Ov010_ToggleTutorialBranch(row, -1);
                 } else if (row == Ov005_GetVisibleRowCount(tutorial->list) - 1) {
                     Ov005_ScrollTreeListDown(tutorial->list, ROW_TIME);
@@ -511,11 +512,11 @@ int Ov010_ReadTutorialListKeys(void) {
                 }
             }
         } else if (gKeys.repeated & KEY_LEFT) {
-            if (Ov005_GetChildCount(tutorial->tree, id) > 0
-                && Ov005_GetItemState(tutorial->tree, id, ITEM_OPEN)) {
+            if (Ov005_GetChildCount(tutorial->tree, itemIndex) > 0
+                && Ov005_GetItemState(tutorial->tree, itemIndex, ITEM_OPEN)) {
                 Ov010_ToggleTutorialBranch(row, -1);
             } else {
-                parent = Ov005_GetItemParent(tutorial->tree, id);
+                parent = Ov005_GetItemParent(tutorial->tree, itemIndex);
                 count = Ov005_GetVisibleRowCount(tutorial->list);
                 if (parent != 0) {
                     for (i = 0; i < count; i++) {
@@ -763,7 +764,7 @@ int Ov010_InitTutorial(void) {
     int oldChannel;
     Tutorial *tutorial = &gOv010_Tutorial;
     Save *save = &gSave;
-    int id, last, i, headingsSize, namesSize;
+    int itemIndex, last, i, headingsSize, namesSize;
     u16 row;
 
     showPlanes(0);
@@ -807,18 +808,18 @@ int Ov010_InitTutorial(void) {
     tutorial->tree = &gOv005_Tree;
     area = listArea;
     Ov005_ClearTree(tutorial->tree);
-    Ov005_LoadTree(tutorial->tree, gTutorialTreePath);
+    Ov005_LoadTree(tutorial->tree, gTutorialTreePath); /* "/DataRoom/tutotree.bin" */
     Tutorial_ListShown(shown, read);
     Copy32(shown, save->tutorialShown, sizeof(shown));
     Copy32(read, save->tutorialRead, sizeof(read));
     last = 0;
-    for (id = 1; id <= Ov005_GetTreeItemCount(tutorial->tree); id++) {
-        row = Ov005_GetItemGroup(tutorial->tree, id) >> 16;
-        if (hasBit(shown, id) == 1) {
-            Ov005_SetItemState(tutorial->tree, id, ITEM_SHOWN);
+    for (itemIndex = 1; itemIndex <= Ov005_GetTreeItemCount(tutorial->tree); itemIndex++) {
+        row = Ov005_GetItemGroup(tutorial->tree, itemIndex) >> 16;
+        if (hasBit(shown, itemIndex) == 1) {
+            Ov005_SetItemState(tutorial->tree, itemIndex, ITEM_SHOWN);
         }
-        if (Ov005_GetChildCount(tutorial->tree, id) > 0) {
-            Ov005_ClearItemState(tutorial->tree, id, ITEM_OPEN);
+        if (Ov005_GetChildCount(tutorial->tree, itemIndex) > 0) {
+            Ov005_ClearItemState(tutorial->tree, itemIndex, ITEM_OPEN);
         }
         if (last < row) {
             last = row;
@@ -1023,12 +1024,12 @@ int Ov010_UpdateTutorial(void) {
         break;
     case PAGE_LIST_GOES:
         if (Ov010_BlendTutorialOut(ONE_FRAME) == 1) {
-            int id = Ov005_GetItemInRow(tutorial->list, tutorial->cursor.row);
-            int parent = Ov005_GetItemParent(tutorial->tree, id);
+            int itemIndex = Ov005_GetItemInRow(tutorial->list, tutorial->cursor.row);
+            int parent = Ov005_GetItemParent(tutorial->tree, itemIndex);
 
             tutorial->listScroll = Ov010_GetScrollValue(tutorial->bar);
             /* It is read now, and so is a heading when all it shows below it is read. */
-            gSave.tutorialRead[id >> 5] |= 1U << (id & 31);
+            gSave.tutorialRead[itemIndex >> 5] |= 1U << (itemIndex & 31);
             while (parent != 0) {
                 int child;
 
@@ -1060,15 +1061,15 @@ int Ov010_UpdateTutorial(void) {
         break;
     case PAGE_TEXT_COMES:
         if (tutorial->fade == tutorial->fadeLength) {
-            int id = Ov005_GetItemInRow(tutorial->list, tutorial->cursor.row);
-            int group = Ov005_GetItemGroup(tutorial->tree, id);
+            int itemIndex = Ov005_GetItemInRow(tutorial->list, tutorial->cursor.row);
+            int group = Ov005_GetItemGroup(tutorial->tree, itemIndex);
             BgControl control = getSubBg0Control();
 
             control.colours256 = 1;
             setSubBg0Control(control.size, control.colours256, control.screenBase,
                 control.charBase, control.highSlot);
             setSubBg0Offset(0, -LIST_TOP);
-            Ov010_OpenTutorialPage(id, &tutorial->text.tiles);
+            Ov010_OpenTutorialPage(itemIndex, &tutorial->text.tiles);
             if ((int)(u16)group >= FIRST_CARD) {
                 tutorial->flags.cardLoading = 1;
             } else {
@@ -1076,11 +1077,11 @@ int Ov010_UpdateTutorial(void) {
             }
         }
         if (tutorial->flags.cardLoading == 1) {
-            int id = Ov005_GetItemInRow(tutorial->list, tutorial->cursor.row);
+            int itemIndex = Ov005_GetItemInRow(tutorial->list, tutorial->cursor.row);
             int card;
 
-            Ov005_GetItemParent(tutorial->tree, id);
-            card = (u16)Ov005_GetItemGroup(tutorial->tree, id);
+            Ov005_GetItemParent(tutorial->tree, itemIndex);
+            card = (u16)Ov005_GetItemGroup(tutorial->tree, itemIndex);
             if (tutorial->fadeLength == tutorial->fade) {
                 Ov010_ShowCard(card);
             }
@@ -1181,9 +1182,9 @@ int Ov010_UpdateTutorial(void) {
         tutorial->flags.confirm = 0;
         if (tutorial->page == PAGE_LIST) {
             int row = tutorial->cursor.row;
-            int id = Ov005_GetItemInRow(tutorial->list, row);
+            int itemIndex = Ov005_GetItemInRow(tutorial->list, row);
 
-            if (Ov005_GetChildCount(tutorial->tree, id) == 0) {
+            if (Ov005_GetChildCount(tutorial->tree, itemIndex) == 0) {
                 startFade(PAGE_FADE);
                 tutorial->bar->disabled = 1;
                 tutorial->cursor.disabled = 1;
@@ -1226,35 +1227,35 @@ int Ov010_FadeTutorialOut(void) {
 static inline void markCompleteParts(void) {
     Tutorial *tutorial = &gOv010_Tutorial;
     Save *save = &gSave;
-    int complete, part, id, level, index;
+    int complete, part, itemIndex, level, index;
     ChildCursor walks[LEVELS];
 
     index = 0;
     level = 0;
-    id = Ov005_GetFirstChild(tutorial->tree, 0, &walks[0]);
-    part = id;
+    itemIndex = Ov005_GetFirstChild(tutorial->tree, 0, &walks[0]);
+    part = itemIndex;
     complete = 1;
     do {
-        if (Ov005_GetChildCount(tutorial->tree, id) > 0) {
+        if (Ov005_GetChildCount(tutorial->tree, itemIndex) > 0) {
             level++;
-            id = Ov005_GetFirstChild(tutorial->tree, id, &walks[level]);
+            itemIndex = Ov005_GetFirstChild(tutorial->tree, itemIndex, &walks[level]);
         } else {
-            if (Ov005_GetItemState(tutorial->tree, id, ITEM_SHOWN) == 0) {
+            if (Ov005_GetItemState(tutorial->tree, itemIndex, ITEM_SHOWN) == 0) {
                 complete = 0;
             }
-            id = Ov005_GetNextChild(tutorial->tree, &walks[level]);
-            while (id == 0) {
+            itemIndex = Ov005_GetNextChild(tutorial->tree, &walks[level]);
+            while (itemIndex == 0) {
                 if (--level < 0) {
                     break;
                 }
-                id = Ov005_GetNextChild(tutorial->tree, &walks[level]);
+                itemIndex = Ov005_GetNextChild(tutorial->tree, &walks[level]);
                 if (level == 0) {
                     if (complete == 1 && hasBit(save->tutorialRead, part) == 1) {
                         save->tutorialComplete |= 1 << index;
                     } else {
                         save->tutorialComplete &= ~(1 << index);
                     }
-                    part = id;
+                    part = itemIndex;
                     index++;
                     complete = 1;
                 }

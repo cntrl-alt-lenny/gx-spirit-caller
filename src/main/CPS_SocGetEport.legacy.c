@@ -1,51 +1,31 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef struct Entry {
-    u32 active;
-    u8 pad04[6];
-    u16 id;
-} Entry;
+#include "game/cps.h"
 
-typedef struct Node {
-    u8 pad00[0x68];
-    struct Node *next;
-    u8 pad6c[0x38];
-    Entry *entry;
-} Node;
-
-typedef struct State {
-    u8 pad00[8];
-    Node *head;
-} State;
-
-extern State gOsThreadInfo;
 extern u16 gCpsLastLocalPort;
 
 u16 CPS_SocGetEport(void) {
     int found;
-    Node *node;
-    u16 id;
-    Node *head = gOsThreadInfo.head;
+    OSThread *thread;
+    u16 localPort;
+    OSThread *head = gOsThreadInfo.list;
 
     do {
         gCpsLastLocalPort++;
         found = 0;
-        if (gCpsLastLocalPort < 0x400 || gCpsLastLocalPort >= 0x1388) {
-            gCpsLastLocalPort = 0x400;
+        if (gCpsLastLocalPort < 1024 || gCpsLastLocalPort >= 5000) {
+            gCpsLastLocalPort = 1024;
         }
-        node = head;
-        if (node) {
-            id = gCpsLastLocalPort;
+        thread = head;
+        if (thread) {
+            localPort = gCpsLastLocalPort;
             do {
-                Entry *entry = node->entry;
+                CpsSocket *socket = thread->socket;
 
-                if (entry && entry->active && entry->id == id) {
+                if (socket && socket->thread && socket->localPort == localPort) {
                     found = 1;
                     break;
                 }
-                node = node->next;
-            } while (node);
+                thread = thread->nextInList;
+            } while (thread);
         }
     } while (found);
     return gCpsLastLocalPort;

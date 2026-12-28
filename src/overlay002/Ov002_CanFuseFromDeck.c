@@ -1,19 +1,16 @@
-#include "game/ov002_areas.h"
-#include "game/ov002_duel.h"
 #include "game/ov002_field.h"
 #include "game/ov002_fusion_effect.h"
 
 #define FRAME_FUSION 3
 
 extern int Card_GetFrame(int id);
-extern int Card_AllowsFusionSummon(int id);               /* 0 for the few ids it lists */
+extern int Card_AllowsFusionSummon(int fusionId);
 extern int Ov002_IsCardProhibited(int cardId, int copy);
 extern int Ov002_GetDeckFusionMaterialAction(int player, int area, int index);
 
-/* Whether the deck alone holds the materials of the Fusion Monster, with no substitute. Records
- * the copies it would use in FUSION.copies. */
+/* Record Deck copies in order. Substitutes are excluded. */
 int Ov002_CanFuseFromDeck(int player, int fusionId) {
-    u32 i;
+    u32 deckIndex;
 
     if (Card_GetFrame(fusionId) != FRAME_FUSION) {
         return 0;
@@ -27,13 +24,13 @@ int Ov002_CanFuseFromDeck(int player, int fusionId) {
     FUSION.fusionId = fusionId;
     FUSION.required = Ov002_GetFusionMaterialCount(fusionId);
     FUSION.index = 0;
-    FUSION.unk6b0 = 1;          /* rules out substitutes */
+    FUSION.unk6b0 = 1;
     Ov002_LoadFusionRequirements();
-    for (i = 0; i < DUEL.players[player & 1].deckCount; i++) {
-        if (Ov002_GetDeckFusionMaterialAction(player, DECK, i)) {
-            Ov002_MatchFusionMaterialCard(DUEL.players[player & 1].deck[i].id, 1);
+    for (deckIndex = 0; deckIndex < DUEL.players[player & 1].deckCount; deckIndex++) {
+        if (Ov002_GetDeckFusionMaterialAction(player, DECK, deckIndex)) {
+            Ov002_MatchFusionMaterialCard(DUEL.players[player & 1].deck[deckIndex].id, 1);
             FUSION.copies[(FUSION.start + FUSION.index++) & 127] =
-                    COPY(DUEL.players[player & 1].deck[i]);
+                    COPY(DUEL.players[player & 1].deck[deckIndex]);
             if (FUSION.index >= FUSION.required) {
                 return 1;
             }

@@ -1,8 +1,8 @@
+#include "../game/network_text.h"
+
 #include <nitro/os_format.h>
 #include "../game/dwc_http.h"
 
-extern char gDwcHttpPostRequestFormat[];             /* the lines of a POST: the path, then the host */
-extern char gDwcHttpGetRequestFormat[];             /* the lines of a GET: the path, then the host */
 extern int Runtime_GetStringLength(const char *s); /* the length of a text */
 
 /* Allocates the request and writes its first lines. Returns 0, or 1 on failure. */

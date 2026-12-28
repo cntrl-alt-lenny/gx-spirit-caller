@@ -3,18 +3,16 @@
 #include "game/dwc_match.h"
 
 extern int DwcFriends_SetPresence(int status, char *statusString, char *locationString);
-extern int DwcFriends_FindFriendIndex(int profileId);
-extern int DwcMatch_CheckGpResult(int result);
+extern int DwcFriends_FindFriendIndex(int key);
+extern int DwcMatch_CheckGpResult(int r4);
 extern void GsNat_FreeNegotiations(void);
 extern void GsReport_ReportStateChange(struct GsReport *report);
 extern void GsBrowser_ClearServers(struct GsBrowser *browser);
 extern void GsBrowser_FreeBrowser(struct GsBrowser *browser);
 extern unsigned int gDwcEmptyStatusText[1]; /* a zero word: an empty text */
 
-/* Goes on with a match. `action`: 0 tell the newest peer about the next of the others; after the
- * last one, start the sync (a host, or once maxMembers peers are in) or go on searching; 1 this
- * console connected to a peer; 2 a peer connected to this console; 3 the last peer entry
- * arrived; 4 the match is complete. */
+/* Actions 1 and 2 report outgoing and incoming connections. Action 3 ends the peer list,
+ * 0 advances introductions and 4 finishes the match. */
 void DwcMatch_AdvancePeerSetup(unsigned int action) {
     int values[5];
     int count = 3;
@@ -78,7 +76,9 @@ void DwcMatch_AdvancePeerSetup(unsigned int action) {
                     }
                 }
             }
-            if (DWC_MATCH->matchType != DWC_MATCH_HOST) clearServers = 1;
+            if (DWC_MATCH->matchType != DWC_MATCH_HOST) {
+                clearServers = 1;
+            }
         }
         if (DWC_MATCH->state != DWC_STATE_SYNC) {
             if (DwcMatch_CheckCommandResult(DwcMatch_SendMatchCommand(
@@ -142,8 +142,12 @@ void DwcMatch_AdvancePeerSetup(unsigned int action) {
             }
             GsNat_FreeNegotiations();
             if (DWC_MATCH->matchType == DWC_MATCH_HOST) {
-                if (DwcMatch_CheckGpResult(DwcMatch_PublishHostCapacity()) != 0) return;
-                if (gDwcMatchOnce.isEnabled == 1) gDwcMatchOnce.isDone = 1;
+                if (DwcMatch_CheckGpResult(DwcMatch_PublishHostCapacity()) != 0) {
+                    return;
+                }
+                if (gDwcMatchOnce.isEnabled == 1) {
+                    gDwcMatchOnce.isDone = 1;
+                }
                 DwcMatch_SetState(DWC_STATE_HOSTING);
             } else {
                 DwcMatch_SetState(DWC_STATE_WAIT_HOST);

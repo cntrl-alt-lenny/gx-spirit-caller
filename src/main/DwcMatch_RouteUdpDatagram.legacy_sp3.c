@@ -1,3 +1,5 @@
+#include "game/network_text.h"
+
 #include <nitro/mi.h>
 #include <runtime/string.h>
 
@@ -5,7 +7,6 @@
 #include "game/datagrams.h"
 
 extern void GsNat_DispatchPacket(unsigned char *data, int length, int from);
-extern unsigned char gGsNatPacketMarker[]; /* the 6 bytes that start a NAT negotiation packet */
 
 /* A datagram on the game's socket: server list queries (0xfe 0xfd or '\') go to this console's
  * entry, NAT negotiation packets to the negotiation. Returns 1 if it was one of these. */

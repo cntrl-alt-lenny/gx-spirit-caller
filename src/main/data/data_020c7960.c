@@ -1,19 +1,15 @@
-/* data_020c7960 (84 bytes, array shape, zero internal outgoing relocations):
- * opaque byte content -- reader is a DATA pointer table, invisible to the
- * pre-cm-restock-carve-10 function-only reader count. No shape-specific
- * structure imposed; matches this wave's canonical unsigned-char[] recipe for
- * array-shaped candidates with zero embedded pointers (cm-restock-carve-13,
- * following data_020b46b8.c's precedent).
- * No outgoing relocs in this span -- relocs.txt cross-checked over
- * 0x020c7960-0x020c79b4.
- * Not const: ground truth section is .data (delinks.txt).
- */
-unsigned char data_020c7960[84] = {
-    0x01, 0x00, 0x00, 0xaa, 0x00, 0x00, 0x00, 0xa8, 0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x00, 0x94, 0x01, 0x00, 0xf2, 0x01, 0x00, 0x00, 0xa9,
-    0x08, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0xaa, 0x00, 0x00, 0x00, 0xa8,
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xb4, 0x00, 0x00, 0xa8,
-    0x00, 0x00, 0x00, 0x00, 0xf0, 0xff, 0x00, 0x00, 0x00, 0x10, 0x00, 0xfa,
-    0x08, 0x00, 0x00, 0x00, 0x3c, 0x00, 0x00, 0xa0, 0xf0, 0xff, 0xf0, 0xff,
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0x00, 0x00, 0x00, 0xf0,
+#include "game/script_commands.h"
+
+u32 data_020c7960[] = {
+    SC_BLEND_TYPE(OPERAND_NUMBER, 1),
+    SC_BLEND(OPERAND_NUMBER, SC_BLOCK, 0, 0, 0, 0),
+    SC_WAIT(OPERAND_NUMBER, 404),
+    SC_BLEND_PLANES(OPERAND_NUMBER, 1, 8, 0),
+    SC_BLEND_TYPE(OPERAND_NUMBER, 1),
+    SC_BLEND(OPERAND_NUMBER, SC_BLOCK, 0, 0, 0, 0),
+    SC_BLEND(OPERAND_NUMBER, SC_BLOCK, 180, 0, 0, -16),
+    SC_WAIT_UNTIL(OPERAND_NUMBER, SC_BITS_SET, 0, 8),
+    SC_FADE_BRIGHTNESS_EFFECT(OPERAND_NUMBER, SC_BLOCK, 60, -16, -16, 0),
+    SC_REQUEST(OPERAND_NUMBER, 0),
+    SC_STOP,
 };

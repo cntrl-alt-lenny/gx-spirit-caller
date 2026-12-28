@@ -1,3 +1,5 @@
+#include "game/ov002_battle.h"
+#include "game/ov002_screen.h"
 #include "game/ov002_summon.h"
 
 extern u16 gOv002_Summon_List[];
@@ -5,13 +7,13 @@ extern unsigned int Card_GetType(int id);
 extern int Card_IsElementalHero(int id);
 extern int Card_IsAncientGear(int id);
 extern int Ov002_IsZoneUsable(int player, int slot);
-extern int Ov002_FindFreeMonsterZone(int arg0);
+extern int Ov002_FindFreeMonsterZone(int player);
 extern void Ov002_QueueEffectWithoutValue(int trigger, int copy);
 extern void Ov002_StartNormalSummonOrSet(int player, int copy, int slot, int tributeCount,
         int summonFaceUp);
 extern void Ov002_StartSpecialSummonInSlot(int player, int copy, int slot, int position,
         int tributeCount);
-extern int Ov002_StartScreenCommand(int command, int args, int, int);
+extern int Ov002_StartScreenCommand(int command, int first, int second, int third);
 extern int Ov002_ChooseSummonTributes(void);
 extern int Ov002_OfferElementalHeroNecroshade(void);
 extern int Ov002_OfferAncientGearCastle(void);
@@ -22,7 +24,7 @@ extern int Ov002_ChooseMultiSpecialSummonTributes(void);
 extern int Ov002_PayElementalHeroNeoBubblemanCost(void);
 extern int Ov002_PayVampireGenesisCost(void);
 extern int Ov002_ChooseGateGuardianTributes(void);
-extern int Ov002_ChooseThreeSummonTributes();
+extern int Ov002_ChooseThreeSummonTributes(void);
 extern int Ov002_TributeForValkyrionTheMagnaWarrior(void);
 extern int Ov002_ChooseTributesForCard5097(void);
 extern int Ov002_SkipTributesForSpecialSummon(void);
@@ -196,7 +198,7 @@ int Ov002_RunSummonChoices(void) {
     }
     if (result < 0) {
         SUMMON.choiceFailed = 1;
-        Ov002_StartScreenCommand(0x29, 0, 0, 0);
+        Ov002_StartScreenCommand(SCREEN_CLEAR_TRIBUTES, 0, 0, 0);
         return 1;
     }
     if (result == 1) {
@@ -215,7 +217,7 @@ int Ov002_RunSummonChoices(void) {
             }
         }
         if (slot < 0) {
-            Ov002_StartScreenCommand(0x29, 0, 0, 0);
+            Ov002_StartScreenCommand(SCREEN_CLEAR_TRIBUTES, 0, 0, 0);
         } else if (SUMMON.specialSummon) {
             Ov002_StartSpecialSummonInSlot(
                     SUMMON.player, SUMMON.copy, slot, SUMMON.position, SUMMON.count);
@@ -226,8 +228,7 @@ int Ov002_RunSummonChoices(void) {
         if (SUMMON.card == GILASAURUS && SUMMON.specialSummon) {
             u32 packed;
             int freeSlot = Ov002_FindFreeMonsterZone(SUMMON.player);
-            packed = ((SUMMON.player << 31) & 0x80000000) | 0x200000 |
-                     ((freeSlot << 16) & 0x1f0000) | (u16)SUMMON.card;
+            packed = SLOT_TRIGGER(SUMMON.player, freeSlot, SUMMON.card);
             Ov002_QueueEffectWithoutValue(packed, (u16)SUMMON.copy);
         }
         return 1;

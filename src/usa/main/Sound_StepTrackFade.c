@@ -1,4 +1,4 @@
-#include "game/sound_ramp.h"
+#include "../game/sound_ramp.h"
 
 int Sound_StepTrackFade(SoundShortRamp *a) {
     int cur = a->current;

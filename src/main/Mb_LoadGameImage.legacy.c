@@ -1,3 +1,7 @@
+#include "game/image_ranges.h"
+
+#include "game/data_strings.h"
+
 #include "game/file_system.h"
 
 /* Mb_LoadGameImage: fills an MbImage of `size` bytes from a program file, or from the running
@@ -7,22 +11,14 @@
 #include <nitro/fs.h>
 #include <nitro/os_cache.h>
 
-
 #define BLOCK_SIZE 0x4400
 #define DEFAULT_USED_SIZE 0x1000000
 #define RETURN_INSTRUCTION 0xe12fff1e   /* bx lr */
 
 #include "game/mb_image_region.h"
 
-typedef struct {
-    u32 start;
-    volatile u32 size;          /* 0 ends the list */
-} ImageRange;
-
 struct FSArchive;
 
-extern ImageRange *gMbRunningImageRange;       /* taken from the running program, not from the file */
-extern char gMbRomArchiveName[];            /* "rom" */
 extern struct FSArchive *FS_FindArchive(const char *name, int length);
 extern int FS_OpenFileDirect(FsFile *file, FSArchive *archive, int start, int end, int);
 extern void Mb_UpdateImageRange(ImageRegion *region, u32 start, u32 end, int clears);
@@ -137,7 +133,7 @@ int Mb_LoadGameImage(MbFile *file, MbImage *image, unsigned int size) {
         if (isRunningProgram) {
             FS_CloseFile(&ownFile);
             if (isLoaded) {
-                ImageRange *range = gMbRunningImageRange;
+                const ImageRange *range = gMbRunningImageRange;
 
                 region.start = header->arm9Offset;
                 region.source = (unsigned char *)(header->arm9Address - header->arm9Offset);

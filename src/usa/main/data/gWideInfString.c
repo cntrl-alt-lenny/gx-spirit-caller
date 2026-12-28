@@ -1,0 +1,3 @@
+unsigned short gWideInfString[4] = {
+    0x0049, 0x004e, 0x0046, 0x0000,
+};

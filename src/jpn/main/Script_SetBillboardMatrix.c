@@ -1,13 +1,8 @@
-typedef struct ScriptBillboardMatrix {
-    int w[12];   /* 48 bytes */
-} ScriptBillboardMatrix;
+#include "../game/script_state.h"
 
-extern struct {
-    char pad0[0x3478];
-    ScriptBillboardMatrix blob;
-} gScriptShared;
+#include "../game/object3d.h"
 
-int Script_SetBillboardMatrix(const ScriptBillboardMatrix *src) {
-    gScriptShared.blob = *src;
+int Script_SetBillboardMatrix(const Matrix43 *src) {
+    *(Matrix43 *)gScriptShared.billboardMatrix = *src;
     return 1;
 }

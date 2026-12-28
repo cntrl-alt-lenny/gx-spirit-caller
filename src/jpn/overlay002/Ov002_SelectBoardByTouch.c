@@ -7,7 +7,7 @@
 enum {
     FIELD_WIDTH = 280, FIELD_HEIGHT = 208, HALF_TOP = 104, FIRST_ROW_Y = 105,
     SLOTS_X = 70, SLOT_WIDTH = 28, SLOT_HEIGHT = 29, SIDE_WIDTH = 24,
-    SLOTS_WIDTH = 5 * SLOT_WIDTH
+    SLOTS_WIDTH = MONSTER_SLOTS * SLOT_WIDTH, REMOVED_RIGHT = 187
 };
 
 extern int Ov002_HitTestHand(Ov002HandView *hand, int x, int y);
@@ -99,7 +99,7 @@ int Ov002_SelectBoardByTouch(Ov002BoardMarkers *self, int x, int y) {
                 self->cursor.raw = cursor.raw;
                 return 1;
             }
-        } else if (dx < 187) {
+        } else if (dx < REMOVED_RIGHT) {
             Ov002Cursor cursor;
 
             dy = y - FIRST_ROW_Y;

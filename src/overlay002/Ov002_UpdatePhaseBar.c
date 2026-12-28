@@ -1,3 +1,4 @@
+#include "game/ov002_duel_tables.h"
 #include "game/ov002_buttons.h"
 #include <nitro/gx_load.h>
 
@@ -13,7 +14,6 @@ extern int Ov002_GetPhaseChoiceMask(void);
 struct SoundEntry;
 extern struct SoundEntry *Ov002_ConfirmPhaseChoice(void *menu, int phase);
 extern int Ov002_HitTestPhaseBar(Ov002PhaseBar *unused, int x, int y, int phaseMask);
-extern char gOv002_PhaseBarTouchedPath[];
 
 static inline int IsInputDelayed(void) {
     return gOv002_DuelScene.inputDelay > 0;
@@ -48,7 +48,7 @@ void Ov002_UpdatePhaseBar(Ov002PhaseBar *bar) {
     }
     bar->touched = hit;
     if (previous != hit) {
-        void *file = File_Load(gOv002_PhaseBarTouchedPath, 4, 0);
+        void *file = File_Load(gOv002_PhaseBarTouchedPath.path, 4, 0);
         char *tiles = GraphicsFile_GetSpriteTiles(file);
         GXS_LoadOBJ(tiles + ((bar->touched - 2) << 10), 0x3000, 0x400);
         Task_Invoke(file);

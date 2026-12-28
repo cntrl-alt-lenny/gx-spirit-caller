@@ -1,7 +1,7 @@
 #include "game/ov002_effect_steps.h"
 
 extern int Ov002_RemoveSlotsFromPlay(Ov002Effect *effect, int mask, int flags);
-extern void Ov002_QueueRemoveHandCardAndCheckPenalty(int self, int arg1);
+extern void Ov002_QueueRemoveHandCardAndCheckPenalty(int player, int handIndex);
 
 int Ov002_StartCardOfSanctity(Ov002Effect *effect) {
     if (effect->event == EVENT_USE_SPELL_TRAP_TABLE) {

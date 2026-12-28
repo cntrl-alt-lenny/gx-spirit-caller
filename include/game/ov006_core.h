@@ -18,7 +18,10 @@
 #ifndef GAME_OV006_CORE_H_
 #define GAME_OV006_CORE_H_
 
+#include "game/card_tables.h"
+
 #include "card_monster.h"
+#include "game/script_lists.h"
 #include "ov005_core.h"
 #include "scene2d.h"
 #include "script_player.h"
@@ -184,13 +187,23 @@ typedef struct {
 #define POINTS_SECTIONS 28
 extern const PointsRange gOv006_PointsSections[POINTS_SECTIONS];
 
-/* Letters in Shift-JIS. LETTERS has them in order and LETTER_SECTIONS, one byte for each, the
- * section from 1. PLAIN_LETTERS are the same without marks, in
- * hiragana; nothing uses them. In WIDE_DIGITS a minus sign comes after the ten digits. */
-enum { WIDE_DIGITS, LETTERS, PLAIN_LETTERS, LETTER_SECTIONS };
+/* The minus follows the ten digits. Each sorted key has one signed section number. */
 #define WIDE_MINUS 10
 #define LETTER_COUNT 177
-extern const u16 *gOv006_LetterTables[4];
+typedef struct { u16 glyphs[WIDE_MINUS + 1]; u16 pad; } WideDigits;
+typedef struct { u16 keys[LETTER_COUNT]; u16 pad; } LetterKeys;
+typedef struct { s8 numbers[LETTER_COUNT]; s8 pad[3]; } LetterSections;
+typedef struct {
+    const u16 *wideDigits;
+    const u16 *letters;
+    const u16 *plainLetters;    /* Unmarked hiragana, unused here. */
+    const s8 *sections;         /* One-based. */
+} LetterTables;
+
+extern WideDigits gOv006_WideDigits;
+extern LetterKeys gOv006_Letters, gOv006_PlainLetters;
+extern const LetterSections gOv006_LetterSections;
+extern LetterTables gOv006_LetterTables;
 /* The section from 0: letters with accents count as the plain ones, 0 is for all others. */
 extern const s8 gOv006_AsciiSections[];
 
@@ -612,7 +625,6 @@ typedef struct RecipePage {
     char cardPaths[RECIPE_CARDS][32];       /* 0x00bc */
 } RecipePage;                       /* 0x105c bytes */
 extern RecipePage gOv006_RecipePage;
-extern const u32 gRecipeFrameScript[];               /* the script behind the menu and the list */
 
 #define RECIPE_CHOICE(kind, number) ((u16)(number) | ((u16)(kind) << 16))
 static inline RecipeKind GetRecipeKind(RecipePage *page) {
@@ -1182,7 +1194,6 @@ extern int CardText_Draw(void);                 /* draws */
 extern char *PackText_GetText(int index);           /* the text about a pack */
 extern int Pack_ListCards(int pack, int *out, int capacity);    /* its cards, with a 0 at the end */
 extern int Card_IsToken(int id);             /* it is a token */
-extern const int gCardTableLength;                 /* how many cards the game has, and 1 */
 extern u32 Card_GetId(int index);            /* the card number of an index, from 1 */
 extern u16 Card_GetIndex(int id);             /* and back */
 extern char *Card_GetName(int id);           /* the name */
@@ -1264,7 +1275,8 @@ extern void Object3d_Update(void);                /* 3D objects: one frame */
 extern void Object3d_Draw(void);                /* draws them */
 extern void Object3d_Init(int count);           /* makes room for them */
 extern void Object3d_Finish(void);                /* frees it */
-extern int TextureVram_Init(u16 textureBanks, u16 paletteBanks, u32 size, u32 source, u32 unk4);
+extern int TextureVram_Init(u16 textureBanks, u16 paletteBanks, u32 compressedEnd,
+        u32 compressedStart, u32 paletteStart);
 extern void Text_LoadFonts(int mask);           /* loads fonts, one bit for each */
 extern void Text_LoadSingleByteFonts(int mask); /* only the first of the two files of each */
 extern void Text_LoadFontsTo(int mask, char *dst, int unused);   /* loads fonts to a given place */

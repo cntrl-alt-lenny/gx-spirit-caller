@@ -1,3 +1,3 @@
-#include <nitro/fx_mtx.h>
+#include "game/object3d.h"
 
-MtxFx43 gObject3dScratchMatrix;
+Matrix43 gObject3dScratchMatrix;

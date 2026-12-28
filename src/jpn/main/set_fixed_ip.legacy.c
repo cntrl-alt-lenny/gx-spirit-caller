@@ -8,7 +8,7 @@ extern int gOwnIpAddress;
 extern unsigned char gCpsIpConflict;
 extern void send_arprequest(unsigned int ip);
 extern void OS_Sleep(unsigned int delay);
-extern void reset_network_vars(int n);
+extern void reset_network_vars(int networkState);
 
 void set_fixed_ip(void) {
     unsigned int t0;

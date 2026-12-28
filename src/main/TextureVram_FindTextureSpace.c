@@ -1,99 +1,74 @@
-typedef struct Node {
-    struct Node *next;
-    struct Node *prev;
-    int f8;
-    unsigned int used : 1;
-    unsigned int locked : 1;
-    unsigned int skip : 1;
-    unsigned int refs : 9;
-    unsigned int addr : 20;
-    unsigned int size;
-} Node;
+#include "game/object3d.h"
 
+/* Keeping the byte count unsigned in the input record preserves the gap comparisons. */
 typedef struct {
-    signed char type;
-    char pad[11];
-    unsigned int size;
-} Query;
+    s8 format;
+    char pad01[11];
+    u32 pixelBytes;
+} TextureSize;
 
-typedef struct {
-    unsigned int start, end;
-} Range;
-
-typedef struct {
-    char pad[0x1900];
-    Node *buckets[3];
-    Node *list;
-    Node *other;
-    unsigned int count;
-    unsigned int ranges[3][2];
-    char pad1930[8];
-    Range special;
-} Globals;
-
-extern Globals gTextureVram;
-
-unsigned int TextureVram_FindTextureSpace(Query *q) {
-    Globals *g = &gTextureVram;
-    Node *node;
-    Node *next;
+/* Return the first gap large enough for the pixels, or 0x80000 on failure. */
+unsigned int TextureVram_FindTextureSpace(TextureSize *texture) {
+    TextureVram *vram = &gTextureVram;
+    VramBlock *node;
+    VramBlock *next;
     unsigned int start;
     unsigned int i;
 
-    if (q->type == 5) {
-        node = g->list;
+    if (texture->format == TEXTURE_FORMAT_COMPRESSED) {
+        node = vram->compressed;
         if (node == 0) {
-            start = g->special.start;
-            if (q->size <= g->special.end - start) {
+            start = vram->compressedRange.start;
+            if (texture->pixelBytes <= vram->compressedRange.end - start) {
                 return start;
             }
             return 0x80000;
         }
-        start = g->special.start;
-        if (q->size <= node->addr - start) {
+        start = vram->compressedRange.start;
+        if (texture->pixelBytes <= node->address - start) {
             return start;
         }
         {
             next = node->next;
             while (next != 0) {
-                start = node->addr + node->size;
-                if (q->size <= next->addr - start) {
+                start = node->address + node->size;
+                if (texture->pixelBytes <= next->address - start) {
                     return start;
                 }
                 node = next;
                 next = next->next;
             }
         }
-        start = node->addr + node->size;
-        if (q->size <= g->special.end - start) {
+        start = node->address + node->size;
+        if (texture->pixelBytes <= vram->compressedRange.end - start) {
             return start;
         }
     } else {
-        for (i = 0; i < g->count; i++) {
-            node = g->buckets[i];
+        for (i = 0; i < vram->rangeCount; i++) {
+            node = vram->textures[i];
             if (node == 0) {
-                start = g->ranges[i][0];
-                if (q->size <= g->ranges[i][1] - start) {
+                start = vram->ranges[i].start;
+                if (texture->pixelBytes <= vram->ranges[i].end - start) {
                     return start;
                 }
             } else {
-                start = g->ranges[i][0];
-                if (q->size <= node->addr - start) {
+                start = vram->ranges[i].start;
+                if (texture->pixelBytes <= node->address - start) {
                     return start;
                 }
                 {
                     next = node->next;
                     while (next != 0) {
-                        start = node->addr + node->size;
-                        if (q->size <= next->addr - start) {
+                        start = node->address + node->size;
+                        if (texture->pixelBytes <= next->address - start) {
                             return start;
                         }
                         node = next;
                         next = next->next;
                     }
                 }
-                start = node->addr + node->size;
-                if (q->size <= g->ranges[i][1] - start) {
+                start = node->address + node->size;
+                if (texture->pixelBytes <= vram->ranges[i].end - start) {
                     return start;
                 }
             }

@@ -3,7 +3,7 @@
 extern int Ov002_FindInHandById(int player, int cardId);
 extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
 extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
-extern void Ov002_QueueAddSlotEffectForCopy(int copy, int effect, int kind, u16 value);
+extern void Ov002_QueueAddSlotEffectForCopy(int copy, int effect, int kindAndParameter, u16 value);
 extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
 /* Special Summons the first card of this name in the hand, and records targets[0] in an effect of

@@ -17,5 +17,5 @@ void Duel_SetUpFixedOpponent(int unused) {
     gSharedState.controls[0] = 1;
     gSharedState.controls[1] = 1;
     gSharedState.duelType = 0;
-    gSharedState.unkb84 = 1;
+    gSharedState.fieldBackground = 1;
 }

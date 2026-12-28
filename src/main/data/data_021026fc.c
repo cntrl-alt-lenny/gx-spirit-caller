@@ -1,5 +1,6 @@
-/* Pointer slot. */
+/* Mb_InitWork copies this zero-terminated name one halfword at a time. */
+#include "game/types.h"
 
-extern char data_02102704;
+extern u16 data_02102704[];
 
-void *data_021026fc = &data_02102704;
+u16 *data_021026fc = data_02102704;

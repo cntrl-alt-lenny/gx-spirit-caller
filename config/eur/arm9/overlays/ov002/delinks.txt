@@ -5,6 +5,26 @@
     .data       start:0x022ca880 end:0x022cd300 kind:data align:32
     .bss        start:0x022cd300 end:0x022d2980 kind:bss align:32
 
+src/overlay002/data/gOv002_PairedEventsInit.c:
+    complete
+    .rodata start:0x022be160 end:0x022be170
+
+src/overlay002/data/gOv002_GateGuardianMaterialIds.c:
+    complete
+    .rodata start:0x022c85e0 end:0x022c85ec
+
+src/overlay002/data/gOv002_ValkyrionMaterialIds.c:
+    complete
+    .rodata start:0x022c85ec end:0x022c85f8
+
+src/overlay002/data/gOv002_RemovedPilePositions.c:
+    complete
+    .rodata start:0x022ca3c0 end:0x022ca3d0
+
+src/overlay002/data/gOv002_ResultTouchRowY.c:
+    complete
+    .rodata start:0x022ca3d0 end:0x022ca3d8
+
 src/overlay002/Ov002_DestroyMatchingEquips.c:
     complete
     .text start:0x021aa4a0 end:0x021aa558
@@ -13133,6 +13153,7 @@ src/overlay002/Ov002_UpdateDialogButton.c:
 src/overlay002/Ov002_DrawDialogButton.c:
     complete
     .text start:0x0229f41c end:0x0229f57c
+    .rodata start:0x022ca3d8 end:0x022ca468
 src/overlay002/Ov002_InitDialogGraphics.c:
     complete
     .text start:0x0229f57c end:0x0229f788
@@ -13602,6 +13623,7 @@ src/overlay002/Ov002_GetDuelBonusCount.c:
 src/overlay002/Ov002_CalculateDuelBonus.c:
     complete
     .text start:0x022b13ec end:0x022b1494
+    .rodata start:0x022ca59c end:0x022ca760
 src/overlay002/Ov002_DrawResultLabelTiles.c:
     complete
     .text start:0x022b1494 end:0x022b1570
@@ -13614,15 +13636,10 @@ src/overlay002/Ov002_GetResultAmount.c:
 src/overlay002/Ov002_DrawResultRow.c:
     complete
     .text start:0x022b1bac end:0x022b2048
-src/overlay002/Ov002_UpdateDuelResults.c:
+src/overlay002/ov002_duelResults.c:
     complete
-    .text start:0x022b2048 end:0x022b2660
-src/overlay002/Ov002_DrawResultLabel.c:
-    complete
-    .text start:0x022b2660 end:0x022b26fc
-src/overlay002/Ov002_DrawDuelResults.c:
-    complete
-    .text start:0x022b26fc end:0x022b2fbc
+    .text start:0x022b2048 end:0x022b2fbc
+    .data start:0x022cc804 end:0x022cc8a8
 src/overlay002/Ov002_InitDuelStatus.c:
     complete
     .text start:0x022b2fbc end:0x022b3020
@@ -13956,18 +13973,33 @@ src/overlay002/Ov002_CompareFieldSpellIds.c:
     complete
     .text start:0x022bdfb4 end:0x022bdfc4
 
-
-
-
-
-
-
-
-
+src/overlay002/data/gOv002_FreeMonsterZoneOrder.c:
+    complete
+    .rodata start:0x022bdfc4 end:0x022bdfec
 
 src/overlay002/gOv002_FieldSpellTypeModifiers.c:
     complete
     .rodata start:0x022bdfec end:0x022be10c
+
+src/overlay002/data/gOv002_DestinyBoardCardIds.c:
+    complete
+    .rodata start:0x022be10c end:0x022be120
+
+src/overlay002/data/gOv002_ThreeNamedCardIds.c:
+    complete
+    .rodata start:0x022be120 end:0x022be13c
+
+src/overlay002/data/gOv002_StrayLambsTokens.c:
+    complete
+    .rodata start:0x022be13c end:0x022be154
+
+src/overlay002/data/gOv002_OjamaTokenIds.c:
+    complete
+    .rodata start:0x022be154 end:0x022be160
+
+src/overlay002/data/gOv002_PositionRuleCardIds.c:
+    complete
+    .rodata start:0x022be170 end:0x022be184
 
 src/overlay002/gOv002_NoPositionRuleSerials.c:
     complete
@@ -14004,6 +14036,30 @@ src/overlay002/gOv002_EndPhaseStep20Handlers.c:
 src/overlay002/gOv002_EndPhasePlayerEffects.c:
     complete
     .rodata start:0x022c8368 end:0x022c8390
+
+src/overlay002/data/gOv002_EndPhaseRepeatedHandlers.c:
+    complete
+    .rodata start:0x022c8390 end:0x022c841c
+
+src/overlay002/data/gOv002_EndPhaseSteps.c:
+    complete
+    .rodata start:0x022c841c end:0x022c84c4
+
+src/overlay002/data/data_ov002_022c84c4.c:
+    complete
+    .rodata start:0x022c84c4 end:0x022c84d4
+
+src/overlay002/data/data_ov002_022c84d4.c:
+    complete
+    .rodata start:0x022c84d4 end:0x022c85e0
+
+src/overlay002/data/gOv002_ValkyrionTributeFilterIds.c:
+    complete
+    .rodata start:0x022c85f8 end:0x022c8610
+
+src/overlay002/data/gOv002_AiDamageStepReplyCards.c:
+    complete
+    .rodata start:0x022c8610 end:0x022c86b8
 
 src/overlay002/gOv002_AiChainReplyRules.c:
     complete
@@ -14045,9 +14101,13 @@ src/overlay002/gOv002_HandCardY.c:
     complete
     .rodata start:0x022ca390 end:0x022ca398
 
-src/overlay002/gOv002_DialogButtonKinds.c:
+src/overlay002/data/gOv002_HandScrolledBaseX.c:
     complete
-    .rodata start:0x022ca3dc end:0x022ca468
+    .rodata start:0x022ca398 end:0x022ca3a8
+
+src/overlay002/data/gOv002_PileFieldAndGraveOffsetY.c:
+    complete
+    .rodata start:0x022ca3a8 end:0x022ca3c0
 
 src/overlay002/gOv002_FieldRowStartX.c:
     complete
@@ -14056,6 +14116,22 @@ src/overlay002/gOv002_FieldRowStartX.c:
 src/overlay002/gOv002_SlotBaseY.c:
     complete
     .rodata start:0x022ca470 end:0x022ca480
+
+src/overlay002/data/gOv002_CursorLeftAreas.c:
+    complete
+    .rodata start:0x022ca480 end:0x022ca4b0
+
+src/overlay002/data/gOv002_ActAndOperatingPaths.c:
+    complete
+    .rodata start:0x022ca4c8 end:0x022ca4d0
+
+src/overlay002/data/data_ov002_022ca4d0.c:
+    complete
+    .rodata start:0x022ca4d0 end:0x022ca4e4
+
+src/overlay002/data/data_ov002_022ca4e4.c:
+    complete
+    .rodata start:0x022ca4e4 end:0x022ca510
 
 src/overlay002/gOv002_PhaseBarHeights.c:
     complete
@@ -14068,6 +14144,10 @@ src/overlay002/gOv002_ResultZeroDigits.c:
 src/overlay002/gOv002_DuelBonusCardIds.c:
     complete
     .rodata start:0x022ca544 end:0x022ca59c
+
+src/overlay002/data/gOv002_PhaseLabelNames.c:
+    complete
+    .rodata start:0x022ca760 end:0x022ca790
 
 src/overlay002/gOv002_DuelStatusPictures.c:
     complete
@@ -14119,15 +14199,41 @@ src/overlay002/sinit_ov002_022ca834.c:
     complete
     .init start:0x022ca834 end:0x022ca860
 
+src/overlay002/data/ov002_puzzleTokens.c:
+    complete
+    .data start:0x022ca880 end:0x022ca8a0
 
+src/overlay002/data/gOv002_PuzzleNumberFormat.c:
+    complete
+    .data start:0x022ca8a0 end:0x022ca8b4
 
+src/overlay002/data/gOv002_PuzzleEqualsSign.c:
+    complete
+    .data start:0x022ca8b4 end:0x022ca918
 
+src/overlay002/data/gOv002_PuzzleEffectTypeKey.c:
+    complete
+    .data start:0x022ca918 end:0x022ca93c
 
+src/overlay002/data/gOv002_PuzzleTypeOnlyFace.c:
+    complete
+    .data start:0x022ca93c end:0x022ca948
 
+src/overlay002/data/gOv002_PuzzleTypeForever.c:
+    complete
+    .data start:0x022ca948 end:0x022ca974
 
+src/overlay002/data/gOv002_PuzzleUnionType.c:
+    complete
+    .data start:0x022ca974 end:0x022ca988
 
+src/overlay002/data/gOv002_DuelSteps.c:
+    complete
+    .data start:0x022ca988 end:0x022ca998
 
-
+src/overlay002/data/gOv002_TurnSteps.c:
+    complete
+    .data start:0x022ca998 end:0x022ca9b4
 
 src/overlay002/data/gOv002_PromptLineBreak.c:
     complete
@@ -14149,9 +14255,65 @@ src/overlay002/data/gOv002_CardListHandlers.c:
     complete
     .data start:0x022cad34 end:0x022cb96c
 
+src/overlay002/data/gOv002_BattleSteps.c:
+    complete
+    .data start:0x022cb96c end:0x022cb9a8
+
+src/overlay002/data/gOv002_AiExchangeCardPriority.c:
+    complete
+    .data start:0x022cb9a8 end:0x022cb9dc
+
+src/overlay002/data/gOv002_AiTurnSteps.c:
+    complete
+    .data start:0x022cb9dc end:0x022cba04
+
+src/overlay002/data/gOv002_DuelSceneSteps.c:
+    complete
+    .data start:0x022cba04 end:0x022cba18
+
+src/overlay002/data/ov002_pilePaths.c:
+    complete
+    .data start:0x022cba18 end:0x022cba58
+
+src/overlay002/data/gOv002_DialogButtonNameOk.c:
+    complete
+    .data start:0x022cba58 end:0x022cbab4
+
 src/overlay002/gOv002_DialogBasePaths.c:
     complete
     .data start:0x022cbab4 end:0x022cbacc
+
+src/overlay002/data/gOv002_DialogBasePath4.c:
+    complete
+    .data start:0x022cbacc end:0x022cbb58
+
+src/overlay002/data/gOv002_DialogButtonPathFormat.c:
+    complete
+    .data start:0x022cbb58 end:0x022cbba8
+
+src/overlay002/data/gOv002_PhaseCursorPath.c:
+    complete
+    .data start:0x022cbba8 end:0x022cbbc0
+
+src/overlay002/data/ov002_dialogPaths.c:
+    complete
+    .data start:0x022cbbd8 end:0x022cbc70
+
+src/overlay002/data/gOv002_NegativeModeDialogFramePath.c:
+    complete
+    .data start:0x022cbc70 end:0x022cbdbc
+
+src/overlay002/data/gOv002_HandPromptIndexFormat.c:
+    complete
+    .data start:0x022cbdbc end:0x022cbdcc
+
+src/overlay002/data/ov002_bannerNames.c:
+    complete
+    .data start:0x022cbdcc end:0x022cbddc
+
+src/overlay002/data/gOv002_PhaseBannerName4.c:
+    complete
+    .data start:0x022cbddc end:0x022cbe10
 
 src/overlay002/gOv002_PhaseBannerNames.c:
     complete
@@ -14161,13 +14323,129 @@ src/overlay002/gOv002_BannerPictureNames.c:
     complete
     .data start:0x022cbe28 end:0x022cbe40
 
+src/overlay002/data/ov002_bannerPaths.c:
+    complete
+    .data start:0x022cbe40 end:0x022cbe74
+
+src/overlay002/data/gOv002_RoundBannerMode2Bg2Path.c:
+    complete
+    .data start:0x022cbe74 end:0x022cbf18
+
+src/overlay002/data/gOv002_DuelStartBannerPath1.c:
+    complete
+    .data start:0x022cbf18 end:0x022cbf50
+
+src/overlay002/data/gOv002_PhaseBannerPathFormat.c:
+    complete
+    .data start:0x022cbf50 end:0x022cbfbc
+
+src/overlay002/data/gOv002_ExtraNoticePath.c:
+    complete
+    .data start:0x022cbfbc end:0x022cc024
+
+src/overlay002/data/ov002_fieldNames.c:
+    complete
+    .data start:0x022cc024 end:0x022cc154
+
 src/overlay002/gOv002_FieldFileNames.c:
     complete
     .data start:0x022cc154 end:0x022cc218
 
+src/overlay002/data/ov002_menuPaths.c:
+    complete
+    .data start:0x022cc218 end:0x022cc29c
+
+src/overlay002/data/gOv002_BoardSpritePath3400.c:
+    complete
+    .data start:0x022cc29c end:0x022cc364
+
+src/overlay002/data/gOv002_OpponentWaitIconPath.c:
+    complete
+    .data start:0x022cc364 end:0x022cc3bc
+
+src/overlay002/data/gOv002_TimeBasePathFormat.c:
+    complete
+    .data start:0x022cc3bc end:0x022cc418
+
+src/overlay002/data/data_ov002_022cc418.c:
+    complete
+    .data start:0x022cc418 end:0x022cc434
+
+src/overlay002/data/gOv002_CardInfoNumberFont0Path.c:
+    complete
+    .data start:0x022cc434 end:0x022cc4ec
+
+src/overlay002/data/gOv002_CardListSpriteFiles.c:
+    complete
+    .data start:0x022cc4f8 end:0x022cc6c8
+
+src/overlay002/data/ov002_actionNames.c:
+    complete
+    .data start:0x022cc6c8 end:0x022cc7b0
+
+src/overlay002/data/ov002_phaseGraphics.c:
+    complete
+    .data start:0x022cc7b0 end:0x022cc804
+
+src/overlay002/data/ov002_resultText.c:
+    complete
+    .data start:0x022cc8a8 end:0x022cc8e0
+
+src/overlay002/data/gOv002_ResultRateFormat.c:
+    complete
+    .data start:0x022cc8e0 end:0x022cc8f0
+
+src/overlay002/data/data_ov002_022cc8f0.c:
+    complete
+    .data start:0x022cc8f0 end:0x022cc92c
+
+src/overlay002/data/gOv002_PortraitExpressionLetters.c:
+    complete
+    .data start:0x022cc92c end:0x022cc938
+
+src/overlay002/data/ov002_displayPaths.c:
+    complete
+    .data start:0x022cc938 end:0x022cca7c
+
+src/overlay002/data/gOv002_DuelStatusSpriteSheetPath.c:
+    complete
+    .data start:0x022cca7c end:0x022ccadc
+
+src/overlay002/data/gOv002_FallbackPortraitPath.c:
+    complete
+    .data start:0x022ccadc end:0x022ccb38
+
+src/overlay002/data/gOv002_ResultBannerSuffix1.c:
+    complete
+    .data start:0x022ccb38 end:0x022ccb64
+
+src/overlay002/data/gOv002_ResultDrawSuffix.c:
+    complete
+    .data start:0x022ccb64 end:0x022ccb8c
+
+src/overlay002/data/gOv002_LifeChangeMode0Path.c:
+    complete
+    .data start:0x022ccb8c end:0x022ccbc8
+
+src/overlay002/data/gOv002_CardTextPicturePathFormat.c:
+    complete
+    .data start:0x022ccbc8 end:0x022ccbdc
+
 src/overlay002/data/gOv002_AttackSoundTicksAtStart.c:
     complete
     .data start:0x022ccbdc end:0x022ccbe0
+
+src/overlay002/data/ov002_battleSoundTicks.c:
+    complete
+    .data start:0x022ccbe0 end:0x022ccc1c
+
+src/overlay002/data/gOv002_MiniMonsterFrameOrder3.c:
+    complete
+    .data start:0x022ccc1c end:0x022ccc48
+
+src/overlay002/data/gOv002_ExodiaCardIds.c:
+    complete
+    .data start:0x022ccc48 end:0x022ccc5c
 
 src/overlay002/data/gOv002_DuelEffectAreaPositions.s:
     complete
@@ -14188,6 +14466,30 @@ src/overlay002/data/gOv002_DuelPlaceEffectSets.s:
 src/overlay002/data/gOv002_AttackAnimations.s:
     complete
     .data start:0x022cce28 end:0x022ccfd8
+
+src/overlay002/data/gOv002_CardPictureNameFormat.c:
+    complete
+    .data start:0x022ccfd8 end:0x022cd014
+
+src/overlay002/data/gOv002_MiniMonsterFixedAttackSuffix.c:
+    complete
+    .data start:0x022cd014 end:0x022cd024
+
+src/overlay002/data/gOv002_MiniMonsterFirstFrameSuffix.c:
+    complete
+    .data start:0x022cd024 end:0x022cd034
+
+src/overlay002/data/gOv002_MiniMonsterDefenceSuffix.c:
+    complete
+    .data start:0x022cd034 end:0x022cd044
+
+src/overlay002/data/gOv002_MiniMonsterOwnDefenceAlt.c:
+    complete
+    .data start:0x022cd044 end:0x022cd068
+
+src/overlay002/data/gOv002_MiniMonsterPalettePath.c:
+    complete
+    .data start:0x022cd068 end:0x022cd090
 
 src/overlay002/data/gOv002_SpriteEffectDefinitions.s:
     complete

@@ -1,3 +1,5 @@
+#include "game/system_values.h"
+
 #include "game/ov002_summon_view.h"
 #include <nitro/mi.h>
 
@@ -5,7 +7,6 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 
 extern SummonView gSummonViews[];
-extern u32 gSummonViewCount;
 extern int Card_GetMonsterVisualId(int value);
 extern int Array_FindSorted(const void *key, const void *array, unsigned short count, int size,
     int (*compare)(const void *, const void *));

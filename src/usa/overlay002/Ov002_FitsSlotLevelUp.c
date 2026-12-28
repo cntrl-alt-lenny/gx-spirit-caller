@@ -3,7 +3,7 @@
 extern int Card_IsLvMonster(int id);
 extern int Card_ListNamedSummonTargets(int card, int *out);
 extern int Ov002_CanSlotGoToGrave(int player, int index);
-extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CountFreeMonsterZones(int player);
 extern int Ov002_IsZoneUsable(int player, int slot);
 
 /* The player's face-up LV monster that has a next level and can go to the graveyard. Without a free

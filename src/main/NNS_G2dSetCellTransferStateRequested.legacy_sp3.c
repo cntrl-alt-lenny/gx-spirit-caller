@@ -1,15 +1,16 @@
 typedef struct CellTransferState {
-    int words[9];
+    int unk00[9];
     int requested;
-    int unk28, unk2c;
+    int source; /* Cell bank src value, copied without rebasing. */
+    int size;
 } CellTransferState;
 
-extern CellTransferState *NNSi_G2dGetCellTransferState(int idx);
+extern CellTransferState *NNSi_G2dGetCellTransferState(int handle);
 
-void NNS_G2dSetCellTransferStateRequested(int handle, int a1, int a2) {
-    CellTransferState *p = NNSi_G2dGetCellTransferState(handle);
+void NNS_G2dSetCellTransferStateRequested(int handle, int source, int size) {
+    CellTransferState *state = NNSi_G2dGetCellTransferState(handle);
 
-    p->requested = -1;
-    p->unk28 = a1;
-    p->unk2c = a2;
+    state->requested = -1;
+    state->source = source;
+    state->size = size;
 }

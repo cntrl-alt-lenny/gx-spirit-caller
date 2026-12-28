@@ -15,4 +15,11 @@ typedef struct SoundShortRamp {
     short frames;                   /* left */
 } SoundShortRamp;
 
+typedef struct {
+    SoundRamp ramp;
+    unsigned short scale, pad0e;
+} CategoryVolume;
+
+extern CategoryVolume gSoundCategoryVolumes[3];
+
 #endif

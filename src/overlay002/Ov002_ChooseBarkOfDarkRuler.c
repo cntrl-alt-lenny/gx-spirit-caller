@@ -2,7 +2,7 @@
 #include "game/ov002_core.h"
 
 extern void Ov002_AddTarget(Ov002Effect *effect, int player, int slot);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *ctx);
+extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
 extern void Ov002_RequestNumber(int player, int effectId, int amount);
 extern void Ov002_QueueLoseLifePointsAsCost(int player, int amount);
 

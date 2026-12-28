@@ -13,7 +13,7 @@ extern void Ov002_QueueUpdateEffectNodeToClear(int player, int slot, int effectI
 extern void Ov002_DiscardHandCard(int player, int handIndex, int opposing);
 extern void Ov002_QueueShowCardEffect(int player, int cardId);
 extern int Ov002_QueueDrawCards(int player, int count, int reason);
-extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
 extern void Ov002_QueueSetPlayerFlag(int player, int bit, int enabled);

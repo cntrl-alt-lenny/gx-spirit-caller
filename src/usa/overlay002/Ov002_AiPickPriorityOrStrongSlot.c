@@ -1,5 +1,6 @@
 #include "../game/ov002_ai.h"
 #include "../game/ov002_turn.h"
+#include "../game/ov002_effects.h"
 
 extern unsigned int Ov002_Random(unsigned int upperBound);
 extern int Ov002_CanAttack(int player, int slot, int mode);
@@ -11,9 +12,8 @@ extern int Ov002_AiPickBackRowTarget(int player, u32 mask);
 
 #define SLOT_BIT(player, slot) (1u << ((slot) + ((player) << 4)))
 
-/* Picks one of the player's slots in the mask. In order: a card with flag 8 that has priority; in
- * their own Battle Phase the attacker picked by stats, if its ATK is at least the other player's Life
- * Points; a monster by its stats; the back row. Cards with priority are compared in random order. */
+/* Shuffle priority candidates first. Then try a legal attacker with ATK at least the opposing LP,
+ * without estimating damage through a defender, before other monsters and the back row. */
 int Ov002_AiPickPriorityOrStrongSlot(int player, unsigned int mask, int excludeConditional) {
     int candidates[FIELD_SLOT + 1];
     int stats[AI_STAT_WORDS];
@@ -37,10 +37,9 @@ int Ov002_AiPickPriorityOrStrongSlot(int player, unsigned int mask, int excludeC
     }
     for (i = 0; i < count; i++) {
         slot = candidates[i];
-        /* The slot starts 0x30 bytes after this address, so 0x40 is its flags word. */
-        entry = (char *)&DUEL + (player & 1) * sizeof(Ov002Player) + slot * sizeof(Ov002Slot);
-        if ((*(u32 *)(entry + 0x40) >> 8) & 1) {
-            if (Ov002_AiIsPriorityCard(((Ov002Slot *)(entry + 0x30))->card.id, excludeConditional)) {
+        entry = ROW_BYTES(player) + slot * sizeof(Ov002Slot);
+        if ((CURSOR_SLOT(entry).flags >> 8) & 1) {
+            if (Ov002_AiIsPriorityCard(CURSOR_SLOT(entry).card.id, excludeConditional)) {
                 return slot;
             }
         }

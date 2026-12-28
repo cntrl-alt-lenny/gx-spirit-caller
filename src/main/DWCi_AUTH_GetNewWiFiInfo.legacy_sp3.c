@@ -6,7 +6,8 @@
 extern void DWCi_BM_GetWiFiInfo(DwcConsoleId *id);
 extern unsigned int Os_IsTickInitialised(void);
 extern void OS_GetMacAddress(unsigned char *out);
-extern unsigned long long DwcAuth_BuildPackedWifiValue(unsigned int, unsigned int, unsigned int, unsigned int);
+extern unsigned long long DwcAuth_BuildPackedWifiValue(unsigned int a, unsigned int b,
+    unsigned int c, unsigned int d);
 
 int DWCi_AUTH_GetNewWiFiInfo(DwcConsoleId *id) {
     int date[4];
@@ -16,9 +17,8 @@ int DWCi_AUTH_GetNewWiFiInfo(DwcConsoleId *id) {
     int seed;
     unsigned int multiplier;
     unsigned int addend;
-    int address;
-    unsigned int prefix;
-    unsigned char flag;
+    int macSuffix;
+    unsigned char macPrefixDiffers;
 
     DWCi_BM_GetWiFiInfo(id);
     RTC_Init();
@@ -33,14 +33,15 @@ int DWCi_AUTH_GetNewWiFiInfo(DwcConsoleId *id) {
         return 0;
     }
     if (Os_IsTickInitialised() != 0) {
+        /* The original adds the address of OS_GetTick. */
         seconds += (unsigned int)OS_GetTick;
     }
     multiplier = 0x5d588b65;
     addend = 0x269ec3;
     OS_GetMacAddress(mac);
     seed = (unsigned int)seconds;
-    flag = ((mac[0] << 16) | (mac[1] << 8) | mac[2]) != 0x9bf;
-    address = (mac[3] << 16) | (mac[4] << 8) | mac[5];
+    macPrefixDiffers = ((mac[0] << 16) | (mac[1] << 8) | mac[2]) != 0x9bf;
+    macSuffix = (mac[3] << 16) | (mac[4] << 8) | mac[5];
     seed = seed * multiplier + addend;
     id->passwd = (((unsigned int)seed >> 16) * 1000) >> 16;
     id->userId = 0;
@@ -52,13 +53,13 @@ int DWCi_AUTH_GetNewWiFiInfo(DwcConsoleId *id) {
                 seed = seed * multiplier + addend;
             }
             id->unk12 = seed;
-            id->newUserId = DwcAuth_BuildPackedWifiValue(id->unk12, address, flag, 0);
+            id->newUserId = DwcAuth_BuildPackedWifiValue(id->unk12, macSuffix, macPrefixDiffers, 0);
         }
     } else {
         id->newUserId = 0;
         while (id->newUserId == 0) {
             id->unk12++;
-            id->newUserId = DwcAuth_BuildPackedWifiValue(id->unk12, address, flag, 0);
+            id->newUserId = DwcAuth_BuildPackedWifiValue(id->unk12, macSuffix, macPrefixDiffers, 0);
         }
     }
     return 1;

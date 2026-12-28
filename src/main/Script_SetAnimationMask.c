@@ -1,15 +1,12 @@
-typedef struct {
-    char pad0[0x168];
-    unsigned int mask;
-} Obj;
+#include "game/script_objects.h"
 
-int Script_SetAnimationMask(Obj *object, int index, int on) {
+int Script_SetAnimationMask(ScriptSprite *sprite, int index, int on) {
     if (index < 0) {
-        object->mask = on ? ~0u : 0;
+        sprite->animated.set.mask = on ? ~0u : 0;
     } else if (on) {
-        object->mask |= 1 << index;
+        sprite->animated.set.mask |= 1 << index;
     } else {
-        object->mask &= ~(1 << index);
+        sprite->animated.set.mask &= ~(1 << index);
     }
     return 1;
 }

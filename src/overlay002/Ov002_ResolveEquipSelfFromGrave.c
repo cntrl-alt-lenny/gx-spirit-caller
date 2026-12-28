@@ -5,7 +5,7 @@ extern int Ov002_FindFreeSpellZone(int self);
 extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 extern void Ov002_QueueMoveCopyToSlot(int sourcePlayer, int area, int copy, int targetPlayer,
         int slot, int faceUp, int battlePosition);
-extern void Ov002_QueueEquipLink(int player, int source, int target);
+extern void Ov002_QueueEquipLink(int player, int packedSource, int packedTarget);
 
 int Ov002_ResolveEquipSelfFromGrave(Ov002Effect *effect) {
     int packed;

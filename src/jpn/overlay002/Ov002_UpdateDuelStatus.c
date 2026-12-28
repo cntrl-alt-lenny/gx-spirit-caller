@@ -1,5 +1,5 @@
 struct Ov002DuelStatus;
-#include "game/ov002_status.h"
+#include "../game/ov002_status.h"
 
 extern void Ov002_SetDuelistExpression(Ov002StatusPanel *self, int side, int expression);
 extern void Ov002_LoadDuelistPortrait(Ov002StatusPanel *self, int side, int expression);

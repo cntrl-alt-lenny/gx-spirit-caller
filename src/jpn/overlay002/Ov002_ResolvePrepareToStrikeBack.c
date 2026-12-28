@@ -5,8 +5,8 @@ extern int Ov002_CanActivateOnAttackOfFaceUpDefender(Ov002Effect *effect, Ov002E
 extern u32 Ov002_Random(u32 upperBound);
 extern int Ov002_AskForCoinChoice(int text);
 extern void Ov002_RequestCoinToss(int player, int slot, int count, int prediction);
-extern int Ov002_TryChangePosition(Ov002Effect *self, int player, int slot, int toggleFace,
-        int limit);
+extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot, int toggleFace,
+        int minFlipKind);
 extern int Ov002_GetSlotAttack(int player, int slot);
 extern int Ov002_GetSlotDefense(int player, int slot);
 extern int Ov002_DealEffectDamage(Ov002Effect *effect, int player, int amount);

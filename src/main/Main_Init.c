@@ -29,7 +29,7 @@ extern void *Memory_AllocIrqOff(int size);
 extern void Task_InvokeLockedIrq(void *block);
 extern void *Cartridge_GetHeaderCopy(void);       /* the cartridge header */
 extern void Save_Init(void);
-extern void G3d_InstallCommandBuffer(int *);
+extern void G3d_InstallCommandBuffer(int *p);
 extern int Save_WasDamaged(void);
 extern int ErrorScreen_ShowDamagedSave(void);
 extern int gGxDmaChannel;

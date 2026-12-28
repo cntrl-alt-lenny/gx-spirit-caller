@@ -1,13 +1,14 @@
-/* Ov002_CanRemoveFromGrave: bail if the opponent has Ov002_CountActiveCardsOf(0x1480), or if a
- * Ov002_CountActiveCards(0x159D) flag is set while arg1 lacks Ov002_CountActiveCardsOf(0x158B);
- * else 1. */
+#include "game/ov002_extra_cards.h"
+
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 extern int Ov002_CountActiveCards(int id);
 
-int Ov002_CanRemoveFromGrave(int arg0, int arg1) {
-    if (Ov002_CountActiveCardsOf(1 - arg0, 0x1480, -1) != 0)
+int Ov002_CanRemoveFromGrave(int player, int gravePlayer) {
+    if (Ov002_CountActiveCardsOf(1 - player, KYCOO_THE_GHOST_DESTROYER, -1) != 0) {
         return 0;
-    if (Ov002_CountActiveCards(0x159D) != 0 && Ov002_CountActiveCardsOf(arg1, 0x158B, -1) == 0)
+    }
+    if (Ov002_CountActiveCards(NECROVALLEY) != 0 &&
+            Ov002_CountActiveCardsOf(gravePlayer, 0x158B, -1) == 0)
         return 0;
     return 1;
 }

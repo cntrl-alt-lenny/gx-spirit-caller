@@ -4,16 +4,15 @@
 #define FRAME_FUSION 3
 
 extern int Card_GetFrame(int id);
-extern int Card_AllowsFusionSummon(int id);
-extern int Card_AllowsFusionSubstitute(int id);
+extern int Card_AllowsFusionSummon(int fusionId);
+extern int Card_AllowsFusionSubstitute(int fusionId);
 extern int Ov002_IsCardProhibited(int cardId, int copy);
 extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
 extern int Ov002_GetFieldOrGraveFusionAction(int player, int area, int index);
 
-/* Whether the player's monsters on the field and in the Graveyard are enough materials for the
- * Fusion Monster. Records the copies it would use in FUSION.copies. */
+/* Save accepted copies in FUSION.copies, field first, then removable Graveyard cards. */
 int Ov002_CanFuseFromFieldOrGrave(int player, int fusionId) {
-    int i;
+    int index;
 
     if (Card_GetFrame(fusionId) != FRAME_FUSION) {
         return 0;
@@ -29,21 +28,21 @@ int Ov002_CanFuseFromFieldOrGrave(int player, int fusionId) {
     FUSION.index = 0;
     FUSION.unk6b0 = Card_AllowsFusionSubstitute(fusionId) == 0;     /* 1 rules out substitutes */
     Ov002_LoadFusionRequirements();
-    for (i = 0; i <= LAST_MONSTER_SLOT; i++) {
-        if (Ov002_GetFieldOrGraveFusionAction(player, i, 0)) {
-            Ov002_MatchFusionMaterialSlot(player, i, 1);
-            FUSION.copies[(FUSION.start + FUSION.index++) & 127] = COPY(SLOT(player, i).card);
+    for (index = 0; index <= LAST_MONSTER_SLOT; index++) {
+        if (Ov002_GetFieldOrGraveFusionAction(player, index, 0)) {
+            Ov002_MatchFusionMaterialSlot(player, index, 1);
+            FUSION.copies[(FUSION.start + FUSION.index++) & 127] = COPY(SLOT(player, index).card);
             if (FUSION.index >= FUSION.required) {
                 return 1;
             }
         }
     }
     if (Ov002_CanRemoveFromGrave(player, player)) {
-        for (i = 0; i < DUEL.players[player & 1].graveCount; i++) {
-            if (Ov002_GetFieldOrGraveFusionAction(player, GRAVE, i)) {
-                Ov002_MatchFusionMaterialCard(DUEL.players[player & 1].grave[i].id, 1);
+        for (index = 0; index < DUEL.players[player & 1].graveCount; index++) {
+            if (Ov002_GetFieldOrGraveFusionAction(player, GRAVE, index)) {
+                Ov002_MatchFusionMaterialCard(DUEL.players[player & 1].grave[index].id, 1);
                 FUSION.copies[(FUSION.start + FUSION.index++) & 127] =
-                        COPY(DUEL.players[player & 1].grave[i]);
+                        COPY(DUEL.players[player & 1].grave[index]);
                 if (FUSION.index >= FUSION.required) {
                     return 1;
                 }

@@ -26,6 +26,17 @@ enum { ADDRESS_FAMILY_IPV4 = 2, SOCKET_TYPE_DATAGRAM = 2 };
 
 #include "game/socket_address.h"
 
+typedef struct {
+    int socket;
+    SocketAddress server;
+    unsigned char queryType;
+    char queryBody[63];
+    int querySize;
+    unsigned int sentTime;
+    int retries;
+} AvailabilityCheck; /* 0x58 */
+
+
 /* What SOC_GetHostByName returns. */
 typedef struct HostEntry {
     char *name;

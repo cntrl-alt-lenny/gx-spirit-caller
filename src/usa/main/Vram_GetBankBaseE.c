@@ -1,5 +1,5 @@
-#define VRAMCNT_E (*(volatile unsigned short *)0x0400100a)
+#include "../game/scene2d.h"
 
 void *Vram_GetBankBaseE(void) {
-    return (void *)((((VRAMCNT_E & 0x3c) >> 2) << 0xe) + 0x6200000);
+    return (void *)((((REG_DB_BG1CNT & BG_TILES(15)) >> 2) << 14) + 0x06200000);
 }

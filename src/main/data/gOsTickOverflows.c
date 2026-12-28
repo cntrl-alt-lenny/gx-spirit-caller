@@ -1,3 +1,3 @@
-#include <nitro/os.h>
+#include "game/tick_count.h"
 
-OSTick gOsTickOverflows;
+volatile unsigned long long gOsTickOverflows;

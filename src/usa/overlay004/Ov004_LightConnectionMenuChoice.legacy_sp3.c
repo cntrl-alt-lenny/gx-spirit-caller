@@ -1,15 +1,9 @@
 #include "ov004_wifi.h"
-
-typedef struct {
-    u8 v[4];
-} Table;
-
-extern const Table gOv004_ConnectionMenuPalettes;
-extern const Table gOv004_ConnectionStatusPalettes;
+#include "ov004_setup_tables.h"
 
 void Ov004_LightConnectionMenuChoice(void) {
-    Table a = gOv004_ConnectionMenuPalettes;
-    Table b = gOv004_ConnectionStatusPalettes;
+    UiPaletteTable a = gOv004_ConnectionMenuPalettes;
+    UiPaletteTable b = gOv004_ConnectionStatusPalettes;
     int n;
 
     if (gOv004_ConnectionMenuItem > 3) {

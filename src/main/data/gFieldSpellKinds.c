@@ -1,24 +1,7 @@
-/* gFieldSpellKinds (124 bytes, 4-aligned): sorted {key,idx} binary-search
- * table, 31 x 4-byte entries. Consumer: src/overlay002/
- * Ov002_FindFieldSpellEntry -- the same
- * generic binary-search helper as gCardModels's giant table,
- * Array_FindSorted(key, table, count, stride=4), count =
- * gFieldSpellCount[0] (already carved, src/main/data/gFieldSpellCount.c,
- * = 0x1d = 29). relocs.txt: zero relocations in this range (pure value
- * data, no pointers). 29 real entries (idx runs 0..28 in lockstep with
- * position, key ascending, sorted for binary search) + 1 sentinel
- * {0xffff,0} (same -1 idiom as gCardModels) + 1 trailing zero pad =
- * 31 x 4B = 124B exact, no leftover bytes.
- * Not const: original section is .data (delinks.txt line 4), not .rodata.
- */
-extern int gFieldSpellCount;   /* already carved: src/main/data/gFieldSpellCount.c, = 0x1d = 29 */
+#include "game/card_tables.h"
 
-typedef struct {
-    unsigned short key;  /* +0x00 sorted search key */
-    unsigned short idx;  /* +0x02 self-index 0..28 */
-} data_020c7ac4_rec;
-
-data_020c7ac4_rec gFieldSpellKinds[31] = {
+/* 29 entries sorted by card ID for Ov002_FindFieldSpellEntry, then a sentinel and a zero row. */
+FieldSpellKind gFieldSpellKinds[31] = {
     { 0x0000, 0 },  { 0x10f0, 1 },  { 0x10f1, 2 },  { 0x10f2, 3 },
     { 0x10f3, 4 },  { 0x10f4, 5 },  { 0x10f5, 6 },  { 0x1323, 7 },
     { 0x1344, 8 },  { 0x1345, 9 },  { 0x1346, 10 }, { 0x1347, 11 },

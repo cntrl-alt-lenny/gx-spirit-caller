@@ -18,7 +18,7 @@ extern int Card_GetFlipKind(int id);
 extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CountActiveCardsExceptSides(int cardId, int player, int immunity);
 extern int Ov002_GetSpellImmunityMask(int player, int slot);
-extern int Ov002_IsUnaffectedByTrap(int player, int slot, int otherSide);
+extern int Ov002_IsUnaffectedByTrap(int player, int slot, int opposingEffect);
 extern int Ov002_SlotHasAttribute(int player, int slot, int attribute);
 
 /* Who should control the card in a slot: its owner, or the other player with slot flag 0 set,

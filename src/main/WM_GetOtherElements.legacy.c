@@ -1,11 +1,12 @@
 #include "game/wm_scan.h"
 
+/* Skip game descriptors. Discard the list if the 8-bit running length exceeds the 8-bit bound. */
 ElementList WM_GetOtherElements(ScannedNetwork *input) {
     ElementList result;
-    unsigned char *p;
+    unsigned char *element;
     int i;
-    unsigned char limit;
-    unsigned char total;
+    unsigned char available;
+    unsigned char bytesRead;
 
     if (input->gameBytes != 0) {
         result.count = 0;
@@ -15,25 +16,25 @@ ElementList WM_GetOtherElements(ScannedNetwork *input) {
     if (result.count == 0) {
         return result;
     }
-    if (result.count > 16) {
-        result.count = 16;
+    if (result.count > sizeof(result.entries) / sizeof(result.entries[0])) {
+        result.count = sizeof(result.entries) / sizeof(result.entries[0]);
     }
-    total = 0;
-    p = input->unk40;
-    limit = input->unk00 * 2 - 0x40;
+    bytesRead = 0;
+    element = input->unk40;
+    available = input->unk00 * 2 - 0x40;
     for (i = 0; i < result.count; i++) {
         unsigned char length;
 
-        result.entries[i].type = p[0];
-        result.entries[i].length = p[1];
-        result.entries[i].data = p + 2;
+        result.entries[i].type = element[0];
+        result.entries[i].length = element[1];
+        result.entries[i].data = element + 2;
         length = result.entries[i].length + 2;
-        total += length;
-        if (total > limit) {
+        bytesRead += length;
+        if (bytesRead > available) {
             result.count = 0;
             return result;
         }
-        p += length;
+        element += length;
     }
     return result;
 }

@@ -1,6 +1,63 @@
 /* Runs the script up to its next command, or to its end. */
 #include "game/ov000_story.h"
 
+CommandName gOv000_CommandNames[COMMANDS] = {
+    { "", 0 },
+    { "DrawText", 2 },
+    { "WaitText", 0 },
+    { "BustupSet", 2 },
+    { "BustupExp", 2 },
+    { "BustupMove", 4 },
+    { "WaitMove", 1 },
+    { "Name", 2 },
+    { "NameIdx", 2 },
+    { "Select", 3 },
+    { "WaitSelect", 0 },
+    { "GetSelResult", 0 },
+    { "AddTime", 1 },
+    { "SetTimeMin", 1 },
+    { "GotoNextDay", 0 },
+    { "GetTime", 0 },
+    { "SaveGame", 0 },
+    { "SetFold", 1 },
+    { "GetWriteError", 0 },
+    { "GameHalt", 0 },
+    { "SetDuelType", 4 },
+    { "SetBg", 3 },
+    { "SetBgImm", 3 },
+    { "SetBgNow", 0 },
+    { "SetBgRoomBtm", 0 },
+    { "WaitBg", 0 },
+    { "GetBgNum", 0 },
+    { "RetBg", 0 },
+    { "Wipe", 2 },
+    { "WaitWipe", 0 },
+    { "Window", 1 },
+    { "WinWait", 0 },
+    { "PlayBGM", 1 },
+    { "StopBGM", 0 },
+    { "PlaySE", 1 },
+    { "StopSE", 1 },
+    { "PlayLastBGM", 0 },
+    { "PlayFirstBGM", 0 },
+    { "SetFlag", 2 },
+    { "GetFlag", 1 },
+    { "SetBright", 3 },
+    { "SetBlend", 3 },
+    { "SetBrightWait", 0 },
+    { "MoveToStructure", 1 },
+    { "WaitMoveToStructure", 0 },
+    { "SetNextMode", 1 },
+    { "WaitTime", 1 },
+    { "WinWave", 2 },
+    { "StopMapBGM", 0 },
+    { "SetBlackRoom", 1 },
+    { "InitTarget", 0 },
+    { "MapWarp", 3 },
+    { "GetFirstSpirit", 0 },
+    { "StopMapWin", 1 },
+};
+
 void Ov000_StepScript(void) {
     Instruction *code = data_ov000_021c8c40.state.code;
     int sp = data_ov000_021c8c40.state.sp;
@@ -37,8 +94,8 @@ void Ov000_StepScript(void) {
         case OP_COMMAND:
             if (gOv000_Commands[instruction.b]) {
                 if (gOv000_Commands[instruction.b](
-                        &stack[sp - gOv000_CommandNames_ArgumentCount[instruction.b].argumentCount])) {
-                    sp -= gOv000_CommandNames_ArgumentCount[instruction.b].argumentCount;
+                        &stack[sp - gOv000_CommandNames[instruction.b].argumentCount])) {
+                    sp -= gOv000_CommandNames[instruction.b].argumentCount;
                 } else {
                     pc--;
                 }

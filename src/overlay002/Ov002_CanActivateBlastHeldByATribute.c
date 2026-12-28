@@ -1,44 +1,26 @@
-#include "game/ov002_duel.h"
-
-typedef struct {
-    u16 f0;
-    u16 bit0 : 1;
-    u16 idx : 5;
-    u16 kind : 6;
-    u16 pad : 4;
-    int pad1[4];
-    void *ptr;
-} Obj;
-
-typedef struct {
-    int side;
-    int pad[6];
-    int idx;
-} St;
-
-extern St gOv002_Battle;
+#include "game/ov002_battle.h"
 
 extern int Card_IsSpecialSummonOnly(int card);
 extern int Card_IsToken(int id);
 
-int Ov002_CanActivateBlastHeldByATribute(Obj *self) {
+int Ov002_CanActivateBlastHeldByATribute(Ov002Effect *effect) {
     u32 id;
 
-    if (self->kind != 18) {
+    if (effect->event != EVENT_ATTACK) {
         return 0;
     }
-    if (self->ptr == 0) {
+    if (effect->value == 0) {
         return 0;
     }
-    if (gOv002_Battle.side != 1 - self->bit0) {
+    if (BATTLE.player != 1 - effect->player) {
         return 0;
     }
-    id = gOv002_Duel.players[gOv002_Battle.side & 1].slots[gOv002_Battle.idx].card.id;
+    id = SLOT(BATTLE.player, BATTLE.slot).card.id;
     if (id == 0) {
         return 0;
     }
     if (Card_IsSpecialSummonOnly(id) == 0 && Card_IsToken(id) == 0) {
-        if (gOv002_Duel.players[gOv002_Battle.side & 1].slots[gOv002_Battle.idx].card.marked) {
+        if (SLOT(BATTLE.player, BATTLE.slot).card.marked) {
             return 1;
         }
     }

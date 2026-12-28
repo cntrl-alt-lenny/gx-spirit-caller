@@ -1,12 +1,7 @@
 #include "ov004_wifi.h"
-
-struct Byte {
-    u8 value;
-};
-
-extern struct Byte gOv004_SearchAgainPalette;
+#include "ov004_setup_tables.h"
 
 void Ov004_LightSearchAgainButton(void) {
-    struct Byte b = gOv004_SearchAgainPalette;
+    UiPaletteIndex b = gOv004_SearchAgainPalette.palette;
     Ov004_LoadPalette(gOv004_AccessPoints->litPalettes, b.value, b.value);
 }

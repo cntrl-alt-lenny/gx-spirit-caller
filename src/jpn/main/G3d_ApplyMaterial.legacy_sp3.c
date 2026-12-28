@@ -1,19 +1,19 @@
+#include "../game/display_tables.h"
+
 #include <nnsys/g3d_ge.h>
 #include "../game/library_objects.h"
 
 extern G3dMatResult gG3dMaterialResults[];
 extern G3dGlobal gG3dGlobal;
-extern unsigned int gG3dMatColorOwnMasks[];
 
-/* Makes material `id` current: builds its result, or takes a stored one, and sends it to the
- * geometry engine. mode is the option of the command: 0x40 stores the result, 0x20 and 0x40 use a
- * stored one. */
-void G3d_ApplyMaterial(G3dRenderState *state, int mode, G3dMaterial *material, unsigned int id) {
+/* Recording stores results in any mode. Without that array, 0x40 can cache a result.
+ * Both 0x20 and 0x40 can reuse one. */
+void G3d_ApplyMaterial(G3dRenderState *state, int mode, G3dMaterial *material, unsigned int materialIndex) {
     int timing;
     int skip;
     G3dMatResult *result;
 
-    state->material = id;
+    state->material = materialIndex;
     state->flags |= G3D_STATE_MATERIAL_SET;
     state->matResult = &state->tmpMatResult;
     if (state->callback[G3D_SBC_MAT] != 0) {
@@ -37,21 +37,21 @@ void G3d_ApplyMaterial(G3dRenderState *state, int mode, G3dMaterial *material, u
         G3dMatResult *recorded = state->renderObj->recordedMaterials;
 
         if (recorded != 0 && !(state->flags & G3D_STATE_RECORD)) {
-            result = &recorded[id];
+            result = &recorded[materialIndex];
         } else if ((mode == 0x20 || mode == 0x40) &&
-            (state->matCached[id >> 5] & (1 << (id & 31)))) {
+            (state->matCached[materialIndex >> 5] & (1 << (materialIndex & 31)))) {
             if (recorded != 0) {
-                result = &recorded[id];
+                result = &recorded[materialIndex];
             } else {
-                result = &gG3dMaterialResults[id];
+                result = &gG3dMaterialResults[materialIndex];
             }
         } else {
             if (recorded != 0) {
-                state->matCached[id >> 5] |= 1 << (id & 31);
-                result = &state->renderObj->recordedMaterials[id];
+                state->matCached[materialIndex >> 5] |= 1 << (materialIndex & 31);
+                result = &state->renderObj->recordedMaterials[materialIndex];
             } else if (mode == 0x40) {
-                state->matCached[id >> 5] |= 1 << (id & 31);
-                result = &gG3dMaterialResults[id];
+                state->matCached[materialIndex >> 5] |= 1 << (materialIndex & 31);
+                result = &gG3dMaterialResults[materialIndex];
             } else {
                 result = &state->tmpMatResult;
             }
@@ -62,7 +62,7 @@ void G3d_ApplyMaterial(G3dRenderState *state, int mode, G3dMaterial *material, u
                 unsigned int offset = ((G3dMaterialSet *)materials)->materials.entriesOffset;
                 unsigned char *entries = dict + offset;
                 unsigned char *data = materials + *(unsigned int *)(entries +
-                    *(unsigned short *)entries * id + 4);
+                    *(unsigned short *)entries * materialIndex + 4);
 
                 if (((G3dMaterial *)data)->flags & G3D_MAT_WIREFRAME) {
                     result->flags |= G3D_RESULT_WIREFRAME;
@@ -108,8 +108,8 @@ void G3d_ApplyMaterial(G3dRenderState *state, int mode, G3dMaterial *material, u
             {
                 G3dRenderObj *obj = state->renderObj;
 
-                if (obj->matAnm != 0 && (obj->matHints[id >> 5] & (1 << (id & 31)))) {
-                    obj->matAnmFunc(result, obj->matAnm, id);
+                if (obj->matAnm != 0 && (obj->matHints[materialIndex >> 5] & (1 << (materialIndex & 31)))) {
+                    obj->matAnmFunc(result, obj->matAnm, materialIndex);
                 }
             }
             if (result->flags & G3D_RESULT_TEXMTX_TO_SEND) {

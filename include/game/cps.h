@@ -13,6 +13,7 @@
 
 #include <nitro/os_thread.h>
 #include <nitro/types.h>
+#include "game/socket_callbacks.h"
 
 typedef struct CpsSocket CpsSocket;
 typedef struct CpsSsl CpsSsl;
@@ -412,7 +413,6 @@ typedef struct CpsReassembly {
 extern OSThreadInfo gOsThreadInfo;
 extern u32 gOwnIpAddress;
 extern void *(*gCpsAlloc)(u32 size);
-extern void (*gCpsFree)(void *block);
 extern u8 gOwnMacAddress[]; /* our MAC address */
 extern CpsSslSession gSslSessionCache[CPS_SSL_SESSION_COUNT];
 extern u16 gSslCipherSuites[2]; /* the suites we offer and accept: SSL_RSA_RC4_128_... */

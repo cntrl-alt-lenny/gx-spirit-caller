@@ -1,7 +1,7 @@
 #include "../game/ov002_chain.h"
 
 extern int Ov002_CanSlotGoToGrave(int player, int index);
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CanSpecialSummon(int player);
 extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
 extern int Ov002_IsZoneUsable(int player, int slot);
 

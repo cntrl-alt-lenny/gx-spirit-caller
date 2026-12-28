@@ -24,3 +24,75 @@ src/usa/overlay012/Ov012_MoveCamera.c:
     complete
     .text start:0x021c9cc0 end:0x021cbe94
     .bss start:0x021cc5c0 end:0x021ccb20
+
+src/usa/overlay012/data/gOv012_WeekdayFiles.c:
+    complete
+    .rodata start:0x021cbfd0 end:0x021cbff8
+
+src/usa/overlay012/gOv012_ButtonAnimations.c:
+    complete
+    .rodata start:0x021cbf8c end:0x021cbf98
+
+src/usa/overlay012/gOv012_ButtonPositions.c:
+    complete
+    .rodata start:0x021cbf98 end:0x021cbf9c
+
+src/usa/overlay012/gOv012_ButtonCallbacks.c:
+    complete
+    .rodata start:0x021cbf9c end:0x021cbfa0
+
+src/usa/overlay012/gOv012_ButtonSizes.c:
+    complete
+    .rodata start:0x021cbfa0 end:0x021cbfc4
+
+src/usa/overlay012/gOv012_OutlinePositions.c:
+    complete
+    .rodata start:0x021cbfc4 end:0x021cbfd0
+
+src/usa/overlay012/data/gOv012_HitMapPaths.c:
+    complete
+    .rodata start:0x021cbff8 end:0x021cc010
+
+src/usa/overlay012/data/gOv012_HighlightPaths.c:
+    complete
+    .rodata start:0x021cc010 end:0x021cc028
+
+src/usa/overlay012/gOv012_NextObjects.c:
+    complete
+    .rodata start:0x021cc028 end:0x021cc040
+
+src/usa/overlay012/gOv012_ObjectMenus.c:
+    complete
+    .rodata start:0x021cc040 end:0x021cc058
+
+src/usa/overlay012/data/gOv012_BackgroundPaths.c:
+    complete
+    .rodata start:0x021cc058 end:0x021cc070
+
+src/usa/overlay012/gOv012_CameraPoints.c:
+    complete
+    .rodata start:0x021cc070 end:0x021cc0a0
+
+src/usa/overlay012/gOv012_RoomFiles.c:
+    complete
+    .rodata start:0x021cc0a0 end:0x021cc108
+
+src/usa/overlay012/gOv012_MapPicturePaths.c:
+    complete
+    .rodata start:0x021cc108 end:0x021cc1a8
+
+src/usa/overlay012/data/gOv012_PathEmpty.c:
+    complete
+    .data start:0x021cc1c0 end:0x021cc2f0
+
+src/usa/overlay012/gOv012_RoomSteps.c:
+    complete
+    .data start:0x021cc2f0 end:0x021cc304
+
+src/usa/overlay012/data/ov012_roomPaths.c:
+    complete
+    .data start:0x021cc304 end:0x021cc548
+
+src/usa/overlay012/data/gOv012_PathSave.c:
+    complete
+    .data start:0x021cc548 end:0x021cc5c0

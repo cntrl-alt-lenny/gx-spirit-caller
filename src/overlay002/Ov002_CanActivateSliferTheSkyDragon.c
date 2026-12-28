@@ -1,7 +1,7 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_summon.h"
 
-extern int Ov002_GetSlotDefense(int a, int b);
+extern int Ov002_GetSlotDefense(int player, int slot);
 
 /* A monster was summoned to the other side, is face up and has at most 2000 DEF. */
 int Ov002_CanActivateSliferTheSkyDragon(Ov002Effect *effect) {

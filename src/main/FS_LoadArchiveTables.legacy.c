@@ -16,13 +16,13 @@ static inline void LoadTable(FsFile *file, FSArchive *archive, void **table, u32
     }
 }
 
-/* Loads both tables of an archive to memory, so that later reads of them are copies. Returns the
- * size of the buffer this needs and does nothing when `limit` is smaller. */
+/* Return the required buffer size. Load both tables only when the buffer is large enough. */
 unsigned int FS_LoadArchiveTables(FSArchive *archive, void *tables, unsigned int limit) {
     unsigned int required;
     int size = archive->region1Size + archive->region2Size + 32;
 
-    if ((required = ((unsigned int)size + 31) & ~31) <= limit) {
+    required = ((unsigned int)size + 31) & ~31;
+    if (required <= limit) {
         FsFile file;
         char *dst = (char *)(((unsigned int)tables + 31) & ~31);
 

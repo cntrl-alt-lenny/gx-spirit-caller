@@ -9,10 +9,10 @@ int Ov006_GetLetterSection(CardStore *store, int letter) {
         return gOv006_AsciiSections[letter];
     }
     key = ((letter >> 8) & 0xff) | ((u8)letter << 8);
-    index = Array_FindSorted(&key, gOv006_LetterTables[LETTERS], LETTER_COUNT, sizeof(u16),
+    index = Array_FindSorted(&key, gOv006_LetterTables.letters, LETTER_COUNT, sizeof(u16),
         Ov006_CompareLetters);
     if (index >= LETTER_COUNT) {
         return -1;
     }
-    return ((s8 *)gOv006_LetterTables[LETTER_SECTIONS])[index] - 1;
+    return gOv006_LetterTables.sections[index] - 1;
 }

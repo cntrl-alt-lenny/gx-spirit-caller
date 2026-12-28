@@ -1,5 +1,3 @@
-/* Pointer slot. */
+#include "game/data_strings.h"
 
-extern char gDwcApKeyFirstTableXor;
-
-void *gDwcApKeyFirstTableXorPointer = &gDwcApKeyFirstTableXor;
+signed char *gDwcApKeyFirstTableXorPointer = (signed char *)gDwcApKeyFirstTableXor;

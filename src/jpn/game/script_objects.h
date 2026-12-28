@@ -96,8 +96,8 @@ enum {
     ANIMATE_NODES = 1, ANIMATE_COLOURS = 2, ANIMATE_MATRICES = 4, ANIMATE_TEXTURES = 8,
     ANIMATE_VISIBILITY = 16, ANIMATE_KEEP = 0x80
 };
-/* ScriptModel.idMode: the polygon ID is 0, the next of a range, or one of the script's choice. */
-enum { MODEL_ID_ZERO, MODEL_ID_CYCLE, MODEL_ID_OFFSET };
+/* Polygon IDs can be automatic (zero for meshes), cycled or offset by the script. */
+enum { MODEL_ID_AUTO, MODEL_ID_CYCLE, MODEL_ID_OFFSET };
 enum { SCRIPT_MODEL_MOTIONS = 6, SCRIPT_MODEL_ANIMATION_FILES = 2 };
 
 /* What a model from an archive has loaded; a mesh uses none of it. */
@@ -164,16 +164,30 @@ typedef struct ScriptModel {
     };
 } ScriptModel;                      /* 0x16c bytes */
 
-typedef struct {
-    ScriptModel *models;
-    int count;
-} ScriptModelPool;
+#include "script_model_pool.h"
 
 typedef struct {
     short first, count;
 } ScriptIdRange;                    /* polygon IDs */
 
-extern ScriptModelPool gScriptModelPool;
+/* These draws use the signed counter following the pool and polygon ID ranges. */
+typedef struct {
+    char pad00[0x2c];
+    short first, count, offsetBase, offsetCount, drawCounter;
+} DrawState;
+
+extern ModelTexture gScriptModelTexture;      /* the texture of ScriptModelState */
+
+typedef struct {
+    int count[3];
+} RangeCounts;
+
+typedef struct {
+    RangeCounts initial;            /* polygon IDs in each range, to start with */
+    unsigned char unexplained[28];
+} ScriptRangeTable;
+
+extern const ScriptRangeTable gScriptModelRangeCounts;
 
 /* The model pool with the data that follows it under other labels: the texture at gScriptModelTexture, the
  * ranges and the counter at gScriptModelRanges. Some functions reach all of it from the pool. */
@@ -240,7 +254,13 @@ typedef struct {
     CellBank *cells;
     CellAnimation *cellAnimations[SCRIPT_SPRITE_CELLS];     /* 0x08 */
     void *loaded[2];                /* 0x68: the files */
-    char unk70[0x60];               /* the playback of the animations */
+    union {
+        char unk70[0x60];
+        struct {
+            u16 paused[SCRIPT_SPRITE_CELLS];
+            u16 playbackFlags[SCRIPT_SPRITE_CELLS];  /* bit 0 restarts the animation */
+        };
+    };
     u32 mask;                       /* 0xd0: bit n: animation n is drawn */
 } ScriptCellSet;                    /* 0xd4 bytes */
 

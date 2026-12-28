@@ -1,3 +1,4 @@
-/* 4-byte scalar in .data. */
+#include "game/display_flag.h"
 
-int gGX_IsDispOn = 0x1;
+/* Only the first element is read. The rest of this word is unexplained. */
+unsigned short gGX_IsDispOn[2] = { 1 };

@@ -11,7 +11,7 @@ extern void Runtime_SetRandomSeed(u32 seed); /* seed the generator with the fram
 extern int rand(void); /* next value, 0 to 32767 */
 
 static inline void init_weights(int *weights) {
-    unsigned int spirit = gSaveState.data.looks;
+    unsigned int spirit = SAVE_STATE.data.looks;
 
     weights[0] = 7;
     weights[1] = 2;

@@ -2,7 +2,7 @@
 
 extern int Ov002_RemoveSlotAndKeepEffects(Ov002Effect *effect, int player, int slot, int flags);
 extern int Ov002_GetSlotController(int player, int slot, int keptOnly);
-extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
 int Ov002_ResolveRemoveSelfKeepingEffects(Ov002Effect *effect) {
     if (effect->category == 1) {

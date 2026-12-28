@@ -339,9 +339,25 @@ src/overlay016/Ov016_LoadSpirit.c:
     complete
     .text start:0x021b8cd8 end:0x021b8de8
 
+src/overlay016/data/gOv016_EnSitaFiles.c:
+    complete
+    .rodata start:0x021b8de8 end:0x021b8df8
+
 src/overlay016/gOv016_CursorColours.c:
     complete
     .rodata start:0x021b8df8 end:0x021b8e04
+
+src/overlay016/data/gOv016_FcSitaFiles.c:
+    complete
+    .rodata start:0x021b8e04 end:0x021b8e14
+
+src/overlay016/data/gOv016_FcUeFiles.c:
+    complete
+    .rodata start:0x021b8e14 end:0x021b8e24
+
+src/overlay016/data/gOv016_PdaSpriteFiles.c:
+    complete
+    .rodata start:0x021b8e24 end:0x021b8e34
 
 src/overlay016/gOv016_ScrollBarAreas.c:
     complete
@@ -425,6 +441,22 @@ src/overlay016/gOv016_FriendMenuSteps.c:
     complete
     .data start:0x021b8f80 end:0x021b8f90
 
+src/overlay016/data/gOv016_PathEnSitaNcgr.c:
+    complete
+    .data start:0x021b8f90 end:0x021b9000
+
+src/overlay016/data/gOv016_PathTomodatiUeBg.c:
+    complete
+    .data start:0x021b9020 end:0x021b9064
+
+src/overlay016/data/gOv016_PathEnDescback.c:
+    complete
+    .data start:0x021b9064 end:0x021b90a4
+
+src/overlay016/data/gOv016_PathFcUeNanr.c:
+    complete
+    .data start:0x021b90a4 end:0x021b9184
+
 src/overlay016/data/gOv016_CodeButtons.c:
     complete
     .data start:0x021b9184 end:0x021b9198
@@ -437,9 +469,45 @@ src/overlay016/gOv016_EraseAllButton.c:
     complete
     .data start:0x021b91ac end:0x021b921c
 
+src/overlay016/data/gOv016_PathBgMycode.c:
+    complete
+    .data start:0x021b921c end:0x021b927c
+
+src/overlay016/data/gOv016_PathCursor.c:
+    complete
+    .data start:0x021b927c end:0x021b92b4
+
+src/overlay016/data/gOv016_FriendCodeFormat.c:
+    complete
+    .data start:0x021b92b4 end:0x021b9304
+
+src/overlay016/data/gOv016_PathPdaObjNclr.c:
+    complete
+    .data start:0x021b9304 end:0x021b9374
+
 src/overlay016/data/gOv016_RosterBackButton.c:
     complete
     .data start:0x021b9374 end:0x021b939c
+
+src/overlay016/data/gOv016_CountFormat.c:
+    complete
+    .data start:0x021b939c end:0x021b93ec
+
+src/overlay016/data/gOv016_PathTomodatiBar.c:
+    complete
+    .data start:0x021b93ec end:0x021b940c
+
+src/overlay016/data/ov016_characterPaths.c:
+    complete
+    .data start:0x021b941c end:0x021b9454
+
+src/overlay016/data/gOv016_NumberFormat.c:
+    complete
+    .data start:0x021b9454 end:0x021b96d8
+
+src/overlay016/data/gOv016_PathBustupNcer.c:
+    complete
+    .data start:0x021b96d8 end:0x021b9740
 
 src/overlay016/gOv016_SceneState.c:
     complete

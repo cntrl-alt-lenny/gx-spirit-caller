@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "game/rom_header.h"
 
-int gCardRomHeader = 0x27ffe00;
+RomHeader *gCardRomHeader = (RomHeader *)0x027ffe00;

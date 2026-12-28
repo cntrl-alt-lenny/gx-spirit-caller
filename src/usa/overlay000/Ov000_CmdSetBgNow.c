@@ -1,7 +1,7 @@
 /* SetBgNow(): fades to the picture of the place where the player is on the map. */
 #include "../game/ov000_story.h"
 
-int Ov000_CmdSetBgNow(void) {
+int Ov000_CmdSetBgNow(int *args) {
     int place, area;
     int picture = Ov011_GetPlayerPicture(&place, &area);
     int variant = Scene_GetDefaultBgVariant(place, area);

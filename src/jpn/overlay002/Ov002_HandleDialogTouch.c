@@ -1,3 +1,4 @@
+#include "../game/ov002_duel_tables.h"
 #include "../game/ov002_dialog.h"
 
 extern void Touch_GetPoint(int *out_a, int *out_b);
@@ -12,8 +13,6 @@ extern int Ov002_IsDialogChoiceEnabled(Ov002Dialog *dialog, int index);
 extern void Ov002_DrawDialogChoice(Ov002Dialog *dialog, int index);
 extern int Ov002_GetDialogTop(Ov002Dialog *dialog);
 extern void Ov002_HandleCardListTouch(Ov002Dialog *dialog);
-typedef struct { int v[2]; } Pair;
-extern Pair gOv002_ResultTouchRowY;
 
 void Ov002_HandleDialogTouch(Ov002Dialog *dialog) {
     int x, y;
@@ -87,7 +86,7 @@ void Ov002_HandleDialogTouch(Ov002Dialog *dialog) {
         }
         break;
     case PROMPT_RESULT: {
-        Pair positions = gOv002_ResultTouchRowY;
+        Ov002ResultRowPositions positions = gOv002_ResultTouchRowY;
         for (i = 0; i < 2; i++) {
             if (y >= positions.v[i] && y < positions.v[i] + 16) {
                 oldIndex = i + 1;

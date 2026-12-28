@@ -7,7 +7,7 @@ struct FbSelf {
     u16 kind : 6;
 };
 
-extern int gOv002_HEROFlashGraveCardIds[];
+extern const int gOv002_HEROFlashGraveCardIds[];
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
 extern int Ov002_FindLastInGraveById(int player, int code);

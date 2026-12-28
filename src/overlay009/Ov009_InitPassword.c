@@ -5,8 +5,9 @@
 #define MUSIC_MA1 15
 extern int SysWork_GetPartOfDay(void);                 /* 0 to 2: which of the three */
 extern void Object3d_Init(int count);           /* makes room for 3D objects */
-extern int TextureVram_Init(u16 textureBanks, u16 paletteBanks, u32 size, u32 source,
-        u32 paletteSize);
+extern int TextureVram_Init(u16 textureBanks, u16 paletteBanks, u32 compressedEnd,
+        u32 compressedStart,
+        u32 paletteStart);
 extern void Text_LoadFontsTo(int mask, char *dst, int unused);   /* loads fonts, one bit for each */
 
 /* The two bits of SWAP_BUFFERS, sent by Ov009_RunPassword. */

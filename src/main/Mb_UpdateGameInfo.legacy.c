@@ -1,37 +1,28 @@
-typedef struct {
-    char pad_00[0xc];
-    unsigned char field_c;
-} data_021a9850_t;
-extern data_021a9850_t data_021a9850;
+#include "game/download_play.h"
 
-extern int Mb_SelectGameInfo(void);
-extern void Mb_StartGameInfoFragments(void);
-extern void Mb_SendGameInfoFragment(int gameGroup, unsigned short groupId, unsigned char flags);
-extern void Mb_RestartRosterUpdate(void);
-extern void Mb_SendGameInfoUpdate(int gameGroup, unsigned short groupId, unsigned char flags);
-
+/* Try one fragment or one roster update if a game is available. Neither checks the send result. */
 void Mb_UpdateGameInfo(int gameGroup, unsigned short groupId, unsigned char flags) {
-    int r;
+    int selected;
 
     for (;;) {
-        switch (data_021a9850.field_c) {
+        switch (data_021a9850.state) {
         case 0:
-        case 1:
-            r = Mb_SelectGameInfo();
-            if (r == 0) {
+        case MB_INFO_IDLE:
+            selected = Mb_SelectGameInfo();
+            if (selected == 0) {
                 return;
             }
             break;
-        case 2:
+        case MB_INFO_SELECTED:
             Mb_StartGameInfoFragments();
             break;
-        case 3:
+        case MB_INFO_FRAGMENTS:
             Mb_SendGameInfoFragment(gameGroup, groupId, flags);
             return;
-        case 4:
+        case MB_INFO_FRAGMENTS_SENT:
             Mb_RestartRosterUpdate();
             break;
-        case 5:
+        case MB_INFO_ROSTER:
             Mb_SendGameInfoUpdate(gameGroup, groupId, flags);
             return;
         case 6:

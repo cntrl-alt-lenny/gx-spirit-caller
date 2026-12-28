@@ -1,7 +1,4 @@
-extern unsigned short data_021026ec;
-extern unsigned short gMbLifeTimeParam2;
-extern unsigned short gMbWmLifeTimeLastArg;
-extern unsigned short gMbLifeTimeParam1;
+#include "game/download_values.h"
 
 typedef union WmEvent WmEvent;
 union WmEvent;
@@ -13,6 +10,6 @@ extern void Mb_HandleParentWirelessEvent(WmEvent *event);
 
 void MBi_OnInitializeDone(void) {
     Mb_ReportWirelessError(0x80, WM_SetIndCallback(Mb_HandleParentWirelessEvent));
-    Mb_ReportWirelessError(0x1d, WM_SetLifeTime((int)Mb_HandleParentWirelessEvent, gMbLifeTimeParam1, gMbLifeTimeParam2,
-        data_021026ec, gMbWmLifeTimeLastArg));
+    Mb_ReportWirelessError(0x1d, WM_SetLifeTime((int)Mb_HandleParentWirelessEvent, gMbLifeTimeParam1[0], gMbLifeTimeParam2[0],
+        data_021026ec[0], gMbWmLifeTimeLastArg[0]));
 }

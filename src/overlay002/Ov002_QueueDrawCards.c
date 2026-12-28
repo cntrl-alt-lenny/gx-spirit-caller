@@ -1,3 +1,6 @@
+#include "game/ov002_chain.h"
+#include "game/ov002_effect_cards.h"
+#include "game/ov002_event_detail.h"
 #include "game/card_ids.h"
 #include "game/ov002_areas.h"
 #include "game/ov002_battle.h"
@@ -5,10 +8,7 @@
 #include "game/ov002_field.h"
 #include "game/ov002_turn.h"
 
-/* The card as the "drawn" event and its triggers receive it. */
-struct DrawnCard { u32 copy:9; u32 player:1; u32 byEffect:1; u32 unk11:21; };
-
-enum { EVENT_DRAWN = 0x19 };
+enum { PIKERU_S_SECOND_SIGHT = 0x18d5 };
 
 extern char gOv002_Duel_DeckCount[];
 extern char gOv002_Duel_GraveCount[];
@@ -22,25 +22,24 @@ extern int Ov002_SlotHasCurrentTurnEffectValue(int player, int slot, int effectI
 extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern int Ov002_CountActiveMonstersOfIncludingBattle(int player, int id);
 extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
-        unsigned short value);
+extern void Ov002_QueueAddSlotEffect(
+        int player, int slot, unsigned short effectKey, int kindAndParameter, unsigned short value);
 extern void Ov002_QueueUpdateEffectNodeToClear(int player, int slot, int effectId, int value);
 extern void Ov002_QueueShowActiveCardEffects(int player, int cardId);
 extern void Ov002_QueueShowCardEffect(int player, int cardId);
 extern void Ov002_QueueSendCardId(int player, int cardId);
-extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern void Ov002_QueueShowHandCard(int player, int copy);
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
 extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
-extern int Ov002_HasPendingEffectForCopy(int val);
+extern int Ov002_HasPendingEffectForCopy(int copy);
 extern void Ov002_RecordEvent(int event, u32 details);
 extern void Ov002_AddCountersToActiveCardsOf(int player, int cardId, int amount);
 
-/* Queues count draws for the player, with everything that reacts to a draw. reason is 0 for the
- * normal draw; otherwise the draw is by an effect, and reason is the drawing card's ID, or 1 from
- * Ov002_DrawCards. Returns 0 if count is 0, the draw is stopped, or the Deck has too few cards. */
+/* A zero reason means a normal draw. After the blocker checks, queue even an overdraw,
+ * but skip card events when the Deck cannot supply all the draws. */
 int Ov002_QueueDrawCards(int player, int count, int reason) {
     int crushVirus, devastationVirus, special, anyWatcher, overflow;
     unsigned long offset;
@@ -48,19 +47,21 @@ int Ov002_QueueDrawCards(int player, int count, int reason) {
     int i;
     int cardId;
     Ov002CardWord *card;
-    struct DrawnCard drawn, appropriated;
+    Ov002EventDetail drawn, appropriated;
     crushVirus = Ov002_SlotHasEffect(player, PLAYER_EFFECTS, CRUSH_CARD_VIRUS);
     devastationVirus = Ov002_SlotHasEffect(player, PLAYER_EFFECTS, DECK_DEVASTATION_VIRUS);
-    offset = Ov002_SlotHasEffect(player, PLAYER_EFFECTS, 0x18d5);
+    offset = Ov002_SlotHasEffect(player, PLAYER_EFFECTS, PIKERU_S_SECOND_SIGHT);
     special = reason == 0x1209 ? 1 : 0;
     anyWatcher = offset | (devastationVirus | (special | crushVirus));
     offset = PLAYER_OFFSET(player);
     overflow = (u32)count > *(u32 *)(gOv002_Duel_DeckCount + offset) ? 1 : 0;
-    if (count <= 0) return 0;
-    if (TURN.phase != 0) {
+    if (count <= 0) {
+        return 0;
+    }
+    if (TURN.phase != DRAW_PHASE) {
         other = 1 - player;
-        if (Ov002_CountActiveMonstersOfIncludingBattle(other, 0x178b) != 0) {
-            Ov002_QueueShowActiveCardEffects(other, 0x178b);
+        if (Ov002_CountActiveMonstersOfIncludingBattle(other, PROTECTOR_OF_THE_SANCTUARY) != 0) {
+            Ov002_QueueShowActiveCardEffects(other, PROTECTOR_OF_THE_SANCTUARY);
             return 0;
         }
     } else if (player == TURN.turnPlayer) {
@@ -72,17 +73,17 @@ int Ov002_QueueDrawCards(int player, int count, int reason) {
     Ov002_BeginEventGroup();
     i = 0;
     if (count > 0) {
-        card = (Ov002CardWord *)((char *)&DUEL + offset + 0x260);       /* the Deck */
+        card = ((Ov002Player *)((char *)&DUEL + offset))->deck;
         do {
             int command = player ? DUEL_CMD_PLAYER_BIT : 0;
             int byEffect = reason ? 1 : 0;
             command |= DUEL_CMD_DRAW_CARDS;
             Ov002_QueueCommand((u16)command, (u16)byEffect, 1, 0);
             if (!overflow) {
-                drawn.player = player;
-                drawn.byEffect = reason != 0;
-                drawn.copy = COPY_AT(card);
-                Ov002_RecordEvent(EVENT_DRAWN, *(u32 *)&drawn);
+                drawn.draw.player = player;
+                drawn.draw.hasReason = reason != 0;
+                drawn.draw.copy = COPY_AT(card);
+                Ov002_RecordEvent(EVENT_CARD_DRAWN, *(u32 *)&drawn);
                 if (anyWatcher) {
                     cardId = card->id;
                     Ov002_QueueSendCardId(player, cardId);
@@ -97,7 +98,7 @@ int Ov002_QueueDrawCards(int player, int count, int reason) {
                             Ov002_AddPlayerEffect(
                                     player, DECK_DEVASTATION_VIRUS, 2, (u16)COPY_AT(card));
                     }
-                    if (special && Card_GetType(cardId) == 0x16)
+                    if (special && Card_GetType(cardId) == CARD_TYPE_SPELL)
                         Ov002_AddPlayerEffect(player, 0x1209, 2, (u16)COPY_AT(card));
                 }
                 switch (card->id) {
@@ -125,7 +126,9 @@ int Ov002_QueueDrawCards(int player, int count, int reason) {
         } while (i < count);
     }
     Ov002_EndEventGroup();
-    if (overflow) return 0;
+    if (overflow) {
+        return 0;
+    }
     Ov002_AddCountersToActiveCardsOf(player, SOLEMN_WISHES, 1);
     other = 1 - player;
     {
@@ -133,14 +136,14 @@ int Ov002_QueueDrawCards(int player, int count, int reason) {
         Ov002CardWord *source;
         u32 triggerBase;
         int slot;
-        source = (Ov002CardWord *)((char *)&DUEL + PLAYER_OFFSET(other) + 0x94);
-        triggerBase = CARD_TRIGGER(TRIGGER_BITS(EVENT_DRAWN), other, 0, 0);
+        source = &DUEL.players[other & 1].slots[FIRST_BACK_ROW].card;
+        triggerBase = CARD_TRIGGER(TRIGGER_BITS(EVENT_CARD_DRAWN), other, 0, 0);
         for (slot = FIRST_BACK_ROW; slot < FIELD_SLOT; slot++,
                 source = (Ov002CardWord *)((char *)source + sizeof(Ov002Slot))) {
             if (Ov002_IsCardActiveAt(other, slot, APPROPRIATE)) {
-                appropriated.player = player;
-                appropriated.byEffect = 1;
-                appropriated.copy = 0;
+                appropriated.draw.player = player;
+                appropriated.draw.hasReason = 1;
+                appropriated.draw.copy = 0;
                 u32 trigger =
                         triggerBase | ((u32)((unsigned long long)slot << 16) & 0x1f0000);
                 Ov002_TryTriggerEffect(trigger | (u16)source->id, (u16)COPY_AT(source),
@@ -157,8 +160,8 @@ int Ov002_QueueDrawCards(int player, int count, int reason) {
         /* A byte for each player drawing. */
         amount = count << (player * 8);
         for (; side < 2; side++) {
-            source = (Ov002CardWord *)((char *)&DUEL + PLAYER_OFFSET(side) + 0x94);
-            row = (char *)&DUEL + PLAYER_OFFSET(side) + 0x64;   /* steps with source */
+            source = &DUEL.players[side & 1].slots[FIRST_BACK_ROW].card;
+            row = (char *)&DUEL + PLAYER_OFFSET(side) + SLOT_OFFSET(FIRST_BACK_ROW);
             for (slot = FIRST_BACK_ROW; slot < FIELD_SLOT;
                     source = (Ov002CardWord *)((char *)source + sizeof(Ov002Slot)),
                     row += sizeof(Ov002Slot), slot++) {
@@ -172,8 +175,8 @@ int Ov002_QueueDrawCards(int player, int count, int reason) {
         Ov002CardWord *source;
         u32 triggerBase;
         int slot;
-        source = (Ov002CardWord *)((char *)&DUEL + offset + 0x30);
-        triggerBase = CARD_TRIGGER(TRIGGER_BITS(EVENT_DRAWN), player, 0, 0);
+        source = &((Ov002Player *)((char *)&DUEL + offset))->slots[0].card;
+        triggerBase = CARD_TRIGGER(TRIGGER_BITS(EVENT_CARD_DRAWN), player, 0, 0);
         for (slot = 0; slot <= LAST_MONSTER_SLOT; slot++,
                 source = (Ov002CardWord *)((char *)source + sizeof(Ov002Slot))) {
             if (Ov002_IsCardActiveAt(player, slot, 0x1911))
@@ -191,8 +194,8 @@ int Ov002_QueueDrawCards(int player, int count, int reason) {
         base = (char *)&DUEL + offset;
         anyWatcher = (((u32)player << 31) & 0x80000000);     /* now the trigger's player bit */
         {
-            row = base + 0x64;                                  /* steps with source */
-            source = (Ov002CardWord *)(base + 0x94);
+            row = base + SLOT_OFFSET(FIRST_BACK_ROW);
+            source = &((Ov002Player *)base)->slots[FIRST_BACK_ROW].card;
             triggerBase = anyWatcher | 0x200000;
             for (slot = FIRST_BACK_ROW; slot < FIELD_SLOT; slot++, row += sizeof(Ov002Slot),
                     source = (Ov002CardWord *)((char *)source + sizeof(Ov002Slot))) {
@@ -213,7 +216,7 @@ int Ov002_QueueDrawCards(int player, int count, int reason) {
             u32 trigger;
             player = 0;
             if ((u32)player < *(u32 *)(gOv002_Duel_GraveCount + offset)) {
-                entry = (Ov002CardWord *)(base + 0x418);
+                entry = ((Ov002Player *)base)->grave;
                 trigger = anyWatcher | 0x4e1a61;    /* Dasher's trigger, from the Grave */
                 do {
                     copy = COPY_AT(entry);
@@ -222,7 +225,7 @@ int Ov002_QueueDrawCards(int player, int count, int reason) {
                         Ov002_TryTriggerEffect(trigger, (u16)copy, 0);
                     player++;
                     entry++;
-                } while ((u32)player < *(u32 *)(base + 0x14));      /* graveCount */
+                } while ((u32)player < ((Ov002Player *)base)->graveCount);
             }
         }
     }

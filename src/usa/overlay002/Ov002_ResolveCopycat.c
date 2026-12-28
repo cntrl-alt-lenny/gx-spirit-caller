@@ -2,8 +2,8 @@
 #include "game/ov002_core.h"
 #include "../game/ov002_effect.h"
 
-extern int Ov002_IsTargetStillThere(Ov002Effect *effect, int idx, int *out);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *ctx);
+extern int Ov002_IsTargetStillThere(Ov002Effect *effect, int index, int *location);
+extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
 extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
 int Ov002_ResolveCopycat(Ov002Effect *effect) {
  int pair;

@@ -6,7 +6,7 @@ extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Card_IsElementalHero(int id);
 extern int Ov002_IsNormalMonsterInSlot(int player, int slot);
 extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
-        u16 kind, u16 value);
+        u16 kindAndParameter, u16 value);
 
 int Ov002_ResolveHEROFlash(Ov002Effect *effect)
 {

@@ -1,7 +1,7 @@
 #include "../game/ov002_effects.h"
 #include "game/card_ids.h"
 
-extern int Ov002_CountActiveMonstersIncludingBattle(int arg0);
+extern int Ov002_CountActiveMonstersIncludingBattle(int cardId);
 extern void Ov002_QueueSetFieldSpell(int cardId);
 
 int Ov002_RecheckFieldSpell(void) {
@@ -11,11 +11,9 @@ int Ov002_RecheckFieldSpell(void) {
     u32 leavingSlots = DUEL.leavingSlots;
     int id;
 
-    int word;
     for (player = 0, leavingBit = FIELD_SLOT; player < 2; player++, leavingBit += 16) {
 
-        word = *(int *)&SLOT(player, FIELD_SLOT).card;
-        id = ((unsigned)(word << 19)) >> 19;
+        id = SLOT(player, FIELD_SLOT).card.id;
         if (id != 0 && SLOT(player, FIELD_SLOT).faceUp != 0 &&
                 (((SLOT(player, FIELD_SLOT).flags >> 1) | (SLOT(player, FIELD_SLOT).flags >> 2)) &
                         1) == 0 &&

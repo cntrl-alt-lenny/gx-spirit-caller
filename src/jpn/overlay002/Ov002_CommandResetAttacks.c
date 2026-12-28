@@ -5,7 +5,7 @@
 
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_CountMonsters(int player);
-extern void Ov002_WriteSlotFlag(int arg0, int arg1, int arg2, int arg3);
+extern void Ov002_WriteSlotFlag(int player, int slot, int bit, int enabled);
 extern void Ov002_AppendSlotEffect(int player, int slot, int kindAndParameter, int pair, int value);
 extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern int Ov002_HasAttackOption(int player, int slot, int mode);

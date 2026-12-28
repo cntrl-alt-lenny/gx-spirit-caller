@@ -1,5 +1,3 @@
-/* Pointer slot. */
+#include "game/data_strings.h"
 
-extern char gDwcApKeyPostShuffleXorBytes;
-
-void *gDwcApKeyPostShuffleXorKey = &gDwcApKeyPostShuffleXorBytes;
+signed char *gDwcApKeyPostShuffleXorKey = (signed char *)gDwcApKeyPostShuffleXorBytes;

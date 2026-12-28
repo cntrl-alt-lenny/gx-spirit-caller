@@ -1,16 +1,20 @@
 #include <nitro/pxi.h>
 
+#define RTC_TAG 5
+
 typedef struct {
-    int f0;
-    int f4;
-    int f8;
-    int fc;
-    char pad10[0x1c - 0x10];
-    int f1c;
-} State;
+    int busy;
+    void (*callback)(int result, int arg);
+    void *out;
+    void *out2;
+    int arg;
+    unsigned int command;
+    int pending;
+    void (*alarm)(void);
+} RtcState;
 
 extern unsigned short gRtcInitDone;
-extern State gRtcState;
+extern RtcState gRtcState;
 extern void PXI_SetFifoRecvCallback(int slot, void (*value)(int, unsigned int, int));
 extern void RtcCommonCallback(int unused, unsigned int message, int error);
 
@@ -19,13 +23,13 @@ void RTC_Init(void) {
         return;
     }
     gRtcInitDone = 1;
-    gRtcState.f0 = 0;
-    gRtcState.f4 = 0;
-    gRtcState.f1c = 0;
-    gRtcState.f8 = 0;
-    gRtcState.fc = 0;
+    gRtcState.busy = 0;
+    gRtcState.callback = 0;
+    gRtcState.alarm = 0;
+    gRtcState.out = 0;
+    gRtcState.out2 = 0;
     PXI_Init();
-    while (PXI_IsCallbackReady(5, 1) == 0) {
+    while (PXI_IsCallbackReady(RTC_TAG, 1) == 0) {
     }
-    PXI_SetFifoRecvCallback(5, RtcCommonCallback);
+    PXI_SetFifoRecvCallback(RTC_TAG, RtcCommonCallback);
 }

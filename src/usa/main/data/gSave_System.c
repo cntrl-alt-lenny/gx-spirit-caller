@@ -1,1 +1,3 @@
-char gSave_System[2348];
+#include "../../game/system_work.h"
+
+SavedSystem gSave_System;

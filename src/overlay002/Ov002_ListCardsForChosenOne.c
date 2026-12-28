@@ -3,12 +3,11 @@
 
 extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
-void Ov002_ListCardsForChosenOne(int arg0, int unused1, int unused2)
-{
+void Ov002_ListCardsForChosenOne(int player, int unusedCard, int unusedFilter) {
     int i;
-    int p = 1 - arg0;
+    int opponent = 1 - player;
 
     for (i = 0; i < 3; i++) {
-        Ov002_AddToCardList(p, HAND, gOv002_Duel.requestValues[i + 1]);
+        Ov002_AddToCardList(opponent, HAND, gOv002_Duel.requestValues[i + 1]);
     }
 }

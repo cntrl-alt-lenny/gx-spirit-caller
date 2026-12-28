@@ -1,3 +1,5 @@
+#include "game/network_text.h"
+
 /* gDwcMatchReservationKey (12 bytes, 4-aligned): string constant.
  * "dwc_mresv" (9 chars + NUL, zero-padded to 12 bytes (automatic from array
  * size > literal length)).

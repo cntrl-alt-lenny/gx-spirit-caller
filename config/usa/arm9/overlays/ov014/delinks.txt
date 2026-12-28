@@ -112,3 +112,19 @@ src/usa/overlay014/sinit_ov014_021b4b44.c:
 src/usa/overlay014/sinit_ov014_021b4b70.c:
     complete
     .init start:0x021b4b70 end:0x021b4b9c
+
+src/usa/overlay014/gOv014_CharaMakeSteps.c:
+    complete
+    .data start:0x021b4bc0 end:0x021b4bd8
+
+src/usa/overlay014/data/gOv014_PathBottanNcer.c:
+    complete
+    .data start:0x021b4bd8 end:0x021b4c48
+
+src/usa/overlay014/data/ov014_playerPaths.c:
+    complete
+    .data start:0x021b4c90 end:0x021b4ce0
+
+src/usa/overlay014/data/ov014_clothingPaths.c:
+    complete
+    .data start:0x021b4e34 end:0x021b4f40

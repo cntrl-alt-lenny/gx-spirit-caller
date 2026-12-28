@@ -22,8 +22,8 @@ void SysWork_Init(void) {
     system->chapter = 1;
     system->part = 1;
     system->partStep = 1;
-    system->unk928 = 0;
-    system->unk8d8 = 1;
+    system->holdPart = 0;
+    system->chapterEnabled = 1;
     system->noFade = 1;
     system->keepMusic = 3;
     system->openPlaces = 0x177;     /* map places 1 to 3, 5 to 7 and 9 */

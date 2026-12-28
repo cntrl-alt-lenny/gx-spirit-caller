@@ -1,6 +1,8 @@
+#include "game/card_tables.h"
+
 /* gDuelistGiftCards (4260 bytes, 4-aligned): PresentCard table, 71 entries x
  * 3 tiers x 10 signed shorts. Values transcribed from
- * extract/eur/files/BSC/PresentCard.inc (mkPresentCard.pl, 12/2/2006) —
+ * files/BSC/PresentCard.inc of the European game (mkPresentCard.pl, 12/2/2006) —
  * the shipping arm9 blob is byte-identical to this table.
  *
  * mwcc (2.0/sp1p5) requires an explicit brace for EVERY level here,
@@ -17,10 +19,6 @@
  * Trailing `// N` comments are the .inc file's own row numbers for
  * cross-referencing.
  */
-
-typedef struct {
-    short tiers[3][10];
-} PresentCardEntry;
 
 const PresentCardEntry gDuelistGiftCards[71] = {
     { { { -1, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } } },

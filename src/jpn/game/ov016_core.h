@@ -237,20 +237,23 @@ extern void Ov016_LoadClothes(FriendInfo *info, SpriteFiles *paths);
 extern void Ov016_LoadDisk(FriendInfo *info, SpriteFiles *paths);
 extern void Ov016_LoadSpirit(FriendInfo *info, SpriteFiles *paths);
 
-extern const SpriteFiles gOv016_EnSitaFiles, gOv016_FcSitaFiles,
+extern const SpriteFiles gOv016_EnSitaFiles, gOv016_FcSitaFiles, gOv016_FcUeFiles,
     gOv016_PdaSpriteFiles;
 extern const CursorColours gOv016_CursorColours;
 extern const ScrollBarArea gOv016_ScrollBarAreas[SCROLL_AREAS];
 extern const int gOv016_FloatOffsets[8];    /* pixels */
-extern const char gOv016_FriendCodeFormat[];    /* "%04d-%04d-%04d" */
+extern char gOv016_FriendCodeFormat[];    /* "%04d-%04d-%04d" */
 extern char gOv016_CountFormat[];           /* "%02d" */
 extern char gOv016_NumberFormat[];          /* "%d" */
 
 /* Paths. */
 extern char gOv016_PathTomodatiUeBg[];      /* upper background */
-extern char gOv016_PathTomodatiSitaBg[];     /* lower, the same file */
+extern char gOv016_PathTomodatiSitaBg[], gOv016_PathRosterSitaBg[];     /* lower, the same file */
 extern char gOv016_PathEnDescback[];        /* behind the help */
 extern char gOv016_PathEnEntrance[];        /* the lower screen of the menu */
+extern char gOv016_PathBgMycode[], gOv016_PathBgNewcode[];
+extern char gOv016_PathBgButtonframe[];     /* behind the keys */
+extern char gOv016_PathCursor[], gOv016_PathCursorSita[];
 extern char gOv016_PathTomodatiBarBg[], gOv016_PathTomodatiBar[];       /* the rows */
 extern char gOv016_PathNameBar[], gOv016_PathLevelBar[];
 extern char gOv016_PathDialogBase[], gOv016_PathDialogUnite[];
@@ -345,7 +348,7 @@ extern int Ov016_AddDialogSprites(Dialog *dialog);
 
 /* The Wi-Fi library. */
 typedef struct DwcUserData DwcUserData;
-extern DwcUserData gSave_DwcUserData;           /* the player */
+#include "../game/saved_user.h"
 extern u64 DWC_CreateFriendKey(DwcUserData *self);  /* the player's own code, or 0 */
 extern int DWC_CheckValidConsole(DwcUserData *userData);
 extern int DWC_CheckFriendKey(DwcUserData *userData, u64 key);

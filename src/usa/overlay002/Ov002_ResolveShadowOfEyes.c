@@ -2,7 +2,7 @@
 #include "../game/ov002_battle.h"
 
 extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot, int toggleFace,
-        int limit);
+        int minFlipKind);
 extern char gOv002_Duel_BattlePosition[];
 
 /* Turns a face-down card in defence position face up in attack position. */

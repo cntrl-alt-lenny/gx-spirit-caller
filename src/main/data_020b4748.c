@@ -1,4 +1,7 @@
-/* 16-element const u16 array (32 bytes).
+#include "game/display_tables.h"
+
+/* The colour palette for text. Entry 15 is white.
+ * 16-element const u16 array (32 bytes).
  *
  * Address 0x020b4748, size exactly 32 bytes (16 × u16). Size is naturally
  * 4-byte aligned, so mwldarm's .rodata-section-size rounding doesn't add

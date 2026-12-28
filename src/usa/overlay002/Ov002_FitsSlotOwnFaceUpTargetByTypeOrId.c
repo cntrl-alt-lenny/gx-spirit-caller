@@ -2,9 +2,9 @@
 
 extern int gOv002_Battle[];
 extern int Ov002_GetSlotLevel(int player, int slot);
-extern int Ov002_GetSlotAttack(int a, int b);
-extern int Ov002_IsFieldSpell(int arg0);
-extern int Ov002_SlotMatchesCardId(int a, int b, int c);
+extern int Ov002_GetSlotAttack(int player, int slot);
+extern int Ov002_IsFieldSpell(int cardId);
+extern int Ov002_SlotMatchesCardId(int player, int slot, int cardId);
 extern int Ov002_IsNormalMonsterInSlot(int player, int slot);
 
 int Ov002_FitsSlotOwnFaceUpTargetByTypeOrId(Ov002Effect *effect, int player, int slot) {

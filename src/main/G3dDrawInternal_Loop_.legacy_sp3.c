@@ -1,6 +1,6 @@
-#include "game/library_objects.h"
+#include "game/model_callbacks.h"
 
-extern void (*gG3dSbcCommandFuncs[])(G3dRenderState *state, int mode);
+
 
 void G3dDrawInternal_Loop_(G3dRenderState *state) {
     do {

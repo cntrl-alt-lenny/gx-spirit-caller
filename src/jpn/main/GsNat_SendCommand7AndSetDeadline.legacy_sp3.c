@@ -1,8 +1,8 @@
+#include "../game/network_text.h"
+
 #include <runtime/intrinsics.h>
 
 #include "../game/datagrams.h"
-
-extern unsigned char gGsNatPacketMarker[6];  /* the marker that starts a NAT negotiation packet */
 
 /* Sends a ping to the other side and sets the deadline: of the next try or, when already connected,
  * of the end of the negotiation. It goes out from the game's socket, if there is one. */

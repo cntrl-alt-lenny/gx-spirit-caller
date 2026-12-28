@@ -2,26 +2,24 @@
 #include "../game/ov002_effect_steps.h"
 
 extern int Card_IsMonster(int id);
-extern int Card_CanBeNormalSummoned(int arg); /* 0 for a Special-Summon-only monster and for card 0x17c4 */
-extern int Ov002_CountFreeMonsterZones(int arg0);
-extern int Ov002_IsCardVisible(int player, int area, int index); /* Is the card visible? */
-extern int Ov002_CanSpecialSummon(int a);
-extern int Ov002_CanSpecialSummonCard(int player, int cardId); /* Can the player Special Summon this card? */
+extern int Card_CanBeNormalSummoned(int arg);
+extern int Ov002_CountFreeMonsterZones(int player);
+extern int Ov002_IsCardVisible(int player, int area, int index);
+extern int Ov002_CanSpecialSummon(int player);
+extern int Ov002_CanSpecialSummonCard(int player, int cardId);
 extern void Ov002_QueueShowTargetAtDeckTop(int player);
 extern void Ov002_QueueSendCardId(int player, int cardId);
 extern void Ov002_SendDeckTopToGrave(int a, int b, int c);
 extern void Ov002_QueueFlipDeckTopDisplay(int player);
 extern void Ov002_QueueDeckShuffle(int player);
-extern void Ov002_BeginEventGroup(void); /* Opens a group of events. */
-extern void Ov002_EndEventGroup(void); /* Closes it. */
-extern void Ov002_RequestShowOtherDeck(int player); /* Offers a look at the other player's Deck. */
-/* Special Summons a card. The player chooses the position. */
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
+extern void Ov002_RequestShowOtherDeck(int player);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
+        int sourceAndFlags);
 
-/* Turns up the top card of the Deck, one per step, until it is a monster that passes
- * Card_CanBeNormalSummoned. That one is Special Summoned if it can be. Every other card is sent to the
- * Graveyard, or removed from play if a rule says so. If the Deck has only Special-Summon-only
- * monsters or none, the opponent may look through it and it is shuffled. */
+/* Reveal one card per step. Stop at the first monster that can be Normal Summoned.
+ * Send it away if there is no free zone or the player or card fails a pre-summon check. */
 int Ov002_ResolveMonsterGate(Ov002Effect *effect) {
     int state = EFFECTS.resolveResult;
 

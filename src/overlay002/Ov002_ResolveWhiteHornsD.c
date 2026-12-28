@@ -13,13 +13,15 @@ extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player, void *card, int opp
 int Ov002_ResolveWhiteHornsD(Ov002Effect *effect) {
     switch (EFFECTS.resolveResult) {
     case RESOLVE_BEGIN:
-        if (!Ov002_CanRemoveFromGrave(effect->player, 1 - effect->player)) return 0;
+        if (!Ov002_CanRemoveFromGrave(effect->player, 1 - effect->player)) {
+            return 0;
+        }
         EFFECTS.targetIndex = 0;        /* counts the cards removed */
-        if (effect->unk7) {             /* number of list targets stored */
+        if (effect->choiceCount) {
             int i;
 
             Ov002_BeginEventGroup();
-            for (i = effect->unk7 - 1; i >= 0; i--) {
+            for (i = effect->choiceCount - 1; i >= 0; i--) {
                 u32 location = Ov002_FindCard(Ov002_GetTargetCopy(effect, i));
                 int area = (u8)((u16)location >> 8);
 
@@ -39,8 +41,12 @@ int Ov002_ResolveWhiteHornsD(Ov002Effect *effect) {
         int slot = effect->slot;
         Ov002CardWord *card = &SLOT(player, slot).card;
 
-        if (effect->copy != COPY(*card)) return 0;
-        if (SLOT(player, slot).faceUp == 0) return 0;
+        if (effect->copy != COPY(*card)) {
+            return 0;
+        }
+        if (SLOT(player, slot).faceUp == 0) {
+            return 0;
+        }
         Ov002_QueueAddSlotEffect(player, slot, effect->id, 3, (u16)(EFFECTS.targetIndex * 300));
         return 0;
     }

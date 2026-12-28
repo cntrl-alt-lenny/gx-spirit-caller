@@ -7,7 +7,7 @@ extern unsigned char gOv002_HandCounts[];
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetIcon(int id);
 extern int Card_IsMonster(int id);
-extern int Ov002_IsSpellTrapSetBlocked(int id);
+extern int Ov002_IsSpellTrapSetBlocked(int cardId);
 extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CountSpellsAndTraps(int player);
 extern int Ov002_CountFreeSpellZones(int player);

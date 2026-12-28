@@ -1,16 +1,11 @@
-#include "game/ov002_effect.h"
+#include "game/ov002_effect_steps.h"
 
-/* Ov002_ResolveFinalCountdown: if Ov002_SlotHasEffect(bit0, 11, f0) is clear, kick
- * Ov002_AddPlayerEffect with
- * the d016c CF0 value. */
-#include "ov002_core.h"
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
-
-int Ov002_ResolveFinalCountdown(Ov002Effect *self) {
-    if (Ov002_SlotHasEffect(self->player, 0xB, self->id) == 0)
-        Ov002_AddPlayerEffect(self->player, self->id, 5,
-                            (u16)*(int *)(data_ov002_022d016c + 0xCF0));
+/* Keep the original starting turn if the countdown is already running. */
+int Ov002_ResolveFinalCountdown(Ov002Effect *effect) {
+    if (Ov002_SlotHasEffect(effect->player, PLAYER_EFFECTS, effect->id) == 0) {
+        Ov002_AddPlayerEffect(effect->player, effect->id, 5, (u16)TURN.turnCount);
+    }
     return 0;
 }

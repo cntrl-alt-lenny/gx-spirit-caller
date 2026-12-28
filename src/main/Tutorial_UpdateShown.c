@@ -10,7 +10,7 @@ int Tutorial_UpdateShown(void) {
     int changed = 0;
     int i;
 
-    CardData_Load(gSaveState.data.language);
+    CardData_Load(SAVE_STATE.data.language);
     Tutorial_ListShown(shown, read);
     for (i = 0; i < 8; i++) {
         if ((shown[i] ^ save->tutorialShown[i]) != 0) {

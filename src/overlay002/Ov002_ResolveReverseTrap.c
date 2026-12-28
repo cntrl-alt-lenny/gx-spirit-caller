@@ -13,7 +13,7 @@
  *     ldmia sp!, {r3, pc}
  */
 
-extern void Ov002_AddPlayerEffect(int player, int b, int c, int d);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
 int Ov002_ResolveReverseTrap(Ov002Effect *p) {
     Ov002_AddPlayerEffect(0, p->id, 1, 0);

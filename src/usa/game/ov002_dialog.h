@@ -26,16 +26,11 @@ typedef struct {
 } Ov002DialogButton;            /* 0x20 */
 
 typedef struct {
-    int palette;
     const char *name;
+    int palette;
 } Ov002ButtonKind;
 
-typedef struct {
-    Ov002ButtonKind kinds[17];  /* by Ov002DialogButton.label */
-    int last;                   /* what it is for is not known */
-} Ov002ButtonKinds;
-
-extern const Ov002ButtonKinds gOv002_DialogButtonKinds;
+extern const Ov002ButtonKind gOv002_DialogButtonStyles[];
 
 typedef struct {
     int unk0, unk4;

@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_GetSlotAttack(int player, int slot);
 extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern int Ov002_DealEffectDamage(Ov002Effect *card, int side, int amount);
 extern void Ov002_QueueGainLifePoints(int side, int amount);

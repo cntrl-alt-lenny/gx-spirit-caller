@@ -2,7 +2,6 @@
 
 #define OAM_CHAR_MASK 0x3ff
 
-extern const u8 gOv004_SecurityCells[SECURITY_KINDS];    /* cells of the padlocks */
 extern const u8 gOv004_SignalLevelCells[SIGNAL_LEVELS];     /* cells of the signal bars */
 
 /* Makes the padlock and the signal bars of each row, and notes the first
@@ -18,11 +17,11 @@ void Ov004_CreateAccessPointIcons(void) {
     }
     for (row = 0; row < count; row++) {
         gOv004_AccessPoints->security[row] =
-            Ov004_CreateCellEntry(UI_BOTTOM, gOv004_SecurityCells[0]);
+            Ov004_CreateCellEntry(UI_BOTTOM, gOv004_SecurityCells.values[0]);
         gOv004_AccessPoints->signal[row] =
             Ov004_CreateCellEntry(UI_BOTTOM, gOv004_SignalLevelCells[0]);
     }
-    cells = gOv004_SecurityCells;
+    cells = gOv004_SecurityCells.values;
     for (i = 0; i < SECURITY_KINDS; i++) {
         Ov004_CopyCell(UI_BOTTOM, *cells, gOv004_AccessPoints->security[0]);
         gOv004_AccessPoints->securityChars[i] =

@@ -1,35 +1,26 @@
-typedef struct {
-    char pad[0x38];
-    void *data;
-} Entry;
+#include "game/script_state.h"
 
-typedef struct {
-    char pad0[0x12b4];
-    Entry entries[0x90];
-    short end, start;
-} Block;
-
-extern Block gScriptShared;
 extern void Task_Invoke(void *block);
 
+/* The original advances the end of the ring, so it only frees data at the front. */
 int LoadQueue_Reset(void) {
-    Block *block = &gScriptShared;
-    Entry *e;
-    short index = gScriptShared.start;
+    ScriptShared *shared = &gScriptShared;
+    ScriptLoadRequest *entry;
+    short index = gScriptShared.loadStart;
 
-    if (index != gScriptShared.end) {
+    if (index != gScriptShared.loadEnd) {
         do {
-            e = &block->entries[index];
-            if (e->data != 0) {
-                Task_Invoke(e->data);
-                e->data = 0;
+            entry = &shared->loads[index];
+            if (entry->data != 0) {
+                Task_Invoke(entry->data);
+                entry->data = 0;
             }
-            block->end++;
-            if (block->end >= 0x90) {
-                block->end = 0;
+            shared->loadEnd++;
+            if (shared->loadEnd >= SCRIPT_LOADS) {
+                shared->loadEnd = 0;
             }
-            index = block->start;
-        } while (index != block->end);
+            index = shared->loadStart;
+        } while (index != shared->loadEnd);
     }
     return 1;
 }

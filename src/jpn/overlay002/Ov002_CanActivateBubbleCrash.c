@@ -1,15 +1,15 @@
-extern char gOv002_Duel[];
+#include "../game/ov002_field.h"
+
 extern int Ov002_CountFieldCardsIncludingBattle(int player);
 
-int Ov002_CanActivateBubbleCrash(void)
-{
-    int i;
+int Ov002_CanActivateBubbleCrash(void) {
+    int player;
 
-    for (i = 0; i < 2; i++) {
-        unsigned int n = Ov002_CountFieldCardsIncludingBattle(i);
-        unsigned int v = *(unsigned int *)(gOv002_Duel + (i & 1) * 0x868 + 0xc);
-        v += n;
-        if (v >= 6) {
+    for (player = 0; player < 2; player++) {
+        u32 fieldCount = Ov002_CountFieldCardsIncludingBattle(player);
+        u32 total = DUEL.players[player & 1].handCount;
+        total += fieldCount;
+        if (total >= 6) {
             return 1;
         }
     }

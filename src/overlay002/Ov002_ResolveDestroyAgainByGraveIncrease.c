@@ -5,7 +5,7 @@
 
 extern int Ov002_GetFittingSlots(void *effect);
 extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
-extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern int Ov002_CountFittingSlots(Ov002Effect *effect);
 extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
 extern void Ov002_ShowPrompt(int player, int text);

@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "game/cert_oids.h"
 
-int gCpsCertOidCommonName = 0x30455;
+unsigned char gCpsCertOidCommonName[4] = { 0x55, 0x04, 0x03, 0 };

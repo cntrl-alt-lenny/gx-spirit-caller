@@ -6,11 +6,11 @@ extern int Ov002_DestroySlot(Ov002Effect *effect, int player, int slot);
 extern void Ov002_QueueSendCardId(int player, int cardId);
 extern void Ov002_QueueWait(int threshold);
 
-#define PROTECTS_TRAPS 0x10     /* unk4 of an effect: see Ov002_CanMoveSlotByEffect */
+enum { HEAVY_STORM = 0x131b };
 
-/* Reply to an effect of the other player that destroys Spell or Trap Cards. The set Trap Cards in
- * question are shown and set again, and the previous effect is marked PROTECTS_TRAPS. If it has one
- * target and that is a Trap Card, this card is destroyed. */
+/* Reveal and reset the affected face-down Traps. For the listed single-target effects,
+ * destroy this card only if a different Trap is targeted.
+ * Mark the previous effect to protect the Traps. */
 int Ov002_ResolveTrapProtection(Ov002Effect *effect, Ov002Effect *previous) {
     int target;
     int player, slot, id, i;
@@ -60,7 +60,7 @@ int Ov002_ResolveTrapProtection(Ov002Effect *effect, Ov002Effect *previous) {
             }
             Ov002_DestroySlot(effect, effect->player, effect->slot);
         }
-        previous->copyFlags |= PROTECTS_TRAPS;
+        previous->trapsProtected = 1;
         return 0;
     case GREENKAPPA:
         for (i = 0; i < 2; i++) {
@@ -82,10 +82,10 @@ int Ov002_ResolveTrapProtection(Ov002Effect *effect, Ov002Effect *previous) {
                 Ov002_QueueFlipCardDisplay(targetPlayer, targetSlot, 0);
             }
         }
-        previous->copyFlags |= PROTECTS_TRAPS;
+        previous->trapsProtected = 1;
         return 0;
     case HARPIES_FEATHER_DUSTER:
-    case 0x131b:
+    case HEAVY_STORM:
     case 0x131c:
     case 0x1321: {
         Ov002Player *players = DUEL.players;
@@ -99,7 +99,7 @@ int Ov002_ResolveTrapProtection(Ov002Effect *effect, Ov002Effect *previous) {
                 Ov002_QueueFlipCardDisplay(effect->player, i, 0);
             }
         }
-        previous->copyFlags |= PROTECTS_TRAPS;
+        previous->trapsProtected = 1;
         return 0;
     }
     }

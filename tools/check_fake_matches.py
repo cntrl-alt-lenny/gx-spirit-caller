@@ -6,7 +6,7 @@ other than real C.
 The three-ROM SHA-1 proves the bytes; it cannot prove the bytes came from code.
 A "fake match" is source that makes the build byte-identical without being a
 decompilation of the function. This lint names the patterns that mean that in
-this project, each for a reason (rounds 004 and 005). Six are lexical (they
+this project, each for a reason (rounds 004 and 005). Seven are lexical (they
 read the source) and one reads the built objects:
 
   raw-data-directive
@@ -26,13 +26,16 @@ read the source) and one reads the built objects:
       spelled. Literal pools and jump tables are referenced, so honest code is
       clean: 0 findings over the 7,867 C units of the EUR build.
   section-override
-      `__declspec(section ...)` or `__attribute__((section ...))`, also when
-      reached through a macro: places an object in a section of the author's
-      choosing, the way a byte array is put into `.text`.
+      An explicit section attribute, including a __declspec name from
+      #pragma define_section, or a #pragma section data_type/code_type
+      selection. Follows attribute lists and simple macros across headers,
+      but not every macro that stands for __attribute__ or wraps its list.
   data-in-pragma-section
-      A file-scope object defined inside a `#pragma section X begin/end`
-      region. The project uses those regions only to put static-initializer
+      A statement with `=` between the begin and end of a `#pragma section X`
+      region, outside plain function bodies, unless it starts with extern or
+      typedef. The project uses those regions only to put static-initializer
       functions in `.init`; data there is bytes planted in a code section.
+      An object written without `=` is not seen.
   text-unit-without-function
       A `.c`/`.cpp` unit whose `delinks.txt` entry claims `.text` but whose
       source defines no function: the `.text` bytes cannot come from code.
@@ -136,9 +139,10 @@ _DIRECTIVE_RE = re.compile(
 _DIRECTIVE_BODY_RE = re.compile(
     r"(?:^|[;{}:])\s*(?:" + _DIRECTIVE_WORDS + r")\b", re.MULTILINE | re.IGNORECASE
 )
-_SECTION_OVERRIDE_RE = re.compile(
-    r"__declspec\s*\(\s*section\b|__attribute__\s*\(\(\s*(?:__)?section(?:__)?\b"
-)
+_DEFINE_SECTION_RE = re.compile(r"^[ \t]*#[ \t]*pragma[ \t]+define_section[ \t]+(\w+)", re.M)
+_SECTION_TYPE_RE = re.compile(
+    r"^[ \t]*#[ \t]*pragma[ \t]+section[ \t]+(?:data|code)_type\b", re.M)
+_ATTRIBUTE_TOKEN_RE = re.compile(r"[A-Za-z_]\w*|[();{}]")
 _PRAGMA_SECTION_RE = re.compile(r"^[ \t]*#[ \t]*pragma[ \t]+section[ \t]+(\w+)[ \t]+(begin|end)\b",
                                 re.MULTILINE)
 _REGISTER_PIN_RE = re.compile(r"\bregister\b[^;(){}]*\b(?:__asm__|__asm|asm)\s*\(")
@@ -169,6 +173,9 @@ class Aliases:
 
     directive: set[str] = field(default_factory=set)   # expands to a data directive
     section: set[str] = field(default_factory=set)     # expands to a section override
+    section_names: set[str] = field(default_factory=set)  # only inside __declspec
+    attributes: set[str] = field(default_factory=lambda: {"__section__", "__section", "section__"})
+    declspec: set[str] = field(default_factory=set)    # wrappers such as ATTR(x)
     pin: set[str] = field(default_factory=set)         # expands to a whole register pin
     asm_suffix: set[str] = field(default_factory=set)  # expands to `asm("r4")`
     volatile: set[str] = field(default_factory=set)    # macro or typedef for a volatile type
@@ -209,6 +216,33 @@ def _macro_definitions(clean: str) -> list[tuple[str, str]]:
     return found
 
 
+def _has_section(code: str, start: int, names: set[str]) -> bool:
+    """Read only outer attributes. An argument to align() is not an attribute."""
+    depth = 0
+    for token in _ATTRIBUTE_TOKEN_RE.finditer(code, start):
+        word = token.group()
+        if word in ";{}" or (word == ")" and not depth):
+            break
+        if word == "(":
+            depth += 1
+        elif word == ")":
+            depth -= 1
+        elif not depth and (word == "section" or word in names):
+            return True
+    return False
+
+
+def _section_offsets(code: str, aliases: Aliases):
+    if "__declspec" not in code and "__attribute__" not in code and not any(
+            name in code for name in aliases.declspec):
+        return
+    names = "|".join([r"\b" + re.escape(name) for name in sorted(aliases.declspec)] + ["__declspec"])
+    for match in re.finditer(r"(?:" + names + r")\s*\(|(__attribute__)\s*\(\s*\(", code):
+        attrs = aliases.attributes if match[1] else aliases.section_names
+        if _has_section(code, match.end(), attrs):
+            yield match.start()
+
+
 def collect_aliases(sources: list[str]) -> Aliases:
     """Collect the macro and typedef names that hide a suspicious token.
 
@@ -216,18 +250,44 @@ def collect_aliases(sources: list[str]) -> Aliases:
     """
     macros: list[tuple[str, str]] = []
     typedefs: list[str] = []
+    aliases = Aliases()
     for source in sources:
         clean = _strip_c_comments_and_literals(_splice(source))
+        if "define_section" in clean:
+            aliases.section_names.update(_DEFINE_SECTION_RE.findall(clean))
+        if "__declspec" in clean:
+            for line in clean.splitlines():
+                m = _DEFINE_RE.match(line)
+                if m and m[2] and "".join(m[3].split()) == "__declspec" + "".join(m[2].split()):
+                    aliases.declspec.add(m[1])
         macros.extend(_macro_definitions(clean))
         for m in _TYPEDEF_RE.finditer(_blank_preprocessor(clean)):
             typedefs.append(m.group(1))
-    aliases = Aliases()
-    for _ in range(4):
+    # Expand the pragma name first, then aliases used within attribute lists.
+    links = [(name, body) for name, body in macros if _IDENT_RE.fullmatch(body)]
+    while True:
+        before = len(aliases.section_names) + len(aliases.declspec)
+        for name, body in links:
+            if name in aliases.section_names:
+                aliases.section_names.add(body)
+            if body == "__declspec" or body in aliases.declspec:
+                aliases.declspec.add(name)
+        if len(aliases.section_names) + len(aliases.declspec) == before:
+            break
+    for names in (aliases.section_names, aliases.attributes):
+        while True:
+            before = len(names)
+            for name, body in macros:
+                if _has_section(body, 0, names):
+                    names.add(name)
+            if len(names) == before:
+                break
+    while True:
         before = sum(len(getattr(aliases, f)) for f in aliases.__dataclass_fields__)
         for name, body in macros:
             if _DIRECTIVE_BODY_RE.search(body) or _uses(body, aliases.directive):
                 aliases.directive.add(name)
-            if _SECTION_OVERRIDE_RE.search(body) or _uses(body, aliases.section):
+            if next(_section_offsets(body, aliases), None) is not None or _uses(body, aliases.section):
                 aliases.section.add(name)
             if _REGISTER_PIN_RE.search(body) or (
                     re.search(r"\bregister\b", body) and _uses(body, aliases.asm_suffix)):
@@ -359,8 +419,11 @@ def scan_source(rel: str, source: str, aliases: Aliases | None = None) -> list[F
     if (rx := _name_regex(aliases.directive)):
         for m in rx.finditer(code):
             add("raw-data-directive", m.start())
-    for m in _SECTION_OVERRIDE_RE.finditer(code):
-        add("section-override", m.start())
+    for offset in _section_offsets(code, aliases):
+        add("section-override", offset)
+    if "section" in clean:
+        for m in _SECTION_TYPE_RE.finditer(clean):
+            add("section-override", m.start())
     if (rx := _name_regex(aliases.section)):
         for m in rx.finditer(code):
             add("section-override", m.start())

@@ -1,7 +1,7 @@
 #include "ov004_wifi.h"
 
 void Ov004_OpenButtonBar(int layout) {
-    int count = gOv004_BarButtonCounts[layout];
+    int count = gOv004_BarButtonCounts.values[layout];
     int i;
 
     gOv004_ButtonBar = Ov004_AllocCleared(sizeof(ButtonBar), 4);

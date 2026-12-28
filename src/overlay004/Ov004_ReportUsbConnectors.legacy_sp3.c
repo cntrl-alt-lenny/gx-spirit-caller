@@ -3,7 +3,6 @@
 
 #define MS_TO_TICKS(ms) ((u64)(33514 * (ms) / 64))
 
-extern const u8 gOv004_NoUsbConnectorMac[];
 
 /* Ends the search three seconds after it began and reports what was heard:
  * 0 no connector, 1 only registered ones, 2 registered and new ones. If only
@@ -20,7 +19,7 @@ void Ov004_ReportUsbConnectors(UiTask *task, void *arg) {
     free = FALSE;
     registered = FALSE;
     for (i = 0; i < USBAP_MAX; i++) {
-        if (memcmp(gOv004_UsbSearch->aps[i].mac, gOv004_NoUsbConnectorMac, USBAP_MAC_LENGTH) != 0) {
+        if (memcmp(gOv004_UsbSearch->aps[i].mac, gOv004_NoUsbConnectorMac.values, USBAP_MAC_LENGTH) != 0) {
             if (gOv004_UsbSearch->aps[i].registered) {
                 registered = TRUE;
             } else {

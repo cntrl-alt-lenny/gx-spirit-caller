@@ -1,9 +1,8 @@
-/* WM_SetMPDataToPortEx: sends data with the next packets to one port of the consoles in `aids`. The
- * data must stay until the callback comes. A parent without children gets WM_ERRCODE_NO_CHILD. */
 #include "../game/wireless_library.h"
 #include <nitro/os_cache.h>
 #include <nitro/wm.h>
 
+/* Keep data until an accepted asynchronous send completes. Parents need a connected child. */
 int WM_SetMPDataToPortEx(WmCallback callback, void *arg, void *data, unsigned int size,
     unsigned short aids, unsigned short port, unsigned short priority) {
     unsigned short peers = 1;   /* a child has its parent */
@@ -12,7 +11,7 @@ int WM_SetMPDataToPortEx(WmCallback callback, void *arg, void *data, unsigned in
 
     status = ((WmWork *)WMi_GetSystemWork())->status;
     result = WMi_CheckStateEx(2, WM_STATE_PARENT_MP, WM_STATE_CHILD_MP);
-    if (result != 0) {
+    if (result != WM_ERRCODE_SUCCESS) {
         return result;
     }
     DC_InvalidateRange(&status->mpSendSize, sizeof(status->mpSendSize));
@@ -41,5 +40,5 @@ int WM_SetMPDataToPortEx(WmCallback callback, void *arg, void *data, unsigned in
     DC_StoreRange(data, size);
     result = WMi_SendCommand(WM_COMMAND_SET_MP_DATA, 7, data, size, aids, port, priority, callback,
         arg);
-    return result == 0 ? WM_ERRCODE_OPERATING : result;
+    return result == WM_ERRCODE_SUCCESS ? WM_ERRCODE_OPERATING : result;
 }

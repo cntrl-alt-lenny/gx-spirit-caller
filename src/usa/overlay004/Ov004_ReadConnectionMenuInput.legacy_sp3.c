@@ -1,6 +1,6 @@
 #include "ov004_wifi.h"
 
-extern UiRect gOv004_ConnectionMenuButtons[];
+extern const UiRect gOv004_ConnectionMenuButtons[];
 
 void Ov004_ReadConnectionMenuInput(void) {
     u32 i;

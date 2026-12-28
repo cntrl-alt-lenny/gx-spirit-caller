@@ -5,7 +5,7 @@ enum { GRAND_TIKI_ELDER = 0x13e5, MELCHID_THE_FOUR_FACE_BEAST = 0x13e7 };
 
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_IsZoneUsable(int player, int slot);
-extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CountFreeMonsterZones(int player);
 extern int Ov002_CanTributeForSummon(int player, int slotPlayer, int slot);
 extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
 

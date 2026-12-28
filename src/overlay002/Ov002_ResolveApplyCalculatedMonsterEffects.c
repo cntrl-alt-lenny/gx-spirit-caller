@@ -1,9 +1,10 @@
 #include "game/ov002_effect_steps.h"
 
 extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_GetSlotAttack(int player, int slot);
 extern int Ov002_CountFaceUpMonstersOfType(int player, int attr);
-extern int Ov002_TryAddSlotEffect(Ov002Effect *, int, int, u16, u16, u16);
+extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
+        u16 kindAndParameter, u16 value);
 
 int Ov002_ResolveApplyCalculatedMonsterEffects(Ov002Effect *effect) {
     int i;

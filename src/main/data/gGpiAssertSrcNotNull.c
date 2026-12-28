@@ -1,3 +1,5 @@
+#include "game/network_text.h"
+
 /* gGpiAssertSrcNotNull (12 bytes, 4-aligned): string constant.
  * "src != NULL" (11 chars + NUL).
  * Reader(s): Gpi_CopyString (relocs.txt from:0x0206051c kind:load

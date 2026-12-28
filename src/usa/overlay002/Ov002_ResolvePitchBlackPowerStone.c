@@ -1,7 +1,7 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_GetSlotSpellCounterCount(int arg0, int arg1);
-extern void Ov002_QueueChangeCappedCounters(int a, int b, int c);
+extern int Ov002_GetSlotSpellCounterCount(int player, int slot);
+extern void Ov002_QueueChangeCappedCounters(int player, int slot, int change);
 extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 
 /* Move one counter from this card to the target. targets[2] is the answer that

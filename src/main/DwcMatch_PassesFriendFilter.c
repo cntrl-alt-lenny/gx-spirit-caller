@@ -1,7 +1,6 @@
 #include "game/dwc_match.h"
 
-/* 1 if every one of `profileIds` is a listed friend. With unk1a6 set, DWC_STATE_RESERVE gives 1
- * without a test and DWC_STATE_WAIT_HOST tests only the first one. */
+/* With unk1a6 set, skip checks during reservation and check only the host while waiting. */
 int DwcMatch_PassesFriendFilter(int *profileIds, unsigned int count) {
     unsigned int i;
 

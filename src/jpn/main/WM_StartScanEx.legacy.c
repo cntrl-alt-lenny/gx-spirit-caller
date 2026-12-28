@@ -2,7 +2,8 @@
 #include "../game/library_objects.h"
 #include "../game/wireless_library.h"
 
-/* The command as it is sent. */
+/* The original sends 60 bytes although the known fields end at byte 53. */
+#define SCAN_COMMAND_SIZE 60
 typedef struct {
     unsigned short command, channelList;
     void *scanBuffer;
@@ -11,16 +12,16 @@ typedef struct {
     unsigned short scanType, ssidLength;
     unsigned char ssid[32];
     unsigned short unk34;
-} Packet;
+} ScanCommand;
 
 extern void func_02094688(const void *src, void *dst, unsigned int size);
 
 int WM_StartScanEx(WmCallback callback, WcmScanParam *param) {
-    Packet pkt;
-    int rc = WMi_CheckStateEx(3, WM_STATE_IDLE, 3, 5);
+    ScanCommand command;
+    int result = WMi_CheckStateEx(3, WM_STATE_IDLE, 3, 5);
 
-    if (rc != 0) {
-        return rc;
+    if (result != WM_ERRCODE_SUCCESS) {
+        return result;
     }
     if (param == 0) {
         return WM_ERRCODE_INVALID_PARAM;
@@ -31,7 +32,7 @@ int WM_StartScanEx(WmCallback callback, WcmScanParam *param) {
     if (param->scanBufferSize > 0x400) {
         return WM_ERRCODE_INVALID_PARAM;
     }
-    if (param->ssidLength > 0x20) {
+    if (param->ssidLength > (int)sizeof(param->ssid)) {
         return WM_ERRCODE_INVALID_PARAM;
     }
     if (param->scanType != 0 && param->scanType != 1 && param->scanType != 2 &&
@@ -44,19 +45,19 @@ int WM_StartScanEx(WmCallback callback, WcmScanParam *param) {
         }
     }
     WMi_SetCallbackTable(WM_COMMAND_START_SCAN_EX, (int)callback);
-    pkt.command = WM_COMMAND_START_SCAN_EX;
-    pkt.channelList = param->channelList;
-    pkt.scanBuffer = param->scanBuffer;
-    pkt.scanBufferSize = param->scanBufferSize;
-    pkt.maxChannelTime = param->maxChannelTime;
-    func_02094688(param->bssid, pkt.bssid, 6);
-    pkt.scanType = param->scanType;
-    pkt.unk34 = param->unk34;
-    pkt.ssidLength = param->ssidLength;
-    func_02094688(param->ssid, pkt.ssid, 0x20);
-    rc = WMi_SendCommandDirect(&pkt, 0x3c);
-    if (rc == 0) {
-        rc = WM_ERRCODE_OPERATING;
+    command.command = WM_COMMAND_START_SCAN_EX;
+    command.channelList = param->channelList;
+    command.scanBuffer = param->scanBuffer;
+    command.scanBufferSize = param->scanBufferSize;
+    command.maxChannelTime = param->maxChannelTime;
+    func_02094688(param->bssid, command.bssid, sizeof(command.bssid));
+    command.scanType = param->scanType;
+    command.unk34 = param->unk34;
+    command.ssidLength = param->ssidLength;
+    func_02094688(param->ssid, command.ssid, sizeof(command.ssid));
+    result = WMi_SendCommandDirect(&command, SCAN_COMMAND_SIZE);
+    if (result == WM_ERRCODE_SUCCESS) {
+        result = WM_ERRCODE_OPERATING;
     }
-    return rc;
+    return result;
 }

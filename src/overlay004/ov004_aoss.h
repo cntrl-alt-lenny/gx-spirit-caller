@@ -308,7 +308,7 @@ extern ClientNetwork *gOv004_AossJoinDesc;            /* the network to join */
 extern void *gOv004_AossJoinKey;                   /* its key, the start of the memory */
 extern u8 gOv004_AossScanBssidBuffer[6];
 extern u8 gOv004_AossScanNameBuffer[0x20];
-extern const AossRate gOv004_AossRates[12];
+extern AossRate gOv004_AossRates[12];
 
 extern void Ov004_PostAossMessage(int message,
                                 int value);        /* the driver's: posts the message */

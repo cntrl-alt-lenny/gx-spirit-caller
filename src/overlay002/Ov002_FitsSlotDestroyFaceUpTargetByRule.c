@@ -1,7 +1,7 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_GetSlotAttack(int a, int b);
-extern int Ov002_GetSlotDefense(int a, int b);
+extern int Ov002_GetSlotAttack(int player, int slot);
+extern int Ov002_GetSlotDefense(int player, int slot);
 extern int Card_GetAttack(int id);
 extern int Card_IsFusion(int id);
 extern int Card_IsRitualMonster(int id);

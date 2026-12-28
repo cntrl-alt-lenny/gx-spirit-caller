@@ -1,22 +1,17 @@
+#include "game/card_tables.h"
+
 /* Array_FindSorted requires a generic comparison callback. */
 #include <nitro/mi.h>
 
 extern int Ov002_CompareFieldSpellIds(const void *left, const void *right);
 extern int Array_FindSorted(const void *key, const void *array, unsigned short count, int size,
     int (*compare)(const void *, const void *));
-extern int gFieldSpellCount;
-extern char gFieldSpellKinds[];
 
 typedef unsigned short u16;
 
-typedef struct {
-    u16 id;
-    short fieldKind;
-} SearchEntry;
-
 char *Ov002_FindFieldSpellEntry(int cardId) {
-    SearchEntry search;
-    char *base = gFieldSpellKinds;
+    FieldSpellKind search;
+    char *base = (char *)gFieldSpellKinds;
     int index;
 
     Fill32(0, &search, sizeof(search));

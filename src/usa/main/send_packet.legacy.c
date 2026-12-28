@@ -1,9 +1,10 @@
+#include "../game/data_strings.h"
+
 /* Sends an Ethernet frame by radio. `data` is put behind the first `size` bytes, unless it is there
  * already. The source address gives way to the 6 bytes that go before the type in a wireless
  * frame. */
 #include "../game/cps.h"
 
-extern char gLlcSnapIpHeader[];
 extern u8 gCpsSendFailed;
 extern int WCM_SendDCFData(void *address, void *src, int size);
 

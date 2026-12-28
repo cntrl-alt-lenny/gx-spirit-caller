@@ -1,7 +1,6 @@
 #include "ov004_wifi.h"
 #include <nitro/wm_state.h>
 
-extern const ScanRequest gOv004_NetworkScanParams;
 
 int Ov004_StartNetworkScan(void) {
     AccessPointSearch *work;

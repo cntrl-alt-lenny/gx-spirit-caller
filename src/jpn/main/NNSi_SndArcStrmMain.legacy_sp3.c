@@ -9,10 +9,10 @@ extern int NNS_SndStrmStart(SndStrm *strm);
 extern int NNSi_SndFaderIsFinished(SndFader *fader);
 extern void NNSi_SndFaderUpdate(SndFader *fader);
 
-/* Once a frame: starts, fades and stops the stream players. */
+/* Combine the initial level and fade in tenths of a decibel. */
 void NNSi_SndArcStrmMain(void) {
     int i;
-    int base;
+    int initialDecibel;
     SndArcStrmPlayer *player = gSndArcStrmPlayers;
 
     for (i = 0; i < SND_ARC_STRM_PLAYER_COUNT; i++, player++) {
@@ -27,12 +27,12 @@ void NNSi_SndArcStrmMain(void) {
                 }
                 if (player->flags.playing) {
                     NNSi_SndFaderUpdate(&player->fader);
-                    base = gSndVolumeTenthDb[player->initialVolume];
+                    initialDecibel = gSndVolumeTenthDb[player->initialVolume];
                     {
                         int volume = NNSi_SndFaderGet(&player->fader); /* 8 fraction bits */
                         int decibel = gSndVolumeTenthDb[volume >> 8];
 
-                        decibel += base;
+                        decibel += initialDecibel;
                         if (decibel != player->decibel) {
                             NNS_SndStrmSetVolume(&player->strm, decibel);
                             player->decibel = decibel;

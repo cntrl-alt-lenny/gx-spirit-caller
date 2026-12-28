@@ -1,8 +1,8 @@
 #include "game/ov002_chain.h"
 
-extern int Ov002_IsZoneEmptyAndUsable(int arg0, int arg1);
+extern int Ov002_IsZoneEmptyAndUsable(int player, int slot);
 
-/* A free Spell and Trap zone of the opponent that is not among the unk7 zones picked so far. */
+/* A free Spell and Trap zone of the opponent that is not among the choiceCount zones picked so far. */
 int Ov002_FitsUnusedOpponentSpellZone(Ov002Effect *effect, int player, int slot) {
     int i, count;
 
@@ -15,7 +15,7 @@ int Ov002_FitsUnusedOpponentSpellZone(Ov002Effect *effect, int player, int slot)
     if (Ov002_IsZoneEmptyAndUsable(player, slot) == 0) {
         return 0;
     }
-    count = effect->unk7;
+    count = effect->choiceCount;
     for (i = 0; i < count; i++) {
         u16 location = (u8)player;
 

@@ -5,7 +5,7 @@ struct Obj { u16 a, b; u16 pad:6; u16 kind:9; u16 rest:1; u16 c; u16 flag; };
 struct State { u8 pad[0x5d4]; u32 count; u8 gap[4]; u8 tags[1]; };
 
 extern struct State gOv002_Chain;
-extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_GetSlotAttack(int player, int slot);
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 int Ov002_FitsSlotChainDisappearance(struct Obj *obj, int side, int state) {
     u32 i;

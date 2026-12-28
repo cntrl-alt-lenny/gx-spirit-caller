@@ -115,8 +115,8 @@ extern int gOv021_RollLines[];      /* ROLL_LINES: the text of each line, -1 for
 extern int gOv021_RollPictures[ROLL_PICTURES];
 extern char *gOv021_RollTextsJapanese[ROLL_TEXTS];
 extern char *gOv021_RollTextsEnglish[ROLL_TEXTS];
-extern const char gOv021_CardPathFormat[];          /* "/card128/%04d.5tx" */
-extern const char gOv021_ScoreFormat[];             /* "%s: %d" */
+extern char gOv021_CardPathFormat[];          /* "/card128/%04d.5tx" */
+extern char gOv021_ScoreFormat[];             /* "%s: %d" */
 
 /* A step of the scene. The result only clears Credits.unk4. */
 typedef int (*Ov021Step)(void);

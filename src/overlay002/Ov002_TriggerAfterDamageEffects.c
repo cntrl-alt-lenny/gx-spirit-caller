@@ -4,11 +4,12 @@
 extern int Card_GetFlipKind(int id);
 extern int Ov002_IsBattleCardEffectEnabled(Ov002BattleCard *card);
 extern int Ov002_GetSlotType(int player, int slot);
-extern void Ov002_QueueCommand(u16 command, u16 first, u16 second, u16 third);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, u16 effect, int kind, u16 value);
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
+        int kindAndParameter, unsigned short value);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
-extern int Ov002_CheckPackedEffectActivation(u32 packed, u16 value, int extra);
+extern int Ov002_CheckPackedEffectActivation(u32 packed, u16 copy, int value);
 extern int Ov002_ApplyDuplicateRule1343(void);
 extern int Ov002_RecheckReaperDestruction(void);
 
@@ -24,7 +25,7 @@ int Ov002_TriggerAfterDamageEffects(int player) {
     Ov002BattleCard *target = &gOv002_BattleSides[1 - player];
     u32 event;
     int trigger;
-    FlipEvent extra;
+    FlipEvent flip;
 
     if (BATTLE.direct != 0) {
         return 1;
@@ -126,17 +127,17 @@ int Ov002_TriggerAfterDamageEffects(int player) {
             Ov002_TryTriggerEffect(event, (u16)target->packed, 0);
         }
         if (BATTLE.revealedId != 0 && Card_GetFlipKind(BATTLE.revealedId) != 0) {
-            extra.bits.copy = target->packed;
-            extra.bits.player = other;
-            extra.bits.slot = target->slot;
-            extra.bits.revealed = 1;
-            extra.bits.mode = target->mode;
-            extra.bits.unk16 = 0;
-            extra.bits.unk17 = 0;
-            if (Ov002_CheckPackedEffectActivation(event, (u16)extra.bits.copy, extra.packed)) {
+            flip.bits.copy = target->packed;
+            flip.bits.player = other;
+            flip.bits.slot = target->slot;
+            flip.bits.revealed = 1;
+            flip.bits.mode = target->mode;
+            flip.bits.unk16 = 0;
+            flip.bits.unk17 = 0;
+            if (Ov002_CheckPackedEffectActivation(event, (u16)flip.bits.copy, flip.packed)) {
                 Ov002_QueueCommand((other ? SECOND_PLAYER : 0) | DUEL_CMD_FLIP_EFFECT,
                         (u16)BATTLE.revealedId, 1, 0);
-                Ov002_TryTriggerEffect(event, (u16)target->packed, extra.packed);
+                Ov002_TryTriggerEffect(event, (u16)target->packed, flip.packed);
             }
         }
         return 1;

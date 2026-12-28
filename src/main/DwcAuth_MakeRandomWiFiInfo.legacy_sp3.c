@@ -6,7 +6,9 @@
 extern void DWCi_BM_GetWiFiInfo(DwcConsoleId *id);
 extern unsigned int Os_IsTickInitialised(void);
 extern void OS_GetMacAddress(unsigned char *out);
-extern unsigned long long DwcAuth_BuildPackedWifiValue(unsigned int, unsigned int, unsigned int, unsigned int);
+extern unsigned long long DwcAuth_BuildPackedWifiValue(unsigned int a, unsigned int b,
+    unsigned int c, unsigned int d);
+
 int DwcAuth_MakeRandomWiFiInfo(DwcConsoleId *id) {
     unsigned char mac[6] = {0, 0, 0, 0, 0, 0};
     int date[4];
@@ -15,31 +17,41 @@ int DwcAuth_MakeRandomWiFiInfo(DwcConsoleId *id) {
     int seed;
     unsigned int multiplier;
     unsigned int addend;
-    int address;
-    unsigned char flag;
+    int macSuffix;
+    unsigned char macPrefixDiffers;
+
     DWCi_BM_GetWiFiInfo(id);
     RTC_Init();
-    if (RTC_GetDate(date) != 0) return 0;
-    if (RTC_GetTime(time) != 0) return 0;
+    if (RTC_GetDate(date) != 0) {
+        return 0;
+    }
+    if (RTC_GetTime(time) != 0) {
+        return 0;
+    }
     seconds = RTC_ConvertDateTimeToSecond(date, time);
-    if (seconds < 0) return 0;
+    if (seconds < 0) {
+        return 0;
+    }
     /* The original adds the address of OS_GetTick to the time without calling it. */
-    if (Os_IsTickInitialised() != 0) seconds += (unsigned int)OS_GetTick;
+    if (Os_IsTickInitialised() != 0) {
+        seconds += (unsigned int)OS_GetTick;
+    }
     multiplier = 0x5d588b65;
     addend = 0x269ec3;
     OS_GetMacAddress(mac);
     seed = (unsigned int)seconds;
-    flag = ((mac[0] << 16) | (mac[1] << 8) | mac[2]) != 0x9bf;
-    address = (mac[3] << 16) | (mac[4] << 8) | mac[5];
+    macPrefixDiffers = ((mac[0] << 16) | (mac[1] << 8) | mac[2]) != 0x9bf;
+    macSuffix = (mac[3] << 16) | (mac[4] << 8) | mac[5];
     seed = seed * multiplier + addend;
     id->passwd = (((unsigned int)seed >> 16) * 1000) >> 16;
     id->newUserId = 0;
     while (id->newUserId == 0) {
         seed = seed * multiplier + addend;
-        while (seed == 0 || id->unk12 == (unsigned short)seed)
+        while (seed == 0 || id->unk12 == (unsigned short)seed) {
             seed = seed * multiplier + addend;
+        }
         id->unk12 = seed;
-        id->newUserId = DwcAuth_BuildPackedWifiValue(id->unk12, address, flag, 0);
+        id->newUserId = DwcAuth_BuildPackedWifiValue(id->unk12, macSuffix, macPrefixDiffers, 0);
     }
     return 1;
 }

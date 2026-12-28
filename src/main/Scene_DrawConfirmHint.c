@@ -1,8 +1,8 @@
+#include "game/data_strings.h"
+
 #include <nitro/g2.h>
 #include <nitro/mi.h>
 #include "game/scene2d.h"
-
-extern char gConfirmHintText[];
 
 /* The hint is 8 tiles wide and 2 high, near the lower right corner of BG1. */
 #define HINT_COLUMN 24

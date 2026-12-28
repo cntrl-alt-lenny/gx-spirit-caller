@@ -1,9 +1,4 @@
-typedef struct {
-    unsigned short experience;
-    unsigned short unk2;            /* for Duel_GetBaseResultAmount */
-} Level;
-
-extern const Level gPlayerLevelTable[];
+#include "../game/story_tables.h"
 
 /* How much experience the player needs for the level after this one; 0 for the highest, 99. */
 unsigned int Player_GetNextLevelExp(int level) {

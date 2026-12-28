@@ -1,3 +1,5 @@
+#include "../game/angle_tables.h"
+
 struct Ov002BoardView;
 #include "../game/scene2d.h"
 #include "../game/ov002_markers.h"
@@ -13,7 +15,6 @@ typedef struct { int x, y; } Point;
 /* Places of the marker pictures in sprite memory; a tile number counts steps of 128 bytes. */
 enum { MARKER_PICTURE = 0xb980, MARKER_STEP = 0x200, DECK_ARROW_STEP = 0x400 };
 
-extern short gSinCosTable[];
 extern char gOv002_BoardOamManager[];
 extern int Ov002_IsKind1SelectionActive(unsigned short *active);
 extern void Ov002_GetBoardPosition(Point *out, Ov002BoardEntries *board, int player, int area, int index);

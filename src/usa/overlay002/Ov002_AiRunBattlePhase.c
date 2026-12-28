@@ -6,7 +6,7 @@ extern int Ov002_CanFinishAttacking(int player);
 extern int Ov002_AiChooseAttacker(int player, int mandatory);
 extern int Ov002_AiTryBattleCards(int player, int willAttack);
 extern void Ov002_RecordEvent(int event, unsigned int details);
-extern int Ov002_RunBattleStep(int a);
+extern int Ov002_RunBattleStep(int player);
 extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 
 int Ov002_AiRunBattlePhase(void) {

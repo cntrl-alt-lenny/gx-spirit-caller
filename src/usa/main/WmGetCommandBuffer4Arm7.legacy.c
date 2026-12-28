@@ -1,7 +1,8 @@
+#include "../game/message_queues.h"
+
 #include <nitro/os_cache.h>
 #include <nitro/os_sync.h>
 
-extern struct OSMessageQueue gWmCommandBufferQueue;
 struct OSMessageQueue;
 extern int OS_JamMessage(struct OSMessageQueue *queue, void *value, int flagarg);
 

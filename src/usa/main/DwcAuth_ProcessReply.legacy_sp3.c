@@ -4,16 +4,15 @@
 extern char gDwcAuthWorkAllocName[];        /* the names given to alloc */
 extern char gDwcAuthWorkFreeName[];        /* and free */
 extern int DwcAuth_ParseReply(void);
-extern int DwcAuth_SaveWiFiId(DwcWifiInfo *info, void *work);
-extern int DWCi_AUTH_MakeWiFiID(void *work);
-struct DwcConsoleId;
-extern int DwcAuth_MakeRandomWiFiInfo(struct DwcConsoleId *info);
+extern int DwcAuth_SaveWiFiId(DwcWifiInfo *info, void *page);
+extern int DWCi_AUTH_MakeWiFiID(void *arg);
+extern int DwcAuth_MakeRandomWiFiInfo(DwcConsoleId *id);
 
+#define WIFI_WORK_SIZE 0x700
 #define ALIGN32(p) ((void *)(((unsigned int)(p) + 0x1f) & ~0x1f))
 
-/* Acts on a finished request. Codes 20002 and 20108 write the Wi-Fi record saved in the console;
- * 20104 only makes new values in gDwcAuthWifiInfo.
- * Returns DWC_AUTH_DONE or the status that DwcAuth_RunWorker is to judge. */
+/* 20002 saves the ID. 20104 retries with new values in memory.
+ * 20108 tries to create and save a new Wi-Fi record locally. */
 int DwcAuth_ProcessReply(void) {
     DwcHttpAllocFunc alloc = gDwcAuthWork->config.alloc;
     DwcHttpFreeFunc release = gDwcAuthWork->config.free;
@@ -30,7 +29,7 @@ int DwcAuth_ProcessReply(void) {
     code = gDwcAuthWork->result.code;
     if (code < DWC_AUTH_CODE_ERROR) {
         if (code == 20002) {
-            work = alloc(gDwcAuthWorkAllocName, 0x71f);
+            work = alloc(gDwcAuthWorkAllocName, WIFI_WORK_SIZE + 31);
             if (work == 0) {
                 gDwcAuthWork->result.code = DWC_AUTH_CODE_ERROR;
                 return DWC_AUTH_ERROR_MEMORY;
@@ -50,7 +49,7 @@ int DwcAuth_ProcessReply(void) {
         gDwcAuthWork->result.code = 20104;
         return 16;
     case 20108:
-        work = alloc(gDwcAuthWorkAllocName, 0x700);
+        work = alloc(gDwcAuthWorkAllocName, WIFI_WORK_SIZE);
         if (work == 0) {
             gDwcAuthWork->result.code = 20108;
             return 17;

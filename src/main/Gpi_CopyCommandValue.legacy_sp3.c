@@ -1,6 +1,8 @@
+#include "game/network_text.h"
+
 #include <runtime/string_compare.h>
 
-extern char gGpiUtilityFileName[], gGpiKeyNotNullAssert[], gGpiAssertValueNotNull[], gGpiAssertCommandNotNull[], gGpiLengthAssertText[];
+extern char gGpiKeyNotNullAssert[], gGpiAssertValueNotNull[], gGpiAssertCommandNotNull[], gGpiLengthAssertText[];
 extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern int Runtime_GetStringLength(const char *s);
 

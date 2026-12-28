@@ -3,7 +3,8 @@
 extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern int Ov002_CountEnabledSlotLinksById(int player, int slot, int sourceId);
 extern int Ov002_CountOtherFaceUpMonstersWithSameId(int player, int slot);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
+        int kindAndParameter,
         unsigned short value);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 extern unsigned int Ov002_DestroySlotsByCardId(int a, int b, int c);

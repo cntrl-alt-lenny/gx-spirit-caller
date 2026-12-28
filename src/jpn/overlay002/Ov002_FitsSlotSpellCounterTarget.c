@@ -2,7 +2,7 @@
 
 extern int Card_IsMonster(int id);
 extern int Card_GetMaxCounters(int card);
-extern int Ov002_GetSlotSpellCounterCount(int arg0, int arg1);
+extern int Ov002_GetSlotSpellCounterCount(int player, int slot);
 
 int Ov002_FitsSlotSpellCounterTarget(Ov002Effect *effect, int player, int slot) {
     int cardId = Ov002_GetSlotCardId(player, slot);

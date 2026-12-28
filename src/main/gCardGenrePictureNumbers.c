@@ -1,9 +1,11 @@
+#include "game/card_tables.h"
+
 /* gCardGenrePictureNumbers -- 34-entry short lookup table (68 bytes, 4-aligned).
  *
- * Sole consumer CardText_LoadEffectPicture.s: `ldrsh r2, [r2, r1]` with r1 = arg1<<1
+ * Sole consumer CardText_LoadEffectPicture: `ldrsh r2, [r2, r1]` with r1 = arg1<<1
  * (computed stride, signed halfword) -> OS_SPrintf(buf, fmt,
  * gCardGenrePictureNumbers[arg1]). arg1 is proven bounded to [0,33] two ways: the
- * outer loop bound (CardText_DrawData.s, `cmp r6,#0x22`) and the value fed
+ * outer loop bound (CardText_DrawData, `cmp r6,#0x22`) and the value fed
  * in, gCardGenreDisplayOrder[r6] -- an already-shipped, proven bijective
  * permutation of 0..33 (src/main/gCardGenreDisplayOrder.c). Content is itself a
  * clean bijection of 1..34, and a pre-existing independent dossier already

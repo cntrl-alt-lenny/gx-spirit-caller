@@ -1,22 +1,19 @@
 #include <nnsys/g3d_ge.h>
 #include "../game/library_objects.h"
 
-struct V3 {
-    int x, y, z;
-};
+/* The command selects one of two uniform scales. */
+void NNSi_G3dFuncSbc_POSSCALE(G3dRenderState *state, int flag) {
+    unsigned flags = state->flags;
 
-void NNSi_G3dFuncSbc_POSSCALE(G3dRenderState *o, int flag) {
-    unsigned f = o->flags;
-
-    if (!(f & 0x100) && !(f & 0x200)) {
-        struct V3 v;
+    if (!(flags & G3D_STATE_NO_GE_COMMANDS) && !(flags & G3D_STATE_SKIP_DRAWING)) {
+        Vec3 scale;
 
         if (flag == 0) {
-            v.x = v.y = v.z = o->unke0;
+            scale.x = scale.y = scale.z = state->unke0;
         } else {
-            v.x = v.y = v.z = o->unke4;
+            scale.x = scale.y = scale.z = state->unke4;
         }
-        NNS_G3dGeBufferOP_N(0x1b, &v, 3);
+        NNS_G3dGeBufferOP_N(0x1b, &scale, 3);
     }
-    o->pc += 1;
+    state->pc += 1;
 }

@@ -5,6 +5,10 @@
 #ifndef OV004_CARD_H_
 #define OV004_CARD_H_
 
+#include "../game/model_matrices.h"
+
+#include "../game/angle_tables.h"
+
 #include "../game/ov004_core.h"
 #include <nitro/g3.h>
 #include <nitro/os_time.h>
@@ -29,7 +33,6 @@ extern struct {
     u32 flags;                              /* what has been sent to the engine */
 } gG3dGlobal;
 extern int gG3dGlobal_ProjectionMatrix[];                 /* the projection */
-extern Mtx33 gG3dGlobal_ModelRotation;                 /* the rotation of the model */
 #define GLB_PROJECTION_FLAGS 0x50
 #define GLB_BASE_FLAGS 0xa4
 extern void G3d_SetBaseScale(const Vec3 *src);    /* they set the place and the size */
@@ -51,7 +54,6 @@ extern void *NNS_G3dGetMdlSet(struct G3dResFile *file);
 extern void NNS_G3dRenderObjInit(struct G3dRenderObj *object, struct G3dModel *model);
 
 /* Sine and cosine for 4096 steps; an angle has 65536. */
-extern short gSinCosTable[];
 #define SIN(angle) gSinCosTable[((angle) >> 4) * 2]
 /* How wide the card is while it turns: 0 is the edge, from 32 frames on the full width. */
 #define TURN_FRAMES 32

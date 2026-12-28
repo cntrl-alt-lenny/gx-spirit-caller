@@ -1,3 +1,5 @@
+#include "game/network_text.h"
+
 /* gDwcHttpPostRequestFormat (84 bytes, 4-aligned): HTTP POST request-line + headers
  * sprintf/vsnprintf format string: "POST /%s HTTP/1.0\r\nContent-type:
  * application/x-www-form-urlencoded\r\nHost: %s\r\n\r\n", followed by 4
@@ -15,7 +17,7 @@
  * (delinks.txt line 4); const would relocate this to .rodata and break
  * byte-identity. 4-aligned (0x020fe904 mod 4 == 0), confirmed.
  */
-unsigned char gDwcHttpPostRequestFormat[84] = {
+char gDwcHttpPostRequestFormat[84] = {
     0x50, 0x4f, 0x53, 0x54, 0x20, 0x2f, 0x25, 0x73, 0x20, 0x48, 0x54, 0x54,
     0x50, 0x2f, 0x31, 0x2e, 0x30, 0x0d, 0x0a, 0x43, 0x6f, 0x6e, 0x74, 0x65,
     0x6e, 0x74, 0x2d, 0x74, 0x79, 0x70, 0x65, 0x3a, 0x20, 0x61, 0x70, 0x70,

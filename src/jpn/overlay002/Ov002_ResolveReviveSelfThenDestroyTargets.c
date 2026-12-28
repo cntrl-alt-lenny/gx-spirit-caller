@@ -1,18 +1,21 @@
-#include "ov002_core.h"
+#include "../game/ov002_chain.h"
 
-struct Ov002Effect;
-extern int Ov002_ResolveDestroySelectedSlots(struct Ov002Effect *effect);
-extern int Ov002_ResolveReviveSelf(struct Ov002Effect *effect, struct Ov002Effect *arg);
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect,
+        Ov002Effect *unusedContext);
+extern int Ov002_ResolveDestroySelectedSlots(Ov002Effect *effect);
+extern int Ov002_ResolveReviveSelf(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 
-int Ov002_ResolveReviveSelfThenDestroyTargets(struct Ov002Effect *self, struct Ov002Effect *arg1) {
-    int f5a8 = CE288->f_5a8;
+int Ov002_ResolveReviveSelfThenDestroyTargets(Ov002Effect *self, Ov002Effect *previous) {
+    int step = EFFECTS.resolveResult;
 
-    if (f5a8 != 0x7f) {
-        if (f5a8 != 0x80)
+    if (step != 0x7f) {
+        if (step != 0x80) {
             goto ret0_only;
-        if (Ov002_CanActivateSpecialSummonWithFreeZone(self, arg1) == 0)
+        }
+        if (Ov002_CanActivateSpecialSummonWithFreeZone(self, previous) == 0) {
             return 0;
-        Ov002_ResolveReviveSelf(self, arg1);
+        }
+        Ov002_ResolveReviveSelf(self, previous);
         return 0x7f;
     }
     Ov002_ResolveDestroySelectedSlots(self);

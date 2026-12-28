@@ -1,7 +1,7 @@
 #include "../game/ov002_ai.h"
 
-extern unsigned short gOv002_AiAttackReplyCardIds[];
-extern unsigned short gOv002_AiDamageStepReplyCards[];
+extern const unsigned short gOv002_AiAttackReplyCardIds[];
+extern const unsigned short gOv002_AiDamageStepReplyCards[];
 extern const Ov002AiRule gOv002_AiEventReplyCards[];
 extern int Ov002_AiTestAttackDeclarationReply(Ov002Effect *effect, Ov002Effect *previous);
 extern int Ov002_AiTestDamageStepReply(Ov002Effect *effect, Ov002Effect *previous);

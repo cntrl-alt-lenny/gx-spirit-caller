@@ -3,8 +3,8 @@
 
 extern int Ov002_CanStillEnterBattlePhase(int player);
 extern int Ov002_CountMonsters(int player);
-extern int Ov002_GetSlotAttack(int a, int b);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *ctx);
+extern int Ov002_GetSlotAttack(int player, int slot);
+extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
 
 int Ov002_AiCanBeatAttackerInDefense(Ov002Effect *effect) {
     int out[11];

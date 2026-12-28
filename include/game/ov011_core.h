@@ -22,8 +22,8 @@
 
 /* Texts of the game. */
 enum {
-    TEXT_SPOT_NAMES = 0x4af,        /* + gOv011_SpotTexts + the number of the spot */
-    TEXT_PLACE_NAMES,               /* + gOv011_SpotTexts + gOv011_PlaceTexts + the place */
+    TEXT_SPOT_NAMES = 0x4af,        /* + spotTexts + the number of the spot */
+    TEXT_PLACE_NAMES,               /* + spotTexts + placeTexts + the place */
     TEXT_SELECT_AREA,
     TEXT_CURRENT_LOCATION,          /* not used here */
     TEXT_TOUCH_AN_AREA,             /* "Touch the area you want to move to." */
@@ -381,7 +381,12 @@ extern const u8 gOv011_PlaceColours[];
     (((const u16 (*)[sizeof(MapArea) / 2])gOv011_PlaceY)[area][(index) * 2])
 #define PLACE_COLOUR(area, index) \
     (((const u8 (*)[sizeof(MapArea)])gOv011_PlaceColours)[area][index])
-extern const MapArea gOv011_WestArea;
+typedef struct {
+    MapArea areas[AREAS - 1];       /* West, South, East and North */
+    u8 spotTexts[8];
+    u8 placeTexts[8];
+} MapAreaTail;
+extern const MapAreaTail gOv011_MapAreaTail;
 
 /* More about the areas. Most tables start at AREA_CENTRE. */
 /* {width, height} for the island and the areas, in tiles of 8 pixels. The code uses the addresses
@@ -418,7 +423,6 @@ typedef struct {
 extern const AreaRoutes gOv011_AreaRoutes;
 extern const MapPoint gOv011_RouteSections[][6];    /* pixels; x = -1 ends one */
 extern const u8 gOv011_FirstPlaces[];       /* PLACE_ */
-extern const u8 gOv011_SpotTexts[], gOv011_PlaceTexts[];    /* by area, from the island */
 
 /* Pictures of places and spots for the upper screen. */
 typedef struct {

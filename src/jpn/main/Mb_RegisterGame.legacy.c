@@ -1,13 +1,12 @@
-/* Mb_RegisterGame: puts a game on the list that children can choose from. `image` was filled by
- * Mb_LoadGameImage and must stay, as must `program`. 0 on failure. */
 #include "../game/download_play.h"
 #include <nitro/os_irq.h>
 
 extern unsigned char gMbNextGameInfoId;     /* the next MbGameInfo.id */
 
+/* Keep the program and image pointers for as long as the game is registered. */
 int Mb_RegisterGame(MbProgram *program, MbImage *image) {
     MbLayout *layout;
-    unsigned char index = 0xff;
+    unsigned char index = (unsigned char)MB_NO_GAME;
     int irq;
     unsigned char i;
 
@@ -51,7 +50,7 @@ int Mb_RegisterGame(MbProgram *program, MbImage *image) {
     gMbWork->games[index].cache = &image->cache;
     gMbWork->games[index].segmentStarts = image->segmentStarts;
     /* the fourth block is only used when the program is not in memory as a whole */
-    if (gMbWork->games[index].cache->blocks[3].state != MB_CACHE_FREE && !Mb_HasTaskWorker()) {
+    if (gMbWork->games[index].cache->blocks[MB_CACHE_BLOCK_COUNT - 1].state != MB_CACHE_FREE && !Mb_HasTaskWorker()) {
         Mb_ResetTask(&gMbWork->task);
         Mb_StartTaskWorker((MbWorker *)gMbWork->worker, sizeof(gMbWork->worker));
     }

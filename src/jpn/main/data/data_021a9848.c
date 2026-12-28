@@ -1,7 +1,3 @@
-typedef struct {
-    void *ptr;
-    int field4;
-    int field8;
-} T_020a5d74;
+#include "../../game/download_play.h"
 
-T_020a5d74 gMbPieceSizes;
+MbPieceSizes gMbPieceSizes;

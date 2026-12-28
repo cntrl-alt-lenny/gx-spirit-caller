@@ -25,26 +25,26 @@ int Save_WriteRecipe(int slot, const NamedDeck *recipe) {
                 header[1] = Save_GetChecksum(recipe, sizeof(NamedDeck));
                 DC_StoreRange(header, 8);
                 DC_StoreRange(recipe, sizeof(NamedDeck));
-                gSaveState.error |= !readSaveData(0, &status, 4);
-                if (gSaveState.error == 0) {
-                    gSaveState.error |= !writeSaveData(address, header, 8);
-                    if (gSaveState.error == 0) {
-                        gSaveState.error |= !writeSaveData(address + 8, recipe, sizeof(NamedDeck));
+                SAVE_STATE.error |= !readSaveData(0, &status, 4);
+                if (SAVE_STATE.error == 0) {
+                    SAVE_STATE.error |= !writeSaveData(address, header, 8);
+                    if (SAVE_STATE.error == 0) {
+                        SAVE_STATE.error |= !writeSaveData(address + 8, recipe, sizeof(NamedDeck));
                     }
                 }
             } else {
                 zero = 0;
-                gSaveState.error |= !writeSaveData(address, &zero, 4);
+                SAVE_STATE.error |= !writeSaveData(address, &zero, 4);
             }
             Cartridge_UnlockBackup(lock & 0xffff);
             OS_ReleaseLockID((u32)lock << 16 >> 16);
         }
     }
-    if (gSaveState.error == 0) {
+    if (SAVE_STATE.error == 0) {
         Recipe_SetAvailable(0, slot, 1);
     }
     if (Save_HasError() != 0) {
         ErrorScreen_HaltOnWrite();
     }
-    return gSaveState.error == 0;
+    return SAVE_STATE.error == 0;
 }

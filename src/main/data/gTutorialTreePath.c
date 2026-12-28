@@ -1,5 +1,3 @@
-/* Pointer slot. */
+#include "game/data_strings.h"
 
-extern char gTutorialTreePathString;
-
-void *gTutorialTreePath = &gTutorialTreePathString;
+char *gTutorialTreePath = gTutorialTreePathString;

@@ -21,6 +21,6 @@ int Object3d_RequestPaletteMove(Object3d *object, int index, u32 address, int mo
     object->newPaletteAddress = address;
     object->movedPalette = index;
     object->paletteMovePending = 1;
-    gSharedState.unk020 = 1;
+    gSharedState.vramMovesPending = 1;
     return 1;
 }

@@ -1,4 +1,5 @@
-extern char gGt2EmptyString[];
+#include "game/network_text.h"
+
 extern int Runtime_GetStringLength(const char *s);
 
 void Gt2_NormalisePayload(char **str, int *len) {

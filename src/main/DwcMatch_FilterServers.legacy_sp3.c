@@ -1,3 +1,5 @@
+#include "game/network_text.h"
+
 #include "game/dwc_match.h"
 
 struct GsServer;
@@ -9,15 +11,13 @@ extern void GsServer_SetIntField(void *server, void *name, int value);
 extern void GsBrowser_SortServers(struct GsBrowser *browser, int ascending, char *sortKey,
                                   int mode);
 extern u32 Dwc_GetRandomValue(u32 limit);
-extern char gDwcMatchEvalKeyName[]; /* "dwc_eval", the rating */
-extern unsigned char gDwcMatchPidKey[]; /* "dwc_pid" */
 
 #define MAX_RATING 0x7fffff
 
 /* Takes the servers out of the list that are peers already (in a match with strangers) or that the
- * game rejects, and rates the others: the game's rating, with a random low byte. With `isSorted`
+ * game rejects, and rates the others: the game's rating, with a random low byte. With `sortServers`
  * the best comes first. Returns 0 if the game has rejected servers and none is left, else 1. */
-int DwcMatch_FilterServers(int isSorted) {
+int DwcMatch_FilterServers(int sortServers) {
     int isPeer;
     int profileId;
     int hasRejected = 0;
@@ -28,7 +28,7 @@ int DwcMatch_FilterServers(int isSorted) {
     for (; i < GsBrowser_GetServerCount(DWC_MATCH->browser); i++) {
         server = GsBrowser_GetServer(DWC_MATCH->browser, i);
         if (DWC_MATCH->matchType == DWC_MATCH_ANYBODY) {
-            profileId = GsServer_GetIntField(server, gDwcMatchPidKey, 0);
+            profileId = GsServer_GetIntField(server, (unsigned char *)gDwcMatchPidKey, 0);
             isPeer = 0;
             for (k = 1; k <= DWC_MATCH->peerCount; k++) {
                 if (profileId == DWC_MATCH->profileIds[k]) {
@@ -61,7 +61,7 @@ int DwcMatch_FilterServers(int isSorted) {
             GsServer_SetIntField(server, gDwcMatchEvalKeyName, Dwc_GetRandomValue(0x80));
         }
     }
-    if (isSorted != 0 && GsBrowser_GetServerCount(DWC_MATCH->browser) != 0) {
+    if (sortServers != 0 && GsBrowser_GetServerCount(DWC_MATCH->browser) != 0) {
         GsBrowser_SortServers(DWC_MATCH->browser, 0, gDwcMatchEvalKeyName, 0);
     }
     if (hasRejected != 0 && GsBrowser_GetServerCount(DWC_MATCH->browser) == 0) {

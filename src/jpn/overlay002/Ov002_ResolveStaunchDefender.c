@@ -1,7 +1,7 @@
 #include "../game/ov002_effect_steps.h"
 
 extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern void Ov002_AddPlayerEffect(int player, int effectId, int kind, int value);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
 int Ov002_ResolveStaunchDefender(Ov002Effect *effect) {
     if (Ov002_IsTargetStillThere(effect, 0, 0)) {

@@ -6,7 +6,7 @@ extern int Card_IsMonster(int id);
 extern Ov002CardWord *Ov002_GetListCard(int index);
 extern int Ov002_GetCardListCount(void);
 extern int Ov002_GetVisibleListCardId(int index);
-extern int Ov002_CountSlotMatches(int self, int arg2);
+extern int Ov002_CountSlotMatches(int player, int cardId);
 extern int Ov002_CountMonsters(int player);
 extern int Ov002_CountMonstersByFace(int player, int faceUp);
 extern int Ov002_CountSpellsAndTrapsWithFilters(int player, int countFaceUp, int countFaceDown,

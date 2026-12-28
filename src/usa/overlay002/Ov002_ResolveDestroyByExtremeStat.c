@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_FindExtremeMonsterStat(Ov002Effect *effect, u16 *out);
+extern int Ov002_FindExtremeMonsterStat(Ov002Effect *p, unsigned short *out);
 extern int Ov002_GetFittingSlots(void *effect);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
@@ -14,12 +14,12 @@ int Ov002_ResolveDestroyByExtremeStat(Ov002Effect *effect, Ov002Effect *unusedPr
     }
     switch (EFFECTS.resolveResult) {
     case RESOLVE_BEGIN:
-        effect->unk7 = 0;
+        effect->statStored = 0;
         effect->targets[0] = Ov002_FindExtremeMonsterStat(effect, 0);
         if (effect->targets[0] == 0xffff) {
             return 0;
         }
-        effect->unk7 = 1;
+        effect->statStored = 1;
         return 0x7f;
     case 0x7f:
         if (Ov002_CountFittingSlots(effect) > 1) {

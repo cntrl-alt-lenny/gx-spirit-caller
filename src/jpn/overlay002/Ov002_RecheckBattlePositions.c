@@ -8,11 +8,11 @@ extern struct Maxima gOv002_NoPositionRuleSerials;
 extern const int gOv002_PositionRuleCardIds[5];
 
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_IsUnaffectedBySpell(int a, int b, int c);
-extern int Ov002_IsUnaffectedByTrap(int a, int b, int c);
+extern int Ov002_IsUnaffectedBySpell(int player, int slot, int opposingEffect);
+extern int Ov002_IsUnaffectedByTrap(int player, int slot, int opposingEffect);
 extern int Ov002_GetSlotLevel(int player, int slot);
 extern int Ov002_GetSlotType(int player, int slot);
-extern int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int limit, int self,
+extern int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int minFlipKind, int sourceId,
         int other);
 extern void Ov002_QueueShowActiveCardEffects(int player, int cardId);
 extern void Ov002_BeginEventGroupKeepingEvents(void);

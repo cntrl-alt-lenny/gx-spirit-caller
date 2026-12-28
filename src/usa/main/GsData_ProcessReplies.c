@@ -1,11 +1,11 @@
+#include "../game/data_strings.h"
+
 /* GsData_ProcessReplies: repeatedly locate a 7-byte-separated chunk via
  * GsData_FindFinalMarker, XOR-decrypt each chunk (resetting the cipher key
  * pointer to gGsDataDefaultXorKey beforehand) and hand it to GsData_DispatchReply,
  * then return the total number of bytes consumed.
  */
 
-extern signed char *gGsDataXorKey;
-extern signed char gGsDataDefaultXorKey[];
 extern char *GsData_FindFinalMarker(char *cur, int len);
 extern void GsData_XorWithKey(signed char *buf, int len);
 extern void GsData_DispatchReply(char *self, int offset);

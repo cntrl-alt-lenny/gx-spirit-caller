@@ -1,3 +1,4 @@
+#include "game/ov002_screen.h"
 #include "game/ov002_ai_filter.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_battle.h"
@@ -6,16 +7,16 @@
 extern int Ov002_FilterHandDiscardOrSend(int player, int area, int index);
 extern int Ov002_ShowHandCardPrompt(int text);
 extern void Ov002_DiscardHandCard(int player, int handIndex, int opposing);
-extern void Ov002_DiscardHandCardForHandLimit(int arg0, int arg1);
-extern void Ov002_DiscardHandCardAsCost(int arg0, int arg1);
+extern void Ov002_DiscardHandCardForHandLimit(int player, int handIndex);
+extern void Ov002_DiscardHandCardAsCost(int player, int handIndex);
 extern void Ov002_SendHandCardToGrave(int player, void *card, int flags);
-extern void Ov002_SendHandCardAsCost(int arg0, int arg1);
+extern void Ov002_SendHandCardAsCost(int player, int handIndex);
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
 extern void Ov002_StartKind9CardSelection(int filter);
 extern int Ov002_IsTargetPicked(void);
 extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
-extern int Ov002_StartScreenCommand(int command, int args, int, int);
+extern int Ov002_StartScreenCommand(int command, int first, int second, int third);
 
 /* The player picks `count` hand cards one at a time, to discard or send. replyValues[1] counts the
  * ones still to go. Returns 1 when done, or when no card in the hand fits. */

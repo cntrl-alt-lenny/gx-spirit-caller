@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CanSpecialSummon(int player);
 extern int Ov002_CountActiveCards(int id);
 
 int Ov002_CanActivateSpecialSummonByTribute(Ov002Effect *effect) {

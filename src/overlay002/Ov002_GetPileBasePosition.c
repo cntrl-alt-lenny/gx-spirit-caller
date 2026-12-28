@@ -1,7 +1,7 @@
+#include "game/ov002_duel_tables.h"
 #include "game/ov002_field.h"
 #include "game/ov002_view.h"
 
-typedef struct { int x, y; } Point;
 typedef struct {
     int pad;
     unsigned int unused : 3;
@@ -10,13 +10,12 @@ typedef struct {
 } State;
 extern State gSave;
 extern int gOv002_DuelInfo[];
-extern int gOv002_PileColumnX[];
-extern int gOv002_PileBaseY[];
-extern int gOv002_PileFieldAndGraveOffsetY[];
-extern Point gOv002_RemovedPilePositions[];
+extern const int gOv002_PileColumnX[];
+extern const int gOv002_PileBaseY[];
+extern const int gOv002_PileFieldAndGraveOffsetY[];
 
-void Ov002_GetPileBasePosition(Point *out, int player, int area) {
-    Point p;
+void Ov002_GetPileBasePosition(Ov002PilePoint *out, int player, int area) {
+    Ov002PilePoint p;
     unsigned int flags;
 
     switch (area) {
@@ -40,7 +39,7 @@ void Ov002_GetPileBasePosition(Point *out, int player, int area) {
         break;
     case REMOVED: {
         area = player == (gOv002_DuelInfo[1] ^ 1);
-        Point *entry = &gOv002_RemovedPilePositions[area];
+        const Ov002PilePoint *entry = &gOv002_RemovedPilePositions[area];
         p.x = entry->x;
         p.y = entry->y;
         break;

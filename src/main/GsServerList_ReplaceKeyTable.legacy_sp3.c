@@ -1,11 +1,11 @@
 #include "game/server_browser.h"
 
-/* A message of the list server with a new table of keys: a count, then a type and a name each. */
+/* A count byte precedes the pairs of key type and zero-terminated name. */
 int GsServerList_ReplaceKeyTable(GsServerList *list, unsigned char *data, int len) {
     GsListKey key;
     int i;
     int count;
-    int size;
+    int nameSize;
 
     len--;
     count = *data++;
@@ -20,15 +20,15 @@ int GsServerList_ReplaceKeyTable(GsServerList *list, unsigned char *data, int le
         if (len < 2) {
             return GS_LIST_DATA_ERROR;
         }
-        size = GsServerList_CStringSize((signed char *)(data + 1), len - 1);
-        if (size == -1) {
+        nameSize = GsServerList_CStringSize((signed char *)(data + 1), len - 1);
+        if (nameSize == -1) {
             return GS_LIST_DATA_ERROR;
         }
         key.type = *data;
         key.name = GsServerList_InternString(list, (char *)(data + 1));
         DArray_AppendItem(list->keys, &key);
-        data += size + 1;
-        len -= size + 1;
+        data += nameSize + 1;
+        len -= nameSize + 1;
     }
     return GS_LIST_OK;
 }

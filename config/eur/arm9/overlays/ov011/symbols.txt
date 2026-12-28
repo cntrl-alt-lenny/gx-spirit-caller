@@ -217,7 +217,7 @@ gOv011_Areas kind:data(any) addr:0x021d334a
 gOv011_PlaceX kind:data(any) addr:0x021d3374
 gOv011_PlaceY kind:data(any) addr:0x021d3376
 gOv011_PlaceColours kind:data(any) addr:0x021d3394
-gOv011_WestArea kind:data(any) addr:0x021d33bc
+gOv011_MapAreaTail kind:data(any) addr:0x021d33bc
 gOv011_SpotTexts kind:data(any) addr:0x021d3583
 gOv011_PlaceTexts kind:data(any) addr:0x021d358b
 gOv011_GoalPoints kind:data(any) addr:0x021d3594

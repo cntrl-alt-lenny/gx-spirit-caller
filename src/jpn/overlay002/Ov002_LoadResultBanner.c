@@ -1,11 +1,10 @@
-#include "game/ov002_status.h"
-#include <nitro/types.h>
+#include "../game/scene2d.h"
+#include "../game/ov002_status.h"
 #include <nitro/mi.h>
 #include <nitro/os_format.h>
 
-typedef struct { char pad[0xb88]; int mode; } GameState;
-extern GameState gSharedState;
-extern s8 gOv002_ResultBannerSuffix1[], gOv002_ResultBannerSuffix2[], gOv002_PuzzleResultPathFormat[],
+extern s8 gOv002_ResultBannerSuffix1[], gOv002_ResultBannerSuffix2[],
+        gOv002_PuzzleResultPathFormat[],
         gOv002_ResultDrawSuffix[], gOv002_MatchResultPathFormat[];
 extern void *File_Load(const char *path, int alignment, int group);
 struct GraphicsFile;
@@ -14,13 +13,13 @@ extern void Task_Invoke(void *block);
 
 void Ov002_LoadResultBanner(Ov002StatusPanel *self, int result, int unused2) {
     s8 name[32];
-    s8 * suffix = 0;
+    s8 *suffix = 0;
     void *task;
     int y;
     int x;
     char *src;
 
-    if (gSharedState.mode == 3) {
+    if (gSharedState.duelType == 3) {
         switch (result) {
         case 1:
             suffix = gOv002_ResultBannerSuffix1;

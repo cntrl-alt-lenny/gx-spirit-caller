@@ -229,6 +229,10 @@ src/overlay017/Ov017_AddDialogSprites.c:
     complete
     .text start:0x021b7dac end:0x021b7e7c
 
+src/overlay017/data/gOv017_PdaSpriteFiles.c:
+    complete
+    .rodata start:0x021b7e7c end:0x021b7e8c
+
 src/overlay017/gOv017_StatusSpiritCards.c:
     complete
     .rodata start:0x021b7e8c end:0x021b7ed0
@@ -305,6 +309,10 @@ src/overlay017/gOv017_ClosetSteps.c:
     complete
     .data start:0x021b8020 end:0x021b8030
 
+src/overlay017/data/gOv017_PathPdaObjNcer.c:
+    complete
+    .data start:0x021b8030 end:0x021b80a0
+
 src/overlay017/gOv017_ClothesButton.c:
     complete
     .data start:0x021b80a0 end:0x021b80b4
@@ -317,9 +325,29 @@ src/overlay017/gOv017_BackButton.c:
     complete
     .data start:0x021b80c8 end:0x021b80d4
 
+src/overlay017/data/gOv017_PathClosetUebg.c:
+    complete
+    .data start:0x021b80d4 end:0x021b8128
+
+src/overlay017/data/gOv017_TimeCharacters.c:
+    complete
+    .data start:0x021b8128 end:0x021b816c
+
 src/overlay017/gOv017_ListOkButton.c:
     complete
     .data start:0x021b816c end:0x021b8180
+
+src/overlay017/data/gOv017_PathHuku.c:
+    complete
+    .data start:0x021b8180 end:0x021b8228
+
+src/overlay017/data/ov017_characterPaths.c:
+    complete
+    .data start:0x021b8238 end:0x021b8470
+
+src/overlay017/data/gOv017_PathBustupNcer.c:
+    complete
+    .data start:0x021b8470 end:0x021b8520
 
 src/overlay017/gOv017_SceneState.c:
     complete

@@ -1,21 +1,12 @@
 #include "ov004_wifi.h"
+#include "ov004_setup_tables.h"
 #include <nitro/gx_load.h>
 
-typedef struct {
-    char name[25];
-} MapPath;
-
-typedef struct {
-    char name[22];
-} LitPalettePath;
-
-extern const LitPalettePath gOv004_PathYbBgStep31Ncl;
-extern const MapPath gOv004_PathXb4ApListBackNsc;
-extern const char gOv004_PathJb4ApListNsc[];
+extern char gOv004_PathJb4ApListNsc[];
 
 void Ov004_LoadAccessPoints(void) {
-    MapPath map = gOv004_PathXb4ApListBackNsc;
-    LitPalettePath litPalette = gOv004_PathYbBgStep31Ncl;
+    UiPath25 map = gOv004_PathXb4ApListBackNsc.path;
+    UiPath22 litPalette = gOv004_PathYbBgStep31Ncl.path;
 
     Ov004_LoadGraphics(gOv004_PathJb4ApListNsc, GX_LoadBG3Scr);
     gOv004_AccessPoints->map = Ov004_LoadFile(Ov004_GetLanguagePath(map.name), 0, 4);

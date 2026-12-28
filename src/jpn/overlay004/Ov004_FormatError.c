@@ -1,7 +1,7 @@
 #include "ov004_wifi_task.h"
 
-extern const char gOv004_ErrorFormat[];     /* the text and the number */
-extern const char gOv004_TextFormat[];
+extern char gOv004_ErrorFormat[];     /* the text and the number */
+extern char gOv004_TextFormat[];
 #define FIRST_SHOWN_CODE 10000
 
 /* Without a text for it, fallback is shown, and without that one a general text. */

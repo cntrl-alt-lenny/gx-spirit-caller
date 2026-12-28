@@ -1,19 +1,16 @@
+#include "game/geometry_commands.h"
+#include "game/model_matrices.h"
+
+#include "game/display_tables.h"
+
 #include <nitro/g3.h>
 #include <nnsys/g3d_ge.h>
 #include "game/library_objects.h"
 
-/* gG3dPrjmapTexParamCommand (the TEXIMAGE_PARAM command, 0x2a) and gG3dPrjMapTexImageParam (its
- * argument) are two words, each defined as an array of one. The command is declared here as two,
- * larger than its definition, so that element 1 writes the argument; declared as defined, the bytes
- * differ. */
-extern int gG3dPrjmapTexParamCommand[2];
-extern int gG3dPrjMapTexImageParam;
-extern int gG3dPrjMapTexMtx[];
 extern G3dGlobal gG3dGlobal;
-extern int gG3dGlobal_BasePosition[], gG3dGlobal_ModelRotation[];
 struct MtxFx43;
 extern struct MtxFx43 *NNS_G3dGlbGetInvV(void);
-extern void NNS_G3dGetCurrentMtx(void *position, void *direction);
+extern void NNS_G3dGetCurrentMtx(void *position, void *vector);
 
 static inline unsigned int packTexCoord(int s, int t) {
     return (unsigned short)(short)(s >> 8) | ((unsigned short)(short)(t >> 8) << 16);
@@ -37,8 +34,9 @@ void NNSi_G3dFuncSbc_PRJMAP(G3dRenderState *state) {
         if ((state->matResult->texImageParam & 0xc0000000) != 0xc0000000) {
             state->matResult->texImageParam &= 0x3fffffff;
             state->matResult->texImageParam |= 0xc0000000;
+            /* The adjacent argument must be addressed through the command for the original store. */
             gG3dPrjmapTexParamCommand[1] = state->matResult->texImageParam;
-            NNS_G3dGeBufferOP_N(gG3dPrjmapTexParamCommand[0], &gG3dPrjMapTexImageParam, 1);
+            NNS_G3dGeBufferOP_N(gG3dPrjmapTexParamCommand[0], gG3dPrjMapTexImageParam, 1);
         }
         timing = state->callback[G3D_SBC_PRJMAP] ? state->callbackTiming[G3D_SBC_PRJMAP] : 0;
         if (timing == 1) {
@@ -72,7 +70,7 @@ void NNSi_G3dFuncSbc_PRJMAP(G3dRenderState *state) {
             unsigned char *entries =
                 materials + 4 + ((G3dMaterialSet *)materials)->materials.entriesOffset;
             G3dMaterial *material = (G3dMaterial *)(materials + *(unsigned int *)(entries +
-                *(unsigned short *)entries * state->pc[1] + 4));
+                ((G3dDictEntries *)entries)->entrySize * state->pc[1] + 4));
             unsigned short flags = material->flags;
 
             if (flags & G3D_MAT_EFFECT_MTX) {
@@ -99,8 +97,8 @@ void NNSi_G3dFuncSbc_PRJMAP(G3dRenderState *state) {
         }
         if (!skip) {
             if (gG3dGlobal.flags & 1) {
-                NNS_G3dGeBufferOP_N(0x1c, gG3dGlobal_BasePosition, 3);
-                NNS_G3dGeBufferOP_N(0x1a, gG3dGlobal_ModelRotation, 9);
+                NNS_G3dGeBufferOP_N(0x1c, (int *)&gG3dGlobal_BasePosition, 3);
+                NNS_G3dGeBufferOP_N(0x1a, (int *)&gG3dGlobal_ModelRotation, 9);
                 NNS_G3dGeBufferOP_N(0x19, initial, 12);
             } else if (gG3dGlobal.flags & 2) {
                 NNS_G3dGeBufferOP_N(0x19, initial, 12);

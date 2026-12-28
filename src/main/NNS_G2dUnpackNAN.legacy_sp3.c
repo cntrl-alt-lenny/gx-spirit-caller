@@ -11,12 +11,12 @@ typedef struct {
     int extended;  /* 0x14: a block with more data per sequence and frame, 0 if none */
 } AnimBankFile;
 
-/* The data of that block; its offsets count from its own start. */
+/* Extended offsets start after the block header. */
 typedef struct {
     unsigned short frameCount;
     unsigned short unk02;
-    int unk04;   /* an offset */
-    int *frames; /* an offset for each frame */
+    int dataRef; /* Extended bank offset before unpacking, address afterwards. */
+    int *frames; /* Frame offsets become addresses too. */
 } ExtendedSequence;
 
 typedef struct {
@@ -50,12 +50,12 @@ void NNS_G2dUnpackNAN(void *bank) {
         ExtendedBank *extended;
 
         file->extended += (int)file;
-        extended = (ExtendedBank *)(*(int *)&file->extended + 8); /* past the block header */
+        extended = (ExtendedBank *)(file->extended + 8); /* past the block header */
         extended->sequences = (ExtendedSequence *)((int)extended->sequences + (int)extended);
         for (sequenceNo = 0; sequenceNo < extended->sequenceCount; sequenceNo++) {
             ExtendedSequence *sequence = &extended->sequences[sequenceNo];
 
-            sequence->unk04 += (int)extended;
+            sequence->dataRef += (int)extended;
             sequence->frames = (int *)((int)sequence->frames + (int)extended);
             /* written out with its own byte offset: a plain for loop compiles differently */
             frameNo = 0;
@@ -67,7 +67,7 @@ void NNS_G2dUnpackNAN(void *bank) {
 
                     frameNo++;
                     *(int *)((char *)items + offset) += (int)extended;
-                    offset += 4;
+                    offset += sizeof(*items);
                 } while ((unsigned int)frameNo < sequence->frameCount);
             }
         }

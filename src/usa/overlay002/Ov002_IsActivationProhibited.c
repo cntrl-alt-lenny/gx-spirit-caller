@@ -31,13 +31,13 @@ extern u32 Ov002_FindCard(u32 copy);
 extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountActiveMonstersIncludingBattle(int id);
+extern int Ov002_CountActiveMonstersIncludingBattle(int cardId);
 extern int Ov002_IsSlotProhibited(int player, int slot);
 extern int Ov002_IsCardProhibited(int cardId, int copy);
 extern int Ov002_GetDiscardCostCount(Ov002Effect *effect);
 
-/* Whether an effect in force forbids to use this one. PLAYER_EFFECTS of player 0 also holds the effects
- * that count for both players. The empty branches keep the original order of the jumps. */
+/* Player 0 also holds effects that restrict both players.
+ * The empty branches preserve the order of the checks. */
 int Ov002_IsActivationProhibited(Ov002Effect *effect) {
     int side = effect->player ^ effect->swapPlayer;
     int drawSides;
@@ -180,8 +180,7 @@ int Ov002_IsActivationProhibited(Ov002Effect *effect) {
     }
     if (effect->category == 0 && !Card_IsMonster(effect->id)) {
         if (Ov002_SlotHasEffect(effect->player, PLAYER_EFFECTS, EFFECT_KEY_ANCIENT_GEAR)) {
-            /* The value is the copy of the Ancient Gear monster that attacked: it must still be on the
-             * field. */
+            /* The attacking Ancient Gear copy must still be on the field. */
             u16 location = Ov002_FindCard(Ov002_GetSlotEffectValue(effect->player, PLAYER_EFFECTS,
                     EFFECT_KEY_ANCIENT_GEAR));
             if ((u8)(location >> 8) <= FIELD_SLOT) {
@@ -262,7 +261,7 @@ int Ov002_IsActivationProhibited(Ov002Effect *effect) {
     return 0;
 reject:
     if (side == DUEL_INFO.localPlayer) {
-        DUEL.unk1d80 = 20;
+        DUEL.actionBlockReason = 20;
     }
     return 1;
 }

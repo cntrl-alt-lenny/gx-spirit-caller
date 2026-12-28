@@ -1,7 +1,7 @@
 /* PlayLastBGM(): the music before this one. */
 #include "game/ov000_story.h"
 
-int Ov000_CmdPlayLastBGM(void) {
+int Ov000_CmdPlayLastBGM(int *args) {
     int music = gSharedState.lastMusic;
 
     gSharedState.lastMusic = gSharedState.music;

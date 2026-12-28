@@ -55,3 +55,23 @@ src/jpn/overlay022/bss/data_ov022_bss.s:
 src/jpn/overlay022/Ov022_VBlank.c:
     complete
     .text start:0x021aa3c0 end:0x021aa460
+
+src/jpn/overlay022/gOv022_LetterWidths.c:
+    complete
+    .rodata start:0x021ab7c8 end:0x021ab804
+
+src/jpn/overlay022/gOv022_Messages.c:
+    complete
+    .rodata start:0x021ab804 end:0x021ab8ac
+
+src/jpn/overlay022/gOv022_GameOverFilePaths.c:
+    complete
+    .data start:0x021ab8c0 end:0x021ab8dc
+
+src/jpn/overlay022/gOv022_GameOverSteps.c:
+    complete
+    .data start:0x021ab8dc end:0x021ab8f8
+
+src/jpn/overlay022/data/gOv022_GameOverNclrPath.c:
+    complete
+    .data start:0x021ab8f8 end:0x021ab9c0

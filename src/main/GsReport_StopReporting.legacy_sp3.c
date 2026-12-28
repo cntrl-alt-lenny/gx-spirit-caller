@@ -1,6 +1,5 @@
 #include "game/datagrams.h"
 
-extern GsReport gGsReportStaticObject;
 extern void Gs_ShutdownSocketsStub(void);
 
 /* Ends the report. The server is told only if it is public; the built-in object is not freed. */

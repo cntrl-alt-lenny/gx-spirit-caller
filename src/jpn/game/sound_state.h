@@ -75,7 +75,7 @@ typedef struct {
 
 /* ---- Loaded data and playing sounds ---- */
 
-#include "game/sound_entry.h"
+#include "sound_entry.h"
 
 /* SoundEntry.state */
 #define SOUND_PAUSED 0x1

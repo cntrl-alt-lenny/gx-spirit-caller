@@ -15,8 +15,8 @@ typedef struct {
 } Rec;
 
 extern Rec *gDwcDataWork;
-extern unsigned char DwcData_GetReceiveState(int idx);
-extern int DwcData_GetMessageType(void *self);
+extern unsigned char DwcData_GetReceiveState(int playerId);
+extern int DwcData_GetMessageType(void *message);
 extern void func_02094688(void *src, void *dst, int n);
 
 void DwcData_HandleMessageHeader(int idx, void *msg, int len) {

@@ -1,8 +1,4 @@
-typedef struct {
-    int v[8];
-} Thresholds;
-
-extern const Thresholds gDeckChapterTierThresholds;
+#include "../game/story_tables.h"
 
 int Duelist_GetDeckChapterTier(int chapter) {
     Thresholds thresholds = gDeckChapterTierThresholds;

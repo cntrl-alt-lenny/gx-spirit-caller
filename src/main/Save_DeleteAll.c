@@ -17,6 +17,6 @@ int Save_DeleteAll(void) {
             Save_EraseRecipe(i);
         }
     }
-    gSaveState.slot = -1;
+    SAVE_STATE.slot = -1;
     return 1;
 }

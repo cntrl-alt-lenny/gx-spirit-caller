@@ -6,4 +6,4 @@
  * automatically; no `__attribute__((section))` needed.
  */
 
-int data_ov000_021b9ff4 = 0x4e4957;
+int gOv000_ScriptName_WIN = 0x4e4957;

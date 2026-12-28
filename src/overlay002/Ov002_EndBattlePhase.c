@@ -12,14 +12,15 @@ extern int Ov002_GetSlotSpellCounterCount(int player, int slot);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern int Ov002_FindFreeSpellZone(int self);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, u16 effect, int kind, u16 value);
+extern void Ov002_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kindAndParameter,
+        u16 value);
 extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
 extern void Ov002_QueueLinkSlots(int player, u16 source, u16 target, int kind);
-extern int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int limit, int self,
+extern int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int minFlipKind, int sourceId,
         int other);
 extern void Ov002_QueueMoveCopyToSlot(int sourcePlayer, int area, int copy, int targetPlayer,
         int slot, int faceUp, int battlePosition);
-extern void Ov002_QueueChangeCappedCounters(int a, int b, int c);
+extern void Ov002_QueueChangeCappedCounters(int player, int slot, int change);
 extern unsigned int Ov002_DestroySlotsByCardId(int a, int b, int c);
 extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);

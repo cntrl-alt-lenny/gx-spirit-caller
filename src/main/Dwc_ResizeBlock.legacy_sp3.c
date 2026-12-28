@@ -1,17 +1,8 @@
-/* Dwc_ResizeBlock: 5-arg call with constant 5th arg (0x20) on
- * stack. sp3 signature (sub sp + 1-step pop).
- *
- *     stmdb sp!, {lr}
- *     sub   sp, sp, #0x4
- *     mov   ip, #0x20
- *     str   ip, [sp, #0x0]
- *     bl    Dwc_ResizeAlignedBlock
- *     add   sp, sp, #0x4
- *     ldmia sp!, {pc}
- */
+/* Resize with 32-byte alignment. */
 
-extern void *Dwc_ResizeAlignedBlock(int heap, void *p, int size, int d, int align);
+extern void *Dwc_ResizeAlignedBlock(int allocationKind, void *p, int oldSize, int newSize,
+        int align);
 
-void *Dwc_ResizeBlock(int heap, void *p, int size, int d) {
-    return Dwc_ResizeAlignedBlock(heap, p, size, d, 0x20);
+void *Dwc_ResizeBlock(int allocationKind, void *p, int oldSize, int newSize) {
+    return Dwc_ResizeAlignedBlock(allocationKind, p, oldSize, newSize, 0x20);
 }

@@ -1,16 +1,12 @@
+#include "../game/geometry_commands.h"
+#include "../game/model_matrices.h"
+
 #include <nnsys/g3d_ge.h>
 #include "../game/library_objects.h"
 
-/* gG3dEnvmapTexParamCommand (the TEXIMAGE_PARAM command, 0x2a) and gG3dEnvMapTexImageParam (its
- * argument) are two words, each defined by itself. The command is declared here as two words,
- * larger than its definition, so that element 1 writes the argument; declared as defined, the bytes
- * differ. */
-extern int gG3dEnvmapTexParamCommand[2];
-extern int gG3dEnvMapTexImageParam;
 extern G3dGlobal gG3dGlobal;
 extern int gNNS_G3dGlb_CameraMtx[];
-extern int gG3dGlobal_ModelRotation[];
-extern void NNS_G3dGetCurrentMtx(void *position, void *direction);
+extern void NNS_G3dGetCurrentMtx(void *position, void *vector);
 
 /* Environment mapping: texture coordinates from the normals, as if the model mirrored the
  * texture. */
@@ -25,8 +21,9 @@ void NNSi_G3dFuncSbc_ENVMAP(G3dRenderState *state) {
         if ((state->matResult->texImageParam & 0xc0000000) != 0x80000000) {
             state->matResult->texImageParam &= ~0xc0000000;
             state->matResult->texImageParam |= 0x80000000;
+            /* Element 1 is gG3dEnvMapTexImageParam, the next object: the original stores through the command. */
             gG3dEnvmapTexParamCommand[1] = state->matResult->texImageParam;
-            NNS_G3dGeBufferOP_N(gG3dEnvmapTexParamCommand[0], &gG3dEnvMapTexImageParam, 1);
+            NNS_G3dGeBufferOP_N(gG3dEnvmapTexParamCommand[0], gG3dEnvMapTexImageParam, 1);
         }
         textureMode = 3;
         NNS_G3dGeBufferOP_N(0x10, &textureMode, 1);
@@ -111,7 +108,7 @@ void NNSi_G3dFuncSbc_ENVMAP(G3dRenderState *state) {
             NNS_G3dGeBufferOP_N(0x10, &textureMode2, 1);
             if (gG3dGlobal.flags & 1) {
                 NNS_G3dGeBufferOP_N(0x1a, gNNS_G3dGlb_CameraMtx, 9);
-                NNS_G3dGeBufferOP_N(0x1a, gG3dGlobal_ModelRotation, 9);
+                NNS_G3dGeBufferOP_N(0x1a, (int *)&gG3dGlobal_ModelRotation, 9);
                 NNS_G3dGeBufferOP_N(0x1a, matrix, 9);
             } else if (gG3dGlobal.flags & 2) {
                 NNS_G3dGeBufferOP_N(0x1a, gNNS_G3dGlb_CameraMtx, 9);

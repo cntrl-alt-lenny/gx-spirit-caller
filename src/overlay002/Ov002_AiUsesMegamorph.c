@@ -3,7 +3,7 @@
 
 extern int Ov002_AiPickEquipTarget(Ov002Effect *effect, int player, int exclude, int allowFallback);
 extern int Ov002_CountSlotLinksById(int player, int slot, int sourceId);
-extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_GetSlotAttack(int player, int slot);
 
 int Ov002_AiUsesMegamorph(Ov002Effect *effect) {
     int targetSlot;

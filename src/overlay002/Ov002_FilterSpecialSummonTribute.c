@@ -1,7 +1,7 @@
 #include "game/ov002_battle.h"
 #include "game/ov002_summon.h"
 
-extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CountFreeMonsterZones(int player);
 extern int Ov002_IsZoneUsable(int player, int slot);
 extern int Ov002_MatchesSpecialSummonTribute(int player, int area, int index);
 

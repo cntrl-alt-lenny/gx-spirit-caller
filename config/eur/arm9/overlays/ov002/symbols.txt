@@ -3819,7 +3819,7 @@ gOv002_PileBaseY kind:data(any) addr:0x022ca3b0
 gOv002_PileColumnX kind:data(any) addr:0x022ca3b8
 gOv002_RemovedPilePositions kind:data(any) addr:0x022ca3c0
 gOv002_ResultTouchRowY kind:data(any) addr:0x022ca3d0
-gOv002_DialogButtonNames kind:data(any) addr:0x022ca3d8
+gOv002_DialogButtonStyles kind:data(any) addr:0x022ca3d8
 gOv002_DialogButtonKinds kind:data(any) addr:0x022ca3dc
 gOv002_FieldRowStartX kind:data(any) addr:0x022ca468
 gOv002_SlotBaseY kind:data(any) addr:0x022ca470
@@ -3833,7 +3833,7 @@ data_ov002_022ca4e4 kind:data(any) addr:0x022ca4e4
 gOv002_PhaseBarHeights kind:data(any) addr:0x022ca510
 gOv002_ResultZeroDigits kind:data(any) addr:0x022ca528
 gOv002_DuelBonusCardIds kind:data(any) addr:0x022ca544
-gOv002_DuelBonusThresholds kind:data(any) addr:0x022ca59c
+gOv002_DuelBonuses kind:data(any) addr:0x022ca59c
 gOv002_DuelBonusTable_Factor kind:data(any) addr:0x022ca59e
 gOv002_PhaseLabelNames kind:data(any) addr:0x022ca760
 gOv002_StatusPhaseNames kind:data(any) addr:0x022ca778

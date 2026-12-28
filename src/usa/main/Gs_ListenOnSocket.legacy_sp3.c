@@ -1,10 +1,7 @@
-/* Gs_ListenOnSocket: twin of Gs_SendBuffer with SOC_ListenOnSocket as
- * source. sp3.
- */
-
-extern int SOC_ListenOnSocket(int);
+extern int SOC_ListenOnSocket(int socket);
 extern int Gs_CheckSocketResult(int result, int fallback);
 
-int Gs_ListenOnSocket(int arg0, int unused1) {
-    return Gs_CheckSocketResult(SOC_ListenOnSocket(arg0), -1);
+/* The caller supplies a backlog, but the socket function only takes the socket. */
+int Gs_ListenOnSocket(int sock, int backlog) {
+    return Gs_CheckSocketResult(SOC_ListenOnSocket(sock), -1);
 }

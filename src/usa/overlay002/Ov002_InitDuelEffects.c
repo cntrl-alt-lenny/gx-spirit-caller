@@ -1,9 +1,10 @@
+#include "../game/scene2d.h"
 #include "../game/ov002_animation.h"
+#include "../game/script_lists.h"
 #include <nitro/mi.h>
 
 struct Script;
-extern struct Script *Script_Open(unsigned int *script);
-struct Script;
+extern struct Script *Script_Open(const unsigned int *script);
 extern int Script_Start(struct Script *script);
 extern unsigned int SysWork_GetBackgroundVariant(void);
 extern int Story_GetDuelEffectVariant(void);
@@ -12,11 +13,9 @@ extern int Script_SetPath(int index, const char *path);
 /* Passed the object, though it does not use it. */
 extern int Ov002_LoadMiniMonsterPalette(Ov002Animation *unusedEffects);
 extern char gOv002_DuelEffects[];
-extern u32 gDuelEffectsMainScript[], gDuelEffectSubScript[];
-extern char gSharedState[];
 typedef struct { short key, value; } Pair;
-extern Pair gOv002_DuelEffectSetByField[]; extern Pair gOv002_DuelPlaceEffectSets[];
-extern int gSave[];
+extern Pair gOv002_DuelEffectSetByField[];
+extern Pair gOv002_DuelPlaceEffectSets[];
 
 void Ov002_InitDuelEffects(Ov002Animation *effects) {
     int i, set, variant, key;
@@ -40,13 +39,13 @@ void Ov002_InitDuelEffects(Ov002Animation *effects) {
     effects->tick = 0;
     display = (*(volatile u32 *)0x04000000 & 0x1f00) >> 8;
     *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x1f00) | ((display | 1) << 8);
-    effects->main = Script_Open(gDuelEffectsMainScript);
+    effects->main = Script_Open(gDuelEffectsMainScript.words);
     Script_Start(effects->main);
-    effects->sub = Script_Open(gDuelEffectSubScript);
+    effects->sub = Script_Open(gDuelEffectSubScript.words);
     Script_Start(effects->sub);
     /* The scripts get a set number, looked up in a table of 65 pairs (12 if absent), and a
      * variant of that set. */
-    key = *(int *)(gSharedState + 0xb84);
+    key = gSharedState.unkb84;
     variant = 0;
     set = 12;
     for (i = 0; i < 65; i++) {
@@ -69,7 +68,7 @@ void Ov002_InitDuelEffects(Ov002Animation *effects) {
     }
     Script_SetSharedValue(6, set);
     Script_SetSharedValue(7, variant);
-    Script_SetSharedValue(4, (u32)(gSave[1] << 29) >> 29);
+    Script_SetSharedValue(4, gSave.language);
     for (i = 0, picture = effects->entries; i < 46; i++, picture++) {
         picture->path[0] = 0;
         picture->cardId = -1;
@@ -115,7 +114,7 @@ void Ov002_InitDuelEffects(Ov002Animation *effects) {
     effects->pendingId = -1;
     effects->detailFlags = 0;
     effects->unkC44 = 0;
-    effects->unkC48 = 1;
+    effects->fadeOtherStatsOnDetailSide = 1;
     effects->fieldSoundCard = 0;
     effects->mode = 0;
     effects->argument = 0;

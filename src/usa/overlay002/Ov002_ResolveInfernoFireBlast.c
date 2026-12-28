@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 
-extern void Ov002_AddPlayerEffect(int player, int effectId, int kind, int value);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern int Card_GetAttack(int id);
 extern int Ov002_DealEffectDamage(Ov002Effect *card, int side, int amount);
 extern Ov002CardRecord gOv002_DuelCardRecords[]; /* DUEL.records */

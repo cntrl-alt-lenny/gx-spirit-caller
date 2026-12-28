@@ -1,6 +1,8 @@
 #ifndef GAME_CARD_DATA_H_
 #define GAME_CARD_DATA_H_
 
+#include "game/card_tables.h"
+
 #include "card_files.h"
 
 /* CARD_IntID maps a card number to a row. Row zero is the fallback. The two
@@ -31,7 +33,6 @@ typedef struct {
     MonsterPictures *pictures;
 } CardData;
 extern CardData gCardData;
-extern int gCardTableLength;
 
 extern u16 Card_GetIndex(int id);
 extern u32 Card_GetId(int index);

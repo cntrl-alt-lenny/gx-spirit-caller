@@ -1,3 +1,5 @@
+#include "../game/network_text.h"
+
 #include "runtime/intrinsics.h"
 #include <runtime/string.h>
 #include "../game/datagrams.h"
@@ -6,7 +8,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct { u8 header[6]; u8 type, command; u32 id; u8 kind, value, flag; u8 addr[4]; u8 port[2]; char name[64]; } Packet;
-extern u8 gGsNatPacketMarker[6];
 extern char gGsGameName[];
 extern u32 gGsNatServer1Address, gGsNatServer2Address;
 extern int Gs_GetMilliseconds(void);

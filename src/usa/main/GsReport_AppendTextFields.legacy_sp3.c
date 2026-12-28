@@ -1,8 +1,10 @@
+#include "../game/network_text.h"
+
 #include <runtime/stdio.h>
 #include "../game/datagrams.h"
 
 extern char *gGsKeyNames[];
-extern char gGsReportUnknownName[], gGsReportEmptyValue[], gGsReportIndexedKeyFormat[];
+extern char gGsReportUnknownName[];
 
 /* Appends every key of one kind and its value as key\value\. */
 void GsReport_AppendTextFields(GsReport *report, GsReportBuffer *buffer, int kind) {

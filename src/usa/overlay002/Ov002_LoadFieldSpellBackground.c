@@ -1,13 +1,12 @@
+#include "../game/ov002_tables.h"
 struct Ov002BoardView;
 #include "../game/scene2d.h"
 
 enum { FIELD_PICTURES = 49 };
 
-extern int gOv002_FieldFileNames[];
 extern char gOv002_DefaultFieldPathFormat[], gOv002_FieldSpellPathFormat[];
 
-/* Shows the picture of a Field Spell in the middle of the field, or without one (0) the picture of
- * the default field of this duel. The map moves with the chosen layout of the screen. */
+/* A zero ID restores the default field. The layout shifts the map by whole tiles. */
 void Ov002_LoadFieldSpellBackground(struct Ov002BoardView *unusedBoard, int fieldIdOrIndex) {
     u16 map[24][MAP_COLUMNS];
     GraphicsLoadRequest load;

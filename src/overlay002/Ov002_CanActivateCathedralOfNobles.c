@@ -9,7 +9,7 @@
  * Multi-bitfield: bit0 (bit 0) + fld5 (5 bits starting at bit 1).
  */
 
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CanSpecialSummon(int player);
 extern int Ov002_CanSlotGoToGrave(int player, int index);
 
 int Ov002_CanActivateCathedralOfNobles(Ov002Effect *self) {

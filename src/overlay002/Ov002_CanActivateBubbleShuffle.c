@@ -3,7 +3,7 @@
 
 extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
 extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CanSpecialSummon(int player);
 extern int Ov002_CountListableCards(int player, int card, int filter);
 int Ov002_CanActivateBubbleShuffle(Ov002Effect *self) {
  unsigned i;

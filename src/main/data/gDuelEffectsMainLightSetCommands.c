@@ -1,3 +1,6 @@
-/* 4-byte scalar in .data. */
+#include "game/script_commands.h"
+#include "game/script_lists.h"
 
-int gDuelEffectsMainLightSetCommands = 0x30000000;
+u32 gDuelEffectsMainLightSetCommands[] = {
+    SC_RESET_LIGHTS,
+};

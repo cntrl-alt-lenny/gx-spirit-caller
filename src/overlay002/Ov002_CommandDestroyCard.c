@@ -17,7 +17,7 @@ extern int Ov002_FindInDeck(int side, int copy);
 extern int Ov002_FindInExtraDeck(int side, int id);
 extern int Ov002_FindInHand(int player, u32 copy);
 extern void Ov002_RemoveCardAt(int player, int kind, int extra);
-extern void Ov002_PlaceCardAt(int player, int area, int placement, Ov002CardWord *card);
+extern void Ov002_PlaceCardAt(int player, int area, int value, Ov002CardWord *card);
 extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern void Ov002_AddToActiveCardCounters(int player, int cardId, int amount);
 extern void Ov002_SetActiveCardFlag5(int player, int cardId);

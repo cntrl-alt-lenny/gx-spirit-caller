@@ -5,29 +5,30 @@
 extern void *NNS_FndGetPrevListObject(FndList *list, void *object);
 extern void NNS_FndFreeToFrmHeap(void *p, int flags);
 extern void EraseSync(void);
-extern int NewSection(SndHeap *p);
+extern int NewSection(SndHeap *heap);
 
-void NNS_SndHeapClear(SndHeap *p) {
-    SndHeapSection *group;
-    SndHeapBlock *node;
-    int called = 0;
+/* Dispose blocks in reverse allocation order. Synchronise once if any callback ran. */
+void NNS_SndHeapClear(SndHeap *heap) {
+    SndHeapSection *section;
+    SndHeapBlock *block;
+    int disposed = 0;
 
-    group = NNS_FndGetPrevListObject(&p->sectionList, 0);
-    while (group) {
-        node = NNS_FndGetPrevListObject(&group->blocks, 0);
-        while (node) {
-            if (node->dispose) {
-                node->dispose(node + 1, node->size, node->arg1, node->arg2);
-                called = 1;
+    section = NNS_FndGetPrevListObject(&heap->sectionList, 0);
+    while (section) {
+        block = NNS_FndGetPrevListObject(&section->blocks, 0);
+        while (block) {
+            if (block->dispose) {
+                block->dispose(block + 1, block->size, block->arg1, block->arg2);
+                disposed = 1;
             }
-            node = NNS_FndGetPrevListObject(&group->blocks, node);
+            block = NNS_FndGetPrevListObject(&section->blocks, block);
         }
-        NNS_FndRemoveListObject(&p->sectionList, group);
-        group = NNS_FndGetPrevListObject(&p->sectionList, 0);
+        NNS_FndRemoveListObject(&heap->sectionList, section);
+        section = NNS_FndGetPrevListObject(&heap->sectionList, 0);
     }
-    NNS_FndFreeToFrmHeap(p->frameHeap, 3);
-    if (called) {
+    NNS_FndFreeToFrmHeap(heap->frameHeap, 3);
+    if (disposed) {
         EraseSync();
     }
-    NewSection(p);
+    NewSection(heap);
 }

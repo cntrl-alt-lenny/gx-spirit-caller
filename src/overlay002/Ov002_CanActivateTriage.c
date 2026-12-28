@@ -1,29 +1,28 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_summon.h"
 
-struct Obj {
-    unsigned short f0;
-    unsigned short pad2:6;
-    unsigned short type:6;
-    unsigned short rest2:4;
-    char pad4[16];
-    unsigned int card:9;
-    unsigned int side:1;
-    unsigned int slot:4;
-    unsigned int rest14:18;
-};
-
-extern unsigned int Card_GetType(int id);
+extern u32 Card_GetType(int id);
 extern int Ov002_CountFaceUpMonstersOfTypeExcept(int player, int type, int exceptSlot);
-struct Ov002Effect;
-int Ov002_CanActivateTriage(struct Obj *self, struct Ov002Effect *arg) {
-    unsigned int attr;
-    if (arg != 0) return 0;
-    switch (self->type) { case 0x1f: case 0x20: case 0x21:
-        attr = self->side & 1;
-        if (gOv002_Duel.players[attr].slots[self->slot].card.id != 0) {
-            attr = Card_GetType(gOv002_Duel.records[self->card].id);
-            if (Ov002_CountFaceUpMonstersOfTypeExcept(0, attr, self->side == 0 ? self->slot : -1) != 0) return 1;
-            if (Ov002_CountFaceUpMonstersOfTypeExcept(1, attr, self->side == 1 ? self->slot : -1) != 0) return 1;
+
+int Ov002_CanActivateTriage(Ov002Effect *effect, Ov002Effect *previous) {
+    u32 type;
+
+    if (previous != 0) {
+        return 0;
+    }
+    switch (effect->event) {
+    case RESPOND_NORMAL_SUMMON:
+    case RESPOND_FLIP_SUMMON:
+    case RESPOND_SPECIAL_SUMMON:
+        if (SLOT(effect->eventPlayer, effect->eventSlot).card.id != 0) {
+            type = Card_GetType(DUEL.records[effect->eventCopy].id);
+            if (Ov002_CountFaceUpMonstersOfTypeExcept(0, type,
+                    effect->eventPlayer == 0 ? effect->eventSlot : -1) != 0) {
+                return 1;
+            }
+            if (Ov002_CountFaceUpMonstersOfTypeExcept(1, type,
+                    effect->eventPlayer == 1 ? effect->eventSlot : -1) != 0) {
+                return 1;
+            }
         }
     }
     return 0;

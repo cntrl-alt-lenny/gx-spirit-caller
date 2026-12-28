@@ -7,10 +7,10 @@ extern int Card_GetFlipKind(int id);
 extern int Ov002_CountMonsters(int player);
 extern int Ov002_CountFaceUpCardsOf(int player, int id);
 extern int Ov002_CountFaceUpMonstersOfType(int player, int attr);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *ctx);
+extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
 extern int Ov002_AiWeighBattlePosition(int player, int attack, int defense);
 extern int Ov002_AiFindPreferredTribute(int player, int forSummon);
-extern int Ov002_GetSlotBaseAttack(int a, int b);
+extern int Ov002_GetSlotBaseAttack(int player, int slot);
 
 int Ov002_AiChooseSlotPosition(int player, int slot) {
     int stats[AI_STAT_WORDS];

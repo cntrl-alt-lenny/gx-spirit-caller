@@ -1,10 +1,11 @@
+#include "../game/angle_tables.h"
+
 #include "../game/ov002_board.h"
 
 #include <nitro/g2.h>
 #include <nnsys/g2d.h>
 
 typedef struct { unsigned int attr; unsigned short tile, pad; } Sprite;
-extern short gSinCosTable[];
 extern int gOv002_CardRotationAffines[];
 extern char gOv002_BoardOamManager[];
 extern Ov002SmallCardCache gOv002_SmallCardCache;

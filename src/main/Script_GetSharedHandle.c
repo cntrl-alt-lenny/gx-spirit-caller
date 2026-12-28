@@ -1,8 +1,5 @@
-extern struct {
-    char pad0[0x10b4];
-    void *handles[1];
-} gScriptShared;
+#include "game/script_state.h"
 
 void *Script_GetSharedHandle(int index) {
-    return gScriptShared.handles[index];
+    return (void *)gScriptShared.paths[index];
 }

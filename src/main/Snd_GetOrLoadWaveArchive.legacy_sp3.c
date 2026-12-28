@@ -3,11 +3,12 @@
 
 #include "game/library_objects.h"
 
-extern void *NNSi_SndArcLoadFile(int file, SndHeapDisposeCallback dispose, int arg1, int arg2,
+extern void *NNSi_SndArcLoadFile(int file, SndHeapDisposeCallback dispose, int disposeArg1,
+        int disposeArg2,
     SndHeap *heap);
 extern void Snd_DisposeWaveArchive(void *memory, int size, int arc, int file);
 
-/* Like Snd_GetOrLoadBank, for a wave archive file. */
+/* Reuse the loaded wave archive or load it and optionally record its address. */
 void *Snd_GetOrLoadWaveArchive(int file, SndHeap *heap, int setAddress) {
     void *address;
     void *arc;

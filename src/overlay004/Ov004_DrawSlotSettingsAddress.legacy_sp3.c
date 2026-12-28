@@ -1,6 +1,6 @@
 #include "ov004_wifi.h"
 
-extern const u16 gOv004_SlotSettingsAddressFormat[];
+extern u16 gOv004_SlotSettingsAddressFormat[];
 
 void Ov004_DrawSlotSettingsAddress(u8 *addr, int row) {
     u16 text[0x10];

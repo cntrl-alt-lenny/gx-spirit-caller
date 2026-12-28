@@ -19,10 +19,11 @@ extern void Ov002_RefreshBattleStats(int apply); /* Refresh battle stats. */
 extern void Ov002_CalculateLiveBattleDamage(int apply); /* Calculate damage and destruction. */
 extern int Ov002_GetSlotLinkKind(int player, int slot, int sourcePlayer, int sourceSlot);
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern void Ov002_QueueCommand(u16 command, u16 first, u16 second, u16 third);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, u16 effect, int kind, u16 value);
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
+extern void Ov002_QueueAddSlotEffect(
+        int player, int slot, unsigned short effectKey, int kindAndParameter, unsigned short value);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern void Ov002_AddPlayerEffect(int player, int effect, int first, int second);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 extern void Ov002_RecordEvent(int event, u32 details);
 
@@ -225,7 +226,8 @@ int Ov002_ResolveDamageCalculation(int player) {
                 for (i = 0; i < 2; i++) {
                     for (j = 0; j <= FIELD_SLOT; j++) {
                         if (Ov002_GetSlotLinkKind(i, j, BATTLE.player, BATTLE.slot)) {
-                            Ov002_QueueAddSlotEffect(i, j, (u16)attacker->id, 4, (u16)attacker->packed);
+                            Ov002_QueueAddSlotEffect(i, j, (u16)attacker->id, 4,
+                                    (u16)attacker->packed);
                         }
                     }
                 }

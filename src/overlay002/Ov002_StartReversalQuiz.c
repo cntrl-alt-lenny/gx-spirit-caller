@@ -1,6 +1,6 @@
 #include "game/ov002_effect_steps.h"
 
-extern void Ov002_SendSlotsWithoutSourceId(Ov002Effect *effect, int arg1);
+extern void Ov002_SendSlotsWithoutSourceId(Ov002Effect *effect, int mask);
 extern void Ov002_SendHandCardAsCost(int player, int handIndex);
 
 /* Cost: sends the player's other cards on the field, then the hand one card per call, to the

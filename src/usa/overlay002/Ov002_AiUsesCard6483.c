@@ -1,6 +1,6 @@
 #include "../game/ov002_ai.h"
 
-extern int Ov002_CountMonstersByFaceAndPosition(int side, u16 x, u16 y);
+extern int Ov002_CountMonstersByFaceAndPosition(int player, u16 faceUp, u16 battlePosition);
 extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
 
 int Ov002_AiUsesCard6483(Ov002Effect *effect) {

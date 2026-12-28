@@ -1,4 +1,3 @@
-/* Wifi_InitLinkTask — subsystem init: zero fields + chained setup calls */
 #include "../game/packet_queue.h"
 #include "../game/wifi_session.h"
 
@@ -13,8 +12,7 @@ extern void Wifi_HandleDisconnect(int error, int isLocal, int isHost, int player
 extern void Wifi_UpdateLinkTaskBit(int idx, int set, char *location);
 extern void Wifi_StoreLinkIndexPlusOne(int p, int idx);
 
-int Wifi_InitLinkTask(LinkTask *task)
-{
+int Wifi_InitLinkTask(LinkTask *task) {
     Wifi_SetLinkTask(task);
     task->isStopRequested = 0;
     task->unk34 = 0;

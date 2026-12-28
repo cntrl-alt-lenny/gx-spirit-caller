@@ -9,8 +9,8 @@ typedef struct {
 } Region;
 
 extern const char gOv004_ArchiveName[];
-extern const char gOv004_ArchivePath[];
-extern const char gOv004_ArchiveRootFormat[];
+extern char gOv004_ArchivePath[];
+extern char gOv004_ArchiveRootFormat[];
 
 extern void FS_SetArchiveProc(struct FSArchive *archive, int (*proc)(void *archive, int command),
         u32 modeBits);

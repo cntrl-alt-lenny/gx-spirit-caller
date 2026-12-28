@@ -8,7 +8,7 @@
 struct DwcUserData;
 extern int Wifi_EnsureUserRecord(struct DwcUserData *userData, int gameCode);
 
-extern struct DwcUserData gSave_DwcUserData;
+#include "../game/saved_user.h"
 
 int Wifi_EnsureUserData(void) {
     return Wifi_EnsureUserRecord(&gSave_DwcUserData, 0x4159584a);

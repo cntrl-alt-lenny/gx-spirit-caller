@@ -10,7 +10,7 @@ extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_CountFaceUpMonstersWhere(int player, int (*fn)(int));
 extern int Ov002_CountRemovedByType(u32 player, u32 type);
 extern int Ov002_CountInGrave(int side, unsigned int id);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *ctx);
+extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
 void Ov002_ComputeBaseCardStats(int side, int slot, Ov002CardStats *out)
 {
     u32 flags;

@@ -1,6 +1,5 @@
 #include "game/ov021_core.h"
 
-extern u32 gStaffRollScript[];             /* the script of the roll */
 
 /* Starts the script and draws the first line. */
 int Ov021_OpenStaffRoll(StaffRoll *roll) {
@@ -12,7 +11,7 @@ int Ov021_OpenStaffRoll(StaffRoll *roll) {
     roll->scrolledPixels = 0;
     roll->frames = 0;
     roll->framesAfterLines = 0;
-    roll->script = Script_Open(gStaffRollScript);
+    roll->script = Script_Open(gStaffRollScript.words);
     Script_Start(roll->script);
     ScriptObject_SetValue(Script_FindObject(roll->script, OBJECT_BACKGROUND, 0), VALUE_FLAGS, 1);
     Ov021_ShowStaffRoll(roll, 1);

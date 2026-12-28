@@ -9,7 +9,7 @@
  *  .L_020453e4: .word Dwc_ResizeBlock
  */
 
-extern void *Dwc_ResizeBlock(int heap, void *p, int size, int d);
+extern void *Dwc_ResizeBlock(int allocationKind, void *p, int oldSize, int newSize);
 
 void *GsMem_ResizeBlock(void *p, int size) {
     return Dwc_ResizeBlock(5, p, size, size);

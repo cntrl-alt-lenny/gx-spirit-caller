@@ -1,6 +1,6 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_CanRemoveFromGrave(int player, int graveOwner);
+extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
 
 /* The counter of this slot must be above zero, and neither the cards in the own grave nor the fitting slots
  * may be fewer. Result 2 skips the later search for a target. */

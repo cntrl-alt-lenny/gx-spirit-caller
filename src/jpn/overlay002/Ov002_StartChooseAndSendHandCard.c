@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 
-extern void Ov002_SendHandCardAsCost(int arg0, int arg1);
+extern void Ov002_SendHandCardAsCost(int player, int handIndex);
 extern int Ov002_GetOwnListableHandAction(int a, int b, int c);
 extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);

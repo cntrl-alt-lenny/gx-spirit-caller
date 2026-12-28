@@ -2,16 +2,17 @@
 
 extern int Ov002_AskYesNoAboutCard(int question, int copy);
 extern int Ov002_FindInDeckById(int player, int id);
-extern int Ov002_CountFreeMonsterZones(int arg0);
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CountFreeMonsterZones(int player);
+extern int Ov002_CanSpecialSummon(int player);
 extern void Ov002_QueueDeckShuffle(int player);
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
 extern void Ov002_RequestShowOtherDeck(int player);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
+        int sourceAndFlags);
 
 int Ov002_ResolveSummonMoreCopiesFromDeck(Ov002Effect *effect) {
-    int result, player, idx;
+    int result, player, deckIndex;
 
     switch (EFFECTS.resolveResult) {
     case RESOLVE_BEGIN:
@@ -45,8 +46,9 @@ int Ov002_ResolveSummonMoreCopiesFromDeck(Ov002Effect *effect) {
             return 125;
         }
         player = effect->player;
-        idx = Ov002_FindInDeckById(player, effect->id);
-        Ov002_StartSpecialSummonAskPosition(player, &DUEL.players[player & 1].deck[idx], 1, 0);
+        deckIndex = Ov002_FindInDeckById(player, effect->id);
+        Ov002_StartSpecialSummonAskPosition(player, &DUEL.players[player & 1].deck[deckIndex], 1,
+                0);
         return 127;
     case 125:
         Ov002_QueueDeckShuffle(effect->player);

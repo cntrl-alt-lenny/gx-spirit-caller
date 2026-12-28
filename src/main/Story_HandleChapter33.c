@@ -2,14 +2,13 @@
  * Uria, Hamon or Raviel in it; if not, the duel comes again. */
 #include "game/system_calls.h"
 
-/* Not 0 when that happened: the flag at 0xbb8 of the state that all scenes share. Duel_RunScene
- * clears it, Ov002_StartScreenCommand sets it. */
+/* Duel_RunScene clears the flag before each duel. */
 extern int Duel_GetOpponentSummonFlagForThreeCards(void);
 
 void Story_HandleChapter33(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();
 
-    if (system->unk8d8 == 0) {
+    if (system->chapterEnabled == 0) {
         return;
     }
     switch (system->part) {

@@ -1,6 +1,7 @@
+#include "game/angle_tables.h"
+
 #include "game/sprite_list.h"
 
-extern const short gSinCosTable[];
 extern int Fx_GetReciprocal(unsigned int value);
 
 /* The matrix for a sprite that is scaled and turned: it leads from the screen back to the picture, so

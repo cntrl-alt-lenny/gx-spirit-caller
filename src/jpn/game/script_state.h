@@ -20,7 +20,11 @@ typedef struct ScriptObjectState {
 } ScriptObjectState;
 
 typedef struct {
-    int id, unk04[3];
+    int id;
+    union {
+        int unk04[3];
+        struct ScriptMotionCommand *command;
+    };
 } ScriptItemState;
 
 enum { LOAD_TEXTURE, LOAD_BACKGROUND, LOAD_SPRITE };    /* ScriptLoadRequest.type */

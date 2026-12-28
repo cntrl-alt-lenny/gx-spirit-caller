@@ -2,8 +2,8 @@
 
 extern unsigned int Card_GetType(int id);
 extern int Card_IsMonster(int id);
-extern int Ov002_IsUnaffectedByTrap(int player, int slot, int opposing);
-extern int Ov002_IsUnaffectedBySpell(int player, int slot, int opposing);
+extern int Ov002_IsUnaffectedByTrap(int player, int slot, int opposingEffect);
+extern int Ov002_IsUnaffectedBySpell(int player, int slot, int opposingEffect);
 
 /* Spells, and monster cards acting from the back row, are checked as Spells. */
 int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *effect, int player, int slot) {

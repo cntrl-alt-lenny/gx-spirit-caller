@@ -1,5 +1,4 @@
-typedef void (*fn_0206e940_t)(int x, int *header_ptr, int header_val);
-extern fn_0206e940_t gSocFree;
+#include "game/socket_callbacks.h"
 
 void FreeFunc_SOCL(void *p) {
     int *hdr;

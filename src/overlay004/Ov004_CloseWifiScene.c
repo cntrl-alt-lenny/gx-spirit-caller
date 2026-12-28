@@ -52,7 +52,7 @@ int Ov004_CloseWifiScene(void) {
     switch (scene->nextScreen) {
     case SCREEN_DUEL:
         gSharedState.opponentFriend = Ov004_FindFriend(&scene->opponent);
-        gSharedState.unkb84 = gSharedState.random % 18;
+        gSharedState.fieldBackground = gSharedState.random % 18;
         gSharedState.duelType = Wireless_GetActivity() == LINK_MATCH;
         gSharedState.duelResult = 0;
         if (scene->lastScreen == SCREEN_MENU) {

@@ -4,35 +4,50 @@
 
 extern int Runtime_GetStringLength(const char *s);
 
+/* Find the named key and copy its value to out. Return the value length or -1 on failure. */
 int Dwc_ReadDelimitedValue(char *key, char *out, char *text, int sep) {
-    char *p;
+    char *separator;
     char *end;
-    int len;
-    if (!out) return -1;
-    p = Strchr(text, sep);
-    if (!p) return -1;
-    while (1) {
-        if (strncmp((unsigned char *)(p + 1), (unsigned char *)key, Runtime_GetStringLength(key)) == 0) {
-            int offset = Runtime_GetStringLength(key);
-            offset += (int)p;
-            if (sep == ((char *)offset)[1]) break;
-        }
-        p = Strchr(p + 1, sep);
-        if (!p) return -1;
-        p = Strchr(p + 1, sep);
-        if (!p) return -1;
+    int length;
+
+    if (!out) {
+        return -1;
     }
-    p = Strchr(p + 1, sep);
-    if (!p) return -1;
-    end = Strchr(p + 1, sep);
-    if (end) len = end - (p + 1);
-    else len = Runtime_GetStringLength(p + 1);
-    strncpy(out, p + 1, len);
-    out[len] = 0;
-    return len;
+    separator = Strchr(text, sep);
+    if (!separator) {
+        return -1;
+    }
+    while (1) {
+        if (strncmp((unsigned char *)(separator + 1), (unsigned char *)key,
+                    Runtime_GetStringLength(key)) == 0) {
+            /* The original adds the separator address to the length in this order. */
+            int keyEnd = Runtime_GetStringLength(key);
+            keyEnd += (int)separator;
+            if (sep == ((char *)keyEnd)[1]) {
+                break;
+            }
+        }
+        separator = Strchr(separator + 1, sep);
+        if (!separator) {
+            return -1;
+        }
+        separator = Strchr(separator + 1, sep);
+        if (!separator) {
+            return -1;
+        }
+    }
+    separator = Strchr(separator + 1, sep);
+    if (!separator) {
+        return -1;
+    }
+    end = Strchr(separator + 1, sep);
+    if (end) {
+        length = end - (separator + 1);
+    } else {
+        length = Runtime_GetStringLength(separator + 1);
+    }
+    strncpy(out, separator + 1, length);
+    out[length] = 0;
+    return length;
 }
-
-
-
-
 

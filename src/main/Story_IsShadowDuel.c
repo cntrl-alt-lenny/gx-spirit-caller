@@ -2,7 +2,6 @@
 
 extern StoryRequest *SysWork_GetStoryEvent(void);
 extern int Story_GetChapter(void);
-extern const CharParam gDuelistParams[];
 
 /* Is a duel against the duelist of the current story event a shadow duel? For four duelists that
  * depends on the chapter. */

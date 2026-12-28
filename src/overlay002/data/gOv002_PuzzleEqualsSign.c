@@ -1,0 +1,10 @@
+unsigned char gOv002_PuzzleEqualsSign[4] = "=";
+unsigned char gOv002_PuzzleParamKey[8] = "_Param";
+unsigned char gOv002_PuzzleKeyTurnSuffix[8] = "_Turn";
+unsigned char gOv002_PuzzleFaceKey[8] = "_Face";
+unsigned char gOv002_PuzzleEquipActKey[12] = "EquipAct";
+unsigned char gOv002_PuzzleSourceLocationKey[12] = "SrcLocate";
+unsigned char gOv002_PuzzleSrcCardIdKey[12] = "SrcCardID";
+unsigned char gOv002_PuzzleSrcPlayerKey[12] = "SrcPlayer";
+unsigned char gOv002_PuzzleDstPlayerKey[12] = "DstPlayer";
+unsigned char gOv002_PuzzleKeyDstLocate[12] = "DstLocate";

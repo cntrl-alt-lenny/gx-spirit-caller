@@ -1,12 +1,6 @@
 #include "../game/ov002_chain.h"
 #include "../game/ov002_turn.h"
 
-extern char gOv002_DuelRequestAndReply[];
-typedef struct {
-    char pad0[0xb0];
-    u16 id;                         /* DUEL.replyValues[0] */
-} Reply;
-
 extern char *Card_GetName(int id);
 extern int Card_IsMonster(int id);
 extern void Ov002_ShowPrompt(int player, int text);
@@ -22,13 +16,13 @@ extern void Ov002_StartKind9CardSelection(int filter);
 extern int Ov002_IsTargetPicked(void);
 extern void Ov002_RequestChoiceFromSuppliedCards(int player, int effectId, const u16 *cards,
         int count);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
+        int sourceAndFlags);
 extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
 
-/* The player picks three hand cards, one per prompt, into targets[0] to [2] (unk7 counts them).
- * They are shuffled and the opponent picks one: EFFECTS.targetIndex is the first of the three with
- * the ID picked. targets holds hand indices, later copies. The other two go to the grave; the
- * picked one is Special Summoned if it is a monster, else it goes there too. */
+/* Shuffle three hand indices. Take the first match for the ID the opponent returns.
+ * Save copies before sending the others away. Summon the chosen monster or send
+ * the chosen non-monster away too. */
 int Ov002_ResolveChosenOne(Ov002Effect *effect, Ov002Effect *context) {
     char text[0x100];
     int i, index;
@@ -43,7 +37,7 @@ int Ov002_ResolveChosenOne(Ov002Effect *effect, Ov002Effect *context) {
         if (!Ov002_CanActivateSummonOneWithTwoNonMonsters(effect, context)) {
             return 0;
         }
-        effect->unk7 = 0;
+        effect->choiceCount = 0;
         Ov002_ShowPrompt(effect->player, 0x49);
         Ov002_StartKind7LocalSelection(Ov002_GetHandActionByCardKind);
         return 0x7f;
@@ -54,9 +48,9 @@ int Ov002_ResolveChosenOne(Ov002Effect *effect, Ov002Effect *context) {
         index = TURN.selectedIndex;
         card = DUEL.players[effect->player & 1].hand;
         Ov002_QueueShowTargetCopy(
-                effect->player, HAND, card[index].index * 2 + card[index].player);
-        effect->targets[effect->unk7] = index;
-        effect->unk7++;
+                effect->player, HAND, COPY(card[index]));
+        effect->targets[effect->choiceCount] = index;
+        effect->choiceCount++;
         return 0x7e;
     case 0x7e:
         Ov002_FormatDialogNumber(text, (const char *)0x4b, 2);
@@ -70,9 +64,9 @@ int Ov002_ResolveChosenOne(Ov002Effect *effect, Ov002Effect *context) {
         index = TURN.selectedIndex;
         card = DUEL.players[effect->player & 1].hand;
         Ov002_QueueShowTargetCopy(
-                effect->player, HAND, card[index].index * 2 + card[index].player);
-        effect->targets[effect->unk7] = index;
-        effect->unk7++;
+                effect->player, HAND, COPY(card[index]));
+        effect->targets[effect->choiceCount] = index;
+        effect->choiceCount++;
         return 0x7c;
     case 0x7c:
         Ov002_StartKind9CardSelection((int)Ov002_GetHandActionByCardKind);
@@ -84,9 +78,9 @@ int Ov002_ResolveChosenOne(Ov002Effect *effect, Ov002Effect *context) {
         index = TURN.selectedIndex;
         card = DUEL.players[effect->player & 1].hand;
         Ov002_QueueShowTargetCopy(
-                effect->player, HAND, card[index].index * 2 + card[index].player);
-        effect->targets[effect->unk7] = index;
-        effect->unk7++;
+                effect->player, HAND, COPY(card[index]));
+        effect->targets[effect->choiceCount] = index;
+        effect->choiceCount++;
         return 0x7a;
     case 0x7a:
         for (i = 2; i > 0; i--) {
@@ -100,8 +94,7 @@ int Ov002_ResolveChosenOne(Ov002Effect *effect, Ov002Effect *context) {
     case 0x79:
         card = (Ov002CardWord *)&DUEL.players[effect->player & 1];
         for (i = 0; i < 3; i++) {
-            if (((Reply *)gOv002_DuelRequestAndReply)->id ==
-                    ((Ov002CardWord *)((char *)card + 0x120))[effect->targets[i]].id) {
+            if (DUEL.replyValues[0] == ((Ov002Player *)card)->hand[effect->targets[i]].id) {
                 EFFECTS.targetIndex = i;
                 break;
             }
@@ -109,19 +102,18 @@ int Ov002_ResolveChosenOne(Ov002Effect *effect, Ov002Effect *context) {
         card = DUEL.players[effect->player & 1].hand;
         index = effect->targets[EFFECTS.targetIndex];
         Ov002_QueueShowTargetCopy(
-                effect->player, HAND, card[index].index * 2 + card[index].player);
+                effect->player, HAND, COPY(card[index]));
         return 0x78;
     case 0x78:
         card = (Ov002CardWord *)&DUEL.players[effect->player & 1];
         Ov002_ShowOpponentSelection(effect->player,
-                (int)Card_GetName(((Ov002CardWord *)((char *)card +
-                        0x120))[effect->targets[EFFECTS.targetIndex]].id));
+                (int)Card_GetName(((Ov002Player *)card)->hand[effect->targets[EFFECTS.targetIndex]].id));
         return 0x77;
     case 0x77:
         for (i = 0; i < 3; i++) {
             card = DUEL.players[effect->player & 1].hand;
             index = effect->targets[i];
-            effect->targets[i] = card[index].index * 2 + card[index].player;
+            effect->targets[i] = COPY(card[index]);
         }
         for (i = 0; i < 3; i++) {
             if (i == EFFECTS.targetIndex) {

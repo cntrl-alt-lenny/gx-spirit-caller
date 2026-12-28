@@ -12,17 +12,17 @@ extern int Card_IsSpecialSummonOnly(int card);
 extern int Card_HasHandActivation(int x);
 extern int Card_IsBackRowSettableMonster(int x);
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_IsSpellTrapSetBlocked(int arg0);
+extern int Ov002_IsSpellTrapSetBlocked(int cardId);
 extern int Ov002_HasSpellZoneForCard(int player, int cardId);
 extern int Ov002_IsCardProhibited(int cardId, int copy);
-extern int Ov002_PassesCardBanAndLifePointChecks(int arg0, int arg1);
-extern int Ov002_CanSetSpellOrTrap(int arg0);
+extern int Ov002_PassesCardBanAndLifePointChecks(int player, int cardId);
+extern int Ov002_CanSetSpellOrTrap(int player);
 extern int Ov002_CanPlayHandCardById(int side, int slot, int id);
 extern int Ov002_GetNormalSummonOrSetMask(int player, int copy);
 extern int Ov002_GetSpecialSummonMask(int player, int copy);
 
 /* The actions, one bit each, that the local player has for a hand card in the current phase. Where
- * something is not possible, DUEL.unk1d80 mostly gets a number for the reason. */
+ * something is not possible, DUEL.actionBlockReason mostly gets a number for the reason. */
 int Ov002_GetHandActionMask(int id, int player, int handIndex) {
     Ov002CardWord *entry = &DUEL.players[player & 1].hand[handIndex];
     int actions;
@@ -34,13 +34,13 @@ int Ov002_GetHandActionMask(int id, int player, int handIndex) {
     }
     if (Ov002_IsCardProhibited(id, -1)) {
         if (player == DUEL_INFO.localPlayer) {
-            DUEL.unk1d80 = 16;
+            DUEL.actionBlockReason = 16;
         }
         return 0;
     }
     if (!Ov002_PassesCardBanAndLifePointChecks(player, id)) {
         if (player == DUEL_INFO.localPlayer) {
-            DUEL.unk1d80 = 23;
+            DUEL.actionBlockReason = 23;
         }
         return 0;
     }
@@ -62,18 +62,18 @@ int Ov002_GetHandActionMask(int id, int player, int handIndex) {
                     }
                 }
             } else {
-                DUEL.unk1d80 = 12;
+                DUEL.actionBlockReason = 12;
             }
             break;
         default:
             if (Card_IsSpecialSummonOnly(id)) {
-                DUEL.unk1d80 = 13;
+                DUEL.actionBlockReason = 13;
                 actions |= Ov002_GetSpecialSummonMask(player, copy);
             } else if (!((SLOT(player, PLAYER_EFFECTS).flags >> PLAYER_SUMMON_USED_BIT) & 1)) {
                 actions |= Ov002_GetNormalSummonOrSetMask(player, copy);
                 actions |= Ov002_GetSpecialSummonMask(player, copy);
             } else {
-                DUEL.unk1d80 = 2;
+                DUEL.actionBlockReason = 2;
                 actions |= Ov002_GetSpecialSummonMask(player, copy);
             }
             if (Card_IsBackRowSettableMonster(id) && Ov002_HasSpellZoneForCard(player, id) &&
@@ -92,23 +92,23 @@ int Ov002_GetHandActionMask(int id, int player, int handIndex) {
         switch (Card_GetType(id)) {
         case CARD_TYPE_SPELL:
             if (Card_GetIcon(id) != ICON_QUICK_PLAY) {
-                DUEL.unk1d80 = 5;
+                DUEL.actionBlockReason = 5;
             } else if (Ov002_HasSpellZoneForCard(player, id)) {
                 if (Ov002_CanPlayHandCardById(player, handIndex, id)) {
                     actions |= 1 << ACTION_ACTIVATE;
                 }
             } else {
-                DUEL.unk1d80 = 12;
+                DUEL.actionBlockReason = 12;
             }
             break;
         case CARD_TYPE_TRAP:
-            DUEL.unk1d80 = 15;
+            DUEL.actionBlockReason = 15;
             if (Ov002_CanPlayHandCardById(player, handIndex, id)) {
                 actions |= 1 << ACTION_ACTIVATE;
             }
             break;
         default:
-            DUEL.unk1d80 = 6;
+            DUEL.actionBlockReason = 6;
             break;
         }
         break;

@@ -11,7 +11,7 @@ extern struct State gOv002_Chain;
 
 extern void *Ov002_GetCardWord(int player, int area, int index);
 extern void Ov002_QueueRemoveFromPlayByHandCopy(int player, Ov002CardWord *card, int flag);
-extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern void Ov002_RequestRandomHandChoice(int player, int removeCount);
 int Ov002_ResolveLightforceSword(struct Obj *p) {
     Ov002CardWord *node;

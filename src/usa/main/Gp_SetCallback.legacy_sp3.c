@@ -1,5 +1,6 @@
+#include "../game/network_text.h"
+
 #include "../game/buddy_service.h"
-extern char gGpInvalidFunctionError[];
 int Gp_SetCallback(GpConnection **pp, int index, GpCallbackFunction callback, void *user) {
     GpConnection *p;
     if (pp == 0 || (p = *pp) == 0) return 2;

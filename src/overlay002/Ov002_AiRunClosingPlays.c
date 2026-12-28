@@ -3,9 +3,9 @@
 
 extern Ov002AiRule gOv002_AiClosingPlayCards[];
 
-extern int Ov002_AiTryActivateCard(int player, Ov002AiRule *rule);
+extern int Ov002_AiTryActivateCard(int player, const Ov002AiRule *rule);
 extern int Ov002_CountFreeSpellZones(int player);
-extern int Ov002_CanSetSpellOrTrap(int arg0);
+extern int Ov002_CanSetSpellOrTrap(int player);
 extern int Ov002_AiShouldUseHandCard(int player);
 extern int Ov002_AiShouldSetBackRow(int player, int checkHand);
 extern int Ov002_AiTrySetSpellOrTrap(int player);

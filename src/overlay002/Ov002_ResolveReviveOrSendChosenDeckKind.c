@@ -1,17 +1,18 @@
+#include "game/ov002_turn.h"
 #include "game/ov002_effect_steps.h"
 
 extern int Ov002_ResolveReviveSelf(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 extern int Ov002_AiChooseDeckCardKind(unsigned int player);
-extern int Ov002_AskFromFourOptions(int text, int first, int second, int third, int fourth,
-        unsigned int flags);
+extern int Ov002_AskFromFourOptions(int text, int first, int second, int third,
+        int fourth, u32 flags);
 extern void Ov002_RequestShowSelection(int player, int effectId, int selection);
 extern void Ov002_RequestCardListChoice(int player, int effectId, int value);
-extern void Ov002_QueueRemoveFromPlayOrSendToGrave(int player, int copy, int arg2);
+extern void Ov002_QueueRemoveFromPlayOrSendToGrave(int player, int copy, int opposingEffect);
 extern void Ov002_RequestShowOtherDeck(int player);
 extern void Ov002_QueueDeckShuffle(int player);
 
 int Ov002_ResolveReviveOrSendChosenDeckKind(Ov002Effect *effect, Ov002Effect *previous) {
-    if (effect->event == 2) {
+    if (effect->event == EVENT_STANDBY) {
         return Ov002_ResolveReviveSelf(effect, previous);
     }
     switch (EFFECTS.resolveResult) {

@@ -7,7 +7,7 @@
  * self->id) > 0.
  */
 
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CanSpecialSummon(int player);
 extern int Ov002_CountInHand(int player, int cardId);
 extern int Ov002_CountTributableMonstersExcept(int self, int excludeKey);
 extern int Ov002_CountMonsters(int player);

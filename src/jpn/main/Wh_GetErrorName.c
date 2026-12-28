@@ -1,3 +1,6 @@
+#include "../game/wh_names.h"
+#include "../game/data_strings.h"
+
 /* The wireless helper ("WH", after the names in its own messages): scanning,
  * connecting as parent or child, and sharing data or keys.
  *
@@ -83,10 +86,7 @@ typedef void (*TraceFunc)(const char *format, ...);
 typedef void (*ReceiveFunc)(u16 aid, void *data, u16 length);
 typedef u16 (*KeyFunc)(void *key, void *parent);
 
-extern char *gWh_StateNames[];
-extern char *gWhErrorNames[];
-extern char *gWhEventNames[];
-extern char gWhUnknownName[], gWhOldStateFormat[], gWhNewStateFormat[], gWh_NewChildLogFormat[], gWhChildDisconnectedLog[],
+extern char gWhUnknownName[], gWhOldStateFormat[], gWh_NewChildLogFormat[], gWhChildDisconnectedLog[],
     gWhChildDisconnectedBySelfLog[], gWhUnknownIndicateLog[], gWhParentKeyShareFailedText[], gWhEndParentMpFailedLog[], gWhEndParentFailedLog[], gWhReceiveBufferSizeLog[],
     gWhSendBufferSizeFormat[], gWh_StartScanMacLogFormat[], gWhPictochatFoundMessage[], gWhNotMyParentGgidText[], gWhNotReceivingEntryMessage[], gWhParentFoundLog[],
     gWhEndScanStartChildFailedMessage[], gWhWepKeyStartChildFailedLog[], gWhStartChildAlreadyConnectedLog[], gWhConnectedMessage[], gWh_StartChildMpFailedLog[], gWhDisconnectedFromParentLog[],
@@ -98,41 +98,42 @@ extern int OS_RestoreIrq(int previous);
 extern void DC_InvalidateRange(void *start, u32 size);
 extern void DC_FlushRange(void *start, u32 size);
 extern void DC_WaitWriteBufferEmpty(void);
-extern void OS_GetMacAddress(u8 *mac);
+extern void OS_GetMacAddress(u8 *dst);
 extern void OS_HaltForever(void);
 extern void MIi_CpuCopy16(const void *src, void *dst, u32 size);
 extern void func_02094688(const void *src, void *dst, u32 size);
 extern u16 WM_GetDispersionScanPeriod(void);
 extern u16 WM_GetDispersionBeaconPeriod(void);
 extern int WM_GetAllowedChannel(void);
-extern int WM_SetPortCallback(int id, WmCallback callback, int arg);
+extern int WM_SetPortCallback(int port, WmCallback callback, int arg);
 extern int WM_SetIndCallback(WmCallback callback);
-extern int WM_Disconnect(void (*callback)(Callback *), unsigned int index);
-extern int WM_StartConnectEx(WmCallback callback, unsigned short *buf, void *src,
-        u32 powerSave, u16 extra);
+extern int WM_Disconnect(void (*callback)(Callback *), unsigned int aid);
+extern int WM_StartConnectEx(WmCallback callback, unsigned short *parent, void *unk08,
+    unsigned int unk20, unsigned short unk26);
 extern int WM_EndScan(WmCallback callback);
 extern int WM_StartScan(WmCallback callback, struct WmScanParameter *msg);
 extern int WM_EndParent(WmCallback callback);
 extern int WM_StartParent(WmCallback callback);
-extern int WM_SetParentParameter(WmCallback callback, struct WmParentParameter *param);
+extern int WM_SetParentParameter(WmCallback callback, struct WmParentParameter *c);
 extern int WM_End(WmCallback callback);
 extern int WM_Reset(WmCallback callback);
-extern int WM_Initialize(void *buffer, WmCallback callback, int dma);
+extern int WM_Initialize(void *memory, WmCallback callback, int dma);
 extern int WM_EndMP(WmCallback callback);
-extern int WM_SetMPDataToPortEx(WmCallback callback, void *arg, const void *data,
-        unsigned int size, unsigned short aids, unsigned short port, unsigned short priority);
+extern int WM_SetMPDataToPortEx(WmCallback callback, void *arg, void *data, unsigned int size,
+    unsigned short aids, unsigned short port, unsigned short priority);
 /* The two calls narrow the receive size before passing it. */
 extern int WM_StartMP(WmCallback callback, void *receiveBuffer, int receiveSize, void *sendBuffer,
     unsigned short sendSize, unsigned short frequency);
-extern int WM_StartDataSharing(struct WmDataSharing *info, u32 id, u32 mask, int stride, BOOL mode);
-extern int WM_EndKeySharing(struct WmDataSharing *info);
+extern int WM_StartDataSharing(struct WmDataSharing *sharing, unsigned int port,
+    unsigned int aids, int stride, int isDouble);
+extern int WM_EndKeySharing(struct WmDataSharing *p);
 extern int WM_StartKeySharing(struct WmDataSharing *sharing, int port);
 extern int WM_MeasureChannel(WmCallback callback, int how, int threshold,
         int channel, unsigned short time);
-extern int WM_SetGameInfo(WmCallback callback, void *data, unsigned int size,
-        int gameGroup, u16 sessionId, u8 infoFlags);
+extern int WM_SetGameInfo(WmCallback callback, void *data, unsigned int size, int d,
+    unsigned short e, unsigned char f);
 extern int WM_SetWEPKey(WmCallback callback, int mode, void *key);
-extern int Wm_IsPictochatBeacon(ParentInfo *parent);
+extern int Wm_IsPictochatBeacon(ParentInfo *beacon);
 
 static u16 sBestChannel = 0;
 static u16 sLowestLoad = 0;
@@ -801,7 +802,7 @@ void Wh_OnReset(Callback *arg) {
 BOOL WH_StateInSetMPData(const void *data, int size, void (*done)(BOOL ok)) {
     int result;
     DC_FlushRange(gWhSendBuffer, sSendBytes);
-    result = WM_SetMPDataToPortEx(Wh_OnDataSent, done, data, size, 0xffff, PACKET_PORT, 2);
+    result = WM_SetMPDataToPortEx(Wh_OnDataSent, done, (void *)data, size, 0xffff, PACKET_PORT, 2);
     if (result != WM_ERRCODE_OPERATING) {
         LOG((gWhSetMpDataFailedLog, Wh_GetErrorName(result)));
         return FALSE;

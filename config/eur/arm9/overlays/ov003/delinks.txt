@@ -136,6 +136,10 @@ src/overlay003/Ov003_IsReleaseInRect.c:
     complete
     .text start:0x021cf064 end:0x021cf0dc
 
+src/overlay003/data/gOv003_StrengthTexts.c:
+    complete
+    .rodata start:0x021cf0dc end:0x021cf0f4
+
 src/overlay003/gOv003_FloatOffsets.c:
     complete
     .rodata start:0x021cf0f4 end:0x021cf114
@@ -157,9 +161,37 @@ src/overlay003/gOv003_JankenSteps.c:
     complete
     .data start:0x021cf160 end:0x021cf170
 
+src/overlay003/data/gOv003_TextNoStars.c:
+    complete
+    .data start:0x021cf170 end:0x021cf1b8
+
 src/overlay003/gOv003_Buttons.c:
     complete
     .data start:0x021cf1b8 end:0x021cf1d8
+
+src/overlay003/data/ov003_graphicsPaths.c:
+    complete
+    .data start:0x021cf1d8 end:0x021cf260
+
+src/overlay003/data/gOv003_PathChrfade.c:
+    complete
+    .data start:0x021cf260 end:0x021cf2b4
+
+src/overlay003/data/gOv003_PathCoinObj.c:
+    complete
+    .data start:0x021cf2b4 end:0x021cf324
+
+src/overlay003/data/gOv003_PathTimeObj.c:
+    complete
+    .data start:0x021cf324 end:0x021cf370
+
+src/overlay003/data/gOv003_PathKatiBosi.c:
+    complete
+    .data start:0x021cf370 end:0x021cf588
+
+src/overlay003/data/gOv003_BustupNcerFormat.c:
+    complete
+    .data start:0x021cf588 end:0x021cf690
 
 src/overlay003/gOv003_BustupENclrFormat.c:
     complete

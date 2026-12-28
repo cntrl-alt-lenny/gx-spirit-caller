@@ -1,14 +1,9 @@
+#include "../game/ov002_duel_tables.h"
 #include "../game/ov002_summon.h"
 #include "game/ov002_effect_cards.h"
 
-typedef struct {
-    int ids[3];
-} MaterialIds;
-
-extern MaterialIds gOv002_ValkyrionMaterialIds;
-
 extern int Ov002_CountInHand(int player, int cardId);
-extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CountFreeMonsterZones(int player);
 extern int Ov002_CountActiveCards(int id);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
@@ -18,7 +13,7 @@ extern int Ov002_IsZoneUsable(int player, int slot);
  * other one). Only a zone that opens on the player's own side adds room. */
 int Ov002_CanSummonValkyrionTheMagnaWarrior(int player) {
     int freeZones = Ov002_CountFreeMonsterZones(player);
-    MaterialIds materials = gOv002_ValkyrionMaterialIds;
+    Ov002SummonMaterials materials = gOv002_ValkyrionMaterialIds;
     int found;
     int opponent;
     int slot;
@@ -33,7 +28,7 @@ int Ov002_CanSummonValkyrionTheMagnaWarrior(int player) {
     }
     opponent = 1 - player;
     offset = (opponent & 1) * sizeof(Ov002Player);
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < SUMMON_MATERIAL_COUNT; i++) {
         id = materials.ids[i];
         found = 0;
         for (slot = 0; slot <= LAST_MONSTER_SLOT; slot++) {

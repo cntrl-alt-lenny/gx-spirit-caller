@@ -1,9 +1,10 @@
+#include "../game/file_names.h"
+
 #include "../game/card_data.h"
 #include "../game/scene2d.h"
 
 #include <nitro/os_format.h>
 
-extern char *gLanguageSuffixes[];
 extern char gPackIndexPathFormat[], gPackNamesPathFormat[];
 
 void PackText_LoadNames(int language) {
@@ -13,7 +14,7 @@ void PackText_LoadNames(int language) {
     if (language < 0) {
         return;
     }
-    char *suffix = gLanguageSuffixes[language];
+    const char *suffix = gLanguageSuffixes[language];
     OS_SPrintf(paths + 0x20, gPackIndexPathFormat, suffix);
     void *offsets = File_Load(paths + 0x20, 4, 0);
     gCardData.packs->offsets = offsets;

@@ -1,0 +1,3 @@
+unsigned short gWideInfinityText[4] = {
+    0x0069, 0x006e, 0x0066, 0x0000,
+};

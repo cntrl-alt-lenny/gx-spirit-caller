@@ -1,7 +1,5 @@
-/* NNS_G3dGetCurrentMtx: reset the geometry-engine control registers, then for
- * each of a0/a1 (if non-null), busy-wait a poll function until it
- * returns 0, then (for a0 only) copy the resulting 4x4 matrix down to
- * 4x3. Finishes by re-arming the geometry FIFO IRQ registers. */
+/* Poll for each requested matrix. Copy the position result from 4x4 to 4x3
+ * and read the vector matrix directly. Either output may be null. */
 
 #include <nitro/g3.h>
 #include <nnsys/g3d_ge.h>
@@ -10,7 +8,7 @@ struct MtxFx43;
 extern void MTX_Copy44To43_(void *src, struct MtxFx43 *dst);
 extern int G3X_GetVectorMtx(int *out);
 
-void NNS_G3dGetCurrentMtx(void *a0, void *a1) {
+void NNS_G3dGetCurrentMtx(void *position, void *vector) {
     unsigned char mtxbuf[0x40];
 
     NNS_G3dGeFlushBuffer();
@@ -18,15 +16,15 @@ void NNS_G3dGetCurrentMtx(void *a0, void *a1) {
     *(volatile unsigned int *)0x04000444 = 0;
     *(volatile unsigned int *)0x04000454 = 0;
 
-    if (a0 != 0) {
+    if (position != 0) {
         do {
         } while (G3X_GetClipMtx(mtxbuf) != 0);
-        MTX_Copy44To43_(mtxbuf, a0);
+        MTX_Copy44To43_(mtxbuf, position);
     }
 
-    if (a1 != 0) {
+    if (vector != 0) {
         do {
-        } while (G3X_GetVectorMtx(a1) != 0);
+        } while (G3X_GetVectorMtx(vector) != 0);
     }
 
     *(volatile unsigned int *)0x04000448 = 1;

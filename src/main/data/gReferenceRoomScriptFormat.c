@@ -1,3 +1,5 @@
+#include "game/data_strings.h"
+
 /* gReferenceRoomScriptFormat (28 bytes, 4-aligned): OS_SPrintf-style format string.
  * "/BSC/ACDM_KABAYAMA_%s.bysc" (26 chars + NUL, zero-padded to 28 bytes
  * (automatic from array size > literal length)).

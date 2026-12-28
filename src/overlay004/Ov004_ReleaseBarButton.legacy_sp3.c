@@ -15,7 +15,7 @@ void Ov004_ReleaseBarButton(UiTask *task, void *arg) {
     if (gOv004_ButtonBar->frames < PRESSED_FRAMES) {
         return;
     }
-    count = gOv004_BarButtonCounts[gOv004_ButtonBar->layout];
+    count = gOv004_BarButtonCounts.values[gOv004_ButtonBar->layout];
     for (i = 0; i < count; i++) {
         SetCell(gOv004_ButtonBar->buttons[i], gOv004_BarButtonCells[gOv004_ButtonBar->layout][i]);
         Ov004_SetSpritePriority(gOv004_ButtonBar->buttons[i], UI_WHOLE_SPRITE, 1);

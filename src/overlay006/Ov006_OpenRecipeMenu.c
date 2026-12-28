@@ -1,12 +1,12 @@
 #include "game/ov006_core.h"
+#include "game/script_lists.h"
 
-extern const u32 gRecipeMenuScript[];      /* the scripts */
 
 int Ov006_OpenRecipeMenu(RecipePage *page) {
     page->ready = 0;
     page->toList = 0;
     if (page->frame == 0) {
-        page->frame = Script_Open(gRecipeFrameScript);
+        page->frame = Script_Open(gRecipeFrameScript.words);
         Script_Start(page->frame);
     }
     if (page->cards != 0) {
@@ -18,7 +18,7 @@ int Ov006_OpenRecipeMenu(RecipePage *page) {
         page->list = 0;
     }
     if (page->menu == 0) {
-        page->menu = Script_Open(gRecipeMenuScript);
+        page->menu = Script_Open(gRecipeMenuScript.words);
         Script_Start(page->menu);
     }
     Ov006_UpdateRecipeBackground(page);

@@ -29,7 +29,8 @@ extern Sprite *SpriteList_GetAffine(int engine, int index);
 extern void SpriteList_MakeMatrix(int scaleX, int scaleY, int angle, int *matrix);
 
 /* Temporary hardware attributes before applying the offsets of a sprite set. */
-extern Sprite gSpriteListOamBuffer[32];
+/* Calls pass a capacity of 32. The final eight bytes are unexplained. */
+extern Sprite gSpriteListOamBuffer[33];
 extern int Layer_GetSpriteMapping(int layer);
 extern int Layer_GetSpriteLayer(int engine);
 

@@ -21,7 +21,7 @@ extern char gOv002_Duel[];
 extern char gOv002_Duel_DeckCount[];
 extern char data_ov002_022cd678[];
 extern char gOv002_DuelInfo_StartingDecks[];
-extern u16 data_ov002_022ca434[];
+extern u16 gOv002_DuelBonusCardIds[];
 #define S(o) (*(int *)(data_ov002_022d008c + (o)))
 #define G(o) (*(int *)(gOv002_DuelInfo + (o)))
 #define N(o) (*(u32 *)(gOv002_DuelInfo + (o)))
@@ -230,6 +230,6 @@ int Ov002_GetDuelBonusCount(int arg)
     case 26: { int v=VAL(gOv002_Duel); int result=1; if(v!=0x1662 && v!=0x23d) result=0; return result; }
     case 88: return Ov002_GetDuelRecord(0x3e);
     }
-    if(arg>=0x3a && arg<=0x65) return Ov002_IsDuelBonusCardKnown(data_ov002_022ca434[arg-0x3a]);
+    if(arg>=0x3a && arg<=0x65) return Ov002_IsDuelBonusCardKnown(gOv002_DuelBonusCardIds[arg-0x3a]);
     return 0;
 }

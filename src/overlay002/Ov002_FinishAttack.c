@@ -17,8 +17,9 @@ extern int Ov002_CountCounters1439(int player, int slot);
 extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern int Ov002_PassesAttackRestrictions(int player, int slot, int declaring);
 extern void Ov002_QueueCommand(u16 command, u16 first, u16 second, u16 third);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, u16 effect, int kind, u16 value);
-extern int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int limit, int self,
+extern void Ov002_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kindAndParameter,
+        u16 value);
+extern int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int minFlipKind, int sourceId,
         int other);
 extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);

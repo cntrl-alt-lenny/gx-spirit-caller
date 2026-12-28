@@ -1,6 +1,6 @@
 #include "../game/ov002_command.h"
 #include "../game/ov002_battle.h"
-#include "game/ov002_screen.h"
+#include "../game/ov002_prompt.h"
 
 extern Ov002Slot gOv002_SavedBattleSlots[];
 
@@ -13,7 +13,6 @@ typedef struct {
 extern BattleSideStatus data_ov002_022cd374[];
 
 extern void Ov002_RemoveLinksFromSlot(int sourcePlayer, int sourceSlot);
-extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
 extern void Ov002_CopyDuelBytes(void *destination, const void *source, int size);
 extern void Ov002_ClearDuelBytes(void *dst, int size);
 

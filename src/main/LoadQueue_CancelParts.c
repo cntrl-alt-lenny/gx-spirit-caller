@@ -1,97 +1,68 @@
-typedef struct {
-    char pad[0xc];
-    int a;
-    short b;
-} Sub;
-
-typedef struct {
-    int type;
-    char pad[0x20];
-    int a, b;
-    Sub *sub;
-    int c;
-    void *d;
-    int tail;
-} Entry;
-
-/* As in game/script_objects.h. */
-typedef struct ScriptLoadCancel {
-    int match;
-    void *owner;
-    int parts;
-} ScriptLoadCancel;
-
-typedef struct {
-    char pad0[0x12b4];
-    Entry entries[0x90];
-    short end, start;
-} Block;
-
-extern Block gScriptShared;
+#include "game/script_objects.h"
 
 int LoadQueue_CancelParts(ScriptLoadCancel *cancel) {
-    Block *block = &gScriptShared;
+    ScriptShared *shared = &gScriptShared;
     int i;
-    Entry *e;
+    ScriptLoadRequest *entry;
     int kind;
     int end;
     int found;
 
-    if (gScriptShared.start != gScriptShared.end) {
-        i = block->start;
-        end = block->end;
+    if (gScriptShared.loadStart != gScriptShared.loadEnd) {
+        i = shared->loadStart;
+        end = shared->loadEnd;
         if (i != end) {
             kind = cancel->match;
             do {
-                e = &block->entries[i];
+                entry = &shared->loads[i];
                 found = 0;
                 switch (kind) {
                 case 0:
-                    if (e->d == cancel->owner) {
+                    if (entry->arg == cancel->owner) {
                         found = 1;
                     }
                     break;
                 }
                 if (found) {
-                    switch (e->type) {
-                    case 0:
+                    switch (entry->type) {
+                    case LOAD_TEXTURE:
                         switch (cancel->parts) {
-                        case 0:
-                            e->a = -1;
-                            e->b = -1;
-                            e->c = 0;
-                            e->d = 0;
+                        case CANCEL_ALL:
+                            entry->texture = -1;
+                            entry->palette = -1;
+                            entry->callback = 0;
+                            entry->arg = 0;
                             break;
-                        case 1:
-                            e->a = -1;
+                        case CANCEL_TEXTURE:
+                            entry->texture = -1;
                             break;
-                        case 2:
-                            e->b = -1;
+                        case CANCEL_PALETTE:
+                            entry->palette = -1;
                             break;
-                        case 3:
-                            e->c = 0;
-                            e->d = 0;
+                        case CANCEL_CALLBACK:
+                            entry->callback = 0;
+                            entry->arg = 0;
                             break;
                         }
                         break;
-                    case 1:
-                    case 2:
+                    case LOAD_BACKGROUND:
+                    case LOAD_SPRITE:
                         switch (cancel->parts) {
-                        case 0:
-                            e->sub->a = -1;
-                            e->sub->b = -1;
-                            e->c = 0;
-                            e->d = 0;
+                        case CANCEL_ALL:
+                            entry->out->tileOffset = -1;
+                            entry->out->paletteOffset = -1;
+                            entry->callback = 0;
+                            entry->arg = 0;
                             break;
-                        case 1:
-                            e->sub->a = -1;
+                        case CANCEL_TEXTURE:
+                            entry->out->tileOffset = -1;
                             break;
-                        case 2:
-                            e->sub->b = -1;
+                        case CANCEL_PALETTE:
+                            entry->out->paletteOffset = -1;
                             break;
-                        case 3:
-                            e->c = 0;
-                            e->d = 0;
+                        case CANCEL_CALLBACK:
+                            entry->callback = 0;
+                            entry->arg = 0;
                             break;
                         }
                         break;
@@ -99,7 +70,7 @@ int LoadQueue_CancelParts(ScriptLoadCancel *cancel) {
                     return 1;
                 }
                 i++;
-                if (i >= 0x90) {
+                if (i >= SCRIPT_LOADS) {
                     i = 0;
                 }
             } while (i != end);

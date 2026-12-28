@@ -18,7 +18,7 @@ extern char gSave_DeckName[];
 struct CardFiles;
 extern int CardData_SetWork(struct CardFiles *files);
 extern void CardData_Load(int language);
-extern void GameText_Load(int unused0);
+extern void GameText_Load(int unusedLanguage);
 extern int Deck_Load(DeckCards *deck, const char *path);
 extern char *GameText_Get(int id);
 extern void Card_Give(int id, int count);

@@ -1,3 +1,4 @@
+#include "game/ov002_summon.h"
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_selection.h"
 
@@ -6,10 +7,11 @@ extern u32 Ov002_FindCard(u32 copy);
 extern void *Ov002_GetCardWordByCopy(int copy);
 extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 extern int Ov002_CanSpecialSummonFromRemoved(int player, int cardPlayer, int index);
-extern void Ov002_QueueEquipLink(int player, int source, int target);
+extern void Ov002_QueueEquipLink(int player, int packedSource, int packedTarget);
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect,
+        Ov002Effect *unusedContext);
 extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp, int position,
         u32 sourceAndFlags);
 
@@ -29,7 +31,8 @@ int Ov002_ResolveSummonAndLinkTarget(Ov002Effect *effect, Ov002Effect *context) 
     switch (EFFECTS.resolveResult) {
     case RESOLVE_BEGIN:
         if (!effect->effectNegated &&
-                Ov002_CanActivateSpecialSummonWithFreeZone(effect, context) && effect->unk7 == 1) {
+                Ov002_CanActivateSpecialSummonWithFreeZone(effect, context) &&
+                        effect->choiceCount == 1) {
             copy = Ov002_GetTargetCopy(effect, 0);
             location = Ov002_FindCard(copy);
             targetPlayer = (u8)location;
@@ -42,17 +45,17 @@ int Ov002_ResolveSummonAndLinkTarget(Ov002Effect *effect, Ov002Effect *context) 
                         Ov002_CanSpecialSummonFromRemoved(effect->player, targetPlayer, index);
             }
             if (canSummon) {
-                position = 2;
+                position = ASK_POSITION;
                 Ov002_BeginEventGroup();
                 switch (effect->id) {
                 case PREMATURE_BURIAL:
                 case CALL_OF_THE_HAUNTED:
                 case AUTONOMOUS_ACTION_UNIT:
                 case 0x1b65:
-                    position = 0;
+                    position = SUMMON_ATTACK;
                     break;
                 case SOUL_RESURRECTION:
-                    position = 1;
+                    position = SUMMON_DEFENCE;
                     break;
                 }
                 Ov002_StartSpecialSummon(effect->player, Ov002_GetCardWordByCopy(copy),

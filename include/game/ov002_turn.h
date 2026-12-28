@@ -36,7 +36,10 @@ typedef struct {
     int recheckField;
     int recheckCount;
     int dialogResult;
-    char padd48[8];
+    union {
+        char padd48[8];
+        struct { int selectionKind, selectionActive; };
+    };
     int selectionDone;
     int actionRunning;
     int selectionCard;
@@ -49,7 +52,7 @@ typedef struct {
     u32 selectedArea;
     int selectedIndex;
     char padd7c[4];
-    int unkd80;                     /* DUEL.unk1d80 */
+    union { int unkd80, actionBlockReason; };
     char padd84[8];
     int requestRemote;              /* 0xd8c */
     int requestActive;
@@ -63,8 +66,18 @@ typedef struct {
 extern Ov002TurnView data_ov002_022d016c;
 #define TURN data_ov002_022d016c
 
+/* The label the original uses for a request's values and the reply to them. They are
+ * TURN.requestValues and TURN.replyValues, reached from a base inside the same state. */
 typedef struct {
-    int unk0;
+    char pad0[0xa0];
+    u16 values[8];
+    u16 reply[8];
+} Ov002RequestAndReply;
+extern Ov002RequestAndReply gOv002_DuelRequestAndReply;
+#define REQUEST gOv002_DuelRequestAndReply
+
+typedef struct {
+    union { int unk0, randomSeed; };
     int localPlayer;
     int playerType[2];
     int startingPlayer;             /* 0x10: as gSharedState.firstPlayer */

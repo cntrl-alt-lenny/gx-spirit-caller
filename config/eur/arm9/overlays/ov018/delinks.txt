@@ -7,6 +7,7 @@
 src/overlay018/ov018_title.c:
     complete
     .text start:0x021aa4a0 end:0x021ace14
+    .data start:0x021ad798 end:0x021ad860
     .bss start:0x021ad860 end:0x021ae260
 
 src/overlay018/Ov018_RunTitleScene.c:
@@ -45,6 +46,10 @@ src/overlay018/gOv018_SelectedContinueWidths.c:
     complete
     .rodata start:0x021ad308 end:0x021ad314
 
+src/overlay018/data/ov018_titlePaths.c:
+    complete
+    .data start:0x021ad320 end:0x021ad71c
+
 src/overlay018/gOv018_TitleSteps.c:
     complete
     .data start:0x021ad71c end:0x021ad738
@@ -52,7 +57,3 @@ src/overlay018/gOv018_TitleSteps.c:
 src/overlay018/gOv018_BgFiles.c:
     complete
     .data start:0x021ad738 end:0x021ad798
-
-src/overlay018/gOv018_SpriteNcerFiles.c:
-    complete
-    .data start:0x021ad7a4 end:0x021ad7d4

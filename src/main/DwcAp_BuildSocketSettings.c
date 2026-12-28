@@ -4,7 +4,6 @@ extern unsigned int DwcAp_NormaliseNetworkKind(unsigned int x);
 extern unsigned int DwcAp_ReadIpv4Address(const unsigned char *p);
 extern unsigned DwcAp_MakeSubnetMask(int n);
 
-extern unsigned char gDwcApSocketSettingsDefaults[0x58];       /* the settings to start from */
 
 /* Fills the socket settings: the template, the caller's memory functions and, for a saved
  * connection, its addresses. */
@@ -13,7 +12,7 @@ void DwcAp_BuildSocketSettings(DwcApContext *context, DwcApWork *work,
     DwcSettingsPage *page;
     unsigned int kind;
 
-    func_02094688(gDwcApSocketSettingsDefaults, out, sizeof(DwcApSocketSettings));
+    func_02094688(&gDwcApSocketSettingsDefaults, out, sizeof(DwcApSocketSettings));
     out->alloc = context->alloc;
     out->free = context->free;
 

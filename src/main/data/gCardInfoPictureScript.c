@@ -1,20 +1,19 @@
 /* gCardInfoPictureScript: the script that shows a card in the shop (Ov008_ShowCardInfo). */
-#include "game/script_player.h"
+#include "game/script_lists.h"
+#include "game/script_objects.h"
 
-extern char gCardInfoPictureModel0Commands[];
-extern char gCardInfoPictureModel1Commands[];
-extern char gCardInfoPictureModel2Commands[];
+extern u32 gCardInfoPictureModel0Commands[];
+extern u32 gCardInfoPictureModel1Commands[];
+extern u32 gCardInfoPictureModel2Commands[];
 
-struct {
-    unsigned int begin;
-    ScriptPart parts[3];
-    unsigned int end;
-} gCardInfoPictureScript = {
-    SCRIPT_BEGIN,
+ScriptList3 gCardInfoPictureScript = {
     {
-        { gCardInfoPictureModel0Commands, 3 },
-        { gCardInfoPictureModel1Commands, 3 },
-        { gCardInfoPictureModel2Commands, 3 },
+        SCRIPT_BEGIN,
+        {
+            { gCardInfoPictureModel0Commands, OBJECT_3D },
+            { gCardInfoPictureModel1Commands, OBJECT_3D },
+            { gCardInfoPictureModel2Commands, OBJECT_3D },
+        },
+        SCRIPT_END,
     },
-    SCRIPT_END,
 };

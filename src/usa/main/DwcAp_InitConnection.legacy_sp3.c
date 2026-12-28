@@ -1,13 +1,8 @@
-/* DwcAp_InitConnection: create the wireless access point search. Allocates its five
- * blocks through the caller's functions, clears them, copies the settings and
- * starts the wireless manager. Returns 1, or 0 when that did not start. */
 #include <nitro/mi.h>
 #include "../game/dwc_session.h"
 #include "../game/library_objects.h"
 
-/* Block 8: DwcNetCheckConfig of game/dwc_http.h, what DwcNetCheck_StartCheck is given. That header
- * cannot be included beside game/dwc_session.h: both define DwcAuthConfig. The check gives the
- * same two functions a name where the search gives them a block. */
+/* The network check passes a name where the search passes a block number. */
 typedef void *(*CheckAllocFunc)(const char *name, int size);
 typedef void (*CheckFreeFunc)(const char *name, void *block, int size);
 typedef struct {
@@ -27,6 +22,7 @@ extern void *DwcAp_AllocateWorkBlock(int block, int size);
 extern int DWCi_BM_GetApInfo(void *arg);
 extern int WCM_Init(void *buffer, unsigned int size);
 
+/* Allocate the five work blocks and release them if the wireless manager fails to initialise. */
 int DwcAp_InitConnection(DwcLinkSettings *settings) {
     DwcApContext *context;
     DwcApWork *work;
@@ -63,7 +59,7 @@ int DwcAp_InitConnection(DwcLinkSettings *settings) {
     DWCi_BM_GetApInfo(work);
 
     result = WCM_Init(gDwcAp_WorkBlock2, WCM_WORK_MIN_SIZE);
-    if (result == 1 || result >= 4) {
+    if (result == WCM_RESULT_FAILED || result >= 4) {
         DwcAp_FreeWorkBlocks();
         return 0;
     }

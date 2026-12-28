@@ -3,7 +3,7 @@
 
 #include "../game/ov002_duel.h"
 
-extern void Ov002_SetPlayerFlag(int a, int b, int c);
+extern void Ov002_SetPlayerFlag(int player, int bit, int enabled);
 extern void Ov002_QueueCommand(
         unsigned short command, unsigned short b, unsigned short c, unsigned short d);
 

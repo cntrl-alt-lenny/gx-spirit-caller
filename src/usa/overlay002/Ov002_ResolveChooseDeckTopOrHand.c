@@ -1,9 +1,9 @@
 #include "../game/ov002_effect_steps.h"
 
 extern int Ov002_AskYesNo(int text);
-extern int Ov002_CountFaceUpCards(int arg0);
+extern int Ov002_CountFaceUpCards(int cardId);
 extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern int Ov002_AddDeckCardToHand(int, void *);
+extern int Ov002_AddDeckCardToHand(int player, void *card);
 extern void Ov002_QueueFlipDeckTopDisplay(int player);
 extern void Ov002_QueueDeckShuffle(int player);
 extern void Ov002_QueueWait(int threshold);

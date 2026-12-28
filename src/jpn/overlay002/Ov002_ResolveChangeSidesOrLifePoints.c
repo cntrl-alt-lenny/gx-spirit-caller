@@ -1,19 +1,15 @@
-#include "../game/ov002_effect.h"
-
-typedef unsigned short u16;
+#include "../game/ov002_effect_steps.h"
 
 extern int Ov002_ResolveLifePointChanges(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
-        unsigned short value);
 extern void Ov002_RequestChangeControl(int player, int slot);
 
-int Ov002_ResolveChangeSidesOrLifePoints(Ov002Effect *self, Ov002Effect *arg1)
-{
-    if (self->event == 2)
-        return Ov002_ResolveLifePointChanges(self, arg1);
-    Ov002_QueueRemoveSlotEffect(self->player, self->slot, self->id, 1);
-    Ov002_QueueAddSlotEffect(self->player, self->slot, self->id, 5, 1 - self->player);
-    Ov002_RequestChangeControl(self->player, self->slot);
+int Ov002_ResolveChangeSidesOrLifePoints(Ov002Effect *effect, Ov002Effect *previous) {
+    if (effect->event == EVENT_STANDBY) {
+        return Ov002_ResolveLifePointChanges(effect, previous);
+    }
+    Ov002_QueueRemoveSlotEffect(effect->player, effect->slot, effect->id, 1);
+    Ov002_QueueAddSlotEffect(effect->player, effect->slot, effect->id, 5, 1 - effect->player);
+    Ov002_RequestChangeControl(effect->player, effect->slot);
     return 0;
 }

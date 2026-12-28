@@ -13,10 +13,10 @@ extern void MTX_SetScale22_(int *matrix, int a, int b);
 extern void G2x_SetBGyAffine_(unsigned long regAddress, const struct Mtx22 *mtx, long centerX,
         long centerY, long x, long y);
 extern void Ov002_SetDuelStatusVisible(Ov002DuelStatus *status, int visible);
-extern char data_ov002_022cbe90[];
-extern char data_ov002_022cbeac[];
-extern char data_ov002_022cbec8[];
-extern char data_ov002_022cbee0[];
+extern char gOv002_SurrenderNoticePath[];
+extern char gOv002_TimeNotice0Path[];
+extern char gOv002_ExtraNoticePath[];
+extern char gOv002_SuddenNoticePath[];
 extern char gOv002_MainBg2Transform[], gOv002_SubBg2Transform[];
 
 /* One frame of a notice about giving up or about the time: it shrinks to its normal size while it
@@ -34,20 +34,20 @@ void Ov002_UpdateDuelNotice(Ov002Banner *banner) {
     path = 0;
     switch (banner->mode) {
     case BANNER_SURRENDER:
-        path = data_ov002_022cbe90;
+        path = gOv002_SurrenderNoticePath;
         height = 48;
         break;
     case BANNER_TIME_0:
-        path = data_ov002_022cbeac;
+        path = gOv002_TimeNotice0Path;
         height = 40;
         break;
     case BANNER_TIME_1:
-        path = data_ov002_022cbec8;
+        path = gOv002_ExtraNoticePath;
         bothScreens = 1;
         height = 40;
         break;
     case BANNER_TIME_2:
-        path = data_ov002_022cbee0;
+        path = gOv002_SuddenNoticePath;
         bothScreens = 1;
         height = 40;
         break;

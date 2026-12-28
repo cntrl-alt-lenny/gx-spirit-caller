@@ -1,7 +1,7 @@
-#include <nnsys/g3d_ge.h>
-#include "game/library_objects.h"
+#include "game/model_callbacks.h"
 
-extern void (*gG3dTexMatrixFuncs[])(int *matrix, G3dMatResult *result);
+#include <nnsys/g3d_ge.h>
+
 void G3d_SendTextureMatrix0(G3dMatResult *result) {
     int b[19];
     if (result->flags & G3D_RESULT_TEXMTX) b[0] = 0x101610;

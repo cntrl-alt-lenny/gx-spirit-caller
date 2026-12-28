@@ -10,9 +10,9 @@ int Ov002_ResolveTwoProngedAttack(Ov002Effect *effect) {
     int location;
     int mask;
 
-    if (effect->unk7 == 3) {
+    if (effect->choiceCount == 3) {
         mask = 0;
-        for (i = 0; i < effect->unk7; i++) {
+        for (i = 0; i < effect->choiceCount; i++) {
             if (Ov002_IsTargetStillThere(effect, i, &location) != 0) {
                 int player = location & 0xff;
                 int slot = ((u16)location >> 8) & 0xff;

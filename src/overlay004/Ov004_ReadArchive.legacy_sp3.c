@@ -1,20 +1,12 @@
-#include "ov004_wifi.h"
+#include "game/file_system.h"
 
-#define ARCHIVE_PENDING 6
+extern void Ov004_EndArchiveRead(void *archive);
+extern void CARDi_ReadRom(unsigned int a, int b, void *c, int d, void (*e)(void *), void *f, int g);
 
-/* Only the base address is read here. */
-typedef struct {
-    u8 unk00[0x28];
-    int base;                       /* where the archive starts on the card */
-} CardArchive;
+/* For a card archive the base is a ROM offset. Ov004_EndArchiveRead signals completion. */
+int Ov004_ReadArchive(void *archive, void *dst, unsigned int offset, unsigned int size) {
+    FSArchive *work = archive;
 
-extern void CARDi_ReadRom(u32 dma, int src, void *dst, int size, void (*callback)(void *),
-                          void *arg, int async);
-
-/* The archive's function for reading: starts a read and answers that it is still going on. */
-int Ov004_ReadArchive(void *archive, void *dst, u32 offset, u32 size) {
-    CardArchive *work = archive;
-
-    CARDi_ReadRom(-1, offset + work->base, dst, size, Ov004_EndArchiveRead, work, 1);
-    return ARCHIVE_PENDING;
+    CARDi_ReadRom(-1, offset + (int)work->mapBase, dst, size, Ov004_EndArchiveRead, work, 1);
+    return FS_RESULT_ASYNC;
 }

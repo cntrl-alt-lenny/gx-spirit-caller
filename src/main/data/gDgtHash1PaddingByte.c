@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "game/system_values.h"
 
-int gDgtHash1PaddingByte = 0x80;
+unsigned char gDgtHash1PaddingByte[4] = { 0x80, 0, 0, 0 };

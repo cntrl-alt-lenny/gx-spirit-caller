@@ -1,5 +1,3 @@
-/* Mb_HandleParentWirelessEvent: the parent's callback of the wireless library. Starts the next
- * command and tells MbLink.eventCallback. */
 #include "../game/download_play.h"
 #include <nitro/os_time.h>
 
@@ -98,6 +96,7 @@ void Mb_HandleParentWirelessEvent(WmEvent *event) {
         }
         break;
     case WM_COMMAND_SET_MP_DATA:
+        /* Mb_InitParentSession saved processor 1's readiness for PXI tag 15. */
         if (gMbWork->unk74c8 != 0) {
             u32 used = 0;
             u32 i;

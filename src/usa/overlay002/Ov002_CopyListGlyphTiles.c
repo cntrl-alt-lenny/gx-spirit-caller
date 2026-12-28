@@ -1,3 +1,4 @@
+/* Copy two pixels at a time into 8 by 8 tiles, starting four rows down. */
 void Ov002_CopyListGlyphTiles(unsigned char *dst, int x, int width, unsigned char *src) {
     int y;
     unsigned char *tileRow;

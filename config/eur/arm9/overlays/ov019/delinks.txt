@@ -189,10 +189,17 @@ src/overlay019/Ov019_AddDialogSprites.c:
     complete
     .text start:0x021b5948 end:0x021b5a18
 
+src/overlay019/data/gOv019_PdaSpriteFiles.c:
+    complete
+    .rodata start:0x021b5a18 end:0x021b5a28
 
 src/overlay019/gOv019_ScrollBarAreas.c:
     complete
     .rodata start:0x021b5a28 end:0x021b5a50
+
+src/overlay019/data/gOv019_Strengths.c:
+    complete
+    .rodata start:0x021b5a50 end:0x021b5a68
 
 src/overlay019/gOv019_FloatOffsets.c:
     complete
@@ -201,6 +208,10 @@ src/overlay019/gOv019_FloatOffsets.c:
 src/overlay019/gOv019_DuelistListSteps.c:
     complete
     .data start:0x021b5b20 end:0x021b5b30
+
+src/overlay019/data/gOv019_PathPdaObjNcer.c:
+    complete
+    .data start:0x021b5b30 end:0x021b5ba0
 
 src/overlay019/gOv019_BackButton.c:
     complete
@@ -238,15 +249,21 @@ src/overlay019/sinit_ov019_021b5ae0.c:
     complete
     .init start:0x021b5ae0 end:0x021b5b0c
 
+src/overlay019/data/ov019_infoFormats.c:
+    complete
+    .data start:0x021b5bc8 end:0x021b5bf0
 
+src/overlay019/data/gOv019_PathNameBar.c:
+    complete
+    .data start:0x021b5bf0 end:0x021b5c6c
 
+src/overlay019/data/ov019_strengthLabels.c:
+    complete
+    .data start:0x021b5c6c end:0x021b5cb4
 
-
-
-
-
-
-
+src/overlay019/data/ov019_portraitPaths.c:
+    complete
+    .data start:0x021b5cb4 end:0x021b5e20
 
 src/overlay019/gOv019_SceneState.c:
     complete

@@ -1,10 +1,11 @@
+#include "../game/network_text.h"
+
 /* Dwc_JoinFriend: join the match of a friend who waits for players. Return 0 if this console is not
  * logged in or busy. If the friend does not wait or has no place left, the callback gets the error
  * at once. */
 #include "../game/dwc_session.h"
 
 extern char data_020ff838[];        /* "SCM": how many players the host wants */
-extern char gDwcStatusPlayerCountKey[];        /* "SCN": how many there are */
 extern char gDwcOnlineEmptyStatusText[];        /* an empty text */
 
 extern void Dwc_ClearConnections(void);
@@ -18,7 +19,7 @@ extern void DwcMatch_StartFriendJoin(int profileId, DwcMatchedCallback callback,
                                      DwcNewPeerCallback newPeerCallback, void *newPeerArg);
 extern void Dwc_HandleMatchResult(int error, int isCancelled, int isSelf, int isHost,
                                   int friendIndex, void *unused);
-extern int DwcFriends_SetPresence(int status, char *statusText, char *location);
+extern int DwcFriends_SetPresence(int status, char *statusString, char *locationString);
 
 int Dwc_JoinFriend(int friendIndex, DwcFriendMatchCallback callback, int arg,
                    DwcNewPeerCallback newPlayerCallback, void *newPlayerArg) {

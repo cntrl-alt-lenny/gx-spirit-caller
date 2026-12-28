@@ -7,8 +7,7 @@ extern char gGsServerListCallbackAssertText[];    /* "callback != NULL" */
 extern void Runtime_SetRandomSeed(unsigned int seed);
 extern void Gs_DoNothing();
 
-/* Sets up a server list. Does nothing when the online services are not available, unless told to
- * ignore that. */
+/* Unless the caller overrides availability, only initialise the list when service is up. */
 void GsServerList_InitList(GsServerList *list, const char *gameName, const char *fromName,
                    const char *secretKey, int version, int ignoreAvailability,
                    GsListCallback callback, void *arg) {

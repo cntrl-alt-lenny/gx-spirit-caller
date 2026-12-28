@@ -25,6 +25,19 @@ typedef union {
 
 extern CardTextViewScript gCardTextViewScript;
 
+typedef union {
+    struct {
+        u32 begin;
+        ScriptPart parts[2];
+        u32 end;
+    } data;
+    u32 words[6];
+} StaffRollScript;
+
+extern StaffRollScript gStaffRollScript;
+extern u32 gStaffRollEffectCommands[];
+extern u32 gStaffRollBackgroundCommands[];
+
 enum { SCRIPT_SLOTS = 8, SCRIPT_OBJECTS = 128, SCRIPT_TYPES = 7, SCRIPT_SHARED_VALUES = 32 };
 
 typedef struct {

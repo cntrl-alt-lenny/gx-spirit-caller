@@ -1,10 +1,7 @@
-typedef struct {
-    unsigned char suppress, width_set, length, conversion;
-    int width;
-    unsigned char set[32];
-} ScanFormat;
-extern const ScanFormat gDefaultScanFormat;
-extern const unsigned short gCharClasses[];
+#include "../game/scan_format_data.h"
+
+#include "../game/character_tables.h"
+
 #define ISDIGIT(c) (((c) < 0 || (c) >= 128) ? 0 : (gCharClasses[(c)] & 8))
 const char *Runtime_ParseScanFormat(const char *input, ScanFormat *out) {
     ScanFormat f = gDefaultScanFormat;

@@ -1,24 +1,24 @@
-typedef struct Obj {
-    char pad0[0x1c];
+#include "game/library_objects.h"
+
+typedef struct {
+    unsigned char pad00[0x1c];
     unsigned int count;
-} Obj;
+    SndSeqArcSeqInfo entries[1];
+} SequenceArchive;
 
 void *NNSi_SndSeqArcGetSeqInfo(void *seqArc, int index) {
-    char *base;
-    int off;
-    char *p;
+    SequenceArchive *archive = seqArc;
+    SndSeqArcSeqInfo *entry;
 
     if (index < 0) {
         return 0;
     }
-    if ((unsigned int)index >= ((Obj *)seqArc)->count) {
+    if ((unsigned int)index >= archive->count) {
         return 0;
     }
-    off = index * 12;
-    base = (char *)seqArc + 0x20;
-    p = base + off;
-    if (*(int *)p == -1) {
-        p = 0;
+    entry = &archive->entries[index];
+    if (entry->offset == (unsigned int)-1) {
+        entry = 0;
     }
-    return p;
+    return entry;
 }

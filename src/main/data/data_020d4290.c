@@ -1,0 +1,20 @@
+#include "game/script_assets.h"
+#include "game/script_commands.h"
+
+u32 data_020d4290[] = {
+    SC_SET_MESH(OPERAND_NUMBER, 12, data_020cdd30.entries),
+    SC_FILE_PATH(OPERAND_NUMBER, 58),
+    SC_SHOW_MODEL(OPERAND_NUMBER, 0),
+    SC_WAIT(OPERAND_NUMBER, 3),
+    SC_UNLOAD_MODEL,
+    SC_WAIT(OPERAND_NUMBER, 2),
+    SC_SET_MESH(OPERAND_NUMBER, 8, data_020cdd30.entries),
+    SC_SHOW_MODEL(OPERAND_NUMBER, 0),
+
+    /* data_020d42b8 */
+    SC_FILE_PATH(OPERAND_NUMBER, 59),
+    SC_WAIT(OPERAND_NUMBER, 60),
+    SC_JUMP(data_020d4290[10]),
+    SC_UNLOAD_MODEL,
+    SC_STOP,
+};

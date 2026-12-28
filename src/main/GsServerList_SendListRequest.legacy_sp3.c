@@ -2,7 +2,7 @@
 
 #include "game/server_browser.h"
 
-#define MAX_TEXT_LENGTH 0x100
+#define MAX_TEXT_LENGTH 256
 
 extern char gGsServerListStateAssertText[];    /* "slist->state == sl_disconnected" */
 
@@ -32,7 +32,7 @@ int GsServerList_SendListRequest(GsServerList *list, char *keys, char *filter,
         return GS_LIST_TOO_LONG;
     }
     result = GsServerList_ConnectToListServer(list);
-    if (result != 0) {
+    if (result != GS_LIST_OK) {
         return result;
     }
     list->options = options;

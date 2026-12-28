@@ -1,3 +1,4 @@
-/* 4-byte scalar in .data. */
+#include "../../game/download_values.h"
 
-int data_0210260c = 0x5;
+/* Only the first element is read. The rest of this word is unexplained. */
+unsigned short data_0210260c[2] = { 5 };

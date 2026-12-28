@@ -1,3 +1,5 @@
+#include "game/network_text.h"
+
 /* gDwcMatchPidKey (8 bytes, 4-aligned): string constant.
  * "dwc_pid" (7 chars + NUL).
  * Reader(s): DwcMatch_FilterServers (relocs.txt from:0x0204a4e0 kind:load

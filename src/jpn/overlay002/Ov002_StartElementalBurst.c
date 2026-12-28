@@ -8,7 +8,7 @@ extern int Ov002_IsTargetPicked(void);
 extern unsigned int Ov002_GetSlotAttributeMask(int player, int slot);
 extern unsigned int Ov002_CountSetBits(unsigned int bits);
 extern int Ov002_TributeOwnSlots(int player, int mask);
-extern int Ov002_IsUnselectedStatTribute(void *a, int b, int c);
+extern int Ov002_IsUnselectedStatTribute(void *effect, int player, int slot);
 extern int Ov002_StartScreenCommand(int command, int args, int c, int d);
 
 /* The player picks Tributes until four attributes are covered. targets[0] has the attributes of

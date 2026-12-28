@@ -1,20 +1,11 @@
-/* G3d_MakeTextureIdentity0: struct init, constant stores in asm order. */
-struct G3dTextureMatrix {
-    int f00;   /* +0x00 = 0x1000 */
-    int f04;   /* +0x04 = 0 */
-    char pad08[0x10 - 0x08];
-    int f10;   /* +0x10 = 0 */
-    int f14;   /* +0x14 = 0x1000 */
-    char pad18[0x30 - 0x18];
-    int f30;   /* +0x30 = 0 */
-    int f34;   /* +0x34 = 0 */
-};
+#include "game/matrix44.h"
 
-void G3d_MakeTextureIdentity0(struct G3dTextureMatrix *p) {
-    p->f00 = 0x1000;
-    p->f04 = 0;
-    p->f10 = 0;
-    p->f14 = 0x1000;
-    p->f30 = 0;
-    p->f34 = 0;
+/* Reset the two texture axes and their translation. Leave all other entries alone. */
+void G3d_MakeTextureIdentity0(Matrix44 *matrix) {
+    matrix->m[0] = 0x1000;
+    matrix->m[1] = 0;
+    matrix->m[4] = 0;
+    matrix->m[5] = 0x1000;
+    matrix->m[12] = 0;
+    matrix->m[13] = 0;
 }

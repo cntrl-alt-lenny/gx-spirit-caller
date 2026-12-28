@@ -1,10 +1,11 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_CountFreeMonsterZones(int arg0);
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CountFreeMonsterZones(int player);
+extern int Ov002_CanSpecialSummon(int player);
 extern void Ov002_QueueDeckShuffle(int player);
 extern void Ov002_RequestShowOtherDeck(int player);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
+        int sourceAndFlags);
 
 int Ov002_ResolveSummonFilteredDeckChoice(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     int filter;

@@ -3,7 +3,7 @@
  * Ov002_BeginEventGroup/021e2c5c bracket the whole scan. */
 #include "ov002_core.h"
 
-extern void Ov002_TrySetFaceDownDefence(struct Ov002Effect *effect, int player, int idx);
+extern void Ov002_TrySetFaceDownDefence(struct Ov002Effect *effect, int player, int slot);
 extern int Ov002_EffectStillFitsSlot(struct Ov002Effect *effect, int player, int slot);
 
 int Ov002_ResolveSwordsOfConcealingLight(struct Ov002Effect *self) {

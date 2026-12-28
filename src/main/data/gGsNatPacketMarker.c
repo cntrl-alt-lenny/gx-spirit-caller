@@ -1,3 +1,5 @@
+#include "game/network_text.h"
+
 /* gGsNatPacketMarker (8 bytes, 4-aligned): NATNEG (GameSpy NAT-negotiation)
  * packet magic/fingerprint, bytes 0-5. 5 readers (matches census exactly):
  * DwcMatch_RouteUdpDatagram (packet-type dispatch, src/main/DwcMatch_RouteUdpDatagram.s:67-68,86;

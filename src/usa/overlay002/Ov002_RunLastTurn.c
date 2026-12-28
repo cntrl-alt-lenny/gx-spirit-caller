@@ -6,16 +6,15 @@
 extern void Ov002_ShowPrompt(int player, int text);
 extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
 extern Ov002CardWord *Ov002_GetChosenListCard(void);
-extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CountFreeMonsterZones(int player);
 extern int Ov002_CanAttack(int player, int slot, int mode);
 extern int Ov002_CanAttackMonster(int player, int slot, int targetPlayer, int targetSlot,
         int checkRestrictions);
-extern int Ov002_CanSpecialSummon(int a);
-extern void Ov002_QueueCommand(unsigned short command, unsigned short a, unsigned short b,
-        unsigned short c);
+extern int Ov002_CanSpecialSummon(int player);
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern int Ov002_CountListableCards(int player, int card, int filter);
 extern int Ov002_IsBattlePhaseAllowed(int player);
-extern int Ov002_RunBattleStep(int a);
+extern int Ov002_RunBattleStep(int player);
 extern int Ov002_FindLastTurnAttacker(int player);
 extern int Ov002_FindLastTurnDefender(int player);
 extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp, int position,

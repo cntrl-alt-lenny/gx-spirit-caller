@@ -1,4 +1,5 @@
 #include "game/ov008_core.h"
+#include "game/script_lists.h"
 
 /* Shows the pack on the upper screen, or closes its script and hides the two layers with its
  * texts. */
@@ -11,7 +12,7 @@ void Ov008_ShowPackInfo(int shown) {
     gOv008_InfoPointer->shown = shown;
     if (gOv008_InfoPointer->shown != 0) {
         if (gOv008_InfoPointer->picture == 0) {
-            gOv008_InfoPointer->picture = Script_Open(gShopPackPictureScript);
+            gOv008_InfoPointer->picture = Script_Open(gShopPackPictureScript.words);
             Script_Start(gOv008_InfoPointer->picture);
             Ov008_SetInfoPack(gOv008_InfoPointer->pack, 1);
         }

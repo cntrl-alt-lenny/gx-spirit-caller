@@ -3,7 +3,7 @@
 extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
 extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
 extern int Ov002_IsZoneUsable(int player, int slot);
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CanSpecialSummon(int player);
 
 /* The tribute frees its own zone, so a full field is allowed if that zone stays usable.
  * The list handler of this card tests one hand card at a time. */

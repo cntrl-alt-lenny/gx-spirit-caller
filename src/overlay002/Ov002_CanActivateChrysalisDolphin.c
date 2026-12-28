@@ -2,7 +2,7 @@
 #include "game/ov002_extra_cards.h"
 
 extern char gOv002_Duel_DeckCount[];
-extern int Ov002_CountFaceUpCards(int id);
+extern int Ov002_CountFaceUpCards(int cardId);
 extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
 extern int Ov002_CanSpecialSummon(int player);
 extern int Ov002_CountListableCards(int player, int card, int filter);

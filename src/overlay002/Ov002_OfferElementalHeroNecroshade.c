@@ -6,7 +6,7 @@ extern int Ov002_GetNormalSummonOrSetMaskByMode(int player, int copy, int mode, 
 extern int Ov002_AskYesNoAboutCard(int question, int copy);
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern int Ov002_ChooseSummonTributes(void);
 
 int Ov002_OfferElementalHeroNecroshade(void) {

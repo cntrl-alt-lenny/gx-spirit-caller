@@ -1,3 +1,6 @@
+#include "game/save_words.h"
+#include "game/data_strings.h"
+
 /* Save_CheckBackup: check the save data on the backup chip of the card at start-up, and format it if
  * needed. Returns 0 if there were blocks but none was good.
  *
@@ -20,7 +23,6 @@ typedef struct { u32 type : 8; u32 size : 24; } Packed;
 #define BLOCK_BYTES 0x1b0c
 #define BLOCK_ADDRESS(i) (0x20000 + (i) * 0x4000)
 
-extern u8 gSaveHeaderMagic[];
 extern int CARD_IsEnabled(void);
 /* The caller narrows the lock ID to 16 bits before both calls. */
 extern void Cartridge_LockBackup(int lock_id);
@@ -36,7 +38,7 @@ extern void ErrorScreen_HaltOnRead(void);
 
 static int sInvalid = 0;
 static int sError = 0;
-int gSaveState = 0;
+SaveState gSaveState[SAVE_LABEL_COUNT] = { { 0 } };
 static int sSlot = 0;
 
 static inline int ReadBackup(u32 src, void *dst, u32 length) {

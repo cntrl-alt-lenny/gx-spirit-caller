@@ -1,47 +1,44 @@
-#include "../game/ov002_effect.h"
+#include "../game/ov002_effect_steps.h"
 
-/* targets[0] and targets[1] of the effect keep the die of each player. */
-extern struct { char pad0[0x5a8]; int state; u32 count; } gOv002_Chain;
-extern struct { char pad0[0xcec]; u32 side; } data_ov002_022d008c;
-extern struct { char pad0[0xb0]; u16 val; } gOv002_DuelRequestAndReply;
+#define ROLL_COUNT EFFECTS.targetIndex
 
 extern void Ov002_RequestDieRoll(int player, int slot);
 extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
 
-int Ov002_ResolveDiceDuelDamage(Ov002Effect *p)
-{
-    int state = gOv002_Chain.state;
-    u32 side = data_ov002_022d008c.side ^ gOv002_Chain.count;
+/* Repeat ties. Rolls 1 to 5 deal 500 times the winning roll. A winning six deals 6000. */
+int Ov002_ResolveDiceDuelDamage(Ov002Effect *effect) {
+    int state = EFFECTS.resolveResult;
+    u32 side = TURN.turnPlayer ^ ROLL_COUNT;
 
     switch (state) {
-    case 0x80:
-        gOv002_Chain.count = 0;
+    case RESOLVE_BEGIN:
+        ROLL_COUNT = 0;
         return 0x7f;
     case 0x7f: {
-        int r;
-        if (side == p->player) {
-            r = p->slot;
+        int sourceSlot;
+        if (side == effect->player) {
+            sourceSlot = effect->slot;
         } else {
-            r = -1;
+            sourceSlot = -1;
         }
-        Ov002_RequestDieRoll(side, r);
+        Ov002_RequestDieRoll(side, sourceSlot);
         return 0x7e;
     }
     case 0x7e: {
-        int idx;
-        int t;
-        int n;
-        p->targets[side] = gOv002_DuelRequestAndReply.val;
-        n = ++gOv002_Chain.count;
-        if (n < 2) {
+        int loser;
+        int winningRoll;
+        int rolls;
+        effect->targets[side] = DUEL.replyValues[0];
+        rolls = ++ROLL_COUNT;
+        if (rolls < 2) {
             return 0x7f;
         }
-        if (p->targets[0] == p->targets[1]) {
-            return 0x80;
+        if (effect->targets[0] == effect->targets[1]) {
+            return RESOLVE_BEGIN;
         }
-        idx = (p->targets[0] > p->targets[1]);
-        t = p->targets[1 - idx];
-        Ov002_DealEffectDamage(p, idx, t == 6 ? 0x1770 : t * 500);
+        loser = (effect->targets[0] > effect->targets[1]);
+        winningRoll = effect->targets[1 - loser];
+        Ov002_DealEffectDamage(effect, loser, winningRoll == 6 ? 6000 : winningRoll * 500);
         return 0;
     }
     }

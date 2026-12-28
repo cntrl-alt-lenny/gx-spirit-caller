@@ -5,7 +5,7 @@
 extern int Ov002_ResolveLifePointChanges(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 extern int Ov002_FindFreeSpellZone(int player);
 extern void Ov002_QueueMoveSlot(u16 source, u16 destination);
-extern void Ov002_QueueEquipLink(int player, int equip, int target);
+extern void Ov002_QueueEquipLink(int player, int packedSource, int packedTarget);
 extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 

@@ -1,7 +1,8 @@
 #include "game/ov002_battle.h"
 
-extern void Ov002_QueueCommand(u16 command, u16 first, u16 second, u16 third);
-extern void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self, int arg2, unsigned int flags);
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
+extern void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self,
+        int causeId, u32 flags);
 extern void Ov002_RecordEvent(int event, u32 details);
 extern void Ov002_QueueDependentDepartures(Ov002Slot *self, int player, int slot, int flags);
 

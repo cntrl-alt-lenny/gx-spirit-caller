@@ -1,0 +1,35 @@
+#include "game/script_assets.h"
+#include "game/script_commands.h"
+
+u32 gDuelEffectSubPopupModelCommands[50] = {
+    SC_SET(32, 0),
+    SC_WAIT_UNTIL(OPERAND_NUMBER, SC_BITS_SET, 32, 0x1),
+    SC_COPY(50, 38),
+    SC_COPY(51, 39),
+    SC_COPY(52, 40),
+    SC_CALCULATE(OPERAND_NUMBER, SC_ADD, 51, 6),
+    SC_COPY(48, 42),
+    SC_CALCULATE(OPERAND_NUMBER, SC_MULTIPLY, 48, 8),
+    SC_CALCULATE(OPERAND_NUMBER, SC_DIVIDE, 48, 256),
+    SC_LOAD_MODEL(OPERAND_VALUE, 46, data_020e5190),
+    SC_COPY(22, 46),
+    SC_SET_POSITION(OPERAND_VALUE, 35, 36, 37),
+    SC_ROTATE(OPERAND_VALUE, SC_BLOCK, 0, 50, 51, 52),
+    SC_CALCULATE(OPERAND_NUMBER, SC_ADD, 51, -12),
+    SC_ROTATE(OPERAND_VALUE, SC_ASYNC, 180, 50, 51, 52),
+    SC_SCALE(OPERAND_VALUE, SC_BLOCK, 0, 48, 48, 48),
+    SC_DEPTH_UPDATE(OPERAND_NUMBER, 1),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 45, 0x1, 0, gDuelEffectSubPopupModelCommands[35]),
+    SC_FLAG5(OPERAND_NUMBER, 0),
+
+    SC_ANIMATION_MODES(OPERAND_NUMBER, 0, 0, 0),
+    SC_CALCULATE(OPERAND_NUMBER, SC_OR, 1, 0x2),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_GT, 44, 180, 0, gDuelEffectSubPopupModelCommands[43]),
+    SC_SET(44, 180),
+
+    SC_WAIT(OPERAND_VALUE, 44),
+    SC_UNLOAD_MODEL,
+    SC_CALCULATE(OPERAND_NUMBER, SC_AND, 1, 0xfffd),
+    SC_JUMP(gDuelEffectSubPopupModelCommands),
+    0, /* Unexplained trailing word. */
+};

@@ -5,6 +5,8 @@
 
 #include "game/types.h"
 
+enum { EVENT_CARD_DRAWN = 25, EVENT_SLOT_DEPARTURE = 27 };
+
 typedef union {
     struct {
         u32 copy : 9;
@@ -18,6 +20,11 @@ typedef union {
         u32 destination : 4;
         u32 skipCheck : 1;
         u32 pad24 : 8;
+    };
+    struct {
+        u32 : 16;
+        u32 battleLoss : 1;         /* marked for battle destruction */
+        u32 : 15;
     };
     u32 raw;
 } SlotDepartureEvent;
@@ -48,6 +55,7 @@ typedef struct Ov002Effect {
     };
     union {
         u16 copyFlags;
+        struct { u16 : 4, trapsProtected : 1, modifiedByReply : 1, : 10; };
         struct {
             u16 choiceOK : 1;
             u16 activationNegated : 1;
@@ -59,8 +67,12 @@ typedef struct Ov002Effect {
             u16 unk15 : 1;
         };
     };
-    u16 targetCount : 8;
-    u16 unk7 : 8;
+    union {
+        struct { u16 targetCount : 8, unk7 : 8; };
+        struct { u16 : 8, choiceCount : 8; }; /* also the next choice to test */
+        struct { u16 : 8, statStored : 8; };
+        struct { u16 : 8, testStage : 8; };
+    };
     union {
         Ov002PackedTarget packedTargets[5];
         u16 targets[5];             /* Further targets use the shared ring at 022ce640. */

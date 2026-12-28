@@ -4,6 +4,8 @@
 
 #include "../game/ov000_story.h"
 
+char gOv000_DuelistScriptFormat[28] = "/BSC/U%02d_S%04d_%s.bysc";
+
 int Ov000_FindDuelistScript(char *path, int chapter, int part, int duelist, int kind) {
     int now = chapter * 100 + part;
     int found = 0;
@@ -16,7 +18,8 @@ int Ov000_FindDuelistScript(char *path, int chapter, int part, int duelist, int 
     if (i > 0) {
         last = chapters[i - 1];
         if (last != 0) {
-            OS_SPrintf(path, gOv000_DuelistScriptFormat, duelist, last, gOv000_ScriptNames[kind]);
+            OS_SPrintf(path, gOv000_DuelistScriptFormat, duelist, last,
+                gOv000_ScriptNames.suffix[kind]);
             found = File_Exists(path);
         }
     }

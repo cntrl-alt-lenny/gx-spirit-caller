@@ -1,13 +1,15 @@
 #include <nnsys/g3d_ge.h>
 
+#include "../game/library_objects.h"
+
 typedef unsigned int u32;
 
-void NNSi_G3dSendJointSRTMaya(u32 *p) {
+void NNSi_G3dSendJointSRTMaya(G3dJointResult *p) {
     int need;
     char *b = (char *)p;
     u32 f;
 
-    f = *p;
+    f = p->flags;
     need = 0;
     if (!(f & 4)) {
         need = 1;
@@ -19,7 +21,7 @@ void NNSi_G3dSendJointSRTMaya(u32 *p) {
         }
         NNS_G3dGeBufferOP_N(0x1b, b + 0x10, 3);
     }
-    if (!(*p & 2)) {
+    if (!(p->flags & 2)) {
         if (need != 0) {
             NNS_G3dGeBufferOP_N(0x19, b + 0x28, 0xc);
         } else {
@@ -28,7 +30,7 @@ void NNSi_G3dSendJointSRTMaya(u32 *p) {
     } else if (need != 0) {
         NNS_G3dGeBufferOP_N(0x1c, b + 0x4c, 3);
     }
-    if (!(*p & 1)) {
+    if (!(p->flags & 1)) {
         NNS_G3dGeBufferOP_N(0x1b, b + 4, 3);
     }
 }

@@ -3,7 +3,7 @@
 extern int Card_GetDeckLimit(int id);
 extern int Card_IsFusion(int id);
 extern int Ov002_CountOwnedOnFieldAndInGrave(int player, int id);
-extern void Ov002_QueueRemoveFromPlayOrSendToGrave(int player, int copy, int arg2);
+extern void Ov002_QueueRemoveFromPlayOrSendToGrave(int player, int copy, int opposingEffect);
 extern void Ov002_QueueDeckShuffle(int player);
 extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 extern void Ov002_RequestShowOtherDeck(int player);

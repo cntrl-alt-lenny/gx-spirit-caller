@@ -26,10 +26,10 @@ extern void CPSi_RecvCallbackFunc(void *source, void *destination, unsigned char
                                   unsigned int size);
 extern void CPS_SetThreadPriority(unsigned int priority);
 extern void CPS_SetScavengerCallback(void *p);
-extern void CPS_Startup(CpsSettings *settings);
-extern void WCM_SetRecvDCFCallback(int callback);
+extern void CPS_Startup(CpsSettings *p);
+extern void WCM_SetRecvDCFCallback(void (*callback)(void *, void *, unsigned char *, unsigned int));
 
-/* Starts the protocol stack as gSoclConfig asks, filling in the defaults. */
+/* Allocate a receive buffer only when the caller has not supplied one. */
 void SOCLi_StartupCPS(void) {
     CpsSettings *settings = &gSOCLi_CpsSettings;
     SoclConfig *config = gSoclConfig;
@@ -55,12 +55,12 @@ void SOCLi_StartupCPS(void) {
     mtu = config->unk30;
     streamBufferSize = config->streamRecvBufferSize;
     if (!mtu) {
-        mtu = 0x240;
+        mtu = 576;
     }
     if (!streamBufferSize) {
-        streamBufferSize = 0x10c0;
+        streamBufferSize = 4288;
     }
-    settings->mss = mtu - 0x28; /* less the IP and TCP headers */
+    settings->mss = mtu - 40; /* less the IP and TCP headers */
     gSoclSocketConfig.recvBufferSize = streamBufferSize;
     gSoclSocketConfig.consumeLimit = streamBufferSize / 2;
     gOwnIpAddress = 0;
@@ -76,10 +76,10 @@ void SOCLi_StartupCPS(void) {
     }
     priority = config->unk2c; /* the thread priority */
     if (!priority) {
-        priority = 0xb;
+        priority = 11;
     }
     CPS_SetThreadPriority(priority);
-    WCM_SetRecvDCFCallback((int)CPSi_RecvCallbackFunc);
+    WCM_SetRecvDCFCallback(CPSi_RecvCallbackFunc);
     CPS_SetScavengerCallback(SOCLi_TrashSocket);
     CPS_Startup(settings);
 }

@@ -1,25 +1,14 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_chain.h"
 
-typedef struct {
-    u16 pad0;
-    u16 a : 1;
-    u16 b : 5;
-    u16 rest1 : 10;
-    u16 pad2 : 6;
-    u16 c : 9;
-    u16 rest2 : 1;
-} Arg;
+int Ov002_StartRequireSameFaceUpCard(Ov002Effect *effect) {
+    int player = effect->player & 1;
+    int slot = effect->slot;
+    Ov002CardWord *card = &gOv002_Duel.players[player].slots[slot].card;
 
-int Ov002_StartRequireSameFaceUpCard(Arg *p)
-{
-    int a = p->a & 1;
-    int b = p->b;
-    Ov002CardWord *w = &gOv002_Duel.players[a].slots[b].card;
-
-    if (p->c != w->index * 2 + w->player) {
+    if (effect->copy != COPY_AT(card)) {
         return -1;
     }
-    if (gOv002_Duel.players[a].slots[b].active != 0) {
+    if (gOv002_Duel.players[player].slots[slot].faceUp != 0) {
         return 1;
     }
     return -1;

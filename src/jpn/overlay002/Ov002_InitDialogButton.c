@@ -4,7 +4,6 @@
 #include <nitro/os_format.h>
 
 extern char gOv002_DialogButtonPathFormat[];
-extern struct { char *name; int pad; } gOv002_DialogButtonNames[];
 extern void *File_Load(const char *path, int alignment, int group);
 extern void Task_Invoke(void *block);
 
@@ -27,7 +26,7 @@ void Ov002_InitDialogButton(Ov002DialogButton *button, int x, int y, int label, 
     if (label == DIALOG_PHASE_BUTTON) {
         return;
     }
-    OS_SPrintf(path, gOv002_DialogButtonPathFormat, gOv002_DialogButtonNames[label].name);
+    OS_SPrintf(path, gOv002_DialogButtonPathFormat, gOv002_DialogButtonStyles[label].name);
     GraphicsLoad_Init(&cfg);
     file = File_Load(path, 4, 0);
     cfg.file = file;

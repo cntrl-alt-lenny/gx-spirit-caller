@@ -5,7 +5,7 @@ extern void Ov002_FormatDialogNumber(char *destination, const char *format, int 
 extern void Ov002_StartKind10SlotSelection(int player, int selectionCard, Ov002SlotTest filter);
 extern int Ov002_IsOwnSpellCounterSource(Ov002Effect *effect, int side, int idx);
 extern int Ov002_IsTargetPicked(void);
-extern void Ov002_QueueChangeCappedCounters(int a, int b, int c);
+extern void Ov002_QueueChangeCappedCounters(int player, int slot, int change);
 
 int Ov002_StartChooseSpellCountersToSpend(Ov002Effect *effect) {
     char buf[256];

@@ -162,7 +162,7 @@ static inline void addNeighbour(RouteNeighbours *list, const RouteNeighbour *nei
     list->count++;
 }
 
-/* Adds one of the eight tiles around. unk4 and unk8 of it are never set. */
+/* Only the coordinates are initialised before addNeighbour copies the whole record. */
 #define ADD_NEIGHBOUR(tileX, tileY) \
     { \
         RouteNeighbour neighbour; \

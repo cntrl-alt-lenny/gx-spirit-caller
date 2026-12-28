@@ -4,7 +4,7 @@
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_AiGetBestMonsterStat(int viewer, int player, int skipSlot, int useAttack,
         int useDefence);
-extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_GetSlotAttack(int player, int slot);
 
 int Ov002_AiUsesMesmericControl(Ov002Effect *effect) {
     int i;

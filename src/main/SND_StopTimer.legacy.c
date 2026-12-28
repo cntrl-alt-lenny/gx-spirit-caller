@@ -1,6 +1,6 @@
 #include <nitro/snd.h>
 
-extern void SNDi_IncAlarmId(int idx);
+extern void SNDi_IncAlarmId(int slot);
 
 void SND_StopTimer(int channels, int capture, unsigned int alarms, int d) {
     int i;

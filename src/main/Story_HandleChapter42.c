@@ -5,7 +5,7 @@ void Story_HandleChapter42(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();
     u32 day;
 
-    if (system->unk8d8 == 0) {
+    if (system->chapterEnabled == 0) {
         return;
     }
     if (system->part != 1) {

@@ -6,7 +6,7 @@ typedef union {
     struct {
         u32 copy : 9;
         u32 player : 1;
-        u32 unk10 : 1;
+        u32 bit10 : 1;
         u32 : 21;
     } bits;
 } AddToHandEvent;
@@ -36,7 +36,7 @@ int Ov002_QueueMoveCopyDeckToHand(int player, Ov002CardWord *card, int show) {
                 u32 handCount = DUEL.players[side].handCount;
 
                 event.bits.player = player;
-                event.bits.unk10 = 1;
+                event.bits.bit10 = 1;
                 event.bits.copy = copy;
                 Ov002_QueueCommand(DUEL_CMD_MOVE_COPY, COPY_PLACE(side, DECK, copy),
                         COPY_PLACE(side, HAND, handCount), 0);

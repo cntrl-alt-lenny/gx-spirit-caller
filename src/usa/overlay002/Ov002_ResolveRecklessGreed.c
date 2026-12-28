@@ -1,7 +1,7 @@
 #include "ov002_core.h"
 
 extern int Ov002_DrawCards(int player, int count);
-extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
 struct SelfF4Bit2 { u16 pad:2; u16 bit2:1; u16 rest:13; };
 

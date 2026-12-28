@@ -1,3 +1,5 @@
+#include "../game/card_tables.h"
+
 #include "../game/ov002_dialog.h"
 #include "../game/ov002_list.h"
 
@@ -10,11 +12,11 @@ extern int Card_IsMonster(int id);
 extern int Card_IsFusion(int id);
 extern int Card_IsToken(int id);
 extern int Ov002_GetCardListCount(void);
-extern int gCardTableLength;
 
 void Ov002_BuildCardListIndices(Ov002Dialog *dialog) {
     int j;
-    int count;
+    /* The count is unsigned for allocation, but the loop uses a signed comparison. */
+    unsigned int count;
     int written;
     unsigned int cardId;
     int i;
@@ -46,7 +48,7 @@ void Ov002_BuildCardListIndices(Ov002Dialog *dialog) {
     case LIST_DECLARE: {
         int i;
         unsigned int cardId;
-        for (i = 1; i < count; i++) {
+        for (i = 1; i < (int)count; i++) {
             cardId = Card_GetId(i);
             if (Card_IsToken(cardId) == 0 && (Card_WasObtained(cardId) != 0 ||
                     Card_HasMark1(cardId) != 0)) {
@@ -58,7 +60,7 @@ void Ov002_BuildCardListIndices(Ov002Dialog *dialog) {
     case DIALOG_DECLARE_NON_FUSION: {
         int i;
         unsigned int cardId;
-        for (i = 1; i < count; i++) {
+        for (i = 1; i < (int)count; i++) {
             cardId = Card_GetId(i);
             if (Card_IsToken(cardId) == 0 && Card_IsFusion(cardId) == 0 &&
                     (Card_WasObtained(cardId) != 0 || Card_HasMark1(cardId) != 0)) {
@@ -70,7 +72,7 @@ void Ov002_BuildCardListIndices(Ov002Dialog *dialog) {
     case DIALOG_DECLARE_MONSTER: {
         int i;
         unsigned int cardId;
-        for (i = 1; i < count; i++) {
+        for (i = 1; i < (int)count; i++) {
             cardId = Card_GetId(i);
             if (Card_IsMonster(cardId) != 0 && Card_IsToken(cardId) == 0 &&
                     Card_IsFusion(cardId) == 0 && (Card_WasObtained(cardId) != 0 ||

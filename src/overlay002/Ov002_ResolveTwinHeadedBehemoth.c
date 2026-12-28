@@ -1,7 +1,8 @@
 #include "game/ov002_chain.h"
 
 extern int Ov002_CanActivateReviveUnmarkedSelf(Ov002Effect *effect, Ov002Effect *context);
-extern void Ov002_QueueAddSlotEffectForCopy(int copy, int effect, int kind, unsigned short value);
+extern void Ov002_QueueAddSlotEffectForCopy(int copy, int effect, int kindAndParameter,
+        unsigned short value);
 extern int Ov002_FindInGrave(int player, int copy);
 extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);

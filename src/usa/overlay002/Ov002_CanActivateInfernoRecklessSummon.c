@@ -1,54 +1,65 @@
-#include "../game/ov002_effect.h"
-#include "../game/ov002_duel.h"
-
-typedef struct {
-    u16 w0;
-    u16 bit0:1;
-    u16 pad1:13;
-    u16 bit14:1;
-    u16 pad15:1;
-} S021ff3bc;
-typedef struct {
-    u32 copy:9, player:1, slot:4, pad:1, active:1, rest:16;
-} SummonDetail;
-extern char gOv002_Chain[];
+#include "../game/ov002_effect_steps.h"
+#include "../game/ov002_summon.h"
 
 extern int Ov002_CountMonstersWithFilters(int side, int x, int y);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
-extern int Ov002_GetSlotCardId(int player, int slot);
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect,
+        Ov002Effect *unusedContext);
 extern int Card_IsToken(int id);
-extern int Ov002_GetSlotAttack(int a, int b);
-extern int Ov002_GetCardListArgument(Ov002Effect *self);
-extern int Ov002_CountListableCards(int player, int card, int filter);
-int Ov002_CanActivateInfernoRecklessSummon(Ov002Effect *self, Ov002Effect *arg) {
-    unsigned int i, count;
-    int n;
-    char *p;
-    int side, slot, card;
-    SummonDetail *detail = (SummonDetail *)&self->value;
-    if (Ov002_CountMonstersWithFilters(1-self->player,1,0)==0) return 0;
-    if (Ov002_CanActivateSpecialSummonWithFreeZone(self,arg)==0) return 0;
-    n=*(int *)(gOv002_Chain+0x5d4);
-    p=gOv002_Chain;
-    count=0;
-    for(i=0;i<n;i++,p++) {
-        if ((unsigned char)p[0x5dc]==8) count++;
+extern int Ov002_GetSlotAttack(int player, int slot);
+
+/* Only one Special Summon may be in the group. Its copy must still be face up. */
+int Ov002_CanActivateInfernoRecklessSummon(Ov002Effect *effect, Ov002Effect *previous) {
+    u32 i, count;
+    int eventCount;
+    int player, slot, id;
+    Ov002SummonEvent *summon = (Ov002SummonEvent *)&effect->value;
+
+    if (Ov002_CountMonstersWithFilters(1 - effect->player, 1, 0) == 0) {
+        return 0;
     }
-    if(count!=1) return 0;
-    if(self->event==8) {
-        side=detail->player;
-        slot=detail->slot;
-        card=Ov002_GetSlotCardId(side,slot);
-        if(side!=self->player) return 0;
-        if(!detail->active) return 0;
-        if(gOv002_Duel.players[side&1].slots[slot].active==0) return 0;
-        if(detail->copy != gOv002_Duel.players[side&1].slots[slot].card.index*2 + gOv002_Duel.players[side&1].slots[slot].card.player) return 0;
-        if(Card_IsToken(card)!=0) return 0;
-        if(Ov002_GetSlotAttack(side,slot)>0x5dc) return 0;
-        self->targets[1]=card;
-        if(gOv002_Duel.players[self->player&1].deckCount==0) {
-            int v=Ov002_GetCardListArgument(self);
-            if(Ov002_CountListableCards(self->player,self->id,v)==0) return 0;
+    if (Ov002_CanActivateSpecialSummonWithFreeZone(effect, previous) == 0) {
+        return 0;
+    }
+
+    eventCount = EFFECTS.eventCount;
+    count = 0;
+    for (i = 0; i < eventCount; i++) {
+        if (EFFECTS.events[i] == EVENT_SPECIAL_SUMMON) {
+            count++;
+        }
+    }
+    if (count != 1) {
+        return 0;
+    }
+    if (effect->event == EVENT_SPECIAL_SUMMON) {
+        player = summon->player;
+        slot = summon->slot;
+        id = Ov002_GetSlotCardId(player, slot);
+        if (player != effect->player) {
+            return 0;
+        }
+        if (!summon->faceUp) {
+            return 0;
+        }
+        if (SLOT(player, slot).faceUp == 0) {
+            return 0;
+        }
+        if (summon->copy != COPY(SLOT(player, slot).card)) {
+            return 0;
+        }
+        if (Card_IsToken(id) != 0) {
+            return 0;
+        }
+        if (Ov002_GetSlotAttack(player, slot) > 1500) {
+            return 0;
+        }
+
+        effect->targets[1] = id;
+        if (DUEL.players[effect->player & 1].deckCount == 0) {
+            int filter = Ov002_GetCardListArgument(effect);
+            if (Ov002_CountListableCards(effect->player, effect->id, filter) == 0) {
+                return 0;
+            }
         }
         return 1;
     }

@@ -227,7 +227,7 @@ int WM_SetGameInfo(WmCallback callback, void *info, unsigned int size, int gameG
 int WM_StartScan(WmCallback callback, WmScanParameter *parameter);
 struct WcmScanParam;            /* game/library_objects.h */
 int WM_StartScanEx(WmCallback callback, struct WcmScanParam *param);
-int WM_StartConnectEx(WmCallback callback, unsigned short *parent, void *ssid, unsigned int unk20,
+int WM_StartConnectEx(WmCallback callback, unsigned short *parent, void *unk08, unsigned int unk20,
     unsigned short unk26);
 int WM_Disconnect(WmCallback callback, unsigned int aid);
 int WM_SetDCFData(WmCallback callback, const void *mac, void *data, unsigned int size);

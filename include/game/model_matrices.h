@@ -1,0 +1,10 @@
+#ifndef GAME_MODEL_MATRICES_H_
+#define GAME_MODEL_MATRICES_H_
+
+#include <nitro/vec.h>
+
+extern Vec3 gG3dGlobal_BasePosition;
+extern struct MtxFx33 gG3dGlobal_ModelRotation;
+extern struct MtxFx43 gG3dGlobal_SrtCameraMtx;
+
+#endif

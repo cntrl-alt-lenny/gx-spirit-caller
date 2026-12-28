@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "../../game/network_text.h"
 
-int gHttpLineEnd = 0xa0d;
+char gHttpLineEnd[4] = "\r\n";

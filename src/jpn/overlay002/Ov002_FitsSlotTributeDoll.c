@@ -8,7 +8,7 @@
 typedef unsigned short u16;
 
 extern int Ov002_IsZoneUsable(int player, int slot);
-extern int Ov002_CountFreeMonsterZones(int owner);
+extern int Ov002_CountFreeMonsterZones(int player);
 extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
 
 int Ov002_FitsSlotTributeDoll(Ov002Effect *obj, int side, int state)

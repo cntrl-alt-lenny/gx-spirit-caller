@@ -1,12 +1,11 @@
+#include "../game/network_text.h"
+
 #include <nitro/mi.h>
 #include <runtime/string_compare.h>
 #include "../game/dwc_http.h"
 
-extern char gHttpHeaderEnd[]; /* "\r\n\r\n" */
 extern char gHttpStatusSeparator[]; /* " " */
 extern char gDwcHttpResultKey[]; /* "httpresult" */
-extern char gHttpStatusOkText[]; /* "200" */
-extern char gHttpLineEnd[]; /* "\r\n" */
 extern char gHttpHeaderSeparator[]; /* ": " */
 extern char gHttpKeyValueSeparator[]; /* "=" */
 extern char gHttpFormFieldSeparator[]; /* "&" */

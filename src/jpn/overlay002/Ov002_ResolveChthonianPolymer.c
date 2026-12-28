@@ -4,7 +4,8 @@
 extern u32 Ov002_FindCard(u32 copy);
 extern int Ov002_CanChangeControl(int player, int slot, int cardId);
 /* Queue an effect for the slot, unless its card is unaffected. */
-extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource, u16 kind,
+extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
+        u16 kindAndParameter,
         u16 value);
 extern void Ov002_RequestChangeControl(int player, int slot);
 

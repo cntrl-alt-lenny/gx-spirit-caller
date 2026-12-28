@@ -1,3 +1,4 @@
+#include "game/ov002_turn.h"
 #include "game/ov002_view.h"
 #include "game/ov002_markers.h"
 #include "game/ov002_dialog.h"
@@ -16,8 +17,7 @@ typedef Ov002EffectPoint Vec;
 typedef struct Obj Obj;
 typedef struct { Ov002PileView piles[4]; } Player;
 
-
-typedef struct CardView CardView;
+#include "game/card_monster.h"
 #include "game/script_objects.h"
 typedef struct {short neighbour[2], order;} Zone;
 /* How a card is drawn in the detail view, and in the pop-up over the field. */
@@ -32,8 +32,8 @@ typedef struct {
     int frame;
 } Popup;
 extern Zone gOv002_AreaNeighbours[];
-extern char gOv002_CardPictureNameFormat[], gOv002_SharedCardEffectPath[], data_ov002_022cd000[];
-extern struct {int mode, player;} gOv002_DuelInfo;
+extern char gOv002_CardPictureNameFormat[], gOv002_SharedCardEffectPath[];
+extern char data_ov002_022cd000[]; /* Format for the numbered picture paths below. */
 extern int gOv002_Duel_DuelKind;
 extern Ov002Dialog gOv002_Dialog;
 extern Ov002BoardView gOv002_BoardView;
@@ -48,14 +48,16 @@ extern int Sound_FadeOut(unsigned int id, int frames);
 extern int Sound_SetVolume(int id, int volume, unsigned short frames);
 extern Ov002BoardCard *Ov002_ScrollToHandCardEntry(Ov002HandView *hand, int index);
 extern int Ov002_IsDialogVisible(Ov002Dialog *dialog);
-extern Ov002BoardCard *Ov002_FetchBoardCardEntry(Ov002BoardEntries *board, int player, int area, int index);
+extern Ov002BoardCard *Ov002_FetchBoardCardEntry(Ov002BoardEntries *board, int player, int area,
+        int index);
 extern int Ov002_IsCursorOnOpponentCard(Ov002BoardMarkers *self);
 extern int Ov002_GetBoardCursorAlpha(Ov002BoardMarkers *self);
 struct Ov002Animation;
-extern int Ov002_GetDuelEffectPosition(struct Ov002Animation *effects, int player, int area,
-        int index, struct Ov002EffectPoint *out);
-extern int Ov002_MakeMiniMonsterPath(Ov002Animation *effects, int id, int attackPosition, int opposing, char *out, int player, int slotOrForced);
-extern CardView *Ov002_GetCardViewInfo(void *unused, int id, int allowFallback, int player,
+extern int Ov002_GetDuelEffectPosition(Ov002Animation *effects, int player, int area,
+        int index, Ov002EffectPoint *out);
+extern int Ov002_MakeMiniMonsterPath(Ov002Animation *effects, int id, int attackPosition,
+        int opposing, char *out, int player, int slotOrForced);
+extern CardMonster *Ov002_GetCardViewInfo(void *unused, int id, int allowFallback, int player,
         int slot);
 extern void *Ov002_GetSummonView(int unused, int cardId, int allowFallback, int player, int slot);
 extern int Ov002_GetFieldSpellSound(int cardId);
@@ -176,7 +178,7 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
     Ov002_GetDuelEffectPosition(self, player, selectedArea, index, &pos);
     card = Ov002_FetchBoardCardEntry(&board->entries, player, selectedArea, index);
     id = card ? card->cardId : 0;
-    localHand = selected.player == gOv002_DuelInfo.player && selected.area == HAND ? 1 : 0;
+    localHand = selected.player == DUEL_INFO.localPlayer && selected.area == HAND ? 1 : 0;
     hand = selected.area == HAND ? 1 : 0;
     face = selected.area <= 4 && card && card->active && card->location.faceUp ? 1 : 0;
     scene = Script_FindObject(self->main, 1, 0);
@@ -272,7 +274,7 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
         for (i = 0; i < 2; i++) {
             Ov002BoardLocation *current = &self->current[i];
             Ov002BoardLocation *last = &self->last[i];
-            int offset = i * 40;
+            int offset = i * (int)sizeof(Ov002Picture);
             if (self->tasks[i]) {
                 if (self->tasks[i] != (Script *)-1 && Script_IsOpen(self->tasks[i])) {
                     if ((((self->mode == DUEL_EFFECT_DESTRUCTION ||
@@ -308,33 +310,35 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
                     self->waiting = 0;
                 } else if (!self->tasks[i]) {
                     for (j = 0; j < 10; j++) {
-                        int a = j / 5, b = j % 5;
-                        Ov002BoardCard *c;
-                        if (i == 1 && a == self->current[0].player && self->current[0].area == b) {
+                        int side = j / MONSTER_SLOTS, slot = j % MONSTER_SLOTS;
+                        Ov002BoardCard *boardCard;
+                        if (i == 1 && side == self->current[0].player &&
+                                self->current[0].area == slot) {
                             continue;
                         }
-                        if (a == self->last[0].player && self->last[0].area == b) {
+                        if (side == self->last[0].player && self->last[0].area == slot) {
                             continue;
                         }
-                        if (a == self->last[1].player && self->last[1].area == b) {
+                        if (side == self->last[1].player && self->last[1].area == slot) {
                             continue;
                         }
-                        c = Ov002_FetchBoardCardEntry(&board->entries, a, b, 256);
-                        if (!c || !c->active) {
+                        boardCard = Ov002_FetchBoardCardEntry(&board->entries, side, slot, 256);
+                        if (!boardCard || !boardCard->active) {
                             continue;
                         }
-                        Ov002_GetDuelEffectPosition(self, a, b, 0, &tmp);
+                        Ov002_GetDuelEffectPosition(self, side, slot, 0, &tmp);
                         self->tasks[i] = Ov002_StartSpriteEffect(gOv002_SpriteEffects, 50, i,
                                 &tmp.x, 0);
-                        packed.player = (u16)a;
-                        packed.area = (u16)b;
+                        packed.player = (u16)side;
+                        packed.area = (u16)slot;
                         packed.index = 0;
                         packed.faceUp = 0;
                         packed.battlePosition = 0;
                         self->current[i] = packed;
                         /* self->effects[i+3].path; the member form does not match. */
-                        sprintf((char *)self->effects + (offset + 120), gOv002_CardPictureNameFormat,
-                                c->cardId);
+                        sprintf((char *)self->effects + (offset + 3 * (int)sizeof(Ov002Picture)),
+                                gOv002_CardPictureNameFormat,
+                                boardCard->cardId);
                         sprintf(self->effects[2].path, gOv002_SharedCardEffectPath);
                         self->waiting = 1;
                         break;
@@ -347,8 +351,8 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
         int found = 0, i, j;
         for (i = 0; i < 2; i++) {
             for (j = 0; j <= 4; j++) {
-                Ov002BoardCard *c = Ov002_FetchBoardCardEntry(&board->entries, i, j, 256);
-                if (c && c->active) {
+                Ov002BoardCard *boardCard = Ov002_FetchBoardCardEntry(&board->entries, i, j, 256);
+                if (boardCard && boardCard->active) {
                     found = 1;
                     break;
                 }
@@ -394,8 +398,8 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
         int z, y2, z2, x, y, flags;
         int mode;
         self->previous = selected;
-        self->unkC44 = 0;
-        self->unkCF4 = 0;
+        self->faceUpView = 0;
+        self->hideDetail = 0;
         mode = self->mode;
         if (mode == DUEL_EFFECT_SUMMON && self->popupActive) {
             x = pos.x;
@@ -403,13 +407,14 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
             z = pos.z;
             y2 = y;
             z2 = z;
-        } else if (mode == DUEL_EFFECT_NONE && !self->recovery && !self->hideTicks && self->battleActive) {
+        } else if (mode == DUEL_EFFECT_NONE && !self->recovery && !self->hideTicks &&
+                self->battleActive) {
             x = 0;
             y = 0;
             z = -32;
             y2 = 192;
             z2 = 192;
-            self->unkCF4 = 1;
+            self->hideDetail = 1;
         } else if ((mode == DUEL_EFFECT_ACTIVATION || mode == DUEL_EFFECT_TURN_COUNTER) &&
                 self->outsideBoard) {
             x = 0;
@@ -417,12 +422,13 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
             z = 32;
             y2 = 192;
             z2 = 288;
-            self->unkCF4 = 1;
+            self->hideDetail = 1;
         } else if (mode == DUEL_EFFECT_BATTLE_DAMAGE || mode == DUEL_EFFECT_BATTLE_DESTRUCTION ||
                 mode == DUEL_EFFECT_ACTIVATION || mode == DUEL_EFFECT_SLOT_LINK ||
                 mode == DUEL_EFFECT_DESTRUCTION || mode == DUEL_EFFECT_REVEAL ||
                 (mode == DUEL_EFFECT_COUNTER && !self->counterKind) ||
-                mode == DUEL_EFFECT_TURN_COUNTER || (mode == DUEL_EFFECT_SUMMON && self->unkD2C) ||
+                mode == DUEL_EFFECT_TURN_COUNTER || (mode == DUEL_EFFECT_SUMMON &&
+                        self->focusSummon) ||
                 self->sameZone || (self->battleActive && mode != DUEL_EFFECT_DECK_SHUFFLE)) {
             int high = mode == DUEL_EFFECT_ACTIVATION && self->selected.area == GRAVE ? 1 : 0;
             x = pos.x;
@@ -444,7 +450,7 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
             z2 = pos.z + 96;
         } else if (face && !(mode == DUEL_EFFECT_SUMMON && !self->showDetail) &&
                 mode != DUEL_EFFECT_MONSTER_SHUFFLE) {
-            if (self->unkC40 >= 30) {
+            if (self->closeUpTicks >= 30) {
                 x = pos.x;
                 y = 52;
                 z = pos.z - 64;
@@ -457,7 +463,7 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
                 z2 = pos.z + 56;
                 y2 = 56;
             }
-            self->unkC44 = 1;
+            self->faceUpView = 1;
         } else if (localHand) {
             x = pos.x;
             y = 16;
@@ -484,18 +490,18 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
         SET(scene, 4, y2);
         SET(scene, 5, z2);
         flags = Script_GetSharedValue(0) | 1;
-        if (self->unkCF4) {
+        if (self->hideDetail) {
             flags |= 2;
         } else {
             flags &= ~2;
         }
         Script_SetSharedValue(0, flags);
     }
-    if (self->unkC44 && (id == OBELISK_THE_TORMENTOR || id == SLIFER_THE_SKY_DRAGON ||
+    if (self->faceUpView && (id == OBELISK_THE_TORMENTOR || id == SLIFER_THE_SKY_DRAGON ||
             id == THE_WINGED_DRAGON_OF_RA || (u32)(id - URIA_LORD_OF_SEARING_FLAMES) <= 2)) {
-        self->unkC40++;
+        self->closeUpTicks++;
     } else {
-        self->unkC40 = 0;
+        self->closeUpTicks = 0;
     }
     int blend, target;
     target = Ov002_IsCursorOnOpponentCard(board);
@@ -541,18 +547,18 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
         int n, slot;
         handCount = shownCards(list);
         for (n = 0; n < handCount; n++) {
-            Ov002BoardCard *c;
+            Ov002BoardCard *boardCard;
             int start;
             int j, alpha;
             start = list->first;
-            c = (Ov002BoardCard *)Ov002_ScrollToHandCardEntry(list, n + start);
+            boardCard = (Ov002BoardCard *)Ov002_ScrollToHandCardEntry(list, n + start);
             slot = owner * 8 + n;
             item = &self->entries[slot];
             handle = GET(self, 3, slot);
             flags = 0;
             previousFlags = ScriptObject_GetValueThunk(handle, 1);
             flags |= 1;
-            j = c->location.faceUp ? c->cardId : 0;
+            j = boardCard->location.faceUp ? boardCard->cardId : 0;
             if (previousFlags & 256) {
                 item->cardId = j;
                 previousFlags &= ~256;
@@ -563,7 +569,7 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
             Ov002_GetDuelEffectPosition(self, owner, HAND, n + start, &tmp);
             if (self->mode == DUEL_EFFECT_HAND_SHUFFLE && self->shufflePlayer == owner) {
                 int y = tmp.y + (-64 * self->shuffleProgress) / 256;
-                int sign = owner == gOv002_DuelInfo.player ? 1 : -1;
+                int sign = owner == DUEL_INFO.localPlayer ? 1 : -1;
                 tmp.y = y;
                 tmp.z += (40 * sign * self->shuffleProgress) / 256;
             }
@@ -576,9 +582,10 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
             if (j == DUEL_EFFECT_BATTLE_DAMAGE || self->hideTicks > 0 ||
                     j == DUEL_EFFECT_FIELD_SPELL) {
                 alpha = 0;
-            } else if (owner == gOv002_DuelInfo.player) {
+            } else if (owner == DUEL_INFO.localPlayer) {
                 alpha = camera.z >> 4;
-                if (j == DUEL_EFFECT_SUMMON || (j == DUEL_EFFECT_ACTIVATION && !self->outsideBoard) ||
+                if (j == DUEL_EFFECT_SUMMON || (j == DUEL_EFFECT_ACTIVATION &&
+                        !self->outsideBoard) ||
                         j == DUEL_EFFECT_SLOT_LINK || j == DUEL_EFFECT_REMOVAL ||
                         j == DUEL_EFFECT_DESTRUCTION || self->hideCardTicks > 0 ||
                                 j == DUEL_EFFECT_REVEAL ||
@@ -592,7 +599,7 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
                 } else {
                     alpha = ((alpha - 240) * 31) / 32;
                 }
-            } else if (owner != gOv002_DuelInfo.player && hand && !localHand && (u32)(j -
+            } else if (owner != DUEL_INFO.localPlayer && hand && !localHand && (u32)(j -
                     DUEL_EFFECT_REMOVAL) <= 1) {
                 alpha = 0;
             } else {
@@ -613,7 +620,7 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
             SET(handle, 1, 0);
         }
         for (i = 0; i < 16; i++) {
-            Ov002BoardCard *c;
+            Ov002BoardCard *boardCard;
             int special, monster;
             void *handle;
             int j, alpha;
@@ -644,7 +651,7 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
                 }
                 break;
             }
-            c = Ov002_FetchBoardCardEntry(&board->entries, owner, category, 0);
+            boardCard = Ov002_FetchBoardCardEntry(&board->entries, owner, category, 0);
             special = (u32)(category - 12) <= 3 ? 1 : 0;
             monster = category >= 0 && category <= 4 ? 1 : 0;
             slot = owner * 15 + 16 + i;
@@ -655,12 +662,12 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
             handle = GET(self, 3, slot);
             flags = 0;
             previousFlags = ScriptObject_GetValueThunk(handle, 1);
-            if (c->active) {
+            if (boardCard->active) {
                 flags |= 1;
-                if (c->location.battlePosition) {
+                if (boardCard->location.battlePosition) {
                     flags |= 16;
                 }
-                j = c->location.faceUp ? c->cardId : 0;
+                j = boardCard->location.faceUp ? boardCard->cardId : 0;
                 if (previousFlags & 256) {
                     item->cardId = j;
                     previousFlags &= ~256;
@@ -687,7 +694,8 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
             if (j == DUEL_EFFECT_BATTLE_DAMAGE || self->hideTicks > 0) {
                 alpha = 0;
             } else if ((j == DUEL_EFFECT_ACTIVATION || j == DUEL_EFFECT_REMOVAL ||
-                    j == DUEL_EFFECT_DESTRUCTION || self->hideCardTicks > 0 || (j == DUEL_EFFECT_REVEAL &&
+                    j == DUEL_EFFECT_DESTRUCTION || self->hideCardTicks > 0 ||
+                            (j == DUEL_EFFECT_REVEAL &&
                     !self->revealed) || (j == DUEL_EFFECT_TURN_COUNTER && !monster) ||
                     (j == DUEL_EFFECT_SUMMON && self->created)) && selected.player == owner &&
                     selected.area == category && !special) {
@@ -698,7 +706,8 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
                 alpha = 0;
             } else if (j == DUEL_EFFECT_DECK_SHUFFLE && self->step == 2 && category == DECK) {
                 alpha = 0;
-            } else if (j == DUEL_EFFECT_MONSTER_SHUFFLE && self->hideMonsters && self->monsterPlayer == owner &&
+            } else if (j == DUEL_EFFECT_MONSTER_SHUFFLE && self->hideMonsters &&
+                    self->monsterPlayer == owner &&
                     (self->monsterMask & (1 << category))) {
                 alpha = 0;
             } else {
@@ -708,14 +717,14 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
         }
     }
     int zone;
-    Ov002BoardCard *c;
+    Ov002BoardCard *boardCard;
     int area, k;
     for (k = 0; k < 3; k++) {
         int j, count, slot;
         void *handle;
         int flags, special, monster, alpha;
         int start;
-        c = 0;
+        boardCard = 0;
         adjacent = selected;
         i = adjacent.player;
         handList = &board->entries.hands[i];
@@ -734,7 +743,7 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
         flags = 0;
         previousFlags = ScriptObject_GetValueThunk(handle, 1);
         if (k == 0) {
-            c = card;
+            boardCard = card;
             Copy32(&pos, &other, 12);
         } else if (area == HAND) {
             int next = index + (k == 1 ? 1 : -1);
@@ -745,7 +754,7 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
                     index = adjacent.index;
                     area = adjacent.area;
                     i = adjacent.player;
-                    c = Ov002_FetchBoardCardEntry(&board->entries, i, area, index);
+                    boardCard = Ov002_FetchBoardCardEntry(&board->entries, i, area, index);
                     Ov002_GetDuelEffectPosition(self, i, area, index, &other);
                 }
             }
@@ -757,11 +766,11 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
                 index = adjacent.index;
                 area = adjacent.area;
                 i = adjacent.player;
-                c = Ov002_FetchBoardCardEntry(&board->entries, i, area, index);
+                boardCard = Ov002_FetchBoardCardEntry(&board->entries, i, area, index);
                 Ov002_GetDuelEffectPosition(self, i, area, index, &other);
             }
         }
-        if (c && c->active) {
+        if (boardCard && boardCard->active) {
             special = (u32)(zone - EXTRA_DECK) <= 3 ? 1 : 0;
             monster = zone >= 0 && zone <= 4 ? 1 : 0;
             flags |= 5;
@@ -770,10 +779,10 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
                     flags |= 8;
                 }
                 flags |= 64;
-            } else if (i != gOv002_DuelInfo.player) {
+            } else if (i != DUEL_INFO.localPlayer) {
                 flags |= 32;
             }
-            if (c->location.battlePosition) {
+            if (boardCard->location.battlePosition) {
                 flags |= 16;
             }
             SET(handle, 3, other.x);
@@ -781,7 +790,7 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
             SET(handle, 5, other.z);
             flags |= 512;
             show = 1;
-            if (!c->location.faceUp) {
+            if (!boardCard->location.faceUp) {
                 int inspect;
                 canSee = 0;
                 inspect = 0;
@@ -793,7 +802,7 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
                     break;
                 }
                 if (inspect) {
-                    if ((owner == gOv002_DuelInfo.player && zone != DECK) ||
+                    if ((owner == DUEL_INFO.localPlayer && zone != DECK) ||
                             gOv002_Duel_DuelKind == 3) {
                         canSee = 1;
                     }
@@ -802,7 +811,7 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
                     show = 0;
                 }
             }
-            j = show ? c->cardId : 0;
+            j = show ? boardCard->cardId : 0;
             if (previousFlags & 256) {
                 item->cardId = self->pending[slot];
                 previousFlags &= ~256;
@@ -817,7 +826,8 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
                     j == DUEL_EFFECT_BATTLE_DESTRUCTION) {
                 self->visible[slot] = 0;
             } else if (j == DUEL_EFFECT_ACTIVATION || j == DUEL_EFFECT_REMOVAL ||
-                    j == DUEL_EFFECT_DESTRUCTION || self->hideCardTicks > 0 || (j == DUEL_EFFECT_REVEAL &&
+                    j == DUEL_EFFECT_DESTRUCTION || self->hideCardTicks > 0 ||
+                            (j == DUEL_EFFECT_REVEAL &&
                     !self->revealed) || (j == DUEL_EFFECT_TURN_COUNTER && !monster) ||
                     (j == DUEL_EFFECT_SUMMON && self->created) || j == DUEL_EFFECT_FUSION ||
                     j == DUEL_EFFECT_EXODIA || j == DUEL_EFFECT_DESTINY_BOARD ||
@@ -829,7 +839,8 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
                 self->visible[slot] = 0;
             } else if (j == DUEL_EFFECT_DECK_SHUFFLE && self->step == 2 && zone == DECK) {
                 self->visible[slot] = 0;
-            } else if (j == DUEL_EFFECT_MONSTER_SHUFFLE && self->hideMonsters && self->monsterPlayer == owner &&
+            } else if (j == DUEL_EFFECT_MONSTER_SHUFFLE && self->hideMonsters &&
+                    self->monsterPlayer == owner &&
                     (self->monsterMask & (1 << zone))) {
                 self->visible[slot] = 0;
             } else if (CardText_IsVisible() && Ov002_IsDialogVisible(&gOv002_Dialog)) {
@@ -867,7 +878,7 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
     self->cursor = selected;
     for (int owner = 0; owner < 2; owner++) {
         for (int i = 0; i <= 4; i++) {
-            Ov002BoardCard *c = Ov002_FetchBoardCardEntry(&board->entries, owner, i, 0);
+            Ov002BoardCard *boardCard = Ov002_FetchBoardCardEntry(&board->entries, owner, i, 0);
             Ov002Picture *item;
             int flags, j, alpha;
             void *handle;
@@ -876,15 +887,16 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
             handle = SUBGET(self, 3, slot);
             flags = 0;
             Ov002_GetDuelEffectPosition(self, owner, i, 0, &tmp);
-            if (c->active && c->location.faceUp) {
+            if (boardCard->active && boardCard->location.faceUp) {
                 flags |= 1;
                 if (self->mode == DUEL_EFFECT_BATTLE_DAMAGE) {
                     statResult = -1;
                 } else if (Script_GetSharedValue(1) & 2) {
                     statResult = -1;
                 } else {
-                    statResult = Ov002_MakeMiniMonsterPath(self, c->cardId,
-                            !c->location.battlePosition, owner == (gOv002_DuelInfo.player ^ 1),
+                    statResult = Ov002_MakeMiniMonsterPath(self, boardCard->cardId,
+                            !boardCard->location.battlePosition,
+                                    owner == (DUEL_INFO.localPlayer ^ 1),
                             item->path, owner, i);
                 }
                 if (statResult >= 0) {
@@ -896,10 +908,12 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
                     if (statResult & 256) {
                         flags |= (statResult & 255) == 0 ? 8192 : 16384;
                     }
-                    if (c->cardId == OBELISK_THE_TORMENTOR || c->cardId == SLIFER_THE_SKY_DRAGON ||
-                            c->cardId == THE_WINGED_DRAGON_OF_RA || (u32)(c->cardId -
+                    if (boardCard->cardId == OBELISK_THE_TORMENTOR ||
+                            boardCard->cardId == SLIFER_THE_SKY_DRAGON ||
+                            boardCard->cardId == THE_WINGED_DRAGON_OF_RA ||
+                                    (u32)(boardCard->cardId -
                             URIA_LORD_OF_SEARING_FLAMES) <= 2) {
-                        flags |= 32768;
+                        flags |= 1 << 15;
                     }
                 }
                 if (!(item->flags & 512)) {
@@ -936,9 +950,10 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
                         self->from.area == i) || (owner == self->to.player &&
                         i == self->to.area))) {
                     alpha = 0;
-                } else if (((Script_GetSharedValue(1) & 1) || self->unkC44) && self->unkC48 &&
+                } else if (((Script_GetSharedValue(1) & 1) || self->faceUpView) &&
+                        self->fadeOtherStatsOnDetailSide &&
                         owner == self->detail.player && i != self->detail.area &&
-                        self->detail.area <= 4) {
+                        self->detail.area <= LAST_MONSTER_SLOT) {
                     j = tmp.x - (camera.x >> 4);
                     if (j < 0) {
                         j = -j;
@@ -959,7 +974,7 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
     }
     {
         Detail *detail;
-        int v;
+        int detailId;
         void *handle;
         int flags, previousFlags;
         handle = SUBGET(self, 3, 10);
@@ -967,7 +982,8 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
         previousFlags = ScriptObject_GetValueThunk(handle, 1);
         j = self->mode;
         if ((j == DUEL_EFFECT_SUMMON && !self->showDetail) || j == DUEL_EFFECT_BATTLE_DESTRUCTION ||
-                j == DUEL_EFFECT_REMOVAL || j == DUEL_EFFECT_DESTRUCTION || self->hideCardTicks > 0 ||
+                j == DUEL_EFFECT_REMOVAL || j == DUEL_EFFECT_DESTRUCTION ||
+                        self->hideCardTicks > 0 ||
                 (j == DUEL_EFFECT_REVEAL && !self->revealed) || j == DUEL_EFFECT_EXODIA ||
                 j == DUEL_EFFECT_DESTINY_BOARD || j == DUEL_EFFECT_FINAL_COUNTDOWN ||
                 (self->detail.player == self->current[0].player &&
@@ -976,7 +992,7 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
                 self->detail.area == self->current[1].area) || (self->moveDelay > 0 &&
                 ((self->detail.player == self->from.player &&
                 self->detail.area == self->from.area) || (self->detail.player == self->to.player &&
-                self->detail.area == self->to.area))) || self->unkCF4) {
+                self->detail.area == self->to.area))) || self->hideDetail) {
             self->shownId = -1;
             self->pendingId = -1;
             self->detailFlags = 0;
@@ -985,9 +1001,9 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
         } else if (face) {
             j = card->cardId;
             detail = (Detail *)Ov002_GetCardViewInfo(self, j, 1, selected.player, selected.area);
-            v = detail->id;
+            detailId = detail->id;
             flags |= 1;
-            j = Card_IsToon(v);
+            j = Card_IsToon(detailId);
             if (j) {
                 flags |= 8192;
             }
@@ -1006,12 +1022,12 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
             if (previousFlags & 256) {
                 previousFlags &= ~256;
                 self->shownId = self->pendingId;
-            } else if (v != self->shownId) {
-                self->pendingId = v;
+            } else if (detailId != self->shownId) {
+                self->pendingId = detailId;
                 flags |= 256;
             } else if (ready && self->shownId == self->pendingId &&
                     detail->kind != Script_GetSharedValue(21)) {
-                self->pendingId = v;
+                self->pendingId = detailId;
                 flags |= 256;
             }
             if (!self->cursorDelay) {
@@ -1036,13 +1052,13 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
             }
             Script_SetSharedValue(1, Script_GetSharedValue(1) & ~1);
         }
-        if (self->unkD28) {
-            self->unkD28 = 0;
-            flags |= 16384;
+        if (self->signalSummon) {
+            self->signalSummon = 0;
+            flags |= 1 << 14;
         }
-        if (self->unkD34) {
-            self->unkD34 = 0;
-            flags |= 32768;
+        if (self->signalMaterial) {
+            self->signalMaterial = 0;
+            flags |= 1 << 15;
         }
         if (!self->cursorDelay) {
             SET(handle, 0, flags);
@@ -1082,22 +1098,22 @@ void Ov002_UpdateDuelEffects(Ov002Animation *self) {
         if (j > 40) {
             j = 40;
         }
-        Script_SetSharedValue(i == gOv002_DuelInfo.player ? 10 : 11, j);
+        Script_SetSharedValue(i == DUEL_INFO.localPlayer ? 10 : 11, j);
         j = counts->piles[0].count;
         if (j > 40) {
             j = 40;
         }
-        Script_SetSharedValue(i == gOv002_DuelInfo.player ? 12 : 13, j);
+        Script_SetSharedValue(i == DUEL_INFO.localPlayer ? 12 : 13, j);
         j = counts->piles[2].count;
         if (j > 40) {
             j = 40;
         }
-        Script_SetSharedValue(i == gOv002_DuelInfo.player ? 14 : 15, j);
+        Script_SetSharedValue(i == DUEL_INFO.localPlayer ? 14 : 15, j);
         j = counts->piles[3].count;
         if (j > 40) {
             j = 40;
         }
-        Script_SetSharedValue(i == gOv002_DuelInfo.player ? 16 : 17, j);
+        Script_SetSharedValue(i == DUEL_INFO.localPlayer ? 16 : 17, j);
     }
     self->tick++;
 }

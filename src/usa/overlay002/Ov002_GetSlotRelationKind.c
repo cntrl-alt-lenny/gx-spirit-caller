@@ -1,3 +1,4 @@
+#include "game/card_ids.h"
 #include "../game/ov002_duel.h"
 #include "game/ov002_core.h"
 
@@ -8,40 +9,40 @@ extern u32 Ov002_GetFieldSpellStatChanges(Ov002CardStats *card, int side, int in
 extern u32 Ov002_GetStatChangesFromSlots0To9(Ov002CardStats *stats, int sourcePlayer,
         int sourceSlot, int player, int slot);
 int Ov002_GetSlotRelationKind(Ov002CardStats *ctx, int side, int slot, int other, int index) {
-    int n = gOv002_Duel.players[side & 1].slots[slot].chain;
-    while (n) {
-        Ov002Node *p = &gOv002_Duel.nodes[n];
-        int b;
-        int pair = (p->pair & 0xffff);
-        int a = (u8)pair;
-        b = (u8)((u16)pair >> 8);
-        n = p->next;
-        switch(p->kind) {
+    int nodeIndex = gOv002_Duel.players[side & 1].slots[slot].chain;
+    while (nodeIndex) {
+        Ov002Node *node = &gOv002_Duel.nodes[nodeIndex];
+        int sourceSlot;
+        int pair = (node->pair & 0xffff);
+        int sourcePlayer = (u8)pair;
+        sourceSlot = (u8)((u16)pair >> 8);
+        nodeIndex = node->next;
+        switch(node->kind) {
         case 10: case 11: case 12: case 13:
-            if (other == a && index == b) return 1;
+            if (other == sourcePlayer && index == sourceSlot) return 1;
             break;
         case 6: case 7:
-            if (other == a && index == b) {
-                switch (Ov002_GetSlotCardId(a,b)) {
-                case 0x1280: case 0x128a: case 0x1743: return 4;
-                case 0xff9: return 5;
-                case 0x1a7c: if(p->unk2) return 5; break;
+            if (other == sourcePlayer && index == sourceSlot) {
+                switch (Ov002_GetSlotCardId(sourcePlayer,sourceSlot)) {
+                case 0x1280: case INVITATION_TO_A_DARK_SLEEP: case THE_UNHAPPY_GIRL: return 4;
+                case CASTLE_OF_DARK_ILLUSIONS: return 5;
+                case COMMON_SOUL: if(node->parameter) return 5; break;
                 }
-                if (Card_GetIcon(gOv002_Duel.players[a & 1].slots[b].card.id) == 4) return 2;
+                if (Card_GetIcon(gOv002_Duel.players[sourcePlayer & 1].slots[sourceSlot].card.id) == 4) return 2;
                 else return 6;
             }
             break;
         }
     }
     if (slot < 5 && gOv002_Duel.players[side & 1].slots[slot].active) {
-        u32 f = gOv002_Duel.players[other & 1].slots[index].flags;
-        u32 h = gOv002_Duel.players[other & 1].slots[index].active;
-        if ((h & ~((f >> 6)&1)) & ~(((f >> 1) | (f >> 2)) & 1)) {
+        u32 flags = gOv002_Duel.players[other & 1].slots[index].flags;
+        u32 faceUp = gOv002_Duel.players[other & 1].slots[index].active;
+        if ((faceUp & ~((flags >> 6)&1)) & ~(((flags >> 1) | (flags >> 2)) & 1)) {
             if (index == 10) {
                 if (Ov002_GetFieldSpellStatChanges(ctx,other,index,side,slot)) return 3;
             } else {
                 if (Ov002_GetStatChangesFromSlots0To9(ctx,other,index,side,slot)) return 5;
-                if (Ov002_IsCardActiveAt(other,index,0x1905)) {
+                if (Ov002_IsCardActiveAt(other,index,DARK_DREADROUTE)) {
                     if (side != other || slot != index) return 5;
                 }
             }

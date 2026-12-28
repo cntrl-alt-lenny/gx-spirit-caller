@@ -2,7 +2,7 @@
 
 extern int DwcAp_BuildScanList(int a0);
 extern signed char DwcAp_GetNthSeenChannelIndex(int k);
-extern int DwcAp_StartSearchRound(DwcApWork *g);
+extern int DwcAp_StartSearchRound(DwcApWork *work);
 
 int DwcAp_PrepareScanListOrRetry(DwcApWork *g) {
     if (g->channelMask != 0 && DwcAp_BuildScanList(2) != 0) {

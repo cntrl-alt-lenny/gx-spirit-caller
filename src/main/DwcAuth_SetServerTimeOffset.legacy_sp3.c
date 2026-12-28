@@ -1,3 +1,5 @@
+#include "game/auth_months.h"
+
 #include <nitro/types.h>
 #include <nitro/rtc.h>
 #include <runtime/stdio.h>
@@ -6,7 +8,6 @@
 
 extern int Runtime_GetStringLength(const char *s);
 extern char gDwcAuthSampleHttpDate[];
-extern const u8 *gDwcAuthMonthNames[];
 extern int gErrno;
 extern long long gDwcAuthServerTimeOffset;
 extern int gDwcAuthHasServerTimeOffset;

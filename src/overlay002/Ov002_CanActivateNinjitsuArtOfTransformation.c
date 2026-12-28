@@ -5,7 +5,7 @@
  * require Ov002_CanSpecialSummon(bit0), then report (cf17c[(bit0&1)] + 021ff2c8(self, bit0))
  * nonzero. */
 
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CanSpecialSummon(int player);
 extern int Ov002_CountHandExceptSource(Ov002Effect *effect, int player);
 extern char gOv002_Duel_DeckCount[];
 

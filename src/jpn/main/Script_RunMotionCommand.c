@@ -1,11 +1,12 @@
+#include "../game/motion_functions.h"
+
 #include "../game/script_objects.h"
 
 extern u32 Script_GetFrame(void);
-extern int Script_AllocMotionSlot(int val);
-extern int Script_WriteMotionData(int idx, int *src, int n);
+extern int Script_AllocMotionSlot(int startFrame);
+extern int Script_WriteMotionData(int slot, int *src, int count);
 struct ScriptMotionCommand;
-extern struct ScriptMotionCommand **Script_GetMotionData(int index, int *id);
-extern int (*gScriptMotionFunctions[])(int, int, ScriptMotion *, ScriptVec *, ScriptVec *);
+extern struct ScriptMotionCommand **Script_GetMotionData(int index, int *startFrame);
 
 enum { MOTION_COMMAND_WORDS = 3 };
 

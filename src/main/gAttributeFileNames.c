@@ -1,3 +1,5 @@
+#include "game/file_names.h"
+
 /* gAttributeFileNames: the names of the attributes, for file names (CardText_LoadAttributePicture). */
 extern char gCardFileNameGod[];    /* "god" */
 extern char gAttributeNameTrap[];    /* "trap" */

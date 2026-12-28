@@ -7,21 +7,21 @@ extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CountFaceUpCardsOf(int player, int id);
 extern int Ov002_CountFaceUpSlotMatches(int player, int cardId);
-extern int Ov002_CountSlotMatches(int self, int arg2);
+extern int Ov002_CountSlotMatches(int player, int cardId);
 extern int Ov002_CountMonsters(int player);
-extern int Ov002_CountFaceUpMonstersWhere(int player, int (*fn)(int));
+extern int Ov002_CountFaceUpMonstersWhere(int player, int (*test)(int cardId));
 extern int Ov002_CountMonstersWithFilters(int side, int x, int y);
-extern int Ov002_CountMonstersByFaceAndPosition(int side, unsigned short x, unsigned short y);
+extern int Ov002_CountMonstersByFaceAndPosition(int player, u16 faceUp, u16 battlePosition);
 extern int Ov002_CountSpellsAndTrapsWithFilters(int player, int countFaceUp, int countFaceDown,
         int includeFieldZone);
 extern int Ov002_CountSetSpellTraps(int player);
 extern int Ov002_CountInGraveByType(int player, int type);
-extern int Ov002_IsFieldSpell(int arg0);
+extern int Ov002_IsFieldSpell(int cardId);
 extern int Ov002_IsEquipCardAt(int player, int slot, int id);
-extern int Ov002_CountInGrave(int side, unsigned int id);
+extern int Ov002_CountInGrave(int side, u32 id);
 extern int Ov002_CountInHand(int player, int cardId);
 extern int Ov002_CountListableCards(int player, int card, int filter);
-extern int Ov002_HasFaceUpNonLightMonster(int player);
+extern s32 Ov002_HasFaceUpNonLightMonster(s32 player);
 extern int Ov002_AiCompareBoards(int player);
 extern int Ov002_AiHasCardInDeckHandGraveOrField(int player, int cardId);
 extern int Ov002_AiHasCardInHandOrField(int player, int cardId);
@@ -183,14 +183,14 @@ int Ov002_AiShouldKeepCard(int player, int priority, int id) {
         case CYBER_RAIDER: {
             int i;
             int other = 1 - player;
-            Ov002Slot *slot = &DUEL.players[other & 1].slots[5];
-            for (i = 5; i < 10; i++, slot++) {
+            Ov002Slot *slot = &DUEL.players[other & 1].slots[FIRST_BACK_ROW];
+            for (i = FIRST_BACK_ROW; i < FIELD_SLOT; i++, slot++) {
                 if (Ov002_IsEquipCardAt(other, i, slot->card.id) != 0) {
                     return 0;
                 }
             }
-            slot = &DUEL.players[player & 1].slots[5];
-            for (i = 5; i < 10; i++, slot++) {
+            slot = &DUEL.players[player & 1].slots[FIRST_BACK_ROW];
+            for (i = FIRST_BACK_ROW; i < FIELD_SLOT; i++, slot++) {
                 if (Ov002_IsEquipCardAt(player, i, slot->card.id) != 0) {
                     return 1;
                 }

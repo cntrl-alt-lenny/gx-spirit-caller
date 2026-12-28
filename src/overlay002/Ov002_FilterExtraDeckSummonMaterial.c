@@ -13,8 +13,8 @@ extern MaterialSelection gOv002_Chain;
 #define MATERIALS gOv002_Chain
 
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_IsSlotProhibited(int a, int b);
-extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_IsSlotProhibited(int player, int slot);
+extern int Ov002_CountFreeMonsterZones(int player);
 extern int Ov002_IsZoneUsable(int player, int slot);
 
 /* Selection filter: a card on the summoning player's field that is a wanted material. While

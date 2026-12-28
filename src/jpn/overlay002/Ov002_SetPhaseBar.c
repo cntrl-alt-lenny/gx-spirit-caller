@@ -1,11 +1,13 @@
+#include "../game/ov002_turn.h"
 #include "../game/ov002_buttons.h"
 #include <nitro/gx_load.h>
+
+enum { PHASE_TILE_BYTES = 0x400, PHASE_TILE_OFFSET = 0x2c00 };
 
 extern void *File_Load(const char *path, int alignment, int group);
 struct GraphicsFile;
 extern char *GraphicsFile_GetSpriteTiles(struct GraphicsFile *file);
 extern void Task_Invoke(void *block);
-extern char gOv002_DuelInfo[];
 extern char gOv002_PlayerPhaseBarPath[];
 extern char gOv002_OpponentPhaseBarPath[];
 
@@ -23,11 +25,11 @@ void Ov002_SetPhaseBar(Ov002PhaseBar *bar, int player, int phase) {
     if (phase == PHASE_BAR_NONE) {
         return;
     }
-    void *ptr = (bar->player == *(int *)(gOv002_DuelInfo + 4)) ? (void *)gOv002_PlayerPhaseBarPath :
-            (void *)gOv002_OpponentPhaseBarPath;
-    struct GraphicsFile *file = File_Load(ptr, 4, 0);
+    const char *path = bar->player == DUEL_INFO.localPlayer ?
+            gOv002_PlayerPhaseBarPath : gOv002_OpponentPhaseBarPath;
+    struct GraphicsFile *file = File_Load(path, 4, 0);
     char *base = GraphicsFile_GetSpriteTiles(file);
 
-    GXS_LoadOBJ(base + phase * 0x400, 0x2c00, 0x400);
+    GXS_LoadOBJ(base + phase * PHASE_TILE_BYTES, PHASE_TILE_OFFSET, PHASE_TILE_BYTES);
     Task_Invoke(file);
 }

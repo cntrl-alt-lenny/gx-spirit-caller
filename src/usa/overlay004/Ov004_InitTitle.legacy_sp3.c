@@ -1,6 +1,6 @@
 #include "ov004_wifi.h"
 
-extern const char gOv004_PathJbBgHlNcg[];
+extern char gOv004_PathJbBgHlNcg[];
 
 void Ov004_InitTitle(void) {
     gOv004_Title = Ov004_AllocMemory(TITLE_SIZE, 4);

@@ -1,6 +1,6 @@
 struct Ov002BoardView;
 #include "../game/background_load.h"
-#include "game/ov002_status.h"
+#include "../game/ov002_status.h"
 #include <nitro/os_format.h>
 
 enum { SUB_SPRITES = 9 };           /* LAYER_DB_OBJ of scene2d.h */

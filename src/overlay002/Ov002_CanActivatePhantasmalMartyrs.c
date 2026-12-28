@@ -4,9 +4,9 @@
 typedef unsigned short u16;
 
 extern int Ov002_CanActivateWithHandSendCost(Ov002Effect *effect);
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CanSpecialSummon(int player);
 extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
-extern int Ov002_CountFreeMonsterZones(int a);
+extern int Ov002_CountFreeMonsterZones(int player);
 extern int Ov002_CountFaceUpCardsOf(int player, int id);
 
 int Ov002_CanActivatePhantasmalMartyrs(Ov002Effect *s)

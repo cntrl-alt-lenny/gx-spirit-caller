@@ -1,0 +1,3 @@
+unsigned short gWideNanLowerText[4] = {
+    0x006e, 0x0061, 0x006e, 0x0000,
+};

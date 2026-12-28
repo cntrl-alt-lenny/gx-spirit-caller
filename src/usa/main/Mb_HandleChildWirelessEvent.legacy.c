@@ -1,5 +1,3 @@
-/* Mb_HandleChildWirelessEvent: a child's callback of the wireless library. Starts the next command
- * and tells MbLink.eventCallback. */
 #include "../game/download_play.h"
 #include <nitro/mi.h>
 #include <nitro/os_cache.h>
@@ -25,7 +23,7 @@ static inline void StoreParent(MbLink *link, WmScanEvent *event) {
             return;
         }
     }
-    if (i < 16) {
+    if (i < (int)(sizeof(link->records) / sizeof(link->records[0]))) {
         link->parentCount = i + 1;
         MIi_CpuCopy16(event, &records[i].event, sizeof(WmScanEvent));
         DC_InvalidateRange(&link->records[i], sizeof(link->scanBuffer));
@@ -45,8 +43,8 @@ void Mb_HandleChildWirelessEvent(WmEvent *event) {
         }
         link->eventCallback(MB_EVENT_READY, event);
         Mb_ReportWirelessError(WM_COMMAND_SET_LIFE_TIME,
-            WM_SetLifeTime((int)Mb_HandleChildWirelessEvent, gMbLifeTimeParam1, gMbLifeTimeParam2,
-                data_0210260c, gMbWmLifeTimeLastArg));
+            WM_SetLifeTime((int)Mb_HandleChildWirelessEvent, gMbLifeTimeParam1[0], gMbLifeTimeParam2[0],
+                data_0210260c[0], gMbWmLifeTimeLastArg[0]));
         break;
     case WM_COMMAND_SET_LIFE_TIME:
         if (event->head.error != 0) {

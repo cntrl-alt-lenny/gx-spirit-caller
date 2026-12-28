@@ -3,7 +3,7 @@
 #include "../game/datagrams.h"
 
 extern void *Gt2_AllocConnection(void);
-extern int Gt2_AllocateBuffer(char *s, int param1);
+extern int Gt2_AllocateBuffer(char *storage, int size);
 
 /* Creates a connection and enters it in the socket's table. Returns GT2_... */
 int Gt2_CreateConnection(Gt2Socket *socket, Gt2Connection **out, int address, unsigned short port) {

@@ -1,25 +1,15 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "../game/ov002_summon.h"
 
-typedef struct Ov002Obj {
-    u16 f0;
-    u16 flag : 1;
-    u16 pad : 5;
-    u16 kind : 6;
-    u16 rest : 4;
-    u32 pad4[4];
-    u32 w14_lo : 9;
-    u32 w14_bit : 1;
-} Ov002Obj;
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect,
+        Ov002Effect *unusedContext);
 
-struct Ov002Effect;
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(struct Ov002Effect *effect, struct Ov002Effect *unusedContext);
-
-int Ov002_CanActivateOnOpposingSummonWithSpace(Ov002Obj *self, struct Ov002Effect *a) {
-    if ((u16)(self->kind + 0xfffa) <= 1) {
-        if (self->w14_bit == self->flag)
+int Ov002_CanActivateOnOpposingSummonWithSpace(Ov002Effect *effect, Ov002Effect *previous) {
+    /* The halfword wraps to zero for a Normal Summon and one for a Flip Summon. */
+    if ((u16)(effect->event + (0x10000 - EVENT_NORMAL_SUMMON)) <= 1) {
+        if (effect->eventPlayer == effect->player) {
             return 0;
-        return Ov002_CanActivateSpecialSummonWithFreeZone((struct Ov002Effect *)self, a);
+        }
+        return Ov002_CanActivateSpecialSummonWithFreeZone(effect, previous);
     }
     return 0;
 }

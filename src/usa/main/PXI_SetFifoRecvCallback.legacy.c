@@ -1,6 +1,6 @@
+#include "../game/pxi_callbacks.h"
 #include <nitro/os_irq.h>
 
-extern void (*gPxiFifoCallbacks[])(int, unsigned int, int);
 
 void PXI_SetFifoRecvCallback(int slot, void (*value)(int, unsigned int, int)) {
 

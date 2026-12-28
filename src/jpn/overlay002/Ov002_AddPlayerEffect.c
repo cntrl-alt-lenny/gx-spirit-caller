@@ -1,9 +1,9 @@
 #include "game/ov002_areas.h"
 
-
 /* The u16 parameters in the definition add narrowing instructions here. */
-extern void Ov002_QueueAddSlotEffect(int player, int slot, int effect, int kind, int value);
+extern void Ov002_QueueAddSlotEffect(int player, int slot, int effectKey, int kindAndParameter,
+        int value);
 
-void Ov002_AddPlayerEffect(int player, int a, int b, int c) {
-    Ov002_QueueAddSlotEffect(player, PLAYER_EFFECTS, a, b, c);
+void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value) {
+    Ov002_QueueAddSlotEffect(player, PLAYER_EFFECTS, effectKey, kindAndParameter, value);
 }

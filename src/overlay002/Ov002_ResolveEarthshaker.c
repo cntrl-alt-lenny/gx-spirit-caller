@@ -4,7 +4,7 @@ extern char *Card_GetAttributeName(int attribute);
 extern void Ov002_ShowOpponentSelection(int player, int selection);
 extern int Ov002_SlotHasAttribute(int player, int slot, int attribute);
 extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
-extern void Ov002_RequestAttribute(int player, int effectId, int low, int high);
+extern void Ov002_RequestAttribute(int player, int effectId, int count, int allowedAttributes);
 
 /* The player and then the opponent answer an attribute request. Destruction is requested for all
  * face-up monsters of the final attribute. */

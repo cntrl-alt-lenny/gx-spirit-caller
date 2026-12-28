@@ -1,22 +1,21 @@
 /* gBattleCutInScript: the script that Ov002_UpdateBattleDamageEffect keeps as `cutIn`. */
-#include "game/script_player.h"
+#include "game/script_lists.h"
+#include "game/script_objects.h"
 
-extern char gBattleCutInModelCommands0[];
-extern char gBattleCutInModelCommands1[];
-extern char gBattleCutInModelCommands2[];
-extern char gBattleCutInModelCommands3[];
+extern unsigned int gBattleCutInModelCommands0[];
+extern unsigned int gBattleCutInModelCommands1[];
+extern unsigned int gBattleCutInModelCommands2[];
+extern unsigned int gBattleCutInModelCommands3[];
 
-struct {
-    unsigned int begin;
-    ScriptPart parts[4];
-    unsigned int end;
-} gBattleCutInScript = {
-    SCRIPT_BEGIN,
+ScriptList4 gBattleCutInScript = {
     {
-        { gBattleCutInModelCommands0, 3 },
-        { gBattleCutInModelCommands1, 3 },
-        { gBattleCutInModelCommands2, 3 },
-        { gBattleCutInModelCommands3, 3 },
+        SCRIPT_BEGIN,
+        {
+            { gBattleCutInModelCommands0, OBJECT_3D },
+            { gBattleCutInModelCommands1, OBJECT_3D },
+            { gBattleCutInModelCommands2, OBJECT_3D },
+            { gBattleCutInModelCommands3, OBJECT_3D },
+        },
+        SCRIPT_END,
     },
-    SCRIPT_END,
 };

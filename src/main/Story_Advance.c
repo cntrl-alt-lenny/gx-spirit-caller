@@ -2,9 +2,8 @@
 
 extern u32 Story_GetChapterPartLimit(int idx);      /* last part of this chapter */
 
-/* Moves the story on, when a script of it is loaded. While more than two steps of the part are
- * left it takes one off. Otherwise partStep goes back to 1 and, only if unk928 is 0, the story goes
- * the given number of parts forward, or to the next chapter. */
+/* Count down the scripts in this part. At the last step, holdPart keeps the current part
+ * even when the requested advance would start a new chapter. */
 void Story_Advance(u32 parts) {
     SavedSystem *system = SAVED_SYSTEM();
     u32 limit = Story_GetChapterPartLimit(system->chapter);
@@ -13,7 +12,7 @@ void Story_Advance(u32 parts) {
         system->partStep = system->partStep - 1;
     } else {
         system->partStep = 1;
-        if (system->unk928 == 0) {
+        if (system->holdPart == 0) {
             u32 next = system->part + parts;
 
             if (next <= limit) {
@@ -24,5 +23,5 @@ void Story_Advance(u32 parts) {
             }
         }
     }
-    system->unk8d8 = 1;
+    system->chapterEnabled = 1;
 }

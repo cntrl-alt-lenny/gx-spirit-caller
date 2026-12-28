@@ -54,8 +54,9 @@ typedef struct SavedSystem {
     };
     union {
         u32 flags8d8;
+        struct { u32 unk8d8 : 1, : 31; };
         struct {
-            u32 unk8d8 : 1, : 31;   /* the chapter handlers do nothing while it is 0 */
+            u32 chapterEnabled : 1, : 31;
         };
     };
     u32 storyDay;                   /* 0x8dc: set by SysWork_MarkStoryDay; events wait from it */
@@ -95,10 +96,11 @@ typedef struct SavedSystem {
     u32 part;
     /* 0x924: counts down the scripts of a part. 1 until the chapter's handler sets a higher
      * number. Story_StartChapterScript calls Story_Advance as it loads a script: that takes one
-     * off, or from 2 or 1 sets 1 and, if unk928 is 0, goes to the next part. */
+     * off, or from 2 or 1 sets 1 and advances unless holdPart is set. */
     u32 partStep;
-    int unk928;
+    union { int unk928, holdPart; };
 } SavedSystem;                      /* 0x92c bytes, at gSave + 0xc */
+extern SavedSystem gSave_System;
 
 enum { SHIP_POINTS_DUE = 15 };
 

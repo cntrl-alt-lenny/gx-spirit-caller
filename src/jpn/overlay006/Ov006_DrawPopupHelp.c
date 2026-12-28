@@ -1,6 +1,6 @@
 #include "../game/ov006_core.h"
 
-extern const char gOv006_FormatText[];          /* %s */
+extern char gOv006_FormatText[];          /* %s */
 extern const char gOv006_NewLineText[];         /* a new line */
 
 #define TEXT_MENU_FIRST 0x3ea                   /* "Detail", and more for the menus about a card */

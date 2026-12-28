@@ -1,3 +1,5 @@
+#include "game/data_strings.h"
+
 /* gSaveHeaderMagic (12 bytes, 4-aligned): string constant.
  * "YuGiOhSS" (8 chars + NUL, zero-padded to 12 bytes (automatic from array
  * size > literal length)).

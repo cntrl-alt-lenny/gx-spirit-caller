@@ -1,7 +1,7 @@
 #include "../game/ov002_duel.h"
 #include "../game/ov002_effect.h"
 
-extern int Ov002_GetSlotSpellCounterCount(int a, int b);
+extern int Ov002_GetSlotSpellCounterCount(int player, int slot);
 extern int Ov002_SlotHasCurrentTurnEffect(int player, int slot, int effectId);
 extern int Ov002_CanActivateSendSelfToLevelUp(Ov002Effect *effect, Ov002Effect *unusedContext);
 

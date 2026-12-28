@@ -1,10 +1,10 @@
+#include "../game/model_callbacks.h"
+
 #include <nnsys/g3d_ge.h>
-#include "../game/library_objects.h"
 
 typedef long long s64;
 struct Matrix { int v[14]; };
 struct Command { int cmd; int mode; struct Matrix m; int zero; int scale; int type; };
-extern void (*gG3dTextureMatrixFuncs2[8])(int *matrix, G3dMatResult *result);
 void G3d_SendTextureMatrix2(G3dMatResult *result)
 {
     struct Command c;

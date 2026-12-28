@@ -2,15 +2,10 @@
 #define GAME_SAVE_IO_H_
 
 #include "scene2d.h"
+#include "save_labels.h"
+#include "puzzle_path.h"
 
-/* Save_CheckBackup defines the first four words separately, followed by the save.
- * The sequence number increases once per save. Two consecutive slots get the same data. */
-typedef struct {
-    int sleepDisabled, error, damaged, slot;
-    Save data;
-} SaveState;
-extern SaveState gSaveState;
-
+/* The sequence number increases once per save. Two consecutive slots get the same data. */
 typedef struct {
     u32 magic, sequence, length, checksum;
 } SaveBlock;
@@ -19,22 +14,7 @@ enum { SAVE_SLOTS = 8, SAVE_RECIPES = 50 };
 #define SAVE_BYTES 0x1b0c
 #define SAVE_ADDRESS(slot) (0x20000 + (slot) * 0x4000)
 
-/* Save_Read and Save_Write load the counter relative to the lastMet word.
- * The following two words belong to gPuzzleTreeFile. */
-typedef struct {
-    const char *path;
-    u32 saveCount;
-} PuzzleTreePath;
-extern PuzzleTreePath gPuzzleTreeFile;
-typedef struct {
-    u32 lastMet;
-    PuzzleTreePath puzzle;
-    const char *tutorial;
-} SaveGlobals;
-/* This view spans three adjacent symbols, starting with the four-byte lastMet
- * scalar. An unsized array keeps the original base load in both save routines. */
-extern SaveGlobals data_020c3f48[];
-#define SAVE_GLOBALS data_020c3f48[0]
+/* Save_Read and Save_Write reach the save count through the preceding lastMet word. */
 #define SAVE_SEQUENCE SAVE_GLOBALS.puzzle.saveCount
 
 extern int Save_GetConsoleLanguage(void);

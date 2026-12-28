@@ -1,3 +1,5 @@
+#include "game/float_constants.h"
+
 /*
  * ====================================================
  * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
@@ -25,7 +27,6 @@ extern double _f2d(float);
 extern double gPowLog2High[2]; /* dp_h */
 extern double gPowBreakpoints[2]; /* bp */
 extern double gPowLog2BaseLow[2]; /* dp_l */
-extern float gFloatNanBits;
 extern int gErrno;
 #define A(a,b) _dadd((a),(b))
 #define S(a,b) _dsub((a),(b))
@@ -75,7 +76,7 @@ double __ieee754_pow(double x, double y) {
    return z;
   }
  }
- if((((hx>>31)+1)|yisint)==0) { gErrno=33; return _f2d(gFloatNanBits); }
+ if((((hx>>31)+1)|yisint)==0) { gErrno=33; return _f2d(gFloatNanBits.value); }
 
  if(iy>0x41e00000) {
   if(iy>0x43f00000) {

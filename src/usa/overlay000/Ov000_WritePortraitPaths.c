@@ -3,6 +3,9 @@
 
 #include "../game/ov000_story.h"
 
+char gOv000_SuffixE[4] = "e";
+char gOv000_SuffixJ[4] = "j";
+
 void Ov000_WritePortraitPaths(int person, char **paths) {
     PortraitFormats formats = gOv000_PortraitFormats;
     int i;

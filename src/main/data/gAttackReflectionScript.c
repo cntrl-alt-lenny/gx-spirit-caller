@@ -1,16 +1,14 @@
 /* gAttackReflectionScript: the script of the reflection (Ov007_UpdateAttack). */
-#include "game/script_player.h"
+#include "game/script_lists.h"
+#include "game/script_jumps.h"
+#include "game/script_objects.h"
 
-extern char gAttackReflectionModelCommands[];
-
-struct {
-    unsigned int begin;
-    ScriptPart parts[1];
-    unsigned int end;
-} gAttackReflectionScript = {
-    SCRIPT_BEGIN,
+ScriptList1 gAttackReflectionScript = {
     {
-        { gAttackReflectionModelCommands, 3 },
+        SCRIPT_BEGIN,
+        {
+            { gAttackReflectionModelCommands, OBJECT_3D },
+        },
+        SCRIPT_END,
     },
-    SCRIPT_END,
 };

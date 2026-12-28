@@ -105,6 +105,15 @@ typedef struct DwcApContext {
     unsigned char selectedKind;     /* 0x17: from DwcAp_StoreSelectedKind */
 } DwcApContext;                     /* 0x18 bytes */
 
+/* Kinds 0 to 5 select a saved SSID or its alternate. */
+enum {
+    DWC_AP_USB = 6,
+    DWC_AP_SHAP,
+    DWC_AP_FREE_SPOT,
+    DWC_AP_WAYPORT,
+    DWC_AP_WFC
+};
+
 /* A network to try: 9 of them in DwcApWork. */
 typedef struct {
     union {
@@ -180,6 +189,7 @@ typedef struct DwcApSocketSettings {
     int unk4c;                      /* 0x4c: 4 in gDwcApSocketSettingsDefaults */
     int unk50[2];
 } DwcApSocketSettings;              /* 0x58 bytes */
+extern const DwcApSocketSettings gDwcApSocketSettingsDefaults;
 
 /* ---- Errors, for Dwc_SetError with a detail number ---- */
 enum {
@@ -559,8 +569,8 @@ extern void *DwcMatch_GetWork(void);
 extern int Dwc_HasError(void);
 extern void Dwc_SetError(int error, int detail);
 extern void Dwc_SetSessionState(int state);
-extern void *Dwc_AllocateMemory(int block, int size);
-extern void Dwc_FreeMemory(int block, void *p, int size);
+extern void *Dwc_AllocateMemory(int allocationKind, int size);
+extern void Dwc_FreeMemory(int allocationKind, void *memory, int size);
 extern void func_02094688(const void *src, void *dst, unsigned int size);   /* copies memory */
 extern int Runtime_GetStringLength(const char *text);                                 /* length of a text */
 

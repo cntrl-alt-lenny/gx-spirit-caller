@@ -2,7 +2,7 @@
 
 #include "game/socket_address.h"
 
-extern int Gs_OpenSocket(int a, int b, int c);
+extern int Gs_OpenSocket(int family, int type, int protocol);
 extern int Gs_SetSocketBlocking(int self, int flag);
 extern void Gpi_EnlargeSocketBuffers(int fd);
 extern int Gs_ConnectSocket(int sock, SocketAddress *addr, unsigned char len);

@@ -12,13 +12,14 @@ extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_SlotHasEffectKind(int player, int slot, int effectId, int kind);
 extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
 extern void Ov002_QueueCommand(u16 command, u16 first, u16 second, u16 third);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, u16 effect, int kind, u16 value);
+extern void Ov002_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kindAndParameter,
+        u16 value);
 extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
 extern void Ov002_QueueFlipCard(int player, int index, int checkFlip, int card, int extra);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
 extern void Ov002_QueueShowCardEffect(int player, int cardId);
 extern void Ov002_QueueSendCardId(int player, int cardId);
-extern void Ov002_AddPlayerEffect(int player, int effect, int first, int second);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern void Ov002_QueueSetDuelFlag(int bit, int val);
 extern void Ov002_QueueSetPlayerFlag(int player, int bit, int enabled);
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);

@@ -1,8 +1,8 @@
 #include "game/ov002_effect.h"
 
 extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_GetSlotAttack(int a, int b);
-extern int Ov002_GetSlotDefense(int a, int b);
+extern int Ov002_GetSlotAttack(int player, int slot);
+extern int Ov002_GetSlotDefense(int player, int slot);
 
 int Ov002_FindExtremeMonsterStat(Ov002Effect *p, unsigned short *out) {
     int j, i;

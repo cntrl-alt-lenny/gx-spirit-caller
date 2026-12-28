@@ -1,3 +1,3 @@
-#include <nitro/gx_oam.h>
+#include "../../game/sprite_list.h"
 
-GXOamAttr gSpriteListOamBuffer[33];
+Sprite gSpriteListOamBuffer[33];

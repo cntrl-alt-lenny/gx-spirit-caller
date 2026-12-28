@@ -18,17 +18,17 @@ int Save_Read(void) {
         lock = OS_GetLockID();
         if (lock != -3) {
             Cartridge_LockBackup((u16)lock);
-            for (i = 0; i < SAVE_SLOTS && gSaveState.error == 0; i++) {
-                slot = (gSaveState.slot - i + SAVE_SLOTS) % SAVE_SLOTS;
+            for (i = 0; i < SAVE_SLOTS && SAVE_STATE.error == 0; i++) {
+                slot = (SAVE_STATE.slot - i + SAVE_SLOTS) % SAVE_SLOTS;
                 address = SAVE_ADDRESS(slot);
-                gSaveState.error |= readSaveData(address, &header, sizeof(header)) == 0;
-                if (gSaveState.error == 0 && header.magic == SAVE_MAGIC) {
+                SAVE_STATE.error |= readSaveData(address, &header, sizeof(header)) == 0;
+                if (SAVE_STATE.error == 0 && header.magic == SAVE_MAGIC) {
                     valid = 1;
                     if (header.length > SAVE_BYTES) {
                         valid = 0;
                     } else {
                         buffer = Task_PostLocked(header.length, 4, 0);
-                        gSaveState.error |= readSaveData(address + sizeof(header), buffer,
+                        SAVE_STATE.error |= readSaveData(address + sizeof(header), buffer,
                             header.length) == 0;
                         if (header.length == SAVE_BYTES) {
                             if (header.checksum != Save_GetChecksum(buffer, header.length)) {
@@ -46,10 +46,10 @@ int Save_Read(void) {
                         }
                         Task_InvokeLocked(buffer);
                     }
-                    if (gSaveState.error == 0 && valid) {
+                    if (SAVE_STATE.error == 0 && valid) {
                         u32 sequence = header.sequence;
 
-                        gSaveState.slot = slot;
+                        SAVE_STATE.slot = slot;
                         SAVE_SEQUENCE = sequence;
                         success = 1;
                         break;
@@ -67,9 +67,9 @@ int Save_Read(void) {
         ErrorScreen_HaltOnRead();
     }
     if (!success) {
-        gSaveState.slot = -1;
+        SAVE_STATE.slot = -1;
         Save_DeleteAll();
         return 1;
     }
-    return gSaveState.error == 0;
+    return SAVE_STATE.error == 0;
 }

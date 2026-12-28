@@ -1,9 +1,9 @@
 #include "game/ov002_effect_steps.h"
 
 extern void Ov002_AddToDuelRecord(int id, int amount);
-extern int Ov002_FindFreeMonsterZone(int arg0);
+extern int Ov002_FindFreeMonsterZone(int player);
 extern int Ov002_FindFreeSpellZone(int self);
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CanSpecialSummon(int player);
 extern void Ov002_QueueLinkSlots(int player, u16 source, u16 target, int kind);
 extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 extern int Ov002_MoveSlotByEffect(Ov002Effect *effect, int player, int slot, int otherPlayer,
@@ -39,7 +39,8 @@ int Ov002_ResolveUnionEquipOrSummon(Ov002Effect *effect, Ov002Effect *unusedPrev
             EFFECTS.targetIndex = Ov002_FindFreeMonsterZone(side);
             if (Ov002_CanSpecialSummon(effect->player)) {
                 if (EFFECTS.targetIndex >= 0) {
-                    Ov002_StartSpecialSummon(effect->player, &SLOT(effect->player, effect->slot).card, 1,
+                    Ov002_StartSpecialSummon(effect->player, &SLOT(effect->player,
+                            effect->slot).card, 1,
                             0, 0);
                 } else {
                     Ov002_DestroySlotByCardId(effect->player, effect->slot, 0, 0);

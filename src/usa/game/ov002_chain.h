@@ -49,7 +49,10 @@ typedef struct {
     int choiceState;
     int handlerState;
     int recheckingSlot;             /* 0x5c0 */
-    char pad5c4[8];
+    union {
+        char pad5c4[8];
+        struct { int ignoreSpellTrapImmunity, blockSpecialSummon; };
+    };
     int eventDepth;                 /* 0x5cc: nested groups collect events together */
     int eventGroup;
     u32 eventCount;

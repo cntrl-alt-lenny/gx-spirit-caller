@@ -5,7 +5,7 @@ extern int Card_HasSameName(int first, int second);
 extern int Card_IsToken(int id);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_IsZoneUsable(int player, int slot);
-extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_GetSlotAttack(int player, int slot);
 
 void Ov002_UpdateFieldRecords(void) {
     int cards[MONSTER_SLOTS];

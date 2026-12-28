@@ -1,6 +1,7 @@
 #include "ov004_wifi.h"
 
-void Ov004_SetWepKey(const u8 *key) {
+void Ov004_SetWepKey(const void *text) {
+    const u8 *key = text;
     u8 *dst;
     int i;
     int length;

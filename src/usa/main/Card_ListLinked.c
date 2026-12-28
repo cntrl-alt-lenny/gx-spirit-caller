@@ -1,10 +1,9 @@
+#include "../game/card_tests.h"
 #include "../game/card_data.h"
 
 /* A link names either another card or a test for a group of cards.
  * With no output buffer, stop at the first card the player has obtained. */
-typedef int (*CardTest)(int cardId);
-enum { LINK_COUNT = 412, TEST_COUNT = 35 };
-extern const CardTest gCardLinkGroupTests[TEST_COUNT];
+enum { LINK_COUNT = 412 };
 
 int Card_ListLinked(int cardId, unsigned short *out) {
     int row;

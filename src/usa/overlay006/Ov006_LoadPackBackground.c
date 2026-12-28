@@ -1,6 +1,6 @@
 #include "../game/ov006_core.h"
 
-extern const char gOv006_PathPackBackground[];  /* /trunk/detail_base02 */
+extern char gOv006_PathPackBackground[];  /* /trunk/detail_base02 */
 
 /* The picture behind the pack, on BG1 of the main engine. */
 int Ov006_LoadPackBackground(PackPage *page) {

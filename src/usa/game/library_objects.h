@@ -225,7 +225,7 @@ typedef struct {
     void *sendQueueTail;       /* 0x08 */
     unsigned char mutex[0x18]; /* 0x0c: an OSMutex */
     int sendResult;            /* 0x24: 0 is success */
-    void (*recvCallback)(void *, void *, void *, unsigned short); /* 0x28 */
+    void (*recvCallback)(void *, void *, unsigned char *, unsigned int); /* 0x28 */
 } WcmCpsifWork;
 
 /* ---- 2D ----------------------------------------------------------------------------------- */

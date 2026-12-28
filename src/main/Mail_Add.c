@@ -11,8 +11,7 @@ extern struct {
 extern int PlayerTitle_IsUnlocked(int title);
 extern u16 SysWork_GetDay(void);
 
-/* Puts a mail in the mailbox. Each ID can come once; the oldest mail is overwritten when the box is
- * full. The last ID that was still open brings a title. */
+/* Each mail ID can arrive once. A full mailbox replaces the oldest message. */
 void Mail_Add(int id, int value) {
     Save *save = &gSave;
     SavedMail *mail = &gSave.mail[data_0210693c.nextMail];
@@ -43,7 +42,7 @@ void Mail_Add(int id, int value) {
         return;
     }
     empty = 1;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < (int)(sizeof(save->openMail) / sizeof(save->openMail[0])); i++) {
         if (save->openMail[i] != 0) {
             empty = 0;
             break;

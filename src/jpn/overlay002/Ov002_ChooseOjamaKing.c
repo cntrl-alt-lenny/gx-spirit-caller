@@ -5,9 +5,9 @@ extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
 extern void Ov002_StartKind10SlotSelection(int player, int selectionCard, Ov002SlotTest filter);
 extern int Ov002_IsTargetPicked(void);
 extern void Ov002_QueueShowTargetZone(int player, int area);
-extern void Ov002_AppendEffectChoice(Ov002Effect *self, u16 val);
+extern void Ov002_AppendEffectChoice(Ov002Effect *effect, u16 value);
 
-/* Picks up to three free monster zones of the opponent. unk7 counts the zones picked so far: with
+/* Picks up to three free monster zones of the opponent. choiceCount counts the zones picked so far: with
  * at least one, declining ends the choice. */
 int Ov002_ChooseOjamaKing(Ov002Effect *effect) {
     int player, slot;
@@ -43,7 +43,7 @@ int Ov002_ChooseOjamaKing(Ov002Effect *effect) {
             EFFECTS.choiceState++;
             return 0;
         }
-        if (effect->unk7 != 0) {
+        if (effect->choiceCount != 0) {
             return 1;
         }
         EFFECTS.choiceState--;

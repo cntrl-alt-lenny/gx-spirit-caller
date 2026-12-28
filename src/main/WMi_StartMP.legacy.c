@@ -1,4 +1,3 @@
-/* WMi_StartMP: checks the state and the buffers, then sends the command. */
 #include "game/wireless_library.h"
 #include <nitro/mi.h>
 #include <nitro/os_cache.h>
@@ -14,6 +13,7 @@ typedef struct {
     WmMpOptions options;        /* 0x14 */
 } StartMpCommand;               /* 0x30 bytes */
 
+/* Each receive half and the send buffer must have a size divisible by 32. */
 int WMi_StartMP(WmCallback callback, void *receiveBuffer, int receiveSize, void *sendBuffer,
     unsigned short sendSize, const WmMpOptions *options) {
     WmStatus *status;
@@ -22,7 +22,7 @@ int WMi_StartMP(WmCallback callback, void *receiveBuffer, int receiveSize, void 
     status = ((WmWork *)WMi_GetSystemWork())->status;
 
     result = WMi_CheckStateEx(2, WM_STATE_PARENT, WM_STATE_CHILD);
-    if (result != 0) {
+    if (result != WM_ERRCODE_SUCCESS) {
         return result;
     }
 
@@ -72,5 +72,5 @@ int WMi_StartMP(WmCallback callback, void *receiveBuffer, int receiveSize, void 
         result = WMi_SendCommandDirect(&command, sizeof(command));
     }
 
-    return (result == 0) ? WM_ERRCODE_OPERATING : result;
+    return (result == WM_ERRCODE_SUCCESS) ? WM_ERRCODE_OPERATING : result;
 }

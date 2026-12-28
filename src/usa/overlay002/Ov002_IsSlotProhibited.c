@@ -1,6 +1,6 @@
 #include "../game/ov002_duel.h"
 
-extern int Ov002_IsUnaffectedBySpell(int a, int b, int c);
+extern int Ov002_IsUnaffectedBySpell(int player, int slot, int opposingEffect);
 extern int Ov002_SlotMatchesCardId(int a, int b, int c);
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 int Ov002_IsSlotProhibited(int a, int b) {

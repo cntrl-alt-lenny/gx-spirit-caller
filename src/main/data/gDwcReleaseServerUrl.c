@@ -1,3 +1,5 @@
+#include "game/network_text.h"
+
 /* gDwcReleaseServerUrl (32 bytes, 4-aligned): string constant.
  * "https://nas.nintendowifi.net/ac" (31 chars + NUL).
  * Reader(s): Dwc_SelectAuthServer (relocs.txt from:0x02045938 kind:load

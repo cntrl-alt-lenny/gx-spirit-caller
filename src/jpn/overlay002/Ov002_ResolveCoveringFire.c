@@ -3,9 +3,9 @@
 
 extern int Ov002_RunCanActivateTest(Ov002Effect *effect, Ov002Effect *context);
 extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_GetSlotAttack(int player, int slot);
 extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
-        u16 kind, u16 value);
+        u16 kindAndParameter, u16 value);
 
 /* Tries to add the ATK of the targeted monster to that of the attacked one. */
 int Ov002_ResolveCoveringFire(Ov002Effect *effect, Ov002Effect *context) {

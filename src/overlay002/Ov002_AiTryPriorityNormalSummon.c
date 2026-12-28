@@ -6,7 +6,7 @@ extern int Ov002_GetNormalSummonOrSetMask(int player, int copy);
 extern int Ov002_CountMonsters(int player);
 extern int Ov002_CountTributesForSummon(int player, int cardId, int checkNeededCard);
 extern int Ov002_CountSpellsAndTraps(int a);
-extern int Ov002_CountSlotMatches(int self, int arg2);
+extern int Ov002_CountSlotMatches(int player, int cardId);
 extern int Ov002_AiHasCardInHandOrField(int player, int cardId);
 extern int Ov002_CountTributableMonstersExcept(int self, int excludeKey);
 extern int Ov002_CountListableCards(int player, int card, int filter);

@@ -1,3 +1,5 @@
+#include "game/network_text.h"
+
 /* gGsServerRowKeyFormat (8 bytes, 4-aligned): OS_SPrintf-style format string.
  * "%s%d" (4 chars + NUL, zero-padded to 8 bytes (automatic from array size
  * > literal length)).

@@ -1,8 +1,4 @@
 #include "../game/ov002_fusion_effect.h"
-extern int Card_AllowsFusionSummon(int);
-extern int Card_AllowsFusionSubstitute(int a0);
-extern void Ov002_LoadFusionRequirements(void);
-extern int Ov002_MatchFusionMaterialCard(int cardId, int use);
 
 extern int Card_AllowsFusionSummon(int fusionId);
 extern int Card_AllowsFusionSubstitute(int fusionId);

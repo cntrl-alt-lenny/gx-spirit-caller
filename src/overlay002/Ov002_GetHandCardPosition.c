@@ -3,7 +3,7 @@
 struct Point { int x, y; };
 struct Flags { unsigned int pad; unsigned int low:3; unsigned int offset:2; unsigned int rest:27; };
 extern int gOv002_DuelInfo[];
-extern int gOv002_HandScrolledBaseX[];
+extern const int gOv002_HandScrolledBaseX[];
 extern int gOv002_HandCardY[];
 extern struct Flags gSave;
 

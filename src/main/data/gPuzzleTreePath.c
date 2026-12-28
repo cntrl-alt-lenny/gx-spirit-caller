@@ -1,3 +1,5 @@
+#include "game/data_strings.h"
+
 /* gPuzzleTreePath (28 bytes, 4-aligned): string constant.
  * "/DataRoom/puzzletree.bin" (24 chars + NUL, zero-padded to 28 bytes
  * (automatic from array size > literal length)).

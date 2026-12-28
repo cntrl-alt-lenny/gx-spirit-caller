@@ -1,4 +1,4 @@
-#include "game/sound_ramp.h"
+#include "../game/sound_ramp.h"
 
 int Sound_StepLinearRamp(SoundRamp *a) {
     int cur = a->current;

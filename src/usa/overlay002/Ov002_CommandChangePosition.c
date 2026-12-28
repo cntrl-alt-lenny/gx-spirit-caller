@@ -1,14 +1,14 @@
 #include "../game/ov002_command.h"
 #include "game/card_ids.h"
 
-extern unsigned char gOv002_DuelInfo[];
+#include "../game/ov002_turn.h"
+#include "../game/ov002_prompt.h"
 
 extern void Ov002_AddToDuelRecord(int id, int amount);
 extern void Ov002_RemoveLinksBySource(int index, u16 source, int removeAll);
 extern void Ov002_ClearFaceDownEffects(int player, int slot);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern void Ov002_WriteSlotFlag(int player, int slot, int bit, int enabled);
-extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
 extern int Ov002_IsScreenCommandBusy(int screen);
 
 void Ov002_CommandChangePosition(void) {
@@ -41,7 +41,7 @@ void Ov002_CommandChangePosition(void) {
             int faceUp = toggleFace ^ entry->faceUp;
             int battlePosition = 1 - entry->battlePosition;
             int flag = (noSource == 0 && toggleFace != 0) ? 1 : 0;
-            Ov002_StartScreenCommand(0x1a,
+            Ov002_StartScreenCommand(SCREEN_CHANGE_POSITION,
                     (u16)((player & 1) | ((slot & 31) << 1) | ((faceUp & 1) << 14) |
                             ((battlePosition & 1) << 15)),
                     flag, 0);
@@ -49,14 +49,14 @@ void Ov002_CommandChangePosition(void) {
         (COMMAND_QUEUE.step)++;
         break;
     case 2:
-        if (Ov002_IsScreenCommandBusy(0x1a) != 0) {
+        if (Ov002_IsScreenCommandBusy(SCREEN_CHANGE_POSITION) != 0) {
             return;
         }
         entry->battlePosition = !entry->battlePosition;
         entry->faceUp = toggleFace ^ entry->faceUp;
         if (entry->faceUp == 0 && toggleFace != 0) {
             Ov002_ClearFaceDownEffects(player, slot);
-            if (player == *(int *)(gOv002_DuelInfo + 4)) {
+            if (player == DUEL_INFO.localPlayer) {
                 Ov002_AddToDuelRecord(0x1c, 1);
             }
         }
@@ -76,7 +76,7 @@ void Ov002_CommandChangePosition(void) {
             Ov002_WriteSlotFlag(player, slot, 0x13, entry->faceUp);
             SLOT(player, slot).flags |= 0x100;
         }
-        Ov002_StartScreenCommand(0x24, 0, 0, 0);
+        Ov002_StartScreenCommand(SCREEN_INVALIDATE_CARD_INFO, 0, 0, 0);
         COMMAND_QUEUE.active = 0;
         break;
     }

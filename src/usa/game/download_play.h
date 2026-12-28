@@ -8,6 +8,8 @@
 #ifndef GAME_DOWNLOAD_PLAY_H_
 #define GAME_DOWNLOAD_PLAY_H_
 
+#include "../game/download_values.h"
+
 #include "../game/wireless_library.h"
 
 #define MB_GAME_COUNT 16
@@ -482,12 +484,6 @@ extern unsigned int gMbWirelessBuffer;      /* the wireless library's memory */
 extern WmScanParameter gMbScanParam;
 extern MbPieces *gMbParentPieceBuffer;
 extern MbPieceSizes gMbPieceSizes;
-
-/* Numbers for WM_SetLifeTime. */
-extern unsigned short data_0210260c;
-extern unsigned short gMbLifeTimeParam2;
-extern unsigned short gMbWmLifeTimeLastArg;
-extern unsigned short gMbLifeTimeParam1;
 
 /* For the program. `child` is 1 to 15. */
 int Mb_InitWork(void *memory, MbPlayer *owner, unsigned int gameGroup, unsigned int groupId,

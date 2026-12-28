@@ -1,3 +1,5 @@
+#include "game/rom_header.h"
+
 #include <nitro/os_irq.h>
 
 extern void DC_WaitWriteBufferEmpty(void);
@@ -11,14 +13,6 @@ extern void CARDi_OnReadCard(void);
 extern char File_ReadRomLocked[];
 
 #include "game/card_service.h"
-
-typedef struct {
-    char pad[0x60];
-    unsigned int w60;
-} Hw;
-
-extern Hw *gCardRomHeader;
-
 
 int CARDi_TryReadCardDma(CardRomReader *out) {
     CardService *const d = &gCartridgeState;

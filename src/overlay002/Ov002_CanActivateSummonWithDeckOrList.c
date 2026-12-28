@@ -1,7 +1,7 @@
 #include "game/ov002_effect_steps.h"
 
 extern char gOv002_Duel_DeckCount[];
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CanSpecialSummon(int player);
 
 int Ov002_CanActivateSummonWithDeckOrList(Ov002Effect *effect, Ov002Effect *unusedContext) {
     if (Ov002_CanSpecialSummon(effect->player) == 0) {

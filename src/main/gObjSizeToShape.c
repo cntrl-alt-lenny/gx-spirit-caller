@@ -1,3 +1,5 @@
+#include "game/display_tables.h"
+
 /* gObjSizeToShape -- 4x4 row/column-indexed int table (64 bytes).
  *
  * Sole consumer OBJSizeToShape.c: `gObjSizeToShape[p[1]][p[0]]`, a real

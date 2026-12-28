@@ -5,7 +5,7 @@ extern int Dwc_FindFreeConnectionSlot(void);                    /* a free connec
 extern struct Gt2Connection **Dwc_GetConnectionSlot(int slot);             /* the slot's connection */
 extern DwcConnectionInfo *Dwc_GetConnectionInfo(int slot); /* the slot's connection data */
 extern unsigned int strtoul(const char *text, char **end, int base);
-extern void Gt2_RejectAttempt(void *connection, char *message, int length);
+extern void Gt2_RejectAttempt(void *p, char *message, int length);
 extern int Gt2_AcceptAttempt(Gt2Connection *connection, Gt2Callbacks *callbacks);
 extern char gDwcMatchInitStateRejectText[]; /* "Init state" */
 extern char gDwcMatchServerFullReason[]; /* "Server full" */
@@ -18,9 +18,10 @@ void DwcMatch_HandleIncomingConnection(Gt2Socket *socket, Gt2Connection *connect
     int slot;
     DwcMatchWork *work;
     DwcMatchWork *other;
-    int value;
+    int profileId;
+    int halfLatency;
     DwcConnectionInfo *info;
-    Gt2Connection **held;
+    Gt2Connection **connectionSlot;
 
     if (!DWC_MATCH || DWC_MATCH->state != DWC_STATE_CONNECT || DWC_MATCH->isCancelling != 0) {
         Gt2_RejectAttempt(connection, gDwcMatchInitStateRejectText, -1);
@@ -36,8 +37,8 @@ void DwcMatch_HandleIncomingConnection(Gt2Socket *socket, Gt2Connection *connect
     if (address != work->connectAddresses[DWC_MATCH->peerCount] ||
         (work = DWC_MATCH, port != work->connectPorts[DWC_MATCH->peerCount])) {
         if (*(unsigned char *)message != 0 &&
-            (value = strtoul(message, 0, 10), other = DWC_MATCH,
-             value == other->profileIds[DWC_MATCH->peerCount])) {
+            (profileId = strtoul(message, 0, 10), other = DWC_MATCH,
+             profileId == other->profileIds[DWC_MATCH->peerCount])) {
             work = DWC_MATCH;
             work->connectAddresses[DWC_MATCH->peerCount] = address;
             work = DWC_MATCH;
@@ -55,13 +56,15 @@ void DwcMatch_HandleIncomingConnection(Gt2Socket *socket, Gt2Connection *connect
     }
     DwcMatch_ClearPendingCommand();
     if (DWC_MATCH->peerCount == 0) {
-        value = latency >> 1;
-        if (value >= 0xffff) value = 0xffff;
-        DWC_MATCH->latency = value;
+        halfLatency = latency >> 1;
+        if (halfLatency >= 0xffff) {
+            halfLatency = 0xffff;
+        }
+        DWC_MATCH->latency = halfLatency;
     }
-    held = Dwc_GetConnectionSlot(slot);
+    connectionSlot = Dwc_GetConnectionSlot(slot);
     info = Dwc_GetConnectionInfo(slot);
-    *held = connection;
+    *connectionSlot = connection;
     work = DWC_MATCH;
     work->peerCount++;
     info->slot = slot;

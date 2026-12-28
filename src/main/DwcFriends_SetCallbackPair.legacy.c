@@ -1,8 +1,8 @@
-/* DwcFriends_SetCallbackPair: set two functions in the friends part; Wifi_HandleLoginResult gives them. */
 #include "game/dwc_session.h"
 
+/* Wifi_HandleLoginResult installs both callbacks together. */
 int DwcFriends_SetCallbackPair(void (*unk54)(int, int, void *, int),
-                  void (*unk58)(int, int, int, int, void *)) {
+    void (*unk58)(int, int, int, int, void *)) {
     if (!gDwcFriends) {
         return 0;
     }

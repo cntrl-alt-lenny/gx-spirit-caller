@@ -5,7 +5,7 @@
 #define BYTES_PER_CONSOLE 0x44
 
 /* "DWCi_MOV_WH_StateInStartParentKeyShare failed\n" */
-extern const char gOv004_WhKeyShareFailedText[];
+extern char gOv004_WhKeyShareFailedText[];
 
 struct WmDataSharing;
 extern int WM_StartDataSharing(struct WmDataSharing *info, u32 id, u32 mask, int stride, BOOL mode);

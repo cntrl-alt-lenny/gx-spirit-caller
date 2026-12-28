@@ -5,7 +5,7 @@
 int Object3d_CopyDisplayLists(DisplayList *dst, const void *src, void *fileBase, unsigned count) {
     unsigned i;
 
-    MIi_CpuCopyFast(src, dst, count * 8);
+    MIi_CpuCopyFast(src, dst, count * sizeof(*dst));
     for (i = 0; i < count; i++) {
         dst[i].commands = (u32 *)((char *)fileBase + dst[i].commandOffset);
     }

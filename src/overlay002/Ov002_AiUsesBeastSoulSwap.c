@@ -1,6 +1,6 @@
 #include "game/ov002_ai.h"
 
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CanSpecialSummon(int player);
 extern int Ov002_EffectFitsSlot(Ov002Effect *effect, int player, int slot);
 extern int Card_IsSpecialSummonOnly(int card);
 

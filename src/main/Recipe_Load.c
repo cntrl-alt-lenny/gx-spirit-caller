@@ -16,7 +16,7 @@ int Recipe_Load(int group, int index, NamedDeck *recipe) {
         return Save_ReadRecipe(index, recipe);
     case 1:
         MI_CpuFill8(recipe, 0, sizeof(*recipe));
-        recipe->language = gSaveState.data.language;
+        recipe->language = SAVE_STATE.data.language;
         strcpy(recipe->name, Recipe_GetDeckName(index + 1));
         return Deck_Load(&recipe->deck, Recipe_GetDeckFile(index + 1));
     default:

@@ -1,14 +1,6 @@
-/* data_020c41b8 (16 bytes, array shape, zero internal outgoing relocations):
- * opaque byte content -- reader is a DATA pointer table, invisible to the
- * pre-cm-restock-carve-10 function-only reader count. No shape-specific
- * structure imposed; matches this wave's canonical unsigned-char[] recipe for
- * array-shaped candidates with zero embedded pointers (cm-restock-carve-13,
- * following data_020b46b8.c's precedent).
- * No outgoing relocs in this span -- relocs.txt cross-checked over
- * 0x020c41b8-0x020c41c8.
- * Not const: ground truth section is .data (delinks.txt).
- */
-unsigned char data_020c41b8[16] = {
-    0x8d, 0x55, 0x8c, 0x82, 0x83, 0x47, 0x83, 0x74, 0x83, 0x46, 0x83, 0x4e,
-    0x83, 0x67, 0x00, 0x00,
-};
+/* Scene name in Shift-JIS. */
+char data_020c41b8[16] =
+    "\x8d\x55\x8c\x82\x83\x47\x83\x74\x83\x46\x83\x4e\x83\x67";
+
+/* Scene name in Shift-JIS. */
+char data_020c41c8[20] = "\x83\x66\x83\x85\x83\x47\x83\x8b\x28\x82\x61\x91\x49\x91\xf0\x29";

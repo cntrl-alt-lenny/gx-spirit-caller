@@ -4,15 +4,13 @@
 
 extern unsigned int Dwc_GetRandomValue(unsigned int limit);
 
-/* Clears the work area. `mode` 2: keeps the match and its peers (a host or a join goes back to
- * waiting); 1: forgets the peers (ANYBODY and FRIENDS go to a search state, but the search itself
- * is not started here); else clears the match type too. */
+/* Mode 2 keeps peers and match settings. Mode 1 clears peers but keeps settings such as
+ * maxMembers and newPeerCallback. Other modes clear both. */
 void DwcMatch_ResetMatch(int mode) {
     DWC_MATCH->connectRetries = 0;
     DWC_MATCH->cookieRepeats = 0;
     DWC_MATCH->cookieHigh = Dwc_GetRandomValue(0x10000);
     DWC_MATCH->lastCookie = 0;
-    /* The ticks are cleared through a local, in blocks of their own, as the code needs to match. */
     {
         DwcMatchWork *work = DWC_MATCH;
         work->natFailTick = 0;

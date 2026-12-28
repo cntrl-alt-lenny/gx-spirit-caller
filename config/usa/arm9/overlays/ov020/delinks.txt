@@ -40,3 +40,39 @@ src/usa/overlay020/func_ov020_021aa620.c:
 src/usa/overlay020/Ov020_ExpandNameCodes.c:
     complete
     .text start:0x021aa3c0 end:0x021aa59c
+
+src/usa/overlay020/data/gOv020_ResultNumberFormat.c:
+    complete
+    .data start:0x021adf60 end:0x021adf80
+
+src/usa/overlay020/data/gOv020_LanguageLetters.c:
+    complete
+    .rodata start:0x021adce0 end:0x021adce8
+
+src/usa/overlay020/gOv020_WrongAnswerTexts.c:
+    complete
+    .rodata start:0x021adce8 end:0x021adcf0
+
+src/usa/overlay020/gOv020_AnimationCounts.c:
+    complete
+    .rodata start:0x021adcf0 end:0x021adcf8
+
+src/usa/overlay020/data/ov020_quizPaths.c:
+    complete
+    .data start:0x021add00 end:0x021ade88
+
+src/usa/overlay020/gOv020_BgFiles.c:
+    complete
+    .data start:0x021ade88 end:0x021adea0
+
+src/usa/overlay020/gOv020_QuizSteps.c:
+    complete
+    .data start:0x021adea0 end:0x021adebc
+
+src/usa/overlay020/gOv020_QuizFiles.c:
+    complete
+    .data start:0x021adedc end:0x021adefc
+
+src/usa/overlay020/data/ov020_resultText.c:
+    complete
+    .data start:0x021adefc end:0x021adf5c

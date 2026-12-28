@@ -1,11 +1,15 @@
-#include "game/ov002_effect_steps.h"
+#include "game/ov002_battle.h"
+#include "game/card_ids.h"
 
-extern int Ov002_FindFreeMonsterZoneUncapped(int arg0);
-extern int Ov002_CanSpecialSummon(int a);
+enum { TYPE_ZOMBIE = 2, TYPE_MACHINE = 7 };
+enum { ATTR_WATER = 3, ATTR_EARTH = 5 };
+
+extern int Ov002_FindFreeMonsterZoneUncapped(int player);
+extern int Ov002_CanSpecialSummon(int player);
 extern int Ov002_IsSummonTypeAllowed(int unused0, int unused1);
 extern int Ov002_IsSummonAttributeValueAllowed(int player, int attribute);
 
-int Ov002_CanActivateSummonTrapMonster(Ov002Effect *effect, Ov002Effect *unusedContext) {
+int Ov002_CanActivateSummonTrapMonster(Ov002Effect *effect, Ov002Effect *previous) {
     int type;
     int attribute;
 
@@ -17,24 +21,24 @@ int Ov002_CanActivateSummonTrapMonster(Ov002Effect *effect, Ov002Effect *unusedC
     }
     switch (effect->id) {
     case EMBODIMENT_OF_APOPHIS:
-        type = 0x14;
-        attribute = 5;
+        type = 20;
+        attribute = ATTR_EARTH;
         break;
     case METAL_REFLECT_SLIME:
-        type = 0xe;
-        attribute = 3;
+        type = 14;
+        attribute = ATTR_WATER;
         break;
     case STRONGHOLD_THE_MOVING_FORTRESS:
-        type = 7;
-        attribute = 5;
+        type = TYPE_MACHINE;
+        attribute = ATTR_EARTH;
         break;
     case 0x1aca:
-        type = 7;
-        attribute = 5;
+        type = TYPE_MACHINE;
+        attribute = ATTR_EARTH;
         break;
     case 0x172f:
-        type = 2;
-        attribute = 2;
+        type = TYPE_ZOMBIE;
+        attribute = ATTR_DARK;
         break;
     }
     if (Ov002_IsSummonTypeAllowed(effect->player, type) == 0) {

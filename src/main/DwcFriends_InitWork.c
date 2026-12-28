@@ -1,8 +1,7 @@
-/* DwcFriends_InitWork: set up the friends part in the caller's memory. */
 #include "game/dwc_session.h"
 
 void DwcFriends_InitWork(DwcFriendsWork *work, GpConnection **gp, unsigned short *playerName,
-                   DwcRecord *friends, int friendCount) {
+    DwcRecord *friends, int friendCount) {
     gDwcFriends = work;
     work->state = DWC_FRIENDS_IDLE;
     gDwcFriends->gp = gp;

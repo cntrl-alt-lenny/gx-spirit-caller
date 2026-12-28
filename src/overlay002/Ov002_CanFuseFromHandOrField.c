@@ -7,13 +7,12 @@ extern int Card_AllowsFusionSummon(int a0);
 extern int Card_AllowsFusionSubstitute(int x);
 extern int Ov002_IsCardProhibited(int cardId, int copy);
 extern void *Ov002_FindHandOrFieldFusionMaterial(int a);
-extern s32 Ov002_FindInHand(int player, u32 copy);
+extern int Ov002_FindInHand(int player, u32 copy);
 extern u32 Ov002_FindCard(u32 copy);
 
-/* Whether the player's hand and monsters hold all materials of the Fusion Monster. Records the
- * copies it would use in FUSION.copies. */
+/* Record each chosen copy and mark the corresponding material as used. */
 int Ov002_CanFuseFromHandOrField(int player, int fusionId) {
-    int i;
+    int material;
 
     if (Card_GetFrame(fusionId) != FRAME_FUSION) {
         return 0;
@@ -29,17 +28,17 @@ int Ov002_CanFuseFromHandOrField(int player, int fusionId) {
     FUSION.index = 0;
     FUSION.unk6b0 = Card_AllowsFusionSubstitute(fusionId) == 0; /* 1 rules out substitutes */
     Ov002_LoadFusionRequirements();
-    for (i = 0; i < (int)FUSION.required; i++) {
+    for (material = 0; material < (int)FUSION.required; material++) {
         Ov002CardWord *card = Ov002_FindHandOrFieldFusionMaterial(player);
 
         if (card == 0) {
             return 0;
         }
-        FUSION.copies[(FUSION.start + FUSION.index++) % 128] = COPY(*card);
-        if (Ov002_FindInHand(player, COPY(*card)) >= 0) {
+        FUSION.copies[(FUSION.start + FUSION.index++) % 128] = COPY_AT(card);
+        if (Ov002_FindInHand(player, COPY_AT(card)) >= 0) {
             Ov002_MatchFusionMaterialCard(card->id, 1);
         } else {
-            int location = Ov002_FindCard(COPY(*card));
+            u32 location = Ov002_FindCard(COPY_AT(card));
 
             Ov002_MatchFusionMaterialSlot((u8)location, (u8)((u16)location >> 8), 1);
         }

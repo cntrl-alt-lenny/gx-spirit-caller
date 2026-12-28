@@ -1,3 +1,5 @@
+#include "game/data_strings.h"
+
 #include <nitro/mi.h>
 #include <runtime/stdio.h>
 
@@ -37,8 +39,6 @@ extern int Object3d_SetVisibilityFrameMode(Object3d *object, u32 mode, int value
 extern void *Archive_GetFileAddress(const char *path);
 extern int Archive_Unmount(void *archive);
 extern int Archive_MountImage(MountedArchive *archive, const char *name, struct NarcHeader *file);
-extern char gScriptModelArchiveName[];            /* "ARC" */
-extern char gModelPathFormat[];            /* "ARC:/%s" */
 extern u32 gObject3dState_TextureSkipMask;               /* textures to skip in the next model */
 extern u32 gModelPaletteSkipMask;               /* palettes to skip in the next model */
 
@@ -71,7 +71,7 @@ int Script_LoadModel(ScriptModel *model, const ScriptModelData *data, int source
     model->alpha.x = 31 << 4;
     model->alpha.y = 0;
     model->alpha.z = 0;
-    model->idMode = MODEL_ID_ZERO;
+    model->idMode = MODEL_ID_AUTO;
     model->isMesh = 0;
     model->visible = 1;
     model->active = 1;
@@ -95,6 +95,7 @@ int Script_LoadModel(ScriptModel *model, const ScriptModelData *data, int source
         Script_SetSharedValue(SHARED_MODEL_NOT_LOADED, 1);
         return 0;
     }
+    /* Mount as "ARC" and open each file with "ARC:/%s". */
     if (Archive_MountImage(&archive, gScriptModelArchiveName, model->resources.file) == 0) {
         return 0;
     }

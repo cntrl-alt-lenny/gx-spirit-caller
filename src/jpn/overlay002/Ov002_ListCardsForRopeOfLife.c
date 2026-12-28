@@ -13,22 +13,22 @@ void Ov002_ListCardsForRopeOfLife(int player, int unusedCard, int unusedArg) {
     u32 i = 0;
     u8 *cursor;
     Ov002EventDetail *event;
-    char *row;
+    Ov002Player *owner;
 
     if (EFFECTS.eventCount <= i) {
         return;
     }
-    row = (char *)&DUEL.players[player & 1];
+    owner = &DUEL.players[player & 1];
     /* EFFECTS.events[i], with the offset added at each read as in the original. */
     cursor = (u8 *)&EFFECTS;
     event = gOv002_Chain_EventDetails;
     do {
-        if (cursor[EVENTS_OFFSET] == EVENT_DESTROYED && event->departure.unk16 != 0 &&
+        if (cursor[EVENTS_OFFSET] == EVENT_DESTROYED && event->departure.battleLoss != 0 &&
                 event->departure.countsAsDestroyed != 0 && event->departure.destination == GRAVE) {
             int graveIndex = Ov002_FindInGrave(player, event->departure.copy);
 
             if (graveIndex >= 0 &&
-                    Card_IsMonster(((Ov002Player *)row)->grave[graveIndex].id) != 0 &&
+                    Card_IsMonster(owner->grave[graveIndex].id) != 0 &&
                     Ov002_CanSpecialSummonFromGrave(player, player, graveIndex) != 0) {
                 Ov002_AddToCardList(player, GRAVE, graveIndex);
             }

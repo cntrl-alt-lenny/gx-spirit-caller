@@ -1,51 +1,43 @@
-typedef struct {
-    char pad0[0xb4];
-    int x, y;
-    char padbc[0x14];
-    unsigned short *buffer;
-    short layer;
-    char padd6[8];
-    unsigned short active : 1, b1 : 1, b2 : 1, animate : 1;
-} Obj;
+#include "../game/script_objects.h"
 
-extern int Script_StepBackgroundPalette(Obj *o);
+extern int Script_StepBackgroundPalette(ScriptBackground *background);
 
-int Script_DrawBackground(Obj *o) {
+int Script_DrawBackground(ScriptBackground *background) {
     int x, y;
 
-    if (!o->active) {
+    if (!background->active) {
         return 1;
     }
-    x = -(o->x >> 4);
-    y = -(o->y >> 4);
-    switch (o->layer) {
+    x = -(background->pos.x >> 4);
+    y = -(background->pos.y >> 4);
+    switch (background->layer) {
     case 0:
-        *(volatile unsigned int *)0x04000010 = (x & 0x1ff) | ((y << 16) & 0x1ff0000);
+        REG_BG0OFS = SCROLL_X(x) | SCROLL_Y(y);
         break;
     case 1:
-        *(volatile unsigned int *)0x04000014 = (x & 0x1ff) | ((y << 16) & 0x1ff0000);
+        REG_BG1OFS = SCROLL_X(x) | SCROLL_Y(y);
         break;
     case 2:
-        *(volatile unsigned int *)0x04000018 = (x & 0x1ff) | ((y << 16) & 0x1ff0000);
+        REG_BG2OFS = SCROLL_X(x) | SCROLL_Y(y);
         break;
     case 3:
-        *(volatile unsigned int *)0x0400001c = (x & 0x1ff) | ((y << 16) & 0x1ff0000);
+        REG_BG3OFS = SCROLL_X(x) | SCROLL_Y(y);
         break;
     case 4:
-        *(volatile unsigned int *)0x04001010 = (x & 0x1ff) | ((y << 16) & 0x1ff0000);
+        REG_DB_BG0OFS = SCROLL_X(x) | SCROLL_Y(y);
         break;
     case 5:
-        *(volatile unsigned int *)0x04001014 = (x & 0x1ff) | ((y << 16) & 0x1ff0000);
+        REG_DB_BG1OFS = SCROLL_X(x) | SCROLL_Y(y);
         break;
     case 6:
-        *(volatile unsigned int *)0x04001018 = (x & 0x1ff) | ((y << 16) & 0x1ff0000);
+        REG_DB_BG2OFS = SCROLL_X(x) | SCROLL_Y(y);
         break;
     case 7:
-        *(volatile unsigned int *)0x0400101c = (x & 0x1ff) | ((y << 16) & 0x1ff0000);
+        REG_DB_BG3OFS = SCROLL_X(x) | SCROLL_Y(y);
         break;
     }
-    if (o->animate && o->buffer) {
-        Script_StepBackgroundPalette(o);
+    if (background->paletteFading && background->paletteBuffer) {
+        Script_StepBackgroundPalette(background);
     }
     return 1;
 }

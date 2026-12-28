@@ -1,8 +1,8 @@
 extern int Dwc_HasError(void);
 extern int Dwc_IsPlayerConnected(int a0);
 extern int Dwc_HasPlayerConnection(int key);
-extern unsigned char DwcData_GetSendState(int idx);
-extern int DwcData_GetSendSpace(int a0);
+extern unsigned char DwcData_GetSendState(int playerId);
+extern int DwcData_GetSendSpace(int playerId);
 extern int DwcData_GetRequiredSendSpace(int kind);
 
 int DwcData_CanSendMessage(int a0, int a1) {

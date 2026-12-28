@@ -1,3 +1,5 @@
+#include "game/sound_mutexes.h"
+
 /* One pass of the load thread (Sound_RunLoadThread): finishes the requests whose blocks are
  * loaded, then reads the waiting blocks from the card, highest priority first. Returns 1 if there
  * may be more to do.
@@ -19,7 +21,6 @@
 #include <nnsys/snd_arc.h>
 #include "game/sound.h"
 
-extern char gSoundLoaderMutex[];        /* the mutex of loading */
 extern int Sound_UnlockForWaitingLoad(void);
 extern SoundReadSlot *Sound_FindFreeLoadSlot(SoundArcBlock *block);
 
@@ -31,7 +32,7 @@ int Sound_ProcessLoadQueue(void) {
     int priority = 0;
     SoundLoadRequest *request;
 
-    OS_LockMutex(gSoundLoaderMutex);
+    OS_LockMutex(&gSoundLoaderMutex);
     request = gSoundLoadRequests;
     for (i = 0; i < SOUND_LOAD_REQUEST_COUNT; i++, request++) {
         if (request->soundId != 0 && request->state != SOUND_REQUEST_READY) {
@@ -92,7 +93,7 @@ finish_request:
     }
     if (active <= 0) {
         gSoundLoadState.requestFlags = 0;
-        OS_UnlockMutex((OSMutex *)gSoundLoaderMutex);
+        OS_UnlockMutex((OSMutex *)&gSoundLoaderMutex);
         return 0;
     } else {
         int completed, count;
@@ -208,6 +209,6 @@ finish_request:
             }
         }
     }
-    OS_UnlockMutex((OSMutex *)gSoundLoaderMutex);
+    OS_UnlockMutex((OSMutex *)&gSoundLoaderMutex);
     return 1;
 }

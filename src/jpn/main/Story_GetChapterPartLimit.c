@@ -1,6 +1,6 @@
-/* Story_GetChapterPartLimit: byte-lookup table[arg - 1]. */
+#include "../game/story_tables.h"
 
-extern unsigned char gStoryChapterPartLimits[];
+/* Story_GetChapterPartLimit: byte-lookup table[arg - 1]. */
 
 unsigned int Story_GetChapterPartLimit(int idx) {
     return gStoryChapterPartLimits[idx - 1];

@@ -1,18 +1,13 @@
-#include "../game/ov002_effect.h"
+#include "../game/ov002_effect_steps.h"
 
-/* if (data[0x5a8/4] == 0x80) {
- *       if (helper(bit0) != 0) return 0;
- *   }
- *   return helper2(self, arg1);
- */
-
-extern int gOv002_Chain[];
 extern int Ov002_CountMonsters(int player);
 extern int Ov002_ResolveSpecialSummonFromHand(Ov002Effect *effect, Ov002Effect *previous);
 
-int Ov002_ResolveCallOfTheMummy(Ov002Effect *self, Ov002Effect *arg1) {
-    if (gOv002_Chain[0x5a8 / 4] == 0x80) {
-        if (Ov002_CountMonsters(self->player) != 0) return 0;
+int Ov002_ResolveCallOfTheMummy(Ov002Effect *effect, Ov002Effect *previous) {
+    if (EFFECTS.resolveResult == RESOLVE_BEGIN) {
+        if (Ov002_CountMonsters(effect->player) != 0) {
+            return 0;
+        }
     }
-    return Ov002_ResolveSpecialSummonFromHand(self, arg1);
+    return Ov002_ResolveSpecialSummonFromHand(effect, previous);
 }

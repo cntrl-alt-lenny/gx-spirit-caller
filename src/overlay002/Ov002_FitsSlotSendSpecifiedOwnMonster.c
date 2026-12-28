@@ -4,7 +4,7 @@ extern int Card_IsInSet1A90(int card);
 extern int Ov002_SlotMatchesCardId(int player, int slot, int cardId);
 extern int Ov002_CanSlotGoToGrave(int player, int index);
 
-/* The player's own monster that this card asks for. 0x18a3 asks for three, one after another: unk7
+/* The player's own monster that this card asks for. 0x18a3 asks for three, one after another: choiceCount
  * counts them. */
 int Ov002_FitsSlotSendSpecifiedOwnMonster(Ov002Effect *effect, int player, int slot) {
     if (effect->player != player) {
@@ -20,7 +20,7 @@ int Ov002_FitsSlotSendSpecifiedOwnMonster(Ov002Effect *effect, int player, int s
     case CATHEDRAL_OF_NOBLES:
         return Ov002_SlotMatchesCardId(player, slot, MYSTICAL_BEAST_SERKET);
     case 0x18a3:
-        switch (effect->unk7) {
+        switch (effect->choiceCount) {
         case 0:
             return Ov002_SlotMatchesCardId(player, slot, 0x189e);
         case 1:

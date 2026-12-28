@@ -1,42 +1,23 @@
 #include <nitro/mi.h>
 
-typedef struct Tbl {
-    char pad0[8];
-    unsigned int count;
-} Tbl;
+#include "game/library_objects.h"
 
-typedef struct Obj {
-    char pad0[8];
-    int f8;
-    char padc[4];
-    int f10;
-    char pad14[4];
-    int f18;
-    char pad1c[4];
-    int f20;
-    char pad24[0xc];
-    int f30;
-    char pad34[0x50];
-    Tbl *f84;
-    char *f88;
-    char *f8c;
-} Obj;
+extern SndArc *gSndArcCurrent;
 
-extern Obj *gSndArcCurrent;
-
-void NNS_SndArcInitOnMemory(Obj *p, char *base) {
+/* Resolve offsets in place. The memory archive requires a FAT even when other offsets are zero. */
+void NNS_SndArcInitOnMemory(SndArc *archive, char *base) {
     unsigned int i;
 
-    Copy32(base, p, 0x30);
-    p->f8c = p->f18 == 0 ? 0 : base + p->f18;
-    p->f84 = p->f20 == 0 ? 0 : (Tbl *)(base + p->f20);
-    p->f88 = p->f10 == 0 ? 0 : base + p->f10;
-    for (i = 0; i < p->f84->count; i++) {
-        char *e = (char *)p->f84 + 0xc + i * 16;
-        int v = *(int *)e;
+    Copy32(base, archive, 0x30);
+    archive->info = archive->infoOffset == 0 ? 0 : base + archive->infoOffset;
+    archive->fat = archive->fatOffset == 0 ? 0 : (SndArcFat *)(base + archive->fatOffset);
+    archive->symbols = archive->symbolOffset == 0 ? 0 : base + archive->symbolOffset;
+    for (i = 0; i < ((SndArcFat *)archive->fat)->count; i++) {
+        SndArcFile *file = &((SndArcFat *)archive->fat)->files[i];
+        unsigned int offset = file->offset;
 
-        *(char **)(e + 8) = v == 0 ? 0 : base + v;
+        file->address = offset == 0 ? 0 : base + offset;
     }
-    p->f30 = 0;
-    gSndArcCurrent = p;
+    archive->fileOpen = 0;
+    gSndArcCurrent = archive;
 }

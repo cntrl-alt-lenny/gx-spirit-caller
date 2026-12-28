@@ -2,22 +2,22 @@
 #include "../game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
 
-extern unsigned int Card_GetType(int id);
+extern u32 Card_GetType(int id);
 extern int Card_GetMaxCounters(int card);
 
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_GetSlotSpellCounterCount(int arg0, int arg1);
+extern int Ov002_GetSlotSpellCounterCount(int player, int slot);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CountFaceUpSlotMatches(int player, int cardId);
-extern int Ov002_CountSlotMatches(int self, int arg2);
+extern int Ov002_CountSlotMatches(int player, int cardId);
 extern int Ov002_CountMonsters(int player);
-extern int Ov002_CountMonstersByFaceAndPosition(int side, unsigned short x, unsigned short y);
+extern int Ov002_CountMonstersByFaceAndPosition(int player, u16 faceUp, u16 battlePosition);
 extern int Ov002_CountMonstersByFace(int player, int faceUp);
-extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CountFreeMonsterZones(int player);
 extern int Ov002_CountSpellsInGraveByIcon(int player, int icon);
-extern int Ov002_IsFieldSpell(int arg0);
+extern int Ov002_IsFieldSpell(int cardId);
 extern int Ov002_CountInHandByType(int player, int type);
 extern int Ov002_CountInHand(int player, int cardId);
 extern int Ov002_CountListableCards(int player, int card, int filter);
@@ -34,7 +34,6 @@ extern int Ov002_CountFaceUpMonstersOfType(int player, int attr);
 /* The position that the computer wants for a monster because of what the card does;
  * AI_UNDECIDED when that does not settle it. */
 int Ov002_AiGetCardPositionPreference(int player, int id, int faceUp, int specialSummon) {
-    int temp;
     int i;
 
     if (TURN.phase == BATTLE_PHASE) {
@@ -121,8 +120,9 @@ int Ov002_AiGetCardPositionPreference(int player, int id, int faceUp, int specia
         break;
     case TSUKUYOMI:
         if (faceUp == 0) {
-            temp = Ov002_CountMonsters(0);
-            return temp + Ov002_CountMonsters(1) > 0;
+            int count = Ov002_CountMonsters(0);
+
+            return count + Ov002_CountMonsters(1) > 0;
         }
         break;
     case RELINQUISHED:
@@ -166,8 +166,9 @@ int Ov002_AiGetCardPositionPreference(int player, int id, int faceUp, int specia
         break;
     case APPRENTICE_MAGICIAN:
         for (i = 0; i < FIELD_SLOT; i++) {
-            temp = Card_GetMaxCounters(Ov002_GetSlotCardId(player, i));
-            if (temp != 0 && Ov002_GetSlotSpellCounterCount(player, i) < temp) {
+            int limit = Card_GetMaxCounters(Ov002_GetSlotCardId(player, i));
+
+            if (limit != 0 && Ov002_GetSlotSpellCounterCount(player, i) < limit) {
                 return AI_ATTACK_POSITION;
             }
         }
@@ -179,8 +180,9 @@ int Ov002_AiGetCardPositionPreference(int player, int id, int faceUp, int specia
         break;
     case COMMAND_KNIGHT:
         if (faceUp == 0) {
-            temp = Ov002_CountMonsters(player);
-            if (temp >= Ov002_CountMonsters(1 - player)) {
+            int count = Ov002_CountMonsters(player);
+
+            if (count >= Ov002_CountMonsters(1 - player)) {
                 return AI_ATTACK_POSITION;
             }
         }
@@ -190,8 +192,9 @@ int Ov002_AiGetCardPositionPreference(int player, int id, int faceUp, int specia
     case 0x1756:
     case 0x1863:
         if (faceUp == 0) {
-            temp = Ov002_CountFaceUpMonstersOfType(player, Card_GetType(id));
-            if (temp >= Ov002_CountMonsters(1 - player)) {
+            int count = Ov002_CountFaceUpMonstersOfType(player, Card_GetType(id));
+
+            if (count >= Ov002_CountMonsters(1 - player)) {
                 return AI_ATTACK_POSITION;
             }
         }
@@ -208,9 +211,10 @@ int Ov002_AiGetCardPositionPreference(int player, int id, int faceUp, int specia
         break;
     case 0x1523:
         if (faceUp == 0) {
-            /* the original compares a slot number with attack points: always true */
-            temp = Ov002_AiFindWeakestMonster(player, 1 - player, -1, 1, 0);
-            if (temp <= 1100 || temp >= 1900) {
+            /* The weakest slot is -1 to 4, so the first comparison always passes. */
+            int weakestSlot = Ov002_AiFindWeakestMonster(player, 1 - player, -1, 1, 0);
+
+            if (weakestSlot <= 1100 || weakestSlot >= 1900) {
                 return AI_ATTACK_POSITION;
             }
         }

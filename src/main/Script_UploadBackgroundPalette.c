@@ -1,40 +1,27 @@
 #include <nitro/gx_load.h>
 #include <nitro/os_cache.h>
 
-typedef struct {
-    char pad0[0x74];
-    unsigned int w74;
-    char pad78[0x84 - 0x78];
-    unsigned int w84;
-    char pad88[0xa4 - 0x88];
-    int wa4;
-    char pada8[0xd4 - 0xa8];
-    short hd4;
-    char padd6[0xde - 0xd6];
-    unsigned short b0 : 1;
-    unsigned short b1 : 1;
-    unsigned short b2 : 1;
-} Obj;
+#include "game/script_objects.h"
 
 extern void GX_BeginLoadBGExtPltt(void);
-extern void GX_LoadBGExtPltt(const void *src, int offset, int size);
+extern void GX_LoadBGExtPltt(void *src, int offset, int size);
 extern void GX_EndLoadBGExtPltt(void);
 extern void Vram_BeginSubBgPaletteLoad(void);
 extern void Vram_EndSubBgPaletteLoad(void);
 
-int Script_UploadBackgroundPalette(Obj *object, void *colours, int offset, int size) {
+int Script_UploadBackgroundPalette(ScriptBackground *background, void *colours, int offset, int size) {
     int extended;
 
-    if (object->b2) {
-        extended = object->w84 & 1;
+    if (background->hasData) {
+        extended = background->data.flags & 1;
         if (extended) {
-            offset += ((int)(object->wa4 << 15) >> 29) << 13;
+            offset += ((int)(background->load.placement << 15) >> 29) << 13;
         }
     } else {
-        extended = object->w74 & 1;
+        extended = background->data.paletteOffset & 1;
     }
     DC_FlushRange(colours, size);
-    switch (object->hd4) {
+    switch (background->layer) {
     case 0:
     case 1:
     case 2:

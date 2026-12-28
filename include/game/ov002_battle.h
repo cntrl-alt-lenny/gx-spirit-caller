@@ -64,8 +64,8 @@ typedef struct {
     int type;                       /* 0x24 */
     int level;                      /* 0x28: stats +0x10 from Ov002_GetSlotLevel */
     int destroy;                    /* 0x2c */
-    int unk30;
-    int unk34;
+    union { int unk30, destroyByEffect; };
+    union { int unk34, effectSuppression; };
 } Ov002BattleCard;                  /* 0x38 bytes */
 
 typedef struct {

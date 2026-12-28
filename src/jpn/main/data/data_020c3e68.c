@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "../../game/save_words.h"
 
-int data_020c3f48 = 0x3b9aca00;
+SaveGlobals data_020c3f48[SAVE_LABEL_COUNT] = { { 0x3b9aca00 } };

@@ -3,7 +3,7 @@
 
 extern int Ov002_AiCanAffordChainEnergy(int player);
 extern int Ov002_IsNormalSummonAllowed(int player);
-extern int Ov002_CanSetMonster(int arg0);
+extern int Ov002_CanSetMonster(int player);
 extern int Ov002_AiPickMonsterToSummonOrSet(int player, int *setMonster);
 extern int Ov002_AiStartSummonOrFlipTribute(int player, int handIndex, int setMonster);
 

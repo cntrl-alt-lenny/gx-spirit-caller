@@ -1,7 +1,7 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_battle.h"
 
-extern int Ov002_DestroySlotByCardId(int arg0, int arg1, int arg2, int arg3);
+extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 
 int Ov002_EndPhaseCard5640(u32 turnPlayer) {
     while (DUEL.scanIndex < 2 * MONSTER_SLOTS) {

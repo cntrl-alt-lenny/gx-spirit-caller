@@ -11465,6 +11465,7 @@ src/usa/overlay002/Ov002_UpdateDialogButton.c:
 src/usa/overlay002/Ov002_DrawDialogButton.c:
     complete
     .text start:0x0229f30c end:0x0229f46c
+    .rodata start:0x022ca2c8 end:0x022ca358
 src/usa/overlay002/Ov002_InitDialogGraphics.c:
     complete
     .text start:0x0229f46c end:0x0229f678
@@ -12178,11 +12179,11 @@ src/usa/overlay002/ov002_022bdea4.c:
 
 src/usa/overlay002/data/data_ov002_022ca7a0.c:
     complete
-    .data start:0x022ca7a0 end:0x022ca7a4
+    .data start:0x022ca7a0 end:0x022ca7b4
 
 src/usa/overlay002/data/data_ov002_022ca7b4.c:
     complete
-    .data start:0x022ca7b4 end:0x022ca7b8
+    .data start:0x022ca7b4 end:0x022ca818
 
 src/usa/overlay002/data/gOv002_PromptLineBreak.c:
     complete
@@ -12215,103 +12216,23 @@ src/usa/overlay002/data/data_ov002_022cac38.s:
 
 src/usa/overlay002/data/data_ov002_022cb958.c:
     complete
-    .data start:0x022cb958 end:0x022cb95c
+    .data start:0x022cb958 end:0x022cb9b4
 
 src/usa/overlay002/data/data_ov002_022cbce8.c:
     complete
-    .data start:0x022cbce8 end:0x022cbcec
-
-src/usa/overlay002/data/data_ov002_022cbcec.c:
-    complete
-    .data start:0x022cbcec end:0x022cbcf0
-
-src/usa/overlay002/data/data_ov002_022cbcf0.c:
-    complete
-    .data start:0x022cbcf0 end:0x022cbcf4
-
-src/usa/overlay002/data/data_ov002_022cbcf4.c:
-    complete
-    .data start:0x022cbcf4 end:0x022cbcf8
-
-src/usa/overlay002/data/data_ov002_022cbcf8.c:
-    complete
-    .data start:0x022cbcf8 end:0x022cbcfc
-
-src/usa/overlay002/data/data_ov002_022cbcfc.c:
-    complete
-    .data start:0x022cbcfc end:0x022cbd00
-
-src/usa/overlay002/data/data_ov002_022cbd00.c:
-    complete
-    .data start:0x022cbd00 end:0x022cbd04
-
-src/usa/overlay002/data/data_ov002_022cbd04.c:
-    complete
-    .data start:0x022cbd04 end:0x022cbd08
-
-src/usa/overlay002/data/data_ov002_022cbd08.c:
-    complete
-    .data start:0x022cbd08 end:0x022cbd0c
-
-src/usa/overlay002/data/data_ov002_022cbd0c.c:
-    complete
-    .data start:0x022cbd0c end:0x022cbd10
-
-src/usa/overlay002/data/data_ov002_022cbd10.c:
-    complete
-    .data start:0x022cbd10 end:0x022cbd14
+    .data start:0x022cbce8 end:0x022cbd1c
 
 src/usa/overlay002/data/data_ov002_022cc5d4.c:
     complete
-    .data start:0x022cc5d4 end:0x022cc5d8
-
-src/usa/overlay002/data/data_ov002_022cc5d8.c:
-    complete
-    .data start:0x022cc5d8 end:0x022cc5dc
-
-src/usa/overlay002/data/data_ov002_022cc5dc.c:
-    complete
-    .data start:0x022cc5dc end:0x022cc5e0
-
-src/usa/overlay002/data/data_ov002_022cc5e0.c:
-    complete
-    .data start:0x022cc5e0 end:0x022cc5e4
-
-src/usa/overlay002/data/data_ov002_022cc5e4.c:
-    complete
-    .data start:0x022cc5e4 end:0x022cc5e8
+    .data start:0x022cc5d4 end:0x022cc6bc
 
 src/usa/overlay002/data/data_ov002_022cc7fc.c:
     complete
-    .data start:0x022cc7fc end:0x022cc800
-
-src/usa/overlay002/data/data_ov002_022cc800.c:
-    complete
-    .data start:0x022cc800 end:0x022cc804
-
-src/usa/overlay002/data/data_ov002_022cc804.c:
-    complete
-    .data start:0x022cc804 end:0x022cc808
-
-src/usa/overlay002/data/data_ov002_022cc808.c:
-    complete
-    .data start:0x022cc808 end:0x022cc80c
-
-src/usa/overlay002/data/data_ov002_022cc80c.c:
-    complete
-    .data start:0x022cc80c end:0x022cc810
-
-src/usa/overlay002/data/data_ov002_022cc810.c:
-    complete
-    .data start:0x022cc810 end:0x022cc814
-
-src/usa/overlay002/data/data_ov002_022cc814.c:
-    complete
-    .data start:0x022cc814 end:0x022cc818
+    .data start:0x022cc7fc end:0x022cc838
 
 src/usa/overlay002/data/data_ov002_022cca44.c:
     complete
-    .data start:0x022cca44 end:0x022cca48
+    .data start:0x022cca44 end:0x022cca70
 
 src/usa/overlay002/data/gOv002_AttackSoundTicksAtStart.c:
     complete
@@ -12329,37 +12250,25 @@ src/usa/overlay002/data/data_ov002_022ccc30.s:
     complete
     .data start:0x022ccc30 end:0x022ccee4
 
-src/usa/overlay002/data/data_ov002_022ccee4.s:
+src/usa/overlay002/data/gOv002_CardPictureNameFormat.c:
     complete
-    .data start:0x022ccee4 end:0x022ccef8
+    .data start:0x022ccee4 end:0x022ccf20
 
 src/usa/overlay002/data/data_ov002_022ccf20.c:
     complete
-    .data start:0x022ccf20 end:0x022ccf24
-
-src/usa/overlay002/data/data_ov002_022ccf24.c:
-    complete
-    .data start:0x022ccf24 end:0x022ccf28
+    .data start:0x022ccf20 end:0x022ccf30
 
 src/usa/overlay002/data/data_ov002_022ccf30.c:
     complete
-    .data start:0x022ccf30 end:0x022ccf34
-
-src/usa/overlay002/data/data_ov002_022ccf34.c:
-    complete
-    .data start:0x022ccf34 end:0x022ccf38
+    .data start:0x022ccf30 end:0x022ccf40
 
 src/usa/overlay002/data/data_ov002_022ccf40.c:
     complete
-    .data start:0x022ccf40 end:0x022ccf44
-
-src/usa/overlay002/data/data_ov002_022ccf44.c:
-    complete
-    .data start:0x022ccf44 end:0x022ccf48
+    .data start:0x022ccf40 end:0x022ccf50
 
 src/usa/overlay002/data/data_ov002_022ccf50.c:
     complete
-    .data start:0x022ccf50 end:0x022ccf54
+    .data start:0x022ccf50 end:0x022ccf74
 
 src/usa/overlay002/data/data_ov002_022ccf9c.s:
     complete
@@ -12400,3 +12309,391 @@ src/usa/overlay002/sinit_ov002_022ca6f8.c:
 src/usa/overlay002/sinit_ov002_022ca724.c:
     complete
     .init start:0x022ca724 end:0x022ca750
+
+src/usa/overlay002/data/gOv002_PairedEventsInit.c:
+    complete
+    .rodata start:0x022be050 end:0x022be060
+
+src/usa/overlay002/data/gOv002_GateGuardianMaterialIds.c:
+    complete
+    .rodata start:0x022c84d0 end:0x022c84dc
+
+src/usa/overlay002/data/gOv002_ValkyrionMaterialIds.c:
+    complete
+    .rodata start:0x022c84dc end:0x022c84e8
+
+src/usa/overlay002/data/gOv002_RemovedPilePositions.c:
+    complete
+    .rodata start:0x022ca2b0 end:0x022ca2c0
+
+src/usa/overlay002/data/gOv002_ResultTouchRowY.c:
+    complete
+    .rodata start:0x022ca2c0 end:0x022ca2c8
+
+src/usa/overlay002/data/gOv002_FreeMonsterZoneOrder.c:
+    complete
+    .rodata start:0x022bdeb4 end:0x022bdedc
+
+src/usa/overlay002/gOv002_FieldSpellTypeModifiers.c:
+    complete
+    .rodata start:0x022bdedc end:0x022bdffc
+
+src/usa/overlay002/data/gOv002_DestinyBoardCardIds.c:
+    complete
+    .rodata start:0x022bdffc end:0x022be010
+
+src/usa/overlay002/data/gOv002_ThreeNamedCardIds.c:
+    complete
+    .rodata start:0x022be010 end:0x022be02c
+
+src/usa/overlay002/data/gOv002_StrayLambsTokens.c:
+    complete
+    .rodata start:0x022be02c end:0x022be044
+
+src/usa/overlay002/data/gOv002_OjamaTokenIds.c:
+    complete
+    .rodata start:0x022be044 end:0x022be050
+
+src/usa/overlay002/data/gOv002_PositionRuleCardIds.c:
+    complete
+    .rodata start:0x022be060 end:0x022be074
+
+src/usa/overlay002/gOv002_NoPositionRuleSerials.c:
+    complete
+    .rodata start:0x022be074 end:0x022be09c
+
+src/usa/overlay002/gOv002_Category2EffectRecords.c:
+    complete
+    .rodata start:0x022be09c end:0x022bf2b4
+
+src/usa/overlay002/gOv002_PlayerStartedEffects.c:
+    complete
+    .rodata start:0x022bf2b4 end:0x022c07b4
+
+src/usa/overlay002/gOv002_Category0Effects.c:
+    complete
+    .rodata start:0x022c346c end:0x022c808c
+
+src/usa/overlay002/gOv002_AreaActions.c:
+    complete
+    .rodata start:0x022c808c end:0x022c823c
+
+src/usa/overlay002/gOv002_EndPhaseDestroyCardIds.c:
+    complete
+    .rodata start:0x022c823c end:0x022c8244
+
+src/usa/overlay002/gOv002_EndPhaseStep20Handlers.c:
+    complete
+    .rodata start:0x022c8244 end:0x022c8258
+
+src/usa/overlay002/data/gOv002_EndPhaseRepeatedHandlers.c:
+    complete
+    .rodata start:0x022c8280 end:0x022c830c
+
+src/usa/overlay002/data/gOv002_EndPhaseSteps.c:
+    complete
+    .rodata start:0x022c830c end:0x022c83b4
+
+src/usa/overlay002/data/data_ov002_022c83b4.c:
+    complete
+    .rodata start:0x022c83b4 end:0x022c83c4
+
+src/usa/overlay002/data/data_ov002_022c83c4.c:
+    complete
+    .rodata start:0x022c83c4 end:0x022c84d0
+
+src/usa/overlay002/data/gOv002_ValkyrionTributeFilterIds.c:
+    complete
+    .rodata start:0x022c84e8 end:0x022c8500
+
+src/usa/overlay002/data/gOv002_AiDamageStepReplyCards.c:
+    complete
+    .rodata start:0x022c8500 end:0x022c85a8
+
+src/usa/overlay002/gOv002_AiChainReplyRules.c:
+    complete
+    .rodata start:0x022c85a8 end:0x022c8890
+
+src/usa/overlay002/gOv002_AiEventReplyCards.c:
+    complete
+    .rodata start:0x022c8890 end:0x022c8ee0
+
+src/usa/overlay002/gOv002_AiBattleCards.c:
+    complete
+    .rodata start:0x022c8ee0 end:0x022c8f00
+
+src/usa/overlay002/gOv002_AiNoAttackCardRules.c:
+    complete
+    .rodata start:0x022c8f00 end:0x022c8f28
+
+src/usa/overlay002/gOv002_AiOpeningPlayRules.c:
+    complete
+    .rodata start:0x022c8f28 end:0x022c9140
+
+src/usa/overlay002/gOv002_AiClosingPlayCards.c:
+    complete
+    .rodata start:0x022c9140 end:0x022c93f8
+
+src/usa/overlay002/gOv002_AiMainPhaseOneCards.c:
+    complete
+    .rodata start:0x022c93f8 end:0x022c99c0
+
+src/usa/overlay002/gOv002_AiCardRules.c:
+    complete
+    .rodata start:0x022c99c0 end:0x022ca260
+
+src/usa/overlay002/gOv002_SpiritCardIds.c:
+    complete
+    .rodata start:0x022ca260 end:0x022ca280
+
+src/usa/overlay002/gOv002_HandCardY.c:
+    complete
+    .rodata start:0x022ca280 end:0x022ca288
+
+src/usa/overlay002/data/gOv002_HandScrolledBaseX.c:
+    complete
+    .rodata start:0x022ca288 end:0x022ca298
+
+src/usa/overlay002/data/gOv002_PileFieldAndGraveOffsetY.c:
+    complete
+    .rodata start:0x022ca298 end:0x022ca2b0
+
+src/usa/overlay002/gOv002_FieldRowStartX.c:
+    complete
+    .rodata start:0x022ca358 end:0x022ca360
+
+src/usa/overlay002/gOv002_SlotBaseY.c:
+    complete
+    .rodata start:0x022ca360 end:0x022ca370
+
+src/usa/overlay002/data/gOv002_CursorLeftAreas.c:
+    complete
+    .rodata start:0x022ca370 end:0x022ca3a0
+
+src/usa/overlay002/data/gOv002_ActAndOperatingPaths.c:
+    complete
+    .rodata start:0x022ca3b8 end:0x022ca3c0
+
+src/usa/overlay002/data/data_ov002_022ca3c0.c:
+    complete
+    .rodata start:0x022ca3c0 end:0x022ca3d4
+
+src/usa/overlay002/data/data_ov002_022ca3d4.c:
+    complete
+    .rodata start:0x022ca3d4 end:0x022ca400
+
+src/usa/overlay002/gOv002_PhaseBarHeights.c:
+    complete
+    .rodata start:0x022ca400 end:0x022ca418
+
+src/usa/overlay002/gOv002_ResultZeroDigits.c:
+    complete
+    .rodata start:0x022ca418 end:0x022ca434
+
+src/usa/overlay002/gOv002_DuelBonusCardIds.c:
+    complete
+    .rodata start:0x022ca434 end:0x022ca48c
+
+src/usa/overlay002/data/gOv002_PhaseLabelNames.c:
+    complete
+    .rodata start:0x022ca650 end:0x022ca680
+
+src/usa/overlay002/gOv002_DuelStatusPictures.c:
+    complete
+    .rodata start:0x022ca680 end:0x022ca6d8
+
+src/usa/overlay002/data/ov002_puzzleTokens.c:
+    complete
+    .data start:0x022ca780 end:0x022ca7a0
+
+src/usa/overlay002/data/gOv002_PuzzleEffectTypeKey.c:
+    complete
+    .data start:0x022ca818 end:0x022ca83c
+
+src/usa/overlay002/data/gOv002_PuzzleTypeOnlyFace.c:
+    complete
+    .data start:0x022ca83c end:0x022ca848
+
+src/usa/overlay002/data/gOv002_PuzzleTypeForever.c:
+    complete
+    .data start:0x022ca848 end:0x022ca874
+
+src/usa/overlay002/data/gOv002_PuzzleUnionType.c:
+    complete
+    .data start:0x022ca874 end:0x022ca888
+
+src/usa/overlay002/data/gOv002_DuelSteps.c:
+    complete
+    .data start:0x022ca888 end:0x022ca898
+
+src/usa/overlay002/data/gOv002_TurnSteps.c:
+    complete
+    .data start:0x022ca898 end:0x022ca8b4
+
+src/usa/overlay002/data/gOv002_AiExchangeCardPriority.c:
+    complete
+    .data start:0x022cb8a8 end:0x022cb8dc
+
+src/usa/overlay002/data/gOv002_AiTurnSteps.c:
+    complete
+    .data start:0x022cb8dc end:0x022cb904
+
+src/usa/overlay002/data/gOv002_DuelSceneSteps.c:
+    complete
+    .data start:0x022cb904 end:0x022cb918
+
+src/usa/overlay002/data/ov002_pilePaths.c:
+    complete
+    .data start:0x022cb918 end:0x022cb958
+
+src/usa/overlay002/gOv002_DialogBasePaths.c:
+    complete
+    .data start:0x022cb9c0 end:0x022cb9d8
+
+src/usa/overlay002/data/gOv002_DialogBasePath4.c:
+    complete
+    .data start:0x022cb9d8 end:0x022cba64
+
+src/usa/overlay002/data/gOv002_DialogButtonPathFormat.c:
+    complete
+    .data start:0x022cba64 end:0x022cbab4
+
+src/usa/overlay002/data/gOv002_PhaseCursorPath.c:
+    complete
+    .data start:0x022cbab4 end:0x022cbacc
+
+src/usa/overlay002/data/ov002_dialogPaths.c:
+    complete
+    .data start:0x022cbae4 end:0x022cbb7c
+
+src/usa/overlay002/data/gOv002_NegativeModeDialogFramePath.c:
+    complete
+    .data start:0x022cbb7c end:0x022cbcc8
+
+src/usa/overlay002/data/gOv002_HandPromptIndexFormat.c:
+    complete
+    .data start:0x022cbcc8 end:0x022cbcd8
+
+src/usa/overlay002/data/ov002_bannerNames.c:
+    complete
+    .data start:0x022cbcd8 end:0x022cbce8
+
+src/usa/overlay002/gOv002_PhaseBannerNames.c:
+    complete
+    .data start:0x022cbd1c end:0x022cbd34
+
+src/usa/overlay002/gOv002_BannerPictureNames.c:
+    complete
+    .data start:0x022cbd34 end:0x022cbd4c
+
+src/usa/overlay002/data/ov002_bannerPaths.c:
+    complete
+    .data start:0x022cbd4c end:0x022cbd80
+
+src/usa/overlay002/data/gOv002_RoundBannerMode2Bg2Path.c:
+    complete
+    .data start:0x022cbd80 end:0x022cbe24
+
+src/usa/overlay002/data/gOv002_DuelStartBannerPath1.c:
+    complete
+    .data start:0x022cbe24 end:0x022cbe5c
+
+src/usa/overlay002/data/gOv002_PhaseBannerPathFormat.c:
+    complete
+    .data start:0x022cbe5c end:0x022cbec8
+
+src/usa/overlay002/data/gOv002_ExtraNoticePath.c:
+    complete
+    .data start:0x022cbec8 end:0x022cbf30
+
+src/usa/overlay002/data/ov002_fieldNames.c:
+    complete
+    .data start:0x022cbf30 end:0x022cc060
+
+src/usa/overlay002/gOv002_FieldFileNames.c:
+    complete
+    .data start:0x022cc060 end:0x022cc124
+
+src/usa/overlay002/data/ov002_menuPaths.c:
+    complete
+    .data start:0x022cc124 end:0x022cc1a8
+
+src/usa/overlay002/data/gOv002_BoardSpritePath3400.c:
+    complete
+    .data start:0x022cc1a8 end:0x022cc270
+
+src/usa/overlay002/data/gOv002_OpponentWaitIconPath.c:
+    complete
+    .data start:0x022cc270 end:0x022cc2c8
+
+src/usa/overlay002/data/gOv002_TimeBasePathFormat.c:
+    complete
+    .data start:0x022cc2c8 end:0x022cc324
+
+src/usa/overlay002/data/data_ov002_022cc324.c:
+    complete
+    .data start:0x022cc324 end:0x022cc340
+
+src/usa/overlay002/data/gOv002_CardInfoNumberFont0Path.c:
+    complete
+    .data start:0x022cc340 end:0x022cc3f8
+
+src/usa/overlay002/data/gOv002_CardListSpriteFiles.c:
+    complete
+    .data start:0x022cc404 end:0x022cc5d4
+
+src/usa/overlay002/data/ov002_phaseGraphics.c:
+    complete
+    .data start:0x022cc6bc end:0x022cc710
+
+src/usa/overlay002/data/ov002_resultText.c:
+    complete
+    .data start:0x022cc7b4 end:0x022cc7ec
+
+src/usa/overlay002/data/gOv002_ResultRateFormat.c:
+    complete
+    .data start:0x022cc7ec end:0x022cc7fc
+
+src/usa/overlay002/data/gOv002_PortraitExpressionLetters.c:
+    complete
+    .data start:0x022cc838 end:0x022cc844
+
+src/usa/overlay002/data/ov002_displayPaths.c:
+    complete
+    .data start:0x022cc844 end:0x022cc988
+
+src/usa/overlay002/data/gOv002_DuelStatusSpriteSheetPath.c:
+    complete
+    .data start:0x022cc988 end:0x022cc9e8
+
+src/usa/overlay002/data/gOv002_FallbackPortraitPath.c:
+    complete
+    .data start:0x022cc9e8 end:0x022cca44
+
+src/usa/overlay002/data/gOv002_ResultDrawSuffix.c:
+    complete
+    .data start:0x022cca70 end:0x022cca98
+
+src/usa/overlay002/data/gOv002_LifeChangeMode0Path.c:
+    complete
+    .data start:0x022cca98 end:0x022ccad4
+
+src/usa/overlay002/data/gOv002_CardTextPicturePathFormat.c:
+    complete
+    .data start:0x022ccad4 end:0x022ccae8
+
+src/usa/overlay002/data/ov002_battleSoundTicks.c:
+    complete
+    .data start:0x022ccaec end:0x022ccb28
+
+src/usa/overlay002/data/gOv002_MiniMonsterFrameOrder3.c:
+    complete
+    .data start:0x022ccb28 end:0x022ccb54
+
+src/usa/overlay002/data/gOv002_ExodiaCardIds.c:
+    complete
+    .data start:0x022ccb54 end:0x022ccb68
+
+src/usa/overlay002/data/gOv002_MiniMonsterPalettePath.c:
+    complete
+    .data start:0x022ccf74 end:0x022ccf9c

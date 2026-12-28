@@ -6,7 +6,7 @@
 extern s32 Ov002_CountSlotEffects(s32 player, s32 slot, int effectId);
 extern s32 Ov002_GetSlotCardId(s32 player, s32 slot);
 extern void Ov002_QueueRemoveSlotEffect(s32 player, s32 slot, int effect, int all);
-extern void Ov002_QueueChangeCappedCounters(s32 a, s32 b, s32 c);
+extern void Ov002_QueueChangeCappedCounters(s32 player, s32 slot, s32 change);
 
 s32 Ov002_UpdateSilentMagicianLV4(void) {
     s32 player;

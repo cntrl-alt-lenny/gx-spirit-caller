@@ -1,5 +1,5 @@
 #include "../game/server_browser.h"
 
-void GsServer_SetReplyAddress(GsServer *server, int unk10) {
-    server->unk10 = unk10;
+void GsServer_SetReplyAddress(GsServer *server, int replyAddress) {
+    server->unk10 = replyAddress;
 }

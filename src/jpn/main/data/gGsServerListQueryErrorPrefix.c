@@ -1,5 +1,5 @@
+#include "../../game/network_text.h"
+
 /* Pointer slot. */
 
-extern char gGsServerListQueryErrorPrefixString;
-
-char *gGsServerListQueryErrorPrefix =&gGsServerListQueryErrorPrefixString;
+char *gGsServerListQueryErrorPrefix =gGsServerListQueryErrorPrefixString;

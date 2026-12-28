@@ -8,16 +8,17 @@ extern int Ov002_GetSlotLinkKind(int player, int slot, int sourcePlayer, int sou
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Card_IsElementalHero(int id);
 extern int Ov002_CountFaceUpMonstersWhere(int player, int (*fn)(int));
-extern int Ov002_IsUnaffectedByTrap(int a, int b, int c);
+extern int Ov002_IsUnaffectedByTrap(int player, int slot, int opposingEffect);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, u16 effect, int kind, u16 value);
+extern void Ov002_QueueAddSlotEffect(int player, int slot, u16 effectKey, int kindAndParameter,
+        u16 value);
 extern void Ov002_QueueShowCardEffect(int player, int cardId);
 extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
 extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern void Ov002_QueueCommand(u16 command, u16 first, u16 second, u16 third);
 extern void Ov002_QueueSetDuelFlag(int bit, int val);
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern void Ov002_AddPlayerEffect(int player, int effect, int first, int second);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern void Ov002_AddToDuelRecord(int id, int amount);
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 extern void Ov002_RecordEvent(int event, u32 details);

@@ -1,7 +1,7 @@
 /* PlayFirstBGM(): the music that was there when the script began. */
 #include "game/ov000_story.h"
 
-int Ov000_CmdPlayFirstBGM(void) {
+int Ov000_CmdPlayFirstBGM(int *args) {
     int music = data_ov000_021c8c8c.state.firstMusic;
 
     gSharedState.lastMusic = gSharedState.music;

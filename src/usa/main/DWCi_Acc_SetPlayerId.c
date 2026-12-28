@@ -1,3 +1,5 @@
-void DWCi_Acc_SetPlayerId(void *p, int value) {
-    *(int *)((char *)p + 0x8) = value;
+#include "game/dwc_record.h"
+
+void DWCi_Acc_SetPlayerId(void *loginId, int playerId) {
+    ((DwcRecord *)loginId)->high = playerId;
 }

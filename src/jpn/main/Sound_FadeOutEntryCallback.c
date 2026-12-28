@@ -1,8 +1,7 @@
-/* Sound_FadeOutEntryCallback: minimal pass-through thunk to Sound_StopAndRestore. */
+#include "../game/sound_entry.h"
 
-struct SoundEntry;
 extern void Sound_StopAndRestore(struct SoundEntry *entry, int frames);
 
-void Sound_FadeOutEntryCallback(void *p, int arg1) {
-    Sound_StopAndRestore(p, arg1);
+void Sound_FadeOutEntryCallback(void *entry, int frames) {
+    Sound_StopAndRestore(entry, frames);
 }

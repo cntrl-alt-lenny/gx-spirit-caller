@@ -1,11 +1,11 @@
 #include "game/ov002_effect_steps.h"
 
-extern void Ov002_FlipCardByEffect(const Ov002Effect *effect, int arg1, int arg2, int arg3);
+extern void Ov002_FlipCardByEffect(const Ov002Effect *effect, int player, int slot, int checkFlip);
 extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 extern void Ov002_QueueSendCardId(int player, int cardId);
 extern void Ov002_QueueWait(int threshold);
 extern void Ov002_UpdatePumpking(int standbyPlayer, int skip);
-extern int Ov002_GetSlotDefense(int a, int b);
+extern int Ov002_GetSlotDefense(int player, int slot);
 extern int Ov002_TryDestroySlot(Ov002Effect *effect, int player, int slot);
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);

@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "../../game/ov013_core.h"
 
-int gOv013_LineBreak = 0xa;
+__attribute__((aligned(4))) char gOv013_LineBreak[4] = "\n";

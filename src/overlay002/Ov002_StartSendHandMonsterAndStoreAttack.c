@@ -1,6 +1,6 @@
 #include "game/ov002_effect_steps.h"
 
-extern void Ov002_SendHandCardAsCost(int arg0, int arg1);
+extern void Ov002_SendHandCardAsCost(int player, int handIndex);
 extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern int Card_GetAttack(int id);
@@ -21,9 +21,9 @@ int Ov002_StartSendHandMonsterAndStoreAttack(Ov002Effect *effect) {
     case 1:
         if (Ov002_IsTargetPicked() != 0) {
             int player = DUEL.selectedPlayer;
-            int idx = DUEL.selectedIndex;
-            Ov002_SendHandCardAsCost(player, idx);
-            effect->targets[2] = Card_GetAttack(DUEL.players[(u32)player & 1].hand[idx].id);
+            int handIndex = DUEL.selectedIndex;
+            Ov002_SendHandCardAsCost(player, handIndex);
+            effect->targets[2] = Card_GetAttack(DUEL.players[(u32)player & 1].hand[handIndex].id);
             return 1;
         }
         EFFECTS.startState--;

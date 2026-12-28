@@ -4,7 +4,8 @@ extern int Sound_ComputeEntryVolume(SoundEntry *entry);        /* the volume to 
 extern int Sound_StartLinearRamp(SoundRamp *ramp, int target, int frames);
 extern void NNS_SndWaveOutSetVolume(WaveChannel *handle, int volume);
 struct SoundStreamPlayer;
-extern void Sound_SetStreamVolume(struct SoundStreamPlayer *stream, int volume, unsigned short frames);
+extern void Sound_SetStreamVolume(struct SoundStreamPlayer *player, int volume,
+        unsigned short frames);
 extern void NNS_SndPlayerMoveVolume(SndHandle *handle, int volume, int frames);
 
 /* Stores the volume and applies it over `frames`. Waves ramp it themselves; other sounds that are

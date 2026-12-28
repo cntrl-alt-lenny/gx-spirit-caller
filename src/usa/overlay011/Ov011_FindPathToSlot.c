@@ -172,7 +172,7 @@ void Ov011_LoadHighlight(void) {
             load.useArea = 1;
             load.useExtendedPalette = 0;
             load.paletteOffset = 0;
-            load.unk20 = 32;
+            load.paletteBytes = 32;
         }
         GraphicsLoad_Run(&load);
         Task_Invoke(load.file);

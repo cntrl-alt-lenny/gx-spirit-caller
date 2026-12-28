@@ -1,212 +1,164 @@
-#include "game/model_palette.h"
+#include "../game/object3d.h"
 #include <nitro/gx_load.h>
 #include <nitro/os_cache.h>
 
-typedef struct Node Node;
-typedef struct Node_0200fb18 Node_0200fb18;
-typedef struct Node_0200fd1c Node_0200fd1c;
 typedef struct {
-    signed char type;
-    char pad[7];
-    int f8;
-} Query_0200fb18;
+    s8 format;
+    char pad01[11];
+    u32 pixelBytes;
+} TextureSize;
 
-typedef struct {
-    signed char type;
-    char pad[11];
-    u32 size;
-} Query;
-
-typedef struct {
-    char pad[0x18];
-    u32 addr;
-    char pad2[4];
-} Item;
-
-typedef struct Context {
-    char pad[0x18];
-    Item *items;
-    ModelPalette *others;
-    char pad2[0x40];
-    u32 unused : 1;
-    u32 active : 1;
-    u32 mid : 23;
-    u32 refs : 5;
-    u32 upper : 2;
-    char pad3[0x18];
-    u32 low : 26;
-    u32 cached : 1;
-    u32 cached2 : 1;
-    u32 high : 4;
-    char pad4[0x1dc];
-    u32 addr;
-    int index;
-    u32 addr2;
-    int index2;
-} Context;
-
+/* VramUpload with the upload flags split out. */
 typedef struct {
     void *item;
     int kind;
-    Context *ctx;
-    u32 skip : 1;
+    Object3d *object;
+    u32 useExistingAddress : 1;
     u32 offset : 22;
-    u32 middle : 6;
-    u32 clear : 1;
-    u32 mode : 1;
-    u32 alloc : 1;
+    u32 unused : 6;
+    u32 clearMove : 1;
+    u32 compressedExtra : 1;
+    u32 acquire : 1;
     const void *source;
     u32 size;
-} Entry;
+} Upload;
 
-typedef struct {
+/* The first count check starts inside the upload array. */
+extern struct {
     char pad[0x40];
-    unsigned short head, tail, count;
-} Queue;
+    u16 firstUpload, nextUpload, uploadCount;
+} data_0218fbe8;
 
-typedef struct {
-    char pad[0x1940];
-    union {
-        Entry entries[256];
-        struct {
-            char pad[0x17c0];
-            Queue q;
-        } ring;
-    } u;
-} Globals;
-
-extern Globals gTextureVram;
-extern Queue data_0218fbe8;
-extern Node_0200fb18 *TextureVram_FindReusableTexture(Query_0200fb18 *query);
-extern Node_0200fd1c *TextureVram_FindReusablePalette(ModelPalette *query);
-extern int TextureVram_AcquireBlock(void *arg, Node *node, int kind, int locked, int skip);
-extern u32 TextureVram_FindTextureSpace(Query *q);
-extern u32 TextureVram_FindPaletteSpace(ModelPalette *q);
+extern VramBlock *TextureVram_FindReusableTexture(ModelTexture *query);
+extern VramBlock *TextureVram_FindReusablePalette(ModelPalette *query);
+extern int TextureVram_AcquireBlock(void *item, VramBlock *node, int kind, int locked, int notShared);
+extern unsigned int TextureVram_FindTextureSpace(TextureSize *texture);
+extern unsigned int TextureVram_FindPaletteSpace(ModelPalette *q);
 extern void TextureVram_FatalErrorStub(void);
 
 int TextureVram_ProcessUpload(void) {
-    Globals *g = &gTextureVram;
-    Entry *e;
+    TextureVram *vram = &gTextureVram;
+    Upload *upload;
 
-    if (data_0218fbe8.count == 0) {
+    if (data_0218fbe8.uploadCount == 0) {
         return 0;
     }
-    if (g->u.ring.q.tail == g->u.ring.q.head) {
+    if (vram->nextUpload == vram->firstUpload) {
         return 0;
     }
-    e = &g->u.entries[g->u.ring.q.head];
-    if (e->ctx != 0) {
-        switch (e->kind) {
-            case 0: {
-                Item *item = e->item;
+    upload = (Upload *)&vram->uploads[vram->firstUpload];
+    if (upload->object != 0) {
+        switch (upload->kind) {
+        case VRAM_KIND_TEXTURE: {
+            ModelTexture *item = upload->item;
 
-                if (!e->skip) {
-                    Node_0200fb18 *n = TextureVram_FindReusableTexture((Query_0200fb18 *)item);
+            if (!upload->useExistingAddress) {
+                VramBlock *block = TextureVram_FindReusableTexture(item);
 
-                    if (n != 0) {
-                        if (e->alloc) {
-                            if (!TextureVram_AcquireBlock(item, (Node *)n, 0, 0, 0)) {
-                                return 0;
-                            }
-                        }
-                        break;
-                    } else {
-                        u32 addr;
-                        Context *ctx = e->ctx;
-
-                        if (ctx->cached && ctx->index == item - ctx->items) {
-                            addr = ctx->addr;
-                            if (e->clear) {
-                                ctx->cached = 0;
-                            }
-                        } else {
-                            addr = TextureVram_FindTextureSpace((Query *)item);
-                        }
-                        if (addr == 0x80000) {
-                            TextureVram_FatalErrorStub();
-                            for (;;) {
-                            }
-                        }
-                        item->addr = addr;
-                        if (e->alloc) {
-                            if (!TextureVram_AcquireBlock(item, 0, 0, 0, 0)) {
-                                return 0;
-                            }
+                if (block != 0) {
+                    if (upload->acquire) {
+                        if (!TextureVram_AcquireBlock(item, block, VRAM_KIND_TEXTURE, 0, 0)) {
+                            return 0;
                         }
                     }
-                }
-                DC_FlushRange(e->source, e->size);
-                GX_BeginLoadTex();
-                if (e->mode) {
-                    if (item->addr < 0x20000) {
-                        GX_LoadTex(e->source, (item->addr >> 1) + 0x20000, e->size);
-                    } else {
-                        GX_LoadTex(e->source, ((item->addr - 0x40000) >> 1) + 0x30000, e->size);
-                    }
+                    break;
                 } else {
-                    GX_LoadTex(e->source, item->addr + e->offset, e->size);
-                }
-                GX_EndLoadTex();
-                break;
-            }
-            case 1: {
-                ModelPalette *item = e->item;
+                    u32 address;
+                    Object3d *object = upload->object;
 
-                if (!e->skip) {
-                    Node_0200fd1c *n = TextureVram_FindReusablePalette(item);
-
-                    if (n != 0) {
-                        if (e->alloc) {
-                            if (!TextureVram_AcquireBlock(item, (Node *)n, 1, 0, 0)) {
-                                return 0;
-                            }
+                    if (object->textureMovePending && object->movedTexture == item - object->model.textures) {
+                        address = object->newTextureAddress;
+                        if (upload->clearMove) {
+                            object->textureMovePending = 0;
                         }
-                        break;
                     } else {
-                        u32 addr;
-                        Context *ctx = e->ctx;
-
-                        if (ctx->cached2 && ctx->index2 == item - ctx->others) {
-                            addr = ctx->addr2;
-                            if (e->clear) {
-                                ctx->cached2 = 0;
-                            }
-                        } else {
-                            addr = TextureVram_FindPaletteSpace(item);
+                        address = TextureVram_FindTextureSpace((TextureSize *)item);
+                    }
+                    if (address == 0x80000) {
+                        TextureVram_FatalErrorStub();
+                        for (;;) {
                         }
-                        if (addr == 0x80000) {
-                            TextureVram_FatalErrorStub();
-                            for (;;) {
-                            }
-                        }
-                        item->address = addr;
-                        if (e->alloc) {
-                            if (!TextureVram_AcquireBlock(item, 0, 1, 0, 0)) {
-                                return 0;
-                            }
+                    }
+                    item->address = address;
+                    if (upload->acquire) {
+                        if (!TextureVram_AcquireBlock(item, 0, VRAM_KIND_TEXTURE, 0, 0)) {
+                            return 0;
                         }
                     }
                 }
-                DC_FlushRange(e->source, e->size);
-                GX_BeginLoadTexPltt();
-                GX_LoadTexPltt(e->source, item->address + e->offset, e->size);
-                GX_EndLoadTexPltt();
-                break;
             }
+            DC_FlushRange(upload->source, upload->size);
+            GX_BeginLoadTex();
+            if (upload->compressedExtra) {
+                if (item->address < 0x20000) {
+                    GX_LoadTex(upload->source, (item->address >> 1) + 0x20000, upload->size);
+                } else {
+                    GX_LoadTex(upload->source, ((item->address - 0x40000) >> 1) + 0x30000, upload->size);
+                }
+            } else {
+                GX_LoadTex(upload->source, item->address + upload->offset, upload->size);
+            }
+            GX_EndLoadTex();
+            break;
+        }
+        case VRAM_KIND_PALETTE: {
+            ModelPalette *item = upload->item;
+
+            if (!upload->useExistingAddress) {
+                VramBlock *block = TextureVram_FindReusablePalette(item);
+
+                if (block != 0) {
+                    if (upload->acquire) {
+                        if (!TextureVram_AcquireBlock(item, block, VRAM_KIND_PALETTE, 0, 0)) {
+                            return 0;
+                        }
+                    }
+                    break;
+                } else {
+                    u32 address;
+                    Object3d *object = upload->object;
+
+                    if (object->paletteMovePending && object->movedPalette == item - object->model.palettes) {
+                        address = object->newPaletteAddress;
+                        if (upload->clearMove) {
+                            object->paletteMovePending = 0;
+                        }
+                    } else {
+                        address = TextureVram_FindPaletteSpace(item);
+                    }
+                    if (address == 0x80000) {
+                        TextureVram_FatalErrorStub();
+                        for (;;) {
+                        }
+                    }
+                    item->address = address;
+                    if (upload->acquire) {
+                        if (!TextureVram_AcquireBlock(item, 0, VRAM_KIND_PALETTE, 0, 0)) {
+                            return 0;
+                        }
+                    }
+                }
+            }
+            DC_FlushRange(upload->source, upload->size);
+            GX_BeginLoadTexPltt();
+            GX_LoadTexPltt(upload->source, item->address + upload->offset, upload->size);
+            GX_EndLoadTexPltt();
+            break;
+        }
         default:
             return 0;
         }
     }
-    g->u.ring.q.count--;
-    if (e->ctx != 0) {
-        e->ctx->refs--;
-        if (e->ctx->refs == 0) {
-            e->ctx->active = 0;
+    vram->uploadCount--;
+    if (upload->object != 0) {
+        upload->object->uploadCount--;
+        if (upload->object->uploadCount == 0) {
+            upload->object->uploading = 0;
         }
     }
-    g->u.ring.q.head++;
-    if (g->u.ring.q.head >= 0x100) {
-        g->u.ring.q.head = 0;
+    vram->firstUpload++;
+    if (vram->firstUpload >= sizeof(vram->uploads) / sizeof(vram->uploads[0])) {
+        vram->firstUpload = 0;
     }
     return 1;
 }

@@ -1,10 +1,5 @@
 #include "../game/ov002_turn.h"
 
-/* The handler reads the first two request values through a different label. */
-extern struct {
-    char pad[0xa0];
-    u16 values[8];
-} gOv002_DuelRequestAndReply;
 extern struct {
     char pad[0x808];
     u32 count;
@@ -58,77 +53,77 @@ int Ov002_RunPlayerRequest(void) {
         case 1:
         case 2:
             finished = Ov002_RunHandDiscardOrSendRequest(TURN.requestPlayer,
-                    gOv002_DuelRequestAndReply.values[0], gOv002_DuelRequestAndReply.values[1]);
+                    REQUEST.values[0], REQUEST.values[1]);
             break;
         case 3:
             finished = Ov002_RunRandomHandSendRequest(TURN.requestPlayer,
-                    gOv002_DuelRequestAndReply.values[0], gOv002_DuelRequestAndReply.values[1], 1);
+                    REQUEST.values[0], REQUEST.values[1], 1);
             break;
         case 4:
             finished = Ov002_RunRandomHandSendRequest(TURN.requestPlayer,
-                    gOv002_DuelRequestAndReply.values[0], gOv002_DuelRequestAndReply.values[1], 0);
+                    REQUEST.values[0], REQUEST.values[1], 0);
             break;
         case 5:
             finished = Ov002_RunRandomHandChoiceRequest(TURN.requestPlayer,
-                    gOv002_DuelRequestAndReply.values[0], gOv002_DuelRequestAndReply.values[1]);
+                    REQUEST.values[0], REQUEST.values[1]);
             break;
         case 6:
             finished = Ov002_RunChooseOtherHandCardRequest(TURN.requestPlayer,
-                    gOv002_DuelRequestAndReply.values[0], gOv002_DuelRequestAndReply.values[1]);
+                    REQUEST.values[0], REQUEST.values[1]);
             break;
         case 7:
             finished = Ov002_RunChooseHandCardRequest(
-                    TURN.requestPlayer, gOv002_DuelRequestAndReply.values[0]);
+                    TURN.requestPlayer, REQUEST.values[0]);
             break;
         case 8:
             finished = Ov002_RunShowOtherDeckRequest(TURN.requestPlayer);
             break;
         case 9:
             finished = Ov002_RunTributeChoiceRequest(TURN.requestPlayer,
-                    gOv002_DuelRequestAndReply.values[0], gOv002_DuelRequestAndReply.values[1]);
+                    REQUEST.values[0], REQUEST.values[1]);
             break;
         case 10:
             finished = Ov002_RunEffectTargetRequest(TURN.requestPlayer,
-                    gOv002_DuelRequestAndReply.values[0], gOv002_DuelRequestAndReply.values[1]);
+                    REQUEST.values[0], REQUEST.values[1]);
             break;
         case 11:
             finished = Ov002_RunChangeControlRequest(
-                    TURN.requestPlayer, gOv002_DuelRequestAndReply.values[0]);
+                    TURN.requestPlayer, REQUEST.values[0]);
             break;
         case 12:
             finished =
-                    Ov002_RunVanitysCallRequest(TURN.requestPlayer, gOv002_DuelRequestAndReply.values[0]);
+                    Ov002_RunVanitysCallRequest(TURN.requestPlayer, REQUEST.values[0]);
             break;
         case 13:
             finished =
-                    Ov002_RunMonsterTypeRequest(TURN.requestPlayer, gOv002_DuelRequestAndReply.values[0]);
+                    Ov002_RunMonsterTypeRequest(TURN.requestPlayer, REQUEST.values[0]);
             break;
         case 14:
-            finished = Ov002_RunAttributeRequest(TURN.requestPlayer, gOv002_DuelRequestAndReply.values[0],
-                    gOv002_DuelRequestAndReply.values[1]);
+            finished = Ov002_RunAttributeRequest(TURN.requestPlayer, REQUEST.values[0],
+                    REQUEST.values[1]);
             break;
         case 15:
             finished = Ov002_RunCardListChoiceRequest(
-                    TURN.requestPlayer, gOv002_DuelRequestAndReply.values[0]);
+                    TURN.requestPlayer, REQUEST.values[0]);
             break;
         case 16:
             finished = Ov002_CompleteRequest16(TURN.requestPlayer);
             break;
         case 17:
             finished = Ov002_RunGraveCardChoiceRequest(TURN.requestPlayer,
-                    gOv002_DuelRequestAndReply.values[0], gOv002_DuelRequestAndReply.values[1]);
+                    REQUEST.values[0], REQUEST.values[1]);
             break;
         case 18:
-            finished = Ov002_RunCardPromptRequest(TURN.requestPlayer, gOv002_DuelRequestAndReply.values[0],
-                    gOv002_DuelRequestAndReply.values[1]);
+            finished = Ov002_RunCardPromptRequest(TURN.requestPlayer, REQUEST.values[0],
+                    REQUEST.values[1]);
             break;
         case 19:
             finished = Ov002_RunShowSelectionRequest(TURN.requestPlayer,
-                    gOv002_DuelRequestAndReply.values[0], gOv002_DuelRequestAndReply.values[1]);
+                    REQUEST.values[0], REQUEST.values[1]);
             break;
         case 20:
             finished =
-                    Ov002_RunDamageStepRequest(TURN.requestPlayer, gOv002_DuelRequestAndReply.values[0]);
+                    Ov002_RunDamageStepRequest(TURN.requestPlayer, REQUEST.values[0]);
             break;
         case 21:
             finished = Ov002_RunCoinTossRequest();
@@ -137,8 +132,8 @@ int Ov002_RunPlayerRequest(void) {
             finished = Ov002_RunDiceRollRequest();
             break;
         case 23:
-            finished = Ov002_RunNumberRequest(TURN.requestPlayer, gOv002_DuelRequestAndReply.values[0],
-                    gOv002_DuelRequestAndReply.values[1]);
+            finished = Ov002_RunNumberRequest(TURN.requestPlayer, REQUEST.values[0],
+                    REQUEST.values[1]);
             break;
         default:
             return 1;

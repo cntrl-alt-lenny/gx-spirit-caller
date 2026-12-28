@@ -1,3 +1,4 @@
+#include "../game/ov002_battle.h"
 #include "../game/ov002_turn.h"
 #include "../game/ov002_effects.h"
 
@@ -22,15 +23,14 @@ int Ov002_TriggerMarkedCardEffect(int cardId) {
 
         slot = firstSlot;
         if (slot <= lastSlot) {
-            cursor = (char *)(ROW_BYTES(side) + firstSlot * 20);
+            cursor = (char *)(ROW_BYTES(side) + firstSlot * sizeof(Ov002Slot));
             do {
 
                 if (Ov002_GetSlotCardId(side, slot) == cardId && CURSOR_SLOT(cursor).faceUp != 0 &&
                         (((CURSOR_SLOT(cursor).flags >> 1) | (CURSOR_SLOT(cursor).flags >> 2)) &
                                 1) == 0 &&
                         ((CURSOR_SLOT(cursor).flags >> 5) & 1) != 0) {
-                    Ov002_TryTriggerEffect(((side << 31) & 0x80000000) | 0x200000 |
-                                                   ((slot << 16) & 0x1f0000) | (u16)cardId,
+                    Ov002_TryTriggerEffect(SLOT_TRIGGER(side, slot, cardId),
                             (u16)COPY(SLOT(side, slot).card), 0);
                     Ov002_QueueSetSlotFlag(side, slot, 5, 0);
                     return 1;

@@ -1,6 +1,7 @@
 #include "../game/ov006_core.h"
+#include "../game/script_lists.h"
 
-extern const u32 gPackPageFrameScript[], gPackPageListScript[];      /* the scripts */
+extern const u32 gPackPageListScript[];      /* the scripts */
 
 int Ov006_OpenPackPage(PackPage *page) {
     page->ready = 0;
@@ -18,7 +19,7 @@ int Ov006_OpenPackPage(PackPage *page) {
         page->places[0].scrolls = page->places[0].count > PACK_ROWS ? 1 : 0;
     }
     if (page->frame == 0) {
-        page->frame = Script_Open(gPackPageFrameScript);
+        page->frame = Script_Open(gPackPageFrameScript.words);
         Script_Start(page->frame);
     }
     if (page->list == 0) {

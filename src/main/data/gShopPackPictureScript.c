@@ -1,20 +1,19 @@
 /* gShopPackPictureScript: the script that shows a pack in the shop (Ov008_ShowPackInfo). */
-#include "game/script_player.h"
+#include "game/script_lists.h"
+#include "game/script_objects.h"
 
-extern char gShopPackPictureModel0Commands[];
-extern char gShopPackPictureModel1Commands[];
-extern char gShopPackPictureModel2Commands[];
+extern u32 gShopPackPictureModel0Commands[];
+extern u32 gShopPackPictureModel1Commands[];
+extern u32 gShopPackPictureModel2Commands[];
 
-struct {
-    unsigned int begin;
-    ScriptPart parts[3];
-    unsigned int end;
-} gShopPackPictureScript = {
-    SCRIPT_BEGIN,
+ScriptList3 gShopPackPictureScript = {
     {
-        { gShopPackPictureModel0Commands, 3 },
-        { gShopPackPictureModel1Commands, 3 },
-        { gShopPackPictureModel2Commands, 3 },
+        SCRIPT_BEGIN,
+        {
+            { gShopPackPictureModel0Commands, OBJECT_3D },
+            { gShopPackPictureModel1Commands, OBJECT_3D },
+            { gShopPackPictureModel2Commands, OBJECT_3D },
+        },
+        SCRIPT_END,
     },
-    SCRIPT_END,
 };

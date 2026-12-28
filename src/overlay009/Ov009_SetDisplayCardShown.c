@@ -1,6 +1,6 @@
 #include "game/ov009_core.h"
+#include "game/script_lists.h"
 
-extern u32 gDisplayCardScript[];                 /* the script that shows the card */
 
 /* Shows the card with its text on the upper screen, or goes back to the digits. */
 int Ov009_SetDisplayCardShown(Display *display, int shown) {
@@ -10,7 +10,7 @@ int Ov009_SetDisplayCardShown(Display *display, int shown) {
     script = display->script;
     if (shown != 0) {
         if (script == 0) {
-            display->script = Script_Open(gDisplayCardScript);
+            display->script = Script_Open(gDisplayCardScript.words);
             Script_Start(display->script);
             Ov009_SetDisplayCard(display, display->card, 1);
         }

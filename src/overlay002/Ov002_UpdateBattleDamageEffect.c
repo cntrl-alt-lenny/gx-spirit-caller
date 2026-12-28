@@ -1,4 +1,6 @@
+#include "game/ov002_turn.h"
 #include "game/ov002_view.h"
+#include "game/script_lists.h"
 struct Ov002StatusPanel;
 struct Ov002BoardEntries;
 #include "game/ov002_animation.h"
@@ -8,32 +10,27 @@ struct Ov002BoardEntries;
 #include "game/ov002_core.h"
 #include "game/script_player.h"
 
-typedef struct {
-    short id;
-    short frame, palette;
-    short x, y, z;              /* offset of an upright card */
-    short rotX, rotY, rotZ;     /* offset of a rotated card */
-    short scale, pad14;
-    u8 kind, sub;
-} CardView;
-/* Interior labels for mode, attack, defence and destruction in each battle record. */
-typedef struct { int value; char pad4[52]; } SideField;
+#include "game/card_monster.h"
 
-extern struct { int mode, player; } gOv002_DuelInfo;
-extern SideField gOv002_BattleSides_Defending[], gOv002_BattleStats_Attack[], gOv002_BattleStats_Defense[],
+/* Interior labels for mode, attack, defence and destruction in each battle record. */
+typedef struct { int value; char pad4[sizeof(Ov002BattleCard) - sizeof(int)]; } SideField;
+
+extern SideField gOv002_BattleSides_Defending[], gOv002_BattleStats_Attack[],
+        gOv002_BattleStats_Defense[],
         gOv002_BattleDestroyed[];
 extern char gOv002_CardPictureNameFormat[];
 extern Ov002BoardView gOv002_BoardView;
-extern unsigned int gBattleCutInScript[], gBattleSupportsScript[];
 
 struct SoundEntry;
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
-extern Ov002BoardCard *Ov002_FetchBoardCardEntry(struct Ov002BoardEntries *board, int player, int area, int index);
-extern CardView *Ov002_GetCardViewInfo(void *unused, int id, int allowFallback, int player,
+extern Ov002BoardCard *Ov002_FetchBoardCardEntry(Ov002BoardEntries *board, int player,
+        int area, int index);
+extern CardMonster *Ov002_GetCardViewInfo(void *unused, int id, int allowFallback, int player,
         int slot);
 extern int Ov002_IsBattleSoundTick(Ov002Animation *effects, int side, int frame);
-extern void Ov002_StartLifePointChange(struct Ov002StatusPanel *self, signed long side, int delta, int mode);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *ctx);
+extern void Ov002_StartLifePointChange(Ov002StatusPanel *self, signed long side,
+        int delta, int mode);
+extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
 extern int Ov002_GetSlotRelationKind(Ov002CardStats *ctx, int side, int slot, int other, int index);
 
 /* Both damage amounts arrive in one word, with player zero in the low half.
@@ -57,7 +54,7 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
         int j;
         attacker = BATTLE.player;
         defender = BATTLE.other;
-        mine = gOv002_DuelInfo.player;
+        mine = DUEL_INFO.localPlayer;
         theirs = 1 - mine;
         board = &gOv002_BoardView.entries;
         if (self->timer < 12) {
@@ -72,7 +69,7 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
         }
         card = Ov002_FetchBoardCardEntry(board, player, slot, 0);
         firstId = card->cardId;
-        CardView *view = Ov002_GetCardViewInfo(self, firstId, 1, player, slot);
+        CardMonster *view = Ov002_GetCardViewInfo(self, firstId, 1, player, slot);
         if (self->shownId != view->id) {
             break;
         }
@@ -92,13 +89,13 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
         self->strength[attacker] = i;
         attack = gOv002_AttackAnimations;
         for (j = 0; j < BATTLE_SOUND_ROWS; j++, attack++) {
-            if (attack->kind == view->kind) {
+            if (attack->kind == view->tail.bytes.kind) {
                 self->effect[attacker] = attack->effectId;
                 self->sound[attacker] = attack->sounds[self->strength[attacker]];
                 break;
             }
         }
-        self->cutIn = Script_Open(gBattleCutInScript);
+        self->cutIn = Script_Open(gBattleCutInScript.words);
         Script_Start(self->cutIn);
         int flags = 0;
         if (BATTLE.direct) {
@@ -131,7 +128,7 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
             self->strength[1 - attacker] = i;
             Ov002AttackAnimation *reply = gOv002_AttackAnimations;
             for (j = 0; j < BATTLE_SOUND_ROWS; reply++, j++) {
-                if (reply->kind == view->kind) {
+                if (reply->kind == view->tail.bytes.kind) {
                     self->effect[1 - attacker] = reply->effectId;
                     self->sound[1 - attacker] = reply->sounds[self->strength[1 - attacker]];
                     break;
@@ -151,16 +148,17 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
                         mask |= 16;
                     }
                     ScriptObject_SetValue(part, 0, mask);
-                    ScriptObject_SetValue(part, 14, view->frame);
+                    ScriptObject_SetValue(part, 14, view->index);
                     ScriptObject_SetValue(part, 15, view->palette);
                     ScriptObject_SetValue(part, 10, view->scale);
-                    ScriptObject_SetValue(part, 13, view->sub);
-                    x += mask & 16 ? view->rotX : view->x;
-                    y += mask & 16 ? view->rotY : view->y;
-                    z += mask & 16 ? view->rotZ : view->z;
+                    ScriptObject_SetValue(part, 13, view->tail.bytes.sub);
+                    /* The first offsets are for an upright card, the second for a rotated card. */
+                    x += mask & 16 ? view->secondX : view->x;
+                    y += mask & 16 ? view->secondY : view->y;
+                    z += mask & 16 ? view->secondZ : view->z;
                 }
                 z -= 23;
-                x += self->selected.player == gOv002_DuelInfo.player ? 30 : -30;
+                x += self->selected.player == DUEL_INFO.localPlayer ? 30 : -30;
             } else {
                 int mask = 0;
                 if (BATTLE.sides[i].mode) {
@@ -210,10 +208,10 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
             }
         }
         Script_SetSharedValue(18, flags);
-        Script_SetSharedValue(19, self->selected.player != gOv002_DuelInfo.player ? 1 : 0);
+        Script_SetSharedValue(19, self->selected.player != DUEL_INFO.localPlayer ? 1 : 0);
         for (i = 0; i < 2; i++) {
             int shown;
-            if (self->selected.player == gOv002_DuelInfo.player) {
+            if (self->selected.player == DUEL_INFO.localPlayer) {
                 shown = i == 0 ? firstId : secondId;
             } else {
                 shown = i == 0 ? secondId : firstId;
@@ -262,7 +260,7 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
         defender = BATTLE.other;
         attackerSlot = BATTLE.slot;
         defenderSlot = BATTLE.otherSlot;
-        self->supports = Script_Open(gBattleSupportsScript);
+        self->supports = Script_Open(gBattleSupportsScript.words);
         Script_Start(self->supports);
         n = 0;
         for (i = FIRST_BACK_ROW; i <= FIELD_SLOT - 1; i++) {
@@ -339,7 +337,7 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
                     int x = self->position.x;
                     y = self->position.y;
                     z = self->position.z;
-                    if (attacker == gOv002_DuelInfo.player) {
+                    if (attacker == DUEL_INFO.localPlayer) {
                         x += side == 0 ? -54 : 54;
                     } else {
                         x += side == 0 ? 54 : -54;
@@ -372,7 +370,7 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
         int done;
         int damage[2];
         attacker = BATTLE.player;
-        me = gOv002_DuelInfo.player;
+        me = DUEL_INFO.localPlayer;
         defender = 1 - attacker;
         damage[0] = (u16)self->packed;
         damage[1] = (u16)(self->packed >> 16);

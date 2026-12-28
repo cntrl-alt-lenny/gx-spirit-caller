@@ -3,7 +3,7 @@
 
 extern int Ov002_CanEffectDestroySlot(Ov002Effect *card, int side, int slot, int check);
 extern int Ov002_CanTargetSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_GetSlotAttack(int player, int slot);
 int Ov002_FitsSlotDestroyOtherFaceUpLowAtk(Ov002Effect *effect, int player, int idx) {
     if (idx > 4) return 0;
     if (gOv002_Duel.players[player & 1].slots[idx].card.id == 0) return 0;

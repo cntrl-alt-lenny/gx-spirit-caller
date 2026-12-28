@@ -2,12 +2,14 @@
 
 extern int Card_IsLvMonster(int id);
 extern void Ov002_AddToDuelRecord(int id, int amount);
-extern int Ov002_FindFreeMonsterZone(int arg0);
+extern int Ov002_FindFreeMonsterZone(int player);
 extern void Ov002_QueueSetHandOpen(int player, int open);
 extern void Ov002_QueueDeckShuffle(int player);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect,
+        Ov002Effect *unusedContext);
 extern void Ov002_RequestShowOtherDeck(int player);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
+        int sourceAndFlags);
 
 /* An empty list opens the hand and offers the opponent a look at the deck.
  * Then close the hand and shuffle. */
@@ -68,7 +70,8 @@ int Ov002_ResolveSummonNamedListChoice(Ov002Effect *effect, Ov002Effect *previou
             }
         }
         EFFECTS.targetIndex = Ov002_FindFreeMonsterZone(player);
-        Ov002_StartSpecialSummonAskPosition(player, Ov002_GetChosenListCard(), 1, (unsigned short)summonFlags |
+        Ov002_StartSpecialSummonAskPosition(player, Ov002_GetChosenListCard(), 1,
+                (unsigned short)summonFlags |
                 (effect->id << 16));
         return 0x7d;
     case 0x7d:

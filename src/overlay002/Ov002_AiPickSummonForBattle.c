@@ -3,7 +3,7 @@
 #include "game/ov002_core.h"
 extern int Ov002_CountMonsters(int player);
 extern int Ov002_CountsAsTwoTributes(int summoner, int id, int player, int slot);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *ctx);
+extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
 extern int Ov002_GetNormalSummonOrSetMask(int player, int copy);
 extern int Ov002_AiGetCardPositionPreference(int player, int id, int faceUp, int specialSummon);
 extern int Ov002_AiShouldKeepCard(int player, int priority, int id);

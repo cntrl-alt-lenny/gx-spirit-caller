@@ -1,7 +1,8 @@
+#include "game/sound_mutexes.h"
+
 #include <nitro/os_sync.h>
 
 extern int gSndInitDone;
-extern int gSndMutex;
 extern void SND_CommandInit(void);
 extern void SND_AlarmInit(void);
 

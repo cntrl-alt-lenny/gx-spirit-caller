@@ -3,7 +3,7 @@
 extern int Ov002_GetSlotAttack(int player, int slot);
 
 /* Fits face-up monsters in Attack Position. Once Ov002_ResolveDestroyByExtremeStat has stored the
- * highest ATK in targets[0] and set unk7, only monsters with that ATK fit. */
+ * highest ATK in targets[0] and set statStored, only monsters with that ATK fit. */
 int Ov002_FitsSlotHammerShot(Ov002Effect *effect, int player, int slot) {
     if (slot >= MONSTER_SLOTS) {
         return 0;
@@ -17,7 +17,7 @@ int Ov002_FitsSlotHammerShot(Ov002Effect *effect, int player, int slot) {
     if (SLOT(player, slot).battlePosition != 0) {
         return 0;
     }
-    if (effect->unk7 != 0) {
+    if (effect->statStored != 0) {
         return effect->targets[0] == Ov002_GetSlotAttack(player, slot);
     }
     return 1;

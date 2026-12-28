@@ -1,3 +1,5 @@
+#include "game/network_text.h"
+
 /* gGt2TimeMessageTag (8 bytes, 4-aligned): string constant.
  * "time" (4 chars + NUL, zero-padded to 8 bytes (automatic from array size
  * > literal length)).

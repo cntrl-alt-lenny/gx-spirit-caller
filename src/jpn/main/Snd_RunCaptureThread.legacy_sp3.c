@@ -1,3 +1,5 @@
+#include "../game/message_queues.h"
+
 /* Snd_RunCaptureThread: message-pump loop on the global gSndCaptureMessageQueue queue.
  * Blocking-receive each message (a dispatch record pointer), run its two
  * setup calls, then invoke its vtable's handler with a 5th stack arg.
@@ -22,7 +24,6 @@ typedef struct {
     int f_38;
 } vtable_t;
 
-extern int gSndCaptureMessageQueue;
 extern void DC_InvalidateRange(int a, int b);
 
 void Snd_RunCaptureThread(void) {

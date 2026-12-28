@@ -2,20 +2,20 @@
 
 /* The console's settings in shared memory, as far as this file reads them. */
 typedef struct {
-    unsigned char unk00[2];
+    unsigned char pad00[2];
     unsigned char unk02_0 : 4;
-    unsigned char unk02_4 : 4;
+    unsigned char : 4;
     unsigned char birthMonth;     /* 0x03 (guess: which of the two is the month) */
     unsigned char birthDay;       /* 0x04 */
-    unsigned char unk05;
+    unsigned char pad05;
     unsigned short nickname[10];  /* 0x06 */
     unsigned char nicknameLength; /* 0x1a */
-    unsigned char unk1b;
+    unsigned char pad1b;
     unsigned short comment[26];   /* 0x1c (guess) */
     unsigned char commentLength;  /* 0x50 */
-    unsigned char unk51[0x13];
+    unsigned char pad51[0x13];
     unsigned short language : 3;  /* 0x64 */
-    unsigned short unk64_3 : 13;
+    unsigned short : 13;
 } ConsoleSettings;
 
 #define CONSOLE_SETTINGS ((ConsoleSettings *)0x027ffc80)
@@ -31,7 +31,7 @@ typedef struct OwnerInfo {
     unsigned short commentLength;  /* 0x4e */
 } OwnerInfo;                       /* 0x50 bytes */
 
-/* What the owner has entered in the console's own menu. */
+/* Both text buffers are copied in full, with their lengths stored separately. */
 void OS_GetOwnerInfo(OwnerInfo *out) {
     ConsoleSettings *settings = CONSOLE_SETTINGS;
 

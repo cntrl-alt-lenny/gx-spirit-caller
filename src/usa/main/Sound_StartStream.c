@@ -9,24 +9,18 @@ typedef struct {
     int unk8;
 } CursorPart;
 
-/* The 16 entries that follow the two cursors. */
-typedef struct {
-    int value;
-    unsigned char unk4[3];
-    unsigned char flag;
-} CursorEntry;
-
 extern int Mod(int, int);
-extern void *NNS_SndArcGetStrmInfo(int strm);
+extern void *NNS_SndArcGetStrmInfo(int idx);
 extern unsigned int NNS_SndArcGetFileOffset(unsigned int file);
 extern int Sound_AllocStreamChannels(SoundStreamPlayer *player);
 extern void Sound_ReleaseStreamChannels(SoundStreamPlayer *player);
-extern int NNS_SndStrmSetup(SndStrm *strm,int format, int buffer, int size, int timer,
-                            int interval, SndStrmCallback callback, void *arg);
+extern int NNS_SndStrmSetup(SndStrm *p, int format, int waveBuffer, int totalBytes,
+    int timer, int bufferInterval,
+    SndStrmCallback callback, void *arg);
 /* The stream's callback. */
 extern void Sound_QueueStreamRefill(int status, int channelCount, void **buffers,
                                     unsigned int length, int format, void *arg);
-extern void NNS_SndStrmSetChannelPan(SndStrm *strm, int channel, int pan);
+extern void NNS_SndStrmSetChannelPan(SndStrm *stream, int channel, int pan);
 extern int NNS_SndStrmStart(SndStrm *strm);
 extern void Sound_SetStreamVolume(SoundStreamPlayer *player, int volume, unsigned short frames);
 
@@ -75,16 +69,16 @@ int Sound_StartStream(SoundStreamPlayer *player) {
             player->pan.current = player->pan.target = 64 << 8;
             player->pan.frames = 0;
             for (i = 0; i < 16; i++) {
-                ((CursorEntry *)((unsigned char *)player->cursors + 0x40))[i].value = 0;
-                ((CursorEntry *)((unsigned char *)player->cursors + 0x40))[i].flag = 0xff;
+                player->data->slots[i].key = 0;
+                player->data->slots[i].sub = 0xff;
             }
             player->endCountdown = 0;
-            player->unkb4 = 0;
+            player->nextAdpcmSlot = 0;
             player->pos = NNS_SndArcGetFileOffset(info->fileId);
-            player->unkbd = info->unk4;
+            player->archiveVolume = info->unk4;
             player->channelCount = player->header->channelCount;
             player->queuedCount = 0;
-            player->unkbf = player->unkc2 = 0;
+            player->decodeAdpcm = player->unkc2 = 0;
             player->sampleBytes = 2;
             player->blockStep = 0x100;
             switch (player->header->waveType) {
@@ -104,7 +98,7 @@ int Sound_StartStream(SoundStreamPlayer *player) {
                 break;
             case 2:
                 format = 1;
-                player->unkbf = 1;
+                player->decodeAdpcm = 1;
                 player->blockSamples = player->header->blockSamples;
                 player->channelOffset = player->header->blockBytes;
                 header = player->header;

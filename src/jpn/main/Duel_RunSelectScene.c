@@ -1,3 +1,5 @@
+#include "../game/duel_select_text.h"
+
 #include <nitro/types.h>
 #include <nitro/g2.h>
 #include <nitro/mi.h>
@@ -21,8 +23,6 @@ extern TextState gTextState;
 struct CardFiles;
 extern struct CardFiles gDuelSelectCardDataWork;
 extern char gSave_Name[];
-extern int data_020c4e08[],gDuelSelectPlaceNames[];
-extern s8 gDuelSelectYouName[],gDuelSelectPlayerLineFormat[],gDuelSelectYourDeckText[],gDuelSelectLineFormat[],gDuelSelectHumanVsCpuText[],gDuelSelectCpuVsCpuText[],gDuelSelectCpuVsHumanText[],gDuelSelectFirstPlayerFormat[],gDuelSelectJankenOrderText[],gDuelSelectTimeLimitFormat[],gDuelSelectTimeLimitOnText[],gDuelSelectNoText[],gDuelSelectRandomFormat[],gDuelSelectFormatLabel[],gDuelSelectPlaceFormat[],gDuelSelectPuzzleFormat[],gDuelSelectPaletteSwapFormat[],gDuelSelectOnText[],gDuelSelectOffText[],gDuelSelectAgingFormat[],gDuelSelectCursorText[];
 extern void Text_LoadFonts(int mask);
 struct CardFiles;
 extern int CardData_SetWork(struct CardFiles *files);

@@ -1,7 +1,6 @@
 #include "../game/ov013_core.h"
 
-/* Loads a new background for BG0 of the lower screen, if one is waiting. Nothing in this overlay
- * asks for it. */
+/* Load the waiting BG0 picture and release its file. */
 void Ov013_LoadNewBackground(void) {
     GraphicsLoadRequest load;
     AcademyWork *work = &gOv013_Work;

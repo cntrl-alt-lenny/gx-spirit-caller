@@ -1,14 +1,8 @@
+#include "game/object_fade.h"
+
 /* Keep the initialiser so that the compiler emits both references to the fade state. */
 #include <nitro/types.h>
 
-typedef struct {
-    int active;
-    int value;
-    short start;
-    short end;
-    short duration;
-    short elapsed;
-} FadeState;
 FadeState gObject3dFade = { 0 };
 extern float _fflt(int x);
 extern float _fdiv(float a, float b);

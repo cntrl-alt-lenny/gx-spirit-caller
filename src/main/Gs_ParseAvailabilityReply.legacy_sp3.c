@@ -1,33 +1,32 @@
+#include "game/system_values.h"
+
 #include <runtime/string.h>
 
-typedef struct {
-    char _pad0[0x6];
-    unsigned short x6;
-} Hdr;
+#include "game/datagrams.h"
 
-extern Hdr gGsAvailabilityCheck;
 extern unsigned char gGsAvailabilityAddress_Ip[];
-extern unsigned char gGsAvailabilityReplyHeader[];
 
-int Gs_ParseAvailabilityReply(signed char *name, int len, unsigned char *hdr, int *out) {
-    int v;
+/* Only accept flags from the expected server and port. */
+int Gs_ParseAvailabilityReply(signed char *reply, int len, unsigned char *sender, int *out) {
+    int flags;
+    SocketAddress *from = (SocketAddress *)sender;
 
     if (len < 7) {
         return 1;
     }
-    if (memcmp(hdr + 4, gGsAvailabilityAddress_Ip, 4) != 0) {
+    if (memcmp(&from->address, gGsAvailabilityAddress_Ip, 4) != 0) {
         return 1;
     }
-    if (*(unsigned short *)(hdr + 2) != gGsAvailabilityCheck.x6) {
+    if (from->port != gGsAvailabilityCheck.server.port) {
         return 1;
     }
-    if (memcmp((unsigned char *)name, gGsAvailabilityReplyHeader, 3) != 0) {
+    if (memcmp((unsigned char *)reply, gGsAvailabilityReplyHeader, 3) != 0) {
         return 1;
     }
-    v = (name[3] << 24) & 0xff000000;
-    v |= (name[4] << 16) & 0xff0000;
-    v |= (name[5] << 8) & 0xff00;
-    v |= name[6] & 0xff;
-    *out = v;
+    flags = (reply[3] << 24) & 0xff000000;
+    flags |= (reply[4] << 16) & 0xff0000;
+    flags |= (reply[5] << 8) & 0xff00;
+    flags |= reply[6] & 0xff;
+    *out = flags;
     return 0;
 }

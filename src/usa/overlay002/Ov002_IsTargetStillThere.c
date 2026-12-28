@@ -1,40 +1,43 @@
+#include "../game/ov002_effects.h"
 #include "../game/ov002_effect.h"
 
-struct Row { unsigned id:13; unsigned bit13:1; unsigned pad:8; unsigned field:8; unsigned rest:2; char tail[16]; };
-struct SideRow { char prefix[48]; struct Row row; };
-struct Entry { u16 id:13; u16 state:2; u16 rest:1; u16 other; };
-extern char gOv002_Duel[];
-extern struct Entry gOv002_DuelCardRecords[];
-int Ov002_IsTargetStillThere(Ov002Effect *effect, int idx, int *out) {
-    Ov002PackedTarget *p;
+extern Ov002CardRecord gOv002_DuelCardRecords[];
+
+/* Write the packed location if requested and return whether the target is still there. */
+int Ov002_IsTargetStillThere(Ov002Effect *effect, int index, int *location) {
+    Ov002PackedTarget *target;
     int count;
-    unsigned kind;
-    unsigned side;
-    unsigned offset;
-    unsigned base;
-    struct Row *row;
-    unsigned number;
-    if (idx < 5) p = &effect->packedTargets[idx];
-    else p = &gOv002_ExtraTargets.packed[(effect->targetBase + idx - 5) % 128];
-    if (out != 0) *out = (u16)((u8)p->player | ((u8)p->slot << 8));
-    count = effect->unk7 > effect->targetCount ? effect->unk7 : effect->targetCount;
-    if (idx >= count) return 0;
-    kind = p->slot;
-    if (kind > 10) return 0;
-    side = p->player;
-    offset = (side & 1) * 0x868;
-    base = offset + (unsigned)gOv002_Duel;
-    if (((struct SideRow *)(base + kind * 20))->row.id == 0) return 0;
-    row = (struct Row *)(base + 0x30);
-    number = p->copy;
-    if (number != row[kind].field * 2 + row[kind].bit13) return 0;
-    return p->state == gOv002_DuelCardRecords[number].state;
+    u32 slot, player, copy;
+    u32 offset, base;
+    Ov002Slot *slots;
+
+    if (index < 5) {
+        target = &effect->packedTargets[index];
+    } else {
+        target = &gOv002_ExtraTargets.packed[(effect->targetBase + index - 5) % 128];
+    }
+    if (location != 0) {
+        *location = (u16)((u8)target->player | ((u8)target->slot << 8));
+    }
+    count = effect->choiceCount > effect->targetCount ? effect->choiceCount : effect->targetCount;
+    if (index >= count) {
+        return 0;
+    }
+    slot = target->slot;
+    if (slot > FIELD_SLOT) {
+        return 0;
+    }
+    player = target->player;
+    offset = PLAYER_OFFSET(player);
+    base = offset + (u32)&DUEL;
+    if (CURSOR_SLOT(base + SLOT_OFFSET(slot)).card.id == 0) {
+        return 0;
+    }
+    slots = ((Ov002Player *)base)->slots;
+    copy = target->copy;
+    if (copy != COPY(slots[slot].card)) {
+        return 0;
+    }
+    return target->state == gOv002_DuelCardRecords[copy].count;
 }
-
-
-
-
-
-
-
 

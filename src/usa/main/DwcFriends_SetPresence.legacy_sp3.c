@@ -9,18 +9,18 @@ extern State *gDwcFriends;
 extern int DwcLogin_IsLoggedIn(void);
 extern int Gp_SetStatus(GpConnection **self, int mode, char *first, char *second);
 
-int DwcFriends_SetPresence(int id, char *a, char *b) {
+int DwcFriends_SetPresence(int status, char *statusString, char *locationString) {
     if (gDwcFriends == 0 || DwcLogin_IsLoggedIn() == 0) {
         return 0;
     }
-    if (id == -1) {
-        id = (*gDwcFriends->owner)->status;
+    if (status == -1) {
+        status = (*gDwcFriends->owner)->status;
     }
-    if (a == 0) {
-        a = (*gDwcFriends->owner)->statusString;
+    if (statusString == 0) {
+        statusString = (*gDwcFriends->owner)->statusString;
     }
-    if (b == 0) {
-        b = (*gDwcFriends->owner)->locationString;
+    if (locationString == 0) {
+        locationString = (*gDwcFriends->owner)->locationString;
     }
-    return Gp_SetStatus(gDwcFriends->owner, id, a, b);
+    return Gp_SetStatus(gDwcFriends->owner, status, statusString, locationString);
 }

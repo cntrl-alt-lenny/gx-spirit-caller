@@ -2,11 +2,11 @@
 #include "game/ov002_field.h"
 #include "game/ov002_decision_cards.h"
 
-extern int Ov002_CountSlotMatches(int self, int arg2);
+extern int Ov002_CountSlotMatches(int player, int cardId);
 extern int Ov002_CountInHand(int player, int cardId);
 
-/* Use it when the opponent's Grave holds five or more cards. With Exchange of the Spirit in hand or on
- * the field, over 1000 LP and 15 cards in the own Grave are reason enough too. */
+/* Five opposing Graveyard cards suffice. The Exchange of the Spirit route needs
+ * over 1000 LP and at least 15 cards in our Graveyard. */
 int Ov002_AiUsesSoulRelease(Ov002Effect *effect) {
     int player = effect->player;
 

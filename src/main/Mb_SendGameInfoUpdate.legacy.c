@@ -1,5 +1,3 @@
-/* Mb_SendGameInfoUpdate: the next beacon tells who has joined the game, with up to four players
- * that were not sent yet. */
 #include "game/download_play.h"
 #include <nitro/mi.h>
 
@@ -9,13 +7,14 @@ typedef unsigned int u32;
 
 extern MbPlayer gMbRosterPlayers[];
 
+/* Each roster beacon carries up to four child records. A version change restarts the roster. */
 void Mb_SendGameInfoUpdate(int gameGroup, unsigned short groupId, unsigned char flags) {
     int i;
     unsigned int count;
     MbPlayer *member;
     int offset;
-    u32 missing;
-    int bit;
+    u32 unsentPlayers;
+    int playerBit;
 
     if (data_021a9850.version != data_021a9850.current->version) {
         Mb_RestartRosterUpdate();
@@ -32,20 +31,20 @@ void Mb_SendGameInfoUpdate(int gameGroup, unsigned short groupId, unsigned char 
     if (gMbGameInfoCallbackTiming == 0 && gMbGameInfoSendCallback) {
         gMbGameInfoSendCallback(data_021a9850.current->gameId);
     }
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < (int)sizeof(gMbGameInfoBeacon.body.roster.unk68); i++) {
         gMbGameInfoBeacon.body.roster.unk68[i] = data_021a9850.current->unk4a8[i];
     }
     MIi_CpuClear16(0, gMbRosterPlayers, MB_ROSTER_PLAYERS * sizeof(MbPlayer));
     count = 0;
     member = gMbRosterPlayers;
-    missing = (u16)(data_021a9850.current->sentPlayers ^ data_021a9850.current->players);
+    unsentPlayers = (u16)(data_021a9850.current->sentPlayers ^ data_021a9850.current->players);
     for (i = 0, offset = 0; i < MB_CHILD_COUNT; i++, offset += sizeof(MbPlayer)) {
-        bit = 2 << i;
-        if (missing & bit) {
+        playerBit = 2 << i;
+        if (unsentPlayers & playerBit) {
             MIi_CpuCopy16((u8 *)data_021a9850.current->members + offset, member, sizeof(MbPlayer));
             member++;
             count++;
-            data_021a9850.current->sentPlayers |= bit;
+            data_021a9850.current->sentPlayers |= playerBit;
             if (count == MB_ROSTER_PLAYERS) {
                 break;
             }

@@ -1,3 +1,5 @@
+#include "game/font_paths.h"
+
 /* A glyph of a full-width font. When the font is not in memory it is read from its file, and
  * the last 32 glyphs read are kept by code and size. */
 #include <nitro/fs.h>
@@ -10,7 +12,6 @@
 #define FIRST_KANJI 0x889f
 #define CACHED_GLYPHS 32
 
-extern const char *gFullWidthFontPaths[];     /* the file of each full-width font */
 /* An open file of game/file_system.h, which cannot be included here. */
 #include "game/fs_file.h"
 extern int File_Read(FsFile *file, void *dst, int length);

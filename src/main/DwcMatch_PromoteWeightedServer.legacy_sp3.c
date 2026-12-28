@@ -1,3 +1,5 @@
+#include "game/network_text.h"
+
 /* DwcMatch_PromoteWeightedServer: choose one of the consoles found and put it first in the list, by giving it the
  * best rating. The choice is random, but the front of the list has better chances. */
 #include "game/dwc_session.h"
@@ -7,7 +9,6 @@ enum { MAX_CHOICES = 6 };
 #define BROWSER (DWC_MATCH->browser)
 
 extern const int gDwcMatchServerPickWeights[];           /* chances by place in the list: 3, 3, 2, 2, 1, 1 */
-extern unsigned char gDwcMatchEvalKeyName[];       /* "dwc_eval", the rating */
 
 struct GsServer;
 
@@ -36,7 +37,7 @@ void DwcMatch_PromoteWeightedServer(void) {
         return;
     }
     for (i = 0; i < GsBrowser_GetServerCount(BROWSER); i++) {
-        int rating = GsServer_GetIntField(GsBrowser_GetServer(BROWSER, i), gDwcMatchEvalKeyName, -1);
+        int rating = GsServer_GetIntField(GsBrowser_GetServer(BROWSER, i), (unsigned char *)gDwcMatchEvalKeyName, -1);
 
         if (rating > bestRating) {
             bestRating = rating;
@@ -62,6 +63,6 @@ void DwcMatch_PromoteWeightedServer(void) {
     if (bestRating < 0x7fffffff) {
         bestRating++;
     }
-    GsServer_SetIntField(GsBrowser_GetServer(BROWSER, chosen), gDwcMatchEvalKeyName, bestRating);
+    GsServer_SetIntField(GsBrowser_GetServer(BROWSER, chosen), (unsigned char *)gDwcMatchEvalKeyName, bestRating);
     GsBrowser_SortServers(BROWSER, 0, (char *)gDwcMatchEvalKeyName, 0);
 }

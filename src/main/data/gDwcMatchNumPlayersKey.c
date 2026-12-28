@@ -1,3 +1,5 @@
+#include "game/network_text.h"
+
 /* gDwcMatchNumPlayersKey (12 bytes, 4-aligned): string constant.
  * "numplayers" (10 chars + NUL, zero-padded to 12 bytes (automatic from
  * array size > literal length)).

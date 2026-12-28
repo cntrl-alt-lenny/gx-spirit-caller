@@ -10,7 +10,7 @@ typedef struct {
 } Node;
 
 extern void DWCi_Acc_SetUserId(Node *node, unsigned long long id);
-extern void DWCi_Acc_SetPlayerId(void *self, int value);
+extern void DWCi_Acc_SetPlayerId(void *loginId, int playerId);
 
 void DWCi_Acc_CreateTempLoginId(void *self) {
     ConsoleIds ids;

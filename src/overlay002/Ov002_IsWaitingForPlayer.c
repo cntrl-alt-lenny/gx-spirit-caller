@@ -2,8 +2,6 @@
 #include "game/ov002_screen.h"
 #include "game/ov002_turn.h"
 
-#define SELECTION_KIND (*(int *)TURN.padd48)    /* DUEL.selectionKind */
-
 extern int Ov002_IsScreenCommandBusy(int screen);
 extern int Ov002_IsAdjustedLinkBalancePositive(void);
 
@@ -22,7 +20,7 @@ int Ov002_IsWaitingForPlayer(int player) {
         return 0;
     }
     if (player == DUEL_INFO.localPlayer) {
-        if (SELECTION_KIND != 0 || Ov002_IsScreenCommandBusy(SCREEN_PROMPT) != 0 ||
+        if (TURN.selectionKind != 0 || Ov002_IsScreenCommandBusy(SCREEN_PROMPT) != 0 ||
                 Ov002_IsScreenCommandBusy(SCREEN_CARD_LIST) != 0) {
             return 1;
         }

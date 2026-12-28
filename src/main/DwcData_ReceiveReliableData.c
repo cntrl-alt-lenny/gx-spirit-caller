@@ -1,7 +1,7 @@
 #include "game/dwc_match.h"
 
 extern unsigned char Dwc_GetConnectionPlayerId(void *connection);
-extern int DwcData_GetMessageType(void *data);
+extern int DwcData_GetMessageType(void *message);
 extern void DwcData_HandleMessageHeader(int playerId, void *data, int size);
 extern void Dwc_SetError(int kind, int detail);
 

@@ -1,5 +1,3 @@
-/* Pointer slot. */
+#include "game/image_ranges.h"
 
-extern char gMbRunningImageRanges;
-
-void *gMbRunningImageRange = &gMbRunningImageRanges;
+const ImageRange *gMbRunningImageRange = gMbRunningImageRanges;

@@ -1,13 +1,8 @@
 #include "ov004_wifi.h"
-
-typedef struct {
-    u8 key[4];
-} TimerKeys;
-
-extern TimerKeys gOv004_SlotSettingsChoiceItems;
+#include "ov004_setup_tables.h"
 
 void Ov004_LightSlotSettingsChoice(void) {
-    TimerKeys keys = gOv004_SlotSettingsChoiceItems;
+    UiChoiceItems keys = gOv004_SlotSettingsChoiceItems;
     int i;
 
     for (i = 0; i < 4; i++) {

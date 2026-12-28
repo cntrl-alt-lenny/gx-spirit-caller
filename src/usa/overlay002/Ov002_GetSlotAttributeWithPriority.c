@@ -29,7 +29,7 @@ int Ov002_GetSlotAttributeWithPriority(int player, int slot, int *serialOut) {
 
     row = PLAYER_OFFSET(player);
     entry = SLOT_OFFSET(slot);
-    id = ((Ov002Player *)((char *)&DUEL + row))->slots[slot].card.id;
+    id = SLOT(player, slot).card.id;
     serial = 0;
     spellImmunity = Ov002_GetSpellImmunityMask(player, slot);
     trapImmunity = Ov002_GetTrapImmunityMask(player, slot);
@@ -43,7 +43,7 @@ int Ov002_GetSlotAttributeWithPriority(int player, int slot, int *serialOut) {
     if (slot >= FIRST_BACK_ROW) {
         return attribute;
     }
-    if (*(u16 *)(gOv002_Duel_SlotActive + row + entry) == 0) {
+    if (ACTIVE(row, slot) == 0) {
         return attribute;
     }
     if (id == 0x19ed) {
@@ -70,7 +70,7 @@ int Ov002_GetSlotAttributeWithPriority(int player, int slot, int *serialOut) {
             cursor += sizeof(Ov002Slot);
         }
     }
-    index = *(u16 *)(gOv002_SlotEffectChains + row + entry);
+    index = CHAIN(row, slot);
     if (index) {
         char *own = (char *)((u32)&DUEL + row) + entry;
         do {

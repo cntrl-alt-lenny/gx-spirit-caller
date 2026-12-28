@@ -26,14 +26,21 @@ static inline void drawCell(Keypad *keypad, int cell, int *place, int list, int 
         0, 0);
 }
 
+/* The DS indexes across separately labelled objects at 12-byte intervals. Compute the
+ * address as an integer so the digit array itself is never indexed past its end. */
+static inline Button *buttonAt(int index, Button *base) {
+    return (Button *)((int)base + index * (int)sizeof(Button));
+}
+
 /* Draws the cursor, the buttons and the player's money. */
 int Ov009_DrawKeypad(Keypad *keypad) {
     int place[2];
     Sprite sprite;
     CursorColours colours = gOv009_CursorColours;
+    int index, address;
     Button *button;
     u16 *picture;                   /* a Button, but the original reads it as numbers */
-    int index, i, touched, language, x, money;
+    int i, touched, language, x, money;
     int buttonX, buttonY;
 
     if (keypad->step == STEP_TYPE && Touch_IsHeldRaw() == 0) {
@@ -41,20 +48,22 @@ int Ov009_DrawKeypad(Keypad *keypad) {
             keypad->besideKeys = 0;
             if ((Ov009_GetKeyCode(keypad) & 15) != (KEY_CODE_EMPTY & 15)) {
                 index = Ov009_GetKeyCode(keypad) & 15;
-                button = gOv009_Buttons;
+                address = (int)gOv009_Buttons;
             } else {
                 index = keypad->row + BUTTON_CURSOR;
-                button = gOv009_Buttons;
+                address = (int)gOv009_Buttons;
             }
-            button += index;
+            address += index * (int)sizeof(Button);
             keypad->besideKeys = 1;
         } else {
             if ((Ov009_GetKeyCode(keypad) & 15) != (KEY_CODE_EMPTY & 15)) {
-                button = &gOv009_Buttons[Ov009_GetKeyCode(keypad) & 15];
+                address = (int)gOv009_Buttons +
+                        (Ov009_GetKeyCode(keypad) & 15) * (int)sizeof(Button);
             } else {
-                button = &gOv009_Buttons[keypad->row + BUTTON_CURSOR];
+                address = (int)gOv009_Buttons + (keypad->row + BUTTON_CURSOR) * (int)sizeof(Button);
             }
         }
+        button = (Button *)address;
         buttonX = button->x;
         buttonY = button->y;
         place[0] = buttonX - 4;
@@ -90,7 +99,7 @@ int Ov009_DrawKeypad(Keypad *keypad) {
     }
 
     for (i = 0; i < KEYS; i++) {
-        button = &gOv009_Buttons[i];
+        button = buttonAt(i, gOv009_Buttons);
         place[0] = FX(button->x + 1);
         place[1] = FX(button->y + 1);
         touched = keypad->step != STEP_TYPE ? 0 : Ov009_IsButtonTouched(keypad, button);

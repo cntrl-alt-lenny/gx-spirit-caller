@@ -1,6 +1,6 @@
-/* Recipe_GetNumberOfPerson: u16 lookup table[arg]. */
+#include "game/story_tables.h"
 
-extern unsigned short gRecipeNumberByPerson[];
+/* Recipe_GetNumberOfPerson: u16 lookup table[arg]. */
 
 unsigned int Recipe_GetNumberOfPerson(int person) {
     return gRecipeNumberByPerson[person];

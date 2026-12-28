@@ -2,19 +2,19 @@
 #include "game/ov002_choice_ids.h"
 #include "../game/ov002_effect_steps.h"
 
-/* The next free place in EFFECTS.extraTargets is in the low bits of this word. */
-#define EXTRA_CURSOR (*(u32 *)EFFECTS.pad494)
-
+#define EXTRA_CURSOR EFFECTS.nextExtraTarget
 
 extern int Card_IsAmazoness(int id);
 extern int Ov002_ReturnSlotsToHand(Ov002Effect *effect, int mask);
 extern void Ov002_QueueSetHandOpen(int player, int open);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect,
+        Ov002Effect *unusedContext);
 extern int Ov002_GetOwnListableHandAction(int a, int b, int c);
 extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern void Ov002_RequestCardPrompt(int player, int effectId);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
+        int sourceAndFlags);
 extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
 
 /* Returns the Amazoness monsters among the targets of the previous effect to the hand and stores
@@ -87,7 +87,8 @@ int Ov002_ResolveDramaticRescue(Ov002Effect *effect, Ov002Effect *previous) {
             return 0x7f;
         }
         side = effect->player;
-        Ov002_StartSpecialSummonAskPosition(side, &DUEL.players[side & 1].hand[DUEL.selectedIndex], 1,
+        Ov002_StartSpecialSummonAskPosition(side, &DUEL.players[side & 1].hand[DUEL.selectedIndex],
+                1,
                 effect->id << 16);
         return 0;
     case 0x78:

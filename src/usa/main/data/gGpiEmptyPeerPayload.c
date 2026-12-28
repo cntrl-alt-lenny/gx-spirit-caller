@@ -1,3 +1,5 @@
+#include "../../game/network_text.h"
+
 /* Bundle covers [0x02100a90..0x02100aa4) = 20 bytes.
  * The leading 4 zero bytes (value=0 W6-rejected candidate) and the
  * non-zero neighbour content are claimed together so the .data
@@ -10,13 +12,6 @@
 
 /* Zero-valued words here live in .data, not .bss. */
 #pragma explicit_zero_data on
-unsigned int gGpiEmptyPeerPayload[1] = {
-    0x00000000,  /* "...." */
-};
+char gGpiEmptyPeerPayload[4] = "";
 
-unsigned int gGpiPeerMessageHeaderFormat[4] = {
-    0x6e656c5c,  /* "\len" */
-    0x5c64255c,  /* "\%d\" */
-    0x5c67736d,  /* "msg\" */
-    0x0000000a,  /* "...." */
-};
+char gGpiPeerMessageHeaderFormat[16] = "\\len\\%d\\msg\\\n";

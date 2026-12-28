@@ -3,7 +3,7 @@
 
 extern char gOv002_Duel_BattlePosition[];
 extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot, int toggleFace,
-        int limit);
+        int minFlipKind);
 
 /* Turns a monster in defence position to attack position, face up if it was face down. */
 int Ov002_ResolveStopDefense(Ov002Effect *effect) {

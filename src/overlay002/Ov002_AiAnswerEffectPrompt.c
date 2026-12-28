@@ -1,9 +1,8 @@
 #include "game/ov002_effect.h"
-#include "game/ov002_battle.h"
+#include "game/ov002_effects.h"
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
 
-extern char gOv002_HandCounts[], gOv002_Duel_DeckCount[], gOv002_Duel_BattlePosition[];
 extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CountMonsters(int player);
 extern int Ov002_CountSpellsAndTraps(int player);
@@ -12,7 +11,7 @@ extern int Ov002_CountInHandAtOrAboveLevel(int player, int level);
 extern int Ov002_GetSlotAttack(int player, int slot);
 extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 extern int Ov002_IsCardEffectNegated(Ov002Effect *self);
-extern int Ov002_GetCardListArgument(Ov002Effect *effect);
+extern int Ov002_GetCardListArgument(Ov002Effect *self);
 extern int Ov002_CountListableCards(int player, int card, int filter);
 extern int Ov002_GetFittingSlotsInCurrentMode(Ov002Effect *effect);
 extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
@@ -41,8 +40,7 @@ int Ov002_AiAnswerEffectPrompt(Ov002Effect *effect) {
     case AXE_OF_DESPAIR:
         return Ov002_CountMonsters(actingPlayer) > 1;
     case LITTLE_WINGUARD:
-        return *(u16 *)(gOv002_Duel_BattlePosition + PLAYER_OFFSET(effect->player) +
-                SLOT_OFFSET(effect->slot)) == 0;
+        return SLOT(effect->player, effect->slot).battlePosition == 0;
     case PENGUIN_SOLDIER:
         return Ov002_CountFittingSlotsOf(effect, 1 - effect->player) > 0;
     case ARCHFIEND_OF_GILFER:
@@ -125,13 +123,12 @@ int Ov002_AiAnswerEffectPrompt(Ov002Effect *effect) {
         count = 0;
         attack = Ov002_GetSlotAttack(effect->player, effect->slot);
         opponent = 1 - actingPlayer;
-        row = (char *)&DUEL.players[opponent & 1];
-        slotEntry = (Ov002Slot *)(row + 0x30);
+        row = ROW_BYTES(opponent);
+        slotEntry = &CURSOR_SLOT(row);
         for (i = 0; i <= LAST_MONSTER_SLOT; i++, slotEntry++, row += sizeof(Ov002Slot)) {
             if (slotEntry->card.id) {
                 Ov002_AiGetMonsterStats(opponent, i, stats);
-                /* row + 0x36 is the battle position of the slot. */
-                if (attack > (*(u16 *)(row + 0x36) ? stats[AI_STAT_DEFENCE] :
+                if (attack > (CURSOR_SLOT(row).battlePosition ? stats[AI_STAT_DEFENCE] :
                         stats[AI_STAT_ATTACK])) {
                     return 1;
                 }
@@ -143,7 +140,7 @@ int Ov002_AiAnswerEffectPrompt(Ov002Effect *effect) {
     case 0x1967: {
         u32 handIndex = 0;
 
-        if (handIndex < *(u32 *)(gOv002_HandCounts + PLAYER_OFFSET(actingPlayer))) {
+        if (handIndex < DUEL.players[actingPlayer & 1].handCount) {
             do {
                 if (Ov002_AiPrefersDiscard(DUEL.players[actingPlayer & 1].hand[handIndex].id, 0,
                         0)) {
@@ -161,12 +158,12 @@ int Ov002_AiAnswerEffectPrompt(Ov002Effect *effect) {
         }
         return 0;
     case MAGICAL_BLAST:
-        if (*(u32 *)(gOv002_Duel_DeckCount + PLAYER_OFFSET(actingPlayer)) == 1) {
+        if (DUEL.players[actingPlayer & 1].deckCount == 1) {
             return 1;
         }
         return Ov002_AiUsesMagicalBlast(effect, 0);
     case HEART_OF_THE_UNDERDOG:
-        return *(u32 *)(gOv002_Duel_DeckCount + PLAYER_OFFSET(actingPlayer)) >= 5;
+        return DUEL.players[actingPlayer & 1].deckCount >= 5;
     case WEAPON_CHANGE:
         return Ov002_AiPickSlotByScore(effect->player, Ov002_GetFittingSlotsInCurrentMode(effect),
                 Ov002_AiScoreDefenseMinusAttack) >= 0;

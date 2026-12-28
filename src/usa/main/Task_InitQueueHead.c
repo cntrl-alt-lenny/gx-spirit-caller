@@ -1,3 +1,5 @@
+#include "../game/system_values.h"
+
 /* The queues of nodes that run every frame. Their state is one variable (Task_InitQueues clears all
  * 0x4f4 bytes of it) and is defined here, because the original loads its address twice there.
  * mwccarm 2.0 does that only in the file that defines the variable. */
@@ -22,7 +24,6 @@ typedef struct {
 
 State gTaskSystem = {0};
 
-extern const unsigned char gTaskQueueMasks[QUEUES];
 extern void Task_ClearMemory(void *self, int size);
 extern void OS_HaltForever(void);
 void Task_NotifyChildren(TaskNode *h, int id, int a, int b);

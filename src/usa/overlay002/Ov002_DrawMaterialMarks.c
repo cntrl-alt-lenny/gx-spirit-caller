@@ -1,3 +1,5 @@
+#include "../game/angle_tables.h"
+
 #include "../game/ov002_duel.h"
 #include "../game/ov002_markers.h"
 #include <nitro/g2.h>
@@ -9,7 +11,6 @@ typedef unsigned char u8;
 typedef struct { int x,y; } Point;
 typedef struct { u16 side:1, area:5, index:8, pad:2; } Bits;
 typedef struct { u32 attr; u16 tile; u16 pad; } Sprite;
-extern short gSinCosTable[];
 extern char gOv002_BoardOamManager[];
 extern Ov002CardWord *Ov002_GetListCard(int index);
 extern unsigned int Ov002_FindCard(unsigned int copy);

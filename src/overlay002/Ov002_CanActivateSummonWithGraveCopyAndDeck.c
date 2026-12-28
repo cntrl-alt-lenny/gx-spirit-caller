@@ -1,7 +1,7 @@
 #include "game/ov002_chain.h"
 
 extern int Ov002_FindLastInGraveById(int player, int cardId);
-extern int Ov002_CanRemoveFromGrave(int player, int graveOwner);
+extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
 extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
 
 /* Needs a removable copy of this card in the own grave, and a card in the deck. */

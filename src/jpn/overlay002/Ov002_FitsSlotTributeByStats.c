@@ -4,7 +4,7 @@
 extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
 extern int Ov002_SlotMatchesCardId(int a, int b, int c);
 extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *ctx);
+extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
 extern int Card_IsToken(int id), Card_IsArchfiend(int id);
 extern unsigned int Ov002_CountSetBits(unsigned int bits);
 extern int Ov002_SlotHasAttribute(int a, int b, int bit);

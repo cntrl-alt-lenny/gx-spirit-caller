@@ -7,7 +7,7 @@ extern struct State gOv002_Chain;
 
 extern int gOv002_PlayerTypes[];
 extern void Ov002_RequestTributeChoice(int player, unsigned short excludedLocation, int options);
-extern void Ov002_ComputeCardStats(int player,int slot,Ov002CardStats *ctx);
+extern void Ov002_ComputeCardStats(int player,int slot,Ov002CardStats *stats);
 extern int Ov002_AskFromFourOptions(int text, int first, int second, int third, int fourth,
         u32 flags);
 extern void Ov002_TributeOwnSlot(int a,int b);

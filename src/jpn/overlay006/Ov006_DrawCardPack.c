@@ -1,6 +1,6 @@
 #include "../game/ov006_core.h"
 
-extern const char gOv006_FormatTwoTexts[];      /* "%s %s" */
+extern char gOv006_FormatTwoTexts[];      /* "%s %s" */
 
 /* In the list of all cards: the pack that the chosen one is from. */
 int Ov006_DrawCardPack(ListPage *page) {

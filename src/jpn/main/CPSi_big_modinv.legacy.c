@@ -1,32 +1,32 @@
 #include <nitro/cps_big.h>
 
-extern void func_02094688(void *src, void *dst, int n);
+extern void func_02094688(const void *src, void *dst, unsigned int size);
 extern void CPSi_big_add(unsigned short *out, unsigned short *left, unsigned short *right,
         int capacity);
 extern int CPSi_big_sign(unsigned short *arr, int idx);
 
-void CPSi_big_modinv(unsigned short *out, unsigned short *a, unsigned short *b, int n,
+void CPSi_big_modinv(unsigned short *out, unsigned short *a, unsigned short *b, int digits,
     unsigned short *work) {
-    unsigned short *p1 = work + n;
-    unsigned short *p2 = p1 + n;
-    unsigned short *p3 = p2 + n;
-    unsigned short *p4 = p3 + n;
-    unsigned short *p5 = p4 + n;
-    unsigned short *p6 = p5 + n;
-    int bytes = n * 2;
+    unsigned short *quotient = work + digits;
+    unsigned short *dividend = quotient + digits;
+    unsigned short *coefficient = dividend + digits;
+    unsigned short *previous = coefficient + digits;
+    unsigned short *temp = previous + digits;
+    unsigned short *divisionWork = temp + digits;
+    int bytes = digits * sizeof(*work);
 
     func_02094688(a, work, bytes);
-    func_02094688(b, p2, bytes);
-    *(unsigned short *)((char *)p2 + bytes) = 1;
-    while (CPSi_big_sign(work, n) > 0) {
-        CPSi_big_div(p1, p2, work, p5, n, p6);
-        func_02094688(work, p2, bytes);
-        func_02094688(p5, work, bytes);
-        CPSi_big_mult(p5, p1, p3, n);
-        CPSi_big_sub(p5, p4, p5, n);
-        func_02094688(p3, p4, bytes);
-        func_02094688(p5, p3, bytes);
+    func_02094688(b, dividend, bytes);
+    coefficient[0] = 1;
+    while (CPSi_big_sign(work, digits) > 0) {
+        CPSi_big_div(quotient, dividend, work, temp, digits, divisionWork);
+        func_02094688(work, dividend, bytes);
+        func_02094688(temp, work, bytes);
+        CPSi_big_mult(temp, quotient, coefficient, digits);
+        CPSi_big_sub(temp, previous, temp, digits);
+        func_02094688(coefficient, previous, bytes);
+        func_02094688(temp, coefficient, bytes);
     }
-    CPSi_big_add(p4, p4, b, n);
-    CPSi_big_div(0, p4, b, out, n, p6);
+    CPSi_big_add(previous, previous, b, digits);
+    CPSi_big_div(0, previous, b, out, digits, divisionWork);
 }

@@ -20,7 +20,7 @@ extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
 extern Ov002CardWord *Ov002_GetChosenListCard(void);
 extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player,void *card,int opposing);
 extern unsigned int Card_GetLevel(int id);
-extern void Ov002_AddPlayerEffect(int player,int a,int b,int c);
+extern void Ov002_AddPlayerEffect(int player,int effectKey,int kindAndParameter,int value);
 extern void Ov002_EndEventGroup(void);
 struct Ov002Effect;
 int Ov002_ResolveAncientGearFactory(Ov002Effect *self, struct Ov002Effect *q) {

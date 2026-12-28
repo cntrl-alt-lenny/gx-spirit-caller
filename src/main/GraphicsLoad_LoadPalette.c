@@ -17,10 +17,10 @@ int GraphicsLoad_LoadPalette(GraphicsLoadRequest *load, PaletteBlock *palette) {
     int slot;
 
     /* The request can give the size in bytes itself. */
-    if (load->unk20 == 0) {
+    if (load->paletteBytes == 0) {
         size = palette->count * sizeof(palette->colours[0]);
     } else {
-        size = load->unk20;
+        size = load->paletteBytes;
     }
     /* This is load->extendedSlot, but with its sign: 4 to 7 are negative and load nothing. */
     slot = (load->placement << 15) >> 29;

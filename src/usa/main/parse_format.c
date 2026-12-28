@@ -1,6 +1,6 @@
-#include "game/base_ten.h"
+#include "../game/character_tables.h"
 
-extern unsigned short gCharClasses[];
+#include "game/base_ten.h"
 
 char *parse_format(char *format, char **args, PrintfFormat *out) {
     PrintfFormat f;

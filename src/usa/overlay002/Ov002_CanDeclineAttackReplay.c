@@ -8,7 +8,7 @@ extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern int Ov002_SlotHasEffectKind(int player, int slot, int effectId, int kind);
 extern int Ov002_CountEffectiveSlotLinksById(int player, int slot, int sourceId);
 extern int Ov002_CountFaceUpMonstersLinkedToId(int player, int sourceId);
-extern int Ov002_IsUnaffectedBySpell(int player, int slot, int mode);
+extern int Ov002_IsUnaffectedBySpell(int player, int slot, int opposingEffect);
 
 /* Whether to allow backing out when choosing a new attack target. */
 int Ov002_CanDeclineAttackReplay(int player, int slot) {

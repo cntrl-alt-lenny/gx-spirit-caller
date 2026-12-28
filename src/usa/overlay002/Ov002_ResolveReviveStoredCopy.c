@@ -1,37 +1,30 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef unsigned char u8;
-extern char gOv002_Duel[];
-extern unsigned int Ov002_FindCard(unsigned int copy);
-extern int Ov002_CountFreeMonsterZones(int a);
+#include "../game/ov002_chain.h"
+
+extern u32 Ov002_FindCard(u32 copy);
+extern int Ov002_CountFreeMonsterZones(int player);
 extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
-extern int Ov002_CanSpecialSummon(int a);
-/* The byte offset into the grave keeps the original address calculation. */
-extern void Ov002_StartSpecialSummonAskPosition(int player, void *card, int faceUp, int sourceAndFlags);
+extern int Ov002_CanSpecialSummon(int player);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card,
+        int faceUp, int sourceAndFlags);
 
-typedef struct {
-    u16 f0;
-    u16 bit0 : 1;
-    u16 pad2 : 15;
-    u16 f4;
-    u16 lo6 : 8;
-    u16 kind : 8;
-    u16 f8;
-} Card;
-
-int Ov002_ResolveReviveStoredCopy(Card *c) {
-    if (Ov002_CanSpecialSummon(c->bit0) == 0)
+int Ov002_ResolveReviveStoredCopy(Ov002Effect *effect) {
+    if (Ov002_CanSpecialSummon(effect->player) == 0) {
         return 0;
-    if (Ov002_CountFreeMonsterZones(c->bit0) == 0)
+    }
+    if (Ov002_CountFreeMonsterZones(effect->player) == 0) {
         return 0;
-    if (c->kind == 1) {
-        u32 v = Ov002_FindCard(c->f8);
-        u8 b0 = v;
-        u8 b1 = (u16)v >> 8;
-        u16 hi = v >> 16;
-        if (b1 == 0xe) {
-            if (Ov002_CanSpecialSummonFromGrave(c->bit0, b0, hi) != 0) {
-                Ov002_StartSpecialSummonAskPosition(c->bit0, (b0 & 1) * 0x868 + gOv002_Duel + 0x418 + (hi << 2), 1, 0);
+    }
+    if (effect->choiceCount == 1) {
+        u32 location = Ov002_FindCard(effect->targets[0]);
+        u8 gravePlayer = location;
+        u8 area = (u16)location >> 8;
+        u16 graveIndex = location >> 16;
+        if (area == GRAVE) {
+            if (Ov002_CanSpecialSummonFromGrave(effect->player, gravePlayer, graveIndex) != 0) {
+                /* Keep the Graveyard offset after the player stride for this address. */
+                Ov002_StartSpecialSummonAskPosition(effect->player,
+                        (Ov002CardWord *)((gravePlayer & 1) * (int)sizeof(Ov002Player) +
+                                (char *)&DUEL + 0x418 + (graveIndex << 2)), 1, 0);
             }
         }
     }

@@ -2,7 +2,7 @@
 
 extern int Ov002_QueueMoveCopyGraveToDeck(int player, int copy, int flag);
 extern int Ov002_ReturnGraveCardToHandOrExtra(Ov002Effect *effect, u32 player, Ov002CardWord *card);
-extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
 int Ov002_ResolveChooseGraveRecoveryOrReturn(Ov002Effect *effect) {
     int player;

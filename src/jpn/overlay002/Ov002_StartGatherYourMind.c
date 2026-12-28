@@ -6,7 +6,7 @@
  *   bl helper(bit0, f0, 1, 0); mov r0, #1; pop
  */
 
-extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
 int Ov002_StartGatherYourMind(Ov002Effect *self) {
     Ov002_AddPlayerEffect(self->player, self->id, 1, 0);

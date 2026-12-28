@@ -1,3 +1,5 @@
+#include "../game/card_tables.h"
+
 #include <nitro/mi.h>
 
 typedef unsigned char u8;
@@ -15,7 +17,6 @@ typedef struct {
 extern int MonsterPicture_CompareIds(const void *left, const void *right);
 extern int Array_FindSorted(const void *key, const void *array, unsigned short count, int size,
     int (*compare)(const void *, const void *));
-extern int gMiniMonsterCount;
 extern struct {
     int pad[2];
     Table *table;

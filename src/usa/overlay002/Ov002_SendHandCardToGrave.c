@@ -6,8 +6,9 @@
  *   add sp, #8; pop
  */
 
-extern void Ov002_QueueHandCardDeparture(int player, Ov002CardWord *card, int flags, int kind, int active,
-        int mode);
+extern void Ov002_QueueHandCardDeparture(int player, Ov002CardWord *card, int flags,
+        int destination, int discard,
+        int reason);
 
 void Ov002_SendHandCardToGrave(int a, void *b, int c) {
     Ov002_QueueHandCardDeparture(a, b, c, GRAVE, 0, 0);

@@ -3,7 +3,7 @@
 
 extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CountFreeMonsterZones(int player);
 extern int Ov002_IsZoneUsable(int player, int slot);
 extern int Ov002_GetSlotCounterBelowLimit(int player, int slot);
 

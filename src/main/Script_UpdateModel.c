@@ -1,3 +1,5 @@
+#include "game/display_tables.h"
+
 #include "game/script_objects.h"
 
 enum {
@@ -64,8 +66,6 @@ extern int Object3d_SetZeroAlphaMask(Object3d *object, int bit, int enabled);
 extern int Object3d_SetMaterialLights(Object3d *object, int index, u32 flags);
 extern int Object3d_SetTextureMatrixOverride(Object3d *object, int index, int value);
 
-extern int gTextureSizeTexels[];            /* texture sizes in pixels, by their code */
-
 /* The value of an operand: word & 0xffff, or a half of a later word, read as mode says. */
 #define OPERAND(mode, half) ScriptObject_ReadOperand(&model->state, mode, (u16)(half))
 /* The two operands of the commands that have a mode for each. */
@@ -74,7 +74,7 @@ extern int gTextureSizeTexels[];            /* texture sizes in pixels, by their
 
 int Script_UpdateModel(ScriptModel *model) {
     /* The original reaches the texture from the pool, not by its own label. */
-    ScriptModelState *models = (ScriptModelState *)&gScriptModelPool;
+    ScriptModelState *models = (ScriptModelState *)gScriptModelPool;
     int stop = 0;
     u32 *start = model->state.pc;
     u32 word;

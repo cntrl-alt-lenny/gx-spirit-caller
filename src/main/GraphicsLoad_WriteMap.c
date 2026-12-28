@@ -3,7 +3,7 @@
 #include <nitro/os_cache.h>
 
 extern unsigned int _u32_div_f(unsigned int a, unsigned int b);
-extern void GraphicsLoad_CopyMap(const void *src, int layer, u32 target, u32 size);
+extern void GraphicsLoad_CopyMap(const void *src, int layer, unsigned int target, unsigned int size);
 
 void GraphicsLoad_WriteMap(GraphicsLoadRequest *load, BackgroundBlock *block) {
     union {

@@ -6,7 +6,8 @@ extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_CountMonstersInGrave(int player);
 extern int Ov002_GetSlotDefense(int player, int slot);
 extern int Ov002_GetSlotAttack(int player, int slot);
-extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource, u16 kind,
+extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
+        u16 kindAndParameter,
         u16 value);
 extern int Card_IsToken(int id);
 extern int Card_GetAttack(int id);
@@ -48,7 +49,8 @@ int Ov002_ResolveCalculateTargetStatEffect(Ov002Effect *effect) {
                         char *row = ROW_BYTES(effect->player);
 
                         if (((Ov002CardWord *)(row + 0x30 + offset))->id &&
-                                *(u16 *)(row + 0x38 + offset) && !*(u16 *)(row + 0x36 + offset)) {
+                                CURSOR_SLOT(row + offset).faceUp &&
+                                !CURSOR_SLOT(row + offset).battlePosition) {
                             value += Ov002_GetSlotAttack(effect->player, i);
                             Ov002_TryAddSlotEffect(effect, effect->player, i, effect->id, 2, 1);
                         }

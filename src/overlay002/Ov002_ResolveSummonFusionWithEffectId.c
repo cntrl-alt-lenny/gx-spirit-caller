@@ -1,10 +1,11 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CountFreeMonsterZones(int player);
 extern int Ov002_CountTributableMonstersExcept(int self, int excludeKey);
-extern int Ov002_CanSpecialSummon(int a);
-extern void Ov002_RequestTributeChoice(int player, unsigned short excludedLocation, int options);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern int Ov002_CanSpecialSummon(int player);
+extern void Ov002_RequestTributeChoice(int player, u16 excludedLocation, int options);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
+        int sourceAndFlags);
 
 int Ov002_ResolveSummonFusionWithEffectId(Ov002Effect *effect) {
     switch (EFFECTS.resolveResult) {
@@ -34,8 +35,8 @@ int Ov002_ResolveSummonFusionWithEffectId(Ov002Effect *effect) {
         Ov002_OpenCardList(effect->player, LIST_CHOOSE_ONE, effect->id, 0);
         return 0x7d;
     case 0x7d: {
-        Ov002CardWord *q = Ov002_GetChosenListCard();
-        Ov002_StartSpecialSummonAskPosition(effect->player, q, 1, effect->id << 16);
+        Ov002CardWord *card = Ov002_GetChosenListCard();
+        Ov002_StartSpecialSummonAskPosition(effect->player, card, 1, effect->id << 16);
         return 0;
     }
     }

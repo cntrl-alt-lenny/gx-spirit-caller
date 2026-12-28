@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import contextlib
 import io
+import json
+import os
 import struct
 import subprocess
 import sys
@@ -36,6 +38,7 @@ def region(name: str, functions: list[tuple[str, int, bytes]], relocs=(), extra=
     out.functions = {"main": rows}
     out.relocs = {"main": sorted((f, kind, to, 0, "main") for f, kind, to in relocs)}
     out.images = {"main": (BASE, image)}
+    out.sections = {"main": {".text": (BASE, at), ".data": (at, 0x02400000)}}
     out.units = units or {}
     return out
 
@@ -49,6 +52,15 @@ def mapped(eur: rs.Region, other: rs.Region) -> rs.Names:
 
 
 class TestMap(unittest.TestCase):
+    def test_the_opcode_survives_and_the_ends_can_bound_repeated_code(self):
+        def calls(name, word, count):
+            funcs = [(f"func_{BASE + i*4:08x}", 0, struct.pack("<I", word)) for i in range(count)]
+            return region(name, funcs, [(BASE + i*4, "arm_call", BASE + 0x100) for i in range(count)])
+
+        eur = calls("eur", 0xEB000000, 2)
+        for word, count, expected in ((0xEB001234, 2, 2), (0xEA000000, 2, 0), (0xEB001234, 3, 0)):
+            self.assertEqual(len(rs.map_addresses(eur, calls("usa", word, count))[1]), expected)
+
     def test_a_name_never_travels_by_its_text(self):
         # The region also has a func_02100000, but it is another function.
         eur = region("eur", [("func_02100000", 0, code(0x10)), ("func_02100008", 0, code(0x20))])
@@ -76,6 +88,23 @@ class TestMap(unittest.TestCase):
                      [(BASE, "load", 0x02200010), (BASE + 8, "load", 0x02200010)], [("data_02200010", 0x02200010)])
         names = mapped(eur, usa)
         self.assertEqual([names.name("data_02200000"), names.name("data_02200004")], [None, None])
+
+    def test_only_a_call_that_is_known_to_differ_has_no_vote(self):
+        # Made-up regions: the last EUR caller calls the first function, its USA twin the second one.
+        # Both also load the same datum, and that reference still counts.
+        def build(name: str, last: int) -> rs.Region:
+            return region(name, [("First", 0, code(1)), ("Second", 0, code(0x20)), ("func_02100010", 0, code(0x50)),
+                                 ("func_02100018", 0, code(0x60)), ("Differs", 0, code(0x70))],
+                          [(BASE + 16, "load", BASE), (BASE + 24, "load", BASE + 8), (BASE + 32, "load", last),
+                           (BASE + 36, "load", 0x02200000)], [("gDatum", 0x02200000)])
+        eur, usa = build("eur", BASE), build("usa", BASE + 8)
+        with mock.patch.object(rs, "CALLS_ANOTHER", {("Differs", "First")}):
+            names = mapped(eur, usa)
+        self.assertEqual([names.name(n) for n in ("First", "Second", "gDatum")], ["First", "Second", "gDatum"])
+        for calls in (set(), {("Differs", "Second")}, {("Other", "First")}):    # refused: not named, or not this call
+            with mock.patch.object(rs, "CALLS_ANOTHER", calls):
+                names = mapped(eur, usa)
+            self.assertEqual([names.name(n) for n in ("First", "Second", "gDatum")], [None, None, "gDatum"])
 
     def test_equal_code_is_told_apart_by_its_caller(self):
         # USA lacks the first of two equal functions: the order alone would pair the wrong one.
@@ -164,6 +193,136 @@ class TestMap(unittest.TestCase):
                        build("usa", [code(1), leaf, code(0x200), code(0x300), leaf, code(0x20)]))
         self.assertEqual([names.name(f"func_{BASE + 8 * i:08x}") for i in (1, 2, 4)],
                          ["func_02100008", "func_02100010", "func_02100020"])
+
+
+class TestDataMap(unittest.TestCase):
+    # Made-up objects. A unique function names the anchors, and tables may name further objects.
+    def data(self, name, values, anchors=(), tables=(), section=".data"):
+        start, bss = BASE - 64, BASE + 256
+        refs = [(start + 4*i, "load", BASE + offset) for i, offset in enumerate(anchors)]
+        refs += [(BASE + offset, "load", BASE + target) for offset, target in tables]
+        symbols = [(f"data_{BASE + 4*i:08x}", BASE + 4*i) for i in range(len(values))]
+        other = region(name, [], refs, [*symbols, ("caller", start), ("state", bss), ("next", bss + 4)])
+        image = struct.pack(f"<{len(values)}I", *values)
+        other.images["main"] = (start, bytes(64) + image)
+        other.functions["main"] = [(start, 64)]
+        other.sections["main"] = {".text": (start, BASE), section: (BASE, BASE + len(image)), ".bss": (bss, bss + 8)}
+        return other
+
+    def test_unique_bytes_are_neither_a_name_nor_an_anchor(self):
+        eur = self.data("eur", [0, 10])
+        for values in ([10, 0], [0, 10]):
+            self.assertIsNone(mapped(eur, self.data("jpn", values)).name("data_02100000"))
+        eur = self.data("eur", [1, 8, 8, 2], [0])
+        self.assertIsNone(mapped(eur, self.data("jpn", [1, 8, 8, 2], [0])).name("data_02100004"))
+
+    def test_the_whole_run_must_match_between_two_referenced_neighbours(self):
+        eur = self.data("eur", [1, 8, 8, 2], [0, 12])
+        # A swap of the two identical eights is invisible. We can only use their order.
+        names = mapped(eur, self.data("jpn", [9, 1, 8, 8, 2], [4, 16]))
+        self.assertEqual(names.name("data_02100004"), "data_02100008")
+        self.assertEqual(names.name("data_02100008"), "data_0210000c")
+        for values in ([1, 8, 8, 8, 2], [1, 8, 6, 2], [1, 6, 8, 2]):
+            other = self.data("jpn", values, [0, 4 * (len(values) - 1)])
+            self.assertIsNone(mapped(eur, other).name("data_02100004"))
+            self.assertIsNone(mapped(eur, other).name("data_02100008"))
+
+    def test_equal_masked_bytes_alone_do_not_prove_a_table_or_its_neighbour(self):
+        eur = self.data("eur", [1, 8, 44, 2], [0, 12], [(8, 256)])
+        for tables, expected in (([], None), ([(8, 260)], "next")):
+            other = self.data("jpn", [1, 8, 0, 2], [0, 12], tables)
+            names = mapped(eur, other)
+            self.assertEqual(names.name("state"), expected)
+            self.assertEqual(names.name("data_02100004"), "data_02100004" if tables else None)
+
+    def test_a_changed_size_or_relocation_addend_refuses_the_whole_gap(self):
+        eur = self.data("eur", [1, 7, 0, 2], [0, 12], [(8, 256)])
+        other = self.data("jpn", [1, 7, 0, 2], [0, 12], [(8, 260)])
+        self.assertEqual(mapped(eur, other).name("data_02100004"), "data_02100004")
+        other.relocs["main"][-1] = (BASE + 8, "load", BASE + 260, 4, "main")
+        self.assertIsNone(mapped(eur, other).name("data_02100004"))
+        other = self.data("jpn", [1, 7, 0, 0, 2], [0, 16], [(8, 260)])
+        del other.symbol_at["main", BASE + 12]      # the table now occupies eight bytes
+        del other.address_of["data_0210000c"]
+        self.assertIsNone(mapped(eur, other).name("data_02100004"))
+
+    def test_a_disputed_place_cannot_be_restored_by_order(self):
+        eur = self.data("eur", [1, 8, 8, 2], [0, 12, 4, 4])
+        for last, expected in ((4, "data_02100004"), (8, None)):
+            other = self.data("jpn", [1, 8, 8, 2], [0, 12, 4, last])
+            names = mapped(eur, other)
+            self.assertEqual(names.name("data_02100004"), expected)
+            self.assertEqual(names.name("data_02100008"), "data_02100008" if expected else None)
+
+    def test_only_an_agreed_vote_can_start_another_round(self):
+        eur = self.data("eur", [0, 0, 0], [0, 4], [(0, 8), (4, 8), (8, 256)])
+        for last, expected in ((8, "next"), (0, None)):
+            other = self.data("jpn", [0, 0, 0], [0, 4], [(0, 8), (4, last), (8, 260)])
+            self.assertEqual(mapped(eur, other).name("state"), expected)
+
+    def test_an_unreferenced_table_cannot_overrule_the_neighbours(self):
+        eur = self.data("eur", [0, 1, 8, 8, 2], [4, 16], [(0, 8)])
+        other = self.data("jpn", [9, 0, 1, 8, 8, 2], [8, 20], [(4, 16)])
+        names = mapped(eur, other)
+        self.assertIsNone(names.name("data_02100000"))
+        self.assertEqual(names.name("data_02100008"), "data_0210000c")
+
+    def test_a_vote_needs_the_same_kind_and_section(self):
+        for table in (False, True):
+            def build(name, target, section=".data", through_table=table):
+                if through_table:
+                    return self.data(name, [0, 10], [0], [(0, target)], section)
+                return self.data(name, [0, 10], [target], section=section)
+
+            eur = build("eur", 256)
+            for target, expected in ((260, "next"), (-64, None), (4, None), (300, None)):
+                self.assertEqual(mapped(eur, build("jpn", target)).name("state"), expected)
+            self.assertIsNone(mapped(build("eur", 4), build("jpn", 4, ".rodata")).name("data_02100004"))
+            self.assertEqual(mapped(build("eur", 4), build("jpn", 4)).name("data_02100004"), "data_02100004")
+
+    def test_a_function_and_a_data_label_can_share_a_section_but_never_a_name(self):
+        def build(name, function):
+            item = self.data(name, [0], [0], [(0, -4)])
+            item.functions["main"] = [(BASE - 64, 60)]
+            item.symbol_at["main", BASE - 4] = "target"
+            item.address_of["target"] = ("main", BASE - 4)
+            if function:
+                item.functions["main"].append((BASE - 4, 4))
+            return item
+
+        for function in (False, True):
+            eur = build("eur", function)
+            self.assertEqual(mapped(eur, build("jpn", function)).name("target"), "target")
+            self.assertIsNone(mapped(eur, build("jpn", not function)).name("target"))
+
+    def test_a_referenced_table_must_agree_on_relocation_addends_to_vote(self):
+        eur = self.data("eur", [0], [0], [(0, 256)])
+        other = self.data("jpn", [0], [0], [(0, 260)])
+        self.assertEqual(mapped(eur, other).name("state"), "next")
+        other.relocs["main"][-1] = (BASE, "load", BASE + 260, 4, "main")
+        self.assertIsNone(mapped(eur, other).name("state"))
+
+    def test_every_claim_counts_even_from_a_disputed_source(self):
+        for anchors in ([0, 4, 8, 12], [0, 8, 12]):
+            # A->X, A->Y, B->X. In the second run a fourth table only reveals A->Y later.
+            eur = self.data("eur", [0]*4, anchors, [(0, 256), (4, 256), (8, 260), (12, 4)])
+            other = self.data("jpn", [0]*4, anchors, [(0, 256), (4, 260), (8, 256), (12, 4)])
+            names = mapped(eur, other)
+            self.assertIsNone(names.name("state"))
+            self.assertIsNone(names.name("next"))
+
+    def test_a_late_vote_can_disprove_a_pair_and_its_descendants(self):
+        eur = self.data("eur", [0]*4, [0, 4], [(0, 8), (4, 12), (8, 256), (12, 8)])
+        other = self.data("jpn", [0]*4, [0, 4], [(0, 8), (4, 12), (8, 260), (12, 4)])
+        names = mapped(eur, other)
+        self.assertIsNone(names.name("data_02100008"))
+        self.assertIsNone(names.name("state"))
+
+    def test_order_cannot_cross_a_direct_pair_even_if_it_arrives_late(self):
+        for target, expected in ((20, "data_02100008"), (0, None)):
+            eur = self.data("eur", [1, 8, 2, 0, 9], [0, 8, 12], [(12, 16)])
+            other = self.data("jpn", [7, 1, 8, 2, 0, 9], [4, 12, 16], [(16, target)])
+            self.assertEqual(mapped(eur, other).name("data_02100004"), expected)
 
 
 class TestNames(unittest.TestCase):
@@ -280,17 +439,25 @@ class TestText(unittest.TestCase):
                          '#include "../game/scene.h"\n#include "game/types.h"\nchar *s = "func_02100000";\n')
 
 
-def small_elf(text: bytes, name: str, target: str | tuple[str, int] | None) -> bytes:
-    """An ARM object with one function and, if there is a `target`, one R_ARM_ABS32 to it at +4."""
+def small_elf(text: bytes, name: str, target: str | tuple[str, int] | None, section: str = ".text",
+              second: tuple[str, int] | None = None) -> bytes:
+    """A made-up ARM object with one or two definitions and an optional R_ARM_ABS32 at +4."""
     other, addend = (target or "", 0) if not isinstance(target, tuple) else target
     names = f"\0{name}\0{other}\0".encode()
-    symbols = bytes(16) + struct.pack("<IIIBBH", 1, 0, 8, 0x12, 0, 1)
+    function = section == ".text"
+    size = second[1] if second else len(text)
+    symbols = bytes(16) + struct.pack("<IIIBBH", 1, 0, size, 0x12 if function else 0x11, 0, 1)
     symbols += struct.pack("<IIIBBH", len(name) + 2, 0, 0, 0x10, 0, 0)
+    if second:
+        symbols += struct.pack("<IIIBBH", len(names), size, len(text) - size, 0x11, 0, 1)
+        names += second[0].encode() + b"\0"
     relocs = struct.pack("<IIi", 4, 2 << 8 | 2, addend) if target else b""
-    titles = b"\0.text\0.symtab\0.strtab\0.rela.text\0"
+    titles = f"\0{section}\0.symtab\0.strtab\0.rela{section}\0".encode()
+    symtab = len(section) + 2
     # name, type, flags, content, link, info, align, entry size
-    rows = [(1, 1, 6, text, 0, 0, 4, 0), (7, 2, 0, symbols, 3, 1, 4, 16), (15, 3, 0, names, 0, 0, 1, 0),
-            (23, 4, 0, relocs, 2, 1, 4, 12), (15, 3, 0, titles, 0, 0, 1, 0)]
+    rows = [(1, 1, 6 if function else 2, text, 0, 0, 4, 0), (symtab, 2, 0, symbols, 3, 1, 4, 16),
+            (symtab + 8, 3, 0, names, 0, 0, 1, 0), (symtab + 16, 4, 0, relocs, 2, 1, 4, 12),
+            (symtab + 8, 3, 0, titles, 0, 0, 1, 0)]
     body, headers = b"", bytes(40)
     for title, kind, flags, content, link, info, align, entry in rows:
         body += bytes(-len(body) % 4)
@@ -302,6 +469,26 @@ def small_elf(text: bytes, name: str, target: str | tuple[str, int] | None) -> b
 
 
 class TestProof(unittest.TestCase):
+    def test_bss_allows_alignment_space_but_does_not_check_bytes(self):
+        other = region("jpn", [], extra=[("storage", BASE)])
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "storage.o"
+            path.write_bytes(small_elf(b"abcd", "storage", None, ".bss"))
+            for size, ok in ((4, True), (35, True), (36, False), (3, False)):
+                problems = rs.differences(other, [], "main", {".bss": (BASE, BASE + size)}, path)
+                self.assertEqual(not problems, ok, problems)
+
+    def test_packed_strings_need_the_exact_data_address(self):
+        strings = b"ab\0defg\0"
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "strings.o"
+            other = region("jpn", [], extra=[("first", BASE), ("second", BASE + 3)])
+            other.images["main"] = BASE, strings
+            for offset in (2, 3):
+                path.write_bytes(small_elf(strings, "first", None, ".rodata", ("second", offset)))
+                problems = rs.differences(other, [], "main", {".rodata": (BASE, BASE + 8)}, path)
+                self.assertEqual(problems, ["defines second at the wrong place"] if offset == 2 else [])
+
     def differences(self, elf: bytes, ranges=None) -> list[str]:
         usa = region("usa", [("func_02100000", 0, bytes(8))], [(BASE + 4, "load", 0x02200010)],
                      [("data_02200010", 0x02200010), ("data_02200000", 0x02200000)])
@@ -335,6 +522,63 @@ class TestProof(unittest.TestCase):
 
 
 class TestPlan(unittest.TestCase):
+    def test_a_nested_data_file_reaches_only_its_own_regional_headers(self):
+        unit = "src/main/data/messages.c"
+        eur = region("eur", [], units={unit: ("main", {".data": (BASE, BASE + 8)})})
+        names = rs.Names(eur, region("jpn", []), {("main", BASE): ("main", BASE)})
+        source = '#include /* local file */ "game/scene.h"\n#include "game/shared.h"\nchar text[] = "game/scene.h";\n'
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            for path, text in (("src/jpn/game/scene.h", "regional"), ("include/game/scene.h", "wrong"),
+                               ("include/game/shared.h", "shared")):
+                (root / path).parent.mkdir(parents=True, exist_ok=True)
+                (root / path).write_text(text, encoding="utf-8")
+            (Path(d) / unit).parent.mkdir(parents=True)
+            (Path(d) / unit).write_text(source, encoding="utf-8")
+            port = rs.plan_unit(Path(d), unit, names, {}, {}, {}, {}, {"game/scene.h"})
+            self.assertEqual(port.text, source.replace("game/scene.h", "../../game/scene.h", 1))
+            def read(path):
+                return (root / path).read_text(encoding="utf-8") if (root / path).is_file() else None
+
+            found = rs.reached_headers(port.target, port.text, read)
+            self.assertEqual(found.splitlines(), ["regional", "shared"])
+
+    def test_the_report_counts_only_data_files_and_keeps_the_size_of_refusals(self):
+        other = region("jpn", [])
+        ranges = {".data": (BASE, BASE + 8), ".rodata": (BASE + 8, BASE + 20), ".bss": (BASE + 20, BASE + 44)}
+        other.sections["main"] = ranges
+        eur = region("eur", [], units={"left.c": ("main", ranges)})
+        names = rs.Names(eur, other, {("main", a): ("main", a) for a in (BASE, BASE + 8)})
+        fresh = rs.Port("new.c", "main", 0, data_size=12)
+        old = rs.Port("old.c", "main", 0, replaces=["old.c"], data_size=8)
+        missing = rs.plan_unit(Path("."), "left.c", names, {}, {}, {}, {}, set())
+        self.assertEqual(missing.problems, ["its .bss has no proven place"])
+        good = [fresh, old, rs.Port("code.c", "main", 8), rs.Port("cut.s", "main", 0)]
+        plan = dict(names=names, ports=[*good, missing], good=good, stays=[], dropped=[], unclear={}, unknown=[],
+                    renames={}, refused=[], data_names=(0, 0))
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(rs, "make_plan", return_value=plan):
+            report = Path(d) / "left.json"
+            with contextlib.redirect_stdout(io.StringIO()) as output:
+                self.assertEqual(rs.main(["--version", "jpn", "--report", str(report)]), 0)
+            self.assertIn("data only: 2 files proven, 20 bytes; 1 new entries, 12 bytes", output.getvalue())
+            [row] = json.loads(report.read_text(encoding="utf-8"))
+            self.assertEqual((row["file"], row["data_only"], row["size"]), ("left.c", True, 44))
+
+    def test_data_needs_room_in_the_same_section(self):
+        unit = "src/main/storage.c"
+        eur = region("eur", [], units={unit: ("main", {".bss": (BASE, BASE + 8)})})
+        other = region("jpn", [])
+        names = rs.Names(eur, other, {("main", BASE): ("main", BASE + 4)})
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "src/main").mkdir(parents=True)
+            (Path(d) / unit).write_text("int storage[2];\n", encoding="utf-8")
+            for section, length, ok in ((".data", 12, False), (".bss", 8, False), (".bss", 12, True)):
+                other.sections["main"] = {section: (BASE, BASE + length)}
+                port = rs.plan_unit(Path(d), unit, names, {}, {}, {}, {}, set())
+                self.assertEqual(not port.problems, ok)
+            names.map["main", BASE] = ("ov001", BASE + 4)
+            self.assertIn("outside", rs.plan_unit(Path(d), unit, names, {}, {}, {}, {}, set()).problems[0])
+
     def test_start_up_code_is_code(self):
         """A file with only an .init section has a size, so it is ported although the region has no file for it."""
         eur = region("eur", [("__sinit_02100000", 0, code(1))], units={"src/main/sinit_02100000.c":
@@ -358,6 +602,8 @@ class TestPlan(unittest.TestCase):
                      units={unit: ("main", {".init": (BASE, BASE + 8), ".text": (BASE + 8, BASE + 24)})})
         usa = region("usa", [("func_02100000", 0, code(0x70)), ("__sinit_02100008", 0, code(1)),
                              ("func_02100010", 0, code(2, 4))])
+        eur.sections["main"] = eur.units[unit][1]
+        usa.sections["main"] = {".init": (BASE + 8, BASE + 16), ".text": (BASE + 16, BASE + 32)}
         mapping, equal, similar = rs.map_addresses(eur, usa)
         with tempfile.TemporaryDirectory() as d:
             (Path(d) / "src/main").mkdir(parents=True)
@@ -368,6 +614,52 @@ class TestPlan(unittest.TestCase):
 
 
 class TestHeaders(unittest.TestCase):
+    def test_an_outer_header_follows_a_regional_include(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            game = root / "include/game"
+            game.mkdir(parents=True)
+            (game / "inner.h").write_text("extern int cards[8];\n", encoding="utf-8")
+            (game / "outer.h").write_text('#include /* note */ "inner.h"\n', encoding="utf-8")
+            (game / "shared.h").write_text('/* #include "inner.h" */\n', encoding="utf-8")
+            self.assertEqual(rs.own_game_headers(root, region("eur", [], extra=[("cards", BASE)])),
+                             {"game/inner.h", "game/outer.h"})
+            self.assertEqual(rs.own_game_headers(root, region("eur", [])), set())
+
+    def test_a_shared_declaration_may_be_needed_in_another_module(self):
+        path = "src/jpn/game/scene.h"
+        one, two = "src/jpn/overlay001/a.c", "src/jpn/overlay002/b.c"
+        other = region("jpn", [], extra=[("cards", BASE)], units={one: ("ov001", {}), two: ("ov002", {})})
+        include = '#include "../game/scene.h"\n'
+        line = "extern int cards[8];\n"
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            for file, text in ((path, '#include "old_cards.h"\n'), ("src/jpn/game/old_cards.h", line),
+                               (one, include + "extern int cards[];\n"), (two, include + "int n = sizeof(cards);\n")):
+                (root / file).parent.mkdir(parents=True, exist_ok=True)
+                (root / file).write_text(text, encoding="utf-8")
+            headers = {path: line}
+            rs.protect_declarations(root, other, headers, {})
+            self.assertEqual(headers[path], line)
+
+    def test_a_new_data_declaration_cannot_conflict_with_a_local_one(self):
+        path = "src/jpn/game/scene.h"
+        source = "src/jpn/main/use.c"
+        other = region("jpn", [], extra=[("cards", BASE), ("request", BASE + 8)], units={source: ("main", {})})
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            for file in (source, path):
+                (root / file).parent.mkdir(parents=True)
+            (root / path).write_text("", encoding="utf-8")
+            for local, keep in (("extern const List cards;", False), ("extern const int cards[8];", True),
+                                ("/* extern const List cards; */", True)):
+                (root / source).write_text('#include "../game/scene.h"\nextern char request[];\n' + local + "\n",
+                                           encoding="utf-8")
+                headers = {path: "extern const int cards[8];\nextern Message request;\n#define VALUE request.value\n"}
+                rs.protect_declarations(root, other, headers, {})
+                self.assertEqual("cards" in headers[path], keep)
+                self.assertIn("extern Message request;", headers[path])
+
     def test_a_header_that_only_the_region_has_is_there_for_the_files_that_stay(self):
         with tempfile.TemporaryDirectory() as d:
             game = Path(d) / "src/usa/game"
@@ -630,6 +922,89 @@ class TestRemovedHeaders(unittest.TestCase):
         self.assertFalse(self.has(self.GAME))
 
 
+@unittest.skipUnless((rs.ROOT / "tools/mwccarm/2.0/sp1p5/mwccarm.exe").is_file()
+                     and (os.name == "nt" or os.environ.get("WINE")), "needs the ARM compiler")
+class TestCompiler(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        compile_unit = rs.compile_unit
+        project = rs.ROOT
+
+        def compile_here(root, *args):
+            return compile_unit(project, *args)
+
+        self.enterContext(mock.patch.object(rs, "compile_unit", compile_here))
+        for name in ("reference", "fake_match"):
+            self.write(f"tools/{name}_baseline.txt", "")
+
+    def write(self, path, text):
+        (self.root / path).parent.mkdir(parents=True, exist_ok=True)
+        (self.root / path).write_text(text, encoding="utf-8")
+
+    def test_an_unselected_consumer_can_stop_the_run(self):
+        one, two = "src/usa/overlay001/a.c", "src/usa/overlay002/b.c"
+        scene, old = "src/usa/game/scene.h", "src/usa/game/old.h"
+        line = "extern int cards[8];\n"
+        self.write(scene, "")
+        self.write(old, line)
+        self.write(one, '#include "../game/scene.h"\nextern int cards[];\nint first(void) { return cards[0]; }\n')
+        self.write("src/usa/overlay002/local.h", '#include "../game/scene.h"\n#include "../game/old.h"\n')
+        self.write(two, '#include "local.h"\nint count(void) { return sizeof(cards); }\n')
+        other = region("usa", [], extra=[("cards", BASE)], units={one: ("ov001", {}), two: ("ov002", {})})
+        for kept, status in ((line, 0), ("", 1)):
+            out = io.StringIO()
+            with (mock.patch.object(rs, "ROOT", self.root), contextlib.redirect_stdout(out),
+                  mock.patch.object(rs, "load_region", side_effect=[region("eur", []), other]),
+                  mock.patch.object(rs, "region_headers", return_value=({scene: line, old: kept}, []))):
+                result = rs.main(["--version", "usa", "--module", "ov001"])
+            self.assertEqual(result, status, out.getvalue())
+            if status:
+                self.assertIn(two, out.getvalue())
+                self.assertIn("nothing written", out.getvalue())
+
+    def test_data_replaces_a_registered_listing_only_with_all_its_labels(self):
+        # Made-up regions. The caller names the two ends, leaving the middle word to order.
+        unit, old = "src/main/data/values.c", "src/usa/main/data/values.s"
+        text = "int first = 22;\nint middle = 11;\nint last = 33;\n"
+        self.write(old, "")
+        for name, source in (("eur", unit), ("usa", old)):
+            config = f"config/{name}/arm9"
+            symbols = "func_02100000 kind:function(arm,size=0x8) addr:0x02100000\n"
+            # The compiler puts middle first in this example.
+            for at, label in zip((BASE + 8, BASE + 12, BASE + 16), ("middle", "first", "last"), strict=True):
+                symbol = label if name == "eur" else f"data_{at:08x}"
+                symbols += f"{symbol} kind:data(any) addr:0x{at:08x}\n"
+            self.write(f"{config}/symbols.txt", symbols)
+            self.write(f"{config}/relocs.txt", "from:0x02100000 kind:load to:0x02100008 module:main\n"
+                       "from:0x02100004 kind:load to:0x02100010 module:main\n")
+            self.write(f"{config}/delinks.txt",
+                       "    .text start:0x02100000 end:0x02100008 kind:code align:4\n"
+                       "    .data start:0x02100008 end:0x02100014 kind:data align:4\n\n"
+                       f"{source}:\n    complete\n    .data start:0x02100008 end:0x02100014\n")
+            self.write(f"extract/{name}/arm9_overlays/overlays.yaml", "")
+            self.write(f"extract/{name}/arm9/arm9.yaml", f"base_address: {BASE}\n")
+            image = struct.pack("<5I", BASE + 8, BASE + 16, 11, 22, 33)
+            (self.root / f"extract/{name}/arm9/arm9.bin").write_bytes(image)
+        self.write(unit, "int middle[3] = {11, 22, 33};\n")
+        refused = rs.make_plan(self.root, "usa", set(), 1)
+        self.assertEqual(refused["good"], [])
+        self.assertIn("nobody would define first", refused["ports"][0].problems[0])
+        self.write(unit, text)
+        plan = rs.make_plan(self.root, "usa", set(), 1)
+        self.assertEqual(plan["data_names"], (2, 1))
+        self.assertEqual(plan["ports"][0].problems, [])
+        [port] = plan["good"]
+        self.assertEqual(port.defines, {"first", "middle", "last"})
+        self.assertEqual(port.replaces, [old])
+        rs.write_plan(self.root, "usa", set(), plan)
+        self.assertFalse((self.root / old).exists())
+        self.assertEqual((self.root / port.target).read_text(encoding="utf-8"), text)
+        self.assertEqual(rs.load_region(self.root, "usa").units,
+                         {port.target: ("main", {".data": (BASE + 8, BASE + 20)})})
+
+
 class TestWrite(unittest.TestCase):
     def test_a_new_name_reaches_every_file_of_the_region_and_no_baseline(self):
         line = "usa\tsrc/usa/main/func_02100008.s\twrong-target\t.text+0x4 original ABS32 data_02200000+0x0\n"
@@ -742,10 +1117,65 @@ class TestEntries(unittest.TestCase):
             _, piece = rs.settle(Path(d), [port], usa, {"data_02200000": "gFirst", "data_02200004": "gSecond"})
             self.assertTrue(piece.text.rstrip().endswith(".global gSecond\ngSecond:\n        .space 0x4"), piece.text)
 
-    def test_data_alone_needs_an_entry_to_replace(self):
-        usa = region("usa", [], units={"src/usa/main/b.s": ("main", {".data": (0x02200000, 0x02200004)})})
-        ports = [rs.Port("a.c", "main", 0, "a.c", {".data": (at, at + 4)}) for at in (0x02200000, 0x02200004)]
-        self.assertEqual(rs.settle(Path("."), ports, usa, {}), ports[:1])
+    def test_new_data_needs_every_label_and_gets_an_entry(self):
+        usa = region("usa", [], extra=[("first", BASE), ("second", BASE + 4)])
+        for section in (".data", ".rodata", ".bss"):
+            port = rs.Port("a.c", "main", 0, "new.c", {section: (BASE, BASE + 8)}, defines={"first"})
+            self.assertEqual(rs.settle(Path("."), [port], usa, {}), [])
+            self.assertIn("second", " ".join(port.problems))
+            port.problems.clear()
+            port.defines.add("second")
+            good = rs.settle(Path("."), [port], usa, {})
+            self.assertEqual(good, [port])
+            self.assertIn(f"new.c:\n    complete\n    {section} start:0x02100000 end:0x02100008",
+                          rs.new_delinks(self.OLD, good))
+
+    def test_new_data_cannot_take_another_range_or_path(self):
+        usa = region("usa", [])
+        for path, start in (("new.c", BASE + 8), ("other.c", BASE + 4)):
+            a = rs.Port("a.c", "main", 0, "new.c", {".data": (BASE, BASE + 8)})
+            b = rs.Port("b.c", "main", 0, path, {".data": (start, start + 8)})
+            self.assertEqual(rs.settle(Path("."), [a, b], usa, {}), [])
+            self.assertTrue(a.problems and b.problems)
+        b.target = "other.c"
+        b.ranges = {".data": (BASE + 8, BASE + 16)}
+        a.problems.clear()
+        b.problems.clear()
+        self.assertEqual(rs.settle(Path("."), [a, b], usa, {}), [a, b])
+
+    def test_new_data_cannot_overwrite_a_file_elsewhere(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "other.c").write_text("int other;", encoding="utf-8")
+            for target in ("other.c", "new.c"):
+                port = rs.Port("a.c", "main", 0, target, {".data": (BASE, BASE + 8)})
+                good = rs.settle(Path(d), [port], region("jpn", []), {})
+                self.assertEqual(good, [port] if target == "new.c" else [])
+                self.assertEqual(bool(port.problems), target == "other.c")
+
+    def test_split_listing_paths_and_aliases_have_one_owner(self):
+        usa = region("usa", [], extra=[("middle", BASE + 4)], units={"bss.s": ("main", {".bss": (BASE, BASE + 12)})})
+        usa.address_of["middle_alias"] = ("main", BASE + 4)
+        listing = ("        .bss\n.global first\nfirst:\n.space 4\n.global middle\nmiddle:\n"
+                   ".global middle_alias\nmiddle_alias:\n.space 4\n.global last\nlast:\n.space 4\n")
+        piece = "bss_02100008.s"
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "bss.s").write_text(listing, encoding="utf-8")
+            port = rs.Port("a.c", "main", 0, "new.c", {".bss": (BASE + 4, BASE + 8)}, defines={"middle"})
+            self.assertEqual(rs.settle(root, [port], usa, {}), [])
+            port.problems.clear()
+            port.defines.add("middle_alias")
+            good = rs.settle(root, [port], usa, {})
+            self.assertEqual([p.target for p in good], ["new.c", "bss.s", piece])
+            self.assertNotIn("middle_alias", "".join(p.text for p in good[1:]))
+            (root / piece).write_text("unrelated", encoding="utf-8")
+            self.assertEqual(rs.settle(root, [port], usa, {}), [])
+            self.assertIn(piece, port.problems[0])
+            (root / piece).unlink()
+            usa.units[piece] = ("main", {".bss": (BASE + 24, BASE + 28)})
+            (root / piece).write_text("unrelated", encoding="utf-8")
+            port.problems.clear()
+            self.assertEqual(rs.settle(root, [port], usa, {}), [])
 
     def test_a_bss_listing_is_cut_around_the_new_owner(self):
         listing = "; note\n\n        .bss\n\n" + "".join(

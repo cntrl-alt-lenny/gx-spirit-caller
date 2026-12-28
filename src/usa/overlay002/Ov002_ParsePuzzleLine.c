@@ -3,12 +3,6 @@
 
 #include <runtime/string_compare.h>
 
-/* Setup also uses the word immediately after the two player types. */
-typedef struct {
-    int randomSeed, localPlayer, playerType[2], startingPlayer;
-} DuelSetup;
-#define SETUP (*(DuelSetup *)&DUEL_INFO)
-
 extern int sscanf(const char *src, const char *format, ...);
 extern Ov002CardWord Ov002_MakePuzzleCard(int player, int id);
 extern unsigned char gOv002_PuzzleEndMark[]; /* "[END]" */
@@ -48,7 +42,7 @@ int Ov002_ParsePuzzleLine(char *line) {
         break;
     case 'T':
         if (strncmp((u8 *)line, gOv002_PuzzleKeyTurnPlayer, 10) == 0) {
-            SETUP.startingPlayer = line[11] - '0';
+            DUEL_INFO.startingPlayer = line[11] - '0';
         }
         break;
     case 'P':

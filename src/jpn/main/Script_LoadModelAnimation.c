@@ -1,3 +1,5 @@
+#include "../game/data_strings.h"
+
 #include <runtime/stdio.h>
 
 #include "../game/script_objects.h"
@@ -15,8 +17,6 @@ extern int Object3d_SetMatrixAnimationMode(Object3d *object, u32 mode, u32 value
 extern void *Archive_GetFileAddress(const char *path);
 extern int Archive_Unmount(void *archive);
 extern int Archive_MountImage(MountedArchive *archive, const char *name, struct NarcHeader *file);
-extern const char gScriptModelArchiveName[];      /* "ARC" */
-extern const char gModelPathFormat[];      /* "ARC:/%s" */
 
 /* Gives the 3D object the node and matrix animations (flags: ANIMATE_*) of an archive: the one
  * of data, kept in the given slot, or for a slot of -1 the model's own. A model that uses

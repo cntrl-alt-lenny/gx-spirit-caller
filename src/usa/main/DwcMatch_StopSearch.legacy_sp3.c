@@ -2,10 +2,10 @@
 
 extern void GsBrowser_FreeBrowser(struct GsBrowser *browser);
 extern void GsNat_FreeNegotiations(void);
-extern void Dwc_FreeMemory(int kind, void *memory, int size);
+extern void Dwc_FreeMemory(int allocationKind, void *memory, int size);
 extern void DwcMatch_ClearSearchKeys(void);
 
-/* Ends matching: frees the server list, the search filter and the added keys. */
+/* Dwc_UpdateSession stops the report on seeing the flag set here. */
 void DwcMatch_StopSearch(void) {
     char *filter;
 

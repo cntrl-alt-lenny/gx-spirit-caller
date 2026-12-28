@@ -4,9 +4,12 @@
 
 #include "../game/ov000_story.h"
 
+char gOv000_PlainScriptFormat[28] = "/BSC/U%02d_S0000_%s.bysc";
+
 int Ov000_FindScript(char *path, int chapter, int part, int duelist, int kind) {
     if (kind >= SCRIPT_FASTINP) {
-        OS_SPrintf(path, gOv000_PlainScriptFormat, duelist, gOv000_ScriptNames[kind]);
+        OS_SPrintf(path, gOv000_PlainScriptFormat, duelist,
+            gOv000_ScriptNames.suffix[kind]);
         return File_Exists(path);
     }
     return Ov000_FindDuelistScript(path, chapter, part, duelist, kind);

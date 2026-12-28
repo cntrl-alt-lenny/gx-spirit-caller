@@ -30,4 +30,11 @@ typedef struct {
 enum { LIFE_BATTLE = 4, LIFE_SET_TOTAL = 5, LIFE_COUNT_START = 128 };
 enum { EXPRESSION_TICKS = 60, STATUS_SLIDE_END = 4 };
 
+/* Path components for the six phases. */
+typedef struct {
+    const char *names[6];
+} PhaseNames;
+
+extern const PhaseNames gOv002_StatusPhaseNames, gOv002_PhaseLabelNames;
+
 #endif /* GAME_OV002_STATUS_H_ */

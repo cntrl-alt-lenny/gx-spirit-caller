@@ -1,4 +1,5 @@
 #include "game/ov006_core.h"
+#include "game/script_lists.h"
 
 extern const u32 gRecipeListScript[], gRecipeListCardsScript[];     /* the scripts */
 
@@ -44,7 +45,7 @@ int Ov006_OpenRecipeList(RecipePage *page) {
         }
     }
     if (page->frame == 0) {
-        page->frame = Script_Open(gRecipeFrameScript);
+        page->frame = Script_Open(gRecipeFrameScript.words);
         Script_Start(page->frame);
     }
     if (page->menu != 0) {

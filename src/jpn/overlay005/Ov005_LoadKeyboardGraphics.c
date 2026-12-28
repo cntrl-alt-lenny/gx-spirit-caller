@@ -1,6 +1,6 @@
 #include "../game/ov005_local.h"
 
-extern SpriteFiles gOv005_ButtonFiles;
+extern const SpriteFiles gOv005_ButtonFiles;
 extern char gOv005_PathBgUe[], gOv005_PathWfIcons[], gOv005_PathWlIcons[], gOv005_PathBg[],
     gOv005_PathDialogUnite02[], gOv005_PathCursor01[], gOv005_PathCursor02[],
     gOv005_PathCursor03[], gOv005_PathTestEditCursor[], gOv005_PathEditCursorE[];

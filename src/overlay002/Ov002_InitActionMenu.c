@@ -1,12 +1,12 @@
+#include "game/display_tables.h"
+
+#include "game/ov002_tables.h"
 #include "game/background_load.h"
 #include "game/ov002_buttons.h"
 #include <nitro/mi.h>
 #include <nitro/os_format.h>
 
-
 extern char gOv002_ActionMenuCursorPath[], data_ov002_022cc794[], gOv002_ActionButtonPathFormat[];
-extern void *data_ov002_022ca4d0[], *gOv002_ActAndOperatingPaths[];
-extern int gTextPalette[];
 extern void *File_Load(const char *path, int alignment, int group);
 extern void Task_Invoke(void *block);
 

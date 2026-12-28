@@ -10,7 +10,7 @@ extern int gCPS_ReceiveBuffer;
 extern volatile unsigned int gCpsReceiveBufferSize;
 extern int CPS_CalmDown(void);
 extern void OS_DestroyThread(OSThread *thread);
-extern void reset_network_vars(int a);
+extern void reset_network_vars(int networkState);
 
 void CPS_Cleanup(void) {
     CPS_CalmDown();

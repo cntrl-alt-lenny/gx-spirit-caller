@@ -24,11 +24,7 @@ static inline void drawFriend(Roster *roster, Friend *friends, int index, int ro
     Ov016_DrawRosterRow(roster, friend, slot, gOv016_TextBuffer, gOv016_NameBuffer);
 }
 
-/* Runs the roster; returns 1 when it is gone.
- *
- * After a move the rows that came nearer are drawn, one row before they are needed: there are tiles
- * for DRAWN_ROWS rows. The key right does it wrongly, see there. The keys up and down only scroll
- * when the cursor is at the edge. */
+/* Draw the next row before it scrolls into view. Return 1 when the roster closes. */
 int Ov016_UpdateRoster(Roster *roster) {
     int done = 0;
     Friend *friends = gOv016_Friends;
@@ -97,9 +93,7 @@ int Ov016_UpdateRoster(Roster *roster) {
                     if (roster->top + ROWS >= roster->count) {
                         roster->top = roster->count - ROWS;
                     }
-                    /* A bug of the original: friend n - 1 goes into the tiles of friend n + 1, so
-                     * rows 2 to 6 now show the names of other friends, two places off. Overlay 19
-                     * draws n + 1 at n + 1. */
+                    /* Paging right draws the whole record two places before the intended friend. */
                     for (i = 0; i < ROWS; i++) {
                         n = roster->top + i;
                         drawFriend(roster, friends, n - 1, n + 1);

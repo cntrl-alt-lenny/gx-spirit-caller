@@ -1,3 +1,5 @@
+#include "game/network_text.h"
+
 /* gDwcHttpUrlScheme (8 bytes, 4-aligned): string constant.
  * "http://" (7 chars + NUL).
  * Reader(s): DwcHttp_ParseUrl (relocs.txt from:0x02041398 kind:load

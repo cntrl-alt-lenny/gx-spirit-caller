@@ -8,9 +8,9 @@ extern const UiPoint gOv004_SetupDialogTextOffset;
 extern const u8 gOv004_SetupDialogButtonCounts[];
 extern const u8 gOv004_SetupDialogButtonSlots[][2];
 extern const UiPoint gOv004_SetupDialogPositions[];
-/* Two labels in one table of sizes: gOv004_SetupDialogWidths is the width of a layout and
+/* Two labels in one table of sizes: gOv004_SetupDialogSizes is the width of a layout and
  * gOv004_SetupDialogHeights, read through .x, its height. */
-extern const UiPoint gOv004_SetupDialogWidths[];
+extern const UiPoint gOv004_SetupDialogSizes[];
 extern const UiPoint gOv004_SetupDialogHeights[];
 extern const UiPoint gOv004_SetupDialogButtonPositions[][2];
 
@@ -47,6 +47,6 @@ void Ov004_PlaceSetupDialog(int y) {
     }
     Ov004_SetRect(gOv004_SetupDialogPositions[gOv004_SetupDialog->layout].x, top,
                   gOv004_SetupDialogPositions[gOv004_SetupDialog->layout].x +
-                  gOv004_SetupDialogWidths[gOv004_SetupDialog->layout].x, bottom, &rect);
+                  gOv004_SetupDialogSizes[gOv004_SetupDialog->layout].x, bottom, &rect);
     Ov004_SetWindowRect(UI_BOTTOM, 0, &rect);
 }

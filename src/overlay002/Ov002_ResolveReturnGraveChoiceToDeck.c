@@ -6,7 +6,7 @@ extern int Ov002_QueueMoveCopyGraveToDeck(int player, int copy, int flag);
 int Ov002_ResolveReturnGraveChoiceToDeck(Ov002Effect *effect) {
     int copy;
 
-    if (effect->unk7 == 1) {
+    if (effect->choiceCount == 1) {
         copy = Ov002_GetTargetCopy(effect, 0);
         if (Ov002_FindInGrave(effect->player, copy) >= 0) {
             switch (effect->id) {

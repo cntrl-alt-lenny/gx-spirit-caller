@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "../../game/cps.h"
 
-int gSslCipherSuites = 0x50004;
+u16 gSslCipherSuites[2] = { SSL_RSA_RC4_128_MD5, SSL_RSA_RC4_128_SHA };

@@ -2,7 +2,7 @@
 
 extern int Ov002_GetFittingSlotsInCurrentMode(Ov002Effect *effect);
 extern int Ov002_AiPickSlotByScore(int player, unsigned int mask, Ov002AiScore scoreSlot);
-extern int Ov002_GetSlotBaseAttack(int a, int b);
+extern int Ov002_GetSlotBaseAttack(int player, int slot);
 extern int Ov002_AiScoreByBaseAttack(int player, int slotIndex);
 
 int Ov002_AiCanWinWithHalfBaseAttack(Ov002Effect *effect) {

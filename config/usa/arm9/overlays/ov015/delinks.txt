@@ -178,3 +178,31 @@ src/usa/overlay015/Ov015_AddScrollBarSprite.c:
 src/usa/overlay015/sinit_ov015_021b59fc.c:
     complete
     .init start:0x021b59fc end:0x021b5a28
+
+src/usa/overlay015/data/gOv015_LanguageMark.c:
+    complete
+    .data start:0x021b5c10 end:0x021b5c20
+
+src/usa/overlay015/gOv015_SpriteFiles.c:
+    complete
+    .data start:0x021b5a80 end:0x021b5a90
+
+src/usa/overlay015/gOv015_BackgroundFiles.c:
+    complete
+    .data start:0x021b5a90 end:0x021b5aa8
+
+src/usa/overlay015/data/gOv015_PathMailUe.c:
+    complete
+    .data start:0x021b5aa8 end:0x021b5b9c
+
+src/usa/overlay015/gOv015_MailFiles.c:
+    complete
+    .data start:0x021b5b9c end:0x021b5ba8
+
+src/usa/overlay015/gOv015_MailSteps.c:
+    complete
+    .data start:0x021b5ba8 end:0x021b5bc4
+
+src/usa/overlay015/data/gOv015_PathMailIndex.c:
+    complete
+    .data start:0x021b5bc4 end:0x021b5c10

@@ -1,14 +1,34 @@
-/* data_020f7da0 (16 bytes, array shape, zero internal outgoing relocations):
- * opaque byte content -- reader is a DATA pointer table, invisible to the
- * pre-cm-restock-carve-10 function-only reader count. No shape-specific
- * structure imposed; matches this wave's canonical unsigned-char[] recipe for
- * array-shaped candidates with zero embedded pointers (cm-restock-carve-13,
- * following data_020b46b8.c's precedent).
- * No outgoing relocs in this span -- relocs.txt cross-checked over
- * 0x020f7da0-0x020f7db0.
- * Not const: ground truth section is .data (delinks.txt).
- */
-unsigned char data_020f7da0[16] = {
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0x00, 0x10, 0x00, 0x10,
-    0x00, 0x10, 0x00, 0x00,
+/* The same 640 by 928 card quad as in the pack meshes, centred vertically. */
+#include "game/script_assets.h"
+
+struct {
+    short vertices[4][3];
+    char pad18[8];
+} data_020f7d80 = {
+    {
+        { -320,  464, 0 },
+        { -320, -464, 0 },
+        {  320, -464, 0 },
+        {  320,  464, 0 },
+    },
+};
+
+struct {
+    short texCoords[4][2];
+    char texture[32];
+} data_020f7da0 = {
+    {
+        {    0,    0 },
+        {    0, 4096 },
+        { 4096, 4096 },
+        { 4096,    0 },
+    },
+    "/card128/0000.5tx",
+};
+
+struct PackPictureMesh data_020f7dd0 = {
+    {
+        { MESH_QUADS, 1, (const u16 *)data_020f7d80.vertices, &data_020f7da0.texCoords[0][0],
+          data_020f7da0.texture, 5, 4, 4, 0, 0x17000, 0, { 0, 0, 0 }, 0 },
+    },
 };

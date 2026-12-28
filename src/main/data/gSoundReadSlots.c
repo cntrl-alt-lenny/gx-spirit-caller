@@ -1,7 +1,3 @@
-typedef struct {
-    int f0;
-    int f4;
-    int f8;
-} Entry02038d2c;
+#include "game/sound.h"
 
-Entry02038d2c gSoundReadSlots[6];
+SoundReadSlot gSoundReadSlots[6];

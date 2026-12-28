@@ -3,10 +3,10 @@ struct Ov002Effect;
  * from Ov002_GetTargetSlot(ptr,0) into low/high bytes (a,b); if
  * Ov002_EffectStillFitsSlot(ptr,a,b) succeeds, fire Ov002_QueueChangeCountersByEffect with the
  * halfword at *ptr. Always returns 0. */
-extern int Ov002_IsTargetStillThere(struct Ov002Effect *effect, int idx, int *out);
+extern int Ov002_IsTargetStillThere(struct Ov002Effect *effect, int index, int *location);
 extern unsigned short Ov002_GetTargetSlot(struct Ov002Effect *effect, int index);
 extern int Ov002_EffectStillFitsSlot(struct Ov002Effect *effect, int player, int slot);
-extern void Ov002_QueueChangeCountersByEffect(int a, int b, int c, int id);
+extern void Ov002_QueueChangeCountersByEffect(int player, int slot, int amount, int effectId);
 
 int Ov002_ResolveMagicReflector(struct Ov002Effect *ptr) {
     if (Ov002_IsTargetStillThere(ptr, 0, 0) == 0)

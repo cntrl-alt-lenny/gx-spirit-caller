@@ -1,4 +1,4 @@
-#include "game/ov002_status.h"
+#include "../game/ov002_status.h"
 #include <nnsys/g2d.h>
 
 extern int gOv002_DuelInfo[];

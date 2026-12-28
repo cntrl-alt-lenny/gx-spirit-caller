@@ -1,3 +1,5 @@
+#include "game/network_text.h"
+
 /* gGsHexByteFormat (8 bytes, 4-aligned): OS_SPrintf-style format string.
  * "%02x" (4 chars + NUL, zero-padded to 8 bytes (automatic from array size
  * > literal length)).

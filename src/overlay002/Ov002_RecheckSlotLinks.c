@@ -12,9 +12,9 @@ extern u16 Ov002_FindLinkSourceById(int side, int slot, int sourceId, int requir
 extern u16 Ov002_FindActiveLinkSourceByFlag5(int side, int slot, int sourceId, int flag5);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *ctx);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
-        unsigned short value);
+extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
+extern void Ov002_QueueAddSlotEffect(
+        int player, int slot, unsigned short effectKey, int kindAndParameter, unsigned short value);
 extern void Ov002_QueueRemoveSlotEffectByPair(int player, int slot, int source, int all);
 extern void Ov002_ProcessFaceDownSlotLinks(int player, int slot);
 extern void Ov002_DisableSlotCopyAndShowNegation(int player, int area, int copy);
@@ -24,10 +24,8 @@ extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 #define SLOT_COPY(p, s) \
     (DUEL.players[(p) & 1].slots[s].card.player + (DUEL.players[(p) & 1].slots[s].card.index << 1))
 
-/* Looks again at the links on a face-up slot and queues at most one consequence: destroying a
- * linked card that may no longer be there or no longer fits, negating one without destroying it
- * (Rare Metalmorph), or removing a link. Returns 1 if it queued one. A face-down slot goes to
- * Ov002_ProcessFaceDownSlotLinks instead. */
+/* Process face-down links separately. For face-up cards queue at most one
+ * destruction, negation or link removal. */
 int Ov002_RecheckSlotLinks(int player, int slot) {
     Ov002Node *node;
     int sourceSlot, sourceId, sourcePlayer;
@@ -51,14 +49,15 @@ int Ov002_RecheckSlotLinks(int player, int slot) {
         if (next != 0) {
             self = (char *)&DUEL + PLAYER_OFFSET(player) + slotOffset;
             do {
-                source = *(u16 *)((char *)gOv002_Duel_EffectNodes + next * 8);
-                node = (Ov002Node *)((char *)gOv002_Duel_EffectNodes + next * 8);
+                source = gOv002_Duel_EffectNodes[next].source;
+                node = &gOv002_Duel_EffectNodes[next];
                 next = node->next;
                 sourcePlayer = source & 0xff;
                 sourceSlot = (source >> 8) & 0xff;
                 if (node->kind >= 6) {
                     sourceId = DUEL.players[sourcePlayer & 1].slots[sourceSlot].card.id;
-                    if ((node->kind >= 10 || node->unk2 != 0) && sourceSlot >= FIRST_BACK_ROW &&
+                    if ((node->kind >= FIRST_ATTACHMENT_KIND || node->parameter != 0) &&
+                            sourceSlot >= FIRST_BACK_ROW &&
                             Card_GetType(sourceId) != CARD_TYPE_TRAP) {
                         if (rod != 0xffff && rod != source) {
                             Ov002_DisableSlotCopyAndShowNegation(sourcePlayer, sourceSlot,
@@ -87,12 +86,12 @@ int Ov002_RecheckSlotLinks(int player, int slot) {
                         }
                     }
                     {
-                        u32 flags = *(u32 *)(self + 0x40);
-                        if (EFFECT_ACTIVE(*(u16 *)(self + 0x38), flags)) {
+                        u32 flags = CURSOR_SLOT(self).flags;
+                        if (EFFECT_ACTIVE(CURSOR_SLOT(self).faceUp, flags)) {
                             switch (Ov002_GetSlotCardId(player, slot)) {
                             case 0x14c4:
                             case 0x14c7:
-                                if ((node->kind >= 10 || node->unk2 != 0) &&
+                                if ((node->kind >= FIRST_ATTACHMENT_KIND || node->parameter != 0) &&
                                         sourceSlot >= FIRST_BACK_ROW &&
                                         Card_GetType(sourceId) != CARD_TYPE_TRAP) {
                                     int opposing;
@@ -108,7 +107,7 @@ int Ov002_RecheckSlotLinks(int player, int slot) {
                             case TYRANT_DRAGON:
                             case FIEND_SKULL_DRAGON:
                             case ANCIENT_GEAR_ENGINEER:
-                                if ((node->kind >= 10 || node->unk2 != 0) &&
+                                if ((node->kind >= FIRST_ATTACHMENT_KIND || node->parameter != 0) &&
                                         sourceSlot >= FIRST_BACK_ROW &&
                                         Card_GetType(sourceId) == CARD_TYPE_TRAP) {
                                     Ov002_DisableSlotCopyAndShowNegation(sourcePlayer,

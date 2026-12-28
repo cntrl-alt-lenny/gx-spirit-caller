@@ -11,13 +11,13 @@ extern struct {
     unsigned int chosenCount;
 } gOv002_Chain;
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_IsSlotProhibited(int a, int b);
+extern int Ov002_IsSlotProhibited(int player, int slot);
 extern int Ov002_MatchFusionMaterialSlot(int player, int slot, int use);
-extern int Ov002_IsUnaffectedBySpell(int a, int b, int c);
+extern int Ov002_IsUnaffectedBySpell(int player, int slot, int opposingEffect);
 extern int Ov002_CanRemoveSlotFromPlay(int player, int slot, int unusedCardId);
 extern int Ov002_IsCardProhibited(int cardId, int copy);
 extern int Ov002_MatchFusionMaterialCard(int cardId, int use);
-extern int Ov002_FindFreeMonsterZone(int arg0);
+extern int Ov002_FindFreeMonsterZone(int player);
 extern int Ov002_IsZoneUsable(int player, int slot);
 
 /* Selection filter: a monster on the field or a card in the Grave that can be the next fusion

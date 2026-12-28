@@ -11,7 +11,7 @@ extern int Ov002_SlotMatchesCardId(int a, int b, int c);
 extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
 extern int Ov002_PassesAttackRestrictions(int player, int slot, int declaring);
 extern int Ov002_PassesDirectAttackRestrictions(int player, int slot);
-extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_GetSlotAttack(int player, int slot);
 extern int Ov002_GetSlotLevel(int player, int slot);
 
 int Ov002_FitsSlotOwnFaceUpTargetByCardRule(Ov002Effect *effect, int player, int slot) {

@@ -10,9 +10,9 @@
 typedef struct Ov002CardStats {
     int id;
     int kind;           /* 0x04 */
-    int unk08;
+    union { int unk08, attribute; };
     u32 flags;          /* 0x0c */
-    int unk10;
+    union { int unk10, level; };
     int attack;         /* 0x14 */
     int defense;        /* 0x18 */
     int baseAttack;     /* 0x1c */

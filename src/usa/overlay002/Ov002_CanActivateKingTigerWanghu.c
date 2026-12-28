@@ -8,7 +8,7 @@ struct Self {
     unsigned int rest : 18;
 };
 
-extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_GetSlotAttack(int player, int slot);
 
 int Ov002_CanActivateKingTigerWanghu(struct Self *self) {
     int player = self->player;

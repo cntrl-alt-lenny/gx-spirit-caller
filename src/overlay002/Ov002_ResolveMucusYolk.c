@@ -1,43 +1,24 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "game/ov002_battle.h"
+#include "game/ov002_turn.h"
+#include "game/ov002_chain.h"
 
-typedef struct {
-    u16 f0;
-    u16 side : 1;
-    u16 idx : 5;
-    u16 pad2 : 10;
-    u16 pad4 : 6;
-    u16 want : 9;
-    u16 pad4b : 1;
-} Obj;
-
-typedef struct {
-    u32 lo : 13;
-    u32 b : 1;
-    u32 mid : 8;
-    u32 a : 8;
-    u32 hi : 2;
-} Slot;
-
-extern char gOv002_Duel[];
-extern char gOv002_Duel_SlotActive[];
-extern int data_ov002_022d016c[];
-extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
+        int kindAndParameter,
         unsigned short value);
 
-int Ov002_ResolveMucusYolk(Obj *self) {
-    int side = self->side;
-    int off = (side & 1) * 0x868;
-    int idx = self->idx * 0x14;
-    char *tab = gOv002_Duel + off + 0x30;
-    Slot *slot = (Slot *)(tab + idx);
+int Ov002_ResolveMucusYolk(Ov002Effect *self) {
+    int side = self->player;
+    int offset = PLAYER_OFFSET(side);
+    int slotOffset = SLOT_OFFSET(self->slot);
+    Ov002Player *row = (Ov002Player *)((char *)&DUEL + offset);
+    Ov002CardWord *card = (Ov002CardWord *)((char *)row->slots + slotOffset);
 
-    if (self->want != slot->b + (slot->a << 1)) {
+    if (self->copy != card->player + (card->index << 1)) {
         return 0;
     }
-    if (*(u16 *)(gOv002_Duel_SlotActive + off + idx) != 0) {
-        Ov002_QueueAddSlotEffect(side, self->idx, self->f0,
-                            (u16)(((unsigned char)((data_ov002_022d016c[0xcec / 4] == side) + 1) << 4) | 2), 0);
+    if (*(u16 *)(gOv002_Duel_SlotActive + offset + slotOffset) != 0) {
+        Ov002_QueueAddSlotEffect(side, self->slot, self->id,
+                (u16)(((unsigned char)((TURN.turnPlayer == side) + 1) << 4) | 2), 0);
     }
     return 0;
 }

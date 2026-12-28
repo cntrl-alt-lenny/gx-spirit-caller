@@ -1,10 +1,11 @@
+#include "../game/network_text.h"
+
 #include <nitro/os_format.h>
 #include <runtime/string_compare.h>
 #include "../game/dwc_http.h"
 
 extern int Runtime_GetStringLength(const char *s); /* the length of a text */
 
-extern char gHttpHeaderEnd[]; /* "\r\n\r\n" */
 extern char gDwcHttpConnectionHeader[]; /* "Connection" */
 extern char gDwcHttpConnectionCloseValue[]; /* "close" */
 extern char gDwcHttpContentLengthFormat[]; /* "%d" */

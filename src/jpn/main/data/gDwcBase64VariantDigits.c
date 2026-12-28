@@ -1,5 +1,3 @@
-/* Pointer slot. */
+#include "../../game/data_strings.h"
 
-extern char gDwcBase64VariantAlphabet;
-
-void *gDwcBase64VariantDigits = &gDwcBase64VariantAlphabet;
+signed char *gDwcBase64VariantDigits = (signed char *)gDwcBase64VariantAlphabet;

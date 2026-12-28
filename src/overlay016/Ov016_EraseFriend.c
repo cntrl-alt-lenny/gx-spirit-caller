@@ -1,8 +1,10 @@
 #include "game/ov016_core.h"
 
-/* 0x3f4 behind this is FriendMenuData.friendsChanged. data->friendsChanged gives the same bytes,
- * but refers to another label than the original. */
-extern char data_ov016_021ba740[];
+/* The original reaches friendsChanged from a label 0x1000 after gOv016_SceneState. */
+extern struct {
+    char pad00[0x3f4];
+    int friendsChanged;
+} data_ov016_021ba740;
 
 /* Erases the chosen friend: the ones behind move up. Then the rows are drawn again; without
  * friends the roster closes. */
@@ -13,7 +15,7 @@ void Ov016_EraseFriend(Roster *roster) {
 
     i = roster->top + roster->cursor;
     friend = &gOv016_Friends[i];
-    *(int *)(data_ov016_021ba740 + 0x3f4) = 1;
+    data_ov016_021ba740.friendsChanged = 1;
     for (; i < roster->count; i++, friend++) {
         if (i == roster->count - 1) {
             MI_CpuFill8(friend, 0, sizeof(Friend));

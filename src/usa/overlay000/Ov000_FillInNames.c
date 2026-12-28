@@ -7,7 +7,7 @@
 /* Game text: the name for a player whose own one is in another language */
 #define TEXT_PLAYER 0x33
 
-/* The lengths of the tags */
+/* The lengths exclude the zeroes that align the next tag to a word. */
 #define PLAYER_NAME_TAG 13
 #define OWN_CARD_TAG 9
 #define YOUR_CARD_TAG 10
@@ -24,7 +24,7 @@ char *Ov000_FillInNames(char *text) {
     while (text[from]) {
         switch (text[from]) {
         case 'P':
-            if (!strncmp((u8 *)&text[from], (u8 *)gOv000_PlayerNameTag, PLAYER_NAME_TAG)) {
+            if (!strncmp((u8 *)&text[from], (u8 *)"PLAYER_NAME()\0\0", PLAYER_NAME_TAG)) {
                 if (gSave.nameLanguage == gSave.language) {
                     name = gSave_Name;
                 } else {
@@ -37,7 +37,7 @@ char *Ov000_FillInNames(char *text) {
             }
             break;
         case 'O':
-            if (!strncmp((u8 *)&text[from], (u8 *)gOv000_OwnCardTag, OWN_CARD_TAG)) {
+            if (!strncmp((u8 *)&text[from], (u8 *)"OWNCARD()\0\0", OWN_CARD_TAG)) {
                 CardData_Load(gSave.language);
                 name = Card_GetName(work->ownCard);
                 strcpy(copy + to, name);
@@ -48,7 +48,7 @@ char *Ov000_FillInNames(char *text) {
             }
             break;
         case 'Y':
-            if (!strncmp((u8 *)&text[from], (u8 *)gOv000_YourCardTag, YOUR_CARD_TAG)) {
+            if (!strncmp((u8 *)&text[from], (u8 *)"YOURCARD()\0", YOUR_CARD_TAG)) {
                 CardData_Load(gSave.language);
                 name = Card_GetName(work->yourCard);
                 strcpy(copy + to, name);
@@ -57,7 +57,7 @@ char *Ov000_FillInNames(char *text) {
                 CardData_Free();
                 continue;
             }
-            if (!strncmp((u8 *)&text[from], (u8 *)gOv000_YourPackTag, YOUR_PACK_TAG)) {
+            if (!strncmp((u8 *)&text[from], (u8 *)"YOURPACK()\0", YOUR_PACK_TAG)) {
                 PackText_LoadNames(gSave.language);
                 name = PackText_GetName(work->yourPack);
                 strcpy(copy + to, name);

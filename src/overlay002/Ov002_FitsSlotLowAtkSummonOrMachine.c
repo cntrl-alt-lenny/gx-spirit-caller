@@ -1,7 +1,7 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_ai_event.h"
 
-extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_GetSlotAttack(int player, int slot);
 
 int Ov002_FitsSlotLowAtkSummonOrMachine(Ov002Effect *effect, int player, int slot) {
     unsigned int i;

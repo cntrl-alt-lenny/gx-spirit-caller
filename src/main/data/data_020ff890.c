@@ -1,3 +1,5 @@
+#include "game/network_text.h"
+
 /* data_020ff890 (40 bytes, 4-aligned): string constant.
  * "https://nas.test.nintendowifi.net/ac" (36 chars + NUL, zero-padded to 40
  * bytes (automatic from array size > literal length)).

@@ -1,40 +1,40 @@
 #include "game/dwc_session.h"
 
-extern void func_02094688(const void *src, void *dst, unsigned int n);
-extern void DwcAp_DeriveBytesFromName(void *p, void *out);
-extern void DwcAp_DeriveShapKey(void *arg0, void *arg1);
+extern void DwcAp_DeriveBytesFromName(void *ssid, void *key);
+extern void DwcAp_DeriveShapKey(void *ssid, void *key);
 
-int DwcAp_FillOptionsForNetworkKind(DwcApWork *g, int kind, WepOptions *out) {
-    DwcSettingsPage *r = g->pages;
+/* Kinds 0 to 2 use the saved keys and 3 to 5 use the alternate keys on the same pages. */
+int DwcAp_FillOptionsForNetworkKind(DwcApWork *work, int kind, WepOptions *out) {
+    DwcSettingsPage *page = work->pages;
 
     switch (kind) {
     case 2:
-        r++;
+        page++;
     case 1:
-        r++;
+        page++;
     case 0:
-        out->mode = r->keyMode;
-        func_02094688(r->key, out->key, 0x50);
+        out->mode = page->keyMode;
+        func_02094688(page->key, out->key, sizeof(page->key));
         break;
     case 5:
-        r++;
+        page++;
     case 4:
-        r++;
+        page++;
     case 3:
         out->mode = 1;
-        func_02094688(r->alternateKey, out->key, 0x14);
-        out->key[0x14] = 0;
+        func_02094688(page->alternateKey, out->key, sizeof(page->alternateKey));
+        out->key[sizeof(page->alternateKey)] = 0;
         break;
-    case 6:
+    case DWC_AP_USB:
         out->mode = 2;
-        DwcAp_DeriveBytesFromName(g->found[g->joinIndex].ssid, out->key);
+        DwcAp_DeriveBytesFromName(work->found[work->joinIndex].ssid, out->key);
         break;
-    case 7:
+    case DWC_AP_SHAP:
         out->mode = 2;
-        DwcAp_DeriveShapKey(g->found[g->joinIndex].ssid, out->key);
+        DwcAp_DeriveShapKey(work->found[work->joinIndex].ssid, out->key);
         break;
-    case 8:
-    case 9:
+    case DWC_AP_FREE_SPOT:
+    case DWC_AP_WAYPORT:
         break;
     }
     return out->mode != 0;

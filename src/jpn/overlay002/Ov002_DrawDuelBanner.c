@@ -1,10 +1,11 @@
+#include "../game/angle_tables.h"
+
 #include "game/ov002_banner.h"
 #include <nnsys/g2d.h>
 
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct { u32 attr; u16 tile; u16 pad; } Oam;
-extern short gSinCosTable[];
 extern struct { u32 unused; u32 low:3, next:2, rest:27; } gSave;
 extern char gOv002_DuelSpriteOamManager[], gOv002_BoardOamManager[];
 extern void Ov002_AnimateRoundBanner(Ov002Banner *banner);

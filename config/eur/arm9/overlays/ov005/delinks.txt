@@ -467,6 +467,10 @@ src/overlay005/gOv005_KeyboardColours.c:
     complete
     .rodata start:0x021b1568 end:0x021b157c
 
+src/overlay005/data/gOv005_ButtonFiles.c:
+    complete
+    .rodata start:0x021b157c end:0x021b158c
+
 src/overlay005/gOv005_KeyScrollBarAreas.c:
     complete
     .rodata start:0x021b158c end:0x021b15b4
@@ -548,11 +552,19 @@ src/overlay005/sinit_ov005_021b1794.c:
 
 src/overlay005/data/gOv005_JapaneseEllipsis.c:
     complete
-    .data start:0x021b17e0 end:0x021b17e4
+    .data start:0x021b17e0 end:0x021b17e8
 
 src/overlay005/data/gOv005_KeyboardSteps.c:
     complete
     .data start:0x021b17e8 end:0x021b17f8
+
+src/overlay005/data/ov005_keyKana.c:
+    complete
+    .data start:0x021b17f8 end:0x021b19f4
+
+src/overlay005/data/ov005_buttonPaths.c:
+    complete
+    .data start:0x021b19f4 end:0x021b1a44
 
 src/overlay005/gOv005_KeyboardButtons.c:
     complete
@@ -566,9 +578,29 @@ src/overlay005/gOv005_KanaOfKeys.c:
     complete
     .data start:0x021b1abc end:0x021b1b84
 
+src/overlay005/data/gOv005_PathBgUe.c:
+    complete
+    .data start:0x021b1b84 end:0x021b1bd0
+
+src/overlay005/data/gOv005_PathBg.c:
+    complete
+    .data start:0x021b1bd0 end:0x021b1be0
+
 src/overlay005/data/gOv005_TextBack.c:
     complete
     .data start:0x021b1be0 end:0x021b1be8
+
+src/overlay005/data/gOv005_PathDialogUnite02.c:
+    complete
+    .data start:0x021b1be8 end:0x021b1c08
+
+src/overlay005/data/gOv005_PathCursor01.c:
+    complete
+    .data start:0x021b1c08 end:0x021b1c70
+
+src/overlay005/data/gOv005_PathEditCursorE.c:
+    complete
+    .data start:0x021b1c70 end:0x021b1c8c
 
 src/overlay005/data/gOv005_LetterSpace.c:
     complete
@@ -589,6 +621,10 @@ src/overlay005/data/gOv005_LetterZero.c:
 src/overlay005/data/gOv005_LetterZ.c:
     complete
     .data start:0x021b1c9c end:0x021b1ca0
+
+src/overlay005/data/gOv005_PathBwTextJ.c:
+    complete
+    .data start:0x021b1ca0 end:0x021b1d40
 
 src/overlay005/bss/data_ov005_bss.s:
     complete

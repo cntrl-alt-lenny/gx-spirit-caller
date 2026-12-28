@@ -1,6 +1,6 @@
 #include "../game/ov002_chain.h"
 
-extern int Ov002_GetSlotBaseAttack(int a, int b);
+extern int Ov002_GetSlotBaseAttack(int player, int slot);
 extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
 extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
 extern void Ov002_BeginEventGroup(void);

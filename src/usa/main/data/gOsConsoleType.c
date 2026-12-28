@@ -1,3 +1,5 @@
+#include "../../game/system_values.h"
+
 /* 4-byte scalar in .data. */
 
-int gOsConsoleType = 0xffffffff;
+unsigned int gOsConsoleType = 0xffffffff;

@@ -1,24 +1,25 @@
-#include "game/ov002_areas.h"
-#include "../game/ov002_duel.h"
+#include "../game/ov002_field.h"
+#include "game/card_ids.h"
 
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
-void Ov002_ListCardsForUnmarkedDeckParasite(int arg0, int unused1, int unused2) {
+void Ov002_ListCardsForUnmarkedDeckParasite(int player, int unusedCard, int unusedFilter) {
     unsigned int i = 0;
-    Ov002CardWord *p;
+    Ov002CardWord *card;
 
-    if (gOv002_Duel.players[arg0 & 1].deckCount <= i)
+    if (DUEL.players[player & 1].deckCount <= i) {
         return;
-    p = gOv002_Duel.players[arg0 & 1].deck;
+    }
+    card = DUEL.players[player & 1].deck;
     do {
-        if (p->id == 0x12a1) {
-            if (Ov002_SlotHasEffectValue(arg0, PLAYER_EFFECTS, 0x12a1, p->index * 2 + p->player)
+        if (card->id == PARASITE_PARACIDE) {
+            if (Ov002_SlotHasEffectValue(player, PLAYER_EFFECTS, PARASITE_PARACIDE, COPY_AT(card))
                     == 0) {
-                Ov002_AddToCardList(arg0, DECK, i);
+                Ov002_AddToCardList(player, DECK, i);
             }
         }
         i++;
-        p++;
-    } while (i < gOv002_Duel.players[arg0 & 1].deckCount);
+        card++;
+    } while (i < DUEL.players[player & 1].deckCount);
 }

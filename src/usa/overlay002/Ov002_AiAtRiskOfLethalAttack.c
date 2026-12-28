@@ -5,7 +5,7 @@ extern int Ov002_CountMonsters(int player);
 extern int Ov002_IsBattlePhaseAllowed(int player);
 extern int Ov002_AiIsBattleResistantMonster(int cardId);
 extern int Ov002_PassesAttackRestrictions(int player, int slot, int declaring);
-extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_GetSlotAttack(int player, int slot);
 
 /* Whether the opponent has at least as many face-up monsters in Attack Position as the player has
  * monsters, and a monster in Attack Position whose attack alone could take the player's last life

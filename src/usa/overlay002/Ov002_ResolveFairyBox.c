@@ -5,8 +5,8 @@
 
 extern int Ov002_AskForCoinChoice(int text);
 extern unsigned int Ov002_Random(unsigned int upperBound);
-extern int Ov002_TryAddSlotEffect(Ov002Effect *self, int player, int slot, u16 keyOrSource,
-        u16 kind, u16 value);
+extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
+        u16 kindAndParameter, u16 value);
 extern void Ov002_RequestCoinToss(int player, int slot, int count, int prediction);
 
 /* On an attack by the other player, a correct coin call links this card to the attacker. */

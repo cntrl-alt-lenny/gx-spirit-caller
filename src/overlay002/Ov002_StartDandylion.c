@@ -5,7 +5,7 @@
  * */
 
 extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CanSpecialSummon(int player);
 
 int Ov002_StartDandylion(Ov002Effect *self) {
     int key = self->player ^ self->swapPlayer;

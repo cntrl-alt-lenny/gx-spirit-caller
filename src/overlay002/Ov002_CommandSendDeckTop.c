@@ -12,7 +12,7 @@ extern u32 gOv002_Duel_DeckCount[];
 extern int Card_IsMonster(int id);
 extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
 extern void Ov002_RemoveCardAt(int player, int kind, int extra);
-extern void Ov002_PlaceCardAt(int player, int area, int options, Ov002CardWord *card);
+extern void Ov002_PlaceCardAt(int player, int area, int value, Ov002CardWord *card);
 extern void Ov002_AddToActiveCardCounters(int player, int cardId, int amount);
 extern void Ov002_SetActiveCardFlag5(int player, int cardId);
 extern void *Ov002_GetCardWord(int player, int area, int index);

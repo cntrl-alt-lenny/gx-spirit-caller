@@ -1,3 +1,5 @@
+#include "../game/data_strings.h"
+
 /* The connection check, on its own thread:
  * 1. GET the connection test page: it answers 200, or a hot spot redirects with 302.
  * 2. With no user id yet, log in; the request asks for an account ("acctcreate"). After a 200 the
@@ -21,7 +23,6 @@ extern int gErrno; /* 0x22 after atol when the number does not fit */
 extern DwcHttpParams gDwcNetCheckHttpParam;
 extern DwcAuthConfig gDwcNetCheckAuthConfig;
 extern OSThreadInfo gOsThreadInfo;
-extern char *gDwcNetCheckUrl; /* "http://conntest.nintendowifi.net/" */
 
 extern char gDwcNetCheckAllocBody302Tag[]; /* "ALLOC DWCnetcheck->body_302" */
 extern char gDwcNetCheckFreeBody302Tag[]; /* "FREE DWCnetcheck->body_302" */

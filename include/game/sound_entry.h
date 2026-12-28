@@ -45,10 +45,10 @@ struct SoundEntry {
     signed char pan;                        /* 0x24: 0x40 is the middle */
     signed char appliedPan;
     signed char volume;                     /* 0x26 */
-    unsigned char unk27;
+    union { unsigned char unk27, volumeScale; };  /* 127 leaves the entry volume unchanged */
     unsigned char pauseVolume;              /* 0x28 */
-    unsigned char unk29;
-    unsigned char unk2a;
+    union { unsigned char unk29, trackParam26; };
+    union { unsigned char unk2a, trackParam25; };
     signed char holdFrames;                 /* 0x2b: not restarted until these have passed */
     unsigned char unk2c;
     unsigned char pauseTimer;               /* 0x2d */

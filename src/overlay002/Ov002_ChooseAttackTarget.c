@@ -1,3 +1,4 @@
+#include "game/ov002_prompt.h"
 #include "game/ov002_battle.h"
 #include "game/card_ids.h"
 
@@ -19,18 +20,18 @@ extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountFaceUpCards(int arg0);
+extern int Ov002_CountFaceUpCards(int cardId);
 extern int Ov002_CanAttackMonster(int player, int slot, int targetPlayer, int targetSlot,
         int checkRestrictions);
-extern int Ov002_CountAttackTargets(int a, int b);
+extern int Ov002_CountAttackTargets(int player, int slot);
 extern int Ov002_CanAttackDirectlyWithoutBlockers(int player, int slot);
 extern int Ov002_GetDirectAttackEffectMode(int player, int slot, int includeOwn);
-extern int Ov002_IsUnaffectedBySpell(int a, int b, int c);
+extern int Ov002_IsUnaffectedBySpell(int player, int slot, int opposingEffect);
 extern void Ov002_QueueCommand(u16 command, u16 first, u16 second, u16 third);
 extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
 extern void Ov002_QueueShowActiveCardEffects(int player, int cardId);
-extern void Ov002_AddPlayerEffect(int player, int effect, int first, int second);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern void Ov002_StartKind9CardSelection(int filter);
 extern int Ov002_CanFinishAttacking(int player);
@@ -42,7 +43,6 @@ extern int Ov002_IsLastTurnBattle(void);
 extern void Ov002_RequestChooseEffectTarget(int player, int effectId, int value);
 extern void Ov002_RequestCardPrompt(int player, int effectId);
 extern int Ov002_AiChooseAttackTarget(int player, int attackerSlot, int checkCost, int mandatory);
-extern int Ov002_StartScreenCommand(int command, int args, int second, int third);
 
 /* Choose a target or attack directly. Some effects give the choice to the opponent. */
 int Ov002_ChooseAttackTarget(int player) {
@@ -202,7 +202,7 @@ int Ov002_ChooseAttackTarget(int player) {
             Ov002_CancelAttackSelection(player, BATTLE.slot);
             return 0;
         }
-        Ov002_StartScreenCommand(10, 0, 0, 0);
+        Ov002_StartScreenCommand(SCREEN_AIM, 0, 0, 0);
         for (slot = 0; slot <= MONSTER_SLOTS - 1; slot++) {
             if (Ov002_CanAttackMonster(player, BATTLE.slot, other, slot, 1) != 0) {
                 Ov002_StartScreenCommand(SCREEN_POINT_TO_SLOT, other, slot, 0);

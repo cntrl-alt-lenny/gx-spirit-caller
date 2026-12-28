@@ -293,6 +293,13 @@ extern char gOv003_BustupENcerFormat[], gOv003_BustupENanrFormat[], gOv003_Bustu
     gOv003_BustupENclrFormat[];
 
 /* Paths. */
+extern char gOv003_PathJankenUeBg[], gOv003_PathJankenSitaBg[];
+extern char gOv003_PathNameBar[], gOv003_PathNameBarBlue[];
+extern char gOv003_PathTuyosaBar[];                 /* "tuyosa": strength */
+extern char gOv003_PathChrfade[];                   /* the blinds that open and close the scene */
+extern char gOv003_PathCoinObj[], gOv003_PathCoinCursor[], gOv003_PathCoinKati[];
+extern char gOv003_PathSenkouBar[], gOv003_PathSenkouBarCursor[], gOv003_PathTimeObj[];
+extern char gOv003_PathWfIcons[], gOv003_PathWlIcons[];     /* Wi-Fi and wireless */
 extern char gOv003_PathKatiBosi[];                  /* the star of a duel won */
 
 #endif /* GAME_OV003_CORE_H_ */

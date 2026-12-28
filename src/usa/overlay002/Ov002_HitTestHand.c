@@ -5,7 +5,7 @@
 
 struct Point { int x, y; };
 extern int gOv002_HandCardY[];
-extern int gOv002_HandArrowX[];       /* x of the two scroll arrows */
+extern const int gOv002_HandArrowX[];       /* x of the two scroll arrows */
 extern void Ov002_GetHandCardPosition(struct Point *out, Ov002HandView *hand, int index);
 extern unsigned int Touch_IsPressed(void);
 extern unsigned int Touch_IsHeld(void);
@@ -26,9 +26,8 @@ static inline int canRight(Ov002HandView *hand) {
     }
 }
 
-/* The hand index of the card under the touch point, or -1. A scroll arrow gives the index just
- * outside the shown window, at once when pressed or after being held. unkB8 is the touched arrow
- * and unkAC counts how long it is held. Both are negative for the arrow to the previous index. */
+/* Return the touched hand index or -1. Arrow presses pick the next card outside the
+ * window immediately. Holds repeat below -16 on the left or above 16 on the right. */
 int Ov002_HitTestHand(Ov002HandView *hand, int x, int y) {
     struct Point point, firstPosition;
     int first, distance, hold;
@@ -73,18 +72,18 @@ int Ov002_HitTestHand(Ov002HandView *hand, int x, int y) {
         if ((unsigned int)canLeft(hand) > 0) {
             distance = gOv002_HandArrowX[hand->player == (DUEL_INFO.localPlayer ^ 1)];
             if (x >= distance - 12 && x < distance + 12) {
-                hand->unkB8 = -1;
+                hand->highlightedArrow = -1;
                 if (Touch_IsPressed()) {
                     return hand->first - 1;
                 }
                 if (Touch_IsHeld()) {
-                    hold = hand->unkAC - 1;
+                    hold = hand->arrowHold - 1;
                     if (hold >= -1) {
                         hold = -1;
                     }
-                    hand->unkAC = hold;
+                    hand->arrowHold = hold;
                     if (hold < -16) {
-                        hand->unkAC = 0;
+                        hand->arrowHold = 0;
                         return hand->first - 1;
                     }
                 }
@@ -93,18 +92,18 @@ int Ov002_HitTestHand(Ov002HandView *hand, int x, int y) {
         if ((unsigned int)canRight(hand) > 0) {
             distance = gOv002_HandArrowX[(hand->player == (DUEL_INFO.localPlayer ^ 1)) ^ 1];
             if (x >= distance - 12 && x < distance + 12) {
-                hand->unkB8 = 1;
+                hand->highlightedArrow = 1;
                 if (Touch_IsPressed()) {
                     return hand->first + HAND_WINDOW;
                 }
                 if (Touch_IsHeld()) {
-                    hold = hand->unkAC + 1;
+                    hold = hand->arrowHold + 1;
                     if (hold < 1) {
                         hold = 1;
                     }
-                    hand->unkAC = hold;
+                    hand->arrowHold = hold;
                     if (hold > 16) {
-                        hand->unkAC = 0;
+                        hand->arrowHold = 0;
                         return hand->first + HAND_WINDOW;
                     }
                 }

@@ -1,58 +1,53 @@
+#include "../game/message_queues.h"
+
 #include <nitro/os_sync.h>
 #include <nitro/snd.h>
 
-struct S {
-    int active;
-    int f4;
-    char pad8[0x18];
-    int f20;
-    int f24;
-    int f28;
-    int f2c;
-};
-extern struct S gNNSi_SndCaptureState;
-extern char gSndCaptureMessageQueue[];
+#include "../game/library_objects.h"
+
+extern SndCapture gNNSi_SndCaptureState;
 extern void SND_StopTimer(int channels, int capture, unsigned int alarms, int d);
 extern void NNS_SndUnlockCapture(unsigned int mask);
-extern void NNS_SndUnlockChannel(int a);
+extern void NNS_SndUnlockChannel(int n);
 extern void NNS_SndFreeAlarm(int bit);
 extern void SND_SetOutputSelector(int leftSource, int rightSource, int channel1NotMixed,
     int channel3NotMixed);
 
+/* With an alarm, wait for the stop command and drain queued messages before freeing it. */
 void NNSi_SndCaptureStop(void) {
-    struct S *s = &gNNSi_SndCaptureState;
-    int ok;
+    SndCapture *capture = &gNNSi_SndCaptureState;
+    int hasAlarm;
     int mask;
 
-    if (s->active == 0) {
+    if (capture->active == 0) {
         return;
     }
-    ok = s->f2c >= 0;
-    if (ok) {
-        mask = 1 << s->f2c;
+    hasAlarm = capture->alarmNo >= 0;
+    if (hasAlarm) {
+        mask = 1 << capture->alarmNo;
     } else {
         mask = 0;
     }
-    SND_StopTimer(s->f24, s->f28, mask, 0);
-    if (ok) {
-        int t = SND_GetCurrentCommandTag();
+    SND_StopTimer(capture->timerChannels, capture->captureMask, mask, 0);
+    if (hasAlarm) {
+        int tag = SND_GetCurrentCommandTag();
 
         SND_FlushCommand(1);
-        SND_WaitForCommandProc(t);
-        while (OS_ReceiveMessage(gSndCaptureMessageQueue, 0, 0) != 0) {
+        SND_WaitForCommandProc(tag);
+        while (OS_ReceiveMessage(&gSndCaptureMessageQueue, 0, 0) != 0) {
         }
     }
-    if (s->f28 != 0) {
-        NNS_SndUnlockCapture(s->f28);
+    if (capture->captureMask != 0) {
+        NNS_SndUnlockCapture(capture->captureMask);
     }
-    if (s->f20 != 0) {
-        NNS_SndUnlockChannel(s->f20);
+    if (capture->lockedChannels != 0) {
+        NNS_SndUnlockChannel(capture->lockedChannels);
     }
-    if (ok) {
-        NNS_SndFreeAlarm(s->f2c);
+    if (hasAlarm) {
+        NNS_SndFreeAlarm(capture->alarmNo);
     }
-    if (s->f4 == 1) {
+    if (capture->type == SND_CAPTURE_EFFECT) {
         SND_SetOutputSelector(0, 0, 0, 0);
     }
-    s->active = 0;
+    capture->active = 0;
 }

@@ -4,7 +4,7 @@
 #include "../game/ov002_buttons.h"
 #include "../game/ov002_dialog.h"
 #include "../game/ov002_markers.h"
-#include "game/ov002_status.h"
+#include "../game/ov002_status.h"
 #include "../game/ov002_turn.h"
 
 #define PLANES_AND_BACKDROP 0x3f

@@ -128,7 +128,10 @@ extern Button gOv019_GoButton[3];   /* the other two are the arrows of the scrol
 extern const SpriteFiles gOv019_PdaSpriteFiles;
 extern const ScrollBarArea gOv019_ScrollBarAreas[SCROLL_AREAS];
 extern const int gOv019_FloatOffsets[8];    /* pixels */
-extern char *gOv019_Strengths[];            /* no star to five stars */
+typedef struct {
+    char *texts[6];
+} Strengths;
+extern const Strengths gOv019_Strengths;            /* no star to five stars */
 
 /* Paths: /MyRoom/PDA/..., /Common/dialog_..., and the portraits, /Bustup/bu%03d, with a
  * Japanese (J) and another (E) version for one duelist. */

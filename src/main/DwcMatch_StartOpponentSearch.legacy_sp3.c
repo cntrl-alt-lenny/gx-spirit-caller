@@ -1,8 +1,8 @@
 #include "game/dwc_match.h"
 #include "game/server_browser.h"
 
-extern void Dwc_FreeMemory(int kind, void *memory, int size);
-extern void *Dwc_AllocateMemory(int kind, int size);
+extern void Dwc_FreeMemory(int allocationKind, void *memory, int size);
+extern void *Dwc_AllocateMemory(int allocationKind, int size);
 extern int DwcMatch_FormatSearchFilter(char *buffer, int profileId, int players, int type);
 extern int Runtime_GetStringLength(const char *text); /* strlen */
 extern void func_02094688(const void *source, void *destination, int size); /* copies bytes */

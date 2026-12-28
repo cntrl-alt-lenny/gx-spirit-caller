@@ -4,7 +4,6 @@
 #include "game/ov002_chain.h"
 #include "game/ov002_command_ids.h"
 
-
 /* Flags of Ov002_QueueDependentDepartures. */
 enum { DEPART_BY_OTHER_PLAYER = 1, DEPART_BY_DESTRUCTION = 2, DEPART_TO_GRAVE = 0x1000000 };
 enum { RECORDED_DESTRUCTION = 27 };
@@ -13,12 +12,13 @@ extern Ov002Slot gOv002_SavedBattleSlots[];
 extern int Ov002_GetBattleCardIdBeforeAliases(Ov002Slot *slot);
 extern int Card_IsToken(int id);
 extern int Ov002_GoesToGrave(int copy);
-extern int Ov002_IsBattleCardEffectEnabled(Ov002BattleCard *battleCard);
+extern int Ov002_IsBattleCardEffectEnabled(Ov002BattleCard *card);
 extern int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *effect, int player, int slot);
-extern void Ov002_QueueCommand(u16 command, u16 a1, u16 a2, u16 a3);
-extern void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *saved, int arg2, unsigned int flags);
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
+extern void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self, int causeId,
+        unsigned int flags);
 extern void Ov002_RecordEvent(int event, u32 details);
-extern void Ov002_QueueDependentDepartures(Ov002Slot *saved, int player, int slot, int flags);
+extern void Ov002_QueueDependentDepartures(Ov002Slot *self, int player, int slot, int flags);
 
 /* Queues the destruction of the attacker (battleSide 0) or the target (1), from the slot saved for the
  * battle. Returns 0 when the card is not there or is not affected. */
@@ -29,7 +29,9 @@ int Ov002_QueueDestroyCardInBattleBuffer(Ov002Effect *effect, int battleSide) {
     int id = Ov002_GetBattleCardIdBeforeAliases(saved);
     int copy = COPY(saved->card);
 
-    if (Ov002_IsSlotUnaffectedByEffect(effect, player, slot) != 0) return 0;
+    if (Ov002_IsSlotUnaffectedByEffect(effect, player, slot) != 0) {
+        return 0;
+    }
     if (id != 0) {
         int flags = DEPART_BY_DESTRUCTION;
         int toGrave = !Ov002_GoesToGrave(copy) == 0 && Card_IsToken(id) == 0;
@@ -53,7 +55,8 @@ int Ov002_QueueDestroyCardInBattleBuffer(Ov002Effect *effect, int battleSide) {
         if (byOther) flags |= DEPART_BY_OTHER_PLAYER;
         Ov002_QueueCommand((u16)((player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_DESTROY_CARD),
                 (u16)((slot & 0xff) | 0xff00),
-                (u16)((unsigned char)event.destination | ((unsigned char)((unsigned char)(byOther & 0xf) |
+                (u16)((unsigned char)event.destination |
+                        ((unsigned char)((unsigned char)(byOther & 0xf) |
                         ((unsigned char)(event.skipCheck & 0xf) << 4)) << 8)),
                 (u16)event.copy);
         Ov002_HandleSlotDepartureEffects(event, saved, 0, 0);

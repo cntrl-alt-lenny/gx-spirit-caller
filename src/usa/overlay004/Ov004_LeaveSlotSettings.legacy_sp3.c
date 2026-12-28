@@ -1,6 +1,6 @@
 #include "ov004_wifi.h"
 
-extern const char gOv004_PathYbObjMainNcl4[];
+extern char gOv004_PathYbObjMainNcl4[];
 extern u8 gOv004_SlotSettingsOrigin;
 extern int DWCi_BACKUPlConvMaskCidr(u8 *p);
 

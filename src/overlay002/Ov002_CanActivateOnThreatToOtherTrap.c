@@ -1,57 +1,86 @@
-#include "game/ov002_duel.h"
-#include "game/ov002_effect.h"
+#include "game/ov002_effect_steps.h"
 
-extern u16 Ov002_GetTargetSlot(Ov002Effect *arg0, int arg1);
-extern unsigned int Card_GetType(int id);
+enum { HEAVY_STORM = 0x131b };
+
+extern u32 Card_GetType(int id);
 extern int Ov002_CanPlaySetSlotById(int side, int slot, int id);
-int Ov002_CanActivateOnThreatToOtherTrap(Ov002Effect *self, Ov002Effect *other) {
-    int pair;
-    int player, index;
+
+/* Check the first target, both targets or the activating player's Spell and Trap zones,
+ * skipping the source slot in the full scan. */
+int Ov002_CanActivateOnThreatToOtherTrap(Ov002Effect *effect, Ov002Effect *previous) {
+    int location;
+    int player, slot;
     u16 id;
     int i;
-    if (other == 0) return 0;
-    if ((other->player ^ other->swapPlayer) == self->player) return 0;
-    switch (other->id) {
-    case 0xffa: case 0x1086: case 0x12e6: case 0x132d:
-    case 0x134c: case 0x134d: case 0x1364: case 0x16b8: {
-        pair = Ov002_GetTargetSlot(other, 0);
-        player = (u8)pair;
-        index = (u8)((u16)pair >> 8);
-        id = gOv002_Duel.players[player & 1].slots[index].card.id;
-        if (id == 0) return 0;
-        if (player == self->player && index == self->slot) return 0;
-        return Card_GetType(id) == 0x17;
-    }
-    case 0x149b: {
-        pair = Ov002_GetTargetSlot(other, 0);
-        player = (u8)pair;
-        index = (u8)((u16)pair >> 8);
-        id = gOv002_Duel.players[player & 1].slots[index].card.id;
-        if (id == 0) return 0;
-        if (player == self->player && index == self->slot) return 0;
-        if (Card_GetType(id) == 0x17) return 1;
-        Ov002_CanPlaySetSlotById(player, index, id);
+
+    if (previous == 0) {
         return 0;
     }
-    case 0x11f0: {
-
+    if ((previous->player ^ previous->swapPlayer) == effect->player) {
+        return 0;
+    }
+    switch (previous->id) {
+    case REAPER_OF_THE_CARDS:
+    case TRAP_MASTER:
+    case REMOVE_TRAP:
+    case MYSTICAL_SPACE_TYPHOON:
+    case GUST:
+    case DRIVING_SNOW:
+    case NOBLEMAN_OF_EXTERMINATION:
+    case 0x16b8: {
+        location = Ov002_GetTargetSlot(previous, 0);
+        player = (u8)location;
+        slot = (u8)((u16)location >> 8);
+        id = SLOT(player, slot).card.id;
+        if (id == 0) {
+            return 0;
+        }
+        if (player == effect->player && slot == effect->slot) {
+            return 0;
+        }
+        return Card_GetType(id) == CARD_TYPE_TRAP;
+    }
+    case 0x149b: {
+        location = Ov002_GetTargetSlot(previous, 0);
+        player = (u8)location;
+        slot = (u8)((u16)location >> 8);
+        id = SLOT(player, slot).card.id;
+        if (id == 0) {
+            return 0;
+        }
+        if (player == effect->player && slot == effect->slot) {
+            return 0;
+        }
+        if (Card_GetType(id) == CARD_TYPE_TRAP) {
+            return 1;
+        }
+        Ov002_CanPlaySetSlotById(player, slot, id);
+        return 0;
+    }
+    case GREENKAPPA: {
         for (i = 0; i < 2; i++) {
-            pair = Ov002_GetTargetSlot(other, i);
-            player = (u8)pair;
-            index = (u8)((u16)pair >> 8);
-            id = gOv002_Duel.players[player & 1].slots[index].card.id;
-            if (id != 0 && !(player == self->player && index == self->slot)) {
-                if (Card_GetType(id) == 0x17) return 1;
+            location = Ov002_GetTargetSlot(previous, i);
+            player = (u8)location;
+            slot = (u8)((u16)location >> 8);
+            id = SLOT(player, slot).card.id;
+            if (id != 0 && !(player == effect->player && slot == effect->slot)) {
+                if (Card_GetType(id) == CARD_TYPE_TRAP) {
+                    return 1;
+                }
             }
         }
         return 0;
     }
-    case 0x1246: case 0x131b: case 0x131c: case 0x1321: {
-
-        for (i = 5; i < 10; i++) {
-            id = gOv002_Duel.players[self->player & 1].slots[i].card.id;
-            if (id != 0 && i != self->slot) {
-                if (Card_GetType(id) == 0x17) return 1;
+    case HARPIES_FEATHER_DUSTER:
+    case HEAVY_STORM:
+    case 0x131c:
+    case 0x1321: {
+        for (i = FIRST_BACK_ROW; i < FIELD_SLOT; i++) {
+            id = SLOT(effect->player, i).card.id;
+            if (id != 0 && i != effect->slot) {
+                if (Card_GetType(id) == CARD_TYPE_TRAP) {
+                    return 1;
+                }
             }
         }
         return 0;

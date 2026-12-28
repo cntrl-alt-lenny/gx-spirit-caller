@@ -605,16 +605,13 @@ extern const UiRect gOv004_WholeScreen;
 
 /* ---- Tables and texts ---- */
 
-extern const u8 gOv004_WaitIconPalettes[];
 extern const UiPoint gOv004_WaitIconPosition;
 extern const UiPoint gOv004_BarCorner;
-extern const u8 gOv004_BarButtonCounts[];
 extern const UiPoint gOv004_BarButtonCorners[];
 extern const u8 gOv004_BarButtonCells[][BAR_BUTTONS];
 extern const u8 gOv004_BarButtonPlaces[][BAR_BUTTONS];
 extern const UiPoint gOv004_SignalIconPosition;
 extern const u8 gOv004_SignalIconCells[][4];
-extern const u8 gOv004_ScrollThumbHeights[];
 extern const u8 gOv004_StepCells[][STEP_ENTRIES];
 extern const u8 gOv004_StepPalettes[][STEP_ENTRIES];
 extern const UiPoint gOv004_StepPositions[];
@@ -653,12 +650,12 @@ extern void GX_LoadBG1Scr(const void *src, unsigned int offset, unsigned int siz
 extern void GXS_LoadBG0Scr(const void *src, unsigned int offset, unsigned int size);
 
 /* Wireless library: everything answers through a callback. */
-extern int WM_Disconnect(void (*callback)(WirelessReply *callback), u32 index);
+extern int WM_Disconnect(void (*callback)(WirelessReply *callback), u32 aid);
 extern int WM_EndParent(WmCallback callback);
 extern int WM_StartParent(WmCallback callback);
 extern int WM_SetParentParameter(WmCallback callback, struct WmParentParameter *param);
 extern int WM_End(WmCallback callback);
-/* ScanRequest has this layout up to unk34; its seven halfwords from 0x36 on are not part of it. */
+/* ScanRequest has this layout up to unk34; the copied padding from 0x36 on are not part of it. */
 struct WcmScanParam;
 extern int WM_Reset(WmCallback callback);
 extern int WM_StartScanEx(WmCallback callback, struct WcmScanParam *param);
@@ -672,6 +669,66 @@ extern int WM_MeasureChannel(WmCallback callback, int edThreshold, int carrierSe
                              u16 time);
 extern int WM_SetWEPKey(WmCallback callback, int mode, void *key);
 extern void Mb_EndParent(void);
+
+/* Each table ends on a word boundary. Only values are indexed or compared. */
+typedef struct { u8 values[7]; u8 pad[1]; } UiBarCounts;
+typedef struct { u8 values[5]; u8 pad[3]; } UiDialogCounts;
+typedef struct { u8 values[10]; u8 pad[2]; } UiDigitCodes;
+typedef struct { u16 values[12]; u16 pad[2]; } UiKeyLabels;
+typedef struct { u8 values[6]; u8 pad[2]; } UiLanguageBytes;
+typedef struct { s8 values[6]; s8 pad[2]; } UiLanguagePositions;
+typedef struct { u8 values[6]; u8 pad[2]; } UiMacAddress;
+typedef struct { u8 values[2]; u8 pad[2]; } UiPair;
+typedef struct { u8 values[3]; u8 pad[1]; } UiTriple;
+typedef struct { u8 values[8]; u8 pad[4]; } UsbConnectorId;
+
+extern const UiBarCounts gOv004_BarButtonCounts;
+extern const UiLanguagePositions gOv004_EraseSlotDigitPlaces;
+extern const UiPair gOv004_KeyboardButtonCells;
+extern const UiPair gOv004_KeyboardButtonCodes;
+extern const UiPair gOv004_KeyboardButtonPalettes;
+extern const UiPair gOv004_KeyPalettes;
+extern const UiLanguageBytes gOv004_LanguageLetters;
+extern const UiLanguagePositions gOv004_ManualSetupDigitPlaces;
+extern const UiMacAddress gOv004_NoUsbConnectorMac;
+extern const UiPair gOv004_NumberPadButtonCells;
+extern const UiPair gOv004_NumberPadButtonCodes;
+extern const UiPair gOv004_NumberPadButtonPalettes;
+extern const UiKeyLabels gOv004_NumberPadCharacters;
+extern const UiDigitCodes gOv004_NumberPadCodes;
+extern const UiPair gOv004_NumberPadKeyPalettes;
+extern const UiPair gOv004_NumberPadSmallKeyCells;
+extern const UiPair gOv004_NumberPadSmallKeyCodes;
+extern const UiTriple gOv004_OptionsMenuPalettes;
+extern const UiTriple gOv004_SecurityCells;
+extern const UiDialogCounts gOv004_SetupDialogButtonCounts;
+extern const UiLanguagePositions gOv004_SlotMenuDigitPlaces;
+extern const UiPair gOv004_TaskCapacities;
+extern const UiLanguageBytes gOv004_TestErrorFonts;
+extern const UiPair gOv004_TextEntryMessages;
+extern const UiPair gOv004_TextEntryRows;
+extern const UsbConnectorId gOv004_UsbConnectorName;
+extern const UiTriple gOv004_WaitIconPalettes;
+extern const UiArea gOv004_NamedMessageBox;
+extern const UiArea gOv004_MessageBox;
+extern const UiArea gOv004_SlotSettingsItemArea;
+extern const UiArea gOv004_SlotSettingsYesArea;
+extern const UiArea gOv004_SlotSettingsNoArea;
+/* Four visible rows and five more rows of scroll. */
+typedef struct { u8 values[9]; u8 pad[3]; } UiSettingsRows;
+extern const UiSettingsRows gOv004_SlotSettingsLineItems;
+extern const UiSettingsRows gOv004_SlotSettingsMapShifts;
+extern const u8 gOv004_SlotSettingsItemLines[12];
+extern const int gOv004_TextFlags[6];
+extern const UiPoint gOv004_OptionsMenuPicturePosition;
+extern const UiPoint gOv004_BarButtonSize;
+extern const ScanRequest gOv004_NetworkScanParams;
+extern const ScanRequest gOv004_UsbScanParams;
+extern const UiTriple gOv004_ScrollThumbCells;
+extern const UiTriple gOv004_ScrollThumbHeights;
+typedef struct { u8 bytes[4]; } WpaTag;
+extern const WpaTag gOv004_WpaElementStart;
+extern const UiMacAddress gOv004_NoNetworkMac;
 
 /* ---- Overlay 004 ---- */
 

@@ -3,8 +3,8 @@
 
 extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov002_QueueSetDuelFlag(int bit, int val);
-extern int Ov002_TryChangePosition(Ov002Effect *self, int player, int slot, int toggleFace,
-        int limit);
+extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot, int toggleFace,
+        int minFlipKind);
 extern int Ov002_PassesAttackRestrictions(int player, int slot, int declaring);
 /* Nonzero if the monster may attack directly with the opponent's field as it is. */
 extern int Ov002_CanAttackDirectlyWithoutBlockers(int player, int slot);

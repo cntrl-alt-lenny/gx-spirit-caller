@@ -1,7 +1,7 @@
 #include "game/ov002_effect_steps.h"
 
 extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
-        u16 kind, u16 value);
+        u16 kindAndParameter, u16 value);
 
 int Ov002_ResolveMaskOfWeakness(Ov002Effect *effect) {
     if (Ov002_IsTargetStillThere(effect, 0, 0) != 0) {

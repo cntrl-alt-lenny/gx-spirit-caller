@@ -1,3 +1,4 @@
+#include "game/ov002_tables.h"
 #include "game/scene2d.h"
 #include "game/ov002_banner.h"
 #include "game/ov002_field.h"
@@ -11,7 +12,6 @@ struct Mtx22 { s32 m[4]; };                 /* <nitro/fx_mtx.h> has another u32 
 extern void MTX_SetScale22_(int *matrix, int a, int b);
 extern void G2x_SetBGyAffine_(u32 regAddress, const struct Mtx22 *mtx, s32 centerX, s32 centerY,
         s32 scrollX, s32 scrollY);
-extern char *gOv002_PhaseBannerNames[];
 extern char gOv002_PhaseBannerPathFormat[];
 
 /* Loads the name of the phase in banner->index, still transparent. Its place follows the layout of

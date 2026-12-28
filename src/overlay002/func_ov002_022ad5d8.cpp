@@ -1,12 +1,9 @@
-/* The duel menu's card strip and its slider.
- * The static constructor __sinit_func_ov002_022ad5d8.cpp stores the slider's vtable (022cc4ec, its
- * functions from 022cc4f4) in gOv002_Dialog, the vtable holds 022ad5d8, and
- * Ov002_DrawCardListStrip draws the slider through it. Slider, Control and Menu are our names. */
+/* The duel menu draws the card strip and calls the slider through its virtual draw method. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-enum { HAND = 11 };             /* as in game/ov002_areas.h */
+#include "game/ov002_areas.h"
 
 union Sprite {
     struct { u32 attr; u16 tile, pad; };
@@ -15,9 +12,7 @@ union Sprite {
 struct Pair { int x, y; };
 struct CardTiles { int cards[53], tiles[53]; };
 
-/* This base is inferred from the match, not seen in the original: only with a virtual function in
- * a base does the slider's constructor load the object before the vtable, as the original does.
- * The original has no vtable of a base in this overlay. */
+/* The inferred base preserves the virtual call layout used by the slider constructor. */
 struct Control {
     virtual void draw();
     int x, y;
@@ -61,8 +56,7 @@ extern "C" int gSharedState[]; /* [14] counts frames */
 extern "C" u8 gOv002_BoardOamManager[];
 extern "C" CardTiles gOv002_SmallCardCache;
 
-/* Up to the next symbol, gOv002_DuelBanner. Nothing in the original clears the menu in one go,
- * so that its last word (slider.pageSize) belongs to it is an assumption. */
+/* The menu size assumes the slider ends immediately before the duel banner. */
 Menu gOv002_Dialog;
 
 static inline void setPosition(Sprite *s, int x, int y) {
@@ -76,7 +70,8 @@ static inline void setSprite(Sprite *s, int x, int y, u32 attr, int palette, int
     s->attr = attr | (y & 255) | ((u32)(x & 511) << 16);
     s->tile = palette | (offset / 128);
 }
-static inline void drawSprite(Sprite *s) { NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, s, 1); }
+static inline void drawSprite(Sprite *s) { NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, s,
+        1); }
 
 /* Draw the knob and the two arrows. */
 void Slider::draw() {
@@ -107,7 +102,7 @@ void Slider::draw() {
 
 /* Draw the sort buttons, the visible cards with their marks, and the slider. */
 extern "C" void Ov002_DrawCardListStrip(Menu *menu) {
-    int c[6], icons[6];
+    int colour[6], icons[6];
     Sprite s;
     int i, row;
     int selected, count, a;
@@ -179,11 +174,11 @@ extern "C" void Ov002_DrawCardListStrip(Menu *menu) {
             h.tile = 0xb000;
             drawSprite(&h);
             if (special) {
-                c[0] = 31; c[1] = 24; c[2] = 28;
-                c[3] = 31; c[4] = 3; c[5] = 18;
+                colour[0] = 31; colour[1] = 24; colour[2] = 28;
+                colour[3] = 31; colour[4] = 3; colour[5] = 18;
             } else {
-                c[0] = 0; c[1] = 31; c[2] = 30;
-                c[3] = 0; c[4] = 14; c[5] = 31;
+                colour[0] = 0; colour[1] = 31; colour[2] = 30;
+                colour[3] = 0; colour[4] = 14; colour[5] = 31;
             }
             if (menu->cursor == 0) {
                 int delta = (gSharedState[14] & 31) - 8;
@@ -192,14 +187,15 @@ extern "C" void Ov002_DrawCardListStrip(Menu *menu) {
                     fade = 256;
                 }
                 for (j = 0; j < 6; j++) {
-                    c[j] = 31 + (((c[j] - 31) * fade) >> 8);
+                    colour[j] = 31 + (((colour[j] - 31) * fade) >> 8);
                 }
             }
-            *(u16 *)0x0500077e = c[0] | (c[1] << 5) | (c[2] << 10);
-            *(u16 *)0x0500077c = c[3] | (c[4] << 5) | (c[5] << 10);
+            *(u16 *)0x0500077e = colour[0] | (colour[1] << 5) | (colour[2] << 10);
+            *(u16 *)0x0500077c = colour[3] | (colour[4] << 5) | (colour[5] << 10);
         }
         setPosition(&s, pos.x - 16, y - 16);
-        s.tile = (s.tile & ~0x3ff) | ((u32)Ov002_AcquireSmallCardTiles(&gOv002_SmallCardCache, id) >>
+        s.tile = (s.tile & ~0x3ff) | ((u32)Ov002_AcquireSmallCardTiles(&gOv002_SmallCardCache,
+                id) >>
                 7);
         drawSprite(&s);
         /* the property the list is sorted by */

@@ -1,18 +1,17 @@
 /* gPackOpeningScript: the script of a pack that opens and its cards (Ov008_StartOpeningScript). */
-#include "game/script_player.h"
+#include "game/script_lists.h"
+#include "game/script_objects.h"
 
-extern char gPackOpeningModelCommands0[];
-extern char gPackOpeningModelCommands1[];
+extern u32 gPackOpeningModelCommands0[];
+extern u32 gPackOpeningModelCommands1[];
 
-struct {
-    unsigned int begin;
-    ScriptPart parts[2];
-    unsigned int end;
-} gPackOpeningScript = {
-    SCRIPT_BEGIN,
+ScriptList2 gPackOpeningScript = {
     {
-        { gPackOpeningModelCommands0, 3 },
-        { gPackOpeningModelCommands1, 3 },
+        SCRIPT_BEGIN,
+        {
+            { gPackOpeningModelCommands0, OBJECT_3D },
+            { gPackOpeningModelCommands1, OBJECT_3D },
+        },
+        SCRIPT_END,
     },
-    SCRIPT_END,
 };

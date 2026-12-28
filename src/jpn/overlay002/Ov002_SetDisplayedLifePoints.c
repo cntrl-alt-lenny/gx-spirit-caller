@@ -1,4 +1,4 @@
-#include "game/ov002_status.h"
+#include "../game/ov002_status.h"
 
 void Ov002_SetDisplayedLifePoints(Ov002StatusPanel *self, int side, int lifePoints) {
     self->remaining[side] = lifePoints - self->lifePoints[side];

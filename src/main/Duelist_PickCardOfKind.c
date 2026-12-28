@@ -1,3 +1,5 @@
+#include "game/card_tables.h"
+
 /* If the chosen list is empty, try the next kind. A negative one ends the list. */
 typedef unsigned long long u64;
 typedef struct {
@@ -7,7 +9,6 @@ typedef struct {
 } RandomState;
 
 extern RandomState gRandom;
-extern const short gDuelistGiftCards[][3][10];
 struct SavedSystem;
 extern struct SavedSystem *GetSystemWork(void);
 extern int Duelist_GetPerson(int duelist);
@@ -31,13 +32,13 @@ int Duelist_PickCardOfKind(int duelist, int kind) {
     do {
         switch (kind) {
         case 0:
-            list = gDuelistGiftCards[Duelist_GetPerson(duelist)][0];
+            list = gDuelistGiftCards[Duelist_GetPerson(duelist)].tiers[0];
             break;
         case 1:
-            list = gDuelistGiftCards[Duelist_GetPerson(duelist)][1];
+            list = gDuelistGiftCards[Duelist_GetPerson(duelist)].tiers[1];
             break;
         case 2:
-            list = gDuelistGiftCards[Duelist_GetPerson(duelist)][2];
+            list = gDuelistGiftCards[Duelist_GetPerson(duelist)].tiers[2];
             break;
         }
         while (list[count] != -1) {

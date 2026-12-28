@@ -1,6 +1,6 @@
 #include "../game/script_objects.h"
 
-extern int Script_FreeMotionSlot(int index);
+extern int Script_FreeMotionSlot(int slot);
 
 int Script_FreeEffectMotions(ScriptEffect *o) {
     int i;

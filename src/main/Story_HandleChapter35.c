@@ -6,7 +6,7 @@ extern u32 Ov000_GetMenuChoice(void);
 void Story_HandleChapter35(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();
 
-    if (system->unk8d8 == 0) {
+    if (system->chapterEnabled == 0) {
         return;
     }
     switch (system->part) {

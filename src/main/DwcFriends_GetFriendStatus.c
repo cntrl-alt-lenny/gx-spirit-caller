@@ -1,6 +1,3 @@
-/* DwcFriends_GetFriendStatus: return a friend's DWC_PRESENCE_ status, and give the game's own text for it. If
- * the friend waits for players, also give how many the match wants and has; if not, these become 0.
- * maxPlayers, playerCount and location may be 0; friendRecord may not. */
 #include "game/dwc_session.h"
 #include <runtime/string.h>
 
@@ -8,16 +5,17 @@ extern char gDwcStatusMaxPlayersKey[];        /* "SCM" */
 extern char gDwcFriendsPlayerCountKey[];        /* "SCN" */
 
 extern int DwcFriends_GetBuddyStatus(DwcRecord *friendRecord, GpBuddyStatus *status);
-extern int Dwc_ReadDelimitedValue(char *key, char *value, char *text, int separator);
+extern int Dwc_ReadDelimitedValue(char *key, char *out, char *text, int sep);
 extern unsigned int strtoul(const char *text, char **end, int base);
 
+/* Only a host reports counts. All three output pointers are optional. */
 unsigned char DwcFriends_GetFriendStatus(DwcRecord *friendRecord, char *maxPlayers, char *playerCount,
                             char *location) {
     /* In one structure, because the original has one block of this size on the stack. */
     struct {
         char number[4];
         GpBuddyStatus status;
-        int unk214;
+        int pad214;
     } local;
 
     if (DwcFriends_GetBuddyStatus(friendRecord, &local.status) != 0) {

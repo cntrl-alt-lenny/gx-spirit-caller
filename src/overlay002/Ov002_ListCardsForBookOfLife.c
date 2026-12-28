@@ -6,35 +6,36 @@ extern int Card_IsMonster(int id);
 extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
-void Ov002_ListCardsForBookOfLife(int player, int arg1, int mode) {
-    if (mode == 0) {
+void Ov002_ListCardsForBookOfLife(int player, int unusedCard, int opposingGrave) {
+    if (opposingGrave == 0) {
         unsigned int i = 0;
-        Ov002CardWord *p;
+        Ov002CardWord *card;
         if (gOv002_Duel.players[player & 1].graveCount > i) {
-            p = gOv002_Duel.players[player & 1].grave;
+            card = gOv002_Duel.players[player & 1].grave;
             do {
-                if (Card_GetType(p->id) == 2 && Ov002_CanSpecialSummonFromGrave(player, player, i) != 0) {
+                if (Card_GetType(card->id) == 2 && Ov002_CanSpecialSummonFromGrave(player, player,
+                        i) != 0) {
                     Ov002_AddToCardList(player, GRAVE, i);
                 }
                 i++;
-                p++;
+                card++;
             } while (i < gOv002_Duel.players[player & 1].graveCount);
         }
     } else {
-        Ov002CardWord *p;
-        Ov002Player *s;
+        Ov002CardWord *card;
+        Ov002Player *owner;
         int other = 1 - player;
         unsigned int i = 0;
         if (gOv002_Duel.players[other & 1].graveCount > i) {
-            s = &gOv002_Duel.players[other & 1];
-            p = s->grave;
+            owner = &gOv002_Duel.players[other & 1];
+            card = owner->grave;
             do {
-                if (Card_IsMonster(p->id) != 0) {
+                if (Card_IsMonster(card->id) != 0) {
                     Ov002_AddToCardList(other, GRAVE, i);
                 }
                 i++;
-                p++;
-            } while (i < s->graveCount);
+                card++;
+            } while (i < owner->graveCount);
         }
     }
 }

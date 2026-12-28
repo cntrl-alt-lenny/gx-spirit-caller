@@ -8,7 +8,7 @@ struct State {
 };
 
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern void Ov002_RecordSlotAttack(int self, int slot);
+extern void Ov002_RecordSlotAttack(int player, int slot);
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern void Ov002_AppendSlotEffect(int player, int slot, int kindAndParameter, int pair, int value);
 extern void Ov002_ClearBattleEffects(void);

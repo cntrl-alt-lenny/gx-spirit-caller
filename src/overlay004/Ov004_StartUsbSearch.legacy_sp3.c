@@ -2,8 +2,6 @@
 #include <nitro/os_time.h>
 #include <nitro/wm_state.h>
 
-extern const u8 gOv004_UsbConnectorName[];
-extern const ScanRequest gOv004_UsbScanParams;
 
 extern void OS_GetOwnerInfo(struct OwnerInfo *out);
 
@@ -26,7 +24,7 @@ int Ov004_StartUsbSearch(UsbApCallback callback) {
         gOv004_UsbSearch->scan.scanMemory = gOv004_UsbSearch->scanMemory;
         gOv004_UsbSearch->scan.scanPeriod = WM_GetDispersionScanPeriod();
         OS_GetOwnerInfo(&owner);
-        func_02094688(gOv004_UsbConnectorName, gOv004_UsbSearch->scan.name.id, 8);
+        func_02094688(gOv004_UsbConnectorName.values, gOv004_UsbSearch->scan.name.id, 8);
         gOv004_UsbSearch->scan.name.searching = 1;
         func_02094688(owner.displayName, gOv004_UsbSearch->scan.name.displayName,
                       owner.nameChars * 2);

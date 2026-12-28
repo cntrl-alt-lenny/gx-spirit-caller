@@ -1,48 +1,50 @@
 #include <nitro/snd.h>
 
+#define SND_SET_SHARED_WORK 0x1d
 
 typedef struct {
     short slots[16];
     int count;
-} Entry;
+} PlayerEntry;
 
 typedef struct {
-    int a;
-    int b;
-    short c;
-    short d;
+    int finishedTag;
+    int playerStatus;
+    unsigned short channelStatus;
+    short unk0a;
     char pad[0x14];
-    Entry ent[16];
+    PlayerEntry players[16];
     short tail[16];
-} Table;
-
+} SoundSharedWork;
 
 extern void InitPXI(void);
 extern void SND_PushCommand(SndCommand *command);
 extern int SND_AllocCommand(int a);
-extern void SNDi_InitSharedWork(Table *t);
+extern void SNDi_InitSharedWork(SoundSharedWork *t);
 extern SndCommand gSndCommandPool[];
 extern SndCommand *gSndFreeCommands;
-extern int gSndFinishedCommandTag, gSndPendingCommandHead, gSndCommandListTail, gSNDi_ReplyReadIndex, gSndSentListWriteIndex, gSndWaitingCommandListCount,
+extern int gSndFinishedCommandTag, gSndPendingCommandHead, gSndCommandListTail,
+    gSNDi_ReplyReadIndex, gSndSentListWriteIndex, gSndWaitingCommandListCount,
     gSndCurrentCommandTag;
 extern void *gSndFreeCommandTail;
 extern unsigned char data_021a7a20[];
 extern unsigned char gSndCommandPool_Last[];
-extern Table gSndSharedWorkBuffer;
-extern Table *gSndSharedWork;
+extern SoundSharedWork gSndSharedWorkBuffer;
+extern SoundSharedWork *gSndSharedWork;
 
 void SND_CommandInit(void) {
     int i;
-    SndCommand *p;
+    SndCommand *command;
 
     InitPXI();
     gSndFreeCommands = gSndCommandPool;
-    p = gSndCommandPool;
+    command = gSndCommandPool;
     for (i = 0; i < 255; i++) {
-        p->next = &gSndCommandPool[i + 1];
-        p++;
+        command->next = &gSndCommandPool[i + 1];
+        command++;
     }
-    *(int *)(data_021a7a20 + 0x7e8) = 0;
+    /* The pool has a separate symbol at byte 0x1000. Link 255 ends the free list. */
+    ((SndCommand *)(data_021a7a20 + (255 * sizeof(SndCommand) - 0x1000)))->next = 0;
     gSndFreeCommandTail = gSndCommandPool_Last;
     gSndPendingCommandHead = 0;
     gSndCommandListTail = 0;
@@ -53,12 +55,12 @@ void SND_CommandInit(void) {
     gSndFinishedCommandTag = 0;
     gSndSharedWork = &gSndSharedWorkBuffer;
     SNDi_InitSharedWork(&gSndSharedWorkBuffer);
-    p = (SndCommand *)SND_AllocCommand(1);
-    if (p == 0) {
+    command = (SndCommand *)SND_AllocCommand(1);
+    if (command == 0) {
         return;
     }
-    p->command = 0x1d;
-    p->sharedWork = gSndSharedWork;
-    SND_PushCommand(p);
+    command->command = SND_SET_SHARED_WORK;
+    command->sharedWork = gSndSharedWork;
+    SND_PushCommand(command);
     SND_FlushCommand(1);
 }

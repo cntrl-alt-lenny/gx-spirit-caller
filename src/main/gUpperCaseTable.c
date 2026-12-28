@@ -1,3 +1,5 @@
+#include "game/character_tables.h"
+
 /* gUpperCaseTable (128 bytes, 4-aligned). */
 
 const unsigned char gUpperCaseTable[128] = {

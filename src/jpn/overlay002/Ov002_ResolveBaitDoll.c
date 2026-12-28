@@ -15,10 +15,9 @@ extern void Ov002_QueueWait(int threshold);
 extern void Ov002_QueueEffectWithoutValue(int trigger, int copy);
 extern int Ov002_CanPlaySetSlotById(int side, int slot, int id);
 
-/* Turns the face-down target up. A Trap is activated or, if it cannot be, its destruction is tried
- * in the next step. Any other card, or any card while unk4 is set, is turned down again. At the
- * end, if there is a card in the slot of this effect, it is asked back to the Deck and the Deck of
- * that card's owner is shuffled. */
+/* Reveal the target. Try to activate an unprotected Trap or try to destroy it in
+ * a later step if unusable. Turn other cards back down. If the source remains,
+ * try to return it to its owner's Deck and shuffle that Deck. */
 int Ov002_ResolveBaitDoll(Ov002Effect *effect) {
     int player, slot;
     int id;
@@ -37,7 +36,7 @@ int Ov002_ResolveBaitDoll(Ov002Effect *effect) {
                 Ov002_FlipCardByEffect(effect, player, slot, 0);
                 Ov002_QueueSendCardId(player, id);
                 Ov002_QueueWait(30);
-                if (Card_GetType(id) == CARD_TYPE_TRAP && effect->unk4 == 0) {
+                if (Card_GetType(id) == CARD_TYPE_TRAP && effect->trapsProtected == 0) {
                     if (Ov002_CanPlaySetSlotById(player, slot, id)) {
                         Ov002_QueueCardActivation(player, slot, COPY(SLOT(player, slot).card));
                         Ov002_QueueEffectWithoutValue(

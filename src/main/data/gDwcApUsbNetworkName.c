@@ -1,3 +1,5 @@
+#include "game/network_text.h"
+
 /* gDwcApUsbNetworkName (12 bytes, 4-aligned): string constant.
  * "NWCUSBAP" (8 chars + NUL, zero-padded to 12 bytes (automatic from array
  * size > literal length)).

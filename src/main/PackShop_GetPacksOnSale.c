@@ -55,31 +55,31 @@ unsigned int PackShop_GetPacksOnSale(void) {
     case 2:
         onSale |= 0x10;
     }
-    if (gSaveState.data.chapter >= 7) {
+    if (SAVE_STATE.data.chapter >= 7) {
         onSale |= 0x80;
     }
-    if (gSaveState.data.chapter >= 24) {
+    if (SAVE_STATE.data.chapter >= 24) {
         onSale |= 0x800;
     }
-    if (gSaveState.data.chapter >= 40) {
+    if (SAVE_STATE.data.chapter >= 40) {
         onSale |= 0x40000;
     }
-    if (gSaveState.data.chapter >= 45) {
+    if (SAVE_STATE.data.chapter >= 45) {
         onSale |= 0x100000;
     }
     if (SysWork_CheckFirstShip()) {
-        if (gSaveState.data.chapter >= 11) {
+        if (SAVE_STATE.data.chapter >= 11) {
             onSale |= 0x20;
         }
-        if (gSaveState.data.chapter >= 18) {
+        if (SAVE_STATE.data.chapter >= 18) {
             onSale |= 0x8000;
         }
     }
     if (SysWork_CheckSecondShip()) {
-        if (gSaveState.data.chapter >= 24) {
+        if (SAVE_STATE.data.chapter >= 24) {
             onSale |= 0x2000;
         }
-        if (gSaveState.data.chapter >= 32) {
+        if (SAVE_STATE.data.chapter >= 32) {
             onSale |= 0x10000;
         }
     }

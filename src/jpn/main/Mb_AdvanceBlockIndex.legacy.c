@@ -1,29 +1,30 @@
-extern unsigned int gMbRequestedGameMask;
-extern unsigned char *gMbWork;
-struct State {
-    unsigned char pad[0x1d48];
-    unsigned short current;
-    unsigned short limit;
-    unsigned short enabled;
-    unsigned char pad2[4];
-    unsigned char active;
-};
-void Mb_AdvanceBlockIndex(int index) {
-    unsigned int limit;
+#include "../game/download_play.h"
+
+/* Advance at the requested block or one or two ahead. Otherwise return to the request. */
+void Mb_AdvanceBlockIndex(int game) {
+    unsigned int wanted;
     unsigned int current;
-    struct State *p;
-    if (!(gMbRequestedGameMask & (1 << index))) return;
-    p = (struct State *)(gMbWork + index * 0x5d4);
-    if (!p->active) return;
-    if (!p->enabled) return;
-    current = p->current;
-    limit = p->limit;
-    if (limit <= current) {
-        if ((int)current <= (int)(limit + 2)) {
-            p->current = current + 1;
+    MbWork *work;
+
+    if (!(gMbRequestedGameMask & (1 << game))) {
+        return;
+    }
+    /* With this shift, work->games[0] addresses MB_GAME(game) in gMbWork. */
+    work = (MbWork *)((unsigned char *)gMbWork + game * (int)sizeof(MbGame));
+    if (!work->games[0].isActive) {
+        return;
+    }
+    if (!work->games[0].downloadingAids) {
+        return;
+    }
+    current = work->games[0].currentBlock;
+    wanted = work->games[0].wantedBlock;
+    if (wanted <= current) {
+        if ((int)current <= (int)(wanted + 2)) {
+            work->games[0].currentBlock = current + 1;
             return;
         }
     }
-    p->current = limit;
+    work->games[0].currentBlock = wanted;
 }
 

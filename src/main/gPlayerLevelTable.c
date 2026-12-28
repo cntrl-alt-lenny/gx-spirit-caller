@@ -1,10 +1,7 @@
+#include "game/story_tables.h"
+
 /* One entry for each level from 1 to 99. The first number is the experience for the next level,
  * read by Player_GetNextLevelExp; the second one is read by Duel_GetBaseResultAmount. */
-
-typedef struct {
-    unsigned short experience;
-    unsigned short unk2;
-} Level;
 
 const Level gPlayerLevelTable[99] = {
     { 372, 70 },

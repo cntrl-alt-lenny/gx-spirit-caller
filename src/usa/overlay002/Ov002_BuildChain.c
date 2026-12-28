@@ -13,7 +13,8 @@ extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_GetBattleCardIdBeforeAliases(Ov002Slot *);
 extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
+        int kindAndParameter,
         unsigned short value);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
 extern int Ov002_IsRemoteEffect(Ov002Effect *self);

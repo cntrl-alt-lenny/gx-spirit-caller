@@ -151,3 +151,71 @@ src/usa/overlay009/sinit_ov009_021ad7b4.c:
 src/usa/overlay009/sinit_ov009_021ad7e0.c:
     complete
     .init start:0x021ad7e0 end:0x021ad80c
+
+src/usa/overlay009/data/gOv009_MoneyBox.c:
+    complete
+    .data start:0x021ada04 end:0x021ada28
+
+src/usa/overlay009/data/gOv009_CursorTiles.c:
+    complete
+    .rodata start:0x021ad74c end:0x021ad75c
+
+src/usa/overlay009/data/gOv009_DisplayFiles.c:
+    complete
+    .rodata start:0x021ad75c end:0x021ad76c
+
+src/usa/overlay009/data/gOv009_CursorColours.c:
+    complete
+    .rodata start:0x021ad76c end:0x021ad778
+
+src/usa/overlay009/data/gOv009_KeypadFiles.c:
+    complete
+    .rodata start:0x021ad778 end:0x021ad788
+
+src/usa/overlay009/data/gOv009_PathPwUeNcer.c:
+    complete
+    .data start:0x021ad820 end:0x021ad8b4
+
+src/usa/overlay009/data/gOv009_CardPathFormat.c:
+    complete
+    .data start:0x021ad8b4 end:0x021ad938
+
+src/usa/overlay009/data/gOv009_LeftButton.c:
+    complete
+    .data start:0x021ad9b0 end:0x021ad9bc
+
+src/usa/overlay009/data/gOv009_RightButton.c:
+    complete
+    .data start:0x021ad9bc end:0x021ad9c8
+
+src/usa/overlay009/data/gOv009_OkButton.c:
+    complete
+    .data start:0x021ad9c8 end:0x021ad9d4
+
+src/usa/overlay009/data/gOv009_EraseAllButton.c:
+    complete
+    .data start:0x021ad9d4 end:0x021ad9e0
+
+src/usa/overlay009/data/gOv009_BackButton.c:
+    complete
+    .data start:0x021ad9e0 end:0x021ad9ec
+
+src/usa/overlay009/data/gOv009_PageButton.c:
+    complete
+    .data start:0x021ad9ec end:0x021ad9f8
+
+src/usa/overlay009/data/gOv009_MoneyIcon.c:
+    complete
+    .data start:0x021ad9f8 end:0x021ada04
+
+src/usa/overlay009/data/gOv009_PathBgBackground.c:
+    complete
+    .data start:0x021ada28 end:0x021ada48
+
+src/usa/overlay009/data/gOv009_PathDialogBase01.c:
+    complete
+    .data start:0x021ada48 end:0x021adabc
+
+src/usa/overlay009/data/gOv009_PasswordSteps.c:
+    complete
+    .data start:0x021adabc end:0x021adae0

@@ -1,4 +1,4 @@
-extern const short gSinCosTable[];
+#include "../game/angle_tables.h"
 
 void Object3d_MakeRotationZ(int *m, int angle) {
     int s = gSinCosTable[(angle >> 4) * 2];

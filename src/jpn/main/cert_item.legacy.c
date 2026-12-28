@@ -9,7 +9,7 @@ extern int cert_item_len(u8 **pp);
 extern void make_dn(char *dst, char *src, int n);
 extern int parse_time(u8 *table, int kind);
 extern int Runtime_GetStringLength(const char *s); /* the length of a string */
-extern void *gCpsCertOids[6];           /* the object identifiers, indexed by CPS_OID_... */
+#include "../game/cert_oids.h"
 
 int cert_item(CpsSsl *ssl, u8 **pp, int depth, int index, int mode) {
     unsigned int kind;

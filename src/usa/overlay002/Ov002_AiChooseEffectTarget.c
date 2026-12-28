@@ -2,39 +2,30 @@
 #include "../game/ov002_turn.h"
 #include "game/ov002_ai_cards.h"
 
-struct Battle {
-    int side[2];
-    char pad[20];
-    int slot[2];
-};
-extern struct Battle gOv002_Battle;
+#include "../game/ov002_effect_steps.h"
+#include "../game/ov002_effects.h"
 
 extern int Card_IsSpecialSummonOnly(int card);
 extern int Ov002_FindFaceUpSpellOrTrap(int player, int cardId);
 extern int Ov002_CountOtherFaceUpMonstersWithSameId(int player, int slot);
-extern int Ov002_GetSlotAttack(int a, int b);
-extern int Ov002_GetSlotDefense(int a, int b);
-extern void Ov002_AddTarget(Ov002Effect *effect, int player, int slot);
-extern u16 Ov002_GetTargetSlot(Ov002Effect *effect, int index);
-extern int Ov002_CountListableCards(int player, int card, int filter);
+extern int Ov002_GetSlotAttack(int player, int slot);
+extern int Ov002_GetSlotDefense(int player, int slot);
 extern int Ov002_GetFittingSlotsInCurrentMode(Ov002Effect *effect);
 extern void Ov002_AiGetMonsterStats(int player, int slot, int *stats);
 extern int Ov002_AiGetBestMonsterStat(int viewer, int player, int skipSlot, int useAttack,
         int useDefence);
 extern int Ov002_AiPickEquipTarget(Ov002Effect *effect, int player, int exclude, int allowFallback);
-extern int Ov002_AiPickMaskedMonsterByStats(int player, u32 mask, int attackOrder,
+extern int Ov002_AiPickMaskedMonsterByStats(int player, unsigned int mask, int attackOrder,
         int defenceOrder);
-extern int Ov002_AiPickStrongestByPosition(int player, u32 mask, int position);
-/* This wrapper forwards the slot from Ov002_AiPickMaskedMonsterByStats in r0. */
+extern int Ov002_AiPickStrongestByPosition(int player, unsigned int mask, int position);
 extern int Ov002_AiPickFittingMonsterExcept(Ov002Effect *effect, int player, int attackOrder,
         int defenceOrder, int skipSlot);
 extern int Ov002_AiPickSlotByScore(int player, unsigned int mask, Ov002AiScore scoreSlot);
-extern int Ov002_AiPickPriorityOrStrongSlot(int player, u32 mask, int excludeConditional);
-extern int Ov002_AiPickWeakNonPrioritySlot(int player, u32 mask);
+extern int Ov002_AiPickPriorityOrStrongSlot(int player, unsigned int mask, int excludeConditional);
+extern int Ov002_AiPickWeakNonPrioritySlot(int player, unsigned int mask);
 extern int Ov002_AiChooseRandomFittingTarget(Ov002Effect *effect, int player);
 extern int Ov002_AiScoreFaceDownFlipMonster(int player, int slotIndex);
 extern int Ov002_AiScoreFaceUpFlipMonster(int player, int slot);
-/* These scoring callbacks receive the player and slot from Ov002_AiPickSlotByScore. */
 extern int Ov002_AiScoreByBaseAttack(int player, int slotIndex);
 extern int Ov002_AiScoreSlotWithoutFlag8(int player, int slotIndex);
 extern int Ov002_AiCountMachineDuplicationChoices(int player, int slotIndex);
@@ -59,26 +50,26 @@ int Ov002_AiChooseEffectTarget(Ov002Effect *effect, Ov002Effect *previous, int p
     case BARK_OF_DARK_RULER:
     case SHRINK:
     case COMPULSORY_EVACUATION_DEVICE:
-        if (gOv002_Battle.side[0] == 1 - effect->player) {
-            if (mask & (1u << (gOv002_Battle.slot[0] + (gOv002_Battle.side[0]) * AI_MASK_SHIFT))) {
-                Ov002_AddTarget(effect, gOv002_Battle.side[0], gOv002_Battle.slot[0]);
+        if (BATTLE.player == 1 - effect->player) {
+            if (mask & (1u << (BATTLE.slot + BATTLE.player * AI_MASK_SHIFT))) {
+                Ov002_AddTarget(effect, BATTLE.player, BATTLE.slot);
                 return 1;
             }
         } else {
-            if (mask & (1u << (gOv002_Battle.slot[1] + (gOv002_Battle.side[1]) * AI_MASK_SHIFT))) {
-                Ov002_AddTarget(effect, gOv002_Battle.side[1], gOv002_Battle.slot[1]);
+            if (mask & (1u << (BATTLE.otherSlot + BATTLE.other * AI_MASK_SHIFT))) {
+                Ov002_AddTarget(effect, BATTLE.other, BATTLE.otherSlot);
                 return 1;
             }
         }
         break;
     case MAGICAL_HATS:
     case MONSTER_RECOVERY:
-        if (mask & (1u << (gOv002_Battle.slot[1] + (gOv002_Battle.side[1]) * AI_MASK_SHIFT))) {
-            Ov002_AddTarget(effect, effect->player, gOv002_Battle.slot[1]);
+        if (mask & (1u << (BATTLE.otherSlot + BATTLE.other * AI_MASK_SHIFT))) {
+            Ov002_AddTarget(effect, effect->player, BATTLE.otherSlot);
             return 1;
         }
         break;
-    case LEGENDARY_SWORD:
+    case EFFECT_KEY_EQUIP_TARGET:
     case ARCHFIEND_OF_GILFER:
     case 0x13e9:
     case FLINT:
@@ -101,9 +92,9 @@ int Ov002_AiChooseEffectTarget(Ov002Effect *effect, Ov002Effect *previous, int p
             side = 1 - side;
             break;
         case HERO_RING:
-            if (gOv002_Battle.side[1] == side && (mask & (1u << (gOv002_Battle.slot[1] +
-                    (gOv002_Battle.side[1]) * AI_MASK_SHIFT)))) {
-                Ov002_AddTarget(effect, side, gOv002_Battle.slot[1]);
+            if (BATTLE.other == side && (mask & (1u << (BATTLE.otherSlot +
+                    BATTLE.other * AI_MASK_SHIFT)))) {
+                Ov002_AddTarget(effect, side, BATTLE.otherSlot);
                 return 1;
             }
             break;
@@ -245,7 +236,7 @@ int Ov002_AiChooseEffectTarget(Ov002Effect *effect, Ov002Effect *previous, int p
         }
         break;
     case 0x1690:
-        if (TURN.turnPlayer != effect->player && (mask & (1u << (effect->slot + (effect->player) *
+        if (TURN.turnPlayer != effect->player && (mask & (1u << (effect->slot + effect->player *
                 AI_MASK_SHIFT)))) {
             Ov002_AddTarget(effect, effect->player, effect->slot);
             return 1;
@@ -313,11 +304,10 @@ int Ov002_AiChooseEffectTarget(Ov002Effect *effect, Ov002Effect *previous, int p
         int i;
         u32 filtered = 0;
         for (i = 0; i <= FIELD_SLOT; i++) {
-            if (mask & (1u << (i + (effect->player) * AI_MASK_SHIFT))) {
-                if (((DUEL.players[effect->player & 1].slots[i].flags >> 22) & 1) +
-                        ((DUEL.players[effect->player & 1].slots[i].flags >> 23) & 1) &&
-                        !Card_IsSpecialSummonOnly(DUEL.players[effect->player &
-                        1].slots[i].card.id)) {
+            if (mask & (1u << (i + effect->player * AI_MASK_SHIFT))) {
+                if (((SLOT(effect->player, i).flags >> 22) & 1) +
+                        ((SLOT(effect->player, i).flags >> 23) & 1) &&
+                        !Card_IsSpecialSummonOnly(SLOT(effect->player, i).card.id)) {
                     filtered |= 1u << (i + effect->player * AI_MASK_SHIFT);
                 }
             }
@@ -361,9 +351,8 @@ int Ov002_AiChooseEffectTarget(Ov002Effect *effect, Ov002Effect *previous, int p
     case ENERGY_DRAIN:
     case RISING_ENERGY:
     case D_CHAIN:
-        slot = gOv002_Battle.side[0] == effect->player ? gOv002_Battle.slot[0] :
-                gOv002_Battle.slot[1];
-        if (mask & (1u << (slot + (effect->player) * AI_MASK_SHIFT))) {
+        slot = BATTLE.player == effect->player ? BATTLE.slot : BATTLE.otherSlot;
+        if (mask & (1u << (slot + effect->player * AI_MASK_SHIFT))) {
             Ov002_AddTarget(effect, effect->player, slot);
             return 1;
         }
@@ -377,20 +366,19 @@ int Ov002_AiChooseEffectTarget(Ov002Effect *effect, Ov002Effect *previous, int p
         int i, offset;
         int best = 0;
         for (i = 0, offset = 0; i < MONSTER_SLOTS; i++, offset += sizeof(Ov002Slot)) {
-            if (((Ov002CardWord *)(offset + (char *)&DUEL.players[effect->player & 1] +
-                    0x30))->id && !*(u16 *)(offset + (char *)&DUEL.players[effect->player & 1] +
-                    0x36) && best <= Ov002_GetSlotAttack(effect->player, i)) {
+            if (CURSOR_SLOT(offset + ROW_BYTES(effect->player)).card.id &&
+                    !CURSOR_SLOT(offset + ROW_BYTES(effect->player)).battlePosition &&
+                    best <= Ov002_GetSlotAttack(effect->player, i)) {
                 best = Ov002_GetSlotAttack(effect->player, i);
             }
         }
         if (!best) {
             best = Ov002_AiGetBestMonsterStat(effect->player, effect->player, -1, 1, 0);
         }
-        for (j = 0, otherOffset = 0; j < 5; j++, otherOffset += sizeof(Ov002Slot)) {
+        for (j = 0, otherOffset = 0; j < MONSTER_SLOTS; j++, otherOffset += sizeof(Ov002Slot)) {
             if (mask & (1u << (j + (1 - effect->player) * AI_MASK_SHIFT))) {
                 Ov002_AiGetMonsterStats(1 - effect->player, j, info);
-                if (!*(u16 *)((char *)&DUEL.players[(1 - effect->player) & 1] + otherOffset +
-                        0x36)) {
+                if (!CURSOR_SLOT(ROW_BYTES(1 - effect->player) + otherOffset).battlePosition) {
                     if (info[AI_STAT_ATTACK] >= best && info[AI_STAT_DEFENCE] < best) {
                         Ov002_AddTarget(effect, 1 - effect->player, j);
                         return 1;
@@ -438,8 +426,8 @@ int Ov002_AiChooseEffectTarget(Ov002Effect *effect, Ov002Effect *previous, int p
                 int pair = Ov002_GetTargetSlot(previous, i);
                 side = (u8)pair;
                 slot = (u8)((u16)pair >> 8);
-                if (side == effect->player && slot <= 4 && (mask & (1u << (slot + (side) *
-                        AI_MASK_SHIFT)))) {
+                if (side == effect->player && slot <= LAST_MONSTER_SLOT &&
+                        (mask & (1u << (slot + side * AI_MASK_SHIFT)))) {
                     Ov002_AddTarget(effect, side, slot);
                     return 1;
                 }
@@ -462,10 +450,10 @@ int Ov002_AiChooseEffectTarget(Ov002Effect *effect, Ov002Effect *previous, int p
         }
         break;
     case THE_LEAGUE_OF_UNIFORM_NOMENCLATURE: {
-        for (j = 0; j < 5; j++) {
-            if ((mask & (1u << (j + (effect->player) * AI_MASK_SHIFT))) &&
+        for (j = 0; j < MONSTER_SLOTS; j++) {
+            if ((mask & (1u << (j + effect->player * AI_MASK_SHIFT))) &&
                     Ov002_CountListableCards(effect->player, effect->id,
-                    DUEL.players[effect->player & 1].slots[j].card.id)) {
+                    SLOT(effect->player, j).card.id)) {
                 Ov002_AddTarget(effect, effect->player, j);
                 return 1;
             }
@@ -475,7 +463,7 @@ int Ov002_AiChooseEffectTarget(Ov002Effect *effect, Ov002Effect *previous, int p
     case WILD_NATURE_S_RELEASE: {
         int i;
         for (i = 0; i < MONSTER_SLOTS; i++) {
-            if ((mask & (1u << (i + (effect->player) * AI_MASK_SHIFT))) &&
+            if ((mask & (1u << (i + effect->player * AI_MASK_SHIFT))) &&
                     (u32)AI_STATE.attackScores[i] > 1 && Ov002_GetSlotDefense(effect->player, i)) {
                 Ov002_AddTarget(effect, effect->player, i);
                 return 1;
@@ -484,8 +472,8 @@ int Ov002_AiChooseEffectTarget(Ov002Effect *effect, Ov002Effect *previous, int p
         break;
     }
     case RARE_METALMORPH:
-        if (previous && previous->targetCount == 1 && (u8)((u16)(int)Ov002_GetTargetSlot(previous,
-                0) >> 8) <= 10u) {
+        if (previous && previous->targetCount == 1 &&
+                (u8)((u16)(int)Ov002_GetTargetSlot(previous, 0) >> 8) <= FIELD_SLOT) {
             int pair = Ov002_GetTargetSlot(previous, 0);
             side = (u8)pair;
             slot = (u8)((u16)pair >> 8);
@@ -497,8 +485,8 @@ int Ov002_AiChooseEffectTarget(Ov002Effect *effect, Ov002Effect *previous, int p
         return Ov002_AiChooseRandomFittingTarget(effect, effect->player);
     case READY_FOR_INTERCEPTING:
     case BOOK_OF_MOON:
-        if (previous && previous->targetCount == 1 && (u8)((u16)(int)Ov002_GetTargetSlot(previous,
-                0) >> 8) <= 10u) {
+        if (previous && previous->targetCount == 1 &&
+                (u8)((u16)(int)Ov002_GetTargetSlot(previous, 0) >> 8) <= FIELD_SLOT) {
             int pair = Ov002_GetTargetSlot(previous, 0);
             side = (u8)pair;
             slot = (u8)((u16)pair >> 8);
@@ -507,10 +495,10 @@ int Ov002_AiChooseEffectTarget(Ov002Effect *effect, Ov002Effect *previous, int p
                 return 1;
             }
         }
-        if ((effect->event == 18 || effect->event == 19) && gOv002_Battle.side[0] == 1 -
-                effect->player) {
-            if (mask & (1u << (gOv002_Battle.slot[0] + (gOv002_Battle.side[0]) * AI_MASK_SHIFT))) {
-                Ov002_AddTarget(effect, gOv002_Battle.side[0], gOv002_Battle.slot[0]);
+        if ((effect->event == EVENT_ATTACK || effect->event == EVENT_REPLY) &&
+                BATTLE.player == 1 - effect->player) {
+            if (mask & (1u << (BATTLE.slot + BATTLE.player * AI_MASK_SHIFT))) {
+                Ov002_AddTarget(effect, BATTLE.player, BATTLE.slot);
                 return 1;
             }
         }

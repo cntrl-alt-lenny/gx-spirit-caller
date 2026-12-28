@@ -1,8 +1,5 @@
 #include "ov004_wifi.h"
 
-extern const UiArea gOv004_SlotSettingsItemArea;
-extern const UiArea gOv004_SlotSettingsNoArea;
-extern const UiArea gOv004_SlotSettingsYesArea;
 extern const u8 gOv004_SlotSettingsFrameCells[][3];
 
 void Ov004_SetSlotSettingsFrame(int a, int b, int c) {

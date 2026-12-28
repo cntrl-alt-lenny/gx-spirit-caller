@@ -7,7 +7,7 @@ extern int Ov002_FindInGrave(int player, int copy);
 extern void *Ov002_GetCardWord(int player, int area, int index);
 extern int Ov002_GetRawCardIdAt(int player, int area, int index);
 extern u32 Ov002_CountCardsInArea(u32 side, int kind);
-extern int Ov002_CheckPackedEffectActivation(u32 packed, u16 value, int extra);
+extern int Ov002_CheckPackedEffectActivation(u32 packed, u16 copy, int value);
 extern int Ov002_TriggerAreaEffectById(int player, unsigned int cardId);
 
 /* Lists the cards of `area` that can act now. While an event above the phase events is
@@ -19,7 +19,7 @@ void Ov002_ListCardsForAvailableAreaActions(int player, int unusedCard, int area
     unsigned i;
 
     for (i = 0; i < EFFECTS.eventCount; i++) {
-        if (EFFECTS.events[i] > 5) {
+        if (EFFECTS.events[i] > EVENT_END_PHASE) {
             blocked = 1;
         }
     }
@@ -43,7 +43,8 @@ void Ov002_ListCardsForAvailableAreaActions(int player, int unusedCard, int area
             do {
                 Ov002Node *node = &DUEL.nodes[i];
                 i = node->next;
-                if (node->kind == 1 && node->pair == DESTINY_HERO_DIAMOND_DUDE && node->unk2 == 0) {
+                if (node->kind == 1 && node->effectId == DESTINY_HERO_DIAMOND_DUDE &&
+                        node->parameter == 0) {
                     int copy = node->value;
                     if (Ov002_FindInGrave(player, copy) >= 0) {
                         if (Ov002_CheckPackedEffectActivation(

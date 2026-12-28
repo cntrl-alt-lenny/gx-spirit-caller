@@ -13,11 +13,11 @@ int Ov006_PrintWideNumber(void *unused, u8 *out, int number) {
         rest /= 10;
     } while (rest > 0 && count < 16);
     if (number < 0) {
-        *(u16 *)out = gOv006_LetterTables[WIDE_DIGITS][WIDE_MINUS];
+        *(u16 *)out = gOv006_LetterTables.wideDigits[WIDE_MINUS];
     }
     i = 0;
     if (count > 0) {
-        const u16 *letters = gOv006_LetterTables[WIDE_DIGITS];
+        const u16 *letters = gOv006_LetterTables.wideDigits;
 
         do {
             int digit = digits[count - 1 - i];

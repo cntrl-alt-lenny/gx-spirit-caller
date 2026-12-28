@@ -1,7 +1,7 @@
+#include "../game/tick_count.h"
+
 #include "../game/irq_callback.h"
 
-/* Tick count shared between this timer interrupt handler and normal code. */
-extern volatile unsigned long long gOsTickOverflows;
 extern int gOsTickResetPending;
 
 void OSi_CountUpTick(void *unused) {

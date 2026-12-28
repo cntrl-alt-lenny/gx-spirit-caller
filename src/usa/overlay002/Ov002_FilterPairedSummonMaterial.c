@@ -4,9 +4,9 @@
 extern unsigned int Card_GetAttribute(int id);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_CanSlotGoToGrave(int player, int index);
-extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CountFreeMonsterZones(int player);
 extern int Ov002_IsZoneUsable(int player, int slot);
-extern int Ov002_SlotHasAttribute(int a, int b, int bit);
+extern int Ov002_SlotHasAttribute(int player, int slot, int bit);
 
 int Ov002_FilterPairedSummonMaterial(int player, int area, int offset) {
     int id;

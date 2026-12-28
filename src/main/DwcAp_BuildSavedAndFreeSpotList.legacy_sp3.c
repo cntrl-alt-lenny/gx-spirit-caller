@@ -1,19 +1,19 @@
 #include "game/dwc_session.h"
 
 extern unsigned char gDwcApFreeSpotName[];
-extern unsigned char DwcAp_CollectSavedNetworks(DwcApWork *g);
+extern unsigned char DwcAp_CollectSavedNetworks(DwcApWork *work);
 
-unsigned char DwcAp_BuildSavedAndFreeSpotList(DwcApWork *g) {
-    DwcApCandidate *it = g->candidates;
-    unsigned char n = DwcAp_CollectSavedNetworks(g);
+unsigned char DwcAp_BuildSavedAndFreeSpotList(DwcApWork *work) {
+    DwcApCandidate *out = work->candidates;
+    unsigned char count = DwcAp_CollectSavedNetworks(work);
 
-    it += n;
+    out += count;
 
-    if (g->unkA == 0 || g->unkA == 6) {
-        func_02094688(gDwcApFreeSpotName, it->ssid, 8);
-        it->ssidLength = 8;
-        it->kind = 8;
-        n++;
+    if (work->unkA == 0 || work->unkA == 6) {
+        func_02094688(gDwcApFreeSpotName, out->ssid, 8);
+        out->ssidLength = 8;
+        out->kind = DWC_AP_FREE_SPOT;
+        count++;
     }
-    return n;
+    return count;
 }

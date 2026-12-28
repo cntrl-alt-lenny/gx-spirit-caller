@@ -8,7 +8,7 @@
  * rot-8 immediate, so mwcc loads via pool.
  */
 
-extern int Ov002_IsFieldSpell(int a);
+extern int Ov002_IsFieldSpell(int cardId);
 
 int Ov002_CanActivateTornadoWall(int _unused, int b, int c, int d) {
     return Ov002_IsFieldSpell(0x10f4);

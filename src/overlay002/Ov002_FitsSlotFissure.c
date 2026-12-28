@@ -1,23 +1,24 @@
+#include "game/ov002_effect.h"
+#include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
 
-typedef struct {
-    u16 pad0;
-    u16 side : 1;
-    u16 rest2 : 15;
-    u16 pad4;
-    u16 lo6 : 8;
-    u16 hi6 : 8;
-    u16 w8;
-} Obj;
+extern int Ov002_GetSlotAttack(int player, int slot);
 
-extern int Ov002_GetSlotAttack(int a, int b);
-int Ov002_FitsSlotFissure(Obj *p, int a, int b) {
-    if (b >= 5) return 0;
-    if (a == p->side) return 0;
-    if (gOv002_Duel.players[a & 1].slots[b].card.id == 0) return 0;
-    if (gOv002_Duel.players[a & 1].slots[b].active == 0) return 0;
-    if (p->hi6 != 0) {
-        return p->w8 == Ov002_GetSlotAttack(a, b);
+int Ov002_FitsSlotFissure(Ov002Effect *effect, int player, int slot) {
+    if (slot >= MONSTER_SLOTS) {
+        return 0;
+    }
+    if (player == effect->player) {
+        return 0;
+    }
+    if (gOv002_Duel.players[player & 1].slots[slot].card.id == 0) {
+        return 0;
+    }
+    if (gOv002_Duel.players[player & 1].slots[slot].faceUp == 0) {
+        return 0;
+    }
+    if (effect->statStored != 0) {
+        return effect->targets[0] == Ov002_GetSlotAttack(player, slot);
     }
     return 1;
 }

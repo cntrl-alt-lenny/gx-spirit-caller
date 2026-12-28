@@ -8,7 +8,7 @@ extern void Scene_SetFunction(void (*scene)(void));
 extern void ErrorScreen_HaltOnRead(void);
 extern int Save_Write(void);                 /* writes; 1: without an error */
 
-int Ov000_CmdSaveGame(void) {
+int Ov000_CmdSaveGame(int *args) {
     Script *script = &gOv000_Script;
 
     if (Ov000_HasTextLeft()) {

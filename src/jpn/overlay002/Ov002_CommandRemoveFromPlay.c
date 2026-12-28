@@ -1,6 +1,6 @@
 #include "../game/ov002_command.h"
 #include "../game/ov002_records.h"
-#include "game/ov002_screen.h"
+#include "../game/ov002_prompt.h"
 #include "../game/ov002_turn.h"
 #include "game/card_ids.h"
 
@@ -16,8 +16,6 @@ extern void Ov002_MoveGraveCopyToEnd(int player, int copy);
 extern void *Ov002_GetCardWord(int player, int area, int index);
 extern int Ov002_GetBattlePositionAt(int player, int area, int index);
 extern int Ov002_IsCardVisible(int player, int area, int index);
-/* The definition takes the last three as one structure. */
-extern int Ov002_StartScreenCommand(int command, int a, int b, int c);
 extern int Ov002_IsScreenCommandBusy(int screen);
 
 /* COMMAND.a holds the area, and for one on the field above it the index; with 0xff there

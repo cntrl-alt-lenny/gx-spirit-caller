@@ -1,3 +1,5 @@
+#include "game/network_text.h"
+
 /* Bundle covers [0x02101d5c..0x02101d68) = 12 bytes.
  * The leading 4 zero bytes (value=0 W6-rejected candidate) and the
  * non-zero neighbour content are claimed together so the .data
@@ -14,9 +16,7 @@
 
 /* Zero-valued words here live in .data, not .bss. */
 #pragma explicit_zero_data on
-unsigned int gGsServerEmptyValueText[1] = {
-    0x00000000,  /* "...." */
-};
+signed char gGsServerEmptyValueText[4] = "";
 
 unsigned int gGsServerPingKey[2] = {
     0x676e6970,  /* "ping" */

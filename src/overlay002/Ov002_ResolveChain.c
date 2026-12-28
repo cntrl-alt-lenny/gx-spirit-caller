@@ -1,3 +1,4 @@
+#include "game/ov002_effect_choices.h"
 #include "game/ov002_chain.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_battle.h"
@@ -5,14 +6,10 @@
 extern struct {
     struct {
         u16 battlePosition;
-        char pad2[18];
+        char pad2[sizeof(Ov002Slot) - sizeof(u16)];
     } slots[107];
     char pad85c[12];
 } gOv002_Duel_BattlePosition[];
-extern struct {
-    char pad0[0xb0];
-    u16 dieRoll;
-} gOv002_DuelRequestAndReply;
 extern u16 gOv002_DuelCardRecords[];
 
 typedef struct {
@@ -46,7 +43,7 @@ extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 extern int Ov002_MatchesArchfiendDieRoll(int id, int roll);
 extern int Ov002_GetSlotCounterBelowLimit(int player, int slot);
-extern int Ov002_GetSlotSpellCounterCount(int arg0, int arg1);
+extern int Ov002_GetSlotSpellCounterCount(int player, int slot);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 extern int Ov002_CountActiveCards(int id);
@@ -57,14 +54,14 @@ extern int Ov002_FindInHandById(int player, int cardId);
 extern int Ov002_GetSlotType(int player, int slot);
 extern void Ov002_QueueCommand(unsigned short command, unsigned short a, unsigned short b,
         unsigned short c);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
-        unsigned short value);
+extern void Ov002_QueueAddSlotEffect(
+        int player, int slot, unsigned short effectKey, int kindAndParameter, unsigned short value);
 extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
 extern void Ov002_QueueFlipCard(int player, int index, int checkFlip, int card, int extra);
-extern int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int limit, int self,
+extern int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int minFlipKind, int sourceId,
         int other);
 extern void Ov002_DisableSlotCopyAndShowNegation(int player, int area, int copy);
-extern void Ov002_QueueChangeCappedCounters(int a, int b, int c);
+extern void Ov002_QueueChangeCappedCounters(int player, int slot, int change);
 extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 extern int Ov002_DestroyNegatedSlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_SendSlotToGraveByCardId(int p, int slot, int q, unsigned short v);
@@ -80,8 +77,8 @@ extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 extern int Ov002_ShouldSendToGraveAfterChain(Ov002Effect *link);
 extern int Ov002_CanResolveLink(Ov002Effect *card);
 extern int Ov002_IsCardEffectNegated(Ov002Effect *self);
-extern unsigned short Ov002_GetTargetSlot(Ov002Effect *, int);
-extern int Ov002_IsTargetStillThere(Ov002Effect *self, int idx, int *out);
+extern unsigned short Ov002_GetTargetSlot(Ov002Effect *effect, int index);
+extern int Ov002_IsTargetStillThere(Ov002Effect *effect, int index, int *location);
 extern void Ov002_RefreshMovedTargetSlot(Ov002Effect *self, int index);
 extern void Ov002_ApplyRoyalWritOfTaxation(int cardId);
 extern int Ov002_RecheckFieldEffects(void);
@@ -158,7 +155,7 @@ int Ov002_ResolveChain(void) {
         EFFECTS.resolveState++;
         EFFECTS.targetIndex = 0;
         EFFECTS.dieAttempt = 0;
-        gOv002_DuelRequestAndReply.dieRoll = 0;
+        REQUEST.reply[0] = 0;
         for (i = 0; i < link->targetCount; i++) {
             Ov002_RefreshMovedTargetSlot(link, i);
         }
@@ -253,7 +250,8 @@ int Ov002_ResolveChain(void) {
                                             link->activationNegated = 1;
                                     Ov002_QueueCardActivation(
                                             side, index, COPY_AT(CARD(side, index)));
-                                    Ov002_DisableSlotCopyAndShowNegation(link->player, link->slot, link->copy);
+                                    Ov002_DisableSlotCopyAndShowNegation(link->player, link->slot,
+                                            link->copy);
                                     EFFECTS.resolveState++;
                                     return 1;
                                 }
@@ -305,7 +303,8 @@ int Ov002_ResolveChain(void) {
                                 Ov002_QueueCardActivation(side, index, COPY_AT(CARD(side, index)));
                                 link->sendToGrave = link->effectNegated = link->activationNegated =
                                         1;
-                                Ov002_DisableSlotCopyAndShowNegation(link->player, link->slot, link->copy);
+                                Ov002_DisableSlotCopyAndShowNegation(link->player, link->slot,
+                                        link->copy);
                                 Ov002_DestroyNegatedSlot(&response, link->player, link->slot);
                                 EFFECTS.resolveState++;
                                 return 1;
@@ -356,14 +355,14 @@ int Ov002_ResolveChain(void) {
                         case 0x1691:
                         case SKULL_ARCHFIEND_OF_LIGHTNING:
                             if (IS_ACTIVE(FIELD(side, index)) && link->player != side) {
-                                if (gOv002_DuelRequestAndReply.dieRoll == 0) {
+                                if (REQUEST.reply[0] == 0) {
                                     Ov002_QueueCardActivation(
                                             side, index, COPY_AT(CARD(side, index)));
                                     Ov002_RequestDieRoll(side, index);
                                     return 1;
                                 }
                                 if (Ov002_MatchesArchfiendDieRoll(
-                                            id, gOv002_DuelRequestAndReply.dieRoll)) {
+                                            id, REQUEST.reply[0])) {
                                     NEGATE(link);
                                     if (link->slot <= FIELD_SLOT) {
                                         Ov002_DestroySlotByCardId(
@@ -372,7 +371,7 @@ int Ov002_ResolveChain(void) {
                                     EFFECTS.resolveState++;
                                     return 1;
                                 }
-                                gOv002_DuelRequestAndReply.dieRoll = 0;
+                                REQUEST.reply[0] = 0;
                             }
                             break;
                         }
@@ -385,12 +384,12 @@ int Ov002_ResolveChain(void) {
                         }
                     } else {
                         if (EFFECTS.dieAttempt <= Ov002_CountActiveCardsOf(side, 0x168e, -1)) {
-                            if (!gOv002_DuelRequestAndReply.dieRoll) {
+                            if (!REQUEST.reply[0]) {
                                 Ov002_RequestDieRoll(side, index);
                                 return 1;
                             }
                             if (Ov002_MatchesArchfiendDieRoll(
-                                        0x168e, gOv002_DuelRequestAndReply.dieRoll)) {
+                                        0x168e, REQUEST.reply[0])) {
                                 NEGATE(link);
                                 if (link->slot <= FIELD_SLOT) {
                                     Ov002_DestroySlotByCardId(
@@ -399,7 +398,7 @@ int Ov002_ResolveChain(void) {
                                 EFFECTS.resolveState++;
                                 return 1;
                             }
-                            gOv002_DuelRequestAndReply.dieRoll = 0;
+                            REQUEST.reply[0] = 0;
                             EFFECTS.dieAttempt++;
                             return 1;
                         }
@@ -416,7 +415,7 @@ int Ov002_ResolveChain(void) {
         return 1;
     case 5:
         EFFECTS.effect = link;
-        EFFECTS.resolveResult = 0x80;
+        EFFECTS.resolveResult = RESOLVE_BEGIN;
         EFFECTS.targetIndex = 0;
         EFFECTS.dieAttempt = 0;
         if (Ov002_IsRemoteEffect(link)) {
@@ -450,7 +449,7 @@ int Ov002_ResolveChain(void) {
         int n;
         if (link->slot <= FIELD_SLOT &&
                 COPY_AT(LIVE_CARD(link->player, link->slot)) == link->copy &&
-                ((SlotFace *)(gOv002_Duel_SlotActive + (link->player & 1) * 0x868))[link->slot]
+                ((SlotFace *)(gOv002_Duel_SlotActive + PLAYER_OFFSET(link->player)))[link->slot]
                         .faceUp &&
                 Ov002_ShouldSendToGraveAfterChain(link)) {
             Ov002_QueueSetSlotFlag(link->player, link->slot, 3, 1);
@@ -530,7 +529,7 @@ int Ov002_ResolveChain(void) {
                 }
             }
         }
-        if (!link->activationNegated && (!link->unk5 || link[1].id != DARK_DEAL) &&
+        if (!link->activationNegated && (!link->modifiedByReply || link[1].id != DARK_DEAL) &&
                 link->targetCount) {
             for (int pass = 0; pass < 2; pass++) {
                 int player, i, id;
@@ -580,7 +579,7 @@ int Ov002_ResolveChain(void) {
     }
     case 100:
         if (link->slot <= FIELD_SLOT &&
-                ((FLAGS((link->player & 1) * 0x868, link->slot) >> 1) & 1)) {
+                ((FLAGS(PLAYER_OFFSET(link->player), link->slot) >> 1) & 1)) {
             Ov002_QueueCommand(
                     (u16)((link->player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_CLEAR_SLOT_FLAG_ONE),
                     link->slot, 0, 0);

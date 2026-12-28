@@ -1,21 +1,16 @@
+#include "game/ov002_effect.h"
+#include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
 
-struct Obj {
-    char pad0[2];
-    unsigned short player : 1;
-    unsigned short rest : 15;
-};
+int Ov002_FitsSlotMindHaxorz(Ov002Effect *effect, int player, int slot) {
+    Ov002CardWord *card;
 
-int Ov002_FitsSlotMindHaxorz(struct Obj *obj, unsigned int player, unsigned int kind)
-{
-    Ov002CardWord *slot;
-
-    slot = &gOv002_Duel.players[player & 1].slots[kind].card;
-    if (slot->id == 0) {
+    card = &gOv002_Duel.players[player & 1].slots[slot].card;
+    if (card->id == 0) {
         return 0;
     }
-    if (obj->player == player) {
+    if (effect->player == player) {
         return 0;
     }
-    return gOv002_Duel.players[player & 1].slots[kind].active == 0;
+    return gOv002_Duel.players[player & 1].slots[slot].faceUp == 0;
 }

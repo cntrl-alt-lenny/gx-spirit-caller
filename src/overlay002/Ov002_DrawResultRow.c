@@ -7,7 +7,7 @@
 typedef struct { char bytes[3]; } Digit;    /* one two-byte character */
 
 extern unsigned short data_0210594c[];
-extern const char gOv002_ResultRateFormat[];
+extern char gOv002_ResultRateFormat[];
 extern const Digit gOv002_ResultZeroDigits;
 
 extern unsigned int Duel_GetBaseResultAmount(int i);

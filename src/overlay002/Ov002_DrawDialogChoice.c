@@ -33,7 +33,7 @@ void Ov002_DrawDialogChoice(Ov002Dialog *dialog, int index) {
     char temp[128];
     int tile;
     char *pixels;
-    char *map;
+    u16 *map;
     int row;
     int colourOrMessage;
 
@@ -43,62 +43,62 @@ void Ov002_DrawDialogChoice(Ov002Dialog *dialog, int index) {
         pixels = (char *)G2S_GetBG2CharPtr() + (tile << 6);
         MIi_CpuClearFast(0, pixels, (18 - dialog->row) * 0x680);
         row = dialog->row;
-        map = (char *)G2S_GetBG2ScrPtr() + (row << 6);
+        map = (u16 *)G2S_GetBG2ScrPtr() + (row << 5);
         MIi_CpuClearFast(0, map, (18 - row) << 6);
         sprintf(text, gOv002_HandPromptIndexFormat, index);
         Text_InitArea(&gTextState, 26, 18);
         Text_DrawMixed8bppWithPalette(&gTextState, text, pixels, 104, 4, 12);
-        Text_WriteMap(&gTextState, (u16 *)(map + 0x46), tile, 0);
-        ((u16 *)map)[0x2e] = 0x2281;
-        ((u16 *)map)[0x2f] = 0x2282;
-        ((u16 *)map)[0x4e] = 0x2283;
-        ((u16 *)map)[0x4f] = 0x2284;
+        Text_WriteMap(&gTextState, map + 35, tile, 0);
+        map[0x2e] = 0x2281;
+        map[0x2f] = 0x2282;
+        map[0x4e] = 0x2283;
+        map[0x4f] = 0x2284;
         break;
     case PROMPT_TYPE:
         tile = dialog->row * 26 + 0xb9;
         pixels = (char *)G2S_GetBG2CharPtr() + (tile << 6);
         MIi_CpuClearFast(0, pixels, (18 - dialog->row) * 0x680);
         row = dialog->row;
-        map = (char *)G2S_GetBG2ScrPtr() + ((row + 4) << 6);
+        map = (u16 *)G2S_GetBG2ScrPtr() + ((row + 4) << 5);
         MIi_CpuClearFast(0, map, (18 - row) << 6);
         sprintf(text, gOv002_TypeChoiceFormat, Card_GetTypeName(index + 1));
         Text_InitArea(&gTextState, 26, 2);
         Text_Draw8bppWithPalette(&gTextState, text, pixels, 104 - Text_GetWidth(text, 12) / 2, 2, 12);
-        Text_WriteMap(&gTextState, (u16 *)(map + 6), tile, 0);
+        Text_WriteMap(&gTextState, map + 3, tile, 0);
         break;
     case PROMPT_ATTRIBUTE:
         tile = dialog->row * 26 + 0x49;
         pixels = (char *)G2S_GetBG2CharPtr() + (tile << 6);
         MIi_CpuClearFast(0, pixels, (18 - dialog->row) * 0x680);
         row = dialog->row;
-        map = (char *)G2S_GetBG2ScrPtr() + ((row + 2) << 6);
+        map = (u16 *)G2S_GetBG2ScrPtr() + ((row + 2) << 5);
         MIi_CpuClearFast(0, map, (18 - row) << 6);
         colourOrMessage = 4 - Ov002_IsDialogChoiceEnabled(dialog, index) * 3;
         sprintf(text, gOv002_AttributeChoiceTextFormat, colourOrMessage, Card_GetAttributeName(index + 1));
         Text_InitArea(&gTextState, 26, 2);
         Text_Draw8bppWithPalette(&gTextState, text, pixels, 104 - Text_GetWidth(text, 12) / 2, 2, 12);
-        Text_WriteMap(&gTextState, (u16 *)(map + 6), tile, 0);
+        Text_WriteMap(&gTextState, map + 3, tile, 0);
         break;
     case PROMPT_NUMBER:
         tile = dialog->row * 26 + 1;
         pixels = (char *)G2S_GetBG2CharPtr() + (tile << 6);
         MIi_CpuClearFast(0, pixels, (18 - dialog->row) * 0x680);
         row = dialog->row;
-        map = (char *)G2S_GetBG2ScrPtr() + (row << 6);
+        map = (u16 *)G2S_GetBG2ScrPtr() + (row << 5);
         MIi_CpuClearFast(0, map, (18 - row) << 6);
         text[0] = '@';
         text[1] = '1';
         sprintf(text + 2, DialogText_Get((u16)dialog->bits), index);
         Text_InitArea(&gTextState, 26, 2);
         Text_DrawMixed8bppWithPalette(&gTextState, text, pixels, 0, 2, 12);
-        Text_WriteMap(&gTextState, (u16 *)(map + 0x18), tile, 0);
+        Text_WriteMap(&gTextState, map + 12, tile, 0);
         break;
     case PROMPT_OPTIONS:
         tile = dialog->row * 26 + 1;
         pixels = (char *)G2S_GetBG2CharPtr() + (tile << 6);
         MIi_CpuClearFast(0, pixels, (18 - dialog->row) * 0x680);
         row = dialog->row;
-        map = (char *)G2S_GetBG2ScrPtr() + (row << 6);
+        map = (u16 *)G2S_GetBG2ScrPtr() + (row << 5);
         MIi_CpuClearFast(0, map, (18 - row) << 6);
         colourOrMessage = Ov002_GetVisibleListCardId(index);
         if (colourOrMessage == 0) {
@@ -112,7 +112,7 @@ void Ov002_DrawDialogChoice(Ov002Dialog *dialog, int index) {
         }
         Text_InitArea(&gTextState, 24, 18);
         Text_Draw8bppWithPalette(&gTextState, text, pixels, 0, 5, 12);
-        Text_WriteMap(&gTextState, (u16 *)(map + 0x88), tile, 0);
+        Text_WriteMap(&gTextState, map + 68, tile, 0);
         break;
     default:
         if (dialog->mode < 0) {

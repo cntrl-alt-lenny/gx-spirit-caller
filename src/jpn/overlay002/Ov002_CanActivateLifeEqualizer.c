@@ -1,9 +1,11 @@
-/* Ov002_CanActivateLifeEqualizer: 1 iff the two row scalars (cf08c+0 / +2152) differ by at
- * least 8000 in either direction. */
-#include "ov002_core.h"
+#include "../game/ov002_field.h"
+
 int Ov002_CanActivateLifeEqualizer(void) {
-    int b = *(int *)(gOv002_Duel + 2152);
-    int a = *(int *)gOv002_Duel;
-    if (a - b >= 8000) return 1;
-    return b - a >= 8000;
+    int secondLife = DUEL.players[1].lifePoints;
+    int firstLife = DUEL.players[0].lifePoints;
+
+    if (firstLife - secondLife >= 8000) {
+        return 1;
+    }
+    return secondLife - firstLife >= 8000;
 }

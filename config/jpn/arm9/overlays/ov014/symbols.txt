@@ -65,7 +65,7 @@ gOv014_PathFaceNcer kind:data(any) addr:0x021b4db4
 gOv014_PathFaceNanr kind:data(any) addr:0x021b4dd4
 gOv014_PathFaceNcgr kind:data(any) addr:0x021b4df4
 gOv014_PathFaceNclr kind:data(any) addr:0x021b4e14
-data_ov014_021b4e20 kind:data(any) addr:0x021b4e20 ambiguous
+gOv014_PathFaceNclr_Rest kind:data(any) addr:0x021b4e20 ambiguous
 gOv014_PathWearNcer kind:data(any) addr:0x021b4e34
 gOv014_PathWearNanr kind:data(any) addr:0x021b4e54
 gOv014_PathWearNcgr kind:data(any) addr:0x021b4e74

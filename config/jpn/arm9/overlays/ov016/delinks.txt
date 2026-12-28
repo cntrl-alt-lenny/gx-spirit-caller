@@ -246,7 +246,7 @@ src/jpn/overlay016/Ov016_LoadSpirit.c:
 
 src/jpn/overlay016/data/data_ov016_021b92f4.c:
     complete
-    .data start:0x021b92f4 end:0x021b92f8
+    .data start:0x021b92f4 end:0x021b9578
 
 src/jpn/overlay016/gOv016_SceneState.c:
     complete
@@ -291,3 +291,99 @@ src/jpn/overlay016/sinit_ov016_021b8d94.c:
 src/jpn/overlay016/sinit_ov016_021b8dc0.c:
     complete
     .init start:0x021b8dc0 end:0x021b8dec
+
+src/jpn/overlay016/data/gOv016_EnSitaFiles.c:
+    complete
+    .rodata start:0x021b8c7c end:0x021b8c8c
+
+src/jpn/overlay016/gOv016_CursorColours.c:
+    complete
+    .rodata start:0x021b8c8c end:0x021b8c98
+
+src/jpn/overlay016/data/gOv016_FcSitaFiles.c:
+    complete
+    .rodata start:0x021b8c98 end:0x021b8ca8
+
+src/jpn/overlay016/data/gOv016_FcUeFiles.c:
+    complete
+    .rodata start:0x021b8ca8 end:0x021b8cb8
+
+src/jpn/overlay016/data/gOv016_PdaSpriteFiles.c:
+    complete
+    .rodata start:0x021b8cb8 end:0x021b8cc8
+
+src/jpn/overlay016/gOv016_ScrollBarAreas.c:
+    complete
+    .rodata start:0x021b8cc8 end:0x021b8cf0
+
+src/jpn/overlay016/gOv016_FloatOffsets.c:
+    complete
+    .rodata start:0x021b8cf0 end:0x021b8d10
+
+src/jpn/overlay016/gOv016_FriendMenuSteps.c:
+    complete
+    .data start:0x021b8e20 end:0x021b8e30
+
+src/jpn/overlay016/data/gOv016_PathEnSitaNcgr.c:
+    complete
+    .data start:0x021b8e30 end:0x021b8ea0
+
+src/jpn/overlay016/data/gOv016_PathTomodatiUeBg.c:
+    complete
+    .data start:0x021b8ec0 end:0x021b8f04
+
+src/jpn/overlay016/data/gOv016_PathEnDescback.c:
+    complete
+    .data start:0x021b8f04 end:0x021b8f44
+
+src/jpn/overlay016/data/gOv016_PathFcUeNanr.c:
+    complete
+    .data start:0x021b8f44 end:0x021b9024
+
+src/jpn/overlay016/data/gOv016_CodeButtons.c:
+    complete
+    .data start:0x021b9024 end:0x021b9038
+
+src/jpn/overlay016/data/gOv016_RightButton.c:
+    complete
+    .data start:0x021b9038 end:0x021b904c
+
+src/jpn/overlay016/gOv016_EraseAllButton.c:
+    complete
+    .data start:0x021b904c end:0x021b90bc
+
+src/jpn/overlay016/data/gOv016_PathBgMycode.c:
+    complete
+    .data start:0x021b90bc end:0x021b911c
+
+src/jpn/overlay016/data/gOv016_PathCursor.c:
+    complete
+    .data start:0x021b911c end:0x021b9154
+
+src/jpn/overlay016/data/gOv016_FriendCodeFormat.c:
+    complete
+    .data start:0x021b9154 end:0x021b91a4
+
+src/jpn/overlay016/data/gOv016_PathPdaObjNclr.c:
+    complete
+    .data start:0x021b91a4 end:0x021b9214
+
+src/jpn/overlay016/data/gOv016_RosterBackButton.c:
+    complete
+    .data start:0x021b9214 end:0x021b923c
+
+src/jpn/overlay016/data/gOv016_CountFormat.c:
+    complete
+    .data start:0x021b923c end:0x021b928c
+
+src/jpn/overlay016/data/gOv016_PathTomodatiBar.c:
+    complete
+    .data start:0x021b928c end:0x021b92ac
+
+src/jpn/overlay016/data/ov016_characterPaths.c:
+    complete
+    .data start:0x021b92bc end:0x021b92f4
+
+src/jpn/overlay016/data/gOv016_PathBustupNcer.c:
+    complete
+    .data start:0x021b9578 end:0x021b95e0

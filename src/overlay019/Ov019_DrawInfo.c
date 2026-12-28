@@ -3,10 +3,6 @@
 #define MOST_STARS 5
 #define TEXT_AREA_WIDTH 144
 
-typedef struct {
-    char *texts[MOST_STARS + 1];
-} Strengths;
-
 /* Draws the name of the duelist, the name of their deck and its strength in stars. A long
  * name begins further to the left; a deck with a name that is too long shows text 0 instead. */
 void Ov019_DrawInfo(DuelistInfo *info) {
@@ -56,7 +52,7 @@ void Ov019_DrawInfo(DuelistInfo *info) {
     tiles = G2_GetBG1CharPtr();
     Text_DrawWithOutline(&gTextState, text, tiles + INFO_DECK_TILE * TILE_SIZE, x + 6, 1, 12);
     {
-        Strengths strengths = *(Strengths *)gOv019_Strengths;
+        Strengths strengths = gOv019_Strengths;
         int stars = Deck_LevelToStars(Deck_GetLevel(deck));
 
         if (stars > MOST_STARS) {

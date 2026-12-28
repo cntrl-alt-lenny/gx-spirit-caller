@@ -10,8 +10,8 @@ extern unsigned char gDwcMatchKeys_IsText[]; /* isText */
 extern unsigned char data_0219dcb6[]; /* unk2 */
 extern unsigned char gDwcMatchKeys_Name[]; /* name */
 extern unsigned char gDwcMatchKeys_Value[]; /* value */
-extern void Dwc_FreeMemory(int kind, void *memory, int size);
-extern void *Dwc_AllocateMemory(int kind, int size);
+extern void Dwc_FreeMemory(int allocationKind, void *memory, int size);
+extern void *Dwc_AllocateMemory(int allocationKind, int size);
 extern int DwcMatch_FindFreeKeyId(void);
 extern void GsReport_RegisterKeyName(int id, int name);
 extern int Runtime_GetStringLength(const char *text); /* strlen */

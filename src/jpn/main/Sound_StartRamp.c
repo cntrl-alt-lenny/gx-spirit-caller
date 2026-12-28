@@ -55,7 +55,7 @@
 
 extern int Div(int num, int denom);
 
-#include "game/sound_ramp.h"
+#include "../game/sound_ramp.h"
 
 void Sound_StartRamp(SoundRamp *obj, int target, int frames) {
     int target_q24_8 = target << 8;

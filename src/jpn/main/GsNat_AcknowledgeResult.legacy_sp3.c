@@ -1,3 +1,5 @@
+#include "../game/network_text.h"
+
 #include "runtime/intrinsics.h"
 #include "../game/datagrams.h"
 
@@ -5,7 +7,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct { u8 header[6]; u8 type, command; u32 id; u8 kind, value; } Packet;
-extern u8 gGsNatPacketMarker[6];
 void GsNat_AcknowledgeResult(GsNatNegotiation *negotiation, SocketAddress *from) {
     u8 buffer[28];
     __memcpy(((Packet *)buffer)->header, gGsNatPacketMarker, 6);

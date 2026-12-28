@@ -4,6 +4,7 @@
  * joint. A bit set in the render state says that the combined scale of that joint is 1; then
  * nothing is stored for it. */
 #include <nitro/mi.h>
+#include "../game/library_objects.h"
 
 typedef unsigned int u32;
 typedef unsigned char u8;
@@ -39,7 +40,9 @@ static inline fx32 mulFx(fx32 a, fx32 b) {
     return (fx32)(((s64)a * b) >> 12);
 }
 
-void NNSi_G3dGetJointScaleSi3d(Result *result, const fx32 *s, const u8 *command, u32 flags) {
+void NNSi_G3dGetJointScaleSi3d(G3dJointResult *joint, const void *data, u8 *command, int flags) {
+    Result *result = (Result *)joint;
+    const fx32 *s = data;
     u32 cur = command[1];
     u32 parent = command[2];
 

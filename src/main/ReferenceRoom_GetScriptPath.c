@@ -1,3 +1,5 @@
+#include "game/data_strings.h"
+
 #include <nitro/os_format.h>
 
 typedef unsigned long long u64;
@@ -11,8 +13,6 @@ struct Rng {
 };
 extern struct Table gReferenceRoomScriptNames;
 extern struct Rng gRandom;
-extern const char gKabayamaScriptPathFormat[];
-extern const char gReferenceRoomScriptFormat[];
 
 void ReferenceRoom_GetScriptPath(int script, char *path) {
     struct Table table = gReferenceRoomScriptNames;

@@ -1,6 +1,6 @@
 #include "../game/ov002_turn.h"
 
-extern int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int limit, int self,
+extern int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int minFlipKind, int sourceId,
         int other);
 
 void Ov002_ChangeSelectedBattlePosition(int action) {

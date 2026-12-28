@@ -1,20 +1,11 @@
-typedef struct {
-    int id;
-    int v[3];
-} Item;
+#include "game/script_state.h"
 
-typedef struct {
-    char pad0[0x48];
-    Item items[256];
-} Block;
+int Script_FreeMotionSlot(int slot) {
+    ScriptShared *shared = &gScriptShared;
 
-extern Block gScriptShared;
-
-int Script_FreeMotionSlot(int index) {
-    Block *block = &gScriptShared;
-    if (gScriptShared.items[index].id < 0) {
+    if (gScriptShared.items[slot].id < 0) {
         return 0;
     }
-    block->items[index].id = -1;
+    shared->items[slot].id = -1;
     return 1;
 }

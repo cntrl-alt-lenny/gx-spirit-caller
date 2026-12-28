@@ -1,23 +1,24 @@
 #include "ov004_wifi.h"
+#include "ov004_setup_tables.h"
 
-typedef struct {
-    u8 index[14];
-} IndexTable;
-
-extern const IndexTable gOv004_SlotSettingsItemCursors;
-extern const UiRect gOv004_SlotSettingsCursorRects[];
-extern const UiRectColumn gOv004_SlotSettingsCursorTop[];
-extern const UiRectColumn gOv004_SlotSettingsCursorRight[];
+const UiRect gOv004_SlotSettingsCursorRects[] = {
+    { 200, 49, 224, 77 },
+    { 188, 49, 224, 77 },
+    { 139, 49, 175, 77 },
+    { 130, 24, 238, 44 },
+    { 130, 169, 238, 189 },
+    { 2, 169, 110, 189 },
+};
 
 void Ov004_ShowSlotSettingsCursor(void) {
-    IndexTable table = gOv004_SlotSettingsItemCursors;
+    UiCursorIndices table = gOv004_SlotSettingsItemCursors.items;
     UiRect rect;
     int index = table.index[gOv004_SlotSettingsItem];
 
     if (index >= 3) {
         Ov004_ShowRowCursor(3, gOv004_SlotSettingsCursorRects[index].left,
-                            gOv004_SlotSettingsCursorRight[index][0],
-                            gOv004_SlotSettingsCursorTop[index][0]);
+                            gOv004_SlotSettingsCursorRects[index].right,
+                            gOv004_SlotSettingsCursorRects[index].top);
         return;
     }
     rect = gOv004_SlotSettingsCursorRects[index];

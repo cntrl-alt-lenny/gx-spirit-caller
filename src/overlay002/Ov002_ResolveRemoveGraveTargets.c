@@ -1,6 +1,6 @@
 #include "game/ov002_effect_steps.h"
 
-extern unsigned int Ov002_FindCard(unsigned int copy);
+extern u32 Ov002_FindCard(u32 copy);
 extern void *Ov002_GetCardWord(int player, int area, int index);
 extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
 extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player, void *card, int opposing);
@@ -12,7 +12,7 @@ extern void Ov002_EndEventGroup(void);
 int Ov002_ResolveRemoveGraveTargets(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     int count, i;
 
-    count = effect->unk7;
+    count = effect->choiceCount;
     if (count != 0) {
         for (i = count - 1; i >= 0; i--) {
             int location, area, player;
@@ -27,7 +27,7 @@ int Ov002_ResolveRemoveGraveTargets(Ov002Effect *effect, Ov002Effect *unusedPrev
             }
         }
         Ov002_BeginEventGroup();
-        count = effect->unk7;
+        count = effect->choiceCount;
         for (i = count - 1; i >= 0; i--) {
             int location, area, player;
 

@@ -1,6 +1,5 @@
 #include "../game/ov002_effect_steps.h"
 
-extern char gOv002_DuelRequestAndReply[];
 extern void Ov002_RequestCoinToss(int player, int slot, int count, int prediction);
 extern int Ov002_TryDestroyFirstTarget(Ov002Effect *effect);
 
@@ -24,8 +23,8 @@ int Ov002_ResolveDestroyOnTwoOfThreeHeads(Ov002Effect *effect) {
     Ov002_RequestCoinToss(effect->player, effect->slot, 3, 1);
     return 0x7f;
 tossed:
-    /* DUEL.replyValues[1] */
-    if (*(u16 *)(gOv002_DuelRequestAndReply + 0xb2) >= 2) {
+
+    if (DUEL.replyValues[1] >= 2) {
         Ov002_TryDestroyFirstTarget(effect);
     }
     return 0;

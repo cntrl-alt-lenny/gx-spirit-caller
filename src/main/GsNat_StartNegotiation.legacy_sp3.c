@@ -2,7 +2,7 @@
 
 extern int gGsServiceStatus;
 extern GsNatNegotiation *GsNat_AddNegotiation(void);
-extern int Gs_OpenSocket(int domain, int type, int proto);
+extern int Gs_OpenSocket(int family, int type, int protocol);
 extern void GsNat_RemoveNegotiation(void *key);
 extern void GsNat_SendInitialPackets(GsNatNegotiation *negotiation);
 

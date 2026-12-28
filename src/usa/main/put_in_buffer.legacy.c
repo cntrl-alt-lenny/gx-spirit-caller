@@ -1,3 +1,5 @@
+#include "../game/data_strings.h"
+
 #include "../game/cps.h"
 
 #define LLC_SNAP_SIZE 8
@@ -12,7 +14,6 @@ extern u8 *gCPS_ReceiveBuffer;
 extern volatile u32 gCpsReceiveBufferSize;
 extern volatile u32 gCpsReceiveWriteOffset;
 extern volatile u32 gCpsReceiveReadOffset;
-extern u8 gLlcSnapIpHeader[];
 
 /* Stores a frame in the receive ring: its length, the destination and source MAC addresses, then
  * `packet` from its type field on and `data`. Drops it when it is no IP or ARP packet or when the

@@ -1,7 +1,7 @@
 #include "ov004_wifi.h"
 
 void Ov004_PlaceButtonBar(int top) {
-    u8 count = gOv004_BarButtonCounts[gOv004_ButtonBar->layout];
+    u8 count = gOv004_BarButtonCounts.values[gOv004_ButtonBar->layout];
     int y = top + gOv004_BarButtonCorners[0].y - gOv004_BarCorner.y;
     int i;
 

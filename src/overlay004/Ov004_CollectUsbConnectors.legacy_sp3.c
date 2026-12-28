@@ -1,8 +1,6 @@
 #include "ov004_wifi.h"
 #include <nitro/os_cache.h>
 
-extern const u8 gOv004_NoUsbConnectorMac[];
-extern const u8 gOv004_UsbConnectorName[];
 
 void Ov004_CollectUsbConnectors(ScanResults *results) {
     ScannedNetwork *desc;
@@ -13,7 +11,7 @@ void Ov004_CollectUsbConnectors(ScanResults *results) {
     for (i = 0; i < results->networkCount; i++) {
         desc = results->networks[i];
         DC_InvalidateRange(desc, sizeof(ScannedNetwork));
-        if (memcmp(desc->networkName, gOv004_UsbConnectorName, 8) != 0) {
+        if (memcmp(desc->networkName, gOv004_UsbConnectorName.values, 8) != 0) {
             continue;
         }
 
@@ -36,7 +34,7 @@ void Ov004_CollectUsbConnectors(ScanResults *results) {
                 continue;
             }
             for (j = 0; j < 16; j++) {
-                if (memcmp(ctx->aps[j].mac, gOv004_NoUsbConnectorMac, 6) == 0) {
+                if (memcmp(ctx->aps[j].mac, gOv004_NoUsbConnectorMac.values, 6) == 0) {
                     func_02094688(desc->address, ctx->aps[j].mac, 6);
                     gOv004_UsbSearch->aps[j].registered = (desc->networkName[9] & 1) ? 1 : 0;
                     break;

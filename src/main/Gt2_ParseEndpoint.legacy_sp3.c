@@ -1,3 +1,7 @@
+#include "game/character_tables.h"
+
+#include "game/network_text.h"
+
 #include <runtime/string.h>
 #include <runtime/string_size.h>
 
@@ -12,9 +16,7 @@ extern int Gs_ParseIpv4Address(char *text);
 extern HostEntry *SOC_GetHostByName(char *name);
 extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern int atol(const char *text);
-extern char gGt2HostNameLengthAssertText[];
 extern char gGt2UtilityFileName[];
-extern unsigned short gCharClasses[];
 
 int Gt2_ParseEndpoint(char *name, int *addr_out, unsigned short *port_out) {
     char buf[256];

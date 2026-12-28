@@ -1,20 +1,20 @@
 #include "../game/ov003_core.h"
 
 extern const StrengthTexts data_ov003_021cefa0;
-extern char data_ov003_021cf0c8[];
-extern char data_ov003_021cf0e4[];
-extern char data_ov003_021cf100[];
-extern char data_ov003_021cf120[];
-extern char data_ov003_021cf13c[];
-extern char data_ov003_021cf158[];
-extern char data_ov003_021cf174[];
-extern char data_ov003_021cf188[];
-extern char data_ov003_021cf19c[];
-extern char data_ov003_021cf1b0[];
-extern char data_ov003_021cf1c8[];
-extern char data_ov003_021cf1e4[];
-extern char data_ov003_021cf1f8[];
-extern char data_ov003_021cf214[];
+extern char gOv003_PathJankenUeBg[];
+extern char gOv003_PathNameBar[];
+extern char gOv003_PathTuyosaBar[];
+extern char gOv003_PathChrfade[];
+extern char gOv003_PathJankenSitaBg[];
+extern char gOv003_PathNameBarBlue[];
+extern char gOv003_PathCoinObj[];
+extern char gOv003_PathCoinCursor[];
+extern char gOv003_PathCoinKati[];
+extern char gOv003_PathSenkouBar[];
+extern char gOv003_PathSenkouBarCursor[];
+extern char gOv003_PathTimeObj[];
+extern char gOv003_PathWfIcons[];
+extern char gOv003_PathWlIcons[];
 
 #define TEXT_BUFFER 32
 
@@ -162,7 +162,7 @@ extern char data_ov003_021cf214[];
     } else { \
         Task_Invoke(load.file); \
         GraphicsLoad_Init(&load); \
-        load.file = File_Load(data_ov003_021cf100, 4, 0); \
+        load.file = File_Load(gOv003_PathTuyosaBar, 4, 0); \
         load.layer = bgLayer; \
         load.tileOffset = 0xe80; \
         load.useExtendedPalette = 1; \
@@ -186,7 +186,7 @@ extern char data_ov003_021cf214[];
 /* The blinds: the screen is black at first. */
 #define LOAD_BLINDS(bgLayer, screen) \
     GraphicsLoad_Init(&load); \
-    load.file = File_Load(data_ov003_021cf120, 4, 0); \
+    load.file = File_Load(gOv003_PathChrfade, 4, 0); \
     load.layer = bgLayer; \
     load.tileOffset = 0x40; \
     load.paletteOffset = 0x40; \
@@ -247,10 +247,10 @@ int Ov003_LoadGraphics(Janken *janken) {
     MIi_CpuCopyFast(gTextPalette, BG_PALETTE(0), PALETTE_SIZE);
     Palette_MakeGradient(palette, 0x3ff, 0);
     MIi_CpuCopyFast(palette, BG_PALETTE(1), PALETTE_SIZE);
-    LOAD_BACKGROUND(data_ov003_021cf0c8, LAYER_BG3)
+    LOAD_BACKGROUND(gOv003_PathJankenUeBg, LAYER_BG3)
     {
         index = gSharedState.player ^ 1;
-        LOAD_BARS(LAYER_BG2, data_ov003_021cf0e4)
+        LOAD_BARS(LAYER_BG2, gOv003_PathNameBar)
         x = 2;
         DRAW_LABEL(G2_GetBG1ScrPtr(), G2_GetBG1CharPtr(), NAME_Y, TEXT_NAME, 0xd4)
         DRAW_LABEL(G2_GetBG1ScrPtr(), G2_GetBG1CharPtr(), DECK_Y, TEXT_DECK, 0xe0)
@@ -279,10 +279,10 @@ int Ov003_LoadGraphics(Janken *janken) {
     Palette_MakeGradient(palette, 0x3ff, 0);
     MIi_CpuCopyFast(palette, DB_BG_PALETTE(1), PALETTE_SIZE);
     Text_SetLanguage(gSave.language);
-    LOAD_BACKGROUND(data_ov003_021cf13c, LAYER_DB_BG3)
+    LOAD_BACKGROUND(gOv003_PathJankenSitaBg, LAYER_DB_BG3)
     {
         index = gSharedState.player;
-        LOAD_BARS(LAYER_DB_BG2, data_ov003_021cf158)
+        LOAD_BARS(LAYER_DB_BG2, gOv003_PathNameBarBlue)
         x = 2;
         DRAW_LABEL(G2S_GetBG1ScrPtr(), Vram_GetBankBaseE(), NAME_Y, TEXT_NAME, 0xd4)
         DRAW_LABEL(G2S_GetBG1ScrPtr(), Vram_GetBankBaseE(), DECK_Y, TEXT_DECK, 0xe0)
@@ -323,23 +323,23 @@ int Ov003_LoadGraphics(Janken *janken) {
             int engine = i > SIDE_PLAYER ? ENGINE_MAIN : ENGINE_SUB;
 
             Ov003_LoadFigure(janken, i);
-            LOAD_SPRITES(janken->coins[i].coin, data_ov003_021cf174, COIN_PICTURE, COIN_COLOURS,
+            LOAD_SPRITES(janken->coins[i].coin, gOv003_PathCoinObj, COIN_PICTURE, COIN_COLOURS,
                 engine, 0x20)
-            LOAD_SPRITES(janken->coins[i].cursor, data_ov003_021cf188, CURSOR_PICTURE,
+            LOAD_SPRITES(janken->coins[i].cursor, gOv003_PathCoinCursor, CURSOR_PICTURE,
                 CURSOR_COLOURS, engine, 0x40)
-            LOAD_SPRITES(janken->coins[i].shine, data_ov003_021cf19c, SHINE_PICTURE,
+            LOAD_SPRITES(janken->coins[i].shine, gOv003_PathCoinKati, SHINE_PICTURE,
                 SHINE_COLOURS, engine, 0x20)
-            LOAD_SPRITES(janken->orders[i].bar, data_ov003_021cf1b0, ORDER_BAR_PICTURE,
+            LOAD_SPRITES(janken->orders[i].bar, gOv003_PathSenkouBar, ORDER_BAR_PICTURE,
                 ORDER_BAR_COLOURS, engine, 0x40)
-            LOAD_SPRITES(janken->orders[i].cursor, data_ov003_021cf1c8,
+            LOAD_SPRITES(janken->orders[i].cursor, gOv003_PathSenkouBarCursor,
                 ORDER_CURSOR_PICTURE, ORDER_CURSOR_COLOURS, engine, 0x40)
         }
     }
-    LOAD_SPRITES(janken->clock, data_ov003_021cf1e4, CLOCK_PICTURE, CLOCK_COLOURS, ENGINE_SUB, 0x40)
+    LOAD_SPRITES(janken->clock, gOv003_PathTimeObj, CLOCK_PICTURE, CLOCK_COLOURS, ENGINE_SUB, 0x40)
 
     GraphicsLoad_Init(&load);
     load.file = File_Load(
-        Link_GetKind() == LINK_WIFI ? data_ov003_021cf1f8 : data_ov003_021cf214, 4, 0);
+        Link_GetKind() == LINK_WIFI ? gOv003_PathWfIcons : gOv003_PathWlIcons, 4, 0);
     load.layer = LAYER_OBJ;
     load.map = 0;
     load.useExtendedPalette = 1;

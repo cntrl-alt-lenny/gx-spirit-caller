@@ -1,8 +1,6 @@
 #include "game/wifi_session.h"
 
-/* Given to the friend library with func_02032a18: hands its first two values on to the game's
- * callback at 0xef4, if one is set.
- * It is kept as DwcFriendsWork.unk54. */
+/* Forward the two values from the friend library if the session has a callback. */
 void func_02032c14(int a, int b, void *session, int unused) {
     void (*callback)(int, int) = ((WifiSession *)session)->unkEf4;
 

@@ -135,7 +135,7 @@ typedef struct {
     u32 selectedArea;               /* 0x1d74: under 11 a slot; 11 hand, 12 extra, 13 deck, 14 grave, 15 removed */
     int selectedIndex;              /* 0x1d78: place in the area; slot = selectedArea + selectedIndex */
     int actionSlot;                 /* 0x1d7c: slot that the picked card goes to */
-    int unk1d80;
+    union { int unk1d80, actionBlockReason; };
     int selectionFilter;            /* 0x1d84: function that says whether a card may be picked */
     int commandState;               /* 0x1d88: state of the running command */
     int requestRemote;              /* 0x1d8c: 2: ask the other console, 1: asked, or answering its request */

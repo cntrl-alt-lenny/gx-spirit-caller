@@ -14,10 +14,10 @@ int Save_EraseFriends(void) {
             u32 status;
 
             Cartridge_LockBackup((u16)lock);
-            if ((gSaveState.error |= !CARDi_RequestStreamCommand(0,
+            if ((SAVE_STATE.error |= !CARDi_RequestStreamCommand(0,
                 (unsigned int)(char *)&status, 4, 0, 0, 0, 6, 1, 0)) == 0) {
                 status = 0;
-                gSaveState.error |= !CARDi_RequestStreamCommand((unsigned int)&status,
+                SAVE_STATE.error |= !CARDi_RequestStreamCommand((unsigned int)&status,
                     FRIEND_ADDRESS, 4, 0, 0, 0, 7, 10, 2);
             }
             Cartridge_UnlockBackup(lock & 0xffff);
@@ -27,5 +27,5 @@ int Save_EraseFriends(void) {
     if (Save_HasError()) {
         ErrorScreen_HaltOnWrite();
     }
-    return gSaveState.error == 0;
+    return SAVE_STATE.error == 0;
 }

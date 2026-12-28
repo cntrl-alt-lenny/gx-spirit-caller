@@ -1,6 +1,6 @@
 #include "../game/ov002_chain.h"
 
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CanSpecialSummon(int player);
 extern int Ov002_SendSlotsToGrave(Ov002Effect *effect, int mask);
 extern int Ov002_GetFittingSlotsInCurrentMode(Ov002Effect *effect);
 extern int Ov002_ResolveSummonNamedListChoice(Ov002Effect *effect, Ov002Effect *previous);

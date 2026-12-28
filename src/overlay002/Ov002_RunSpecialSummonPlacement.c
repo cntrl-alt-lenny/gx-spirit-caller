@@ -6,14 +6,15 @@ extern int Card_IsToken(int id);
 extern void Ov002_AskForCardPosition(int text, unsigned int copy, unsigned int faceUp);
 extern unsigned int Ov002_FindCard(unsigned int copy);
 extern int Ov002_IsSlotFaceUpWithoutFlags1Or2(int player, int slot);
-extern int Ov002_GetSlotAttack(int a, int b);
-extern int Ov002_GetSlotBaseAttack(int a, int b);
+extern int Ov002_GetSlotAttack(int player, int slot);
+extern int Ov002_GetSlotBaseAttack(int player, int slot);
 extern int Ov002_LacksPlayerEffect1A1B(int arg);
 extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
+        int kindAndParameter,
         unsigned short value);
 extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
-extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 extern int Ov002_UpdateDisabledSlotEffects(void);
 extern void Ov002_RequestTyrantDragonTribute(int player, u16 excludedLocation, int type, int count);

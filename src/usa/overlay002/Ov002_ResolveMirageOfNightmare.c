@@ -7,7 +7,8 @@ struct Self {
 };
 
 extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
+        int kindAndParameter,
         unsigned short value);
 extern int Ov002_DrawCards(int player, int count);
 extern void Ov002_RequestRandomDiscard(int player, int opposingEffect, int count);

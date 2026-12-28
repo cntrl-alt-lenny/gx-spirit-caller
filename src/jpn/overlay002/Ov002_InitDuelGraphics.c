@@ -8,8 +8,9 @@ extern void G2x_SetPlaneBrightness(volatile u16 *, int, int);
 extern void Screen_Reset(void);
 extern int GX_DisableBankForLCDC(void);
 extern void Layer_SetSpriteMapping(int layer, int mapping);
-extern int NNS_G2dGetNewOamManagerInstance(void *, u16 first, u16 count, u16 first2, u16 count2,
-        int index);
+extern int NNS_G2dGetNewOamManagerInstance(void *manager, u16 first, u16 count, u16 firstMatrix,
+        u16 matrixCount,
+        int engine);
 extern void Text_LoadHalfWidthFonts(int mask);
 extern void Text_SetLanguage(int language);
 struct CardFiles;
@@ -22,7 +23,8 @@ extern int ScriptPlayer_Init(void);
 extern int ScriptPlayer_SetOption(int option, int value);
 extern int ScriptPlayer_SetObjectLimit(int type, int count);
 extern void Object3d_Init(int count);
-extern int TextureVram_Init(u16 textureBanks, u16 paletteBanks, u32 size, u32 source, u32 arg);
+extern int TextureVram_Init(u16 textureBanks, u16 paletteBanks, u32 compressedEnd,
+        u32 compressedStart, u32 paletteStart);
 extern void VBlank_SetCallback(void (*callback)(void));
 extern void Card_ClearNewMarks(void);
 extern void Ov002_ApplyDuelTransformsOnVBlank(void);

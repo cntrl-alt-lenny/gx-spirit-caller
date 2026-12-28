@@ -1,7 +1,8 @@
+#include "game/card_tables.h"
+
 /* Build the main and side decks from owned cards. Fusion cards have a separate draw. */
 #include "game/deck_cards.h"
 
-extern int gCardTableLength;
 extern void *Task_PostLocked(int size, int alignment, int group);
 extern void Task_InvokeLocked(void *block);
 extern unsigned int Save_IsGameCleared(void);
@@ -18,7 +19,8 @@ extern void Runtime_SetRandomSeed(u32 seed);
 
 void Deck_MakeRandom(DeckCards *deck, u32 seed) {
     int slot, k;
-    int total = gCardTableLength;
+    /* The count is unsigned for allocation, but the loop uses a signed comparison. */
+    unsigned int total = gCardTableLength;
     int lowLevel = 0, nonMonsters = 0, highPicked = 0, nonMonstersPicked = 0, monsterPicked = 0,
         poolSize = 0;
     int *pool = Task_PostLocked(total * 4, 4, 0);
@@ -31,7 +33,7 @@ void Deck_MakeRandom(DeckCards *deck, u32 seed) {
     deck->count = 0;
     deck->fusionCount = 0;
     deck->sideCount = 0;
-    for (i = 1; i < total; i++) {
+    for (i = 1; i < (int)total; i++) {
         card = Card_GetId(i);
         if (Card_IsToken(card)) {
             continue;

@@ -21,7 +21,7 @@ extern int Ov002_HandleSliderTouch(Ov002Slider *slider);
  * the stylus is held beside the cards, to scroll them; it is negative on the left. */
 void Ov002_HandleCardListTouch(Ov002Dialog *dialog) {
     int x, y;
-    int n, i, index;
+    int visibleCount, i, index;
 
     Touch_GetPoint(&x, &y);
     y -= Ov002_GetDialogTop(dialog);
@@ -33,7 +33,7 @@ void Ov002_HandleCardListTouch(Ov002Dialog *dialog) {
         }
         return;
     }
-    n = Ov002_GetCardListCount() > DIALOG_VISIBLE_CARDS ? DIALOG_VISIBLE_CARDS :
+    visibleCount = Ov002_GetCardListCount() > DIALOG_VISIBLE_CARDS ? DIALOG_VISIBLE_CARDS :
             Ov002_GetCardListCount();
     if (y >= 24 && y < 40 && x >= 36 && x < 36 + SORT_COUNT * 24) {
         index = (x - 36) / 24;
@@ -57,7 +57,7 @@ void Ov002_HandleCardListTouch(Ov002Dialog *dialog) {
             }
             return;
         }
-        if (x < Ov002_GetDialogChoicePosition(dialog, n - 1).x + 16) {
+        if (x < Ov002_GetDialogChoicePosition(dialog, visibleCount - 1).x + 16) {
             if ((x - (first.x - 20)) % 32 < 8) {
                 dialog->invalid = 1;
             } else {
@@ -67,14 +67,14 @@ void Ov002_HandleCardListTouch(Ov002Dialog *dialog) {
                     Sound_PlayEffect(SOUND_CURSOR, -1, 0, 3);
                     dialog->cursor = 0;
                 } else if (Touch_IsPressedTwice()) {
-                    n = Ov002_GetListSelectionLimit();
-                    if (n > 1 || dialog->mode == -0x48) {
+                    int limit = Ov002_GetListSelectionLimit();
+                    if (limit > 1 || dialog->mode == -0x48) {
                         if (dialog->buttons[1].active) {
                             Ov002_PressDialogButton(&dialog->buttons[1]);
                         } else if (dialog->buttons[2].active) {
                             Ov002_PressDialogButton(&dialog->buttons[2]);
                         }
-                    } else if (n) {
+                    } else if (limit) {
                         Ov002_PressDialogButton(&dialog->buttons[0]);
                     }
                 }

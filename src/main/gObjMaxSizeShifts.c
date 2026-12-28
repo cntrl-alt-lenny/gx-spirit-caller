@@ -1,6 +1,8 @@
+#include "game/display_tables.h"
+
 /* gObjMaxSizeShifts -- [hl][wl][2] lookup table (32 bytes, 4-aligned).
  *
- * 3 independent consumers (G2d_ArrangeSpriteTiles.s, NNS_G2dCharCanvasInitForOBJ1D.s,
+ * 3 independent consumers (G2d_ArrangeSpriteTiles.s, NNS_G2dCharCanvasInitForOBJ1D,
  * GetCharIndex1D.s) all compute base + hl*8 + wl*2 (two separate ldrb
  * loads, never ldrh -- byte order is load-bearing, keep as
  * unsigned char[2] not unsigned short), where hl/wl are each derived by

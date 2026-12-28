@@ -1,6 +1,6 @@
 #include "../game/ov006_core.h"
 
-extern const char gOv006_PathReadingIndex[], gOv006_PathReadings[];
+extern char gOv006_PathReadingIndex[], gOv006_PathReadings[];
 
 /* How the Japanese names are read, for the order of the kana. */
 int Ov006_LoadReadings(CardStore *store) {

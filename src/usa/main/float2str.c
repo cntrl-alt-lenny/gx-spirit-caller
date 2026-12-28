@@ -1,3 +1,5 @@
+#include "../game/character_tables.h"
+
 /* Formats a double as decimal text backwards from the end of a buffer (%e, %f and %g
  * conversions); returns the first character, or 0 when the precision or a tested length is over
  * PRINTF_CONVERSION_MAX. */
@@ -7,7 +9,6 @@
 
 #define CHAR_CLASS_UPPER 0x200
 
-extern const unsigned short gCharClasses[];
 extern char gNegativeInfinityUpper[], gMinusInfLowerText[], gUpperNegativeNanText[],
     gMinusNanLowerText[], gInfText[], gInfinityText[], gNanUpperString[], gNanStringLower[];
 extern void round_decimal(BaseTen *d, int n);

@@ -9,7 +9,7 @@ extern int Ov002_CanFlipSummon(int player, int slot);
 extern void Ov002_StartFlipSummon(int player, int slot);
 extern int Ov002_CountActiveCards(int id);
 extern int Ov002_GetSlotLevel(int player, int slot);
-extern int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int limit, int self,
+extern int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int minFlipKind, int sourceId,
         int other);
 
 /* Flip Summon or change the monster's position. Unless ignoreAttackScores is set, a slot with an

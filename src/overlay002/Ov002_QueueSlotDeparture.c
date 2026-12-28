@@ -3,8 +3,7 @@
 #include "game/ov002_extra_cards.h"
 
 enum { HEAVY_MECH_SUPPORT_PLATFORM = 0x1825, GOBLIN_OUT_OF_THE_FRYING_PAN = 0x19e1 };
-enum { ICON_RITUAL = 6 };
-
+enum { ICON_RITUAL = 6, SAMSARA = 0x19da };
 
 extern unsigned char gOv002_Duel_BattlePosition[];
 extern unsigned char gOv002_HandCounts[];
@@ -18,10 +17,11 @@ extern u16 Ov002_FindAttachedUnion(int player, int slot, int requireActive);
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern int Ov002_CountActiveCards(int id);
-extern int Ov002_IsUnaffectedBySpell(int player, int slot, int opposing);
-extern int Ov002_IsUnaffectedByTrap(int player, int slot, int opposing);
+extern int Ov002_IsUnaffectedBySpell(int player, int slot, int opposingEffect);
+extern int Ov002_IsUnaffectedByTrap(int player, int slot, int opposingEffect);
 extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self, int arg2, u32 flags);
+extern void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self, int causeId,
+        u32 flags);
 extern void Ov002_QueueDependentDepartures(Ov002Slot *self, int player, int slot, int flags);
 extern void Ov002_RecordEvent(int event, u32 details);
 
@@ -37,7 +37,7 @@ int Ov002_QueueSlotDeparture(int side, int slot, int kind, int flags, int cause)
     char *slots = (char *)&DUEL + row + 0x30;
     int opposing, check, destroyed, toGrave;
 
-    id = ((Ov002CardWord *)(slots + offset))->id;
+    id = ((Ov002Slot *)(slots + offset))->card.id;
     if (!(flags & 0x10000)) {
         if (Card_GetType(cause) == CARD_TYPE_SPELL) {
             if (Ov002_IsUnaffectedBySpell(side, slot, (flags & 1) > 0)) {
@@ -106,7 +106,7 @@ int Ov002_QueueSlotDeparture(int side, int slot, int kind, int flags, int cause)
                 kind = REMOVED;
                 toGrave = 0;
             }
-            if (Card_GetIcon(cause) == ICON_RITUAL && Ov002_CountActiveCards(0x19da)) {
+            if (Card_GetIcon(cause) == ICON_RITUAL && Ov002_CountActiveCards(SAMSARA)) {
                 kind = DECK;
                 toGrave = 0;
             }
@@ -153,7 +153,7 @@ int Ov002_QueueSlotDeparture(int side, int slot, int kind, int flags, int cause)
                         slot & 255, flags, event.copy);
             } else {
                 int owner = ((flags & 0x40000) > 0) ^
-                        ((Ov002CardWord *)(slots + offset))->player;
+                        ((Ov002Slot *)(slots + offset))->card.player;
                 int index = 0;
 
                 /* 1 puts the card after the last one of the pile, 0 before the first. */

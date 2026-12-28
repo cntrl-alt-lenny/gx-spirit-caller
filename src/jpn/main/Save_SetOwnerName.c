@@ -1,9 +1,12 @@
+#include "../game/save_words.h"
+#include "../game/story_tables.h"
+
+#include "../game/data_strings.h"
+
 /* Convert the console name to the selected language. An empty name uses the default. */
 #include <runtime/string.h>
 #include "../game/save_io.h"
 
-extern const char gDefaultOwnerNameJapanese[];
-extern const char gDefaultOwnerName[];
 extern char gSave_Name[];
 /* OS_GetOwnerInfo's record, as far as this file reads it: the nickname and its length. */
 struct OwnerInfo {
@@ -22,7 +25,7 @@ void Save_SetOwnerName(void) {
     int i;
 
     OS_GetOwnerInfo(&info);
-    if (gSaveState.data.language == LANGUAGE_JAPANESE) {
+    if (SAVE_STATE.data.language == LANGUAGE_JAPANESE) {
         for (i = 0; i < info.count; i++) {
             int code = info.text[i];
 
@@ -327,14 +330,14 @@ void Save_SetOwnerName(void) {
     }
     *dst = 0;
     if (out[0] == 0) {
-        if (gSaveState.data.language == LANGUAGE_JAPANESE) {
+        if (SAVE_STATE.data.language == LANGUAGE_JAPANESE) {
             __memcpy(gSave_Name, gDefaultOwnerNameJapanese, 3);
         } else {
             __memcpy(gSave_Name, gDefaultOwnerName, 2);
         }
     } else {
         strncpy(gSave_Name, out, 20);
-        gSaveState.data.name[20] = 0;
+        SAVE_STATE.data.name[20] = 0;
     }
-    gSaveState.data.nameLanguage = (unsigned char)gSaveState.data.language;
+    SAVE_STATE.data.nameLanguage = (unsigned char)SAVE_STATE.data.language;
 }

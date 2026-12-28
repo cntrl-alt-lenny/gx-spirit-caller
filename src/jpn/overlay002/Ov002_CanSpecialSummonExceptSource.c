@@ -8,7 +8,7 @@ enum {
     JUDGMENT_OF_PHARAOH = 0x1679
 };
 
-extern char gOv002_Chain[];
+#include "../game/ov002_chain.h"
 extern char gOv002_Duel_PlayerFlags[];
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
@@ -19,11 +19,11 @@ extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value)
 /* Whether nothing forbids `player` to Special Summon.
  * The first five card tests are left out for the card `sourceId` itself. The later ones are not. */
 int Ov002_CanSpecialSummonExceptSource(int player, int sourceId) {
-    if (*(int *)(gOv002_Chain + 0x5c8) != 0) {
+    if (EFFECTS.blockSpecialSummon != 0) {
         return 0;
     }
     /* bit 22 of the flags of the player's effect slot */
-    if ((*(unsigned int *)(gOv002_Duel_PlayerFlags + (player & 1) * 0x868) >> 22) & 1) {
+    if ((*(unsigned int *)(gOv002_Duel_PlayerFlags + (player & 1) * (int)sizeof(Ov002Player)) >> 22) & 1) {
         return 0;
     }
 

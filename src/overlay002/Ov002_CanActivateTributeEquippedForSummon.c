@@ -5,7 +5,7 @@ extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
 extern int Ov002_CountFreeMonsterZonesUncapped(int self);
 extern int Ov002_IsZoneUsable(int player, int slot);
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CanSpecialSummon(int player);
 extern int Ov002_GetCardListArgument(Ov002Effect *self);
 extern int Ov002_CountListableCards(int player, int card, int filter);
 extern char gOv002_Duel_DeckCount[];

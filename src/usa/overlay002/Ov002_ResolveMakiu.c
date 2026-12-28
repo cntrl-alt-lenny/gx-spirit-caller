@@ -4,7 +4,7 @@
 extern int Ov002_GetSlotAttack(int player, int slot);
 extern int Ov002_GetSlotDefense(int player, int slot);
 extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
-extern void Ov002_AddPlayerEffect(int player, int effectId, int kind, int value);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 
 /* Requests destruction of the face-up monsters opposite the target whose DEF is not above the

@@ -1,0 +1,5 @@
+#include "../../game/duel_select_text.h"
+
+/* Menu text in Shift-JIS. */
+signed char gDuelSelectPaletteSwapFormat[24] =
+    "\x83\x70\x83\x8c\x83\x62\x83\x67\x83\x49\x81\x5b\x83\x6f\x81\x5b\x8d\xb7\x91\xd6\x3a\x25\x73";

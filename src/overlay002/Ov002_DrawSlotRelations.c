@@ -8,7 +8,7 @@ typedef struct { int x, y; } Point;
 typedef struct { u32 attr; u16 tile; u16 pad; Point pos; } Sprite;
 extern struct { char pad[0x38]; u32 flags; } gSharedState;
 extern char gOv002_BoardOamManager[];
-extern void Ov002_BuildSlotRelations(int side, int index, u16 *out);
+extern void Ov002_BuildSlotRelations(int player, int slot, u16 *out);
 extern void Ov002_GetBoardPosition(Point *out, struct Ov002BoardEntries *board, int player, int area, int index);
 
 void Ov002_DrawSlotRelations(Ov002BoardMarkers *self) {

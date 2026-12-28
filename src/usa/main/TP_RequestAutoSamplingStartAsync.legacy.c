@@ -1,58 +1,62 @@
 #include <nitro/os_irq.h>
 #include <nitro/pxi.h>
 
-typedef struct {
-    unsigned int a;
-    unsigned short b;
-    unsigned short c;
-} Entry;
-struct State {
-    void (*callback)(int, int, int);
-    unsigned char pad4[8];
-    unsigned short count;
-    unsigned short mode;
-    Entry *entries;
-    unsigned short length;
-    unsigned char pad16[0x1e];
-    unsigned short flags;
-    unsigned short active;
-};
-extern struct State gTpWork;
+#include "game/touch_panel.h"
 
-void TP_RequestAutoSamplingStartAsync(unsigned int a, unsigned int b, Entry *entries,
-    unsigned int n) {
-    int state;
+#define TOUCH_TAG 6
+
+typedef struct {
+    void (*callback)(int, int, int);
+    TouchSample sample;
+    unsigned short index;
+    unsigned short frequency;
+    TouchSample *samples;
+    unsigned short count;
+    unsigned short pad16;
+    TpCalibration calibration;
+    unsigned short calibrated;
+    unsigned short status;
+    unsigned short errors;
+    unsigned short pendingRequests;
+} TouchInput;
+
+extern TouchInput gTpWork;
+
+/* Clear the touch markers in the ring before sending the two sampling parameters. */
+void TP_RequestAutoSamplingStartAsync(unsigned int line, unsigned int frequency, void *entries,
+    unsigned int count) {
+    int irq;
     int ok;
     unsigned int i;
 
     {
-        struct State *p = &gTpWork;
+        TouchInput *work = &gTpWork;
 
-        p->entries = entries;
-        p->count = 0;
-        p->mode = b;
-        p->length = n;
-        for (i = 0; i < n; i++) {
-            p->entries[i].b = 0;
+        work->samples = entries;
+        work->index = 0;
+        work->frequency = frequency;
+        work->count = count;
+        for (i = 0; i < count; i++) {
+            work->samples[i].touch = 0;
         }
     }
-    state = OS_DisableIrq();
-    if (PXI_SendWordByFifo(6, 0x02000100 | (b & 0xff), 0) < 0) {
+    irq = OS_DisableIrq();
+    if (PXI_SendWordByFifo(TOUCH_TAG, 0x02000100 | (frequency & 0xff), 0) < 0) {
         ok = 0;
-    } else if (PXI_SendWordByFifo(6, a | 0x01010000, 0) < 0) {
+    } else if (PXI_SendWordByFifo(TOUCH_TAG, line | 0x01010000, 0) < 0) {
         ok = 0;
     } else {
         ok = 1;
     }
     if (!(unsigned char)ok) {
-        OS_RestoreIrq(state);
-        gTpWork.flags |= 2;
+        OS_RestoreIrq(irq);
+        gTpWork.errors |= 2;
         if (gTpWork.callback != 0) {
             gTpWork.callback(1, 4, 0);
         }
         return;
     }
-    gTpWork.active |= 2;
-    ((unsigned short *)&gTpWork)[26] &= ~2;
-    OS_RestoreIrq(state);
+    gTpWork.pendingRequests |= 2;
+    ((TpWork *)&gTpWork)->errors &= ~2;
+    OS_RestoreIrq(irq);
 }

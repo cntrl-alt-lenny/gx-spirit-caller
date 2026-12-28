@@ -1,3 +1,5 @@
+#include "game/angle_tables.h"
+
 #include "game/ov002_banner.h"
 #include <nitro/g2.h>
 
@@ -13,7 +15,6 @@ extern void MTX_ScaleApply22(int *in, int *out, int m01, int m23);
 extern void G2x_SetPlaneBrightness(volatile u16 *, int, int);
 extern void G2x_SetBGyAffine_(u32, const struct Mtx22 *, int, int, int, int);
 extern void Ov002_StartDuelBannerMode(Ov002Banner *banner, unsigned int mode, int index);
-extern const short gSinCosTable[];
 extern char gOv002_MainBg2Transform[];
 extern char gOv002_MainBg3Transform[];
 

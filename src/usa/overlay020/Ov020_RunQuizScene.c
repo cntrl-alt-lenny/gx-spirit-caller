@@ -1,14 +1,8 @@
 #include "../game/ov020_core.h"
 
-typedef struct {
-    char pad000[0xb6c];
-    int step;
-} SceneWork;
+#include "../game/scene2d.h"
 
-extern SceneWork gSharedState;
-
-/* Runs the current step of the quiz and goes on to the next when it is finished. Returns 1 when
- * there is none left. */
+/* Advance the shared step when its callback finishes. Return 1 at the null sentinel. */
 int Ov020_RunQuizScene(void) {
     Ov020Step step = gOv020_QuizSteps[gSharedState.step];
 

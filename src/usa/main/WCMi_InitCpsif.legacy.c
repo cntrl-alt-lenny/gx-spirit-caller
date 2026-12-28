@@ -1,3 +1,5 @@
+#include "../game/wireless_mutex.h"
+
 #include <nitro/os_sync.h>
 #include "../game/library_objects.h"
 
@@ -6,7 +8,6 @@
  * recvCallback). The code reaches the fields from the first one's address; with three separate
  * objects the bytes differ. */
 extern WcmCpsifWork gWcmCpsifWork;
-extern char gWcmCpsifMutex[]; /* gWcmCpsifWork.mutex */
 
 void WCMi_InitCpsif(void) {
     if (gWcmCpsifWork.initialized != 0) {
@@ -16,5 +17,5 @@ void WCMi_InitCpsif(void) {
     gWcmCpsifWork.sendResult = 0;
     gWcmCpsifWork.sendQueueTail = 0;
     gWcmCpsifWork.sendQueueHead = 0;
-    OS_InitMutex(gWcmCpsifMutex);
+    OS_InitMutex(&gWcmCpsifMutex.mutex);
 }

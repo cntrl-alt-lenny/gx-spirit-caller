@@ -5,7 +5,7 @@ struct GState { char pad[0x5b8]; int state; };
 extern struct GState gOv002_Chain;
 
 extern void Ov002_RequestCardPromptWithValue(int player, int effectId, int value);
-extern void Ov002_RequestAttribute(int player, int effectId, int low, int high);
+extern void Ov002_RequestAttribute(int player, int effectId, int count, int allowedAttributes);
 extern void Ov002_RequestMonsterType(int player, int effectId);
 int Ov002_ChooseAbyssalDesignator(Ov002Effect *self) {
     switch (gOv002_Chain.state) {

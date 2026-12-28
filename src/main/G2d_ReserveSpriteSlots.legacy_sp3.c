@@ -13,8 +13,8 @@ extern OamBuffers gNNS_G2dOamManagerBuffers[];
 extern u16 gOamManagerNextId;
 
 static inline int IsRangeFree(u16 *owners, u16 first, u16 last) {
-    u16 *p = (u16 *)((char *)owners + first * 2);
-    u16 *end = (u16 *)((char *)owners + last * 2);
+    u16 *p = (u16 *)((char *)owners + first * sizeof(*owners));
+    u16 *end = (u16 *)((char *)owners + last * sizeof(*owners));
 
     while (p <= end) {
         if (*p != SLOT_FREE) {
@@ -25,10 +25,10 @@ static inline int IsRangeFree(u16 *owners, u16 first, u16 last) {
     return 1;
 }
 
-/* Writes `id` from `first` up to but not including `last`: the original leaves the last one of the
- * range free, for the sprites and for the matrices. */
+/* The check includes last, but this fill leaves it free for both sprites and matrices. */
 static inline void ClaimRange(u16 *owners, u16 first, u16 last, u16 id) {
-    MIi_CpuClear16(id, (void *)((int)owners + first * 2), (last - first) * 2);
+    MIi_CpuClear16(id, (void *)((int)owners + first * sizeof(*owners)),
+        (last - first) * sizeof(*owners));
 }
 
 static inline u16 *GetAffineOwners(int screen) {

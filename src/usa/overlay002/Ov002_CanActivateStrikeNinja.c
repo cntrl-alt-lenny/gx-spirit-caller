@@ -8,7 +8,7 @@ struct Ov002Field4 {
 };
 
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern int Ov002_CanRemoveFromGrave(int a, int b);
+extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
 extern int Ov002_CountListableCards(int player, int card, int filter);
 
 int Ov002_CanActivateStrikeNinja(struct Ov002Self *self) {

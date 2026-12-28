@@ -1,10 +1,10 @@
+#include "game/data_strings.h"
+
 typedef struct {
     unsigned char order[0x18];
 } perm_0203f590_t;
 
 extern perm_0203f590_t gDwcApShapByteOrder;
-extern signed char *gDwcApShapKeyPointer;
-extern signed char *gDwcApShapFinalXorKey;
 extern int DwcAp_DecodeBase64(unsigned char *src, unsigned char *dst, unsigned int len,
         unsigned int cap);
 

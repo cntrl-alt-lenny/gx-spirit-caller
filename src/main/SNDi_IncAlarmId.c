@@ -1,6 +1,13 @@
-extern char gSNDi_AlarmHandlers[];
+typedef struct {
+    void (*handler)(void *arg);
+    void *arg;
+    unsigned char tag;
+} AlarmHandler;
 
-void SNDi_IncAlarmId(int idx) {
-    unsigned char *p = (unsigned char *)(gSNDi_AlarmHandlers + idx * 0xc + 0x8);
-    *p = (unsigned char)(*p + 1);
+extern AlarmHandler gSNDi_AlarmHandlers[];
+
+void SNDi_IncAlarmId(int slot) {
+    unsigned char *tag = &gSNDi_AlarmHandlers[slot].tag;
+
+    *tag = (unsigned char)(*tag + 1);
 }

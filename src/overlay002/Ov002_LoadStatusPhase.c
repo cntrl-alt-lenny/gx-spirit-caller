@@ -1,23 +1,17 @@
+#include "game/ov002_turn.h"
 #include "game/background_load.h"
 #include "game/ov002_status.h"
-#include <nitro/types.h>
 #include <nitro/mi.h>
 #include <nitro/os_format.h>
 
 enum { MAIN_SPRITES = 4 };          /* LAYER_OBJ of scene2d.h */
 enum { TILE_ROW = 128 };            /* bytes of the four tiles that are copied together */
 #define OBJ_TILES 0x6400000
-#define LOCAL_PLAYER (gOv002_DuelInfo[1])
-
-/* One string or number for each phase, used to complete a path. */
-typedef struct { int names[6]; } PhaseNames;
 
 extern void *File_Load(const char *path, int alignment, int group);
 struct GraphicsFile;
 extern char *GraphicsFile_GetSpriteTiles(struct GraphicsFile *file);
 extern void Task_Invoke(void *block);
-extern PhaseNames gOv002_StatusPhaseNames, gOv002_PhaseLabelNames;
-extern int gOv002_DuelInfo[];
 extern s8 gOv002_StatusPhasePathFormat[], gOv002_SmallPhasePathFormat[];
 
 /* Loads the picture of a phase, which depends on whose turn it is, and its small label. */
@@ -41,7 +35,7 @@ void Ov002_LoadStatusPhase(Ov002StatusPanel *self, int phase) {
     labelNames = gOv002_PhaseLabelNames;
     GraphicsLoad_Init(&load);
     OS_SPrintf(path, gOv002_StatusPhasePathFormat, phaseNames.names[phase],
-            self->turnPlayer == (LOCAL_PLAYER ^ 1));
+            self->turnPlayer == (DUEL_INFO.localPlayer ^ 1));
     load.file = File_Load((char *)path, 4, 0);
     load.flags = (load.flags & ~0xf) | MAIN_SPRITES;
     load.tileOffset = 0x2e80;

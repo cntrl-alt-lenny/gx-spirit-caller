@@ -1,17 +1,16 @@
-/* gOv002_EndPhaseStep20Handlers: the last five steps of Ov002_RunEndPhase, called one after the other.
- * Each gets the player and returns 0 while it is not done. */
-typedef int DuelStep();
+#include "game/ov002_tables.h"
 
-extern DuelStep Ov002_EndPhaseCrushCardVirus;
-extern DuelStep Ov002_EndPhaseDeckDevastationVirus;
-extern DuelStep Ov002_EndPhasePikerusSecondSight;
-extern DuelStep Ov002_EndPhaseFinalCountdown;
-extern DuelStep Ov002_EndPhaseCard5181;
+extern int Ov002_EndPhaseCrushCardVirus(int, int, int, int);
+extern int Ov002_EndPhaseDeckDevastationVirus(int, int, int, int);
+extern int Ov002_EndPhasePikerusSecondSight(int, int, int, int);
+extern int Ov002_EndPhaseFinalCountdown(int);
+extern int Ov002_EndPhaseCard5181(int);
 
-DuelStep *const gOv002_EndPhaseStep20Handlers[5] = {
-    Ov002_EndPhaseCrushCardVirus,
-    Ov002_EndPhaseDeckDevastationVirus,
-    Ov002_EndPhasePikerusSecondSight,
+/* RunEndPhase passes the player alone. The first three ignore their other parameters. */
+const Ov002PlayerStep gOv002_EndPhaseStep20Handlers[5] = {
+    (Ov002PlayerStep)Ov002_EndPhaseCrushCardVirus,
+    (Ov002PlayerStep)Ov002_EndPhaseDeckDevastationVirus,
+    (Ov002PlayerStep)Ov002_EndPhasePikerusSecondSight,
     Ov002_EndPhaseFinalCountdown,
     Ov002_EndPhaseCard5181,
 };

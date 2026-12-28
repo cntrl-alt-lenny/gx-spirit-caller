@@ -14,7 +14,7 @@
 #include "../game/ov002_effect.h"
 
 extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
-extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
 int Ov002_ResolveMarkOn500Damage(Ov002Effect *self) {
     if (Ov002_DealEffectDamage(self, 1 - self->player, 500)) {

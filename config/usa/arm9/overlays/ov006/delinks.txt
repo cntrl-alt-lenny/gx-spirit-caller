@@ -1000,7 +1000,7 @@ src/usa/overlay006/gOv006_ButtonsCardList.c:
     complete
     .data start:0x021cd968 end:0x021cdbe8
 
-src/usa/overlay006/data/data_ov006_021cdbe8.s:
+src/usa/overlay006/data/gOv006_IconPermanent.c:
     complete
     .data start:0x021cdbe8 end:0x021cdc08
 
@@ -1024,9 +1024,13 @@ src/usa/overlay006/gOv006_NewJumpSections.c:
     complete
     .data start:0x021ce9e0 end:0x021ce9e4
 
-src/usa/overlay006/data/data_ov006_021ce9e4.s:
+src/usa/overlay006/gOv006_LevelJumpSections.c:
     complete
-    .data start:0x021ce9e4 end:0x021cea0c
+    .data start:0x021ce9e4 end:0x021ce9f0
+
+src/usa/overlay006/data/gOv006_LetterJumpAscii.c:
+    complete
+    .data start:0x021ce9f0 end:0x021cea0c
 
 src/usa/overlay006/gOv006_LetterJumpKana.c:
     complete
@@ -1187,3 +1191,335 @@ src/usa/overlay006/sinit_ov006_021cb918.c:
 src/usa/overlay006/sinit_ov006_021cb944.c:
     complete
     .init start:0x021cb944 end:0x021cb970
+
+src/usa/overlay006/gOv006_SpellOrder.c:
+    complete
+    .rodata start:0x021cb1cc end:0x021cb1e8
+
+src/usa/overlay006/gOv006_TrapOrder.c:
+    complete
+    .rodata start:0x021cb1e8 end:0x021cb204
+
+src/usa/overlay006/gOv006_SpellSections.c:
+    complete
+    .rodata start:0x021cb204 end:0x021cb220
+
+src/usa/overlay006/gOv006_TrapSections.c:
+    complete
+    .rodata start:0x021cb220 end:0x021cb23c
+
+src/usa/overlay006/gOv006_AttributeOrder.c:
+    complete
+    .rodata start:0x021cb23c end:0x021cb264
+
+src/usa/overlay006/gOv006_TypeOrder.c:
+    complete
+    .rodata start:0x021cb264 end:0x021cb2c8
+
+src/usa/overlay006/gOv006_PointsSections.c:
+    complete
+    .rodata start:0x021cb2c8 end:0x021cb338
+
+src/usa/overlay006/data/gOv006_LetterSections.c:
+    complete
+    .rodata start:0x021cb338 end:0x021cb3ec
+
+src/usa/overlay006/gOv006_SpellTrapIconNames.c:
+    complete
+    .rodata start:0x021cb4e8 end:0x021cb500
+
+src/usa/overlay006/gOv006_AttributeIconNames.c:
+    complete
+    .rodata start:0x021cb500 end:0x021cb528
+
+src/usa/overlay006/gOv006_ListScrollBarAreas.c:
+    complete
+    .rodata start:0x021cb528 end:0x021cb550
+
+src/usa/overlay006/gOv006_RelatedScrollBarAreas.c:
+    complete
+    .rodata start:0x021cb550 end:0x021cb574
+
+src/usa/overlay006/gOv006_TypeIconNames.c:
+    complete
+    .rodata start:0x021cb574 end:0x021cb5cc
+
+src/usa/overlay006/gOv006_RecipeTabPalette.c:
+    complete
+    .rodata start:0x021cb5cc end:0x021cb5ec
+
+src/usa/overlay006/gOv006_MenuHelpPalette.c:
+    complete
+    .rodata start:0x021cb5ec end:0x021cb60c
+
+src/usa/overlay006/gOv006_RecipeNamesPalette.c:
+    complete
+    .rodata start:0x021cb62c end:0x021cb64c
+
+src/usa/overlay006/gOv006_RecipeSecondTabPalette.c:
+    complete
+    .rodata start:0x021cb64c end:0x021cb66c
+
+src/usa/overlay006/gOv006_MenuTitlePalette.c:
+    complete
+    .rodata start:0x021cb66c end:0x021cb68c
+
+src/usa/overlay006/gOv006_RecipeLightPalette.c:
+    complete
+    .rodata start:0x021cb68c end:0x021cb6ac
+
+src/usa/overlay006/gOv006_RecipeScrollBarAreas.c:
+    complete
+    .rodata start:0x021cb6ac end:0x021cb6d4
+
+src/usa/overlay006/gOv006_PackTitlePalette.c:
+    complete
+    .rodata start:0x021cb6d4 end:0x021cb6f4
+
+src/usa/overlay006/gOv006_PackNamesPalette.c:
+    complete
+    .rodata start:0x021cb6f4 end:0x021cb714
+
+src/usa/overlay006/gOv006_PackScrollBarAreas.c:
+    complete
+    .rodata start:0x021cb714 end:0x021cb73c
+
+src/usa/overlay006/gOv006_PageSignFrames.c:
+    complete
+    .rodata start:0x021cb73c end:0x021cb78c
+
+src/usa/overlay006/gOv006_LetterTables.c:
+    complete
+    .data start:0x021cbaa8 end:0x021cbab8
+
+src/usa/overlay006/data/ov006_cardPaths.c:
+    complete
+    .data start:0x021cbd98 end:0x021cbdf0
+
+src/usa/overlay006/data/gOv006_PathGenres.c:
+    complete
+    .data start:0x021cbdf0 end:0x021cbe04
+
+src/usa/overlay006/data/gOv006_NumberFormat.c:
+    complete
+    .data start:0x021cbe04 end:0x021cbf14
+
+src/usa/overlay006/gOv006_CopyMarksDeckEdit.c:
+    complete
+    .data start:0x021cbf1c end:0x021cbf30
+
+src/usa/overlay006/gOv006_CopyMarksTradeList.c:
+    complete
+    .data start:0x021cbf44 end:0x021cbf58
+
+src/usa/overlay006/gOv006_CopyMarksRecipe.c:
+    complete
+    .data start:0x021cbf58 end:0x021cbf6c
+
+src/usa/overlay006/gOv006_ListCountsDeckEdit.c:
+    complete
+    .data start:0x021cbf6c end:0x021cbf80
+
+src/usa/overlay006/gOv006_ListCountsSideExchange.c:
+    complete
+    .data start:0x021cbf80 end:0x021cbf94
+
+src/usa/overlay006/gOv006_ListCountsTradeList.c:
+    complete
+    .data start:0x021cbf94 end:0x021cbfa8
+
+src/usa/overlay006/gOv006_ListCountsRecipe.c:
+    complete
+    .data start:0x021cbfa8 end:0x021cbfbc
+
+src/usa/overlay006/gOv006_PopupPlacesOther.c:
+    complete
+    .data start:0x021cbfbc end:0x021cbfd4
+
+src/usa/overlay006/gOv006_MenuItemsOther.c:
+    complete
+    .data start:0x021cbfd4 end:0x021cbff8
+
+src/usa/overlay006/gOv006_KindCounts.c:
+    complete
+    .data start:0x021cbff8 end:0x021cc01c
+
+src/usa/overlay006/gOv006_FramePictures.c:
+    complete
+    .data start:0x021cc01c end:0x021cc044
+
+src/usa/overlay006/gOv006_TouchAreasSideExchange.c:
+    complete
+    .data start:0x021cc044 end:0x021cc098
+
+src/usa/overlay006/gOv006_TouchAreasCardList.c:
+    complete
+    .data start:0x021cc098 end:0x021cc0ec
+
+src/usa/overlay006/gOv006_KindCountsHidden.c:
+    complete
+    .data start:0x021cc0ec end:0x021cc148
+
+src/usa/overlay006/gOv006_TouchAreasRecipe.c:
+    complete
+    .data start:0x021cc148 end:0x021cc1a8
+
+src/usa/overlay006/gOv006_TouchAreasRelated.c:
+    complete
+    .data start:0x021cc1a8 end:0x021cc214
+
+src/usa/overlay006/gOv006_TouchAreasLimitList.c:
+    complete
+    .data start:0x021cc214 end:0x021cc280
+
+src/usa/overlay006/gOv006_PopupPlacesDeckEdit.c:
+    complete
+    .data start:0x021cc280 end:0x021cc2ec
+
+src/usa/overlay006/gOv006_PopupPlacesTradeList.c:
+    complete
+    .data start:0x021cc2ec end:0x021cc358
+
+src/usa/overlay006/gOv006_MenuItemsTradeList.c:
+    complete
+    .data start:0x021cc358 end:0x021cc3dc
+
+src/usa/overlay006/gOv006_TimeSprites.c:
+    complete
+    .data start:0x021cc3dc end:0x021cc468
+
+src/usa/overlay006/gOv006_MenuItemsDeckEdit.c:
+    complete
+    .data start:0x021cc468 end:0x021cc4f8
+
+src/usa/overlay006/gOv006_TouchAreasTradeList.c:
+    complete
+    .data start:0x021cc4f8 end:0x021cc5ac
+
+src/usa/overlay006/data/gOv006_FormatTwoTexts.c:
+    complete
+    .data start:0x021cdc08 end:0x021cdcbc
+
+src/usa/overlay006/gOv006_RecipeMenuTexts.c:
+    complete
+    .data start:0x021cdcbc end:0x021cdccc
+
+src/usa/overlay006/gOv006_RecipeMenuPalettes.c:
+    complete
+    .data start:0x021cdccc end:0x021cdcdc
+
+src/usa/overlay006/gOv006_RecipeListTouchAreas.c:
+    complete
+    .data start:0x021cdcdc end:0x021cdcf4
+
+src/usa/overlay006/gOv006_RecipeTabTouchAreas.c:
+    complete
+    .data start:0x021cdcf4 end:0x021cdd0c
+
+src/usa/overlay006/gOv006_RecipeMenuTouchAreas.c:
+    complete
+    .data start:0x021cdd28 end:0x021cdd88
+
+src/usa/overlay006/gOv006_RecipeListButtons.c:
+    complete
+    .data start:0x021cdd88 end:0x021cde68
+
+src/usa/overlay006/gOv006_RecipeMenuButtons.c:
+    complete
+    .data start:0x021cde68 end:0x021cdf48
+
+src/usa/overlay006/data/gOv006_PathRecipeCard.c:
+    complete
+    .data start:0x021cdf48 end:0x021cdf5c
+
+src/usa/overlay006/data/gOv006_FormatRecipeSource.c:
+    complete
+    .data start:0x021cdf5c end:0x021cdf64
+
+src/usa/overlay006/gOv006_PackPageTouchAreas.c:
+    complete
+    .data start:0x021cdf64 end:0x021cdf88
+
+src/usa/overlay006/gOv006_PackPageButtons.c:
+    complete
+    .data start:0x021cdf88 end:0x021ce04c
+
+src/usa/overlay006/data/gOv006_PathPackBackground.c:
+    complete
+    .data start:0x021ce04c end:0x021ce068
+
+src/usa/overlay006/data/gOv006_PathCardPicture.c:
+    complete
+    .data start:0x021ce068 end:0x021ce0a8
+
+src/usa/overlay006/data/gOv006_ExclamationText.c:
+    complete
+    .data start:0x021ce0ac end:0x021ce0c8
+
+src/usa/overlay006/gOv006_CardMenuItems.c:
+    complete
+    .data start:0x021ce0c8 end:0x021ce108
+
+src/usa/overlay006/data/gOv006_MarkTexts.c:
+    complete
+    .data start:0x021ce108 end:0x021ce154
+
+src/usa/overlay006/gOv006_MarkIcons.c:
+    complete
+    .data start:0x021ce154 end:0x021ce160
+
+src/usa/overlay006/gOv006_LevelIcons.c:
+    complete
+    .data start:0x021ce17c end:0x021ce18c
+
+src/usa/overlay006/gOv006_LimitIcons.c:
+    complete
+    .data start:0x021ce18c end:0x021ce19c
+
+src/usa/overlay006/data/gOv006_RelatedCardItems.c:
+    complete
+    .data start:0x021ce19c end:0x021ce384
+
+src/usa/overlay006/gOv006_PointsJumpNumbers.c:
+    complete
+    .data start:0x021ce384 end:0x021ce3c0
+
+src/usa/overlay006/data/gOv006_GenreTexts.c:
+    complete
+    .data start:0x021ce3c0 end:0x021ce44c
+
+src/usa/overlay006/gOv006_TypeIcons.c:
+    complete
+    .data start:0x021ce44c end:0x021ce4a4
+
+src/usa/overlay006/gOv006_GenreIcons.c:
+    complete
+    .data start:0x021ce4a4 end:0x021ce530
+
+src/usa/overlay006/gOv006_PointsJumpSections.c:
+    complete
+    .data start:0x021cea0c end:0x021cea2c
+
+src/usa/overlay006/data/gOv006_PathPopupColours.c:
+    complete
+    .data start:0x021cea94 end:0x021ceadc
+
+src/usa/overlay006/data/gOv006_FormatText.c:
+    complete
+    .data start:0x021ceadc end:0x021ceae0
+
+src/usa/overlay006/data/gOv006_PathDialog.c:
+    complete
+    .data start:0x021cef74 end:0x021cef90
+
+src/usa/overlay006/data/gOv006_PathGlyphsFrame.c:
+    complete
+    .data start:0x021cef90 end:0x021cefa4
+
+src/usa/overlay006/gOv006_GlyphPaths.c:
+    complete
+    .data start:0x021cefa4 end:0x021cefb8
+
+src/usa/overlay006/data/gOv006_PathGlyphsLarge.c:
+    complete
+    .data start:0x021cefb8 end:0x021cf020

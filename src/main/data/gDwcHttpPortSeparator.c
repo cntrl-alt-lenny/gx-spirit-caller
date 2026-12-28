@@ -1,3 +1,5 @@
+#include "game/network_text.h"
+
 /* gDwcHttpPortSeparator (4 bytes, 4-aligned): string constant.
  * ":" (1 chars + NUL, zero-padded to 4 bytes (automatic from array size >
  * literal length)).

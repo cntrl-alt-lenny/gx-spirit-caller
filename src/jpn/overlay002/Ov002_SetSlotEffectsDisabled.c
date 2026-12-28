@@ -9,11 +9,11 @@ extern void Ov002_QueueRemoveSlotEffect(int player,int slot,int effect,int all);
 extern void Ov002_QueueUpdateEffectNodeToClear(int player, int slot, int effectId, int value);
 extern void Ov002_QueueSetSlotCounter(int player,int slot,int value);
 extern void Ov002_RemoveLinksToSlot(int lo,int hi);
-extern void Ov002_DestroyLinkedSlotsByKind(int player,int b,int c);
+extern void Ov002_DestroyLinkedSlotsByKind(int player,int slot,int kind);
 extern void Ov002_RefreshProhibitionExceptions(int player,int slot);
 extern int Card_GetMaxCounters(int card);
 extern int Card_HasUncappedCounters(int x);
-extern void Ov002_QueueChangeCappedCounters(int a,int b,int c);
+extern void Ov002_QueueChangeCappedCounters(int player,int slot,int change);
 extern void Ov002_QueueChangeUncappedCounters(int a,int b,int c);
 void Ov002_SetSlotEffectsDisabled(int a,int b,int c) {
     int id;

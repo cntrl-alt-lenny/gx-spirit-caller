@@ -1,10 +1,13 @@
+#include "../game/ov002_field.h"
 #include "../game/ov002_effect.h"
 
-typedef unsigned short u16;
-extern char gOv002_Duel_DeckCount[];
 extern int Ov002_CanActivateOnOpposingAttack(Ov002Effect *effect, Ov002Effect *unusedContext);
-int Ov002_CanActivateEnemyAttackWithDeck(Ov002Effect *self, Ov002Effect *arg1) {
-    unsigned int v = *(unsigned int *)(gOv002_Duel_DeckCount + (self->player & 1) * 0x868);
-    if (v == 0) return 0;
-    return Ov002_CanActivateOnOpposingAttack(self, arg1);
+
+int Ov002_CanActivateEnemyAttackWithDeck(Ov002Effect *effect, Ov002Effect *previous) {
+    u32 deckCount = DUEL.players[effect->player & 1].deckCount;
+
+    if (deckCount == 0) {
+        return 0;
+    }
+    return Ov002_CanActivateOnOpposingAttack(effect, previous);
 }

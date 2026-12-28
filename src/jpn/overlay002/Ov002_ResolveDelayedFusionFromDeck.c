@@ -1,7 +1,6 @@
 #include "../game/ov002_fusion_effect.h"
 #include "../game/ov002_effect.h"
 
-#define SUMMON_SLOT (*(int *)FUSION.pad5ac)     /* the same word as EFFECTS.targetIndex */
 #define NEXT_COPY ((FUSION.start + FUSION.index) & 127)
 
 /* Kinds of the card's slot entries. MATERIAL_ENTRY and FUSION_ENTRY go on its own slot;
@@ -13,11 +12,12 @@ extern void Ov002_SelectListCardByOrder(int order);
 extern int Ov002_GetCurrentTurnEffectValue(int player, int slot, int effectId);
 extern int Ov002_FindInExtraDeckById(int player, int cardId);
 extern int Ov002_CountActiveCards(int id);
-extern int Ov002_FindFreeMonsterZone(int arg0);
+extern int Ov002_FindFreeMonsterZone(int player);
 extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, u16 effect, int kind, u16 value);
+extern void Ov002_QueueAddSlotEffect(
+        int player, int slot, unsigned short effectKey, int kindAndParameter, unsigned short value);
 extern void Ov002_SendDeckCardsToGraveOrRemoveById(int player, int id, int all, int flag);
-extern void Ov002_QueueRemoveFromPlayOrSendToGrave(int player, int copy, int arg2);
+extern void Ov002_QueueRemoveFromPlayOrSendToGrave(int player, int copy, int opposingEffect);
 extern void Ov002_QueueDeckShuffle(int player);
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
@@ -25,7 +25,8 @@ extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect,
         Ov002Effect *unusedContext);
 extern void Ov002_RequestShowOtherDeck(int player);
 extern void Ov002_RequestShowSelection(int player, int effectId, int selection);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
+        int sourceAndFlags);
 extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
 
 /* Category 0 sends the materials from the Deck and notes them and the Fusion Monster in the card's
@@ -58,7 +59,7 @@ int Ov002_ResolveDelayedFusionFromDeck(Ov002Effect *effect, Ov002Effect *previou
             card = Ov002_GetChosenListCard();
             FUSION.fusionCopy = Ov002_GetChosenListCard()->index * 2 + card->player;
             FUSION.required = Ov002_GetFusionMaterialCount(FUSION.fusionId);
-            FUSION.unk6b0 = 1;                  /* 1 rules out substitutes */
+            FUSION.blockSubstitutes = 1;                  /* 1 rules out substitutes */
             FUSION.index = 0;
             Ov002_LoadFusionRequirements();
             Ov002_RequestShowSelection(1 - player, effect->id, FUSION.fusionId);
@@ -185,12 +186,12 @@ int Ov002_ResolveDelayedFusionFromDeck(Ov002Effect *effect, Ov002Effect *previou
             }
             Ov002_QueueCommand((u16)((player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_SHOW_FUSION),
                     (u16)FUSION.fusionId, (u16)FUSION.fusionCopy, (u16)FUSION.required);
-            SUMMON_SLOT = Ov002_FindFreeMonsterZone(player);
+            FUSION.summonSlot = Ov002_FindFreeMonsterZone(player);
             Ov002_StartSpecialSummonAskPosition(player, card, 1, (effect->id << 16) | 1);
             return 0x7f;
         }
         case 0x7f:
-            Ov002_QueueAddSlotEffect(player, SUMMON_SLOT,
+            Ov002_QueueAddSlotEffect(player, FUSION.summonSlot,
                     (u16)((u8)effect->player | ((u8)effect->slot << 8)), SUMMONED_LINK, 0);
             return 0;
         }

@@ -1,13 +1,7 @@
+#include "game/ov002_screen.h"
 #include "game/ov002_choice_ids.h"
 #include "../game/ov002_turn.h"
 
-/* Interior label for the request and reply arrays. */
-extern struct {
-    char pad0[0xa0];
-    u16 values[8];
-    u16 reply[8];
-} gOv002_DuelRequestAndReply;
-#define REQUEST gOv002_DuelRequestAndReply
 extern u16 gOv002_RequestReplyValues[];
 
 extern int Ov002_FilterRequestedTribute(int player, int area, int index);
@@ -17,7 +11,7 @@ extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_TributeOwnSlots(int player, int mask);
 extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
-extern int Ov002_StartScreenCommand(int command, int args, int, int);
+extern int Ov002_StartScreenCommand(int command, int first, int second, int third);
 
 /* The filter reads the excluded location and type directly. A zero count just returns a pick. */
 int Ov002_RunTributeChoiceRequest(int player, int excludedLocation, int count) {
@@ -50,7 +44,8 @@ int Ov002_RunTributeChoiceRequest(int player, int excludedLocation, int count) {
             if (count) {
                 Ov002Slot *entry = &SLOT(side, slot);
                 Ov002_StartScreenCommand(
-                        0x28, side, slot, entry->card.player + (entry->card.index << 1));
+                        SCREEN_MARK_TRIBUTE, side, slot, entry->card.player +
+                                (entry->card.index << 1));
             } else {
                 int selectedSlot = TURN.selectedArea + TURN.selectedIndex;
                 REQUEST.reply[0] = (u8)TURN.selectedPlayer | ((u8)selectedSlot << 8);
@@ -59,7 +54,7 @@ int Ov002_RunTributeChoiceRequest(int player, int excludedLocation, int count) {
             TURN.requestState++;
             return 0;
         }
-        Ov002_StartScreenCommand(0x29, 0, 0, 0);
+        Ov002_StartScreenCommand(SCREEN_CLEAR_TRIBUTES, 0, 0, 0);
         TURN.requestState = 0;
         return 0;
     case 3:

@@ -4,7 +4,8 @@ extern int Ov002_CountFreeMonsterZones(int player);
 extern int Ov002_CanSpecialSummon(int player);
 extern u32 Ov002_FindCard(u32 copy);
 extern int Ov002_CanSpecialSummonFromRemoved(int player, int cardPlayer, int index);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
+        int sourceAndFlags);
 
 /* Special Summons the target if it is among the removed cards and may be summoned from there. */
 int Ov002_ResolveSummonRemovedTarget(Ov002Effect *effect) {
@@ -20,7 +21,7 @@ int Ov002_ResolveSummonRemovedTarget(Ov002Effect *effect) {
     if (Ov002_CanSpecialSummon(effect->player) == 0) {
         return 0;
     }
-    if (effect->unk7 == 1) {
+    if (effect->choiceCount == 1) {
         location = Ov002_FindCard(Ov002_GetTargetCopy(effect, 0));
         player = (u8)location;
         high = (u16)(location >> 16);
@@ -28,7 +29,8 @@ int Ov002_ResolveSummonRemovedTarget(Ov002Effect *effect) {
         area = (u8)((u16)location >> 8);
         if (area == REMOVED) {
             if (Ov002_CanSpecialSummonFromRemoved(effect->player, player, index) != 0) {
-                Ov002_StartSpecialSummonAskPosition(effect->player, &DUEL.players[player & 1].removed[(u16)high], 1,
+                Ov002_StartSpecialSummonAskPosition(effect->player, &DUEL.players[player &
+                        1].removed[(u16)high], 1,
                         0);
             }
         }

@@ -1,3 +1,4 @@
-/* 4-byte scalar in .data. */
+#include "game/script_commands.h"
+#include "game/script_jumps.h"
 
-int gDuelEffectsMainModel54And55_Return = 0x11000000;
+u32 gDuelEffectsMainModel54And55_Return[] = { SC_RETURN };

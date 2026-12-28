@@ -1,22 +1,25 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
+#include "game/ov002_effects.h"
 
-extern u16 gOv002_Duel_SlotActive[];
 extern Ov002CardRecord gOv002_Duel_CardRecordsFrom1[];
-extern unsigned int Card_GetType(int id);
+extern u32 Card_GetType(int id);
 extern unsigned int Ov002_Random(unsigned int upperBound);
 extern int Ov002_GetSlotType(int player, int slot);
 extern int Ov002_AiFindStrongestMonster(int viewer, int player, int exclude, int useAttack,
         int useDefence);
 
-/* Monster types run from 1 to this. */
-enum { MONSTER_TYPES = 20 };
+enum {
+    TYPE_DRAGON = 1, TYPE_ZOMBIE = 2, TYPE_FIEND = 3, TYPE_MACHINE = 7,
+    TYPE_DINOSAUR = 9, TYPE_INSECT = 10, TYPE_BEAST = 11, TYPE_WARRIOR = 15,
+    TYPE_SPELLCASTER = 18, MONSTER_TYPES = 20
+};
 
 /* The monster type the computer declares for a card. */
 int Ov002_AiChooseMonsterType(int player, int cardId) {
     int monsterType = 0;
     int i, opponent, slot;
-    int recordId;
+    int copy, recordId;
     Ov002CardRecord *record;
     Ov002Slot *slots;
     char *row;
@@ -24,8 +27,8 @@ int Ov002_AiChooseMonsterType(int player, int cardId) {
     switch (cardId) {
     case DNA_SURGERY:
         /* the type that one of the player's own cards is built around, in copy order */
-        for (i = 1, record = gOv002_Duel_CardRecordsFrom1; i < 256; i++) {
-            if ((i & 1) == player) {
+        for (copy = 1, record = gOv002_Duel_CardRecordsFrom1; copy < 256; copy++) {
+            if ((copy & 1) == player) {
                 recordId = record->id;
                 switch (recordId) {
                 case DRAGON_SEEKER:
@@ -44,13 +47,13 @@ int Ov002_AiChooseMonsterType(int player, int cardId) {
                 case VICTORY_DRAGON:
                 case 0x1879:
                 case DRAGONS_MIRROR:
-                    return 1;
+                    return TYPE_DRAGON;
                 case CASTLE_OF_DARK_ILLUSIONS:
                 case VIOLET_CRYSTAL:
                 case TUTAN_MASK:
                 case 0x1744:
                 case OVERPOWERING_EYE:
-                    return 2;
+                    return TYPE_ZOMBIE;
                 case 0x14b5:
                 case 0x14b9:
                 case 0x14bc:
@@ -62,7 +65,7 @@ int Ov002_AiChooseMonsterType(int player, int cardId) {
                 case GOBLIN_KING:
                 case 0x1985:
                 case RAVIEL_LORD_OF_PHANTASMS:
-                    return 3;
+                    return TYPE_FIEND;
                 case 0x1756:
                 case 0x1835:
                 case OXYGEDDON:
@@ -84,11 +87,11 @@ int Ov002_AiChooseMonsterType(int player, int cardId) {
                 case CYBER_SUMMON_BLASTER:
                 case SUPERCHARGE:
                 case OVERLOAD_FUSION:
-                    return 7;
+                    return TYPE_MACHINE;
                 case RAISE_BODY_HEAT:
                 case BIG_EVOLUTION_PILL:
                 case TAIL_SWIPE:
-                    return 9;
+                    return TYPE_DINOSAUR;
                 case LASER_CANNON_ARMOR:
                 case INSECT_ARMOR_WITH_LASER_CANNON:
                 case INSECT_BARRIER:
@@ -98,7 +101,7 @@ int Ov002_AiChooseMonsterType(int player, int cardId) {
                 case 0x1703:
                 case 0x1704:
                 case 0x1941:
-                    return 10;
+                    return TYPE_INSECT;
                 case BEAST_FANGS:
                 case WILD_NATURE_S_RELEASE:
                 case MANTICORE_OF_DARKNESS:
@@ -107,7 +110,7 @@ int Ov002_AiChooseMonsterType(int player, int cardId) {
                 case POISON_FANGS:
                 case THE_BIG_MARCH_OF_ANIMALS:
                 case BEAST_SOUL_SWAP:
-                    return 11;
+                    return TYPE_BEAST;
                 case MYSTICAL_MOON:
                 case 0x1729:
                     return 12;
@@ -136,7 +139,7 @@ int Ov002_AiChooseMonsterType(int player, int cardId) {
                 case 0x1938:
                 case DIVINE_SWORD_PHOENIX_BLADE:
                 case HERO_RING:
-                    return 15;
+                    return TYPE_WARRIOR;
                 case FOLLOW_WIND:
                 case 0x1725:
                 case HARPIES_HUNTING_GROUND:
@@ -156,7 +159,7 @@ int Ov002_AiChooseMonsterType(int player, int cardId) {
                 case MAGICIANS_CIRCLE:
                 case MAGICIANS_UNITE:
                 case MAGICAL_BLAST:
-                    return 18;
+                    return TYPE_SPELLCASTER;
                 case ELECTRO_WHIP:
                 case MAKIU:
                 case BATTERYMAN_D:
@@ -173,23 +176,22 @@ int Ov002_AiChooseMonsterType(int player, int cardId) {
         opponent = 1 - player;
         slot = Ov002_AiFindStrongestMonster(player, opponent, -1, 1, 0);
         if (slot >= 0) {
-            row = (char *)&DUEL.players[opponent & 1] + slot * sizeof(Ov002Slot);
-            monsterType = Card_GetType(((Ov002Slot *)(row + 0x30))->card.id);
+            row = ROW_BYTES(opponent) + slot * sizeof(Ov002Slot);
+            monsterType = Card_GetType(CURSOR_SLOT(row).card.id);
         }
         break;
     case TRIBE_INFECTING_VIRUS:
-        /* the other player's strongest monster if face up, else their first face-up one, else its own */
+        /* Try the strongest opposing monster, then face-up monsters on their side before ours. */
         opponent = 1 - player;
         slot = Ov002_AiFindStrongestMonster(player, opponent, -1, 1, 1);
-        if (slot >= 0 && *(u16 *)((char *)gOv002_Duel_SlotActive + (opponent & 1) * sizeof(Ov002Player) +
-                slot * sizeof(Ov002Slot)) != 0) {
+        if (slot >= 0 && ACTIVE(PLAYER_OFFSET(opponent), slot) != 0) {
             monsterType = Ov002_GetSlotType(opponent, slot);
         }
         if (monsterType == 0) {
-            row = (char *)&DUEL.players[opponent & 1];
-            slots = (Ov002Slot *)(row + 0x30);
+            row = ROW_BYTES(opponent);
+            slots = &CURSOR_SLOT(row);
             for (i = 0; i <= LAST_MONSTER_SLOT; i++, slots++, row += sizeof(Ov002Slot)) {
-                if (slots->card.id != 0 && *(u16 *)(row + 0x38) != 0) {
+                if (slots->card.id != 0 && CURSOR_SLOT(row).faceUp != 0) {
                     monsterType = Ov002_GetSlotType(opponent, i);
                     break;
                 }
@@ -198,10 +200,11 @@ int Ov002_AiChooseMonsterType(int player, int cardId) {
         if (monsterType == 0) {
             Ov002Slot *ownSlots;
             char *ownRow;
-            ownRow = (char *)&DUEL.players[player & 1];
-            ownSlots = (Ov002Slot *)(ownRow + 0x30);
+
+            ownRow = ROW_BYTES(player);
+            ownSlots = &CURSOR_SLOT(ownRow);
             for (i = 0; i <= LAST_MONSTER_SLOT; i++, ownSlots++, ownRow += sizeof(Ov002Slot)) {
-                if (ownSlots->card.id != 0 && *(u16 *)(ownRow + 0x38) != 0) {
+                if (ownSlots->card.id != 0 && CURSOR_SLOT(ownRow).faceUp != 0) {
                     monsterType = Ov002_GetSlotType(player, i);
                     break;
                 }

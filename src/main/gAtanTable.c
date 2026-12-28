@@ -1,3 +1,5 @@
+#include "game/angle_tables.h"
+
 /* FX_Atan2 reads signed halfwords. Entry 128 is 3217, followed by padding. */
 
 const short gAtanTable[130] = {

@@ -5,7 +5,7 @@ extern int Card_IsMonster(int id);
 extern int Ov002_CanSpecialSummonCard(int player, int cardId);
 
 /* The Chosen One takes three hand cards: a monster that can be Special Summoned, then two different cards
- * that are no monsters. unk7 counts the cards chosen so far, targets holds their places in the hand. */
+ * that are no monsters. choiceCount counts the cards chosen so far, targets holds their places in the hand. */
 int Ov002_GetHandActionByCardKind(int player, int area, int index) {
     Ov002Effect *effect = EFFECTS.effect;
     int id;
@@ -14,7 +14,7 @@ int Ov002_GetHandActionByCardKind(int player, int area, int index) {
     if (player == effect->player && area == HAND) {
         id = DUEL.players[player & 1].hand[index].id;
         fits = 0;
-        switch (effect->unk7) {
+        switch (effect->choiceCount) {
         case 0:
             if (Card_IsMonster(id) && Ov002_CanSpecialSummonCard(player, id)) {
                 fits = 1;

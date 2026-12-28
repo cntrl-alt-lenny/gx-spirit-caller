@@ -1,7 +1,6 @@
-/* The existing void definition discards the callback result; this caller uses r0. */
 #include <runtime/string.h>
 
-extern int wctomb(int a, int b);
+#include "../game/multibyte_functions.h"
 
 unsigned int wcstombs(char *dst, const unsigned short *src, unsigned int size) {
     char *out;
@@ -18,7 +17,7 @@ unsigned int wcstombs(char *dst, const unsigned short *src, unsigned int size) {
             break;
         }
         out = (char *)&buf;
-        count = wctomb((int)out, *src++);
+        count = wctomb(out, *src++);
         if (used + count > size) {
             break;
         }

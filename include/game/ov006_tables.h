@@ -52,7 +52,7 @@ extern PopupPlace gOv006_PopupPlacesOther[2];
 /* The file names of the icons, from attribute, type and icon 1. */
 extern const char *const gOv006_AttributeIconNames[], *const gOv006_TypeIconNames[];
 extern const char *const gOv006_SpellTrapIconNames[];
-extern const char gOv006_IconGod[];         /* an attribute and a type */
+extern char gOv006_IconGod[];         /* an attribute and a type */
 
 /* ---- The scroll bars ---- */
 
@@ -114,8 +114,8 @@ extern short gOv006_NewJumpItems[2];
 
 extern short gOv006_DialogOkText[1], gOv006_DialogYesNoTexts[2];
 
-extern const char gOv006_PathGlyphsLarge[], gOv006_PathGlyphsMedium[], gOv006_PathGlyphsSmall[];
-extern const char gOv006_PathGlyphsLimit[], gOv006_PathGlyphsFrame[];
+extern char gOv006_PathGlyphsLarge[], gOv006_PathGlyphsMedium[], gOv006_PathGlyphsSmall[];
+extern char gOv006_PathGlyphsLimit[], gOv006_PathGlyphsFrame[];
 extern const char *gOv006_GlyphPaths[GLYPH_SETS];
 
 /* The two characters behind 100 percent. */

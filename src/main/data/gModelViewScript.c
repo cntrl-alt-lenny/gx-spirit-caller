@@ -1,30 +1,24 @@
 /* gModelViewScript: the script that Ov006_OpenModelView opens. */
-#include "game/script_player.h"
+#include "game/script_lists.h"
+#include "game/script_objects.h"
 
-extern char gModelViewCameraCommands[];
-extern char gModelViewLightSetCommands[];
-extern char gModelViewEffect0Commands[];
-extern char gModelViewEffect1Commands[];
-extern char gModelViewEffect2Commands[];
-extern char gModelViewEffect3Commands[];
-extern char gModelViewModel0Commands[];
-extern char gModelViewModel1Commands[];
+extern u32 gModelViewEffect3Commands[];
+extern u32 gModelViewModel0Commands[];
+extern u32 gModelViewModel1Commands[];
 
-struct {
-    unsigned int begin;
-    ScriptPart parts[8];
-    unsigned int end;
-} gModelViewScript = {
-    SCRIPT_BEGIN,
+ScriptList8 gModelViewScript = {
     {
-        { gModelViewCameraCommands, 1 },
-        { gModelViewLightSetCommands, 2 },
-        { gModelViewEffect0Commands, 6 },
-        { gModelViewEffect1Commands, 6 },
-        { gModelViewEffect2Commands, 6 },
-        { gModelViewEffect3Commands, 6 },
-        { gModelViewModel0Commands, 3 },
-        { gModelViewModel1Commands, 3 },
+        SCRIPT_BEGIN,
+        {
+            { gModelViewCameraCommands, OBJECT_CAMERA },
+            { gModelViewLightSetCommands, OBJECT_LIGHTS },
+            { gModelViewEffect0Commands, OBJECT_EFFECT },
+            { gModelViewEffect1Commands, OBJECT_EFFECT },
+            { gModelViewEffect2Commands, OBJECT_EFFECT },
+            { gModelViewEffect3Commands, OBJECT_EFFECT },
+            { gModelViewModel0Commands, OBJECT_3D },
+            { gModelViewModel1Commands, OBJECT_3D },
+        },
+        SCRIPT_END,
     },
-    SCRIPT_END,
 };

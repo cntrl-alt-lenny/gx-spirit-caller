@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "game/duel_select_text.h"
 
-int gDuelSelectCursorText = 0x8481;
+signed char gDuelSelectCursorText[4] = "\x81\x84";

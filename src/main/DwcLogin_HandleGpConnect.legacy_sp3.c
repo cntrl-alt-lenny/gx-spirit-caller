@@ -11,7 +11,7 @@ extern int Dwc_OpenPeerSocket(void);
 extern void DwcLogin_HandleProfileReply(GpConnection **gp, GpProfileReply *profile, void *arg);
 extern int DwcLogin_CheckGpResult(int result);
 extern void DwcLogin_FailLogin(int error, int detail);
-extern int DwcFriends_SetPresence(int status, char *statusText, char *location);
+extern int DwcFriends_SetPresence(int status, char *statusString, char *locationString);
 extern int DwcMatch_InitServerReporting(int profileId);
 
 void DwcLogin_HandleGpConnect(GpConnection **gp, GpLoginReply *reply, void *arg) {

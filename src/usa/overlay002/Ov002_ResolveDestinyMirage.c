@@ -1,45 +1,47 @@
-struct Ov002CardWord;
-#include "game/ov002_choice_ids.h"
+#include "../game/ov002_effect_steps.h"
 
-typedef unsigned int u32;
-typedef unsigned short u16;
-struct Obj { u16 id; u16 side : 1; u16 rest : 15; };
-struct State { char pad[0x5a8]; int state; int count; int index; };
-extern struct State gOv002_Chain;
-extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
-struct Ov002CardWord;
-extern struct Ov002CardWord *Ov002_GetListCardByOrder(int order);
-extern int Ov002_CountFreeMonsterZones(int arg0);
-extern int Ov002_CanSpecialSummon(int a);
+#define SUMMON_COUNT EFFECTS.targetIndex
+#define SUMMON_INDEX EFFECTS.dieAttempt /* scratch index into the list */
+
+extern Ov002CardWord *Ov002_GetListCardByOrder(int order);
+extern int Ov002_CountFreeMonsterZones(int player);
+extern int Ov002_CanSpecialSummon(int player);
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
-extern int Ov002_ListCards(int player, int card, int filter);
-extern void Ov002_StartSpecialSummonAskPosition(int player, struct Ov002CardWord *card, int faceUp, int sourceAndFlags);
-int Ov002_ResolveDestinyMirage(struct Obj *p) {
-    int n;
-    switch (gOv002_Chain.state) {
-    case 0x80:
-        if (Ov002_CanSpecialSummon(p->side) == 0) return 0;
-        n = Ov002_ListCards(p->side, p->id, 0);
-        if (n == 0) return 0;
-        if (n >= Ov002_CountFreeMonsterZones(p->side))
-            n = Ov002_CountFreeMonsterZones(p->side);
-        Ov002_ShowPrompt(p->side, MSG_SUMMON_MONSTERS);
-        gOv002_Chain.count = n;
-        gOv002_Chain.index = 0;
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card,
+        int faceUp, int sourceAndFlags);
+
+/* Summon a fixed number of list entries in order, capped by free zones. */
+int Ov002_ResolveDestinyMirage(Ov002Effect *effect) {
+    int limit;
+    switch (EFFECTS.resolveResult) {
+    case RESOLVE_BEGIN:
+        if (Ov002_CanSpecialSummon(effect->player) == 0) {
+            return 0;
+        }
+        limit = Ov002_ListCards(effect->player, effect->id, 0);
+        if (limit == 0) {
+            return 0;
+        }
+        if (limit >= Ov002_CountFreeMonsterZones(effect->player))
+            limit = Ov002_CountFreeMonsterZones(effect->player);
+        Ov002_ShowPrompt(effect->player, MSG_SUMMON_MONSTERS);
+        SUMMON_COUNT = limit;
+        SUMMON_INDEX = 0;
         return 0x7f;
     case 0x7f:
-        n = gOv002_Chain.count;
-        if (n >= 0x20) n = 0x20;
-        Ov002_OpenCardList(p->side, n + 6, p->id, 0);
+        limit = SUMMON_COUNT;
+        if (limit >= 0x20) {
+            limit = 0x20;
+        }
+        Ov002_OpenCardList(effect->player, limit + LIST_CHOOSE_ONE, effect->id, 0);
         Ov002_BeginEventGroup();
         return 0x7e;
     case 0x7e:
-        if (gOv002_Chain.index < gOv002_Chain.count) {
-            struct Ov002CardWord *entry = Ov002_GetListCardByOrder(gOv002_Chain.index + 1);
-            Ov002_StartSpecialSummonAskPosition(p->side, entry, 1, p->id << 16);
-            gOv002_Chain.index++;
+        if (SUMMON_INDEX < SUMMON_COUNT) {
+            Ov002CardWord *entry = Ov002_GetListCardByOrder(SUMMON_INDEX + 1);
+            Ov002_StartSpecialSummonAskPosition(effect->player, entry, 1, effect->id << 16);
+            SUMMON_INDEX++;
             return 0x7e;
         }
         Ov002_EndEventGroup();

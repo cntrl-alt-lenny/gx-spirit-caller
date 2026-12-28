@@ -21,7 +21,7 @@ extern int Ov002_IsDialogBlocking(struct Ov002Dialog *dialog);
 extern void Ov002_RequestDialogClose(struct Ov002Dialog *dialog);
 extern int Ov002_IsWaitingForPlayer(int player);
 extern void Ov002_ClearSelectionAction(void);
-extern void Ov002_ClearSelectableMasks(struct Ov002BoardMarkers *board);
+extern void Ov002_ClearSelectableMasks(Ov002BoardMarkers *board);
 extern void Ov002_EndDuelWithPlayerLoss(int loser);
 struct SoundEntry;
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
@@ -31,9 +31,8 @@ static inline long isStatusNegative(void) {
     return gOv002_DuelStatus.unk3C < 0;
 }
 
-/* Runs the turn clock, which is set at the start of the duel and of each turn, and the one for the
- * whole duel. The turn clock stands still at times (Ov002_IsWaitingForPlayer). When it ends, the local
- * player loses, or only the dialogue closes if the status value is negative. */
+/* The duel and turn have separate clocks. A negative status lets the turn timer
+ * close the dialogue without ending the duel. */
 void Ov002_UpdateDuelTimers(void) {
     int elapsed = gSharedState.extraFrames + 1;
 

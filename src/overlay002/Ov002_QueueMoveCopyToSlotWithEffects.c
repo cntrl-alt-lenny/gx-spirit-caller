@@ -39,7 +39,7 @@ void Ov002_QueueMoveCopyToSlotWithEffects(int sourcePlayer, int area, int copy, 
             case 0x1ad8:
                 if (node->value == copy) {
                     Ov002_QueueAddSlotEffect(targetPlayer, slot, node->effectId,
-                            (u16)((kind & 15) | ((u8)(node->unk2 & 15) << 4)), 0);
+                            (u16)((kind & 15) | ((u8)(node->parameter & 15) << 4)), 0);
                 }
                 break;
             }

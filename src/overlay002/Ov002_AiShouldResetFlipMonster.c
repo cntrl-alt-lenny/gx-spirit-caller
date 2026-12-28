@@ -2,7 +2,7 @@
 
 extern int Card_GetFlipKind(int id);
 extern int Ov002_CanChangeBattlePosition(int player, int slot);
-extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_GetSlotAttack(int player, int slot);
 
 int Ov002_AiShouldResetFlipMonster(Ov002Effect *effect) {
     int i;

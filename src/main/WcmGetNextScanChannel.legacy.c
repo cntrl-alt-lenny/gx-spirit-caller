@@ -1,23 +1,24 @@
-/* WcmGetNextScanChannel: starting at x, find the first of 13 consecutive values
- * (mod 13, 1-based) whose bit is clear in the mask at gWcmWork + 0x2264;
- * return it. */
-extern unsigned char *gWcmWork;
+#include "game/library_objects.h"
 
-unsigned short WcmGetNextScanChannel(int x) {
-    int n;
-    int k;
+extern WcmWork *gWcmWork;
+
+/* Search channels 1 to 13 after the previous channel. With no bit set, wrap to the
+ * first channel tried. */
+unsigned short WcmGetNextScanChannel(int previous) {
+    int skipped;
+    int candidate;
     int mask;
 
-    k = x;
-    n = 0;
-    mask = *(int *)(gWcmWork + 0x2000 + 0x264);
+    candidate = previous;
+    skipped = 0;
+    mask = gWcmWork->option;
 
     do {
-        if ((mask & (1 << (k % 13 + 1))) != 0) {
+        if ((mask & (1 << (candidate % 13 + 1))) != 0) {
             break;
         }
-        n++;
-        k++;
-    } while (n < 13);
-    return (x + n) % 13 + 1;
+        skipped++;
+        candidate++;
+    } while (skipped < 13);
+    return (previous + skipped) % 13 + 1;
 }

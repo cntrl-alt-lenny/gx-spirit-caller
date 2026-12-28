@@ -4,7 +4,7 @@
 
 enum { OWN_SPELLS = 1, OPPOSING_SPELLS = 2, ALL_SPELLS = OWN_SPELLS | OPPOSING_SPELLS };
 
-extern char gOv002_Chain[];
+#include "../game/ov002_chain.h"
 extern char gOv002_Duel_SlotActive[];
 extern char gOv002_Duel_SlotFlags[];
 extern int Ov002_GetSlotCardId(int player, int slot);
@@ -12,10 +12,10 @@ extern int Ov002_CountEnabledLinksFromPlayer(int player, int slot, int sourceId,
 extern int Ov002_IsEffectMonsterInSlot(int player, int slot);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 extern int Ov002_CountActiveCards(int id);
-extern int Ov002_IsFieldSpell(int arg0);
+extern int Ov002_IsFieldSpell(int cardId);
 
 /* Which Spells the monster in this slot is immune to: the OWN_SPELLS and OPPOSING_SPELLS bits.
- * Nothing is immune while the chain's word at 0x5c4 is set. */
+ */
 int Ov002_GetSpellImmunityMask(int player, int slot) {
     int id = Ov002_GetSlotCardId(player, slot);
     int result = 0;
@@ -28,7 +28,7 @@ int Ov002_GetSpellImmunityMask(int player, int slot) {
     if (slot >= MONSTER_SLOTS) {
         return 0;
     }
-    if (*(int *)(gOv002_Chain + 0x5c4) != 0) {
+    if (EFFECTS.ignoreSpellTrapImmunity != 0) {
         return 0;
     }
     row = (player & 1) * (int)sizeof(Ov002Player);

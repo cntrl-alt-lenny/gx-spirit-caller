@@ -1,10 +1,10 @@
 #include "../game/ov004_core.h"
 
 ConnectScene gOv004_Scene = {0};
-extern const char gOv004_PathCommUe[];
+extern char gOv004_PathCommUe[];
 extern const char gOv004_PathWFIcons[], gOv004_PathWLIcons[];
-extern const char gOv004_PathBgUeWifi[], gOv004_PathBgUeMusen[];
-extern const char gOv004_PathAnimeWifi1[], gOv004_PathAnimeWifi2[], gOv004_PathAnimeWifi3[];
+extern char gOv004_PathBgUeWifi[], gOv004_PathBgUeMusen[];
+extern char gOv004_PathAnimeWifi1[], gOv004_PathAnimeWifi2[], gOv004_PathAnimeWifi3[];
 extern const char gOv004_PathAnimeMusen1[], gOv004_PathAnimeMusen2[];
 extern char gOv004_FontMemory[FONT_MEMORY_SIZE];
 /* Overlay 6: the scenes of the trunk and the recipes. */
@@ -501,7 +501,7 @@ int Ov004_EndWirelessScene(void) {
     switch (gOv004_Scene.screen) {
     case SCREEN_DUEL:
         if (Wireless_HasActivity()) {
-            gSharedState.unkb84 = gSharedState.random % 18;
+            gSharedState.fieldBackground = gSharedState.random % 18;
             if (Wireless_IsParent()) {
                 gSharedState.player = 0;
                 gSharedState.controls[0] = 0;
@@ -511,8 +511,8 @@ int Ov004_EndWirelessScene(void) {
                 gSharedState.controls[0] = 2;
                 gSharedState.controls[1] = 0;
             }
-            gSharedState.unkbbc[0] = 0;
-            gSharedState.unkbbc[1] = 0;
+            gSharedState.duelists[0] = 0;
+            gSharedState.duelists[1] = 0;
             gSharedState.timedDuel = 0;
             gSharedState.timeLimit = -1;
             gSharedState.firstPlayer = 2;

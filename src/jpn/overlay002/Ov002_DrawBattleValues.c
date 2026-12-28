@@ -1,4 +1,4 @@
-#include "game/ov002_status.h"
+#include "../game/ov002_status.h"
 #include <nnsys/g2d.h>
 
 extern struct { int player, other, direct; } gOv002_Battle;

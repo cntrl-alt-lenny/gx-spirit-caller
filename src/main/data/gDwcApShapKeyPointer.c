@@ -1,5 +1,3 @@
-/* Pointer slot. */
+#include "game/data_strings.h"
 
-extern char gDwcApShapKey;
-
-void *gDwcApShapKeyPointer = &gDwcApShapKey;
+signed char *gDwcApShapKeyPointer = (signed char *)gDwcApShapKey;

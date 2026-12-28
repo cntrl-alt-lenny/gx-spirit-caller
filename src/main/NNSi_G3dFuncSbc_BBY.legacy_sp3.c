@@ -1,3 +1,5 @@
+#include "game/geometry_commands.h"
+
 #include <nitro/g3.h>
 #include <nitro/mi.h>
 #include <nitro/vec.h>
@@ -24,7 +26,7 @@ struct Mtx43;
 struct Mtx44;
 extern state_021a18b8_t gG3dGlobal;
 extern int gNNS_G3dGlb_CameraMtx[];
-extern int gG3dBbyGeCommands[], gG3dBbyPopAndModeParams[], gG3dBillboardYCommands_Position[], gG3dBbyScale[];
+extern int gG3dBillboardYCommands_Position[], gG3dBbyScale[];
 extern struct Mtx43 *G3d_GetInverseModelViewMatrix(void);
 extern struct Mtx43 *G3d_GetModelViewMatrix(void);
 struct MtxFx43;
@@ -121,7 +123,7 @@ void NNSi_G3dFuncSbc_BBY(G3dRenderState *o, int mode) {
             *(volatile int *)0x04000400 = 0x1b19;
             MIi_CpuSend32(gG3dBillboardYRotation.m, (void *)0x04000400, 0x3c);
         } else {
-            MIi_CpuSend32(gG3dBbyGeCommands, (void *)0x04000400, 0x48);
+            MIi_CpuSend32(&gG3dBbyGeCommands, (void *)0x04000400, 0x48);
         }
     }
     if (state == 3) {

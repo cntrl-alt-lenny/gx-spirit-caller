@@ -1,6 +1,6 @@
 #include "game/ov002_effect_rows.h"
 
-extern int Ov002_GetSlotAttack(int player, int);
+extern int Ov002_GetSlotAttack(int player, int slot);
 
 int Ov002_FitsSlotFaceUpMonsterByStoredAttack(Ov002Effect *effect, int player, int targetSlot) {
     SlotId *slot;
@@ -19,7 +19,7 @@ int Ov002_FitsSlotFaceUpMonsterByStoredAttack(Ov002Effect *effect, int player, i
     if (*(u16 *)(gOv002_Duel_SlotActive + playerOffset + slotOffset) == 0) {
         return 0;
     }
-    if (effect->unk7 != 0) {
+    if (effect->statStored != 0) {
         return effect->targets[0] == Ov002_GetSlotAttack(player, targetSlot);
     }
     return 1;

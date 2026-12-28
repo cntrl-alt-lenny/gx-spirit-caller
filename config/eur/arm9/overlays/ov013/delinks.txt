@@ -72,13 +72,37 @@ src/overlay013/gOv013_RoomMenus.c:
     complete
     .rodata start:0x021cb7b4 end:0x021cb91c
 
+src/overlay013/data/gOv013_EmptyTestFile.c:
+    complete
+    .data start:0x021cb920 end:0x021cb9b0
+
 src/overlay013/gOv013_AcademySteps.c:
     complete
     .data start:0x021cb9b0 end:0x021cb9c4
 
+src/overlay013/data/gOv013_PathNisiAtari.c:
+    complete
+    .data start:0x021cb9c4 end:0x021cbb1c
+
 src/overlay013/data/gOv013_LineBreak.c:
     complete
     .data start:0x021cbb1c end:0x021cbb20
+
+src/overlay013/data/gOv013_PathShopTome.c:
+    complete
+    .data start:0x021cbb20 end:0x021cbb60
+
+src/overlay013/data/gOv013_PathReferenceRet.c:
+    complete
+    .data start:0x021cbb60 end:0x021cbb7c
+
+src/overlay013/data/gOv013_PathReference.c:
+    complete
+    .data start:0x021cbb7c end:0x021cbbd0
+
+src/overlay013/data/gOv013_PathSave.c:
+    complete
+    .data start:0x021cbbd0 end:0x021cbc00
 
 src/overlay013/bss/data_ov013_bss.s:
     complete

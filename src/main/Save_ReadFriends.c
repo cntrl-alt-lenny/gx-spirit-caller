@@ -3,9 +3,10 @@
 
 #include "game/friend.h"
 
-/* These two labels must remain a word array and a scalar to match the load order. */
-extern int gSaveState[];
-extern u32 data_020c3f48;            /* largest lastMet value */
+#include "game/save_words.h"
+
+/* The error word immediately follows the sleep flag in Save_CheckBackup. */
+#define SAVE_ERROR SAVE_STATE.error
 extern int CARD_IsEnabled(void);
 extern void Cartridge_LockBackup(int lock_id);
 extern void Cartridge_UnlockBackup(int lock_id);
@@ -25,9 +26,9 @@ int Save_ReadFriends(Friend *friends) {
         lock = OS_GetLockID();
         if (lock != -3) {
             Cartridge_LockBackup((u16)lock);
-            gSaveState[1] |= !CARDi_RequestStreamCommand(0x8000, (unsigned int)header, 8, 0, 0, 0, 6, 1, 0);
-            if (gSaveState[1] == 0 && header[0] == 0x59474652) {
-                gSaveState[1] |= !CARDi_RequestStreamCommand(0x8008, (unsigned int)friends,
+            SAVE_ERROR |= !CARDi_RequestStreamCommand(0x8000, (unsigned int)header, 8, 0, 0, 0, 6, 1, 0);
+            if (SAVE_ERROR == 0 && header[0] == 0x59474652) {
+                SAVE_ERROR |= !CARDi_RequestStreamCommand(0x8008, (unsigned int)friends,
                     sizeof(Friend) * MAX_FRIENDS, 0, 0, 0, 6, 1, 0);
                 if (header[1] == Save_GetChecksum(friends, sizeof(Friend) * MAX_FRIENDS)) {
                     ok = 1;
@@ -46,12 +47,12 @@ int Save_ReadFriends(Friend *friends) {
 
     for (i = 0; i < MAX_FRIENDS; i++, friends++) {
         if (friends->isUsed) {
-            if (friends->lastMet > data_020c3f48) {
-                data_020c3f48 = friends->lastMet;
+            if (friends->lastMet > data_020c3f48[0].lastMet) {
+                data_020c3f48[0].lastMet = friends->lastMet;
             }
         }
     }
-    if (gSaveState[1] == 0 && ok) {
+    if (SAVE_ERROR == 0 && ok) {
         return 1;
     }
     return 0;

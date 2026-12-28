@@ -5,12 +5,12 @@
 #include "../game/console_ids.h"
 
 
-/* 0 if the saved account was made on another console. */
+/* An empty login is accepted. Otherwise the console ID must be valid and match. */
 int DWC_CheckValidConsole(DwcUserData *userData) {
     /* This caller reserves one extra word after the IDs. */
     struct {
         ConsoleIds id;
-        int unk14;
+        int pad14;
     } local;
     unsigned long long userId;
 

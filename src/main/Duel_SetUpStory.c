@@ -17,5 +17,5 @@ void Duel_SetUpStory(int duelist, int duelType, int value) {
     gSharedState.controls[1] = 1;
     gSharedState.random = 0;
     gSharedState.duelType = duelType;
-    gSharedState.unkb84 = value;
+    gSharedState.fieldBackground = value;
 }

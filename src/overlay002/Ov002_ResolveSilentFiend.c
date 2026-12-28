@@ -21,7 +21,7 @@ int Ov002_ResolveSilentFiend(Ov002Effect *effect) {
     if (Ov002_CanSpecialSummon(effect->player) == 0) {
         return 0;
     }
-    if (effect->unk7 == 1) {
+    if (effect->choiceCount == 1) {
         location = Ov002_FindCard(Ov002_GetTargetCopy(effect, 0));
         halfLocation = location;
         area = halfLocation >> 8;

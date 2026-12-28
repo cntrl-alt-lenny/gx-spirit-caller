@@ -1,12 +1,13 @@
 #include "../game/ov002_effect_steps.h"
 
 extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_PassesRevivalMarkCheck(Ov002CardWord *); /* 0 if Special-Summon-only and not marked */
-extern int Ov002_CountFreeMonsterZones(int arg0);
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_PassesRevivalMarkCheck(Ov002CardWord *card); /* 0 if Special-Summon-only and not marked */
+extern int Ov002_CountFreeMonsterZones(int player);
+extern int Ov002_CanSpecialSummon(int player);
 extern int Ov002_DrawCards(int player, int count);
 /* Special Summons a card. The player chooses the position. */
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
+        int sourceAndFlags);
 
 /* The opponent draws two cards. Then the chosen monster is summoned from the Graveyard if it is
  * still there and the player can summon it. */
@@ -22,7 +23,7 @@ int Ov002_ResolveLevelModulation(Ov002Effect *effect) {
     if (!Ov002_CanSpecialSummon(player)) {
         return 0;
     }
-    if (effect->unk7 == 1) {
+    if (effect->choiceCount == 1) {
         graveIndex = Ov002_FindInGrave(player, Ov002_GetTargetCopy(effect, 0));
         if (graveIndex >= 0) {
             card = &DUEL.players[player & 1].grave[graveIndex];

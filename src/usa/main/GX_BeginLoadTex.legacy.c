@@ -1,11 +1,6 @@
-/* Where textures go for each set of texture banks, in units of 0x1000: up to two blocks. */
-typedef struct {
-    unsigned short firstAddr;
-    unsigned short secondAddr;     /* 0 when there is one block */
-    unsigned short firstBlockSize;
-} TextureBankLoad;
+#include "../game/display_tables.h"
 
-extern const TextureBankLoad gGxTextureBankLoadTable[];
+/* The selected banks, both addresses and the first block size in bytes. */
 extern int gGxLoadTexBanks;
 extern int gGxLoadTexFirstAddr;
 extern int gGxLoadTexSecondAddress;

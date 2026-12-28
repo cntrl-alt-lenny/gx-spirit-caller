@@ -1,17 +1,12 @@
 #include "ov004_wifi.h"
-
-typedef struct {
-    u8 digits[4];
-} DigitGroup;
-
-extern const DigitGroup gOv004_AddressGroupMaximum;    /* "255" */
+#include "ov004_setup_tables.h"
 
 extern int DWC_BACKUPlCheckAddress(const u8 *address);
 
 /* Whether the digits make a valid address, or a subnet mask when one is asked
  * for. */
 int Ov004_IsAddressEntryValid(void) {
-    DigitGroup max = gOv004_AddressGroupMaximum;
+    UiDigitGroup max = gOv004_AddressGroupMaximum;
     const u8 *group;
     int j;
     int i;

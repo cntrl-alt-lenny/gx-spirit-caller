@@ -1,38 +1,37 @@
 /* gDuelEffectSubScript: the second script that Ov002_InitDuelEffects opens. */
-#include "game/script_player.h"
+#include "game/script_lists.h"
+#include "game/script_objects.h"
 
-extern char gDuelEffectSubModelCommands0[];
-extern char gDuelEffectSubModelCommands1[];
-extern char gDuelEffectSubModelCommands2[];
-extern char gDuelEffectSubModelCommands3[];
-extern char gDuelEffectSubModelCommands4[];
-extern char gDuelEffectSubModelCommands5[];
-extern char gDuelEffectSubModelCommands6[];
-extern char gDuelEffectSubModelCommands7[];
-extern char gDuelEffectSubModelCommands8[];
-extern char gDuelEffectSubStat9ModelCommands[];
-extern char gDuelEffectSubDetailModelCommands[];
-extern char gDuelEffectSubPopupModelCommands[];
+extern u32 gDuelEffectSubModelCommands0[];
+extern u32 gDuelEffectSubModelCommands1[];
+extern u32 gDuelEffectSubModelCommands2[];
+extern u32 gDuelEffectSubModelCommands3[];
+extern u32 gDuelEffectSubModelCommands4[];
+extern u32 gDuelEffectSubModelCommands5[];
+extern u32 gDuelEffectSubModelCommands6[];
+extern u32 gDuelEffectSubModelCommands7[];
+extern u32 gDuelEffectSubModelCommands8[];
+extern u32 gDuelEffectSubStat9ModelCommands[];
+extern u32 gDuelEffectSubDetailModelCommands[];
+extern u32 gDuelEffectSubPopupModelCommands[];
 
-struct {
-    unsigned int begin;
-    ScriptPart parts[12];
-    unsigned int end;
-} gDuelEffectSubScript = {
-    SCRIPT_BEGIN,
+ScriptList12 gDuelEffectSubScript = {
     {
-        { gDuelEffectSubModelCommands0, 3 },
-        { gDuelEffectSubModelCommands1, 3 },
-        { gDuelEffectSubModelCommands2, 3 },
-        { gDuelEffectSubModelCommands3, 3 },
-        { gDuelEffectSubModelCommands4, 3 },
-        { gDuelEffectSubModelCommands5, 3 },
-        { gDuelEffectSubModelCommands6, 3 },
-        { gDuelEffectSubModelCommands7, 3 },
-        { gDuelEffectSubModelCommands8, 3 },
-        { gDuelEffectSubStat9ModelCommands, 3 },
-        { gDuelEffectSubDetailModelCommands, 3 },
-        { gDuelEffectSubPopupModelCommands, 3 },
+        SCRIPT_BEGIN,
+        {
+            { gDuelEffectSubModelCommands0, OBJECT_3D },
+            { gDuelEffectSubModelCommands1, OBJECT_3D },
+            { gDuelEffectSubModelCommands2, OBJECT_3D },
+            { gDuelEffectSubModelCommands3, OBJECT_3D },
+            { gDuelEffectSubModelCommands4, OBJECT_3D },
+            { gDuelEffectSubModelCommands5, OBJECT_3D },
+            { gDuelEffectSubModelCommands6, OBJECT_3D },
+            { gDuelEffectSubModelCommands7, OBJECT_3D },
+            { gDuelEffectSubModelCommands8, OBJECT_3D },
+            { gDuelEffectSubStat9ModelCommands, OBJECT_3D },
+            { gDuelEffectSubDetailModelCommands, OBJECT_3D },
+            { gDuelEffectSubPopupModelCommands, OBJECT_3D },
+        },
+        SCRIPT_END,
     },
-    SCRIPT_END,
 };

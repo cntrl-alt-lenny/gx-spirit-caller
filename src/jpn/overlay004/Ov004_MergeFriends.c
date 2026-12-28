@@ -1,7 +1,6 @@
 #include "ov004_wifi_task.h"
 
-/* The library may find that two records are the same person: the results are added, and the record
- * of the later meeting stays. Then the opponent's record is renewed, if there is one. */
+/* Merge duplicates, keep the later meeting and refresh a supplied opponent if a friend matches. */
 void Ov004_MergeFriends(Friend *opponent) {
     u8 *sameAs = Wifi_GetDuplicateFriendMap();       /* for each record: the other one + 1, or 0 */
     int i;
@@ -39,6 +38,7 @@ void Ov004_MergeFriends(Friend *opponent) {
             slot++;
         }
     }
+    /* A second gap can move into the position just checked. */
     for (i = 0; i < MAX_FRIENDS; i++) {
         if (!scene->friends[i].isUsed) {
             for (slot = i; slot < MAX_FRIENDS - 1; slot++) {

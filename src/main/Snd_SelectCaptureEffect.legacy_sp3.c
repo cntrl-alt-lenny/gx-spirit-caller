@@ -1,9 +1,9 @@
 #include <nitro/mi.h>
 #include <nitro/os_irq.h>
 #include "game/library_objects.h"
+#include "game/capture_history.h"
 
 extern SndCaptureEffect gSndCaptureEffect;
-extern char gSndCaptureEffectHistory[]; /* the history of the effects */
 extern void SNDi_SetSurroundDecay(int decay);
 extern void Snd_ApplyStereoDifference(short *a, short *b, unsigned int size, void *work);
 extern void Snd_ApplyDelayedCrossfeed(short *a, short *b, unsigned int size, void *work);

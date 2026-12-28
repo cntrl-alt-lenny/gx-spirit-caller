@@ -1,13 +1,8 @@
 #include "ov004_wifi.h"
-
-typedef struct {
-    int id[3];
-} MessageTable;
-
-extern MessageTable gOv004_SettingsSavedMessages;
+#include "ov004_setup_tables.h"
 
 void Ov004_WaitForSettingsSavedFade(void) {
-    MessageTable table = gOv004_SettingsSavedMessages;
+    UiSavedMessages table = gOv004_SettingsSavedMessages;
     int choice;
 
     if (Ov004_IsFading(UI_TOP)) {

@@ -3,7 +3,7 @@
 #include "game/card_ids.h"
 
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CanIncreaseSlotCounter(int arg0, int arg1);
+extern int Ov002_CanIncreaseSlotCounter(int player, int slot);
 extern void Ov002_QueueIncrementOrResetSlotCounter(int player, int slot, int increment);
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 
@@ -22,10 +22,9 @@ int Ov002_StandbyFutureFusion(int player) {
                     flags = DUEL.players[side].slots[slot].flags;
                     faceUp = DUEL.players[side].slots[slot].faceUp;
                     if (EFFECT_ACTIVE(faceUp, flags)) {
-                        Ov002_TryTriggerEffect((((unsigned)player << 31) & 0x80000000) |
-                                                       TRIGGER_BITS(EVENT_STANDBY) |
-                                                       (((unsigned)slot << 16) & 0x1f0000) |
-                                                       FUTURE_FUSION,
+                        Ov002_TryTriggerEffect(
+                                CARD_TRIGGER(TRIGGER_BITS(EVENT_STANDBY), player, slot,
+                                        FUTURE_FUSION),
                                 (u16)(COPY(DUEL.players[side].slots[slot].card)), 0);
                     }
                     DUEL.scanIndex++;

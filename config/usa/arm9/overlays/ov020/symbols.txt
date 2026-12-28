@@ -70,7 +70,7 @@ gOv020_PathTrue0 kind:data(any) addr:0x021ade58
 gOv020_PathTrue1 kind:data(any) addr:0x021ade70
 gOv020_BgFiles kind:data(any) addr:0x021ade88
 gOv020_QuizSteps kind:data(any) addr:0x021adea0
-gOv020_SpriteNcgrFiles kind:data(any) addr:0x021adebc
+gOv020_SpriteFiles kind:data(any) addr:0x021adebc
 gOv020_SpriteNclrFiles kind:data(any) addr:0x021adec0
 gOv020_SpriteNanrFiles kind:data(any) addr:0x021adec4
 gOv020_SpriteNcerFiles kind:data(any) addr:0x021adec8

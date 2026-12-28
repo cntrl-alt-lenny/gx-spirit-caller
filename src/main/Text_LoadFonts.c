@@ -1,7 +1,7 @@
+#include "game/font_paths.h"
+
 #include "game/text.h"
 #include <nitro/os_format.h>
-
-extern char *gFontPathFormats[];
 
 void Text_LoadFonts(int mask) {
     char path[32];

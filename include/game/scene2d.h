@@ -9,6 +9,8 @@
 #ifndef GAME_SCENE2D_H_
 #define GAME_SCENE2D_H_
 
+#include "game/display_tables.h"
+
 #include "types.h"
 #include "memory.h"
 #include "deck_cards.h"
@@ -160,8 +162,8 @@ typedef struct {
     int (*poll)(void);
     u32 interruptFlags;
     int resetEnabled;
-    int unk01c;                     /* 1 after a page of overlay 6 has drawn its texts again */
-    int unk020;
+    union { int unk01c, finishLoads; };       /* drain the queues before the next frame */
+    union { int unk020, vramMovesPending; };  /* textures or palettes */
     int creditsByPassword;          /* the password scene started the credits, they return to it */
     int searchPlace;                /* 0x28: where Array_FindSorted stopped, or what it found */
     union {
@@ -184,7 +186,10 @@ typedef struct {
     int part;                       /* of a step that takes more than one frame */
     int unkb74, unkb78;             /* cleared when the scene changes */
     int music, lastMusic;           /* 0xb7c */
-    u32 unkb84;                     /* 0 to 17, at random for a duel of two consoles */
+    union {
+        u32 unkb84;
+        u32 fieldBackground;        /* Ov002_LoadDuelField takes this modulo 49 */
+    };
     int duelType;                   /* 0xb88: 0 a single duel, 1 a match */
     int puzzle;                     /* 0xb8c: the duel puzzle that was started last */
     u32 gameNumber;                 /* 0xb90: in a match, from 0 */
@@ -198,7 +203,7 @@ typedef struct {
     int timeLimit;                  /* 0xbb4: of the duel, in frames; -1: none */
     /* 0xbb8: cleared when a duel starts; Ov002_StartScreenCommand sets it for the opponent's
      * Uria, Hamon or Raviel */
-    int unkbb8;
+    union { int unkbb8, opponentSummonedUriaHamonOrRaviel; };
     union {
         int duelists[2];
         int unkbbc[2];              /* same pair in the wireless scenes */
@@ -317,7 +322,12 @@ typedef struct {
         u32 anySpirit;
     };
     int newTitle;                   /* a title came since the last visit to the closet */
-    u32 unkA7c : 10, wins : 10, losses : 8, draws : 4;  /* added to those of the duelists */
+    union {
+        struct {
+            u32 unkA7c : 10, wins : 10, losses : 8, draws : 4;
+        };
+        u32 linkDuels : 10;         /* completed games over a link, including each game of a match */
+    };
     SavedSpirit spiritStates[16];   /* 0xa80: spirit 1 is the first one */
     u8 deckNameLanguage;            /* 0xb00 */
     char deckName[25];
@@ -335,7 +345,11 @@ typedef struct {
     u32 spentAtTome, spentElsewhere;        /* 0x1854: points for packs */
     u16 shopFlags;                  /* 0x185c: SHOP_FLAG_ in ov008_core.h */
     u16 pad185e;
-    int unk1860, unk1864;
+    int unk1860;
+    union {
+        int unk1864;
+        int collectedPacks;         /* bit 0 for pack 1, set by Store_ChooseScripts at 80% */
+    };
     /* One bit for each item of the tutorial's tree, then for each duel puzzle. */
     u32 tutorialShown[8];           /* 0x1868: it is in the list */
     u32 tutorialRead[8];
@@ -511,14 +525,16 @@ typedef struct CellAnimation {
         SpriteCell *currentCell;
     };
     CellBank *cellBank;
-    int unk34;
+    union {
+        int unk34;
+        int transferHandle;         /* -1 when there is no cell transfer */
+    };
     int transform;
     int unk3c, unk40;
     short x, y;                     /* 0x44 */
     int unk48[3];
 } CellAnimation;                    /* 0x54 bytes */
 #define CELL_SIZE 8
-
 
 /* Animations with the functions of the sprite library. */
 enum { VRAM_2D_MAIN = 1, VRAM_2D_SUB = 2 };                 /* where a picture or palette goes */
@@ -618,8 +634,6 @@ extern void Text_SetDelay(TextState *text, u32 delay);
 extern int Text_UpdateTyping(TextState *text);
 extern u32 Text_IsFull(TextState *text);                  /* is it full? */
 extern void Text_SetSpacing(TextState *text, int advance, int lineHeight);
-extern u16 gTextPalette[16];                   /* a palette for texts: sixteen greys */
-extern u16 data_020b4748[16];                   /* one with colours; 15 is white */
 
 struct CardFiles;
 extern int CardData_SetWork(struct CardFiles *files);        /* gives the texts of the game a place to live */

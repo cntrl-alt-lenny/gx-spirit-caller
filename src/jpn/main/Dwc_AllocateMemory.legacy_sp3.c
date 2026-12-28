@@ -1,6 +1,5 @@
-typedef void *(*fn_t)(int x, int y, int z);
-extern fn_t gDwcAllocFunc;
+extern void *(*gDwcAllocFunc)(int allocationKind, int size, int alignment);
 
-void *Dwc_AllocateMemory(int arg0, int arg1) {
-    return gDwcAllocFunc(arg0, arg1, 0x20);
+void *Dwc_AllocateMemory(int allocationKind, int size) {
+    return gDwcAllocFunc(allocationKind, size, 32);
 }

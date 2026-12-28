@@ -1,6 +1,6 @@
 #include "../game/ov002_duel.h"
 
-typedef struct { u32 count; char pad4[0x864]; } GraveCount;
+typedef struct { u32 count; char pad4[sizeof(Ov002Player) - sizeof(u32)]; } GraveCount;
 
 #define PLAYER_AT(offset) ((Ov002Player *)((char *)&gOv002_Duel + (offset)))
 
@@ -24,8 +24,8 @@ void Ov002_MoveGraveCopyToEnd(int player, int copy) {
         do {
             if (copy == card->index * 2 + card->player) {
                 /* The entry just past the Grave holds the card while the others move. */
-                Ov002_SwapCardWords(((Ov002Player *)((char *)&gOv002_Duel + offset))->grave + i,
-                        ((Ov002Player *)((char *)&gOv002_Duel + offset))->grave + count);
+                Ov002_SwapCardWords(PLAYER_AT(offset)->grave + i,
+                        PLAYER_AT(offset)->grave + count);
                 if ((u32)i < *(u32 *)((char *)gOv002_Duel_GraveCount + offset)) {
                     do {
                         Ov002_CopyCardWord(&row->grave[i], &PLAYER_AT((u32)offset)->grave[i + 1]);

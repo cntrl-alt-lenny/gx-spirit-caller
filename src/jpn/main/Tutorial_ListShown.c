@@ -16,8 +16,9 @@ enum {
 #define WORD(words, word) (*(int *)((char *)(words) + (word) * 4))
 /* gSave.tutorialShown[word] and gSave.tutorialRead: it only matches when the offset of the array is
  * added last. */
-#define SAVED_SHOWN(word) (*(u32 *)((u32)&gSave + (word) * 4 + 0x1868))
-#define SAVED_READ ((void *)((u32)&gSave + 0x1888))
+#define SAVE_OFFSET(member) ((u32)&((Save *)0)->member)
+#define SAVED_SHOWN(word) (*(u32 *)((u32)&gSave + (word) * 4 + SAVE_OFFSET(tutorialShown)))
+#define SAVED_READ ((void *)((u32)&gSave + SAVE_OFFSET(tutorialRead)))
 
 /* Fills in which items of the tutorial are in its list: those of the saved game and the new ones,
  * whose condition is met now. A new item brings its headings with it, and all of them count as not

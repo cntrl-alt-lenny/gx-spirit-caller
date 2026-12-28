@@ -1,6 +1,6 @@
 #include "game/background_load.h"
-typedef struct { const char *path; int tileOffset; } SpriteFile;
-extern SpriteFile gOv002_CardListSpriteFiles[];
+#include "game/ov002_card_list_sprite.h"
+
 extern void *File_Load(const char *path, int alignment, int group);
 extern void Task_Invoke(void *block);
 
