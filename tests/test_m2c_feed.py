@@ -398,7 +398,7 @@ class TestBuildContext(unittest.TestCase):
         # ov002_core.h — proves the header's OWN content made it through
         # m2ctx's include-only-extraction trick, not just its includes.
         self.assertIn("struct Ov002Self", text)
-        self.assertIn("data_ov002_022cd744", text)
+        self.assertIn("gOv002_PlayerTypes", text)
         self.assertIn("Ov002_StartScreenCommand", text)
 
 
@@ -418,7 +418,7 @@ class TestRunM2C(unittest.TestCase):
     )
     def test_context_yields_named_field_not_raw_cast(self):
         # The brief-555 demo function: Ov002_ShowPrompt reads
-        # data_ov002_022cd744[a] and calls Ov002_StartScreenCommand, both
+        # gOv002_PlayerTypes[a] and calls Ov002_StartScreenCommand, both
         # declared in ov002_core.h.
         s_text = render([
             "00000000 <Ov002_ShowPrompt>:",
@@ -436,7 +436,7 @@ class TestRunM2C(unittest.TestCase):
             "  28:\te8bd8008 \tpop\t{r3, pc}",
             "0000002c <.L_data>:",
             "  2c:\t00000000                                ....",
-            "\t\t\t2c: R_ARM_ABS32\tdata_ov002_022cd744",
+            "\t\t\t2c: R_ARM_ABS32\tgOv002_PlayerTypes",
         ], "Ov002_ShowPrompt", thumb=False)
 
         without = run_m2c("Ov002_ShowPrompt", s_text, None)
@@ -444,7 +444,7 @@ class TestRunM2C(unittest.TestCase):
 
         ctx_path = build_context("eur", "ov002")
         with_ctx = run_m2c("Ov002_ShowPrompt", s_text, ctx_path)
-        self.assertIn("data_ov002_022cd744[a]", with_ctx)  # named field, not *(&sym + …)
+        self.assertIn("gOv002_PlayerTypes[a]", with_ctx)  # named field, not *(&sym + …)
         self.assertNotIn("?", with_ctx)
 
     @unittest.skipUnless(

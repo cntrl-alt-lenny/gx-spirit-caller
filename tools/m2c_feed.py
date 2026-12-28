@@ -34,8 +34,8 @@ for sibling context).
 in directly: `--context` assembles the target's module `*_core.h`
 (brief 286+'s per-overlay struct/type + shipped-signature header) into
 an m2c `--context` file via `m2ctx.py`, so drafts show named fields
-(`data_ov002_022cd744[a]`) and known signatures instead of raw
-pointer casts (`*(&data_ov002_022cd744 + (arg0 * 4))`) and `?` types.
+(`gOv002_PlayerTypes[a]`) and known signatures instead of raw
+pointer casts (`*(&gOv002_PlayerTypes + (arg0 * 4))`) and `?` types.
 
 `--fewshot K` (brief 604) prepends the top-K already-matched functions
 whose mnemonic stream is closest (BM25, `tools/retrieval_eval.py`) to
