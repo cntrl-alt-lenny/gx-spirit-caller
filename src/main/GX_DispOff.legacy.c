@@ -1,11 +1,12 @@
-extern short gGX_IsDispOn;
+#include "game/display_flag.h"
+
 extern short gGxDisplayMode;
 
 void GX_DispOff(void) {
     volatile unsigned int *reg = (volatile unsigned int *)0x4000000;
     unsigned int val = *reg;
 
-    gGX_IsDispOn = 0;
+    gGX_IsDispOn[0] = 0;
     gGxDisplayMode = (short)((val & 0x30000) >> 16);
     *reg = val & ~0x30000;
 }

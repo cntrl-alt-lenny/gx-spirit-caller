@@ -1,10 +1,8 @@
+#include "../game/reply_key.h"
+
 #include <runtime/string.h>
 
-typedef struct {
-    char s[0x100];
-} key_02060cbc_t;
 
-extern key_02060cbc_t gGsDataReplyKeyStart;
 extern int gGsDataReplyBufferIndex;
 extern char gGsDataKeySeparator[];
 extern char gGsDataReplyFieldBuffers[2][0x100];

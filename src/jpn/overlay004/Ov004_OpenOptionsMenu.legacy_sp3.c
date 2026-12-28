@@ -5,7 +5,7 @@ extern u8 gOv004_OptionsMenuChosen;
 extern UiOam *gOv004_OptionsMenuPicture;
 extern UiPoint gOv004_OptionsMenuPicturePosition;
 /* The members by their own symbols: check_references.py refuses base + offset. */
-extern const UiRectColumn gOv004_OptionsMenuCursorLeft[];
+extern const UiRectColumn gOv004_OptionsMenuCursorRects[];
 extern const UiRectColumn gOv004_OptionsMenuCursorTop[];
 extern const UiRectColumn gOv004_OptionsMenuCursorRight[];
 extern const UiRectColumn gOv004_OptionsMenuCursorBottom[];
@@ -20,7 +20,7 @@ void Ov004_OpenOptionsMenu(void) {
     UiOam_SetPosition(gOv004_OptionsMenuPicture, gOv004_OptionsMenuPicturePosition.x,
                       gOv004_OptionsMenuPicturePosition.y);
     gOv004_OptionsMenuPicture->priority = 3;
-    Ov004_ShowCursor(gOv004_OptionsMenuCursorLeft[gOv004_OptionsMenuChoice][0],
+    Ov004_ShowCursor(gOv004_OptionsMenuCursorRects[gOv004_OptionsMenuChoice][0],
                      gOv004_OptionsMenuCursorRight[gOv004_OptionsMenuChoice][0],
                      gOv004_OptionsMenuCursorTop[gOv004_OptionsMenuChoice][0],
                      gOv004_OptionsMenuCursorBottom[gOv004_OptionsMenuChoice][0]);

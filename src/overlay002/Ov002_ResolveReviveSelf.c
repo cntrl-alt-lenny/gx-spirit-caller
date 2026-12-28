@@ -1,7 +1,7 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_CountFreeMonsterZones(int bit);
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CountFreeMonsterZones(int player);
+extern int Ov002_CanSpecialSummon(int player);
 extern int Ov002_FindInGrave(int player, int copy);
 extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);

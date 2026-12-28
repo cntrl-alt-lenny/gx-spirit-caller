@@ -27,8 +27,8 @@
  *     mov   r0, #0x1                    ; return 1 (ramp started)
  *     ldmia sp!, {r3, r4, r5, pc}
  *
- * 22 ARM instructions, 0x58 bytes. Same `anim_linear_t` shape as
- * PR #115's trio, but returns int (0 = snapped-already, 1 = ramp
+ * 22 ARM instructions, 0x58 bytes. Same SoundRamp (game/sound_ramp.h)
+ * as Sound_StartRamp, but returns int (0 = snapped-already, 1 = ramp
  * computed) and knows about **signed** deltas — when Div rounds a
  * tiny negative delta to 0, the clamp goes to -1 rather than +1.
  *

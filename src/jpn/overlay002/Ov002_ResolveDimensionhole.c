@@ -6,7 +6,7 @@ extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_RemoveSlotAndKeepEffects(Ov002Effect *effect, int player, int slot, int flags);
 extern int Card_IsToken(int id);
 extern int Ov002_GetSlotController(int player, int slot, int keptOnly);
-extern void Ov002_AddPlayerEffect(int player, int effectId, int kindAndParameter, int value);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern u32 Ov002_FindCard(u32 copy);
 extern void Ov002_QueueMoveCopyToSlotWithEffects(int sourcePlayer, int area, int copy,
         int targetPlayer, int slot, int faceUp, int battlePosition);

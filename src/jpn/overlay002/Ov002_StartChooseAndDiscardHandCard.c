@@ -4,7 +4,7 @@ extern int Ov002_GetOwnListableHandAction(int a, int b, int c);
 extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
 extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
-extern void Ov002_DiscardHandCardAsCost(int arg0, int arg1);
+extern void Ov002_DiscardHandCardAsCost(int player, int handIndex);
 extern int Ov002_GetHandCardLevel(int side, int copy);
 extern unsigned int Card_GetLevel(int id);
 extern int Ov002_StartMarkOncePerTurn(Ov002Effect *effect, Ov002Effect *unusedPrevious);

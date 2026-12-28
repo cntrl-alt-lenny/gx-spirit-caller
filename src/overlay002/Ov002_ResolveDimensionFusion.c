@@ -1,46 +1,55 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_effect_steps.h"
 
-struct Self { u16 id; u16 pad[3]; u16 values[4]; };
-struct State { char pad[0x5a8]; int mode; int side; };
-extern struct State gOv002_Chain;
+#define SUMMON_PLAYER EFFECTS.targetIndex
 
 extern void *Ov002_GetCardWordByCopy(int copy);
-extern int Ov002_CountFreeMonsterZones(int arg0);
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CountFreeMonsterZones(int player);
+extern int Ov002_CanSpecialSummon(int player);
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
-extern int Ov002_ListCards(int player, int card, int filter);
 extern void Ov002_RequestCardListChoice(int player, int effectId, int value);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
-int Ov002_ResolveDimensionFusion(u16 *self) {
-    int side = gOv002_Chain.side;
-    switch (gOv002_Chain.mode) {
-    case 0x80:
-        gOv002_Chain.side = gOv002_Duel.turnPlayer;
-        self[6] = Ov002_CanSpecialSummon(0);
-        self[7] = Ov002_CanSpecialSummon(1);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
+        int sourceAndFlags);
+
+/* Save both summon permissions in targets[2..3] before resolving the turn player first. */
+int Ov002_ResolveDimensionFusion(Ov002Effect *effect) {
+    int side = SUMMON_PLAYER;
+    switch (EFFECTS.resolveResult) {
+    case RESOLVE_BEGIN:
+        SUMMON_PLAYER = DUEL.turnPlayer;
+        effect->targets[2] = Ov002_CanSpecialSummon(0);
+        effect->targets[3] = Ov002_CanSpecialSummon(1);
         Ov002_BeginEventGroup();
         return 0x7f;
     case 0x7f:
-        if (((struct Self *)self)->values[side + 2] == 0) return 0x78;
-        if (Ov002_CountFreeMonsterZones(side) < Ov002_ListCards(side, self[0], 0))
-            self[5] = Ov002_CountFreeMonsterZones(side);
+        if (effect->targets[side + 2] == 0) {
+            return 0x78;
+        }
+        if (Ov002_CountFreeMonsterZones(side) < Ov002_ListCards(side, effect->id, 0))
+            effect->targets[1] = Ov002_CountFreeMonsterZones(side);
         else
-            self[5] = Ov002_ListCards(side, self[0], 0);
-        if (self[5] == 0) return 0x78;
+            effect->targets[1] = Ov002_ListCards(side, effect->id, 0);
+        if (effect->targets[1] == 0) {
+            return 0x78;
+        }
         return 0x7e;
     case 0x7e:
-        Ov002_RequestCardListChoice(side, self[0], self[5]);
-        self[4] = 0;
+        Ov002_RequestCardListChoice(side, effect->id, effect->targets[1]);
+        effect->targets[0] = 0;
         return 0x7d;
     case 0x7d:
-        if (self[4] >= self[5]) return 0x78;
-        Ov002_StartSpecialSummonAskPosition(side, Ov002_GetCardWordByCopy(gOv002_Duel.replyValues[self[4] + 1]), 1, 0);
-        self[4]++;
+        if (effect->targets[0] >= effect->targets[1]) {
+            return 0x78;
+        }
+        Ov002_StartSpecialSummonAskPosition(side,
+                Ov002_GetCardWordByCopy(DUEL.replyValues[effect->targets[0] + 1]), 1, 0);
+        effect->targets[0]++;
         return 0x7d;
     case 0x78:
-        gOv002_Chain.side = 1 - side;
-        if (gOv002_Chain.side != gOv002_Duel.turnPlayer) return 0x7f;
+        SUMMON_PLAYER = 1 - side;
+        if (SUMMON_PLAYER != DUEL.turnPlayer) {
+            return 0x7f;
+        }
         Ov002_EndEventGroup();
         return 0;
     default: return 0;

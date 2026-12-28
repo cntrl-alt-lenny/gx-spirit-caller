@@ -6,10 +6,11 @@ extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
 extern int Ov002_ResolveDestroyByExtremeStat(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 
-int Ov002_ResolveChthonianBlast(Ov002Effect *effect, Ov002Effect *arg1) {
+int Ov002_ResolveChthonianBlast(Ov002Effect *effect, Ov002Effect *previous) {
     int result;
-    if (EFFECTS.resolveResult != 0x78)
-        return Ov002_ResolveDestroyByExtremeStat(effect, arg1);
+    if (EFFECTS.resolveResult != 0x78) {
+        return Ov002_ResolveDestroyByExtremeStat(effect, previous);
+    }
     Ov002_BeginEventGroup();
     Ov002_DestroySlots(effect, EFFECTS.targetIndex);
     Ov002_DealEffectDamage(effect, 1 - effect->player, (unsigned)effect->targets[0] >> 1);

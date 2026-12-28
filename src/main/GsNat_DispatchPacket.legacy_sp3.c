@@ -5,7 +5,7 @@ typedef struct { unsigned char bytes[21]; } Packet;
 typedef struct Object Object;
 typedef struct Header Header;
 extern int GsNat_HasPacketMarker(const unsigned char *arg);
-extern void GsNat_HandlePacketTypes1And2(Object *o, Packet *p, Header *h);
+extern void GsNat_HandlePacketTypes1And2(Object *negotiation, Packet *packet, Header *from);
 extern void GsNat_HandlePeerPacket(GsNatNegotiation *negotiation, GsNatPacket *packet,
     SocketAddress *from);
 extern void GsNat_HandleNegotiationResult(GsNatNegotiation *negotiation, GsNatPacket *packet,

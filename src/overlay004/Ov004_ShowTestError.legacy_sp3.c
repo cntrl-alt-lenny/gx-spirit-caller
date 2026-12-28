@@ -1,18 +1,17 @@
 #include "ov004_wifi.h"
+#include "ov004_setup_tables.h"
 
 
-typedef struct {
-    u16 x;
-    u16 y;
-    u16 width;
-    u16 height;
-} TextArea;
+const UiPoint gOv004_TestErrorNumberPositions[] = {
+    { 98, 34 },
+    { 98, 34 },
+    { 61, 34 },
+    { 101, 34 },
+    { 108, 34 },
+    { 52, 34 },
+};
 
-extern const u8 gOv004_TestErrorFonts[];
-extern const TextArea gOv004_TestErrorTextArea;
-extern const u16 gOv004_TestErrorNumberX[][2];
-extern const u16 gOv004_TestErrorNumberY[][2];
-extern const u16 gOv004_TestErrorFormat[];
+extern u16 gOv004_TestErrorFormat[];
 extern int gOv004_TestError;
 
 /* Draw the connection error screen's text: pick the message that belongs to the error code, then
@@ -108,11 +107,11 @@ void Ov004_ShowTestError(void) {
         message = 0;
     }
 
-    text = Ov004_CreateDisplayCanvas(UI_BOTTOM, gOv004_TestErrorFonts[Ov004_GetLanguage()]);
+    text = Ov004_CreateDisplayCanvas(UI_BOTTOM, gOv004_TestErrorFonts.values[Ov004_GetLanguage()]);
     str = Ov004_GetMessage(gOv004_Messages, message);
     swprintf(number, 8, gOv004_TestErrorFormat, -gOv004_TestError);
-    y = gOv004_TestErrorNumberY[Ov004_GetLanguage()][0];
-    x = gOv004_TestErrorNumberX[Ov004_GetLanguage()][0];
+    y = gOv004_TestErrorNumberPositions[Ov004_GetLanguage()].y;
+    x = gOv004_TestErrorNumberPositions[Ov004_GetLanguage()].x;
     Ov004_DrawSpacedText(text, x, y, 2, 10, number, 0);
     Ov004_DrawTextInBox(text, gOv004_TestErrorTextArea.x, gOv004_TestErrorTextArea.y,
                         gOv004_TestErrorTextArea.width, gOv004_TestErrorTextArea.height, 2,

@@ -1,9 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_turn.h"
 
-/* DUEL.replyValues[0] lies 0xb0 bytes past this label. */
-extern char gOv002_DuelRequestAndReply[];
-
 extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
 extern int Ov002_DestroySlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_FitsSlotDestroyOpposingMonsters(Ov002Effect *effect, int player, int slot);
@@ -20,7 +17,7 @@ int Ov002_ResolveDestroyByDieRoll(Ov002Effect *effect) {
         Ov002_RequestDieRoll(effect->player, effect->slot);
         return 0x7f;
     case 0x7f:
-        switch (*(u16 *)(gOv002_DuelRequestAndReply + 0xb0)) {
+        switch (DUEL.replyValues[0]) {
         case 1:
         case 2:
             Ov002_DestroySlots(effect, Ov002_GetSlotMaskWhere(effect,

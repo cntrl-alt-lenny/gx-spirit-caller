@@ -12,7 +12,7 @@ struct State { char pad[0x5a8]; int state; };
 extern struct State gOv002_Chain;
 extern int gOv002_PlayerTypes[];
 extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern void Ov002_QueueSetHandOpen(int player, int open);
 extern void Ov002_StartLocalSelection(int kind);
 extern void Ov002_RequestCardPrompt(int player, int effectId);

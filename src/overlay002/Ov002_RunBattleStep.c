@@ -1,14 +1,11 @@
+#include "game/ov002_tables.h"
 #include "game/ov002_duel.h"
 
-typedef int (*StepFn)(int);
-
-extern StepFn gOv002_BattleSteps[];
-
-int Ov002_RunBattleStep(int a)
+int Ov002_RunBattleStep(int player)
 {
-    StepFn fn = gOv002_BattleSteps[gOv002_Duel.battleStep];
+    Ov002PlayerStep fn = gOv002_BattleSteps[gOv002_Duel.battleStep];
     if (fn != 0) {
-        if (fn(a)) {
+        if (fn(player)) {
             gOv002_Duel.battleStepState = 0;
             gOv002_Duel.battleStep = gOv002_Duel.battleStep + 1;
         }

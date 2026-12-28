@@ -1,4 +1,5 @@
-extern unsigned char gCharToLowerTable[];
+#include "game/character_tables.h"
+
 extern long long _u32_div_f(unsigned int a, unsigned int b);
 
 int Gs_HashStringIgnoreCase(const signed char *s, unsigned int divisor) {

@@ -4,10 +4,10 @@ typedef struct {
 } state_021a8d2c_h16_t;
 
 extern state_021a8d2c_h16_t *gWmSystemWork;
-extern int WmInitCore(int buf, int mode, int size);
+extern int WmInitCore(unsigned char *memory, unsigned int dma, unsigned int size);
 
 int WM_Init(int work, int a1) {
-    int result = WmInitCore(work, a1, 0xf00);
+    int result = WmInitCore((unsigned char *)work, a1, 0xf00);
     if (result == 0) {
         gWmSystemWork->h_16 = 0;
     }

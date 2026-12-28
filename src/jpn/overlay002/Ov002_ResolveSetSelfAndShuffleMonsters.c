@@ -6,7 +6,7 @@ typedef struct {
 } Data;
 
 extern Data gOv002_Chain;
-extern void Ov002_TrySetFaceDownDefence(Ov002Effect *effect, int player, int idx);
+extern void Ov002_TrySetFaceDownDefence(Ov002Effect *effect, int player, int slot);
 extern void Ov002_QueueShuffleMonsterSlots(u32 player, u32 mask);
 
 u32 Ov002_ResolveSetSelfAndShuffleMonsters(Ov002Effect *effect)

@@ -3,7 +3,7 @@
 
 extern void Ov002_AiGetHighestAttackAndDefense(int player, int *attack, int *defence,
         int faceUpOnly);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *ctx);
+extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
 
 int Ov002_AiUsesWindstormOfEtaqua(Ov002Effect *effect) {
     int out[11];

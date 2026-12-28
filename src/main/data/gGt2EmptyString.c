@@ -1,3 +1,5 @@
+#include "game/network_text.h"
+
 /* Bundle covers [0x02101554..0x02101578) = 36 bytes.
  * The leading 4 zero bytes (value=0 W6-rejected candidate) and the
  * non-zero neighbour content are claimed together so the .data
@@ -14,17 +16,6 @@
 
 /* Zero-valued words here live in .data, not .bss. */
 #pragma explicit_zero_data on
-unsigned int gGt2EmptyString[1] = {
-    0x00000000,  /* "...." */
-};
+char gGt2EmptyString[4] = "";
 
-unsigned int gGt2HostNameLengthAssertText[8] = {
-    0x206e656c,  /* "len " */
-    0x5447203c,  /* "< GT" */
-    0x535f3249,  /* "I2_S" */
-    0x4b434154,  /* "TACK" */
-    0x534f485f,  /* "_HOS" */
-    0x4e454c54,  /* "TLEN" */
-    0x58414d5f,  /* "_MAX" */
-    0x00000000,  /* "...." */
-};
+char gGt2HostNameLengthAssertText[32] = "len < GTI2_STACK_HOSTLEN_MAX";

@@ -2,36 +2,44 @@ typedef unsigned char u8;
 #include "game/dwc_session.h"
 
 static inline int copy(DwcApCandidate *out, u8 *src, int kind) {
-    u8 n = 0;
-    while (n < 32) {
-        if (src[n] == 0) break;
-        out->ssid[n] = src[n];
-        n++;
+    u8 length = 0;
+    while (length < sizeof(out->ssid)) {
+        if (src[length] == 0) {
+            break;
+        }
+        out->ssid[length] = src[length];
+        length++;
     }
-    if (n != 0) {
-        out->ssidLength = n;
+    if (length != 0) {
+        out->ssidLength = length;
         out->kind = kind;
         return 1;
     }
     return 0;
 }
-unsigned char DwcAp_CollectSavedNetworks(DwcApWork *g) {
+
+unsigned char DwcAp_CollectSavedNetworks(DwcApWork *work) {
     int i;
     u8 count = 0;
-    DwcSettingsPage *rec = g->pages;
+    DwcSettingsPage *page = work->pages;
     i = 0;
-    DwcApCandidate *out = g->candidates;
-    for (; i < 3; i++, rec++) {
-        if (g->unkA == 0 || g->unkA == i + 1) {
-            if (rec->status != 0xff) {
-                if (copy(out, rec->ssid, i)) { count++; out++; }
-                if (rec->status == 1) {
-                    if (copy(out, rec->alternateSsid, i + 3)) { count++; out++; }
+    DwcApCandidate *out = work->candidates;
+    for (; i < DWC_CONNECTION_PAGES; i++, page++) {
+        if (work->unkA == 0 || work->unkA == i + 1) {
+            if (page->status != DWC_PAGE_EMPTY) {
+                if (copy(out, page->ssid, i)) {
+                    count++;
+                    out++;
+                }
+                if (page->status == 1) {
+                    if (copy(out, page->alternateSsid, i + DWC_CONNECTION_PAGES)) {
+                        count++;
+                        out++;
+                    }
                 }
             }
         }
     }
     return count;
 }
-
 

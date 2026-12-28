@@ -1,8 +1,9 @@
+#include "game/map_marks.h"
+
 struct SavedSystem;
 extern struct SavedSystem *GetSystemWork(void);
-extern char gMapMarkEntries[];
 
 char *MapMark_GetEntry(int idx) {
     (void)GetSystemWork();
-    return gMapMarkEntries + (idx - 1) * 6;
+    return (char *)gMapMarkEntries.entries + (idx - 1) * 6;
 }

@@ -5,21 +5,21 @@ int Ov006_UpdateModel(ModelView *view) {
     void *object;
     CardMonster *monster;
     int flags;
-    int id;
+    int visualId;
 
     object = Script_FindObject(view->script, OBJECT_3D, 0);
     monster = Ov006_FindCardModel(view, view->card);
     if (monster && view->timer >= 15) {
         ScriptObject_SetValue(object, 15, monster->index);
-        ScriptObject_SetValue(object, 16, monster->unk4);
-        ScriptObject_SetValue(object, 14, monster->unk17);
-        ScriptObject_SetValue(object, 10, monster->unk12);
+        ScriptObject_SetValue(object, 16, monster->palette);
+        ScriptObject_SetValue(object, 14, monster->tail.bytes.sub);
+        ScriptObject_SetValue(object, 10, monster->scale);
         ScriptObject_SetValue(object, VALUE_X, view->isSecondView ? monster->secondX : monster->x);
         ScriptObject_SetValue(object, VALUE_Y, view->isSecondView ? monster->secondY : monster->y);
         ScriptObject_SetValue(object, VALUE_Z, view->isSecondView ? monster->secondZ : monster->z);
-        id = monster->id;
+        visualId = monster->id;
         flags = 0x40 | OBJECT_SHOWN;
-        if (id != view->shownModel) {
+        if (visualId != view->shownModel) {
             flags |= 0x200;
         }
         if (view->viewChanged) {
@@ -29,7 +29,7 @@ int Ov006_UpdateModel(ModelView *view) {
         if (view->isSecondView) {
             flags |= 4;
         }
-        view->shownModel = id;
+        view->shownModel = visualId;
     } else {
         flags = 0;
         view->shownModel = -1;

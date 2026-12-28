@@ -6,14 +6,14 @@ extern struct {
     u16 level;
 } data_0210585c;
 
-#define PACK_AT(base) ((SavedPack *)((base) + 0x156c))
+#define PACK_AT(base) ((SavedPack *)((base) + (u32)&((Save *)0)->packs))
 
 void PackShop_TakeDelivery(void) {
     int i;
     int bonus = 0;
     unsigned char *base;
 
-    if (((gSaveState.data.looks & LOOKS_SPIRIT) >> LOOKS_SPIRIT_SHIFT) - 1 == 2) {
+    if (((SAVE_STATE.data.looks & LOOKS_SPIRIT) >> LOOKS_SPIRIT_SHIFT) - 1 == 2) {
         switch (data_0210585c.level) {
         case 0:
             bonus = 5;

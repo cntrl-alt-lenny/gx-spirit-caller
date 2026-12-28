@@ -1,7 +1,7 @@
+#include "../game/font_paths.h"
+
 #include "../game/text.h"
 #include <nitro/os_format.h>
-
-extern char *gSingleByteFontPathFormats[];
 
 /* The error screen needs only the first sheet of each selected pair. */
 void Text_LoadSingleByteFonts(int mask) {

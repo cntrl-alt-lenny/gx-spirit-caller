@@ -8,7 +8,7 @@ int Ov002_ResolveAmazonessSpellcaster(Ov002Effect *effect) {
     int firstPlayer, firstSlot, secondPlayer, secondSlot;
     int firstAttack, secondAttack;
 
-    if (effect->unk7 == 2) {
+    if (effect->choiceCount == 2) {
         first = Ov002_GetTargetSlot(effect, 0);
         second = Ov002_GetTargetSlot(effect, 1);
         firstPlayer = (u8)first;

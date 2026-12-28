@@ -1,4 +1,5 @@
 #include "../game/ov008_core.h"
+#include "../game/script_lists.h"
 
 /* Shows the card on the upper screen with its text, or closes both. */
 void Ov008_ShowCardInfo(int shown) {
@@ -8,7 +9,7 @@ void Ov008_ShowCardInfo(int shown) {
     gOv008_InfoPointer->shown = shown;
     if (gOv008_InfoPointer->shown != 0) {
         if (gOv008_InfoPointer->picture == 0) {
-            gOv008_InfoPointer->picture = Script_Open(gCardInfoPictureScript);
+            gOv008_InfoPointer->picture = Script_Open(gCardInfoPictureScript.words);
             Script_Start(gOv008_InfoPointer->picture);
             Ov008_SetInfoCard(gOv008_InfoPointer->card, 1);
         }

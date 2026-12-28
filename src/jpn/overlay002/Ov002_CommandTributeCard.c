@@ -20,7 +20,7 @@ extern void Ov002_AppendSlotEffect(int player, int slot, int kindAndParameter, i
 extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
 extern u32 Ov002_FindCard(u32 copy);
 extern void Ov002_RemoveCardAt(int player, int kind, int extra);
-extern void Ov002_PlaceCardAt(int player, int area, int options, Ov002CardWord *card);
+extern void Ov002_PlaceCardAt(int player, int area, int value, Ov002CardWord *card);
 extern void Ov002_AddToActiveCardCounters(int player, int cardId, int amount);
 extern void Ov002_SetActiveCardFlag5(int player, int cardId);
 extern void *Ov002_GetCardWord(int player, int area, int index);

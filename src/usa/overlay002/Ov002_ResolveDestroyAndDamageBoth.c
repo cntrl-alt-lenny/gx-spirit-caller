@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_GetSlotAttack(int player, int slot);
 extern int Ov002_TryDestroyFirstTarget(Ov002Effect *effect);
 extern int Ov002_DealEffectDamage(Ov002Effect *card, int side, int amount);
 extern void Ov002_BeginEventGroup(void); /* Opens a group of events. */

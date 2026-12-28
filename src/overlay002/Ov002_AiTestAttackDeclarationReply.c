@@ -16,14 +16,14 @@ extern int Card_IsSpecialSummonOnly(int card);
 extern Ov002CardWord *Ov002_GetChosenListCard(void);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CountSlotMatches(int self, int id);
+extern int Ov002_CountSlotMatches(int player, int cardId);
 extern int Ov002_CountMonsters(int player);
 extern int Ov002_CountFaceUpMonstersWhere(int player, int (*fn)(int));
 extern int Ov002_CountMonstersWithFilters(int side, int x, int y);
 extern int Ov002_CountSpellsAndTraps(int a);
 extern int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *effect, int player, int slot);
 extern int Ov002_CountInHandAtOrAboveLevel(int player, int level);
-extern int Ov002_GetSlotAttack(int a, int b), Ov002_GetSlotDefense(int a, int b);
+extern int Ov002_GetSlotAttack(int player, int slot), Ov002_GetSlotDefense(int player, int slot);
 extern int Ov002_GetSlotLevel(int player, int slot);
 extern int Ov002_FindExtremeMonsterStat(Ov002Effect *effect, unsigned short *out);
 /* This dispatcher forwards the integer player to its handler. */

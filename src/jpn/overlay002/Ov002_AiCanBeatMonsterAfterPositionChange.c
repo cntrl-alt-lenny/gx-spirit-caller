@@ -2,9 +2,9 @@
 #include "game/ov002_core.h"
 
 extern int Ov002_CanStillEnterBattlePhase(int player);
-extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_GetSlotAttack(int player, int slot);
 extern int Ov002_EffectFitsSlot(Ov002Effect *effect, int player, int slot);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *ctx);
+extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
 
 int Ov002_AiCanBeatMonsterAfterPositionChange(Ov002Effect *effect) {
     int out[11];

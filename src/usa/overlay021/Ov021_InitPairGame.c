@@ -1,6 +1,7 @@
+#include "../game/card_tables.h"
+
 #include "../game/ov021_core.h"
 
-extern int gCardTableLength;                       /* the number of cards, counted from 0 */
 extern u32 Card_GetId(int index);            /* the id of a card */
 extern int Card_IsToken(int id);             /* is it a token? */
 extern int Card_WasObtained(int id);             /* a flag of the card in the saved game */

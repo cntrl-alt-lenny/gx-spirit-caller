@@ -17,7 +17,7 @@
  * Bitfield recipe + bool-coercion of helper return.
  */
 
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CanSpecialSummon(int player);
 
 int Ov002_CanActivateLevelUp(Ov002Effect *self) {
     return Ov002_CanSpecialSummon(self->player) != 0;

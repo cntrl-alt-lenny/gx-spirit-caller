@@ -1,11 +1,11 @@
 #include "../game/ov002_effect_steps.h"
 
-/* effect->unk7 counts the choices so far: two different own slots, then an opposing one. */
+/* effect->choiceCount counts the choices so far: two different own slots, then an opposing one. */
 int Ov002_FitsTwoOwnThenOpponent(Ov002Effect *effect, int player, int slot) {
     if (Ov002_EffectFitsSlot(effect, player, slot) == 0) {
         return 0;
     }
-    switch (effect->unk7) {
+    switch (effect->choiceCount) {
     case 2:
         return effect->player != player;
     case 1:

@@ -1,3 +1,4 @@
+#include "game/ov002_tables.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_effects.h"
 #include "game/ov002_chain.h"
@@ -5,8 +6,6 @@
 #define TURN_SIDE (*(Ov002Player *)((char *)&DUEL + (player & 1) * (int)sizeof(Ov002Player)))
 
 extern char gOv002_Duel_PlayerFlags[], gOv002_Duel_PlayerEffectHead[];
-extern int (*data_ov002_022c84c4[])(int);
-extern int (*data_ov002_022c84d4[])(int);
 extern char *Card_GetName(int id);
 extern int Card_IsMonster(int id);
 extern void Ov002_ShowPrompt(int player, int text);
@@ -16,16 +15,16 @@ extern int Ov002_CountEffectiveLinksFromPlayer(int player, int slot, int sourceI
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_SlotHasCurrentTurnEffect(int player, int slot, int effectId);
 extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
-extern unsigned int Ov002_FindCard(unsigned int copy);
+extern u32 Ov002_FindCard(u32 copy);
 extern int Ov002_GetSlotCounterBelowLimit(int player, int slot);
-extern int Ov002_CanIncreaseSlotCounter(int arg0, int arg1);
+extern int Ov002_CanIncreaseSlotCounter(int player, int slot);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CountTributableMonstersExcept(int self, int excludeKey);
 extern int Ov002_CountSpellCountersOf(int player);
 extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov002_QueueIncrementOrResetSlotCounter(int player, int slot, int increment);
-extern void Ov002_QueueChangeCappedCounters(int a, int b, int c);
+extern void Ov002_QueueChangeCappedCounters(int player, int slot, int change);
 extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 extern void Ov002_TributeOwnSlot(int a, int b);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
@@ -353,7 +352,8 @@ int Ov002_RunStandbyPhase(void) {
         return 0;
     case 132:
         if (Ov002_IsTargetPicked()) {
-            Ov002_QueueChangeCappedCounters(TURN.selectedPlayer, TURN.selectedArea + TURN.selectedIndex, -1);
+            Ov002_QueueChangeCappedCounters(TURN.selectedPlayer, TURN.selectedArea +
+                    TURN.selectedIndex, -1);
             TURN.scanIndex++;
             TURN.stepState = 101;
             return 0;
@@ -451,6 +451,7 @@ int Ov002_RunStandbyPhase(void) {
                         Ov002Node *node = gOv002_Duel_EffectNodes + next;
                         next = node->next;
                         if (node->kind == 1 && node->effectId == LIGHTFORCE_SWORD) {
+                            /* Subtract elapsed turns from the duration to display turns left. */
                             int turns = 4 - node->unk2High;
                             Ov002_QueueCommand((u16)((player ? DUEL_CMD_PLAYER_BIT : 0) |
                                                        DUEL_CMD_UPDATE_COUNTER),

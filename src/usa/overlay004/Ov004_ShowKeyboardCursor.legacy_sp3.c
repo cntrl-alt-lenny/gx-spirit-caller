@@ -1,6 +1,6 @@
 #include "ov004_wifi.h"
 
-extern const UiPoint gOv004_KeyboardCursorX[];
+extern const UiPoint gOv004_KeyboardCursorPositions[];
 extern const UiPoint gOv004_KeyboardCursorY[];
 
 void Ov004_ShowKeyboardCursor(void) {
@@ -31,6 +31,6 @@ void Ov004_ShowKeyboardCursor(void) {
     Ov004_CopyCell(UI_BOTTOM, tile, Ov004_GetSpriteEntry(gOv004_Keyboard->cursor, 0));
     Ov004_SetSpritePriority(gOv004_Keyboard->cursor, UI_WHOLE_SPRITE, 2);
     Ov004_SetSpritePosition(gOv004_Keyboard->cursor, UI_WHOLE_SPRITE,
-                            gOv004_KeyboardCursorX[gOv004_Keyboard->selectedKey].x,
+                            gOv004_KeyboardCursorPositions[gOv004_Keyboard->selectedKey].x,
                             gOv004_KeyboardCursorY[gOv004_Keyboard->selectedKey].x);
 }

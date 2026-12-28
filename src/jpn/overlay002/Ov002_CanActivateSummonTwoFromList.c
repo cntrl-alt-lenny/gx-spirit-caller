@@ -1,8 +1,8 @@
 #include "../game/ov002_effect.h"
 
 
-extern int Ov002_CanSpecialSummon(int a);
-extern int Ov002_CountFreeMonsterZones(int bit);
+extern int Ov002_CanSpecialSummon(int player);
+extern int Ov002_CountFreeMonsterZones(int player);
 extern int Ov002_CountListableCards(int player, int card, int filter);
 
 int Ov002_CanActivateSummonTwoFromList(Ov002Effect *self) {

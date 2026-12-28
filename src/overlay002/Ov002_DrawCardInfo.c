@@ -22,11 +22,11 @@ extern int Card_GetDefenceOrUnknown(int id);
 extern int Card_IsMonster(int id);
 extern int Ov002_GetSlotCounterBelowLimit(int player, int slot);
 extern int Ov002_GetLowestSteelScorpionValue(int player, int slot);
-extern int Ov002_GetSlotSpellCounterCount(int arg0, int arg1);
+extern int Ov002_GetSlotSpellCounterCount(int player, int slot);
 extern int Ov002_GetUncappedSlotCounterCount(int player, int slot);
-extern int Ov002_CountMagicReflectorCounters(int a, int b);
+extern int Ov002_CountMagicReflectorCounters(int player, int slot);
 extern int Ov002_GetHandCardLevel(int side, int copy);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *ctx);
+extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
 extern int Ov002_ComputeSlotLevel(int player, int slot, int baseOnly);
 extern Ov002BoardCard *Ov002_FetchBoardCardEntry(Ov002BoardEntries *board, int player, int area,
         int index);
@@ -86,13 +86,13 @@ void Ov002_DrawCardInfo(Ov002CardInfo *info) {
                     info->stats.defense = (short)Card_GetDefenceOrUnknown(id);
                     info->stats.baseAttack = info->stats.attack;
                     info->stats.baseDefense = info->stats.defense;
-                    info->stats.unk10 = Card_GetLevel(id);
-                    info->baseLevel = info->stats.unk10;
-                    info->stats.unk08 = Card_GetAttribute(id);
+                    info->stats.level = Card_GetLevel(id);
+                    info->baseLevel = info->stats.level;
+                    info->stats.attribute = Card_GetAttribute(id);
                     info->stats.kind = Card_GetType(id);
                     if (input.area == HAND) {
                         Ov002CardWord *hand = DUEL.players[input.player & 1].hand;
-                        info->stats.unk10 = Ov002_GetHandCardLevel(input.player,
+                        info->stats.level = Ov002_GetHandCardLevel(input.player,
                                 hand[input.index].index * 2 + hand[input.index].player);
                     }
                 }
@@ -160,16 +160,16 @@ void Ov002_DrawCardInfo(Ov002CardInfo *info) {
                 *bottom--= 0;
             }
             *bottom = 0x408a;
-            if (info->stats.unk10 > info->baseLevel) {
+            if (info->stats.level > info->baseLevel) {
                 colour = STAT_RAISED;
-            } else if (info->stats.unk10 < info->baseLevel) {
+            } else if (info->stats.level < info->baseLevel) {
                 colour = STAT_LOWERED;
             } else {
                 colour = STAT_NORMAL;
             }
             top[-1] = 0x408b;
-            bottom[-1] = (info->stats.unk10 + DIGIT_ZERO) | (colour << 12);
-            Ov002_LoadCardAttributeIcon(info, info->stats.unk08);
+            bottom[-1] = (info->stats.level + DIGIT_ZERO) | (colour << 12);
+            Ov002_LoadCardAttributeIcon(info, info->stats.attribute);
             remaining -= 3;
             top[-3] = 0x4081;
             top[-2] = 0x4082;

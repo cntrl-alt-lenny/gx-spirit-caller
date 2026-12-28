@@ -7,8 +7,9 @@ extern WcmApEntry *WcmAllocApList(void);
 extern void *Wcm_GetAccessPointListHead(void);
 extern void WcmAppendApList(WcmApEntry *entry);
 
-/* Stores one scan result in the access point list, at the end. */
+/* Refresh an existing access point or take a new entry. Mode 1 can reuse the oldest. */
 void WCMi_EntryApList(char *bssDesc, int scanValue) {
+    WcmBssDesc *network = (WcmBssDesc *)bssDesc;
     WcmWork *work;
     WcmApEntry *entry;
 
@@ -19,10 +20,10 @@ void WCMi_EntryApList(char *bssDesc, int scanValue) {
     if (work->apListLocked != 0) {
         return;
     }
-    if (*(unsigned short *)(bssDesc + 0x3c) != 0) {
+    if (network->gameInfoLength != 0) {
         return;
     }
-    entry = WcmSearchApList((unsigned char *)bssDesc + 4);
+    entry = WcmSearchApList(network->bssid);
     if (entry == 0) {
         entry = WcmAllocApList();
     }

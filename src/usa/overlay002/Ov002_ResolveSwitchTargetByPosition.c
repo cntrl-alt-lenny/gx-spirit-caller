@@ -2,7 +2,7 @@
 
 extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot, int toggleFace,
-        int limit);
+        int minFlipKind);
 
 /* A face-down monster in defence position is also turned face up; others only change position. */
 int Ov002_ResolveSwitchTargetByPosition(Ov002Effect *effect, Ov002Effect *unusedPrevious) {

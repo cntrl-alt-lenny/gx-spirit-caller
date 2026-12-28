@@ -1,39 +1,78 @@
-#include "../game/ov002_effect.h"
-#include "../game/ov002_duel.h"
+#include "../game/ov002_effect_steps.h"
 
-extern unsigned int Card_GetIcon(int id);
+enum { SKILL_DRAIN = 0x166c };
+
+extern u32 Card_GetIcon(int id);
 extern int Ov002_HasResolveEffectHandler(Ov002Effect *effect);
-int Ov002_CanResolveLink(Ov002Effect *card)
-{
-    int type;
-    if (card->activationNegated) return 0;
-    if (card->unk5) return 1;
-    if (!Ov002_HasResolveEffectHandler(card)) return 0;
+
+/* An effect can pass the negation check and still need the same copy in its source slot. */
+int Ov002_CanResolveLink(Ov002Effect *card) {
+    int icon;
+
+    if (card->activationNegated) {
+        return 0;
+    }
+    if (card->unk5) {
+        return 1;
+    }
+    if (!Ov002_HasResolveEffectHandler(card)) {
+        return 0;
+    }
     if (card->effectNegated) {
-        type = Card_GetIcon(card->id);
-        switch (type) { case 2: case 3:
-            if (card->category != 0 && card->id != 0x1909) return 0;
-        break; default:
-            switch ((int)card->id) {
-            case 0xfee: case 0x1103: case 0x1231: case 0x1238:
-            case 0x1243: case 0x13eb: case 0x13f0: case 0x1432:
-            case 0x14b2: case 0x1514: case 0x166c: case 0x16a2:
-            case 0x173f: case 0x17f6: case 0x180f: case 0x184b:
-            case 0x18d3:
-                if (card->category != 0) return 0;
+        icon = Card_GetIcon(card->id);
+        switch (icon) {
+        case 2:
+        case 3:
+            if (card->category != 0 && card->id != SPARK_BLASTER) {
+                return 0;
+            }
+            break;
+        default:
+            switch (card->id) {
+            case COCOON_OF_EVOLUTION:
+            case SPELLBINDING_CIRCLE:
+            case KUNAI_WITH_CHAIN:
+            case METALMORPH:
+            case SHADOW_SPELL:
+            case SOUL_EXCHANGE:
+            case MASK_OF_DISPEL:
+            case 0x1432:
+            case NIGHTMARE_WHEEL:
+            case BLAST_WITH_CHAIN:
+            case SKILL_DRAIN:
+            case BATTLE_SCARRED:
+            case 0x173f:
+            case INFERNO_FIRE_BLAST:
+            case SHATTERED_AXE:
+            case RARE_METALMORPH:
+            case IMPENETRABLE_FORMATION:
+                if (card->category != 0) {
+                    return 0;
+                }
                 break;
-            default: return 0;
+            default:
+                return 0;
             }
         }
     }
-    type = Card_GetIcon(card->id);
-    switch (type) { case 2: case 3: case 4:
-        switch ((int)card->id) {
-        case 0x1232: case 0x146f: case 0x150d: case 0x15ee: case 0x17af: case 0x19d8:
+    icon = Card_GetIcon(card->id);
+    switch (icon) {
+    case 2:
+    case 3:
+    case 4:
+        switch (card->id) {
+        case MAGICAL_LABYRINTH:
+        case CATHEDRAL_OF_NOBLES:
+        case SMOKE_GRENADE_OF_THE_THIEF:
+        case WAVE_MOTION_CANNON:
+        case THE_FIRST_SARCOPHAGUS:
+        case 0x19d8:
             break;
         default:
-            if (card->category != 2) {
-                if (card->copy != gOv002_Duel.players[card->player & 1].slots[card->slot].card.index * 2 + gOv002_Duel.players[card->player & 1].slots[card->slot].card.player) return 0;
+            if (card->category != OFF_FIELD_TRIGGER) {
+                if (card->copy != COPY(SLOT(card->player, card->slot).card)) {
+                    return 0;
+                }
             }
             break;
         }

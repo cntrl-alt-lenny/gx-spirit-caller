@@ -1,10 +1,12 @@
-extern void *GsMem_Alloc(int size);
+#include "game/datagrams.h"
 
-int Gt2_AllocateBuffer(char *s, int param1) {
-    *(void **)s = GsMem_Alloc(param1);
-    if (*(void **)s == 0) {
+int Gt2_AllocateBuffer(char *storage, int size) {
+    Gt2Buffer *buffer = (Gt2Buffer *)storage;
+
+    buffer->data = GsMem_Alloc(size);
+    if (buffer->data == 0) {
         return 0;
     }
-    *(int *)(s + 4) = param1;
+    buffer->size = size;
     return 1;
 }

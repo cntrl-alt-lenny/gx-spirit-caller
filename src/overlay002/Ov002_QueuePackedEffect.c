@@ -1,9 +1,6 @@
 #include "game/ov002_chain.h"
 
-/* The duel read through an inner label: 0xcec turn player, 0xd0c link duel. */
-extern u8 data_ov002_022d016c[];
-extern int gOv002_PlayerTypes[];
-enum { REMOTE_PLAYER = 2, LINK_QUEUE_EFFECT = 20 };
+#include "game/ov002_turn.h"
 
 extern void Ov002_SendLinkMessage(int message, int header, void *payload, int bytes);
 extern int Ov002_FindCopyByCardId(int a, u32 b);
@@ -30,8 +27,7 @@ void Ov002_QueuePackedEffect(int queue, u32 trigger, int copy, u32 value) {
     if (id == 0) {
         return;
     }
-    if (*(int *)(data_ov002_022d016c + 0xd0c) != 0 &&
-            gOv002_PlayerTypes[*(int *)(data_ov002_022d016c + 0xcec)] == REMOTE_PLAYER) {
+    if (TURN.linked != 0 && PLAYER_TYPE[TURN.turnPlayer] == REMOTE_PLAYER) {
         payload[0] = queue;
         payload[1] = trigger;
         payload[2] = (u32)trigger >> 16;

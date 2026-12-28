@@ -9,7 +9,7 @@ extern void Ov002_ShowPrompt(int player, int text);
 extern int Ov002_AskYesNoAboutCard(int question, int copy);
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 extern int Ov002_FindCopyByCardId(int a, unsigned int b);
-extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CountFreeMonsterZones(int player);
 extern void Ov002_TributeOwnSlot(int a, int b);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
 extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);

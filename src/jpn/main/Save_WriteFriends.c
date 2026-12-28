@@ -16,9 +16,9 @@ int Save_WriteFriends(Friend *friends) {
             header[0] = FRIEND_MAGIC;
             header[1] = Save_GetChecksum(friends, FRIEND_BYTES);
             Cartridge_LockBackup((u16)lock);
-            if ((gSaveState.error |= !readSaveData(0, &status, 4)) == 0) {
-                if ((gSaveState.error |= !writeSaveData(FRIEND_ADDRESS, header, 8)) == 0) {
-                    gSaveState.error |= !writeSaveData(FRIEND_ADDRESS + 8, friends, FRIEND_BYTES);
+            if ((SAVE_STATE.error |= !readSaveData(0, &status, 4)) == 0) {
+                if ((SAVE_STATE.error |= !writeSaveData(FRIEND_ADDRESS, header, 8)) == 0) {
+                    SAVE_STATE.error |= !writeSaveData(FRIEND_ADDRESS + 8, friends, FRIEND_BYTES);
                 }
             }
             Cartridge_UnlockBackup(lock & 0xffff);
@@ -28,5 +28,5 @@ int Save_WriteFriends(Friend *friends) {
     if (Save_HasError()) {
         ErrorScreen_HaltOnWrite();
     }
-    return gSaveState.error == 0;
+    return SAVE_STATE.error == 0;
 }

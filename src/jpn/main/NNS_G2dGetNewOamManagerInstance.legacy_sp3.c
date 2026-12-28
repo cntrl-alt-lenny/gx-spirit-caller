@@ -2,30 +2,31 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct {
     u16 from, to, current;
-} Area;
+} OamRange;
 
 typedef struct {
-    int index;
-    Area slots;
-    Area extra;
+    int engine;
+    OamRange sprites;
+    OamRange matrices;
     u16 id;
-    int active;
-} State;
+    int copyWholeRange;
+} OamManager;
 
 typedef struct {
-    u16 slots[0x80];
-    u16 attrs[0x200];
-    u16 extra[0x20];
+    u16 spriteOwner[128];
+    u16 attributes[512];
+    u16 affineOwner[32];
 } Bank;
 
 extern Bank gNNS_G2dOamManagerBuffers[];
 extern u16 gOamManagerNextId;
 /* This caller computes the destination as an integer. Pointer arithmetic changes reserve. */
-extern void MIi_CpuClear16(int value, int dst, int size);
+extern void MIi_CpuClear16(int value, void *dst, unsigned int size);
 
 static inline int all_free(u16 *table, u16 from, u16 to) {
     u16 *p = (u16 *)((char *)table + from * 2);
     u16 *end = (u16 *)((char *)table + to * 2);
+
     while (p <= end) {
         if (*p != 0xffff) {
             return 0;
@@ -36,58 +37,59 @@ static inline int all_free(u16 *table, u16 from, u16 to) {
 }
 
 static inline void reserve(u16 *table, u16 from, u16 to, u16 id) {
-    MIi_CpuClear16(id, (int)table + from * 2, (to - from) * 2);
+    /* The original tests both endpoints but leaves the last one free. */
+    MIi_CpuClear16(id, (void *)((int)table + from * 2), (to - from) * 2);
 }
 
-static inline u16 *extra_table(int index) {
-    Bank *bank = &gNNS_G2dOamManagerBuffers[index];
+static inline u16 *extra_table(int engine) {
+    Bank *bank = &gNNS_G2dOamManagerBuffers[engine];
 
-    return bank->extra;
+    return bank->affineOwner;
 }
 
 static inline u16 new_id(void) {
     return gOamManagerNextId++;
 }
 
-int NNS_G2dGetNewOamManagerInstance(State *s, u16 first, u16 count, u16 first2, u16 count2,
-    int index) {
-    Bank *bank = &gNNS_G2dOamManagerBuffers[index];
+int NNS_G2dGetNewOamManagerInstance(OamManager *manager, u16 first, u16 count,
+    u16 firstMatrix, u16 matrixCount, int engine) {
+    Bank *bank = &gNNS_G2dOamManagerBuffers[engine];
 
     {
         u16 last = first + (count - 1);
-        u16 *table = bank->slots;
+        u16 *table = bank->spriteOwner;
 
         if (all_free(table, first, last)) {
-            s->id = new_id();
-            s->slots.from = first;
-            s->slots.to = last;
-            s->slots.current = first;
-            reserve(table, first, last, s->id);
+            manager->id = new_id();
+            manager->sprites.from = first;
+            manager->sprites.to = last;
+            manager->sprites.current = first;
+            reserve(table, first, last, manager->id);
         } else {
             return 0;
         }
     }
     {
-        u16 *table = extra_table(index);
+        u16 *table = extra_table(engine);
 
-        if (count2 == 0) {
-            s->extra.from = 0x20;
-            s->extra.to = 0;
-            s->extra.current = s->extra.from;
+        if (matrixCount == 0) {
+            manager->matrices.from = 32;
+            manager->matrices.to = 0;
+            manager->matrices.current = manager->matrices.from;
         } else {
-            u16 last = first2 + (count2 - 1);
+            u16 last = firstMatrix + (matrixCount - 1);
 
-            if (all_free(table, first2, last)) {
-                s->extra.from = first2;
-                s->extra.to = last;
-                s->extra.current = first2;
-                reserve(table, first2, last, s->id);
+            if (all_free(table, firstMatrix, last)) {
+                manager->matrices.from = firstMatrix;
+                manager->matrices.to = last;
+                manager->matrices.current = firstMatrix;
+                reserve(table, firstMatrix, last, manager->id);
             } else {
                 return 0;
             }
         }
     }
-    s->active = 0;
-    s->index = index;
+    manager->copyWholeRange = 0;
+    manager->engine = engine;
     return 1;
 }

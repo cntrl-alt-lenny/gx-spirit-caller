@@ -2,7 +2,7 @@
 #define GAME_OV002_VIEW_H_
 
 #include "ov002_markers.h"
-#include "game/ov002_status.h"
+#include "ov002_status.h"
 #include "game/ov002_banner.h"
 
 /* The status panel and the card text take turns using the main display. */

@@ -1,5 +1,3 @@
-/* Mb_InitWork: sets up download play in the caller's memory. With group number 0x10000 it takes a
- * new temporary one. 2 if it is set up already, else 0. */
 #include "../game/download_play.h"
 #include <nitro/mi.h>
 #include <nitro/os_irq.h>
@@ -12,11 +10,12 @@ typedef unsigned int u32;
 extern u16 *data_0210261c;      /* a list that ends with 0 */
 extern int gMbStartParentOption;       /* second argument of WMi_StartParentEx */
 
+/* NEW_GROUP_ID requests a fresh temporary group. Return 2 if already initialised. */
 int Mb_InitWork(void *memory, MbPlayer *owner, u32 gameGroup, u32 groupId, u32 dma) {
     MbLink *link;
     MbWork *work;
     int irq, i;
-    u16 *out;
+    u16 *dest;
 
     if (gMbWork != 0 && gMbWork->isInitialized != 0) {
         return 2;
@@ -28,33 +27,33 @@ int Mb_InitWork(void *memory, MbPlayer *owner, u32 gameGroup, u32 groupId, u32 d
     }
     irq = OS_DisableIrq();
     gMbDmaChannel = dma;
-    gMbLifeTimeParam1 = 0xffff;
-    data_0210260c = 5;
-    gMbLifeTimeParam2 = 0x28;
-    gMbWmLifeTimeLastArg = 0x28;
+    gMbLifeTimeParam1[0] = 0xffff;
+    data_0210260c[0] = 5;
+    gMbLifeTimeParam2[0] = 40;
+    gMbWmLifeTimeLastArg[0] = 40;
     gMbStartParentOption = 1;
     gMbCommWork = link;
     gMbWork = work;
     Fill32(0, link, sizeof(MbLink));
     MIi_CpuClear16(0, work, (int)&((MbWork *)0)->children);
-    out = link->unk530;
+    dest = link->unk530;
     for (i = 0; i < owner->nameLength; i++) {
-        *out++ = owner->name[i];
+        *dest++ = owner->name[i];
     }
-    out = &link->unk530[4]; /* a longer name is overwritten from here on if the list has numbers */
+    dest = &link->unk530[4]; /* a longer name is overwritten from here on if the list has numbers */
     i = 0;
     do {
         if (*data_0210261c == 0) {
             break;
         }
-        *out++ = *data_0210261c++;
+        *dest++ = *data_0210261c++;
         i++;
     } while (i < 16);
     func_02094688(owner, &work->owner, sizeof(MbPlayer));
     if (owner->nameLength < 10) {
         work->owner.name[owner->nameLength] = 0;
     }
-    link->parentPacketSize = 0x100;
+    link->parentPacketSize = 256;
     link->childPacketSize = 8;
     link->sendBufferSize = 0;
     link->receiveBufferSize = 0;

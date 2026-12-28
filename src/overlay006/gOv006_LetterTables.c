@@ -1,11 +1,8 @@
 #include "game/ov006_core.h"
 
-extern const u16 gOv006_WideDigits[], gOv006_Letters[], gOv006_PlainLetters[];
-extern const s8 gOv006_LetterSections[];
-
-const u16 *gOv006_LetterTables[4] = {
-    gOv006_WideDigits,
-    gOv006_Letters,
-    gOv006_PlainLetters,
-    (const u16 *)gOv006_LetterSections,
+LetterTables gOv006_LetterTables = {
+    gOv006_WideDigits.glyphs,
+    gOv006_Letters.keys,
+    gOv006_PlainLetters.keys,
+    gOv006_LetterSections.numbers,
 };

@@ -6,7 +6,8 @@ extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern int Ov002_SlotHasEffectKind(int player, int slot, int effectId, int kind);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
+        int kindAndParameter,
         unsigned short value);
 
 int Ov002_StandbyMucusYolk(int turnPlayer) {

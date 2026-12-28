@@ -7,6 +7,6 @@
  * forces mwcc to pick r3 as the scratch for the indirect call. */
 extern void (*gDwcFreeFunc)(int, void *, int);
 
-void Dwc_FreeMemory(int a, void *b, int c) {
-    gDwcFreeFunc(a, b, c);
+void Dwc_FreeMemory(int allocationKind, void *memory, int size) {
+    gDwcFreeFunc(allocationKind, memory, size);
 }

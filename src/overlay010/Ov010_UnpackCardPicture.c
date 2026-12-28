@@ -1,9 +1,8 @@
 #include "game/ov010_core.h"
 
-struct GraphicsFile;
-extern void *GraphicsFile_FindBlock(struct GraphicsFile *file, u32 tag);         /* finds a block of a file */
-struct GraphicsFile;
-extern unsigned short *GraphicsFile_GetPalette(struct GraphicsFile *file);                  /* the colours of its block 'PALT' */
+#include "game/graphics_file.h"
+
+extern u16 *GraphicsFile_GetPalette(GraphicsFile *file);
 
 #define BLOCKS 32                   /* 128 pixels, across and down */
 #define OPAQUE 0x8000
@@ -28,9 +27,9 @@ void Ov010_UnpackCardPicture(int dest, void *file) {
     int r, g, b;
     int r0, g0, b0, r1, g1, b1;
 
-    block = (u32 *)(GraphicsFile_FindBlock(file, 'IMGE') + 0x14);
+    block = (u32 *)((ImageBlock *)GraphicsFile_FindBlock(file, 'IMGE'))->data;
     palette = GraphicsFile_GetPalette(file);
-    info = (u16 *)((char *)block + BLOCKS * BLOCKS * 4);
+    info = (u16 *)(block + BLOCKS * BLOCKS);
     for (i = 0; i < 4; i++) {
         rows[i] = (u16 *)dest + i * 128;
     }
@@ -59,7 +58,7 @@ void Ov010_UnpackCardPicture(int dest, void *file) {
                                 b = ((b0 * 5 + b1 * 3) >> 3) & 31;
                                 break;
                             case 3:
-                                /* 3 and 4 parts of 8, where the hardware takes 3 and 5 */
+                                /* The original weights add up to seven eighths. */
                                 r = ((r0 * 3 + r1 * 4) >> 3) & 31;
                                 g = ((g0 * 3 + g1 * 4) >> 3) & 31;
                                 b = ((b0 * 3 + b1 * 4) >> 3) & 31;

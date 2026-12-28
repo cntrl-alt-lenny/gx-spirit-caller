@@ -1,14 +1,12 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_CanRemoveFromGrave(int arg0, int arg1);
+extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
 extern int Ov002_CountMonsters(int player);
 extern int Ov002_CountMonstersInGrave(int player);
 extern int Ov002_GetSlotLevel(int player, int slot);
 
-/* Returns 2 if a face-up monster has a Level no higher than the number of monsters that can be
- * removed: those in the Graveyard, or on the field while player effect 0x14a0 lasts. If none has,
- * the card can still be played without its effect (3), but not used once it is on the field (0). */
-int Ov002_CanActivateRemoveMonstersByLevel(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
+/* The removable count caps the Level of face-up monsters with nonzero Level on either side. */
+int Ov002_CanActivateRemoveMonstersByLevel(Ov002Effect *effect, Ov002Effect *previous) {
     int removable;
     int player, slot;
 

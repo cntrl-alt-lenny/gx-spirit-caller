@@ -10,7 +10,7 @@ extern int Ov002_GetSlotLevel(int player, int slot);
 extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player, void *card, int opposing);
 extern int Ov002_RemoveSlotFromPlay(Ov002Effect *effect, int player, int slot, int flags);
 extern int Ov002_IsOwnOccupiedMonsterSlot(struct Ov002Self *self, int player, int idx);
-extern int Ov002_CanActivateRemoveMonstersByLevel(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+extern int Ov002_CanActivateRemoveMonstersByLevel(Ov002Effect *effect, Ov002Effect *previous);
 extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_AiChooseListCards(int player, int effectId, int filter, int limit);

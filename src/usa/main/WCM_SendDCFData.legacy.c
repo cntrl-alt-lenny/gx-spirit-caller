@@ -1,70 +1,70 @@
+#include "../game/wireless_mutex.h"
+
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 #include <nitro/wcm.h>
 
 #include "../game/wireless_library.h"
 
-typedef struct {
-    char pad[0x24];
-    int f24;
-} State;
+#include "../game/library_objects.h"
 
-extern State gWcmCpsifWork;
-extern char gWCM_SendDcfThreadQueue[], gWcmCpsifMutex[];
+extern WcmCpsifWork gWcmCpsifWork;
+extern char gWCM_SendDcfThreadQueue[];
 extern void WcmCpsifWmCallback(union WmEvent *e);
 extern void func_02094688(const void *src, void *dst, unsigned int size);
 extern int WM_SetDCFData(WmCallback callback, const void *mac, void *data, unsigned int size);
 
+/* Only WM_ERRCODE_OPERATING keeps the mutex locked while waiting for the callback. */
 int WCM_SendDCFData(const void *address, const void *src, int size) {
     int irq;
-    unsigned char *b;
+    WcmWork *work;
 
     irq = OS_DisableIrq();
     if (WCMi_GetSystemWork() == 0) {
         OS_RestoreIrq(irq);
         return -1;
     }
-    OS_LockMutex(gWcmCpsifMutex);
-    b = WCMi_GetSystemWork();
-    if (b == 0) {
-        OS_UnlockMutex(gWcmCpsifMutex);
+    OS_LockMutex(&gWcmCpsifMutex.mutex);
+    work = WCMi_GetSystemWork();
+    if (work == 0) {
+        OS_UnlockMutex(&gWcmCpsifMutex.mutex);
         OS_RestoreIrq(irq);
         return -1;
     }
-    if (*(int *)(b + 0x2260) != 9 || b[0x226b] == 1) {
-        OS_UnlockMutex(gWcmCpsifMutex);
+    if (work->phase != WCM_PHASE_CONNECTED || work->resetting == 1) {
+        OS_UnlockMutex(&gWcmCpsifMutex.mutex);
         OS_RestoreIrq(irq);
         return -4;
     }
-    func_02094688(src, b + 0xf00, size);
-    switch (WM_SetDCFData(WcmCpsifWmCallback, address, b + 0xf00,
+    func_02094688(src, work->sendBuffer, size);
+    switch (WM_SetDCFData(WcmCpsifWmCallback, address, work->sendBuffer,
         (unsigned short)size)) {
-    case 0:
-    case 1:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 8:
+    case WM_ERRCODE_SUCCESS:
+    case WM_ERRCODE_FAILED:
+    case WM_ERRCODE_ILLEGAL_STATE:
+    case WM_ERRCODE_WM_DISABLE:
+    case WM_ERRCODE_NO_DATASET:
+    case WM_ERRCODE_INVALID_PARAM:
+    case WM_ERRCODE_NO_CHILD:
+    case WM_ERRCODE_FIFO_ERROR:
     default:
-        OS_UnlockMutex(gWcmCpsifMutex);
+        OS_UnlockMutex(&gWcmCpsifMutex.mutex);
         OS_RestoreIrq(irq);
         return -5;
-    case 2:
+    case WM_ERRCODE_OPERATING:
         break;
     }
     OS_SleepThread(gWCM_SendDcfThreadQueue);
-    switch (gWcmCpsifWork.f24) {
-    case 0:
+    switch (gWcmCpsifWork.sendResult) {
+    case WM_ERRCODE_SUCCESS:
         break;
-    case 1:
+    case WM_ERRCODE_FAILED:
     default:
-        OS_UnlockMutex(gWcmCpsifMutex);
+        OS_UnlockMutex(&gWcmCpsifMutex.mutex);
         OS_RestoreIrq(irq);
         return -5;
     }
-    OS_UnlockMutex(gWcmCpsifMutex);
+    OS_UnlockMutex(&gWcmCpsifMutex.mutex);
     OS_RestoreIrq(irq);
     return size;
 }

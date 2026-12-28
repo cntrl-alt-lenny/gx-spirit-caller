@@ -1,6 +1,6 @@
 #include "../game/script_objects.h"
 
-extern int Script_UpdateBackgroundPlanes(void *p);
+extern int Script_UpdateBackgroundPlanes(void *background);
 extern void Task_InvokeLocked(void *block);
 
 int Script_UnloadBackground(ScriptBackground *background) {

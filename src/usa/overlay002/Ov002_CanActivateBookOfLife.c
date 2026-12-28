@@ -1,15 +1,22 @@
-#include "ov002_core.h"
-#include "../game/ov002_effect.h"
+#include "../game/ov002_effect_steps.h"
 
-extern int Ov002_CanRemoveFromGrave(int a, int b);
-extern int Ov002_CountListableCards(int player, int card, int filter);
+extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect,
+        Ov002Effect *unusedContext);
 
-int Ov002_CanActivateBookOfLife(Ov002Effect *self, Ov002Effect *arg1) {
-    int b0 = self->player;
-    if (Ov002_CanRemoveFromGrave(b0, 1 - b0) == 0) return 0;
-    b0 = self->player;
-    if (Ov002_CountListableCards(b0, self->id, 0) == 0) return 0;
-    b0 = self->player;
-    if (Ov002_CountListableCards(b0, self->id, 1) == 0) return 0;
-    return Ov002_CanActivateSpecialSummonWithFreeZone(self, arg1);
+int Ov002_CanActivateBookOfLife(Ov002Effect *effect, Ov002Effect *previous) {
+    int player = effect->player;
+
+    if (Ov002_CanRemoveFromGrave(player, 1 - player) == 0) {
+        return 0;
+    }
+    player = effect->player;
+    if (Ov002_CountListableCards(player, effect->id, 0) == 0) {
+        return 0;
+    }
+    player = effect->player;
+    if (Ov002_CountListableCards(player, effect->id, 1) == 0) {
+        return 0;
+    }
+    return Ov002_CanActivateSpecialSummonWithFreeZone(effect, previous);
 }

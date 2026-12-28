@@ -1,7 +1,7 @@
 #include "game/ov002_prediction.h"
 
 extern int Card_IsMonster(int id);
-extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CountFreeMonsterZones(int player);
 extern int Ov002_CountsAsTwoTributes(int summoner, int id, int player, int slot);
 extern int Ov002_GetHandCardLevel(int side, int copy);
 extern int Ov002_GetNormalSummonOrSetMask(int player, int copy);
@@ -39,6 +39,7 @@ int Ov002_AiPickMonsterToSummonOrSet(int player, int *setMonster) {
     Ov002Player *row;
 
     hasPreferredTribute = Ov002_AiFindPreferredTribute(player, 1) != -1;
+    /* Reuse the hand index for the opponent's unused DEF result. */
     Ov002_AiGetHighestAttackAndDefense(1 - player, &otherAttack, (int *)&i, 0);
     Ov002_AiGetHighestAttackAndDefense(player, &ownAttack, &ownDefence, 0);
     ownBest = ownAttack > ownDefence ? ownAttack : ownDefence;
@@ -77,10 +78,10 @@ int Ov002_AiPickMonsterToSummonOrSet(int player, int *setMonster) {
             }
             position = Ov002_AiGetCardPositionPreference(player, id, 0, 0);
             Ov002_AiPredictSummonedStats(player, id, tributeCount, tributes, stats);
-            if (position == -1) {
+            if (position == AI_UNDECIDED) {
                 position = Ov002_AiWeighBattlePosition(player, stats[AI_STAT_ATTACK],
                         stats[AI_STAT_DEFENCE]);
-                if (position == -1) {
+                if (position == AI_UNDECIDED) {
                     position = stats[AI_STAT_ATTACK] <= stats[AI_STAT_DEFENCE];
                 }
             }

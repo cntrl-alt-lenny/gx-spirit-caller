@@ -1,8 +1,8 @@
 #include "game/ov002_effect_steps.h"
 
 extern int Ov002_FindLastInGraveById(int player, int cardId);
-extern int Ov002_CanActivateRecoverFusionMaterial(Ov002Effect *self, Ov002Effect *arg1);
-extern int Ov002_ChooseListTarget(Ov002Effect *effect, Ov002Effect *previous);
+extern int Ov002_CanActivateRecoverFusionMaterial(Ov002Effect *effect, Ov002Effect *previous);
+extern int Ov002_ChooseListTarget(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 
 int Ov002_ChooseGraveRecoveryWithPolymerization(Ov002Effect *effect, Ov002Effect *previous) {
     int state = EFFECTS.choiceState;

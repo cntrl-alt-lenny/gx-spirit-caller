@@ -25,9 +25,9 @@ void Sound_InitEntry(SoundEntry *entry, int id, int index) {
     entry->speed = 0;
     entry->pan = entry->appliedPan = 64;
     Sound_SetFaderValue(&entry->pitchRamp, 0);
-    entry->unk2a = 0;
-    entry->unk29 = 0;
-    entry->volume = entry->unk27 = entry->pauseVolume = 127;
+    entry->trackParam25 = 0;
+    entry->trackParam26 = 0;
+    entry->volume = entry->volumeScale = entry->pauseVolume = 127;
     entry->vowData = 0;
     entry->vowElapsed = 0;
     entry->vowValue = 0;

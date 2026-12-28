@@ -1,3 +1,5 @@
+#include "game/network_text.h"
+
 /* data_020ff9b8 (12 bytes, 4-aligned): string constant.
  * "dwc_mver" (8 chars + NUL, zero-padded to 12 bytes (automatic from array
  * size > literal length)).

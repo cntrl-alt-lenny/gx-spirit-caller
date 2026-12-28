@@ -2,7 +2,7 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_decision_cards.h"
 
-extern int  Ov002_IsFieldSpell(int id);
+extern int  Ov002_IsFieldSpell(int cardId);
 extern int  Ov002_GetFittingSlotsInCurrentMode(Ov002Effect *effect);
 extern int Ov002_AiPickSlotByScore(int player, unsigned int mask, Ov002AiScore scoreSlot);
 extern int  Ov002_AiScoreByStandbyCost(int player, int slotIndex);

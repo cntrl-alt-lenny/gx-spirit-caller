@@ -1,4 +1,4 @@
-#include "game/ov002_status.h"
+#include "../game/ov002_status.h"
 #include <nnsys/g2d.h>
 
 typedef unsigned short u16;

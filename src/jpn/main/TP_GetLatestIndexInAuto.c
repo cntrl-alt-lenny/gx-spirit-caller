@@ -1,7 +1,13 @@
-/* TP_GetLatestIndexInAuto: read u16 at gTpWork+0xc. */
+#include "game/touch_panel.h"
 
-extern char gTpWork[];
+typedef struct {
+    unsigned char pad00[4];
+    TouchSample sample;
+    unsigned short index;
+} TouchInput;
+
+extern TouchInput gTpWork;
 
 unsigned int TP_GetLatestIndexInAuto(void) {
-    return *(unsigned short *)(gTpWork + 0xc);
+    return gTpWork.index;
 }

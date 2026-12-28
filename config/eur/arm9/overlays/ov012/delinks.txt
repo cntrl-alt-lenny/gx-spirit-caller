@@ -4,6 +4,10 @@
     .data       start:0x021cc2a0 end:0x021cc6a0 kind:data align:32
     .bss        start:0x021cc6a0 end:0x021ccc00 kind:bss align:32
 
+src/overlay012/data/gOv012_WeekdayFiles.c:
+    complete
+    .rodata start:0x021cc0b0 end:0x021cc0d8
+
 src/overlay012/Ov012_FadeOut.c:
     complete
     .text start:0x021c9d60 end:0x021c9d8c
@@ -46,6 +50,14 @@ src/overlay012/gOv012_OutlinePositions.c:
     complete
     .rodata start:0x021cc0a4 end:0x021cc0b0
 
+src/overlay012/data/gOv012_HitMapPaths.c:
+    complete
+    .rodata start:0x021cc0d8 end:0x021cc0f0
+
+src/overlay012/data/gOv012_HighlightPaths.c:
+    complete
+    .rodata start:0x021cc0f0 end:0x021cc108
+
 src/overlay012/gOv012_NextObjects.c:
     complete
     .rodata start:0x021cc108 end:0x021cc120
@@ -53,6 +65,10 @@ src/overlay012/gOv012_NextObjects.c:
 src/overlay012/gOv012_ObjectMenus.c:
     complete
     .rodata start:0x021cc120 end:0x021cc138
+
+src/overlay012/data/gOv012_BackgroundPaths.c:
+    complete
+    .rodata start:0x021cc138 end:0x021cc150
 
 src/overlay012/gOv012_CameraPoints.c:
     complete
@@ -66,6 +82,18 @@ src/overlay012/gOv012_MapPicturePaths.c:
     complete
     .rodata start:0x021cc1e8 end:0x021cc288
 
+src/overlay012/data/gOv012_PathEmpty.c:
+    complete
+    .data start:0x021cc2a0 end:0x021cc3d0
+
 src/overlay012/gOv012_RoomSteps.c:
     complete
     .data start:0x021cc3d0 end:0x021cc3e4
+
+src/overlay012/data/ov012_roomPaths.c:
+    complete
+    .data start:0x021cc3e4 end:0x021cc628
+
+src/overlay012/data/gOv012_PathSave.c:
+    complete
+    .data start:0x021cc628 end:0x021cc6a0

@@ -16,7 +16,7 @@ typedef struct {
 
 typedef void (*UsbApCallback)(int result);
 
-/* The settings of a wireless scan. */
+/* The 32 SSID bytes during the USB connector search. */
 typedef struct {
     u8 id[8];
     u8 unk_08;
@@ -27,15 +27,15 @@ typedef struct {
 
 typedef struct {
     void *scanMemory;
-    u16 unk04;
-    u16 unk06;
+    u16 scanBufferSize;
+    u16 channelMask;
     u16 scanPeriod;
-    u8 unk0a[6];
-    u16 unk10;
-    u16 unk12;
+    u8 bssid[6];
+    u16 scanType;
+    u16 ssidLength;
     NetworkName name;
     u16 unk34;
-    u16 unk_36[7];
+    u16 pad36[7];        /* Copied with the settings, beyond the scan argument. */
 } ScanRequest;
 
 typedef struct {

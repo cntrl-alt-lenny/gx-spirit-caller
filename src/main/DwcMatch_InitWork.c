@@ -2,10 +2,9 @@
 
 #include "game/dwc_match.h"
 
-extern void DwcMatch_SetWork(void *work); /* sets what DwcMatch_GetWork returns */
+extern void DwcMatch_SetWork(void *p); /* sets what DwcMatch_GetWork returns */
 extern void DwcMatch_ClearSearchKeys(void);
 
-/* Sets up the matchmaking work area (sizeof(DwcMatchWork) bytes at `memory`). */
 void DwcMatch_InitWork(void *memory, void *gpConnection, void **socket,
                        void *connectionCallbacks, const char *gameName, const char *secretKey,
                        const DwcRecord *friendList, int friendCount) {

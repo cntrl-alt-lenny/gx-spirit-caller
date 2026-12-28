@@ -1,7 +1,7 @@
 #include "game/ov002_chain.h"
 
-extern int Ov002_TryChangePosition(Ov002Effect *self, int player, int slot, int toggleFace,
-        int limit);
+extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot, int toggleFace,
+        int minFlipKind);
 
 /* The card changes its own battle position, if it is still in its slot and face up. */
 int Ov002_ResolveLittleWinguard(Ov002Effect *effect) {

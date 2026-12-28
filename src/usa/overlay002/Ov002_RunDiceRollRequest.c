@@ -10,7 +10,7 @@ extern int Ov002_MatchesArchfiendDieRoll(int id, int roll);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov002_QueueShowCardEffect(int player, int cardId);
-extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
 int Ov002_RunDiceRollRequest(void) {
     int player = DUEL.requestPlayer;

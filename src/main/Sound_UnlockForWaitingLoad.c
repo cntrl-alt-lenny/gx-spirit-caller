@@ -1,3 +1,5 @@
+#include "game/sound_mutexes.h"
+
 /* Sound_UnlockForWaitingLoad: global check + helper + return 1.
  *
  *     push {r3, lr}
@@ -11,10 +13,9 @@
 #include <nitro/os_sync.h>
 
 extern int gSoundLoaderMutexWanted;
-extern char gSoundLoaderMutex[];
 
 int Sound_UnlockForWaitingLoad(void) {
     if (gSoundLoaderMutexWanted == 0) return 0;
-    OS_UnlockMutex(gSoundLoaderMutex);
+    OS_UnlockMutex(&gSoundLoaderMutex);
     return 1;
 }

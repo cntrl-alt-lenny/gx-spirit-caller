@@ -1,6 +1,7 @@
+#include "../game/system_values.h"
+
 typedef unsigned int u32;
 extern const u32 gMd5SineTable[];
-extern const u32 gMd5WordIndexTable[];
 #define ROT(x,n) (((x) << (n)) | ((x) >> (32-(n))))
 #define F(x,y,z) (((x)&(y)) | (~(x)&(z)))
 #define G(x,y,z) (((x)&(z)) | ((y)&~(z)))

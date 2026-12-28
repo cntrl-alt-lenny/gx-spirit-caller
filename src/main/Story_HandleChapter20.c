@@ -4,7 +4,7 @@
 void Story_HandleChapter20(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();
 
-    if (system->unk8d8 == 0) {
+    if (system->chapterEnabled == 0) {
         return;
     }
     if (system->part != 1) {

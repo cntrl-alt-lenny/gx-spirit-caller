@@ -7,7 +7,7 @@
 typedef struct { char bytes[3]; } Digit;    /* one two-byte character */
 
 extern unsigned short data_0210586c[];
-extern const char data_ov002_022cc7ec[];
+extern const char gOv002_ResultRateFormat[];
 extern const Digit gOv002_ResultZeroDigits;
 
 extern unsigned int Duel_GetBaseResultAmount(int i);
@@ -44,10 +44,10 @@ int Ov002_DrawResultRow(Ov002Rewards *rewards, int row, int line) {
             int rate, bonus;
             rate = data_0210586c[0x4c] * 4 + 102;
             bonus = Duel_GetBaseResultAmount(gSharedState.opponentLevel);
-            sprintf(rateText, data_ov002_022cc7ec, GameText_Get(line + 0x838), bonus, rate);
+            sprintf(rateText, gOv002_ResultRateFormat, GameText_Get(line + 0x838), bonus, rate);
             Text_DrawWithOutline(&gTextState, rateText, dst, 1, 2, 12);
         } else if (line == RESULT_POINTS && SPIRIT == 1) {
-            sprintf(amountText, data_ov002_022cc7ec, GameText_Get(line + 0x838), rewards->total,
+            sprintf(amountText, gOv002_ResultRateFormat, GameText_Get(line + 0x838), rewards->total,
                     data_0210586c[0x40] * 4 + 102);
             Text_DrawWithOutline(&gTextState, amountText, dst, 1, 2, 12);
         } else {

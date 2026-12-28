@@ -2,20 +2,15 @@
 #include <nitro/std.h>
 #include <runtime/string_size.h>
 
-typedef struct {
-    int unk00;
-    u32 language : 3;               /* 0 is Japanese */
-} Save;
-
-extern Save gSave;
+#include "game/scene2d.h"
 
 extern char *Card_GetName(int id);           /* the name of a card */
 extern char *GameText_GetCardType(int id);           /* the name of a monster type, from 1 */
 extern char *GameText_GetCardAttribute(int id);      /* the name of an attribute, from 1 */
 
-/* Copies a text and puts names in place of its codes: @cNNNN a card, @aNN an attribute, @tNN a
- * monster type (@a00 and @t00 are the first). Returns the length without the closing zero; with
- * no dest it only counts. */
+/* Expand @cNNNN, @aNN and @tNN into card, attribute and monster type names.
+ * @a00 and @t00 select the first entries. With no destination, count bytes
+ * excluding the terminator. */
 int Ov020_ExpandNameCodes(char *dest, signed char *src) {
     signed char *in;
     char *out;
@@ -30,7 +25,7 @@ int Ov020_ExpandNameCodes(char *dest, signed char *src) {
     c = *in;
     if (c != 0) {
         do {
-            if (gSave.language == 0 && (c & 0x80)) {
+            if (gSave.language == LANGUAGE_JAPANESE && (c & 0x80)) {
                 /* Two bytes for one Japanese character. */
                 if (out != 0) {
                     out[0] = c;

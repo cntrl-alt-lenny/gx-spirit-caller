@@ -16,7 +16,7 @@ typedef struct {
     u32 : 19;
 } SlotId;
 
-int Ov002_IsTargetStillThere(Ov002Effect *self, int idx, int *out);
+int Ov002_IsTargetStillThere(Ov002Effect *effect, int index, int *location);
 int Ov002_CanTargetSlot(Ov002Effect *effect, int player, int slot);
 int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *effect, int player, int slot);
 int Ov002_CanEffectDestroySlot(Ov002Effect *card, int side, int slot, int check);

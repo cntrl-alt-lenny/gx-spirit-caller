@@ -56,18 +56,18 @@ int Ov002_GetListCardDisplayFlags(int index) {
     }
     if (Card_IsMonster(cards[index].id) && (area == GRAVE || area == REMOVED)) {
         if (area == GRAVE) {
-            int pileIndex = Ov002_FindInGrave(cards[index].player, COPY(cards[index]));
+            int graveIndex = Ov002_FindInGrave(cards[index].player, COPY(cards[index]));
 
             if (Ov002_CanSpecialSummonFromGrave(DUEL_INFO.localPlayer, cards[index].player,
-                        pileIndex) == 0) {
+                        graveIndex) == 0) {
                 flags |= LIST_CANNOT_SUMMON;
             }
         }
         if (area == REMOVED) {
-            int pileIndex = Ov002_FindInRemoved(cards[index].player, COPY(cards[index]));
+            int removedIndex = Ov002_FindInRemoved(cards[index].player, COPY(cards[index]));
 
             if (Ov002_CanSpecialSummonFromRemoved(DUEL_INFO.localPlayer, cards[index].player,
-                        pileIndex) == 0) {
+                        removedIndex) == 0) {
                 flags |= LIST_CANNOT_SUMMON;
             }
         }

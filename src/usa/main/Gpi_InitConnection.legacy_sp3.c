@@ -8,43 +8,43 @@ extern char gGpiInitializeDebugText[];
 
 /* Creates the object; Gpi_StartConnection connects it. `out` stays null if this fails. */
 int Gpi_InitConnection(GpConnection **out, int productId, int namespaceId) {
-    GpConnection *c;
+    GpConnection *client;
     int i;
     int result;
 
     *out = 0;
-    c = (GpConnection *)GsMem_Alloc(sizeof(GpConnection));
-    if (c == 0) {
+    client = (GpConnection *)GsMem_Alloc(sizeof(GpConnection));
+    if (client == 0) {
         return GP_OUT_OF_MEMORY;
     }
-    memset(c, 0, sizeof(GpConnection));
-    c->errorMessage[0] = 0;
-    c->errorCode = 0;
-    c->keepProfiles = 1;
-    c->keepBuddies = 0;
-    c->isIdle = 0;
-    c->firewall = 0;
-    c->productId = productId;
-    c->namespaceId = namespaceId;
-    if (Gpi_InitProfileTable(&c) == 0) {
-        GsMem_Free(c);
-        c = 0;
+    memset(client, 0, sizeof(GpConnection));
+    client->errorMessage[0] = 0;
+    client->errorCode = 0;
+    client->keepProfiles = 1;
+    client->keepBuddies = 0;
+    client->isIdle = 0;
+    client->firewall = 0;
+    client->productId = productId;
+    client->namespaceId = namespaceId;
+    if (Gpi_InitProfileTable(&client) == 0) {
+        GsMem_Free(client);
+        client = 0;
         return GP_OUT_OF_MEMORY;
     }
-    c->unk420 = 0;
+    client->unk420 = 0;
     for (i = 0; i < GP_CALLBACK_COUNT; i++) {
-        c->callbacks[i].function = 0;
-        c->callbacks[i].user = 0;
+        client->callbacks[i].function = 0;
+        client->callbacks[i].user = 0;
     }
-    c->unk460 = 0;
-    Gpi_IgnoreDebugMessage((int)&c, gGpiInitializeDebugText);
-    result = Gpi_ResetConnection(&c);
+    client->unk460 = 0;
+    Gpi_IgnoreDebugMessage((int)&client, gGpiInitializeDebugText);
+    result = Gpi_ResetConnection(&client);
     if (result != 0) {
-        Gpi_FreeConnection(&c);
+        Gpi_FreeConnection(&client);
         return result;
     }
     Gs_DoNothing();
     Runtime_SetRandomSeed(Gs_GetMilliseconds());
-    *out = c;
+    *out = client;
     return GP_NO_ERROR;
 }

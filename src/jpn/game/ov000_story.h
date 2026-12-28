@@ -3,6 +3,10 @@
 #ifndef GAME_OV000_STORY_H_
 #define GAME_OV000_STORY_H_
 
+#include "../game/file_names.h"
+
+#include "../game/angle_tables.h"
+
 #include "../game/card_data.h"
 #include "ov000_core.h"
 
@@ -16,7 +20,6 @@ extern int VEC_Distance(Vec3 *a, Vec3 *b);
 extern int VEC_Mag(Vec3 *vector);
 
 /* Sine and cosine of 4,096 angles, 12 fraction bits. An angle of 0x10000 is a turn. */
-extern const short gSinCosTable[];
 #define SINE(angle) gSinCosTable[((angle) >> 4) * 2]
 #define COSINE(angle) gSinCosTable[((angle) >> 4) * 2 + 1]
 
@@ -150,7 +153,6 @@ extern char gOv000_MenuPicture2[], gOv000_MenuPicture3[], gOv000_MenuPicture4[];
 /* "Bottom" and "square" are guesses from the names of the files, chrfade_bt and chrfade_sq. */
 extern char gOv000_FadeMaskPicture[], gOv000_WipeBottomPicture[];
 extern char gOv000_WipeSquarePicture[], gOv000_WipeSquareLtPicture[];
-extern char gOv000_TextFramePicture[], gOv000_TimeBarPicture[];
 
 /* The graphics of the menus. They come in two kinds: the menu on layer 3, and on layer 0. */
 #define MENU_SIZES 3                /* 2 to 4 choices */
@@ -284,7 +286,6 @@ typedef struct {
     const char *byLanguage[4];
 } PortraitFormats;
 extern const PortraitFormats gOv000_PortraitFormats;
-extern const char gOv000_SuffixE[], gOv000_SuffixJ[];
 extern void Ov000_InitPortrait(Portrait *portrait);
 extern int Ov000_IsPortraitMoving(Portrait *portrait);
 extern void Ov000_LoadPortrait(Portrait *portrait, int person, int paletteSize);
@@ -392,10 +393,59 @@ typedef struct {
     int argumentCount;
 } CommandName;
 extern CommandName gOv000_CommandNames[COMMANDS];
-extern struct {
-    int argumentCount;
-    char pad04[256];
-} gOv000_CommandNames_ArgumentCount[];            /* gOv000_CommandNames[0].argumentCount */
+extern int Ov000_CmdDrawText(int *args);
+extern int Ov000_CmdWaitText(int *args);
+extern int Ov000_CmdBustupSet(int *args);
+extern int Ov000_CmdBustupExp(int *args);
+extern int Ov000_CmdBustupMove(int *args);
+extern int Ov000_CmdWaitMove(int *args);
+extern int Ov000_CmdName(int *args);
+extern int Ov000_CmdNameIdx(int *args);
+extern int Ov000_CmdSelect(int *args);
+extern int Ov000_CmdWaitSelect(int *args);
+extern int Ov000_CmdGetSelResult(int *args);
+extern int Ov000_CmdAddTime(int *args);
+extern int Ov000_CmdSetTimeMin(int *args);
+extern int Ov000_CmdGotoNextDay(int *args);
+extern int Ov000_CmdGetTime(int *args);
+extern int Ov000_CmdSaveGame(int *args);
+extern int Ov000_CmdSetFold(int *args);
+extern int Ov000_CmdGetWriteError(int *args);
+extern int Ov000_CmdGameHalt(int *args);
+extern int Ov000_CmdSetDuelType(int *args);
+extern int Ov000_CmdSetBg(int *args);
+extern int Ov000_CmdSetBgImm(int *args);
+extern int Ov000_CmdSetBgNow(int *args);
+extern int Ov000_CmdSetBgRoomBtm(int *args);
+extern int Ov000_CmdWaitBg(int *args);
+extern int Ov000_CmdGetBgNum(int *args);
+extern int Ov000_CmdRetBg(int *args);
+extern int Ov000_CmdWipe(int *args);
+extern int Ov000_CmdWaitWipe(int *args);
+extern int Ov000_CmdWindow(int *args);
+extern int Ov000_CmdWinWait(int *args);
+extern int Ov000_CmdPlayBGM(int *args);
+extern int Ov000_CmdStopBGM(int *args);
+extern int Ov000_CmdPlaySE(int *args);
+extern int Ov000_CmdStopSE(int *args);
+extern int Ov000_CmdPlayLastBGM(int *args);
+extern int Ov000_CmdPlayFirstBGM(int *args);
+extern int Ov000_CmdSetFlag(int *args);
+extern int Ov000_CmdGetFlag(int *args);
+extern int Ov000_CmdSetBright(int *args);
+extern int Ov000_CmdSetBlend(int *args);
+extern int Ov000_CmdSetBrightWait(int *args);
+extern int Ov000_CmdMoveToStructure(int *args);
+extern int Ov000_CmdWaitMoveToStructure(int *args);
+extern int Ov000_CmdSetNextMode(int *args);
+extern int Ov000_CmdWaitTime(int *args);
+extern int Ov000_CmdWinWave(int *args);
+extern int Ov000_CmdStopMapBGM(int *args);
+extern int Ov000_CmdSetBlackRoom(int *args);
+extern int Ov000_CmdInitTarget(int *args);
+extern int Ov000_CmdMapWarp(int *args);
+extern int Ov000_CmdGetFirstSpirit(int *args);
+extern int Ov000_CmdStopMapWin(int *args);
 extern int (*gOv000_Commands[COMMANDS])(int *args);
 
 extern void *Ov000_GetScript(void);
@@ -408,7 +458,6 @@ extern char *Ov000_GetDuelistName(int duelist, int unused);
 extern int Ov000_GetTextLength2(const char *text);
 extern void Ov000_SetScriptMenuBack(u32 back);
 extern void Ov000_PlayPlaceMusic(void);
-extern int Ov000_CmdSetBg(int *args);
 extern void Ov000_SetAcademyBackground(int variant, int picture, int partOfDay);
 extern void Ov012_ShowObjectPicture(int atOnce);        /* in the player's room */
 extern void Ov012_LoadBackground(int view);
@@ -438,17 +487,14 @@ enum {
     SCRIPT_GETCLOTH, SCRIPT_GETSPDUEL, SCRIPT_TOROKU, SCRIPT_PLZRECIP, SCRIPT_PLZCARD,
     SCRIPT_PLZCARD2, SCRIPT_GETBCLOTH, SCRIPT_GETNCLOTH, SCRIPT_REGIST
 };
-extern const char *gOv000_ScriptNames[];        /* as above, without SCRIPT_ */
-extern const u16 gOv000_DuelistChapters[][16];  /* 100 * chapter + part of its scripts */
-extern const char gOv000_ScriptFormat[], gOv000_ChapterScriptFormat[];
-extern const char gOv000_ScriptFolderFormat[], gOv000_NoEventScript[];
-extern const char gOv000_DuelistScriptFormat[], gOv000_PlainScriptFormat[];
-extern const char gOv000_TextOffsetsFormat[], gOv000_TextsFormat[];
-extern char gOv000_PackedTextsFormat[];
+typedef struct {
+    const char *suffix[SCRIPT_REGIST + 1];
+    const char *files[140][64];
+} StoryScriptNames;
 
-/* The tags of Ov000_FillInNames */
-extern char gOv000_PlayerNameTag[], gOv000_OwnCardTag[], gOv000_YourCardTag[];
-extern char gOv000_YourPackTag[];
+extern StoryScriptNames gOv000_ScriptNames;
+extern const u16 gOv000_DuelistChapters[][16];  /* 100 * chapter + part of its scripts */
+
 extern char gSave_Name[];                    /* gSave.name */
 extern char *Card_GetName(int id);           /* its name */
 extern void PackText_LoadNames(int language);        /* loads the names of the packs */
@@ -456,7 +502,6 @@ extern void PackText_Free(void);                /* frees them */
 extern char *PackText_GetName(int index);           /* and gives one */
 extern char *Duelist_GetShortName(int duelist);
 extern void PackText_SetWork(PackFiles *files);      /* of the names of the packs */
-extern const char *const gLanguageSuffixes[];       /* "JPN", "ENG", ... by language, for the paths */
 
 /* What the commands use of main and of the map, overlay 11 */
 extern int gSave_ScriptFlags[];                     /* numbers for the scripts, in the saved game */

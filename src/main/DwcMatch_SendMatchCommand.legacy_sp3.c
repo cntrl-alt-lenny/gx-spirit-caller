@@ -6,7 +6,7 @@
 
 extern int DwcMatch_SendBuddyCommand(void *gpConnection, int command, int profileId,
                                      char *message);
-extern void func_02094688(const void *source, void *destination, int size); /* copies bytes */
+extern void func_02094688(const void *src, void *dst, unsigned int size); /* copies bytes */
 extern char gDwcMatchNumberFormat[]; /* "%u" */
 extern char gDwcMatchNextNumberFormat[]; /* "/%u" */
 
@@ -34,7 +34,7 @@ int DwcMatch_SendMatchCommand(unsigned char command, int profileId, int address,
                 length += added;
             }
         }
-        message[length] = 0;
+        message[length] = '\0';
         result = DwcMatch_SendBuddyCommand(DWC_MATCH->gpConnection, command, profileId, message);
     }
     if (command == DWC_CMD_RESERVE_OK || command == DWC_CMD_CONNECT_DIRECT ||

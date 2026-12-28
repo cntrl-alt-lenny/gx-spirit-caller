@@ -3,7 +3,8 @@
 extern char gOv002_Duel_BattlePosition[];
 extern int Ov002_ReturnSlotToHand(Ov002Effect *effect, int player, int slot);
 extern int Ov002_ReturnSlotToDeck(Ov002Effect *effect, int player, int slot);
-extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int idx, int arg3, int arg4);
+extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot,
+        int toggleFace, int minFlipKind);
 
 int Ov002_ResolveReturnOrTurnMarkedSlot(Ov002Effect *effect) {
     int location = (int)effect->value;
@@ -20,7 +21,8 @@ int Ov002_ResolveReturnOrTurnMarkedSlot(Ov002Effect *effect) {
             Ov002_ReturnSlotToDeck(effect, player, slot);
             break;
         case 0x1703:
-            if (*(unsigned short *)(gOv002_Duel_BattlePosition + (player & 1) * (int)sizeof(Ov002Player) +
+            if (*(unsigned short *)(gOv002_Duel_BattlePosition + (player &
+                    1) * (int)sizeof(Ov002Player) +
                     slot *
                     0x14) == 0) {
                 Ov002_TryChangePosition(effect, player, slot, 0, 1);

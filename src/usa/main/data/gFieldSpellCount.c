@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "../../game/card_tables.h"
 
 int gFieldSpellCount = 0x1d;

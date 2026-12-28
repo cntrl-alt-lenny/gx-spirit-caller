@@ -6,9 +6,9 @@
 
 extern const u8 gOv004_SetupDialogButtonCounts[];
 extern const u8 gOv004_SetupDialogButtonSlots[][2];
-/* Two labels in one table of byte pairs: gOv004_SetupDialogKeyAButtons is the button for key 1 and
+/* Two labels in one table of byte pairs: gOv004_SetupDialogKeyButtons is the button for key 1 and
  * gOv004_SetupDialogKeyBButtons the one for key 2. */
-extern s8 gOv004_SetupDialogKeyAButtons[][2];
+extern s8 gOv004_SetupDialogKeyButtons[][2];
 extern s8 gOv004_SetupDialogKeyBButtons[][2];
 extern const UiPoint gOv004_SetupDialogButtonSizes[];
 extern const UiPoint gOv004_SetupDialogButtonPositions[][2];
@@ -28,7 +28,7 @@ void Ov004_UpdateSetupDialog(UiTask *task, void *arg) {
     }
 
     if (Ov004_IsKeyPressed(UI_KEY_A)) {
-        gOv004_SetupDialog->selected = gOv004_SetupDialogKeyAButtons[gOv004_SetupDialog->layout][0];
+        gOv004_SetupDialog->selected = gOv004_SetupDialogKeyButtons[gOv004_SetupDialog->layout][0];
     }
     if (Ov004_IsKeyPressed(UI_KEY_B)) {
         gOv004_SetupDialog->selected = gOv004_SetupDialogKeyBButtons[gOv004_SetupDialog->layout][0];

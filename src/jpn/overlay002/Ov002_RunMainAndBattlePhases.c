@@ -11,7 +11,7 @@ extern int Ov002_AskForPhase(int phases);
 extern void Ov002_ShowPrompt(int player, int text);
 extern int Ov002_IsBattlePhaseSkipped(int player);
 extern void Ov002_RecordEvent(int event, u32 details);
-extern int Ov002_RunBattleStep(int a);
+extern int Ov002_RunBattleStep(int player);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 

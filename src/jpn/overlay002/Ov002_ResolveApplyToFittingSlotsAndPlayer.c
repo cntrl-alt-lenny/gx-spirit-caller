@@ -1,9 +1,10 @@
 #include "../game/ov002_effect_steps.h"
 
 extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_TryAddSlotEffect(Ov002Effect *, int, int, unsigned short, unsigned short,
-        unsigned short);
-extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
+extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot,
+        unsigned short keyOrSource, unsigned short kindAndParameter,
+        unsigned short value);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
 int Ov002_ResolveApplyToFittingSlotsAndPlayer(Ov002Effect *effect) {
     int i, j;

@@ -1,59 +1,60 @@
 #include "game/library_objects.h"
 
-#include "game/sound_ramp.h"
-typedef struct { char pad[0x1a]; unsigned char type; } Sound;
-typedef struct {
-    int f0;
-    char obj[0x70];
-    Sound *sound;
-    char pad78[0x10];
-    SoundRamp f88, f94, fa0;
-    char padac[4];
-    unsigned short flags;
-    char padb2[0xb];
-    unsigned char volume;
-    char padbe[6];
-} Entry;
+#include "game/sound.h"
+
 extern int data_0219d068;
-extern Entry gSoundStreamPlayers[];
 extern const short gSndVolumeTenthDb[128];
 extern int Sound_StepLinearRamp(SoundRamp *a);
 extern void NNS_SndStrmSetVolume(SndStrm *strm, int volume);
 extern void NNS_SndStrmSetChannelPan(SndStrm *stream, int channel, int pan);
+
 void Sound_UpdateStreams(void) {
     int i;
-    Entry *p = gSoundStreamPlayers;
+    SoundStreamPlayer *player = gSoundStreamPlayers;
     int changed;
-    int v;
-    if (data_0219d068 != 0) data_0219d068 = 0;
-    for (i = 0; i < 8; i++, p++) {
-        if (!(p->flags & 0x8000) || (p->flags & 1) || (p->flags & 0x2000) || !(p->flags & 0x4000)) continue;
+    int value;
+
+    if (data_0219d068 != 0) {
+        data_0219d068 = 0;
+    }
+    for (i = 0; i < SOUND_STREAM_PLAYER_COUNT; i++, player++) {
+        if (!(player->flags & SOUND_STREAM_IN_USE) || (player->flags & SOUND_STREAM_STOPPED) ||
+            (player->flags & SOUND_STREAM_NOT_STARTED) || !(player->flags & SOUND_STREAM_PREPARED)) {
+            continue;
+        }
         changed = 0;
-        if (Sound_StepLinearRamp(&p->f88)) {
-            if ((p->flags & 0x1000) && p->f88.current == 0) {
-                p->flags |= 0x801;
+        if (Sound_StepLinearRamp(&player->fade)) {
+            if ((player->flags & SOUND_STREAM_FADE_STOP) && player->fade.current == 0) {
+                player->flags |= SOUND_STREAM_STOPPED | SOUND_STREAM_ENDED;
                 continue;
             }
             changed = 1;
         }
-        if (Sound_StepLinearRamp(&p->f94)) changed = 1;
-        if (changed) {
-            v = (((p->volume * 0x40a0) >> 14) * (((p->f94.current >> 8) * 0x40a0) >> 14)) >> 7;
-            v = (v * (((p->f88.current >> 8) * 0x40a0) >> 14)) >> 7;
-            if (v > 127) v = 127;
-            NNS_SndStrmSetVolume((SndStrm *)p->obj, gSndVolumeTenthDb[v]);
+        if (Sound_StepLinearRamp(&player->volume)) {
+            changed = 1;
         }
-        if (Sound_StepLinearRamp(&p->fa0)) {
-            v = p->fa0.current >> 8;
-            if (p->sound->type == 2) {
-                if (v >= 64) {
-                    NNS_SndStrmSetChannelPan((SndStrm *)p->obj, 0, (v - 64) << 1);
-                    NNS_SndStrmSetChannelPan((SndStrm *)p->obj, 1, 127);
+        if (changed) {
+            value = (((player->archiveVolume * 0x40a0) >> 14) *
+                     (((player->volume.current >> 8) * 0x40a0) >> 14)) >> 7;
+            value = (value * (((player->fade.current >> 8) * 0x40a0) >> 14)) >> 7;
+            if (value > 127) {
+                value = 127;
+            }
+            NNS_SndStrmSetVolume((SndStrm *)player->strm, gSndVolumeTenthDb[value]);
+        }
+        if (Sound_StepLinearRamp(&player->pan)) {
+            value = player->pan.current >> 8;
+            if (player->header->channelCount == 2) {
+                if (value >= 64) {
+                    NNS_SndStrmSetChannelPan((SndStrm *)player->strm, 0, (value - 64) << 1);
+                    NNS_SndStrmSetChannelPan((SndStrm *)player->strm, 1, 127);
                 } else {
-                    NNS_SndStrmSetChannelPan((SndStrm *)p->obj, 0, 0);
-                    NNS_SndStrmSetChannelPan((SndStrm *)p->obj, 1, v << 1);
+                    NNS_SndStrmSetChannelPan((SndStrm *)player->strm, 0, 0);
+                    NNS_SndStrmSetChannelPan((SndStrm *)player->strm, 1, value << 1);
                 }
-            } else NNS_SndStrmSetChannelPan((SndStrm *)p->obj, 0, v);
+            } else {
+                NNS_SndStrmSetChannelPan((SndStrm *)player->strm, 0, value);
+            }
         }
     }
 }

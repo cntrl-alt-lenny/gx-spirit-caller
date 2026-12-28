@@ -10,7 +10,7 @@ extern void Ov002_QueueMoveCopyToSlotWithEffects(int sourcePlayer, int area, int
         int targetPlayer, int slot, int faceUp, int battlePosition);
 extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 extern int Ov002_RemoveSlotAndKeepEffects(Ov002Effect *effect, int player, int slot, int flags);
-extern void Ov002_AddPlayerEffect(int player, int effectId, int kindAndParameter, int value);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 

@@ -1,7 +1,7 @@
+#include "../game/data_strings.h"
+
 extern unsigned char data_020bebf0[];
 extern unsigned char gDwcApKeyNibbleTable[];
-extern signed char *gDwcApKeyFirstTableXorPointer;
-extern signed char *gDwcApKeyPostShuffleXorKey;
 extern void func_02094688(const void *src, void *dst, unsigned int size);
 
 void DwcAp_DecodeKeyBytes(unsigned char *in, unsigned char *out) {

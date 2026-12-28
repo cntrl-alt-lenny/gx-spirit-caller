@@ -86,7 +86,7 @@ extern RadioLog gOv004_WhTrace;
 
 #define RADIO_LOG_BIT 0x8000000
 
-extern const char gOv004_WhUnknownIndicateText[];    /* "unknown indicate, state = %d\n" */
+extern char gOv004_WhUnknownIndicateText[];    /* "unknown indicate, state = %d\n" */
 
 /* Keeps the failure code until the session enters a failed phase. */
 extern void Ov004_SetWhError(int value);

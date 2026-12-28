@@ -1,7 +1,6 @@
-/* Mb_StartWireless: starts the wireless library, or takes over the one that the caller has started.
- * 0, or 8 if it could not be started. */
 #include "game/download_play.h"
 
+/* When the caller keeps the library, install the callback without calling WM_Initialize. */
 int Mb_StartWireless(void) {
     int result;
 

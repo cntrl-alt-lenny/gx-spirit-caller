@@ -16,7 +16,7 @@ typedef struct DwcBackupPage {
 
 extern u32 gDwcBackupWifiAddress;
 extern u8 gDwcBackupWifiInfo[];
-extern u8 *DWCi_BACKUPlConvWifiInfo(DwcConsoleId *p);
+extern u8 *DWCi_BACKUPlConvWifiInfo(DwcConsoleId *id);
 extern int DwcBackup_FinishWrite(void);
 extern int verify(void *expected, u32 source, u32 length, void *scratch);
 extern void DwcBackup_WriteBytes(u32 destination, u32 length, void *address);

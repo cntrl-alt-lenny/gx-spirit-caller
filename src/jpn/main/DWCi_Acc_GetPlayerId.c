@@ -1,3 +1,5 @@
+#include "game/dwc_record.h"
+
 int DWCi_Acc_GetPlayerId(void *loginId) {
-    return *(int *)((char *)loginId + 0x8);
+    return ((DwcRecord *)loginId)->high;
 }

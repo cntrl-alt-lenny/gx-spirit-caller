@@ -19,10 +19,11 @@ typedef union {
 extern unsigned int Card_GetType(int id);
 extern int Card_GetFlipKind(int id);
 extern int Ov002_CountActiveCards(int id);
-extern int Ov002_IsUnaffectedBySpell(int a,int b,int c);
-extern int Ov002_IsUnaffectedByTrap(int a,int b,int c);
+extern int Ov002_IsUnaffectedBySpell(int player, int slot, int opposingEffect);
+extern int Ov002_IsUnaffectedByTrap(int player, int slot, int opposingEffect);
 extern void Ov002_QueueCommand(u16 command,u16 b,u16 c,u16 d);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
+        int kindAndParameter,
         unsigned short value);
 extern int Ov002_TryTriggerEffect(int trigger,int copy,int value);
 extern void Ov002_RecordEvent(int event,u32 details);

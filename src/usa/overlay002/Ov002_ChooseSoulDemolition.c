@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_CanRemoveFromGrave(int player, int graveOwner);
+extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
 extern void Ov002_RequestCardListChoice(int player, int effectId, int value);
 
 /* The player picks a listed card, then the opponent does. Each pick is skipped if cards cannot be

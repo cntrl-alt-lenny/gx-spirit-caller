@@ -21,7 +21,7 @@ void Puzzle_ListShown(u32 *shown) {
     TreeItem *item;
     int ready;
     int level;
-    int id;
+    int puzzle;
     int bit;
     int word;
 
@@ -29,11 +29,11 @@ void Puzzle_ListShown(u32 *shown) {
     Copy32(gSave.puzzlesShown, shown, sizeof(gSave.puzzlesShown));
     item = &tree->root + 1;
     for (i = 1; i <= (u32)tree->count; i++) {
-        id = (u16)item->group;
+        puzzle = (u16)item->group;
         level = (u16)(item->group >> 16);
         ready = 0;
-        word = id >> 5;
-        bit = 1 << (id & 31);
+        word = puzzle >> 5;
+        bit = 1 << (puzzle & 31);
         if (item->children == 0) {
             if (save->puzzlesShown[word] & bit) {
                 item++;

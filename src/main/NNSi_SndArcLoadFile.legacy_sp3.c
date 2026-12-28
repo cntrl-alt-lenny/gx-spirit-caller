@@ -3,13 +3,12 @@
 #include "game/library_objects.h"
 
 extern unsigned int NNS_SndArcGetFileSize(unsigned int file);
-extern void *NNS_SndHeapAlloc(SndHeap *heap, int size, SndHeapDisposeCallback dispose, int arg1,
-    int arg2);
+extern void *NNS_SndHeapAlloc(SndHeap *heap, int size, SndHeapDisposeCallback dispose,
+    int disposeArg1, int disposeArg2);
 extern int NNS_SndArcReadFile(unsigned int file, void *dst, unsigned int size, int offset);
 
-/* Reads a file of the sound archive into a block of the sound heap; dispose, arg1 and arg2 go
- * with the block. Returns its address, 0 on failure. */
-void *NNSi_SndArcLoadFile(int file, SndHeapDisposeCallback dispose, int arg1, int arg2,
+/* Reserve 32 extra bytes. Return zero for zero size, no heap, allocation failure or a short read. */
+void *NNSi_SndArcLoadFile(int file, SndHeapDisposeCallback dispose, int disposeArg1, int disposeArg2,
     SndHeap *heap) {
     unsigned int size;
     void *memory;
@@ -21,7 +20,7 @@ void *NNSi_SndArcLoadFile(int file, SndHeapDisposeCallback dispose, int arg1, in
     if (heap == 0) {
         return 0;
     }
-    memory = NNS_SndHeapAlloc(heap, size + 0x20, dispose, arg1, arg2);
+    memory = NNS_SndHeapAlloc(heap, size + 32, dispose, disposeArg1, disposeArg2);
     if (memory == 0) {
         return 0;
     }

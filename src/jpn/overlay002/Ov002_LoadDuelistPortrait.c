@@ -1,18 +1,17 @@
+#include "../game/ov002_turn.h"
+#include "../game/scene2d.h"
 #include "../game/background_load.h"
-#include "game/ov002_status.h"
-#include <nitro/types.h>
+#include "../game/ov002_status.h"
 #include <nitro/os_format.h>
 
 extern int File_Exists(const char *path);
 extern void *File_Load(const char *path, int alignment, int group);
 extern void Task_Invoke(void *block);
-extern int gOv002_DuelInfo[];
-extern char gSharedState[], gSave[];
-extern s8 *gOv002_PortraitExpressionLetters[];
-extern s8 gOv002_LooksPortraitPathFormat[], gOv002_DuelistPortraitPathFormat[], gOv002_FallbackPortraitPath[];
+extern int gOv002_PortraitExpressionLetters[];
+extern s8 gOv002_LooksPortraitPathFormat[], gOv002_DuelistPortraitPathFormat[],
+        gOv002_FallbackPortraitPath[];
 
-#define LOCAL_PLAYER gOv002_DuelInfo[1]
-/* The picture number for a player's looks word: ten for each step of bits 5-9, plus bits 0-4. */
+/* Subtract one from bits 5-9, multiply by ten and add bits 0-4 for the picture number. */
 #define LOOKS_PICTURE(looks) ((((looks & 0x3e0) >> 5) - 1) * 10 + (looks & 0x1f))
 
 /* Loads a side's portrait with the given expression. Portrait id 0 means a player, drawn from the
@@ -27,12 +26,12 @@ void Ov002_LoadDuelistPortrait(Ov002StatusPanel *self, int side, int expression)
         return;
     }
     if (self->portraitIds[side] == 0) {
-        if (side == (LOCAL_PLAYER ^ 1)) {
-            int looks = *(int *)(gSharedState + 0xba8);
+        if (side == (DUEL_INFO.localPlayer ^ 1)) {
+            int looks = gSharedState.opponentLooks;
             OS_SPrintf(path, gOv002_LooksPortraitPathFormat, LOOKS_PICTURE(looks),
                     gOv002_PortraitExpressionLetters[expression]);
         } else {
-            unsigned int looks = *(unsigned int *)(gSave + 0xa64);
+            unsigned int looks = gSave.looks;
             OS_SPrintf(path, gOv002_LooksPortraitPathFormat, LOOKS_PICTURE(looks),
                     gOv002_PortraitExpressionLetters[expression]);
         }
@@ -47,7 +46,7 @@ void Ov002_LoadDuelistPortrait(Ov002StatusPanel *self, int side, int expression)
     GraphicsLoad_Init(&load);
     load.file = file;
     load.flags = (load.flags & ~0xf) | 4;
-    load.tileOffset = side == LOCAL_PLAYER ? 0x400 : 0x1400;
+    load.tileOffset = side == DUEL_INFO.localPlayer ? 0x400 : 0x1400;
     load.paletteOffset = -1;
     GraphicsLoad_Run(&load);
     Task_Invoke(file);

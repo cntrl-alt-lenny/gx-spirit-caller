@@ -1,11 +1,11 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_CanRemoveFromGrave(int arg0, int arg1);
+extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
 extern int Ov002_CountInGrave(int side, u32 id);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect,
+        Ov002Effect *unusedContext);
 
-/* The four letter cards are the cost, taken from the graveyard. Event 35 skips that check. */
-int Ov002_CanActivateHEROFlash(Ov002Effect *effect, Ov002Effect *context) {
+int Ov002_CanActivateHEROFlash(Ov002Effect *effect, Ov002Effect *previous) {
     if (effect->event != EVENT_USE_SPELL_TRAP_TABLE) {
         if (Ov002_CanRemoveFromGrave(effect->player, effect->player) == 0) {
             return 0;
@@ -26,5 +26,5 @@ int Ov002_CanActivateHEROFlash(Ov002Effect *effect, Ov002Effect *context) {
     if (DUEL.players[effect->player & 1].deckCount == 0) {
         return 0;
     }
-    return Ov002_CanActivateSpecialSummonWithFreeZone(effect, context);
+    return Ov002_CanActivateSpecialSummonWithFreeZone(effect, previous);
 }

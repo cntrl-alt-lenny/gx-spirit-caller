@@ -39,7 +39,7 @@ void Ov002_OpenCardListDialog(Ov002Dialog *dialog, int kind) {
                 (CARD_LIST.player == (DUEL_INFO.localPlayer ^ 1)));
     } else if (kind == LIST_LAST_VIEW) {
         text = DialogText_Get(TEXT_LAST_VIEW);
-    } else if (kind >= LIST_CHOOSE_ONE + 2 && kind <= LIST_FIXED_ALL) {
+    } else if (kind >= LIST_CHOOSE_TWO && kind <= LIST_FIXED_ALL) {
         format = DialogText_Get(TEXT_FIXED);
         sprintf(buffer, format, Ov002_GetListSelectionLimit());
         text = buffer;
@@ -78,9 +78,9 @@ void Ov002_OpenCardListDialog(Ov002Dialog *dialog, int kind) {
         dialog->selection = 0;
     }
     if (Ov002_GetCardListCount() > DIALOG_VISIBLE_CARDS) {
-        if (dialog->bar.shown != 1) {
-            dialog->bar.shown = 1;
-            dialog->bar.unkC = -1;
+        if (dialog->list.slider.shown != 1) {
+            dialog->list.slider.shown = 1;
+            dialog->list.slider.grabOffset = -1;
         }
         {
             int y = Ov002_GetDialogTop(dialog);
@@ -89,18 +89,18 @@ void Ov002_OpenCardListDialog(Ov002Dialog *dialog, int kind) {
             dialog->sliderY = y + 105;
         }
         /* Width, border, size of the thumb and length of the track, as in Ov002Slider. */
-        dialog->bar.unk18 = 22;
-        dialog->bar.unk1C = 24;
-        dialog->bar.unk20 = 24;
-        dialog->bar.unk24 = 144;
-        dialog->bar.pageSize = DIALOG_VISIBLE_CARDS;
-        dialog->bar.horizontal = 1;
+        dialog->list.slider.width = 22;
+        dialog->list.slider.border = 24;
+        dialog->list.slider.thumbSize = 24;
+        dialog->list.slider.trackLength = 144;
+        dialog->list.slider.pageSize = DIALOG_VISIBLE_CARDS;
+        dialog->list.slider.horizontal = 1;
         {
             int count = Ov002_GetCardListCount();
 
-            dialog->bar.min = 0;
-            dialog->bar.max = count - DIALOG_VISIBLE_CARDS;
-            dialog->bar.unkC = -1;
+            dialog->list.slider.min = 0;
+            dialog->list.slider.max = count - DIALOG_VISIBLE_CARDS;
+            dialog->list.slider.grabOffset = -1;
         }
     }
     Ov002_ToggleCardText(&gOv002_ActionMenu);

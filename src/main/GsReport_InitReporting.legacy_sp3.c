@@ -3,7 +3,6 @@
 
 #include "game/datagrams.h"
 
-extern char gGsReportStaticObject[];
 extern char gGsReportMasterHostFormat[];
 extern int gGsReportLocalIpCount;
 extern signed char gGsReportHostName[];
@@ -24,13 +23,13 @@ int GsReport_InitReporting(GsReport **out, int socket, int port, const char *gam
     int i;
     int hasFixedHost; /* gGsReportHostName holds a host to use instead of the game's own */
     int result;
-    GsReport *report = (GsReport *)out;
+    GsReport *report;
 
-    if (report == 0) {
-        report = (GsReport *)gGsReportStaticObject;
+    if (out == 0) {
+        report = &gGsReportStaticObject;
     } else {
-        *(GsReport **)report = GsMem_Alloc(sizeof(GsReport));
-        report = *(GsReport **)report;
+        *out = GsMem_Alloc(sizeof(GsReport));
+        report = *out;
     }
     Runtime_SetRandomSeed(Gs_GetMilliseconds());
     strcpy(report->gameName, gameName);
@@ -60,11 +59,15 @@ int GsReport_InitReporting(GsReport **out, int socket, int port, const char *gam
     for (i = 0; i < 4; i++) report->id[i] = rand() % 255;
     for (i = 0; i < 10; i++) report->recentIds[i] = -1;
     report->recentIndex = 0;
-    if (gGsReportLocalIpCount == 0) GsReport_CollectLocalAddresses();
+    if (gGsReportLocalIpCount == 0) {
+        GsReport_CollectLocalAddresses();
+    }
     if (isPublic != 0) {
         hasFixedHost = gGsReportHostName[0];
-        if (hasFixedHost == 0) sprintf(hostName, gGsReportMasterHostFormat, gameName);
-        result = GsReport_ResolveSockAddr(hasFixedHost ? (char *)gGsReportHostName : hostName, 0x6cfc,
+        if (hasFixedHost == 0) {
+            sprintf(hostName, gGsReportMasterHostFormat, gameName);
+        }
+        result = GsReport_ResolveSockAddr(hasFixedHost ? (char *)gGsReportHostName : hostName, 27900,
                                           &report->server, 0);
     } else {
         result = 1;

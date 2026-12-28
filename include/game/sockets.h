@@ -11,6 +11,10 @@
 #ifndef GAME_SOCKETS_H_
 #define GAME_SOCKETS_H_
 
+#include "game/message_queues.h"
+
+#include "game/dns_servers.h"
+
 #include <nitro/cps_soc.h>
 #include <nitro/os_message.h>
 #include <nitro/os_thread.h>
@@ -339,7 +343,6 @@ extern SoclConfig *gSoclConfig; /* the configuration in use, or NULL */
  * failed. */
 extern Socket *gSoclStartupSocket;
 extern void *gSoclCommandPacketBuffer;       /* the block of the command packets */
-extern OSMessageQueue gSoclCommandPacketQueue; /* the free command packets */
 extern SocketSettings gSoclSocketConfig; /* settings of a stream socket */
 extern SocketSettings gSoclDatagramSocketConfig;     /* settings of a datagram socket */
 
@@ -350,7 +353,6 @@ extern unsigned int gGatewayIpAddress;    /* the gateway */
 extern unsigned int gDhcpRequestedIpAddress;    /* the address that the DHCP server has offered */
 extern unsigned int gDhcpRetryDelay;    /* seconds; dhcp_request_server halves it after a failure */
 extern unsigned int gDhcpLeaseTime;    /* the lease time in seconds */
-extern unsigned int gDnsServers[2]; /* the name servers */
 extern CpsRandom gCpsRandom;
 extern u8 gOwnMacAddress[];             /* the console's own MAC address */
 extern int (*gCpsLinkIsOnFunc)(void);     /* 0 when the wireless link is down */

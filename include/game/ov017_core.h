@@ -9,6 +9,8 @@
 #ifndef GAME_OV017_CORE_H_
 #define GAME_OV017_CORE_H_
 
+#include "game/card_tables.h"
+
 #include "game/card_files.h"
 #include "pda_screen.h"
 
@@ -284,7 +286,6 @@ extern u32 Player_GetNextLevelExp(int level);   /* the experience for the level 
 #define HIGHEST_LEVEL 99
 
 /* Cards. */
-extern int gCardTableLength;                       /* how many there are, and one more */
 extern u32 Card_GetId(int index);            /* the number of a card */
 extern char *Card_GetName(int id);           /* its name */
 extern int Card_GetFrame(int id);             /* its kind: 0 to 3 monster, 7 spell, 8 trap */

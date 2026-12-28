@@ -1,50 +1,32 @@
+#include "../game/ov002_summon.h"
+#include "../game/ov002_event_detail.h"
 #include "game/ov002_choice_ids.h"
 #include "../game/ov002_effect_steps.h"
-
-/* A card's word as the event details. */
-typedef struct {
-    u32 copy : 9;
-    u32 player : 1;
-    u32 slot : 4;
-    u32 position : 1;
-    u32 faceUp : 1;
-    u32 unk16 : 1;
-    u32 unk17 : 1;
-    u32 pad18 : 14;
-} HatsEvent;
-
-/* targets[0] starts as the chosen target: bits 5 to 13 hold its copy. */
-typedef struct {
-    u16 : 5;
-    u16 copy : 9;
-    u16 : 2;
-} HatsTarget;
-
 
 extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
 extern Ov002CardWord *Ov002_GetChosenListCard(void);
 extern void Ov002_SelectListCardByOrder(int order);
 extern int Ov002_CountActiveCards(int id);
-extern int Ov002_FindFreeMonsterZone(int arg0);
-extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int idx, int arg3, int arg4);
-extern void Ov002_TrySetFaceDownDefence(Ov002Effect *effect, int player, int idx);
+extern int Ov002_FindFreeMonsterZone(int player);
+extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot,
+        int toggleFace, int minFlipKind);
+extern void Ov002_TrySetFaceDownDefence(Ov002Effect *effect, int player, int slot);
 extern void Ov002_QueueShuffleMonsterSlots(unsigned int player, unsigned int mask);
 extern void Ov002_QueueDeckShuffle(int player);
 extern void Ov002_QueueWait(int threshold);
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
-extern int Ov002_CanActivateSetTwoCardsDuringEnemyBattle(Ov002Effect *effect, Ov002Effect *previous);
+extern int Ov002_CanActivateSetTwoCardsDuringEnemyBattle(Ov002Effect *self, Ov002Effect *unused1);
 extern void Ov002_RecordEvent(int event, u32 details);
 extern int Ov002_ListCards(int player, int card, int filter);
 extern void Ov002_RequestShowOtherDeck(int player);
-extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp, int position, unsigned int sourceAndFlags);
+extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp,
+        int position, u32 sourceAndFlags);
 
-/* Puts two cards from the deck beside the target, all face down, and shuffles their zones. With
- * Light of Intervention the target is not turned face down and the two come face up.
- * targets[0] to [2] are the three zones and targets[4] the target's copy. EFFECTS.targetIndex
- * counts the cards placed and EFFECTS.dieAttempt keeps the target's face and position. */
+/* Save the target's copy and position before shuffling the three zones.
+ * The two Deck cards get summon events. Only a change to the target can give it an event. */
 int Ov002_ResolveMagicalHats(Ov002Effect *effect, Ov002Effect *context) {
-    HatsEvent details;
+    Ov002SummonEvent details;
     int packed, count, slot;
     int i, j, event;
 
@@ -63,7 +45,7 @@ int Ov002_ResolveMagicalHats(Ov002Effect *effect, Ov002Effect *context) {
             Ov002_ShowPrompt(effect->player, MSG_NO_DECK_TARGET);
             return 110;
         }
-        effect->targets[4] = ((HatsTarget *)&effect->targets[0])->copy;
+        effect->targets[4] = effect->packedTargets[0].copy;
         packed = Ov002_GetTargetSlot(effect, 0);
         effect->targets[0] = (u8)((u16)packed >> 8);
         return 126;
@@ -71,14 +53,14 @@ int Ov002_ResolveMagicalHats(Ov002Effect *effect, Ov002Effect *context) {
         Ov002_ShowPrompt(effect->player, 32);
         return 125;
     case 125:
-        Ov002_OpenCardList(effect->player, 8, effect->id, 0);
+        Ov002_OpenCardList(effect->player, LIST_CHOOSE_TWO, effect->id, 0);
         return 124;
     case 124:
         slot = effect->targets[0];
-        EFFECTS.dieAttempt = DUEL.players[effect->player & 1].slots[slot].active +
-                (DUEL.players[effect->player & 1].slots[slot].value << 1);
+        EFFECTS.dieAttempt = DUEL.players[effect->player & 1].slots[slot].faceUp +
+                (DUEL.players[effect->player & 1].slots[slot].battlePosition << 1);
         if (Ov002_CountActiveCards(LIGHT_OF_INTERVENTION)) {
-            if (DUEL.players[effect->player & 1].slots[effect->targets[0]].value == 0) {
+            if (DUEL.players[effect->player & 1].slots[effect->targets[0]].battlePosition == 0) {
                 Ov002_TryChangePosition(effect, effect->player, effect->targets[0], 0, 0);
             }
         } else {
@@ -93,7 +75,7 @@ int Ov002_ResolveMagicalHats(Ov002Effect *effect, Ov002Effect *context) {
             Ov002_SelectListCardByOrder(count + 1);
             Ov002_QueueWait(15);
             Ov002_StartSpecialSummon(effect->player,
-                    Ov002_GetChosenListCard(), 0, 1, 0);
+                    Ov002_GetChosenListCard(), 0, SUMMON_DEFENCE, 0);
             effect->targets[count + 1] = slot;
             EFFECTS.targetIndex++;
             return 123;
@@ -116,12 +98,12 @@ int Ov002_ResolveMagicalHats(Ov002Effect *effect, Ov002Effect *context) {
             slot = effect->targets[j];
             details.player = effect->player;
             details.slot = slot;
-            details.faceUp = DUEL.players[effect->player & 1].slots[slot].active;
-            details.position = DUEL.players[effect->player & 1].slots[slot].value;
+            details.faceUp = DUEL.players[effect->player & 1].slots[slot].faceUp;
+            details.position = DUEL.players[effect->player & 1].slots[slot].battlePosition;
             details.copy = DUEL.players[effect->player & 1].slots[slot].card.index * 2 +
                     DUEL.players[effect->player & 1].slots[slot].card.player;
-            details.unk16 = 0;
-            details.unk17 = 0;
+            details.opposingSide = 0;
+            details.flag17 = 0;
             if (details.copy == effect->targets[4]) {
                 if (EFFECTS.dieAttempt != details.faceUp + (details.position << 1)) {
                     event = 0;

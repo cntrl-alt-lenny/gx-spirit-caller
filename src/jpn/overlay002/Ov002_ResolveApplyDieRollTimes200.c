@@ -12,7 +12,8 @@ struct Arg {
 
 extern int gOv002_Chain[];
 
-extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
+        int kindAndParameter,
         unsigned short value);
 extern void Ov002_RequestDieRoll(int player, int slot);
 

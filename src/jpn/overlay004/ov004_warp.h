@@ -136,12 +136,12 @@ extern u8 *gOv004_WarpStack;                     /* the stack */
 extern ClientThread gOv004_WarpThread;
 
 /* The session. */
-extern int gOv004_WarpShowsAddresses;                     /* write the addresses out */
+extern int gOv004_WarpFormatsAddresses;                     /* format addresses in local buffers */
 extern int gOv004_WarpWantsMac;                     /* the access point wants our address */
 extern u8 *gOv004_WarpMessageOut;                     /* the message under construction */
-extern const char gOv004_WarpNetworkName[];            /* "******", the name of the open network */
-extern const WarpKinds gOv004_WarpKinds;
-extern const WarpTag gOv004_WarpTag;           /* "WARP" */
+extern char gOv004_WarpNetworkName[];            /* "******", the name of the open network */
+extern WarpKinds gOv004_WarpKinds;
+extern char gOv004_WarpTag[8];                 /* Only the four letters are copied. */
 extern WarpMac gOv004_WarpOwnMac;                 /* our address */
 extern WarpMac gOv004_WarpPeerMac;                 /* the access point's */
 extern char gOv004_WarpPeerName[0x24];              /* the name of its network */
@@ -175,7 +175,7 @@ extern int Ov004_ReadWarpSettings(WarpMessage *message);
 extern int Ov004_FindWarpAccessPoint(void);
 
 /* MD5. */
-extern const u8 gOv004_Md5Padding[64];            /* the padding: 0x80, then zeros */
+extern u8 gOv004_Md5Padding[64];            /* the padding: 0x80, then zeros */
 extern void Ov004_GetMd5(u8 *digest, const void *data, u32 size);
 extern void Ov004_Md5Memset(u8 *dst, int value, u32 n);
 extern void Ov004_Md5Memcpy(u8 *dst, const u8 *src, u32 n);

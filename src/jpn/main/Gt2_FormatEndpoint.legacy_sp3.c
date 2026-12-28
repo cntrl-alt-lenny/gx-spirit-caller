@@ -1,3 +1,5 @@
+#include "../game/network_text.h"
+
 #include <runtime/stdio.h>
 
 typedef struct {
@@ -6,7 +8,6 @@ typedef struct {
 
 extern char gGt2EndpointFormat[];
 extern char gGt2AddressOnlyFormat[];
-extern char gGt2PortOnlyFormat[];
 extern int gGt2EndpointBufferIndex;
 extern char gGt2EndpointTextBuffers[2][0x16];
 extern char *SOC_InetNtoA(InAddr address);

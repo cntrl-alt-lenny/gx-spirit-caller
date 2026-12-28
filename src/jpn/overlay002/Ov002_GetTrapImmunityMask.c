@@ -4,9 +4,7 @@
 
 extern int Ov002_GetSlotCardId(int player, int slot);
 
-/* 3 for a face-up monster of three card ids whose slot flags 1, 2 and 6 are clear, else 0. Callers test
- * bit 0 for the effects of the card's own side and bit 1 for those of the other side. Always 0 while
- * the word at EFFECTS.pad5c4 is set. */
+/* Bit 0 covers traps on the monster's side, bit 1 traps on the other side. */
 int Ov002_GetTrapImmunityMask(int player, int slot) {
     int id = Ov002_GetSlotCardId(player, slot);
 
@@ -16,7 +14,7 @@ int Ov002_GetTrapImmunityMask(int player, int slot) {
     if (slot >= MONSTER_SLOTS) {
         return 0;
     }
-    if (*(int *)EFFECTS.pad5c4 != 0) {
+    if (EFFECTS.ignoreSpellTrapImmunity != 0) {
         return 0;
     }
     if (ACTIVE(PLAYER_OFFSET(player), slot) == 0) {

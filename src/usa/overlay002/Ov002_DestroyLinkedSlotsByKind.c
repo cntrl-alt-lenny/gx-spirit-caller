@@ -2,19 +2,19 @@
 
 extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 
-void Ov002_DestroyLinkedSlotsByKind(int player, int arg1, int c) {
-    unsigned short value = gOv002_Duel.players[player & 1].slots[arg1].chain;
+void Ov002_DestroyLinkedSlotsByKind(int player, int slot, int kind) {
+    unsigned short nodeIndex = gOv002_Duel.players[player & 1].slots[slot].chain;
 
-    if (value == 0) {
+    if (nodeIndex == 0) {
         return;
     }
     do {
-        Ov002Node *node = &gOv002_Duel.nodes[value];
-        value = node->next;
-        if (c == node->kind) {
-            int lo = node->pair & 0xff;
-            int hi = (node->pair >> 8) & 0xff;
-            Ov002_DestroySlotByCardId(lo, hi, 0, 0);
+        Ov002Node *node = &gOv002_Duel.nodes[nodeIndex];
+        nodeIndex = node->next;
+        if (kind == node->kind) {
+            int sourcePlayer = node->source & 0xff;
+            int sourceSlot = (node->source >> 8) & 0xff;
+            Ov002_DestroySlotByCardId(sourcePlayer, sourceSlot, 0, 0);
         }
-    } while (value != 0);
+    } while (nodeIndex != 0);
 }

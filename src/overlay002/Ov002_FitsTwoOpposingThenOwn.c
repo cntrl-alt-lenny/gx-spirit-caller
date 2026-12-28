@@ -1,14 +1,14 @@
 #include "game/ov002_effect_steps.h"
 
 /* The first two targets must be different opposing cards, the third an own card.
- * Ov002_StoreFieldTargetCopy counts the stored targets in unk7. */
+ * Ov002_StoreFieldTargetCopy counts the stored targets in choiceCount. */
 int Ov002_FitsTwoOpposingThenOwn(Ov002Effect *effect, int player, int slot) {
     int storedTargets;
 
     if (Ov002_EffectFitsSlot(effect, player, slot) == 0) {
         return 0;
     }
-    storedTargets = effect->unk7;
+    storedTargets = effect->choiceCount;
     switch (storedTargets) {
     case 2:
         return player == effect->player;

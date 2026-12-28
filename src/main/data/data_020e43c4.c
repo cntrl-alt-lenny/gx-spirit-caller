@@ -1,0 +1,38 @@
+#include "game/script_assets.h"
+#include "game/script_commands.h"
+
+u32 data_020e43c4[] = {
+    SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_SET, 32, 4, 0, data_020e43c4[21]),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 32, 64, 0, data_020e43c4[10]),
+    SC_SET_VERTICES(OPERAND_NUMBER, 7, data_020cdd30.entries),
+    SC_BILLBOARD(OPERAND_NUMBER, 1),
+    SC_RETURN,
+
+    /* data_020e43ec */
+    SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 32, 128, 0, data_020e43c4[17]),
+    SC_SET_VERTICES(OPERAND_NUMBER, 6, data_020cdd30.entries),
+    SC_BILLBOARD(OPERAND_NUMBER, 0),
+    SC_RETURN,
+
+    /* data_020e4408 */
+    SC_SET_VERTICES(OPERAND_NUMBER, 4, data_020cdd30.entries),
+    SC_BILLBOARD(OPERAND_NUMBER, 0),
+    SC_RETURN,
+
+    /* data_020e4418 */
+    SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 32, 64, 0, data_020e43c4[28]),
+    SC_SET_VERTICES(OPERAND_NUMBER, 16, data_020cdd30.entries),
+    SC_BILLBOARD(OPERAND_NUMBER, 1),
+    SC_RETURN,
+
+    /* data_020e4434 */
+    SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 32, 32, 0, data_020e43c4[35]),
+    SC_SET_VERTICES(OPERAND_NUMBER, 15, data_020cdd30.entries),
+    SC_BILLBOARD(OPERAND_NUMBER, 0),
+    SC_RETURN,
+
+    /* data_020e4450 */
+    SC_SET_VERTICES(OPERAND_NUMBER, 14, data_020cdd30.entries),
+    SC_BILLBOARD(OPERAND_NUMBER, 0),
+    SC_RETURN,
+};

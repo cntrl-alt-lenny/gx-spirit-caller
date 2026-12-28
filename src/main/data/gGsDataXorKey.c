@@ -1,5 +1,3 @@
-/* Pointer slot. */
+#include "game/data_strings.h"
 
-extern char gGsDataDefaultXorKey;
-
-void *gGsDataXorKey = &gGsDataDefaultXorKey;
+signed char *gGsDataXorKey = gGsDataDefaultXorKey;

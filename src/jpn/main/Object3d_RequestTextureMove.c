@@ -21,6 +21,6 @@ int Object3d_RequestTextureMove(Object3d *object, int index, u32 address, int mo
     object->newTextureAddress = address;
     object->movedTexture = index;
     object->textureMovePending = 1;
-    gSharedState.unk020 = 1;
+    gSharedState.vramMovesPending = 1;
     return 1;
 }

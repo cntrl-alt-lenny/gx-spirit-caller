@@ -266,7 +266,7 @@ src/jpn/overlay008/gOv008_CompleteSignJapanese.c:
 
 src/jpn/overlay008/data/data_ov008_021b25f4.c:
     complete
-    .data start:0x021b25f4 end:0x021b25f8
+    .data start:0x021b25f4 end:0x021b263c
 
 src/jpn/overlay008/func_ov008_021ad984.c:
     complete
@@ -297,3 +297,71 @@ src/jpn/overlay008/gOv008_Info.c:
 src/jpn/overlay008/Ov008_CountBits.c:
     complete
     .text start:0x021aa3c0 end:0x021aa42c
+
+src/jpn/overlay008/data/gOv008_InfoPointer.c:
+    complete
+    .data start:0x021b25ec end:0x021b25f0
+
+src/jpn/overlay008/gOv008_CursorColours.c:
+    complete
+    .rodata start:0x021b2294 end:0x021b229c
+
+src/jpn/overlay008/data/gOv008_ButtonFiles.c:
+    complete
+    .rodata start:0x021b229c end:0x021b22ac
+
+src/jpn/overlay008/data/gOv008_RarityFiles.c:
+    complete
+    .rodata start:0x021b22ac end:0x021b22bc
+
+src/jpn/overlay008/gOv008_NextPageFrames.c:
+    complete
+    .rodata start:0x021b22bc end:0x021b230c
+
+src/jpn/overlay008/gOv008_PackShopSteps.c:
+    complete
+    .data start:0x021b2320 end:0x021b2330
+
+src/jpn/overlay008/data/ov008_packPaths.c:
+    complete
+    .data start:0x021b2330 end:0x021b23f0
+
+src/jpn/overlay008/data/gOv008_PathBgUe.c:
+    complete
+    .data start:0x021b23f0 end:0x021b2468
+
+src/jpn/overlay008/data/gOv008_PathPack01.c:
+    complete
+    .data start:0x021b2468 end:0x021b24a0
+
+src/jpn/overlay008/data/gOv008_PathObjNumUe.c:
+    complete
+    .data start:0x021b24a0 end:0x021b251c
+
+src/jpn/overlay008/data/gOv008_PathObjNumDp.c:
+    complete
+    .data start:0x021b251c end:0x021b2538
+
+src/jpn/overlay008/data/gOv008_PathTanka.c:
+    complete
+    .data start:0x021b2538 end:0x021b2578
+
+src/jpn/overlay008/data/gOv008_PathNoCard.c:
+    complete
+    .data start:0x021b2578 end:0x021b25a4
+
+src/jpn/overlay008/gOv008_PathSmallPack.c:
+    complete
+    .data start:0x021b25a4 end:0x021b25bc
+
+src/jpn/overlay008/gOv008_PathCardTexture.c:
+    complete
+    .data start:0x021b25bc end:0x021b25d0
+
+src/jpn/overlay008/data/gOv008_PathObjAnime.c:
+    complete
+    .data start:0x021b25d0 end:0x021b25ec
+
+src/jpn/overlay008/gOv008_CardPicturePathFormat.c:
+    complete
+    .data start:0x021b263c end:0x021b2660

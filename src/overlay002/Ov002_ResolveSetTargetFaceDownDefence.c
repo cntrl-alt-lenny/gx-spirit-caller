@@ -1,7 +1,7 @@
 #include "game/ov002_effect_steps.h"
 
 extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern void Ov002_TrySetFaceDownDefence(Ov002Effect *effect, int player, int idx);
+extern void Ov002_TrySetFaceDownDefence(Ov002Effect *effect, int player, int slot);
 
 int Ov002_ResolveSetTargetFaceDownDefence(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     if (effect->effectNegated != 0) {

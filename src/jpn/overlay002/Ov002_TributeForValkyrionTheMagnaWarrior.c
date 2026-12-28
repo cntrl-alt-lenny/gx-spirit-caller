@@ -2,7 +2,7 @@
 #include "../game/ov002_prompt.h"
 
 enum { SCREEN_PICK_TRIBUTE = 0x28 };
-extern int gOv002_ValkyrionTributeCards[];
+extern const int gOv002_ValkyrionTributeCards[];
 /* Interior label at SUMMON.refs. */
 extern u16 gOv002_Selection_TributeCopies[];
 

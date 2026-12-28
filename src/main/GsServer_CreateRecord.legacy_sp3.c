@@ -1,6 +1,6 @@
 #include "game/server_browser.h"
 
-/* A new server without keys, or null when there is no memory. The list is not used. */
+/* Start with an empty key table and no private or reply address. */
 GsServer *GsServer_CreateRecord(GsServerList *list, int address, unsigned short port) {
     GsServer *server = GsMem_Alloc(sizeof(GsServer));
 

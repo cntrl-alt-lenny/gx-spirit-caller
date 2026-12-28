@@ -4,7 +4,7 @@
  * require Ov002_CanSpecialSummon(bit0), require 021ca3f0(bit0, 0x1670), then report
  * Ov002_CountFreeMonsterZonesFor(self, 1 - bit0) >= 3. */
 
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CanSpecialSummon(int player);
 extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
 

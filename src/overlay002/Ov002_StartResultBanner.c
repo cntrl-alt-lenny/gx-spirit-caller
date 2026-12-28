@@ -8,7 +8,7 @@ typedef struct {
 } MainGameState;
 
 extern MainGameState gSharedState;
-extern void Ov002_LoadResultBanner(Ov002StatusPanel *self, int result, int b);
+extern void Ov002_LoadResultBanner(Ov002StatusPanel *self, int result, int unused2);
 struct SoundEntry;
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 

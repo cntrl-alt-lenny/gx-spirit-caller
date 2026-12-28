@@ -11,8 +11,8 @@ struct ScriptLightSet;
 extern int Script_UpdateLights(struct ScriptLightSet *object);
 struct ScriptModel;
 extern int Script_UpdateModel(struct ScriptModel *model);
-extern int Script_UpdateBackground(void *object);
-extern int Script_UpdateSprite(void *object);
+extern int Script_UpdateBackground(void *background);
+extern int Script_UpdateSprite(void *sprite);
 struct ScriptEffect;
 extern int Script_UpdateEffect(struct ScriptEffect *effect);
 

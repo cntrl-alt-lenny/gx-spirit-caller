@@ -2,9 +2,9 @@
 
 extern int Ov002_FindFreeSpellZone(int player);
 extern int Ov002_CanChangeControl(int player, int slot, int cardId);
-extern int Ov002_IsUnaffectedBySpell(int player, int slot, int opposing);
+extern int Ov002_IsUnaffectedBySpell(int player, int slot, int opposingEffect);
 /* Attach the source slot's card to the target slot (link kind 10). */
-extern void Ov002_QueueEquipLink(int player, int source, int target);
+extern void Ov002_QueueEquipLink(int player, int packedSource, int packedTarget);
 extern void Ov002_QueueMoveSlot(u16 source, u16 destination);
 extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 extern int Ov002_ResolveLifePointChanges(Ov002Effect *effect, Ov002Effect *unusedPrevious);

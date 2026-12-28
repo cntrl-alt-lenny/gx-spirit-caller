@@ -1,3 +1,4 @@
+#include "game/pxi_callbacks.h"
 #include <nitro/os_irq.h>
 
 typedef union {
@@ -9,7 +10,6 @@ typedef union {
     } bits;
 } Word;
 
-extern void (*gPxiFifoCallbacks[])(int, unsigned int, int);
 
 void PXIi_HandlerRecvFifoNotEmpty(void) {
     Word word;

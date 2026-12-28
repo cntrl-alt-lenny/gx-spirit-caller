@@ -1,11 +1,12 @@
+#include "../game/network_text.h"
+
 #include <runtime/string_compare.h>
 
 #include "../game/datagrams.h"
 
-extern unsigned char gGsQueryFinalTag[];
 extern void GsServer_ParseTextFields(GsServer *rec, unsigned char *);
 void GsQuery_HandleTextReply(GsQuery *o, GsServer *n, unsigned char *p, int unused3) {
-    int found = strstr(p, gGsQueryFinalTag) != 0;
+    int found = strstr(p, (unsigned char *)gGsQueryFinalTag) != 0;
     GsServer_ParseTextFields(n, p);
     if (!found) return;
     if (n->state & 4) n->state |= 0x41;

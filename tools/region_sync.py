@@ -1,58 +1,63 @@
 #!/usr/bin/env python3
 """region_sync.py — carry the EUR C source over to the USA or JPN tree.
 
-EUR is where the C is written and cleaned up; `src/usa/` and `src/jpn/` are derived from it.
-This tool derives them again whenever it runs, so an EUR clean-up or rename reaches both regions:
+EUR is the source for proposed changes to one regional tree per run:
 
     python tools/region_sync.py --version usa                  # show what would change
     python tools/region_sync.py --version usa --write          # change it
-    python tools/region_sync.py --version usa --module ov002 --write --report left.json
+    python tools/region_sync.py --version usa --module ov002 --report left.json
 
-How it knows what corresponds to what. Nothing is matched by name or by distance:
+How it finds counterparts:
 
-  1. Pairs. The functions of each module are aligned in order, by size and by their original
-     bytes with every relocated word blanked. Equal functions are pairs when that code is unique.
-     Repeated code needs a caller that names the function, or, where nobody calls it, its place:
-     as many functions as in EUR between the nearest unique neighbours. Else it is no pair.
-  2. Map. The two functions of a pair have their relocations at the same offsets, so the n-th
-     target in EUR is the n-th target in the region. Every pair votes. An address with votes for
-     two places, or a place claimed by two addresses, has NO mapping: it is refused, not guessed.
-     Functions that changed but keep their relocations cannot vote, only object: if they name a
-     twin and none of them names the one in the map, that one is refused. This is needed where a
-     structure field moved, because then one setter has the code of its neighbour's twin.
-  3. Proof. Each translated file is compiled on its own and compared with the region's original:
-     the size and bytes of every section, every relocation against relocs.txt by name, the
-     address of every name it defines. Only a file without a single difference is written.
+  1. Align functions in each module by size and masked bytes. Mask four bytes at a relocation,
+     except for ARM kinds without "thumb", which keep the last byte. Unique aligned code can
+     start a pair. Repeated functions can pair by reference or by equal position and counts
+     between unique neighbours, counting the ends of the function list too.
+  2. Pairs with matching relocation offsets and kinds vote for the corresponding targets in
+     common modules. Require the same section and kind of target. Conflicting votes in either
+     direction rule out the address, even in later rounds. Functions aligned by size alone
+     can object to a match if their references suggest only other targets. CALLS_ANOTHER
+     names the calls known to go elsewhere in another region: only these have no vote.
+  3. Data rule 1 is a unanimous reference from a proven pair. Rule 2 uses order within a
+     module and section. Between consecutive referenced objects the entire run must match
+     in count and, object by object, size, masked bytes and relocation sites, kinds and
+     addends. A pair by order cannot cross another pair. Unique bytes alone prove nothing.
+     Objects run from one symbol to the next or the section end. Only matching initialised
+     objects can vote. Uninitialised storage needs a reference. Order cannot distinguish
+     two identical neighbours that swapped places. Functions have the same limitation.
+  4. Compile candidate C and C++ files separately. Check alignment and claimed sizes, allowing
+     up to 31 trailing bytes in .bss and three in other data sections. Compare masked bytes
+     after zero padding outside .bss. Check references by name, section offset or an accepted
+     proven object. Unclaimed .rodata can be ignored if unused. Check known global definitions
+     in claimed sections against their addresses, ignoring the low bit for code. A data-only
+     file must define all recorded names in its ranges. These checks do not prove a full build.
 
-What a run writes, for the chosen modules:
-  * `src/<region>/<module>/*.h` and `src/<region>/game/*.h`, the EUR headers with this region's
-    names. A header without address-bound names stays shared in `include/game/`.
-  * the proven `.c`/`.cpp` files; one with data only where the region has a file for it. An existing
-    file keeps its name (the baselines go by name), and a proven one replaces the `.s` that covered
-    the same addresses.
-  * their `delinks.txt` entries, with the data each file owns.
-  * the EUR name of a symbol where the region only has a placeholder: symbols.txt, sources, file names.
-    Names go by the map, never by their text: most placeholders both regions have are different things.
-    `_unk` after an address is a placeholder too. Where the region has another real name, EUR's is
-    taken only for a function with the same code. A file named in a baseline line keeps its file name. With --module a name still changes everywhere, but
-    only files of those modules get the new file name: take names over with a run without --module.
-Comments are translated too. A sentence that names an EUR address without a counterpart, or that
-is a note about how the work was organised, is left out. Names of types and struct fields are NOT
-translated: `Elem0202c46c` keeps its EUR address in every region.
+With --write, accepted ports replace whole entries or take part of a splittable .bss listing.
+New files can contain data alone. The tool updates delinks.txt and can rename files. Baselines
+can hold back a rename. A mapped EUR name can replace a placeholder (including an address
+ending in _unk), or a real function name for an equal pair. Even with --module, symbol
+renames apply throughout the region. File replacements are limited to the selected modules.
 
-A file that is not proven is left as it is and listed with the reason (`--report`): so C written by
-hand for a function whose original code differs from EUR's survives every run, since the EUR text can
-never be proven there. Where the code is the same, the EUR text wins over any hand-made change. A
-header that says "region_sync: this region's own header" is never replaced or removed. Without that
-line, a header goes that EUR once had and has no more, if after the run no file includes it, also not
-one of a module that --module leaves out; each is listed. If that is unclear it stays, and the run says
-so. Headers go last, so that a run that stops leaves no include without its file. Any other header that only the region has stays. What stays only gets the new names.
-Files that reach into an object by `base + offset` need that object in
-`config/<region>/proven_objects.txt`. This tool only carries new names into that file and never adds
-a line; it reports the lines it would need (`--propose-objects`).
+The tool copies module headers and game headers that name EUR symbols or include such headers
+through recognised includes. It adjusts quoted "game/..." includes of regional copies relative
+to the source directory, including nested directories and comments before the path. The
+path of an include that is continued over two lines may stay as it is: write it on one. The
+tool also translates comments and can omit sentences with unmapped addresses or work notes.
 
-It needs `extract/<region>` (from a configured build) and the compilers in `tools/mwccarm`.
-Start --write from a clean git tree: it changes file by file, and `git restore` is the way back.
+Only accepted ports replace regional implementations. Files that stay can still get
+new names and declarations lost from their old headers. The tool checks compiled section
+images of staying regional C and C++ files in scope. If it suppresses a new declaration to
+avoid a local conflict, it also checks consumers it finds outside the selected modules.
+Replacement headers are written before sources. Only removal of obsolete headers comes last,
+after another check for uses. A header marked "region_sync: this region's own header" is
+protected from replacement and removal. Writes are not atomic.
+
+--report lists refusals. Data-only sizes include all EUR sections, even .bss. The tool renames
+symbols in config/<region>/proven_objects.txt but adds no entries. --propose-objects suggests
+mapped EUR entries for review.
+
+It needs EUR and target extracts from configured builds and the compilers in tools/mwccarm.
+Start --write from a clean git tree. Check for new files as well as changes to tracked files.
 After --write: configure, `ninja sha1`, check_references.py, check_delink_dupes.py, and once both
 regions are done `cross_region_aliases.py --write`. `port_to_region.py` ports one file by fingerprint
 and stays for that; this tool does not use it.
@@ -76,6 +81,7 @@ from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
+from functools import lru_cache
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -94,6 +100,7 @@ HAS_ADDRESS = re.compile(r"(?<![0-9a-f])0[12][0-9a-f]{6}(?![0-9a-f])")
 SHORT_ADDRESS = re.compile(     # 21e2818, 0x21e2818; cf17c only counts if an EUR address ends with it; f2270 is a field
     r"(?:^0x|(?<![0-9A-Za-z]))(?:(2[0-9a-f]{6})|(?!f\d+(?![0-9a-z]))(?=[a-f]*\d)(?=\d*[a-f])([0-9a-f]{5,6}))"
     r"(?![0-9A-Za-z])")
+CALLS_ANOTHER = {("Ov009_LayOutDialog", "sprintf")}     # one call: USA and JPN use OS_SPrintf there
 WORD = re.compile(r"\b[A-Za-z_]\w*\b")
 
 
@@ -109,6 +116,7 @@ class Region:
     relocs: dict[str, list[tuple[int, str, int, int, str]]] = field(default_factory=dict)
     images: dict[str, tuple[int, bytes]] = field(default_factory=dict)
     units: dict[str, tuple[str, Ranges]] = field(default_factory=dict)             # source -> module
+    sections: dict[str, Ranges] = field(default_factory=dict)
 
     def relocs_in(self, module: str, start: int, end: int) -> list[tuple[int, str, int, int, str]]:
         rows = self.relocs.get(module, [])
@@ -123,7 +131,7 @@ class Region:
 
 
 def blank(data: bytearray, at: int, kind: str) -> None:
-    """Zero a relocated word; an ARM branch keeps its opcode byte, except where the linker turns bl into blx."""
+    """Mask a relocated word, keeping the opcode byte for ARM kinds without 'thumb'."""
     size = 3 if kind.startswith("arm") and "thumb" not in kind else 4
     if at + 4 <= len(data):
         data[at:at + size] = bytes(size)
@@ -172,7 +180,9 @@ def load_region(root: Path, name: str) -> Region:
             image = extract / f"arm9/{'arm9' if module == 'main' else module}.bin"
             base = int(re.search(r"base_address: (\d+)", image.with_suffix(".yaml").read_text(encoding="utf-8"))[1])
         region.images[module] = (base, image.read_bytes())
-        for unit in parse_delinks_file(directory / "delinks.txt")[1]:
+        sections, units = parse_delinks_file(directory / "delinks.txt")
+        region.sections[module] = {s: (a, b) for s, a, b in sections}
+        for unit in units:
             region.units[unit["source"]] = (module, {s: (a, b) for s, a, b in unit["sections"]})
     return region
 
@@ -188,15 +198,55 @@ def function_code(region: Region) -> Code:
 
 
 def data_code(region: Region) -> Code:
-    """The same for the data objects with contents: each reaches to the next name."""
+    """Each initialised object reaches to the next name or the end of its section."""
     code = {}
-    functions = {(m, a) for m, rows in region.functions.items() for a, _ in rows}
     keys = sorted(region.symbol_at)
-    for (module, at), (after, end) in zip(keys, keys[1:], strict=False):
-        base, image = region.images[module]
-        if (module, at) not in functions and after == module and end <= base + len(image):
-            code[(module, at)] = (end - at, region.original(module, at, end))
+    for module, (base, image) in region.images.items():
+        for section, (start, stop) in region.sections.get(module, {}).items():
+            if section not in (".data", ".rodata", ".ctor") or start < base or stop > base + len(image):
+                continue
+            here = keys[bisect_left(keys, (module, start)):bisect_left(keys, (module, stop))]
+            for (_, at), (_, end) in zip(here, [*here[1:], (module, stop)], strict=False):
+                code[module, at] = (end - at, region.original(module, at, end))
+    for module, rows in region.functions.items():
+        for at, _ in rows:
+            code.pop((module, at), None)
     return code
+
+
+def data_groups(region: Region, data: Code) -> dict[tuple[str, str], dict]:
+    """Keep relocation sites distinct from ordinary zeroes, even when the masked bytes agree."""
+    groups = defaultdict(dict)
+    for (module, at), (size, content) in data.items():
+        section = next((s for s, (a, b) in region.sections.get(module, {}).items() if a <= at < b), ".data")
+        sites = tuple((f - at, kind, add) for f, kind, _, add, _ in region.relocs_in(module, at, at + size))
+        groups[module, section][module, at] = (size, content, sites)
+    return groups
+
+
+def data_places(ours: dict, theirs: dict, mapping: dict[Key, Key]) -> list[tuple[Key, Key, list[tuple[Key, Key]]]]:
+    """Whole runs between consecutive anchors. No earlier or later anchor may cross the run."""
+    gaps = []
+    for group, a in ours.items():
+        b = theirs.get(group, {})
+        keys, targets = list(a), list(b)
+        indices = {k: i for i, k in enumerate(targets)}
+        anchors = [(i, indices[mapping[k]]) for i, k in enumerate(keys) if mapping.get(k) in indices]
+        # The target interval must also be empty of anchors, including out-of-order ones.
+        low = len(b)
+        following = []
+        for _, j in reversed(anchors):
+            low = min(low, j)
+            following.append(low)
+        high = -1
+        for (x, y), (i, j) in zip(anchors, anchors[1:], strict=False):
+            high = max(high, y)
+            following.pop()
+            if i - x == j - y and i - x > 1 and high == y and following[-1] == j:
+                run = list(zip(keys[x + 1:i], targets[y + 1:j], strict=True))
+                if all(a[k] == b[t] for k, t in run):
+                    gaps.append((keys[x], keys[i], run))
+    return gaps
 
 
 def align_functions(ours: Code, theirs: Code) -> tuple[dict[Key, Key], dict[Key, Key]]:
@@ -218,11 +268,11 @@ def align_functions(ours: Code, theirs: Code) -> tuple[dict[Key, Key], dict[Key,
 
 
 def parallel_targets(eur: Region, other: Region, at: Key, there: Key, size: int) -> list[tuple[Key, Key]]:
-    """What a pair says: the two objects themselves, and the targets of their relocations one by one.
+    """What a pair says about the targets of its relocations, one by one.
 
     A target in another module than its twin is a mistake of dsd (overlays share addresses): no evidence.
     """
-    out = [(at, there)]
+    out = []
     ours = eur.relocs_in(at[0], at[1], at[1] + size)
     theirs = other.relocs_in(there[0], there[1], there[1] + size)
     if [(r[0] - at[1], r[1]) for r in ours] != [(r[0] - there[1], r[1]) for r in theirs]:
@@ -258,68 +308,88 @@ def in_place(aligned: dict[Key, Key], once: set[Key], ours: Code, theirs: Code) 
     return out
 
 
-def map_addresses(eur: Region, other: Region) -> tuple[dict[Key, Key], dict[Key, Key], dict[Key, Key]]:
-    """(map, equal pairs, similar pairs). The map holds an address only when every vote agrees, one to one.
+def map_addresses(eur: Region, other: Region, by_order: set[Key] | None = None
+                  ) -> tuple[dict[Key, Key], dict[Key, Key], dict[Key, Key]]:
+    """Return the map, equal pairs and similar functions. Keep every relocation claim as a veto.
 
-    Many small functions have the same code, so a pair is first trusted when its code occurs once in
-    each region. The others join when all they say agrees with the map so far: by what a relocation of
-    a trusted pair names, else by their place (in_place). Similar pairs do not vote, they can only
-    object: when some of them name a twin and none names that of the map, the address is refused.
-    A similar pair that the finished map contradicts is dropped.
+    Each pass starts again from functions. An old vote can still block a match, but cannot
+    prove it: the pair that cast it must be reached again. This also cuts off tables whose
+    only proof was a neighbour or pointer that a later round disproved.
     """
     ours, theirs = function_code(eur), function_code(other)
     aligned, similar = align_functions(ours, theirs)
-    data, other_data = data_code(eur), data_code(other)
     counts = [Counter((k[0], c) for k, c in code.items()) for code in (ours, theirs)]
     once = {k for k in aligned if all(count[(k[0], ours[k])] == 1 for count in counts)}
+    data, other_data = data_code(eur), data_code(other)
+    groups, other_groups = data_groups(eur, data), data_groups(other, other_data)
+    signatures, other_signatures = ({key: value for rows in table.values() for key, value in rows.items()}
+                                    for table in (groups, other_groups))
+
+    def kinds(region: Region) -> dict[Key, tuple[str, bool]]:
+        functions = {(m, a) for m, rows in region.functions.items() for a, _ in rows}
+        return {(m, a): (section, (m, a) in functions) for m, a in region.symbol_at
+                for section, (start, end) in region.sections.get(m, {}).items() if start <= a < end}
+
+    here, there = kinds(eur), kinds(other)
+    votes: dict[Key, set[Key]] = defaultdict(set)
+    claims: dict[Key, set[Key]] = defaultdict(set)
+    objections: dict[Key, set[Key]] = defaultdict(set)
+    for k, t in similar.items():
+        for x, y in parallel_targets(eur, other, k, t, ours[k][0]):
+            objections[x].add(y)
+
+    def allowed(x: Key, y: Key) -> bool:
+        return (x in here and here[x] == there.get(y) and (x not in objections or y in objections[x])
+                and (x not in votes or votes[x] == {y}) and (y not in claims or claims[y] == {x}))
+
+    no_vote = {tuple(eur.address_of.get(name) for name in call) for call in CALLS_ANOTHER}
     says = {}
-
-    def heard(chosen: dict[Key, Key]) -> tuple[dict[Key, set[Key]], dict[Key, set[Key]]]:
-        """What these pairs say: all of it, and only what their relocations say."""
-        votes: dict[Key, set[Key]] = defaultdict(set)
-        named: dict[Key, set[Key]] = defaultdict(set)
-        for pair in chosen.items():
-            if pair not in says:
-                says[pair] = parallel_targets(eur, other, *pair, (ours.get(pair[0]) or data[pair[0]])[0])
-            for i, (x, y) in enumerate(says[pair]):
-                votes[x].add(y)
-                if i:
-                    named[x].add(y)
-        return votes, named
-
-    def agreed(votes: dict[Key, set[Key]]) -> dict[Key, Key]:
-        single = {x: next(iter(v)) for x, v in votes.items() if len(v) == 1}
-        claims = Counter(single.values())
-        return {x: y for x, y in single.items() if claims[y] == 1}
-
-    objections = heard(similar)[1]
-    refused: set[tuple[Key, Key]] = set()
     while True:
-        sure = {k for k in once if (k, aligned[k]) not in refused}
+        # Only unanimous references can mark either end of a gap. Order alone never
+        # overrides a reference, even if it points at a different kind of object.
+        direct = {x: y for x, targets in votes.items() for y in targets if allowed(x, y)}
+        gaps = data_places(groups, other_groups, direct)
+        sure = {k for k in once if allowed(k, aligned[k])}
         placed = in_place(aligned, sure, ours, theirs)
-        pairs = {k: placed[k] for k in sure}
-        for _ in range(10):
-            votes, named = heard(pairs)
-            mapping, called = agreed(votes), agreed(named)
-            back = {y: x for x, y in mapping.items()}
-            joined = {}
-            for key, code in (ours | data).items():
-                there = called.get(key) or placed.get(key)
-                if there is None or (key, there) in refused or (theirs.get(there) or other_data.get(there)) != code:
-                    continue
-                said = parallel_targets(eur, other, key, there, code[0])
-                if all(mapping.get(x, y) == y and back.get(y, x) == x for x, y in said):
-                    joined[key] = there
-            if joined == pairs:
-                break
-            pairs = joined
-        wrong = {(x, y) for x, y in mapping.items() if x in objections and y not in objections[x]}
-        wrong |= {(k, aligned[k]) for k in sure if mapping.get(k, aligned[k]) != aligned[k]}
-        if wrong <= refused:
-            # Similar pairs go by size and place alone, so the map knows better where the two disagree.
-            similar = {x: y for x, y in similar.items() if mapping.get(x, y) == y and back.get(y, x) == x}
-            return mapping, pairs, similar
-        refused |= wrong
+        mapping = {k: t for k, t in placed.items() if allowed(k, t)}
+        pairs = {}
+        ordered = set()
+        before = len(says)
+        pending = list(mapping)
+        while pending:
+            while pending:
+                k = pending.pop()
+                t = mapping[k]
+                if k in ours and ours[k] == theirs.get(t):
+                    size = ours[k][0]
+                elif k in signatures and signatures[k] == other_signatures.get(t):
+                    size = data[k][0]
+                else:
+                    continue        # a reference can locate a changed object, but it cannot vote
+                pairs[k] = t
+                if (k, t) not in says:
+                    says[k, t] = [v for v in parallel_targets(eur, other, k, t, size) if (k, v[0]) not in no_vote]
+                    for x, y in says[k, t]:
+                        votes[x].add(y)
+                        claims[y].add(x)
+                for x, y in says[k, t]:
+                    if direct.get(x) == y and x not in mapping:
+                        mapping[x] = y
+                        pending.append(x)
+            for left, right, run in gaps:
+                if left in mapping and right in mapping:
+                    for k, t in run:
+                        if k not in mapping and k not in votes and t not in claims and allowed(k, t):
+                            mapping[k] = t
+                            ordered.add(k)
+                            pending.append(k)
+        if len(says) == before:
+            break
+    if by_order is not None:
+        by_order.update(ordered)
+    back = {y: x for x, y in mapping.items()}
+    similar = {x: y for x, y in similar.items() if mapping.get(x, y) == y and back.get(y, x) == x}
+    return mapping, pairs, similar
 
 
 @dataclass
@@ -452,8 +522,13 @@ def without_declarators(declaration: str, gone: set[str]) -> str:
     return declaration[:first] + ",".join(kept) + declaration[end:] if kept else ""
 
 
+def uncommented(text: str) -> str:
+    """Leave strings and offsets intact when looking for includes."""
+    return PIECES.sub(lambda m: " " * len(m[0]) if m[0].startswith("/") else m[0], text)
+
+
 def translate(text: str, names: Names, module: str, own_headers: set[str],
-              header: bool = False) -> tuple[str, list[str]]:
+              header: bool = False, depth: int = 1) -> tuple[str, list[str]]:
     """Translate one source or header; returns the text and the names without a counterpart."""
     symbols = names.eur.address_of
 
@@ -469,6 +544,11 @@ def translate(text: str, names: Names, module: str, own_headers: set[str],
             return without_declarators(m[0], set(gone)) if gone else m[0]
         text = EXTERN.sub(drop, text)
         unknown &= set(code_words(text))
+    if '"game/' in text:
+        for m in reversed(list(INCLUDE.finditer(uncommented(text)))):
+            at = m.start(1)
+            if text[at - 1] == '"' and m[1] in own_headers:
+                text = text[:at] + "../" * depth + text[at:]
     out = []
     for i, piece in enumerate(PIECES.split(text)):
         if i % 2 == 0:
@@ -477,8 +557,6 @@ def translate(text: str, names: Names, module: str, own_headers: set[str],
                 piece = re.sub(r"^[ \t]*\n", "", piece) if text_before_is_blank(out) else piece
         elif piece[0] == "/":
             piece = translate_comment(piece, names, module)
-        elif piece.startswith('"game/') and piece[1:-1] in own_headers:
-            piece = '"../' + piece[1:]
         out.append(piece)
     return "".join(out).lstrip("\n"), sorted(unknown)
 
@@ -512,7 +590,9 @@ def compiler_setup(root: Path) -> tuple[list[str], dict[str, tuple[str, str]]]:
 
 def compile_unit(root: Path, shadow: Path, region: str, path: str, text: str) -> Path | str:
     """Compile `text` as `path` inside the shadow tree; returns the object or the compiler's message."""
-    flags, tiers = SETUP.setdefault(root, compiler_setup(root))
+    if root not in SETUP:
+        SETUP[root] = compiler_setup(root)
+    flags, tiers = SETUP[root]
     source = shadow / path
     source.parent.mkdir(parents=True, exist_ok=True)
     source.write_text(text, encoding="utf-8", newline="\n")
@@ -626,7 +706,8 @@ def differences(region: Region, objects: list, module: str, ranges: Ranges, buil
             out.append(f"{section}: {words} words differ")
     for name, section, offset in built.defines:
         if section in ranges and name in region.address_of:
-            if region.address_of[name][1] & ~1 != (ranges[section][0] + offset) & ~1:
+            mask = ~1 if section in (".text", ".init") else -1
+            if region.address_of[name][1] & mask != (ranges[section][0] + offset) & mask:
                 out.append(f"defines {name} at the wrong place")
         elif section in ranges and (there := region.symbol_at.get((module, ranges[section][0] + offset))):
             out.append(f"defines {name}, which the region calls {there}")
@@ -648,6 +729,7 @@ class Port:
     same_code: bool = False             # the original code of both regions is equal
     problems: list[str] = field(default_factory=list)
     replaces: list[str] = field(default_factory=list)
+    data_size: int = 0                  # all EUR sections of a data-only file, even if it has no place
 
 
 def target_path(source: str, region: Region, names: Names, module: str, renames: dict[str, str],
@@ -674,6 +756,8 @@ def plan_unit(root: Path, source: str, names: Names, equal: dict[Key, Key], simi
     code = ".text" if ".text" in ranges else ".init"        # start-up code has a file of its own
     start, end = ranges.get(code, (0, 0))
     port = Port(source, module, end - start)
+    if not port.size:
+        port.data_size = sum(b - a for a, b in ranges.values())
     functions = [a for a, _s in eur.functions[module] if start <= a < end]
     places = [(equal.get((module, a)) or similar.get((module, a)) or ("", None))[1] for a in functions]
     port.same_code = all((module, a) in equal for a in functions)
@@ -691,13 +775,26 @@ def plan_unit(root: Path, source: str, names: Names, equal: dict[Key, Key], simi
             if there is None:
                 port.problems.append(f"its {section} has no proven place")
                 return port
+            low, high = region.sections.get(module, {}).get(section, (0, 0))
+            if there[0] != module or not low <= there[1] < there[1] + b - a <= high:
+                port.problems.append(f"outside the region's {section}")
+                return port
             port.ranges[section] = (there[1], there[1] + b - a)
-    port.text, unknown = translate((root / source).read_text(encoding="utf-8"), names, module, own_headers)
+    port.text, unknown = translate((root / source).read_text(encoding="utf-8"), names, module, own_headers,
+                                   depth=source.count("/") - 1)
     if unknown:
         port.problems.append("unknown names " + " ".join(unknown))
     port.target = target_path(source, region, names, module, renames,
                               owner.get((module, next(iter(port.ranges.values()))[0])))
     return port
+
+
+def check_paths(ports: list[Port]) -> None:
+    """Two compilers must never write the same shadow file."""
+    paths = Counter(os.path.normcase(p.target) for p in ports if not p.problems)
+    for port in ports:
+        if not port.problems and paths[os.path.normcase(port.target)] > 1:
+            port.problems.append("another port has the same path")
 
 
 def settle(root: Path, ports: list[Port], region: Region, renames: dict[str, str]) -> list[Port]:
@@ -707,6 +804,29 @@ def settle(root: Path, ports: list[Port], region: Region, renames: dict[str, str
     So a port may not take a name that its holder lacks, nor hold a name that it lacks and others take.
     """
     known_words: dict[tuple[str, bool], set[str]] = {}
+    check_paths(ports)
+    labels = sorted((key, name) for name, key in region.address_of.items())
+    claims = defaultdict(list)
+    for port in ports:
+        if port.problems:
+            continue
+        for section, (a, b) in port.ranges.items():
+            if not port.size:
+                i = bisect_left(labels, ((port.module, a),))
+                j = bisect_left(labels, ((port.module, b),))
+                for _, name in labels[i:j]:
+                    if name not in port.defines:
+                        port.problems.append(f"nobody would define {name} inside {port.target}")
+                        break
+            claims[port.module, section].append((a, b, port))
+    for rows in claims.values():
+        last, end = None, 0
+        for a, b, port in sorted(rows, key=lambda row: row[0]):
+            if a < end:
+                for conflict in (last, port):
+                    conflict.problems.append("another port owns part of this range")
+            if b > end:
+                last, end = port, b
 
     def words(unit: str, labels: bool, text: str | None = None) -> set[str]:
         """The names in the code of a file, or only the labels of a `.s`. A new text is never cached: it can change."""
@@ -721,8 +841,6 @@ def settle(root: Path, ports: list[Port], region: Region, renames: dict[str, str
 
     while True:
         good = settle_ranges(root, [p for p in ports if not p.problems], region, renames)
-        # Data alone is only taken over where the region has a file for it already.
-        good = [p for p in good if p.size or p.replaces]
         gone = {u for p in good for u in p.replaces}
         stays = {u: entry for u, entry in region.units.items() if u not in gone}
         ported = {p.target: p for p in good}
@@ -775,7 +893,8 @@ def settle(root: Path, ports: list[Port], region: Region, renames: dict[str, str
 BSS_ITEM = re.compile(r"^[ \t]*\.global\s+(\w+)[ \t]*\n\1:[ \t]*\n(?:[ \t]*\.space\s+(0x[0-9a-f]+|\d+)\s*\n)?", re.M)
 
 
-def cut_bss(text: str, start: int, end: int, taken: list[tuple[int, int]]) -> list[tuple[int, int, str]] | None:
+def cut_bss(text: str, start: int, end: int, taken: list[tuple[int, int]],
+            defined: set[str] | None = None) -> list[tuple[int, int, str]] | None:
     """What is left of a plain .bss listing without the ranges `taken`; None if it cannot be cut there."""
     rest = re.sub(r"^\s*(?:;.*|\.bss)?\n", "", BSS_ITEM.sub("", text + "\n"), flags=re.M)
     left: list[tuple[int, int, str]] = []
@@ -788,7 +907,7 @@ def cut_bss(text: str, start: int, end: int, taken: list[tuple[int, int]]) -> li
                 left[-1] = (left[-1][0], after, left[-1][2] + item[0])
             else:
                 left.append((at, after, item[0]))
-        elif item[1].endswith("_alias") and left and left[-1][1] == at:     # a second name outlives its object
+        elif item[1].endswith("_alias") and item[1] not in (defined or ()) and left and left[-1][1] == at:
             left[-1] = (left[-1][0], at, left[-1][2] + f"        .global {item[1]}\n{item[1]}:\n        .space 0x0\n")
         at = after
         edges.add(at)
@@ -818,12 +937,12 @@ def settle_ranges(root: Path, ports: list[Port], region: Region, renames: dict[s
 
     while True:
         users: dict[str, list[Port]] = defaultdict(list)
+        bad: set[int] = set()
         for port in ports:
             port.replaces = sorted({unit for section, (a, b) in port.ranges.items()
                                     for unit in over(port.module, section, a, b)})
             for unit in port.replaces:
                 users[unit].append(port)
-        bad: set[int] = set()
         cuts: list[Port] = []
         for unit, wanting in users.items():
             module, ranges = region.units[unit]
@@ -835,7 +954,8 @@ def settle_ranges(root: Path, ports: list[Port], region: Region, renames: dict[s
                     bad.add(id(port))
                 if uncut:
                     continue
-                left = cut_bss(text, *ranges[".bss"], [p.ranges[".bss"] for p in wanting])
+                left = cut_bss(text, *ranges[".bss"], [p.ranges[".bss"] for p in wanting],
+                               {name for p in wanting for name in p.defines})
                 if left is not None:
                     cuts += [Port(unit, module, 0, unit if not i else f"{unit[:-2]}_{a:08x}.s", {".bss": (a, b)}, text,
                                   replaces=[unit]) for i, (a, b, text) in enumerate(left)]
@@ -849,8 +969,17 @@ def settle_ranges(root: Path, ports: list[Port], region: Region, renames: dict[s
                         port.problems.append(f"{unit} also covers other code or data")
                         bad.add(id(port))
                     break
+        # Check the final paths together. A rejected piece also rejects the ports that cut it.
+        planned = ports + cuts
+        paths = Counter(os.path.normcase(p.target) for p in planned)
+        for p in planned:
+            if paths[os.path.normcase(p.target)] > 1 or (p.target not in p.replaces and
+                    (p.target in region.units or (root / p.target).exists())):
+                for port in users[p.source] if p.source.endswith(".s") else [p]:
+                    port.problems.append(f"another file already has this path: {p.target}")
+                    bad.add(id(port))
         if not bad:
-            return ports + cuts
+            return planned
         ports = [p for p in ports if id(p) not in bad]
 
 
@@ -863,7 +992,7 @@ def own_game_headers(root: Path, eur: Region) -> set[str]:
     """The headers of include/game that name EUR addresses, and those that include one of them."""
     text = {f"game/{p.name}": "".join(PIECES.split(p.read_text(encoding="utf-8"))[::2])
             for p in (root / "include/game").glob("*.h")}
-    includes = {n: set(re.findall(r'#include\s+"([^"]+)"', (root / "include" / n).read_text(encoding="utf-8"))) for n in text}
+    includes = {n: set(INCLUDE.findall(uncommented((root / "include" / n).read_text(encoding="utf-8")))) for n in text}
     own = {n for n, t in text.items() if any(w in eur.address_of for w in WORD.findall(t))}
     while more := {n for n, inc in includes.items() if n not in own and any(i in own or f"game/{i}" in own for i in inc)}:
         own |= more
@@ -877,7 +1006,7 @@ def region_headers(root: Path, names: Names, own: set[str]) -> tuple[dict[str, s
     for path in [*eur_headers(root), *sorted(f"include/{n}" for n in own)]:
         module = re.search(r"ov(\d{3})_[^/]*$", path)
         text, unknown = translate((root / path).read_text(encoding="utf-8"), names,
-                                  f"ov{module[1]}" if module else "main", own, header=True)
+                                  f"ov{module[1]}" if module else "main", own, header=True, depth=path.count("/") - 1)
         if path.startswith("include/"):
             text = re.sub(r'(#include\s+")(\w+\.h)', lambda m: m[1] + (
                 "" if f"game/{m[2]}" in own else "game/") + m[2], text)
@@ -1040,11 +1169,72 @@ def take_names(root: Path, eur: Region, other: Region, mapping: dict[Key, Key],
     return out, refused
 
 
+def protect_declarations(root: Path, region: Region, headers: dict[str, str], renames: dict[str, str]) -> set[str]:
+    """Keep a newly mapped array out of a header if a consumer already declares it another way.
+
+    The regional source can use a structure to copy a whole array. An added extern for the
+    array would then break that file. Only consider single data declarations new to this header
+    and never drop a declaration used in the header itself, e.g. by a macro. Check the old
+    includes too. Return the headers whose consumers must be checked even outside --module.
+    """
+    def declaration(line: str) -> tuple[str, str] | None:
+        plain = " ".join(line.split(";", 1)[0].split())
+        if "," in plain or "(" in plain:
+            return None
+        match = DECLARATOR.fullmatch(plain)
+        if match and match["name"] in region.address_of:
+            return match["name"], plain
+        return None
+
+    def read(path: str) -> str | None:
+        return (root / path).read_text(encoding="utf-8") if (root / path).is_file() else None
+
+    added = {}
+    for path, text in headers.items():
+        if not (root / path).is_file():
+            continue
+        old = read(path)
+        old = substitute(old + "\n" + reached_headers(path, old, read), renames)
+        known = set(WORD.findall("".join(PIECES.split(old)[::2])))
+        uses = Counter(WORD.findall("".join(PIECES.split(text)[::2])))
+        new = {item[0]: (item[1], m[0]) for m in EXTERN.finditer(text)
+               if (item := declaration(m[0])) and item[0] not in known and uses[item[0]] == 1}
+        if new:
+            added[path] = new
+    changed = set()
+    if not added:
+        return changed
+    for source in region.units:
+        if not source.startswith(f"src/{region.name}/") or not source.endswith((".c", ".cpp")):
+            continue
+        text = (root / source).read_text(encoding="utf-8")
+        if "extern" not in text:
+            continue
+        for include in INCLUDE.findall(uncommented(text)):
+            path = os.path.normpath(os.path.join(os.path.dirname(source), include)).replace("\\", "/")
+            if path not in added:
+                continue
+            plain = "".join(PIECES.split(text)[::2])
+            for m in EXTERN_ANYWHERE.finditer(plain):
+                item = declaration(substitute(m[0], renames))
+                if item and item[0] in added[path]:
+                    expected, line = added[path][item[0]]
+                    if item[1] != expected:
+                        headers[path] = headers[path].replace(line, "")
+                        changed.add(path)
+    return changed
+
+
 def make_plan(root: Path, region: str, modules: set[str], jobs: int) -> dict:
     eur, other = load_region(root, "eur"), load_region(root, region)
     objects = proven_objects.load(root, region)
-    mapping, equal, similar = map_addresses(eur, other)
+    ordered = set()
+    mapping, equal, similar = map_addresses(eur, other, ordered)
     renames, refused = take_names(root, eur, other, mapping, equal)
+    taken = {other.address_of[name] for name in renames.values()}
+    functions = {(m, a) for m, rows in other.functions.items() for a, _ in rows}
+    data = taken - functions
+    placed = len(data & {mapping[k] for k in ordered})
     held_files = baselined(root, region)[1]
     file_names = file_renames(renames, held_files)
     names = Names(eur, other, mapping)
@@ -1052,7 +1242,8 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int) -> dict:
     fakes = {line.split("\t")[1] for line in (root / "tools/fake_match_baseline.txt").read_text(
         encoding="utf-8").splitlines() if "\t" in line}
     headers, unknown = region_headers(root, names, own)
-    headers = without_own(root, headers)
+    headers = {p: t for p, t in without_own(root, headers).items() if in_modules(p, modules)}
+    changed = protect_declarations(root, other, headers, renames)
     owner = {(m, next(iter(r.values()))[0]): u for u, (m, r) in other.units.items() if r}
     ports = [plan_unit(root, unit, names, equal, similar, owner, file_names, own)
              for unit, (module, ranges) in eur.units.items()
@@ -1061,9 +1252,11 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int) -> dict:
     for port in ports:
         if port.source in fakes and port.target not in fakes:
             port.problems.append("a known fake match")
+    check_paths(ports)
     with tempfile.TemporaryDirectory() as temporary, ThreadPoolExecutor(jobs) as pool:
         shadow = Path(temporary)
-        for path, text in all_headers(root, region, headers, renames).items():
+        after = all_headers(root, region, headers, renames)
+        for path, text in after.items():
             (shadow / path).parent.mkdir(parents=True, exist_ok=True)
             (shadow / path).write_text(text, encoding="utf-8", newline="\n")
 
@@ -1074,7 +1267,7 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int) -> dict:
                     port.problems.append(f"compile error: {built}")
                     return
                 port.problems += differences(other, objects, port.module, port.ranges, built)
-                port.defines = {name for name, *_ in read_built(built).defines}
+                port.defines = {name for name, section, _ in read_built(built).defines if section in port.ranges}
                 port.refers = {ref.target for rows in read_object(built).relocs.values() for ref in rows.values()}
 
         list(pool.map(prove, ports))
@@ -1082,20 +1275,31 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int) -> dict:
 
         # Files of the region that stay as they are must still compile to the same with the new headers.
         gone = {u for p in good for u in p.replaces} | {p.target for p in good}
-        after = all_headers(root, region, headers, renames)
 
+        @lru_cache(maxsize=1024)
         def on_disk(path: str) -> str | None:
             return (root / path).read_text(encoding="utf-8") if (root / path).is_file() else None
 
-        def declared(unit: str) -> str:
-            """The text of a file that stays, with the new names and with what its headers no longer declare."""
-            text = on_disk(unit)
-            return keep_declarations(substitute(text, renames), substitute(reached_headers(unit, text, on_disk), renames),
-                                     reached_headers(unit, text, lambda path: after.get(path) or on_disk(path)))
+        def updated(path: str) -> str | None:
+            return after[path] if path in after else on_disk(path)
 
-        stays = [Port(u, m, 0, u, r, declared(u))
-                 for u, (m, r) in other.units.items() if u.startswith(f"src/{region}/") and u not in gone
-                 and u.endswith((".c", ".cpp")) and (not modules or m in modules)]
+        stays = []
+        for u, (m, r) in other.units.items():
+            if not u.startswith(f"src/{region}/") or u in gone or not u.endswith((".c", ".cpp")):
+                continue
+            selected = not modules or m in modules
+            if not selected and not changed:
+                continue
+            text = on_disk(u)
+            seen = set()
+            new = reached_headers(u, text, updated, seen)
+            if not selected and changed.isdisjoint(seen):
+                continue
+            # A module left out gets the global renames only. Check exactly that text.
+            final = substitute(text, renames)
+            if selected:
+                final = keep_declarations(final, substitute(reached_headers(u, text, on_disk), renames), new)
+            stays.append(Port(u, m, 0, u, r, final))
         for path in (root / "src" / region).rglob("*.h"):
             copy = shadow / "before" / path.relative_to(root)
             copy.parent.mkdir(parents=True, exist_ok=True)
@@ -1114,15 +1318,23 @@ def make_plan(root: Path, region: str, modules: set[str], jobs: int) -> dict:
     texts = dict.fromkeys(gone) | {p.source: p.text for p in stays} | {p.target: p.text for p in good}
     dropped, unclear = dropped_headers(root, region, modules, headers, texts)
     return {"dropped": dropped, "unclear": unclear, "ports": ports, "good": good, "stays": stays, "headers": headers, "unknown": unknown,
-            "renames": renames, "refused": refused, "names": names}
+            "renames": renames, "refused": refused, "names": names, "data_names": (len(data) - placed, placed)}
 
 
-def reached_headers(path: str, text: str, read: Callable[[str], str | None]) -> str:
+@lru_cache(maxsize=1024)
+def includes(text: str) -> list[str]:
+    """Shared headers are reached from many sources in the same run."""
+    return INCLUDE.findall(uncommented(text.replace("\\\n", "")))
+
+
+def reached_headers(path: str, text: str, read: Callable[[str], str | None], seen: set[str] | None = None) -> str:
     """The text of the headers of the region and of include/ that a file includes, also through others."""
-    out, todo, seen = [], [(path, text)], set()
+    out, todo = [], [(path, text)]
+    if seen is None:
+        seen = set()
     while todo:
         user, content = todo.pop()
-        for name in INCLUDE.findall(content):
+        for name in includes(content):
             for folder in (os.path.dirname(user), "include"):
                 header = os.path.normpath(os.path.join(folder, name)).replace("\\", "/")
                 found = header if header in seen else read(header)
@@ -1265,6 +1477,8 @@ def proposed_objects(root: Path, region: str, names: Names) -> list[str]:
 
 
 def reason(port: Port) -> str:
+    if port.problems[0].startswith(("another ", "outside ")):
+        return "path or range conflict"
     if not port.same_code and port.problems[0] != "no twin":
         return "the original code differs"
     for start, kind in (("compile", "compile error"), ("unknown", "unknown names"), ("object", "needs a proven object"),
@@ -1288,17 +1502,19 @@ def main(argv: list[str] | None = None) -> int:
     modules = set(args.module)
     plan = make_plan(ROOT, args.version, modules, args.jobs)
     good: list[Port] = plan["good"]
-    left = sorted((p for p in plan["ports"] if p.problems and p.size), key=lambda p: -p.size)
+    left = sorted((p for p in plan["ports"] if p.problems), key=lambda p: -(p.size or p.data_size))
     files = [p for p in good if p.size]
     print(f"{args.version}: {len(files)} files proven, {sum(p.size for p in files)} bytes; "
           f"{sum(p.target not in plan['names'].other.units for p in files)} of them new")
-    groups = Counter()
+    data = [p for p in good if p.data_size]
+    fresh = [p for p in data if not p.replaces]
+    print(f"data only: {len(data)} files proven, {sum(p.data_size for p in data)} bytes; "
+          f"{len(fresh)} new entries, {sum(p.data_size for p in fresh)} bytes")
+    groups = defaultdict(list)
     for p in left:
-        kind = reason(p)
-        groups[kind, "files"] += 1
-        groups[kind, "bytes"] += p.size
-    for kind in sorted({k for k, _ in groups}):
-        print(f"  left, {kind}: {groups[kind, 'files']} files, {groups[kind, 'bytes']} bytes")
+        groups["data" if p.data_size else "code", reason(p)].append(p.size or p.data_size)
+    for (kind, why), sizes in sorted(groups.items()):
+        print(f"  {kind} left, {why}: {len(sizes)} files, {sum(sizes)} bytes")
     broken = [p for p in plan["stays"] if p.problems]
     for p in broken:
         print(f"  {p.source} stays, but: {p.problems[0][:160]}")
@@ -1309,11 +1525,14 @@ def main(argv: list[str] | None = None) -> int:
     for line in plan["unknown"]:
         print(f"  unknown name in {line}")
     print(f"  {len(plan['renames'])} names to take over from EUR")
+    direct, ordered = plan["data_names"]
+    print(f"  data names: {direct} by relocation (rule 1), {ordered} by order (rule 2)")
     for line in plan["refused"]:
         print(f"  name not taken over: {line}")
     if args.report:
         args.report.write_text(json.dumps([{
-            "file": p.source, "size": p.size, "equal_code": p.same_code, "target": p.target,
+            "file": p.source, "size": p.size or p.data_size, "data_only": bool(p.data_size),
+            "equal_code": p.same_code, "target": p.target,
             "reason": reason(p), "problems": p.problems[:5]} for p in left], indent=1), encoding="utf-8")
     if args.propose_objects:
         args.propose_objects.write_text("\n".join(proposed_objects(ROOT, args.version, plan["names"])) + "\n",

@@ -1,3 +1,4 @@
+#include "../game/ov002_prompt.h"
 #include "../game/ov002_fusion_effect.h"
 #include "game/ov002_screen.h"
 
@@ -8,13 +9,13 @@ extern int Ov002_FindSlotByCopy(int copy);
 extern int Ov002_FindInExtraDeck(int side, int id);
 extern int Ov002_FindInHand(int player, u32 copy);
 extern void *Ov002_GetCardWordByCopy(int copy);
-extern int Ov002_GetSlotBaseAttack(int a, int b);
+extern int Ov002_GetSlotBaseAttack(int player, int slot);
 extern void *Ov002_GetCardWord(int player, int area, int index);
 extern int Ov002_GetRawCardIdAt(int player, int area, int index);
-extern int Ov002_GoesToGrave(int arg0);
+extern int Ov002_GoesToGrave(int copy);
 extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov002_QueueRemoveFromPlayByHandCopy(int player, Ov002CardWord *card, int flags);
-extern void Ov002_SendHandCardToGrave(int player, void *card, int flags);
+extern void Ov002_SendHandCardToGrave(int a, void *b, int c);
 extern void Ov002_QueueRemoveFromPlayByGraveCopyWithFlags(int player, void *card, int flags);
 extern u32 Ov002_MoveSlotsByEffect(Ov002Effect *arg, u32 mask, int kind, int flags);
 extern int Ov002_RemoveSlotsFromPlay(Ov002Effect *effect, int mask, int flags);
@@ -26,8 +27,8 @@ extern int Ov002_CanActivateFusionFromList(Ov002Effect *effect, Ov002Effect *pre
 extern void Ov002_PayChainEnergyCost(int player);
 extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
-extern int Ov002_StartScreenCommand(int command, int args, int, int);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
+        int sourceAndFlags);
 extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
 
 static inline int pack(u16 index, u16 copy) {
@@ -73,7 +74,7 @@ int Ov002_ResolveFusionSummon(Ov002Effect *effect, Ov002Effect *previous) {
             return 0;
         }
         FUSION.required = Ov002_GetFusionMaterialCount(FUSION.fusionId);
-        FUSION.unk6b0 = Card_AllowsFusionSubstitute(FUSION.fusionId) == 0;
+        FUSION.blockSubstitutes = Card_AllowsFusionSubstitute(FUSION.fusionId) == 0;
         FUSION.index = 0;
         if (PLAYER_TYPE[player] == COMPUTER_PLAYER) {
             return 0x64;
@@ -217,7 +218,8 @@ int Ov002_ResolveFusionSummon(Ov002Effect *effect, Ov002Effect *previous) {
         Ov002_QueueCommand((player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_SHOW_FUSION,
                 FUSION.fusionId, FUSION.fusionCopy, FUSION.required);
         index = Ov002_FindInExtraDeck(player, FUSION.fusionCopy);
-        Ov002_StartSpecialSummonAskPosition(player, &DUEL.players[player & 1].extra[index], 1, (effect->id << 16) |
+        Ov002_StartSpecialSummonAskPosition(player, &DUEL.players[player & 1].extra[index], 1,
+                (effect->id << 16) |
                 1);
         return 0;
     }

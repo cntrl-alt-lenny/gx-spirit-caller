@@ -1,9 +1,9 @@
 #include "ov004_wifi.h"
 
-extern const char gOv004_PathSoundDataSdat[];
+extern char gOv004_PathSoundDataSdat[];
 
 extern void NNS_SndInit(void);
-extern void NNS_SndArcInitOnMemory(void *work, void *base);
+extern void NNS_SndArcInitOnMemory(void *archive, void *base);
 struct SndHeap;
 extern int NNS_SndArcPlayerSetup(struct SndHeap *heap);
 /* Clears the sound handle. */

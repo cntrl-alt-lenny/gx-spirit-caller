@@ -1,7 +1,7 @@
-/* WM_StartMPEx: WM_StartMP with more options, of which only the place is known. */
 #include "../game/wireless_library.h"
 #include <nitro/mi.h>
 
+/* Copy frequency a third time only when setsUnk08 requests it. */
 int WM_StartMPEx(WmCallback callback, void *receiveBuffer, int receiveSize, void *sendBuffer,
     unsigned short sendSize, unsigned short frequency, unsigned short unk16, int unk18, int unk19,
     int setsUnk08, int unk1a) {

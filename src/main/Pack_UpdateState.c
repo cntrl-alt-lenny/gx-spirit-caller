@@ -28,7 +28,7 @@ void Pack_UpdateState(int pack) {
         gSave.packs[i].firstDay = day;
         Pack_DrawRarities(i + 1);
         if (i >= 4) {
-            gSave.packs[i].unk19 = 1;
+            gSave.packs[i].newMark = 1;
         }
         break;
     case PACK_NEWEST:

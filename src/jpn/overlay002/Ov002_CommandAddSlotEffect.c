@@ -10,13 +10,13 @@ void Ov002_CommandAddSlotEffect(void) {
     int effect = COMMAND.b;
     int value = COMMAND.c;
     int slotOrIndex = (unsigned char)target;
-    int kind = (unsigned char)(target >> 8);
+    int kindAndParameter = (unsigned char)(target >> 8);
     int key = effect & 0x7fff;
 
     if (effect & 0x8000) {
-        Ov002_AppendCopyEffect(player + (slotOrIndex << 1), kind, key, value);
+        Ov002_AppendCopyEffect(player + (slotOrIndex << 1), kindAndParameter, key, value);
     } else {
-        Ov002_AppendSlotEffect(player, slotOrIndex, kind, key, value);
+        Ov002_AppendSlotEffect(player, slotOrIndex, kindAndParameter, key, value);
     }
     Ov002_StartScreenCommand(0x24, 0, 0, 0);
     COMMAND_QUEUE.active = 0;

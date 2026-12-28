@@ -4,6 +4,10 @@
     .data       start:0x021adde0 end:0x021ae060 kind:data align:32
     .bss        start:0x021ae060 end:0x021aeb00 kind:bss align:32
 
+src/overlay020/data/gOv020_ResultNumberFormat.c:
+    complete
+    .data start:0x021ae040 end:0x021ae060
+
 src/overlay020/Ov020_ExpandNameCodes.c:
     complete
     .text start:0x021aa4a0 end:0x021aa67c
@@ -19,6 +23,7 @@ src/overlay020/Ov020_LoadQuizIndex.c:
 src/overlay020/ov020_quiz.c:
     complete
     .text start:0x021aa700 end:0x021ada1c
+    .data start:0x021adf9c end:0x021adfbc
     .bss start:0x021ae060 end:0x021aeb00
 
 src/overlay020/Ov020_RunQuizScene.c:
@@ -41,6 +46,10 @@ src/overlay020/Ov020_RotateHues.c:
     complete
     .text start:0x021add24 end:0x021addc0
 
+src/overlay020/data/gOv020_LanguageLetters.c:
+    complete
+    .rodata start:0x021addc0 end:0x021addc8
+
 src/overlay020/gOv020_WrongAnswerTexts.c:
     complete
     .rodata start:0x021addc8 end:0x021addd0
@@ -48,6 +57,10 @@ src/overlay020/gOv020_WrongAnswerTexts.c:
 src/overlay020/gOv020_AnimationCounts.c:
     complete
     .rodata start:0x021addd0 end:0x021addd8
+
+src/overlay020/data/ov020_quizPaths.c:
+    complete
+    .data start:0x021adde0 end:0x021adf68
 
 src/overlay020/gOv020_BgFiles.c:
     complete
@@ -57,10 +70,15 @@ src/overlay020/gOv020_QuizSteps.c:
     complete
     .data start:0x021adf80 end:0x021adf9c
 
-src/overlay020/gOv020_SpriteNcerFiles.c:
-    complete
-    .data start:0x021adfa8 end:0x021adfbc
 
 src/overlay020/gOv020_QuizFiles.c:
     complete
     .data start:0x021adfbc end:0x021adfdc
+
+src/overlay020/data/ov020_resultText.c:
+    complete
+    .data start:0x021adfdc end:0x021ae03c
+
+src/overlay020/data/gOv020_LanguageMark.c:
+    complete
+    .data start:0x021ae03c end:0x021ae040

@@ -1,13 +1,7 @@
-/* Where GX_LoadTex writes textures, in units of 0x1000 bytes; GX_BeginLoadTex looks up the row of
- * the current banks. The banks may not follow each other, so there can be two parts. */
-typedef struct {
-    unsigned short first;     /* address */
-    unsigned short second;    /* address of the second part, or 0 */
-    unsigned short firstSize; /* where there are two parts */
-} TexLoadParts;
+#include "game/display_tables.h"
 
 /* One row for each set of banks holding textures: bit 0 is bank A, up to bit 3 for bank D. */
-const TexLoadParts gGxTextureBankLoadTable[16] = {
+const TextureBankLoad gGxTextureBankLoadTable[16] = {
     { 0, 0, 0 },
     { 0x6800, 0, 0 },         /* A */
     { 0x6820, 0, 0 },         /* B */

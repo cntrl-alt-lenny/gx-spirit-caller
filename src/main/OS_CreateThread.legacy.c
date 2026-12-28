@@ -12,8 +12,7 @@ extern void OSi_InsertThreadToList(OSThread *thread);
 extern unsigned int OSi_GetUnusedThreadId(void);
 extern void OS_InitContext(OSThread *thread, void (*entry)(), void *stackTop);
 
-/* Makes a thread that will run entry(arg) and end when entry returns. It waits until something
- * wakes it. stackTop is the end of the stack, stackSize its bytes. */
+/* The thread starts waiting. When woken it calls entry(arg) and returns to OS_ExitThread. */
 void OS_CreateThread(OSThread *thread, void (*entry)(), void *arg, void *stackTop, int stackSize,
     int priority) {
     int irq = OS_DisableIrq();
@@ -34,10 +33,10 @@ void OS_CreateThread(OSThread *thread, void (*entry)(), void *arg, void *stackTo
     /* here and below, the original stores the second pointer, then reloads it for the first */
     thread->joiners.tail = NULL;
     thread->joiners.head = thread->joiners.tail;
-    OS_InitContext(thread, entry, (char *)stackTop - 4);
+    OS_InitContext(thread, entry, (char *)stackTop - sizeof(*stackBottom));
     thread->r[0] = (u32)arg;
     thread->r[14] = (u32)OS_ExitThread; /* where entry returns to */
-    Fill32(0, stackBottom + 1, stackSize - 8);
+    Fill32(0, stackBottom + 1, stackSize - 2 * sizeof(*stackBottom));
     thread->wantedMutex = NULL;
     thread->mutexes.head = NULL;
     thread->mutexes.tail = NULL;

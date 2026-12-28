@@ -1,46 +1,45 @@
-typedef struct {
-    char pad0[0x24];
-    int mode;
-    char pad1[0x74];
-    int count;
-} State;
-extern State *gDwcControl;
+#include "game/dwc_session.h"
+
 extern void DwcLogin_FailLogin(int a0, int a1);
-extern void DwcFriends_FailUpdate(int a0, int a1);
+extern void DwcFriends_FailUpdate(int a, int b);
 extern void DwcMatch_Fail(int kind, int detail);
 
 int Dwc_CheckGpResult(int code) {
-    int sub;
+    int detail;
     int kind;
-    if (code == 0) return 0;
-    switch (code) {
-    case 1: kind = 9; sub = -1; break;
-    case 2: kind = 9; sub = -2; break;
-    case 3: kind = 6; sub = -10; break;
-    case 4: kind = 6; sub = -20; break;
+
+    if (code == 0) {
+        return 0;
     }
-    switch (gDwcControl->mode) {
-    case 1:
-        sub += (int)0xffff11b8;
-        DwcLogin_FailLogin(kind, sub);
+    switch (code) {
+    case 1: kind = DWC_ERROR_FATAL; detail = -1; break;
+    case 2: kind = DWC_ERROR_FATAL; detail = -2; break;
+    case 3: kind = DWC_ERROR_NETWORK; detail = -10; break;
+    case 4: kind = DWC_ERROR_NETWORK; detail = -20; break;
+    }
+    switch (gDwcControl->state) {
+    case DWC_SESSION_CHECKING_SERVER:
+        detail += -61000;
+        DwcLogin_FailLogin(kind, detail);
         break;
-    case 2:
-        sub += (int)0xffff11b8;
-        if (gDwcControl->count < 1) DwcLogin_FailLogin(kind, sub);
+    case DWC_SESSION_LOGGING_IN:
+        detail += -61000;
+        if (gDwcControl->login.state < DWC_LOGIN_AUTHENTICATING) {
+            DwcLogin_FailLogin(kind, detail);
+        }
         break;
-    case 5:
-        sub += (int)0xfffec398;
-        DwcMatch_Fail(kind, sub);
+    case DWC_SESSION_MATCHING:
+        detail += -81000;
+        DwcMatch_Fail(kind, detail);
         break;
-    case 4:
-        sub += (int)0xfffeeaa8;
+    case DWC_SESSION_UPDATING_FRIENDS:
+        detail += -71000;
         break;
     default:
-        sub += (int)0xfffe9c88;
+        detail += -91000;
         break;
     }
-    DwcFriends_FailUpdate(kind, sub);
+    DwcFriends_FailUpdate(kind, detail);
     return code;
 }
-
 

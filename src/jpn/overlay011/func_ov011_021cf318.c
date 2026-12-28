@@ -23,7 +23,7 @@ extern int Ov011_GetSlotPlace(int arg0);
 extern int Ov011_GetPlaceField(int arg0, int arg1);
 extern void Ov011_SetDuel(int a,int b,int c);
 extern void Ov000_RunScriptFile(void *);
-extern char data_ov011_021d3ecc[];
+extern char gOv011_PathNoPerson[];
 typedef struct {
  unsigned int pad[0x258/4];
  unsigned int unused258:10; unsigned int id:8; unsigned int rest258:14;
@@ -57,7 +57,7 @@ void Ov011_MeetPerson(void) {
    else if(Ov011_IsPlaceWithScene(s->id)) {
     Ov011_LeaveMap(); s->flags274=(s->flags274&0xe01fffff)|0x600000; s->flags274 |= 0x100;
    } else {
-    Ov000_RunScriptFile(data_ov011_021d3ecc);
+    Ov000_RunScriptFile(gOv011_PathNoPerson);
     *(unsigned int *)(GetSystemWork()+0x8e8)|=0x80000;
    }
   }

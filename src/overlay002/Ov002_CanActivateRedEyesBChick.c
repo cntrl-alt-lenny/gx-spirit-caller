@@ -4,7 +4,7 @@
 extern int Ov002_CanSlotGoToGrave(int player, int index); /* may the card go to the grave? */
 extern int Ov002_IsZoneUsable(int player, int slot);
 extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CanSpecialSummon(int player);
 
 /* The source can be sent to the grave, a zone is open then, and some card in the hand can be
  * listed for the effect. */

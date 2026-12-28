@@ -47,7 +47,7 @@ typedef struct {
 
 /* ---- Ramps: values that move to a target, one step each update ---- */
 
-#include "game/sound_ramp.h"
+#include "sound_ramp.h"
 
 /* The track volumes of one of the first four entries (gSoundTrackFades). */
 typedef struct {
@@ -58,7 +58,7 @@ typedef struct {
 
 /* ---- The playing sounds (gSoundEntries) ---- */
 
-#include "game/sound_entry.h"
+#include "sound_entry.h"
 
 #define SOUND_ENTRY_COUNT 28
 
@@ -231,7 +231,7 @@ typedef struct {
 typedef struct {
     unsigned char unk00[0x18];
     unsigned char waveType;         /* 0x18 */
-    unsigned char unk19;
+    union { unsigned char unk19, loop; };
     unsigned char channelCount;     /* 0x1a */
     unsigned char unk1b;
     unsigned short sampleRate;      /* 0x1c */
@@ -259,14 +259,14 @@ typedef struct SoundStreamChannel {
 typedef struct SoundStreamCursor {
     union { unsigned int pos; int samplePosition; };
     short blockCount;              /* 0x4 */
-    unsigned short filled;          /* 0x6: samples in the buffer so far, with unkbf set */
+    unsigned short filled;          /* 0x6: decoded PCM samples so far */
     union {
         SoundStreamChannel channels[2];
         struct {
             unsigned char unk08[3];
             unsigned char unk0b;
             unsigned int pos0;              /* 0x0c: per channel */
-            unsigned short filled0;         /* 0x10: the same without unkbf, per channel */
+            unsigned short filled0;         /* 0x10: PCM samples, per channel */
             unsigned short block0;          /* 0x12: 0xffff: none (guess) */
             unsigned char unk14[3];
             unsigned char unk17;
@@ -293,7 +293,7 @@ typedef struct SoundStreamPlayer {
     unsigned char strm[0x5c];       /* 0x04: the library's stream */
     union {
         struct { int unk60, unk64; };
-        int handles[2];
+        int romBase[2];
     };
     unsigned int pos;               /* 0x68: start in ms, then the archive offset of the file */
     int channelOffset;              /* 0x6c: from the first channel's data to the second's */
@@ -317,14 +317,14 @@ typedef struct SoundStreamPlayer {
     unsigned char hwChannel[2];     /* 0xae: 0xff: none */
     unsigned short flags;           /* 0xb0: SOUND_STREAM_... */
     unsigned short blockSamples;    /* 0xb2 */
-    unsigned short unkb4;
+    union { unsigned short unkb4, nextAdpcmSlot; };  /* low four bits index SoundStreamData.slots */
     unsigned short blockStep;       /* 0xb6: how far one block moves the position */
     unsigned short channelCount;    /* 0xb8 */
     short queuedCount;              /* 0xba: nodes waiting in gSoundStreamPendingRequests */
     unsigned char playerNo;         /* 0xbc */
-    unsigned char unkbd;
+    union { unsigned char unkbd, archiveVolume; };
     unsigned char sampleBytes;      /* 0xbe: Sound_ReadStreamPcm */
-    unsigned char unkbf;
+    union { unsigned char unkbf, decodeAdpcm; };
     signed char endCountdown;       /* 0xc0 */
     unsigned char isReady;          /* 0xc1 */
     unsigned char unkc2;
@@ -339,6 +339,7 @@ enum {
     SOUND_STREAM_NO_LOOP = 0x2,         /* (guess) */
     SOUND_STREAM_END_REACHED = 0x4,
     SOUND_STREAM_COPY_PENDING = 0x10,   /* for Sound_ApplyPendingStreamCursor */
+    SOUND_STREAM_ENDED = 0x800,         /* tested by Sound_IsStreamMissingOrEnded */
     SOUND_STREAM_FADE_STOP = 0x1000,
     SOUND_STREAM_NOT_STARTED = 0x2000,  /* no hardware channels yet */
     SOUND_STREAM_PREPARED = 0x4000,     /* three blocks of silence were given out */
@@ -372,7 +373,7 @@ extern SoundLoadRequest gSoundLoadRequests[];
 extern SoundLoadRequest gSoundLoadRequests_Last[];    /* the last request */
 extern char gSoundStreamPendingRequests[0xc];             /* the list of queued stream nodes */
 extern char gSoundFreeStreamRequests[0xc];             /* the list of free ones */
-extern SoundStreamPlayer gSoundStreamPlayers[];
+extern SoundStreamPlayer gSoundStreamPlayers[8];
 
 /* ---- Functions ---- */
 

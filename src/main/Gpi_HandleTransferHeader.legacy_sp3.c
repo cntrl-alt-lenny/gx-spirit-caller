@@ -4,11 +4,10 @@
 extern char gGpiTransferKey[];    /* \xfer\ */
 extern char gGpiTransferIdFormat[];    /* %d %u %u */
 
-/* A message of types 200 to 208: reads the id of the transfer and answers with result 2. type, text
- * and length are not used. */
+/* Reply with result 2 only when all three transfer ID fields are present. */
 int Gpi_HandleTransferHeader(GpConnection **connection, GpPeer *peer, int type, char *headers,
                              char *text, int length) {
-    char value[0x40];
+    char value[64];
     GpTransferId transferId;
     int count;
 

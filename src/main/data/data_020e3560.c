@@ -1,0 +1,47 @@
+#include "game/script_commands.h"
+#include "game/script_jumps.h"
+
+extern u32 data_020e3658[];
+extern u32 data_020e3664[];
+extern u32 data_020e37c8[];
+
+u32 data_020e3560[] = {
+    SC_SET(50, 11),
+    SC_SET(51, 10),
+    SC_SET(52, 10),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 2, 2, 0, data_020e3658),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 2, 20, 0, data_020e3664),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 45, 0, 0, data_020e3560[23]),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 45, 1, 0, data_020e3560[32]),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 45, 2, 0, data_020e3560[41]),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 45, 3, 0, data_020e3560[50]),
+    SC_JUMP(data_020e3560[23]),
+
+    /* data_020e35bc */
+    SC_CALCULATE(OPERAND_VALUE, SC_MULTIPLY, 51, 10),
+    SC_CALCULATE(OPERAND_NUMBER, SC_DIVIDE, 51, 40),
+    SC_COPY(48, 10),
+    SC_CALL(data_020e37c8),
+    SC_JUMP(data_020e364c),
+
+    /* data_020e35e0 */
+    SC_CALCULATE(OPERAND_VALUE, SC_MULTIPLY, 51, 12),
+    SC_CALCULATE(OPERAND_NUMBER, SC_DIVIDE, 51, 40),
+    SC_COPY(48, 12),
+    SC_CALL(data_020e37c8),
+    SC_JUMP(data_020e364c),
+
+    /* data_020e3604 */
+    SC_CALCULATE(OPERAND_VALUE, SC_MULTIPLY, 51, 14),
+    SC_CALCULATE(OPERAND_NUMBER, SC_DIVIDE, 51, 40),
+    SC_COPY(48, 14),
+    SC_CALL(data_020e37c8),
+    SC_JUMP(data_020e364c),
+
+    /* data_020e3628 */
+    SC_CALCULATE(OPERAND_VALUE, SC_MULTIPLY, 51, 16),
+    SC_CALCULATE(OPERAND_NUMBER, SC_DIVIDE, 51, 40),
+    SC_COPY(48, 16),
+    SC_CALL(data_020e37c8),
+    SC_JUMP(data_020e364c),
+};

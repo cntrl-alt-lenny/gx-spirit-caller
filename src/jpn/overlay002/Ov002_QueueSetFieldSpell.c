@@ -3,7 +3,7 @@
 enum { TORNADO_WALL = 0x13f7 };
 
 extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern int Ov002_IsFieldSpell(int arg0);
+extern int Ov002_IsFieldSpell(int cardId);
 extern int Card_HasSameName(int first, int second);
 extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 

@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 
-extern void Ov002_DiscardHandCard(int arg0, int arg1, int arg2);
+extern void Ov002_DiscardHandCard(int player, int handIndex, int opposing);
 extern void Ov002_RequestDiscard(int player, int count, int monstersOnly, int opposingEffect);
 extern void Ov002_RequestChooseOtherHandCard(int player, int effectId, int reveal);
 

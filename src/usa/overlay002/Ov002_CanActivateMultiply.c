@@ -26,7 +26,7 @@
  * it via `ldr rN, [pc, #imm]`.
  */
 
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CanSpecialSummon(int player);
 extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 
 int Ov002_CanActivateMultiply(Ov002Effect *self) {

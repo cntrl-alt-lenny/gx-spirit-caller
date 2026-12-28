@@ -1,3 +1,3 @@
-typedef void (*fn_0206e940_t)(int x, int *header_ptr, int header_val);
+#include "../../game/socket_callbacks.h"
 
-fn_0206e940_t gSocFree;
+FreeFn gSocFree;

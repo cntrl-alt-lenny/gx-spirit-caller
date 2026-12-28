@@ -6,5 +6,5 @@ int Ov002_IsDuelStatusBusy(Ov002DuelStatus *status) {
     if (frame != 0 && frame < 96) {
         return 1;
     }
-    return status->unk54 > 0 || status->playerScale > 0 || status->phaseScale > 0;
+    return status->panel.changeTimer > 0 || status->playerScale > 0 || status->phaseScale > 0;
 }

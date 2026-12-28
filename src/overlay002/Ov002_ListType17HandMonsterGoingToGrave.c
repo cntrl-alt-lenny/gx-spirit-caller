@@ -2,12 +2,12 @@
 
 extern int Card_IsMonster(int id);
 extern unsigned int Card_GetType(int id);
-extern int Ov002_GoesToGrave(int arg0);
+extern int Ov002_GoesToGrave(int copy);
 
-void Ov002_ListType17HandMonsterGoingToGrave(int player, int unusedEffectId, int filter) {
+void Ov002_ListType17HandMonsterGoingToGrave(int player, int unusedEffectId, int handIndex) {
     int offset = (player & 1) * (int)sizeof(Ov002Player);
-    Ov002CardWord *row = (Ov002CardWord *)(offset + (int)&DUEL + 0x120);
-    int id = row[filter].id;
+    Ov002CardWord *row = ((Ov002Player *)(offset + (int)&DUEL))->hand;
+    int id = row[handIndex].id;
 
     if (Card_IsMonster(id) == 0) {
         return;
@@ -15,8 +15,8 @@ void Ov002_ListType17HandMonsterGoingToGrave(int player, int unusedEffectId, int
     if (Card_GetType(id) != 17) {
         return;
     }
-    if (Ov002_GoesToGrave(COPY(row[filter])) == 0) {
+    if (Ov002_GoesToGrave(COPY(row[handIndex])) == 0) {
         return;
     }
-    Ov002_AddToCardList(player, HAND, filter);
+    Ov002_AddToCardList(player, HAND, handIndex);
 }

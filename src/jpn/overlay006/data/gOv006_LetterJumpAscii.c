@@ -1,0 +1,1 @@
+char gOv006_LetterJumpAscii[28] = "#ABCDEFGHIJKLMNOPQRSTUVWXYZ";

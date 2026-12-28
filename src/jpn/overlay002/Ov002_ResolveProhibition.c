@@ -1,15 +1,14 @@
-#include "../game/ov002_duel.h"
-
-typedef struct {
- u16 id;
- u16 side:1; u16 slot:5; u16 rest:10;
- u16 pad4:2; u16 flag:1; u16 pad4a:3; u16 value:9; u16 pad4b:1;
-} Obj;
+#include "../game/ov002_chain.h"
 
 extern void Ov002_RefreshProhibitionExceptions(int player, int slot);
-int Ov002_ResolveProhibition(Obj *self) {
- if (self->flag) return 0;
- if (self->value != gOv002_Duel.players[self->side & 1].slots[self->slot].card.index * 2 + gOv002_Duel.players[self->side & 1].slots[self->slot].card.player) return 0;
- Ov002_RefreshProhibitionExceptions(self->side, self->slot);
- return 0;
+
+int Ov002_ResolveProhibition(Ov002Effect *self) {
+    if (self->effectNegated) {
+        return 0;
+    }
+    if (self->copy != COPY(SLOT(self->player, self->slot).card)) {
+        return 0;
+    }
+    Ov002_RefreshProhibitionExceptions(self->player, self->slot);
+    return 0;
 }

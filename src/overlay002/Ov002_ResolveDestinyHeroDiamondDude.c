@@ -8,11 +8,11 @@ struct Obj { u16 a; u16 b : 1; u16 pad : 15; };
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetIcon(int id);
 extern int Ov002_IsCardVisible(int player, int area, int index);
-extern int Ov002_GoesToGrave(int a);
+extern int Ov002_GoesToGrave(int copy);
 extern void Ov002_QueueCommand(u16 command, u16 b, u16 c, u16 d);
 extern void Ov002_QueueShowTargetAtDeckTop(int player);
 extern void Ov002_SendDeckTopToGrave(int a, int b, int c);
-extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern void Ov002_QueueFlipDeckTopDisplay(int player);
 int Ov002_ResolveDestinyHeroDiamondDude(struct Obj *p) {
     int id, n;

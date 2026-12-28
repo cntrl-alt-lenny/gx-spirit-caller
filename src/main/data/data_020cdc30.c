@@ -1,14 +1,3 @@
-/* data_020cdc30 (16 bytes, array shape, zero internal outgoing relocations):
- * opaque byte content -- reader is a DATA pointer table, invisible to the
- * pre-cm-restock-carve-10 function-only reader count. No shape-specific
- * structure imposed; matches this wave's canonical unsigned-char[] recipe for
- * array-shaped candidates with zero embedded pointers (cm-restock-carve-13,
- * following data_020b46b8.c's precedent).
- * No outgoing relocs in this span -- relocs.txt cross-checked over
- * 0x020cdc30-0x020cdc40.
- * Not const: ground truth section is .data (delinks.txt).
- */
-unsigned char data_020cdc30[16] = {
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0x00, 0x10, 0x00, 0x10,
-    0x00, 0x10, 0x00, 0x00,
+short data_020cdc30[8] = {
+    0, 0, 0, 4096, 4096, 4096, 4096, 0,
 };

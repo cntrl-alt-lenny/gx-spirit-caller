@@ -1,6 +1,5 @@
 #include "game/system_calls.h"
 
-extern const CharParam gDuelistParams[];
 extern int Duelist_GetDuelCount(int duelist);
 extern int Spirit_GetEffect(int id);
 

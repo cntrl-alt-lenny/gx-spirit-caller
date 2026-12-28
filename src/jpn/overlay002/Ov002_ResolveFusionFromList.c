@@ -2,7 +2,7 @@
 
 extern int Card_AllowsFusionSubstitute(int x);
 extern void Ov002_SelectListCardByOrder(int order);
-extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CountFreeMonsterZones(int player);
 extern int Ov002_ResolveFusionSummon(Ov002Effect *effect, Ov002Effect *previous);
 extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
 
@@ -27,7 +27,7 @@ int Ov002_ResolveFusionFromList(Ov002Effect *effect, Ov002Effect *previous) {
         cardWord = Ov002_GetChosenListCard();
         FUSION.fusionCopy = Ov002_GetChosenListCard()->index * 2 + cardWord->player;
         FUSION.required = Ov002_GetFusionMaterialCount(FUSION.fusionId);
-        FUSION.unk6b0 = Card_AllowsFusionSubstitute(FUSION.fusionId) == 0; /* 1: no substitutes */
+        FUSION.blockSubstitutes = Card_AllowsFusionSubstitute(FUSION.fusionId) == 0;
         FUSION.index = 0;
         Ov002_LoadFusionRequirements();
         if (FUSION.fusionId == CHIMERATECH_OVERDRAGON) {

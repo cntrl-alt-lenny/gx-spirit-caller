@@ -67,3 +67,39 @@ src/jpn/overlay013/bss/data_ov013_bss.s:
 src/jpn/overlay013/Ov013_OnVBlank.c:
     complete
     .text start:0x021c9c80 end:0x021c9c94
+
+src/jpn/overlay013/gOv013_AcademyFiles.c:
+    complete
+    .rodata start:0x021cb670 end:0x021cb6d4
+
+src/jpn/overlay013/gOv013_RoomMenus.c:
+    complete
+    .rodata start:0x021cb6d4 end:0x021cb83c
+
+src/jpn/overlay013/data/gOv013_EmptyTestFile.c:
+    complete
+    .data start:0x021cb840 end:0x021cb8d0
+
+src/jpn/overlay013/gOv013_AcademySteps.c:
+    complete
+    .data start:0x021cb8d0 end:0x021cb8e4
+
+src/jpn/overlay013/data/gOv013_PathNisiAtari.c:
+    complete
+    .data start:0x021cb8e4 end:0x021cba3c
+
+src/jpn/overlay013/data/gOv013_PathShopTome.c:
+    complete
+    .data start:0x021cba40 end:0x021cba80
+
+src/jpn/overlay013/data/gOv013_PathReferenceRet.c:
+    complete
+    .data start:0x021cba80 end:0x021cba9c
+
+src/jpn/overlay013/data/gOv013_PathReference.c:
+    complete
+    .data start:0x021cba9c end:0x021cbaf0
+
+src/jpn/overlay013/data/gOv013_PathSave.c:
+    complete
+    .data start:0x021cbaf0 end:0x021cbb20

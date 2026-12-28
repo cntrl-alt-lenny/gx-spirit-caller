@@ -1,0 +1,3 @@
+unsigned short gWideUpperNegativeInfText[6] = {
+    0x002d, 0x0049, 0x004e, 0x0046, 0x0000, 0x0000,
+};

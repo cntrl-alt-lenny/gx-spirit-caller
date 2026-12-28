@@ -1,9 +1,9 @@
 #include "../game/ov002_command.h"
 #include "../game/ov002_battle.h"
 
-extern unsigned char gOv002_DuelInfo[];
+#include "../game/ov002_turn.h"
+#include "../game/ov002_prompt.h"
 
-extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
 extern int Ov002_IsScreenCommandBusy(int screen);
 extern void Ov002_WriteSlotFlag(int player, int slot, int bit, int enabled);
 extern void Ov002_SetPlayerFlag(int player, int bit, int enabled);
@@ -59,13 +59,13 @@ void Ov002_CommandFlipCard(void) {
             Ov002_WriteSlotFlag(player, slot, 2, 1);
         }
         if (display) {
-            Ov002_StartScreenCommand(0x1a,
+            Ov002_StartScreenCommand(SCREEN_CHANGE_POSITION,
                     (unsigned short)((player & 1) | ((slot & 31) << 1) |
                                      ((displayedFace & 1) << 14) |
                                      ((entry->battlePosition & 1) << 15)),
                     1, 0);
         } else {
-            Ov002_StartScreenCommand(0x1a,
+            Ov002_StartScreenCommand(SCREEN_CHANGE_POSITION,
                     (unsigned short)((player & 1) | ((slot & 31) << 1) |
                                      (((1 - entry->faceUp) & 1) << 14) |
                                      ((entry->battlePosition & 1) << 15)),
@@ -74,7 +74,7 @@ void Ov002_CommandFlipCard(void) {
         ++COMMAND_QUEUE.ticks;
         break;
     case 2:
-        if (Ov002_IsScreenCommandBusy(0x1a)) {
+        if (Ov002_IsScreenCommandBusy(SCREEN_CHANGE_POSITION)) {
             return;
         }
         if (!display) {
@@ -83,7 +83,7 @@ void Ov002_CommandFlipCard(void) {
                 entry->serial = ++DUEL.serial;
             } else {
                 Ov002_ClearFaceDownEffects(player, slot);
-                if (player == *(int *)(gOv002_DuelInfo + 4) && slot <= 4) {
+                if (player == DUEL_INFO.localPlayer && slot <= 4) {
                     Ov002_AddToDuelRecord(0x1c, 1);
                 }
             }
@@ -104,7 +104,7 @@ void Ov002_CommandFlipCard(void) {
         if (Ov002_IsScreenCommandBusy(0x43)) {
             return;
         }
-        Ov002_StartScreenCommand(0x24, 0, 0, 0);
+        Ov002_StartScreenCommand(SCREEN_INVALIDATE_CARD_INFO, 0, 0, 0);
         COMMAND_QUEUE.active = 0;
         break;
     }

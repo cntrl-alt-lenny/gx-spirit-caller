@@ -5,7 +5,7 @@
 extern struct { char pad[0x5a8]; int mode; } gOv002_Chain;
 extern int gOv002_PlayerTypes[];
 
-extern int Ov002_IsTargetStillThere(Ov002Effect *effect, int idx, int *out);
+extern int Ov002_IsTargetStillThere(Ov002Effect *effect, int index, int *location);
 extern u16 Ov002_GetTargetSlot(Ov002Effect *, int);
 extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_GetSlotLevel(int player, int slot);

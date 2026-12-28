@@ -3,7 +3,7 @@
 
 extern char gDwcOnlineEmptyStatusText[];        /* an empty text */
 
-extern int DwcFriends_SetPresence(int status, char *statusText, char *location);
+extern int DwcFriends_SetPresence(int status, char *statusString, char *locationString);
 extern void GsNat_FreeNegotiations(void);
 struct Gt2Socket;
 extern void Gt2_CloseAllConnections(struct Gt2Socket *socket);

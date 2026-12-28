@@ -23,7 +23,7 @@ int Ov002_GetSpellTrapActionMask(u16 cardId, int player, int slot) {
 
     if (Ov002_IsSlotProhibited(player, slot)) {
         if (player == DUEL_INFO.localPlayer) {
-            DUEL.unk1d80 = 0x10;
+            DUEL.actionBlockReason = 0x10;
         }
         return 0;
     }
@@ -37,7 +37,7 @@ int Ov002_GetSpellTrapActionMask(u16 cardId, int player, int slot) {
             effect.event = 0;
             effect.category = 3;
             effect.copy = (u16)COPY(SLOT(player, slot).card);
-            DUEL.unk1d80 = 4;
+            DUEL.actionBlockReason = 4;
             if (Ov002_CanUseFaceUpEffect(&effect, 0)) {
                 actions |= 1 << ACTION_ACTIVATE;
             }
@@ -49,7 +49,7 @@ int Ov002_GetSpellTrapActionMask(u16 cardId, int player, int slot) {
         case CARD_TYPE_SPELL: {
             int canActivateNow = 0;
             int phase;
-            DUEL.unk1d80 = 4;
+            DUEL.actionBlockReason = 4;
             if (Card_GetIcon(cardId) == ICON_QUICK_PLAY) {
                 canActivateNow = 1;
             }
@@ -64,18 +64,18 @@ int Ov002_GetSpellTrapActionMask(u16 cardId, int player, int slot) {
             }
             if (canActivateNow) {
                 if (Card_GetIcon(cardId) == ICON_EQUIP) {
-                    DUEL.unk1d80 = 10;
+                    DUEL.actionBlockReason = 10;
                 }
                 if (Ov002_CanPlaySetSlotById(player, slot, cardId)) {
                     actions |= 1 << ACTION_ACTIVATE;
                 }
             } else if (phase == BATTLE_PHASE) {
-                DUEL.unk1d80 = 5;
+                DUEL.actionBlockReason = 5;
             }
             break;
         }
         case CARD_TYPE_TRAP:
-            DUEL.unk1d80 = 4;
+            DUEL.actionBlockReason = 4;
             if (Ov002_CanPlaySetSlotById(player, slot, cardId)) {
                 actions |= 1 << ACTION_ACTIVATE;
             }
@@ -83,7 +83,7 @@ int Ov002_GetSpellTrapActionMask(u16 cardId, int player, int slot) {
         }
     } else {
         if (Ov002_HasPlayerStartedEffect(cardId)) {
-            DUEL.unk1d80 = 4;
+            DUEL.actionBlockReason = 4;
             if (Ov002_CanUseFaceUpSlotById(player, slot, cardId)) {
                 actions |= 1 << ACTION_ACTIVATE;
             }

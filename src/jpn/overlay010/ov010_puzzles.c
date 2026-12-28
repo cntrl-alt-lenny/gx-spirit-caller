@@ -90,10 +90,7 @@ typedef struct { u32 ids[DIFFICULTIES]; } TextIds;
 /* SEQ_MA1_1 in sound_data.sdat, then _2 and _3; the number counts the sequences in use. */
 #define MUSIC_MA1 15
 
-extern struct {
-    char *path;                     /* "/DataRoom/puzzletree.bin" */
-    u32 saveCount;
-} gPuzzleTreeFile;
+#include "../game/puzzle_path.h"
 
 /* Finds out which puzzles may be in the list. */
 extern void Puzzle_ListShown(u32 *shown);
@@ -128,7 +125,11 @@ static const u16 listIcons[LANGUAGES][ICONS] = {
 
 int gOv010_PuzzlesDestructor[3] = {0};      /* the entry in the list of destructors */
 Puzzles gOv010_Puzzles = {0};
-Sprite gOv010_PuzzleSprites[128] = {0};
+/* The final 20 bytes run to the end of the overlay's .bss. Their purpose is unexplained. */
+struct {
+    Sprite entries[128];
+    unsigned char unexplained[20];
+} gOv010_PuzzleSprites = {0};
 
 /* How far the list scrolls: the part that does not fit, rounded up to whole rows. */
 int Ov010_GetPuzzleScrollMax(void) {
@@ -726,7 +727,7 @@ int Ov010_LoadPuzzleGraphics(void) {
 /* The lower screen comes out of black as bright as the upper one. */
 int Ov010_FadePuzzlesIn(void) {
     int used = 0;
-    Sprite *out = gOv010_PuzzleSprites;
+    Sprite *out = gOv010_PuzzleSprites.entries;
     Puzzles *puzzles = &gOv010_Puzzles;
     int brightness = GXx_GetMasterBrightness_(REG_MASTER_BRIGHT);
 
@@ -745,7 +746,7 @@ int Ov010_FadePuzzlesIn(void) {
     used += Ov010_UpdatePuzzleList(&out);
     used += Ov010_UpdateButton(&gOv010_Puzzles.returnButton, &gOv010_Puzzles.sprites, &out);
     if (used > 0) {
-        NNS_G2dEntryOamManagerOam(&puzzles->sprites, gOv010_PuzzleSprites, (u16)used);
+        NNS_G2dEntryOamManagerOam(&puzzles->sprites, gOv010_PuzzleSprites.entries, (u16)used);
     }
     GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, brightness);
     if (gOv010_Scene.fade == 0) {
@@ -767,7 +768,7 @@ static inline void startFade(int length) {
 int Ov010_UpdatePuzzles(void) {
     Puzzles *puzzles = &gOv010_Puzzles;
     int used = 0;
-    Sprite *out = gOv010_PuzzleSprites;
+    Sprite *out = gOv010_PuzzleSprites.entries;
     int left = used;
     int page = gOv010_Puzzles.page;
 
@@ -867,7 +868,7 @@ int Ov010_UpdatePuzzles(void) {
     }
     used += Ov010_UpdateButton(&puzzles->returnButton, &puzzles->sprites, &out);
     if (used > 0) {
-        NNS_G2dEntryOamManagerOam(&puzzles->sprites, gOv010_PuzzleSprites, (u16)used);
+        NNS_G2dEntryOamManagerOam(&puzzles->sprites, gOv010_PuzzleSprites.entries, (u16)used);
     }
     if (Touch_IsHeld() == 0) {
         switch (puzzles->page) {
@@ -949,7 +950,7 @@ int Ov010_FadePuzzlesOut(void) {
     int used;
 
     brightness = GXx_GetMasterBrightness_(REG_MASTER_BRIGHT);
-    out = gOv010_PuzzleSprites;
+    out = gOv010_PuzzleSprites.entries;
     used = 0;
     NNS_G2dApplyOamManagerToHW(&gOv010_Puzzles.sprites);
     NNS_G2dResetOamManagerBuffer(&gOv010_Puzzles.sprites);
@@ -963,7 +964,7 @@ int Ov010_FadePuzzlesOut(void) {
     }
     used += Ov010_UpdateButton(&puzzles->returnButton, &puzzles->sprites, &out);
     if (used > 0) {
-        NNS_G2dEntryOamManagerOam(&puzzles->sprites, gOv010_PuzzleSprites, (u16)used);
+        NNS_G2dEntryOamManagerOam(&puzzles->sprites, gOv010_PuzzleSprites.entries, (u16)used);
     }
     GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, brightness);
     if (gOv010_Scene.fade == 0) {

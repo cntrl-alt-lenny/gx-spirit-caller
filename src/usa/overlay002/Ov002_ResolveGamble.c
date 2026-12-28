@@ -3,7 +3,7 @@
 extern int Ov002_AskForCoinChoice(int text);
 extern u32 Ov002_Random(u32 upperBound);
 extern int Ov002_DrawCards(int player, int count);
-extern void Ov002_AddPlayerEffect(int player, int effectId, int kindAndParameter, int value);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern void Ov002_RequestCoinToss(int player, int slot, int count, int prediction);
 
 /* A right call fills the hand up to five cards. A wrong one puts a lasting effect on the player. */

@@ -1,7 +1,7 @@
 #include <nitro/os_irq.h>
 
 extern unsigned short gOsAlarmAvailable;
-extern int gOSi_AlarmQueue[2];
+#include "game/alarm.h"
 extern void Os_ReserveTimer(int bit);
 
 void OS_InitAlarm(void) {
@@ -11,7 +11,7 @@ void OS_InitAlarm(void) {
     }
     *p = 1;
     Os_ReserveTimer(1);
-    gOSi_AlarmQueue[0] = 0;
-    gOSi_AlarmQueue[1] = 0;
+    gOSi_AlarmQueue.head = 0;
+    gOSi_AlarmQueue.tail = 0;
     OS_DisableIrqMask(0x10);
 }

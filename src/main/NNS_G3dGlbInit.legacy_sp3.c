@@ -1,10 +1,11 @@
+#include "game/model_matrices.h"
+
 struct Mtx33;
 struct Mtx43;
 struct Mtx44;
 extern void MTX_Identity33_(struct Mtx33 *mtx);
 extern void MTX_Identity43_(struct Mtx43 *mtx);
 extern void MTX_Identity44_(struct Mtx44 *dst);
-extern struct Mtx33 gG3dGlobal_ModelRotation;
 extern struct Mtx43 gNNS_G3dGlb_CameraMtx;
 extern struct Mtx44 gG3dGlobal_ProjectionMatrix;
 extern unsigned int gG3dGlobal[];
@@ -34,7 +35,7 @@ void NNS_G3dGlbInit(void) {
     gG3dGlobal[0xe0/4] = 0;
     gG3dGlobal[0xe4/4] = 0;
     gG3dGlobal[0xe8/4] = 0;
-    MTX_Identity33_(&gG3dGlobal_ModelRotation);
+    MTX_Identity33_((struct Mtx33 *)&gG3dGlobal_ModelRotation);
     gG3dGlobal[0xec/4] = 0x1000;
     gG3dGlobal[0xf0/4] = 0x1000;
     gG3dGlobal[0xf4/4] = 0x1000;

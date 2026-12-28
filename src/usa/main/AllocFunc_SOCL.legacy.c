@@ -1,12 +1,11 @@
-typedef void **(*fn_0206e980_t)(int, void *);
-extern fn_0206e980_t gSocAlloc;
+#include "../game/socket_callbacks.h"
 
-void **AllocFunc_SOCL(void *p) {
-    void *p4 = (char *)p + 4;
-    void **r = gSocAlloc(0, p4);
+void *AllocFunc_SOCL(unsigned int size) {
+    int totalSize = size + sizeof(int);
+    int *header = gSocAlloc(0, totalSize);
 
-    if (r != 0) {
-        *r++ = p4;
+    if (header != 0) {
+        *header++ = totalSize;
     }
-    return r;
+    return header;
 }

@@ -9,7 +9,7 @@ int Ov007_WriteMenuText(EffectMenu *menu) {
     char text[256];
 
     tiles = G2S_GetBG3CharPtr();
-    monster = &gCardModels[menu->monster];
+    monster = &gCardModels.entries[menu->monster];
     monsterName = Card_GetName(monster->id);
     attackName = Ov007_GetAttackName(&gOv007_View, menu->attack);
     MIi_CpuClearFast(0, tiles, MAP_AT(0, 24) * TILE_SIZE);

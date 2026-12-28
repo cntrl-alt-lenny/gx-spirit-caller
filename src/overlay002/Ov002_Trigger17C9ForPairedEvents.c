@@ -1,14 +1,8 @@
+#include "game/ov002_duel_tables.h"
 #include "game/ov002_event_detail.h"
 #include "game/ov002_effects.h"
 #include "game/ov002_chain.h"
 
-struct Pair {
-    int first, second;
-};
-struct Pairs {
-    struct Pair byPlayer[2];
-};
-extern const struct Pairs gOv002_PairedEventsInit;
 extern int Ov002_FindCopyByCardId(int a, u32 b);
 extern int Ov002_FindInDeckById(int player, int id);
 extern int Ov002_FindInHandById(int player, int cardId);
@@ -16,7 +10,7 @@ extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 extern u32 Ov002_IsEffectCopyQueued(u32 player, u32 slot, u32 copy);
 
 int Ov002_Trigger17C9ForPairedEvents(void) {
-    struct Pairs pairs = gOv002_PairedEventsInit;
+    Ov002PairedEvents pairs = gOv002_PairedEventsInit;
     u32 eventIndex;
     int side;
     for (eventIndex = 0; eventIndex < EFFECTS.eventCount; eventIndex++) {

@@ -1,6 +1,6 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CanSpecialSummon(int player);
 extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
 extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
 extern int Ov002_IsZoneUsable(int player, int slot);

@@ -7,10 +7,10 @@
 extern void *DwcAp_GetWorkBlock(int sel);
 extern unsigned int DwcAp_GetState(void);
 extern int DwcAp_StartFirstSearch(DwcApWork *work);
-extern int DwcAp_SelectCandidate(DwcApWork *g, int r);
+extern int DwcAp_SelectCandidate(DwcApWork *work, int state);
 extern int DwcAp_SearchNextChannel(DwcApWork *work);
 extern int DwcAp_RunFoundApSearch(DwcApWork *work);
-extern int DwcAp_UpdateSlotSearch(DwcApWork *g);
+extern int DwcAp_UpdateSlotSearch(DwcApWork *work);
 
 int DwcAp_StepSearch(void) {
     DwcApWork *a = DwcAp_GetWorkBlock(0x10);

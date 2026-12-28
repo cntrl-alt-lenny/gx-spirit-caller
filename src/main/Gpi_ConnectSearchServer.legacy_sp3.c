@@ -1,3 +1,5 @@
+#include "game/network_text.h"
+
 #include "game/buddy_service.h"
 
 typedef struct HostEntry {
@@ -10,10 +12,10 @@ typedef struct HostEntry {
 #include "game/socket_address.h"
 extern int Gs_GetSocketError(int socket);
 extern int Gs_ConnectSocket(int sock, SocketAddress *addr, unsigned char len);
-extern int Gs_OpenSocket(int domain, int type, int protocol);
+extern int Gs_OpenSocket(int family, int type, int protocol);
 extern int Gs_SetSocketBlocking(void *self, int flag);
 extern HostEntry *SOC_GetHostByName(char *name);
-extern char gGpiSearchServerHost[], gGpiOutOfMemoryText[], gGpiSearchFileName[], gGpiSearchSocketCreateError[], gGpiSearchNonBlockingError[], gGpiSearchHostErrorText[], gGpiSearchAddressAssertText[], gGpiSearchSocketConnectError[];
+extern char gGpiOutOfMemoryText[], gGpiSearchFileName[], gGpiSearchSocketCreateError[], gGpiSearchNonBlockingError[], gGpiSearchHostErrorText[], gGpiSearchAddressAssertText[], gGpiSearchSocketConnectError[];
 int Gpi_ConnectSearchServer(GpConnection **connection, GpOperation *operation) {
     GpSearch *search = operation->data;
     HostEntry *host;

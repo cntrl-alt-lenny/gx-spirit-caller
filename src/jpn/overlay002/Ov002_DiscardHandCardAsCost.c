@@ -1,13 +1,13 @@
+#include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
-/* Ov002_DiscardHandCardAsCost: for arg1 >= 0, post via Ov002_QueueHandCardDeparture with the
- * Ov002_GetCardWord
- * lookup. */
 extern void *Ov002_GetCardWord(int player, int area, int index);
-extern void Ov002_QueueHandCardDeparture(int player, Ov002CardWord *card, int flags, int kind, int active,
-        int mode);
+extern void Ov002_QueueHandCardDeparture(int player, Ov002CardWord *card, int flags,
+        int destination, int discard,
+        int reason);
 
-void Ov002_DiscardHandCardAsCost(int arg0, int arg1) {
-    if (arg1 < 0)
+void Ov002_DiscardHandCardAsCost(int player, int handIndex) {
+    if (handIndex < 0) {
         return;
-    Ov002_QueueHandCardDeparture(arg0, Ov002_GetCardWord(arg0, 0xB, arg1), 0, 0xE, 1, 1);
+    }
+    Ov002_QueueHandCardDeparture(player, Ov002_GetCardWord(player, HAND, handIndex), 0, GRAVE, 1, 1);
 }

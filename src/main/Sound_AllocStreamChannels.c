@@ -1,16 +1,17 @@
+#include "game/sound_buffers.h"
+
 #include "game/sound.h"
 
-extern unsigned char gSoundStreamChannelOrder[];
 extern signed char gSoundStreamChannelsUsed[];
 extern int Snd_IsCaptureActive(void);
-extern int NNS_SndStrmAllocChannel(void *a, int count, unsigned char *src);
+extern int NNS_SndStrmAllocChannel(void *stream, int count, unsigned char *channels);
 
 int Sound_AllocStreamChannels(SoundStreamPlayer *player) {
     unsigned int c;
     int i;
     int left;
     signed char *used;
-    unsigned char *p;
+    const unsigned char *p;
 
     player->hwChannel[0] = player->hwChannel[1] = 0xff;
     left = player->channelCount;

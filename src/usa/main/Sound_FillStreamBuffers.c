@@ -1,9 +1,10 @@
+#include "../game/sound_mutexes.h"
+
 #include <nitro/os_thread.h>
 #include <nitro/mi.h>
 #include <nitro/os_sync.h>
 
 #include "../game/sound.h"
-extern char gSoundLoaderMutex[];
 extern SoundStreamPlayer *Sound_FindUrgentStream(void);
 extern int Sound_IsStreamLoaded(struct SoundStreamPlayer *player);
 
@@ -12,7 +13,7 @@ void Sound_FillStreamBuffers(int arg) {
  int n = 1;
  if (arg == 0) n = 4;
  while (--n >= 0) {
-  OS_LockMutex(gSoundLoaderMutex);
+  OS_LockMutex(&gSoundLoaderMutex);
   p = Sound_FindUrgentStream();
   if (p != 0) {
    SoundStreamCursor *info = p->cursors;
@@ -43,6 +44,6 @@ void Sound_FillStreamBuffers(int arg) {
     }
    }
   }
-  OS_UnlockMutex((OSMutex *)gSoundLoaderMutex);
+  OS_UnlockMutex((OSMutex *)&gSoundLoaderMutex);
  }
 }

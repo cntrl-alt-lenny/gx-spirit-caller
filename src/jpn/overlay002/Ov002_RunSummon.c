@@ -13,10 +13,11 @@ extern void Ov002_SendShortLinkMessage(int message, int first, int second, int t
 extern int Ov002_CountSlotEffectsByValue(int player, int slot, int effectId, int value);
 extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern int Ov002_IsSlotFaceUpWithoutFlags1Or2(int player, int slot);
-extern int Ov002_IsUnaffectedBySpell(int a, int b, int c);
+extern int Ov002_IsUnaffectedBySpell(int player, int slot, int opposingEffect);
 extern int Ov002_GetSlotLevel(int player, int slot);
 extern int Ov002_GetSlotType(int player, int slot);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
+        int kindAndParameter,
         unsigned short value);
 extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
 extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);

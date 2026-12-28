@@ -1,3 +1,5 @@
+#include "game/sound.h"
+
 /* Sound_GetStream: return data + arg * 0xc4. Pointer to slot in
  * a 0xc4-byte stride array.
  *
@@ -7,7 +9,6 @@
  *     bx  lr
  */
 
-extern char gSoundStreamPlayers[];
 void *Sound_GetStream(int idx) {
     return (char *)gSoundStreamPlayers + idx * 0xc4;
 }

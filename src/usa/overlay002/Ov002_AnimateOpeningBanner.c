@@ -1,3 +1,5 @@
+#include "../game/angle_tables.h"
+
 #include "../game/ov002_view.h"
 #include "../game/scene2d.h"
 
@@ -19,7 +21,6 @@ extern void G2x_SetBGyAffine_(u32 reg, const struct Mtx22 *matrix, int centreX, 
 extern void Ov002_EnableDuelStatus(Ov002DuelStatus *status, int enabled);
 extern char gOv002_MainBg2Transform[], gOv002_MainBg3Transform[], gOv002_SubBg2Transform[],
         data_ov002_022d0f04[];          /* the last one is the sub screen's BG3 */
-extern short gSinCosTable[];
 
 #define SET_LAYER(reg, y) \
     G2x_SetBGyAffine_((u32)(reg), (const struct Mtx22 *)matrix, 128, 28, 0, (y))

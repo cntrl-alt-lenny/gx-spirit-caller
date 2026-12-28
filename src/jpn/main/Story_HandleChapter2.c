@@ -5,7 +5,7 @@ void Story_HandleChapter2(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();
     u32 *openPlaces;
 
-    if (system->unk8d8 == 0) {
+    if (system->chapterEnabled == 0) {
         return;
     }
 

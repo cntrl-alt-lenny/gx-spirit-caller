@@ -1,6 +1,3 @@
-typedef struct {
-    int f0;
-    int f4;
-} pair_0206e224_t;
+#include "../../game/dns_servers.h"
 
-pair_0206e224_t gDnsServers;
+unsigned int gDnsServers[2];

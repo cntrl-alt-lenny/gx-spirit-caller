@@ -143,8 +143,14 @@ shrink and never grow:
 - **The fake-match lint,** `tools/check_fake_matches.py`, in CI's `unittest`
   job (source only) and in the gate (with `--version`, source and built
   objects). It fails a data directive in an `asm` body however it is spelled,
-  `__declspec(section)` / `__attribute__((section))`, data inside a
-  `#pragma section` region, a `.text` unit whose source defines no function,
+  explicit section attributes (`__declspec(section)`, `__attribute__((section))`
+  and names from `#pragma define_section` in `__declspec` lists), simple
+  macros for these attributes (not every one that stands for `__attribute__` or
+  wraps its list), and `#pragma section data_type` or `code_type`.
+  It also fails a statement with `=` inside a named `#pragma section` block,
+  outside plain function bodies and unless it starts with `extern` or `typedef`
+  (an object written without `=` is not seen). It also fails
+  a `.text` unit whose source defines no function,
   GCC register pins, `do { ... } while (0)` in a function body (common zero
   spellings; the rule is lexical, so `while ((int)0)` still passes), and
   `volatile` locals (also a volatile pointer, or through a typedef or macro;

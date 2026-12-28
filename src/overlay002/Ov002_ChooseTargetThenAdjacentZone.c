@@ -5,7 +5,7 @@
 extern void Ov002_QueueShowTargetZone(int player, int area);
 extern int Ov002_FitsZoneBesideFirstTarget(Ov002Effect *effect, int player, int slot);
 
-extern int Ov002_ChoosePlayerFieldTarget(Ov002Effect *self, Ov002Effect *arg1);
+extern int Ov002_ChoosePlayerFieldTarget(Ov002Effect *self, Ov002Effect *context);
 extern int Ov002_IsTargetPicked(void);
 
 /* Choose a monster on the field, then a zone beside it. */

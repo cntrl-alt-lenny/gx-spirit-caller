@@ -1,0 +1,1 @@
+char gGpiLoginProofSpaces[52] = "                                                ";

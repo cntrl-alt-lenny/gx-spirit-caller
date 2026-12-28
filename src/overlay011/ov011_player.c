@@ -41,8 +41,8 @@ void Ov011_EnterAreaAt(int area, int x, int y) {
 
 /* The Red Dorm, where the room of the player is, is the first place of the West. */
 void Ov011_PutPlayerAtRedDorm(void) {
-    int x = FX(gOv011_WestArea.entrances[0].x);
-    int y = FX(gOv011_WestArea.entrances[0].y);
+    int x = FX(gOv011_MapAreaTail.areas[0].entrances[0].x);
+    int y = FX(gOv011_MapAreaTail.areas[0].entrances[0].y);
 
     gOv011_MapScene.work.playerX = x;
     gOv011_MapScene.work.playerY = y;

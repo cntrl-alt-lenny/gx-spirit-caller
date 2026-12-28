@@ -1,3 +1,4 @@
+#include "game/scene2d.h"
 #include "game/background_load.h"
 #include "game/ov002_status.h"
 #include <nitro/gx_load.h>
@@ -5,11 +6,8 @@
 enum { MAIN_SPRITES = 4, LINK_WIFI = 2 };       /* MAIN_SPRITES is LAYER_OBJ of scene2d.h */
 
 typedef struct { const char *name; int offset; } Entry;
-/* The part of SharedState that is read here. duelType: 0 a single duel, 1 a match. */
-typedef struct { char pad0[0xb88]; int duelType, puzzle, unkb90; } DuelSettings;
 
 extern Entry gOv002_DuelStatusPictures[];
-extern DuelSettings gSharedState;
 extern char gOv002_DuelStatusSpriteSheetPath[];              /* path of a file with 0x100 bytes per picture */
 extern void *File_Load(const char *path, int alignment, int group);
 extern void Task_Invoke(void *block);
@@ -49,7 +47,7 @@ void Ov002_LoadDuelStatusSprites(Ov002StatusPanel *unused) {
         if (gSharedState.duelType == 2) {
             picture = 3;
         } else {
-            picture = gSharedState.unkb90;
+            picture = gSharedState.gameNumber;
         }
         GX_LoadOBJ((char *)GraphicsFile_GetSpriteTiles(file) + picture * 0x100, 0x3380, 0x100);
         Task_Invoke(file);

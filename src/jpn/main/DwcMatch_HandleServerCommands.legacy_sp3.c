@@ -1,10 +1,10 @@
+#include "../game/network_text.h"
+
 /* DwcMatch_HandleServerCommands: carry out the commands of other consoles that came through the
  * server list, while a match is being set up or friends may still join one. data is not moved on in
  * the loop, so of several commands in one packet the first would be carried out each time. */
 #include "../game/dwc_session.h"
 #include <runtime/string_compare.h>
-
-extern unsigned char gDwcMatchServerCommandMagic[];       /* "SBCM" */
 
 extern int Dwc_GetSessionState(void);
 extern int DwcMatch_HandleMatchCommand(int command, int profileId, int address, int port,
@@ -26,7 +26,7 @@ void DwcMatch_HandleServerCommands(unsigned char *data, int size, void *user) {
     }
     while (offset + sizeof(head) <= size) {
         func_02094688(data, &head, sizeof(head));
-        if (strncmp(head.magic, gDwcMatchServerCommandMagic, sizeof(head.magic)) != 0) {
+        if (strncmp(head.magic, (unsigned char *)gDwcMatchServerCommandMagic, sizeof(head.magic)) != 0) {
             return;
         }
         if (head.version != DWC_MATCH_VERSION) {

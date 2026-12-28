@@ -1,5 +1,43 @@
 #include "game/ov011_core.h"
 
+const MapAreaTail gOv011_MapAreaTail = {
+    {
+        {
+            3, { 3, 4, 5 },
+            { { 186, 225 }, { 364, 160 }, { 82, 370 } },
+            { { 186, 225 }, { 364, 160 }, { 82, 370 } },
+            { 17, 18, 22 },
+            { { 216, 228 }, { 355, 179 }, { 72, 385 } }
+        },
+        {
+            3, { 6, 7, 8 },
+            { { 426, 166 }, { 179, 219 }, { 298, 160 } },
+            { { 426, 166 }, { 179, 211 }, { 298, 160 } },
+            { 17, 18, 19 },
+            { { 427, 176 }, { 189, 231 }, { 296, 173 } }
+        },
+        {
+            3, { 9, 10, 11 },
+            { { 262, 54 }, { 104, 204 }, { 79, 328 } },
+            { { 266, 42 }, { 104, 196 }, { 75, 324 } },
+            { 17, 18, 34 },
+            { { 262, 71 }, { 104, 217 }, { 100, 326 } }
+        },
+        {
+            2, { 12, 13 },
+            { { 436, 346 }, { 120, 396 } },
+            { { 436, 346 }, { 124, 392 } },
+            { 17, 33 },
+            { { 446, 368 }, { 125, 405 } }
+        },
+    },
+    { 25, 15, 35, 50, 60 },
+    { 4, 7, 10, 4, 3 }
+};
+
+/* Area numbers begin at 1. The two base addresses are one byte before the text offsets. */
+#define AREA_TEXT(field, area) (*(&gOv011_MapAreaTail.field[area] - 1))
+
 /* Writes into the window what is chosen: the name of the place or the spot, or the description of
  * the area. */
 void Ov011_ShowChoiceText(void) {
@@ -9,12 +47,12 @@ void Ov011_ShowChoiceText(void) {
 
     switch (gOv011_MapScene.work.view) {
     case VIEW_AREA:
-        first = gOv011_SpotTexts[map->area];
+        first = AREA_TEXT(spotTexts, map->area);
         if (map->touchedPlace) {
             int place = Ov011_FindPlaceByColour(map->touchedPlace);
 
             Ov000_DrawText(GameText_Get(place
-                + (first + TEXT_PLACE_NAMES + gOv011_PlaceTexts[map->area])), 0);
+                + (first + TEXT_PLACE_NAMES + AREA_TEXT(placeTexts, map->area))), 0);
         } else if (map->spot == 0) {
             Ov000_DropRestOfText();
             Ov000_ClearText();

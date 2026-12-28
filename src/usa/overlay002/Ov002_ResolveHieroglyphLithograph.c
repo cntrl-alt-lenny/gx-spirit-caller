@@ -6,7 +6,7 @@
  *   bl helper; mov r0, #0; pop
  */
 
-extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
 int Ov002_ResolveHieroglyphLithograph(Ov002Effect *self) {
     Ov002_AddPlayerEffect(self->player, self->id, 5, 0);

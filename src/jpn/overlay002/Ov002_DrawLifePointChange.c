@@ -1,10 +1,11 @@
-#include "game/ov002_status.h"
+#include "../game/angle_tables.h"
+
+#include "../game/ov002_status.h"
 #include <nitro/g2.h>
 #include <nnsys/g2d.h>
 
 extern int gOv002_DuelInfo[];
 extern unsigned char gOv002_DuelSpriteOamManager[];
-extern short gSinCosTable[];
 extern int rand(void);
 extern void MTX_SetScale22_(int *matrix, int a, int b);
 

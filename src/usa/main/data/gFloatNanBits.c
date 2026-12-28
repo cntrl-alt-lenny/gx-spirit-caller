@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "../../game/float_constants.h"
 
-int gFloatNanBits = 0x7fffffff;
+FloatConstant gFloatNanBits = { 0x7fffffff };

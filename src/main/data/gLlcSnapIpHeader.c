@@ -1,3 +1,5 @@
+#include "game/data_strings.h"
+
 /* gLlcSnapIpHeader (12 bytes, 4-aligned): IEEE 802.2 LLC/SNAP encapsulation
  * header + EtherType(IPv4), used to wrap/unwrap IP frames over 802.11
  * (Nintendo DWC Wi-Fi link layer).

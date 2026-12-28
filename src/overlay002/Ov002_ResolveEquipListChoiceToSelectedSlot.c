@@ -12,7 +12,7 @@ extern void Ov002_OpenCardList(int player,int mode,int card,int filter);
 struct Ov002CardWord;
 extern struct Ov002CardWord *Ov002_GetChosenListCard(void);
 extern int Ov002_FindFreeSpellZone(int self);
-extern void Ov002_QueueEquipLink(int a, int b, int c);
+extern void Ov002_QueueEquipLink(int player, int packedSource, int packedTarget);
 extern void Ov002_QueueMoveCopyToSlot(int sourcePlayer,int area,int copy,int targetPlayer,int slot,
         int faceUp,int battlePosition);
 extern void Ov002_QueueShowTargetCopy(int player,int area,int copy);

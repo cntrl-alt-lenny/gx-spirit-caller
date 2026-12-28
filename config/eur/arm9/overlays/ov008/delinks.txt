@@ -4,6 +4,10 @@
     .data       start:0x021b2440 end:0x021b2780 kind:data align:32
     .bss        start:0x021b2780 end:0x021b2f40 kind:bss align:32
 
+src/overlay008/data/gOv008_InfoPointer.c:
+    complete
+    .data start:0x021b270c end:0x021b2710
+
 src/overlay008/Ov008_CountBits.c:
     complete
     .text start:0x021aa4a0 end:0x021aa50c
@@ -343,6 +347,14 @@ src/overlay008/gOv008_CursorColours.c:
     complete
     .rodata start:0x021b23b8 end:0x021b23c0
 
+src/overlay008/data/gOv008_ButtonFiles.c:
+    complete
+    .rodata start:0x021b23c0 end:0x021b23d0
+
+src/overlay008/data/gOv008_RarityFiles.c:
+    complete
+    .rodata start:0x021b23d0 end:0x021b23e0
+
 src/overlay008/gOv008_NextPageFrames.c:
     complete
     .rodata start:0x021b23e0 end:0x021b2430
@@ -350,6 +362,34 @@ src/overlay008/gOv008_NextPageFrames.c:
 src/overlay008/gOv008_PackShopSteps.c:
     complete
     .data start:0x021b2440 end:0x021b2450
+
+src/overlay008/data/ov008_packPaths.c:
+    complete
+    .data start:0x021b2450 end:0x021b2510
+
+src/overlay008/data/gOv008_PathBgUe.c:
+    complete
+    .data start:0x021b2510 end:0x021b2588
+
+src/overlay008/data/gOv008_PathPack01.c:
+    complete
+    .data start:0x021b2588 end:0x021b25c0
+
+src/overlay008/data/gOv008_PathObjNumUe.c:
+    complete
+    .data start:0x021b25c0 end:0x021b263c
+
+src/overlay008/data/gOv008_PathObjNumDp.c:
+    complete
+    .data start:0x021b263c end:0x021b2658
+
+src/overlay008/data/gOv008_PathTanka.c:
+    complete
+    .data start:0x021b2658 end:0x021b2698
+
+src/overlay008/data/gOv008_PathNoCard.c:
+    complete
+    .data start:0x021b2698 end:0x021b26c4
 
 src/overlay008/gOv008_PathSmallPack.c:
     complete
@@ -359,10 +399,17 @@ src/overlay008/gOv008_PathCardTexture.c:
     complete
     .data start:0x021b26dc end:0x021b26f0
 
+src/overlay008/data/gOv008_PathObjAnime.c:
+    complete
+    .data start:0x021b26f0 end:0x021b270c
+
 src/overlay008/gOv008_CompleteSignJapanese.c:
     complete
     .data start:0x021b2710 end:0x021b2714
 
+src/overlay008/data/gOv008_CompleteSign.c:
+    complete
+    .data start:0x021b2714 end:0x021b275c
 
 src/overlay008/gOv008_CardPicturePathFormat.c:
     complete

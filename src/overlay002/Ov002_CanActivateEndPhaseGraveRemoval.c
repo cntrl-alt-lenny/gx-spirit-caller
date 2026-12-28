@@ -3,7 +3,7 @@
  * count (indexed by self->b0) being nonzero; returns 1 whenever kind!=5
  * or both gates pass, 0 if either gate fails. */
 #include "ov002_core.h"
-extern int Ov002_CanRemoveFromGrave(int a, int b);
+extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
 extern char gOv002_Duel_GraveCount[];
 
 struct Ov002SelfBitKind {

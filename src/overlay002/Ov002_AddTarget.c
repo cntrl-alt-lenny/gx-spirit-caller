@@ -1,5 +1,7 @@
 #include "game/ov002_effect_steps.h"
 
+#define STORED_TARGETS 5
+
 extern void Ov002_StoreFieldTargetCopy(Ov002Effect *effect, unsigned int side, unsigned int slot);
 extern void Ov002_QueueShowTarget(int player, int area, int copy, int index);
 extern int Ov002_GetSlotCardId(int player, int slot);
@@ -10,11 +12,11 @@ void Ov002_AddTarget(Ov002Effect *effect, int player, int slot) {
     u32 count = effect->targetCount;
     int cardId;
 
-    if (count < 5) {
+    if (count < STORED_TARGETS) {
         Ov002_StoreFieldTargetCopy(effect, player, slot);
-    } else if (count == 5) {
-        /* targetBase, just behind targets: the original works out the address from the count. */
-        *(u16 *)((char *)effect + count * 2 + 8) = EFFECTS.nextExtraTarget;
+    } else if (count == STORED_TARGETS) {
+        /* The original indexes from the first target to the adjacent targetBase. */
+        *(u16 *)((char *)&effect->targets + count * sizeof(u16)) = EFFECTS.nextExtraTarget;
     }
     Ov002_QueueShowTarget(player, slot, COPY(SLOT(player, slot).card), effect->targetCount);
     effect->targetCount++;

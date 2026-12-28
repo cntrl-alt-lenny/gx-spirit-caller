@@ -6,6 +6,11 @@
 #include "game/card_files.h"
 #include "../game/ov018_core.h"
 
+/* One table {ncgr, nclr, nanr, ncer}[language][set] of paths, reached through a label for each
+ * column. */
+extern char *gOv018_SpriteFiles[][SPRITE_SETS][4], *gOv018_SpriteNclrFiles[][SPRITE_SETS][4],
+    *gOv018_SpriteNanrFiles[][SPRITE_SETS][4], *gOv018_SpriteNcerFiles[][SPRITE_SETS][4];
+
 /* Title.phase, in the order of the animation. The numbers are not in that order. */
 enum {
     PHASE_START = 1,
@@ -221,7 +226,7 @@ void Ov018_LoadSpriteGraphics(int set, int vram, int pictureOffset, int coloursO
     void *pictureFile;
     void *coloursFile;
 
-    pictureFile = SpriteFile_LoadPicture(&picture, gOv018_SpriteNcgrFiles[language][set][0]);
+    pictureFile = SpriteFile_LoadPicture(&picture, gOv018_SpriteFiles[language][set][0]);
     NNS_G2dLoadImage1DMapping(picture, pictureOffset, vram, gOv018_ImageProxy);
     Task_Invoke(pictureFile);
     coloursFile = SpriteFile_LoadPalette(&colours, gOv018_SpriteNclrFiles[language][set][0]);

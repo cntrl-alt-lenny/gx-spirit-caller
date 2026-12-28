@@ -3,7 +3,7 @@
 extern int Ov002_ChooseSummonTributes(void);
 extern void Ov002_ShowPrompt(int player, int text);
 extern int Ov002_IsTargetPicked(void);
-extern void Ov002_DiscardHandCardAsCost(int arg0, int arg1);
+extern void Ov002_DiscardHandCardAsCost(int player, int handIndex);
 extern int Ov002_FilterTheTrickyDiscard(int player, int area, int handIndex);
 extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
 extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);

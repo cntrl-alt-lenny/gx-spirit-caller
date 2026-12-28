@@ -2,8 +2,8 @@
 #include "../game/ov002_effects.h"
 
 extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot, int toggleFace,
-        int limit);
-extern void Ov002_AddPlayerEffect(int player, int effectId, int kind, int value);
+        int minFlipKind);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 
 /* Tries to change the position of every monster, and sets bit 21 of the flags,

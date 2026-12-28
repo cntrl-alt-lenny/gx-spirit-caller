@@ -1,24 +1,10 @@
-typedef struct {
-    char pad0[0x6c];
-    unsigned char kind;
-    char pad6d[7];
-    int destination;
-    char pad78[0x58];
-    unsigned short *buffer;
-    char padd4[4];
-    short value;
-    short duration;
-    short counter;
-    unsigned short b0 : 1;
-    unsigned short b1 : 1;
-    unsigned short b2 : 1;
-} Obj;
+#include "game/script_objects.h"
 
-extern void *Task_PostLocked(int size, int alignment, int group);
-extern void Task_InvokeLocked(void *block);
-extern int Script_UploadBackgroundPalette(Obj *object, void *colours, int offset, int size);
+extern int Script_UploadBackgroundPalette(ScriptBackground *background, void *colours, int offset,
+    int size);
 
-int Script_StepBackgroundPalette(Obj *o) {
+/* Repeat a pulse from the original colours towards white (positive) or black (negative) and back. */
+int Script_StepBackgroundPalette(ScriptBackground *background) {
     int destination, size;
     unsigned short *out;
     long i;
@@ -27,11 +13,11 @@ int Script_StepBackgroundPalette(Obj *o) {
     int count;
     int g, b;
     int bright, other;
-    int phase;
+    int step;
 
-    if (o->b2) {
-        destination = o->destination;
-        if (o->kind == 1) {
+    if (background->hasData) {
+        destination = background->data.paletteOffset;
+        if (background->data.colourMode == 1) {
             count = 0x100;
         } else {
             count = 0x10;
@@ -40,29 +26,29 @@ int Script_StepBackgroundPalette(Obj *o) {
         destination = 0;
         count = 0x100;
     }
-    size = count * 2;
+    size = count * sizeof(*out);
     out = Task_PostLocked(size, 4, 0);
     i = 0;
-    half = o->duration / 2;
-    phase = o->counter;
-    if (phase > half) {
-        phase = o->duration - phase;
+    half = background->fadeDuration / 2;
+    step = background->fadeStep;
+    if (step > half) {
+        step = background->fadeDuration - step;
     }
-    amount = o->value;
+    amount = background->fadeAmount;
     if (amount < 0) {
         amount = -amount;
     }
     scale = 0x10 - amount;
     if (count > 0) {
         bright = amount * 31;
-        other = half - phase;
+        other = half - step;
         do {
-            int color = o->buffer[i];
-            int r = color & 0x1f;
+            int colour = background->paletteBuffer[i];
+            int r = colour & 0x1f;
 
-            g = (color >> 5) & 0x1f;
-            b = (color >> 10) & 0x1f;
-            if (o->value >= 0) {
+            g = (colour >> 5) & 0x1f;
+            b = (colour >> 10) & 0x1f;
+            if (background->fadeAmount >= 0) {
                 rr = (r * scale + bright) / 16;
                 gg = (g * scale + bright) / 16;
                 bb = (b * scale + bright) / 16;
@@ -71,18 +57,18 @@ int Script_StepBackgroundPalette(Obj *o) {
                 gg = g * scale / 16;
                 bb = b * scale / 16;
             }
-            r = (rr * phase + r * other) / half;
-            b = (bb * phase + b * other) / half;
-            g = (gg * phase + g * other) / half;
+            r = (rr * step + r * other) / half;
+            b = (bb * step + b * other) / half;
+            g = (gg * step + g * other) / half;
             out[i] = (r & 31) | ((unsigned short)((b & 31) << 10) | ((g & 31) << 5));
             i++;
         } while (i < count);
     }
-    Script_UploadBackgroundPalette(o, out, destination, size);
+    Script_UploadBackgroundPalette(background, out, destination, size);
     Task_InvokeLocked(out);
-    o->counter++;
-    if (o->counter >= o->duration) {
-        o->counter = 0;
+    background->fadeStep++;
+    if (background->fadeStep >= background->fadeDuration) {
+        background->fadeStep = 0;
     }
     return 1;
 }

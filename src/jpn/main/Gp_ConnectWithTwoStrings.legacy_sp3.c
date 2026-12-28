@@ -1,3 +1,5 @@
+#include "../game/network_text.h"
+
 #include "../game/buddy_service.h"
 
 /* The empty answer of an idle connection; it only matches when cleared as words. */
@@ -6,7 +8,6 @@ typedef union {
     GpLoginReply reply;
 } IdleReply;
 extern char gGpNoCallbackError[];
-extern char gGpEmptyString[];
 int Gp_ConnectWithTwoStrings(GpConnection **connection, char *authToken, char *tokenPassword,
                              int firewall, int wait, GpLoginCallback callback, void *user) {
     GpConnection *c;

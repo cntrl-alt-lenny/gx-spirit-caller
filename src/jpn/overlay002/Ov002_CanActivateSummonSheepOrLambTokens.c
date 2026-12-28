@@ -1,7 +1,7 @@
 #include "../game/ov002_effect_steps.h"
 
 extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CanSpecialSummon(int player);
 extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 
 int Ov002_CanActivateSummonSheepOrLambTokens(Ov002Effect *effect) {

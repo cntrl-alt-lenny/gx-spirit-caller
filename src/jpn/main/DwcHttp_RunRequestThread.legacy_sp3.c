@@ -8,7 +8,7 @@
 #define DWC_HTTP_ROOT_CA_COUNT 11
 
 struct CpsSslPublicKey; /* game/cps.h */
-extern struct CpsSslPublicKey *gDwcHttpRootCertificates[]; /* the root certificates of https */
+extern struct CpsSslPublicKey *gDwcHttpRootKeys[]; /* public keys of the root authorities of https */
 extern int gOwnIpAddress;
 extern unsigned int DwcHttp_ClearErrorBit15(unsigned int errors, void *context, int certIndex);
 extern int DwcHttp_ParseHeaderLengths(DwcHttp *http);
@@ -61,7 +61,7 @@ void DwcHttp_RunRequestThread(DwcHttp *http) {
         ssl->filterErrors = DwcHttp_ClearErrorBit15;
         ssl->serverName = http->host;
         socket->ssl = ssl;
-        CPS_SetRootCa(gDwcHttpRootCertificates, DWC_HTTP_ROOT_CA_COUNT);
+        CPS_SetRootCa(gDwcHttpRootKeys, DWC_HTTP_ROOT_CA_COUNT);
         CPS_SetSsl(1);
     }
     Cps_SetSocketEndpoints(0, http->port, address);

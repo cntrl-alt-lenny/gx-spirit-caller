@@ -12,12 +12,12 @@ extern int Ov002_IsTrapMonster(int player, int slot);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_CountActiveMonstersWithFlag18Of(int player, int cardId);
 
-/* Whether the effect `card` may destroy the card in the slot. `check` also asks for Heart of Clear
- * Water, which protects the monster it is linked to. */
+/* For face-up monsters a nonzero check includes Heart of Clear Water. A Trap Monster
+ * gets that protection only for threat class zero or a class with bit 1 set. */
 int Ov002_CanEffectDestroySlot(Ov002Effect *card, int side, int slot, int check) {
     int id;
     int fromSpellOrTrap = 1;
-    int row, column;
+    int row;
     int fromBackRow = 0;
 
     if (card->slot >= FIRST_BACK_ROW && card->slot <= FIELD_SLOT) {
@@ -32,12 +32,11 @@ int Ov002_CanEffectDestroySlot(Ov002Effect *card, int side, int slot, int check)
         return 1;
     }
     row = PLAYER_OFFSET(side);
-    column = SLOT_OFFSET(slot);
-    if (*(u16 *)(gOv002_Duel_SlotActive + row + column) != 0) {
+    if (ACTIVE(row, slot) != 0) {
         id = Ov002_GetSlotCardId(side, slot);
         switch (id) {
         case FUSION_SWORD_MURASAME_BLADE:
-            if (!((*(u32 *)(gOv002_Duel_SlotFlags + row + column) >> 6) & 1)) {
+            if (!((FLAGS(row, slot) >> 6) & 1)) {
                 if (slot >= FIRST_BACK_ROW) {
                     if (Ov002_GetEquippedSlot(side, slot) != NO_LINK) {
                         return 0;
@@ -46,7 +45,7 @@ int Ov002_CanEffectDestroySlot(Ov002Effect *card, int side, int slot, int check)
             }
             break;
         case EXODIA_NECROSS:
-            if (!((*(u32 *)(gOv002_Duel_SlotFlags + row + column) >> 6) & 1)) {
+            if (!((FLAGS(row, slot) >> 6) & 1)) {
                 if (slot <= LAST_MONSTER_SLOT && fromSpellOrTrap != 0) {
                     return 0;
                 }

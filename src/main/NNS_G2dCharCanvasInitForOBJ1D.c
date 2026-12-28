@@ -1,3 +1,5 @@
+#include "game/display_tables.h"
+
 /* NNS_G2dCharCanvasInitForOBJ1D: looks up two bytes in gObjMaxSizeShifts, by the logarithms of height and width (3 at
  * most), and calls InitCharCanvas with them in one word.
  *
@@ -7,7 +9,6 @@
 
 extern void InitCharCanvas(TileSurface *dst, void *pixels, int width, int height, int bpp,
         CanvasDraw draw, CanvasFill clear, CanvasClearArea clearArea, int layout);
-extern unsigned char gObjMaxSizeShifts[4][4][2];
 extern void DrawGlyph1D(TileSurface *img, G2dFont *font, int x, int y, int n, Glyph *src);
 extern void ClearContinuous(TileSurface *img, unsigned int v);
 extern void ClearArea1D(TileSurface *s, unsigned int color, int x, int y, int w, int h);

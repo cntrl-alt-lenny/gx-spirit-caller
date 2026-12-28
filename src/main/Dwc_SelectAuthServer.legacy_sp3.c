@@ -1,19 +1,17 @@
-extern void DwcAuth_SetServerUrl(void *p);
+#include "game/network_text.h"
 
-extern int data_020ff890;
-extern int gDwcAuthDevServerUrl;
-extern int gDwcReleaseServerUrl;
+extern void DwcAuth_SetServerUrl(void *p);
 
 void Dwc_SelectAuthServer(int sel) {
     switch (sel) {
     case 0:
-        DwcAuth_SetServerUrl(&data_020ff890);
+        DwcAuth_SetServerUrl(data_020ff890);
         break;
     case 1:
-        DwcAuth_SetServerUrl(&gDwcAuthDevServerUrl);
+        DwcAuth_SetServerUrl(gDwcAuthDevServerUrl);
         break;
     case 2:
-        DwcAuth_SetServerUrl(&gDwcReleaseServerUrl);
+        DwcAuth_SetServerUrl(gDwcReleaseServerUrl);
         break;
     }
 }

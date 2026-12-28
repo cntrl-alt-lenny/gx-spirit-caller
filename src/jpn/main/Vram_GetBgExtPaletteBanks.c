@@ -1,7 +1,5 @@
-/* Vram_GetBgExtPaletteBanks: read u16 at gVramBankState+0xe. */
-
-extern char gVramBankState[];
+#include "../game/vram_banks.h"
 
 unsigned int Vram_GetBgExtPaletteBanks(void) {
-    return *(unsigned short *)(gVramBankState + 0xe);
+    return gVramBankState[VRAM_USE_BG_EXT_PLTT];
 }

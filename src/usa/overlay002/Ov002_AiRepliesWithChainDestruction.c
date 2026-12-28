@@ -2,7 +2,7 @@
 #include "../game/ov002_ai.h"
 
 extern int Ov002_CanTargetSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_GetSlotAttack(int player, int slot);
 extern int Ov002_CountInDeck(int player, int cardId);
 
 int Ov002_AiRepliesWithChainDestruction(Ov002Effect *effect) {

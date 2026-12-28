@@ -1,3 +1,5 @@
+#include "game/file_names.h"
+
 /* gCardIconFileNames: the names of the kinds of Spell and Trap Cards, for file names
  * (CardText_LoadIconPicture). */
 extern char gCardIconFileNameQuick[];    /* "quick" */

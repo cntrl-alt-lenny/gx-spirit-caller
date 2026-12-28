@@ -4,7 +4,8 @@ enum { TYPE_ZOMBIE = 2 };
 
 extern int Ov002_GetSlotCounterBelowLimit(int player, int slot);
 extern int Ov002_GetSlotType(int player, int slot);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
+        int kindAndParameter,
         unsigned short value);
 extern void Ov002_QueueIncrementOrResetSlotCounter(int player, int slot, int increment);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);

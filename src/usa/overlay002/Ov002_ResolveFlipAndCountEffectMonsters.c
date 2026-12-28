@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 
-extern void Ov002_FlipCardByEffect(const Ov002Effect *effect, int arg1, int arg2, int arg3);
+extern void Ov002_FlipCardByEffect(const Ov002Effect *effect, int player, int slot, int checkFlip);
 extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
 extern void Ov002_QueueGainLifePoints(int side, int amount);
 extern int Ov002_IsEffectMonsterInSlot(int player, int slot);

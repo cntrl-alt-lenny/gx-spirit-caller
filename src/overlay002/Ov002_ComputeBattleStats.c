@@ -34,7 +34,7 @@ extern int Ov002_CountEffectiveSlotLinksById(int player, int slot, int sourceId)
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 extern int Ov002_SumSlotEffectValues(int player, int slot, int effectId);
-extern int Ov002_CountCounters1A90(int a, int b);
+extern int Ov002_CountCounters1A90(int player, int slot);
 extern int Ov002_GetSlotCardIdBeforeAliases(int player, int slot);
 extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
@@ -44,7 +44,7 @@ extern int Ov002_CountMonsters(int player);
 extern int Ov002_GetSpellImmunityMask(int player, int slot);
 extern int Ov002_CountEnabledMonsters1A90(void);
 extern int Ov002_CountInHandByType(int player, int type);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *ctx);
+extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
 extern int Ov002_GetBattleStatModifier(int cardId, int attacking);
 
@@ -87,7 +87,7 @@ void Ov002_ComputeBattleStats(int apply, int cached) {
         out->atk = 0;
         out->def = 0;
         out->type = currentStats->kind;
-        out->level = currentStats->unk10; /* ComputeCardStats stores GetSlotLevel here. */
+        out->level = currentStats->level;
         out->destroy = 0;
         out->unk30 = 0;
         out->unk34 = 0;

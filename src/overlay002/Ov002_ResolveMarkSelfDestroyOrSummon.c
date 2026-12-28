@@ -3,11 +3,12 @@
 
 extern int Ov002_ResolveApplySelfSlotEffect(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 extern int Ov002_TryDestroyFirstTarget(Ov002Effect *effect);
-extern int Ov002_CountFreeMonsterZones(int arg0);
-extern int Ov002_FindFreeMonsterZone(int arg0);
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CountFreeMonsterZones(int player);
+extern int Ov002_FindFreeMonsterZone(int player);
+extern int Ov002_CanSpecialSummon(int player);
 extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
+        int sourceAndFlags);
 
 /* targets[2] is the step: 1 marks this card, 2 destroys the target, 3 Special Summons card
  * 0x19ed and links it to this card. EFFECTS.targetIndex keeps the new card's zone. */
@@ -45,7 +46,8 @@ int Ov002_ResolveMarkSelfDestroyOrSummon(Ov002Effect *effect, Ov002Effect *previ
                 card.id = 0x19ed;
                 card.player = effect->player;
                 EFFECTS.targetIndex = Ov002_FindFreeMonsterZone(effect->player);
-                Ov002_StartSpecialSummonAskPosition(effect->player, &card, 1, (effect->id << 16) | 1);
+                Ov002_StartSpecialSummonAskPosition(effect->player, &card, 1, (effect->id << 16) |
+                        1);
                 return 0x7f;
             }
         }

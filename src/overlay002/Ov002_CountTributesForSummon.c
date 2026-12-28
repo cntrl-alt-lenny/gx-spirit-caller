@@ -7,7 +7,7 @@ extern unsigned int Card_GetAttribute(int id);
 extern int Ov002_GetSlotLinkKind(int player, int slot, int sourcePlayer, int sourceSlot);
 extern int Ov002_CanTributeForSummon(int player, int slotPlayer, int slot);
 extern int Ov002_CountsAsTwoTributes(int summoner, int id, int player, int slot);
-extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_GetSlotAttack(int player, int slot);
 extern int Ov002_SlotHasAttribute(int a, int b, int bit);
 
 /* How many tributes the monsters on the field offer player for summoning cardId. For 0x164a to

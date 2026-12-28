@@ -2,7 +2,7 @@
 
 enum { STRIKE_NINJA_USED = 0x16b8 };    /* effect key, next to the id of the card itself */
 
-extern void Ov002_AddPlayerEffect(int player, int effectId, int kindAndParameter, int value);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern int Ov002_StartMarkOncePerTurn(Ov002Effect *effect, Ov002Effect *previous);
 extern int Ov002_StartRemoveChosenGraveCards(Ov002Effect *effect, Ov002Effect *previous);
 

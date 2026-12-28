@@ -7,6 +7,6 @@
 
 extern int Ov002_CanSpecialSummonExceptSource(int player, int sourceId);
 
-int Ov002_CanSpecialSummon(int a) {
-    return Ov002_CanSpecialSummonExceptSource(a, 0x0);
+int Ov002_CanSpecialSummon(int player) {
+    return Ov002_CanSpecialSummonExceptSource(player, 0x0);
 }

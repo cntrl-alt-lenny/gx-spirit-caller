@@ -1,6 +1,6 @@
 /* gOv002_NoPositionRuleSerials (40 bytes, 4-aligned): retyped from opaque bytes to
  * const int[5][2] as part of cm-data-inference-8. Sole consumer
- * Ov002_RecheckBattlePositions.s bulk-copies all 40 bytes to a stack buffer, then
+ * Ov002_RecheckBattlePositions bulk-copies all 40 bytes to a stack buffer, then
  * indexes it with two independent loop-bound-proven runtime variables
  * (`cmp r8,#0x2` outer / `cmp r9,#0x4` inner, stride 4/8 bytes) in a
  * `if (candidate > current) current = candidate;` running-maximum pattern

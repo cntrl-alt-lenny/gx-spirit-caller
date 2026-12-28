@@ -1,10 +1,7 @@
 #include "../game/dwc_session.h"
 
 void DwcFriends_NotifyFriendChange(int index) {
-    struct {
-        char unk000[0x108];
-        char location[0x108];
-    } local;
+    GpBuddyStatus local; /* Only location is filled and passed to the callback. */
 
     if (gDwcFriends->buddyCallback != 0 && gDwcFriends->state != DWC_FRIENDS_UPDATING) {
         gDwcFriends->buddyCallback(index, gDwcFriends->buddyArg);

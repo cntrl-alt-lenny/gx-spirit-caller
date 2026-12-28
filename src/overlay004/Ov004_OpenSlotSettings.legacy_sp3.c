@@ -1,6 +1,5 @@
 #include "ov004_wifi.h"
 
-extern const signed char gOv004_ManualSetupDigitPlaces[];
 extern const u8 gOv004_SlotSettingsFrameCells[][3];
 extern u8 gOv004_SlotSettingsOrigin;
 
@@ -18,7 +17,7 @@ void Ov004_OpenSlotSettings(void) {
     Ov004_ResetSlotSettingsCursor();
     Ov004_LoadSlotSettings();
     if (gOv004_SlotSettingsOrigin == 0) {
-        Ov004_OpenTopMessage(MSG_MANUAL_SETUP, gOv004_ManualSetupDigitPlaces[Ov004_GetLanguage()],
+        Ov004_OpenTopMessage(MSG_MANUAL_SETUP, gOv004_ManualSetupDigitPlaces.values[Ov004_GetLanguage()],
                              settings->slot + 1);
     } else {
         Ov004_OpenTopMessage(MSG_EDIT_SETTINGS, -1, 0);

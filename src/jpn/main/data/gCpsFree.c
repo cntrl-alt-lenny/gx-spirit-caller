@@ -1,3 +1,3 @@
-typedef void (*fn_02074720_t)(void *q);
+#include "../../game/socket_callbacks.h"
 
 fn_02074720_t gCpsFree;

@@ -5,7 +5,7 @@ struct State { char pad[0x5a8]; int mode; };
 extern struct State gOv002_Chain;
 
 extern u16 Ov002_GetTargetSlot(Ov002Effect *effect, int index);
-extern int Ov002_IsTargetStillThere(Ov002Effect *self, int idx, int *out);
+extern int Ov002_IsTargetStillThere(Ov002Effect *effect, int index, int *location);
 extern void Ov002_QueueFlipCardDisplay(int player, int slot, int faceUp);
 extern void Ov002_QueueSendCardId(int player, int cardId);
 extern void Ov002_QueueWait(int threshold);

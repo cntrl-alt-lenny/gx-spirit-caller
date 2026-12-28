@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 
-extern void Ov002_AddPlayerEffect(int player, int effectId, int kind, int value);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern int Ov002_ResolveSummonNamedListChoice(Ov002Effect *effect, Ov002Effect *previous);
 
 int Ov002_ResolveMarkPlayerAndSummonFromList(Ov002Effect *effect, Ov002Effect *previous) {

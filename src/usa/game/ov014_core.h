@@ -138,7 +138,7 @@ extern char gOv014_PathCursor01[], gOv014_PathCursor02[], gOv014_PathCursor03[];
 extern char gOv014_PathHairNcer[], gOv014_PathHairNanr[], gOv014_PathHairNcgr[],
     gOv014_PathHairNclr[];
 extern char gOv014_PathFaceNcer[], gOv014_PathFaceNanr[], gOv014_PathFaceNcgr[];
-extern u8 gOv014_PathFaceNclr[12];  /* only the start; the rest follows it */
+extern char gOv014_PathFaceNclr[32];
 extern char gOv014_PathWearNcer[], gOv014_PathWearNanr[], gOv014_PathWearNcgr[],
     gOv014_PathWearNclr[];
 extern char gOv014_PathDiskNcer[], gOv014_PathDiskNanr[], gOv014_PathDiskNcgr[],

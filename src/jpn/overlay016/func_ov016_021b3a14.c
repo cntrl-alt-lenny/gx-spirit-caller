@@ -1,11 +1,11 @@
 #include "../game/ov016_core.h"
 
-extern const SpriteFiles data_ov016_021b8ca8;
-extern char data_ov016_021b90bc[];
-extern char data_ov016_021b90d8[];
-extern char data_ov016_021b90f8[];
-extern char data_ov016_021b911c[];
-extern char data_ov016_021b9138[];
+extern const SpriteFiles gOv016_FcUeFiles;
+extern char gOv016_PathBgMycode[];
+extern char gOv016_PathBgNewcode[];
+extern char gOv016_PathBgButtonframe[];
+extern char gOv016_PathCursor[];
+extern char gOv016_PathCursorSita[];
 
 /* The texts of the upper screen, in tiles. */
 #define SCREEN_TITLE_TILE 2         /* of BG0 */
@@ -36,7 +36,7 @@ int Ov016_OpenCodeInput(CodeInput *input) {
     REG_BG2CNT = (REG_BG2CNT & BGCNT_KEEP) | BG_WIDTH_512 | BG_256_COLOURS | BG_TILES(1)
         | BG_MAP(3);
     GraphicsLoad_Init(&load);
-    load.file = File_Load(data_ov016_021b90bc, 4, 0);
+    load.file = File_Load(gOv016_PathBgMycode, 4, 0);
     load.layer = LAYER_BG2;
     load.left = 0;
     load.right = 32;
@@ -51,7 +51,7 @@ int Ov016_OpenCodeInput(CodeInput *input) {
     GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
     GraphicsLoad_Init(&load);
-    load.file = File_Load(data_ov016_021b90d8, 4, 0);
+    load.file = File_Load(gOv016_PathBgNewcode, 4, 0);
     load.layer = LAYER_BG2;
     load.tileOffset = 0x4580;
     load.useExtendedPalette = 1;
@@ -112,26 +112,26 @@ int Ov016_OpenCodeInput(CodeInput *input) {
 
     REG_DB_BG2CNT = (REG_DB_BG2CNT & BGCNT_KEEP) | BG_TILES(1) | BG_MAP(5);
     GraphicsLoad_Init(&load);
-    load.file = File_Load(data_ov016_021b90f8, 4, 0);
+    load.file = File_Load(gOv016_PathBgButtonframe, 4, 0);
     load.layer = LAYER_DB_BG2;
     load.tileOffset = 0x5700;
     load.paletteOffset = PALETTE_SIZE;
     GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
 
-    files = data_ov016_021b8ca8;
+    files = gOv016_FcUeFiles;
     Sprite_DoNothing();
     SpriteSet_Load(&input->animationBank, &input->cellBank, input->sprites, 0, 0, ENGINE_MAIN,
         &files, 1, EXTENDED_PALETTE_SIZE, input->files);
     GraphicsLoad_Init(&load);
-    load.file = File_Load(data_ov016_021b911c, 4, 0);
+    load.file = File_Load(gOv016_PathCursor, 4, 0);
     load.layer = LAYER_OBJ;
     load.tileOffset = 0x4000;
     load.paletteOffset = 0;
     GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
     GraphicsLoad_Init(&load);
-    load.file = File_Load(data_ov016_021b9138, 4, 0);
+    load.file = File_Load(gOv016_PathCursorSita, 4, 0);
     load.tileOffset = 0x15400;
     load.layer = LAYER_DB_OBJ;
     load.useExtendedPalette = 0;

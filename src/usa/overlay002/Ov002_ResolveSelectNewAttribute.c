@@ -1,8 +1,8 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_GetSlotAttribute(int a, int b);
+extern int Ov002_GetSlotAttribute(int player, int slot);
 extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
-extern void Ov002_RequestAttribute(int player, int effectId, int low, int high);
+extern void Ov002_RequestAttribute(int player, int effectId, int count, int allowedAttributes);
 
 /* The player picks a new attribute for this monster; it is kept in the slot's counter. */
 int Ov002_ResolveSelectNewAttribute(Ov002Effect *effect) {

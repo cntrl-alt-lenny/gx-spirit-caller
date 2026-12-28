@@ -1,11 +1,11 @@
+#include "../game/sound_mutexes.h"
+
 #include <nitro/os_sync.h>
 #include <nitro/os_thread.h>
 
 #include "../game/sound_state.h"
 
-typedef struct { SoundRamp ramp; short volume; short pad; } CategoryVolume;
-extern CategoryVolume gSoundCategoryVolumes[3];
-extern OSMutex gSoundLoaderMutex, gSoundStreamMutex, data_0219b274, data_0219b2bc;
+extern OSMutex data_0219b274, data_0219b2bc;
 extern void Sound_SetFaderValue(SoundRamp *ramp, int value);
 extern void func_0203875c(void);
 extern void Sound_SetRandomSeed(int arg);
@@ -25,7 +25,7 @@ void Sound_ResetState(void) {
     category = gSoundCategoryVolumes;
     for (i = 0; i < 3; i++, category++) {
         Sound_SetFaderValue(&category->ramp, 127);
-        gSoundCategoryVolumes[i].volume = 127;
+        gSoundCategoryVolumes[i].scale = 127;
     }
     entry = gSoundEntries;
     for (i = 0; i < SOUND_ENTRIES; i++, entry++) {

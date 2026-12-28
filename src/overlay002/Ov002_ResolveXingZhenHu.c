@@ -2,7 +2,7 @@
 
 extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
-        u16 kind, u16 value);
+        u16 kindAndParameter, u16 value);
 
 /* Tries to link this card to each target that is still there and still fits (face down). */
 int Ov002_ResolveXingZhenHu(Ov002Effect *effect) {
@@ -13,7 +13,7 @@ int Ov002_ResolveXingZhenHu(Ov002Effect *effect) {
     if (effect->copy != COPY(slots[effect->slot].card)) {
         return 0;
     }
-    for (i = 0; i < effect->unk7; i++) {
+    for (i = 0; i < effect->choiceCount; i++) {
         if (Ov002_IsTargetStillThere(effect, i, &target) != 0) {
             int player = target & 0xff;
             int slot = ((u16)target >> 8) & 0xff;

@@ -1,3 +1,5 @@
+#include "game/network_text.h"
+
 #include <nitro/os_format.h>
 
 #include "game/dwc_match.h"
@@ -7,7 +9,6 @@ extern void GsBrowser_ClearServers(struct GsBrowser *browser);
 extern int GsBrowser_RequestServerListWithFlag80(struct GsBrowser *browser, int async,
                                                  int disconnectOnComplete, unsigned char *keys,
                                                  int numKeys, const char *filter, int maxServers);
-extern char gDwcMatchPidKey[]; /* "dwc_pid" */
 extern char gDwcMatchFilterFormat[]; /* "%s and (%s)" */
 extern char gDwcMatchPidFilterFormat[]; /* "%s = %u" */
 extern DwcMatchKey gDwcMatchKeys[];

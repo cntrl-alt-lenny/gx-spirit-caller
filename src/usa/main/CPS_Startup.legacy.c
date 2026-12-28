@@ -1,3 +1,5 @@
+#include "../game/socket_callbacks.h"
+
 #include <nitro/os_time.h>
 
 typedef unsigned int u32;
@@ -28,7 +30,6 @@ typedef struct {
 
 extern Random gCpsRandom;
 extern void *(*gCpsAlloc)(u32);
-extern Callback gCpsFree;
 extern void (*gCpsNotify)(void);
 extern int (*gCpsLinkIsOnFunc)(void);
 extern int gCpsStartMode, gDhcpRequestedIpAddress, gCpsPollSleepTime;

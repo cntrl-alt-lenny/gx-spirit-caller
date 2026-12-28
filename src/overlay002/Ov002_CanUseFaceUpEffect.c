@@ -6,11 +6,11 @@ enum { PLAYER_STARTED = 3, UNION_LINK = 11 };
 
 extern int Card_IsMonster(int id);
 extern int Card_IsUnion(int id);
-extern int Card_IsUsableByEitherPlayer(int x);
+extern int Card_IsUsableByEitherPlayer(int cardId);
 extern int Ov002_GetEquippedSlot(int player, int slot);
 extern int Ov002_HasPlayerStartedEffect(u16 id);
 extern int Ov002_IsActivationTimingAllowed(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_CheckEffectActivation(Ov002Effect *self, Ov002Effect *other);
+extern int Ov002_CheckEffectActivation(Ov002Effect *effect, Ov002Effect *other);
 
 /* Can the acting player start the effect of this face-up card? A monster in the back row must be a
  * Union in use as equipment. Pending events are tried one by one until one passes. The
@@ -21,7 +21,7 @@ int Ov002_CanUseFaceUpEffect(Ov002Effect *effect, Ov002Effect *previous) {
     int actingPlayer = effect->player ^ effect->swapPlayer;
 
     if (actingPlayer == DUEL_INFO.localPlayer) {
-        DUEL.unk1d80 = 4;
+        DUEL.actionBlockReason = 4;
     }
     if (effect->id == 0) {
         return 0;

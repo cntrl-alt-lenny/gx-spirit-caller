@@ -1,42 +1,31 @@
-#include "game/ov002_duel.h"
-struct Ov002CardWord;
-typedef unsigned short u16;
-typedef struct {
-    u16 f0;
-    u16 side : 1;
-    u16 pad2 : 5;
-    u16 kind : 6;
-    u16 pad2b : 4;
-    u16 pad4 : 6;
-    u16 id : 9;
-    u16 pad4b : 1;
-} Obj;
-typedef struct {
-    u16 w0;
-    u16 bit0 : 1;
-    u16 pad1 : 13;
-    u16 bit14 : 1;
-    u16 pad15 : 1;
-} S021ff3bc;
-extern int data_ov002_022d016c[];
+#include "game/ov002_summon.h"
+#include "game/ov002_turn.h"
+#include "game/ov002_chain.h"
+
 extern int Ov002_FindInGrave(int player, int copy);
 extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
-extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
-struct Ov002Effect;
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(struct Ov002Effect *effect, struct Ov002Effect *unusedContext);
-extern void Ov002_StartSpecialSummon(int player, struct Ov002CardWord *card, int faceUp, int position, unsigned int sourceAndFlags);
-int Ov002_ResolveRevivalJam(Obj *self, struct Ov002Effect *arg1) {
-    int idx;
-    if (self->kind != 2) {
-        unsigned char flag = (data_ov002_022d016c[0x33b] == self->side) + 1;
-        Ov002_AddPlayerEffect(self->side, self->f0, (u16)((flag << 4) | 1), self->id);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
+
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect,
+        Ov002Effect *unusedContext);
+extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp,
+        int position, u32 sourceAndFlags);
+
+int Ov002_ResolveRevivalJam(Ov002Effect *self, Ov002Effect *previous) {
+    int graveIndex;
+    if (self->event != EVENT_STANDBY) {
+        unsigned char countdown = (DUEL.turnPlayer == self->player) + 1;
+        Ov002_AddPlayerEffect(self->player, self->id, (u16)((countdown << 4) | 1), self->copy);
         return 0;
     }
-    if (Ov002_CanActivateSpecialSummonWithFreeZone((struct Ov002Effect *)self, arg1) == 0) return 0;
-    idx = Ov002_FindInGrave(self->side, self->id);
-    if (idx >= 0) {
-        if (Ov002_CanSpecialSummonFromGrave(self->side, self->side, idx) != 0) {
-            Ov002_StartSpecialSummon(self->side, &gOv002_Duel.players[self->side & 1].grave[idx], 1, 1, self->f0 << 16);
+    if (Ov002_CanActivateSpecialSummonWithFreeZone(self, previous) == 0) {
+        return 0;
+    }
+    graveIndex = Ov002_FindInGrave(self->player, self->copy);
+    if (graveIndex >= 0) {
+        if (Ov002_CanSpecialSummonFromGrave(self->player, self->player, graveIndex) != 0) {
+            Ov002_StartSpecialSummon(self->player, &gOv002_Duel.players[self->player &
+                    1].grave[graveIndex], 1, SUMMON_DEFENCE, self->id << 16);
         }
     }
     return 0;

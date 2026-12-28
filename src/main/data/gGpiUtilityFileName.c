@@ -1,3 +1,5 @@
+#include "game/network_text.h"
+
 /* gGpiUtilityFileName (16 bytes, 4-aligned): string constant.
  * "gpiUtility.c" (12 chars + NUL, zero-padded to 16 bytes (automatic from
  * array size > literal length)).

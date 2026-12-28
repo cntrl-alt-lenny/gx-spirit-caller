@@ -1,3 +1,5 @@
+#include "game/character_tables.h"
+
 /* Character class masks for the first 128 characters, also found in gWideCharClasses. */
 
 const unsigned short gCharClasses[128] = {

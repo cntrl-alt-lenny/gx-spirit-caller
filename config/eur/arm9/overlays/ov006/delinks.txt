@@ -1849,6 +1849,10 @@ src/overlay006/gOv006_PointsSections.c:
     complete
     .rodata start:0x021cb3d4 end:0x021cb444
 
+src/overlay006/data/gOv006_LetterSections.c:
+    complete
+    .rodata start:0x021cb444 end:0x021cb4f8
+
 src/overlay006/gOv006_AsciiSections.c:
     complete
     .rodata start:0x021cb4f8 end:0x021cb5f4
@@ -2090,6 +2094,22 @@ src/overlay006/gOv006_LetterTables.c:
     complete
     .data start:0x021cbbc8 end:0x021cbbd8
 
+src/overlay006/data/gOv006_WideDigits.c:
+    complete
+    .data start:0x021cbbd8 end:0x021cbeb8
+
+src/overlay006/data/ov006_cardPaths.c:
+    complete
+    .data start:0x021cbeb8 end:0x021cbf10
+
+src/overlay006/data/gOv006_PathGenres.c:
+    complete
+    .data start:0x021cbf10 end:0x021cbf24
+
+src/overlay006/data/gOv006_NumberFormat.c:
+    complete
+    .data start:0x021cbf24 end:0x021cc034
+
 src/overlay006/gOv006_CopyMarksDeckEdit.c:
     complete
     .data start:0x021cc03c end:0x021cc050
@@ -2230,6 +2250,14 @@ src/overlay006/gOv006_ButtonsCardList.c:
     complete
     .data start:0x021cda88 end:0x021cdd08
 
+src/overlay006/data/gOv006_IconPermanent.c:
+    complete
+    .data start:0x021cdd08 end:0x021cdd28
+
+src/overlay006/data/gOv006_FormatTwoTexts.c:
+    complete
+    .data start:0x021cdd28 end:0x021cdddc
+
 src/overlay006/gOv006_RecipeMenuTexts.c:
     complete
     .data start:0x021cdddc end:0x021cddec
@@ -2262,6 +2290,14 @@ src/overlay006/gOv006_RecipeMenuButtons.c:
     complete
     .data start:0x021cdf88 end:0x021ce068
 
+src/overlay006/data/gOv006_PathRecipeCard.c:
+    complete
+    .data start:0x021ce068 end:0x021ce07c
+
+src/overlay006/data/gOv006_FormatRecipeSource.c:
+    complete
+    .data start:0x021ce07c end:0x021ce084
+
 src/overlay006/gOv006_PackPageTouchAreas.c:
     complete
     .data start:0x021ce084 end:0x021ce0a8
@@ -2270,13 +2306,29 @@ src/overlay006/gOv006_PackPageButtons.c:
     complete
     .data start:0x021ce0a8 end:0x021ce16c
 
+src/overlay006/data/gOv006_PathPackBackground.c:
+    complete
+    .data start:0x021ce16c end:0x021ce188
+
+src/overlay006/data/gOv006_PathCardPicture.c:
+    complete
+    .data start:0x021ce188 end:0x021ce1c8
+
 src/overlay006/gOv006_StarText.c:
     complete
     .data start:0x021ce1c8 end:0x021ce1cc
 
+src/overlay006/data/gOv006_ExclamationText.c:
+    complete
+    .data start:0x021ce1cc end:0x021ce1e8
+
 src/overlay006/gOv006_CardMenuItems.c:
     complete
     .data start:0x021ce1e8 end:0x021ce228
+
+src/overlay006/data/gOv006_MarkTexts.c:
+    complete
+    .data start:0x021ce228 end:0x021ce274
 
 src/overlay006/gOv006_MarkIcons.c:
     complete
@@ -2290,9 +2342,17 @@ src/overlay006/gOv006_LimitIcons.c:
     complete
     .data start:0x021ce2ac end:0x021ce2bc
 
+src/overlay006/data/gOv006_RelatedCardItems.c:
+    complete
+    .data start:0x021ce2bc end:0x021ce4a4
+
 src/overlay006/gOv006_PointsJumpNumbers.c:
     complete
     .data start:0x021ce4a4 end:0x021ce4e0
+
+src/overlay006/data/gOv006_GenreTexts.c:
+    complete
+    .data start:0x021ce4e0 end:0x021ce56c
 
 src/overlay006/gOv006_TypeIcons.c:
     complete
@@ -2318,6 +2378,10 @@ src/overlay006/gOv006_LevelJumpSections.c:
     complete
     .data start:0x021ceb04 end:0x021ceb10
 
+src/overlay006/data/gOv006_LetterJumpAscii.c:
+    complete
+    .data start:0x021ceb10 end:0x021ceb2c
+
 src/overlay006/gOv006_PointsJumpSections.c:
     complete
     .data start:0x021ceb2c end:0x021ceb4c
@@ -2325,6 +2389,14 @@ src/overlay006/gOv006_PointsJumpSections.c:
 src/overlay006/gOv006_LetterJumpKana.c:
     complete
     .data start:0x021ceb4c end:0x021cebb4
+
+src/overlay006/data/gOv006_PathPopupColours.c:
+    complete
+    .data start:0x021cebb4 end:0x021cebfc
+
+src/overlay006/data/gOv006_FormatText.c:
+    complete
+    .data start:0x021cebfc end:0x021cec00
 
 src/overlay006/gOv006_NewLineText.c:
     complete
@@ -2334,9 +2406,21 @@ src/overlay006/gOv006_Dialogs.c:
     complete
     .data start:0x021cec04 end:0x021cf094
 
+src/overlay006/data/gOv006_PathDialog.c:
+    complete
+    .data start:0x021cf094 end:0x021cf0b0
+
+src/overlay006/data/gOv006_PathGlyphsFrame.c:
+    complete
+    .data start:0x021cf0b0 end:0x021cf0c4
+
 src/overlay006/gOv006_GlyphPaths.c:
     complete
     .data start:0x021cf0c4 end:0x021cf0d8
+
+src/overlay006/data/gOv006_PathGlyphsLarge.c:
+    complete
+    .data start:0x021cf0d8 end:0x021cf140
 
 src/overlay006/bss/data_ov006_bss.s:
     complete

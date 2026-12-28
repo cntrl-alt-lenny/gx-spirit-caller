@@ -3,7 +3,7 @@
 extern int Ov002_GetSpecialSummonTributeCount(int cardId);
 extern int Ov002_MatchesSpecialSummonTribute(int player, int area, int index);
 extern int Ov002_IsZoneUsable(int player, int slot);
-extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CountFreeMonsterZones(int player);
 
 int Ov002_HasRequiredSpecialSummonTributes(int summoner, int cardId) {
     int player;

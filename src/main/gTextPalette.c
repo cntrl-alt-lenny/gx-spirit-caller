@@ -1,3 +1,5 @@
+#include "game/display_tables.h"
+
 /* gTextPalette -- 16-colour RGB555 palette ramp (32 bytes, 4-aligned).
  *
  * Copied whole (never indexed) into DS palette RAM by 27 independent

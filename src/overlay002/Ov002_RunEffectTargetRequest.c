@@ -1,15 +1,9 @@
+#include "game/ov002_screen.h"
 #include "game/ov002_choice_ids.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_battle.h"
 #include "game/card_ids.h"
 
-/* Interior label for the request and reply arrays. */
-extern struct {
-    char pad0[0xa0];
-    u16 values[8];
-    u16 reply[8];
-} gOv002_DuelRequestAndReply;
-#define REQUEST gOv002_DuelRequestAndReply
 
 enum {
     ECTOPLASMER = 0x12dc,
@@ -23,7 +17,7 @@ extern void Ov002_ShowPrompt(int player, int text);
 extern int Ov002_GetCardCopyAt(int player, int area, int index);
 extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
-extern int Ov002_StartScreenCommand(int command, int args, int, int);
+extern int Ov002_StartScreenCommand(int command, int first, int second, int third);
 extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
 extern int Ov002_FilterEctoplasmerTribute(int player, int area, int index);
 extern int Ov002_FilterControlExchangeMonster(int player, int area, int index);
@@ -49,7 +43,7 @@ int Ov002_RunEffectTargetRequest(int player, int effectId, int argument) {
             BATTLE.player = 1 - player;
             BATTLE.slot = REQUEST.values[1];
             Ov002_StartScreenCommand(SCREEN_CHOOSE_TARGET, REQUEST.values[1], player, -1);
-            Ov002_StartScreenCommand(10, 0, 0, 0);
+            Ov002_StartScreenCommand(SCREEN_AIM, 0, 0, 0);
             Ov002_ShowPrompt(player, 0xde);
             filter = Ov002_FilterPatricianOfDarknessTarget;
             break;

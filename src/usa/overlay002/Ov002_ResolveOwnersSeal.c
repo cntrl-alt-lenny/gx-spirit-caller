@@ -3,7 +3,8 @@
 extern int Ov002_GetFittingSlots(void *effect);
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
-extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource, u16 kind,
+extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
+        u16 kindAndParameter,
         u16 value);
 extern void Ov002_RequestChangeControl(int player, int slot);
 

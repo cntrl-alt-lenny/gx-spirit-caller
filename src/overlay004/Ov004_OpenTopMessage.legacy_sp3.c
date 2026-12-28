@@ -1,6 +1,6 @@
 #include "ov004_wifi.h"
 
-extern const char gOv004_PathJtNullNsc[];
+extern char gOv004_PathJtNullNsc[];
 extern const UiArea gOv004_TopMessageBox;
 
 /* Shows a text on the upper screen. The character at `index`, unless it is negative, becomes

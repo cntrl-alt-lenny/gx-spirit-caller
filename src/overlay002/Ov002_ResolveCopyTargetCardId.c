@@ -3,13 +3,14 @@
 
 
 extern u16 Ov002_GetTargetSlot(Ov002Effect *, int);
-extern int Ov002_IsTargetStillThere(Ov002Effect *effect, int idx, int *out);
+extern int Ov002_IsTargetStillThere(Ov002Effect *effect, int index, int *location);
 extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 extern int Card_IsToken(int id);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
 extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
+        int kindAndParameter,
         unsigned short value);
 int Ov002_ResolveCopyTargetCardId(Ov002Effect *self) {
     int player = self->player;

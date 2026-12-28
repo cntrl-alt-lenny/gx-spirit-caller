@@ -11,7 +11,7 @@ typedef struct {
     unsigned char f1d;   /* +0x1d */
 } Obj;
 extern Obj  *DwcData_GetPlayerSlot(int idx);
-extern unsigned char DwcData_GetReceiveState(int idx);
+extern unsigned char DwcData_GetReceiveState(int playerId);
 
 int DwcData_SetReceiveBuffer(int a, int b, int c) {
     Obj *p = DwcData_GetPlayerSlot(a);

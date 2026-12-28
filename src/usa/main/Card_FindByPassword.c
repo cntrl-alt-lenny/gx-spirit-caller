@@ -1,5 +1,6 @@
+#include "../game/card_tables.h"
+
 extern char gCardPasswordPath[];
-extern int gCardTableLength;
 extern void *File_Load(const char *path, int alignment, int group);
 extern unsigned int Card_GetId(int index);
 extern void Task_InvokeLocked(void *block);

@@ -1,27 +1,26 @@
 /* gRecipeMenuScript: the script that Ov006_OpenRecipeMenu opens. */
-#include "game/script_player.h"
+#include "game/script_lists.h"
+#include "game/script_jumps.h"
+#include "game/script_objects.h"
 
-extern char gRecipeMenuBackgroundCommands[];
-extern char gRecipeMenuSharedSpriteCommands[];
-extern char gRecipeMenuSprite8Commands[];
+extern u32 gRecipeMenuBackgroundCommands[];
+extern u32 gRecipeMenuSharedSpriteCommands[];
 
-struct {
-    unsigned int begin;
-    ScriptPart parts[10];
-    unsigned int end;
-} gRecipeMenuScript = {
-    SCRIPT_BEGIN,
+ScriptList10 gRecipeMenuScript = {
     {
-        { gRecipeMenuBackgroundCommands, 4 },
-        { gRecipeMenuSharedSpriteCommands, 5 },
-        { gRecipeMenuSharedSpriteCommands, 5 },
-        { gRecipeMenuSharedSpriteCommands, 5 },
-        { gRecipeMenuSharedSpriteCommands, 5 },
-        { gRecipeMenuSharedSpriteCommands, 5 },
-        { gRecipeMenuSharedSpriteCommands, 5 },
-        { gRecipeMenuSharedSpriteCommands, 5 },
-        { gRecipeMenuSharedSpriteCommands, 5 },
-        { gRecipeMenuSprite8Commands, 5 },
+        SCRIPT_BEGIN,
+        {
+            { gRecipeMenuBackgroundCommands, OBJECT_BACKGROUND },
+            { gRecipeMenuSharedSpriteCommands, OBJECT_SPRITE },
+            { gRecipeMenuSharedSpriteCommands, OBJECT_SPRITE },
+            { gRecipeMenuSharedSpriteCommands, OBJECT_SPRITE },
+            { gRecipeMenuSharedSpriteCommands, OBJECT_SPRITE },
+            { gRecipeMenuSharedSpriteCommands, OBJECT_SPRITE },
+            { gRecipeMenuSharedSpriteCommands, OBJECT_SPRITE },
+            { gRecipeMenuSharedSpriteCommands, OBJECT_SPRITE },
+            { gRecipeMenuSharedSpriteCommands, OBJECT_SPRITE },
+            { gRecipeMenuSprite8Commands, OBJECT_SPRITE },
+        },
+        SCRIPT_END,
     },
-    SCRIPT_END,
 };

@@ -1,8 +1,8 @@
+#include "game/sound_mutexes.h"
+
 #include <nitro/os_sync.h>
 #include <nitro/os_thread.h>
 #include "game/sound.h"
-
-extern OSMutex gSoundLoaderMutex;       /* the mutex of loading */
 
 /* Sound_PrepareSoundResources with the load thread held off. */
 SoundLoadRequest *Sound_LoadSoundData(int soundNo, int flags, int player) {

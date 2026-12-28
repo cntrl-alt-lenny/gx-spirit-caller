@@ -23,7 +23,7 @@ typedef struct {
     Sample *samples;
     u16 length;
     char pad[0x1a];
-    u16 enabled, status, flags, active;
+    u16 enabled, status, errors, pendingRequests;
 } State;
 
 extern State gTpWork;
@@ -35,7 +35,7 @@ void TPi_TpCallback(int unused, unsigned int value, int error) {
     u16 result;
 
     if (error) {
-        gTpWork.flags |= 1 << op;
+        gTpWork.errors |= 1 << op;
         if (gTpWork.callback) {
             gTpWork.callback(op, 4, 0);
         }
@@ -86,7 +86,7 @@ void TPi_TpCallback(int unused, unsigned int value, int error) {
             gTpWork.status = 0;
             break;
         }
-        gTpWork.active &= ~(1 << op);
+        gTpWork.pendingRequests &= ~(1 << op);
         if (gTpWork.callback) {
             gTpWork.callback(op, 0, 0);
         }
@@ -101,15 +101,15 @@ void TPi_TpCallback(int unused, unsigned int value, int error) {
         result = 2;
         report_error: {
             void (*callback)(int, int, int);
-            u16 active;
+            u16 pendingRequests;
 
-            gTpWork.flags |= 1 << op;
+            gTpWork.errors |= 1 << op;
             u16 *masks = (u16 *)&gTpWork;
 
-            active = masks[27];
-            active &= ~(1 << op);
+            pendingRequests = masks[27];
+            pendingRequests &= ~(1 << op);
             callback = gTpWork.callback;
-            masks[27] = active;
+            masks[27] = pendingRequests;
             if (callback) {
                 callback(op, (u8)result, 0);
             }

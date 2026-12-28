@@ -1,7 +1,8 @@
+#include "../game/data_strings.h"
+
 #include <nitro/mi.h>
 
 extern void func_02094688(const void *, void *, unsigned int);
-extern signed char *gDwcBase64VariantDigits;
 int Dwc_EncodeBase64Variant(const void *data, unsigned int len, char *dst, unsigned int capacity) {
     const unsigned char *src = data;
     unsigned int size = (len % 3 ? 4 : 0) + len / 3 * 4;

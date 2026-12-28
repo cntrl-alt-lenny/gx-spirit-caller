@@ -1,33 +1,37 @@
-#include "ov002_core.h"
-#include "../game/ov002_effect.h"
+#include "../game/ov002_effect_steps.h"
 
 extern int IsValue12D3Or147E(int card);
 extern int Card_IsMonster(int id);
 
-int Ov002_CanActivateBlueEyesShiningDragon(Ov002Effect *self, Ov002Effect *arg1) {
+/* The return value of the monster test is ignored. */
+int Ov002_CanActivateBlueEyesShiningDragon(Ov002Effect *effect, Ov002Effect *previous) {
     int i;
     int count;
 
-    if (!arg1)
+    if (!previous) {
         return 0;
+    }
 
-    if (IsValue12D3Or147E(arg1->id) != 0)
+    if (IsValue12D3Or147E(previous->id) != 0) {
         return 0;
+    }
 
-    Card_IsMonster(arg1->id);
+    Card_IsMonster(previous->id);
 
     i = 0;
-    count = arg1->targetCount;
-    if (count <= 0)
+    count = previous->targetCount;
+    if (count <= 0) {
         goto fail;
+    }
 
     do {
-        int result = Ov002_GetTargetSlot(arg1, i);
-        unsigned short packed = (unsigned short)((self->player & 0xff) | ((unsigned char)self->slot << 8));
-        if (result == packed)
+        int target = Ov002_GetTargetSlot(previous, i);
+        u16 source = (u16)((effect->player & 0xff) | ((u8)effect->slot << 8));
+        if (target == source) {
             return 1;
+        }
         i++;
-    } while (i < arg1->targetCount);
+    } while (i < previous->targetCount);
 
 fail:
     return 0;

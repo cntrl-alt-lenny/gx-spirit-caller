@@ -1,0 +1,90 @@
+#include "game/script_commands.h"
+#include "game/script_jumps.h"
+
+extern ScriptModelData data_020df2a4[];
+extern int data_020e2e0c;
+extern u32 data_020e2e10[];
+extern u32 data_020e2e60[];
+
+u32 gDuelEffectsMainModel56Commands[] = {
+    SC_CALL(data_020e2eb0),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_LT, 46, 0, 0, data_020e2e0c),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 0, 0, gDuelEffectsMainModel56Commands[163]),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 1, 0, gDuelEffectsMainModel56Commands[163]),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 2, 0, gDuelEffectsMainModel56Commands[163]),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 3, 0, gDuelEffectsMainModel56Commands[163]),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 4, 0, gDuelEffectsMainModel56Commands[163]),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 10, 0, gDuelEffectsMainModel56Commands[170]),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 11, 0, gDuelEffectsMainModel56Commands[177]),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 13, 0, data_020e2e10),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 15, 0, data_020e2e10),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 17, 0, data_020e2e10),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 20, 0, data_020e2e10),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 23, 0, data_020e2e10),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 26, 0, data_020e2e10),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 28, 0, data_020e2e10),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 30, 0, data_020e2e10),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 32, 0, data_020e2e10),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 34, 0, data_020e2e10),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 36, 0, data_020e2e10),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 38, 0, data_020e2e10),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 41, 0, data_020e2e10),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 43, 0, data_020e2e10),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 45, 0, data_020e2e10),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 47, 0, data_020e2e60),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 49, 0, data_020e2e60),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 51, 0, data_020e2e60),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 53, 0, data_020e2e10),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 55, 0, data_020e2e10),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 57, 0, data_020e2e10),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 59, 0, data_020e2e10),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 61, 0, data_020e2e10),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 63, 0, data_020e2e10),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 65, 0, data_020e2e10),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 67, 0, data_020e2e10),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 69, 0, data_020e2e10),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 73, 0, data_020e2e10),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 76, 0, data_020e2e10),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 79, 0, data_020e2e10),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 81, 0, data_020e2e60),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 83, 0, data_020e2e60),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 85, 0, data_020e2e60),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 87, 0, data_020e2e10),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 89, 0, data_020e2e10),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 91, 0, data_020e2e10),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 93, 0, data_020e2e10),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 95, 0, data_020e2e10),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 97, 0, data_020e2e10),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 100, 0, data_020e2e60),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 102, 0, data_020e2e60),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 104, 0, data_020e2e60),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 107, 0, data_020e2e60),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 109, 0, data_020e2e60),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_EQ, 46, 111, 0, data_020e2e60),
+    SC_JUMP(gDuelEffectsMainModel56Commands[185]),
+
+    /* data_020e2d84 */
+    SC_LOAD_MODEL(OPERAND_VALUE, 46, data_020df2a4),
+    SC_SCALE(OPERAND_NUMBER, SC_BLOCK, 0, 320, 320, 320),
+    SC_JUMP(gDuelEffectsMainModel56Commands[195]),
+
+    /* data_020e2da0 */
+    SC_LOAD_MODEL(OPERAND_VALUE, 46, data_020df2a4),
+    SC_SCALE(OPERAND_NUMBER, SC_BLOCK, 0, 18, 18, 18),
+    SC_JUMP(gDuelEffectsMainModel56Commands[195]),
+
+    /* data_020e2dbc */
+    SC_LOAD_MODEL(OPERAND_VALUE, 46, data_020df2a4),
+    SC_SCALE(OPERAND_NUMBER, SC_BLOCK, 0, 20, 20, 20),
+    SC_BILLBOARD(OPERAND_NUMBER, 1),
+    SC_JUMP(gDuelEffectsMainModel56Commands[195]),
+
+    /* data_020e2ddc */
+    SC_LOAD_MODEL(OPERAND_VALUE, 46, data_020df2a4),
+    SC_ROTATE(OPERAND_NUMBER, SC_BLOCK, 0, 8, 0, 0),
+    SC_SCALE(OPERAND_NUMBER, SC_BLOCK, 0, 20, 20, 20),
+    SC_JUMP(gDuelEffectsMainModel56Commands[195]),
+
+    /* data_020e2e04 */
+    SC_ID(OPERAND_NUMBER, 2, 0),
+};

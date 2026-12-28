@@ -1,3 +1,5 @@
+#include "../game/message_queues.h"
+
 /* WMi_SendCommandDirect: looks up a0 via WmGetCommandBuffer4Arm7 (returns char* per
  * its existing definition in WmGetCommandBuffer4Arm7.c-style callers); bails
  * with 8 if not found. Otherwise refreshes/registers it via 3
@@ -9,7 +11,6 @@
 
 extern unsigned short *WmGetCommandBuffer4Arm7(void);
 extern void func_02094688(const void *src, void *dst, unsigned int size);
-extern int gWmCommandBufferQueue;
 
 int WMi_SendCommandDirect(const void *command, int size) {
     unsigned short *result = WmGetCommandBuffer4Arm7();

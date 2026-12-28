@@ -5,7 +5,7 @@
 
 extern unsigned int Card_GetLevel(int id);
 extern int Ov002_GetEquippedSlot(int player, int slot);
-extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_GetSlotAttack(int player, int slot);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_GetTargetCopy(Ov002Effect *effect, int index);
 int Ov002_GetCardListArgument(Ov002Effect *self) {

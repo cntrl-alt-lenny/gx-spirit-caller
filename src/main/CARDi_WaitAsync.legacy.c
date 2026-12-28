@@ -1,25 +1,18 @@
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
-typedef struct {
-    int *head;
-    char pad[0x10c - 4];
-    int queue[2];
-    unsigned int flags;
-} Core;
-
-extern Core gCartridgeState;
+#include "game/card_service.h"
 
 int CARDi_WaitAsync(void) {
-    Core *const p = &gCartridgeState;
+    CardService *const p = &gCartridgeState;
     int irq = OS_DisableIrq();
-    if (p->flags & 4) {
+    if (p->flags & CARD_FLAG_BUSY) {
         do {
-            OS_SleepThread(p->queue);
-        } while (p->flags & 4);
+            OS_SleepThread(&p->busyQueue);
+        } while (p->flags & CARD_FLAG_BUSY);
     }
     OS_RestoreIrq(irq);
-    if (*p->head == 0) {
+    if (p->request->result == 0) {
         return 1;
     }
     return 0;

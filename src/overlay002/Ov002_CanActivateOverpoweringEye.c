@@ -1,13 +1,12 @@
+#include "game/ov002_turn.h"
 #include "game/ov002_effect.h"
+#include "game/card_ids.h"
 
-/* Reject the activation if the opponent has a face-up monster linked to 0x1318. */
-#include "ov002_core.h"
-
-extern char data_ov002_022d016c[];
 extern int Ov002_CountFaceUpMonstersLinkedToId(int player, int sourceId);
 
-int Ov002_CanActivateOverpoweringEye(Ov002Effect *self) {
-    if (*(int *)(data_ov002_022d016c + 0xCF8) != 2)
+int Ov002_CanActivateOverpoweringEye(Ov002Effect *effect) {
+    if (TURN.phase != MAIN_PHASE_1) {
         return 0;
-    return Ov002_CountFaceUpMonstersLinkedToId(1 - self->player, 0x1318) == 0;
+    }
+    return Ov002_CountFaceUpMonstersLinkedToId(1 - effect->player, RING_OF_MAGNETISM) == 0;
 }

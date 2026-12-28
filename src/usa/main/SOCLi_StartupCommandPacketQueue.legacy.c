@@ -1,3 +1,5 @@
+#include "../game/message_queues.h"
+
 #include <nitro/os_sync.h>
 
 typedef struct {
@@ -6,7 +8,6 @@ typedef struct {
 } vt_0206c074_t;
 
 extern vt_0206c074_t *gSoclConfig;
-extern char gSoclCommandPacketQueue[];
 extern void *gSoclCommandPacketBuffer;
 struct CommandPacket;
 extern void SOCLi_FreeCommandPacket(struct CommandPacket *packet);
@@ -21,7 +22,7 @@ int SOCLi_StartupCommandPacketQueue(int n) {
     if (mem == 0) {
         return -1;
     }
-    OS_InitMessageQueue(gSoclCommandPacketQueue, mem, n);
+    OS_InitMessageQueue(&gSoclCommandPacketQueue, mem, n);
     for (p = mem + hdr; n > 0; n--, p += 0x2c) {
         SOCLi_FreeCommandPacket((struct CommandPacket *)p);
     }

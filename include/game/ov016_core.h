@@ -242,7 +242,7 @@ extern const SpriteFiles gOv016_EnSitaFiles, gOv016_FcSitaFiles, gOv016_FcUeFile
 extern const CursorColours gOv016_CursorColours;
 extern const ScrollBarArea gOv016_ScrollBarAreas[SCROLL_AREAS];
 extern const int gOv016_FloatOffsets[8];    /* pixels */
-extern const char gOv016_FriendCodeFormat[];    /* "%04d-%04d-%04d" */
+extern char gOv016_FriendCodeFormat[];    /* "%04d-%04d-%04d" */
 extern char gOv016_CountFormat[];           /* "%02d" */
 extern char gOv016_NumberFormat[];          /* "%d" */
 
@@ -348,7 +348,7 @@ extern int Ov016_AddDialogSprites(Dialog *dialog);
 
 /* The Wi-Fi library. */
 typedef struct DwcUserData DwcUserData;
-extern DwcUserData gSave_DwcUserData;           /* the player */
+#include "game/saved_user.h"
 extern u64 DWC_CreateFriendKey(DwcUserData *self);  /* the player's own code, or 0 */
 extern int DWC_CheckValidConsole(DwcUserData *userData);
 extern int DWC_CheckFriendKey(DwcUserData *userData, u64 key);

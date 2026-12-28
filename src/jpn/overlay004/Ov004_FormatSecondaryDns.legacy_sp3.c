@@ -1,6 +1,6 @@
 #include "ov004_wifi.h"
 
-extern const char gOv004_AddressDigitsFormat[];
+extern char gOv004_AddressDigitsFormat[];
 
 void Ov004_FormatSecondaryDns(char *buffer) {
     u8 *address = gOv004_Settings->current.data.dns2;

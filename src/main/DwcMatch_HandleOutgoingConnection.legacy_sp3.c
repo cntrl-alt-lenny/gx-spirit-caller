@@ -6,12 +6,11 @@
 extern int Dwc_FindFreeConnectionSlot(void);                   /* a free connection slot, or -1 */
 extern struct Gt2Connection **Dwc_GetConnectionSlot(int slot);            /* the slot's connection */
 extern DwcConnectionInfo *Dwc_GetConnectionInfo(int slot); /* the slot's connection data */
-extern int DwcMatch_CheckConnectResult(int result);
-extern char *Gt2_FormatEndpoint(unsigned int address, int port, char *buffer);
+extern int DwcMatch_CheckConnectResult(int code);
+extern char *Gt2_FormatEndpoint(unsigned int addr, int port, char *buf);
 extern char gDwcMatchNumberFormat[]; /* "%u" */
 
-/* Acts on the result of this console's connection to a peer. After a time-out it tries again, up to
- * five times; a duplicate address is ignored; any other failure gives the peer up. */
+/* Retry a timeout up to five times. Ignore duplicate addresses and register successful peers. */
 void DwcMatch_HandleOutgoingConnection(Gt2Connection *connection, int result, void *message,
                                        int size) {
     char profileText[12];
@@ -19,14 +18,16 @@ void DwcMatch_HandleOutgoingConnection(Gt2Connection *connection, int result, vo
     int error;
     int slot;
     DwcConnectionInfo *info;
-    Gt2Connection **held;
+    Gt2Connection **connectionSlot;
     DwcMatchWork *work;
     DwcMatchWork *addressWork;
     DwcMatchWork *addressIndex;
     DwcMatchWork *portWork;
     DwcMatchWork *portIndex;
 
-    if (!DWC_MATCH) return;
+    if (!DWC_MATCH) {
+        return;
+    }
     if (DWC_MATCH->state != DWC_STATE_CONNECT && DWC_MATCH->state != DWC_STATE_ACCEPT_CONNECT) {
         return;
     }
@@ -60,12 +61,18 @@ void DwcMatch_HandleOutgoingConnection(Gt2Connection *connection, int result, vo
                 DwcMatch_CheckConnectResult(error);
                 return;
             }
-            if (error == GT2_SUCCESS) return;
+            if (error == GT2_SUCCESS) {
+                return;
+            }
             work = DWC_MATCH;
-            if (DwcMatch_RecoverPeerFailure(work->profileIds[DWC_MATCH->memberCount]) == 0) return;
+            if (DwcMatch_RecoverPeerFailure(work->profileIds[DWC_MATCH->memberCount]) == 0) {
+                return;
+            }
         } else {
             work = DWC_MATCH;
-            if (DwcMatch_RecoverPeerFailure(work->profileIds[DWC_MATCH->peerCount + 1]) == 0) return;
+            if (DwcMatch_RecoverPeerFailure(work->profileIds[DWC_MATCH->peerCount + 1]) == 0) {
+                return;
+            }
         }
     } else {
         slot = Dwc_FindFreeConnectionSlot();
@@ -73,9 +80,9 @@ void DwcMatch_HandleOutgoingConnection(Gt2Connection *connection, int result, vo
             DwcMatch_Fail(6, -87100);
             return;
         }
-        held = Dwc_GetConnectionSlot(slot);
+        connectionSlot = Dwc_GetConnectionSlot(slot);
         info = Dwc_GetConnectionInfo(slot);
-        *held = connection;
+        *connectionSlot = connection;
         work = DWC_MATCH;
         work->peerCount++;
         info->slot = slot;

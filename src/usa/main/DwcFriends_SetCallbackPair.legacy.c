@@ -1,8 +1,7 @@
-/* DwcFriends_SetCallbackPair: set two functions in the friends part; */
 #include "../game/dwc_session.h"
 
 int DwcFriends_SetCallbackPair(void (*unk54)(int, int, void *, int),
-                  void (*unk58)(int, int, int, int, void *)) {
+    void (*unk58)(int, int, int, int, void *)) {
     if (!gDwcFriends) {
         return 0;
     }

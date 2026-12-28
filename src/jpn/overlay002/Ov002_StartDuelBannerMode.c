@@ -1,3 +1,4 @@
+#include "../game/ov002_tables.h"
 #include "../game/ov002_view.h"
 #include "../game/scene2d.h"
 
@@ -8,7 +9,6 @@ extern void Ov002_StartPhaseBanner(Ov002Banner *banner);
 extern void Ov002_StartNextTurnBanner(Ov002Banner *banner);
 /* Hides the duel status. */
 extern void Ov002_HideDuelStatus(void);
-extern char *gOv002_BannerPictureNames[];     /* names of the banner pictures */
 extern char gOv002_BannerPicturePathFormat[];      /* path format that takes such a name */
 extern char gOv002_LevelUpBannerPath[];      /* path of the level-up graphics */
 

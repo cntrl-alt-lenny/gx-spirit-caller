@@ -1,9 +1,10 @@
+#include "game/file_names.h"
+
 #include "game/card_data.h"
 #include "game/scene2d.h"
 
 #include <nitro/os_format.h>
 
-extern char *gLanguageSuffixes[];
 extern char gPackIndexPathFormat[], gPackNamesPathFormat[];
 extern char gPackTextPathFormat[];
 
@@ -11,7 +12,7 @@ void PackText_Load(int language) {
     char indexPath[0x20];
     char namesPath[0x20];
     char textPath[0x20];
-    char *suffix;
+    const char *suffix;
 
     PackText_Free();
     if (language < 0) {

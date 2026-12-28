@@ -1393,7 +1393,7 @@ gOv004_FunctionKeySizes kind:data(any) addr:0x02208dfc
 gOv004_ShiftKeySize kind:data(any) addr:0x02208e00
 gOv004_SpaceKeySize kind:data(any) addr:0x02208e04
 gOv004_KeyCorners kind:data(any) addr:0x02208e0c
-gOv004_KeyboardCursorX kind:data(any) addr:0x02208ec8
+gOv004_KeyboardCursorPositions kind:data(any) addr:0x02208ec8
 gOv004_KeyboardCursorY kind:data(any) addr:0x02208eca
 gOv004_KeyboardCursorMoves kind:data(any) addr:0x02208f9c
 gOv004_NumberPadButtonPalettes kind:data(any) addr:0x02209070
@@ -1415,13 +1415,13 @@ gOv004_NumberPadButtonCorners kind:data(any) addr:0x022090c0
 gOv004_NumberPadCodes kind:data(any) addr:0x022090c8
 gOv004_NumberPadCharacters kind:data(any) addr:0x022090d4
 gOv004_NumberPadKeyCorners kind:data(any) addr:0x022090f0
-gOv004_NumberPadCursorX kind:data(any) addr:0x02209118
+gOv004_NumberPadCursorPositions kind:data(any) addr:0x02209118
 gOv004_NumberPadCursorY kind:data(any) addr:0x0220911a
 gOv004_NumberPadCursorMoves kind:data(any) addr:0x02209150
 gOv004_AossUserName kind:data(any) addr:0x02209188
 gOv004_TopMenuPalettes kind:data(any) addr:0x02209194
 gOv004_TopMenuButtons kind:data(any) addr:0x02209198
-gOv004_TopMenuCursorLeft kind:data(any) addr:0x022091a8
+gOv004_TopMenuCursorRects kind:data(any) addr:0x022091a8
 gOv004_TopMenuCursorTop kind:data(any) addr:0x022091aa
 gOv004_TopMenuCursorRight kind:data(any) addr:0x022091ac
 gOv004_TopMenuCursorBottom kind:data(any) addr:0x022091ae
@@ -1433,7 +1433,7 @@ gOv004_OptionsMenuPicturePosition kind:data(any) addr:0x022091e4
 gOv004_PathYbBgOptionNcl kind:data(any) addr:0x022091e8
 gOv004_PathYbBgOption1Ncl kind:data(any) addr:0x02209200
 gOv004_OptionsMenuButtons kind:data(any) addr:0x02209218
-gOv004_OptionsMenuCursorLeft kind:data(any) addr:0x02209230
+gOv004_OptionsMenuCursorRects kind:data(any) addr:0x02209230
 gOv004_OptionsMenuCursorTop kind:data(any) addr:0x02209232
 gOv004_OptionsMenuCursorRight kind:data(any) addr:0x02209234
 gOv004_OptionsMenuCursorBottom kind:data(any) addr:0x02209236
@@ -1444,7 +1444,7 @@ gOv004_SignalLevelCells kind:data(any) addr:0x02209258
 gOv004_PathYbBgStep31Ncl kind:data(any) addr:0x0220925c
 gOv004_PathXb4ApListBackNsc kind:data(any) addr:0x02209274
 gOv004_AccessPointButtons kind:data(any) addr:0x02209290
-gOv004_AccessPointCursorLeft kind:data(any) addr:0x022092b8
+gOv004_AccessPointCursorRects kind:data(any) addr:0x022092b8
 gOv004_AccessPointCursorTop kind:data(any) addr:0x022092ba
 gOv004_AccessPointCursorRight kind:data(any) addr:0x022092bc
 gOv004_TextEntryMessages kind:data(any) addr:0x022092e0
@@ -1462,7 +1462,7 @@ gOv004_AddressEntryGetters kind:data(any) addr:0x02209330
 gOv004_AddressEntrySetters kind:data(any) addr:0x02209344
 gOv004_TestErrorFonts kind:data(any) addr:0x02209358
 gOv004_TestErrorTextArea kind:data(any) addr:0x02209360
-gOv004_TestErrorNumberX kind:data(any) addr:0x02209368
+gOv004_TestErrorNumberPositions kind:data(any) addr:0x02209368
 gOv004_TestErrorNumberY kind:data(any) addr:0x0220936a
 gOv004_SlotSettingsButtonPalettes kind:data(any) addr:0x02209380
 gOv004_SlotSettingsChoiceItems kind:data(any) addr:0x02209384
@@ -1491,7 +1491,7 @@ gOv004_PathYbBgStep11Ncl2 kind:data(any) addr:0x022094a4
 gOv004_ConnectionSpritePositions kind:data(any) addr:0x022094bc
 gOv004_ConnectionSpriteY kind:data(any) addr:0x022094be
 gOv004_ConnectionMenuButtons kind:data(any) addr:0x022094d4
-gOv004_ConnectionMenuCursorLeft kind:data(any) addr:0x0220950c
+gOv004_ConnectionMenuCursorRects kind:data(any) addr:0x0220950c
 gOv004_ConnectionMenuCursorTop kind:data(any) addr:0x0220950e
 gOv004_ConnectionMenuCursorRight kind:data(any) addr:0x02209510
 gOv004_ConnectionMenuCursorBottom kind:data(any) addr:0x02209512
@@ -1500,7 +1500,7 @@ gOv004_SlotMenuDigitPlaces kind:data(any) addr:0x02209548
 gOv004_PathYbBgStep21Ncl2 kind:data(any) addr:0x02209550
 gOv004_SlotMenuMoves kind:data(any) addr:0x02209568
 gOv004_SlotMenuButtons kind:data(any) addr:0x02209588
-gOv004_SlotMenuCursorLeft kind:data(any) addr:0x022095c8
+gOv004_SlotMenuCursorRects kind:data(any) addr:0x022095c8
 gOv004_SlotMenuCursorTop kind:data(any) addr:0x022095ca
 gOv004_SlotMenuCursorRight kind:data(any) addr:0x022095cc
 gOv004_SlotMenuCursorBottom kind:data(any) addr:0x022095ce
@@ -1524,7 +1524,7 @@ gOv004_SetupDialogButtonCounts kind:data(any) addr:0x02209714
 gOv004_SetupDialogDimsSecondWindow kind:data(any) addr:0x0220971c
 gOv004_SetupDialogSecondWindow kind:data(any) addr:0x02209724
 gOv004_SetupDialogButtonSlots kind:data(any) addr:0x0220972c
-gOv004_SetupDialogKeyAButtons kind:data(any) addr:0x02209738
+gOv004_SetupDialogKeyButtons kind:data(any) addr:0x02209738
 gOv004_SetupDialogKeyBButtons kind:data(any) addr:0x02209739
 gOv004_SetupDialogButtonCells kind:data(any) addr:0x02209744
 gOv004_SetupDialogButtonSizes kind:data(any) addr:0x02209750
@@ -1532,7 +1532,7 @@ gOv004_SetupDialogTextSizes kind:data(any) addr:0x02209764
 gOv004_SetupDialogTextHeights kind:data(any) addr:0x02209766
 gOv004_SetupDialogPositions kind:data(any) addr:0x0220977c
 gOv004_SetupDialogY kind:data(any) addr:0x0220977e
-gOv004_SetupDialogWidths kind:data(any) addr:0x02209794
+gOv004_SetupDialogSizes kind:data(any) addr:0x02209794
 gOv004_SetupDialogHeights kind:data(any) addr:0x02209796
 gOv004_SetupDialogButtonPositions kind:data(any) addr:0x022097ac
 gOv004_SetupDialogButtonY kind:data(any) addr:0x022097ae
@@ -1643,7 +1643,7 @@ gOv004_AossMaker kind:data(any) addr:0x0220a098
 gOv004_AossNetworkName kind:data(any) addr:0x0220a0a0
 gOv004_AossRates kind:data(any) addr:0x0220a0ac
 gOv004_WarpMessageOut kind:data(any) addr:0x0220a0dc
-gOv004_WarpShowsAddresses kind:data(any) addr:0x0220a0e0
+gOv004_WarpFormatsAddresses kind:data(any) addr:0x0220a0e0
 gOv004_WarpStackSize kind:data(any) addr:0x0220a0e4
 gOv004_WarpDeadline kind:data(any) addr:0x0220a0e8
 gOv004_WarpScanSize kind:data(any) addr:0x0220a0ec

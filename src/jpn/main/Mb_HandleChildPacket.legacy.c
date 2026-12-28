@@ -1,4 +1,3 @@
-/* Mb_HandleChildPacket: what one child sent, depending on how far it is. */
 #include "../game/download_play.h"
 
 typedef struct {
@@ -6,6 +5,7 @@ typedef struct {
     unsigned char rest[16];
 } ReplyBuffer;
 
+/* A child can repeat a reply while waiting for the parent to accept, download or boot. */
 void Mb_HandleChildPacket(WmReceivedEntry *entry, unsigned int child) {
     ReplyBuffer buffer;
     MbRequest request;
@@ -43,7 +43,7 @@ void Mb_HandleChildPacket(WmReceivedEntry *entry, unsigned int child) {
             Mb_SetChildState(child, MB_CHILD_ASKING, &request.player);
         }
         if (state == MB_CHILD_ASKING) {
-            unsigned char count = 0;
+            unsigned char playerCount = 0;
 
             game = data->gameIndex;
             if (game >= MB_GAME_COUNT || MB_GAME(game).isActive == 0 ||
@@ -53,12 +53,12 @@ void Mb_HandleChildPacket(WmReceivedEntry *entry, unsigned int child) {
                 unsigned short joined = MB_GAME(game).joinedAids;
                 unsigned char i;
 
-                for (i = 0; i < 16; i++) {
+                for (i = 0; i < MB_CHILD_COUNT + 1; i++) {
                     if ((1 << i) & joined) {
-                        count++;
+                        playerCount++;
                     }
                 }
-                if (count >= MB_GAME(game).program->maxPlayers) {
+                if (playerCount >= MB_GAME(game).program->maxPlayers) {
                     gMbWork->childRequests[index] = MB_REQUEST_NONE;
                     Mb_SetChildState(child, MB_CHILD_GAME_FULL, 0);
                     return;
@@ -102,18 +102,18 @@ void Mb_HandleChildPacket(WmReceivedEntry *entry, unsigned int child) {
         }
         return;
     case MB_REPLY_WANTED_BLOCK: {
-        unsigned char asked;
+        unsigned char requestedGame;
 
         if (state != MB_CHILD_DOWNLOADING) {
             return;
         }
-        asked = gMbWork->childGames[index];
-        if (asked == (unsigned char)MB_NO_GAME) {
+        requestedGame = gMbWork->childGames[index];
+        if (requestedGame == (unsigned char)MB_NO_GAME) {
             return;
         }
-        MB_GAME(asked).wantedBlock =
-            Mb_GetLargerValue(MB_GAME(asked).wantedBlock, buffer.reply.body.block);
-        gMbRequestedGameMask |= 1 << asked;
+        MB_GAME(requestedGame).wantedBlock =
+            Mb_GetLargerValue(MB_GAME(requestedGame).wantedBlock, buffer.reply.body.block);
+        gMbRequestedGameMask |= 1 << requestedGame;
         return;
     }
     case MB_REPLY_FINISHED:

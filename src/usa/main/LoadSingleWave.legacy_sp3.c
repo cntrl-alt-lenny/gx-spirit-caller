@@ -3,8 +3,9 @@
 
 extern int SND_GetWaveDataAddress(SndWaveArc *waveArc, int index);
 extern int SND_GetWaveDataCount(SndWaveArc *waveArc);
-extern void *NNS_SndHeapAlloc(SndHeap *heap, int size, SndHeapDisposeCallback dispose, int arg1,
-    int arg2);
+extern void *NNS_SndHeapAlloc(SndHeap *heap, int size, SndHeapDisposeCallback dispose,
+        int disposeArg1,
+    int disposeArg2);
 extern void SingleWaveDisposeCallback(void *memory, int size, int waveArc, int index);
 extern int NNS_SndArcReadFile(unsigned int file, void *dst, unsigned int size, int offset);
 extern void SND_SetWaveDataAddress(SndWaveArc *waveArc, int index, int address);
@@ -23,11 +24,11 @@ int LoadSingleWave(SndWaveArc *waveArc, unsigned int index, unsigned int file, S
         return 1;
     }
     count = SND_GetWaveDataCount(waveArc);
-    /* The file offsets follow the addresses. */
-    offsets = (unsigned int *)((char *)waveArc + (waveArc->waveCount + index) * 4);
-    start = offsets[15]; /* 15 words: the header */
+    /* The file offsets follow the address table. Keep the header in the load offsets. */
+    offsets = (unsigned int *)((char *)waveArc + (waveArc->waveCount + index) * sizeof(*offsets));
+    start = offsets[SND_WAVE_ARC_HEADER_SIZE / sizeof(*offsets)];
     if (index < count - 1) {
-        end = offsets[16];
+        end = offsets[SND_WAVE_ARC_HEADER_SIZE / sizeof(*offsets) + 1];
     } else {
         end = waveArc->fileSize;
     }

@@ -1,13 +1,7 @@
 #include "game/ov002_list.h"
+#include "game/ov002_turn.h"
 #include "game/card_ids.h"
 
-/* Interior label for the request and reply arrays. */
-extern struct {
-    char pad0[0xa0];
-    u16 values[8];
-    u16 reply[8];
-} gOv002_DuelRequestAndReply;
-#define REQUEST gOv002_DuelRequestAndReply
 
 enum { THE_SHALLOW_GRAVE = 0x1365 };
 

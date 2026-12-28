@@ -9,6 +9,8 @@
 #ifndef GAME_OV017_CORE_H_
 #define GAME_OV017_CORE_H_
 
+#include "../game/card_tables.h"
+
 #include "game/card_files.h"
 #include "pda_screen.h"
 
@@ -201,6 +203,7 @@ extern u8 gOv017_TimeCharacters[];                          /* "0123456789:" */
 /* Paths. */
 extern char gOv017_PathClosetUebg[];        /* upper background */
 extern char gOv017_PathClosetSitabg[];      /* lower background */
+extern char gOv017_PathClosetSitaAlpha[];   /* a transparent plate behind the status */
 extern char gOv017_PathMenuBar[], gOv017_PathListBar[];     /* both closet_bar */
 extern char gOv017_PathTimeIcon[];
 extern char gOv017_PathHuku[], gOv017_PathDisck[], gOv017_PathSeirei[], gOv017_PathSyougo[];
@@ -282,7 +285,6 @@ extern u32 Player_GetNextLevelExp(int level);   /* the experience for the level 
 #define HIGHEST_LEVEL 99
 
 /* Cards. */
-extern int gCardTableLength;                       /* how many there are, and one more */
 extern u32 Card_GetId(int index);            /* the number of a card */
 extern char *Card_GetName(int id);           /* its name */
 extern int Card_GetFrame(int id);             /* its kind: 0 to 3 monster, 7 spell, 8 trap */

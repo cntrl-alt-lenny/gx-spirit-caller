@@ -1,13 +1,14 @@
 #include "../game/library_objects.h"
+
 extern void SND_PauseSeq(int player, int paused);
 
-void NNSi_SndPlayerPause(SndSeqPlayer *o, int v) {
-    if (o == 0) {
+void NNSi_SndPlayerPause(SndSeqPlayer *player, int paused) {
+    if (player == 0) {
         return;
     }
-    if (v == o->unk2e) {
+    if (paused == player->unk2e) {
         return;
     }
-    SND_PauseSeq(o->playerNo, v);
-    o->unk2e = v;
+    SND_PauseSeq(player->playerNo, paused);
+    player->unk2e = paused;
 }

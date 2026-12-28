@@ -4,14 +4,15 @@ extern char *Card_GetTypeName(int type);
 extern char *Card_GetAttributeName(int attribute);
 extern unsigned int Card_GetAttribute(int id);
 extern int Ov002_AskYesNo(int text);
-extern int Ov002_FindFreeMonsterZone(int arg0);
+extern int Ov002_FindFreeMonsterZone(int player);
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
 extern int Ov002_CanActivateSummonFromHandList(Ov002Effect *effect, Ov002Effect *context);
 extern int Ov002_GetOwnListableHandAction(int a, int b, int c);
 extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
+        int sourceAndFlags);
 extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
 extern void Ov002_FormatText(char *destination, int format, const char *replacement);
 

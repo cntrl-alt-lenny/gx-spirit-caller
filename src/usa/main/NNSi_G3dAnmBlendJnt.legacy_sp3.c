@@ -5,17 +5,16 @@
 
 typedef long long s64;
 
-/* An animation bound to a model; several chained ones are blended by their weights. */
-
 extern void blendScaleVec_(int *a, int *b, int s, int flag);
 extern int Fx_Divide(int numerator, int denominator);
-extern void VEC_CrossProduct(Vec3 *left, Vec3 *right, Vec3 *out);
+extern void VEC_CrossProduct(Vec3 *left, Vec3 *right, Vec3 *result);
 
-/* Gets the transform of a joint from a chain of animations; 0 if none of them moves it. */
+/* A single object uses its mapping regardless of weight. Longer chains reject zero total weight
+ * before using a sole match directly or blending several matches. */
 int NNSi_G3dAnmBlendJnt(G3dJointResult *joint, G3dAnmObj *anmObj, int jointNo) {
     G3dJointResult temp;
     G3dAnmObj *other, *last;
-    int total, count, scale;
+    int totalWeight, count, scale;
     unsigned short entry;
 
     if (anmObj->next == 0) {
@@ -26,18 +25,18 @@ int NNSi_G3dAnmBlendJnt(G3dJointResult *joint, G3dAnmObj *anmObj, int jointNo) {
         anmObj->func(joint, anmObj, entry & 0xff);
         return 1;
     }
-    total = 0;
+    totalWeight = 0;
     count = 0;
     other = anmObj;
     do {
         if ((other->map[jointNo] & 0x300) == 0x100) {
-            total += other->weight;
+            totalWeight += other->weight;
             last = other;
             count++;
         }
         other = other->next;
     } while (other != 0);
-    if (total == 0) {
+    if (totalWeight == 0) {
         return 0;
     }
     if (count == 1) {
@@ -50,10 +49,10 @@ int NNSi_G3dAnmBlendJnt(G3dJointResult *joint, G3dAnmObj *anmObj, int jointNo) {
         entry = anmObj->map[jointNo];
         if ((entry & 0x300) == 0x100 && anmObj->weight > 0) {
             anmObj->func(&temp, anmObj, entry & 0xff);
-            if (total == 0x1000) {
+            if (totalWeight == 0x1000) {
                 scale = anmObj->weight;
             } else {
-                scale = Fx_Divide(anmObj->weight, total);
+                scale = Fx_Divide(anmObj->weight, totalWeight);
             }
             blendScaleVec_(joint->scale, temp.scale, scale, temp.flags & G3D_JOINT_SCALE_ONE);
             blendScaleVec_(joint->unk10, temp.unk10, scale, temp.flags & G3D_JOINT_UNK10_ONE);

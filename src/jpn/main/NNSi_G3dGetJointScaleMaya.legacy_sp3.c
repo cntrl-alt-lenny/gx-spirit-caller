@@ -1,3 +1,5 @@
+#include "../game/library_objects.h"
+
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef struct {
@@ -26,7 +28,9 @@ typedef struct {
 extern State *gG3dRenderState;
 extern Slot gG3dJointScaleCache_InverseX[], gG3dJointScaleCache_InverseY[], gG3dJointScaleCache_InverseZ[];
 
-void NNSi_G3dGetJointScaleMaya(Dst *d, Src *s, u8 *p, u32 flags) {
+void NNSi_G3dGetJointScaleMaya(G3dJointResult *joint, const void *data, u8 *p, int flags) {
+    Dst *d = (Dst *)joint;
+    const Src *s = data;
     u32 f = p[3];
 
     if (flags & 4) {

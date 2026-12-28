@@ -4,7 +4,8 @@
 extern void Ov002_EndDuelWithPlayerLoss(int loser);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
+        int kindAndParameter,
         unsigned short value);
 
 static inline void Sweep(int player) {

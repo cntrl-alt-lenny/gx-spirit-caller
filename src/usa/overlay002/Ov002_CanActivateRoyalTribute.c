@@ -1,20 +1,16 @@
-/* Ov002_CanActivateRoyalTribute: if f6_11!=0x23, guard via Ov002_CountFaceUpCardsOf(bit0,
- * 0x159d)==0 -> 0. Then if the OPPOSITE-player cf098 table entry is nonzero,
- * return 1; else return Ov002_CountMonstersInHand(bit0)!=0. */
-typedef unsigned short u16;
-struct S02205794F2 { u16 bit0 : 1; u16 f1_5 : 5; u16 f6_11 : 6; u16 pad : 4; };
-struct S02205794 { char pad0[2]; struct S02205794F2 f2; };
+#include "../game/ov002_effect_steps.h"
 
-extern char gOv002_HandCounts[];
 extern int Ov002_CountFaceUpCardsOf(int player, int id);
-extern int Ov002_CountMonstersInHand(int idx);
+extern int Ov002_CountMonstersInHand(int player);
 
-int Ov002_CanActivateRoyalTribute(struct S02205794 *self) {
-    if (self->f2.f6_11 != 0x23) {
-        if (Ov002_CountFaceUpCardsOf(self->f2.bit0, 0x159d) == 0)
+int Ov002_CanActivateRoyalTribute(Ov002Effect *effect) {
+    if (effect->event != EVENT_USE_SPELL_TRAP_TABLE) {
+        if (Ov002_CountFaceUpCardsOf(effect->player, NECROVALLEY) == 0) {
             return 0;
+        }
     }
-    if (*(int *)(gOv002_HandCounts + ((1 - self->f2.bit0) & 1) * 0x868) != 0)
+    if (DUEL.players[(1 - effect->player) & 1].handCount != 0) {
         return 1;
-    return Ov002_CountMonstersInHand(self->f2.bit0) != 0;
+    }
+    return Ov002_CountMonstersInHand(effect->player) != 0;
 }

@@ -1,3 +1,7 @@
+#include "../game/float_constants.h"
+
+#include "../game/character_tables.h"
+
 #include "game/string_source.h"
 
 typedef unsigned int u32;
@@ -9,8 +13,6 @@ typedef struct {
     unsigned char set[32];
 } ScanFormat;
 
-extern const unsigned short gCharClasses[];
-extern float gFloatNanBits;
 extern const char *Runtime_ParseScanFormat(const char *input, ScanFormat *out);
 extern int mbtowc(unsigned short *dst, const char *src, unsigned int length);
 extern u32 __strtoul(int base, int limit, CharSource fn, void *src, int *consumed, int *negative,
@@ -260,7 +262,7 @@ int __sformatter(CharSource read, void *context, const char *format, char *args,
             case 'g':
             case 'G':
                 if (failed) {
-                    real = _f2d(gFloatNanBits);
+                    real = _f2d(gFloatNanBits.value);
                 } else {
                     real = __strtold(f.width, read, context, &count, &overflow);
                     if (!count) {
@@ -268,7 +270,7 @@ int __sformatter(CharSource read, void *context, const char *format, char *args,
                             goto done;
                         }
                         failed = 1;
-                        real = _f2d(gFloatNanBits);
+                        real = _f2d(gFloatNanBits.value);
                     } else {
                         chars += count;
                     }

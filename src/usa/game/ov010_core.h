@@ -208,7 +208,7 @@ extern int Ov010_FinishTutorial(void);
 enum { TUTORIAL_FILE_INDEX, TUTORIAL_FILE_NAME, TUTORIAL_FILE_TEXT, TUTORIAL_FILES };
 extern char *gOv010_TutorialFiles[TUTORIAL_FILES];  /* '#' stands for the letter of the language */
 extern char gOv010_LanguageMark[];                  /* "#" */
-extern signed char gOv010_LanguageLetters[];        /* "JEGFIS" */
+extern const signed char gOv010_LanguageLetters[];        /* "JEGFIS" */
 
 /* The puzzles, in the same way. */
 extern int Ov010_InitPuzzles(void);

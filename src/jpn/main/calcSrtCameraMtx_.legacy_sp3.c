@@ -1,3 +1,5 @@
+#include "../game/model_matrices.h"
+
 #include <nitro/fx_mtx.h>
 #include <nitro/types.h>
 
@@ -9,8 +11,6 @@ typedef struct {
 } Scale_021a18b8;
 
 extern Scale_021a18b8 gG3dGlobal;
-extern MtxFx33 gG3dGlobal_ModelRotation;
-extern MtxFx43 gG3dGlobal_SrtCameraMtx;
 extern int gNNS_G3dGlb_CameraMtx;
 extern MtxFx43 gNNS_G3dGlb_InvSrtCameraMtx;
 

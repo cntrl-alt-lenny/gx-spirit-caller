@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_GetSlotAttack(int player, int idx);
+extern int Ov002_GetSlotAttack(int player, int slot);
 
 int Ov002_FitsSlotDestroyOpposingUpToAttack(Ov002Effect *effect, int player, int idx) {
     if (idx >= 5)

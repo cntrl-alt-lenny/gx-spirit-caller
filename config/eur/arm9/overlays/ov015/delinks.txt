@@ -5,6 +5,10 @@
     .data       start:0x021b5ba0 end:0x021b5d40 kind:data align:32
     .bss        start:0x021b5d40 end:0x021b68e0 kind:bss align:32
 
+src/overlay015/data/gOv015_LanguageMark.c:
+    complete
+    .data start:0x021b5d30 end:0x021b5d40
+
 src/overlay015/Ov015_AddScrollBarSprite.c:
     complete
     .text start:0x021b2280 end:0x021b2334
@@ -326,6 +330,10 @@ src/overlay015/gOv015_BackgroundFiles.c:
     complete
     .data start:0x021b5bb0 end:0x021b5bc8
 
+src/overlay015/data/gOv015_PathMailUe.c:
+    complete
+    .data start:0x021b5bc8 end:0x021b5cbc
+
 src/overlay015/gOv015_MailFiles.c:
     complete
     .data start:0x021b5cbc end:0x021b5cc8
@@ -333,6 +341,10 @@ src/overlay015/gOv015_MailFiles.c:
 src/overlay015/gOv015_MailSteps.c:
     complete
     .data start:0x021b5cc8 end:0x021b5ce4
+
+src/overlay015/data/gOv015_PathMailIndex.c:
+    complete
+    .data start:0x021b5ce4 end:0x021b5d30
 
 src/overlay015/bss/data_ov015_bss.s:
     complete
@@ -345,4 +357,3 @@ src/overlay015/gOv015_ScrollBar.c:
 src/overlay015/bss/data_ov015_bss_2.s:
     complete
     .bss start:0x021b5df0 end:0x021b5e28
-

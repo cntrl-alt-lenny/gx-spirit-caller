@@ -1,9 +1,7 @@
-#include "game/background_load.h"
-#include <nitro/mi.h>
+#include "game/script_objects.h"
 
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "game/vram_banks.h"
+
 typedef enum {
     SCR_256x256, SCR_512x256, SCR_256x512, SCR_512x512
 } ScreenSize;
@@ -25,187 +23,152 @@ typedef enum {
     EXT_PLTT_01, EXT_PLTT_23
 } ExtPltt;
 
-typedef struct {
-    u32 words[26];
-} Saved;
-
-typedef struct {
-    int x, y, z;
-} Vec;
-
-typedef struct {
-    void *name;
-    u8 colorMode, screenSize;
-    u16 pad;
-    u32 offset;
-    int count;
-    Vec pos;
-    u32 flags;
-} Request;
-
-
-typedef struct {
-    Saved saved;
-    Request req;
-    int w88;
-    GraphicsLoadRequest sub;
-    Vec pos;
-    u8 padc0[12];
-    short handle;
-    u8 ce;
-    u8 busy : 1;
-    void *task;
-    short kind;
-    u8 padd6[8];
-    u16 active : 1, visible : 1, third : 1;
-} Obj;
-
-extern int Script_QueueBackgroundLoad(Obj *object);
-extern int Script_UpdateBackgroundPlanes(Obj *p);
-extern int Script_SetBackgroundPriority(Obj *o);
+extern int Script_QueueBackgroundLoad(ScriptBackground *background);
+extern int Script_UpdateBackgroundPlanes(ScriptBackground *background);
+extern int Script_SetBackgroundPriority(ScriptBackground *o);
 extern unsigned int Vram_GetBgExtPaletteBanks(void);
+
 #define REG16(addr) (*(u16 *)(addr))
 
 static inline void SetBG0Control(ScreenSize size, ColorMode color, ScreenBase scr, CharBase chr,
     ExtPltt ext) {
-    REG16(0x04000008) = (u16)((REG16(0x04000008) & 0x43) | (size << 14) | (color << 7) | (scr <<
+    REG16(0x04000008) = (u16)((REG16(0x04000008) & BGCNT_KEEP) | (size << 14) | (color << 7) | (scr <<
         8) | (chr << 2) | (ext << 13));
 }
 
 static inline void SetBG1Control(ScreenSize size, ColorMode color, ScreenBase scr, CharBase chr,
     ExtPltt ext) {
-    REG16(0x0400000a) = (u16)((REG16(0x0400000a) & 0x43) | (size << 14) | (color << 7) | (scr <<
+    REG16(0x0400000a) = (u16)((REG16(0x0400000a) & BGCNT_KEEP) | (size << 14) | (color << 7) | (scr <<
         8) | (chr << 2) | (ext << 13));
 }
 
 static inline void SetBG2Control(ScreenSize size, ColorMode color, ScreenBase scr, CharBase chr) {
-    REG16(0x0400000c) = (u16)((REG16(0x0400000c) & 0x43) | (size << 14) | (color << 7) | (scr <<
+    REG16(0x0400000c) = (u16)((REG16(0x0400000c) & BGCNT_KEEP) | (size << 14) | (color << 7) | (scr <<
         8) | (chr << 2));
 }
 
 static inline void SetBG3Control(ScreenSize size, ColorMode color, ScreenBase scr, CharBase chr) {
-    REG16(0x0400000e) = (u16)((REG16(0x0400000e) & 0x43) | (size << 14) | (color << 7) | (scr <<
+    REG16(0x0400000e) = (u16)((REG16(0x0400000e) & BGCNT_KEEP) | (size << 14) | (color << 7) | (scr <<
         8) | (chr << 2));
 }
 
 static inline void SetSubBG0Control(ScreenSize size, ColorMode color, ScreenBase scr, CharBase chr,
     ExtPltt ext) {
-    REG16(0x04001008) = (u16)((REG16(0x04001008) & 0x43) | (size << 14) | (color << 7) | (scr <<
+    REG16(0x04001008) = (u16)((REG16(0x04001008) & BGCNT_KEEP) | (size << 14) | (color << 7) | (scr <<
         8) | (chr << 2) | (ext << 13));
 }
 
 static inline void SetSubBG1Control(ScreenSize size, ColorMode color, ScreenBase scr, CharBase chr,
     ExtPltt ext) {
-    REG16(0x0400100a) = (u16)((REG16(0x0400100a) & 0x43) | (size << 14) | (color << 7) | (scr <<
+    REG16(0x0400100a) = (u16)((REG16(0x0400100a) & BGCNT_KEEP) | (size << 14) | (color << 7) | (scr <<
         8) | (chr << 2) | (ext << 13));
 }
 
 static inline void SetSubBG2Control(ScreenSize size, ColorMode color, ScreenBase scr,
     CharBase chr) {
-    REG16(0x0400100c) = (u16)((REG16(0x0400100c) & 0x43) | (size << 14) | (color << 7) | (scr <<
+    REG16(0x0400100c) = (u16)((REG16(0x0400100c) & BGCNT_KEEP) | (size << 14) | (color << 7) | (scr <<
         8) | (chr << 2));
 }
 
 static inline void SetSubBG3Control(ScreenSize size, ColorMode color, ScreenBase scr,
     CharBase chr) {
-    REG16(0x0400100e) = (u16)((REG16(0x0400100e) & 0x43) | (size << 14) | (color << 7) | (scr <<
+    REG16(0x0400100e) = (u16)((REG16(0x0400100e) & BGCNT_KEEP) | (size << 14) | (color << 7) | (scr <<
         8) | (chr << 2));
 }
 
-/* Saving the shared ScriptObjectState here changes the generated copy. */
-int Script_ResetBackground(Obj *object, Request *r) {
-    Saved saved = object->saved;
-    int kind = object->kind;
+int Script_ResetBackground(ScriptBackground *background, ScriptBackgroundData *data) {
+    ScriptObjectState saved = background->state;
+    int layer = background->layer;
     u32 bank;
 
-    Fill32(0, object, 0xe0);
-    object->saved = saved;
-    object->kind = kind;
-    object->req = *r;
-    object->pos = r->pos;
-    object->visible = 1;
-    object->third = 1;
-    object->active = 1;
-    object->handle = -1;
-    object->busy = 0;
-    bank = (r->flags & 2) ? r->offset >> 14 : 0;
-    switch (object->kind) {
+    Fill32(0, background, sizeof(*background));
+    background->state = saved;
+    background->layer = layer;
+    background->data = *data;
+    background->pos = data->pos;
+    background->visible = 1;
+    background->hasData = 1;
+    background->active = 1;
+    background->motion.slot = -1;
+    background->motion.active = 0;
+    bank = (data->flags & 2) ? (u32)data->tileOffset >> 14 : 0;
+    switch (background->layer) {
     case 0:
-        SetBG0Control((ScreenSize) r->screenSize, (ColorMode) r->colorMode, SCR_BASE_0000,
-            (CharBase)(bank + 1), Vram_GetBgExtPaletteBanks() == 0x20 ? EXT_PLTT_01 : EXT_PLTT_23);
+        SetBG0Control((ScreenSize) data->screenSize, (ColorMode) data->colourMode, SCR_BASE_0000,
+            (CharBase)(bank + 1), Vram_GetBgExtPaletteBanks() == VRAM_BANK_F ? EXT_PLTT_01 : EXT_PLTT_23);
         break;
     case 1:
-        SetBG1Control((ScreenSize) r->screenSize, (ColorMode) r->colorMode, SCR_BASE_1000,
-            (CharBase)(bank + 1), Vram_GetBgExtPaletteBanks() == 0x20 ? EXT_PLTT_01 : EXT_PLTT_23);
+        SetBG1Control((ScreenSize) data->screenSize, (ColorMode) data->colourMode, SCR_BASE_1000,
+            (CharBase)(bank + 1), Vram_GetBgExtPaletteBanks() == VRAM_BANK_F ? EXT_PLTT_01 : EXT_PLTT_23);
         break;
     case 2:
-        SetBG2Control((ScreenSize) r->screenSize, (ColorMode) r->colorMode, SCR_BASE_2000,
+        SetBG2Control((ScreenSize) data->screenSize, (ColorMode) data->colourMode, SCR_BASE_2000,
             (CharBase)(bank + 1));
         break;
     case 3:
-        SetBG3Control((ScreenSize) r->screenSize, (ColorMode) r->colorMode, SCR_BASE_3000,
+        SetBG3Control((ScreenSize) data->screenSize, (ColorMode) data->colourMode, SCR_BASE_3000,
             (CharBase)(bank + 1));
         break;
     case 4:
-        SetSubBG0Control((ScreenSize) r->screenSize, (ColorMode) r->colorMode, SCR_BASE_0000,
+        SetSubBG0Control((ScreenSize) data->screenSize, (ColorMode) data->colourMode, SCR_BASE_0000,
             (CharBase)(bank + 1), EXT_PLTT_23);
         break;
     case 5:
-        SetSubBG1Control((ScreenSize) r->screenSize, (ColorMode) r->colorMode, SCR_BASE_1000,
+        SetSubBG1Control((ScreenSize) data->screenSize, (ColorMode) data->colourMode, SCR_BASE_1000,
             (CharBase)(bank + 1), EXT_PLTT_23);
         break;
     case 6:
-        SetSubBG2Control((ScreenSize) r->screenSize, (ColorMode) r->colorMode, SCR_BASE_2000,
+        SetSubBG2Control((ScreenSize) data->screenSize, (ColorMode) data->colourMode, SCR_BASE_2000,
             (CharBase)(bank + 1));
         break;
     case 7:
-        SetSubBG3Control((ScreenSize) r->screenSize, (ColorMode) r->colorMode, SCR_BASE_3000,
+        SetSubBG3Control((ScreenSize) data->screenSize, (ColorMode) data->colourMode, SCR_BASE_3000,
             (CharBase)(bank + 1));
         break;
     }
-    Script_SetBackgroundPriority(object);
-    Script_UpdateBackgroundPlanes(object);
-    GraphicsLoad_Init(&object->sub);
-    object->sub.x = object->pos.x >> 4;
-    object->sub.y = object->pos.y >> 4;
-    object->sub.map = 0;
-    object->sub.tileOffset = (r->flags & 4) ? -1 : r->offset - (bank << 14);
-    object->sub.paletteOffset = (r->flags & 8) ? -1 : (short)r->count;
-    object->sub.useExtendedPalette = (u16)((r->flags & 1) ? 1 : 0);
-    switch (object->kind) {
+    Script_SetBackgroundPriority(background);
+    Script_UpdateBackgroundPlanes(background);
+    GraphicsLoad_Init(&background->load);
+    background->load.x = background->pos.x >> 4;
+    background->load.y = background->pos.y >> 4;
+    background->load.map = 0;
+    background->load.tileOffset = (data->flags & 4) ? -1 : data->tileOffset - (bank << 14);
+    background->load.paletteOffset = (data->flags & 8) ? -1 : (short)data->paletteOffset;
+    background->load.useExtendedPalette = (u16)((data->flags & 1) ? 1 : 0);
+    switch (background->layer) {
     case 0:
-        object->sub.layer = 0;
-        object->sub.extendedSlot = Vram_GetBgExtPaletteBanks() == 0x20 ? 0 : 2;
+        background->load.layer = LAYER_BG0;
+        background->load.extendedSlot = Vram_GetBgExtPaletteBanks() == VRAM_BANK_F ? 0 : 2;
         break;
     case 1:
-        object->sub.layer = 1;
-        object->sub.extendedSlot = Vram_GetBgExtPaletteBanks() == 0x20 ? 1 : 3;
+        background->load.layer = LAYER_BG1;
+        background->load.extendedSlot = Vram_GetBgExtPaletteBanks() == VRAM_BANK_F ? 1 : 3;
         break;
     case 2:
-        object->sub.layer = 2;
-        object->sub.extendedSlot = 2;
+        background->load.layer = LAYER_BG2;
+        background->load.extendedSlot = 2;
         break;
     case 3:
-        object->sub.layer = 3;
-        object->sub.extendedSlot = 3;
+        background->load.layer = LAYER_BG3;
+        background->load.extendedSlot = 3;
         break;
     case 4:
-        object->sub.layer = 5;
-        object->sub.extendedSlot = 2;
+        background->load.layer = LAYER_DB_BG0;
+        background->load.extendedSlot = 2;
         break;
     case 5:
-        object->sub.layer = 6;
-        object->sub.extendedSlot = 3;
+        background->load.layer = LAYER_DB_BG1;
+        background->load.extendedSlot = 3;
         break;
     case 6:
-        object->sub.layer = 7;
-        object->sub.extendedSlot = 2;
+        background->load.layer = LAYER_DB_BG2;
+        background->load.extendedSlot = 2;
         break;
     case 7:
-        object->sub.layer = 8;
-        object->sub.extendedSlot = 3;
+        background->load.layer = LAYER_DB_BG3;
+        background->load.extendedSlot = 3;
         break;
     }
-    Script_QueueBackgroundLoad(object);
+    Script_QueueBackgroundLoad(background);
     return 1;
 }

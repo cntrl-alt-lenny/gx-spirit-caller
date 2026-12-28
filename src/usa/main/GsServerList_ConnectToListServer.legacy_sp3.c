@@ -1,4 +1,4 @@
-#include "game/socket_address.h"
+#include "../game/server_browser.h"
 
 #include <runtime/stdio.h>
 #include <runtime/string.h>
@@ -14,17 +14,9 @@ typedef struct HostEntry {
     unsigned int **addr_list;
 } HostEntry;
 
-struct Ctx {
-    char pad0[0xc];
-    signed char name[0x4a4];
-    int sock;
-};
-
 struct BytePair {
     u8 bytes[2];
 };
-
-
 
 extern const char *gGsListServerHostOverride;
 extern char gGsServerListHostFormat[];
@@ -32,47 +24,45 @@ extern char gGsServerListHostFormat[];
 extern int GsServerList_HashName(const signed char *s, unsigned int divisor);
 extern int Gs_ParseIpv4Address(char *text);
 extern HostEntry *SOC_GetHostByName(char *name);
-extern int Gs_OpenSocket(int unused0, int unused1, int unused2);
-extern int Gs_ConnectSocket(int sock, SocketAddress *addr, unsigned char len);
 extern int Gs_CloseSocket(int socket);
 
-int GsServerList_ConnectToListServer(struct Ctx *ctx) {
-    SocketAddress sa;
-    char buf[0x80];
+int GsServerList_ConnectToListServer(GsServerList *list) {
+    GsSockAddr address;
+    char hostName[0x80];
     struct BytePair *dst;
     const struct BytePair *src;
     int hash;
-    HostEntry *he;
+    HostEntry *host;
 
-    hash = GsServerList_HashName(ctx->name, 0x14);
+    hash = GsServerList_HashName((const signed char *)list->gameName, 20);
     if (gGsListServerHostOverride != 0) {
-        strcpy(buf, gGsListServerHostOverride);
+        strcpy(hostName, gGsListServerHostOverride);
     } else {
-        sprintf(buf, gGsServerListHostFormat, ctx->name, hash);
+        sprintf(hostName, gGsServerListHostFormat, list->gameName, hash);
     }
-    sa.family = 2;
-    sa.port = 0xee70;
-    sa.address = Gs_ParseIpv4Address(buf);
-    if (sa.address == -1) {
-        he = SOC_GetHostByName(buf);
-        if (he == 0) {
-            return 2;
+    address.family = 2;
+    address.port = 0xee70;
+    address.address = Gs_ParseIpv4Address(hostName);
+    if (address.address == -1) {
+        host = SOC_GetHostByName(hostName);
+        if (host == 0) {
+            return GS_LIST_LOOKUP_ERROR;
         }
-        dst = (struct BytePair *)&sa.address;
-        src = (const struct BytePair *)*he->addr_list;
+        dst = (struct BytePair *)&address.address;
+        src = (const struct BytePair *)*host->addr_list;
         dst[0] = src[0];
         dst[1] = src[1];
     }
-    if (ctx->sock == -1) {
-        ctx->sock = Gs_OpenSocket(2, 1, 0);
-        if (ctx->sock == -1) {
-            return 1;
+    if (list->socket == -1) {
+        list->socket = Gs_OpenSocket(2, 1, 0);
+        if (list->socket == -1) {
+            return GS_LIST_SOCKET_ERROR;
         }
     }
-    if (Gs_ConnectSocket(ctx->sock, &sa, 8) == 0) {
-        return 0;
+    if (Gs_ConnectSocket(list->socket, &address, sizeof(address)) == 0) {
+        return GS_LIST_OK;
     }
-    Gs_CloseSocket(ctx->sock);
-    ctx->sock = -1;
-    return 3;
+    Gs_CloseSocket(list->socket);
+    list->socket = -1;
+    return GS_LIST_CONNECTION_ERROR;
 }

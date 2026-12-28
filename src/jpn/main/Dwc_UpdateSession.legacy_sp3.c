@@ -1,4 +1,3 @@
-/* Dwc_UpdateSession: one step of all that goes on online; the game calls it again and again. */
 #include "../game/dwc_session.h"
 #include "../game/datagrams.h"
 
@@ -9,9 +8,9 @@ enum { SERVER_GO_ON = 1, SERVER_REFUSED_BIT_0, SERVER_REFUSED_BIT_1 };
 extern int Dwc_HandleLinkLoss(void);
 extern void Dwc_HandleBuddyMessage(GpConnection **gp, void *reply, void *user);
 extern void Dwc_HandleGpError(GpConnection **gp, void *reply, void *user);
-extern int Dwc_CheckGpResult(int result);
+extern int Dwc_CheckGpResult(int code);
 extern void Dwc_OnLinkLossStub(void);
-extern void DwcLogin_FailLogin(int error, int detail);
+extern void DwcLogin_FailLogin(int a0, int a1);
 extern void DwcLogin_UpdateLogin(void);
 extern void DwcLogin_StartLogin(void);
 extern void DwcFriends_NotifyBuddyStatus(GpConnection **gp, void *reply, void *user);
@@ -20,8 +19,8 @@ extern void DwcFriends_UpdateFriends(void);
 extern void DwcMatch_UpdateMatch(int runMatchLogic);
 extern void DwcData_UpdateTransfers(void);
 extern int Gs_PollAvailability(void);
-extern int Gp_SetCallback(GpConnection **gp, int event, GpCallbackFunction callback, void *user);
-extern int Gp_InitConnection(GpConnection **gp, int productId, int unk2);
+extern int Gp_SetCallback(GpConnection **pp, int index, GpCallbackFunction callback, void *user);
+extern int Gp_InitConnection(GpConnection **out, int productId, int namespaceId);
 extern void GsReport_StopReporting(GsReport *report);
 
 void Dwc_UpdateSession(void) {

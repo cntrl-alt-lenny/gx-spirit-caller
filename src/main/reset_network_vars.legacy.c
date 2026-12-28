@@ -1,81 +1,48 @@
 #include <nitro/mi.h>
 #include <nitro/os_sync.h>
 
-typedef struct {
-    char pad[0x64];
-    unsigned int flag;
-} ctx_020919d8_t;
+#include "game/cps.h"
+#include "game/dns_servers.h"
 
-typedef struct {
-    ctx_020919d8_t *ctx;
-    int active;
-    unsigned char state;
-} Conn;
-
-typedef struct Node {
-    char pad[0x68];
-    struct Node *next;
-    char pad6c[0x38];
-    Conn *conn;
-} Node;
-
-typedef struct {
-    char pad[8];
-    Node *head;
-} List;
-
-typedef struct {
-    char pad[4];
-    unsigned short active;
-    char pad6[0x2e];
-    void *arg;
-} Entry;
-
-extern int gOwnIpAddress, data_0219eed8, gSubnetMask, gDhcpServerAddress, gGatewayIpAddress;
-extern struct {
-    int a, b;
-} gDnsServers;
-
-extern char gArpCache[];
-extern List gOsThreadInfo;
-extern Entry gIpFragments[8];
-extern void (*gCpsFree)(void *);
+extern int data_0219eed8;
+extern u32 gSubnetMask, gDhcpServerAddress, gGatewayIpAddress;
+extern CpsReassembly gIpFragments[CPS_REASSEMBLY_COUNT];
 extern void CPSi_SslCleanup(void);
 
-void reset_network_vars(int arg) {
-    int was_active = gOwnIpAddress != 0;
-    Node *node;
+void reset_network_vars(int networkState) {
+    int hadAddress = gOwnIpAddress != 0;
+    OSThread *thread;
     int i;
-    Entry *entry;
+    CpsReassembly *entry;
 
-    data_0219eed8 = arg;
+    data_0219eed8 = networkState;
     gOwnIpAddress = 0;
     gSubnetMask = 0;
     gGatewayIpAddress = 0;
-    gDnsServers.a = 0;
-    gDnsServers.b = 0;
+    gDnsServers[0] = 0;
+    gDnsServers[1] = 0;
     gDhcpServerAddress = 0;
-    if (!was_active) {
+    if (!hadAddress) {
         return;
     }
-    MI_CpuFill8(gArpCache, 0, 0x60);
-    for (node = gOsThreadInfo.head; node; node = node->next) {
-        Conn *conn = node->conn;
+    MI_CpuFill8(gArpCache, 0, sizeof(gArpCache));
+    for (thread = gOsThreadInfo.list; thread; thread = thread->nextInList) {
+        CpsSocket *socket = thread->socket;
 
-        if (conn && conn->ctx) {
-            if (conn->state != 10 && conn->state != 11) {
-                conn->state = 0;
+        if (socket && socket->thread) {
+            if (socket->state != CPS_STATE_DATAGRAM && socket->state != CPS_STATE_PING) {
+                socket->state = CPS_STATE_CLOSED;
             }
-            if (conn->active) {
-                conn->active = 0;
-                OS_WakeupThreadDirect(conn->ctx);
+            if (socket->wait) {
+                socket->wait = CPS_WAIT_NONE;
+                OS_WakeupThreadDirect(socket->thread);
             }
         }
     }
-    for (entry = gIpFragments, i = 0; i < 8; i++, entry++) {
-        if (entry->active) {
-            gCpsFree(entry->arg);
-            entry->active = 0;
+    for (entry = gIpFragments, i = 0; i < CPS_REASSEMBLY_COUNT; i++, entry++) {
+        if (entry->count) {
+            gCpsFree(entry->buffer);
+            entry->count = 0;
         }
     }
     CPSi_SslCleanup();

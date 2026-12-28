@@ -5,10 +5,9 @@ extern int Card_GetSpellSpeed(int id);
 extern int Ov002_IsDamageStepReplyAllowed(int id, int event);
 extern int Ov002_IsSummonResponseCard(int a);
 
-/* May the effect start now? In reply to another effect its spell speed must be at least 2 and not
- * below that effect's. Otherwise a slow effect, three cards excepted, needs its player's main phase.
- * An event after EVENT_END_PHASE also stops it, unless that is a summon and the effect is in a monster
- * slot. */
+/* A reply needs speed 2 or higher and must keep up with the preceding link.
+ * Most slower effects require the acting player's Main Phase. Also check late events,
+ * Damage Step restrictions and replies to summons. */
 int Ov002_IsActivationTimingAllowed(Ov002Effect *effect, Ov002Effect *previous) {
     int actingPlayer = effect->player ^ effect->swapPlayer;
 
@@ -43,7 +42,7 @@ int Ov002_IsActivationTimingAllowed(Ov002Effect *effect, Ov002Effect *previous) 
                 }
                 if (summonedMonster == 0) {
                     if (actingPlayer == DUEL_INFO.localPlayer) {
-                        DUEL.unk1d80 = 22;
+                        DUEL.actionBlockReason = 22;
                     }
                     return 0;
                 }
@@ -51,7 +50,7 @@ int Ov002_IsActivationTimingAllowed(Ov002Effect *effect, Ov002Effect *previous) 
             if (!(DUEL.turnPlayer == actingPlayer &&
                     (DUEL.phase == MAIN_PHASE_1 || DUEL.phase == MAIN_PHASE_2))) {
                 if (actingPlayer == DUEL_INFO.localPlayer) {
-                    DUEL.unk1d80 = 22;
+                    DUEL.actionBlockReason = 22;
                 }
                 return 0;
             }
@@ -59,7 +58,7 @@ int Ov002_IsActivationTimingAllowed(Ov002Effect *effect, Ov002Effect *previous) 
     }
     if ((DUEL.flags & 1) && Ov002_IsDamageStepReplyAllowed(effect->id, effect->event) == 0) {
         if (actingPlayer == DUEL_INFO.localPlayer) {
-            DUEL.unk1d80 = 21;
+            DUEL.actionBlockReason = 21;
         }
         return 0;
     }

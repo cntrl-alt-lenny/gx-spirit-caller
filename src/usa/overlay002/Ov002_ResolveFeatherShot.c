@@ -2,15 +2,16 @@
 #include "../game/ov002_duel.h"
 #include "../game/ov002_effect.h"
 
-extern int Ov002_IsTargetStillThere(Ov002Effect *effect, int idx, int *out);
+extern int Ov002_IsTargetStillThere(Ov002Effect *effect, int index, int *location);
 extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_CountMonsters(int player);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
+        int kindAndParameter,
         unsigned short value);
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
 extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
-extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
 int Ov002_ResolveFeatherShot(Ov002Effect *self) {
     int out;

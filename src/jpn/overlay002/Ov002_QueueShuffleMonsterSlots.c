@@ -1,37 +1,22 @@
-#include "game/ov002_areas.h"
-#include "game/ov002_command_ids.h"
+#include "../game/ov002_turn.h"
+#include "../game/ov002_effects.h"
 
-#include "ov002_core.h"
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 
-/* Two views that step along the player's slots together, as the code here needs. */
-struct SlotState {
-    char pad0[0x6];
-    u16 battlePosition;
-    u16 faceUp;
-    char padA[0x14 - 0xa];
-};
-
-struct SlotCard {
-    u32 id : 13;
-    u32 : 19;
-    char pad4[0x10];
-};
-
-/* Queues a shuffle of those of the player's Monster slots in the mask that hold a face-down card
- * in Defense Position. Nothing is queued unless at least two of all five slots hold one; the
- * command does nothing with fewer than two in the mask. It carries the duel's random seed. */
+/* Require two eligible face-down defenders across the field. The requested mask
+ * can leave fewer than two in the command. */
 void Ov002_QueueShuffleMonsterSlots(unsigned int player, unsigned int mask) {
     int i, count;
     u32 seed;
-    struct SlotCard *card;
-    struct SlotState *state = (struct SlotState *)(gOv002_Duel + (player & 1) * 0x868);
+    Ov002Slot *card;
+    char *row = ROW_BYTES(player);
 
-    seed = *(u32 *)(data_ov002_022d008c + 0xce4); /* the random seed */
+    seed = TURN.randomSeed;
     count = 0;
-    card = (struct SlotCard *)((char *)state + 0x30); /* slots */
-    for (i = 0; i < MONSTER_SLOTS; i++, card++, state++) {
-        if (card->id != 0 && *(u16 *)((char *)state + 0x30 + 8) == 0 &&
-                *(u16 *)((char *)state + 0x30 + 6) != 0) {
+    card = &CURSOR_SLOT(row);
+    for (i = 0; i < MONSTER_SLOTS; i++, card++, row += sizeof(Ov002Slot)) {
+        if (card->card.id != 0 && CURSOR_SLOT(row).faceUp == 0 &&
+                CURSOR_SLOT(row).battlePosition != 0) {
             count++;
         } else {
             mask &= ~(1 << i);

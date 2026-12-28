@@ -27,10 +27,10 @@ void Save_ResetData(void) {
 
     data_0210593c.level = 1;
     data_0210593c.wifiLevel = 1;
-    gSaveState.data.points = 500;
+    SAVE_STATE.data.points = 500;
 
     language = Save_GetConsoleLanguage();
-    gSaveState.data.language = language;
+    SAVE_STATE.data.language = language;
 
     Save_SetOwnerName();
 

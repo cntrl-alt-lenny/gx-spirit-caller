@@ -1,3 +1,5 @@
+#include "game/data_strings.h"
+
 /* gScriptModelArchiveName (4 bytes, 4-aligned): string constant.
  * "ARC" (3 chars + NUL).
  * Reader(s): Script_LoadModel (relocs.txt from:0x020264e0 kind:load

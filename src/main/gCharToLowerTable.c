@@ -1,3 +1,5 @@
+#include "game/character_tables.h"
+
 /* gCharToLowerTable (128 bytes, 4-aligned). */
 
 const unsigned char gCharToLowerTable[128] = {

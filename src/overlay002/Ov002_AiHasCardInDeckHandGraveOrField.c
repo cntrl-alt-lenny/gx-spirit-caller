@@ -3,7 +3,7 @@
 extern int Ov002_CountInDeck(int self, int cardId);
 extern int Ov002_CountInHand(int player, int cardId);
 extern int Ov002_CountInGrave(int side, unsigned int id);
-extern int Ov002_CountSlotMatches(int self, int cardId);
+extern int Ov002_CountSlotMatches(int player, int cardId);
 
 int Ov002_AiHasCardInDeckHandGraveOrField(int player, int cardId) {
     if (Ov002_CountInDeck(player, (unsigned short)cardId)) {

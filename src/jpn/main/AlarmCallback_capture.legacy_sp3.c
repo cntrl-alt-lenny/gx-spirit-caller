@@ -1,60 +1,51 @@
+#include "../game/message_queues.h"
+
 #include <nitro/os_cache.h>
 #include <nitro/os_sync.h>
 
-typedef struct Context Context;
+#include "../game/library_objects.h"
+
 typedef struct {
-    Context *owner;
+    SndCapture *owner;
     int size;
     int offset;
-    char *first;
-    char *second;
-} Entry;
-struct Context {
-    int pad0[2];
-    int arg;
-    char *first;
-    char *second;
-    int pad14;
-    int size;
-    int index;
-    int pad20[4];
-    int count;
-    void (*callback)(char *, char *, int, int, int);
-    int extra;
-};
+    char *left;
+    char *right;
+} CaptureMessage;
+
 extern int gSndCaptureThreadCreated;
 extern int gSndCaptureMessageIndex;
-extern char gSndCaptureMessageQueue[];
-extern Entry gSndCaptureMessages[];
+extern CaptureMessage gSndCaptureMessages[];
 
+/* Queue the completed stereo block, or deliver it here without a capture thread. */
 void AlarmCallback_capture(void *arg) {
-    Context *p = arg;
-    char *first;
-    char *second;
-    int size = p->size;
-    int offset = size * p->index;
+    SndCapture *capture = arg;
+    char *left;
+    char *right;
+    int size = capture->bytesPerBlock;
+    int offset = size * capture->blockIndex;
 
-    first = p->first + offset;
-    second = p->second + offset;
+    left = capture->buffer[0] + offset;
+    right = capture->buffer[1] + offset;
     if (gSndCaptureThreadCreated) {
-        Entry *entry = &gSndCaptureMessages[gSndCaptureMessageIndex];
+        CaptureMessage *entry = &gSndCaptureMessages[gSndCaptureMessageIndex];
 
-        entry->owner = p;
+        entry->owner = capture;
         entry->size = size;
         entry->offset = offset;
-        entry->first = first;
-        entry->second = second;
-        OS_SendMessage(gSndCaptureMessageQueue, entry, 0);
+        entry->left = left;
+        entry->right = right;
+        OS_SendMessage(&gSndCaptureMessageQueue, entry, 0);
         if (++gSndCaptureMessageIndex >= 8) {
             gSndCaptureMessageIndex = 0;
         }
     } else {
-        DC_InvalidateRange(first, size);
-        DC_InvalidateRange(second, size);
-        p->callback(first, second, size, p->arg, p->extra);
+        DC_InvalidateRange(left, size);
+        DC_InvalidateRange(right, size);
+        capture->callback(left, right, size, capture->format, capture->callbackArg);
     }
-    p->index++;
-    if (p->index >= p->count) {
-        p->index = 0;
+    capture->blockIndex++;
+    if (capture->blockIndex >= capture->blocksPerBuffer) {
+        capture->blockIndex = 0;
     }
 }

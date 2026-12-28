@@ -1,26 +1,27 @@
+#include "game/sound_handle.h"
+
 struct Obj {
-    int f0;
-    int pad4;
-    int f8;
-    int fc;
-    int f10;
+    WaveChannel wave;
+    int commandFinished;
+    unsigned int commandTag;
 };
-extern int SND_IsFinishedCommandTag(unsigned int a);
+extern int SND_IsFinishedCommandTag(unsigned int arg);
 extern int SND_GetChannelStatus(void);
 
-int NNS_SndWaveOutIsPlaying(struct Obj *o) {
-    if (o->f8 == 0) {
+/* Keep an active channel marked as playing while its command is pending. */
+int NNS_SndWaveOutIsPlaying(struct Obj *output) {
+    if (output->wave.active == 0) {
         return 0;
     }
-    if (o->fc == 0) {
-        if (SND_IsFinishedCommandTag(o->f10) == 0) {
+    if (output->commandFinished == 0) {
+        if (SND_IsFinishedCommandTag(output->commandTag) == 0) {
             return 1;
         }
-        o->fc = 1;
+        output->commandFinished = 1;
     }
-    if ((1 << o->f0) & SND_GetChannelStatus()) {
+    if ((1 << output->wave.channel) & SND_GetChannelStatus()) {
         return 1;
     }
-    o->f8 = 0;
+    output->wave.active = 0;
     return 0;
 }

@@ -40,6 +40,7 @@ src/overlay011/ov011_highlight.c:
 src/overlay011/Ov011_ShowChoiceText.c:
     complete
     .text start:0x021ca9e8 end:0x021caafc
+    .rodata start:0x021d33bc end:0x021d3594
 
 src/overlay011/Ov011_GetPlayerPicture.c:
     complete
@@ -223,15 +224,9 @@ src/overlay011/sinit_ov011_021d3620.c:
     complete
     .init start:0x021d3620 end:0x021d3654
 
-
-
-
-
-
-
-
-
-
+src/overlay011/data/ov011_islandPaths.c:
+    complete
+    .data start:0x021d3660 end:0x021d38a8
 
 src/overlay011/ov011_paths.c:
     complete
@@ -240,6 +235,10 @@ src/overlay011/ov011_paths.c:
 src/overlay011/ov011_area_paths.c:
     complete
     .data start:0x021d38e8 end:0x021d39e0
+
+src/overlay011/data/ov011_mapPaths.c:
+    complete
+    .data start:0x021d39e0 end:0x021d3fcc
 
 src/overlay011/gOv011_PathFaceIcon.c:
     complete

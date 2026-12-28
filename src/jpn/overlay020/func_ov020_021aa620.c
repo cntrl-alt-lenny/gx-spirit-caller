@@ -325,7 +325,7 @@ extern void *gOv020_BgFiles[6];
 extern struct {
     char *file;
     int unk04[3];
-} gOv020_SpriteNcgrFiles[], gOv020_SpriteNclrFiles[], gOv020_SpriteNanrFiles[],
+} gOv020_SpriteFiles[], gOv020_SpriteNclrFiles[], gOv020_SpriteNanrFiles[],
     gOv020_SpriteNcerFiles[];
 extern const u16 gOv020_WrongAnswerTexts[4];
 extern const int gOv020_AnimationCounts[2];
@@ -914,7 +914,7 @@ void Ov020_LoadSpriteGraphics(int set, int vram, int pictureOffset, int coloursO
     void *pictureFile;
     void *coloursFile;
 
-    pictureFile = SpriteFile_LoadPicture(&picture, gOv020_SpriteNcgrFiles[set].file);
+    pictureFile = SpriteFile_LoadPicture(&picture, gOv020_SpriteFiles[set].file);
     NNS_G2dLoadImage1DMapping(picture, pictureOffset, vram, gOv020_ImageProxy);
     Task_Invoke(pictureFile);
     coloursFile = SpriteFile_LoadPalette(&colours, gOv020_SpriteNclrFiles[set].file);

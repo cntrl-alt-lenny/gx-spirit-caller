@@ -5,7 +5,7 @@
 extern void NNS_SndCaptureStopEffect(void);
 extern SndCapture gNNSi_SndCaptureState;
 extern int NNSi_SndCaptureStart(int type, char *left, char *right, unsigned int size, int format,
-    int captureArg1, int captureArg2, int loop, int sampleRate, int volume, int leftPan,
+    int optionBit28, int optionBit27, int loop, int sampleRate, int volume, int leftPan,
     int rightPan, int blocksPerBuffer, SndCaptureCallback callback, int arg);
 
 /* Runs the whole output through callback, block by block. buffer is halved between left and right.

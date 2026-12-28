@@ -1,8 +1,8 @@
 #include "game/ov002_effect_steps.h"
 
 extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot, int toggleFace,
-        int limit);
-extern void Ov002_QueueEquipLink(int player, int source, int target);
+        int minFlipKind);
+extern void Ov002_QueueEquipLink(int player, int packedSource, int packedTarget);
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
 

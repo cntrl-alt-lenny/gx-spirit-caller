@@ -54,7 +54,7 @@ typedef struct {
     const short *soundFrames[SIZES];    /* when to play it; -1 ends the list */
 } Attack;                           /* 0x20 bytes */
 #define ATTACKS 19
-extern const Attack gOv007_Attacks[ATTACKS];
+extern Attack gOv007_Attacks[ATTACKS];
 
 /* Values that all scripts can read: the first is a set of flags, and the third a position. */
 enum { SHARED_FLAGS, SHARED_POSITION = 2 };
@@ -123,7 +123,8 @@ extern void Object3d_Init(int count);          /* room for so many models */
 extern void Object3d_Finish(void);                /* frees it */
 extern void Object3d_Update(void);                /* the animations of the models */
 extern void Object3d_Draw(void);                /* draws the models */
-extern int TextureVram_Init(u16 textureBanks, u16 paletteBanks, u32 size, u32 source, u32 arg);
+extern int TextureVram_Init(u16 textureBanks, u16 paletteBanks, u32 compressedEnd,
+        u32 compressedStart, u32 paletteStart);
 extern int gManualSort, gDepthBufferW;        /* the two bits for the end of a 3D frame */
 extern void Text_LoadFontsTo(int mask, char *dst, int unused);   /* a font for that memory */
 

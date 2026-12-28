@@ -8,8 +8,10 @@ enum { TRIBUTE_SPRITE_EFFECT = 0x3a, FUSION_SPRITE_EFFECT = 0x36 };
     ((argument) == 0 ? TRIBUTE_SPRITE_EFFECT : FUSION_SPRITE_EFFECT)
 
 extern Ov002BoardView gOv002_BoardView;
-extern Ov002BoardCard *Ov002_FetchBoardCardEntry(struct Ov002BoardEntries *board, int player, int area, int index);
-extern int Ov002_GetDuelEffectPosition(Ov002Animation *effects, int player, int area, int index, struct Ov002EffectPoint *out);
+extern Ov002BoardCard *Ov002_FetchBoardCardEntry(Ov002BoardEntries *board, int player,
+        int area, int index);
+extern int Ov002_GetDuelEffectPosition(Ov002Animation *effects, int player, int area,
+        int index, Ov002EffectPoint *out);
 struct SoundEntry;
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
@@ -30,7 +32,8 @@ int Ov002_UpdateMaterialEffect(Ov002Animation *self) {
     case 0: {
         Ov002BoardLocation selection = self->selected;
         Ov002SpriteEffect *array = gOv002_SpriteEffects;
-        Ov002BoardCard *entry = Ov002_FetchBoardCardEntry(&gOv002_BoardView.entries, selection.player,
+        Ov002BoardCard *entry = Ov002_FetchBoardCardEntry(&gOv002_BoardView.entries,
+                selection.player,
                 selection.area, selection.index);
         int flags;
 
@@ -59,7 +62,7 @@ int Ov002_UpdateMaterialEffect(Ov002Animation *self) {
         if (self->nextMaterial >= 5) {
             self->nextMaterial = 0;
         }
-        self->unkD34 = 0;
+        self->signalMaterial = 0;
         self->step = 1;
         self->timer = 0;
         break;
@@ -70,7 +73,7 @@ int Ov002_UpdateMaterialEffect(Ov002Animation *self) {
             Sound_PlayEffect(0x3f, -1, 0, 1);
         } else if ((self->argument == 0 && self->timer == 45) || (self->argument != 0 &&
                 self->timer == 25)) {
-            self->unkD34 = 1;
+            self->signalMaterial = 1;
         }
         if (contains(array, MATERIAL_SPRITE_EFFECT(self->argument))) {
             break;
@@ -80,7 +83,7 @@ int Ov002_UpdateMaterialEffect(Ov002Animation *self) {
         break;
     }
     case 2:
-        self->unkD34 = 0;
+        self->signalMaterial = 0;
         self->recovery = EFFECT_RECOVERY_TICKS;
         self->hideCardTicks = 3;
         self->mode = DUEL_EFFECT_NONE;

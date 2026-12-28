@@ -2,7 +2,7 @@
 
 extern int gOv002_PlayerTypes[];
 
-extern void Ov002_RecordSlotAttack(int self, int slot);
+extern void Ov002_RecordSlotAttack(int player, int slot);
 extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
 
 /* An attack still counts when it is negated. */

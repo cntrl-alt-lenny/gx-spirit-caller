@@ -1,6 +1,7 @@
-/* DwcAp_GetErrorCode: 2-deref read of word at offset 0xc. */
+#include "../game/dwc_session.h"
 
-extern char *gDwcApContext;
+extern DwcApContext *gDwcApContext;
+
 int DwcAp_GetErrorCode(void) {
-    return *(int *)(gDwcApContext + 0xc);
+    return gDwcApContext->error;
 }

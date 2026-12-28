@@ -1,74 +1,49 @@
-#include <nitro/mi.h>
+#include "game/script_objects.h"
 
-typedef struct {
-    char pad0[0x68];
-    char *resource;
-    unsigned char kind;
-    char pad6d[0x63];
-    void *buffer;
-    char padd4[4];
-    short value;
-    short duration;
-    short counter;
-    unsigned short b0 : 1;
-    unsigned short b1 : 1;
-    unsigned short b2 : 1;
-    unsigned short b3 : 1;
-} Obj;
-
-/* As in game/script_objects.h. */
-typedef struct ScriptLoadCancel {
-    int match;
-    void *owner;
-    int parts;
-} ScriptLoadCancel;
-
-extern void *Task_PostLocked(int size, int alignment, int group);
-extern void Task_InvokeLocked(void *block);
-extern void *File_Load(char *path, int alignment, int group);
 struct GraphicsFile;
-extern unsigned short *GraphicsFile_GetPalette(struct GraphicsFile *file);
-extern int LoadQueue_CancelParts(ScriptLoadCancel *cancel);
-extern int Script_StepBackgroundPalette(Obj *obj);
+extern u16 *GraphicsFile_GetPalette(struct GraphicsFile *file);
+extern int Script_StepBackgroundPalette(ScriptBackground *background);
 
-int Script_SetBackgroundPaletteTransition(Obj *o, int value, int duration) {
-    o->b3 = 0;
+/* Negative duration releases saved colours. Zero applies full brightness adjustment once
+ * if a palette is available or can be made. Otherwise only the settings are saved. */
+int Script_SetBackgroundPaletteTransition(ScriptBackground *background, int amount, int duration) {
+    background->paletteFading = 0;
     if (duration < 0) {
-        if (o->buffer != 0) {
-            Task_InvokeLocked(o->buffer);
-            o->buffer = 0;
+        if (background->paletteBuffer != 0) {
+            Task_InvokeLocked(background->paletteBuffer);
+            background->paletteBuffer = 0;
         }
     } else {
-        if (o->buffer == 0 && o->b2) {
-            int size = (o->kind == 1 ? 0x100 : 0x10) * 2;
+        if (background->paletteBuffer == 0 && background->hasData) {
+            int size = (background->data.colourMode == 1 ? 0x100 : 0x10) * 2;
             void *handle;
             void *dest;
             void *source;
 
-            o->buffer = Task_PostLocked(size, 4, 0);
-            Fill32(0, o->buffer, size);
-            handle = File_Load(o->resource, 4, 0);
-            dest = o->buffer;
+            background->paletteBuffer = Task_PostLocked(size, 4, 0);
+            Fill32(0, background->paletteBuffer, size);
+            handle = File_Load(background->data.file, 4, 0);
+            dest = background->paletteBuffer;
             source = GraphicsFile_GetPalette(handle);
             Copy32(source, dest, size);
             Task_InvokeLocked(handle);
         }
-        o->value = value;
-        o->duration = duration;
-        o->counter = 0;
-        o->b3 = (unsigned short)(duration != 0);
-        if (duration == 0 && o->buffer != 0) {
+        background->fadeAmount = amount;
+        background->fadeDuration = duration;
+        background->fadeStep = 0;
+        background->paletteFading = (unsigned short)(duration != 0);
+        if (duration == 0 && background->paletteBuffer != 0) {
             ScriptLoadCancel request;
 
             request.match = 0;
-            request.owner = o;
-            request.parts = 2;
+            request.owner = background;
+            request.parts = CANCEL_PALETTE;
             LoadQueue_CancelParts(&request);
-            o->duration = 2;
-            o->counter = 1;
-            Script_StepBackgroundPalette(o);
-            o->duration = 0;
-            o->counter = 0;
+            background->fadeDuration = 2;
+            background->fadeStep = 1;
+            Script_StepBackgroundPalette(background);
+            background->fadeDuration = 0;
+            background->fadeStep = 0;
         }
     }
     return 1;

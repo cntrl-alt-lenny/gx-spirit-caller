@@ -2,7 +2,7 @@
 
 extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
 extern void Ov002_RequestCardPromptWithValue(int player, int effectId, int value);
-extern void Ov002_RequestAttribute(int player, int effectId, int low, int high);
+extern void Ov002_RequestAttribute(int player, int effectId, int count, int allowedAttributes);
 
 int Ov002_ChooseAttribute(Ov002Effect *effect) {
     switch (EFFECTS.choiceState) {

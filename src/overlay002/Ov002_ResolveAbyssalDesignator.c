@@ -3,7 +3,7 @@
 
 extern int Ov002_FindInHand(int player, u32 copy);
 extern void Ov002_SendHandCardToGrave(int player, void *card, int opposing);
-extern void Ov002_QueueRemoveFromPlayOrSendToGrave(int player, int copy, int opposing);
+extern void Ov002_QueueRemoveFromPlayOrSendToGrave(int player, int copy, int opposingEffect);
 extern void Ov002_QueueSetHandOpen(int player, int open);
 extern void Ov002_QueueDeckShuffle(int player);
 extern void Ov002_RequestShowOtherDeck(int player);

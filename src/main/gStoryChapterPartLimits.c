@@ -1,4 +1,6 @@
-/* gStoryChapterPartLimits (64 bytes, 4-aligned). */
+#include "game/story_tables.h"
+
+/* Four words from byte 48 (5000, 0x64000, 50, 5000) have no known reader. */
 
 const unsigned char gStoryChapterPartLimits[64] = {
     0x03, 0x0a, 0x06, 0x09, 0x04, 0x03, 0x03, 0x03, 0x01, 0x07, 0x01, 0x01,

@@ -5,7 +5,7 @@ extern int SOCL_Close(struct Socket *socket);
 extern int SOCL_IsClosed(int socket);
 extern void SOCLi_TrashSocket(void);
 extern int CPS_CalmDown(void);
-extern void WCM_SetRecvDCFCallback(int callback);
+extern void WCM_SetRecvDCFCallback(void (*callback)(void *, void *, unsigned char *, unsigned int));
 
 int SOCL_CalmDown(void) {
     int r4;

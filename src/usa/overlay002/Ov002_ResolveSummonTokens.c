@@ -1,8 +1,9 @@
+#include "../game/ov002_summon.h"
 #include "../game/ov002_effect_steps.h"
 
 extern int Ov002_CountMonsters(int player);
-extern int Ov002_CountFreeMonsterZones(int arg0);
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CountFreeMonsterZones(int player);
+extern int Ov002_CanSpecialSummon(int player);
 extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
@@ -12,7 +13,7 @@ extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp
 int Ov002_ResolveSummonTokens(Ov002Effect *effect) {
     int card = 0;
     int count = 0;
-    int mode = 2;
+    int position = ASK_POSITION;
 
     switch (effect->id) {
     case MULTIPLICATION_OF_ANTS:
@@ -22,22 +23,22 @@ int Ov002_ResolveSummonTokens(Ov002Effect *effect) {
     case TRICKYS_MAGIC_4:
         card = TRICKY_TOKEN;
         count = Ov002_CountMonsters(1 - effect->player);
-        mode = 1;
+        position = SUMMON_DEFENCE;
         break;
     case 0x1810:
         card = 0x1813;
         count = effect->targets[0];
-        mode = 1;
+        position = SUMMON_DEFENCE;
         break;
     case PHANTASMAL_MARTYRS:
         card = PHANTASMAL_MARTYR_TOKEN;
         count = 3;
-        mode = 0;
+        position = SUMMON_ATTACK;
         break;
     case DANDYLION:
         card = FLUFFY_TOKEN;
         count = 2;
-        mode = 1;
+        position = SUMMON_DEFENCE;
         break;
     case 0x1a62:
         card = 0x189c;
@@ -63,7 +64,7 @@ int Ov002_ResolveSummonTokens(Ov002Effect *effect) {
             Ov002CardWord rec = {0};
             rec.id = card;
             rec.player = effect->player;
-            Ov002_StartSpecialSummon(effect->player, &rec, 1, mode, 1);
+            Ov002_StartSpecialSummon(effect->player, &rec, 1, position, 1);
             EFFECTS.targetIndex++;
             return 0x7f;
         }

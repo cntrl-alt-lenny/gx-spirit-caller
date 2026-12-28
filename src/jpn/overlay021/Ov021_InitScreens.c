@@ -2,8 +2,9 @@
 #include <nitro/gx.h>
 
 extern void Object3d_Init(int count);           /* makes room for 3D objects */
-extern int TextureVram_Init(u16 textureBanks, u16 paletteBanks, u32 size, u32 source,
-        u32 paletteSize);
+extern int TextureVram_Init(u16 textureBanks, u16 paletteBanks, u32 compressedEnd,
+        u32 compressedStart,
+        u32 paletteStart);
 
 /* The two bits of SWAP_BUFFERS, sent by Ov021_DrawScripts. */
 extern int gManualSort;                       /* sort transparent polygons by hand */

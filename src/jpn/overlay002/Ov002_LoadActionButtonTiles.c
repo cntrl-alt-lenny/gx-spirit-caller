@@ -5,7 +5,7 @@ struct Ov002ButtonPanel;
 typedef int s32;
 extern void *File_Load(const char *path, int alignment, int group);
 extern void Task_Invoke(void *block);
-extern char *data_ov002_022ca3d4[];
+extern char *const data_ov002_022ca3d4[];
 extern char gOv002_ActionButtonPathFormat[];
 
 void Ov002_LoadActionButtonTiles(struct Ov002ButtonPanel *unused, int slot, int action) {

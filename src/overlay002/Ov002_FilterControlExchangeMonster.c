@@ -4,7 +4,7 @@
 enum { CREATURE_SWAP = 0x142a };
 
 extern int Ov002_CanChangeControl(int self, int idx, int id);
-extern int Ov002_IsUnaffectedBySpell(int a, int b, int c);
+extern int Ov002_IsUnaffectedBySpell(int player, int slot, int opposingEffect);
 
 int Ov002_FilterControlExchangeMonster(int player,int area, int index) {
     int slot = area + index;

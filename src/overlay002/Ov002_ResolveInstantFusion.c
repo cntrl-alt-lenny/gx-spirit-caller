@@ -26,7 +26,7 @@ int Ov002_ResolveInstantFusion(Ov002Effect *effect, Ov002Effect *previous) {
             FUSION.fusionCopy = Ov002_GetChosenListCard()->index * 2 + card->player;
         }
         FUSION.required = 0;
-        FUSION.unk6b0 = 0;
+        FUSION.blockSubstitutes = 0;
         FUSION.index = 0;
         FUSION.materialCodes[0] = 0;
         return 0x63;

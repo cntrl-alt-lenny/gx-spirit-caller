@@ -1,15 +1,5 @@
-/* gDuelSelectPaletteSwapFormat (24 bytes, main .data, cm-restock-carve-7): opaque 6-word array,
- * real ROM bytes verified via extract/eur/arm9/arm9.bin + cross-checked
- * against config/eur/arm9/relocs.txt for every relocated word (0/6
- * words are relocations to other main addresses, annotated per-word below).
- * Reader: Duel_RunSelectScene.s (opaque .word literal load)
- */
+#include "game/duel_select_text.h"
 
-unsigned int gDuelSelectPaletteSwapFormat[6] = {
-    0x8c837083,
-    0x67836283,
-    0x5b814983,
-    0x5b816f83,
-    0xd691b78d,
-    0x0073253a,
-};
+/* Menu text in Shift-JIS. */
+signed char gDuelSelectPaletteSwapFormat[24] =
+    "\x83\x70\x83\x8c\x83\x62\x83\x67\x83\x49\x81\x5b\x83\x6f\x81\x5b\x8d\xb7\x91\xd6\x3a\x25\x73";

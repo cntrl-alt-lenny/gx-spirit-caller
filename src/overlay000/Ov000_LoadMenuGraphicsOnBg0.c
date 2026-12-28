@@ -24,7 +24,7 @@ void Ov000_LoadMenuGraphicsOnBg0(int size) {
     load.y = 0;
     load.map = 0;
     load.tileOffset = TILE_SIZE;
-    load.unk20 = PALETTE_SIZE;
+    load.paletteBytes = PALETTE_SIZE;
     load.paletteOffset = 12 * PALETTE_SIZE;
     GraphicsLoad_Run(&load);
     Task_InvokeLocked(load.file);
@@ -37,7 +37,7 @@ void Ov000_LoadMenuGraphicsOnBg0(int size) {
 
     files = gOv000_ButtonFilesOnBg0;
     Sprite_DoNothing();
-    /* The last argument is wrong, as in Ov000_LoadMenuGraphics. */
+    /* SpriteSet_Load writes cell and animation handles through the pointer in iconsLoaded[0]. */
     SpriteSet_Load(&gOv000_Story_Window.iconAnimations, &gOv000_Story_IconCells, gOv000_WindowButtons,
         0x1dc00, 15 * PALETTE_SIZE, ENGINE_MAIN, &files, 0, PALETTE_SIZE,
         gOv000_Story.window.iconsLoaded[0]);

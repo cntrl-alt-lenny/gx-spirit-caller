@@ -20,7 +20,7 @@ int Ov004_MakeWarpFirstKey(WarpFirstKey *key, WarpSockaddr *unused) {
         __memcpy(&key->high, &bssid, sizeof(bssid));
         __memcpy(&key->low, &own, sizeof(own));
     }
-    if (gOv004_WarpShowsAddresses != 0) {
+    if (gOv004_WarpFormatsAddresses != 0) {
         Ov004_FormatWarpMac(ownText, &own);
         Ov004_FormatWarpMac(bssidText, &bssid);
     }

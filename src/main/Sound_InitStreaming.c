@@ -42,7 +42,7 @@ void Sound_InitStreaming(int priority) {
     }
     for (i = 0; i < SOUND_STREAM_PLAYER_COUNT; i++, player++) {
         player->playerNo = i;
-        player->unk60 = player->unk64 = file.open.file.top; /* where it starts on the card */
+        player->romBase[0] = player->romBase[1] = file.open.file.top; /* where it starts on the card */
         NNS_SndStrmInit((struct SndStrm *)player->strm);
         player->flags = 0;
         player->header = 0;

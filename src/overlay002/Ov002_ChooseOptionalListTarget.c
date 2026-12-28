@@ -11,7 +11,7 @@ extern int gOv002_PlayerTypes[];
 
 extern int Ov002_CanActivateWithListableCard(Ov002Effect *effect, Ov002Effect *unusedContext);
 extern int Ov002_AskYesNo(int text);
-extern int Ov002_ChooseListTarget(Ov002Effect *effect, Ov002Effect *b);
+extern int Ov002_ChooseListTarget(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 
 int Ov002_ChooseOptionalListTarget(Ov002Effect *self, Ov002Effect *b) {
     if (Ov002_CanActivateWithListableCard(self, b) == 0) {

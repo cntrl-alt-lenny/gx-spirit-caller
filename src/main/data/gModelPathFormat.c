@@ -1,3 +1,5 @@
+#include "game/data_strings.h"
+
 /* gModelPathFormat (8 bytes, 4-aligned): OS_SPrintf-style format string.
  * "ARC:/%s" (7 chars + NUL).
  * Reader(s): Script_LoadModel (relocs.txt from:0x020264ec kind:load

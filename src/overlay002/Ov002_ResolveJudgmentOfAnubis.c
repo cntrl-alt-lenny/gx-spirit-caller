@@ -9,7 +9,7 @@ extern void Ov002_StartKind10SlotSelection(int player, int selectionCard, Ov002S
 extern int Ov002_IsTargetPicked(void);
 extern void Ov002_BeginEventGroup(void);
 extern int Ov002_DestroySlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_GetSlotAttack(int player, int slot);
 extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
 extern void Ov002_EndEventGroup(void);
 

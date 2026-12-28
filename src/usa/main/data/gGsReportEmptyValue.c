@@ -1,3 +1,5 @@
+#include "../../game/network_text.h"
+
 /* Bundle covers [0x0210168c..0x02101698) = 12 bytes.
  * The leading 4 zero bytes (value=0 W6-rejected candidate) and the
  * non-zero neighbour content are claimed together so the .data
@@ -10,11 +12,6 @@
 
 /* Zero-valued words here live in .data, not .bss. */
 #pragma explicit_zero_data on
-unsigned int gGsReportEmptyValue[1] = {
-    0x00000000,  /* "...." */
-};
+char gGsReportEmptyValue[4] = "";
 
-unsigned int gGsReportIndexedKeyFormat[2] = {
-    0x64257325,  /* "%s%d" */
-    0x00000000,  /* "...." */
-};
+char gGsReportIndexedKeyFormat[8] = "%s%d";

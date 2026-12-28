@@ -1,3 +1,5 @@
+#include "game/sound_mutexes.h"
+
 #include <nitro/os_thread.h>
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
@@ -10,8 +12,6 @@ extern void Sound_FreeStreamBlocks(SoundStreamPlayer *player);
 extern void Sound_StartStreamRamp88(SoundStreamPlayer *player, int target, int frames);
 extern void NNS_SndStrmStop(SndStrm *strm);
 extern void NNS_SndStrmFreeChannel(SndStrm *strm);
-extern char gSoundLoaderMutex[];        /* the mutex of loading */
-extern char gSoundStreamMutex[];        /* the mutex of the streams */
 
 /* Stops a player and frees it; with fadeFrames, starts a fade to the stop instead. */
 void Sound_StopStream(SoundStreamPlayer *player, int fadeFrames) {
@@ -27,8 +27,8 @@ void Sound_StopStream(SoundStreamPlayer *player, int fadeFrames) {
         return;
     }
     gSoundLoaderMutexWanted = 1;
-    OS_LockMutex(gSoundLoaderMutex);
-    OS_LockMutex(gSoundStreamMutex);
+    OS_LockMutex(&gSoundLoaderMutex);
+    OS_LockMutex(&gSoundStreamMutex);
     player->flags |= SOUND_STREAM_STOPPED;
     NNS_SndStrmStop((SndStrm *)player->strm);
     if (!(player->flags & SOUND_STREAM_NOT_STARTED)) {
@@ -51,7 +51,7 @@ void Sound_StopStream(SoundStreamPlayer *player, int fadeFrames) {
     Sound_FreeStreamBlocks(player);
     player->flags = 0;
     *player->owner = 0;
-    OS_UnlockMutex((OSMutex *)gSoundStreamMutex);
-    OS_UnlockMutex((OSMutex *)gSoundLoaderMutex);
+    OS_UnlockMutex((OSMutex *)&gSoundStreamMutex);
+    OS_UnlockMutex((OSMutex *)&gSoundLoaderMutex);
     gSoundLoaderMutexWanted = 0;
 }

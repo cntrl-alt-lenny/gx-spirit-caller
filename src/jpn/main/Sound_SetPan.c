@@ -3,7 +3,7 @@
 struct SoundStreamPlayer;
 extern void Sound_FadeStreamPan(struct SoundStreamPlayer *outer, int target, unsigned short frames);
 extern void NNS_SndWaveOutSetPan(WaveChannel *self, int arg);
-extern void Snd_SetHandleTrackPan(SndHandle *pp, unsigned int mask, int value);
+extern void Snd_SetHandleTrackPan(SndHandle *handle, unsigned int trackMask, int pan);
 
 int Sound_SetPan(int id, int pan, unsigned short frames) {
     SoundEntry *entry = Sound_FindEntry(id);

@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "game/data_strings.h"
 
-int gMbRomArchiveName = 0x6d6f72;
+char gMbRomArchiveName[4] = "rom";

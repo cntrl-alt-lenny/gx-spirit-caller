@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "../../game/network_text.h"
 
-int gHttpStatusOkText = 0x303032;
+char gHttpStatusOkText[4] = "200";

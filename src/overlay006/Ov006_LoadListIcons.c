@@ -1,8 +1,8 @@
 #include "game/ov006_core.h"
 
-extern const char gOv006_PathInfoIcons[];       /* /trunk/info_icon */
-extern const char gOv006_PathInfoNumbers[];     /* /trunk/info_num */
-extern const char gOv006_PathInfoLimits[];      /* /trunk/info_limit */
+extern char gOv006_PathInfoIcons[];       /* /trunk/info_icon */
+extern char gOv006_PathInfoNumbers[];     /* /trunk/info_num */
+extern char gOv006_PathInfoLimits[];      /* /trunk/info_limit */
 
 /* The small pictures for the rows with names. */
 int Ov006_LoadListIcons(ListPage *page) {

@@ -1,13 +1,7 @@
+#include "../game/ov002_duel_tables.h"
 #include "game/ov002_effect_cards.h"
 #include "../game/ov002_field.h"
 #include "../game/ov002_summon.h"
-
-#define GATE_GUARDIAN_PARTS 3
-
-typedef struct {
-    int values[GATE_GUARDIAN_PARTS];
-} PartIds;
-extern PartIds gOv002_GateGuardianMaterialIds;     /* the three cards to Tribute */
 
 extern int Ov002_CountFreeMonsterZones(int player);
 extern int Ov002_CountActiveCards(int id);
@@ -19,14 +13,14 @@ extern int Ov002_IsZoneUsable(int player, int slot);
  * and a Monster Zone must be free or become free. */
 int Ov002_CanSummonGateGuardian(int player) {
     int availableZones = Ov002_CountFreeMonsterZones(player);
-    PartIds required = gOv002_GateGuardianMaterialIds;
+    Ov002SummonMaterials required = gOv002_GateGuardianMaterialIds;
     int i;
 
     if (Ov002_CountActiveCards(MASK_OF_RESTRICT) > 0) {
         return 0;
     }
-    for (i = 0; i < GATE_GUARDIAN_PARTS; i++) {
-        int id = required.values[i];
+    for (i = 0; i < SUMMON_MATERIAL_COUNT; i++) {
+        int id = required.ids[i];
         int found = 0;
         int slot;
 

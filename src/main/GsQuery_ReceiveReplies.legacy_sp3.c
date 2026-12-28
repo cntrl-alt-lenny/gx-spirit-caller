@@ -1,34 +1,53 @@
 #include "game/datagrams.h"
 
+/* server_browser.h declares these flags with a different query type. */
+#define GS_ENTRY_PRIVATE_ADDRESS 0x02
+#define GS_ENTRY_UNK10 0x08
+
 extern int Gs_ReceiveDatagram(int sock, void *buffer, int size, int flags, SocketAddress *from,
                               int *fromLen);
 extern int Gs_IsSocketReadable(int a0);
-extern int func_02067e8c(GsQuery *, GsServer *, signed char *, int);
-extern void GsQuery_HandleTextReply(GsQuery *, GsServer *, unsigned char *, int);
+extern int func_02067e8c(GsQuery *query, GsServer *server, signed char *buffer, int size);
+extern void GsQuery_HandleTextReply(GsQuery *o, GsServer *n, unsigned char *p, int unused3);
 extern void GsQuery_HandleBinaryReply(GsQuery *o, GsServer *rec, signed char *p, int len);
-void GsQuery_ReceiveReplies(GsQuery *o, int reply) {
+
+/* The reply socket can match a server by address alone. */
+void GsQuery_ReceiveReplies(GsQuery *query, int fromReplySocket) {
     union {
         signed char binary[0x800];
         unsigned char text[0x800];
     } buffer;
-    SocketAddress addr;
-    int addrlen = 8;
-    int sock = reply ? o->replySocket : o->socket;
-    if (Gs_IsSocketReadable(sock) == 0) return;
+    SocketAddress from;
+    int addressSize = sizeof(from);
+    int sock = fromReplySocket ? query->replySocket : query->socket;
+    if (Gs_IsSocketReadable(sock) == 0) {
+        return;
+    }
     do {
-        int len = Gs_ReceiveDatagram(sock, buffer.binary, 0x7ff, 0, &addr, &addrlen);
-        GsServer *n;
-        if (len == -1) return;
+        int len = Gs_ReceiveDatagram(sock, buffer.binary, sizeof(buffer.binary) - 1, 0,
+                                     &from, &addressSize);
+        GsServer *server;
+        if (len == -1) {
+            return;
+        }
         buffer.binary[len] = 0;
-        for (n = o->active.head; n != 0; n = n->next) {
-            if ((reply && (n->listFlags & 8) && n->unk10 == addr.address) ||
-                (n->address == addr.address && (n->port == addr.port || reply)) ||
-                (n->address == o->publicAddress && (n->listFlags & 2) && n->privateAddress == addr.address && n->privatePort == addr.port)) {
-                if (reply) {
-                    if (func_02067e8c(o, n, buffer.binary, len)) break;
+        for (server = query->active.head; server != 0; server = server->next) {
+            if ((fromReplySocket && (server->listFlags & GS_ENTRY_UNK10) &&
+                 server->unk10 == from.address) ||
+                (server->address == from.address && (server->port == from.port || fromReplySocket)) ||
+                (server->address == query->publicAddress &&
+                 (server->listFlags & GS_ENTRY_PRIVATE_ADDRESS) &&
+                 server->privateAddress == from.address && server->privatePort == from.port)) {
+                if (fromReplySocket) {
+                    if (func_02067e8c(query, server, buffer.binary, len)) {
+                        break;
+                    }
                 } else {
-                    if (o->protocol == 1) GsQuery_HandleBinaryReply(o, n, buffer.binary, len);
-                    else GsQuery_HandleTextReply(o, n, buffer.text, len);
+                    if (query->protocol == 1) {
+                        GsQuery_HandleBinaryReply(query, server, buffer.binary, len);
+                    } else {
+                        GsQuery_HandleTextReply(query, server, buffer.text, len);
+                    }
                     break;
                 }
             }

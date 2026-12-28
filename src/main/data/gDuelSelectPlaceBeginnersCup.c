@@ -1,14 +1,9 @@
-/* gDuelSelectPlaceBeginnersCup (20 bytes, array shape, zero internal outgoing relocations):
- * opaque byte content -- reader is a DATA pointer table, invisible to the
- * pre-cm-restock-carve-10 function-only reader count. No shape-specific
- * structure imposed; matches this wave's canonical unsigned-char[] recipe for
- * array-shaped candidates with zero embedded pointers (cm-restock-carve-13,
- * following data_020b46b8.c's precedent).
- * No outgoing relocs in this span -- relocs.txt cross-checked over
- * 0x020c51f0-0x020c5204.
- * Not const: ground truth section is .data (delinks.txt).
- */
-unsigned char gDuelSelectPlaceBeginnersCup[20] = {
-    0x83, 0x72, 0x83, 0x4d, 0x83, 0x69, 0x81, 0x5b, 0x83, 0x59, 0x83, 0x4a,
-    0x83, 0x62, 0x83, 0x76, 0x00, 0x00, 0x00, 0x00,
-};
+#include "game/duel_select_text.h"
+
+/* The adjacent place names are Shift-JIS. */
+char gDuelSelectPlaceName_11[20] =
+    "\x83\x75\x83\x8b\x81\x5b\x8f\x97\x8e\x71\x97\xbe\x81\x45\x96\xe9";
+
+/* Menu text in Shift-JIS. */
+char gDuelSelectPlaceBeginnersCup[20] =
+    "\x83\x72\x83\x4d\x83\x69\x81\x5b\x83\x59\x83\x4a\x83\x62\x83\x76";

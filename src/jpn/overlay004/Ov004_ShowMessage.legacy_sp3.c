@@ -1,7 +1,5 @@
 #include "ov004_wifi.h"
 
-extern const UiArea gOv004_MessageBox;
-
 /* Shows a text on the lower screen. */
 void Ov004_ShowMessage(int message) {
     UiCanvas *canvas;

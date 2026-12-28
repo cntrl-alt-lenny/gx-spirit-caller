@@ -31,7 +31,10 @@ typedef struct Ov002Animation {
     Ov002Picture entries[46], stats[10], battle[2], effects[6], preview[3], extra[2];
     char names[10][32];
     int ids[3], pending[3];
-    int shownId, pendingId, detailFlags, unkC40, unkC44, unkC48;
+    int shownId, pendingId, detailFlags;
+    union { int unkC40, closeUpTicks; };
+    union { int unkC44, faceUpView; };
+    int fadeOtherStatsOnDetailSide;
     int fieldSoundCard, soundDelay;
     int mode;                    /* 0xc54 */
     union {
@@ -46,9 +49,16 @@ typedef struct Ov002Animation {
     int materialIds[5], nextMaterial;
     int recovery, hideTicks, hideCardTicks, moveDelay, cursorDelay;
     int shuffleProgress, shufflePlayer, monsterMask, monsterPlayer, hideMonsters;
-    int outsideBoard, unkCF4, sameZone, cycleMaterials;
+    int outsideBoard;
+    union { int unkCF4, hideDetail; };
+    int sameZone, cycleMaterials;
     int visible[3], counterKind, unkD10, popupId, popupActive, showPopup, hasPopup;
-    int showDetail, unkD28, unkD2C, created, unkD34, revealed;
+    int showDetail;
+    union { int unkD28, signalSummon; };   /* Consumed as script bit 14. */
+    union { int unkD2C, focusSummon; };
+    int created;
+    union { int unkD34, signalMaterial; }; /* Consumed as script bit 15. */
+    int revealed;
     int battleActive, returnHit, waiting, hit[2];
     struct Script *tasks[2];              /* 0xd50 */
     int taskIndex, effect[2], strength[2], sound[2];

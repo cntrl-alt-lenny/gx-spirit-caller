@@ -13,37 +13,43 @@ extern void Ov002_AddToGrave(const Ov002CardWord *card);
 extern void Ov002_AddToRemoved(const Ov002CardWord *card, int value);
 extern int Ov002_AddToHand(int player, const Ov002CardWord *card);
 
-void Ov002_PlaceCardAt(int arg0, int kind, int v, Ov002CardWord *p) {
-    switch (kind) {
+/* For slots, value packs face-up state below battle position. For the Deck,
+ * a non-zero value selects the bottom. Removed cards keep the value. */
+void Ov002_PlaceCardAt(int player, int area, int value, Ov002CardWord *card) {
+    switch (area) {
     case EXTRA_DECK:
-        Ov002_AddToExtraDeck(arg0, p);
+        Ov002_AddToExtraDeck(player, card);
         break;
     case DECK:
-        if (v != 0)
-            Ov002_PutOnBottomOfDeck(arg0, p);
-        else
-            Ov002_PutOnTopOfDeck(arg0, p);
+        if (value != 0) {
+            Ov002_PutOnBottomOfDeck(player, card);
+        } else {
+            Ov002_PutOnTopOfDeck(player, card);
+        }
         break;
     case GRAVE:
-        Ov002_AddToGrave(p);
+        Ov002_AddToGrave(card);
         break;
     case REMOVED:
-        Ov002_AddToRemoved(p, v);
+        Ov002_AddToRemoved(card, value);
         break;
     case HAND:
-        Ov002_AddToHand(arg0, p);
+        Ov002_AddToHand(player, card);
         break;
     case 16:
         break;
     default:
-        if (kind < 5)
-            Ov002_InitMonsterSlot(arg0, kind, p, ((unsigned short)v >> 8) & 0xff, v & 0xff);
-        else
-            Ov002_InitSpellOrTrapSlot(arg0, kind, p, v & 0xff);
+        if (area < MONSTER_SLOTS) {
+            Ov002_InitMonsterSlot(player, area, card, ((unsigned short)value >> 8) & 0xff,
+                    value & 0xff);
+        } else {
+            Ov002_InitSpellOrTrapSlot(player, area, card, value & 0xff);
+        }
         break;
     }
-    if (kind != HAND && kind != EXTRA_DECK && kind != DECK)
+    if (area != HAND && area != EXTRA_DECK && area != DECK) {
         return;
-    Ov002_ClearEffectsReferringToCopy(p);
-    Ov002_ClearCopyKindThreeEffects(p->index * 2 + p->player);
+    }
+    Ov002_ClearEffectsReferringToCopy(card);
+    Ov002_ClearCopyKindThreeEffects(card->index * 2 + card->player);
 }

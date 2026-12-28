@@ -1,4 +1,4 @@
-﻿#include "../game/ov002_effects.h"
+﻿#include "game/ov002_effects.h"
 #include "../game/ov002_chain.h"
 #include "game/ov002_extra_cards.h"
 
@@ -11,13 +11,13 @@ extern int Ov002_GetCopyEffectValue(int copy, int effectId);
 extern int Ov002_GetSpellImmunityMask(int player, int slot);
 extern int Ov002_GetTrapImmunityMask(int player, int slot);
 extern int Ov002_GetSlotLevel(int player, int slot);
-extern int Ov002_SlotHasAttribute(int a, int b, int bit);
+extern int Ov002_SlotHasAttribute(int player, int slot, int bit);
 
 /* The Level of the card in a slot. With baseOnly set, only effects that replace the Level count
  * (kind 5, and card 0x19ed, which takes the Level of the monster it is linked to). Else Level
  * Conversion Lab, Cost Down, card 0x15e3 and A Legendary Ocean change it, never below 1. */
 int Ov002_ComputeSlotLevel(int player, int slot, int baseOnly) {
-    int id, sourceId, slotOffset, index, row, source, side, level, spellImmunity, trapImmunity;
+    int id, sourceId, slotOffset, nodeIndex, row, source, side, level, spellImmunity, trapImmunity;
 
     row = PLAYER_OFFSET(player);
     slotOffset = SLOT_OFFSET(slot);
@@ -49,16 +49,16 @@ int Ov002_ComputeSlotLevel(int player, int slot, int baseOnly) {
             level = copyLevel;
         }
     }
-    index = *(u16 *)(gOv002_SlotEffectChains + row + slotOffset);
-    while (index != 0) {
-        Ov002Node *node = &gOv002_Duel_EffectNodes[index];
+    nodeIndex = *(u16 *)(gOv002_SlotEffectChains + row + slotOffset);
+    while (nodeIndex != 0) {
+        Ov002Node *node = &gOv002_Duel_EffectNodes[nodeIndex];
         int kind = node->kind;
         int pair = node->pair;
         int sourceSlot;
 
         source = (u8)pair;
         sourceSlot = (u8)(pair >> 8);
-        index = node->next;
+        nodeIndex = node->next;
         switch (kind) {
         case 1:
             if (baseOnly != 0) {
@@ -78,7 +78,7 @@ int Ov002_ComputeSlotLevel(int player, int slot, int baseOnly) {
             case 0x1608:
                 /* Three nodes in a row: type, Level and attribute, then ATK, then DEF. */
                 level = (u8)((node->value & 0xf0) >> 4);
-                index = gOv002_Duel_EffectNodes[gOv002_Duel_EffectNodes[index].next].next;
+                nodeIndex = gOv002_Duel_EffectNodes[gOv002_Duel_EffectNodes[nodeIndex].next].next;
                 break;
             case EMBODIMENT_OF_APOPHIS:
                 switch (id) {

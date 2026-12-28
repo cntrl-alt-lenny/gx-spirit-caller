@@ -1,28 +1,44 @@
+#include "../game/model_callbacks.h"
+
 #include <nnsys/g3d_ge.h>
-#include "../game/library_objects.h"
+#include "../game/object3d.h"
 
 typedef long long s64;
-extern void (*gG3dTextureMatrix3Funcs[])(int *matrix, G3dMatResult *result);
+
+/* Switch to the texture matrix, load or multiply it, then restore position/vector mode. */
 void G3d_SendTextureMatrix3(G3dMatResult *result) {
-    int a[19];
-    if (result->flags & G3D_RESULT_TEXMTX) a[0]=0x101610; else a[0]=0x101810;
-    a[1]=3;
-    a[18]=2;
-    a[17]=0x1000;
-    a[4]=a[5]=a[8]=a[9]=a[10]=a[11]=a[12]=a[13]=a[16]=0;
-    if (result->flags & G3D_RESULT_SCALE_ONE) result->scaleS=result->scaleT=0x1000;
-    if (result->flags & G3D_RESULT_ROT_ZERO) { result->rotCos=0x1000; result->rotSin=0; }
-    if (result->flags & G3D_RESULT_TRANS_ZERO) result->transS=result->transT=0;
-    gG3dTextureMatrix3Funcs[result->flags & 7](&a[2],result);
-    if (result->magW != 0x1000) {
-        a[2]=(int)(((s64)result->magW*a[2])>>12);
-        a[3]=(int)(((s64)result->magW*a[3])>>12);
-        a[14]=(int)(((s64)result->magW*a[14])>>12);
+    int commands[19];
+
+    if (result->flags & G3D_RESULT_TEXMTX) {
+        commands[0] = 0x101610;
+    } else {
+        commands[0] = 0x101810;
     }
-    if (result->magH != 0x1000) {
-        a[6]=(int)(((s64)result->magH*a[6])>>12);
-        a[7]=(int)(((s64)result->magH*a[7])>>12);
-        a[15]=(int)(((s64)result->magH*a[15])>>12);
+    commands[1] = MTX_MODE_TEXTURE;
+    commands[18] = MTX_MODE_POSITION_VECTOR;
+    commands[17] = SCALE_ONE;
+    commands[4] = commands[5] = commands[8] = commands[9] = commands[10] = commands[11] =
+        commands[12] = commands[13] = commands[16] = 0;
+    if (result->flags & G3D_RESULT_SCALE_ONE) {
+        result->scaleS = result->scaleT = SCALE_ONE;
     }
-    NNS_G3dGeBufferOP_N(a[0],(void *)((unsigned int)a+4),0x12);
+    if (result->flags & G3D_RESULT_ROT_ZERO) {
+        result->rotCos = SCALE_ONE;
+        result->rotSin = 0;
+    }
+    if (result->flags & G3D_RESULT_TRANS_ZERO) {
+        result->transS = result->transT = 0;
+    }
+    gG3dTextureMatrix3Funcs[result->flags & 7](&commands[2], result);
+    if (result->magW != SCALE_ONE) {
+        commands[2] = (int)(((s64)result->magW * commands[2]) >> 12);
+        commands[3] = (int)(((s64)result->magW * commands[3]) >> 12);
+        commands[14] = (int)(((s64)result->magW * commands[14]) >> 12);
+    }
+    if (result->magH != SCALE_ONE) {
+        commands[6] = (int)(((s64)result->magH * commands[6]) >> 12);
+        commands[7] = (int)(((s64)result->magH * commands[7]) >> 12);
+        commands[15] = (int)(((s64)result->magH * commands[15]) >> 12);
+    }
+    NNS_G3dGeBufferOP_N(commands[0], (void *)((unsigned int)commands + sizeof(int)), 18);
 }

@@ -4,8 +4,8 @@ extern int Ov002_FindInGrave(int player, int copy);
 extern int Ov002_FindFreeSpellZone(int player);
 extern void Ov002_QueueMoveCopyToSlot(int sourcePlayer, int area, int copy, int targetPlayer,
         int slot, int faceUp, int battlePosition);
-extern void Ov002_QueueEquipLink(int player, int source, int target);   /* link of kind 10 */
-extern int Ov002_IsUnaffectedBySpell(int player, int slot, int opposing);
+extern void Ov002_QueueEquipLink(int player, int packedSource, int packedTarget); /* kind 10 */
+extern int Ov002_IsUnaffectedBySpell(int player, int slot, int opposingEffect);
 extern int Ov002_CanChangeControl(int player, int slot, int cardId);
 extern void Ov002_RequestChangeControl(int player, int slot);
 

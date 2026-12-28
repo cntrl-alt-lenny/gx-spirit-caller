@@ -2,17 +2,17 @@
 #include "game/library_objects.h"
 
 extern G2dAnimElement *NNS_G2dGetAnimCtrlCurrentElement(AnimationControl *control);
-extern void NNSi_G2dSrtcInitControl(G2dSrtControl *srt, int type);
+extern void NNSi_G2dSrtcInitControl(G2dSrtControl *control, int type);
 extern void NNSi_G2dSrtcSetSRTScale(G2dSrtControl *srt, int scaleX, int scaleY);
 extern void NNSi_G2dSrtcSetSRTRotZ(G2dSrtControl *srt, unsigned short rotZ);
 extern void NNSi_G2dSrtcSetTrans(G2dSrtControl *srt, short x, short y);
-extern void NNS_G2dSetCellTransferStateRequested(int handle, int src, int size);
+extern void NNS_G2dSetCellTransferStateRequested(int handle, int source, int size);
 
 /* The members from transform on are the SRT control. */
 #define SRT(anim) ((G2dSrtControl *)&(anim)->transform)
 
 static inline int hasTransferState(const CellAnimation *anim) {
-    return anim->unk34 != -1 ? 1 : 0; /* unk34: the cell transfer state, -1 for none */
+    return anim->transferHandle != -1 ? 1 : 0;
 }
 
 /* Takes the cell and the SRT values of the present frame into the cell animation. */
@@ -49,6 +49,6 @@ void ApplyCurrentAnimResult_(CellAnimation *anim) {
     {
         G2dCellTransfer *transfer = &bank->transfer->cells[element->index];
 
-        NNS_G2dSetCellTransferStateRequested(anim->unk34, transfer->src, transfer->size);
+        NNS_G2dSetCellTransferStateRequested(anim->transferHandle, transfer->src, transfer->size);
     }
 }

@@ -720,12 +720,11 @@ extern int ScriptObject_WriteLocalValue(struct ScriptObjectState *object, int in
 extern int ScriptObject_GetValue(struct ScriptObjectState *object, int index);
 extern int Script_SetPath(int index, const char *path);
 extern void * Script_GetSharedHandle(int index);
-extern int Script_FreeMotionSlot(int index);
+extern int Script_FreeMotionSlot(int slot);
 struct ScriptMotionCommand;
-extern struct ScriptMotionCommand **Script_GetMotionData(int index, int *id);
-struct ScriptBillboardMatrix;
-extern int Script_SetBillboardMatrix(const struct ScriptBillboardMatrix *src);
-extern int Script_GetBillboardMatrix(struct ScriptBillboardMatrix *dst);
+extern struct ScriptMotionCommand **Script_GetMotionData(int index, int *startFrame);
+extern int Script_SetBillboardMatrix(const struct Matrix43 *src);
+extern int Script_GetBillboardMatrix(struct Matrix43 *dst);
 struct ScriptCamera;
 extern int Script_ReleaseCamera(struct ScriptCamera *camera);
 struct ScriptVec;
@@ -966,7 +965,7 @@ extern int Wifi_IsErrorCode20110(int, int);
 extern int Wifi_IsErrorForText5(int, int);
 extern int Wifi_IsErrorCode500xx(int, int);
 extern int Wifi_IsErrorCode20101Or23xxx(int, int);
-extern int Wifi_IsErrorCode51200To51299(void *, int);
+extern int Wifi_IsErrorCode51200To51299(void *unused, int code);
 extern int Wifi_MatchesErrorText9(int, int);
 extern int Wifi_IsErrorForText10(int);
 extern int Wifi_IsError31000To31999(int, int);
@@ -1010,7 +1009,7 @@ extern void Sound_FlushCommandsAndWait(void);
 extern void Sound_StopLinkedEntries(struct SoundEntry *entry, int frames);
 extern void Sound_StopAndRestore(struct SoundEntry *entry, int frames);
 extern void Sound_StopFlaggedMusic(int);
-extern void Sound_FadeOutEntryCallback(void *, int);
+extern void Sound_FadeOutEntryCallback(void *entry, int frames);
 extern int Sound_CanReplaceEntry(int myId, int idx);
 extern void Sound_DoNothing(void);
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
@@ -1069,16 +1068,17 @@ extern struct SoundStreamNode *Sound_TakeFreeStreamRequest(void);
 extern void Sound_StopEntryStream(struct SoundStreamPlayer **p, int fadeFrames);
 extern void Sound_FadeStreamPan(struct SoundStreamPlayer *outer, int target, unsigned short frames);
 extern void Sound_StartRamp(struct SoundRamp *obj, int target, int frames);
-extern void Sound_SetStreamVolume(struct SoundStreamPlayer *, int, unsigned short);
-extern void Sound_StartStreamRamp88(struct SoundStreamPlayer *, int, int);
+extern void Sound_SetStreamVolume(struct SoundStreamPlayer *player, int volume,
+        unsigned short frames);
+extern void Sound_StartStreamRamp88(struct SoundStreamPlayer *player, int target, int frames);
 extern int Sound_GetStreamPosition(struct SoundStreamPlayer *ctx);
 extern int Sound_IsStreamLoaded(struct SoundStreamPlayer *player);
 extern int Sound_IsStreamReady(struct SoundStreamPlayer *player);
 extern void * Sound_GetStream(int idx);
-extern int Sound_IsStreamMissingOrEnded(struct SoundStreamPlayer *);
+extern int Sound_IsStreamMissingOrEnded(struct SoundStreamPlayer *player);
 extern void DwcAp_ReleaseSetupBlocks(void);
 extern unsigned int DwcAp_NormaliseNetworkKind(unsigned int);
-extern void DwcAp_StoreSelectedKind(unsigned int);
+extern void DwcAp_StoreSelectedKind(unsigned int kind);
 extern int DwcAp_GetErrorCode(void);
 extern void DwcAp_RecordError(int);
 extern unsigned int DwcAp_GetState(void);
@@ -1103,10 +1103,10 @@ extern unsigned DwcAp_MakeSubnetMask(int);
 extern int DwcAp_StepSocketCleanup(void);
 extern int DwcAp_RecordSelectedKind(struct DwcApWork *work);
 extern int DwcAp_StartNetworkCheck(void);
-extern void DwcAp_DeriveBytesFromName(void *, void *);
+extern void DwcAp_DeriveBytesFromName(void *ssid, void *key);
 extern int DwcAp_IsUsbAccessPoint(unsigned char *);
-extern void DwcAp_DeriveShapKey(void *, void *);
-extern int DwcAp_HasShapMarker(unsigned char *);
+extern void DwcAp_DeriveShapKey(void *ssid, void *key);
+extern int DwcAp_HasShapMarker(unsigned char *ssid);
 extern void DwcAuth_SetStatus(int);
 extern void DwcAuth_WaitForWorker(void);
 extern void DwcAuth_StopWorker(void);
@@ -1134,10 +1134,10 @@ extern int Dwc_GetErrorDetails(int *out0, int *out1);
 extern void GsMem_Free(void *block);
 extern void * GsMem_ResizeBlock(void *, int size);
 extern void *GsMem_Alloc(int size);
-extern void * Dwc_ResizeBlock(int heap, void *, int size, int);
-extern void Dwc_FreeMemory(int, void *, int);
-extern void *Dwc_AllocMemory(int, int, int);
-extern void * Dwc_AllocateMemory(int, int);
+extern void * Dwc_ResizeBlock(int allocationKind, void *p, int oldSize, int newSize);
+extern void Dwc_FreeMemory(int allocationKind, void *memory, int size);
+extern void *Dwc_AllocMemory(int allocationKind, int size, int alignment);
+extern void * Dwc_AllocateMemory(int allocationKind, int size);
 extern void Dwc_SetMemoryCallbacks(int, int);
 extern int Dwc_GetLinkLevel(void);
 extern int Dwc_IsLinkLost(void);
@@ -1161,8 +1161,8 @@ extern struct DwcConnectionInfo *Dwc_GetConnectionInfo(int slot);
 extern struct Gt2Connection **Dwc_GetConnectionSlot(int);
 extern void Dwc_ClearConnections(void);
 extern int Dwc_FindFreeConnectionSlot(void);
-extern unsigned char Dwc_GetConnectionSlotIndex(void *);
-extern unsigned char Dwc_GetConnectionPlayerId(void *);
+extern unsigned char Dwc_GetConnectionSlotIndex(void *connection);
+extern unsigned char Dwc_GetConnectionPlayerId(void *connection);
 extern struct Gt2Connection *Dwc_FindPlayerConnection(int key);
 extern int Dwc_GetSessionState(void);
 extern int Dwc_IsPlayerConnected(int);
@@ -1211,10 +1211,10 @@ extern int DwcMatch_GetPeerCount(void);
 extern void DwcMatch_ResetReportedCounts(void);
 extern int DwcMatch_GetMatchType(void);
 extern int DwcMatch_RequestCancellation(void);
-extern int DwcData_GetSendSpace(int);
+extern int DwcData_GetSendSpace(int playerId);
 extern void DwcData_SendToPlayer(int self, void *, int, int);
-extern unsigned char DwcData_GetReceiveState(int idx);
-extern unsigned char DwcData_GetSendState(int idx);
+extern unsigned char DwcData_GetReceiveState(int playerId);
+extern unsigned char DwcData_GetSendState(int playerId);
 extern void * DwcData_GetPlayerSlot(int idx);
 extern void DwcData_ClearWorkPointer(void);
 extern void DwcData_CallPingCallback(void *, int);
@@ -1252,9 +1252,9 @@ extern void Dwc_ClearBuddyFlag(void *);
 extern int DWCi_Acc_SetFlags(void *record, int flags);
 extern int Dwc_GetFriendDataType(void *friendData);
 extern unsigned int DWCi_Acc_GetFlags(const void *record);
-extern void DWCi_Acc_SetGsProfileId(void *, int value);
-extern void DWCi_Acc_SetPlayerId(void *, int value);
-extern int DWCi_Acc_GetGsProfileId(void *);
+extern void DWCi_Acc_SetGsProfileId(void *friendData, int profileId);
+extern void DWCi_Acc_SetPlayerId(void *loginId, int playerId);
+extern int DWCi_Acc_GetGsProfileId(void *friendData);
 extern int DWCi_Acc_GetPlayerId(void *loginId);
 extern int DWCi_Acc_SetMaskBits(int *word, int value, int shift, int mask);
 struct DArray;
@@ -1275,10 +1275,10 @@ extern int Gs_SetSocketOptionStub(int, int, int, void *, int);
 extern int Gs_GetSocketOptionStub(int, int, int, void *dst, int *countPtr);
 extern int Gs_SendBuffer(int sock, void *buf, int len, int flags);
 extern int Gs_ReceiveBuffer(int, void *, int, int);
-extern int Gs_ListenOnSocket(int, int);
+extern int Gs_ListenOnSocket(int sock, int backlog);
 extern int Gs_ShutDownSocket(int, int);
 extern int Gs_CloseSocket(int socket);
-extern int Gs_OpenSocket(int, int, int);
+extern int Gs_OpenSocket(int family, int type, int protocol);
 extern int Gs_CheckSocketResult(int result, int fallback);
 extern int Gs_IsSocketWritable(int);
 extern int Gs_IsSocketReadable(int);
@@ -1332,7 +1332,7 @@ extern int Gt2_CreateOutgoingConnection(struct Gt2Socket *socket, struct Gt2Conn
 extern void *Gt2_GetConnectionData(struct Gt2Connection *);
 extern int Gt2_GetSocketHandle(void *);
 extern int Gt2_GetSendBufferSpace(struct Gt2Connection *);
-extern unsigned short Gt2_GetLocalPort(void *);
+extern unsigned short Gt2_GetLocalPort(void *socket);
 extern void Gt2_CloseAllConnections(struct Gt2Socket *);
 extern void Gt2_CloseTableEntry(void *entry, void *arg);
 extern void Gt2_CloseConnectionNow(struct Gt2Connection *connection);
@@ -1398,7 +1398,7 @@ extern void GsQuery_AppendServer(struct GsServerQueue *queue, struct GsServer *s
 extern int GsServer_IsNull(struct GsServer *server);
 extern unsigned char GsServer_GetDataFlags(void *);
 extern void GsServer_SetDataFlags(void *, unsigned char value);
-extern void GsServer_SetReplyAddress(struct GsServer *server, int unk10);
+extern void GsServer_SetReplyAddress(struct GsServer *server, int replyAddress);
 struct GsServer;
 extern void GsServer_SetPrivateAddress(struct GsServer *p, int a, unsigned short b);
 extern void GsServer_SetListFlags(void *, unsigned char value);
@@ -1477,7 +1477,7 @@ extern void SOCLi_AddOpenSocket(struct Socket *socket);
 extern void SOC_U32to4U8(unsigned int v, unsigned char *dst);
 extern int SOC_CleanUpSockets(void);
 extern void FreeFunc_SOCL(void *);
-extern void **AllocFunc_SOCL(void *);
+extern void *AllocFunc_SOCL(unsigned int size);
 struct SocketAddress;
 extern int SOC_Accept(struct Socket *socket, struct SocketAddress *from);
 extern int SOC_ListenOnSocket(int socket);
@@ -1541,13 +1541,13 @@ extern int WCM_LockApList(int new_val);
 extern int WCM_CountApList(void);
 extern void WcmCpsifKACallback(union WmEvent *event);
 extern void WcmCpsifWmCallback(union WmEvent *event);
-extern void WCM_SetRecvDCFCallback(int callback);
+extern void WCM_SetRecvDCFCallback(void (*callback)(void *, void *, unsigned char *, unsigned int));
 extern void WCMi_CpsifRecvCallback(char *payload);
 extern int WcmGetLinkLevel(void);
 extern int WCM_GetLinkLevel(void);
 extern int WCM_CompareBssID(const unsigned char *a, const unsigned char *b);
-extern void Gs_FinishDigest(void *, void *);
-extern void Gs_UpdateDigest(void *, void *, unsigned int);
+extern void Gs_FinishDigest(void *digest, void *context);
+extern void Gs_UpdateDigest(void *context, void *data, unsigned int size);
 extern void Gs_ResetDigest(void *);
 extern void SetFirstObject(struct FndList *list, void *object);
 extern void NNSi_FndFinalizeHeap(void *heap);
@@ -1611,9 +1611,9 @@ extern void NNSi_G2dSrtcSetTrans(struct G2dSrtControl *srt, short x, short y);
 extern void G2d_RestartCellAnimation(struct CellAnimation *sprite);
 extern void G2d_ApplyCellFrame(struct CellAnimation *sprite, int frame);
 extern void NNS_G2dSetCellAnimationSequence(void *animation, const void *sequence);
-extern void NNS_G2dSetCellTransferStateRequested(int handle, int, int);
+extern void NNS_G2dSetCellTransferStateRequested(int handle, int source, int size);
 struct CellTransferState;
-extern struct CellTransferState *NNSi_G2dGetCellTransferState(int idx);
+extern struct CellTransferState *NNSi_G2dGetCellTransferState(int handle);
 struct G2dFont;
 extern void NNS_G2dFontInitUTF16(struct G2dFont *font, void *data);
 #include "game/tile_surface.h"
@@ -1651,12 +1651,12 @@ extern void simpleUnlock_(void *arg);
 extern void NNS_G3dGeWaitSendDL(void);
 extern void G3d_InstallCommandBuffer(int *p);
 extern void NNS_G3dInit(void);
-extern void G3d_SetAllCullModes(struct G3dModel *model, int);
-extern void G3d_SetAllLightMasks(struct G3dModel *model, int);
+extern void G3d_SetAllCullModes(struct G3dModel *model, int cull);
+extern void G3d_SetAllLightMasks(struct G3dModel *model, int lights);
 extern void NNS_G3dMdlSetMdlCullMode(struct G3dModel *model, int material, int cull);
 extern void NNS_G3dMdlSetMdlLightEnableFlag(struct G3dModel *model, int material, int lights);
 extern void *NNS_G3dGetMdlSet(struct G3dResFile *file);
-extern void NNSi_G3dGetJointScaleBasic(u32 *obj, u32 *src, u8 *arg, int mask);
+/* NNSi_G3dGetJointScaleBasic is declared in game/model_callbacks.h. */
 struct G3dTextureMatrix;
 extern void G3d_MakeTextureIdentity0(struct G3dTextureMatrix *matrix);
 extern void G3d_MakeTextureIdentity2(int *p);
@@ -1684,13 +1684,13 @@ extern void ForceStopSeq(struct SndSeqPlayer *player);
 extern void NNSi_SndPlayerFreeSeqPlayer(void *);
 extern void NNS_SndPlayerSetSeqArcNo(struct SndHandle *handle, int, int);
 extern void NNS_SndPlayerSetSeqNo(struct SndHandle *handle, int seqNo);
-extern void Snd_SetTempoRatio(struct SndHandle *handle, int);
+extern void Snd_SetTempoRatio(struct SndHandle *handle, int ratio);
 extern void func_02087c6c(struct SndHandle *handle, unsigned int trackMask, int value);
 extern void func_02087c94(struct SndHandle *handle, unsigned int trackMask, int value);
-extern void Snd_SetHandleTrackPan(struct SndHandle *handle, unsigned int, int);
+extern void Snd_SetHandleTrackPan(struct SndHandle *handle, unsigned int trackMask, int pan);
 extern void NNS_SndPlayerSetTrackPitch(struct SndHandle *handle, unsigned int trackMask, int pitch);
 extern void Snd_SetHandleTrackVolume(struct SndHandle *handle, int, int);
-extern void Snd_SetChannelPriority(struct SndHandle *handle, int);
+extern void Snd_SetChannelPriority(struct SndHandle *handle, int priority);
 extern void NNS_SndPlayerMoveVolume(struct SndHandle *handle, int volume, int frames);
 extern void NNS_SndPlayerSetInitialVolume(struct SndHandle *handle, unsigned char);
 extern void NNS_SndPlayerSetVolume(struct SndHandle *handle, int);
@@ -1874,7 +1874,7 @@ extern int Snd_CountFreeCommands(void);
 extern int SND_IsFinishedCommandTag(unsigned int);
 extern void SND_PushCommand(struct SndCommand *command);
 extern int SNDi_SetAlarmHandler(int slot, void (*handler)(void *), void *);
-extern void SNDi_IncAlarmId(int idx);
+extern void SNDi_IncAlarmId(int slot);
 extern int SNDi_GetFinishedCommandTag(void);
 extern int SND_GetChannelStatus(void);
 extern int SND_GetPlayerStatus(void);
@@ -1963,7 +1963,7 @@ extern void Mb_ReportWirelessError(unsigned short, int);
 extern int Mb_HasStarted(void);
 extern unsigned short Mb_GetTemporaryGroupId(void);
 extern int Mb_GetGameGroupId(void);
-extern void MBi_SetScanParamAt6(unsigned int);
+extern void MBi_SetScanParamAt6(unsigned int time);
 struct MbTask;
 extern void MBi_OnReset(struct MbTask *task);
 extern int Mb_StartParent(int);
@@ -1991,8 +1991,7 @@ extern void __convert_from_newlines(char *buffer, int *length);
 struct StandardFile;
 extern void __prep_buffer(volatile struct StandardFile *stream);
 extern int mbtowc(unsigned short *dst, const char *src, unsigned int length);
-extern int __wctomb_noconv(unsigned char *p, unsigned char b);
-extern int wctomb(int, int);
+#include "../game/multibyte_functions.h"
 extern void * memchr(const void *data, s32 value, s32 size);
 extern void * __memrchr(void *data, s32 value, s32 length);
 extern int __FileWrite(void *stream, const char *text, int size);
@@ -2162,7 +2161,7 @@ extern int Ov002_GetEffectValueFromSlot(struct Ov002Slot *slot, int effectId);
 extern int Ov002_CopyHasEffect(int copy, int effectId);
 extern int Ov002_GetCopyEffectValue(int copy, int effectId);
 extern int Ov002_TargetsOneMonsterSlot(struct Ov002Effect *effect);
-extern int Ov002_IsSpellTrapSetBlocked(int);
+extern int Ov002_IsSpellTrapSetBlocked(int cardId);
 extern int Ov002_IsTrapMonster(int, int);
 extern int Ov002_IsNormalMonsterInSlot(int, int);
 extern int Ov002_CardHasAttribute(int, int);
@@ -2183,46 +2182,46 @@ extern int Ov002_CountCounters1439(int, int);
 extern int Ov002_SlotMatchesCardId(int, int, int);
 extern void Ov002_PutOnBottomOfDeck(int player, const struct Ov002CardWord *card);
 extern void Ov002_AddToExtraDeck(int player, const struct Ov002CardWord *card);
-extern int Ov002_MoveDeckTopToHand(int);
+extern int Ov002_MoveDeckTopToHand(int player);
 extern void Ov002_ClearSlotAndEffects(void *);
-extern int Ov002_CountActiveMonstersIncludingBattle(int);
-extern int Ov002_GetLowestActiveSerial(int);
+extern int Ov002_CountActiveMonstersIncludingBattle(int cardId);
+extern int Ov002_GetLowestActiveSerial(int cardId);
 extern int Ov002_CountFaceUpCardsOf(int player, int id);
-extern int Ov002_CountFaceUpCards(int);
+extern int Ov002_CountFaceUpCards(int cardId);
 extern int Ov002_CountFaceUpMonstersOfType(int player, int attr);
 extern int Ov002_CountFaceUpMonstersOfAttribute(int player, int attr);
-extern int Ov002_CountSlotMatches(int self, int);
+extern int Ov002_CountSlotMatches(int player, int cardId);
 extern int Ov002_HasFaceUpToonWorld(int);
 extern int Ov002_CountMonsters(int);
-extern int Ov002_CountFreeMonsterZones(int);
+extern int Ov002_CountFreeMonsterZones(int player);
 extern int Ov002_CountFreeMonsterZonesUncapped(int self);
-extern int Ov002_FindFreeMonsterZone(int);
-extern int Ov002_FindFreeMonsterZoneUncapped(int);
+extern int Ov002_FindFreeMonsterZone(int player);
+extern int Ov002_FindFreeMonsterZoneUncapped(int player);
 extern int Ov002_CountSpellsAndTraps(int);
-extern int Ov002_IsZoneEmptyAndUsable(int, int);
-extern int Ov002_IsFieldSpell(int);
+extern int Ov002_IsZoneEmptyAndUsable(int player, int slot);
+extern int Ov002_IsFieldSpell(int cardId);
 extern int Ov002_CanAttackDirectlyWithoutBlockers(int player, int slot);
-extern int Ov002_IsUnaffectedBySpell(int, int, int);
-extern int Ov002_IsUnaffectedByTrap(int, int, int);
+extern int Ov002_IsUnaffectedBySpell(int player, int slot, int opposingEffect);
+extern int Ov002_IsUnaffectedByTrap(int player, int slot, int opposingEffect);
 extern int Ov002_IsHandOpen(int);
-extern int Ov002_GetSlotAttack(int, int);
-extern int Ov002_GetSlotBaseAttack(int, int);
-extern int Ov002_GetSlotDefense(int, int);
+extern int Ov002_GetSlotAttack(int player, int slot);
+extern int Ov002_GetSlotBaseAttack(int player, int slot);
+extern int Ov002_GetSlotDefense(int player, int slot);
 extern int Ov002_GetSlotBaseDefense(int, int);
 extern int Ov002_GetSlotLevel(int player, int slot);
 extern int Ov002_GetSlotType(int player, int slot);
-extern int Ov002_GetSlotAttribute(int, int);
+extern int Ov002_GetSlotAttribute(int player, int slot);
 extern int Ov002_SlotHasAttribute(int, int, int bit);
 extern void Ov002_SetDuelFlag(int bit, int set);
 extern void Ov002_SetPlayerFlag(int, int, int);
 extern void Ov002_WriteSlotFlag(int, int, int, int);
 extern int Ov002_PassesCardBanAndLifePointChecks(int, int);
-extern int Ov002_CanSetSpellOrTrap(int);
+extern int Ov002_CanSetSpellOrTrap(int player);
 extern int Ov002_CanTurnMonsterFaceDown(int player);
 extern int Ov002_LacksPlayerEffect1A1B(int);
-extern int Ov002_CanSpecialSummon(int);
+extern int Ov002_CanSpecialSummon(int player);
 extern int Ov002_IsSummonTypeAllowed(int, int);
-extern int Ov002_CanRemoveFromGrave(int, int);
+extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
 extern void Ov002_CommandShowAttackSelection(void);
 extern void Ov002_CommandCalculateBattleDamage(void);
 extern void Ov002_CommandResumeBattleAtStepNine(void);
@@ -2241,24 +2240,25 @@ extern void Ov002_CommandMarkPosition(void);
 extern void Ov002_CommandSeekMarkerOnReply(void);
 extern void Ov002_CommandGainLifePoints(void);
 extern void Ov002_CommandLoseLifePoints(void);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
+        int kindAndParameter,
         unsigned short value);
 extern int Ov002_TryAddSlotEffect(struct Ov002Effect *effect, int player, int slot, u16 keyOrSource,
-        u16 kind, u16 value);
-extern void Ov002_QueueAddSlotEffectForCopy(int copy, int effect, int kind, u16 value);
+        u16 kindAndParameter, u16 value);
+extern void Ov002_QueueAddSlotEffectForCopy(int copy, int effect, int kindAndParameter, u16 value);
 extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
 extern void Ov002_QueueRemoveSlotEffectByKind(int player, int slot, int effect, int kind, int all);
 extern void Ov002_QueueUpdateEffectNodeToClear(int, int, int, int);
 extern void Ov002_QueueRemoveSlotEffectForCopy(int copy, int effect, int all);
 extern void Ov002_QueueUpdateEffectNode(int player, int slot, int node, u16 kind, u16 value);
-extern void Ov002_QueueEquipLink(int, int, int);
+extern void Ov002_QueueEquipLink(int player, int packedSource, int packedTarget);
 extern void Ov002_FlipCardByEffect(const struct Ov002Effect *self, int, int, int);
 extern void Ov002_QueueFlipCardDisplay(int player, int slot, int faceUp);
 extern void Ov002_DiscardHandCard(int, int, int);
-extern void Ov002_DiscardHandCardForHandLimit(int, int);
-extern void Ov002_DiscardHandCardAsCost(int, int);
+extern void Ov002_DiscardHandCardForHandLimit(int player, int handIndex);
+extern void Ov002_DiscardHandCardAsCost(int player, int handIndex);
 extern void Ov002_SendHandCardToGrave(int player, void *card, int flags);
-extern void Ov002_SendHandCardAsCost(int, int);
+extern void Ov002_SendHandCardAsCost(int player, int handIndex);
 extern int Ov002_AddDeckCardToHand(int, void *);
 extern void Ov002_QueueMoveCopyToSlot(int sourcePlayer, int area, int copy, int targetPlayer,
         int slot, int faceUp, int battlePosition);
@@ -2284,7 +2284,7 @@ extern int Ov002_TributeSlots(struct Ov002Effect *effect, int mask);
 extern int Ov002_SendSlotToGrave(struct Ov002Effect *effect, int player, int slot);
 extern int Ov002_SendSlotWithoutSourceId(struct Ov002Effect *effect, int player, int slot);
 extern int Ov002_SendSlotsToGrave(struct Ov002Effect *effect, int mask);
-extern void Ov002_SendSlotsWithoutSourceId(struct Ov002Effect *p, int arg1);
+extern void Ov002_SendSlotsWithoutSourceId(struct Ov002Effect *effect, int mask);
 extern int Ov002_MoveSlotByEffect(struct Ov002Effect *effect, int player, int slot, int otherPlayer,
         int kind);
 extern void Ov002_QueueShowActiveCardEffects(int player, int cardId);
@@ -2300,7 +2300,7 @@ extern void Ov002_QueueRemoveFromPlayByDeckCopy(int player, int copy, int flags)
 extern void Ov002_DestroyHandCard(int player, int index, const struct Ov002CardWord *card, int opposing);
 extern void Ov002_DestroyDeckCard(int player, int index, int opposing);
 extern void Ov002_DestroyExtraDeckCard(int player, int index, int opposing);
-extern void Ov002_AddPlayerEffect(int player, int, int, int);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern void Ov002_QueueShowHandCard(int player, int copy);
 extern void Ov002_QueueSetHandOpen(int player, int open);
 extern void Ov002_QueueFlipDeckTopDisplay(int player);
@@ -2326,7 +2326,7 @@ extern int Ov002_FitsSlotTargetableMonster(struct Ov002Effect *effect, int playe
 extern int Ov002_FitsSlotWoodlandSprite(struct Ov002Effect *effect, int player, int slot);
 extern int Ov002_FitsSlotDimensionhole(struct Ov002Effect *effect, int player, int idx);
 extern int Ov002_FitsSlotSpiritualism(struct Ov002Effect *self, int player, int idx);
-extern int Ov002_FitsSlotBurstBreath(struct Ov002Effect *self, int a, int b);
+extern int Ov002_FitsSlotBurstBreath(struct Ov002Effect *self, int player, int slot);
 extern int Ov002_FitsSlotGuardianSphinx(struct Ov002Effect *effect, int player, int idx);
 extern int Ov002_FitsSlotAWingbeatOfGiantDragon(struct Ov002Effect *self, int a, int b);
 extern int Ov002_FitsSlotTributeDoll(struct Ov002Effect *obj, int side, int state);
@@ -2344,7 +2344,7 @@ extern int Ov002_FitsSlotTargetableOwnMonster(struct Ov002Effect *effect, int pl
 extern int Ov002_FitsSlotSerialSpell(struct Ov002Effect *, int, int);
 extern int Ov002_FitsSlotOpposingAffectedCard(struct Ov002Effect *effect, int player, int slot);
 extern int Ov002_FitsSlotDarkScorpionChickTheYellow(struct Ov002Effect *self, int player, int idx);
-extern int Ov002_FitsSlotBubbleShuffle(struct Ov002Effect *self, int arg1, int arg2);
+extern int Ov002_FitsSlotBubbleShuffle(struct Ov002Effect *self, int player, int slot);
 extern int Ov002_FitsSlotSendMonsterOrDestroySpellTrap(struct Ov002Effect *self, int a, int b);
 extern int Ov002_StartPayLifePoints(struct Ov002Effect *effect, struct Ov002Effect *unusedPrevious);
 extern int Ov002_StartDiscardCost(struct Ov002Effect *effect, struct Ov002Effect *unusedPrevious);
@@ -2409,7 +2409,8 @@ extern int Ov002_StartSilentMagicianLV4(struct Ov002Effect *self, struct Ov002Ef
 extern int Ov002_StartMarkUseAndPayDiscardCost(struct Ov002Effect *effect,
         struct Ov002Effect *previous);
 extern int Ov002_StartConsumePlayerEffectValue(struct Ov002Effect *effect);
-extern int Ov002_StartMarkUseAndSpendOneCounter(struct Ov002Effect *self, struct Ov002Effect *arg1);
+extern int Ov002_StartMarkUseAndSpendOneCounter(struct Ov002Effect *self,
+        struct Ov002Effect *previous);
 extern int Ov002_StartOptionalExtraAttackOnBattleDamage(struct Ov002Effect *self,
         struct Ov002Effect *arg);
 extern int Ov002_StartDandylion(struct Ov002Effect *self);
@@ -2437,7 +2438,7 @@ extern int Ov002_CanActivateTheLittleSwordsmanOfAile(struct Ov002Effect *self);
 extern int Ov002_CanActivateAxeOfDespair(struct Ov002Effect *self);
 extern int Ov002_CanActivateWithExtraDeckCards(struct Ov002Effect *self);
 extern int Ov002_CanActivateWithOpposingZoneOrStandby(struct Ov002Effect *self);
-extern int Ov002_CanActivateRiryoku(struct Ov002Effect *, struct Ov002Effect *);
+extern int Ov002_CanActivateRiryoku(struct Ov002Effect *effect, struct Ov002Effect *previous);
 extern int Ov002_CanActivateOutsideBattlePhase(void);
 extern int Ov002_CanActivateGearGolemTheMovingFortress(struct Ov002Effect *self, struct Ov002Effect *);
 extern int Ov002_CanActivateWithHandAndSummonPermission(struct Ov002Effect *effect,
@@ -2451,7 +2452,7 @@ extern int Ov002_CanActivateDarkMagicCurtain(struct Ov002Effect *effect,
         struct Ov002Effect *context);
 extern int Ov002_CanActivateNormalOrFlipSummonResponse(struct Ov002Effect *effect);
 extern int Ov002_CanActivateTwoProngedAttack(struct Ov002Effect *self);
-extern int Ov002_CanActivateMonsterReborn(struct Ov002Effect *, struct Ov002Effect *);
+extern int Ov002_CanActivateMonsterReborn(struct Ov002Effect *effect, struct Ov002Effect *previous);
 extern int Ov002_CanActivateRemoveFromOpposingGrave(struct Ov002Effect *effect);
 extern int Ov002_CanActivateWithFreeMonsterZone(struct Ov002Effect *effect);
 extern int Ov002_CanActivateFinalDestiny(struct Ov002Effect *self);
@@ -2492,28 +2493,30 @@ extern int Ov002_CanActivateWithTwoListableCards(struct Ov002Effect *effect);
 extern int Ov002_CanActivateDealOfPhantom(struct Ov002Effect *self);
 extern int Ov002_CanActivateAmazonessArchers(struct Ov002Effect *self, struct Ov002Effect *arg);
 extern int Ov002_CanActivateSummonFromListWithDiscard(struct Ov002Effect *effect, struct Ov002Effect *context);
-extern int Ov002_CanActivateThePuppetMagicOfDarkRuler(struct Ov002Effect *self,
-        struct Ov002Effect *arg1);
+extern int Ov002_CanActivateThePuppetMagicOfDarkRuler(struct Ov002Effect *effect,
+        struct Ov002Effect *previous);
 extern int Ov002_CanActivateTributeSelf(struct Ov002Effect *effect);
 extern int Ov002_CanActivateAFeintPlan(void);
 extern int Ov002_CanActivateMainPhaseOneDiscardOnce(struct Ov002Effect *self, struct Ov002Effect *);
 extern int Ov002_CanActivateAWingbeatOfGiantDragon(struct Ov002Effect *effect, struct Ov002Effect *unusedPrevious);
-extern int Ov002_CanActivateDragonsGunfire(struct Ov002Effect *, struct Ov002Effect *);
+extern int Ov002_CanActivateDragonsGunfire(struct Ov002Effect *effect,
+        struct Ov002Effect *previous);
 extern int Ov002_CanActivateWithFaceUpDragon(struct Ov002Effect *self);
 extern int Ov002_DidOpponentTakeBattleDamage(struct Ov002Effect *self, struct Ov002Effect *);
 extern int Ov002_CanActivateSpiritsInvitation(struct Ov002Effect *self);
 extern int Ov002_CanActivateFiendComedian(struct Ov002Effect *self);
-extern int Ov002_CanActivateSelfTributeWithTwoCounters(struct Ov002Effect *self,
-        struct Ov002Effect *arg1);
+extern int Ov002_CanActivateSelfTributeWithTwoCounters(struct Ov002Effect *effect,
+        struct Ov002Effect *previous);
 extern int Ov002_CanActivateAttackedFaceDownDefender(struct Ov002Effect *self);
 extern int Ov002_CanActivateWithCardsInOpposingDeck(struct Ov002Effect *effect);
 extern int Ov002_CanActivateTurnMonsterFaceDown(struct Ov002Effect *effect,
         struct Ov002Effect *unusedContext);
-extern int Ov002_CanActivateOrdealOfATraveler(struct Ov002Effect *self, struct Ov002Effect *arg1);
+extern int Ov002_CanActivateOrdealOfATraveler(struct Ov002Effect *effect,
+        struct Ov002Effect *previous);
 extern int Ov002_CanActivateNeedleCeiling(struct Ov002Effect *self);
 extern int Ov002_CanActivateTrapDustshoot(struct Ov002Effect *self);
 extern int Ov002_CanActivateSummonTwoFromList(struct Ov002Effect *self);
-extern int Ov002_CanActivateSpellOfPain(struct Ov002Effect *self, struct Ov002Effect *arg1);
+extern int Ov002_CanActivateSpellOfPain(struct Ov002Effect *effect, struct Ov002Effect *previous);
 extern int Ov002_CanActivateMonsterRelief(struct Ov002Effect *self, struct Ov002Effect *);
 extern int Ov002_CanActivateSummonWithNonemptyDeck(struct Ov002Effect *effect,
         struct Ov002Effect *context);
@@ -2530,35 +2533,42 @@ extern int Ov002_CanActivateCombinationAttack(struct Ov002Effect *self, struct O
 extern int Ov002_CanActivateWaveMotionCannon(struct Ov002Effect *self);
 extern int Ov002_CanActivateThunderOfRuler(struct Ov002Effect *effect);
 extern int Ov002_CanActivateMeteorain(struct Ov002Effect *effect);
-extern int Ov002_CanActivateSummonOnOpposingTurn(struct Ov002Effect *self, struct Ov002Effect *arg1);
-extern int Ov002_CanActivateFiendsSanctuary(struct Ov002Effect *self, struct Ov002Effect *arg1);
+extern int Ov002_CanActivateSummonOnOpposingTurn(struct Ov002Effect *effect,
+        struct Ov002Effect *previous);
+extern int Ov002_CanActivateFiendsSanctuary(struct Ov002Effect *effect,
+        struct Ov002Effect *previous);
 extern int Ov002_CanActivateSpendOwnSpellCounters(struct Ov002Effect *effect,
-        struct Ov002Effect *unusedContext);
-extern int Ov002_CanActivateRoyalMagicalLibrary(struct Ov002Effect *self, struct Ov002Effect *arg1);
-extern int Ov002_CanActivateTribeInfectingVirus(struct Ov002Effect *, struct Ov002Effect *);
+        struct Ov002Effect *previous);
+extern int Ov002_CanActivateRoyalMagicalLibrary(struct Ov002Effect *effect,
+        struct Ov002Effect *previous);
+extern int Ov002_CanActivateTribeInfectingVirus(struct Ov002Effect *effect,
+        struct Ov002Effect *previous);
 extern int Ov002_CanActivateGatherYourMind(struct Ov002Effect *self);
 extern int Ov002_CanActivateMyBodyAsAShield(struct Ov002Effect *effect,
         struct Ov002Effect *replyTo);
 extern int Ov002_CanActivateMegaTonMagicalCannon(struct Ov002Effect *self);
 extern int Ov002_CanActivateExhaustingSpell(struct Ov002Effect *self);
-extern int Ov002_CanActivateHiddenBookOfSpell(struct Ov002Effect *self);
-extern int Ov002_CanActivateMiracleRestoring(struct Ov002Effect *self, struct Ov002Effect *arg1);
+extern int Ov002_CanActivateHiddenBookOfSpell(struct Ov002Effect *effect);
+extern int Ov002_CanActivateMiracleRestoring(struct Ov002Effect *effect,
+        struct Ov002Effect *previous);
 extern int Ov002_CanActivateListWithDiscard(struct Ov002Effect *effect,
         struct Ov002Effect *context);
-extern int Ov002_CanActivateSummonWithPlayerMark(struct Ov002Effect *self,
-        struct Ov002Effect *arg1);
+extern int Ov002_CanActivateSummonWithPlayerMark(struct Ov002Effect *effect,
+        struct Ov002Effect *previous);
 extern int Ov002_CanActivateWithHandSendCost(struct Ov002Effect *effect);
 extern int Ov002_CanActivateOjamaTrio(struct Ov002Effect *self);
 extern int Ov002_CanActivateJudgmentOfPharaoh(struct Ov002Effect *self);
 extern int Ov002_CanActivateDiceReRoll(struct Ov002Effect *self);
 extern int Ov002_CanActivateWithTwoOrMoreListableCards(struct Ov002Effect *effect);
 extern int Ov002_CanActivateDiscardSpellOnce(struct Ov002Effect *self, struct Ov002Effect *arg);
-extern int Ov002_CanActivateRemoveTwoFromGraveOnce(struct Ov002Effect *self,
-        struct Ov002Effect *arg1);
+extern int Ov002_CanActivateRemoveTwoFromGraveOnce(struct Ov002Effect *effect,
+        struct Ov002Effect *previous);
 extern int Ov002_CanActivateWithUnmarkedCopy(struct Ov002Effect *effect);
-extern int Ov002_CanActivateRemoveFromGraveOnce(struct Ov002Effect *self, struct Ov002Effect *arg1);
+extern int Ov002_CanActivateRemoveFromGraveOnce(struct Ov002Effect *effect,
+        struct Ov002Effect *previous);
 extern int Ov002_CanActivateOnceIfNotAttacked(struct Ov002Effect *effect, struct Ov002Effect *context);
-extern int Ov002_CanActivateDimensionDistortion(struct Ov002Effect *self, struct Ov002Effect *arg1);
+extern int Ov002_CanActivateDimensionDistortion(struct Ov002Effect *effect,
+        struct Ov002Effect *previous);
 extern int Ov002_CanActivateWithOtherHandCard(struct Ov002Effect *effect);
 extern int Ov002_CanActivateSpatialCollapse(struct Ov002Effect *self);
 extern int Ov002_CanActivateSummonFromDeckOrList(struct Ov002Effect *effect,
@@ -2574,11 +2584,11 @@ extern int Ov002_CanActivateCorpseOfYataGarasu(struct Ov002Effect *self);
 extern int Ov002_CanActivateWithThreeCopiesAndTwoFits(struct Ov002Effect *self);
 extern int Ov002_CanActivateKingOfTheSwamp(struct Ov002Effect *);
 extern int Ov002_CanActivateOrderToCharge(struct Ov002Effect *effect);
-extern int Ov002_CanActivateEnchantingFittingRoom(struct Ov002Effect *self,
-        struct Ov002Effect *arg1);
+extern int Ov002_CanActivateEnchantingFittingRoom(struct Ov002Effect *effect,
+        struct Ov002Effect *previous);
 extern int Ov002_CanActivateTheLawOfTheNormal(struct Ov002Effect *self);
 extern int Ov002_CanActivateTheFirstSarcophagus(struct Ov002Effect *self);
-extern int Ov002_CanActivateDoraOfFate(struct Ov002Effect *s);
+extern int Ov002_CanActivateDoraOfFate(struct Ov002Effect *effect);
 extern int Ov002_CanActivateHumanWaveTactics(struct Ov002Effect *effect,
         struct Ov002Effect *context);
 extern int Ov002_CanActivateOrderToSmash(struct Ov002Effect *self);
@@ -2590,14 +2600,15 @@ extern int Ov002_CanActivateLevelUpOrHitSetDefender(struct Ov002Effect *effect,
 extern int Ov002_CanActivateExtraAttackWithWind(struct Ov002Effect *effect,
         struct Ov002Effect *context);
 extern int Ov002_CanActivateOjamaKing(struct Ov002Effect *self);
-extern int Ov002_CanActivateMindWipe(struct Ov002Effect *arg0);
+extern int Ov002_CanActivateMindWipe(struct Ov002Effect *effect);
 extern int Ov002_CanActivateLevelUp(struct Ov002Effect *self);
 extern int Ov002_CanActivateTaunt(struct Ov002Effect *effect);
 extern int Ov002_CanActivateHeavySlump(struct Ov002Effect *self);
 extern int Ov002_CanActivateWithSourceSlotEffect(struct Ov002Effect *effect,
         struct Ov002Effect *unusedContext);
 extern int Ov002_CanActivateCemetaryBomb(struct Ov002Effect *self);
-extern int Ov002_CanActivateSilentSwordsmanLV5(struct Ov002Effect *self, struct Ov002Effect *previous);
+extern int Ov002_CanActivateSilentSwordsmanLV5(struct Ov002Effect *effect,
+        struct Ov002Effect *previous);
 extern int Ov002_CanActivateListSummonOnceWithHand(struct Ov002Effect *self,
         struct Ov002Effect *arg);
 extern int Ov002_CanActivateReviveSelf(struct Ov002Effect *effect, struct Ov002Effect *context);
@@ -2607,20 +2618,22 @@ extern int Ov002_CanActivateHandOfNephthys(struct Ov002Effect *effect);
 extern int Ov002_CanActivateOnSummonWithListMinimum(struct Ov002Effect *self);
 extern int Ov002_CanActivateWithSpellCounters(struct Ov002Effect *self);
 extern int Ov002_CanActivateTributeForFusion(struct Ov002Effect *effect);
-extern int Ov002_CanActivateVampireGenesis(struct Ov002Effect *self, struct Ov002Effect *arg1);
+extern int Ov002_CanActivateVampireGenesis(struct Ov002Effect *effect,
+        struct Ov002Effect *previous);
 extern int Ov002_CanActivatePenaltyGame(struct Ov002Effect *self);
 extern int Ov002_CanActivateDuringEnemyTurnThroughBattle(struct Ov002Effect *effect);
 extern int Ov002_CanActivateDDDynamite(struct Ov002Effect *self);
-extern int Ov002_CanActivateOverpoweringEye(struct Ov002Effect *self);
+extern int Ov002_CanActivateOverpoweringEye(struct Ov002Effect *effect);
 extern int Ov002_CanActivateHandSummonWithOneOrFewer(struct Ov002Effect *self,
         struct Ov002Effect *arg);
 extern int Ov002_CanActivateSendSelfForThreeInGrave(struct Ov002Effect *effect);
 extern int Ov002_CanActivateRemoveFromOwnGrave(struct Ov002Effect *effect,
-        struct Ov002Effect *context);
-extern int Ov002_CanActivateDiscardSpellWithFreeZone(struct Ov002Effect *self,
-        struct Ov002Effect *arg1);
+        struct Ov002Effect *previous);
+extern int Ov002_CanActivateDiscardSpellWithFreeZone(struct Ov002Effect *effect,
+        struct Ov002Effect *previous);
 extern int Ov002_CanActivateDiscardOncePerTurn(struct Ov002Effect *effect, struct Ov002Effect *context);
-extern int Ov002_CanActivateShiftingShadows(struct Ov002Effect *self, struct Ov002Effect *);
+extern int Ov002_CanActivateShiftingShadows(struct Ov002Effect *effect,
+        struct Ov002Effect *previous);
 extern int Ov002_CanActivateMispolymerization(struct Ov002Effect *);
 extern int Ov002_CanActivateWithMonsterInHand(struct Ov002Effect *effect);
 extern int Ov002_CanActivateTokenFeastevil(struct Ov002Effect *);
@@ -2632,9 +2645,9 @@ extern int Ov002_CanActivateTranscendentWings(struct Ov002Effect *effect,
         struct Ov002Effect *context);
 extern int Ov002_CanActivateSummonWithSameIdInHand(struct Ov002Effect *self,
         struct Ov002Effect *arg);
-extern int Ov002_CanActivateRecoverFusionMaterial(struct Ov002Effect *self,
-        struct Ov002Effect *arg1);
-extern int Ov002_CanActivateDesCroaking(struct Ov002Effect *arg0);
+extern int Ov002_CanActivateRecoverFusionMaterial(struct Ov002Effect *effect,
+        struct Ov002Effect *previous);
+extern int Ov002_CanActivateDesCroaking(struct Ov002Effect *effect);
 extern int Ov002_CanActivatePotOfGenerosity(struct Ov002Effect *self);
 extern int Ov002_CanActivateShiensSpy(struct Ov002Effect *self);
 extern int Ov002_CanActivateWithEmptyHand(struct Ov002Effect *effect);
@@ -2643,22 +2656,25 @@ extern int Ov002_CanActivateDDTrapHole(struct Ov002Effect *effect, struct Ov002E
 extern int Ov002_CanActivateConscription(struct Ov002Effect *self);
 extern int Ov002_CanActivateGraveRemovalAtLowLife(struct Ov002Effect *effect,
         struct Ov002Effect *context);
-extern int Ov002_CanActivateLevelModulation(struct Ov002Effect *self, struct Ov002Effect *arg1);
+extern int Ov002_CanActivateLevelModulation(struct Ov002Effect *effect,
+        struct Ov002Effect *previous);
 extern int Ov002_CanActivateOjamuscle(struct Ov002Effect *self);
-extern int Ov002_CanActivateOnEnemyAttackAcrossSides(struct Ov002Effect *arg0);
+extern int Ov002_CanActivateOnEnemyAttackAcrossSides(struct Ov002Effect *effect);
 extern int Ov002_CanActivateOxygeddon(struct Ov002Effect *self);
 extern int Ov002_CanActivateOnNonDirectAttack(void);
-extern int Ov002_CanActivateOnceWithSlotCounter(struct Ov002Effect *self, struct Ov002Effect *arg1);
-extern int Ov002_CanActivateListSummonWithFlag16Clear(struct Ov002Effect *self,
-        struct Ov002Effect *arg1);
+extern int Ov002_CanActivateOnceWithSlotCounter(struct Ov002Effect *effect,
+        struct Ov002Effect *previous);
+extern int Ov002_CanActivateListSummonWithFlag16Clear(struct Ov002Effect *effect,
+        struct Ov002Effect *previous);
 extern int Ov002_CanActivateWithBothDecksNonempty(void);
 extern int Ov002_CanSummonSourceFromHand(struct Ov002Effect *effect, struct Ov002Effect *context);
-extern int Ov002_CanActivateRingOfDefense(struct Ov002Effect *self_unused,
-        struct Ov002Effect *arg1);
-extern int Ov002_CanActivatePhotonGeneratorUnit(struct Ov002Effect *self, struct Ov002Effect *arg1);
+extern int Ov002_CanActivateRingOfDefense(struct Ov002Effect *effect,
+        struct Ov002Effect *previous);
+extern int Ov002_CanActivatePhotonGeneratorUnit(struct Ov002Effect *effect,
+        struct Ov002Effect *previous);
 extern int Ov002_CanActivateWithCard19A7InGrave(struct Ov002Effect *self);
-extern int Ov002_CanActivateHeroSpirit(struct Ov002Effect *self);
-extern int Ov002_CanActivateTreebornFrog(struct Ov002Effect *self, struct Ov002Effect *arg1);
+extern int Ov002_CanActivateHeroSpirit(struct Ov002Effect *effect);
+extern int Ov002_CanActivateTreebornFrog(struct Ov002Effect *effect, struct Ov002Effect *previous);
 extern int Ov002_CanActivateSuccessProbability0(struct Ov002Effect *self);
 extern int Ov002_CanActivateElementalHeroErikshieler(void);
 extern int Ov002_CanActivateOnceWithDeck(struct Ov002Effect *effect, struct Ov002Effect *context);
@@ -2674,16 +2690,16 @@ extern int Ov002_CanActivateForcedBack(struct Ov002Effect *p, struct Ov002Effect
 extern int Ov002_CanActivateDuringEnemyBattlePhase(struct Ov002Effect *self);
 extern int Ov002_CanActivateDestinyHeroFearMonger(struct Ov002Effect *effect,
         struct Ov002Effect *unusedContext);
-extern int Ov002_CanActivateWithCurrentTurnSlotEffect(struct Ov002Effect *arg0);
-extern int Ov002_CanActivateDSpirit(struct Ov002Effect *self, struct Ov002Effect *arg1);
+extern int Ov002_CanActivateWithCurrentTurnSlotEffect(struct Ov002Effect *effect);
+extern int Ov002_CanActivateDSpirit(struct Ov002Effect *effect, struct Ov002Effect *previous);
 extern int Ov002_CanActivateWhileUnequipped(struct Ov002Effect *self);
 extern int Ov002_CanActivateDiscardOnceWithEnemyHand(struct Ov002Effect *effect,
         struct Ov002Effect *context);
-extern int Ov002_CanActivateExtraAttackWithSlotMark(struct Ov002Effect *self,
-        struct Ov002Effect *arg1);
+extern int Ov002_CanActivateExtraAttackWithSlotMark(struct Ov002Effect *effect,
+        struct Ov002Effect *previous);
 extern int Ov002_CanActivateSendMonsterAndHitSpellTrap(struct Ov002Effect *self);
-extern int Ov002_CanActivateSuperConductorTyranno(struct Ov002Effect *self,
-        struct Ov002Effect *arg1);
+extern int Ov002_CanActivateSuperConductorTyranno(struct Ov002Effect *effect,
+        struct Ov002Effect *previous);
 extern int Ov002_CanActivateCyberdarkKeel(struct Ov002Effect *self);
 extern int Ov002_CanActivateSendSelfWithCapture(struct Ov002Effect *effect,
         struct Ov002Effect *context);
@@ -2692,14 +2708,16 @@ extern int Ov002_CanActivateCaptureWithSlotMark(struct Ov002Effect *effect,
 extern int Ov002_CanActivateMoveToAdjacentZoneOnce(struct Ov002Effect *effect,
         struct Ov002Effect *context);
 extern int Ov002_CanActivateFlashOfTheForbiddenSpell(struct Ov002Effect *self);
-extern int Ov002_CanActivateRitualForegone(struct Ov002Effect *self, struct Ov002Effect *arg1);
-extern int Ov002_CanActivateInstantFusion(struct Ov002Effect *self, struct Ov002Effect *arg1);
+extern int Ov002_CanActivateRitualForegone(struct Ov002Effect *effect,
+        struct Ov002Effect *previous);
+extern int Ov002_CanActivateInstantFusion(struct Ov002Effect *effect, struct Ov002Effect *previous);
 extern int Ov002_CanActivateWithExactlyThreeFits(struct Ov002Effect *);
 extern int Ov002_CanActivateBurialFromADifferentDimension(struct Ov002Effect *self,
         struct Ov002Effect *arg);
-extern int Ov002_CanActivateEnemyAttackWithDeck(struct Ov002Effect *self, struct Ov002Effect *arg1);
+extern int Ov002_CanActivateEnemyAttackWithDeck(struct Ov002Effect *effect,
+        struct Ov002Effect *previous);
 extern int Ov002_CanActivateReturnSoul(struct Ov002Effect *self, struct Ov002Effect *);
-extern int Ov002_CanActivateOverDestiny(struct Ov002Effect *self, struct Ov002Effect *arg1);
+extern int Ov002_CanActivateOverDestiny(struct Ov002Effect *effect, struct Ov002Effect *previous);
 extern int Ov002_ResolveDestroyTarget(struct Ov002Effect *effect,
         struct Ov002Effect *unusedPrevious);
 extern int Ov002_ResolveDestroyFittingSlots(struct Ov002Effect *effect,
@@ -2749,7 +2767,7 @@ extern int Ov002_ResolveDestroyBattleDefender(struct Ov002Effect *effect,
         struct Ov002Effect *unusedPrevious);
 extern int Ov002_ResolveSetSelfFaceDownDefence(struct Ov002Effect *effect);
 extern int Ov002_ResolveGuardianSphinx(struct Ov002Effect *effect);
-extern int Ov002_ResolveCallOfTheMummy(struct Ov002Effect *self, struct Ov002Effect *arg1);
+extern int Ov002_ResolveCallOfTheMummy(struct Ov002Effect *effect, struct Ov002Effect *previous);
 extern int Ov002_ResolveTimidity(struct Ov002Effect *p);
 extern int Ov002_ResolveHelpoemer(struct Ov002Effect *effect, struct Ov002Effect *previous);
 extern int Ov002_ResolveHieroglyphLithograph(struct Ov002Effect *self);
@@ -2764,7 +2782,7 @@ extern int Ov002_ResolveApplyOpponentEffectWithValue(struct Ov002Effect *effect)
 extern int Ov002_ResolveDarkScorpionGorgTheStrong(struct Ov002Effect *self,
         struct Ov002Effect *arg);
 extern int Ov002_ResolveShuffleSelfFromGraveIntoDeck(struct Ov002Effect *effect);
-extern int Ov002_ResolveFinalCountdown(struct Ov002Effect *self);
+extern int Ov002_ResolveFinalCountdown(struct Ov002Effect *effect);
 extern int Ov002_ResolveFrozenSoul(struct Ov002Effect *self);
 extern int Ov002_ResolveSasukeSamurai3(struct Ov002Effect *self);
 extern int Ov002_ResolveCursedSealOfTheForbiddenSpell(struct Ov002Effect *effect,
@@ -2776,7 +2794,7 @@ extern int Ov002_ResolveSummonFromListOrDraw(struct Ov002Effect *effect,
         struct Ov002Effect *previous);
 extern int Ov002_ResolveLevelUpOrDestroyDefender(struct Ov002Effect *effect,
         struct Ov002Effect *previous);
-extern int Ov002_ResolveGreed(struct Ov002Effect *self, struct Ov002Effect *arg1);
+extern int Ov002_ResolveGreed(struct Ov002Effect *effect, struct Ov002Effect *previous);
 extern int Ov002_ResolveSilentMagicianLV4(struct Ov002Effect *self, struct Ov002Effect *arg);
 extern int Ov002_ResolveSerialSpell(struct Ov002Effect *dst, struct Ov002Effect *src);
 extern int Ov002_ResolveShiftingShadows(struct Ov002Effect *self);
@@ -2786,7 +2804,7 @@ extern int Ov002_ResolveSwitchTargetOnFlagTwo(struct Ov002Effect *effect,
 extern int Ov002_ResolveDiscardOneOwnCard(struct Ov002Effect *self);
 extern int Ov002_ResolveDarkWorldLightning(struct Ov002Effect *effect);
 extern int Ov002_ResolveReviveUnlessPlayerFlagSet(struct Ov002Effect *self,
-        struct Ov002Effect *arg1);
+        struct Ov002Effect *previous);
 extern int Ov002_ResolveChangeAnsweredEffect(int effect, struct Ov002Effect *previous);
 extern int Ov002_ResolveMarkOn500Damage(struct Ov002Effect *self);
 extern int Ov002_ResolveTreebornFrog(struct Ov002Effect *self, struct Ov002Effect *arg);
@@ -2802,7 +2820,7 @@ extern int Ov002_ResolveCyberdarkKeel(struct Ov002Effect *self, struct Ov002Effe
 extern int Ov002_ResolveMoveTargetToAdjacentZone(struct Ov002Effect *effect);
 struct FusionRecipe;
 extern struct FusionRecipe *Ov002_FindFusionRecipe(int key);
-extern int Ov002_CardMatchesFusionRequirement(int, int);
+extern int Ov002_CardMatchesFusionRequirement(int requirement, int cardId);
 extern int Ov002_SlotMatchesFusionRequirement(int, int, int);
 extern int Ov002_GetOwnFusionMaterialAction(int, int, int);
 extern int Ov002_GetTargetCopy(struct Ov002Effect *effect, int index);
@@ -2839,11 +2857,11 @@ extern void Ov002_ListCardsForOwnDeckTop(int player, int, int);
 extern void Ov002_ListCardsForCallOfTheMummy(int player, int, int idx);
 extern void Ov002_ListCardsForOpponentDeckTop(int player, int, int);
 extern void Ov002_ListCardsForMagicalDimension(int player, int, int idx);
-extern void Ov002_ListCardsForNormalHandMonsters(int player, int, int idx);
+extern void Ov002_ListCardsForNormalHandMonsters(int player, int unusedCard, int handIndex);
 extern void Ov002_ListCardsForDinosaurHandSummon(int player, int, int filter);
 extern void Ov002_ListCardsForTheFirstSarcophagus(int, int, int);
 extern void Ov002_ListCardsForOtherHandGroupMember(int player, int, int idx);
-extern void Ov002_ListCardsForLevelConversionLab(int player, int, int idx);
+extern void Ov002_ListCardsForLevelConversionLab(int player, int unusedCard, int handIndex);
 extern void Ov002_ListCardsForBubbleShuffle(int player, int, int idx);
 extern void Ov002_ListCardsForMagicalMallet(int, int _unused, int);
 extern void Ov002_ListCardsForCelestialTransformation(int player, int, int idx);
@@ -3011,7 +3029,7 @@ extern void Ov002_RequestShowOtherDeck(int player);
 extern void Ov002_RequestCardPrompt(int player, int effectId);
 extern void Ov002_RequestCardPromptWithValue(int player, int effectId, int value);
 extern void Ov002_RequestShowSelection(int player, int effectId, int selection);
-extern void Ov002_RequestAttribute(int player, int effectId, int low, int high);
+extern void Ov002_RequestAttribute(int player, int effectId, int count, int allowedAttributes);
 extern void Ov002_RequestVanitysCallNegation(int player, int linkCount);
 extern void Ov002_RequestMonsterType(int player, int effectId);
 extern void Ov002_RequestGraveCardChoice(int player, int effectId, int filter);
@@ -3849,7 +3867,7 @@ extern int Ov010_FadeIn(void);
 extern int Ov010_RunTutorialScene(void);
 extern int Ov010_RunPuzzleScene(void);
 extern int Ov010_GetTutorialScrollMax(void);
-extern int Ov010_ToggleTutorialBranch(int row, int id);
+extern int Ov010_ToggleTutorialBranch(int row, int itemIndex);
 extern void Ov010_MakeTutorialPath(char *path, int file);
 extern void Ov010_OnTutorialReturn(int state);
 extern void Ov010_OnTutorialCardPage(int state);

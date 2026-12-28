@@ -1,7 +1,8 @@
+#include "../game/angle_tables.h"
+
 #include "../game/script_state.h"
 
 extern int Rand_Next(void);
-extern const short gSinCosTable[];
 
 int ScriptObject_Calculate(ScriptObjectState *object, int operation, int index, int right) {
     int value = right;

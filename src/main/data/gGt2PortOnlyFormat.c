@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "game/network_text.h"
 
-int gGt2PortOnlyFormat = 0x64253a;
+char gGt2PortOnlyFormat[4] = ":%d";

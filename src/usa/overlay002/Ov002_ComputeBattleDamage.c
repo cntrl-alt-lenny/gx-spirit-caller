@@ -46,7 +46,7 @@ extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value)
 extern int Ov002_SlotHasEffectKind(int player, int slot, int effectId, int kind);
 extern int Ov002_IsEffectMonsterInSlot(int player, int slot);
 extern int Ov002_IsNormalMonsterInSlot(int player, int slot);
-extern int Ov002_CountCounters1A90(int a, int b);
+extern int Ov002_CountCounters1A90(int player, int slot);
 extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 extern int Ov002_CountActiveCards(int id);
@@ -54,17 +54,18 @@ extern int Ov002_CountActiveMonstersWithFlag18Of(int player, int cardId);
 extern int Ov002_CountFaceUpMonstersOfTypeExcept(int player, int type, int exceptSlot);
 extern int Ov002_CountFaceUpMonstersOfAttribute(int player, int attr);
 extern int Ov002_CountMonsters(int player);
-extern int Ov002_IsFieldSpell(int arg0);
+extern int Ov002_IsFieldSpell(int cardId);
 extern int Ov002_HasPiercingDamage(int player, int slot);
 extern int Ov002_GetTrapImmunityMask(int player, int slot);
-extern int Ov002_GetSlotBaseAttack(int a, int b);
+extern int Ov002_GetSlotBaseAttack(int player, int slot);
 extern unsigned int Ov002_GetSlotAttributeMask(int player, int slot);
-extern int Ov002_SlotHasAttribute(int a, int b, int bit);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+extern int Ov002_SlotHasAttribute(int player, int slot, int bit);
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
+        int kindAndParameter,
         u16 value);
 extern void Ov002_QueueChangeCountersByEffect(int player, int slot, int amount, int effectId);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
 /* Compute damage and destruction. Some effects also queue commands when apply is set. */
 void Ov002_ComputeBattleDamage(int apply, int cached) {

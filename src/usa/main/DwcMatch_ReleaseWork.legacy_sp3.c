@@ -3,7 +3,7 @@ extern void *gDwcMatchTimer;
 extern unsigned char gDwcMatchOnce;   /* 2 bytes cleared at +0,+1 */
 extern void *gDwcMatchExtraFilter;
 extern void DwcMatch_SetWork(void *);
-extern void Dwc_FreeMemory(int, void *, int);
+extern void Dwc_FreeMemory(int allocationKind, void *memory, int size);
 extern void DwcMatch_ClearSearchKeys(void);
 
 void DwcMatch_ReleaseWork(void) {

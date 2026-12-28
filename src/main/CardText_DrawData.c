@@ -1,3 +1,5 @@
+#include "game/card_tables.h"
+
 #include "game/card_text.h"
 #include <nitro/mi.h>
 #include <runtime/stdio.h>
@@ -9,7 +11,6 @@
 #define GENRE_COUNT 34
 #define GENRE_ICONS 6
 
-extern int gCardGenreDisplayOrder[];             /* the order of the genres */
 extern char gCardTextUnknownAtk[];            /* "ATK/   ?" */
 extern char gCardAttackFormat[];            /* "ATK/%4d" */
 extern char gCardUnknownDefenseText[];            /* "DEF/   ?" */

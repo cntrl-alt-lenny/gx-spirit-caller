@@ -7,7 +7,7 @@
 
 extern signed char gOv004_SlotMenuMoves[][4][4];
 /* The members by their own symbols: check_references.py refuses base + offset. */
-extern const UiRectColumn gOv004_SlotMenuCursorLeft[2][MENU_ENTRIES];
+extern const UiRectColumn gOv004_SlotMenuCursorRects[2][MENU_ENTRIES];
 extern const UiRectColumn gOv004_SlotMenuCursorTop[2][MENU_ENTRIES];
 extern const UiRectColumn gOv004_SlotMenuCursorRight[2][MENU_ENTRIES];
 extern const UiRectColumn gOv004_SlotMenuCursorBottom[2][MENU_ENTRIES];
@@ -30,7 +30,7 @@ void Ov004_MoveSlotMenuCursor(int dir) {
         gOv004_SlotMenuItem = next;
     }
     Ov004_PlaySound(UI_SOUND_CURSOR);
-    Ov004_ShowCursor(CURSOR_SIDE(gOv004_SlotMenuCursorLeft),
+    Ov004_ShowCursor(CURSOR_SIDE(gOv004_SlotMenuCursorRects),
                      CURSOR_SIDE(gOv004_SlotMenuCursorRight),
                      CURSOR_SIDE(gOv004_SlotMenuCursorTop),
                      CURSOR_SIDE(gOv004_SlotMenuCursorBottom));

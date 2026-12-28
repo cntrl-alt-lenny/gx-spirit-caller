@@ -1,61 +1,51 @@
-typedef unsigned int u32;
-typedef struct {
-    char pad0[0xd4];
-    short kind;
-    char pad1[8];
-    unsigned short active : 1, visible : 1;
-} Obj;
+#include "game/script_objects.h"
 
-int Script_UpdateBackgroundPlanes(Obj *p) {
+int Script_UpdateBackgroundPlanes(ScriptBackground *background) {
     u32 mask;
 
-    switch (p->kind) {
+    switch (background->layer) {
     case 0:
-        mask = 1;
+        mask = PLANE_BG0;
         goto main_update;
     case 1:
-        mask = 2;
+        mask = PLANE_BG1;
         goto main_update;
     case 2:
-        mask = 4;
+        mask = PLANE_BG2;
         goto main_update;
     case 3:
-        mask = 8;
+        mask = PLANE_BG3;
     main_update:
-        if (p->active && p->visible) {
-            u32 layers = (*(volatile u32 *)0x04000000 & 0x1f00) >> 8;
+        if (background->active && background->visible) {
+            u32 layers = (REG_DISPCNT & PLANES_MASK) >> 8;
 
-            *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x1f00) | ((mask |
-                layers) << 8);
+            REG_DISPCNT = (REG_DISPCNT & ~PLANES_MASK) | PLANES(mask | layers);
         } else {
-            u32 layers = (*(volatile u32 *)0x04000000 & 0x1f00) >> 8;
+            u32 layers = (REG_DISPCNT & PLANES_MASK) >> 8;
 
-            *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x1f00) | ((~mask &
-                layers) << 8);
+            REG_DISPCNT = (REG_DISPCNT & ~PLANES_MASK) | PLANES(~mask & layers);
         }
         break;
     case 4:
-        mask = 1;
+        mask = PLANE_BG0;
         goto sub_update;
     case 5:
-        mask = 2;
+        mask = PLANE_BG1;
         goto sub_update;
     case 6:
-        mask = 4;
+        mask = PLANE_BG2;
         goto sub_update;
     case 7:
-        mask = 8;
+        mask = PLANE_BG3;
     sub_update:
-        if (p->active && p->visible) {
-            u32 layers = (*(volatile u32 *)0x04001000 & 0x1f00) >> 8;
+        if (background->active && background->visible) {
+            u32 layers = (REG_DB_DISPCNT & PLANES_MASK) >> 8;
 
-            *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0x1f00) | ((mask |
-                layers) << 8);
+            REG_DB_DISPCNT = (REG_DB_DISPCNT & ~PLANES_MASK) | PLANES(mask | layers);
         } else {
-            u32 layers = (*(volatile u32 *)0x04001000 & 0x1f00) >> 8;
+            u32 layers = (REG_DB_DISPCNT & PLANES_MASK) >> 8;
 
-            *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0x1f00) | ((~mask &
-                layers) << 8);
+            REG_DB_DISPCNT = (REG_DB_DISPCNT & ~PLANES_MASK) | PLANES(~mask & layers);
         }
         break;
     }

@@ -1,9 +1,9 @@
+#include "game/character_tables.h"
+
 /* 64-bit version of __strtoul: strtoull's digit loop over a read function. */
 typedef unsigned long long u64;
 typedef int (*CharSource)(void *context, int c, int unread);
 #define U64_MAX 0xffffffffffffffffULL
-extern const unsigned short gCharClasses[]; /* character classes */
-extern const unsigned char gUpperCaseTable[]; /* upper-case table */
 static inline int IsSpace(int c) {
     return (c < 0 || c >= 128) ? 0 : (gCharClasses[c] & 0x100);
 }

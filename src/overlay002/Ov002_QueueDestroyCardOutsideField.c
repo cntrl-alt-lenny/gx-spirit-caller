@@ -19,7 +19,7 @@ typedef union {
         u32 alwaysSet : 1;
         u32 causingPlayer : 1;
         u32 destination : 4;
-        u32 pad16 : 16;
+        u32 : 16;
     } bits;
 } PileEvent;
 
@@ -34,7 +34,7 @@ extern int Ov002_IsCardProhibited(int cardId, int copy);
 extern int Ov002_GoesToGrave(int copy);
 extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern void Ov002_AddPlayerEffect(int player, int effectId, int kindAndParameter, int value);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 extern void Ov002_RecordEvent(int event, u32 details);
@@ -46,7 +46,7 @@ void Ov002_QueueDestroyCardOutsideField(int player, int area, int unused,
     int nonTokenToGrave;
     int id = card->id;
     int owner = card->player;
-    int skipGrave = Ov002_GoesToGrave(card->player + (card->index << 1)) == 0;
+    int skipGrave = Ov002_GoesToGrave(COPY_AT(card)) == 0;
     int pending;
 
     nonTokenToGrave = 0;
@@ -55,7 +55,7 @@ void Ov002_QueueDestroyCardOutsideField(int player, int area, int unused,
     }
     PileEvent event = {0};
     pending = 0;
-    event.bits.copy = card->player + (card->index << 1);
+    event.bits.copy = COPY_AT(card);
     event.bits.player = player;
     event.bits.alwaysSet = 1;
     event.bits.causingPlayer = player ^ opposing;
@@ -110,7 +110,7 @@ void Ov002_QueueDestroyCardOutsideField(int player, int area, int unused,
             u8 turns = (owner == DUEL.turnPlayer) + 1;
 
             Ov002_AddPlayerEffect(owner, (u16)id, (u16)(1 | (turns << 4)),
-                    (u16)(card->player + (card->index << 1)));
+                    (u16)(COPY_AT(card)));
         }
         break;
     }
@@ -154,24 +154,24 @@ void Ov002_QueueDestroyCardOutsideField(int player, int area, int unused,
         }
     }
     {
-        int allowed = Ov002_IsCardProhibited(id, card->player + (card->index << 1)) == 0;
+        int allowed = Ov002_IsCardProhibited(id, COPY_AT(card)) == 0;
 
         switch (id) {
         case MAKYURA_THE_DESTRUCTOR:
             if (allowed && nonTokenToGrave) {
-                Ov002_QueueCardActivation(owner, GRAVE, card->player + (card->index << 1));
-                Ov002_AddPlayerEffect(owner, (u16)id, 1, (u16)(card->player + (card->index << 1)));
+                Ov002_QueueCardActivation(owner, GRAVE, COPY_AT(card));
+                Ov002_AddPlayerEffect(owner, (u16)id, 1, (u16)(COPY_AT(card)));
             }
             break;
         case MANTICORE_OF_DARKNESS:
             if (allowed && nonTokenToGrave) {
-                Ov002_AddPlayerEffect(owner, (u16)id, 1, (u16)(card->player + (card->index << 1)));
+                Ov002_AddPlayerEffect(owner, (u16)id, 1, (u16)(COPY_AT(card)));
             }
             break;
         case DARK_NECROFEAR:
             if (player == owner && nonTokenToGrave && opposing) {
                 Ov002_AddPlayerEffect(player, (u16)card->id, 1,
-                        (u16)(card->player + (card->index << 1)));
+                        (u16)(COPY_AT(card)));
             }
             break;
         case VAMPIRE_LORD:
@@ -184,7 +184,7 @@ void Ov002_QueueDestroyCardOutsideField(int player, int area, int unused,
                     turns = 1;
                 }
                 Ov002_AddPlayerEffect(owner, (u16)id, (u16)(1 | ((u8)(turns & 15) << 4)),
-                        (u16)(card->player + (card->index << 1)));
+                        (u16)(COPY_AT(card)));
             }
             break;
         case SACRED_PHOENIX_OF_NEPHTHYS:
@@ -197,14 +197,14 @@ void Ov002_QueueDestroyCardOutsideField(int player, int area, int unused,
                     turns = 1;
                 }
                 Ov002_AddPlayerEffect(owner, (u16)id, (u16)(1 | ((u8)(turns & 15) << 4)),
-                        (u16)(card->player + (card->index << 1)));
+                        (u16)(COPY_AT(card)));
             }
             break;
         }
     }
     if (pending) {
         Ov002_TryTriggerEffect(PLAYER_BIT(owner) | (PILE_TRIGGER | 0x400000 | (GRAVE << 16)) |
-                (u16)id, (u16)(card->player + (card->index << 1)), event.value);
+                (u16)id, (u16)(COPY_AT(card)), event.value);
     }
     Ov002_RecordEvent(EVENT_LEFT_FOR_PILE, event.value);
 }

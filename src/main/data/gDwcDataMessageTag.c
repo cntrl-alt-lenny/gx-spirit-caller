@@ -1,3 +1,5 @@
+#include "game/network_text.h"
+
 /* gDwcDataMessageTag (4 bytes, 4-aligned): string constant.
  * "DT" (2 chars + NUL, zero-padded to 4 bytes (automatic from array size >
  * literal length)).

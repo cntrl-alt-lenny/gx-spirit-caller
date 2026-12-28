@@ -1,9 +1,8 @@
-#include "game/ov002_areas.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_chain.h"
 
 /* The card as the "returned from the Grave" event and its triggers receive it. */
-struct ReturnedCard { u32 copy:9; u32 player:1; u32 unk10:1; u32 unk11:21; };
+struct ReturnedCard { u32 copy:9; u32 player:1; u32 bit10:1; u32 :21; };
 
 enum { EVENT_RETURNED_FROM_GRAVE = 0x1a };
 
@@ -16,10 +15,8 @@ extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 extern void Ov002_RecordEvent(int event, u32 details);
 
-/* Returns a Grave card to the hand, or a Fusion monster to the Extra Deck. A card going to the
- * hand records the event, and a Roid also triggers each 0x1a50. Always returns 1: the >= 0 test
- * also passes Ov002_GetGravePositionByWord's 0 for not found, and only the queued move checks
- * where the card is. */
+/* A Fusion monster goes to the Extra Deck. Only a return to hand posts an event.
+ * The position test also accepts zero, the result when the card is absent. */
 int Ov002_ReturnGraveCardToHandOrExtra(Ov002Effect *effect, u32 player, Ov002CardWord *card) {
     int cardId;
     u32 copy;
@@ -44,7 +41,7 @@ int Ov002_ReturnGraveCardToHandOrExtra(Ov002Effect *effect, u32 player, Ov002Car
                 (u16)((side | ((area << 27) >> 26)) | ((handCount << 22) >> 16)), opposingEffect);
         if (Card_IsFusion(cardId) == 0) {
             returned.player = player;
-            returned.unk10 = 1;
+            returned.bit10 = 1;
             returned.copy = copy;
             Ov002_QueueShowHandCard(player, copy);
             if (Card_IsRoid(cardId) != 0) {

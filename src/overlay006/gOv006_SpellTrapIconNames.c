@@ -1,6 +1,6 @@
 #include "game/ov006_tables.h"
 
-extern const char gOv006_IconCounter[], gOv006_IconField[], gOv006_IconEquip[],
+extern char gOv006_IconCounter[], gOv006_IconField[], gOv006_IconEquip[],
     gOv006_IconPermanent[], gOv006_IconQuick[];
 
 /* The names of the pictures /duel2d/icon16_%s from icon 1 on: the code counts from one entry before

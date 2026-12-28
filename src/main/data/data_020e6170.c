@@ -1,0 +1,34 @@
+#include "game/script_commands.h"
+
+extern unsigned char data_020e621c[];
+extern u32 data_020e6230[];
+extern u32 data_020e6240[];
+extern u32 data_020e634c[];
+extern u32 data_020e6390[];
+
+u32 data_020e6170[43] = {
+    SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 32, 0x1, 0, data_020e621c),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_SET, 32, 0x8000, 0, data_020e634c),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_NE, 2, 2, 0, data_020e6170[14]),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_NE, 3, 1, 0, data_020e6170[14]),
+    SC_JUMP(data_020e6390),
+
+    SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 32, 0x100, 0, data_020e6170[20]),
+    SC_UNLOAD_MODEL,
+    SC_WAIT(OPERAND_NUMBER, 3),
+    SC_RETURN,
+
+    SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_CLEAR, 32, 0x800, 0, data_020e6170[35]),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_SET, 45, 0xc, 0, data_020e6170[29]),
+    SC_JUMP_IF(OPERAND_NUMBER, SC_BITS_SET, 45, 0x1, 0, data_020e6170[35]),
+
+    SC_CALL(data_020e6240),
+    SC_CALCULATE(OPERAND_NUMBER, SC_AND, 32, 0xf7ff),
+    SC_CALCULATE(OPERAND_NUMBER, SC_OR, 33, 0x800),
+
+    SC_CALL(data_020e6230),
+    SC_SET(32, 1),
+    SC_CALCULATE(OPERAND_NUMBER, SC_OR, 1, 0x1),
+    SC_WAIT(OPERAND_NUMBER, 1),
+    SC_JUMP(data_020e6170),
+};

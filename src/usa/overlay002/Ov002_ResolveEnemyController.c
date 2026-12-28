@@ -2,10 +2,11 @@
 
 extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot, int toggleFace,
-        int limit);
-extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource, u16 kind,
+        int minFlipKind);
+extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
+        u16 kindAndParameter,
         u16 value);
-extern int Ov002_IsUnaffectedBySpell(int player, int slot, int opposing);
+extern int Ov002_IsUnaffectedBySpell(int player, int slot, int opposingEffect);
 extern int Ov002_CanChangeControl(int player, int slot, int cardId);
 extern void Ov002_RequestChangeControl(int player, int slot);
 

@@ -13,6 +13,7 @@
 #define GAME_OV008_CORE_H_
 
 #include "game/card_files.h"
+#include "../game/script_lists.h"
 #include "scene2d.h"
 #include "card_data.h"
 #include "script_player.h"
@@ -186,11 +187,6 @@ extern PackInfo *gOv008_InfoPointer;    /* always &gOv008_Info; most of the code
 #define PATH_PICTURE 0x29           /* the number of PackInfo.path for the scripts */
 #define TEXT_PERCENT_COLLECTED 0x1c8        /* "%d%% collected" */
 
-/* The scripts of the upper screen, in main. */
-extern u32 gCardInfoPictureScript[];         /* a card */
-extern u32 gShopInfoBackgroundScript[];         /* the background */
-extern u32 gShopPackPictureScript[];         /* a pack */
-extern u32 gPackOpeningScript[];         /* a pack that opens and its cards */
 /* The first value that all scripts share. */
 #define SHARED_FLAGS 0
 enum { SHARED_FLAG_END = 1, SHARED_FLAG_OPENING = 2 };
@@ -439,7 +435,8 @@ extern void Object3d_Update(void);                /* one frame */
 extern void Object3d_Draw(void);                /* draws */
 extern void Object3d_Init(int count);           /* makes room for objects */
 extern void Object3d_Finish(void);                /* frees it */
-extern int TextureVram_Init(u16 textureBanks, u16 paletteBanks, u32 size, u32 source, u32 unk4);
+extern int TextureVram_Init(u16 textureBanks, u16 paletteBanks, u32 compressedEnd,
+        u32 compressedStart, u32 paletteStart);
 #define REG_SWAP_BUFFERS (*(volatile u32 *)0x04000540)
 
 /* The card text of main (/Duel2D/page_lr) */

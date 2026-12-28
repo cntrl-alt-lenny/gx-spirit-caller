@@ -1,13 +1,8 @@
 #include "ov004_wifi.h"
-
-typedef struct {
-    int ids[2];
-} Messages;
-
-extern const Messages gOv004_TextEntryQuestions;
+#include "ov004_setup_tables.h"
 
 void Ov004_HandleTextEntryAnswer(void) {
-    Messages messages = gOv004_TextEntryQuestions;
+    UiTextQuestions messages = gOv004_TextEntryQuestions;
     int index;
 
     if (Ov004_IsKeyboardOpen() != 0) {

@@ -1,7 +1,8 @@
+#include "game/font_paths.h"
+
 #include "game/text.h"
 #include <nitro/os_format.h>
 
-extern char *gFontLoadPathFormats[2];
 extern int File_LoadTo(const char *path, void *dst, int unused);
 
 /* Place missing sheets consecutively, aligning each start to a word. */

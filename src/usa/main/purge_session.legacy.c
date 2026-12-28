@@ -1,26 +1,19 @@
 #include <nitro/os_irq.h>
 #include <runtime/string.h>
 
-typedef struct {
-    char pad[0x54];
-    int f54;
-    unsigned short f58;
-    unsigned char f5a;
-    char pad5b;
-} Entry02077d08;
+#include "../game/cps.h"
 
-extern Entry02077d08 gSslSessionCache[4];
-
-void purge_session(void *packet) {
+void purge_session(CpsSsl *ssl) {
     int i;
     int state;
-    Entry02077d08 *entry;
+    CpsSslSession *entry;
 
     state = OS_DisableIrq();
     entry = gSslSessionCache;
-    for (i = 0; i < 4; i++, entry++) {
-        if (entry->f5a && memcmp((unsigned char *)entry, (unsigned char *)packet + 0x74, 32) == 0) {
-            entry->f5a = 0;
+    for (i = 0; i < CPS_SSL_SESSION_COUNT; i++, entry++) {
+        if (entry->used && memcmp(entry->id, ssl->at74.sessionId,
+                CPS_SSL_SESSION_ID_SIZE) == 0) {
+            entry->used = 0;
             break;
         }
     }

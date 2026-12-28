@@ -1,30 +1,31 @@
-/* Align the start of the heap to four bytes before checking the remaining space. */
-extern void *NNS_FndCreateFrmHeapEx(void *start, unsigned int len, unsigned short flags);
-struct SndHeap;
-extern int InitHeap(struct SndHeap *pool, void *heap);
-extern void NNS_FndDestroyFrmHeap(void *heap);
+#include "../game/library_objects.h"
 
+extern void *NNS_FndCreateFrmHeapEx(void *memory, unsigned int len, unsigned short arg);
+extern int InitHeap(SndHeap *pool, void *heap);
+extern void NNS_FndDestroyFrmHeap(void *p);
+
+/* Reserve the aligned header first. The remaining space holds the frame heap. */
 void *NNS_SndHeapCreate(char *ptr, int size) {
     char *end = ptr + size;
     char *aligned = (char *)(((int)ptr + 3) & ~3);
-    unsigned int avail;
+    unsigned int available;
     void *heap;
 
     if (aligned > end) {
         return 0;
     }
 
-    avail = end - aligned;
-    if (avail < 0x10) {
+    available = end - aligned;
+    if (available < sizeof(SndHeap)) {
         return 0;
     }
 
-    heap = NNS_FndCreateFrmHeapEx(aligned + 0x10, avail - 0x10, 0);
+    heap = NNS_FndCreateFrmHeapEx(aligned + sizeof(SndHeap), available - sizeof(SndHeap), 0);
     if (heap == 0) {
         return 0;
     }
 
-    if (InitHeap((struct SndHeap *)aligned, heap) != 0) {
+    if (InitHeap((SndHeap *)aligned, heap) != 0) {
         return aligned;
     }
 

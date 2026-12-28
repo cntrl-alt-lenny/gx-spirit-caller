@@ -10,12 +10,12 @@ extern void Sound_UpdateEntryOrder(struct SoundEntry *entry, int clear);
 extern int Sound_UpdateCurrentMusicSlot(void);
 extern int Sound_StartLinearRamp(SoundRamp *obj, int target, int frames);
 extern void Sound_StopEntryStream(struct SoundStreamPlayer **p, int fadeFrames);
-extern void Snd_WaitForChannelStop(Obj *o);
+extern void Snd_WaitForChannelStop(Obj *handle);
 extern void NNS_SndWaveOutStop(WaveChannel *self);
 extern void NNS_SndWaveOutFreeChannel(unsigned int *p);
 /* Both wrappers forward r1 to their callees (SND_SetPlayerChannelPriority and
  * NNSi_SndPlayerStopSeq). */
-extern void Snd_SetChannelPriority(SndHandle *handle, int value);
+extern void Snd_SetChannelPriority(SndHandle *handle, int priority);
 extern void NNS_SndHandleReleaseSeq(SndHandle *handle);
 extern void NNS_SndPlayerStopSeq(SndHandle *handle, int frames);
 

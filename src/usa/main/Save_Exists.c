@@ -1,5 +1,5 @@
 #include "../game/save_io.h"
 
 int Save_Exists(void) {
-    return gSaveState.slot >= 0;
+    return SAVE_STATE.slot >= 0;
 }

@@ -1,31 +1,32 @@
-#include "game/ov002_duel.h"
-#include "game/ov002_effect.h"
+#include "game/ov002_effect_steps.h"
 
-struct State { char pad[0x5a8]; int state; int count; };
-extern struct State gOv002_Chain;
+#define GRAVE_COUNT EFFECTS.targetIndex
 
-extern void Ov002_SendHandCardToGrave(int player, void *card, int flags);
-extern int Ov002_GoesToGrave(int arg0);
+extern void Ov002_SendHandCardToGrave(int a, void *b, int c);
+extern int Ov002_GoesToGrave(int copy);
 extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
-int Ov002_ResolveFullSalvo(Ov002Effect *self) {
-    unsigned int idx;
-    Ov002CardWord *row;
-    switch (gOv002_Chain.state) {
-    case 0x80:
-        gOv002_Chain.count = 0;
+
+/* Count only the hand cards that go to the Graveyard. */
+int Ov002_ResolveFullSalvo(Ov002Effect *effect) {
+    unsigned int player;
+    Ov002CardWord *hand;
+    switch (EFFECTS.resolveResult) {
+    case RESOLVE_BEGIN:
+        GRAVE_COUNT = 0;
+        /* fall through */
     case 0x7f:
-        idx = self->player;
-        if (gOv002_Duel.players[idx & 1].handCount != 0) {
-            Ov002_SendHandCardToGrave(idx, gOv002_Duel.players[idx & 1].hand, 0);
-            row = gOv002_Duel.players[self->player & 1].hand;
-            if (Ov002_GoesToGrave(row->index * 2 + row->player) != 0) {
-                gOv002_Chain.count++;
+        player = effect->player;
+        if (DUEL.players[player & 1].handCount != 0) {
+            Ov002_SendHandCardToGrave(player, DUEL.players[player & 1].hand, 0);
+            hand = DUEL.players[effect->player & 1].hand;
+            if (Ov002_GoesToGrave(COPY_AT(hand)) != 0) {
+                GRAVE_COUNT++;
             }
             return 0x7f;
         }
         return 0x7e;
     case 0x7e:
-        Ov002_DealEffectDamage(self, 1 - self->player,gOv002_Chain.count * 200);
+        Ov002_DealEffectDamage(effect, 1 - effect->player, GRAVE_COUNT * 200);
         return 0;
     }
     return 0;

@@ -1,0 +1,3 @@
+unsigned short gWideNegativeInfinityLower[6] = {
+    0x002d, 0x0069, 0x006e, 0x0066, 0x0000, 0x0000,
+};

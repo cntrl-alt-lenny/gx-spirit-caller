@@ -3,7 +3,7 @@
 extern int DwcAuth_GetSuccessKind(void);         /* the login server's verdict on the name */
 extern unsigned long long DWC_CreateFriendKey(DwcUserData *userData);
 /* The callback is for when a friend has accepted too. */
-extern int DwcFriends_SetCallbackAndContext(int callback, int arg);
+extern int DwcFriends_SetCallbackAndContext(int callback, int context);
 extern int DwcFriends_SetCallbackPair(void (*unk54)(int, int, void *, int),
                          void (*unk58)(int, int, int, int, void *));
 

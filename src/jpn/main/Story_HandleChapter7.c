@@ -1,18 +1,15 @@
+#include "../game/chapter_spirits.h"
+
 /* Chapter 7. In its second part the story gives one of three spirits, by chance. */
 #include "../game/scene.h"
 #include "../game/system_calls.h"
 
 extern void Spirit_Obtain(int duelist);
 
-typedef struct {
-    u8 spirits[3];
-} SpiritChoices;
-extern SpiritChoices gStoryChapter7Spirits;
-
 void Story_HandleChapter7(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();
 
-    if (system->unk8d8 == 0) {
+    if (system->chapterEnabled == 0) {
         return;
     }
     switch (system->part) {
@@ -36,7 +33,7 @@ void Story_HandleChapter7(StoryRequest *event) {
             return;
         }
         if (system->keepStoryDay == 0) {
-            SpiritChoices choices = gStoryChapter7Spirits;
+            SpiritChoices choices = gStoryChapter7Spirits.choices;
             u32 spirit;
             u32 language;
 

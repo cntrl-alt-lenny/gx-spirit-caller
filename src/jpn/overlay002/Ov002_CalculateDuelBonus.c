@@ -1,6 +1,6 @@
 #include "../game/ov002_turn.h"
 
-extern short gOv002_DuelBonusThresholds[];
+extern short gOv002_DuelBonuses[];
 extern short gOv002_DuelBonusTable_Factor[];
 extern int Ov002_GetDuelBonusCount(int bonus);
 
@@ -22,7 +22,7 @@ int Ov002_CalculateDuelBonus(int bonus) {
         break;
     }
     count = Ov002_GetDuelBonusCount(bonus);
-    if (count >= gOv002_DuelBonusThresholds[bonus * 2]) {
+    if (count >= gOv002_DuelBonuses[bonus * 2]) {
         factor = gOv002_DuelBonusTable_Factor[bonus * 2];
         factor = factor > 0 ? count * factor : count / - factor;
         return factor;

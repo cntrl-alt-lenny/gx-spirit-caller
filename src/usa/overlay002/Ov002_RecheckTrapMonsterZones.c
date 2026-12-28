@@ -7,7 +7,8 @@ extern unsigned int Card_GetIcon(int id);
 extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
 extern int Ov002_IsTrapMonster(int player, int slot);
 extern int Ov002_FindFreeSpellZone(int self);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
+        int kindAndParameter,
         unsigned short value);
 extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
 extern int Ov002_DestroySlot(Ov002Effect *effect, int player, int slot);

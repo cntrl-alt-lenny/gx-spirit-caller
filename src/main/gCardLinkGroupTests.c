@@ -1,18 +1,5 @@
-/* gCardLinkGroupTests -- 35-entry function-pointer dispatch table (140 bytes).
- *
- * Sole consumer Card_ListLinked ("Card_SearchSlot"): a runtime loop with a
- * hard `cmp r5,#0x23` (35) bound,
- * computed-stride `[r4, r5, lsl #0x2]` indexing, `blx`-calling each
- * entry with the caller's own card ID and collecting results into
- * a 35-slot stack array. Identical loop confirmed in all 3 regions
- * (src/usa/main/func_0202b4a0.s, src/jpn/main/func_0202b4a0.s). Every
- * one of the 35 entries is independently confirmed by its own
- * relocation in config/eur/arm9/relocs.txt (0x020be794-0x020be81c,
- * kind:load, one per 4-byte slot) -- the strongest class of evidence
- * available in this project. Carved from a previously-unclaimed
- * delinks.txt gap; first 7 entries already named
- * Card_GetAttrA..Card_GetAttrG.
- */
+#include "game/card_tests.h"
+/* One test for each of the 35 groups of linked cards. Card_ListLinked calls them all with one card. */
 
 extern int Card_MatchesBlueEyesWhiteDragon(int card);
 extern int Card_MatchesDarkMagician(int card);
@@ -50,7 +37,7 @@ extern int Card_IsElementalOrDestinyHero(int id);
 extern int Card_IsInSet1AD6_1AD7_1AD8(int card);
 extern int Card_IsGadget(int id);
 
-int (*const gCardLinkGroupTests[35])(int card) = {
+const CardTest gCardLinkGroupTests[TEST_COUNT] = {
     Card_MatchesBlueEyesWhiteDragon, Card_MatchesDarkMagician, Card_MatchesHarpieLady, Card_MatchesUmi,
     Card_MatchesPolymerization, Card_IsCyberDragonOrProto, Card_IsBubblemanOrNeoBubbleman, Card_HasToonName,
     Card_IsArchfiend, Card_IsGravekeeper, Card_IsGuardian, Card_IsDarkScorpion,

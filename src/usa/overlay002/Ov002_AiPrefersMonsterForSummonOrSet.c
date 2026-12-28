@@ -2,11 +2,10 @@
 #include "game/ov002_decision_cards.h"
 
 extern int Ov002_AiIsGraveBenefitCard(int id);
-extern int Ov002_CanSetMonster(int arg0);
+extern int Ov002_CanSetMonster(int player);
 extern int Ov002_CountMonsters(int player);
 extern int Ov002_CountInGraveByType(int player, int type);
 extern int Ov002_AiCompareBoards(int player);
-extern char gOv002_HandCounts[];
 
 int Ov002_AiPrefersMonsterForSummonOrSet(int player, int card) {
     if (Ov002_AiIsGraveBenefitCard(card)) {
@@ -24,7 +23,7 @@ int Ov002_AiPrefersMonsterForSummonOrSet(int player, int card) {
             return Ov002_CountInGraveByType(player, CARD_TYPE_TRAP) > 0;
         case SKELENGEL:
         case MORPHING_JAR:
-            return *(unsigned int *)(gOv002_HandCounts + (player & 1) * sizeof(Ov002Player)) < 3;
+            return DUEL.players[player & 1].handCount < 3;
         case CYBER_JAR:
         case MORPHING_JAR_2:
             return Ov002_AiCompareBoards(player) < 0;

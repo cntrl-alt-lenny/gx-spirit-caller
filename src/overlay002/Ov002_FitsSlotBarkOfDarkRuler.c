@@ -2,7 +2,7 @@
 #include "game/ov002_battle.h"
 #include "game/ov002_effect_steps.h"
 
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *ctx);
+extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
 
 /* An opposing monster in the current battle that can be targeted, is not immune to the effect
  * and has at least 100 ATK or DEF. */

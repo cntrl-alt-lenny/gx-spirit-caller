@@ -1,11 +1,12 @@
 #include <nitro/types.h>
 #include "../game/library_objects.h"
 
-extern void NNS_G3dMdlSetMdlCullMode(G3dModel *p, int i, int arg2);
+extern void NNS_G3dMdlSetMdlCullMode(G3dModel *model, int material, int cull);
 
-void G3d_SetAllCullModes(G3dModel *model, int arg1) {
-    u32 i;
-    for (i = 0; i < model->materialCount; i++) {
-        NNS_G3dMdlSetMdlCullMode(model, i, arg1);
+void G3d_SetAllCullModes(G3dModel *model, int cull) {
+    u32 material;
+
+    for (material = 0; material < model->materialCount; material++) {
+        NNS_G3dMdlSetMdlCullMode(model, material, cull);
     }
 }

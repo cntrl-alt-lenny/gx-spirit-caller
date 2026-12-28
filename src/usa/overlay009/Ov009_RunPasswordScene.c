@@ -2,7 +2,7 @@
 
 /* Runs the current step. Returns 1 when all are done. */
 int Ov009_RunPasswordScene(void) {
-    Ov009Step step = gOv009_PasswordSteps[gOv009_Password.step];
+    Ov009Step step = gOv009_PasswordSteps.steps[gOv009_Password.step];
 
     if (step != 0) {
         if (step() != 0) {

@@ -1,9 +1,9 @@
+#include "game/sound_mutexes.h"
+
 #include <nitro/os_sync.h>
 #include <nnsys/snd_arc.h>
 #include <nnsys/snd_arc_info.h>
 #include "game/sound.h"
-
-extern char gSoundLoaderMutex[];        /* the mutex of loading */
 
 /* For a paused sequence. With release, gives up its wave archive blocks and remembers which;
  * without, starts loading them again. Returns 1 on success (and in direct mode). */
@@ -37,7 +37,7 @@ int Sound_ReleaseOrReloadWaves(SoundLoadRequest *request, int flags, int release
     NNS_SndArcGetFileAddress(bankInfo->fileId);
     if (release) {
         gSoundLoaderMutexWanted = 1;
-        OS_LockMutex(gSoundLoaderMutex);
+        OS_LockMutex(&gSoundLoaderMutex);
         Sound_ReleaseArchiveRef(request);
         for (i = 0; i < 4; i++) {
             if (bankInfo->waveArcNo[i] == 0xffff) {
@@ -45,7 +45,7 @@ int Sound_ReleaseOrReloadWaves(SoundLoadRequest *request, int flags, int release
             }
             waveArcInfo = NNS_SndArcGetWaveArcInfo(bankInfo->waveArcNo[i]);
             if (!waveArcInfo) {
-                OS_UnlockMutex(gSoundLoaderMutex);
+                OS_UnlockMutex(&gSoundLoaderMutex);
                 gSoundLoaderMutexWanted = 0;
                 return 0;
             }
@@ -65,7 +65,7 @@ int Sound_ReleaseOrReloadWaves(SoundLoadRequest *request, int flags, int release
                 }
             }
         }
-        OS_UnlockMutex(gSoundLoaderMutex);
+        OS_UnlockMutex(&gSoundLoaderMutex);
         gSoundLoaderMutexWanted = 0;
         return 1;
     } else {

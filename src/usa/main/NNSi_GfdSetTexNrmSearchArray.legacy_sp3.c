@@ -1,11 +1,4 @@
-typedef struct {
-    int cur, end, base, unk_0x0c;
-    short slot_index, unk_0x12;
-    int unk_0x14;
-} GfdTexVramRegion;
-
-extern GfdTexVramRegion gGfdFrmTexVramRegions;
-extern void *gGfdNormalTextureSearchOrder[5];
+#include "../game/texture_region.h"
 
 void NNSi_GfdSetTexNrmSearchArray(int a, int b, int c, int d, int e) {
     gGfdNormalTextureSearchOrder[0] = &gGfdFrmTexVramRegions + a;

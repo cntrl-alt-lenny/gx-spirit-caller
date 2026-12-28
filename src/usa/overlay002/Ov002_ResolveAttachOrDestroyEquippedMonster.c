@@ -1,10 +1,10 @@
 #include "../game/ov002_effect_steps.h"
 
 extern int Ov002_GetEquippedSlot(int player, int slot);
-extern int Ov002_IsUnaffectedBySpell(int a, int b, int c);
+extern int Ov002_IsUnaffectedBySpell(int player, int slot, int opposingEffect);
 extern int Ov002_CanOpposingCardDestroySlot(int player, int slot, int cardId, int sourceSlot,
         int check);
-extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_GetSlotAttack(int player, int slot);
 extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 extern int Ov002_DealEffectDamage(Ov002Effect *card, int side, int amount);
 extern void Ov002_BeginEventGroup(void);

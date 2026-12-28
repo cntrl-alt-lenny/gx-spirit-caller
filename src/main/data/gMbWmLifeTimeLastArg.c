@@ -1,3 +1,4 @@
-/* 4-byte scalar in .data. */
+#include "game/download_values.h"
 
-int gMbWmLifeTimeLastArg = 0x28;
+/* Only the first element is read. The rest of this word is unexplained. */
+unsigned short gMbWmLifeTimeLastArg[2] = { 40 };

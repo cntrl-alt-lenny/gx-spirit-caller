@@ -1,13 +1,15 @@
+#include "game/ov002_summon.h"
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CountFreeMonsterZones(int player);
 extern int Ov002_LacksPlayerEffect1A1B(int arg);
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CanSpecialSummon(int player);
 extern void Ov002_QueueDeckShuffle(int player);
 extern void Ov002_RequestShowOtherDeck(int player);
 extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp, int position,
         u32 sourceAndFlags);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
+        int sourceAndFlags);
 
 int Ov002_ResolveSummonDeckChoiceByPosition(Ov002Effect *effect) {
     int player = effect->player ^ effect->swapPlayer;
@@ -53,7 +55,8 @@ int Ov002_ResolveSummonDeckChoiceByPosition(Ov002Effect *effect) {
         int id = effect->id;
         switch (id) {
         case MAGICAL_LABYRINTH:
-            Ov002_StartSpecialSummonAskPosition(player, Ov002_GetChosenListCard(), 1, (id << 16) | 1);
+            Ov002_StartSpecialSummonAskPosition(player, Ov002_GetChosenListCard(), 1, (id << 16) |
+                    1);
             break;
         case 0x14ba:
         case 0x14dd:
@@ -70,10 +73,10 @@ int Ov002_ResolveSummonDeckChoiceByPosition(Ov002Effect *effect) {
             Ov002_StartSpecialSummonAskPosition(player, Ov002_GetChosenListCard(), 1, id << 16);
             break;
         case APPRENTICE_MAGICIAN:
-            Ov002_StartSpecialSummon(player, Ov002_GetChosenListCard(), 0, 1, 0);
+            Ov002_StartSpecialSummon(player, Ov002_GetChosenListCard(), 0, SUMMON_DEFENCE, 0);
             break;
         default:
-            Ov002_StartSpecialSummon(player, Ov002_GetChosenListCard(), 1, 0, 0);
+            Ov002_StartSpecialSummon(player, Ov002_GetChosenListCard(), 1, SUMMON_ATTACK, 0);
             break;
         }
     }

@@ -7,7 +7,7 @@ extern void Ov002_AiSaveMonsterRows(void *backup, int unusedPlayer);
 extern void Ov002_AiRestoreMonsterRows(void *backup, int unusedPlayer);
 extern int Ov002_AiSimulateSummon(int player, int id, u16 position, int tributeCount,
         u16 *tributes);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *ctx);
+extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
 extern int Ov002_GetSlotDefense(int player, int slot);
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetAttribute(int id);

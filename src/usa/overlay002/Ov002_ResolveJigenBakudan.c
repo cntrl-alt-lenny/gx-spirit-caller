@@ -1,6 +1,6 @@
 #include "../game/ov002_chain.h"
 
-extern int Ov002_GetSlotAttack(int player, int idx);
+extern int Ov002_GetSlotAttack(int player, int slot);
 extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
 extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
 extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);

@@ -11,7 +11,7 @@ extern struct Gt2Connection *gDwcConnectionSlots[32];       /* the connections, 
 extern char gDwcOnlineEmptyStatusText[];        /* an empty text */
 
 extern int Dwc_RemovePlayer(int playerId);
-extern int DwcFriends_SetPresence(int status, char *statusText, char *location);
+extern int DwcFriends_SetPresence(int status, char *statusString, char *locationString);
 extern int DwcFriends_FindFriendIndex(int profileId);
 extern int DwcMatch_IsWorkMissing(int connection);
 extern int DwcMatch_PublishHostCapacity(void);

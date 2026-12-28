@@ -6,8 +6,9 @@ extern int gOv002_FusionMaterials[]; /* FUSION.materialCodes */
 extern int Ov002_CardMatchesFusionRequirement(int requirement, int cardId);
 extern int Card_IsFusionSubstitute(int card);
 
-/* Whether the card fits an open requirement. A requirement up to 0x14 is a monster type, a larger
- * one a card. With use the only match is taken off the list; unk6b0 rules out more substitutes. */
+/* With use set, consume a unique match or count an ambiguous one.
+ * A substitute can match several named requirements during the scan.
+ * Committing one blocks further substitutes. Type requirements never accept them. */
 int Ov002_MatchFusionMaterialCard(int cardId, int use) {
     int i;
     int last = -1;
@@ -27,7 +28,7 @@ int Ov002_MatchFusionMaterialCard(int cardId, int use) {
         if (Ov002_CardMatchesFusionRequirement(requirement, cardId)) {
             last = i;
             matches++;
-        } else if (requirement > LAST_MONSTER_TYPE && FUSION.unk6b0 == 0) {
+        } else if (requirement > LAST_MONSTER_TYPE && FUSION.blockSubstitutes == 0) {
             if (Card_IsFusionSubstitute(cardId)) {
                 last = i;
                 matches++;
@@ -40,12 +41,12 @@ int Ov002_MatchFusionMaterialCard(int cardId, int use) {
             if (matches > 1) {
                 FUSION.ambiguousMatches++;
                 if (matches == substitutes) {
-                    FUSION.unk6b0 = 1;
+                    FUSION.blockSubstitutes = 1;
                 }
             } else {
                 gOv002_FusionMaterials[last] = 0;
                 if (substitutes != 0) {
-                    FUSION.unk6b0 = 1;
+                    FUSION.blockSubstitutes = 1;
                 }
             }
         }

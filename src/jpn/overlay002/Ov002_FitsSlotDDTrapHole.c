@@ -15,7 +15,7 @@ int Ov002_FitsSlotDDTrapHole(Ov002Effect *effect, int player, int slot) {
     u8 *cursor;
     Ov002EventDetail *event;
     unsigned int count;
-    if (effect->unk7 == 0) {
+    if (effect->choiceCount == 0) {
         if (SLOT(player, slot).card.id == 0) {
             return 0;
         }

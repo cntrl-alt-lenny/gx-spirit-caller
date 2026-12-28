@@ -1,56 +1,52 @@
 /* gStaffRollPairGameScript: the script of the pair game with the 3D cards in the credits (Ov021_DealCards). */
-#include "game/script_player.h"
+#include "game/script_lists.h"
+#include "game/script_objects.h"
 
-extern char gStaffRollPairGameCameraCommands[];
-extern char gStaffRollPairGameLightSetCommands[];
-extern char gStaffRollPairGameEffectCommands[];
-extern char gStaffRollPairGameTheEndSpriteCommands[];
-extern char gStaffRollPairGameModel0Commands[];
-extern char gStaffRollPairGameModel1Commands[];
-extern char gStaffRollPairGameCursorCommands[];
-extern char gStaffRollPairGamePairMark0Commands[];
-extern char gStaffRollPairGamePairMark1Commands[];
-extern char gStaffRollPairGameFirstTileCommands[];
-extern char gStaffRollPairGameSharedTileCommands[];
-extern char gStaffRollPairGamePicture0Commands[];
-extern char gStaffRollPairGamePicture1Commands[];
-extern char gStaffRollPairGameModelCommands17[];
-extern char gStaffRollPairGameModelCommands18[];
-extern char gStaffRollPairGameModelCommands19[];
-extern char gStaffRollPairGameModelCommands20[];
+extern unsigned int gStaffRollPairGameTheEndSpriteCommands[];
+extern unsigned int gStaffRollPairGameModel0Commands[];
+extern unsigned int gStaffRollPairGameModel1Commands[];
+extern unsigned int gStaffRollPairGameCursorCommands[];
+extern unsigned int gStaffRollPairGamePairMark0Commands[];
+extern unsigned int gStaffRollPairGamePairMark1Commands[];
+extern unsigned int gStaffRollPairGameFirstTileCommands[];
+extern unsigned int gStaffRollPairGameSharedTileCommands[];
+extern unsigned int gStaffRollPairGamePicture0Commands[];
+extern unsigned int gStaffRollPairGamePicture1Commands[];
+extern unsigned int gStaffRollPairGameModelCommands17[];
+extern unsigned int gStaffRollPairGameModelCommands18[];
+extern unsigned int gStaffRollPairGameModelCommands19[];
+extern unsigned int gStaffRollPairGameModelCommands20[];
 
-struct {
-    unsigned int begin;
-    ScriptPart parts[25];
-    unsigned int end;
-} gStaffRollPairGameScript = {
-    SCRIPT_BEGIN,
+ScriptList25 gStaffRollPairGameScript = {
     {
-        { gStaffRollPairGameCameraCommands, 1 },
-        { gStaffRollPairGameLightSetCommands, 2 },
-        { gStaffRollPairGameEffectCommands, 6 },
-        { gStaffRollPairGameTheEndSpriteCommands, 5 },
-        { gStaffRollPairGameModel0Commands, 3 },
-        { gStaffRollPairGameModel1Commands, 3 },
-        { gStaffRollPairGameCursorCommands, 3 },
-        { gStaffRollPairGamePairMark0Commands, 3 },
-        { gStaffRollPairGamePairMark1Commands, 3 },
-        { gStaffRollPairGameFirstTileCommands, 3 },
-        { gStaffRollPairGameSharedTileCommands, 3 },
-        { gStaffRollPairGameSharedTileCommands, 3 },
-        { gStaffRollPairGameSharedTileCommands, 3 },
-        { gStaffRollPairGameSharedTileCommands, 3 },
-        { gStaffRollPairGameSharedTileCommands, 3 },
-        { gStaffRollPairGameSharedTileCommands, 3 },
-        { gStaffRollPairGameSharedTileCommands, 3 },
-        { gStaffRollPairGameSharedTileCommands, 3 },
-        { gStaffRollPairGameSharedTileCommands, 3 },
-        { gStaffRollPairGamePicture0Commands, 3 },
-        { gStaffRollPairGamePicture1Commands, 3 },
-        { gStaffRollPairGameModelCommands17, 3 },
-        { gStaffRollPairGameModelCommands18, 3 },
-        { gStaffRollPairGameModelCommands19, 3 },
-        { gStaffRollPairGameModelCommands20, 3 },
+        SCRIPT_BEGIN,
+        {
+            { gStaffRollPairGameCameraCommands, OBJECT_CAMERA },
+            { gStaffRollPairGameLightSetCommands, OBJECT_LIGHTS },
+            { gStaffRollPairGameEffectCommands, OBJECT_EFFECT },
+            { gStaffRollPairGameTheEndSpriteCommands, OBJECT_SPRITE },
+            { gStaffRollPairGameModel0Commands, OBJECT_3D },
+            { gStaffRollPairGameModel1Commands, OBJECT_3D },
+            { gStaffRollPairGameCursorCommands, OBJECT_3D },
+            { gStaffRollPairGamePairMark0Commands, OBJECT_3D },
+            { gStaffRollPairGamePairMark1Commands, OBJECT_3D },
+            { gStaffRollPairGameFirstTileCommands, OBJECT_3D },
+            { gStaffRollPairGameSharedTileCommands, OBJECT_3D },
+            { gStaffRollPairGameSharedTileCommands, OBJECT_3D },
+            { gStaffRollPairGameSharedTileCommands, OBJECT_3D },
+            { gStaffRollPairGameSharedTileCommands, OBJECT_3D },
+            { gStaffRollPairGameSharedTileCommands, OBJECT_3D },
+            { gStaffRollPairGameSharedTileCommands, OBJECT_3D },
+            { gStaffRollPairGameSharedTileCommands, OBJECT_3D },
+            { gStaffRollPairGameSharedTileCommands, OBJECT_3D },
+            { gStaffRollPairGameSharedTileCommands, OBJECT_3D },
+            { gStaffRollPairGamePicture0Commands, OBJECT_3D },
+            { gStaffRollPairGamePicture1Commands, OBJECT_3D },
+            { gStaffRollPairGameModelCommands17, OBJECT_3D },
+            { gStaffRollPairGameModelCommands18, OBJECT_3D },
+            { gStaffRollPairGameModelCommands19, OBJECT_3D },
+            { gStaffRollPairGameModelCommands20, OBJECT_3D },
+        },
+        SCRIPT_END,
     },
-    SCRIPT_END,
 };

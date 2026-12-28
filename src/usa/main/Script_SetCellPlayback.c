@@ -1,53 +1,37 @@
-typedef struct {
-    char pad0[8];
-    struct CellAnimation *ptrs[24];
-    char pad68[8];
-    unsigned short h70[24];
-    unsigned short ha0[24];
-    unsigned int wd0;
-} Q;
+#include "../game/script_objects.h"
 
-typedef struct {
-    char pad0[0x79];
-    unsigned char n;
-    char pad7a[0x1e];
-    Q q;
-} Obj;
-
-struct CellAnimation;
-extern void CellAnimation_SetFrame(struct CellAnimation *sprite, unsigned short frame);
-extern void CellAnimation_SetActive(struct CellAnimation *sprite, int active);
-
-int Script_SetCellPlayback(Obj *object, int a, int b, int index, int c) {
-    unsigned int frame = c;
-    unsigned short second;
-    unsigned short first;
-    unsigned short value;
-    struct CellAnimation *v;
-    Q *q = &object->q;
+/* A negative index sets every animation of this sprite. */
+int Script_SetCellPlayback(ScriptSprite *sprite, int paused, int playbackFlags, int index,
+    int startFrame) {
+    unsigned int frame = startFrame;
+    unsigned short flags;
+    unsigned short pauseValue;
+    unsigned short frameIndex;
+    struct CellAnimation *cell;
+    ScriptCellSet *set = &sprite->animated.set;
     int i;
 
     if (index < 0) {
         i = 0;
-        if (i < object->n) {
-            value = (unsigned short)frame;
-            first = (unsigned short)a;
-            second = (unsigned short)b;
+        if (i < sprite->animated.data.animationCount) {
+            frameIndex = (unsigned short)frame;
+            pauseValue = (unsigned short)paused;
+            flags = (unsigned short)playbackFlags;
             do {
-                v = q->ptrs[i];
-                CellAnimation_SetFrame(v, value);
-                CellAnimation_SetActive(v, 1);
-                q->h70[i] = first;
-                q->ha0[i] = second;
+                cell = set->cellAnimations[i];
+                CellAnimation_SetFrame(cell, frameIndex);
+                CellAnimation_SetActive(cell, 1);
+                set->paused[i] = pauseValue;
+                set->playbackFlags[i] = flags;
                 i++;
-            } while (i < object->n);
+            } while (i < sprite->animated.data.animationCount);
         }
     } else {
-        v = q->ptrs[index];
-        CellAnimation_SetFrame(v, (unsigned short)frame);
-        CellAnimation_SetActive(v, 1);
-        q->h70[index] = a;
-        q->ha0[index] = b;
+        cell = set->cellAnimations[index];
+        CellAnimation_SetFrame(cell, (unsigned short)frame);
+        CellAnimation_SetActive(cell, 1);
+        set->paused[index] = paused;
+        set->playbackFlags[index] = playbackFlags;
     }
     return 1;
 }

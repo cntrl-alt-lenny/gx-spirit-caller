@@ -1,8 +1,8 @@
+#include "game/pxi_callbacks.h"
 #include <nitro/os_irq.h>
 
 extern void PXIi_HandlerRecvFifoNotEmpty(void);
 extern unsigned short gPxiFifoInitialised;
-extern void (*gPxiFifoCallbacks[])(int, unsigned int, int);
 
 typedef struct {
     char pad[0x388];

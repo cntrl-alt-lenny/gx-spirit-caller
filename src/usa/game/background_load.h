@@ -32,7 +32,10 @@ typedef struct GraphicsLoadRequest {
     unsigned int width : 8;                  /* 32, set by GraphicsLoad_Init */
     unsigned int height : 8;
     unsigned int : 16;
-    int unk20;                      /* palette bytes, zero uses the whole palette */
+    union {
+        int unk20;
+        int paletteBytes;           /* zero uses the whole palette */
+    };
     unsigned short left : 8;
     unsigned short top : 8;
     unsigned short right : 8;

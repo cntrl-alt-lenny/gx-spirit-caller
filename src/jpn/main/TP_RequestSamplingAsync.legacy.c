@@ -1,28 +1,32 @@
 #include <nitro/os_irq.h>
 #include <nitro/pxi.h>
 
-struct S0209a210 {
-    void (*f0)(int, int, int);
-    unsigned char pad4[0x34 - 0x4];
-    volatile unsigned short f34;
-    volatile unsigned short f36;
-};
-extern struct S0209a210 gTpWork;
+#include "game/touch_panel.h"
+
+#define TOUCH_TAG 6
+
+typedef struct {
+    void (*callback)(int, int, int);
+    unsigned char pad04[0x30];
+    volatile unsigned short errors;
+    volatile unsigned short pendingRequests;
+} TouchInput;
+extern TouchInput gTpWork;
 
 void TP_RequestSamplingAsync(void) {
-    int state = OS_DisableIrq();
-    int ok = PXI_SendWordByFifo(6, 0x3000000, 0) >= 0;
+    int irq = OS_DisableIrq();
+    int ok = PXI_SendWordByFifo(TOUCH_TAG, 0x3000000, 0) >= 0;
 
     if (!ok) {
-        OS_RestoreIrq(state);
-        gTpWork.f34 |= 1;
-        if (gTpWork.f0 != 0) {
-            gTpWork.f0(0, 4, 0);
+        OS_RestoreIrq(irq);
+        gTpWork.errors |= 1;
+        if (gTpWork.callback != 0) {
+            gTpWork.callback(0, 4, 0);
         }
         return;
     }
 
-    gTpWork.f36 |= 1;
-    gTpWork.f34 &= ~1;
-    OS_RestoreIrq(state);
+    gTpWork.pendingRequests |= 1;
+    gTpWork.errors &= ~1;
+    OS_RestoreIrq(irq);
 }

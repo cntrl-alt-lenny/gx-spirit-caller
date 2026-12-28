@@ -106,27 +106,11 @@ src/usa/overlay007/Ov007_FindMonster.c:
     .text start:0x021b2df0 end:0x021b2e38
 src/usa/overlay007/data/data_ov007_021b2eb0.c:
     complete
-    .data start:0x021b2eb0 end:0x021b2eb4
-
-src/usa/overlay007/data/data_ov007_021b2eb4.c:
-    complete
-    .data start:0x021b2eb4 end:0x021b2eb8
-
-src/usa/overlay007/data/data_ov007_021b2eb8.c:
-    complete
-    .data start:0x021b2eb8 end:0x021b2ebc
-
-src/usa/overlay007/data/data_ov007_021b2ebc.c:
-    complete
-    .data start:0x021b2ebc end:0x021b2ec0
-
-src/usa/overlay007/data/data_ov007_021b2ec0.c:
-    complete
-    .data start:0x021b2ec0 end:0x021b2ec4
+    .data start:0x021b2eb0 end:0x021b2ed4
 
 src/usa/overlay007/data/data_ov007_021b2f78.c:
     complete
-    .data start:0x021b2f78 end:0x021b2f7c
+    .data start:0x021b2f78 end:0x021b2fb8
 
 src/usa/overlay007/data/data_ov007_021b2fc0.s:
     complete
@@ -155,3 +139,23 @@ src/usa/overlay007/sinit_ov007_021b2e38.c:
 src/usa/overlay007/sinit_ov007_021b2e64.c:
     complete
     .init start:0x021b2e64 end:0x021b2e90
+
+src/usa/overlay007/gOv007_EffectViewerSteps.c:
+    complete
+    .data start:0x021b2ea0 end:0x021b2eb0
+
+src/usa/overlay007/gOv007_ReflectionTexts.c:
+    complete
+    .data start:0x021b2ed4 end:0x021b2edc
+
+src/usa/overlay007/gOv007_SizeTexts.c:
+    complete
+    .data start:0x021b2edc end:0x021b2ee8
+
+src/usa/overlay007/gOv007_PositionTexts.c:
+    complete
+    .data start:0x021b2ee8 end:0x021b2ef4
+
+src/usa/overlay007/gOv007_MenuFormat.c:
+    complete
+    .data start:0x021b2ef4 end:0x021b2f78

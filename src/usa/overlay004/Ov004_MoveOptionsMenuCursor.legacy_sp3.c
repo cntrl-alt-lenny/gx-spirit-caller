@@ -1,7 +1,7 @@
 #include "ov004_wifi.h"
 
 /* The members by their own symbols: check_references.py refuses base + offset. */
-extern const UiRectColumn gOv004_OptionsMenuCursorLeft[];
+extern const UiRectColumn gOv004_OptionsMenuCursorRects[];
 extern const UiRectColumn gOv004_OptionsMenuCursorTop[];
 extern const UiRectColumn gOv004_OptionsMenuCursorRight[];
 extern const UiRectColumn gOv004_OptionsMenuCursorBottom[];
@@ -14,7 +14,7 @@ void Ov004_MoveOptionsMenuCursor(int dir) {
         gOv004_OptionsMenuChoice = FX_ModS32(gOv004_OptionsMenuChoice + 1, 3);
     }
     Ov004_PlaySound(UI_SOUND_CURSOR);
-    Ov004_ShowCursor(gOv004_OptionsMenuCursorLeft[gOv004_OptionsMenuChoice][0],
+    Ov004_ShowCursor(gOv004_OptionsMenuCursorRects[gOv004_OptionsMenuChoice][0],
                      gOv004_OptionsMenuCursorRight[gOv004_OptionsMenuChoice][0],
                      gOv004_OptionsMenuCursorTop[gOv004_OptionsMenuChoice][0],
                      gOv004_OptionsMenuCursorBottom[gOv004_OptionsMenuChoice][0]);

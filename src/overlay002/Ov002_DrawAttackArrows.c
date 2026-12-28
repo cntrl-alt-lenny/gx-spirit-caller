@@ -1,3 +1,5 @@
+#include "game/angle_tables.h"
+
 #include "game/ov002_view.h"
 #include "game/ov002_turn.h"
 #include <nnsys/g2d.h>
@@ -7,7 +9,6 @@ typedef unsigned int u32;
 typedef struct { int x, y; } Point;
 typedef struct { u32 packed; u16 tile; } ArrowSprite;
 extern char gOv002_BoardOamManager[];
-extern short gSinCosTable[];
 extern void Touch_GetPoint(int *, int *);
 extern unsigned int Touch_IsHeld(void);
 extern void MTX_Rot22_(int *matrix, int a, int b);

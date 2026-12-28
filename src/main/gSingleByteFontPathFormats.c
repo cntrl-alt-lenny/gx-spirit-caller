@@ -1,8 +1,8 @@
-/* jump_table (2 pointers, 0x8 bytes) */
-extern char gFontBinPathFormat;
-extern char gLcFontPathFormat;
+#include "game/font_paths.h"
 
-void *gSingleByteFontPathFormats[2] = {
-    &gFontBinPathFormat,
-    &gLcFontPathFormat,
+/* Path formats by file kind. */
+
+char *gSingleByteFontPathFormats[2] = {
+    gFontBinPathFormat,
+    gLcFontPathFormat,
 };

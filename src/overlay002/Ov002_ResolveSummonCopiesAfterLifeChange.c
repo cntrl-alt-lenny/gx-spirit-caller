@@ -1,11 +1,12 @@
+#include "game/ov002_summon.h"
 #include "game/ov002_effect_steps.h"
 
 extern int Ov002_AskYesNoAboutCard(int question, int copy);
 extern int Ov002_FindInDeckById(int player, int id);
-extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CountFreeMonsterZones(int player);
 extern int Ov002_LacksPlayerEffect1A1B(int arg);
-extern int Ov002_CanSpecialSummon(int a);
-extern int Ov002_DealEffectDamage(Ov002Effect *card, int side, int amount);
+extern int Ov002_CanSpecialSummon(int player);
+extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
 extern void Ov002_QueueGainLifePoints(int side, int amount);
 extern void Ov002_QueueDeckShuffle(int player);
 extern void Ov002_BeginEventGroup(void);
@@ -74,14 +75,16 @@ int Ov002_ResolveSummonCopiesAfterLifeChange(Ov002Effect *effect) {
         case GIANT_GERM: {
             int side = effect->player;
             int index = Ov002_FindInDeckById(side, effect->id);
-            Ov002_StartSpecialSummon(side, &DUEL.players[side & 1].deck[index], 1, 0, 0);
+            Ov002_StartSpecialSummon(side, &DUEL.players[side & 1].deck[index], 1, SUMMON_ATTACK,
+                    0);
             break;
         }
         case NIMBLE_MOMONGA:
         case 0x136a: {
             int side = effect->player;
             int index = Ov002_FindInDeckById(side, effect->id);
-            Ov002_StartSpecialSummon(side, &DUEL.players[side & 1].deck[index], 0, 1, 0);
+            Ov002_StartSpecialSummon(side, &DUEL.players[side & 1].deck[index], 0, SUMMON_DEFENCE,
+                    0);
             break;
         }
         }

@@ -1,17 +1,23 @@
-typedef void (*Fn)(void *, void *, void *, unsigned short);
+#include "game/library_objects.h"
 
 typedef struct {
-    unsigned char pad[0x28];
-    Fn callback;
-} Data_021a0890;
+    unsigned char pad00[6];
+    unsigned short size;
+    unsigned char pad08[16];
+    unsigned char destination[6];
+    unsigned char source[6];
+    unsigned char pad24[8];
+    unsigned char data[1];
+} DcfFrame;
 
-extern Data_021a0890 gWcmCpsifWork;
+extern WcmCpsifWork gWcmCpsifWork;
 
 void WCMi_CpsifRecvCallback(char *payload) {
-    Fn fn = gWcmCpsifWork.callback;
+    DcfFrame *frame = (DcfFrame *)payload;
+    void (*receive)(void *, void *, unsigned char *, unsigned int) = gWcmCpsifWork.recvCallback;
 
-    if (fn == 0) {
+    if (receive == 0) {
         return;
     }
-    fn(payload + 0x1e, payload + 0x18, payload + 0x2c, *(unsigned short *)(payload + 0x6));
+    receive(frame->source, frame->destination, frame->data, frame->size);
 }

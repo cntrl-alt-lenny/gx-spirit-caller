@@ -1,4 +1,4 @@
-extern unsigned char gCharToLowerTable[];
+#include "../game/character_tables.h"
 
 char *Gs_LowercaseString(char *str) {
     char *start = str;

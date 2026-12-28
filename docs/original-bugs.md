@@ -1053,7 +1053,7 @@ reads `blink` without setting it when all four digits are hidden. It draws
 none of them and resets `blink` before drawing the second timer. No visible
 effect was found.
 
-**47. Spirit number zero.** [`Ov002_UpdateDuelResults`](../src/overlay002/Ov002_UpdateDuelResults.c)
+**47. Spirit number zero.** [`Ov002_UpdateDuelResults`](../src/overlay002/ov002_duelResults.c)
 subtracts one from the five-bit spirit number before checking it. Zero
 would put the index outside the array. The reward step checks for zero
 before assigning spirit experience. No invalid write was established.

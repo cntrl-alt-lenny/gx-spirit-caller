@@ -6,8 +6,8 @@
 
 extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
-        u16 kind, u16 value);
-extern void Ov002_AddPlayerEffect(int player, int b, int c, int d);
+        u16 kindAndParameter, u16 value);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
 int Ov002_ResolveTriangleEcstasySpark(Ov002Effect *effect) {
     int outer, inner;

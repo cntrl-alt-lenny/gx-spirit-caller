@@ -58,7 +58,7 @@ int Ov006_OpenListPage(ListPage *page) {
     Ov006_ShowListText(page, 1);
     Ov006_LoadListIcons(page);
 
-    gSharedState.unk01c = 1;
+    gSharedState.finishLoads = 1;
 
     return 1;
 }

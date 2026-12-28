@@ -7,8 +7,8 @@
 enum { ATTACK_MASK = 1, FLIP_SUMMON_MASK = 0x20, TO_ATTACK_MASK = 0x100, TO_DEFENCE_MASK = 0x200 };
 
 extern int Card_IsMonster(int id);
-extern int Card_IsUsableByEitherPlayer(int x); /* May the other player use this card too? */
-extern int Ov002_IsSlotProhibited(int a, int b);
+extern int Card_IsUsableByEitherPlayer(int cardId); /* May the other player use this card too? */
+extern int Ov002_IsSlotProhibited(int player, int slot);
 extern int Ov002_CanChangeBattlePosition(int player, int slot);
 extern int Ov002_CanFlipSummon(int a, int b);
 extern int Ov002_HasNoAttacksLeft(int player, int slot); /* Has it no attack left? */
@@ -36,7 +36,7 @@ int Ov002_GetMonsterActionMask(u16 card, int player, int slot) {
             effect.event = 0;
             effect.category = 3;
             effect.copy = (u16)COPY(SLOT(player, slot).card);
-            DUEL.unk1d80 = 4;
+            DUEL.actionBlockReason = 4;
             if (Ov002_CanUseFaceUpEffect(&effect, 0)) {
                 actions |= 1 << ACTION_ACTIVATE;
             }
@@ -48,7 +48,7 @@ int Ov002_GetMonsterActionMask(u16 card, int player, int slot) {
     case MAIN_PHASE_2:
         if (Ov002_IsSlotProhibited(player, slot)) {
             if (player == DUEL_INFO.localPlayer) {
-                DUEL.unk1d80 = 0x10;
+                DUEL.actionBlockReason = 0x10;
             }
         } else if (Ov002_CanChangeBattlePosition(player, slot)) {
             if (entry->faceUp) {
@@ -69,12 +69,12 @@ int Ov002_GetMonsterActionMask(u16 card, int player, int slot) {
         break;
     case BATTLE_PHASE:
         if (!Ov002_HasNoAttacksLeft(player, slot)) {
-            DUEL.unk1d80 = 7;
+            DUEL.actionBlockReason = 7;
             if (Ov002_HasAttackOption(player, slot, 1)) {
                 actions |= ATTACK_MASK;
             }
         } else {
-            DUEL.unk1d80 = 8;
+            DUEL.actionBlockReason = 8;
         }
         break;
     }
@@ -87,7 +87,7 @@ int Ov002_GetMonsterActionMask(u16 card, int player, int slot) {
         effect.event = 0;
         effect.category = 3;
         effect.copy = (u16)COPY(SLOT(player, slot).card);
-        DUEL.unk1d80 = 4;
+        DUEL.actionBlockReason = 4;
         if (Ov002_CanUseFaceUpEffect(&effect, 0)) {
             actions |= 1 << ACTION_ACTIVATE;
         }

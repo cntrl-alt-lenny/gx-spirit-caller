@@ -1,6 +1,6 @@
 #include "ov004_wifi.h"
 
-extern int Mb_IsChildBootable(u32 x);
+extern int Mb_IsChildBootable(u32 child);
 
 int Ov004_AreMbChildrenBootable(void) {
     u16 i;

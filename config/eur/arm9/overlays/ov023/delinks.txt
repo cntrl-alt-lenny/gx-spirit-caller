@@ -15,6 +15,10 @@ src/overlay023/Ov023_RunNameEntryScene.c:
     complete
     .text start:0x021b2314 end:0x021b236c
 
+src/overlay023/data/gOv023_NameEntrySteps.c:
+    complete
+    .data start:0x021b2380 end:0x021b23a0
+
 src/overlay023/gOv023_NameEntry.c:
     complete
     .bss start:0x021b23a0 end:0x021b23a8

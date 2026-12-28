@@ -1,8 +1,9 @@
+#include "game/file_names.h"
+
 #include "game/card_text.h"
 #include <nitro/mi.h>
 #include <nitro/os_format.h>
 
-extern char *gAttributeFileNames[];
 extern char gCardAttributePicturePathFormat[];
 
 void CardText_LoadAttributePicture(int attribute) {

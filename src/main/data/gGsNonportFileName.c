@@ -1,3 +1,5 @@
+#include "game/network_text.h"
+
 /* gGsNonportFileName (12 bytes, 4-aligned): string constant.
  * "nonport.c" (9 chars + NUL, zero-padded to 12 bytes (automatic from array
  * size > literal length)).

@@ -1,3 +1,5 @@
+#include "game/network_text.h"
+
 /* gGsTickAssertText (32 bytes, 4-aligned): string constant.
  * "OS_IsTickAvailable() == TRUE" (28 chars + NUL, zero-padded to 32 bytes
  * (automatic from array size > literal length)).

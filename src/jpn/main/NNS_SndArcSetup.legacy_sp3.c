@@ -2,7 +2,8 @@
 
 #include "../game/library_objects.h"
 
-extern void *NNS_SndHeapAlloc(void *self, int size, void *cb, void *obj, int z);
+extern void *NNS_SndHeapAlloc(void *heap, int size, void *dispose, void *disposeArg1,
+        int disposeArg2);
 extern void SymbolDisposeCallback(void *memory, int size, int arc, int unused);
 extern void FatDisposeCallback(void *memory, int size, int arc, int unused);
 extern void InfoDisposeCallback(void *memory, int size, int arc, int unused);

@@ -1,10 +1,10 @@
 #include "game/ov002_turn.h"
 
-extern int Ov002_FindFreeMonsterZone(int arg0);
+extern int Ov002_FindFreeMonsterZone(int player);
 extern int Ov002_IsTrapMonster(int player, int slot);
 extern int Ov002_FindFreeSpellZone(int self);
 extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
-extern void Ov002_QueueMoveSlot(unsigned short source, unsigned short destination);
+extern void Ov002_QueueMoveSlot(u16 source, u16 destination);
 
 int Ov002_RunChangeControlRequest(int recipient, int sourceSlot) {
     int destination;

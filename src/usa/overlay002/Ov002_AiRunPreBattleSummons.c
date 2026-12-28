@@ -5,7 +5,7 @@
     ((SLOT(player, PLAYER_EFFECTS).flags >> PLAYER_SUMMON_USED_BIT) & 1)
 
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CanSetMonster(int arg0);
+extern int Ov002_CanSetMonster(int player);
 extern int Ov002_IsNormalSummonAllowed(int player);
 extern int Ov002_AiCanAffordChainEnergy(int player);
 extern int Ov002_AiFindPreferredTribute(int player, int forSummon);

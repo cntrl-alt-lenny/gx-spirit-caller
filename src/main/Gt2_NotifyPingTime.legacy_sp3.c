@@ -5,27 +5,35 @@ extern void Assert_Fail(const char *expr, const char *file, const char *func, in
 extern char gGt2CallbackFileName[];
 extern char data_021014f4[];
 
-int Gt2_NotifyPingTime(Gt2Connection *self, int arg1) {
+int Gt2_NotifyPingTime(Gt2Connection *self, int roundTripMs) {
     if (self == 0) {
-        Assert_Fail(data_021014f4, gGt2CallbackFileName, 0, 0xd9);
+        Assert_Fail(data_021014f4, gGt2CallbackFileName, 0, 217);
     }
-    if (self == 0) return 1;
+    if (self == 0) {
+        return 1;
+    }
 
-    if (self->callbacks.pinged == 0) return 1;
+    if (self->callbacks.pinged == 0) {
+        return 1;
+    }
 
     self->useCount += 1;
     self->socket->useCount += 1;
 
-    self->callbacks.pinged(self, arg1);
+    self->callbacks.pinged(self, roundTripMs);
 
     self->useCount -= 1;
     self->socket->useCount -= 1;
 
-    if (self->socket->isFreePending == 0) goto L_a78;
-    if (self->socket->useCount != 0) goto L_a78;
+    if (self->socket->isFreePending == 0) {
+        goto keepSocket;
+    }
+    if (self->socket->useCount != 0) {
+        goto keepSocket;
+    }
 
     Gt2_FreeSocket(self->socket);
     return 0;
-L_a78:
+keepSocket:
     return 1;
 }

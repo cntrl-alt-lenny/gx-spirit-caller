@@ -1,37 +1,13 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
+#include "../game/ov002_duel.h"
 
-typedef struct {
-    u32 id : 13;
-    u32 rest : 19;
-} Flags;
-
-typedef struct {
-    Flags f;
-    u16 pad4;
-    u16 b;
-    u16 a;
-    u16 pad;
-    u32 pad2;
-    u32 pad3;
-} Slot;
-
-typedef struct {
-    char pad[0x30];
-    Slot slots[5];
-    char pad2[0x868 - 0x30 - 5 * sizeof(Slot)];
-} Side;
-
-extern Side gOv002_Duel[];
-
-int Ov002_CountMonstersByFaceAndPosition(int side, u16 x, u16 y)
-{
+int Ov002_CountMonstersByFaceAndPosition(int player, u16 faceUp, u16 battlePosition) {
     int count = 0;
     int i;
-    Side *s = gOv002_Duel + (side & 1);
+    Ov002Player *side = &gOv002_Duel.players[player & 1];
+
     for (i = 0; i < 5; i++) {
-        if (s->slots[i].f.id != 0) {
-            if (x == s->slots[i].a && y == s->slots[i].b) {
+        if (side->slots[i].card.id != 0) {
+            if (faceUp == side->slots[i].faceUp && battlePosition == side->slots[i].battlePosition) {
                 count++;
             }
         }

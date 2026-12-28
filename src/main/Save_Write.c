@@ -30,17 +30,17 @@ int Save_Write(void) {
         lock = OS_GetLockID();
         if (lock != -3) {
             Cartridge_LockBackup(lock & 0xffff);
-            error = gSaveState.error |= !CARDi_RequestStreamCommand(0, (u32)&copy,
+            error = SAVE_STATE.error |= !CARDi_RequestStreamCommand(0, (u32)&copy,
                 sizeof(copy), 0, 0, 0, 6, 1, 0);
             for (copy = 0; copy < 2 && error == 0; copy++) {
-                gSaveState.slot++;
-                address = gSaveState.slot % SAVE_SLOTS;
+                SAVE_STATE.slot++;
+                address = SAVE_STATE.slot % SAVE_SLOTS;
                 address = SAVE_ADDRESS(address);
-                error = gSaveState.error |= !writeSaveData(address, &header, sizeof(header));
+                error = SAVE_STATE.error |= !writeSaveData(address, &header, sizeof(header));
                 if (error) {
                     break;
                 }
-                error = gSaveState.error |= !writeSaveData(address + sizeof(header), data,
+                error = SAVE_STATE.error |= !writeSaveData(address + sizeof(header), data,
                     header.length);
                 if (error) {
                     break;
@@ -54,5 +54,5 @@ int Save_Write(void) {
     if (Save_HasError()) {
         ErrorScreen_HaltOnWrite();
     }
-    return gSaveState.error == 0;
+    return SAVE_STATE.error == 0;
 }

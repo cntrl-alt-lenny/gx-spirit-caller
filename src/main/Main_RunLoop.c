@@ -26,7 +26,7 @@ extern void PM_GoSleepMode(int, int, int);
 extern unsigned int OS_GetConsoleType(void);
 extern void Wireless_Shutdown(void);
 extern void OS_Sleep(unsigned int delay);
-extern void OS_ResetSystem(u32);
+extern void OS_ResetSystem(unsigned int arg);
 extern void Sound_UpdatePlaybackThunk(void);
 extern int LoadQueue_Run(int mode);
 extern int Object3d_MovePendingTexture(void);
@@ -84,17 +84,17 @@ void Main_RunLoop(void) {
         gMainThread->shared.vblanks = 0;
         playTime += elapsed;
         gMainThread->shared.frame++;
-        pending = gMainThread->shared.unk020;
+        pending = gMainThread->shared.vramMovesPending;
         gSave.playTime = playTime;
         if (pending) {
             while (Object3d_MovePendingTexture() || Object3d_MovePendingPalette()) {}
-            gMainThread->shared.unk020 = 0;
+            gMainThread->shared.vramMovesPending = 0;
         }
-        if (gMainThread->shared.unk01c) {
+        if (gMainThread->shared.finishLoads) {
             /* Finish all uploads and loads before the next tick. */
             while (TextureVram_ProcessUpload() || Object3d_UploadAdjustedPalette() ||
                 LoadQueue_Run(LOADS_COPY) || LoadQueue_Run(LOADS_READ)) {}
-            gMainThread->shared.unk01c = 0;
+            gMainThread->shared.finishLoads = 0;
         } else {
             /* Upload while the screens are not being drawn. */
             while ((int)REG_SCANLINE >= 191 && (int)REG_SCANLINE < 208) {

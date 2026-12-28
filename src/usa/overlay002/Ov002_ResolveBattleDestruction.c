@@ -14,14 +14,15 @@ extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CountFaceUpCardsOf(int player, int id);
 extern int Ov002_IsCardProhibited(int cardId, int copy);
 extern int Ov002_GoesToGrave(int copy);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, u16 effect, int kind, u16 value);
+extern void Ov002_QueueAddSlotEffect(
+        int player, int slot, unsigned short effectKey, int kindAndParameter, unsigned short value);
 extern void Ov002_QueueIncrementOrResetSlotCounter(int player, int slot, int increment);
 extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 extern void Ov002_SendBattleDestroyedMonster(Ov002Slot *saved, u32 event);
 extern int Ov002_QueueDestroyCardInBattleBuffer(Ov002Effect *effect, int battleSide);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
 extern void Ov002_QueueShowCardEffect(int player, int cardId);
-extern void Ov002_AddPlayerEffect(int player, int effect, int first, int second);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern void Ov002_QueueDeckShuffle(int player);
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
@@ -56,11 +57,11 @@ int Ov002_ResolveBattleDestruction(int player) {
         targetSlot = &DUEL.players[other & 1].slots[target->slot];
     }
     attackerDestroyed = 0;
-    if (!attacker->unk30 && attacker->destroy && BATTLE.savedSlots[0].card.id) {
+    if (!attacker->destroyByEffect && attacker->destroy && BATTLE.savedSlots[0].card.id) {
         attackerDestroyed = 1;
     }
     targetDestroyed = 0;
-    if (!target->unk30 && target->destroy && BATTLE.savedSlots[1].card.id) {
+    if (!target->destroyByEffect && target->destroy && BATTLE.savedSlots[1].card.id) {
         targetDestroyed = 1;
     }
     attackerPresent = 0;
@@ -87,12 +88,12 @@ int Ov002_ResolveBattleDestruction(int player) {
             switch (attacker->id) {
             case THUNDER_NYAN_NYAN:
                 if (Ov002_HasFaceUpNonLightMonster(player)) {
-                    attacker->unk30 = 1;
+                    attacker->destroyByEffect = 1;
                 }
                 break;
             case MYSTICAL_BEAST_SERKET:
                 if (!Ov002_CountFaceUpCardsOf(player, CATHEDRAL_OF_NOBLES)) {
-                    attacker->unk30 = 1;
+                    attacker->destroyByEffect = 1;
                 }
                 break;
             }
@@ -101,12 +102,12 @@ int Ov002_ResolveBattleDestruction(int player) {
             switch (target->id) {
             case THUNDER_NYAN_NYAN:
                 if (Ov002_HasFaceUpNonLightMonster(other)) {
-                    target->unk30 = 1;
+                    target->destroyByEffect = 1;
                 }
                 break;
             case MYSTICAL_BEAST_SERKET:
                 if (!Ov002_CountFaceUpCardsOf(other, CATHEDRAL_OF_NOBLES)) {
-                    target->unk30 = 1;
+                    target->destroyByEffect = 1;
                 }
                 break;
             }
@@ -171,7 +172,7 @@ int Ov002_ResolveBattleDestruction(int player) {
                 }
                 break;
             case 0x1add:
-                if (targetPresent && attacker->unk34) {
+                if (targetPresent && attacker->effectSuppression) {
                     Ov002_QueueAddSlotEffect(other, BATTLE.otherSlot, EFFECT_KEY_LEVEL_UP,
                             (u16)(((u8)((DUEL.turnPlayer == other) + 1) << 4) | 2), 0);
                 }
@@ -236,7 +237,7 @@ int Ov002_ResolveBattleDestruction(int player) {
                 }
                 break;
             case 0x1add:
-                if (attackerPresent && target->unk34) {
+                if (attackerPresent && target->effectSuppression) {
                     Ov002_QueueAddSlotEffect(player, BATTLE.slot, EFFECT_KEY_LEVEL_UP,
                             (u16)(((u8)((DUEL.turnPlayer == player) + 1) << 4) | 2), 0);
                 }
@@ -250,7 +251,7 @@ int Ov002_ResolveBattleDestruction(int player) {
         Ov002_BeginEventGroup();
         shuffleMask = 0;
         /* Send the attacker before checking the target's destruction triggers. */
-        if (attacker->unk30) {
+        if (attacker->destroyByEffect) {
             if (attacker->destroy) {
                 Ov002Effect request = {0};
 
@@ -270,10 +271,11 @@ int Ov002_ResolveBattleDestruction(int player) {
             event.faceUp = 1;
             event.battlePosition = attacker->mode;
             event.countsAsDestroyed = 1;
-            event.unk16 = 1;
+            event.battleLoss = 1;
             event.destination = GRAVE;
             if (Card_IsToken(attacker->id) || (attacker->id == DARK_MAGICIAN_OF_CHAOS &&
-                    Ov002_IsBattleCardEffectEnabled(attacker)) || !Ov002_GoesToGrave(attacker->packed)) {
+                    Ov002_IsBattleCardEffectEnabled(attacker)) ||
+                            !Ov002_GoesToGrave(attacker->packed)) {
                 event.destination = REMOVED;
             }
             if (Ov002_IsBattleCardEffectEnabled(target)) {
@@ -289,7 +291,8 @@ int Ov002_ResolveBattleDestruction(int player) {
                     break;
                 case 0x15d9:
                 case 0x18e6:
-                    if (Ov002_SlotHasEffectValue(other, PLAYER_EFFECTS, target->id, target->packed)) {
+                    if (Ov002_SlotHasEffectValue(other, PLAYER_EFFECTS, target->id,
+                            target->packed)) {
                         event.destination = REMOVED;
                     }
                     break;
@@ -344,7 +347,8 @@ int Ov002_ResolveBattleDestruction(int player) {
                 triggerMonster = 1;
                 break;
             case 0x1a95:
-                if (targetPresent && event.destination == GRAVE && Ov002_IsBattleCardEffectEnabled(target) &&
+                if (targetPresent && event.destination == GRAVE &&
+                        Ov002_IsBattleCardEffectEnabled(target) &&
                         Ov002_BattleSlotHasEffect(player, attacker->slot, 0x1a90)) {
                     Ov002_QueueAddSlotEffect(other, target->slot, (u16)target->id, 2,
                             (u16)attacker->packed);
@@ -412,7 +416,7 @@ int Ov002_ResolveBattleDestruction(int player) {
         }
 
         /* Check the attacker's triggers before sending the target. */
-        if (target->unk30) {
+        if (target->destroyByEffect) {
             if (target->destroy) {
                 Ov002Effect request = {0};
 
@@ -432,10 +436,11 @@ int Ov002_ResolveBattleDestruction(int player) {
             event.faceUp = 1;
             event.battlePosition = target->mode;
             event.countsAsDestroyed = 1;
-            event.unk16 = 1;
+            event.battleLoss = 1;
             event.destination = GRAVE;
             if (Card_IsToken(target->id) || (target->id == DARK_MAGICIAN_OF_CHAOS &&
-                    Ov002_IsBattleCardEffectEnabled(target)) || !Ov002_GoesToGrave(target->packed)) {
+                    Ov002_IsBattleCardEffectEnabled(target)) ||
+                            !Ov002_GoesToGrave(target->packed)) {
                 event.destination = REMOVED;
             }
             if (Ov002_IsBattleCardEffectEnabled(attacker)) {
@@ -509,7 +514,8 @@ int Ov002_ResolveBattleDestruction(int player) {
                 break;
             case 0x1a95:
                 if (attackerPresent && event.destination == GRAVE &&
-                        Ov002_IsBattleCardEffectEnabled(attacker) && Ov002_BattleSlotHasEffect(other, target->slot,
+                        Ov002_IsBattleCardEffectEnabled(attacker) &&
+                                Ov002_BattleSlotHasEffect(other, target->slot,
                         0x1a90)) {
                     Ov002_QueueAddSlotEffect(player, attacker->slot, (u16)attacker->id, 2,
                             (u16)target->packed);
@@ -562,7 +568,8 @@ int Ov002_ResolveBattleDestruction(int player) {
                                     break;
                                 case 0x19d8:
                                     if (target->level >= 5) {
-                                        Ov002_QueueAddSlotEffect(sourcePlayer, sourceSlot, (u16)id, 1,
+                                        Ov002_QueueAddSlotEffect(sourcePlayer, sourceSlot, (u16)id,
+                                                1,
                                                 0);
                                     }
                                     break;

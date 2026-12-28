@@ -3,8 +3,9 @@
 
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_GetSlotCounterBelowLimit(int player, int slot);
-extern int Ov002_CountFaceUpCards(int id);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+extern int Ov002_CountFaceUpCards(int cardId);
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
+        int kindAndParameter,
         unsigned short value);
 extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
 extern void Ov002_QueueIncrementOrResetSlotCounter(int player, int slot, int increment);

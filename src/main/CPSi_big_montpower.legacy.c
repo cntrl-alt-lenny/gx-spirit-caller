@@ -1,10 +1,10 @@
 #include <nitro/cps_big.h>
 #include <nitro/mi.h>
+#include "game/socket_callbacks.h"
 
 extern void *(*gCpsAlloc)(int);
-extern void (*gCpsFree)(void *);
 extern int count_digits(unsigned short *digits, int n);
-extern void CPSi_big_modinv(unsigned short *out, unsigned short *a, unsigned short *b, int n,
+extern void CPSi_big_modinv(unsigned short *out, unsigned short *a, unsigned short *b, int digits,
     unsigned short *work);
 extern void CPSi_big_subsmall(unsigned short *out, unsigned short *in, unsigned int borrow,
     int count);

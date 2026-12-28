@@ -15,7 +15,7 @@ enum { GAME_WON = 1, GAME_LOST, GAME_DRAWN };
 enum {
     DUEL_PREPARE, DUEL_CHOOSE_FIRST, DUEL_PLAY, DUEL_COUNT_RESULT, DUEL_CHANGE_DECK, DUEL_NEXT_GAME
 };
-#define DUEL_PUZZLE 3                   /* SharedState.duelType */
+enum { DUEL_TIEBREAKER = 2, DUEL_PUZZLE = 3 }; /* SharedState.duelType */
 #define CONTROL_COMPUTER 1              /* SharedState.controls */
 enum { LINK_NONE, LINK_WIRELESS };      /* Link_GetKind; anything else is Wi-Fi */
 
@@ -33,7 +33,7 @@ extern char gSharedState_PlayerNames[][NAME_SIZE]; /* names */
 extern int gDuelPlayerControls[];             /* controls */
 extern int gSharedState_DuelistIds[];             /* duelists */
 /* These are parts of gSave. */
-extern DuelCounts gSave_DuelCounts;        /* unkA7c, wins, losses and draws */
+extern DuelCounts gSave_DuelCounts;        /* linkDuels, wins, losses and draws */
 extern struct NamedDeck data_0210596c;              /* the player's deck with its name and language */
 extern u16 data_0210586c[];             /* number 0x29 is the player's level */
 extern char gSave_Name[];            /* the player's name */
@@ -52,7 +52,7 @@ extern u32 Deck_GetLevel(int index);
 extern void Deck_MakeRandom(DeckCards *deck, u32 seed);
 extern int Deck_Load(DeckCards *deck, const char *path);
 extern char *Deck_GetName(int index);
-extern int Runtime_GetStringLength(const char *string);       /* length in bytes */
+extern int Runtime_GetStringLength(const char *s);       /* length in bytes */
 extern void Duelist_AddToRecord(int duelist, int result, int change);
 extern void SysWork_SetDuelResult(u32 result);
 extern void Duelist_CountDuel(int duelist);
@@ -64,7 +64,7 @@ int Duel_RunScene(void) {
     char *playerName;
     char *nameBase;                     /* gSharedState, moved on by one name for each player */
     int i;
-    int id;
+    int deckIndex;
     int seedOffset;
     CardFiles cardWork;
 
@@ -90,16 +90,16 @@ int Duel_RunScene(void) {
                 char *name;
 
                 if (gSharedState.deckIds[i] >= 0) {
-                    id = gSharedState.deckIds[i];
-                    if (!id) {
+                    deckIndex = gSharedState.deckIds[i];
+                    if (!deckIndex) {
                         /* The player's own deck. */
                         Duel_SetDeck(i, &data_0210596c);
                         gSharedState.opponentLevel = data_0210586c[0x29];
-                    } else if (id < Deck_GetCount()) {
-                        Deck_Load(deck, Deck_GetFile(id));
-                        strcpy(deckName, Deck_GetName(id));
+                    } else if (deckIndex < Deck_GetCount()) {
+                        Deck_Load(deck, Deck_GetFile(deckIndex));
+                        strcpy(deckName, Deck_GetName(deckIndex));
                         languageBase[OFFSET_OF(deckNameLanguages)] = gSave.language;
-                        gSharedState.opponentLevel = Deck_GetLevel(id);
+                        gSharedState.opponentLevel = Deck_GetLevel(deckIndex);
                     } else {
                         Deck_MakeRandom(deck, gSharedState.random + seedOffset);
                         strcpy(deckName, GameText_Get(TEXT_RANDOM_DECK));
@@ -142,7 +142,7 @@ int Duel_RunScene(void) {
         gSharedState.gamesWon[1] = 0;
         gSharedState.gamesWon[0] = 0;
         gSharedState.duelResult = 0;
-        gSharedState.unkbb8 = 0;
+        gSharedState.opponentSummonedUriaHamonOrRaviel = 0;
         gSharedState.duelStep++;
     case DUEL_CHOOSE_FIRST:
         gSharedState.duelStep++;
@@ -165,7 +165,7 @@ int Duel_RunScene(void) {
             } else {
                 int increment;
 
-                increment = gSave.unkA7c < 0x3ff ? 1 : 0;
+                increment = gSave.linkDuels < 0x3ff ? 1 : 0;
                 gSave_DuelCounts.total += increment;
                 switch (gSharedState.gameResult) {
                 case GAME_WON:
@@ -210,7 +210,7 @@ int Duel_RunScene(void) {
         }
         gSharedState.gameNumber++;
         if (gSharedState.gameNumber >= 3 || gSharedState.timeLimit == 0) {
-            gSharedState.duelType = 2;
+            gSharedState.duelType = DUEL_TIEBREAKER;
         }
         gSharedState.duelStep++;
         return 0;

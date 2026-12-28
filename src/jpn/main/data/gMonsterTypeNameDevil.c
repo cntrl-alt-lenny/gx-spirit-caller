@@ -1,0 +1,5 @@
+/* gMonsterTypeNameDevil (8 bytes, 4-aligned): string constant. "devil" (5 chars + NUL, zero-padded to
+ * 8 bytes (automatic from array size > literal length)). No outgoing relocs in this span (plain text,
+ * not pointers) -- relocs.txt cross-checked over 0x020c6b4c-0x020c6b54.
+ */
+char gMonsterTypeNameDevil[8] = "devil";

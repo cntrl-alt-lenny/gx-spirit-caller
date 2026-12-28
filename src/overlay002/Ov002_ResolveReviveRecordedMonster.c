@@ -1,33 +1,37 @@
 #include "game/ov002_duel.h"
 #include "game/ov002_effect.h"
-#include "ov002_core.h"
+#include "game/ov002_areas.h"
 
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect,
+        Ov002Effect *unusedContext);
 
 extern int Card_IsMonster(int id);
-extern unsigned int Ov002_FindCard(unsigned int copy);
+extern u32 Ov002_FindCard(u32 copy);
 extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
+        int sourceAndFlags);
 
-int Ov002_ResolveReviveRecordedMonster(Ov002Effect *self, Ov002Effect *arg1) {
-    int callResult;
-    unsigned int byte1;
-    unsigned int byte0;
-    unsigned int high16;
+int Ov002_ResolveReviveRecordedMonster(Ov002Effect *self, Ov002Effect *previous) {
+    int location;
+    unsigned int area;
+    unsigned int gravePlayer;
+    unsigned int graveIndex;
 
-    if (Ov002_CanActivateSpecialSummonWithFreeZone(self, arg1) == 0) {
+    if (Ov002_CanActivateSpecialSummonWithFreeZone(self, previous) == 0) {
         return 0;
     }
-    callResult = Ov002_FindCard(self->value);
-    byte1 = ((unsigned short)callResult >> 8) & 0xff;
-    byte0 = callResult & 0xff;
-    high16 = (unsigned short)((unsigned int)callResult >> 16);
+    location = Ov002_FindCard(self->value);
+    area = ((unsigned short)location >> 8) & 0xff;
+    gravePlayer = location & 0xff;
+    graveIndex = (unsigned short)((unsigned int)location >> 16);
 
-    if (byte1 == 0xe) {
+    if (area == GRAVE) {
         if (Card_IsMonster(gOv002_Duel.records[self->value].id) != 0) {
-            if (Ov002_CanSpecialSummonFromGrave(self->player, byte0, high16) != 0) {
-                Ov002Player *rowBase = &gOv002_Duel.players[byte0 & 1];
-                Ov002CardWord *arr = rowBase->grave;
-                Ov002_StartSpecialSummonAskPosition(self->player, &arr[high16], 1, (int)self->id << 16);
+            if (Ov002_CanSpecialSummonFromGrave(self->player, gravePlayer, graveIndex) != 0) {
+                Ov002Player *row = &gOv002_Duel.players[gravePlayer & 1];
+                Ov002CardWord *grave = row->grave;
+                Ov002_StartSpecialSummonAskPosition(self->player, &grave[graveIndex], 1,
+                        (int)self->id << 16);
             }
         }
     }

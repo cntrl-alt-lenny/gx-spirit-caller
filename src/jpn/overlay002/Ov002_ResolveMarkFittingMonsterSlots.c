@@ -1,7 +1,8 @@
 #include "../game/ov002_effect_steps.h"
 
 extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_TryAddSlotEffect(Ov002Effect *, int, int, u16, u16 c5, u16 c0);
+extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
+        u16 kindAndParameter, u16 value);
 
 int Ov002_ResolveMarkFittingMonsterSlots(Ov002Effect *effect) {
     int outer, inner;

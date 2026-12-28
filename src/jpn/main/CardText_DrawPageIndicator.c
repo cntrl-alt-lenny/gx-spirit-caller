@@ -1,10 +1,9 @@
+#include "../game/card_tables.h"
+
 #include "../game/card_text.h"
 
-typedef struct { int values[20]; } Table;
-extern Table gCardTextPageFramesAndTypes;
-
 void CardText_DrawPageIndicator(int enabled) {
-    Table table = gCardTextPageFramesAndTypes;
+    PageFrames table = gCardTextPageFramesAndTypes.frames;
     int entry = table.values[(u32)(gCardText.frame / 4) % 20];
     u16 *dst = Layer_GetMap(gCardText.background) + 19 * 32 + 27;
     int y, x;

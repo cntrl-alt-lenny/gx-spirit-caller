@@ -1,6 +1,6 @@
 #include "../game/ov016_core.h"
 
-extern char data_ov016_021b9244[];
+extern char gOv016_PathRosterSitaBg[];
 
 /* Functions, not macros: the compiler orders the code differently otherwise. */
 static inline int getPlanes(void) {
@@ -202,7 +202,7 @@ int Ov016_UpdateRoster(Roster *roster) {
             /* The map of the empty lower screen again, in place of the rows. */
             MIi_CpuClearFast(0, G2S_GetBG2ScrPtr(), MAP_SIZE);
             GraphicsLoad_Init(&load);
-            load.file = File_Load(data_ov016_021b9244, 4, 0);
+            load.file = File_Load(gOv016_PathRosterSitaBg, 4, 0);
             load.layer = LAYER_DB_BG3;
             load.keepTiles = 1;
             load.useExtendedPalette = 1;

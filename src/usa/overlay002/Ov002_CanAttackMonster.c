@@ -29,7 +29,7 @@ extern int Ov002_CountEnabledLinksFromPlayer(
         int player, int slot, int sourceId, int sourcePlayer),
         Ov002_GetSlotAttack(int, int), Ov002_HasFaceUpToon(int player),
         Ov002_CountMonsters(int), Ov002_IsFieldSpell(int);
-extern int Ov002_CountMonstersByFaceAndPosition(int side, u16 x, u16 y);
+extern int Ov002_CountMonstersByFaceAndPosition(int player, u16 faceUp, u16 battlePosition);
 
 #define WORD(p) (*(u32 *)(p))
 #define HALF(p) (*(u16 *)(p))

@@ -2,8 +2,7 @@
 
 extern int Ov002_RemoveSlotsFromPlay(Ov002Effect *effect, int mask, int flags);
 
-/* Removes from play the targets that can still be destroyed. unk7 holds how many targets to
- * test. */
+/* Add only surviving targets that pass the destruction check to the removal mask. */
 int Ov002_ResolveDDTrapHole(Ov002Effect *effect) {
     int i;
     int mask = 0;
@@ -11,7 +10,7 @@ int Ov002_ResolveDDTrapHole(Ov002Effect *effect) {
     int location;
     int player, slot;
 
-    for (; i < effect->unk7; i++) {
+    for (; i < effect->choiceCount; i++) {
         if (Ov002_IsTargetStillThere(effect, i, &location) == 0) {
             continue;
         }

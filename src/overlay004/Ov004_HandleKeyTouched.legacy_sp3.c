@@ -1,6 +1,6 @@
 #include "ov004_wifi.h"
 
-extern const int gOv004_FunctionKeySounds[];
+extern int gOv004_FunctionKeySounds[];
 
 /* Stylus press on the on-screen keyboard. Remembers which key was touched first, or -1; keys that
  * are switched off only make the error sound. */

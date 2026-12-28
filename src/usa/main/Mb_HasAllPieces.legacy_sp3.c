@@ -1,10 +1,13 @@
-extern unsigned char *gMbParentPieceBuffer;
-extern struct { int stride,count; } gMbPieceSizes;
-int Mb_HasAllPieces(int id) {
- unsigned short i=0;
- while((int)i<gMbPieceSizes.count) {
-  if(!( *(unsigned int *)(gMbParentPieceBuffer+(id-1)*4+0x1e0) & (1<<i))) return 0;
-  i++;
- }
- return 1;
+#include "../game/download_play.h"
+
+int Mb_HasAllPieces(int child) {
+    unsigned short piece = 0;
+
+    while ((int)piece < gMbPieceSizes.count) {
+        if (!(gMbParentPieceBuffer->received[child - 1] & (1 << piece))) {
+            return 0;
+        }
+        piece++;
+    }
+    return 1;
 }

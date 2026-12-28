@@ -1,8 +1,8 @@
+#include "../game/network_text.h"
+
 #include <nitro/os_sync.h>
 #include <runtime/stdio.h>
 
-extern char gHttpHeaderEnd[];
-extern char gHttpLineEnd[];
 extern char gDwcHttpContentLengthHeader[];
 extern int Runtime_GetStringLength(const char *s);
 extern char *strstr(char *haystack, char *needle);

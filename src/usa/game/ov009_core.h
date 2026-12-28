@@ -107,15 +107,17 @@ typedef struct {
     u16 list;                       /* which list of sprites */
 } Button;
 
-/* The ten digits, then the others in the order of the KEY_CODE_ numbers; and four places that are
- * not keys. The labels after gOv009_Buttons are single ones. */
+/* Twenty contiguous records with independent labels. Digits occupy 0..9, the six buttons
+ * 10..15, the money icon 16 and the money box 17. Left-column cursor positions 18 and 19
+ * correspond to row 2 (unreachable) and row 3 (empty key). */
 #define KEYS 12                     /* the small ones */
 #define BUTTON_CURSOR 16            /* + row: where the cursor goes when there is no key */
-extern Button gOv009_Buttons[];
+extern Button gOv009_Buttons[10];
 extern Button gOv009_LeftButton, gOv009_RightButton, gOv009_OkButton, gOv009_EraseAllButton;
 extern Button gOv009_BackButton;
 extern Button gOv009_PageButton;    /* the rest of the card's text, also with the Y button */
-extern Button gOv009_MoneyIcon, gOv009_MoneyBox;
+extern Button gOv009_MoneyIcon;
+extern Button gOv009_MoneyBox[3];
 
 /* The scene: which step runs. */
 typedef struct {
@@ -123,7 +125,11 @@ typedef struct {
     int unk4;                       /* cleared after each step, not used */
 } Password;
 typedef int (*Ov009Step)(void);     /* returns 1 when the step is finished */
-extern Ov009Step gOv009_PasswordSteps[];
+typedef struct {
+    Ov009Step steps[4];    /* Three callbacks and a null terminator. */
+    u32 pad[5];
+} PasswordSteps;
+extern PasswordSteps gOv009_PasswordSteps;
 
 extern Dialog gOv009_Dialog;
 extern Display gOv009_Display;
@@ -132,7 +138,7 @@ extern Password gOv009_Password;
 extern CardFiles gOv009_GameText;     /* the loaded texts of the game */
 extern char gOv009_FontBuffer[];
 
-extern SpriteFiles gOv009_DisplayFiles, gOv009_KeypadFiles;
+extern const SpriteFiles gOv009_DisplayFiles, gOv009_KeypadFiles;
 
 extern char gOv009_PathBgUe[], gOv009_PathCursorUe[];
 extern char gOv009_CardPathFormat[];                /* "/card128/%04d.5bg" */

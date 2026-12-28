@@ -22,7 +22,7 @@ extern void DWCi_Acc_CreateTempLoginId(void *loginId);
 extern void DWCi_Acc_LoginIdToUserName(void *loginId, unsigned int gameCode, char *userName);
 extern void DWCi_Acc_SetPlayerId(void *loginId, int playerId);
 extern int Dwc_CountWideChars(unsigned short *text);
-extern void *Dwc_AllocMemory(int block, int size, int alignment);
+extern void *Dwc_AllocMemory(int allocationKind, int size, int alignment);
 extern int DwcAuth_StartRequest(DwcAuthConfig *config, struct DwcHttp *http);
 
 void DwcLogin_StartAuthentication(DwcAuthCallback callback, int arg) {

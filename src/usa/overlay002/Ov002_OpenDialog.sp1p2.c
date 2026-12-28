@@ -1,6 +1,5 @@
+#include "../game/ov002_turn.h"
 #include "../game/ov002_view.h"
-struct Ov002Rewards;
-struct Ov002ActionMenu;
 #include "../game/background_load.h"
 #include "../game/ov002_dialog.h"
 
@@ -8,23 +7,12 @@ struct Ov002ActionMenu;
 #include <nitro/gx.h>
 #include <nitro/mi.h>
 
-
-typedef struct { u16 id:13, rest:3; u16 extra; } Card;
-
-extern struct {
-    char pad[0xd00];
-    int winner, duelKind;
-    char padd08[0x3c];
-    int result;
-} data_ov002_022d008c;
-extern Card gOv002_DuelCardRecords[];
+extern Ov002CardRecord gOv002_DuelCardRecords[];
 extern int gOv002_Duel_Phase;
 extern char gOv002_HandPromptPicturePath[];
-extern struct { int mode, player; } gOv002_DuelInfo;
-extern int gOv002_PlayerTypes[];
 extern struct { char pad[0xe64]; u32 bit0:1, flag:1, rest:30; } gSharedState;
-extern struct { char pad[0x68]; u16 a, b, c; } data_02104dcc;
-extern struct { char pad[0xa54]; int a, pad2, b, c; } gSave;
+extern struct { char pad[0x68]; u16 wifiExperience, experience, points; } data_02104dcc;
+extern struct { char pad[0xa54]; u32 experience, padA58, wifiExperience, points; } gSave;
 
 extern void *File_Load(const char *path, int alignment, int group);
 extern void Task_Invoke(void *block);
@@ -57,9 +45,7 @@ extern void Ov002_InitDuelResults(struct Ov002Rewards *rewards);
 #define REG_SUB_WININ    (*(volatile u16 *)0x04001048)
 #define REG_SUB_WINOUT   (*(volatile u16 *)0x0400104a)
 
-/* Opens the duel's message window: `text` is a string or its number, `mode`
- * picks the layout and the buttons. */
-
+/* The mode selects the layout and buttons. Text can be a string or a message number. */
 void Ov002_OpenDialog(Ov002Dialog *self, int mode, u32 text, u32 bits) {
     int i, x;
     GraphicsLoadRequest request;
@@ -67,7 +53,7 @@ void Ov002_OpenDialog(Ov002Dialog *self, int mode, u32 text, u32 bits) {
     if (mode == PROMPT_REPLY) {
         int side = (gOv002_ActionMenu.hover == 2) - (gOv002_ActionMenu.hover == 3);
         if ((side < 0 && bits < 3) || (side <= 0 && bits < 2)) {
-            data_ov002_022d008c.result = 0;
+            TURN.dialogResult = 0;
             return;
         }
     }
@@ -84,12 +70,12 @@ void Ov002_OpenDialog(Ov002Dialog *self, int mode, u32 text, u32 bits) {
     self->scroll = 0;
     self->total = 0;
     self->mask = 0;
-    self->unk50 = 0;
-    self->unk54 = 0;
-    self->bar.unk0 = 0;
-    self->bar.unk4 = -1;
-    self->bar.shown = 0;
-    self->bar.top = 0;
+    self->rewards.remaining = 0;
+    self->rewards.delay = 0;
+    self->list.slider.pressed = 0;
+    self->list.slider.dragPart = -1;
+    self->list.slider.shown = 0;
+    self->list.slider.top = 0;
     {
         int busy = gOv002_DuelScene.inputDelay;
         if (busy < DIALOG_INPUT_DELAY) {
@@ -243,12 +229,12 @@ void Ov002_OpenDialog(Ov002Dialog *self, int mode, u32 text, u32 bits) {
         break;
     }
     case PROMPT_RESULT:
-        if ((Duel_IsShadowDuel() || data_ov002_022d008c.duelKind == 3) &&
-                data_ov002_022d008c.winner != 1) {
+        if ((Duel_IsShadowDuel() || TURN.duelKind == PUZZLE_DUEL) &&
+                TURN.winner != WIN_LOCAL) {
             self->active = 0;
             return;
         }
-        if (gOv002_PlayerTypes[gOv002_DuelInfo.player] == 1 && !gSharedState.flag) {
+        if (PLAYER_TYPE[DUEL_INFO.localPlayer] == COMPUTER_PLAYER && !gSharedState.flag) {
             self->active = 0;
             return;
         }
@@ -268,12 +254,12 @@ void Ov002_OpenDialog(Ov002Dialog *self, int mode, u32 text, u32 bits) {
         self->selection = 0;
         self->bits = 0;
         if (Link_GetKind() == 2) {
-            gSave.b += data_02104dcc.a;
-            gSave.a += data_02104dcc.b;
-            gSave.c += data_02104dcc.c;
-            data_02104dcc.a = 0;
-            data_02104dcc.b = 0;
-            data_02104dcc.c = 0;
+            gSave.wifiExperience += data_02104dcc.wifiExperience;
+            gSave.experience += data_02104dcc.experience;
+            gSave.points += data_02104dcc.points;
+            data_02104dcc.wifiExperience = 0;
+            data_02104dcc.experience = 0;
+            data_02104dcc.points = 0;
         }
         gOv002_DuelScene.clock = 1800;
         break;

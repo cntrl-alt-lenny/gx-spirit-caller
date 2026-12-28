@@ -15,8 +15,8 @@ int Ov002_ResolveShuffleGraveTargetsIntoDeck(Ov002Effect *effect) {
     case RESOLVE_BEGIN:
         EFFECTS.targetIndex = 0;
     case 0x7f:
-        if (effect->unk7 != 0) {
-            copy = Ov002_GetTargetCopy(effect, effect->unk7 - 1);
+        if (effect->choiceCount != 0) {
+            copy = Ov002_GetTargetCopy(effect, effect->choiceCount - 1);
             location = Ov002_FindCard(copy);
             player = (unsigned char)location;
             index = (u16)((u32)location >> 16);
@@ -26,7 +26,7 @@ int Ov002_ResolveShuffleGraveTargetsIntoDeck(Ov002Effect *effect) {
                     EFFECTS.targetIndex |= 1 << player;
                 }
             }
-            effect->unk7--;
+            effect->choiceCount--;
             return 0x7f;
         }
         if (EFFECTS.targetIndex & (1 << effect->player)) {

@@ -1,7 +1,8 @@
+#include "../game/ov002_tables.h"
 struct Ov002BoardView;
 #include <nitro/g2.h>
 #include <nitro/os_format.h>
-#include "../game/ov002_duel.h"
+#include "../game/ov002_turn.h"
 #include "../game/scene2d.h"
 
 #define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
@@ -10,10 +11,8 @@ struct Ov002BoardView;
 #define REG_DB_BG0OFS (*(volatile u32 *)0x04001010)
 #define REG_DB_BG1OFS (*(volatile u32 *)0x04001014)
 
-extern int gOv002_FieldFileNames[];
 extern char gOv002_FieldBg1PathFormat[], gOv002_FieldLayerBPathFormat[],
         gOv002_TimeBasePathFormat[];
-extern unsigned char data_ov002_022d008c[];
 extern void Task_Invoke(void *block);
 extern void func_02094688(const void *source, void *dest, unsigned int size); /* copies */
 extern void Ov002_LoadFieldSpellBackground(struct Ov002BoardView *unusedBoard, int fieldIdOrIndex);
@@ -28,7 +27,7 @@ void Ov002_LoadDuelField(void *board) {
     char bg0Path[0x20];
     char spritePath[0x20];
     GraphicsLoadRequest sprites;
-    int fieldName;
+    char *fieldName;
     u16 *mapStart;
     int layout;
 
@@ -81,8 +80,8 @@ void Ov002_LoadDuelField(void *board) {
     } else {
         func_02094688(map + (layout % 2) * 3, G2S_GetBG0ScrPtr(), 0x600);
     }
-    /* DUEL.fieldSpell */
-    Ov002_LoadFieldSpellBackground(board, *(int *)(data_ov002_022d008c + 0xdc));
+
+    Ov002_LoadFieldSpellBackground(board, DUEL.fieldSpell);
     planes = (REG_DB_DISPCNT & 0x1f00) >> 8;
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0x1f00) | ((planes | 3) << 8);
     OS_SPrintf(spritePath, gOv002_TimeBasePathFormat, (int)gSave.duelLayout % 2);

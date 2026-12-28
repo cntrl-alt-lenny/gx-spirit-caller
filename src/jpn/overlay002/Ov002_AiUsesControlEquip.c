@@ -6,7 +6,7 @@ extern int Ov002_EffectFitsSlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *, int, int);
 extern int Ov002_CanChangeControl(int player, int slot, int cardId);
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_GetSlotAttack(int player, int slot);
 
 int Ov002_AiUsesControlEquip(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     int i;

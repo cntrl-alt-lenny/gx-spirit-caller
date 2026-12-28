@@ -5,7 +5,7 @@ extern int Card_AllowsSpecialSummonResponse(int a);
 extern void Ov002_AskForCardPosition(int text, unsigned int copy, unsigned int faceUp);
 extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern int Ov002_TributeOwnSlots(int player, int mask);
-extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern void Ov002_QueueDeckShuffle(int player);
 extern int Ov002_RunSummonResponseEvent(int event);
 extern int Ov002_RunSpecialSummonPlacement(void);

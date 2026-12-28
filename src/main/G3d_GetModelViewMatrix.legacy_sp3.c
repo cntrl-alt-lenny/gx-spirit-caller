@@ -1,3 +1,5 @@
+#include "game/model_matrices.h"
+
 /* G3d_GetModelViewMatrix: shape-clone of G3d_GetInverseModelViewMatrix — same lazy-init pattern
  * on gG3dGlobal.f_fc, but returns a different state object
  * (&gG3dGlobal_SrtCameraMtx instead of &gNNS_G3dGlb_InvSrtCameraMtx).
@@ -12,7 +14,6 @@ typedef struct {
 
 extern state_021a18b8_t gG3dGlobal;
 struct Mtx43;
-extern struct Mtx43 gG3dGlobal_SrtCameraMtx;
 extern void calcSrtCameraMtx_(void);
 
 struct Mtx43 *G3d_GetModelViewMatrix(void) {
@@ -20,5 +21,5 @@ struct Mtx43 *G3d_GetModelViewMatrix(void) {
         calcSrtCameraMtx_();
         gG3dGlobal.f_fc |= 0x80;
     }
-    return &gG3dGlobal_SrtCameraMtx;
+    return (struct Mtx43 *)&gG3dGlobal_SrtCameraMtx;
 }

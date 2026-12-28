@@ -14,7 +14,7 @@ typedef union {
     struct {
         u32 copy : 9;
         u32 player : 1;
-        u32 unk10 : 1;
+        u32 bit10 : 1;
         u32 sourcePlayer : 1;
         u32 area : 4;
         u32 pad16 : 16;
@@ -26,7 +26,7 @@ extern int Card_IsFusion(int id);
 extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 extern void Ov002_RecordEvent(int event, u32 details);
@@ -46,7 +46,7 @@ void Ov002_QueueMoveCopyDeckToGrave(int player, int copy, int opposingEffect) {
     event.bits.player = player;
     event.bits.area = GRAVE;
     event.bits.copy = copy;
-    event.bits.unk10 = 0;
+    event.bits.bit10 = 0;
 
     /* 0x5c is the grave as the target area, with index 1. Ov002_PlaceCardAt ignores the index for
      * the grave: the card goes to its end. */

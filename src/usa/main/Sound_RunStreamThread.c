@@ -1,10 +1,10 @@
+#include "../game/sound_mutexes.h"
+
 #include <nitro/mi.h>
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 #include <nnsys/fnd.h>
 #include "../game/sound.h"
-
-extern char gSoundStreamMutex[];        /* the mutex of the streams */
 
 /* The stream thread: takes the queued nodes one by one and gives them back to the free list. For
  * a player in use it first fills the node's buffers, with silence before the start and after the
@@ -20,7 +20,7 @@ void Sound_RunStreamThread(void) {
     for (;;) {
         OS_SleepThread(0);
         for (;;) {
-            OS_LockMutex(gSoundStreamMutex);
+            OS_LockMutex(&gSoundStreamMutex);
             irq = OS_DisableIrq();
             node = (SoundStreamNode *)NNS_FndGetNextListObject(gSoundStreamPendingRequests, 0);
             if (node) {
@@ -29,7 +29,7 @@ void Sound_RunStreamThread(void) {
             }
             OS_RestoreIrq(irq);
             if (!node) {
-                OS_UnlockMutex(gSoundStreamMutex);
+                OS_UnlockMutex(&gSoundStreamMutex);
                 break;
             }
             player = node->player;
@@ -101,7 +101,7 @@ void Sound_RunStreamThread(void) {
             irq = OS_DisableIrq();
             NNS_FndAppendListObject(gSoundFreeStreamRequests, node);
             OS_RestoreIrq(irq);
-            OS_UnlockMutex(gSoundStreamMutex);
+            OS_UnlockMutex(&gSoundStreamMutex);
         }
     }
 }

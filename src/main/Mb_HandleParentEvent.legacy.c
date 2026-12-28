@@ -1,4 +1,3 @@
-/* Mb_HandleParentEvent: the parent's MbLink.eventCallback. */
 #include "game/download_play.h"
 #include <nitro/mi.h>
 
@@ -15,12 +14,12 @@ void Mb_HandleParentEvent(int event, void *data) {
         Mb_SetChildState(0, MB_CHILD_PARENT_READY, data);
         break;
     case MB_EVENT_CHILD_JOINED:
-        if (child->aid && child->aid < 16) {
+        if (child->aid && child->aid < MB_CHILD_COUNT + 1) {
             Mb_SetChildState(child->aid, MB_CHILD_CONNECTED, data);
         }
         break;
     case MB_EVENT_CHILD_LEFT:
-        if (child->aid && child->aid < 16) {
+        if (child->aid && child->aid < MB_CHILD_COUNT + 1) {
             gMbWork->unk148a[child->aid - 1] = 0;
             MI_CpuFill8(&gMbWork->gameIds[child->aid - 1], 0, sizeof(gMbWork->gameIds[0]));
             MI_CpuFill8(&gMbWork->children[child->aid - 1], 0, sizeof(MbPlayer));

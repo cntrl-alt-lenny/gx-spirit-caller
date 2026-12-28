@@ -1,10 +1,11 @@
+#include "game/card_ids.h"
 #include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
 
 extern unsigned int Card_GetLevel(int id);
 extern int Ov002_GetCopyEffectValue(int copy, int effectId);
 extern int Ov002_CardHasAttribute(int a, int b);
-extern int Ov002_IsFieldSpell(int arg0);
+extern int Ov002_IsFieldSpell(int cardId);
 extern int Ov002_CountSlotEffects(int player, int slot, int effectId);
 int Ov002_GetHandCardLevel(int side, int copy) {
     int i;
@@ -15,7 +16,7 @@ int Ov002_GetHandCardLevel(int side, int copy) {
     id = gOv002_Duel.records[copy].id;
     value = Card_GetLevel(id);
     if (value == 0) return 0;
-    temp = Ov002_GetCopyEffectValue(copy, 0x18d9);
+    temp = Ov002_GetCopyEffectValue(copy, LEVEL_CONVERSION_LAB);
     if (temp > 0) value = temp;
     if (Ov002_CardHasAttribute(id, 3) != 0) {
         i = 0;
@@ -32,7 +33,7 @@ int Ov002_GetHandCardLevel(int side, int copy) {
             }
         } while (++i < 2);
     }
-    temp = Ov002_CountSlotEffects(side, PLAYER_EFFECTS, 0x15c7);
+    temp = Ov002_CountSlotEffects(side, PLAYER_EFFECTS, COST_DOWN);
     if (temp != 0) {
         value -= temp * 2;
         if (value < 1) value = 1;

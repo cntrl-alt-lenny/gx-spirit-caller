@@ -2,16 +2,7 @@
 
 typedef unsigned long long u64;
 typedef long long s64;
-typedef struct Alarm Alarm;
-struct Alarm {
-    unsigned int pad[3];
-    u64 time;
-    Alarm *prev;
-    Alarm *next;
-    u64 period;
-    u64 start;
-};
-extern Alarm *gOSi_AlarmQueue[2];
+#include "game/alarm.h"
 extern u64 _ll_udiv(u64, u64);
 extern void OSi_SetTimer(Alarm *alarm);
 
@@ -29,7 +20,7 @@ void OSi_InsertAlarm(Alarm *alarm, u64 time) {
         }
     }
     alarm->time = time;
-    for (p = gOSi_AlarmQueue[0]; p; p = p->next) {
+    for (p = gOSi_AlarmQueue.head; p; p = p->next) {
         if ((s64)(time - p->time) < 0) {
             alarm->prev = p->prev;
             p->prev = alarm;
@@ -38,20 +29,20 @@ void OSi_InsertAlarm(Alarm *alarm, u64 time) {
                 alarm->prev->next = alarm;
                 return;
             }
-            gOSi_AlarmQueue[0] = alarm;
+            gOSi_AlarmQueue.head = alarm;
             OSi_SetTimer(alarm);
             return;
         }
     }
     alarm->next = 0;
-    p = gOSi_AlarmQueue[1];
-    gOSi_AlarmQueue[1] = alarm;
+    p = gOSi_AlarmQueue.tail;
+    gOSi_AlarmQueue.tail = alarm;
     alarm->prev = p;
     if (p) {
         p->next = alarm;
         return;
     }
-    gOSi_AlarmQueue[1] = alarm;
-    gOSi_AlarmQueue[0] = alarm;
+    gOSi_AlarmQueue.tail = alarm;
+    gOSi_AlarmQueue.head = alarm;
     OSi_SetTimer(alarm);
 }

@@ -1,14 +1,14 @@
+#include "game/story_tables.h"
+
 #include "game/deck.h"
 
-extern short gDeckByPersonPhase[][8];
-extern unsigned short gDeckPersonLists[];
 extern int rand(void);     /* random choice within person list */
 
 /* A negative entry selects person list of decks. Some chapters override the random choice. */
 int Deck_ChooseForPerson(int person, int phase, int chapter, int part, int firstOnly) {
     int number = gDeckByPersonPhase[person][phase];
     unsigned short listIndex;
-    unsigned short *list;
+    const unsigned short *list;
     int i;
     unsigned short count;
 

@@ -10,7 +10,7 @@ typedef struct {
 
 extern const u8 gOv004_TestErrorFonts[];
 extern const TextArea gOv004_TestErrorTextArea;
-extern const u16 gOv004_TestErrorNumberX[][2];
+extern const u16 gOv004_TestErrorNumberPositions[][2];
 extern const u16 gOv004_TestErrorNumberY[][2];
 extern const u16 gOv004_TestErrorFormat[];
 extern int gOv004_TestError;
@@ -112,7 +112,7 @@ void Ov004_ShowTestError(void) {
     str = Ov004_GetMessage(gOv004_Messages, message);
     swprintf(number, 8, gOv004_TestErrorFormat, -gOv004_TestError);
     y = gOv004_TestErrorNumberY[Ov004_GetLanguage()][0];
-    x = gOv004_TestErrorNumberX[Ov004_GetLanguage()][0];
+    x = gOv004_TestErrorNumberPositions[Ov004_GetLanguage()][0];
     Ov004_DrawSpacedText(text, x, y, 2, 10, number, 0);
     Ov004_DrawTextInBox(text, gOv004_TestErrorTextArea.x, gOv004_TestErrorTextArea.y,
                         gOv004_TestErrorTextArea.width, gOv004_TestErrorTextArea.height, 2,

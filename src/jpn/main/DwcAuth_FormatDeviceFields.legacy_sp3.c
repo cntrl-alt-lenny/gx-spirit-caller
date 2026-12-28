@@ -9,13 +9,13 @@
 #define ROM_GAME_CODE ((u8 *)0x027ffe0c)
 #define ROM_MAKER_CODE ((u8 *)0x027ffe10)
 
-/* What OS_GetOwnerInfo writes, as far as this file reads it. */
+/* Only the first 24 bytes of the owner settings are used here. */
 typedef struct OwnerInfo {
     u8 language; /* 0x00 */
-    u8 unk1;
+    u8 unk01;
     u8 birth[2];      /* 0x02 */
     u16 nickname[10]; /* 0x04 */
-    u8 unk18[0x3c];
+    u8 unusedOwnerData[0x3c];
 } OwnerInfo; /* 0x54 */
 
 extern char gDwcAuthUserIdFormat[]; /* "%013llu" */
@@ -25,14 +25,14 @@ extern char gDwcAuthBirthdayFormat[]; /* "%02x%02x" */
 extern char gDwcAuthDeviceTimeFormat[]; /* "%02d" six times: year to second */
 extern char gDwcAuthApInfoFormat[]; /* "%02d:0000000-00" */
 
-extern void func_02094688(const void *src, void *dst, int size); /* copies bytes */
-extern void OS_GetMacAddress(u8 *mac);                              /* the console's MAC address */
+extern void func_02094688(const void *src, void *dst, unsigned int size);
+extern void OS_GetMacAddress(u8 *out);
 extern void OS_GetOwnerInfo(OwnerInfo *out);
 extern void OS_HaltForever(void); /* stops for good */
 extern u8 *WCM_GetApMacAddress(void);
 extern u8 *WCM_GetApEssid(u16 *length);
 extern int DwcAp_GetSelectedKind(void);
-extern void DwcAp_CopyShapPayload(void *essid, void *out);
+extern void DwcAp_CopyShapPayload(void *in, void *out);
 
 /* Writes the device's fields of a login request as texts. Returns 0 when the clock or the access
  * point cannot be read. */

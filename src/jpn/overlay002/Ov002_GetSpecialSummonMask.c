@@ -9,16 +9,16 @@ extern s32 Ov002_FindInDeck(s32 side, s32 copy);
 extern s32 Ov002_FindInHand(int player, u32 copy);
 extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CountFaceUpCardsOf(int player, int id);
-extern int Ov002_CountFaceUpCards(int arg0);
+extern int Ov002_CountFaceUpCards(int cardId);
 extern int Ov002_CountFaceUpSlotMatches(int player, int cardId);
 extern int Ov002_HasFaceUpToonWorld(int arg);
 extern int Ov002_CountMonsters(int player);
-extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CountFreeMonsterZones(int player);
 extern int Ov002_CountTributableMonstersExcept(int self, int excludeKey);
 extern int Ov002_IsCardProhibited(int cardId, int copy);
 extern int Ov002_GetHandCardLevel(int side, int copy);
-extern int Ov002_PassesCardBanAndLifePointChecks(int arg0, int arg1);
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_PassesCardBanAndLifePointChecks(int player, int cardId);
+extern int Ov002_CanSpecialSummon(int player);
 extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 extern int Ov002_HasMothSummonTribute(int summoner, int cardId);
 extern int Ov002_HasSpecialSummonTribute(int summoner, int cardId);
@@ -49,13 +49,13 @@ int Ov002_GetSpecialSummonMask(int player, int copy) {
     }
     if (Ov002_IsCardProhibited(card, -1) != 0) {
         if (player == DUEL_INFO.localPlayer) {
-            DUEL.unk1d80 = 0x10;
+            DUEL.actionBlockReason = 0x10;
         }
         return 0;
     }
     if (Ov002_CanSpecialSummon(player) == 0) {
         if (player == DUEL_INFO.localPlayer) {
-            DUEL.unk1d80 = 0x11;
+            DUEL.actionBlockReason = 0x11;
         }
         return 0;
     }
@@ -100,7 +100,7 @@ int Ov002_GetSpecialSummonMask(int player, int copy) {
     default:
         if (Ov002_PassesCardBanAndLifePointChecks(player, card) == 0) {
             if (player == DUEL_INFO.localPlayer) {
-                DUEL.unk1d80 = 0x17;
+                DUEL.actionBlockReason = 0x17;
             }
             return 0;
         }
@@ -302,7 +302,7 @@ int Ov002_GetSpecialSummonMask(int player, int copy) {
         case 4:
             if (Ov002_CountFreeMonsterZones(player) == 0) {
                 if (player == DUEL_INFO.localPlayer) {
-                    DUEL.unk1d80 = 0xb;
+                    DUEL.actionBlockReason = 0xb;
                 }
             } else {
                 actions |= SPECIAL_SUMMON_MASK;
@@ -312,11 +312,11 @@ int Ov002_GetSpecialSummonMask(int player, int copy) {
         case 6:
             if (Ov002_CountTributableMonstersExcept(player, -1) < 1) {
                 if (player == DUEL_INFO.localPlayer) {
-                    DUEL.unk1d80 = 0;
+                    DUEL.actionBlockReason = 0;
                 }
             } else if (Ov002_HasFreeOrTributableMonsterZone(player, 1) == 0) {
                 if (player == DUEL_INFO.localPlayer) {
-                    DUEL.unk1d80 = 0xb;
+                    DUEL.actionBlockReason = 0xb;
                 }
             } else {
                 actions |= SPECIAL_SUMMON_MASK;
@@ -325,11 +325,11 @@ int Ov002_GetSpecialSummonMask(int player, int copy) {
         default:
             if (Ov002_CountTributableMonstersExcept(player, -1) < 2) {
                 if (player == DUEL_INFO.localPlayer) {
-                    DUEL.unk1d80 = 0;
+                    DUEL.actionBlockReason = 0;
                 }
             } else if (Ov002_HasFreeOrTributableMonsterZone(player, 1) == 0) {
                 if (player == DUEL_INFO.localPlayer) {
-                    DUEL.unk1d80 = 0xb;
+                    DUEL.actionBlockReason = 0xb;
                 }
             } else {
                 actions |= SPECIAL_SUMMON_MASK;

@@ -2,13 +2,13 @@
 
 typedef struct {
     char _pad[0x28];
-    int  f_28;
+    void (*recvCallback)(void *, void *, unsigned char *, unsigned int);
 } state_021a0890_t;
 
 extern state_021a0890_t gWcmCpsifWork;
 
-void WCM_SetRecvDCFCallback(int callback) {
+void WCM_SetRecvDCFCallback(void (*callback)(void *, void *, unsigned char *, unsigned int)) {
     int saved = OS_DisableIrq();
-    gWcmCpsifWork.f_28 = callback;
+    gWcmCpsifWork.recvCallback = callback;
     OS_RestoreIrq(saved);
 }

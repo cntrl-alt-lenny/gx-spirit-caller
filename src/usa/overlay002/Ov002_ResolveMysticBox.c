@@ -2,7 +2,7 @@
 
 extern int Ov002_TryDestroySlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
-        u16 kind, u16 value);
+        u16 kindAndParameter, u16 value);
 extern void Ov002_RequestChangeControl(int player, int slot);
 
 /* Destroys the first target, then gives the second to the other player. */
@@ -13,7 +13,7 @@ int Ov002_ResolveMysticBox(Ov002Effect *effect) {
     if (effect->effectNegated) {
         return 0;
     }
-    if (effect->unk7 == 2) {
+    if (effect->choiceCount == 2) {
         first = Ov002_GetTargetSlot(effect, 0);
         second = Ov002_GetTargetSlot(effect, 1);
         player0 = (u8)first;

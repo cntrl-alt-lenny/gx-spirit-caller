@@ -1,9 +1,8 @@
+#include "../game/character_tables.h"
+
 #include "game/string_source.h"
 
 extern unsigned int _u32_div_f(unsigned int, unsigned int);
-extern unsigned short gCharClasses[];
-extern unsigned char gUpperCaseTable[];
-
 
 static inline int IsSpace(int c) {
     return (c < 0 || c >= 128) ? 0 : (gCharClasses[c] & 0x100);

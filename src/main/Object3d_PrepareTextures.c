@@ -1,79 +1,52 @@
-#include "game/model_palette.h"
+#include "game/object3d.h"
 
-typedef struct Node_0200fb18 Node_0200fb18;
-typedef struct Node_0200fd1c Node_0200fd1c;
-typedef struct {
-    signed char type;
-    char pad[7];
-    int f8;
-} Query_0200fb18;
+extern VramBlock *TextureVram_FindReusableTexture(ModelTexture *query);
+extern VramBlock *TextureVram_FindReusablePalette(ModelPalette *query);
+extern int TextureVram_AcquireBlock(void *item, VramBlock *node, int kind, int locked, int notShared);
+extern int TextureVram_QueueUpload(void *item, Object3d *arg, int kind, int flag);
 
-typedef struct {
-    Query_0200fb18 q;
-    char pad[20];
-} Item;
-
-typedef struct {
-    char pad[0x18];
-    Item *items;
-    ModelPalette *items2;
-    int pad20;
-    int count;
-    int count2;
-    char pad2[0x240];
-    int mask;
-    int mask2;
-} Arg;
-
-struct Object3d;
-extern Node_0200fb18 *TextureVram_FindReusableTexture(Query_0200fb18 *query);
-extern Node_0200fd1c *TextureVram_FindReusablePalette(ModelPalette *query);
-extern int TextureVram_AcquireBlock(void *item, void *node, int kind, int locked, int skip);
-extern int TextureVram_QueueUpload(void *item, Arg *arg, int kind, int flag);
-
-int Object3d_PrepareTextures(struct Object3d *object) {
-    Arg *arg = (Arg *)object; /* the members this file reads */
+int Object3d_PrepareTextures(Object3d *object) {
     int i;
-    Item *item;
+    ModelTexture *item;
 
-    if (arg == 0) {
+    if (object == 0) {
         return 0;
     }
-    item = arg->items;
+    item = object->model.textures;
     if (item == 0) {
         return 0;
     }
-    for (i = 0; i < arg->count; i++, item++) {
-        if (item->q.f8 != 0 && !(arg->mask & (1 << i))) {
-            Node_0200fb18 *n = TextureVram_FindReusableTexture(&item->q);
+    for (i = 0; i < object->model.textureCount; i++, item++) {
+        if (item->pixels != 0 && !(object->textureSkipMask & (1 << i))) {
+            VramBlock *block = TextureVram_FindReusableTexture(item);
 
-            if (n != 0) {
-                if (!TextureVram_AcquireBlock(item, n, 0, 0, 0)) {
+            if (block != 0) {
+                if (!TextureVram_AcquireBlock(item, block, VRAM_KIND_TEXTURE, 0, 0)) {
                     return 0;
                 }
             } else {
-                if (!TextureVram_QueueUpload(item, arg, 0, 0)) {
+                if (!TextureVram_QueueUpload(item, object, VRAM_KIND_TEXTURE, 0)) {
                     return 0;
                 }
             }
         }
     }
     {
-        ModelPalette *item2 = arg->items2;
+        ModelPalette *palette = object->model.palettes;
 
-        if (item2 != 0) {
+        if (palette != 0) {
             int j;
 
-            for (j = 0; j < arg->count2; j++, item2++) {
-                if (item2->colours != 0 && !(arg->mask2 & (1 << j))) {
-                    Node_0200fd1c *n = TextureVram_FindReusablePalette(item2);
+            for (j = 0; j < object->model.paletteCount; j++, palette++) {
+                if (palette->colours != 0 && !(object->paletteSkipMask & (1 << j))) {
+                    VramBlock *block = TextureVram_FindReusablePalette(palette);
 
-                    if (n != 0) {
-                        if (!TextureVram_AcquireBlock(item2, n, 1, 0, 0)) {
+                    if (block != 0) {
+                        if (!TextureVram_AcquireBlock(palette, block, VRAM_KIND_PALETTE, 0, 0)) {
                             return 0;
                         }
                     } else {
-                        if (!TextureVram_QueueUpload(item2, arg, 1, 0)) {
+                        if (!TextureVram_QueueUpload(palette, object, VRAM_KIND_PALETTE, 0)) {
                             return 0;
                         }
                     }

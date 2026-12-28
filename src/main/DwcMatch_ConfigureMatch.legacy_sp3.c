@@ -1,11 +1,8 @@
+#include "game/network_text.h"
+
 #include "game/dwc_match.h"
 
 extern void GsReport_RegisterKeyName(int id, int name);
-extern char gDwcMatchEvalKeyName[]; /* "dwc_eval" */
-extern char gDwcMatchPidKey[]; /* "dwc_pid" */
-extern char gDwcMatchTypeKey[]; /* "dwc_mtype" */
-extern char gDwcMatchReservationKey[]; /* "dwc_mresv" */
-extern char data_020ff9b8[]; /* "dwc_mver" */
 
 /* Starts a match of the given kind afresh and names the server keys matching uses. */
 void DwcMatch_ConfigureMatch(int matchType, int maxMembers, DwcMatchedCallback callback,

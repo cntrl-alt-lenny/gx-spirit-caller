@@ -1,7 +1,7 @@
+#include "../game/puzzle_paths.h"
+
 /* Puzzle_GetFile: word-lookup `data[arg]`. */
 
-extern int gPuzzleFilePaths[];
-
 int Puzzle_GetFile(int puzzle) {
-    return gPuzzleFilePaths[puzzle];
+    return (int)gPuzzleFilePaths[puzzle];
 }

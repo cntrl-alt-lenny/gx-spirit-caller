@@ -4,7 +4,7 @@
 extern int Card_IsElementalHero(int id);
 extern int Ov002_CountFaceUpMonstersWhere(int player, int (*fn)(int));
 extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void Ov002_AddPlayerEffect(int player, int effectId, int kindAndParameter, int value);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
 /* As a reply to an attack, negate it at once if the player has a face-up Elemental Hero and the
  * attacker is still there, face up and not immune. Otherwise the player gets the effect.

@@ -2,7 +2,7 @@
 #include "game/ov002_battle.h"
 
 extern int Ov002_FindLastInGraveById(int player, int cardId);
-extern int Ov002_CanRemoveFromGrave(int player, int ownerPlayer);
+extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
 extern int Card_IsInCard6826Group(int card);
 extern int Card_IsPhantomBeast(int card);
 

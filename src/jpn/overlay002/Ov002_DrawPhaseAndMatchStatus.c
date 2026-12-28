@@ -1,4 +1,4 @@
-#include "game/ov002_status.h"
+#include "../game/ov002_status.h"
 #include <nnsys/g2d.h>
 
 extern int Ov002_IsWaitingForPlayer(int idx);

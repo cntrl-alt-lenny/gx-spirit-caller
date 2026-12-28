@@ -2,7 +2,7 @@
 
 /* Return a card from the player's grave to the hand, or to the Fusion Deck for a Fusion Monster. */
 extern int Ov002_ReturnGraveCardToHandOrExtra(Ov002Effect *effect, u32 player, Ov002CardWord *card);
-extern void Ov002_AddPlayerEffect(int player, int effectId, int kindAndParameter, int value);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
 /* Before the End Phase, only mark the player for this turn. In the End Phase, let the player choose
  * a listed card and take it back. */

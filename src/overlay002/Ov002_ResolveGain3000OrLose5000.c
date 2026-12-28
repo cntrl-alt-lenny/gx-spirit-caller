@@ -1,35 +1,20 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 id;
-    u16 flag : 1;
-    u16 pad0 : 11;
-    u16 kind : 2;
-    u16 pad1 : 2;
-    u16 pad2 : 2;
-    u16 busy : 1;
-    u16 pad3 : 13;
-    char pad4[0x0e];
-    u32 pad5 : 23;
-    u32 bit : 1;
-    u32 pad6 : 8;
-} Obj;
+#include "game/ov002_effect_steps.h"
 
 extern void Ov002_QueueLoseLifePointsKindThree(int player, int amount);
 extern void Ov002_QueueGainLifePoints(int side, int amount);
 
-int Ov002_ResolveGain3000OrLose5000(Obj *self) {
-    if (self->busy) {
+/* On an unnegated off-field trigger, bit 23 adds the gain before the loss of 5000. */
+int Ov002_ResolveGain3000OrLose5000(Ov002Effect *effect) {
+    if (effect->effectNegated) {
         return 0;
     }
-    if (self->kind != 2) {
-        Ov002_QueueGainLifePoints(self->flag, 0xbb8);
+    if (effect->category != OFF_FIELD_TRIGGER) {
+        Ov002_QueueGainLifePoints(effect->player, 3000);
     } else {
-        if (self->bit) {
-            Ov002_QueueGainLifePoints(self->flag, 0xbb8);
+        if ((effect->value << 8) >> 31) {
+            Ov002_QueueGainLifePoints(effect->player, 3000);
         }
-        Ov002_QueueLoseLifePointsKindThree(self->flag, 0x1388);
+        Ov002_QueueLoseLifePointsKindThree(effect->player, 5000);
     }
     return 0;
 }

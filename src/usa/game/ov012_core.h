@@ -119,7 +119,13 @@ typedef struct {
     CurvePath *cameraPath;         /* 0x4e8 */
     char pad4ec[0x24];
 } Room;                             /* 0x510 bytes */
-extern Room gOv012_Room;
+/* The overlay ends on a 32-byte boundary. Only the room itself is cleared. */
+typedef struct {
+    Room room;
+    u8 padding[20];
+} RoomStorage;
+
+extern RoomStorage gOv012_Room;
 
 /* The animations of Room_Obj: an outline for each object, and more. */
 enum {
@@ -173,7 +179,7 @@ extern const RoomMenu gOv012_ObjectMenus[];
 typedef struct {
     const char *paths[6];
 } RoomPaths;
-extern RoomPaths gOv012_HitMapPaths, gOv012_HighlightPaths, gOv012_BackgroundPaths;
+extern const RoomPaths gOv012_HitMapPaths, gOv012_HighlightPaths, gOv012_BackgroundPaths;
 typedef struct {
     const char *paths[5][8];
 } MapPicturePaths;
@@ -186,7 +192,12 @@ typedef struct {
     char *unused[14];               /* a 3D model with its animations, and an empty path */
 } RoomFiles;
 extern const RoomFiles gOv012_RoomFiles;
-extern SpriteFiles gOv012_WeekdayFiles;
+typedef struct {
+    SpriteFiles weekday;
+    RoomPaths walkMaps;
+} RoomWeekdayFiles;
+
+extern const RoomWeekdayFiles gOv012_WeekdayFiles;
 
 #define CAMERA_POINTS 4
 typedef struct {

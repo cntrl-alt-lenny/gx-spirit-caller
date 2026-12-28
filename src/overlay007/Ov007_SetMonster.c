@@ -1,6 +1,7 @@
 #include "game/ov007_core.h"
 
-/* Shows the card of another monster. Likely the scripts load the picture when they see the flag. */
+/* Build the picture path, set the monster values on 3D object 2 in view->card
+ * and set the shared new-monster flag. */
 int Ov007_SetMonster(EffectView *view, int card) {
     CardMonster *monster;
     void *object;
@@ -10,11 +11,11 @@ int Ov007_SetMonster(EffectView *view, int card) {
     object = Script_FindObject(view->card, OBJECT_3D, 2);
     monster = Ov007_FindMonster(view, card);
     ScriptObject_SetValue(object, 14, monster->index);
-    ScriptObject_SetValue(object, 15, monster->unk4);
+    ScriptObject_SetValue(object, 15, monster->palette);
     ScriptObject_SetValue(object, VALUE_X, monster->x);
     ScriptObject_SetValue(object, VALUE_Y, monster->y);
     ScriptObject_SetValue(object, VALUE_Z, monster->z);
-    ScriptObject_SetValue(object, 10, monster->unk12);
-    ScriptObject_SetValue(object, VALUE_LOOK, monster->unk17);
+    ScriptObject_SetValue(object, 10, monster->scale);
+    ScriptObject_SetValue(object, VALUE_LOOK, monster->tail.bytes.sub);
     return 1;
 }

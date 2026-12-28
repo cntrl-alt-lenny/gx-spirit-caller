@@ -1,6 +1,6 @@
 #include "ov004_wifi.h"
 
-extern const char gOv004_PathYbObjMainNcl5[];
+extern char gOv004_PathYbObjMainNcl5[];
 
 void Ov004_LeaveConnectionMenu(void) {
     u32 i;

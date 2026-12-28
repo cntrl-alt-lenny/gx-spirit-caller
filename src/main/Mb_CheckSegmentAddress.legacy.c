@@ -1,4 +1,5 @@
-extern unsigned int gMbSegmentKinds[];
+#include "game/system_values.h"
+
 extern int Mb_CheckLoadRange(int index, unsigned int address, unsigned int size);
 
 int Mb_CheckSegmentAddress(int index, unsigned int address, unsigned int size)

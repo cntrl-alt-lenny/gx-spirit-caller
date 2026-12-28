@@ -8,20 +8,20 @@ typedef struct {
 
 typedef struct {
     int index;
-    Area slots;
-    Area extra;
+    Area sprites;
+    Area matrices;
     u16 id;
-    int active;
+    int copyWholeRange;
 } State;
 
 typedef struct {
-    u16 x, y, z, pad;
+    u16 attr0, attr1, attr2, matrixCoefficient;
 } Entry;
 
 typedef struct {
-    u16 slots[0x80];
+    u16 spriteOwner[0x80];
     Entry attrs[0x80];
-    u16 extra[0x20];
+    u16 affineOwner[0x20];
 } Bank; /* 0x540 bytes */
 extern Bank gNNS_G2dOamManagerBuffers[];
 /* How many entries are left between the cursor and the end of the area. */
@@ -54,19 +54,19 @@ int NNS_G2dEntryOamManagerAffine(State *s, int *values) {
     u32 base;
     u16 *ptr;
 
-    if (!has_space(&s->extra, 1)) {
+    if (!has_space(&s->matrices, 1)) {
         return 0xfffe;
     }
     base = s->index;
     base *= 0x540;
     base += (u32)gNNS_G2dOamManagerBuffers;
-    index = s->extra.current;
+    index = s->matrices.current;
     base += 0x100;
     ptr = (u16 *)(base + index * 32);
     ptr[3] = values[0] >> 4;
     ptr[7] = values[1] >> 4;
     ptr[11] = values[2] >> 4;
     ptr[15] = values[3] >> 4;
-    s->extra.current++;
+    s->matrices.current++;
     return index;
 }

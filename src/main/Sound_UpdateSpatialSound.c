@@ -1,9 +1,10 @@
+#include "game/angle_tables.h"
+
 #include "game/sound_state.h"
 
 typedef struct { int x, y; } Position;
 
 extern SoundListener gSoundListener;
-extern short gSinCosTable[];
 extern int Div(int numerator, int denominator);
 extern int Sound_SetPan(int id, int pan, unsigned short frames);   /* sets the pan */
 extern unsigned int Sqrt(unsigned int x);

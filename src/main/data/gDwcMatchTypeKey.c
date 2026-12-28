@@ -1,3 +1,5 @@
+#include "game/network_text.h"
+
 /* gDwcMatchTypeKey (12 bytes, 4-aligned): string constant.
  * "dwc_mtype" (9 chars + NUL, zero-padded to 12 bytes (automatic from array
  * size > literal length)).

@@ -1,18 +1,9 @@
-typedef struct {
-    void *first;
-    void *current;
-    int field_8;
-    unsigned char state;
-} State;
-
-extern State data_021a9770;
-extern int gMbGameInfoSendCallback;
-extern void MBi_ClearSendStatus(void);
+#include "../game/download_play.h"
 
 void MB_InitSendGameInfoStatus(void) {
     data_021a9770.first = 0;
     data_021a9770.current = 0;
-    data_021a9770.state = 1;
+    data_021a9770.state = MB_INFO_IDLE;
     gMbGameInfoSendCallback = 0;
     MBi_ClearSendStatus();
 }

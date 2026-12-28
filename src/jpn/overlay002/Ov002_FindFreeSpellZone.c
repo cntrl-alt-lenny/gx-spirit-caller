@@ -1,11 +1,11 @@
+#include "../game/ov002_tables.h"
 extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CountFieldCardsIncludingBattle(int player);
-extern int Ov002_IsZoneEmptyAndUsable(int self, int val);
-extern int gOv002_SpellZoneSearchOrder[];
+extern int Ov002_IsZoneEmptyAndUsable(int player, int slot);
 
 int Ov002_FindFreeSpellZone(int self) {
     int v;
-    int *table;
+    const int *table;
     int i;
     if (Ov002_CountActiveCards(0x16df) != 0) {
         if (Ov002_CountFieldCardsIncludingBattle(self) >= 5) {

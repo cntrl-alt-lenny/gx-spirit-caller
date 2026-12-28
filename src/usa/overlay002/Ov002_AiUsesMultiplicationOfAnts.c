@@ -1,6 +1,6 @@
 #include "../game/ov002_ai.h"
 
-extern int Ov002_CountSlotMatches(int self, int lit);
+extern int Ov002_CountSlotMatches(int player, int cardId);
 extern int Ov002_AiFindPreferredTribute(int player, int forSummon);
 
 int Ov002_AiUsesMultiplicationOfAnts(Ov002Effect *effect) {

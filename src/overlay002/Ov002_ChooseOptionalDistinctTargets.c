@@ -7,7 +7,7 @@ extern int Ov002_IsTargetPicked(void);
 extern int Ov002_FitsUnchosenSlot(Ov002Effect *effect, int player, int slot);
 
 /* Choose up to two or three different targets. Before each further one, ask whether to go on; the
- * computer goes on while the opponent has more fitting slots than were chosen (unk7). */
+ * computer goes on while the opponent has more fitting slots than were chosen (choiceCount). */
 int Ov002_ChooseOptionalDistinctTargets(Ov002Effect *effect) {
     int limit, firstMessage, askFirst;
     int nextMessage;
@@ -58,7 +58,7 @@ int Ov002_ChooseOptionalDistinctTargets(Ov002Effect *effect) {
             if (Ov002_CountSlotsWhere(effect, Ov002_FitsUnchosenSlot) == 0) {
                 return 1;
             }
-            if (limit <= effect->unk7) {
+            if (limit <= effect->choiceCount) {
                 return 1;
             }
             EFFECTS.choiceState = 3;
@@ -69,7 +69,7 @@ int Ov002_ChooseOptionalDistinctTargets(Ov002Effect *effect) {
     case 3:
         if (PLAYER_TYPE[effect->player] == COMPUTER_PLAYER) {
             DUEL.dialogResult =
-                    Ov002_CountFittingSlotsOf(effect, 1 - effect->player) > effect->unk7;
+                    Ov002_CountFittingSlotsOf(effect, 1 - effect->player) > effect->choiceCount;
         } else {
             Ov002_AskYesNo(nextMessage);
         }

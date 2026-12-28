@@ -32,7 +32,7 @@ int Ov014_InitPlayer(CharaMakePlayer *player) {
     OS_SPrintf(paths[0], gOv014_PathFaceNcer, player->face);
     OS_SPrintf(paths[1], gOv014_PathFaceNanr, player->face);
     OS_SPrintf(paths[2], gOv014_PathFaceNcgr, player->face);
-    OS_SPrintf(paths[3], (char *)gOv014_PathFaceNclr, player->face);
+    OS_SPrintf(paths[3], gOv014_PathFaceNclr, player->face);
     for (int i = 0; i < 4; i++) {
         files[i] = paths[i];
     }

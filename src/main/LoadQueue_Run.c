@@ -1,12 +1,5 @@
-#include "game/script_load_request.h"
+#include "game/script_state.h"
 
-typedef struct {
-    char pad0[0x12b4];
-    ScriptLoadRequest entries[0x90];
-    short end, start;
-} LoadQueue;
-
-extern LoadQueue gScriptShared;
 extern char gCardTexture16PathMarker[], gLoadQueueCard128Folder[], gMonsterPictureFolder[], gLoadQueueCardPictureDir[];
 extern void *File_Load(const char *path, int alignment, int group);
 extern void Task_Invoke(void *block);
@@ -20,19 +13,19 @@ extern void *MonsterPicture_Load(char *path);
 
 /* Mode 1 stops after reading. Mode 2 only processes data already in memory. */
 int LoadQueue_Run(int mode) {
-    LoadQueue *block = &gScriptShared;
+    ScriptShared *shared = &gScriptShared;
     ScriptLoadRequest *entry;
 
-    if (gScriptShared.start == gScriptShared.end) {
+    if (gScriptShared.loadStart == gScriptShared.loadEnd) {
         return 0;
     }
-    entry = &block->entries[block->start];
+    entry = &shared->loads[shared->loadStart];
     if (entry->data == 0) {
         if (mode == 2) {
             return 0;
         }
         switch (entry->type) {
-        case 0:
+        case LOAD_TEXTURE:
             if (String_Find(entry->name, gCardTexture16PathMarker) >= 0) {
                 entry->data = Card_LoadTexture16((entry->name[8] - '0') * 1000 +
                     (entry->name[9] - '0') * 100 + (entry->name[10] - '0') * 10 +
@@ -47,11 +40,11 @@ int LoadQueue_Run(int mode) {
                 entry->data = File_Load(entry->name, 4, 0);
             }
             break;
-        case 1:
+        case LOAD_BACKGROUND:
             entry->data = File_Load(entry->name, 4, 0);
             entry->out->file = entry->data;
             break;
-        case 2:
+        case LOAD_SPRITE:
             if (String_Find(entry->name, gLoadQueueCardPictureDir) >= 0) {
                 entry->data = Card_LoadSmallPicture((entry->name[8] - '0') * 1000 +
                     (entry->name[9] - '0') * 100 + (entry->name[10] - '0') * 10 +
@@ -67,11 +60,11 @@ int LoadQueue_Run(int mode) {
         }
     }
     switch (entry->type) {
-    case 0:
+    case LOAD_TEXTURE:
         Texture_Load(entry->data, entry->texture, entry->palette);
         break;
-    case 1:
-    case 2:
+    case LOAD_BACKGROUND:
+    case LOAD_SPRITE:
         GraphicsLoad_Run(entry->out);
         break;
     }
@@ -80,9 +73,9 @@ int LoadQueue_Run(int mode) {
     if (entry->callback) {
         entry->callback(entry->arg);
     }
-    block->start = 1 + block->start;
-    if (block->start >= 0x90) {
-        block->start = 0;
+    shared->loadStart = 1 + shared->loadStart;
+    if (shared->loadStart >= SCRIPT_LOADS) {
+        shared->loadStart = 0;
     }
     return 1;
 }

@@ -1,11 +1,14 @@
-/* Ov002_CountSlotMatches: pattern 9 sibling — 3-arg counting loop, 11 iters. */
-extern int Ov002_SlotMatchesCardId(int self, int i, int arg2);
+#include "game/ov002_areas.h"
 
-int Ov002_CountSlotMatches(int self, int arg2) {
-    int i;
+extern int Ov002_SlotMatchesCardId(int player, int slot, int cardId);
+
+int Ov002_CountSlotMatches(int player, int cardId) {
+    int slot;
     int count = 0;
-    for (i = 0; i <= 10; i++) {
-        if (Ov002_SlotMatchesCardId(self, i, arg2)) count++;
+    for (slot = 0; slot <= FIELD_SLOT; slot++) {
+        if (Ov002_SlotMatchesCardId(player, slot, cardId)) {
+            count++;
+        }
     }
     return count;
 }

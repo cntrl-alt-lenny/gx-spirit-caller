@@ -333,3 +333,67 @@ src/jpn/overlay005/sinit_ov005_021b1660.c:
 src/jpn/overlay005/sinit_ov005_021b168c.c:
     complete
     .init start:0x021b168c end:0x021b16b8
+
+src/jpn/overlay005/gOv005_KeyboardColours.c:
+    complete
+    .rodata start:0x021b1460 end:0x021b1474
+
+src/jpn/overlay005/data/gOv005_ButtonFiles.c:
+    complete
+    .rodata start:0x021b1474 end:0x021b1484
+
+src/jpn/overlay005/gOv005_KeyScrollBarAreas.c:
+    complete
+    .rodata start:0x021b1484 end:0x021b14ac
+
+src/jpn/overlay005/gOv005_KanjiRanges.c:
+    complete
+    .rodata start:0x021b14ac end:0x021b1510
+
+src/jpn/overlay005/gOv005_JapaneseLetters.c:
+    complete
+    .rodata start:0x021b1510 end:0x021b15dc
+
+src/jpn/overlay005/data/gOv005_KeyboardSteps.c:
+    complete
+    .data start:0x021b16e8 end:0x021b16f8
+
+src/jpn/overlay005/gOv005_KeyboardButtons.c:
+    complete
+    .data start:0x021b1944 end:0x021b19a8
+
+src/jpn/overlay005/gOv005_KanjiPageEdge.c:
+    complete
+    .data start:0x021b19a8 end:0x021b19bc
+
+src/jpn/overlay005/gOv005_KanaOfKeys.c:
+    complete
+    .data start:0x021b19bc end:0x021b1a84
+
+src/jpn/overlay005/data/gOv005_PathBgUe.c:
+    complete
+    .data start:0x021b1a84 end:0x021b1ad0
+
+src/jpn/overlay005/data/gOv005_PathBg.c:
+    complete
+    .data start:0x021b1ad0 end:0x021b1ae0
+
+src/jpn/overlay005/data/gOv005_TextBack.c:
+    complete
+    .data start:0x021b1ae0 end:0x021b1ae8
+
+src/jpn/overlay005/data/gOv005_PathDialogUnite02.c:
+    complete
+    .data start:0x021b1ae8 end:0x021b1b08
+
+src/jpn/overlay005/data/gOv005_PathCursor01.c:
+    complete
+    .data start:0x021b1b08 end:0x021b1b70
+
+src/jpn/overlay005/data/gOv005_PathEditCursorE.c:
+    complete
+    .data start:0x021b1b70 end:0x021b1b8c
+
+src/jpn/overlay005/data/gOv005_PathBwTextJ.c:
+    complete
+    .data start:0x021b1ba0 end:0x021b1c40

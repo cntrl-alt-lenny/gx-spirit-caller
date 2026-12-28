@@ -1,8 +1,8 @@
 #include "ov002_core.h"
 #include "game/ov002_effect.h"
-extern int Ov002_IsTargetStillThere(Ov002Effect *effect, int idx, int *out);
+extern int Ov002_IsTargetStillThere(Ov002Effect *effect, int index, int *location);
 extern int Ov002_CountActiveCards(int id);
-extern void Ov002_FlipCardByEffect(const Ov002Effect *effect, int a, int b, int c);
+extern void Ov002_FlipCardByEffect(const Ov002Effect *effect, int player, int slot, int checkFlip);
 
 int Ov002_ResolveDarknessApproaches(Ov002Effect *self) {
     int local;

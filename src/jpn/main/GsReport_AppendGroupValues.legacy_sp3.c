@@ -1,8 +1,9 @@
+#include "../game/network_text.h"
+
 #include "runtime/intrinsics.h"
 #include "../game/datagrams.h"
 
 extern char gGsReportUnknownName[];
-extern char gGsReportEmptyValue[];
 extern char *gGsKeyNames[];
 
 /* Appends the values of `len` keys. For players and teams their number comes first. With a `len` of

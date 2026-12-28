@@ -3,8 +3,8 @@ struct Source { char pad[0x2a0]; int mode; char pad2[0x18]; u32 value:8; u32 res
 struct State { char pad[0x268]; u32 low:5; u32 kind:4; u32 mid:4; u32 other:4; u32 rest:15; int unused; u32 value:8; u32 upper:24; };
 extern struct Source gOv011_MapScene;
 extern struct State gOv011_Map;
-extern unsigned char data_ov011_021d3493[];
-extern unsigned char data_ov011_021d349b[];
+extern unsigned char gOv011_SpotTexts[];
+extern unsigned char gOv011_PlaceTexts[];
 extern char *GameText_Get(int id);
 extern void Ov000_ClearText(void);
 extern void Ov000_DropRestOfText(void);
@@ -20,10 +20,10 @@ void Ov011_ShowChoiceText(void) {
  int n;
  switch(gOv011_MapScene.mode) {
  case 1:
-  n = data_ov011_021d3493[s->kind];
+  n = gOv011_SpotTexts[s->kind];
   if(s->value) {
    int i = Ov011_FindPlaceByColour(s->value);
-   Ov000_DrawText(GameText_Get(i + (n + 0x4b0 + data_ov011_021d349b[s->kind])), 0);
+   Ov000_DrawText(GameText_Get(i + (n + 0x4b0 + gOv011_PlaceTexts[s->kind])), 0);
   } else if(s->other == 0) {
    Ov000_DropRestOfText();
    Ov000_ClearText();

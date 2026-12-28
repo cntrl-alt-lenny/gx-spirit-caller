@@ -2,7 +2,7 @@
 
 extern int Card_IsElementalHero(int id);
 extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
-extern int Ov002_CanRemoveFromGrave(int player, int graveOwner);
+extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
 extern int Ov002_GetFieldOrGraveFusionAction(int player, int area, int index);
 extern int Ov002_CanFuseFromFieldOrGrave(int player, int fusionId);
 

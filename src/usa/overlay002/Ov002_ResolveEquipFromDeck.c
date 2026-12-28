@@ -9,13 +9,13 @@ extern void Ov002_ShowPrompt(int player, int text);
 extern int Ov002_CountInDeck(int player, int cardId);
 extern int Ov002_FindFreeSpellZone(int self);
 extern int Ov002_HasSpellZoneForCard(int player, int cardId);
-extern void Ov002_QueueEquipLink(int a, int b, int c);
+extern void Ov002_QueueEquipLink(int player, int packedSource, int packedTarget);
 extern void Ov002_SendDeckCardsToGraveOrRemoveById(int player, int id, int all, int flag);
 extern int Ov002_PlaceDeckCardById(int player, int cardId, int slot);
 extern void Ov002_QueueDeckShuffle(int player);
 extern int Ov002_MeetsEquipRules(Ov002Effect *self, int player, int idx);
 extern int Ov002_UpdateDisabledSlotEffects(void);
-extern int Ov002_IsTargetStillThere(Ov002Effect *effect, int idx, int *out);
+extern int Ov002_IsTargetStillThere(Ov002Effect *effect, int index, int *location);
 extern void Ov002_RequestShowOtherDeck(int player);
 int Ov002_ResolveEquipFromDeck(Ov002Effect *self) {
  int pair=Ov002_GetTargetSlot(self,0);

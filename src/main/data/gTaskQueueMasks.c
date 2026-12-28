@@ -1,3 +1,5 @@
+#include "game/system_values.h"
+
 /* gTaskQueueMasks (12 bytes, 4-aligned): plain byte lookup table -- NOT a
  * string and NOT a ResTableEntry family member (both hypotheses refuted
  * by consumer evidence). Bytes: {0,0,1,1,7,7,7,1,7,7,1,0}.

@@ -14,7 +14,7 @@ extern int Ov002_CountSpellsAndTrapsWithFilters(int player, int countFaceUp, int
         int includeFieldZone);
 extern int Ov002_HasFaceUpToon(int player);
 extern int Ov002_HasNoLightDarkOrWindMonsterFaceUp(int player);
-extern int Ov002_IsFieldSpell(int id);
+extern int Ov002_IsFieldSpell(int cardId);
 extern int Ov002_PassesDirectAttackRestrictions(int player, int slot);
 extern int Ov002_GetTrapImmunityMask(int player, int slot);
 extern int Ov002_GetSlotAttack(int player, int slot);

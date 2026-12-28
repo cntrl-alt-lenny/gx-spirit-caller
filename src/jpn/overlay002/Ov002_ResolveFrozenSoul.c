@@ -6,7 +6,7 @@
  *   bl helper(1-bit0, f0, 5, 0); mov r0, #0; pop
  */
 
-extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
 int Ov002_ResolveFrozenSoul(Ov002Effect *self) {
     Ov002_AddPlayerEffect(1 - self->player, self->id, 5, 0);

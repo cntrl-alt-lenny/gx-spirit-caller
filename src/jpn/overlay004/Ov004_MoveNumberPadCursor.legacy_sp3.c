@@ -1,6 +1,6 @@
 #include "ov004_wifi.h"
 
-extern signed char gOv004_NumberPadCursorMoves[][4];
+extern const signed char gOv004_NumberPadCursorMoves[][4];
 
 void Ov004_MoveNumberPadCursor(int key) {
     int old = gOv004_NumberPad->cursor;

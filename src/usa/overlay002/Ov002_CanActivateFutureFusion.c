@@ -1,10 +1,9 @@
-#include "../game/ov002_effect_steps.h"
+#include "../game/ov002_field.h"
+#include "../game/ov002_effect.h"
 
-extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CountFreeMonsterZones(int player);
 extern int Ov002_SlotHasCurrentTurnEffect(int player, int slot, int effectId);
 
-/* When played (category 0) it needs a free monster zone and a card in both the Fusion Deck and the
- * deck. Otherwise its slot must have an entry for this card whose countdown has ended. */
 int Ov002_CanActivateFutureFusion(Ov002Effect *effect) {
     if (effect->category == 0) {
         if (Ov002_CountFreeMonsterZones(effect->player) == 0) {

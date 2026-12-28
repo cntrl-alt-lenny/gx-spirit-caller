@@ -8,7 +8,7 @@ extern int Ov002_PassesAttackRestrictions(int player, int slot, int declaring);
 extern int Ov002_GetSlotController(int player, int slot, int keptOnly);
 extern int Ov002_CanChangeControl(int player, int slot, int cardId);
 extern int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *, int, int);
-extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_GetSlotAttack(int player, int slot);
 extern int Ov002_FitsSlotEquipTarget(Ov002Effect *effect, int player, int slot);
 
 int Ov002_AiPickEquipTarget(Ov002Effect *effect, int player, int exclude, int allowFallback) {

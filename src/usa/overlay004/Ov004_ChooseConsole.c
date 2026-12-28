@@ -1,7 +1,11 @@
 #include "../game/ov004_core.h"
 
 /* The row of an old game, as ListRow.oldGame has it: through the union the code comes out shorter. */
-typedef struct { u32 kind; s8 language; s8 pad; char name[26]; } OldRow;
+typedef struct {
+    u32 kind;
+    s8 language, pad;
+    char name[26];
+} OldRow;
 
 /* Asks the console of this row for a connection, or takes the card that it gives away. */
 void Ov004_ChooseConsole(int index) {
@@ -20,6 +24,7 @@ void Ov004_ChooseConsole(int index) {
             return;
         }
     } else {
+        /* The original uses the full index here, even when the displayed rows wrap. */
         if (scene->isRowOldGame[index] != 0) {
             OldRow *oldRow = (OldRow *)&row;
 

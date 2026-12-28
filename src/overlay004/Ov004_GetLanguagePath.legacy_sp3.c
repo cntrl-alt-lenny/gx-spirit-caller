@@ -1,7 +1,6 @@
 #include "ov004_wifi.h"
 #include <runtime/string.h>
 
-extern u8 gOv004_LanguageLetters[];
 extern char gOv004_LanguagePath[];
 
 #define LANGUAGE_LETTER 5
@@ -19,6 +18,6 @@ char *Ov004_GetLanguagePath(const char *path) {
     if (((const u8 *)path)[LANGUAGE_LETTER] == 'y' && language != LANGUAGE_JAPANESE) {
         return gOv004_LanguagePath;
     }
-    gOv004_LanguagePath[LANGUAGE_LETTER] = gOv004_LanguageLetters[language];
+    gOv004_LanguagePath[LANGUAGE_LETTER] = gOv004_LanguageLetters.values[language];
     return gOv004_LanguagePath;
 }

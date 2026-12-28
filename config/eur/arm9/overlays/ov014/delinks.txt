@@ -165,9 +165,25 @@ src/overlay014/gOv014_CharaMakeSteps.c:
     complete
     .data start:0x021b4cc0 end:0x021b4cd8
 
+src/overlay014/data/gOv014_PathBottanNcer.c:
+    complete
+    .data start:0x021b4cd8 end:0x021b4d48
+
+src/overlay014/data/ov014_playerPaths.c:
+    complete
+    .data start:0x021b4d90 end:0x021b4de0
+
+src/overlay014/data/gOv014_PathCursor01.c:
+    complete
+    .data start:0x021b4de0 end:0x021b4f14
+
 src/overlay014/gOv014_PathFaceNclr.c:
     complete
-    .data start:0x021b4f14 end:0x021b4f20
+    .data start:0x021b4f14 end:0x021b4f34
+
+src/overlay014/data/ov014_clothingPaths.c:
+    complete
+    .data start:0x021b4f34 end:0x021b5040
 
 src/overlay014/bss/data_ov014_bss.s:
     complete

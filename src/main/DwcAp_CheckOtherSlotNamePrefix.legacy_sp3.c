@@ -1,39 +1,31 @@
 #include <runtime/string_compare.h>
 
-typedef struct {
-    unsigned char name[6];
-    unsigned short length;
-    unsigned char pad[0xb8];
-} Record;
-typedef struct { unsigned char pad; unsigned char status; unsigned short rest; } Slot;
-typedef struct {
-    unsigned char pad[0x444];
-    Slot slots[12];
-    Record records[11];
-    unsigned char pad2[0x59];
-    unsigned char mode;
-    unsigned char pad3[4];
-    unsigned char count;
-    unsigned char selected;
-} State;
-extern State *gDwcApSearch;
+#include "game/dwc_session.h"
 
+extern DwcApWork *gDwcApSearch;
+
+/* strncmp starts at each BSSID and stops at a zero byte or the other SSID's length. */
 int DwcAp_CheckOtherSlotNamePrefix(void) {
-    State *base;
-    unsigned char *name;
+    DwcApWork *work;
+    unsigned char *bssid;
     unsigned char i;
-    unsigned int selected;
+    unsigned int joinIndex;
     unsigned int count;
-    Record *names;
-    base = gDwcApSearch;
-    selected = base->selected;
-    names = base->records;
-    name = names[selected].name;
-    if (base->mode >= 6) return 1;
-    count = base->count;
+    unsigned char (*bssids)[sizeof(DwcApFound)];
+
+    work = gDwcApSearch;
+    joinIndex = work->joinIndex;
+    bssids = (void *)work->found[0].bssid;
+    bssid = bssids[joinIndex];
+    if (work->networkKind >= DWC_AP_USB) {
+        return 1;
+    }
+    count = work->foundCount;
     for (i = 0; i < count; i++) {
-        if (i != selected && base->slots[i].status < 6) {
-            if (strncmp(name, names[i].name, base->records[i].length) == 0) return 2;
+        if (i != joinIndex && work->foundState[i].kind < DWC_AP_USB) {
+            if (strncmp(bssid, bssids[i], work->found[i].ssidLength) == 0) {
+                return 2;
+            }
         }
     }
     return 1;

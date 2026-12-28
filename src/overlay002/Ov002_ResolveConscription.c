@@ -2,8 +2,8 @@
 
 extern int Card_IsMonster(int id);
 extern int Card_CanBeNormalSummoned(int arg);
-extern int Ov002_CountFreeMonsterZones(int arg0);
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CountFreeMonsterZones(int player);
+extern int Ov002_CanSpecialSummon(int player);
 extern int Ov002_IsCardVisible(int player, int area, int index);
 extern int Ov002_CanSpecialSummonCard(int player, int cardId);
 extern int Ov002_QueueMoveCopyDeckToHand(int player, Ov002CardWord *card, int show);
@@ -11,7 +11,8 @@ extern void Ov002_QueueShowTargetAtDeckTop(int player);
 extern void Ov002_SendDeckTopToGrave(int a, int b, int c);
 extern void Ov002_QueueFlipDeckTopDisplay(int player);
 extern void Ov002_QueueSetPlayerFlag(int player, int bit, int enabled);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
+        int sourceAndFlags);
 
 /* Show the top card of the opponent's deck. A monster that passes the summon checks is summoned for
  * the player. If there is no zone or no Special Summon is allowed, it is sent to the grave, or

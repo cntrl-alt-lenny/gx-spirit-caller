@@ -1,0 +1,15 @@
+#include "game/script_commands.h"
+
+extern int data_020d3454;
+
+u32 data_020d3418[] = {
+    SC_JUMP_IF(OPERAND_NUMBER, SC_NE, 45, 0, 0, data_020d3418[9]),
+    SC_WAIT_UNTIL(OPERAND_NUMBER, SC_BITS_SET, 20, 1),
+    SC_CALCULATE(OPERAND_NUMBER, SC_AND, 20, -2),
+    SC_JUMP(data_020d3454),
+
+    /* data_020d343c */
+    SC_WAIT_UNTIL(OPERAND_NUMBER, SC_BITS_SET, 20, 2),
+    SC_CALCULATE(OPERAND_NUMBER, SC_AND, 20, -3),
+    SC_JUMP(data_020d3454),
+};

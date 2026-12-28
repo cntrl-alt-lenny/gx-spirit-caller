@@ -5,7 +5,7 @@ extern char gOv002_Duel_SlotActive[];
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Card_HasSameName(int first, int second);
 extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
-extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CountFreeMonsterZones(int player);
 extern int Ov002_IsZoneUsable(int player, int slot);
 
 /* An own monster named Dark Magician that can be tributed and leaves a monster zone to use.

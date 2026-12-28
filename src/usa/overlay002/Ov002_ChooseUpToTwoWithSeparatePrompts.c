@@ -43,8 +43,8 @@ int Ov002_ChooseUpToTwoWithSeparatePrompts(Ov002Effect *effect) {
     case 5:
         if (Ov002_IsTargetPicked()) {
             Ov002_AddTarget(effect, DUEL.selectedPlayer, DUEL.selectedArea + DUEL.selectedIndex);
-            /* The count includes the slots already chosen. unk7 counts the stored targets. */
-            if (Ov002_CountFittingSlots(effect) >= 2 && effect->unk7 < 2) {
+            /* The count includes the slots already chosen. choiceCount counts the stored targets. */
+            if (Ov002_CountFittingSlots(effect) >= 2 && effect->choiceCount < 2) {
                 EFFECTS.choiceState++;
                 return 0;
             }

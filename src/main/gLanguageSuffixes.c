@@ -1,3 +1,5 @@
+#include "game/file_names.h"
+
 /* gLanguageSuffixes: the three letters of each language, by the number of the language. */
 extern char gLanguageSuffixGerman[];    /* "GER" */
 extern char gLanguageSuffix_Jpn[];    /* "JPN" */

@@ -1,7 +1,7 @@
 #include "../game/ov002_effect_steps.h"
 
 extern int Ov002_GetSlotLevel(int player, int slot);
-extern void Ov002_SendSlotsWithoutSourceId(Ov002Effect *effect, int arg1);
+extern void Ov002_SendSlotsWithoutSourceId(Ov002Effect *effect, int mask);
 extern int Ov002_EffectFitsUnmarkedSlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
 extern int Ov002_IsTargetPicked(void);

@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 
-extern void Ov002_QueueRemoveFromPlayOrSendToGrave(int player, int copy, int opposing);
+extern void Ov002_QueueRemoveFromPlayOrSendToGrave(int player, int copy, int opposingEffect);
 extern void Ov002_RequestShowOtherDeck(int player);
 extern void Ov002_RequestCardListChoice(int player, int effectId, int value);
 extern void Ov002_QueueDeckShuffle(int player);

@@ -1,1 +1,3 @@
-char gSoundStreamPlayers[1568];
+#include "../../game/sound.h"
+
+SoundStreamPlayer gSoundStreamPlayers[8];

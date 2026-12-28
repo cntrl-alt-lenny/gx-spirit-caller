@@ -1,3 +1,5 @@
+#include "game/network_text.h"
+
 /* gGsServerListQueryErrorPrefixString (16 bytes, 4-aligned): string constant.
  * "Query Error: " (13 chars + NUL, zero-padded to 16 bytes (automatic from
  * array size > literal length)).

@@ -1,129 +1,56 @@
+#include "game/object3d.h"
+
 typedef struct {
-    signed int on : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, loop : 1, done : 1, rest : 25;
+    signed int on : 1, forward : 1, backward : 1, stepForward : 1, stepBackward : 1,
+        loop : 1, done : 1, rest : 25;
 } Flags;
 
 typedef struct {
-    signed int on : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, loop : 1, value : 16, done : 1, rest : 9;
+    signed int on : 1, forward : 1, backward : 1, stepForward : 1, stepBackward : 1,
+        loop : 1, value : 16, done : 1, rest : 9;
 } AnimFlags;
 
 typedef struct {
-    signed int q : 10, value : 10, rest : 12;
-} TileValue;
+    signed int on : 1, forward : 1, backward : 1, stepForward : 1, stepBackward : 1,
+        loop : 1, frame : 16, rest : 10;
+} NodeFlags;
+
+typedef struct {
+    signed int index : 10, frame : 10, rest : 12;
+} ColourPosition;
 
 typedef struct {
     Flags flags;
-    TileValue values[13];
-} TileEntry;
-
-typedef struct {
-    unsigned short width, height;
-} Cell;
-
-typedef struct {
-    unsigned int count;
-    char pad[8];
-    Cell **cells;
-} TileGroup;
-
-typedef struct {
-    unsigned int count;
-    TileGroup **groups;
-} TileData;
-
-typedef struct {
-    unsigned int count;
-    char pad[8];
-    unsigned short *lengths;
-} Anim;
-
-typedef struct {
-    unsigned int count;
-    int pad;
-    Anim **anims;
-} AnimGroup;
-
-typedef struct {
-    unsigned int count;
-    AnimGroup **groups;
-} AnimData;
+    ColourPosition values[COLOUR_CURVES];
+} ColourState;
 
 typedef struct {
     short tick, index;
-} AnimValue;
+} MatrixPosition;
 
 typedef struct {
     AnimFlags flags;
-    AnimValue values[5];
-} AnimEntry;
-
-typedef struct {
-    int pad;
-    unsigned short count, length;
-    int pad8;
-    unsigned short *lengths;
-} TrackB;
-
-typedef struct {
-    int pad;
-    unsigned short count, length;
-    int pad8, padc;
-    unsigned short *lengths;
-} TrackA;
-
-typedef struct {
-    unsigned int count;
-    TrackA **tracks;
-} TrackDataA;
-
-typedef struct {
-    unsigned int count;
-    TrackB **tracks;
-} TrackDataB;
+    MatrixPosition values[MATRIX_CURVES];
+} MatrixState;
 
 typedef struct {
     signed int index : 10, previous : 10, tick : 10, rest : 2;
 } TrackValue;
 
 typedef struct {
-    signed int on : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, loop : 1, done : 1, rest : 25;
+    signed int on : 1, forward : 1, backward : 1, stepForward : 1, stepBackward : 1,
+        loop : 1, done : 1, rest : 25;
     TrackValue pos;
 } TrackEntry;
 
-typedef struct Object3d {
-    char pad0[0x60];
-    unsigned int f0 : 1, disabled : 1, f2 : 1, reset : 1, rest : 28;
-    char pad64[0x1c];
-    int *simple;
-    struct SimpleFlags {
-        signed int on : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, loop : 1, value : 16, rest84 : 10;
-    } simpleFlags;
-    AnimData *animdata;
-    AnimEntry *animentries;
-    TileData *tiledata;
-    TileEntry *tileentries;
-    TrackDataA *trackdataA;
-    int pad9c;
-    TrackEntry *trackentriesA;
-    TrackDataB *trackdataB;
-    TrackEntry *trackentriesB;
-    char padac[0x1d0];
-    struct Object3d *parent;
-    int end;
-} Object3d;
-
-typedef Object3d Obj_0200dd58;
 extern void Object3d_ProcessRemoval(Object3d *object);
 extern int Object3d_SetMatrixAnimationMode(Object3d *object, unsigned int mode, unsigned int val, int flag);
-extern int Object3d_SetColourAnimationMode(Object3d *object, unsigned int mode, int val, int flag);
-extern int Object3d_SetTextureFrameMode(Object3d *object, unsigned int mode, int val, int flag);
-extern int Object3d_SetVisibilityFrameMode(Object3d *object, unsigned int mode, int val, int flag);
-extern struct {
-    char pad[12];
-    int count;
-    int pad10;
-    Object3d *objects;
-} gObject3dState;
+extern int Object3d_SetColourAnimationMode(Object3d *o, unsigned int mode, int val, int flag);
+extern int Object3d_SetTextureFrameMode(Object3d *o, unsigned int mode, int val, int flag);
+extern int Object3d_SetVisibilityFrameMode(Object3d *o, unsigned int mode, int val, int flag);
 
+/* Skip uploads in progress. A matrix animation with no track list also skips texture
+ * and visibility updates. Objects without matrix animation continue. */
 void Object3d_Update(void) {
     int n, j;
     unsigned int i;
@@ -131,178 +58,178 @@ void Object3d_Update(void) {
     for (n = 0; n < gObject3dState.count; n++) {
         Object3d *object = &gObject3dState.objects[n];
 
-        if (object->reset) {
+        if (object->removing) {
             Object3d_ProcessRemoval(object);
         }
-        if ((object->parent && object->parent->disabled) || object->disabled) {
+        if ((object->parent && object->parent->uploading) || object->uploading) {
             continue;
         }
         Object3d_SetColourAnimationMode(object, 7, 0, -1);
         Object3d_SetMatrixAnimationMode(object, 7, 0, -1);
         Object3d_SetTextureFrameMode(object, 7, 0, -1);
         Object3d_SetVisibilityFrameMode(object, 7, 0, -1);
-        if (object->simple && object->simpleFlags.on) {
-            struct SimpleFlags *s = &object->simpleFlags;
-            int old = s->value;
-            int count = *object->simple;
+        if (object->nodeAnimation && object->nodeAnimationOn) {
+            NodeFlags *nodes = (NodeFlags *)(&object->nodeAnimation + 1);
+            int old = nodes->frame;
+            int count = object->nodeAnimation->frameCount;
 
-            if (s->b1 || s->b3) {
-                s->value++;
-                if (s->value >= count) {
-                    if (s->loop) {
-                        s->value = 0;
+            if (nodes->forward || nodes->stepForward) {
+                nodes->frame++;
+                if (nodes->frame >= count) {
+                    if (nodes->loop) {
+                        nodes->frame = 0;
                     } else {
-                        s->value = old;
+                        nodes->frame = old;
                     }
                 }
-            } else if (s->b2 || s->b4) {
-                s->value--;
-                if (s->value < 0) {
-                    if (s->loop) {
-                        s->value = count - 1;
+            } else if (nodes->backward || nodes->stepBackward) {
+                nodes->frame--;
+                if (nodes->frame < 0) {
+                    if (nodes->loop) {
+                        nodes->frame = count - 1;
                     } else {
-                        s->value = old;
+                        nodes->frame = old;
                     }
                 }
             }
-            if (s->b3 || s->b4) {
-                s->b1 = 0;
-                s->b2 = 0;
-                s->b3 = 0;
-                s->b4 = 0;
+            if (nodes->stepForward || nodes->stepBackward) {
+                nodes->forward = 0;
+                nodes->backward = 0;
+                nodes->stepForward = 0;
+                nodes->stepBackward = 0;
             }
         }
-        if (object->tiledata) {
-            for (i = 0; i < object->tiledata->count; i++) {
-                TileEntry *e = &object->tileentries[i];
-                TileGroup *g = object->tiledata->groups[i];
+        if (object->colourTracks) {
+            for (i = 0; i < object->colourTracks->count; i++) {
+                ColourState *state = &((ColourState *)object->colourStates)[i];
+                ColourTrack *track = object->colourTracks->tracks[i];
 
-                if (g && g->count && !e->flags.done) {
-                    for (j = 0; j < 13; j++) {
-                        Cell *c = g->cells[j];
-                        int old = e->values[j].value;
+                if (track && track->active && !state->flags.done) {
+                    for (j = 0; j < COLOUR_CURVES; j++) {
+                        ColourCurve *curve = track->curves[j];
+                        int old = state->values[j].frame;
 
-                        if (e->flags.b1 || e->flags.b3) {
-                            e->values[j].value++;
+                        if (state->flags.forward || state->flags.stepForward) {
+                            state->values[j].frame++;
                         }
-                        if (e->flags.b2 || e->flags.b4) {
-                            e->values[j].value--;
+                        if (state->flags.backward || state->flags.stepBackward) {
+                            state->values[j].frame--;
                         }
-                        if (e->values[j].value < 0) {
-                            if (e->flags.loop) {
-                                e->values[j].value = c->width * c->height - 1;
+                        if (state->values[j].frame < 0) {
+                            if (state->flags.loop) {
+                                state->values[j].frame = curve->count * curve->duration - 1;
                             } else {
-                                e->values[j].value = old;
+                                state->values[j].frame = old;
                             }
                         }
-                        if (e->values[j].value >= c->width * c->height) {
-                            if (e->flags.loop) {
-                                e->values[j].value = 0;
+                        if (state->values[j].frame >= curve->count * curve->duration) {
+                            if (state->flags.loop) {
+                                state->values[j].frame = 0;
                             } else {
-                                e->values[j].value = old;
+                                state->values[j].frame = old;
                             }
                         }
                     }
-                    e->flags.done = 1;
-                    if (e->flags.b3) {
-                        e->flags.b3 = 0;
-                        e->flags.b1 = 0;
-                        e->flags.b4 = 0;
-                        e->flags.b2 = 0;
+                    state->flags.done = 1;
+                    if (state->flags.stepForward) {
+                        state->flags.stepForward = 0;
+                        state->flags.forward = 0;
+                        state->flags.stepBackward = 0;
+                        state->flags.backward = 0;
                     }
-                    if (e->flags.b4) {
-                        e->flags.b3 = 0;
-                        e->flags.b1 = 0;
-                        e->flags.b4 = 0;
-                        e->flags.b2 = 0;
+                    if (state->flags.stepBackward) {
+                        state->flags.stepForward = 0;
+                        state->flags.forward = 0;
+                        state->flags.stepBackward = 0;
+                        state->flags.backward = 0;
                     }
                 }
             }
         }
-        if (object->animdata) {
-            AnimGroup **groups = object->animdata->groups;
+        if (object->matrixTracks) {
+            MatrixTrack **tracks = object->matrixTracks->tracks;
 
-            if (!groups) {
+            if (!tracks) {
                 continue;
             }
-            for (i = 0; i < object->animdata->count; i++) {
-                AnimEntry *e = &object->animentries[i];
+            for (i = 0; i < object->matrixTracks->count; i++) {
+                MatrixState *state = &((MatrixState *)object->matrixStates)[i];
 
-                if (groups[i] && groups[i]->count && !e->flags.done && e->flags.on) {
-                    for (j = 0; j < 5; j++) {
-                        if (e->flags.b1 || e->flags.b3) {
-                            short tick = e->values[j].tick;
-                            short index = e->values[j].index;
+                if (tracks[i] && tracks[i]->active && !state->flags.done && state->flags.on) {
+                    for (j = 0; j < MATRIX_CURVES; j++) {
+                        if (state->flags.forward || state->flags.stepForward) {
+                            short tick = state->values[j].tick;
+                            short index = state->values[j].index;
 
-                            e->values[j].tick++;
-                            if (e->values[j].tick >=
-                                groups[i]->anims[j]->lengths[e->values[j].index]) {
-                                e->values[j].tick = 0;
-                                e->values[j].index++;
-                                if (e->values[j].index >= groups[i]->anims[j]->count) {
-                                    if (e->flags.loop) {
-                                        e->values[j].index = 0;
+                            state->values[j].tick++;
+                            if (state->values[j].tick >=
+                                tracks[i]->curves[j]->durations[state->values[j].index]) {
+                                state->values[j].tick = 0;
+                                state->values[j].index++;
+                                if (state->values[j].index >= (u32)tracks[i]->curves[j]->keyCount) {
+                                    if (state->flags.loop) {
+                                        state->values[j].index = 0;
                                     } else {
-                                        e->values[j].tick = tick;
-                                        e->values[j].index = index;
+                                        state->values[j].tick = tick;
+                                        state->values[j].index = index;
                                     }
                                 }
                             }
-                        } else if (e->flags.b2 || e->flags.b4) {
+                        } else if (state->flags.backward || state->flags.stepBackward) {
                             int wrapped = 0;
-                            short tick = e->values[j].tick;
-                            short index = e->values[j].index;
+                            short tick = state->values[j].tick;
+                            short index = state->values[j].index;
 
-                            e->values[j].tick--;
-                            if (e->values[j].tick < 0) {
-                                e->values[j].index--;
-                                if (e->values[j].index < 0) {
+                            state->values[j].tick--;
+                            if (state->values[j].tick < 0) {
+                                state->values[j].index--;
+                                if (state->values[j].index < 0) {
                                     wrapped = 1;
-                                    e->values[j].index = groups[i]->anims[j]->count - 1;
+                                    state->values[j].index = (u32)tracks[i]->curves[j]->keyCount - 1;
                                 }
-                                e->values[j].tick =
-                                    groups[i]->anims[j]->lengths[e->values[j].index] - 1;
-                                if (!e->flags.loop && wrapped) {
-                                    e->values[j].tick = tick;
-                                    e->values[j].index = index;
+                                state->values[j].tick =
+                                    tracks[i]->curves[j]->durations[state->values[j].index] - 1;
+                                if (!state->flags.loop && wrapped) {
+                                    state->values[j].tick = tick;
+                                    state->values[j].index = index;
                                 }
                             }
                         }
                     }
-                    e->flags.done = 1;
-                    if (e->flags.b3 || e->flags.b4) {
-                        e->flags.b3 = 0;
-                        e->flags.b4 = 0;
-                        e->flags.b1 = 0;
-                        e->flags.b2 = 0;
+                    state->flags.done = 1;
+                    if (state->flags.stepForward || state->flags.stepBackward) {
+                        state->flags.stepForward = 0;
+                        state->flags.stepBackward = 0;
+                        state->flags.forward = 0;
+                        state->flags.backward = 0;
                     }
                 }
             }
         }
-        if (object->trackdataA) {
-            for (i = 0; i < object->trackdataA->count; i++) {
-                TrackA *t = object->trackdataA->tracks[i];
-                TrackEntry *e = &object->trackentriesA[i];
+        if (object->textureTracks) {
+            for (i = 0; i < object->textureTracks->count; i++) {
+                TextureTrack *track = object->textureTracks->tracks[i];
+                TrackEntry *state = &((TrackEntry *)object->textureStates)[i];
 
-                if (e->on && !e->done) {
-                    if (t) {
-                        TrackValue *pos = &e->pos;
+                if (state->on && !state->done) {
+                    if (track) {
+                        TrackValue *pos = &state->pos;
 
-                        if (e->b1 || e->b3) {
+                        if (state->forward || state->stepForward) {
                             int limit;
 
                             pos->tick++;
-                            if (pos->index < t->count - 1) {
-                                limit = t->lengths[pos->index + 1];
+                            if (pos->index < track->keyCount - 1) {
+                                limit = track->frames[pos->index + 1];
                             } else {
-                                limit = t->length;
+                                limit = track->frameCount;
                             }
                             if (pos->tick >= limit) {
                                 pos->index++;
                                 pos->previous = 0;
-                                if (pos->index >= t->count) {
-                                    pos->index = t->count - 1;
-                                    if (e->loop) {
+                                if (pos->index >= track->keyCount) {
+                                    pos->index = track->keyCount - 1;
+                                    if (state->loop) {
                                         pos->tick = 0;
                                         pos->index = 0;
                                     } else {
@@ -310,13 +237,13 @@ void Object3d_Update(void) {
                                     }
                                 }
                             }
-                        } else if (e->b2 || e->b4) {
+                        } else if (state->backward || state->stepBackward) {
                             int limit;
 
                             pos->previous--;
                             pos->tick--;
                             if (pos->index > 0) {
-                                limit = t->lengths[pos->index];
+                                limit = track->frames[pos->index];
                             } else {
                                 limit = 0;
                             }
@@ -324,9 +251,9 @@ void Object3d_Update(void) {
                                 pos->index--;
                                 if (pos->index < 0) {
                                     pos->index = 0;
-                                    if (e->loop) {
-                                        pos->tick = t->length;
-                                        pos->index = t->count - 1;
+                                    if (state->loop) {
+                                        pos->tick = track->frameCount;
+                                        pos->index = track->keyCount - 1;
                                     } else {
                                         pos->tick++;
                                     }
@@ -335,43 +262,43 @@ void Object3d_Update(void) {
                             }
                         }
                     }
-                    e->done = 1;
-                    if (e->b3 || e->b4) {
-                        e->b3 = 0;
-                        e->b4 = 0;
-                        e->b1 = 0;
-                        e->b2 = 0;
+                    state->done = 1;
+                    if (state->stepForward || state->stepBackward) {
+                        state->stepForward = 0;
+                        state->stepBackward = 0;
+                        state->forward = 0;
+                        state->backward = 0;
                     }
                 }
             }
         }
-        if (object->trackdataB) {
-            TrackB *t;
+        if (object->visibilityTracks) {
+            VisibilityTrack *track;
             unsigned int i;
 
-            for (i = 0; i < object->trackdataB->count; i++) {
-                t = object->trackdataB->tracks[i];
-                TrackEntry *e = &object->trackentriesB[i];
+            for (i = 0; i < object->visibilityTracks->count; i++) {
+                track = object->visibilityTracks->tracks[i];
+                TrackEntry *state = &((TrackEntry *)object->visibilityStates)[i];
 
-                if (e->on && !e->done) {
-                    if (t) {
-                        TrackValue *pos = &e->pos;
+                if (state->on && !state->done) {
+                    if (track) {
+                        TrackValue *pos = &state->pos;
 
-                        if (e->b1 || e->b3) {
+                        if (state->forward || state->stepForward) {
                             int limit;
 
                             pos->tick++;
-                            if (pos->index < t->count - 1) {
-                                limit = t->lengths[pos->index + 1];
+                            if (pos->index < track->keyCount - 1) {
+                                limit = track->frames[pos->index + 1];
                             } else {
-                                limit = t->length;
+                                limit = track->frameCount;
                             }
                             if (pos->tick >= limit) {
                                 pos->index++;
                                 pos->previous = 0;
-                                if (pos->index >= t->count) {
-                                    pos->index = t->count - 1;
-                                    if (e->loop) {
+                                if (pos->index >= track->keyCount) {
+                                    pos->index = track->keyCount - 1;
+                                    if (state->loop) {
                                         pos->tick = 0;
                                         pos->index = 0;
                                     } else {
@@ -379,13 +306,13 @@ void Object3d_Update(void) {
                                     }
                                 }
                             }
-                        } else if (e->b2 || e->b4) {
+                        } else if (state->backward || state->stepBackward) {
                             int limit;
 
                             pos->previous--;
                             pos->tick--;
                             if (pos->index > 0) {
-                                limit = t->lengths[pos->index];
+                                limit = track->frames[pos->index];
                             } else {
                                 limit = 0;
                             }
@@ -393,9 +320,9 @@ void Object3d_Update(void) {
                                 pos->index--;
                                 if (pos->index < 0) {
                                     pos->index = 0;
-                                    if (e->loop) {
-                                        pos->tick = t->length;
-                                        pos->index = t->count - 1;
+                                    if (state->loop) {
+                                        pos->tick = track->frameCount;
+                                        pos->index = track->keyCount - 1;
                                     } else {
                                         pos->tick++;
                                     }
@@ -404,12 +331,12 @@ void Object3d_Update(void) {
                             }
                         }
                     }
-                    e->done = 1;
-                    if (e->b3 || e->b4) {
-                        e->b3 = 0;
-                        e->b4 = 0;
-                        e->b1 = 0;
-                        e->b2 = 0;
+                    state->done = 1;
+                    if (state->stepForward || state->stepBackward) {
+                        state->stepForward = 0;
+                        state->stepBackward = 0;
+                        state->forward = 0;
+                        state->backward = 0;
                     }
                 }
             }

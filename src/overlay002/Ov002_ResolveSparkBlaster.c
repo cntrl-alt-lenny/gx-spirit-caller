@@ -1,7 +1,8 @@
 #include "game/ov002_effect_steps.h"
 
 extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_TryChangePosition(Ov002Effect *self, int player, int idx, int arg3, int arg4);
+extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot,
+        int toggleFace, int minFlipKind);
 /* Queues a counter increment when increment is set, else a reset. */
 extern void Ov002_QueueIncrementOrResetSlotCounter(int player, int slot, int increment);
 extern int Ov002_GetSlotCounterBelowLimit(int player, int slot);

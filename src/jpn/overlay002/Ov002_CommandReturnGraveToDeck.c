@@ -16,7 +16,7 @@ extern int Card_IsFusion(int id);
 extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
 extern void *Ov002_GetCardWord(int player, int area, int index);
 extern void Ov002_RemoveCardAt(int player, int kind, int extra);
-extern void Ov002_PlaceCardAt(int player, int kind, int options, Ov002CardWord *card);
+extern void Ov002_PlaceCardAt(int player, int area, int value, Ov002CardWord *card);
 extern int Ov002_StartScreenCommand(int command, ...);
 
 void Ov002_CommandReturnGraveToDeck(void) {

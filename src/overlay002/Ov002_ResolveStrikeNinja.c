@@ -2,7 +2,7 @@
 
 extern int Ov002_RemoveSlotFromPlay(Ov002Effect *effect, int player, int slot, int flags);
 extern int Ov002_GetSlotController(int player, int slot, int keptOnly);
-extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
 /* The player effect keeps the copy, its controller and its battle position. */
 int Ov002_ResolveStrikeNinja(Ov002Effect *effect) {

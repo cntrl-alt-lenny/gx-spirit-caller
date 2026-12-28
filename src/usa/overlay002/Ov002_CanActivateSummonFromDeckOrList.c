@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CanSpecialSummon(int player);
 extern int Ov002_CanActivateWithDeckOrListEntry(Ov002Effect *, Ov002Effect *previous);
 
 int Ov002_CanActivateSummonFromDeckOrList(Ov002Effect *effect, Ov002Effect *previous) {

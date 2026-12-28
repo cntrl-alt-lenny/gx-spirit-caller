@@ -9,7 +9,7 @@ typedef struct {
     int selectionKind;
     int selectionActive;
     char padd50[0x30];
-    int unk1d80;
+    int actionBlockReason;
     union {
         int (*filter)(int player, int area, int index);     /* kinds 7 and 9 */
         Ov002SlotTest slotTest;                             /* kinds 8 and 10 */
@@ -23,10 +23,9 @@ extern char gOv002_HandCounts[];
 
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_GetHandActionMask(int id, int player, int handIndex);
-/* Both take a u16 card; declaring it so here adds a truncation the original lacks. */
-/* Narrowing the slot ID here adds a pair of shifts before each call. */
+/* Both slot functions take u16 card IDs. Narrowing here adds two shifts before each call. */
 extern int Ov002_GetMonsterActionMask(int card, int player, int slot);
-extern int Ov002_GetSpellTrapActionMask(int card, int player, int slot);
+extern int Ov002_GetSpellTrapActionMask(int cardId, int player, int slot);
 extern int Ov002_GetEventActionMask(int player, int area, u32 index);
 extern int Ov002_GetChainReplyActionMask(Ov002Effect *previousLink, int player, int area,
         u32 index);
@@ -127,7 +126,7 @@ int Ov002_GetSelectionActionMask(int player, int area, u32 index) {
             if (SELECTION.slotTest(EFFECTS.effect, player, area + index)) {
                 return PICK_TARGET_MASK;
             }
-            SELECTION.unk1d80 = 9;
+            SELECTION.actionBlockReason = 9;
         }
         break;
     }

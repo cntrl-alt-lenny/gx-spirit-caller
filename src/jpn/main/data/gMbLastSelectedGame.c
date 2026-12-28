@@ -1,3 +1,4 @@
-/* 4-byte scalar in .data. */
+#include "../../game/download_values.h"
 
-int gMbLastSelectedGame = 0xff;
+/* Only the first element is read. The rest of this word is unexplained. */
+unsigned char gMbLastSelectedGame[4] = { 255 };

@@ -1,9 +1,10 @@
-/* Ov002_IsFieldSpell: event-code match — true if arg0 is the special 0x10f4
- * while fieldSpell is 0x150b, or simply if arg0 equals fieldSpell. */
+#include "game/ov002_extra_cards.h"
 #include "../game/ov002_duel.h"
 
-int Ov002_IsFieldSpell(int arg0) {
-    if (arg0 == 0x10f4 && gOv002_Duel.fieldSpell == 0x150b)
+/* A Legendary Ocean also counts as Umi. */
+int Ov002_IsFieldSpell(int cardId) {
+    if (cardId == UMI && gOv002_Duel.fieldSpell == A_LEGENDARY_OCEAN) {
         return 1;
-    return gOv002_Duel.fieldSpell == arg0;
+    }
+    return gOv002_Duel.fieldSpell == cardId;
 }

@@ -1,7 +1,7 @@
+#include "../game/angle_tables.h"
+
 #include <nnsys/g2d.h>
 
-extern short gSinCosTable_QuarterTurn[];
-extern short gSinCosTable_Deg270[];
 extern char gOv002_BoardOamManager[];
 extern int gOv002_CardRotationAffines[];
 extern void MTX_Rot22_(int *matrix, int a, int b);

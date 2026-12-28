@@ -16,9 +16,9 @@ int Save_EraseBlocks(void) {
             int zeros[4] = {0, 0, 0, 0};
 
             Cartridge_LockBackup((u16)lock);
-            gSaveState.error |= !readSaveData(0, &header, 4);
+            SAVE_STATE.error |= !readSaveData(0, &header, 4);
             for (i = 0, address = SAVE_ADDRESS(0); i < SAVE_SLOTS; i++) {
-                gSaveState.error |= !writeSaveData(address, zeros, 16);
+                SAVE_STATE.error |= !writeSaveData(address, zeros, 16);
                 address += 0x4000;
             }
             Cartridge_UnlockBackup(lock & 0xffff);
@@ -28,5 +28,5 @@ int Save_EraseBlocks(void) {
     if (Save_HasError()) {
         ErrorScreen_HaltOnWrite();
     }
-    return gSaveState.error == 0;
+    return SAVE_STATE.error == 0;
 }

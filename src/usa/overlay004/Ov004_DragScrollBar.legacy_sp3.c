@@ -14,7 +14,7 @@ void Ov004_DragScrollBar(void) {
                 position = 0;
             } else {
                 int max =
-                    gOv004_ScrollBar->length - gOv004_ScrollThumbHeights[gOv004_ScrollBar->size];
+                    gOv004_ScrollBar->length - gOv004_ScrollThumbHeights.values[gOv004_ScrollBar->size];
                 if (position >= max) {
                     position = max;
                 }

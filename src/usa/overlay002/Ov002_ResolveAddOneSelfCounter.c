@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 
-extern void Ov002_QueueChangeCappedCounters(int a, int b, int c);
+extern void Ov002_QueueChangeCappedCounters(int player, int slot, int change);
 
 int Ov002_ResolveAddOneSelfCounter(Ov002Effect *effect) {
     int player = effect->player;

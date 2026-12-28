@@ -2,9 +2,9 @@
 #include "../game/ov002_battle.h"
 
 extern int Card_IsNinja(int id);
-extern int Ov002_SlotMatchesCardId(int a, int b, int c);
+extern int Ov002_SlotMatchesCardId(int player, int slot, int cardId);
 extern int Ov002_IsZoneUsable(int player, int slot);
-extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CountFreeMonsterZones(int player);
 extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
 
 int Ov002_FitsSlotFaceUpTributeForSummon(Ov002Effect *effect, int player, int slot) {

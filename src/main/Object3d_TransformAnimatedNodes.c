@@ -5,7 +5,8 @@
 #define OWN(matrices) ((Matrix43 *)((char *)(matrices) + matrixOffset))
 
 /* gObject3dSampledTransform.x, but the original counts from the start of gObject3dState. */
-#define SAMPLE_X (*(int *)((char *)&gObject3dState + 0xd4))
+#define SAMPLE_BASE 0x78
+#define SAMPLE_X (*(int *)((char *)&gObject3dState + SAMPLE_BASE + (u32)&((ModelNode *)0)->x))
 
 /* As Object3d_TransformNodes, with the transforms of the current frame of Object3d.nodeAnimation in
  * place of those of the model. */

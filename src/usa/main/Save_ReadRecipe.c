@@ -20,10 +20,10 @@ int Save_ReadRecipe(int slot, NamedDeck *recipe) {
             Cartridge_LockBackup((u16)lock);
             DC_FlushRange(header, 8);
             DC_FlushRange(recipe, sizeof(NamedDeck));
-            gSaveState.error |= !readSaveData(address, header, 8);
-            if (gSaveState.error == 0 && header[0] == RECIPE_MAGIC) {
-                gSaveState.error |= !readSaveData(address + 8, recipe, sizeof(NamedDeck));
-                if (gSaveState.error == 0) {
+            SAVE_STATE.error |= !readSaveData(address, header, 8);
+            if (SAVE_STATE.error == 0 && header[0] == RECIPE_MAGIC) {
+                SAVE_STATE.error |= !readSaveData(address + 8, recipe, sizeof(NamedDeck));
+                if (SAVE_STATE.error == 0) {
                     if (recipe->name[0] && recipe->deck.count <= 80 &&
                         recipe->deck.fusionCount <= 30 && recipe->deck.sideCount <= 15 &&
                         Save_GetChecksum(recipe, sizeof(NamedDeck)) == header[1]) {

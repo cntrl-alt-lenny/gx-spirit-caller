@@ -13,7 +13,7 @@ extern void WcmWmcbEndScan(WmEvent *self);
 /* `line` grows with the place of the call: a line number of the original file (guess). */
 extern void WcmNotifyEx(unsigned short id, unsigned short result, int bssDesc, int detail, int line);
 extern void WcmNotify(int result, int bssDesc, int detail, int line);
-extern unsigned short WcmGetNextScanChannel(int x);
+extern unsigned short WcmGetNextScanChannel(int previous);
 extern void WCMi_EntryApList(char *bssDesc, int scanValue);
 extern int WM_EndScan(WmCallback callback);
 extern long long _u32_div_f(unsigned int a, unsigned int b);    /* the remainder is the high half */

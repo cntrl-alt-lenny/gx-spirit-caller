@@ -6,6 +6,7 @@ typedef struct {
     u16 data[1];
 } DeckFile;
 
+/* Each of the three lists starts with its own count. */
 int Deck_Load(DeckCards *deck, const char *path) {
     DeckFile *file = File_Load(path, 4, 0);
     u16 *next;

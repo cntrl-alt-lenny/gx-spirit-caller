@@ -322,7 +322,7 @@ void GsServer_FreeRecord(GsServer **item);
 int GsServer_IsNull(GsServer *server);    /* 1: it is gGsNoServer */
 unsigned char GsServer_GetDataFlags(GsServer *server);                     /* GsServer.state */
 void GsServer_SetDataFlags(GsServer *server, unsigned char state);
-void GsServer_SetReplyAddress(GsServer *server, int unk10);
+void GsServer_SetReplyAddress(GsServer *server, int replyAddress);
 void GsServer_SetPrivateAddress(GsServer *server, int privateAddress, unsigned short privatePort);
 void GsServer_SetListFlags(GsServer *server, unsigned char listFlags);
 int GsServer_GetAddress(GsServer *server);

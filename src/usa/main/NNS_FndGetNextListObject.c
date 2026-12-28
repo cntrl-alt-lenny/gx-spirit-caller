@@ -1,15 +1,10 @@
-typedef struct {
-    void *f_0;
-    char _pad_a[0x6];
-    unsigned short h_a;
-} state_0_a_t;
+#include "../game/library_objects.h"
 
 void *NNS_FndGetNextListObject(void *list, void *object) {
-    state_0_a_t *p = list;
-    char *q = object;
+    FndList *objects = list;
 
-    if (q == 0) {
-        return p->f_0;
+    if (object == 0) {
+        return objects->head;
     }
-    return *(void **)(q + p->h_a + 4);
+    return FND_LINK(objects, object)->next;
 }

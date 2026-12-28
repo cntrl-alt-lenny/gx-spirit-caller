@@ -3,64 +3,65 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-void NNSi_G3dFuncSbc_NODE(G3dRenderState *o) {
-    if (!(o->flags & 0x200)) {
-        u8 id;
-        u8 st;
-        int busy;
+/* Unless the stage 1 callback skips blending, visibility defaults to the command bit. */
+void NNSi_G3dFuncSbc_NODE(G3dRenderState *state) {
+    if (!(state->flags & G3D_STATE_SKIP_DRAWING)) {
+        u8 nodeIndex;
+        u8 timing;
+        int skip;
 
-        o->unkac = o->pc[1];
-        id = o->unkac;
-        o->flags |= 4;
-        o->unkb8 = &o->unk184;
-        if (o->callback[G3D_SBC_NODE] != 0) {
-            st = o->callbackTiming[G3D_SBC_NODE];
+        state->unkac = state->pc[1];
+        nodeIndex = state->unkac;
+        state->flags |= 4;
+        state->unkb8 = &state->unk184;
+        if (state->callback[G3D_SBC_NODE] != 0) {
+            timing = state->callbackTiming[G3D_SBC_NODE];
         } else {
-            st = 0;
+            timing = 0;
         }
-        if (st == 1) {
-            o->flags &= ~0x40;
-            o->callback[G3D_SBC_NODE](o);
-            if (o->callback[G3D_SBC_NODE] != 0) {
-                st = o->callbackTiming[G3D_SBC_NODE];
+        if (timing == 1) {
+            state->flags &= ~G3D_STATE_SKIP;
+            state->callback[G3D_SBC_NODE](state);
+            if (state->callback[G3D_SBC_NODE] != 0) {
+                timing = state->callbackTiming[G3D_SBC_NODE];
             } else {
-                st = 0;
+                timing = 0;
             }
-            busy = o->flags & 0x40;
+            skip = state->flags & G3D_STATE_SKIP;
         } else {
-            busy = 0;
+            skip = 0;
         }
-        if (busy == 0) {
-            G3dRenderObj *h = o->renderObj;
+        if (skip == 0) {
+            G3dRenderObj *object = state->renderObj;
 
-            if (h->visAnm == 0 || !(h->visHints[(u32)id >> 5] & (1 << (id & 0x1f))) ||
-                !h->unk1c(o->unkb8, h->visAnm, id)) {
-                *o->unkb8 = o->pc[2] & 1;
+            if (object->visAnm == 0 || !(object->visHints[(u32)nodeIndex >> 5] & (1 << (nodeIndex & 0x1f))) ||
+                !object->unk1c(state->unkb8, object->visAnm, nodeIndex)) {
+                *state->unkb8 = state->pc[2] & 1;
             }
         }
-        if (st == 2) {
-            o->flags &= ~0x40;
-            o->callback[G3D_SBC_NODE](o);
-            if (o->callback[G3D_SBC_NODE] != 0) {
-                st = o->callbackTiming[G3D_SBC_NODE];
+        if (timing == 2) {
+            state->flags &= ~G3D_STATE_SKIP;
+            state->callback[G3D_SBC_NODE](state);
+            if (state->callback[G3D_SBC_NODE] != 0) {
+                timing = state->callbackTiming[G3D_SBC_NODE];
             } else {
-                st = 0;
+                timing = 0;
             }
-            busy = o->flags & 0x40;
+            skip = state->flags & G3D_STATE_SKIP;
         } else {
-            busy = 0;
+            skip = 0;
         }
-        if (busy == 0) {
-            if (*o->unkb8 != 0) {
-                o->flags |= 1;
+        if (skip == 0) {
+            if (*state->unkb8 != 0) {
+                state->flags |= G3D_STATE_VISIBLE;
             } else {
-                o->flags &= ~1;
+                state->flags &= ~G3D_STATE_VISIBLE;
             }
         }
-        if (st == 3) {
-            o->flags &= ~0x40;
-            o->callback[G3D_SBC_NODE](o);
+        if (timing == 3) {
+            state->flags &= ~G3D_STATE_SKIP;
+            state->callback[G3D_SBC_NODE](state);
         }
     }
-    o->pc += 3;
+    state->pc += 3;
 }

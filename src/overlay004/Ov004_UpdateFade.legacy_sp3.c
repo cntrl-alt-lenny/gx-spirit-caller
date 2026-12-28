@@ -3,9 +3,7 @@
 #define FADE_REVERSED 0x01      /* towards the normal picture */
 #define FADE_DARK 0x10          /* black instead of white */
 
-typedef struct {
-    u8 flags[UI_FADE_KINDS];
-} UiFadeFlags;
+#include "game/ov004_fade_flags.h"
 
 extern const UiFadeFlags gOv004_FadeFlags;
 extern const UiFadeLevels gOv004_FadeEndLevels;

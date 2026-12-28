@@ -1,8 +1,8 @@
-extern short data_020b4c6c[][8];
+extern short gDeckByPersonPhase[][8];
 extern unsigned short data_020b4a28[];
 extern int rand(void);
 int Deck_ChooseForPerson(int a, int b, int c, int d, int e) {
-    int value = data_020b4c6c[a][b];
+    int value = gDeckByPersonPhase[a][b];
     unsigned short index;
     unsigned short *p;
     int i;

@@ -1,7 +1,6 @@
-/* MBi_SendMP: sends a packet, as parent or as child. 0 if it was accepted, 1 if packets cannot be
- * sent now, else the error of the wireless library. */
 #include "game/download_play.h"
 
+/* Both roles set isSending and report success when the send starts asynchronously. */
 int MBi_SendMP(void *data, int size, int aids) {
     MbLink *link = gMbCommWork;
     unsigned short dataSize = (unsigned short)size;

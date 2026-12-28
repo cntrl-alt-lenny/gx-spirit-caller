@@ -17,9 +17,9 @@ int NNS_G3dBindMdlSet(ModelSet *modelSet, G3dTex *tex) {
 
     for (i = 0; i < modelSet->models.entryCount; i++) {
         unsigned short offset = modelSet->models.entriesOffset;
-        unsigned short entrySize = *(unsigned short *)((char *)&modelSet->models + offset);
-        char *entry = (char *)&modelSet->models + offset + entrySize * i;
-        G3dModel *model = (G3dModel *)((char *)modelSet + *(unsigned int *)(entry + 4));
+        G3dDictEntries *entries = (G3dDictEntries *)((char *)&modelSet->models + offset);
+        unsigned int modelOffset = *(unsigned int *)(entries->data + entries->entrySize * i);
+        G3dModel *model = (G3dModel *)((char *)modelSet + modelOffset);
 
         ok &= NNS_G3dBindMdlTex(model, tex);
         ok &= NNS_G3dBindMdlPltt(model, tex);

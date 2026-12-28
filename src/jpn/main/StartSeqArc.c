@@ -2,11 +2,13 @@
 
 extern SndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(SndHandle *a, int idx, int id);
 extern SndHeap *NNSi_SndPlayerAllocHeap(int idx, SndSeqPlayer *o);
-extern int NNSi_SndArcLoadBank(int id, unsigned int flags, SndHeap *a2, int a3, void **out);
+extern int NNSi_SndArcLoadBank(int bankNo, unsigned int flags, SndHeap *heap, int setAddress,
+    void **out);
 extern void NNSi_SndPlayerFreeSeqPlayer(void *p);
-extern void NNSi_SndPlayerStartSeq(SndSeqPlayer *o, const unsigned char *data, int offset, void *bank);
-extern void NNS_SndPlayerSetInitialVolume(SndHandle *pp, unsigned char b);
-extern void Snd_SetChannelPriority(SndHandle *pp, int arg1);
+extern void NNSi_SndPlayerStartSeq(SndSeqPlayer *player, const unsigned char *data, int offset,
+    void *bank);
+extern void NNS_SndPlayerSetInitialVolume(SndHandle *handle, unsigned char b);
+extern void Snd_SetChannelPriority(SndHandle *handle, int priority);
 extern void NNS_SndPlayerSetSeqArcNo(SndHandle *p, int b, int c);
 
 /* Plays sequence index of the archive seqArc, which is in memory; the bank is loaded into the

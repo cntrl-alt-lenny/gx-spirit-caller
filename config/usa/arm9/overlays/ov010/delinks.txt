@@ -221,3 +221,39 @@ src/usa/overlay010/sinit_ov010_021b88a8.c:
 src/usa/overlay010/sinit_ov010_021b88f0.c:
     complete
     .init start:0x021b88f0 end:0x021b8938
+
+src/usa/overlay010/data/gOv010_LanguageLetters.c:
+    complete
+    .rodata start:0x021b8800 end:0x021b8808
+
+src/usa/overlay010/gOv010_SpriteFiles.c:
+    complete
+    .data start:0x021b8960 end:0x021b8970
+
+src/usa/overlay010/gOv010_BackgroundFiles.c:
+    complete
+    .data start:0x021b8970 end:0x021b8988
+
+src/usa/overlay010/data/gOv010_PathMailUe.c:
+    complete
+    .data start:0x021b8988 end:0x021b8a7c
+
+src/usa/overlay010/gOv010_PuzzleSteps.c:
+    complete
+    .data start:0x021b8a7c end:0x021b8a98
+
+src/usa/overlay010/gOv010_TutorialSteps.c:
+    complete
+    .data start:0x021b8a98 end:0x021b8ab4
+
+src/usa/overlay010/gOv010_TutorialFiles.c:
+    complete
+    .data start:0x021b8ab4 end:0x021b8ac0
+
+src/usa/overlay010/data/gOv010_PathTutorialIndex.c:
+    complete
+    .data start:0x021b8ac0 end:0x021b8b14
+
+src/usa/overlay010/gOv010_LanguageMark.c:
+    complete
+    .data start:0x021b8b14 end:0x021b8b20

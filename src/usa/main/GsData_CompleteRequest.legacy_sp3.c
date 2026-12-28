@@ -1,6 +1,6 @@
 #include "../game/datagrams.h"
 
-/* Calls the function of a request, if it has one, and removes the request. */
+/* Remove the request after dispatch, even when no callback was registered. */
 void GsData_CompleteRequest(int index, int result, int modified, char *data, int size) {
     GsDataRequest *request;
 

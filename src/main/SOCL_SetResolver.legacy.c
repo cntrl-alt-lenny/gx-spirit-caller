@@ -1,16 +1,12 @@
-typedef struct {
-    int a;
-    int b;
-} pair_0206e1e8_t;
+#include "game/dns_servers.h"
 
-extern pair_0206e1e8_t gDnsServers;
 extern unsigned int SOCL_GetHostID(void);
 
 int SOCL_SetResolver(int a, int b) {
     if (SOCL_GetHostID() == 0) {
         return -0x27;
     }
-    gDnsServers.a = a;
-    gDnsServers.b = b;
+    gDnsServers[0] = a;
+    gDnsServers[1] = b;
     return 0;
 }

@@ -2,9 +2,10 @@
 #include "game/ov002_effect.h"
 
 extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int idx, int arg3, int arg4);
+extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot, int toggleFace,
+        int minFlipKind);
 
-/* Changes the position of every monster that fits, the turn player's first. */
+/* Try each fitting monster, starting with the turn player. Immunity can block the move. */
 int Ov002_ResolveEarthquake(Ov002Effect *effect) {
     int player;
     int slot;

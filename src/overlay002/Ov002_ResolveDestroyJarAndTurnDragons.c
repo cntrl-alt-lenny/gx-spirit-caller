@@ -4,7 +4,7 @@
 enum { TYPE_DRAGON = 1 };
 
 extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot, int toggleFace,
-        int limit);
+        int minFlipKind);
 extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
 
 /* Destroys every face-up Dragon Capture Jar. If there was one, destroyed or not, face-up Dragons

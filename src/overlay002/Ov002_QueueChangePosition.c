@@ -18,15 +18,18 @@ extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Card_GetFlipKind(int id);
 extern int Ov002_CountActiveCards(int id);
 extern void Ov002_QueueCommand(u16 command, u16 b, u16 c, u16 d);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
+        int kindAndParameter,
         unsigned short value);
 extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
-extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 extern void Ov002_RecordEvent(int event, u32 details);
-int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int limit, int self, int other) {
+/* A zero source ID marks a manual change. A zero minimum suppresses Flip Effects. */
+int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int minFlipKind,
+        int sourceId, int other) {
     int id = Ov002_GetSlotCardId(player, idx);
     int wasFaceUp, wasInAttackPosition, battlePosition;
     union PayloadWord payload;
@@ -43,10 +46,10 @@ int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int limit, in
                 gOv002_Duel.players[player & 1].slots[idx].card.player;
         payload.b.other = other;
         payload.b.zero = 0;
-        if (limit != 0) limit = limit <= Card_GetFlipKind(id);
+        if (minFlipKind != 0) minFlipKind = minFlipKind <= Card_GetFlipKind(id);
         Ov002_QueueCommand((player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_CHANGE_POSITION, idx,
-                toggleFace, self == 0);
-        if (self == 0) Ov002_QueueSetSlotFlag(player, idx, 0x15, 1);
+                toggleFace, sourceId == 0);
+        if (sourceId == 0) Ov002_QueueSetSlotFlag(player, idx, 0x15, 1);
         if ((toggleFace == 0 && wasFaceUp != 0) || (toggleFace != 0 && wasFaceUp == 0)) {
             if (!wasInAttackPosition) {
                 if (id == 0x1005)
@@ -63,7 +66,7 @@ int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int limit, in
                 }
             }
         }
-        if (limit && toggleFace != 0 && wasFaceUp == 0 && Card_GetFlipKind(id) != 0) {
+        if (minFlipKind && toggleFace != 0 && wasFaceUp == 0 && Card_GetFlipKind(id) != 0) {
             if ((id == 0x1174 || id == 0x133b) && Ov002_CountActiveCards(0x148e) == 0)
                 Ov002_QueueAddSlotEffect(player, idx, 0x1174, 2, 0);
             gOv002_Duel.players[player & 1].slots[idx].faceUp = 1;

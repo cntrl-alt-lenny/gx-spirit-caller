@@ -2,6 +2,8 @@
 
 #include "../game/ov000_story.h"
 
+char gOv000_ScriptFormat[16] = "/BSC/%s.bysc";
+
 void *Ov000_LoadScriptByName(const char *name) {
     char path[32];
 

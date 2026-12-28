@@ -8,7 +8,7 @@ int Ov002_ResolveEffect(Ov002Effect *effect, Ov002Effect *previous) {
     Ov002EffectHandler handler;
     Ov002EffectRecord *record;
 
-    if (effect->unk5 && effect[1].id == DARK_DEAL) {
+    if (effect->modifiedByReply && effect[1].id == DARK_DEAL) {
         if (!effect->effectNegated) {
             Ov002_RequestRandomDiscard(1 - effect->player, 1, 1);
         }

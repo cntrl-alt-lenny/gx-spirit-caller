@@ -1,3 +1,5 @@
+#include "game/network_text.h"
+
 /* gDwcHttpHeaderLineFormat (12 bytes, 4-aligned): HTTP header-line format string
  * "%s: %s\r\n", followed by 4 trailing NUL bytes (past the 1 a plain
  * string literal would supply -- kept as a raw byte array for exact byte
@@ -13,6 +15,6 @@
  * (config/eur/arm9/relocs.txt:6621).
  * Not const: inside main's .data span (delinks.txt line 4). 4-aligned.
  */
-unsigned char gDwcHttpHeaderLineFormat[12] = {
+char gDwcHttpHeaderLineFormat[12] = {
     0x25, 0x73, 0x3a, 0x20, 0x25, 0x73, 0x0d, 0x0a, 0x00, 0x00, 0x00, 0x00,
 };

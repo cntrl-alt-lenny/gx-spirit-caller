@@ -1,8 +1,8 @@
 #include <nitro/cps_big.h>
 #include <nitro/mi.h>
+#include "game/socket_callbacks.h"
 
 extern void *(*gCpsAlloc)(int);
-extern void (*gCpsFree)(void *);
 extern void func_02094688(void *src, void *dst, int n);
 extern void CPSi_big_sqr(unsigned short *out, unsigned short *in, int capacity);
 extern int count_digits(unsigned short *digits, int n);

@@ -1,3 +1,4 @@
 #include <nitro/fx_mtx.h>
+#include "game/model_matrices.h"
 
-MtxFx43 gG3dGlobal_SrtCameraMtx;
+struct MtxFx43 gG3dGlobal_SrtCameraMtx;

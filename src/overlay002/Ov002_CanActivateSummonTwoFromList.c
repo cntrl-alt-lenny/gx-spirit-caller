@@ -4,8 +4,8 @@
  * require Ov002_CanSpecialSummon(bit0), require Ov002_CountFreeMonsterZones(bit0) >= 2, then report
  * Ov002_CountListableCards(bit0, self->id, 0) >= 2. */
 
-extern int Ov002_CanSpecialSummon(int a);
-extern int Ov002_CountFreeMonsterZones(int bit);
+extern int Ov002_CanSpecialSummon(int player);
+extern int Ov002_CountFreeMonsterZones(int player);
 extern int Ov002_CountListableCards(int player, int card, int filter);
 
 int Ov002_CanActivateSummonTwoFromList(Ov002Effect *self) {

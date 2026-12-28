@@ -551,9 +551,14 @@ src/overlay000/Ov000_LoadWindowFrame.c:
     complete
     .text start:0x021acef8 end:0x021ad084
 
+src/overlay000/ov000_menuPaths.c:
+    complete
+    .data start:0x021b6400 end:0x021b65e4
+
 src/overlay000/Ov000_LoadWindowGraphics.c:
     complete
     .text start:0x021ad084 end:0x021ad3e8
+    .data start:0x021b65e4 end:0x021b6614
 
 src/overlay000/Ov000_OpenWindow.c:
     complete
@@ -883,9 +888,83 @@ src/overlay000/Ov000_FreeWindow.c:
     complete
     .text start:0x021b0e18 end:0x021b0e74
 
+src/overlay000/gOv000_BackButtonAnimations.c:
+    complete
+    .rodata start:0x021b55dc end:0x021b55e4
+
+src/overlay000/gOv000_BackButtonDraws.c:
+    complete
+    .rodata start:0x021b55e4 end:0x021b5600
+
+src/overlay000/gOv000_BackButtonPlaces.c:
+    complete
+    .rodata start:0x021b5600 end:0x021b5610
+
+src/overlay000/gOv000_BackButtonDrawsOnBg0.c:
+    complete
+    .rodata start:0x021b5610 end:0x021b5614
+
+src/overlay000/gOv000_BackButtonPlacesOnBg0.c:
+    complete
+    .rodata start:0x021b5614 end:0x021b561c
+
+src/overlay000/gOv000_BackButtonSizes.c:
+    complete
+    .rodata start:0x021b561c end:0x021b5628
+
+src/overlay000/gOv000_BackButtonSizesOnBg0.c:
+    complete
+    .rodata start:0x021b5628 end:0x021b562c
+
+src/overlay000/gOv000_MenuPicturesOnBg0.c:
+    complete
+    .rodata start:0x021b562c end:0x021b5638
+
+src/overlay000/gOv000_LabelPositionOnBg0.c:
+    complete
+    .rodata start:0x021b5638 end:0x021b5644
+
+src/overlay000/gOv000_MenuPictures.c:
+    complete
+    .rodata start:0x021b5644 end:0x021b5650
+
+src/overlay000/gOv000_LabelPosition.c:
+    complete
+    .rodata start:0x021b5650 end:0x021b565c
+
+src/overlay000/gOv000_ButtonFilesOnBg0.c:
+    complete
+    .rodata start:0x021b565c end:0x021b566c
+
+src/overlay000/gOv000_TextIconFiles.c:
+    complete
+    .rodata start:0x021b566c end:0x021b567c
+
+src/overlay000/gOv000_CursorFiles.c:
+    complete
+    .rodata start:0x021b567c end:0x021b568c
+
+src/overlay000/gOv000_ButtonFiles.c:
+    complete
+    .rodata start:0x021b568c end:0x021b569c
+
+src/overlay000/gOv000_WipeFiles.c:
+    complete
+    .rodata start:0x021b569c end:0x021b56b4
+
+src/overlay000/gOv000_MenuLayouts.c:
+    complete
+    .rodata start:0x021b56b4 end:0x021b572c
+
+src/overlay000/gOv000_BackgroundFormats.c:
+    complete
+    .rodata start:0x021b572c end:0x021b5798
+    .data start:0x021b6614 end:0x021b68c8
+
 src/overlay000/Ov000_WritePortraitPaths.c:
     complete
     .text start:0x021b0e74 end:0x021b0f3c
+    .data start:0x021b68c8 end:0x021b68d0
 
 src/overlay000/Ov000_AdjustBackground.c:
     complete
@@ -939,9 +1018,14 @@ src/overlay000/Ov000_IsScriptDone.c:
     complete
     .text start:0x021b142c end:0x021b1444
 
+src/overlay000/gOv000_Commands.c:
+    complete
+    .data start:0x021b68ec end:0x021b69c4
+
 src/overlay000/Ov000_StepScript.c:
     complete
     .text start:0x021b1444 end:0x021b1888
+    .data start:0x021b69c4 end:0x021ba09c
 
 src/overlay000/Ov000_StopLoopSound.c:
     complete
@@ -1058,6 +1142,7 @@ src/overlay000/Ov000_CmdSetTimeMin.c:
 src/overlay000/Ov000_FillInNames.c:
     complete
     .text start:0x021b1e40 end:0x021b2074
+    .data start:0x021ba09c end:0x021ba0d0
 
 src/overlay000/Ov000_CmdDrawText.c:
     complete
@@ -1223,25 +1308,37 @@ src/overlay000/Ov000_UpdateScriptFades.c:
     complete
     .text start:0x021b2db4 end:0x021b2f64
 
+src/overlay000/gOv000_ScriptNames.c:
+    complete
+    .data start:0x021ba0d0 end:0x021c7318
+
 src/overlay000/Ov000_LoadScriptByName.c:
     complete
     .text start:0x021b2f64 end:0x021b2f98
+    .data start:0x021c7318 end:0x021c7328
 
 src/overlay000/Ov000_FindChapterScript.c:
     complete
     .text start:0x021b2f98 end:0x021b3004
+    .data start:0x021c7328 end:0x021c7364
 
 src/overlay000/Ov000_LoadChapterScript.c:
     complete
     .text start:0x021b3004 end:0x021b3030
 
+src/overlay000/gOv000_DuelistChapters.c:
+    complete
+    .rodata start:0x021b57fc end:0x021b63bc
+
 src/overlay000/Ov000_FindDuelistScript.c:
     complete
     .text start:0x021b3030 end:0x021b30dc
+    .data start:0x021c7364 end:0x021c7380
 
 src/overlay000/Ov000_FindScript.c:
     complete
     .text start:0x021b30dc end:0x021b3130
+    .data start:0x021c7380 end:0x021c739c
 
 src/overlay000/Ov000_LoadScript.c:
     complete
@@ -1262,6 +1359,7 @@ src/overlay000/Ov000_FreeScriptTexts.c:
 src/overlay000/Ov000_LoadScriptTexts.c:
     complete
     .text start:0x021b3230 end:0x021b32f4
+    .data start:0x021c739c end:0x021c73e0
 
 src/overlay000/Ov000_GetScriptText.c:
     complete
@@ -1330,6 +1428,7 @@ src/overlay000/Ov000_FreePath.c:
 src/overlay000/Ov000_FindCurvePoint.c:
     complete
     .text start:0x021b3838 end:0x021b3920
+    .rodata start:0x021b63bc end:0x021b63fc
 
 src/overlay000/Ov000_ReservePathPoints.c:
     complete
@@ -1418,63 +1517,3 @@ src/overlay000/Ov000_BuildRoute.c:
 src/overlay000/Ov000_InitRouteFinder.c:
     complete
     .text start:0x021b5500 end:0x021b55dc
-
-src/overlay000/gOv000_BackButtonAnimations.c:
-    complete
-    .rodata start:0x021b55dc end:0x021b55e4
-
-src/overlay000/gOv000_BackButtonDraws.c:
-    complete
-    .rodata start:0x021b55e4 end:0x021b5600
-
-src/overlay000/gOv000_BackButtonPlaces.c:
-    complete
-    .rodata start:0x021b5600 end:0x021b5610
-
-src/overlay000/gOv000_BackButtonPlacesOnBg0.c:
-    complete
-    .rodata start:0x021b5614 end:0x021b561c
-
-src/overlay000/gOv000_BackButtonSizes.c:
-    complete
-    .rodata start:0x021b561c end:0x021b5628
-
-src/overlay000/gOv000_MenuPicturesOnBg0.c:
-    complete
-    .rodata start:0x021b562c end:0x021b5638
-
-src/overlay000/gOv000_LabelPositionOnBg0.c:
-    complete
-    .rodata start:0x021b5638 end:0x021b5644
-
-src/overlay000/gOv000_MenuPictures.c:
-    complete
-    .rodata start:0x021b5644 end:0x021b5650
-
-src/overlay000/gOv000_LabelPosition.c:
-    complete
-    .rodata start:0x021b5650 end:0x021b565c
-
-src/overlay000/gOv000_ButtonFilesOnBg0.c:
-    complete
-    .rodata start:0x021b565c end:0x021b566c
-
-src/overlay000/gOv000_TextIconFiles.c:
-    complete
-    .rodata start:0x021b566c end:0x021b567c
-
-src/overlay000/gOv000_CursorFiles.c:
-    complete
-    .rodata start:0x021b567c end:0x021b568c
-
-src/overlay000/gOv000_ButtonFiles.c:
-    complete
-    .rodata start:0x021b568c end:0x021b569c
-
-src/overlay000/gOv000_WipeFiles.c:
-    complete
-    .rodata start:0x021b569c end:0x021b56b4
-
-src/overlay000/gOv000_MenuLayouts.c:
-    complete
-    .rodata start:0x021b56b4 end:0x021b572c

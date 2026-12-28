@@ -14,7 +14,7 @@ int Ov002_ResolveMoveSelfToAdjacentZone(Ov002Effect *effect) {
     if (SLOT(effect->player, effect->slot).faceUp == 0) {
         return 0;
     }
-    if (effect->unk7 != 0) {
+    if (effect->choiceCount != 0) {
         zone = (effect->targets[0] >> 8) & 0xff;
         if (Ov002_IsZoneFreeIncludingBattle(effect->player, zone) != 0) {
             Ov002_QueueCommand((u16)((effect->player ? DUEL_CMD_PLAYER_BIT : 0) |

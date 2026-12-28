@@ -3,13 +3,16 @@
 #include "game/ov002_core.h"
 #include "game/ov002_areas.h"
 
-/* The shared Ov002Duel type compiles to other registers here, so the duel is read as bytes. */
-typedef struct { unsigned id : 13, player : 1, rest : 8, index : 8, tail : 2; } CardWord;
-typedef struct { CardWord card; char rest[16]; } DuelSlot;
-#define COPY(word) ((word).index * 2 + (word).player)
+#include "game/ov002_card_word.h"
+
+/* Use byte labels here to keep the original order of the player and slot loads. */
+typedef struct { Ov002CardWord card; char rest[16]; } AttackSlot;
 extern char gOv002_Duel[], gOv002_DuelInfo[], data_ov002_022d016c[];
 #define LOCAL_PLAYER (*(int *)(gOv002_DuelInfo + 4))
-#define MESSAGE (*(int *)(data_ov002_022d016c + 0xd80))
+#define ACTION_BLOCK_REASON (*(int *)(data_ov002_022d016c + 0xd80))
+#define PLAYER_OFFSET(p) (((p) & 1) * 0x868)
+#define SLOT_OFFSET(s) ((s) * (int)sizeof(AttackSlot))
+#define COPY(word) ((word).index * 2 + (word).player)
 
 /* Cards this file checks that no shared list it includes names. */
 enum { BURST_STREAM_OF_DESTRUCTION = 0x175b, UNION_ATTACK = 0x1890 };
@@ -17,12 +20,13 @@ enum { BURST_STREAM_OF_DESTRUCTION = 0x175b, UNION_ATTACK = 0x1890 };
 /* Shown as the reason the card cannot attack. */
 enum { MESSAGE_ATTACK_PROHIBITED = 0x10, MESSAGE_CANNOT_ATTACK = 0x13 };
 
-extern char gOv002_HandCounts[], gOv002_Duel_DeckCount[], gOv002_Duel_SlotCounter[], gOv002_Duel_SlotFlags[];
+extern char gOv002_HandCounts[], gOv002_Duel_DeckCount[], gOv002_Duel_SlotCounter[],
+        gOv002_Duel_SlotFlags[];
 extern char gOv002_Duel_FieldZoneCounter[];      /* the counter of the first player's field spell zone */
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_IsSlotProhibited(int player, int slot);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *ctx);
+extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
 extern int Ov002_GetSpellImmunityMask(int player, int slot);
 extern int Ov002_GetTrapImmunityMask(int player, int slot);
 extern int Ov002_CountEffectiveSlotLinksById(int player, int slot, int sourceId);
@@ -43,7 +47,6 @@ extern int Ov002_SlotHasCurrentTurnEffect(int player, int slot, int effectId);
 extern int Ov002_CountFaceUpMonstersOfTypeExcept(int player, int type, int exceptSlot);
 extern int Ov002_CountTributableMonstersExcept(int player, int excludeKey);
 
-#define PLAYER_OFFSET(p) (((p) & 1) * 0x868)
 #define SLOT_FLAGS (*(u32 *)(flags + slotOffset))
 #define ANY_OF_BITS_16_TO_18 \
     (((SLOT_FLAGS >> 16) & 1) || ((SLOT_FLAGS >> 17) & 1) || ((SLOT_FLAGS >> 18) & 1))
@@ -58,19 +61,20 @@ int Ov002_PassesAttackRestrictions(int player, int slot, int declaring) {
     Ov002CardStats stats;
 
     id = Ov002_GetSlotCardId(player, slot);
-    slotOffset = slot * 20; row = (player & 1) * 0x868;
+    slotOffset = SLOT_OFFSET(slot);
+    row = PLAYER_OFFSET(player);
     flags = gOv002_Duel_SlotFlags + row;
     effectsOn = !((SLOT_FLAGS >> 6) & 1);
     if ((SLOT_FLAGS >> 24) & 1) FAIL;
     if (Ov002_IsSlotProhibited(player, slot)) {
-        if (player == LOCAL_PLAYER) MESSAGE = MESSAGE_ATTACK_PROHIBITED;
+        if (player == LOCAL_PLAYER) ACTION_BLOCK_REASON = MESSAGE_ATTACK_PROHIBITED;
         return 0;
     }
     if (Ov002_CountActiveCardsOf(player, ULTIMATE_TYRANNO, -1)) {
         if (id != ULTIMATE_TYRANNO || *(int *)(gOv002_Duel_SlotCounter + row + slotOffset) == 0) {
             int i;
             char *p = gOv002_Duel + row;
-            for (i = 0; i <= LAST_MONSTER_SLOT; i++, p += sizeof(DuelSlot)) {
+            for (i = 0; i <= LAST_MONSTER_SLOT; i++, p += sizeof(AttackSlot)) {
                 if (i != slot && Ov002_GetSlotCardId(player, i) == ULTIMATE_TYRANNO &&
                         *(int *)(p + 0x3c) != 0) FAIL;
             }
@@ -78,7 +82,7 @@ int Ov002_PassesAttackRestrictions(int player, int slot, int declaring) {
     }
     Ov002_ComputeCardStats(player, slot, &stats);
     type = stats.kind;
-    level = stats.unk10;
+    level = stats.level;
     attack = stats.attack;
     spellImmunity = Ov002_GetSpellImmunityMask(player, slot);
     trapImmunity = Ov002_GetTrapImmunityMask(player, slot);
@@ -90,22 +94,26 @@ int Ov002_PassesAttackRestrictions(int player, int slot, int declaring) {
     if (Ov002_CountEffectiveSlotLinksById(player, slot, NIGHTMARE_WHEEL)) FAIL;
     otherTrapImmune = trapImmunity & 2;
     if (otherTrapImmune <= 0 &&
-            Ov002_CountEnabledSpellTrapsCounterAtLeast(1 - player, WALL_OF_REVEALING_LIGHT, attack)) FAIL;
+            Ov002_CountEnabledSpellTrapsCounterAtLeast(1 - player, WALL_OF_REVEALING_LIGHT,
+                    attack)) FAIL;
     ownSpellImmune = spellImmunity & 1;
-    if (ownSpellImmune <= 0 && Ov002_CountSpellTrapsBelowCounterLimit(player, NIGHTMARE_S_STEELCAGE)) FAIL;
+    if (ownSpellImmune <= 0 && Ov002_CountSpellTrapsBelowCounterLimit(player,
+            NIGHTMARE_S_STEELCAGE)) FAIL;
     otherSpellImmune = spellImmunity & 2;
-    if (otherSpellImmune <= 0 && Ov002_CountSpellTrapsBelowCounterLimit(1 - player, NIGHTMARE_S_STEELCAGE)) FAIL;
-    if (Ov002_CountActiveCardsExceptSides(0x14a1, player, spellImmunity) && ANY_OF_BITS_16_TO_18) FAIL;
-    if (level >= 4 && Ov002_CountActiveCardsExceptSides(0x140e, player, trapImmunity)) FAIL;
+    if (otherSpellImmune <= 0 && Ov002_CountSpellTrapsBelowCounterLimit(1 - player,
+            NIGHTMARE_S_STEELCAGE)) FAIL;
+    if (Ov002_CountActiveCardsExceptSides(0x14a1, player, spellImmunity) &&
+            ANY_OF_BITS_16_TO_18) FAIL;
+    if (level >= 4 && Ov002_CountActiveCardsExceptSides(GRAVITY_BIND, player, trapImmunity)) FAIL;
     if (Ov002_CountActiveCards(THE_DARK_DOOR)) {
         int copy = Ov002_GetSlotEffectValue(player, PLAYER_EFFECTS, THE_DARK_DOOR);
         if (copy >= 0 &&
-                copy != COPY(((DuelSlot *)(gOv002_Duel + row + 0x30 + slotOffset))->card)) FAIL;
+                copy != COPY(((AttackSlot *)(gOv002_Duel + row + 0x30 + slotOffset))->card)) FAIL;
     }
     if (Ov002_CountEnabledSlotLinksById(player, slot, 0x1280)) FAIL;
     if (Ov002_CountEnabledSlotLinksById(player, slot, INVITATION_TO_A_DARK_SLEEP)) FAIL;
     if (Ov002_CountEnabledSlotLinksById(player, slot, THE_UNHAPPY_GIRL)) FAIL;
-    if (Ov002_CountActiveCards(0x1284) - (id == 0x1284) > 0) FAIL;
+    if (Ov002_CountActiveCards(THOUSAND_EYES_RESTRICT) - (id == THOUSAND_EYES_RESTRICT) > 0) FAIL;
     opponent = 1 - player;
     if (Ov002_CountActiveCardsOf(opponent, 0x1865, -1) && ANY_OF_BITS_16_TO_18) FAIL;
     if (Ov002_SlotHasEffect(player, slot, LEVEL_MODULATION)) FAIL;
@@ -122,8 +130,8 @@ int Ov002_PassesAttackRestrictions(int player, int slot, int declaring) {
     if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, DIFFUSION_WAVE_MOTION) &&
             !Ov002_SlotHasEffect(player, slot, DIFFUSION_WAVE_MOTION)) FAIL;
     if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, FEATHER_SHOT)) {
-        DuelSlot *slots = (DuelSlot *)(gOv002_Duel + row + 0x30);
-        if (COPY(((DuelSlot *)((char *)slots + slotOffset))->card) !=
+        AttackSlot *slots = (AttackSlot *)(gOv002_Duel + row + 0x30);
+        if (COPY(((AttackSlot *)((char *)slots + slotOffset))->card) !=
                 Ov002_GetSlotEffectValue(player, PLAYER_EFFECTS, FEATHER_SHOT)) FAIL;
     }
     if (Ov002_SlotHasEffectKind(player, PLAYER_EFFECTS, 0x1a02, 2)) FAIL;
@@ -133,10 +141,14 @@ int Ov002_PassesAttackRestrictions(int player, int slot, int declaring) {
     case BLUE_EYES_WHITE_DRAGON_0FA7:
         if (!Ov002_SlotHasEffect(player, slot, BURST_STREAM_OF_DESTRUCTION) &&
                 Ov002_SlotHasEffect(player, PLAYER_EFFECTS, BURST_STREAM_OF_DESTRUCTION)) FAIL;
-        if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, 0x15e0) == 0) break;
+        if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, 0x15e0) == 0) {
+            break;
+        }
         FAIL;
     case RED_EYES_B_DRAGON:
-        if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, INFERNO_FIRE_BLAST) == 0) break;
+        if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, INFERNO_FIRE_BLAST) == 0) {
+            break;
+        }
         FAIL;
     case MANGA_RYU_RAN:
     case TOON_MERMAID:
@@ -151,18 +163,22 @@ int Ov002_PassesAttackRestrictions(int player, int slot, int declaring) {
     case 0x1622:
         if (effectsOn) {
             if (Ov002_CountFieldCardsIncludingBattle(player) > 1) FAIL;
-            if (*(int *)(gOv002_HandCounts + row) == 0) break;
+            if (*(int *)(gOv002_HandCounts + row) == 0) {
+                break;
+            }
             FAIL;
         }
         break;
     case METAL_REFLECT_SLIME:
     case METAL_FIEND_TOKEN:
-        if (id == ((DuelSlot *)(gOv002_Duel + row + 0x30 + slotOffset))->card.id) FAIL;
+        if (id == ((AttackSlot *)(gOv002_Duel + row + 0x30 + slotOffset))->card.id) FAIL;
         break;
     case CHAOS_SORCERER:
     case BLACK_LUSTER_SOLDIER_ENVOY_OF_THE_BEGINNING:
     case 0x19c8:
-        if (Ov002_SlotHasEffect(player, slot, TIME_WIZARD) == 0) break;
+        if (Ov002_SlotHasEffect(player, slot, TIME_WIZARD) == 0) {
+            break;
+        }
         FAIL;
     case 0x161b:
         if (effectsOn && ANY_OF_BITS_16_TO_18) FAIL;
@@ -172,26 +188,31 @@ int Ov002_PassesAttackRestrictions(int player, int slot, int declaring) {
         if (effectsOn && (((SLOT_FLAGS >> 16) & 1) || ((SLOT_FLAGS >> 18) & 1))) FAIL;
         break;
     }
-    if (!Ov002_HasDirectAttackBlocker(opponent) && !Ov002_PassesDirectAttackRestrictions(player, slot)) FAIL;
+    if (!Ov002_HasDirectAttackBlocker(opponent) && !Ov002_PassesDirectAttackRestrictions(player,
+            slot)) FAIL;
     if (declaring) {
         if (otherSpellImmune <= 0 &&
                 Ov002_CountSpellTrapsBelowCounterLimit(opponent, SWORDS_OF_REVEALING_LIGHT)) FAIL;
         if (type != 7 && Ov002_CountEffectiveSlotLinksById(player, slot, PARALYZING_POTION)) FAIL;
-        if (attack >= 1500 && Ov002_CountActiveCardsExceptSides(MESSENGER_OF_PEACE, player, spellImmunity)) FAIL;
-        if (type == 10 && otherSpellImmune <= 0 && Ov002_CountActiveCardsOf(opponent, INSECT_BARRIER, -1)) FAIL;
+        if (attack >= 1500 && Ov002_CountActiveCardsExceptSides(MESSENGER_OF_PEACE, player,
+                spellImmunity)) FAIL;
+        if (type == 10 && otherSpellImmune <= 0 && Ov002_CountActiveCardsOf(opponent,
+                INSECT_BARRIER, -1)) FAIL;
         if (Ov002_SlotHasEffect(player, slot, 0x12d1)) FAIL;
-        if (Ov002_CountActiveCardsExceptSides(0x14d1, player, spellImmunity) && ANY_OF_BITS_16_TO_18) {
+        if (Ov002_CountActiveCardsExceptSides(ARRAY_OF_REVEALING_LIGHT, player, spellImmunity) &&
+                ANY_OF_BITS_16_TO_18) {
             if (type == *(int *)(gOv002_Duel_FieldZoneCounter + row)) FAIL;
-            if (type == *(int *)(gOv002_Duel_FieldZoneCounter + (opponent & 1) * 0x868)) FAIL;
+            if (type == *(int *)(gOv002_Duel_FieldZoneCounter + PLAYER_OFFSET(opponent))) FAIL;
         }
         if ((trapImmunity & 1) <= 0 &&
                 Ov002_CountEnabledCardsWithCounter(player, THE_REGULATION_OF_TRIBE, type)) FAIL;
         if (otherTrapImmune <= 0 &&
                 Ov002_CountEnabledCardsWithCounter(opponent, THE_REGULATION_OF_TRIBE, type)) FAIL;
-        if (otherTrapImmune <= 0 && Ov002_CountActiveCardsOf(opponent, 0x1a19, -1)) {
+        if (otherTrapImmune <= 0 && Ov002_CountActiveCardsOf(opponent, ELEMENTAL_ABSORBER, -1)) {
             int i;
             for (i = 1; i <= 6; i++) {
-                if ((stats.flags & (1 << i)) && Ov002_CountEnabledCardsWithCounter(opponent, 0x1a19, i)) FAIL;
+                if ((stats.flags & (1 << i)) && Ov002_CountEnabledCardsWithCounter(opponent,
+                        ELEMENTAL_ABSORBER, i)) FAIL;
             }
         }
         if (attack >= 1900 && Ov002_CountActiveCards(0x1523)) FAIL;
@@ -200,11 +221,17 @@ int Ov002_PassesAttackRestrictions(int player, int slot, int declaring) {
         if (Ov002_SlotHasCurrentTurnEffect(player, PLAYER_EFFECTS, 0x172d)) FAIL;
         switch (id) {
         case 0x1441:
-            if (effectsOn == 0) break;
+            if (effectsOn == 0) {
+                break;
+            }
             FAIL;
         case 0x14db:
-            if (!effectsOn) break;
-            if (Ov002_CountFaceUpMonstersOfTypeExcept(player, 1, slot) != 0) break;
+            if (!effectsOn) {
+                break;
+            }
+            if (Ov002_CountFaceUpMonstersOfTypeExcept(player, 1, slot) != 0) {
+                break;
+            }
             FAIL;
         case 0x1813:
         case 0x1815:
@@ -232,7 +259,8 @@ int Ov002_PassesAttackRestrictions(int player, int slot, int declaring) {
             case PANTHER_WARRIOR:
             case INSECT_QUEEN:
                 if (!Ov002_CountTributableMonstersExcept(player,
-                        (unsigned short)((unsigned char)player | ((unsigned char)slot << 8)))) return 0;
+                        (unsigned short)((unsigned char)player |
+                                ((unsigned char)slot << 8)))) return 0;
                 break;
             }
         }
@@ -248,6 +276,6 @@ int Ov002_PassesAttackRestrictions(int player, int slot, int declaring) {
     }
     return 1;
 cannot_attack:
-    if (player == LOCAL_PLAYER) MESSAGE = MESSAGE_CANNOT_ATTACK;
+    if (player == LOCAL_PLAYER) ACTION_BLOCK_REASON = MESSAGE_CANNOT_ATTACK;
     return 0;
 }

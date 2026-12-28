@@ -221,3 +221,67 @@ src/jpn/overlay011/bss/data_ov011_bss_021d4138.s:
 src/jpn/overlay011/bss/data_ov011_bss_021d4720.s:
     complete
     .bss start:0x021d4720 end:0x021d4740
+
+src/jpn/overlay011/gOv011_ButtonLooks.c:
+    complete
+    .rodata start:0x021d2ec4 end:0x021d2ed8
+
+src/jpn/overlay011/gOv011_AreaWidths.c:
+    complete
+    .rodata start:0x021d2ed8 end:0x021d2ee4
+
+src/jpn/overlay011/ov011_map_tables.c:
+    complete
+    .rodata start:0x021d2ee4 end:0x021d2f44
+
+src/jpn/overlay011/gOv011_PlacePictures.c:
+    complete
+    .rodata start:0x021d2f70 end:0x021d3008
+
+src/jpn/overlay011/gOv011_MapFiles.c:
+    complete
+    .rodata start:0x021d3008 end:0x021d3048
+
+src/jpn/overlay011/gOv011_NorthFiles.c:
+    complete
+    .rodata start:0x021d3088 end:0x021d3098
+
+src/jpn/overlay011/gOv011_SpotPictures.c:
+    complete
+    .rodata start:0x021d3098 end:0x021d30e8
+
+src/jpn/overlay011/gOv011_AreaDistances.c:
+    complete
+    .rodata start:0x021d30e8 end:0x021d314c
+
+src/jpn/overlay011/gOv011_PlaceX.c:
+    complete
+    .rodata start:0x021d3284 end:0x021d32a4
+
+src/jpn/overlay011/gOv011_PlaceColours.c:
+    complete
+    .rodata start:0x021d32a4 end:0x021d32cc
+
+src/jpn/overlay011/gOv011_FirstPlaces.c:
+    complete
+    .rodata start:0x021d34d8 end:0x021d34e0
+
+src/jpn/overlay011/data/ov011_islandPaths.c:
+    complete
+    .data start:0x021d3580 end:0x021d37c8
+
+src/jpn/overlay011/ov011_paths.c:
+    complete
+    .data start:0x021d37c8 end:0x021d3808
+
+src/jpn/overlay011/ov011_area_paths.c:
+    complete
+    .data start:0x021d3808 end:0x021d3900
+
+src/jpn/overlay011/data/ov011_mapPaths.c:
+    complete
+    .data start:0x021d3900 end:0x021d3eec
+
+src/jpn/overlay011/gOv011_PathFaceIcon.c:
+    complete
+    .data start:0x021d3eec end:0x021d3f20

@@ -1,7 +1,5 @@
-/* MBi_SetScanParamAt6: write u16 to gMbScanParam+0x6. */
+#include "../game/download_play.h"
 
-extern char gMbScanParam[];
-
-void MBi_SetScanParamAt6(unsigned int v) {
-    *(unsigned short *)(gMbScanParam + 0x6) = (unsigned short)v;
+void MBi_SetScanParamAt6(unsigned int time) {
+    gMbScanParam.time = (unsigned short)time;
 }

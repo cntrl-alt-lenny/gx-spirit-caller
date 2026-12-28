@@ -1,5 +1,5 @@
 #include "game/ov002_command.h"
-#include "game/ov002_screen.h"
+#include "game/ov002_prompt.h"
 #include "game/ov002_turn.h"
 #include "game/card_ids.h"
 
@@ -12,14 +12,13 @@ extern void Ov002_AppendSlotEffect(
         int player, int slot, int kindAndParameter, int pair, int value);
 extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
 extern void Ov002_RemoveCardAt(int player, int kind, int extra);
-extern void Ov002_PlaceCardAt(int player, int kind, int options, Ov002CardWord *card);
+extern void Ov002_PlaceCardAt(int player, int area, int value, Ov002CardWord *card);
 extern void Ov002_AddToActiveCardCounters(int player, int cardId, int amount);
 extern void Ov002_SetActiveCardFlag5(int player, int cardId);
 extern void *Ov002_GetCardWord(int player, int area, int index);
 extern int Ov002_GetBattlePositionAt(int player, int area, int index);
 extern int Ov002_IsCardVisible(int player, int area, int index);
 extern void Ov002_SetPlayerFlag(int player, int bit, int enabled);
-extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
 
 /* Moves the card at the source location to the destination and has the screen show the move; a
  * move to the removed cards is not animated. COMMAND.c holds flags. An index that takes area + index past the Field slot selects a saved
@@ -34,7 +33,7 @@ void Ov002_CommandMoveCardFromSlot(void) {
     int flags;
     Ov002CardWord *card;
     int area;
-    int unk15;
+    int moveMarks;                  /* command bits 4 and 5 copied to card->unk15 */
     Ov002CardLocation from, to;
 
     src = COMMAND.source;
@@ -46,7 +45,7 @@ void Ov002_CommandMoveCardFromSlot(void) {
     targetArea = dst.area;
     targetIndex = dst.index;
     flags = COMMAND.c;
-    unk15 = (((flags & 0x20) ? 1 : 0) << 1) | ((flags & 0x10) ? 1 : 0);
+    moveMarks = (((flags & 0x20) ? 1 : 0) << 1) | ((flags & 0x10) ? 1 : 0);
     if (area + index <= FIELD_SLOT) {
         area += index;
         index = 0;
@@ -58,7 +57,7 @@ void Ov002_CommandMoveCardFromSlot(void) {
         card->destroyed = 0;
         card->battleDestructionMark = 0;
         card->fromEarlierTurn = 0;
-        card->unk15 = unk15;
+        card->unk15 = moveMarks;
         if (targetArea == GRAVE && !Card_IsToken(card->id)) {
             if (area < MONSTER_SLOTS && !(flags & 8) && Card_IsMonster(card->id)) {
                 if (player == targetPlayer) {

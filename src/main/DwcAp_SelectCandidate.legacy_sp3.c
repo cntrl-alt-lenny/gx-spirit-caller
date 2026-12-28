@@ -1,22 +1,24 @@
 #include "game/dwc_session.h"
+#include "game/library_objects.h"
 
-extern void DwcAp_RecordError(int a0);
+extern void DwcAp_RecordError(int error);
 extern int WCM_EndSearchAsync(void);
 
-int DwcAp_SelectCandidate(DwcApWork *g, int r) {
+/* Only step 6 can select a network below signal level 20. */
+int DwcAp_SelectCandidate(DwcApWork *work, int state) {
     unsigned int i;
     unsigned int count;
 
-    if (r == 0x11) {
-        return r;
+    if (state == 0x11) {
+        return state;
     }
-    count = g->foundCount;
+    count = work->foundCount;
     for (i = 0; i < count; i = (unsigned char)(i + 1)) {
-        if (g->foundState[i].result == 0) {
+        if (work->foundState[i].result == 0) {
             break;
         }
     }
-    if (r == 6) {
+    if (state == 6) {
         if (count == i) {
             if (i == 0) {
                 DwcAp_RecordError(5);
@@ -27,19 +29,19 @@ int DwcAp_SelectCandidate(DwcApWork *g, int r) {
         }
     } else {
         if (count == 0) {
-            return r;
+            return state;
         }
         if (count == i) {
-            return r;
+            return state;
         }
-        if (g->foundState[i].level < 0x14) {
-            return r;
+        if (work->foundState[i].level < 20) {
+            return state;
         }
     }
-    g->joinIndex = i;
-    if (WCM_EndSearchAsync() != 1) {
-        g->unkd0e = r;
-        r = 7;
+    work->joinIndex = i;
+    if (WCM_EndSearchAsync() != WCM_RESULT_FAILED) {
+        work->unkd0e = state;
+        state = 7;
     }
-    return r;
+    return state;
 }

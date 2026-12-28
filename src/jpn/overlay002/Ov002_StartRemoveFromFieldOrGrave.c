@@ -3,7 +3,7 @@
 struct Ov002Self;
 
 extern int Ov002_StartMarkOncePerTurn(Ov002Effect *effect, Ov002Effect *unusedPrevious);
-extern int Ov002_CanRemoveFromGrave(int arg0, int arg1);
+extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
 extern void Ov002_QueueShowCardEffect(int player, int cardId);
 extern int Ov002_CountMonsters(int player);
 extern int Ov002_IsOwnOccupiedMonsterSlot(struct Ov002Self *self, int player, int idx);

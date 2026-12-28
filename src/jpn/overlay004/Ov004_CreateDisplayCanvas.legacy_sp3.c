@@ -1,8 +1,10 @@
 #include "ov004_wifi.h"
 #include <nitro/g2.h>
 
-/* The heights in gOv004_CanvasSizes: the original names this address itself. */
-extern const u16 gOv004_CanvasHeights[][2];
+const CanvasSize gOv004_CanvasSizes[] = {
+    { 32, 24 },
+    { 32, 12 },
+};
 
 extern void NNS_G2dMapScrToCharText(u16 *base, int width, int height, int x, int y, int mapWidth,
                                     int idx, int pal);
@@ -20,7 +22,7 @@ static inline void SetTextLayout(TextLayout *text, TileSurface *canvas, Font *fo
 /* Makes the canvas of a display's BG0, empty and in palette 15. */
 UiCanvas *Ov004_CreateDisplayCanvas(int display, int font) {
     UiCanvas *canvas = &gOv004_Text->canvases[display];
-    int height = gOv004_CanvasHeights[display][0];
+    int height = gOv004_CanvasSizes[display].height;
     int width = gOv004_CanvasSizes[display].width;
 
     canvas->chars = Ov004_AllocMemory(width * height * TILE_SIZE, 0x20);

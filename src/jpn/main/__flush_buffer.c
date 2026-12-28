@@ -2,25 +2,25 @@
 extern void __convert_from_newlines(char *buffer, int *length);
 extern void __prep_buffer(volatile StandardFile *p);
 
-int __flush_buffer(StandardFile *p, unsigned int *out) {
-    int n = p->position - p->buffer;
+int __flush_buffer(StandardFile *stream, unsigned int *out) {
+    int buffered = stream->position - stream->buffer;
 
-    if (n != 0) {
+    if (buffered != 0) {
         int result;
 
-        p->count = n;
-        if (p->binary == 0) {
-            __convert_from_newlines(p->buffer, &p->count);
+        stream->count = buffered;
+        if (stream->binary == 0) {
+            __convert_from_newlines(stream->buffer, &stream->count);
         }
-        result = p->writeBuffer(p->handle, p->buffer, &p->writeCount, p->unk48);
+        result = stream->writeBuffer(stream->handle, stream->buffer, &stream->writeCount, stream->unk48);
         if (out != 0) {
-            *out = p->count;
+            *out = stream->count;
         }
         if (result != 0) {
             return result;
         }
-        p->offset += p->count;
+        stream->offset += stream->count;
     }
-    __prep_buffer(p);
+    __prep_buffer(stream);
     return 0;
 }

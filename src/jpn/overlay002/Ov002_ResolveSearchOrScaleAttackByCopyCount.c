@@ -4,9 +4,9 @@ extern int Ov002_CountCopyEffects(int copy, int effectId);
 extern int Ov002_FindInDeckById(int player, int id);
 extern int Ov002_CountMonsters(int player);
 extern int Ov002_GetSlotAttack(int player, int slot);
-extern int Ov002_TryAddSlotEffect(Ov002Effect *self, int player, int slot, u16 keyOrSource,
-        u16 kind, u16 value);
-extern void Ov002_QueueAddSlotEffectForCopy(int copy, int effect, int kind, u16 value);
+extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
+        u16 kindAndParameter, u16 value);
+extern void Ov002_QueueAddSlotEffectForCopy(int copy, int effect, int kindAndParameter, u16 value);
 extern int Ov002_ReturnGraveCardToHandOrExtra(Ov002Effect *effect, u32 player, Ov002CardWord *card);
 extern int Ov002_AddDeckCardToHand(int player, void *card);
 extern int Ov002_ReturnSlotToDeck(Ov002Effect *effect, int player, int slot);

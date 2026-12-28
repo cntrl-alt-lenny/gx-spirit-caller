@@ -2,7 +2,7 @@
 #include "game/standard_file.h"
 
 extern void __prep_buffer(volatile StandardFile *p);
-extern int __flush_buffer(StandardFile *p, unsigned int *out);
+extern int __flush_buffer(StandardFile *stream, unsigned int *out);
 extern void *__memrchr(void *data, int value, int length);
 extern unsigned int _u32_div_f(unsigned int a, unsigned int b);
 

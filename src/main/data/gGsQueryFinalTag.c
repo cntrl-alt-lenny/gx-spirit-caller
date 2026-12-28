@@ -1,3 +1,5 @@
+#include "game/network_text.h"
+
 /* gGsQueryFinalTag (8 bytes, 4-aligned): GameSpy-style key/value protocol
  * token.
  * "\\final\\" (7 chars + NUL).

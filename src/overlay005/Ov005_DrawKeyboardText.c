@@ -9,14 +9,13 @@ static inline int isName(Keyboard *keyboard) {
     return result;
 }
 
-/* At the top of the lower screen; the question is on the upper one. Spaces at the start need extra room, because the function
- * that draws a text leaves them out. */
+/* Text_Draw skips leading spaces. Reserve their width for all keyboards in non-Japanese languages. */
 void Ov005_DrawKeyboardText(Keyboard *keyboard) {
-    int tiles = (int)G2S_GetBG2CharPtr();
+    char *tiles = (char *)G2S_GetBG2CharPtr() + 2 * TILE_SIZE;
     u16 x = isName(keyboard) ? LETTER_WIDTH : 0;
     int i;
 
-    MIi_CpuClearFast(0, (void *)(tiles + 2 * TILE_SIZE), 38 * TILE_SIZE);
+    MIi_CpuClearFast(0, tiles, 38 * TILE_SIZE);
     Text_InitArea(&gTextState, 19, 2);
     if (gSave.language != LANGUAGE_JAPANESE) {
         for (i = 0; i < (isName(keyboard) ? 10 : 12) * 2; i++) {
@@ -26,5 +25,5 @@ void Ov005_DrawKeyboardText(Keyboard *keyboard) {
             x += SPACE_WIDTH;
         }
     }
-    Text_Draw(&gTextState, keyboard->text, (char *)(tiles + 2 * TILE_SIZE), x + 1, 4, 12);
+    Text_Draw(&gTextState, keyboard->text, tiles, x + 1, 4, 12);
 }

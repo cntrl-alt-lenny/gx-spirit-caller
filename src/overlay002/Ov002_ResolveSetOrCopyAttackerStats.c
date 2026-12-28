@@ -4,11 +4,12 @@
 
 extern int gOv002_Battle[];
 extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
-extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *ctx);
+extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *stats);
 extern int Ov002_CanTurnMonsterFaceDown(int player);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
+extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effectKey,
+        int kindAndParameter,
         unsigned short value);
-extern void Ov002_TrySetFaceDownDefence(Ov002Effect *effect, int player, int idx);
+extern void Ov002_TrySetFaceDownDefence(Ov002Effect *effect, int player, int slot);
 int Ov002_ResolveSetOrCopyAttackerStats(Ov002Effect *effect) {
  int out[11];
  int side, idx, value;

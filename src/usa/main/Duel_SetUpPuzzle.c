@@ -11,6 +11,6 @@ void Duel_SetUpPuzzle(int puzzle, int level) {
     gSharedState.controls[1] = 1;
     gSharedState.duelType = 3;
     gSharedState.puzzle = puzzle;
-    gSharedState.unkb84 = 48;
+    gSharedState.fieldBackground = 48;
     gSharedState.opponentLevel = level;
 }

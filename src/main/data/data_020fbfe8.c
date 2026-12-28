@@ -1,3 +1,5 @@
-/* 4-byte scalar in .data. */
+#include "game/script_commands.h"
+#include "game/script_jumps.h"
 
-int data_020fbfe8 = 0xf5210000;
+/* SET falls through into data_020fbfec at the next word. */
+u32 data_020fbfe8[] = { SC_SET(SCRIPT_SHARED_VALUES + 1, 0) };

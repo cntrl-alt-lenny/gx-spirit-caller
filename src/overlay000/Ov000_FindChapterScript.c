@@ -5,11 +5,12 @@
 #include "game/ov000_story.h"
 
 int Ov000_FindChapterScript(char *path, int number) {
-    OS_SPrintf(path, gOv000_ChapterScriptFormat, (number & 0xff0000) >> 16,
+    /* The paths are padded to whole words. */
+    OS_SPrintf(path, "/BSC/CH%02d_%d_%d.bysc\0", (number & 0xff0000) >> 16,
         (number & 0xff00) >> 8, number & 0xff);
     if (File_Exists(path)) {
         return 1;
     }
-    OS_SPrintf(path, gOv000_ScriptFolderFormat, gOv000_NoEventScript);
+    OS_SPrintf(path, "/BSC/%s", "SYSMSG_ACDM_NO_EVENT.bysc\0\0");
     return 0;
 }

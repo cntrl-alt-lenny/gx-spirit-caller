@@ -31,9 +31,10 @@ typedef struct Ov002HandView {
     int player;                 /* 0xa0 */
     int count;
     int first;
-    int unkAC, unkB0;
+    union { int unkAC, arrowHold; };  /* Negative for the previous card. */
+    union { int unkB0, previousHold; };
     int shuffleTicks;
-    int unkB8;
+    union { int unkB8, highlightedArrow; };
     u32 revealed[4];            /* 0xbc, indexed by absolute hand index */
 } Ov002HandView;                /* 0xcc */
 

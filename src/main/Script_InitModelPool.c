@@ -6,20 +6,14 @@
 extern void *Task_PostLocked(int size, int alignment, int group);
 extern void Task_InvokeLocked(void *block);
 
-typedef struct {
-    int count[3];
-} RangeCounts;
-
-extern RangeCounts gScriptModelRangeCounts;       /* polygon IDs in each range, to start with */
-extern ModelTexture gScriptModelTexture;      /* the texture of ScriptModelState */
-ScriptModelPool gScriptModelPool = { 0 };
+ScriptModelPool gScriptModelPool[1] = { { 0 } };
 
 int Script_InitModelPool(int count) {
     RangeCounts counts;
-    ScriptModelPool *pool = &gScriptModelPool;
+    ScriptModelPool *pool = gScriptModelPool;
     ModelTexture *texture;
 
-    counts = gScriptModelRangeCounts;
+    counts = gScriptModelRangeCounts.initial;
     texture = &gScriptModelTexture;
     /* Beyond the pool itself this clears the texture at gScriptModelTexture and the ranges and the counter
      * at gScriptModelRanges, which lie behind it in memory. */
@@ -40,7 +34,7 @@ int Script_InitModelPool(int count) {
 }
 
 int Script_FreeModelPool(void) {
-    ScriptModelPool *pool = &gScriptModelPool;
+    ScriptModelPool *pool = gScriptModelPool;
     int i;
 
     for (i = 0; i < pool->count; i++) {
@@ -56,13 +50,13 @@ int Script_FreeModelPool(void) {
 }
 
 int Script_ResetModelDrawCounter(void) {
-    ((ScriptModelState *)&gScriptModelPool)->drawCounter = 0;
+    ((ScriptModelState *)gScriptModelPool)->drawCounter = 0;
     return 1;
 }
 
 /* A free model of the pool, for a script that starts at commands; null if all are taken. */
 ScriptModel *Script_CreateModel(const void *commands) {
-    ScriptModelPool *pool = &gScriptModelPool;
+    ScriptModelPool *pool = gScriptModelPool;
     ScriptModel *model;
     int i;
 

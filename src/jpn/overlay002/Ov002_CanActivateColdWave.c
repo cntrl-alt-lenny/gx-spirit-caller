@@ -1,15 +1,14 @@
-#include "ov002_core.h"
+#include "../game/ov002_turn.h"
+#include "../game/ov002_effect.h"
 
-extern char gOv002_Duel_PlayerFlags[];
+int Ov002_CanActivateColdWave(Ov002Effect *effect) {
+    int player;
+    u32 flags;
 
-int Ov002_CanActivateColdWave(struct Ov002Self *self)
-{
-    int bit0;
-    int val;
-
-    if (D016C->f_cf8 != 2)
+    if (TURN.phase != MAIN_PHASE_1) {
         return 0;
-    bit0 = self->b0 & 1;
-    val = *(int *)(gOv002_Duel_PlayerFlags + bit0 * 0x868);
-    return (((unsigned)val >> 20) & 1) == 0;
+    }
+    player = effect->player & 1;
+    flags = DUEL.players[player].slots[PLAYER_EFFECTS].flags;
+    return ((flags >> 20) & 1) == 0;
 }

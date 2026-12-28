@@ -15,7 +15,7 @@ int Ov002_FitsUnusedOpponentMonsterZone(Ov002Effect *effect, int player, int slo
     if (Ov002_IsZoneFreeIncludingBattle(player, slot) == 0) {
         return 0;
     }
-    for (i = 0; i < effect->unk7; i++) {
+    for (i = 0; i < effect->choiceCount; i++) {
         if ((u16)((u8)player | ((u8)slot << 8)) == effect->targets[i]) {
             return 0;
         }

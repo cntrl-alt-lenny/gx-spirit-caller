@@ -35,8 +35,8 @@ void Ov002_AiPredictAttack(int player, int source, int target, int mandatory,
     out->removeAttacker = 0;
     out->removeTarget = 0;
     if (!out->direct) {
-        flags = DUEL.players[player & 1].slots[source].flags;
-        faceUp = DUEL.players[player & 1].slots[source].faceUp;
+        flags = SLOT(player, source).flags;
+        faceUp = SLOT(player, source).faceUp;
         if (EFFECT_ACTIVE(faceUp, flags)) {
             if (Ov002_AiPredictRemovalByEffect(player, source, target)) {
                 out->acceptable = 1;
@@ -72,7 +72,7 @@ void Ov002_AiPredictAttack(int player, int source, int target, int mandatory,
     if (out->direct) {
         out->acceptable = 1;
     } else {
-        if (!((DUEL.players[player & 1].slots[source].flags >> 6) & 1)) {
+        if (!((SLOT(player, source).flags >> 6) & 1)) {
             switch (Ov002_GetSlotCardId(player, source)) {
             case D_D_WARRIOR:
                 out->removeTarget = 1;
@@ -123,6 +123,7 @@ void Ov002_AiPredictAttack(int player, int source, int target, int mandatory,
         if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, AMAZONESS_ARCHERS)) {
             forceIfMandatory = 1;
         }
+        /* The simulation also marks losses from effects such as Getsu Fuhma in unk30. */
         out->removeAttacker |= BATTLE.sides[player].destroy | BATTLE.sides[player].unk30;
         out->removeTarget |= BATTLE.sides[1 - player].destroy | BATTLE.sides[1 - player].unk30;
         out->acceptable = out->damageDealt > 0 || out->removeTarget > out->removeAttacker;

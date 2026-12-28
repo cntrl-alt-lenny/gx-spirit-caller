@@ -5,7 +5,6 @@
 enum { GRAVITY_AXE_GRARL = 0x165e };
 enum { TYPE_DRAGON = 1 };
 
-/* The offsets are worked out once and added to the labels of the two members. */
 #define SLOT_FLAGS (*(u32 *)(gOv002_Duel_SlotFlags + row + entry))
 #define SLOT_ACTIVE (*(u16 *)(gOv002_Duel_SlotActive + row + entry))
 
@@ -22,17 +21,16 @@ extern int Ov002_GetSpellImmunityMask(int player, int slot);
 extern int Ov002_GetTrapImmunityMask(int player, int slot);
 extern int Ov002_GetSlotType(int player, int slot);
 
-/* A refusal for the local player, except for an empty slot, also leaves a number in DUEL.unk1d80, here
- * TURN.unkd80. */
+/* For an occupied slot, a refusal also records the reason for the local player. */
 int Ov002_CanChangeBattlePosition(int player, int slot) {
     int spellImmunity, trapImmunity;
     u32 entry = SLOT_OFFSET(slot);
     int row = PLAYER_OFFSET(player);
 
-    if (((Ov002Player *)((char *)&DUEL + row))->slots[slot].card.id == 0) {
+    if (SLOT(player, slot).card.id == 0) {
         return 0;
     }
-    /* SLOT_POSITION_CHANGE_BLOCKED */
+    /* Test SLOT_POSITION_CHANGE_BLOCKED by shifting the flag into bit zero. */
     if ((SLOT_FLAGS >> 21) & 1) {
         if (player == DUEL_INFO.localPlayer) {
             TURN.unkd80 = 3;
@@ -64,10 +62,11 @@ int Ov002_CanChangeBattlePosition(int player, int slot) {
             return 0;
         }
         if (!EFFECT_ACTIVE(SLOT_ACTIVE, SLOT_FLAGS) ||
-                !Ov002_SlotHasEffect(player, slot, GOBLIN_ATTACK_FORCE)) {
+                !Ov002_SlotHasEffect(player, slot, EFFECT_KEY_POSITION_LOCK)) {
             if ((spellImmunity & 2) > 0 ||
                     (!Ov002_CountActiveCardsOf(1 - player, GRAVITY_AXE_GRARL, -1) &&
-                    !Ov002_CountSpellTrapsBelowCounterLimit(1 - player, SWORDS_OF_CONCEALING_LIGHT))) {
+                    !Ov002_CountSpellTrapsBelowCounterLimit(1 - player,
+                            SWORDS_OF_CONCEALING_LIGHT))) {
                 return 1;
             }
         }

@@ -16,7 +16,7 @@ extern int SysWork_CheckSecondShip(void);
 extern u32 *MapPlace_GetBits(void);
 
 #define DUELS_TODAY 0xff0               /* DuelistState.duelsToday in the word at 0x10 */
-#define PACK_AT(base) ((SavedPack *)((base) + 0x156c))
+#define PACK_AT(base) ((SavedPack *)((base) + (u32)&((Save *)0)->packs))
 
 /* Ends the day: the shop, the duelists, the ships, the spirits and the mail change to the next one.
  * The ships are prepared here for the weekday that comes. */
@@ -36,18 +36,18 @@ void SysWork_StartNewDay(void) {
         *(u32 *)(record + 0x10) &= ~DUELS_TODAY;
     }
     switch (SysWork_GetWeekday()) {
-    case 1:
+    case MONDAY:
         PackShop_PlanDelivery();
         break;
-    case 2:
+    case TUESDAY:
         PackShop_TakeDelivery();
         break;
-    case 5:
+    case FRIDAY:
         if (SysWork_IsSecondShipDue(SysWork_GetWeekdayAfter(1))) {
             *MapPlace_GetBits() |= PLACE_BIT_SECOND_SHIP;
         }
         break;
-    case 6:
+    case SATURDAY:
         if (SysWork_CheckSecondShip()) {
             *MapPlace_GetBits() &= ~PLACE_BIT_SECOND_SHIP;
         }
@@ -55,7 +55,7 @@ void SysWork_StartNewDay(void) {
             *MapPlace_GetBits() |= PLACE_BIT_FIRST_SHIP;
         }
         break;
-    case 0:
+    case SUNDAY:
         if (SysWork_CheckFirstShip()) {
             SysWork_ResetShipPoints();
             *MapPlace_GetBits() &= ~PLACE_BIT_FIRST_SHIP;

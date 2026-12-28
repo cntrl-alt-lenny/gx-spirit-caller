@@ -1,12 +1,10 @@
-#include "../game/ov002_effect.h"
+#include "../game/ov002_turn.h"
+#include "../game/ov002_chain.h"
 
-/* Ov002_ResolvePikerusSecondSight: arg-bit-packing. The u8
- * type forces the redundant `and #0xff` on the provably-small value. */
-typedef unsigned short u16;
-extern char data_ov002_022d008c[];
-extern void Ov002_AddPlayerEffect(int player, int f0, int packed, int z);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
+
 int Ov002_ResolvePikerusSecondSight(Ov002Effect *self) {
-    unsigned char t = (*(int *)(data_ov002_022d008c + 0xcec) == self->player) + 2;
-    Ov002_AddPlayerEffect(1 - self->player, self->id, (u16)((t << 4) | 1), 0);
+    unsigned char countdown = (TURN.turnPlayer == self->player) + 2;
+    Ov002_AddPlayerEffect(1 - self->player, self->id, (u16)((countdown << 4) | 1), 0);
     return 0;
 }

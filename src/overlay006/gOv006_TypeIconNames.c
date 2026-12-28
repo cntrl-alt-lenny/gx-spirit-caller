@@ -1,6 +1,6 @@
 #include "game/ov006_tables.h"
 
-extern const char gOv006_IconDragon[], gOv006_IconUndead[], gOv006_IconDevil[],
+extern char gOv006_IconDragon[], gOv006_IconUndead[], gOv006_IconDevil[],
     gOv006_IconFrame[], gOv006_IconKairyu[], gOv006_IconRock[], gOv006_IconMachine[],
     gOv006_IconFish[], gOv006_IconDino[], gOv006_IconInsect[], gOv006_IconBeast[],
     gOv006_IconBeastw[], gOv006_IconPlant[], gOv006_IconAqua[], gOv006_IconWarrior[],

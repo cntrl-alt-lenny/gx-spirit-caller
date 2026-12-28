@@ -1,4 +1,5 @@
 #include "../game/ov008_core.h"
+#include "../game/script_lists.h"
 
 /* Sets the upper screen up for the first pack and starts the script of its background. */
 void Ov008_InitInfo(void) {
@@ -30,6 +31,6 @@ void Ov008_InitInfo(void) {
     GraphicsLoad_Run(&load);
     Task_Invoke(file);
 
-    gOv008_InfoPointer->background = Script_Open(gShopInfoBackgroundScript);
+    gOv008_InfoPointer->background = Script_Open(gShopInfoBackgroundScript.words);
     Script_Start(gOv008_InfoPointer->background);
 }

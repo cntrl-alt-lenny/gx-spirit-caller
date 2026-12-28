@@ -1,7 +1,6 @@
-"""Round 005 tests for tools/check_fake_matches.py: the spellings round 004's
-lint let through, and the object check that catches the class whatever the
-spelling. Each `rules_of` case below was run against round 004's lint and
-fails there (see the round report)."""
+"""Tests for tools/check_fake_matches.py. The round 005 report records the
+refused spellings that passed round 004's lint. Later cases also check
+which declarations and functions the lint should accept."""
 
 from __future__ import annotations
 
@@ -65,6 +64,79 @@ class TestRawDirectiveSpellings(unittest.TestCase):
 
     def test_designated_initialiser_named_like_a_directive_is_clean(self):
         self.assertEqual(rules_of("struct P { int word; } q = { .word = 1 };\n"), set())
+
+
+class TestSectionOverrides(unittest.TestCase):
+    HEADER = '#pragma define_section fileTable ".data" RW\n'
+
+    def test_a_prefixed_macro_is_still_seen(self):
+        self.assertIn("section-override", rules_of(
+            '#define MY__attribute__(x) __attribute__(x)\nMY__attribute__((section(".mine"))) int x;'))
+
+    def test_declspec_alias(self):
+        header = self.HEADER + "#define D __declspec\n"
+        self.assertEqual(rules_of(header + "D(align(4)) int x;"), set())
+        self.assertIn("section-override", rules_of(header + "D(fileTable) int x;"))
+
+    def test_attribute_macro(self):
+        self.assertIn("section-override", rules_of(
+            '#define SEC section(".data")\n__attribute__((SEC)) int x;'))
+        self.assertEqual(rules_of(self.HEADER + "__attribute__((fileTable)) int x;"), set())
+
+    def test_named_section(self):
+        for decl in ("__declspec(fileTable) __declspec(align(16)) int x = 1;",
+                     "__declspec(align(16), fileTable) void f(void) {}",
+                     "__declspec(fileTable align(4)) int x;",
+                     "__declspec(align(4) section \".data\") int x;",
+                     '__attribute__((used, __section__(".data"))) int x;'):
+            with self.subTest(decl=decl):
+                self.assertIn("section-override", rules_of(self.HEADER + decl))
+
+    def test_header_and_macros(self):
+        aliases = cfm.collect_aliases([
+            "#define PLACE __declspec(TABLE)\n#define HERE PLACE\n"
+            "#define TABLE fileTable\n#define ATTR(x) __declspec(x)\n", self.HEADER])
+        for attr in ("__declspec(fileTable)", "__declspec(TABLE)", "HERE", "ATTR(TABLE)"):
+            with self.subTest(attr=attr):
+                self.assertIn("section-override", rules_of(attr + " int x;", aliases))
+        self.assertEqual(rules_of("ATTR(align(16)) int fileTable;", aliases), set())
+
+    def test_other_attributes_and_unused_names(self):
+        self.assertEqual(rules_of(self.HEADER + """
+#define UNUSED __declspec(fileTable)
+/* #pragma define_section other ".data" RW */
+__declspec(other) __declspec(align(fileTable)) int fileTable;
+__attribute__((used, aligned(4))) int y;
+const char *s = "__declspec(fileTable)";
+"""), set())
+
+    def test_macro_in_pragma_and_attribute_list(self):
+        source = ('#define TABLE fileTable\n#pragma define_section TABLE ".data" RW\n'
+                  '#define OPTIONS align(16), fileTable\n#define PLACE(x) __declspec( x )\n')
+        for attr in ("__declspec(fileTable)", "__declspec(OPTIONS)", "PLACE(TABLE)"):
+            with self.subTest(attr=attr):
+                self.assertIn("section-override", rules_of(source + attr + " int x;"))
+
+    def test_section_type(self):
+        for kind in ("data_type", "code_type"):
+            with self.subTest(kind=kind):
+                self.assertIn("section-override", rules_of(f'#pragma section {kind} ".mine"\n'))
+
+    def test_named_block(self):
+        for decl in ("int x = 1;", "static int x[4] = { 1 };", 'extern "C" { int x = 1; }',
+                     "enum { RET = 1 } w = RET;", "#if 0\ntypedef struct { int a; }\n#endif\nconst int w[1] = { 1 };",
+                     "struct S { static int *f(void) { static int w[1] = { 1 }; return w; } };"):
+            with self.subTest(decl=decl):
+                self.assertIn("data-in-pragma-section", rules_of(
+                    self.HEADER + "#pragma section fileTable begin\n" + decl
+                    + "\n#pragma section fileTable end\n"))
+
+    def test_init_functions_and_declarations(self):
+        self.assertEqual(rules_of(
+            '#pragma define_section INIT ".init" abs32 RX\n#pragma section INIT begin\n'
+            'extern int x; typedef int T; void g(void);\n'
+            'struct S { int member; };\n'
+            'static void f(void) { int i = 1; x = i; }\n#pragma section INIT end\n'), set())
 
 
 class TestOtherSpellings(unittest.TestCase):

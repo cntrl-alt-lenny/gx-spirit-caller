@@ -1,6 +1,6 @@
 #include "game/ov006_core.h"
+#include "game/script_lists.h"
 
-extern const u32 gOv006_CardInfoScript[];               /* the script */
 #define FILE_CARD_PICTURE 41                    /* of the files for the scripts */
 
 int Ov006_ShowCardInfo(CardInfo *info, int show) {
@@ -12,7 +12,7 @@ int Ov006_ShowCardInfo(CardInfo *info, int show) {
         REG_BG3CNT = REG_BG3CNT & ~BGCNT_PRIORITY;
         REG_BG3CNT = (REG_BG3CNT & BGCNT_KEEP) | BG_TILES(0) | BG_MAP(15);
         if (info->script == 0) {
-            info->script = Script_Open(gOv006_CardInfoScript);
+            info->script = Script_Open(gOv006_CardInfoScript.words);
             Script_Start(info->script);
             Ov006_SetInfoCard(info, info->card, 1);
         }

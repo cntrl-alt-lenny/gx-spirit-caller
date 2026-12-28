@@ -1,3 +1,15 @@
-/* The table of the buttons: 20 times Button in game/ov009_core.h. Only x and y of the first one,
- * the key "0", are here; some of the others have files of their own. */
-int gOv009_Buttons = 36 | (126 << 16);
+#include "game/ov009_core.h"
+
+/* Keys 0 to 9, before the separately addressed arrows. */
+Button gOv009_Buttons[10] = {
+    {36, 126, 39, 28, 2, 0},
+    {36, 24, 39, 28, 2, 0},
+    {81, 24, 39, 28, 2, 0},
+    {126, 24, 39, 28, 2, 0},
+    {36, 58, 39, 28, 2, 0},
+    {81, 58, 39, 28, 2, 0},
+    {126, 58, 39, 28, 2, 0},
+    {36, 92, 39, 28, 2, 0},
+    {81, 92, 39, 28, 2, 0},
+    {126, 92, 39, 28, 2, 0},
+};

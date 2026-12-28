@@ -5,7 +5,7 @@ extern int Ov002_GetEquippedSlot(int player, int slot);
 extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
 extern int Ov002_CountFreeMonsterZonesUncapped(int self);
 extern int Ov002_IsZoneUsable(int player, int slot);
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CanSpecialSummon(int player);
 
 /* The equipped monster is tributed for a summon from the deck. With no free zone, its own zone
  * must be on the acting side and usable. */

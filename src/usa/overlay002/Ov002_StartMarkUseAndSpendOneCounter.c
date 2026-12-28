@@ -1,24 +1,10 @@
 #include "../game/ov002_effect.h"
 
-/* Orig (48 B, 12 ARM insns):
- *   stmdb sp!, {r4, lr}
- *   mov   r4, r0
- *   bl    Ov002_StartMarkOncePerTurn       ; helper1(self)
- *   ldrh  r0, [r4, #0x2]
- *   mov   r3, r0, lsl #0x1f         ; preserve halfword in r0 for 2nd extract
- *   mov   r1, r0, lsl #0x1a         ; second bitfield extract from halfword
- *   mov   r0, r3, lsr #0x1f         ; r0 = bit0
- *   mov   r1, r1, lsr #0x1b         ; r1 = 5-bit field at bit position 1
- *   bl    Ov002_QueueChangeUncappedCounters       ; helper2(bit0, multi5)
- *   mov   r0, #0x1
- *   pop   {r4, pc}
- */
-
 extern int Ov002_StartMarkOncePerTurn(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 extern void Ov002_QueueChangeUncappedCounters(int bit, int multi, int sentinel);
 
-int Ov002_StartMarkUseAndSpendOneCounter(Ov002Effect *self, Ov002Effect *arg1) {
-    Ov002_StartMarkOncePerTurn(self, arg1);
+int Ov002_StartMarkUseAndSpendOneCounter(Ov002Effect *self, Ov002Effect *previous) {
+    Ov002_StartMarkOncePerTurn(self, previous);
     Ov002_QueueChangeUncappedCounters(self->player, self->slot, ~0);
     return 1;
 }

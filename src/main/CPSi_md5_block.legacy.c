@@ -1,5 +1,6 @@
+#include "game/digest_tables.h"
+
 typedef unsigned int u32;
-extern unsigned char gCpsMd5WordOrder[];
 extern u32 gCpsMd5StepConstants[];
 extern void Cps_CopyMd5BlockBytes(void *dst, const void *src, int size);
 #define ROT(x,n) (((x) << (n)) | ((x) >> (32-(n))))
@@ -7,7 +8,7 @@ extern void Cps_CopyMd5BlockBytes(void *dst, const void *src, int size);
 #define G(b,c,d) ((c) ^ ((d) & ((b) ^ (c))))
 #define H(b,c,d) ((d) ^ ((b) ^ (c)))
 #define I(b,c,d) ((c) ^ ((b) | ~(d)))
-#define STEP(f,a,b,c,d,k,s) a = b + ROT(a + (gCpsMd5StepConstants[k] + (f(b,c,d) + x[gCpsMd5WordOrder[k]])),s)
+#define STEP(f,a,b,c,d,k,s) a = b + ROT(a + (gCpsMd5StepConstants[k] + (f(b,c,d) + x[((unsigned char *)gCpsMd5WordOrder)[k]])),s)
 
 void CPSi_md5_block(u32 *ctx, void *block) {
     u32 a, b, c, d;

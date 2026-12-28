@@ -19,6 +19,7 @@ typedef struct Ov002CardWord {
             u32 index : 8;
             u32 unk30 : 2;
         };
+        struct { u32 : 15, moveMarks : 2, : 15; };
         u32 raw;
     };
 } Ov002CardWord;

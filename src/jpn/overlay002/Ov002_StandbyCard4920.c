@@ -4,7 +4,7 @@
 extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern int Ov002_CountMonsters(int player);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int limit, int self,
+extern int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int minFlipKind, int sourceId,
         int other);
 extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 

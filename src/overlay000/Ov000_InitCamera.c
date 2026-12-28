@@ -1,8 +1,9 @@
+#include "game/angle_tables.h"
+
 #include "game/ov000_story.h"
 
 /* The field of view is entry 215 of the sines and cosines, about 19 degrees; gSinCosTable_From192 is entry
  * 192 of the same table. */
-extern const short gSinCosTable_From192[][2];
 
 void Ov000_InitCamera(int unk140_4, int unk140_9) {
     Camera *camera;

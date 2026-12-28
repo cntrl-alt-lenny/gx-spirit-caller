@@ -7,7 +7,7 @@
 #include "../game/ov012_core.h"
 
 CardFiles gOv012_GameText = {0};
-Room gOv012_Room = {0};
+RoomStorage gOv012_Room = {0};
 
 static inline Vec3 getPathPoint(const CurvePath *path, int time) {
     Vec3 point;
@@ -19,7 +19,7 @@ static inline Vec3 getPathPoint(const CurvePath *path, int time) {
 /* Moves the camera along its path; it looks at the middle. */
 int Ov012_MoveCamera(u16 *timer) {
     Vec3 position;
-    position = getPathPoint(gOv012_Room.cameraPath, FX(1) - *timer);
+    position = getPathPoint(gOv012_Room.room.cameraPath, FX(1) - *timer);
     Vec3 middle = {0, 0, 0};
 
     Ov000_SetCameraView(middle, position);
@@ -30,18 +30,18 @@ int Ov012_MoveCamera(u16 *timer) {
 /* Sets up two cameras. The first one gets a path that goes round the middle eight times and rises
  * by 1 each time. */
 void Ov012_InitCameras(void) {
-    Room *room = &gOv012_Room;
+    Room *room = &gOv012_Room.room;
     CameraPoints points;
     Vec3 point;
     u32 j;
     int i, height;
 
-    Ov000_ChooseCamera(&gOv012_Room.camera);
+    Ov000_ChooseCamera(&gOv012_Room.room.camera);
     Ov000_InitCamera(0, 0);
     Ov000_SetCameraPosition(0, 0, FX(10));
     Ov000_SetCameraTarget(0, 0, 0);
     points = gOv012_CameraPoints;
-    Ov000_CreatePath(&gOv012_Room.cameraPath);
+    Ov000_CreatePath(&gOv012_Room.room.cameraPath);
     for (i = 0, height = 0; i < 8; i++, height += FX(1)) {
         for (j = 0; j < CAMERA_POINTS; j++) {
             point = points.points[j];
@@ -60,7 +60,7 @@ void Ov012_InitCameras(void) {
 
 /* First step: clears the state and sets video memory, both engines and the 3D engine up. */
 int Ov012_InitRoom(void) {
-    Fill32(0, &gOv012_Room, sizeof(Room));
+    Fill32(0, &gOv012_Room.room, sizeof(Room));
     Screen_Reset();
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
@@ -84,7 +84,7 @@ int Ov012_InitRoom(void) {
     REG_SWAP_BUFFERS = 2;
     G3X_SetClearColor(0, 31, 0x7fff, 63, 0);
     REG_VIEWPORT = 0xbfff0000;                  /* 256 x 192 */
-    NNS_FndInitAllocatorForExpHeap(&gOv012_Room.allocator, gMemoryState.heap, 4);
+    NNS_FndInitAllocatorForExpHeap(&gOv012_Room.room.allocator, gMemoryState.heap, 4);
     NNS_GfdInitFrmTexVramManager(2, 1);
     NNS_GfdInitFrmPlttVramManager(0x10000, 1);
 
@@ -106,20 +106,20 @@ int Ov012_InitRoom(void) {
     SpriteList_Create(ENGINE_MAIN);
     SpriteList_Create(ENGINE_SUB);
     NNS_G3dGlbInit();
-    gOv012_Room.shownObject = 255;
-    gOv012_Room.scrollX = 0;
-    gOv012_Room.scrollY = 0;
+    gOv012_Room.room.shownObject = 255;
+    gOv012_Room.room.scrollX = 0;
+    gOv012_Room.room.scrollY = 0;
     return 1;
 }
 
 /* The outline that blinks around the object that was just chosen; counts its frames. */
 void Ov012_DrawOutline(void) {
-    Room *room = &gOv012_Room;
+    Room *room = &gOv012_Room.room;
     OutlinePositions positions = gOv012_OutlinePositions;
     /* These six bytes are inside gOv012_ButtonSizes, but the original counts from here. */
     OutlineAnimations outlines = *(OutlineAnimations *)((char *)gOv012_ButtonAnimations + 0x24);
     int position[2];
-    int object = gOv012_Room.object;
+    int object = gOv012_Room.room.object;
     int index = object - 1;
 
     if (object == OBJECT_NONE) {
@@ -138,11 +138,11 @@ void Ov012_DrawOutline(void) {
 
 /* Loads the hit map: a picture that is never shown, its colours are the numbers of the objects. */
 void Ov012_LoadHitMap(void) {
-    Room *room = &gOv012_Room;
+    Room *room = &gOv012_Room.room;
     RoomPaths files = gOv012_HitMapPaths;
     const char *path;
 
-    if (gOv012_Room.hitMap != 0) {
+    if (gOv012_Room.room.hitMap != 0) {
         Task_InvokeLocked(room->hitMap);
     }
     switch (room->view) {
@@ -158,9 +158,9 @@ void Ov012_LoadHitMap(void) {
 }
 
 void Ov012_FreeHitMap(void) {
-    Room *room = &gOv012_Room;
+    Room *room = &gOv012_Room.room;
 
-    if (gOv012_Room.hitMap == 0) {
+    if (gOv012_Room.room.hitMap == 0) {
         return;
     }
     Task_InvokeLocked(room->hitMap);
@@ -168,13 +168,13 @@ void Ov012_FreeHitMap(void) {
 
 /* The object at a point: the colour of the hit map there. */
 int Ov012_GetObjectAt(int x, int y) {
-    Room *room = &gOv012_Room;
+    Room *room = &gOv012_Room.room;
     int row = y >> 3;
     int column = x & 7;
     int line = y & 7;
     int odd = column & 1;
 
-    switch (gOv012_Room.view) {
+    switch (gOv012_Room.room.view) {
     case VIEW_ROOM: {               /* 32 tiles in a row, four bits for a pixel */
         int offset = (line << 2) + (column >> 1);
         u8 *tile = room->hitMapTiles + (((x >> 3) + (row << 5)) << 5);
@@ -194,7 +194,7 @@ int Ov012_GetObjectAt(int x, int y) {
 
 /* Shows the picture of the chosen object on the upper screen, at once or with a fade. */
 void Ov012_ShowObjectPicture(int atOnce) {
-    Room *room = &gOv012_Room;
+    Room *room = &gOv012_Room.room;
 
     if (atOnce != 0) {
         int partOfDay = SysWork_GetPartOfDay();
@@ -210,7 +210,7 @@ void Ov012_ShowObjectPicture(int atOnce) {
 /* Takes the object under the pen, or the one that the cross keys have set, and shows it: its
  * highlight, its text and its picture. */
 void Ov012_UpdateChosenObject(void) {
-    Room *room = &gOv012_Room;
+    Room *room = &gOv012_Room.room;
     int object;
     int x, y;
 
@@ -272,10 +272,10 @@ void Ov012_UpdateChosenObject(void) {
 
 /* In the vertical blank: puts the highlight, if there is a new one, into BG0. */
 void Ov012_LoadHighlight(void) {
-    Room *room = &gOv012_Room;
+    Room *room = &gOv012_Room.room;
     GraphicsLoadRequest load;
 
-    if (gOv012_Room.highlight == 0) {
+    if (gOv012_Room.room.highlight == 0) {
         return;
     }
     GraphicsLoad_Init(&load);
@@ -312,7 +312,7 @@ void Ov012_LoadBackground(int view) {
     GraphicsLoadRequest load;
     RoomPaths files;
     char path[0x20];
-    Room *room = &gOv012_Room;
+    Room *room = &gOv012_Room.room;
     int partOfDay = SysWork_GetPartOfDay();
 
     files = gOv012_BackgroundPaths;
@@ -354,7 +354,7 @@ static inline int setButtonAnimation(Ov000Button *button, const ButtonAnimation 
 /* Second step: layers, background, sprites, the window of overlay 0, the mail button, the cameras
  * and the music. */
 int Ov012_StartRoom(void) {
-    Room *room = &gOv012_Room;
+    Room *room = &gOv012_Room.room;
     RoomSpriteFiles files;
     SpriteFiles weekdayFiles;
     int i;
@@ -369,23 +369,23 @@ int Ov012_StartRoom(void) {
     REG_BG1CNT = (REG_BG1CNT & BGCNT_KEEP) | BG_SLOT_PLUS_2 | BG_256_COLOURS | 0x10 | BG_MAP(30);
     REG_BG0CNT = (REG_BG0CNT & ~BGCNT_PRIORITY) | 2;
     REG_BG1CNT = (REG_BG1CNT & ~BGCNT_PRIORITY) | 3;
-    Ov012_LoadBackground(gOv012_Room.view);
+    Ov012_LoadBackground(gOv012_Room.room.view);
 
     files = gOv012_RoomFiles.sprites;
     Sprite_DoNothing();
-    SpriteSet_Load(&gOv012_Room.animations[0], &gOv012_Room.cells[0], gOv012_Room.sprites, 0, 0,
-        ENGINE_MAIN, &files.files[0], 0, 0x3e, gOv012_Room.loaded);
+    SpriteSet_Load(&gOv012_Room.room.animations[0], &gOv012_Room.room.cells[0], gOv012_Room.room.sprites, 0, 0,
+        ENGINE_MAIN, &files.files[0], 0, 0x3e, gOv012_Room.room.loaded);
     Sprite_DoNothing();
-    SpriteSet_Load(&gOv012_Room.animations[1], &gOv012_Room.cells[1], gOv012_Room.personSprites,
-        0x3ac0, 0x3e, ENGINE_MAIN, &files.files[1], 0, 0x40, gOv012_Room.personLoaded);
+    SpriteSet_Load(&gOv012_Room.room.animations[1], &gOv012_Room.room.cells[1], gOv012_Room.room.personSprites,
+        0x3ac0, 0x3e, ENGINE_MAIN, &files.files[1], 0, 0x40, gOv012_Room.room.personLoaded);
     Sprite_DoNothing();
-    SpriteSet_Load(&gOv012_Room.animations[2], &gOv012_Room.cells[2], gOv012_Room.mapButtonSprites,
-        0x5ac0, 0x7e, ENGINE_MAIN, &files.files[2], 0, 0x20, gOv012_Room.mapButtonLoaded);
-    weekdayFiles = gOv012_WeekdayFiles;
+    SpriteSet_Load(&gOv012_Room.room.animations[2], &gOv012_Room.room.cells[2], gOv012_Room.room.mapButtonSprites,
+        0x5ac0, 0x7e, ENGINE_MAIN, &files.files[2], 0, 0x20, gOv012_Room.room.mapButtonLoaded);
+    weekdayFiles = gOv012_WeekdayFiles.weekday;
     Sprite_DoNothing();
-    SpriteSet_Load(&gOv012_Room.weekdayAnimations, &gOv012_Room.weekdayCells,
-        gOv012_Room.weekdaySprites, 0x1d680, 0x40, ENGINE_SUB, &weekdayFiles, 0, 0x20,
-        gOv012_Room.weekdayLoaded);
+    SpriteSet_Load(&gOv012_Room.room.weekdayAnimations, &gOv012_Room.room.weekdayCells,
+        gOv012_Room.room.weekdaySprites, 0x1d680, 0x40, ENGINE_SUB, &weekdayFiles, 0, 0x20,
+        gOv012_Room.room.weekdayLoaded);
 
     Ov000_InitScripts();
     GameText_Load(gSave.language);
@@ -461,7 +461,7 @@ int Ov012_StartRoom(void) {
 
 /* Adds the sprites of an animation of Room_Obj: one frame of it, or it runs (FRAME_RUNNING). */
 void Ov012_AddSprites(int animation, int frame, int priority, int order, int *position, int mode) {
-    CellAnimation *sprite = gOv012_Room.sprites[animation];
+    CellAnimation *sprite = gOv012_Room.room.sprites[animation];
 
     if (frame != FRAME_RUNNING) {
         CellAnimation_SetFrame(sprite, frame & 0xffff);
@@ -475,7 +475,7 @@ void Ov012_AddSprites(int animation, int frame, int priority, int order, int *po
 
 /* The button that is pressed, if any. */
 Ov000Button *Ov012_GetPressedButton(void) {
-    Ov000Button *button = gOv012_Room.buttons;
+    Ov000Button *button = gOv012_Room.room.buttons;
     int i;
 
     for (i = 0; i < BUTTONS; i++) {
@@ -511,7 +511,7 @@ int Ov012_DrawMailButton(Ov000Button *button) {
 /* Lifting the pen from the chosen object, or the A button, opens it; the cross keys go to another
  * one. */
 void Ov012_ReadInput(void) {
-    Room *room = &gOv012_Room;
+    Room *room = &gOv012_Room.room;
     NextObjects nextObjects = gOv012_NextObjects;
     int x, y;
 
@@ -530,7 +530,7 @@ void Ov012_ReadInput(void) {
         }
         room->outline = 1;
         room->step++;
-        if (gOv012_Room.object == OBJECT_DOOR) {
+        if (gOv012_Room.room.object == OBJECT_DOOR) {
             PLAY_SOUND(SOUND_DOOR);
         } else {
             PLAY_SOUND(SOUND_DECIDE);
@@ -561,7 +561,7 @@ void Ov012_ReadInput(void) {
             }
             room->outline = 1;
             room->step++;
-            if (gOv012_Room.object == OBJECT_DOOR) {
+            if (gOv012_Room.room.object == OBJECT_DOOR) {
                 PLAY_SOUND(SOUND_DOOR);
             } else {
                 PLAY_SOUND(SOUND_DECIDE);
@@ -573,11 +573,11 @@ void Ov012_ReadInput(void) {
 /* The icons in the computer menu: "Wireless Duel" has one, both lines about Nintendo WFC have the
  * other. */
 void Ov012_DrawMenuIcons(void) {
-    Room *room = &gOv012_Room;
+    Room *room = &gOv012_Room.room;
     int i, animation;
     int position[2];
 
-    if (gOv012_Room.object != OBJECT_COMPUTER) {
+    if (gOv012_Room.room.object != OBJECT_COMPUTER) {
         return;
     }
     if (Ov000_GetMenuPhase() != 4 && Ov000_GetMenuPhase() != 5 && Ov000_GetMenuPhase() != 3) {
@@ -610,7 +610,7 @@ void Ov012_PlaceMenuIcons(int size, int menu) {
     int i;
 
     layout = &gOv000_MenuLayouts[size];
-    room = &gOv012_Room;
+    room = &gOv012_Room.room;
     for (i = 0; i < MENU_ICONS; i++) {
         Ov000_CopyLine(GameText_Get(gOv012_ObjectMenus[menu].heading + TEXT_ROOM_CHOICES), i,
             line);
@@ -621,7 +621,7 @@ void Ov012_PlaceMenuIcons(int size, int menu) {
 
 /* Third step: one frame. Returns 1 when the scene is over. */
 int Ov012_UpdateRoom(void) {
-    Room *room = &gOv012_Room;
+    Room *room = &gOv012_Room.room;
     int done = 0;
     int i;
     int index, size, result;
@@ -631,7 +631,7 @@ int Ov012_UpdateRoom(void) {
     char path[0x24];
 
     gOv000_DefaultCamera.flags |= 0x40;
-    if (gOv012_Room.mailSoundDelay) {
+    if (gOv012_Room.room.mailSoundDelay) {
         room->mailSoundDelay--;
         if (!room->mailSoundDelay && room->newMail) {
             PLAY_SOUND(SOUND_MAIL);
@@ -651,7 +651,7 @@ int Ov012_UpdateRoom(void) {
             room->outline = 1;
             room->object = OBJECT_DOOR;
             room->step = STEP_OPEN;
-            if (gOv012_Room.object == OBJECT_DOOR) {
+            if (gOv012_Room.room.object == OBJECT_DOOR) {
                 PLAY_SOUND(SOUND_DOOR);
             } else {
                 PLAY_SOUND(SOUND_DECIDE);
@@ -905,15 +905,15 @@ void Ov012_FreeRoom(void) {
     VBlank_ClearCallback();
     Ov000_FreeBlockList();
     Ov012_FreeHitMap();
-    Ov000_FreePath(gOv012_Room.unusedPath);
-    Ov000_FreePath(gOv012_Room.cameraPath);
-    Ov000_ResetOwnerAndFreePath(gOv012_Room.unk190);
-    SpriteSet_Free(gOv012_Room.animations[0], gOv012_Room.sprites, gOv012_Room.loaded);
-    SpriteSet_Free(gOv012_Room.animations[1], gOv012_Room.personSprites, gOv012_Room.personLoaded);
-    SpriteSet_Free(gOv012_Room.animations[2], gOv012_Room.mapButtonSprites,
-        gOv012_Room.mapButtonLoaded);
-    SpriteSet_Free(gOv012_Room.weekdayAnimations, gOv012_Room.weekdaySprites,
-        gOv012_Room.weekdayLoaded);
+    Ov000_FreePath(gOv012_Room.room.unusedPath);
+    Ov000_FreePath(gOv012_Room.room.cameraPath);
+    Ov000_ResetOwnerAndFreePath(gOv012_Room.room.unk190);
+    SpriteSet_Free(gOv012_Room.room.animations[0], gOv012_Room.room.sprites, gOv012_Room.room.loaded);
+    SpriteSet_Free(gOv012_Room.room.animations[1], gOv012_Room.room.personSprites, gOv012_Room.room.personLoaded);
+    SpriteSet_Free(gOv012_Room.room.animations[2], gOv012_Room.room.mapButtonSprites,
+        gOv012_Room.room.mapButtonLoaded);
+    SpriteSet_Free(gOv012_Room.room.weekdayAnimations, gOv012_Room.room.weekdaySprites,
+        gOv012_Room.room.weekdayLoaded);
     GameText_Free();
     SpriteList_Free(ENGINE_MAIN);
     SpriteList_Free(ENGINE_SUB);

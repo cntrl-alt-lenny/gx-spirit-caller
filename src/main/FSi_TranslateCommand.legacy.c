@@ -2,53 +2,39 @@
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
-typedef struct Obj Obj;
-typedef struct {
-    char pad0[0xc];
-    int queue[2];
-    int pad14[2];
-    unsigned int flags;
-    char pad20[0x34];
-    int (*callback)(Obj *, int);
-    unsigned int mask;
-} State;
-struct Obj {
-    int pad0[2];
-    State *state;
-    unsigned int flags;
-    int pad10;
-    int result;
-};
+#include "game/file_system.h"
 
-static inline int is_async(Obj *obj) {
-    if (obj->flags & 4) {
+/* Despite its name, is_async returns true for synchronous requests that wait on syncQueue. */
+static inline int is_async(FsFile *request) {
+    if (request->flags & FS_FILE_SYNC) {
         return 1;
     } else {
         return 0;
     }
 }
 
-int FSi_TranslateCommand(void *file, int index) {
-    Obj *obj = file;
+/* Try the archive handler first. Result 8 disables it for future calls of this command. */
+int FSi_TranslateCommand(void *file, int command) {
+    FsFile *request = file;
     int result;
-    unsigned int bit = 1U << index;
-    State *state = obj->state;
+    unsigned int bit = 1U << command;
+    FSArchive *archive = request->archive;
 
-    if (is_async(obj) != 0U) {
-        state->flags |= 0x200;
+    if (is_async(request) != 0U) {
+        archive->flags |= FS_ARCHIVE_SYNC_WAIT;
     } else {
-        state->flags |= 0x100;
+        archive->flags |= FS_ARCHIVE_ASYNC_WAIT;
     }
-    if (state->mask & bit) {
-        result = state->callback(obj, index);
+    if (archive->modeBits & bit) {
+        result = ((FsArchiveProc *)archive->procHandler)(request, command);
         switch (result) {
-        case 0:
-        case 1:
+        case FS_RESULT_OK:
+        case FS_RESULT_FAILED:
         case 4:
-            obj->result = result;
+            request->result = result;
             break;
         case 8:
-            state->mask &= ~bit;
+            archive->modeBits &= ~bit;
             result = 7;
             break;
         }
@@ -56,24 +42,24 @@ int FSi_TranslateCommand(void *file, int index) {
         result = 7;
     }
     if (result == 7) {
-        result = gFsCommandHandlers[index](obj);
+        result = gFsCommandHandlers[command](request);
     }
-    if (result == 6) {
-        if (is_async(obj) != 0U) {
+    if (result == FS_RESULT_ASYNC) {
+        if (is_async(request) != 0U) {
             int saved = OS_DisableIrq();
-            while (state->flags & 0x200) {
-                OS_SleepThread(&state->queue);
+            while (archive->flags & FS_ARCHIVE_SYNC_WAIT) {
+                OS_SleepThread(&archive->syncQueue);
             }
-            result = obj->result;
+            result = request->result;
             OS_RestoreIrq(saved);
         }
     } else {
-        if (is_async(obj) != 0U) {
-            state->flags &= ~0x200;
-            obj->result = result;
+        if (is_async(request) != 0U) {
+            archive->flags &= ~FS_ARCHIVE_SYNC_WAIT;
+            request->result = result;
         } else {
-            state->flags &= ~0x100;
-            FSi_ReleaseCommand(obj, result);
+            archive->flags &= ~FS_ARCHIVE_ASYNC_WAIT;
+            FSi_ReleaseCommand(request, result);
         }
     }
     return result;

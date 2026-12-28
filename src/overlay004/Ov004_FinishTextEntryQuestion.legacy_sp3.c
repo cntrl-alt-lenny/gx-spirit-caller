@@ -1,15 +1,8 @@
 #include "ov004_wifi.h"
-
-typedef void (*Handler)(void *arg);
-
-typedef struct {
-    Handler fn[2];
-} HandlerTable;
-
-extern HandlerTable gOv004_TextEntrySetters;
+#include "ov004_setup_tables.h"
 
 void Ov004_FinishTextEntryQuestion(void) {
-    HandlerTable table = gOv004_TextEntrySetters;
+    UiTextSetters table = gOv004_TextEntrySetters;
     int index;
 
     if (Ov004_IsSetupDialogOpen() != 0) {

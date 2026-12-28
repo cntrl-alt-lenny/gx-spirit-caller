@@ -2,7 +2,7 @@
 #include "../game/ov002_effect.h"
 
 extern int Card_IsMonster(int id);
-extern int Ov002_GoesToGrave(int a);
+extern int Ov002_GoesToGrave(int copy);
 extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
 extern void Ov002_SendDeckTopToGrave(int a, int b, int c);
 extern void Ov002_BeginEventGroup(void);

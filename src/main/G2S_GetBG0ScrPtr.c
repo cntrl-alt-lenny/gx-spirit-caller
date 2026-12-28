@@ -1,5 +1,7 @@
-#define VRAMCNT_CD (*(volatile unsigned short *)0x04001008)
+#include "game/scene2d.h"
 
-void *G2S_GetBG0ScrPtr(void) {
-    return (void *)((((VRAMCNT_CD & 0x1f00) >> 8) << 0xb) + 0x6200000);
+#define SUB_BG_BASE 0x06200000
+
+unsigned short *G2S_GetBG0ScrPtr(void) {
+    return (unsigned short *)((((REG_DB_BG0CNT & 0x1f00) >> 8) << 11) + SUB_BG_BASE);
 }

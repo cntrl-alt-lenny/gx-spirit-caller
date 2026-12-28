@@ -1,32 +1,28 @@
 #include <nitro/os_cache.h>
 #include <nitro/wm.h>
 
-typedef struct {
-    int f0;
-    unsigned short *id;
-} Table;
+#include "game/wireless_library.h"
 
-extern Table *gWmSystemWork;
-
+/* Accept the current state if it appears in the list of allowed states. */
 int WMi_CheckStateEx(int count, ...) {
-    char *ap;
+    char *next;
     int result;
-    unsigned short id;
-    int rc = WMi_CheckInitialized();
-    if (rc != 0) {
-        return rc;
+    unsigned short state;
+    int check = WMi_CheckInitialized();
+    if (check != 0) {
+        return check;
     }
-    DC_InvalidateRange(gWmSystemWork->id, 2);
-    id = *gWmSystemWork->id;
-    ap = (char *)((((int)&count) & ~3) + 4);
-    result = 3;
+    DC_InvalidateRange(&gWmSystemWork->status->state, sizeof(gWmSystemWork->status->state));
+    state = gWmSystemWork->status->state;
+    next = (char *)((((int)&count) & ~3) + 4);
+    result = WM_ERRCODE_ILLEGAL_STATE;
     if (count == 0) {
-        return 3;
+        return WM_ERRCODE_ILLEGAL_STATE;
     }
     do {
-        ap += 4;
-        if (*(int *)(ap - 4) == id) {
-            result = 0;
+        next += 4;
+        if (*(int *)(next - 4) == state) {
+            result = WM_ERRCODE_SUCCESS;
         }
     } while (--count != 0);
     return result;

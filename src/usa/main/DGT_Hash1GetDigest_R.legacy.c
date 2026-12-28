@@ -1,8 +1,9 @@
+#include "../game/system_values.h"
+
 #include <nitro/mi.h>
 
 #include "game/digest_state.h"
 
-extern unsigned char gDgtHash1PaddingByte[];
 extern void DGT_Hash1SetSource(Md5Context *ctx, const unsigned char *data, unsigned int len);
 extern void ProcessBlock(Md5Context *ctx);
 extern void func_02094688(const void *src, void *dst, unsigned int size);

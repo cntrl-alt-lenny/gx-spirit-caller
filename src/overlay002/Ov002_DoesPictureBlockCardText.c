@@ -3,7 +3,8 @@
 #include "game/script_objects.h"
 #include "game/script_player.h"
 
-extern char data_ov002_022d1910[];
+/* Ov002_StartScreenCommand writes this cursor as an Ov002BoardLocation. */
+extern struct { char pad0[0x90]; Ov002Selection cursor; } data_ov002_022d1910;
 extern Ov002BoardView gOv002_BoardView;
 extern short gOv002_PictureIndexByArea[][3];
 
@@ -14,7 +15,7 @@ int Ov002_DoesPictureBlockCardText(Ov002Animation *effects) {
     void *picture;
     Ov002BoardEntries *board = &gOv002_BoardView.entries;
 
-    cursor.raw = *(unsigned short *)(data_ov002_022d1910 + 0x90); /* the board cursor */
+    cursor.raw = data_ov002_022d1910.cursor.raw;
     if (cursor.location.area == HAND) {
         pictureIndex = (cursor.location.index - board->hands[cursor.location.player].first) % 3;
     } else {

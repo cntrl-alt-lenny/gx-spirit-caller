@@ -1,25 +1,27 @@
 #include "../game/ov002_view.h"
 
 void Ov002_InitDuelStatus(Ov002DuelStatus *status) {
-    status->enabled = 1;
-    status->visible = 0;
-    status->unk60 = 0;
-    status->unk8 = 0;
-    status->unk24 = 0;
-    status->unk28 = 0;
-    status->unk3C = 0;
-    status->unk40 = 0;
-    status->expressions[0] = 0;
-    status->expressions[1] = 0;
-    status->unk44 = 0;
-    status->unk48 = 0;
-    status->unk4C = 0;
-    status->unk50 = 0;
-    status->unk58 = -1;
-    status->unk54 = 0;
-    status->turnPlayer = -1;
-    status->playerScale = 0;
-    status->phase = 7;
-    status->previousPhase = 7;
-    status->resultBanner = 0;
+    Ov002StatusPanel *panel = &status->panel;
+
+    panel->enabled = 1;
+    panel->visible = 0;
+    panel->showBattleValues = 0;
+    panel->slide = 0;
+    panel->lifePoints[0] = 0;
+    panel->lifePoints[1] = 0;
+    panel->expressionTicks[0] = 0;
+    panel->expressionTicks[1] = 0;
+    panel->expressions[0] = 0;
+    panel->expressions[1] = 0;
+    panel->remaining[0] = 0;
+    panel->remaining[1] = 0;
+    panel->change[0] = 0;
+    panel->change[1] = 0;
+    panel->changeMode = -1;
+    panel->changeTimer = 0;
+    panel->turnPlayer = -1;
+    panel->playerScale = 0;
+    panel->phase = 7;
+    panel->previousPhase = 7;
+    panel->resultBanner = 0;
 }

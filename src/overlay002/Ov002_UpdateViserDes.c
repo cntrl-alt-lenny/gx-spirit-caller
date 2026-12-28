@@ -1,7 +1,7 @@
 #include "game/ov002_effects.h"
 
 extern int Ov002_GetEquippedSlot(int player, int slot);
-extern int Ov002_CanIncreaseSlotCounter(int arg0, int arg1);
+extern int Ov002_CanIncreaseSlotCounter(int player, int slot);
 extern void Ov002_QueueIncrementOrResetSlotCounter(int player, int slot, int increment);
 extern int Ov002_GetSlotCounterBelowLimit(int player, int slot);
 extern void Ov002_QueueRemoveSlotEffectByPair(int player, int slot, int source, int all);

@@ -70,8 +70,8 @@ int Ov022_AnimateGameOver(void) {
             int half = next == SPACE ? FX(4) : gOv022_LetterWidths[next] << 11;
             advance += half;
         }
-        /* &game->growLengths[i]; the member form does not match. */
-        int *growLength = (int *)((char *)game + (u32)i * 4 + 0x10b8);
+        /* Keep the array offset last so the compiler uses the same address calculation. */
+        int *growLength = (int *)((char *)game + (u32)i * sizeof(int) + (u32)&((GameOver *)0)->growLengths);
         if (game->growLengths[(u32)i] == 0) {
             x += advance;
             continue;

@@ -21,7 +21,7 @@ typedef struct {
 } SideB;
 
 extern char gOv002_Duel_SlotActive[];
-extern int Ov002_GetSlotSpellCounterCount(int a, int b);
+extern int Ov002_GetSlotSpellCounterCount(int player, int slot);
 
 int Ov002_IsOwnSpellCounterSource(Ov002Effect *effect, int side, int idx) {
     char *a;

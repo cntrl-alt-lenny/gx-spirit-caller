@@ -1,10 +1,7 @@
-/* data_02102958 (12 bytes = 3 pointers). */
+/* Time formats, character order and conversion functions. Only the last has known readers. */
+#include "game/multibyte_functions.h"
 
-extern char data_0210286c;
-extern char data_0210285c;
-extern char gNoconvMultibyteFuncs;
-
-void *data_02102958[3] = {
+MultibyteState data_02102958 = {
     &data_0210286c,
     &data_0210285c,
     &gNoconvMultibyteFuncs,

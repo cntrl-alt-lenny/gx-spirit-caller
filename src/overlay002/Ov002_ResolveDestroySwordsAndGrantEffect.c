@@ -2,7 +2,7 @@
 #include "game/ov002_effects.h"
 
 extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
-extern void Ov002_AddPlayerEffect(int player, int effectId, int kind, int value);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
 /* Destroys the other player's face-up Swords of Revealing Light. If any went, the player gets a
  * countdown effect: 0 in its own turn, 1 in the other turn, 2 in its own Main Phase 2. */

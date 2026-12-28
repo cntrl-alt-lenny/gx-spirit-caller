@@ -1,9 +1,8 @@
 #include <nitro/mi.h>
 #include "game/sound.h"
 
-/* If a copy is pending and source is the second cursor, makes it the first one. With unkbf set,
- * each channel whose block number changed first gets its second 0x200 bytes of extraBuffer moved
- * to the front. */
+/* For a pending switch, copy 0x200 bytes of compressed ADPCM input per channel whose block
+ * changed, then promote the second cursor and reset the block fill for all formats. */
 void Sound_ApplyPendingStreamCursor(SoundStreamPlayer *player, SoundStreamCursor *source) {
     unsigned int i;
     char *from;
@@ -18,7 +17,7 @@ void Sound_ApplyPendingStreamCursor(SoundStreamPlayer *player, SoundStreamCursor
     if (source != dest + 1) {
         return;
     }
-    if (player->unkbf) {
+    if (player->decodeAdpcm) {
         i = 0;
         from = (char *)source;
         to = (char *)dest;
@@ -37,7 +36,7 @@ void Sound_ApplyPendingStreamCursor(SoundStreamPlayer *player, SoundStreamCursor
     }
     *dest = *source;
     Sound_ResetStreamBlockFill(dest);
-    dest->unk17 = 0xff;
-    dest->unk0b = 0xff;
+    dest->channels[1].sub = 0xff;
+    dest->channels[0].sub = 0xff;
     player->flags &= ~SOUND_STREAM_COPY_PENDING;
 }

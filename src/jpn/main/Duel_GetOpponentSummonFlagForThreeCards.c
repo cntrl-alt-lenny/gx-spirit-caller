@@ -1,5 +1,5 @@
 #include "../game/scene2d.h"
 
 int Duel_GetOpponentSummonFlagForThreeCards(void) {
-    return gSharedState.unkbb8;
+    return gSharedState.opponentSummonedUriaHamonOrRaviel;
 }

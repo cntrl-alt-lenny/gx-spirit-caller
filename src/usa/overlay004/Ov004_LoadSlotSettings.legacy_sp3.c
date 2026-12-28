@@ -1,29 +1,15 @@
 #include "ov004_wifi.h"
+#include "ov004_setup_tables.h"
 
 #define BGCNT_CHARS_SHIFT 2
 #define BGCNT_SCREEN_SHIFT 8
 
 #define SET_PRIORITY(reg, priority) ((reg) = (reg) & ~BGCNT_PRIORITY | (priority))
 
-typedef struct {
-    char path[23];
-} MapPath;
-
-typedef struct {
-    char path[21];
-} PalettePath;
-
-typedef struct {
-    char path[22];
-} LitPalettePath;
-
-extern const MapPath gOv004_PathJb3ListBackNsc;           /* "char/jb3ListBack.nsc.l" */
-extern const PalettePath gOv004_PathYbBgStep2Ncl;       /* "char/ybBgStep2.ncl.l" */
-extern const LitPalettePath gOv004_PathYbBgStep21Ncl;    /* "char/ybBgStep21.ncl.l" */
-extern const char gOv004_PathYbObjKbNcl3[];            /* "char/ybObjKb.ncl.l" */
-extern const char gOv004_PathJbBgStep2Ncg[];            /* "char/jbBgStep2.ncg.l" */
-extern const char gOv004_PathJbBgStep21Ncg[];            /* "char/jbBgStep21.ncg.l" */
-extern const char gOv004_PathJb3ListNsc[];            /* "char/jb3List.nsc.l" */
+extern char gOv004_PathYbObjKbNcl3[];            /* "char/ybObjKb.ncl.l" */
+extern char gOv004_PathJbBgStep2Ncg[];            /* "char/jbBgStep2.ncg.l" */
+extern char gOv004_PathJbBgStep21Ncg[];            /* "char/jbBgStep21.ncg.l" */
+extern char gOv004_PathJb3ListNsc[];            /* "char/jb3List.nsc.l" */
 
 /* Upload to the bottom display: characters of the fourth background, and its
  * screen. */
@@ -37,22 +23,22 @@ static inline void *LoadFile(const char *path) {
 
 /* Loads the pictures of the screen with a connection's settings. */
 void Ov004_LoadSlotSettings(void) {
-    MapPath map = gOv004_PathJb3ListBackNsc;
-    PalettePath palette = gOv004_PathYbBgStep2Ncl;
-    LitPalettePath litPalette = gOv004_PathYbBgStep21Ncl;
+    UiPath23 map = gOv004_PathJb3ListBackNsc.path;
+    UiPath21 palette = gOv004_PathYbBgStep2Ncl.path;
+    UiPath22 litPalette = gOv004_PathYbBgStep21Ncl.path;
 
     REG_BG2CNT = REG_BG2CNT & (BGCNT_PRIORITY | BGCNT_MOSAIC) | 14 << BGCNT_SCREEN_SHIFT |
                  6 << BGCNT_CHARS_SHIFT;
     Ov004_LoadGraphics(gOv004_PathYbObjKbNcl3, GX_LoadOBJPltt);
     Ov004_LoadGraphics(gOv004_PathJbBgStep2Ncg, GX_LoadBG3Char);
     Ov004_LoadGraphics(gOv004_PathJbBgStep21Ncg, GX_LoadBG2Char);
-    Ov004_LoadGraphics(palette.path, GX_LoadBGPltt);
+    Ov004_LoadGraphics(palette.name, GX_LoadBGPltt);
     Ov004_LoadGraphics(gOv004_PathJb3ListNsc, GX_LoadBG3Scr);
-    gOv004_SlotSettings->map = LoadFile(map.path);
+    gOv004_SlotSettings->map = LoadFile(map.name);
     Ov004_CreateMap(gOv004_SlotSettings->map);
     Ov004_MarkMapDirty();
-    gOv004_SlotSettings->palettes[0] = LoadFile(palette.path);
-    gOv004_SlotSettings->palettes[1] = LoadFile(litPalette.path);
+    gOv004_SlotSettings->palettes[0] = LoadFile(palette.name);
+    gOv004_SlotSettings->palettes[1] = LoadFile(litPalette.name);
     SET_PRIORITY(REG_DB_BG0CNT, 3);
     SET_PRIORITY(REG_DB_BG1CNT, 3);
     SET_PRIORITY(REG_BG0CNT, 3);

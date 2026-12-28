@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CanSpecialSummon(int player);
 extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
 
 int Ov002_CanActivateTributeForFusion(Ov002Effect *effect) {

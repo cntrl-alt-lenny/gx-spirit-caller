@@ -120,7 +120,7 @@ int Ov006_PressListButton(ListPage *page) {
         Ov006_SetUpListScrollBar(page);
         Ov006_UpdateListCards(page);
         Ov006_DrawListRows(page);
-        gSharedState.unk01c = 1;
+        gSharedState.finishLoads = 1;
     }
     return done;
 }

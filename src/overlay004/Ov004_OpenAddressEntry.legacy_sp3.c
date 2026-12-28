@@ -1,29 +1,17 @@
 #include "ov004_wifi.h"
+#include "ov004_setup_tables.h"
 
-typedef void (*DigitReader)(u8 *digits);
-
-/* Reads the current value of each purpose. */
-typedef struct {
-    DigitReader read[DIGITS_PURPOSES];
-} DigitReaders;
-
-typedef struct {
-    u8 number[DIGITS_PURPOSES];
-} DigitMessages;
-
-extern const DigitReaders gOv004_AddressEntryGetters;
-extern const DigitMessages gOv004_AddressEntryMessages;
-extern const u8 gOv004_EmptyAddressGroup[];          /* "  0" */
+extern u8 gOv004_EmptyAddressGroup[];          /* "  0" */
 
 /* Sets up the screen on which an address is typed. */
 void Ov004_OpenAddressEntry(void) {
-    DigitReaders readers = gOv004_AddressEntryGetters;
-    DigitMessages messages = gOv004_AddressEntryMessages;
+    UiAddressGetters readers = gOv004_AddressEntryGetters;
+    UiAddressMessages messages = gOv004_AddressEntryMessages.messages;
     int purpose;
 
     gOv004_AddressEntry = Ov004_AllocCleared(sizeof(DigitScreen), 4);
     Ov004_GetScreenArgs(&purpose, 0);
-    readers.read[purpose](gOv004_AddressEntry->digits);
+    readers.read[purpose]((char *)gOv004_AddressEntry->digits);
     if (memcmp(gOv004_AddressEntry->digits, gOv004_EmptyAddressGroup, 3) != 0) {
         gOv004_AddressEntry->position = 3;
     } else {

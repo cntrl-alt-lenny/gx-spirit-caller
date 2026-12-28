@@ -1,6 +1,6 @@
 #include "../game/ov002_command.h"
 
-extern int gOv002_DestinyBoardCardIds[];
+extern const int gOv002_DestinyBoardCardIds[];
 extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
 extern int Ov002_IsScreenCommandBusy(int screen);
 

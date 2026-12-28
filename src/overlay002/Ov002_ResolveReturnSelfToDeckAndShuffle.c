@@ -1,22 +1,13 @@
-#include "ov002_core.h"
+#include "game/ov002_chain.h"
 
-struct Obj {
-    u16 pad0;
-    u16 a : 1;
-    u16 b : 5;
-    u16 rest : 10;
-    u16 c : 2;
-    u16 d : 1;
-    u16 e : 3;
-    u16 g : 9;
-};
+extern int Ov002_ReturnSlotToDeck(Ov002Effect *effect, int player, int slot);
+extern void Ov002_QueueDeckShuffle(int player);
 
-int Ov002_ResolveReturnSelfToDeckAndShuffle(struct Obj *self)
-{
-    if (self->d) {
+int Ov002_ResolveReturnSelfToDeckAndShuffle(Ov002Effect *self) {
+    if (self->effectNegated) {
         return 0;
     }
-    Ov002_ReturnSlotToDeck(self, self->a, self->b);
-    Ov002_QueueDeckShuffle(self->g & 1);
+    Ov002_ReturnSlotToDeck(self, self->player, self->slot);
+    Ov002_QueueDeckShuffle(self->copy & 1);
     return 0;
 }

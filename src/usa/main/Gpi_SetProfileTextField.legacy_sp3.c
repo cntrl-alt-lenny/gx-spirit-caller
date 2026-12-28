@@ -1,8 +1,9 @@
+#include "../game/character_tables.h"
+
 #include <runtime/stdio.h>
 #include "../game/buddy_service.h"
 
 extern void *__memcpy(void *dst, const void *src, unsigned long size);
-extern const unsigned char gUpperCaseTable[];     /* the capital for each letter */
 extern char gGpiInvalidInfoError[];
 extern char gGpiInvalidValueError[];
 extern char gGpiNickKey[];    /* \nick\ */

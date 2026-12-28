@@ -1,9 +1,7 @@
+#include "game/network_text.h"
+
 #include <nitro/os_format.h>
 
-extern char gDwcMatchPidKey[];
-extern char gDwcMatchTypeKey[];
-extern char gDwcMatchReservationKey[];
-extern char data_020ff9b8[];
 extern char gDwcMatchSearchFilterFormat[];
 
 int DwcMatch_FormatSearchFilter(char *buf, int pid, int players, int type) {

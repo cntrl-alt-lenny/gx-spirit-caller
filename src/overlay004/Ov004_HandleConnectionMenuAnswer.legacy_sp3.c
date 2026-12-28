@@ -1,6 +1,5 @@
 #include "ov004_wifi.h"
 
-extern const s8 gOv004_EraseSlotDigitPlaces[];
 
 /* Acts on what was chosen on the menu of connections. */
 void Ov004_HandleConnectionMenuAnswer(void) {
@@ -29,7 +28,7 @@ void Ov004_HandleConnectionMenuAnswer(void) {
             }
             Ov004_PlaySound(UI_SOUND_DECIDE);
             Ov004_OpenSetupDialog(MSG_ERASE_SLOT_ASK, 0, 1,
-                                  gOv004_EraseSlotDigitPlaces[Ov004_GetLanguage()], slot + 1);
+                                  gOv004_EraseSlotDigitPlaces.values[Ov004_GetLanguage()], slot + 1);
             Ov004_LightEraseSlotButton();
             Ov004_LockButtonBar();
             Ov004_SetScreen(Ov004_HandleEraseSlotDialogAnswer);

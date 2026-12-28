@@ -1,3 +1,3 @@
-#include <nitro/fx_mtx.h>
+#include "../../game/object3d.h"
 
-MtxFx43 gScriptCameraMatrix;
+Matrix43 gScriptCameraMatrix;

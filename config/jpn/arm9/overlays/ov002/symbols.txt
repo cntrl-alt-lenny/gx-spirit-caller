@@ -3819,7 +3819,7 @@ gOv002_PileBaseY kind:data(any) addr:0x022ca2a0
 gOv002_PileColumnX kind:data(any) addr:0x022ca2a8
 gOv002_RemovedPilePositions kind:data(any) addr:0x022ca2b0
 gOv002_ResultTouchRowY kind:data(any) addr:0x022ca2c0
-gOv002_DialogButtonNames kind:data(any) addr:0x022ca2c8
+gOv002_DialogButtonStyles kind:data(any) addr:0x022ca2c8
 gOv002_DialogButtonKinds kind:data(any) addr:0x022ca2cc
 gOv002_FieldRowStartX kind:data(any) addr:0x022ca358
 gOv002_SlotBaseY kind:data(any) addr:0x022ca360
@@ -3832,8 +3832,8 @@ data_ov002_022ca3c0 kind:data(any) addr:0x022ca3c0
 data_ov002_022ca3d4 kind:data(any) addr:0x022ca3d4
 gOv002_PhaseBarHeights kind:data(any) addr:0x022ca400
 gOv002_ResultZeroDigits kind:data(any) addr:0x022ca418
-data_ov002_022ca434 kind:data(any) addr:0x022ca434
-gOv002_DuelBonusThresholds kind:data(any) addr:0x022ca48c
+gOv002_DuelBonusCardIds kind:data(any) addr:0x022ca434
+gOv002_DuelBonuses kind:data(any) addr:0x022ca48c
 gOv002_DuelBonusTable_Factor kind:data(any) addr:0x022ca48e
 gOv002_PhaseLabelNames kind:data(any) addr:0x022ca650
 gOv002_StatusPhaseNames kind:data(any) addr:0x022ca668
@@ -3902,6 +3902,7 @@ gOv002_DialogButtonName8 kind:data(any) addr:0x022cb994
 gOv002_DialogButtonNameDecide kind:data(any) addr:0x022cb99c
 gOv002_ButtonNameCoin0 kind:data(any) addr:0x022cb9a4
 gOv002_DialogButtonNameCoin1 kind:data(any) addr:0x022cb9ac
+data_ov002_022cb9b4 kind:data(any) addr:0x022cb9b4
 gOv002_DialogBasePaths kind:data(any) addr:0x022cb9c0
 gOv002_DialogBasePath4 kind:data(any) addr:0x022cb9d8
 gOv002_DialogBasePath0 kind:data(any) addr:0x022cb9f0
@@ -3961,10 +3962,10 @@ gOv002_DuelStartBannerPath1 kind:data(any) addr:0x022cbe24
 gOv002_OpeningBg3Path kind:data(any) addr:0x022cbe40
 gOv002_PhaseBannerPathFormat kind:data(any) addr:0x022cbe5c
 gOv002_TurnBannerPathFormat kind:data(any) addr:0x022cbe74
-data_ov002_022cbe90 kind:data(any) addr:0x022cbe90
-data_ov002_022cbeac kind:data(any) addr:0x022cbeac
-data_ov002_022cbec8 kind:data(any) addr:0x022cbec8
-data_ov002_022cbee0 kind:data(any) addr:0x022cbee0
+gOv002_SurrenderNoticePath kind:data(any) addr:0x022cbe90
+gOv002_TimeNotice0Path kind:data(any) addr:0x022cbeac
+gOv002_ExtraNoticePath kind:data(any) addr:0x022cbec8
+gOv002_SuddenNoticePath kind:data(any) addr:0x022cbee0
 gOv002_BannerPicturePathFormat kind:data(any) addr:0x022cbef8
 gOv002_LevelUpBannerPath kind:data(any) addr:0x022cbf14
 gOv002_FieldFileName_14D kind:data(any) addr:0x022cbf30
@@ -4078,7 +4079,7 @@ gOv002_PhaseBarTouchedPath kind:data(any) addr:0x022cc710
 gOv002_SpiritLevelExpThresholds kind:data(any) addr:0x022cc72e
 data_ov002_022cc7b4 kind:data(any) addr:0x022cc7b4
 data_ov002_022cc7d0 kind:data(any) addr:0x022cc7d0
-data_ov002_022cc7ec kind:data(any) addr:0x022cc7ec
+gOv002_ResultRateFormat kind:data(any) addr:0x022cc7ec
 data_ov002_022cc7fc kind:data(any) addr:0x022cc7fc
 data_ov002_022cc800 kind:data(any) addr:0x022cc800
 data_ov002_022cc804 kind:data(any) addr:0x022cc804

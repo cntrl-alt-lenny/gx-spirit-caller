@@ -1,6 +1,6 @@
 #include <game/sockets.h>
 
-/* The size of the one block that holds a socket, its pipes and all its buffers. */
+/* Mirror SOCLi_InitSocket. Each private pipe and its buffers share the socket allocation. */
 int SOCLi_GetSizeSocket(SocketSettings *settings) {
     int total = sizeof(Socket);
     unsigned short size;

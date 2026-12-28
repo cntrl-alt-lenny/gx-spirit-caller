@@ -26,6 +26,18 @@ enum { ADDRESS_FAMILY_IPV4 = 2, SOCKET_TYPE_DATAGRAM = 2 };
 
 #include "game/socket_address.h"
 
+typedef struct {
+    int socket;
+    SocketAddress server;
+    unsigned char queryType;
+    char queryBody[63];
+    int querySize;
+    unsigned int sentTime;
+    int retries;
+} AvailabilityCheck; /* 0x58 */
+
+extern AvailabilityCheck gGsAvailabilityCheck;
+
 /* What SOC_GetHostByName returns. */
 typedef struct HostEntry {
     char *name;
@@ -474,6 +486,7 @@ typedef struct GsReport {
     void *user;                         /* 0x10c */
 } GsReport;                             /* 0x110 bytes */
 
+extern GsReport gGsReportStaticObject;
 extern GsReport *gGsReportDefault;         /* used when a function gets null */
 
 /* Starts reporting; `out` gets the new entry, null uses the one built in. Returns 0, or 3 if the

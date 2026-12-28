@@ -1,41 +1,25 @@
 #include <nitro/fs.h>
 
-typedef unsigned int u32;
-struct Ent {
-    int off;
-    u32 size;
-    int pad8;
-    int padc;
-};
-struct Tab {
-    int pad0;
-    int pad4;
-    u32 count;
-    struct Ent ents[1];
-};
-struct Pool {
-    char pad0[0x34];
-    char io[0x50];
-    struct Tab *tab;
-};
-extern struct Pool *gSndArcCurrent;
+#include "game/library_objects.h"
 
-int NNS_SndArcReadFile(u32 idx, void *dst, u32 n, int off) {
-    struct Pool *p = gSndArcCurrent;
-    struct Tab *t = p->tab;
-    struct Ent *e;
-    u32 avail;
+extern SndArc *gSndArcCurrent;
 
-    if (idx >= t->count) {
+int NNS_SndArcReadFile(unsigned int file, void *dst, unsigned int size, int offset) {
+    SndArc *archive = gSndArcCurrent;
+    SndArcFat *fat = archive->fat;
+    SndArcFile *entry;
+    unsigned int available;
+
+    if (file >= fat->count) {
         return -1;
     }
-    e = &t->ents[idx];
-    avail = e->size - off;
-    if (n > avail) {
-        n = avail;
+    entry = &fat->files[file];
+    available = entry->size - offset;
+    if (size > available) {
+        size = available;
     }
-    if (FS_SeekFile(p->io, e->off + off, 0) == 0) {
+    if (FS_SeekFile(archive->file, entry->offset + offset, 0) == 0) {
         return -1;
     }
-    return FS_ReadFile(p->io, dst, n);
+    return FS_ReadFile(archive->file, dst, size);
 }

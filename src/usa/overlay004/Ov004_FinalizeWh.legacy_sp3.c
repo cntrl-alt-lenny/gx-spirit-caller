@@ -1,7 +1,7 @@
 #include "ov004_wifi.h"
 
-extern const char gOv004_WhAlreadyIdleText[];
-extern const char gOv004_WhFinalizeText[];
+extern char gOv004_WhAlreadyIdleText[];
+extern char gOv004_WhFinalizeText[];
 
 void Ov004_FinalizeWh(void) {
     if (gOv004_WhWork->phase == 1) {

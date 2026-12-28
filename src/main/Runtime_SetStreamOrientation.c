@@ -1,35 +1,29 @@
 #include "game/standard_file.h"
 
-typedef struct File {
-    int f0;
-    unsigned int pad0 : 2;
-    unsigned int sub : 3;
-    unsigned int kind : 2;
-    unsigned int mode : 3;
-    unsigned int orientation : 2;
-    unsigned int rest : 20;
-} File;
+enum { UNORIENTED, BYTE_STREAM, WIDE_STREAM };
+typedef struct {
+    unsigned int : 10, orientation : 2, : 20;
+} StreamMode;
 
 int Runtime_SetStreamOrientation(StandardFile *standard, int value) {
-    File *stream = (File *)standard; /* the same stream, with the bits of `mode` named */
     int result;
 
-    if (stream == 0 || stream->mode == 0) {
+    if (standard == 0 || standard->kind == 0) {
         return 0;
     }
-    switch (stream->orientation) {
-    case 0:
+    switch (((StreamMode *)&standard->mode)->orientation) {
+    case UNORIENTED:
         if (value > 0) {
-            stream->orientation = 2;
+            ((StreamMode *)&standard->mode)->orientation = WIDE_STREAM;
         } else if (value < 0) {
-            stream->orientation = 1;
+            ((StreamMode *)&standard->mode)->orientation = BYTE_STREAM;
         }
         result = value;
         break;
-    case 1:
+    case BYTE_STREAM:
         result = -1;
         break;
-    case 2:
+    case WIDE_STREAM:
         result = 1;
         break;
     default:

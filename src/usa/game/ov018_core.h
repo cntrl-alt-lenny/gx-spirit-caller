@@ -28,10 +28,6 @@ enum { VERSION_JAPANESE, VERSION_AMERICAN, VERSION_EUROPEAN, VERSIONS };
 enum { SPRITES_MENU, SPRITES_WHIRL, SPRITE_SETS };
 
 extern char *gOv018_BgFiles[VERSIONS][BG_FILES];
-/* One table {ncgr, nclr, nanr, ncer}[language][set] of paths, reached through a label for each
- * column. */
-extern char *gOv018_SpriteNcgrFiles[][SPRITE_SETS][4], *gOv018_SpriteNclrFiles[][SPRITE_SETS][4],
-    *gOv018_SpriteNanrFiles[][SPRITE_SETS][4], *gOv018_SpriteNcerFiles[][SPRITE_SETS][4];
 
 /* How wide the words of the menu are in each language, in pixels. */
 extern const u16 gOv018_ContinueWidths[LANGUAGES], gOv018_SelectedContinueWidths[LANGUAGES];

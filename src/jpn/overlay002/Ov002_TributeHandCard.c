@@ -5,8 +5,9 @@ extern void Ov002_PayChainEnergyCost(int player);
 extern int Ov002_CountActiveCards(int id);
 extern int Card_IsFusion(int id);
 extern unsigned int Card_GetType(int id);
-extern void Ov002_QueueHandCardDeparture(int player, Ov002CardWord *card, int flags, int kind, int active, int mode);
-extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
+extern void Ov002_QueueHandCardDeparture(int player, Ov002CardWord *card, int flags,
+        int destination, int discard, int reason);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 void Ov002_TributeHandCard(int player, int index, int flag) {
     int kind = GRAVE;
     Ov002CardWord *cards;

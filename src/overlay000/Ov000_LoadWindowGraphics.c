@@ -19,12 +19,13 @@ int Ov000_LoadWindowGraphics(void) {
     REG_DB_BG3CNT = (REG_DB_BG3CNT & BGCNT_KEEP) | (BG_MAP(3) | BG_TILES(4));
     MIi_CpuClearFast(0, Layer_GetMap(LAYER_DB_BG2), 0x800);
     MIi_CpuClearFast(0, Layer_GetMap(LAYER_DB_BG3), 0x800);
-    gOv000_Story.window.frameFile = File_Load(gOv000_TextFramePicture, 4, 0);
+    /* The paths are padded to whole words. */
+    gOv000_Story.window.frameFile = File_Load("/bustup/MojiWaku_2.LZ5bg\0\0\0", 4, 0);
     Ov000_LoadWindowFrame(1);
 
     if (!gOv000_Story.window.noBar) {
         GraphicsLoad_Init(&load);
-        load.file = File_Load(gOv000_TimeBarPicture, 4, 0);
+        load.file = File_Load("/map/TimeBar.LZ5bg\0", 4, 0);
         load.layer = LAYER_DB_BG2;
         load.left = 0;
         load.right = 32;

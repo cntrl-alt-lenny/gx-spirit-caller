@@ -12,9 +12,13 @@ void GsReport_HandleQueryPacket(GsReport *report, signed char *data, int size, S
     signed char tag;
 
     buffer.len = 0;
-    if (report == 0) report = gGsReportDefault;
+    if (report == 0) {
+        report = gGsReportDefault;
+    }
     if (data[0] == ';') {
-        if (report->unkd4 == 0) return;
+        if (report->unkd4 == 0) {
+            return;
+        }
         report->unkd4(data, size, from);
         return;
     }
@@ -23,10 +27,18 @@ void GsReport_HandleQueryPacket(GsReport *report, signed char *data, int size, S
         Gs_SendDatagram(report->socket, &buffer, buffer.len, 0, from, 8);
         return;
     }
-    if (size < 7) return;
-    if ((unsigned char)data[0] != 0xfe) return;
-    if ((unsigned char)data[1] != 0xfd) return;
-    if (report->retryCount > 0) report->retryCount = 0;
+    if (size < 7) {
+        return;
+    }
+    if ((unsigned char)data[0] != 0xfe) {
+        return;
+    }
+    if ((unsigned char)data[1] != 0xfd) {
+        return;
+    }
+    if (report->retryCount > 0) {
+        report->retryCount = 0;
+    }
     id = data + 3;
     tag = data[2];
     payload = data + 7;
@@ -43,23 +55,39 @@ void GsReport_HandleQueryPacket(GsReport *report, signed char *data, int size, S
         GsReport_AppendChallengeReply(report, &buffer, (char *)payload, size);
         break;
     case 2:
-        if (size > 32) size = 32;
+        if (size > 32) {
+            size = 32;
+        }
         buffer.data[0] = 5;
         memcpy(buffer.data + buffer.len, payload, size);
         buffer.len += size;
         break;
     case 4:
         /* An error number and a text. */
-        if (report->retryCount == -1) return;
-        for (i = 0; i < 4; i++) if (id[i] != report->id[i]) return;
-        if (size < 2) return;
+        if (report->retryCount == -1) {
+            return;
+        }
+        for (i = 0; i < 4; i++) {
+            if (id[i] != report->id[i]) {
+                return;
+            }
+        }
+        if (size < 2) {
+            return;
+        }
         report->retryCount = -1;
         report->failed(payload[0], (char *)payload + 1, report->user);
         return;
     case 6:
         /* A message with a number, which is sent back; a repeated one is dropped. */
-        for (i = 0; i < 4; i++) if (id[i] != report->id[i]) return;
-        if (size < 4) return;
+        for (i = 0; i < 4; i++) {
+            if (id[i] != report->id[i]) {
+                return;
+            }
+        }
+        if (size < 4) {
+            return;
+        }
         buffer.data[0] = 7;
         __memcpy(buffer.data + buffer.len, payload, 4);
         buffer.len += 4;

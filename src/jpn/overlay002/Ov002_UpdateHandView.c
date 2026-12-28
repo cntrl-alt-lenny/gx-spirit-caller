@@ -23,10 +23,10 @@ void Ov002_UpdateHandView(Ov002HandView *hand) {
         }
         entry++;
     }
-    if (hand->unkB0 == hand->unkAC) {
-        hand->unkAC = 0;
+    if (hand->previousHold == hand->arrowHold) {
+        hand->arrowHold = 0;
     }
-    hand->unkB0 = hand->unkAC;
+    hand->previousHold = hand->arrowHold;
     if (hand->shuffleTicks != 0) {
         hand->shuffleTicks = hand->shuffleTicks - 1;
         if (hand->shuffleTicks == HAND_SHUFFLE_TICKS / 2) {

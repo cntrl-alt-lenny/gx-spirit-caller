@@ -1,6 +1,5 @@
 #include "../game/ov002_effect_steps.h"
 
-extern char gOv002_DuelRequestAndReply[];
 extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov002_QueueShowTargetAtDeckTop(int player);
 extern void Ov002_QueueFlipDeckTopDisplay(int player);
@@ -25,7 +24,7 @@ int Ov002_ResolveJadeInsectWhistle(Ov002Effect *effect) {
         Ov002_QueueCommand(
                 (u16)(((1 - effect->player) ? DUEL_CMD_PLAYER_BIT : 0) |
                         DUEL_CMD_REORDER_DECK_CARD),
-                DECK, *(u16 *)(gOv002_DuelRequestAndReply + 0xb2), 0);
+                DECK, DUEL.replyValues[1], 0);
         Ov002_QueueFlipDeckTopDisplay(1 - effect->player);
         Ov002_QueueShowTargetAtDeckTop(1 - effect->player);
         Ov002_QueueFlipDeckTopDisplay(1 - effect->player);

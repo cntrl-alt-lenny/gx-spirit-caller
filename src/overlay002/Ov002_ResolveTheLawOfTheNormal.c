@@ -1,6 +1,6 @@
 #include "game/ov002_effect_steps.h"
 
-extern void Ov002_DiscardHandCard(int arg0, int arg1, int arg2);
+extern void Ov002_DiscardHandCard(int player, int handIndex, int opposing);
 extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
 extern int Ov002_GetFittingSlots(void *effect);
 

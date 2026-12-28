@@ -1,6 +1,6 @@
 #include "ov004_wifi.h"
 
-extern u8 gOv004_RowCursorCells[][2];
+extern const u8 gOv004_RowCursorCells[][2];
 
 /* Shows the cursor as two brackets, in one of four heights. */
 void Ov004_ShowRowCursor(int height, int left, int right, int y) {

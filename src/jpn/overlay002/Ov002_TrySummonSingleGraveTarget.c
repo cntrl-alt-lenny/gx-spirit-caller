@@ -5,7 +5,8 @@ extern int Ov002_CanSpecialSummonExceptSource(int player, int sourceId);
 extern int Ov002_GetTargetCopy(Ov002Effect *effect, int index);
 extern u32 Ov002_FindCard(u32 copy);
 extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
+        int sourceAndFlags);
 
 /* Summons the target if there is exactly one and it is still in a graveyard. Returns 1 then. */
 int Ov002_TrySummonSingleGraveTarget(Ov002Effect *effect) {
@@ -17,7 +18,7 @@ int Ov002_TrySummonSingleGraveTarget(Ov002Effect *effect) {
     if (Ov002_CanSpecialSummonExceptSource(effect->player, effect->id) == 0) {
         return 0;
     }
-    if (effect->unk7 != 1) {
+    if (effect->choiceCount != 1) {
         goto fail;
     }
     {
@@ -37,7 +38,8 @@ int Ov002_TrySummonSingleGraveTarget(Ov002Effect *effect) {
         if (Ov002_CanSpecialSummonFromGrave(player, gravePlayer, graveIndex) == 0) {
             goto fail;
         }
-        Ov002_StartSpecialSummonAskPosition(player, &DUEL.players[gravePlayer & 1].grave[graveIndex], 1,
+        Ov002_StartSpecialSummonAskPosition(player, &DUEL.players[gravePlayer &
+                1].grave[graveIndex], 1,
                 (int)effect->id << 16);
     }
     return 1;

@@ -6,9 +6,9 @@
 
 extern const UiArea gOv004_MacAddressArea;    /* where the MAC address goes */
 extern const UiArea gOv004_WifiIdArea;    /* where the identity goes */
-extern const u16 gOv004_MacAddressFormat[];     /* L"%02X-%02X-%02X-%02X-%02X-%02X" */
-extern const u16 gOv004_WifiIdFormat[];     /* L"%04d-%04d-%04d-%04d" */
-extern const u16 gOv004_NoWifiId[];     /* L"-------------------" */
+extern u16 gOv004_MacAddressFormat[];     /* L"%02X-%02X-%02X-%02X-%02X-%02X" */
+extern u16 gOv004_WifiIdFormat[];     /* L"%04d-%04d-%04d-%04d" */
+extern u16 gOv004_NoWifiId[];     /* L"-------------------" */
 
 extern void OS_GetMacAddress(u8 *dst);
 struct DwcConsoleId;

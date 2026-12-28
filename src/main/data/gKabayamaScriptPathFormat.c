@@ -1,3 +1,5 @@
+#include "game/data_strings.h"
+
 /* gKabayamaScriptPathFormat (32 bytes, 4-aligned): OS_SPrintf-style format string.
  * "/BSC/ACDM_KABAYAMA_%s%d.bysc" (28 chars + NUL, zero-padded to 32 bytes
  * (automatic from array size > literal length)).

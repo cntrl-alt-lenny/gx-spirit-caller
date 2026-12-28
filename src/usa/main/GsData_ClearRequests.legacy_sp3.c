@@ -1,9 +1,10 @@
+#include "../game/data_strings.h"
+
 typedef struct Buffer { unsigned char bytes[16]; } Buffer;
 struct DArray;
 extern struct DArray *gGsDataRequests;
 extern Buffer data_020bec68;
 extern signed char gGsDataClosedMessageXorKey[];
-extern signed char *gGsDataXorKey;
 extern int DArray_GetCount(void *array);
 extern void DArray_FreeArray(struct DArray *array);
 extern void GsData_XorWithKey(signed char *buf, int len);

@@ -1,9 +1,8 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CanSpecialSummon(int player);
+extern int Ov002_CountActiveCards(int id);
 
-/* The acting side can Special Summon and has a Fusion Monster to choose for this card. */
 int Ov002_CanActivateFusionFromList(Ov002Effect *effect, Ov002Effect *previous) {
     u32 swapPlayer = effect->swapPlayer;
     u32 player = effect->player ^ swapPlayer;
@@ -15,6 +14,7 @@ int Ov002_CanActivateFusionFromList(Ov002Effect *effect, Ov002Effect *previous) 
         return 0;
     }
     if ((int)player == DUEL_INFO.localPlayer) {
+        /* Set the local reason code before testing the list, even if the test succeeds. */
         TURN.unkd80 = 14;
     }
     if (Ov002_CountListableCards(player, effect->id, 0) == 0) {

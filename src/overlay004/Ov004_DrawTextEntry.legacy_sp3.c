@@ -1,8 +1,7 @@
 #include "ov004_wifi.h"
 
-extern u8 gOv004_TextEntryColumns[];
-extern u8 gOv004_TextEntryRows[];
-extern u16 gOv004_TextEntryCellSize[];
+extern const u8 gOv004_TextEntryColumns[];
+extern const u16 gOv004_TextEntryCellSize[];
 
 void Ov004_DrawTextEntry(void) {
     UiArea area = {0, 0, 0, 0};
@@ -12,12 +11,12 @@ void Ov004_DrawTextEntry(void) {
     u8 y2;
     u8 c;
 
-    area.y = gOv004_TextEntryRows[0];
+    area.y = gOv004_TextEntryRows.values[0];
     area.width = gOv004_TextEntryCellSize[0];
     area.height = gOv004_TextEntryCellSize[1];
     Ov004_ClearCanvas(gOv004_TextEntry->canvas, 0);
     i = 0;
-    y2 = gOv004_TextEntryRows[1];
+    y2 = gOv004_TextEntryRows.values[1];
     col = i;
     str[1] = 0;
     for (; i < 0x20; i++, col++) {

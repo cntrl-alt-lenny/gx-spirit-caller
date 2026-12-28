@@ -1,3 +1,5 @@
+#include "game/digest_tables.h"
+
 /* gCpsMd5WordOrder -- MD5 message-schedule index table (the "g" function),
  * one 16-entry row per compression round (64 bytes, 4x16).
  *

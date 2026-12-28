@@ -206,3 +206,67 @@ src/usa/overlay017/sinit_ov017_021b7eb4.c:
 src/usa/overlay017/sinit_ov017_021b7ee0.c:
     complete
     .init start:0x021b7ee0 end:0x021b7f0c
+
+src/usa/overlay017/data/gOv017_PdaSpriteFiles.c:
+    complete
+    .rodata start:0x021b7d7c end:0x021b7d8c
+
+src/usa/overlay017/gOv017_StatusSpiritCards.c:
+    complete
+    .rodata start:0x021b7d8c end:0x021b7dd0
+
+src/usa/overlay017/gOv017_ScrollBarAreas.c:
+    complete
+    .rodata start:0x021b7dd0 end:0x021b7df8
+
+src/usa/overlay017/gOv017_ListSpiritCards.c:
+    complete
+    .rodata start:0x021b7df8 end:0x021b7e3c
+
+src/usa/overlay017/gOv017_FloatOffsets.c:
+    complete
+    .rodata start:0x021b7e3c end:0x021b7e5c
+
+src/usa/overlay017/gOv017_ClosetSteps.c:
+    complete
+    .data start:0x021b7f20 end:0x021b7f30
+
+src/usa/overlay017/data/gOv017_PathPdaObjNcer.c:
+    complete
+    .data start:0x021b7f30 end:0x021b7fa0
+
+src/usa/overlay017/gOv017_ClothesButton.c:
+    complete
+    .data start:0x021b7fa0 end:0x021b7fb4
+
+src/usa/overlay017/gOv017_SpiritButton.c:
+    complete
+    .data start:0x021b7fb4 end:0x021b7fc8
+
+src/usa/overlay017/gOv017_BackButton.c:
+    complete
+    .data start:0x021b7fc8 end:0x021b7fd4
+
+src/usa/overlay017/data/gOv017_PathClosetUebg.c:
+    complete
+    .data start:0x021b7fd4 end:0x021b8028
+
+src/usa/overlay017/data/gOv017_TimeCharacters.c:
+    complete
+    .data start:0x021b8028 end:0x021b806c
+
+src/usa/overlay017/gOv017_ListOkButton.c:
+    complete
+    .data start:0x021b806c end:0x021b8080
+
+src/usa/overlay017/data/gOv017_PathHuku.c:
+    complete
+    .data start:0x021b8080 end:0x021b8128
+
+src/usa/overlay017/data/ov017_characterPaths.c:
+    complete
+    .data start:0x021b8138 end:0x021b8370
+
+src/usa/overlay017/data/gOv017_PathBustupNcer.c:
+    complete
+    .data start:0x021b8370 end:0x021b8420

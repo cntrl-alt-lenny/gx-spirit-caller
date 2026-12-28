@@ -1,3 +1,5 @@
+#include "game/file_names.h"
+
 #include <nitro/fs.h>
 
 /* Using the shared, writable gSave here changes the language lookup code. */
@@ -7,7 +9,6 @@ struct Settings {
     unsigned int rest : 29;
 };
 extern const struct Settings gSave;
-extern const char *gLanguageSuffixes[];
 
 int LocalizedFile_Open(void *file, const char *path) {
     char localPath[32];

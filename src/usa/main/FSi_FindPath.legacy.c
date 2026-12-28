@@ -1,42 +1,35 @@
 #include <nitro/fs_inner.h>
 #include "../game/file_system.h"
 
-typedef FSArchive Node;
-
-typedef struct Path {
-    Node *node;
-    unsigned short a, b;
-    int c;
-} Path;
-
-typedef struct Context {
-    int pad[2];
-    Node *node;
-    int pad2[9];
-    Path path;
+typedef struct {
+    FsQueueLink link;
+    FSArchive *archive;
+    int pad0c[9];
+    FsDirPosition start;
     const unsigned char *name;
-    int mode;
-    int value;
-} Context;
+    int isDirectory;
+    void *result;
+} PathRequest;
 
 extern FSArchive *FS_FindArchive(const char *name, int length);
-extern Path gFsCurrentDir;
+extern FsDirPosition gFsCurrentDir;
 
-static inline int has_flag(Node *node) {
-    return (node->flags & 2) ? 1 : 0;
+static inline int has_flag(FSArchive *archive) {
+    return (archive->flags & FS_ARCHIVE_LOADED) ? 1 : 0;
 }
 
+/* A leading slash selects the root. A short name followed by a colon selects an archive. */
 int FSi_FindPath(FsFile *file, const unsigned char *name, void *fileId, FsDirPosition *dir) {
-    Context *ctx = (Context *)file;
-    Path path;
+    PathRequest *request = (PathRequest *)file;
+    FsDirPosition path;
     int i;
-    Node *node;
+    FSArchive *archive;
 
     if (*name == '/' || *name == '\\') {
-        path.node = gFsCurrentDir.node;
-        path.a = 0;
-        path.c = 0;
-        path.b = 0;
+        path.archive = gFsCurrentDir.archive;
+        path.dirId = 0;
+        path.position = 0;
+        path.fileId = 0;
         name++;
     } else {
         path = gFsCurrentDir;
@@ -45,17 +38,17 @@ int FSi_FindPath(FsFile *file, const unsigned char *name, void *fileId, FsDirPos
                 break;
             }
             if (name[i] == ':') {
-                node = FS_FindArchive((const char *)name, i);
-                if (node == 0) {
+                archive = FS_FindArchive((const char *)name, i);
+                if (archive == 0) {
                     return 0;
                 }
-                if (has_flag(node) == 0) {
+                if (has_flag(archive) == 0) {
                     return 0;
                 }
-                path.node = node;
-                path.c = 0;
-                path.b = 0;
-                path.a = 0;
+                path.archive = archive;
+                path.position = 0;
+                path.fileId = 0;
+                path.dirId = 0;
                 name += i + 1;
                 if (*name == '/' || *name == '\\') {
                     name++;
@@ -64,15 +57,15 @@ int FSi_FindPath(FsFile *file, const unsigned char *name, void *fileId, FsDirPos
             }
         }
     }
-    ctx->node = path.node;
-    ctx->name = name;
-    ctx->path = path;
+    request->archive = path.archive;
+    request->name = name;
+    request->start = path;
     if (dir != 0) {
-        ctx->mode = 1;
-        ctx->value = (int)dir;
+        request->isDirectory = 1;
+        request->result = dir;
     } else {
-        ctx->mode = 0;
-        ctx->value = (int)fileId;
+        request->isDirectory = 0;
+        request->result = fileId;
     }
-    return FSi_SendCommand(file, 4);
+    return FSi_SendCommand(file, FS_COMMAND_FIND_PATH);
 }

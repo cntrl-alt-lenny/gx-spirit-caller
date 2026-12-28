@@ -1,7 +1,7 @@
+#include "game/ov002_tables.h"
 #include "game/ov002_dialog.h"
 #include "game/scene2d.h"
 
-extern void *gOv002_DialogBasePaths[6];    /* one path is there twice */
 extern char gOv002_DialogSpritesPath[], gOv002_DialogTextColoursPath[];
 
 /* Closes the dialogue and loads its graphics. Of the files in the table only the palettes

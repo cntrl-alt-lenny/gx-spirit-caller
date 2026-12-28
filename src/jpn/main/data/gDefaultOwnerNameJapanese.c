@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "../../game/story_tables.h"
 
-int gDefaultOwnerNameJapanese = 0x4881;
+char gDefaultOwnerNameJapanese[4] = "\x81\x48";

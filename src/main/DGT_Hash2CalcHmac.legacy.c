@@ -1,6 +1,7 @@
+#include "game/digest_tables.h"
+
 #include "game/digest_callbacks.h"
 
-extern DigestCallbacks gDgtHash2HmacTemplate;
 extern void DGT_Hash2GetDigest(Sha1Ctx *ctx, unsigned char *out);
 extern void DGT_Hash2SetSource(Sha1Ctx *ctx, const unsigned char *data, unsigned int len);
 extern void DGT_Hash2Reset(Sha1Ctx *ctx);
@@ -12,7 +13,8 @@ void DGT_Hash2CalcHmac(unsigned char *output, const unsigned char *data, int siz
     unsigned char small[0x14];
     DigestCallbacks desc;
     char large[0x68];
-    desc = gDgtHash2HmacTemplate;
+    /* The original copies a full descriptor across the six-word label. */
+    desc = *(DigestCallbacks *)gDgtHash2HmacTemplate;
     desc.ctx = (Sha1Ctx *)large;
     desc.digest = small;
     desc.init = DGT_Hash2Reset;

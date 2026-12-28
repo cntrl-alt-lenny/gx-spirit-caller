@@ -1,7 +1,8 @@
 #include "game/ov002_effect_steps.h"
 
 extern int Ov002_CountInGraveByType(int player, int type);
-extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource, u16 kind,
+extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
+        u16 kindAndParameter,
         u16 value);
 extern int Ov002_TrySummonSingleGraveTarget(Ov002Effect *effect);
 

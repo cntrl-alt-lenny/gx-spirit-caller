@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "game/network_text.h"
 
-int gDwcStatusPlayerCountKey = 0x4e4353;
+char gDwcStatusPlayerCountKey[4] = "SCN";

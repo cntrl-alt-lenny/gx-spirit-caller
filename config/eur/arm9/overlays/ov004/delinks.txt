@@ -5,6 +5,170 @@
     .data       start:0x02209aa0 end:0x0220b500 kind:data align:32
     .bss        start:0x0220b500 end:0x02293d00 kind:bss align:32
 
+src/overlay004/data/gOv004_KeyboardRowButtons.c:
+    complete
+    .rodata start:0x02209024 end:0x0220902c
+
+src/overlay004/data/gOv004_KeyboardRowKeys.c:
+    complete
+    .rodata start:0x0220902c end:0x02209034
+
+src/overlay004/data/gOv004_KeyboardRowFunctionKeys.c:
+    complete
+    .rodata start:0x02209034 end:0x0220903c
+
+src/overlay004/data/gOv004_FunctionKeyCodes.c:
+    complete
+    .rodata start:0x0220903c end:0x02209044
+
+src/overlay004/data/gOv004_NumberPadRowButtons.c:
+    complete
+    .rodata start:0x022092f8 end:0x02209300
+
+src/overlay004/data/gOv004_NumberPadRowDigits.c:
+    complete
+    .rodata start:0x02209300 end:0x02209308
+
+src/overlay004/data/gOv004_NumberPadRowSmallKeys.c:
+    complete
+    .rodata start:0x02209308 end:0x02209310
+
+src/overlay004/data/gOv004_NumberPadLabelArea.c:
+    complete
+    .rodata start:0x02209310 end:0x02209318
+
+src/overlay004/data/gOv004_TopMenuPalettes.c:
+    complete
+    .rodata start:0x022093f4 end:0x022093f8
+
+src/overlay004/data/gOv004_PathYbBgStep11Ncl.c:
+    complete
+    .rodata start:0x02209418 end:0x02209430
+
+src/overlay004/data/gOv004_PathYbBgOptionNcl.c:
+    complete
+    .rodata start:0x02209448 end:0x02209460
+
+src/overlay004/data/gOv004_PathYbBgOption1Ncl.c:
+    complete
+    .rodata start:0x02209460 end:0x02209478
+
+src/overlay004/data/gOv004_SearchAgainPalette.c:
+    complete
+    .rodata start:0x022094b0 end:0x022094b4
+
+src/overlay004/data/gOv004_PathYbBgStep31Ncl.c:
+    complete
+    .rodata start:0x022094bc end:0x022094d4
+
+src/overlay004/data/gOv004_PathXb4ApListBackNsc.c:
+    complete
+    .rodata start:0x022094d4 end:0x022094f0
+
+src/overlay004/data/gOv004_TextEntryQuestions.c:
+    complete
+    .rodata start:0x0220954c end:0x02209554
+
+src/overlay004/data/gOv004_TextEntrySetters.c:
+    complete
+    .rodata start:0x02209554 end:0x0220955c
+
+src/overlay004/data/gOv004_AddressGroupMaximum.c:
+    complete
+    .rodata start:0x0220956c end:0x02209570
+
+src/overlay004/data/gOv004_AddressEntryMessages.c:
+    complete
+    .rodata start:0x02209574 end:0x0220957c
+
+src/overlay004/data/gOv004_AddressEntryCellArea.c:
+    complete
+    .rodata start:0x0220957c end:0x02209584
+
+src/overlay004/data/gOv004_AddressEntryGetters.c:
+    complete
+    .rodata start:0x02209590 end:0x022095a4
+
+src/overlay004/data/gOv004_AddressEntrySetters.c:
+    complete
+    .rodata start:0x022095a4 end:0x022095b8
+
+src/overlay004/data/gOv004_TestErrorTextArea.c:
+    complete
+    .rodata start:0x022095c0 end:0x022095c8
+
+src/overlay004/data/gOv004_SlotSettingsButtonPalettes.c:
+    complete
+    .rodata start:0x022095e0 end:0x022095e4
+
+src/overlay004/data/gOv004_SlotSettingsChoiceItems.c:
+    complete
+    .rodata start:0x022095e4 end:0x022095e8
+
+src/overlay004/data/gOv004_SlotSettingsItemCursors.c:
+    complete
+    .rodata start:0x0220962c end:0x0220963c
+
+src/overlay004/data/gOv004_PathYbBgStep2Ncl.c:
+    complete
+    .rodata start:0x02209660 end:0x02209678
+
+src/overlay004/data/gOv004_PathYbBgStep21Ncl.c:
+    complete
+    .rodata start:0x02209678 end:0x02209690
+
+src/overlay004/data/gOv004_PathJb3ListBackNsc.c:
+    complete
+    .rodata start:0x02209690 end:0x022096a8
+
+src/overlay004/data/gOv004_ConnectionMenuPalettes.c:
+    complete
+    .rodata start:0x022096f4 end:0x022096f8
+
+src/overlay004/data/gOv004_ConnectionStatusPalettes.c:
+    complete
+    .rodata start:0x022096f8 end:0x022096fc
+
+src/overlay004/data/gOv004_PathYbBgStep11Ncl2.c:
+    complete
+    .rodata start:0x02209704 end:0x0220971c
+
+src/overlay004/data/gOv004_SlotMenuPalettes.c:
+    complete
+    .rodata start:0x022097a4 end:0x022097a8
+
+src/overlay004/data/gOv004_PathYbBgStep21Ncl2.c:
+    complete
+    .rodata start:0x022097b0 end:0x022097c8
+
+src/overlay004/data/gOv004_ConnectionTestParams.c:
+    complete
+    .rodata start:0x02209868 end:0x02209874
+
+src/overlay004/data/gOv004_SettingsSavedMessages.c:
+    complete
+    .rodata start:0x02209874 end:0x02209880
+
+src/overlay004/data/gOv004_SetupDialogCells.c:
+    complete
+    .rodata start:0x0220996c end:0x02209974
+
+src/overlay004/data/gOv004_SetupDialogDimsSecondWindow.c:
+    complete
+    .rodata start:0x0220997c end:0x02209984
+
+src/overlay004/data/gOv004_WarpTag.c:
+    complete
+    .data start:0x0220a404 end:0x0220a40c
+
+src/overlay004/data/gOv004_PathJbBgHlNcg.c:
+    complete
+    .data start:0x0220a640 end:0x0220a654
+
+
+
+
+
 src/overlay004/Ov004_GetWifiText.c:
     complete
     .text start:0x021c9d60 end:0x021c9d8c
@@ -1560,6 +1724,7 @@ src/overlay004/Ov004_SlideBarOut.legacy_sp3.c:
 src/overlay004/Ov004_ReadBarButtons.legacy_sp3.c:
     complete
     .text start:0x021e3314 end:0x021e34a4
+    .rodata start:0x02208f78 end:0x02208f80
 
 src/overlay004/Ov004_DelayBarButtons.legacy_sp3.c:
     complete
@@ -1624,6 +1789,7 @@ src/overlay004/Ov004_GetTextFlags.legacy_sp3.c:
 src/overlay004/Ov004_ShowMessageWithName.legacy_sp3.c:
     complete
     .text start:0x021e3944 end:0x021e3a0c
+    .rodata start:0x02208fd8 end:0x02208ff0
 
 src/overlay004/Ov004_ShowMessage.legacy_sp3.c:
     complete
@@ -1729,45 +1895,10 @@ src/overlay004/Ov004_MoveKeyboardCursor.legacy_sp3.c:
     complete
     .text start:0x021e44b0 end:0x021e4934
 
-src/overlay004/Ov004_ShowKeyboardCursor.legacy_sp3.c:
+src/overlay004/ov004_functionKeys.legacy_sp3.c:
     complete
-    .text start:0x021e4934 end:0x021e4a10
-
-src/overlay004/Ov004_SetKeyLit.legacy_sp3.c:
-    complete
-    .text start:0x021e4a10 end:0x021e4aec
-
-src/overlay004/Ov004_SetKeyboardLayout.legacy_sp3.c:
-    complete
-    .text start:0x021e4aec end:0x021e4b78
-
-src/overlay004/Ov004_PlaceKeyboardRow.legacy_sp3.c:
-    complete
-    .text start:0x021e4b78 end:0x021e4e24
-
-src/overlay004/Ov004_ReadKeyboardButtons.legacy_sp3.c:
-    complete
-    .text start:0x021e4e24 end:0x021e5050
-
-src/overlay004/Ov004_LightKey.legacy_sp3.c:
-    complete
-    .text start:0x021e5050 end:0x021e50a4
-
-src/overlay004/Ov004_HandleKeyHeld.legacy_sp3.c:
-    complete
-    .text start:0x021e50a4 end:0x021e52a8
-
-src/overlay004/Ov004_ToggleShift.legacy_sp3.c:
-    complete
-    .text start:0x021e52a8 end:0x021e52e0
-
-src/overlay004/Ov004_ToggleCaps.legacy_sp3.c:
-    complete
-    .text start:0x021e52e0 end:0x021e5318
-
-src/overlay004/Ov004_HandleKeyReleased.legacy_sp3.c:
-    complete
-    .text start:0x021e5318 end:0x021e5600
+    .text start:0x021e4934 end:0x021e5600
+    .rodata start:0x0220904c end:0x022091fc
 
 src/overlay004/Ov004_HandleKeyTouched.legacy_sp3.c:
     complete
@@ -1852,6 +1983,7 @@ src/overlay004/Ov004_MoveNumberPadCursor.legacy_sp3.c:
 src/overlay004/Ov004_ShowNumberPadCursor.legacy_sp3.c:
     complete
     .text start:0x021e63a0 end:0x021e642c
+    .rodata start:0x02209378 end:0x022093b0
 
 src/overlay004/Ov004_SetNumberPadKeyLit.legacy_sp3.c:
     complete
@@ -2117,57 +2249,10 @@ src/overlay004/Ov004_LightTopMenuChoice.legacy_sp3.c:
     complete
     .text start:0x021e8998 end:0x021e89e8
 
-src/overlay004/Ov004_MoveTopMenuCursor.legacy_sp3.c:
+src/overlay004/ov004_topMenu.legacy_sp3.c:
     complete
-    .text start:0x021e89e8 end:0x021e8a6c
-
-src/overlay004/Ov004_LeaveTopMenu.legacy_sp3.c:
-    complete
-    .text start:0x021e8a6c end:0x021e8b30
-
-src/overlay004/Ov004_FadeOutTopMenu.legacy_sp3.c:
-    complete
-    .text start:0x021e8b30 end:0x021e8b88
-
-src/overlay004/Ov004_CloseTopMenu.legacy_sp3.c:
-    complete
-    .text start:0x021e8b88 end:0x021e8bb0
-
-src/overlay004/Ov004_HandleTopMenuAnswer.legacy_sp3.c:
-    complete
-    .text start:0x021e8bb0 end:0x021e8c10
-
-src/overlay004/Ov004_UpdateTopMenu.legacy_sp3.c:
-    complete
-    .text start:0x021e8c10 end:0x021e8c14
-
-src/overlay004/Ov004_ReadTopMenuInput.legacy_sp3.c:
-    complete
-    .text start:0x021e8c14 end:0x021e8d64
-
-src/overlay004/Ov004_RunTopMenu.legacy_sp3.c:
-    complete
-    .text start:0x021e8d64 end:0x021e8d80
-
-src/overlay004/Ov004_WaitForTopMenuBar.legacy_sp3.c:
-    complete
-    .text start:0x021e8d80 end:0x021e8db4
-
-src/overlay004/Ov004_WaitForTopMenuFade.legacy_sp3.c:
-    complete
-    .text start:0x021e8db4 end:0x021e8e00
-
-src/overlay004/Ov004_FadeInTopMenu.legacy_sp3.c:
-    complete
-    .text start:0x021e8e00 end:0x021e8e5c
-
-src/overlay004/Ov004_LoadTopMenu.legacy_sp3.c:
-    complete
-    .text start:0x021e8e5c end:0x021e8f50
-
-src/overlay004/Ov004_OpenTopMenu.legacy_sp3.c:
-    complete
-    .text start:0x021e8f50 end:0x021e8fd4
+    .text start:0x021e89e8 end:0x021e8fd4
+    .rodata start:0x02209408 end:0x02209418
 
 src/overlay004/Ov004_WaitForEraseDialogClosed.legacy_sp3.c:
     complete
@@ -2329,57 +2414,10 @@ src/overlay004/Ov004_LightOptionsMenuChoice.legacy_sp3.c:
     complete
     .text start:0x021e9c44 end:0x021e9c78
 
-src/overlay004/Ov004_MoveOptionsMenuCursor.legacy_sp3.c:
+src/overlay004/ov004_optionsMenu.legacy_sp3.c:
     complete
-    .text start:0x021e9c78 end:0x021e9d18
-
-src/overlay004/Ov004_LeaveOptionsMenu.legacy_sp3.c:
-    complete
-    .text start:0x021e9d18 end:0x021e9e58
-
-src/overlay004/Ov004_FadeOutOptionsMenu.legacy_sp3.c:
-    complete
-    .text start:0x021e9e58 end:0x021e9ec8
-
-src/overlay004/Ov004_CloseOptionsMenu.legacy_sp3.c:
-    complete
-    .text start:0x021e9ec8 end:0x021e9ef0
-
-src/overlay004/Ov004_HandleOptionsMenuAnswer.legacy_sp3.c:
-    complete
-    .text start:0x021e9ef0 end:0x021e9f9c
-
-src/overlay004/Ov004_UpdateOptionsMenu.legacy_sp3.c:
-    complete
-    .text start:0x021e9f9c end:0x021e9fa0
-
-src/overlay004/Ov004_ReadOptionsMenuInput.legacy_sp3.c:
-    complete
-    .text start:0x021e9fa0 end:0x021ea0b0
-
-src/overlay004/Ov004_RunOptionsMenu.legacy_sp3.c:
-    complete
-    .text start:0x021ea0b0 end:0x021ea0cc
-
-src/overlay004/Ov004_WaitForOptionsMenuBar.legacy_sp3.c:
-    complete
-    .text start:0x021ea0cc end:0x021ea100
-
-src/overlay004/Ov004_WaitForOptionsMenuFade.legacy_sp3.c:
-    complete
-    .text start:0x021ea100 end:0x021ea14c
-
-src/overlay004/Ov004_FadeInOptionsMenu.legacy_sp3.c:
-    complete
-    .text start:0x021ea14c end:0x021ea1a8
-
-src/overlay004/Ov004_LoadOptionsMenu.legacy_sp3.c:
-    complete
-    .text start:0x021ea1a8 end:0x021ea344
-
-src/overlay004/Ov004_OpenOptionsMenu.legacy_sp3.c:
-    complete
-    .text start:0x021ea344 end:0x021ea438
+    .text start:0x021e9c78 end:0x021ea438
+    .rodata start:0x02209490 end:0x022094a8
 
 src/overlay004/Ov004_HandleMoveSendingEvent.legacy_sp3.c:
     complete
@@ -2888,6 +2926,7 @@ src/overlay004/Ov004_MoveAccessPointCursor.legacy_sp3.c:
 src/overlay004/Ov004_ShowAccessPointCursor.legacy_sp3.c:
     complete
     .text start:0x021ecbe4 end:0x021ecc38
+    .rodata start:0x02209518 end:0x02209540
 
 src/overlay004/Ov004_SendAccessPointScroll.legacy_sp3.c:
     complete
@@ -3180,6 +3219,7 @@ src/overlay004/Ov004_FadeInTestFailed.legacy_sp3.c:
 src/overlay004/Ov004_ShowTestError.legacy_sp3.c:
     complete
     .text start:0x021efcf8 end:0x021f00d0
+    .rodata start:0x022095c8 end:0x022095e0
 
 src/overlay004/Ov004_LoadTestFailed.legacy_sp3.c:
     complete
@@ -3232,6 +3272,7 @@ src/overlay004/Ov004_UpdateSlotSettingsItem.legacy_sp3.c:
 src/overlay004/Ov004_ShowSlotSettingsCursor.legacy_sp3.c:
     complete
     .text start:0x021f085c end:0x021f0944
+    .rodata start:0x022096c0 end:0x022096f0
 
 src/overlay004/Ov004_SendSlotSettingsScroll.legacy_sp3.c:
     complete
@@ -3683,11 +3724,8 @@ src/overlay004/Ov004_WaitForEraseSlotDialogClosed.legacy_sp3.c:
 
 src/overlay004/Ov004_HandleEraseSlotDialogAnswer.legacy_sp3.c:
     complete
-    .text start:0x021f43c8 end:0x021f4540
-
-src/overlay004/Ov004_LightEraseSlotButton.legacy_sp3.c:
-    complete
-    .text start:0x021f4540 end:0x021f45d8
+    .text start:0x021f43c8 end:0x021f45d8
+    .rodata start:0x0220971c end:0x02209734
 
 src/overlay004/Ov004_MoveConnectionMenuCursor.legacy_sp3.c:
     complete
@@ -3696,6 +3734,7 @@ src/overlay004/Ov004_MoveConnectionMenuCursor.legacy_sp3.c:
 src/overlay004/Ov004_ShowConnectionMenuCursor.legacy_sp3.c:
     complete
     .text start:0x021f47f8 end:0x021f4880
+    .rodata start:0x0220976c end:0x022097a4
 
 src/overlay004/Ov004_LeaveConnectionMenu.legacy_sp3.c:
     complete
@@ -3753,57 +3792,10 @@ src/overlay004/Ov004_LightSlotMenuChoice.legacy_sp3.c:
     complete
     .text start:0x021f5118 end:0x021f5178
 
-src/overlay004/Ov004_MoveSlotMenuCursor.legacy_sp3.c:
+src/overlay004/ov004_slotMenu.legacy_sp3.c:
     complete
-    .text start:0x021f5178 end:0x021f5270
-
-src/overlay004/Ov004_LeaveSlotMenu.legacy_sp3.c:
-    complete
-    .text start:0x021f5270 end:0x021f53d0
-
-src/overlay004/Ov004_FadeOutSlotMenu.legacy_sp3.c:
-    complete
-    .text start:0x021f53d0 end:0x021f5440
-
-src/overlay004/Ov004_CloseSlotMenu.legacy_sp3.c:
-    complete
-    .text start:0x021f5440 end:0x021f5468
-
-src/overlay004/Ov004_HandleSlotMenuAnswer.legacy_sp3.c:
-    complete
-    .text start:0x021f5468 end:0x021f54c8
-
-src/overlay004/Ov004_UpdateSlotMenu.legacy_sp3.c:
-    complete
-    .text start:0x021f54c8 end:0x021f54cc
-
-src/overlay004/Ov004_ReadSlotMenuInput.legacy_sp3.c:
-    complete
-    .text start:0x021f54cc end:0x021f5674
-
-src/overlay004/Ov004_RunSlotMenu.legacy_sp3.c:
-    complete
-    .text start:0x021f5674 end:0x021f5690
-
-src/overlay004/Ov004_WaitForSlotMenuBar.legacy_sp3.c:
-    complete
-    .text start:0x021f5690 end:0x021f56c4
-
-src/overlay004/Ov004_WaitForSlotMenuFade.legacy_sp3.c:
-    complete
-    .text start:0x021f56c4 end:0x021f5710
-
-src/overlay004/Ov004_FadeInSlotMenu.legacy_sp3.c:
-    complete
-    .text start:0x021f5710 end:0x021f576c
-
-src/overlay004/Ov004_LoadSlotMenu.legacy_sp3.c:
-    complete
-    .text start:0x021f576c end:0x021f5860
-
-src/overlay004/Ov004_OpenSlotMenu.legacy_sp3.c:
-    complete
-    .text start:0x021f5860 end:0x021f5990
+    .text start:0x021f5178 end:0x021f5990
+    .rodata start:0x02209828 end:0x02209868
 
 src/overlay004/Ov004_FreeTestMemory.legacy_sp3.c:
     complete
@@ -4489,49 +4481,10 @@ src/overlay004/Ov004_WaitBeforeSetupDialogSlidesOut.legacy_sp3.c:
     complete
     .text start:0x021fa1c0 end:0x021fa208
 
-src/overlay004/Ov004_LightSetupDialogButton.legacy_sp3.c:
+src/overlay004/ov004_setupDialog.legacy_sp3.c:
     complete
-    .text start:0x021fa208 end:0x021fa2c8
-
-src/overlay004/Ov004_HideEntriesOffScreen.legacy_sp3.c:
-    complete
-    .text start:0x021fa2c8 end:0x021fa354
-
-src/overlay004/Ov004_PlaceSetupDialog.legacy_sp3.c:
-    complete
-    .text start:0x021fa354 end:0x021fa508
-
-src/overlay004/Ov004_UpdateTimedSetupDialog.legacy_sp3.c:
-    complete
-    .text start:0x021fa508 end:0x021fa580
-
-src/overlay004/Ov004_UpdateSetupDialog.legacy_sp3.c:
-    complete
-    .text start:0x021fa580 end:0x021fa6d8
-
-src/overlay004/Ov004_SlideSetupDialogIn.legacy_sp3.c:
-    complete
-    .text start:0x021fa6d8 end:0x021fa7bc
-
-src/overlay004/Ov004_DimBehindSetupDialog.legacy_sp3.c:
-    complete
-    .text start:0x021fa7bc end:0x021fa81c
-
-src/overlay004/Ov004_IsSetupDialogOpen.legacy_sp3.c:
-    complete
-    .text start:0x021fa81c end:0x021fa838
-
-src/overlay004/Ov004_GetSetupDialogAnswer.legacy_sp3.c:
-    complete
-    .text start:0x021fa838 end:0x021fa84c
-
-src/overlay004/Ov004_CloseSetupDialog.legacy_sp3.c:
-    complete
-    .text start:0x021fa84c end:0x021fa898
-
-src/overlay004/Ov004_OpenSetupDialog.legacy_sp3.c:
-    complete
-    .text start:0x021fa898 end:0x021fabf0
+    .text start:0x021fa208 end:0x021fabf0
+    .rodata start:0x02209998 end:0x02209a34
 
 src/overlay004/Ov004_FindMbChild.legacy_sp3.c:
     complete
@@ -5056,6 +5009,7 @@ src/overlay004/Ov004_SendCanvas.legacy_sp3.c:
 src/overlay004/Ov004_CreateDisplayCanvas.legacy_sp3.c:
     complete
     .text start:0x021ff18c end:0x021ff314
+    .rodata start:0x02209a48 end:0x02209a50
 
 src/overlay004/Ov004_FreeSpriteCanvas.legacy_sp3.c:
     complete
@@ -5349,13 +5303,295 @@ src/overlay004/data/gOv004_AesTd2.c:
     complete
     .rodata start:0x02206760 end:0x02206b60
 
+src/overlay004/data/gOv004_AesTd3.c:
+    complete
+    .rodata start:0x02206b60 end:0x02206f60
+
+src/overlay004/data/gOv004_AesTd4.c:
+    complete
+    .rodata start:0x02206f60 end:0x02207360
+
+src/overlay004/data/gOv004_AesTe0.c:
+    complete
+    .rodata start:0x02207360 end:0x02207760
+
+src/overlay004/data/gOv004_AesTe1.c:
+    complete
+    .rodata start:0x02207760 end:0x02207b60
+
+src/overlay004/data/gOv004_AesTe2.c:
+    complete
+    .rodata start:0x02207b60 end:0x02207f60
+
+src/overlay004/data/gOv004_AesTe3.c:
+    complete
+    .rodata start:0x02207f60 end:0x02208360
+
+src/overlay004/data/gOv004_AesTe4.c:
+    complete
+    .rodata start:0x02208360 end:0x02208760
+
+src/overlay004/data/gOv004_AesTd0.c:
+    complete
+    .rodata start:0x02208760 end:0x02208b60
+
+src/overlay004/data/gOv004_AesTd1.c:
+    complete
+    .rodata start:0x02208b60 end:0x02208f60
+
+src/overlay004/data/gOv004_WaitIconPalettes.c:
+    complete
+    .rodata start:0x02208f60 end:0x02208f78
+
+src/overlay004/data/gOv004_BarButtonCells.c:
+    complete
+    .rodata start:0x02208f80 end:0x02208fa0
+
+src/overlay004/data/gOv004_TopMessageBox.c:
+    complete
+    .rodata start:0x02208fa0 end:0x02208fa8
+
+src/overlay004/data/gOv004_LanguageLetters.c:
+    complete
+    .rodata start:0x02208fa8 end:0x02208fb0
+
+src/overlay004/data/gOv004_MessageBox.c:
+    complete
+    .rodata start:0x02208fb0 end:0x02208fd8
+
+src/overlay004/data/gOv004_RowCursorCells.c:
+    complete
+    .rodata start:0x02208ff0 end:0x02208ff8
+
+src/overlay004/data/gOv004_SignalIconPosition.c:
+    complete
+    .rodata start:0x02208ff8 end:0x02209004
+
+src/overlay004/data/gOv004_KeyPalettes.c:
+    complete
+    .rodata start:0x02209004 end:0x0220900c
+
+src/overlay004/data/gOv004_KeyboardButtonCells.c:
+    complete
+    .rodata start:0x0220900c end:0x02209010
+
+src/overlay004/data/gOv004_KeyboardButtonCodes.c:
+    complete
+    .rodata start:0x02209010 end:0x02209014
+
+src/overlay004/data/gOv004_FunctionKeyCells.c:
+    complete
+    .rodata start:0x02209014 end:0x02209018
+
+src/overlay004/data/gOv004_KeyRowSize.c:
+    complete
+    .rodata start:0x02209018 end:0x02209024
+
+src/overlay004/data/gOv004_KeyboardButtonCorners.c:
+    complete
+    .rodata start:0x02209044 end:0x0220904c
+
+
+src/overlay004/data/gOv004_KeyboardCursorMoves.c:
+    complete
+    .rodata start:0x022091fc end:0x022092d0
+
+src/overlay004/data/gOv004_NumberPadButtonPalettes.c:
+    complete
+    .rodata start:0x022092d0 end:0x022092dc
+
+src/overlay004/data/gOv004_NumberPadKeyPalettes.c:
+    complete
+    .rodata start:0x022092dc end:0x022092e8
+
+src/overlay004/data/gOv004_NumberPadKeySize.c:
+    complete
+    .rodata start:0x022092e8 end:0x022092f8
+
+src/overlay004/data/gOv004_NumberPadSmallKeyCorners.c:
+    complete
+    .rodata start:0x02209318 end:0x02209328
+
+src/overlay004/data/gOv004_NumberPadCodes.c:
+    complete
+    .rodata start:0x02209328 end:0x02209350
+
+src/overlay004/data/gOv004_NumberPadKeyCorners.c:
+    complete
+    .rodata start:0x02209350 end:0x02209378
+
+src/overlay004/data/gOv004_NumberPadCursorMoves.c:
+    complete
+    .rodata start:0x022093b0 end:0x022093e8
+
+src/overlay004/data/gOv004_AossUserName.c:
+    complete
+    .rodata start:0x022093e8 end:0x022093f4
+
+src/overlay004/data/gOv004_TopMenuButtons.c:
+    complete
+    .rodata start:0x022093f8 end:0x02209408
+
+src/overlay004/data/gOv004_MacAddressArea.c:
+    complete
+    .rodata start:0x02209430 end:0x02209440
+
+src/overlay004/data/gOv004_OptionsMenuPalettes.c:
+    complete
+    .rodata start:0x02209440 end:0x02209448
+
+src/overlay004/data/gOv004_OptionsMenuButtons.c:
+    complete
+    .rodata start:0x02209478 end:0x02209490
+
+src/overlay004/data/gOv004_MoveConsoleNameBox.c:
+    complete
+    .rodata start:0x022094a8 end:0x022094b0
+
+src/overlay004/data/gOv004_SecurityCells.c:
+    complete
+    .rodata start:0x022094b4 end:0x022094b8
+
+src/overlay004/data/gOv004_SignalLevelCells.c:
+    complete
+    .rodata start:0x022094b8 end:0x022094bc
+
+src/overlay004/data/gOv004_AccessPointButtons.c:
+    complete
+    .rodata start:0x022094f0 end:0x02209518
+
+src/overlay004/data/gOv004_TextEntryMessages.c:
+    complete
+    .rodata start:0x02209540 end:0x02209544
+
+src/overlay004/data/gOv004_TextEntryRows.c:
+    complete
+    .rodata start:0x02209544 end:0x0220954c
+
+src/overlay004/data/gOv004_TextEntryColumns.c:
+    complete
+    .rodata start:0x0220955c end:0x0220956c
+
+src/overlay004/data/gOv004_AddressEntryCellSize.c:
+    complete
+    .rodata start:0x02209570 end:0x02209574
+
+src/overlay004/data/gOv004_AddressEntryColumns.c:
+    complete
+    .rodata start:0x02209584 end:0x02209590
+
+src/overlay004/data/gOv004_TestErrorFonts.c:
+    complete
+    .rodata start:0x022095b8 end:0x022095c0
+
+src/overlay004/data/gOv004_ManualSetupDigitPlaces.c:
+    complete
+    .rodata start:0x022095e8 end:0x0220962c
+
+src/overlay004/data/gOv004_SlotSettingsFrameCells.c:
+    complete
+    .rodata start:0x0220963c end:0x02209660
+
+src/overlay004/data/gOv004_SlotSettingsButtons.c:
+    complete
+    .rodata start:0x022096a8 end:0x022096c0
+
+src/overlay004/data/gOv004_ConnectionStatusCells.c:
+    complete
+    .rodata start:0x022096f0 end:0x022096f4
+
+src/overlay004/data/gOv004_EraseSlotDigitPlaces.c:
+    complete
+    .rodata start:0x022096fc end:0x02209704
+
+src/overlay004/data/gOv004_ConnectionMenuButtons.c:
+    complete
+    .rodata start:0x02209734 end:0x0220976c
+
+src/overlay004/data/gOv004_SlotMenuDigitPlaces.c:
+    complete
+    .rodata start:0x022097a8 end:0x022097b0
+
+src/overlay004/data/gOv004_SlotMenuMoves.c:
+    complete
+    .rodata start:0x022097c8 end:0x02209828
+
+src/overlay004/data/gOv004_ScrollThumbCells.c:
+    complete
+    .rodata start:0x02209880 end:0x02209894
+
+src/overlay004/data/gOv004_NetworkScanParams.c:
+    complete
+    .rodata start:0x02209894 end:0x022098d8
+
+src/overlay004/data/gOv004_NoAddress.c:
+    complete
+    .rodata start:0x022098d8 end:0x022098dc
+
+src/overlay004/data/gOv004_StepCells.c:
+    complete
+    .rodata start:0x022098dc end:0x022098ec
+
+src/overlay004/data/gOv004_StepPalettes.c:
+    complete
+    .rodata start:0x022098ec end:0x022098fc
+
+src/overlay004/data/gOv004_StepPositions.c:
+    complete
+    .rodata start:0x022098fc end:0x02209910
+
+src/overlay004/data/gOv004_NoUsbConnectorMac.c:
+    complete
+    .rodata start:0x02209910 end:0x02209968
+
+src/overlay004/data/gOv004_SetupDialogTextOffset.c:
+    complete
+    .rodata start:0x02209968 end:0x0220996c
+
+src/overlay004/data/gOv004_SetupDialogButtonCounts.c:
+    complete
+    .rodata start:0x02209974 end:0x0220997c
+
+src/overlay004/data/gOv004_SetupDialogSecondWindow.c:
+    complete
+    .rodata start:0x02209984 end:0x02209998
+
+
+src/overlay004/data/gOv004_ArchiveName.c:
+    complete
+    .rodata start:0x02209a34 end:0x02209a38
+
+src/overlay004/data/gOv004_FadeEndLevels.c:
+    complete
+    .rodata start:0x02209a38 end:0x02209a44
+
+src/overlay004/data/gOv004_CanvasFirstTiles.c:
+    complete
+    .rodata start:0x02209a44 end:0x02209a48
+
+src/overlay004/data/gOv004_WholeScreen.c:
+    complete
+    .rodata start:0x02209a50 end:0x02209a58
+
+src/overlay004/data/gOv004_TaskCapacities.c:
+    complete
+    .rodata start:0x02209a58 end:0x02209a5c
+
 src/overlay004/sinit_ov004_02209a5c.c:
     complete
     .init start:0x02209a5c end:0x02209a88
 
+src/overlay004/data/gOv004_CellFileEnding.c:
+    complete
+    .data start:0x02209aa0 end:0x02209ac0
+
 src/overlay004/data/gOv004_WirelessSceneSteps.c:
     complete
     .data start:0x02209ac0 end:0x02209ad4
+
+src/overlay004/data/gOv004_SpritePathFormat.c:
+    complete
+    .data start:0x02209ad4 end:0x02209aec
 
 src/overlay004/data/gOv004_PathWFIcons.c:
     complete
@@ -5365,6 +5601,10 @@ src/overlay004/data/gOv004_PathWLIcons.c:
     complete
     .data start:0x02209b08 end:0x02209b24
 
+src/overlay004/data/gOv004_PathBgUeWifi.c:
+    complete
+    .data start:0x02209b24 end:0x02209b9c
+
 src/overlay004/data/gOv004_PathAnimeMusen1.c:
     complete
     .data start:0x02209b9c end:0x02209bb8
@@ -5373,9 +5613,25 @@ src/overlay004/data/gOv004_PathAnimeMusen2.c:
     complete
     .data start:0x02209bb8 end:0x02209bd4
 
+src/overlay004/data/gOv004_PathBgIta1.c:
+    complete
+    .data start:0x02209bd4 end:0x02209c00
+
+src/overlay004/data/gOv004_PathBgIta5.c:
+    complete
+    .data start:0x02209c00 end:0x02209c2c
+
 src/overlay004/data/gOv004_PathEdit001n.c:
     complete
     .data start:0x02209c2c end:0x02209c4c
+
+src/overlay004/data/gOv004_PathCursor.c:
+    complete
+    .data start:0x02209c4c end:0x02209c60
+
+src/overlay004/data/gOv004_PathCommSita.c:
+    complete
+    .data start:0x02209c60 end:0x02209c70
 
 src/overlay004/data/gOv004_PathChrNTj.c:
     complete
@@ -5397,25 +5653,57 @@ src/overlay004/data/gOv004_PathEdit000n.c:
     complete
     .data start:0x02209ce8 end:0x02209d08
 
+src/overlay004/data/gOv004_LevelFormat.c:
+    complete
+    .data start:0x02209d08 end:0x02209d10
+
 src/overlay004/data/gOv004_PathEditN_2.c:
     complete
     .data start:0x02209d10 end:0x02209d30
 
 src/overlay004/data/gOv004_PathChrNTj_2.c:
     complete
-    .data start:0x02209d30 end:0x02209d4c
+    .data start:0x02209d30 end:0x02209d68
 
 src/overlay004/data/gOv004_PathEdit000n_2.c:
     complete
     .data start:0x02209d68 end:0x02209d88
 
+src/overlay004/data/gOv004_PathBgSita2b.c:
+    complete
+    .data start:0x02209d88 end:0x02209dd0
+
+src/overlay004/data/gOv004_PathCommSita_2.c:
+    complete
+    .data start:0x02209dd0 end:0x02209dfc
+
+src/overlay004/data/gOv004_PathCard128.c:
+    complete
+    .data start:0x02209dfc end:0x02209e10
+
 src/overlay004/data/gOv004_PathBgUeMusen_2.c:
     complete
     .data start:0x02209e10 end:0x02209e28
 
+src/overlay004/data/gOv004_PathAnimeMusen1_2.c:
+    complete
+    .data start:0x02209e28 end:0x02209e60
+
+src/overlay004/data/gOv004_PathTradeObj.c:
+    complete
+    .data start:0x02209e60 end:0x02209e88
+
 src/overlay004/data/gOv004_PathBgSita1a_2.c:
     complete
     .data start:0x02209e88 end:0x02209ea0
+
+src/overlay004/data/gOv004_PathCursor_2.c:
+    complete
+    .data start:0x02209ea0 end:0x02209eb4
+
+src/overlay004/data/gOv004_WorldTypeText2.c:
+    complete
+    .data start:0x02209eb4 end:0x02209ec0
 
 src/overlay004/data/gOv004_WorldTypes.c:
     complete
@@ -5427,9 +5715,17 @@ src/overlay004/data/gOv004_WifiStates.c:
 
 
 
+src/overlay004/data/gOv004_ErrorFormat.c:
+    complete
+    .data start:0x02209f74 end:0x02209f80
+
 src/overlay004/data/gOv004_TextFormat.c:
     complete
     .data start:0x02209f80 end:0x02209f84
+
+src/overlay004/data/gOv004_NoText.c:
+    complete
+    .data start:0x02209f84 end:0x02209f88
 
 src/overlay004/data/gOv004_KeyGameLevel.c:
     complete
@@ -5443,6 +5739,10 @@ src/overlay004/data/gOv004_FriendCodeFormat.c:
     complete
     .data start:0x02209fd0 end:0x0220a010
 
+src/overlay004/data/gOv004_KeyGameType.c:
+    complete
+    .data start:0x0220a010 end:0x0220a0ac
+
 src/overlay004/data/gOv004_WifiSceneSteps.c:
     complete
     .data start:0x0220a0ac end:0x0220a0bc
@@ -5450,6 +5750,18 @@ src/overlay004/data/gOv004_WifiSceneSteps.c:
 src/overlay004/data/gOv004_OpponentName.c:
     complete
     .data start:0x0220a0bc end:0x0220a0c0
+
+src/overlay004/data/gOv004_PathBgSita1aw256.c:
+    complete
+    .data start:0x0220a0c0 end:0x0220a0dc
+
+src/overlay004/data/gOv004_PathBgWifi.c:
+    complete
+    .data start:0x0220a0dc end:0x0220a104
+
+src/overlay004/data/gOv004_PathWifi.c:
+    complete
+    .data start:0x0220a104 end:0x0220a12c
 
 src/overlay004/data/gOv004_PathDialogUnite01.c:
     complete
@@ -5463,9 +5775,29 @@ src/overlay004/data/gOv004_PathDialogUnite.c:
     complete
     .data start:0x0220a16c end:0x0220a18c
 
+src/overlay004/data/gOv004_PathBgSita1bw.c:
+    complete
+    .data start:0x0220a18c end:0x0220a1a4
+
+src/overlay004/data/gOv004_PathCommSita_3.c:
+    complete
+    .data start:0x0220a1a4 end:0x0220a1e0
+
+src/overlay004/data/gOv004_PathBgIta5_2.c:
+    complete
+    .data start:0x0220a1e0 end:0x0220a20c
+
 src/overlay004/data/gOv004_PathEdit001n_2.c:
     complete
     .data start:0x0220a20c end:0x0220a22c
+
+src/overlay004/data/gOv004_PathCursor_4.c:
+    complete
+    .data start:0x0220a22c end:0x0220a240
+
+src/overlay004/data/gOv004_PathCommSita_4.c:
+    complete
+    .data start:0x0220a240 end:0x0220a250
 
 src/overlay004/data/gOv004_PathEditN_3.c:
     complete
@@ -5503,9 +5835,229 @@ src/overlay004/data/gOv004_AossNetworkName.c:
     complete
     .data start:0x0220a300 end:0x0220a30c
 
+src/overlay004/data/gOv004_AossRates.c:
+    complete
+    .data start:0x0220a30c end:0x0220a33c
+
 src/overlay004/data/gOv004_WarpMessageOut.c:
     complete
     .data start:0x0220a33c end:0x0220a340
+
+src/overlay004/data/gOv004_WarpFormatsAddresses.c:
+    complete
+    .data start:0x0220a340 end:0x0220a350
+
+src/overlay004/data/gOv004_WarpNetworkName.c:
+    complete
+    .data start:0x0220a350 end:0x0220a358
+
+src/overlay004/data/gOv004_WarpKinds.c:
+    complete
+    .data start:0x0220a358 end:0x0220a360
+
+src/overlay004/data/data_ov004_0220a360.c:
+    complete
+    .data start:0x0220a360 end:0x0220a36c
+
+src/overlay004/data/gOv004_Md5Padding.c:
+    complete
+    .data start:0x0220a36c end:0x0220a3ac
+
+src/overlay004/data/gOv004_WarpSocketConfig.c:
+    complete
+    .data start:0x0220a3ac end:0x0220a404
+
+src/overlay004/data/gOv004_TitlePaths.c:
+    complete
+    .data start:0x0220a40c end:0x0220a640
+
+src/overlay004/data/gOv004_KeyboardCodes.c:
+    complete
+    .data start:0x0220a654 end:0x0220a67c
+
+src/overlay004/data/ov004_keyboardLayouts.c:
+    complete
+    .data start:0x0220a67c end:0x0220a838
+
+src/overlay004/data/ov004_movePaths.c:
+    complete
+    .data start:0x0220a838 end:0x0220a87c
+
+src/overlay004/data/gOv004_MoveParams.c:
+    complete
+    .data start:0x0220a87c end:0x0220a898
+
+src/overlay004/data/gOv004_MessagePaths.c:
+    complete
+    .data start:0x0220a898 end:0x0220a910
+
+src/overlay004/data/ov004_programPaths.c:
+    complete
+    .data start:0x0220a910 end:0x0220aa00
+
+src/overlay004/data/gOv004_PathJtTopNsc.c:
+    complete
+    .data start:0x0220aa00 end:0x0220aa28
+
+src/overlay004/data/ov004_menuPaths.c:
+    complete
+    .data start:0x0220aa28 end:0x0220aa58
+
+src/overlay004/data/gOv004_PathJb2MenuNsc.c:
+    complete
+    .data start:0x0220aa58 end:0x0220aa94
+
+src/overlay004/data/gOv004_MacAddressFormat.c:
+    complete
+    .data start:0x0220aa94 end:0x0220aad0
+
+src/overlay004/data/gOv004_WifiIdFormat.c:
+    complete
+    .data start:0x0220aad0 end:0x0220ab20
+
+src/overlay004/data/ov004_settingsPaths.c:
+    complete
+    .data start:0x0220ab20 end:0x0220ab64
+
+src/overlay004/data/gOv004_PathYb5MultiNsc3.c:
+    complete
+    .data start:0x0220ab64 end:0x0220abdc
+
+src/overlay004/data/ov004_entryPaths.c:
+    complete
+    .data start:0x0220abdc end:0x0220ac0c
+
+src/overlay004/data/gOv004_PathXb4MultiNsc.c:
+    complete
+    .data start:0x0220ac0c end:0x0220ac64
+
+src/overlay004/data/gOv004_PathYbObjKbNcl.c:
+    complete
+    .data start:0x0220ac64 end:0x0220aca8
+
+src/overlay004/data/gOv004_PathXb4EditNsc.c:
+    complete
+    .data start:0x0220aca8 end:0x0220acd4
+
+src/overlay004/data/gOv004_PathYbObjKbNcl2.c:
+    complete
+    .data start:0x0220acd4 end:0x0220ad30
+
+src/overlay004/data/gOv004_EmptyAddressGroup.c:
+    complete
+    .data start:0x0220ad30 end:0x0220ad34
+
+src/overlay004/data/gOv004_TestErrorFormat.c:
+    complete
+    .data start:0x0220ad34 end:0x0220ad3c
+
+src/overlay004/data/gOv004_PathJb4ErrorNsc.c:
+    complete
+    .data start:0x0220ad3c end:0x0220ad50
+
+src/overlay004/data/gOv004_SlotSettingsAddressFormat.c:
+    complete
+    .data start:0x0220ad50 end:0x0220ad70
+
+src/overlay004/data/ov004_connectionPaths.c:
+    complete
+    .data start:0x0220ad70 end:0x0220ad88
+
+src/overlay004/data/gOv004_PathYbObjKbNcl3.c:
+    complete
+    .data start:0x0220ad88 end:0x0220adcc
+
+src/overlay004/data/gOv004_PathJb3ListNsc.c:
+    complete
+    .data start:0x0220adcc end:0x0220ae10
+
+src/overlay004/data/gOv004_PathXb4NoneNsc.c:
+    complete
+    .data start:0x0220ae10 end:0x0220ae90
+
+src/overlay004/data/gOv004_PathXb4MultiNsc6.c:
+    complete
+    .data start:0x0220ae90 end:0x0220aed4
+
+src/overlay004/data/gOv004_PathXb4MultiNsc7.c:
+    complete
+    .data start:0x0220aed4 end:0x0220aee8
+
+src/overlay004/data/ov004_setupPaths.c:
+    complete
+    .data start:0x0220aee8 end:0x0220af00
+
+src/overlay004/data/gOv004_PathYbObjWayNcl.c:
+    complete
+    .data start:0x0220af00 end:0x0220af44
+
+src/overlay004/data/gOv004_PathJb2ApNsc.c:
+    complete
+    .data start:0x0220af44 end:0x0220af88
+
+src/overlay004/data/gOv004_PathJb3WayNsc.c:
+    complete
+    .data start:0x0220af88 end:0x0220afcc
+
+src/overlay004/data/gOv004_PathXb4MultiNsc8.c:
+    complete
+    .data start:0x0220afcc end:0x0220b04c
+
+src/overlay004/data/gOv004_PathXb3MultiNsc.c:
+    complete
+    .data start:0x0220b04c end:0x0220b090
+
+src/overlay004/data/gOv004_PathJb4UsbNsc.c:
+    complete
+    .data start:0x0220b090 end:0x0220b0a4
+
+src/overlay004/data/ov004_addressAndSound.c:
+    complete
+    .data start:0x0220b0a4 end:0x0220b0cc
+
+src/overlay004/data/gOv004_TopPicturePaths.c:
+    complete
+    .data start:0x0220b0cc end:0x0220b144
+
+src/overlay004/data/gOv004_WhStateNames.c:
+    complete
+    .data start:0x0220b144 end:0x0220b2a8
+
+src/overlay004/data/ov004_wirelessMessages.c:
+    complete
+    .data start:0x0220b2a8 end:0x0220b354
+
+src/overlay004/data/gOv004_WhRecvSizeText.c:
+    complete
+    .data start:0x0220b354 end:0x0220b3a0
+
+src/overlay004/data/gOv004_WhChannelText.c:
+    complete
+    .data start:0x0220b3a0 end:0x0220b448
+
+src/overlay004/data/gOv004_WhNewChildText.c:
+    complete
+    .data start:0x0220b448 end:0x0220b4a0
+
+src/overlay004/data/gOv004_WhOldStateFormat.c:
+    complete
+    .data start:0x0220b4a0 end:0x0220b4a8
+
+src/overlay004/data/gOv004_WhNewStateFormat.c:
+    complete
+    .data start:0x0220b4a8 end:0x0220b4ac
+
+src/overlay004/data/ov004_archivePaths.c:
+    complete
+    .data start:0x0220b4ac end:0x0220b4d0
+
+src/overlay004/data/gOv004_ArchiveRootFormat.c:
+    complete
+    .data start:0x0220b4d0 end:0x0220b4d8
+
+src/overlay004/data/gOv004_FontPaths.c:
+    complete
+    .data start:0x0220b4d8 end:0x0220b500
 
 src/overlay004/bss/data_ov004_bss.s:
     complete

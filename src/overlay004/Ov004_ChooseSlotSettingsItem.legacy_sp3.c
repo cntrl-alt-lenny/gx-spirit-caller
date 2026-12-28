@@ -1,7 +1,5 @@
 #include "ov004_wifi.h"
 
-extern const u8 gOv004_SlotSettingsItemLines[];
-
 void Ov004_ChooseSlotSettingsItem(int selection) {
     int row;
 

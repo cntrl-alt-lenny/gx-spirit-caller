@@ -1,8 +1,8 @@
 #include "game/ov002_effect_steps.h"
 
 extern int Ov002_CanSlotGoToGrave(int player, int index);
-extern int Ov002_SlotHasAttribute(int a, int b, int bit);
-extern int Ov002_SlotMatchesCardId(int a, int b, int c);
+extern int Ov002_SlotHasAttribute(int player, int slot, int bit);
+extern int Ov002_SlotMatchesCardId(int player, int slot, int cardId);
 extern unsigned int Card_GetType(int id);
 extern int Card_IsRoid(int id);
 extern int Card_IsChrysalis(int card);
@@ -60,7 +60,7 @@ int Ov002_FitsSlotOwnFaceUpMonsterByRule(Ov002Effect *effect, int player, int sl
         }
         return 1;
     case ROLL_OUT:
-        if (effect->unk7) {
+        if (effect->choiceCount) {
             Ov002Effect equip;
             int *words = (int *)&equip;
             words[0] = 0;

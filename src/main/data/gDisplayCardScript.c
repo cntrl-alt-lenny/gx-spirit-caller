@@ -1,20 +1,19 @@
 /* gDisplayCardScript: the script that Ov009_SetDisplayCardShown opens. */
-#include "game/script_player.h"
+#include "game/script_lists.h"
+#include "game/script_objects.h"
 
-extern char gDisplayCardModelCommands0[];
-extern char gDisplayCardModelCommands1[];
-extern char gDisplayCardModelCommands2[];
+extern u32 gDisplayCardModelCommands0[];
+extern u32 gDisplayCardModelCommands1[];
+extern u32 gDisplayCardModelCommands2[];
 
-struct {
-    unsigned int begin;
-    ScriptPart parts[3];
-    unsigned int end;
-} gDisplayCardScript = {
-    SCRIPT_BEGIN,
+ScriptList3 gDisplayCardScript = {
     {
-        { gDisplayCardModelCommands0, 3 },
-        { gDisplayCardModelCommands1, 3 },
-        { gDisplayCardModelCommands2, 3 },
+        SCRIPT_BEGIN,
+        {
+            { gDisplayCardModelCommands0, OBJECT_3D },
+            { gDisplayCardModelCommands1, OBJECT_3D },
+            { gDisplayCardModelCommands2, OBJECT_3D },
+        },
+        SCRIPT_END,
     },
-    SCRIPT_END,
 };

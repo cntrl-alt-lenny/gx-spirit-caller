@@ -1,17 +1,8 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_effect_steps.h"
 
-typedef struct {
-    u16 pad0;
-    u16 side : 1;
-    u16 pad1 : 5;
-    u16 kind : 6;
-    u16 pad2 : 4;
-} Obj;
-
-int Ov002_CanActivateChaosEnd(Obj *obj)
-{
-    if (obj->kind == 0x23) {
+int Ov002_CanActivateChaosEnd(Ov002Effect *effect) {
+    if (effect->event == EVENT_USE_SPELL_TRAP_TABLE) {
         return 1;
     }
-    return gOv002_Duel.players[obj->side & 1].removedCount >= 7;
+    return DUEL.players[effect->player & 1].removedCount >= 7;
 }

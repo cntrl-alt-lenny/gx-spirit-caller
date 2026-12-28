@@ -7,7 +7,7 @@
  *     bl helper2(bit0, f0, 0); cmp #0; movne #1; moveq #0; pop
  */
 
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CanSpecialSummon(int player);
 extern int Ov002_CountListableCards(int player, int card, int filter);
 
 int Ov002_CanActivateSpiritualEarthArtKurogane(Ov002Effect *self) {

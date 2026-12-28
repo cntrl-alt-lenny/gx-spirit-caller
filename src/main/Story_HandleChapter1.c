@@ -7,7 +7,7 @@ void Story_HandleChapter1(StoryRequest *event) {
     int step;
     u32 *openPlaces;
 
-    if (system->unk8d8 == 0) {
+    if (system->chapterEnabled == 0) {
         return;
     }
 

@@ -1,7 +1,3 @@
-typedef struct {
-    unsigned int a;
-    unsigned int b;
-    unsigned int c;
-} triple_020822c8_t;
+#include "game/model_matrices.h"
 
-triple_020822c8_t gG3dGlobal_BasePosition;
+Vec3 gG3dGlobal_BasePosition;

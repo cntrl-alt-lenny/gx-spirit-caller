@@ -296,6 +296,7 @@ src/jpn/overlay000/Ov000_LoadWindowFrame.c:
 src/jpn/overlay000/Ov000_LoadWindowGraphics.c:
     complete
     .text start:0x021acfa4 end:0x021ad308
+    .data start:0x021b6504 end:0x021b6534
 src/jpn/overlay000/Ov000_OpenWindow.c:
     complete
     .text start:0x021ad308 end:0x021ad384
@@ -492,14 +493,6 @@ src/jpn/overlay000/Ov000_StartSwingingEffect.c:
     complete
     .text start:0x021af6bc end:0x021af6e4
 
-src/jpn/overlay000/data/data_ov000_021b67e8.c:
-    complete
-    .data start:0x021b67e8 end:0x021b67ec
-
-src/jpn/overlay000/data/data_ov000_021b67ec.c:
-    complete
-    .data start:0x021b67ec end:0x021b67f0
-
 src/jpn/overlay000/data/data_ov000_021b9ff4.c:
     complete
     .data start:0x021b9ff4 end:0x021b9ff8
@@ -551,6 +544,7 @@ src/jpn/overlay000/Ov000_FreeWindow.c:
 src/jpn/overlay000/Ov000_WritePortraitPaths.c:
     complete
     .text start:0x021b0d88 end:0x021b0e50
+    .data start:0x021b67e8 end:0x021b67f0
 
 src/jpn/overlay000/Ov000_AdjustBackground.c:
     complete
@@ -607,6 +601,7 @@ src/jpn/overlay000/Ov000_IsScriptDone.c:
 src/jpn/overlay000/Ov000_StepScript.c:
     complete
     .text start:0x021b1358 end:0x021b179c
+    .data start:0x021b68e4 end:0x021b9fbc
 
 src/jpn/overlay000/Ov000_StopLoopSound.c:
     complete
@@ -723,6 +718,7 @@ src/jpn/overlay000/Ov000_CmdSetTimeMin.c:
 src/jpn/overlay000/Ov000_FillInNames.c:
     complete
     .text start:0x021b1d54 end:0x021b1f88
+    .data start:0x021b9fbc end:0x021b9ff0
 
 src/jpn/overlay000/Ov000_CmdDrawText.c:
     complete
@@ -891,10 +887,12 @@ src/jpn/overlay000/Ov000_UpdateScriptFades.c:
 src/jpn/overlay000/Ov000_LoadScriptByName.c:
     complete
     .text start:0x021b2e78 end:0x021b2eac
+    .data start:0x021c7238 end:0x021c7248
 
 src/jpn/overlay000/Ov000_FindChapterScript.c:
     complete
     .text start:0x021b2eac end:0x021b2f18
+    .data start:0x021c7248 end:0x021c7284
 
 src/jpn/overlay000/Ov000_LoadChapterScript.c:
     complete
@@ -903,10 +901,12 @@ src/jpn/overlay000/Ov000_LoadChapterScript.c:
 src/jpn/overlay000/Ov000_FindDuelistScript.c:
     complete
     .text start:0x021b2f44 end:0x021b2ff0
+    .data start:0x021c7284 end:0x021c72a0
 
 src/jpn/overlay000/Ov000_FindScript.c:
     complete
     .text start:0x021b2ff0 end:0x021b3044
+    .data start:0x021c72a0 end:0x021c72bc
 
 src/jpn/overlay000/Ov000_LoadScript.c:
     complete
@@ -927,6 +927,7 @@ src/jpn/overlay000/Ov000_FreeScriptTexts.c:
 src/jpn/overlay000/Ov000_LoadScriptTexts.c:
     complete
     .text start:0x021b3144 end:0x021b3208
+    .data start:0x021c72bc end:0x021c7300
 
 src/jpn/overlay000/Ov000_GetScriptText.c:
     complete
@@ -995,6 +996,7 @@ src/jpn/overlay000/Ov000_FreePath.c:
 src/jpn/overlay000/Ov000_FindCurvePoint.c:
     complete
     .text start:0x021b374c end:0x021b3834
+    .rodata start:0x021b62c8 end:0x021b6308
 
 src/jpn/overlay000/Ov000_ReservePathPoints.c:
     complete
@@ -1087,3 +1089,60 @@ src/jpn/overlay000/Ov000_InitRouteFinder.c:
 src/jpn/overlay000/Ov000_TurnHue.sp1p2.c:
     complete
     .text start:0x021afa24 end:0x021afbfc
+
+src/jpn/overlay000/gOv000_BackButtonDrawsOnBg0.c:
+    complete
+    .rodata start:0x021b54f4 end:0x021b54f8
+
+src/jpn/overlay000/gOv000_BackButtonSizesOnBg0.c:
+    complete
+    .rodata start:0x021b551c end:0x021b5520
+
+src/jpn/overlay000/gOv000_MenuPicturesOnBg0.c:
+    complete
+    .rodata start:0x021b5538 end:0x021b5544
+
+src/jpn/overlay000/gOv000_LabelPositionOnBg0.c:
+    complete
+    .rodata start:0x021b5544 end:0x021b5550
+
+src/jpn/overlay000/gOv000_MenuPictures.c:
+    complete
+    .rodata start:0x021b5550 end:0x021b555c
+
+src/jpn/overlay000/gOv000_LabelPosition.c:
+    complete
+    .rodata start:0x021b555c end:0x021b5568
+
+src/jpn/overlay000/gOv000_ButtonFilesOnBg0.c:
+    complete
+    .rodata start:0x021b5588 end:0x021b5598
+
+src/jpn/overlay000/gOv000_TextIconFiles.c:
+    complete
+    .rodata start:0x021b5578 end:0x021b5588
+
+src/jpn/overlay000/gOv000_CursorFiles.c:
+    complete
+    .rodata start:0x021b5568 end:0x021b5578
+
+src/jpn/overlay000/gOv000_ButtonFiles.c:
+    complete
+    .rodata start:0x021b5598 end:0x021b55a8
+
+src/jpn/overlay000/gOv000_WipeFiles.c:
+    complete
+    .rodata start:0x021b55a8 end:0x021b55c0
+
+src/jpn/overlay000/gOv000_MenuLayouts.c:
+    complete
+    .rodata start:0x021b55c0 end:0x021b5638
+
+src/jpn/overlay000/gOv000_BackgroundFormats.c:
+    complete
+    .rodata start:0x021b5638 end:0x021b56a4
+    .data start:0x021b6534 end:0x021b67e8
+
+src/jpn/overlay000/gOv000_Commands.c:
+    complete
+    .data start:0x021b680c end:0x021b68e4

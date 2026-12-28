@@ -1,13 +1,10 @@
-#include "../game/ov002_battle.h"
 #include "../game/ov002_effect_steps.h"
 
-extern char gOv002_Duel_DeckCount[];
-extern int Ov002_CanRemoveFromGrave(int arg0, int arg1);
+extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
 extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CanSpecialSummon(int player);
 
-/* The card can be removed from its player's graveyard, and that player can Special Summon. With an
- * empty Deck there must also be a card to list. */
+/* An empty Deck requires a separate list check. */
 int Ov002_CanRemoveSelfForSummon(Ov002Effect *effect) {
     if (Ov002_CanRemoveFromGrave(effect->player, effect->player) == 0) {
         return 0;
@@ -18,7 +15,7 @@ int Ov002_CanRemoveSelfForSummon(Ov002Effect *effect) {
     if (Ov002_CanSpecialSummon(effect->player) == 0) {
         return 0;
     }
-    if (*(u32 *)(gOv002_Duel_DeckCount + PLAYER_OFFSET(effect->player)) == 0) {
+    if (DUEL.players[effect->player & 1].deckCount == 0) {
         int filter = Ov002_GetCardListArgument(effect);
 
         if (Ov002_CountListableCards(effect->player, effect->id, filter) == 0) {

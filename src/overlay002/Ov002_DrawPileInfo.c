@@ -43,7 +43,7 @@ void Ov002_DrawPileInfo(Ov002CardInfo *info, Ov002BoardLocation *location) {
     MIi_CpuClearFast(0, tiles + 64, 0x1f00);
     Text_Draw8bppWithPalette(&gTextState, DialogText_Get(pile + FIRST_PILE_TEXT), tiles + 64, 1, 3,
             12);
-    map = (u16 *)((char *)G2S_GetBG0ScrPtr() + row * 64);
+    map = (u16 *)G2S_GetBG0ScrPtr() + row * 32;
     tile = 1;
     for (y = 0; y < 2; y++) {
         for (x = 0; x < 32; x++) {

@@ -1,3 +1,3 @@
-/* 4-byte scalar in .data. */
+#include "game/system_values.h"
 
-int gGsAvailabilityReplyHeader = 0x9fdfe;
+unsigned char gGsAvailabilityReplyHeader[4] = { 0xfe, 0xfd, 9, 0 };

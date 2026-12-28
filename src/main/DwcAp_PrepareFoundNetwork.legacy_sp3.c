@@ -1,35 +1,38 @@
 #include <nitro/mi.h>
 
 #include "game/dwc_session.h"
-extern int DwcAp_FillOptionsForNetworkKind(DwcApWork *g, int kind, WepOptions *out);
-extern unsigned char DwcAp_NextMatchingNetworkKind(DwcApWork *g);
-static inline int flag(DwcApFound *e) {
-    int bit = (e->flags >> 4) & 1;
+
+extern int DwcAp_FillOptionsForNetworkKind(DwcApWork *work, int kind, WepOptions *out);
+extern unsigned char DwcAp_NextMatchingNetworkKind(DwcApWork *work);
+static inline int flag(DwcApFound *network) {
+    int bit = (network->flags >> 4) & 1;
     return bit;
 }
-int DwcAp_PrepareFoundNetwork(DwcApWork *g) {
-    DwcApFound *e = &g->found[g->joinIndex];
-    g->networkKind = DwcAp_NextMatchingNetworkKind(g);
-    MI_CpuFill8(&g->wep, 0, sizeof(g->wep));
-    if (DwcAp_FillOptionsForNetworkKind(g, g->networkKind, &g->wep)) {
-        g->unkd0b = 1;
-        if (flag(e) == 0) {
-            g->foundState[g->joinIndex].result = 3;
+/* Reject a key setting that disagrees with the privacy bit. With a key, also reject USB
+ * networks whose SSID has a zero at index 9. */
+int DwcAp_PrepareFoundNetwork(DwcApWork *work) {
+    DwcApFound *network = &work->found[work->joinIndex];
+    work->networkKind = DwcAp_NextMatchingNetworkKind(work);
+    MI_CpuFill8(&work->wep, 0, sizeof(work->wep));
+    if (DwcAp_FillOptionsForNetworkKind(work, work->networkKind, &work->wep)) {
+        work->unkd0b = 1;
+        if (flag(network) == 0) {
+            work->foundState[work->joinIndex].result = 3;
             return 9;
         }
-        if (g->networkKind == 6 && e->ssid[9] == 0) {
-            g->foundState[g->joinIndex].result = 3;
+        if (work->networkKind == DWC_AP_USB && network->ssid[9] == 0) {
+            work->foundState[work->joinIndex].result = 3;
             return 9;
         }
     } else {
-        g->unkd0b = 0;
-        if (flag(e) == 1) {
-            g->foundState[g->joinIndex].result = 3;
+        work->unkd0b = 0;
+        if (flag(network) == 1) {
+            work->foundState[work->joinIndex].result = 3;
             return 9;
         }
     }
-    g->unkd14[1] = 0;
-    g->unkd14[0] = 0;
+    work->unkd14[1] = 0;
+    work->unkd14[0] = 0;
     return 8;
 }
 

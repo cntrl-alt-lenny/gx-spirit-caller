@@ -1,3 +1,5 @@
+#include "game/display_tables.h"
+
 /* gTextNibblePixels — 16-entry nibble-spread lookup table (32 bytes).
  *
  * Split from the original 96-byte opaque blob (cm-data-020b4680-carve):

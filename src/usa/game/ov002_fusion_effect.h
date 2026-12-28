@@ -12,13 +12,13 @@ typedef struct {
     u16 copies[128];
     char pad598[0x10];
     int step;
-    char pad5ac[0xf0];
+    union { char pad5ac[0xf0]; int summonSlot; };
     int fusionId;                   /* 0x69c */
     int fusionCopy;
     u32 required;
     union { int ambiguousMatches, totalAttack; };
     u32 index;                      /* number chosen, then next material to move */
-    int unk6b0;
+    union { int unk6b0, blockSubstitutes; };
     union { int materialCodes[MONSTER_SLOTS], materialBySlot[MONSTER_SLOTS]; };
 } Ov002FusionState;
 

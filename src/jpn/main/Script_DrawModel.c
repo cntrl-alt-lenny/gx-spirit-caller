@@ -1,82 +1,54 @@
-#include "../game/script_player.h"
+#include "../game/script_objects.h"
 
-typedef struct {
-    unsigned short b0 : 1;
-    unsigned short b1 : 1;
-    unsigned short b2 : 1;
-    unsigned short b3 : 1;
-    unsigned short b4 : 1;
-    unsigned short rest : 3;
-    unsigned short b8 : 1;
-    unsigned short hi : 7;
-} Flags;
+extern int Script_DrawModelVertices(ScriptModel *model);
+extern int Script_ApplyModelTransform(ScriptModel *model);
 
-typedef struct {
-    char pad[0xac];
-    int x, y, z;
-    char padb8[12];
-    int sx, sy, sz;
-    int d0;
-    char padd4[8];
-    int dx, dy, dz;
-    char pade8[0x7e];
-    short index;
-    short pad168;
-    Flags flags;
-} Obj02025880;
-
-extern Script *Script_GetCurrent(void);
-struct ScriptModel;                 /* game/script_objects.h: the same model */
-extern int Script_IsModelBusy(struct ScriptModel *model);
-extern int Script_DrawModelVertices(Obj02025880 *o);
-extern int Script_ApplyModelTransform(Obj02025880 *o);
-
-int Script_DrawModel(Obj02025880 *o) {
+int Script_DrawModel(ScriptModel *model) {
     int draw;
     int index;
 
-    if (o->flags.b0) {
-        *(volatile int *)0x04000440 = 2;
-        if (!o->flags.b4) {
-            o->x <<= 4;
-            o->y <<= 4;
-            o->z <<= 4;
-            o->dx <<= 4;
-            o->dy <<= 4;
-            o->dz <<= 4;
-            o->sx <<= 4;
-            o->sy <<= 4;
-            o->sz <<= 4;
+    if (model->active) {
+        REG_MTX_MODE = MTX_MODE_POSITION_VECTOR;
+        if (!model->unscaled) {
+            model->pos.x <<= 4;
+            model->pos.y <<= 4;
+            model->pos.z <<= 4;
+            model->shake.x <<= 4;
+            model->shake.y <<= 4;
+            model->shake.z <<= 4;
+            model->scale.x <<= 4;
+            model->scale.y <<= 4;
+            model->scale.z <<= 4;
         }
-        if (o->flags.b2) {
-            if (o->flags.b1 && o->d0 != 0) {
+        if (model->isMesh) {
+            if (model->visible && model->alpha.x != 0) {
                 draw = 1;
-                if (o->flags.b8) {
-                    index = o->index;
+                if (model->hideWhileBusy) {
+                    index = model->hiddenBy;
                     if (index < 0) {
-                        draw = Script_IsModelBusy((struct ScriptModel *)o) == 0;
+                        draw = Script_IsModelBusy(model) == 0;
                     } else {
                         draw = Script_IsModelBusy(Script_FindObject(
-                            Script_GetCurrent(), 3, index)) == 0;
+                            Script_GetCurrent(), OBJECT_3D, index)) == 0;
                     }
                 }
                 if (draw) {
-                    Script_DrawModelVertices(o);
+                    Script_DrawModelVertices(model);
                 }
             }
         } else {
-            Script_ApplyModelTransform(o);
+            Script_ApplyModelTransform(model);
         }
-        if (!o->flags.b4) {
-            o->x >>= 4;
-            o->y >>= 4;
-            o->z >>= 4;
-            o->dx >>= 4;
-            o->dy >>= 4;
-            o->dz >>= 4;
-            o->sx >>= 4;
-            o->sy >>= 4;
-            o->sz >>= 4;
+        if (!model->unscaled) {
+            model->pos.x >>= 4;
+            model->pos.y >>= 4;
+            model->pos.z >>= 4;
+            model->shake.x >>= 4;
+            model->shake.y >>= 4;
+            model->shake.z >>= 4;
+            model->scale.x >>= 4;
+            model->scale.y >>= 4;
+            model->scale.z >>= 4;
         }
     }
     return 1;

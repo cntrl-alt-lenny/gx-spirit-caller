@@ -1,5 +1,3 @@
-/* Pointer slot. */
+#include "../../game/data_strings.h"
 
-extern char gDwcApShapFinalXorBytes;
-
-void *gDwcApShapFinalXorKey = &gDwcApShapFinalXorBytes;
+signed char *gDwcApShapFinalXorKey = (signed char *)gDwcApShapFinalXorBytes;

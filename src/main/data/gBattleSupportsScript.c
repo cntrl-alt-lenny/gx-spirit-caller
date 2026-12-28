@@ -1,35 +1,34 @@
 /* gBattleSupportsScript: the script that Ov002_UpdateBattleDamageEffect keeps as `supports`. */
-#include "game/script_player.h"
+#include "game/script_lists.h"
+#include "game/script_objects.h"
 
-extern char gBattleSupportsModelCommands[];
+extern unsigned int gBattleSupportsModelCommands[];
 
-struct {
-    unsigned int begin;
-    ScriptPart parts[20];
-    unsigned int end;
-} gBattleSupportsScript = {
-    SCRIPT_BEGIN,
+ScriptList20 gBattleSupportsScript = {
     {
-        { gBattleSupportsModelCommands, 3 },
-        { gBattleSupportsModelCommands, 3 },
-        { gBattleSupportsModelCommands, 3 },
-        { gBattleSupportsModelCommands, 3 },
-        { gBattleSupportsModelCommands, 3 },
-        { gBattleSupportsModelCommands, 3 },
-        { gBattleSupportsModelCommands, 3 },
-        { gBattleSupportsModelCommands, 3 },
-        { gBattleSupportsModelCommands, 3 },
-        { gBattleSupportsModelCommands, 3 },
-        { gBattleSupportsModelCommands, 3 },
-        { gBattleSupportsModelCommands, 3 },
-        { gBattleSupportsModelCommands, 3 },
-        { gBattleSupportsModelCommands, 3 },
-        { gBattleSupportsModelCommands, 3 },
-        { gBattleSupportsModelCommands, 3 },
-        { gBattleSupportsModelCommands, 3 },
-        { gBattleSupportsModelCommands, 3 },
-        { gBattleSupportsModelCommands, 3 },
-        { gBattleSupportsModelCommands, 3 },
+        SCRIPT_BEGIN,
+        {
+            { gBattleSupportsModelCommands, OBJECT_3D },
+            { gBattleSupportsModelCommands, OBJECT_3D },
+            { gBattleSupportsModelCommands, OBJECT_3D },
+            { gBattleSupportsModelCommands, OBJECT_3D },
+            { gBattleSupportsModelCommands, OBJECT_3D },
+            { gBattleSupportsModelCommands, OBJECT_3D },
+            { gBattleSupportsModelCommands, OBJECT_3D },
+            { gBattleSupportsModelCommands, OBJECT_3D },
+            { gBattleSupportsModelCommands, OBJECT_3D },
+            { gBattleSupportsModelCommands, OBJECT_3D },
+            { gBattleSupportsModelCommands, OBJECT_3D },
+            { gBattleSupportsModelCommands, OBJECT_3D },
+            { gBattleSupportsModelCommands, OBJECT_3D },
+            { gBattleSupportsModelCommands, OBJECT_3D },
+            { gBattleSupportsModelCommands, OBJECT_3D },
+            { gBattleSupportsModelCommands, OBJECT_3D },
+            { gBattleSupportsModelCommands, OBJECT_3D },
+            { gBattleSupportsModelCommands, OBJECT_3D },
+            { gBattleSupportsModelCommands, OBJECT_3D },
+            { gBattleSupportsModelCommands, OBJECT_3D },
+        },
+        SCRIPT_END,
     },
-    SCRIPT_END,
 };

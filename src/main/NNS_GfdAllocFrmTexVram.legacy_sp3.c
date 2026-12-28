@@ -1,21 +1,11 @@
-typedef unsigned int u32;
-typedef struct {
-    volatile u32 start, end;
-    int enabled;
-    u32 unused;
-    unsigned short kind, pad;
-    u32 offset;
-} Slot;
+#include "game/texture_region.h"
 
-extern Slot *gGfdPairedTextureSearchOrder[2];
-extern Slot *gGfdNormalTextureSearchOrder[5];
-extern Slot gGfdFrmTexVramRegion1;
-extern Slot gGfdFrmTexVramRegion2;
+typedef unsigned int u32;
 
 static inline int front(u32 size, u32 *address) {
     int i;
-    Slot *s;
-    Slot *other;
+    TextureRegion *s;
+    TextureRegion *other;
     u32 half = size >> 1;
 
     for (i = 0; i < 2; i++) {
@@ -59,7 +49,7 @@ static inline int back(u32 size, u32 *address) {
     int i;
 
     for (i = 0; i < 5; i++) {
-        Slot *s = gGfdNormalTextureSearchOrder[i];
+        TextureRegion *s = gGfdNormalTextureSearchOrder[i];
 
         if (s->enabled == 0) {
             continue;

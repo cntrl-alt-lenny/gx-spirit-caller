@@ -164,7 +164,7 @@ extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 /* --- sinks already matched on main (signatures are ground-truth) -------- */
 extern int  Ov002_IsZoneUsable(int player, int slot);            /* slot-ready */
 extern int  Ov002_CanActivateSpecialSummonWithFreeZone(struct Ov002Effect *effect, struct Ov002Effect *unusedContext);
-extern int  Ov002_CanSpecialSummon(int a); /* calls Ov002_CanSpecialSummonExceptSource */
+extern int  Ov002_CanSpecialSummon(int player); /* calls Ov002_CanSpecialSummonExceptSource */
 
 extern int  gOv002_PlayerTypes[];   /* flags tested by Ov002_ShowPrompt */
 

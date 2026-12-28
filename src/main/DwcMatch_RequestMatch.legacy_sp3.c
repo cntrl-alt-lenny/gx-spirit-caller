@@ -1,3 +1,5 @@
+#include "game/network_text.h"
+
 #include <nitro/os_time.h>
 
 #include "game/dwc_match.h"
@@ -7,7 +9,6 @@ extern struct GsServer *GsBrowser_GetServer(struct GsBrowser *browser, int index
 extern int GsServer_GetIntField(struct GsServer *server, const unsigned char *name, int fallback);
 extern int GsServer_GetAddress(void *server);
 extern unsigned short GsServer_GetPort(struct GsServer *server);
-extern char gDwcMatchPidKey[]; /* "dwc_pid" */
 
 /* Sends a reservation to `profileId` (for strangers: to the first server of the list). With
  * `sendLater`, or while this console's public address is unknown, only notes it for later. */

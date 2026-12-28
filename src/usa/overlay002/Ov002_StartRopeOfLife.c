@@ -3,12 +3,12 @@
 
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
-extern void Ov002_DiscardHandCardAsCost(int player, int index);
+extern void Ov002_DiscardHandCardAsCost(int player, int handIndex);
 extern Ov002CardWord *Ov002_GetListCard(int index);
 extern int Ov002_GetCardListCount(void);
 
-/* Discards the whole hand, one card per step. Then the copies of all listed cards become the
- * targets, with their number in unk7. */
+/* Discard the hand one card per step. Automatically record every listed revival target
+ * and store the total in choiceCount. */
 int Ov002_StartRopeOfLife(Ov002Effect *effect) {
     int i;
 
@@ -36,7 +36,7 @@ int Ov002_StartRopeOfLife(Ov002Effect *effect) {
 
             effect->targets[i] = indexCard->index * 2 + ownerCard->player;
         }
-        effect->unk7 = (u16)Ov002_GetCardListCount();
+        effect->choiceCount = (u16)Ov002_GetCardListCount();
         break;
     }
     return 1;

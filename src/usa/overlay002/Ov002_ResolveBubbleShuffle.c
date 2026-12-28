@@ -1,7 +1,8 @@
 #include "../game/ov002_effect_steps.h"
 
 extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int idx, int arg3, int arg4);
+extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot, int toggleFace,
+        int minFlipKind);
 extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
 extern int Ov002_TributeSlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_ResolveSpecialSummonFromHand(Ov002Effect *effect, Ov002Effect *previous);
@@ -16,7 +17,7 @@ int Ov002_ResolveBubbleShuffle(Ov002Effect *effect, Ov002Effect *previous) {
 
     switch (EFFECTS.resolveResult) {
     case RESOLVE_BEGIN:
-        for (i = 0; i < effect->unk7; i++) {
+        for (i = 0; i < effect->choiceCount; i++) {
             if (Ov002_IsTargetStillThere(effect, i, 0)) {
                 target = Ov002_GetTargetSlot(effect, i);
                 if (Ov002_EffectStillFitsSlot(effect, target & 0xff,
@@ -27,7 +28,7 @@ int Ov002_ResolveBubbleShuffle(Ov002Effect *effect, Ov002Effect *previous) {
                 return 0;
             }
         }
-        for (i = 0; i < effect->unk7; i++) {
+        for (i = 0; i < effect->choiceCount; i++) {
             target = Ov002_GetTargetSlot(effect, i);
             Ov002_TryChangePosition(effect, target & 0xff, ((u16)target >> 8) & 0xff, 0, 0);
         }

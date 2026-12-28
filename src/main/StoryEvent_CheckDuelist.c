@@ -6,7 +6,6 @@ struct Rng {
     u64 state, mult, add;
 };
 extern struct Rng gRandom;
-extern signed char gDuelistParams[];
 extern int SysWork_GetDuelistThunk(void);
 extern unsigned int StoryEvent_GetTrigger(StoryRequest *event);
 extern int Duelist_GetPerson(int duelist);
@@ -54,7 +53,7 @@ int StoryEvent_CheckDuelist(StoryRequest *event) {
         }
         chapter = Story_GetChapter();
         if (Ov000_HasDuelScript(chapter, Story_GetPart(), duelist, 1)) {
-            if (gDuelistParams[duelist * 7] == 2) {
+            if (gDuelistParams[duelist].kind == 2) {
                 event->flags |= 0x200;
             } else {
                 event->flags |= 0x100;

@@ -5,8 +5,9 @@
 #include "../game/library_objects.h"
 
 extern int NNS_SndArcReadFile(unsigned int file, void *dst, unsigned int size, int offset);
-extern void *NNS_SndHeapAlloc(SndHeap *heap, int size, SndHeapDisposeCallback dispose, int arg1,
-    int arg2);
+extern void *NNS_SndHeapAlloc(SndHeap *heap, int size, SndHeapDisposeCallback dispose,
+        int disposeArg1,
+    int disposeArg2);
 extern void WaveArcTableDisposeCallback(void *memory, int size, int arc, int file);
 extern void func_02094688(const void *src, void *dst, unsigned int size); /* copies bytes */
 extern unsigned char gSndArcWaveArcHeader[SND_WAVE_ARC_HEADER_SIZE]; /* for reading a header */
@@ -26,7 +27,7 @@ void *LoadWaveArcTable(unsigned int file, SndHeap *heap, int setAddress) {
             != SND_WAVE_ARC_HEADER_SIZE) {
             return 0;
         }
-        tableSize = ((SndWaveArc *)gSndArcWaveArcHeader)->waveCount * 4;
+        tableSize = ((SndWaveArc *)gSndArcWaveArcHeader)->waveCount * sizeof(*waveArc->waveOffset);
         size = tableSize * 2 + SND_WAVE_ARC_HEADER_SIZE;
         if (heap == 0) {
             return 0;

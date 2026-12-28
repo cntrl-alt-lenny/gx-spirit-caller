@@ -1,57 +1,15 @@
 #include <nitro/mi.h>
 
-typedef unsigned int u32;
-typedef struct Node Node;
-struct Node {
-    Node *next, *prev;
-    int value;
-    u32 used : 1;
-    u32 locked : 1;
-    u32 skip : 1;
-    u32 refs : 9;
-    u32 addr : 20;
-    u32 size;
-};
+#include "game/object3d.h"
 
-typedef struct {
-    signed char type;
-    char pad[7];
-    int value;
-    u32 size;
-    char pad10[8];
-    u32 addr;
-} Query;
-
-typedef struct {
-    int value;
-    u32 size, addr;
-} Other;
-
-typedef struct {
-    u32 start, end;
-} Range;
-
-typedef struct {
-    Node pools[5][64];
-    Node *heads[3];
-    Node *special;
-    Node *other;
-    u32 count;
-    Range ranges[3];
-} Globals;
-
-extern Globals gTextureVram;
-struct VramBlock;                   /* Node in game/object3d.h */
-extern struct VramBlock *TextureVram_InsertByAddress(struct VramBlock *block,
-                                                     struct VramBlock *after);
 extern void TextureVram_FatalErrorStub(void);
 
-static inline int findRange(Globals *g, Query *q) {
+static inline int findRange(TextureVram *vram, ModelTexture *texture) {
     u32 i;
     int found = -1;
 
-    for (i = 0; i < g->count; i++) {
-        if (q->addr >= g->ranges[i].start && q->addr + q->size <= g->ranges[i].end) {
+    for (i = 0; i < vram->rangeCount; i++) {
+        if (texture->address >= vram->ranges[i].start && texture->address + texture->pixelBytes <= vram->ranges[i].end) {
             found = i;
             break;
         }
@@ -64,7 +22,7 @@ static inline int findRange(Globals *g, Query *q) {
     return found;
 }
 
-static inline Node *findSlot(Node *pool) {
+static inline VramBlock *findSlot(VramBlock *pool) {
     int i;
 
     for (i = 0; i < 64; i++) {
@@ -75,51 +33,51 @@ static inline Node *findSlot(Node *pool) {
     return 0;
 }
 
-int TextureVram_AcquireBlock(void *arg, Node *node, int kind, int locked, int skip) {
-    Query *q = 0;
-    Globals *g = &gTextureVram;
-    Other *other = 0;
-    Node *pool;
-    Node **head;
-    int value;
-    u32 addr, size;
+int TextureVram_AcquireBlock(void *item, VramBlock *node, int kind, int locked, int notShared) {
+    ModelTexture *texture = 0;
+    TextureVram *vram = &gTextureVram;
+    ModelPalette *palette = 0;
+    VramBlock *pool;
+    VramBlock **head;
+    const void *source;
+    u32 address, size;
 
     switch (kind) {
-    case 0:
-        q = arg;
+    case VRAM_KIND_TEXTURE:
+        texture = item;
         break;
-    case 1:
-        other = arg;
+    case VRAM_KIND_PALETTE:
+        palette = item;
         break;
     default:
         return 0;
     }
     if (node != 0) {
-        if (q != 0) {
-            q->addr = node->addr;
+        if (texture != 0) {
+            texture->address = node->address;
         } else {
-            other->addr = node->addr;
+            palette->address = node->address;
         }
     } else {
-        if (q != 0) {
-            if (q->type == 5) {
-                pool = g->pools[3];
-                head = &g->special;
+        if (texture != 0) {
+            if (texture->format == TEXTURE_FORMAT_COMPRESSED) {
+                pool = vram->blocks[3];
+                head = &vram->compressed;
             } else {
-                int found = findRange(g, q);
+                int found = findRange(vram, texture);
 
-                pool = g->pools[found];
-                head = &g->heads[found];
+                pool = vram->blocks[found];
+                head = &vram->textures[found];
             }
-            value = q->value;
-            addr = q->addr;
-            size = q->size;
-        } else if (other != 0) {
-            size = other->size;
-            value = other->value;
-            addr = other->addr;
-            pool = g->pools[4];
-            head = &g->other;
+            source = texture->pixels;
+            address = texture->address;
+            size = texture->pixelBytes;
+        } else if (palette != 0) {
+            size = palette->size;
+            source = palette->colours;
+            address = palette->address;
+            pool = vram->blocks[4];
+            head = &vram->palettes;
             if (size < 16) {
                 size = 16;
             }
@@ -128,24 +86,24 @@ int TextureVram_AcquireBlock(void *arg, Node *node, int kind, int locked, int sk
         if (node == 0) {
             return 0;
         }
-        Fill32(0, node, 20);
-        node->value = value;
+        Fill32(0, node, sizeof(*node));
+        node->source = source;
         node->used = 1;
-        node->addr = addr;
+        node->address = address;
         node->size = size;
         node->locked = locked;
-        node->skip = skip;
+        node->notShared = notShared;
         if (*head == 0) {
             *head = node;
         }
-        if (node->addr < (*head)->addr) {
+        if (node->address < (*head)->address) {
             (*head)->prev = node;
             node->next = *head;
             *head = node;
         } else {
-            TextureVram_InsertByAddress((struct VramBlock *)node, (struct VramBlock *)*head);
+            TextureVram_InsertByAddress(node, *head);
         }
     }
-    node->refs++;
+    node->users++;
     return 1;
 }

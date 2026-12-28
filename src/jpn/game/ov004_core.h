@@ -12,6 +12,8 @@
 #ifndef GAME_OV004_CORE_H_
 #define GAME_OV004_CORE_H_
 
+extern const char *gOv004_WorldTypes[3];
+
 #include "game/card_files.h"
 #include "game/friend.h"
 #include "ov000_curve.h"
@@ -449,7 +451,7 @@ extern struct {
     u16 wifiLevel;
 } data_0210586c[];
 typedef struct DwcUserData WifiUserRecord;
-extern WifiUserRecord gSave_DwcUserData;               /* for the Wi-Fi library */
+#include "../game/saved_user.h"
 /* Where scenes leave results for others, at the end of gSharedState. */
 extern struct { char pad00[0x60]; u16 newCard; } data_02104ccc;
 extern struct { char pad00[0x68]; u16 wifiExperience, experience, points; } data_02104dcc;

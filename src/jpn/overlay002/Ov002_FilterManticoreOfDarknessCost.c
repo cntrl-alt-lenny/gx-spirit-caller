@@ -9,7 +9,7 @@ struct Hdr8a14 {
 extern unsigned int Card_GetType(int id);
 extern int Ov002_CanSlotGoToGrave(int player, int index);
 extern int Ov002_GetSlotType(int player, int slot);
-extern int Ov002_GoesToGrave(int x);
+extern int Ov002_GoesToGrave(int copy);
 
 int Ov002_FilterManticoreOfDarknessCost(int a, int b, int c) {
     int r;

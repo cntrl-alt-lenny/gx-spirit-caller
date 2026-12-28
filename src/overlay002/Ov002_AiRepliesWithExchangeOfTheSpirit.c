@@ -2,12 +2,9 @@
 #include "game/ov002_decision_cards.h"
 
 extern int Ov002_CountInHand(int player, int cardId);
-extern int Ov002_CountSlotMatches(int self, int arg2);
+extern int Ov002_CountSlotMatches(int player, int cardId);
 
-/* The card swaps each player's deck and graveyard. With fewer than five cards left in the deck, and
- * fewer than the opponent, always. Otherwise only if the opponent's graveyard is smaller than
- * the opponent's deck and the player's graveyard, and it is empty or the player has no Soul
- * Release in hand or on the field. */
+/* With fewer than five cards left, skip the other checks if the opposing Deck is larger. */
 int Ov002_AiRepliesWithExchangeOfTheSpirit(Ov002Effect *effect) {
     int player = effect->player;
     int opponent = 1 - player;

@@ -1,3 +1,5 @@
+#include "game/card_tables.h"
+
 /* CardText_DrawData uses this permutation of 0 to 33 for display order. */
 
 const int gCardGenreDisplayOrder[34] = {

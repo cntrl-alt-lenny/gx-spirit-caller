@@ -1,3 +1,5 @@
+#include "game/sound_mutexes.h"
+
 #include <nitro/os_thread.h>
 #include <nitro/os_cache.h>
 #include <nitro/os_sync.h>
@@ -5,8 +7,6 @@
 #include "game/sound.h"
 extern int gSoundLoaderMutexWanted;
 extern void *data_0219b330;
-extern OSMutex gSoundStreamMutex;
-extern OSMutex gSoundLoaderMutex;
 
 extern void *Sound_AllocateArchiveBlock(void *heap, int size, int alignment);
 extern void Sound_FreeStreamBlocks(SoundStreamPlayer *p);

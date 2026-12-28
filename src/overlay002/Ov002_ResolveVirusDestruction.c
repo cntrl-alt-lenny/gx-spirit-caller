@@ -6,7 +6,7 @@ extern int Card_IsMonster(int id);
 extern void Ov002_QueueFlipCardDisplay(int player, int slot, int faceUp);
 extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
 extern void Ov002_DestroyHandCard(int player, int index, const Ov002CardWord *card, int opposing);
-extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern void Ov002_QueueSetHandOpen(int player, int open);
 extern void Ov002_QueueWait(int threshold);
 extern void Ov002_BeginEventGroup(void);

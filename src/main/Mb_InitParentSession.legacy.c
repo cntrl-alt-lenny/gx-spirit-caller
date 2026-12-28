@@ -1,4 +1,3 @@
-/* Mb_InitParentSession: clears what belongs to children and games and starts as a parent. */
 #include "game/download_play.h"
 #include <nitro/mi.h>
 #include <nitro/os_irq.h>
@@ -12,7 +11,7 @@ int Mb_InitParentSession(int channel) {
     gMbCommWork->parameter.channel = channel;
     gMbWirelessBuffer = ((unsigned int)gMbWork + sizeof(MbWork) + 0x1f) & ~0x1f;
     callback = gMbWork->childEventCallback;
-    /* from `children` to the end, but for the callback */
+    /* Clear from children to the end of the workspace, then restore the callback. */
     MIi_CpuClear16(0, gMbWork->children, MB_WORK_SIZE - (int)&((MbWork *)0)->children);
     Mb_SetChildEventCallback(callback);
     gMbWork->blockSize = gMbCommWork->parentPacketSize - MB_PACKET_HEADER_SIZE;

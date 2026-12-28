@@ -1,7 +1,7 @@
 #include "../game/ov002_effect.h"
 
 extern char gOv002_HandCounts[];
-extern int Ov002_CountFaceUpCards(int a);
+extern int Ov002_CountFaceUpCards(int cardId);
 
 extern int Ov002_CanActivateWithListableOtherHandCard(Ov002Effect *effect,
         Ov002Effect *unusedContext);

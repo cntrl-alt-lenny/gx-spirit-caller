@@ -1,7 +1,7 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_battle.h"
 
-extern int Ov002_IsUnaffectedByTrap(int a, int b, int c);
+extern int Ov002_IsUnaffectedByTrap(int player, int slot, int opposingEffect);
 
 int Ov002_FilterBubbleCrashCard(int player,int area, int index) {
     u16 excluded;

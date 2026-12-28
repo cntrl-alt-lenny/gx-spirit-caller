@@ -3,9 +3,9 @@
 extern int Card_IsMonster(int id);
 extern int Card_IsToken(int id);
 extern u32 Ov002_FindCard(u32 copy);
-extern int Ov002_FindFreeMonsterZone(int arg0);
+extern int Ov002_FindFreeMonsterZone(int player);
 extern int Ov002_GetSlotController(int player, int slot, int keptOnly);
-extern void Ov002_QueueMoveCopyRemovedToGrave(u32 arg0, u32 arg1);
+extern void Ov002_QueueMoveCopyRemovedToGrave(u32 player, u32 copy);
 extern void Ov002_QueueMoveCopyToSlotWithEffects(int sourcePlayer, int area, int copy,
         int targetPlayer, int slot, int faceUp, int battlePosition);
 extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
@@ -24,7 +24,7 @@ int Ov002_ResolveDifferentDimensionGate(Ov002Effect *effect) {
         int saved[2] = {0, 0};
 
         Ov002_BeginEventGroup();
-        for (i = 0; i < effect->unk7; i++) {
+        for (i = 0; i < effect->choiceCount; i++) {
             if (Ov002_IsTargetStillThere(effect, i, 0)) {
                 int target = Ov002_GetTargetSlot(effect, i);
                 int player = (u8)target;

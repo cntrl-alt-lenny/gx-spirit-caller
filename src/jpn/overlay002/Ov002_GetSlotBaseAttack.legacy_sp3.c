@@ -1,12 +1,9 @@
-/* Ov002_GetSlotBaseAttack: twin of `_021c8390` — different callee
- * (`Ov002_ComputeBaseCardStats`), reads baseAttack. sp3.
- */
 #include "game/ov002_core.h"
 
 extern void Ov002_ComputeBaseCardStats(int side, int slot, Ov002CardStats *out);
 
-int Ov002_GetSlotBaseAttack(int a, int b) {
+int Ov002_GetSlotBaseAttack(int player, int slot) {
     Ov002CardStats stats;
-    Ov002_ComputeBaseCardStats(a, b, &stats);
+    Ov002_ComputeBaseCardStats(player, slot, &stats);
     return stats.baseAttack;
 }

@@ -1,5 +1,5 @@
-/* Pointer slot. */
+#include "../../game/library_objects.h"
 
-extern char NNSi_G3dAnmBlendVis;
+extern G3dBlendVis NNSi_G3dAnmBlendVis;
 
-void *gG3dDefaultBlendVisFunc = &NNSi_G3dAnmBlendVis;
+G3dBlendVis *gG3dDefaultBlendVisFunc = NNSi_G3dAnmBlendVis;

@@ -11,19 +11,19 @@ extern int Card_IsArchfiend(int id);
 extern int Card_IsElementalHero(int id);
 extern int Card_IsAncientGear(int id);
 extern int Card_CanBeNormalSummoned(int arg);
-extern int Card_GetCardNeededForSummon(int x);
+extern int Card_GetCardNeededForSummon(int cardId);
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CountFaceUpCardsOf(int player, int id);
 extern int Ov002_CountEnabledCardsWithCounter(int player, int cardId, int counter);
 extern int Ov002_CountMonsters(int player);
 extern int Ov002_CountFaceUpMonstersWhere(int player, int (*fn)(int));
-extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CountFreeMonsterZones(int player);
 extern int Ov002_CountTributesForSummon(int player, int cardId, int checkNeededCard);
 extern int Ov002_IsCardProhibited(int cardId, int copy);
 extern int Ov002_GetHandCardLevel(int side, int copy);
-extern int Ov002_PassesCardBanAndLifePointChecks(int arg0, int arg1);
-extern int Ov002_CanSetMonster(int arg0);
+extern int Ov002_PassesCardBanAndLifePointChecks(int player, int cardId);
+extern int Ov002_CanSetMonster(int player);
 extern int Ov002_IsNormalSummonAllowed(int player);
 extern int Ov002_HasThreeSameTypeTributes(int player, int card);
 extern int Ov002_HasAlternativeSummonTribute(int summoner, int cardId);
@@ -45,13 +45,13 @@ int Ov002_GetNormalSummonOrSetMaskByMode(int player, int copy, int mode, int opt
     }
     if (Ov002_IsCardProhibited(id, -1)) {
         if (player == DUEL_INFO.localPlayer) {
-            DUEL.unk1d80 = 0x10;
+            DUEL.actionBlockReason = 0x10;
         }
         return 0;
     }
     if (!Ov002_PassesCardBanAndLifePointChecks(player, id)) {
         if (player == DUEL_INFO.localPlayer) {
-            DUEL.unk1d80 = 0x17;
+            DUEL.actionBlockReason = 0x17;
         }
         return 0;
     }
@@ -65,13 +65,13 @@ int Ov002_GetNormalSummonOrSetMaskByMode(int player, int copy, int mode, int opt
     if (!Ov002_IsNormalSummonAllowed(player)) {
         summonMask = 0;
         if (player == DUEL_INFO.localPlayer) {
-            DUEL.unk1d80 = 0x11;
+            DUEL.actionBlockReason = 0x11;
         }
     }
     if (Ov002_CountEnabledCardsWithCounter(1 - player, 0x197d, Card_GetAttribute(id))) {
         summonMask = 0;
         if (player == DUEL_INFO.localPlayer) {
-            DUEL.unk1d80 = 0x11;
+            DUEL.actionBlockReason = 0x11;
         }
     }
     if (!Ov002_CanSetMonster(player)) {
@@ -87,7 +87,7 @@ int Ov002_GetNormalSummonOrSetMaskByMode(int player, int copy, int mode, int opt
         }
         if (!Ov002_HasFreeOrTributableMonsterZone(player, 0)) {
             if (player == DUEL_INFO.localPlayer) {
-                DUEL.unk1d80 = 0xb;
+                DUEL.actionBlockReason = 0xb;
             }
             return 0;
         }
@@ -97,7 +97,7 @@ int Ov002_GetNormalSummonOrSetMaskByMode(int player, int copy, int mode, int opt
         }
         if (!actions) {
             if (player == DUEL_INFO.localPlayer) {
-                DUEL.unk1d80 = 0;
+                DUEL.actionBlockReason = 0;
             }
             return 0;
         }
@@ -159,7 +159,7 @@ int Ov002_GetNormalSummonOrSetMaskByMode(int player, int copy, int mode, int opt
         if (mode && !option) {
             if (!Ov002_HasFreeOrTributableMonsterZone(player, 0)) {
                 if (player == DUEL_INFO.localPlayer) {
-                    DUEL.unk1d80 = 0xb;
+                    DUEL.actionBlockReason = 0xb;
                 }
             } else {
                 if (Ov002_CountTributesForSummon(player, id, 1) >= 1) {
@@ -167,7 +167,7 @@ int Ov002_GetNormalSummonOrSetMaskByMode(int player, int copy, int mode, int opt
                     actions |= setMask;
                 }
                 if (!actions && player == DUEL_INFO.localPlayer) {
-                    DUEL.unk1d80 = 0;
+                    DUEL.actionBlockReason = 0;
                 }
             }
         }
@@ -178,7 +178,7 @@ int Ov002_GetNormalSummonOrSetMaskByMode(int player, int copy, int mode, int opt
         }
         if (!Ov002_HasFreeOrTributableMonsterZone(player, 0)) {
             if (player == DUEL_INFO.localPlayer) {
-                DUEL.unk1d80 = 0xb;
+                DUEL.actionBlockReason = 0xb;
             }
             return 0;
         }
@@ -195,14 +195,14 @@ int Ov002_GetNormalSummonOrSetMaskByMode(int player, int copy, int mode, int opt
         if (mode && !option) {
             if (!Ov002_HasFreeOrTributableMonsterZone(player, 0)) {
                 if (player == DUEL_INFO.localPlayer) {
-                    DUEL.unk1d80 = 0xb;
+                    DUEL.actionBlockReason = 0xb;
                 }
             } else {
                 if (Ov002_CountTributesForSummon(player, id, 1) >= 1) {
                     actions |= summonMask;
                 }
                 if (!actions && player == DUEL_INFO.localPlayer) {
-                    DUEL.unk1d80 = 0;
+                    DUEL.actionBlockReason = 0;
                 }
             }
         }
@@ -243,7 +243,7 @@ int Ov002_GetNormalSummonOrSetMaskByMode(int player, int copy, int mode, int opt
         if (!option) {
             if (!Ov002_CountFreeMonsterZones(player)) {
                 if (player == DUEL_INFO.localPlayer) {
-                    DUEL.unk1d80 = 0xb;
+                    DUEL.actionBlockReason = 0xb;
                 }
             } else {
                 actions |= summonMask | setMask;
@@ -260,7 +260,7 @@ int Ov002_GetNormalSummonOrSetMaskByMode(int player, int copy, int mode, int opt
         }
         if (!Ov002_HasFreeOrTributableMonsterZone(player, 0)) {
             if (player == DUEL_INFO.localPlayer) {
-                DUEL.unk1d80 = 0xb;
+                DUEL.actionBlockReason = 0xb;
             }
         } else {
             if (Ov002_CountTributesForSummon(player, id, 1) >= 1) {
@@ -270,7 +270,7 @@ int Ov002_GetNormalSummonOrSetMaskByMode(int player, int copy, int mode, int opt
                 actions |= setMask;
             }
             if (!actions && player == DUEL_INFO.localPlayer) {
-                DUEL.unk1d80 = 0;
+                DUEL.actionBlockReason = 0;
             }
         }
         break;
@@ -283,7 +283,7 @@ int Ov002_GetNormalSummonOrSetMaskByMode(int player, int copy, int mode, int opt
         }
         if (!Ov002_HasFreeOrTributableMonsterZone(player, 0)) {
             if (player == DUEL_INFO.localPlayer) {
-                DUEL.unk1d80 = 0xb;
+                DUEL.actionBlockReason = 0xb;
             }
         } else {
             if (Ov002_CountTributesForSummon(player, id, 1) >= 2) {
@@ -293,7 +293,7 @@ int Ov002_GetNormalSummonOrSetMaskByMode(int player, int copy, int mode, int opt
                 actions |= setMask;
             }
             if (!actions && player == DUEL_INFO.localPlayer) {
-                DUEL.unk1d80 = 0;
+                DUEL.actionBlockReason = 0;
             }
         }
         break;

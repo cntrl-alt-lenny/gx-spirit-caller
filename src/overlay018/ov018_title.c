@@ -5,6 +5,79 @@
  * engine has the upper screen. */
 #include "game/card_files.h"
 #include "game/ov018_core.h"
+#include "game/sprite_paths.h"
+
+extern char data_ov018_021ad700[];
+extern char gOv018_PathStartObj01Nclr[];
+extern char gOv018_SpriteFile7[];
+extern char gOv018_PathMenuNcer[];
+extern char gOv018_PathWhirlNcgrJ[];
+extern char data_ov018_021ad398[];
+extern char data_ov018_021ad3e8[];
+extern char gOv018_SpriteNcerFilesEntry4[];
+extern char gOv018_PathWhirlNcgrE[];
+extern char gOv018_PathWhirlNclrE[];
+extern char gOv018_SpriteFile11[];
+extern char gOv018_PathUzuENcer[];
+extern char gOv018_PathStartObjGNcgr[];
+extern char gOv018_PathStartObjGNclr[];
+extern char gOv018_PathStartObjGNanr[];
+extern char gOv018_PathStartObjGNcer[];
+extern char gOv018_PathStartObjFNcgr[];
+extern char gOv018_PathStartObjFNclr[];
+extern char gOv018_PathStartObjFNanr[];
+extern char gOv018_PathStartObjFNcer[];
+extern char gOv018_PathStartObjINcgr[];
+extern char gOv018_PathStartObjINclr[];
+extern char gOv018_PathStartObjINanr[];
+extern char gOv018_PathStartObjINcer[];
+extern char gOv018_PathStartObjSNcgr[];
+extern char gOv018_PathStartObjSNclr[];
+extern char gOv018_PathStartObjSNanr[];
+extern char gOv018_PathStartObjSNcer[];
+
+/* The menu and whirl for each language. The last two words align the end of .data. */
+struct {
+    SpritePaths files[LANGUAGES][SPRITE_SETS];
+    u32 padc0[2];
+} gOv018_SpriteFiles = { {
+    {
+        { data_ov018_021ad700, gOv018_PathStartObj01Nclr,
+          gOv018_SpriteFile7, gOv018_PathMenuNcer },
+        { gOv018_PathWhirlNcgrJ, data_ov018_021ad398,
+          data_ov018_021ad3e8, gOv018_SpriteNcerFilesEntry4 },
+    },
+    {
+        { data_ov018_021ad700, gOv018_PathStartObj01Nclr,
+          gOv018_SpriteFile7, gOv018_PathMenuNcer },
+        { gOv018_PathWhirlNcgrE, gOv018_PathWhirlNclrE,
+          gOv018_SpriteFile11, gOv018_PathUzuENcer },
+    },
+    {
+        { gOv018_PathStartObjGNcgr, gOv018_PathStartObjGNclr,
+          gOv018_PathStartObjGNanr, gOv018_PathStartObjGNcer },
+        { gOv018_PathWhirlNcgrE, gOv018_PathWhirlNclrE,
+          gOv018_SpriteFile11, gOv018_PathUzuENcer },
+    },
+    {
+        { gOv018_PathStartObjFNcgr, gOv018_PathStartObjFNclr,
+          gOv018_PathStartObjFNanr, gOv018_PathStartObjFNcer },
+        { gOv018_PathWhirlNcgrE, gOv018_PathWhirlNclrE,
+          gOv018_SpriteFile11, gOv018_PathUzuENcer },
+    },
+    {
+        { gOv018_PathStartObjINcgr, gOv018_PathStartObjINclr,
+          gOv018_PathStartObjINanr, gOv018_PathStartObjINcer },
+        { gOv018_PathWhirlNcgrE, gOv018_PathWhirlNclrE,
+          gOv018_SpriteFile11, gOv018_PathUzuENcer },
+    },
+    {
+        { gOv018_PathStartObjSNcgr, gOv018_PathStartObjSNclr,
+          gOv018_PathStartObjSNanr, gOv018_PathStartObjSNcer },
+        { gOv018_PathWhirlNcgrE, gOv018_PathWhirlNclrE,
+          gOv018_SpriteFile11, gOv018_PathUzuENcer },
+    },
+} };
 
 /* Title.phase, in the order of the animation. The numbers are not in that order. */
 enum {
@@ -221,10 +294,12 @@ void Ov018_LoadSpriteGraphics(int set, int vram, int pictureOffset, int coloursO
     void *pictureFile;
     void *coloursFile;
 
-    pictureFile = SpriteFile_LoadPicture(&picture, gOv018_SpriteNcgrFiles[language][set][0]);
+    pictureFile = SpriteFile_LoadPicture(&picture,
+        gOv018_SpriteFiles.files[language][set].ncgr);
     NNS_G2dLoadImage1DMapping(picture, pictureOffset, vram, gOv018_ImageProxy);
     Task_Invoke(pictureFile);
-    coloursFile = SpriteFile_LoadPalette(&colours, gOv018_SpriteNclrFiles[language][set][0]);
+    coloursFile = SpriteFile_LoadPalette(&colours,
+        gOv018_SpriteFiles.files[language][set].nclr);
     NNS_G2dLoadPalette(colours, coloursOffset, vram, gOv018_PaletteProxy);
     Task_Invoke(coloursFile);
 }
@@ -234,8 +309,10 @@ void Ov018_LoadSpriteBanks(int set, void **animationFile, void **cellFile,
     AnimationBank **animationBank, CellBank **cellBank) {
     int language = Ov018_GetSpriteLanguage(set);
 
-    *animationFile = SpriteFile_LoadAnimations(animationBank, gOv018_SpriteNanrFiles[language][set][0]);
-    *cellFile = SpriteFile_LoadCells(cellBank, gOv018_SpriteNcerFiles[language][set][0]);
+    *animationFile = SpriteFile_LoadAnimations(animationBank,
+        gOv018_SpriteFiles.files[language][set].nanr);
+    *cellFile = SpriteFile_LoadCells(cellBank,
+        gOv018_SpriteFiles.files[language][set].ncer);
 }
 
 void Ov018_FreeSpriteBanks(void **animationFile, void **cellFile) {

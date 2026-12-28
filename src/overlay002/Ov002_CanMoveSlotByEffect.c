@@ -2,10 +2,9 @@
 
 extern u32 Card_GetType(int id);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int Ov002_CanRemoveSlotFromPlay(int player, int slot, int unused);
+extern int Ov002_CanRemoveSlotFromPlay(int player, int slot, int unusedCardId);
 
-/* Whether the effect can move the card in the slot to the area `destination`. `destroys` says that the
- * move is a destruction, which more cards can prevent. */
+/* Destruction and removal from play each have an additional protection check. */
 int Ov002_CanMoveSlotByEffect(Ov002Effect *effect, int player, int slot, int destination,
         int destroys) {
     int id = SLOT(player, slot).card.id;

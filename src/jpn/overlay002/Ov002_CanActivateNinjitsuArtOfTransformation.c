@@ -1,7 +1,7 @@
 #include "../game/ov002_effect.h"
 
 
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CanSpecialSummon(int player);
 extern int Ov002_CountHandExceptSource(Ov002Effect *effect, int player);
 extern char gOv002_Duel_DeckCount[];
 

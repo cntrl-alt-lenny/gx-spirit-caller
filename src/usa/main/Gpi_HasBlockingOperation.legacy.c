@@ -1,23 +1,13 @@
-typedef struct Node Node;
-struct Node {
-    int mode;
-    int field_4;
-    int active;
-    char pad_0c[0x14];
-    Node *next;
-};
-typedef struct {
-    char pad_00[0x424];
-    Node *head;
-} Owner;
+#include "../game/buddy_service.h"
 
-int Gpi_HasBlockingOperation(Owner **pp) {
-    Node *n = (*pp)->head;
-    while (n != 0) {
-        if (n->active != 0 && n->mode != 3) {
+int Gpi_HasBlockingOperation(GpConnection **connection) {
+    GpOperation *operation = (*connection)->operations;
+
+    while (operation != 0) {
+        if (operation->wait != 0 && operation->type != OPERATION_SEARCH) {
             return 1;
         }
-        n = n->next;
+        operation = operation->next;
     }
     return 0;
 }

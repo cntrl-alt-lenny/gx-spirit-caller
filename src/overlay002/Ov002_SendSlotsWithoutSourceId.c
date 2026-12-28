@@ -1,13 +1,12 @@
-#include "game/ov002_effect.h"
 #include "game/ov002_chain.h"
 
 extern u32 Ov002_MoveSlotsByEffect(Ov002Effect *arg, u32 mask, int kind, int flags);
 
-/* Like Ov002_SendSlotsToGrave, but the effect's card id, the halfword at p, reads 0 during the
- * call. */
-void Ov002_SendSlotsWithoutSourceId(Ov002Effect *p, int arg1) {
-    unsigned short saved = p->id;
-    p->id = 0;
-    Ov002_MoveSlotsByEffect(p, arg1, GRAVE, 0);
-    p->id = saved;
+/* Request a Graveyard move with source ID zero. The mask is filtered and departures may
+ * be redirected to REMOVED. */
+void Ov002_SendSlotsWithoutSourceId(Ov002Effect *effect, int mask) {
+    unsigned short sourceId = effect->id;
+    effect->id = 0;
+    Ov002_MoveSlotsByEffect(effect, mask, GRAVE, 0);
+    effect->id = sourceId;
 }

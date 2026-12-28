@@ -7,7 +7,7 @@ typedef struct {
 } Slot;
 
 extern Slot gDwcMatchKeys[];
-extern void Dwc_FreeMemory(int a, void *b, int c);
+extern void Dwc_FreeMemory(int allocationKind, void *memory, int size);
 
 void DwcMatch_ClearSearchKeys(void) {
     int i;

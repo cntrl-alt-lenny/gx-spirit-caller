@@ -1,3 +1,5 @@
+#include "game/story_tables.h"
+
 /* The deck of each person in each of eight story phases (Deck_ChooseForPerson). A number below
  * zero, -n, means a choice from list n (counted from 0) of gDeckPersonLists. */
 const short gDeckByPersonPhase[87][8] = {

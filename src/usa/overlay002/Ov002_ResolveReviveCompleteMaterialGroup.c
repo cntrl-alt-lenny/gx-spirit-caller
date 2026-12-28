@@ -2,16 +2,16 @@
 
 extern int Ov002_FindInGrave(int player, int copy);
 extern void *Ov002_GetCardWordByCopy(int copy);
-extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CountFreeMonsterZones(int player);
 extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CanSpecialSummon(int player);
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
-extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp,
+        int sourceAndFlags);
 
-/* Start only if there are zones for the whole group and every chosen target is still in the grave
- * and can be summoned. Then try to summon the group, one monster a call. unk7 counts the chosen
- * targets. */
+/* Check room for the card's group size and validate choiceCount Graveyard targets.
+ * Summon one per call up to the group size. */
 int Ov002_ResolveReviveCompleteMaterialGroup(Ov002Effect *effect) {
     int groupSize;
     int i;
@@ -35,7 +35,7 @@ int Ov002_ResolveReviveCompleteMaterialGroup(Ov002Effect *effect) {
         if (Ov002_CanSpecialSummon(effect->player) == 0) {
             return 0;
         }
-        for (i = 0; i < effect->unk7; i++) {
+        for (i = 0; i < effect->choiceCount; i++) {
             int copy = Ov002_GetTargetCopy(effect, i);
             int graveIndex = Ov002_FindInGrave(effect->player, copy);
 

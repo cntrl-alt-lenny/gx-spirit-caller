@@ -5,7 +5,7 @@
 
 #include "game/cps.h"
 
-extern void purge_session(void *packet);
+extern void purge_session(CpsSsl *ssl);
 
 void rcv_server_hello(CpsSsl *ssl, u8 *p) {
     unsigned int offered;

@@ -3,7 +3,7 @@
 extern void *gDwcFriends;
 extern int DwcLogin_IsLoggedIn(void);
 extern int Dwc_EncodeBase64Variant(const void *data, unsigned int len, char *dst, unsigned int capacity);
-extern int DwcFriends_SetPresence(int id, char *a, char *b);
+extern int DwcFriends_SetPresence(int status, char *statusString, char *locationString);
 
 int DwcFriends_SetEncodedLocation(FriendIntroduction *text, int size) {
     char buf[0x100];

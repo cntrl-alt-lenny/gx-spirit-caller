@@ -1,8 +1,7 @@
-/* WM_StartMP: starts exchanging packets with the other consoles. `frequency`: exchanges in a frame
- * (guess). */
 #include "game/wireless_library.h"
 #include <nitro/mi.h>
 
+/* Copy frequency into both frequency and unk06. */
 int WM_StartMP(WmCallback callback, void *receiveBuffer, int receiveSize, void *sendBuffer,
     unsigned short sendSize, unsigned short frequency) {
     WmMpOptions options;

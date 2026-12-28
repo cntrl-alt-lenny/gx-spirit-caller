@@ -4,7 +4,7 @@ extern char gOv002_HandCounts[];
 enum { ASK_ONE = 10, DISCARD_REST = 15 };
 
 extern int Ov002_ChooseSummonTributes(void);
-extern void Ov002_DiscardHandCardAsCost(int player, int match);
+extern void Ov002_DiscardHandCardAsCost(int player, int handIndex);
 
 /* After the tribute, discard one card per call, keeping the copy being summoned. */
 int Ov002_PaySummonCostCard6476(void) {

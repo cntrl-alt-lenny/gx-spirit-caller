@@ -1,6 +1,6 @@
 #include "../game/ov002_ai.h"
 
-extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CountFreeMonsterZones(int player);
 
 int Ov002_AiUsesGroundCollapse(Ov002Effect *effect) {
     return Ov002_CountFreeMonsterZones(1 - effect->player) >= 2;

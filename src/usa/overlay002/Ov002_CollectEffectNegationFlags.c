@@ -23,7 +23,7 @@ struct State {
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_CountActiveCards(int id);
-extern int Ov002_GetLowestActiveSerial(int id);
+extern int Ov002_GetLowestActiveSerial(int cardId);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_IsSlotProhibited(int player, int slot);
 extern int Ov002_CountSlotLinksById(int player, int slot, int sourceId);

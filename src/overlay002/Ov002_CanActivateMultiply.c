@@ -35,7 +35,7 @@
  * See `Ov002_CanActivateNeedleCeiling.c` for the recipe rationale.
  */
 
-extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CanSpecialSummon(int player);
 extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 
 int Ov002_CanActivateMultiply(Ov002Effect *self) {

@@ -1,3 +1,5 @@
+#include "game/network_text.h"
+
 /* gDwcHttpPathSeparator (4 bytes, 4-aligned): file/archive path string.
  * "/" (1 chars + NUL, zero-padded to 4 bytes (automatic from array size >
  * literal length)).

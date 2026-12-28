@@ -1,3 +1,5 @@
+#include "../../game/system_values.h"
+
 /* 4-byte scalar in .data. */
 
-int gSummonViewCount = 0x38;
+unsigned int gSummonViewCount = 0x38;

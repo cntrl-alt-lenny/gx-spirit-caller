@@ -40,6 +40,9 @@ typedef struct StandardFile {
     int unk48;
 } StandardFile;          /* 0x4c */
 
+/* The flush loop walks the three adjacent stream labels from standard input. */
+extern StandardFile gStandardInput;
+
 #define STANDARD_BUFFER_SIZE 0x100
 
 /* The lock of standard output. */

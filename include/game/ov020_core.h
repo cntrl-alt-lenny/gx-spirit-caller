@@ -19,6 +19,8 @@ enum {
     QUIZ_FILE_TEXTS                 /* the question; its two right and four wrong answers follow */
 };
 
+extern const char *gOv020_BgFiles[6];
+extern const char *gOv020_QuizFiles[8];
 extern Ov020Step gOv020_QuizSteps[];
 
 /* The steps, in order. */

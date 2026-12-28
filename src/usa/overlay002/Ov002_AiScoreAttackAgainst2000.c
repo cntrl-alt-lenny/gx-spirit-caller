@@ -1,7 +1,7 @@
 #include "../game/ov002_ai.h"
 #include "../game/ov002_turn.h"
 
-extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_GetSlotAttack(int player, int slot);
 
 int Ov002_AiScoreAttackAgainst2000(int player, int slotIndex) {
     if (player == TURN.turnPlayer) {

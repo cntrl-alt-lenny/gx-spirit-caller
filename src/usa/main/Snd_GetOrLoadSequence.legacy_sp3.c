@@ -3,17 +3,20 @@
 
 #include "../game/library_objects.h"
 
-extern void *NNSi_SndArcLoadFile(int file, SndHeapDisposeCallback dispose, int arg1, int arg2,
+extern void *NNSi_SndArcLoadFile(int file, SndHeapDisposeCallback dispose, int disposeArg1,
+        int disposeArg2,
     SndHeap *heap);
 extern void SeqDisposeCallback(void *memory, int size, int arc, int file);
 
-/* Like Snd_GetOrLoadBank, for a sequence file. */
+/* Reuse the loaded sequence or load it and optionally record its address. */
 void *Snd_GetOrLoadSequence(int file, SndHeap *heap, int setAddress) {
     void *address;
     void *arc;
 
     address = NNS_SndArcGetFileAddress(file);
-    if (address != 0) goto done;
+    if (address != 0) {
+        goto done;
+    }
 
     if (setAddress == 0) {
         arc = 0;

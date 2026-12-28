@@ -24,7 +24,7 @@ int Ov002_UpdateFieldSpellEffect(Ov002Animation *self) {
     switch (self->step) {
     case 0:
         gOv002_DuelStatus.visible = 0;
-        self->unkC48 = 0;
+        self->fadeOtherStatsOnDetailSide = 0;
         self->step = 1;
         self->timer = 0;
         break;
@@ -104,7 +104,7 @@ int Ov002_UpdateFieldSpellEffect(Ov002Animation *self) {
         break;
     case 4:
         gOv002_DuelStatus.visible = 1;
-        self->unkC48 = 1;
+        self->fadeOtherStatsOnDetailSide = 1;
         self->recovery = EFFECT_RECOVERY_TICKS;
         self->mode = DUEL_EFFECT_NONE;
         return 0;

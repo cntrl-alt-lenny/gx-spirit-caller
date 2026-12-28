@@ -1,10 +1,10 @@
+#include "../game/network_text.h"
+
 #include <nitro/os_format.h>
 #include <runtime/string.h>
 #include <runtime/string_compare.h>
 #include "../game/dwc_http.h"
 
-extern char gDwcHttpHeaderLineFormat[];             /* "%s: %s\r\n" */
-extern char gHttpHeaderEnd[];             /* "\r\n\r\n" */
 extern int Runtime_GetStringLength(const char *s); /* the length of a text */
 
 /* Puts the line "name: value" before the empty line that ends the request's headers.

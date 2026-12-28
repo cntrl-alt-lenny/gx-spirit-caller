@@ -2,7 +2,7 @@
 #include "game/system_work.h"
 
 void Story_HandleChapter45(StoryRequest *event) {
-    if (SAVED_SYSTEM()->unk8d8 == 0) {
+    if (SAVED_SYSTEM()->chapterEnabled == 0) {
         return;
     }
 }

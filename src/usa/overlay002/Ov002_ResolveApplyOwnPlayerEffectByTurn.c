@@ -1,7 +1,7 @@
 #include "../game/ov002_effect.h"
 #include "../game/ov002_duel.h"
 
-extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 
 int Ov002_ResolveApplyOwnPlayerEffectByTurn(Ov002Effect *p, Ov002Effect *unused1)
 {

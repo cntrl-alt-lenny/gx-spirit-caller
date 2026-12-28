@@ -2,7 +2,7 @@
 
 extern int Ov002_ReturnSlotsToHand(Ov002Effect *effect, int mask);
 
-/* Only runs when unk7 is 2, the number of targets to test. */
+/* Only runs when choiceCount is 2, the number of targets to test. */
 int Ov002_ResolveReturnRemainingPairToHand(Ov002Effect *effect) {
     int mask;
     int i;
@@ -10,11 +10,11 @@ int Ov002_ResolveReturnRemainingPairToHand(Ov002Effect *effect) {
     if (effect->effectNegated) {
         return 0;
     }
-    if (effect->unk7 != 2) {
+    if (effect->choiceCount != 2) {
         goto done;
     }
     mask = 0;
-    for (i = 0; i < effect->unk7; i++) {
+    for (i = 0; i < effect->choiceCount; i++) {
         int target = Ov002_GetTargetSlot(effect, i);
         int player = target & 0xff;
         int slot = ((u16)target >> 8) & 0xff;

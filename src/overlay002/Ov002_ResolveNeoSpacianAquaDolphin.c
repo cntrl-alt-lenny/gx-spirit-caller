@@ -8,7 +8,7 @@ extern struct State gOv002_Chain;
 extern int Card_GetAttackOrUnknown(int id);
 extern void Ov002_ShowPrompt(int player, int text);
 extern int Ov002_CountMonstersInHand(int player);
-extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_GetSlotAttack(int player, int slot);
 extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
 extern void Ov002_DestroyHandCard(int player, int index, const Ov002CardWord *card, int opposing);
 extern void Ov002_QueueSetHandOpen(int player, int open);

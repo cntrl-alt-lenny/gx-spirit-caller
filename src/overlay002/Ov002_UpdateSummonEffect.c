@@ -7,7 +7,7 @@
 
 /* What Ov002_GetSummonView returns, as far as it is used here. */
 typedef struct { char pad[0x14]; short values[6]; } SummonView;
-typedef struct CardView CardView;
+#include "game/card_monster.h"
 
 /* Ov002Animation.argument */
 enum { SUMMON_NORMAL, SUMMON_SPECIAL_FACE_UP, SUMMON_SPECIAL_FACE_DOWN };
@@ -26,7 +26,7 @@ extern char gOv002_CardPictureNameFormat[], gOv002_SharedCardEffectPath[];
 extern Ov002BoardCard *Ov002_FetchBoardCardEntry(Ov002BoardEntries *board, int player, int area,
         int index);
 extern void *Ov002_GetSummonView(int unused, int cardId, int allowFallback, int player, int slot);
-extern CardView *Ov002_GetCardViewInfo(void *unused, int id, int allowFallback, int player,
+extern CardMonster *Ov002_GetCardViewInfo(void *unused, int id, int allowFallback, int player,
         int slot);
 extern int Card_IsToon(int id);
 struct SoundEntry;
@@ -72,8 +72,8 @@ int Ov002_UpdateSummonEffect(Ov002Animation *effects) {
         effects->hasPopup = Ov002_GetSummonView((int)effects, effects->popupId, 0, player, area) ?
                 1 : 0;
         effects->showDetail = 0;
-        effects->unkD28 = 0;
-        effects->unkD2C = 0;
+        effects->signalSummon = 0;
+        effects->focusSummon = 0;
         effects->created = effects->argument == SUMMON_SPECIAL_FACE_DOWN ? 1 : 0;
         effects->step = 1;
         effects->timer = 0;
@@ -209,7 +209,7 @@ int Ov002_UpdateSummonEffect(Ov002Animation *effects) {
         } else {
             Sound_PlayEffect(effects->argument == SUMMON_NORMAL? 0x4c : 0x4d, -1, 0, 1);
             effects->showDetail = 1;
-            effects->unkD28 = 1;
+            effects->signalSummon = 1;
             effects->step = 4;
             effects->timer = 0;
         }
@@ -247,10 +247,10 @@ int Ov002_UpdateSummonEffect(Ov002Animation *effects) {
         Ov002SpriteEffect *sprite = gOv002_SpriteEffects;
         int i, running;
         if (effects->timer == 16) {
-            effects->unkD2C = 1;
+            effects->focusSummon = 1;
             Sound_PlayEffect(0x4d, -1, 0, 1);
         } else if (effects->timer == 63) {
-            effects->unkD2C = 0;
+            effects->focusSummon = 0;
         } else if (effects->timer == 75) {
             effects->created = 0;
             Sound_PlayEffect(0x92, -1, 0, 1);
@@ -267,8 +267,8 @@ int Ov002_UpdateSummonEffect(Ov002Animation *effects) {
         effects->recovery = EFFECT_RECOVERY_TICKS;
         effects->mode = DUEL_EFFECT_NONE;
         effects->showDetail = 0;
-        effects->unkD28 = 0;
-        effects->unkD2C = 0;
+        effects->signalSummon = 0;
+        effects->focusSummon = 0;
         effects->created = 0;
         return 0;
     }

@@ -6,9 +6,9 @@ extern int Ov002_GetSlotAttack(int player, int slot);
 extern int Ov002_GetSlotBaseAttack(int player, int slot);
 extern int Ov002_GetSlotLevel(int player, int slot);
 extern void Ov002_TributeOwnSlot(int player, int slot);
-extern void Ov002_AddPlayerEffect(int player, int effectId, int kindAndParameter, int value);
+extern void Ov002_AddPlayerEffect(int player, int effectKey, int kindAndParameter, int value);
 extern int Ov002_FitsSlotTributeByStats(Ov002Effect *effect, int player, int slot);
-extern int Ov002_StartMarkOncePerTurn(Ov002Effect *effect, Ov002Effect *previous);
+extern int Ov002_StartMarkOncePerTurn(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
 extern int Ov002_IsTargetPicked(void);
 extern void Ov002_FormatText(char *destination, int format, const char *replacement);
@@ -76,7 +76,7 @@ int Ov002_StartSelectAndTributeMonster(Ov002Effect *effect, Ov002Effect *previou
                 break;
             case BURST_BREATH:
                 effect->targets[0] = Ov002_GetSlotAttack(player, slot);
-                effect->unk7++;
+                effect->choiceCount++;
                 break;
             case INSECT_IMITATION:
             case METAMORPHOSIS:
@@ -84,7 +84,7 @@ int Ov002_StartSelectAndTributeMonster(Ov002Effect *effect, Ov002Effect *previou
                 break;
             case NINJITSU_ART_OF_TRANSFORMATION:
                 effect->targets[0] = Ov002_GetSlotLevel(player, slot) + 3;
-                effect->unk7++;
+                effect->choiceCount++;
                 break;
             case ORCA_MEGA_FORTRESS_OF_DARKNESS:
                 effect->targets[1] = Ov002_GetSlotCardId(player, slot);

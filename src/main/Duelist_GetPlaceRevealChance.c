@@ -2,7 +2,6 @@
 
 extern int Duelist_GetDuelCount(int duelist);
 extern int Spirit_GetEffect(int id);
-extern const CharParam gDuelistParams[];
 
 /* The place is told when a roll of 0 to 100 is below the result. 0 for a duelist whose base is 0;
  * for the others each duel against them adds one, up to 100 in all. */

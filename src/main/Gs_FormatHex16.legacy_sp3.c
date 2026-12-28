@@ -1,6 +1,6 @@
-#include <runtime/stdio.h>
+#include "game/network_text.h"
 
-extern const char gGsHexByteFormat[];
+#include <runtime/stdio.h>
 
 void Gs_FormatHex16(const unsigned char *src, char *dst) {
     unsigned int i = 0;

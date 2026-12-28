@@ -1,53 +1,35 @@
 #include <nnsys/fnd.h>
 
-typedef struct {
-    int f_0;
-    int f_4;
-    unsigned short h_8;
-    unsigned short h_a;
-} state_4cl_t;
+#include "../game/library_objects.h"
 
-typedef struct {
-    char pad0[0x2c];
-    unsigned char f_2c;
-    char pad1[0xf];
-    unsigned char f_3c;
-    char pad2[7];
-} Entry;
+/* Byte offsets of the two links in SndSeqPlayer. */
+#define GROUP_LINK_OFFSET 0x0c
+#define PRIORITY_LINK_OFFSET 0x14
 
-typedef struct {
-    state_4cl_t list0;
-    state_4cl_t list1;
-    int f_18;
-    int f_1c;
-    unsigned char f_20;
-    char pad[3];
-} Group;
-
-extern state_4cl_t gSndSeqPlayerPriorityList;
-extern state_4cl_t gSndFreeSeqPlayers;
-extern Entry gSndSeqPlayers[];
-extern Group gNNSi_SndPlayers[];
+extern FndList gSndSeqPlayerPriorityList;
+extern FndList gSndFreeSeqPlayers;
+extern SndSeqPlayer gSndSeqPlayers[];
+extern SndPlayerGroup gNNSi_SndPlayers[];
 
 void NNSi_SndPlayerInit(void) {
     int i;
-    Entry *p;
-    Group *g;
+    SndSeqPlayer *player;
+    SndPlayerGroup *group;
 
-    NNS_FndInitList(&gSndSeqPlayerPriorityList, 0x14);
-    NNS_FndInitList(&gSndFreeSeqPlayers, 0x14);
-    p = gSndSeqPlayers;
-    for (i = 0; i < 0x10; i++, p++) {
-        p->f_2c = 0;
-        p->f_3c = i;
-        NNS_FndAppendListObject((char *)&gSndFreeSeqPlayers, (char *)p);
+    NNS_FndInitList(&gSndSeqPlayerPriorityList, PRIORITY_LINK_OFFSET);
+    NNS_FndInitList(&gSndFreeSeqPlayers, PRIORITY_LINK_OFFSET);
+    player = gSndSeqPlayers;
+    for (i = 0; i < 16; i++, player++) {
+        player->status = SND_SEQPLAYER_STOPPED;
+        player->playerNo = i;
+        NNS_FndAppendListObject(&gSndFreeSeqPlayers, player);
     }
-    g = gNNSi_SndPlayers;
-    for (i = 0; i < 0x20; i++, g++) {
-        NNS_FndInitList(&g->list0, 0xc);
-        NNS_FndInitList(&g->list1, 0);
-        g->f_20 = 0x7f;
-        g->f_18 = 1;
-        g->f_1c = 0;
+    group = gNNSi_SndPlayers;
+    for (i = 0; i < 32; i++, group++) {
+        NNS_FndInitList(&group->playerList, GROUP_LINK_OFFSET);
+        NNS_FndInitList(&group->heapList, 0);
+        group->volume = 127;
+        group->maxPlayers = 1;
+        group->channels = 0;
     }
 }

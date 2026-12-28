@@ -26,3 +26,27 @@ src/usa/overlay018/ov018_title.c:
     complete
     .text start:0x021aa3c0 end:0x021acd3c
     .bss start:0x021ad780 end:0x021ae180
+
+src/usa/overlay018/gOv018_NewGameWidths.c:
+    complete
+    .rodata start:0x021ad20c end:0x021ad218
+
+src/usa/overlay018/gOv018_SelectedNewGameWidths.c:
+    complete
+    .rodata start:0x021ad218 end:0x021ad224
+
+src/usa/overlay018/gOv018_ContinueWidths.c:
+    complete
+    .rodata start:0x021ad224 end:0x021ad230
+
+src/usa/overlay018/gOv018_SelectedContinueWidths.c:
+    complete
+    .rodata start:0x021ad230 end:0x021ad23c
+
+src/usa/overlay018/gOv018_TitleSteps.c:
+    complete
+    .data start:0x021ad63c end:0x021ad658
+
+src/usa/overlay018/gOv018_BgFiles.c:
+    complete
+    .data start:0x021ad658 end:0x021ad6b8
