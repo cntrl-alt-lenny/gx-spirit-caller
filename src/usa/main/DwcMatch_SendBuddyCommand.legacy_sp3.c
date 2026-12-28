@@ -3,9 +3,10 @@
 
 #include <nitro/os_format.h>
 
-extern int func_020aace8(const char *s);
+extern int Runtime_GetStringLength(const char *s);
 extern void func_02094688(const void *src, void *dst, int n);
-extern int Gp_SendBuddyMessage(void *pp, int profileId, char *buf);
+struct GpConnection;
+extern int Gp_SendBuddyMessage(struct GpConnection **pp, int profileId, char *buf);
 extern char gDwcMatchCommandHeaderFormat[];
 extern char data_020ff8fc[];
 extern char data_020ff904[];
@@ -22,7 +23,7 @@ int DwcMatch_SendBuddyCommand(void *gpConnection, int command, int profileId, ch
     appendPos = buf1 + n;
 
     if (message != 0) {
-        int len2 = func_020aace8(message);
+        int len2 = Runtime_GetStringLength(message);
         func_02094688(message, appendPos, len2);
         appendPos[len2] = 0;
     }

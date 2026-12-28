@@ -1,9 +1,9 @@
 #include "game/ov002_card_info.h"
 
 extern char gOv002_SpellTrapIconsPath[];
-extern void *File_Load(void *path, int alignment, int group);
+extern void *File_Load(const char *path, int alignment, int group);
 struct GraphicsFile;
-extern void *GraphicsFile_GetBackgroundTiles(struct GraphicsFile *file);
+extern char *GraphicsFile_GetBackgroundTiles(struct GraphicsFile *file);
 extern void Vram_LoadSubBg0Tiles(void *a, int b, unsigned int c);
 extern void Task_Invoke(void *block);
 

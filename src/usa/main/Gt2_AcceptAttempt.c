@@ -1,7 +1,7 @@
-/* Gt2_AcceptAttempt: minimal pass-through thunk to Gt2_AcceptConnection. */
+#include "../game/datagrams.h"
 
-extern int Gt2_AcceptConnection(void *p, void *src);
+extern int Gt2_AcceptConnection(Gt2Connection *connection, Gt2Callbacks *callbacks);
 
-int Gt2_AcceptAttempt(void *p, void *arg1) {
-    return Gt2_AcceptConnection(p, arg1);
+int Gt2_AcceptAttempt(Gt2Connection *connection, Gt2Callbacks *callbacks) {
+    return Gt2_AcceptConnection(connection, callbacks);
 }

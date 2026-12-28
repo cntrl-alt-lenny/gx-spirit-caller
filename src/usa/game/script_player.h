@@ -14,6 +14,17 @@ typedef struct {
     unsigned int kind;
 } ScriptPart;
 
+typedef union {
+    struct {
+        unsigned int begin;
+        ScriptPart parts[1];
+        unsigned int end;
+    } data;
+    unsigned int words[4];
+} CardTextViewScript;
+
+extern CardTextViewScript gCardTextViewScript;
+
 enum { SCRIPT_SLOTS = 8, SCRIPT_OBJECTS = 128, SCRIPT_TYPES = 7, SCRIPT_SHARED_VALUES = 32 };
 
 typedef struct {

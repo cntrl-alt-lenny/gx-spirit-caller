@@ -1,3 +1,4 @@
+#include "../game/ov002_duel.h"
 /* Ov002_ClearSlotAndEffects: 2-call composition with constant arg
  * 0x14 to second call.
  *
@@ -10,7 +11,7 @@
  *     ldmia sp!, {r4, pc}
  */
 
-extern int Ov002_ClearSlotEffectChain(void *slot);
+extern int Ov002_ClearSlotEffectChain(Ov002Slot *slot);
 extern void Ov002_ClearDuelBytes(void *dst, int size);
 
 void Ov002_ClearSlotAndEffects(void *p) {

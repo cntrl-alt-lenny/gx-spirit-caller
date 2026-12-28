@@ -1,9 +1,10 @@
+/* Array_FindSorted requires a generic comparison callback. */
 #include <nitro/mi.h>
 
 extern int Card_GetMonsterVisualId(int value);
-extern int Ov002_CompareMiniMonsterIds(void *leftId, void *rightId);
-extern int Array_FindSorted(void *key, char *base, int count, int size, int (*compare)(void *,
-        void *));
+extern int Ov002_CompareMiniMonsterIds(const void *left, const void *right);
+extern int Array_FindSorted(const void *key, const void *array, unsigned short count, int size,
+    int (*compare)(const void *, const void *));
 extern int gMiniMonsterCount[];
 extern char gMiniMonsterInfos[];
 

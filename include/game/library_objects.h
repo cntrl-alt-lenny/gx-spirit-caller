@@ -1,3 +1,5 @@
+#include "nitro/vec.h"
+
 /* game/library_objects.h: objects of the Wi-Fi, list and heap, 2D, 3D and sound libraries in main.
  *
  * From our own matched code. Plain C types only, because our files define u32 in two ways.
@@ -67,9 +69,14 @@ typedef struct {
 
 /* ---- Sound heap --------------------------------------------------------------------------- */
 
+typedef struct SndHeapSection {
+    FndList blocks;
+    FndLink link; /* 0x0c: in SndHeap.sectionList */
+} SndHeapSection;
+
 typedef struct SndHeap {
     void *frameHeap;
-    FndList sectionList; /* each section is a list of SndHeapBlock */
+    FndList sectionList; /* list of SndHeapSection */
 } SndHeap;               /* 0x10 bytes */
 
 typedef void (*SndHeapDisposeCallback)(void *memory, int size, int arg1, int arg2);
@@ -170,31 +177,10 @@ enum {
 #define WCM_OPTION_SET_SCAN_ROUNDS 0x800000
 #define WCM_OPTION_DEFAULT 0xaaa082         /* channels 1, 7 and 13; every other part is 0 */
 
-/* What WCM_StartupAsync is given. */
-typedef struct WcmConfig {
-    unsigned int dmaNo;               /* the low two bits count (guess) */
-    unsigned int apListBuffer;        /* an address; 0 with size 0 for no list */
-    unsigned int apListSize;
-    unsigned int apListMode;
-} WcmConfig;
+#include "wcm_records.h"
 
 /* The keep-alive alarm: 70 seconds in ticks of OS_GetTick. */
 #define WCM_KEEP_ALIVE_TICKS (70000ULL * 33514 / 64)
-
-/* What a scan tells about a network: WcmWork.bssDesc and WcmApEntry.bssDesc. */
-typedef struct WcmBssDesc {
-    unsigned short length;            /* 0x00: of the whole, in halfwords (WM_StartConnectEx) */
-    unsigned short unk02;
-    unsigned char bssid[6];           /* 0x04 */
-    unsigned short ssidLength;        /* 0x0a */
-    unsigned char ssid[0x20];         /* 0x0c */
-    unsigned char pad2c[2];
-    unsigned short basicRates;        /* 0x2e (guess) */
-    unsigned short supportedRates;    /* 0x30 (guess) */
-    unsigned char pad32[0xa];
-    unsigned short gameInfoLength;    /* 0x3c: not 0: another console, no access point */
-    unsigned char pad3e[0x82];
-} WcmBssDesc;                         /* 0xc0 bytes */
 
 /* The work area that WCM_Init is given. */
 typedef struct {
@@ -244,49 +230,7 @@ typedef struct {
 
 /* ---- 2D ----------------------------------------------------------------------------------- */
 
-typedef struct {
-    void *content;         /* the data of the frame */
-    unsigned short frames; /* how long it shows */
-    unsigned short unk06;
-} G2dAnimFrame;            /* 8 bytes */
-
-typedef struct {
-    unsigned short frameCount;
-    unsigned short loopStartFrame;
-    unsigned int type;     /* 0x04: the low byte is the kind of G2dAnimFrame.content */
-    int playMode;          /* 0x08 */
-    G2dAnimFrame *frames;  /* 0x0c */
-} G2dAnimSequence;
-
-/* What AnimationControl.callback of game/scene2d.h holds. */
-typedef struct {
-    volatile int type; /* 0: none, else a G2D_ANIM_CALLBACK_... value */
-    int arg;
-    void (*func)(int arg, int value); /* value: the frame's number, or see AT_END */
-    unsigned short frame;             /* for G2D_ANIM_CALLBACK_AT_FRAME */
-} G2dAnimCallback;
-
-#define G2D_ANIM_CALLBACK_AT_END 1 /* SequenceEdgeHandle_ calls it; value is the time left over */
-#define G2D_ANIM_CALLBACK_AT_FRAME 2
-#define G2D_ANIM_CALLBACK_EVERY_FRAME 3
-
-/* The kind of content, and so which of the three layouts below it is. */
-#define G2D_ELEMENT_INDEX 0
-#define G2D_ELEMENT_INDEX_T 2
-
-typedef struct {
-    unsigned short index; /* of the cell */
-    unsigned short rotZ;
-    union {
-        struct {
-            int scaleX, scaleY;
-            short x, y;
-        } srt;
-        struct {
-            short x, y;
-        } t;
-    } u;
-} G2dAnimElement;
+#include "animation_data.h"
 
 #define G2D_SRT_ENABLED 1
 #define G2D_SRT_SCALE 2
@@ -321,23 +265,11 @@ typedef struct G2dCellBank {
     unsigned char *cells;
     int unk08;
     G2dCellTransferData *transfer; /* 0x0c: NULL when pictures are not streamed */
+    int unk10;
+    void *extendedData;           /* 0x14 */
 } G2dCellBank;
 
-typedef struct {
-    unsigned char unk00;
-    signed char lineFeed;
-} G2dFontInfo;
-
-typedef struct {
-    G2dFontInfo *info;
-} G2dFont;
-
-typedef struct G2dTextCanvas {
-    void *charCanvas;
-    G2dFont *font;
-    int hSpace;
-    int vSpace;
-} G2dTextCanvas;
+#include "text_canvas.h"
 
 #define G2D_HORIZONTAL_CENTER 0x400
 #define G2D_HORIZONTAL_RIGHT 0x800
@@ -383,6 +315,8 @@ typedef struct G3dResFile {
 typedef struct G3dModel {
     unsigned char unk00[8];
     unsigned int materialOffset; /* 0x08: to the G3dMaterialSet, from the model */
+    unsigned char unk0c[0xc];
+    unsigned char materialCount; /* 0x18: G3d_SetAllCullModes */
 } G3dModel;
 
 typedef struct {
@@ -463,20 +397,41 @@ typedef struct {
     int scale[3];       /* 0x04 */
     int unk10[3];       /* 0x10 */
     int unk1c[3];       /* 0x1c */
-    int rotation[9];    /* 0x28: three axes */
+    union { int rotation[9]; Vec3 axes[3]; };    /* 0x28: three axes */
     int translation[3]; /* 0x4c */
 } G3dJointResult;       /* 0x58 bytes */
+
+struct G3dAnmObj {
+    int unk00, weight, unk08;
+    union {
+        void (*func)(G3dJointResult *joint, G3dAnmObj *object, int index);
+        void (*visibility)(unsigned int *visible, G3dAnmObj *object, unsigned int index);
+        int (*material)(G3dMatResult *result, G3dAnmObj *object, int index);
+    };
+    G3dAnmObj *next;                /* 0x10 */
+    unsigned char unk14[5];
+    unsigned char count;
+    unsigned short map[1];         /* 0x1a: count entries */
+};
+
+typedef int G3dBlendMat(G3dMatResult *result, G3dAnmObj *anm, int material);
+typedef int G3dBlendJnt(G3dJointResult *result, G3dAnmObj *anm, int node);
+typedef int G3dBlendVis(unsigned int *visible, G3dAnmObj *anm, int node);
+
+extern G3dBlendMat *gG3dDefaultBlendMatFunc;
+extern G3dBlendJnt *gG3dAnmBlendJntFunc;
+extern G3dBlendVis *gG3dDefaultBlendVisFunc;
 
 /* A model with its animations, as NNS_G3dDraw takes it. */
 typedef struct G3dRenderObj {
     unsigned int flags; /* G3D_OBJ_... */
     G3dModel *model;
     G3dAnmObj *matAnm;  /* 0x08 */
-    void (*matAnmFunc)(G3dMatResult *result, void *anm, unsigned int material);
+    G3dBlendMat *matAnmFunc;
     G3dAnmObj *jntAnm;  /* 0x10 */
-    int (*jntAnmFunc)(G3dJointResult *result, void *anm, int node); /* 0 when not handled */
+    G3dBlendJnt *jntAnmFunc; /* 0 when not handled */
     G3dAnmObj *visAnm;  /* 0x18 */
-    int (*unk1c)(int *visible, void *anm, int node); /* asked by NODE when visAnm is set */
+    G3dBlendVis *unk1c; /* asked by NODE when visAnm is set */
     G3dSbcCallback callback; /* 0x20 */
     unsigned char callbackCommand;
     unsigned char callbackTiming;
@@ -525,7 +480,7 @@ struct G3dRenderState {
     unsigned char padaf;
     G3dMatResult *matResult; /* 0xb0 */
     G3dJointResult *jointResult; /* 0xb4: of the node command that runs */
-    int *unkb8;                /* NODE points it at unk184: whether the node shows */
+    unsigned int *unkb8;                /* NODE points it at unk184: whether the node shows */
     unsigned int matCached[2]; /* 0xbc: materials whose result is already made */
     int unkc4;                 /* starts as 1 */
     unsigned char unkc8[4];
@@ -540,7 +495,7 @@ struct G3dRenderState {
     void (*sendTexMtx)(G3dMatResult *result); /* 0xf0 */
     G3dMatResult tmpMatResult;                /* 0xf4 */
     G3dJointResult tmpJointResult;            /* 0x12c */
-    int unk184;
+    unsigned int unk184;
 }; /* 0x188 bytes */
 
 /* The part of gG3dGlobal that these files use. */
@@ -646,9 +601,7 @@ typedef struct SndSeqPlayer {
     unsigned char pad42[2];
 } SndSeqPlayer; /* 0x44 bytes */
 
-typedef struct SndHandle {
-    SndSeqPlayer *player;
-} SndHandle;
+#include "sound_handle.h"
 
 /* One sequence of a sequence archive. */
 typedef struct {
@@ -681,11 +634,11 @@ typedef struct {
 #define SND_LOAD_BANK 2
 #define SND_LOAD_WAVES 4
 
-typedef struct SndSleepCallback {
+typedef struct PmCallback {
     void (*func)(void *arg);
     void *arg;
-    void *next;
-} SndSleepCallback;
+    struct PmCallback *next;
+} PmCallback;
 
 #define SND_STRM_SET_UP 1
 #define SND_STRM_STARTED 2
@@ -697,8 +650,8 @@ typedef void (*SndStrmCallback)(int status, int channelCount, void **buffers, un
 
 typedef struct SndStrm {
     FndLink link;
-    SndSleepCallback sleep;  /* 0x08 */
-    SndSleepCallback wake;   /* 0x14 */
+    PmCallback sleep;  /* 0x08 */
+    PmCallback wake;   /* 0x14 */
     int format;              /* 0x20 */
     unsigned int flags;      /* 0x24: SND_STRM_... */
     int bufferSize;          /* 0x28: per channel */
@@ -841,7 +794,7 @@ typedef FsFileId SndFileId; /* the name that src/usa and src/jpn use */
 typedef struct {
     unsigned int offset; /* in the archive */
     unsigned int size;
-    unsigned int address; /* 0x08: where it is in memory, 0 if it is not */
+    void *address;         /* 0x08: where it is in memory, 0 if it is not */
     unsigned int unk0c;
 } SndArcFile;
 

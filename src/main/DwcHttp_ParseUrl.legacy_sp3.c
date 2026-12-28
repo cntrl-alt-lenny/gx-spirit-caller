@@ -2,7 +2,7 @@
 #include <runtime/string.h>
 #include <runtime/string_compare.h>
 
-extern int func_020aaddc(const char *s);
+extern int Runtime_GetStringLength(const char *s);
 extern unsigned char gDwcHttpUrlScheme[], gDwcHttpHttpsPrefix[], gDwcHttpPortSeparator[], gDwcHttpPathSeparator[];
 typedef struct {
     char pad[0x1024];
@@ -16,10 +16,10 @@ int DwcHttp_ParseUrl(Context *self, const char *text) {
     unsigned char *port = 0;
     unsigned char *p;
     int length;
-    if ((unsigned int)func_020aaddc(text) >= 0x100) return 0;
+    if ((unsigned int)Runtime_GetStringLength(text) >= 0x100) return 0;
     strncpy(self->text, text, 0x100);
-    length = func_020aaddc(text);
-    if (length != func_020aaddc(self->text)) return 0;
+    length = Runtime_GetStringLength(text);
+    if (length != Runtime_GetStringLength(self->text)) return 0;
     p = strstr((unsigned char *)self->text, gDwcHttpUrlScheme);
     if (p) {
         self->host = (unsigned char *)self + 0x102b;

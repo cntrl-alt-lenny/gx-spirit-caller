@@ -4,7 +4,7 @@
 #include <runtime/string.h>
 #include <runtime/string_compare.h>
 
-extern int func_020aaddc(const char *s);
+extern int Runtime_GetStringLength(const char *s);
 extern char gDwcAuthSampleHttpDate[];
 extern const u8 *gDwcAuthMonthNames[];
 extern int gErrno;
@@ -16,7 +16,7 @@ int DwcAuth_SetServerTimeOffset(const char *s) {
     char buf[36];
     long long now, then;
     int i;
-    if (!(func_020aaddc(s) != func_020aaddc(gDwcAuthSampleHttpDate))) {
+    if (!(Runtime_GetStringLength(s) != Runtime_GetStringLength(gDwcAuthSampleHttpDate))) {
     if (!(s[7] != ' ')) {
     if (!(s[11] != ' ')) {
     if (!(s[16] != ' ')) {

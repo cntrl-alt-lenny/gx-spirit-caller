@@ -3,9 +3,7 @@
 struct Self { u16 id; u16 player:1; u16 rest:15; };
 
 extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
-/* Declared with int parameters, as in Ov002_HasNoLightDarkOrWindMonsterFaceUp.c: the unsigned
- * parameters of its definition give this caller different code. */
-extern int Ov002_GetSlotAttributeMask(int a, int b);
+extern unsigned int Ov002_GetSlotAttributeMask(int player, int slot);
 extern unsigned int Ov002_CountSetBits(unsigned int bits);
 int Ov002_CanActivateElementalBurst(struct Self *self) {
     int player;

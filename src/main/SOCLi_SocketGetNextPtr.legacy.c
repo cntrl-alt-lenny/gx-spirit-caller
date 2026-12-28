@@ -1,11 +1,8 @@
-struct s_0206e504_node {
-    char _pad_00[0x7c];
-    struct s_0206e504_node *next;
-};
+#include "game/sockets.h"
 
-void *SOCLi_SocketGetNextPtr(struct s_0206e504_node **self, struct s_0206e504_node *target) {
-    struct s_0206e504_node *cur = *self;
-    void *link = self;
+Socket **SOCLi_SocketGetNextPtr(Socket **self, Socket *target) {
+    Socket *cur = *self;
+    Socket **link = self;
 
     if (cur == 0) {
         goto notfound;

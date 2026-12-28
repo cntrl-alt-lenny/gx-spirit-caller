@@ -85,6 +85,18 @@ typedef struct CardService {
     unsigned char taskStack[0x400]; /* 0x220 */
 } CardService;                  /* 0x620 bytes */
 
+typedef struct CardRomReader {
+    void (*read)(struct CardRomReader *reader);
+    unsigned int ctrl;
+    unsigned int cachedAddress;
+    unsigned char pad0c[0x14];
+    union {
+        unsigned int words[0x80];
+        unsigned char bytes[0x200];
+    } cache;
+} CardRomReader;
+
+extern CardRomReader gCardRomReader;
 extern CardService gCartridgeState;
 extern CardRequest gCardRequest;
 

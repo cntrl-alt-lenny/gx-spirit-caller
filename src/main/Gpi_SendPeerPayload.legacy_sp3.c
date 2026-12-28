@@ -16,7 +16,7 @@ int Gpi_SendPeerPayload(GpConnection **connection, GpPeer *peer, const char *pay
         payload = gGpiEmptyPeerPayload;
     }
     if (length == -1) {
-        length = func_020aaddc(payload);
+        length = Runtime_GetStringLength(payload);
     }
     sprintf(header, gGpiPeerMessageHeaderFormat, length);
     result = Gpi_SendPeerString(connection, peer, header);

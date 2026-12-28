@@ -12,6 +12,7 @@
 #ifndef GAME_OV019_CORE_H_
 #define GAME_OV019_CORE_H_
 
+#include "game/card_files.h"
 #include "pda_screen.h"
 
 /* Some duelists. They get another number when the story changes them. */
@@ -114,7 +115,7 @@ extern DuelistInfo gOv019_Info;
 #define PORTRAIT_START_X -128
 
 extern Dialog gOv019_Dialog;
-extern int gOv019_GameText[15];
+extern CardFiles gOv019_GameText;
 extern char gOv019_TextBuffer[0x500];
 extern char *gOv019_PortraitPalettes[2];    /* nclr files, until the vertical blank */
 
@@ -209,6 +210,6 @@ extern u32 SysWork_GetTime(void);             /* the time of the day */
 #define DAY_OVER 0xff
 
 /* What it stands for is not known; with it the player can still go out when the day is over. */
-#define SYSTEM_FLAG_24() ((u32)(*(int *)(GetSystemWork() + 0x900) << 7) >> 31)
+#define SYSTEM_FLAG_24() (GetSystemWork()->staysUp)
 
 #endif /* GAME_OV019_CORE_H_ */

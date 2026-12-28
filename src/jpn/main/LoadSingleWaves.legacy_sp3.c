@@ -1,4 +1,4 @@
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 extern void Snd_ResetInstrumentCursor(SndInstCursor *cursor, SndBank *bank);
 extern int SND_GetNextInstData(SndBank *bank, SndInstData *inst, SndInstCursor *cursor);

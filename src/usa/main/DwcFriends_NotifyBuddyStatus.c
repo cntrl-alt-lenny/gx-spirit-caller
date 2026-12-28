@@ -10,7 +10,8 @@ typedef struct GpStatusEvent {
 extern int DwcFriends_FindFriendIndex(int profileId);
 extern int Gp_GetBuddyStatus(GpConnection **gp, int index, GpBuddyStatus *status);
 
-void DwcFriends_NotifyBuddyStatus(GpConnection **gp, GpStatusEvent *event) {
+void DwcFriends_NotifyBuddyStatus(GpConnection **gp, void *reply, void *user) {
+    GpStatusEvent *event = reply;
     GpBuddyStatus status;
     int index;
     if (gDwcFriends->statusCallback == 0) {

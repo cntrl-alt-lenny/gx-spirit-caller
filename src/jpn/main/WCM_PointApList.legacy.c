@@ -1,21 +1,23 @@
 #include <nitro/os_irq.h>
 #include <nitro/wcm.h>
 
-extern void *WcmSearchIndexedApList(void *key);
+#include "../game/library_objects.h"
 
-void *WCM_PointApList(void *arg) {
+extern WcmApEntry *WcmSearchIndexedApList(int key);
+
+WcmBssDesc *WCM_PointApList(unsigned short arg) {
     int saved = OS_DisableIrq();
     if (WCMi_GetSystemWork() == 0) {
         OS_RestoreIrq(saved);
         return 0;
     }
     {
-        void *r = WcmSearchIndexedApList(arg);
+        WcmApEntry *r = WcmSearchIndexedApList(arg);
         if (r == 0) {
             OS_RestoreIrq(saved);
             return 0;
         }
         OS_RestoreIrq(saved);
-        return (char *)r + 0x10;
+        return (WcmBssDesc *)r->bssDesc;
     }
 }

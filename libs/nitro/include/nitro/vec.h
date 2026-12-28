@@ -9,8 +9,12 @@
 extern "C" {
 #endif
 
-void VEC_Subtract(const void *a, const void *b, void *result);
-void VEC_Normalize(const void *vector, void *result);
+typedef struct Vec3 {
+    int x, y, z;
+} Vec3;
+
+void VEC_Subtract(const Vec3 *left, const Vec3 *right, Vec3 *result);
+void VEC_Normalize(const Vec3 *vector, Vec3 *result);
 
 #ifdef __cplusplus
 }

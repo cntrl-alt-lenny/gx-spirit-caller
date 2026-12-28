@@ -1,4 +1,4 @@
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 extern int NNSi_G2dFontGetStringWidth(G2dFont *font, int hSpace, const char *str,
     const char **end);

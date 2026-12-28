@@ -1,5 +1,9 @@
-/* Gt2_CloseTableEntry: tail-call Gt2_CloseConnectionNow with `*p` (deref 1st arg). */
-extern void Gt2_CloseConnectionNow(int a);
-void Gt2_CloseTableEntry(int *p) {
-    Gt2_CloseConnectionNow(*p);
+#include "../game/datagrams.h"
+
+extern void Gt2_CloseConnectionNow(Gt2Connection *connection);
+
+void Gt2_CloseTableEntry(void *entry, void *arg) {
+    Gt2Connection **slot = entry;
+
+    Gt2_CloseConnectionNow(*slot);
 }

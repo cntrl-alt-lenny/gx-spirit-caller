@@ -9,7 +9,7 @@ extern int gGsDataReplyBufferIndex;
 extern char gGsDataKeySeparator[];
 extern char gGsDataReplyFieldBuffers[2][0x100];
 extern char *strstr(char *haystack, char *needle);
-extern int func_020aaddc(char *s);
+extern int Runtime_GetStringLength(char *s);
 
 char *GsData_FindReplyField(char *s, char *name) {
     key_02060cbc_t key = gGsDataReplyKeyStart;
@@ -24,7 +24,7 @@ char *GsData_FindReplyField(char *s, char *name) {
     if (p == 0) {
         return 0;
     }
-    p += func_020aaddc(key.s);
+    p += Runtime_GetStringLength(key.s);
     ret = gGsDataReplyFieldBuffers[gGsDataReplyBufferIndex];
     d = ret;
     while (*p != 0 && *p != '\\') {

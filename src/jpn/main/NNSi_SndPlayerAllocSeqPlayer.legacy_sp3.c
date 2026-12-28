@@ -1,38 +1,27 @@
 #include <nnsys/fnd.h>
 
-typedef struct {
-    char _pad0[8];
-    unsigned short count;   /* offset 0x8 */
-    char _pad1[0xc];
-    unsigned int max;       /* offset 0x18 */
-    char _pad2[8];          /* pad struct to full stride 0x24 */
-} Entry_t;
+#include "../game/library_objects.h"
 
-typedef struct {
-    void *head;              /* offset 0x0 */
-} List_t;
+extern SndPlayerGroup gNNSi_SndPlayers[];
 
-extern Entry_t gNNSi_SndPlayers[];
+extern void NNS_SndHandleReleaseSeq(SndHandle *pp);
+extern void ForceStopSeq(SndSeqPlayer *player);
+extern SndSeqPlayer *AllocSeqPlayer(int lvl);
+extern void InsertPlayerList(SndPlayerGroup *e, SndSeqPlayer *node);
 
-extern void NNS_SndHandleReleaseSeq(List_t *pp);
-struct SndSeqPlayer;
-extern void ForceStopSeq(struct SndSeqPlayer *player);
-extern struct SndSeqPlayer *AllocSeqPlayer(int lvl);
-extern void InsertPlayerList(Entry_t *e, void *node);
+SndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(SndHandle *a, int idx, int id) {
+    SndPlayerGroup *e = &gNNSi_SndPlayers[idx];
+    SndSeqPlayer *node;
 
-void *NNSi_SndPlayerAllocSeqPlayer(List_t *a, int idx, int id) {
-    Entry_t *e = &gNNSi_SndPlayers[idx];
-    void *node;
-
-    if (a->head != 0) {
+    if (a->player != 0) {
         NNS_SndHandleReleaseSeq(a);
     }
-    if (e->count >= e->max) {
-        void *result = NNS_FndGetNextListObject(e, 0);
+    if (e->playerList.count >= (unsigned int)e->maxPlayers) {
+        SndSeqPlayer *result = NNS_FndGetNextListObject(&e->playerList, 0);
         if (result == 0) {
             return 0;
         }
-        if (id < ((unsigned char *)result)[0x3d]) {
+        if (id < result->priority) {
             return 0;
         }
         ForceStopSeq(result);
@@ -42,7 +31,7 @@ void *NNSi_SndPlayerAllocSeqPlayer(List_t *a, int idx, int id) {
         return 0;
     }
     InsertPlayerList(e, node);
-    *(void **)node = a;
-    a->head = node;
+    node->handle = a;
+    a->player = node;
     return node;
 }

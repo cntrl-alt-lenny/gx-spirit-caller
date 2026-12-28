@@ -1,3 +1,5 @@
+#include "game/wifi_session.h"
+
 /* Wifi_ClearDuplicateFriendMap: C-42 — helper-check (returns ptr) + memset-helper at +0x448.
  *
  *   push {r3, lr}
@@ -11,10 +13,10 @@
 
 #include <nitro/mi.h>
 
-extern void *Wifi_GetLinkTask(void);
+extern LinkTask *Wifi_GetLinkTask(void);
 
 void Wifi_ClearDuplicateFriendMap(void) {
-    void *p = Wifi_GetLinkTask();
+    LinkTask *p = Wifi_GetLinkTask();
     if (p == 0) return;
-    MI_CpuFill8((char *)p + 0x448, 0, 0x3c);
+    MI_CpuFill8(p->sameFriend, 0, sizeof(p->sameFriend));
 }

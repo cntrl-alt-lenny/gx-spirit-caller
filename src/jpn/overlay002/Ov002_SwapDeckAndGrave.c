@@ -2,7 +2,7 @@
 
 extern int gOv002_Duel_DeckCount[];
 extern int gOv002_Duel_GraveCount[];
-extern void Ov002_SwapCardWords(int *a, int *b);
+extern void Ov002_SwapCardWords(Ov002CardWord *a, Ov002CardWord *b);
 
 /* Exchanges the player's deck and grave, with their counts. */
 void Ov002_SwapDeckAndGrave(int player) {
@@ -14,8 +14,8 @@ void Ov002_SwapDeckAndGrave(int player) {
     i = (deckCount > graveCount ? deckCount : graveCount) - 1;
     if (i >= 0) {
         char *record = (char *)&gOv002_Duel + offset;
-        int *grave = (int *)(record + 0x418) + i;
-        int *deck = (int *)(record + 0x260) + i;
+        Ov002CardWord *grave = (Ov002CardWord *)(record + 0x418) + i;
+        Ov002CardWord *deck = (Ov002CardWord *)(record + 0x260) + i;
         do {
             Ov002_SwapCardWords(deck, grave);
             grave--;

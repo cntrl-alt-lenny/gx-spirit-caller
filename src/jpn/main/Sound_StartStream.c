@@ -1,6 +1,6 @@
 #include <nitro/mi.h>
 #include "../game/sound.h"
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 /* A cursor as the set-up loop sees it: its head and the two channels, 12 bytes apart. */
 typedef struct {

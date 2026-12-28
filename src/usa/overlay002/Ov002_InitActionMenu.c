@@ -1,34 +1,24 @@
+#include "../game/background_load.h"
 #include "../game/ov002_buttons.h"
 #include <nitro/mi.h>
 #include <nitro/os_format.h>
 
-typedef struct { char pad[0x1c]; unsigned int a:8; unsigned int b:8; } Obj;
-typedef struct {
-    void *task;
-    int f4, f8, tileOffset;
-    short paletteOffset;
-    unsigned short f12, flags, f16;
-    int f18;
-    char tail[12];
-} Desc;
 
 extern char gOv002_ActionMenuCursorPath[], data_ov002_022cc6a0[], gOv002_ActionButtonPathFormat[];
 extern void *data_ov002_022ca3c0[], *gOv002_ActAndOperatingPaths[];
 extern int gTextPalette[];
-extern void *File_Load(void *path, int alignment, int group);
-extern int GraphicsLoad_Init(Obj *load);
-extern int GraphicsLoad_Run(Desc *load);
+extern void *File_Load(const char *path, int alignment, int group);
 extern void Task_Invoke(void *block);
 
 void Ov002_InitActionMenu(Ov002ButtonPanel *self) {
     int i;
 
     void *task;
-    Desc a;
-    Desc b;
+    GraphicsLoadRequest a;
+    GraphicsLoadRequest b;
     char name[32];
-    Desc c;
-    Desc d;
+    GraphicsLoadRequest c;
+    GraphicsLoadRequest d;
     unsigned int j;
     int dest;
     self->current = -1;
@@ -36,16 +26,16 @@ void Ov002_InitActionMenu(Ov002ButtonPanel *self) {
         self->keys[i] = self->actions[i] = -1;
     }
     task = File_Load(gOv002_ActionMenuCursorPath, 4, 0);
-    GraphicsLoad_Init((Obj *)&a);
-    a.task = task;
+    GraphicsLoad_Init(&a);
+    a.file = task;
     a.flags = (a.flags & ~0xf) | 9;
     a.tileOffset = 0x5880;
     a.paletteOffset = 0x20;
     GraphicsLoad_Run(&a);
     Task_Invoke(task);
     task = File_Load(data_ov002_022cc6a0, 4, 0);
-    GraphicsLoad_Init((Obj *)&b);
-    b.task = task;
+    GraphicsLoad_Init(&b);
+    b.file = task;
     b.flags = (b.flags & ~0xf) | 9;
     b.tileOffset = 0x3b00;
     b.paletteOffset = 0xc0;
@@ -55,8 +45,8 @@ void Ov002_InitActionMenu(Ov002ButtonPanel *self) {
     for (j = 0; j < 5; j++) {
         OS_SPrintf(name, gOv002_ActionButtonPathFormat, data_ov002_022ca3c0[j]);
         task = File_Load(name, 4, 0);
-        GraphicsLoad_Init((Obj *)&c);
-        c.task = task;
+        GraphicsLoad_Init(&c);
+        c.file = task;
         c.flags = (c.flags & ~0xf) | 9;
         c.tileOffset = dest;
         c.paletteOffset = -1;
@@ -67,9 +57,9 @@ void Ov002_InitActionMenu(Ov002ButtonPanel *self) {
     MIi_CpuCopyFast(gTextPalette, (int *)0x050006e0, 0x20);
     for (j = 0; j < 2; j++) {
         task = File_Load(gOv002_ActAndOperatingPaths[j], 4, 0);
-        GraphicsLoad_Init((Obj *)&d);
+        GraphicsLoad_Init(&d);
         d.flags = (d.flags & ~0xf) | 9;
-        d.task = task;
+        d.file = task;
         d.tileOffset = -1;
         d.flags |= 0x10;
         d.paletteOffset = (j + 2) << 9;

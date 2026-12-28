@@ -1,5 +1,5 @@
 /* Pointer slot. */
 
-extern char data_020fea18;
+extern char gDwcNetCheckUrlString;
 
-void *gDwcNetCheckUrl = &data_020fea18;
+void *gDwcNetCheckUrl = &gDwcNetCheckUrlString;

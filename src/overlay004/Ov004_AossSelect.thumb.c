@@ -1,13 +1,14 @@
 #pragma thumb on
 #include "ov004_aoss.h"
 
-extern int SOC_Poll(AossPoll *fds, unsigned int count, long long timeout);
+struct PollFd;
+extern int SOC_Poll(struct PollFd *fds, unsigned int count, long long timeout);
 
 /* select, for one readable socket: polls it for the time given in seconds and
  * microseconds. */
-int Ov004_AossSelect(int count, AossPoll *read, AossPoll *write, AossPoll *except,
+int Ov004_AossSelect(int count, PollFd *read, PollFd *write, PollFd *except,
                      AossTimeval *timeout) {
-    AossPoll poll;
+    PollFd poll;
     u64 ticks = 0;
 
     poll = *read;

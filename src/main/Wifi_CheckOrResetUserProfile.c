@@ -2,7 +2,8 @@
 
 extern int DWC_CheckUserData(DwcUserData *userData);
 extern int DWC_CheckHasProfile(DwcUserData *userData);
-extern void func_02052c38(DwcUserData *userData);
+struct DwcUserData;
+extern void func_02052c38(struct DwcUserData *userData);
 extern void Dwc_CreateUserRecord(DwcUserData *userData, int gameCode);
 
 /* Returns 1 if the user data is good and has a profile. Bad user data is made anew, and the friend

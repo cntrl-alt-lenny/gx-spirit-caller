@@ -17,7 +17,7 @@ struct ce288 {
 extern struct ce288 gOv002_Chain;
 
 extern int gOv002_PlayerTypes[];
-extern void Ov002_SendLinkMessage(int message, int header, unsigned short *payload, int bytes);
+extern void Ov002_SendLinkMessage(int message, int header, void *payload, int bytes);
 
 void Ov002_BeginEventGroup(void) {
     unsigned short local;

@@ -4,7 +4,7 @@
 void Ov000_ResetOwnerAndFreePath(void *owner) {
     PathOwner *pathOwner = owner;
 
-    func_ov000_021aadd8(pathOwner);
+    Ov000_ResetPathOwner(pathOwner);
     Ov000_FreePath(pathOwner->path);
     pathOwner->path = 0;
 }

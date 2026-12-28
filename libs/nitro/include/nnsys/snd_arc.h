@@ -10,8 +10,8 @@ extern "C" {
 #endif
 
 /* The address is a number, as in the archive; 0 when the file is not in memory. */
-void NNS_SndArcSetFileAddress(unsigned int file, unsigned int address);
-unsigned int NNS_SndArcGetFileAddress(unsigned int file);
+void NNS_SndArcSetFileAddress(unsigned int file, void *address);
+void *NNS_SndArcGetFileAddress(unsigned int file);
 
 #ifdef __cplusplus
 }

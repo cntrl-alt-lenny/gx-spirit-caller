@@ -22,14 +22,14 @@ enum {
 
 extern unsigned short gEmptyWideText[]; /* L"" */
 extern char gPrintfNullText[]; /* "" */
-extern int func_020aace8(const char *);
+extern int Runtime_GetStringLength(const char *);
 extern char *parse_format(char *format, char **args, PrintfFormat *out);
 extern char *long2str(unsigned long value, char *end, PrintfFormat format);
 extern char *longlong2str(unsigned long long value, char *end, PrintfFormat format);
 extern char *float2str(double value, char *end, PrintfFormat format);
 extern char *double2hex(double value, char *end, PrintfFormat format);
 extern unsigned int wcstombs(char *dst, const unsigned short *src, unsigned int size);
-extern void *memchr(u8 *data, int value, int size);
+extern void *memchr(const void *data, int value, int size);
 
 int __pformatter(int (*write)(void *, const char *, int), void *context, char *fmt, char *ap) {
     char buffer[BUFFER_SIZE];
@@ -50,7 +50,7 @@ int __pformatter(int (*write)(void *, const char *, int), void *context, char *f
     while (*fmt) {
         percent = Strchr(fmt, '%');
         if (!percent) {
-            literalCount = func_020aace8(fmt);
+            literalCount = Runtime_GetStringLength(fmt);
             total += literalCount;
             if (literalCount && !write(context, fmt, literalCount)) {
                 return -1;
@@ -191,12 +191,12 @@ int __pformatter(int (*write)(void *, const char *, int), void *context, char *f
                 char *end;
 
                 size = f.precision;
-                end = memchr((u8 *)text, 0, size);
+                end = memchr(text, 0, size);
                 if (end) {
                     size = end - text;
                 }
             } else {
-                size = func_020aace8(text);
+                size = Runtime_GetStringLength(text);
             }
             break;
         case 'n': {
@@ -240,7 +240,7 @@ int __pformatter(int (*write)(void *, const char *, int), void *context, char *f
         case BAD_CONVERSION:
         default:
         print_rest:
-            errorCount = func_020aace8(percent);
+            errorCount = Runtime_GetStringLength(percent);
             if (errorCount && !write(context, percent, errorCount)) {
                 return -1;
             }

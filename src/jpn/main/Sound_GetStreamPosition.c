@@ -3,19 +3,13 @@
 
 extern int _u32_div_f(int a, int b);
 
-typedef struct Ctx_0203c650 {
-    char           _pad0[0x74];
-    unsigned char *f_74;         /* +0x74 */
-    int           *f_78;         /* +0x78 */
-    char           _pad1[0x34];  /* 0x7c..0xb0 */
-    unsigned short f_b0;         /* +0xb0 */
-} Ctx_0203c650;
+#include "../game/sound.h"
 
-int Sound_GetStreamPosition(Ctx_0203c650 *ctx) {
+int Sound_GetStreamPosition(SoundStreamPlayer *ctx) {
     int r;
     if (ctx == 0) return 0;
-    if ((ctx->f_b0 & 0x4000) == 0) return 1;
-    r = _u32_div_f(ctx->f_78[8] * 1000, *(unsigned short *)(ctx->f_74 + 0x1c));
+    if ((ctx->flags & 0x4000) == 0) return 1;
+    r = _u32_div_f(ctx->cursors[1].pos * 1000, ctx->header->sampleRate);
     if (r == 0) return 1;
     return r;
 }

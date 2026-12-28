@@ -1,12 +1,12 @@
 #include <nitro/mi.h>
 
-extern int count_digits(short *digits, int n);
+extern int count_digits(unsigned short *digits, int n);
 
 void CPSi_big_mult_small(unsigned short *out, unsigned short *in, unsigned int multiplier,
     int capacity) {
     int i;
     unsigned int carry;
-    int count = count_digits((short *)in, capacity);
+    int count = count_digits(in, capacity);
 
     carry = 0;
     for (i = 0; i < count; i++) {

@@ -1,17 +1,13 @@
 #include <nitro/mi.h>
 
-typedef struct {
-    int state[4];
-    unsigned long long count;
-    unsigned char buf[64];
-} Ctx;
+#include "game/digest_state.h"
 
 extern unsigned char gDgtHash1PaddingByte[];
-extern void DGT_Hash1SetSource(Ctx *ctx, const unsigned char *data, unsigned int len);
-extern void ProcessBlock(Ctx *ctx);
+extern void DGT_Hash1SetSource(Md5Context *ctx, const unsigned char *data, unsigned int len);
+extern void ProcessBlock(Md5Context *ctx);
 extern void func_02094688(const void *src, void *dst, unsigned int size);
 
-void DGT_Hash1GetDigest_R(unsigned char *out, Ctx *ctx) {
+void DGT_Hash1GetDigest_R(unsigned char *out, Md5Context *ctx) {
     unsigned long long bits = ctx->count << 3;
     unsigned int off;
     unsigned int space;

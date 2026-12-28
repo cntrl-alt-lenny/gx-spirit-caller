@@ -14,7 +14,7 @@ extern void Dwc_FreeMemory(int kind, void *memory, int size);
 extern void *Dwc_AllocateMemory(int kind, int size);
 extern int DwcMatch_FindFreeKeyId(void);
 extern void GsReport_RegisterKeyName(int id, int name);
-extern int func_020aaddc(const char *text); /* strlen */
+extern int Runtime_GetStringLength(const char *text); /* strlen */
 
 /* Adds a number of the game's to the server entry under `name`: `id` is the key's earlier id, or
  * 0. `value` is read when the entry is sent. Returns the key id, or 0. */
@@ -41,7 +41,7 @@ int DwcMatch_RegisterIntKey(unsigned int id, const char *name, const int *value)
     if (*(void **)(gDwcMatchKeys_Name + off) != 0) {
         Dwc_FreeMemory(4, *(void **)(gDwcMatchKeys_Name + off), 0);
     }
-    *(void **)(gDwcMatchKeys_Name + off) = Dwc_AllocateMemory(4, func_020aaddc(name) + 1);
+    *(void **)(gDwcMatchKeys_Name + off) = Dwc_AllocateMemory(4, Runtime_GetStringLength(name) + 1);
     if (*(char **)(gDwcMatchKeys_Name + off) == 0) {
         DwcMatch_Fail(9, -80001);
         return 0;

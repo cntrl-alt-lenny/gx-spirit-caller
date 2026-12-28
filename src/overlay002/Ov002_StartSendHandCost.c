@@ -1,6 +1,6 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_GetHandSendCostCount(Ov002Effect *);
+extern int Ov002_GetHandSendCostCount(Ov002Effect *p);
 extern void Ov002_RequestSendHandAsCost(int player, int count, int monstersOnly, int spellsOnly);
 
 int Ov002_StartSendHandCost(Ov002Effect *effect) {

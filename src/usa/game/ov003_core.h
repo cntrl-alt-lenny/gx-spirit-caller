@@ -10,6 +10,7 @@
 #ifndef GAME_OV003_CORE_H_
 #define GAME_OV003_CORE_H_
 
+#include "game/card_files.h"
 #include "scene2d.h"
 #include <nitro/os_time.h>
 
@@ -46,7 +47,7 @@ enum { FIRST_PLAYER_WINNER = 2, FIRST_PLAYER_PLAYER_SAYS, FIRST_PLAYER_OPPONENT_
 /* The number of the step, and the variables that follow it. */
 typedef struct {
     SceneState scene;
-    int gameText[15];
+    CardFiles gameText;
     int playerHand;                 /* 0x44 */
     int opponentHand;
     int order;                      /* 0x4c: of the player */
@@ -56,7 +57,7 @@ typedef struct {
     int opponentDone;
 } JankenData;
 extern JankenData gOv003_SceneState;
-extern int gOv003_GameText[];              /* gOv003_SceneState.gameText, by its own address */
+extern CardFiles gOv003_GameText;              /* gOv003_SceneState.gameText, by its own address */
 extern SceneStep gOv003_JankenSteps[];
 
 /* Janken.state and Janken.step. */

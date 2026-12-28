@@ -1,3 +1,5 @@
+#include "game/ov002_effect.h"
+
 /* Ov002_FitsSlotAWingbeatOfGiantDragon: bne-skip dispatch on u16 field.
  *
  *     push  {r3, lr}
@@ -16,20 +18,14 @@
  * With 3-arg (self, a, b), r1 and r2 are reserved for live args, so
  * the temp goes to r3 exactly as orig.
  */
-struct FuncOv002021eeea4Self {
-    char pad[10];
-    unsigned short f10;
-};
 
-extern int Ov002_FitsSlotDestroyAllOtherSpellTraps(struct FuncOv002021eeea4Self *effect, int player,
-        int slot);
-extern int Ov002_FitsSlotOwnFaceUpGroupEffect(struct FuncOv002021eeea4Self *effect, int player,
-        int slot);
+extern int Ov002_FitsSlotDestroyAllOtherSpellTraps(Ov002Effect *effect, int player, int slot);
+extern int Ov002_FitsSlotOwnFaceUpGroupEffect(Ov002Effect *effect, int player, int slot);
 
-void Ov002_FitsSlotAWingbeatOfGiantDragon(struct FuncOv002021eeea4Self *self, int a, int b) {
-    if (self->f10) {
-        Ov002_FitsSlotDestroyAllOtherSpellTraps(self, a, b);
+int Ov002_FitsSlotAWingbeatOfGiantDragon(Ov002Effect *self, int a, int b) {
+    if (self->targets[1]) {
+        return Ov002_FitsSlotDestroyAllOtherSpellTraps(self, a, b);
     } else {
-        Ov002_FitsSlotOwnFaceUpGroupEffect(self, a, b);
+        return Ov002_FitsSlotOwnFaceUpGroupEffect(self, a, b);
     }
 }

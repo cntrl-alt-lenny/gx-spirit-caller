@@ -12,7 +12,7 @@
 {"name":"func_02000b60","module":"main","addr":33557344,"size":4,"c_path":"libs/nitro/func_02000b60.legacy.c","mnemonics":"msr"}
 {"name":"func_02000b64","module":"main","addr":33557348,"size":4,"c_path":"libs/nitro/func_02000b64.legacy.c","mnemonics":"msr"}
 {"name":"main","module":"main","addr":33557556,"size":16,"c_path":"src/main/main.c","mnemonics":"push bl bl pop"}
-{"name":"func_02000c44","module":"main","addr":33557572,"size":8,"c_path":"src/main/func_02000c44.c","mnemonics":"mov msr"}
+{"name":"Scene_ReturnOne","module":"main","addr":33557572,"size":8,"c_path":"src/main/Scene_ReturnOne.c","mnemonics":"mov msr"}
 {"name":"Scene_RequestByMode","module":"main","addr":33557580,"size":104,"c_path":"src/main/Scene_RequestByMode.c","mnemonics":"push ldr mov ldr mvn cmp moveq popeq tst ldrne popne ldr add ldr cmp blt ldr mov bl ldr ldr ldr ldr pop"}
 {"name":"Scene_GetMode","module":"main","addr":33557684,"size":16,"c_path":"src/main/Scene_GetMode.c","mnemonics":"ldr ldr msr"}
 {"name":"Scene_Reset","module":"main","addr":33558068,"size":60,"c_path":"src/main/Scene_Reset.c","mnemonics":"push ldr mov ldr ldr ldr str str str bl pop"}
@@ -184,7 +184,7 @@
 {"name":"SysWork_SetTimeSlot","module":"main","addr":33634788,"size":24,"c_path":"src/main/SysWork_SetTimeSlot.c","mnemonics":"push mov bl lsl bl pop"}
 {"name":"SysWork_StartDayAtTimeZero","module":"main","addr":33634872,"size":24,"c_path":"src/main/SysWork_StartDayAtTimeZero.c","mnemonics":"push bl bl mov bl pop"}
 {"name":"Story_GetChapterPartLimit","module":"main","addr":33634896,"size":20,"c_path":"src/main/Story_GetChapterPartLimit.c","mnemonics":"ldr sub ldrb msr"}
-{"name":"func_02013a64","module":"main","addr":33634916,"size":60,"c_path":"src/main/func_02013a64.c","mnemonics":"push bl mov ldr cmp pophi bl cmp popne bl cmp ldreq orreq streq pop"}
+{"name":"Story_SetEarlyLighthouseDuelist4Flag","module":"main","addr":33634916,"size":60,"c_path":"src/main/Story_SetEarlyLighthouseDuelist4Flag.c","mnemonics":"push bl mov ldr cmp pophi bl cmp popne bl cmp ldreq orreq streq pop"}
 {"name":"Story_HandleChapter1","module":"main","addr":33634976,"size":172,"c_path":"src/main/Story_HandleChapter1.c","mnemonics":"push mov bl ldr lsl lsrs popeq ldr cmp beq cmp beq cmp ldreq streq pop ldr cmp beq cmp beq cmp beq pop mov str ldr str pop ldr str bl ldr orr str pop ldr str pop"}
 {"name":"Story_HandleChapter2","module":"main","addr":33635148,"size":280,"c_path":"src/main/Story_HandleChapter2.c","mnemonics":"push mov bl ldr lsl lsrs popeq ldr cmp addls pop pop b b b b b b b b b b ldr str pop ldr str bl ldr bic str pop ldr str pop mov str pop mov bl cmp ldreq streq pop mov bl cmp ldreq streq pop ldr str pop mov str pop ldr str pop ldr str pop"}
 {"name":"Story_HandleChapter9","module":"main","addr":33638420,"size":268,"c_path":"src/main/Story_HandleChapter9.c","mnemonics":"push mov bl mov ldr lsl lsrs popeq ldr cmp popne ldr cmp addls pop pop b b b b mov str bl ldr add cmp popcc bl cmp popne ldr str ldr bic orr str pop bl cmp bne mov str mov str str ldr orr str pop ldr lsl lsrs popne bl cmp ldreq streq ldrne strne pop ldr str pop"}
@@ -275,7 +275,7 @@
 {"name":"MapPlace_GetOpenNow","module":"main","addr":33666928,"size":68,"c_path":"src/main/MapPlace_GetOpenNow.c","mnemonics":"push bl mov mov bl cmp beq mov bl mov mov bl orr ldr mvn and pop"}
 {"name":"SysWork_MarkStoryDay","module":"main","addr":33666996,"size":44,"c_path":"src/main/SysWork_MarkStoryDay.c","mnemonics":"push bl ldr lsl lsrs popne ldr lsl lsr str pop"}
 {"name":"StoryEvent_GetTrigger","module":"main","addr":33667040,"size":28,"c_path":"src/main/StoryEvent_GetTrigger.c","mnemonics":"push mov bl ldr lsl lsr pop"}
-{"name":"func_0201b7fc","module":"main","addr":33667068,"size":48,"c_path":"src/main/func_0201b7fc.c","mnemonics":"push bl mov str ldr bic str ldr bic bic str pop"}
+{"name":"StoryEvent_ClearNextSceneAndPlace","module":"main","addr":33667068,"size":48,"c_path":"src/main/StoryEvent_ClearNextSceneAndPlace.c","mnemonics":"push bl mov str ldr bic str ldr bic bic str pop"}
 {"name":"Story_LoadGoHomeScript","module":"main","addr":33668004,"size":36,"c_path":"src/main/Story_LoadGoHomeScript.c","mnemonics":"push bl mov ldr bl str mov pop"}
 {"name":"StoryEvent_CheckGoHome","module":"main","addr":33668040,"size":116,"c_path":"src/main/StoryEvent_CheckGoHome.c","mnemonics":"push mov bl ldr mov cmp ldreq cmpeq bne bl cmp bne ldr lsl lsrs bne mov bl cmp cmpne cmpne bne ldr mov orr str pop mov pop"}
 {"name":"Story_LoadGoToScript","module":"main","addr":33668156,"size":244,"c_path":"src/main/Story_LoadGoToScript.c","mnemonics":"push mov mov bl mov tst beq ldr bl str b tst beq cmp beq ldr bl b ldr bl str mov str b tst beq cmp beq ldr bl b ldr bl str mov str b tst beq cmp beq ldr bl str mov str b ldr bl str mov str mov pop"}
@@ -520,7 +520,7 @@
 {"name":"Card_IsInSet1A90","module":"main","addr":33748076,"size":96,"c_path":"src/main/Card_IsInSet1A90.c","mnemonics":"ldr cmp bgt bge sub sub cmp addls b b b b b b b ldr cmp bne mov msr mov msr"}
 {"name":"Card_IsInCard6826Group","module":"main","addr":33748172,"size":52,"c_path":"src/main/Card_IsInCard6826Group.c","mnemonics":"sub sub cmp addls b b b b b mov msr mov msr"}
 {"name":"Card_IsElementalOrDestinyHero","module":"main","addr":33748344,"size":36,"c_path":"src/main/Card_IsElementalOrDestinyHero.c","mnemonics":"push mov bl cmp movne popne mov bl pop"}
-{"name":"func_0202f59c","module":"main","addr":33748380,"size":48,"c_path":"src/main/func_0202f59c.c","mnemonics":"ldr cmp addne cmpne addne cmpne bne mov msr mov msr"}
+{"name":"Card_IsInSet1AD6_1AD7_1AD8","module":"main","addr":33748380,"size":48,"c_path":"src/main/Card_IsInSet1AD6_1AD7_1AD8.c","mnemonics":"ldr cmp addne cmpne addne cmpne bne mov msr mov msr"}
 {"name":"Card_IsGadget","module":"main","addr":33748428,"size":84,"c_path":"src/main/Card_IsGadget.c","mnemonics":"ldr cmp bgt beq b ldr cmp bgt sub cmp blt subne cmpne cmpne bne mov msr mov msr"}
 {"name":"Card_CanBeNormalSummoned","module":"main","addr":33752536,"size":48,"c_path":"src/main/Card_CanBeNormalSummoned.c","mnemonics":"push ldr cmp bne mov pop bl cmp moveq movne pop"}
 {"name":"Card_AllowsFusionSummon","module":"main","addr":33753988,"size":248,"c_path":"src/main/Card_AllowsFusionSummon.c","mnemonics":"ldr cmp bgt bge ldr cmp bgt bge sub cmp bgt sub cmp blt subne cmpne beq b add cmp bgt beq b sub cmp beq b add cmp bgt bge ldr cmp bgt beq b add cmp bgt add cmp blt addne cmpne beq b ldr cmp bgt beq b add cmp bne mov msr mov msr"}
@@ -544,7 +544,7 @@
 {"name":"Link_ReadStoredPlayerId","module":"main","addr":33758864,"size":28,"c_path":"src/main/Link_ReadStoredPlayerId.c","mnemonics":"push mov bl ldrh bl mov pop"}
 {"name":"SendQueue_GetCurrent","module":"main","addr":33758892,"size":16,"c_path":"src/main/SendQueue_GetCurrent.c","mnemonics":"ldr ldr msr"}
 {"name":"SendQueue_Clear","module":"main","addr":33759040,"size":48,"c_path":"src/main/SendQueue_Clear.c","mnemonics":"push mov ldr cmp popeq ldr mov bl mov cmp bne pop"}
-{"name":"func_02031f70","module":"main","addr":33759088,"size":44,"c_path":"src/main/func_02031f70.c","mnemonics":"push mov ldr cmp popeq ldrh mov ldrh ldr msr pop"}
+{"name":"SendQueue_NotifyMessageResult","module":"main","addr":33759088,"size":44,"c_path":"src/main/SendQueue_NotifyMessageResult.c","mnemonics":"push mov ldr cmp popeq ldrh mov ldrh ldr msr pop"}
 {"name":"SendQueue_SetAllocator","module":"main","addr":33759216,"size":12,"c_path":"src/main/SendQueue_SetAllocator.c","mnemonics":"str str msr"}
 {"name":"SendQueue_Alloc","module":"main","addr":33759228,"size":24,"c_path":"src/main/SendQueue_Alloc.c","mnemonics":"push ldr mov mov msr pop"}
 {"name":"SendQueue_FreeBlock","module":"main","addr":33759252,"size":20,"c_path":"src/main/SendQueue_FreeBlock.c","mnemonics":"push ldr mov msr pop"}
@@ -566,14 +566,14 @@
 {"name":"Wifi_EvaluateCandidate","module":"main","addr":33761756,"size":36,"c_path":"src/main/Wifi_EvaluateCandidate.c","mnemonics":"push ldr mov cmp beq msr mov mov pop"}
 {"name":"Wifi_OnFriendStatus","module":"main","addr":33761792,"size":24,"c_path":"src/main/Wifi_OnFriendStatus.c","mnemonics":"push ldr cmp popeq msr pop"}
 {"name":"func_02032a18","module":"main","addr":33761816,"size":28,"c_path":"src/main/func_02032a18.c","mnemonics":"push ldr ldr cmp popeq msr pop"}
-{"name":"func_02032bfc","module":"main","addr":33762300,"size":24,"c_path":"src/main/func_02032bfc.c","mnemonics":"push ldr cmp popeq msr pop"}
+{"name":"Wifi_OnNewPlayer","module":"main","addr":33762300,"size":24,"c_path":"src/main/Wifi_OnNewPlayer.c","mnemonics":"push ldr cmp popeq msr pop"}
 {"name":"func_02032c14","module":"main","addr":33762324,"size":24,"c_path":"src/main/func_02032c14.c","mnemonics":"push ldr cmp popeq msr pop"}
-{"name":"func_02032c2c","module":"main","addr":33762348,"size":24,"c_path":"src/main/func_02032c2c.c","mnemonics":"push ldr cmp popeq msr pop"}
-{"name":"func_02032c44","module":"main","addr":33762372,"size":52,"c_path":"src/main/func_02032c44.c","mnemonics":"push mov mov bl add str ldr cmp popeq mov mov msr pop"}
+{"name":"Wifi_OnMatchClosedToNewPlayers","module":"main","addr":33762348,"size":24,"c_path":"src/main/Wifi_OnMatchClosedToNewPlayers.c","mnemonics":"push ldr cmp popeq msr pop"}
+{"name":"Wifi_HandlePingResult","module":"main","addr":33762372,"size":52,"c_path":"src/main/Wifi_HandlePingResult.c","mnemonics":"push mov mov bl add str ldr cmp popeq mov mov msr pop"}
 {"name":"Wifi_ForwardReceivedData","module":"main","addr":33762504,"size":52,"c_path":"src/main/Wifi_ForwardReceivedData.legacy_sp3.c","mnemonics":"push mov mov mov bl ldr cmp popeq mov mov mov msr pop"}
-{"name":"func_02032cfc","module":"main","addr":33762556,"size":48,"c_path":"src/main/func_02032cfc.c","mnemonics":"push mov bl mov mov bl ldr cmp popeq mov msr pop"}
-{"name":"func_02032d2c","module":"main","addr":33762604,"size":44,"c_path":"src/main/func_02032d2c.c","mnemonics":"push mov mov bl ldr cmp popeq mov mov msr pop"}
-{"name":"func_02032d58","module":"main","addr":33762648,"size":24,"c_path":"src/main/func_02032d58.c","mnemonics":"ldr mov ldr msr"}
+{"name":"Wifi_HandlePlayerTimeout","module":"main","addr":33762556,"size":48,"c_path":"src/main/Wifi_HandlePlayerTimeout.c","mnemonics":"push mov bl mov mov bl ldr cmp popeq mov msr pop"}
+{"name":"Wifi_OnDataSent","module":"main","addr":33762604,"size":44,"c_path":"src/main/Wifi_OnDataSent.c","mnemonics":"push mov mov bl ldr cmp popeq mov mov msr pop"}
+{"name":"Wifi_CloseHostToNewPlayers","module":"main","addr":33762648,"size":24,"c_path":"src/main/Wifi_CloseHostToNewPlayers.c","mnemonics":"ldr mov ldr msr"}
 {"name":"Wifi_AllocateClearedBlock","module":"main","addr":33762872,"size":52,"c_path":"src/main/Wifi_AllocateClearedBlock.c","mnemonics":"push mov ldr mov mov msr movs beq mov mov bl mov pop"}
 {"name":"Wifi_FreeBlock","module":"main","addr":33762924,"size":20,"c_path":"src/main/Wifi_FreeBlock.c","mnemonics":"push ldr mov msr pop"}
 {"name":"Wifi_SetGameCode","module":"main","addr":33762944,"size":12,"c_path":"src/main/Wifi_SetGameCode.c","mnemonics":"str mov msr"}
@@ -583,7 +583,7 @@
 {"name":"Wifi_GetFriendKey","module":"main","addr":33763128,"size":60,"c_path":"src/main/Wifi_GetFriendKey.c","mnemonics":"push mov mov mov bl ldr mov mov mla mov bl mov bl mov pop"}
 {"name":"Wifi_SetErrorCallback","module":"main","addr":33763188,"size":28,"c_path":"src/main/Wifi_SetErrorCallback.c","mnemonics":"push mov mov bl str bl pop"}
 {"name":"Wifi_SetDisconnectCallback","module":"main","addr":33763216,"size":28,"c_path":"src/main/Wifi_SetDisconnectCallback.c","mnemonics":"push mov mov bl str bl pop"}
-{"name":"func_02032fac","module":"main","addr":33763244,"size":28,"c_path":"src/main/func_02032fac.c","mnemonics":"push mov mov bl str bl pop"}
+{"name":"Wifi_SetFriendRemovedCallback","module":"main","addr":33763244,"size":28,"c_path":"src/main/Wifi_SetFriendRemovedCallback.c","mnemonics":"push mov mov bl str bl pop"}
 {"name":"func_02032fc8","module":"main","addr":33763272,"size":28,"c_path":"src/main/func_02032fc8.c","mnemonics":"push mov mov bl str bl pop"}
 {"name":"Wifi_SetRatingCallback","module":"main","addr":33763300,"size":28,"c_path":"src/main/Wifi_SetRatingCallback.c","mnemonics":"push mov mov bl str bl pop"}
 {"name":"Wifi_SetFriendStatusCallback","module":"main","addr":33763328,"size":28,"c_path":"src/main/Wifi_SetFriendStatusCallback.c","mnemonics":"push mov mov bl str bl pop"}
@@ -614,7 +614,7 @@
 {"name":"Wifi_CloseMatchToNewPlayers","module":"main","addr":33765384,"size":32,"c_path":"src/main/Wifi_CloseMatchToNewPlayers.c","mnemonics":"cmp ldr ldr orrne biceq str msr"}
 {"name":"Wifi_SetSearchOption","module":"main","addr":33765416,"size":48,"c_path":"src/main/Wifi_SetSearchOption.c","mnemonics":"push sub strb str mov add mov mov strb bl add pop"}
 {"name":"Wifi_GetPlayerMask","module":"main","addr":33765464,"size":12,"c_path":"src/main/Wifi_GetPlayerMask.c","mnemonics":"ldr msr"}
-{"name":"func_020338a8","module":"main","addr":33765544,"size":16,"c_path":"src/main/func_020338a8.c","mnemonics":"ldr mov msr"}
+{"name":"Wifi_ClosePlayerConnection","module":"main","addr":33765544,"size":16,"c_path":"src/main/Wifi_ClosePlayerConnection.c","mnemonics":"ldr mov msr"}
 {"name":"Wifi_IsMatchConnected","module":"main","addr":33765624,"size":76,"c_path":"src/main/Wifi_IsMatchConnected.c","mnemonics":"push mov mov bl ldr mov tst movne moveq cmp moveq beq bl cmp movle mov bl mov pop"}
 {"name":"Wifi_FindEntryIndexByByteKey","module":"main","addr":33766016,"size":64,"c_path":"src/main/Wifi_FindEntryIndexByByteKey.c","mnemonics":"ldrsb ldr mov cmp ble ldrsb cmp msreq add lsl cmp asr add bgt mvn msr"}
 {"name":"Wifi_StartFriendWatch","module":"main","addr":33766444,"size":72,"c_path":"src/main/Wifi_StartFriendWatch.c","mnemonics":"ldrb cmp msrne cmp movne moveq strb mov strb strb strb str ldr str ldr str str msr"}
@@ -634,7 +634,7 @@
 {"name":"Wifi_SetLinkTask","module":"main","addr":33767796,"size":16,"c_path":"src/main/Wifi_SetLinkTask.c","mnemonics":"ldr str msr"}
 {"name":"Wifi_GetLinkTask","module":"main","addr":33767812,"size":16,"c_path":"src/main/Wifi_GetLinkTask.c","mnemonics":"ldr ldr msr"}
 {"name":"Wifi_Alloc","module":"main","addr":33767828,"size":16,"c_path":"src/main/Wifi_Alloc.c","mnemonics":"ldr mov msr"}
-{"name":"func_020341a4","module":"main","addr":33767844,"size":12,"c_path":"src/main/func_020341a4.c","mnemonics":"ldr msr"}
+{"name":"Wifi_Free","module":"main","addr":33767844,"size":12,"c_path":"src/main/Wifi_Free.c","mnemonics":"ldr msr"}
 {"name":"Wifi_HandleDisconnect","module":"main","addr":33767992,"size":56,"c_path":"src/main/Wifi_HandleDisconnect.c","mnemonics":"push bl cmp popeq bl cmp ble bl bl ldr mov str pop"}
 {"name":"Wifi_HasWaitingFriend","module":"main","addr":33768176,"size":48,"c_path":"src/main/Wifi_HasWaitingFriend.c","mnemonics":"push bl cmp moveq popeq ldr cmp ldreq cmpeq movne moveq pop"}
 {"name":"Wifi_StoreLinkIndexPlusOne","module":"main","addr":33768224,"size":36,"c_path":"src/main/Wifi_StoreLinkIndexPlusOne.c","mnemonics":"push mov mov bl cmp addne addne strbne pop"}
@@ -670,18 +670,18 @@
 {"name":"Sound_CanReplaceEntry","module":"main","addr":33777328,"size":108,"c_path":"src/main/Sound_CanReplaceEntry.c","mnemonics":"ldr mov mla ldrsb cmp movlt msrlt ldr lsl lsl lsr mov lsr mul ldr mul ldr ldrb ldrb and and cmp movge movlt msr"}
 {"name":"Sound_DoNothing","module":"main","addr":33778792,"size":4,"c_path":"libs/nitro/Sound_DoNothing.legacy.c","mnemonics":"msr"}
 {"name":"Sound_PlayEffect","module":"main","addr":33780232,"size":68,"c_path":"src/main/Sound_PlayEffect.c","mnemonics":"push ldr mov ldrh mov mov tst moveq popeq bl mov mov orr orr bl pop"}
-{"name":"func_02037378","module":"main","addr":33780600,"size":84,"c_path":"src/main/func_02037378.c","mnemonics":"push movs bpl bl tst lsreq andeq cmpeq bne ldr lsl ldr lsr mov mla ldrb cmp mvneq mov pop"}
+{"name":"Sound_GetMusicLink","module":"main","addr":33780600,"size":84,"c_path":"src/main/Sound_GetMusicLink.c","mnemonics":"push movs bpl bl tst lsreq andeq cmpeq bne ldr lsl ldr lsr mov mla ldrb cmp mvneq mov pop"}
 {"name":"Sound_PlayMusic","module":"main","addr":33780684,"size":72,"c_path":"src/main/Sound_PlayMusic.c","mnemonics":"push sub mov mov mov mov mvn bl mov mov mov mov str mov str bl add pop"}
 {"name":"Sound_StartLoaderThread","module":"main","addr":33782120,"size":92,"c_path":"src/main/Sound_StartLoaderThread.c","mnemonics":"push sub ldr mov ldrh mov ldr orr strh str str ldr add mov bl ldr bl ldr add pop"}
 {"name":"Sound_StopCaptureEffect","module":"main","addr":33782252,"size":12,"c_path":"src/main/Sound_StopCaptureEffect.c","mnemonics":"ldr msr"}
-{"name":"func_02037ab8","module":"main","addr":33782456,"size":12,"c_path":"src/main/func_02037ab8.c","mnemonics":"ldr msr"}
+{"name":"Sound_WakeAndCheckLoadOrLowBufferThunk","module":"main","addr":33782456,"size":12,"c_path":"src/main/Sound_WakeAndCheckLoadOrLowBufferThunk.c","mnemonics":"ldr msr"}
 {"name":"Sound_GetPendingWork","module":"main","addr":33782468,"size":64,"c_path":"src/main/Sound_GetPendingWork.c","mnemonics":"push ldr ldr ldrh ldrh mov orr cmp movgt bl cmp orrne mov pop"}
 {"name":"Sound_GetCurrentMusic","module":"main","addr":33782580,"size":36,"c_path":"src/main/Sound_GetCurrentMusic.c","mnemonics":"push bl cmp mvneq popeq ldr lsl lsr pop"}
 {"name":"Sound_FadeGlobalVolume","module":"main","addr":33782868,"size":76,"c_path":"src/main/Sound_FadeGlobalVolume.c","mnemonics":"push ldr cmp add lsl moveq str strh cmp popeq ldr mov sub bl cmp moveq strh pop"}
 {"name":"Sound_SetVolume","module":"main","addr":33783232,"size":548,"c_path":"src/main/Sound_SetVolume.c","mnemonics":"push sub ldr mov mov cmp addls b b b b b b b mov ldrsb cmp blt ldr tst bne mov mov mov bl add cmp add blt mov pop mov ldrsb cmp blt ldr tst beq tst bne mov mov mov bl add cmp add blt mov pop mov ldrsb cmp blt ldr tst beq tst beq mov mov mov bl add cmp add blt mov pop mov ldrsb cmp blt ldr tst beq mov mov mov bl add cmp add blt mov pop mov ldrsb cmp blt mov mov mov bl add cmp add blt mov pop ldr mov mov ldrsb cmp blt ldr tst beq lsl ldr lsr mla ldrb tst beq mov mov mov bl add cmp add blt mov pop bl cmp moveq popeq mov mov bl mov pop"}
 {"name":"Sound_SetTempo","module":"main","addr":33784168,"size":84,"c_path":"src/main/Sound_SetTempo.c","mnemonics":"push mov bl cmp moveq popeq ldr lsr and cmp movne popne strh ldrh tst bne mov add bl mov pop"}
-{"name":"func_0203824c","module":"main","addr":33784396,"size":16,"c_path":"src/main/func_0203824c.c","mnemonics":"ldr mvn msr"}
-{"name":"func_0203825c","module":"main","addr":33784412,"size":20,"c_path":"src/main/func_0203825c.c","mnemonics":"ldr mov mvn msr"}
+{"name":"Sound_SetTrackParam26","module":"main","addr":33784396,"size":16,"c_path":"src/main/Sound_SetTrackParam26.c","mnemonics":"ldr mvn msr"}
+{"name":"Sound_SetTrackParam25","module":"main","addr":33784412,"size":20,"c_path":"src/main/Sound_SetTrackParam25.c","mnemonics":"ldr mov mvn msr"}
 {"name":"Sound_SetEntryPause","module":"main","addr":33784432,"size":104,"c_path":"src/main/Sound_SetEntryPause.c","mnemonics":"strb ldr strb strb ldrh bic lsl lsr tst movne msrne tst beq orr lsl lsr b tst moveq msreq orr lsl lsr strh mov msr"}
 {"name":"Sound_SetThreadWakeup","module":"main","addr":33785236,"size":40,"c_path":"src/main/Sound_SetThreadWakeup.c","mnemonics":"ldr cmp ldrh bic strh ldrhne orrne strhne msr"}
 {"name":"Sound_SetFaderValue","module":"main","addr":33785276,"size":28,"c_path":"src/main/Sound_SetFaderValue.c","mnemonics":"lsl str str mov strh strh msr"}
@@ -689,14 +689,14 @@
 {"name":"Sound_StartLinearRamp","module":"main","addr":33785588,"size":88,"c_path":"src/main/Sound_StartLinearRamp.c","mnemonics":"push mov lsl str cmp strh streq moveq popeq ldr mov sub mov bl cmp bne mov cmp sublt strh mov pop"}
 {"name":"Sound_StartShortRamp","module":"main","addr":33785676,"size":96,"c_path":"src/main/Sound_StartShortRamp.c","mnemonics":"push lsl lsl mov asr strh strh cmp strheq moveq popeq ldrsh mov sub mov bl cmp bne mov cmp sublt strh mov pop"}
 {"name":"func_020387ac","module":"main","addr":33785772,"size":20,"c_path":"src/main/func_020387ac.c","mnemonics":"ldr mov strb msr"}
-{"name":"func_020388f0","module":"main","addr":33786096,"size":24,"c_path":"src/main/func_020388f0.c","mnemonics":"ldr str ldr str msr"}
+{"name":"Sound_SetRandomSeed","module":"main","addr":33786096,"size":24,"c_path":"src/main/Sound_SetRandomSeed.c","mnemonics":"ldr str ldr str msr"}
 {"name":"Sound_GetRandomBelow","module":"main","addr":33786200,"size":44,"c_path":"src/main/Sound_GetRandomBelow.c","mnemonics":"push mov cmp movle pople bl lsl lsr mul lsr pop"}
 {"name":"Sound_UnlockForWaitingLoad","module":"main","addr":33786964,"size":48,"c_path":"src/main/Sound_UnlockForWaitingLoad.c","mnemonics":"push ldr ldr cmp moveq popeq ldr bl mov pop"}
 {"name":"Sound_AllocateArchiveBlock","module":"main","addr":33787012,"size":20,"c_path":"src/main/Sound_AllocateArchiveBlock.c","mnemonics":"ldr add bic msr"}
 {"name":"Sound_SelectBlockSlot","module":"main","addr":33787708,"size":116,"c_path":"src/main/Sound_SelectBlockSlot.c","mnemonics":"push ldr mov cmp movlt ldr add strh add strh add str add str cmp popge mov ldr mov add str add str cmp blt pop"}
 {"name":"Sound_AddBlockReference","module":"main","addr":33787824,"size":112,"c_path":"src/main/Sound_AddBlockReference.c","mnemonics":"ldr ldr cmp msreq ldr ldr str ldr mov str ldr ldr add str ldr str ldr str ldr add str ldrsh add strh msr"}
 {"name":"Sound_ProcessLoadWork","module":"main","addr":33792260,"size":76,"c_path":"src/main/Sound_ProcessLoadWork.c","mnemonics":"push ldr mov ldrh ldrh orrs beq bl cmp moveq bl cmp blt mov bl orr mov pop"}
-{"name":"func_0203a150","module":"main","addr":33792336,"size":68,"c_path":"src/main/func_0203a150.c","mnemonics":"cmp msreq mov str mov strb ldr ldr cmp beq tst beq mov strb stmib msr"}
+{"name":"Sound_SetLoadRequest","module":"main","addr":33792336,"size":68,"c_path":"src/main/Sound_SetLoadRequest.c","mnemonics":"cmp msreq mov str mov strb ldr ldr cmp beq tst beq mov strb stmib msr"}
 {"name":"Sound_LoadData","module":"main","addr":33793312,"size":88,"c_path":"src/main/Sound_LoadData.c","mnemonics":"push mov ldr mov ldr mov str bl mov mov mov bl mov ldr bl ldr mov mov str pop"}
 {"name":"Sound_LoadSoundData","module":"main","addr":33793400,"size":92,"c_path":"src/main/Sound_LoadSoundData.c","mnemonics":"push mov ldr mov ldr mov mov str bl mov mov mov bl mov ldr bl ldr mov mov str pop"}
 {"name":"Sound_LoadBank","module":"main","addr":33793684,"size":84,"c_path":"src/main/Sound_LoadBank.c","mnemonics":"push mov mov mov mov bl cmp moveq popeq ldr mov mov bl cmp moveq popeq mov mov mov bl pop"}
@@ -717,7 +717,7 @@
 {"name":"Sound_StartStreamRamp88","module":"main","addr":33801784,"size":24,"c_path":"src/main/Sound_StartStreamRamp88.c","mnemonics":"push cmp popeq add bl pop"}
 {"name":"Sound_GetStreamPosition","module":"main","addr":33801808,"size":72,"c_path":"src/main/Sound_GetStreamPosition.c","mnemonics":"push cmp moveq popeq ldrh tst moveq popeq ldr ldr ldr mov mul ldrh bl cmp moveq pop"}
 {"name":"Sound_IsStreamLoaded","module":"main","addr":33801880,"size":76,"c_path":"src/main/Sound_IsStreamLoaded.c","mnemonics":"push cmp moveq popeq ldrh bl cmp moveq popeq ldr bl cmp moveq popeq ldrsb cmp moveq movne pop"}
-{"name":"func_0203c6e4","module":"main","addr":33801956,"size":20,"c_path":"src/main/func_0203c6e4.c","mnemonics":"ldrb cmp movne moveq msr"}
+{"name":"Sound_IsStreamReady","module":"main","addr":33801956,"size":20,"c_path":"src/main/Sound_IsStreamReady.c","mnemonics":"ldrb cmp movne moveq msr"}
 {"name":"Sound_GetStream","module":"main","addr":33801976,"size":20,"c_path":"src/main/Sound_GetStream.c","mnemonics":"ldr mov mla msr"}
 {"name":"DwcAp_NormaliseNetworkKind","module":"main","addr":33802260,"size":16,"c_path":"src/main/DwcAp_NormaliseNetworkKind.c","mnemonics":"cmp subhi andhi msr"}
 {"name":"DwcAp_StoreSelectedKind","module":"main","addr":33802276,"size":36,"c_path":"src/main/DwcAp_StoreSelectedKind.legacy_sp3.c","mnemonics":"stmfd sub bl ldr ldr strb add ldmfd"}
@@ -773,13 +773,13 @@
 {"name":"Dwc_HandleGpError","module":"main","addr":33841660,"size":88,"c_path":"src/main/Dwc_HandleGpError.legacy_sp3.c","mnemonics":"stmfd sub ldr ldr cmp addeq ldmfdeq ldr cmp addeq ldmfdeq ldr cmp addeq ldmfdeq mov bl add ldmfd"}
 {"name":"Dwc_HandleFriendUpdateDone","module":"main","addr":33842140,"size":80,"c_path":"src/main/Dwc_HandleFriendUpdateDone.legacy_sp3.c","mnemonics":"push sub ldr mov ldr mov ldr cmp beq bl ldr mov ldr mov ldr ldr msr add pop"}
 {"name":"Dwc_SetSessionState","module":"main","addr":33842932,"size":32,"c_path":"src/main/Dwc_SetSessionState.c","mnemonics":"ldr ldr ldr str ldr str msr"}
-{"name":"func_02046714","module":"main","addr":33842964,"size":4,"c_path":"libs/nitro/func_02046714.legacy.c","mnemonics":"msr"}
+{"name":"Dwc_OnLinkLossStub","module":"main","addr":33842964,"size":4,"c_path":"libs/nitro/Dwc_OnLinkLossStub.legacy.c","mnemonics":"msr"}
 {"name":"Dwc_HasPlayerConnection","module":"main","addr":33842968,"size":72,"c_path":"src/main/Dwc_HasPlayerConnection.legacy_sp3.c","mnemonics":"push mov mov ldr ldr cmp beq bl ldrb cmp moveq popeq add cmp blt mov pop"}
 {"name":"Dwc_GetConnectionInfo","module":"main","addr":33843040,"size":16,"c_path":"src/main/Dwc_GetConnectionInfo.c","mnemonics":"ldr add msr"}
-{"name":"func_020467e4","module":"main","addr":33843172,"size":16,"c_path":"src/main/func_020467e4.c","mnemonics":"ldr add msr"}
+{"name":"Dwc_GetConnectionSlot","module":"main","addr":33843172,"size":16,"c_path":"src/main/Dwc_GetConnectionSlot.c","mnemonics":"ldr add msr"}
 {"name":"Dwc_ClearConnections","module":"main","addr":33843188,"size":56,"c_path":"src/main/Dwc_ClearConnections.legacy_sp3.c","mnemonics":"stmfd sub ldr mov mov bl ldr mov mov bl add ldmfd"}
 {"name":"Dwc_FindFreeConnectionSlot","module":"main","addr":33843244,"size":44,"c_path":"src/main/Dwc_FindFreeConnectionSlot.legacy_sp3.c","mnemonics":"ldr mov ldr cmp msreq add cmp blt mvn msr"}
-{"name":"func_02046858","module":"main","addr":33843288,"size":24,"c_path":"src/main/func_02046858.legacy_sp3.c","mnemonics":"stmfd sub bl ldrb add ldmfd"}
+{"name":"Dwc_GetConnectionSlotIndex","module":"main","addr":33843288,"size":24,"c_path":"src/main/Dwc_GetConnectionSlotIndex.legacy_sp3.c","mnemonics":"stmfd sub bl ldrb add ldmfd"}
 {"name":"Dwc_GetConnectionPlayerId","module":"main","addr":33843312,"size":24,"c_path":"src/main/Dwc_GetConnectionPlayerId.legacy_sp3.c","mnemonics":"stmfd sub bl ldrb add ldmfd"}
 {"name":"Dwc_FindPlayerConnection","module":"main","addr":33843336,"size":100,"c_path":"src/main/Dwc_FindPlayerConnection.legacy_sp3.c","mnemonics":"push ldr mov ldr cmp moveq popeq ldr mov ldr cmp beq bl ldrb cmp ldreq ldreq popeq add cmp blt mov pop"}
 {"name":"Dwc_GetSessionState","module":"main","addr":33843636,"size":28,"c_path":"src/main/Dwc_GetSessionState.c","mnemonics":"ldr ldr cmp ldrne moveq msr"}
@@ -796,7 +796,7 @@
 {"name":"DwcFriends_FinishUpdate","module":"main","addr":33852456,"size":64,"c_path":"src/main/DwcFriends_FinishUpdate.legacy_sp3.c","mnemonics":"stmfd sub ldr mov ldr ldrb ldr ldr msr ldr mov ldr str add ldmfd"}
 {"name":"DwcFriends_ResetUpdate","module":"main","addr":33853140,"size":48,"c_path":"src/main/DwcFriends_ResetUpdate.c","mnemonics":"ldr ldr cmp msreq mov str ldr strb ldr strb msr"}
 {"name":"DwcFriends_DetachWork","module":"main","addr":33853336,"size":20,"c_path":"src/main/DwcFriends_DetachWork.c","mnemonics":"ldr mov str msr"}
-{"name":"func_02049634","module":"main","addr":33855028,"size":40,"c_path":"src/main/func_02049634.legacy.c","mnemonics":"ldr ldr cmp moveq strne ldrne movne strne msr"}
+{"name":"DwcFriends_SetCallbackPair","module":"main","addr":33855028,"size":40,"c_path":"src/main/DwcFriends_SetCallbackPair.legacy.c","mnemonics":"ldr ldr cmp moveq strne ldrne movne strne msr"}
 {"name":"DwcFriends_GetFriendStatusAndLocation","module":"main","addr":33855684,"size":24,"c_path":"src/main/DwcFriends_GetFriendStatusAndLocation.c","mnemonics":"ldr mov mov mov msr"}
 {"name":"DwcMatch_SetState","module":"main","addr":33855708,"size":20,"c_path":"src/main/DwcMatch_SetState.c","mnemonics":"ldr ldr str msr"}
 {"name":"DwcMatch_GetWork","module":"main","addr":33855728,"size":16,"c_path":"src/main/DwcMatch_GetWork.c","mnemonics":"ldr ldr msr"}
@@ -806,7 +806,7 @@
 {"name":"DwcMatch_OnReportError","module":"main","addr":33857376,"size":12,"c_path":"src/main/DwcMatch_OnReportError.c","mnemonics":"ldr msr"}
 {"name":"DwcMatch_CountReportEntries","module":"main","addr":33857388,"size":8,"c_path":"src/main/DwcMatch_CountReportEntries.c","mnemonics":"mov msr"}
 {"name":"DwcMatch_SkipGroup2KeyReport","module":"main","addr":33857564,"size":4,"c_path":"libs/nitro/DwcMatch_SkipGroup2KeyReport.legacy.c","mnemonics":"msr"}
-{"name":"func_0204a020","module":"main","addr":33857568,"size":4,"c_path":"libs/nitro/func_0204a020.legacy.c","mnemonics":"msr"}
+{"name":"DwcMatch_SkipPlayerValueReport","module":"main","addr":33857568,"size":4,"c_path":"libs/nitro/DwcMatch_SkipPlayerValueReport.legacy.c","mnemonics":"msr"}
 {"name":"DwcMatch_IgnoreBrowserEvent0","module":"main","addr":33858796,"size":4,"c_path":"libs/nitro/DwcMatch_IgnoreBrowserEvent0.legacy.c","mnemonics":"msr"}
 {"name":"DwcMatch_ResetResendTimer","module":"main","addr":33861800,"size":40,"c_path":"src/main/DwcMatch_ResetResendTimer.c","mnemonics":"push bl mov strb bl mov bl str str pop"}
 {"name":"DwcMatch_CheckServerFields","module":"main","addr":33862052,"size":220,"c_path":"src/main/DwcMatch_CheckServerFields.c","mnemonics":"push ldr mvn mov bl mvn cmp moveq popeq ldr mov bl mvn cmp moveq popeq ldr mov bl mvn cmp moveq popeq ldr mov bl mvn cmp bne ldr mov mov bl cmp moveq popeq ldr mov mvn bl mvn cmp moveq popeq ldr mov mov bl pop"}
@@ -817,7 +817,7 @@
 {"name":"DwcMatch_GetPlayerList","module":"main","addr":33880472,"size":52,"c_path":"src/main/DwcMatch_GetPlayerList.c","mnemonics":"push mov bl cmp moveq popeq bl add str bl ldrb add pop"}
 {"name":"DwcMatch_GetMaskedPeerCount","module":"main","addr":33880612,"size":44,"c_path":"src/main/DwcMatch_GetMaskedPeerCount.legacy_sp3.c","mnemonics":"stmfd sub bl cmp addeq moveq ldmfdeq bl ldrb add ldmfd"}
 {"name":"DwcMatch_GetPeerCount","module":"main","addr":33880656,"size":44,"c_path":"src/main/DwcMatch_GetPeerCount.legacy_sp3.c","mnemonics":"stmfd sub bl cmp addeq moveq ldmfdeq bl ldrb add ldmfd"}
-{"name":"func_0204fc9c","module":"main","addr":33881244,"size":36,"c_path":"src/main/func_0204fc9c.c","mnemonics":"push mov bl ldrb cmp popeq mov bl pop"}
+{"name":"DwcMatch_RecoverPeerUnlessClosing","module":"main","addr":33881244,"size":36,"c_path":"src/main/DwcMatch_RecoverPeerUnlessClosing.c","mnemonics":"push mov bl ldrb cmp popeq mov bl pop"}
 {"name":"DwcMatch_ClearPendingCommand","module":"main","addr":33882392,"size":40,"c_path":"src/main/DwcMatch_ClearPendingCommand.legacy_sp3.c","mnemonics":"stmfd sub bl mov strb bl mov strb add ldmfd"}
 {"name":"DwcMatch_GetMatchType","module":"main","addr":33888900,"size":44,"c_path":"src/main/DwcMatch_GetMatchType.legacy_sp3.c","mnemonics":"stmfd sub bl cmp addeq mvneq ldmfdeq bl ldrb add ldmfd"}
 {"name":"DwcMatch_RequestCancellation","module":"main","addr":33889940,"size":44,"c_path":"src/main/DwcMatch_RequestCancellation.legacy_sp3.c","mnemonics":"stmfd sub bl cmp addeq moveq ldmfdeq bl mov add ldmfd"}
@@ -971,10 +971,10 @@
 {"name":"GsQuery_AppendServer","module":"main","addr":33981516,"size":52,"c_path":"src/main/GsQuery_AppendServer.c","mnemonics":"ldr cmp strne str mov str ldr cmp streq ldr add str msr"}
 {"name":"GsServer_IsNull","module":"main","addr":33981568,"size":28,"c_path":"src/main/GsServer_IsNull.c","mnemonics":"ldr ldr cmp moveq movne msr"}
 {"name":"GsServer_GetDataFlags","module":"main","addr":33981596,"size":8,"c_path":"src/main/GsServer_GetDataFlags.c","mnemonics":"ldrb msr"}
-{"name":"func_020684a4","module":"main","addr":33981604,"size":8,"c_path":"src/main/func_020684a4.c","mnemonics":"strb msr"}
-{"name":"func_020684ac","module":"main","addr":33981612,"size":8,"c_path":"src/main/func_020684ac.c","mnemonics":"str msr"}
+{"name":"GsServer_SetDataFlags","module":"main","addr":33981604,"size":8,"c_path":"src/main/GsServer_SetDataFlags.c","mnemonics":"strb msr"}
+{"name":"GsServer_SetReplyAddress","module":"main","addr":33981612,"size":8,"c_path":"src/main/GsServer_SetReplyAddress.c","mnemonics":"str msr"}
 {"name":"GsServer_SetPrivateAddress","module":"main","addr":33981620,"size":12,"c_path":"src/main/GsServer_SetPrivateAddress.c","mnemonics":"str strh msr"}
-{"name":"func_020684c0","module":"main","addr":33981632,"size":8,"c_path":"src/main/func_020684c0.c","mnemonics":"strb msr"}
+{"name":"GsServer_SetListFlags","module":"main","addr":33981632,"size":8,"c_path":"src/main/GsServer_SetListFlags.c","mnemonics":"strb msr"}
 {"name":"GsServer_GetPing","module":"main","addr":33981816,"size":8,"c_path":"src/main/GsServer_GetPing.c","mnemonics":"ldr msr"}
 {"name":"GsServer_CompareKeys","module":"main","addr":33981824,"size":20,"c_path":"src/main/GsServer_CompareKeys.c","mnemonics":"ldr ldr ldr msr"}
 {"name":"GsServer_HashKey","module":"main","addr":33981844,"size":16,"c_path":"src/main/GsServer_HashKey.c","mnemonics":"ldr ldr msr"}
@@ -1262,7 +1262,7 @@
 {"name":"Snd_DisposeBank","module":"main","addr":34118668,"size":56,"c_path":"src/main/Snd_DisposeBank.legacy_sp3.c","mnemonics":"push sub mov mov mov mov bl mov add bl mov bl add pop"}
 {"name":"SeqDisposeCallback","module":"main","addr":34118724,"size":48,"c_path":"src/main/SeqDisposeCallback.legacy_sp3.c","mnemonics":"push sub mov mov mov mov bl mov add bl add pop"}
 {"name":"FreeCommandBuffer","module":"main","addr":34121348,"size":52,"c_path":"src/main/FreeCommandBuffer.legacy_sp3.c","mnemonics":"push sub mov bl mov ldr mov bl mov bl add pop"}
-{"name":"func_0208ae30","module":"main","addr":34123312,"size":4,"c_path":"libs/nitro/func_0208ae30.legacy.c","mnemonics":"msr"}
+{"name":"Snd_SkipCaptureEffect","module":"main","addr":34123312,"size":4,"c_path":"libs/nitro/Snd_SkipCaptureEffect.legacy.c","mnemonics":"msr"}
 {"name":"NNSi_SndFaderIsFinished","module":"main","addr":34123840,"size":24,"c_path":"src/main/NNSi_SndFaderIsFinished.c","mnemonics":"ldr ldr cmp movge movlt msr"}
 {"name":"NNSi_SndFaderUpdate","module":"main","addr":34123864,"size":24,"c_path":"src/main/NNSi_SndFaderUpdate.c","mnemonics":"ldr ldr cmp addlt strlt msr"}
 {"name":"NNSi_SndFaderSet","module":"main","addr":34123940,"size":44,"c_path":"src/main/NNSi_SndFaderSet.legacy_sp3.c","mnemonics":"push mov mov mov bl str str str mov str pop"}
@@ -1429,7 +1429,7 @@
 {"name":"Os_CountLeadingZeros","module":"main","addr":34159164,"size":8,"c_path":"libs/nitro/Os_CountLeadingZeros.legacy.c","mnemonics":"cmn msr"}
 {"name":"func_02093bf0","module":"main","addr":34159600,"size":12,"c_path":"libs/nitro/func_02093bf0.legacy.c","mnemonics":"mov mcr msr"}
 {"name":"OS_HaltForever","module":"main","addr":34159612,"size":20,"c_path":"libs/nitro/OS_HaltForever.legacy.c","mnemonics":"stmfd sub bl bl b"}
-{"name":"func_02093c10","module":"main","addr":34159632,"size":16,"c_path":"src/main/func_02093c10.c","mnemonics":"ldr strb msr"}
+{"name":"OS_SetWramAllocation","module":"main","addr":34159632,"size":16,"c_path":"src/main/OS_SetWramAllocation.c","mnemonics":"ldr strb msr"}
 {"name":"MIi_CheckDma0SourceAddress","module":"main","addr":34159648,"size":112,"c_path":"libs/nitro/MIi_CheckDma0SourceAddress.legacy.c","mnemonics":"stmfd sub cmp addne ldmfdne msrne cmp and beq cmp subeq b add cmp beq cmp bcs and cmp beq cmp addcc ldmfdcc msrcc bl add ldmfd msr"}
 {"name":"MI_WaitDma","module":"main","addr":34160072,"size":112,"c_path":"src/main/MI_WaitDma.legacy.c","mnemonics":"push mov bl mov mul ldr add add ldr ands bne cmp bne mov mul ldr add mov str add ldr str str bl pop msr"}
 {"name":"func_02094588","module":"main","addr":34162056,"size":28,"c_path":"libs/nitro/func_02094588.legacy.c","mnemonics":"ldm stmia ldm stmia ldm stmia msr"}
@@ -1453,8 +1453,8 @@
 {"name":"SND_SetupAlarm","module":"main","addr":34164640,"size":68,"c_path":"src/main/SND_SetupAlarm.legacy.c","mnemonics":"push sub mov mov ldr mov mov bl str mov mov mov mov bl add pop msr"}
 {"name":"SND_StartTimer","module":"main","addr":34164896,"size":52,"c_path":"src/main/SND_StartTimer.legacy.c","mnemonics":"stmfd sub mov mov str mov mov mov mov bl add ldmfd msr"}
 {"name":"SND_SetTrackAllocatableChannel","module":"main","addr":34164948,"size":52,"c_path":"src/main/SND_SetTrackAllocatableChannel.legacy.c","mnemonics":"stmfd sub mov mov mov mov mov mov str bl add ldmfd msr"}
-{"name":"func_02095108","module":"main","addr":34165000,"size":40,"c_path":"src/main/func_02095108.legacy.c","mnemonics":"stmfd sub mov mov mov str bl add ldmfd msr"}
-{"name":"func_02095130","module":"main","addr":34165040,"size":40,"c_path":"src/main/func_02095130.legacy.c","mnemonics":"stmfd sub mov mov mov str bl add ldmfd msr"}
+{"name":"Snd_WriteTrackParam25","module":"main","addr":34165000,"size":40,"c_path":"src/main/Snd_WriteTrackParam25.legacy.c","mnemonics":"stmfd sub mov mov mov str bl add ldmfd msr"}
+{"name":"Snd_WriteTrackParam26","module":"main","addr":34165040,"size":40,"c_path":"src/main/Snd_WriteTrackParam26.legacy.c","mnemonics":"stmfd sub mov mov mov str bl add ldmfd msr"}
 {"name":"func_02095158","module":"main","addr":34165080,"size":40,"c_path":"libs/nitro/func_02095158.legacy.c","mnemonics":"stmfd sub mov mov mov str bl add ldmfd msr"}
 {"name":"func_02095180","module":"main","addr":34165120,"size":40,"c_path":"libs/nitro/func_02095180.legacy.c","mnemonics":"stmfd sub mov mov mov str bl add ldmfd msr"}
 {"name":"SND_SetTrackVolume","module":"main","addr":34165160,"size":40,"c_path":"src/main/SND_SetTrackVolume.legacy.c","mnemonics":"stmfd sub mov mov mov str bl add ldmfd msr"}
@@ -1588,7 +1588,7 @@
 {"name":"__FileWrite","module":"main","addr":34248052,"size":44,"c_path":"src/main/__FileWrite.c","mnemonics":"push mov mov mov mov mov bl cmp movne mov pop"}
 {"name":"rand","module":"main","addr":34248988,"size":52,"c_path":"src/main/rand.c","mnemonics":"ldr ldr ldr ldr mul add add str and msr"}
 {"name":"Runtime_SetRandomSeed","module":"main","addr":34249040,"size":16,"c_path":"src/main/Runtime_SetRandomSeed.c","mnemonics":"ldr str msr"}
-{"name":"func_020aaddc","module":"main","addr":34254300,"size":28,"c_path":"src/main/func_020aaddc.c","mnemonics":"mvn ldrsb add cmp bne mov msr"}
+{"name":"Runtime_GetStringLength","module":"main","addr":34254300,"size":28,"c_path":"src/main/Runtime_GetStringLength.c","mnemonics":"mvn ldrsb add cmp bne mov msr"}
 {"name":"Runtime_ParseDoubleValue","module":"main","addr":34260060,"size":16,"c_path":"src/main/Runtime_ParseDoubleValue.c","mnemonics":"ldr mov msr"}
 {"name":"atol","module":"main","addr":34262528,"size":20,"c_path":"src/main/atol.c","mnemonics":"ldr mov mov msr"}
 {"name":"wmemcpy","module":"main","addr":34262664,"size":16,"c_path":"src/main/wmemcpy.c","mnemonics":"ldr lsl msr"}
@@ -1597,7 +1597,7 @@
 {"name":"func_020b0448","module":"main","addr":34276424,"size":4,"c_path":"libs/nitro/func_020b0448.legacy.c","mnemonics":"msr"}
 {"name":"Runtime_CompareIgnoringCase","module":"main","addr":34281816,"size":12,"c_path":"src/main/Runtime_CompareIgnoringCase.c","mnemonics":"ldr msr"}
 {"name":"func_020b2970","module":"main","addr":34285936,"size":8,"c_path":"src/main/func_020b2970.c","mnemonics":"mvn msr"}
-{"name":"func_020b41bc","module":"main","addr":34292156,"size":4,"c_path":"libs/nitro/func_020b41bc.legacy.c","mnemonics":"msr"}
+{"name":"Runtime_EntryStub","module":"main","addr":34292156,"size":4,"c_path":"libs/nitro/Runtime_EntryStub.legacy.c","mnemonics":"msr"}
 {"name":"Stdio_CloseConsoleStub","module":"main","addr":34292348,"size":8,"c_path":"src/main/Stdio_CloseConsoleStub.c","mnemonics":"mov msr"}
 {"name":"__destroy_global_chain","module":"main","addr":34292400,"size":68,"c_path":"src/main/__destroy_global_chain.c","mnemonics":"push ldr ldr cmp popeq mvn ldr mov str ldr ldr msr ldr cmp bne pop"}
 {"name":"__register_global_object","module":"main","addr":34292468,"size":32,"c_path":"src/main/register_global_object.c","mnemonics":"ldr ldr str str str str msr"}
@@ -1665,9 +1665,9 @@
 {"name":"func_ov000_021aae54","module":"ov000","addr":35302996,"size":28,"c_path":"src/overlay000/func_ov000_021aae54.c","mnemonics":"ldr ldr mov mov msr"}
 {"name":"Ov021_DrawStaffRollLine","module":"ov021","addr":35303016,"size":236,"c_path":"src/overlay021/Ov021_DrawStaffRollLine.c","mnemonics":"push sub lsr rsb mov mov add bl add add mov mov bl mov bl mov mla mov bl cmp addlt movlt poplt ldr ldr cmp addlt movlt poplt ldr ldr cmp ldreq ldrne ldr mov mov bl add asr rsb lsl add cmp str mov movlt mov mov add str bl mov add pop"}
 {"name":"func_ov000_021aae70","module":"ov000","addr":35303024,"size":48,"c_path":"src/overlay000/ov000_021aae70.c","mnemonics":"push ldr ldr cmp popeq ldr bl mov cmp bne pop"}
-{"name":"func_ov000_021aaea0","module":"ov000","addr":35303072,"size":24,"c_path":"src/overlay000/ov000_021aaea0.c","mnemonics":"mov str ldr bic str msr"}
+{"name":"Ov000_ClearPathOwnerState","module":"ov000","addr":35303072,"size":24,"c_path":"src/overlay000/ov000_021aaea0.c","mnemonics":"mov str ldr bic str msr"}
 {"name":"Ov005_GetScrollThumbPosition","module":"ov005","addr":35303080,"size":88,"c_path":"src/overlay005/Ov005_GetScrollThumbPosition.c","mnemonics":"push ldr cmp bne ldrsh ldrsh ldr ldr sub mul bl add pop ldrsh ldrsh ldr ldr sub mul bl add pop"}
-{"name":"func_ov000_021aaeb8","module":"ov000","addr":35303096,"size":12,"c_path":"src/overlay000/ov000_021aaeb8.c","mnemonics":"ldr msr"}
+{"name":"Ov000_ResetPathOwner","module":"ov000","addr":35303096,"size":12,"c_path":"src/overlay000/ov000_021aaeb8.c","mnemonics":"ldr msr"}
 {"name":"Ov000_ResetOwnerAndFreePath","module":"ov000","addr":35303108,"size":32,"c_path":"src/overlay000/Ov000_ResetOwnerAndFreePath.c","mnemonics":"push mov bl ldr bl mov str pop"}
 {"name":"func_ov005_021aaf00","module":"ov005","addr":35303168,"size":4,"c_path":"src/overlay005/ov005_stubs_aaf00.c","mnemonics":"msr"}
 {"name":"func_ov005_021aaf04","module":"ov005","addr":35303172,"size":4,"c_path":"src/overlay005/ov005_stubs_aaf00.c","mnemonics":"msr"}
@@ -2241,8 +2241,8 @@
 {"name":"Ov002_KeepLowestSteelScorpionValue","module":"ov002","addr":35364260,"size":48,"c_path":"src/overlay002/Ov002_KeepLowestSteelScorpionValue.c","mnemonics":"ldrh ldr cmp bne ldrh ldr cmp movge str mov msr"}
 {"name":"Ov002_GetLowestSteelScorpionValue","module":"ov002","addr":35364308,"size":44,"c_path":"src/overlay002/Ov002_GetLowestSteelScorpionValue.c","mnemonics":"push mov ldr add str bl ldr lsl lsr pop"}
 {"name":"func_ov006_021b9dec","module":"ov006","addr":35364332,"size":28,"c_path":"src/overlay006/func_ov006_021b9dec.c","mnemonics":"push mov ldr bl mov pop"}
-{"name":"func_ov002_021b9e00","module":"ov002","addr":35364352,"size":72,"c_path":"src/overlay002/func_ov002_021b9e00.c","mnemonics":"push mov mov bl bl cmp moveq popeq ldr mov ldr and mul mla ldr pop"}
-{"name":"func_ov002_021b9e48","module":"ov002","addr":35364424,"size":72,"c_path":"src/overlay002/func_ov002_021b9e48.c","mnemonics":"push mov mov bl bl cmp moveq popeq ldr mov ldr and mul mla ldr pop"}
+{"name":"Ov002_GetSlotSpellCounterCount","module":"ov002","addr":35364352,"size":72,"c_path":"src/overlay002/Ov002_GetSlotSpellCounterCount.c","mnemonics":"push mov mov bl bl cmp moveq popeq ldr mov ldr and mul mla ldr pop"}
+{"name":"Ov002_GetUncappedSlotCounterCount","module":"ov002","addr":35364424,"size":72,"c_path":"src/overlay002/Ov002_GetUncappedSlotCounterCount.c","mnemonics":"push mov mov bl bl cmp moveq popeq ldr mov ldr and mul mla ldr pop"}
 {"name":"Ov002_CountMagicReflectorCounters","module":"ov002","addr":35364496,"size":20,"c_path":"src/overlay002/Ov002_CountMagicReflectorCounters.c","mnemonics":"ldr ldr msr"}
 {"name":"Ov002_CountCounters1A90","module":"ov002","addr":35364516,"size":20,"c_path":"src/overlay002/Ov002_CountCounters1A90.c","mnemonics":"ldr ldr msr"}
 {"name":"Ov002_CountCounters1439","module":"ov002","addr":35364536,"size":20,"c_path":"src/overlay002/Ov002_CountCounters1439.c","mnemonics":"ldr ldr msr"}
@@ -2402,7 +2402,7 @@
 {"name":"Ov012_LoadHitMap","module":"ov012","addr":35431072,"size":160,"c_path":"src/overlay012/func_ov012_021ca2a0.c","mnemonics":"push sub ldr add ldm stmia ldr ldm ldr stm cmp ldr beq ldr bl ldr cmp beq cmp beq b ldr b ldr add lsl lsr ldr mov mov mov bl str bl str add pop"}
 {"name":"func_ov003_021ca2b4","module":"ov003","addr":35431092,"size":4,"c_path":"libs/nitro/func_ov003_021ca2b4.legacy.c","mnemonics":"msr"}
 {"name":"Ov002_CanSpecialSummon","module":"ov002","addr":35431096,"size":16,"c_path":"src/overlay002/Ov002_CanSpecialSummon.c","mnemonics":"ldr mov msr"}
-{"name":"func_ov002_021ca2c8","module":"ov002","addr":35431112,"size":8,"c_path":"src/overlay002/ov002_021ca2c8.c","mnemonics":"mov msr"}
+{"name":"Ov002_IsSummonTypeAllowed","module":"ov002","addr":35431112,"size":8,"c_path":"src/overlay002/Ov002_IsSummonTypeAllowed.c","mnemonics":"mov msr"}
 {"name":"func_ov001_021ca2f8","module":"ov001","addr":35431160,"size":80,"c_path":"src/overlay001/func_ov001_021ca2f8.c","mnemonics":"push ldr ldr ldr ldr cmp beq msr cmp beq ldr ldr add str mov pop mov pop"}
 {"name":"func_ov011_021ca324","module":"ov011","addr":35431204,"size":176,"c_path":"src/overlay011/func_ov011_021ca324.c","mnemonics":"push ldr ldr ldr cmp beq ldr bl ldr cmp beq cmp beq b ldr ldr b ldr ldr lsl lsr ldr mov mov mov bl str bl str ldr bl str ldr bl ldr and bic orr str pop"}
 {"name":"Ov012_FreeHitMap","module":"ov012","addr":35431232,"size":44,"c_path":"src/overlay012/ov012_021ca340.c","mnemonics":"push ldr ldr ldr cmp popeq ldr bl pop"}
@@ -2557,7 +2557,7 @@
 {"name":"func_ov004_021d13dc","module":"ov004","addr":35460060,"size":108,"c_path":"src/overlay004/func_ov004_021d13dc.c","mnemonics":"push mov mov add mov mov strh strh bl ldr ldr cmp bne ldr cmp mov bne bl b bl mov sub mov mov bl pop"}
 {"name":"Ov002_CommandSetSlotFlag","module":"ov002","addr":35460324,"size":84,"c_path":"src/overlay002/Ov002_CommandSetSlotFlag.c","mnemonics":"push ldr ldr ldrh ldrh ldrh tst movne ldrh moveq bl mov mov mov mov bl ldr mov str pop"}
 {"name":"func_ov011_021d1884","module":"ov011","addr":35461252,"size":44,"c_path":"src/overlay011/func_ov011_021d1884.c","mnemonics":"push ldr mov mov bl add cmp add bcc pop"}
-{"name":"func_ov011_021d18b0","module":"ov011","addr":35461296,"size":4,"c_path":"libs/nitro/func_ov011_021d18b0.legacy.c","mnemonics":"msr"}
+{"name":"Ov011_RunVBlankStub","module":"ov011","addr":35461296,"size":4,"c_path":"libs/nitro/Ov011_RunVBlankStub.legacy.c","mnemonics":"msr"}
 {"name":"Ov002_CommandSendCardId","module":"ov002","addr":35461932,"size":48,"c_path":"src/overlay002/Ov002_CommandSendCardId.c","mnemonics":"push ldr mov ldrh mov mov bl ldr mov str pop"}
 {"name":"func_ov011_021d1b48","module":"ov011","addr":35461960,"size":40,"c_path":"src/overlay011/func_ov011_021d1b48.c","mnemonics":"push bl cmp moveq popeq bl bl bl mov pop"}
 {"name":"Ov002_CommandMarkPosition","module":"ov002","addr":35461980,"size":20,"c_path":"src/overlay002/Ov002_CommandMarkPosition.c","mnemonics":"ldr mov str msr"}
@@ -2588,7 +2588,7 @@
 {"name":"func_ov004_021d38b4","module":"ov004","addr":35469492,"size":16,"c_path":"src/overlay004/func_ov004_021d38b4.c","mnemonics":"ldr ldr msr"}
 {"name":"func_ov004_021d3a58","module":"ov004","addr":35469912,"size":36,"c_path":"src/overlay004/func_ov004_021d3a58.c","mnemonics":"str str mov str mov str mov str msr"}
 {"name":"func_ov004_021d3b74","module":"ov004","addr":35470196,"size":76,"c_path":"src/overlay004/func_ov004_021d3b74.c","mnemonics":"push sub mov mov str ldr mov mov add mov str bl ldr add mov bl add pop"}
-{"name":"func_ov004_021d3c88","module":"ov004","addr":35470472,"size":4,"c_path":"libs/nitro/func_ov004_021d3c88.legacy.c","mnemonics":"msr"}
+{"name":"Ov004_DoNothingBeforeLeave","module":"ov004","addr":35470472,"size":4,"c_path":"libs/nitro/Ov004_DoNothingBeforeLeave.legacy.c","mnemonics":"msr"}
 {"name":"func_ov004_021d3d2c","module":"ov004","addr":35470636,"size":156,"c_path":"src/overlay004/func_ov004_021d3d2c.c","mnemonics":"push mov mov bl mov ldr mov bl tst beq bl ldr bl bl bl cmp mvnne popne tst beq mov bl ldr bl ldr mov str bl cmp mvnne popne ldr bl mov pop"}
 {"name":"func_ov004_021d3dc8","module":"ov004","addr":35470792,"size":20,"c_path":"src/overlay004/func_ov004_021d3dc8.c","mnemonics":"push bl mov str pop"}
 {"name":"func_ov004_021d4004","module":"ov004","addr":35471364,"size":64,"c_path":"src/overlay004/func_ov004_021d4004.c","mnemonics":"push mov bl ldr cmp movne moveq cmp movne moveq str mov str mov str pop"}
@@ -2702,13 +2702,13 @@
 {"name":"Ov002_SendSlotWithoutSourceId","module":"ov002","addr":35515612,"size":64,"c_path":"src/overlay002/Ov002_SendSlotWithoutSourceId.c","mnemonics":"push mov add mov lsl ldrh mov mov mov strh bl tst movne moveq strh pop"}
 {"name":"Ov002_SendSlotsToGrave","module":"ov002","addr":35515676,"size":20,"c_path":"src/overlay002/Ov002_SendSlotsToGrave.c","mnemonics":"ldr mov mov msr"}
 {"name":"Ov002_SendSlotsWithoutSourceId","module":"ov002","addr":35515696,"size":36,"c_path":"src/overlay002/Ov002_SendSlotsWithoutSourceId.c","mnemonics":"push mov ldrh mov mov strh bl strh pop"}
-{"name":"func_ov002_021ded54","module":"ov002","addr":35515732,"size":56,"c_path":"src/overlay002/func_ov002_021ded54.c","mnemonics":"push add mov lsl cmp movne ldr moveq mov bl tst movne moveq pop"}
+{"name":"Ov002_MoveSlotByEffect","module":"ov002","addr":35515732,"size":56,"c_path":"src/overlay002/Ov002_MoveSlotByEffect.c","mnemonics":"push add mov lsl cmp movne ldr moveq mov bl tst movne moveq pop"}
 {"name":"Ov002_QueueShowActiveCardEffects","module":"ov002","addr":35518080,"size":84,"c_path":"src/overlay002/Ov002_QueueShowActiveCardEffects.c","mnemonics":"push cmp bge lsl lsr mov mov mov bl pop movne moveq orr lsl lsl mov mov lsr lsr bl pop"}
 {"name":"Ov002_QueueShowCardEffect","module":"ov002","addr":35518164,"size":52,"c_path":"src/overlay002/Ov002_QueueShowCardEffect.c","mnemonics":"cmp movne moveq orr lsl lsl ldr lsr lsr mov mov msr"}
 {"name":"Ov002_QueueSendCardId","module":"ov002","addr":35518216,"size":52,"c_path":"src/overlay002/Ov002_QueueSendCardId.c","mnemonics":"cmp movne moveq orr lsl lsl ldr lsr lsr mov mov msr"}
 {"name":"Ov002_QueueSetLifePoints","module":"ov002","addr":35518268,"size":68,"c_path":"src/overlay002/Ov002_QueueSetLifePoints.c","mnemonics":"ldr ldr cmp movgt cmp movne moveq orr lsl lsl mov mov lsr lsr msr"}
 {"name":"Ov002_QueueLoseLifePointsAsCost","module":"ov002","addr":35518336,"size":76,"c_path":"src/overlay002/Ov002_QueueLoseLifePointsAsCost.c","mnemonics":"push cmp popeq ldr mov cmp movgt cmp movne moveq orr lsl lsl lsr lsr mov bl pop"}
-{"name":"func_ov002_021df7cc","module":"ov002","addr":35518412,"size":76,"c_path":"src/overlay002/func_ov002_021df7cc.c","mnemonics":"push cmp popeq ldr mov cmp movgt cmp movne moveq orr lsl lsl lsr lsr mov bl pop"}
+{"name":"Ov002_QueueLoseLifePointsKindThree","module":"ov002","addr":35518412,"size":76,"c_path":"src/overlay002/Ov002_QueueLoseLifePointsKindThree.c","mnemonics":"push cmp popeq ldr mov cmp movgt cmp movne moveq orr lsl lsl lsr lsr mov bl pop"}
 {"name":"Ov002_DrawCards","module":"ov002","addr":35524684,"size":16,"c_path":"src/overlay002/Ov002_DrawCards.c","mnemonics":"ldr mov msr"}
 {"name":"Ov002_SendDeckTopToGrave","module":"ov002","addr":35525620,"size":16,"c_path":"src/overlay002/Ov002_SendDeckTopToGrave.c","mnemonics":"ldr mov msr"}
 {"name":"Ov002_RemoveDeckTopFromPlay","module":"ov002","addr":35525636,"size":16,"c_path":"src/overlay002/Ov002_RemoveDeckTopFromPlay.c","mnemonics":"ldr mov msr"}
@@ -2764,7 +2764,7 @@
 {"name":"Ov002_StartOptionalPaymentExceptStandby","module":"ov002","addr":35606968,"size":36,"c_path":"src/overlay002/Ov002_StartOptionalPaymentExceptStandby.c","mnemonics":"push ldrh lsl lsr cmp moveq popeq bl pop"}
 {"name":"Ov002_StartJigenBakudan","module":"ov002","addr":35608560,"size":52,"c_path":"src/overlay002/Ov002_StartJigenBakudan.c","mnemonics":"push ldrh lsl lsr cmp bne lsl lsl lsr lsr bl mov pop"}
 {"name":"Ov002_StartParasiteParacide","module":"ov002","addr":35610728,"size":52,"c_path":"src/overlay002/Ov002_StartParasiteParacide.c","mnemonics":"push ldrh ldrh ldr lsl lsl lsr lsr mov bl mov pop"}
-{"name":"func_ov002_021f609c","module":"ov002","addr":35610780,"size":64,"c_path":"src/overlay002/func_ov002_021f609c.c","mnemonics":"push ldrh lsl lsr cmp beq ldrh lsl ldrh lsl lsr lsr mov bl mov pop"}
+{"name":"Ov002_StartAddPlayerEffectForCopy","module":"ov002","addr":35610780,"size":64,"c_path":"src/overlay002/Ov002_StartAddPlayerEffectForCopy.c","mnemonics":"push ldrh lsl lsr cmp beq ldrh lsl ldrh lsl lsr lsr mov bl mov pop"}
 {"name":"Ov002_StartDarkMagicCurtain","module":"ov002","addr":35610844,"size":32,"c_path":"src/overlay002/Ov002_StartDarkMagicCurtain.c","mnemonics":"push mov mov bl mov mov bl pop"}
 {"name":"Ov002_StartHornOfHeaven","module":"ov002","addr":35611396,"size":72,"c_path":"src/overlay002/Ov002_StartHornOfHeaven.c","mnemonics":"push ldr ldrh lsl lsl lsr lsr and and orr lsl lsl lsr lsr mov bl mov pop"}
 {"name":"Ov002_StartOptionalSpecialSummon","module":"ov002","addr":35611468,"size":44,"c_path":"src/overlay002/Ov002_StartOptionalSpecialSummon.c","mnemonics":"push mov mov bl cmp mvneq popeq mov mov bl pop"}
@@ -2786,7 +2786,7 @@
 {"name":"Ov002_StartPayLifePointsAndMarkUse","module":"ov002","addr":35620040,"size":36,"c_path":"src/overlay002/Ov002_StartPayLifePointsAndMarkUse.c","mnemonics":"push mov mov bl mov mov bl mov pop"}
 {"name":"Ov002_StartSendSelfFromHand","module":"ov002","addr":35620076,"size":68,"c_path":"src/overlay002/Ov002_StartSendSelfFromHand.c","mnemonics":"push mov ldrh ldrh lsl lsl lsr lsr bl movs bmi ldrh lsl lsr bl mov pop"}
 {"name":"Ov002_StartMarkUseAndDiscardSpell","module":"ov002","addr":35620144,"size":48,"c_path":"src/overlay002/Ov002_StartMarkUseAndDiscardSpell.c","mnemonics":"push mov bl ldrh mov mov lsl lsr mov bl mov pop"}
-{"name":"func_ov002_021f85c4","module":"ov002","addr":35620292,"size":52,"c_path":"src/overlay002/func_ov002_021f85c4.c","mnemonics":"push ldrh ldrh ldr lsl lsl lsr lsr mov bl mov pop"}
+{"name":"Ov002_StartMarkCopy16BE","module":"ov002","addr":35620292,"size":52,"c_path":"src/overlay002/Ov002_StartMarkCopy16BE.c","mnemonics":"push ldrh ldrh ldr lsl lsl lsr lsr mov bl mov pop"}
 {"name":"Ov002_StartMarkUseAndRemoveFromGrave","module":"ov002","addr":35620344,"size":52,"c_path":"src/overlay002/Ov002_StartMarkUseAndRemoveFromGrave.c","mnemonics":"push ldr mov ldr mov cmp bne bl mov mov bl pop"}
 {"name":"Ov002_StartOptionalExtraAttack","module":"ov002","addr":35620704,"size":76,"c_path":"src/overlay002/Ov002_StartOptionalExtraAttack.c","mnemonics":"push mov bl mov cmp bne mov str ldrh ldr mov lsl lsl lsr lsr bl mov pop"}
 {"name":"Ov002_StartCursedSealOfTheForbiddenSpell","module":"ov002","addr":35621312,"size":40,"c_path":"src/overlay002/Ov002_StartCursedSealOfTheForbiddenSpell.c","mnemonics":"push ldrh mov mov lsl lsr mov bl mov pop"}
@@ -2798,7 +2798,7 @@
 {"name":"Ov002_StartMarkUseAndSpendOneCounter","module":"ov002","addr":35630668,"size":48,"c_path":"src/overlay002/Ov002_StartMarkUseAndSpendOneCounter.c","mnemonics":"push mov bl ldrh mvn lsl lsl lsr lsr bl mov pop"}
 {"name":"Ov002_StartOptionalExtraAttackOnBattleDamage","module":"ov002","addr":35631380,"size":36,"c_path":"src/overlay002/Ov002_StartOptionalExtraAttackOnBattleDamage.c","mnemonics":"push ldrh lsl lsr cmp movne popne bl pop"}
 {"name":"Ov002_StartDandylion","module":"ov002","addr":35631416,"size":68,"c_path":"src/overlay002/Ov002_StartDandylion.c","mnemonics":"push ldrh lsl lsl lsr eor mov bl cmp mvnlt poplt mov bl cmp movne mvneq pop"}
-{"name":"func_ov002_021fbba8","module":"ov002","addr":35634088,"size":28,"c_path":"src/overlay002/func_ov002_021fbba8.c","mnemonics":"push ldr cmp movne popne bl pop"}
+{"name":"Ov002_StartNeosFusionReturn","module":"ov002","addr":35634088,"size":28,"c_path":"src/overlay002/Ov002_StartNeosFusionReturn.c","mnemonics":"push ldr cmp movne popne bl pop"}
 {"name":"Ov002_StartMarkUseAndPayLifePoints","module":"ov002","addr":35634832,"size":56,"c_path":"src/overlay002/Ov002_StartMarkUseAndPayLifePoints.c","mnemonics":"push mov ldrh mov ldrh lsl lsr mov mov bl mov mov bl pop"}
 {"name":"Ov002_HasDiscardCostCards","module":"ov002","addr":35647820,"size":36,"c_path":"src/overlay002/Ov002_HasDiscardCostCards.c","mnemonics":"push cmp mov ldr movne cmp movne bl pop"}
 {"name":"Ov002_CountFreeMonsterZonesFor","module":"ov002","addr":35648184,"size":16,"c_path":"src/overlay002/Ov002_CountFreeMonsterZonesFor.c","mnemonics":"ldr mov msr"}
@@ -2906,7 +2906,7 @@
 {"name":"Ov002_CanActivateRemoveTwoFromGraveOnce","module":"ov002","addr":35680484,"size":96,"c_path":"src/overlay002/Ov002_CanActivateRemoveTwoFromGraveOnce.c","mnemonics":"push mov bl cmp moveq popeq ldrh lsl lsr mov bl cmp moveq popeq ldrh ldrh mov lsl lsr bl cmp movge movlt pop"}
 {"name":"Ov002_CanActivateWithUnmarkedCopy","module":"ov002","addr":35680580,"size":56,"c_path":"src/overlay002/Ov002_CanActivateWithUnmarkedCopy.c","mnemonics":"push ldrh ldrh ldrh lsl lsl lsr lsr mov bl cmp moveq movne pop"}
 {"name":"Ov002_CanActivateRemoveFromGraveOnce","module":"ov002","addr":35680772,"size":76,"c_path":"src/overlay002/Ov002_CanActivateRemoveFromGraveOnce.c","mnemonics":"push mov mov bl cmp moveq popeq ldrh lsl lsr mov bl cmp moveq popeq mov mov bl pop"}
-{"name":"func_ov002_0220730c","module":"ov002","addr":35681036,"size":96,"c_path":"src/overlay002/func_ov002_0220730c.c","mnemonics":"push ldrh ldr ldr lsl lsr and lsl lsr mov mul mla ldr lsr lsr and and adds movne popne bl pop"}
+{"name":"Ov002_CanActivateOnceIfNotAttacked","module":"ov002","addr":35681036,"size":96,"c_path":"src/overlay002/Ov002_CanActivateOnceIfNotAttacked.c","mnemonics":"push ldrh ldr ldr lsl lsr and lsl lsr mov mul mla ldr lsr lsr and and adds movne popne bl pop"}
 {"name":"Ov002_CanActivateDimensionDistortion","module":"ov002","addr":35681836,"size":80,"c_path":"src/overlay002/Ov002_CanActivateDimensionDistortion.c","mnemonics":"push ldrh lsl lsr cmp beq lsl lsr ldr and mul ldr ldr cmp movne popne bl pop"}
 {"name":"Ov002_CanActivateWithOtherHandCard","module":"ov002","addr":35681916,"size":36,"c_path":"src/overlay002/Ov002_CanActivateWithOtherHandCard.c","mnemonics":"push ldrh lsl lsr bl cmp movgt movle pop"}
 {"name":"Ov002_CanActivateSpatialCollapse","module":"ov002","addr":35682256,"size":72,"c_path":"src/overlay002/Ov002_CanActivateSpatialCollapse.c","mnemonics":"push mov ldrh lsl lsr rsb bl cmp movgt popgt ldrh lsl lsr bl cmp movle movgt pop"}
@@ -2928,7 +2928,7 @@
 {"name":"Ov002_CanActivateHumanWaveTactics","module":"ov002","addr":35686392,"size":116,"c_path":"src/overlay002/Ov002_CanActivateHumanWaveTactics.c","mnemonics":"push mov ldrh mov ldrh lsl lsr mov bl cmp moveq popeq ldrh ldr ldr lsl lsr and mul ldr cmp moveq popeq mov mov bl pop"}
 {"name":"Ov002_CanActivateOrderToSmash","module":"ov002","addr":35686508,"size":32,"c_path":"src/overlay002/Ov002_CanActivateOrderToSmash.c","mnemonics":"push ldr bl cmp movgt movle pop"}
 {"name":"Ov002_CanActivateLevelUpWithTurnMark","module":"ov002","addr":35687272,"size":72,"c_path":"src/overlay002/Ov002_CanActivateLevelUpWithTurnMark.c","mnemonics":"push mov ldrh mov ldr lsl lsl lsr lsr bl cmp moveq popeq mov mov bl pop"}
-{"name":"func_ov002_02208bb0","module":"ov002","addr":35687344,"size":36,"c_path":"src/overlay002/func_ov002_02208bb0.c","mnemonics":"push ldrh lsl lsr cmp movne popne bl pop"}
+{"name":"Ov002_CanActivateLevelUpOrDraw","module":"ov002","addr":35687344,"size":36,"c_path":"src/overlay002/Ov002_CanActivateLevelUpOrDraw.c","mnemonics":"push ldrh lsl lsr cmp movne popne bl pop"}
 {"name":"Ov002_CanActivateLevelUpOrHitSetDefender","module":"ov002","addr":35687380,"size":40,"c_path":"src/overlay002/Ov002_CanActivateLevelUpOrHitSetDefender.c","mnemonics":"push ldrh lsl lsr cmp bne bl pop bl pop"}
 {"name":"Ov002_CanActivateExtraAttackWithWind","module":"ov002","addr":35688308,"size":76,"c_path":"src/overlay002/Ov002_CanActivateExtraAttackWithWind.c","mnemonics":"push mov mov mov mov bl cmp bne mov mov bl cmp beq mov mov bl pop mov pop"}
 {"name":"Ov002_CanActivateOjamaKing","module":"ov002","addr":35688384,"size":68,"c_path":"src/overlay002/Ov002_CanActivateOjamaKing.c","mnemonics":"push mov mov ldrh mov lsl lsr rsb bl cmp movne popne add cmp ble mov pop"}
@@ -3044,7 +3044,7 @@
 {"name":"Ov002_ResolveMarieTheFallenOne","module":"ov002","addr":35778140,"size":68,"c_path":"src/overlay002/Ov002_ResolveMarieTheFallenOne.c","mnemonics":"push mov ldrh ldrh mov lsl lsl lsr lsr bl cmp movlt poplt mov mov bl pop"}
 {"name":"Ov002_ResolveOfferingsToTheDoomed","module":"ov002","addr":35778208,"size":44,"c_path":"src/overlay002/Ov002_ResolveOfferingsToTheDoomed.c","mnemonics":"push mov bl ldrh mov mov lsl lsr bl mov pop"}
 {"name":"Ov002_ResolveApplyKindFourPlayerEffect","module":"ov002","addr":35785592,"size":40,"c_path":"src/overlay002/Ov002_ResolveApplyKindFourPlayerEffect.c","mnemonics":"push ldrh ldrh mov lsl lsr mov bl mov pop"}
-{"name":"func_ov002_02221ab8","module":"ov002","addr":35789496,"size":64,"c_path":"src/overlay002/func_ov002_02221ab8.c","mnemonics":"push ldrh cmp bne ldrh lsl lsrs bne ldrh ldrh lsl lsr lsr bl mov pop"}
+{"name":"Ov002_QueueHalfLifeGainFrom14C0Node","module":"ov002","addr":35789496,"size":64,"c_path":"src/overlay002/Ov002_QueueHalfLifeGainFrom14C0Node.c","mnemonics":"push ldrh cmp bne ldrh lsl lsrs bne ldrh ldrh lsl lsr lsr bl mov pop"}
 {"name":"Ov002_ResolveLifeAbsorbingMachine","module":"ov002","addr":35789560,"size":44,"c_path":"src/overlay002/Ov002_ResolveLifeAbsorbingMachine.c","mnemonics":"push mov ldrh ldr mov lsl lsr bl mov pop"}
 {"name":"Ov002_ResolveApplyBattleEffectOnEvent13","module":"ov002","addr":35790748,"size":36,"c_path":"src/overlay002/Ov002_ResolveApplyBattleEffectOnEvent13.c","mnemonics":"push ldrh lsl lsr cmp movne popne bl pop"}
 {"name":"Ov002_ResolveApplyTurnPlayerEffect","module":"ov002","addr":35790912,"size":40,"c_path":"src/overlay002/Ov002_ResolveApplyTurnPlayerEffect.c","mnemonics":"push ldr ldrh ldr mov mov bl mov pop"}
@@ -3155,7 +3155,7 @@
 {"name":"Ov002_StartSelectedFlipSummon","module":"ov002","addr":36012932,"size":48,"c_path":"src/overlay002/Ov002_StartSelectedFlipSummon.c","mnemonics":"push ldr ldr ldr ldr add bl ldr mov str pop"}
 {"name":"Ov002_GetAreaEffectMask","module":"ov002","addr":36016760,"size":36,"c_path":"src/overlay002/Ov002_GetAreaEffectMask.c","mnemonics":"push mov ldr bl cmp movne moveq pop"}
 {"name":"Ov002_GetActiveSelectionKind","module":"ov002","addr":36016796,"size":28,"c_path":"src/overlay002/Ov002_GetActiveSelectionKind.c","mnemonics":"ldr ldr cmp ldrne moveq msr"}
-{"name":"func_ov002_022592ec","module":"ov002","addr":36016876,"size":56,"c_path":"src/overlay002/func_ov002_022592ec.c","mnemonics":"ldr mov str str mov str ldr str ldr str str msr"}
+{"name":"Ov002_StartKind7LocalSelection","module":"ov002","addr":36016876,"size":56,"c_path":"src/overlay002/Ov002_StartKind7LocalSelection.c","mnemonics":"ldr mov str str mov str ldr str ldr str str msr"}
 {"name":"Ov002_StartSlotSelection","module":"ov002","addr":36016988,"size":76,"c_path":"src/overlay002/Ov002_StartSlotSelection.c","mnemonics":"push ldr ldr cmp bne bl pop ldr mov str str mov str str str str pop"}
 {"name":"Ov002_IsTargetPicked","module":"ov002","addr":36017140,"size":44,"c_path":"src/overlay002/Ov002_IsTargetPicked.c","mnemonics":"ldr ldr cmp beq ldr cmp moveq msreq mov msr"}
 {"name":"Ov002_ClearSelectionAction","module":"ov002","addr":36018228,"size":24,"c_path":"src/overlay002/Ov002_ClearSelectionAction.c","mnemonics":"ldr mov str str msr"}
@@ -3184,8 +3184,8 @@
 {"name":"Ov002_EndPhaseSatelliteCannon","module":"ov002","addr":36059412,"size":20,"c_path":"src/overlay002/Ov002_EndPhaseSatelliteCannon.c","mnemonics":"ldr ldr msr"}
 {"name":"Ov002_EndPhaseCard5700","module":"ov002","addr":36059432,"size":20,"c_path":"src/overlay002/Ov002_EndPhaseCard5700.c","mnemonics":"ldr ldr msr"}
 {"name":"Ov002_EndPhaseCard6417","module":"ov002","addr":36059452,"size":20,"c_path":"src/overlay002/Ov002_EndPhaseCard6417.c","mnemonics":"ldr ldr msr"}
-{"name":"func_ov002_02263dcc","module":"ov002","addr":36060620,"size":16,"c_path":"src/overlay002/func_ov002_02263dcc.c","mnemonics":"ldr mov msr"}
-{"name":"func_ov002_02263ddc","module":"ov002","addr":36060636,"size":16,"c_path":"src/overlay002/func_ov002_02263ddc.c","mnemonics":"ldr mov msr"}
+{"name":"Ov002_TriggerEndPhaseNeosFusionsWithZero","module":"ov002","addr":36060620,"size":16,"c_path":"src/overlay002/Ov002_TriggerEndPhaseNeosFusionsWithZero.c","mnemonics":"ldr mov msr"}
+{"name":"Ov002_TriggerEndPhaseNeosFusionsWithOne","module":"ov002","addr":36060636,"size":16,"c_path":"src/overlay002/Ov002_TriggerEndPhaseNeosFusionsWithOne.c","mnemonics":"ldr mov msr"}
 {"name":"Ov002_EndPhaseMagicalScientist","module":"ov002","addr":36060892,"size":20,"c_path":"src/overlay002/Ov002_EndPhaseMagicalScientist.c","mnemonics":"ldr ldr msr"}
 {"name":"Ov002_EndPhaseFakeHero","module":"ov002","addr":36060912,"size":20,"c_path":"src/overlay002/Ov002_EndPhaseFakeHero.c","mnemonics":"ldr ldr msr"}
 {"name":"Ov002_EndPhaseLimiterRemoval","module":"ov002","addr":36061172,"size":20,"c_path":"src/overlay002/Ov002_EndPhaseLimiterRemoval.c","mnemonics":"ldr ldr msr"}
@@ -3313,7 +3313,7 @@
 {"name":"Ov002_GetNormalSummonOrSetMask","module":"ov002","addr":36105032,"size":20,"c_path":"src/overlay002/Ov002_GetNormalSummonOrSetMask.c","mnemonics":"ldr mov mov msr"}
 {"name":"Ov002_StartSelectedSummon","module":"ov002","addr":36117112,"size":60,"c_path":"src/overlay002/Ov002_StartSelectedSummon.c","mnemonics":"push cmp ldr movne mov mov ldr ldr bl ldr mov str mov pop"}
 {"name":"Ov002_PaySpecialSummonLifePointCost","module":"ov002","addr":36125524,"size":64,"c_path":"src/overlay002/Ov002_PaySpecialSummonLifePointCost.c","mnemonics":"push ldr ldrh lsl lsrs beq ldr mov lsl lsr bl mov pop bl pop"}
-{"name":"func_ov002_0227adb8","module":"ov002","addr":36154808,"size":20,"c_path":"src/overlay002/func_ov002_0227adb8.c","mnemonics":"push str mov bl pop"}
+{"name":"Ov002_StartSpecialSummonAskPosition","module":"ov002","addr":36154808,"size":20,"c_path":"src/overlay002/Ov002_StartSpecialSummonAskPosition.c","mnemonics":"push str mov bl pop"}
 {"name":"Ov002_AiGetMonsterStats","module":"ov002","addr":36155536,"size":40,"c_path":"src/overlay002/Ov002_AiGetMonsterStats.c","mnemonics":"push ldr ldr cmp bne bl pop bl pop"}
 {"name":"Ov002_AiCanTributeSlot","module":"ov002","addr":36165084,"size":28,"c_path":"src/overlay002/Ov002_AiCanTributeSlot.c","mnemonics":"push cmp beq bl pop bl pop"}
 {"name":"Ov002_AiFindPreferredTribute","module":"ov002","addr":36165216,"size":36,"c_path":"src/overlay002/Ov002_AiFindPreferredTribute.c","mnemonics":"push mov mov bl mov mov mov bl pop"}
@@ -3469,11 +3469,11 @@
 {"name":"Ov002_ReceiveDuelLinkData","module":"ov002","addr":36293896,"size":20,"c_path":"src/overlay002/Ov002_ReceiveDuelLinkData.c","mnemonics":"ldr mov mov msr"}
 {"name":"Ov002_SendDuelLinkData","module":"ov002","addr":36293916,"size":24,"c_path":"src/overlay002/Ov002_SendDuelLinkData.c","mnemonics":"ldr mov mov mov msr"}
 {"name":"Ov002_IsDuelLinkConnected","module":"ov002","addr":36293940,"size":12,"c_path":"src/overlay002/Ov002_IsDuelLinkConnected.c","mnemonics":"ldr msr"}
-{"name":"func_ov002_0229cd40","module":"ov002","addr":36293952,"size":4,"c_path":"libs/nitro/func_ov002_0229cd40.legacy.c","mnemonics":"msr"}
+{"name":"Ov002_StoreCommandStub","module":"ov002","addr":36293952,"size":4,"c_path":"libs/nitro/Ov002_StoreCommandStub.legacy.c","mnemonics":"msr"}
 {"name":"Ov002_GetStoredCommandStub","module":"ov002","addr":36293956,"size":8,"c_path":"src/overlay002/Ov002_GetStoredCommandStub.c","mnemonics":"mov msr"}
-{"name":"func_ov002_0229cd4c","module":"ov002","addr":36293964,"size":4,"c_path":"libs/nitro/func_ov002_0229cd4c.legacy.c","mnemonics":"msr"}
+{"name":"Ov002_AdvanceStoredCommandStub","module":"ov002","addr":36293964,"size":4,"c_path":"libs/nitro/Ov002_AdvanceStoredCommandStub.legacy.c","mnemonics":"msr"}
 {"name":"Ov002_SeekMarkerStub","module":"ov002","addr":36293968,"size":4,"c_path":"libs/nitro/Ov002_SeekMarkerStub.legacy.c","mnemonics":"msr"}
-{"name":"func_ov002_0229cd54","module":"ov002","addr":36293972,"size":8,"c_path":"src/overlay002/ov002_0229cd54.c","mnemonics":"mov msr"}
+{"name":"Ov002_IsAtEndOfStoredCommandsStub","module":"ov002","addr":36293972,"size":8,"c_path":"src/overlay002/Ov002_IsAtEndOfStoredCommandsStub.c","mnemonics":"mov msr"}
 {"name":"Ov002_ClearDuelBytes","module":"ov002","addr":36293980,"size":20,"c_path":"src/overlay002/Ov002_ClearDuelBytes.c","mnemonics":"ldr mov mov msr"}
 {"name":"Ov002_CopyDuelBytes","module":"ov002","addr":36294000,"size":24,"c_path":"src/overlay002/Ov002_CopyDuelBytes.c","mnemonics":"ldr mov mov mov msr"}
 {"name":"Ov002_CopyDialogText","module":"ov002","addr":36294024,"size":48,"c_path":"src/overlay002/Ov002_CopyDialogText.c","mnemonics":"push mov rsb mov tst bne mov bl mov mov bl pop"}

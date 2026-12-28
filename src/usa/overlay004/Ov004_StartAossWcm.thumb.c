@@ -9,14 +9,14 @@ int Ov004_StartAossWcm(void (*handler)(int message, int value), void *memory, in
     int irq = OS_DisableIrq();
 
     gOv004_AossJoinKey = memory;
-    gOv004_AossWcmConfig = (ClientBuffers *)ALIGN_AFTER(memory, 0x50, 4);
-    gOv004_AossWcmWork = (u8 *)ALIGN_AFTER(gOv004_AossWcmConfig, sizeof(ClientBuffers), 32);
+    gOv004_AossWcmConfig = (WcmConfig *)ALIGN_AFTER(memory, 0x50, 4);
+    gOv004_AossWcmWork = (u8 *)ALIGN_AFTER(gOv004_AossWcmConfig, sizeof(WcmConfig), 32);
     gOv004_AossJoinDesc = (ClientNetwork *)ALIGN_AFTER(gOv004_AossWcmWork, WCM_WORK_SIZE, 32);
-    gOv004_AossWcmConfig->storage =
+    gOv004_AossWcmConfig->apListBuffer =
         (void *)ALIGN_AFTER(gOv004_AossJoinDesc, sizeof(ClientNetwork), 32);
-    gOv004_AossWcmConfig->capacity = (u32)memory + size - (u32)gOv004_AossWcmConfig->storage;
-    gOv004_AossWcmConfig->unk0c = 0;
-    gOv004_AossWcmConfig->initMode = 3;
+    gOv004_AossWcmConfig->apListSize = (u32)memory + size - (u32)gOv004_AossWcmConfig->apListBuffer;
+    gOv004_AossWcmConfig->apListMode = 0;
+    gOv004_AossWcmConfig->dmaNo = 3;
     gOv004_AossWcmHandler = handler;
     if (gOv004_AossDriverState == 0) {
         if (WCM_Init(gOv004_AossWcmWork, WCM_WORK_SIZE) != 0) {

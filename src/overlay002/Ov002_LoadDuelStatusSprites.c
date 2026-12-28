@@ -1,3 +1,4 @@
+#include "game/background_load.h"
 #include "game/ov002_status.h"
 #include <nitro/gx_load.h>
 
@@ -12,16 +13,14 @@ extern DuelSettings gSharedState;
 extern char gOv002_DuelStatusSpriteSheetPath[];              /* path of a file with 0x100 bytes per picture */
 extern void *File_Load(const char *path, int alignment, int group);
 extern void Task_Invoke(void *block);
-extern int GraphicsLoad_Init(Ov002StatusLoad *load);
 struct GraphicsFile;
-extern void *GraphicsFile_GetSpriteTiles(struct GraphicsFile *file);
-extern int GraphicsLoad_Run(Ov002StatusLoad *load);
+extern char *GraphicsFile_GetSpriteTiles(struct GraphicsFile *file);
 extern int Link_GetKind(void);
 
 /* The first picture brings the palette. The last of the 11 is for Wi-Fi duels only. Duel types 1
  * and 2 also get one of the pictures of a further file. */
 void Ov002_LoadDuelStatusSprites(Ov002StatusPanel *unused) {
-    Ov002StatusLoad load;
+    GraphicsLoadRequest load;
     int count = 11;
     int i;
     void *file;
@@ -35,9 +34,9 @@ void Ov002_LoadDuelStatusSprites(Ov002StatusPanel *unused) {
         file = File_Load(gOv002_DuelStatusPictures[i].name, 4, 0);
         GraphicsLoad_Init(&load);
         load.flags = (load.flags & ~0xf) | MAIN_SPRITES;
-        load.offset = gOv002_DuelStatusPictures[i].offset;
+        load.tileOffset = gOv002_DuelStatusPictures[i].offset;
         load.file = file;
-        load.unk10 = -(i > 0);      /* palette offset, -1 for no palette */
+        load.paletteOffset = -(i > 0);      /* palette offset, -1 for no palette */
         GraphicsLoad_Run(&load);
         Task_Invoke(file);
     }

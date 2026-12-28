@@ -2,17 +2,11 @@
  * list headed at gWcmWork + 0x2270 (only once the table is populated). */
 #include <nitro/wcm.h>
 
-typedef struct Node Node;
-struct Node {
-    unsigned char _pad_00[4];
-    int key;
-    unsigned char _pad_08[4];
-    Node *next;
-};
+#include "game/library_objects.h"
 
 typedef struct {
     unsigned char _pad_00[4];
-    Node *first;
+    WcmApEntry *first;
 } Head;
 
 typedef struct {
@@ -21,13 +15,13 @@ typedef struct {
     unsigned int count;
 } Block;
 
-Node *WcmSearchIndexedApList(int key) {
+WcmApEntry *WcmSearchIndexedApList(int key) {
     Block *b = WCMi_GetSystemWork();
-    Node *n = 0;
+    WcmApEntry *n = 0;
 
     if (b->head != 0 && b->count > 0xc) {
         for (n = b->head->first; n != 0; n = n->next) {
-            if (n->key == key) {
+            if (n->index == key) {
                 break;
             }
         }

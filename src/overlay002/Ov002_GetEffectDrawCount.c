@@ -1,20 +1,11 @@
+#include "game/ov002_effect.h"
 #include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
-
-struct Obj {
- u16 id;
- u16 side:1; u16 index:5; u16 rest:10;
- u16 flags:6; u16 value:9; u16 pad:1;
- u16 pad6[3];
- u16 fieldc;
- u16 pade[3];
- unsigned low:9; unsigned side9:1; unsigned middle:1; unsigned side11:1; unsigned high:20;
-};
 
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_CountFieldCardsIncludingBattle(int player);
 extern int Ov002_CountInGrave(int side, u32 id);
-int Ov002_GetEffectDrawCount(struct Obj *self) {
+int Ov002_GetEffectDrawCount(Ov002Effect *self) {
  int result=0;
  switch(self->id) {
  case 0x1082: case 0x11c2: case 0x139f: case 0x1403: case 0x145a:
@@ -27,21 +18,21 @@ int Ov002_GetEffectDrawCount(struct Obj *self) {
  case 0x1a5b: case 0x1b04: case 0x1b26:
  result=2; break;
  case 0x1748: case 0x1790: result=3; break;
- case 0x1567: result=2-gOv002_Duel.players[self->side & 1].handCount; break;
- case 0x1501: result=5-gOv002_Duel.players[self->side & 1].handCount; break;
- case 0x1776: result=self->fieldc==1?1:2; break;
- case 0x17d6: result=Ov002_SlotHasEffect(self->side,PLAYER_EFFECTS,self->id)+1; break;
- case 0x1888: result=Ov002_CountInGrave(self->side,self->id)+1; break;
+ case 0x1567: result=2-gOv002_Duel.players[self->player & 1].handCount; break;
+ case 0x1501: result=5-gOv002_Duel.players[self->player & 1].handCount; break;
+ case 0x1776: result=self->targets[2]==1?1:2; break;
+ case 0x17d6: result=Ov002_SlotHasEffect(self->player,PLAYER_EFFECTS,self->id)+1; break;
+ case 0x1888: result=Ov002_CountInGrave(self->player,self->id)+1; break;
  case 0x18f9:
- if (gOv002_Duel.players[self->side & 1].handCount==0) {
- Ov002CardWord *slot = &gOv002_Duel.players[self->side & 1].slots[self->index].card;
- int count=Ov002_CountFieldCardsIncludingBattle(self->side);
- if(count==(self->value==slot->index*2+slot->player)) result=2;
+ if (gOv002_Duel.players[self->player & 1].handCount==0) {
+ Ov002CardWord *slot = &gOv002_Duel.players[self->player & 1].slots[self->slot].card;
+ int count=Ov002_CountFieldCardsIncludingBattle(self->player);
+ if(count==(self->copy==slot->index*2+slot->player)) result=2;
  }
  break;
  case 0x1966:
- if(self->side!=self->side11) {
- if(self->side==self->side9) result=1;
+ if(self->player!=self->valueBit11) {
+ if(self->player==self->eventPlayer) result=1;
  }
  result++; break;
  case 0x19c7: case 0x1a63: result=1; break;

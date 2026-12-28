@@ -5,7 +5,7 @@ extern int Card_IsElementalOrDestinyHero(int id);
 extern int Ov002_CountFaceUpMonstersWhere(int player, int (*fn)(int));
 extern int Ov002_GetCopyEffectValue(int copy, int effectId);
 extern int Ov002_CountFaceUpSlotMatches(int player, int cardId);
-extern int Ov002_CountSlotsWhere(void *effect, Ov002SlotTest test);
+extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
 extern int Ov002_EffectFitsUnmarkedSlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_IsTargetPicked(void);
 extern void Ov002_QueueShowTargetSlot(int player, int area);
@@ -23,7 +23,7 @@ int Ov002_ResolveDestroyCountedTargets(Ov002Effect *effect) {
 
     switch (id) {
     case 0x18e0:
-        count = effect->targets[2];
+        count = effect->removal.removedCount;
         break;
     case R_RIGHTEOUS_JUSTICE:
         count = Ov002_CountFaceUpMonstersWhere(effect->player, Card_IsElementalHero);

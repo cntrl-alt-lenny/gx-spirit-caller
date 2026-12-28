@@ -3,7 +3,7 @@
 #include "game/ov002_effect.h"
 
 extern int Ov002_CanActivateOncePerTurn(Ov002Effect *effect, Ov002Effect *unusedContext);
-extern int Ov002_CountFittingSlots(void *effect);
+extern int Ov002_CountFittingSlots(Ov002Effect *effect);
 
 int Ov002_CanActivateShiftingShadows(Ov002Effect *self, Ov002Effect *arg1) {
     if (Ov002_CanActivateOncePerTurn(self, arg1) == 0)

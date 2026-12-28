@@ -6,7 +6,7 @@ extern int Ov002_FitsSlotFaceUpGroupEffect(Ov002Effect *effect, int player, int 
 extern void Ov002_RequestMultipleDiceRolls(int player, int slot, int count);
 extern int Ov002_CountPlayerSlotsWhere(void *effect, int player, Ov002SlotTest test);
 extern void Ov002_AskBetweenDieRolls(int text, unsigned int count, unsigned int rollMask);
-extern int Ov002_CountSlotsWhere(void *effect, Ov002SlotTest test);
+extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
 extern void Ov002_ShowPrompt(int player, int text);
 extern void Ov002_StartSlotSelection(int player, int selectionCard, int filter);
 extern int Ov002_IsTargetPicked(void);

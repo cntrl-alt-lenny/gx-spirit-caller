@@ -2,43 +2,18 @@
 #include <nitro/os_cache.h>
 #include <nitro/os_sync.h>
 
-typedef struct {
-    unsigned short f0, f2, f4;
-    unsigned char f6, flags;
-    int f8;
-} Entry;
-
-typedef struct Obj {
-    struct Obj **owner;
-    char pad04[0x64];
-    int f68;
-    char pad6c[8];
-    void *f74;
-    void *f78, *f7c, *f80, *f84;
-    char pad88[0x24];
-    unsigned short fac;
-    unsigned char slots[2];
-    unsigned short fb0;
-    char padb2[6];
-    unsigned short count;
-    char padba[7];
-    unsigned char fc1;
-    char padc2[2];
-} Obj;
-
-extern Entry *gSoundDefs;
+#include "../game/sound.h"
 extern int gSoundLoaderMutexWanted;
 extern void *data_0219b250;
 extern OSMutex gSoundStreamMutex;
 extern OSMutex gSoundLoaderMutex;
-extern Obj gSoundStreamPlayers[];
 
 extern void *Sound_AllocateArchiveBlock(void *heap, int size, int alignment);
-extern void Sound_FreeStreamBlocks(Obj *p);
+extern void Sound_FreeStreamBlocks(SoundStreamPlayer *p);
 
-int Sound_CreateStream(Obj **owner, int index, int id, int arg) {
-    Obj *o;
-    Entry *entry = &gSoundDefs[(unsigned short)id];
+int Sound_CreateStream(SoundStreamPlayer **owner, int index, int id, int arg) {
+    SoundStreamPlayer *o;
+    SoundDef *entry = &gSoundDefs[(unsigned short)id];
     int count;
     void *buf;
     int size;
@@ -47,47 +22,47 @@ int Sound_CreateStream(Obj **owner, int index, int id, int arg) {
     OS_LockMutex((char *)&gSoundLoaderMutex);
     OS_LockMutex((char *)&gSoundStreamMutex);
     o = &gSoundStreamPlayers[index];
-    o->f74 = 0;
-    o->f78 = 0;
-    o->f7c = 0;
-    o->f80 = 0;
-    o->f84 = 0;
-    o->fc1 = 0;
-    o->slots[0] = o->slots[1] = 0xff;
-    o->fac = entry->f2;
-    o->f68 = arg;
+    o->header = 0;
+    o->cursors = 0;
+    o->waveBuffer = 0;
+    o->ringBuffer = 0;
+    o->extraBuffer = 0;
+    o->isReady = 0;
+    o->hwChannel[0] = o->hwChannel[1] = 0xff;
+    o->strmNo = entry->arcNo;
+    o->pos = arg;
     count = 1;
-    if (entry->flags & 0x40) count = 2;
-    o->count = count;
+    if (entry->attr & 0x40) count = 2;
+    o->channelCount = count;
 
     buf = Sound_AllocateArchiveBlock(data_0219b250, 0xe0, -32);
     if (!buf) goto fail;
-    o->f78 = buf;
+    o->cursors = buf;
     DC_FlushRange(buf, 0xe0);
 
     size = (count << 11) + 0x20;
     buf = Sound_AllocateArchiveBlock(data_0219b250, size, -32);
     if (!buf) goto fail;
-    o->f7c = buf;
+    o->waveBuffer = buf;
     DC_FlushRange(buf, size);
 
     size = (count << 12) + 0x20;
     buf = Sound_AllocateArchiveBlock(data_0219b250, size, -32);
     if (!buf) goto fail;
-    o->f80 = buf;
+    o->ringBuffer = buf;
     DC_FlushRange(buf, size);
 
-    if (entry->flags & 0x20) {
+    if (entry->attr & 0x20) {
         size = (count << 10) + 0x20;
         buf = Sound_AllocateArchiveBlock(data_0219b250, size, -32);
         if (!buf) goto fail;
-        o->f84 = buf;
+        o->extraBuffer = buf;
         DC_FlushRange(buf, size);
     }
 
     o->owner = owner;
     *owner = o;
-    o->fb0 = 0xa000;
+    o->flags = 0xa000;
     OS_UnlockMutex(&gSoundStreamMutex);
     OS_UnlockMutex(&gSoundLoaderMutex);
     gSoundLoaderMutexWanted = 0;

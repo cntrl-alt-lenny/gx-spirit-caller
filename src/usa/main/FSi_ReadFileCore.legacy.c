@@ -1,48 +1,29 @@
+#include "../game/file_system.h"
+
 #include <nitro/fs_inner.h>
 
-typedef struct Node Node;
-typedef struct Context Context;
-struct Node {
-    Node *prev, *next;
-    Context *ctx;
-    unsigned flags;
-    int type, result;
-    int queue[2];
-    int f20, f24;
-    int end, pos;
-    int buffer, requested, count;
-};
+extern int FS_WaitAsync(FsFile *dev);
 
-typedef struct {
-    char pad[0xc];
-    unsigned int flags;
-    char pad2[4];
-    int f14;
-    int queue[2];
-} Dev;
-
-extern int FS_WaitAsync(Dev *dev);
-
-int FSi_ReadFileCore(Node *self, int buffer, int size, int async) {
-    int old = self->pos;
+int FSi_ReadFileCore(FsFile *self, int buffer, int size, int async) {
+    int old = (int)self->open.file.position;
     int requested = size;
 
-    if (size > self->end - old) {
-        size = self->end - old;
+    if (size > (int)self->open.file.bottom - old) {
+        size = (int)self->open.file.bottom - old;
     }
     if (size < 0) {
         size = 0;
     }
-    self->buffer = buffer;
-    self->requested = requested;
-    self->count = size;
+    self->arg.io.buffer = (void *)buffer;
+    self->arg.io.requested = requested;
+    self->arg.io.size = size;
     if (async == 0) {
         self->flags |= 4;
     }
     FSi_SendCommand(self, 0);
     if (async == 0) {
-        if (FS_WaitAsync((Dev *)self) != 0) {
-            size = self->pos - old;
+        if (FS_WaitAsync(self) != 0) {
+            size = (int)self->open.file.position - old;
         } else {
             size = -1;
         }

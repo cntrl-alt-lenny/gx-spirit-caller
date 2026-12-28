@@ -1,3 +1,5 @@
+#include "../game/wifi_session.h"
+
 /* Wifi_StoreLinkIndexPlusOne: call helper, if non-null result write byte. Returns
  * void; uses predicated body.
  *
@@ -12,12 +14,12 @@
  *     ldmia sp!, {r3, r4, r5, pc}
  */
 
-extern void *Wifi_GetLinkTask(void);
+extern LinkTask *Wifi_GetLinkTask(void);
 
 void Wifi_StoreLinkIndexPlusOne(int p, int idx) {
-    unsigned char *r = Wifi_GetLinkTask();
+    LinkTask *r = Wifi_GetLinkTask();
     if (r != 0) {
-        unsigned char *t = r + p + 0x448;
+        unsigned char *t = r->sameFriend + p;
         *t = (unsigned char)(idx + 1);
     }
 }

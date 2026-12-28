@@ -1,7 +1,9 @@
+struct Ov002ActionMenu;
+struct Ov002ListView;
 #include "game/ov002_list_view.h"
 
 extern struct { char pad[0x54]; unsigned short pressed, repeat; } gKeys;
-extern char gOv002_ActionMenu[];
+extern struct Ov002ActionMenu gOv002_ActionMenu;
 extern struct { char pad[0xd0]; int state; } gOv002_DuelScene;
 struct SoundEntry;
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
@@ -11,8 +13,8 @@ extern void Ov002_PressDialogButton(Ov002DialogButton *button);
 extern int Ov002_IsDialogChoiceEnabled(Ov002Dialog *dialog, int index);
 extern void Ov002_DrawDialogChoice(Ov002Dialog *dialog, int index);
 extern int Ov002_GetDisplayedListSelectionOrder(Ov002Dialog *dialog, int index);
-extern void Ov002_SortCardList(Ov002Dialog *list, int mode);
-extern void Ov002_ToggleCardText(void *menu);
+extern void Ov002_SortCardList(Ov002Dialog *dialog, int mode);
+extern void Ov002_ToggleCardText(struct Ov002ActionMenu *menu);
 
 void Ov002_HandleCardListKeys(Ov002Dialog *dialog) {
     if (gKeys.pressed & 1) {
@@ -51,7 +53,7 @@ void Ov002_HandleCardListKeys(Ov002Dialog *dialog) {
             }
         }
     } else if (gKeys.pressed & 0x400) {
-        Ov002_ToggleCardText(gOv002_ActionMenu);
+        Ov002_ToggleCardText(&gOv002_ActionMenu);
         gOv002_DuelScene.state = 2;
     } else if (gKeys.pressed & 4) {
         Ov002_SortCardList(dialog, (dialog->sort + 1) % SORT_COUNT);

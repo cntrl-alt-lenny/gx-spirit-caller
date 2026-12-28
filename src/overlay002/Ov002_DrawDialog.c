@@ -1,3 +1,4 @@
+struct Ov002Rewards;
 #include "game/ov002_board.h"
 #include "game/ov002_dialog.h"
 #include <nitro/g2.h>
@@ -22,7 +23,7 @@ extern void Ov002_DrawDialogChoice(Ov002Dialog *dialog, int index);
 extern int Ov002_GetDialogTop(Ov002Dialog *dialog);
 extern void Ov002_DrawDialogCursor(Ov002Dialog *dialog);
 extern void Ov002_DrawCardListStrip(Ov002Dialog *);
-extern void Ov002_DrawDuelResults(Ov002Dialog *self);
+extern void Ov002_DrawDuelResults(struct Ov002Rewards *self);
 
 static inline int active(Ov002DialogButton *p) {
     if (p->active && p->pressTicks) {
@@ -183,7 +184,7 @@ void Ov002_DrawDialog(Ov002Dialog *dialog) {
         break;
     }
     case PROMPT_RESULT:
-        Ov002_DrawDuelResults(dialog);
+        Ov002_DrawDuelResults(&dialog->rewards);
         break;
     case PROMPT_HAND:
         if (dialog->fade < DIALOG_TEXT_FADE) {
@@ -221,11 +222,11 @@ void Ov002_DrawDialog(Ov002Dialog *dialog) {
             dialog->showResultScroll = 1;
         }
         REG_DB_BG2OFS = (((dialog->scroll - 17) << 16) & 0x01ff0000) | 0x1ef;
-        G2x_SetBlendAlpha_((int *)0x04001050, DIALOG_FRAME_LAYER, 63, dialog->fade, 16 -
+        G2x_SetBlendAlpha_((volatile unsigned short *)0x04001050, DIALOG_FRAME_LAYER, 63, dialog->fade, 16 -
                 dialog->fade);
     } else {
         REG_DB_BG2OFS = ((-y << 16) & 0x01ff0000);
-        G2x_SetBlendAlpha_((int *)0x04001050, DIALOG_LAYERS, 63, dialog->fade, 16 - dialog->fade);
+        G2x_SetBlendAlpha_((volatile unsigned short *)0x04001050, DIALOG_LAYERS, 63, dialog->fade, 16 - dialog->fade);
     }
     if (dialog->mode == PROMPT_REMAINING_LEVEL) {
         REG_DB_BG3OFS = pack(((int)gSave.b2 % 2 ? 24 : 0) - 4, -y);

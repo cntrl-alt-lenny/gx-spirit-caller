@@ -5,20 +5,20 @@ extern const u16 gOv004_ShiftJisLetters[];
 #define SHIFT_JIS_ROW 188                       /* second bytes: 0x40 to 0xfc without 0x7f */
 
 /* Returns the number of letters with the zero at the end. A letter without a match becomes "?". */
-int Ov004_ShiftJisToUnicode(u8 *src, u16 *dst) {
+int Ov004_ShiftJisToUnicode(const char *src, u16 *dst) {
     int count = 0;
     int i = count;
 
-    while (src[i] != 0) {
-        u32 first = src[i];
-        u8 *at = src + i;
+    while ((u8)src[i] != 0) {
+        u32 first = (u8)src[i];
+        const char *at = src + i;
 
         if (first < 0x80) {
             dst[count++] = first;
         } else if (first >= 0xa0 && first <= 0xdf) {
             dst[count++] = ((first - 0x40) & 0xff) | 0xff00;    /* half-width katakana */
-        } else if (first <= 0xfc && at[1] >= 0x40 && at[1] <= 0xfc) {
-            int second = at[1];
+        } else if (first <= 0xfc && (u8)at[1] >= 0x40 && (u8)at[1] <= 0xfc) {
+            int second = (u8)at[1];
             int index;
             u16 letter = 0;
             int row = first;

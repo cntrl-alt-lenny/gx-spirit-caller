@@ -1,25 +1,6 @@
 #include <nitro/mi.h>
 
-typedef struct {
-    unsigned char f0;
-    unsigned char kind;
-    unsigned char level;
-    unsigned char flags;
-} player_0203cff8_t;
-
-typedef struct {
-    unsigned short f0;
-    unsigned short info;
-    unsigned char  mac[6];
-    unsigned short len;
-    char           _c[0xb4];
-} entry_0203cff8_t;
-
-typedef struct {
-    char              _0[0x444];
-    player_0203cff8_t players[0xb];
-    entry_0203cff8_t  entries[0xb];
-} game_0203cff8_t;
+#include "game/dwc_session.h"
 
 static inline int GetLevel_0203cff8(int info) {
     unsigned char level;
@@ -32,14 +13,14 @@ static inline int GetLevel_0203cff8(int info) {
     return level;
 }
 
-void DwcAp_UpdateFoundAp(int idx, entry_0203cff8_t *rec, int flag, game_0203cff8_t *g) {
-    entry_0203cff8_t *e = &g->entries[idx];
-    player_0203cff8_t *p = &g->players[idx];
+void DwcAp_UpdateFoundAp(int idx, DwcApFound *rec, int flag, DwcApWork *g) {
+    DwcApFound *e = &g->found[idx];
+    DwcApFoundState *p = &g->foundState[idx];
     unsigned char level = GetLevel_0203cff8(rec->info);
 
     if (level > p->level) {
         p->level = level;
         p->flags = (p->flags & ~0x7f) | (flag & 0x7f);
     }
-    Copy32(rec, e, sizeof(entry_0203cff8_t));
+    Copy32(rec, e, sizeof(DwcApFound));
 }

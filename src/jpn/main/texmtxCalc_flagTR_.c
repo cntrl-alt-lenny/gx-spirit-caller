@@ -1,4 +1,4 @@
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 /* The texture matrix of a material without translation and rotation: scale only. */
 void texmtxCalc_flagTR_(int texMtx[4][4], const G3dMatResult *material) {

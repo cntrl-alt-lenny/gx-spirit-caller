@@ -1,47 +1,31 @@
 #include <nnsys/fnd.h>
 
-typedef struct {
-    void *head, *tail;
-    unsigned short count, offset;
-} List;
-struct Pool {
-    void *heap;
-    char list[0x10];
-};
+#include "../game/library_objects.h"
 
-typedef struct Node {
-    void *prev, *next;
-    int size;
-    void (*callback)(void *, int, int, int);
-    int arg2, arg3;
-    int pad[2];
-    char data[1];
-} Node;
-
-extern void *NNS_FndGetPrevListObject(void *list, void *object);
+extern void *NNS_FndGetPrevListObject(FndList *list, void *object);
 extern void NNS_FndFreeToFrmHeap(void *p, int flags);
 extern void EraseSync(void);
-extern int NewSection(struct Pool *p);
+extern int NewSection(SndHeap *p);
 
-void NNS_SndHeapClear(struct Pool *p) {
-    void *group;
-    Node *node;
+void NNS_SndHeapClear(SndHeap *p) {
+    SndHeapSection *group;
+    SndHeapBlock *node;
     int called = 0;
 
-    group = NNS_FndGetPrevListObject(p->list, 0);
+    group = NNS_FndGetPrevListObject(&p->sectionList, 0);
     while (group) {
-        node = NNS_FndGetPrevListObject(group, 0);
+        node = NNS_FndGetPrevListObject(&group->blocks, 0);
         while (node) {
-            if (node->callback) {
-                node->callback(node->data, node->size, node->arg2, node->arg3);
+            if (node->dispose) {
+                node->dispose(node + 1, node->size, node->arg1, node->arg2);
                 called = 1;
             }
-            node = NNS_FndGetPrevListObject(group, node);
+            node = NNS_FndGetPrevListObject(&group->blocks, node);
         }
-        NNS_FndRemoveListObject((List *)p->list, group);
-        group = NNS_FndGetPrevListObject(p->list, 0);
+        NNS_FndRemoveListObject(&p->sectionList, group);
+        group = NNS_FndGetPrevListObject(&p->sectionList, 0);
     }
-    NNS_FndFreeToFrmHeap(p->heap, 3);
+    NNS_FndFreeToFrmHeap(p->frameHeap, 3);
     if (called) {
         EraseSync();
     }

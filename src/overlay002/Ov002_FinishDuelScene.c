@@ -18,9 +18,10 @@ extern void CardData_Free(void);
 extern void Text_FreeFonts(void);
 extern void Memory_FreeGroups(void);
 extern int Sound_FadeOut(unsigned int id, int frames);
-extern void G2x_SetPlaneBrightness(u16 *ptr, fx32 a, fx32 brightness);
+extern void G2x_SetPlaneBrightness(volatile u16 *ptr, fx32 a, fx32 brightness);
 extern void SysWork_AddTime(int ticks);
-extern void Scene_SetFunction(void *scene);
+typedef int (*SceneStep)(void);
+extern void Scene_SetFunction(SceneStep scene);
 extern int Duel_RunScene(void);
 
 int Ov002_FinishDuelScene(void) {

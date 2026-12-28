@@ -1,5 +1,5 @@
 #include <nitro/os_irq.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 /* The default channels, with the bit that sets them. */
 #define DEFAULT_CHANNELS (WCM_OPTION_SET_CHANNELS | 1 << 13 | 1 << 7 | 1 << 1)

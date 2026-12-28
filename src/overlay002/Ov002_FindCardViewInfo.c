@@ -11,8 +11,9 @@ typedef struct {
 extern CardView gCardModels[];
 extern u32 gCardModelCount;
 extern int Card_GetMonsterVisualId(int value);
-extern int Array_FindSorted(void *key, void *base, int count, int size, void *compare);
-extern int Ov002_CompareCardViewIds(short *leftId, short *rightId);
+extern int Array_FindSorted(const void *key, const void *array, unsigned short count, int size,
+    int (*compare)(const void *, const void *));
+extern int Ov002_CompareCardViewIds(const void *left, const void *right);
 
 CardView *Ov002_FindCardViewInfo(int cardId) {
     CardView *table = gCardModels;

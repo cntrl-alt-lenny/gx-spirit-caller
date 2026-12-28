@@ -1,45 +1,31 @@
-/* Draws the visible rows of a scrolling list: icons, texts cut off with an ellipsis, the touch
- * area of each row, and the swap of the list's two background pages.
- * The static constructor __sinit_ov005_021b1634 constructs
- * gOv005_TreeList with Ov005_ConstructTreeList and registers its destructor. */
+/* Draws the rows of the list that can be seen: the texts, cut off with an ellipsis where they do
+ * not fit, the places of the icons, and the area of each row that the player can touch.
+ *
+ * The picture has 256 lines like the map, and the list goes round in it: a row stays where it was
+ * drawn until its lines are needed for another one, so a scroll draws only the new rows.
+ *
+ * C++ like the original: __sinit_ov005_021b1634 constructs gOv005_TreeList and registers its
+ * destructor. */
 #include <nitro/mi.h>
 #include <nitro/std.h>
 #include <runtime/string_size.h>
 
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef volatile unsigned short vu16;
+extern "C" {
+#include "../game/ov005_local.h"
 
-struct Tile { u16 tile : 14, mode : 2; };
-struct Entry { char *text; int key; short y; u16 x; u16 icons[2]; };
-struct Rect { int key; short x0, y0, x1, y1; };
-struct Sprite { Tile tile; short x, y; short unk6; int unk8; char unkc[0x54]; };
-struct List {
-    char unk0[0xc];
-    short x0, y0, x1, y1;
-    u16 width, height;
-    int buffers[2];
-    char unk20[8];
-    Rect *rects;
-    int *keys;
-    int unk30;
-    int scroll;
-    short unk38;
-    u16 spacing;
-    Sprite *sprites;
-    char unk40[0x1c];
-    u16 background : 2, dirty : 1, page : 1, icons : 2, levels : 4, rest : 6;
-    short unk5e;
-    Entry *entries;
-};
-struct Settings { int unk0; u32 language : 3; };
-struct TextState {
-    u32 unk0[8];
-    u32 unk20 : 23, unk22 : 1, unk23 : 8;
-    u32 unk24 : 8, unk25 : 4, unk25b : 4, unk26 : 16;
-    int unk28[3];
-};
+extern char data_ov005_021b16e0[];
+extern char data_ov005_021b16e4[];
+}
 
+#define TEXT_HEIGHT 14
+#define ROW_HEIGHT 16
+/* Rows that the list keeps in memory: those of the window and two more. */
+#define ROW_BUFFERS (list->height * 8 / ROW_HEIGHT + 2)
+#define WINDOW_WIDTH (list->window.right - list->window.left)
+#define WINDOW_HEIGHT (list->window.bottom - list->window.top)
+
+/* The control register of a layer. The code reads it, changes one part and puts it together again,
+ * so there must have been inline functions like these. */
 enum ScreenSize { SCREEN_256x256, SCREEN_512x256, SCREEN_256x512, SCREEN_512x512 };
 enum ColorMode { COLOR_16, COLOR_256 };
 enum ScreenBase { SCREEN_BASE_0000, SCREEN_BASE_F800 = 31 };
@@ -58,240 +44,291 @@ union BgControl {
     };
 };
 
-static inline BgControl getSubBg0Control(void) { return *(volatile BgControl *)0x04001008; }
-static inline BgControl getSubBg1Control(void) { return *(volatile BgControl *)0x0400100a; }
+static inline BgControl getSubBg0Control(void) {
+    return *(volatile BgControl *)&REG_DB_BG0CNT;
+}
+
+static inline BgControl getSubBg1Control(void) {
+    return *(volatile BgControl *)&REG_DB_BG1CNT;
+}
+
 /* Only here the original also reads the stack copy once more; the named pointer gives that. */
 static inline BgControl getSubBg2Control(void) {
-    volatile BgControl *control = (volatile BgControl *)0x0400100c;
+    volatile BgControl *control = (volatile BgControl *)&REG_DB_BG2CNT;
+
     return *control;
 }
-static inline BgControl getSubBg3Control(void) { return *(volatile BgControl *)0x0400100e; }
-static inline void setSubBg0Control(ScreenSize size, ColorMode color, ScreenBase screen, CharBase chars, ExtPalette ext) {
-    *(vu16 *)0x04001008 = (u16)((*(vu16 *)0x04001008 & 0x43) | (size << 14) | (color << 7) | (screen << 8) | (chars << 2) | (ext << 13));
+
+static inline BgControl getSubBg3Control(void) {
+    return *(volatile BgControl *)&REG_DB_BG3CNT;
 }
-static inline void setSubBg1Control(ScreenSize size, ColorMode color, ScreenBase screen, CharBase chars, ExtPalette ext) {
-    *(vu16 *)0x0400100a = (u16)((*(vu16 *)0x0400100a & 0x43) | (size << 14) | (color << 7) | (screen << 8) | (chars << 2) | (ext << 13));
+
+static inline void setSubBg0Control(ScreenSize size, ColorMode color, ScreenBase screen,
+    CharBase chars, ExtPalette ext) {
+    REG_DB_BG0CNT = (u16)((REG_DB_BG0CNT & BGCNT_KEEP) | (size << 14) | (color << 7)
+        | (screen << 8) | (chars << 2) | (ext << 13));
 }
-static inline void setSubBg2Control(ScreenSize size, ColorMode color, ScreenBase screen, CharBase chars) {
-    *(vu16 *)0x0400100c = (u16)((*(vu16 *)0x0400100c & 0x43) | (size << 14) | (color << 7) | (screen << 8) | (chars << 2));
+
+static inline void setSubBg1Control(ScreenSize size, ColorMode color, ScreenBase screen,
+    CharBase chars, ExtPalette ext) {
+    REG_DB_BG1CNT = (u16)((REG_DB_BG1CNT & BGCNT_KEEP) | (size << 14) | (color << 7)
+        | (screen << 8) | (chars << 2) | (ext << 13));
 }
-static inline void setSubBg3Control(ScreenSize size, ColorMode color, ScreenBase screen, CharBase chars) {
-    *(vu16 *)0x0400100e = (u16)((*(vu16 *)0x0400100e & 0x43) | (size << 14) | (color << 7) | (screen << 8) | (chars << 2));
+
+static inline void setSubBg2Control(ScreenSize size, ColorMode color, ScreenBase screen,
+    CharBase chars) {
+    REG_DB_BG2CNT = (u16)((REG_DB_BG2CNT & BGCNT_KEEP) | (size << 14) | (color << 7)
+        | (screen << 8) | (chars << 2));
+}
+
+static inline void setSubBg3Control(ScreenSize size, ColorMode color, ScreenBase screen,
+    CharBase chars) {
+    REG_DB_BG3CNT = (u16)((REG_DB_BG3CNT & BGCNT_KEEP) | (size << 14) | (color << 7)
+        | (screen << 8) | (chars << 2));
 }
 
 extern "C" {
-extern Settings gSave;
-extern TextState gTextState;
-extern char data_ov005_021b16e0[], data_ov005_021b16e4[]; /* the ellipsis: Shift-JIS and ASCII */
-void Task_InvokeLocked(void *p);
-int Task_PostLocked(void *size, int align, int flags);
-void Text_SetColours(unsigned int a, unsigned int b);
-void Text_InitArea(TextState *p, int a, int b);
-void Text_SetLanguage(int language);
-void Text_GetEndPoint(void *p, int *out1, int *out2);
-int Text_GetRest(void *p);
-int Text_Measure(TextState *a, char *text, int x, int y, int font);
-void Text_DrawWithDropShadow(TextState *a, char *text, int buffer, int x, int y, int font);
-int Text_GetWidth(char *text, int font);
-void Ov005_ClearLinesWrapped(List *list, int page, int y, int height);
-void Ov005_ForgetDrawnRows(void *list, int y, int key, int height);
-void Ov005_DrawTreeList(List *s);
+char *Text_GetRest(TextState *text);       /* the rest that did not fit, TextState.rest */
+/* The first only finds out where a text ends, for Text_GetEndPoint; the second draws it, with a
+ * shadow one pixel to the right and below. */
+void Text_Measure(TextState *text, char *string, int x, int y, int size);
+void Text_DrawWithDropShadow(TextState *text, char *string, char *tiles, int x, int y, int size);
 }
 
-void Ov005_DrawTreeList(List *s) {
-    int *keys;
-    int xoff;
-    int py;
-    int y = 0, n = 0;
-    Rect *rect;
-    Sprite *sprite;
-    Entry *entry;
+void Ov005_DrawTreeList(TreeList *list) {
+    int *rowId;
+    int left;
+    int lineY;
+    int y = 0, count = 0;
+    ListRowArea *area;
+    ListIcon *icon;
+    ListRow *row;
     char *ellipsis;
-    int ew;
+    int ellipsisWidth;
 
-    xoff = s->x0 & 7;
-    keys = s->keys;
-    rect = s->rects;
-    entry = s->entries;
-    sprite = s->sprites;
-    ellipsis = gSave.language == 0 ? data_ov005_021b16e0 : data_ov005_021b16e4;
-    ew = Text_GetWidth(ellipsis, 14);
-    if (s->levels < 1) return;
-    Text_InitArea(&gTextState, s->width, 32);
+    left = list->window.left & 7;
+    rowId = list->rowIds;
+    area = list->rowAreas;
+    row = list->rows;
+    icon = list->icons;
+    ellipsis = gSave.language == LANGUAGE_JAPANESE ? data_ov005_021b16e0
+                                                           : data_ov005_021b16e4;
+    ellipsisWidth = Text_GetWidth(ellipsis, TEXT_HEIGHT);
+    if (list->levels < 1) {
+        return;
+    }
+    Text_InitArea(&gTextState, list->width, 32);
     Text_SetLanguage(gSave.language);
     Text_SetColours(15, 1);
-    MI_CpuFill8(rect, 0, (s->height * 8 / 16 + 2) * 12);
-    if (s->icons) {
+    MI_CpuFill8(area, 0, ROW_BUFFERS * sizeof(ListRowArea));
+    if (list->iconsPerRow) {
         int i;
-        for (i = 0; i < s->icons * (s->height * 8 / 16 + 2); i++) {
-            s->sprites[i].tile.tile = 0x3fff;
+
+        for (i = 0; i < list->iconsPerRow * ROW_BUFFERS; i++) {
+            list->icons[i].icon = NO_ICON;
         }
     }
-    MI_CpuFill8(s->keys, 0, (s->height * 8 / 16 + 2) * 4);
+    MI_CpuFill8(list->rowIds, 0, ROW_BUFFERS * sizeof(int));
 
-    for (; entry->key != 0; entry++, y += 16) {
-        if (y > s->scroll + (s->y1 - s->y0)) break;
-        if (n >= s->height * 8 / 16 + 2) break;
-        if (y > s->scroll - 16) {
-            int tx;
+    for (; row->id != 0; row++, y += ROW_HEIGHT) {
+        if (y > list->y + WINDOW_HEIGHT) {
+            break;
+        }
+        if (count >= ROW_BUFFERS) {
+            break;
+        }
+        if (y > list->y - ROW_HEIGHT) {
+            int textX;
             int x = 0;
 
-            if (s->icons) {
-                sprite->tile.tile = (u16)(entry->icons[0] & 0x3fff);
-                sprite->tile.mode = (entry->icons[0] & 0xc000) >> 12;
-                sprite->x = s->x0 + entry->x * 16;
-                sprite->y = s->y0 + y - s->scroll + 1;
-                sprite->unk8 = 0;
-                sprite++;
-                x += s->spacing;
+            if (list->iconsPerRow) {
+                icon->icon = (u16)(row->icons[0] & 0x3fff);
+                icon->flags = (row->icons[0] & 0xc000) >> 12;
+                icon->x = list->window.left + row->level * 16;
+                icon->y = list->window.top + y - list->y + 1;
+                icon->unk08 = 0;
+                icon++;
+                x += list->iconSpacing;
             }
-            if (s->icons > 1) {
-                sprite->tile.tile = (u16)(entry->icons[1] & 0x3fff);
-                sprite->tile.mode = (entry->icons[1] & 0xc000) >> 12;
-                sprite->x = s->x0 + x + entry->x * 16;
-                sprite->y = s->y0 + y - s->scroll + 1;
-                sprite->unk8 = 0;
-                sprite++;
-                x += s->spacing;
+            if (list->iconsPerRow > 1) {
+                icon->icon = (u16)(row->icons[1] & 0x3fff);
+                icon->flags = (row->icons[1] & 0xc000) >> 12;
+                icon->x = list->window.left + x + row->level * 16;
+                icon->y = list->window.top + y - list->y + 1;
+                icon->unk08 = 0;
+                icon++;
+                x += list->iconSpacing;
             }
-            tx = xoff + x + entry->x * 16;
-            py = y & 0xff;
-            Text_GetWidth(entry->text, 14);
-            if (entry->y < 0) {
-                int continuation = 0;
-                int len = Strlen(entry->text);
-                char *buf = (char *)Task_PostLocked((void *)(len + 4), 4, 0);
-                char *p;
-                int endx, endy;
+            textX = left + x + row->level * 16;
+            lineY = y & 0xff;
+            Text_GetWidth(row->text, TEXT_HEIGHT);
+            if (row->drawnY < 0) {
+                int goesOn = 0;         /* some letters of the next word fit on the line too */
+                int length = Strlen(row->text);
+                char *text = (char *)Task_PostLocked(length + 4, 4, 0);
+                char *rest;
+                int endX, endY;
 
-                gTextState.unk22 = 1;
-                MI_CpuFill8(buf, 0, len + 4);
-                STD_CopyString(buf, entry->text);
-                endx = tx + Text_GetWidth(buf, 14) + 1;
-                if (endx >= s->x1 - s->x0) {
-                    Text_Measure(&gTextState, buf, tx + 1, py + 1, 14);
-                    Text_GetEndPoint(&gTextState, &endx, &endy);
-                    p = (char *)Text_GetRest(&gTextState);
-                    if (gSave.language == 0) {
-                        *p = 0;
-                        if (p - buf > 3) {
-                            if (p[-2] & 0x80) {
-                                STD_CopyString(p - 2, ellipsis);
-                            } else if (p[-3] & 0x80) {
-                                STD_CopyString(p - 3, ellipsis);
-                                *(u16 *)(p - 1) = 0;
+                gTextState.flags |= TEXT_ONE_LINE;
+                MI_CpuFill8(text, 0, length + 4);
+                STD_CopyString(text, row->text);
+                endX = textX + Text_GetWidth(text, TEXT_HEIGHT) + 1;
+                if (endX >= WINDOW_WIDTH) {
+                    Text_Measure(&gTextState, text, textX + 1, lineY + 1, TEXT_HEIGHT);
+                    Text_GetEndPoint(&gTextState, &endX, &endY);
+                    rest = Text_GetRest(&gTextState);
+                    if (gSave.language == LANGUAGE_JAPANESE) {
+                        /* The ellipsis takes the place of the last letters. */
+                        *rest = 0;
+                        if (rest - text > 3) {
+                            if (rest[-2] & 0x80) {
+                                STD_CopyString(rest - 2, ellipsis);
+                            } else if (rest[-3] & 0x80) {
+                                STD_CopyString(rest - 3, ellipsis);
+                                *(u16 *)(rest - 1) = 0;
                             } else {
-                                STD_CopyString(p - 2, ellipsis);
+                                STD_CopyString(rest - 2, ellipsis);
                             }
                         }
                     } else {
-                        char saved = *p;
-                        *p = 0;
-                        endx += Text_GetWidth(buf, 14);
-                        *p = saved;
-                        if (endx + ew + 1 < s->width * 8) {
-                            continuation = 1;
-                        } else {
-                            *p = 0;
-                            /* p > buf without the casts does not match */
-                            do {
-                                p--;
-                                if (p[-1] & 0x80) p--;
-                                *p = 0;
-                            } while (tx + Text_GetWidth(buf, 14) + 2 + ew >= s->x1 - s->x0 && (int)p > (int)buf);
-                            STD_CopyString(p, ellipsis);
-                            p[3] = 0;
-                        }
-                    }
-                }
-                Ov005_ClearLinesWrapped(s, s->page, py, 16);
-                Ov005_ForgetDrawnRows(s, py, entry->key, 16);
-                Text_DrawWithDropShadow(&gTextState, buf, s->buffers[s->page], tx, py + 1, 14);
-                if (continuation == 1) {
-                    int cx, cy;
-                    char chars[4];
-                    char *q;
-                    int step;
+                        char saved = *rest;
 
-                    Text_GetEndPoint(&gTextState, &cx, &cy);
-                    q = (char *)Text_GetRest(&gTextState);
-                    chars[0] = *q;
-                    *q = 0;
-                    cx += Text_GetWidth(buf, 14) + 1;
-                    *q = chars[0];
-                    tx = cx;
-                    while (tx < s->x1 - s->x0) {
-                        chars[0] = *q;
-                        step = (chars[0] & 0x80) ? 2 : 1;
-                        if (step != 2) {
-                            chars[1] = 0;
+                        *rest = 0;
+                        endX += Text_GetWidth(text, TEXT_HEIGHT);
+                        *rest = saved;
+                        if (endX + ellipsisWidth + 1 < list->width * 8) {
+                            goesOn = 1;
                         } else {
-                            chars[1] = q[1];
-                            chars[2] = 0;
+                            *rest = 0;
+                            /* rest > text without the casts does not match. */
+                            do {
+                                rest--;
+                                if (rest[-1] & 0x80) {
+                                    rest--;
+                                }
+                                *rest = 0;
+                            } while (textX + Text_GetWidth(text, TEXT_HEIGHT) + 2 + ellipsisWidth
+                                    >= WINDOW_WIDTH
+                                && (int)rest > (int)text);
+                            STD_CopyString(rest, ellipsis);
+                            rest[3] = 0;
                         }
-                        if (tx + Text_GetWidth(chars, 14) + 1 >= s->x1 - s->x0 - (ew + 1)) break;
-                        Text_DrawWithDropShadow(&gTextState, chars, s->buffers[s->page], tx, py + 1, 14);
-                        Text_GetEndPoint(&gTextState, &cx, &cy);
-                        q += step;
-                        if (*q == 0) break;
-                        tx = cx;
                     }
-                    Text_DrawWithDropShadow(&gTextState, ellipsis, s->buffers[s->page], cx, py + 1, 14);
                 }
-                entry->y = py;
-                Task_InvokeLocked(buf);
+                Ov005_ClearLinesWrapped(list, list->page, lineY, ROW_HEIGHT);
+                Ov005_ForgetDrawnRows(list, lineY, row->id, ROW_HEIGHT);
+                Text_DrawWithDropShadow(&gTextState, text, list->tiles[list->page], textX, lineY + 1,
+                    TEXT_HEIGHT);
+                if (goesOn == 1) {
+                    /* Letter by letter, as long as there is room for the ellipsis. */
+                    int nextX, nextY;
+                    char letter[4];
+                    char *next;
+                    int bytes;
+
+                    Text_GetEndPoint(&gTextState, &nextX, &nextY);
+                    next = Text_GetRest(&gTextState);
+                    letter[0] = *next;
+                    *next = 0;
+                    nextX += Text_GetWidth(text, TEXT_HEIGHT) + 1;
+                    *next = letter[0];
+                    textX = nextX;
+                    while (textX < WINDOW_WIDTH) {
+                        letter[0] = *next;
+                        bytes = (letter[0] & 0x80) ? 2 : 1;
+                        if (bytes != 2) {
+                            letter[1] = 0;
+                        } else {
+                            letter[1] = next[1];
+                            letter[2] = 0;
+                        }
+                        if (textX + Text_GetWidth(letter, TEXT_HEIGHT) + 1
+                            >= WINDOW_WIDTH - (ellipsisWidth + 1)) {
+                            break;
+                        }
+                        Text_DrawWithDropShadow(&gTextState, letter, list->tiles[list->page], textX,
+                            lineY + 1, TEXT_HEIGHT);
+                        Text_GetEndPoint(&gTextState, &nextX, &nextY);
+                        next += bytes;
+                        if (*next == 0) {
+                            break;
+                        }
+                        textX = nextX;
+                    }
+                    Text_DrawWithDropShadow(&gTextState, ellipsis, list->tiles[list->page], nextX,
+                        lineY + 1, TEXT_HEIGHT);
+                }
+                row->drawnY = lineY;
+                Task_InvokeLocked(text);
             }
-            rect->key = entry->key;
-            rect->x0 = s->x0;
-            rect->y0 = s->y0 + y - s->scroll;
-            rect->x1 = s->x1;
-            rect->y1 = rect->y0 + 16;
-            if (rect->y0 >= s->y0 && rect->y1 < s->y1) {
-                *keys = entry->key;
-                keys++;
+            area->id = row->id;
+            area->area.left = list->window.left;
+            area->area.top = list->window.top + y - list->y;
+            area->area.right = list->window.right;
+            area->area.bottom = area->area.top + ROW_HEIGHT;
+            /* rowIds only has the rows that can be seen completely. */
+            if (area->area.top >= list->window.top && area->area.bottom < list->window.bottom) {
+                *rowId = row->id;
+                rowId++;
             }
-            if (rect->x0 < s->x0) rect->x0 = s->x0;
-            if (rect->y0 < s->y0) rect->y0 = s->y0;
-            if (rect->x1 > s->x1) rect->x1 = s->x1;
-            if (rect->y1 > s->y1) rect->y1 = s->y1;
-            n++;
-            rect++;
+            if (area->area.left < list->window.left) {
+                area->area.left = list->window.left;
+            }
+            if (area->area.top < list->window.top) {
+                area->area.top = list->window.top;
+            }
+            if (area->area.right > list->window.right) {
+                area->area.right = list->window.right;
+            }
+            if (area->area.bottom > list->window.bottom) {
+                area->area.bottom = list->window.bottom;
+            }
+            count++;
+            area++;
         }
     }
 
-    if (y < s->scroll + (s->y1 - s->y0)) {
-        int left = s->scroll + (s->y1 - s->y0) - y;
-        Ov005_ClearLinesWrapped(s, s->page, y, left + 1);
-        Ov005_ForgetDrawnRows(s, y & 0xff, 0, left + 1);
+    if (y < list->y + WINDOW_HEIGHT) {
+        int below = list->y + WINDOW_HEIGHT - y;
+
+        Ov005_ClearLinesWrapped(list, list->page, y, below + 1);
+        Ov005_ForgetDrawnRows(list, y & 0xff, 0, below + 1);
     }
-    if (s->dirty == 1) {
-        int delta = s->page == 0 ? -1 : 1;
-        switch (s->background) {
+    if (list->twoPages == 1) {
+        int step = list->page == 0 ? -1 : 1;
+
+        switch (list->background) {
         case 0: {
             BgControl control = getSubBg0Control();
-            setSubBg0Control((ScreenSize)control.screenSize, (ColorMode)control.colorMode, (ScreenBase)control.screenBase,
-                             (CharBase)(control.charBase + delta), (ExtPalette)control.extPalette);
+
+            setSubBg0Control((ScreenSize)control.screenSize, (ColorMode)control.colorMode,
+                (ScreenBase)control.screenBase, (CharBase)(control.charBase + step),
+                (ExtPalette)control.extPalette);
             break;
         }
         case 1: {
             BgControl control = getSubBg1Control();
-            setSubBg1Control((ScreenSize)control.screenSize, (ColorMode)control.colorMode, (ScreenBase)control.screenBase,
-                             (CharBase)(control.charBase + delta), (ExtPalette)control.extPalette);
+
+            setSubBg1Control((ScreenSize)control.screenSize, (ColorMode)control.colorMode,
+                (ScreenBase)control.screenBase, (CharBase)(control.charBase + step),
+                (ExtPalette)control.extPalette);
             break;
         }
         case 2: {
             BgControl control = getSubBg2Control();
-            setSubBg2Control((ScreenSize)control.screenSize, (ColorMode)control.colorMode, (ScreenBase)control.screenBase,
-                             (CharBase)(control.charBase + delta));
+
+            setSubBg2Control((ScreenSize)control.screenSize, (ColorMode)control.colorMode,
+                (ScreenBase)control.screenBase, (CharBase)(control.charBase + step));
             break;
         }
         case 3: {
             BgControl control = getSubBg3Control();
-            setSubBg3Control((ScreenSize)control.screenSize, (ColorMode)control.colorMode, (ScreenBase)control.screenBase,
-                             (CharBase)(control.charBase + delta));
+
+            setSubBg3Control((ScreenSize)control.screenSize, (ColorMode)control.colorMode,
+                (ScreenBase)control.screenBase, (CharBase)(control.charBase + step));
             break;
         }
         }
-        s->page ^= 1;
+        list->page ^= 1;
     }
 }

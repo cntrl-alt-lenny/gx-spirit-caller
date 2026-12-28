@@ -1,7 +1,7 @@
 #include "../game/ov002_effect_steps.h"
 
 extern int Ov002_RemoveSlotsFromPlay(Ov002Effect *effect, int mask, int flags);
-extern void func_ov002_021d7b98(int self, int arg1);
+extern void Ov002_QueueRemoveHandCardAndCheckPenalty(int self, int arg1);
 
 int Ov002_StartCardOfSanctity(Ov002Effect *effect) {
     if (effect->event == EVENT_USE_SPELL_TRAP_TABLE) {
@@ -16,7 +16,7 @@ int Ov002_StartCardOfSanctity(Ov002Effect *effect) {
     }
     case 1:
         if (DUEL.players[effect->player & 1].handCount != 0) {
-            func_ov002_021d7b98(effect->player, 0);
+            Ov002_QueueRemoveHandCardAndCheckPenalty(effect->player, 0);
             return 0;
         }
         EFFECTS.startState++;

@@ -12,6 +12,7 @@
 #ifndef GAME_OV004_CORE_H_
 #define GAME_OV004_CORE_H_
 
+#include "game/card_files.h"
 #include "friend.h"
 #include "ov000_curve.h"
 #include "scene2d.h"
@@ -198,7 +199,7 @@ enum { STATUS_NONE, STATUS_SEARCHING, STATUS_SELECT, STATUS_WAITING, STATUS_ASKE
  * call; some screens use a word for something of their own. */
 typedef struct {
     int frame;
-    int cardData[15];               /* 0x0004: for CardData_SetWork */
+    CardFiles cardData;               /* 0x0004: for CardData_SetWork */
     int isWifi;                     /* 0x0040 */
     int isOldGame;                  /* the other console has "Nightmare Troubadour" */
     int nextScreen;                 /* 0x0048 */
@@ -372,8 +373,8 @@ typedef struct {
     ListRow row;                    /* 0x50: what the console says about itself */
 } FoundConsole;
 extern void Wireless_ClearReceived(void);                /* forgets what has been received */
-extern int Wireless_Receive(int channel, void *out);        /* receives; 0: nothing there */
-extern int Wireless_Send(int channel, void *data, int size);  /* sends */
+extern int Wireless_Receive(int channel, u16 *out);        /* receives; 0: nothing there */
+extern int Wireless_Send(int channel, void *buffer, int size);  /* sends */
 extern int Wireless_IsConnected(void);                 /* is there a connection? */
 extern int Wireless_IsParent(void);                 /* is this the console that others joined? */
 extern int Wireless_GetLinkLevel(void);                 /* the strength of the signal */
@@ -429,6 +430,8 @@ typedef struct {
     char unkCC[0x3c];
 } Deck;                                         /* 0x108 bytes */
 extern Deck gDuelDecks[PLAYERS];
+struct NamedDeck;
+/* The deck in a link packet starts two bytes in, without word alignment. */
 extern void Duel_SetDeck(int player, const void *source);   /* a deck for the duel */
 extern void Duel_GetDeck(int player, void *destination);
 extern int Recipe_Load(int group, int index, char *recipe);   /* a recipe for a packet */
@@ -456,12 +459,13 @@ extern int Save_HasError(void);                 /* not 0: that did not work */
 extern int Save_ReadFriends(Friend *friends);      /* loads the friends */
 extern int Save_WriteFriends(Friend *friends);      /* saves them */
 extern int Save_NextLastMetNumber(void);                 /* the next number for Friend.lastMet */
-extern void DWC_CreateExchangeToken(WifiUserRecord *userData, FriendKey *key);
+extern void DWC_CreateExchangeToken(struct DwcUserData *userData, DwcRecord *key);
 extern int DWC_IsEqualFriendData(const void *left, const void *right);
 
 /* Cards */
 extern char *Card_GetName(int id);           /* its name */
 extern int Card_GetDeckLimit(int id);             /* how many a deck may have */
+/* Both console and friend selection use the full return register. */
 extern int Card_GetOwnedCount(int id);             /* how many the player has */
 #define MAX_COPIES 3
 extern void Card_Give(int id, int count); /* gives it to the player */
@@ -472,7 +476,8 @@ extern int Card_GetPasswordPrice(int card);             /* its price */
 #define OLD_GAME_PRICE(card) (Card_GetPasswordPrice(card) * 7 / 10)
 
 /* The page with the text of a card, on two layers. */
-extern int *CardText_GetState(void);                /* is it shown? then the card */
+struct CardTextState;
+extern struct CardTextState *CardText_GetState(void);                /* is it shown? then the card */
 extern void CardText_Init(int background, int foreground);  /* sets it up */
 extern int CardText_IsEnabled(void);                 /* there is a card */
 extern int CardText_IsVisible(void);                 /* is it shown? */
@@ -485,15 +490,16 @@ extern int CardText_Draw(void);                 /* draws */
 
 /* More of the sprites, and other things. */
 extern void Touch_GetStartPoint(int *x, int *y);      /* where the stylus was put down */
-extern char *SpriteList_GetAffine(int engine, int index);  /* the matrix of turned sprites */
+extern Sprite *SpriteList_GetAffine(int engine, int index);  /* the matrix of turned sprites */
 extern int File_Exists(const char *path);     /* is there such a file? */
-extern void Text_LoadFontsTo(int mask, void *dst, int size);   /* loads them to that place */
+extern void Text_LoadFontsTo(int mask, char *dst, int unused);   /* loads them to that place */
 #define FONT_MEMORY_SIZE 0x80000
 extern void Text_LoadFonts(int mask);
-extern void *GraphicsFile_GetPalette(void *file);         /* the colours in a background file */
+struct GraphicsFile;
+extern unsigned short *GraphicsFile_GetPalette(struct GraphicsFile *file);         /* the colours in a background file */
 /* Like SpriteList_AddCell, but the next frame of an animation. */
-extern void *SpriteList_AddAnimation(int engine, CellAnimation *anim, int *position,
-        int affineIndex,
+extern Sprite *SpriteList_AddAnimation(int engine, CellAnimation *anim, int *position,
+        u16 affineIndex,
     int doubleSize, void *matrix, int order, int priority, int pictureOffset, int palette,
     int mode, int mosaic);
 extern void Scene_SetFunction(SceneStep scene);     /* goes to a scene */
@@ -545,7 +551,7 @@ typedef struct { u32 attr01[4]; } CursorFlips;
 #define PORTRAIT(looks) \
     ((((looks) & LOOKS_FACE) >> LOOKS_FACE_SHIFT) - 1) * 10 + ((looks) & LOOKS_HAIR)
 
-/* BackgroundLoad.layer; as a bit field it changes the order of instructions much further on. */
+/* GraphicsLoadRequest.layer; as a bit field it changes the order of instructions much further on. */
 #define LAYER_WORD(load) ((u16 *)&(load))[10]
 
 /* Shows or hides layers. */

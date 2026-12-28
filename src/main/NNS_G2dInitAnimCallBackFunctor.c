@@ -1,13 +1,8 @@
-typedef struct {
-    int            f_0;
-    int            f_4;
-    int            f_8;
-    unsigned short h_c;
-} state_3i1h_t;
+#include "game/scene2d.h"
 
-void NNS_G2dInitAnimCallBackFunctor(state_3i1h_t *p) {
-    p->f_0 = 0;
-    p->f_4 = 0;
-    p->f_8 = 0;
-    p->h_c = 0;
+void NNS_G2dInitAnimCallBackFunctor(G2dAnimCallback *callback) {
+    callback->type = 0;
+    callback->arg = 0;
+    callback->func = 0;
+    callback->frame = 0;
 }

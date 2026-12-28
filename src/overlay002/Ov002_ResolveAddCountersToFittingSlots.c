@@ -1,7 +1,7 @@
 #include "game/ov002_chain.h"
 
 extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern void func_ov002_021d91e0(int a, int b, int c);
+extern void Ov002_QueueChangeCappedCounters(int a, int b, int c);
 
 int Ov002_ResolveAddCountersToFittingSlots(Ov002Effect *effect) {
     int k;
@@ -11,7 +11,7 @@ int Ov002_ResolveAddCountersToFittingSlots(Ov002Effect *effect) {
         k = gOv002_Duel.turnPlayer ^ i;
         for (j = 0; j <= 10; j++) {
             if (Ov002_EffectStillFitsSlot(effect, k, j) != 0) {
-                func_ov002_021d91e0(k, j, 1);
+                Ov002_QueueChangeCappedCounters(k, j, 1);
             }
         }
     }

@@ -4,11 +4,10 @@
 #define GAME_FRIEND_H_
 
 #include "types.h"
-
-typedef struct FriendKey { int a, b, c; } FriendKey;  /* the record of the Wi-Fi library */
+#include "dwc_record.h"
 
 typedef struct Friend {
-    FriendKey key;
+    DwcRecord key;                  /* the friend as the Wi-Fi library keeps it */
     u32 lastMet;                    /* from Save_NextLastMetNumber: higher for who was met later */
     u8 nameLanguage;                /* 0x10 */
     char name[0x15];                /* the code, until the name is known */

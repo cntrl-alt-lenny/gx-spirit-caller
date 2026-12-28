@@ -1,49 +1,30 @@
+#include "game/ov002_effect.h"
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct {
-    u16 f0;
-    u16 bit0 : 1;
-    u16 pad2 : 15;
-    u16 pad4 : 2;
-    u16 flag2 : 1;
-    u16 pad4b : 13;
-    u16 pad6 : 8;
-    u16 kind : 8;
-} Obj;
-
-typedef struct {
-    u32 lo : 13;
-    u32 b : 1;
-    u32 mid : 8;
-    u32 a : 8;
-    u32 hi : 2;
-} Slot;
-
-extern char gOv002_Duel[];
-extern int Ov002_GetTargetCopy(Obj *effect, int index);
+#include "game/ov002_duel.h"
+extern int Ov002_GetTargetCopy(Ov002Effect *effect, int index);
 extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_QueueGraveToOtherHandOrExtra(Obj *self, u32 player, u32 *card);
+extern int Ov002_QueueGraveToOtherHandOrExtra(Ov002Effect *self, u32 player, Ov002CardWord *card);
 extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
 
-int Ov002_ResolveGraverobber(Obj *self) {
+int Ov002_ResolveGraverobber(Ov002Effect *self) {
     int idx;
-    u32 *tab;
-    Slot *sp;
-    u32 hi;
-    u32 lo;
+    Ov002CardWord *tab;
+    Ov002CardWord *sp;
 
-    if (self->flag2) {
+    if (self->effectNegated) {
         return 0;
     }
-    if (self->kind == 1) {
-        idx = Ov002_FindInGrave(1 - self->bit0, Ov002_GetTargetCopy(self, 0));
+    if (self->unk7 == 1) {
+        idx = Ov002_FindInGrave(1 - self->player, Ov002_GetTargetCopy(self, 0));
         if (idx >= 0) {
-            tab = (u32 *)(gOv002_Duel + ((1 - self->bit0) & 1) * 0x868 + 0x418);
-            Ov002_QueueGraveToOtherHandOrExtra(self, 1 - self->bit0, &tab[idx]);
-            sp = (Slot *)&tab[idx];
-            Ov002_AddPlayerEffect(self->bit0, self->f0, 1,
-                                (u16)(sp->b + (sp->a << 1)));
+            tab = gOv002_Duel.players[(1 - self->player) & 1].grave;
+            Ov002_QueueGraveToOtherHandOrExtra(self, 1 - self->player, &tab[idx]);
+            sp = &tab[idx];
+            Ov002_AddPlayerEffect(self->player, self->id, 1,
+                                (u16)(sp->player + (sp->index << 1)));
         }
     }
     return 0;

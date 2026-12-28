@@ -1,7 +1,7 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int func_ov002_021b9d20(int arg0, int arg1);
-extern void func_ov002_021d90f0(int a, int b, int c);
+extern int Ov002_GetSlotSpellCounterCount(int arg0, int arg1);
+extern void Ov002_QueueChangeCappedCounters(int a, int b, int c);
 extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 
 /* Move one counter from this card to the target. targets[2] is the answer that
@@ -17,9 +17,9 @@ int Ov002_ResolvePitchBlackPowerStone(Ov002Effect *effect) {
         player = target & 0xff;
         slot = ((u16)target >> 8) & 0xff;
         if (Ov002_EffectStillFitsSlot(effect, player, slot) != 0) {
-            if (func_ov002_021b9d20(effect->player, effect->slot) != 0) {
-                func_ov002_021d90f0(effect->player, effect->slot, -1);
-                func_ov002_021d90f0(player, slot, 1);
+            if (Ov002_GetSlotSpellCounterCount(effect->player, effect->slot) != 0) {
+                Ov002_QueueChangeCappedCounters(effect->player, effect->slot, -1);
+                Ov002_QueueChangeCappedCounters(player, slot, 1);
             }
         }
     }

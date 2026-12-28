@@ -3,21 +3,13 @@
  * missing or too small, the last slot when none is free. */
 #include <nitro/wcm.h>
 
-typedef struct Entry Entry;
-struct Entry {
-    unsigned char used;
-    unsigned char _pad_01[3];
-    unsigned int index;
-    Entry *prev;
-    Entry *next;
-    unsigned char _pad_10[0xd0 - 0x10];
-};
+#include "../game/library_objects.h"
 
 typedef struct {
     unsigned int count;
-    Entry *first;
-    Entry *last;
-    Entry slots[1];
+    WcmApEntry *first;
+    WcmApEntry *last;
+    WcmApEntry slots[1];
 } Head;
 
 typedef struct {
@@ -26,12 +18,12 @@ typedef struct {
     unsigned int size;
 } Block;
 
-Entry *WcmAllocApList(void) {
+WcmApEntry *WcmAllocApList(void) {
     Block *b = WCMi_GetSystemWork();
     Head *h = b->head;
     unsigned int n;
     int i;
-    Entry *e;
+    WcmApEntry *e;
 
     e = 0;
     if (h == 0) {
@@ -48,7 +40,7 @@ Entry *WcmAllocApList(void) {
         return 0;
     }
     for (i = 0; i < n; i++) {
-        e = (Entry *)((char *)h + 0xc + i * sizeof(Entry));
+        e = (WcmApEntry *)((char *)h + 0xc + i * sizeof(WcmApEntry));
         if (e->used == 0) {
             break;
         }

@@ -11,7 +11,8 @@ extern SoundLoadRequest *Sound_LoadData(int soundNo, int flags);   /* loads the 
 extern SoundLoadRequest *Sound_LoadSoundData(int soundNo, int flags, int player);
 struct SoundArcBlock;                       /* game/sound.h: a head of 0x20 bytes, then the data */
 extern struct SoundArcBlock *Sound_FindArchiveBlock(int id);
-extern int Sound_CreateStream(void *owner, int stream, int id, int arg);
+struct SoundStreamPlayer;
+extern int Sound_CreateStream(struct SoundStreamPlayer **owner, int stream, int id, int arg);
 
 /* gSound.flags read anew at each test. */
 #define STATE_FLAGS (*(volatile unsigned short *)&gSound.flags)
@@ -132,7 +133,7 @@ SoundEntry *Sound_PreparePlaybackEntry(int id, int slot, int fadeFrames, int opt
         entry->number = number;
         entry->handle = 0;
         for (;;) {
-            if (Sound_CreateStream(&entry->handle,stream,soundId,0)) break;
+            if (Sound_CreateStream(&entry->stream,stream,soundId,0)) break;
             if (!(entry->id & SOUND_ID_EFFECT) || !Sound_StopEffectsAtOrBelowPriority(soundId,entry)) {
                 Sound_StopLinkedEntries(entry,0);
                 return 0;

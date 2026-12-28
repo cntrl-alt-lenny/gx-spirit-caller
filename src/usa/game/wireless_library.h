@@ -107,133 +107,7 @@ enum {
 #define WM_EVENT_BUFFER_SIZE 0x100
 #define WM_COMMAND_BUFFER_FREE 0x8000 /* in the first halfword of a command buffer */
 
-typedef union WmEvent WmEvent;
-typedef void (*WmCallback)(WmEvent *event);
-
-/* WM_EVENT_PORT. gWmPortEvent_Mac and gWmPortEvent_Ssid are `mac` and `ssid` of one that WmReceiveFifo
- * builds itself. */
-typedef struct {
-    unsigned short command;
-    unsigned short error;
-    unsigned short state;       /* 0x04 */
-    unsigned short port;        /* 0x06 */
-    void *buffer;               /* 0x08: what was received, in the library's buffer */
-    void *data;                 /* 0x0c: the part for this port */
-    unsigned short length;      /* 0x10 */
-    unsigned short aid;         /* 0x12: whom it is about */
-    unsigned char mac[6];       /* 0x14 */
-    unsigned short sequence;    /* 0x1a: 0xffff when nothing was received */
-    int arg;                    /* 0x1c: from WM_SetPortCallback */
-    unsigned short ownAid;      /* 0x20 */
-    unsigned short connectedAids; /* 0x22 */
-    unsigned char ssid[0x18];   /* 0x24 (guess) */
-    unsigned short unk3c;       /* 0x3c: unk12 of the parent event, unk0c of the connect event */
-    unsigned short unk3e;
-    unsigned short unk40;       /* 0x40: own aid 0: the first of the event's two last numbers */
-    unsigned short unk42;       /* 0x42: the other one */
-} WmPortEvent;                  /* 0x44 bytes, cleared in WM_SetPortCallback */
-
-/* WM_COMMAND_START_PARENT: also when children come and go. */
-typedef struct {
-    unsigned short command;
-    unsigned short error;
-    unsigned short unk04[2];
-    unsigned short state;       /* 0x08 */
-    unsigned char mac[6];       /* 0x0a */
-    unsigned short aid;         /* 0x10 */
-    unsigned short unk12;
-    unsigned char ssid[0x18];   /* 0x14 (guess) */
-    unsigned short unk2c;
-    unsigned short unk2e;
-} WmParentEvent;
-
-/* WM_COMMAND_START_CONNECT: also when the connection ends. */
-typedef struct {
-    unsigned short command;
-    unsigned short error;
-    unsigned short unk04[2];
-    unsigned short state;       /* 0x08 */
-    unsigned short aid;         /* 0x0a: this console's */
-    unsigned short unk0c;
-    unsigned short statusCode;  /* 0x0e: after WM_ERRCODE_FAILED: the access point's reason */
-    unsigned char mac[6];       /* 0x10 */
-    unsigned short unk16;
-    unsigned short unk18;
-} WmConnectEvent;
-
-/* WM_COMMAND_START_MP: also for every exchange of packets. WM_StartDCF's callback gets the same
- * layout, with a frame in `received`. */
-typedef struct {
-    unsigned short command;
-    unsigned short error;
-    unsigned short state;       /* 0x04 */
-    unsigned short unk06;
-    void *received;             /* 0x08: parent: a WmReceivedData */
-} WmPacketEvent;
-
-/* WM_COMMAND_DISCONNECT. */
-typedef struct {
-    unsigned short command;
-    unsigned short error;
-    unsigned short unk04[3];
-    unsigned short aids;        /* 0x0a: disconnected */
-} WmDisconnectEvent;
-
-/* WM_COMMAND_SET_MP_DATA, and WM_EVENT_DATA_SENT. */
-typedef struct {
-    unsigned short command;
-    unsigned short error;
-    unsigned short unk04[3];
-    unsigned short port;        /* 0x0a */
-    unsigned short unk0c[7];
-    unsigned short sequence;    /* 0x1a */
-    WmCallback callback;        /* 0x1c: both from WM_SetMPDataToPortEx */
-    void *arg;                  /* 0x20 */
-} WmSentEvent;
-
-/* WM_COMMAND_START_SCAN. */
-typedef struct {
-    unsigned short command;
-    unsigned short error;
-    unsigned short unk04[2];
-    unsigned short state;       /* 0x08 */
-    unsigned char mac[6];       /* 0x0a: the parent found */
-    unsigned short unk10[3];
-    unsigned char unk16[0x20];
-    unsigned short infoSize;    /* 0x36 */
-    struct {
-        unsigned int words[32];
-    } info;                     /* 0x38: the parent's game information */
-} WmScanEvent;                  /* 0xb8 bytes */
-
-/* WM_COMMAND_START_SCAN_EX. */
-typedef struct {
-    unsigned short command;
-    unsigned short error;
-    unsigned short unk04[2];
-    unsigned short state;       /* 0x08 */
-    unsigned short channelList; /* 0x0a: bit n - 1: channel n was scanned */
-    unsigned short unk0c;
-    unsigned short count;       /* 0x0e: of the networks found */
-    char *bssDescs[16];         /* 0x10 */
-    unsigned short scanValues[16]; /* 0x50: WcmApEntry.scanValue */
-} WmScanExEvent;                /* 0x70 bytes */
-
-union WmEvent {
-    struct {
-        unsigned short command;
-        unsigned short error;
-        unsigned short state;   /* 0x04: of the indications too */
-    } head;
-    WmPortEvent port;
-    WmParentEvent parent;
-    WmConnectEvent connect;
-    WmPacketEvent packet;
-    WmDisconnectEvent disconnect;
-    WmSentEvent sent;
-    WmScanEvent scan;
-    WmScanExEvent scanEx;
-};
+#include "game/wm_records.h"
 
 /* Written by the other processor. */
 typedef struct {
@@ -285,34 +159,6 @@ typedef struct {
     unsigned short aid;         /* 0x150: this console's */
 } WmWork;                       /* 0x154 bytes; the next area starts at 0x200 */
 
-/* What a parent is told to be: WM_SetParentParameter. */
-typedef struct {
-    void *beaconInfo;           /* 0x00 */
-    unsigned short beaconInfoSize; /* 0x04 */
-    unsigned short pad06;
-    unsigned int gameGroup;     /* 0x08 */
-    unsigned short groupId;     /* 0x0c: the temporary one; WM_GetNextTgid gives a new one */
-    unsigned short openToChildren; /* 0x0e: bit 0 of the game information's flags */
-    unsigned short maxChildren; /* 0x10 */
-    unsigned short unk12;       /* 0x12: bit 1 */
-    unsigned short sharesKeys;  /* 0x14: bit 2; both packets grow by it */
-    unsigned short unk16;       /* 0x16: bit 3; 1 for download play */
-    unsigned short beaconInterval; /* 0x18 */
-    unsigned short unk1a[12];
-    unsigned short channel;     /* 0x32 */
-    unsigned short parentPacketSize; /* 0x34 */
-    unsigned short childPacketSize; /* 0x36 */
-    unsigned short unk38[4];
-} WmParentParameter;            /* 0x40 bytes */
-
-/* WM_StartScan. */
-typedef struct {
-    void *foundParent;          /* 0x0: 0xc0 bytes for the parent found */
-    unsigned short channel;     /* 0x4 */
-    unsigned short time;        /* 0x6 */
-    unsigned char mac[6];       /* 0x8: all 0xff for any parent */
-} WmScanParameter;
-
 /* WmMpOptions.flags: which members count. The rest of WM_StartMPEx's 0x1e03 is not known. */
 enum {
     WM_MP_FREQUENCY = 1,        /* (guess) which of the first two bits is which */
@@ -351,43 +197,7 @@ typedef struct {
     unsigned char entries[1];   /* 0xa: WmReceivedEntry */
 } WmReceivedData;
 
-/* Data sharing: every console gives a few bytes, the parent joins them to a set and sends it to
- * all. Four sets take turns. */
-#define WM_SHARED_SET_COUNT 4
-#define WM_NEXT_SHARED_SET(index) (((index) + 1) & (WM_SHARED_SET_COUNT - 1))
-#define WM_NO_SEQUENCE 0xffff
-
-/* WmDataSharing.status. */
-enum {
-    WM_SHARING_ENDED = 0,
-    WM_SHARING_RUNNING = 1,
-    WM_SHARING_SEND_AGAIN = 4,  /* the library's queue was full */
-    WM_SHARING_FAILED = 5
-};
-
-typedef struct {
-    unsigned short aids;        /* 0x0: whose data is missing; once it is sent: who shares */
-    unsigned short receivedAids; /* 0x2 */
-    unsigned char data[0x1fc];  /* 0x4: `stride` bytes for each console that shares */
-} WmSharedSet;                  /* 0x200 bytes */
-
-typedef struct WmDataSharing {
-    WmSharedSet sets[WM_SHARED_SET_COUNT];
-    unsigned short sequences[WM_SHARED_SET_COUNT]; /* 0x800: number of the packet with each set */
-    unsigned short fillIndex;   /* 0x808: the set that received data goes to */
-    unsigned short sentIndex;   /* 0x80a: parent: the next set to be reported as sent; child: the
-                                 * set whose memory holds what it sends next */
-    unsigned short readIndex;   /* 0x80c: the next set for the caller */
-    unsigned short aids;        /* 0x80e: who shares */
-    unsigned short stride;      /* 0x810: bytes from each console */
-    unsigned short count;       /* 0x812: consoles in aids */
-    unsigned short setSize;     /* 0x814: to send, with the 4 bytes before the data */
-    unsigned short port;        /* 0x816 */
-    unsigned short isDouble;    /* 0x818: two sets are being filled at the same time */
-    unsigned short readSequence; /* 0x81a: of the set the caller got last */
-    unsigned short status;      /* 0x81c: WM_SHARING_... */
-    unsigned short unk81e;
-} WmDataSharing;                /* 0x820 bytes, cleared in WM_StartDataSharing */
+#include "game/wm_sharing.h"
 
 extern WmWork *gWmSystemWork;
 extern unsigned short gWmInitialized;    /* 1 between WM_Init and WM_Finish */
@@ -406,18 +216,18 @@ int WM_Init(int work, int dma);
 int WM_Initialize(void *work, WmCallback callback, int dma);
 int WM_Reset(WmCallback callback);
 int WM_End(WmCallback callback);
-int WM_SetIndCallback(void *callback);
+int WM_SetIndCallback(WmCallback callback);
 int WM_SetPortCallback(int port, WmCallback callback, int arg);
 int WM_SetLifeTime(int callback, int b, int c, int d, unsigned short e);
 int WM_SetParentParameter(WmCallback callback, WmParentParameter *parameter);
 int WMi_StartParentEx(void *callback, int option);
 int WM_SetBeaconIndication(int callback, int enabled);
-int WM_SetGameInfo(int callback, void *info, unsigned int size, int gameGroup,
+int WM_SetGameInfo(WmCallback callback, void *info, unsigned int size, int gameGroup,
     unsigned short groupId, unsigned char flags);
-int WM_StartScan(int callback, WmScanParameter *parameter);
+int WM_StartScan(WmCallback callback, WmScanParameter *parameter);
 struct WcmScanParam;            /* game/library_objects.h */
 int WM_StartScanEx(WmCallback callback, struct WcmScanParam *param);
-int WM_StartConnectEx(int callback, unsigned short *parent, void *ssid, unsigned int unk20,
+int WM_StartConnectEx(WmCallback callback, unsigned short *parent, void *ssid, unsigned int unk20,
     unsigned short unk26);
 int WM_Disconnect(WmCallback callback, unsigned int aid);
 int WM_SetDCFData(WmCallback callback, const void *mac, void *data, unsigned int size);

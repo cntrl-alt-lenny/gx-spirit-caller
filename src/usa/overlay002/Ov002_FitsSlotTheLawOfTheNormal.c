@@ -5,7 +5,7 @@ extern int Ov002_GetSlotLevel(int player, int slot);
 
 struct Ov002Effect;
 int Ov002_FitsSlotTheLawOfTheNormal(struct Ov002Effect *unusedEffect, int player, int idx) {
-    struct Ov002Slot *slot;
+    Ov002CardWord *slot;
     int row;
 
     if (idx >= 5) {
@@ -13,7 +13,7 @@ int Ov002_FitsSlotTheLawOfTheNormal(struct Ov002Effect *unusedEffect, int player
     }
 
     row = (player & 1) * 0x868;
-    slot = (struct Ov002Slot *)(gOv002_Duel + row + 0x30 + idx * 20);
+    slot = (Ov002CardWord *)(gOv002_Duel + row + 0x30 + idx * 20);
     if (slot->id == 0) {
         return 0;
     }

@@ -3,7 +3,7 @@
 #include "game/wifi_session.h"
 
 /* Copies the player's DwcUserData, to be saved. Always returns 0. */
-int Wifi_GetUserRecord(WifiSession *session, void *userData) {
+int Wifi_GetUserRecord(WifiSession *session, DwcUserData *userData) {
     int irq = OS_DisableIrq();
 
     func_02094688(&session->player.userData, userData, sizeof(DwcUserData));

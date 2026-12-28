@@ -8,12 +8,14 @@
 extern int gGxDmaChannel;
 extern int gNNS_G3dGeIsSendingDL;
 extern int gNNS_G3dGeSendDLFast;
-extern void simpleUnlock_(int *p);
-extern void MI_SendGXCommandAsync(int channel, void *src, int size, void *callback, int *flag_ptr);
-extern void MI_SendGXCommandAsyncFast(int channel, void *source, unsigned int size, void *callback,
-        int *flag_ptr);
+#include "../game/irq_callback.h"
 
-void NNS_G3dGeSendDL(void *ptr, unsigned int count) {
+extern void simpleUnlock_(void *arg);
+extern void MI_SendGXCommandAsync(int channel, void *src, int size, IrqCallback callback, void *arg);
+extern void MI_SendGXCommandAsyncFast(int channel, void *source, unsigned int size, IrqCallback callback,
+    void *arg);
+
+void NNS_G3dGeSendDL(unsigned char *ptr, unsigned int count) {
     if (count < 0x100 || gGxDmaChannel == -1) {
         NNS_G3dGeBufferOP_N(*(int *)ptr, (char *)ptr + 4, count / 4 - 1);
         return;
@@ -21,8 +23,8 @@ void NNS_G3dGeSendDL(void *ptr, unsigned int count) {
     NNS_G3dGeFlushBuffer();
     gNNS_G3dGeIsSendingDL = 1;
     if (gNNS_G3dGeSendDLFast != 0) {
-        MI_SendGXCommandAsyncFast(gGxDmaChannel, ptr, count, (void *)simpleUnlock_, &gNNS_G3dGeIsSendingDL);
+        MI_SendGXCommandAsyncFast(gGxDmaChannel, ptr, count, simpleUnlock_, &gNNS_G3dGeIsSendingDL);
     } else {
-        MI_SendGXCommandAsync(gGxDmaChannel, ptr, count, (void *)simpleUnlock_, &gNNS_G3dGeIsSendingDL);
+        MI_SendGXCommandAsync(gGxDmaChannel, ptr, count, simpleUnlock_, &gNNS_G3dGeIsSendingDL);
     }
 }

@@ -1,4 +1,4 @@
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 extern void Snd_LockMutex(void);
 extern void Snd_UnlockMutex(void);

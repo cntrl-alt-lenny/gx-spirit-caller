@@ -10,7 +10,7 @@ extern char gOv002_AttributeIconsPath1[], gOv002_AttributeChoicesPath[];
 /* Draw the attribute icons, 2 x 2 tiles each. Bit n + 1 of the upper half of bits enables
  * choice n; a disabled one uses the second set of tiles. */
 void Ov002_DrawAttributeChoices(Ov002Dialog *self) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     int row = self->row;
     u16 *map;
     int tile;

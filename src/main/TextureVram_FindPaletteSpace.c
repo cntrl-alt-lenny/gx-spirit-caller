@@ -1,3 +1,5 @@
+#include "game/model_palette.h"
+
 typedef struct Node {
     struct Node *next;
     struct Node *prev;
@@ -9,11 +11,6 @@ typedef struct Node {
     unsigned int addr : 20;
     unsigned int size;
 } Node;
-
-typedef struct {
-    int f0;
-    unsigned int size;
-} Query;
 
 typedef struct {
     char pad[0x910];
@@ -28,7 +25,7 @@ typedef struct {
 extern Heads data_0218dbc8;
 extern Globals gTextureVram;
 
-unsigned int TextureVram_FindPaletteSpace(Query *q) {
+unsigned int TextureVram_FindPaletteSpace(ModelPalette *q) {
     Globals *g;
     Node *node;
     Node *next;

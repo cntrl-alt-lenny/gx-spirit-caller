@@ -1,3 +1,5 @@
+struct Ov002Animation;
+#include "../game/background_load.h"
 #include "game/ov002_banner.h"
 #include "game/ov002_screen.h"
 #include <nitro/g2.h>
@@ -6,36 +8,22 @@
 
 typedef unsigned int u32;
 typedef unsigned short u16;
-/* BackgroundLoad of game/scene2d.h with plain words for the bitfields, which the bytes need. */
-typedef struct {
-    void *file;
-    char *spriteData;
-    int map, tileOffset;
-    short paletteOffset;
-    u16 spriteCount;
-    u16 flags;                      /* bits 0 to 3 layer, bit 4 extended palette */
-    u16 unk16;
-    u32 placement;                  /* bits 14 to 16: extended palette slot */
-    u32 width : 8, height : 8;
-    char pad[8];
-} Request;
 extern int Duel_IsShadowDuel(void);
-extern void *File_Load(void *path, int alignment, int group);
-extern int GraphicsLoad_Init(Request *load);
-extern int GraphicsLoad_Run(Request *load);
+extern void *File_Load(const char *path, int alignment, int group);
 extern void Task_Invoke(void *block);
 extern int Vram_ResetBgBanks(void);
 extern int Vram_ResetObjBanks(void);
-extern void G2x_SetPlaneBrightness(u16 *, int, int);
-extern int Ov002_StartDuelEffect(void *effects, int mode, int);
+extern void G2x_SetPlaneBrightness(volatile u16 *, int, int);
+extern int Ov002_StartDuelEffect(struct Ov002Animation *effects, int mode, int argument);
 extern char gOv002_ShadowOpeningBg2Path[], gOv002_ShadowDuelOpeningBg3Path[];
 extern char gOv002_DuelStartBannerPath1[], gOv002_OpeningBg3Path[];
-extern char gOv002_DuelEffects[];
+extern struct Ov002Animation gOv002_DuelEffects;
 
 /* Sets up both screens with the two backgrounds of the duel's opening, then starts the start
- * effect. A shadow duel has its own pictures. */
+ * effect. A shadow duel has its own pictures. The bytes need the flags and the placement of a load
+ * request written as whole words, not by their bitfields. */
 void Ov002_StartOpeningBanner(void) {
-    Request mainLoad, subLoad;
+    GraphicsLoadRequest mainLoad, subLoad;
 
     void *firstFile, *secondFile;
     u32 flags, placement;
@@ -108,5 +96,5 @@ void Ov002_StartOpeningBanner(void) {
     GraphicsLoad_Run(&subLoad);
     Task_Invoke(firstFile);
     Task_Invoke(secondFile);
-    Ov002_StartDuelEffect(gOv002_DuelEffects, DUEL_EFFECT_START_DELAY, 0);
+    Ov002_StartDuelEffect(&gOv002_DuelEffects, DUEL_EFFECT_START_DELAY, 0);
 }

@@ -153,7 +153,7 @@ src/overlay011/ov011_draw_people.c:
     complete
     .text start:0x021d12c0 end:0x021d18b0
 
-libs/nitro/func_ov011_021d18b0.legacy.c:
+libs/nitro/Ov011_RunVBlankStub.legacy.c:
     complete
     .text start:0x021d18b0 end:0x021d18b4
 

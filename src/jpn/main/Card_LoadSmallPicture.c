@@ -1,13 +1,11 @@
-/* An open file: FS_InitFile clears it, and lo, hi and cur are its first,
- * last and current position on the card. */
 #include "../game/memory.h"
 #include <nitro/fs.h>
 #include <nitro/os_cache.h>
 
-/* FsFile of game/file_system.h, which cannot be included here. */
-typedef struct FsFile { int state[8]; char pad20[4]; int lo, hi, cur; char pad30[0x18]; } File;
+#include "game/fs_file.h"
+typedef FsFile File;
 extern unsigned short Card_GetIndex(int id);
-extern int File_Read(File *file, void *dst, int length);
+extern int File_Read(struct FsFile *file, void *dst, int length);
 extern char gCardSmallPicturesPath[]; /* "card/CARD_5bg26.bin" */
 extern unsigned char gSave_CardMarks[];
 

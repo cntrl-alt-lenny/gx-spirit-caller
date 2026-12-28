@@ -1,9 +1,9 @@
 #include "../game/ov002_buttons.h"
 #include <nitro/gx_load.h>
 
-extern void *File_Load(void *path, int alignment, int group);
+extern void *File_Load(const char *path, int alignment, int group);
 struct GraphicsFile;
-extern void *GraphicsFile_GetSpriteTiles(struct GraphicsFile *file);
+extern char *GraphicsFile_GetSpriteTiles(struct GraphicsFile *file);
 extern void Task_Invoke(void *block);
 extern char gOv002_DuelInfo[];
 extern char gOv002_PlayerPhaseBarPath[];

@@ -2,9 +2,9 @@
 
 extern void Recipe_DoNothing(void);
 extern void Recipe_SetAvailable(int group, int index, int available);
-extern int Save_WriteRecipe(int slot, NamedDeck *recipe);
+extern int Save_WriteRecipe(int slot, const NamedDeck *recipe);
 
-int Recipe_Save(int group, int slot, NamedDeck *recipe) {
+int Recipe_Save(int group, int slot, const NamedDeck *recipe) {
     Recipe_DoNothing();
     switch (group) {
     case 0:

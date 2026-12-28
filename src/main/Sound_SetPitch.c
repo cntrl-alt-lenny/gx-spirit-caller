@@ -1,7 +1,7 @@
 #include "game/sound_state.h"
 
-extern int Sound_StartLinearRamp(void *obj, int target, unsigned short frames);
-extern void NNS_SndPlayerSetTrackPitch(void **handle, unsigned int trackMask, int pitch);
+extern int Sound_StartLinearRamp(SoundRamp *obj, int target, int frames);
+extern void NNS_SndPlayerSetTrackPitch(SndHandle *handle, unsigned int trackMask, int pitch);
 
 int Sound_SetPitch(int id, int target, unsigned short frames, int relative) {
     SoundEntry *entry = Sound_FindEntry(id);
@@ -20,7 +20,7 @@ int Sound_SetPitch(int id, int target, unsigned short frames, int relative) {
     } else {
         entry->pitch = target;
         if (!(entry->state & (SOUND_WAITING | SOUND_STARTING))) {
-            NNS_SndPlayerSetTrackPitch(&entry->handle, 0xffff, target);
+            NNS_SndPlayerSetTrackPitch(&entry->sequence, 0xffff, target);
         }
     }
     return 1;

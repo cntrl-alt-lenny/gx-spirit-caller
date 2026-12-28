@@ -5,7 +5,7 @@ extern char gOv004_PathCommSita_3[];
 
 void Ov004_OpenFriendMenu(void) {
     u16 palette[16];
-    BackgroundLoad background;
+    GraphicsLoadRequest background;
     void *file;
     char *tiles;
     int i;

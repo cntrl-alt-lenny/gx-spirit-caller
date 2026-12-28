@@ -1,4 +1,4 @@
-/* Dwc_GetConnectionPlayerId: twin of func_02046858 — byte 1 of
+/* Dwc_GetConnectionPlayerId: twin of Dwc_GetConnectionSlotIndex — byte 1 of
  * *Gt2_GetConnectionData(). sp3 signature.
  *
  *     stmdb sp!, {lr}

@@ -17,5 +17,5 @@ void Ov004_LeaveWifi(WifiTask *task) {
     } else {
         Ov004_SetNextScreen(SCREEN_LEAVE);
     }
-    Task_EndNode(task);
+    Task_EndNode(&task->node);
 }

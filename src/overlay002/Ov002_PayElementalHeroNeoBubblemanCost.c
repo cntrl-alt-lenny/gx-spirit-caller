@@ -9,10 +9,10 @@ extern void Ov002_SendHandCardToGrave(int player, void *card, int flags);
 extern int Ov002_SendSlotToGraveByCardId(int p, int slot, int q, unsigned short v);
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
-extern void func_ov002_022592ec(Ov002AiFilter filter);
+extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_FilterRequiredSummonMonster(int player, int area, int index);
-extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
+extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
 
 int Ov002_PayElementalHeroNeoBubblemanCost(void) {
     switch (SUMMON.phase) {
@@ -21,7 +21,7 @@ int Ov002_PayElementalHeroNeoBubblemanCost(void) {
             Ov002_AiPickTarget(SUMMON.player, SUMMON.card, Ov002_FilterRequiredSummonMonster);
         } else {
             Ov002_ShowPrompt(SUMMON.player, MSG_SEND_TO_GRAVE);
-            func_ov002_022592ec(Ov002_FilterRequiredSummonMonster);
+            Ov002_StartKind7LocalSelection(Ov002_FilterRequiredSummonMonster);
         }
         gOv002_Summon_Phase.phase++;
         return 0;

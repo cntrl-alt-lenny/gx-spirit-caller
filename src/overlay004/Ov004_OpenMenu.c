@@ -9,8 +9,8 @@ extern char gOv004_PathCommSita_2[];
 /* For the first link with "Nightmare Troubadour" the player gets a title, clothes and a disk. */
 void Ov004_OpenMenu(void) {
     u16 palette[16];
-    BackgroundLoad frame;
-    BackgroundLoad background;
+    GraphicsLoadRequest frame;
+    GraphicsLoadRequest background;
     u16 packet;
     ConnectScene *menu;
     int friend;

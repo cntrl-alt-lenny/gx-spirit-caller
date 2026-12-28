@@ -2,21 +2,22 @@
 
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct Rec {
+typedef struct SndArcPlayerInfo {
     u8 n;
     u8 pad1;
     u16 h2;
     int f4;
-} Rec;
+} SndArcPlayerInfo;
 
-extern Rec *NNS_SndArcGetPlayerInfo(int idx);
+extern SndArcPlayerInfo *NNS_SndArcGetPlayerInfo(int idx);
 extern void NNS_SndPlayerSetPlayableSeqCount(int idx, int v);
 extern void NNS_SndPlayerSetAllocatableChannel(int idx, int v);
-extern int NNS_SndPlayerCreateHeap(int idx, int pool, int size);
+struct SndHeap;
+extern int NNS_SndPlayerCreateHeap(int idx, struct SndHeap *pool, int size);
 
-int NNS_SndArcPlayerSetup(int arg) {
+int NNS_SndArcPlayerSetup(struct SndHeap *arg) {
     int i;
-    Rec *r;
+    SndArcPlayerInfo *r;
     int j;
 
     NNS_SndArcGetCurrent();

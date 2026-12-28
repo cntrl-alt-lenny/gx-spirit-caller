@@ -1,3 +1,4 @@
+struct Ov002BoardView;
 #include <nitro/g2.h>
 #include <nitro/os_format.h>
 #include "game/ov002_duel.h"
@@ -15,18 +16,18 @@ extern char gOv002_FieldBg1PathFormat[], gOv002_FieldLayerBPathFormat[],
 extern unsigned char data_ov002_022d016c[];
 extern void Task_Invoke(void *block);
 extern void func_02094688(const void *source, void *dest, unsigned int size); /* copies */
-extern void Ov002_LoadFieldSpellBackground(void *self, int fieldIdOrIndex);
+extern void Ov002_LoadFieldSpellBackground(struct Ov002BoardView *unusedBoard, int fieldIdOrIndex);
 
 /* Loads the two field layers and the time base sprites of the sub engine. The maps are built in
  * `map` and copied to the screen, shifted by two rows with duelLayout bit 1. */
 void Ov002_LoadDuelField(void *board) {
     u16 map[0x303];
-    BackgroundLoad bg1;
+    GraphicsLoadRequest bg1;
     char bg1Path[0x20];
-    BackgroundLoad bg0;
+    GraphicsLoadRequest bg0;
     char bg0Path[0x20];
     char spritePath[0x20];
-    BackgroundLoad sprites;
+    GraphicsLoadRequest sprites;
     int fieldName;
     u16 *mapStart;
     int layout;

@@ -8,7 +8,7 @@
 
 #define IP_BROADCAST_ADDRESS 0xffffffff
 
-extern int check_tcpudpsum(void *packet, unsigned int a1, char *header, unsigned int initial);
+extern int check_tcpudpsum(void *packet, unsigned int a1, unsigned char *header, unsigned int initial);
 
 void dispatch_udp(CpsIpHeader *header, CpsUdpHeader *packet, unsigned int size) {
     CpsSocket *socket;
@@ -17,7 +17,7 @@ void dispatch_udp(CpsIpHeader *header, CpsUdpHeader *packet, unsigned int size) 
 
     /* A checksum of 0 means the sender made none. */
     if (packet->checksum != 0) {
-        if (check_tcpudpsum(packet, size, (char *)header, IP_PROTOCOL_UDP)) {
+        if (check_tcpudpsum(packet, size, (unsigned char *)header, IP_PROTOCOL_UDP)) {
             return;
         }
     }

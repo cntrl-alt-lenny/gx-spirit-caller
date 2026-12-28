@@ -21,16 +21,16 @@ int Ov004_OpenWhParent(int mode, u16 groupId, u16 channel) {
 
     gOv004_WhWork->linkMode = mode;
     Ov004_SetWhState(RADIO_WAITING);
-    gOv004_WhWork->host.groupNumber = groupId;
-    gOv004_WhWork->host.radioChannel = channel;
-    gOv004_WhWork->host.announceInterval = WM_GetDispersionBeaconPeriod();
-    gOv004_WhWork->host.groupBytes = 0xd0;
-    gOv004_WhWork->host.replyBytes = 0x44;
-    gOv004_WhWork->host.unk10 = 2;
+    gOv004_WhWork->host.groupId = groupId;
+    gOv004_WhWork->host.channel = channel;
+    gOv004_WhWork->host.beaconInterval = WM_GetDispersionBeaconPeriod();
+    gOv004_WhWork->host.parentPacketSize = 0xd0;
+    gOv004_WhWork->host.childPacketSize = 0x44;
+    gOv004_WhWork->host.maxChildren = 2;
     gOv004_WhWork->host.unk16 = 0;
     gOv004_WhWork->host.unk12 = 0;
-    gOv004_WhWork->host.unk0e = 1;
-    gOv004_WhWork->host.includeKeys = mode == HOST_WITH_KEYS ? 1 : 0;
+    gOv004_WhWork->host.openToChildren = 1;
+    gOv004_WhWork->host.sharesKeys = mode == HOST_WITH_KEYS ? 1 : 0;
 
     if (mode == 0 || mode == HOST_WITH_KEYS || mode == HOST_WITH_PACKETS) {
         return Ov004_SetWhParentParam();

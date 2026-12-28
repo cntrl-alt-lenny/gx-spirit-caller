@@ -1,13 +1,13 @@
 /* Sound_InitChannelFade - init 8-byte record: store v<<8 at +2, sign-ext reload into +0, zero +6/+4 */
 
-typedef struct {
+typedef struct SoundChannelFade {
     short f0;
     short f2;
     short f4;
     short f6;
-} S8;
+} SoundChannelFade;
 
-void Sound_InitChannelFade(S8 *p, int v)
+void Sound_InitChannelFade(SoundChannelFade *p, int v)
 {
     p->f2 = v << 8;
     p->f0 = p->f2;   /* forces ldrsh reload of the truncated halfword */

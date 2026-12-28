@@ -1,26 +1,15 @@
 #include <nitro/mi.h>
 #include <nitro/vec.h>
 
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 typedef long long s64;
 
 /* An animation bound to a model; several chained ones are blended by their weights. */
-struct G3dAnmObj {
-    int unk00;
-    int weight; /* 0x04: 0x1000 is one */
-    int unk08;
-    void (*func)(G3dJointResult *joint, G3dAnmObj *anmObj, int dataIndex); /* 0x0c */
-    G3dAnmObj *next;                                                       /* 0x10 */
-    unsigned char unk14[6];
-    /* 0x1a, per joint: bits 0-7 the index in the animation data; bit 8 set and bit 9 clear if it
-     * has one */
-    unsigned short map[1];
-};
 
 extern void blendScaleVec_(int *a, int *b, int s, int flag);
 extern int Fx_Divide(int numerator, int denominator);
-extern void VEC_CrossProduct(int *left, int *right, int *out);
+extern void VEC_CrossProduct(Vec3 *left, Vec3 *right, Vec3 *out);
 
 /* Gets the transform of a joint from a chain of animations; 0 if none of them moves it. */
 int NNSi_G3dAnmBlendJnt(G3dJointResult *joint, G3dAnmObj *anmObj, int jointNo) {
@@ -90,9 +79,9 @@ int NNSi_G3dAnmBlendJnt(G3dJointResult *joint, G3dAnmObj *anmObj, int jointNo) {
         }
         anmObj = anmObj->next;
     } while (anmObj != 0);
-    VEC_CrossProduct(&joint->rotation[0], &joint->rotation[3], &joint->rotation[6]);
-    VEC_Normalize(&joint->rotation[0], &joint->rotation[0]);
-    VEC_Normalize(&joint->rotation[6], &joint->rotation[6]);
-    VEC_CrossProduct(&joint->rotation[6], &joint->rotation[0], &joint->rotation[3]);
+    VEC_CrossProduct(&joint->axes[0], &joint->axes[1], &joint->axes[2]);
+    VEC_Normalize(&joint->axes[0], &joint->axes[0]);
+    VEC_Normalize(&joint->axes[2], &joint->axes[2]);
+    VEC_CrossProduct(&joint->axes[2], &joint->axes[0], &joint->axes[1]);
     return 1;
 }

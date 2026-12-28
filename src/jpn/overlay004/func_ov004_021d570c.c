@@ -1,15 +1,10 @@
-extern unsigned short gKeys[];
+#include "ov004_wifi_task.h"
 
-/* Bit 0 of the half-word at 0x54 is the A button, just pressed (Ov003_ChooseHand confirms with it).
- * EUR tests another variable instead. */
-void Ov004_WaitThenGoToMenu(int *self) {
-    if (self[14] != 0) {
-        self[14] = 0;
-    }
-    if (!(gKeys[42] & 1)) {
+/* Returns to the menu when A is pressed. */
+void Ov004_WaitThenGoToMenu(WifiTask *task) {
+    TakeIsNew(task);
+    if (!(gKeys.pressed & KEY_A)) {
         return;
     }
-    self[12] = 24;
-    self[14] = 1;
-    self[15] = 0;
+    SetState(task, WIFI_SEARCH_MENU);
 }

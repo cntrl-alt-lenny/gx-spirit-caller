@@ -1,8 +1,8 @@
 #include "game/library_objects.h"
 
 extern void SND_StartTimer(int channels, int capture, int alarms, int d);
-extern void Pm_PrependSleepCallback(struct SndSleepCallback *arg);
-extern void Pm_AppendWakeCallback(struct SndSleepCallback *arg);
+extern void Pm_PrependSleepCallback(struct PmCallback *arg);
+extern void Pm_AppendWakeCallback(struct PmCallback *arg);
 
 int NNS_SndStrmStart(SndStrm *strm) {
     int t;

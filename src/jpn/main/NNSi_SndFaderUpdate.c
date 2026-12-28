@@ -1,4 +1,4 @@
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 void NNSi_SndFaderUpdate(SndFader *fader) {
     if (fader->frame < fader->frameCount) {

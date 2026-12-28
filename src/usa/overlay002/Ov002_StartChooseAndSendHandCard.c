@@ -2,9 +2,9 @@
 
 extern void Ov002_SendHandCardAsCost(int arg0, int arg1);
 extern int Ov002_GetOwnListableHandAction(int a, int b, int c);
-extern void func_ov002_02259204(Ov002AiFilter filter);
+extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
-extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
+extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
 
 int Ov002_StartChooseAndSendHandCard(Ov002Effect *effect) {
     switch (EFFECTS.startState) {
@@ -13,7 +13,7 @@ int Ov002_StartChooseAndSendHandCard(Ov002Effect *effect) {
         if (PLAYER_TYPE[effect->player] == COMPUTER_PLAYER) {
             Ov002_AiPickTarget(effect->player, 2, Ov002_GetOwnListableHandAction);
         } else {
-            func_ov002_02259204(Ov002_GetOwnListableHandAction);
+            Ov002_StartKind7LocalSelection(Ov002_GetOwnListableHandAction);
         }
         EFFECTS.startState++;
         return 0;

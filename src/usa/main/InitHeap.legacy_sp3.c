@@ -1,14 +1,11 @@
 #include <nnsys/fnd.h>
 
-struct Pool {
-    void *heap;
-    char list[0x10];
-};
-extern int NewSection(struct Pool *p);
+#include "../game/library_objects.h"
+extern int NewSection(SndHeap *p);
 
-int InitHeap(struct Pool *p, void *heap) {
-    NNS_FndInitList(p->list, 0xc);
-    p->heap = heap;
+int InitHeap(SndHeap *p, void *heap) {
+    NNS_FndInitList(&p->sectionList, 0xc);
+    p->frameHeap = heap;
     if (NewSection(p) != 0) {
         return 1;
     }

@@ -2,7 +2,7 @@
 
 /* Clears the display and loads the graphics of the upper screen. */
 int Ov009_InitDisplay(Display *display) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     SpriteFiles files;
 
     MIi_CpuClearFast(0, &gOv009_Display, sizeof(Display));

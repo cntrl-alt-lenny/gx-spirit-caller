@@ -161,7 +161,7 @@ extern CardFunction Ov002_CanActivateDiscardSpellOnce;
 extern CardFunction Ov002_CanActivateStrikeNinja;
 extern CardFunction Ov002_CanActivateRemoveTwoFromGraveOnce;
 extern CardFunction Ov002_CanActivateRemoveFromGraveOnce;
-extern CardFunction func_ov002_0220730c;
+extern CardFunction Ov002_CanActivateOnceIfNotAttacked;
 extern CardFunction Ov002_CanActivateSendFaceUpUmi;
 extern CardFunction Ov002_CanActivateAbyssSoldier;
 extern CardFunction Ov002_CanActivateTributeWhileAheadOnLife;
@@ -260,7 +260,7 @@ extern CardFunction Ov002_ResolveSetSelfAndShuffleMonsters;
 extern CardFunction Ov002_ResolveSetSelfFaceDownDefence;
 extern CardFunction Ov002_ResolveCallOfTheMummy;
 extern CardFunction Ov002_ResolveSummonSingleToken;
-extern CardFunction func_ov002_02224c18;
+extern CardFunction Ov002_ResolveLinkSelfToBattleSlot;
 extern CardFunction Ov002_ResolveApplyKindThreeToTarget;
 extern CardFunction Ov002_ResolveCardShuffle;
 extern CardFunction Ov002_ResolveUnionEquipOrSummon;
@@ -389,7 +389,7 @@ const CardEffect gOv002_PlayerStartedEffects[224] = {
     { 0x1535, Ov002_ResolveSetSelfFaceDownDefence, 0, Ov002_CanActivateSetSelfFaceDown, Ov002_StartMarkSelfSetThisTurn, 0 },
     { 0x153b, Ov002_ResolveCallOfTheMummy, 0, Ov002_CanActivateCallOfTheMummy, Ov002_StartMarkOncePerTurn, 0 },
     { 0x154c, Ov002_ResolveApplyEffectToSelf, 0, Ov002_CanActivateExarionUniverse, 0, 0 },
-    { 0x1561, func_ov002_02224c18, 0, Ov002_CanActivateToonDefense, 0, 0 },
+    { 0x1561, Ov002_ResolveLinkSelfToBattleSlot, 0, Ov002_CanActivateToonDefense, 0, 0 },
     { 0x1565, Ov002_ResolveLifePointChanges, 0, Ov002_CanActivateWithTributableMonster, Ov002_StartChooseOneTribute, 0 },
     { 0x158c, Ov002_ResolveLifePointChanges, Ov002_FitsSlotTributeGravekeeperExcept158C, 0, Ov002_StartSelectAndTributeMonster, 0 },
     { 0x1599, Ov002_ResolveCardShuffle, 0, Ov002_CanActivateCardShuffle, Ov002_StartChooseEffectAndPayCost, 0 },
@@ -433,8 +433,8 @@ const CardEffect gOv002_PlayerStartedEffects[224] = {
     { 0x16b9, Ov002_ResolveStrikeNinja, 0, Ov002_CanActivateStrikeNinja, Ov002_StartStrikeNinja, 0 },
     { 0x16c0, Ov002_ResolveDestroyTarget, Ov002_FitsSlotFaceUpTargetByCardRule, Ov002_CanActivateRemoveTwoFromGraveOnce, Ov002_StartMarkUseAndRemoveFromGrave, Ov002_ChooseFieldTarget },
     { 0x16c4, Ov002_ResolveRemoveGraveChoicesForSelfEffect, 0, Ov002_CanActivateRemoveFromGraveOnce, Ov002_StartMarkOncePerTurn, 0 },
-    { 0x16c9, Ov002_ResolveRemoveTargetFromPlay, Ov002_FitsSlotFaceUpMonsterTarget, func_ov002_0220730c, Ov002_StartMarkOncePerTurn, Ov002_ChooseFieldTarget },
-    { 0x16cb, Ov002_ResolveRemoveTargetFromPlay, Ov002_FitsSlotMonsterTarget, func_ov002_0220730c, Ov002_StartMarkOncePerTurn, Ov002_ChooseFieldTarget },
+    { 0x16c9, Ov002_ResolveRemoveTargetFromPlay, Ov002_FitsSlotFaceUpMonsterTarget, Ov002_CanActivateOnceIfNotAttacked, Ov002_StartMarkOncePerTurn, Ov002_ChooseFieldTarget },
+    { 0x16cb, Ov002_ResolveRemoveTargetFromPlay, Ov002_FitsSlotMonsterTarget, Ov002_CanActivateOnceIfNotAttacked, Ov002_StartMarkOncePerTurn, Ov002_ChooseFieldTarget },
     { 0x16e4, Ov002_ResolveChaosEmperorDragonEnvoyOfTheEnd, 0, 0, Ov002_StartPayLifePoints, 0 },
     { 0x16fa, Ov002_ResolveSetSelfFaceDownDefence, 0, Ov002_CanActivateSetSelfFaceDown, Ov002_StartMarkSelfSetThisTurn, 0 },
     { 0x1702, Ov002_ResolveLifePointChanges, Ov002_FitsSlotTributeByStats, 0, Ov002_StartSelectAndTributeMonster, 0 },
@@ -467,7 +467,7 @@ const CardEffect gOv002_PlayerStartedEffects[224] = {
     { 0x183a, Ov002_ResolveNegateAndDestroyEffect, 0, Ov002_CanActivateSpellTrapResponse, Ov002_StartTributeSelf, 0 },
     { 0x183b, Ov002_ResolveSelectNewAttribute, 0, Ov002_CanActivateOncePerTurn, Ov002_StartMarkOncePerTurn, 0 },
     { 0x1847, Ov002_ResolveLightenTheLoad, 0, Ov002_CanActivateLightenTheLoad, Ov002_StartMarkOncePerTurn, 0 },
-    { 0x1852, func_ov002_02224c18, 0, Ov002_CanActivateAstralBarrier, 0, 0 },
+    { 0x1852, Ov002_ResolveLinkSelfToBattleSlot, 0, Ov002_CanActivateAstralBarrier, 0, 0 },
     { 0x1855, Ov002_ResolveLifePointChanges, Ov002_FitsSlotTributeByStats, Ov002_CanActivateOnceInAttackPosition, Ov002_StartSelectAndTributeMonster, 0 },
     { 0x185d, Ov002_ResolveSummonNamedListChoice, Ov002_FitsSlotTributeOtherMonster, Ov002_CanActivateHandOfNephthys, Ov002_StartHandOfNephthys, 0 },
     { 0x1863, Ov002_ResolveApplyKindTwoToTarget, Ov002_FitsSlotOpposingFaceUpMonsterTarget, Ov002_CanActivateOncePerTurn, Ov002_StartMarkOncePerTurn, Ov002_ChooseFieldTarget },
@@ -514,7 +514,7 @@ const CardEffect gOv002_PlayerStartedEffects[224] = {
     { 0x19a5, Ov002_ResolveApplyEffectToSelf, Ov002_FitsSlotTributeOtherMonster, Ov002_CanActivateOncePerTurn, Ov002_StartSelectAndTributeMonster, 0 },
     { 0x19a9, Ov002_ResolveDestroyTarget, Ov002_FitsSlotFaceUpTargetByCardRule, Ov002_CanActivateOncePerTurn, Ov002_StartMarkOncePerTurn, Ov002_ChooseFieldTarget },
     { 0x19bb, Ov002_ResolveMarkOn500Damage, 0, Ov002_CanActivateTributeSelf, Ov002_StartTributeSelf, 0 },
-    { 0x19c8, Ov002_ResolveDestroyTarget, Ov002_FitsSlotDestroyOpposingSpellTrapTarget, func_ov002_0220730c, Ov002_StartMarkOncePerTurn, Ov002_ChooseFieldTarget },
+    { 0x19c8, Ov002_ResolveDestroyTarget, Ov002_FitsSlotDestroyOpposingSpellTrapTarget, Ov002_CanActivateOnceIfNotAttacked, Ov002_StartMarkOncePerTurn, Ov002_ChooseFieldTarget },
     { 0x19d5, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotOtherAffectedCard, 0, Ov002_StartPayLifePoints, 0 },
     { 0x19d8, Ov002_ResolveSummonNamedListChoice, 0, Ov002_CanActivateTributeEquippedForSummon, Ov002_StartTributeEquipAndMonster, 0 },
     { 0x19f1, Ov002_ResolveSetSelfFaceDownDefence, 0, Ov002_CanActivateSetSelfFaceDown, Ov002_StartMarkSelfSetThisTurn, 0 },

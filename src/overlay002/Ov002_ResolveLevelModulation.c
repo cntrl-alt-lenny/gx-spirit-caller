@@ -6,7 +6,7 @@ extern int Ov002_CountFreeMonsterZones(int arg0);
 extern int Ov002_CanSpecialSummon(int a);
 extern int Ov002_DrawCards(int player, int count);
 /* Special Summons a card. The player chooses the position. */
-extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
 /* The opponent draws two cards. Then the chosen monster is summoned from the Graveyard if it is
  * still there and the player can summon it. */
@@ -29,7 +29,7 @@ int Ov002_ResolveLevelModulation(Ov002Effect *effect) {
             if (!Ov002_PassesRevivalMarkCheck(card)) {
                 return 0;
             }
-            func_ov002_0227adb8(player, card, 1, effect->id << 16);
+            Ov002_StartSpecialSummonAskPosition(player, card, 1, effect->id << 16);
         }
     }
     return 0;

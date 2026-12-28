@@ -8,7 +8,7 @@ extern void Ov002_QueueDeckShuffle(int player);
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
 extern void Ov002_RequestShowOtherDeck(int player);
-extern void func_ov002_0227acc8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
 int Ov002_ResolveSummonMoreCopiesFromDeck(Ov002Effect *effect) {
     int result, player, idx;
@@ -46,7 +46,7 @@ int Ov002_ResolveSummonMoreCopiesFromDeck(Ov002Effect *effect) {
         }
         player = effect->player;
         idx = Ov002_FindInDeckById(player, effect->id);
-        func_ov002_0227acc8(player, &DUEL.players[player & 1].deck[idx], 1, 0);
+        Ov002_StartSpecialSummonAskPosition(player, &DUEL.players[player & 1].deck[idx], 1, 0);
         return 127;
     case 125:
         Ov002_QueueDeckShuffle(effect->player);

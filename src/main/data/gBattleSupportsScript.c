@@ -1,7 +1,7 @@
 /* gBattleSupportsScript: the script that Ov002_UpdateBattleDamageEffect keeps as `supports`. */
 #include "game/script_player.h"
 
-extern char data_020cd0e8[];
+extern char gBattleSupportsModelCommands[];
 
 struct {
     unsigned int begin;
@@ -10,26 +10,26 @@ struct {
 } gBattleSupportsScript = {
     SCRIPT_BEGIN,
     {
-        { data_020cd0e8, 3 },
-        { data_020cd0e8, 3 },
-        { data_020cd0e8, 3 },
-        { data_020cd0e8, 3 },
-        { data_020cd0e8, 3 },
-        { data_020cd0e8, 3 },
-        { data_020cd0e8, 3 },
-        { data_020cd0e8, 3 },
-        { data_020cd0e8, 3 },
-        { data_020cd0e8, 3 },
-        { data_020cd0e8, 3 },
-        { data_020cd0e8, 3 },
-        { data_020cd0e8, 3 },
-        { data_020cd0e8, 3 },
-        { data_020cd0e8, 3 },
-        { data_020cd0e8, 3 },
-        { data_020cd0e8, 3 },
-        { data_020cd0e8, 3 },
-        { data_020cd0e8, 3 },
-        { data_020cd0e8, 3 },
+        { gBattleSupportsModelCommands, 3 },
+        { gBattleSupportsModelCommands, 3 },
+        { gBattleSupportsModelCommands, 3 },
+        { gBattleSupportsModelCommands, 3 },
+        { gBattleSupportsModelCommands, 3 },
+        { gBattleSupportsModelCommands, 3 },
+        { gBattleSupportsModelCommands, 3 },
+        { gBattleSupportsModelCommands, 3 },
+        { gBattleSupportsModelCommands, 3 },
+        { gBattleSupportsModelCommands, 3 },
+        { gBattleSupportsModelCommands, 3 },
+        { gBattleSupportsModelCommands, 3 },
+        { gBattleSupportsModelCommands, 3 },
+        { gBattleSupportsModelCommands, 3 },
+        { gBattleSupportsModelCommands, 3 },
+        { gBattleSupportsModelCommands, 3 },
+        { gBattleSupportsModelCommands, 3 },
+        { gBattleSupportsModelCommands, 3 },
+        { gBattleSupportsModelCommands, 3 },
+        { gBattleSupportsModelCommands, 3 },
     },
     SCRIPT_END,
 };

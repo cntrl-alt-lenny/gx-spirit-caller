@@ -12,7 +12,7 @@ extern char gOv002_DialogFramePath[];
 /* Load the frame picture for the dialog's mode. The frames that are built from rows get the given
  * height: one top row, rows - 2 middle rows and one bottom row. */
 void Ov002_DrawDialogFrame(Ov002Dialog *dialog, int rows) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     int direct = 0;
     int paletteSlot;
     int tileOffset = 0xdc40;
@@ -62,16 +62,16 @@ void Ov002_DrawDialogFrame(Ov002Dialog *dialog, int rows) {
     {
         int middleRows;
         int i;
-        int dest;
+        u16 *dest;
         dialog->height = rows;
         MIi_CpuCopyFast(dialog->frameRows[0], (int *)G2S_GetBG3ScrPtr(), 0x40);
         middleRows = rows - 2;
         i = 0;
         for (; i < middleRows; i++) {
-            dest = (char *)G2S_GetBG3ScrPtr() + ((i + 1) << 6);
-            MIi_CpuCopyFast(dialog->frameRows[1], (int *)dest, 0x40);
+            dest = G2S_GetBG3ScrPtr() + (i + 1) * 32;
+            MIi_CpuCopyFast(dialog->frameRows[1], dest, 0x40);
         }
-        dest = (char *)G2S_GetBG3ScrPtr() + ((i + 1) << 6);
-        MIi_CpuCopyFast(dialog->frameRows[2], (int *)dest, 0x40);
+        dest = G2S_GetBG3ScrPtr() + (i + 1) * 32;
+        MIi_CpuCopyFast(dialog->frameRows[2], dest, 0x40);
     }
 }

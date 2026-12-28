@@ -1,3 +1,4 @@
+#include "game/background_load.h"
 #include "game/ov002_banner.h"
 #include <nitro/g2.h>
 #include <nitro/gx.h>
@@ -12,9 +13,7 @@ typedef unsigned short u16;
 #define REG_DB_BG3CNT (*(volatile u16 *)0x0400100e)
 
 struct Mtx22 { int _[4]; };
-extern int GraphicsLoad_Init(Ov002BannerLoad *load);
-extern int GraphicsLoad_Run(Ov002BannerLoad *load);
-extern void *File_Load(void *path, int alignment, int group);
+extern void *File_Load(const char *path, int alignment, int group);
 extern void Task_Invoke(void *block);
 struct SoundEntry;
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
@@ -30,7 +29,7 @@ extern struct { u32 playTime; u32 language:3; u32 duelLayout:2; u32 :27; } gSave
  * BG3, placed by the duel layout. */
 void Ov002_StartNextTurnBanner(Ov002Banner *banner) {
     char path[32];
-    Ov002BannerLoad load;
+    GraphicsLoadRequest load;
 
     struct Mtx22 m;
     int layout, x, y;
@@ -43,26 +42,26 @@ void Ov002_StartNextTurnBanner(Ov002Banner *banner) {
     MIi_CpuClearFast(0, G2S_GetBG3ScrPtr(), 0x800);
     OS_SPrintf(path, gOv002_TurnBannerPathFormat, banner->index);
     GraphicsLoad_Init(&load);
-    load.task = File_Load(path, 4, 0);
-    load.bg = 7;
-    load.unk8 = 0;
-    load.offset = 0;
-    load.enable = 1;
-    load.bank = 7;
-    load.unk10 = 0x200;
+    load.file = File_Load(path, 4, 0);
+    load.layer = 7;
+    load.map = 0;
+    load.tileOffset = 0;
+    load.useExtendedPalette = 1;
+    load.extendedSlot = 7;
+    load.paletteOffset = 0x200;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.task);
+    Task_Invoke(load.file);
     OS_SPrintf(path, gOv002_TurnBannerPathFormat, 1 - banner->index);
     GraphicsLoad_Init(&load);
-    load.task = File_Load(path, 4, 0);
-    load.bg = 8;
-    load.unk8 = 0;
-    load.offset = 0;
-    load.enable = 1;
-    load.bank = 7;
-    load.unk10 = 0x200;
+    load.file = File_Load(path, 4, 0);
+    load.layer = 8;
+    load.map = 0;
+    load.tileOffset = 0;
+    load.useExtendedPalette = 1;
+    load.extendedSlot = 7;
+    load.paletteOffset = 0x200;
     GraphicsLoad_Run(&load);
-    Task_Invoke(load.task);
+    Task_Invoke(load.file);
     layout = (int)gSave.duelLayout;
     x = layout % 2 ? -12 : 12;
     y = layout / 2 ? 72 : 88;

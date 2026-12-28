@@ -45,7 +45,7 @@ int Ov013_InitAcademy(void) {
     Layer_SetSpriteMapping(LAYER_DB_OBJ, 2);
 
     Ov000_ClearBackground();
-    CardData_SetWork(gOv013_Scene.gameText);
+    CardData_SetWork(&gOv013_Scene.gameText);
     GameText_Load(gSave.language);
     Ov000_ClearBlockList();
     SpriteList_Create(ENGINE_MAIN);

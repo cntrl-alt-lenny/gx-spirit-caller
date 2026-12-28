@@ -1,12 +1,13 @@
+#include "game/ov002_effect.h"
+
 typedef unsigned short u16;
 typedef unsigned int u32;
-struct Card { u16 id; u16 side:1, zone:5, kind:6, mode:2, flip:1, rest:1; u32 pad[4]; u32 value; };
 struct State { char pad[0x5d4]; u32 count; u32 unused; unsigned char kinds[32]; u32 values[32]; };
 extern struct State gOv002_Chain;
-int Ov002_IsTriggerEventMissing(struct Card *self) {
+int Ov002_IsTriggerEventMissing(Ov002Effect *self) {
     u32 i;
     struct State *cursor;
-    u32 kind = self->kind;
+    u32 kind = self->event;
     u32 value;
     u32 count;
     switch(kind) {
@@ -28,8 +29,6 @@ int Ov002_IsTriggerEventMissing(struct Card *self) {
     }
     return 1;
 }
-
-
 
 
 

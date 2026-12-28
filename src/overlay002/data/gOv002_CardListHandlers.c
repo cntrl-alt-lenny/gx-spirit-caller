@@ -117,7 +117,7 @@ extern CardListFunction Ov002_ListCardsForSalvage;
 extern CardListFunction Ov002_ListCardsForDinosaurHandSummon;
 extern CardListFunction Ov002_ListCardsForJadeInsectWhistle;
 extern CardListFunction Ov002_ListCardsForSameAttributeHandCost;
-extern CardListFunction func_ov002_0224d8b4;
+extern CardListFunction Ov002_ListGuardiansInDeck;
 extern CardListFunction Ov002_ListCardsForGraveEquipsForSlot;
 extern CardListFunction Ov002_ListCardsForPotOfGreedHandCost;
 extern CardListFunction Ov002_ListCardsForMonsterGate;
@@ -159,7 +159,7 @@ extern CardListFunction Ov002_ListCardsForHeroSignal;
 extern CardListFunction Ov002_ListCardsForLevelConversionLab;
 extern CardListFunction Ov002_ListCardsForRockBombardment;
 extern CardListFunction Ov002_ListCardsForWroughtweiler;
-extern CardListFunction func_ov002_0224f8ac;
+extern CardListFunction Ov002_ListAllCardsInGrave;
 extern CardListFunction Ov002_ListCardsForPowerBond;
 extern CardListFunction Ov002_ListCardsForLevelFourDeckSummon;
 extern CardListFunction Ov002_ListCardsForBubbleShuffle;
@@ -174,11 +174,11 @@ extern CardListFunction Ov002_ListCardsForTypeAndAttribute1500AtkMax;
 extern CardListFunction Ov002_ListCardsForDivineSwordPhoenixBlade;
 extern CardListFunction Ov002_ListCardsForLevelModulation;
 extern CardListFunction Ov002_ListCardsForWaterDragon;
-extern CardListFunction func_ov002_02250540;
+extern CardListFunction Ov002_ListDeckSet1961MonstersUpToLevel4;
 extern CardListFunction Ov002_ListCardsForPotOfAvarice;
 extern CardListFunction Ov002_ListCardsForCard6514;
-extern CardListFunction func_ov002_0225070c;
-extern CardListFunction func_ov002_022507c0;
+extern CardListFunction Ov002_ListRevivableSet1961Monsters;
+extern CardListFunction Ov002_ListGraveSet1961Monsters;
 extern CardListFunction Ov002_ListCardsForRollOut;
 extern CardListFunction Ov002_ListCardsForArmedChanger;
 extern CardListFunction Ov002_ListCardsForMagicalMallet;
@@ -199,7 +199,7 @@ extern CardListFunction Ov002_ListCardsForOOversoul;
 extern CardListFunction Ov002_ListCardsForHEROFlash;
 extern CardListFunction Ov002_ListCardsForDestinySignal;
 extern CardListFunction Ov002_ListCardsForDTime;
-extern CardListFunction func_ov002_02251bb0;
+extern CardListFunction Ov002_ListType17HandMonsterGoingToGrave;
 extern CardListFunction Ov002_ListCardsForVisibleRemovedSameType;
 extern CardListFunction Ov002_ListCardsForSameAttributeHandSummon;
 extern CardListFunction Ov002_ListCardsForCelestialTransformation;
@@ -384,7 +384,7 @@ CardListEntry gOv002_CardListHandlers[391] = {
     { 0x1631, Ov002_ListCardsForEitherNamedGraveSummon },
     { 0x1638, Ov002_ListCardsForGraveSpellRecovery },
     { 0x1642, Ov002_ListCardsForNamedHandOrDeckSummon },
-    { 0x1647, func_ov002_0224d8b4 },
+    { 0x1647, Ov002_ListGuardiansInDeck },
     { 0x164a, Ov002_ListCardsForGraveEquipsForSlot },
     { 0x1656, Ov002_ListCardsForOpponentDeckTop },
     { 0x165a, Ov002_ListCardsForNamedHandOrDeckSummon },
@@ -512,7 +512,7 @@ CardListEntry gOv002_CardListHandlers[391] = {
     { 0x18e0, Ov002_ListCardsForSameAttributeGraveMonsters },
     { 0x18f4, Ov002_ListCardsForTypeSummonUpTo1500Atk },
     { 0x18f7, Ov002_ListCardsForWroughtweiler },
-    { 0x18f8, func_ov002_0224f8ac },
+    { 0x18f8, Ov002_ListAllCardsInGrave },
     { 0x18fe, Ov002_ListCardsForPowerBond },
     { 0x1900, Ov002_ListCardsForLevelFourDeckSummon },
     { 0x1907, Ov002_ListCardsForNamedHandOrDeckSummon },
@@ -534,12 +534,12 @@ CardListEntry gOv002_CardListHandlers[391] = {
     { 0x194f, Ov002_ListCardsForDeckSummonByExactId },
     { 0x1951, Ov002_ListCardsForWaterDragon },
     { 0x195c, Ov002_ListCardsForNamedDeckGraveOrHandSummon },
-    { 0x196a, func_ov002_02250540 },
+    { 0x196a, Ov002_ListDeckSet1961MonstersUpToLevel4 },
     { 0x196f, Ov002_ListCardsForPotOfAvarice },
     { 0x1971, Ov002_ListCardsForRevivableFusionMaterials },
     { 0x1972, Ov002_ListCardsForCard6514 },
-    { 0x1973, func_ov002_0225070c },
-    { 0x1974, func_ov002_022507c0 },
+    { 0x1973, Ov002_ListRevivableSet1961Monsters },
+    { 0x1974, Ov002_ListGraveSet1961Monsters },
     { 0x1978, Ov002_ListCardsForSameNameDeckSummon },
     { 0x1979, Ov002_ListCardsForRollOut },
     { 0x197c, Ov002_ListCardsForArmedChanger },
@@ -572,8 +572,8 @@ CardListEntry gOv002_CardListHandlers[391] = {
     { 0x1a16, Ov002_ListCardsForDTime },
     { 0x1a17, Ov002_ListCardsForDestinySignal },
     { 0x1a1a, Ov002_ListCardsForNamedHandOrDeckSummon },
-    { 0x1a24, func_ov002_02251bb0 },
-    { 0x1a25, func_ov002_02251bb0 },
+    { 0x1a24, Ov002_ListType17HandMonsterGoingToGrave },
+    { 0x1a25, Ov002_ListType17HandMonsterGoingToGrave },
     { 0x1a26, Ov002_ListCardsForVisibleRemovedSameType },
     { 0x1a2b, Ov002_ListCardsForSameAttributeHandSummon },
     { 0x1a2c, Ov002_ListCardsForSameAttributeHandSummon },

@@ -8,18 +8,19 @@ typedef struct {
 } ctx_020919d8_t;
 
 typedef void (*Callback)(void *);
-typedef struct {
-    int mode;
-    void *(*alloc)(u32);
-    Callback free;
-    void (*notify)(void);
-    int (*check)(void);
-    u64 seed;
-    unsigned char *buffer;
-    unsigned int size;
-    unsigned int limit;
-    int c, d;
-} Config;
+typedef struct CpsSettings {
+    int mode; /* 1 when the address is set by hand, 0 with DHCP */
+    void *(*alloc)(unsigned int size);
+    void (*free)(void *block);
+    void (*notify)(void); /* 0x0c */
+    int (*linkIsOn)(void);
+    unsigned long long seed; /* 0x14: of the random numbers; 0 takes the tick count */
+    void *receiveBuffer;
+    unsigned int receiveBufferSize; /* 0x20 */
+    unsigned int mss;
+    int requestedIpAddress; /* 0x28: asked of the DHCP server */
+    int pollSleepTime;
+} CpsSettings;
 
 typedef struct {
     u64 seed, multiplier, increment;
@@ -64,7 +65,7 @@ static inline u32 randomBelow(Random *r, u32 max) {
     return (u32)(((r->seed >> 32) * max) >> 32);
 }
 
-void CPS_Startup(Config *p) {
+void CPS_Startup(CpsSettings *p) {
     func_02000b60((void *)0x02000bec);
     if (p->seed) {
         initRandom(&gCpsRandom, p->seed);
@@ -79,25 +80,25 @@ void CPS_Startup(Config *p) {
         gCpsFree = empty_func;
     }
     gCpsStartMode = p->mode;
-    if (p->limit) {
-        gCpsMss = p->limit;
+    if (p->mss) {
+        gCpsMss = p->mss;
     } else {
         gCpsMss = 0x5b4;
     }
-    gDhcpRequestedIpAddress = p->c;
-    gCpsPollSleepTime = p->d;
+    gDhcpRequestedIpAddress = p->requestedIpAddress;
+    gCpsPollSleepTime = p->pollSleepTime;
     if (p->notify) {
         gCpsNotify = p->notify;
     } else {
         gCpsNotify = empty_func;
     }
-    if (p->check) {
-        gCpsLinkIsOnFunc = p->check;
+    if (p->linkIsOn) {
+        gCpsLinkIsOnFunc = p->linkIsOn;
     } else {
         gCpsLinkIsOnFunc = default_link_is_on;
     }
-    gCPS_ReceiveBuffer = p->buffer;
-    gCpsReceiveBufferSize = p->size;
+    gCPS_ReceiveBuffer = p->receiveBuffer;
+    gCpsReceiveBufferSize = p->receiveBufferSize;
     gCpsReceiveReadOffset = 0;
     gCpsReceiveWriteOffset = 0;
     gCpsRandom.seed = gCpsRandom.multiplier * gCpsRandom.seed + gCpsRandom.increment;

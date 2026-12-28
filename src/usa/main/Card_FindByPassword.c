@@ -1,6 +1,6 @@
 extern char gCardPasswordPath[];
 extern int gCardTableLength;
-extern int *File_Load(void *path, int alignment, int group);
+extern void *File_Load(const char *path, int alignment, int group);
 extern unsigned int Card_GetId(int index);
 extern void Task_InvokeLocked(void *block);
 

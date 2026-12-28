@@ -27,9 +27,9 @@ UiCanvas *Ov004_CreateSpriteCanvas(int display, int width, int height, int fromS
     NNS_G2dCharCanvasInitForOBJ1D(canvas, GetTileAddress(display, tile), width, height, 4);
     canvas->canvas.fill(&canvas->canvas, 0);
     fontWork = &gOv004_Text->fonts[font];
-    canvas->text.canvas = &canvas->canvas;
+    canvas->text.charCanvas = &canvas->canvas;
     canvas->text.font = fontWork;
-    canvas->text.letterGap = 1;
-    canvas->text.lineGap = 1;
+    canvas->text.hSpace = 1;
+    canvas->text.vSpace = 1;
     return canvas;
 }

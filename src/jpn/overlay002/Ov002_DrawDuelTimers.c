@@ -17,11 +17,11 @@ typedef struct {
 enum { NO_DIGIT = -1, DIGIT_PICTURES = 0x8980, FIRST_DIGIT_PALETTE = 13 };
 
 extern char gOv002_BoardOamManager[];
-extern int func_ov002_021ca618(int player);
+extern int Ov002_IsWaitingForPlayer(int player);
 
 /* In a timed duel, shows the time left for the duel and under it gOv002_DuelScene.clock. The first
  * one is empty without a limit and for duelType 2, and blinks in its last minute. The second one
- * blinks while func_ov002_021ca618 is true for the local player, faster in its last minute. */
+ * blinks while Ov002_IsWaitingForPlayer is true for the local player, faster in its last minute. */
 void Ov002_DrawDuelTimers(void *unusedBoard) {
     int digits[4];
     Sprite sprite;
@@ -87,7 +87,7 @@ void Ov002_DrawDuelTimers(void *unusedBoard) {
     digits[2] = (seconds % 60) / 10;
     digits[3] = (seconds % 60) % 10;
     blink = 0;
-    if (func_ov002_021ca618(DUEL_INFO.localPlayer) != 0) {
+    if (Ov002_IsWaitingForPlayer(DUEL_INFO.localPlayer) != 0) {
         int mask;
         if (seconds < 60) {
             mask = 8;

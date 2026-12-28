@@ -3,7 +3,7 @@
 extern const char gOv006_PathPageSign[];        /* /Duel2D/page_LR */
 
 int Ov006_LoadNextPageSign(PackInfo *info) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     void *file = File_Load(gOv006_PathPageSign, 4, 0);
 
     GraphicsLoad_Init(&load);

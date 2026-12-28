@@ -21,10 +21,10 @@ enum {
 
 extern void Ov002_ShowPrompt(int player, int text);
 extern int Ov002_GetCardCopyAt(int player, int area, int index);
-extern void func_ov002_02259204(Ov002AiFilter filter);
+extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_StartScreenCommand(int command, int args, int, int);
-extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
+extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
 extern int Ov002_FilterEctoplasmerTribute(int player, int area, int index);
 extern int Ov002_FilterControlExchangeMonster(int player, int area, int index);
 extern int Ov002_FilterRequestPlayerMonster(int player, int area, int index);
@@ -81,7 +81,7 @@ int Ov002_RunEffectTargetRequest(int player, int effectId, int argument) {
         if (PLAYER_TYPE[player] == COMPUTER_PLAYER) {
             Ov002_AiPickTarget(player, effectId, filter);
         } else {
-            func_ov002_02259204(filter);
+            Ov002_StartKind7LocalSelection(filter);
         }
         TURN.requestState++;
         return 0;

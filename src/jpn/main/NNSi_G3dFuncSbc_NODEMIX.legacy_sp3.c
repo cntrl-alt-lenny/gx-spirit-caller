@@ -5,7 +5,7 @@
 #include <nitro/g3.h>
 #include <nitro/mi.h>
 #include <nnsys/g3d_ge.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 typedef unsigned char u8;
 typedef unsigned int u32;

@@ -4,7 +4,7 @@ extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CanSpecialSummon(int player);
 
 /* The acting side can Special Summon and has a Fusion Monster to choose for this card. */
-int Ov002_CanActivateFusionFromList(Ov002Effect *effect) {
+int Ov002_CanActivateFusionFromList(Ov002Effect *effect, Ov002Effect *previous) {
     u32 swapPlayer = effect->swapPlayer;
     u32 player = effect->player ^ swapPlayer;
 

@@ -2,5 +2,5 @@
  * own file. */
 #include "../game/datagrams.h"
 
-void func_02049fac(int key, int index, GsReportBuffer *report, void *user) {
+void DwcMatch_SkipPlayerValueReport(int key, int index, GsReportBuffer *report, void *user) {
 }

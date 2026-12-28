@@ -1,5 +1,5 @@
 #include <nitro/wcm.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 #include "../game/wireless_library.h"
 
 #define MAX_AID 2007            /* the highest number an 802.11 access point gives */

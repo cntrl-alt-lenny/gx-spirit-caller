@@ -1,6 +1,6 @@
 #include "game/library_objects.h"
 
-extern void NNS_SndHeapClear(void *p);
+extern void NNS_SndHeapClear(SndHeap *p);
 extern void NNS_FndDestroyFrmHeap(void *x);
 
 void NNS_SndHeapDestroy(struct SndHeap *p) {

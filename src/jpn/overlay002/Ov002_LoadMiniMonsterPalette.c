@@ -2,7 +2,7 @@
 #include "ov002_core.h"
 
 extern char gOv002_MiniMonsterPalettePath[];
-extern void *File_Load(void *path, int alignment, int group);
+extern void *File_Load(const char *path, int alignment, int group);
 struct GraphicsFile;                /* game/graphics_file.h */
 extern int Texture_Load(struct GraphicsFile *file, int texture, int palette);
 extern void Task_Invoke(void *block);

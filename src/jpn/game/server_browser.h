@@ -15,7 +15,8 @@
 
 #include "../game/buddy_service.h" /* DArray, HashTable, GsMem_, Assert_Fail */
 
-typedef struct GsServer GsServer;
+#include "../game/server_record.h"
+
 typedef struct GsServerList GsServerList;
 typedef struct GsQueryEngine GsQueryEngine;
 typedef struct GsBrowser GsBrowser;
@@ -138,26 +139,6 @@ typedef struct {
     char *name;                         /* a shared text */
     int type;                           /* GS_KEY_... */
 } GsListKey;                            /* 8 bytes */
-
-struct GsServer {
-    unsigned int address;
-    unsigned short port;
-    unsigned int privateAddress;        /* 0x08 */
-    unsigned short privatePort;
-    unsigned int unk10;                 /* an address, matched in replies on the engine's socket
-                                         * unk24 */
-    unsigned char state;                /* 0x14: GS_SERVER_... */
-    unsigned char listFlags;            /* 0x15: GS_ENTRY_... */
-    HashTable *keys;                    /* 0x18: of GsServerKey */
-    unsigned int ping;                  /* 0x1c: milliseconds; the send time while a query runs */
-    GsServer *next;                     /* 0x20: in a queue, or in the list of removed servers */
-};                                      /* 0x24 bytes */
-
-typedef struct GsServerQueue {
-    GsServer *head;
-    GsServer *tail;
-    int count;
-} GsServerQueue;                        /* 0x0c bytes */
 
 typedef void (*GsListCallback)(GsServerList *list, int event, GsServer *server, void *arg);
 typedef void (*GsQueryCallback)(GsQueryEngine *engine, int event, GsServer *server, void *arg);
@@ -340,10 +321,10 @@ GsServer *GsServer_CreateRecord(GsServerList *list, int address, unsigned short 
 void GsServer_FreeRecord(GsServer **item);
 int GsServer_IsNull(GsServer *server);    /* 1: it is gGsNoServer */
 unsigned char GsServer_GetDataFlags(GsServer *server);                     /* GsServer.state */
-void func_02068430(GsServer *server, unsigned char state);
-void func_02068438(GsServer *server, int unk10);
+void GsServer_SetDataFlags(GsServer *server, unsigned char state);
+void GsServer_SetReplyAddress(GsServer *server, int unk10);
 void GsServer_SetPrivateAddress(GsServer *server, int privateAddress, unsigned short privatePort);
-void func_0206844c(GsServer *server, unsigned char listFlags);
+void GsServer_SetListFlags(GsServer *server, unsigned char listFlags);
 int GsServer_GetAddress(GsServer *server);
 unsigned short GsServer_GetNetworkPort(GsServer *server);
 int GsServer_GetPing(GsServer *server);

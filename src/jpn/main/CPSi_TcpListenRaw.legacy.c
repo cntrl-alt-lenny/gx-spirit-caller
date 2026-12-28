@@ -2,23 +2,17 @@
 #include <nitro/os_sync.h>
 
 typedef int OSIntrMode;
-typedef struct Self {
-    char _pad04[0x4];
-    int f4; /* +0x4  (str) */
-    unsigned char f8; /* +0x8  (strb = 1) */
-    char _pad28[0x28 - 0x9];
-    int f28; /* +0x28 (str = call result) */
-} Self;
+#include "../game/cps.h"
 
 extern unsigned int get_seqno(void);
 
-void CPSi_TcpListenRaw(Self *self) {
+void CPSi_TcpListenRaw(CpsSocket *self) {
     OSIntrMode old;
 
-    self->f28 = get_seqno();
-    self->f8 = 1;
+    self->sendSequence = get_seqno();
+    self->state = CPS_STATE_LISTEN;
     old = OS_DisableIrq();
-    self->f4 = 1;
+    self->wait = CPS_WAIT_OPEN;
     OS_SleepThread(0);
     OS_RestoreIrq(old);
 }

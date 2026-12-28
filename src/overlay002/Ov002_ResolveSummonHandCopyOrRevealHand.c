@@ -3,10 +3,10 @@
 
 extern char gOv002_HandCounts[];
 
-extern int Ov002_FindInHand(u32 player, u32 copy);
+extern int Ov002_FindInHand(int player, u32 copy);
 extern void Ov002_QueueSetHandOpen(int player, int open);
 extern void Ov002_RequestCardPrompt(int player, int effectId);
-extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
 /* Summons the copy named in bits 0 to 8 of effect->value from the hand. If it is not there, the
  * hand is shown to the opponent. Neither happens if the opponent has no cards in hand. */
@@ -35,7 +35,7 @@ int Ov002_ResolveSummonHandCopyOrRevealHand(Ov002Effect *effect) {
         Ov002_QueueSetHandOpen(effect->player, 1);
         return 0x6e;
     } else {
-        func_ov002_0227adb8(
+        Ov002_StartSpecialSummonAskPosition(
                 effect->player, DUEL.players[effect->player & 1].hand + index, 1, 0);
         return 0;
     }

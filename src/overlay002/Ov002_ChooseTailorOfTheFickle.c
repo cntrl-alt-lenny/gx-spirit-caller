@@ -3,7 +3,7 @@
 extern char *Card_GetName(int id);
 extern void Ov002_AddTarget(Ov002Effect *effect, int player, int slot);
 extern int Ov002_FitsNewEquipTarget(Ov002Effect *effect, int player, int slot);
-extern int Ov002_CountSlotsWhere(void *effect, Ov002SlotTest test);
+extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
 extern int Ov002_IsTargetPicked(void);
 extern void Ov002_FormatText(char *destination, int format, const char *replacement);
 

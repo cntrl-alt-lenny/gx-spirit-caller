@@ -196,7 +196,7 @@ finish_request:
                             block->state = SOUND_BLOCK_READY;
                             if (!(block->id & SOUND_ID_BUILT)) {
                                 NNS_SndArcSetFileAddress(block->id,
-                                                         (int)SOUND_BLOCK_DATA(block));
+                                                         SOUND_BLOCK_DATA(block));
                             }
                             OS_RestoreIrq(irq);
                         }

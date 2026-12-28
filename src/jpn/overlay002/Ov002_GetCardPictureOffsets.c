@@ -1,17 +1,18 @@
+struct Ov002Animation;
 #include "../game/ov002_view.h"
 #include "../game/ov002_field.h"
 
 /* A label inside the board view that starts at gOv002_BoardView. */
 extern struct { char pad[0x90]; Ov002Selection cursor; } data_ov002_022d1830;
-extern Ov002BoardEntries gOv002_BoardView;
+extern Ov002BoardView gOv002_BoardView;
 extern short gOv002_PictureIndexByArea[][3];
 
 /* The column of the selected card picks one of three pairs of offsets. For a hand card it is the
  * place in the visible part of the hand, modulo 3. For other areas a table gives it. */
-int Ov002_GetCardPictureOffsets(void *unusedEffects, int *pictureOffset, int *paletteOffset) {
+int Ov002_GetCardPictureOffsets(struct Ov002Animation *unusedEffects, u32 *pictureOffset, u32 *paletteOffset) {
     Ov002Selection selected;
     int column;
-    Ov002BoardEntries *board = &gOv002_BoardView;
+    Ov002BoardEntries *board = &gOv002_BoardView.entries;
 
     selected.raw = data_ov002_022d1830.cursor.raw;
     if (selected.location.area == HAND) {

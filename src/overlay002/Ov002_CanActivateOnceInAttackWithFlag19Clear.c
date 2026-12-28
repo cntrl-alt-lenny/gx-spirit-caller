@@ -1,18 +1,12 @@
+#include "game/ov002_effect.h"
 #include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
 
-typedef struct {
-    u16 pad;
-    u16 side : 1;
-    u16 slot : 5;
-} Arg;
+extern int Ov002_CanActivateOncePerTurn(Ov002Effect *effect, Ov002Effect *unusedContext);
 
-struct Ov002Effect;
-extern int Ov002_CanActivateOncePerTurn(Arg *effect, struct Ov002Effect *b);
-
-int Ov002_CanActivateOnceInAttackWithFlag19Clear(Arg *a, struct Ov002Effect *b)
+int Ov002_CanActivateOnceInAttackWithFlag19Clear(Ov002Effect *a, Ov002Effect *b)
 {
-    u32 side = a->side & 1;
+    u32 side = a->player & 1;
 
     if ((gOv002_Duel.players[side].slots[PLAYER_EFFECTS].flags >> 0x13) & 1) {
         return 0;

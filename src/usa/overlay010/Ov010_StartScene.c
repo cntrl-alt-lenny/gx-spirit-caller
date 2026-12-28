@@ -67,9 +67,9 @@ int Ov010_StartScene(int mode) {
     G2d_ReserveSpriteSlots(&gOv010_Scene.sprites, 0, 128, 0);
     NNS_G2dInitAnimCtrl(&gOv010_AnimationControl);
     Text_LoadHalfWidthFonts(15);
-    CardData_SetWork(gOv010_Scene.gameText);
-    gOv010_Scene.gameText[0] = gSave.language;
-    CardData_Load(gOv010_Scene.gameText[0]);
+    CardData_SetWork(&gOv010_Scene.gameText);
+    gOv010_Scene.gameText.language = gSave.language;
+    CardData_Load(gOv010_Scene.gameText.language);
     gOv010_Scene.cardPage = CardText_GetState();
     gOv010_Scene.mode = mode;
     switch (mode) {

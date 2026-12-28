@@ -17,7 +17,7 @@ enum {
 /* Writes the text and the words of the buttons, and puts the border around them. */
 int Ov009_LayOutDialog(Dialog *dialog, int type, int text) {
     char string[256];
-    int tiles;
+    char *tiles;
     int rows, tile, planes;
     u16 *map;
 
@@ -58,8 +58,8 @@ int Ov009_LayOutDialog(Dialog *dialog, int type, int text) {
         break;
     }
 
-    tiles = (int)Vram_GetBankBaseCD();
-    MIi_CpuClearFast(0, (void *)TEXT_TILES(tiles), DIALOG_COLUMNS * DIALOG_ROWS * TILE_SIZE);
+    tiles = Vram_GetBankBaseCD();
+    MIi_CpuClearFast(0, TEXT_TILES(tiles), DIALOG_COLUMNS * DIALOG_ROWS * TILE_SIZE);
     Text_InitArea(&gTextState, DIALOG_COLUMNS, DIALOG_ROWS);
     Text_DrawWithOutline(&gTextState, string, TEXT_TILES(tiles), 2, 2, 12);
     dialog->height = gTextState.y + 12;

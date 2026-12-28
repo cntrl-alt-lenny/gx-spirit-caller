@@ -1,7 +1,9 @@
+#include "game/power.h"
+
 #include <nitro/pm.h>
 
 extern void PMi_DummyCallback(int value, int *ptr);
-extern int PM_ForceToPowerOffAsync(void (*cb)(int result, int *out), int *out);
+extern int PM_ForceToPowerOffAsync(PowerCallback callback, int *out);
 
 int PM_ForceToPowerOff(void) {
     int out;

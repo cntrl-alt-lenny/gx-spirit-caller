@@ -4,7 +4,7 @@ extern int Ov002_CanActivateReviveUnmarkedSelf(Ov002Effect *effect, Ov002Effect 
 extern void Ov002_QueueAddSlotEffectForCopy(int copy, int effect, int kind, unsigned short value);
 extern int Ov002_FindInGrave(int player, int copy);
 extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
-extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
 /* Puts a lasting effect on this copy of the card, then summons it from the graveyard if it may be
  * summoned. The effect is put on it either way. */
@@ -23,7 +23,7 @@ int Ov002_ResolveTwinHeadedBehemoth(Ov002Effect *effect, Ov002Effect *context) {
     player = effect->player;
     if (Ov002_CanSpecialSummonFromGrave(player, player, graveIndex) != 0) {
         player = effect->player;
-        func_ov002_0227adb8(player, &DUEL.players[player & 1].grave[graveIndex], 1, 1);
+        Ov002_StartSpecialSummonAskPosition(player, &DUEL.players[player & 1].grave[graveIndex], 1, 1);
     }
 done:
     return 0;

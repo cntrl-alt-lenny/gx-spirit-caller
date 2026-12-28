@@ -1,33 +1,18 @@
-typedef struct {
-    unsigned char f0;
-    unsigned char kind;
-    unsigned char level;
-    unsigned char flags;
-} player_0203e460_t;
-
-typedef struct {
-    char              _0[0x444];
-    player_0203e460_t players[0xb];
-    char              _470[0x89e];
-    unsigned char     state;
-    char              _d0f[0x3];
-    unsigned char     count;
-    unsigned char     self;
-} game_0203e460_t;
+#include "../game/dwc_session.h"
 
 extern void DwcAp_RecordError(int a0);
 extern int WCM_EndSearchAsync(void);
 
-int DwcAp_SelectCandidate(game_0203e460_t *g, int r) {
+int DwcAp_SelectCandidate(DwcApWork *g, int r) {
     unsigned int i;
     unsigned int count;
 
     if (r == 0x11) {
         return r;
     }
-    count = g->count;
+    count = g->foundCount;
     for (i = 0; i < count; i = (unsigned char)(i + 1)) {
-        if (g->players[i].f0 == 0) {
+        if (g->foundState[i].result == 0) {
             break;
         }
     }
@@ -47,13 +32,13 @@ int DwcAp_SelectCandidate(game_0203e460_t *g, int r) {
         if (count == i) {
             return r;
         }
-        if (g->players[i].level < 0x14) {
+        if (g->foundState[i].level < 0x14) {
             return r;
         }
     }
-    g->self = i;
+    g->joinIndex = i;
     if (WCM_EndSearchAsync() != 1) {
-        g->state = r;
+        g->unkd0e = r;
         r = 7;
     }
     return r;

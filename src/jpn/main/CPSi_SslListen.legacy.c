@@ -5,7 +5,7 @@
 
 #include "../game/cps.h"
 
-extern void CPSi_TcpListenRaw(void *self);
+extern void CPSi_TcpListenRaw(CpsSocket *self);
 extern int ssl_listen_try(CpsSocket *socket);
 
 void CPSi_SslListen(CpsSocket *socket) {

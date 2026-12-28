@@ -1,6 +1,6 @@
 #include <nitro/os_sync.h>
 
-extern int gSoundLoaderThread;
+extern struct OSThread gSoundLoaderThread;
 extern int Sound_GetPendingWork(void);
 extern int Sound_GetStreamShortageLevel(void);
 

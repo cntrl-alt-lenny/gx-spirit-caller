@@ -6,7 +6,7 @@
 #include "game/ov000_story.h"
 
 void Ov000_LoadWindowFrame(int first) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     StoryWindow *window = &gOv000_Story_Window;
 
     if (first == 0) {

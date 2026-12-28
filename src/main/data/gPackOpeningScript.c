@@ -1,8 +1,8 @@
 /* gPackOpeningScript: the script of a pack that opens and its cards (Ov008_StartOpeningScript). */
 #include "game/script_player.h"
 
-extern char data_020f87f0[];
-extern char data_020f89b0[];
+extern char gPackOpeningModelCommands0[];
+extern char gPackOpeningModelCommands1[];
 
 struct {
     unsigned int begin;
@@ -11,8 +11,8 @@ struct {
 } gPackOpeningScript = {
     SCRIPT_BEGIN,
     {
-        { data_020f87f0, 3 },
-        { data_020f89b0, 3 },
+        { gPackOpeningModelCommands0, 3 },
+        { gPackOpeningModelCommands1, 3 },
     },
     SCRIPT_END,
 };

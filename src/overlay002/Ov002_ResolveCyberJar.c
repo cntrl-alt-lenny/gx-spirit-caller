@@ -23,7 +23,7 @@ extern int Ov002_CanSpecialSummon(int player);
 extern int Ov002_CanSpecialSummonCard(int player, int cardId);     /* may the player Special Summon it? */
 extern int Ov002_QueueMoveCopyDeckToHand(int player, Ov002CardWord *card, int show);
 extern void Ov002_QueueShowTargetAtDeckTop(int player);
-extern void Ov002_QueueShuffleMonsterSlots(unsigned player, unsigned mask);    /* shuffles face-down cards */
+extern void Ov002_QueueShuffleMonsterSlots(unsigned int player, unsigned int mask);    /* shuffles face-down cards */
 extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
 extern int Ov002_QueueDestroyCardInBattleBuffer(Ov002Effect *effect, int battleSide);
 extern void Ov002_QueueSendCardId(int player, int cardId);
@@ -33,7 +33,7 @@ extern void Ov002_QueueHandShuffle(int player);
 extern void Ov002_QueueWait(int threshold);
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
-extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
 /* Requests destruction of all monsters. Then each player, the turn player first, picks up to five
  * cards. A monster up to Level 4 that can be summoned is placed on the field, face down or face
@@ -90,7 +90,7 @@ int Ov002_ResolveCyberJar(Ov002Effect *effect) {
         return 0x7a;
     case 0x7d:
         side = LIST_CARDS[0].player;
-        func_ov002_0227adb8(side, LIST_CARDS, 0, 0);
+        Ov002_StartSpecialSummonAskPosition(side, LIST_CARDS, 0, 0);
         SUMMONED_ZONES(side) |= 1 << Ov002_FindFreeMonsterZone(side);
         return 0x7a;
     case 0x7c:

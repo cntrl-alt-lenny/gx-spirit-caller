@@ -1,25 +1,17 @@
+#include "game/dwc_session.h"
+
 #include <nitro/dwc_friend.h>
 
-typedef struct {
-    unsigned int f_0;
-    unsigned int f_4;
-} obj_t;
+#include "game/console_ids.h"
 
-typedef struct {
-    unsigned long long a;
-    unsigned long long b;
-    int valid;
-} Ids;
 
-extern void DWC_Auth_GetId(Ids *out);
-
-int DWCi_Acc_CheckConsoleUserId(obj_t *p) {
-    Ids ids;
+int DWCi_Acc_CheckConsoleUserId(DwcRecord *p) {
+    ConsoleIds ids;
 
     DWC_Auth_GetId(&ids);
-    if (ids.valid) {
-        return ids.a == DWCi_Acc_GetUserId(p);
+    if (ids.isValid) {
+        return ids.userId == DWCi_Acc_GetUserId(p);
     } else {
-        return ids.b == DWCi_Acc_GetUserId(p);
+        return ids.newUserId == DWCi_Acc_GetUserId(p);
     }
 }

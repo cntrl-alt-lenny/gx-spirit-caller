@@ -12,7 +12,7 @@ extern void *DArray_GetItem(struct DArray *array, int index);
 extern int DArray_GetCount(void *array);
 extern void *DArray_CreateArray(int elemSize, int count, void (*disposeItem)(void *item));
 
-void *GsNat_AddNegotiation(void)
+struct GsNatNegotiation *GsNat_AddNegotiation(void)
 {
     u32 buf[0x10] = {0};
     int r;

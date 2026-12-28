@@ -2,7 +2,7 @@
 #include "../game/ov002_chain.h"
 
 /* A result above one accepts immediately. One still requires a valid target if tested. */
-int Ov002_CanActivateEffect(void *effect, void *context) {
+int Ov002_CanActivateEffect(Ov002Effect *effect, Ov002Effect *context) {
     Ov002EffectRecord *record;
     void *saved;
     int player, slot;

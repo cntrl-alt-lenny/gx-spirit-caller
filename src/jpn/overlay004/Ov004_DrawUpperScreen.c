@@ -108,8 +108,8 @@ void Ov004_DrawUpperScreen(void) {
 void Ov004_OpenUpperScreen(void) {
     ConnectScene *scene = &gOv004_Scene;
     const char *path;
-    BackgroundLoad icons;
-    BackgroundLoad load;
+    GraphicsLoadRequest icons;
+    GraphicsLoadRequest load;
     u16 palette[16];
     char *text;
     char *tiles;
@@ -245,7 +245,7 @@ void Ov004_OpenUpperScreen(void) {
 }
 
 /* The first step: both screens, texts and friends. A duel that is over counts for the friend. */
-int func_ov004_021caa64(void) {
+int Ov004_InitWirelessScene(void) {
     ConnectScene *scene = &gOv004_Scene;
 
     MI_CpuFill8(scene, 0, sizeof(ConnectScene));
@@ -271,7 +271,7 @@ int func_ov004_021caa64(void) {
     Text_LoadFonts(32);
     Text_LoadFontsTo(4, gOv004_FontMemory, FONT_MEMORY_SIZE);
     Text_SetLanguage(gSave.language);
-    CardData_SetWork(gOv004_Scene.cardData);
+    CardData_SetWork(&gOv004_Scene.cardData);
     CardData_Load(gSave.language);
     GameText_Load(gSave.language);
     GX_SetGraphicsMode(1, 0, 0);
@@ -394,7 +394,7 @@ int Ov004_ChooseFirstScreen(void) {
 }
 
 /* The third step: runs the screens, with a fade between them. */
-int func_ov004_021caf80(void) {
+int Ov004_RunWirelessScreens(void) {
     ConnectScene *scene = &gOv004_Scene;
 
     scene->isCursorHidden = 0;
@@ -481,7 +481,7 @@ int Ov004_CloseUpperScreen(void) {
 }
 
 /* The last step: ends the scene and goes to the next one. */
-int func_ov004_021cb1b0(void) {
+int Ov004_EndWirelessScene(void) {
     ConnectScene *scene = &gOv004_Scene;
     int player;
     u32 i;

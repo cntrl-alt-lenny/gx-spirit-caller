@@ -32,7 +32,7 @@ int Ov004_CompareWarpScans(WarpAccessPointList *found, WarpAccessPointList *befo
                 if (length == 1 && (now->name[0] == 0 || now->name[0] == ' ')) {
                     break;
                 }
-                if (memcmp(name, old->name, func_020aaddc(name)) == 0 &&
+                if (memcmp(name, old->name, Runtime_GetStringLength(name)) == 0 &&
                     memcmp(&now->bssid, &old->bssid, 4) == 0 && now->encrypted != old->encrypted &&
                         now->encrypted == 0) {
                     hit = 1;
@@ -57,7 +57,7 @@ int Ov004_CompareWarpScans(WarpAccessPointList *found, WarpAccessPointList *befo
         for (j = 0; j < before->count; j++) {
             memcpy(other, old->name, 0x20);
             other[old->nameLength] = 0;
-            if (memcmp(other, gOv004_WarpNetworkName, func_020aaddc(gOv004_WarpNetworkName)) == 0 &&
+            if (memcmp(other, gOv004_WarpNetworkName, Runtime_GetStringLength(gOv004_WarpNetworkName)) == 0 &&
                 old->encrypted == 0) {
                 wasOpen = 1;
                 break;
@@ -67,8 +67,8 @@ int Ov004_CompareWarpScans(WarpAccessPointList *found, WarpAccessPointList *befo
         for (i = 0; i < found->count; i++) {
             memcpy(other, now->name, 0x20);
             other[now->nameLength] = 0;
-            if (func_020aaddc(other) == func_020aaddc(gOv004_WarpNetworkName) &&
-                memcmp(other, gOv004_WarpNetworkName, func_020aaddc(gOv004_WarpNetworkName)) == 0 &&
+            if (Runtime_GetStringLength(other) == Runtime_GetStringLength(gOv004_WarpNetworkName) &&
+                memcmp(other, gOv004_WarpNetworkName, Runtime_GetStringLength(gOv004_WarpNetworkName)) == 0 &&
                     now->encrypted == 0) {
                 isOpen = 1;
                 break;

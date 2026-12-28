@@ -1,18 +1,10 @@
 #include <nitro/types.h>
 
-typedef struct {
-    u16 id;
-    u16 f2;
-    u16 f4;
-    u16 f6;
-} ScanEntry;
-
-/* Defined with a u16 key. With that here the id is cut to 16 bits first, which does not match. */
-extern void *Ov002_FindFusionRecipe(int key);
+#include "game/ov002_fusion_recipe.h"
 
 int Ov002_GetFusionMaterialRequirement(int key, int idx)
 {
-    ScanEntry *e;
+    FusionRecipe *e;
     switch (key) {
     case 0x157e:
         return 1;
@@ -29,9 +21,9 @@ int Ov002_GetFusionMaterialRequirement(int key, int idx)
     if (e == 0)
         return 0;
     switch (idx) {
-    case 0: return e->f2;
-    case 1: return e->f4;
-    case 2: return e->f6;
+    case 0: return e->materials[0];
+    case 1: return e->materials[1];
+    case 2: return e->materials[2];
     }
     return 0;
 }

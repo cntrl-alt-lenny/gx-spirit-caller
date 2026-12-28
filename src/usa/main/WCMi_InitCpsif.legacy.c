@@ -1,5 +1,5 @@
 #include <nitro/os_sync.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 /* Seen here as one WcmCpsifWork, though it spans three data: gWcmCpsifWork (0x00, 4 bytes),
  * gWCM_SendDcfThreadQueue (0x04, 8 bytes) and gWcmCpsifMutex (0x0c: the mutex, then sendResult and

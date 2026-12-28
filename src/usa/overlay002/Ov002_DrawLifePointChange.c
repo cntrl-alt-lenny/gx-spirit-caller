@@ -40,9 +40,9 @@ void Ov002_DrawLifePointChange(Ov002StatusPanel *self, int side) {
             y -= offset / 2;
             break;
         }
-        G2x_SetBlendAlpha_((int *)0x04000050, 0, 0x3f, 16 - offset, offset);
+        G2x_SetBlendAlpha_((volatile unsigned short *)0x04000050, 0, 0x3f, 16 - offset, offset);
     } else if (self->changeTimer == 0x80) {
-        G2x_SetBlendAlpha_((int *)0x04000050, 0, 0x3f, 16, 0);
+        G2x_SetBlendAlpha_((volatile unsigned short *)0x04000050, 0, 0x3f, 16, 0);
     } else {
         offset = (0x80 - self->changeTimer) / 8;
         switch (self->changeMode) {
@@ -56,7 +56,7 @@ void Ov002_DrawLifePointChange(Ov002StatusPanel *self, int side) {
             y += offset / 2;
             break;
         }
-        G2x_SetBlendAlpha_((int *)0x04000050, 0, 0x3f, 16 - offset, offset);
+        G2x_SetBlendAlpha_((volatile unsigned short *)0x04000050, 0, 0x3f, 16 - offset, offset);
     }
     n = 0;
     offset = self->change[side] >= 0 ? self->change[side] : -self->change[side];

@@ -1,3 +1,4 @@
+#include "game/ov002_duel.h"
 #include "game/ov002_areas.h"
 
 /* Ov002_SendHandCardToGrave: C-42 — pass-through with appended literals (14, 0, 0).
@@ -7,7 +8,7 @@
  *   add sp, #8; pop
  */
 
-extern void Ov002_QueueHandCardDeparture(int player, void *card, int flags, int kind, int active,
+extern void Ov002_QueueHandCardDeparture(int player, Ov002CardWord *card, int flags, int kind, int active,
         int mode);
 
 void Ov002_SendHandCardToGrave(int a, void *b, int c) {

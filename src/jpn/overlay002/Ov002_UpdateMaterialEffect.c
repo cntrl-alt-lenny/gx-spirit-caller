@@ -1,3 +1,5 @@
+struct Ov002EffectPoint;
+struct Ov002BoardEntries;
 #include "game/ov002_ai_cards.h"
 #include "../game/ov002_animation.h"
 
@@ -5,10 +7,9 @@ enum { TRIBUTE_SPRITE_EFFECT = 0x3a, FUSION_SPRITE_EFFECT = 0x36 };
 #define MATERIAL_SPRITE_EFFECT(argument) \
     ((argument) == 0 ? TRIBUTE_SPRITE_EFFECT : FUSION_SPRITE_EFFECT)
 
-extern char gOv002_BoardView[];
-extern void *Ov002_FetchBoardCardEntry(char *board, int player, int area, int index);
-extern int Ov002_GetDuelEffectPosition(Ov002Animation *effects, int player, int area, int index,
-        int *out);
+extern Ov002BoardView gOv002_BoardView;
+extern Ov002BoardCard *Ov002_FetchBoardCardEntry(struct Ov002BoardEntries *board, int player, int area, int index);
+extern int Ov002_GetDuelEffectPosition(Ov002Animation *effects, int player, int area, int index, struct Ov002EffectPoint *out);
 struct SoundEntry;
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
@@ -29,7 +30,7 @@ int Ov002_UpdateMaterialEffect(Ov002Animation *self) {
     case 0: {
         Ov002BoardLocation selection = self->selected;
         Ov002SpriteEffect *array = gOv002_SpriteEffects;
-        Ov002BoardCard *entry = Ov002_FetchBoardCardEntry(gOv002_BoardView, selection.player,
+        Ov002BoardCard *entry = Ov002_FetchBoardCardEntry(&gOv002_BoardView.entries, selection.player,
                 selection.area, selection.index);
         int flags;
 
@@ -37,7 +38,7 @@ int Ov002_UpdateMaterialEffect(Ov002Animation *self) {
             break;
         }
         Ov002_GetDuelEffectPosition(self, selection.player, selection.area, selection.index,
-                &self->position.x);
+                &self->position);
         if (self->argument == 0) {
             int flag;
 

@@ -82,7 +82,7 @@ void Ov002_DrawBoardCard(Ov002BoardCard *card) {
         }
         sprite.attr = (sprite.attr & ~0xc00) | 0x400;
         sprite.tile &= ~0xf000;
-        G2x_SetBlendAlpha_((int *)0x04001050, 0, 0x3f, a, 16 - a);
+        G2x_SetBlendAlpha_((volatile unsigned short *)0x04001050, 0, 0x3f, a, 16 - a);
     }
     NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &sprite, 1);
 }

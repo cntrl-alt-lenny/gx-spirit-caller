@@ -7,16 +7,16 @@
  *   else           -> v indexes gSceneTable[] (16B structs, 44 entries,
  *                      already carved, delinks.txt:20334-20336)
  * Element [0] is a genuine relocation (relocs.txt:19348 from:0x020c3bc0
- * kind:load to:0x02000c44) to the already-matched func_02000c44
+ * kind:load to:0x02000c44) to the already-matched Scene_ReturnOne
  * (`return 1;`) -- confirms the tagged-union reading above.
  * Callers: src/main/Scene_ReturnToPrevious.s:40, Scene_StartNext.s:16,
  * Scene_Run.s:274 (bl Scene_RequestByMode).
  * Not const: original section is .data (delinks.txt line 4), not .rodata.
  */
-extern int func_02000c44(void);
+extern int Scene_ReturnOne(void);
 
 int gSceneModeTargets[58] = {
-    (int)func_02000c44, 12, 24, -1, 14, -1, 15, -1, 16, -1,
+    (int)Scene_ReturnOne, 12, 24, -1, 14, -1, 15, -1, 16, -1,
     5, -1, 8, -1, 7, -1, 9, -1, 10, -1,
     11, -1, 2, -1, 18, -1, 19, -1, 20, -1,
     21, -1, 23, -1, 25, -1, 26, -1, 37, -1,

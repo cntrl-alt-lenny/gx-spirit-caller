@@ -20,6 +20,7 @@ typedef struct {
 
 extern Bank gNNS_G2dOamManagerBuffers[];
 extern u16 gOamManagerNextId;
+/* This caller computes the destination as an integer. Pointer arithmetic changes reserve. */
 extern void MIi_CpuClear16(int value, int dst, int size);
 
 static inline int all_free(u16 *table, u16 from, u16 to) {

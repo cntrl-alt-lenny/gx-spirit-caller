@@ -1,11 +1,13 @@
-/* Ov002_GetHandSendCostCount: classifies *p (a u16 id) against several id-range
+#include "game/ov002_effect.h"
+
+/* Ov002_GetHandSendCostCount: classifies p->id against several id-range
  * windows, returning 0/1/2. goto-mirrors the original branch structure
  * directly (leaf function, no stack frame).
  */
 
-int Ov002_GetHandSendCostCount(unsigned short *p)
+int Ov002_GetHandSendCostCount(Ov002Effect *p)
 {
-    int v = *p;
+    int v = p->id;
 
     if (v > 0x1661) goto L_ce8;
     if (v < 0x165f) goto L_cc4;

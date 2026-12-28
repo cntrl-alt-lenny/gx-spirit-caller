@@ -3,7 +3,7 @@
 #include "game/card_ids.h"
 #include "../game/ov002_chain.h"
 
-extern int func_ov002_021b9d20(int player, int slot);
+extern int Ov002_GetSlotSpellCounterCount(int player, int slot);
 extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 
 /* Tries to destroy the first face-up Pitch-Black Power Stone without counters that passes the flag
@@ -24,7 +24,7 @@ int Ov002_RecheckPitchBlackPowerStone(void) {
                 u32 flags = CURSOR_SLOT(cursor).flags;
                 if (((flags >> 6) & 1) == 0 &&
                         ((((flags >> 1) | (flags >> 2)) & 1) == 0 || EFFECTS.current != 0)) {
-                    if (func_ov002_021b9d20(player, slot) == 0) {
+                    if (Ov002_GetSlotSpellCounterCount(player, slot) == 0) {
                         Ov002_DestroySlotByCardId(player, slot, 0, 0);
                         return 1;
                     }

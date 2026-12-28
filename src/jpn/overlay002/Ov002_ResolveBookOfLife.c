@@ -4,7 +4,7 @@ extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002
 extern u32 Ov002_FindCard(u32 copy);
 extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 extern int Ov002_CanRemoveFromGrave(int player, int gravePlayer);
-extern void func_ov002_0227acc8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 extern void Ov002_QueueRemoveFromPlayByGraveCopy(int player, void *card, int opposing);
 
 /* Summons the first target, then removes the second from play. Each must still be in a graveyard,
@@ -19,7 +19,7 @@ int Ov002_ResolveBookOfLife(Ov002Effect *effect, Ov002Effect *context) {
             int index = (u16)(location >> 16);
 
             if (area == GRAVE && Ov002_CanSpecialSummonFromGrave(effect->player, player, index)) {
-                func_ov002_0227acc8(effect->player, &DUEL.players[player & 1].grave[index], 1, 0);
+                Ov002_StartSpecialSummonAskPosition(effect->player, &DUEL.players[player & 1].grave[index], 1, 0);
             }
         }
         return 0x7f;

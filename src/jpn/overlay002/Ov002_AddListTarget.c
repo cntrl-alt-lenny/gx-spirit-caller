@@ -2,8 +2,7 @@
 
 #define STORED_TARGETS 5            /* places in Ov002Effect.targets */
 
-extern void Ov002_StoreListTargetCopy(Ov002Effect *self, unsigned int side, unsigned int slot,
-        unsigned int card);
+extern void Ov002_StoreListTargetCopy(Ov002Effect *self, unsigned int side, unsigned int slot, unsigned int card);
 extern void Ov002_QueueShowTarget(int player, int area, int copy, int index);
 
 /* Adds a card picked by its copy number to the effect's targets. The first five are stored on the

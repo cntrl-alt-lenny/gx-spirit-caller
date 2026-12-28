@@ -3,7 +3,7 @@
 
 extern char gSndSeqPlayerPriorityList[];
 extern void InsertPrioList(SndSeqPlayer *player);
-extern void InsertPlayerList(void *a, void *p);
+extern void InsertPlayerList(SndPlayerGroup *a, SndSeqPlayer *p);
 
 void SetPlayerPriority(SndSeqPlayer *player, int priority) {
     SndPlayerGroup *group = player->group;

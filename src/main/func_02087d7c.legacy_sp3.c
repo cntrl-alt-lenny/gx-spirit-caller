@@ -1,10 +1,12 @@
-extern void func_02095130(int playerNumber, int trackMask, int value);
+#include "game/library_objects.h"
 
-/* Gives `value` to func_02095130 for the tracks in `trackMask` of the player behind `handle`, if
+extern void Snd_WriteTrackParam26(int playerNumber, int trackMask, int value);
+
+/* Gives `value` to Snd_WriteTrackParam26 for the tracks in `trackMask` of the player behind `handle`, if
  * it has one. */
-void func_02087d7c(unsigned char **handle, unsigned int trackMask, int value) {
-    unsigned char *player = *handle;
+void func_02087d7c(SndHandle *handle, unsigned int trackMask, int value) {
+    SndSeqPlayer *player = handle->player;
 
     if (player == 0) return;
-    func_02095130(player[0x3c], trackMask, value); /* 0x3c: the player's number */
+    Snd_WriteTrackParam26(player->playerNo, trackMask, value);
 }

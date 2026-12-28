@@ -40,7 +40,7 @@ enum {
 /* Icons of a row: numbers in Tutorial.iconCells. */
 enum { ICON_OPEN, ICON_CLOSED, ICON_NEW, ICONS };
 
-typedef struct {
+typedef struct Tutorial {
     int chosen;                     /* the item where the cursor goes when the list is drawn */
     int page;
     int fade, fadeLength;
@@ -93,9 +93,8 @@ typedef struct {
 #define INDEX_ROW 16
 enum { KIND_NAME, KIND_TEXT };
 
-typedef struct FsFile {
-    int unk00[18];
-} File;                             /* an open file of game/file_system.h */
+#include "game/fs_file.h"
+typedef FsFile File;
 
 /* Texts of the game that are headings. */
 #define FIRST_HEADING 0x28a
@@ -110,7 +109,7 @@ extern int gGxDmaChannel;           /* the DMA channel for video memory; -1: cop
 extern char *gTutorialTreePath;         /* "/DataRoom/tutotree.bin" */
 
 extern char *STD_SearchString(char *text, char *pattern);
-extern int File_Read(File *file, void *dst, int length);     /* reads from a file */
+extern int File_Read(struct FsFile *file, void *dst, int length);     /* reads from a file */
 /* Finds out what may be in the list, and what the player has read. */
 extern void Tutorial_ListShown(u32 *shown, u32 *read);
 /* The first only finds out where a text ends, for Text_GetEndPoint; the second draws it into tiles
@@ -655,10 +654,10 @@ int Ov010_BlendTutorialOut(int time) {
     weight = left * BLEND_TOTAL / total;
     REG_DB_BG0CNT |= BGCNT_MOSAIC;
     rest = BLEND_TOTAL - weight;
-    G2x_SetBlendAlpha_((u16 *)&REG_DB_BLDCNT, PLANE_BG0 | PLANE_OBJ, PLANE_BG3, weight, rest);
+    G2x_SetBlendAlpha_(&REG_DB_BLDCNT, PLANE_BG0 | PLANE_OBJ, PLANE_BG3, weight, rest);
     REG_BG1CNT |= BGCNT_MOSAIC;
     REG_BG2CNT |= BGCNT_MOSAIC;
-    G2x_SetBlendAlpha_((u16 *)&REG_BLDCNT, PLANE_BG1 | PLANE_BG2, PLANE_BG3, weight, rest);
+    G2x_SetBlendAlpha_(&REG_BLDCNT, PLANE_BG1 | PLANE_BG2, PLANE_BG3, weight, rest);
     if (tutorial->flags.cardShown == 0 && tutorial->flags.cardLoading == 0) {
         gOv010_Scene.cardWeight = 0;
     } else {
@@ -705,10 +704,10 @@ int Ov010_BlendTutorialIn(int time) {
     rest = left * BLEND_TOTAL / total;
     REG_DB_BG0CNT |= BGCNT_MOSAIC;
     weight = BLEND_TOTAL - rest;
-    G2x_SetBlendAlpha_((u16 *)&REG_DB_BLDCNT, PLANE_BG0 | PLANE_OBJ, PLANE_BG3, weight, rest);
+    G2x_SetBlendAlpha_(&REG_DB_BLDCNT, PLANE_BG0 | PLANE_OBJ, PLANE_BG3, weight, rest);
     REG_BG1CNT |= BGCNT_MOSAIC;
     REG_BG2CNT |= BGCNT_MOSAIC;
-    G2x_SetBlendAlpha_((u16 *)&REG_BLDCNT, PLANE_BG1 | PLANE_BG2, PLANE_BG3, weight, rest);
+    G2x_SetBlendAlpha_(&REG_BLDCNT, PLANE_BG1 | PLANE_BG2, PLANE_BG3, weight, rest);
     if (tutorial->flags.cardShown == 0 && tutorial->flags.cardLoading == 0) {
         gOv010_Scene.cardWeight = 0;
     } else {

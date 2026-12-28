@@ -10,38 +10,27 @@ extern void CARDi_SetCardDma(void);
 extern void CARDi_OnReadCard(void);
 extern char File_ReadRomLocked[];
 
-typedef struct {
-    char pad0[0x1c];
-    unsigned int pos;
-    unsigned int addr;
-    unsigned int len;
-    unsigned int dma;
-} Cart;
+#include "../game/card_service.h"
 
 typedef struct {
     char pad[0x60];
     unsigned int w60;
 } Hw;
 
-extern Cart gCartridgeState;
 extern Hw *gCardRomHeader;
 
-typedef struct {
-    int f0;
-    unsigned int ctrl;
-} Req;
 
-int CARDi_TryReadCardDma(Req *out) {
-    Cart *const d = &gCartridgeState;
-    unsigned int addr = d->addr;
-    unsigned int len = d->len;
+int CARDi_TryReadCardDma(CardRomReader *out) {
+    CardService *const d = &gCartridgeState;
+    unsigned int addr = d->dest;
+    unsigned int len = d->remaining;
     int ok = 0;
     int aligned = 0;
     int dmaSafe = 0;
     int dmaValid = 0;
     unsigned int off = addr & 0x1f;
 
-    if (off == 0 && d->dma <= 3) {
+    if (off == 0 && (unsigned int)d->dma <= 3) {
         dmaValid = 1;
     }
     if (dmaValid) {
@@ -60,7 +49,7 @@ int CARDi_TryReadCardDma(Req *out) {
         }
     }
     if (dmaSafe) {
-        if (((d->pos | len) & 0x1ff) == 0) {
+        if (((d->source | len) & 0x1ff) == 0) {
             aligned = 1;
         }
     }

@@ -1,7 +1,7 @@
 #include "game/ov010_core.h"
 
 void Ov010_LoadBackground(u32 layer, int highSlot, u32 file) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     void *data;
     int index;
 

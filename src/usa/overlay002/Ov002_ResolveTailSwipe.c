@@ -3,7 +3,7 @@
 
 extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_GetSlotLevel(int player, int slot);
-extern int Ov002_CountSlotsWhere(void *effect, Ov002SlotTest test);
+extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
 extern int Ov002_EffectFitsUnmarkedSlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_AskYesNo(int text);
 extern int Ov002_IsTargetPicked(void);

@@ -3,6 +3,7 @@
 #include "game/ov000_story.h"
 
 extern int Save_CheckBackup(void);
+/* The read error handler has no return value. */
 extern void Scene_SetFunction(void (*scene)(void));
 extern void ErrorScreen_HaltOnRead(void);
 extern int Save_Write(void);                 /* writes; 1: without an error */

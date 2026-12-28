@@ -1,8 +1,8 @@
 #include "game/library_objects.h"
 
-void PMi_AppendList(SndSleepCallback **head, SndSleepCallback *new_node) {
-    SndSleepCallback *tail;
-    SndSleepCallback *next;
+void PMi_AppendList(PmCallback **head, PmCallback *new_node) {
+    PmCallback *tail;
+    PmCallback *next;
 
     if (head == 0) {
         return;

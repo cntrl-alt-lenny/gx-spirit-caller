@@ -9,14 +9,14 @@ int Ov004_StartWarpWcm(void (*handler)(int message, int value), void *memory, in
     int irq = OS_DisableIrq();
 
     gOv004_WarpJoinKey = memory;
-    gOv004_WarpWcmConfig = (ClientBuffers *)ALIGN_AFTER(memory, 0x60, 4);
-    gOv004_WarpWcmWork = (u8 *)ALIGN_AFTER(gOv004_WarpWcmConfig, sizeof(ClientBuffers), 32);
+    gOv004_WarpWcmConfig = (WcmConfig *)ALIGN_AFTER(memory, 0x60, 4);
+    gOv004_WarpWcmWork = (u8 *)ALIGN_AFTER(gOv004_WarpWcmConfig, sizeof(WcmConfig), 32);
     gOv004_WarpJoinDesc = (ClientNetwork *)ALIGN_AFTER(gOv004_WarpWcmWork, WCM_WORK_SIZE, 32);
-    gOv004_WarpWcmConfig->storage =
+    gOv004_WarpWcmConfig->apListBuffer =
         (void *)ALIGN_AFTER(gOv004_WarpJoinDesc, sizeof(ClientNetwork), 32);
-    gOv004_WarpWcmConfig->capacity = (u32)memory + size - (u32)gOv004_WarpWcmConfig->storage;
-    gOv004_WarpWcmConfig->unk0c = 0;
-    gOv004_WarpWcmConfig->initMode = 3;
+    gOv004_WarpWcmConfig->apListSize = (u32)memory + size - (u32)gOv004_WarpWcmConfig->apListBuffer;
+    gOv004_WarpWcmConfig->apListMode = 0;
+    gOv004_WarpWcmConfig->dmaNo = 3;
     gOv004_WarpWcmHandler = handler;
     if (gOv004_WarpDriverState == 0) {
         if (WCM_Init(gOv004_WarpWcmWork, WCM_WORK_SIZE) != 0) {

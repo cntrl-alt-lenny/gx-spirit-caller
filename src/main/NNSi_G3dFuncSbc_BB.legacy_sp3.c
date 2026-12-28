@@ -9,8 +9,14 @@ typedef struct {
     u8 pad[0xfc];
     u32 f_fc;
 } state_021a18b8_t;
+#include "game/matrix44.h"
+
 struct M44 {
-    int m[16];
+    union {
+        Matrix44 value;
+        int m[16];
+        struct { Vec3 axis; int w; } rows[4];
+    };
 };
 struct Mtx43;
 struct Mtx44;
@@ -18,12 +24,13 @@ extern state_021a18b8_t gG3dGlobal;
 extern int gNNS_G3dGlb_CameraMtx;
 extern int gG3dBillboardPosition[3], gG3dBillboardScale[3];
 extern int gG3dBillboardCommands[], gG3dBillboardCommands_PopAndMode[], gG3dBillboardRotation[];
-extern state_021a18b8_t *G3d_GetInverseModelViewMatrix(void);
-extern state_021a18b8_t *G3d_GetModelViewMatrix(void);
-extern int *NNS_G3dGlbGetInvV(void);
+extern struct Mtx43 *G3d_GetInverseModelViewMatrix(void);
+extern struct Mtx43 *G3d_GetModelViewMatrix(void);
+struct MtxFx43;
+extern struct MtxFx43 *NNS_G3dGlbGetInvV(void);
 extern void MTX_Copy43To44_(struct Mtx43 *src, struct Mtx44 *dst);
-extern void MTX_Concat44(struct M44 *left, struct M44 *right, struct M44 *out);
-extern int VEC_Mag(int *v);
+extern void MTX_Concat44(Matrix44 *left, Matrix44 *right, Matrix44 *out);
+extern int VEC_Mag(Vec3 *v);
 
 void NNSi_G3dFuncSbc_BB(G3dRenderState *ctx, int mode) {
     int n = 2;
@@ -71,18 +78,18 @@ void NNSi_G3dFuncSbc_BB(G3dRenderState *ctx, int mode) {
         while (G3X_GetClipMtx(matrix.m) != 0) {
         }
         if (gG3dGlobal.f_fc & 1) {
-            MTX_Copy43To44_((struct Mtx43 *)G3d_GetModelViewMatrix(), (struct Mtx44 *)& temp0);
-            MTX_Concat44(&matrix, &temp0, &matrix);
+            MTX_Copy43To44_(G3d_GetModelViewMatrix(), (struct Mtx44 *)& temp0);
+            MTX_Concat44(&matrix.value, &temp0.value, &matrix.value);
         } else if (gG3dGlobal.f_fc & 2) {
             MTX_Copy43To44_((struct Mtx43 *)& gNNS_G3dGlb_CameraMtx, (struct Mtx44 *)& temp1);
-            MTX_Concat44(&matrix, &temp1, &matrix);
+            MTX_Concat44(&matrix.value, &temp1.value, &matrix.value);
         }
         pos[0] = matrix.m[12];
         pos[1] = matrix.m[13];
         pos[2] = matrix.m[14];
-        scale[0] = VEC_Mag(matrix.m);
-        scale[1] = VEC_Mag(&matrix.m[4]);
-        scale[2] = VEC_Mag(&matrix.m[8]);
+        scale[0] = VEC_Mag(&matrix.rows[0].axis);
+        scale[1] = VEC_Mag(&matrix.rows[1].axis);
+        scale[2] = VEC_Mag(&matrix.rows[2].axis);
         if (gG3dGlobal.f_fc & 1) {
             *(volatile u32 *)0x04000400 = 0x171012;
             MIi_CpuSend32(gG3dBillboardCommands_PopAndMode, (void *)0x04000400, 8);

@@ -1,15 +1,15 @@
 #include <nnsys/snd_arc.h>
 #include <nnsys/snd_arc_info.h>
 
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
-extern int NNSi_SndArcLoadFile(int file, SndHeapDisposeCallback dispose, int arg1, int arg2,
+extern void *NNSi_SndArcLoadFile(int file, SndHeapDisposeCallback dispose, int arg1, int arg2,
     SndHeap *heap);
 extern void Snd_DisposeWaveArchive(void *memory, int size, int arc, int file);
 
 /* Like Snd_GetOrLoadBank, for a wave archive file. */
-int Snd_GetOrLoadWaveArchive(int file, SndHeap *heap, int setAddress) {
-    int address;
+void *Snd_GetOrLoadWaveArchive(int file, SndHeap *heap, int setAddress) {
+    void *address;
     void *arc;
 
     address = NNS_SndArcGetFileAddress(file);

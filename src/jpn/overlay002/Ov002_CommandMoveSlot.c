@@ -1,6 +1,5 @@
 #include "../game/ov002_command.h"
 
-struct Ov002B2240Arg;
 extern Ov002CardWord gOv002_MovingCard;
 
 extern int gOv002_DuelInfo[];
@@ -11,7 +10,7 @@ extern void Ov002_AddToDuelRecord(int id, int amount);
 extern void Ov002_CopyDuelBytes(void *destination, const void *source, int size);
 extern void Ov002_ClearDuelBytes(void *dst, int size);
 extern void Ov002_RetargetSlotLinks(int oldSource, u16 newSource);
-extern void Ov002_ClearMoveEffectsExcept164F(struct Ov002B2240Arg *slot);
+extern void Ov002_ClearMoveEffectsExcept164F(Ov002Slot *slot);
 extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
 
 void Ov002_CommandMoveSlot(void) {
@@ -59,7 +58,7 @@ void Ov002_CommandMoveSlot(void) {
         Ov002_RetargetSlotLinks((u16)((u8)sourcePlayer | ((u8)sourceSlot << 8)),
                 (u16)((u8)targetPlayer | ((u8)targetSlot << 8)));
         if (targetSlot >= 5) {
-            Ov002_ClearMoveEffectsExcept164F((struct Ov002B2240Arg *)&SLOT(targetPlayer, targetSlot));
+            Ov002_ClearMoveEffectsExcept164F(&SLOT(targetPlayer, targetSlot));
             SLOT(targetPlayer, targetSlot).battlePosition = 0;
             SLOT(targetPlayer, targetSlot).counter = 0;
         }

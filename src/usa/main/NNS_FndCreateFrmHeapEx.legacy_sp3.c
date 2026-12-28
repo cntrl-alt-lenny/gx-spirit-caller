@@ -3,7 +3,8 @@
 struct FndHeapHead;
 extern void *InitFrameHeap(struct FndHeapHead *heap,void *end, unsigned short flags);
 
-void *NNS_FndCreateFrmHeapEx(unsigned int start, unsigned int len, unsigned short arg) {
+void *NNS_FndCreateFrmHeapEx(void *memory, unsigned int len, unsigned short arg) {
+    unsigned int start = (unsigned int)memory;
     unsigned int end = (len + start) & ~3u;
     unsigned int s = (start + 3) & ~3u;
     if (s > end || end - s < 0x30) {

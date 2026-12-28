@@ -1,8 +1,8 @@
 extern int strncmp(void *left, void *right, int count);
 extern void GsData_HandleAuthReply(void *self, int offset);
 extern void GsData_HandleProfileIdReply(void *self, int offset);
-extern void GsData_HandleGetDataReply(void *self, int offset);
-extern void GsData_HandleSetDataReply(void *self, int offset);
+extern void GsData_HandleGetDataReply(char *s, int unused1);
+extern void GsData_HandleSetDataReply(char *s, int unused1);
 
 extern char gGsDataAuthReplyKey[];
 extern char gGsDataProfileIdReplyKey[];

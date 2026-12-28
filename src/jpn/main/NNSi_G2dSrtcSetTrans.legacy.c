@@ -1,4 +1,4 @@
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 void NNSi_G2dSrtcSetTrans(G2dSrtControl *srt, short x, short y) {
     if (srt->type == G2D_SRT_ENABLED) {

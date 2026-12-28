@@ -28,8 +28,8 @@ extern int Ov002_AiPickStrongestByPosition(int player, u32 mask, int position);
 /* This wrapper forwards the slot from Ov002_AiPickMaskedMonsterByStats in r0. */
 extern int Ov002_AiPickFittingMonsterExcept(Ov002Effect *effect, int player, int attackOrder,
         int defenceOrder, int skipSlot);
-extern int Ov002_AiPickSlotByScore(int player, u32 mask, Ov002AiScore scoreSlot);
-extern int func_ov002_0228ccb0(int player, u32 mask, int excludeConditional);
+extern int Ov002_AiPickSlotByScore(int player, unsigned int mask, Ov002AiScore scoreSlot);
+extern int Ov002_AiPickPriorityOrStrongSlot(int player, u32 mask, int excludeConditional);
 extern int Ov002_AiPickWeakNonPrioritySlot(int player, u32 mask);
 extern int Ov002_AiChooseRandomFittingTarget(Ov002Effect *effect, int player);
 extern int Ov002_AiScoreFaceDownFlipMonster(int player, int slotIndex);
@@ -187,7 +187,7 @@ int Ov002_AiChooseEffectTarget(Ov002Effect *effect, Ov002Effect *previous, int p
     case 0x1a09:
     case 0x1a1e:
     case 0x1a9a:
-        slot = func_ov002_0228ccb0(1 - effect->player, mask, 1);
+        slot = Ov002_AiPickPriorityOrStrongSlot(1 - effect->player, mask, 1);
         if (slot >= 0) {
             Ov002_AddTarget(effect, 1 - effect->player, slot);
             return 1;
@@ -219,7 +219,7 @@ int Ov002_AiChooseEffectTarget(Ov002Effect *effect, Ov002Effect *previous, int p
     case 0x18c6:
     case KARMA_CUT:
     case 0x1a6d:
-        slot = func_ov002_0228ccb0(1 - effect->player, mask, 0);
+        slot = Ov002_AiPickPriorityOrStrongSlot(1 - effect->player, mask, 0);
         if (slot >= 0) {
             Ov002_AddTarget(effect, 1 - effect->player, slot);
             return 1;

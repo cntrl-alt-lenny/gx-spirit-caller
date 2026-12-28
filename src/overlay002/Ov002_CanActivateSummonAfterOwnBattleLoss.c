@@ -6,7 +6,7 @@ extern int Ov002_CanSpecialSummon(int player);
 /* For this player's monster destroyed in battle and sent to the grave. With an empty deck the
  * card's list must also offer something. */
 int Ov002_CanActivateSummonAfterOwnBattleLoss(Ov002Effect *effect) {
-    DestructionEvent *details = (DestructionEvent *)&effect->value;
+    SlotDepartureEvent *details = &effect->departure;
 
     if (Ov002_CanSpecialSummon(effect->player) == 0) {
         return 0;

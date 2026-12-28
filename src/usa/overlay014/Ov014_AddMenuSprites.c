@@ -195,7 +195,7 @@ int Ov014_UpdateMenu(CharaMakeMenu *menu) {
 
 /* Draws the lower screen: background, texts, the tiles of the dialog, and the sprites. */
 int Ov014_InitLowerScreen(CharaMakeMenu *menu) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     char *tiles;
     char *text;
 

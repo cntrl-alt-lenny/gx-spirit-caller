@@ -1,3 +1,5 @@
+#include "game/wide_print_buffer.h"
+
 #include "game/base_ten.h"
 
 typedef unsigned short u16;
@@ -7,8 +9,8 @@ extern u16 gWideEmptyString[];
 extern const u16 *parse_format__wide(const u16 *, int **args, WidePrintfFormat *out);
 extern u16 *wcschr(u16 *str, u16 needle);
 extern int wcslen(const u16 *);
-extern int func_020aaddc(const char *);
-extern void *memchr(u8 *data, int value, int size);
+extern int Runtime_GetStringLength(const char *);
+extern void *memchr(const void *data, int value, int size);
 extern u16 *FindU16InArray(u16 *arr, u16 val, int count);
 extern unsigned int mbstowcs(u16 *dst, const char *src, unsigned int size);
 extern int mbtowc(u16 *dst, const char *src, unsigned int length);
@@ -18,8 +20,8 @@ extern u16 *float2str__wide(double value, u16 *end, WidePrintfFormat format);
 extern u16 *double2hex__wide(double value, u16 *end, WidePrintfFormat format);
 extern u16 gWideFormatNullString[];
 
-int __wpformatter(int (*write)(void *, const u16 *, unsigned int), void *ctx, const u16 *fmt,
-    int *args) {
+int __wpformatter(unsigned short *(*write)(WidePrintBuffer *, const u16 *, unsigned int),
+    WidePrintBuffer *ctx, const u16 *fmt, int *args) {
     int total = 0;
     int len;
     u16 *text;
@@ -214,12 +216,12 @@ int __wpformatter(int (*write)(void *, const u16 *, unsigned int), void *ctx, co
                     char *end;
 
                     count = f.precision;
-                    end = memchr((u8 *)bytes, 0, count);
+                    end = memchr(bytes, 0, count);
                     if (end) {
                         count = end - bytes;
                     }
                 } else {
-                    count = func_020aaddc(bytes);
+                    count = Runtime_GetStringLength(bytes);
                 }
                 len = mbstowcs(buf, bytes, count);
                 if (len < 0) {

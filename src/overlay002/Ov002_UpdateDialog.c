@@ -1,3 +1,4 @@
+struct Ov002Rewards;
 #include "game/ov002_dialog.h"
 
 extern struct { char pad[0xd0]; int state, busy; } gOv002_DuelScene;
@@ -16,14 +17,14 @@ extern void Ov002_RequestDialogClose(Ov002Dialog *dialog);
 extern void Ov002_OpenDialog(Ov002Dialog *self, int mode, u32 text, u32 bits);
 extern void Ov002_DrawDialogChoice(Ov002Dialog *dialog, int index);
 extern int Ov002_DoesDialogCaptureInput(Ov002Dialog *dialog);
-extern int func_ov002_022a1784(Ov002Dialog *dialog);
+extern int Ov002_IsDialogVisible(Ov002Dialog *dialog);
 extern int Ov002_IsDialogBlocking(Ov002Dialog *dialog);
 extern void Ov002_HandleDialogTouch(Ov002Dialog *dialog);
 extern void Ov002_HandleDialogKeys(Ov002Dialog *dialog);
 extern void Ov002_ConfirmDialogChoice(Ov002Dialog *dialog);
 extern int Ov002_GetDisplayedListSelectionOrder(Ov002Dialog *dialog, int index);
 extern void Ov002_MarkDuelBonusSeen(int bonus);
-extern void Ov002_UpdateDuelResults(Ov002Dialog *dialog);
+extern void Ov002_UpdateDuelResults(struct Ov002Rewards *p);
 /* The press animation must reach its last tick before the answer is returned. */
 static inline int ready(Ov002DialogButton *button) {
     return button->active && button->pressTicks;
@@ -94,7 +95,7 @@ void Ov002_UpdateDialog(Ov002Dialog *dialog) {
     }
     if (dialog->closing) {
         dialog->fade -= dialog->fade > 0;
-    } else if (func_ov002_022a1784(dialog)) {
+    } else if (Ov002_IsDialogVisible(dialog)) {
         if (dialog->mode == PROMPT_RESULT) {
             dialog->fade += dialog->fade < 12;
         } else {
@@ -131,7 +132,7 @@ void Ov002_UpdateDialog(Ov002Dialog *dialog) {
     }
     switch (dialog->mode) {
     case PROMPT_RESULT:
-        Ov002_UpdateDuelResults(dialog);
+        Ov002_UpdateDuelResults(&dialog->rewards);
     case PROMPT_MESSAGE:
     case PROMPT_YES_NO:
     case PROMPT_REPLY:

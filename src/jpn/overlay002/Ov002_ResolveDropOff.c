@@ -5,7 +5,7 @@ typedef struct {
     u32 copy : 9;
 } DrawnCopy;
 
-extern int Ov002_FindInHand(u32 player, u32 copy);
+extern int Ov002_FindInHand(int player, u32 copy);
 extern void Ov002_DiscardHandCard(int player, int handIndex, int opposing);
 
 /* Discards the drawn card from the other player's hand. */

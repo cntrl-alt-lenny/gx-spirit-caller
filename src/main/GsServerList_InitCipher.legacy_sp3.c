@@ -6,13 +6,13 @@ typedef struct {
     unsigned char sbox[0x100];
 } obj_0206a984_t;
 
-extern int func_020aaddc(const char *s);
-extern void func_02067984(unsigned char *sbox, unsigned char *key, unsigned int keylen);
+extern int Runtime_GetStringLength(const char *s);
+extern void GsCipher_InitState(unsigned char *sbox, unsigned char *key, unsigned int keylen);
 
 void GsServerList_InitCipher(obj_0206a984_t *o, signed char *in, int len) {
     signed char t;
     int i;
-    int n = func_020aaddc((const char *)o->name);
+    int n = Runtime_GetStringLength((const char *)o->name);
     signed char *name = o->name;
     int c;
 
@@ -21,5 +21,5 @@ void GsServerList_InitCipher(obj_0206a984_t *o, signed char *in, int len) {
         t = o->key[i % 8] ^ in[i];
         o->key[(i * c) % 8] ^= t;
     }
-    func_02067984(o->sbox, (unsigned char *)o->key, 8);
+    GsCipher_InitState(o->sbox, (unsigned char *)o->key, 8);
 }

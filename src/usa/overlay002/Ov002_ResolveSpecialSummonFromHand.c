@@ -9,10 +9,10 @@ extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
 extern int Ov002_CanActivateSummonFromHandList(Ov002Effect *effect, Ov002Effect *context);
 extern int Ov002_GetOwnListableHandAction(int a, int b, int c);
-extern void func_ov002_02259204(Ov002AiFilter filter);
+extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
-extern void func_ov002_0227acc8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
-extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
 extern void Ov002_FormatText(char *destination, int format, const char *replacement);
 
 int Ov002_ResolveSpecialSummonFromHand(Ov002Effect *effect, Ov002Effect *previous) {
@@ -110,7 +110,7 @@ int Ov002_ResolveSpecialSummonFromHand(Ov002Effect *effect, Ov002Effect *previou
         if (PLAYER_TYPE[player] == COMPUTER_PLAYER) {
             Ov002_AiPickTarget(player, effect->id, Ov002_GetOwnListableHandAction);
         } else {
-            func_ov002_02259204(Ov002_GetOwnListableHandAction);
+            Ov002_StartKind7LocalSelection(Ov002_GetOwnListableHandAction);
         }
         return 125;
     case 125:
@@ -124,7 +124,7 @@ int Ov002_ResolveSpecialSummonFromHand(Ov002Effect *effect, Ov002Effect *previou
             /* This step reuses the die counter to store the free monster zone. */
             EFFECTS.dieAttempt = Ov002_FindFreeMonsterZone(player);
             cards = DUEL.players[player & 1].hand;
-            func_ov002_0227acc8(player, &cards[handIndex], 1, (u16)summonFlags |
+            Ov002_StartSpecialSummonAskPosition(player, &cards[handIndex], 1, (u16)summonFlags |
                     ((unsigned)effect->id << 16));
             if (++EFFECTS.targetIndex >= limit) {
                 return 100;

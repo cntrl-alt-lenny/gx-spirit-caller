@@ -10,7 +10,7 @@ extern int Ov002_RemoveSlotsFromPlay(Ov002Effect *effect, int mask, int flags);
 extern int Ov002_EffectFitsUnmarkedSlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
 extern int Ov002_TrySummonSingleGraveTarget(Ov002Effect *effect);
-extern int Ov002_CountSlotsWhere(void *effect, Ov002SlotTest test);
+extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
 extern int Ov002_IsTargetPicked(void);
 
 /* While slots are chosen, targets[0] and targets[1] are the slot masks of the two players,

@@ -33,15 +33,7 @@ extern Sprite gSpriteListOamBuffer[32];
 extern int Layer_GetSpriteMapping(int layer);
 extern int Layer_GetSpriteLayer(int engine);
 
-typedef struct SpritePalette {
-    int format, extended;
-    int unk08;
-    void *data;
-} SpritePalette;
-typedef struct SpritePaletteLocation {
-    int format, extended;
-    int location[3];
-} SpritePaletteLocation;
+#include "game/sprite_palette.h"
 
 extern void *SpriteFile_Load(char *path);
 extern void SpriteFile_SendPalette(SpritePalette *palette, int offset, int engine,

@@ -1,16 +1,11 @@
-typedef struct {
-    unsigned char pad[0x1c];
-    void *value;
-    int unused;
-    int arg;
-} Object;
+#include "game/dwc_session.h"
 
-extern unsigned long long DWC_Acc_CreateFriendKey(void *self, int arg1);
+extern unsigned long long DWC_Acc_CreateFriendKey(int profileId, unsigned int gameCode);
 
-unsigned long long DWC_CreateFriendKey(Object *self) {
+unsigned long long DWC_CreateFriendKey(DwcUserData *self) {
     unsigned long long result = 0;
-    if (self->value != 0) {
-        result = DWC_Acc_CreateFriendKey(self->value, self->arg);
+    if (self->profileId != 0) {
+        result = DWC_Acc_CreateFriendKey(self->profileId, self->gameCode);
     }
     return result;
 }

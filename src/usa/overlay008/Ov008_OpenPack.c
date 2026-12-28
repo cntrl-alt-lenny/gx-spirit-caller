@@ -9,7 +9,7 @@ OpeningPage gOv008_OpeningPage = {0};
 /* Deals the cards of a copy and loads their pictures: for the script, unless no script runs any
  * more, and for the page if its row is near the screen. */
 void Ov008_OpenPack(int number) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     u16 *cards = gOv008_OpeningPage.cards + number * CARDS_IN_PACK;
     int i;
 
@@ -207,7 +207,7 @@ void Ov008_DrawBoughtPacks(void) {
 
 /* Pays for everything that is ordered and sets the page up. */
 int Ov008_InitOpeningPage(void) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     int i, slot;
     u32 total, planes;
 

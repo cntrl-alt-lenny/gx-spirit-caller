@@ -19,10 +19,10 @@ int Ov008_InitPackShop(void) {
         Touch_Init();
         Text_LoadHalfWidthFonts(0x24);
         Text_SetLanguage(gSave.language);
-        CardData_SetWork(gOv008_Shop.gameText);
+        CardData_SetWork(&gOv008_Shop.gameText);
         CardData_Load(gSave.language);
         GameText_Load(gSave.language);
-        PackText_SetWork(gOv008_Shop.packText);
+        PackText_SetWork(&gOv008_Shop.packText);
         PackText_Load(gSave.language);
         if (Store_GetClerk() == 1) {
             gOv008_Shop.fromTome = 1;

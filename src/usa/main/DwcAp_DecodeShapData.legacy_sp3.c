@@ -5,7 +5,8 @@ typedef struct {
 extern perm_0203f590_t gDwcApShapByteOrder;
 extern signed char *gDwcApShapKeyPointer;
 extern signed char *gDwcApShapFinalXorKey;
-extern int DwcAp_DecodeBase64(void *src, unsigned char *dst, unsigned int len, unsigned int cap);
+extern int DwcAp_DecodeBase64(unsigned char *src, unsigned char *dst, unsigned int len,
+        unsigned int cap);
 
 void DwcAp_DecodeShapData(void *in, unsigned char *out) {
     perm_0203f590_t perm = gDwcApShapByteOrder;

@@ -35,8 +35,8 @@
 
 #define DISPCNT (*(volatile unsigned int *)0x04001000)
 
-extern unsigned int disableBankForX_(void *arg);
-extern char gVramBankState_SubObjExtPltt[];
+extern unsigned int disableBankForX_(unsigned short *arg);
+extern unsigned short gVramBankState_SubObjExtPltt[];
 
 int Vram_DisableSubObjExtPaletteBanks(void) {
     DISPCNT &= ~0x80000000;

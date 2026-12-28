@@ -24,7 +24,7 @@ int Ov006_RunTradeListScene(void) {
 }
 
 int Ov006_InitTradeList(void) {
-    CardData_SetWork(gOv006_TradeListTexts);
+    CardData_SetWork(&gOv006_TradeListTexts);
     CardData_Load(gSave.language);
     GameText_Load(gSave.language);
     if (gSave.language == LANGUAGE_JAPANESE) {

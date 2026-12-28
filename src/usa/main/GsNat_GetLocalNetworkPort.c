@@ -6,7 +6,7 @@ int GsNat_GetLocalNetworkPort(int socket) {
     SocketAddress address;
 
     length = sizeof(address);
-    if (Gs_GetSocketAddress(socket, (unsigned char *)&address, &length) == -1) {
+    if (Gs_GetSocketAddress(socket, &address, &length) == -1) {
         return 0;
     }
     return address.port;

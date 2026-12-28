@@ -6,7 +6,7 @@
 
         .section .rodata
 
-        .extern data_020c3ca8
+        .extern gFontFileNameLC08
         .extern data_020c3cb0
         .extern data_020c3cb8
         .extern data_020c3cc0
@@ -38,7 +38,7 @@ gFontFileNames:
         .word data_020c3d48
         .word data_020c3d3c
         .word data_020c3d6c
-        .word data_020c3ca8
+        .word gFontFileNameLC08
         .word data_020c3d78
         .word data_020c3cb0
         .word data_020c3d84

@@ -151,10 +151,7 @@ extern struct Ov002022cd3f4 gOv002_Battle;
 #else
 extern char gOv002_Battle[];   /* per-player field table */
 #endif
-/* 20-byte (0x14) sub-row array starts at (row + 0x30); slot.id is a 13-bit
- * field read lsl#19;lsr#19 — type it as a BITFIELD, never (v<<19)>>19
- * (mwcc folds that to & 0x1fff; gotcha 6/16).  [member3]                   */
-struct Ov002Slot { unsigned int id : 13; };
+#include "game/ov002_card_word.h"
 
 /* Accessor "self" pointer: a u16 at +2 carries a bit0 "player" flag, read
  * as a 1-bit field (lsl#31;lsr#31 — bitfield, not & 1).  [member5]         */
@@ -186,7 +183,6 @@ extern int  Ov002_CanActivateSpecialSummonWithFreeZone(struct Ov002Effect *effec
 extern int  Ov002_CanSpecialSummon(int a); /* calls Ov002_CanSpecialSummonExceptSource */
 
 extern int  gOv002_PlayerTypes[];   /* flags tested by Ov002_ShowPrompt */
-extern u16  gOv002_ExtraTargets[];   /* fallback ring for Ov002_GetTargetSlot */
 
 /* d016c / ce288 are per-player FIELD tables (declared char[] above).
  * Brief 609 mined the full field layout below from every access site
@@ -367,11 +363,11 @@ extern u16  Ov002_GetTargetSlot(struct Ov002Effect *effect, int index); /* [ship
 
 /* Send a message with a header, payload and byte count. */
 /* [shipped via 021e2c5c] */
-extern void Ov002_SendLinkMessage(int message, int header, u16 *payload, int bytes);
+extern void Ov002_SendLinkMessage(int message, int header, void *payload, int bytes);
 
 /* accessor guard + sink used by band-sized 0x868 accessors (pass-through). */
 extern int  Ov002_IsTrapMonster(int player, int slot);
-extern int  func_ov002_021c2084(struct Ov002Effect *card, int side, int slot, int check);
+extern int  Ov002_CanEffectDestroySlot(struct Ov002Effect *card, int side, int slot, int check);
 
 /* Compiler notes for overlay 2.
  * THE LEVER (re-confirmed, dominant): an ov002 forwarder keeps its incoming args
@@ -418,9 +414,9 @@ extern int  func_ov002_021c2084(struct Ov002Effect *card, int side, int slot, in
  *  - Ov002_QueueCommand ARG-PACK family now has 3-payload members: Ov002_QueueShowTargetCopy
  *    `(pack(41), (u16)arg1, (u16)arg2, 0)`; Ov002_QueueRemoveFromPlayByDeckCopy `(pack(51), 13,
  *    (u16)arg2, (u16)arg1)`.
- *  - per-player 0x868 stride + Ov002Slot.id (32-bit holder, lsl#19;lsr#19):
+ *  - per-player 0x868 stride + Ov002CardWord.id (32-bit holder, lsl#19;lsr#19):
  *    Ov002_AiScoreByStandbyCost `base = cf16c + (arg0&1)*0x868;
- *    ((Ov002Slot*)(base+arg1*20+48))->id`.
+ *    ((Ov002CardWord*)(base+arg1*20+48))->id`.
  *  - pass-through arg1 (Ov002_ResolveMacroCosmos/0223405c — the d016c value lands in r2 => r1
  *    live); a `>> 1` bit-test needs an UNSIGNED holder (else `asr` not `lsr`).
  *  - load-ORDER steers reg-alloc: declare the operand the orig loads FIRST first
@@ -434,7 +430,7 @@ extern int  func_ov002_021c2084(struct Ov002Effect *card, int side, int slot, in
  *    — forward it (Ov002_AiUsesMassDriver: Ov002_AiAcceptsFieldDuplicate(arg0, arg1) -> holder to
  *    r2, matches).
  *  - u16-HOLDER slot id: `struct { u16 id : 13; }` for an ldrh-loaded id (distinct
- *    from core.h's 32-bit Ov002Slot); asymmetric index `(unsigned)(x<<23)>>21`
+ *    from core.h's 32-bit Ov002CardWord); asymmetric index `(unsigned)(x<<23)>>21`
  *    (Ov002_CanActivateMispolymerization, kind-8 guard + d0250 table + tail-call).
  *  - DUAL-BITFIELD holder `struct { u16 b0:1; u16 :11; u16 f12:2; }` reads the u16
  *    once and extracts bit0 + a high field (Ov002_AiUsesMassDriver/Ov002_CanActivateDesCroaking).

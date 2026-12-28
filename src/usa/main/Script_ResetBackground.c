@@ -1,3 +1,4 @@
+#include "../game/background_load.h"
 #include <nitro/mi.h>
 
 typedef unsigned int u32;
@@ -42,23 +43,12 @@ typedef struct {
     u32 flags;
 } Request;
 
-typedef struct {
-    char pad0[8];
-    int w8;
-    int wc;
-    short h10;
-    u16 pad12;
-    u16 mode : 4, flag : 1, rest : 11;
-    u32 x : 7, y : 7, color : 3, rest2 : 15;
-    u32 a : 8, b : 8;
-    char pad20[8];
-} Sub;
 
 typedef struct {
     Saved saved;
     Request req;
     int w88;
-    Sub sub;
+    GraphicsLoadRequest sub;
     Vec pos;
     u8 padc0[12];
     short handle;
@@ -73,7 +63,6 @@ typedef struct {
 extern int Script_QueueBackgroundLoad(Obj *object);
 extern int Script_UpdateBackgroundPlanes(Obj *p);
 extern int Script_SetBackgroundPriority(Obj *o);
-extern int GraphicsLoad_Init(Sub *load);
 extern unsigned int Vram_GetBgExtPaletteBanks(void);
 #define REG16(addr) (*(u16 *)(addr))
 
@@ -123,6 +112,7 @@ static inline void SetSubBG3Control(ScreenSize size, ColorMode color, ScreenBase
         8) | (chr << 2));
 }
 
+/* Saving the shared ScriptObjectState here changes the generated copy. */
 int Script_ResetBackground(Obj *object, Request *r) {
     Saved saved = object->saved;
     int kind = object->kind;
@@ -178,42 +168,42 @@ int Script_ResetBackground(Obj *object, Request *r) {
     GraphicsLoad_Init(&object->sub);
     object->sub.x = object->pos.x >> 4;
     object->sub.y = object->pos.y >> 4;
-    object->sub.w8 = 0;
-    object->sub.wc = (r->flags & 4) ? -1 : r->offset - (bank << 14);
-    object->sub.h10 = (r->flags & 8) ? -1 : (short)r->count;
-    object->sub.flag = (u16)((r->flags & 1) ? 1 : 0);
+    object->sub.map = 0;
+    object->sub.tileOffset = (r->flags & 4) ? -1 : r->offset - (bank << 14);
+    object->sub.paletteOffset = (r->flags & 8) ? -1 : (short)r->count;
+    object->sub.useExtendedPalette = (u16)((r->flags & 1) ? 1 : 0);
     switch (object->kind) {
     case 0:
-        object->sub.mode = 0;
-        object->sub.color = Vram_GetBgExtPaletteBanks() == 0x20 ? 0 : 2;
+        object->sub.layer = 0;
+        object->sub.extendedSlot = Vram_GetBgExtPaletteBanks() == 0x20 ? 0 : 2;
         break;
     case 1:
-        object->sub.mode = 1;
-        object->sub.color = Vram_GetBgExtPaletteBanks() == 0x20 ? 1 : 3;
+        object->sub.layer = 1;
+        object->sub.extendedSlot = Vram_GetBgExtPaletteBanks() == 0x20 ? 1 : 3;
         break;
     case 2:
-        object->sub.mode = 2;
-        object->sub.color = 2;
+        object->sub.layer = 2;
+        object->sub.extendedSlot = 2;
         break;
     case 3:
-        object->sub.mode = 3;
-        object->sub.color = 3;
+        object->sub.layer = 3;
+        object->sub.extendedSlot = 3;
         break;
     case 4:
-        object->sub.mode = 5;
-        object->sub.color = 2;
+        object->sub.layer = 5;
+        object->sub.extendedSlot = 2;
         break;
     case 5:
-        object->sub.mode = 6;
-        object->sub.color = 3;
+        object->sub.layer = 6;
+        object->sub.extendedSlot = 3;
         break;
     case 6:
-        object->sub.mode = 7;
-        object->sub.color = 2;
+        object->sub.layer = 7;
+        object->sub.extendedSlot = 2;
         break;
     case 7:
-        object->sub.mode = 8;
-        object->sub.color = 3;
+        object->sub.layer = 8;
+        object->sub.extendedSlot = 3;
         break;
     }
     Script_QueueBackgroundLoad(object);

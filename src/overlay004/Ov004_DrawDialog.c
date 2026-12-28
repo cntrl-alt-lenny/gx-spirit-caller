@@ -45,14 +45,14 @@ int Ov004_DrawDialog(Dialog *dialog) {
             sprite.attr01 = ATTR01_X(x - 4) | (ATTR01_Y(y - 2) | ATTR01_64X32);
             sprite.attr2 = (picture / 128) | ATTR2_PRIORITY(1);
             if (isWide) {
-                char *affine;
+                Sprite *affine;
 
                 MTX_SetScale22_(matrix, FX_WIDER, FX(1));
                 affine = SpriteList_GetAffine(ENGINE_SUB, WIDE_MATRIX);
-                *(u16 *)(affine + 6) = matrix[0] >> 4;
-                *(u16 *)(affine + 14) = matrix[1] >> 4;
-                *(u16 *)(affine + 22) = matrix[2] >> 4;
-                *(u16 *)(affine + 30) = matrix[3] >> 4;
+                affine[0].affine = matrix[0] >> 4;
+                affine[1].affine = matrix[1] >> 4;
+                affine[2].affine = matrix[2] >> 4;
+                affine[3].affine = matrix[3] >> 4;
                 sprite.attr01 = (sprite.attr01 & ~(ATTR01_X(0x1ff) | ATTR01_Y(0xff))) |
                                 ATTR01_Y(y - 18) | ATTR01_X(64);
                 sprite.attr01 = (sprite.attr01 & ~ATTR01_CORNER_MASK) | ATTR01_DOUBLE_SIZE |

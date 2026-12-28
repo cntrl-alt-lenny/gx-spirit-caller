@@ -1,5 +1,5 @@
 #include <nitro/wcm.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 #include "../game/wireless_library.h"
 
 /* `line` grows with the place of the call: a line number of the original file (guess). */

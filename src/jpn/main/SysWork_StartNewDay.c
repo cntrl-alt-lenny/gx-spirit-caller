@@ -22,7 +22,7 @@ extern u32 *MapPlace_GetBits(void);
  * The ships are prepared here for the weekday that comes. */
 void SysWork_StartNewDay(void) {
     int i;
-    char *record = GetSystemWork();     /* starts with SavedSystem.people */
+    char *record = (char *)GetSystemWork();     /* starts with SavedSystem.people */
     unsigned char *base;
 
     /* The shop sells twice a day. The lower bits of shopFlags count what it has done already. */

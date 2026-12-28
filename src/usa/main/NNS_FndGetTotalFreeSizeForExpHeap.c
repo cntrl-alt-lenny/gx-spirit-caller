@@ -1,4 +1,4 @@
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 int NNS_FndGetTotalFreeSizeForExpHeap(FndHeapHead *heap) {
     FndMBlock *n = ((FndExpHeapBody *)(heap + 1))->freeList.head;

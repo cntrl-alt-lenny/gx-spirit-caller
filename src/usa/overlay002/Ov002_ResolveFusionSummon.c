@@ -6,7 +6,7 @@ extern int Card_AllowsFusionSubstitute(int x);
 extern u32 Ov002_FindCard(u32 copy);
 extern int Ov002_FindSlotByCopy(int copy);
 extern int Ov002_FindInExtraDeck(int side, int id);
-extern int Ov002_FindInHand(u32 player, u32 copy);
+extern int Ov002_FindInHand(int player, u32 copy);
 extern void *Ov002_GetCardWordByCopy(int copy);
 extern int Ov002_GetSlotBaseAttack(int a, int b);
 extern void *Ov002_GetCardWord(int player, int area, int index);
@@ -24,9 +24,9 @@ extern int Ov002_CanFuseFromHandOrField(int player, int fusionId);
 /* The test ignores the previous link. Passing it keeps the original call sequence. */
 extern int Ov002_CanActivateFusionFromList(Ov002Effect *effect, Ov002Effect *previous);
 extern void Ov002_PayChainEnergyCost(int player);
-extern void func_ov002_02259204(Ov002AiFilter filter);
+extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
-extern void func_ov002_0227acc8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 extern int Ov002_StartScreenCommand(int command, int args, int, int);
 extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
 
@@ -89,7 +89,7 @@ int Ov002_ResolveFusionSummon(Ov002Effect *effect, Ov002Effect *previous) {
         return 0x7d;
     }
     case 0x7d:
-        func_ov002_02259204(Ov002_GetOwnFusionMaterialAction);
+        Ov002_StartKind7LocalSelection(Ov002_GetOwnFusionMaterialAction);
         return 0x7c;
     case 0x7c:
         if (Ov002_IsTargetPicked()) {
@@ -217,7 +217,7 @@ int Ov002_ResolveFusionSummon(Ov002Effect *effect, Ov002Effect *previous) {
         Ov002_QueueCommand((player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_SHOW_FUSION,
                 FUSION.fusionId, FUSION.fusionCopy, FUSION.required);
         index = Ov002_FindInExtraDeck(player, FUSION.fusionCopy);
-        func_ov002_0227acc8(player, &DUEL.players[player & 1].extra[index], 1, (effect->id << 16) |
+        Ov002_StartSpecialSummonAskPosition(player, &DUEL.players[player & 1].extra[index], 1, (effect->id << 16) |
                 1);
         return 0;
     }

@@ -1,6 +1,8 @@
-extern void CPSi_rc4_crypt(void *ctx, int data, int length);
+#include "game/cps.h"
 
-int decrypt(char *p, int b, int c) {
-    CPSi_rc4_crypt(p + 0x1e0, b, c);
-    return c;
+extern void CPSi_rc4_crypt(CpsRc4 *ctx, u8 *data, int length);
+
+int decrypt(CpsSsl *ssl, u8 *data, int length) {
+    CPSi_rc4_crypt(&ssl->readCipher, data, length);
+    return length;
 }

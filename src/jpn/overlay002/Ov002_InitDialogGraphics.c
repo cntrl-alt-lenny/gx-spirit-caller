@@ -7,7 +7,7 @@ extern char gOv002_DialogSpritesPath[], gOv002_DialogTextColoursPath[];
 /* Closes the dialogue and loads its graphics. Of the files in the table only the palettes
  * are loaded, for both layers. */
 void Ov002_InitDialogGraphics(Ov002Dialog *dialog) {
-    BackgroundLoad background, sprites, shared;
+    GraphicsLoadRequest background, sprites, shared;
     u32 i;
     int j;
     void *file;

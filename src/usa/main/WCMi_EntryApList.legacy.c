@@ -1,6 +1,6 @@
 #include <nitro/mi.h>
 #include <nitro/wcm.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 extern WcmApEntry *WcmSearchApList(unsigned char *addr);
 extern WcmApEntry *WcmAllocApList(void);

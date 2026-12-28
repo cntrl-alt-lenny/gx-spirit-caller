@@ -2,7 +2,7 @@
 
 /* Loads the small pictures of the five cards of a copy. */
 void Ov008_LoadCardPictures(int number, int slot) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     int i = 0;
     u16 *cards = gOv008_OpeningPage.cards + number * CARDS_IN_PACK;
 

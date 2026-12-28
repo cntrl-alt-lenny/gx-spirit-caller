@@ -12,7 +12,7 @@ int Ov002_ResolveTheWingedDragonOfRa(Ov002Effect *effect) {
             int player = packed & 0xff;
             int slot = ((u16)packed >> 8) & 0xff;
             if (Ov002_EffectStillFitsSlot(effect, player, slot)) {
-                if (func_ov002_021c2084(effect, player, slot, 1)) {
+                if (Ov002_CanEffectDestroySlot(effect, player, slot, 1)) {
                     Ov002_RemoveSlotFromPlay(effect, player, slot, 2);
                 }
             }

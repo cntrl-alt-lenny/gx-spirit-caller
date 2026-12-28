@@ -4,7 +4,9 @@ extern unsigned short gMbWmLifeTimeLastArg;
 extern unsigned short gMbLifeTimeParam1;
 
 typedef union WmEvent WmEvent;
-extern int WM_SetIndCallback(void *callback);
+union WmEvent;
+typedef void (*WmCallback)(union WmEvent *event);
+extern int WM_SetIndCallback(WmCallback callback);
 extern void Mb_ReportWirelessError(unsigned short cmd, int val);
 extern int WM_SetLifeTime(int callback, int b, int c, int d, unsigned short e);
 extern void Mb_HandleParentWirelessEvent(WmEvent *event);

@@ -3,7 +3,7 @@
 
 extern void *(*gCpsAlloc)(int);
 extern void (*gCpsFree)(void *);
-extern int count_digits(short *digits, int n);
+extern int count_digits(unsigned short *digits, int n);
 extern void CPSi_big_modinv(unsigned short *out, unsigned short *a, unsigned short *b, int n,
     unsigned short *work);
 extern void CPSi_big_subsmall(unsigned short *out, unsigned short *in, unsigned int borrow,
@@ -28,7 +28,7 @@ void CPSi_big_montpower(unsigned short *out, unsigned short *a, unsigned short *
     p4 = p3 + n;
     p5 = p4 + n;
     p6 = p5 + n;
-    k = count_digits((short *)mod, n);
+    k = count_digits(mod, n);
     p0[k] = 1;
     CPSi_big_modinv(p1, p0, mod, n, p2);
     CPSi_big_mult(p3, p0, p1, n);

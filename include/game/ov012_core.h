@@ -12,6 +12,7 @@
 #ifndef GAME_OV012_CORE_H_
 #define GAME_OV012_CORE_H_
 
+#include "game/card_files.h"
 #include "ov000_core.h"
 #include <nitro/g3.h>
 #include <nnsys/g3d_glb.h>
@@ -198,7 +199,7 @@ extern const CameraPoints gOv012_CameraPoints;
 extern char gOv012_PathNoGoOut[], gOv012_PathSave[], gOv012_PathSleep[];
 extern char gOv012_PathNoSleepFormat[], gOv012_PathNoSleepYet[];
 
-extern int gOv012_GameText[15];     /* the loaded texts of the game */
+extern CardFiles gOv012_GameText;     /* the loaded texts of the game */
 
 /* The steps, in order. */
 extern int Ov012_InitRoom(void);
@@ -232,7 +233,8 @@ extern u32 SysWork_GetTime(void);                 /* the time of the day, up to 
 extern int SysWork_CanSleep(void);                 /* the player can go to sleep */
 extern int Mail_TakeNew(void);                 /* new mail that was not announced yet */
 extern int Mail_HasUnread(void);                 /* mail that was not read */
-extern u8 *GraphicsFile_GetBackgroundTiles(void *file);           /* the tiles of a background file */
+struct GraphicsFile;
+extern char *GraphicsFile_GetBackgroundTiles(struct GraphicsFile *file);           /* the tiles of a background file */
 
 /* Random numbers */
 extern struct {

@@ -8,7 +8,7 @@ void Ov004_OpenPanel(int player) {
     u16 palette[16];
     char levelText[32];
     char path[32];
-    BackgroundLoad portrait;
+    GraphicsLoadRequest portrait;
     ConnectScene *scene = &gOv004_Scene;
     int level;
     void *file;

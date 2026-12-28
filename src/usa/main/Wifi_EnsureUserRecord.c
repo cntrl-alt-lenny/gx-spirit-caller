@@ -2,8 +2,8 @@
 
 struct DwcUserData;
 
-extern int  DWC_CheckUserData(void *a);
-extern void func_02052bc4(void *a);
+extern int  DWC_CheckUserData(struct DwcUserData *a);
+extern void func_02052bc4(struct DwcUserData *a);
 extern void Dwc_ClearUserDataDirtyFlag(struct DwcUserData *userData);
 extern void Dwc_CreateUserRecord(struct DwcUserData *userData, int gameCode);
 

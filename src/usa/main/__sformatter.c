@@ -1,7 +1,8 @@
+#include "game/string_source.h"
+
 typedef unsigned int u32;
 typedef unsigned long long u64;
 typedef long long s64;
-typedef int (*CharSource)(void *, int, int);
 typedef struct {
     unsigned char suppress, width_set, length, conversion;
     int width;
@@ -11,7 +12,7 @@ typedef struct {
 extern const unsigned short gCharClasses[];
 extern float gFloatNanBits;
 extern const char *Runtime_ParseScanFormat(const char *input, ScanFormat *out);
-extern int mbtowc(int dst, int src, int length);
+extern int mbtowc(unsigned short *dst, const char *src, unsigned int length);
 extern u32 __strtoul(int base, int limit, CharSource fn, void *src, int *consumed, int *negative,
         int *overflow);
 extern u64 __strtoull(int base, int limit, CharSource read, void *context, int *consumed,
@@ -316,7 +317,7 @@ int __sformatter(CharSource read, void *context, const char *format, char *args,
                             *(char *)dest = ch;
                             dest = (char *)dest + 1;
                         } else {
-                            mbtowc((int)dest, (int) &ch, 1);
+                            mbtowc(dest, &ch, 1);
                             dest = (char *)dest + 1;
                         }
                         ++ count;
@@ -400,7 +401,7 @@ int __sformatter(CharSource read, void *context, const char *format, char *args,
                             *(char *)dest = ch;
                             dest = (char *)dest + 1;
                         } else {
-                            mbtowc((int)dest, (int) &ch, 1);
+                            mbtowc(dest, &ch, 1);
                             dest = (char *)dest + 2;
                         }
                         ++ count;

@@ -1,24 +1,10 @@
-typedef void (*fn_02074720_t)(void *q);
+#include "game/cps.h"
 
-typedef struct {
-    char            _pad0[0x455];
-    unsigned char   flag;        /* +0x455 */
-    char            _pad1[0x3ce];
-    void           *q;           /* +0x824 */
-} inner_02074720_t;
-
-typedef struct {
-    char                _pad[0xc];
-    inner_02074720_t   *p;       /* +0xc */
-} arg_02074720_t;
-
-extern fn_02074720_t gCpsFree;
-
-void CPSi_SslClose(arg_02074720_t *arg) {
-    inner_02074720_t *p = arg->p;
-    p->flag = 0;
-    if (p->q != 0) {
-        gCpsFree(p->q);
+void CPSi_SslClose(CpsSocket *socket) {
+    CpsSsl *ssl = socket->ssl;
+    ssl->state = CPS_SSL_NONE;
+    if (ssl->record != 0) {
+        gCpsFree(ssl->record);
     }
-    p->q = 0;
+    ssl->record = 0;
 }

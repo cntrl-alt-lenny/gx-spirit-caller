@@ -3,7 +3,8 @@
  *   for (i = 0; i < 5;  i++) Area_PlaceDuelists(i + 1);
  *   for (i = 0; i < 16; i++) Area_PlaceDuelists(i + 0x11);
  */
-extern char *GetSystemWork(void);
+struct SavedSystem;
+extern struct SavedSystem *GetSystemWork(void);
 extern void Area_PlaceDuelists(int area);
 
 void Area_PlaceAllDuelists(void) {

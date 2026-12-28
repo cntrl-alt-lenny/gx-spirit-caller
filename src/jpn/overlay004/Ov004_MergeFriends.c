@@ -20,7 +20,7 @@ void Ov004_MergeFriends(Friend *opponent) {
             at->friends[0].isUsed = 0;
             if (at->friends[0].lastMet > other->friends[0].lastMet) {
                 kept = &other->friends[0];
-                FriendKey key = kept->key;
+                DwcRecord key = kept->key;
 
                 at->friends[0].wins += other->friends[0].wins;
                 at->friends[0].losses += other->friends[0].losses;

@@ -7,7 +7,7 @@ extern void OS_RescheduleThread(void);
 extern void OSi_ExitThread_Destroy(void);
 extern void OSi_CancelThreadAlarmForSleep(OSThread *thread);
 extern void OSi_RemoveThreadFromList(OSThread *thread);
-extern void *OSi_RemoveSpecifiedLinkFromQueue(void *list, void *target);
+extern OSThread *OSi_RemoveSpecifiedLinkFromQueue(OSThreadQueue *list, OSThread *target);
 extern void OSi_UnlockAllMutex(OSThread *thread);
 
 /* Ends a thread from outside: frees its mutexes and wakes the threads that wait for its end. The

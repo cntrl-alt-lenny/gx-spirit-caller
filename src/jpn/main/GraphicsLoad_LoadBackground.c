@@ -3,21 +3,21 @@
 #include <nitro/gx_load.h>
 #include <nitro/os_cache.h>
 
-extern void GraphicsLoad_WriteMap(BackgroundLoad *load, BackgroundBlock *block);
-extern int GraphicsLoad_GetMapBlockOffset(BackgroundLoad *load, int x, int y);
+extern void GraphicsLoad_WriteMap(GraphicsLoadRequest *load, BackgroundBlock *block);
+extern int GraphicsLoad_GetMapBlockOffset(GraphicsLoadRequest *load, int x, int y);
 extern void Vram_LoadSubBg3Tiles(void *src, int offset, u32 size);
-extern void GX_LoadBG3Char(void *src, int offset, u32 size);
+extern void GX_LoadBG3Char(const void *src, unsigned int offset, u32 size);
 extern void Vram_LoadSubBg2Tiles(void *src, int offset, u32 size);
-extern void GX_LoadBG2Char(void *src, int offset, u32 size);
-extern void GXS_LoadBG1Char(void *src, int offset, u32 size);
-extern void GX_LoadBG1Char(void *src, int offset, u32 size);
+extern void GX_LoadBG2Char(const void *src, unsigned int offset, u32 size);
+extern void GXS_LoadBG1Char(const void *src, unsigned int offset, u32 size);
+extern void GX_LoadBG1Char(const void *src, unsigned int offset, u32 size);
 extern void Vram_LoadSubBg0Tiles(void *src, int offset, u32 size);
 extern void Vram_LoadBg0Tiles(void *src, int offset, u32 size);
 extern void Vram_LoadSubBg3Map(void *src, int offset, u32 size);
 extern void Vram_LoadSubBg2Map(void *src, int offset, u32 size);
-extern void GX_LoadBG2Scr(void *src, int offset, u32 size);
+extern void GX_LoadBG2Scr(const void *src, unsigned int offset, u32 size);
 
-int GraphicsLoad_LoadBackground(BackgroundLoad *load, BackgroundBlock *block) {
+int GraphicsLoad_LoadBackground(GraphicsLoadRequest *load, BackgroundBlock *block) {
     int tileStart;
     char *map;
 
@@ -35,7 +35,7 @@ int GraphicsLoad_LoadBackground(BackgroundLoad *load, BackgroundBlock *block) {
     if (load->map != -1) {
         if ((load->x < 32 && load->x + (load->right - load->left) >= 32) || (load->y < 32 &&
             load->y + (load->bottom - load->top) >= 32)) {
-            BackgroundLoad area = *load;
+            GraphicsLoadRequest area = *load;
             int right = 0, bottom = 0;
             int x = load->right - load->left + load->x;
             int y = load->bottom - load->top + load->y;
@@ -79,7 +79,7 @@ int GraphicsLoad_LoadBackground(BackgroundLoad *load, BackgroundBlock *block) {
                 }
             }
         } else {
-            BackgroundLoad area = *load;
+            GraphicsLoadRequest area = *load;
 
             if (!(area.map & 0xfff00000)) {
                 area.map = GraphicsLoad_GetMapBlockOffset(load, area.x, area.y);

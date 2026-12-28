@@ -6,7 +6,7 @@ typedef unsigned int u32;
 
 extern int gGxDmaChannel;
 
-void GX_LoadBG2Char(void *src, int offset, u32 size) {
+void GX_LoadBG2Char(const void *src, unsigned int offset, u32 size) {
     u8 *p = G2_GetBG2CharPtr();
     int handle = gGxDmaChannel;
     if (handle != -1 && size > 0x30) {

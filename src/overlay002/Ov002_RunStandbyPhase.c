@@ -16,8 +16,7 @@ extern int Ov002_CountEffectiveLinksFromPlayer(int player, int slot, int sourceI
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_SlotHasCurrentTurnEffect(int player, int slot, int effectId);
 extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
-/* int, unlike the definition's u32: this file only matches with it. */
-extern int Ov002_FindCard(int copy);
+extern unsigned int Ov002_FindCard(unsigned int copy);
 extern int Ov002_GetSlotCounterBelowLimit(int player, int slot);
 extern int Ov002_CanIncreaseSlotCounter(int arg0, int arg1);
 extern int Ov002_GetSlotCardId(int player, int slot);
@@ -26,7 +25,7 @@ extern int Ov002_CountTributableMonstersExcept(int self, int excludeKey);
 extern int Ov002_CountSpellCountersOf(int player);
 extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov002_QueueIncrementOrResetSlotCounter(int player, int slot, int increment);
-extern void func_ov002_021d91e0(int a, int b, int c);
+extern void Ov002_QueueChangeCappedCounters(int a, int b, int c);
 extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 extern void Ov002_TributeOwnSlot(int a, int b);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
@@ -40,7 +39,7 @@ extern void Ov002_RecordEvent(int event, u32 details);
 extern void Ov002_UpdateCastleOfDarkIllusions(int player, int slot, int skip);
 extern void Ov002_UpdatePumpking(int standbyPlayer, int skip);
 extern void Ov002_UpdateViserDes(int player, int slot, int skip);
-extern void func_ov002_022592ec(Ov002AiFilter filter);
+extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_GetStandbyLifePointCost(int cardId);
 extern int Ov002_FilterStandbyTribute(int player, int area, int index);
@@ -313,7 +312,7 @@ int Ov002_RunStandbyPhase(void) {
     case 121:
         if (TURN.dialogResult) {
             TURN.stepState++;
-            func_ov002_022592ec(Ov002_FilterStandbyTribute);
+            Ov002_StartKind7LocalSelection(Ov002_FilterStandbyTribute);
             return 0;
         }
         Ov002_DestroySlotByCardId(player, TURN.scanIndex, 0, 0);
@@ -345,7 +344,7 @@ int Ov002_RunStandbyPhase(void) {
     case 131:
         if (TURN.dialogResult) {
             TURN.stepState++;
-            func_ov002_022592ec(Ov002_FilterStandbySpellCounter);
+            Ov002_StartKind7LocalSelection(Ov002_FilterStandbySpellCounter);
             return 0;
         }
         Ov002_DestroySlotByCardId(player ^ TURN.phaseSubstep, TURN.scanIndex, 0, 0);
@@ -354,7 +353,7 @@ int Ov002_RunStandbyPhase(void) {
         return 0;
     case 132:
         if (Ov002_IsTargetPicked()) {
-            func_ov002_021d91e0(TURN.selectedPlayer, TURN.selectedArea + TURN.selectedIndex, -1);
+            Ov002_QueueChangeCappedCounters(TURN.selectedPlayer, TURN.selectedArea + TURN.selectedIndex, -1);
             TURN.scanIndex++;
             TURN.stepState = 101;
             return 0;
@@ -457,13 +456,13 @@ int Ov002_RunStandbyPhase(void) {
                                                        DUEL_CMD_UPDATE_COUNTER),
                                     LIGHTFORCE_SWORD, 1, turns);
                             if (!skip && node->parameter == 0) {
-                                int value = node->value;
-                                int location = Ov002_FindCard(value);
+                                u32 value = node->value;
+                                u32 location = Ov002_FindCard(value);
                                 if (((u8)((u16)location >> 8)) == REMOVED) {
                                     Ov002_QueueShowCardEffect(player, LIGHTFORCE_SWORD);
                                     Ov002_QueueCommand(DUEL_CMD_MOVE_COPY,
                                             (u16)(((u8)location & 1) | 0x1e |
-                                                    (((u32)value & 0x3ff) << 6)),
+                                                    ((value & 0x3ff) << 6)),
                                             (u16)((player & 1) | 0x16 |
                                                     ((TURN_SIDE.handCount & 0x3ff) << 6)),
                                             0);
@@ -485,13 +484,13 @@ int Ov002_RunStandbyPhase(void) {
                                                        DUEL_CMD_UPDATE_COUNTER),
                                     SEALED_GOLD_COFFER, 1, turns);
                             if (!skip && node->parameter == 0) {
-                                int value = node->value;
-                                int location = Ov002_FindCard(value);
+                                u32 value = node->value;
+                                u32 location = Ov002_FindCard(value);
                                 if (((u8)((u16)location >> 8)) == REMOVED) {
                                     Ov002_QueueShowCardEffect(player, SEALED_GOLD_COFFER);
                                     Ov002_QueueCommand(DUEL_CMD_MOVE_COPY,
                                             (u16)(((u8)location & 1) | 0x1e |
-                                                    (((u32)value & 0x3ff) << 6)),
+                                                    ((value & 0x3ff) << 6)),
                                             (u16)((player & 1) | 0x16 |
                                                     ((TURN_SIDE.handCount & 0x3ff) << 6)),
                                             0);

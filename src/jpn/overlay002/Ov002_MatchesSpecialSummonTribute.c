@@ -11,7 +11,7 @@ enum {
 };
 
 extern int Card_HasSameName(int first, int second);
-extern int func_0202f110(int card);
+extern int Card_IsInSet152E_17C7_17C8_17C9_18B1_18B2(int card);
 extern int Ov002_CountSlotLinksById(int player, int slot, int sourceId);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
@@ -114,7 +114,7 @@ int Ov002_MatchesSpecialSummonTribute(int player, int area, int index) {
         }
         break;
     case 0x19f0:
-        if (func_0202f110(tributeId)) {
+        if (Card_IsInSet152E_17C7_17C8_17C9_18B1_18B2(tributeId)) {
             return PICK_TARGET_MASK;
         }
         break;

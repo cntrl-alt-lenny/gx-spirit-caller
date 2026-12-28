@@ -1,3 +1,4 @@
+struct Ov002CardWord;
 #include "game/ov002_choice_ids.h"
 #include "game/ov002_duel.h"
 
@@ -7,7 +8,8 @@ extern struct State gOv002_Chain;
 
 extern void Ov002_ShowPrompt(int player, int text);
 extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
-extern u32 *Ov002_GetListCardByOrder(int order);
+struct Ov002CardWord;
+extern struct Ov002CardWord *Ov002_GetListCardByOrder(int order);
 extern int Ov002_CountFreeMonsterZones(int arg0);
 extern int Ov002_CanSpecialSummon(int a);
 extern void Ov002_BeginEventGroup(void);
@@ -15,7 +17,7 @@ extern void Ov002_EndEventGroup(void);
 extern void Ov002_QueueDeckShuffle(int player);
 extern int Ov002_ListCards(int player, int card, int filter);
 extern void Ov002_RequestShowOtherDeck(int player);
-extern void func_ov002_0227adb8(int player, void *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, struct Ov002CardWord *card, int faceUp, int sourceAndFlags);
 int Ov002_ResolveSummonTwoDeckChoices(struct Entry *self) {
     switch (gOv002_Chain.state) {
     case 0x80:
@@ -38,8 +40,8 @@ int Ov002_ResolveSummonTwoDeckChoices(struct Entry *self) {
         return 0x7c;
     case 0x7c:
         if (self->index < self->count) {
-            u32 *p = Ov002_GetListCardByOrder(self->index + 1);
-            func_ov002_0227adb8(self->player, p, 1, self->id << 16);
+            struct Ov002CardWord *p = Ov002_GetListCardByOrder(self->index + 1);
+            Ov002_StartSpecialSummonAskPosition(self->player, p, 1, self->id << 16);
             self->index++;
             return 0x7c;
         }

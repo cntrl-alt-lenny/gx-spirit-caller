@@ -1,22 +1,19 @@
 #include <nitro/vec.h>
 
-struct Vec {
-    int x, y, z;
-};
-extern void VEC_CrossProduct(struct Vec *left, struct Vec *right, struct Vec *out);
-extern int VEC_DotProduct(struct Vec *left, struct Vec *right);
+extern void VEC_CrossProduct(Vec3 *left, Vec3 *right, Vec3 *out);
+extern int VEC_DotProduct(Vec3 *left, Vec3 *right);
 
-void G3i_LookAt_(struct Vec *eye, struct Vec *up, struct Vec *target, int load, int *out) {
-    struct Vec f, s, u;
+void G3i_LookAt_(Vec3 *eye, Vec3 *up, Vec3 *target, int load, int *out) {
+    Vec3 f, s, u;
     int tx, ty, tz;
     volatile int *port;
 
     f.x = eye->x - target->x;
     f.y = eye->y - target->y;
     f.z = eye->z - target->z;
-    VEC_Normalize((int *)&f, (int *)&f);
+    VEC_Normalize(&f, &f);
     VEC_CrossProduct(up, &f, &s);
-    VEC_Normalize((int *)&s, (int *)&s);
+    VEC_Normalize(&s, &s);
     VEC_CrossProduct(&f, &s, &u);
     if (load) {
         *(volatile int *)0x04000440 = 2;

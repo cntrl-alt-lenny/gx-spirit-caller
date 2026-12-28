@@ -8,7 +8,7 @@
 
 struct MtxFx43;
 extern void MTX_Copy44To43_(void *src, struct MtxFx43 *dst);
-extern int G3X_GetVectorMtx(void *out);
+extern int G3X_GetVectorMtx(int *out);
 
 void NNS_G3dGetCurrentMtx(void *a0, void *a1) {
     unsigned char mtxbuf[0x40];

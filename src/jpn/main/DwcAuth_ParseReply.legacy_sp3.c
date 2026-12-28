@@ -6,7 +6,7 @@ extern char gDwcAuthDateHeader[], gDwcAuthHttpResultKey[], gDwcAuthReturnCodeKey
 extern char gDwcAuthLocatorKey[], gDwcAuthChallengeFieldName[], gDwcAuth_DateTimeKey[], gDwcAuthCookieHeader[];
 extern int DwcAuth_SetServerTimeOffset(const char *s);
 extern int strtol(const char *str, char **endptr, int base);
-extern int func_020aace8(const char *s);
+extern int Runtime_GetStringLength(const char *s);
 
 /* Takes the login's result out of the reply's fields. Returns 0 when it could read the return code,
  * whatever that says. Else 12, 14 or 18, which DwcAuth_ProcessReply does not tell apart. */
@@ -36,7 +36,7 @@ int DwcAuth_ParseReply(void) {
         return 14;
     }
     value = strtol(gDwcAuthWork->result.returncd, &end, 10);
-    if (end != gDwcAuthWork->result.returncd + func_020aace8(gDwcAuthWork->result.returncd)) {
+    if (end != gDwcAuthWork->result.returncd + Runtime_GetStringLength(gDwcAuthWork->result.returncd)) {
         gDwcAuthWork->result.code = DWC_AUTH_CODE_ERROR + 1;
         return 12;
     }

@@ -13,8 +13,8 @@ extern void Ov002_ActivateSelectedHandMonster(int previous);
 extern void Ov002_PlaceSelectedSpellOrTrap(int activate, int reply, void *previous);
 extern void Ov002_StartLocalSelection(int kind);
 extern int Ov002_AiChooseChainReply(int player, Ov002Effect *link);
-extern void Ov002_CopyDialogText(void *destination, unsigned int text);
-extern void Ov002_AppendDialogText(void *destination, unsigned int text);
+extern void Ov002_CopyDialogText(char *destination, unsigned int text);
+extern void Ov002_AppendDialogText(char *destination, unsigned int text);
 extern void Ov002_FormatText(char *destination, int format, const char *replacement);
 
 int Ov002_RunChainReply(Ov002Effect *link, int side) {

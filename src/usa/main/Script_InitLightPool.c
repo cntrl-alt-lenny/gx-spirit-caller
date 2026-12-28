@@ -1,19 +1,16 @@
 /* Keep the pool header initialised here. The code needs two references to its address. */
 #include <nitro/mi.h>
 
-typedef struct {
-    const void *active;
-    char rest[0x84];
-} Entry;
+#include "../game/script_objects.h"
 
 typedef struct {
-    Entry *entries;
+    ScriptLightSet *entries;
     int count;
 } Pool;
 
 extern void *Task_PostLocked(int size, int alignment, int group);
 extern void Task_InvokeLocked(void *block);
-extern int Script_ResetLights(Entry *o);
+extern int Script_ResetLights(ScriptLightSet *o);
 Pool gScriptLightPool = { 0 };
 
 int Script_InitLightPool(int count) {
@@ -22,7 +19,7 @@ int Script_InitLightPool(int count) {
     Fill32(0, pool, sizeof(Pool));
     pool->count = count;
     if (pool->entries == 0) {
-        int size = pool->count * sizeof(Entry);
+        int size = pool->count * sizeof(ScriptLightSet);
 
         pool->entries = Task_PostLocked(size, 4, 0);
         Fill32(0, pool->entries, size);
@@ -40,13 +37,13 @@ int Script_FreeLightPool(void) {
     return 1;
 }
 
-Entry *Script_CreateLightSet(const void *value) {
+ScriptLightSet *Script_CreateLightSet(const void *value) {
     Pool *pool = &gScriptLightPool;
-    Entry *slot;
+    ScriptLightSet *slot;
     int i;
 
     for (i = 0; i < pool->count; i++) {
-        if (pool->entries[i].active == 0) {
+        if (pool->entries[i].state.pc == 0) {
             break;
         }
     }
@@ -54,8 +51,8 @@ Entry *Script_CreateLightSet(const void *value) {
         return 0;
     }
     slot = &pool->entries[i];
-    Fill32(0, slot, sizeof(Entry));
-    slot->active = value;
+    Fill32(0, slot, sizeof(ScriptLightSet));
+    slot->state.commands = value;
     Script_ResetLights(slot);
     return slot;
 }

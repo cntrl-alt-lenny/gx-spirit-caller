@@ -1,19 +1,9 @@
-typedef unsigned int u32;
-typedef unsigned char u8;
-typedef struct {
-    u8 pad[12];
-    void *ctx;
-} Conn;
+#include "game/cps.h"
 
-extern void *(*gCpsAlloc)(int);
-extern void (*gCpsFree)(void *);
-extern void func_02094688(const void *src, void *dst, int n);
-struct CpsSsl;
-extern int make_ciphertext(struct CpsSsl *ssl, u8 *record);
-extern int CPSi_TcpWrite2Raw(void *first, u32 firstSize, u8 *second, int secondSize, Conn *socket);
+extern int CPSi_TcpWrite2Raw(u8 *first, u32 firstSize, u8 *second, int secondSize, CpsSocket *socket);
 
-int CPSi_SslWrite2(u8 *a, u32 n, u8 *b, int m, Conn *conn) {
-    void *ctx = conn->ctx;
+int CPSi_SslWrite2(u8 *a, u32 n, u8 *b, int m, CpsSocket *conn) {
+    CpsSsl *ctx = conn->ssl;
     int total = 0;
     u8 *buf;
     int remaining = n + m;

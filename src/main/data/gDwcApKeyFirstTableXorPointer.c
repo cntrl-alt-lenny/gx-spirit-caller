@@ -1,5 +1,5 @@
 /* Pointer slot. */
 
-extern char data_020fe4ec;
+extern char gDwcApKeyFirstTableXor;
 
-void *gDwcApKeyFirstTableXorPointer = &data_020fe4ec;
+void *gDwcApKeyFirstTableXorPointer = &gDwcApKeyFirstTableXor;

@@ -24,7 +24,7 @@ void Ov002_UpdateNextTurnBanner(Ov002Banner *banner) {
         int scale = ((8 - banner->step) << 12) / 8;
         MTX_SetScale22_((int *)&bg2Matrix, 0x1000, 0x1000);
         MTX_SetScale22_((int *)&bg3Matrix, 0x1000 + scale, 0x1000 + scale);
-        G2x_SetBlendAlpha_((int *)0x04001050, 8, 63, banner->step * 2, 16 - banner->step * 2);
+        G2x_SetBlendAlpha_((volatile unsigned short *)0x04001050, 8, 63, banner->step * 2, 16 - banner->step * 2);
         *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0x1f00) | ((bits | 8) << 8);
     } else if (banner->step < 16) {
         MTX_SetScale22_((int *)&bg2Matrix, 0x1000, 0x1000);
@@ -36,7 +36,7 @@ void Ov002_UpdateNextTurnBanner(Ov002Banner *banner) {
         MTX_SetScale22_((int *)&bg2Matrix, 0x1000, 0x1000);
         MTX_SetScale22_((int *)&bg3Matrix, 0x1000, 0x1000);
         elapsed = banner->step - 16;
-        G2x_SetBlendAlpha_((int *)0x04001050, 4, 63, elapsed, 16 - elapsed);
+        G2x_SetBlendAlpha_((volatile unsigned short *)0x04001050, 4, 63, elapsed, 16 - elapsed);
         *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0x1f00) | ((bits | 12) << 8);
     } else if (banner->step < 40) {
         MTX_SetScale22_((int *)&bg2Matrix, 0x1000, 0x1000);
@@ -49,7 +49,7 @@ void Ov002_UpdateNextTurnBanner(Ov002Banner *banner) {
         MTX_SetScale22_((int *)&bg2Matrix, 0x1000 + scale, 0x1000 + scale);
         MTX_SetScale22_((int *)&bg3Matrix, 0x1000, 0x1000);
         left = 16 - (banner->step - 40) * 2;
-        G2x_SetBlendAlpha_((int *)0x04001050, 4, 63, left, 16 - left);
+        G2x_SetBlendAlpha_((volatile unsigned short *)0x04001050, 4, 63, left, 16 - left);
         *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0x1f00) | ((bits | 4) << 8);
     } else {
         MTX_SetScale22_((int *)&bg2Matrix, 0x1000, 0x1000);

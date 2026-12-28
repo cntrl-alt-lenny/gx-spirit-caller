@@ -14,7 +14,7 @@ extern void Ov002_QueueDeckShuffle(int player);
 extern int Ov002_ListCards(int player, int card, int filter);
 extern void Ov002_RequestShowOtherDeck(int player);
 struct Ov002CardWord;
-extern void func_ov002_0227acc8(int player, struct Ov002CardWord *card, int faceUp,
+extern void Ov002_StartSpecialSummonAskPosition(int player, struct Ov002CardWord *card, int faceUp,
         int sourceAndFlags);
 int Ov002_ResolveCathedralOfNobles(struct Card *self) {
     switch (gOv002_Chain.mode) {
@@ -32,7 +32,7 @@ int Ov002_ResolveCathedralOfNobles(struct Card *self) {
         Ov002_OpenCardList(self->side, LIST_CHOOSE_ONE, self->id, 0);
         return 0x7e;
     case 0x7e:
-        func_ov002_0227acc8(self->side, Ov002_GetChosenListCard(), 1, 0);
+        Ov002_StartSpecialSummonAskPosition(self->side, Ov002_GetChosenListCard(), 1, 0);
         return 0x64;
     case 0x6e:
         Ov002_QueueSetHandOpen(self->side, 1);

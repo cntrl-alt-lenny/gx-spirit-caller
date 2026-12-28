@@ -1,28 +1,24 @@
 #include <nitro/os_sync.h>
 #include <nitro/os_thread.h>
 
-typedef struct Obj {
-    char           _pad_00[0xb0];
-    unsigned short fb0;
-    char           _pad_b2[0xc4 - 0xb2];
-} Obj;
+#include "../game/sound.h"
 
 extern OSMutex gSoundStreamMutex;
-extern Obj gSoundStreamPlayers[];
-extern int Sound_GetStreamReserveLevel(Obj *p);
+extern SoundStreamPlayer gSoundStreamPlayers[];
+extern int Sound_GetStreamReserveLevel(SoundStreamPlayer *p);
 
 int Sound_GetStreamShortageLevel(void) {
     int i;
     int min;
     int count;
-    Obj *o = gSoundStreamPlayers;
+    SoundStreamPlayer *o = gSoundStreamPlayers;
     int r;
 
     OS_LockMutex(&gSoundStreamMutex);
     count = 0;
     min = 0x10000;
     for (i = 0; i < 8; i++, o++) {
-        if (o->fb0 & 0x8000) {
+        if (o->flags & 0x8000) {
             r = Sound_GetStreamReserveLevel(o);
             if (r < min) {
                 min = r;

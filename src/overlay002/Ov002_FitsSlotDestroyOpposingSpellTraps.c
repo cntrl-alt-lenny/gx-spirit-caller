@@ -3,7 +3,7 @@
 extern int Ov002_IsTrapMonster(int player, int slot);
 
 /* An opposing card in a Spell/Trap or field zone, or a Trap Monster, that passes
- * func_ov002_021c2084. */
+ * Ov002_CanEffectDestroySlot. */
 int Ov002_FitsSlotDestroyOpposingSpellTraps(Ov002Effect *effect, int player, int slot) {
     if (player == effect->player) {
         return 0;
@@ -16,5 +16,5 @@ int Ov002_FitsSlotDestroyOpposingSpellTraps(Ov002Effect *effect, int player, int
     if (SLOT(player, slot).card.id == 0) {
         return 0;
     }
-    return func_ov002_021c2084(effect, player, slot, 0) != 0;
+    return Ov002_CanEffectDestroySlot(effect, player, slot, 0) != 0;
 }

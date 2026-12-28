@@ -4,9 +4,10 @@ extern const char gOv004_PathSoundDataSdat[];
 
 extern void NNS_SndInit(void);
 extern void NNS_SndArcInitOnMemory(void *work, void *base);
-extern int NNS_SndArcPlayerSetup(int heap);
+struct SndHeap;
+extern int NNS_SndArcPlayerSetup(struct SndHeap *heap);
 /* Clears the sound handle. */
-extern void Snd_ClearHandle(void **handle);
+extern void Snd_ClearHandle(SndHandle *handle);
 
 void Ov004_InitSound(void) {
     u32 size;

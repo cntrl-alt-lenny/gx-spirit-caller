@@ -1,6 +1,6 @@
 #include "game/system_work.h"
 
-extern int SysWork_GetDuelistThunk(void *p);
+extern int SysWork_GetDuelistThunk(void);
 extern u32 StoryEvent_GetTrigger(StoryRequest *event);
 extern void Story_DispatchChapter(StoryRequest *event);
 extern int StoryEvent_CheckDuelist(StoryRequest *event);
@@ -10,7 +10,8 @@ extern int StoryEvent_CheckGoToSchool(StoryRequest *event);
 void StoryEvent_Prepare(StoryRequest *event) {
     int duelist, home, school;
 
-    SysWork_GetDuelistThunk(GetSystemWork());
+    GetSystemWork();
+    SysWork_GetDuelistThunk();
     (void)StoryEvent_GetTrigger(event);
     event->flags = 0;
     event->chapterScript = 0;

@@ -6,13 +6,13 @@ extern int Ov002_CountFreeMonsterZones(int arg0);
 extern int Ov002_CanSpecialSummon(int a);
 
 /* Answers event 27 for a Destiny Hero that went from one of the player's monster zones to the
- * graveyard, with the opponent as the event's source player. unk15 must be set and unk16 clear. */
+ * graveyard, with the opponent as the event's source player. countsAsDestroyed must be set and unk16 clear. */
 int Ov002_CanActivateDestinyMirage(Ov002Effect *effect) {
-    DestructionEvent *details = (DestructionEvent *)&effect->value;
+    SlotDepartureEvent *details = &effect->departure;
 
     if (effect->event == 27 && details->controller == effect->player &&
             details->slot <= LAST_MONSTER_SLOT && details->sourcePlayer !=effect->player &&
-            !details->unk16 && details->unk15 && details->destination == GRAVE &&
+            !details->unk16 && details->countsAsDestroyed && details->destination == GRAVE &&
             Card_IsDestinyHero(DUEL.records[details->copy].id)) {
         if (Ov002_CountListableCards(effect->player, effect->id, 0) == 0) {
             return 0;

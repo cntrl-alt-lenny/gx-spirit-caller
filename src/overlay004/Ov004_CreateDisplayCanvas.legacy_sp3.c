@@ -11,10 +11,10 @@ extern void NNS_G2dCharCanvasInitForBG(TileSurface *canvas, void *tiles, int wid
 
 static inline void SetTextLayout(TextLayout *text, TileSurface *canvas, Font *font, int letterGap,
                                   int lineGap) {
-    text->canvas = canvas;
+    text->charCanvas = canvas;
     text->font = font;
-    text->letterGap = letterGap;
-    text->lineGap = lineGap;
+    text->hSpace = letterGap;
+    text->vSpace = lineGap;
 }
 
 /* Makes the canvas of a display's BG0, empty and in palette 15. */

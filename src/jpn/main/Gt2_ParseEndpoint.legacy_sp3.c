@@ -1,17 +1,17 @@
 #include <runtime/string.h>
 #include <runtime/string_size.h>
 
-typedef struct {
+typedef struct HostEntry {
     char *name;
     char **aliases;
     unsigned short addrtype;
     unsigned short length;
     unsigned int **addr_list;
-} hostent_0206ebe8_t;
+} HostEntry;
 extern int Gs_ParseIpv4Address(char *text);
-extern hostent_0206ebe8_t *SOC_GetHostByName(char *name);
-extern void Assert_Fail(int expr, int file, int func, int line);
-extern int atol(int text);
+extern HostEntry *SOC_GetHostByName(char *name);
+extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
+extern int atol(const char *text);
 extern char gGt2HostNameLengthAssertText[];
 extern char gGt2UtilityFileName[];
 extern unsigned short gCharClasses[];
@@ -24,7 +24,7 @@ int Gt2_ParseEndpoint(char *name, int *addr_out, unsigned short *port_out) {
     int len;
     char *p;
     int value;
-    hostent_0206ebe8_t *host;
+    HostEntry *host;
     if (!name || !*name) {
         addr = 0;
         port = 0;
@@ -39,7 +39,7 @@ int Gt2_ParseEndpoint(char *name, int *addr_out, unsigned short *port_out) {
             } else {
                 len = colon - name;
                 if (len >= 256)
-                    Assert_Fail((int)gGt2HostNameLengthAssertText, (int)gGt2UtilityFileName, 0, 0x81);
+                    Assert_Fail(gGt2HostNameLengthAssertText, gGt2UtilityFileName, 0, 0x81);
                 memcpy(buf, (signed char *)name, len);
                 name = buf;
                 name[len] = 0;
@@ -50,7 +50,7 @@ int Gt2_ParseEndpoint(char *name, int *addr_out, unsigned short *port_out) {
                     return 0;
                 ++p;
             }
-            value = atol((int)(colon + 1));
+            value = atol(colon + 1);
             if (value < 0 || value > 65535)
                 return 0;
             port = (unsigned short)value;

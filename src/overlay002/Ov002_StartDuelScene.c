@@ -1,3 +1,4 @@
+#include "game/ov002_view.h"
 #include "game/scene2d.h"
 #include "game/ov002_animation.h"
 #include "game/ov002_buttons.h"
@@ -10,7 +11,7 @@
 
 extern Ov002Animation gOv002_DuelEffects;
 extern Ov002SmallCardCache gOv002_SmallCardCache;
-extern Ov002BoardMarkers gOv002_BoardView;
+extern Ov002BoardView gOv002_BoardView;
 extern Ov002PhaseBar gOv002_PhaseBar;
 extern Ov002Dialog gOv002_Dialog;
 extern char gOv002_CardInfo[];
@@ -56,7 +57,7 @@ int Ov002_StartDuelScene(void) {
     Ov002_LoadSmallCardBack(&gOv002_SmallCardCache, &gOv002_DuelStatus, gSharedState.duelists[1],
             gSharedState.duelists[0]);
     Ov002_InitDuelBanners(&gOv002_DuelBanner);
-    Ov002_InitBoardView(&gOv002_BoardView);
+    Ov002_InitBoardView(&gOv002_BoardView.markers);
     Ov002_InitPhaseBar(&gOv002_PhaseBar);
     Ov002_InitCardInfoGraphics(gOv002_CardInfo);
     Ov002_InitActionMenu((Ov002ButtonPanel *)&gOv002_ActionMenu);
@@ -73,7 +74,7 @@ int Ov002_StartDuelScene(void) {
     }
     G2x_SetPlaneBrightness(&REG_BLDCNT, PLANES_AND_BACKDROP, -16);
     G2x_SetPlaneBrightness(&REG_DB_BLDCNT, PLANES_AND_BACKDROP, -16);
-    Ov002_LoadDuelField(&gOv002_BoardView);
+    Ov002_LoadDuelField(&gOv002_BoardView.markers);
     Ov002_StartDuelBannerMode(&gOv002_DuelBanner, BANNER_ROUND, 0);
     gOv002_DuelScene.music = Ov002_ChooseDuelMusic();
     Sound_PlayMusic(gOv002_DuelScene.music, 1, 0, -1);

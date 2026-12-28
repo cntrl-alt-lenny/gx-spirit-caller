@@ -101,7 +101,7 @@
         .extern Ov002_ListCardsForOpponentDeckTop
         .extern Ov002_ListCardsForEmblemOfDragonDestroyer
         .extern Ov002_ListCardsForTopThreeDeckCards
-        .extern func_ov002_0224d7cc
+        .extern Ov002_ListGuardiansInDeck
         .extern Ov002_ListCardsForGraveEquipsForSlot
         .extern Ov002_ListCardsForFairyOfTheSpring
         .extern Ov002_ListCardsForArsenalRobber
@@ -163,7 +163,7 @@
         .extern Ov002_ListCardsForLevelConversionLab
         .extern Ov002_ListCardsForRockBombardment
         .extern Ov002_ListCardsForWroughtweiler
-        .extern func_ov002_0224f7c4
+        .extern Ov002_ListAllCardsInGrave
         .extern Ov002_ListCardsForPowerBond
         .extern Ov002_ListCardsForLevelFourDeckSummon
         .extern Ov002_ListCardsForBubbleShuffle
@@ -178,11 +178,11 @@
         .extern Ov002_ListCardsForDivineSwordPhoenixBlade
         .extern Ov002_ListCardsForLevelModulation
         .extern Ov002_ListCardsForWaterDragon
-        .extern func_ov002_02250458
+        .extern Ov002_ListDeckSet1961MonstersUpToLevel4
         .extern Ov002_ListCardsForPotOfAvarice
         .extern Ov002_ListCardsForCard6514
-        .extern func_ov002_02250624
-        .extern func_ov002_022506d8
+        .extern Ov002_ListRevivableSet1961Monsters
+        .extern Ov002_ListGraveSet1961Monsters
         .extern Ov002_ListCardsForRollOut
         .extern Ov002_ListCardsForArmedChanger
         .extern Ov002_ListCardsForMagicalMallet
@@ -203,7 +203,7 @@
         .extern Ov002_ListCardsForHEROFlash
         .extern Ov002_ListCardsForDTime
         .extern Ov002_ListCardsForDestinySignal
-        .extern func_ov002_02251ac8
+        .extern Ov002_ListType17HandMonsterGoingToGrave
         .extern Ov002_ListCardsForVisibleRemovedSameType
         .extern Ov002_ListCardsForSameAttributeHandSummon
         .extern Ov002_ListCardsForCelestialTransformation
@@ -549,7 +549,7 @@ data_ov002_022cac38:
         .byte 0x42, 0x16, 0x00, 0x00
         .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0x47, 0x16, 0x00, 0x00
-        .word func_ov002_0224d7cc
+        .word Ov002_ListGuardiansInDeck
         .byte 0x4a, 0x16, 0x00, 0x00
         .word Ov002_ListCardsForGraveEquipsForSlot
         .byte 0x56, 0x16, 0x00, 0x00
@@ -805,7 +805,7 @@ data_ov002_022cac38:
         .byte 0xf7, 0x18, 0x00, 0x00
         .word Ov002_ListCardsForWroughtweiler
         .byte 0xf8, 0x18, 0x00, 0x00
-        .word func_ov002_0224f7c4
+        .word Ov002_ListAllCardsInGrave
         .byte 0xfe, 0x18, 0x00, 0x00
         .word Ov002_ListCardsForPowerBond
         .byte 0x00, 0x19, 0x00, 0x00
@@ -849,7 +849,7 @@ data_ov002_022cac38:
         .byte 0x5c, 0x19, 0x00, 0x00
         .word Ov002_ListCardsForNamedDeckGraveOrHandSummon
         .byte 0x6a, 0x19, 0x00, 0x00
-        .word func_ov002_02250458
+        .word Ov002_ListDeckSet1961MonstersUpToLevel4
         .byte 0x6f, 0x19, 0x00, 0x00
         .word Ov002_ListCardsForPotOfAvarice
         .byte 0x71, 0x19, 0x00, 0x00
@@ -857,9 +857,9 @@ data_ov002_022cac38:
         .byte 0x72, 0x19, 0x00, 0x00
         .word Ov002_ListCardsForCard6514
         .byte 0x73, 0x19, 0x00, 0x00
-        .word func_ov002_02250624
+        .word Ov002_ListRevivableSet1961Monsters
         .byte 0x74, 0x19, 0x00, 0x00
-        .word func_ov002_022506d8
+        .word Ov002_ListGraveSet1961Monsters
         .byte 0x78, 0x19, 0x00, 0x00
         .word Ov002_ListCardsForSameNameDeckSummon
         .byte 0x79, 0x19, 0x00, 0x00
@@ -925,9 +925,9 @@ data_ov002_022cac38:
         .byte 0x1a, 0x1a, 0x00, 0x00
         .word Ov002_ListCardsForNamedHandOrDeckSummon
         .byte 0x24, 0x1a, 0x00, 0x00
-        .word func_ov002_02251ac8
+        .word Ov002_ListType17HandMonsterGoingToGrave
         .byte 0x25, 0x1a, 0x00, 0x00
-        .word func_ov002_02251ac8
+        .word Ov002_ListType17HandMonsterGoingToGrave
         .byte 0x26, 0x1a, 0x00, 0x00
         .word Ov002_ListCardsForVisibleRemovedSameType
         .byte 0x2b, 0x1a, 0x00, 0x00

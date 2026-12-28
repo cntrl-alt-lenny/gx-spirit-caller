@@ -13,12 +13,12 @@ typedef struct {
 } Packed0203a5d4;
 
 extern void *LoadWaveArcTable(unsigned int file, SndHeap *heap, int setAddress);
-extern int Snd_GetOrLoadWaveArchive(int file, SndHeap *heap, int setAddress);
+extern void *Snd_GetOrLoadWaveArchive(int file, SndHeap *heap, int setAddress);
 
 int NNSi_SndArcLoadWaveArc(int waveArchive, unsigned int flags, SndHeap *heap, int setAddress,
-    int *out) {
+    void **out) {
     Packed0203a5d4 *obj = NNS_SndArcGetWaveArcInfo(waveArchive);
-    int result;
+    void *result;
 
     if (obj == 0) {
         return 5;
@@ -26,7 +26,7 @@ int NNSi_SndArcLoadWaveArc(int waveArchive, unsigned int flags, SndHeap *heap, i
 
     if (flags & 4) {
         if (obj->hibyte & 1) {
-            result = (int)LoadWaveArcTable(obj->low24, heap, setAddress);
+            result = LoadWaveArcTable(obj->low24, heap, setAddress);
         } else {
             result = Snd_GetOrLoadWaveArchive(obj->low24, heap, setAddress);
         }

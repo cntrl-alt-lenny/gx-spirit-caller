@@ -12,7 +12,7 @@
 
 extern const char *gFullWidthFontPaths[];     /* the file of each full-width font */
 /* An open file of game/file_system.h, which cannot be included here. */
-typedef struct FsFile { int unk00[18]; } FsFile;
+#include "game/fs_file.h"
 extern int File_Read(FsFile *file, void *dst, int length);
 
 /* Members of gTextSettings which the original addresses by their own symbols. */

@@ -1,7 +1,10 @@
 typedef unsigned short u16;
 typedef unsigned int u32;
-struct File {
-    char pad[0xc];
+struct G2dBinaryFile {
+    u32 tag;
+    u16 endian;
+    u16 version;
+    char pad[4];
     u16 blockOff;
     u16 blockCount;
 };
@@ -18,7 +21,7 @@ struct Block {
     struct Body body;
 };
 
-void NNSi_G2dUnpackNFT(struct File *f) {
+void NNSi_G2dUnpackNFT(struct G2dBinaryFile *f) {
     struct Block *b;
     int i = 0;
 

@@ -1,21 +1,18 @@
-typedef struct {
-    const char *cursor;
-    int ungetFlag;
-} CharSrc_t;
-typedef int (*GetcFn)(void *, int, int);
+#include "game/string_source.h"
+
 extern int __StringRead(void *, int, int);
-extern double __strtold(int max, GetcFn read, CharSrc_t *ctx, int *consumed, int *overflow);
+extern double __strtold(int max, CharSource read, void *ctx, int *consumed, int *overflow);
 extern double Runtime_AbsoluteDouble(double value);
 extern int gErrno;
 
 double Runtime_ParseDouble(const char *str, char **endptr) {
     int consumed;
     int overflowFlag;
-    CharSrc_t src;
+    StringSource src;
     double value;
     double magnitude;
     src.cursor = str;
-    src.ungetFlag = 0;
+    src.atEnd = 0;
     value = __strtold(0x7fffffff, __StringRead, &src, &consumed, &overflowFlag);
     if (endptr != 0) {
         *endptr = (char *)str + consumed;

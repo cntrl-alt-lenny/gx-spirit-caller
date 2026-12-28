@@ -1,15 +1,17 @@
+#include "game/friend_watch.h"
+
 extern void *gDwcFriends;
 extern int DwcLogin_IsLoggedIn(void);
-extern int Dwc_EncodeBase64Variant(int src, int len, char *dst, int capacity);
+extern int Dwc_EncodeBase64Variant(const void *data, unsigned int len, char *dst, unsigned int capacity);
 extern int DwcFriends_SetPresence(int id, char *a, char *b);
 
-int DwcFriends_SetEncodedLocation(int a, int b) {
+int DwcFriends_SetEncodedLocation(FriendIntroduction *text, int size) {
     char buf[0x100];
     int n;
     if (gDwcFriends == 0 || DwcLogin_IsLoggedIn() == 0) {
         return 0;
     }
-    n = Dwc_EncodeBase64Variant(a, b, buf, 0xff);
+    n = Dwc_EncodeBase64Variant(text, size, buf, 0xff);
     if (n == -1) {
         return 0;
     }

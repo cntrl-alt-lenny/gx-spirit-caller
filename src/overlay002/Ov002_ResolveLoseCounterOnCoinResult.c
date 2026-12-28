@@ -12,7 +12,7 @@ extern int gOv002_PlayerTypes[];
 
 extern int Ov002_AskForCoinChoice(int text);
 extern unsigned int Ov002_Random(unsigned int upperBound);
-extern void func_ov002_021d93e0(int a,int b,int c);
+extern void Ov002_QueueChangeUncappedCounters(int a,int b,int c);
 extern void Ov002_RequestCoinToss(int player,int slot,int count,int prediction);
 int Ov002_ResolveLoseCounterOnCoinResult(struct Node *self) {
  int player=self->player;
@@ -29,7 +29,7 @@ int Ov002_ResolveLoseCounterOnCoinResult(struct Node *self) {
   Ov002_RequestCoinToss(player,slot,1,gOv002_Duel.dialogResult);
   return 126;
  case 126:
-  if(gOv002_Duel.replyValues[1]==0) func_ov002_021d93e0(player,slot,-1);
+  if(gOv002_Duel.replyValues[1]==0) Ov002_QueueChangeUncappedCounters(player,slot,-1);
   return 0;
  }
  return 0;

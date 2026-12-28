@@ -13,7 +13,7 @@ extern char gOv004_PathDialogUnite[];
 int Ov004_OpenDialog(Dialog *dialog, const char *text, int flags) {
     char framePath[32];
     char buttonPath[32];
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     char *tiles;
     int buttons;
     int rows;

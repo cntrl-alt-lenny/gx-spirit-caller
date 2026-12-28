@@ -3,7 +3,7 @@
 
 extern char gDwcHttpPostRequestFormat[];             /* the lines of a POST: the path, then the host */
 extern char gDwcHttpGetRequestFormat[];             /* the lines of a GET: the path, then the host */
-extern int func_020aaddc(const char *s); /* the length of a text */
+extern int Runtime_GetStringLength(const char *s); /* the length of a text */
 
 /* Allocates the request and writes its first lines. Returns 0, or 1 on failure. */
 int DwcHttp_FormatRequest(DwcHttp *http) {
@@ -14,8 +14,8 @@ int DwcHttp_FormatRequest(DwcHttp *http) {
 
     buf = &http->request;
     format = http->params.method == DWC_HTTP_POST ? gDwcHttpPostRequestFormat : gDwcHttpGetRequestFormat;
-    len = func_020aaddc(http->host);
-    len += func_020aaddc(format) - 4 + func_020aaddc(http->path);
+    len = Runtime_GetStringLength(http->host);
+    len += Runtime_GetStringLength(format) - 4 + Runtime_GetStringLength(http->path);
     if (DwcHttp_AllocateBuffer(http, &http->request, len + 0x400) != 1) {
         return 1;
     }

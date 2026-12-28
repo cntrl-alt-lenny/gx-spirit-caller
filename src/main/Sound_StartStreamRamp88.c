@@ -1,3 +1,5 @@
+#include "game/sound.h"
+
 /* Sound_StartStreamRamp88: twin of Sound_SetStreamVolume with offset 0x88.
  *
  *     stmdb sp!, {r3, lr}
@@ -8,9 +10,10 @@
  *     ldmia sp!, {r3, pc}
  */
 
-extern void Sound_StartRamp(void *obj, int target, unsigned short frames);
+struct SoundRamp;
+extern void Sound_StartRamp(struct SoundRamp *obj, int target, int frames);
 
-void Sound_StartStreamRamp88(char *p, int arg1, unsigned short arg2) {
+void Sound_StartStreamRamp88(SoundStreamPlayer *p, int arg1, int arg2) {
     if (p == 0) return;
-    Sound_StartRamp(p + 0x88, arg1, arg2);
+    Sound_StartRamp(&p->fade, arg1, arg2);
 }

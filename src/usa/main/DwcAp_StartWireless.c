@@ -4,11 +4,10 @@
  * and submit it via WCM_StartupAsync with DwcAp_HandleWcmNotify as callback;
  * result 1 or >=4 triggers DwcAp_RecordError(1) and returns 0x11, else 2. */
 #include <nitro/wcm.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 extern void *DwcAp_GetWorkBlock(int sel);
 extern int  DwcAp_BuildScanList(int a0);
-extern int WCM_StartupAsync(const WcmConfig *config, void (*notify)(void *));
 extern void DwcAp_HandleWcmNotify(void *p);
 extern void DwcAp_RecordError(int a);
 

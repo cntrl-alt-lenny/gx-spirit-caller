@@ -261,12 +261,7 @@ typedef struct SoclConfig {
 } SoclConfig;
 
 /* An address as the SOC_ functions take it, port and address in network byte order. */
-typedef struct SocketAddress {
-    u8 size; /* 8 */
-    u8 family;
-    u16 port;
-    unsigned int address;
-} SocketAddress;
+#include "game/socket_address.h"
 
 /* A random number is the high word of state = multiplier * state + increment. */
 typedef struct CpsRandom {
@@ -378,14 +373,14 @@ int SOCL_Accept(Socket *socket, u16 *remotePort, unsigned int *remoteAddress);
 int SOCL_Bind(Socket *socket, u16 port);
 int SOCL_ListenAccept(Socket *socket, u16 *remotePort, unsigned int *remoteAddress);
 unsigned int SOCL_Resolve(char *name);
-int SOCL_GetHostID(void);
+unsigned int SOCL_GetHostID(void);
 
 int SOCLi_RoundUp4(int size);
 int SOCLi_GetSizeCommandPipe(CommandPipeSettings *settings);
 int SOCLi_GetSizeSocket(SocketSettings *settings);
 void *SOCLi_InitCommandPipe(void *buffer, CommandPipe *pipe, CommandPipeSettings *settings);
 /* `descriptor` is a SocketBuffer. Returns the address behind the buffer. */
-int SOCLi_InitSocketBuffer(int buffer, int *descriptor, int size);
+char *SOCLi_InitSocketBuffer(char *buffer, SocketBuffer *descriptor, int size);
 char *SOCLi_InitSocket(Socket *socket, SocketSettings *settings);
 Socket *SOCLi_StartupSocket(SocketSettings *settings);
 

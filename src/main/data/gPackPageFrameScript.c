@@ -16,11 +16,11 @@
  *   referenced here by name.
  * Not const: inside main's .data span (delinks.txt line 4). 4-aligned.
  */
-extern char data_020fdbc0;
-extern char data_020fdc0c;
-extern char data_020fdc74;
-extern char data_020fdca4;
-extern char data_020fdcc0;
+extern char gPackPageFrameCameraCommands;
+extern char gPackPageFrameLightSetCommands;
+extern char gPackPageFrameEffectCommands0;
+extern char gPackPageFrameEffectCommands1;
+extern char gPackPageFrameModelCommands;
 
 typedef struct {
     void *ptr;
@@ -34,11 +34,11 @@ struct {
 } gPackPageFrameScript = {
     .tag = 0xf1000000,
     .entries = {
-        { &data_020fdbc0, 1 },
-        { &data_020fdc0c, 2 },
-        { &data_020fdc74, 6 },
-        { &data_020fdca4, 6 },
-        { &data_020fdcc0, 3 },
+        { &gPackPageFrameCameraCommands, 1 },
+        { &gPackPageFrameLightSetCommands, 2 },
+        { &gPackPageFrameEffectCommands0, 6 },
+        { &gPackPageFrameEffectCommands1, 6 },
+        { &gPackPageFrameModelCommands, 3 },
     },
     .terminator = 0xf0000000,
 };

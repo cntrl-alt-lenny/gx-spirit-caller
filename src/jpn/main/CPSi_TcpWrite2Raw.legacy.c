@@ -5,7 +5,7 @@
 
 #include "../game/cps.h"
 
-extern int tcp_write_do2(int a, int b, int c, int d, int e, int f);
+extern int tcp_write_do2(u8 *first, u32 firstSize, u8 *second, int secondSize, CpsSocket *socket, int single);
 extern void Cps_YieldOrSleep(void);
 extern int (*gCpsLinkIsOnFunc)(void); /* is the link up */
 
@@ -22,7 +22,7 @@ int CPSi_TcpWrite2Raw(u8 *first, u32 firstSize, u8 *second, int secondSize, CpsS
         (int)((unsigned int)(OS_GetTick() >> 16) - last) < 159) {
         u32 oldSequence = socket->sendSequence;
 
-        tcp_write_do2((int)first, firstSize, (int)second, secondSize, (int)socket, oneByte);
+        tcp_write_do2(first, firstSize, second, secondSize, socket, oneByte);
         start = (unsigned int)(OS_GetTick() >> 16);
         do {
             Cps_YieldOrSleep();

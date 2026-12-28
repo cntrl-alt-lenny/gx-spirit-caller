@@ -17,7 +17,7 @@ extern int Ov002_CanSpecialSummon(int a);
 extern void Ov002_RequestCardPrompt(int player, int effectId);
 extern void Ov002_RequestGraveCardChoice(int player, int effectId, int filter);
 extern int Ov002_FindInGrave(int player, int copy);
-extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 int Ov002_ResolveGilasaurus(S *p) {
     if (p->blocked) return 0;
     switch (gOv002_Chain.state) {
@@ -38,7 +38,7 @@ int Ov002_ResolveGilasaurus(S *p) {
             idx = Ov002_FindInGrave(side, gOv002_Duel.replyValues[0]);
             /* Reusing the index for the address saves a register move. */
             idx = (int)&gOv002_Duel.players[side & 1].grave[idx];
-            func_ov002_0227adb8(side, (void *)idx, 1, 0);
+            Ov002_StartSpecialSummonAskPosition(side, (void *)idx, 1, 0);
             return 0x7d;
         }
     }

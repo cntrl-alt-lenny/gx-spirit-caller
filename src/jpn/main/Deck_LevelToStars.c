@@ -1,4 +1,5 @@
-extern char *GetSystemWork(void);
+struct SavedSystem;
+extern struct SavedSystem *GetSystemWork(void);
 
 int Deck_LevelToStars(int level) {
     int rounded;

@@ -27,8 +27,8 @@ int Script_ResetDisplayEffects(void) {
     EngA *a;
     EngB *b;
 
-    GXx_SetMasterBrightness_((unsigned int *)0x0400006c, 0);
-    GXx_SetMasterBrightness_((unsigned int *)0x0400106c, 0);
+    GXx_SetMasterBrightness_((unsigned short *)0x0400006c, 0);
+    GXx_SetMasterBrightness_((unsigned short *)0x0400106c, 0);
     a = (EngA *)0x4000000;
     a->cnt &= ~0xe000;
     *(unsigned int *)0x4001000 &= ~0xe000;

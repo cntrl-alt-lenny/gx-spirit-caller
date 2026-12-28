@@ -3,7 +3,7 @@
 
 struct FsFile;
 extern SndArc *gSndArcCurrent;
-extern int NNS_SndArcSetup(SndArc *arc, void *heap, int loadSymbols);
+extern int NNS_SndArcSetup(SndArc *arc, SndHeap *heap, int loadSymbols);
 extern int FS_ConvertPathToFileID(FsFileId *id, const char *path);
 extern int FS_OpenFileFast(struct FsFile *file, FsFileId id);
 

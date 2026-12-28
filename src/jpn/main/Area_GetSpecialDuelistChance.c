@@ -14,7 +14,8 @@ struct SystemWork {
     struct Flags b;
     struct LowWord c;
 };
-extern char *GetSystemWork(void);
+struct SavedSystem;
+extern struct SavedSystem *GetSystemWork(void);
 extern int Spirit_GetEffect(int id);
 struct Settings {
     char pad[0x52];

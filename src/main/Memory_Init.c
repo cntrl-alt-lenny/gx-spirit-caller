@@ -17,13 +17,8 @@ typedef struct {
 typedef struct {
     int disableDma, pad4;
 } OverlayDma;
-/* FsFile of game/file_system.h, which cannot be included here. */
-typedef struct FsFile {
-    char pad00[0x24];
-    int start, end;                     /* 0x24: of the file in the cartridge */
-    int position;
-    char pad30[0x18];
-} File;
+#include "game/fs_file.h"
+typedef FsFile File;
 /* In a path the marker stands for the letter of a language. */
 typedef struct {
     char *marker;                       /* "#" */
@@ -48,7 +43,7 @@ extern unsigned int OS_GetArenaHi(unsigned int idx);
 extern int FS_TryLoadTable(void *buffer, int size);
 extern int FS_UnloadOverlay(int target, int id);
 extern int FS_SetDefaultDMA(int channel);
-extern int File_Read(File *file, void *dst, int length);
+extern int File_Read(struct FsFile *file, void *dst, int length);
 extern int Overlay_LoadAndStart(int id);
 struct FndHeapHead;
 extern unsigned Heap_GetLargestAlignedSpace(struct FndHeapHead *heap, int alignment); /* largest
@@ -169,7 +164,7 @@ void *File_Load(const char *path, int alignment, int group) {
 
     compressed = String_Find(File_OpenForLanguage(&file, path, name), gLzPathMarker) != -1;
     if (compressed) {
-        int size = file.end - file.start;
+        int size = file.open.file.bottom - file.open.file.top;
         int offset = sizeof(header);
         int available;
 
@@ -205,7 +200,7 @@ void *File_Load(const char *path, int alignment, int group) {
         DC_FlushRange(dst, UNPACKED_SIZE(header));
         return dst;
     } else {
-        int size = file.end - file.start;
+        int size = file.open.file.bottom - file.open.file.top;
         void *buffer = Task_PostLocked(size, alignment, group);
         File_Read(&file, buffer, size);
         FS_CloseFile(&file);
@@ -238,7 +233,7 @@ int File_FitsMemory(const char *path, int alignment) {
         DC_StoreRange(&header, sizeof(header));
         available = available >= UNPACKED_SIZE(header);
     } else {
-        available = (unsigned)(file.end - file.start) <= available;
+        available = (unsigned)(file.open.file.bottom - file.open.file.top) <= available;
     }
     FS_CloseFile(&file);
     return available;
@@ -259,7 +254,7 @@ int File_LoadTo(const char *path, void *dst, int unused) {
     }
     compressed = String_Find(opened, gLzPathMarker) != -1;
     if (compressed) {
-        int size = file.end - file.start;
+        int size = file.open.file.bottom - file.open.file.top;
         int offset = sizeof(header);
         int available;
 
@@ -294,7 +289,7 @@ int File_LoadTo(const char *path, void *dst, int unused) {
         DC_StoreRange(dst, UNPACKED_SIZE(header));
         return UNPACKED_SIZE(header);
     } else {
-        int size = file.end - file.start;
+        int size = file.open.file.bottom - file.open.file.top;
         File_Read(&file, dst, size);
         FS_CloseFile(&file);
         DC_StoreRange(dst, size);
@@ -337,7 +332,7 @@ int String_Find(const char *text, const char *pattern) {
 
 /* Asks for a change of overlays: two indices of the overlay table (second may be -1) and the
  * function that runs after it, or null. */
-void Overlay_Request(int first, int second, int (*start)(void)) {
+void Overlay_Request(int first, int second, SceneStep start) {
     gMemoryState.requested = first;
     gMemoryState.requestedSecond = second;
     gMemoryState.pending = 1;

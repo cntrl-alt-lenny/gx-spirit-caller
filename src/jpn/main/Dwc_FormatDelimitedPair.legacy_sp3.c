@@ -3,9 +3,9 @@
 #include <nitro/os_format.h>
 
 extern char gDwcDelimitedPairFormat[];
-extern int func_020aace8(const char *s);
+extern int Runtime_GetStringLength(const char *s);
 
 void Dwc_FormatDelimitedPair(const char *key, const char *value, char *out, int sep) {
     OS_SNPrintf(out, 0x1000, gDwcDelimitedPairFormat, sep, key, sep, value);
-    func_020aace8(out);
+    Runtime_GetStringLength(out);
 }

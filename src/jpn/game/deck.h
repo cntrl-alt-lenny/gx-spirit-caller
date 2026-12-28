@@ -21,7 +21,7 @@ extern char *Deck_GetName(int index);
 extern int Deck_Load(DeckCards *deck, const char *path);
 extern int Deck_ChooseForPerson(int person, int phase, int chapter, int part, int firstOnly);
 extern int Deck_RemoveMissingCards(DeckCards *deck);
-extern int Duelist_GetForPerson(u32 person);
+extern int Duelist_GetForPerson(int person);
 extern u32 Save_IsGameCleared(void);
 
 extern s8 gSharedState_DeckLanguages[];           /* gSharedState.deckNameLanguages */

@@ -44,7 +44,7 @@ int Ov003_InitJanken(void) {
 
     SpriteList_Create(ENGINE_MAIN | ENGINE_SUB);
     Touch_Init();
-    CardData_SetWork(gOv003_GameText);
+    CardData_SetWork(&gOv003_GameText);
     CardData_Load(gSave.language);
     GameText_Load(gSave.language);
     Text_LoadHalfWidthFonts(6);

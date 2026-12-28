@@ -4,7 +4,7 @@ extern int Ov002_CountFreeMonsterZones(int player);
 extern int Ov002_CanSpecialSummonExceptSource(int player, int sourceId);
 extern void Ov002_QueueDeckShuffle(int player);
 extern void Ov002_RequestShowOtherDeck(int player);
-extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
 /* Summons the first listed card. If the deck has none, the other player is shown the deck. Unless
  * the event is 35, bit 16 of the player's flags must be clear. */
@@ -28,7 +28,7 @@ int Ov002_ResolveDarkMagicCurtain(Ov002Effect *effect) {
         Ov002_ShowPrompt(effect->player, MSG_NO_DECK_TARGET);
         return 0x7e;
     case 0x7f:
-        func_ov002_0227adb8(effect->player, LIST_CARDS, 1, 0);
+        Ov002_StartSpecialSummonAskPosition(effect->player, LIST_CARDS, 1, 0);
         return 0x7d;
     case 0x7e:
         Ov002_RequestShowOtherDeck(1 - effect->player);

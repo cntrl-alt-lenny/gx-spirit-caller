@@ -9,7 +9,7 @@
 void Ov000_SendGraphics(void) {
     Background *background = &gOv000_Story_Background;
     StoryWindow *window = &gOv000_Story_Window;
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
 
     if (gOv000_Story.background.frontLoaded && background->frontColoursWaiting) {
         Vram_BeginSubBgPaletteLoad();
@@ -32,7 +32,7 @@ void Ov000_SendGraphics(void) {
         background->backColoursWaiting = 0;
     }
     if (window->barFile && window->barHeight != window->lastBarHeight) {
-        BackgroundLoad bar;
+        GraphicsLoadRequest bar;
         int height = window->barHeight;
         GraphicsLoad_Init(&bar);
         bar.file = window->barFile;

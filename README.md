@@ -30,8 +30,8 @@ Run `python tools/progress.py --version eur` for code coverage or
 | Measure | What it tells us |
 |---|---|
 | **99.18%** Natural-C | Share of code bytes (`.text`) in C/C++ files without assembly. It tells us nothing about names. |
-| **10,823 of 11,019** functions named | Symbols without an address in the name. The count can't verify names. |
-| **9,780** of those | The scan found no address names, `arg0`-style placeholders or assembly in these C/C++ definitions. A rough guide to readability. |
+| **10,947 of 11,019** functions named | Symbols without an address in the name. The count can't verify names. |
+| **10,242** of those | The scan found no address names, `arg0`-style placeholders or assembly in these C/C++ definitions. A rough guide to readability. |
 
 **3 of 3 ROMs** (EUR, USA, JPN) matched with `ninja sha1` in the [28 Dec 2026 build](docs/batches/factory-1228-names-types.md#checked). Matches include assembly. CI refreshes the charts from source and `delinks.txt` without building ROMs.
 

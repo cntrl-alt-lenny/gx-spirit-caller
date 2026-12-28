@@ -1,24 +1,17 @@
-/* get_rootCA: find the entry in ctx's table whose first field matches key. */
-typedef struct {
-    int *name;
-} Ent;
-typedef struct {
-    unsigned char _pad_00[0x814];
-    Ent **table;
-    int count;
-} Ctx;
-extern int strcmp(int *left, void *right);
+#include "../game/cps.h"
 
-Ent *get_rootCA(Ctx *c, void *key) {
+#include <runtime/string_compare.h>
+
+CpsSslPublicKey *get_rootCA(CpsSsl *c, const char *key) {
     int i;
-    Ent **t;
+    CpsSslPublicKey **t;
     int n;
-    n = c->count;
+    n = c->rootCaCount;
     i = 0;
     if (n > 0) {
-        t = c->table;
+        t = c->rootCas;
         do {
-            if (strcmp(t[i]->name, key) == 0) {
+            if (strcmp((const u8 *)t[i]->name, (const u8 *)key) == 0) {
                 return t[i];
             }
             i++;

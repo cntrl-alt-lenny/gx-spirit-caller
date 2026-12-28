@@ -20,7 +20,7 @@ struct SlotCard {
 /* Queues a shuffle of those of the player's Monster slots in the mask that hold a face-down card
  * in Defense Position. Nothing is queued unless at least two of all five slots hold one; the
  * command does nothing with fewer than two in the mask. It carries the duel's random seed. */
-void Ov002_QueueShuffleMonsterSlots(unsigned player, unsigned mask) {
+void Ov002_QueueShuffleMonsterSlots(unsigned int player, unsigned int mask) {
     int i, count;
     u32 seed;
     struct SlotCard *card;

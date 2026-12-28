@@ -1,6 +1,6 @@
 #include <nitro/os_cache.h>
 #include <nitro/wcm.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 #include "../game/wireless_library.h"
 
 #define NO_RESULT 20            /* no WM_ERRCODE_ */
@@ -8,14 +8,14 @@
 
 extern WcmWork *gWcmWork;
 extern int WcmCountBits(unsigned int x);
-extern int OsCountZeroBits(unsigned int x);     /* the zeros above the highest set bit */
-extern void WcmWmcbEndScan(void *self);
+extern unsigned int OsCountZeroBits(unsigned int bits);     /* the zeros above the highest set bit */
+extern void WcmWmcbEndScan(WmEvent *self);
 /* `line` grows with the place of the call: a line number of the original file (guess). */
 extern void WcmNotifyEx(unsigned short id, unsigned short result, int bssDesc, int detail, int line);
 extern void WcmNotify(int result, int bssDesc, int detail, int line);
 extern unsigned short WcmGetNextScanChannel(int x);
 extern void WCMi_EntryApList(char *bssDesc, int scanValue);
-extern int WM_EndScan(int callback);
+extern int WM_EndScan(WmCallback callback);
 extern long long _u32_div_f(unsigned int a, unsigned int b);    /* the remainder is the high half */
 
 /* The scan of one channel has ended. While searching it lists and reports what was found and goes
@@ -61,7 +61,7 @@ void WcmWmcbScanEx(WmEvent *event) {
             result = WM_StartScanEx(WcmWmcbScanEx, &gWcmWork->scanParam);
             break;
         case WCM_PHASE_SEARCH_ENDING:
-            result = WM_EndScan((int)WcmWmcbEndScan);
+            result = WM_EndScan(WcmWmcbEndScan);
             break;
         case WCM_PHASE_TERMINATING:
             WcmWmReset();

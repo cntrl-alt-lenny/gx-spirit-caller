@@ -1,3 +1,4 @@
+#include "../game/background_load.h"
 #include <nitro/mi.h>
 
 typedef unsigned int u32;
@@ -15,29 +16,13 @@ typedef struct {
     u32 flags;
 } Arg;
 
-typedef struct {
-    char pad[0x1c];
-    unsigned int a : 8;
-    unsigned int b : 8;
-    char tail[8];
-} InitObj;
 
-typedef struct {
-    char pad[12];
-    int w0c;
-    short h10;
-    short pad12;
-    unsigned short kind : 4;
-    unsigned short enabled : 1;
-    unsigned short rest : 11;
-    char tail[18];
-} Sub;
 
 typedef struct {
     Header header;
     Arg arg;
     char pad88[8];
-    Sub sub;
+    GraphicsLoadRequest sub;
     char padb8[180];
     int pos[3];
     char pad178[12];
@@ -54,7 +39,6 @@ typedef struct {
     unsigned short rest19a : 13;
 } Obj;
 
-extern int GraphicsLoad_Init(InitObj *load);
 extern int Script_QueueSpriteLoad(Obj *object);
 
 int Script_ResetSprite(Obj *o, Arg *a) {
@@ -84,11 +68,11 @@ int Script_ResetSprite(Obj *o, Arg *a) {
 
         *r = (*r & ~0x1f00) | ((planes | 0x10) << 8);
     }
-    GraphicsLoad_Init((InitObj *)&o->sub);
-    o->sub.kind = (unsigned short)(o->h18c == 0 ? 4 : 9);
-    o->sub.w0c = (a->flags & 4) ? -1 : a->x;
-    o->sub.h10 = (a->flags & 8) ? -1 : (short)a->y;
-    o->sub.enabled = (unsigned short)(a->mode == 1 ? 1 : 0);
+    GraphicsLoad_Init(&o->sub);
+    o->sub.layer = (unsigned short)(o->h18c == 0 ? 4 : 9);
+    o->sub.tileOffset = (a->flags & 4) ? -1 : a->x;
+    o->sub.paletteOffset = (a->flags & 8) ? -1 : (short)a->y;
+    o->sub.useExtendedPalette = (unsigned short)(a->mode == 1 ? 1 : 0);
     Script_QueueSpriteLoad(o);
     return 1;
 }

@@ -1,7 +1,9 @@
-void NNS_SndHandleReleaseSeq(int **pp) {
-    int *p = *pp;
-    if (p != 0) {
-        *p = 0;
-        *pp = 0;
+#include "../game/library_objects.h"
+
+void NNS_SndHandleReleaseSeq(SndHandle *handle) {
+    SndSeqPlayer *player = handle->player;
+    if (player != 0) {
+        player->handle = 0;
+        handle->player = 0;
     }
 }

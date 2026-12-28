@@ -1,3 +1,4 @@
+#include "game/task_node.h"
 /* ov004_wifi_task.h: the task that goes through a visit to Nintendo Wi-Fi Connection.
  *
  * It runs alongside Ov004_UpdateWifiScene. Each state indexes gOv004_WifiStates. */
@@ -66,49 +67,16 @@ enum {
     WIFI_TEXTS
 };
 
-/* What this console says about itself, for a search. */
-typedef struct {
-    int isUsed;
-    u8 id;                          /* in the library */
-    u8 isText;
-    char name[0x10];
-    int value;                      /* 0x18 */
-    int unk1c[3];
-} SearchKey;                        /* 0x28 bytes */
+#include "game/search_key.h"
 enum { KEY_DUEL_TYPE, KEY_WORLD, KEY_LEVEL, KEY_LIMIT_OFF, KEY_ALL_WORLD, SEARCH_KEYS };
 #define ANY_LEVEL 1000              /* is added to the level in the key */
 
 /* The friends that are connected. Wifi_UpdateFriendWatch asks for a few in each frame. */
 enum { FRIEND_OFFLINE, FRIEND_BUSY = 2, FRIEND_WAITS = 6 };     /* FriendStatus.state */
-typedef struct {
-    s8 friend;                      /* the number of the record */
-    u8 state;
-    u8 maxPlayers;
-    u8 players;
-} FriendStatus;
-typedef struct {
-    u8 nameLanguage;
-    char name[0x17];
-    u32 looks;                      /* LOOKS_... */
-} FriendIntroduction;               /* what a console tells its friends */
-typedef struct {
-    FriendIntroduction text;
-    char unk1c[0xe4];
-    int isReceived;                 /* 0x100 */
-} FriendDetails;                    /* 0x104 bytes */
-typedef struct {
-    u8 isOn;
-    s8 next;
-    s8 perFrame;
-    s8 count;
-    int wait;
-    int interval;
-    FriendStatus *status;
-    FriendDetails *details;
-} FriendWatch;                      /* 0x14 bytes */
+#include "game/friend_watch.h"
 
-typedef struct {
-    char node[0x30];                /* for Task_ScheduleNode and Task_EndNode */
+typedef struct WifiTask {
+    TaskNode node;
     int state;                      /* 0x30: WIFI_... */
     int unk34;
     int isNew;                      /* the state has just begun */
@@ -142,7 +110,7 @@ extern WifiTask *gOv004_WifiTask;
 #define SESSION_MATCH_FOUND 0x2000
 typedef struct {
     char unk000[0xe74];
-    FriendKey *friends;
+    DwcRecord *friends;
     int error;                      /* 0xe78 */
     int errorCode;
     int errorType;                  /* 0xe80 */
@@ -158,21 +126,19 @@ enum { ERROR_FRIEND_10 = 10, ERROR_FRIEND_11, ERROR_FRIEND_12, ERROR_FRIEND_FULL
 /* Tasks */
 /* Only the size is forwarded to the allocator. */
 extern void *Task_AllocMemory(int size, int unused1, int unused2);
-extern u64 Task_ScheduleNode(void *node, u64 flags, void (*on_run)(WifiTask *),
-        int (*check)(void *));
-extern void Task_EndNode(void *task);                          /* ends it */
-extern void Task_ClearMemory(void *memory, int size);              /* clears it */
+extern void Task_ClearMemory(void *self, int size);              /* clears it */
 extern void Wifi_RequestLinkTaskStop(void);             /* ends main's own task for the link */
 
 /* Main's part of the Wi-Fi library, the session */
 extern WifiSession *Wifi_GetSession(void);
-extern int Wifi_SetUserRecord(WifiSession *session, WifiUserRecord *userData);          /* takes it */
-extern int Wifi_GetUserRecord(WifiSession *session, WifiUserRecord *userData);          /* gives it */
-extern int Wifi_SetFriendKey(WifiSession *session, int index, const FriendKey *key);      /* takes it */
-extern void func_02032f74(WifiSession *session, int (*callback)(void));
-extern void Wifi_SetRatingCallback(WifiSession *session, int (*rate)(int candidate));
-extern void Wifi_SetLoginCallback(WifiSession *session, void (*onLogin)(int profileId));
-extern int Wifi_EnsureUserRecord(WifiUserRecord *userData, int gameCode);  /* 1 if newly made */
+extern int Wifi_SetUserRecord(WifiSession *self, const struct DwcUserData *userData);          /* takes it */
+extern int Wifi_GetUserRecord(WifiSession *self, struct DwcUserData *userData);          /* gives it */
+extern int Wifi_SetFriendKey(WifiSession *self, int index, const DwcRecord *key);      /* takes it */
+extern void func_02032f74(WifiSession *obj, int (*value)(void));
+extern void Wifi_SetRatingCallback(WifiSession *obj, int (*value)(int candidate));
+typedef void (*WifiLoginCallback)(int profileId);
+extern void Wifi_SetLoginCallback(WifiSession *session, WifiLoginCallback callback);
+extern int Wifi_EnsureUserRecord(struct DwcUserData *userData, int gameCode);  /* 1 if newly made */
 extern int Wifi_CheckConsole(WifiSession *session);                 /* record for this console? */
 extern int Wifi_CheckOrResetUserProfile(WifiSession *session);                 /* was it ever connected? */
 extern void Wifi_ResetUserRecord(WifiSession *session);                /* makes the user data anew */
@@ -199,10 +165,10 @@ extern int Wifi_CloseMatchToNewPlayers(WifiSession *session, int isClosed);   /*
 extern void Wifi_SetSearchOption(WifiSession *session, int minPlayers, int timeout);
 extern int Wifi_EndMatch(WifiSession *session);                 /* ends the match */
 extern int Wifi_ResetMatch(WifiSession *session);                 /* ready for the next match */
-extern int Wifi_GetFriendKey(WifiSession *session, int index, FriendKey *key);       /* gives it */
+extern int Wifi_GetFriendKey(WifiSession *session, int index, DwcRecord *key);       /* gives it */
 extern void Wifi_StartFriendWatch(FriendWatch *watch, int perFrame, int interval, int isOnce,
                           FriendStatus *status, FriendDetails *details);
-extern void Wifi_UpdateFriendWatch(FriendWatch *watch, FriendKey *friends, int count, int unused);
+extern void Wifi_UpdateFriendWatch(FriendWatch *watch, DwcRecord *friends, int count, int unused);
 extern void Wifi_StopFriendWatch(FriendWatch *watch);                  /* ends it */
 extern void Wifi_InitSearchKey(SearchKey *key, const char *name, int value);
 extern void Wifi_RegisterSearchKeys(SearchKey *keys, int count);          /* tells the library */
@@ -241,8 +207,8 @@ static inline int TakeIsNew(WifiTask *task) {
 extern void Ov004_SetWifiTask(WifiTask *task);
 extern WifiTask *Ov004_GetWifiTask(void);
 extern int Ov004_InitWifiTask(WifiTask *task);
-extern void Ov004_RunWifiTask(WifiTask *task);
-extern int Ov004_EndWifiTask(void *node);
+extern void Ov004_RunWifiTask(TaskNode *node);
+extern int Ov004_EndWifiTask(TaskNode *node);
 extern void Ov004_WaitThenGoTo(WifiTask *task, int state, int frames);
 extern char *Ov004_GetWifiText(int unused, int index);
 extern void Ov004_FormatError(char *text, int size, int code, int unused, int index,

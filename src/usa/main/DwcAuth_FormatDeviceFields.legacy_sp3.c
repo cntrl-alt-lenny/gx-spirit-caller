@@ -53,7 +53,7 @@ int DwcAuth_FormatDeviceFields(DwcAuthDeviceFields *out, DwcWifiInfo *info) {
     if (info->userId != 0) {
         OS_SNPrintf(out->userid, sizeof(out->userid), gDwcAuthUserIdFormat, info->userId);
     } else {
-        OS_SNPrintf(out->userid, sizeof(out->userid), gDwcAuthUserIdFormat, info->tempUserId);
+        OS_SNPrintf(out->userid, sizeof(out->userid), gDwcAuthUserIdFormat, info->newUserId);
     }
     OS_SNPrintf(out->passwd, sizeof(out->passwd), gDwcAuthPasswordFormat, info->passwd);
     if (*ROM_GAME_CODE == 0) {

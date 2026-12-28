@@ -1,7 +1,7 @@
 #include "game/ov002_command.h"
 
 extern int gOv002_DuelInfo[];
-extern void func_ov002_0229cd40(Ov002Command *entry); /* Empty in EUR. */
+extern void Ov002_StoreCommandStub(Ov002Command *entry); /* Empty in EUR. */
 
 void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c) {
     if (gOv002_DuelInfo[2] == 3) {
@@ -15,6 +15,6 @@ void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c) {
     COMMAND_QUEUE.entries[COMMAND_QUEUE.count].a = a;
     COMMAND_QUEUE.entries[COMMAND_QUEUE.count].b = b;
     COMMAND_QUEUE.entries[COMMAND_QUEUE.count].c = c;
-    func_ov002_0229cd40(&COMMAND_QUEUE.entries[COMMAND_QUEUE.count]);
+    Ov002_StoreCommandStub(&COMMAND_QUEUE.entries[COMMAND_QUEUE.count]);
     COMMAND_QUEUE.count++;
 }

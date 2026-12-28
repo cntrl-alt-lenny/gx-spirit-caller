@@ -1,3 +1,5 @@
+#include "game/ov002_effect.h"
+
 /* Ov002_ResolveShuffleOwnDeck: call Ov002_QueueDeckShuffle with bit 16 of *(u32*)p,
  * return 0.
  *
@@ -15,14 +17,9 @@
  * 2-instruction lsl/lsr extract.
  */
 
-typedef struct {
-    unsigned short pad0;
-    unsigned short bit0 : 1;
-} T;
-
 extern void Ov002_QueueDeckShuffle(int player);
 
-int Ov002_ResolveShuffleOwnDeck(T *p) {
-    Ov002_QueueDeckShuffle(p->bit0);
+int Ov002_ResolveShuffleOwnDeck(Ov002Effect *p) {
+    Ov002_QueueDeckShuffle(p->player);
     return 0;
 }

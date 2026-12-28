@@ -1,17 +1,9 @@
+#include "game/object3d.h"
+
 /* Free the cells of each entry before releasing the list and its owner. */
 extern void Task_InvokeLocked(void *block);
 
-typedef struct Node0200af24 {
-    char pad[0xc];
-    void **cells;
-} Node0200af24;
-
-typedef struct Cont0200af24 {
-    int count;
-    Node0200af24 **list;
-} Cont0200af24;
-
-int Object3d_FreeColourTracks(Cont0200af24 *group) {
+int Object3d_FreeColourTracks(ColourTracks *group) {
     int i;
     int j;
     int count;
@@ -19,21 +11,21 @@ int Object3d_FreeColourTracks(Cont0200af24 *group) {
     if (group != 0) {
         count = group->count;
         for (i = 0; i < count; i++) {
-            for (j = 0; j < 13; j++) {
-                void *cell = group->list[i]->cells[j];
+            for (j = 0; j < COLOUR_CURVES; j++) {
+                void *cell = group->tracks[i]->curves[j];
 
                 if (cell != 0) {
                     Task_InvokeLocked(cell);
                 }
             }
-            if (group->list[i]->cells != 0) {
-                Task_InvokeLocked(group->list[i]->cells);
+            if (group->tracks[i]->curves != 0) {
+                Task_InvokeLocked(group->tracks[i]->curves);
             }
-            if (group->list[i] != 0) {
-                Task_InvokeLocked(group->list[i]);
+            if (group->tracks[i] != 0) {
+                Task_InvokeLocked(group->tracks[i]);
             }
         }
-        Task_InvokeLocked(group->list);
+        Task_InvokeLocked(group->tracks);
         Task_InvokeLocked(group);
         return 1;
     }

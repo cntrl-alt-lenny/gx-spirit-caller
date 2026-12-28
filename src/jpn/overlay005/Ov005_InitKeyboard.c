@@ -2,7 +2,7 @@
 
 /* Three ways to load the fonts, one bit for each: to the given memory, to memory of their own, and
  * without the Japanese letters. */
-extern void Text_LoadFontsTo(int mask, char *dst, int size);
+extern void Text_LoadFontsTo(int mask, char *dst, int unused);
 extern void Text_LoadFonts(int mask);
 extern void Text_LoadSingleByteFonts(int mask);
 

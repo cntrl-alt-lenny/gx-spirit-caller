@@ -11,7 +11,7 @@ void Ov000_LoadBackground(int variant, int picture, int partOfDay) {
     Background *background = &gOv000_Story_Background;
     BackgroundTiles frontTiles = FRONT_TILES;
     BackgroundTiles backTiles = BACK_TILES;
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     char path[32];
     u16 *colours;
 

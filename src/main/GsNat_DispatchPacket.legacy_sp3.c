@@ -4,7 +4,7 @@ typedef struct { unsigned char bytes[20]; } SmallPacket;
 typedef struct { unsigned char bytes[21]; } Packet;
 typedef struct Object Object;
 typedef struct Header Header;
-extern int GsNat_HasPacketMarker(int arg);
+extern int GsNat_HasPacketMarker(const unsigned char *arg);
 extern void GsNat_HandlePacketTypes1And2(Object *o, Packet *p, Header *h);
 extern void GsNat_HandlePeerPacket(GsNatNegotiation *negotiation, GsNatPacket *packet,
     SocketAddress *from);
@@ -16,7 +16,7 @@ void GsNat_DispatchPacket(unsigned char *p, int len, int arg) {
     unsigned char type;
     unsigned int key;
     GsNatNegotiation *o;
-    if (GsNat_HasPacketMarker((int)p) == 0) return;
+    if (GsNat_HasPacketMarker(p) == 0) return;
     type = p[7];
     if (type == NAT_PACKET_PEER_ADDRESS || type == NAT_PACKET_PING) {
         if (len < 20) return;

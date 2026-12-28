@@ -1,15 +1,10 @@
+#include "../game/ov002_effect.h"
 #include "../game/ov002_duel.h"
 
-struct Obj {
-    u16 f0;
-    u16 bit0 : 1;
-};
+extern int Ov002_CanActivateWithDiscardCost(Ov002Effect *effect, Ov002Effect *unusedContext);
 
-struct Ov002Effect;
-extern int Ov002_CanActivateWithDiscardCost(struct Obj *effect, struct Ov002Effect *q);
-
-int Ov002_CanActivateNonAggressionArea(struct Obj *p, struct Ov002Effect *q) {
-    if (gOv002_Duel.turnPlayer != p->bit0) {
+int Ov002_CanActivateNonAggressionArea(Ov002Effect *p, Ov002Effect *q) {
+    if (gOv002_Duel.turnPlayer != p->player) {
         return 0;
     }
     if (gOv002_Duel.phase != 1) {

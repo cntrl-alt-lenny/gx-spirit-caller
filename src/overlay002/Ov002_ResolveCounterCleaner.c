@@ -2,13 +2,13 @@
 #include "game/ov002_extra_cards.h"
 
 extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int func_ov002_021b9e00(int player, int slot);
-extern int func_ov002_021b9e48(int player, int slot);
+extern int Ov002_GetSlotSpellCounterCount(int player, int slot);
+extern int Ov002_GetUncappedSlotCounterCount(int player, int slot);
 extern int Ov002_CountMagicReflectorCounters(int player, int slot);
 extern int Ov002_CountCounters1A90(int player, int slot);
 extern int Ov002_CountCounters1439(int player, int slot);
-extern void func_ov002_021d91e0(int player, int slot, int change);
-extern void func_ov002_021d93e0(int player, int slot, int change);
+extern void Ov002_QueueChangeCappedCounters(int player, int slot, int change);
+extern void Ov002_QueueChangeUncappedCounters(int player, int slot, int change);
 extern void Ov002_QueueChangeCountersByEffect(int player, int slot, int amount, int effectId);
 
 /* Takes the counters of all five kinds off every slot that fits, the turn player's side first. */
@@ -19,13 +19,13 @@ int Ov002_ResolveCounterCleaner(Ov002Effect *effect) {
         player = TURN.turnPlayer ^ i;
         for (slot = 0; slot <= FIELD_SLOT; slot++) {
             if (Ov002_EffectStillFitsSlot(effect, player, slot)) {
-                count = func_ov002_021b9e00(player, slot);
+                count = Ov002_GetSlotSpellCounterCount(player, slot);
                 if (count) {
-                    func_ov002_021d91e0(player, slot, -count);
+                    Ov002_QueueChangeCappedCounters(player, slot, -count);
                 }
-                count = func_ov002_021b9e48(player, slot);
+                count = Ov002_GetUncappedSlotCounterCount(player, slot);
                 if (count) {
-                    func_ov002_021d93e0(player, slot, -count);
+                    Ov002_QueueChangeUncappedCounters(player, slot, -count);
                 }
                 count = Ov002_CountMagicReflectorCounters(player, slot);
                 if (count) {

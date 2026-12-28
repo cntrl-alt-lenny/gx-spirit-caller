@@ -7,6 +7,15 @@
  *
  * Times are in frames with 12 fraction bits, and so are the positions of sprites in pixels. */
 #include "../game/ov020_core.h"
+#include <nitro/fs.h>
+#include <nitro/g2.h>
+#include <nitro/gx.h>
+#include <nitro/mi.h>
+#include <nitro/os_cache.h>
+#include <nitro/std.h>
+#include <nnsys/fnd.h>
+#include <nnsys/g2d_load.h>
+#include <runtime/stdio.h>
 
 #define REG_DISPCNT (*(volatile u32 *)0x04000000)
 #define REG_BG0CNT (*(volatile u16 *)0x04000008)
@@ -197,7 +206,7 @@ typedef struct {
 
 typedef struct {
     AnimationControl control;
-    int cell;                       /* 0x2c: the one to draw now */
+    void *cell;                     /* 0x2c: the one to draw now */
     void *cellBank;
     int unk34[4];
     short x, y;                     /* 0x44 */
@@ -214,9 +223,9 @@ typedef struct {
     int unk0c;
 } Allocator;
 
-typedef struct {
+typedef struct FsFile {
     int unk00[18];
-} File;
+} File;                             /* an open file of game/file_system.h */
 
 typedef struct {
     int phase;
@@ -267,7 +276,7 @@ typedef struct {
     u16 pad16;
     int unk18;                      /* bits 14 to 16: the slot of the extended palette */
     char pad1c[0xc];
-} BackgroundLoad;
+} GraphicsLoadRequest;
 
 enum { LAYER_BG0 = 0, LAYER_BG2 = 2, LAYER_BG3 = 3, LAYER_DB_BG3 = 8 };
 #define LAYER_MASK 0xf
@@ -314,7 +323,7 @@ Quiz gOv020_Quiz = {0};
 extern void *gOv020_BgFiles[6];
 /* One table {ncgr, nclr, nanr, ncer}[2] of paths, reached through a label for each column. */
 extern struct {
-    int file;
+    char *file;
     int unk04[3];
 } gOv020_SpriteNcgrFiles[], gOv020_SpriteNclrFiles[], gOv020_SpriteNanrFiles[],
     gOv020_SpriteNcerFiles[];
@@ -339,29 +348,17 @@ extern TextState gTextState;
 
 /* Memory and files. In spite of their names the Task_ functions are the allocator: PostLocked
  * allocates, Invoke and InvokeLocked free. */
-extern void Fill32(int value, void *dest, int size);
-extern void MIi_CpuClear16(int value, void *dest, int size);         /* fills 16 bits at a time */
-extern void MIi_CpuClearFast(int value, void *dest, int size);         /* fills 32 bytes at a time */
-extern void MIi_CpuCopy16(const void *src, void *dest, int size);   /* copies 16 bits at a time */
-extern void DC_FlushRange(void *start, int size);                   /* flushes the data cache */
-extern void *Task_PostLocked(int size, int align, int flags);
+extern void *Task_PostLocked(int size, int alignment, int group);
 extern void Task_Invoke(void *block);
 extern void Task_InvokeLocked(void *block);
-extern void NNS_FndInitAllocatorForExpHeap(Allocator *allocator, int heap, int alignment);
-extern void *File_Load(void *path, int align, int flags);   /* loads a file into new memory */
-extern void FS_InitFile(File *file);                              /* initialises */
-extern int FS_OpenFile(File *file, const char *path);             /* opens */
-extern int FS_SeekFile(File *file, int offset, int origin);       /* seeks */
-extern int File_Read(File *file, void *dest, int size);         /* reads */
-extern int FS_CloseFile(File *file);                               /* closes */
+extern void *File_Load(void *path, int alignment, int group);   /* loads a file into new memory */
+extern int File_Read(File *file, void *dst, int length);         /* reads */
 
 /* Texts */
-extern char *STD_CopyString(char *dest, const char *src);
-extern int sprintf(char *dest, const char *format, ...);      /* sprintf */
-extern int CardData_SetWork(int *gameText);        /* gives the texts of the game a place to live */
+extern int CardData_SetWork(int *files);        /* gives the texts of the game a place to live */
 extern void CardData_Load(int language);        /* loads them */
 extern char *GameText_Get(int id);             /* a text of the game */
-extern void Text_LoadHalfWidthFonts(int fonts);           /* loads fonts, one bit for each */
+extern void Text_LoadHalfWidthFonts(int mask);           /* loads fonts, one bit for each */
 extern void Palette_MakeGradient(u16 *palette, u16 to, u16 from);  /* 16 steps between two colours */
 extern void Text_SetColours(u32 colour, u32 shadow);
 extern void Text_InitArea(TextState *text, int width, int height);  /* starts an area of tiles */
@@ -369,66 +366,52 @@ extern void Text_SetLanguage(int language);        /* 0 for Japanese letters */
 extern void Text_GetEndPoint(TextState *text, int *x, int *y);         /* where the text ended */
 extern int Text_IsFinished(TextState *text);      /* did all of it fit? */
 extern int Text_GetWidth(char *string, int size);                   /* the width in pixels */
-extern int Text_Measure(TextState *text, char *string, int x, int y, int size);    /* measures */
-extern void Text_DrawWithDropShadow(TextState *text, char *string, char *dest, int x, int y, int size);
-extern void Text_DrawWithOutline(TextState *text, char *string, char *dest, int x, int y, int size);
+extern int Text_Measure(TextState *text, char *string, int x, int y, int size);    /* gives nothing back; `void` here does not match */
+extern void Text_DrawWithDropShadow(TextState *text, char *string, char *tiles, int x, int y,
+        int size);
+extern void Text_DrawWithOutline(TextState *text, char *string, char *tiles, int x, int y,
+        int size);
 
 /* Touch screen */
 extern void Touch_GetPoint(int *x, int *y);      /* the touched point */
 extern u32 Touch_IsPressed(void);                 /* touched since the last frame */
-extern void *Touch_IsHeldRaw(void);               /* touched now */
+extern int Touch_IsHeldRaw(void);                 /* touched now */
 extern u32 Touch_IsReleased(void);                 /* let go since the last frame */
 
 /* Sound */
 struct SoundEntry;
-extern struct SoundEntry *Sound_PlayEffect(int sound, int b, int c, int d);   /* plays a sound effect */
-extern struct SoundEntry *Sound_PlayMusic(int music, int b, int c, int d);   /* starts music */
-extern int Sound_FadeOut(u32 group, int frames);            /* fades a group of sounds out */
+extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);   /* plays a sound effect */
+extern struct SoundEntry *Sound_PlayMusic(int music, int flags, int value, int fade);   /* starts music */
+extern int Sound_FadeOut(u32 id, int frames);            /* fades a group of sounds out */
 
 /* Backgrounds and sprites */
-extern int GraphicsLoad_Init(BackgroundLoad *load);             /* clears a request */
-extern int GraphicsLoad_Run(BackgroundLoad *load);             /* does what it says */
-extern void *SpriteFile_LoadPicture(void **picture, int file);       /* loads an ncgr file */
-extern void *SpriteFile_LoadPalette(void **colours, int file);       /* loads an nclr file */
-extern int SpriteFile_LoadAnimations(AnimationBank **bank, int file);   /* loads an nanr file */
-extern int SpriteFile_LoadCells(CellBank **bank, int file);        /* loads an ncer file */
-extern void NNS_G2dInitImageProxy(int *proxy);
-extern void NNS_G2dInitImagePaletteProxy(int *proxy);
-extern void NNS_G2dLoadImage1DMapping(void *picture, int offset, int vram, int *proxy);   /* to video memory */
-extern void NNS_G2dLoadPalette(void *colours, int offset, int vram, int *proxy);   /* the same */
-extern int NNS_G2dGetAnimSequenceByIdx(AnimationBank *bank, u32 index);
-extern int NNS_G2dGetCellDataByIdx(CellBank *bank, u32 index);
-extern void NNS_G2dInitAnimCtrl(AnimationControl *control);       /* initialises */
-extern void NNS_G2dInitCellAnimation(CellAnimation *animation, int sequence, CellBank *bank);
-extern void NNS_G2dSetCellAnimationSpeed(CellAnimation *animation, int speed);
-extern int NNS_G2dTickCellAnimation(CellAnimation *animation, int frames);
-extern u32 NNS_G2dMakeCellToOams(Sprite *out, u32 count, int cell, void *matrix, int *position,
-    u16 affine, int doubleSize);
+extern int GraphicsLoad_Init(GraphicsLoadRequest *load);             /* clears a request */
+extern int GraphicsLoad_Run(GraphicsLoadRequest *load);             /* does what it says */
+extern void *SpriteFile_LoadPicture(void **picture, char *path);       /* loads an ncgr file */
+extern void *SpriteFile_LoadPalette(void **colours, char *path);       /* loads an nclr file */
+extern void *SpriteFile_LoadAnimations(AnimationBank **bank, char *path);   /* loads an nanr file */
+extern void *SpriteFile_LoadCells(CellBank **bank, char *path);        /* loads an ncer file */
+extern void *NNS_G2dGetAnimSequenceByIdx(AnimationBank *bank, u32 index);
+extern void *NNS_G2dGetCellDataByIdx(CellBank *bank, u32 index);
+extern void NNS_G2dInitAnimCtrl(AnimationControl *self);       /* initialises */
+extern void NNS_G2dInitCellAnimation(CellAnimation *animation, const void *sequence,
+        CellBank *cellBank);
+extern void NNS_G2dSetCellAnimationSpeed(CellAnimation *animation, int value);
+extern void NNS_G2dTickCellAnimation(CellAnimation *animation, int step);
+extern u32 NNS_G2dMakeCellToOams(Sprite *out, u32 count, const void *cell, void *matrix,
+        int *offset,
+    u16 idx, int dbl);
 extern void NNS_G2dInitOamManagerModule(void);                            /* empties both lists of sprites */
 extern int G2d_ReserveSpriteSlots(SpriteManager *manager, u16 first, u16 count, int screen); /* sets up */
 extern int NNS_G2dGetOamManagerOamCapacity(SpriteManager *manager);           /* how many sprites are free */
-extern int NNS_G2dEntryOamManagerOam(SpriteManager *manager, Sprite *sprites, u16 count);       /* adds */
+extern int NNS_G2dEntryOamManagerOam(SpriteManager *manager, Sprite *entries, u16 count); /* adds */
 extern void NNS_G2dApplyOamManagerToHW(SpriteManager *manager);          /* sends the last frame */
 extern void NNS_G2dResetOamManagerBuffer(SpriteManager *manager);          /* starts a new frame */
 
 /* Screens and video memory */
-extern char *Vram_GetBankBaseCD(void);          /* tiles of BG0 of the sub engine */
-extern void *G2S_GetBG0ScrPtr(void);               /* map of BG0 of the sub engine */
-extern int G2_GetBG1CharPtr(void);                 /* tiles of BG1 of the main engine */
-extern void *G2_GetBG1ScrPtr(void);               /* map of BG1 of the main engine */
 extern void Screen_Reset(void);                /* resets the video memory and the scrolling */
 extern void SpriteList_Create(int engines);
-extern void GXx_SetMasterBrightness_(u16 *reg, int value); /* brightness, -16 (black) to 16 */
-extern void GX_SetGraphicsMode(u32 display, u32 bgMode, u32 use3d);
-extern void GX_DispOn(void);                /* main engine on */
-extern void GX_SetBankForLCDC(int banks);           /* video memory for the processor */
 extern int GX_DisableBankForLCDC(void);                 /* and no longer */
-extern void GX_SetBankForBG(int banks);           /* for backgrounds of the main engine */
-extern void GX_SetBankForOBJ(int banks);           /* for its sprites */
-extern void GX_SetBankForSubBG(int banks);           /* for backgrounds of the sub engine */
-extern void GX_SetBankForSubOBJ(int banks);           /* for its sprites */
-extern void GX_SetBankForBGExtPltt(int banks);           /* for extended palettes of the main engine */
-extern void GX_SetBankForSubBGExtPltt(int banks);           /* for those of the sub engine */
 
 extern int rand(void);                 /* rand */
 extern void PlayerTitle_Unlock(int title);
@@ -502,7 +485,7 @@ int Ov020_GetTouchedAnswer(void) {
 
 /* Appends the sprites of one cell to a list and returns their number. The sprites keep their own
  * priority or palette when that argument is negative. */
-u32 Ov020_AddCellSprites(SpriteManager *manager, Sprite **out, int cell, int *position,
+u32 Ov020_AddCellSprites(SpriteManager *manager, Sprite **out, const void *cell, int *position,
     int priority, int palette) {
     u32 count = NNS_G2dMakeCellToOams(*out, (u16)NNS_G2dGetOamManagerOamCapacity(manager), cell, 0, position, 0, 0);
 
@@ -528,7 +511,7 @@ u32 Ov020_AddCellSprites(SpriteManager *manager, Sprite **out, int cell, int *po
 
 /* Loads the cursor, a layer in front of the others, and keeps a copy of its colours. */
 void Ov020_LoadCursorBg(void) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     void *file = File_Load(gOv020_BgFiles[BACKGROUND_CURSOR], 4, 0);
 
     GraphicsLoad_Init(&load);
@@ -577,7 +560,7 @@ void Ov020_UpdateCursor(int answer) {
 }
 
 void Ov020_LoadUpperBg(void) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     void *file = File_Load(gOv020_BgFiles[BACKGROUND_UPPER], 4, 0);
 
     GraphicsLoad_Init(&load);
@@ -591,7 +574,7 @@ void Ov020_LoadUpperBg(void) {
 
 /* The picture for three or four answers has two layers: this one is in front of the texts. */
 void Ov020_LoadAnswerBg0(int answers) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     void *file;
 
     if (answers == 3) {
@@ -610,7 +593,7 @@ void Ov020_LoadAnswerBg0(int answers) {
 
 /* And this one is behind everything. */
 void Ov020_LoadAnswerBg3(int answers) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     void *file;
 
     if (answers == 3) {
@@ -901,7 +884,7 @@ int Ov020_AddResultMarks(int lastRound, SpriteManager *manager, Sprite **out) {
     int i;
     int position[2];
     int answer;
-    int cell;
+    void *cell;
 
     if (lastRound < 0) {
         lastRound = 0;
@@ -943,8 +926,8 @@ void Ov020_LoadSpriteGraphics(int set, int vram, int pictureOffset, int coloursO
  * banks point into them. */
 void Ov020_LoadSpriteBanks(int set, void **animationFile, void **cellFile,
     AnimationBank **animationBank, CellBank **cellBank) {
-    *animationFile = (void *)SpriteFile_LoadAnimations(animationBank, gOv020_SpriteNanrFiles[set].file);
-    *cellFile = (void *)SpriteFile_LoadCells(cellBank, gOv020_SpriteNcerFiles[set].file);
+    *animationFile = SpriteFile_LoadAnimations(animationBank, gOv020_SpriteNanrFiles[set].file);
+    *cellFile = SpriteFile_LoadCells(cellBank, gOv020_SpriteNcerFiles[set].file);
 }
 
 void Ov020_FreeSpriteBanks(void **animationFile, void **cellFile) {
@@ -1062,7 +1045,7 @@ int Ov020_AddSelectionFrame(int place, SpriteManager *manager, Sprite **out) {
 int Ov020_AddMoreArrow(SpriteManager *manager, Sprite **out) {
     int position[2];
     CellAnimation *arrow = &gOv020_Quiz.animations[SPRITES_UPPER];
-    int cell = arrow->cell;
+    void *cell = arrow->cell;
 
     position[0] = FX(arrow->x + 119);
     position[1] = FX(arrow->y + 174);

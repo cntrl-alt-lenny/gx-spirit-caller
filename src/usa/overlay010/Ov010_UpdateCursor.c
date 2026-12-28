@@ -62,7 +62,7 @@ int Ov010_UpdateCursor(Cursor *cursor, int time, SpriteManager *manager, Sprite 
     if (oldRow != cursor->row) {
         PLAY_SOUND(SOUND_CURSOR);
     }
-    NNS_G2dTickCellAnimation(cursor, time);
+    NNS_G2dTickCellAnimation(&cursor->animation, time);
     cell = cursor->animation.cell;
     position[0] = FX(cursor->area.left);
     position[1] = FX(cursor->area.top + cursor->rowHeight * cursor->row) + offset;

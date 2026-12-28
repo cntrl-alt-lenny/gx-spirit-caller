@@ -1,5 +1,5 @@
 #include <nnsys/g3d_ge.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 /* gG3dEnvmapTexParamCommand (the TEXIMAGE_PARAM command, 0x2a) and gG3dEnvMapTexImageParam (its
  * argument) are two words, each defined by itself. The command is declared here as two words,

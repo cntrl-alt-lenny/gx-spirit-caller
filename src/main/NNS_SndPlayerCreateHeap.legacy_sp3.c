@@ -1,37 +1,29 @@
 #include <nnsys/fnd.h>
 
-struct Ent {
-    char pad0[0xc];
-    char list[0x18];
-};
-struct Blk {
-    char pad0[8];
-    void *f8;
-    int fc;
-    int f10;
-};
-extern struct Ent gNNSi_SndPlayers[];
-extern void PlayerHeapDisposeCallback(void *o);
-struct SndHeap;
-extern struct Blk *NNS_SndHeapAlloc(struct SndHeap *heap, int size, int dispose, int p4, int p5);
-extern void *NNS_SndHeapCreate(void *ptr, int size);
+#include "game/library_objects.h"
 
-int NNS_SndPlayerCreateHeap(int idx, void *pool, int size) {
-    struct Blk *b;
+extern SndPlayerGroup gNNSi_SndPlayers[];
+extern void PlayerHeapDisposeCallback(SndPlayerHeap *o);
+extern void *NNS_SndHeapAlloc(SndHeap *heap, int size, SndHeapDisposeCallback dispose, int arg1,
+    int arg2);
+extern void *NNS_SndHeapCreate(char *ptr, int size);
+
+int NNS_SndPlayerCreateHeap(int idx, SndHeap *pool, int size) {
+    SndPlayerHeap *b;
     void *r;
 
-    b = NNS_SndHeapAlloc(pool, size + 0x14, (int)PlayerHeapDisposeCallback, 0, 0);
+    b = NNS_SndHeapAlloc(pool, size + 0x14, (SndHeapDisposeCallback)PlayerHeapDisposeCallback, 0, 0);
     if (b == 0) {
         return 0;
     }
-    b->fc = 0;
-    b->f10 = idx;
-    b->f8 = 0;
+    b->player = 0;
+    b->groupNo = idx;
+    b->heap = 0;
     r = NNS_SndHeapCreate((char *)b + 0x14, size);
     if (r == 0) {
         return 0;
     }
-    b->f8 = r;
-    NNS_FndAppendListObject(gNNSi_SndPlayers[idx].list, b);
+    b->heap = r;
+    NNS_FndAppendListObject(&gNNSi_SndPlayers[idx].heapList, b);
     return 1;
 }

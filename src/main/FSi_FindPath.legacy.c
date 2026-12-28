@@ -74,5 +74,5 @@ int FSi_FindPath(FsFile *file, const unsigned char *name, void *fileId, FsDirPos
         ctx->mode = 0;
         ctx->value = (int)fileId;
     }
-    return FSi_SendCommand(ctx, 4);
+    return FSi_SendCommand(file, 4);
 }

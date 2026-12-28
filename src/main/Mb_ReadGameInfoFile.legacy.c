@@ -1,3 +1,5 @@
+#include "game/file_system.h"
+
 /* Mb_ReadGameInfoFile: reads the picture or its colours to their place in an MbGameInfo. 0 if there
  * is no such file or it has another size. */
 #include "game/download_play.h"
@@ -21,7 +23,7 @@ int Mb_ReadGameInfoFile(void *path, char *info, int isPicture) {
     if (FS_OpenFile(&file, path) == 0) {
         return 0;
     }
-    if (size != file.bottom - file.top) {
+    if (size != file.open.file.bottom - file.open.file.top) {
         FS_CloseFile(&file);
         return 0;
     }

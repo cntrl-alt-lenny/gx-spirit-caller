@@ -6,7 +6,7 @@ extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int grav
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
 extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
-extern void func_ov002_0227acc8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
 /* Summons the targets from the graveyard, one at each call, while there are free zones. For
  * WATER_DRAGON there must be room for all that can be summoned. */
@@ -41,7 +41,7 @@ int Ov002_ResolveReviveEligibleGroupMembers(Ov002Effect *effect, Ov002Effect *co
                     Ov002_GetTargetCopy(effect, EFFECTS.targetIndex));
             if (graveIndex >= 0 && Ov002_CanSpecialSummonFromGrave(effect->player, effect->player,
                     graveIndex) != 0) {
-                func_ov002_0227acc8(effect->player,
+                Ov002_StartSpecialSummonAskPosition(effect->player,
                         &DUEL.players[effect->player & 1].grave[graveIndex], 1, effect->id << 16);
             }
             EFFECTS.targetIndex++;

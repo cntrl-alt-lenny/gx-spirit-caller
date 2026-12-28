@@ -13,6 +13,7 @@
 #ifndef GAME_OV013_CORE_H_
 #define GAME_OV013_CORE_H_
 
+#include "game/card_files.h"
 #include "scene2d.h"
 #include <nitro/g3.h>
 #include <nnsys/g3d_glb.h>
@@ -69,10 +70,10 @@ enum {
 };
 
 /* Something that overlay 0 calls once a frame, if it is active. */
-typedef struct Ov000Task {
+typedef struct Ov000Button {
     u32 flags;
     int unk04, unk08, unk0c;
-    void (*callback)(struct Ov000Task *task);
+    void (*callback)(struct Ov000Button *task);
 } Ov000Task;                        /* 0x14 bytes */
 
 typedef struct {
@@ -106,7 +107,7 @@ typedef struct {
  * stay as they are to match. A script can also change the place: Ov000_SetAcademyBackground of
  * overlay 0 then sets place, fade and step here. */
 typedef struct {
-    int gameText[15];
+    CardFiles gameText;
     AcademyWork work;               /* 0x3c */
 } AcademyScene;
 extern AcademyScene gOv013_Scene;
@@ -178,13 +179,9 @@ typedef struct {
 #define SYSTEM_WORK() ((SystemWork *)GetSystemWork())
 
 /* What a script talks about, at 0x810 of the same work. */
-typedef struct {
-    void *script;
-    char pad04[0x14];
-    u32 : 16, number : 8, : 8;      /* 0x18 */
-} ScriptWork;
-extern char *SysWork_GetStoryEvent(void);
-#define SCRIPT_WORK() ((ScriptWork *)SysWork_GetStoryEvent())
+#include "game/system_work.h"
+extern StoryRequest *SysWork_GetStoryEvent(void);
+#define SCRIPT_WORK() SysWork_GetStoryEvent()
 
 extern u32 Academy_GetOpenPlaces(void);                 /* SystemWork.places */
 extern int Store_GetClerk(void);                 /* CLERK_... in the store now */
@@ -208,7 +205,8 @@ enum {
 
 extern int Story_GetEventState(void);                 /* not 0: the story goes on here */
 extern int StoryEvent_HasPendingEvent(void);                 /* the same; the difference is not known */
-extern char *Story_PrepareScript(void);               /* prepares its script */
+struct StoryRequest;
+extern struct StoryRequest *Story_PrepareScript(void);               /* prepares its script */
 extern int SysWork_GetNextScene(void);                 /* not 0: another scene follows, like a duel */
 extern void Duelist_SetPosition(int duelist, int x, int y);   /* 0 is the player: the place on the map */
 extern void SysWork_SetArea(int area);
@@ -244,7 +242,8 @@ extern void Ov000_UpdateScreens(void);          /* writes all that to the regist
 
 extern void Ov000_ClearBlockList(void);
 extern void Ov000_FreeBlockList(void);
-extern void Ov000_DrawButton(Ov000Task *button);   /* calls it */
+struct Ov000Button;
+extern void Ov000_DrawButton(struct Ov000Button *button);   /* calls it */
 extern void Ov000_SetCursorSounds(u32 kind);
 extern void Ov000_HideTimeBar(u32 hidden);
 extern void Ov000_InitWindow(void);
@@ -272,9 +271,9 @@ extern void Ov000_RunScriptFile(const char *path);  /* loads and runs one */
 extern int Ov000_IsScriptDone(void);           /* no script runs */
 extern void Ov000_UpdateStory(void);          /* one frame of the script and the window */
 extern char *Ov000_FillInNames(char *text);   /* a copy with the names filled in */
-extern void Ov000_SetScriptMenuBack(int back);
+extern void Ov000_SetScriptMenuBack(u32 back);
 extern void Ov000_SendPortraits(void);
-extern void Ov000_SetPlace(int place);
+extern void Ov000_SetPlace(u32 place);
 extern void Ov000_PlayPlaceMusic(void);          /* the music for the part of the day */
 
 #endif /* GAME_OV013_CORE_H_ */

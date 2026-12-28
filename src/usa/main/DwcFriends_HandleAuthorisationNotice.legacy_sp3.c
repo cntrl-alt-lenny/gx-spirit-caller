@@ -9,7 +9,7 @@ extern unsigned int gDwcFriendAuthorisedText[14];
 extern void DwcFriends_HandleAuthorisedProfile(GpConnection **gp, GpProfileReply *profile,
                                                void *arg);
 
-int DwcFriends_HandleAuthorisationNotice(GpConnection **gp, GpMessage *message, int unused) {
+int DwcFriends_HandleAuthorisationNotice(GpConnection **gp, GpMessage *message, void *user) {
     if (strcmp((unsigned char *)message->text, (unsigned char *)gDwcFriendAuthorisedText) != 0) {
         return 0;
     }

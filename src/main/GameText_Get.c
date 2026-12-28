@@ -11,7 +11,7 @@ extern int gTextReadBuffer[];
 extern char gGameTextIndexPath[]; /* "bin/GAME_Indx_#.bin" */
 extern char gGameTextPath[]; /* "bin/GAME_Text_#.bin" */
 /* An open file of game/file_system.h, which cannot be included here. */
-typedef struct FsFile { char unk00[0x48]; } FsFile;
+#include "game/fs_file.h"
 extern int LocalizedFile_Open(void *file, const char *path);
 extern int File_Read(FsFile *file, void *dst, int length);
 

@@ -12,7 +12,7 @@ extern NodeAnimation *Object3d_CreateNodeAnimation(struct NodeAnimationFile *fil
 extern MatrixTracks *Object3d_CreateMatrixTracks(struct MatrixTrackFile *file);
 extern int Object3d_SetNodeAnimationMode(Object3d *object, int mode, u32 value, int flag);
 extern int Object3d_SetMatrixAnimationMode(Object3d *object, u32 mode, u32 value, int flag);
-extern int Archive_GetFileAddress(int path);
+extern void *Archive_GetFileAddress(const char *path);
 extern int Archive_Unmount(void *archive);
 extern int Archive_MountImage(MountedArchive *archive, const char *name, struct NarcHeader *file);
 extern const char gScriptModelArchiveName[];      /* "ARC" */
@@ -60,7 +60,7 @@ int Script_LoadModelAnimation(ScriptModel *model, int slot, u32 flags,
             sprintf(name, gModelPathFormat, data->nodeAnimation);
             resources->object->nodeAnimation =
                 Object3d_CreateNodeAnimation(
-                    (struct NodeAnimationFile *)Archive_GetFileAddress((int)name));
+                    Archive_GetFileAddress(name));
             resources->animations |= ANIMATE_NODES;
             Object3d_SetNodeAnimationMode(resources->object, 0, 0, 1);
             Object3d_SetNodeAnimationMode(resources->object, 1, 0, 1);
@@ -77,7 +77,7 @@ int Script_LoadModelAnimation(ScriptModel *model, int slot, u32 flags,
             sprintf(name, gModelPathFormat, data->matrixAnimation);
             resources->object->matrixTracks =
                 Object3d_CreateMatrixTracks(
-                    (struct MatrixTrackFile *)Archive_GetFileAddress((int)name));
+                    Archive_GetFileAddress(name));
             resources->animations |= ANIMATE_MATRICES;
             Object3d_SetMatrixAnimationMode(resources->object, 0, 0, 1);
             Object3d_SetMatrixAnimationMode(resources->object, 1, 0, 1);

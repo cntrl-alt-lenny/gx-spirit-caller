@@ -12,7 +12,7 @@ extern void Ov002_QueueFlipDeckTopDisplay(int player);
 extern void Ov002_QueueDeckShuffle(int player);
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
-extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
 /* Goes through the top four cards of the deck: a card of frame 0 and level 3 or less is summoned, or
  * sent to the Graveyard if that is not possible. targets[0..3] keep the four copies, targets[4] whether
@@ -53,7 +53,7 @@ int Ov002_ResolveEnchantingFittingRoom(Ov002Effect *effect) {
         if (Card_GetFrame(DUEL.players[effect->player & 1].deck[0].id) == 0 &&
                 (int)Card_GetLevel(DUEL.players[effect->player & 1].deck[0].id) <= 3) {
             if (effect->targets[4] != 0 && Ov002_CountFreeMonsterZones(effect->player) != 0) {
-                func_ov002_0227adb8(effect->player, DUEL.players[effect->player & 1].deck, 1,
+                Ov002_StartSpecialSummonAskPosition(effect->player, DUEL.players[effect->player & 1].deck, 1,
                         effect->id << 16);
             } else {
                 Ov002_SendDeckTopToGrave(effect->player, 1, 0);

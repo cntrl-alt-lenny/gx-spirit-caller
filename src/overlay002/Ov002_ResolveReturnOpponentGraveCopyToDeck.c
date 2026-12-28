@@ -5,7 +5,7 @@ extern int Ov002_FindInGrave(int player, int copy);
 extern int Ov002_QueueMoveCopyGraveToDeck(int player, int copy, int flag);
 
 int Ov002_ResolveReturnOpponentGraveCopyToDeck(Ov002Effect *effect) {
-    DestructionEvent *details = (DestructionEvent *)&effect->value;
+    SlotDepartureEvent *details = &effect->departure;
 
     if (effect->event == EVENT_DESTROYED) {
         if (Ov002_FindInGrave(1 - effect->player, details->copy) >= 0) {

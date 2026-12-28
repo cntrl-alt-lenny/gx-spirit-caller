@@ -5,19 +5,6 @@
 enum { HEAVY_MECH_SUPPORT_PLATFORM = 0x1825, GOBLIN_OUT_OF_THE_FRYING_PAN = 0x19e1 };
 enum { ICON_RITUAL = 6 };
 
-typedef struct {
-    u32 copy : 9;
-    u32 side : 1;
-    u32 slot : 4;
-    u32 battlePosition : 1;
-    u32 destroyed : 1;
-    u32 unused : 1;
-    u32 faceUp : 1;
-    u32 sourcePlayer : 1;
-    u32 kind : 4;
-    u32 skipCheck : 1;
-    u32 tail : 8;
-} DepartureEvent;
 
 extern unsigned char gOv002_Duel_BattlePosition[];
 extern unsigned char gOv002_HandCounts[];
@@ -34,7 +21,7 @@ extern int Ov002_CountActiveCards(int id);
 extern int Ov002_IsUnaffectedBySpell(int player, int slot, int opposing);
 extern int Ov002_IsUnaffectedByTrap(int player, int slot, int opposing);
 extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
-extern void func_ov002_021d9828(DepartureEvent event, Ov002Slot *self, int arg2, u32 flags);
+extern void Ov002_HandleSlotDepartureEffects(SlotDepartureEvent event, Ov002Slot *self, int arg2, u32 flags);
 extern void Ov002_QueueDependentDepartures(Ov002Slot *self, int player, int slot, int flags);
 extern void Ov002_RecordEvent(int event, u32 details);
 
@@ -95,7 +82,7 @@ int Ov002_QueueSlotDeparture(int side, int slot, int kind, int flags, int cause)
             check = !(flags & 8);
             toGrave = kind == GRAVE && !Card_IsToken(id);
             destroyed = (flags & 2) != 0;
-            DepartureEvent event = {0};
+            SlotDepartureEvent event = {0};
 
             if (kind == GRAVE) {
                 if (DUEL.removeInstead & 1) {
@@ -128,14 +115,14 @@ int Ov002_QueueSlotDeparture(int side, int slot, int kind, int flags, int cause)
                 kind = REMOVED;
             }
             event.copy = copy;
-            event.side = side;
+            event.controller = side;
             event.slot = slot;
             event.battlePosition = *(u16 *)(gOv002_Duel_BattlePosition + cardRow + cardOffset);
             event.faceUp = *(u16 *)(gOv002_Duel_SlotActive + cardRow + cardOffset);
             event.sourcePlayer = side ^ opposing;
-            event.destroyed = destroyed;
+            event.countsAsDestroyed = destroyed;
             event.skipCheck = check == 0;
-            event.kind = kind;
+            event.destination = kind;
             DUEL.leavingSlots |= mask;
             if (flags & 0x30) {
                 Ov002_QueueCommand((side ? DUEL_CMD_PLAYER_BIT : 0) |
@@ -190,10 +177,10 @@ int Ov002_QueueSlotDeparture(int side, int slot, int kind, int flags, int cause)
                         (owner & 1) | ((kind & 31) << 1) | ((index & 1023) << 6), flags);
             }
             if (kind > FIELD_SLOT) {
-                func_ov002_021d9828(event, (Ov002Slot *)(slots + offset), cause,
+                Ov002_HandleSlotDepartureEffects(event, (Ov002Slot *)(slots + offset), cause,
                         flags | (cause ? 0x80000 : 0));
                 if (!Card_IsToken(id)) {
-                    Ov002_RecordEvent(27, *(u32 *)&event);
+                    Ov002_RecordEvent(27, event.raw);
                 }
             }
             Ov002_QueueDependentDepartures((Ov002Slot *)(slots + offset), side, slot,

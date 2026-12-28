@@ -22,7 +22,7 @@ int Ov002_FitsSlotDestroyFaceUpTargetByRule(Ov002Effect *effect, int player, int
     if (Ov002_CanTargetSlot(effect, player, targetSlot) == 0) {
         return 0;
     }
-    if (func_ov002_021c1fa4(effect, player, targetSlot, 0) == 0) {
+    if (Ov002_CanEffectDestroySlot(effect, player, targetSlot, 0) == 0) {
         return 0;
     }
     if (Ov002_IsSlotUnaffectedByEffect(effect, player, targetSlot) != 0) {

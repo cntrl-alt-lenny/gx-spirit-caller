@@ -3,14 +3,14 @@
 
 #include "game/library_objects.h"
 
-extern int NNSi_SndArcLoadFile(int file, SndHeapDisposeCallback dispose, int arg1, int arg2,
+extern void *NNSi_SndArcLoadFile(int file, SndHeapDisposeCallback dispose, int arg1, int arg2,
     SndHeap *heap);
 extern void Snd_DisposeBank(void *memory, int size, int arc, int file);
 
 /* Returns the address of a bank file, loading it into the heap if it is not in memory; with
  * setAddress the archive remembers where it went. */
-int Snd_GetOrLoadBank(int file, SndHeap *heap, int setAddress) {
-    int address = NNS_SndArcGetFileAddress(file);
+void *Snd_GetOrLoadBank(int file, SndHeap *heap, int setAddress) {
+    void *address = NNS_SndArcGetFileAddress(file);
     if (address == 0) {
         void *arc;
         if (setAddress != 0) {

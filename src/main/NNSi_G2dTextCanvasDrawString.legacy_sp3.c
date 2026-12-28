@@ -1,22 +1,16 @@
 #include "game/library_objects.h"
 
-/* A G2dFont with the function that reads its strings. */
-typedef struct {
-    G2dFontInfo *info;
-    unsigned short (*getNextChar)(const char **pos); /* gives the next character, steps over it */
-} FontWithReader;
-
-extern int NNS_G2dCharCanvasDrawChar(void *charCanvas, void *font, int x, int y, int colour,
-    unsigned short key);
+extern int NNS_G2dCharCanvasDrawChar(struct TileSurface *charCanvas, G2dFont *font, int x, int y,
+    int colour, unsigned short key);
 
 /* Draws one line of text. *end is where the next line starts, 0 after the last one. */
 void NNSi_G2dTextCanvasDrawString(G2dTextCanvas *canvas, int x, int y, int colour,
     const char *text, const char **end) {
     int hSpace = canvas->hSpace;
-    FontWithReader *font = (FontWithReader *)canvas->font;
+    G2dFont *font = canvas->font;
     const char *pos = text;
 
-    unsigned short (*getNextChar)(const char **) = font->getNextChar;
+    unsigned short (*getNextChar)(const char **) = font->next;
     unsigned short character = getNextChar(&pos);
     while (character != 0) {
         if (character == '\n') {

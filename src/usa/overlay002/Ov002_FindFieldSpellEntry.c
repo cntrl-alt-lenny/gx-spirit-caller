@@ -1,8 +1,9 @@
+/* Array_FindSorted requires a generic comparison callback. */
 #include <nitro/mi.h>
 
-extern int Ov002_CompareFieldSpellIds(void *leftId, void *rightId);
-extern int Array_FindSorted(void *key, char *base, int count, int size, int (*compare)(void *,
-        void *));
+extern int Ov002_CompareFieldSpellIds(const void *left, const void *right);
+extern int Array_FindSorted(const void *key, const void *array, unsigned short count, int size,
+    int (*compare)(const void *, const void *));
 extern int gFieldSpellCount;
 extern char gFieldSpellKinds[];
 

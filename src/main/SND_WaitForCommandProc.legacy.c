@@ -1,10 +1,12 @@
+#include "nitro/snd.h"
+
 /* SND_WaitForCommandProc: handshake sequence -- bail early if a0's ready-check ever
  * trips, otherwise busy-wait signalling 0, recheck, run RequestCommandProc,
  * recheck, then busy-wait signalling 1 until the ready-check trips.
  */
 
 extern int SND_IsFinishedCommandTag(unsigned int a0);
-extern void *SND_RecvCommandReply(int a);
+extern SndCommand *SND_RecvCommandReply(int a);
 extern void RequestCommandProc(void);
 
 void SND_WaitForCommandProc(int tag) {

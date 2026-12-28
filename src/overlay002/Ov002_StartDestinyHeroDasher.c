@@ -13,7 +13,7 @@ extern void Ov002_QueueCardActivation(int player, int area, int copy);
 extern int Ov002_CountListableCards(int player, int card, int filter);
 extern void Ov002_ShowPrompt(int player, int text);
 extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
-extern void func_ov002_022592ec(Ov002AiFilter filter);
+extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern void Ov002_QueueShowHandCard(int player, int copy);
 extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
@@ -50,7 +50,7 @@ int Ov002_StartDestinyHeroDasher(Ov002Effect *p, Ov002Effect *arg1) {
  case 2:
   Ov002_ShowPrompt(p->player,MSG_SUMMON_FROM_HAND);
   if(gOv002_PlayerTypes[p->player]==1) Ov002_AiPickTarget(p->player,p->id,Ov002_GetOwnListableHandAction);
-  else func_ov002_022592ec(Ov002_GetOwnListableHandAction);
+  else Ov002_StartKind7LocalSelection(Ov002_GetOwnListableHandAction);
   gOv002_Chain.state++;
   return 0;
  case 3:

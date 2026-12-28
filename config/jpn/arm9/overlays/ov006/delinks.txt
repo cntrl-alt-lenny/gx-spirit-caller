@@ -1004,7 +1004,7 @@ src/jpn/overlay006/data/data_ov006_021cdbe8.s:
     complete
     .data start:0x021cdbe8 end:0x021cdc08
 
-src/jpn/overlay006/data/data_ov006_021cdd0c.s:
+src/jpn/overlay006/gOv006_RecipePageKinds.c:
     complete
     .data start:0x021cdd0c end:0x021cdd28
 
@@ -1028,7 +1028,7 @@ src/jpn/overlay006/data/data_ov006_021ce9e4.s:
     complete
     .data start:0x021ce9e4 end:0x021cea0c
 
-src/jpn/overlay006/data/data_ov006_021cea2c.s:
+src/jpn/overlay006/gOv006_LetterJumpKana.c:
     complete
     .data start:0x021cea2c end:0x021cea94
 
@@ -1067,10 +1067,6 @@ src/jpn/overlay006/gOv006_LimitListTexts.c:
 src/jpn/overlay006/gOv006_CardListTexts.c:
     complete
     .bss start:0x0224f224 end:0x0224f260
-
-src/jpn/overlay006/data_ov006_02257428.c:
-    complete
-    .bss start:0x02257428 end:0x0225bdc0
 
 src/jpn/overlay006/gOv006_ListPage.c:
     complete
@@ -1120,9 +1116,13 @@ src/jpn/overlay006/bss/data_ov006_bss_0224f210.s:
     complete
     .bss start:0x0224f210 end:0x0224f224
 
+src/jpn/overlay006/gOv006_CardStore.c:
+    complete
+    .bss start:0x0224f328 end:0x0225bdc0
+
 src/jpn/overlay006/bss/data_ov006_bss_0224f260.s:
     complete
-    .bss start:0x0224f260 end:0x02257428
+    .bss start:0x0224f260 end:0x0224f328
 
 src/jpn/overlay006/bss/data_ov006_bss_0225bdc0.s:
     complete

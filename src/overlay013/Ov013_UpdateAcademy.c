@@ -195,7 +195,8 @@ int Ov013_UpdateAcademy(void) {
                 while (!(SYSTEM_WORK()->preLists & (1 << a))) {
                     a++;
                 }
-                SCRIPT_WORK()->number = a + 1;
+                /* The list number shares the pack byte at 0x1a. */
+                SCRIPT_WORK()->listNumber = a + 1;
                 SYSTEM_WORK()->preLists &= ~(1 << a);
                 if (SYSTEM_WORK()->preLists == 0) {
                     work->scripts &= ~(1 << work->script);

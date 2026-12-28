@@ -5,29 +5,18 @@
 #include <nnsys/fnd.h>
 #include <nnsys/gfd.h>
 
-typedef unsigned int u32;
-typedef unsigned short u16;
 typedef struct {
     void *vtable;
     int a, b, state;
 } Object;
 
-typedef struct {
-    const void *active;
-    char rest[0xcc];
-} Entry;
+#include "../game/script_objects.h"
 
 typedef struct {
-    Entry *entries;
+    ScriptCamera *entries;
     int count;
 } Pool;
 
-typedef struct {
-    char pad[0x1c];
-    int context;
-} Manager;
-
-extern Manager gMemoryState;
 extern void *Task_PostLocked(int size, int alignment, int group);
 struct Object3dView;
 extern struct Object3dView *Object3d_InitView(int mode, int index);
@@ -35,7 +24,7 @@ extern void NNS_G3dInit(void);
 extern void G3X_SetOneDotDepth(int arg);
 extern void G3X_SetFog(int a, int b, int c, short d);
 extern void G3X_Init(void);
-extern int Script_ResetCamera(Entry *o);
+extern int Script_ResetCamera(ScriptCamera *o);
 extern void Task_InvokeLocked(void *block);
 Pool gScriptCameraPool = { 0 };
 
@@ -47,7 +36,7 @@ int Script_InitCameraPool(int count) {
     Fill32(0, pool, sizeof(Pool));
     pool->count = count;
     if (pool->entries == 0) {
-        int size = pool->count * sizeof(Entry);
+        int size = pool->count * sizeof(ScriptCamera);
 
         pool->entries = Task_PostLocked(size, 4, 0);
         Fill32(0, pool->entries, size);
@@ -56,7 +45,7 @@ int Script_InitCameraPool(int count) {
     Object3d_InitView(1, 1);
     *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & 0xffcfffef) | 0x200010;
     NNS_G3dInit();
-    NNS_FndInitAllocatorForExpHeap(&object, gMemoryState.context, 4);
+    NNS_FndInitAllocatorForExpHeap(&object, gMemoryState.heap, 4);
     NNS_GfdInitFrmTexVramManager(2, 1);
     NNS_GfdInitFrmPlttVramManager(0x8000, 1);
     G3X_Init();
@@ -94,13 +83,13 @@ int Script_FreeCameraPool(void) {
     return 1;
 }
 
-Entry *Script_CreateCamera(const void *value) {
+ScriptCamera *Script_CreateCamera(const void *value) {
     Pool *pool = &gScriptCameraPool;
-    Entry *slot;
+    ScriptCamera *slot;
     int i;
 
     for (i = 0; i < pool->count; i++) {
-        if (pool->entries[i].active == 0) {
+        if (pool->entries[i].state.pc == 0) {
             break;
         }
     }
@@ -108,8 +97,8 @@ Entry *Script_CreateCamera(const void *value) {
         return 0;
     }
     slot = &pool->entries[i];
-    Fill32(0, slot, sizeof(Entry));
-    slot->active = value;
+    Fill32(0, slot, sizeof(ScriptCamera));
+    slot->state.commands = value;
     Script_ResetCamera(slot);
     return slot;
 }

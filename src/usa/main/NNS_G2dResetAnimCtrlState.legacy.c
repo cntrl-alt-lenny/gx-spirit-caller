@@ -1,7 +1,7 @@
 /* NNS_G2dResetAnimCtrlState: puts the cursor at the sequence's last frame or its loop start
  * (by speed and direction), clears the time and continues with NNS_G2dTickAnimCtrl. */
 #include "../game/scene2d.h"
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 #define SEQUENCE(control) ((G2dAnimSequence *)(control)->sequence)
 

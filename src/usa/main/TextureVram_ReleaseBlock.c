@@ -3,12 +3,12 @@
 #include "../game/object3d.h"
 
 /* The links at the start of a VramBlock. */
-typedef struct list_node {
-    struct list_node *prev;
-    struct list_node *next;
-} list_node_t;
+typedef struct ListNode {
+    struct ListNode *prev;
+    struct ListNode *next;
+} ListNode;
 
-extern int List_Unlink(list_node_t *node);
+extern int List_Unlink(ListNode *node);
 extern void TextureVram_FatalErrorStub(void);
 
 /* One user less for the block of a texture or palette (`kind`: VRAM_KIND_...). Without users it is
@@ -71,7 +71,7 @@ int TextureVram_ReleaseBlock(void *item, VramBlock *block, int kind) {
     if (*head == block) {
         *head = block->next;
     }
-    List_Unlink((list_node_t *)block);
+    List_Unlink((ListNode *)block);
     Fill32(0, block, sizeof(VramBlock));
     return 1;
 }

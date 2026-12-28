@@ -1,4 +1,4 @@
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 /* The end of the cells of a cell bank, where their OBJ data starts. */
 int GetPtrOamArrayHead_(G2dCellBank *bank) {

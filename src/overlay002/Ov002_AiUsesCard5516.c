@@ -1,6 +1,6 @@
 #include "game/ov002_ai.h"
 
-extern int Ov002_CountFittingSlots(void *effect);
+extern int Ov002_CountFittingSlots(Ov002Effect *effect);
 extern int Ov002_CountMonsters(int player);
 extern int Ov002_AiFindPreferredTribute(int player, int forSummon);
 

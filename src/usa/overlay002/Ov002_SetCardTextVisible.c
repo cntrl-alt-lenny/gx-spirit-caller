@@ -2,16 +2,13 @@
 #include <nitro/g3.h>
 #include <nitro/gx.h>
 
-extern char gCardTextViewScript[];
+#include "../game/script_player.h"
 
 extern int Vram_ResetBgBanks(void);
-struct Script;
-extern struct Script *Script_Open(void *script);
-struct Script;
+extern struct Script *Script_Open(const unsigned int *script);
 extern int Script_Start(struct Script *script);
 extern int Script_GetSharedValue(int index);
 extern int Script_SetSharedValue(unsigned int index, unsigned int value);
-struct Script;
 extern int Script_Close(struct Script *slot);
 extern void CardText_SetVisible(int active);
 
@@ -42,7 +39,7 @@ void Ov002_SetCardTextVisible(Ov002CardText *view, int visible) {
             (REG_BG3CNT & 0x43) | 0xf00;
 
         if (view->script == 0) {
-            view->script = Script_Open(gCardTextViewScript);
+            view->script = Script_Open(gCardTextViewScript.words);
         }
 
         Script_Start(view->script);

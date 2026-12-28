@@ -1,3 +1,5 @@
+#include "game/ov002_effect.h"
+
 /* Ov002_CanActivateMiracleRestoring: C-39b idiom 2 (cross-call compare) + helper3 tail.
  *
  * Orig shape (68 B, 17 ARM insns):
@@ -29,23 +31,12 @@
  * helper for sequential dispatch.
  */
 
-struct Func0220673cF2 {
-    unsigned short bit0 : 1;
-    unsigned short rest : 15;
-};
-
-struct Func0220673cSelf {
-    unsigned short pad0;
-    struct Func0220673cF2 f2;
-};
-
 extern int Ov002_CountSpellCountersOf(int bit);
-extern int Ov002_GetSpellCounterCost(struct Func0220673cSelf *self);
-struct Ov002Effect;
-extern int Ov002_CanActivateSpecialSummonFromList(struct Func0220673cSelf *effect, struct Ov002Effect *arg);
+extern int Ov002_GetSpellCounterCost(Ov002Effect *p);
+extern int Ov002_CanActivateSpecialSummonFromList(Ov002Effect *effect, Ov002Effect *unusedContext);
 
-int Ov002_CanActivateMiracleRestoring(struct Func0220673cSelf *self, struct Ov002Effect *arg1) {
-    int n = Ov002_CountSpellCountersOf(self->f2.bit0);
+int Ov002_CanActivateMiracleRestoring(Ov002Effect *self, Ov002Effect *arg1) {
+    int n = Ov002_CountSpellCountersOf(self->player);
     if (n < Ov002_GetSpellCounterCost(self)) return 0;
     return Ov002_CanActivateSpecialSummonFromList(self, arg1);
 }

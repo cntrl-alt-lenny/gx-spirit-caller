@@ -17,10 +17,11 @@
 #define REG_VIEWPORT (*(volatile u32 *)0x04000580)
 #define SWAP_W_BUFFER 2                     /* the depth of a point is its w */
 
-typedef struct { u32 x, y, z; } Vec3;
+#include <nitro/vec.h>
 typedef struct { int m[9]; } Mtx33;
-typedef struct CardDrawState CardDrawState;
-typedef struct CardModel CardModel;
+struct G3dRenderObj;
+struct G3dResFile;
+struct G3dModel;
 
 /* The global state of the 3D library, and two of its members. */
 extern struct {
@@ -35,19 +36,19 @@ extern void G3d_SetBaseScale(const Vec3 *src);    /* they set the place and the 
 extern void G3d_SetBasePosition(const Vec3 *src);
 extern void SetPackedField9C(int lights, int polygonMode, int cull, int polygonId, int alpha,
         int miscFlags);
-extern void G3d_SetAllCullModes(CardModel *model, int cull);       /* for all its materials */
-extern void G3d_SetAllLightMasks(CardModel *model, int lights);
+extern void G3d_SetAllCullModes(struct G3dModel *model, int cull);       /* for all its materials */
+extern void G3d_SetAllLightMasks(struct G3dModel *model, int lights);
 extern void G3d_ResetDrawingState(void);                    /* resets the geometry engine */
 extern void G3i_OrthoW_(int top, int bottom, int nearz, int farz, int left, int right, int scale,
     int load, int *out);
 extern void MTX_Identity33_(Mtx33 *matrix);
-extern void NNS_G3dDraw(CardDrawState *object);
+extern void NNS_G3dDraw(struct G3dRenderObj *object);
 extern void NNS_G3dGlbLightColor(u32 light, u32 colour);
 extern void NNS_G3dGlbLightVector(u32 light, int x, int y, int z);
 extern void NNS_G3dGlbMaterialColorDiffAmb(int diffuse, int ambient, int isVertexColour);
 extern void NNS_G3dGlbMaterialColorSpecEmi(int specular, int emission, int useTable);
-extern void *NNS_G3dGetMdlSet(void *file);
-extern void NNS_G3dRenderObjInit(void *object, CardModel *model);
+extern void *NNS_G3dGetMdlSet(struct G3dResFile *file);
+extern void NNS_G3dRenderObjInit(struct G3dRenderObj *object, struct G3dModel *model);
 
 /* Sine and cosine for 4096 steps; an angle has 65536. */
 extern short gSinCosTable[];
@@ -57,15 +58,9 @@ extern short gSinCosTable[];
 #define CARD_WIDTH(frames) SIN((frames) << 9)
 
 /* Main loads some files between two frames; the picture of the card is one of them. */
-typedef struct {
-    int kind;
-    char path[0x20];
-    int textureOffset, paletteOffset;
-    char unk2c[0x10];
-} PictureRequest;                           /* 0x3c bytes */
-extern int LoadQueue_AddOrReplace(PictureRequest *entry);
+#include "game/script_load_request.h"
 extern int Script_InitSingleSharedSlot(void);             /* starts that */
-extern void Script_ClearSharedObjects(void);            /* ends it */
+extern int Script_ClearSharedObjects(void);            /* ends it */
 extern int Script_CountFrame(void);             /* once a frame */
 extern int Script_ReturnOneStub(void);             /* does nothing */
 #define SOUND_GOT_IT 0x5f
@@ -86,7 +81,7 @@ static inline void DrawCardFrame(const Vec3 *position, const Vec3 *scale) {
     G3d_SetBaseScale(&cardPosition);
     G3d_SetBasePosition(&cardScale);
     NNS_G3dGlbFlushP();
-    NNS_G3dDraw((CardDrawState *)gOv004_Scene.cardObject);
+    NNS_G3dDraw((struct G3dRenderObj *)gOv004_Scene.cardObject);
 }
 
 /* The strength of the signal, in the corner of BG1. */

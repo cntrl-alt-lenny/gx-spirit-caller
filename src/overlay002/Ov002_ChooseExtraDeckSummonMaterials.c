@@ -1,3 +1,4 @@
+#include "game/ov002_effect.h"
 #include "game/ov002_choice_ids.h"
 #include "game/ov002_summon.h"
 
@@ -15,7 +16,6 @@ typedef struct {
 } MaterialSelection;
 extern MaterialSelection gOv002_Chain;
 #define MATERIALS gOv002_Chain
-extern u16 gOv002_ExtraTargets[];
 typedef struct {
     u32 phase : 8, shuffleMask : 8, : 16;
 } MaterialStep;
@@ -35,10 +35,10 @@ extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_RemoveOwnSlotFromPlay(int a, int b, int c);
 extern int Ov002_ReturnSlotToDeckByCardId(int p, int slot, int q, u16 val);
 extern void Ov002_QueueDeckShuffle(int player);
-extern void func_ov002_022592ec(Ov002AiFilter filter);
+extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_FilterExtraDeckSummonMaterial(int player, int area, int index);
-extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
+extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
 
 /* Lets the summoning player pick the listed materials, then takes one card off the field per call, in
  * reverse order. Returns 1 when done. */
@@ -113,7 +113,7 @@ int Ov002_ChooseExtraDeckSummonMaterials(void) {
             Ov002_AiPickTarget(
                     SUMMON.player, SUMMON.card, Ov002_FilterExtraDeckSummonMaterial);
         } else {
-            func_ov002_022592ec(Ov002_FilterExtraDeckSummonMaterial);
+            Ov002_StartKind7LocalSelection(Ov002_FilterExtraDeckSummonMaterial);
         }
         gOv002_Summon_Phase.phase++;
         return 0;
@@ -129,7 +129,7 @@ int Ov002_ChooseExtraDeckSummonMaterials(void) {
                 }
             }
             /* volatile: the count is loaded again after the loop, as in the original */
-            gOv002_ExtraTargets[(MATERIALS.nextExtraTarget + *(volatile u32 *)&MATERIALS.chosen) & 0x7f] =
+            gOv002_ExtraTargets.raw[(MATERIALS.nextExtraTarget + *(volatile u32 *)&MATERIALS.chosen) & 0x7f] =
                     copyOrLocation;
             MATERIALS.chosen++;
             if (MATERIALS.chosen < MATERIALS.required) {
@@ -162,7 +162,7 @@ int Ov002_ChooseExtraDeckSummonMaterials(void) {
         }
         MATERIALS.chosen--;
         copyOrLocation = Ov002_FindCard(
-                gOv002_ExtraTargets[(MATERIALS.nextExtraTarget + MATERIALS.chosen) & 0x7f]);
+                gOv002_ExtraTargets.raw[(MATERIALS.nextExtraTarget + MATERIALS.chosen) & 0x7f]);
         slot = ((u16)copyOrLocation >> 8 & 0xff) + (u16)((u32)copyOrLocation >> 16);
         if (slot <= FIELD_SLOT) {
             if (Card_IsInNeosGroup(SUMMON.card)) {

@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_FindInHand(u32 player, u32 copy);
+extern int Ov002_FindInHand(int player, u32 copy);
 extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
 
 /* The effect's own copy must still be in the hand, with a free zone for its summon. */

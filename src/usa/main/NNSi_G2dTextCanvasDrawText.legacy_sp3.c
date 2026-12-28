@@ -1,23 +1,15 @@
-struct S {
-    int pad0;
-    int f4;
-    int f8;
-    int fc;
-};
-struct Size {
-    int w;
-    int h;
-};
-extern void NNSi_G2dFontGetTextRect(struct Size *out, int a, int b, int spacing, const char *str);
-extern void NNSi_G2dTextCanvasDrawTextAlign(struct S * canvas, int left, int a2, int width,
+#include "game/text_canvas.h"
+
+extern void NNSi_G2dFontGetTextRect(G2dTextSize *out, G2dFont *a, int b, int spacing, const char *str);
+extern void NNSi_G2dTextCanvasDrawTextAlign(G2dTextCanvas *canvas, int left, int a2, int width,
         int colour,
     int flags, const char *text);
 
-void NNSi_G2dTextCanvasDrawText(struct S * canvas, int x, int y, int colour, int flags,
+void NNSi_G2dTextCanvasDrawText(G2dTextCanvas *canvas, int x, int y, int colour, int flags,
     const void *text) {
-    struct Size sz;
+    G2dTextSize sz;
 
-    NNSi_G2dFontGetTextRect(&sz, canvas->f4, canvas->f8, canvas->fc, text);
+    NNSi_G2dFontGetTextRect(&sz, canvas->font, canvas->hSpace, canvas->vSpace, text);
     if (flags & 0x10) {
         x -= (sz.w + 1) / 2;
     } else if (flags & 0x20) {

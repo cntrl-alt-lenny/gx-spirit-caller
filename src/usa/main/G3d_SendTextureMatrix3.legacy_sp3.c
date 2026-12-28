@@ -1,5 +1,5 @@
 #include <nnsys/g3d_ge.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 typedef long long s64;
 extern void (*gG3dTextureMatrix3Funcs[])(int *matrix, G3dMatResult *result);

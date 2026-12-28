@@ -13,7 +13,7 @@ extern char gOv005_DialogBaseFormat[], gOv005_DialogUniteFormat[];
 /* flags: DIALOG_OK or DIALOG_YES_NO, and DIALOG_SECOND_LOOK. The window is as high as the text. */
 int Ov005_OpenDialog(Dialog *dialog, int flags, char *text) {
     char string[32];
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     char basePath[32], unitePath[32];
     int tiles;
     int look, rows, tile, planes;

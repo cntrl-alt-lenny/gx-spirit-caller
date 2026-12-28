@@ -1,6 +1,7 @@
 #include "ov004_wifi.h"
 
-void Ov004_HandleWhIndication(WirelessReply *msg) {
+void Ov004_HandleWhIndication(union WmEvent *event) {
+    WirelessReply *msg = &event->reply;
     if (msg->error != 8) {
         return;
     }

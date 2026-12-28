@@ -1,5 +1,5 @@
 #include <nitro/wcm.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 /* Puts an entry at the end of the access point list, first taking it out if it is in there. Only a
  * new entry gets a number and is counted. */

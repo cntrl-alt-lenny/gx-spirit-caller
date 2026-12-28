@@ -1,13 +1,14 @@
 #include <nitro/os_irq.h>
 #include <nitro/os_time.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 extern void WcmInitOption(void);
 extern void WCMi_InitCpsif(void);
 extern unsigned int Os_IsTickInitialised(void);
 extern unsigned int OS_IsAlarmAvailable(void);
 extern void OS_InitAlarm(void);
-extern void OS_CreateAlarm(int *alarm);
+struct Alarm;
+extern void OS_CreateAlarm(struct Alarm *alarm);
 extern WcmWork *gWcmWork;
 
 /* Takes over the work area. 0 on success, 6 for a small buffer, 1 when already initialised or the
@@ -47,7 +48,7 @@ int WCM_Init(void *buffer, unsigned int size) {
     if (OS_IsAlarmAvailable() == 0) {
         OS_InitAlarm();
     }
-    OS_CreateAlarm((int *)gWcmWork->keepAliveAlarm);
+    OS_CreateAlarm((struct Alarm *)gWcmWork->keepAliveAlarm);
     OS_RestoreIrq(saved);
     return 0;
 }

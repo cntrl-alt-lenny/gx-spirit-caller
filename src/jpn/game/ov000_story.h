@@ -3,6 +3,7 @@
 #ifndef GAME_OV000_STORY_H_
 #define GAME_OV000_STORY_H_
 
+#include "../game/card_data.h"
 #include "ov000_core.h"
 
 typedef long long s64;
@@ -61,8 +62,8 @@ typedef struct PathOwner {
     char pad48[8];
     CurvePath *path;               /* 0x50 */
 } PathOwner;
-extern void func_ov000_021aadc0(PathOwner *owner);
-extern void func_ov000_021aadd8(PathOwner *owner);
+extern void Ov000_ClearPathOwnerState(PathOwner *owner);
+extern void Ov000_ResetPathOwner(PathOwner *owner);
 
 /* Hue 0 to FX(360), saturation and value 0 to FX(1), red, green and blue 0 to FX(255). */
 extern void Ov000_RgbToHsv(int r, int g, int b, int *h, volatile int *s, int *v);
@@ -268,8 +269,8 @@ extern Portrait gOv000_Portraits[PORTRAITS];
 extern int Duelist_IsSpirit(int id);           /* is it a spirit? It has no icon */
 extern int CellAnimation_IsPlaying(CellAnimation *sprite);            /* does it still play? */
 /* The same as SpriteList_AddCell with the cell that the animation shows. */
-extern void *SpriteList_AddAnimation(int engine, CellAnimation *anim, int *position,
-        int affineIndex,
+extern Sprite *SpriteList_AddAnimation(int engine, CellAnimation *anim, int *position,
+        u16 affineIndex,
     int doubleSize, void *matrix, int order, int priority, int pictureOffset, int palette,
     int mode, int mosaic);
 extern int Layer_GetSpriteEngine(int layer);            /* the engine of a sprite layer */
@@ -369,11 +370,12 @@ extern int gOv000_LevelBases[];
  * start; the labels are places inside it. */
 extern struct {
     int unk00;
-    int packNames[3];               /* 0x04: also gOv000_PackNamesWork */
-    int cardData[15];               /* 0x10: also gOv000_CardDataWork */
+    PackFiles packNames;            /* 0x04: also gOv000_PackNamesWork */
+    CardFiles cardData;               /* 0x10: also gOv000_CardDataWork */
     int stack[STACK_SIZE];          /* 0x4c: gOv000_Script starts here */
 } gOv000_ScriptWork;
-extern int gOv000_PackNamesWork[], gOv000_CardDataWork[];
+extern PackFiles gOv000_PackNamesWork;
+extern CardFiles gOv000_CardDataWork;
 extern struct {
     char pad000[0xf8c];
     ScriptState state;
@@ -453,7 +455,7 @@ extern void PackText_LoadNames(int language);        /* loads the names of the p
 extern void PackText_Free(void);                /* frees them */
 extern char *PackText_GetName(int index);           /* and gives one */
 extern char *Duelist_GetShortName(int duelist);
-extern void PackText_SetWork(void *files);      /* of the names of the packs */
+extern void PackText_SetWork(PackFiles *files);      /* of the names of the packs */
 extern const char *const gLanguageSuffixes[];       /* "JPN", "ENG", ... by language, for the paths */
 
 /* What the commands use of main and of the map, overlay 11 */
@@ -524,7 +526,8 @@ extern u16 gOv000_ShiftedColours[256];              /* and as they are shown */
 /* The colours of a loaded picture: the part "PALT" of the file, behind 12 bytes. */
 #define FILE_PART_PALETTE 0x50414c54
 #define FILE_COLOURS(file) ((u16 *)(GraphicsFile_FindBlock(file, FILE_PART_PALETTE) + 12))
-extern char *GraphicsFile_FindBlock(void *file, u32 tag);
+struct GraphicsFile;
+extern void *GraphicsFile_FindBlock(struct GraphicsFile *file, u32 tag);
 extern int File_Exists(const char *path);         /* is there such a file? */
 extern u32 SysWork_GetBackgroundVariant(void);
 extern void Vram_BeginSubBgPaletteLoad(void);                    /* before and after the extended palettes of */
@@ -587,7 +590,7 @@ enum { WINDOW_CLOSED, WINDOW_OPENS, WINDOW_BAR_OPENS, WINDOW_OPEN, WINDOW_BAR_CL
 enum { BACK_NONE, BACK_BUTTON };            /* back; other values: only the key B */
 enum { ICON_TOUCH = 1, ICON_FINGER = 2, ICONS = 8 };       /* "touch the screen"; it points down */
 #define WINDOW_BUTTONS 8
-typedef struct {
+typedef struct Point {
     int x, y;                       /* 12 fraction bits */
 } Point;
 typedef struct {

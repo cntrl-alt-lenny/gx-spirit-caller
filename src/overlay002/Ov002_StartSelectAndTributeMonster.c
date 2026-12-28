@@ -9,7 +9,7 @@ extern void Ov002_TributeOwnSlot(int player, int slot);
 extern void Ov002_AddPlayerEffect(int player, int effectId, int kindAndParameter, int value);
 extern int Ov002_FitsSlotTributeByStats(Ov002Effect *effect, int player, int slot);
 extern int Ov002_StartMarkOncePerTurn(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_CountSlotsWhere(void *effect, Ov002SlotTest test);
+extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
 extern int Ov002_IsTargetPicked(void);
 extern void Ov002_FormatText(char *destination, int format, const char *replacement);
 

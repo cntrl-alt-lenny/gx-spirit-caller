@@ -1,5 +1,5 @@
 /* Pointer slot. */
 
-extern char data_020c34fc;
+extern char gFsDigestHmacKey;
 
-void *gFsDigestHmacKeyPointer = &data_020c34fc;
+void *gFsDigestHmacKeyPointer = &gFsDigestHmacKey;

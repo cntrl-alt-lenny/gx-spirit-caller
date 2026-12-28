@@ -2,25 +2,20 @@
 #include <nitro/os_irq.h>
 
 extern char gOsThreadInfo[];
-extern void OSi_EnqueueTail(int, void *);
+#include <nitro/os_thread.h>
+extern void OSi_EnqueueTail(OSThread *thread, OSMutex *mutex);
 
-typedef struct Obj {
-    char _pad00[0x08];
-    int  f8;    /* +0x08 */
-    int  fc;    /* +0x0c */
-} Obj;
-
-int OS_TryLockMutex(Obj *o) {
+int OS_TryLockMutex(OSMutex *o) {
     int irq = OS_DisableIrq();
     int ret;
-    int cur = *(int *)(gOsThreadInfo + 0x4);
-    if (o->f8 == 0) {
-        o->f8 = cur;
-        o->fc = o->fc + 1;
+    OSThread *cur = *(OSThread **)(gOsThreadInfo + 0x4);
+    if (o->thread == 0) {
+        o->thread = cur;
+        o->count = o->count + 1;
         OSi_EnqueueTail(cur, o);
         ret = 1;
-    } else if (o->f8 == cur) {
-        o->fc = o->fc + 1;
+    } else if (o->thread == cur) {
+        o->count = o->count + 1;
         ret = 1;
     } else {
         ret = 0;

@@ -3,15 +3,13 @@
 
 typedef unsigned int u32;
 
-typedef struct { int pad0[2]; int a; int b; } Data;
-
-extern Data gTextState;
+#include "../game/scene2d.h"
 extern int Ov002_GetVisibleListCardId(int index);
 extern void Ov002_StripDialogColourCodes(char *destination, int text);
-extern int func_020aace8(char *plainText);
-extern void Text_InitArea(Data *text, int width, int height);
+extern int Runtime_GetStringLength(char *plainText);
+extern void Text_InitArea(TextState *text, int width, int height);
 extern char *DialogText_Get(int index);
-extern void Text_Draw8bppWithPalette(Data *text, char *string, char *tiles, int c, int e, int size);
+extern void Text_Draw8bppWithPalette(TextState *text, const char *string, char *tiles, int c, int e, int size);
 
 int Ov002_MeasureLongestReply(Ov002Dialog *self) {
     char plainText[0x100];
@@ -25,7 +23,7 @@ int Ov002_MeasureLongestReply(Ov002Dialog *self) {
         if (replyId) {
             int length;
             Ov002_StripDialogColourCodes(plainText, replyId);
-            length = func_020aace8(plainText);
+            length = Runtime_GetStringLength(plainText);
             if (maxLength < length) {
                 maxLength = length;
                 longest = replyId;
@@ -35,5 +33,5 @@ int Ov002_MeasureLongestReply(Ov002Dialog *self) {
     base = (char *)G2S_GetBG2CharPtr() + (((self->row << 5) + 1) << 6);
     Text_InitArea(&gTextState, 0x18, 0x12);
     Text_Draw8bppWithPalette(&gTextState, DialogText_Get(longest), base, 0, 4, 0xc);
-    return (int)((u32)(((gTextState.a != 0) ? 1 : 0) * 0xc + gTextState.b + 7) >> 3) - 1;
+    return (int)((u32)(((gTextState.x != 0) ? 1 : 0) * 0xc + gTextState.y + 7) >> 3) - 1;
 }

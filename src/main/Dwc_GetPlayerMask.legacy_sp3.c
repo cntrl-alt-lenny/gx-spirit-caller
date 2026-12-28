@@ -9,11 +9,11 @@
  *     bl Dwc_MakePlayerMask ; return       ; tail call */
 
 extern void *gDwcControl;      /* tested for NULL only */
-extern int   Dwc_GetPlayerList(void **out);
-extern int   Dwc_MakePlayerMask(void *arr, int count);
+extern int Dwc_GetPlayerList(unsigned char **out);
+extern int Dwc_MakePlayerMask(unsigned char *arr, int count);
 
 int Dwc_GetPlayerMask(void) {
-    void *out;
+    unsigned char *out;
     if (gDwcControl == 0) return 0;
     {
         int r = Dwc_GetPlayerList(&out);

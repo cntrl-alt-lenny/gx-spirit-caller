@@ -7,7 +7,7 @@
 extern int rcv_finished(CpsSsl *ssl, u8 *digests);
 extern void rcv_client_key_exchange(CpsSsl *ssl, u8 *secret);
 extern void client_hello(CpsSsl *ssl, u8 *p);
-extern void rcv_server_hello(u8 *ssl, u8 *p);
+extern void rcv_server_hello(CpsSsl *ssl, u8 *p);
 extern void rcv_certificate(CpsSsl *ssl, u8 *p);
 
 void parse_record_in_buf(CpsSsl *ssl, u8 *record) {
@@ -59,7 +59,7 @@ void parse_record_in_buf(CpsSsl *ssl, u8 *record) {
                 rcv_client_key_exchange(ssl, p);
                 break;
             case SSL_SERVER_HELLO:
-                rcv_server_hello((u8 *)ssl, p);
+                rcv_server_hello(ssl, p);
                 break;
             case SSL_CERTIFICATE:
                 rcv_certificate(ssl, p);

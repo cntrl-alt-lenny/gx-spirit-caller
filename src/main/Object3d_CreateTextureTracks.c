@@ -1,23 +1,12 @@
 #include <nitro/mi.h>
 
-extern void *Task_PostLocked(int size, int alignment, int group);
+#include "game/object3d.h"
 
-typedef struct {
-    int kind;
-    unsigned short a, b;
-    void *x, *y, *z;
-} Entry;
-
-typedef struct {
-    int count;
-    Entry **items;
-} List;
-
-typedef struct {
+typedef struct TextureTrackFile {
     char pad[0x18];
     int count;
     int offset;
-} Header;
+} TextureTrackFile;
 
 typedef struct {
     int kind;
@@ -25,37 +14,37 @@ typedef struct {
     int x, y, z, pad;
 } Record;
 
-List *Object3d_CreateTextureTracks(Header *base) {
-    List *out;
+TextureTracks *Object3d_CreateTextureTracks(TextureTrackFile *base) {
+    TextureTracks *out;
     int count;
     int i;
     Record *src;
 
-    out = (List *)Task_PostLocked(8, 4, 0);
+    out = Task_PostLocked(8, 4, 0);
     if (out) {
         Fill32(0, out, 8);
         count = base->count;
         out->count = count;
-        out->items = (Entry **)Task_PostLocked((count * 4), 4, 0);
-        if (!out->items) {
+        out->tracks = Task_PostLocked((count * 4), 4, 0);
+        if (!out->tracks) {
             goto failure;
         }
         for (i = 0; i < count; i++) {
-            out->items[i] = (Entry *)Task_PostLocked(0x14, 4, 0);
-            if (!out->items[i]) {
+            out->tracks[i] = Task_PostLocked(0x14, 4, 0);
+            if (!out->tracks[i]) {
                 goto failure;
             }
-            Fill32(0, out->items[i], 0x14);
+            Fill32(0, out->tracks[i], 0x14);
         }
         src = (Record *)((char *)base + base->offset);
         for (i = 0; i < count; i++, src++) {
-            out->items[i]->kind = src->kind;
+            out->tracks[i]->active = src->kind;
             if (src->kind) {
-                out->items[i]->a = src->a;
-                out->items[i]->b = src->b;
-                out->items[i]->x = (void *)(src->x + (unsigned int)base);
-                out->items[i]->y = (void *)(src->y + (unsigned int)base);
-                out->items[i]->z = (void *)(src->z + (unsigned int)base);
+                out->tracks[i]->keyCount = src->a;
+                out->tracks[i]->frameCount = src->b;
+                out->tracks[i]->textures = (void *)(src->x + (unsigned int)base);
+                out->tracks[i]->palettes = (void *)(src->y + (unsigned int)base);
+                out->tracks[i]->frames = (void *)(src->z + (unsigned int)base);
             }
         }
     }

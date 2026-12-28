@@ -1,5 +1,5 @@
 #include <nitro/wm.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 #include "../game/wireless_library.h"
 
 /* The command as it is sent. */

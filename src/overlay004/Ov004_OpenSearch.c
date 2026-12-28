@@ -6,7 +6,7 @@ extern char gOv004_PathCursor_3[];
 extern char gOv004_PathWifi[];
 
 void Ov004_OpenSearch(void) {
-    BackgroundLoad background, buttons, cursor;
+    GraphicsLoadRequest background, buttons, cursor;
     u16 palette[16];
     ConnectScene *scene = &gOv004_Scene;
     void *file;

@@ -17,12 +17,12 @@ extern void Ov002_SendHandCardToGrave(int a, void *b, int c);
 extern void Ov002_QueueShowTargetCopy(int player, int area, int copy);
 extern int Ov002_CanActivateSummonOneWithTwoNonMonsters(Ov002Effect *effect, Ov002Effect *context);
 extern int Ov002_GetHandActionByCardKind(int player, int area, int index);
-extern void func_ov002_02259204(Ov002AiFilter filter);
+extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern void Ov002_StartKind9CardSelection(int filter);
 extern int Ov002_IsTargetPicked(void);
 extern void Ov002_RequestChoiceFromSuppliedCards(int player, int effectId, const u16 *cards,
         int count);
-extern void func_ov002_0227acc8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
 
 /* The player picks three hand cards, one per prompt, into targets[0] to [2] (unk7 counts them).
@@ -45,7 +45,7 @@ int Ov002_ResolveChosenOne(Ov002Effect *effect, Ov002Effect *context) {
         }
         effect->unk7 = 0;
         Ov002_ShowPrompt(effect->player, 0x49);
-        func_ov002_02259204(Ov002_GetHandActionByCardKind);
+        Ov002_StartKind7LocalSelection(Ov002_GetHandActionByCardKind);
         return 0x7f;
     case 0x7f:
         if (!Ov002_IsTargetPicked()) {
@@ -61,7 +61,7 @@ int Ov002_ResolveChosenOne(Ov002Effect *effect, Ov002Effect *context) {
     case 0x7e:
         Ov002_FormatDialogNumber(text, (const char *)0x4b, 2);
         Ov002_ShowPrompt(effect->player, (int)text);
-        func_ov002_02259204(Ov002_GetHandActionByCardKind);
+        Ov002_StartKind7LocalSelection(Ov002_GetHandActionByCardKind);
         return 0x7d;
     case 0x7d:
         if (!Ov002_IsTargetPicked()) {
@@ -134,7 +134,7 @@ int Ov002_ResolveChosenOne(Ov002Effect *effect, Ov002Effect *context) {
     case 0x76:
         card = Ov002_GetCardWordByCopy(effect->targets[EFFECTS.targetIndex]);
         if (Card_IsMonster(card->id)) {
-            func_ov002_0227acc8(effect->player, card, 1, 0);
+            Ov002_StartSpecialSummonAskPosition(effect->player, card, 1, 0);
         } else {
             Ov002_SendHandCardToGrave(effect->player, card, 0);
         }

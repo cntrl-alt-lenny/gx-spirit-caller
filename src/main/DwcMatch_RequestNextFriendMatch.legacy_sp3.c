@@ -3,24 +3,24 @@
 #include "game/dwc_match.h"
 
 /* A buddy's status, GpBuddyStatus of dwc_session.h; that header cannot stand beside dwc_match.h. */
-typedef struct {
+typedef struct GpBuddyStatus {
     int profileId;
     int status;
     char statusText[0x100];
     char location[0x100];
     unsigned int address;
     int port;
-} BuddyStatus;
+} GpBuddyStatus;
 #define PRESENCE_SEARCHING_FRIENDS 4
 
 extern void *DwcLogin_GetUserData(void);
-struct DwcRecord; /* game/dwc_session.h; the same record as FriendKey */
+struct DwcRecord; /* game/dwc_record.h */
 extern int DWC_GetGsProfileId(DwcUserData *userData, struct DwcRecord *friendRecord);
 extern int Dwc_CheckFriendRecord(const void *friendData);
 struct GpConnection;
 extern int Gp_GetBuddyIndex(struct GpConnection **connection, int profileId, int *index);
 struct GpConnection;
-extern int Gp_GetBuddyStatus(struct GpConnection **connection, int index, BuddyStatus *out);
+extern int Gp_GetBuddyStatus(struct GpConnection **connection, int index, GpBuddyStatus *out);
 extern int Dwc_ReadDelimitedValue(char *key, char *value, char *text, int separator);
 extern unsigned int strtoul(const char *text, char **end, int base);
 extern int DwcMatch_RequestMatch(int profileId, int sendLater);
@@ -43,7 +43,7 @@ int DwcMatch_RequestNextFriendMatch(int sendLater, int stayOnCurrent, int lastPr
     char fme[6];
     int buddyIndex;
     char version[12];
-    BuddyStatus status;
+    GpBuddyStatus status;
     DwcMatchWork *work;
     DwcMatchWork *listWork;
     DwcMatchWork *indexWork;

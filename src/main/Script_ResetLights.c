@@ -10,16 +10,13 @@ typedef struct {
     short a, b, c;
 } Tri;
 
-typedef struct {
-    char pad0[0x68];
-    short v[16];
-} Obj;
+#include "game/script_objects.h"
 
 extern Big gDefaultLightDirections;
 extern Small gScriptLightColours;
 extern void VEC_Fx16Normalize(short *a, short *out);
 
-int Script_ResetLights(Obj *o) {
+int Script_ResetLights(ScriptLightSet *o) {
     Big big = gDefaultLightDirections;
     Small small = gScriptLightColours;
     int i;
@@ -29,7 +26,7 @@ int Script_ResetLights(Obj *o) {
 
     src = big.v;
     arg = src;
-    dst = o->v;
+    dst = &o->lights[0].x;
     for (i = 0; i < 4; i++) {
         VEC_Fx16Normalize(arg, src);
         *(Tri *)dst = *(Tri *)src;

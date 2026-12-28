@@ -1,16 +1,14 @@
 #include <nitro/os_irq.h>
 
-typedef struct list_node_4 {
-    struct list_node_4 *next;
-} list_node_4_t;
+#include <nitro/snd.h>
 
-extern list_node_4_t *gSndFreeCommands;  /* head */
-extern void          *gSndFreeCommandTail;  /* tail */
+extern SndCommand *gSndFreeCommands;  /* head */
+extern SndCommand *gSndFreeCommandTail;  /* tail */
 
-list_node_4_t *AllocCommand(void) {
+SndCommand *AllocCommand(void) {
     int saved;
-    list_node_4_t *head;
-    list_node_4_t *nxt;
+    SndCommand *head;
+    SndCommand *nxt;
     saved = OS_DisableIrq();
     head = gSndFreeCommands;
     if (head == 0) {

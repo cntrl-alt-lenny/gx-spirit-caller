@@ -1,5 +1,5 @@
 #include <nitro/wcm.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 #include "../game/wireless_library.h"
 
 extern WcmWork *gWcmWork;

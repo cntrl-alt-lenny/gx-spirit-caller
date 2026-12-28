@@ -1,39 +1,24 @@
+#include "game/object3d.h"
+
 typedef struct {
     unsigned int on : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, flag : 1, b6 : 1, rest : 25;
     signed int index : 10;
     unsigned int middle : 10, value : 10, rest2 : 2;
 } Entry;
 
-typedef struct {
-    char pad[4];
-    unsigned short count;
-    char pad6[6];
-    unsigned short *times;
-} Group;
-
-typedef struct {
-    unsigned int count;
-    Group **groups;
-} Data;
-
-typedef struct {
-    char pad[0xa4];
-    Data *data;
-    Entry *entries;
-} Obj;
-
-int Object3d_SetVisibilityFrameMode(Obj *o, unsigned int mode, int val, int flag) {
-    if (o != 0 && o->data != 0) {
+int Object3d_SetVisibilityFrameMode(Object3d *o, unsigned int mode, int val, int flag) {
+    if (o != 0 && o->visibilityTracks != 0) {
         unsigned int i;
         int j;
         unsigned int count;
-        Group *g;
+        VisibilityTrack *g;
         Entry *e;
 
-        count = o->data->count;
+        count = o->visibilityTracks->count;
         for (i = 0; i < count; i++) {
-            g = o->data->groups[i];
-            e = &o->entries[i];
+            Entry *entries = o->visibilityStates;
+            g = o->visibilityTracks->tracks[i];
+            e = &entries[i];
             e->on = 1;
             if (flag >= 0) {
                 e->flag = flag;
@@ -43,8 +28,8 @@ int Object3d_SetVisibilityFrameMode(Obj *o, unsigned int mode, int val, int flag
                 val = 0;
                 case 6: {
                     e->index = 0;
-                    for (j = 0; j < g->count - 1; j++) {
-                        if (g->times[j + 1] > val) {
+                    for (j = 0; j < g->keyCount - 1; j++) {
+                        if (g->frames[j + 1] > val) {
                             break;
                         }
                         e->index++;

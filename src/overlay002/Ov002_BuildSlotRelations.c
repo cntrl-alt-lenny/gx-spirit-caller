@@ -6,7 +6,7 @@ extern int Ov002_IsSlotProhibited(int a, int b);
 extern int Ov002_IsSlotTargetedBySlot(int a, int b, unsigned int c, unsigned int d);
 extern int Ov002_CheckSlotActivationProhibition(int a, int n, int arg2);
 extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *ctx);
-extern int func_ov002_021c7f48(Ov002CardStats *ctx, int side, int slot, int other, int index);
+extern int Ov002_GetSlotRelationKind(Ov002CardStats *ctx, int side, int slot, int other, int index);
 void Ov002_BuildSlotRelations(int a, int b, u16 out[2][11]) {
     Ov002CardStats first;
     Ov002CardStats other;
@@ -30,8 +30,8 @@ void Ov002_BuildSlotRelations(int a, int b, u16 out[2][11]) {
         for (j = 0; j <= 10; j++, row++) {
             if (row->card.id != 0) {
                 Ov002_ComputeCardStats(i,j,&other);
-                if (out[0][j] == 0) out[0][j] = func_ov002_021c7f48(&other,i,j,a,b);
-                if (out[0][j] == 0) out[0][j] = func_ov002_021c7f48(&first,a,b,i,j);
+                if (out[0][j] == 0) out[0][j] = Ov002_GetSlotRelationKind(&other,i,j,a,b);
+                if (out[0][j] == 0) out[0][j] = Ov002_GetSlotRelationKind(&first,a,b,i,j);
                 if (Ov002_IsSlotTargetedBySlot(i,j,a,b) != 0) out[0][j] |= 0x100;
             }
         }

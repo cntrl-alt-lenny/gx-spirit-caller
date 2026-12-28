@@ -11,20 +11,13 @@ typedef struct {
     char           _pad[0xe];
 } level_02037ca0_t;
 
-typedef struct {
-    char          _pad[0x26];
-    signed char   pan;
-    unsigned char volume;
-    unsigned char active;
-    char          _29[0xb];
-    unsigned int  id;
-} ent_02037ca0_t;
+#include "game/sound_state.h"
 
 extern int Div(int num, int denom);
 extern anim_linear_t gSoundCategoryVolumes[];
 extern level_02037ca0_t gSoundCategoryVolumes_Scale[];
 
-int Sound_ComputeEntryVolume(ent_02037ca0_t *e) {
+int Sound_ComputeEntryVolume(SoundEntry *e) {
     int kind = 0;
     int v;
 
@@ -34,10 +27,10 @@ int Sound_ComputeEntryVolume(ent_02037ca0_t *e) {
             kind = 2;
         }
     }
-    if (e->active == 0) {
+    if (e->pauseVolume == 0) {
         return 0;
     }
-    v = Div(e->pan * e->volume, 0x7f);
+    v = Div(e->volume * e->unk27, 0x7f);
     v = Div(v * (gSoundCategoryVolumes[kind].current >> 8), 0x7f);
     return Div(v * gSoundCategoryVolumes_Scale[kind].value, 0x7f);
 }

@@ -19,7 +19,7 @@ extern void Ov002_QueueShowTargetCopy(int player,int area,int copy);
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
 extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect,int player,int slot);
-extern int Ov002_CanActivateEffect(void *effect,void *context);
+extern int Ov002_CanActivateEffect(Ov002Effect *effect, Ov002Effect *context);
 extern void Ov002_StartSlotSelection(int player,int selectionCard,int filter);
 extern int Ov002_IsTargetPicked(void);
 extern void Ov002_FormatText(char *destination,int format, const char *replacement);

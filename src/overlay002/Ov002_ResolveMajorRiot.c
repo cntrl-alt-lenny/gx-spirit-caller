@@ -11,7 +11,7 @@ extern int Ov002_CountFreeMonsterZones(int player);
 extern int Ov002_FindFreeMonsterZone(int player);
 extern int Ov002_LacksPlayerEffect1A1B(int player);
 extern int Ov002_CanSpecialSummon(int player);
-extern void Ov002_QueueShuffleMonsterSlots(unsigned player, unsigned mask);
+extern void Ov002_QueueShuffleMonsterSlots(unsigned int player, unsigned int mask);
 extern int Ov002_ReturnSlotsToHand(Ov002Effect *effect, int mask);
 extern void Ov002_QueueSetHandOpen(int player, int open);
 extern void Ov002_BeginEventGroup(void);

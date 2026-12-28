@@ -8,7 +8,7 @@
 
 /* Sets the brightness, negative for darker. The effect changes only from brighter to darker or
  * back; any other effect that is set stays. */
-void Blend_UpdateBrightness(u16 *reg, s32 brightness) {
+void Blend_UpdateBrightness(volatile u16 *reg, int brightness) {
     u16 control = *reg;
 
     if (brightness < 0) {

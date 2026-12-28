@@ -1,6 +1,6 @@
 #include <nitro/gx_load.h>
 
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 /* Copies the textures of a resource to texture VRAM at the addresses of their keys. The index data
  * of the 4x4 compressed textures goes to slot 1 (from 0x20000): at half the texel data's offset

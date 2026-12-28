@@ -18,7 +18,7 @@ extern void func_02094688(void *src, void *dst, int size);
 
 /* The first halfword of `parent` is its length in halfwords. `ssid` (guess) may be NULL. What the
  * last two do is not known. */
-int WM_StartConnectEx(int callback, unsigned short *parent, void *ssid, unsigned int unk20,
+int WM_StartConnectEx(WmCallback callback, unsigned short *parent, void *ssid, unsigned int unk20,
     unsigned short unk26) {
     StartConnectCommand command;
     WmWork *work;
@@ -35,7 +35,7 @@ int WM_StartConnectEx(int callback, unsigned short *parent, void *ssid, unsigned
     work = (WmWork *)WMi_GetSystemWork();
     work->aid = 0;
     work->connectedAids = 0;
-    WMi_SetCallbackTable(WM_COMMAND_START_CONNECT, callback);
+    WMi_SetCallbackTable(WM_COMMAND_START_CONNECT, (int)callback);
     command.command = WM_COMMAND_START_CONNECT;
     command.parent = parent;
     if (ssid != 0) {

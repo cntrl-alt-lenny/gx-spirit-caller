@@ -1,3 +1,4 @@
+#include "game/card_files.h"
 #include <nitro/g2.h>
 #include <nitro/gx.h>
 #include <nitro/gx_load.h>
@@ -19,7 +20,7 @@ extern void Text_LoadSingleByteFonts(int mask);
 /* Resets both screens and writes the message of an error on BG1 of the main engine, which is on the
  * lower screen here. */
 void ErrorScreen_Show(int error) {
-    int cardData[15];
+    CardFiles cardData;
     u32 tiles;
     void *vram;
     char *text;
@@ -60,7 +61,7 @@ void ErrorScreen_Show(int error) {
     Text_InitArea(&gTextState, 29, 24);
     Text_LoadSingleByteFonts(8);
     Text_SetLanguage(gSave.language);
-    CardData_SetWork(cardData);
+    CardData_SetWork(&cardData);
     CardData_Load(gSave.language);
     GX_LoadBGPltt(gTextPalette, TEXT_PALETTE_SLOT * PALETTE_SIZE, PALETTE_SIZE);
     Text_WriteMap(&gTextState, G2_GetBG1ScrPtr(), 0, TEXT_PALETTE_SLOT);

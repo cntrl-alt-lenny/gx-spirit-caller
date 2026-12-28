@@ -13,7 +13,7 @@ extern int Ov002_LacksPlayerEffect1A1B(int player);
 extern int Ov002_CanSpecialSummon(int player);
 extern int Ov002_CanSpecialSummonCard(int player, int cardId);
 extern void Ov002_QueueShowTargetAtDeckTop(int player);
-extern void Ov002_QueueShuffleMonsterSlots(unsigned player, unsigned mask);
+extern void Ov002_QueueShuffleMonsterSlots(unsigned int player, unsigned int mask);
 extern int Ov002_ReturnSlotsToDeck(Ov002Effect *effect, int mask);
 extern void Ov002_QueueSendCardId(int player, int cardId);
 extern void Ov002_SendDeckTopToGrave(int player, int count, int opposing);

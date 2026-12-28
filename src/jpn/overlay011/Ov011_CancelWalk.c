@@ -169,8 +169,8 @@ void Ov011_UpdateViewChange(void) {
 int Ov011_GetGoal(void) {
     u32 goal = gOv011_MapScene.work.goalDuelist;
 
-    if (Duelist_GetState(goal)->location >= DUELIST_INSIDE) {
-        goal = Duelist_GetState(goal)->location + PLACE_NUMBER - DUELIST_INSIDE;
+    if (Duelist_GetState(goal)->area >= DUELIST_INSIDE) {
+        goal = Duelist_GetState(goal)->area + PLACE_NUMBER - DUELIST_INSIDE;
     }
     return goal;
 }
@@ -190,7 +190,7 @@ int Ov011_UpdateArrival(void) {
 
     switch (gOv011_MapScene.work.step) {
     case STEP_READY:
-        func_0201b7bc();
+        StoryEvent_ClearNextSceneAndPlace();
         if (map->goalDuelist) {
             map->step = STEP_GO_TO_GOAL;
         } else if (map->scriptKind == SCRIPT_MEETING) {

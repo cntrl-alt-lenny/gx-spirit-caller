@@ -1,3 +1,4 @@
+#include "../game/touch_calibration.h"
 #include <nitro/os_irq.h>
 
 typedef struct {
@@ -12,7 +13,7 @@ typedef struct {
 
 extern State gTpWork;
 
-void TP_SetCalibrateParam(short *p) {
+void TP_SetCalibrateParam(TouchCalibration *p) {
     int state;
     int dx, dy;
 
@@ -21,13 +22,13 @@ void TP_SetCalibrateParam(short *p) {
         return;
     }
     state = OS_DisableIrq();
-    dx = p[2];
+    dx = p->dx;
     if (dx != 0) {
         *(volatile unsigned short *)0x04000280 = 0;
         *(volatile unsigned int *)0x04000290 = 0x10000000;
         *(volatile unsigned long long *)0x04000298 = (unsigned int)dx;
-        gTpWork.x = p[0];
-        gTpWork.dx = p[2];
+        gTpWork.x = p->x;
+        gTpWork.dx = p->dx;
         while (*(volatile unsigned short *)0x04000280 & 0x8000) {
         }
         gTpWork.qx = *(volatile int *)0x040002a0;
@@ -36,13 +37,13 @@ void TP_SetCalibrateParam(short *p) {
         gTpWork.dx = 0;
         gTpWork.qx = 0;
     }
-    dy = p[3];
+    dy = p->dy;
     if (dy != 0) {
         *(volatile unsigned short *)0x04000280 = 0;
         *(volatile unsigned int *)0x04000290 = 0x10000000;
         *(volatile unsigned long long *)0x04000298 = (unsigned int)dy;
-        gTpWork.y = p[1];
-        gTpWork.dy = p[3];
+        gTpWork.y = p->y;
+        gTpWork.dy = p->dy;
         while (*(volatile unsigned short *)0x04000280 & 0x8000) {
         }
         gTpWork.qy = *(volatile int *)0x040002a0;

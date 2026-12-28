@@ -10,7 +10,7 @@ extern int Ov002_CanPlayHandOrSetCard(Ov002Effect *self, Ov002Effect *other);
 extern void Ov002_RecordSelectedAction(int player, int area, int index, int action);
 extern int Ov002_AiShouldUseHandCard(int player);
 /* Not zero: do not use the effect, for example while the other side's Horus LV8 stops Spells. */
-extern int func_ov002_02297050(Ov002Effect *effect);
+extern int Ov002_AiShouldSkipActivation(Ov002Effect *effect);
 
 /* Try the card of the rule on the own field, then on the other field, then in the hand.
  * Returns 1 after recording the first use that is legal and passes the rule's test. */
@@ -56,7 +56,7 @@ int Ov002_AiTryActivateCard(int player, const Ov002AiRule *rule) {
                 if (!canUse) {
                     continue;
                 }
-                if (func_ov002_02297050(&effect)) {
+                if (Ov002_AiShouldSkipActivation(&effect)) {
                     continue;
                 }
                 if (!rule->test(&effect, 0)) {
@@ -83,7 +83,7 @@ int Ov002_AiTryActivateCard(int player, const Ov002AiRule *rule) {
                 effect.swapPlayer = 0;
                 effect.copy = (u16)COPY(hand[handIndex]);
             }
-            if (Ov002_CanPlayHandOrSetCard(&effect, 0) && !func_ov002_02297050(&effect) &&
+            if (Ov002_CanPlayHandOrSetCard(&effect, 0) && !Ov002_AiShouldSkipActivation(&effect) &&
                     rule->test(&effect, 0)) {
                 TURN.selectionPlayer = player;
                 Ov002_RecordSelectedAction(player, HAND, handIndex, ACTION_ACTIVATE);

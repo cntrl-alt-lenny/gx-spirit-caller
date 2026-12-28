@@ -11,12 +11,12 @@ extern const int gOv004_FriendsTexts[4];        /* from TEXT_LIST: what the stat
 
 void Ov004_OpenFriends(void) {
     ConnectScene *scene = &gOv004_Scene;
-    BackgroundLoad panel;
+    GraphicsLoadRequest panel;
     char path[32];
-    BackgroundLoad background;
-    BackgroundLoad portraitPalette;
+    GraphicsLoadRequest background;
+    GraphicsLoadRequest portraitPalette;
     u16 palette[16];
-    BackgroundLoad cursor;
+    GraphicsLoadRequest cursor;
     void *file;
     int i;
     int none;

@@ -1,22 +1,23 @@
-typedef struct {
-    int used;
-    unsigned char *buf;
-} T_020915e4;
+typedef struct TextSink {
+    unsigned int room;
+    char *cursor;
+    char *start;
+} TextSink;
 
-void string_fill_char(T_020915e4 *p, unsigned char val, int count) {
+void string_fill_char(TextSink *p, char val, int count) {
     unsigned int i;
     unsigned int clamped;
 
     if (count <= 0) {
         return;
     }
-    clamped = p->used;
+    clamped = p->room;
     if (clamped > (unsigned int)count) {
         clamped = count;
     }
     for (i = 0; i < clamped; i++) {
-        p->buf[i] = val;
+        p->cursor[i] = val;
     }
-    p->used -= clamped;
-    p->buf += count;
+    p->room -= clamped;
+    p->cursor += count;
 }

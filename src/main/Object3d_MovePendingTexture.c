@@ -8,9 +8,9 @@ struct Node_0200fa90 {
     unsigned int key;
 };
 
-typedef struct list_node {
-    struct list_node *prev, *next;
-} list_node_t;
+typedef struct ListNode {
+    struct ListNode *prev, *next;
+} ListNode;
 
 typedef struct Node_0200fc78 Node_0200fc78;
 struct Node_0200fc78 {
@@ -29,7 +29,7 @@ typedef struct {
 struct VramBlock;                   /* Node_0200fa90 in game/object3d.h */
 extern struct VramBlock *TextureVram_InsertByAddress(struct VramBlock *block,
                                                      struct VramBlock *after);
-extern int List_Unlink(list_node_t *node);
+extern int List_Unlink(ListNode *node);
 extern Node_0200fc78 *TextureVram_FindTextureByAddress(Query_0200fc78 *query);
 
 typedef struct {
@@ -113,7 +113,7 @@ int Object3d_MovePendingTexture(void) {
                     tail = tail->prev;
                 }
             }
-            List_Unlink((list_node_t *)node);
+            List_Unlink((ListNode *)node);
             TextureVram_InsertByAddress((struct VramBlock *)node, (struct VramBlock *)tail);
             object->status.value &= ~0x4000000;
             return 1;

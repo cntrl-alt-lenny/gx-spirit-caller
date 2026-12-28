@@ -1,9 +1,9 @@
 /* gShopPackPictureScript: the script that shows a pack in the shop (Ov008_ShowPackInfo). */
 #include "game/script_player.h"
 
-extern char data_020f8720[];
-extern char data_020f8764[];
-extern char data_020f87a4[];
+extern char gShopPackPictureModel0Commands[];
+extern char gShopPackPictureModel1Commands[];
+extern char gShopPackPictureModel2Commands[];
 
 struct {
     unsigned int begin;
@@ -12,9 +12,9 @@ struct {
 } gShopPackPictureScript = {
     SCRIPT_BEGIN,
     {
-        { data_020f8720, 3 },
-        { data_020f8764, 3 },
-        { data_020f87a4, 3 },
+        { gShopPackPictureModel0Commands, 3 },
+        { gShopPackPictureModel1Commands, 3 },
+        { gShopPackPictureModel2Commands, 3 },
     },
     SCRIPT_END,
 };

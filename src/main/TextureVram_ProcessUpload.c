@@ -1,7 +1,7 @@
+#include "game/model_palette.h"
 #include <nitro/gx_load.h>
 #include <nitro/os_cache.h>
 
-typedef unsigned int u32;
 typedef struct Node Node;
 typedef struct Node_0200fb18 Node_0200fb18;
 typedef struct Node_0200fd1c Node_0200fd1c;
@@ -10,10 +10,6 @@ typedef struct {
     char pad[7];
     int f8;
 } Query_0200fb18;
-
-typedef struct {
-    int f0, f4, f8;
-} Query_0200fd1c;
 
 typedef struct {
     signed char type;
@@ -30,7 +26,7 @@ typedef struct {
 typedef struct Context {
     char pad[0x18];
     Item *items;
-    Query_0200fd1c *others;
+    ModelPalette *others;
     char pad2[0x40];
     u32 unused : 1;
     u32 active : 1;
@@ -82,10 +78,10 @@ typedef struct {
 extern Globals gTextureVram;
 extern Queue data_0218fcc8;
 extern Node_0200fb18 *TextureVram_FindReusableTexture(Query_0200fb18 *query);
-extern Node_0200fd1c *TextureVram_FindReusablePalette(Query_0200fd1c *query);
+extern Node_0200fd1c *TextureVram_FindReusablePalette(ModelPalette *query);
 extern int TextureVram_AcquireBlock(void *arg, Node *node, int kind, int locked, int skip);
 extern u32 TextureVram_FindTextureSpace(Query *q);
-extern u32 TextureVram_FindPaletteSpace(Query_0200fd1c *q);
+extern u32 TextureVram_FindPaletteSpace(ModelPalette *q);
 extern void TextureVram_FatalErrorStub(void);
 
 int TextureVram_ProcessUpload(void) {
@@ -154,7 +150,7 @@ int TextureVram_ProcessUpload(void) {
                 break;
             }
             case 1: {
-                Query_0200fd1c *item = e->item;
+                ModelPalette *item = e->item;
 
                 if (!e->skip) {
                     Node_0200fd1c *n = TextureVram_FindReusablePalette(item);
@@ -183,7 +179,7 @@ int TextureVram_ProcessUpload(void) {
                             for (;;) {
                             }
                         }
-                        item->f8 = addr;
+                        item->address = addr;
                         if (e->alloc) {
                             if (!TextureVram_AcquireBlock(item, 0, 1, 0, 0)) {
                                 return 0;
@@ -193,7 +189,7 @@ int TextureVram_ProcessUpload(void) {
                 }
                 DC_FlushRange(e->source, e->size);
                 GX_BeginLoadTexPltt();
-                GX_LoadTexPltt(e->source, item->f8 + e->offset, e->size);
+                GX_LoadTexPltt(e->source, item->address + e->offset, e->size);
                 GX_EndLoadTexPltt();
                 break;
             }

@@ -1,5 +1,5 @@
 /* Pointer slot. */
 
-extern char data_020c3f58;
+extern char gTutorialTreePathString;
 
-void *gTutorialTreePath = &data_020c3f58;
+void *gTutorialTreePath = &gTutorialTreePathString;

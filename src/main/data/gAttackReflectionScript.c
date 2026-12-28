@@ -1,7 +1,7 @@
 /* gAttackReflectionScript: the script of the reflection (Ov007_UpdateAttack). */
 #include "game/script_player.h"
 
-extern char data_020d0f00[];
+extern char gAttackReflectionModelCommands[];
 
 struct {
     unsigned int begin;
@@ -10,7 +10,7 @@ struct {
 } gAttackReflectionScript = {
     SCRIPT_BEGIN,
     {
-        { data_020d0f00, 3 },
+        { gAttackReflectionModelCommands, 3 },
     },
     SCRIPT_END,
 };

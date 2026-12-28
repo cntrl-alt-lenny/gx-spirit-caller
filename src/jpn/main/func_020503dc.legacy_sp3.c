@@ -2,7 +2,7 @@
 #include "../game/datagrams.h"
 
 extern int Dwc_FindFreeConnectionSlot(void);                    /* a free connection slot, or -1 */
-extern void **func_02046778(int slot);             /* the slot's connection */
+extern void **Dwc_GetConnectionSlot(int slot);             /* the slot's connection */
 extern DwcConnectionInfo *Dwc_GetConnectionInfo(int slot); /* the slot's connection data */
 extern unsigned int strtoul(const char *text, char **end, int base);
 extern void Gt2_RejectAttempt(void *connection, char *message, int length);
@@ -59,7 +59,7 @@ void DwcMatch_HandleIncomingConnection(Gt2Socket *socket, Gt2Connection *connect
         if (value >= 0xffff) value = 0xffff;
         DWC_MATCH->latency = value;
     }
-    held = func_02046778(slot);
+    held = Dwc_GetConnectionSlot(slot);
     info = Dwc_GetConnectionInfo(slot);
     *held = connection;
     work = DWC_MATCH;

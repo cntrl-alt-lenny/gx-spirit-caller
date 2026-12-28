@@ -4,7 +4,7 @@
 #include "game/datagrams.h"
 
 extern int Dwc_FindFreeConnectionSlot(void);                   /* a free connection slot, or -1 */
-extern void **func_020467e4(int slot);            /* the slot's connection */
+extern struct Gt2Connection **Dwc_GetConnectionSlot(int slot);            /* the slot's connection */
 extern DwcConnectionInfo *Dwc_GetConnectionInfo(int slot); /* the slot's connection data */
 extern int DwcMatch_CheckConnectResult(int result);
 extern char *Gt2_FormatEndpoint(unsigned int address, int port, char *buffer);
@@ -19,7 +19,7 @@ void DwcMatch_HandleOutgoingConnection(Gt2Connection *connection, int result, vo
     int error;
     int slot;
     DwcConnectionInfo *info;
-    void **held;
+    Gt2Connection **held;
     DwcMatchWork *work;
     DwcMatchWork *addressWork;
     DwcMatchWork *addressIndex;
@@ -73,7 +73,7 @@ void DwcMatch_HandleOutgoingConnection(Gt2Connection *connection, int result, vo
             DwcMatch_Fail(6, -87100);
             return;
         }
-        held = func_020467e4(slot);
+        held = Dwc_GetConnectionSlot(slot);
         info = Dwc_GetConnectionInfo(slot);
         *held = connection;
         work = DWC_MATCH;

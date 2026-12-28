@@ -5,7 +5,7 @@ extern char gDwcHttpAllocLabelTag[]; /* "ALLOC result->entry[i].label" */
 extern char gDwcHttp_AllocValueTag[]; /* "ALLOC result->entry[i].value" */
 extern char gDwcHttpFreeEntryLabelTag[]; /* "FREE result->entry[i].label" */
 extern char gDwcHttp_FreeValueTag[]; /* "FREE result->entry[i].value" */
-extern int func_020aace8(const char *s); /* the length of a text */
+extern int Runtime_GetStringLength(const char *s); /* the length of a text */
 
 /* Appends copies of label and value. Returns 0 on failure. A list that is exactly full is still
  * written to: the test is count > capacity. */
@@ -17,9 +17,9 @@ int DwcHttp_AddResponseField(DwcHttp *http, DwcHttpResult *result, const char *l
     if (result->count > result->capacity) {
         return 0;
     }
-    result->entry[result->count].label = allocFunc(gDwcHttpAllocLabelTag, func_020aace8(label) + 1);
+    result->entry[result->count].label = allocFunc(gDwcHttpAllocLabelTag, Runtime_GetStringLength(label) + 1);
     if (result->entry[result->count].label != 0) {
-        result->entry[result->count].value = allocFunc(gDwcHttp_AllocValueTag, func_020aace8(value) + 1);
+        result->entry[result->count].value = allocFunc(gDwcHttp_AllocValueTag, Runtime_GetStringLength(value) + 1);
         if (result->entry[result->count].value != 0) {
             strcpy(result->entry[result->count].label, label);
             strcpy(result->entry[result->count].value, value);

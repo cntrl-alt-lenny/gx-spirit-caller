@@ -214,7 +214,7 @@ typedef struct {
 } CellAnimation;                    /* 0x54 bytes */
 
 typedef struct AnimationBank AnimationBank;
-typedef int CellBank;
+typedef struct G2dCellBank CellBank;
 
 typedef struct {
     const void *functions;
@@ -223,9 +223,8 @@ typedef struct {
     int unk0c;
 } Allocator;
 
-typedef struct FsFile {
-    int unk00[18];
-} File;                             /* an open file of game/file_system.h */
+#include "game/fs_file.h"
+typedef FsFile File;
 
 typedef struct {
     int phase;
@@ -265,18 +264,7 @@ typedef struct {
     int offset, size;
 } TextPlace;
 
-/* A background to load. */
-typedef struct {
-    void *file;
-    char pad04[8];
-    int tileOffset;                 /* in the memory of the layer */
-    u16 paletteOffset;
-    u16 pad12;
-    u16 layer;                      /* bits 0 to 3; bit 4: use an extended palette */
-    u16 pad16;
-    int unk18;                      /* bits 14 to 16: the slot of the extended palette */
-    char pad1c[0xc];
-} BackgroundLoad;
+#include "game/background_load.h"
 
 enum { LAYER_BG0 = 0, LAYER_BG2 = 2, LAYER_BG3 = 3, LAYER_DB_BG3 = 8 };
 #define LAYER_MASK 0xf
@@ -365,7 +353,7 @@ extern void Text_InitArea(TextState *text, int width, int height);  /* starts an
 extern void Text_SetLanguage(int language);        /* 0 for Japanese letters */
 extern void Text_GetEndPoint(TextState *text, int *x, int *y);         /* where the text ended */
 extern int Text_IsFinished(TextState *text);      /* did all of it fit? */
-extern int Text_GetWidth(char *string, int size);                   /* the width in pixels */
+extern int Text_GetWidth(const char *string, int size);                   /* the width in pixels */
 extern int Text_Measure(TextState *text, char *string, int x, int y, int size);    /* gives nothing back; `void` here does not match */
 extern void Text_DrawWithDropShadow(TextState *text, char *string, char *tiles, int x, int y,
         int size);
@@ -385,8 +373,6 @@ extern struct SoundEntry *Sound_PlayMusic(int music, int flags, int value, int f
 extern int Sound_FadeOut(u32 id, int frames);            /* fades a group of sounds out */
 
 /* Backgrounds and sprites */
-extern int GraphicsLoad_Init(BackgroundLoad *load);             /* clears a request */
-extern int GraphicsLoad_Run(BackgroundLoad *load);             /* does what it says */
 extern void *SpriteFile_LoadPicture(void **picture, char *path);       /* loads an ncgr file */
 extern void *SpriteFile_LoadPalette(void **colours, char *path);       /* loads an nclr file */
 extern void *SpriteFile_LoadAnimations(AnimationBank **bank, char *path);   /* loads an nanr file */
@@ -511,16 +497,16 @@ u32 Ov020_AddCellSprites(SpriteManager *manager, Sprite **out, const void *cell,
 
 /* Loads the cursor, a layer in front of the others, and keeps a copy of its colours. */
 void Ov020_LoadCursorBg(void) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     void *file = File_Load(gOv020_BgFiles[BACKGROUND_CURSOR], 4, 0);
 
     GraphicsLoad_Init(&load);
-    load.layer = (load.layer & ~LAYER_MASK) | LAYER_BG2;
-    load.unk18 = load.unk18 & ~EXTENDED_SLOT(7);
+    load.flags = (load.flags & ~LAYER_MASK) | LAYER_BG2;
+    load.placement = load.placement & ~EXTENDED_SLOT(7);
     load.file = file;
     load.tileOffset = 0x20;
     load.paletteOffset = CURSOR_PALETTE * 0x20;
-    load.layer = load.layer & ~EXTENDED_PALETTE;
+    load.flags = load.flags & ~EXTENDED_PALETTE;
     GraphicsLoad_Run(&load);
     Task_Invoke(file);
     MIi_CpuCopy16(BG_PALETTE(CURSOR_PALETTE), gOv020_Quiz.cursorColours, 0x20);
@@ -560,21 +546,21 @@ void Ov020_UpdateCursor(int answer) {
 }
 
 void Ov020_LoadUpperBg(void) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     void *file = File_Load(gOv020_BgFiles[BACKGROUND_UPPER], 4, 0);
 
     GraphicsLoad_Init(&load);
-    load.layer = (load.layer & ~LAYER_MASK) | LAYER_DB_BG3;
-    load.unk18 = (load.unk18 & ~EXTENDED_SLOT(7)) | EXTENDED_SLOT(3);
+    load.flags = (load.flags & ~LAYER_MASK) | LAYER_DB_BG3;
+    load.placement = (load.placement & ~EXTENDED_SLOT(7)) | EXTENDED_SLOT(3);
     load.file = file;
-    load.layer = load.layer | EXTENDED_PALETTE;
+    load.flags = load.flags | EXTENDED_PALETTE;
     GraphicsLoad_Run(&load);
     Task_Invoke(file);
 }
 
 /* The picture for three or four answers has two layers: this one is in front of the texts. */
 void Ov020_LoadAnswerBg0(int answers) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     void *file;
 
     if (answers == 3) {
@@ -583,17 +569,17 @@ void Ov020_LoadAnswerBg0(int answers) {
         file = File_Load(gOv020_BgFiles[BACKGROUND_FOUR_ANSWERS_FRONT], 4, 0);
     }
     GraphicsLoad_Init(&load);
-    load.layer = load.layer & ~LAYER_MASK;      /* LAYER_BG0 */
-    load.unk18 = (load.unk18 & ~EXTENDED_SLOT(7)) | EXTENDED_SLOT(2);
+    load.flags = load.flags & ~LAYER_MASK;      /* LAYER_BG0 */
+    load.placement = (load.placement & ~EXTENDED_SLOT(7)) | EXTENDED_SLOT(2);
     load.file = file;
-    load.layer = load.layer | EXTENDED_PALETTE;
+    load.flags = load.flags | EXTENDED_PALETTE;
     GraphicsLoad_Run(&load);
     Task_Invoke(file);
 }
 
 /* And this one is behind everything. */
 void Ov020_LoadAnswerBg3(int answers) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     void *file;
 
     if (answers == 3) {
@@ -602,10 +588,10 @@ void Ov020_LoadAnswerBg3(int answers) {
         file = File_Load(gOv020_BgFiles[BACKGROUND_FOUR_ANSWERS_BACK], 4, 0);
     }
     GraphicsLoad_Init(&load);
-    load.layer = (load.layer & ~LAYER_MASK) | LAYER_BG3;
-    load.unk18 = load.unk18 & ~EXTENDED_SLOT(7);
+    load.flags = (load.flags & ~LAYER_MASK) | LAYER_BG3;
+    load.placement = load.placement & ~EXTENDED_SLOT(7);
     load.file = file;
-    load.layer = load.layer & ~EXTENDED_PALETTE;
+    load.flags = load.flags & ~EXTENDED_PALETTE;
     load.tileOffset = 0;
     load.paletteOffset = 13 * 0x20;
     GraphicsLoad_Run(&load);

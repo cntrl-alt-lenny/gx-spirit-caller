@@ -1,13 +1,15 @@
-extern char gRootHeapList[];
-extern char *FindContainHeap(char *node, void *key);
+#include "../game/library_objects.h"
 
-char *FindListContainHeap(void *key) {
-    char *root = gRootHeapList;
-    char *r;
+extern FndList gRootHeapList;
+extern FndHeapHead *FindContainHeap(FndList *node, void *key);
+
+FndList *FindListContainHeap(void *key) {
+    FndList *root = &gRootHeapList;
+    FndHeapHead *r;
 
     r = FindContainHeap(root, key);
     if (r != 0) {
-        root = r + 0xc;
+        root = (FndList *)((char *)r + 0xc);
     }
     return root;
 }

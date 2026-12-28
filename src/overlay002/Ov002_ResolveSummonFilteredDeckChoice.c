@@ -4,7 +4,7 @@ extern int Ov002_CountFreeMonsterZones(int arg0);
 extern int Ov002_CanSpecialSummon(int a);
 extern void Ov002_QueueDeckShuffle(int player);
 extern void Ov002_RequestShowOtherDeck(int player);
-extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
 int Ov002_ResolveSummonFilteredDeckChoice(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     int filter;
@@ -37,7 +37,7 @@ int Ov002_ResolveSummonFilteredDeckChoice(Ov002Effect *effect, Ov002Effect *unus
         return 0x7e;
     case 0x7e:
         chosen = Ov002_GetChosenListCard();
-        func_ov002_0227adb8(effect->player, chosen, 1, effect->id << 16);
+        Ov002_StartSpecialSummonAskPosition(effect->player, chosen, 1, effect->id << 16);
         return 0x64;
     case 0x6e:
         Ov002_RequestShowOtherDeck(1 - effect->player);

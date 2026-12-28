@@ -18,7 +18,7 @@ void Ov004_DrawFriend(int index) {
     ListRow *row;
     u32 kind = gOv004_Scene.list[slot].kind;
     char path[32];
-    BackgroundLoad portrait;
+    GraphicsLoadRequest portrait;
     Sprite sprite;
 
     row = &gOv004_Scene.list[slot];

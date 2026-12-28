@@ -8,7 +8,7 @@ void Ov000_InitScripts(void) {
     Fill32(0, &gOv000_Script, sizeof(Script));
     Ov000_LoadScriptTexts(gSave.language);
     Ov000_InitPortraits();
-    CardData_SetWork(gOv000_CardDataWork);
-    PackText_SetWork(gOv000_PackNamesWork);
+    CardData_SetWork(&gOv000_CardDataWork);
+    PackText_SetWork(&gOv000_PackNamesWork);
     data_ov000_021c8b60.state.isDone = 1;
 }

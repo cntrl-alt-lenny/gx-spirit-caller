@@ -20,7 +20,7 @@ int Ov002_ResolveDDTrapHole(Ov002Effect *effect) {
         if (DUEL.players[player & 1].slots[slot].card.id == 0) {
             continue;
         }
-        if (func_ov002_021c1fa4(effect, player, slot, 1) != 0) {
+        if (Ov002_CanEffectDestroySlot(effect, player, slot, 1) != 0) {
             mask |= 1 << (slot + (player << 4));
         }
     }

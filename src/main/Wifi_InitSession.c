@@ -10,8 +10,7 @@ extern void Wifi_SetSession(WifiSession *session);
 extern void *Wifi_AllocateSessionMemory(int a, int b, int c);
 extern void Wifi_FreeSessionMemory(int kind, void *block);
 extern int Wifi_AllocateFriendList(WifiSession *session, int count);
-extern int Wifi_InitSavedSettings(void *(*alloc)(int size, int align), void (*free)(void *block),
-        int unused2);
+#include "game/wifi_settings.h"
 extern void Dwc_SetMemoryCallbacks(int alloc, int free);
 
 /* Makes the session, unless one is given, and reads the saved Wi-Fi settings. Returns below 0 when

@@ -1,10 +1,10 @@
 #include "game/ov002_dialog.h"
 
-typedef struct { int x, y; } Pair;
+typedef struct { int x, y; } Point;
 extern int Ov002_GetCardListCount(void);
 
-void Ov002_GetDialogChoicePosition(Pair *out, Ov002Dialog *dialog, int index) {
-    Pair point;
+void Ov002_GetDialogChoicePosition(Point *out, Ov002Dialog *dialog, int index) {
+    Point point;
 
     switch (dialog->mode) {
     case PROMPT_TYPE:

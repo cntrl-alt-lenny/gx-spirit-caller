@@ -7,7 +7,7 @@ struct Rng {
 };
 extern struct Rng gRandom;
 extern signed char gDuelistParams[];
-extern int SysWork_GetDuelistThunk(void *p);
+extern int SysWork_GetDuelistThunk(void);
 extern unsigned int StoryEvent_GetTrigger(StoryRequest *event);
 extern int Duelist_GetPerson(int duelist);
 extern unsigned int Duelist_GetArea(int duelist);
@@ -33,7 +33,10 @@ extern int Duelist_GetCardGiftChance(int duelist);
     (unsigned int)(((u64)(unsigned int)(gRandom.state >> 32) * 101) >> 32))
 
 int StoryEvent_CheckDuelist(StoryRequest *event) {
-    int duelist = SysWork_GetDuelistThunk(GetSystemWork());
+    int duelist;
+
+    GetSystemWork();
+    duelist = SysWork_GetDuelistThunk();
     unsigned int trigger = StoryEvent_GetTrigger(event);
     unsigned int roll;
     int chapter;

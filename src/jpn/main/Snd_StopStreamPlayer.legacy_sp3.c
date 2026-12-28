@@ -1,5 +1,5 @@
 #include <nitro/os_sync.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 extern void *data_021a5760; /* when not NULL it has a mutex of its own at +0x4c8 */
 extern void NNS_SndStrmStop(SndStrm *strm);

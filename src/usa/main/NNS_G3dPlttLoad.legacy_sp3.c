@@ -1,6 +1,6 @@
 #include <nitro/gx_load.h>
 
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 void NNS_G3dPlttLoad(G3dTex *tex, int beginAndEnd) {
     if (beginAndEnd != 0) {

@@ -12,7 +12,7 @@ void *Sound_LoadArchiveFile(int fileId, int type, int flags) {
     int direction, priority;
 
     if (gSoundLoadState.isDirect != 0) {
-        return (void *)NNS_SndArcGetFileAddress(fileId);
+        return NNS_SndArcGetFileAddress(fileId);
     }
 
     if (flags & SOUND_LOAD_PRIORITY) {
@@ -56,7 +56,7 @@ void *Sound_LoadArchiveFile(int fileId, int type, int flags) {
                 return 0;
             }
             block->state = SOUND_BLOCK_READY;
-            NNS_SndArcSetFileAddress(fileId, (unsigned int)SOUND_BLOCK_DATA(block));
+            NNS_SndArcSetFileAddress(fileId, SOUND_BLOCK_DATA(block));
         }
         NNS_FndAppendListObject(gSoundArchiveBlocks, block);
     }

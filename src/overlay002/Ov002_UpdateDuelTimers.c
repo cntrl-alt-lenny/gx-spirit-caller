@@ -1,3 +1,5 @@
+struct Ov002BoardMarkers;
+struct Ov002Dialog;
 #include "game/ov002_turn.h"
 #include "game/ov002_view.h"
 
@@ -13,13 +15,13 @@ typedef struct {
 } TimerSettings;
 
 extern TimerSettings gSharedState;
-extern int gOv002_Dialog[];
-extern char gOv002_BoardView[];
-extern int Ov002_IsDialogBlocking(int *dialog);
-extern void Ov002_RequestDialogClose(void *dialog);
-extern int func_ov002_021ca6f8(int player);
+extern struct Ov002Dialog gOv002_Dialog;
+extern Ov002BoardView gOv002_BoardView;
+extern int Ov002_IsDialogBlocking(struct Ov002Dialog *dialog);
+extern void Ov002_RequestDialogClose(struct Ov002Dialog *dialog);
+extern int Ov002_IsWaitingForPlayer(int player);
 extern void Ov002_ClearSelectionAction(void);
-extern void Ov002_ClearSelectableMasks(void *board);
+extern void Ov002_ClearSelectableMasks(struct Ov002BoardMarkers *board);
 extern void Ov002_EndDuelWithPlayerLoss(int loser);
 struct SoundEntry;
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
@@ -30,7 +32,7 @@ static inline long isStatusNegative(void) {
 }
 
 /* Runs the turn clock, which is set at the start of the duel and of each turn, and the one for the
- * whole duel. The turn clock stands still at times (func_ov002_021ca6f8). When it ends, the local
+ * whole duel. The turn clock stands still at times (Ov002_IsWaitingForPlayer). When it ends, the local
  * player loses, or only the dialogue closes if the status value is negative. */
 void Ov002_UpdateDuelTimers(void) {
     int elapsed = gSharedState.extraFrames + 1;
@@ -39,11 +41,11 @@ void Ov002_UpdateDuelTimers(void) {
         return;
     }
     if (isStatusNegative() != 0) {
-        if (Ov002_IsDialogBlocking(gOv002_Dialog) != 0) {
+        if (Ov002_IsDialogBlocking(&gOv002_Dialog) != 0) {
             if (gOv002_DuelScene.clock > 0) {
                 gOv002_DuelScene.clock -= elapsed;
                 if (gOv002_DuelScene.clock <= 0) {
-                    Ov002_RequestDialogClose(gOv002_Dialog);
+                    Ov002_RequestDialogClose(&gOv002_Dialog);
                     gOv002_DuelScene.inputDelay = gOv002_DuelScene.inputDelay < 1 ? 1 :
                             gOv002_DuelScene.inputDelay;
                     gOv002_DuelScene.clock = 0;
@@ -52,16 +54,16 @@ void Ov002_UpdateDuelTimers(void) {
         }
         return;
     }
-    if (func_ov002_021ca6f8(DUEL_INFO.localPlayer) != 0 && gOv002_DuelScene.clock > 0) {
+    if (Ov002_IsWaitingForPlayer(DUEL_INFO.localPlayer) != 0 && gOv002_DuelScene.clock > 0) {
         gOv002_DuelScene.clock -= elapsed;
         if (gOv002_DuelScene.clock <= 0) {
             if (DUEL.selectionKind != 0) {
                 Ov002_ClearSelectionAction();
             }
-            if (Ov002_IsDialogBlocking(gOv002_Dialog) != 0) {
-                Ov002_RequestDialogClose(gOv002_Dialog);
+            if (Ov002_IsDialogBlocking(&gOv002_Dialog) != 0) {
+                Ov002_RequestDialogClose(&gOv002_Dialog);
             }
-            Ov002_ClearSelectableMasks(gOv002_BoardView);
+            Ov002_ClearSelectableMasks(&gOv002_BoardView.markers);
             gOv002_DuelScene.inputDelay = gOv002_DuelScene.inputDelay < 1 ? 1 :
                     gOv002_DuelScene.inputDelay;
             Ov002_EndDuelWithPlayerLoss(DUEL_INFO.localPlayer);

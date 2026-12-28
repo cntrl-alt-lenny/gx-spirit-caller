@@ -12,14 +12,13 @@ extern int Ov002_AiIsPriorityCard(int id, int excludeConditional);
 /* The unsigned division helper returns the remainder in the high word. */
 extern unsigned long long _u32_div_f(u32, u32);
 extern u32 Ov002_Random(u32 upperBound);
-extern int Ov002_AiPickSlotByScore(int player, u32 mask, Ov002AiScore scoreSlot);
+extern int Ov002_AiPickSlotByScore(int player, unsigned int mask, Ov002AiScore scoreSlot);
 extern int Ov002_AiPickHandCardByScore(int player, Ov002AiFilter filter, Ov002AiScore score);
-extern int Ov002_AiPickHandCardByStats(int player, Ov002AiFilter filter, int attackOrder,
-        int defenceOrder);
+extern int Ov002_AiPickHandCardByStats(int player, Ov002AiFilter filter, int attackOrder, int defenceOrder);
 extern int Ov002_AiPickRandomSlot(int player, u32 mask);
-extern int func_ov002_0228ccb0(int player, u32 mask, int excludeConditional);
+extern int Ov002_AiPickPriorityOrStrongSlot(int player, u32 mask, int excludeConditional);
 extern int Ov002_AiPickWeakNonPrioritySlot(int player, u32 mask);
-extern int func_ov002_0228cf9c(int player, u32 mask, int limitTo1400);
+extern int Ov002_AiPickExpendableSlot(int player, u32 mask, int limitTo1400);
 extern int Ov002_AiPickDiscard(int player, Ov002AiFilter filter, int flag, int excludeFallback);
 extern int Ov002_AiScoreCreatureSwapTarget(int player, int slotIndex);
 extern int Ov002_AiScorePatricianTarget(int player, int slotIndex);
@@ -44,12 +43,12 @@ void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter) {
     switch (policy) {
     case 1:
         opponent = 1 - player;
-        slotOrIndex = func_ov002_0228ccb0(opponent, mask, 0);
+        slotOrIndex = Ov002_AiPickPriorityOrStrongSlot(opponent, mask, 0);
         if (slotOrIndex >= 0) {
             Ov002_RecordSelectedAction(opponent, slotOrIndex, 0, AI_TARGET_ACTION);
             return;
         }
-        slotOrIndex = func_ov002_0228cf9c(player, mask, 0);
+        slotOrIndex = Ov002_AiPickExpendableSlot(player, mask, 0);
         if (slotOrIndex >= 0) {
             Ov002_RecordSelectedAction(player, slotOrIndex, 0, AI_TARGET_ACTION);
             return;
@@ -82,7 +81,7 @@ void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter) {
     case DARK_COFFIN:
     case PINEAPPLE_BLAST:
         opponent = 1 - player;
-        slotOrIndex = func_ov002_0228ccb0(opponent, mask, 1);
+        slotOrIndex = Ov002_AiPickPriorityOrStrongSlot(opponent, mask, 1);
         if (slotOrIndex >= 0) {
             Ov002_RecordSelectedAction(opponent, slotOrIndex, 0, AI_TARGET_ACTION);
             return;
@@ -107,7 +106,7 @@ void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter) {
         break;
     case ECTOPLASMER:
         opponent = 1 - player;
-        slotOrIndex = func_ov002_0228ccb0(opponent, mask, 0);
+        slotOrIndex = Ov002_AiPickPriorityOrStrongSlot(opponent, mask, 0);
         if (slotOrIndex >= 0) {
             Ov002_RecordSelectedAction(opponent, slotOrIndex, 0, AI_TARGET_ACTION);
             return;
@@ -122,7 +121,7 @@ void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter) {
     case SPATIAL_COLLAPSE:
     case LIGHT_OF_JUDGMENT:
         opponent = 1 - player;
-        slotOrIndex = func_ov002_0228ccb0(opponent, mask, 0);
+        slotOrIndex = Ov002_AiPickPriorityOrStrongSlot(opponent, mask, 0);
         if (slotOrIndex >= 0) {
             Ov002_RecordSelectedAction(opponent, slotOrIndex, 0, AI_TARGET_ACTION);
             return;

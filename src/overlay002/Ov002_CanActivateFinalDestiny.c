@@ -1,3 +1,5 @@
+#include "game/ov002_effect.h"
+
 /* Ov002_CanActivateFinalDestiny: C-39 — 5-arg call. helper(bit0@2, 5, b6_14@4,
  * 0, 0) where the last arg is passed on the stack. Return result != 0.
  *
@@ -14,18 +16,9 @@
 
 typedef unsigned short u16;
 
-struct S02201810 {
-    u16 _0;
-    u16 bit0 : 1;
-    u16 f2rest : 15;
-    u16 f4lo6 : 6;
-    u16 b6_14 : 9;
-    u16 f4b15 : 1;
-};
-
 extern int Ov002_HasDiscardCostCards(int player, int count, int excludedCopy, int monstersOnly,
         int spellsOnly);
 
-int Ov002_CanActivateFinalDestiny(struct S02201810 *self) {
-    return Ov002_HasDiscardCostCards(self->bit0, 5, self->b6_14, 0, 0) != 0;
+int Ov002_CanActivateFinalDestiny(Ov002Effect *self) {
+    return Ov002_HasDiscardCostCards(self->player, 5, self->copy, 0, 0) != 0;
 }

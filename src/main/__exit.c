@@ -19,7 +19,8 @@ extern OSMutex gRuntimeExitMutex;   /* of the exit functions */
  * says that another thread has the mutex, for success. */
 extern int gRuntimeLockOwners;          /* the id of the thread recorded here last */
 extern int gCriticalRegionNestCounts;   /* how deep the calls of that thread are nested */
-extern int Runtime_FlushStream(void *stream);
+struct StandardFile;
+extern int Runtime_FlushStream(struct StandardFile *stream);
 extern void Runtime_ExitProcess(void *status);
 
 void __exit(int status) {

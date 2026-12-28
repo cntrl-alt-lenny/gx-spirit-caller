@@ -42,6 +42,7 @@ typedef struct {
 
 extern Allocator *gSoclConfig;
 /* The definition takes the socket as an int; with a cast to int here the bytes differ. */
+/* This caller keeps the socket pointer live across the wait. Passing an int changes the loop. */
 extern int SOCL_SocketIsInvalid(Socket *socket);
 extern void func_02094688(const void *src, void *dst, u32 size);
 

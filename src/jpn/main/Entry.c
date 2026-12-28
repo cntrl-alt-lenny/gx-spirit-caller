@@ -102,7 +102,7 @@ cache_inv:
     add  r1, r1, #0x3c
     ldr  r0, =OS_IrqHandler
     str  r0, [r1, #0x0]
-    bl   func_020b40c8
+    bl   Runtime_EntryStub
     bl   func_02000b64
     bl   __call_static_initializers
     ldr  r1, =main

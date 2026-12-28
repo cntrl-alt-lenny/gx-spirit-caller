@@ -1,11 +1,11 @@
-unsigned int FSi_GetPackedName(const unsigned char *s, int n) {
+unsigned int FSi_GetPackedName(const char *s, int n) {
     unsigned int result = 0;
     if (n <= 3) {
         int i = 0;
         if (n > 0) {
             int shift = 0;
             do {
-                unsigned int c = s[i];
+                unsigned int c = (unsigned char)s[i];
                 unsigned int t;
                 if (c == 0) {
                     break;

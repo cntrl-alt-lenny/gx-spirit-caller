@@ -11,20 +11,14 @@
 
 extern int Div(int num, int denom);
 
-typedef struct {
-    int current;
-    int target;
-    unsigned short step_incr;
-    unsigned short frames_left;
-    int _reserved;
-} anim_linear_t;
+#include "game/sound_ramp.h"
 
-int Sound_StartLinearRamp(anim_linear_t *obj, int target, unsigned short frames) {
+int Sound_StartLinearRamp(SoundRamp *obj, int target, int frames) {
     int target_q24_8 = target << 8;
     int delta, step;
 
     obj->target = target_q24_8;
-    obj->frames_left = frames;
+    obj->frames = frames;
     if (frames == 0) {
         obj->current = target_q24_8;
         return 0;
@@ -36,6 +30,6 @@ int Sound_StartLinearRamp(anim_linear_t *obj, int target, unsigned short frames)
         step = 1;
         if (delta < 0) step -= 2;
     }
-    obj->step_incr = step;
+    obj->step = step;
     return 1;
 }

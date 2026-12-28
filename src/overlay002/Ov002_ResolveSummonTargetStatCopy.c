@@ -1,8 +1,8 @@
+#include "game/ov002_duel.h"
 #include "game/ov002_core.h"
 #include "game/ov002_effect.h"
 
 struct State { char pad[0x5a8]; int state; int count; };
-struct Command { unsigned id:13; unsigned side:1; unsigned rest:18; };
 extern struct State gOv002_Chain;
 extern u8 gOv002_Duel_SlotActive[];
 extern unsigned int Card_GetType(int id);
@@ -19,7 +19,7 @@ extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect
         unsigned short value);
 extern u16 Ov002_GetTargetSlot(Ov002Effect *effect, int index);
 extern int Ov002_IsTargetStillThere(Ov002Effect *self, int idx, int *out);
-extern void func_ov002_0227adb8(int player, void *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, struct Ov002CardWord *card, int faceUp, int sourceAndFlags);
 int Ov002_ResolveSummonTargetStatCopy(Ov002Effect *self) {
     int pair, side, slot;
 
@@ -37,11 +37,11 @@ int Ov002_ResolveSummonTargetStatCopy(Ov002Effect *self) {
             if (*(u16 *)(gOv002_Duel_SlotActive + (side & 1)*0x868 + slot*20) != 0) {
                 if (!Ov002_IsSlotUnaffectedByEffect(self,side,slot)) {
                     if (Ov002_IsSummonTypeAndAttributeAllowed(self->player,Ov002_GetSlotCardId(side,slot))) {
-                        struct Command cmd = {0};
+                        Ov002CardWord cmd = {0};
                         cmd.id = 0x1602;
-                        cmd.side = self->player;
+                        cmd.player = self->player;
                         gOv002_Chain.count = Ov002_FindFreeMonsterZone(self->player);
-                        func_ov002_0227adb8(self->player,&cmd,1,(self->id << 16) | 1);
+                        Ov002_StartSpecialSummonAskPosition(self->player,&cmd,1,(self->id << 16) | 1);
                         return 0x7f;
                     }
                 }

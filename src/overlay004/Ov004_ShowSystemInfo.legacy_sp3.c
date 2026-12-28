@@ -11,7 +11,8 @@ extern const u16 gOv004_WifiIdFormat[];     /* L"%04d-%04d-%04d-%04d" */
 extern const u16 gOv004_NoWifiId[];     /* L"-------------------" */
 
 extern void OS_GetMacAddress(u8 *dst);
-extern void DWCi_BM_GetWiFiInfo(ConsoleIdentity *rec);
+struct DwcConsoleId;
+extern void DWCi_BM_GetWiFiInfo(struct DwcConsoleId *rec);
 /* Shows the console's MAC address and Wi-Fi identity on the lower screen. */
 void Ov004_ShowSystemInfo(void) {
     u8 mac[MAC_LENGTH];
@@ -29,7 +30,7 @@ void Ov004_ShowSystemInfo(void) {
                         gOv004_MacAddressArea.width, gOv004_MacAddressArea.height, UI_TEXT_COLOR,
                         UI_TEXT_CENTRED, text);
     DWCi_BM_GetWiFiInfo(&identity);
-    id = identity.id;
+    id = identity.userId;
     if (id != 0) {
         groups[3] = id % 10 * 1000;
         id /= 10;

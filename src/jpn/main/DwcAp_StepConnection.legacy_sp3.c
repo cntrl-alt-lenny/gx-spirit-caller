@@ -3,6 +3,7 @@
 extern unsigned int DwcAp_GetState(void);
 extern int DwcAp_StartWireless(void);
 extern int DwcAp_StepSearch(void);
+/* A byte parameter changes the narrowing instructions here. */
 extern void DwcAp_SetState(int level);
 extern int DwcAp_StepAssociation(void);
 extern int DwcAp_StepRadioCleanup(void);

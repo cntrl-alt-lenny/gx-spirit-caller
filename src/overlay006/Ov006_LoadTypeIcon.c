@@ -4,7 +4,7 @@ extern const char gOv006_PathTypeIcon[];        /* /duel2d/type16_%s */
 
 /* For one of the rows; type 0 clears it. */
 int Ov006_LoadTypeIcon(ListPage *page, int type, int row) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     char path[32];
 
     if (type != 0) {

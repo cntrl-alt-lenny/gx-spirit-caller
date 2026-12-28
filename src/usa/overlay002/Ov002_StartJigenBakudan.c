@@ -1,21 +1,12 @@
-/* Ov002_StartJigenBakudan: if (tag6 == 2) helper(bit0, fld5); return 1. */
+#include "../game/ov002_effect.h"
 
-struct F021f57f0_F2 {
-    unsigned short bit0 : 1;
-    unsigned short fld5 : 5;
-    unsigned short tag6 : 6;
-    unsigned short rest : 4;
-};
-struct F021f57f0_Self {
-    unsigned short pad0;
-    struct F021f57f0_F2 f2;
-};
+/* Ov002_StartJigenBakudan: if (tag6 == 2) helper(bit0, fld5); return 1. */
 
 extern void Ov002_TributeOwnSlot(int bit, int fld);
 
-int Ov002_StartJigenBakudan(struct F021f57f0_Self *self) {
-    if (self->f2.tag6 == 2) {
-        Ov002_TributeOwnSlot(self->f2.bit0, self->f2.fld5);
+int Ov002_StartJigenBakudan(Ov002Effect *self) {
+    if (self->event == 2) {
+        Ov002_TributeOwnSlot(self->player, self->slot);
     }
     return 1;
 }

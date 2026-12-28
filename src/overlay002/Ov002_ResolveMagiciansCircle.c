@@ -1,8 +1,8 @@
+struct Ov002CardWord;
 #include "game/ov002_duel.h"
 
 struct Self { u16 id; u16 pad[3]; u16 slots[2]; };
 struct Context { char pad[0x5a8]; int state; int index; };
-struct Record;
 extern struct Context gOv002_Chain;
 
 extern void *Ov002_GetCardWordByCopy(int copy);
@@ -14,8 +14,7 @@ extern void Ov002_EndEventGroup(void);
 extern int Ov002_ListCards(int player, int card, int filter);
 extern void Ov002_RequestShowOtherDeck(int player);
 extern void Ov002_RequestCardListChoice(int player, int effectId, int value);
-extern void Ov002_StartSpecialSummon(int player, struct Record *card, int faceUp, int position,
-        unsigned int sourceAndFlags);
+extern void Ov002_StartSpecialSummon(int player, struct Ov002CardWord *card, int faceUp, int position, unsigned int sourceAndFlags);
 int Ov002_ResolveMagiciansCircle(struct Self *self) {
  int side = gOv002_Duel.turnPlayer ^ gOv002_Chain.index;
  switch (gOv002_Chain.state) {
@@ -43,7 +42,7 @@ int Ov002_ResolveMagiciansCircle(struct Self *self) {
   return 0x77;
  case 0x77:
   if (self->slots[side] != 0) {
-   struct Record *record = Ov002_GetCardWordByCopy(self->slots[side]);
+   struct Ov002CardWord *record = Ov002_GetCardWordByCopy(self->slots[side]);
    Ov002_StartSpecialSummon(side, record, 1, 0, (unsigned int)self->id << 16);
   }
   if (++gOv002_Chain.index < 2) return 0x77;

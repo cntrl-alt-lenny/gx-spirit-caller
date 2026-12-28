@@ -7,7 +7,7 @@ enum { TEXT_NO_OPTION = 0x1ac };            /* what Ov002_GetEffectOptionMessage
 #define HAND_COUNT(p) (DUEL.players[(p) & 1].handCount)
 #define DECK_COUNT(p) (DUEL.players[(p) & 1].deckCount)
 
-extern int Ov002_IsTriggerEventMissing(Ov002Effect *effect);
+extern int Ov002_IsTriggerEventMissing(Ov002Effect *self);
 extern int Ov002_CountFaceUpMonstersWhere(int player, int (*test)(int cardId));
 extern int Card_IsElementalOrDestinyHero(int id);
 extern int Ov002_CountMonsters(int player);

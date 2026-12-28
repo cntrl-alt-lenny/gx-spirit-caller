@@ -60,7 +60,7 @@ int Gpi_HandlePeerAuth(GpConnection **connection, GpPeer *peer) {
                 REFUSE
             }
             sprintf(text, gGpiPeerAuthHashFormat, c->password, c->profileId, profileId);
-            Gs_FormatDigestHex(text, func_020aaddc(text), digest);
+            Gs_FormatDigestHex(text, Runtime_GetStringLength(text), digest);
             if (strcmp((u8 *)signature, (u8 *)digest) != 0) {
                 Gpi_AppendString(connection, &peer->outputBuffer, gGpiPeerAnackTag);
                 Gpi_AppendString(connection, &peer->outputBuffer, gGpiPeerFinalTag);

@@ -1,6 +1,6 @@
 #include "game/ov002_effect_steps.h"
 
-extern void Ov002_SendSlotsWithoutSourceId(unsigned short *p, int arg1);
+extern void Ov002_SendSlotsWithoutSourceId(Ov002Effect *effect, int arg1);
 extern void Ov002_SendHandCardAsCost(int player, int handIndex);
 
 /* Cost: sends the player's other cards on the field, then the hand one card per call, to the
@@ -11,7 +11,7 @@ int Ov002_StartReversalQuiz(Ov002Effect *effect) {
         case 0: {
             int shift = effect->player << 4;
             Ov002_SendSlotsWithoutSourceId(
-                    &effect->id, (1 << (shift + effect->slot)) ^ (0xffff << shift));
+                    effect, (1 << (shift + effect->slot)) ^ (0xffff << shift));
             EFFECTS.startState++;
             return 0;
         }

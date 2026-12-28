@@ -1,3 +1,4 @@
+#include "../game/card_data.h"
 #include <runtime/string.h>
 
 #include "game/deck_cards.h"
@@ -14,7 +15,8 @@ extern StarterSave gSave;
 extern DeckCards data_02105988;
 extern char gDefaultDeckPath[];
 extern char gSave_DeckName[];
-extern int CardData_SetWork(void *files);
+struct CardFiles;
+extern int CardData_SetWork(struct CardFiles *files);
 extern void CardData_Load(int language);
 extern void GameText_Load(int unused0);
 extern int Deck_Load(DeckCards *deck, const char *path);
@@ -24,11 +26,11 @@ extern void GameText_Free(void);
 extern void CardData_Free(void);
 
 void Save_SetStarterDeck(void) {
-    int gameText[15];
+    CardFiles gameText;
     unsigned int i;
     DeckCards *deck;
 
-    CardData_SetWork(gameText);
+    CardData_SetWork(&gameText);
     CardData_Load(gSave.language);
     GameText_Load(gSave.language);
     Deck_Load(&data_02105988, gDefaultDeckPath);

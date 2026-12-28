@@ -2,8 +2,8 @@
 
 extern Ov002BoardCard *Ov002_FetchBoardCardEntry(Ov002BoardEntries *board, int player, int area,
         int index);
-struct Ov002BoardView;
-extern void Ov002_SetBoardCursor(struct Ov002BoardView *board, int player, int area, int index);
+struct Ov002BoardMarkers;
+extern void Ov002_SetBoardCursor(struct Ov002BoardMarkers *board, int player, int area, int index);
 struct SoundEntry;
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 

@@ -6,7 +6,8 @@ extern char gDwcAuthWorkFreeName[];        /* and free */
 extern int DwcAuth_ParseReply(void);
 extern int DwcAuth_SaveWiFiId(DwcWifiInfo *info, void *work);
 extern int DWCi_AUTH_MakeWiFiID(void *work);
-extern int DwcAuth_MakeRandomWiFiInfo(DwcWifiInfo *info);
+struct DwcConsoleId;
+extern int DwcAuth_MakeRandomWiFiInfo(struct DwcConsoleId *info);
 
 #define ALIGN32(p) ((void *)(((unsigned int)(p) + 0x1f) & ~0x1f))
 

@@ -10,7 +10,7 @@ typedef struct {
 } InputState;
 extern StateA gOv002_DuelScene;
 extern InputState gKeys;
-extern int Ov002_IsDialogBlocking(int *dialog);
+extern int Ov002_IsDialogBlocking(Ov002Dialog *dialog);
 extern int Ov002_HitTestDialog(Ov002Dialog *dialog, int currentPoint);
 extern unsigned int Touch_IsReleased(void);
 extern unsigned int Touch_IsHeld(void);
@@ -20,7 +20,7 @@ static inline int state_active(void) {
 }
 
 int Ov002_DoesDialogCaptureInput(Ov002Dialog *dialog) {
-    if (!Ov002_IsDialogBlocking((int *)dialog)) {
+    if (!Ov002_IsDialogBlocking(dialog)) {
         return 0;
     }
     switch (state_active()) {

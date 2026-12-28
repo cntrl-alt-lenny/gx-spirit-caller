@@ -6,7 +6,8 @@ extern unsigned int Ov002_FindCard(unsigned int copy);
 extern int Ov002_CountFreeMonsterZones(int a);
 extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 extern int Ov002_CanSpecialSummon(int a);
-extern void func_ov002_0227adb8(int player, void *card, int faceUp, int sourceAndFlags);
+/* The byte offset into the grave keeps the original address calculation. */
+extern void Ov002_StartSpecialSummonAskPosition(int player, void *card, int faceUp, int sourceAndFlags);
 
 typedef struct {
     u16 f0;
@@ -30,7 +31,7 @@ int Ov002_ResolveReviveStoredCopy(Card *c) {
         u16 hi = v >> 16;
         if (b1 == 0xe) {
             if (Ov002_CanSpecialSummonFromGrave(c->bit0, b0, hi) != 0) {
-                func_ov002_0227adb8(c->bit0, (b0 & 1) * 0x868 + gOv002_Duel + 0x418 + (hi << 2), 1, 0);
+                Ov002_StartSpecialSummonAskPosition(c->bit0, (b0 & 1) * 0x868 + gOv002_Duel + 0x418 + (hi << 2), 1, 0);
             }
         }
     }

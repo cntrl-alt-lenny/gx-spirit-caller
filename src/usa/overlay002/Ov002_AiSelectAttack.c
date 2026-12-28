@@ -8,7 +8,7 @@ extern int Ov002_CountMonsters(int player);
 extern int Ov002_CountMonstersByPosition(unsigned int side, unsigned int id);
 extern int Ov002_HasAttackOption(int player, int slot, int mode);
 extern int Ov002_HasPiercingDamage(int player, int slot);
-extern int func_ov002_0227dbf4(int cardId);
+extern int Ov002_AiIsMultipleAttackMonster(int cardId);
 extern int Ov002_AiIsRiskyBattleTarget(int id);
 extern int Ov002_AiPredictRemovalByEffect(int player, int source, int target);
 extern int Ov002_AiEvaluateAttackTargets(int player, int attacker, int checkCost,
@@ -56,7 +56,7 @@ int Ov002_AiSelectAttack(int player, int mode) {
             faceUp &= ~((flags >> 6) & 1);
             if (faceUp & ~(((flags >> 1) | (flags >> 2)) & 1)) {
                 id = Ov002_GetSlotCardId(player, i);
-                if (func_ov002_0227dbf4(id)) {
+                if (Ov002_AiIsMultipleAttackMonster(id)) {
                     switch (id) {
                     case ULTIMATE_TYRANNO:
                         if (SLOT(player, i).counter) {

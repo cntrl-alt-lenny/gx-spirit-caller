@@ -1,5 +1,6 @@
-void MATHi_CRC32UpdateRev(unsigned int *table, unsigned int *crcPtr, unsigned char *data,
+void MATHi_CRC32UpdateRev(unsigned int *table, unsigned int *crcPtr, const void *buffer,
     unsigned int len) {
+    const unsigned char *data = buffer;
     unsigned int crc = *crcPtr;
     unsigned int i;
 

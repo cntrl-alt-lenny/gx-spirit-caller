@@ -1,6 +1,6 @@
 #include <nitro/os_irq.h>
 #include <nitro/wcm.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 /* The MAC address of the access point we are connected to. NULL without a connection, or while the
  * library is being reset. */

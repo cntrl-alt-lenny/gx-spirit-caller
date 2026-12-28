@@ -1,13 +1,7 @@
-typedef struct Entry {
-    int f0;
-    unsigned int unused : 7;
-    unsigned int state : 3;
-    unsigned int rest : 22;
-    char pad[0x44];
-} Entry;
-extern Entry gStandardInput[];
-extern int Runtime_FlushStream(Entry *p);
-static inline Entry *next_entry(int *i) {
+#include "game/standard_file.h"
+extern StandardFile gStandardInput[];
+extern int Runtime_FlushStream(StandardFile *p);
+static inline StandardFile *next_entry(int *i) {
     if (*i < 3) {
         return &gStandardInput[(*i)++];
     } else {
@@ -15,11 +9,11 @@ static inline Entry *next_entry(int *i) {
     }
 }
 int Runtime_FlushAllStreams(void) {
-    Entry *p = gStandardInput;
+    StandardFile *p = gStandardInput;
     int result = 0;
     int i = 1;
     do {
-        if (p->state != 0) {
+        if (p->kind != 0) {
             if (Runtime_FlushStream(p) != 0)
                 result = -1;
         }

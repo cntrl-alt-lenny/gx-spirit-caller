@@ -1,3 +1,4 @@
+#include "game/background_load.h"
 #include "game/ov002_banner.h"
 #include <nitro/g2.h>
 #include <nitro/gx.h>
@@ -6,29 +7,15 @@
 
 typedef unsigned int u32;
 typedef unsigned short u16;
-/* BackgroundLoad of game/scene2d.h with plain words for the bitfields, which the bytes need. */
-typedef struct {
-    void *file;
-    char *spriteData;
-    int map, tileOffset;
-    short paletteOffset;
-    u16 spriteCount;
-    u16 flags, unk16;               /* flags bits 0 to 3: layer */
-    u32 placement;
-    u32 width:8, height:8;
-    char pad[8];
-} Request;
 struct Mtx22 { int _[4]; };
-extern int GraphicsLoad_Init(Request *load);
-extern int GraphicsLoad_Run(Request *load);
-extern void *File_Load(void *path, int alignment, int group);
+extern void *File_Load(const char *path, int alignment, int group);
 extern void Task_Invoke(void *block);
 extern void MTX_SetScale22_(int *matrix, int a, int b);
 extern int Vram_ResetObjBanks(void);
 extern int Vram_ResetBgBanks(void);
 extern void G2x_SetBGyAffine_(u32, const struct Mtx22 *, int, int, int, int);
-extern void Ov002_StartDuelBannerMode(int *banner, unsigned int mode, int index);
-extern signed char gOv002_RoundBannerMode2Bg2Path[], gOv002_RoundBannerMode2Bg3Path[], gOv002_MatchRoundBannerPath[],
+extern void Ov002_StartDuelBannerMode(Ov002Banner *banner, unsigned int mode, int index);
+extern char gOv002_RoundBannerMode2Bg2Path[], gOv002_RoundBannerMode2Bg3Path[], gOv002_MatchRoundBannerPath[],
         gOv002_RoundNumberBannerFormat[];
 extern char gOv002_MainBg2Transform[], gOv002_MainBg3Transform[];
 /* The members of gSharedState that are read here. */
@@ -42,8 +29,8 @@ static inline int IsMatchDuel(int duelType) {
 /* Shows the banner before a duel of a match, with its number unless duelType is 2. Other duels
  * start the opening banner instead. */
 void Ov002_StartRoundBanner(Ov002Banner *banner) {
-    signed char path[32];
-    Request load;
+    char path[32];
+    GraphicsLoadRequest load;
 
     struct Mtx22 matrix;
     void *bg2File, *bg3File;
@@ -55,7 +42,7 @@ void Ov002_StartRoundBanner(Ov002Banner *banner) {
         OS_SPrintf(path, gOv002_RoundNumberBannerFormat, gSharedState.gameNumber + 1);
         bg3File = File_Load(path, 4, 0);
     } else {
-        Ov002_StartDuelBannerMode(&banner->mode, BANNER_OPENING, 0);
+        Ov002_StartDuelBannerMode(banner, BANNER_OPENING, 0);
         return;
     }
     Vram_ResetBgBanks();

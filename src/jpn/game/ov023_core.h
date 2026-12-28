@@ -5,6 +5,7 @@
 #ifndef GAME_OV023_CORE_H_
 #define GAME_OV023_CORE_H_
 
+#include "game/card_files.h"
 #include "scene2d.h"
 
 /* The scene: which step runs. */
@@ -16,6 +17,6 @@ typedef int (*Ov023Step)(void);     /* returns 1 when the step is finished */
 
 extern Ov023Step gOv023_NameEntrySteps[];   /* start, the keyboard of overlay 5, finish */
 extern NameEntry gOv023_NameEntry;
-extern int gOv023_GameText[];       /* the loaded texts of the game */
+extern CardFiles gOv023_GameText;       /* the loaded texts of the game */
 
 #endif /* GAME_OV023_CORE_H_ */

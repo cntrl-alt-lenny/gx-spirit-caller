@@ -7,14 +7,14 @@
 
 extern void Sound_ReleaseStreamChannels(SoundStreamPlayer *player);
 extern void Sound_FreeStreamBlocks(SoundStreamPlayer *player);
-extern void Sound_StartStreamRamp88(SoundStreamPlayer *player, int target, unsigned short frames);
+extern void Sound_StartStreamRamp88(SoundStreamPlayer *player, int target, int frames);
 extern void NNS_SndStrmStop(SndStrm *strm);
 extern void NNS_SndStrmFreeChannel(SndStrm *strm);
 extern char gSoundLoaderMutex[];        /* the mutex of loading */
 extern char gSoundStreamMutex[];        /* the mutex of the streams */
 
 /* Stops a player and frees it; with fadeFrames, starts a fade to the stop instead. */
-void Sound_StopStream(SoundStreamPlayer *player, unsigned short fadeFrames) {
+void Sound_StopStream(SoundStreamPlayer *player, int fadeFrames) {
     int irq;
     SoundStreamNode *node;
 

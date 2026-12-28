@@ -1,17 +1,11 @@
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
-extern int FSi_ExecuteSyncCommand(void *self);
+#include "game/file_system.h"
 
-typedef struct {
-    char pad[0xc];
-    volatile unsigned int flags;
-    char pad2[4];
-    int f14;
-    int queue[2];
-} Dev;
+extern int FSi_ExecuteSyncCommand(FsFile *self);
 
-int FS_WaitAsync(Dev *dev) {
+int FS_WaitAsync(FsFile *dev) {
     int irq;
     int acquired = 0;
     irq = OS_DisableIrq();
@@ -20,11 +14,11 @@ int FS_WaitAsync(Dev *dev) {
         if (acquired) {
             dev->flags |= 4;
             do {
-                OS_SleepThread(dev->queue);
+                OS_SleepThread(&dev->queue);
             } while (!(dev->flags & 0x40));
         } else {
             do {
-                OS_SleepThread(dev->queue);
+                OS_SleepThread(&dev->queue);
             } while ((dev->flags & 1) ? 1 : 0);
         }
     }
@@ -32,5 +26,5 @@ int FS_WaitAsync(Dev *dev) {
     if (acquired) {
         return FSi_ExecuteSyncCommand(dev);
     }
-    return dev->f14 == 0 ? 1 : 0;
+    return dev->result == 0 ? 1 : 0;
 }

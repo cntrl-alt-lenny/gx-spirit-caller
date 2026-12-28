@@ -11,12 +11,12 @@ void Ov011_RemovePerson(int slot) {
 int Ov011_GetDuelistInPlace(int place) {
     int location = place + DUELIST_INSIDE;
     int i;
-    DuelistRecord *record;
+    DuelistState *record;
 
     for (i = 1; i < DUELISTS; i++) {
         record = Duelist_GetState(i);
-        if (location == record->location) {
-            if (Duelist_GetState(i)->met == 0 && i == record->id) {
+        if (location == record->area) {
+            if (Duelist_GetState(i)->talkedHere == 0 && i == record->duelist) {
                 return i;
             }
         }
@@ -28,7 +28,7 @@ void Ov011_SetDuelistMet(int duelist, int met) {
     if (duelist == 0) {
         return;
     }
-    Duelist_GetState(duelist)->met = met;
+    Duelist_GetState(duelist)->talkedHere = met;
 }
 
 #define LEAST_Y 64
@@ -59,7 +59,7 @@ void Ov011_PlacePeople(void) {
     int tileX, tileY;
     int slot, near;
     DuelistSpot *duelistSpot;
-    DuelistRecord *record;
+    DuelistState *record;
     int open, found, index, place;
     const MapArea *places;
     StoryEvent *event;
@@ -77,7 +77,7 @@ void Ov011_PlacePeople(void) {
         slot = count;
         for (i = 1; i < DUELISTS; i++) {
             record = Duelist_GetState(i);
-            if (area == record->location && i == record->id) {
+            if (area == record->area && i == record->duelist) {
                 duelistSpot = DuelistSpot_Find(i);
                 spot = 0;
                 minY = LEAST_Y;

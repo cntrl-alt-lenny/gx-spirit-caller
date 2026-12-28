@@ -13,7 +13,7 @@ int Ov002_FitsSlotJustiBreak(Ov002Effect *effect, int player, int slot) {
     if (Ov002_IsSlotUnaffectedByEffect(effect, player, slot) != 0) {
         return 0;
     }
-    if (func_ov002_021c1fa4(effect, player, slot, 0) != 0) {
+    if (Ov002_CanEffectDestroySlot(effect, player, slot, 0) != 0) {
         if (DUEL.players[player & 1].slots[slot].faceUp == 0 ||
                 DUEL.players[player & 1].slots[slot].battlePosition != 0 ||
                 Ov002_IsNormalMonsterInSlot(player, slot) == 0) {

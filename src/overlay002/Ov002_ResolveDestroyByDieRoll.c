@@ -9,7 +9,7 @@ extern int Ov002_DestroySlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_FitsSlotDestroyOpposingMonsters(Ov002Effect *effect, int player, int slot);
 extern int Ov002_FitsSlotOwnAffectedMonster(Ov002Effect *effect, int player, int slot);
 extern unsigned int Ov002_GetSlotMaskWhere(void *effect, Ov002SlotTest test);
-extern int Ov002_CountSlotsWhere(void *effect, Ov002SlotTest test);
+extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
 extern void Ov002_RequestDieRoll(int player, int slot);
 
 /* By the die: 1 or 2 destroys all fitting opposing monsters, 3 to 5 a chosen one, 6 all fitting

@@ -8,7 +8,7 @@ extern char gOv002_DiceIconsPath[], gOv002_DiceIconsPath2[];
 
 /* Draw the six die faces below the text. Bits 17 to 22 of self->bits tell which can be chosen. */
 void Ov002_DrawDieFaceChoices(Ov002Dialog *self) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     int row = self->row;
     u16 *map;
     int tile;

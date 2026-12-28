@@ -1,9 +1,9 @@
 #include <nnsys/fnd.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 extern char gSndSeqPlayerPriorityList[];
 extern void InsertPrioList(SndSeqPlayer *player);
-extern void InsertPlayerList(void *a, void *p);
+extern void InsertPlayerList(SndPlayerGroup *a, SndSeqPlayer *p);
 
 void SetPlayerPriority(SndSeqPlayer *player, int priority) {
     SndPlayerGroup *group = player->group;

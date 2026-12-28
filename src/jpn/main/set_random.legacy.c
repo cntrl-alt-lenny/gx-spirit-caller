@@ -1,21 +1,17 @@
 #include <nitro/cps_hash.h>
 #include <nitro/os_irq.h>
 
-typedef struct {
-    unsigned char pad[0x14];
-    unsigned int count_hi, count_lo;
-    unsigned char buf[64];
-} Ctx;
+#include "../game/cps.h"
 
 extern void CPS_SslAddRandomSeed(void *data, int size);
-extern void CPSi_sha1_result_prng(void *ctx, void *out);
+extern void CPSi_sha1_result_prng(CpsSha1 *ctx, void *out);
 extern unsigned char gCpsSslRandomSeeded[];
 extern unsigned long long gCpsRandom[];
 extern unsigned char gCpsSslRandomSeed[];
 extern unsigned char gCpsSslRandomSeed_LastByte[];
 
 void set_random(unsigned char *dst, int len) {
-    unsigned char ctx[96];
+    CpsSha1 ctx;
     unsigned char bytes[20];
     unsigned int value;
     int irq, i, pos, j;
@@ -31,10 +27,10 @@ void set_random(unsigned char *dst, int len) {
     }
     for (i = 0, pos = 20; i < len;) {
         if (pos == 20) {
-            CPSi_sha1_init((unsigned int *)ctx);
+            CPSi_sha1_init(&ctx);
             irq = OS_DisableIrq();
-            CPSi_sha1_calc((Ctx *)ctx, gCpsSslRandomSeed, 20);
-            CPSi_sha1_result_prng(ctx, bytes);
+            CPSi_sha1_calc(&ctx, gCpsSslRandomSeed, 20);
+            CPSi_sha1_result_prng(&ctx, bytes);
             carry = 1;
             p = gCpsSslRandomSeed_LastByte;
             j = 19;

@@ -1,4 +1,5 @@
-extern void *Wifi_GetLinkTask(void);
+struct LinkTask;
+extern struct LinkTask *Wifi_GetLinkTask(void);
 extern void *gWifiExchangeStarted;
 
 /* The error callback of the game's session; ignores what it is told. */

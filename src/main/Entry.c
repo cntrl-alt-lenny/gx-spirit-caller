@@ -81,7 +81,7 @@
  *         add r1, r1, #0x3c              ; + 0x3ffc = end of stack area
  *         ldr r0, =OS_IrqHandler         ; IRQ handler in ITCM
  *         str r0, [r1, #0x0]
- *         bl func_020b41bc               ; runtime init hook 1
+ *         bl Runtime_EntryStub               ; runtime init hook 1
  *         bl func_02000b64               ; runtime init hook 2 (ctor-list runner)
  *         bl __call_static_initializers               ; runtime init hook 3
  *         ldr r1, =main                  ; target = C main
@@ -180,7 +180,7 @@ cache_inv:
     add  r1, r1, #0x3c
     ldr  r0, =OS_IrqHandler
     str  r0, [r1, #0x0]
-    bl   func_020b41bc
+    bl   Runtime_EntryStub
     bl   func_02000b64
     bl   __call_static_initializers
     ldr  r1, =main

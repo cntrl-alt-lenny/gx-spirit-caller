@@ -1,7 +1,7 @@
 #include <nitro/fs.h>
 #include <runtime/string.h>
 #include "../game/sound_state.h"
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 typedef unsigned int u32;
 
@@ -17,10 +17,11 @@ extern char gSoundArchivePath[], gSoundArchivePathBuffer[], gSoundHeaderPath[];
 extern char gSoundVowFileName[], gSoundArchiveHeaderSuffix[], gSoundDataFileName[];      /* the three file names */
 extern char *gSoundStreamStack;                 /* the stack of the stream thread */
 extern void Sound_ResetState(void);
-extern int *Sound_StartLoaderThread(int stack, int stackSize, int priority);
+struct OSThread;
+extern struct OSThread *Sound_StartLoaderThread(char *stack, int stackSize, int priority);
 extern void Sound_SetThreadWakeup(int flag);
 /* sets up loading: the block list, the read slots and the requests */
-extern int func_02039790(const char *path, const char *vowPath);
+extern int Sound_InitLoadState(const char *path, const char *vowPath);
 extern void Sound_InitStreaming(int priority);
 extern int Heap_SetBestFit(char *self, int newval);
 extern void *NNS_FndCreateExpHeapEx(void *address, unsigned int len, unsigned short flags);
@@ -36,7 +37,7 @@ struct FsFile;
 extern int FS_OpenFileFast(struct FsFile *file, FsFileId id);
 extern int FS_ConvertPathToFileID(FsFileId *id, const char *path);
 extern void *Fs_GetRomDmaChannel(void);
-extern int func_020aace8(const char *text); /* the length */
+extern int Runtime_GetStringLength(const char *text); /* the length */
 
 /* Sets the sound up in the caller's memory, from the files of the directory `path`; a null path
  * only clears the flags. A negative size leaves the capture buffer out. Returns 1 on success. */
@@ -78,14 +79,14 @@ int Sound_InitArchiveAndHeap(char *path, char *memory, int size, int priority, i
     strcpy(gSoundArchivePathBuffer, path);
     FS_InitFile(file);
     if (!Fs_OpenDirectoryByPath(file, path)) return 0;
-    if ((u32)func_020aace8(path) >= 0x20) return 0;
+    if ((u32)Runtime_GetStringLength(path) >= 0x20) return 0;
     strcat(gSoundArchivePathBuffer, gSoundVowFileName);
     strcat(gSoundHeaderPath, gSoundArchiveHeaderSuffix);
     strcat(gSoundArchivePath, gSoundDataFileName);
     if (!FS_ConvertPathToFileID(&fileId, gSoundArchivePath)) return 0;
     gSound.loadStack = memory;
     Sound_SetThreadWakeup(1);
-    Sound_StartLoaderThread((int)memory, STACK_SIZE, loadPriority);
+    Sound_StartLoaderThread(memory, STACK_SIZE, loadPriority);
     start = (u32)memory;
     end = memory + STACK_SIZE;
     stack = end;
@@ -135,7 +136,7 @@ int Sound_InitArchiveAndHeap(char *path, char *memory, int size, int priority, i
     memory = end + captureSize;
     pool = NNS_SndHeapCreate(memory, gSound.memorySize - ((u32)end - start) - captureSize);
     if (!pool) return 0;
-    if (func_02039790(gSoundArchivePath, gSoundArchivePathBuffer) < 0) return 0;
+    if (Sound_InitLoadState(gSoundArchivePath, gSoundArchivePathBuffer) < 0) return 0;
     NNS_SndArcInit(&gSoundArchive, gSoundArchivePath, pool, 0);
     Sound_InitStreaming(priority);
     /* the sound heap keeps what it has used; the rest becomes the other heap */

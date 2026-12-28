@@ -1,20 +1,20 @@
 #include <nitro/snd.h>
 
 extern int IsCommandAvailable(void);
-extern int AllocCommand(void);
+extern SndCommand *AllocCommand(void);
 extern int SND_CountWaitingCommand(void);
-extern void *SND_RecvCommandReply(int x);
+extern SndCommand *SND_RecvCommandReply(int x);
 extern void RequestCommandProc(void);
 
 int SND_AllocCommand(int a) {
-    int r;
+    SndCommand *r;
 
     if (IsCommandAvailable() == 0) {
         return 0;
     }
     r = AllocCommand();
     if (r != 0) {
-        return r;
+        return (int)r;
     }
     if ((a & 1) == 0) {
         return 0;
@@ -25,7 +25,7 @@ int SND_AllocCommand(int a) {
         }
         r = AllocCommand();
         if (r != 0) {
-            return r;
+            return (int)r;
         }
     } else {
         SND_FlushCommand(1);
@@ -36,5 +36,5 @@ int SND_AllocCommand(int a) {
         SND_RecvCommandReply(a);
         r = AllocCommand();
     } while (r == 0);
-    return r;
+    return (int)r;
 }

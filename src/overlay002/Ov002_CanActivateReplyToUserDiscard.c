@@ -2,7 +2,7 @@
 
 extern int Ov002_GoesToGrave(int copy);
 extern int Card_IsMonster(int id);
-extern int Ov002_GetDiscardSides(Ov002Effect *effect);
+extern int Ov002_GetDiscardSides(Ov002Effect *arg0);
 
 /* A bit of Ov002_GetDiscardSides, seen from the player of that effect. */
 enum { DISCARDS_OWN_HAND = 1 };

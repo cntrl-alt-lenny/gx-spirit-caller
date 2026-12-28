@@ -1,5 +1,5 @@
 #include <nnsys/g3d_ge.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 struct V3 {
     int x, y, z;

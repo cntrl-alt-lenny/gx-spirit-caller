@@ -5,7 +5,11 @@
 extern unsigned int _u32_div_f(unsigned int a, unsigned int b);
 extern void GraphicsLoad_CopyMap(const void *src, int layer, u32 target, u32 size);
 
-void GraphicsLoad_WriteMap(BackgroundLoad *load, BackgroundBlock *block) {
+void GraphicsLoad_WriteMap(GraphicsLoadRequest *load, BackgroundBlock *block) {
+    union {
+        u16 *tiles;
+        unsigned int *wide;
+    } map;
     u16 *src = block->map;
     u16 *scratch;
     int paletteShift;
@@ -18,6 +22,7 @@ void GraphicsLoad_WriteMap(BackgroundLoad *load, BackgroundBlock *block) {
     }
     scratch = (u16 *)Task_PostLocked(0x2000, 4, 0);
     paletteShift = load->largePalette ? 9 : 5;
+    map.tiles = src;
     DC_FlushRange(src, block->mapSize);
     firstTile = _u32_div_f(load->tileOffset, (load->largePalette + 1) << 5);
     if (load->packedMap) {
@@ -33,7 +38,7 @@ void GraphicsLoad_WriteMap(BackgroundLoad *load, BackgroundBlock *block) {
 
         for (i = 0; i < load->mapWidth * load->mapHeight; i++) {
             scratch[i] = ((load->paletteOffset >> paletteShift) << 12) + (((firstTile +
-                ((unsigned int *)src)[i]) & 0x3ff) | (unsigned short)(((unsigned int *)src)[i] >>
+                map.wide[i]) & 0x3ff) | (unsigned short)(map.wide[i] >>
                 16));
         }
         src = scratch;

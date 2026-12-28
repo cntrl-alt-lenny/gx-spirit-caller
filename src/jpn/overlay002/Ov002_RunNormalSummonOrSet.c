@@ -16,7 +16,7 @@ extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
         unsigned short value);
 extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
-extern void func_ov002_021d92f0(int a, int b, int c);
+extern void Ov002_QueueChangeUncappedCounters(int a, int b, int c);
 extern int Ov002_TributeOwnSlots(int player, int mask);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
 extern void Ov002_QueueShowCardEffect(int player, int cardId);
@@ -261,7 +261,7 @@ int Ov002_RunNormalSummonOrSet(void) {
                 player = DUEL.turnPlayer ^ i;
                 for (slotIndex = FIRST_BACK_ROW; slotIndex <= FIELD_SLOT - 1; slotIndex++) {
                     if (Ov002_IsCardActiveAt(player, slotIndex, ANCIENT_GEAR_CASTLE)) {
-                        func_ov002_021d92f0(player, slotIndex, 1);
+                        Ov002_QueueChangeUncappedCounters(player, slotIndex, 1);
                     }
                 }
             }
@@ -360,11 +360,11 @@ int Ov002_RunNormalSummonOrSet(void) {
                 case 0x1913:
                 case 0x1962:
                     Ov002_QueueCardActivation(player, slotIndex, summon->copy);
-                    func_ov002_021d92f0(summon->player, summon->slot, 3);
+                    Ov002_QueueChangeUncappedCounters(summon->player, summon->slot, 3);
                     break;
                 case 0x19bf:
                     Ov002_QueueCardActivation(player, slotIndex, summon->copy);
-                    func_ov002_021d92f0(summon->player, summon->slot, 2);
+                    Ov002_QueueChangeUncappedCounters(summon->player, summon->slot, 2);
                     break;
                 }
             }

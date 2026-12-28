@@ -1,4 +1,4 @@
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 /* Return the preceding block so the caller can insert a replacement after it. */
 FndMBlock *RemoveMBlock(FndMBlockList *list, FndMBlock *block) {

@@ -1,3 +1,4 @@
+#include "game/ov002_ai_filter.h"
 #include "../game/ov002_turn.h"
 #include "../game/ov002_battle.h"
 #include "game/ov002_choice_ids.h"
@@ -13,7 +14,7 @@ extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
 extern void Ov002_StartKind9CardSelection(int filter);
 extern int Ov002_IsTargetPicked(void);
-extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
+extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
 extern int Ov002_StartScreenCommand(int command, int args, int, int);
 
 /* The player picks `count` hand cards one at a time, to discard or send. replyValues[1] counts the

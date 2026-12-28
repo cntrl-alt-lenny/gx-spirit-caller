@@ -1,3 +1,4 @@
+struct Ov002CardWord;
 #include "game/ov002_choice_ids.h"
 #include "../game/ov002_chain.h"
 
@@ -6,7 +7,8 @@ struct Ov002Self { u16 f0; u16 b0:1; u16 pad:15; u16 unused[2]; u16 index; u16 c
 
 extern int Ov002_AskYesNo(int text);
 extern void Ov002_OpenCardList(int player,int mode,int card,int filter);
-extern u32 *Ov002_GetListCardByOrder(int order);
+struct Ov002CardWord;
+extern struct Ov002CardWord *Ov002_GetListCardByOrder(int order);
 extern int Ov002_CountActiveCardsOf(int player,int id,int except);
 extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CountFreeMonsterZones(int arg0);
@@ -17,7 +19,7 @@ extern void Ov002_EndEventGroup(void);
 extern int Ov002_FitsSlotOwnLevelSumOrGroupExclusion(Ov002Effect *effect, int player, int slot);
 extern int Ov002_ListCards(int player,int card,int filter);
 extern u32 Ov002_GetSlotMaskWhere(void *effect, Ov002SlotTest test);
-extern void func_ov002_0227acc8(int player, void *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, struct Ov002CardWord *card, int faceUp, int sourceAndFlags);
 int Ov002_ResolveDestinyHeroDreadmaster(struct Ov002Self *p) {
     int n;
     switch(EFFECTS.resolveResult) {
@@ -48,8 +50,8 @@ int Ov002_ResolveDestinyHeroDreadmaster(struct Ov002Self *p) {
         return 0x7c;
     case 0x7c:
         if(p->index<p->count) {
-            u32 *v=Ov002_GetListCardByOrder(p->index+1);
-            func_ov002_0227acc8(p->b0,v,1,p->f0<<16);
+            struct Ov002CardWord *v=Ov002_GetListCardByOrder(p->index+1);
+            Ov002_StartSpecialSummonAskPosition(p->b0,v,1,p->f0<<16);
             p->index++;
             return 0x7c;
         }

@@ -1,9 +1,9 @@
 #include "../game/scene2d.h"
 
 /* Set a flag for duelist 4 at place 106 during the first chapters. */
-extern void func_02013a30(void);
+extern void Story_SetEarlyLighthouseDuelist4Flag(void);
 /* Read the current duelist. This caller omits the unused argument. */
-extern int SysWork_GetDuelistThunk();
+extern int SysWork_GetDuelistThunk(void);
 extern void SysWork_SetNextScene(int scene);
 extern int Duelist_IsSpirit(int id);
 extern unsigned int SysWork_GetDuelResult(void);
@@ -87,7 +87,7 @@ StoryRequest *Story_PrepareScript(void) {
         }
         break;
     default:
-        func_02013a30();
+        Story_SetEarlyLighthouseDuelist4Flag();
         if (system->event.flags == 0 && system->event.chapterScript == 0) {
             StoryEvent_Prepare(&system->event);
         }

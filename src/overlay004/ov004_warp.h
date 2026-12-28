@@ -108,12 +108,7 @@ typedef struct {
     u8 message[1];
 } WarpPacket;
 
-typedef struct {
-    u8 length;
-    u8 family;
-    u16 port;
-    u32 address;
-} WarpSockaddr;
+typedef SocketAddress WarpSockaddr;
 
 /* RFC 1321. */
 typedef struct {
@@ -122,7 +117,7 @@ typedef struct {
     u8 buffer[64];
 } WarpMd5;
 
-typedef struct WarpSocketConfig WarpSocketConfig;
+typedef struct DwcApSocketSettings WarpSocketConfig;
 
 /* The caller's side. */
 extern void *(*gOv004_WarpMallocFunc)(int size);
@@ -244,7 +239,7 @@ extern void *Ov004_WarpSocketAlloc(int name, int size);
 /* How far the driver has come: 1 initialised, 3 idle, 5 scanning, 7 joined; 2, 4,
  * 6 and 8 while an answer is awaited. */
 extern int gOv004_WarpDriverState;
-extern ClientBuffers *gOv004_WarpWcmConfig;
+extern WcmConfig *gOv004_WarpWcmConfig;
 extern void *gOv004_WarpJoinKey; /* the key to join with, the start of the memory */
 extern u8 *gOv004_WarpWcmWork;                     /* the wireless manager's work */
 extern const u8 *gOv004_WarpScanBssid;               /* the bssid to scan for */
@@ -263,21 +258,25 @@ extern int Ov004_LeaveWarpWcm(void);
 extern int Ov004_StartWarpWcmScan(const u8 *bssid, const u8 *name, int nameLength, u32 channels);
 extern int Ov004_CopyWarpScan(ClientNetwork *desc, int count);
 extern int Ov004_FinishWarpWcmStep(void);               /* finishes the step awaited */
-extern void Ov004_HandleWarpWcmAnswer(s16 *answer);
+extern void Ov004_HandleWarpWcmAnswer(void *event);
 
 /* The C library. */
-extern int func_020aaddc(const char *s);                                /* strlen */
+extern int Runtime_GetStringLength(const char *s);                                /* strlen */
 
 /* The sockets. */
-extern u32 SOCL_GetHostID(void);                                         /* our address */
+extern unsigned int SOCL_GetHostID(void);                                         /* our address */
 extern void SOC_U32to4U8(u32 address, u8 *dst);                        /* as four bytes */
 extern int SOC_CloseSocket(int socket);                                   /* closes */
+struct SocketAddress;
 extern int SOC_RecvFrom(int sock, void *buf, int size, int flags,
-                        WarpSockaddr *from);       /* receives */
-extern int SOC_BindSocket(int socket, WarpSockaddr *src);            /* binds */
+                        struct SocketAddress *from);       /* receives */
+struct SocketAddress;
+extern int SOC_BindSocket(int socket, struct SocketAddress *src);            /* binds */
 extern int SOC_OpenSocket(int family, int sel, int protocol);           /* opens */
-extern int SOC_SendTo(int sock, const void *buf, int len, int flags, WarpSockaddr *to);
+struct SocketAddress;
+extern int SOC_SendTo(int sock, const void *buf, int len, int flags, struct SocketAddress *to);
 extern int SOC_CleanUpSockets(void);                                         /* ends */
-extern int SOC_Startup(WarpSocketConfig *config);                     /* starts */
+struct DwcApSocketSettings;
+extern int SOC_Startup(struct DwcApSocketSettings *settings);                     /* starts */
 
 #endif

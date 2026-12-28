@@ -2,7 +2,7 @@
 
 extern unsigned int Ov002_FindCard(unsigned int copy);
 extern void *Ov002_GetCardWord(int player, int area, int index);
-extern int Ov002_RemoveDeckCardByWord(int player, int *value);
+extern int Ov002_RemoveDeckCardByWord(int player, struct Ov002CardWord *value);
 extern void Ov002_PutOnBottomOfDeck(int player, const Ov002CardWord *card);
 extern void Ov002_PutOnTopOfDeck(int player, const Ov002CardWord *card);
 
@@ -22,7 +22,7 @@ void Ov002_CommandReorderDeckCard(void) {
         Ov002CardWord *word = Ov002_GetCardWord(owner, area, index);
         Ov002CardWord card = *word;
 
-        Ov002_RemoveDeckCardByWord(player, (int *)&card);
+        Ov002_RemoveDeckCardByWord(player, &card);
 
         if (bottom != 0) {
             Ov002_PutOnBottomOfDeck(player, &card);

@@ -2,7 +2,7 @@
 
 /* Returns where in the player's hand a copy is, or -1. The copy number is index * 2 + player with
  * the index and player of the card word. */
-int Ov002_FindInHand(u32 player, u32 copy) {
+int Ov002_FindInHand(int player, u32 copy) {
     u32 i;
 
     for (i = 0; i < DUEL.players[player & 1].handCount; i++) {

@@ -1,10 +1,11 @@
+#include "game/ov002_duel.h"
 #include "game/ov002_animation.h"
 #include <runtime/stdio.h>
 
 extern char gOv002_CardPictureNameFormat[];
 struct SoundEntry;
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
-extern void *Ov002_GetListCard(int index);
+extern Ov002CardWord *Ov002_GetListCard(int index);
 
 static inline int contains(int i, Ov002SpriteEffect *p) {
     for (; i < SPRITE_EFFECT_SLOTS; i++, p++) {
@@ -51,7 +52,7 @@ int Ov002_UpdateFusionEffect(Ov002Animation *self) {
         if (i < count) {
             offset = 0;
             do {
-                int id = ((Ov002CardWord *)Ov002_GetListCard(i))->id;
+                int id = (Ov002_GetListCard(i))->id;
                 sprintf((char *)self->effects + (offset + sizeof(Ov002Picture)),
                         gOv002_CardPictureNameFormat, id);
                 i++;
@@ -81,7 +82,7 @@ int Ov002_UpdateFusionEffect(Ov002Animation *self) {
             int frame = self->timer;
             i = frame / 20;
             if (frame % 20 == 0 && i >= 3 && i < count) {
-                int id = ((Ov002CardWord *)Ov002_GetListCard(i))->id;
+                int id = (Ov002_GetListCard(i))->id;
                 sprintf(self->effects[i % 3 + 1].path, gOv002_CardPictureNameFormat, id);
             }
         }

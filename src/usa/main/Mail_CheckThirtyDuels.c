@@ -1,4 +1,5 @@
-extern char *GetSystemWork(void);
+struct SavedSystem;
+extern struct SavedSystem *GetSystemWork(void);
 extern int Duelist_GetRecord(int duelist, int result);
 extern void Mail_SendAfterThirtyDuels(int duelist);
 

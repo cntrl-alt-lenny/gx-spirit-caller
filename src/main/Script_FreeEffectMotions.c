@@ -1,32 +1,18 @@
-typedef struct {
-    short h0;
-    unsigned char b2;
-    unsigned char fl;
-    char pad4[6];
-    unsigned short ha;
-    char padc[4];
-} Slot;
-
-typedef struct {
-    char pad0[0xa4];
-    Slot s[4];
-    char pade4[6];
-    unsigned short hea;
-} Obj;
+#include "game/script_objects.h"
 
 extern int Script_FreeMotionSlot(int index);
 
-int Script_FreeEffectMotions(Obj *o) {
+int Script_FreeEffectMotions(ScriptEffect *o) {
     int i;
-    unsigned char *fp = (unsigned char *)o + 0xa7;
+    unsigned char *fp = &o->motions[0].flags;
 
     for (i = 0; i < 4; i++, fp += 16) {
-        if (o->s[i].h0 >= 0) {
-            Script_FreeMotionSlot(o->s[i].h0);
-            o->s[i].h0 = -1;
+        if (o->motions[i].slot >= 0) {
+            Script_FreeMotionSlot(o->motions[i].slot);
+            o->motions[i].slot = -1;
             *fp &= ~1;
         }
     }
-    o->hea &= ~1;
+    o->active = 0;
     return 1;
 }

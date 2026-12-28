@@ -1,7 +1,7 @@
 #include <nitro/os_format.h>
 #include "../game/dwc_http.h"
 
-extern int func_020aace8(const char *s); /* the length of a text */
+extern int Runtime_GetStringLength(const char *s); /* the length of a text */
 extern int wcslen(const u16 *s);
 
 extern char gDwcAuthSdkVersionFormat[]; /* "%03d%03d" */
@@ -28,50 +28,50 @@ int DwcAuth_AppendRequestFields(DwcHttp *http, const DwcAuthDeviceFields *fields
     char text[0x21];
 
     OS_SNPrintf(text, sizeof(text), gDwcAuthSdkVersionFormat, 1, 2);
-    if (DwcHttp_AppendFormField(http, gDwcAuthSdkVersionKey, text, func_020aace8(text))) {
+    if (DwcHttp_AppendFormField(http, gDwcAuthSdkVersionKey, text, Runtime_GetStringLength(text))) {
         return 0;
     }
     if (DwcHttp_AppendFormField(http, gDwcAuthUserIdKey, fields->userid,
-                                func_020aace8(fields->userid))) {
+                                Runtime_GetStringLength(fields->userid))) {
         return 0;
     }
     if (DwcHttp_AppendFormField(http, gDwcAuthPasswdKey, fields->passwd,
-                                func_020aace8(fields->passwd))) {
+                                Runtime_GetStringLength(fields->passwd))) {
         return 0;
     }
     if (DwcHttp_AppendFormField(http, gDwcAuthBssidKey, fields->bssid,
-                                func_020aace8(fields->bssid))) {
+                                Runtime_GetStringLength(fields->bssid))) {
         return 0;
     }
     if (DwcHttp_AppendFormField(http, gDwcAuthApInfoKey, fields->apinfo,
-                                func_020aace8(fields->apinfo))) {
+                                Runtime_GetStringLength(fields->apinfo))) {
         return 0;
     }
     if (DwcHttp_AppendFormField(http, gDwcAuthGameCodeKey, fields->gamecd,
-                                func_020aace8(fields->gamecd))) {
+                                Runtime_GetStringLength(fields->gamecd))) {
         return 0;
     }
     if (DwcHttp_AppendFormField(http, gDwcAuthMakerCodeKey, fields->makercd,
-                                func_020aace8(fields->makercd))) {
+                                Runtime_GetStringLength(fields->makercd))) {
         return 0;
     }
     if (DwcHttp_AppendFormField(http, gDwcAuthUnitCodeKey, fields->unitcd,
-                                func_020aace8(fields->unitcd))) {
+                                Runtime_GetStringLength(fields->unitcd))) {
         return 0;
     }
     if (DwcHttp_AppendFormField(http, gDwcAuthMacAddressFieldName, fields->macadr,
-                                func_020aace8(fields->macadr))) {
+                                Runtime_GetStringLength(fields->macadr))) {
         return 0;
     }
-    if (DwcHttp_AppendFormField(http, gDwcAuthLangKey, fields->lang, func_020aace8(fields->lang))) {
+    if (DwcHttp_AppendFormField(http, gDwcAuthLangKey, fields->lang, Runtime_GetStringLength(fields->lang))) {
         return 0;
     }
     if (DwcHttp_AppendFormField(http, gDwcAuthBirthKey, fields->birth,
-                                func_020aace8(fields->birth))) {
+                                Runtime_GetStringLength(fields->birth))) {
         return 0;
     }
     if (DwcHttp_AppendFormField(http, gDwcAuthDevTimeKey, fields->devtime,
-                                func_020aace8(fields->devtime))) {
+                                Runtime_GetStringLength(fields->devtime))) {
         return 0;
     }
     if (DwcHttp_AppendFormField(http, gDwcAuthDevNameKey, fields->devname,
@@ -80,7 +80,7 @@ int DwcAuth_AppendRequestFields(DwcHttp *http, const DwcAuthDeviceFields *fields
     }
     if (withSsid == 1) {
         if (DwcHttp_AppendFormField(http, gDwcAuthSsidFieldName, fields->ssid,
-                                    func_020aace8(fields->ssid))) {
+                                    Runtime_GetStringLength(fields->ssid))) {
             return 0;
         }
     }

@@ -353,14 +353,6 @@
   },
   {
     "module": "ov006",
-    "name": "data_ov006_02251950",
-    "addr": "0x02251950",
-    "eur_kind": "bss",
-    "usa_kind": "bss",
-    "jpn_kind": "bss"
-  },
-  {
-    "module": "ov006",
     "name": "gOv006_Popup",
     "addr": "0x0225df3c",
     "eur_kind": "bss",

@@ -91,7 +91,7 @@ static inline void ResetPlace(void) {
 }
 
 int Ov006_InitRecipeView(void) {
-    CardData_SetWork(gOv006_RecipeViewTexts);
+    CardData_SetWork(&gOv006_RecipeViewTexts);
     CardData_Load(gSave.language);
     GameText_Load(gSave.language);
     Text_LoadFonts(FONTS);

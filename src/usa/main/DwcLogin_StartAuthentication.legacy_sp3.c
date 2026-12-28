@@ -16,7 +16,7 @@ extern int gDwcLoginCallbackArg;                   /* argument of gDwcLoginAuthC
 extern DwcAuthCallback gDwcLoginAuthCallback;       /* goes on after the authentication */
 
 extern int DWCi_Acc_IsAuthentic(const void *userData);
-extern int DWCi_Acc_IsValidLoginId(const void *loginId);
+extern int DWCi_Acc_IsValidLoginId(const DwcRecord *loginId);
 extern int DWCi_Acc_CheckConsoleUserId(DwcRecord *loginId);
 extern void DWCi_Acc_CreateTempLoginId(void *loginId);
 extern void DWCi_Acc_LoginIdToUserName(void *loginId, unsigned int gameCode, char *userName);

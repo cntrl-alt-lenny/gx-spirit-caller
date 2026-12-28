@@ -8,8 +8,8 @@ extern CategoryVolume gSoundCategoryVolumes[3];
 extern OSMutex gSoundLoaderMutex, gSoundStreamMutex, data_0219b274, data_0219b2bc;
 extern void Sound_SetFaderValue(SoundRamp *ramp, int value);
 extern void func_0203875c(void);
-extern void func_020388a0(int arg);
-extern void Snd_ClearHandle(int *p);
+extern void Sound_SetRandomSeed(int arg);
+extern void Snd_ClearHandle(SndHandle *p);
 
 void Sound_ResetState(void) {
     int i;
@@ -32,7 +32,7 @@ void Sound_ResetState(void) {
         entry->id = 0;
         entry->number = entry->slot = entry->sameOrder = -1;
         entry->rangeOrder = -1;
-        Snd_ClearHandle((int *)&entry->handle);
+        Snd_ClearHandle(&entry->sequence);
         entry->handle = 0;
     }
     func_0203875c();
@@ -43,5 +43,5 @@ void Sound_ResetState(void) {
     gSound.pendingFrames = 0;
     gSound.frameCount = 0;
     data_020fe3a0.effect = -1;
-    func_020388a0(0x55555555);
+    Sound_SetRandomSeed(0x55555555);
 }

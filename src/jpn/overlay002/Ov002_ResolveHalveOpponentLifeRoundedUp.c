@@ -1,9 +1,10 @@
+#include "../game/ov002_effect.h"
+
 typedef unsigned short u16;
-struct S { u16 f0; u16 bit0:1; u16 rest:15; };
 extern char gOv002_Duel[];
 extern void Ov002_QueueSetLifePoints(int player, int lifePoints);
-int Ov002_ResolveHalveOpponentLifeRoundedUp(struct S *self) {
-    int v = *(int *)(gOv002_Duel + ((1 - self->bit0) & 1) * 0x868);
-    Ov002_QueueSetLifePoints(1 - self->bit0, (v + 1) >> 1);
+int Ov002_ResolveHalveOpponentLifeRoundedUp(Ov002Effect *self) {
+    int v = *(int *)(gOv002_Duel + ((1 - self->player) & 1) * 0x868);
+    Ov002_QueueSetLifePoints(1 - self->player, (v + 1) >> 1);
     return 0;
 }

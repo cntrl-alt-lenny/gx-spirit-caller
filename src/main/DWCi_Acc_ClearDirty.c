@@ -1,16 +1,11 @@
 #include <nitro/math_crc.h>
 
-typedef struct Obj {
-    unsigned char _p00[0x20];
-    int           x20;    /* +0x20 */
-    unsigned char _p24[0x18];
-    int           x3c;    /* +0x3c */
-} Obj;
+#include "game/dwc_session.h"
 
-void DWCi_Acc_ClearDirty(Obj *obj) {
+void DWCi_Acc_ClearDirty(DwcUserData *obj) {
     unsigned char buf[0x400];
 
-    obj->x20 &= ~1;
+    obj->flags &= ~1;
     MATHi_CRC32InitTableRev(buf, 0xedb88320u);
-    obj->x3c = MATH_CalcCRC32(buf, obj, 0x3c);
+    obj->crc = MATH_CalcCRC32(buf, obj, 0x3c);
 }

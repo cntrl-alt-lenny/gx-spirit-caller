@@ -1,10 +1,11 @@
 #include <nitro/snd.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 extern void SND_StopTimer(int channels, int captures, unsigned int alarms, int flags);
 
 /* Before sleep: stops the channels and the alarm of a started stream and waits for it. */
-void BeginSleep_stream(SndStrm *strm) {
+void BeginSleep_stream(void *arg) {
+    SndStrm *strm = arg;
     if ((int)(strm->flags << 30) >> 31) { /* SND_STRM_STARTED */
         int alarms = 1 << strm->alarmNo;
         int tag;

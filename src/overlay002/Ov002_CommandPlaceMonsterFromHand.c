@@ -11,7 +11,7 @@ extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
 extern void Ov002_InitMonsterSlot(int player, int slot, const Ov002CardWord *card, int value,
         int active);
-extern int Ov002_FindInHand(u32 player, u32 copy);
+extern int Ov002_FindInHand(int player, u32 copy);
 extern void Ov002_RemoveCardAt(int player, int kind, int extra);
 extern void Ov002_WriteSlotFlag(int player, int slot, int bit, int enabled);
 extern int Ov002_StartScreenCommand(int command, int args, int b, int c);

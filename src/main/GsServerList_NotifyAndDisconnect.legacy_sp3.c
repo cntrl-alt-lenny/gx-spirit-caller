@@ -15,12 +15,12 @@ void GsServerList_NotifyAndDisconnect(GsServerList *list) {
     len = list->inBufferLength;
     if ((int)len > 0) {
         prefix = gGsServerListQueryErrorPrefix;
-        if (len > func_020aaddc(prefix)) {
+        if (len > Runtime_GetStringLength(prefix)) {
             text = (char *)list->inBuffer;
             prefixAgain = gGsServerListQueryErrorPrefix;
             if (strncmp((unsigned char *)text, (unsigned char *)prefixAgain,
-                        func_020aaddc(prefixAgain)) == 0) {
-                GsServerList_SetLastError(list, text + func_020aaddc(prefix));
+                        Runtime_GetStringLength(prefixAgain)) == 0) {
+                GsServerList_SetLastError(list, text + Runtime_GetStringLength(prefix));
                 list->callback(list, GS_LIST_EVENT_ERROR, gGsNoServer, list->arg);
             }
         }

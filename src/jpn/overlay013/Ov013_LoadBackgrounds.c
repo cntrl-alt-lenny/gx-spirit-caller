@@ -1,6 +1,6 @@
 #include "../game/ov013_core.h"
 
-static inline void setLoad(BackgroundLoad *load, int layer, int tileOffset) {
+static inline void setLoad(GraphicsLoadRequest *load, int layer, int tileOffset) {
     load->layer = layer;
     load->x = 0;
     load->y = 0;
@@ -16,7 +16,7 @@ static inline void setLoad(BackgroundLoad *load, int layer, int tileOffset) {
 /* Loads the backgrounds that move slowly: Academy_Sita ("lower") for the lower screen and b_bg101
  * for the upper one. */
 void Ov013_LoadBackgrounds(int unused) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     BackgroundPaths files;              /* the original reads both paths up front */
 
     SysWork_GetPartOfDay();

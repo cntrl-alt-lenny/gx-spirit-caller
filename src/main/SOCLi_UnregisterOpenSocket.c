@@ -6,9 +6,10 @@
  *     bx ip
  */
 
-extern int SOCLi_SocketUnregisterList(void *data, int arg);
-extern char gSoclSocketList[];
+struct Socket;
+extern struct Socket **SOCLi_SocketUnregisterList(struct Socket **head, struct Socket *socket);
+extern struct Socket *gSoclSocketList;
 
 int SOCLi_UnregisterOpenSocket(int arg) {
-    return SOCLi_SocketUnregisterList(gSoclSocketList, arg);
+    return (int)SOCLi_SocketUnregisterList(&gSoclSocketList, (struct Socket *)arg);
 }

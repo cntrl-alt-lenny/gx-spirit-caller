@@ -6,7 +6,7 @@
 extern char gCardTexture128Path[];
 extern void *Task_PostLocked(int size, int alignment, int group);
 /* An open file of game/file_system.h, which cannot be included here. */
-typedef struct FsFile { unsigned char unk00[0x48]; } FsFile;
+#include "game/fs_file.h"
 extern int File_Read(FsFile *file, void *dst, int length);
 
 void *Card_LoadTexture128(int id) {

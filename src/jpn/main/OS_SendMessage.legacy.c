@@ -1,13 +1,11 @@
+#include "nitro/os_thread.h"
+
 #include <nitro/os_irq.h>
 
-typedef struct Container {
-    void *head;
-    void *f04;
-} Container;
 
 typedef struct Queue {
-    Container send;
-    Container receive;
+    OSThreadQueue send;
+    OSThreadQueue receive;
     void **buffer;
     int capacity;
     int first;
@@ -15,7 +13,7 @@ typedef struct Queue {
 } Queue;
 
 extern void OS_SleepThread(void *q);
-extern void OS_WakeupThread(Container *c);
+extern void OS_WakeupThread(OSThreadQueue *c);
 
 int OS_SendMessage(Queue *q, void *message, int flags) {
     int saved = OS_DisableIrq();

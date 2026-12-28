@@ -1,19 +1,11 @@
 /* Sort callback: orders two objects by the number stored under the current sort key. */
-typedef struct Object Object;
-typedef struct {
-    char pad[0x498];
-    int key;
-    int ascending;
-} SortState;
+#include "game/server_browser.h"
 
-extern SortState *gGsServerListBeingSorted;
-extern double GsServer_GetNumericField(Object *self, int key, double fallback);
-
-int GsServerList_CompareNumericFields(Object **a, Object **b) {
-    Object *right = *b;
-    Object *left = *a;
-    double l = GsServer_GetNumericField(left, gGsServerListBeingSorted->key, 0.0);
-    double r = GsServer_GetNumericField(right, gGsServerListBeingSorted->key, 0.0);
+int GsServerList_CompareNumericFields(GsServer **a, GsServer **b) {
+    GsServer *right = *b;
+    GsServer *left = *a;
+    double l = GsServer_GetNumericField(left, gGsServerListBeingSorted->sortKey, 0.0);
+    double r = GsServer_GetNumericField(right, gGsServerListBeingSorted->sortKey, 0.0);
     double diff = l - r;
 
     if (!gGsServerListBeingSorted->ascending) diff = 0.0 - diff;

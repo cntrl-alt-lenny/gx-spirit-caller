@@ -1,4 +1,5 @@
-extern char *GetSystemWork(void);
+struct SavedSystem;
+extern struct SavedSystem *GetSystemWork(void);
 extern char gDuelistParams[];
 
 int Duelist_GetBaseRecipeChance(int duelist) {

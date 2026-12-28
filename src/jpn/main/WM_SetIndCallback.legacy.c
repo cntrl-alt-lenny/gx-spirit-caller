@@ -3,7 +3,7 @@
 #include <nitro/os_irq.h>
 #include <nitro/wm.h>
 
-int WM_SetIndCallback(void *callback) {
+int WM_SetIndCallback(WmCallback callback) {
     int irq = OS_DisableIrq();
     int result = WMi_CheckInitialized();
     WmWork *work;
@@ -13,7 +13,7 @@ int WM_SetIndCallback(void *callback) {
         return result;
     }
     work = WMi_GetSystemWork();
-    work->indicationCallback = (WmCallback)callback;
+    work->indicationCallback = callback;
     OS_RestoreIrq(irq);
     return WM_ERRCODE_SUCCESS;
 }

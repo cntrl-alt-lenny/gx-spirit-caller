@@ -2,7 +2,7 @@
 
 /* Loads the lower screen of the roster: a plate for each row, the sprites, and the first rows. */
 void Ov016_LoadRosterGraphics(Roster *roster) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     SpriteFiles files;
     u16 colours[16];
     FriendMenuData *data = &gOv016_SceneState;

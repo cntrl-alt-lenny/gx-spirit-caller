@@ -2,28 +2,25 @@
 
 #include "game/dwc_match.h"
 
-/* What DWC_Auth_GetId fills in about this console. */
-typedef struct {
-    unsigned long long userId;
-    unsigned long long unk8;
-    int isValid;
-    int unk14;
-} ConsoleId;
+#include "game/console_ids.h"
 
-extern void DWC_Auth_GetId(ConsoleId *id);
 
 /* 0 if the saved account was made on another console. */
 int DWC_CheckValidConsole(DwcUserData *userData) {
-    ConsoleId id;
+    /* This caller reserves one extra word after the IDs. */
+    struct {
+        ConsoleIds id;
+        int unk14;
+    } local;
     unsigned long long userId;
 
     if (DWCi_Acc_GetFlag_DataType(&userData->loginId) == 0) {
         return 1;
     }
-    DWC_Auth_GetId(&id);
-    if (id.isValid == 0) {
+    DWC_Auth_GetId(&local.id);
+    if (local.id.isValid == 0) {
         return 0;
     }
     userId = DWCi_Acc_GetUserId(&userData->loginId);
-    return id.userId == userId;
+    return local.id.userId == userId;
 }

@@ -1,13 +1,7 @@
 #include <nitro/types.h>
 #include "game/card_ids.h"
 
-typedef struct {
-    u16 id;
-    u16 materials[3];
-} FusionRecipe;
-
-/* Defined with a u16 key. With that here the id is cut to 16 bits first, which does not match. */
-extern void *Ov002_FindFusionRecipe(int key);
+#include "../game/ov002_fusion_recipe.h"
 
 /* Returns the number of materials of the Fusion Monster. */
 int Ov002_GetFusionMaterialCount(int fusionId)

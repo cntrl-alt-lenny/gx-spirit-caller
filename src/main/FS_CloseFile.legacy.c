@@ -1,11 +1,14 @@
 #include <nitro/fs_inner.h>
+#include "game/file_system.h"
 
-int FS_CloseFile(int *file) {
-    if (FSi_SendCommand(file, 8) == 0) {
+int FS_CloseFile(void *arg) {
+    FsFile *file = arg;
+
+    if (FSi_SendCommand(file, FS_COMMAND_CLOSE) == 0) {
         return 0;
     }
-    file[2] = 0;
-    file[4] = 14;
-    file[3] &= ~0x30;
+    file->archive = 0;
+    file->command = FS_COMMAND_NONE;
+    file->flags &= ~(FS_FILE_IS_FILE | FS_FILE_IS_DIR);
     return 1;
 }

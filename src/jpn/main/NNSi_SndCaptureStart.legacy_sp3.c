@@ -1,6 +1,6 @@
 #include <nitro/os_cache.h>
 #include <nnsys/snd.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 /* The sound timers count at this rate. */
 #define SND_TIMER_CLOCK 0xffb0ff

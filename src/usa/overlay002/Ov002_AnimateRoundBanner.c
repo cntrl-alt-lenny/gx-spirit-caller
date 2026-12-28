@@ -12,7 +12,7 @@ extern void MTX_Rot22_(int *matrix, int a, int b);
 extern void MTX_ScaleApply22(int *in, int *out, int m01, int m23);
 extern void G2x_SetPlaneBrightness(volatile u16 *, int, int);
 extern void G2x_SetBGyAffine_(u32, const struct Mtx22 *, int, int, int, int);
-extern void Ov002_StartDuelBannerMode(int *banner, unsigned int mode, int index);
+extern void Ov002_StartDuelBannerMode(Ov002Banner *banner, unsigned int mode, int index);
 extern const short gSinCosTable[];
 extern char gOv002_MainBg2Transform[];
 extern char gOv002_MainBg3Transform[];
@@ -37,7 +37,7 @@ void Ov002_AnimateRoundBanner(Ov002Banner *banner) {
         }
         MTX_ScaleApply22(m._, m._, scale, scale);
         G2x_SetBGyAffine_((u32)gOv002_MainBg2Transform, &m, 128, 20, 0, -56);
-        G2x_SetBlendAlpha_((int *)0x04000050, 4, 63, frame, left);
+        G2x_SetBlendAlpha_((volatile unsigned short *)0x04000050, 4, 63, frame, left);
         {
             u32 bits = (*(volatile u32 *)0x04000000 & 0x1f00) >> 8;
             *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x1f00) | ((bits | 4) <<
@@ -62,7 +62,7 @@ void Ov002_AnimateRoundBanner(Ov002Banner *banner) {
         scale = 0x1000 - left * 3072 / 16;
         MTX_SetScale22_((int *)&m, scale, scale);
         G2x_SetBGyAffine_((u32)gOv002_MainBg3Transform, &m, 128, 20, 0, -96);
-        G2x_SetBlendAlpha_((int *)0x04000050, 8, 63, frame, left);
+        G2x_SetBlendAlpha_((volatile unsigned short *)0x04000050, 8, 63, frame, left);
         {
             u32 bits = (*(volatile u32 *)0x04000000 & 0x1f00) >> 8;
             *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x1f00) | ((bits | 8) <<
@@ -99,7 +99,7 @@ void Ov002_AnimateRoundBanner(Ov002Banner *banner) {
         }
         break;
     case 6:
-        Ov002_StartDuelBannerMode(&banner->mode, BANNER_OPENING, 0);
+        Ov002_StartDuelBannerMode(banner, BANNER_OPENING, 0);
         break;
     }
 }

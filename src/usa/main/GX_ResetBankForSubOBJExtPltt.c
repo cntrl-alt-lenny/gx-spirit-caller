@@ -1,7 +1,7 @@
 #define DISPCNT (*(volatile unsigned int *)0x04001000)
 
-extern unsigned short resetBankForX_(void *arg);
-extern char gVramBankState_SubObjExtPltt[];
+extern unsigned short resetBankForX_(unsigned short *arg);
+extern unsigned short gVramBankState_SubObjExtPltt[];
 
 int GX_ResetBankForSubOBJExtPltt(void) {
     DISPCNT &= ~0x80000000;

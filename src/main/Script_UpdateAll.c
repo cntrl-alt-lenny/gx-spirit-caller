@@ -7,7 +7,8 @@ extern int ScriptObject_Compare(ScriptObjectState *object, u32 flags, int index,
 /* Per-frame updates for object types 1 to 6. */
 struct ScriptCamera;
 extern int Script_UpdateCamera(struct ScriptCamera *camera);
-extern int Script_UpdateLights(void *object);
+struct ScriptLightSet;
+extern int Script_UpdateLights(struct ScriptLightSet *object);
 struct ScriptModel;
 extern int Script_UpdateModel(struct ScriptModel *model);
 extern int Script_UpdateBackground(void *object);

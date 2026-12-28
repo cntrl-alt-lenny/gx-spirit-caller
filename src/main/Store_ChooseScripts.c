@@ -18,7 +18,8 @@ typedef struct {
     u32 other : 16;
 } Entry;
 
-extern char *GetSystemWork(void);
+struct SavedSystem;
+extern struct SavedSystem *GetSystemWork(void);
 extern int SysWork_GetWeekday(void);
 extern int Store_GetClerk(void);
 extern int Store_TakeNewPackMarks(void);

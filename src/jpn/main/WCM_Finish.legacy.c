@@ -1,5 +1,5 @@
 #include <nitro/os_irq.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 extern WcmWork *gWcmWork;
 

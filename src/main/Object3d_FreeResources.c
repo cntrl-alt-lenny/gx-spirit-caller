@@ -3,10 +3,10 @@
 
 extern void Task_InvokeLocked(void *block);
 extern int Object3d_FreeNodeAnimation(void *block);
-extern int Object3d_FreeColourTracks(void *group);
+extern int Object3d_FreeColourTracks(ColourTracks *group);
 extern int Object3d_FreeMatrixTracks(MatrixTracks *group);
-extern int Object3d_FreeTextureTracks(void *list);
-extern int Object3d_FreeVisibilityTracks(void *list);
+extern int Object3d_FreeTextureTracks(TextureTracks *list);
+extern int Object3d_FreeVisibilityTracks(VisibilityTracks *list);
 extern int Object3d_FreeColourStates(void *block);
 extern int Object3d_FreeMatrixStates(void *block);
 extern int Object3d_FreeTextureStates(void *block);

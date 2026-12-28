@@ -1,4 +1,4 @@
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;

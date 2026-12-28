@@ -187,7 +187,7 @@ other compared public projects. The last column names a function that shows it.
 | Constants stay inside a loop (1.2) | More than one block enters the loop, or it is not entered directly | `func_0205cbb8` |
 | Constants have left a loop that should keep them | A call in the loop passes an address as `int`. Declare the parameter as a pointer | `func_0205cbb8` |
 | Two loads keep their source order against the scheduler | Both are `volatile` | `DwcMatch_QueryServers` |
-| An address is split into two parts | The parts show the real structure inside the structure | `func_02032998` |
+| An address is split into two parts | The parts show the real structure inside the structure | `Wifi_OnFriendRemoved` |
 | The right side of a sum comes first (1.2) | That is the compiler's order of evaluation | `GetCharIndex1D` |
 | Load, store, load, store before a call | The arguments are separate | `func_0205cbb8`, call of `func_0205fd94` |
 | Load, load, store, store before a call | A structure is copied or passed by value | `func_0205cbb8`, `callback` |

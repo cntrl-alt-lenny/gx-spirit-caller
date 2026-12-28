@@ -21,7 +21,7 @@ int Ov006_RunLimitListScene(void) {
 }
 
 int Ov006_InitLimitList(void) {
-    CardData_SetWork(gOv006_LimitListTexts);
+    CardData_SetWork(&gOv006_LimitListTexts);
     CardData_Load(gSave.language);
     GameText_Load(gSave.language);
     Text_LoadFonts(FONTS);

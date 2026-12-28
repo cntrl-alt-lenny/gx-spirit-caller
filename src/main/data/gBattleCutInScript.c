@@ -1,10 +1,10 @@
 /* gBattleCutInScript: the script that Ov002_UpdateBattleDamageEffect keeps as `cutIn`. */
 #include "game/script_player.h"
 
-extern char data_020cd488[];
-extern char data_020cd56c[];
-extern char data_020cd704[];
-extern char data_020cd958[];
+extern char gBattleCutInModelCommands0[];
+extern char gBattleCutInModelCommands1[];
+extern char gBattleCutInModelCommands2[];
+extern char gBattleCutInModelCommands3[];
 
 struct {
     unsigned int begin;
@@ -13,10 +13,10 @@ struct {
 } gBattleCutInScript = {
     SCRIPT_BEGIN,
     {
-        { data_020cd488, 3 },
-        { data_020cd56c, 3 },
-        { data_020cd704, 3 },
-        { data_020cd958, 3 },
+        { gBattleCutInModelCommands0, 3 },
+        { gBattleCutInModelCommands1, 3 },
+        { gBattleCutInModelCommands2, 3 },
+        { gBattleCutInModelCommands3, 3 },
     },
     SCRIPT_END,
 };

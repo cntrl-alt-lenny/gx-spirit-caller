@@ -1,5 +1,5 @@
 #include <nitro/snd.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 extern SndCapture gNNSi_SndCaptureState;
 extern void SND_StopTimer(int channels, int captures, unsigned int alarms, int flags);

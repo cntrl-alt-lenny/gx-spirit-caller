@@ -1,36 +1,27 @@
-/* Mode 1 stops after reading. Mode 2 only processes data already in memory. */
-typedef struct LoadRequest {
-    int type;
-    signed char name[0x20];
-    int texture, palette;
-    void **out;
-    void (*callback)(void *arg);
-    void *arg;
-    void *data;
-} LoadRequest;
+#include "../game/script_load_request.h"
 
 typedef struct {
     char pad0[0x12b4];
-    LoadRequest entries[0x90];
+    ScriptLoadRequest entries[0x90];
     short end, start;
 } LoadQueue;
 
 extern LoadQueue gScriptShared;
 extern char gCardTexture16PathMarker[], gLoadQueueCard128Folder[], gMonsterPictureFolder[], gLoadQueueCardPictureDir[];
-extern void *File_Load(void *path, int alignment, int group);
+extern void *File_Load(const char *path, int alignment, int group);
 extern void Task_Invoke(void *block);
-extern int String_Find(const void *text, const void *pattern);
-extern int GraphicsLoad_Run(void *load);
+extern int String_Find(const char *text, const char *pattern);
 struct GraphicsFile;                /* game/graphics_file.h */
 extern int Texture_Load(struct GraphicsFile *file, int texture, int palette);
 extern void *Card_LoadSmallPicture(int id);
 extern void *Card_LoadTexture16(int card);
 extern void *Card_LoadTexture128(int id);
-extern void *MonsterPicture_Load(signed char *path);
+extern void *MonsterPicture_Load(char *path);
 
+/* Mode 1 stops after reading. Mode 2 only processes data already in memory. */
 int LoadQueue_Run(int mode) {
     LoadQueue *block = &gScriptShared;
-    LoadRequest *entry;
+    ScriptLoadRequest *entry;
 
     if (gScriptShared.start == gScriptShared.end) {
         return 0;
@@ -58,7 +49,7 @@ int LoadQueue_Run(int mode) {
             break;
         case 1:
             entry->data = File_Load(entry->name, 4, 0);
-            *entry->out = entry->data;
+            entry->out->file = entry->data;
             break;
         case 2:
             if (String_Find(entry->name, gLoadQueueCardPictureDir) >= 0) {
@@ -68,7 +59,7 @@ int LoadQueue_Run(int mode) {
             } else {
                 entry->data = File_Load(entry->name, 4, 0);
             }
-            *entry->out = entry->data;
+            entry->out->file = entry->data;
             break;
         }
         if (mode == 1) {

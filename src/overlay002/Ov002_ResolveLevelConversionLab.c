@@ -7,9 +7,9 @@ extern int gOv002_PlayerTypes[];
 
 extern int Ov002_RunCanActivateTest(Ov002Effect *effect, Ov002Effect *context);
 extern int Ov002_GetOwnListableHandAction(int a, int b, int c);
-extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int,int,int));
+extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
 extern void Ov002_ShowPrompt(int player, int text);
-extern void func_ov002_022592ec(Ov002AiFilter filter);
+extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern void Ov002_QueueShowHandCard(int player, int copy);
 extern void Ov002_RequestDieRoll(int player, int slot);
@@ -26,7 +26,7 @@ int Ov002_ResolveLevelConversionLab(Ov002Effect *self, Ov002Effect *arg1) {
             Ov002_AiPickTarget(self->player, self->id, Ov002_GetOwnListableHandAction);
         } else {
             Ov002_ShowPrompt(self->player, 0x49);
-            func_ov002_022592ec(Ov002_GetOwnListableHandAction);
+            Ov002_StartKind7LocalSelection(Ov002_GetOwnListableHandAction);
         }
         return 0x7f;
     case 0x7f:

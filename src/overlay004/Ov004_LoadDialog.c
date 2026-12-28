@@ -13,7 +13,7 @@ int Ov004_LoadDialog(Dialog *dialog) {
     *textControl = (*textControl & BGCNT_KEEP) | BG_MAP(0) | BG_TILES(6) | BG_HEIGHT_512;
     *textControl = *textControl & ~BGCNT_PRIORITY;
     {
-        BackgroundLoad load;
+        GraphicsLoadRequest load;
         int paletteOffset = 2 * PALETTE_SIZE;
 
         GraphicsLoad_Init(&load);

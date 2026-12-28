@@ -1,10 +1,11 @@
+struct Ov002ActionMenu;
 #include "../game/ov002_buttons.h"
 
 struct SoundEntry;
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
-extern void Ov002_SetActionMenuEntry(int *menu, int button, int action);
+extern void Ov002_SetActionMenuEntry(struct Ov002ActionMenu *menu, int button, int action);
 
-int Ov002_OpenActionMenu(Ov002ButtonPanel *self, int selectFirst) {
+int Ov002_OpenActionMenu(Ov002ActionMenu *self, int selectFirst) {
     int count;
     int button;
 
@@ -22,7 +23,7 @@ int Ov002_OpenActionMenu(Ov002ButtonPanel *self, int selectFirst) {
     }
     Sound_PlayEffect(0x3a, 0x3a - 0x3b, 0, 1);
     self->current = selectFirst - 1;
-    self->opening = 4;
+    self->buttons.opening = 4;
     self->changed = 2;
     button = 0;
     count = self->count;
@@ -30,7 +31,7 @@ int Ov002_OpenActionMenu(Ov002ButtonPanel *self, int selectFirst) {
         return count;
     }
     do {
-        Ov002_SetActionMenuEntry((int *)self, button, self->actions[button]);
+        Ov002_SetActionMenuEntry(self, button, self->actions[button]);
         count = self->count;
         button++;
     } while (button < count);

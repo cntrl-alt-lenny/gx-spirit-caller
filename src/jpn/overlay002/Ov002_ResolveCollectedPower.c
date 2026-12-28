@@ -3,7 +3,7 @@
 extern int Ov002_IsEquipCardAt(int player, int slot, int id);
 extern int Ov002_GetSlotLinkKind(int player, int slot, int sourcePlayer, int sourceSlot);
 extern int Ov002_CanRetargetEquip(int player, int slot, int targetPlayer, int targetSlot);
-extern void Ov002_ChangeEquipTarget(int equip, int target);
+extern void Ov002_ChangeEquipTarget(u16 equip, u16 target);
 extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);

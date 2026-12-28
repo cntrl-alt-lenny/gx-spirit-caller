@@ -2,7 +2,7 @@
 
 #include <nitro/math_crc.h>
 
-u32 Save_GetChecksum(void *data, u32 length) {
+u32 Save_GetChecksum(const void *data, u32 length) {
     u32 table[256];
 
     MATHi_CRC32InitTableRev(table, 0xedb88320u);

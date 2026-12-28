@@ -2,6 +2,6 @@
 
 extern void *Task_PostLocked(int size, int alignment, int group);
 
-void *Link_AllocMemory(int a, int b, int _unused, int d) {
-    return Task_PostLocked(a, b, 0);
+void *Link_AllocMemory(int size, int alignment) {
+    return Task_PostLocked(size, alignment, 0);
 }

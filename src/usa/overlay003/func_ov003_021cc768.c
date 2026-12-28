@@ -1,61 +1,63 @@
-typedef struct { int pad[3]; int count, choice; } State;
-typedef struct { int pad[17]; int choice; } Global;
-typedef struct { unsigned short x,y; unsigned char w,h; } Rect;
-extern Global gOv003_SceneState;
-extern int gDuelPlayerControls[];
-extern char gSharedState[];
-extern unsigned short gKeys[];
-extern Rect gOv003_Buttons[];
-extern void *Touch_IsHeldRaw(void);
-extern int Link_GetKind(void);
-extern int Link_IsHost(void);
-struct SoundEntry;
-extern struct SoundEntry *Sound_PlayEffect(int,int,int,int);
-extern int Ov003_IsTouchInRect(int,void *);
-extern int Ov003_IsReleaseInRect(int,void *);
-int Ov003_ChooseHand(int arg) {
-    Global *g = &gOv003_SceneState;
-    State *s = (State *)arg;
+#include "../game/ov003_core.h"
+
+#define WIFI_TIME (10 * 60)         /* frames */
+
+/* The keys or the touch screen choose one of the three coins. Returns 1 when that is done. */
+int Ov003_ChooseHand(Janken *janken) {
+    JankenData *data = &gOv003_SceneState;
     int i;
-    if (gDuelPlayerControls[*(int *)(gSharedState+0xc3c)] == 1) {
-        g->choice = !Link_IsHost();
-        s->choice = g->choice;
+
+    /* Without a player the hand only depends on which console this is. */
+    if (gDuelPlayerControls[gSharedState.player] == CONTROL_COMPUTER) {
+        data->playerHand = !Link_IsHost();
+        janken->hand = data->playerHand;
         return 1;
     }
-    if (Link_GetKind() == 2) {
-        s->count++;
-        if (s->count >= 600) { g->choice=s->choice; return 1; }
+    if (Link_GetKind() == LINK_WIFI) {
+        janken->timer++;
+        if (janken->timer >= WIFI_TIME) {
+            data->playerHand = janken->hand;
+            return 1;
+        }
     }
-    if (gKeys[0x29]) {
-        if (gKeys[0x2b] & 0x10) {
-            s->choice++;
-            if (s->choice > 2) s->choice=0;
-            Sound_PlayEffect(56,-1,0,1);
-        } else if (gKeys[0x2b] & 0x20) {
-            s->choice--;
-            if (s->choice < 0) s->choice=2;
-            Sound_PlayEffect(56,-1,0,1);
-        } else if (gKeys[0x2a] & 1) {
-            g->choice=s->choice; return 1;
+    if (gKeys.held) {
+        if (gKeys.repeated & KEY_RIGHT) {
+            janken->hand++;
+            if (janken->hand > HANDS - 1) {
+                janken->hand = 0;
+            }
+            PLAY_SOUND(SOUND_CURSOR);
+        } else if (gKeys.repeated & KEY_LEFT) {
+            janken->hand--;
+            if (janken->hand < 0) {
+                janken->hand = HANDS - 1;
+            }
+            PLAY_SOUND(SOUND_CURSOR);
+        } else if (gKeys.pressed & KEY_A) {
+            data->playerHand = janken->hand;
+            return 1;
         }
     } else if (Touch_IsHeldRaw()) {
-        for (i=0; i<3; i++) {
-            if (Ov003_IsTouchInRect(arg,&gOv003_Buttons[i]) && s->choice != i) {
-                s->choice=i;
-                Sound_PlayEffect(56,-1,0,1);
+        for (i = 0; i < HANDS; i++) {
+            if (Ov003_IsTouchInRect(janken, &gOv003_Buttons.list[i]) && janken->hand != i) {
+                janken->hand = i;
+                PLAY_SOUND(SOUND_CURSOR);
                 return 0;
             }
         }
         return 0;
     } else {
-        int j; Rect *rect; for (j=0,rect=gOv003_Buttons; j<3; j++,rect++) { if (Ov003_IsReleaseInRect(arg,rect)) {
-                g->choice=s->choice;
-                Sound_PlayEffect(58,-1,0,1);
+        int j;
+        JankenButton *button;
+
+        for (j = 0, button = gOv003_Buttons.list; j < HANDS; j++, button++) {
+            if (Ov003_IsReleaseInRect(janken, button)) {
+                data->playerHand = janken->hand;
+                PLAY_SOUND(SOUND_DECIDE);
                 return 1;
             }
         }
     }
     return 0;
 }
-
 

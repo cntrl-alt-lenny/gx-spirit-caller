@@ -69,7 +69,7 @@ void Mb_HandleChildWirelessEvent(WmEvent *event) {
         link->isScanning = 1;
         link->scansAllChannels = 1;
         Mb_ReportWirelessError(WM_COMMAND_START_SCAN,
-            WM_StartScan((int)Mb_HandleChildWirelessEvent, &gMbScanParam));
+            WM_StartScan(Mb_HandleChildWirelessEvent, &gMbScanParam));
         break;
     case WM_COMMAND_START_SCAN: {
         WmScanEvent *scan = &event->scan;
@@ -91,7 +91,7 @@ void Mb_HandleChildWirelessEvent(WmEvent *event) {
                 MBi_CommEnd();
             }
             Mb_ReportWirelessError(WM_COMMAND_START_SCAN,
-                WM_StartScan((int)Mb_HandleChildWirelessEvent, &gMbScanParam));
+                WM_StartScan(Mb_HandleChildWirelessEvent, &gMbScanParam));
             break;
         case WM_STATECODE_PARENT_NOT_FOUND:
             link->eventCallback(MB_EVENT_PARENT_NOT_FOUND, event);
@@ -102,7 +102,7 @@ void Mb_HandleChildWirelessEvent(WmEvent *event) {
                 MBi_CommEnd();
             }
             Mb_ReportWirelessError(WM_COMMAND_START_SCAN,
-                WM_StartScan((int)Mb_HandleChildWirelessEvent, &gMbScanParam));
+                WM_StartScan(Mb_HandleChildWirelessEvent, &gMbScanParam));
             break;
         default:
             link->eventCallback(MB_EVENT_WIRELESS_ERROR, event);
@@ -116,7 +116,7 @@ void Mb_HandleChildWirelessEvent(WmEvent *event) {
             return;
         }
         Mb_ReportWirelessError(WM_COMMAND_START_CONNECT,
-            WM_StartConnectEx((int)Mb_HandleChildWirelessEvent, link->parent, 0, 1, 0));
+            WM_StartConnectEx(Mb_HandleChildWirelessEvent, link->parent, 0, 1, 0));
         break;
     case WM_COMMAND_START_CONNECT: {
         WmConnectEvent *connect = &event->connect;

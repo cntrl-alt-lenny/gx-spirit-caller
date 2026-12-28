@@ -7,7 +7,7 @@ extern int Card_AllowsFusionSummon(int a0);
 extern int Card_AllowsFusionSubstitute(int x);
 extern int Ov002_IsCardProhibited(int cardId, int copy);
 extern void *Ov002_FindHandOrFieldFusionMaterial(int a);
-extern s32 Ov002_FindInHand(u32 player, u32 copy);
+extern s32 Ov002_FindInHand(int player, u32 copy);
 extern u32 Ov002_FindCard(u32 copy);
 
 /* Whether the player's hand and monsters hold all materials of the Fusion Monster. Records the

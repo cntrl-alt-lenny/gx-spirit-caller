@@ -1,13 +1,9 @@
 #include <nitro/os_thread.h>
 #include <nitro/os_irq.h>
 
-typedef struct Container {
-    void *head;
-    void *f04;
-} Container;
 
 extern void OSi_DequeueItem(OSThread *thread, OSMutex *mutex);
-extern void OS_WakeupThread(Container *c);
+extern void OS_WakeupThread(OSThreadQueue *c);
 extern OSThreadInfo gOsThreadInfo;
 
 void OS_UnlockMutex(OSMutex *mutex) {
@@ -18,7 +14,7 @@ void OS_UnlockMutex(OSMutex *mutex) {
         if (mutex->count == 0) {
             OSi_DequeueItem(thread, mutex);
             mutex->thread = 0;
-            OS_WakeupThread((Container *)mutex);
+            OS_WakeupThread(&mutex->waiting);
         }
     }
     OS_RestoreIrq(irq);

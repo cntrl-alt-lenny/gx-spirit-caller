@@ -10,8 +10,7 @@ typedef struct { unsigned int id : 8; unsigned int rest : 24; } Id;
 extern RandomState gRandom;
 extern char gSave[];
 extern char *GetSystemWork(void);
-/* This caller uses the ID returned through the thunk from SysWork_GetDuelist. */
-extern int SysWork_GetDuelistThunk(void *p);
+extern int SysWork_GetDuelistThunk(void);
 extern int Duelist_IsFirstMeeting(int p0);
 extern void Duelist_SetMet(int a0, int v);
 extern int Story_GetChapter(void);
@@ -34,7 +33,7 @@ static inline unsigned int roll(void) {
 
 void StoryEvent_HandleMeeting(void) {
     char *s = GetSystemWork();
-    int id = SysWork_GetDuelistThunk(s);
+    int id = SysWork_GetDuelistThunk();
     int active = 0;
     int kind;
 

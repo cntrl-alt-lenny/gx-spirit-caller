@@ -1,7 +1,7 @@
 #include <nitro/os_sync.h>
 #include "game/dwc_http.h"
 
-extern void OS_GetLowEntropyData(void *out);
+extern void OS_GetLowEntropyData(unsigned int *out);
 extern void CPS_SslAddRandomSeed(void *data, int size);
 extern void OS_Sleep(unsigned int delay);
 

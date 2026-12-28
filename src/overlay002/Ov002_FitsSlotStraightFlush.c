@@ -1,6 +1,6 @@
 /* Ov002_FitsSlotStraightFlush: guard chain (player!=effect->player, 5<=idx<10,
  * slot.id!=0) to a shared "return 0" tail; else forward to
- * func_ov002_021c2084 as a boolean. */
+ * Ov002_CanEffectDestroySlot as a boolean. */
 #include "ov002_core.h"
 #include "game/ov002_effect.h"
 
@@ -16,10 +16,10 @@ int Ov002_FitsSlotStraightFlush(Ov002Effect *effect, int player, int idx) {
     }
     {
         char *row = gOv002_Duel + (player & 1) * 0x868;
-        struct Ov002Slot *slot = (struct Ov002Slot *)(idx * 20 + row + 0x30);
+        Ov002CardWord *slot = (Ov002CardWord *)(idx * 20 + row + 0x30);
         if (slot->id == 0) {
             return 0;
         }
     }
-    return func_ov002_021c2084(effect, player, idx, 0) != 0;
+    return Ov002_CanEffectDestroySlot(effect, player, idx, 0) != 0;
 }

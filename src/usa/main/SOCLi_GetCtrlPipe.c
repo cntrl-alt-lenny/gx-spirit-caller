@@ -1,14 +1,10 @@
-typedef struct {
-    char _pad[0x64];
-    void *f_64;
-    void *f_68;
-} state_64_68_t;
+#include "../game/sockets.h"
 
-void *SOCLi_GetCtrlPipe(state_64_68_t *p) {
-    void *v = p->f_64;
+CommandPipe *SOCLi_GetCtrlPipe(Socket *socket) {
+    void *pipe = socket->recvPipe;
 
-    if (v == 0) {
-        v = p->f_68;
+    if (pipe == 0) {
+        pipe = socket->sendPipe;
     }
-    return v;
+    return pipe;
 }

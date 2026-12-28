@@ -5,7 +5,7 @@ extern void Ov002_ShowPrompt(int player, int text);
 extern int Ov002_DestroySlot(Ov002Effect *effect, int player, int slot);
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
-extern int Ov002_CountSlotsWhere(void *effect, Ov002SlotTest test);
+extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
 extern int Ov002_FitsSlotDestroyAllMonsters(Ov002Effect *effect, int player, int slot);
 extern void Ov002_StartSlotSelection(int player, int selectionCard, int filter);
 extern int Ov002_IsTargetPicked(void);

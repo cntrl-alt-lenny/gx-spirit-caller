@@ -1,3 +1,5 @@
+#include "../game/ov002_effect.h"
+
 /* Ov002_CanActivateRingOfDefense: arg1-only variant (self unused).
  *
  * Orig (60 B):
@@ -5,7 +7,7 @@
  *   movs r4, r1                ; r4 = arg1, flags
  *   moveq r0, #0
  *   popeq {r4, pc}             ; if arg1 == 0, return 0
- *   ldrh r0, [r4]              ; r0 = arg1->f0
+ *   ldrh r0, [r4]              ; r0 = arg1->id
  *   bl Card_GetType
  *   cmp r0, #23
  *   movne r0, #0
@@ -18,16 +20,12 @@
  *   pop {r4, pc}
  */
 
-struct F0220c010_Arg {
-    unsigned short f0;
-};
-
 extern unsigned int Card_GetType(int id);
-extern int Ov002_GetEffectDamageSides(struct F0220c010_Arg *self);
+extern int Ov002_GetEffectDamageSides(Ov002Effect *effect);
 
-int Ov002_CanActivateRingOfDefense(int self_unused, struct F0220c010_Arg *arg1) {
+int Ov002_CanActivateRingOfDefense(Ov002Effect *self_unused, Ov002Effect *arg1) {
     (void)self_unused;
     if (arg1 == 0) return 0;
-    if (Card_GetType(arg1->f0) != 23) return 0;
+    if (Card_GetType(arg1->id) != 23) return 0;
     return Ov002_GetEffectDamageSides(arg1) != 0;
 }

@@ -1,6 +1,6 @@
 #include "game/ov002_ai.h"
 
-extern int Ov002_CountFaceUpMonstersWhere(int player, void *fn);
+extern int Ov002_CountFaceUpMonstersWhere(int player, int (*fn)(int cardId));
 extern int Card_IsNormalMonster(int id);
 extern int Ov002_AiCompareBoards(int player);
 extern int Ov002_AiAcceptsFieldDuplicate(Ov002Effect *effect, Ov002Effect *previous);

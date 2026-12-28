@@ -2,11 +2,11 @@
 #include "game/datagrams.h"
 
 extern int Dwc_FindFreeConnectionSlot(void);                    /* a free connection slot, or -1 */
-extern void **func_020467e4(int slot);             /* the slot's connection */
+extern struct Gt2Connection **Dwc_GetConnectionSlot(int slot);             /* the slot's connection */
 extern DwcConnectionInfo *Dwc_GetConnectionInfo(int slot); /* the slot's connection data */
 extern unsigned int strtoul(const char *text, char **end, int base);
 extern void Gt2_RejectAttempt(void *connection, char *message, int length);
-extern int Gt2_AcceptAttempt(void *connection, void *callbacks);
+extern int Gt2_AcceptAttempt(Gt2Connection *connection, Gt2Callbacks *callbacks);
 extern char gDwcMatchInitStateRejectText[]; /* "Init state" */
 extern char gDwcMatchServerFullReason[]; /* "Server full" */
 extern char gDwcMatchUnknownAttemptText[]; /* "Unknown connect attempt" */
@@ -20,7 +20,7 @@ void DwcMatch_HandleIncomingConnection(Gt2Socket *socket, Gt2Connection *connect
     DwcMatchWork *other;
     int value;
     DwcConnectionInfo *info;
-    void **held;
+    Gt2Connection **held;
 
     if (!DWC_MATCH || DWC_MATCH->state != DWC_STATE_CONNECT || DWC_MATCH->isCancelling != 0) {
         Gt2_RejectAttempt(connection, gDwcMatchInitStateRejectText, -1);
@@ -59,7 +59,7 @@ void DwcMatch_HandleIncomingConnection(Gt2Socket *socket, Gt2Connection *connect
         if (value >= 0xffff) value = 0xffff;
         DWC_MATCH->latency = value;
     }
-    held = func_020467e4(slot);
+    held = Dwc_GetConnectionSlot(slot);
     info = Dwc_GetConnectionInfo(slot);
     *held = connection;
     work = DWC_MATCH;

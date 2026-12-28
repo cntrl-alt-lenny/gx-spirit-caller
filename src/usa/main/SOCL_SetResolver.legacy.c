@@ -4,7 +4,7 @@ typedef struct {
 } pair_0206e1e8_t;
 
 extern pair_0206e1e8_t gDnsServers;
-extern int SOCL_GetHostID(void);
+extern unsigned int SOCL_GetHostID(void);
 
 int SOCL_SetResolver(int a, int b) {
     if (SOCL_GetHostID() == 0) {

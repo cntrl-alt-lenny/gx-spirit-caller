@@ -1,9 +1,9 @@
 #include "../game/ov002_effect_steps.h"
 
 extern int gOv002_PlayerTypes[];
-extern void Ov002_SendSlotsWithoutSourceId(unsigned short *p, int arg1);
+extern void Ov002_SendSlotsWithoutSourceId(Ov002Effect *effect, int arg1);
 extern int Ov002_EffectFitsUnmarkedSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_CountSlotsWhere(void *effect, Ov002SlotTest test);
+extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
 extern int Ov002_IsTargetPicked(void);
 extern void Ov002_RecordSelectedAction(int player, int area, int index, int action);
 
@@ -57,7 +57,7 @@ int Ov002_StartEmergencyProvisions(Ov002Effect *self, Ov002Effect *other) {
         EFFECTS.startState++;
         return 0;
     case 3:
-        Ov002_SendSlotsWithoutSourceId((unsigned short *)self,
+        Ov002_SendSlotsWithoutSourceId(self,
                 self->targets[0] | (self->targets[1] << 16));
         self->targets[0] = self->targets[2];
         EFFECTS.startState++;

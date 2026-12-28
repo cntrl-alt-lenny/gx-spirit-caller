@@ -7,7 +7,7 @@ extern void Ov002_SendHandCardToGrave(int player, void *card, int flags);
 extern int Ov002_SendSlotsToGrave(Ov002Effect *effect, int mask);
 extern void Ov002_AddPlayerEffect(int player,int b,int c,int d);
 extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_CountFittingSlots(void *effect);
+extern int Ov002_CountFittingSlots(Ov002Effect *effect);
 extern void Ov002_StartSlotSelection(int player,int selectionCard,int filter);
 extern int Ov002_IsTargetPicked(void);
 int Ov002_ResolveLastTurn(Ov002Effect *self) {

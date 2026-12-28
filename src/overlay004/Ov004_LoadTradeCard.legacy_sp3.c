@@ -2,7 +2,7 @@
 
 /* The small picture of a card; slots 0 to 9 are the player's, 10 to 19 the opponent's. */
 void Ov004_LoadTradeCard(int slot, int card) {
-    BackgroundLoad picture;
+    GraphicsLoadRequest picture;
     void *file = Card_LoadSmallPicture(card);
 
     GraphicsLoad_Init(&picture);

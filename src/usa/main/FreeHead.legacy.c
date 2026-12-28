@@ -1,4 +1,4 @@
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 /* Frees everything taken from the start of a frame heap. */
 void FreeHead(FndHeapHead *heap) {

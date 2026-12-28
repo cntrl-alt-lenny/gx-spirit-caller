@@ -5,7 +5,7 @@
 extern char gOv002_Duel_BattlePosition[], gOv002_Duel_SlotCounter[];
 extern unsigned int Card_GetType(int id), Card_GetAttribute(int id);
 extern int Card_IsToon(int id), Card_IsArchfiend(int id), Card_IsAmazoness(int id),
-        Card_IsThreePartMonsterGroup(int card), Card_IsHarpie(int id), func_0202f59c(int card);
+        Card_IsThreePartMonsterGroup(int card), Card_IsHarpie(int id), Card_IsInSet1AD6_1AD7_1AD8(int card);
 extern int Ov002_GetSlotCardId(int player, int slot),
         Ov002_GetSpellImmunityMask(int player, int slot),
         Ov002_GetTrapImmunityMask(int player, int slot);
@@ -181,7 +181,7 @@ int Ov002_CanAttackMonster(
                     targetPlayer, targetSlot, HERO_RING, 1 - player) &&
                 trapImmune <= 0 && Ov002_GetSlotAttack(player, slot) >= 1900)
             return 0;
-        if (func_0202f59c(targetId) && Ov002_CountActiveCardsOf(targetPlayer, 0x1aeb, -1))
+        if (Card_IsInSet1AD6_1AD7_1AD8(targetId) && Ov002_CountActiveCardsOf(targetPlayer, 0x1aeb, -1))
             return 0;
     }
     if (checkRestrictions) {

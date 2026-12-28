@@ -11,7 +11,7 @@ extern char *gGsLocalHostAddressList[2];
 extern int gGsLocalHostAddress;
 extern char *gGsLocalHostAliases[];
 extern char gGsLocalHostName[];
-extern int SOCL_GetHostID(void);
+extern unsigned int SOCL_GetHostID(void);
 extern void SOC_U32to4U8(unsigned int v, unsigned char *dst);
 
 HostEnt *Gs_GetLocalHost(void) {

@@ -7,27 +7,26 @@
 enum { SERVER_GO_ON = 1, SERVER_REFUSED_BIT_0, SERVER_REFUSED_BIT_1 };
 
 extern int Dwc_HandleLinkLoss(void);
-extern void Dwc_HandleBuddyMessage(GpConnection **gp, GpMessage *message, int unused);
-extern void Dwc_HandleGpError(GpConnection **gp, GpError *error, int unused);
+extern void Dwc_HandleBuddyMessage(GpConnection **gp, void *reply, void *user);
+extern void Dwc_HandleGpError(GpConnection **gp, void *reply, void *user);
 extern int Dwc_CheckGpResult(int result);
-extern void func_0204666c(void);
+extern void Dwc_OnLinkLossStub(void);
 extern void DwcLogin_FailLogin(int error, int detail);
 extern void DwcLogin_UpdateLogin(void);
 extern void DwcLogin_StartLogin(void);
-struct GpStatusEvent;
-extern void DwcFriends_NotifyBuddyStatus(GpConnection **gp, struct GpStatusEvent *event);
-extern void DwcFriends_HandleBuddyRequest(GpConnection **gp, void *event);
+extern void DwcFriends_NotifyBuddyStatus(GpConnection **gp, void *reply, void *user);
+extern void DwcFriends_HandleBuddyRequest(GpConnection **gp, void *reply, void *user);
 extern void DwcFriends_UpdateFriends(void);
 extern void DwcMatch_UpdateMatch(int runMatchLogic);
 extern void DwcData_UpdateTransfers(void);
 extern int Gs_PollAvailability(void);
-extern int Gp_SetCallback(GpConnection **gp, int event, int callback, int arg);
+extern int Gp_SetCallback(GpConnection **gp, int event, GpCallbackFunction callback, void *user);
 extern int Gp_InitConnection(GpConnection **gp, int productId, int unk2);
 extern void GsReport_StopReporting(GsReport *report);
 
 void Dwc_UpdateSession(void) {
     if (Dwc_HandleLinkLoss() != 0) {
-        func_0204666c();
+        Dwc_OnLinkLossStub();
     }
     if (gDwcControl == 0) {
         return;
@@ -47,19 +46,19 @@ void Dwc_UpdateSession(void) {
                 return;
             }
             if (Dwc_CheckGpResult(Gp_SetCallback(&gDwcControl->gp, GP_EVENT_ERROR,
-                                                 (int)Dwc_HandleGpError, 0)) != 0) {
+                                                 Dwc_HandleGpError, 0)) != 0) {
                 return;
             }
             if (Dwc_CheckGpResult(Gp_SetCallback(&gDwcControl->gp, GP_EVENT_MESSAGE,
-                                                 (int)Dwc_HandleBuddyMessage, 0)) != 0) {
+                                                 Dwc_HandleBuddyMessage, 0)) != 0) {
                 return;
             }
             if (Dwc_CheckGpResult(Gp_SetCallback(&gDwcControl->gp, GP_EVENT_BUDDY_REQUEST,
-                                                 (int)DwcFriends_HandleBuddyRequest, 0)) != 0) {
+                                                 DwcFriends_HandleBuddyRequest, 0)) != 0) {
                 return;
             }
             if (Dwc_CheckGpResult(Gp_SetCallback(&gDwcControl->gp, GP_EVENT_STATUS,
-                                                 (int)DwcFriends_NotifyBuddyStatus, 0)) != 0) {
+                                                 DwcFriends_NotifyBuddyStatus, 0)) != 0) {
                 return;
             }
             Dwc_SetSessionState(DWC_SESSION_LOGGING_IN);

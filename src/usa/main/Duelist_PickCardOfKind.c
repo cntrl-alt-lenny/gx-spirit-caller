@@ -8,7 +8,8 @@ typedef struct {
 
 extern RandomState gRandom;
 extern const short gDuelistGiftCards[][3][10];
-extern char *GetSystemWork(void);
+struct SavedSystem;
+extern struct SavedSystem *GetSystemWork(void);
 extern int Duelist_GetPerson(int duelist);
 
 static inline unsigned int randomIndex(RandomState *rng, unsigned int limit) {

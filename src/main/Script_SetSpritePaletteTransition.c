@@ -33,7 +33,7 @@ extern void *Task_PostLocked(int size, int alignment, int group);
 extern void *File_Load(signed char *path, int alignment, int group);
 extern int String_Find(signed char *text, const char *pattern);
 struct GraphicsFile;
-extern void *GraphicsFile_GetPalette(struct GraphicsFile *file);
+extern unsigned short *GraphicsFile_GetPalette(struct GraphicsFile *file);
 extern void *SpriteFile_LoadPalette(Palette **colours, char *path);
 struct ScriptSprite;                /* game/script_objects.h: the same sprite */
 extern int LoadQueue_CancelParts(ScriptLoadCancel *cancel);

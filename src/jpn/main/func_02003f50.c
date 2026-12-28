@@ -1,191 +1,214 @@
-typedef struct Text {
-    unsigned width, height;
-    int x, y; unsigned advance, line, space;
-    unsigned mode:8; unsigned unused1:24;
-    unsigned pos:9; unsigned unused2:13; unsigned overflow:1; unsigned single:1; unsigned spaced:1; unsigned unused3:7;
-    unsigned unused4:8; unsigned right:4; unsigned bottom:4; unsigned half:1; unsigned color:4; unsigned unused5:11;
-    char *end;
-} Text;
-typedef struct {
-    int mode, reserved, colour;
-    int pad[31];
-    unsigned char *widths[9];
-} Font;
-extern Font gTextSettings;
-static inline int charWidth(unsigned char *widths, int ch) {
+#include "../game/text.h"
+
+#define CHAR_ELLIPSIS 0x85      /* in Windows-1252 (guess) */
+
+static inline int charWidth(u8 *widths, int ch) {
     return (widths[ch >> 1] >> ((ch & 1) << 2)) & 15;
 }
 
-void Text_LayoutSingleByte(Text *ctx, char *text, int a2, int x, int y, int size, void (*draw)(Text *, int, int, int, int, int)) {
-    unsigned char *widths;
-    char *p;
+/* Test the whole word before wrapping. A colour change inside it does not
+ * introduce a break. The width table stores two four-bit advances per byte. */
+void Text_LayoutSingleByte(TextState *ctx, char *text, char *tiles, int x, int y, int size,
+    DrawGlyph draw) {
+    u8 *widths;
+    char *next;
     char *end;
-    int sum;
-    char *q;
-    int pos;
+    int wordWidth;
+    char *scan;
+    int cursor;
     int advance;
-    int once;
-    int line;
+    int oneGlyph;
+    int lineHeight;
     int c;
-    int cw;
+    int glyphWidth;
     unsigned right;
     unsigned bottom;
-    if (ctx->mode != 255) pos = ctx->pos;
-    else pos = 0;
-    once = ctx->mode != 255;
+
+    if (ctx->delay != TEXT_INSTANT) {
+        cursor = ctx->cursor;
+    } else {
+        cursor = 0;
+    }
+    oneGlyph = ctx->delay != TEXT_INSTANT;
     advance = ctx->advance;
     if (advance == 0) {
-        if (ctx->half) advance = size / 2;
-        else advance = 0;
+        if (ctx->fixed) {
+            advance = size / 2;
+        } else {
+            advance = 0;
+        }
     }
-    line = ctx->line ? ctx->line : size;
-    right = ctx->right;
-    bottom = ctx->bottom;
+    lineHeight = (u32)ctx->lineHeight ? (u32)ctx->lineHeight : size;
+    right = ctx->marginRight;
+    bottom = ctx->marginBottom;
     switch (size) {
-    case 8: widths = gTextSettings.widths[0]; break;
-    case 10: widths = gTextSettings.widths[2]; break;
-    case 12: widths = gTextSettings.widths[4]; break;
-    case 14: widths = gTextSettings.widths[6]; break;
-    case 16: widths = gTextSettings.widths[8]; break;
+    case 8: widths = (u8 *)gTextSettings.fonts[0][0]; break;
+    case 10: widths = (u8 *)gTextSettings.fonts[1][0]; break;
+    case 12: widths = (u8 *)gTextSettings.fonts[2][0]; break;
+    case 14: widths = (u8 *)gTextSettings.fonts[3][0]; break;
+    case 16: widths = (u8 *)gTextSettings.fonts[4][0]; break;
     }
-    ctx->end = 0;
-    ctx->overflow = 0;
+    ctx->rest = 0;
+    ctx->full = 0;
     while ((c = *text) != 0) {
-        sum = 0;
-        p = text + 1;
+        wordWidth = 0;
+        next = text + 1;
         end = 0;
-        if (c == 10) {
-            pos = 0;
-            y += line;
-            text = p;
-            if (!ctx->single) continue;
+        if (c == '\n') {
+            cursor = 0;
+            y += lineHeight;
+            text = next;
+            if (!ctx->oneLine) {
+                continue;
+            }
             break;
         }
-        if (c == 32) {
-            if (pos > 0) {
-                pos += ctx->spaced ? ctx->space : advance ? advance : size >> 1;
-                if (x + pos + right > ctx->width * 8) {
-                    pos = 0;
-                    y += line;
-                    if (ctx->single) break;
+        if (c == ' ') {
+            if (cursor > 0) {
+                cursor += ctx->useSpaceWidth ? (u32)ctx->space : advance ? advance : size >> 1;
+                if (x + cursor + right > ctx->width * 8) {
+                    cursor = 0;
+                    y += lineHeight;
+                    if (ctx->oneLine) {
+                        break;
+                    }
                 }
             }
             text++;
             continue;
         }
-        if (c == 64) {
-            c = *p;
-            text = p;
-            if (c >= 48 && c <= 57) {
-                int col = (15 - (c - 48)) & 15;
-                text = p + 1;
-                gTextSettings.colour = col;
-                ctx->color = col;
+        if (c == '@') {
+            c = *next;
+            text = next;
+            if (c >= '0' && c <= '9') {
+                u32 colour = (15 - (c - '0')) & 15;
+
+                text = next + 1;
+                gTextSettings.colour = colour;
+                ctx->colour = colour;
                 continue;
             }
         }
         switch (c) {
-        case 44: case 45: case 46: case 47: case 133: end = p; break;
+        case ',': case '-': case '.': case '/': case CHAR_ELLIPSIS: end = next; break;
         }
         if (end == 0) {
             do {
-                switch ((unsigned char)*p) {
-                case 44: case 45: case 46: case 47: case 133:
-                    p++; end = p; break;
-                case 32:
-                    switch ((unsigned char)p[1]) {
-                    case 33: case 58: case 59: case 63: p += 2; break;
-                    default: end = p; break;
+                switch ((u8)*next) {
+                case ',': case '-': case '.': case '/': case CHAR_ELLIPSIS:
+                    next++;
+                    end = next;
+                    break;
+                case ' ':
+                    switch ((u8)next[1]) {
+                    case '!': case ':': case ';': case '?': next += 2; break;
+                    default: end = next; break;
                     }
                     break;
-                case 0: case 10: case 40: case 64: end = p; break;
-                default: p++; break;
+                case 0: case '\n': case '(': case '@': end = next; break;
+                default: next++; break;
                 }
             } while (end == 0);
         }
         {
-            char *q = text;
-            while (q != p) {
+            char *scan = text;
+
+            while (scan != next) {
                 int w;
-                if (advance != 0) w = advance;
-                else {
-                    int ch = (unsigned char)*q;
+
+                if (advance != 0) {
+                    w = advance;
+                } else {
+                    int ch = (u8)*scan;
+
                     w = charWidth(widths, ch);
                 }
-                sum += w;
-                q++;
+                wordWidth += w;
+                scan++;
             }
         }
-        if ((unsigned char)*p == 64 && (unsigned char)p[1] >= 48 && (unsigned char)p[1] <= 57) {
-            char *q = p + 2;
-            while (q != 0 && (c = (unsigned char)*q) != 0) {
+        if ((u8)*next == '@' && (u8)next[1] >= '0' && (u8)next[1] <= '9') {
+            char *scan = next + 2;
+
+            while (scan != 0 && (c = (u8)*scan) != 0) {
                 switch (c) {
-                case 44: case 45: case 46: case 47: case 133:
-                    sum += advance ? advance : charWidth(widths, c);
-                    q = 0;
+                case ',': case '-': case '.': case '/': case CHAR_ELLIPSIS:
+                    wordWidth += advance ? advance : charWidth(widths, c);
+                    scan = 0;
                     break;
-                case 32:
-                    switch ((unsigned char)q[1]) {
-                    case 33: case 58: case 59: case 63:
-                        sum += ctx->spaced ? ctx->space : advance ? advance : size >> 1;
-                        sum += advance ? advance : charWidth(widths, *(unsigned char *)(q + 1));
-                        q += 2; break;
-                    default: q = 0; break;
+                case ' ':
+                    switch ((u8)scan[1]) {
+                    case '!': case ':': case ';': case '?':
+                        wordWidth += ctx->useSpaceWidth ? (u32)ctx->space :
+                            advance ? advance : size >> 1;
+                        wordWidth += advance ? advance : charWidth(widths, *(u8 *)(scan + 1));
+                        scan += 2;
+                        break;
+                    default: scan = 0; break;
                     }
                     break;
-                case 64: q += 2; break;
-                case 0: case 10: case 40: q = 0; break;
+                case '@': scan += 2; break;
+                case 0: case '\n': case '(': scan = 0; break;
                 default:
-                    sum += advance ? advance : charWidth(widths, c);
-                    q++; break;
-                }
-            }
-        }
-        if (x + pos + sum + right > ctx->width * 8) {
-            if (pos > 0) {
-                pos = 0;
-                y += line;
-                if (ctx->single) break;
-            }
-            if (x + pos + sum + right > ctx->width * 8) {
-                if (y + line * 2 + bottom > ctx->height * 8) {
-                    ctx->overflow = 1;
+                    wordWidth += advance ? advance : charWidth(widths, c);
+                    scan++;
                     break;
                 }
             }
         }
-        if (y + line + bottom > ctx->height * 8) {
-            ctx->overflow = 1;
+        if (x + cursor + wordWidth + right > ctx->width * 8) {
+            if (cursor > 0) {
+                cursor = 0;
+                y += lineHeight;
+                if (ctx->oneLine) {
+                    break;
+                }
+            }
+            if (x + cursor + wordWidth + right > ctx->width * 8) {
+                if (y + lineHeight * 2 + bottom > ctx->height * 8) {
+                    ctx->full = 1;
+                    break;
+                }
+            }
+        }
+        if (y + lineHeight + bottom > ctx->height * 8) {
+            ctx->full = 1;
             break;
         }
         {
-            q = text;
-            while (q != p) {
-                if (advance != 0) cw = advance;
-                else {
-                    int ch = (unsigned char)*q;
-                    cw = charWidth(widths, ch);
+            scan = text;
+            while (scan != next) {
+                if (advance != 0) {
+                    glyphWidth = advance;
+                } else {
+                    int ch = (u8)*scan;
+
+                    glyphWidth = charWidth(widths, ch);
                 }
-                if (x + pos + cw + right > ctx->width * 8) {
-                    pos = 0;
-                    y += line;
-                    if (ctx->single) {
-                        text = q + 1;
+                if (x + cursor + glyphWidth + right > ctx->width * 8) {
+                    cursor = 0;
+                    y += lineHeight;
+                    if (ctx->oneLine) {
+                        text = scan + 1;
                         goto finish;
                     }
                 }
-                draw(ctx, (unsigned char)*q, a2, x + pos, y, size);
-                pos += cw;
-                if (once) { text = q + 1; break; }
-                q++;
+                draw(ctx, (u8)*scan, tiles, x + cursor, y, size);
+                cursor += glyphWidth;
+                if (oneGlyph) {
+                    text = scan + 1;
+                    break;
+                }
+                scan++;
             }
-
         }
-        if (once) break;
+        if (oneGlyph) {
+            break;
+        }
         text = end;
     }
 finish:
-    ctx->end = text;
-    ctx->x = x + pos;
+    ctx->rest = text;
+    ctx->x = x + cursor;
     ctx->y = y;
 }

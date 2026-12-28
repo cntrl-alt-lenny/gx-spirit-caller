@@ -23,7 +23,7 @@ extern void Cps_SetSocketEndpoints(int localPort, int port, int address);
 extern void CPS_SetSsl(int enabled);
 extern void CPS_SetRootCa(struct CpsSslPublicKey **rootCas, int count);
 extern void func_02094688(const void *src, void *dst, int size); /* copies bytes */
-extern int func_020aaddc(const char *s);                         /* the length of a text */
+extern int Runtime_GetStringLength(const char *s);                         /* the length of a text */
 extern unsigned long long _ll_udiv(unsigned long long a, unsigned long long b);
 
 /* The request thread: connects, sends http->request and collects the reply in http->reply until
@@ -72,7 +72,7 @@ void DwcHttp_RunRequestThread(DwcHttp *http) {
         return;
     }
     request = http->request.buffer;
-    count = (int)CPS_SocWrite((int)request, func_020aaddc(request));
+    count = (int)CPS_SocWrite((int)request, Runtime_GetStringLength(request));
     if (count <= 0) {
         http->result = DWC_HTTP_ERROR_SEND;
     } else {

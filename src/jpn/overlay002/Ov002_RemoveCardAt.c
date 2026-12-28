@@ -6,18 +6,18 @@ extern char gOv002_SavedTargetSlot[];
 extern char gOv002_Duel[];
 extern unsigned int data_ov002_022d008c[];
 extern void *Ov002_GetCardWord(int player, int area, int index);
-extern int Ov002_RemoveExtraDeckCardByWord(int player, int *value);
-extern int Ov002_RemoveDeckCardByWord(int player, int *value);
-extern int Ov002_RemoveLastGraveCardByWord(int player, int *word);
-extern int Ov002_RemoveRemovedCardByWord(int player, int *card);
-extern int Ov002_RemoveFromHand(int player, int *value);
 struct Ov002CardWord;
+extern int Ov002_RemoveExtraDeckCardByWord(int player, struct Ov002CardWord *value);
+extern int Ov002_RemoveDeckCardByWord(int player, struct Ov002CardWord *value);
+extern int Ov002_RemoveLastGraveCardByWord(int player, struct Ov002CardWord *word);
+extern int Ov002_RemoveRemovedCardByWord(int player, struct Ov002CardWord *card);
+extern int Ov002_RemoveFromHand(int player, struct Ov002CardWord *value);
 extern void Ov002_ClearEffectsReferringToCopy(struct Ov002CardWord *card);
 extern void Ov002_RemoveLinksFromSlot(int sourcePlayer, int sourceSlot);
 extern void Ov002_ClearSlotAndEffects(void *p);
 
 void Ov002_RemoveCardAt(int player, int kind, int extra) {
-    void *p = Ov002_GetCardWord(player, kind, extra);
+    struct Ov002CardWord *p = Ov002_GetCardWord(player, kind, extra);
     int sum;
     switch (kind) {
     case EXTRA_DECK:

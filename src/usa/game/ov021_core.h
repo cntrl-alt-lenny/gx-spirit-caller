@@ -9,6 +9,7 @@
 #ifndef GAME_OV021_CORE_H_
 #define GAME_OV021_CORE_H_
 
+#include "game/card_files.h"
 #include "scene2d.h"
 #include "script_player.h"
 #include <nitro/gx_load.h>
@@ -108,7 +109,7 @@ enum {
 extern Credits gOv021_Credits;
 extern StaffRoll gOv021_StaffRoll;
 extern PairGame gOv021_PairGame;
-extern int gOv021_GameText[15];     /* the loaded texts of the game */
+extern CardFiles gOv021_GameText;     /* the loaded texts of the game */
 extern char gOv021_FontBuffer[];
 extern int gOv021_RollLines[];      /* ROLL_LINES: the text of each line, -1 for an empty one */
 extern int gOv021_RollPictures[ROLL_PICTURES];

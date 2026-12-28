@@ -1,3 +1,5 @@
+#include "game/ov002_effect.h"
+
 /* Ov002_ResolveSelfDestructButton: D1 dual-call same-helper return 0.
  *
  *     push  {r4, lr}; mov r4, r0
@@ -7,22 +9,14 @@
  *     bl    helper(!bit0, 0)
  *     mov r0, #0; pop
  *
- * Brief 229 C-39d natural-source recipe — re-read of `self->f2.bit0`
+ * Brief 229 C-39d natural-source recipe — re-read of `self->player`
  * across the helper call is emitted naturally by mwcc 2.0/sp1p5.
  */
 
-struct F0222bf14_F2 {
-    unsigned short bit0 : 1;
-    unsigned short rest : 15;
-};
-struct F0222bf14_Self {
-    unsigned short pad0;
-    struct F0222bf14_F2 f2;
-};
 extern void Ov002_QueueSetLifePoints(int player, int lifePoints);
 
-int Ov002_ResolveSelfDestructButton(struct F0222bf14_Self *self) {
-    Ov002_QueueSetLifePoints(self->f2.bit0, 0);
-    Ov002_QueueSetLifePoints(1 - self->f2.bit0, 0);
+int Ov002_ResolveSelfDestructButton(Ov002Effect *self) {
+    Ov002_QueueSetLifePoints(self->player, 0);
+    Ov002_QueueSetLifePoints(1 - self->player, 0);
     return 0;
 }

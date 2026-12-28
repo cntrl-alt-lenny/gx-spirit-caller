@@ -18,8 +18,8 @@ extern unsigned int Card_GetIcon(int id);
 extern int Ov002_GetLifePointCost(Ov002Effect *effect);
 extern int Ov002_CountActiveCards(int id);
 extern int Ov002_FindFreeSpellZone(int self);
-extern int Ov002_FindInHand(u32 player, u32 copy);
-extern int Ov002_CanActivateEffect(void *effect, void *context);
+extern int Ov002_FindInHand(int player, u32 copy);
+extern int Ov002_CanActivateEffect(Ov002Effect *effect, Ov002Effect *context);
 extern void Ov002_ClearDuelBytes(void *dst, int size);
 int Ov002_CheckEffectActivation(Ov002Effect *effect, Ov002Effect *other) {
     int result = 0;

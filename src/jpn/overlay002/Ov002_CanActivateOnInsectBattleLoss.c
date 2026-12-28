@@ -10,7 +10,7 @@ int Ov002_CanActivateOnInsectBattleLoss(Ov002Effect *effect) {
     if (effect->event != EVENT_DESTROYED) {
         goto no;
     }
-    if (BATTLE.sides[1].packed == ((DestructionEvent *)&effect->value)->copy) {
+    if (BATTLE.sides[1].packed == effect->departure.copy) {
         side = 1;
     } else {
         side = 0;

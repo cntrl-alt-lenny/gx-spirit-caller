@@ -1,3 +1,5 @@
+#include "../game/ov002_effect.h"
+
 /* Ov002_CanActivateCathedralOfNobles: eq-check early + helper2(bit0, fld5) tail.
  *
  *     bl helper1(bit0); cmp #0; moveq #0; popeq
@@ -7,19 +9,10 @@
  * Multi-bitfield: bit0 (bit 0) + fld5 (5 bits starting at bit 1).
  */
 
-struct F02203864_F2 {
-    unsigned short bit0 : 1;
-    unsigned short fld5 : 5;
-    unsigned short rest : 10;
-};
-struct F02203864_Self {
-    unsigned short pad0;
-    struct F02203864_F2 f2;
-};
 extern int Ov002_CanSpecialSummon(int a);
 extern int Ov002_CanSlotGoToGrave(int player, int index);
 
-int Ov002_CanActivateCathedralOfNobles(struct F02203864_Self *self) {
-    if (Ov002_CanSpecialSummon(self->f2.bit0) == 0) return 0;
-    return Ov002_CanSlotGoToGrave(self->f2.bit0, self->f2.fld5) != 0;
+int Ov002_CanActivateCathedralOfNobles(Ov002Effect *self) {
+    if (Ov002_CanSpecialSummon(self->player) == 0) return 0;
+    return Ov002_CanSlotGoToGrave(self->player, self->slot) != 0;
 }

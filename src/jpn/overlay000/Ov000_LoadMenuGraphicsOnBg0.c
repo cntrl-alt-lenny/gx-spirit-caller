@@ -5,7 +5,7 @@
 #include "../game/ov000_story.h"
 
 void Ov000_LoadMenuGraphicsOnBg0(int size) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     MenuPictures pictures = gOv000_MenuPicturesOnBg0;
     SpriteFiles files;
     int i;

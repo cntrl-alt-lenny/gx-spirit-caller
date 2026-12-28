@@ -1,7 +1,8 @@
 #include "ov004_wifi.h"
 
 /* Callback for the wireless scan. */
-void Ov004_HandleNetworkScan(ScanResults *result) {
+void Ov004_HandleNetworkScan(union WmEvent *event) {
+    ScanResults *result = &event->networks;
     if (result->error != 0) {
         return;
     }

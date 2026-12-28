@@ -1,6 +1,7 @@
 typedef struct {
     int id;
-    int v[3];
+    struct ScriptMotionCommand *command;
+    int tail[2];
 } Item;
 
 typedef struct {
@@ -10,7 +11,7 @@ typedef struct {
 
 extern Block gScriptShared;
 
-int *Script_GetMotionData(int index, int *id) {
+struct ScriptMotionCommand **Script_GetMotionData(int index, int *id) {
     Block *block = &gScriptShared;
 
     if (gScriptShared.items[index].id < 0) {
@@ -19,5 +20,5 @@ int *Script_GetMotionData(int index, int *id) {
     if (id != 0) {
         *id = block->items[index].id;
     }
-    return block->items[index].v;
+    return &block->items[index].command;
 }

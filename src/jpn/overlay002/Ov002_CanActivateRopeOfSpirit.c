@@ -6,7 +6,7 @@ typedef struct {
     u32 controller : 1;
     u32 slot : 4;
     u32 : 1;
-    u32 destroyed : 1;
+    u32 countsAsDestroyed : 1;
     u32 : 3;
     u32 destination : 4;
     u32 skipCheck : 1;
@@ -17,7 +17,7 @@ extern int Card_IsToken(int id);
 extern int Card_IsMonster(int id);
 extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
 
-/* A monster on the player's field, not a token, was destroyed and sent to the grave. */
+/* A monster on the player's field, not a token, went to the grave and counts as destroyed. */
 int Ov002_CanActivateRopeOfSpirit(Ov002Effect *effect, Ov002Effect *context) {
     DepartureDetails *details = (DepartureDetails *)&effect->value;
 
@@ -29,7 +29,7 @@ int Ov002_CanActivateRopeOfSpirit(Ov002Effect *effect, Ov002Effect *context) {
     }
     if (effect->event == 27 && effect->player == details->controller &&
             details->slot <= LAST_MONSTER_SLOT && details->skipCheck == 0 &&
-            details->destroyed != 0 && details->destination == GRAVE) {
+            details->countsAsDestroyed != 0 && details->destination == GRAVE) {
         int id = DUEL.records[details->copy].id;
 
         if (Card_IsToken(id) != 0) {

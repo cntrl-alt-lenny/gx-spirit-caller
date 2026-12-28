@@ -6,7 +6,7 @@ extern char gCardRubyIndexPath[];
 extern char gCardRubyNamesPath[];
 extern int gTextReadBuffer[];
 /* An open file of game/file_system.h, which cannot be included here. */
-typedef struct FsFile { char unk00[0x48]; } FsFile;
+#include "game/fs_file.h"
 extern int File_Read(FsFile *file, void *dst, int length);
 
 /* Only Japanese has a separate file for names with readings. */

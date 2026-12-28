@@ -4,7 +4,7 @@
 extern char gStderrBuffer[]; /* the buffer of the error output */
 extern char gStdoutBuffer[]; /* the buffer of the standard output */
 extern int Runtime_ReadConsole(void *self, char *arr, unsigned int *countPtr);
-extern int Runtime_WriteConsole(void *self, char *arr, unsigned int *countPtr);
+extern int Runtime_WriteConsole(int handle, char *arr, unsigned int *countPtr, int arg);
 extern int Stdio_CloseConsoleStub(void);
 
 StandardFile gStdioOutputStreams[2] = {

@@ -13,7 +13,7 @@ int NNS_SndArcPlayerStartSeqArc(SndHandle *handle, int seqArcNo, int index) {
     if (arcInfo == 0) {
         return 0;
     }
-    void *seqArc = (void *)NNS_SndArcGetFileAddress(*arcInfo);
+    void *seqArc = NNS_SndArcGetFileAddress(*arcInfo);
     if (seqArc == 0) {
         return 0;
     }

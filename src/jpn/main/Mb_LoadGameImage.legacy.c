@@ -1,3 +1,5 @@
+#include "../game/file_system.h"
+
 /* Mb_LoadGameImage: fills an MbImage of `size` bytes from a program file, or from the running
  * program itself if `file` is 0. What does not fit is loaded later, in blocks. 0 if `size` is too
  * small or the file has no whole header; the later reads are not checked. */
@@ -5,18 +7,12 @@
 #include <nitro/fs.h>
 #include <nitro/os_cache.h>
 
-typedef unsigned int u32;
 
 #define BLOCK_SIZE 0x4400
 #define DEFAULT_USED_SIZE 0x1000000
 #define RETURN_INSTRUCTION 0xe12fff1e   /* bx lr */
 
-typedef struct {
-    u32 start;                  /* 0x0: in the file */
-    u32 source;                 /* 0x4: both so that adding a place in the file gives the address */
-    u32 dest;                   /* 0x8 */
-    u32 size;                   /* 0xc */
-} ImageRegion;
+#include "game/mb_image_region.h"
 
 typedef struct {
     u32 start;
@@ -28,11 +24,11 @@ struct FSArchive;
 extern ImageRange *gMbRunningImageRange;       /* taken from the running program, not from the file */
 extern char gMbRomArchiveName[];            /* "rom" */
 extern struct FSArchive *FS_FindArchive(const char *name, int length);
-extern int FS_OpenFileDirect(int *file, int archive, int start, int end, int);
+extern int FS_OpenFileDirect(FsFile *file, FSArchive *archive, int start, int end, int);
 extern void Mb_UpdateImageRange(ImageRegion *region, u32 start, u32 end, int clears);
 extern void AutoloadCallback(void);
 
-int Mb_LoadGameImage(MbFile *file, MbImage *image, u32 size) {
+int Mb_LoadGameImage(MbFile *file, MbImage *image, unsigned int size) {
     MbRomHeader *header = &image->header;
     int isLoaded = 0;
 
@@ -50,7 +46,7 @@ int Mb_LoadGameImage(MbFile *file, MbImage *image, u32 size) {
         out += MB_ROM_HEADER_SIZE;
         room -= MB_ROM_HEADER_SIZE;
         if (file) {
-            offset = file->position - file->top;
+            offset = file->open.file.position - file->open.file.top;
             if (FS_ReadFile(file, header, MB_ROM_HEADER_SIZE) < MB_ROM_HEADER_SIZE) {
                 room = 0;
             }
@@ -67,10 +63,10 @@ int Mb_LoadGameImage(MbFile *file, MbImage *image, u32 size) {
             }
             isRunningProgram = 1;
             FS_InitFile(&ownFile);
-            FS_OpenFileDirect((int *)&ownFile, (int)FS_FindArchive(gMbRomArchiveName, 3), 0,
+            FS_OpenFileDirect(&ownFile, FS_FindArchive(gMbRomArchiveName, 3), 0,
                 usedSize + MB_TRAILER_SIZE, -1);
             file = &ownFile;
-            offset = ownFile.position - ownFile.top;
+            offset = ownFile.open.file.position - ownFile.open.file.top;
             func_02094688(running, header, MB_ROM_HEADER_SIZE);
             header->cardControl |= 0x00406000;
         }
@@ -101,8 +97,8 @@ int Mb_LoadGameImage(MbFile *file, MbImage *image, u32 size) {
         }
         if (room >= 4 * sizeof(u32)) {
             *(u32 *)out = 0;
-            ((u32 *)out)[1] = header->arm9Offset + (offset + file->top);
-            ((u32 *)out)[2] = header->arm7Offset + (offset + file->top);
+            ((u32 *)out)[1] = header->arm9Offset + (offset + file->open.file.top);
+            ((u32 *)out)[2] = header->arm7Offset + (offset + file->open.file.top);
             starts = (u32 *)out;
             out += 4 * sizeof(u32);
             room -= 4 * sizeof(u32);
@@ -110,7 +106,7 @@ int Mb_LoadGameImage(MbFile *file, MbImage *image, u32 size) {
             room = 0;
         }
         if (room >= header->arm9Size + header->arm7Size) {
-            u32 top = file->top;
+            u32 top = file->open.file.top;
 
             FS_SeekFile(file, starts[1] - top, 0);
             FS_ReadFile(file, out, header->arm9Size);
@@ -121,7 +117,7 @@ int Mb_LoadGameImage(MbFile *file, MbImage *image, u32 size) {
             Mb_AddCacheRange((char *)cache, starts[2], header->arm7Size, out, MB_CACHE_KEPT);
             isLoaded = 1;
         } else if (room >= 3 * BLOCK_SIZE) {
-            u32 top = file->top;
+            u32 top = file->open.file.top;
             u32 start = starts[1];
 
             FS_SeekFile(file, start - top, 0);
@@ -144,8 +140,8 @@ int Mb_LoadGameImage(MbFile *file, MbImage *image, u32 size) {
                 ImageRange *range = gMbRunningImageRange;
 
                 region.start = header->arm9Offset;
-                region.source = header->arm9Address - header->arm9Offset;
-                region.dest = (u32)cache->blocks[1].data - header->arm9Offset;
+                region.source = (unsigned char *)(header->arm9Address - header->arm9Offset);
+                region.dest = cache->blocks[1].data - header->arm9Offset;
                 region.size = size;
                 Mb_UpdateImageRange(&region, 0x4000, 0x8000, 1);
                 while (range->size) {

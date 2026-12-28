@@ -11,6 +11,7 @@
 #ifndef GAME_OV016_CORE_H_
 #define GAME_OV016_CORE_H_
 
+#include "game/card_files.h"
 #include "game/friend.h"
 #include "pda_screen.h"
 #include <nitro/dwc_friend.h>
@@ -52,12 +53,12 @@ extern Friend gOv016_Friends[MAX_FRIENDS];  /* those in use come first */
  * here. That does not make them one object: the compiler does this for variables of one file. */
 typedef struct {
     SceneState scene;
-    int gameText[15];
+    CardFiles gameText;
     Friend friends[MAX_FRIENDS];    /* 0x44 */
     int friendsChanged;             /* 0x13f4: they have to be saved */
 } FriendMenuData;
 extern FriendMenuData gOv016_SceneState;
-extern int gOv016_GameText[15];
+extern CardFiles gOv016_GameText;
 extern SceneStep gOv016_FriendMenuSteps[];
 
 /* FriendMenu.state, page and choice. */
@@ -343,12 +344,12 @@ extern int Ov016_UpdateDialog(Dialog *dialog);
 extern int Ov016_AddDialogSprites(Dialog *dialog);
 
 /* The Wi-Fi library. */
-typedef struct DWCUserData DWCUserData;
-extern DWCUserData gSave_DwcUserData;           /* the player */
-extern u64 DWC_CreateFriendKey(DWCUserData *self);  /* the player's own code, or 0 */
-extern int DWC_CheckValidConsole(DWCUserData *userData);
-extern int DWC_CheckFriendKey(DWCUserData *userData, u64 key);
-extern void DWC_CreateFriendKeyToken(Friend *self, u64 key);     /* starts a record */
+typedef struct DwcUserData DwcUserData;
+extern DwcUserData gSave_DwcUserData;           /* the player */
+extern u64 DWC_CreateFriendKey(DwcUserData *self);  /* the player's own code, or 0 */
+extern int DWC_CheckValidConsole(DwcUserData *userData);
+extern int DWC_CheckFriendKey(DwcUserData *userData, u64 key);
+extern void DWC_CreateFriendKeyToken(DwcRecord *self, u64 key);     /* starts a record */
 extern u64 DWC_GetFriendKey(const void *friendData);
 
 extern int Save_ReadFriends(Friend *friends);  /* loads the friends */

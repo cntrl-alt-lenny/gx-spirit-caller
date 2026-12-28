@@ -1,7 +1,7 @@
 #include "game/ov002_status.h"
 #include <nnsys/g2d.h>
 
-extern int func_ov002_021ca618(int idx);
+extern int Ov002_IsWaitingForPlayer(int idx);
 extern char gOv002_DuelSpriteOamManager[];
 extern int gOv002_DuelInfo[];
 extern int gOv002_PlayerTypes[];
@@ -47,7 +47,7 @@ void Ov002_DrawPhaseAndMatchStatus(Ov002StatusPanel *status) {
     for (int i = 0; i < 2; i++) {
         x = i == (gOv002_DuelInfo[1] ^ 1) ? 189 : 52;
         sprite.attr = (sprite.attr & 0xfe00ff00) | (y & 255) | ((x & 511) << 16);
-        x = (func_ov002_021ca618(i) == 0) * 256;
+        x = (Ov002_IsWaitingForPlayer(i) == 0) * 256;
         unsigned short old = sprite.tile;
         x = (0x3d80 + x) / 32;
         sprite.tile = (old & ~1023) | x;
@@ -72,7 +72,7 @@ void Ov002_DrawPhaseAndMatchStatus(Ov002StatusPanel *status) {
         }
     }
     if (status->promptHidden == 0 && gOv002_PlayerTypes[gOv002_DuelInfo[1]] == 0 &&
-            func_ov002_021ca618(gOv002_DuelInfo[1]) != 0) {
+            Ov002_IsWaitingForPlayer(gOv002_DuelInfo[1]) != 0) {
         x = (status->tick / 8 & 3) + 157;
         sprite.attr = (sprite.attr & 0x3fff3fff) | 0x80000000;
         sprite.tile = (sprite.tile & ~1023) | 508;

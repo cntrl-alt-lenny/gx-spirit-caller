@@ -1,13 +1,15 @@
+struct Ov002Animation;
+struct Ov002Dialog;
 #include "game/ov002_view.h"
 
 extern int CardText_Draw(void);
-extern int func_ov002_022a1784(void *dialog);
-extern int Ov002_DoesPictureBlockCardText(void *p);
+extern int Ov002_IsDialogVisible(struct Ov002Dialog *dialog);
+extern int Ov002_DoesPictureBlockCardText(struct Ov002Animation *effects);
 extern void G3d_ResetDrawingState(void);
-extern void G3i_OrthoW_(int top, int bottom, int nearz, int farz, int left, int right, int scale,
-        int load, void *out);
-extern char gOv002_Dialog[];
-extern char gOv002_DuelEffects[];
+extern void G3i_OrthoW_(int top, int bottom, int nearz, int farz, int left, int right, int scale, int load,
+    int *out);
+extern struct Ov002Dialog gOv002_Dialog;
+extern struct Ov002Animation gOv002_DuelEffects;
 #define HW(a) (*(volatile u32 *)(a))
 
 /* The picture offset is in bytes. The two fields use units of 8 and 16 bytes. */
@@ -15,8 +17,8 @@ void Ov002_DrawCardText(Ov002CardText *view) {
     if (CardText_Draw() == 0) {
         return;
     }
-    if (func_ov002_022a1784(gOv002_Dialog) == 0) {
-        if (Ov002_DoesPictureBlockCardText(gOv002_DuelEffects) != 0) {
+    if (Ov002_IsDialogVisible(&gOv002_Dialog) == 0) {
+        if (Ov002_DoesPictureBlockCardText(&gOv002_DuelEffects) != 0) {
             return;
         }
     }

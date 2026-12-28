@@ -17,8 +17,8 @@ typedef struct {
 
 /* Draws the status: points, spirit, and the two levels with what is missing to the next one. When
  * there is a new title, opens a dialog instead. */
-void Ov017_ShowStatus(int unused0) {
-    BackgroundLoad load;
+void Ov017_ShowStatus(ClosetMenu *unused0) {
+    GraphicsLoadRequest load;
     char buffer[0x20];
     u16 colours[16];
     int y, x;
@@ -30,7 +30,7 @@ void Ov017_ShowStatus(int unused0) {
 
     if (gSave.newTitle) {
         /* The code only matches with a pointer, here and below. */
-        u16 *bg1 = (volatile u16 *)&REG_DB_BG1CNT;
+        volatile u16 *bg1 = &REG_DB_BG1CNT;
 
         *bg1 = (*bg1 & BGCNT_KEEP) | BG_HEIGHT_512 | BG_MAP(28);
         REG_DB_BG0CNT = (REG_DB_BG0CNT & BGCNT_KEEP) | BG_HEIGHT_512 | BG_MAP(26);
@@ -40,8 +40,8 @@ void Ov017_ShowStatus(int unused0) {
         return;
     }
     {
-        u16 *bg2 = (volatile u16 *)&REG_DB_BG2CNT;
-        u16 *bg1 = (volatile u16 *)&REG_DB_BG1CNT;
+        volatile u16 *bg2 = &REG_DB_BG2CNT;
+        volatile u16 *bg1 = &REG_DB_BG1CNT;
 
         *bg2 = (*bg2 & BGCNT_KEEP) | BG_TILES(2) | BG_MAP(30);
         *bg1 = (*bg1 & BGCNT_KEEP) | BG_TILES(2) | BG_MAP(29);

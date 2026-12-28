@@ -1,6 +1,7 @@
 /* Story_GetDuelEffectVariant: tick GetSystemWork + Story_GetPart; range-map Story_GetChapter()'s
  * result to {>=23:2, >=21:1, else 0}. */
-extern char *GetSystemWork(void);
+struct SavedSystem;
+extern struct SavedSystem *GetSystemWork(void);
 extern int Story_GetChapter(void);
 extern int Story_GetPart(void);
 

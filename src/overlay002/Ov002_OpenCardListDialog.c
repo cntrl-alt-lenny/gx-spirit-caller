@@ -23,7 +23,7 @@ extern void Ov002_InitDialogButton(Ov002DialogButton *button, int x, int y, int 
 extern void Ov002_OpenDialog(Ov002Dialog *self, int mode, u32 text, u32 bits);
 extern void Ov002_BuildCardListIndices(Ov002Dialog *dialog);
 extern void Ov002_DrawDialogFrame(Ov002Dialog *dialog, int rows);
-extern void Ov002_SortCardList(Ov002ListView *list, int mode);
+extern void Ov002_SortCardList(Ov002Dialog *dialog, int mode);
 extern int Ov002_GetDialogTop(Ov002Dialog *dialog);
 extern void Ov002_ToggleCardText(Ov002ActionMenu *menu);
 
@@ -59,7 +59,7 @@ void Ov002_OpenCardListDialog(Ov002Dialog *dialog, int kind) {
     dialog->cursor = 0;
     dialog->sort = SORT_LIST_ORDER;
     Ov002_DrawDialogFrame(dialog, dialog->sort);
-    Ov002_SortCardList((Ov002ListView *)dialog, SORT_LIST_ORDER);
+    Ov002_SortCardList(dialog, SORT_LIST_ORDER);
     if (kind <= LIST_LAST_VIEW) {
         Ov002_InitDialogButton(&dialog->buttons[0], 14, 16, 1, 0xac40, 0);
         dialog->options = 1;

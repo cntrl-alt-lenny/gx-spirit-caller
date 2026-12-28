@@ -1,6 +1,6 @@
 #include "game/wifi_session.h"
 
-extern void func_02031f70(LinkMessage *message, int result);
+extern void SendQueue_NotifyMessageResult(LinkMessage *message, int result);
 extern void SendQueue_RemoveMessage(LinkSendList *list, LinkMessage *message);
 
 /* Removes the messages that are packed completely, from the oldest up to the first that is not. */
@@ -13,7 +13,7 @@ void SendQueue_FinishPackedMessages(LinkSendList *list) {
         if (message->sent < message->size) {
             return;
         }
-        func_02031f70(message, LINK_MESSAGE_SENT);
+        SendQueue_NotifyMessageResult(message, LINK_MESSAGE_SENT);
         SendQueue_RemoveMessage(list, message);
     }
 }

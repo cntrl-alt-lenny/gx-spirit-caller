@@ -1,28 +1,20 @@
 #include <nnsys/fnd.h>
 
-struct Ent {
-    char pad0[0xc];
-    int list[6];
-};
-struct Q {
-    int f0;
-    int f4;
-    struct Q *f8;
-    struct Q *fc;
-};
-extern struct Ent gNNSi_SndPlayers[];
-extern void NNS_SndHeapClear(struct Q * p);
+#include "game/library_objects.h"
 
-struct Q *NNSi_SndPlayerAllocHeap(int idx, struct Q * o) {
-    struct Ent *e = &gNNSi_SndPlayers[idx];
-    struct Q *n = NNS_FndGetNextListObject(e->list, 0);
+extern SndPlayerGroup gNNSi_SndPlayers[];
+extern void NNS_SndHeapClear(SndHeap *p);
+
+SndHeap *NNSi_SndPlayerAllocHeap(int idx, SndSeqPlayer *o) {
+    SndPlayerGroup *e = &gNNSi_SndPlayers[idx];
+    SndPlayerHeap *n = NNS_FndGetNextListObject(&e->heapList, 0);
 
     if (n == 0) {
         return 0;
     }
-    NNS_FndRemoveListObject(e->list, n);
-    n->fc = o;
-    o->f8 = n;
-    NNS_SndHeapClear(n->f8);
-    return n->f8;
+    NNS_FndRemoveListObject(&e->heapList, n);
+    n->player = o;
+    o->heap = n;
+    NNS_SndHeapClear(n->heap);
+    return n->heap;
 }

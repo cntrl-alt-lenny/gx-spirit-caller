@@ -1,3 +1,5 @@
+#include "game/ov002_effect.h"
+
 /* Ov002_CanActivateRemoveTwoFromGraveOnce: 2 null-checks + bool tail (E5 chain).
  *
  * Orig (0x60):
@@ -7,22 +9,12 @@
  *   cmp #2; movge #1; movlt #0; pop
  */
 
-struct F022070e4_F2 {
-    unsigned short bit0 : 1;
-    unsigned short rest : 15;
-};
-struct F022070e4_Self {
-    unsigned short f0;
-    struct F022070e4_F2 f2;
-};
-
-struct Ov002Effect;
-extern int Ov002_CanActivateOncePerTurn(struct F022070e4_Self *effect, struct Ov002Effect *previous);
+extern int Ov002_CanActivateOncePerTurn(Ov002Effect *effect, Ov002Effect *unusedContext);
 extern int Ov002_CanRemoveFromGrave(int a, int b);
 extern int Ov002_CountListableCards(int player, int card, int filter);
 
-int Ov002_CanActivateRemoveTwoFromGraveOnce(struct F022070e4_Self *self, struct Ov002Effect *arg1) {
+int Ov002_CanActivateRemoveTwoFromGraveOnce(Ov002Effect *self, Ov002Effect *arg1) {
     if (Ov002_CanActivateOncePerTurn(self, arg1) == 0) return 0;
-    if (Ov002_CanRemoveFromGrave(self->f2.bit0, self->f2.bit0) == 0) return 0;
-    return Ov002_CountListableCards(self->f2.bit0, self->f0, 0) >= 2;
+    if (Ov002_CanRemoveFromGrave(self->player, self->player) == 0) return 0;
+    return Ov002_CountListableCards(self->player, self->id, 0) >= 2;
 }

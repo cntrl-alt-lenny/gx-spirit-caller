@@ -1,35 +1,26 @@
-struct SoundEntry;
-extern struct SoundEntry *Sound_PlayEffect(int a0, int r1, int r2, int r3);
-extern char *GameText_Get(int id);
-extern void Ov016_OpenDialog(void *a, int b, char *c);
-extern struct StateA { char pad[152]; unsigned short flags; } gOv016_Menu;
-extern char gOv016_Dialog[];
-extern struct StateB { char pad[476]; int position, x, unused, y, unused2, active; } gOv016_FriendInfo;
-extern struct StateC { char pad[216]; unsigned short active; } data_ov016_021bb264;
-int Ov016_DoRosterAction(int *p, int state) {
-    unsigned int field;
-    switch (state) {
-    case 0:
-        field = (*(volatile unsigned int *)0x04001000 & 0x1f00) >> 8;
-        *(volatile unsigned int *)0x04001000 = (*(volatile unsigned int *)0x04001000 & ~0x1f00) | ((field & ~0x10) << 8);
-        Sound_PlayEffect(0x42, -1, 0, 1);
-        p[0] = 2;
-        gOv016_FriendInfo.active = 1;
+#include "../game/ov016_core.h"
+
+/* Does what a key or a button stands for: back, erase, or show the chosen friend. */
+int Ov016_DoRosterAction(Roster *roster, int action) {
+    u32 planes;
+
+    switch (action) {
+    case ROSTER_BACK:
+        planes = (REG_DB_DISPCNT & PLANES_MASK) >> 8;
+        REG_DB_DISPCNT = (REG_DB_DISPCNT & ~PLANES_MASK) | PLANES(planes & ~PLANE_OBJ);
+        PLAY_SOUND(SOUND_RETURN);
+        roster->state = ROSTER_GOING;
+        gOv016_FriendInfo.leaving = 1;
         break;
-    case 1:
-        gOv016_Menu.flags |= 2;
-        Ov016_OpenDialog(gOv016_Dialog, 0x12, GameText_Get(0x6b4));
-        Sound_PlayEffect(0x43, -1, 0, 1);
+    case ROSTER_ASK_ERASE:
+        gOv016_Menu.flags |= MENU_ASKS_TO_ERASE;
+        Ov016_OpenDialog(&gOv016_Dialog, DIALOG_SECOND_LOOK | DIALOG_YES_NO,
+            GameText_Get(TEXT_ERASE));
+        PLAY_SOUND(SOUND_UNABLE);
         break;
-    case 2:
-        gOv016_FriendInfo.position = p[3] + p[4];
-        data_ov016_021bb264.active = 1;
-        gOv016_FriendInfo.x = -128;
-        gOv016_FriendInfo.y = -184;
+    case ROSTER_SHOW_FRIEND:
+        SHOW_FRIEND(roster->top + roster->cursor);
         break;
     }
     return 0;
 }
-
-
-

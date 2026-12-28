@@ -4,7 +4,7 @@
 
 typedef unsigned int u32;
 typedef unsigned short u16;
-extern void G2x_SetPlaneBrightness(u16 *, int, int);
+extern void G2x_SetPlaneBrightness(volatile u16 *, int, int);
 extern void Screen_Reset(void);
 extern int GX_DisableBankForLCDC(void);
 extern void Layer_SetSpriteMapping(int layer, int mapping);

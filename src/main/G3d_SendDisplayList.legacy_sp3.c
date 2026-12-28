@@ -7,7 +7,7 @@ typedef struct G3dShape {
     int displayListSize;
 } G3dShape;
 
-extern void NNS_G3dGeSendDL(char *ptr, unsigned int count);
+extern void NNS_G3dGeSendDL(unsigned char *ptr, unsigned int count);
 
 void G3d_SendDisplayList(G3dRenderState *state, int unused, G3dShape *shape)
 {
@@ -32,7 +32,7 @@ void G3d_SendDisplayList(G3dRenderState *state, int unused, G3dShape *shape)
     }
     if (skip == 0) {
         if (!(state->flags & G3D_STATE_NO_GE_COMMANDS)) {
-            NNS_G3dGeSendDL((char *)shape + shape->displayListOffset, shape->displayListSize);
+            NNS_G3dGeSendDL((unsigned char *)shape + shape->displayListOffset, shape->displayListSize);
         }
     }
     if (timing == 2) {

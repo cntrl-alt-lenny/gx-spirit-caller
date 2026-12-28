@@ -29,7 +29,7 @@ int Wifi_InitLinkTask(LinkTask *task)
     Wifi_SetReceiveCallback(Wifi_GetSession(), Wifi_QueueReceivedPackets);
     Wifi_SetDisconnectCallback(Wifi_GetSession(), Wifi_HandleDisconnect);
     Wifi_SetFriendStatusCallback(Wifi_GetSession(), Wifi_UpdateLinkTaskBit);
-    func_02032f58(Wifi_GetSession(), Wifi_StoreLinkIndexPlusOne);
+    Wifi_SetFriendRemovedCallback(Wifi_GetSession(), Wifi_StoreLinkIndexPlusOne);
     Task_ClearMemory(task->sendBuffer, LINK_BUFFER_SIZE);
     return 0;
 }

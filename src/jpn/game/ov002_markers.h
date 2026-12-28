@@ -7,6 +7,7 @@
 /* The cursor uses bit 14 for visibility. The same bit means face up on a card. */
 typedef union {
     u16 raw;
+    Ov002BoardLocation location;  /* Only player, area and index have the same meaning. */
     struct { u16 player:1, area:5, index:8, visible:1, unk15:1; };
 } Ov002Cursor;
 

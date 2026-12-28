@@ -68,7 +68,7 @@ extern CardFunction Ov002_AiUsesCard6414;
 extern CardFunction Ov002_AiUsesCard5972;
 extern CardFunction Ov002_AiUsesXYZDragonCannon;
 extern CardFunction Ov002_AiUsesCard6483;
-extern CardFunction func_ov002_02295de0;
+extern CardFunction Ov002_AiUsesDestroyFittingSlots;
 extern CardFunction Ov002_AiUsesCard6250;
 extern CardFunction Ov002_AiUsesCard6376;
 extern CardFunction Ov002_AiHasFlipTargetAfterPlacement;
@@ -268,9 +268,9 @@ const CardFunctionEntry gOv002_AiCardRules[276] = {
     { 0x1953, Ov002_AiUsesCard6483 },
     { 0x186a, Ov002_AiUsesCard6250 },
     { 0x18e8, Ov002_AiUsesCard6376 },
-    { 0x1707, func_ov002_02295de0 },
-    { 0x1695, func_ov002_02295de0 },
-    { 0x19d5, func_ov002_02295de0 },
+    { 0x1707, Ov002_AiUsesDestroyFittingSlots },
+    { 0x1695, Ov002_AiUsesDestroyFittingSlots },
+    { 0x19d5, Ov002_AiUsesDestroyFittingSlots },
     { 0x1153, Ov002_AiUsesGoddessOfWhim },
     { 0x152a, Ov002_AiHasFlipTargetAfterPlacement },
     { 0x152b, Ov002_AiHasFlipTargetAfterPlacement },

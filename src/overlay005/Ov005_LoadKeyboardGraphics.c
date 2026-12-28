@@ -24,7 +24,7 @@ extern char gOv005_TextBack[];
 
 /* Loads and draws everything, and shows it. */
 int Ov005_LoadKeyboardGraphics(Keyboard *keyboard) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     SpriteFiles files;
     char *text;
     u16 *questionMap;

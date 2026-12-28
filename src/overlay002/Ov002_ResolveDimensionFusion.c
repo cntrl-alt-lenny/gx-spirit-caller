@@ -11,7 +11,7 @@ extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
 extern int Ov002_ListCards(int player, int card, int filter);
 extern void Ov002_RequestCardListChoice(int player, int effectId, int value);
-extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 int Ov002_ResolveDimensionFusion(u16 *self) {
     int side = gOv002_Chain.side;
     switch (gOv002_Chain.mode) {
@@ -35,7 +35,7 @@ int Ov002_ResolveDimensionFusion(u16 *self) {
         return 0x7d;
     case 0x7d:
         if (self[4] >= self[5]) return 0x78;
-        func_ov002_0227adb8(side, Ov002_GetCardWordByCopy(gOv002_Duel.replyValues[self[4] + 1]), 1, 0);
+        Ov002_StartSpecialSummonAskPosition(side, Ov002_GetCardWordByCopy(gOv002_Duel.replyValues[self[4] + 1]), 1, 0);
         self[4]++;
         return 0x7d;
     case 0x78:

@@ -3,7 +3,7 @@
 extern int Ov002_CountMonsters(int player);
 extern int Ov002_DestroySlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_FitsSlotDestroyOpposingMonsters(Ov002Effect *effect, int player, int slot);
-extern int Ov002_CountSlotsWhere(void *effect, Ov002SlotTest test);
+extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
 extern void Ov002_RequestChooseEffectTarget(int player, int effectId, int value);
 
 int Ov002_ResolvePineappleBlast(Ov002Effect *effect) {

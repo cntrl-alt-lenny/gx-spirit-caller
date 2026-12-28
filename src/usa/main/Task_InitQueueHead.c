@@ -2,40 +2,22 @@
  * 0x4f4 bytes of it) and is defined here, because the original loads its address twice there.
  * mwccarm 2.0 does that only in the file that defines the variable. */
 
-typedef struct Node Node;
-typedef int (*Handler)(Node *node, int id, int a, int b, int arg);
-typedef struct {
-    int id;
-    Handler fn;
-    int arg;
-} Entry;
-struct Node {
-    Node *prev;
-    Node *next;
-    void (*on_run)(Node *);
-    int (*check)(Node *);
-    unsigned long long id;
-    Node *first;                    /* of its own nodes */
-    Node *before;                   /* the one whose list it is in, or the one before it there */
-    Node *after;
-    Entry *table;
-    unsigned short f28;
-    unsigned int flags;             /* the top byte is the order in the queue */
-};
-typedef struct {
-    Node head;
-    Node pending;
+#include "../game/task_node.h"
+
+typedef struct Queue {
+    TaskNode head;
+    TaskNode pending;
     unsigned int mask;
 } Queue;
 #define QUEUES 12
 typedef struct {
-    Node *cursor;
+    TaskNode *cursor;
     unsigned int counter;
     unsigned int mask;
     void *(*fnptr_c)(int arg);
-    void (*default_remove)(Node *);
+    void (*default_remove)(TaskNode *);
     Queue queues[QUEUES];
-    Node idle;
+    TaskNode idle;
 } State;
 
 State gTaskSystem = {0};
@@ -43,11 +25,10 @@ State gTaskSystem = {0};
 extern const unsigned char gTaskQueueMasks[QUEUES];
 extern void Task_ClearMemory(void *self, int size);
 extern void OS_HaltForever(void);
-void Task_NotifyChildren(Node *h, int id, int a, int b);
-void Task_EndNode(Node *node);
+void Task_NotifyChildren(TaskNode *h, int id, int a, int b);
 
 /* An empty list. */
-void Task_InitQueueHead(Node *p) {
+void Task_InitQueueHead(TaskNode *p) {
     p->prev = p;
     p->next = p;
     p->flags = 0xff000000;
@@ -74,7 +55,7 @@ void Task_SetAllocator(void *(*fn)(int arg)) {
 }
 
 void Task_SetRemovalCallback(void (*fn)(void *node)) {
-    gTaskSystem.default_remove = (void (*)(Node *))fn;
+    gTaskSystem.default_remove = (void (*)(TaskNode *))fn;
 }
 
 unsigned long long Task_MakeNodeId(unsigned int x) {
@@ -88,9 +69,9 @@ unsigned long long Task_MakeNodeId(unsigned int x) {
     return r;
 }
 
-void Task_DispatchEvent(Node *o, int id, int a, int b) {
+void Task_DispatchEvent(TaskNode *o, int id, int a, int b) {
     int flags;
-    Entry *e;
+    TaskEntry *e;
 
     e = o->table;
     flags = 0;
@@ -116,16 +97,16 @@ void Task_DispatchEvent(Node *o, int id, int a, int b) {
     }
 }
 
-void Task_NotifyChildren(Node *h, int id, int a, int b) {
-    Node *n;
+void Task_NotifyChildren(TaskNode *h, int id, int a, int b) {
+    TaskNode *n;
     for (n = h->first; n != 0; n = n->after) {
         Task_DispatchEvent(n, id, a, b);
     }
 }
 
 /* Puts the node into the list by its order. */
-void Task_InsertByPriority(Node *head, Node *n) {
-    Node *p = head;
+void Task_InsertByPriority(TaskNode *head, TaskNode *n) {
+    TaskNode *p = head;
     unsigned int flags = n->flags;
 
     do {
@@ -142,7 +123,7 @@ void Task_InsertByPriority(Node *head, Node *n) {
 }
 
 /* Unlinks the node. */
-void Task_UnlinkNode(Node *node) {
+void Task_UnlinkNode(TaskNode *node) {
     if (gTaskSystem.cursor == node) {
         gTaskSystem.cursor = node->next;
     }
@@ -152,7 +133,7 @@ void Task_UnlinkNode(Node *node) {
     node->prev = 0;
 }
 
-void Task_QueuePendingNode(Queue *q, Node *node) {
+void Task_QueuePendingNode(Queue *q, TaskNode *node) {
     node->id = Task_MakeNodeId((unsigned int)node);
     q->pending.prev->next = node;
     node->next = &q->pending;
@@ -160,16 +141,16 @@ void Task_QueuePendingNode(Queue *q, Node *node) {
     q->pending.prev = node;
 }
 
-void Task_QueueIdleNode(Node *node) {
+void Task_QueueIdleNode(TaskNode *node) {
     gTaskSystem.idle.prev->next = node;
     node->next = &gTaskSystem.idle;
     node->prev = gTaskSystem.idle.prev;
     gTaskSystem.idle.prev = node;
 }
 
-Node *Task_ProcessIdleNode(Node *n) {
-    Node *next;
-    Node *prev;
+TaskNode *Task_ProcessIdleNode(TaskNode *n) {
+    TaskNode *next;
+    TaskNode *prev;
     unsigned int flags;
     int r;
 
@@ -192,7 +173,8 @@ Node *Task_ProcessIdleNode(Node *n) {
     return next;
 }
 
-unsigned long long Task_ScheduleNode(Node *node, unsigned long long flags, void (*on_run)(Node *), int (*check)(Node *)) {
+unsigned long long Task_ScheduleNode(TaskNode *node, unsigned long long flags,
+    void (*on_run)(TaskNode *), int (*check)(TaskNode *)) {
     unsigned int index;
     index = flags >> 56;
     if (index == 0)
@@ -210,11 +192,11 @@ unsigned long long Task_ScheduleNode(Node *node, unsigned long long flags, void 
     return node->id;
 }
 
-void Task_DetachChild(Node *node)
+void Task_DetachChild(TaskNode *node)
 {
     unsigned int flags;
-    Node *next;
-    Node *prev;
+    TaskNode *next;
+    TaskNode *prev;
 
     flags = node->flags;
     if (!(flags & 0x4))
@@ -243,7 +225,7 @@ void Task_DetachChild(Node *node)
 }
 
 /* Moves the node to the idle list, after its own nodes. */
-void Task_EndNode(Node *node) {
+void Task_EndNode(TaskNode *node) {
     if (node->flags & 0x1) {
         Task_NotifyChildren(node, 0xffff0000, 0, 0);
     }
@@ -267,8 +249,8 @@ void *Task_AllocMemory(int arg, int unused1, int unused2) {
 void Task_RunQueues(void) {
     Queue *q2;
     Queue *q;
-    Node *n;
-    Node *next;
+    TaskNode *n;
+    TaskNode *next;
     int i;
 
     q2 = gTaskSystem.queues;

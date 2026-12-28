@@ -7,26 +7,18 @@
 extern void Snd_LockMutex(void);
 extern void Snd_UnlockMutex(void);
 
-typedef struct func_02096060_Node {
-    int f_0;
-    struct func_02096060_Node *next;
-} func_02096060_Node;
+#include "game/library_objects.h"
 
-typedef struct {
-    unsigned char pad[0x18];
-    func_02096060_Node *head;
-} func_02096060_Obj;
-
-void SND_DestroyWaveArc(func_02096060_Obj *obj) {
-    func_02096060_Node *node;
+void SND_DestroyWaveArc(SndWaveArc *obj) {
+    SndWaveArcLink *node;
 
     Snd_LockMutex();
-    node = obj->head;
+    node = obj->firstLink;
 
     if (node != 0) {
         do {
-            func_02096060_Node *next = node->next;
-            node->f_0 = 0;
+            SndWaveArcLink *next = node->next;
+            node->waveArc = 0;
             node->next = 0;
             DC_StoreRange(node, 8);
             node = next;

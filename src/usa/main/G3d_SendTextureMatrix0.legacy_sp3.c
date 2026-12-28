@@ -1,5 +1,5 @@
 #include <nnsys/g3d_ge.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 extern void (*gG3dTexMatrixFuncs[])(int *matrix, G3dMatResult *result);
 void G3d_SendTextureMatrix0(G3dMatResult *result) {

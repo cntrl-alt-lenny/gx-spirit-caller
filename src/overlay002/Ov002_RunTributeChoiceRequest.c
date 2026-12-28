@@ -13,10 +13,10 @@ extern u16 gOv002_RequestReplyValues[];
 extern int Ov002_FilterRequestedTribute(int player, int area, int index);
 extern int Ov002_CountSlotsPassingTest(int (*test)(int, int, int));
 extern void Ov002_ShowPrompt(int player, int text);
-extern void func_ov002_022592ec(Ov002AiFilter filter);
+extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_TributeOwnSlots(int player, int mask);
-extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
+extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
 extern int Ov002_StartScreenCommand(int command, int args, int, int);
 
 /* The filter reads the excluded location and type directly. A zero count just returns a pick. */
@@ -37,7 +37,7 @@ int Ov002_RunTributeChoiceRequest(int player, int excludedLocation, int count) {
         if (PLAYER_TYPE[player] == COMPUTER_PLAYER) {
             Ov002_AiPickTarget(player, 1, Ov002_FilterRequestedTribute);
         } else {
-            func_ov002_022592ec(Ov002_FilterRequestedTribute);
+            Ov002_StartKind7LocalSelection(Ov002_FilterRequestedTribute);
         }
         TURN.requestState++;
         return 0;

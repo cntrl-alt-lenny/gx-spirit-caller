@@ -1,8 +1,8 @@
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 typedef unsigned char u8;
 
-extern void NNS_G3dGeSendDL(u8 *ptr, unsigned int count);
+extern void NNS_G3dGeSendDL(unsigned char *ptr, unsigned int count);
 
 void NNSi_G3dFuncSbc_CALLDL(G3dRenderState *c) {
     int st;

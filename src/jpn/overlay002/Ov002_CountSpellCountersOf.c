@@ -1,7 +1,7 @@
 #include "../game/ov002_field.h"
 
 /* The slot's counter, or 0 for a card without a counter limit. */
-extern int func_ov002_021b9d20(int arg0, int arg1);
+extern int Ov002_GetSlotSpellCounterCount(int arg0, int arg1);
 
 /* The total on the player's face-up cards. */
 int Ov002_CountSpellCountersOf(int player) {
@@ -10,7 +10,7 @@ int Ov002_CountSpellCountersOf(int player) {
 
     for (slot = 0; slot <= FIELD_SLOT; slot++) {
         if (SLOT(player, slot).card.id != 0 && SLOT(player, slot).faceUp != 0) {
-            total += func_ov002_021b9d20(player, slot);
+            total += Ov002_GetSlotSpellCounterCount(player, slot);
         }
     }
     return total;

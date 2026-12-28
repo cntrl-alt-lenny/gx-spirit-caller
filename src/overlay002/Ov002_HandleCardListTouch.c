@@ -1,7 +1,7 @@
 #include "game/ov002_list_view.h"
 #include "game/scene2d.h"
 
-typedef struct { int x, y; } Pair;
+typedef struct { int x, y; } Point;
 extern int Touch_IsPressedTwice(void);
 extern int Ov002_GetListSelectionLimit(void);
 extern int Ov002_GetCardListCount(void);
@@ -10,11 +10,11 @@ extern void Ov002_PressDialogButton(Ov002DialogButton *button);
 extern int Ov002_IsDialogChoiceEnabled(Ov002Dialog *dialog, int index);
 extern void Ov002_DrawDialogChoice(Ov002Dialog *dialog, int index);
 extern int Ov002_GetDialogTop(Ov002Dialog *dialog);
-/* Defined with the result as a first parameter, Pair *out; the original's stack use here needs it
+/* Defined with the result as a first parameter, Point *out; the original's stack use here needs it
  * returned instead. */
-extern Pair Ov002_GetDialogChoicePosition(Ov002Dialog *dialog, int index);
-extern void Ov002_DrawListCardDetails(Ov002Dialog *list);
-extern void Ov002_SortCardList(Ov002Dialog *list, int mode);
+extern Point Ov002_GetDialogChoicePosition(Ov002Dialog *dialog, int index);
+extern void Ov002_DrawListCardDetails(Ov002Dialog *dialog);
+extern void Ov002_SortCardList(Ov002Dialog *dialog, int mode);
 extern int Ov002_HandleSliderTouch(Ov002Slider *slider);
 
 /* In order: the slider, the row of sort icons, the cards, the buttons. unk50 counts the frames that
@@ -44,7 +44,7 @@ void Ov002_HandleCardListTouch(Ov002Dialog *dialog) {
             return;
         }
     }
-    Pair first = Ov002_GetDialogChoicePosition(dialog, 0);
+    Point first = Ov002_GetDialogChoicePosition(dialog, 0);
     if (y >= first.y - 16 && y < first.y + 16) {
         if (x < first.x - 16) {
             if (dialog->scroll > 0) {

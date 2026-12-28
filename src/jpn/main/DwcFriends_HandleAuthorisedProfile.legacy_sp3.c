@@ -8,7 +8,7 @@
 extern void *DwcLogin_GetUserData(void);
 extern int DwcFriends_FindAndMergeDuplicates(DwcRecord *friends, int friendCount, int profileId);
 extern void DwcFriends_NotifyFriendChange(int friendIndex);
-extern void DWC_LoginIdToUserName(DwcUserData *userData, void *loginId, char *out);
+extern void DWC_LoginIdToUserName(DwcUserData *userData, DwcRecord *loginId, char *out);
 extern int DWC_GetGsProfileId(DwcUserData *userData, DwcRecord *friendRecord);
 extern int Dwc_GetFriendDataType(const void *friendRecord);
 

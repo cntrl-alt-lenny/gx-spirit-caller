@@ -1,8 +1,9 @@
+#include "game/string_source.h"
+
 extern unsigned int _u32_div_f(unsigned int, unsigned int);
 extern unsigned short gCharClasses[];
 extern unsigned char gUpperCaseTable[];
 
-typedef int (*GetcFn)(void *, int, int);
 
 static inline int IsSpace(int c) {
     return (c < 0 || c >= 128) ? 0 : (gCharClasses[c] & 0x100);
@@ -20,7 +21,7 @@ static inline int ToUpper(int c) {
     return (c < 0 || c >= 128) ? c : gUpperCaseTable[c];
 }
 
-unsigned int __strtoul(int base, int limit, GetcFn fn, void *src, int *consumed, int *negative,
+unsigned int __strtoul(int base, int limit, CharSource fn, void *src, int *consumed, int *negative,
     int *overflow) {
     int state = 1;
     int count = 0;

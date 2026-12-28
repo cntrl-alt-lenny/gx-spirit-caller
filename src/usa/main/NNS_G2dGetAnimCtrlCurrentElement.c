@@ -1,5 +1,5 @@
-/* NNS_G2dGetAnimCtrlCurrentElement: 2-deref read `**p`. */
+#include "../game/scene2d.h"
 
-void *NNS_G2dGetAnimCtrlCurrentElement(void *p) {
-    return **(void ***)p;
+G2dAnimElement *NNS_G2dGetAnimCtrlCurrentElement(AnimationControl *control) {
+    return control->frame->content;
 }

@@ -1,3 +1,4 @@
+struct Ov002CardWord;
 #include "game/ov002_command_ids.h"
 
 #include "../game/ov002_duel.h"
@@ -14,7 +15,7 @@ extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect,
         Ov002Effect *unusedContext);
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_FindFreeMonsterZone(int arg0);
-extern void func_ov002_0227acc8(int player, void *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, struct Ov002CardWord *card, int faceUp, int sourceAndFlags);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
         unsigned short value);
 extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
@@ -38,7 +39,7 @@ int Ov002_ResolveCombinationAttack(Ov002Effect *self, Ov002Effect *arg) {
             if (Ov002_CanActivateSpecialSummonWithFreeZone(self, arg) != 0) {
                 gOv002_Chain.flag = Ov002_SlotHasEffect(side, index, 0xfb6);
                 gOv002_Chain.slot = Ov002_FindFreeMonsterZone(self->player);
-                func_ov002_0227acc8(side, &gOv002_Duel.players[side & 1].slots[index], 1, 0);
+                Ov002_StartSpecialSummonAskPosition(side, &gOv002_Duel.players[side & 1].slots[index].card, 1, 0);
                 return 0x7e;
             }
         }

@@ -25,5 +25,5 @@ int Ov002_FitsSlotSpellOrSetDestruction(Ov002Effect *effect, int player, int slo
     if (Ov002_CanTargetSlot(effect, player, slot) == 0) {
         return 0;
     }
-    return func_ov002_021c2084(effect, player, slot, 1) != 0;
+    return Ov002_CanEffectDestroySlot(effect, player, slot, 1) != 0;
 }

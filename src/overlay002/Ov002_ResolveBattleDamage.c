@@ -1,3 +1,4 @@
+#include "game/ov002_effect.h"
 #include "game/ov002_battle.h"
 #include "game/card_ids.h"
 
@@ -6,7 +7,7 @@ extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
 extern int Ov002_IsBattleCardEffectEnabled(Ov002BattleCard *card);
 extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
 extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
-extern int Ov002_QueueDestroyCardInBattleBuffer(DestructionRequest *card, int idx);
+extern int Ov002_QueueDestroyCardInBattleBuffer(Ov002Effect *effect, int battleSide);
 extern int Ov002_QueueLoseLifePointsByEffect(int side, int amount, int check, int card);
 extern void Ov002_ApplyBattleDamage(Ov002BattleDamage *damage);
 extern void Ov002_BeginEventGroup(void);
@@ -104,7 +105,7 @@ int Ov002_ResolveBattleDamage(int player) {
             case BERSERK_GORILLA:
                 if (target->mode != 0) {
                     if (target->destroy != 0) {
-                        DestructionRequest request = {0};
+                        Ov002Effect request = {0};
 
                         request.player = (u16)other;
                         Ov002_QueueDestroyCardInBattleBuffer(&request, 1);
@@ -116,9 +117,9 @@ int Ov002_ResolveBattleDamage(int player) {
             case REFLECT_BOUNDER:
                 if (target->mode == 0 && player != other) {
                     if (target->destroy != 0) {
-                        DestructionRequest request = {0};
+                        Ov002Effect request = {0};
 
-                        request.card = target->id;
+                        request.id = target->id;
                         request.player = (u16)other;
                         Ov002_QueueDestroyCardInBattleBuffer(&request, 1);
                     } else {

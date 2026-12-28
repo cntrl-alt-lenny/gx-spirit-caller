@@ -2,7 +2,7 @@
 #include <nitro/mi.h>
 
 /* The offsets count from the start of the file. */
-typedef struct {
+typedef struct ModelFile {
     char pad00[0x20];
     int materialCount, materialOffset;
     int displayListCount, displayListOffset;
@@ -14,10 +14,10 @@ typedef struct {
     int unk58, scaleShift;
 } ModelFile;
 
-extern int Object3d_CopyMaterials(int dst, int src, int count);
-extern int Object3d_CopyDisplayLists(DisplayList *dst, int src, int fileBase, unsigned count);
-extern int Object3d_CopyNodeIndices(int dst, int src, int count);
-extern int Object3d_CopyNodes(int dst, int src, int count);
+extern int Object3d_CopyMaterials(void *dst, const void *src, int count);
+extern int Object3d_CopyDisplayLists(DisplayList *dst, const void *src, void *fileBase, unsigned count);
+extern int Object3d_CopyNodeIndices(void *dst, const void *src, int count);
+extern int Object3d_CopyNodes(void *dst, const void *src, int count);
 extern int Object3d_CopyDrawIndices(unsigned char *dst, const unsigned int *src,
     unsigned int count);
 
@@ -37,7 +37,7 @@ Model *Object3d_CreateModel(ModelFile *file) {
         if (!model->matrixNodes) {
             goto allocation_failed;
         }
-        Object3d_CopyNodeIndices((int)model->matrixNodes, (int)file + file->matrixNodeOffset,
+        Object3d_CopyNodeIndices(model->matrixNodes, (const char *)file + file->matrixNodeOffset,
             file->matrixCount);
         if (model->matrixCount > MATRIX_STACK_SIZE) {
             model->matrices = Task_PostLocked(model->matrixCount * (2 * sizeof(Matrix43)), 4, 0);
@@ -49,13 +49,13 @@ Model *Object3d_CreateModel(ModelFile *file) {
         if (!model->materials) {
             goto allocation_failed;
         }
-        Object3d_CopyMaterials((int)model->materials, (int)file + file->materialOffset,
+        Object3d_CopyMaterials(model->materials, (const char *)file + file->materialOffset,
             file->materialCount);
         model->nodes = Task_PostLocked(file->nodeCount * sizeof(ModelNode), 4, 0);
         if (!model->nodes) {
             goto allocation_failed;
         }
-        Object3d_CopyNodes((int)model->nodes, (int)file + file->nodeOffset, file->nodeCount);
+        Object3d_CopyNodes(model->nodes, (const char *)file + file->nodeOffset, file->nodeCount);
         if (file->textureCount > 0) {
             model->textures = Task_PostLocked(file->textureCount * sizeof(ModelTexture), 4, 0);
             if (!model->textures) {
@@ -78,8 +78,8 @@ Model *Object3d_CreateModel(ModelFile *file) {
         if (!model->displayLists) {
             goto allocation_failed;
         }
-        Object3d_CopyDisplayLists(model->displayLists, (int)file + file->displayListOffset,
-            (int)file, file->displayListCount);
+        Object3d_CopyDisplayLists(model->displayLists, (const char *)file + file->displayListOffset,
+            file, file->displayListCount);
         model->drawIndices = Task_PostLocked(file->drawIndexCount, 4, 0);
         if (!model->drawIndices) {
             goto allocation_failed;

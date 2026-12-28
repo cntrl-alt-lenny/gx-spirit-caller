@@ -1,4 +1,4 @@
-int Dwc_DecodeBase64Variant(const char *src, unsigned len, char *dst, unsigned size)
+int Dwc_DecodeBase64Variant(const char *src, unsigned int len, char *dst, unsigned int size)
 {
     char buf[4];
     int bits;

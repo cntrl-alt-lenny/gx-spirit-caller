@@ -8,7 +8,7 @@ extern void DwcMatch_ClearSearchKeys(void);
 /* Sets up the matchmaking work area (sizeof(DwcMatchWork) bytes at `memory`). */
 void DwcMatch_InitWork(void *memory, void *gpConnection, void **socket,
                        void *connectionCallbacks, const char *gameName, const char *secretKey,
-                       const FriendKey *friendList, int friendCount) {
+                       const DwcRecord *friendList, int friendCount) {
     DwcMatch_SetWork(memory);
     DWC_MATCH->gpConnection = gpConnection;
     DWC_MATCH->socket = socket;

@@ -1,7 +1,7 @@
 #include "game/ov002_duel.h"
 #include "game/ov002_effect.h"
 
-extern int func_ov002_021c2084(Ov002Effect *card, int side, int slot, int check);
+extern int Ov002_CanEffectDestroySlot(Ov002Effect *card, int side, int slot, int check);
 extern int Ov002_FindSlotByCopy(int copy);
 extern int Ov002_HasAttachmentFromSlot(int sourcePlayer, int sourceSlot, int player,
         int targetSlot);
@@ -11,7 +11,7 @@ int Ov002_FitsSlotGearfriedTheIronKnight(Ov002Effect *effect, int player, int id
     if (gOv002_Duel.players[player & 1].slots[idx].card.id == 0) return 0;
     if (gOv002_Duel.players[player & 1].slots[idx].active == 0) return 0;
     if (idx < 5) return 0;
-    if (func_ov002_021c2084(effect, player, idx, 0) == 0) return 0;
+    if (Ov002_CanEffectDestroySlot(effect, player, idx, 0) == 0) return 0;
     loc = (u16)effect->value;
     if (player != (loc & 0xff)) return 0;
     if (idx != ((loc >> 8) & 0xff)) return 0;

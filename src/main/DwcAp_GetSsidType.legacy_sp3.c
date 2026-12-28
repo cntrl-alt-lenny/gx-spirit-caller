@@ -1,29 +1,17 @@
 #include <runtime/string_compare.h>
 
-typedef struct {
-    char           _0[0xa];
-    unsigned short len;
-    unsigned char  name[0xb4];
-} entry_0203d258_t;
+#include "game/dwc_session.h"
 
-typedef struct {
-    unsigned char f0;
-    unsigned char kind;
-    unsigned char _2;
-    unsigned char len;
-    unsigned char name[0x20];
-} item_0203d258_t;
+extern int DwcAp_GetUsbOrShapKind(DwcApFound *rec);
 
-extern int DwcAp_GetUsbOrShapKind(entry_0203d258_t *rec);
-
-int DwcAp_GetSsidType(entry_0203d258_t *rec, int n, item_0203d258_t *items) {
+int DwcAp_GetSsidType(DwcApFound *rec, int n, DwcApCandidate *items) {
     int r;
     int i;
     unsigned int len;
     unsigned char key;
     unsigned char *name;
 
-    if (rec->len == 0x20) {
+    if (rec->ssidLength == 0x20) {
         r = DwcAp_GetUsbOrShapKind(rec);
         if (r > 0) {
             return r;
@@ -31,11 +19,11 @@ int DwcAp_GetSsidType(entry_0203d258_t *rec, int n, item_0203d258_t *items) {
     }
     i = 0;
     if (i < n) {
-        len = rec->len;
-        name = rec->name;
+        len = rec->ssidLength;
+        name = rec->ssid;
         key = len;
         do {
-            if (key == items->len && strncmp(name, items->name, len) == 0) {
+            if (key == items->ssidLength && strncmp(name, items->ssid, len) == 0) {
                 return items->kind;
             }
             i++;

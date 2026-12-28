@@ -2,7 +2,7 @@
  * state = table[state ^ *data++] for each of `len` bytes, then stores
  * the final state back through *state_ptr.
  */
-void MATHi_CRC8Update(unsigned char *table, unsigned char *state_ptr, unsigned char *data,
+void MATHi_CRC8Update(unsigned char *table, unsigned char *state_ptr, const unsigned char *data,
     unsigned int len) {
     unsigned char s = *state_ptr;
     unsigned int i;

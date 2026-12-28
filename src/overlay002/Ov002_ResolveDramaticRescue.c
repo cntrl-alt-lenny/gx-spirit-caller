@@ -1,21 +1,21 @@
+#include "game/ov002_effect.h"
 #include "game/ov002_choice_ids.h"
 #include "game/ov002_effect_steps.h"
 
 /* The next free place in EFFECTS.extraTargets is in the low bits of this word. */
 #define EXTRA_CURSOR (*(u32 *)EFFECTS.pad494)
 
-extern u16 gOv002_ExtraTargets[]; /* EFFECTS.extraTargets */
 
 extern int Card_IsAmazoness(int id);
 extern int Ov002_ReturnSlotsToHand(Ov002Effect *effect, int mask);
 extern void Ov002_QueueSetHandOpen(int player, int open);
 extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
 extern int Ov002_GetOwnListableHandAction(int a, int b, int c);
-extern void func_ov002_022592ec(Ov002AiFilter filter);
+extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern void Ov002_RequestCardPrompt(int player, int effectId);
-extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
-extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
 
 /* Returns the Amazoness monsters among the targets of the previous effect to the hand and stores
  * their copies in the extra targets. Then a monster is summoned from the hand, if one may be. */
@@ -41,7 +41,7 @@ int Ov002_ResolveDramaticRescue(Ov002Effect *effect, Ov002Effect *previous) {
         if (mask == 0) {
             return 0;
         }
-        gOv002_ExtraTargets[EXTRA_CURSOR & 127] = 0;
+        gOv002_ExtraTargets.raw[EXTRA_CURSOR & 127] = 0;
         for (side = 0; side < 2; side++) {
             int slot;
 
@@ -79,7 +79,7 @@ int Ov002_ResolveDramaticRescue(Ov002Effect *effect, Ov002Effect *previous) {
         if (PLAYER_TYPE[side] == COMPUTER_PLAYER) {
             Ov002_AiPickTarget(side, effect->id, Ov002_GetOwnListableHandAction);
         } else {
-            func_ov002_022592ec(Ov002_GetOwnListableHandAction);
+            Ov002_StartKind7LocalSelection(Ov002_GetOwnListableHandAction);
         }
         return 0x7d;
     case 0x7d:
@@ -87,7 +87,7 @@ int Ov002_ResolveDramaticRescue(Ov002Effect *effect, Ov002Effect *previous) {
             return 0x7f;
         }
         side = effect->player;
-        func_ov002_0227adb8(side, &DUEL.players[side & 1].hand[DUEL.selectedIndex], 1,
+        Ov002_StartSpecialSummonAskPosition(side, &DUEL.players[side & 1].hand[DUEL.selectedIndex], 1,
                 effect->id << 16);
         return 0;
     case 0x78:

@@ -8,7 +8,7 @@
 /* Opens the dialog: draws the text and the frame, still above the screen. The height comes from
  * the text. `flags` is one of DIALOG_NO_BUTTON to DIALOG_YES_NO, and DIALOG_SECOND_LOOK. */
 int Ov016_OpenDialog(Dialog *dialog, int flags, char *text) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     char basePath[32], unitePath[32];
     char *tiles;
     int look, rows, tile, planes;

@@ -74,7 +74,7 @@ src/overlay000/Ov000_FreeBlockList.c:
     complete
     .text start:0x021aae70 end:0x021aaea0
 
-src/overlay000/func_ov000_021aaea0.c:
+src/overlay000/Ov000_ClearPathOwnerState.c:
     complete
     .text start:0x021aaea0 end:0x021aaeb8
 
@@ -88,7 +88,7 @@ src/overlay000/func_ov000_021aaea0.c:
 
 
 
-src/overlay000/func_ov000_021aaeb8.c:
+src/overlay000/Ov000_ResetPathOwner.c:
     complete
     .text start:0x021aaeb8 end:0x021aaec4
 

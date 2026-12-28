@@ -14,7 +14,7 @@ typedef struct {
     int valueOffset;
 } FileCurve;
 
-typedef struct {
+typedef struct ColourTrackFile {
     char pad00[0x18];
     int count, trackOffset;
 } ColourTrackFile;

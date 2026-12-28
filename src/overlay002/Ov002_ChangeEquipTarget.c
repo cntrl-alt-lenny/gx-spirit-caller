@@ -2,12 +2,11 @@
 
 extern int Ov002_GetEquippedSlot(int player, int slot);
 extern void Ov002_QueueRemoveSlotEffectByPair(int player, int slot, int source, int all);
-/* a and b are u16 in the definition; with that the call here does not match. */
-extern void Ov002_QueueLinkSlots(int flag, int a, int b, int mode);
+extern void Ov002_QueueLinkSlots(int player, unsigned short source, unsigned short target, int kind);
 
 /* Moves the link of an equip card to another slot and keeps its kind. Both arguments hold the
  * player in the low byte and the slot in the high byte. */
-void Ov002_ChangeEquipTarget(int equip, int target) {
+void Ov002_ChangeEquipTarget(u16 equip, u16 target) {
     int player = (u8)equip;
     int slot = (equip >> 8) & 0xff;
     int kind;

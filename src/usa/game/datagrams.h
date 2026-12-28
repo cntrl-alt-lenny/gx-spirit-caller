@@ -24,15 +24,10 @@
 
 enum { ADDRESS_FAMILY_IPV4 = 2, SOCKET_TYPE_DATAGRAM = 2 };
 
-typedef struct SocketAddress {
-    unsigned char length;
-    unsigned char family;               /* ADDRESS_FAMILY_IPV4 */
-    unsigned short port;                /* in network byte order */
-    unsigned int address;               /* the same */
-} SocketAddress;                       /* 8 bytes */
+#include "game/socket_address.h"
 
 /* What SOC_GetHostByName returns. */
-typedef struct {
+typedef struct HostEntry {
     char *name;
     char **aliases;
     unsigned short addressType;
@@ -129,7 +124,7 @@ typedef struct {
 } Gt2EarlyMessage;                      /* 0x10 bytes */
 
 /* The game's functions for one connection; each may be null. Messages of size 0 come as null. */
-typedef struct {
+typedef struct Gt2Callbacks {
     void (*connected)(Gt2Connection *connection, int result, void *message, int size);
     void (*received)(Gt2Connection *connection, void *message, int size, int isReliable);
     void (*closed)(Gt2Connection *connection, int reason);
@@ -270,7 +265,7 @@ int Gt2_CheckConnectTimeout(Gt2Connection *connection, unsigned int now);
 int Gt2_RetryTimedOutMessages(Gt2Connection *connection, unsigned int now);
 int Gt2_CheckConnectionTimer30000(Gt2Connection *connection, int now);
 int Gt2_CheckDelayedAck(Gt2Connection *connection, int now);
-int Gt2_UpdateOneConnection(Gt2Connection **item, int *now);
+int Gt2_UpdateOneConnection(void *item, void *now);
 
 /* Challenges are random texts of GT2_CHALLENGE_SIZE characters, without a final zero. */
 unsigned char *Gt2_MakeChallenge(unsigned char *challenge); /* makes one */
@@ -529,18 +524,12 @@ void GsReport_SetNatCookieCallback(GsReport *report, GsReportNatCallback callbac
 
 /* ---- GsQuery: questions to servers ---- */
 
-typedef struct GsServer GsServer;       /* a server found; the browser owns it */
+#include "../game/server_record.h"
+
 typedef struct GsQuery GsQuery;
 
 /* The second argument of GsQuery.callback. */
 enum { QUERY_ANSWERED = 0, QUERY_TIMED_OUT = 1, QUERY_ALL_DONE = 2 };
-
-/* Servers in a row; each points to the next. */
-typedef struct {
-    GsServer *head;
-    GsServer *tail;
-    int count;
-} GsServerQueue;                        /* 0x0c bytes */
 
 struct GsQuery {
     int protocol;                       /* 1: binary packets, else texts with \key\value\ */
@@ -615,7 +604,7 @@ HashTable *GsHash_CreateTable(int elemSize, int bucketCount, int capacity, HashF
 int Gs_GetMilliseconds(void);
 int Gs_OpenSocket(int family, int type, int protocol);  /* -1: failed */
 int Gs_BindSocket(int socket, SocketAddress *address, unsigned char length);
-int Gs_GetSocketAddress(int socket, unsigned char *addressOut, int *length);
+int Gs_GetSocketAddress(int socket, SocketAddress *addressOut, int *length);
 int Gs_SendDatagram(int socket, const void *data, int size, int flags, const SocketAddress *to,
                     int toLength);      /* -1: failed */
 int Gs_ParseIpv4Address(char *text);    /* -1: not an address */

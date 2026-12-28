@@ -1,6 +1,6 @@
+#include "../game/ov002_effect.h"
 #include "../game/ov002_effect_steps.h"
 
-extern u16 gOv002_ExtraTargets[]; /* EFFECTS.extraTargets */
 extern int Card_IsMonster(int id);
 extern int Ov002_CanSpecialSummonCard(int player, int cardId);
 
@@ -18,7 +18,7 @@ void Ov002_ListCardsForDramaticRescue(int player, int unusedEffectId, int handIn
         return;
     }
     start = EFFECTS.nextExtraTarget;
-    count = gOv002_ExtraTargets[start & 127];
+    count = gOv002_ExtraTargets.raw[start & 127];
     i = 0;
     if (count > 0) {
         copy = COPY(DUEL.players[player & 1].hand[handIndex]);

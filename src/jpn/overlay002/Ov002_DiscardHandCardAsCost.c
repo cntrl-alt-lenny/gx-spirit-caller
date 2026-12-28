@@ -1,8 +1,9 @@
+#include "../game/ov002_duel.h"
 /* Ov002_DiscardHandCardAsCost: for arg1 >= 0, post via Ov002_QueueHandCardDeparture with the
  * Ov002_GetCardWord
  * lookup. */
 extern void *Ov002_GetCardWord(int player, int area, int index);
-extern void Ov002_QueueHandCardDeparture(int player, void *card, int flags, int kind, int active,
+extern void Ov002_QueueHandCardDeparture(int player, Ov002CardWord *card, int flags, int kind, int active,
         int mode);
 
 void Ov002_DiscardHandCardAsCost(int arg0, int arg1) {

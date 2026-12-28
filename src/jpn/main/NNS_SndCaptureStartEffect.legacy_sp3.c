@@ -1,6 +1,6 @@
 #include <nitro/mi.h>
 #include <nitro/os_cache.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 extern void NNS_SndCaptureStopEffect(void);
 extern SndCapture gNNSi_SndCaptureState;

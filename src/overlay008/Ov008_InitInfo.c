@@ -2,7 +2,7 @@
 
 /* Sets the upper screen up for the first pack and starts the script of its background. */
 void Ov008_InitInfo(void) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     void *file;
 
     MIi_CpuClearFast(0, gOv008_InfoPointer, sizeof(PackInfo));

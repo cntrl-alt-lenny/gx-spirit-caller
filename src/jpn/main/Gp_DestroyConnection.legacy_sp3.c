@@ -7,9 +7,9 @@
  *     bl Gpi_FreeConnection(self)
  *     pop
  */
-extern void Gpi_FreeConnection(void *self);
+#include "../game/buddy_service.h"
 
-void Gp_DestroyConnection(void **pp) {
+void Gp_DestroyConnection(GpConnection **pp) {
     if (pp == 0) return;
     if (*pp == 0) return;
     Gpi_FreeConnection(pp);

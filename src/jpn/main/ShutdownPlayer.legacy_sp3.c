@@ -1,5 +1,5 @@
 #include <nnsys/fnd.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 extern FndList gSndSeqPlayerPriorityList; /* the players in use, lowest priority first */
 extern FndList gSndFreeSeqPlayers; /* the free players */

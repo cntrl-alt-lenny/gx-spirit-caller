@@ -1,3 +1,5 @@
+#include "game/model_palette.h"
+
 typedef struct Node_0200fb18 Node_0200fb18;
 typedef struct Node_0200fd1c Node_0200fd1c;
 typedef struct {
@@ -7,12 +9,6 @@ typedef struct {
 } Query_0200fb18;
 
 typedef struct {
-    int f0;
-    int f4;
-    int f8;
-} Query_0200fd1c;
-
-typedef struct {
     Query_0200fb18 q;
     char pad[20];
 } Item;
@@ -20,7 +16,7 @@ typedef struct {
 typedef struct {
     char pad[0x18];
     Item *items;
-    Query_0200fd1c *items2;
+    ModelPalette *items2;
     int pad20;
     int count;
     int count2;
@@ -31,7 +27,7 @@ typedef struct {
 
 struct Object3d;
 extern Node_0200fb18 *TextureVram_FindReusableTexture(Query_0200fb18 *query);
-extern Node_0200fd1c *TextureVram_FindReusablePalette(Query_0200fd1c *query);
+extern Node_0200fd1c *TextureVram_FindReusablePalette(ModelPalette *query);
 extern int TextureVram_AcquireBlock(void *item, void *node, int kind, int locked, int skip);
 extern int TextureVram_QueueUpload(void *item, Arg *arg, int kind, int flag);
 
@@ -63,13 +59,13 @@ int Object3d_PrepareTextures(struct Object3d *object) {
         }
     }
     {
-        Query_0200fd1c *item2 = arg->items2;
+        ModelPalette *item2 = arg->items2;
 
         if (item2 != 0) {
             int j;
 
             for (j = 0; j < arg->count2; j++, item2++) {
-                if (item2->f0 != 0 && !(arg->mask2 & (1 << j))) {
+                if (item2->colours != 0 && !(arg->mask2 & (1 << j))) {
                     Node_0200fd1c *n = TextureVram_FindReusablePalette(item2);
 
                     if (n != 0) {

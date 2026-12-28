@@ -8,8 +8,8 @@ extern void DWCi_Acc_SetGsProfileId(void *friendData, int profileId);
 
 /* The friend record to hand to others: the temporary login id while there is no account yet, else
  * one of type 3 with the server profile id. */
-void DWC_CreateExchangeToken(DwcUserData *userData, FriendKey *token) {
-    MI_CpuFill8(token, 0, sizeof(FriendKey));
+void DWC_CreateExchangeToken(DwcUserData *userData, DwcRecord *token) {
+    MI_CpuFill8(token, 0, sizeof(DwcRecord));
     if (DWCi_Acc_IsAuthentic(userData) == 0) {
         *token = userData->tempLoginId;
         return;

@@ -1,6 +1,6 @@
 #include "game/deck.h"
 
-extern int Save_WriteRecipe(int slot, NamedDeck *recipe);
+extern int Save_WriteRecipe(int slot, const NamedDeck *recipe);
 extern void Recipe_SetAvailable(int group, int index, int available);
 
 int Save_EraseRecipe(int slot) {

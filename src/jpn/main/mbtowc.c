@@ -1,4 +1,4 @@
-typedef int (*Fn)(int, int, int);
+typedef int (*Fn)(unsigned short *, const char *, unsigned int);
 
 typedef struct {
     Fn fn0;
@@ -11,6 +11,6 @@ typedef struct {
 
 extern Outer_02102958 data_02102878;
 
-int mbtowc(int dst, int src, int length) {
+int mbtowc(unsigned short *dst, const char *src, unsigned int length) {
     return data_02102878.inner->fn0(dst, src, length);
 }

@@ -1,8 +1,9 @@
 #include "game/script_objects.h"
 
-typedef struct { u32 a, b, c; } Entry;
+typedef struct ScriptMotionCommand { u32 a, b, c; } Entry;
 extern u32 Script_GetFrame(void);
-extern void *Script_GetMotionData(int index, int *id);
+struct ScriptMotionCommand;
+extern struct ScriptMotionCommand **Script_GetMotionData(int index, int *id);
 extern int (*gScriptMotionFunctions[])(int, int, ScriptMotion *, ScriptVec *, ScriptVec *);
 
 int Script_UpdateMotion(ScriptObjectState *object, ScriptMotion *motion, ScriptVec *value) {

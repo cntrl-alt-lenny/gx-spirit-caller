@@ -1,5 +1,5 @@
 /* Pointer slot. */
 
-extern char data_020fe50c;
+extern char gDwcApShapFinalXorBytes;
 
-void *gDwcApShapFinalXorKey = &data_020fe50c;
+void *gDwcApShapFinalXorKey = &gDwcApShapFinalXorBytes;

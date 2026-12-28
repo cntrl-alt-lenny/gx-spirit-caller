@@ -2,7 +2,7 @@ extern void *gSoclStartupSocket;
 extern int SOCL_CloseAll(void);
 struct Socket;
 extern int SOCL_Close(struct Socket *socket);
-extern int SOCL_IsClosed(void *p);
+extern int SOCL_IsClosed(int socket);
 extern void SOCLi_TrashSocket(void);
 extern int CPS_CalmDown(void);
 extern void WCM_SetRecvDCFCallback(int callback);
@@ -14,7 +14,7 @@ int SOCL_CalmDown(void) {
         r4 = SOCL_CloseAll();
         if (r4 == 0) {
             SOCL_Close(gSoclStartupSocket);
-            if (SOCL_IsClosed(gSoclStartupSocket) != 0) {
+            if (SOCL_IsClosed((int)gSoclStartupSocket) != 0) {
                 gSoclStartupSocket = 0;
             }
             r4 = -26;

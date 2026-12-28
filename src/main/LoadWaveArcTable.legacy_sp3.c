@@ -20,7 +20,7 @@ void *LoadWaveArcTable(unsigned int file, SndHeap *heap, int setAddress) {
     void *arc;
     int readSize;
 
-    waveArc = (SndWaveArc *)NNS_SndArcGetFileAddress(file);
+    waveArc = NNS_SndArcGetFileAddress(file);
     if (waveArc == 0) {
         if (NNS_SndArcReadFile(file, gSndArcWaveArcHeader, SND_WAVE_ARC_HEADER_SIZE, 0)
             != SND_WAVE_ARC_HEADER_SIZE) {
@@ -48,7 +48,7 @@ void *LoadWaveArcTable(unsigned int file, SndHeap *heap, int setAddress) {
         MI_CpuFill8(waveArc->waveOffset, 0, tableSize);
         DC_StoreRange(waveArc, size);
         if (setAddress != 0) {
-            NNS_SndArcSetFileAddress(file, (int)waveArc);
+            NNS_SndArcSetFileAddress(file, waveArc);
         }
     }
     return waveArc;

@@ -15,7 +15,7 @@ extern void Ov002_AiGetHighestAttackAndDefense(int player, int *attack, int *def
         int faceUpOnly);
 extern void Ov002_AiPredictSummonedStats(int player, int id, int tributeCount, u16 *tributes,
         int *stats);
-extern int func_ov002_0228624c(int player, int card);
+extern int Ov002_AiPrefersMonsterForSummonOrSet(int player, int card);
 extern int Ov002_AiAtRiskOfLethalAttack(int player);
 
 int Ov002_AiPickMonsterToSummonOrSet(int player, int *setMonster) {
@@ -102,7 +102,7 @@ int Ov002_AiPickMonsterToSummonOrSet(int player, int *setMonster) {
                 selected = i;
                 *setMonster = position == 0;
             }
-            if (func_ov002_0228624c(player, id)) {
+            if (Ov002_AiPrefersMonsterForSummonOrSet(player, id)) {
                 selected = i;
                 *setMonster = position == 0;
             }

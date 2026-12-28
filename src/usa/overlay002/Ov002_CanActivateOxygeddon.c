@@ -1,8 +1,8 @@
+#include "../game/ov002_effect.h"
 #include "game/ov002_areas.h"
 
 typedef unsigned short u16;
-struct S0220b774 { u16 f0; u16 bit0:1; u16 r2:15; u16 f4lo6:6; u16 b6_14:9; u16 f4b15:1; };
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-int Ov002_CanActivateOxygeddon(struct S0220b774 *self) {
-    return Ov002_SlotHasEffectValue(self->bit0, PLAYER_EFFECTS, self->f0, self->b6_14) != 0;
+int Ov002_CanActivateOxygeddon(Ov002Effect *self) {
+    return Ov002_SlotHasEffectValue(self->player, PLAYER_EFFECTS, self->id, self->copy) != 0;
 }

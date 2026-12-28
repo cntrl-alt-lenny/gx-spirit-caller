@@ -1,7 +1,7 @@
 #include <nitro/fs.h>
 #include "../game/file_system.h"
 
-extern int FS_OpenFileDirect(int *file, int archive, int start, int end, int a4);
+extern int FS_OpenFileDirect(FsFile *file, FSArchive *archive, int start, int end, int a4);
 extern int FS_OpenFileFast(FsFile *file, FsFileId id);
 extern FsFileId FS_GetOverlayFileID(const FsOverlayInfo *info);
 
@@ -26,7 +26,7 @@ int FSi_LoadOverlayInfoCore(FsOverlayInfo *info, int processor, unsigned int id,
         return 0;
     }
     FS_InitFile(&file);
-    if (FS_OpenFileDirect((int *)&file, (int)archive, tableOffset + position,
+    if (FS_OpenFileDirect(&file, archive, tableOffset + position,
             tableOffset + tableSize, -1) == 0) {
         return 0;
     }

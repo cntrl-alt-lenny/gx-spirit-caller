@@ -1,4 +1,4 @@
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 /* The texture block of a resource file: the only block of a 'BTX0' file, else the second block.
  * NULL for a file with one block of another kind. */

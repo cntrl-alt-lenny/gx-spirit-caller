@@ -4,7 +4,7 @@
  * are none but the connection stands (*size 0). Returns 0 when there are none and it does not
  * (*size 0), or when more bytes count as read than are there (*size -1).
  * It uses the CpsSocket that the receive thread has registered. */
-int SOCLi_ReadCPSBuffer(Socket *socket, int *size, u16 *localPort, u16 *remotePort,
+const char *SOCLi_ReadCPSBuffer(Socket *socket, int *size, u16 *localPort, u16 *remotePort,
                         int *remoteAddress) {
     RecvPipe *recvPipe = socket->recvPipe;
     CpsSocket *cps = recvPipe->pipe.thread.socket;
@@ -23,5 +23,5 @@ int SOCLi_ReadCPSBuffer(Socket *socket, int *size, u16 *localPort, u16 *remotePo
         *size = -1;
         return 0;
     }
-    return (int)cps->recvBuffer.data + consumed;
+    return cps->recvBuffer.data + consumed;
 }

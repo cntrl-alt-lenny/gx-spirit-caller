@@ -10,7 +10,7 @@ int Ov002_FitsSlotMispolymerization(Ov002Effect *effect, int player, int idx) {
     if (idx >= 5)
         return 0;
     {
-        struct Ov002Slot *slot = (struct Ov002Slot *)(gOv002_Duel + (player & 1) * 0x868 + 0x30 + idx * 20);
+        Ov002CardWord *slot = (Ov002CardWord *)(gOv002_Duel + (player & 1) * 0x868 + 0x30 + idx * 20);
         unsigned int id = slot->id;
         if (id == 0)
             return 0;

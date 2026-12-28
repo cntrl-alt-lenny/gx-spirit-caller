@@ -1,8 +1,10 @@
+#include "../game/ov002_effect.h"
+
 typedef unsigned short u16;
 
-int Ov002_GetDiscardCostCount(u16 *p)
+int Ov002_GetDiscardCostCount(Ov002Effect *p)
 {
-    switch (*p) {
+    switch (p->id) {
     case 0x12f8:
     case 0x12fe:
     case 0x13f5:

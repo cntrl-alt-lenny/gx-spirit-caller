@@ -1,29 +1,28 @@
+#include "../game/ov002_effect.h"
 #include "../game/ov002_duel.h"
 
-struct Node { u16 id; u16 player:1; u16 slot:5; u16 kind:6; u16 rest2:4; u16 pad4:6; u16 value:9; u16 top4:1; u16 f6; u16 count; };
 struct State { char pad[0x5a8]; int phase,count; };
 extern struct State gOv002_Chain;
 
 /* The original forwards incoming r1; the matched callee ignores it. */
-struct Ov002Effect;
-extern int Ov002_ResolveDestroyBattleDefender(void *effect, void *unused);
+extern int Ov002_ResolveDestroyBattleDefender(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 extern int Ov002_CountInGrave(int side, unsigned int id);
 extern void Ov002_QueueSetSlotCounter(int player,int slot,int value);
 extern void Ov002_RequestCardPromptWithValue(int player,int effectId,int value);
 extern void Ov002_RequestAttribute(int player,int effectId,int low,int high);
-int Ov002_ResolvePickAttributesOrDestroyDefender(struct Node *self, struct Ov002Effect *arg1) {
- if(self->kind==20) return Ov002_ResolveDestroyBattleDefender(self,arg1);
+int Ov002_ResolvePickAttributesOrDestroyDefender(Ov002Effect *self, Ov002Effect *arg1) {
+ if(self->event==20) return Ov002_ResolveDestroyBattleDefender(self,arg1);
  switch(gOv002_Chain.phase) {
  case 128: {
  int player=self->player;
  int slot=self->slot;
- int value=self->value;
+ int value=self->copy;
  Ov002CardWord *key = &gOv002_Duel.players[player&1].slots[slot].card;
  if(value!=key->index*2+key->player) return 0;
  if(gOv002_Duel.players[player&1].slots[slot].active==0) return 0;
- self->count=Ov002_CountInGrave(player,self->id);
- if(self->count==0) return 0;
- Ov002_RequestAttribute(self->player,self->id,self->count,255);
+ self->targets[0]=Ov002_CountInGrave(player,self->id);
+ if(self->targets[0]==0) return 0;
+ Ov002_RequestAttribute(self->player,self->id,self->targets[0],255);
  return 127;
  }
  case 127:

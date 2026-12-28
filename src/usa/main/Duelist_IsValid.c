@@ -1,4 +1,5 @@
-extern char *GetSystemWork(void);
+struct SavedSystem;
+extern struct SavedSystem *GetSystemWork(void);
 
 int Duelist_IsValid(int duelist) {
     (void) GetSystemWork();

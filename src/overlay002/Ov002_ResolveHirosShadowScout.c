@@ -1,7 +1,7 @@
 #include "game/ov002_effect_steps.h"
 
 extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
-extern int Ov002_FindInHand(u32 player, u32 copy);
+extern int Ov002_FindInHand(int player, u32 copy);
 extern void Ov002_QueueUpdateEffectNodeToClear(int player, int slot, int effectId, int value);
 extern void Ov002_DiscardHandCard(int player, int handIndex, int opposing);
 extern int Ov002_QueueDrawCards(int player, int count, int reason);

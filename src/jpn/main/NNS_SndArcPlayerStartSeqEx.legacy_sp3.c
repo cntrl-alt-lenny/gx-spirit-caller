@@ -1,6 +1,6 @@
 #include <nnsys/snd_arc_info.h>
 
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 extern int StartSeq(SndHandle *handle, int playerGroup, int bankNo, int priority, SndSeqInfo *info,
     int seqNo);

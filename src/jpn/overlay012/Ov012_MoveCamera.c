@@ -3,9 +3,10 @@
  * The original reaches the members of gOv012_Room through gOv012_GameText, the variable before it.
  * mwccarm does that only in the file that defines both, so these functions belong together. For the
  * same reason some lines use gOv012_Room and others a pointer to it: both are in the original. */
+#include "game/card_files.h"
 #include "../game/ov012_core.h"
 
-int gOv012_GameText[15] = {0};
+CardFiles gOv012_GameText = {0};
 Room gOv012_Room = {0};
 
 static inline Vec3 getPathPoint(const CurvePath *path, int time) {
@@ -100,7 +101,7 @@ int Ov012_InitRoom(void) {
     Layer_SetSpriteMapping(LAYER_DB_OBJ, 2);
 
     Ov000_ClearBackground();
-    CardData_SetWork(gOv012_GameText);
+    CardData_SetWork(&gOv012_GameText);
     Ov000_ClearBlockList();
     SpriteList_Create(ENGINE_MAIN);
     SpriteList_Create(ENGINE_SUB);
@@ -272,7 +273,7 @@ void Ov012_UpdateChosenObject(void) {
 /* In the vertical blank: puts the highlight, if there is a new one, into BG0. */
 void Ov012_LoadHighlight(void) {
     Room *room = &gOv012_Room;
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
 
     if (gOv012_Room.highlight == 0) {
         return;
@@ -308,7 +309,7 @@ void Ov012_LoadHighlight(void) {
 
 /* Loads the background of the lower screen; the one of the room depends on the part of the day. */
 void Ov012_LoadBackground(int view) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     RoomPaths files;
     char path[0x20];
     Room *room = &gOv012_Room;
@@ -644,7 +645,7 @@ int Ov012_UpdateRoom(void) {
             break;
         }
         Ov000_ShowFinger(1);
-        func_0201b7bc();
+        StoryEvent_ClearNextSceneAndPlace();
         StoryEvent_SetTrigger(4);
         if (gSharedState.goalDuelist) {
             room->outline = 1;

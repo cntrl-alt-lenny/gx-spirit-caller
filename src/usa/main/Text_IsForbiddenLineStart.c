@@ -1,5 +1,5 @@
 /* Check the next two-byte character before deciding where to wrap the line. */
-int Text_IsForbiddenLineStart(unsigned char *text) {
+int Text_IsForbiddenLineStart(const unsigned char *text) {
     int code = (text[0] << 8) | text[1];
     switch (code) {
     case 0x8141: case 0x8142: case 0x8145: case 0x8148: case 0x8149:

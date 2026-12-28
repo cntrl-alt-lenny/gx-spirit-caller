@@ -1,22 +1,22 @@
 #include "game/buddy_service.h"
 
-typedef struct {
+typedef struct HostEntry {
     char *name;
     char **aliases;
     unsigned short addrtype;
     unsigned short length;
     unsigned int **addr_list;
-} hostent_0206ebe8_t;
-typedef struct { unsigned char len; unsigned char family; unsigned short port; unsigned int addr; } Address;
+} HostEntry;
+#include "game/socket_address.h"
 extern int Gs_GetSocketError(int socket);
-extern int Gs_ConnectSocket(int sock, void *addr, unsigned char len);
+extern int Gs_ConnectSocket(int sock, SocketAddress *addr, unsigned char len);
 extern int Gs_OpenSocket(int domain, int type, int protocol);
 extern int Gs_SetSocketBlocking(void *self, int flag);
-extern hostent_0206ebe8_t *SOC_GetHostByName(char *name);
+extern HostEntry *SOC_GetHostByName(char *name);
 extern char gGpiSearchServerHost[], gGpiOutOfMemoryText[], gGpiSearchFileName[], gGpiSearchSocketCreateError[], gGpiSearchNonBlockingError[], gGpiSearchHostErrorText[], gGpiSearchAddressAssertText[], gGpiSearchSocketConnectError[];
 int Gpi_ConnectSearchServer(GpConnection **connection, GpOperation *operation) {
     GpSearch *search = operation->data;
-    hostent_0206ebe8_t *host;
+    HostEntry *host;
     int err;
     int socket;
     search->inputBuffer.capacity = 0x1000;
@@ -43,10 +43,10 @@ int Gpi_ConnectSearchServer(GpConnection **connection, GpOperation *operation) {
         Gpi_QueueError(connection, GP_CONNECTION_FAILED, GP_FATAL);
         return GP_CONNECTION_FAILED;
     }
-    Address addr = {0};
+    SocketAddress addr = {0};
     addr.family = 2;
-    addr.addr = **host->addr_list;
-    if (addr.addr == 0) {
+    addr.address = **host->addr_list;
+    if (addr.address == 0) {
         Assert_Fail(gGpiSearchAddressAssertText, gGpiSearchFileName, 0, 0x59);
     }
     addr.port = 0xcd74;

@@ -1,7 +1,7 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_battle.h"
 
-extern void func_ov002_021d93e0(int player, int, int flag);
+extern void Ov002_QueueChangeUncappedCounters(int player, int, int flag);
 
 int Ov002_ResolveAddUncappedSelfCounter(Ov002Effect *effect) {
     u16 location = effect->locationFlags;
@@ -17,6 +17,6 @@ int Ov002_ResolveAddUncappedSelfCounter(Ov002Effect *effect) {
     if (ACTIVE(PLAYER_OFFSET(player), slot) == 0) {
         return 0;
     }
-    func_ov002_021d93e0(player, slot, 1);
+    Ov002_QueueChangeUncappedCounters(player, slot, 1);
     return 0;
 }

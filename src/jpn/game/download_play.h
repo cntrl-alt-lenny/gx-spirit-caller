@@ -113,12 +113,7 @@ typedef struct {
     unsigned short result;      /* 0x2: WM_ERRCODE_... */
 } MbFailedCall;
 
-typedef struct MbPlayer {
-    unsigned char colour : 4;
-    unsigned char number : 4;   /* 0 for the parent */
-    unsigned char nameLength;   /* 0x01 */
-    unsigned short name[10];    /* 0x02 */
-} MbPlayer;                     /* 0x16 bytes */
+#include "game/mb_player.h"
 
 /* What the caller of Mb_RegisterGame describes. */
 typedef struct MbProgram {
@@ -226,15 +221,7 @@ typedef struct MbImage {
 } MbImage;
 
 /* An open file of the card library, as far as it is used here. */
-typedef struct MbFile {
-    unsigned char unk00[8];
-    const char *archive;        /* 0x08: starts with its name, up to 3 characters */
-    unsigned char unk0c[0x18];
-    int top;                    /* 0x24: in the archive */
-    int bottom;                 /* 0x28 */
-    int position;               /* 0x2c: in the archive */
-    unsigned char unk30[0x18];
-} MbFile;                       /* 0x48 bytes */
+typedef struct FsFile MbFile;
 
 /* What the parent's beacons tell about a game. The first 0x358 bytes are sent in fragments, or
  * without the pictures from `owner` on. */
@@ -594,7 +581,7 @@ int Mb_GetGameGroupId(void);        /* WmParentParameter.gameGroup */
 unsigned short Mb_GetTemporaryGroupId(void);
 unsigned char Mb_GetGameInfoFlags(void);
 void MBi_SetScanParamAt6(unsigned int time); /* sets gMbScanParam.time */
-unsigned int func_020a408c(void); /* a number from 0 to 19 for the beacon interval */
+unsigned int Mb_GetBeaconIntervalOffset(void); /* a number from 0 to 19 for the beacon interval */
 
 extern void OS_HaltForever(void);        /* stops the program */
 extern void func_02094688(const void *src, void *dst, unsigned int size);

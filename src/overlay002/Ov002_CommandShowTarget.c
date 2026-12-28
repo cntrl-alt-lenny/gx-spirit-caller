@@ -1,18 +1,15 @@
+#include "game/ov002_effect.h"
 #include "game/ov002_command.h"
 
-typedef struct {
-    unsigned short player : 1, kind : 4, copy : 9, type : 2;
-} Record;
 typedef struct {
     unsigned char pad[0x494];
     volatile int index;
 } History;
 
 extern History gOv002_Chain;
-extern unsigned short gOv002_ExtraTargets[];
 extern int Ov002_FindInGrave(int player, int copy);
 extern int Ov002_FindInRemoved(unsigned int player, unsigned int copy);
-extern int Ov002_FindInHand(unsigned int player, unsigned int copy);
+extern int Ov002_FindInHand(int player, unsigned int copy);
 extern void Ov002_MoveGraveCopyToEnd(int player, int copy);
 extern void Ov002_MoveRemovedCopyToEnd(int player, unsigned short copy);
 extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
@@ -23,7 +20,7 @@ void Ov002_CommandShowTarget(void) {
     int area = COMMAND.a;
     int copy = COMMAND.b;
     int ordinal = COMMAND.c;
-    Record rec;
+    union { Ov002PackedTarget target; u16 raw; } rec;
     int handIndex;
 
     switch (COMMAND_QUEUE.step) {
@@ -47,11 +44,11 @@ void Ov002_CommandShowTarget(void) {
             return;
         }
         if (ordinal >= 6) {
-            rec.player = (unsigned short)player;
-            rec.kind = (unsigned short)area;
-            rec.copy = (unsigned short)copy;
-            rec.type = DUEL.records[rec.copy].count;
-            gOv002_ExtraTargets[gOv002_Chain.index] = *(unsigned short *)&rec;
+            rec.target.player = (unsigned short)player;
+            rec.target.slot = (unsigned short)area;
+            rec.target.copy = (unsigned short)copy;
+            rec.target.state = DUEL.records[rec.target.copy].count;
+            gOv002_ExtraTargets.raw[gOv002_Chain.index] = rec.raw;
             gOv002_Chain.index = (gOv002_Chain.index + 1) & 0x7f;
         }
         if (area != HAND) {

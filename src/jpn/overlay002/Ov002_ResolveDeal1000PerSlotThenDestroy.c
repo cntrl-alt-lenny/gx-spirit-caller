@@ -2,7 +2,7 @@
 
 struct G { char pad[0x5a8]; int mode; };
 extern struct G gOv002_Chain;
-extern int Ov002_CountFittingSlots(void *effect);
+extern int Ov002_CountFittingSlots(Ov002Effect *effect);
 extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
 extern int Ov002_ResolveDestroyFittingSlots(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 int Ov002_ResolveDeal1000PerSlotThenDestroy(Ov002Effect *self, Ov002Effect *previous) {

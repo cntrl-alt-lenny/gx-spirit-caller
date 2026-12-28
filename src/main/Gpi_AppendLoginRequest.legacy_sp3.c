@@ -45,7 +45,7 @@ int Gpi_AppendLoginRequest(GpConnection **connection, GpLogin *login) {
     } else {
         text = c->password;
     }
-    Gs_FormatDigestHex(text, func_020aaddc(text), login->passwordDigest);
+    Gs_FormatDigestHex(text, Runtime_GetStringLength(text), login->passwordDigest);
     if (login->authToken[0]) {
         text = login->authToken;
     } else if (c->uniqueNick[0]) {
@@ -56,9 +56,9 @@ int Gpi_AppendLoginRequest(GpConnection **connection, GpLogin *login) {
     }
     sprintf(buffer, data_02100498, login->passwordDigest, gGpiLoginProofSpaces, text,
             login->clientChallenge, login->serverChallenge, login->passwordDigest);
-    Gs_FormatDigestHex(buffer, func_020aaddc(buffer), response);
+    Gs_FormatDigestHex(buffer, Runtime_GetStringLength(buffer), response);
     if (c->keepProfiles) {
-        func_0205d5c8(connection, c->nick, c->email, &profile);
+        Gpi_FindProfileByNickEmail(connection, c->nick, c->email, &profile);
         if (profile) {
             c->userId = profile->userId;
             c->profileId = profile->profileId;

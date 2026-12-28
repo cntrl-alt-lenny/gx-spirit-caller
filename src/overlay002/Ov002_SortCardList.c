@@ -1,6 +1,7 @@
+struct Ov002Dialog;
 #include "game/ov002_list_view.h"
 
-extern int Ov002_GetDisplayedListCardId(Ov002ListView *dialog, int index);
+extern int Ov002_GetDisplayedListCardId(struct Ov002Dialog *dialog, int index);
 extern void Ov002_MergeSortCardList(Ov002ListView *list, int lo, int hi);
 extern unsigned short Card_GetSortOrder(int id);
 extern unsigned int Card_GetType(int id);
@@ -13,10 +14,11 @@ extern int Card_GetFrame(int id);
 extern int Card_IsMonster(int id);
 extern void Task_InvokeLocked(void *block);
 extern void *Task_PostLocked(int size, int alignment, int group);
-extern void Ov002_DrawDialogChoice(Ov002ListView *dialog, int index);
-extern void Ov002_DrawListCardDetails(Ov002ListView *list);
+extern void Ov002_DrawDialogChoice(struct Ov002Dialog *dialog, int index);
+extern void Ov002_DrawListCardDetails(Ov002Dialog *dialog);
 
-void Ov002_SortCardList(Ov002ListView *list, int mode) {
+void Ov002_SortCardList(Ov002Dialog *dialog, int mode) {
+    Ov002ListView *list = &dialog->list;
     int i, id, value;
 
     list->sort = mode;
@@ -38,19 +40,19 @@ void Ov002_SortCardList(Ov002ListView *list, int mode) {
     case SORT_NAME:
         for (i = 0; i < list->count; i++) {
             list->entries[i].key =
-                    Card_GetSortOrder(Ov002_GetDisplayedListCardId((Ov002ListView *)list, i));
+                    Card_GetSortOrder(Ov002_GetDisplayedListCardId(dialog, i));
         }
         break;
     case SORT_ATTACK:
         for (i = 0; i < list->count; i++) {
-            id = Ov002_GetDisplayedListCardId((Ov002ListView *)list, i);
+            id = Ov002_GetDisplayedListCardId(dialog, i);
             value = Card_GetAttack(id);
             list->entries[i].key = 0xffff - value - Card_IsMonster(id);
         }
         break;
     case SORT_DEFENCE:
         for (i = 0; i < list->count; i++) {
-            id = Ov002_GetDisplayedListCardId((Ov002ListView *)list, i);
+            id = Ov002_GetDisplayedListCardId(dialog, i);
             value = Card_GetDefence(id);
             list->entries[i].key = 0xffff - value - Card_IsMonster(id);
         }
@@ -58,24 +60,24 @@ void Ov002_SortCardList(Ov002ListView *list, int mode) {
     case SORT_LEVEL:
         for (i = 0; i < list->count; i++) {
             list->entries[i].key = 0xffff -
-                    Card_GetLevel(Ov002_GetDisplayedListCardId((Ov002ListView *)list, i));
+                    Card_GetLevel(Ov002_GetDisplayedListCardId(dialog, i));
         }
         break;
     case SORT_FRAME:
         for (i = 0; i < list->count; i++) {
-            list->entries[i].key = Card_GetFrame(Ov002_GetDisplayedListCardId((Ov002ListView *)list,
+            list->entries[i].key = Card_GetFrame(Ov002_GetDisplayedListCardId(dialog,
                     i));
         }
         break;
     case SORT_ATTRIBUTE:
         for (i = 0; i < list->count; i++) {
             list->entries[i].key =
-                    Card_GetAttribute(Ov002_GetDisplayedListCardId((Ov002ListView *)list, i));
+                    Card_GetAttribute(Ov002_GetDisplayedListCardId(dialog, i));
         }
         break;
     case SORT_TYPE:
         for (i = 0; i < list->count; i++) {
-            id = Ov002_GetDisplayedListCardId((Ov002ListView *)list, i);
+            id = Ov002_GetDisplayedListCardId(dialog, i);
             value = Card_GetType(id);
             list->entries[i].key = (value << 4) + Card_GetIcon(id);
         }
@@ -96,7 +98,7 @@ void Ov002_SortCardList(Ov002ListView *list, int mode) {
     }
     list->scroll = 0;
     list->index = 0;
-    Ov002_DrawDialogChoice(list, 0);
+    Ov002_DrawDialogChoice(dialog, 0);
     list->slider.top = list->scroll;
-    Ov002_DrawListCardDetails(list);
+    Ov002_DrawListCardDetails(dialog);
 }

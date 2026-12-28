@@ -19,7 +19,7 @@ extern void Text_DrawOwnWithDropShadow(void *a, int b, int c, int d, int e, int 
 extern void Text_DrawOwnWithOutline(void *a, int b, int c, int d, int e, int f);
 extern int Layer_GetMap(int sel);
 extern int Layer_GetTiles(int sel);
-extern int Ov000_ClearText(void);
+extern void Ov000_ClearText(void);
 extern int Ov000_FindCentredX(int a0,int a1,int a2);
 void Ov000_DrawText(char *arg, int flag) {
     int vram;

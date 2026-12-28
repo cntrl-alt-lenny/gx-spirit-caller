@@ -2,7 +2,7 @@
 
 extern void Ov002_ComputeEffectLifePointChanges(Ov002Effect *self, int *out);
 
-int Ov002_CanActivateLifePointChange(int effect) {
+int Ov002_CanActivateLifePointChange(Ov002Effect *effect) {
     int buf[2];
 
     Ov002_ComputeEffectLifePointChanges(effect, buf);

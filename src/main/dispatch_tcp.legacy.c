@@ -2,7 +2,7 @@
  * PSH or URG is ignored. */
 #include "game/cps.h"
 
-extern int check_tcpudpsum(void *packet, unsigned int a1, char *header, unsigned int initial);
+extern int check_tcpudpsum(void *packet, unsigned int a1, unsigned char *header, unsigned int initial);
 extern void dt_syn(CpsIpHeader *header, CpsTcpHeader *packet, int size);
 extern void dt_synack(CpsIpHeader *header, CpsTcpHeader *packet, int size);
 extern void dt_ack(CpsIpHeader *header, CpsTcpHeader *packet, unsigned int size);
@@ -12,7 +12,7 @@ extern void dt_rst(CpsIpHeader *header, CpsTcpHeader *packet);
 void dispatch_tcp(CpsIpHeader *header, CpsTcpHeader *packet, int size) {
     int flags;
 
-    if (check_tcpudpsum(packet, size, (char *)header, IP_PROTOCOL_TCP)) {
+    if (check_tcpudpsum(packet, size, (unsigned char *)header, IP_PROTOCOL_TCP)) {
         return;
     }
     size -= (packet->dataOffset & 0xf0) / 4;

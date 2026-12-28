@@ -8,13 +8,9 @@ extern const u32 gMd5WordIndexTable[];
 #define I(x,y,z) ((y)^((x)|~(z)))
 #define STEP(f,a,b,c,d,x,k,s) { u32 constant = k; u32 t = constant + (x + (a + f(b,c,d))); a = b + ROT(t,s); }
 
-typedef struct {
-    u32 state[4];
-    unsigned long long count;
-    unsigned char buf[64];
-} Ctx;
+#include "game/digest_state.h"
 
-void ProcessBlock(Ctx *ctx) {
+void ProcessBlock(Md5Context *ctx) {
     const u32 *idx;
     u32 a;
     u32 b;

@@ -14,7 +14,7 @@ int Ov002_DestroyValidTargetSlots(Ov002Effect *effect) {
             int player = location & 0xff;
             int slot = ((u16)location >> 8) & 0xff;
             if (Ov002_EffectStillFitsSlot(effect, player, slot) != 0) {
-                if (func_ov002_021c2084(effect, player, slot, 1) != 0) {
+                if (Ov002_CanEffectDestroySlot(effect, player, slot, 1) != 0) {
                     mask |= 1 << (slot + (player << 4));
                 }
             }

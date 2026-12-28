@@ -1,6 +1,6 @@
 #include <nnsys/fnd.h>
 
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 void NNS_FndRemoveListObject(void *list, void *object) {
     FndList *objects = (FndList *)list;

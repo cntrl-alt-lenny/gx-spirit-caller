@@ -2,7 +2,8 @@
 
 extern u8 gOv004_OptionsMenuChoice;
 extern u8 gOv004_OptionsMenuChosen;
-extern void DWCi_BM_GetWiFiInfo(ConsoleIdentity *rec);
+struct DwcConsoleId;
+extern void DWCi_BM_GetWiFiInfo(struct DwcConsoleId *rec);
 
 void Ov004_HandleOptionsMenuAnswer(void) {
     ConsoleIdentity rec;
@@ -13,7 +14,7 @@ void Ov004_HandleOptionsMenuAnswer(void) {
         break;
     case 1:
         DWCi_BM_GetWiFiInfo(&rec);
-        if (gOv004_OptionsMenuChoice != 0 && rec.id == 0) {
+        if (gOv004_OptionsMenuChoice != 0 && rec.userId == 0) {
             Ov004_PlaySound(UI_SOUND_REFUSED);
             Ov004_SetBarResult(-1);
             return;

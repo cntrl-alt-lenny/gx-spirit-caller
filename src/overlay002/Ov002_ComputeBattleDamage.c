@@ -58,7 +58,7 @@ extern int Ov002_IsFieldSpell(int arg0);
 extern int Ov002_HasPiercingDamage(int player, int slot);
 extern int Ov002_GetTrapImmunityMask(int player, int slot);
 extern int Ov002_GetSlotBaseAttack(int a, int b);
-extern unsigned int Ov002_GetSlotAttributeMask(unsigned int player, unsigned int slot);
+extern unsigned int Ov002_GetSlotAttributeMask(int player, int slot);
 extern int Ov002_SlotHasAttribute(int a, int b, int bit);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
         u16 value);

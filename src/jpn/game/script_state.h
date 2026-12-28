@@ -9,7 +9,10 @@ enum { OPERAND_NUMBER, OPERAND_VALUE };
 enum { SCRIPT_EVENTS = 4, SCRIPT_CALLS = 4, SCRIPT_ITEMS = 256 };
 
 typedef struct ScriptObjectState {
-    u32 *pc;
+    union {
+        u32 *pc;
+        const void *commands;       /* initial address from the script entry */
+    };
     int timer;
     short values[32];
     u32 *events[SCRIPT_EVENTS];
@@ -23,16 +26,7 @@ typedef struct {
 enum { LOAD_TEXTURE, LOAD_BACKGROUND, LOAD_SPRITE };    /* ScriptLoadRequest.type */
 enum { SCRIPT_LOADS = 0x90 };
 
-/* A file a script object waits for. */
-typedef struct ScriptLoadRequest {
-    int type;
-    signed char name[0x20];
-    int texture, palette;           /* where in video memory, -1: leave it out */
-    void **out;                     /* not for textures: the load record, its file comes first */
-    void (*callback)(void *arg);
-    void *arg;                      /* the object that waits */
-    void *data;                     /* the file while it is in memory */
-} ScriptLoadRequest;                /* 0x3c bytes */
+#include "script_load_request.h"
 
 typedef struct {
     u32 frame;

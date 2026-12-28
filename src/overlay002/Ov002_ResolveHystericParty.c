@@ -7,7 +7,7 @@ extern int Ov002_FindFreeMonsterZone(int player);
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
 extern int Ov002_CanActivateSpecialSummonFromList(Ov002Effect *effect, Ov002Effect *unusedContext);
-extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
 /* Summons as many listed cards as there is room for and links each to this card. targets[0] counts
  * the summoned cards, targets[1] is their total, targetIndex the slot of the last one. */
@@ -48,7 +48,7 @@ int Ov002_ResolveHystericParty(Ov002Effect *effect, Ov002Effect *previous) {
     case 0x7d:
         if (effect->targets[0] < effect->targets[1]) {
             EFFECTS.targetIndex = Ov002_FindFreeMonsterZone(player);
-            func_ov002_0227adb8(player, Ov002_GetListCardByOrder(effect->targets[0] + 1), 1,
+            Ov002_StartSpecialSummonAskPosition(player, Ov002_GetListCardByOrder(effect->targets[0] + 1), 1,
                     effect->id << 16);
             return 0x7c;
         }

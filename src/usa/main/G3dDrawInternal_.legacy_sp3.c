@@ -1,5 +1,5 @@
 #include <nitro/mi.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 /* The start of a model, as far as drawing reads it. */
 typedef struct {

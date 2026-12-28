@@ -1,12 +1,9 @@
+#include "../game/object3d.h"
+
 /* Free each block, then the array and the list itself. */
 extern void Task_InvokeLocked(void *block);
 
-typedef struct {
-    int count;
-    void **arr; /* 0x4 */
-} List;
-
-int Object3d_FreeVisibilityTracks(List *list) {
+int Object3d_FreeVisibilityTracks(VisibilityTracks *list) {
     int i;
 
     if (list) {
@@ -15,7 +12,7 @@ int Object3d_FreeVisibilityTracks(List *list) {
         i = 0;
         if (count > 0) {
             do {
-                void *block = list->arr[i];
+                void *block = list->tracks[i];
 
                 if (block) {
                     Task_InvokeLocked(block);
@@ -23,7 +20,7 @@ int Object3d_FreeVisibilityTracks(List *list) {
                 i++;
             } while (i < count);
         }
-        Task_InvokeLocked((void *)list->arr);
+        Task_InvokeLocked((void *)list->tracks);
         Task_InvokeLocked((void *)list);
         return 1;
     }

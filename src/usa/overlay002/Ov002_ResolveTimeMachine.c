@@ -1,3 +1,4 @@
+struct Ov002CardWord;
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -8,14 +9,12 @@ struct Self {
  char pad6[14];
  u32 key:9; u32 flag9:1; u32 pad14:4; u32 flag14:1; u32 rest14:17;
 };
-struct Record { u32 card:13; u32 bit:1; u32 pad:8; u32 value:8; u32 pad2:2; };
 extern u32 Ov002_FindCard(u32 copy);
 extern int Ov002_CountFreeMonsterZones(int arg0);
 extern int Ov002_CanSpecialSummon(int a);
 extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 extern void *Ov002_GetCardWord(int player, int area, int index);
-extern void Ov002_StartSpecialSummon(int player, struct Record *card, int faceUp, int position,
-        u32 sourceAndFlags);
+extern void Ov002_StartSpecialSummon(int player, struct Ov002CardWord *card, int faceUp, int position, unsigned int sourceAndFlags);
 int Ov002_ResolveTimeMachine(struct Self *self) {
  int packed;
  int player, kind, extra;
@@ -28,7 +27,7 @@ int Ov002_ResolveTimeMachine(struct Self *self) {
    extra = (u16)((u32)packed >> 16);
    if (kind == 14) {
     if (Ov002_CanSpecialSummonFromGrave(self->player, player, extra) != 0) {
-     struct Record *record = Ov002_GetCardWord(player, kind, extra);
+     struct Ov002CardWord *record = Ov002_GetCardWord(player, kind, extra);
      Ov002_StartSpecialSummon(self->flag9, record, 1, self->flag14, 0);
     }
    }

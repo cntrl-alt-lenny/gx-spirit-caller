@@ -1,20 +1,13 @@
-typedef struct Node Node;
-struct Node {
-    unsigned char pad[0xc];
-    void (*callback)(unsigned int *, Node *, unsigned int);
-    Node *next;
-    unsigned char pad14[6];
-    unsigned short flags[1];
-};
+#include "game/library_objects.h"
 
-int NNSi_G3dAnmBlendVis(unsigned int *out, Node *node, int index) {
+int NNSi_G3dAnmBlendVis(unsigned int *out, G3dAnmObj *node, int index) {
     unsigned int value;
     int result = 0;
     *out = 0;
     do {
-        unsigned int flags = node->flags[index];
+        unsigned int flags = node->map[index];
         if (flags & 0x100) {
-            node->callback(&value, node, flags & 0xff);
+            node->visibility(&value, node, flags & 0xff);
             *out |= value;
             result = 1;
         }

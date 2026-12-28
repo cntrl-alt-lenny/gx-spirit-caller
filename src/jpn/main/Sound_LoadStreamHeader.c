@@ -47,7 +47,7 @@ int Sound_LoadStreamHeader(SoundStreamPlayer *player, int soundNo, int flags) {
                 return 0;
             }
             block->state = SOUND_BLOCK_READY;
-            NNS_SndArcSetFileAddress(fileId, (int)SOUND_BLOCK_DATA(block));
+            NNS_SndArcSetFileAddress(fileId, SOUND_BLOCK_DATA(block));
         }
         NNS_FndAppendListObject(gSoundArchiveBlocks, block);
     }

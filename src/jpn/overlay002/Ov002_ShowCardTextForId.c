@@ -1,49 +1,42 @@
+#include "../game/card_text.h"
+#include "../game/script_load_request.h"
+
+struct Ov002Animation;
+struct Ov002Dialog;
 #include "../game/ov002_view.h"
 #include <nitro/mi.h>
 #include <nitro/os_format.h>
 #include <runtime/string.h>
 
-enum { KEY_Y = 0x800 };             /* as in scene2d.h */
-
-typedef struct {
-    int unk0;
-    char path[32];
-    int pictureOffset, paletteOffset;
-    char pad2C[0x10];
-} PictureRequest;                   /* 0x3c bytes */
-
-/* The first words of CardTextState: visible and id. */
-extern int *CardText_GetState(void);
-extern int Ov002_GetCardPictureOffsets(void *effects, void *pictureOffset, void *paletteOffset);
-extern int func_ov002_022a1674(void *dialog);
-extern int LoadQueue_AddOrReplace(void *entry);
+extern CardTextState *CardText_GetState(void);
+extern int Ov002_GetCardPictureOffsets(struct Ov002Animation *unusedEffects, u32 *pictureOffset, u32 *paletteOffset);
+extern int Ov002_IsDialogVisible(struct Ov002Dialog *dialog);
 extern void CardText_SetCard(int id);
 extern void CardText_TurnPage(void);
 
-extern char gOv002_DuelEffects[];
+extern struct Ov002Animation gOv002_DuelEffects;
 extern char gOv002_CardTextPicturePathFormat[];
-extern char gOv002_Dialog[];
-extern struct { char pad[0x54]; unsigned short pressed; } gKeys;
+extern struct Ov002Dialog gOv002_Dialog;
 
 /* Shows the text of the card and asks for its picture if it is a new card. Y turns the page. */
 void Ov002_ShowCardTextForId(Ov002CardText *view, int cardId) {
     char path[32];
-    PictureRequest request;
+    ScriptLoadRequest request;
 
-    if (CardText_GetState()[0] == 0) {
+    if (CardText_GetState()->visible == 0) {
         return;
     }
     if (cardId >= 0) {
-        Ov002_GetCardPictureOffsets(gOv002_DuelEffects, &view->pictureOffset,
+        Ov002_GetCardPictureOffsets(&gOv002_DuelEffects, &view->pictureOffset,
                 &view->paletteOffset);
     }
-    if (cardId >= 0 && cardId != CardText_GetState()[1]) {
+    if (cardId >= 0 && cardId != CardText_GetState()->id) {
         OS_SPrintf(path, gOv002_CardTextPicturePathFormat, cardId);
-        if (func_ov002_022a1674(gOv002_Dialog) != 0) {
+        if (Ov002_IsDialogVisible(&gOv002_Dialog) != 0) {
             Fill32(0, &request, sizeof(request));
-            strcpy(request.path, path);
-            request.pictureOffset = view->pictureOffset;
-            request.paletteOffset = view->paletteOffset;
+            strcpy(request.name, path);
+            request.texture = view->pictureOffset;
+            request.palette = view->paletteOffset;
             LoadQueue_AddOrReplace(&request);
         }
     }

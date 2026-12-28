@@ -1,3 +1,4 @@
+struct Ov002CardWord;
 typedef struct {
     unsigned short w0;
     unsigned short bit0 : 1;
@@ -16,7 +17,7 @@ struct Self {
 };
 struct State { char pad[0x5a8]; int state; int index; };
 extern struct State gOv002_Chain;
-extern char gOv002_Duel[];
+#include "../game/ov002_duel.h"
 struct Ov002Effect;
 extern int Ov002_CanActivateSpecialSummonWithFreeZone(struct Ov002Effect *effect, struct Ov002Effect *unusedContext);
 extern void Ov002_BeginEventGroup(void);
@@ -24,7 +25,7 @@ extern void Ov002_EndEventGroup(void);
 extern int Ov002_CountFreeMonsterZones(int arg0);
 extern int Ov002_FindInGrave(int player, int copy);
 extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
-extern void func_ov002_0227acc8(int player, void *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, struct Ov002CardWord *card, int faceUp, int sourceAndFlags);
 int Ov002_ResolveRopeOfLife(struct Self *self, struct Ov002Effect *unused1) {
     int graveIndex;
     int result;
@@ -39,8 +40,7 @@ int Ov002_ResolveRopeOfLife(struct Self *self, struct Ov002Effect *unused1) {
         if (gOv002_Chain.index < self->count && Ov002_CountFreeMonsterZones(self->bit0) != 0) {
             graveIndex = Ov002_FindInGrave(self->bit0, self->copies[gOv002_Chain.index]);
             if (graveIndex >= 0 && Ov002_CanSpecialSummonFromGrave(self->bit0, self->bit0, graveIndex) != 0) {
-                func_ov002_0227acc8(self->bit0, gOv002_Duel + (self->bit0 & 1) * 0x868 +
-                        0x418 + graveIndex * 4, 1, self->w0 << 16);
+                Ov002_StartSpecialSummonAskPosition(self->bit0, &gOv002_Duel.players[self->bit0 & 1].grave[graveIndex], 1, self->w0 << 16);
             }
             gOv002_Chain.index++;
             return 0x7f;

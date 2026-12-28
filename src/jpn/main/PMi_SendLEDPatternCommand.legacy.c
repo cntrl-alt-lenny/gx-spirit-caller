@@ -1,7 +1,8 @@
+#include "../game/power.h"
 #include <nitro/pm.h>
 
 extern void PMi_DummyCallback(int value, int *ptr);
-extern int PMi_SendLEDPatternCommandAsync(int a0, void (*cb)(int result, int *out), int *out);
+extern int PMi_SendLEDPatternCommandAsync(int pattern, PowerCallback callback, int *out);
 
 int PMi_SendLEDPatternCommand(int pattern) {
     int out;

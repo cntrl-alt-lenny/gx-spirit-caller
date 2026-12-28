@@ -4,7 +4,7 @@
 extern int NNS_G2dResetAnimCtrlState(AnimationControl *o);
 
 #define SEQUENCE(control) ((G2dAnimSequence *)(control)->sequence)
-#define ANIM_CALLBACK(control) ((G2dAnimCallback *)(control)->callback)
+#define ANIM_CALLBACK(control) (&(control)->callback)
 
 /* How a sequence plays; any other value: once, in one direction. */
 #define PLAY_LOOP 2

@@ -1,4 +1,4 @@
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 /* Notes on the player that it plays sequence seqNo. */
 void NNS_SndPlayerSetSeqNo(SndHandle *handle, int seqNo) {

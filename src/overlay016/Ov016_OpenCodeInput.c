@@ -10,7 +10,7 @@
 /* Builds the page for a friend code: the upper screen, the key pictures' background and cursor,
  * and the player's own code in digits. Ov016_UpdateCodeInput loads the rest. */
 int Ov016_OpenCodeInput(CodeInput *input) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     u16 colours[16];
     SpriteFiles files;
     u16 *map;

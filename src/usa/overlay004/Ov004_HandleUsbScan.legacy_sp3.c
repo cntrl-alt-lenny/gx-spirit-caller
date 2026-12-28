@@ -1,8 +1,9 @@
 #include "ov004_wifi.h"
 
 /* Wireless callback for the search; restarts the scan. */
-void Ov004_HandleUsbScan(WirelessReply *arg) {
-    ScanResults *result = (ScanResults *)arg;
+void Ov004_HandleUsbScan(union WmEvent *event) {
+    WirelessReply *arg = &event->reply;
+    ScanResults *result = &event->networks;
     if (arg->error != 0) {
         return;
     }

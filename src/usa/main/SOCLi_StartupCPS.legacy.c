@@ -2,7 +2,7 @@
 #include <nitro/mi.h>
 
 /* What CPS_Startup is given. */
-typedef struct {
+typedef struct CpsSettings {
     int mode; /* 1 when the address is set by hand, 0 with DHCP */
     void *(*alloc)(unsigned int size);
     void (*free)(void *block);

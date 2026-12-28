@@ -1,6 +1,6 @@
 #include <nitro/os_irq.h>
 #include <nitro/wcm.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 /* The name of the network we are connected to, with its length in *length (which may be NULL).
  * NULL and length 0 without a connection, or while the library is being reset. */

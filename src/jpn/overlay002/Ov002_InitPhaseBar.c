@@ -4,7 +4,7 @@
 extern char gOv002_PhaseBaseGraphicsPath[];
 
 void Ov002_InitPhaseBar(Ov002PhaseBar *bar) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     void *file;
 
     bar->phase = PHASE_BAR_NONE;

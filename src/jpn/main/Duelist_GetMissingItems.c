@@ -1,17 +1,14 @@
-struct Nib {
-    unsigned int a : 2;
-    unsigned int given : 2;
-};
-extern void *GetSystemWork(void);
-extern char *Duelist_GetState(int duelist);
+#include "../game/system_work.h"
+
+extern DuelistState *Duelist_GetState(int duelist);
 
 unsigned int Duelist_GetMissingItems(int duelist) {
-    char *record;
+    DuelistState *record;
     unsigned int given;
 
     GetSystemWork();
     record = Duelist_GetState(duelist);
-    given = ((struct Nib *)(record + 0x10))->given;
+    given = record->givenItems;
     switch (duelist) {
     case 0x19:
     case 0x1b:

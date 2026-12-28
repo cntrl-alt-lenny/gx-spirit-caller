@@ -4,7 +4,7 @@ extern const char gOv006_PathModelBackground[]; /* /trunk/detail_base02 */
 
 /* The picture behind the model, on BG1 of the main engine. */
 int Ov006_LoadModelBackground(ModelView *view) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     void *file;
 
     REG_BG1CNT = (REG_BG1CNT & ~BGCNT_PRIORITY) | 3;

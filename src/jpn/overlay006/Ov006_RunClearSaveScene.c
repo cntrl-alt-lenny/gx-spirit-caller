@@ -41,7 +41,7 @@ int Ov006_RunClearSaveScene(void) {
 }
 
 int Ov006_InitClearSave(void) {
-    CardData_SetWork(gOv006_ClearSaveTexts);
+    CardData_SetWork(&gOv006_ClearSaveTexts);
     CardData_Load(gSave.language);
     GameText_Load(gSave.language);
     Text_LoadFontsTo(FONT_IN_MEMORY, gOv006_FontMemory, FONT_MEMORY_SIZE);

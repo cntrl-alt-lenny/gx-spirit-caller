@@ -1,7 +1,7 @@
 #include "ov004_wifi_task.h"
 
 static inline int IsWaiting(FriendStatus *status) {
-    if (status->state == FRIEND_WAITS && status->players < status->maxPlayers) {
+    if (status->state == FRIEND_WAITS && status->playerCount < status->maxPlayers) {
         return 1;
     }
     return 0;
@@ -42,11 +42,11 @@ int Ov004_GetFriendEntry(int index, ListRow *row) {
     if (row) {
         WifiTask *task;
 
-        friend = gOv004_WifiTask->status[index].friend;
+        friend = gOv004_WifiTask->status[index].friendIndex;
         scene = &gOv004_Scene;
         Ov004_MergeFriends(0);
         task = gOv004_WifiTask;
-        if (task->details[index].isReceived) {
+        if (task->details[index].size) {
             FriendDetails *details = &task->details[index];
 
             scene->friendsChanged = scene->friends[friend].looks == 0;

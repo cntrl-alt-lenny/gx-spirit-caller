@@ -11,12 +11,16 @@ extern void *Object3d_LoadFile(const char *path);
 extern int Object3d_CheckFileFits(const char *path);
 struct NodeAnimationFile;
 struct MatrixTrackFile;
-extern Model *Object3d_CreateModel(void *file);
+struct ModelFile;
+extern Model *Object3d_CreateModel(struct ModelFile *file);
 extern NodeAnimation *Object3d_CreateNodeAnimation(struct NodeAnimationFile *file);
 extern MatrixTracks *Object3d_CreateMatrixTracks(struct MatrixTrackFile *file);
-extern ColourTracks *Object3d_CreateColourTracks(void *file);
-extern TextureTracks *Object3d_CreateTextureTracks(void *file);
-extern VisibilityTracks *Object3d_CreateVisibilityTracks(void *file);
+struct ColourTrackFile;
+extern ColourTracks *Object3d_CreateColourTracks(struct ColourTrackFile *file);
+struct TextureTrackFile;
+extern TextureTracks *Object3d_CreateTextureTracks(struct TextureTrackFile *file);
+struct VisibilityTrackFile;
+extern VisibilityTracks *Object3d_CreateVisibilityTracks(struct VisibilityTrackFile *file);
 extern void *Object3d_AllocColourStates(int count);
 extern void *Object3d_AllocMatrixStates(int count);
 extern void *Object3d_AllocTextureStates(int count);
@@ -30,7 +34,7 @@ extern int Object3d_SetMatrixAnimationMode(Object3d *object, u32 mode, u32 value
 extern int Object3d_SetColourAnimationMode(Object3d *object, u32 mode, int value, int flag);
 extern int Object3d_SetTextureFrameMode(Object3d *object, u32 mode, int value, int flag);
 extern int Object3d_SetVisibilityFrameMode(Object3d *object, u32 mode, int value, int flag);
-extern int Archive_GetFileAddress(int path);
+extern void *Archive_GetFileAddress(const char *path);
 extern int Archive_Unmount(void *archive);
 extern int Archive_MountImage(MountedArchive *archive, const char *name, struct NarcHeader *file);
 extern char gScriptModelArchiveName[];            /* "ARC" */
@@ -98,11 +102,11 @@ int Script_LoadModel(ScriptModel *model, const ScriptModelData *data, int source
     gModelPaletteSkipMask = model->paletteSkipMask;
     sprintf(path, gModelPathFormat, data->model);
     /* A cast unlike the later ones: otherwise the address of path is kept in a register. */
-    model->resources.modelFile = (void *)Archive_GetFileAddress((unsigned long)path);
+    model->resources.modelFile = Archive_GetFileAddress(path);
     resource = Object3d_CreateModel(model->resources.modelFile);
     if (data->textureAnimation) {
         sprintf(path, gModelPathFormat, data->textureAnimation);
-        textureTracks = Object3d_CreateTextureTracks((void *)Archive_GetFileAddress((int)path));
+        textureTracks = Object3d_CreateTextureTracks(Archive_GetFileAddress(path));
         model->resources.animations |= ANIMATE_TEXTURES;
         if (parent >= 0) {
             model->resources.object = Object3d_CreateAnimatedChild(resource,
@@ -126,7 +130,7 @@ int Script_LoadModel(ScriptModel *model, const ScriptModelData *data, int source
         sprintf(path, gModelPathFormat, data->nodeAnimation);
         model->resources.object->nodeAnimation =
             Object3d_CreateNodeAnimation(
-                (struct NodeAnimationFile *)Archive_GetFileAddress((int)path));
+                Archive_GetFileAddress(path));
         model->resources.animations |= ANIMATE_NODES;
         Object3d_SetNodeAnimationMode(model->resources.object, 0, 0, 1);
         Object3d_SetNodeAnimationMode(model->resources.object, 1, 0, 1);
@@ -135,7 +139,7 @@ int Script_LoadModel(ScriptModel *model, const ScriptModelData *data, int source
         ColourTracks *tracks;
 
         sprintf(path, gModelPathFormat, data->colourAnimation);
-        tracks = Object3d_CreateColourTracks((void *)Archive_GetFileAddress((int)path));
+        tracks = Object3d_CreateColourTracks(Archive_GetFileAddress(path));
         model->resources.object->colourTracks = tracks;
         model->resources.object->colourStates = Object3d_AllocColourStates(tracks->count);
         model->resources.animations |= ANIMATE_COLOURS;
@@ -147,7 +151,7 @@ int Script_LoadModel(ScriptModel *model, const ScriptModelData *data, int source
 
         sprintf(path, gModelPathFormat, data->matrixAnimation);
         tracks = Object3d_CreateMatrixTracks(
-            (struct MatrixTrackFile *)Archive_GetFileAddress((int)path));
+            Archive_GetFileAddress(path));
         model->resources.object->matrixTracks = tracks;
         model->resources.object->matrixStates = Object3d_AllocMatrixStates(tracks->count);
         model->resources.animations |= ANIMATE_MATRICES;
@@ -158,7 +162,7 @@ int Script_LoadModel(ScriptModel *model, const ScriptModelData *data, int source
         VisibilityTracks *tracks;
 
         sprintf(path, gModelPathFormat, data->visibilityAnimation);
-        tracks = Object3d_CreateVisibilityTracks((void *)Archive_GetFileAddress((int)path));
+        tracks = Object3d_CreateVisibilityTracks(Archive_GetFileAddress(path));
         model->resources.object->visibilityTracks = tracks;
         model->resources.object->visibilityStates = Object3d_AllocVisibilityStates(tracks->count);
         model->resources.animations |= ANIMATE_VISIBILITY;

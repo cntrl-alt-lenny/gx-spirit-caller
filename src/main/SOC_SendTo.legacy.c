@@ -1,9 +1,4 @@
-typedef struct {
-    unsigned char len;
-    unsigned char family;
-    unsigned short port;
-    unsigned int addr;
-} SockAddr_0206eccc_t; /* A socket number is the address of its object. */
+#include "game/sockets.h" /* A socket number is the address of its object. */
 typedef struct Socket Socket;
 extern int SOCL_WriteTo(Socket *s, char *data, int size, unsigned short port, int address,
         int flags);
@@ -17,13 +12,13 @@ static inline unsigned int Swap32_0206eccc(unsigned int v) {
         0xff000000);
 }
 
-int SOC_SendTo(int sock, const void *buf, int len, int flags, SockAddr_0206eccc_t *to) {
+int SOC_SendTo(int sock, const void *buf, int len, int flags, SocketAddress *to) {
     unsigned short port;
     unsigned int addr;
 
     if (to) {
         port = Swap16_0206eccc(to->port);
-        addr = Swap32_0206eccc(to->addr);
+        addr = Swap32_0206eccc(to->address);
     } else {
         port = 0;
         addr = 0;

@@ -9,11 +9,11 @@ extern char gOv002_HandCounts[];
  * A positive order prefers the higher value, a negative one the lower. With both orders set, a card's
  * higher stat counts and both should have the same sign: with opposite signs any different value
  * replaces the best.
- * The filter's unsigned index keeps the best score in its register. */
-int Ov002_AiPickHandCardByStats(int player, int (*filter)(int, int, unsigned int),
+ */
+int Ov002_AiPickHandCardByStats(int player, Ov002AiFilter filter,
         int attackOrder, int defenceOrder) {
     unsigned int offset = (player & 1) * (int)sizeof(Ov002Player);
-    unsigned int index;
+    int index;
     int id;
     Ov002CardWord *entry;
     int bestStat = -1;

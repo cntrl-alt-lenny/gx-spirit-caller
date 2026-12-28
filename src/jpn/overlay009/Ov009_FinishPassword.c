@@ -2,7 +2,7 @@
 
 extern void Object3d_Finish(void);        /* frees the 3D objects */
 extern int Scene_ReturnToPrevious(void);         /* goes back to the scene before, if there is one */
-extern void Overlay_Request(int first, int second, int (*start)(void));   /* the next scene */
+extern void Overlay_Request(int first, int second, SceneStep start);   /* the next scene */
 extern int Ov021_RunCreditsScene(void);
 
 /* Third step: frees everything and leaves, to the credits if their password was typed. */

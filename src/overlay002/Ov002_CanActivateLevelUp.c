@@ -1,3 +1,5 @@
+#include "game/ov002_effect.h"
+
 /* Ov002_CanActivateLevelUp: single-arg helper, bool-from-int.
  *
  * Orig (0x24, 9 ARM insns):
@@ -15,20 +17,8 @@
  * Bitfield recipe + bool-coercion of helper return.
  */
 
-struct F02209094_F2 {
-    unsigned short bit0 : 1;
-    unsigned short pad  : 5;
-    unsigned short tag6 : 6;
-    unsigned short rest : 4;
-};
-
-struct F02209094_Self {
-    unsigned short f0;
-    struct F02209094_F2 f2;
-};
-
 extern int Ov002_CanSpecialSummon(int a);
 
-int Ov002_CanActivateLevelUp(struct F02209094_Self *self) {
-    return Ov002_CanSpecialSummon(self->f2.bit0) != 0;
+int Ov002_CanActivateLevelUp(Ov002Effect *self) {
+    return Ov002_CanSpecialSummon(self->player) != 0;
 }

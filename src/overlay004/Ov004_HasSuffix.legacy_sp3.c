@@ -1,11 +1,11 @@
 #include "ov004_wifi.h"
 
-extern int func_020aaddc(const char *text);     /* strlen */
+extern int Runtime_GetStringLength(const char *text);     /* strlen */
 
 /* Whether the last `length` characters are the same. */
 int Ov004_HasSuffix(const char *text, const char *suffix, int length) {
-    int textLength = func_020aaddc(text);
-    int suffixLength = func_020aaddc(suffix);
+    int textLength = Runtime_GetStringLength(text);
+    int suffixLength = Runtime_GetStringLength(suffix);
 
     if (textLength < length || suffixLength < length) {
         return FALSE;

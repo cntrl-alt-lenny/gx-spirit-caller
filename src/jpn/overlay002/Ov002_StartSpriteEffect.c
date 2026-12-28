@@ -9,7 +9,7 @@ typedef struct {
 extern SpriteEffectDefinition gOv002_SpriteEffectDefinitions[];
 extern void Ov002_ClearSpriteEffectSlot(Ov002SpriteEffect *slot);
 
-void *Ov002_StartSpriteEffect(Ov002SpriteEffect *slots, int effectId, unsigned int packed,
+Script *Ov002_StartSpriteEffect(Ov002SpriteEffect *slots, int effectId, unsigned int packed,
         const void *firstPosition, const void *secondPosition) {
     SpriteEffectDefinition *def = &gOv002_SpriteEffectDefinitions[effectId];
     Ov002SpriteEffect *slot;

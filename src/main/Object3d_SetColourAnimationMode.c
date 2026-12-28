@@ -1,3 +1,5 @@
+#include "game/object3d.h"
+
 typedef struct {
     unsigned int on : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, flag : 1, b6 : 1, rest : 25;
     struct {
@@ -5,34 +7,15 @@ typedef struct {
     } values[13];
 } Entry;
 
-typedef struct {
-    unsigned short width, height;
-} Cell;
-
-typedef struct {
-    char pad[12];
-    Cell **cells;
-} Group;
-
-typedef struct {
-    unsigned int count;
-    Group **groups;
-} Data;
-
-typedef struct {
-    char pad[0x90];
-    Data *data;
-    Entry *entries;
-} Obj;
-
-int Object3d_SetColourAnimationMode(Obj *o, unsigned int mode, int val, int flag) {
-    if (o != 0 && o->data != 0) {
+int Object3d_SetColourAnimationMode(Object3d *o, unsigned int mode, int val, int flag) {
+    if (o != 0 && o->colourTracks != 0) {
         unsigned int i;
-        unsigned int count = o->data->count;
+        unsigned int count = o->colourTracks->count;
 
         for (i = 0; i < count; i++) {
+            Entry *entries = o->colourStates;
             int j;
-            Entry *e = &o->entries[i];
+            Entry *e = &entries[i];
 
             e->on = 1;
             if (flag >= 0) {
@@ -42,10 +25,10 @@ int Object3d_SetColourAnimationMode(Obj *o, unsigned int mode, int val, int flag
             case 0:
                 val = 0;
                 case 6: {
-                    for (j = 0; j < 13; j++) {
-                        Cell *c = o->data->groups[i]->cells[j];
-                        int height = c->height;
-                        int width = c->width;
+                    for (j = 0; j < COLOUR_CURVES; j++) {
+                        ColourCurve *c = o->colourTracks->tracks[i]->curves[j];
+                        int height = c->duration;
+                        int width = c->count;
 
                         if (height > 0 && val < height * width) {
                             e->values[j].value = val;

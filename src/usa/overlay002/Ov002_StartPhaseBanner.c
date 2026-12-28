@@ -18,7 +18,7 @@ extern char gOv002_PhaseBannerPathFormat[];
  * the screen that the player has chosen. */
 void Ov002_StartPhaseBanner(Ov002Banner *banner) {
     char path[32];
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
 
     struct Mtx22 matrix;
     int layout, x, y;
@@ -46,7 +46,7 @@ void Ov002_StartPhaseBanner(Ov002Banner *banner) {
     y = layout / 2 ? 72 : 88;
     MTX_SetScale22_(matrix.m, 0xc00, 0xc00);
     G2x_SetBGyAffine_(REG_DB_BG3AFFINE, &matrix, 128, 16, -x, -y);
-    G2x_SetBlendAlpha_((void *)&REG_DB_BLDCNT, PLANE_BG3, PLANES_AND_BACKDROP, 0, 16);
+    G2x_SetBlendAlpha_(&REG_DB_BLDCNT, PLANE_BG3, PLANES_AND_BACKDROP, 0, 16);
     {
         u32 planes = (REG_DB_DISPCNT & PLANES_MASK) >> 8;
 

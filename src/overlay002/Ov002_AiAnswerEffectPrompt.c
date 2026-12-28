@@ -1,3 +1,4 @@
+#include "game/ov002_effect.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
@@ -10,17 +11,17 @@ extern int Ov002_CountMonstersInHand(int player);
 extern int Ov002_CountInHandAtOrAboveLevel(int player, int level);
 extern int Ov002_GetSlotAttack(int player, int slot);
 extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
-extern int func_ov002_021feb08(Ov002Effect *effect);
+extern int Ov002_IsCardEffectNegated(Ov002Effect *self);
 extern int Ov002_GetCardListArgument(Ov002Effect *effect);
 extern int Ov002_CountListableCards(int player, int card, int filter);
 extern int Ov002_GetFittingSlotsInCurrentMode(Ov002Effect *effect);
 extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
 extern void Ov002_AiGetMonsterStats(int player, int slot, int *stats);
 extern int Ov002_AiPrefersDiscard(int id, int mode, int includeOptional);
-extern int func_ov002_0227dce4(int cardId);
+extern int Ov002_AiIsMultipleAttackMonster(int cardId);
 extern int Ov002_AiCountEnabledMonstersByTest(int player, int (*test)(int));
 extern int Ov002_AiPickEquipTarget(Ov002Effect *effect, int player, int exclude, int allowFallback);
-extern int Ov002_AiPickSlotByScore(int player, unsigned int mask, int (*scoreSlot)(int, int));
+extern int Ov002_AiPickSlotByScore(int player, unsigned int mask, Ov002AiScore scoreSlot);
 extern int Ov002_AiScoreDefenseMinusAttack(int player, int slotIndex);
 extern int Ov002_AiUsesMagicalBlast(Ov002Effect *effect, int unused);
 
@@ -74,7 +75,7 @@ int Ov002_AiAnswerEffectPrompt(Ov002Effect *effect) {
         }
         /* Fall through. */
     case SINISTER_SERPENT:
-        return func_ov002_021feb08(effect) == 0;
+        return Ov002_IsCardEffectNegated(effect) == 0;
     case MOBIUS_THE_FROST_MONARCH:
         return Ov002_CountFittingSlotsOf(effect, 1 - effect->player) > 0;
     case 0x18e0:
@@ -89,7 +90,7 @@ int Ov002_AiAnswerEffectPrompt(Ov002Effect *effect) {
     case MYSTIC_TOMATO:
     case UFOROID:
     case 0x1939:
-        if (Ov002_AiCountEnabledMonstersByTest(1 - actingPlayer, func_ov002_0227dce4)) {
+        if (Ov002_AiCountEnabledMonstersByTest(1 - actingPlayer, Ov002_AiIsMultipleAttackMonster)) {
             return 0;
         }
         return Ov002_CountListableCards(actingPlayer, effect->id,

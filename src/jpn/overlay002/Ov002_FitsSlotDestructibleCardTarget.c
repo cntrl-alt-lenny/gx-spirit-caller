@@ -11,5 +11,5 @@ int Ov002_FitsSlotDestructibleCardTarget(Ov002Effect *effect, int player, int sl
     if (Ov002_IsSlotUnaffectedByEffect(effect, player, slot) != 0) {
         return 0;
     }
-    return func_ov002_021c1fa4(effect, player, slot, 1) != 0;
+    return Ov002_CanEffectDestroySlot(effect, player, slot, 1) != 0;
 }

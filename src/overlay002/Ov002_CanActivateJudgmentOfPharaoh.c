@@ -1,3 +1,5 @@
+#include "game/ov002_effect.h"
+
 /* Ov002_CanActivateJudgmentOfPharaoh: helper(bit0, lit1) ne early + helper(bit0, lit2) != 0.
  *
  *     bl helper(bit0, 0x167a); cmp #0; movne #1; popne (early-return 1 if true)
@@ -6,17 +8,9 @@
  * Pool literals: 0x167a = 5754, 0x167b = 5755.
  */
 
-struct F02206cbc_F2 {
-    unsigned short bit0 : 1;
-    unsigned short rest : 15;
-};
-struct F02206cbc_Self {
-    unsigned short pad0;
-    struct F02206cbc_F2 f2;
-};
 extern int Ov002_CountInGrave(int side, unsigned int id);
 
-int Ov002_CanActivateJudgmentOfPharaoh(struct F02206cbc_Self *self) {
-    if (Ov002_CountInGrave(self->f2.bit0, 0x167a) != 0) return 1;
-    return Ov002_CountInGrave(self->f2.bit0, 0x167b) != 0;
+int Ov002_CanActivateJudgmentOfPharaoh(Ov002Effect *self) {
+    if (Ov002_CountInGrave(self->player, 0x167a) != 0) return 1;
+    return Ov002_CountInGrave(self->player, 0x167b) != 0;
 }

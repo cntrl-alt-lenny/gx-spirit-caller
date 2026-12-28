@@ -12,7 +12,7 @@ extern void DWCi_Acc_LoginIdToUserName(void *loginId, unsigned int gameCode, cha
 extern void DWCi_Acc_SetLoginIdToUserData(DwcUserData *userData, DwcRecord *loginId,
                                           int profileId);
 extern int Gp_SetProfileField(GpConnection **gp, int field, char *value);
-extern void Gp_Disconnect(char *gp);
+extern void Gp_Disconnect(GpConnection **gp);
 extern int DwcLogin_CheckGpResult(int result);
 extern void DwcLogin_StartAuthentication(DwcAuthCallback callback, int arg);
 extern void DwcLogin_StartPresenceLogin(char *authToken, char *challenge, int unused);
@@ -39,7 +39,7 @@ void DwcLogin_HandleProfileReply(GpConnection **gp, GpProfileReply *profile, voi
                 return;
             }
         } else {
-            Gp_Disconnect((char *)gp);
+            Gp_Disconnect(gp);
             DwcLogin_StartAuthentication(DwcLogin_StartPresenceLogin, 0);
             gDwcLogin->state = DWC_LOGIN_AUTHENTICATING;
         }
@@ -50,7 +50,7 @@ void DwcLogin_HandleProfileReply(GpConnection **gp, GpProfileReply *profile, voi
             DWCi_Acc_LoginIdToUserName(&gDwcLogin->tempLoginId, gDwcLogin->gameCode, finalName);
             DWCi_Acc_SetLoginIdToUserData(gDwcLogin->userData, &gDwcLogin->tempLoginId,
                                           profile->profileId);
-            Gp_Disconnect((char *)gp);
+            Gp_Disconnect(gp);
             login = gDwcLogin;
             gDwcLoginAuthCallback(login->authToken, login->challenge, gDwcLoginCallbackArg);
         } else {

@@ -1,6 +1,8 @@
 #ifndef OV004_WIFI_H
 #define OV004_WIFI_H
 
+#include "game/dwc_console_id.h"
+#include "game/sound_handle.h"
 #include <nitro/gx_load.h>
 #include <nitro/mi.h>
 #include <nitro/os_cache.h>
@@ -147,7 +149,7 @@ typedef struct {
 
 typedef struct {
     u8 heap[0x90];
-    void *handle;
+    SndHandle handle;
     void *data;
     UiTask *task;
 } SoundWork;
@@ -196,12 +198,7 @@ typedef struct {
 /* ---- The program ---- */
 
 /* The console's Wi-Fi identity. */
-typedef struct {
-    u64 id;
-    u64 firstId;
-    u16 password;
-    char check[2];
-} ConsoleIdentity;
+typedef DwcConsoleId ConsoleIdentity;
 
 typedef struct {
     u32 startMode : 4;
@@ -389,15 +386,6 @@ typedef struct {
 
 /* ---- Wireless ---- */
 
-/* What the wireless library passes to its callbacks. */
-typedef struct WirelessReply {
-    u16 operation;
-    u16 error;
-    u16 unk04;
-    u16 unk06;
-    u16 state;
-} WirelessReply;
-
 /* The answer to measuring how busy a channel is. */
 typedef struct {
     u16 unk00;
@@ -408,31 +396,7 @@ typedef struct {
     u16 load;
 } ChannelReading;
 
-typedef struct {
-    u16 unk00;
-    u16 unk02;
-    u8 address[6];
-    u16 unk0a;
-    u8 networkName[0x20];
-    u16 flags;
-    u16 unk_2e[7];
-    u16 gameBytes;          /* Skip the network if this is nonzero. */
-    u16 unk3e;
-    u8 unk40[0x80];
-} ScannedNetwork;
-
-typedef struct ScanResults {
-    u16 operation;
-    u16 error;
-    u16 unk04;
-    u16 unk06;
-    u16 state;
-    u16 unk0a;
-    u16 unk0c;
-    u16 networkCount;
-    ScannedNetwork *networks[16];
-    u16 signal[16];
-} ScanResults;
+#include "game/wm_scan.h"
 
 /* Searching for access points. */
 typedef struct {
@@ -690,14 +654,10 @@ extern void GXS_LoadBG0Scr(const void *src, unsigned int offset, unsigned int si
 
 /* Wireless library: everything answers through a callback. */
 extern int WM_Disconnect(void (*callback)(WirelessReply *callback), u32 index);
-extern int WM_EndParent(void (*callback)(WirelessReply *callback));
-extern int WM_StartParent(void (*callback)(HostNotice *notice));
-extern int WM_SetParentParameter(void (*callback)(WirelessReply *callback), HostSettings *param);
-extern int WM_End(void (*callback)(WirelessReply *callback));
-/* Their definitions take game/wireless_library.h's WmEvent; this overlay reads the same answers
- * through its own structs, hence the casts at the calls. */
-union WmEvent;
-typedef void (*WmCallback)(union WmEvent *event);
+extern int WM_EndParent(WmCallback callback);
+extern int WM_StartParent(WmCallback callback);
+extern int WM_SetParentParameter(WmCallback callback, struct WmParentParameter *param);
+extern int WM_End(WmCallback callback);
 /* ScanRequest has this layout up to unk34; its seven halfwords from 0x36 on are not part of it. */
 struct WcmScanParam;
 extern int WM_Reset(WmCallback callback);
@@ -706,8 +666,8 @@ extern int WM_Initialize(void *buffer, WmCallback callback, int dma);
 extern int WM_EndMP(WmCallback callback);
 extern int WM_StartMP(WmCallback callback, void *recvBuffer, int recvSize,
                       void *sendBuffer, u16 sendSize, u16 frequency);
-extern int WM_EndKeySharing(void *keySharing);
-extern int WM_StartKeySharing(void *sharing, int port);
+extern int WM_EndKeySharing(struct WmDataSharing *keySharing);
+extern int WM_StartKeySharing(struct WmDataSharing *sharing, int port);
 extern int WM_MeasureChannel(WmCallback callback, int edThreshold, int carrierSense, int channel,
                              u16 time);
 extern int WM_SetWEPKey(WmCallback callback, int mode, void *key);

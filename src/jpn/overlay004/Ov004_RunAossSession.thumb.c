@@ -14,11 +14,11 @@ int Ov004_RunAossSession(AossParams *params) {
     AossAttempts retry = {0, 0};
     int enable = 1;
     int failures = 0;
-    AossSockaddr from;
+    SocketAddress from;
     int fromLength;
-    AossPoll poll;
+    PollFd poll;
     AossTimeval timeval;
-    AossSockaddr local;
+    SocketAddress local;
     AossId ids[3];
     AossJoin join;
     AossPeer peer;

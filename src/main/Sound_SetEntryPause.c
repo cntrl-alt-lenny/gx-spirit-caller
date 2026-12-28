@@ -7,7 +7,7 @@ int Sound_SetEntryPause(SoundEntry *entry, int mode, int pauseFrames, int unk30,
     unsigned short flags;
 
     entry->pauseFrames = pauseFrames;
-    entry->unk30 = unk30;
+    entry->unk30[0] = unk30;
     entry->resumeFrames = resumeFrames;
 
     flags = entry->flags & ~(SOUND_ENTRY_RESUME_REQUEST | SOUND_ENTRY_PAUSE_REQUEST);

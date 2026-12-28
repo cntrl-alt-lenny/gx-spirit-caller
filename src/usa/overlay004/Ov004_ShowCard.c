@@ -1,3 +1,5 @@
+#include "../game/card_text.h"
+
 #include "ov004_card.h"
 
 extern char gOv004_PathCard128[];
@@ -6,7 +8,7 @@ extern char gOv004_PathCard128[];
 void Ov004_ShowCard(int card) {
     int isShown = card != 0;
 
-    if (isShown != *CardText_GetState()) {
+    if (isShown != CardText_GetState()->visible) {
         CardText_SetVisible(isShown);
         if (isShown == 0) {
             char *text;
@@ -29,18 +31,18 @@ void Ov004_ShowCard(int card) {
             REG_DISPCNT = (REG_DISPCNT & ~PLANES_MASK) | PLANES(planes | PLANE_BG1);
         }
     }
-    if (*CardText_GetState() == 0) {
+    if (CardText_GetState()->visible == 0) {
         return;
     }
-    if (card != CardText_GetState()[1]) {
+    if (card != CardText_GetState()->id) {
         char path[0x20];
-        PictureRequest request;
+        ScriptLoadRequest request;
 
         OS_SPrintf(path, gOv004_PathCard128, card);
         Fill32(0, &request, sizeof(request));
-        strcpy(request.path, path);
-        request.textureOffset = CARD_TEXTURE;
-        request.paletteOffset = CARD_PALETTE;
+        strcpy(request.name, path);
+        request.texture = CARD_TEXTURE;
+        request.palette = CARD_PALETTE;
         LoadQueue_AddOrReplace(&request);
     }
     CardText_SetCard(card);

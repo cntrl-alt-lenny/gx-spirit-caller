@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 
-extern void func_ov002_021d90f0(int a, int b, int c);
+extern void Ov002_QueueChangeCappedCounters(int a, int b, int c);
 
 int Ov002_ResolveAddOneSelfCounter(Ov002Effect *effect) {
     int player = effect->player;
@@ -13,6 +13,6 @@ int Ov002_ResolveAddOneSelfCounter(Ov002Effect *effect) {
     if (SLOT(player, slot).faceUp == 0) {
         return 0;
     }
-    func_ov002_021d90f0(player, slot, 1);
+    Ov002_QueueChangeCappedCounters(player, slot, 1);
     return 0;
 }

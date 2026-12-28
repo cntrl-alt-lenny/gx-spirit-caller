@@ -22,7 +22,7 @@ void Ov004_WaitForFriendChoice(WifiTask *task) {
         FriendStatus *status = &task->watch.status[(s8)scene->chosen];
         int isWaiting;
 
-        if (status->state == FRIEND_WAITS && status->players < status->maxPlayers) {
+        if (status->state == FRIEND_WAITS && status->playerCount < status->maxPlayers) {
             isWaiting = 1;
         } else {
             isWaiting = 0;
@@ -30,7 +30,7 @@ void Ov004_WaitForFriendChoice(WifiTask *task) {
         if (!isWaiting) {
             scene->chosen = -1;
         } else {
-            task->friend = status->friend;
+            task->friend = status->friendIndex;
             task->state = WIFI_CONNECT_TO_FRIEND;
             isDone = 1;
             task->isNew = 1;

@@ -18,7 +18,7 @@ typedef struct {
 } AossItem;
 
 /* A block of a message: `length` bytes of items or of plain data. */
-typedef struct {
+typedef struct AossBlock {
     u8 type;
     u8 pad;
     u16 length;
@@ -85,7 +85,7 @@ typedef struct {
 } AossStation;
 
 /* The network to join. */
-typedef struct {
+typedef struct AossJoin {
     int nameLength;
     u8 name[0x20];
     int security;
@@ -111,38 +111,25 @@ typedef struct {
     AossScanEntry entries[1];
 } AossScanList;
 
-typedef struct {
+typedef struct AossTimeval {
     int seconds;
     int microseconds;
 } AossTimeval;
 
-typedef struct {
-    u8 length;
-    u8 family;
-    u16 port;
-    u32 address;
-} AossSockaddr;
-
-typedef struct {
-    int socket;
-    s16 events;
-    s16 result;
-} AossPoll;
-
 /* The two ends of the connection. */
-typedef struct {
+typedef struct AossPeer {
     u32 address;
     u8 unk4[12];
     u32 ownAddress;
 } AossPeer;
 
 /* The id of a request; its answer has the next number. */
-typedef struct {
+typedef struct AossId {
     u8 mac[6];
     u16 number;
 } AossId;
 
-typedef struct {
+typedef struct AossMessage {
     u16 version;
     u16 unk2;
     u16 unk4;
@@ -157,7 +144,7 @@ typedef struct {
 } AossMessage;
 
 /* A received packet. */
-typedef struct {
+typedef struct AossPacket {
     int socket;
     int length;
     int unk8;
@@ -196,25 +183,25 @@ extern int Ov004_CallAossStepFunc(int step);
 extern void Ov004_AossSleep(u32 milliseconds);                      /* sleep */
 
 /* The sockets. */
-extern void Ov004_AossFdSet(int socket, AossPoll *poll);
-extern void Ov004_AossFdZero(AossPoll *poll);
+extern void Ov004_AossFdSet(int socket, PollFd *poll);
+extern void Ov004_AossFdZero(PollFd *poll);
 extern void Ov004_AossCloseSocket(int socket);
-extern int Ov004_AossBind(int socket, AossSockaddr *address, int length);
+extern int Ov004_AossBind(int socket, SocketAddress *address, int length);
 extern int Ov004_AossOpenSocket(int family, int type, int protocol);
 extern int Ov004_AossSetSocketOption(int socket, int level, int option, const void *value,
                                      int length);
-extern int Ov004_AossSendTo(int socket, const void *buf, int length, int flags, AossSockaddr *to,
+extern int Ov004_AossSendTo(int socket, const void *buf, int length, int flags, SocketAddress *to,
                             int toLength);
-extern int Ov004_AossSelect(int count, AossPoll *read, AossPoll *write, AossPoll *except,
+extern int Ov004_AossSelect(int count, PollFd *read, PollFd *write, PollFd *except,
                             AossTimeval *timeout);
-extern int Ov004_AossReceiveFrom(int socket, void *buf, int size, int flags, AossSockaddr *from,
+extern int Ov004_AossReceiveFrom(int socket, void *buf, int size, int flags, SocketAddress *from,
                                  int *fromLength);
 extern int Ov004_StopAossSockets(void);
 extern int Ov004_StartAossSockets(u32 address, u32 netmask, u32 gateway);
 
 /* The ciphers. Ids are scrambled with a two-round Feistel network, contents
  * with RC4. */
-typedef struct {
+typedef struct AossCipher {
     u32 i, j;
     u8 *state;
     u32 size;
@@ -312,7 +299,7 @@ extern int Ov004_ScanForAoss(AossScanList **out);
 extern int gOv004_AossDriverState;
 extern u8 *gOv004_AossWcmWork;                     /* the wireless manager's work */
 extern u32 gOv004_AossScanMode;                     /* what to scan for */
-extern ClientBuffers *gOv004_AossWcmConfig;
+extern WcmConfig *gOv004_AossWcmConfig;
 extern u32 gOv004_AossJoinMode;                     /* how to join */
 extern const u8 *gOv004_AossScanBssid;               /* the bssid to scan for */
 extern const u8 *gOv004_AossScanName;               /* the name to scan for */
@@ -328,6 +315,6 @@ extern void Ov004_PostAossMessage(int message,
 extern int Ov004_StartAossWcm(void (*handler)(int message, int value), void *memory, int size);
 extern int Ov004_EndAossWcm(void);
 extern int Ov004_FinishAossWcmStep(void);                           /* finishes the step awaited */
-extern void Ov004_HandleAossWcmAnswer(s16 *answer);
+extern void Ov004_HandleAossWcmAnswer(void *event);
 
 #endif

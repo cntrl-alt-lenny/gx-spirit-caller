@@ -17,9 +17,9 @@ typedef struct {
     void *target;
 } PtrRecord12_8;
 
-extern char data_020e27b8;
+extern char gDuelEffectsMainModel53_Return;
 
 PtrRecord12_8 data_020e265c = {
     { 0x36, 0x00, 0x2e, 0xf5, 0x00, 0x00, 0x00, 0xf8 },
-    &data_020e27b8,
+    &gDuelEffectsMainModel53_Return,
 };

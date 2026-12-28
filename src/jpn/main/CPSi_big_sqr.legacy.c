@@ -1,6 +1,6 @@
 #include <nitro/mi.h>
 
-extern int count_digits(short *digits, int n);
+extern int count_digits(unsigned short *digits, int n);
 extern void CPSi_big_add_part(unsigned short *arr, unsigned int carry, int i, int count);
 
 void CPSi_big_sqr(unsigned short *out, unsigned short *in, int capacity) {
@@ -8,7 +8,7 @@ void CPSi_big_sqr(unsigned short *out, unsigned short *in, int capacity) {
     int i, j, k;
     unsigned int product;
 
-    count = count_digits((short *)in, capacity);
+    count = count_digits(in, capacity);
     if (count * 2 < capacity) {
         MI_CpuFill8(out + count * 2, 0, (capacity - count * 2) * 2);
     }

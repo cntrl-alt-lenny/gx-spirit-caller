@@ -1,5 +1,5 @@
 #include <nnsys/snd.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 /* Fades the volume of the playing sequence; does nothing once it is fading out. */
 void NNS_SndPlayerMoveVolume(SndHandle *handle, int volume, int frames) {

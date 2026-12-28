@@ -27,7 +27,7 @@ void Ov002_UpdateDuelNotice(Ov002Banner *banner) {
     int bothScreens = 0;
 
     struct Mtx22 matrix;
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     int alpha, remaining, half, y, scale;
     unsigned int planes;
 
@@ -126,12 +126,12 @@ void Ov002_UpdateDuelNotice(Ov002Banner *banner) {
         half = height / 2;
         y = -(96 - half);
         G2x_SetBGyAffine_((u32)gOv002_MainBg2Transform, &matrix, 128, half, 0, y);
-        G2x_SetBlendAlpha_((void *)&REG_BLDCNT, PLANE_BG2, PLANES_AND_BACKDROP, alpha, remaining);
+        G2x_SetBlendAlpha_(&REG_BLDCNT, PLANE_BG2, PLANES_AND_BACKDROP, alpha, remaining);
         planes = (REG_DISPCNT & PLANES_MASK) >> 8;
         REG_DISPCNT = (REG_DISPCNT & ~PLANES_MASK) | PLANES(planes | PLANE_BG2);
         if (bothScreens) {
             G2x_SetBGyAffine_((u32)gOv002_SubBg2Transform, &matrix, 128, half, 0, y);
-            G2x_SetBlendAlpha_((void *)&REG_DB_BLDCNT, PLANE_BG2, PLANES_AND_BACKDROP, alpha,
+            G2x_SetBlendAlpha_(&REG_DB_BLDCNT, PLANE_BG2, PLANES_AND_BACKDROP, alpha,
                     remaining);
             planes = (REG_DB_DISPCNT & PLANES_MASK) >> 8;
             REG_DB_DISPCNT = (REG_DB_DISPCNT & ~PLANES_MASK) | PLANES(planes | PLANE_BG2);
@@ -153,9 +153,9 @@ void Ov002_UpdateDuelNotice(Ov002Banner *banner) {
         banner->timer++;
         alpha = 16 - banner->timer;
         remaining = 16 - alpha;
-        G2x_SetBlendAlpha_((void *)&REG_BLDCNT, PLANE_BG2, PLANES_AND_BACKDROP, alpha, remaining);
+        G2x_SetBlendAlpha_(&REG_BLDCNT, PLANE_BG2, PLANES_AND_BACKDROP, alpha, remaining);
         if (bothScreens) {
-            G2x_SetBlendAlpha_((void *)&REG_DB_BLDCNT, PLANE_BG2, PLANES_AND_BACKDROP, alpha,
+            G2x_SetBlendAlpha_(&REG_DB_BLDCNT, PLANE_BG2, PLANES_AND_BACKDROP, alpha,
                     remaining);
         }
         if (banner->timer < 16) {

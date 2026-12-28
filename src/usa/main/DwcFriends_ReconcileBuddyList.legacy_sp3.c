@@ -12,7 +12,7 @@ extern int DwcFriends_CheckBuddyResult(int result);
 extern int DwcFriends_RequestBuddy(int profileId);
 extern int DwcFriends_RemoveDuplicate(DwcRecord *friends, int friendIndex, int profileId);
 extern int DwcFriends_GetFriendProfileId(int friendIndex);
-extern void DWC_LoginIdToUserName(DwcUserData *userData, void *loginId, char *out);
+extern void DWC_LoginIdToUserName(DwcUserData *userData, DwcRecord *loginId, char *out);
 extern int DWC_GetGsProfileId(DwcUserData *userData, DwcRecord *friendRecord);
 extern int Gp_DeleteBuddy(GpConnection **gp, int profileId);
 extern int Gp_GetBuddyIndex(GpConnection **gp, int profileId, int *index);

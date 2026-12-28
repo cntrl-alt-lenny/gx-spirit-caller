@@ -8,7 +8,7 @@ extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
 extern int Ov002_IsTrapMonster(int player, int slot);
 extern unsigned int Ov002_FindCard(unsigned int copy);
-extern int func_ov002_021b9d20(int player, int slot);
+extern int Ov002_GetSlotSpellCounterCount(int player, int slot);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern int Ov002_FindFreeSpellZone(int self);
@@ -19,7 +19,7 @@ extern int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int li
         int other);
 extern void Ov002_QueueMoveCopyToSlot(int sourcePlayer, int area, int copy, int targetPlayer,
         int slot, int faceUp, int battlePosition);
-extern void func_ov002_021d90f0(int a, int b, int c);
+extern void Ov002_QueueChangeCappedCounters(int a, int b, int c);
 extern unsigned int Ov002_DestroySlotsByCardId(int a, int b, int c);
 extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
@@ -65,10 +65,10 @@ int Ov002_EndBattlePhase(int player) {
                         }
                         break;
                     case 0x1983:
-                        if (Ov002_SlotHasEffect(owner, slot, id) && func_ov002_021b9d20(owner,
+                        if (Ov002_SlotHasEffect(owner, slot, id) && Ov002_GetSlotSpellCounterCount(owner,
                                 slot)) {
                             Ov002_QueueCardActivation(owner, slot, COPY(field->slots[slot].card));
-                            func_ov002_021d90f0(owner, slot, -func_ov002_021b9d20(owner, slot));
+                            Ov002_QueueChangeCappedCounters(owner, slot, -Ov002_GetSlotSpellCounterCount(owner, slot));
                         }
                         break;
                     case DESTINY_HERO_DASHER:

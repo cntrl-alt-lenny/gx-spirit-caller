@@ -1,15 +1,12 @@
-extern int *SOCLi_SocketGetNextPtr(int self, void *target);
+#include "../game/sockets.h"
 
-typedef struct {
-    char _pad[0x7c];
-    int f_7c;
-} state_0206e530_t;
+extern Socket **SOCLi_SocketGetNextPtr(Socket **head, Socket *target);
 
-int *SOCLi_SocketUnregisterList(int x, state_0206e530_t *p) {
-    int *r = SOCLi_SocketGetNextPtr(x, p);
+Socket **SOCLi_SocketUnregisterList(Socket **head, Socket *p) {
+    Socket **r = SOCLi_SocketGetNextPtr(head, p);
 
     if (r != 0) {
-        *r = p->f_7c;
+        *r = p->next;
     }
     return r;
 }

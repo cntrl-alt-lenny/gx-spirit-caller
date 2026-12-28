@@ -54,7 +54,7 @@
         if (width > 142) { \
             int length = 0; \
             u32 n; \
-            for (n = 0; n < (u32)func_020aaddc(text); ++n) { \
+            for (n = 0; n < (u32)Runtime_GetStringLength(text); ++n) { \
                 letter = ((u8 *)text)[n]; \
                 if (letter == ' ') { \
                     length += 6; \
@@ -220,7 +220,7 @@
 int Ov003_LoadGraphics(Janken *janken) {
     char buffers[4][64];
     int image[ORDER_TEXT_COLUMNS * 2 * TILE_SIZE / 4];
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     u16 palette[16];
     StrengthTexts strengthTexts;
     char shortOpponentName[TEXT_BUFFER], shortPlayerName[TEXT_BUFFER];

@@ -1,3 +1,5 @@
+#include "game/ov002_effect.h"
+
 /* Ov002_ResolveDragonsGunfire: family e77f605c — dispatch on a u16 tag field at
  * offset 0xc; two cases tail to a helper, default returns 0.
  *
@@ -22,17 +24,11 @@
  * pushing the tag temp to r2 (orig) rather than r1.
  */
 
-struct S022221a8 {
-    char pad[0xc];
-    unsigned short tag;
-};
+extern int Ov002_ResolveLifePointChanges(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+extern int Ov002_ResolveDestroyTarget(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 
-struct Ov002Effect;
-extern int Ov002_ResolveLifePointChanges(void *effect, void *arg);
-extern int Ov002_ResolveDestroyTarget(void *effect, void *arg);
-
-int Ov002_ResolveDragonsGunfire(struct S022221a8 *self, struct Ov002Effect *arg) {
-    switch (self->tag) {
+int Ov002_ResolveDragonsGunfire(Ov002Effect *self, Ov002Effect *arg) {
+    switch (self->targets[2]) {
     case 1:
         return Ov002_ResolveLifePointChanges(self, arg);
     case 2:

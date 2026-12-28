@@ -1,3 +1,4 @@
+#include "game/ov002_effect.h"
 #include "game/ov002_areas.h"
 
 /* Ov002_CanActivateDiceReRoll: helper(bit0, 11, f0, 2) == 0.
@@ -9,16 +10,8 @@
  * Brief 228 leftover — V8-extended (4-arg with 2 literals).
  */
 
-struct F02206fb4_F2 {
-    unsigned short bit0 : 1;
-    unsigned short rest : 15;
-};
-struct F02206fb4_Self {
-    unsigned short f0;
-    struct F02206fb4_F2 f2;
-};
 extern int Ov002_SlotHasEffectKind(int player, int slot, int effectId, int kind);
 
-int Ov002_CanActivateDiceReRoll(struct F02206fb4_Self *self) {
-    return Ov002_SlotHasEffectKind(self->f2.bit0, PLAYER_EFFECTS, self->f0, 2) == 0;
+int Ov002_CanActivateDiceReRoll(Ov002Effect *self) {
+    return Ov002_SlotHasEffectKind(self->player, PLAYER_EFFECTS, self->id, 2) == 0;
 }

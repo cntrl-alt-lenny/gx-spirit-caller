@@ -1,36 +1,23 @@
-typedef struct {
-    char pad[0x1ce];
-    unsigned char paletteA;
-    unsigned char paletteB;
-    int unused;
-    int value;
-} Data;
-typedef struct {
-    char pad[0xd0];
-    unsigned short value;
-    char pad2[6];
-    unsigned short flags;
-} Flags;
-extern Data gOv017_Player;
-extern Flags data_ov017_021b8894;
+#include "../game/ov017_core.h"
 
-int Ov017_RestoreChoice(int *arg) {
-    switch (arg[1]) {
-    case 0:
-        gOv017_Player.paletteA = arg[0x18];
-        data_ov017_021b8894.flags = 4;
+/* Gives the player back what they had when the list was opened. */
+int Ov017_RestoreChoice(ChoiceList *list) {
+    switch (list->kind) {
+    case CHOOSE_CLOTHES:
+        gOv017_Player.clothes = list->before;
+        gOv017_Player.changed = CHANGED_CLOTHES;
         break;
-    case 1:
-        gOv017_Player.paletteB = arg[0x18];
-        data_ov017_021b8894.flags = 8;
+    case CHOOSE_DISK:
+        gOv017_Player.disk = list->before;
+        gOv017_Player.changed = CHANGED_DISK;
         break;
-    case 2:
-        data_ov017_021b8894.value = arg[0x18];
-        data_ov017_021b8894.flags = 0x10;
+    case CHOOSE_SPIRIT:
+        gOv017_Player.spirit = list->before;
+        gOv017_Player.changed = CHANGED_SPIRIT;
         break;
-    case 3:
-        gOv017_Player.value = arg[0x18];
-        data_ov017_021b8894.flags = 0x40;
+    case CHOOSE_TITLE:
+        gOv017_Player.title = list->before;
+        gOv017_Player.changed = CHANGED_TITLE;
         break;
     }
     return 1;

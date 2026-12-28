@@ -4,7 +4,7 @@ extern int gOwnIpAddress;
 extern int gSOCLi_DhcpState;
 extern int gSoclSavedIpAddress;
 
-int SOCL_GetHostID(void) {
+unsigned int SOCL_GetHostID(void) {
     int v = gOwnIpAddress;
     if (v != 0) {
         goto check_ece0;

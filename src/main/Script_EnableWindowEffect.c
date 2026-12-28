@@ -1,6 +1,6 @@
 #include "game/script_objects.h"
 
-extern int Script_UpdateWindowPlanes(void *p);
+extern int Script_UpdateWindowPlanes(ScriptEffect *p);
 
 /* Switches the window of the effect on, with no planes inside or outside it yet. */
 int Script_EnableWindowEffect(ScriptEffect *effect) {

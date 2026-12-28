@@ -5,7 +5,7 @@
 #define SJIS_OPEN_CORNER_BRACKET 0x8175
 
 /* Whether a character may not begin a line. */
-extern int Text_IsForbiddenLineStart(u8 *text);
+extern int Text_IsForbiddenLineStart(const u8 *text);
 
 /* Wrap to the next line, then draw there or stop. A direct break
    compiles to the opposite branch order, so the jump to drawGlyph is needed. */
@@ -15,7 +15,7 @@ extern int Text_IsForbiddenLineStart(u8 *text);
 /* Draws text of one- and two-byte characters, looking some characters ahead before a line
  * ends. '@' and a digit set the colour, '\t' indents the following lines to here, '\r' ends
  * the indent. */
-void Text_LayoutMixedWidth(TextState *ctx, char *text, char *tiles, int baseX, int y, int size,
+void Text_LayoutMixedWidth(TextState *ctx, const char *text, char *tiles, int baseX, int y, int size,
     DrawGlyph draw) {
     int x;
     int lineHeight;
@@ -24,7 +24,7 @@ void Text_LayoutMixedWidth(TextState *ctx, char *text, char *tiles, int baseX, i
     u8 *widths;
     int ch, step, code;
     int right;
-    char *next, *scan;
+    const char *next, *scan;
 
     x = ctx->delay != TEXT_INSTANT ? ctx->cursor : 0;
     oneGlyph = ctx->delay != TEXT_INSTANT;
@@ -106,7 +106,7 @@ void Text_LayoutMixedWidth(TextState *ctx, char *text, char *tiles, int baseX, i
             } else if (x + size + size + baseX + rightMargin > ctx->width * 8) {
                 scan = text;
                 SKIP_CHAR(scan);
-                if (Text_IsForbiddenLineStart((u8 *)scan)) {
+                if (Text_IsForbiddenLineStart((const u8 *)scan)) {
                     NEW_LINE();
                 } else if (code == SJIS_OPEN_PARENTHESIS || code == SJIS_OPEN_CORNER_BRACKET) {
                     NEW_LINE();
@@ -117,15 +117,15 @@ void Text_LayoutMixedWidth(TextState *ctx, char *text, char *tiles, int baseX, i
                     SKIP_CHAR(scan);
                     if (*scan != 0) {
                         SKIP_CHAR(scan);
-                        if (Text_IsForbiddenLineStart((u8 *)scan)) {
+                        if (Text_IsForbiddenLineStart((const u8 *)scan)) {
                             NEW_LINE();
                         }
                     }
                 } else {
                     SKIP_CHAR(scan);
-                    if (Text_IsForbiddenLineStart((u8 *)scan)) {
+                    if (Text_IsForbiddenLineStart((const u8 *)scan)) {
                         SKIP_CHAR(scan);
-                        if (Text_IsForbiddenLineStart((u8 *)scan)) {
+                        if (Text_IsForbiddenLineStart((const u8 *)scan)) {
                             NEW_LINE();
                         }
                     }
@@ -136,9 +136,9 @@ void Text_LayoutMixedWidth(TextState *ctx, char *text, char *tiles, int baseX, i
                     SKIP_CHAR(scan);
                     if (*scan != 0) {
                         SKIP_CHAR(scan);
-                        if (Text_IsForbiddenLineStart((u8 *)scan)) {
+                        if (Text_IsForbiddenLineStart((const u8 *)scan)) {
                             SKIP_CHAR(scan);
-                            if (Text_IsForbiddenLineStart((u8 *)scan)) {
+                            if (Text_IsForbiddenLineStart((const u8 *)scan)) {
                                 NEW_LINE();
                             }
                         }

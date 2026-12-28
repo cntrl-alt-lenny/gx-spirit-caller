@@ -4,7 +4,8 @@ extern const char gOv004_WhNewChildText[];    /* "StartParent - new child (aid %
 extern const char gOv004_WhChildLeftText[];    /* "StartParent - child (aid %x) disconnected\n" */
 
 /* Start exchanging packets or update the set of connected consoles. */
-void Ov004_HandleWhParentEvent(HostNotice *notice) {
+void Ov004_HandleWhParentEvent(union WmEvent *event) {
+    HostNotice *notice = &event->host;
     u16 consoleBit = 1 << notice->consoleNumber;
 
     if (notice->failure != RADIO_OK) {

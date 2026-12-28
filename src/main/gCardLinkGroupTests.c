@@ -37,7 +37,7 @@ extern int Card_IsBatteryman(int card);
 extern int Card_IsInSet1961(int card);
 extern int Card_IsInSet1837_1913_1962_19BF(int card);
 extern int Card_IsAncientGear(int id);
-extern int func_0202f164(int card);
+extern int Card_IsInSet152E_17C7_17C8_17C9_18B1_18B2(int card);
 extern int Card_IsThreePartMonsterGroup(int card);
 extern int Card_IsHarpie(int id);
 extern int Card_IsRoid(int id);
@@ -47,7 +47,7 @@ extern int Card_IsChrysalis(int card);
 extern int Card_IsInSet1A90(int card);
 extern int Card_IsPhantomBeast(int card);
 extern int Card_IsElementalOrDestinyHero(int id);
-extern int func_0202f59c(int card);
+extern int Card_IsInSet1AD6_1AD7_1AD8(int card);
 extern int Card_IsGadget(int id);
 
 int (*const gCardLinkGroupTests[35])(int card) = {
@@ -56,8 +56,8 @@ int (*const gCardLinkGroupTests[35])(int card) = {
     Card_IsArchfiend, Card_IsGravekeeper, Card_IsGuardian, Card_IsDarkScorpion,
     Card_IsAmazoness, Card_IsNinja, Card_IsLvMonster, Card_IsElementalHero,
     Card_IsDestinyHero, Card_IsInNeosGroup, Card_IsOjama, Card_IsBatteryman,
-    Card_IsInSet1961, Card_IsInSet1837_1913_1962_19BF, Card_IsAncientGear, func_0202f164,
+    Card_IsInSet1961, Card_IsInSet1837_1913_1962_19BF, Card_IsAncientGear, Card_IsInSet152E_17C7_17C8_17C9_18B1_18B2,
     Card_IsThreePartMonsterGroup, Card_IsHarpie, Card_IsRoid, Card_IsVehicroid,
     Card_IsNeoSpacian, Card_IsChrysalis, Card_IsInSet1A90, Card_IsPhantomBeast,
-    Card_IsElementalOrDestinyHero, func_0202f59c, Card_IsGadget,
+    Card_IsElementalOrDestinyHero, Card_IsInSet1AD6_1AD7_1AD8, Card_IsGadget,
 };

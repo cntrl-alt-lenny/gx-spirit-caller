@@ -1,5 +1,5 @@
 extern int File_ReadRomLocked(int *romBase, int offset, void *buf, int count);
-extern int func_02037ab8(int p);
+extern int Sound_WakeAndCheckLoadOrLowBufferThunk(int p);
 extern int Snd_IsCaptureActive(void);
 extern void OS_Sleep(unsigned int milliseconds);
 
@@ -18,7 +18,7 @@ int File_ReadInTimedChunks(int *romBase, void *dst, int length, int sleep) {
     }
     if (Snd_IsCaptureActive() != 0) {
         while (done < length) {
-            if (func_02037ab8(1) == 0) {
+            if (Sound_WakeAndCheckLoadOrLowBufferThunk(1) == 0) {
                 chunk = 0x200;
                 while (done < length) {
                     lines = 182 - REG_VCOUNT;

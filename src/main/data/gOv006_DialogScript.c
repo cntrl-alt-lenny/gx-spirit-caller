@@ -1,8 +1,8 @@
 /* gOv006_DialogScript: the script that Ov006_OpenDialog opens. */
 #include "game/script_player.h"
 
-extern char data_020fbd68[];
-extern char data_020fbd84[];
+extern char gOv006_DialogSpriteCommands0[];
+extern char gOv006_DialogSpriteCommands1[];
 
 struct {
     unsigned int begin;
@@ -11,8 +11,8 @@ struct {
 } gOv006_DialogScript = {
     SCRIPT_BEGIN,
     {
-        { data_020fbd68, 5 },
-        { data_020fbd84, 5 },
+        { gOv006_DialogSpriteCommands0, 5 },
+        { gOv006_DialogSpriteCommands1, 5 },
     },
     SCRIPT_END,
 };

@@ -23,10 +23,10 @@ extern void DwcFriends_InitWork(DwcFriendsWork *work, GpConnection **gp, unsigne
 extern void DwcMatch_HandleOutgoingConnection(struct Gt2Connection *connection, int result, void *message, int size);
 extern void DwcMatch_InitWork(void *memory, void *gpConnection, void **socket,
                               void *connectionCallbacks, const char *gameName,
-                              const char *secretKey, const FriendKey *friendList, int friendCount);
+                              const char *secretKey, const DwcRecord *friendList, int friendCount);
 extern void DwcData_InitTransfers(void *transfers);
 extern void func_02094688(const void *src, void *dst, unsigned int n);
-extern int func_020aace8(const char *s);
+extern int Runtime_GetStringLength(const char *s);
 
 void func_02047510(DwcSession *session, DwcUserData *userData, int productId,
                    const char *gameName, const char *secretKey, int sendBufferSize,
@@ -69,15 +69,15 @@ void func_02047510(DwcSession *session, DwcUserData *userData, int productId,
                   friendCount);
     DwcMatch_InitWork(&gDwcControl->match, &gDwcControl->gp, &gDwcControl->socket,
                       &gDwcControl->callbacks, data_0219e448, data_0219e548,
-                      (const FriendKey *)friends, friendCount);
+                      friends, friendCount);
     DwcData_InitTransfers(gDwcControl->transfers);
 
-    length = (unsigned int)func_020aace8(gameName) >= TEXT_SIZE ? TEXT_SIZE - 1
-                                                                : func_020aace8(gameName);
+    length = (unsigned int)Runtime_GetStringLength(gameName) >= TEXT_SIZE ? TEXT_SIZE - 1
+                                                                : Runtime_GetStringLength(gameName);
     func_02094688(gameName, data_0219e448, length);
     data_0219e448[length] = 0;
-    length = (unsigned int)func_020aace8(secretKey) >= TEXT_SIZE ? TEXT_SIZE - 1
-                                                                 : func_020aace8(secretKey);
+    length = (unsigned int)Runtime_GetStringLength(secretKey) >= TEXT_SIZE ? TEXT_SIZE - 1
+                                                                 : Runtime_GetStringLength(secretKey);
     func_02094688(secretKey, data_0219e548, length);
     data_0219e548[length] = 0;
 }

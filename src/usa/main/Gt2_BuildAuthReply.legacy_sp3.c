@@ -1,5 +1,5 @@
 extern char gGt2AuthKey[];
-extern int func_020aace8(const char *s);
+extern int Runtime_GetStringLength(const char *s);
 extern int Gt2_CheckBlockParity(char *s);
 extern int rand(void);
 extern int Runtime_AbsoluteInt(int x);
@@ -12,7 +12,7 @@ char *Gt2_BuildAuthReply(char *dst, char *src) {
     int cur;
     int valid;
     int at;
-    len = func_020aace8(gGt2AuthKey);
+    len = Runtime_GetStringLength(gGt2AuthKey);
     valid = Gt2_CheckBlockParity(src);
     i = 0;
     step = 0;

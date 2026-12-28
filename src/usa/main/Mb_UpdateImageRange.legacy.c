@@ -1,9 +1,9 @@
 #include <nitro/mi.h>
 
 typedef unsigned int u32;
-typedef struct { u32 start; unsigned char *source; unsigned char *dest; u32 size; } Region;
+#include "game/mb_image_region.h"
 extern void func_02094688(const void *source, void *dest, u32 size);
-void Mb_UpdateImageRange(Region *p, u32 start, u32 end, int clear) {
+void Mb_UpdateImageRange(ImageRegion *p, u32 start, u32 end, int clear) {
     u32 base = p->start;
     u32 size = p->size;
     if (start < 0x4000) start = 0x4000;

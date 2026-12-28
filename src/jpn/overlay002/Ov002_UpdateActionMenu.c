@@ -1,9 +1,9 @@
+struct Ov002Dialog;
 #include "../game/ov002_view.h"
 
-typedef struct { char pad[4]; int f4; char pad08[0x2c]; int f34; } ObjA16;
 extern const struct { char pad[0x90]; Ov002Selection selection; } data_ov002_022d1830;
 extern struct { char pad[0x52]; unsigned short keys, down, repeat; } gKeys;
-extern ObjA16 gOv002_Dialog;
+extern struct Ov002Dialog gOv002_Dialog;
 extern void Touch_GetPoint(int *, int *);
 extern void Touch_GetStartPoint(int *, int *);
 extern unsigned int Touch_IsReleased(void);
@@ -13,7 +13,7 @@ struct SoundEntry;
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern int Ov002_GetSelectionActionMask(int player, int area, unsigned int index);
 extern void Ov002_RecordSelectedAction(int player, int area, int index, int action);
-extern int Ov002_DoesDialogCaptureInput(ObjA16 *dialog);
+extern int Ov002_DoesDialogCaptureInput(struct Ov002Dialog *dialog);
 extern int Ov002_HitTestActionMenu(Ov002ActionMenu *menu, int x, int y);
 extern int Ov002_HitTestBoardButtons(Ov002ActionMenu *menu, int x, int y);
 extern void Ov002_BuildActionMenu(Ov002ActionMenu *menu, int mask);

@@ -1,14 +1,10 @@
-struct F020530e4 {
-    char pad[16];
-    int f10;
-    char pad2[8];
-    int f1c;
-};
-extern int DWCi_Acc_IsValidLoginId(int *login);
+#include "game/dwc_session.h"
 
-int DWC_CheckHasProfile(struct F020530e4 *self) {
-    if (DWCi_Acc_IsValidLoginId(&self->f10) != 0) {
-        if (self->f1c > 0) {
+extern int DWCi_Acc_IsValidLoginId(const DwcRecord *login);
+
+int DWC_CheckHasProfile(DwcUserData *self) {
+    if (DWCi_Acc_IsValidLoginId(&self->loginId) != 0) {
+        if (self->profileId > 0) {
             return 1;
         }
     }

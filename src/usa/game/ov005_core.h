@@ -5,7 +5,7 @@
 
 #include "game/types.h"
 
-typedef struct {
+typedef struct ScrollBarArea {
     short left, top, right, bottom;
 } ScrollBarArea;
 

@@ -12,7 +12,8 @@ extern "C" {
 typedef int FSCommandFunction(void *file);
 extern FSCommandFunction *const gFsCommandHandlers[9];
 
-int FSi_SendCommand(void *file, int command);
+struct FsFile;
+int FSi_SendCommand(struct FsFile *file, int command);
 int FSi_TranslateCommand(void *file, int command);
 void FSi_ReleaseCommand(void *file, int result);
 

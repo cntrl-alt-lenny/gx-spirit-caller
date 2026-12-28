@@ -7,7 +7,7 @@ extern char gOv006_PathPulldownJump[];          /* /trunk/pulldown_jump */
 int Ov006_LoadPopupWindow(Popup *popup) {
     PopupMenu *menu;
     void *file;
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
 
     menu = &(gSave.language == LANGUAGE_JAPANESE ? gOv006_PopupsJapanese
         : gOv006_Popups)[popup->menu];

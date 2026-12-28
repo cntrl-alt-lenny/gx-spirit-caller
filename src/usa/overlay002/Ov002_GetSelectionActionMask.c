@@ -24,6 +24,7 @@ extern char gOv002_HandCounts[];
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_GetHandActionMask(int id, int player, int handIndex);
 /* Both take a u16 card; declaring it so here adds a truncation the original lacks. */
+/* Narrowing the slot ID here adds a pair of shifts before each call. */
 extern int Ov002_GetMonsterActionMask(int card, int player, int slot);
 extern int Ov002_GetSpellTrapActionMask(int card, int player, int slot);
 extern int Ov002_GetEventActionMask(int player, int area, u32 index);

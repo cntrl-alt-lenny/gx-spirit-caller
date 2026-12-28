@@ -1,5 +1,5 @@
 #include <nitro/wcm.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 #include "../game/wireless_library.h"
 
 /* An 802.11 status code: the access point asks for data rates that we did not offer. */
@@ -47,7 +47,7 @@ void WcmWcmbReset(WmEvent *event) {
                 gWcmWork->bss.supportedRates |= RETRY_RATE_BITS;
                 unk40000 = (gWcmWork->option & UNK40000) == UNK40000 ? 1 : 0;
                 notUnk10000 = (gWcmWork->option & UNK10000) == UNK10000 ? 0 : 1;
-                result = WM_StartConnectEx((int)WcmWmcbConnect,
+                result = WM_StartConnectEx(WcmWmcbConnect,
                     (unsigned short *)gWcmWork->bssDesc, 0, notUnk10000, unk40000);
                 switch (result) {
                 case WM_ERRCODE_OPERATING:

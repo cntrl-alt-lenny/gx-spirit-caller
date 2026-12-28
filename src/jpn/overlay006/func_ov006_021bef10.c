@@ -1,64 +1,76 @@
-#include <nitro/g2.h>
-#include <nitro/mi.h>
-#include <nitro/os_format.h>
+#include "../game/ov006_core.h"
 
-typedef struct { char pad[0x18]; unsigned int f18; char pad2[4]; unsigned int f20; } state_02001d98_t;
-extern void Text_SetLanguage(int arg);
-extern void Text_SetSpacing(void *p,int b,int c);
-extern void Text_SetSpaceWidth(state_02001d98_t *p,int v);
-extern void Text_Draw(int a,char *b,int c,int d,int e,int f);
-extern int Text_GetWidthWithAdvance(int a0,int a1,int a2);
-extern int Text_GetWidthWithSpaces(char *a0,int a1,int a2);
-extern char *GameText_Get(int id);
-/* This caller supplies a third argument although the C callee ignores it. */
-extern int Ov006_PrintNumber(int unused,int x,int value);
-extern int Ov006_PrintWideNumber(int unused,int x,int value);
-extern char gOv006_CardStore[];
-extern unsigned short data_ov006_02257428[];
-extern struct { int pad; unsigned int mode:3; } gSave;
-int Ov006_DrawSideDifference(char *obj) {
+#define ABS(x) ((x) < 0 ? -(x) : (x))
+
+/* What is still to be done in the exchange, and the words before the clock. */
+int Ov006_DrawSideDifference(ListPage *page) {
     char text[64];
-    char number[32];
-    char *buf;
-    char *str = gOv006_CardStore;
-    buf = G2S_GetBG3CharPtr();
-    int diff = data_ov006_02257428[0x36] - data_ov006_02257428[0x3b];
-    int width,x,y;
-    MIi_CpuClearFast(0,buf+0x40,0x1000);
-    Text_SetLanguage(gSave.mode);
-    if (gSave.mode == 0) Text_SetSpacing(obj+4,9,0);
-    else Text_SetSpaceWidth((state_02001d98_t *)(obj+4),5);
-    if (gSave.mode != 0) str = GameText_Get(0x479);
-    else if (diff == 0) str = GameText_Get(0x476);
-    else if (diff < 0) {
-        if (gSave.mode == 0) Ov006_PrintWideNumber((int)str,(int)number,diff < 0 ? -diff : diff);
-        else Ov006_PrintNumber((int)str,(int)number,diff < 0 ? -diff : diff);
-        OS_SPrintf(text,GameText_Get(0x477),number);
-        str = text;
+    u8 number[32];
+    char *tiles;
+    CardStore *store = &gOv006_CardStore;
+    char *string;
+    int difference;
+    int width;
+    int x;
+    int y;
+
+    tiles = G2S_GetBG3CharPtr();
+    difference = store->amounts[LIST_DECK] - store->firstAmounts[LIST_DECK];
+    MIi_CpuClearFast(0, tiles + TEXT_TILES(0, 0), MAP_AT(0, 4) * TILE_SIZE);
+    Text_SetLanguage(gSave.language);
+    if (gSave.language == LANGUAGE_JAPANESE) {
+        Text_SetSpacing(&page->text, 9, 0);
     } else {
-        if (gSave.mode == 0) Ov006_PrintWideNumber((int)str,(int)number,diff);
-        else Ov006_PrintNumber((int)str,(int)number,diff);
-        OS_SPrintf(text,GameText_Get(0x478),number);
-        str = text;
+        Text_SetSpaceWidth(&page->text, 5);
     }
-    if (gSave.mode == 0) width = Text_GetWidthWithAdvance((int)str,10,9);
-    else width = Text_GetWidthWithSpaces(str,10,5);
-    if (*(int *)(obj+0x74)) { x=165-width/2; y=7; }
-    else { x=165-width/2; y=13; }
-    Text_Draw((int)(obj+4),str,(int)(buf+0x40),x,y,10);
-    if (*(int *)(obj+0x74) != 0) {
-        str=GameText_Get(0x47a);
-        if (gSave.mode == 0) width=Text_GetWidthWithAdvance((int)str,10,9);
-        else width=Text_GetWidthWithSpaces(str,10,5);
-        x=171-width;
-        if (gSave.mode != 0) x+=16;
-        Text_Draw((int)(obj+4),str,(int)(buf+0x40),x,22,10);
+    if (gSave.language != LANGUAGE_JAPANESE) {
+        string = GameText_Get(TEXT_EXCHANGE);
+    } else if (difference == 0) {
+        string = GameText_Get(TEXT_CAN_EXCHANGE);
+    } else if (difference < 0) {
+        if (gSave.language == LANGUAGE_JAPANESE) {
+            Ov006_PrintWideNumber(store, number, ABS(difference));
+        } else {
+            Ov006_PrintNumber(store, (char *)number, ABS(difference));
+        }
+        OS_SPrintf(text, GameText_Get(TEXT_MOVE_TO_DECK), number);
+        string = text;
+    } else {
+        if (gSave.language == LANGUAGE_JAPANESE) {
+            Ov006_PrintWideNumber(store, number, difference);
+        } else {
+            Ov006_PrintNumber(store, (char *)number, difference);
+        }
+        OS_SPrintf(text, GameText_Get(TEXT_MOVE_TO_SIDE), number);
+        string = text;
     }
-    Text_SetSpacing(obj+4,0,0);
-    Text_SetSpaceWidth((state_02001d98_t *)(obj+4),-1);
+    if (gSave.language == LANGUAGE_JAPANESE) {
+        width = Text_GetWidthWithAdvance(string, 10, 9);
+    } else {
+        width = Text_GetWidthWithSpaces(string, 10, 5);
+    }
+    if (page->timed) {
+        x = 165 - width / 2;
+        y = 7;
+    } else {
+        x = 165 - width / 2;
+        y = 13;
+    }
+    Text_Draw(&page->text, string, tiles + TEXT_TILES(0, 0), x, y, 10);
+    if (page->timed != 0) {
+        string = GameText_Get(TEXT_TIME_REMAINING);
+        if (gSave.language == LANGUAGE_JAPANESE) {
+            width = Text_GetWidthWithAdvance(string, 10, 9);
+        } else {
+            width = Text_GetWidthWithSpaces(string, 10, 5);
+        }
+        x = 171 - width;
+        if (gSave.language != LANGUAGE_JAPANESE) {
+            x += 16;
+        }
+        Text_Draw(&page->text, string, tiles + TEXT_TILES(0, 0), x, 22, 10);
+    }
+    Text_SetSpacing(&page->text, 0, 0);
+    Text_SetSpaceWidth(&page->text, -1);
     return 1;
 }
-
-
-
-

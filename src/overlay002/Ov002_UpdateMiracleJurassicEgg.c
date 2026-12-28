@@ -5,7 +5,7 @@
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern void func_ov002_021d93e0(int a, int b, int c);
+extern void Ov002_QueueChangeUncappedCounters(int a, int b, int c);
 
 int Ov002_UpdateMiracleJurassicEgg(void) {
     int player, slot, pass;
@@ -25,7 +25,7 @@ int Ov002_UpdateMiracleJurassicEgg(void) {
                         ~(((flags >> 1) | (flags >> 2)) & 1)) {
                     Ov002CardWord *card = (Ov002CardWord *)(base + 0x30 + slot * sizeof(Ov002Slot));
                     Ov002_QueueCardActivation(player, slot, COPY_AT(card));
-                    func_ov002_021d93e0(player, slot, 2);
+                    Ov002_QueueChangeUncappedCounters(player, slot, 2);
                     return 1;
                 }
             }

@@ -2,11 +2,12 @@
 #include <nitro/mi.h>
 #include <runtime/string.h>
 
-extern int count_digits(short *digits, int n);
+extern int count_digits(unsigned short *digits, int n);
 extern void func_02094688(void *src, void *dst, int n);
 /* The three leading-limb helpers return both r0 and r1 to this caller. */
 extern unsigned long long get48bits_1(unsigned short *digit);
-extern unsigned long long get48bits_2(unsigned short *p);
+/* This call uses both return registers. A 32-bit return clears the high word. */
+extern unsigned long long get48bits_2(volatile unsigned short *p);
 extern unsigned long long get48bits_3(unsigned short *last);
 extern unsigned long long get64bits(unsigned short *p);
 extern unsigned long long _ll_udiv(unsigned long long a, unsigned long long b);
@@ -27,8 +28,8 @@ void CPSi_big_div(unsigned short *quot, unsigned short *num, unsigned short *den
     r = work + n;
     t = r + n;
     MI_CpuFill8(r, 0, n * 4);
-    nlen = count_digits((short *)num, n);
-    dlen = count_digits((short *)den, n);
+    nlen = count_digits(num, n);
+    dlen = count_digits(den, n);
     if (nlen > 0 && dlen > 0) {
         pos = n - nlen + dlen - 1;
         if (pos >= n) {

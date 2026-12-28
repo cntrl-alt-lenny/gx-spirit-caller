@@ -8,7 +8,7 @@ extern int gOv002_PlayerTypes[];
 extern struct { char pad[0xd44]; int v; } data_ov002_022d008c;
 extern int Ov002_AskYesNo(int text);
 extern int Ov002_CanActivateRedirectAttackOrEffect(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_CountFittingSlots(void *effect);
+extern int Ov002_CountFittingSlots(Ov002Effect *effect);
 extern int Ov002_ChooseReplacementEffectTarget(Ov002Effect *effect, Ov002Effect *previous);
 extern int Ov002_ChooseFieldTarget(Ov002Effect *effect, Ov002Effect *previous);
 /* targets[1] of the effect keeps which of the two choices was made. */

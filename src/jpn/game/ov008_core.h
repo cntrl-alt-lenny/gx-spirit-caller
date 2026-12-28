@@ -12,7 +12,9 @@
 #ifndef GAME_OV008_CORE_H_
 #define GAME_OV008_CORE_H_
 
+#include "game/card_files.h"
 #include "scene2d.h"
+#include "card_data.h"
 #include "script_player.h"
 
 #define PACKS 26
@@ -84,8 +86,8 @@ typedef struct {
     int buyTouched;
     int hadStock;                   /* 0x564: there was something to buy at the start */
     int fromTome;                   /* 0x568: it is Tome who sells */
-    int gameText[15];               /* 0x56c: the loaded texts of the game */
-    int packText[3];                /* 0x5a8: the names and texts of the packs */
+    CardFiles gameText;               /* 0x56c: the loaded texts of the game */
+    PackFiles packText;                /* 0x5a8: the names and texts of the packs */
     SpriteSet spriteSets[2];        /* 0x5b4: SPRITES_... */
     u32 buttonsDown;                /* 0x634: BUTTON_..., for one frame */
     int cartTimer;                  /* 0x638: not 0: the shopping cart moves */
@@ -416,7 +418,7 @@ extern void PackShop_SellSome(void);                /* other customers buy somet
 extern u16 SysWork_GetDay(void);                 /* the day */
 extern u32 SysWork_GetTime(void);                 /* the time of the day, up to 255 */
 extern int Time_GetSlot(int time);             /* in 16 parts */
-extern void PackText_SetWork(int *files);       /* gives the names and texts a place to live */
+extern void PackText_SetWork(PackFiles *files);       /* gives the names and texts a place to live */
 extern void PackText_Load(int language);        /* loads them */
 extern void PackText_Free(void);                /* frees them */
 extern char *PackText_GetName(int index);           /* the name */

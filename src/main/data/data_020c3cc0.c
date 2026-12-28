@@ -1,5 +1,5 @@
 /* data_020c3cc0 (8 bytes, 4-aligned): string constant "LC16" (sibling
- * of data_020c3ca8 -- see that file for the family/reader overview).
+ * of gFontFileNameLC08 -- see that file for the family/reader overview).
  * "LC16" (4 chars + NUL, zero-padded to 8 bytes (automatic from array
  * size > literal length)).
  * Reader: gFontFileNames.s (`.extern data_020c3cc0` / `.word

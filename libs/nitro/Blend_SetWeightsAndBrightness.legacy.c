@@ -6,8 +6,8 @@
 /* Sets both groups of planes and their weights for blending, and the brightness: negative is
  * darker. reg is the blend control register; the weights and the brightness are in the two after
  * it. */
-void Blend_SetWeightsAndBrightness(u16 *reg, s32 topPlanes, s32 bottomPlanes, s32 topWeight, s32 bottomWeight,
-                   s32 brightness) {
+void Blend_SetWeightsAndBrightness(volatile u16 *reg, int topPlanes, int bottomPlanes, int topWeight, int bottomWeight,
+                   int brightness) {
     reg[1] = topWeight | (bottomWeight << 8);
     if (brightness < 0) {
         reg[0] = topPlanes | EFFECT_DARKER | (bottomPlanes << 8);

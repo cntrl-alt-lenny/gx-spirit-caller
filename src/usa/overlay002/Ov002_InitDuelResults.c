@@ -10,13 +10,13 @@ typedef struct {
 } Digit;
 
 extern int Link_GetKind(void);
-extern int Ov002_DrawResultLabelTiles(char *text, char *tileOffset, int size);
+extern int Ov002_DrawResultLabelTiles(char *text, unsigned int tileOffset, int size);
 extern char data_ov002_022cc7b4[], data_ov002_022cc7d0[];
 extern Digit gOv002_ResultZeroDigits[];
 
 /* Load the pictures and colours of the result list, and draw its digits and labels as sprites. */
 void Ov002_InitDuelResults(Ov002Rewards *rewards) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     u16 palette[16];
     char *tiles;
     char *digitTiles;
@@ -71,16 +71,16 @@ void Ov002_InitDuelResults(Ov002Rewards *rewards) {
 
     Text_LoadHalfWidthFonts(0x26);
     Text_SetLanguage(gSave.language);
-    Ov002_DrawResultLabelTiles(GameText_Get(TEXT_HEADING), (char *)0x10500, 12);
+    Ov002_DrawResultLabelTiles(GameText_Get(TEXT_HEADING), 0x10500, 12);
     rewards->headingWidth = Text_GetWidth(GameText_Get(TEXT_HEADING), 12);
     if (Link_GetKind() == LINK_WIFI && gSharedState.opponentFriend < 0) {
         usesWifiLevel = 1;
     } else {
         usesWifiLevel = 0;
     }
-    Ov002_DrawResultLabelTiles(GameText_Get(usesWifiLevel + 0x6c6), (char *)0x10e00, 10);
+    Ov002_DrawResultLabelTiles(GameText_Get(usesWifiLevel + 0x6c6), 0x10e00, 10);
     if ((gSave.looks & LOOKS_SPIRIT) >> LOOKS_SPIRIT_SHIFT) {
-        Ov002_DrawResultLabelTiles(GameText_Get(0x8b6), (char *)0x11600, 10);
+        Ov002_DrawResultLabelTiles(GameText_Get(0x8b6), 0x11600, 10);
     }
-    Ov002_DrawResultLabelTiles(GameText_Get(0x836), (char *)0x11200, 12);
+    Ov002_DrawResultLabelTiles(GameText_Get(0x836), 0x11200, 12);
 }
