@@ -476,6 +476,91 @@ map from time 160, but [`Story_HandleChapter25`](../src/main/Story_HandleChapter
 meeting script. The first of these for Jaden belongs to chapter 45, so nothing is loaded and nothing is said.
 The scene comes later in the evening.
 
+**135. A hidden corner of the deck editor makes cards.** Small marks at the bottom show how many copies of the
+chosen card each list has, and they can be dragged. The list of related cards has no such mark, so its place is
+0, 0 ([`gOv006_CopyMarksDeckEdit`](../src/overlay006/gOv006_CopyMarksDeckEdit.c)).
+[`Ov006_FindTouchedInList`](../src/overlay006/Ov006_FindTouchedInList.c) tests it all the same, before
+everything else. So the top left corner of the touch screen, about 7 by 8 pixels, is an invisible handle. With
+the cursor on a related card, a drag from there to the tab of the main deck, side deck or Fusion Deck adds a
+copy. [`Ov006_FindRelatedCards`](../src/overlay006/Ov006_FindRelatedCards.c) fills that list out of nothing, and
+[`Ov006_MoveSelectedCard`](../src/overlay006/Ov006_MoveSelectedCard.c) looks for three copies only if the card
+comes from the trunk. An ordinary drag of a related card is refused. The player must have obtained the card
+once, but need not own it any more, and opening the list again allows the next copy.
+[`Ov006_AskToFinishDeck`](../src/overlay006/Ov006_AskToFinishDeck.c) checks the minimum of 40 cards and the card
+limits, but not what the player owns. No duel checks it either. About 380 of the 1,305 cards are in such a list,
+among them Cyber Dragon, Jinzo and all parts of Exodia. The next visit to the deck editor takes the extra copies
+out again ([`Ov006_InitStoreForDeckEdit`](../src/overlay006/Ov006_InitStoreForDeckEdit.c)). USA and JPN have the
+same table and code.
+
+**136. The same corner between two duels of a match.** On the page for the side deck, the trunk's mark is at 0,
+0 too ([`gOv006_CopyMarksSideExchange`](../src/overlay006/gOv006_CopyMarksSideExchange.c)). With the cursor on a
+card of the deck or side deck, a drag from the corner brings in a spare copy from the trunk, which this page
+does not offer. [`Ov006_AskToFinishSideExchange`](../src/overlay006/Ov006_AskToFinishSideExchange.c) only checks
+that the main deck has as many cards as before, not the card limits. So the next duel of the match can be played
+with three copies of a card that is limited to one. This needs spare copies that the player owns. Matches exist
+in wireless and Wi-Fi play, and three story scripts ask for one.
+
+**137. A deck name can copy cards.** This is what case 101 can do on purpose. The name "Deck%23dz" becomes 28
+characters. The last one, "z", lands on the number of cards in the main deck, which is then 122
+([`Ov006_CloseDeckNameEntry`](../src/overlay006/ov006_deck_edit.c)). "Reset Deck" builds the lists from that
+([`Ov006_TakeDeckFromTrunk`](../src/overlay006/Ov006_TakeDeckFromTrunk.c)): it reads past the 80 places of the
+main deck and also puts the side deck and the Fusion Deck into it. If the main deck now has more than 80 cards,
+each look at a list of recipes copies cards. [`Ov006_PackDeck`](../src/overlay006/Ov006_PackDeck.c) writes all
+of them over the places of the side deck, then the side deck over those, and
+[`Ov006_RestoreDeck`](../src/overlay006/Ov006_RestoreDeck.c) takes them back without asking what the player
+owns. One owned card, alone in the side deck, gives one more copy in the main deck each time.
+[`Ov006_AskToFinishDeck`](../src/overlay006/Ov006_AskToFinishDeck.c) only looks at the minimum of 40 cards and
+the card limits. The deck is saved and used in duels like that. The next visit to the deck editor takes the
+extra copies out. A deck of more than 80 cards is also accepted, and the duel would write it past its own 80
+places. The code is the same in USA and JPN.
+
+**138. All packs in the shop hide their best cards in the same places.** On the first visit of a day,
+[`Ov008_LoadPacks`](../src/overlay008/Ov008_LoadPacks.c) has the rarities of all packs drawn within one frame,
+and [`Pack_DrawRarities`](../src/main/Pack_DrawRarities.c) starts the random numbers again from the frame
+counter for each. So every kind of pack has the ultra rares and super rares at the same places. After some
+copies of one pack, the player knows where they are in the others. Buying moves the places only within the same
+pack. The draw is also uneven: it takes one of the three rarities with equal chance and only leaves out those
+that are used up. The first copy of each ten (the left one in rows 1, 3, 5, 7 and 9) is an ultra rare in 33% of
+all cases, the tenth in less than 1%. The average is 10%. Unlike case 99 this needs no reset. USA and JPN are
+the same.
+
+**139. The coin game shows how the duel will go.** Without a link, the only source of luck in a duel is the
+number of frames since power-on. [`Duel_RunScene`](../src/main/Duel_RunScene.c) keeps its lower 16 bits, and
+[`Ov002_InitDuel`](../src/overlay002/Ov002_InitDuel.c) shuffles both decks from that. So there are 65,536
+possible deals for each choice of who starts. One frame later
+[`Ov003_InitJanken`](../src/overlay003/Ov003_InitJanken.c) starts the coin game from the same counter. The red
+cursor of the computer jumps by these numbers every half second
+([`Ov003_AddCoins`](../src/overlay003/Ov003_AddCoins.c)), its hand is simply the next one
+([`Ov003_PlayJanken`](../src/overlay003/Ov003_PlayJanken.c)), and there is no time limit. With a small program
+outside the game, about 13 jumps are enough to work out the winning hand and the order of both decks. The deck
+editor also stores a deck by card number. In a deck of 40 with one of each part of Exodia and no card with a
+lower number, the parts are always places 1 to 5. A player who starts first then has all five after the draw of
+the first turn if the duel begins exactly 9,472 or 27,863 frames after power-on, about 2:38 or 7:46. That
+repeats every 18 minutes, but one frame earlier or later gives another hand.
+
+**140. The computer never names a high Level for Reasoning.**
+[`Ov002_RunNumberRequest`](../src/overlay002/Ov002_RunNumberRequest.c) lets a person choose a Level from 1 to
+12, but the computer always takes a random one from 4 to 7. If all monsters in the Deck that can be Normal
+Summoned have another Level, [`Ov002_ResolveReasoning`](../src/overlay002/Ov002_ResolveReasoning.c) always
+summons one, if there is a free zone and nothing forbids it. With three Blue-Eyes White Dragons as the only
+monsters that is 3,000 ATK for free each time, also on the first turn.
+
+**141. The computer does not see Patrician of Darkness.** With this card the other player chooses what is
+attacked. [`Ov002_AiChooseAttacker`](../src/overlay002/Ov002_AiChooseAttacker.c) picks an attack as if the
+computer could choose the target, and [`Ov002_ChooseAttackTarget`](../src/overlay002/Ov002_ChooseAttackTarget.c)
+declares it on the monster that the player picks, with no second look. A weak monster as bait and a Labyrinth
+Wall in Defense Position are enough: strong attackers run into 3,000 DEF. The test against an attack that would
+cost the last life points ([`Ov002_AiPredictAttack`](../src/overlay002/Ov002_AiPredictAttack.c)) also looks at
+the bait. Weaker monsters usually stay in Defense Position.
+
+**142. The computer attacks although it will lose life points.**
+[`Ov002_AiPredictAttack`](../src/overlay002/Ov002_AiPredictAttack.c) counts the damage that the attacker's side
+will take, but only refuses an attack if that is deadly. Monsters with more than 1,700 ATK attack a Reflect
+Bounder in Attack Position and pay their own ATK in life points. For a face-down Guardian Sphinx there is a rule
+of its own, which knows the hidden card: above 1,000 life points the computer attacks it even if that only costs
+up to 1,000. It takes the hidden DEF for 1,800 instead of 2,400, so with 1,600 life points or less this attack
+can be its last.
+
 ## Only in USA and JPN
 
 **48. R in the pack shop makes the wrong pack free.** The shop keeps the ordered copies
@@ -553,6 +638,16 @@ scrolling up and down again could leave an old line. The points are not affected
 **65. A Wi-Fi message needs an extra press.** After an error about a friend,
 [`Ov004_WaitThenGoToMenu`](../src/usa/overlay004/func_ov004_021d570c.c) waits for A, even if the message was closed by touch. EUR waits
 until the message has closed.
+
+**143. The whole pack shop for the price of a few packs.** Case 48 makes one kind of pack free, and one copy of
+another kind has to be paid for. That copy can be of the pack that is emptied next: order one copy of pack B,
+open pack A and order all but one, press R on a third pack and buy. Then one of C and all of B, and so on. One
+copy of pack A stays until the end: for the last kind, L on pack A does the same for the price of one more copy
+([`Ov008_OrderAll`](../src/usa/overlay008/func_ov008_021acdcc.c)). In all that is the price of one pack for each
+kind and one more. When the whole shop is sold out,
+[`Ov008_FinishPackShop`](../src/usa/overlay008/func_ov008_021aad24.c) brings 20 to 40 new copies of each kind as
+the player leaves. With all 26 kinds, which are only on sale late in the game, and 30 copies of each, 780 packs
+would cost 4,050 DP instead of 117,000. The functions are the same in USA and JPN.
 
 ## Likely faults
 
@@ -737,3 +832,6 @@ weak rather than wrong.
 - **120. Puzzle files.** Eight of the 45 puzzles state a wrong number of cards. [`Ov002_ParsePuzzleLine`](../src/overlay002/Ov002_ParsePuzzleLine.c) ignores it and counts the cards.
 - **121. Forbidden cards.** 22 of the 143 deck files break the game's own list: 21 have one forbidden card, such as Pot of Greed, and one has two copies of a limited card. The list is only applied to the player's deck. Whether an opponent uses each of these decks was not checked.
 - **134. A deck cannot be called "Dragon".** [`Ov005_IsTextAllowed`](../src/overlay005/Ov005_IsTextAllowed.c) refuses a name if any word in it starts with a bad word, and the list for Latin letters has "drag". So "Dragon" is "not allowed" in all three games. The check works as written. The list is just too strict for this game.
+- **144. Two endless combos.** The card limits of the game allow two loops that can win on the first turn, and both follow the card texts. With Spell Economics and Cannon Soldier on the field, Sealed Gold Coffer removes Dark Magician of Chaos from the Deck. Dimension Fusion, free of cost, summons him, he takes it back from the Graveyard, and Cannon Soldier tributes him for 500 damage. The other one: with Card of Safe Return, two Manticores of Darkness revive each other in the End Phase as often as the player likes ([`Ov002_RunEndPhase`](../src/overlay002/Ov002_RunEndPhase.c)), and each time a card is drawn, up to Exodia.
+- **145. Robbin' Goblin as protection.** The computer takes face-down monsters for 2,000 or 2,400 DEF instead of 1,000 or 1,800 while the player has this card face-up ([`Ov002_AiEstimateCardStats`](../src/overlay002/Ov002_AiEstimateCardStats.c)), so most monsters with 2,000 ATK or less do not attack them. That looks like intended caution.
+- **146. Any number of duels a day.** [`Duelist_CountDuel`](../src/main/Duelist_CountDuel.c) counts the duels against each person per day, but nothing uses the number. The same opponent pays in full every time.
