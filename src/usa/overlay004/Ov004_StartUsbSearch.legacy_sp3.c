@@ -5,7 +5,7 @@
 extern const u8 gOv004_UsbConnectorName[];
 extern const ScanRequest gOv004_UsbScanParams;
 
-extern void OS_GetOwnerInfo(u8 *out);
+extern void OS_GetOwnerInfo(struct OwnerInfo *out);
 
 /* Start the wireless search. Allocates the work area, starts the wireless library, waits until it
  * is idle, fills in the scan settings (with the owner's nickname in the network name) and begins
@@ -17,7 +17,7 @@ int Ov004_StartUsbSearch(UsbApCallback callback) {
     gOv004_UsbSearch->callback = callback;
     gOv004_UsbSearch->scanStart = OS_GetTick();
 
-    if (WM_Initialize(gOv004_UsbSearch, Ov004_HandleUsbScan, 3) == 2) {
+    if (WM_Initialize(gOv004_UsbSearch, (WmCallback)Ov004_HandleUsbScan, 3) == 2) {
         do {
             WM_ReadStatus(&gOv004_UsbSearch->status);
         } while (gOv004_UsbSearch->status.state != 2);
@@ -25,7 +25,7 @@ int Ov004_StartUsbSearch(UsbApCallback callback) {
         gOv004_UsbSearch->scan = gOv004_UsbScanParams;
         gOv004_UsbSearch->scan.scanMemory = gOv004_UsbSearch->scanMemory;
         gOv004_UsbSearch->scan.scanPeriod = WM_GetDispersionScanPeriod();
-        OS_GetOwnerInfo((u8 *)&owner);
+        OS_GetOwnerInfo(&owner);
         func_02094688(gOv004_UsbConnectorName, gOv004_UsbSearch->scan.name.id, 8);
         gOv004_UsbSearch->scan.name.searching = 1;
         func_02094688(owner.displayName, gOv004_UsbSearch->scan.name.displayName,

@@ -1,9 +1,9 @@
 #include "game/ov002_chain.h"
 #include "game/ov002_turn.h"
 
-extern char data_ov002_022cacbc[];
+extern char gOv002_DialogLineBreak[];
 extern int Card_IsMonster(int id);
-extern int func_ov002_021ae4a0(int text, int replyMode);
+extern int Ov002_AskForReply(int text, int replyMode);
 extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
 extern int Ov002_DecideDuelWinner(void);
 extern void Ov002_SendLinkEvents(int askForReply);
@@ -11,10 +11,10 @@ extern int Ov002_HasEventReply(int player, int applyFilter);
 extern void Ov002_FormatEventReplyPrompt(void *prompt);
 extern void Ov002_ActivateSelectedFieldCard(int previous);
 extern void Ov002_ActivateSelectedHandMonster(int previous);
-extern void Ov002_PlaceSelectedSpellOrTrap(int activate, int reply, int previous);
-extern void Ov002_ChooseAreaAction(int, int player, int area);
+extern void Ov002_PlaceSelectedSpellOrTrap(int activate, int reply, void *previous);
+extern void Ov002_ChooseAreaAction(int unused, int player, int area);
 extern void Ov002_StartLocalSelection(int kind);
-extern int Ov002_AiChooseEventReply(int player, void *previous);
+extern int Ov002_AiChooseEventReply(int player, Ov002Effect *previous);
 extern void Ov002_CopyDialogText(void *destination, unsigned int text);
 extern void Ov002_AppendDialogText(void *destination, unsigned int text);
 
@@ -54,7 +54,7 @@ int Ov002_RunEventReplies(void) {
         } else {
             if (Ov002_HasEventReply(player, 0) == 0) {
                 Ov002_CopyDialogText(prompt, 0xcc);
-                Ov002_AppendDialogText(prompt, (unsigned int)data_ov002_022cacbc);
+                Ov002_AppendDialogText(prompt, (unsigned int)gOv002_DialogLineBreak);
                 Ov002_AppendDialogText(prompt, 0xce);
                 promptMode = 0;
             } else {
@@ -64,7 +64,7 @@ int Ov002_RunEventReplies(void) {
             if (EFFECTS.eventReplyState == 5) {
                 promptMode = 3;
             }
-            func_ov002_021ae4a0((int)prompt, promptMode);
+            Ov002_AskForReply((int)prompt, promptMode);
             EFFECTS.eventReplyState = 2;
         }
         return 1;

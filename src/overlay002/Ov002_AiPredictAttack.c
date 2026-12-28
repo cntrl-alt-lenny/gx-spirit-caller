@@ -2,20 +2,24 @@
 #include "game/ov002_battle.h"
 #include "game/ov002_decision_cards.h"
 
-extern char data_ov002_022cd44c[], data_ov002_022cd450[];
+/* BATTLE.sides[player], with the offset added first: indexing does not match for atk. */
+#define BATTLE_SIDE(player) \
+    (((Ov002Battle *)((char *)&BATTLE + (player) * (int)sizeof(Ov002BattleCard)))->sides[0])
 
 extern void Ov002_ComputeBattleStats(int apply, int cached);
 extern void Ov002_ComputeBattleDamage(int apply, int cached);
 extern int Ov002_CountEnabledSlotLinksById(int player, int slot, int sourceId);
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_CountCounters1439(int, int);
+extern int Ov002_CountCounters1439(int player, int slot);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CountMonstersByPosition(u32 side, u32 id);
-extern int func_ov002_02283908(int player, int source, int target);
+extern int Ov002_AiPredictRemovalByEffect(int player, int source, int target);
 extern int Ov002_AiGetHighestCachedAttackExcept(int player, int exclude, int checkRestrictions);
 
+/* Works out the damage and the monsters lost if source attacks target, and whether the computer
+ * should do it. */
 void Ov002_AiPredictAttack(int player, int source, int target, int mandatory,
         Ov002AttackPrediction *out) {
     Ov002Battle saved;
@@ -34,7 +38,7 @@ void Ov002_AiPredictAttack(int player, int source, int target, int mandatory,
         flags = DUEL.players[player & 1].slots[source].flags;
         faceUp = DUEL.players[player & 1].slots[source].faceUp;
         if (EFFECT_ACTIVE(faceUp, flags)) {
-            if (func_ov002_02283908(player, source, target)) {
+            if (Ov002_AiPredictRemovalByEffect(player, source, target)) {
                 out->acceptable = 1;
                 out->removeTarget = 1;
                 return;
@@ -54,7 +58,7 @@ void Ov002_AiPredictAttack(int player, int source, int target, int mandatory,
     if (i) {
         do {
             /* Halve the attacker's ATK for each Mirror Wall. */
-            *(int *)((char *)&BATTLE + player * (int)sizeof(Ov002BattleCard) + 0x48) /= 2;
+            BATTLE_SIDE(player).atk /= 2;
         } while (--i);
     }
     Ov002_ComputeBattleDamage(0, 1);
@@ -119,20 +123,19 @@ void Ov002_AiPredictAttack(int player, int source, int target, int mandatory,
         if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, AMAZONESS_ARCHERS)) {
             forceIfMandatory = 1;
         }
-        out->removeAttacker |= *(int *)(data_ov002_022cd44c + player *
-                (int)sizeof(Ov002BattleCard)) |
-                * (int *)(data_ov002_022cd450 + player * (int)sizeof(Ov002BattleCard));
-        out->removeTarget |= *(int *)(data_ov002_022cd44c + (1 - player) *
-                (int)sizeof(Ov002BattleCard)) | *(int *)(data_ov002_022cd450 + (1 - player) *
-                (int)sizeof(Ov002BattleCard));
+        out->removeAttacker |= BATTLE.sides[player].destroy | BATTLE.sides[player].unk30;
+        out->removeTarget |= BATTLE.sides[1 - player].destroy | BATTLE.sides[1 - player].unk30;
         out->acceptable = out->damageDealt > 0 || out->removeTarget > out->removeAttacker;
         if (out->removeTarget && out->removeAttacker) {
             if (CACHED_ATTACK(player, source) > CACHED_DEFENCE(player, source)) {
                 i = CACHED_LEVEL(player, source);
                 if (i <= 4 || i <= CACHED_LEVEL((1 - player), target)) {
-                    int max = Ov002_AiGetHighestCachedAttackExcept(player, source, 1);
-                    if (max <= CACHED_ATTACK(player, source) && max >= 1600) {
-                        if (max > Ov002_AiGetHighestCachedAttackExcept((1 - player), target, 1)) {
+                    /* A trade is fine if the highest ATK that is left beats the other player's. */
+                    int highestLeft = Ov002_AiGetHighestCachedAttackExcept(player, source, 1);
+
+                    if (highestLeft <= CACHED_ATTACK(player, source) && highestLeft >= 1600) {
+                        if (highestLeft >
+                                Ov002_AiGetHighestCachedAttackExcept((1 - player), target, 1)) {
                             out->acceptable = 1;
                         }
                     }
@@ -153,8 +156,8 @@ void Ov002_AiPredictAttack(int player, int source, int target, int mandatory,
                 }
                 break;
             case GUARDIAN_SPHINX:
-                if (!DUEL.players[(1 - player) & 1].slots[target].faceUp && DUEL.players[player &
-                        1].lifePoints > 1000 && out->damageTaken <= 1000) {
+                if (!DUEL.players[(1 - player) & 1].slots[target].faceUp &&
+                        DUEL.players[player & 1].lifePoints > 1000 && out->damageTaken <= 1000) {
                     out->acceptable = 1;
                 }
                 break;

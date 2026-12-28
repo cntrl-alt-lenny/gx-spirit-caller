@@ -1,21 +1,15 @@
-#include "ov002_core.h"
+#include "game/ov002_field.h"
 
 extern int Card_HasSameName(int first, int second);
-extern char data_ov002_022cf180[];
 
-int Ov002_FindLastInGraveById(int player, int arg1) {
-    player &= 1;
-    int count = *(int *)(data_ov002_022cf180 + player * 0x868);
-    int i = count - 1;
-    if (i >= 0) {
-        struct Ov002Slot *arr = (struct Ov002Slot *)((char *)data_ov002_022cf16c + player * 0x868 + 0x418);
-        do {
-            int id = arr[i].id;
-            if (Card_HasSameName(id, arg1) != 0) {
-                return i;
-            }
-            i--;
-        } while (i >= 0);
+/* Returns the highest index in the player's grave of a card with the same name, or -1. */
+int Ov002_FindLastInGraveById(int player, int cardId) {
+    int i;
+
+    for (i = DUEL.players[player & 1].graveCount - 1; i >= 0; i--) {
+        if (Card_HasSameName(DUEL.players[player & 1].grave[i].id, cardId) != 0) {
+            return i;
+        }
     }
     return -1;
 }

@@ -1,7 +1,7 @@
 #include "game/ov002_ai.h"
 
 extern int Ov002_GetFittingSlotsInCurrentMode(Ov002Effect *effect);
-extern int func_ov002_0228d0ac(unsigned int player, int mask, int limitTo1400);
+extern int func_ov002_0228d0ac(int player, u32 mask, int limitTo1400);
 extern int Ov002_AiHasListableCards(Ov002Effect *effect, Ov002Effect *previous);
 
 int Ov002_AiUsesHandOfNephthys(Ov002Effect *effect, Ov002Effect *previous) {

@@ -11,9 +11,9 @@ typedef union {
     u16 raw;
 } Location;
 
-extern Ov002CardWord data_ov002_022cf168;
+extern Ov002CardWord gOv002_MovingCard;
 extern int Card_IsFusion(int id);
-extern void Ov002_CopyCardWord(int *dst, const int *src);
+extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
 extern void *Ov002_GetCardWord(int player, int area, int index);
 extern void Ov002_RemoveCardAt(int player, int kind, int extra);
 extern void Ov002_PlaceCardAt(int player, int kind, int options, Ov002CardWord *card);
@@ -25,7 +25,7 @@ void Ov002_CommandReturnGraveToDeck(void) {
 
     if (COMMAND_QUEUE.step == 0) {
         if (DUEL.players[player & 1].graveCount != 0) {
-            Ov002_CopyCardWord((int *)&data_ov002_022cf168,
+            Ov002_CopyCardWord(&gOv002_MovingCard,
                     Ov002_GetCardWord(player, GRAVE, DUEL.players[player & 1].graveCount - 1));
             source.b.player = (u16)player;
             source.b.kind = GRAVE;
@@ -38,7 +38,7 @@ void Ov002_CommandReturnGraveToDeck(void) {
             dest.b.flag15 = 0;
             dest.b.flag14 = 0;
             Ov002_RemoveCardAt(player, GRAVE, DUEL.players[player & 1].graveCount - 1);
-            Ov002_PlaceCardAt(dest.b.player, dest.b.kind, dest.b.index, &data_ov002_022cf168);
+            Ov002_PlaceCardAt(dest.b.player, dest.b.kind, dest.b.index, &gOv002_MovingCard);
             Ov002_StartScreenCommand(24, (u16)COPY(COMMAND_QUEUE.card), source.raw, dest.raw);
         } else {
             COMMAND_QUEUE.active = 0;

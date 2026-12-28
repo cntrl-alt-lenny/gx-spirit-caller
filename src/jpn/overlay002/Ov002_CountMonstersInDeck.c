@@ -1,30 +1,18 @@
-typedef struct {
-    unsigned int id : 13;
-    unsigned int rest : 19;
-} Entry;
+#include "../game/ov002_duel.h"
 
-extern char data_ov002_022cf08c[];
-extern char data_ov002_022cf09c[];
 extern int Card_IsMonster(int id);
 
-int Ov002_CountMonstersInDeck(int idx)
-{
-    int off = (idx & 1) * 0x868;
-    unsigned int i = 0;
-    int cnt = 0;
-    Entry *p;
-    char *base;
+int Ov002_CountMonstersInDeck(int player) {
+    u32 i = 0;
+    int count = 0;
 
-    if (i < *(unsigned int *)(data_ov002_022cf09c + off)) {
-        base = data_ov002_022cf08c + off;
-        p = (Entry *)(base + 0x260);
+    if (i < gOv002_Duel.players[player & 1].deckCount) {
         do {
-            if (Card_IsMonster(p->id) != 0) {
-                cnt++;
+            if (Card_IsMonster(gOv002_Duel.players[player & 1].deck[i].id) != 0) {
+                count++;
             }
             i++;
-            p++;
-        } while (i < *(unsigned int *)(base + 0x10));
+        } while (i < gOv002_Duel.players[player & 1].deckCount);
     }
-    return cnt;
+    return count;
 }

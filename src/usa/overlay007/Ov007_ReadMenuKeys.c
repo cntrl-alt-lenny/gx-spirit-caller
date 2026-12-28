@@ -30,7 +30,7 @@ int Ov007_ReadMenuKeys(EffectMenu *menu) {
         menu->isReflected = 1 - menu->isReflected;
         isChanged = 1;
     } else if ((held & KEY_SELECT) && (repeated & (KEY_LEFT | KEY_RIGHT))) {
-        CardMonster *monster = data_020c95b4;
+        CardMonster *monster = gCardModels;
 
         for (;;) {
             if (monster->id < 0) {
@@ -74,7 +74,7 @@ int Ov007_ReadMenuKeys(EffectMenu *menu) {
         Ov007_WriteMenuText(menu);
     }
     if (isNewMonster) {
-        Ov007_SetMonster(&gOv007_View, data_020c95b4[menu->monster].id);
+        Ov007_SetMonster(&gOv007_View, gCardModels[menu->monster].id);
     }
     return 0;
 }

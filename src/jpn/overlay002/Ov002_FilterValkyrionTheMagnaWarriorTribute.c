@@ -1,17 +1,17 @@
 #include "../game/ov002_battle.h"
 #include "../game/ov002_summon.h"
 
-extern int data_ov002_022c84e8[];
+extern int gOv002_ValkyrionTributeFilterIds[];
 
-extern int Ov002_FindSlotByCopy(int target);
+extern int Ov002_FindSlotByCopy(int copy);
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_IsZoneUsable(int side, int slot);
-extern int Ov002_CountFreeMonsterZones(int);
-extern int Ov002_CanTribute(int self, int player, int slot);
+extern int Ov002_IsZoneUsable(int player, int slot);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
 
 /* A hand tribute is possible only if another choice leaves a usable monster zone. */
 int Ov002_FilterValkyrionTheMagnaWarriorTribute(int player, int area, int index) {
-    int requiredId = data_ov002_022c84e8[SUMMON.count];
+    int requiredId = gOv002_ValkyrionTributeFilterIds[SUMMON.count];
     int mustFreeZone = 0;
     int i, otherSlot;
     int slot;
@@ -26,7 +26,7 @@ int Ov002_FilterValkyrionTheMagnaWarriorTribute(int player, int area, int index)
             }
         }
         for (i = SUMMON.count + 1; i < 3; i++) {
-            int nextId = data_ov002_022c84e8[i];
+            int nextId = gOv002_ValkyrionTributeFilterIds[i];
             for (otherSlot = 0; otherSlot <= LAST_MONSTER_SLOT; otherSlot++) {
                 if (nextId == Ov002_GetSlotCardId(SUMMON.player, otherSlot) &&
                         Ov002_CanTribute(SUMMON.player, SUMMON.player, otherSlot) != 0) {

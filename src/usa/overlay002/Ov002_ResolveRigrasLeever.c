@@ -1,30 +1,31 @@
-typedef unsigned short u16;
-struct Obj { u16 f0; u16 side : 1; u16 rest : 15; };
-struct State { char pad[0x5a8]; int state; };
-extern struct State data_ov002_022ce1a8;
-extern char data_ov002_022cf098[];
-extern void func_ov002_021e2a4c(void);
-extern void func_ov002_021e2b6c(void);
+#include "../game/ov002_effect_steps.h"
+
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
 extern void Ov002_RequestDiscard(int player, int count, int monstersOnly, int opposingEffect);
-int Ov002_ResolveRigrasLeever(struct Obj *self) {
-    switch (data_ov002_022ce1a8.state) {
-    case 0x80:
-        func_ov002_021e2a4c();
+
+/* Each player with cards in hand discards one, this card's player first. */
+int Ov002_ResolveRigrasLeever(Ov002Effect *effect) {
+    switch (EFFECTS.resolveResult) {
+    case RESOLVE_BEGIN:
+        Ov002_BeginEventGroup();
         return 0x7f;
     case 0x7f: {
-        int side = self->side;
-        if (*(int *)(data_ov002_022cf098 + (side & 1) * 0x868) != 0)
-            Ov002_RequestDiscard(side, 1, 0, 0);
+        int player = effect->player;
+        if (DUEL.players[player & 1].handCount != 0) {
+            Ov002_RequestDiscard(player, 1, 0, 0);
+        }
         return 0x7e;
     }
     case 0x7e: {
-        int side = 1 - self->side;
-        if (*(int *)(data_ov002_022cf098 + (side & 1) * 0x868) != 0)
-            Ov002_RequestDiscard(side, 1, 0, 1);
+        int player = 1 - effect->player;
+        if (DUEL.players[player & 1].handCount != 0) {
+            Ov002_RequestDiscard(player, 1, 0, 1);
+        }
         return 0x7d;
     }
     case 0x7d:
-        func_ov002_021e2b6c();
+        Ov002_EndEventGroup();
         return 0;
     default:
         return 0;

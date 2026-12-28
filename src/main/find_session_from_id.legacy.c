@@ -1,39 +1,24 @@
-/* find_session_from_id: look up the cache entry (used, no key, no port) whose name
- * equals g's name at 0x74 and copy its data into g; f30 reports a hit. */
+/* Server: looks up the session that the client names and takes its master secret. Sessions with an
+ * address and port are those of a client. hasSessionId tells whether it was found. */
 #include <nitro/os_irq.h>
 #include <runtime/string.h>
 
-typedef struct {
-    unsigned char name[0x20];
-    unsigned char data[0x30];
-    unsigned int stamp;
-    unsigned int key;
-    unsigned short port;
-    unsigned char used;
-    unsigned char _pad;
-} Entry;
+#include "game/cps.h"
 
-typedef struct {
-    unsigned char _pad_00[0x30];
-    unsigned char f30;
-} Ctx;
-
-extern Entry data_021a071c[4];
-extern void func_02094688(void *src, void *dst, int n);
-
-void find_session_from_id(Ctx *g) {
+void find_session_from_id(CpsSsl *ssl) {
     int i;
     int irq;
-    Entry *e;
+    CpsSslSession *session;
 
     irq = OS_DisableIrq();
     i = 0;
-    e = data_021a071c;
-    g->f30 = 0;
-    for (; i < 4; i++, e++) {
-        if (e->used != 0 && e->key == 0 && e->port == 0 && memcmp(e, (char *)g + 0x74, 0x20) == 0) {
-            func_02094688(e->data, g, 0x30);
-            g->f30 = 1;
+    session = gSslSessionCache;
+    ssl->hasSessionId = 0;
+    for (; i < CPS_SSL_SESSION_COUNT; i++, session++) {
+        if (session->used != 0 && session->address == 0 && session->port == 0 &&
+            memcmp(session->id, ssl->at74.sessionId, CPS_SSL_SESSION_ID_SIZE) == 0) {
+            func_02094688(session->masterSecret, ssl->masterSecret, CPS_SSL_SECRET_SIZE);
+            ssl->hasSessionId = 1;
             break;
         }
     }

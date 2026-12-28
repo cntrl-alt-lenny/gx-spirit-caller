@@ -10,53 +10,53 @@ typedef struct Node {
 } Node;
 
 extern Node *SND_RecvCommandReply(int);
-extern Node *data_021a6754, *data_021a6758;
-extern int data_021a6764, data_021a6768, data_021a676c;
-extern Node *data_021a6770[];
-extern char data_021a6a20[];
+extern Node *gSndPendingCommandHead, *gSndCommandListTail;
+extern int gSndSentListWriteIndex, gSndWaitingCommandListCount, gSndCurrentCommandTag;
+extern Node *gSndFlushedCommands[];
+extern char gSndCommandPool[];
 
 int SND_FlushCommand(int flags) {
     int saved = OS_DisableIrq();
 
-    if (data_021a6754 == 0) {
+    if (gSndPendingCommandHead == 0) {
         OS_RestoreIrq(saved);
         return 1;
     }
-    if (data_021a6768 >= 8) {
+    if (gSndWaitingCommandListCount >= 8) {
         if (!(flags & 1)) {
             OS_RestoreIrq(saved);
             return 0;
         }
         do {
             SND_RecvCommandReply(1);
-        } while (data_021a6768 >= 8);
+        } while (gSndWaitingCommandListCount >= 8);
     }
-    DC_FlushRange(data_021a6a20, 0x1800);
-    if (PXI_SendWordByFifo(7, (int)data_021a6754, 0) < 0) {
+    DC_FlushRange(gSndCommandPool, 0x1800);
+    if (PXI_SendWordByFifo(7, (int)gSndPendingCommandHead, 0) < 0) {
         if (!(flags & 1)) {
             OS_RestoreIrq(saved);
             return 0;
         }
-        if (PXI_SendWordByFifo(7, (int)data_021a6754, 0) < 0) {
+        if (PXI_SendWordByFifo(7, (int)gSndPendingCommandHead, 0) < 0) {
             do {
                 OS_RestoreIrq(saved);
                 OS_SpinWait(100);
                 saved = OS_DisableIrq();
-            } while (PXI_SendWordByFifo(7, (int)data_021a6754, 0) < 0);
+            } while (PXI_SendWordByFifo(7, (int)gSndPendingCommandHead, 0) < 0);
         }
     }
     if (flags & 2) {
         RequestCommandProc();
     }
-    data_021a6770[data_021a6764] = data_021a6754;
-    data_021a6764++;
-    if (data_021a6764 > 8) {
-        data_021a6764 = 0;
+    gSndFlushedCommands[gSndSentListWriteIndex] = gSndPendingCommandHead;
+    gSndSentListWriteIndex++;
+    if (gSndSentListWriteIndex > 8) {
+        gSndSentListWriteIndex = 0;
     }
-    data_021a6754 = 0;
-    data_021a6758 = 0;
-    data_021a6768++;
-    data_021a676c++;
+    gSndPendingCommandHead = 0;
+    gSndCommandListTail = 0;
+    gSndWaitingCommandListCount++;
+    gSndCurrentCommandTag++;
     OS_RestoreIrq(saved);
     return 1;
 }

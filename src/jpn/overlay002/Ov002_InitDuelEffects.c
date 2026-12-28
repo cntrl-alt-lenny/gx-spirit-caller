@@ -1,23 +1,25 @@
 #include "../game/ov002_animation.h"
 #include <nitro/mi.h>
 
-extern void *Script_Open(unsigned int *script);
-extern int Script_Start(int *script);
+struct Script;
+extern struct Script *Script_Open(unsigned int *script);
+struct Script;
+extern int Script_Start(struct Script *script);
 extern unsigned int SysWork_GetBackgroundVariant(void);
 extern int Story_GetDuelEffectVariant(void);
 extern int Script_SetSharedValue(unsigned int index, unsigned int value);
 extern int Script_SetPath(int index, const char *path);
-/* Original caller passes the object although the C callee ignores it. */
-extern int Ov002_LoadMiniMonsterPalette(Ov002Animation *effects);
-extern char data_ov002_022d1a9c[];
-extern u32 data_020e0d90[], data_020e5b80[];
+/* Passed the object, though it does not use it. */
+extern int Ov002_LoadMiniMonsterPalette(Ov002Animation *unusedEffects);
+extern char gOv002_DuelEffects[];
+extern u32 gDuelEffectsMainScript[], gDuelEffectSubScript[];
 extern char gSharedState[];
 typedef struct { short key, value; } Pair;
-extern Pair data_ov002_022ccc2e[]; extern Pair data_ov002_022ccc30[];
+extern Pair gOv002_DuelEffectSetByField[]; extern Pair gOv002_DuelPlaceEffectSets[];
 extern int gSave[];
 
 void Ov002_InitDuelEffects(Ov002Animation *effects) {
-    int i, kind, mode, key;
+    int i, set, variant, key;
     u32 display;
     Ov002Picture *picture;
     Ov002Picture *stat;
@@ -30,7 +32,7 @@ void Ov002_InitDuelEffects(Ov002Animation *effects) {
     int n;
     Ov002BoardLocation *current, *last;
 
-    Fill32(0, data_ov002_022d1a9c, sizeof(Ov002Animation));
+    Fill32(0, gOv002_DuelEffects, sizeof(Ov002Animation));
     effects->main = 0;
     effects->sub = 0;
     effects->cutIn = 0;
@@ -38,33 +40,35 @@ void Ov002_InitDuelEffects(Ov002Animation *effects) {
     effects->tick = 0;
     display = (*(volatile u32 *)0x04000000 & 0x1f00) >> 8;
     *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x1f00) | ((display | 1) << 8);
-    effects->main = Script_Open(data_020e0d90);
+    effects->main = Script_Open(gDuelEffectsMainScript);
     Script_Start(effects->main);
-    effects->sub = Script_Open(data_020e5b80);
+    effects->sub = Script_Open(gDuelEffectSubScript);
     Script_Start(effects->sub);
+    /* The scripts get a set number, looked up in a table of 65 pairs (12 if absent), and a
+     * variant of that set. */
     key = *(int *)(gSharedState + 0xb84);
-    mode = 0;
-    kind = 12;
+    variant = 0;
+    set = 12;
     for (i = 0; i < 65; i++) {
-        if (key == data_ov002_022ccc2e[i].key) {
-            kind = data_ov002_022ccc30[i].key;
+        if (key == gOv002_DuelEffectSetByField[i].key) {
+            set = gOv002_DuelPlaceEffectSets[i].key;
             break;
         }
     }
-    switch (kind) {
+    switch (set) {
     case 18:
     case 19:
     case 20:
-        mode = Story_GetDuelEffectVariant();
+        variant = Story_GetDuelEffectVariant();
         break;
     case 12:
     case 13:
     case 14:
-        mode = SysWork_GetBackgroundVariant();
+        variant = SysWork_GetBackgroundVariant();
         break;
     }
-    Script_SetSharedValue(6, kind);
-    Script_SetSharedValue(7, mode);
+    Script_SetSharedValue(6, set);
+    Script_SetSharedValue(7, variant);
     Script_SetSharedValue(4, (u32)(gSave[1] << 29) >> 29);
     for (i = 0, picture = effects->entries; i < 46; i++, picture++) {
         picture->path[0] = 0;

@@ -1,10 +1,10 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-extern u16 data_0219edf0;
-extern u32 gOwnIpAddress;
-extern void send_ip_frag(void *header, u32 prefix, void *data, u32 length, u32 address, u32 offset);
-#define SWAP(x) (((x) >> 8) | ((x) << 8))
+/* Builds the IPv4 header and sends the payload, in fragments when it is over 0x5c8 bytes. The
+ * payload is `length` bytes at `header` followed by `size` bytes at `data`. */
+#include "../game/cps.h"
+
+extern u16 gCpsIpPacketId; /* the last IP packet identifier */
+extern void send_ip_frag(void *header, u32 prefix, void *data, u32 length, u32 address,
+        u32 fragment);
 
 void send_ip(void *header, u32 length, void *data, u32 size, u32 address, u8 protocol) {
     u8 *p = header;
@@ -12,32 +12,32 @@ void send_ip(void *header, u32 length, void *data, u32 size, u32 address, u8 pro
     u8 *cursor;
     u16 n;
 
-    p[-20] = 0x45;
-    p[-19] = 0;
-    data_0219edf0++;
-    n = data_0219edf0;
-    *(u16 *)(p - 16) = SWAP(n);
-    p[-12] = 0x80;
-    p[-11] = protocol;
+    ((CpsIpHeader *)p)[-1].versionIhl = 0x45; /* version 4, five words */
+    ((CpsIpHeader *)p)[-1].tos = 0;
+    gCpsIpPacketId++;
+    n = gCpsIpPacketId;
+    ((CpsIpHeader *)p)[-1].id = NET_SWAP16(n);
+    ((CpsIpHeader *)p)[-1].ttl = 128;
+    ((CpsIpHeader *)p)[-1].protocol = protocol;
     n = (u16)(gOwnIpAddress >> 16);
-    *(u16 *)(p - 8) = SWAP(n);
+    ((CpsIpHeader *)p)[-1].source[0] = NET_SWAP16(n);
     n = (u16)gOwnIpAddress;
-    *(u16 *)(p - 6) = SWAP(n);
+    ((CpsIpHeader *)p)[-1].source[1] = NET_SWAP16(n);
     n = (u16)(address >> 16);
-    *(u16 *)(p - 4) = SWAP(n);
+    ((CpsIpHeader *)p)[-1].destination[0] = NET_SWAP16(n);
     n = (u16)address;
-    *(u16 *)(p - 2) = SWAP(n);
-    if (length > 0x5c8) {
+    ((CpsIpHeader *)p)[-1].destination[1] = NET_SWAP16(n);
+    if (length > CPS_IP_FRAGMENT_SIZE) {
         cursor = p;
-        while (length > 0x5c8) {
-            send_ip_frag(p, 0, cursor, 0x5c8, address, offset | 0x2000);
-            length -= 0x5c8;
-            cursor += 0x5c8;
-            offset += 0xb9;
+        while (length > CPS_IP_FRAGMENT_SIZE) {
+            send_ip_frag(p, 0, cursor, CPS_IP_FRAGMENT_SIZE, address, offset | IP_MORE_FRAGMENTS);
+            length -= CPS_IP_FRAGMENT_SIZE;
+            cursor += CPS_IP_FRAGMENT_SIZE;
+            offset += CPS_IP_FRAGMENT_SIZE / 8;
         }
         if (length != 0) {
             if (size != 0) {
-                send_ip_frag(p, 0, cursor, length, address, offset | 0x2000);
+                send_ip_frag(p, 0, cursor, length, address, offset | IP_MORE_FRAGMENTS);
             } else {
                 send_ip_frag(p, 0, cursor, length, address, offset);
             }
@@ -45,16 +45,16 @@ void send_ip(void *header, u32 length, void *data, u32 size, u32 address, u8 pro
             length = 0;
         }
     }
-    if (length + size > 0x5c8) {
+    if (length + size > CPS_IP_FRAGMENT_SIZE) {
         do {
-            u32 amount = 0x5c8 - length;
+            u32 amount = CPS_IP_FRAGMENT_SIZE - length;
 
-            send_ip_frag(p, length, data, amount, address, offset | 0x2000);
+            send_ip_frag(p, length, data, amount, address, offset | IP_MORE_FRAGMENTS);
             size -= amount;
             length = 0;
             data = (u8 *)data + amount;
-            offset += 0xb9;
-        } while (size > 0x5c8);
+            offset += CPS_IP_FRAGMENT_SIZE / 8;
+        } while (size > CPS_IP_FRAGMENT_SIZE);
     }
     if (length + size == 0) {
         return;

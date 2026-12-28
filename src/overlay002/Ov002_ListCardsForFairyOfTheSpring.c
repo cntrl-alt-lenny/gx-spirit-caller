@@ -7,12 +7,12 @@ extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForFairyOfTheSpring(int player, int unused1, int unused2) {
     unsigned int i = 0;
 
-    if (i < data_ov002_022cf16c.players[player & 1].graveCount) {
+    if (i < gOv002_Duel.players[player & 1].graveCount) {
         do {
-            if (Card_GetIcon(data_ov002_022cf16c.players[player & 1].grave[i].id) == 3) {
+            if (Card_GetIcon(gOv002_Duel.players[player & 1].grave[i].id) == 3) {
                 Ov002_AddToCardList(player, GRAVE, i);
             }
             i++;
-        } while (i < data_ov002_022cf16c.players[player & 1].graveCount);
+        } while (i < gOv002_Duel.players[player & 1].graveCount);
     }
 }

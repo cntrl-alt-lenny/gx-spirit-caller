@@ -7,20 +7,20 @@ extern int Card_IsMonster(int id);
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
 extern int Ov002_IsTrapMonster(int player, int slot);
-extern int Ov002_FindCard(int copy);
+extern unsigned int Ov002_FindCard(unsigned int copy);
 extern int func_ov002_021b9e00(int player, int slot);
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_IsCardActiveAt(int player, int slot, int id);
+extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern int Ov002_FindFreeSpellZone(int self);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, u16 effect, int kind, u16 value);
 extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
-extern void Ov002_QueueLinkSlots(int flag, int, int, int mode);
+extern void Ov002_QueueLinkSlots(int player, u16 source, u16 target, int kind);
 extern int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int limit, int self,
         int other);
 extern void Ov002_QueueMoveCopyToSlot(int sourcePlayer, int area, int copy, int targetPlayer,
         int slot, int faceUp, int battlePosition);
-extern void func_ov002_021d91e0(int, int, int);
-extern unsigned int func_ov002_021de41c(int, int, int);
+extern void func_ov002_021d91e0(int a, int b, int c);
+extern unsigned int Ov002_DestroySlotsByCardId(int a, int b, int c);
 extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
 extern void Ov002_QueueShowCardEffect(int player, int cardId);
@@ -202,7 +202,7 @@ int Ov002_EndBattlePhase(int player) {
             }
         }
         if (slotMask) {
-            func_ov002_021de41c(1 - player, MAGICAL_HATS, slotMask);
+            Ov002_DestroySlotsByCardId(1 - player, MAGICAL_HATS, slotMask);
             return 0;
         }
         DUEL.battleStepState++;
@@ -226,7 +226,7 @@ int Ov002_EndBattlePhase(int player) {
             }
             if (slotMask) {
                 Ov002_QueueShowCardEffect(player, AFTER_THE_STRUGGLE);
-                func_ov002_021de41c(player, AFTER_THE_STRUGGLE, slotMask);
+                Ov002_DestroySlotsByCardId(player, AFTER_THE_STRUGGLE, slotMask);
             }
         }
         DUEL.battleStepState++;

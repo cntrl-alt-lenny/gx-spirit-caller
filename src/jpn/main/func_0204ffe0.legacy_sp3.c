@@ -1,38 +1,30 @@
-#include "../game/match_record.h"
+#include "../game/dwc_match.h"
 
-extern int func_0204bd18(void);
-extern void Dwc_SetError(int a0, int a1);
-extern void DwcFriends_SetPresence(int a0, void *a1, int a2);
-extern int DwcFriends_FindFriendIndex(int v);
-extern void func_0204f20c(void);
-extern int data_020ff8e4;
+extern void Dwc_SetError(int kind, int detail);
+extern int DwcFriends_SetPresence(int status, char *statusString, char *locationString);
+extern int DwcFriends_FindFriendIndex(int profileId);
+extern unsigned int gDwcEmptyStatusText[1]; /* a zero word: an empty text */
 
-typedef void (*FnPtr)(int, int, int, int, int, int);
+/* Ends the matching with an error: closes the peers, records it and tells the game. */
+void DwcMatch_Fail(int kind, int detail) {
+    int isHost;
+    int self;
+    DwcMatchWork *work;
+    int friendIndex;
 
-void DwcMatch_Fail(int a0, int a1) {
-    MatchRecord *obj;
-    int r7, r8;
-    void *saved;
-    int r5v;
-
-    obj = DwcMatch_GetWork();
-    if (obj == 0) {
+    if (DWC_MATCH == 0) {
         return;
     }
-    if (a0 == 0) {
+    if (kind == 0) {
         return;
     }
-    func_0204bd18();
-    Dwc_SetError(a0, a1);
-    DwcFriends_SetPresence(1, &data_020ff8e4, 0);
-    obj = DwcMatch_GetWork();
-    r7 = (obj->mode == 2) ? 1 : 0;
-    obj = DwcMatch_GetWork();
-    r8 = (obj->unk204 == 0) ? 1 : 0;
-    saved = DwcMatch_GetWork();
-    obj = DwcMatch_GetWork();
-    r5v = DwcFriends_FindFriendIndex(obj->unk204);
-    obj = DwcMatch_GetWork();
-    ((FnPtr)(*(void **)((char *)saved + 0x45c)))(a0, 0, r8, r7, r5v, obj->unk460);
-    func_0204f20c();
+    DwcMatch_CloseAllPeers();
+    Dwc_SetError(kind, detail);
+    DwcFriends_SetPresence(1, (char *)gDwcEmptyStatusText, 0);
+    isHost = DWC_MATCH->matchType == DWC_MATCH_HOST ? 1 : 0;
+    self = DWC_MATCH->subjectProfileId == 0 ? 1 : 0;
+    work = DWC_MATCH;
+    friendIndex = DwcFriends_FindFriendIndex(DWC_MATCH->subjectProfileId);
+    work->matchedCallback(kind, 0, self, isHost, friendIndex, DWC_MATCH->matchedArg);
+    DwcMatch_StopSearch();
 }

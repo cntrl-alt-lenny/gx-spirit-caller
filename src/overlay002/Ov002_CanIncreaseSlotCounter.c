@@ -1,13 +1,18 @@
-/* Ov002_CanIncreaseSlotCounter: gated threshold test — false unless func_02030ea4 (of
- * the current handle) is nonzero, Ov002_GetSlotCounterBelowLimit is non-negative, and that
- * value exceeds player (arg0&1)'s cf1a8 row-arg1 u16. */
+#include "game/ov002_battle.h"
+
+extern char gOv002_Duel_SlotCounter[];
+extern int Card_GetSlotCounterLimit(int id);
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int func_02030ea4(int id);
-extern int Ov002_GetSlotCounterBelowLimit(int player, int idx);
-extern int data_ov002_022cf1a8[];
-int Ov002_CanIncreaseSlotCounter(int arg0, int arg1) {
-    int t = func_02030ea4(Ov002_GetSlotCardId(arg0, arg1));
-    if (t != 0 && Ov002_GetSlotCounterBelowLimit(arg0, arg1) >= 0)
-        return t > (unsigned short)*(int *)((char *)data_ov002_022cf1a8 + (arg0 & 1) * 0x868 + arg1 * 20);
+extern int Ov002_GetSlotCounterBelowLimit(int player, int slot);
+
+/* Whether Ov002_GetSlotCounterBelowLimit accepts the card in the slot (the link, effect or row it may
+ * need is there) and its counter is below the card's limit. */
+int Ov002_CanIncreaseSlotCounter(int player, int slot) {
+    int limit = Card_GetSlotCounterLimit(Ov002_GetSlotCardId(player, slot));
+
+    if (limit != 0 && Ov002_GetSlotCounterBelowLimit(player, slot) >= 0) {
+        return limit > (u16)*(u32 *)(gOv002_Duel_SlotCounter + PLAYER_OFFSET(player) +
+                                     SLOT_OFFSET(slot));
+    }
     return 0;
 }

@@ -1,6 +1,6 @@
 #include "game/ov002_ai.h"
 
-extern int Ov002_CountMonsters(int);
+extern int Ov002_CountMonsters(int player);
 extern int Ov002_AiFindPreferredTribute(int player, int forSummon);
 
 int Ov002_AiShouldTributeForFixedDamage(Ov002Effect *effect) {

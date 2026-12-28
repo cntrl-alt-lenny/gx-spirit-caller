@@ -1,4 +1,5 @@
-/* Dispatch the chapter again when a handler sets bit two. Restore the previous script step. */
+/* Runs the handler of the current chapter. When it sets dispatchAgain, the handler of the chapter
+ * that is current then runs too. scriptStep keeps its value unless a handler changes it. */
 #include "../game/system_work.h"
 
 extern void Story_HandleChapter1(StoryRequest *event);
@@ -46,19 +47,17 @@ extern void Story_HandleChapter42(StoryRequest *event);
 extern void Story_HandleChapter43(StoryRequest *event);
 extern void Story_HandleChapter44(StoryRequest *event);
 extern void Story_HandleChapter45(StoryRequest *event);
-struct Flags {
-    unsigned int low : 2;
-    unsigned int again : 1;
-};
+
+#define STEP_UNCHANGED 10
 
 void Story_DispatchChapter(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();
     int savedStep = system->scriptStep;
 
-    *(unsigned int *)((char *)system + 0x8e0) |= 4;
-    system->scriptStep = 10;
-    while (((struct Flags *)((char *)system + 0x8e0))->again) {
-        *(unsigned int *)((char *)system + 0x8e0) &= ~4;
+    system->dispatchAgain = 1;
+    system->scriptStep = STEP_UNCHANGED;
+    while (system->dispatchAgain) {
+        system->dispatchAgain = 0;
         switch (system->chapter) {
         case 1:
             Story_HandleChapter1(event);
@@ -197,12 +196,12 @@ void Story_DispatchChapter(StoryRequest *event) {
             break;
         }
     }
-    if (system->scriptStep == 0) {
+    if (system->scriptStep == STORY_READY) {
         if (system->event.chapterScript != 0) {
-            *(unsigned int *)((char *)system + 0x900) |= 0x10000000;
+            system->unk900_28 = 1;
         }
     }
-    if (system->scriptStep == 10) {
+    if (system->scriptStep == STEP_UNCHANGED) {
         system->scriptStep = savedStep;
     }
 }

@@ -4,29 +4,37 @@
 extern unsigned int Card_GetLevel(int id);
 extern int Card_GetLvFamily(int id);
 extern int Card_IsMonster(int id);
-extern int func_ov002_021ca3f0(int arg0, int arg1);
-extern int func_ov002_021b9ba0(Ov002CardWord *p);
+extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
+extern int Ov002_PassesRevivalMarkCheck(Ov002CardWord *card);
 extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
-void Ov002_ListCardsForLevelDown(int player, int arg1, int packedArg) {
-    unsigned int packed = packedArg;
-    int other = (unsigned short)(packed >> 16);
+
+/* `filter` holds a card id in its low half and a grave's owner in its high half. Lists the
+ * monsters of that grave with the same LV family and a lower level. */
+void Ov002_ListCardsForLevelDown(int player, int unusedCard, int filter) {
+    unsigned int packed = filter;
+    int graveOwner = (unsigned short)(packed >> 16);
     int id = (unsigned short)packed;
     int level = (int)Card_GetLevel(id);
-    int type = Card_GetLvFamily(id);
-    unsigned int idx = 0;
-    unsigned int cnt = data_ov002_022cf16c.players[other & 1].graveCount;
-    if (cnt > idx) {
+    int family = Card_GetLvFamily(id);
+    unsigned int i = 0;
+    unsigned int count = gOv002_Duel.players[graveOwner & 1].graveCount;
+
+    if (count > i) {
         int card;
-        Ov002CardWord *row = data_ov002_022cf16c.players[other & 1].grave;
-        Ov002CardWord *own = data_ov002_022cf16c.players[player & 1].grave;
-        Ov002Player *base = &data_ov002_022cf16c.players[other & 1];
+        Ov002CardWord *row = gOv002_Duel.players[graveOwner & 1].grave;
+        /* The last test reads the same place in the player's own grave. */
+        Ov002CardWord *own = gOv002_Duel.players[player & 1].grave;
+        Ov002Player *base = &gOv002_Duel.players[graveOwner & 1];
         do {
             card = row->id;
-            if (Card_IsMonster(card) != 0 && (int)Card_GetLevel(card) < level && type == Card_GetLvFamily(card) && func_ov002_021ca3f0(player, card) != 0 && func_ov002_021b9ba0(own) != 0)
-                Ov002_AddToCardList(other, GRAVE, idx);
-            idx++;
+            if (Card_IsMonster(card) != 0 && (int)Card_GetLevel(card) < level &&
+                    family == Card_GetLvFamily(card) && Ov002_IsSummonTypeAndAttributeAllowed(player, card) != 0 &&
+                    Ov002_PassesRevivalMarkCheck(own) != 0) {
+                Ov002_AddToCardList(graveOwner, GRAVE, i);
+            }
+            i++;
             row++;
             own++;
-        } while (idx < base->graveCount);
+        } while (i < base->graveCount);
     }
 }

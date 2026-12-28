@@ -1,88 +1,85 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_chain.h"
 
-struct Self { u16 id; u16 side:1, rest:15; u16 pad:2, blocked:1, rest4:13; u16 gap[2]; u16 card, value, count; };
-struct node; struct Node;
-struct State { char pad[0x5a8]; int state, count; };
-extern struct State data_ov002_022ce1a8;
+/* Here targets 1 to 3 of the effect hold a card id, a copy and a number of materials. */
 
-extern int data_ov002_022cdba8[];
-extern int data_ov002_022cd664[];
-extern u16 Ov002_GetTargetSlot(struct node *, int);
-extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
-extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
-extern int Ov002_ReturnSlotToDeck(int, int, int);
-extern int func_ov002_021b9ac0(Ov002CardWord *);
+extern Ov002CardWord gOv002_CardListCards[];
+extern int gOv002_PlayerTypes[];
+extern u16 Ov002_GetTargetSlot(Ov002Effect *, int);
+extern int Ov002_IsTargetStillThere(Ov002Effect *effect, int idx, int *out);
+extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
+extern int Ov002_ReturnSlotToDeck(Ov002Effect *effect, int player, int slot);
+extern int Ov002_PassesRevivalMarkCheck(Ov002CardWord *);
 extern int Ov002_GetFusionMaterialCount(int fusionId);
 extern int Ov002_ListCards(int player, int card, int filter);
-extern int Ov002_CheckFusionMaterialArray(int, int, int *);
+extern int Ov002_CheckFusionMaterialArray(int, int, Ov002CardWord *);
 extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 extern int Ov002_FindInGrave(int player, int copy);
-extern int func_ov002_021c3304(int player, int gravePlayer, int graveIndex);
+extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 extern int Ov002_CanSpecialSummon(int a);
-extern int Ov002_CountFreeMonsterZones(int);
+extern int Ov002_CountFreeMonsterZones(int arg0);
 extern int Ov002_AskYesNo(int text);
-extern void func_ov002_021e2a4c(void);
-extern void func_ov002_0227acc8(int player, void *card, int faceUp, int sourceAndFlags);
-extern void func_ov002_021e2b6c(void);
-int Ov002_ResolveDeFusion(struct Self *self) {
+extern void Ov002_BeginEventGroup(void);
+extern void func_ov002_0227acc8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_EndEventGroup(void);
+int Ov002_ResolveDeFusion(Ov002Effect *self) {
  int lo, hi;
- int raw = Ov002_GetTargetSlot((struct node *)self, 0);
+ int raw = Ov002_GetTargetSlot(self, 0);
  lo = (u8)raw;
  hi = (u8)((u16)raw >> 8);
- if (self->blocked) return 0;
- switch (data_ov002_022ce1a8.state) {
+ if (self->effectNegated) return 0;
+ switch (EFFECTS.resolveResult) {
  case 0x80: {
   Ov002Slot *row;
   int required;
-  if (!Ov002_IsTargetStillThere((struct Node *)self,0,0)) return 0;
-  if (!Ov002_EffectStillFitsSlot((int)self,lo,hi)) return 0;
-  row = data_ov002_022cf08c.players[lo & 1].slots;
-  self->card = row[hi].card.id;
-  self->value = row[hi].card.index * 2 + row[hi].card.player;
-  Ov002_ReturnSlotToDeck((int)self,lo,hi);
-  if (!func_ov002_021b9ac0(&row[hi].card)) return 0;
-  required = Ov002_GetFusionMaterialCount(self->card);
-  self->count = Ov002_ListCards(self->side,self->id,self->value);
-  if (self->count < required) return 0;
-  if (!Ov002_CheckFusionMaterialArray(self->card,self->count,data_ov002_022cdba8)) return 0;
+  if (!Ov002_IsTargetStillThere(self,0,0)) return 0;
+  if (!Ov002_EffectStillFitsSlot(self,lo,hi)) return 0;
+  row = gOv002_Duel.players[lo & 1].slots;
+  self->targets[1] = row[hi].card.id;
+  self->targets[2] = row[hi].card.index * 2 + row[hi].card.player;
+  Ov002_ReturnSlotToDeck(self,lo,hi);
+  if (!Ov002_PassesRevivalMarkCheck(&row[hi].card)) return 0;
+  required = Ov002_GetFusionMaterialCount(self->targets[1]);
+  self->targets[3] = Ov002_ListCards(self->player,self->id,self->targets[2]);
+  if (self->targets[3] < required) return 0;
+  if (!Ov002_CheckFusionMaterialArray(self->targets[1],self->targets[3],gOv002_CardListCards)) return 0;
   if (Ov002_CountActiveCards(0x159d)) {
-   if (!Ov002_CountActiveCardsOf(self->side,0x158b,-1)) return 0;
+   if (!Ov002_CountActiveCardsOf(self->player,0x158b,-1)) return 0;
   }
   return 0x7f;
  }
  case 0x7f: {
   int i;
-  int count = self->count;
-  Ov002Slot *p;
+  int count = self->targets[3];
+  Ov002CardWord *p;
   i=0;
   if (count > 0) {
-  p = (Ov002Slot *)data_ov002_022cdba8;
+  p = gOv002_CardListCards;
   do {
-   int graveIndex = Ov002_FindInGrave(self->side,p->card.index*2+p->card.player);
-   if (!func_ov002_021c3304(self->side,self->side,graveIndex)) return 0;
+   int graveIndex = Ov002_FindInGrave(self->player,p->index*2+p->player);
+   if (!Ov002_CanSpecialSummonFromGrave(self->player,self->player,graveIndex)) return 0;
    i++;
-   p=(Ov002Slot *)((char *)p+4);
+   p++;
   } while (i<count);
   }
-  if (!Ov002_CanSpecialSummon(self->side)) return 0;
-  if (Ov002_CountFreeMonsterZones(self->side)<count) return 0;
-  if (data_ov002_022cd664[self->side]==1) data_ov002_022cf08c.dialogResult=1;
+  if (!Ov002_CanSpecialSummon(self->player)) return 0;
+  if (Ov002_CountFreeMonsterZones(self->player)<count) return 0;
+  if (gOv002_PlayerTypes[self->player]==1) gOv002_Duel.dialogResult=1;
   else Ov002_AskYesNo(0x59);
   return 0x7d;
  }
  case 0x7d:
-  if (!data_ov002_022cf08c.dialogResult) return 0;
-  data_ov002_022ce1a8.count=0;
-  func_ov002_021e2a4c();
+  if (!gOv002_Duel.dialogResult) return 0;
+  EFFECTS.targetIndex=0;
+  Ov002_BeginEventGroup();
   return 0x7c;
  case 0x7c: {
-  int count=self->count;
-  func_ov002_0227acc8(self->side,&data_ov002_022cdba8[data_ov002_022ce1a8.count],1,0);
-  data_ov002_022ce1a8.count++;
-  return data_ov002_022ce1a8.count<count ? 0x7c : 0x7b;
+  int count=self->targets[3];
+  func_ov002_0227acc8(self->player,&gOv002_CardListCards[EFFECTS.targetIndex],1,0);
+  EFFECTS.targetIndex++;
+  return EFFECTS.targetIndex<count ? 0x7c : 0x7b;
  }
- case 0x7b: func_ov002_021e2b6c(); return 0;
+ case 0x7b: Ov002_EndEventGroup(); return 0;
  default: return 0;
  }
 }

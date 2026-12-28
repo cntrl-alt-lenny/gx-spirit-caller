@@ -8,7 +8,7 @@ typedef struct {
 } Halvings;
 /* The computer keeps five sets of field stats per player at offset 0x14. */
 #define CACHED_STATS(p, s)                                                   \
-    (*(Ov002CardStats *)((char *)&data_ov002_022cd524 +                      \
+    (*(Ov002CardStats *)((char *)&gOv002_AiState +                      \
                          (p) * MONSTER_SLOTS * (int)sizeof(Ov002CardStats) + \
                          (s) * (int)sizeof(Ov002CardStats) + 0x14))
 
@@ -25,7 +25,7 @@ enum {
 
 extern int Card_IsElementalHero(int id);
 extern int Card_IsDestinyHero(int id);
-extern int func_0202f46c(int card);
+extern int Card_IsInSet1A90(int card);
 extern void Ov002_DestroyMatchingEquips(unsigned player, int slot, int cardId, int destroyNext);
 extern void Ov002_UpdateDuelRecordMax(int id, int value);
 extern int Ov002_CountSlotLinksById(int player, int slot, int sourceId);
@@ -34,16 +34,16 @@ extern int Ov002_CountEffectiveSlotLinksById(int player, int slot, int sourceId)
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 extern int Ov002_SumSlotEffectValues(int player, int slot, int effectId);
-extern int Ov002_CountCounters1A90(int, int);
-extern int Ov002_GetSlotCardIdBeforeAliases(int player, int idx);
-extern int Ov002_IsCardActiveAt(int player, int slot, int id);
+extern int Ov002_CountCounters1A90(int a, int b);
+extern int Ov002_GetSlotCardIdBeforeAliases(int player, int slot);
+extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountActiveCardsExceptSides(int, int, int);
-extern int Ov002_CountMonsters(int);
-extern int Ov002_GetSpellImmunityMask(int self, int idx);
+extern int Ov002_CountActiveCardsExceptSides(int cardId, int player, int immunity);
+extern int Ov002_CountMonsters(int player);
+extern int Ov002_GetSpellImmunityMask(int player, int slot);
 extern int func_ov002_021c2568(void);
-extern int Ov002_CountInHandByType(int, int);
+extern int Ov002_CountInHandByType(int player, int type);
 extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *ctx);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
 extern int Ov002_GetBattleStatModifier(int cardId, int attacking);
@@ -174,7 +174,7 @@ void Ov002_ComputeBattleStats(int apply, int cached) {
                                attackingPlayer, BATTLE.slot, BALLISTA_OF_RAMPART_SMASHING) *
                        1500;
     }
-    if (!BATTLE.direct && func_0202f46c(defender->id)) {
+    if (!BATTLE.direct && Card_IsInSet1A90(defender->id)) {
         int adjustment = Ov002_CountCounters1A90(attackingPlayer, BATTLE.slot);
         adjustment = adjustment * func_ov002_021c2568() * 300;
         attackBonus -= adjustment;
@@ -308,7 +308,7 @@ void Ov002_ComputeBattleStats(int apply, int cached) {
         }
         otherAttackBonus +=
                 Ov002_SumSlotEffectValues(defendingPlayer, BATTLE.otherSlot, COVERING_FIRE);
-        if (func_0202f46c(attacker->id)) {
+        if (Card_IsInSet1A90(attacker->id)) {
             int adjustment = Ov002_CountCounters1A90(defendingPlayer, BATTLE.otherSlot);
             adjustment = adjustment * func_ov002_021c2568() * 300;
             otherAttackBonus -= adjustment;

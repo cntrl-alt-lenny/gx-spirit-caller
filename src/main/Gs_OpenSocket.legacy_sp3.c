@@ -1,4 +1,4 @@
-/* Gs_OpenSocket: 6th twin of the `func_02054cf8` series.
+/* Gs_OpenSocket: 6th twin of the `Gs_SendBuffer` series.
  * sp3 signature.
  */
 

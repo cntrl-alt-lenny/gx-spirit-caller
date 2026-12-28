@@ -1,55 +1,53 @@
-/* Chapter 1. */
-#include "game/system_work.h"
-
-extern int *MapPlace_GetBits(void);
+/* Chapter 1. Its first part opens the place of the first ship. */
+#include "game/system_calls.h"
 
 void Story_HandleChapter1(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();
-    int state;
-    int sub;
-    int *p;
+    int part;
+    int step;
+    u32 *openPlaces;
 
     if (system->unk8d8 == 0) {
         return;
     }
 
-    state = system->part;
-    if (state == 1) {
-        goto state1;
+    part = system->part;
+    if (part == 1) {
+        goto part1;
     }
-    if (state == 2) {
-        goto state2;
+    if (part == 2) {
+        goto part2;
     }
-    if (state == 3) {
-        event->chapterScript = 0x00010300;
-    }
-    return;
-
-state1:
-    sub = system->unk924;
-    if (sub == 1) {
-        goto sub1;
-    }
-    if (sub == 2) {
-        goto sub2;
-    }
-    if (sub == 3) {
-        goto sub3;
+    if (part == 3) {
+        event->chapterScript = CHAPTER_SCRIPT(1, 3, 0);
     }
     return;
 
-sub1:
-    system->unk924 = 3;
-sub3:
-    event->chapterScript = 0x00010100;
+part1:
+    step = system->partStep;
+    if (step == 1) {
+        goto step1;
+    }
+    if (step == 2) {
+        goto step2;
+    }
+    if (step == 3) {
+        goto step3;
+    }
     return;
 
-sub2:
-    event->chapterScript = 0x00010101;
-    p = MapPlace_GetBits();
-    *p |= 0x2000;
+step1:
+    system->partStep = 3;
+step3:
+    event->chapterScript = CHAPTER_SCRIPT(1, 1, 0);
     return;
 
-state2:
-    event->chapterScript = 0x00010200;
+step2:
+    event->chapterScript = CHAPTER_SCRIPT(1, 1, 1);
+    openPlaces = MapPlace_GetBits();
+    *openPlaces |= PLACE_BIT_FIRST_SHIP;
+    return;
+
+part2:
+    event->chapterScript = CHAPTER_SCRIPT(1, 2, 0);
 }

@@ -4,7 +4,7 @@ typedef struct {
     unsigned char ids[38];
 } IdList;
 
-extern const IdList data_020b5a66;
+extern const IdList gPlayerTitleRequiredPeople;
 extern int PlayerTitle_IsUnlocked(int title);
 extern void PlayerTitle_Unlock(int title);
 extern int Duelist_GetForPerson(int person);
@@ -15,7 +15,7 @@ void PlayerTitle_CheckDuelists(int id) {
     unsigned int i;
 
     GetSystemWork();
-    people = data_020b5a66;
+    people = gPlayerTitleRequiredPeople;
     if (PlayerTitle_IsUnlocked(0x18) != 0) {
         return;
     }

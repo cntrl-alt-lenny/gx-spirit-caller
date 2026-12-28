@@ -1,31 +1,29 @@
-typedef struct {
-    char _pad_00[0x2c];
-    int pos;
-} strm_t;
+#include <nitro/fs.h>
+#include "game/file_system.h"
 
 extern int OS_IsThreadAvailable(void);
-extern unsigned int func_020931e8(void);
+extern unsigned int Os_IsTickInitialised(void);
 extern unsigned int OS_IsAlarmAvailable(void);
-extern int func_02038984(int *pos, void *buf, int len, int wait);
+extern int File_ReadInTimedChunks(int *pos, void *buf, int len, int wait);
 
-int File_Read(strm_t *file, void *dst, int length) {
+int File_Read(FsFile *file, void *dst, int length) {
     int pos;
     int wrap;
     int n;
     int flag = 1;
 
-    if (!OS_IsThreadAvailable() || !func_020931e8() || !OS_IsAlarmAvailable()) {
+    if (!OS_IsThreadAvailable() || !Os_IsTickInitialised() || !OS_IsAlarmAvailable()) {
         flag = 0;
     }
 
-    pos = file->pos;
+    pos = file->open.file.position;
     wrap = pos & 0x1ff;
     if (wrap != 0) {
         wrap = 0x200 - wrap;
         if (length <= wrap) {
-            return func_02038984(&pos, dst, length, flag);
+            return File_ReadInTimedChunks(&pos, dst, length, flag);
         }
-        n = func_02038984(&pos, dst, wrap, flag);
+        n = File_ReadInTimedChunks(&pos, dst, wrap, flag);
         if (wrap != n) {
             return wrap;
         }
@@ -33,5 +31,5 @@ int File_Read(strm_t *file, void *dst, int length) {
         dst = (char *)dst + wrap;
         length = length - wrap;
     }
-    return wrap + func_02038984(&pos, dst, length, flag);
+    return wrap + File_ReadInTimedChunks(&pos, dst, length, flag);
 }

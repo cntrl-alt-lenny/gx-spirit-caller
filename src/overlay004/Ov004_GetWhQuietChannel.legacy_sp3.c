@@ -4,7 +4,7 @@ extern char gOv004_WhChannelText[];
 
 u16 Ov004_GetWhQuietChannel(void) {
     if (gOv004_WhWork->phase != 7) {
-        func_02093bfc();
+        OS_HaltForever();
     }
     Ov004_SetWhState(1);
     gOv004_WhWork->chosenChannel = Ov004_PickWhChannel(gOv004_WhWork->bestChannelMask);

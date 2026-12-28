@@ -1,7 +1,9 @@
-int Script_ReleaseLightSet(int *value) {
-    if (*value == 0) {
+#include "game/script_objects.h"
+
+int Script_ReleaseLightSet(ScriptLightSet *lights) {
+    if (lights->state.pc == 0) {
         return 0;
     }
-    *value = 0;
+    lights->state.pc = 0;
     return 1;
 }

@@ -72,8 +72,8 @@
         .extern data_020f8f10
         .extern data_020f8f40
 
-        .global data_020f8b80
-data_020f8b80:
+        .global gListPageScript
+gListPageScript:
         .byte 0x00, 0x00, 0x00, 0xf1
         .word data_020f8ee8
         .byte 0x04, 0x00, 0x00, 0x00

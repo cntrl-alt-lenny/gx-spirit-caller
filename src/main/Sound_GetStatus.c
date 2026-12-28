@@ -1,35 +1,28 @@
-typedef struct {
-    char           _pad[0x68];
-    unsigned short flags;
-    char           _6a[0x6];
-    unsigned char  mode;
-} ent_02037be4_t;
-
-extern ent_02037be4_t *Sound_FindEntry(int id);
+#include "game/sound_state.h"
 
 int Sound_GetStatus(int id) {
-    ent_02037be4_t *entry = Sound_FindEntry(id);
-    unsigned short flags;
+    SoundEntry *entry = Sound_FindEntry(id);
+    unsigned short state;
     int result;
 
     if (entry == 0) {
         return 0;
     }
-    flags = entry->flags;
-    if ((flags & 0x1) && !(flags & 0x400)) {
-        return entry->mode == 3 ? 0x40 : 0x20;
+    state = entry->state;
+    if ((state & SOUND_PAUSED) && !(state & SOUND_STOPPING)) {
+        return entry->pauseState == 3 ? 0x40 : 0x20;
     }
-    if (flags & 0x2000) {
+    if (state & SOUND_WAITING) {
         return 4;
     }
-    if (flags & 0x4000) {
+    if (state & SOUND_STARTING) {
         return 8;
     }
-    if (flags & 0x800) {
+    if (state & 0x800) {
         return 1;
     }
     result = 3;
-    if (flags & 0x400) {
+    if (state & SOUND_STOPPING) {
         result |= 0x10;
     }
     return result;

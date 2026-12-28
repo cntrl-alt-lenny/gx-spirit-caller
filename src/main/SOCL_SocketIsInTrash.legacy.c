@@ -1,6 +1,6 @@
 extern int SOCLi_SocketGetNextPtr(int self, int target);
-extern char data_0219ed4c[];
+extern char gSoclTrashSockets[];
 
 int SOCL_SocketIsInTrash(int socket) {
-    return SOCLi_SocketGetNextPtr((int)data_0219ed4c, socket) != 0;
+    return SOCLi_SocketGetNextPtr((int)gSoclTrashSockets, socket) != 0;
 }

@@ -1,5 +1,5 @@
-extern int SOCLi_ConsumeCPSBuffer(int v);
+#include <game/sockets.h>
 
-int SOCLi_ConsumeCallBack(int *p) {
-    return SOCLi_ConsumeCPSBuffer(*(int *)((char *)p + 0x4));
+int SOCLi_ConsumeCallBack(CommandPacket *packet) {
+    return SOCLi_ConsumeCPSBuffer(packet->socket);
 }

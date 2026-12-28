@@ -3,7 +3,7 @@
 #include <nitro/pxi.h>
 
 extern char *WmGetCommandBuffer4Arm7(void);
-extern int data_021a8c50;
+extern int gWmCommandBufferQueue;
 
 int WMi_SendCommand(int command, unsigned short count, ...) {
     int *p;
@@ -22,6 +22,6 @@ int WMi_SendCommand(int command, unsigned short count, ...) {
     }
     DC_StoreRange(rec, 0x100);
     r = PXI_SendWordByFifo(0xa, (int)rec, 0);
-    OS_SendMessage(&data_021a8c50, rec, 1);
+    OS_SendMessage(&gWmCommandBufferQueue, rec, 1);
     return (r < 0) ? 8 : 2;
 }

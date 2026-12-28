@@ -11,7 +11,7 @@ void Ov000_LoadScriptTexts(int language) {
     char textsPath[32];
 
     Ov000_FreeScriptTexts();
-    name = data_020be77c[language];
+    name = gLanguageSuffixes[language];
     OS_SPrintf(offsetsPath, gOv000_TextOffsetsFormat, name);
     gOv000_ScriptTexts.offsets = File_Load(offsetsPath, 4, 0);
     if (File_Exists(gOv000_PackedTextsFormat)) {

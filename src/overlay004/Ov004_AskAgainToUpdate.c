@@ -13,7 +13,7 @@ int Ov004_AskAgainToUpdate(WifiTask *task) {
         return flag;
     }
     if (CHOICE_NO - gOv004_Dialog.choice) {
-        func_02033278(func_0203268c());
+        Wifi_ResetUserRecord(Wifi_GetSession());
         SetState(task, WIFI_CONNECT_FIRST_TIME);
         return 0;
     }

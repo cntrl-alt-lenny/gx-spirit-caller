@@ -1,37 +1,41 @@
-typedef struct Obj Obj;
-typedef void (*Callback)(Obj *, Obj *, int, int, int, int, int);
-struct Obj { int f0; char pad4[8]; int f0c, f10, f14, f18, f1c, f20, f24; Callback f28, f2c; };
-typedef struct { unsigned char len, family; unsigned short port; unsigned int addr; } SockAddr;
-extern int Gs_GetSocketError(int unused0);
-extern int Gs_SendDatagram(int sock, void *buf, int len, int flags, SockAddr *to, int tolen);
-extern int func_02054f5c(int a0);
-extern int func_020615fc(Obj *self, Obj *other, int a, int b, int c, void *d, int e, int mode);
-extern int func_02063114(Obj *o, int a, short b);
-extern void func_02064450(void *a0);
-extern int *func_02064c9c(void *p, int a, short b);
-extern void func_02064d3c(char **str, int *len);
-int Gt2_SendDatagram(Obj *self, int addr, short port, char *buf, int len) {
+#include "../game/datagrams.h"
 
-    int err;
-    func_02064d3c(&buf, &len);
-    if (func_02054f5c(self->f0) == 0) return 1;
-    { SockAddr sa = {0};
-    sa.family = 2;
-    sa.port = ((port >> 8) & 0xff) | ((port << 8) & 0xff00);
-    sa.addr = addr;
-    if (Gs_SendDatagram(self->f0, buf, len, 0, &sa, 8) == -1) {
-        err = Gs_GetSocketError(self->f0);
-        if (err == -15) {
-            if (func_02063114(self, addr, port) == 0) return 0;
-        } else if (err == -42 || err == -6) {
-            return 1;
-        } else if (err != -35) {
-            func_02064450(self);
-            return 0;
-        }
-    } else if (self->f28 != 0) {
-        if (func_020615fc(self, (Obj *)func_02064c9c(self, addr, port), addr, port, 0, buf, len, 1) == 0) return 0;
+extern int Gs_GetSocketError(int unused0);
+extern int Gs_IsSocketWritable(int a0);
+
+/* Sends one datagram. Returns 1 also when it was not sent but the socket is still in use. */
+int Gt2_SendDatagram(Gt2Socket *socket, int address, unsigned short port, char *data, int size) {
+    int error;
+
+    Gt2_NormalisePayload(&data, &size);
+    if (Gs_IsSocketWritable(socket->handle) == 0) {
+        return 1;
     }
-    return 1;
+    {
+        SocketAddress to = {0};
+
+        to.family = ADDRESS_FAMILY_IPV4;
+        to.port = SWAP_BYTES_16(port);
+        to.address = address;
+        if (Gs_SendDatagram(socket->handle, data, size, 0, &to, sizeof(to)) == -1) {
+            error = Gs_GetSocketError(socket->handle);
+            if (error == -15) {
+                if (Gt2_HandleSocketErrorMinus15(socket, address, port) == 0) {
+                    return 0;
+                }
+            } else if (error == -42 || error == -6) {
+                return 1;
+            } else if (error != -35) {
+                Gt2_HandleSocketFailure(socket);
+                return 0;
+            }
+        } else if (socket->sentDatagram != 0) {
+            if (Gt2_NotifyPacket(socket, Gt2_FindConnection(socket, address, port), address, port,
+                                 0, data, size, 1)
+                == 0) {
+                return 0;
+            }
+        }
+        return 1;
     }
 }

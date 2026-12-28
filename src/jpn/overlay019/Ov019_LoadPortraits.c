@@ -33,7 +33,7 @@ void Ov019_LoadPortraits(DuelistInfo *info) {
         info->portrait.files[1] = 0;
         info->portrait.files[0] = 0;
     }
-    func_0201e78c();
+    Sprite_DoNothing();
     SpriteSet_Load(&info->portrait.animationBank, &info->portrait.cellBank, info->portrait.sprites,
         PORTRAIT_PICTURE_OFFSET, 1, ENGINE_MAIN, &files, 1, -1, info->portrait.files);
     gOv019_PortraitPalettes[0] = SpriteFile_LoadPalette(&colours, files.nclr);
@@ -59,7 +59,7 @@ void Ov019_LoadPortraits(DuelistInfo *info) {
         info->spirit.files[1] = 0;
         info->spirit.files[0] = 0;
     }
-    func_0201e78c();
+    Sprite_DoNothing();
     SpriteSet_Load(&info->spirit.animationBank, &info->spirit.cellBank, info->spirit.sprites, 0, 0,
         ENGINE_MAIN, &files, 1, -1, info->spirit.files);
     gOv019_PortraitPalettes[1] = SpriteFile_LoadPalette(&colours, files.nclr);

@@ -6,54 +6,60 @@
 
 typedef unsigned int u32;
 typedef unsigned short u16;
+/* BackgroundLoad of game/scene2d.h with plain words for the bitfields, which the bytes need. */
 typedef struct {
-    void *task;
-    int unk4, unk8, offset;
-    short paletteOffset, unk12;
-    u16 flags, unk16;
-    u32 bankFlags;
-    u32 a:8, b:8;
+    void *file;
+    char *spriteData;
+    int map, tileOffset;
+    short paletteOffset;
+    u16 spriteCount;
+    u16 flags, unk16;               /* flags bits 0 to 3: layer */
+    u32 placement;
+    u32 width:8, height:8;
     char pad[8];
-} Obj;
+} Request;
 struct Mtx22 { int _[4]; };
-extern int GraphicsLoad_Init(Obj *load);
-extern int GraphicsLoad_Run(Obj *load);
+extern int GraphicsLoad_Init(Request *load);
+extern int GraphicsLoad_Run(Request *load);
 extern void *File_Load(void *path, int alignment, int group);
 extern void Task_Invoke(void *block);
-extern void func_0208b008(int matrix, int, int);
-extern int func_0208ce5c(void);
-extern int func_0208ce70(void);
+extern void MTX_SetScale22_(int *matrix, int a, int b);
+extern int Vram_ResetObjBanks(void);
+extern int Vram_ResetBgBanks(void);
 extern void G2x_SetBGyAffine_(u32, const struct Mtx22 *, int, int, int, int);
 extern void Ov002_StartDuelBannerMode(int *banner, unsigned int mode, int index);
-extern signed char data_ov002_022cbd80[], data_ov002_022cbd98[], data_ov002_022cbdb0[],
-        data_ov002_022cbdc8[];
-extern char data_ov002_022d0ed4[], data_ov002_022d0ee4[];
-extern struct { char pad[0xb88]; int mode; int fB8c; int index; } gSharedState;
+extern signed char gOv002_RoundBannerMode2Bg2Path[], gOv002_RoundBannerMode2Bg3Path[], gOv002_MatchRoundBannerPath[],
+        gOv002_RoundNumberBannerFormat[];
+extern char gOv002_MainBg2Transform[], gOv002_MainBg3Transform[];
+/* The members of gSharedState that are read here. */
+extern struct { char pad[0xb88]; int duelType; int puzzle; u32 gameNumber; } gSharedState;
 typedef enum { MODE_FALSE, MODE_TRUE } ModeBool;
 
-static inline int IsSpecialMode(int mode) {
-    return mode == 1 || mode == 2;
+static inline int IsMatchDuel(int duelType) {
+    return duelType == 1 || duelType == 2;
 }
 
+/* Shows the banner before a duel of a match, with its number unless duelType is 2. Other duels
+ * start the opening banner instead. */
 void Ov002_StartRoundBanner(Ov002Banner *banner) {
     signed char path[32];
-    Obj load;
+    Request load;
 
-    struct Mtx22 m;
+    struct Mtx22 matrix;
     void *bg2File, *bg3File;
-    if (gSharedState.mode == 2) {
-        bg2File = File_Load(data_ov002_022cbd80, 4, 0);
-        bg3File = File_Load(data_ov002_022cbd98, 4, 0);
-    } else if ((ModeBool)IsSpecialMode(gSharedState.mode)) {
-        bg2File = File_Load(data_ov002_022cbdb0, 4, 0);
-        OS_SPrintf(path, data_ov002_022cbdc8, gSharedState.index + 1);
+    if (gSharedState.duelType == 2) {
+        bg2File = File_Load(gOv002_RoundBannerMode2Bg2Path, 4, 0);
+        bg3File = File_Load(gOv002_RoundBannerMode2Bg3Path, 4, 0);
+    } else if ((ModeBool)IsMatchDuel(gSharedState.duelType)) {
+        bg2File = File_Load(gOv002_MatchRoundBannerPath, 4, 0);
+        OS_SPrintf(path, gOv002_RoundNumberBannerFormat, gSharedState.gameNumber + 1);
         bg3File = File_Load(path, 4, 0);
     } else {
         Ov002_StartDuelBannerMode(&banner->mode, BANNER_OPENING, 0);
         return;
     }
-    func_0208ce70();
-    func_0208ce5c();
+    Vram_ResetBgBanks();
+    Vram_ResetObjBanks();
     GX_SetBankForBG(0x60);
     GX_SetGraphicsMode(1, 5, 1);
     *(volatile u16 *)0x0400000c = (*(volatile u16 *)0x0400000c & ~3) | 1;
@@ -63,17 +69,17 @@ void Ov002_StartRoundBanner(Ov002Banner *banner) {
     *(volatile u16 *)0x0400000e = (*(volatile u16 *)0x0400000e & 0x43) | 0x4f04;
     MIi_CpuClearFast(0, G2_GetBG3ScrPtr(), 0x800);
     GraphicsLoad_Init(&load);
-    load.task = bg2File;
+    load.file = bg2File;
     load.flags = (load.flags & ~0xf) | 2;
-    load.unk8 = 0;
-    load.offset = 0;
+    load.map = 0;
+    load.tileOffset = 0;
     load.paletteOffset = 0;
     GraphicsLoad_Run(&load);
     GraphicsLoad_Init(&load);
-    load.task = bg3File;
+    load.file = bg3File;
     load.flags = (load.flags & ~0xf) | 3;
-    load.unk8 = 0;
-    load.offset = 0;
+    load.map = 0;
+    load.tileOffset = 0;
     load.paletteOffset = -1;
     GraphicsLoad_Run(&load);
     Task_Invoke(bg2File);
@@ -83,7 +89,7 @@ void Ov002_StartRoundBanner(Ov002Banner *banner) {
         u32 display = *(volatile u32 *)0x04000000 & ~0x1f00;
         *(volatile u32 *)0x04000000 = display;
     }
-    func_0208b008((int)&m, 0x800, 0x800);
-    G2x_SetBGyAffine_((u32)data_ov002_022d0ed4, &m, 128, 20, 0, -56);
-    G2x_SetBGyAffine_((u32)data_ov002_022d0ee4, &m, 128, 20, 0, -96);
+    MTX_SetScale22_((int *)&matrix, 0x800, 0x800);
+    G2x_SetBGyAffine_((u32)gOv002_MainBg2Transform, &matrix, 128, 20, 0, -56);
+    G2x_SetBGyAffine_((u32)gOv002_MainBg3Transform, &matrix, 128, 20, 0, -96);
 }

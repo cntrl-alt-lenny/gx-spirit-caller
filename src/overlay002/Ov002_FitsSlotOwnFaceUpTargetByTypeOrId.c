@@ -2,10 +2,10 @@
 
 extern int gOv002_Battle[];
 extern int Ov002_GetSlotLevel(int player, int slot);
-extern int Ov002_GetSlotAttack(int, int);
-extern int Ov002_IsFieldSpell(int);
-extern int Ov002_SlotMatchesCardId(int, int, int);
-extern int Ov002_IsNormalMonsterInSlot(int, int);
+extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_IsFieldSpell(int arg0);
+extern int Ov002_SlotMatchesCardId(int a, int b, int c);
+extern int Ov002_IsNormalMonsterInSlot(int player, int slot);
 
 int Ov002_FitsSlotOwnFaceUpTargetByTypeOrId(Ov002Effect *effect, int player, int slot) {
     int id = SLOT(player, slot).card.id;
@@ -22,7 +22,7 @@ int Ov002_FitsSlotOwnFaceUpTargetByTypeOrId(Ov002Effect *effect, int player, int
     if (id == 0) {
         return 0;
     }
-    if (func_ov002_021c1ef0(effect, player, slot) == 0) {
+    if (Ov002_CanTargetSlot(effect, player, slot) == 0) {
         return 0;
     }
     switch (effect->id) {

@@ -1,4 +1,5 @@
 #include <nitro/fs.h>
+#include "../game/file_system.h"
 
 typedef struct {
     void *f_0;
@@ -7,16 +8,15 @@ typedef struct {
     int f_8;
 } list_ctl_t;
 
-extern list_ctl_t data_021a822c;
-extern int FSi_FindPath(void *ctx, const char *name, int a2, void *out);
+extern list_ctl_t gFsCurrentDir;
 
 int FS_ChangeDir(const char *name) {
     list_ctl_t out;
     char ctx[0x4c];
     FS_InitFile(ctx);
-    if (FSi_FindPath(ctx, name, 0, &out) == 0) {
+    if (FSi_FindPath((FsFile *)ctx, (const unsigned char *)name, 0, (FsDirPosition *)&out) == 0) {
         return 0;
     }
-    data_021a822c = out;
+    gFsCurrentDir = out;
     return 1;
 }

@@ -967,10 +967,10 @@ class TestReportJsonRoundtrip(unittest.TestCase):
         # spelling is exactly what v1's regex already handled correctly —
         # only a bare-typedef declaration exercises the actual bug.
         repo_root = Path(__file__).resolve().parent.parent
-        charparam_src = (repo_root / "src" / "main" / "data_020b5b80.c").read_text(encoding="utf-8")
-        presentcard_src = (repo_root / "src" / "main" / "data_020b5e20.c").read_text(encoding="utf-8")
-        self.assertIn("const CharParam data_020b5b80[96]", charparam_src)
-        self.assertIn("const PresentCardEntry data_020b5e20[71]", presentcard_src)
+        charparam_src = (repo_root / "src" / "main" / "gDuelistParams.c").read_text(encoding="utf-8")
+        presentcard_src = (repo_root / "src" / "main" / "gDuelistGiftCards.c").read_text(encoding="utf-8")
+        self.assertIn("const CharParam gDuelistParams[96]", charparam_src)
+        self.assertIn("const PresentCardEntry gDuelistGiftCards[71]", presentcard_src)
 
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -979,10 +979,10 @@ class TestReportJsonRoundtrip(unittest.TestCase):
             (config / "delinks.txt").write_text(
                 "    .rodata start:0x0 end:0x1354 kind:data\n"
                 "\n"
-                "src/main/data_020b5b80.c:\n"
+                "src/main/gDuelistParams.c:\n"
                 "    .rodata start:0x0 end:0x2a0\n"
                 "\n"
-                "src/main/data_020b5e20.c:\n"
+                "src/main/gDuelistGiftCards.c:\n"
                 "    .rodata start:0x2a0 end:0x1344\n"
                 "\n"
                 "src/main/data_0deadbeef.c:\n"
@@ -990,8 +990,8 @@ class TestReportJsonRoundtrip(unittest.TestCase):
             )
             source_dir = root / "src" / "main"
             source_dir.mkdir(parents=True)
-            (source_dir / "data_020b5b80.c").write_text(charparam_src, encoding="utf-8")
-            (source_dir / "data_020b5e20.c").write_text(presentcard_src, encoding="utf-8")
+            (source_dir / "gDuelistParams.c").write_text(charparam_src, encoding="utf-8")
+            (source_dir / "gDuelistGiftCards.c").write_text(presentcard_src, encoding="utf-8")
             (source_dir / "data_0deadbeef.c").write_text(
                 "const unsigned char data_0deadbeef[16] = {0};\n"
             )

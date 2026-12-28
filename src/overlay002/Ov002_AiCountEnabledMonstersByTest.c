@@ -1,19 +1,20 @@
 #include "game/ov002_ai.h"
-
-enum { FACE_OFFSET = 0x38, FLAGS_OFFSET = 0x40 };
+#include "game/ov002_effects.h"
 
 extern int Ov002_GetSlotCardId(int player, int slot);
 
-int Ov002_AiCountEnabledMonstersByTest(int player, int(*test)(int)) {
-    int i;
+/* Count the player's face-up monsters with working effects whose card ID passes the test. */
+int Ov002_AiCountEnabledMonstersByTest(int player, int (*test)(int)) {
+    int slot;
     int count;
-    char *row = (char *)&DUEL + (player & 1) * sizeof(Ov002Player);
+    char *cursor = ROW_BYTES(player);
 
-    for (i = count = 0; i < MONSTER_SLOTS; i++, row += sizeof(Ov002Slot)) {
-        u32 flags = *(u32 *)(row + FLAGS_OFFSET);
-        u16 faceUp = *(u16 *)(row + FACE_OFFSET);
-        if (faceUp & ~((flags >> 6) & 1) & ~(((flags >> 1) | (flags >> 2)) & 1)) {
-            if (test(Ov002_GetSlotCardId(player, i)) != 0) {
+    for (slot = count = 0; slot < MONSTER_SLOTS; slot++, cursor += sizeof(Ov002Slot)) {
+        u32 flags = CURSOR_SLOT(cursor).flags;
+        u16 faceUp = CURSOR_SLOT(cursor).faceUp;
+
+        if (EFFECT_ACTIVE(faceUp, flags)) {
+            if (test(Ov002_GetSlotCardId(player, slot)) != 0) {
                 count++;
             }
         }

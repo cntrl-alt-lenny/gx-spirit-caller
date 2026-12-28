@@ -17,7 +17,7 @@ int Ov004_SendPlayerData(int command) {
     char name[20];
 
     if (gOv004_Scene.isOldGame) {
-        strncpy(name, data_02105989, OLD_GAME_LETTERS);
+        strncpy(name, gSave_Name, OLD_GAME_LETTERS);
         oldPacket.command = command;
         oldPacket.level = data_0210594c->level;
         oldPacket.nameLanguage = gSave.nameLanguage;
@@ -25,13 +25,13 @@ int Ov004_SendPlayerData(int command) {
         Wireless_Send(CHANNEL_LIST, &oldPacket, sizeof(oldPacket));
     } else {
         packet.command = command;
-        DWC_CreateExchangeToken(&data_02105b70, &player.key);
+        DWC_CreateExchangeToken(&gSave_DwcUserData, &player.key);
         player.level = data_0210594c->level;
         player.wifiLevel = data_0210594c->wifiLevel;
         player.nameLanguage = gSave.nameLanguage;
-        strcpy(player.name, data_02105989);
+        strcpy(player.name, gSave_Name);
         player.deckNameLanguage = gSave.deckNameLanguage;
-        strcpy(player.deckName, data_02105a4d);
+        strcpy(player.deckName, gSave_DeckName);
         player.looks = gSave.looks;
         player.wins = player.losses = player.draws = 0;
         player.isUsed = 1;

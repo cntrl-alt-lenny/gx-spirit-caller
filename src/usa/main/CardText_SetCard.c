@@ -18,7 +18,7 @@ void CardText_SetCard(int id) {
             MIi_CpuClearFast(0, Layer_GetMap(gCardText.background), 0xc0);
         }
         gCardText.id = id;
-        func_0202d184(0);
+        CardText_DrawPageIndicator(0);
         return;
     }
     if (gCardText.id == id && gCardText.redraw == 0) {

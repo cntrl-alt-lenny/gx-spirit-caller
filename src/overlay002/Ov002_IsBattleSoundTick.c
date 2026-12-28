@@ -3,7 +3,7 @@
 int Ov002_IsBattleSoundTick(Ov002Animation *effects, int side, int frame) {
     short *ticks = 0;
     int i = 0;
-    Ov002AttackAnimation *row = data_ov002_022cce28;
+    Ov002AttackAnimation *row = gOv002_AttackAnimations;
     int effectId = effects->effect[side];
 
     do {

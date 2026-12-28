@@ -3,7 +3,7 @@
 /* Writes a letter over the one under the cursor; a key of PAGE_KANA opens the page of its kanji
  * instead. The last letter of the longest text moves the cursor to OK. The result is not used. */
 int Ov005_PressKey(Keyboard *keyboard, int key) {
-    int value;
+    int wideLetter;
     const char *letters;
     int maxLetters;
     int isName;
@@ -13,13 +13,13 @@ int Ov005_PressKey(Keyboard *keyboard, int key) {
     if (gSave.language == LANGUAGE_JAPANESE) {
         letters = Ov005_GetPageLetters(keyboard, keyboard->page);
         if (letters[key * 2] != 0) {
-            value = (u16)LETTER_AT(letters + key * 2);
+            wideLetter = (u16)LETTER_AT(letters + key * 2);
         } else if (keyboard->page == PAGE_KANJI) {
-            value = 0;
+            wideLetter = 0;
         } else {
-            value = (u16)LETTER_AT(gOv005_LetterSpace);
+            wideLetter = (u16)LETTER_AT(gOv005_LetterSpace);
         }
-        if (keyboard->page == PAGE_KANA && value != LETTER_AT(gOv005_LetterSpace)
+        if (keyboard->page == PAGE_KANA && wideLetter != LETTER_AT(gOv005_LetterSpace)
             && key < KANA_KEYS) {
             Ov005_MakeKanjiPage(keyboard,
                 keyboard->column * 5 + (keyboard->scroll + keyboard->row));
@@ -32,9 +32,9 @@ int Ov005_PressKey(Keyboard *keyboard, int key) {
             Ov005_SetUpKeyScrollBar(keyboard);
             PLAY_SOUND(SOUND_TAB);
         } else {
-            if (value != 0) {
-                keyboard->text[keyboard->cursor * 2] = value >> 8;
-                keyboard->text[keyboard->cursor * 2 + 1] = value;
+            if (wideLetter != 0) {
+                keyboard->text[keyboard->cursor * 2] = wideLetter >> 8;
+                keyboard->text[keyboard->cursor * 2 + 1] = wideLetter;
                 Ov005_DrawKeyboardText(keyboard);
                 PLAY_SOUND(SOUND_DECIDE);
                 isName = 0;
@@ -56,7 +56,7 @@ int Ov005_PressKey(Keyboard *keyboard, int key) {
                 keyboard->row = keyboard->kanaKey % 5;
                 keyboard->kanaKey = 0;
                 Ov005_SetUpKeyScrollBar(keyboard);
-                if (value == 0) {
+                if (wideLetter == 0) {
                     PLAY_SOUND(SOUND_TAB);
                 }
             }

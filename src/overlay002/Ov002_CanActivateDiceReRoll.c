@@ -17,8 +17,7 @@ struct F02206fb4_Self {
     unsigned short f0;
     struct F02206fb4_F2 f2;
 };
-extern int Ov002_SlotHasEffectKind(unsigned int player, unsigned int slot, unsigned int effectId,
-        unsigned int kind);
+extern int Ov002_SlotHasEffectKind(int player, int slot, int effectId, int kind);
 
 int Ov002_CanActivateDiceReRoll(struct F02206fb4_Self *self) {
     return Ov002_SlotHasEffectKind(self->f2.bit0, PLAYER_EFFECTS, self->f0, 2) == 0;

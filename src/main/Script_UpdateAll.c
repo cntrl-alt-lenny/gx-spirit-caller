@@ -5,12 +5,15 @@ extern int ScriptObject_RunCommand(ScriptObjectState *object);
 extern int ScriptObject_Compare(ScriptObjectState *object, u32 flags, int index, int right);
 
 /* Per-frame updates for object types 1 to 6. */
-extern int Script_UpdateCamera(void *object);
+struct ScriptCamera;
+extern int Script_UpdateCamera(struct ScriptCamera *camera);
 extern int Script_UpdateLights(void *object);
-extern int Script_UpdateModel(void *object);
+struct ScriptModel;
+extern int Script_UpdateModel(struct ScriptModel *model);
 extern int Script_UpdateBackground(void *object);
 extern int Script_UpdateSprite(void *object);
-extern int Script_UpdateEffect(void *object);
+struct ScriptEffect;
+extern int Script_UpdateEffect(struct ScriptEffect *effect);
 
 int Script_UpdateAll(ScriptPlayer *player) {
     ScriptObjectState *object;

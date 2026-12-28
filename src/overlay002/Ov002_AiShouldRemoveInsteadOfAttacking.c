@@ -1,7 +1,7 @@
 #include "game/ov002_ai.h"
 
 extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
-extern int Ov002_AiCountPriorityMonsterTargets(Ov002Effect *effect, int player, int);
+extern int Ov002_AiCountPriorityMonsterTargets(Ov002Effect *effect, int player, int unused2);
 extern int Ov002_CanStillEnterBattlePhase(int player);
 extern int Ov002_AiCompareBoards(int player);
 extern int Ov002_AiChooseAttacker(int player, int mandatory);

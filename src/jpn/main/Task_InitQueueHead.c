@@ -1,4 +1,4 @@
-/* The queues of nodes that run every frame. Their state is one variable (func_02031864 clears all
+/* The queues of nodes that run every frame. Their state is one variable (Task_InitQueues clears all
  * 0x4f4 bytes of it) and is defined here, because the original loads its address twice there.
  * mwccarm 2.0 does that only in the file that defines the variable. */
 
@@ -38,12 +38,12 @@ typedef struct {
     Node idle;
 } State;
 
-State data_0219acd8 = {0};
+State gTaskSystem = {0};
 
-extern const unsigned char data_020fe37c[QUEUES];
-extern void func_02034704(void *self, unsigned int size);
-extern void func_02093b08(void);
-void func_02031a1c(Node *h, int id, int a, int b);
+extern const unsigned char gTaskQueueMasks[QUEUES];
+extern void Task_ClearMemory(void *self, int size);
+extern void OS_HaltForever(void);
+void Task_NotifyChildren(Node *h, int id, int a, int b);
 void Task_EndNode(Node *node);
 
 /* An empty list. */
@@ -53,38 +53,38 @@ void Task_InitQueueHead(Node *p) {
     p->flags = 0xff000000;
 }
 
-void func_02031864(void) {
+void Task_InitQueues(void) {
     int i;
-    Queue *q = data_0219acd8.queues;
+    Queue *q = gTaskSystem.queues;
     const unsigned char *mask;
-    func_02034704(&data_0219acd8, sizeof(State));
-    mask = data_020fe37c;
+    Task_ClearMemory(&gTaskSystem, sizeof(State));
+    mask = gTaskQueueMasks;
     for (i = 0; i < QUEUES; i++) {
         Task_InitQueueHead(&q->head);
         Task_InitQueueHead(&q->pending);
         q->mask = *mask++;
         q++;
     }
-    Task_InitQueueHead(&data_0219acd8.idle);
-    data_0219acd8.counter = 1;
+    Task_InitQueueHead(&gTaskSystem.idle);
+    gTaskSystem.counter = 1;
 }
 
-void func_020318d8(void *(*fn)(int arg)) {
-    data_0219acd8.fnptr_c = fn;
+void Task_SetAllocator(void *(*fn)(int arg)) {
+    gTaskSystem.fnptr_c = fn;
 }
 
-void func_020318e8(void (*fn)(Node *)) {
-    data_0219acd8.default_remove = fn;
+void Task_SetRemovalCallback(void (*fn)(void *node)) {
+    gTaskSystem.default_remove = (void (*)(Node *))fn;
 }
 
-unsigned long long func_020318f8(unsigned int x) {
+unsigned long long Task_MakeNodeId(unsigned int x) {
     unsigned long long r;
 
     if (((unsigned long long)x & 0xffffffff00000000ull) != 0) {
-        func_02093b08();
+        OS_HaltForever();
     }
-    r = ((unsigned long long)data_0219acd8.counter << 28) | (x >> 4);
-    data_0219acd8.counter++;
+    r = ((unsigned long long)gTaskSystem.counter << 28) | (x >> 4);
+    gTaskSystem.counter++;
     return r;
 }
 
@@ -112,11 +112,11 @@ void Task_DispatchEvent(Node *o, int id, int a, int b) {
     if (id == (int)0xffff0000) {
         Task_EndNode(o);
     } else {
-        func_02031a1c(o, id, a, b);
+        Task_NotifyChildren(o, id, a, b);
     }
 }
 
-void func_02031a1c(Node *h, int id, int a, int b) {
+void Task_NotifyChildren(Node *h, int id, int a, int b) {
     Node *n;
     for (n = h->first; n != 0; n = n->after) {
         Task_DispatchEvent(n, id, a, b);
@@ -138,13 +138,13 @@ void Task_InsertByPriority(Node *head, Node *n) {
             return;
         }
     } while (p != head);
-    func_02093b08();
+    OS_HaltForever();
 }
 
 /* Unlinks the node. */
-void func_02031aa8(Node *node) {
-    if (data_0219acd8.cursor == node) {
-        data_0219acd8.cursor = node->next;
+void Task_UnlinkNode(Node *node) {
+    if (gTaskSystem.cursor == node) {
+        gTaskSystem.cursor = node->next;
     }
     node->prev->next = node->next;
     node->next->prev = node->prev;
@@ -152,19 +152,19 @@ void func_02031aa8(Node *node) {
     node->prev = 0;
 }
 
-void func_02031ae4(Queue *q, Node *node) {
-    node->id = func_020318f8((unsigned int)node);
+void Task_QueuePendingNode(Queue *q, Node *node) {
+    node->id = Task_MakeNodeId((unsigned int)node);
     q->pending.prev->next = node;
     node->next = &q->pending;
     node->prev = q->pending.prev;
     q->pending.prev = node;
 }
 
-void func_02031b20(Node *node) {
-    data_0219acd8.idle.prev->next = node;
-    node->next = &data_0219acd8.idle;
-    node->prev = data_0219acd8.idle.prev;
-    data_0219acd8.idle.prev = node;
+void Task_QueueIdleNode(Node *node) {
+    gTaskSystem.idle.prev->next = node;
+    node->next = &gTaskSystem.idle;
+    node->prev = gTaskSystem.idle.prev;
+    gTaskSystem.idle.prev = node;
 }
 
 Node *Task_ProcessIdleNode(Node *n) {
@@ -173,7 +173,7 @@ Node *Task_ProcessIdleNode(Node *n) {
     unsigned int flags;
     int r;
 
-    n->on_run = data_0219acd8.default_remove;
+    n->on_run = gTaskSystem.default_remove;
     r = 0;
     next = n->next;
     prev = n->prev;
@@ -203,9 +203,9 @@ unsigned long long Task_ScheduleNode(Node *node, unsigned long long flags, void 
     node->on_run = on_run;
     node->check = check;
     if (flags & 0x100000000ull) {
-        Task_InsertByPriority(&data_0219acd8.queues[index].head, node);
+        Task_InsertByPriority(&gTaskSystem.queues[index].head, node);
     } else {
-        func_02031ae4(&data_0219acd8.queues[index], node);
+        Task_QueuePendingNode(&gTaskSystem.queues[index], node);
     }
     return node->id;
 }
@@ -245,7 +245,7 @@ void Task_DetachChild(Node *node)
 /* Moves the node to the idle list, after its own nodes. */
 void Task_EndNode(Node *node) {
     if (node->flags & 0x1) {
-        func_02031a1c(node, 0xffff0000, 0, 0);
+        Task_NotifyChildren(node, 0xffff0000, 0, 0);
     }
     if (node->flags & 0x4) {
         Task_DetachChild(node);
@@ -254,13 +254,13 @@ void Task_EndNode(Node *node) {
         node->on_run = Task_EndNode;
         return;
     }
-    func_02031aa8(node);
-    func_02031b20(node);
+    Task_UnlinkNode(node);
+    Task_QueueIdleNode(node);
     node->id = 0;
 }
 
-void *func_02031d2c(int arg, int unused1, int unused2) {
-    return data_0219acd8.fnptr_c(arg);
+void *Task_AllocMemory(int arg, int unused1, int unused2) {
+    return gTaskSystem.fnptr_c(arg);
 }
 
 /* Runs the nodes of all queues. */
@@ -271,7 +271,7 @@ void Task_RunQueues(void) {
     Node *next;
     int i;
 
-    q2 = data_0219acd8.queues;
+    q2 = gTaskSystem.queues;
     q = q2;
     for (i = 0; i < QUEUES; i++, q++) {
         n = q->pending.next;
@@ -284,7 +284,7 @@ void Task_RunQueues(void) {
     }
 
     for (i = 0; i < QUEUES; i++, q2++) {
-        if (q2->mask & data_0219acd8.mask) {
+        if (q2->mask & gTaskSystem.mask) {
             continue;
         }
         n = q2->head.next;
@@ -292,17 +292,17 @@ void Task_RunQueues(void) {
             if (n->flags & 0x30) {
                 n = n->next;
             } else {
-                data_0219acd8.cursor = n->next;
+                gTaskSystem.cursor = n->next;
                 if (n->on_run != 0) {
                     n->on_run(n);
                 }
-                n = data_0219acd8.cursor;
+                n = gTaskSystem.cursor;
             }
         }
     }
 
-    n = data_0219acd8.idle.next;
-    while (n != &data_0219acd8.idle) {
+    n = gTaskSystem.idle.next;
+    while (n != &gTaskSystem.idle) {
         n = Task_ProcessIdleNode(n);
     }
 }

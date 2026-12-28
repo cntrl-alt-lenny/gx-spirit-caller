@@ -1,8 +1,8 @@
-extern void func_02054a30(char *src, unsigned char *dst, int len);
+extern void Gs_SplitBase64Group(char *src, unsigned char *dst, int len);
 extern signed char data_020bece4[];
-extern signed char data_020bed50[];
-extern signed char data_020bed54[];
-extern signed char data_020bed58[];
+extern signed char gGsBase64BracketSymbols[];
+extern signed char gGsBase64UrlSafeSymbols[];
+extern signed char gBase64DefaultSymbols[];
 
 void Gs_EncodeBase64Variant(char *src, signed char *dst, int len, int mode) {
     signed char *table;
@@ -11,12 +11,12 @@ void Gs_EncodeBase64Variant(char *src, signed char *dst, int len, int mode) {
     signed char *end;
     int value;
     switch (mode) {
-    case 1: table = data_020bed50; break;
-    case 2: table = data_020bed54; break;
-    default: table = data_020bed58; break;
+    case 1: table = gGsBase64BracketSymbols; break;
+    case 2: table = gGsBase64UrlSafeSymbols; break;
+    default: table = gBase64DefaultSymbols; break;
     }
     while (remaining > 0) {
-        func_02054a30(src, (unsigned char *)dst, len >= 3 ? 3 : len);
+        Gs_SplitBase64Group(src, (unsigned char *)dst, len >= 3 ? 3 : len);
         remaining -= 3;
         dst += 4;
         src += 3;

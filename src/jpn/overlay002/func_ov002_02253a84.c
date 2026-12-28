@@ -1,7 +1,7 @@
 #include "../game/ov002_effects.h"
 
 extern int Card_IsMonster(int id);
-extern int Ov002_IsCardActiveAt(int player, int slot, int id);
+extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 
 void func_ov002_02253a84(int cardId) {

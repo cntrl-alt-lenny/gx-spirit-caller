@@ -1,7 +1,8 @@
 #include "../game/scene.h"
 
-extern int Duelist_ChooseDeck(int duelist, int option);
+extern int Duelist_ChooseDeck(int duelist, int unused);
 
+/* Prepares gSharedState for a duel of the story against the computer. Duel_RunScene plays it. */
 void Duel_SetUpStory(int duelist, int duelType, int value) {
     gSharedState.duelStep = 0;
     gSharedState.duelists[0] = 0;

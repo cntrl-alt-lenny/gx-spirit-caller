@@ -1,10 +1,9 @@
-/* Ov002_FlipCardByEffect: forward (arg1,arg2,arg3, self->f0, arg1!=self->b0) to
- * Ov002_QueueFlipCard; the 5th (stacked) arg is the bit0-compare computed first.
- * self->b0 = bit0 of the u16 at +2 (lsl#31;lsr#31 -> bitfield, folded into cmp). */
-#include "ov002_core.h"
+#include "../game/ov002_chain.h"
 
 extern void Ov002_QueueFlipCard(int player, int index, int checkFlip, int card, int extra);
 
-void Ov002_FlipCardByEffect(struct Ov002Self *self, int arg1, int arg2, int arg3) {
-    Ov002_QueueFlipCard(arg1, arg2, arg3, self->f0, arg1 != self->b0);
+/* Queues the flip of a slot with the effect's card as the cause; the last argument of
+ * Ov002_QueueFlipCard says whether the slot is on the other side than the effect's player. */
+void Ov002_FlipCardByEffect(const Ov002Effect *effect, int player, int slot, int checkFlip) {
+    Ov002_QueueFlipCard(player, slot, checkFlip, effect->id, player != effect->player);
 }

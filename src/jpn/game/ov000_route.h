@@ -60,7 +60,7 @@ typedef struct {
 
 #define ROUTE_BUCKETS 0x200
 #define ROUTE_MAP_WIDTH 32          /* tiles */
-typedef struct {
+typedef struct RouteFinder {
     RoutePosition start;
     RouteSearch search;             /* 0x08 */
     RouteBucket *buckets;           /* 0x38: to find the node of a tile fast */

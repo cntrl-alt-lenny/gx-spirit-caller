@@ -5,14 +5,15 @@
 
 extern unsigned int Card_GetIcon(int id);
 extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
-extern int Ov002_IsTrapMonster(int, int);
+extern int Ov002_IsTrapMonster(int player, int slot);
 extern int Ov002_FindFreeSpellZone(int self);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
         unsigned short value);
 extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
-extern int Ov002_DestroySlot(int, int, int);
-extern int Ov002_SendSlotToGraveByCardId(int, int slot, int, u16);
-extern int func_ov002_021dec64(int, int, int, int, int);
+extern int Ov002_DestroySlot(Ov002Effect *effect, int player, int slot);
+extern int Ov002_SendSlotToGraveByCardId(int p, int slot, int q, u16 v);
+extern int func_ov002_021dec64(Ov002Effect *effect, int player, int slot, int otherPlayer,
+        int kind);
 extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 
 /* Trap monsters share the Embodiment of Apophis key for a back row reservation. */
@@ -38,17 +39,17 @@ int Ov002_RecheckTrapMonsterZones(void) {
                     effect.id = id;
                     effect.category = 1;
                     if (backSlot < 0 || SLOT(player, backSlot).card.id) {
-                        Ov002_DestroySlot((int)&effect, player, slot);
+                        Ov002_DestroySlot(&effect, player, slot);
                         return 1;
                     }
                     if (CURSOR_SLOT(cursor).faceUp == 0) {
-                        func_ov002_021dec64((int)&effect, player, slot, player, backSlot);
+                        func_ov002_021dec64(&effect, player, slot, player, backSlot);
                         Ov002_QueueSetSlotFlag(player, backSlot, 20, 1);
                         return 1;
                     }
                     if ((CURSOR_SLOT(cursor).flags >> 6) & 1) {
                         if (Card_GetIcon(id) == 4) {
-                            func_ov002_021dec64((int)&effect, player, slot, player, backSlot);
+                            func_ov002_021dec64(&effect, player, slot, player, backSlot);
                         } else {
                             Ov002_SendSlotToGraveByCardId(player, slot, 0, 0);
                         }

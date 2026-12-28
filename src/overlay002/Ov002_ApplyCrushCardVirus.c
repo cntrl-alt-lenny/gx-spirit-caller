@@ -3,9 +3,9 @@
 
 extern int Ov002_SlotHasEffectKind(int player, int slot, int effectId, int kind);
 extern int Ov002_FindInHand(int, int);
-extern void Ov002_QueueUpdateEffectNodeToClear(int, int, int, int);
+extern void Ov002_QueueUpdateEffectNodeToClear(int player, int slot, int effectId, int value);
 extern void Ov002_QueueShowCardEffect(int player, int cardId);
-extern void Ov002_DestroyHandCard(int self, int, int, int);
+extern void Ov002_DestroyHandCard(int player, int index, const Ov002CardWord *card, int opposing);
 
 int Ov002_ApplyCrushCardVirus(void) {
     int changed = 0;
@@ -29,7 +29,7 @@ int Ov002_ApplyCrushCardVirus(void) {
                             Ov002_QueueShowCardEffect(1 - player, CRUSH_CARD_VIRUS);
                         }
                         Ov002_DestroyHandCard(player, handIndex,
-                                (int)&DUEL.players[player & 1].hand[handIndex], 1);
+                                &DUEL.players[player & 1].hand[handIndex], 1);
                         changed = 1;
                     }
                     Ov002_QueueUpdateEffectNodeToClear(

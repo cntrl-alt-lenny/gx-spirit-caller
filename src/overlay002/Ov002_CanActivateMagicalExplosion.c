@@ -1,12 +1,11 @@
-extern int Ov002_CountInGraveByType(int player, int code);
-extern int data_ov002_022cf178[];
+#include "game/ov002_chain.h"
 
-struct Self0 { unsigned short f0; unsigned short bit0 : 1; unsigned short _r : 15; };
+extern int Ov002_CountInGraveByType(int player, int type);
 
-int Ov002_CanActivateMagicalExplosion(struct Self0 *self) {
-    if (Ov002_CountInGraveByType(self->bit0, 0x16) != 0) {
-        int val = *(int *)((char *)data_ov002_022cf178 + (self->bit0 & 1) * 0x868);
-        return val == 0;
+/* Needs a Spell Card in the Graveyard and an empty hand. */
+int Ov002_CanActivateMagicalExplosion(Ov002Effect *effect) {
+    if (Ov002_CountInGraveByType(effect->player, CARD_TYPE_SPELL) != 0) {
+        return DUEL.players[effect->player & 1].handCount == 0;
     }
     return 0;
 }

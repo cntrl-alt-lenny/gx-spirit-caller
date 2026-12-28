@@ -28,10 +28,11 @@ struct F021fae4c_Self {
     struct F021fae4c_F2 f2;
 };
 
-extern int Ov002_StartMarkOncePerTurn(struct F021fae4c_Self *effect, int);
-extern void func_ov002_021d93e0(unsigned int bit, unsigned int multi, int sentinel);
+struct Ov002Effect;
+extern int Ov002_StartMarkOncePerTurn(struct F021fae4c_Self *effect, struct Ov002Effect *previous);
+extern void func_ov002_021d93e0(int bit, int multi, int sentinel);
 
-int Ov002_StartMarkUseAndSpendOneCounter(struct F021fae4c_Self *self, int arg1) {
+int Ov002_StartMarkUseAndSpendOneCounter(struct F021fae4c_Self *self, struct Ov002Effect *arg1) {
     Ov002_StartMarkOncePerTurn(self, arg1);
     func_ov002_021d93e0(self->f2.bit0, self->f2.multi5, ~0);
     return 1;

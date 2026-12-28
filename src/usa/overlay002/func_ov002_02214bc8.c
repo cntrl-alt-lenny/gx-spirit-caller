@@ -2,7 +2,7 @@
 
 extern int Ov002_TryChangePosition(Ov002Effect *self, int player, int idx, int, int);
 
-int func_ov002_02214bc8(Ov002Effect *effect) {
+int Ov002_ResolveTurnSelfToDefence(Ov002Effect *effect) {
     int player = effect->player;
     int row = effect->slot;
 

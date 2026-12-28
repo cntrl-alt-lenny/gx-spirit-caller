@@ -1,39 +1,34 @@
-typedef struct {
-    const char *cursor;
-    int ungetFlag;
-} CharSrc_t;
+#include "game/string_source.h"
 
-typedef int (*GetcFn)(void *a0, int a1, int a2);
+extern unsigned int __strtoul(int base, int limit, int (*fn)(void *, int, int), void *src,
+                              int *consumed, int *negative, int *overflow);
+extern int __StringRead(void *context, int ch, int action);
+extern int gErrno;
 
-extern int __strtoul(int base, int limit, GetcFn fn, CharSrc_t *src,
-                          int *consumed, int *negative, int *overflow);
-extern int __StringRead(void *a0, int a1, int a2);
-extern int data_021aa380;
-
+/* A signed number from a text; one that does not fit gives the nearest limit and sets gErrno. */
 int strtol(const char *str, char **endptr, int base) {
     int consumed;
-    int negFlag;
-    int overflowFlag;
-    CharSrc_t src;
+    int negative;
+    int overflow;
+    StringSource source;
     int value;
 
-    src.cursor = str;
-    src.ungetFlag = 0;
+    source.cursor = str;
+    source.atEnd = 0;
 
-    value = __strtoul(base, 0x7fffffff, __StringRead, &src,
-                           &consumed, &negFlag, &overflowFlag);
+    value = __strtoul(base, 0x7fffffff, __StringRead, &source, &consumed, &negative, &overflow);
 
     if (endptr != 0) {
         *endptr = (char *)str + consumed;
     }
 
-    if (overflowFlag != 0
-        || (negFlag == 0 && (unsigned int)value > 0x7fffffff)
-        || (negFlag != 0 && (unsigned int)value > 0x80000000)) {
-        int result = negFlag != 0 ? (int)0x80000000 : 0x7fffffff;
-        data_021aa380 = 0x22;
-        return result;
+    if (overflow != 0
+        || (negative == 0 && (unsigned int)value > 0x7fffffff)
+        || (negative != 0 && (unsigned int)value > 0x80000000)) {
+        int limit = negative != 0 ? (int)0x80000000 : 0x7fffffff;
+        gErrno = ERRNO_OUT_OF_RANGE;
+        return limit;
     }
 
-    return negFlag != 0 ? -value : value;
+    return negative != 0 ? -value : value;
 }

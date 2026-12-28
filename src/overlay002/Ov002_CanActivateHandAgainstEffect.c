@@ -1,18 +1,15 @@
-#include "game/ov002_areas.h"
-#include "game/ov002_duel.h"
+#include "game/ov002_chain.h"
 
-typedef struct { u16 id; u16 side:1, zone:5, tag:6, mode:2, flip:1, rest:1; u16 pad:6, index:9, last:1; u16 extra[7]; u32 value; } Card;
-
-extern int Ov002_CanPlayHandOrSetCard(Card *self, Card *other);
-int Ov002_CanActivateHandAgainstEffect(int player, int index, Card *other) {
- Card card;
+extern int Ov002_CanPlayHandOrSetCard(Ov002Effect *self, Ov002Effect *other);
+int Ov002_CanActivateHandAgainstEffect(int player, int index, Ov002Effect *other) {
+ Ov002Effect card;
  int *z = (int *)&card;
- Ov002CardWord *p = &data_ov002_022cf16c.players[player & 1].hand[index];
+ Ov002CardWord *p = &gOv002_Duel.players[player & 1].hand[index];
  z[0]=0; z[1]=0; z[2]=0; z[3]=0; z[4]=0; z[5]=0;
- card.side=(u16)player;
- card.zone=HAND;
+ card.player=(u16)player;
+ card.slot=HAND;
  card.id=p->id;
- card.flip=0;
- card.index=(u16)(p->player+(p->index<<1));
+ card.swapPlayer=0;
+ card.copy=(u16)(p->player+(p->index<<1));
  return Ov002_CanPlayHandOrSetCard(&card,other);
 }

@@ -1,29 +1,33 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_effect_steps.h"
 
-struct Ov002Self { u16 f0; u16 b0:1; };
-struct Self0220e650 { u16 f0; u16 b0:1; u16 mid:13; u16 b14:1; u16 b15:1; u16 _pad4; u16 f6_lo:8; u16 f6_hi:8; };
-extern struct { char pad[0x5a8]; int state; } data_ov002_022ce1a8;
+extern int Ov002_CountInGraveByType(int player, int type);
+extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource, u16 kind,
+        u16 value);
+extern int Ov002_TrySummonSingleGraveTarget(Ov002Effect *effect);
 
-extern int Ov002_CountInGraveByType(int player, int arg1);
-extern int func_ov002_021d5918(struct Ov002Self *arg0, int arg1,
-                               int arg2, u16 arg3, u16 arg4, u16 arg5);
-extern int Ov002_TrySummonSingleGraveTarget(struct Self0220e650 *self);
-int Ov002_ResolveReviveAndCountGraveTypes(struct Ov002Self *self) {
+/* After the summon, each monster of types 11, 13 and 16 in the player's grave adds 200 to a value
+ * that the other player's face-up monsters keep. */
+int Ov002_ResolveReviveAndCountGraveTypes(Ov002Effect *effect) {
     int total;
     int i;
-    switch (data_ov002_022ce1a8.state) {
-    case 0x80:
-        if (Ov002_TrySummonSingleGraveTarget((struct Self0220e650 *)self)) return 0x7f;
+
+    switch (EFFECTS.resolveResult) {
+    case RESOLVE_BEGIN:
+        if (Ov002_TrySummonSingleGraveTarget(effect)) {
+            return 0x7f;
+        }
         break;
     case 0x7f:
         total = 0;
-        total += Ov002_CountInGraveByType(self->b0, 0xb) * 200;
-        total += Ov002_CountInGraveByType(self->b0, 0xd) * 200;
-        total += Ov002_CountInGraveByType(self->b0, 0x10) * 200;
-        if (total == 0) return 0;
-        for (i = 0; i < 5; i++) {
-            if (data_ov002_022cf08c.players[(1 - self->b0) & 1].slots[i].card.id && data_ov002_022cf08c.players[(1 - self->b0) & 1].slots[i].active) {
-                func_ov002_021d5918(self, 1 - self->b0, i, self->f0, 2, (u16)total);
+        total += Ov002_CountInGraveByType(effect->player, 11) * 200;
+        total += Ov002_CountInGraveByType(effect->player, 13) * 200;
+        total += Ov002_CountInGraveByType(effect->player, 16) * 200;
+        if (total == 0) {
+            return 0;
+        }
+        for (i = 0; i < MONSTER_SLOTS; i++) {
+            if (SLOT(1 - effect->player, i).card.id && SLOT(1 - effect->player, i).faceUp) {
+                Ov002_TryAddSlotEffect(effect, 1 - effect->player, i, effect->id, 2, (u16)total);
             }
         }
         break;

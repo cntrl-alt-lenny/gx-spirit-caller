@@ -2,13 +2,14 @@
 
 extern int Card_IsSpecialSummonOnly(int card);
 extern int Ov002_GetPileCount(int player, int area);
-extern int Ov002_TakeNextCardIndex(int bit0);
-extern void Ov002_InitMonsterSlot(int player, int slot, Ov002CardWord *card, int value, int active);
-extern void Ov002_InitSpellOrTrapSlot(int player, int slot, Ov002CardWord *card, int value);
-extern void Ov002_PutOnTopOfDeck(int player, const int *value);
-extern void Ov002_AddToExtraDeck(int arg0, int arg1);
-extern void Ov002_AddToGrave(Ov002CardWord *s);
-extern void Ov002_AddToRemoved(Ov002CardWord *card, int value);
+extern int Ov002_TakeNextCardIndex(int player);
+extern void Ov002_InitMonsterSlot(int player, int slot, const Ov002CardWord *card, int value,
+        int active);
+extern void Ov002_InitSpellOrTrapSlot(int player, int slot, const Ov002CardWord *card, int faceUp);
+extern void Ov002_PutOnTopOfDeck(int player, const Ov002CardWord *card);
+extern void Ov002_AddToExtraDeck(int player, const Ov002CardWord *card);
+extern void Ov002_AddToGrave(const Ov002CardWord *card);
+extern void Ov002_AddToRemoved(const Ov002CardWord *card, int value);
 extern void *Ov002_GetCardWord(int player, int area, int index);
 extern int Ov002_GetRawCardIdAt(int player, int area, int index);
 extern int Ov002_StartScreenCommand(int command, ...);
@@ -59,10 +60,10 @@ void Ov002_CommandSetUpCard(void) {
             slot.marked = 0;
             switch (area) {
             case EXTRA_DECK:
-                Ov002_AddToExtraDeck(player, (int)&slot);
+                Ov002_AddToExtraDeck(player, &slot);
                 break;
             case DECK:
-                Ov002_PutOnTopOfDeck(player, (const int *)&slot);
+                Ov002_PutOnTopOfDeck(player, &slot);
                 break;
             case GRAVE:
                 Ov002_AddToGrave(&slot);

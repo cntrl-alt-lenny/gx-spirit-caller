@@ -8,7 +8,7 @@ void Ov004_ReadNextPage(void) {
     if (!CardText_Update()) {
         return;
     }
-    if (!func_0202c94c()) {
+    if (!CardText_IsEnabled()) {
         return;
     }
     if (!CardText_HasMore()) {

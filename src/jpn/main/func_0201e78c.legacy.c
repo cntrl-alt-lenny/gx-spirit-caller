@@ -1,4 +1,4 @@
-/* Does nothing: called by Script_InitSpritePool and 33 other functions. The name is the address, so each
+/* Does nothing: called by Script_InitSpritePool and 33 other functions. Each
  * region has its own file. */
-void func_0201e78c(void) {
+void Sprite_DoNothing(void) {
 }

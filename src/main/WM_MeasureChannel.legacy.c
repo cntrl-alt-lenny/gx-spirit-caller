@@ -1,28 +1,27 @@
+/* WM_MeasureChannel: asks how busy a radio channel is. */
+#include "game/wireless_library.h"
 #include <nitro/wm.h>
 
-typedef struct MeasureCallback MeasureCallback;
-extern void WMi_SetCallbackTable(int index, int callback);
-extern int WMi_SendCommandDirect(void *command, int size);
-
-int WM_MeasureChannel(void (*callback)(MeasureCallback *), int a1, int a2, int a3,
-    unsigned short a4) {
-    int r;
-    unsigned short buf[5];
+/* `how` and `threshold` are guesses: every caller gives 3 and 17. */
+int WM_MeasureChannel(WmCallback callback, int how, int threshold, int channel,
+    unsigned short time) {
+    int result;
+    unsigned short command[5];
 
     WMi_GetSystemWork();
-    r = WMi_CheckStateEx(1, 2);
-    if (r != 0) {
-        return r;
+    result = WMi_CheckStateEx(1, WM_STATE_IDLE);
+    if (result != 0) {
+        return result;
     }
-    WMi_SetCallbackTable(0x1e, (int)callback);
-    buf[0] = 0x1e;
-    buf[1] = (unsigned short)a1;
-    buf[2] = (unsigned short)a2;
-    buf[3] = (unsigned short)a3;
-    buf[4] = a4;
-    r = WMi_SendCommandDirect(buf, 0xa);
-    if (r == 0) {
-        r = 2;
+    WMi_SetCallbackTable(WM_COMMAND_MEASURE_CHANNEL, (int)callback);
+    command[0] = WM_COMMAND_MEASURE_CHANNEL;
+    command[1] = (unsigned short)how;
+    command[2] = (unsigned short)threshold;
+    command[3] = (unsigned short)channel;
+    command[4] = time;
+    result = WMi_SendCommandDirect(command, sizeof(command));
+    if (result == 0) {
+        result = WM_ERRCODE_OPERATING;
     }
-    return r;
+    return result;
 }

@@ -9,7 +9,7 @@ typedef struct {
 
 extern State *gDwcFriends;
 extern void Dwc_SetError(int a0, int a1);
-extern void func_02048e60(void);
+extern void DwcFriends_ResetUpdate(void);
 
 void DwcFriends_FailUpdate(int a, int b) {
     if (gDwcFriends == 0) {
@@ -22,5 +22,5 @@ void DwcFriends_FailUpdate(int a, int b) {
     if (gDwcFriends->f_0 != 0 && gDwcFriends->f_0 != 2) {
         gDwcFriends->f_2c(a, gDwcFriends->f_1d, gDwcFriends->f_30);
     }
-    func_02048e60();
+    DwcFriends_ResetUpdate();
 }

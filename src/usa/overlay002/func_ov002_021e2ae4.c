@@ -8,21 +8,21 @@ struct G288 {
     int f5d8;
 };
 
-extern struct G288 data_ov002_022ce1a8;
+extern struct G288 gOv002_Chain;
 
-extern int data_ov002_022cd664[];
+extern int gOv002_PlayerTypes[];
 extern void Ov002_SendLinkMessage(int message, int header, void *payload, int bytes);
 
-void func_ov002_021e2ae4(void) {
+void Ov002_BeginEventGroupKeepingEvents(void) {
     short s;
     int n;
-    if (data_ov002_022ce1a8.f5d8 != 0)
+    if (gOv002_Chain.f5d8 != 0)
         return;
-    if (data_ov002_022cf08c.linked == 0 || data_ov002_022cd664[data_ov002_022cf08c.turnPlayer] != 2) {
-        n = data_ov002_022ce1a8.f5cc;
-        data_ov002_022ce1a8.f5cc = n + 1;
+    if (gOv002_Duel.linked == 0 || gOv002_PlayerTypes[gOv002_Duel.turnPlayer] != 2) {
+        n = gOv002_Chain.f5cc;
+        gOv002_Chain.f5cc = n + 1;
         if (n == 0)
-            data_ov002_022ce1a8.f5d0 = data_ov002_022ce1a8.f5d0 + 1;
+            gOv002_Chain.f5d0 = gOv002_Chain.f5d0 + 1;
     } else {
         s = 2;
         Ov002_SendLinkMessage(10, -1, &s, 2);

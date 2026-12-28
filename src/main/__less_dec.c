@@ -1,17 +1,11 @@
-typedef unsigned char u8;
-typedef signed short s16;
-typedef struct BaseTen {
-    u8 unk00[2];
-    s16 power10;
-    u8 used;
-    u8 digitBytes[1];
-} BaseTen;
+/* Whether `left` is smaller than `right` in magnitude; the signs are not compared. */
+#include "game/base_ten.h"
 
-int __less_dec(BaseTen *left, BaseTen *right) {
+int __less_dec(const BaseTen *left, const BaseTen *right) {
     int i;
-    int n;
-    int lb;
-    int la;
+    int shared;
+    int rightUsed;
+    int leftUsed;
 
     if (left->digitBytes[0] == 0) {
         return right->digitBytes[0] != 0;
@@ -20,31 +14,31 @@ int __less_dec(BaseTen *left, BaseTen *right) {
         return 0;
     }
     if (left->power10 == right->power10) {
-        la = left->used;
-        lb = right->used;
+        leftUsed = left->used;
+        rightUsed = right->used;
         i = 0;
-        n = la;
-        if (la > lb) {
-            n = lb;
+        shared = leftUsed;
+        if (leftUsed > rightUsed) {
+            shared = rightUsed;
         }
-        for (; i < n; i++) {
-            u8 y = right->digitBytes[i];
-            u8 x = left->digitBytes[i];
+        for (; i < shared; i++) {
+            unsigned char rightDigit = right->digitBytes[i];
+            unsigned char leftDigit = left->digitBytes[i];
 
-            if (x < y) {
+            if (leftDigit < rightDigit) {
                 return 1;
             }
-            if (y < x) {
+            if (rightDigit < leftDigit) {
                 return 0;
             }
         }
-        if (n == la && i < lb) {
+        if (shared == leftUsed && i < rightUsed) {
             do {
                 if (right->digitBytes[i] != 0) {
                     return 1;
                 }
                 i++;
-            } while (i < ((BaseTen *)right)->used);
+            } while (i < right->used);
         }
         return 0;
     }

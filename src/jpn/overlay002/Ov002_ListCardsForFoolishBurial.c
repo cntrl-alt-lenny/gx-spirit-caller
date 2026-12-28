@@ -1,26 +1,24 @@
-#include "game/ov002_areas.h"
+#include "../game/ov002_effect_steps.h"
 
-extern char data_ov002_022cf08c[];
-extern char data_ov002_022cf09c[];
 extern int Card_IsMonster(int id);
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
-struct Slot { unsigned id:13; unsigned lo:1; unsigned pad:8; unsigned hi:8; unsigned pad2:2; };
-void Ov002_ListCardsForFoolishBurial(int player, int unused1, int unused2) {
+
+/* The Deck monsters, without the copies recorded under Parasite Paracide's effect key. */
+void Ov002_ListCardsForFoolishBurial(int player, int unusedCard, int unusedFilter) {
     int side = player & 1;
-    unsigned idx = 0;
-    if (*(unsigned *)((unsigned)data_ov002_022cf09c + side * 0x868) > idx) {
-        struct Slot *row = (struct Slot *)((unsigned)data_ov002_022cf08c + side * 0x868 + 0x260);
-        char *base = (char *)((unsigned)data_ov002_022cf08c + side * 0x868);
+    unsigned int index = 0;
+    if (DUEL.players[side].deckCount > index) {
+        Ov002CardWord *card = DUEL.players[side].deck;
+        Ov002Player *state = &DUEL.players[side];
         do {
-            if (Card_IsMonster(row->id) != 0) {
-                if (Ov002_SlotHasEffectValue(player, PLAYER_EFFECTS, 0x12a1, row->hi * 2 +
-                        row->lo) == 0) {
-                    Ov002_AddToCardList(player, DECK, idx);
+            if (Card_IsMonster(card->id) != 0) {
+                if (Ov002_SlotHasEffectValue(player, PLAYER_EFFECTS, PARASITE_PARACIDE,
+                        COPY_AT(card)) == 0) {
+                    Ov002_AddToCardList(player, DECK, index);
                 }
             }
-            idx++;
-            row++;
-        } while (idx < *(unsigned *)(base + 0x10));
+            index++;
+            card++;
+        } while (index < state->deckCount);
     }
 }

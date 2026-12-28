@@ -1,33 +1,23 @@
 /* RecycleRegion: return a free range to the heap list: merge it with the
  * block that ends where it starts and the block that starts where it ends,
  * then re-create a block header for the merged span (0 when under 0x10). */
-typedef struct Node Node;
-struct Node {
-    unsigned short tag;
-    unsigned short f2;
-    unsigned int size;
-    Node *f8;
-    Node *fc;
-};
-typedef struct {
-    Node *first;
-    Node *last;
-} Heap;
+#include "game/library_objects.h"
+
 typedef struct {
     unsigned int start;
     unsigned int end;
 } Range;
-extern Node *RemoveMBlock(Heap *h, Node *n);
-extern Node *InitMBlock(Range *block, int tag);
-extern int *InsertMBlock(Heap *head, Node *block, Node *previous);
+extern FndMBlock *RemoveMBlock(FndMBlockList *list, FndMBlock *block);
+extern struct FndMBlock *InitMBlock(void **region, int signature);
+extern int *InsertMBlock(FndMBlockList *head, FndMBlock *block, FndMBlock *previous);
 
-int RecycleRegion(Heap *h, Range *r) {
+int RecycleRegion(FndMBlockList *h, Range *r) {
     Range t;
-    Node *n;
-    Node *prev;
+    FndMBlock *n;
+    FndMBlock *prev;
 
     t = *r;
-    n = h->first;
+    n = h->head;
     prev = 0;
     if (n != 0) {
         do {
@@ -40,7 +30,7 @@ int RecycleRegion(Heap *h, Range *r) {
                 }
                 break;
             }
-            n = n->fc;
+            n = n->next;
         } while (n != 0);
     }
     if (prev != 0) {
@@ -54,6 +44,6 @@ int RecycleRegion(Heap *h, Range *r) {
     if (t.end - t.start < 0x10) {
         return 0;
     }
-    InsertMBlock(h, InitMBlock(&t, 0x4652), prev);
+    InsertMBlock(h, InitMBlock((void **)&t, 0x4652), prev);
     return 1;
 }

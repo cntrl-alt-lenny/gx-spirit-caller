@@ -1,10 +1,10 @@
 #include "../game/ov002_battle.h"
 #include "../game/ov002_summon.h"
 
-extern int Ov002_CountFreeMonsterZones(int);
-extern int Ov002_IsZoneUsable(int side, int slot);
-extern int Ov002_SlotMatchesCardId(int, int, int);
-extern int func_ov002_021c22cc(int player, int index);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_IsZoneUsable(int player, int slot);
+extern int Ov002_SlotMatchesCardId(int a, int b, int c);
+extern int Ov002_CanSlotGoToGrave(int player, int index);
 
 int Ov002_FilterRequiredSummonMonster(int player, int area, int index) {
     int slot = area + index;
@@ -29,7 +29,7 @@ int Ov002_FilterRequiredSummonMonster(int player, int area, int index) {
         }
         break;
     case ELEMENTAL_HERO_NEO_BUBBLEMAN:
-        if (func_ov002_021c22cc(player, slot) == 0) {
+        if (Ov002_CanSlotGoToGrave(player, slot) == 0) {
             return 0;
         }
         if (Ov002_SlotMatchesCardId(player, slot, ELEMENTAL_HERO_BUBBLEMAN)) {

@@ -1,46 +1,32 @@
-typedef struct {
-    char pad0[0x6c];
-    unsigned char kind1;
-    char pad6d[7];
-    int dest1;
-    unsigned char kind2;
-    char pad79[7];
-    int dest2;
-    char pad84[0x104];
-    unsigned short *buffer;
-    char pad18c[6];
-    short amount, duration, step;
-    char pad198[2];
-    unsigned short b0 : 1, b1 : 1, b2 : 1;
-} Obj;
+#include "game/script_objects.h"
 
 extern void *Task_PostLocked(int size, int alignment, int group);
 extern void Task_InvokeLocked(void *block);
-extern int Script_UploadSpritePalette(Obj *o, void *buffer, int dest, int size);
+extern int Script_UploadSpritePalette(ScriptSprite *sprite, void *buffer, int dest, int size);
 
-int Script_StepSpritePalette(Obj *o) {
+int Script_StepSpritePalette(ScriptSprite *sprite) {
     long i;
     int n, dest, size;
-    unsigned short *out;
+    u16 *out;
     int scale, green, blue, half, amount;
     long bias, remain, phase;
 
-    if (o->b2) {
-        dest = o->dest1;
-        n = o->kind1 == 1 ? 0x100 : 0x10;
+    if (sprite->isStill) {
+        dest = sprite->still.data.paletteOffset;
+        n = sprite->still.data.colourMode == 1 ? 0x100 : 0x10;
     } else {
-        dest = o->dest2;
-        n = o->kind2 == 1 ? 0x100 : 0x10;
+        dest = sprite->animated.data.paletteOffset;
+        n = sprite->animated.data.colourMode == 1 ? 0x100 : 0x10;
     }
     size = n * 2;
     out = Task_PostLocked(size, 4, 0);
     i = 0;
-    half = o->duration / 2;
-    phase = o->step;
+    half = sprite->fadeDuration / 2;
+    phase = sprite->fadeStep;
     if (phase > half) {
-        phase = o->duration - phase;
+        phase = sprite->fadeDuration - phase;
     }
-    amount = o->amount;
+    amount = sprite->fadeAmount;
     if (amount < 0) {
         amount = -amount;
     }
@@ -48,14 +34,14 @@ int Script_StepSpritePalette(Obj *o) {
     if (n > 0) {
         do {
             int red, r, g, b;
-            int color = o->buffer[i];
+            int color = sprite->paletteBuffer[i];
 
             bias = amount * 31;
             remain = half - phase;
             red = color & 31;
             green = (color >> 5) & 31;
             blue = (color >> 10) & 31;
-            if (o->amount >= 0) {
+            if (sprite->fadeAmount >= 0) {
                 r = (red * scale + bias) / 16;
                 g = (green * scale + bias) / 16;
                 b = (blue * scale + bias) / 16;
@@ -67,15 +53,15 @@ int Script_StepSpritePalette(Obj *o) {
             red = (r * phase + red * remain) / half;
             blue = (b * phase + blue * remain) / half;
             green = (g * phase + green * remain) / half;
-            out[i] = (red & 31) | ((unsigned short)((blue & 31) << 10) | ((green & 31) << 5));
+            out[i] = (red & 31) | ((u16)((blue & 31) << 10) | ((green & 31) << 5));
             i++;
         } while (i < n);
     }
-    Script_UploadSpritePalette(o, out, dest, size);
+    Script_UploadSpritePalette(sprite, out, dest, size);
     Task_InvokeLocked(out);
-    o->step++;
-    if (o->step >= o->duration) {
-        o->step = 0;
+    sprite->fadeStep++;
+    if (sprite->fadeStep >= sprite->fadeDuration) {
+        sprite->fadeStep = 0;
     }
     return 1;
 }

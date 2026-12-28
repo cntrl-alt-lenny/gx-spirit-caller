@@ -1,9 +1,10 @@
-/* func_02032d58: thunk — `func_02051d84(func_02032c2c, arg)` where func_02032c2c is a function ptr arg.
+/* func_02032d58: thunk — `DwcMatch_CloseHostToNewPlayers(func_02032c2c, arg)` where func_02032c2c is a function ptr arg.
  */
 
-extern int func_02051d84(void *fn, int arg);
-extern void func_02032c2c(void *ctx, int b, int c, int d);
+extern int DwcMatch_CloseHostToNewPlayers(void (*callback)(void *), void *arg);
+struct WifiSession;
+extern void func_02032c2c(struct WifiSession *session);
 
-int func_02032d58(int arg) {
-    return func_02051d84((void *)func_02032c2c, arg);
+int func_02032d58(struct WifiSession *arg) {
+    return DwcMatch_CloseHostToNewPlayers((void (*)(void *))func_02032c2c, arg);
 }

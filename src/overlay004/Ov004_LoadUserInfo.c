@@ -7,7 +7,7 @@ int Ov004_LoadUserInfo(WifiTask *task) {
     ConnectScene *scene = &gOv004_Scene;
     int i;
 
-    if (func_0203309c(&data_02105b70, GAME_CODE) == 1) {
+    if (Wifi_EnsureUserRecord(&gSave_DwcUserData, GAME_CODE) == 1) {
         char *text = GameText_Get(TEXT_SAVING);
 
         Ov004_OpenDialog(&gOv004_Dialog, text, DIALOG_AT_ONCE);
@@ -17,12 +17,12 @@ int Ov004_LoadUserInfo(WifiTask *task) {
         }
         Ov004_CloseDialog(&gOv004_Dialog);
     }
-    func_02032e8c(func_0203268c(), &data_02105b70);
+    Wifi_SetUserRecord(Wifi_GetSession(), &gSave_DwcUserData);
     {
         Friend *friend = scene->friends;
 
         for (i = 0; i < MAX_FRIENDS; i++) {
-            func_02032efc(func_0203268c(), i, &friend->key);
+            Wifi_SetFriendKey(Wifi_GetSession(), i, &friend->key);
             friend++;
         }
     }

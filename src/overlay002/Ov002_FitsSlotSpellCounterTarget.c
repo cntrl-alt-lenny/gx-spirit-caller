@@ -2,7 +2,7 @@
 
 extern int Card_IsMonster(int id);
 extern int Card_GetMaxCounters(int card);
-extern int func_ov002_021b9e00(int, int);
+extern int func_ov002_021b9e00(int arg0, int arg1);
 
 int Ov002_FitsSlotSpellCounterTarget(Ov002Effect *effect, int player, int slot) {
     int cardId = Ov002_GetSlotCardId(player, slot);
@@ -19,7 +19,7 @@ int Ov002_FitsSlotSpellCounterTarget(Ov002Effect *effect, int player, int slot) 
     if (COPY_AT(row) == effect->copy) {
         return 0;
     }
-    if (func_ov002_021c1ef0(effect, player, slot) == 0) {
+    if (Ov002_CanTargetSlot(effect, player, slot) == 0) {
         return 0;
     }
     if (Card_IsMonster(cardId)) {

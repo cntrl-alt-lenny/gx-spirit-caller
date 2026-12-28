@@ -3,7 +3,7 @@
 
 extern void Ov002_ShowPrompt(int player, int text);
 extern int Ov002_AskYesNo(int text);
-extern void Ov002_QueueCommand(u16 command, u16, u16, u16);
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 
 void Ov002_ConfirmSurrender(void) {
     switch (DUEL.actionState) {

@@ -1,56 +1,40 @@
-/* FS_RegisterArchiveName: insert-if-absent into an intrusive singly-linked list
- * rooted at data_021a8308 (append at tail), updating the sibling
- * data_021a830c control block only on the first-ever insert.
- */
+/* FS_RegisterArchiveName: adds the archive at the end of gFsArchiveList unless the name is taken.
+ * The first archive also becomes the current directory. */
 
 #include <nitro/os_irq.h>
+#include "game/file_system.h"
 
-typedef struct node {
-    int f_0;
-    struct node *f_4;
-    struct node *f_8;
-    char _pad_c[0x1c - 0xc];
-    int f_1c;
-} node_t;
+extern FSArchive *gFsArchiveList;
+extern FsDirPosition gFsCurrentDir;
+extern FSArchive *FS_FindArchive(const char *name, int length);
+extern unsigned int FSi_GetPackedName(const char *name, int length);
 
-typedef struct {
-    node_t *f_0;
-    unsigned short f_4;
-    unsigned short f_6;
-    int f_8;
-} list_ctl_t;
-
-extern node_t *data_021a8308;
-extern list_ctl_t data_021a830c;
-extern int FS_FindArchive(const char *name, int length);
-extern int FSi_GetPackedName(const char *name, int length);
-
-int FS_RegisterArchiveName(node_t *archive, const char *name, int length) {
+int FS_RegisterArchiveName(FSArchive *archive, const char *name, int length) {
     int result = 0;
     int saved = OS_DisableIrq();
     if (FS_FindArchive(name, length) == 0) {
-        node_t *head = data_021a8308;
+        FSArchive *head = gFsArchiveList;
         if (head == 0) {
-            data_021a8308 = archive;
-            data_021a830c.f_0 = archive;
-            data_021a830c.f_8 = 0;
-            data_021a830c.f_6 = 0;
-            data_021a830c.f_4 = 0;
+            gFsArchiveList = archive;
+            gFsCurrentDir.archive = archive;
+            gFsCurrentDir.position = 0;
+            gFsCurrentDir.fileId = 0;
+            gFsCurrentDir.dirId = 0;
         } else {
-            node_t *cur = head;
-            node_t *next = head->f_4;
+            FSArchive *cur = head;
+            FSArchive *next = head->next;
             if (next != 0) {
                 do {
                     cur = next;
-                    next = cur->f_4;
+                    next = cur->next;
                 } while (next != 0);
             }
-            cur->f_4 = archive;
-            archive->f_8 = cur;
+            cur->next = archive;
+            archive->prev = cur;
         }
-        archive->f_0 = FSi_GetPackedName(name, length);
+        archive->name = FSi_GetPackedName(name, length);
         result = 1;
-        archive->f_1c = archive->f_1c | 1;
+        archive->flags = archive->flags | 1;
     }
     OS_RestoreIrq(saved);
     return result;

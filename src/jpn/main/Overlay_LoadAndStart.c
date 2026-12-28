@@ -1,53 +1,52 @@
 #include <nitro/fs.h>
+#include "../game/file_system.h"
 
 typedef struct {
-    unsigned int size24 : 24;
-    unsigned int flag : 8;
-} field1c_t;
+    unsigned int compressedSize : 24;
+    unsigned int flags : 8;         /* bit 0: compressed */
+} OverlaySizeWord;
 
+/* The overlay information, as far as this file reads it. */
 typedef struct {
-    char _pad_00[0x4];
-    void *field_4;
-    int field_8;
-    char _pad_0c[0x1c - 0xc];
-    field1c_t field_1c;
-    char _pad_20[0x2c - 0x20];
-} info_t;
+    char unk00[0x4];
+    void *loadAddress;
+    int ramSize;
+    char unk0c[0x1c - 0xc];
+    OverlaySizeWord sizeWord;       /* 0x1c */
+    char unk20[0x2c - 0x20];
+} OverlayInfo;
 
-typedef struct {
-    int a, b;
-} pair_t;
+extern int FS_LoadOverlayInfo(OverlayInfo *info, int processor, unsigned int id);
+extern FsFileId FS_GetOverlayFileID(const OverlayInfo *info);
+extern int FS_OpenFileFast(FsFile *file, FsFileId id);
+extern void FS_ClearOverlayImage(OverlayInfo *info);
+extern int File_Read(FsFile *file, void *dst, int length);
+extern void FS_StartOverlay(OverlayInfo *info);
 
-extern int FS_LoadOverlayInfo(void *info, int processor, int id);
-extern pair_t FS_GetOverlayFileID(const info_t *info);
-extern int FS_OpenFileFast(void *self, pair_t p);
-extern void FS_ClearOverlayImage(info_t *info);
-extern int File_Read(void *file, void *dst, int length);
-extern void FS_StartOverlay(info_t *info);
-
-int Overlay_LoadAndStart(int type) {
-    info_t info;
-    info_t *ip = &info;
-    unsigned char strm[0x48];
+/* Reads overlay id from the card and starts it. Returns 1, or 0 when it could not be read. */
+int Overlay_LoadAndStart(int id) {
+    OverlayInfo info;
+    OverlayInfo *ip = &info;
+    FsFile file;
     int size;
-    int n;
+    int read;
 
-    if (!FS_LoadOverlayInfo(ip, 0, type)) {
+    if (!FS_LoadOverlayInfo(ip, 0, id)) {
         return 0;
     }
-    FS_InitFile(strm);
-    if (!FS_OpenFileFast(strm, FS_GetOverlayFileID(ip))) {
+    FS_InitFile(&file);
+    if (!FS_OpenFileFast(&file, FS_GetOverlayFileID(ip))) {
         return 0;
     }
-    if (ip->field_1c.flag & 1) {
-        size = ip->field_1c.size24;
+    if (ip->sizeWord.flags & 1) {
+        size = ip->sizeWord.compressedSize;
     } else {
-        size = ip->field_8;
+        size = ip->ramSize;
     }
     FS_ClearOverlayImage(ip);
-    n = File_Read(strm, ip->field_4, size);
-    FS_CloseFile(strm);
-    if (n != size) {
+    read = File_Read(&file, ip->loadAddress, size);
+    FS_CloseFile(&file);
+    if (read != size) {
         return 0;
     }
     FS_StartOverlay(ip);

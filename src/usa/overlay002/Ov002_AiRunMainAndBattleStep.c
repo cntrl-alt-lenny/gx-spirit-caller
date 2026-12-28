@@ -1,6 +1,6 @@
 #include "../game/ov002_ai.h"
 
-extern int (*data_ov002_022cb8dc[])(void);
+extern int (*gOv002_AiTurnSteps[])(void);
 
 /* When the handler returns zero, the next call resumes at the same substep. */
 int Ov002_AiRunMainAndBattleStep(void) {
@@ -8,8 +8,8 @@ int Ov002_AiRunMainAndBattleStep(void) {
     if (AI_STATE.step == 0 && DUEL.phase == MAIN_PHASE_2) {
         AI_STATE.step = AI_MAIN_TWO_STEP;
     }
-    if (data_ov002_022cb8dc[AI_STATE.step] != 0) {
-        if (data_ov002_022cb8dc[AI_STATE.step]()) {
+    if (gOv002_AiTurnSteps[AI_STATE.step] != 0) {
+        if (gOv002_AiTurnSteps[AI_STATE.step]()) {
             AI_STATE.substep = 0;
             AI_STATE.step++;
             if (DUEL.endAfterBattle != 0) {

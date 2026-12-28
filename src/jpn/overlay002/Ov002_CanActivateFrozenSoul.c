@@ -1,11 +1,10 @@
-/* Ov002_CanActivateFrozenSoul: t = self->b0 (player); a = cf08c row[t]; b = cf08c
- * row[1-t]; return (a + 0x7d0 <= b). */
-#include "ov002_core.h"
+#include "../game/ov002_chain.h"
 
-int Ov002_CanActivateFrozenSoul(struct Ov002Self *self)
-{
-    int t = self->b0;
-    int a = *(int *)(data_ov002_022cf08c + (t & 1) * 0x868);
-    int b = *(int *)(data_ov002_022cf08c + ((1 - t) & 1) * 0x868);
-    return (a + 0x7d0) <= b;
+/* The effect's player is at least 2000 Life Points behind the other player. */
+int Ov002_CanActivateFrozenSoul(Ov002Effect *effect) {
+    int player = effect->player;
+    int own = DUEL.players[player & 1].lifePoints;
+    int other = DUEL.players[(1 - player) & 1].lifePoints;
+
+    return own + 2000 <= other;
 }

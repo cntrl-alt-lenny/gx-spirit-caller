@@ -1,7 +1,7 @@
 #include "game/ov006_core.h"
 
 /* Empties all lists and puts the cards of the player into the trunk, with those that the player has
- * seen but has no copy of. */
+ * obtained but has no copy of. */
 int Ov006_FillTrunk(CardStore *store) {
     int j;
     int count;

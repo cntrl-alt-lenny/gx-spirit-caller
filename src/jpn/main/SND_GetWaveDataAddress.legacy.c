@@ -1,22 +1,23 @@
-extern void func_020951f0(void);
-extern void func_020951dc(void);
+#include "game/library_objects.h"
 
-int SND_GetWaveDataAddress(char *arr, int idx) {
-    int *row;
-    int val;
-    func_020951f0();
-    row = (int *)(arr + idx * 4);
-    val = *(int *)((char *)row + 0x3c);
-    if (val == 0) {
-        goto zero;
+extern void Snd_LockMutex(void);
+extern void Snd_UnlockMutex(void);
+
+/* The table holds an address, an offset from the start of the archive, or 0. */
+int SND_GetWaveDataAddress(SndWaveArc *waveArc, int index) {
+    int address;
+    Snd_LockMutex();
+    address = waveArc->waveOffset[index];
+    if (address == 0) {
+        goto none;
     }
-    if ((unsigned int)val < 0x2000000) {
-        val = (int)(arr + val);
+    if ((unsigned int)address < 0x2000000) {
+        address = (int)((char *)waveArc + address);
     }
     goto done;
-zero:
-    val = 0;
+none:
+    address = 0;
 done:
-    func_020951dc();
-    return val;
+    Snd_UnlockMutex();
+    return address;
 }

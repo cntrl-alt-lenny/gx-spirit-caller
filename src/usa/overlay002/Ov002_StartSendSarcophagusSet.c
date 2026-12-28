@@ -1,28 +1,33 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-struct Flags { u16 pad; u16 player:1; u16 rest:5; u16 kind:6; u16 high:4; };
-struct Slot { u32 id:13; u32 rest:19; };
-extern char data_ov002_022cf08c[];
-extern int func_ov002_021c22cc(int player, int index);
+#include "../game/ov002_effect_steps.h"
+
+extern int Ov002_CanSlotGoToGrave(int player, int index);
 extern void Ov002_SendSlotsWithoutSourceId(unsigned short *p, int arg1);
-int Ov002_StartSendSarcophagusSet(unsigned short *self) {
-    int i, ok, mask;
-    if (((struct Flags *)self)->kind != 5) {
-        ok = 1;
-        mask = 0;
-        for (i = 5; i < 10; i++) {
-            int player = ((struct Flags *)self)->player;
-            char *slot = data_ov002_022cf08c + (player & 1) * 0x868 + i * 20;
-            if (*(u16 *)(slot + 0x38) != 0) {
-                int id = ((struct Slot *)(slot + 0x30))->id;
-                switch (id) { case 0x17ad: case 0x17ae: case 0x17af:
-                    mask |= 1 << (i + (player << 4));
-                    ok &= func_ov002_021c22cc(player, i); break;
+
+/* Unless the End Phase event started it, request that the player's face-up Sarcophagus cards go to
+ * the grave. A rule can remove them from play instead. targets[2] tells Resolve whether every one
+ * of them passed Ov002_CanSlotGoToGrave. */
+int Ov002_StartSendSarcophagusSet(Ov002Effect *effect) {
+    int slot, allPassed, slotMask;
+
+    if (effect->event != EVENT_END_PHASE) {
+        allPassed = 1;
+        slotMask = 0;
+        for (slot = FIRST_BACK_ROW; slot < FIELD_SLOT; slot++) {
+            int player = effect->player;
+
+            if (SLOT(player, slot).faceUp != 0) {
+                switch (SLOT(player, slot).card.id) {
+                case 0x17ad:
+                case 0x17ae:
+                case THE_FIRST_SARCOPHAGUS:
+                    slotMask |= 1 << (slot + (player << 4));
+                    allPassed &= Ov002_CanSlotGoToGrave(player, slot);
+                    break;
                 }
             }
         }
-        Ov002_SendSlotsWithoutSourceId(self, mask);
-        self[6] = ok;
+        Ov002_SendSlotsWithoutSourceId((u16 *)effect, slotMask);
+        effect->targets[2] = allPassed;
     }
     return 1;
 }

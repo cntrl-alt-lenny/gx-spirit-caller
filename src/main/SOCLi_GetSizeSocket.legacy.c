@@ -1,27 +1,27 @@
-extern int SOCLi_RoundUp4(unsigned short v);
-extern int SOCLi_GetSizeCommandPipe(void *settings);
+#include <game/sockets.h>
 
-int SOCLi_GetSizeSocket(void *self) {
-    int acc = 0x80;
-    unsigned short h;
+/* The size of the one block that holds a socket, its pipes and all its buffers. */
+int SOCLi_GetSizeSocket(SocketSettings *settings) {
+    int total = sizeof(Socket);
+    unsigned short size;
 
-    h = *(unsigned short *)((char *)self + 0x2);
-    if (h != 0) {
-        acc += 0x114;
-        acc += SOCLi_RoundUp4(h);
-        h = *(unsigned short *)((char *)self + 0x8);
-        acc += SOCLi_RoundUp4(h);
-        acc += SOCLi_GetSizeCommandPipe((char *)self + 0x10);
+    size = settings->recvBufferSize;
+    if (size != 0) {
+        total += sizeof(RecvPipe);
+        total += SOCLi_RoundUp4(size);
+        size = settings->unk08;
+        total += SOCLi_RoundUp4(size);
+        total += SOCLi_GetSizeCommandPipe(&settings->recv);
     }
-    h = *(unsigned short *)((char *)self + 0x6);
-    if (h != 0) {
-        acc += 0x110;
-        acc += SOCLi_RoundUp4(h);
-        h = *(unsigned short *)((char *)self + 0xa);
-        acc += SOCLi_RoundUp4(h);
-        h = *(unsigned short *)((char *)self + 0xc);
-        acc += SOCLi_RoundUp4(h);
-        acc += SOCLi_GetSizeCommandPipe((char *)self + 0x14);
+    size = settings->sendBufferSize;
+    if (size != 0) {
+        total += sizeof(SendPipe);
+        total += SOCLi_RoundUp4(size);
+        size = settings->writeBufferSize;
+        total += SOCLi_RoundUp4(size);
+        size = settings->ringSize;
+        total += SOCLi_RoundUp4(size);
+        total += SOCLi_GetSizeCommandPipe(&settings->send);
     }
-    return acc;
+    return total;
 }

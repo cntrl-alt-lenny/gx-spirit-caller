@@ -1,40 +1,21 @@
 #include <nitro/fx_div.h>
+#include "game/library_objects.h"
 
-typedef signed short s16;
-typedef unsigned short u16;
-struct Src {
-    char pad[0x20];
-    s16 f20;
-    s16 f22;
-    int f24;
-    int f28;
-    u16 f2c;
-    u16 f2e;
-};
-struct Dst {
-    int f0;
-    int f4;
-    char padc[8];
-    int f10;
-    int f14;
-    char pad18[0x18];
-    int f30;
-    int f34;
-};
+/* The texture matrix of a material whose scale is one: rotation and translation only. */
+void texmtxCalc_flagS_(int texMtx[4][4], const G3dMatResult *material) {
+    int width = material->width << 12;
+    int height = material->height << 12;
 
-void texmtxCalc_flagS_(struct Dst *d, struct Src *s) {
-    int w = s->f2c << 12;
-    int h = s->f2e << 12;
+    FX_DivAsync(height, width);
+    texMtx[0][0] = material->rotCos;
+    texMtx[1][1] = material->rotCos;
+    texMtx[0][1] = ((0 - material->rotSin) * FX_GetDivResult()) >> 12;
+    FX_DivAsync(width, height);
+    int sum = material->rotSin + material->rotCos;
 
-    FX_DivAsync(h, w);
-    d->f0 = s->f22;
-    d->f14 = s->f22;
-    d->f4 = ((0 - s->f20) * FX_GetDivResult()) >> 12;
-    FX_DivAsync(w, h);
-    int t = s->f20 + s->f22;
-
-    t = -t;
-    d->f30 = s->f2c * (t + 0x1000) * 8 - s->f24 * s->f2c * 16;
-    d->f34 = s->f2e * ((s->f20 - s->f22) + 0x1000) * 8 + s->f28 * s->f2e * 16;
-    d->f10 = (s->f20 * FX_GetDivResult()) >> 12;
+    sum = -sum; /* in one expression, the bytes differ */
+    texMtx[3][0] = material->width * (sum + 0x1000) * 8 - material->transS * material->width * 16;
+    texMtx[3][1] = material->height * ((material->rotSin - material->rotCos) + 0x1000) * 8 +
+                   material->transT * material->height * 16;
+    texMtx[1][0] = (material->rotSin * FX_GetDivResult()) >> 12;
 }

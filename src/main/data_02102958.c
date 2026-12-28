@@ -2,10 +2,10 @@
 
 extern char data_0210286c;
 extern char data_0210285c;
-extern char data_02102854;
+extern char gNoconvMultibyteFuncs;
 
 void *data_02102958[3] = {
     &data_0210286c,
     &data_0210285c,
-    &data_02102854,
+    &gNoconvMultibyteFuncs,
 };

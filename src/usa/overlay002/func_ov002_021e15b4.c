@@ -3,13 +3,13 @@
 extern int Card_IsMonster(int id);
 extern int Card_HasSameName(int first,int second);
 extern int Ov002_GoesToGraveByOwnerAndKind(int a,int b);
-extern int Ov002_CountInDeck(int self,int arg1);
-extern int func_ov002_021ba668(int side,int id);
-extern void Ov002_QueueRemoveFromPlayByDeckId(int a,int b,int c,int d);
-extern void Ov002_QueueMoveCopyDeckToGrave(int a,int copy,int c);
-extern void func_ov002_021e2a4c(void);
-extern void func_ov002_021e2b6c(void);
-void func_ov002_021e15b4(int player,int id,int all,int flag) {
+extern int Ov002_CountInDeck(int player, int cardId);
+extern int Ov002_CountInExtraDeck(int side,int id);
+extern void Ov002_QueueRemoveFromPlayByDeckId(int player, int cardId, int all, int opposing);
+extern void Ov002_QueueMoveCopyDeckToGrave(int player, int copy, int opposingEffect);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
+void Ov002_SendDeckCardsToGraveOrRemoveById(int player,int id,int all,int flag) {
     Ov002CardWord *q;
     int sum;
     int count=0;
@@ -21,12 +21,12 @@ void func_ov002_021e15b4(int player,int id,int all,int flag) {
         return;
     }
     sum=Ov002_CountInDeck(player,(u16)id);
-    sum+=func_ov002_021ba668(player,id & 0xffff);
+    sum+=Ov002_CountInExtraDeck(player,id & 0xffff);
     if (sum==0) return;
-    func_ov002_021e2a4c();
+    Ov002_BeginEventGroup();
     i=count;
-    if (i < data_ov002_022cf08c.players[player & 1].deckCount) {
-        s=&data_ov002_022cf08c.players[player & 1]; p=s->deck;
+    if (i < gOv002_Duel.players[player & 1].deckCount) {
+        s=&gOv002_Duel.players[player & 1]; p=s->deck;
         do {
             if (Card_HasSameName(p->id,id) && (player ^ p->player)==0) {
                 if (all==0 && count!=0) break;
@@ -37,8 +37,8 @@ void func_ov002_021e15b4(int player,int id,int all,int flag) {
         } while (i<s->deckCount);
     }
     j=0;
-    if (j < data_ov002_022cf08c.players[player & 1].extraCount) {
-        s=&data_ov002_022cf08c.players[player & 1]; q=s->extra;
+    if (j < gOv002_Duel.players[player & 1].extraCount) {
+        s=&gOv002_Duel.players[player & 1]; q=s->extra;
         do {
             if (Card_HasSameName(q->id,id)) {
                 if (all==0 && count!=0) break;
@@ -48,5 +48,5 @@ void func_ov002_021e15b4(int player,int id,int all,int flag) {
             j++; q++;
         } while (j<s->extraCount);
     }
-    func_ov002_021e2b6c();
+    Ov002_EndEventGroup();
 }

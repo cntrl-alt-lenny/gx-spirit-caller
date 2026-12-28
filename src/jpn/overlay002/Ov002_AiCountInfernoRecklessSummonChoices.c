@@ -4,7 +4,7 @@
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_CountListableCards(int player, int card, int filter);
 
-void Ov002_AiCountInfernoRecklessSummonChoices(int player, int slotIndex) {
-    Ov002_CountListableCards(player, INFERNO_RECKLESS_SUMMON, Ov002_GetSlotCardId(player,
+int Ov002_AiCountInfernoRecklessSummonChoices(int player, int slotIndex) {
+    return Ov002_CountListableCards(player, INFERNO_RECKLESS_SUMMON, Ov002_GetSlotCardId(player,
             slotIndex));
 }

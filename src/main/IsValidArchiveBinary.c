@@ -1,15 +1,16 @@
-typedef struct {
+/* The start of an archive file (NARC). */
+typedef struct NarcHeader {
     unsigned int    magic;          /* +0x00 */
-    unsigned short  ver;            /* +0x04 */
-    unsigned short  n;              /* +0x06 */
-} hdr_0207de6c_t;
+    unsigned short  byteOrder;      /* +0x04 */
+    unsigned short  version;        /* +0x06 */
+} NarcHeader;
 
-int IsValidArchiveBinary(hdr_0207de6c_t *hdr) {
-    if (hdr->magic != 0x4352414e) {
+int IsValidArchiveBinary(NarcHeader *header) {
+    if (header->magic != 0x4352414e) {
         return 0;
     }
-    if (hdr->ver != 0xfffe) {
+    if (header->byteOrder != 0xfffe) {
         return 0;
     }
-    return hdr->n == 0x100;
+    return header->version == 0x100;
 }

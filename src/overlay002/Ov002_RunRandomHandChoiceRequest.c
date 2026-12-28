@@ -2,12 +2,12 @@
 #include "game/ov002_battle.h"
 
 extern unsigned int Ov002_Random(unsigned int upperBound);
-extern void Ov002_QueueCommand(unsigned short command, unsigned short, unsigned short,
-        unsigned short);
-extern void Ov002_QueueRemoveFromPlayByHandCopy(int player, Ov002CardWord *card, int flag);
+extern void Ov002_QueueCommand(unsigned short command, unsigned short a, unsigned short b,
+        unsigned short c);
+extern void Ov002_QueueRemoveFromPlayByHandCopy(int player, Ov002CardWord *card, int flags);
 extern void Ov002_QueueShowTargetCopy(int player, int area, int copy);
-extern void func_ov002_021e2b3c(void);
-extern void func_ov002_021e2c5c(void);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
 
 /* Count zero returns an index. Otherwise the first reply holds the last copy removed. */
 int Ov002_RunRandomHandChoiceRequest(int side, int flag, int count) {
@@ -21,7 +21,7 @@ int Ov002_RunRandomHandChoiceRequest(int side, int flag, int count) {
         }
         DUEL.replyValues[1] = count + indexOnly;
         if (!indexOnly) {
-            func_ov002_021e2b3c();
+            Ov002_BeginEventGroup();
         }
         DUEL.requestState++;
         return 0;
@@ -46,7 +46,7 @@ int Ov002_RunRandomHandChoiceRequest(int side, int flag, int count) {
         return 0;
     case 2:
         if (!indexOnly) {
-            func_ov002_021e2c5c();
+            Ov002_EndEventGroup();
         }
         return 1;
     }

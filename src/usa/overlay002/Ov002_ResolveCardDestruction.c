@@ -1,44 +1,36 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_effect_steps.h"
 
-struct Obj {
-    unsigned short f0;
-    unsigned short side : 1;
-    unsigned short rest : 15;
-    unsigned short a : 2;
-    unsigned short skip : 1;
-    unsigned short b : 13;
-    unsigned short f6;
-    unsigned short counts[2];
-};
-struct State { char pad[0x5a8]; int state; };
-extern struct State data_ov002_022ce1a8;
-
-extern void Ov002_DiscardHandCard(int arg0, int arg1, int arg2);
+extern void Ov002_DiscardHandCard(int player, int handIndex, int opposing);
 extern int Ov002_DrawCards(int player, int count);
-extern void func_ov002_021e2a4c(void);
-extern void func_ov002_021e2b6c(void);
-int Ov002_ResolveCardDestruction(struct Obj *p) {
-    int i, j, side;
-    int state;
-    if (p->skip) return 0;
-    switch (state = data_ov002_022ce1a8.state) {
-    case 0x80:
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
+
+/* targets[player] keeps how many cards each player discards, and so draws. */
+int Ov002_ResolveCardDestruction(Ov002Effect *effect) {
+    int i, j, player;
+    int step;
+
+    if (effect->effectNegated) {
+        return 0;
+    }
+    switch (step = EFFECTS.resolveResult) {
+    case RESOLVE_BEGIN:
         for (i = 0; i < 2; i++) {
-            side = data_ov002_022cf08c.turnPlayer ^ i;
-            p->counts[side] = data_ov002_022cf08c.players[side & 1].handCount;
-            for (j = data_ov002_022cf08c.players[side & 1].handCount - 1; j >= 0; j--) {
-                Ov002_DiscardHandCard(side, j, p->side != side ? 1 : 0);
+            player = DUEL.turnPlayer ^ i;
+            effect->targets[player] = DUEL.players[player & 1].handCount;
+            for (j = DUEL.players[player & 1].handCount - 1; j >= 0; j--) {
+                Ov002_DiscardHandCard(player, j, effect->player != player ? 1 : 0);
             }
         }
         return 0x7f;
     case 0x7f:
-        func_ov002_021e2a4c();
-        Ov002_DrawCards(data_ov002_022cf08c.turnPlayer, p->counts[data_ov002_022cf08c.turnPlayer]);
+        Ov002_BeginEventGroup();
+        Ov002_DrawCards(DUEL.turnPlayer, effect->targets[DUEL.turnPlayer]);
         return 0x7e;
     case 0x7e:
-        side = 1 - data_ov002_022cf08c.turnPlayer;
-        Ov002_DrawCards(side, p->counts[side]);
-        func_ov002_021e2b6c();
+        player = 1 - DUEL.turnPlayer;
+        Ov002_DrawCards(player, effect->targets[player]);
+        Ov002_EndEventGroup();
         return 0x7d;
     }
     return 0;

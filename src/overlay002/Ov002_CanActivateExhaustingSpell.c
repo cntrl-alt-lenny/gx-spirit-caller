@@ -30,7 +30,7 @@ struct F022066b0_Self {
     struct F022066b0_F2 f2;
 };
 
-extern int Ov002_CountSpellCountersOf(unsigned int v);
+extern int Ov002_CountSpellCountersOf(int v);
 
 int Ov002_CanActivateExhaustingSpell(struct F022066b0_Self *self) {
     int n = Ov002_CountSpellCountersOf(self->f2.bit0);

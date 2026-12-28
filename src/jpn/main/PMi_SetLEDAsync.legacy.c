@@ -1,4 +1,4 @@
-extern int PM_SendUtilityCommandAsync(int cmd, int callback, int);
+extern int PM_SendUtilityCommandAsync(unsigned int cmd, int callback, int arg);
 
 int PMi_SetLEDAsync(int mode, int callback, int arg) {
     int val;

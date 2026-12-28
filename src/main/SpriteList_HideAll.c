@@ -5,10 +5,10 @@ void SpriteList_HideAll(int engine) {
 
     switch (engine) {
     case ENGINE_MAIN:
-        queue = data_02103d6c[0];
+        queue = gSpriteQueues[0];
         break;
     case ENGINE_SUB:
-        queue = data_02103d6c[1];
+        queue = gSpriteQueues[1];
         break;
     default:
         queue = 0;

@@ -13,5 +13,5 @@ int Ov002_FitsSlotOpposingDefenceMonster(Ov002Effect *effect, int player, int sl
     if (SLOT(player, slot).value == 0) {
         return 0;
     }
-    return func_ov002_021c1d64(effect, player, slot) == 0;
+    return Ov002_IsSlotUnaffectedByEffect(effect, player, slot) == 0;
 }

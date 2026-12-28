@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 
-int func_ov002_0222a8e0(Ov002Effect *effect) {
+int Ov002_ResolveGrantSelfExtraAttack(Ov002Effect *effect) {
     int player = effect->player;
     int slot = effect->slot;
     int copy = effect->copy;

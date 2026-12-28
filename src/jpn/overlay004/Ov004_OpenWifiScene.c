@@ -18,7 +18,7 @@ int Ov004_OpenWifiScene(void) {
     Screen_Reset();
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
-    func_0208cba8();
+    GX_DisableBankForLCDC();
     MIi_CpuClearFast(OAM_HIDDEN, MAIN_OAM, OAM_SIZE);
     MIi_CpuClearFast(OAM_HIDDEN, SUB_OAM, OAM_SIZE);
     MIi_CpuClearFast(0, BG_PALETTE(0), PALETTES_SIZE);
@@ -42,18 +42,18 @@ int Ov004_OpenWifiScene(void) {
     SetPlanes(&REG_DB_DISPCNT, PLANE_OBJ, 1);
     GX_DispOn();
     REG_DB_DISPCNT |= DISPLAY_ON;
-    func_0201e78c();
+    Sprite_DoNothing();
     SpriteList_Create(ENGINE_MAIN);
     SpriteList_Create(ENGINE_SUB);
     Save_ReadFriends(gOv004_Scene.friends);
     VBlank_SetCallback(Ov004_PulseDialogColour);
     Ov004_LoadDialog(&gOv004_Dialog);
-    func_0203462c();
+    Wifi_StartLinkTask();
     Ov004_CreateWifiTask();
     scene->screen = SCREEN_MENU;
     scene->nextScreen = SCREEN_MENU;
     Ov004_OpenSearch();
-    func_0208e2f4(&REG_DB_BLDCNT, PLANE_BG2 | PLANE_BG3 | PLANE_OBJ, -16);
+    G2x_SetPlaneBrightness(&REG_DB_BLDCNT, PLANE_BG2 | PLANE_BG3 | PLANE_OBJ, -16);
     GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
     switch (Wireless_GetActivity()) {
     case LINK_NOTHING:
@@ -115,7 +115,7 @@ int Ov004_OpenWifiScene(void) {
             scene->step = STEP_SEARCH_WAIT;
             Ov004_OpenPanel(0);
         } else {
-            func_02033868(func_02032638());
+            Wifi_ResetMatch(Wifi_GetSession());
         }
     } else if (gSharedState.duelResult == 0) {
         int link = Wireless_GetActivity();

@@ -1,48 +1,45 @@
-typedef struct Node Node;
-struct Node {
-    unsigned short tag;
-    unsigned short info;
-    unsigned int size;
-    Node *next;
-    Node *prev;
-};
-extern unsigned int func_0207d78c(int *h, int *n, unsigned int addr, unsigned int size,
+#include "game/library_objects.h"
+
+extern unsigned int Heap_AllocateFromBlock(int *h, int *n, unsigned int addr, unsigned int size,
     unsigned short flag);
 
-unsigned int AllocFromHead_expheap(char *h, unsigned int size, unsigned int align) {
-    int *p = (int *)(h + 0x24);
-    int first_fit = (unsigned short)(*(unsigned short *)((char *)p + 0x12) & 1) == 0;
-    Node *best = 0;
-    Node *n;
-    unsigned int best_size = 0xffffffff;
-    unsigned int best_addr = 0;
+/* Searches the free list from its head for a block that holds `size` bytes at a multiple of
+ * `alignment`: the first one when bit 0 of allocMode is clear, else the smallest, stopping at one
+ * of exactly that size. Returns the address, or 0. */
+unsigned int AllocFromHead_expheap(void *heap, unsigned int size, unsigned int alignment) {
+    FndExpHeapBody *body = (FndExpHeapBody *)((FndHeapHead *)heap + 1);
+    int firstFit = (unsigned short)(body->allocMode & 1) == 0;
+    FndMBlock *best = 0;
+    FndMBlock *block;
+    unsigned int bestSize = 0xffffffff;
+    unsigned int bestStart = 0;
 
-    n = (Node *)p[0];
-    if (n != 0) {
-        unsigned int align_mask = align - 1;
+    block = body->freeList.head;
+    if (block != 0) {
+        unsigned int alignMask = alignment - 1;
 
-        align = ~align_mask;
+        alignment = ~alignMask;
         do {
-            unsigned int base = (unsigned int)(n + 1);
-            unsigned int cand = (align_mask + base) & align;
-            unsigned int nsize = n->size;
+            unsigned int base = (unsigned int)(block + 1);
+            unsigned int start = (alignMask + base) & alignment;
+            unsigned int blockSize = block->size;
 
-            if (nsize >= size + (cand - base) && best_size > nsize) {
-                best = n;
-                best_size = nsize;
-                best_addr = cand;
-                if (first_fit) {
+            if (blockSize >= size + (start - base) && bestSize > blockSize) {
+                best = block;
+                bestSize = blockSize;
+                bestStart = start;
+                if (firstFit) {
                     break;
                 }
-                if (nsize == size) {
+                if (blockSize == size) {
                     break;
                 }
             }
-            n = n->prev;
-        } while (n != 0);
+            block = block->next;
+        } while (block != 0);
     }
     if (best == 0) {
         return 0;
     }
-    return func_0207d78c(p, (int *)best, best_addr, size, 0);
+    return Heap_AllocateFromBlock((int *)body, (int *)best, bestStart, size, 0);
 }

@@ -1,24 +1,23 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_effect_steps.h"
 
-typedef struct {
-    unsigned short id;
-    unsigned short side:1;
-    unsigned short kind:5;
-    unsigned short rest:10;
-    unsigned short pad4:6;
-    unsigned short value:9;
-    unsigned short rest4:1;
-} Card;
+extern int Ov002_IsTrapMonster(int player, int slot);
 
-extern int Ov002_IsTrapMonster(int a0, int a1);
-extern int func_ov002_021c2084(Card *card, int side, int slot, int check);
-int Ov002_CanDestroyOtherFaceUpSpellTrap(Card *card, int side, int slot) {
-    char *base;
-    if (slot < 5) {
-        if (Ov002_IsTrapMonster(side, slot) == 0) return 0;
+/* A face-up card other than the effect's own; a monster zone only when it holds a Trap
+ * Monster. */
+int Ov002_CanDestroyOtherFaceUpSpellTrap(Ov002Effect *effect, int player, int slot) {
+    if (slot < MONSTER_SLOTS) {
+        if (Ov002_IsTrapMonster(player, slot) == 0) {
+            return 0;
+        }
     }
-    if (data_ov002_022cf16c.players[side & 1].slots[slot].card.id == 0) return 0;
-    if (data_ov002_022cf16c.players[side & 1].slots[slot].active == 0) return 0;
-    if ((data_ov002_022cf16c.players[side & 1].slots[slot].card.index * 2 + data_ov002_022cf16c.players[side & 1].slots[slot].card.player) == card->value) return 0;
-    return func_ov002_021c2084(card, side, slot, 0) != 0;
+    if (SLOT(player, slot).card.id == 0) {
+        return 0;
+    }
+    if (SLOT(player, slot).faceUp == 0) {
+        return 0;
+    }
+    if (COPY(SLOT(player, slot).card) == effect->copy) {
+        return 0;
+    }
+    return func_ov002_021c2084(effect, player, slot, 0) != 0;
 }

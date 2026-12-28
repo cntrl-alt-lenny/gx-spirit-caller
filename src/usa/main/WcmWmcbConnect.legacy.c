@@ -1,89 +1,96 @@
 #include <nitro/wcm.h>
+#include "game/library_objects.h"
+#include "../game/wireless_library.h"
 
-typedef struct {
-    unsigned short pad0, state, pad4, pad6, kind, value, padc, result;
-} Event;
+#define MAX_AID 2007            /* the highest number an 802.11 access point gives */
 
-extern void *gWcmWork;
-extern void WcmWmcbStartDCF(Event *self);
-extern void WcmNotify(int a, int b, int c, int d);
-extern int WM_StartDCF(void (*callback)(Event *), void *buffer, unsigned int size);
+extern WcmWork *gWcmWork;
+extern void WcmWmcbStartDCF(WmEvent *event);
+/* `line` grows with the place of the call: a line number of the original file (guess). */
+extern void WcmNotify(int result, int bssDesc, int detail, int line);
+extern int WM_StartDCF(int callback, void *buffer, unsigned int size);
 
-void WcmWmcbConnect(Event *self) {
-    switch (self->state) {
-    case 0:
-        switch ((int)self->kind) {
-        case 8:
-        case 9:
-            switch (*(int *)((char *)gWcmWork + 0x2260)) {
-            case 10:
-                *(unsigned short *)((char *)gWcmWork + 0x2282) = 0;
-            case 8:
-                WcmSetPhase(12);
+/* The callback of WM_StartConnectEx, also called when the connection ends. Once connected it starts
+ * the data transfer; a refused connection ends in a reset, which reports it. */
+void WcmWmcbConnect(WmEvent *event) {
+    switch (event->connect.error) {
+    case WM_ERRCODE_SUCCESS:
+        switch ((int)event->connect.state) {
+        case WM_STATECODE_BEACON_LOST:
+        case WM_STATECODE_DISCONNECTED:
+            switch (gWcmWork->phase) {
+            case WCM_PHASE_DISCONNECTING:
+                gWcmWork->aid = 0;
+                /* fall through */
+            case WCM_PHASE_CONNECTING:
+                WcmSetPhase(WCM_PHASE_ERROR);
                 return;
-            case 9:
-                *(unsigned short *)((char *)gWcmWork + 0x2282) = 0;
-                *(unsigned short *)((char *)gWcmWork + 0x2280) = 6;
-            case 12:
+            case WCM_PHASE_CONNECTED:
+                gWcmWork->aid = 0;
+                gWcmWork->notifyId = WCM_NOTICE_DISCONNECT;
+                /* fall through */
+            case WCM_PHASE_ERROR:
                 WcmWmReset();
                 return;
             default:
                 break;
             }
             break;
-        case 7:
-            if (*(int *)((char *)gWcmWork + 0x2260) == 12) {
-                WcmSetPhase(8);
+        case WM_STATECODE_CONNECTED:
+            if (gWcmWork->phase == WCM_PHASE_ERROR) {
+                WcmSetPhase(WCM_PHASE_CONNECTING);
                 WcmWmReset();
                 return;
             }
-            if (self->value >= 1 && self->value <= 0x7d7) {
-                *(unsigned short *)((char *)gWcmWork + 0x2282) = self->value;
-                switch (WM_StartDCF(WcmWmcbStartDCF, (char *)gWcmWork + 0x1500, 0x620)) {
-                case 2:
+            if (event->connect.aid >= 1 && event->connect.aid <= MAX_AID) {
+                gWcmWork->aid = event->connect.aid;
+                switch (WM_StartDCF((int)WcmWmcbStartDCF, gWcmWork->recvBuffer,
+                    sizeof(gWcmWork->recvBuffer))) {
+                case WM_ERRCODE_OPERATING:
                     return;
-                case 8:
-                    WcmSetPhase(12);
-                    WcmNotify(1, (int)((char *)gWcmWork + 0x2140), 0, 0x7ed);
+                case WM_ERRCODE_FIFO_ERROR:
+                    WcmSetPhase(WCM_PHASE_ERROR);
+                    WcmNotify(WCM_RESULT_FAILED, (int)gWcmWork->bssDesc, 0, 2029);
                     return;
-                case 3:
+                case WM_ERRCODE_ILLEGAL_STATE:
                 default:
-                    WcmSetPhase(11);
-                    WcmNotify(7, (int)((char *)gWcmWork + 0x2140), 0, 0x7f6);
+                    WcmSetPhase(WCM_PHASE_FATAL);
+                    WcmNotify(WCM_RESULT_FATAL, (int)gWcmWork->bssDesc, 0, 2038);
                     return;
                 }
             }
             WcmWmReset();
             return;
-        case 6:
-        case 26:
+        case WM_STATECODE_CONNECT_START:
+        case WM_STATECODE_DISCONNECTED_FROM_MYSELF:
             break;
-        case 0:
+        case WM_STATECODE_PARENT_START:
         default:
-            WcmSetPhase(11);
-            WcmNotify(7, (int)((char *)gWcmWork + 0x2140), self->kind, 0x804);
+            WcmSetPhase(WCM_PHASE_FATAL);
+            WcmNotify(WCM_RESULT_FATAL, (int)gWcmWork->bssDesc, event->connect.state, 2052);
             return;
         }
         break;
-    case 1:
-        *(unsigned short *)((char *)gWcmWork + 0x22f8) = self->result;
-    case 6:
+    case WM_ERRCODE_FAILED:
+        gWcmWork->connectResult = event->connect.statusCode;
+        /* fall through */
+    case WM_ERRCODE_INVALID_PARAM:
     case 11:
     case 12:
-        WcmSetPhase(8);
+        WcmSetPhase(WCM_PHASE_CONNECTING);
         WcmWmReset();
         return;
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 7:
-    case 8:
-    case 9:
-    case 10:
+    case WM_ERRCODE_OPERATING:
+    case WM_ERRCODE_ILLEGAL_STATE:
+    case WM_ERRCODE_WM_DISABLE:
+    case WM_ERRCODE_NO_DATASET:
+    case WM_ERRCODE_NO_CHILD:
+    case WM_ERRCODE_FIFO_ERROR:
+    case WM_ERRCODE_TIMEOUT:
+    case WM_ERRCODE_SEND_QUEUE_FULL:
     default:
-        WcmSetPhase(11);
-        WcmNotify(7, (int)((char *)gWcmWork + 0x2140), 0, 0x81b);
+        WcmSetPhase(WCM_PHASE_FATAL);
+        WcmNotify(WCM_RESULT_FATAL, (int)gWcmWork->bssDesc, 0, 2075);
         break;
     }
 }

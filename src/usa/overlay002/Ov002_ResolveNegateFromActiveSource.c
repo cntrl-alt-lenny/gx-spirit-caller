@@ -10,17 +10,18 @@ struct Event {
     u16 pad3 : 1;
 };
 
+struct Ov002Effect;
 extern int Ov002_ResolveNegateAndMarkSpellOrTrap(void *self, struct Event *previous);
 
 int Ov002_ResolveNegateFromActiveSource(struct Event *self, struct Event *event) {
     int player = self->player;
     int idx = self->idx;
-    Ov002CardWord *w = &data_ov002_022cf08c.players[player & 1].slots[idx].card;
+    Ov002CardWord *w = &gOv002_Duel.players[player & 1].slots[idx].card;
 
     if (self->value != w->index * 2 + w->player) {
         return 0;
     }
-    if (data_ov002_022cf08c.players[player & 1].slots[idx].active == 0) {
+    if (gOv002_Duel.players[player & 1].slots[idx].active == 0) {
         return 0;
     }
     return Ov002_ResolveNegateAndMarkSpellOrTrap(self, event);

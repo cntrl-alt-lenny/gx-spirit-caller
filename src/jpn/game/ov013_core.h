@@ -6,7 +6,7 @@
  * overlay 0, which has the windows, the menus, the scripts and the fades.
  *
  * Here the main engine has the lower screen. The scripts are /BSC/*.bysc, the pictures
- * /BustupBG/b_bg*. The table of scenes in main (data_020c4124) calls the scene "Academia".
+ * /BustupBG/b_bg*. The table of scenes in main (gSceneTable) calls the scene "Academia".
  *
  * The code was probably made from that of the player's room, overlay 12: some paths, some variables
  * and four steps of Ov013_UpdateAcademy are about the room and have no use here. */
@@ -133,7 +133,7 @@ typedef struct {
     BackgroundPaths backgrounds;    /* 0x20 */
     int unk28[15];
 } AcademyFiles;
-extern const AcademyFiles data_ov013_021cb670;
+extern const AcademyFiles gOv013_AcademyFiles;
 
 /* The menus of the objects in the player's room. */
 typedef struct {
@@ -145,7 +145,7 @@ typedef struct {
 typedef struct {
     RoomMenu menus[6];
 } RoomMenus;
-extern RoomMenus data_ov013_021cb6d4;
+extern RoomMenus gOv013_RoomMenus;
 
 /* The steps, in order. */
 extern int Ov013_InitAcademy(void);
@@ -155,9 +155,9 @@ extern int Ov013_FinishAcademy(void);
 extern void Ov013_FreeAcademy(void);
 
 extern void Ov013_OnVBlank(void);
-extern void func_ov013_021c9f18(void);          /* frees AcademyWork.unk208 */
+extern void Ov013_FreeOptionalWorkBlock(void);          /* frees AcademyWork.unk208 */
 extern void Ov013_LoadNewBackground(void);
-extern void Ov013_LoadBackgrounds(int unk0);
+extern void Ov013_LoadBackgrounds(int unused);
 extern void Ov013_ScrollBackgrounds(void);
 extern int Ov013_GetPageCount(void);
 extern void Ov013_OpenPlaceMenu(int page);
@@ -196,7 +196,7 @@ extern u32 ReferenceRoom_ChooseScripts(int mode);
 extern void Store_GetScriptPath(int script, char *path);  /* the path of a script in the store */
 extern void ReferenceRoom_GetScriptPath(int script, char *path);  /* in the reference room */
 extern void Academy_GetScriptPath(int script, char *path);   /* one of the two */
-extern int ReferenceRoom_GiveCard(int flag); /* gives a card for one of SCRIPT_CL_... */
+extern int ReferenceRoom_GiveCard(int scriptBit);   /* gives a card for one of SCRIPT_CL_... */
 /* Bits of some scripts that come afterwards, called as in their paths. In the store PRE is a
  * present; in the reference room CL is cleared: a finished tutorial (TT) or duel puzzle (TU). */
 enum {

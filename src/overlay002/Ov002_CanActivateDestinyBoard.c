@@ -27,7 +27,7 @@ struct F02203840_Self {
     struct F02203840_F2 f2;
 };
 
-extern int Ov002_FindFreeSpellZone(unsigned int self);
+extern int Ov002_FindFreeSpellZone(int self);
 
 int Ov002_CanActivateDestinyBoard(struct F02203840_Self *self) {
     return Ov002_FindFreeSpellZone(self->f2.bit0) >= 0;

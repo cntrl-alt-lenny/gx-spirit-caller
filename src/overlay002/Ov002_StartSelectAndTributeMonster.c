@@ -2,21 +2,22 @@
 
 extern char *Card_GetName(int id);
 extern int Card_GetAttack(int id);
-extern int Ov002_GetSlotAttack(int, int);
-extern int Ov002_GetSlotBaseAttack(int, int);
+extern int Ov002_GetSlotAttack(int player, int slot);
+extern int Ov002_GetSlotBaseAttack(int player, int slot);
 extern int Ov002_GetSlotLevel(int player, int slot);
-extern void func_ov002_021deb28(int, int);
-extern void Ov002_AddPlayerEffect(int player, int, int, int);
+extern void Ov002_TributeOwnSlot(int player, int slot);
+extern void Ov002_AddPlayerEffect(int player, int effectId, int kindAndParameter, int value);
 extern int Ov002_FitsSlotTributeByStats(Ov002Effect *effect, int player, int slot);
-extern int Ov002_StartMarkOncePerTurn(Ov002Effect *effect, int);
-extern int Ov002_CountSlotsWhere(void *effect, int (*test)());
+extern int Ov002_StartMarkOncePerTurn(Ov002Effect *effect, Ov002Effect *previous);
+extern int Ov002_CountSlotsWhere(void *effect, Ov002SlotTest test);
 extern int Ov002_IsTargetPicked(void);
 extern void Ov002_FormatText(char *destination, int format, const char *replacement);
 
-/* Some effects save the tribute's stats or copy in the target words for later steps. */
-int Ov002_StartSelectAndTributeMonster(Ov002Effect *effect, int previous) {
+/* The player picks a monster to tribute as the cost. Some effects save its stats, id or copy in
+ * the target words for later steps. */
+int Ov002_StartSelectAndTributeMonster(Ov002Effect *effect, Ov002Effect *previous) {
     char prompt[0x200];
-    int (*test)();
+    Ov002SlotTest test;
     int tributeId;
     int player, slot;
 
@@ -26,7 +27,7 @@ int Ov002_StartSelectAndTributeMonster(Ov002Effect *effect, int previous) {
     switch (EFFECTS.startState) {
     case 0:
         tributeId = 0;
-        test = Ov002_EffectFitsSlot;
+        test = (Ov002SlotTest)Ov002_EffectFitsSlot;
         switch (effect->id) {
         case KURIBOH:
             tributeId = KURIBOH;
@@ -41,7 +42,7 @@ int Ov002_StartSelectAndTributeMonster(Ov002Effect *effect, int previous) {
             tributeId = GEARFRIED_THE_IRON_KNIGHT;
             break;
         case SPIRITUAL_WIND_ART_MIYABI:
-            test = Ov002_FitsSlotTributeByStats;
+            test = (Ov002SlotTest)Ov002_FitsSlotTributeByStats;
             break;
         case 0x19b5:
             tributeId = CYBER_DRAGON;
@@ -90,6 +91,7 @@ int Ov002_StartSelectAndTributeMonster(Ov002Effect *effect, int previous) {
                 break;
             case SPIRITUAL_EARTH_ART_KUROGANE: {
                 Ov002Slot *slots = DUEL.players[player & 1].slots;
+
                 effect->targets[1] = COPY(slots[slot].card);
                 break;
             }
@@ -111,6 +113,7 @@ int Ov002_StartSelectAndTributeMonster(Ov002Effect *effect, int previous) {
                 break;
             case LINEAR_ACCELERATOR_CANNON: {
                 Ov002Slot *selected = &SLOT(player, slot);
+
                 effect->targets[0] = (Card_GetAttack(selected->card.id) + 1) >> 1;
                 if (effect->event != EVENT_USE_SPELL_TRAP_TABLE) {
                     Ov002_AddPlayerEffect(effect->player, effect->id, 1, effect->copy);
@@ -118,7 +121,7 @@ int Ov002_StartSelectAndTributeMonster(Ov002Effect *effect, int previous) {
                 break;
             }
             }
-            func_ov002_021deb28(player, slot);
+            Ov002_TributeOwnSlot(player, slot);
             return 1;
         }
         --EFFECTS.startState;

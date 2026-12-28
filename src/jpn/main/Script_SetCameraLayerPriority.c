@@ -1,7 +1,7 @@
-/* Replace the low two bits of the background control register. */
-int Script_SetCameraLayerPriority(char *object) {
-    volatile unsigned short *reg = (volatile unsigned short *)0x4000008;
-    signed short priority = *(signed short *)(object + 0xc8);
-    *reg = (unsigned short)((*reg & ~3) | priority);
+#include "../game/script_objects.h"
+
+/* Gives BG0, the layer of the 3D picture, the priority of the camera. */
+int Script_SetCameraLayerPriority(ScriptCamera *camera) {
+    REG_BG0CNT = (u16)((REG_BG0CNT & ~BGCNT_PRIORITY) | camera->priority);
     return 1;
 }

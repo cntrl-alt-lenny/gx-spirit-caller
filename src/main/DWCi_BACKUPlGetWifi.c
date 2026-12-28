@@ -1,5 +1,5 @@
-extern char data_0219da7c[];
+extern char gDwcBackupWifiInfo[];
 
 char *DWCi_BACKUPlGetWifi(void) {
-    return data_0219da7c;
+    return gDwcBackupWifiInfo;
 }

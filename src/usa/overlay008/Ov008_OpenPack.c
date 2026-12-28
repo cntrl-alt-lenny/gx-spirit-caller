@@ -253,7 +253,7 @@ int Ov008_InitOpeningPage(void) {
 
     gOv008_OpeningPage.cards = Task_PostLocked(
         gOv008_OpeningPage.count * (CARDS_IN_PACK * sizeof(u16)), 4, 0);
-    func_0208e2f4(&REG_DB_BLDCNT, PLANE_BG0 | PLANE_BG1 | PLANE_BG2 | PLANE_BG3 | PLANE_OBJ, 0);
+    G2x_SetPlaneBrightness(&REG_DB_BLDCNT, PLANE_BG0 | PLANE_BG1 | PLANE_BG2 | PLANE_BG3 | PLANE_OBJ, 0);
     REG_DB_DISPCNT &= ~WINDOWS_MASK;
     return 1;
 }

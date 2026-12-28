@@ -1,16 +1,17 @@
 #include <nitro/os_irq.h>
 #include <nnsys/fnd.h>
 
-extern void FreeCommandBuffer(void *buffer);
+struct StreamCommand;
+extern void FreeCommandBuffer(struct StreamCommand *buffer);
 
-typedef struct {
+typedef struct StreamCommand {
     char _pad[8];
-    int  f_8;
-} Node0208a6b8;
+    struct SndArcStrmPlayer *player;
+} StreamCommand;
 
-void RemoveCommandByPlayer(void *list, int target) {
-    Node0208a6b8 *next;
-    Node0208a6b8 *node;
+void RemoveCommandByPlayer(void *list, struct SndArcStrmPlayer *target) {
+    StreamCommand *next;
+    StreamCommand *node;
     int irq;
 
     irq = OS_DisableIrq();
@@ -18,7 +19,7 @@ void RemoveCommandByPlayer(void *list, int target) {
     node = NNS_FndGetNextListObject(list, 0);
     while (node != 0) {
         next = NNS_FndGetNextListObject(list, node);
-        if (node->f_8 == target) {
+        if (node->player == target) {
             NNS_FndRemoveListObject(list, node);
             FreeCommandBuffer(node);
         }

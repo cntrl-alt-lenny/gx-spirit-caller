@@ -1,7 +1,12 @@
-/* RtcGetResultCallback: write u32 at data_021a8358+0x20. */
+typedef struct {
+    unsigned char unk00[0x20];
+    int result; /* 0x20: what RTC_GetDate and RTC_GetTime return */
+} RtcWork;
 
-extern char data_021a8358[];
+extern RtcWork gRtcState;
 
-void RtcGetResultCallback(void *p) {
-    *(void **)(data_021a8358 + 0x20) = p;
+/* RtcCommonCallback calls it with the result of a request to the clock (0 is success) and the
+ * request's argument. */
+void RtcGetResultCallback(int result, int unused) {
+    gRtcState.result = result;
 }

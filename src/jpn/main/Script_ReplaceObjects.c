@@ -1,86 +1,58 @@
 #include <nitro/mi.h>
 
-typedef struct {
-    unsigned kind;
-    void *value;
-    unsigned arg;
-} Rec;
+#include "../game/script_objects.h"
 
-typedef struct {
-    unsigned a;
-    unsigned *list;
-    unsigned flags;
-    unsigned c, d;
-    int n;
-    Rec entries[128];
-} Obj;
-
-typedef struct Obj27144 Obj27144;
-typedef struct Obj28804 Obj28804;
-extern struct {
-    int a;
-    int index;
-    char pad[0x2c];
-    Obj objects[1];
-} data_02194260; /* Assembly Fill32 consumes value, destination and byte count. */
-extern int Script_CreateObjects(char *script, unsigned *list);
-extern int Script_ReleaseSharedObject(int *p);
-extern int Script_ReleaseCamera(int *p);
-extern int Script_ReleaseLightSet(int *value);
-extern int Script_ReleaseModel(void *p);
-extern int Script_ReleaseBackground(Obj27144 *p);
-extern int Script_ReleaseSprite(Obj28804 *p);
-extern int Script_ReleaseEffect(int *p);
-
-int Script_ReplaceObjects(Obj *obj, unsigned *list) {
+/* Releases the objects of a script and puts another list of commands into its slot. A null
+ * script means the current one. */
+int Script_ReplaceObjects(Script *script, u32 *commands) {
     int i;
-    Rec *entry;
-    unsigned *p;
-    char *base = (char *)&data_02194260;
+    ScriptEntry *entry;
+    const u32 *command;
+    ScriptPlayer *player = &gScriptPlayer;
 
-    if (obj == 0) {
-        obj = (Obj *)(base + 0x34 + *(int *)(base + 4) * 0x618);
+    if (script == 0) {
+        script = &player->slots[player->current];
     }
-    for (i = 0; i < obj->n; i++) {
-        entry = &obj->entries[i];
-        switch (entry->kind) {
-        case 0:
-            Script_ReleaseSharedObject(entry->value);
+    for (i = 0; i < script->count; i++) {
+        entry = &script->entries[i];
+        switch (entry->type) {
+        case OBJECT_SHARED:
+            Script_ReleaseSharedObject(entry->object);
             break;
-        case 1:
-            Script_ReleaseCamera(entry->value);
+        case OBJECT_CAMERA:
+            Script_ReleaseCamera(entry->object);
             break;
-        case 2:
-            Script_ReleaseLightSet(entry->value);
+        case OBJECT_LIGHTS:
+            Script_ReleaseLightSet(entry->object);
             break;
-        case 3:
-            Script_ReleaseModel(entry->value);
+        case OBJECT_3D:
+            Script_ReleaseModel(entry->object);
             break;
-        case 4:
-            Script_ReleaseBackground(entry->value);
+        case OBJECT_BACKGROUND:
+            Script_ReleaseBackground(entry->object);
             break;
-        case 5:
-            Script_ReleaseSprite(entry->value);
+        case OBJECT_SPRITE:
+            Script_ReleaseSprite(entry->object);
             break;
-        case 6:
-            Script_ReleaseEffect(entry->value);
+        case OBJECT_EFFECT:
+            Script_ReleaseEffect(entry->object);
             break;
         }
     }
-    Fill32(0, obj, 0x618);
-    obj->list = list;
-    p = obj->list;
-    for (;; p++) {
-        unsigned kind = *p >> 24;
+    Fill32(0, script, sizeof(Script));
+    script->commands = commands;
+    command = script->commands;
+    for (;; command++) {
+        u32 kind = *command >> 24;
 
         if (kind == 0) {
             return 0;
         }
-        if (kind == 0xf1) {
-            obj->n = Script_CreateObjects((char *)obj, p);
+        if (kind == SCRIPT_BEGIN >> 24) {
+            script->count = Script_CreateObjects(script, command);
             break;
         }
     }
-    obj->flags |= 8;
+    script->requests |= REQUEST_REPLACED;
     return 1;
 }

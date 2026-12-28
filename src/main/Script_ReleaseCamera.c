@@ -1,10 +1,12 @@
+#include "game/script_objects.h"
+
 extern int Script_FreeCameraMotions(void *);
 
-int Script_ReleaseCamera(int *p) {
-    if (*p == 0) {
+int Script_ReleaseCamera(ScriptCamera *camera) {
+    if (camera->state.pc == 0) {
         return 0;
     }
-    *p = 0;
-    Script_FreeCameraMotions(p);
+    camera->state.pc = 0;
+    Script_FreeCameraMotions(camera);
     return 1;
 }

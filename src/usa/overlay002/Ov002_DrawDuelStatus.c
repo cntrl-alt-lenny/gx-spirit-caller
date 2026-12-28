@@ -3,7 +3,7 @@
 
 extern int Link_GetKind(void);
 extern int Link_GetSignalStrength(void);
-extern unsigned char data_ov002_022d0e9c[];
+extern unsigned char gOv002_DuelSpriteOamManager[];
 extern void Ov002_DrawLifePointChange(Ov002StatusPanel *self, int side);
 extern void Ov002_DrawBattleValues(Ov002StatusPanel *status, int side);
 extern void Ov002_DrawLifePoints(Ov002StatusPanel *self, int side);
@@ -26,7 +26,7 @@ void Ov002_DrawDuelStatus(Ov002StatusPanel *self) {
         int tile = (0x4380 + (Link_GetSignalStrength() << 8)) / 32;
         sprite.attr = 0x40ef2001;
         sprite.tile = tile;
-        NNS_G2dEntryOamManagerOam(data_ov002_022d0e9c, &sprite, 1);
+        NNS_G2dEntryOamManagerOam(gOv002_DuelSpriteOamManager, &sprite, 1);
     }
     if (self->slide == 0) {
         return;

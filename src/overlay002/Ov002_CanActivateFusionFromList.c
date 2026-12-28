@@ -1,14 +1,14 @@
 #include "game/ov002_effect_steps.h"
 
 extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CanSpecialSummon(int);
+extern int Ov002_CanSpecialSummon(int player);
 
+/* The acting side can Special Summon and has a Fusion Monster to choose for this card. */
 int Ov002_CanActivateFusionFromList(Ov002Effect *effect) {
-    unsigned int swapPlayer = effect->swapPlayer;
-    unsigned int player = effect->player ^ swapPlayer;
-    int (*canSummon)(int) = (int (*)(int))Ov002_CanSpecialSummon;
+    u32 swapPlayer = effect->swapPlayer;
+    u32 player = effect->player ^ swapPlayer;
 
-    if (canSummon(player) == 0) {
+    if (Ov002_CanSpecialSummon(player) == 0) {
         return 0;
     }
     if (Ov002_CountActiveCards(NON_FUSION_AREA) != 0) {

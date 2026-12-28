@@ -2,11 +2,8 @@
 
 extern int Card_IsToken(int id);
 
-int Ov002_FitsSlotAffectedToken(Ov002Effect *effect, int player, int targetSlot) {
-    Ov002CardWord *slot = (Ov002CardWord *)(((char *)&DUEL) + (player & 1) *
-            (int)sizeof(Ov002Player) +
-            targetSlot * (int)sizeof(Ov002Slot) + 0x30);
-    int id = slot->id;
+int Ov002_FitsSlotAffectedToken(Ov002Effect *effect, int player, int slot) {
+    int id = SLOT(player, slot).card.id;
 
     if (id == 0) {
         return 0;
@@ -14,5 +11,5 @@ int Ov002_FitsSlotAffectedToken(Ov002Effect *effect, int player, int targetSlot)
     if (Card_IsToken(id) == 0) {
         return 0;
     }
-    return func_ov002_021c1e44(effect, player, targetSlot) == 0;
+    return Ov002_IsSlotUnaffectedByEffect(effect, player, slot) == 0;
 }

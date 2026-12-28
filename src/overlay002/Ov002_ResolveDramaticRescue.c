@@ -1,90 +1,103 @@
 #include "game/ov002_choice_ids.h"
-#include "game/ov002_duel.h"
+#include "game/ov002_effect_steps.h"
 
-typedef struct { u16 w0; u16 bit0:1; u16 pad1:13; u16 bit14:1; u16 pad15:1; } S021ff3bc;
-struct node { char pad[8]; u16 arr8[5]; u16 f18; };
-struct Input { u16 id; u16 side:1; u16 rest:15; u16 pad; u16 count:8; u16 rest2:8; };
-struct State { char pad[0x494]; u32 index; u16 list[128]; char tail[0x10]; int state; };
-extern struct State data_ov002_022ce288;
+/* The next free place in EFFECTS.extraTargets is in the low bits of this word. */
+#define EXTRA_CURSOR (*(u32 *)EFFECTS.pad494)
 
-extern u16 data_ov002_022ce720[];
-extern int data_ov002_022cd744[];
+extern u16 gOv002_ExtraTargets[]; /* EFFECTS.extraTargets */
 
 extern int Card_IsAmazoness(int id);
-extern void Ov002_ShowPrompt(int player,int text);
-extern int Ov002_GetSlotCardId(int player,int slot);
-extern int Ov002_ReturnSlotsToHand(int,int);
-extern void Ov002_QueueSetHandOpen(int player,int open);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(S021ff3bc *effect,int);
-extern int Ov002_GetOwnListableHandAction(int,int,int);
-extern u16 Ov002_GetTargetSlot(struct node *,int);
-extern int Ov002_CountListableCards(int player,int card,int filter);
-extern void func_ov002_022592ec(int filter);
+extern int Ov002_ReturnSlotsToHand(Ov002Effect *effect, int mask);
+extern void Ov002_QueueSetHandOpen(int player, int open);
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
+extern int Ov002_GetOwnListableHandAction(int a, int b, int c);
+extern void func_ov002_022592ec(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
-extern void Ov002_RequestCardPrompt(int player,int effectId);
-extern void func_ov002_0227adb8(int player,void *card,int faceUp,int sourceAndFlags);
-extern void Ov002_AiPickTarget(int player,int policy,int filter);
-int Ov002_ResolveDramaticRescue(struct Input *self, struct node *node) {
-    int i, mask, side, slot, v;
-    switch (data_ov002_022ce288.state) {
+extern void Ov002_RequestCardPrompt(int player, int effectId);
+extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
+
+/* Returns the Amazoness monsters among the targets of the previous effect to the hand and stores
+ * their copies in the extra targets. Then a monster is summoned from the hand, if one may be. */
+int Ov002_ResolveDramaticRescue(Ov002Effect *effect, Ov002Effect *previous) {
+    int i, mask, side, slot, target;
+
+    switch (EFFECTS.resolveResult) {
     case 0x80:
-        mask=0;
-        for(i=0;i<((struct Input *)node)->count;i++) {
-            v=Ov002_GetTargetSlot(node,i);
-            slot=(u8)((u16)v>>8);
-            if((u32)slot<=4) {
-                side=(u8)v;
-                if(data_ov002_022cf16c.players[side&1].slots[slot].active!=0) {
-                    if(Card_IsAmazoness(Ov002_GetSlotCardId(side,slot))!=0)
-                        mask|=1<<(slot+(side<<4));
+        mask = 0;
+        for (i = 0; i < previous->targetCount; i++) {
+            target = Ov002_GetTargetSlot(previous, i);
+            slot = (u8)((u16)target >> 8);
+            if ((u32)slot <= LAST_MONSTER_SLOT) {
+                side = (u8)target;
+                if (DUEL.players[side & 1].slots[slot].active != 0) {
+                    if (Card_IsAmazoness(Ov002_GetSlotCardId(side, slot)) != 0) {
+                        mask |= 1 << (slot + (side << 4));
+                    }
                 }
             }
         }
-        mask=Ov002_ReturnSlotsToHand((int)self,mask);
-        if(mask==0) return 0;
-        data_ov002_022ce720[(data_ov002_022ce288.index&127)]=0;
-        for(side=0;side<2;side++) {
+        mask = Ov002_ReturnSlotsToHand(effect, mask);
+        if (mask == 0) {
+            return 0;
+        }
+        gOv002_ExtraTargets[EXTRA_CURSOR & 127] = 0;
+        for (side = 0; side < 2; side++) {
             int slot;
-            for(slot=0;slot<=4;slot++) {
-                if(mask & (1<<(slot+(side<<4)))) {
-                    Ov002CardWord *s = &data_ov002_022cf16c.players[side&1].slots[slot].card;
-                    data_ov002_022ce288.list[(data_ov002_022ce288.index&127)]++;
-                    data_ov002_022ce288.list[(data_ov002_022ce288.index+data_ov002_022ce288.list[(data_ov002_022ce288.index&127)])&127]=s->player + (s->index << 1);
+
+            for (slot = 0; slot <= LAST_MONSTER_SLOT; slot++) {
+                if (mask & (1 << (slot + (side << 4)))) {
+                    Ov002CardWord *card = &DUEL.players[side & 1].slots[slot].card;
+
+                    EFFECTS.extraTargets[EXTRA_CURSOR & 127]++;
+                    EFFECTS.extraTargets[(EXTRA_CURSOR + EFFECTS.extraTargets[EXTRA_CURSOR & 127]) &
+                                         127] = card->player + (card->index << 1);
                 }
             }
         }
         return 0x7f;
     case 0x7f:
-        if(Ov002_CanActivateSpecialSummonWithFreeZone((S021ff3bc *)self,(int)node)==0) return 0;
-        side=self->side;
-        i=0;
-        if((u32)i<data_ov002_022cf16c.players[side&1].handCount) do {
-            if(Ov002_CountListableCards(side,self->id,i)!=0) {
-                Ov002_ShowPrompt(self->side,MSG_SUMMON_FROM_HAND);
-                return 0x7e;
-            }
-            side=self->side;
-            i++;
-        } while((u32)i<data_ov002_022cf16c.players[side&1].handCount);
-        Ov002_ShowPrompt(side,MSG_NO_SUMMON);
+        if (Ov002_CanActivateSpecialSummonWithFreeZone(effect, previous) == 0) {
+            return 0;
+        }
+        side = effect->player;
+        i = 0;
+        if ((u32)i < DUEL.players[side & 1].handCount) {
+            do {
+                if (Ov002_CountListableCards(side, effect->id, i) != 0) {
+                    Ov002_ShowPrompt(effect->player, MSG_SUMMON_FROM_HAND);
+                    return 0x7e;
+                }
+                side = effect->player;
+                i++;
+            } while ((u32)i < DUEL.players[side & 1].handCount);
+        }
+        Ov002_ShowPrompt(side, MSG_NO_SUMMON);
         return 0x78;
     case 0x7e:
-        side=self->side;
-        if(data_ov002_022cd744[side]==1) Ov002_AiPickTarget(side,self->id,(int)Ov002_GetOwnListableHandAction);
-        else func_ov002_022592ec((int)Ov002_GetOwnListableHandAction);
+        side = effect->player;
+        if (PLAYER_TYPE[side] == COMPUTER_PLAYER) {
+            Ov002_AiPickTarget(side, effect->id, Ov002_GetOwnListableHandAction);
+        } else {
+            func_ov002_022592ec(Ov002_GetOwnListableHandAction);
+        }
         return 0x7d;
     case 0x7d:
-        if(Ov002_IsTargetPicked()==0) return 0x7f;
-        side=self->side;
-        func_ov002_0227adb8(side,(&data_ov002_022cf16c.players[side&1].hand[data_ov002_022cf16c.selectedIndex]),1,self->id<<16);
+        if (Ov002_IsTargetPicked() == 0) {
+            return 0x7f;
+        }
+        side = effect->player;
+        func_ov002_0227adb8(side, &DUEL.players[side & 1].hand[DUEL.selectedIndex], 1,
+                effect->id << 16);
         return 0;
     case 0x78:
-        Ov002_QueueSetHandOpen(self->side,1);
-        Ov002_RequestCardPrompt(1-self->side,self->id);
+        Ov002_QueueSetHandOpen(effect->player, 1);
+        Ov002_RequestCardPrompt(1 - effect->player, effect->id);
         return 0x77;
     case 0x77:
-        Ov002_QueueSetHandOpen(self->side,0);
+        Ov002_QueueSetHandOpen(effect->player, 0);
         return 0;
-    default:return 0;
+    default:
+        return 0;
     }
 }

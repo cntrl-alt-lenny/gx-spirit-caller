@@ -1,17 +1,15 @@
 #include "../game/ov002_effect_steps.h"
 
-int Ov002_FitsSlotOwnAffectedMonster(Ov002Effect *effect, int player, int targetSlot) {
+/* A monster of the effect's player that is not immune to the effect. */
+int Ov002_FitsSlotOwnAffectedMonster(Ov002Effect *effect, int player, int slot) {
     if (effect->player != player) {
         return 0;
     }
-    if (targetSlot >= 5) {
+    if (slot >= MONSTER_SLOTS) {
         return 0;
     }
-    Ov002CardWord *slot = (Ov002CardWord *)(((char *)&DUEL) + (player & 1) *
-            (int)sizeof(Ov002Player) +
-            targetSlot * (int)sizeof(Ov002Slot) + 0x30);
-    if (slot->id == 0) {
+    if (DUEL.players[player & 1].slots[slot].card.id == 0) {
         return 0;
     }
-    return func_ov002_021c1d64(effect, player, targetSlot) == 0;
+    return Ov002_IsSlotUnaffectedByEffect(effect, player, slot) == 0;
 }

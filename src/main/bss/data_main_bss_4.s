@@ -9,59 +9,59 @@
 
         .bss
 
-        .global data_0219b2ac
-data_0219b2ac:
+        .global gWirelessLinkWork
+gWirelessLinkWork:
         .space 0x4
-        .global data_0219b2b0
-data_0219b2b0:
+        .global gCurrentSendQueue
+gCurrentSendQueue:
         .space 0x4
-        .global data_0219b2b4
-data_0219b2b4:
+        .global gCurrentPacketQueue
+gCurrentPacketQueue:
         .space 0x4
-        .global data_0219b2b8
-data_0219b2b8:
+        .global gLinkKind
+gLinkKind:
         .space 0x1c
-        .global data_0219b2d4
-data_0219b2d4:
+        .global gWifiSession
+gWifiSession:
         .space 0x4
-        .global data_0219b2d8
-data_0219b2d8:
+        .global gWifiLinkTask
+gWifiLinkTask:
         .space 0x4
-        .global data_0219b2dc
-data_0219b2dc:
+        .global gWifiExchangeStarted
+gWifiExchangeStarted:
         .space 0x4
         .global gSound
 gSound:
         .space 0x12
-        .global data_0219b2f2
-data_0219b2f2:
+        .global gSound_Flags
+gSound_Flags:
         .space 0xa
-        .global data_0219b2fc
-data_0219b2fc:
+        .global gSoundWaveArcEntries
+gSoundWaveArcEntries:
         .space 0x4
-        .global data_0219b300
-data_0219b300:
+        .global gSound_LoadThreadSleepCallback
+gSound_LoadThreadSleepCallback:
         .space 0xc
-        .global data_0219b30c
-data_0219b30c:
+        .global gSound_LoadIdleCallbackArg
+gSound_LoadIdleCallbackArg:
         .space 0x8
-        .global data_0219b314
-data_0219b314:
+        .global gSoundDefs
+gSoundDefs:
         .space 0x4
-        .global data_0219b318
-data_0219b318:
+        .global gFileReadDmaChannel
+gFileReadDmaChannel:
         .space 0x4
-        .global data_0219b31c
-data_0219b31c:
+        .global gSoundBankFreeSizesIn32ByteUnits
+gSoundBankFreeSizesIn32ByteUnits:
         .space 0xc
-        .global data_0219b328
-data_0219b328:
+        .global gSoundLoaderMutexWanted
+gSoundLoaderMutexWanted:
         .space 0x8
         .global data_0219b330
 data_0219b330:
         .space 0x14
-        .global data_0219b344
-data_0219b344:
+        .global gSound_MusicEntries
+gSound_MusicEntries:
         .space 0x10
         .global data_0219b354
 data_0219b354:

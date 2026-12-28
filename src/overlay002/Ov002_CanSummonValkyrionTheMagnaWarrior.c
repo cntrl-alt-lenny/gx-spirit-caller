@@ -1,22 +1,24 @@
 #include "game/ov002_summon.h"
+#include "game/ov002_effect_cards.h"
 
 typedef struct {
-    int values[3];
-} Ids;
-extern Ids data_ov002_022c85ec;
-enum { MASK_OF_RESTRICT = 0x13f2 };
+    int ids[3];
+} MaterialIds;
 
-extern int Ov002_CountInHand(int, int);
-extern int Ov002_CountFreeMonsterZones(int);
+extern MaterialIds gOv002_ValkyrionMaterialIds;
+
+extern int Ov002_CountInHand(int player, int cardId);
+extern int Ov002_CountFreeMonsterZones(int arg0);
 extern int Ov002_CountActiveCards(int id);
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CanTribute(int self, int player, int slot);
-extern int Ov002_IsZoneUsable(int side, int slot);
+extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
+extern int Ov002_IsZoneUsable(int player, int slot);
 
-/* Each required ID must be present. Only a usable zone on our side adds space. */
+/* Each of the three cards must be in the hand or able to be Tributed, on either side (face up on the
+ * other one). Only a zone that opens on the player's own side adds room. */
 int Ov002_CanSummonValkyrionTheMagnaWarrior(int player) {
-    int availableZones = Ov002_CountFreeMonsterZones(player);
-    Ids required = data_ov002_022c85ec;
+    int freeZones = Ov002_CountFreeMonsterZones(player);
+    MaterialIds materials = gOv002_ValkyrionMaterialIds;
     int found;
     int opponent;
     int slot;
@@ -25,19 +27,20 @@ int Ov002_CanSummonValkyrionTheMagnaWarrior(int player) {
     int opposingSlot;
     int i;
     int offset;
+
     if (Ov002_CountActiveCards(MASK_OF_RESTRICT) > 0) {
         return 0;
     }
     opponent = 1 - player;
     offset = (opponent & 1) * sizeof(Ov002Player);
     for (i = 0; i < 3; i++) {
-        id = required.values[i];
+        id = materials.ids[i];
         found = 0;
         for (slot = 0; slot <= LAST_MONSTER_SLOT; slot++) {
             if (id == Ov002_GetSlotCardId(player, slot) && Ov002_CanTribute(player, player, slot)) {
                 found = 1;
                 if (Ov002_IsZoneUsable(player, slot)) {
-                    availableZones++;
+                    freeZones++;
                 }
             }
         }
@@ -55,5 +58,5 @@ int Ov002_CanSummonValkyrionTheMagnaWarrior(int player) {
             return 0;
         }
     }
-    return availableZones != 0;
+    return freeZones != 0;
 }

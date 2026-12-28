@@ -5,7 +5,7 @@
 #include "ov002_turn.h"
 #include "game/card_ids.h"
 
-#define SUMMON data_ov002_022cd220
+#define SUMMON gOv002_Selection
 enum { CHOOSE_SET, CHOOSE_NORMAL_SUMMON, CHOOSE_SPECIAL_SUMMON };
 enum { PLACE_NORMAL_OR_SET = 1, PLACE_FLIP, PLACE_SPECIAL, PLACE_SELECTED_SPECIAL };
 enum { SUMMON_ATTACK, SUMMON_DEFENCE, ASK_POSITION };
@@ -33,6 +33,6 @@ extern struct {
     u32 phase : 8;
     u32 responseStep : 8;
     u32 : 16;
-} data_ov002_022cd238;
+} gOv002_Summon_Phase;
 
 #endif /* GAME_OV002_SUMMON_H_ */

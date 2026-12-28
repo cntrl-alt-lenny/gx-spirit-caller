@@ -16,10 +16,14 @@ typedef struct {
     Q q;
 } Obj;
 
-extern int CellAnimation_IsPlaying(void *sprite);
-extern void CellAnimation_SetFrame(void *sprite, int frame);
-extern void CellAnimation_SetActive(void *sprite, int active);
-extern int CellAnimation_GetFrameCount(void *sprite);
+struct CellAnimation;
+extern int CellAnimation_IsPlaying(struct CellAnimation *sprite);
+struct CellAnimation;
+extern void CellAnimation_SetFrame(struct CellAnimation *sprite, unsigned short frame);
+struct CellAnimation;
+extern void CellAnimation_SetActive(struct CellAnimation *sprite, int active);
+struct CellAnimation;
+extern unsigned short CellAnimation_GetFrameCount(struct CellAnimation *sprite);
 
 int Script_TickCellAnimations(Obj *o) {
     void *v;

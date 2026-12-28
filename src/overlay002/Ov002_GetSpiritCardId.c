@@ -1,5 +1,5 @@
-extern unsigned short data_ov002_022ca370[];
+extern unsigned short gOv002_SpiritCardIds[];
 
 unsigned short Ov002_GetSpiritCardId(int spiritIndex) {
-    return data_ov002_022ca370[spiritIndex];
+    return gOv002_SpiritCardIds[spiritIndex];
 }

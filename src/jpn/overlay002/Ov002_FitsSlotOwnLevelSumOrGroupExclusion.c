@@ -1,70 +1,65 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_effect_steps.h"
 
-struct Ov002Self {
-    u16 f0;
-    u16 b0 : 1;
-};
+/* ov002_decision_cards.h has this, but it cannot be included with ov002_effect_steps.h. */
+enum { THE_PUPPET_MAGIC_OF_DARK_RULER = 0x14c1 };
 
-extern char data_ov002_022ce1a8[];
-
-extern int func_ov002_021c1d64(struct Ov002Self *self, int player, int idx);
 extern int Ov002_GetSlotLevel(int player, int slot);
 extern int Ov002_CanCompleteLevelSumFromSlots(int a, int b);
-extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Card_IsDestinyHero(int id);
 
-int Ov002_FitsSlotOwnLevelSumOrGroupExclusion(struct Ov002Self *self, int player, int idx) {
-    Ov002CardWord *slot;
-    u16 f0;
+/* An own, not immune monster. The Puppet Magic of Dark Ruler also needs the other monsters'
+ * levels to make up targets[2] with this one. Dreadmaster excludes face-up Destiny Heroes. */
+int Ov002_FitsSlotOwnLevelSumOrGroupExclusion(Ov002Effect *effect, int player, int slot) {
+    Ov002CardWord *card;
+    u16 id;
 
-    if (player != self->b0) {
+    if (player != effect->player) {
         return 0;
     }
-    if (idx >= 5) {
-        return 0;
-    }
-
-    slot = &data_ov002_022cf08c.players[player & 1].slots[idx].card;
-    if (slot->id == 0) {
-        return 0;
-    }
-    if (func_ov002_021c1d64(self, player, idx) != 0) {
+    if (slot >= MONSTER_SLOTS) {
         return 0;
     }
 
-    f0 = self->f0;
-    switch (f0) {
-        case 0x14c1: {
-            int r;
-            int j;
+    card = &DUEL.players[player & 1].slots[slot].card;
+    if (card->id == 0) {
+        return 0;
+    }
+    if (Ov002_IsSlotUnaffectedByEffect(effect, player, slot) != 0) {
+        return 0;
+    }
+
+    id = effect->id;
+    switch (id) {
+        case THE_PUPPET_MAGIC_OF_DARK_RULER: {
+            int level;
+            int i;
             int count = 0;
-            Ov002Slot *row;
+            Ov002Slot *other;
 
-            r = Ov002_GetSlotLevel(player, idx);
-            if (r == 0) {
+            level = Ov002_GetSlotLevel(player, slot);
+            if (level == 0) {
                 return 0;
             }
 
-            row = data_ov002_022cf08c.players[player & 1].slots;
-            for (j = 0; j <= 4; j++, row++) {
-                if (idx == j) {
+            other = DUEL.players[player & 1].slots;
+            for (i = 0; i <= LAST_MONSTER_SLOT; i++, other++) {
+                if (slot == i) {
                     continue;
                 }
-                if (row->card.id != 0) {
-                    u16 result = (u16)Ov002_GetSlotLevel(player, j);
-                    unsigned int v = *(unsigned int *)(data_ov002_022ce1a8 + 0x494) + count;
-                    u16 *dst = (u16 *)(data_ov002_022ce1a8 + ((v << 25) >> 24));
-                    *(u16 *)((char *)dst + 0x400 + 0x98) = result;
+                if (other->card.id != 0) {
+                    u16 otherLevel = (u16)Ov002_GetSlotLevel(player, i);
+                    /* The levels go past the next place to write, which stays as it is. */
+                    EFFECTS.extraTargets[((u32)EFFECTS.nextExtraTarget + count) % 128] = otherLevel;
                     count++;
                 }
             }
 
-            return Ov002_CanCompleteLevelSumFromSlots(count - 1, *(u16 *)((char *)self + 0xc) - r);
+            return Ov002_CanCompleteLevelSumFromSlots(count - 1, effect->targets[2] - level);
         }
-        case 0x1a05: {
-            u16 gate = data_ov002_022cf08c.players[player & 1].slots[idx].active;
-            if (gate != 0) {
-                return Card_IsDestinyHero(Ov002_GetSlotCardId(player, idx)) == 0 ? 1 : 0;
+        case DESTINY_HERO_DREADMASTER: {
+            u16 faceUp = DUEL.players[player & 1].slots[slot].active;
+            if (faceUp != 0) {
+                return Card_IsDestinyHero(Ov002_GetSlotCardId(player, slot)) == 0 ? 1 : 0;
             }
             return 1;
         }

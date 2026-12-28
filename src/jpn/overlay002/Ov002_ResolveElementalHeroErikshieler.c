@@ -1,33 +1,38 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_effect_steps.h"
 
-struct Global { char pad[0x5a8]; int state; int count; };
-extern struct Global data_ov002_022ce1a8;
-
-extern int Ov002_QueueMoveCopyRemovedToDeck(unsigned int arg0, unsigned int arg1);
+extern int Ov002_QueueMoveCopyRemovedToDeck(u32 player, u32 copy);
 extern void Ov002_QueueDeckShuffle(int player);
-extern void func_ov002_021e2a4c(void);
-extern void func_ov002_021e2b6c(void);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
+
+/* Both players return their removed cards to their Decks (Fusion Monsters to the Fusion Deck),
+ * the turn player first. */
 int Ov002_ResolveElementalHeroErikshieler(void) {
-    int side = data_ov002_022cf08c.turnPlayer ^ data_ov002_022ce1a8.count;
-    Ov002CardWord *r;
-    switch (data_ov002_022ce1a8.state) {
-    case 0x80:
-        data_ov002_022ce1a8.count = 0;
-        func_ov002_021e2a4c();
+    int player = DUEL.turnPlayer ^ EFFECTS.targetIndex;
+    Ov002CardWord *card;
+
+    switch (EFFECTS.resolveResult) {
+    case RESOLVE_BEGIN:
+        EFFECTS.targetIndex = 0;
+        Ov002_BeginEventGroup();
         return 0x7f;
     case 0x7f:
-        if (data_ov002_022cf08c.players[side & 1].removedCount == 0) return 0x7d;
+        if (DUEL.players[player & 1].removedCount == 0) {
+            return 0x7d;
+        }
     case 0x7e:
-        if (data_ov002_022cf08c.players[side & 1].removedCount != 0) {
-            r = &data_ov002_022cf08c.players[side & 1].removed[data_ov002_022cf08c.players[side & 1].removedCount - 1];
-            Ov002_QueueMoveCopyRemovedToDeck(side, r->index * 2 + r->player);
+        if (DUEL.players[player & 1].removedCount != 0) {
+            card = &DUEL.players[player & 1].removed[DUEL.players[player & 1].removedCount - 1];
+            Ov002_QueueMoveCopyRemovedToDeck(player, card->index * 2 + card->player);
             return 0x7e;
         }
-        Ov002_QueueDeckShuffle(side);
+        Ov002_QueueDeckShuffle(player);
         return 0x7d;
     case 0x7d:
-        if (++data_ov002_022ce1a8.count < 2) return 0x7f;
-        func_ov002_021e2b6c();
+        if (++EFFECTS.targetIndex < 2) {
+            return 0x7f;
+        }
+        Ov002_EndEventGroup();
         return 0;
     }
     return 0;

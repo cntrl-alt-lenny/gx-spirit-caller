@@ -1,10 +1,10 @@
-typedef struct { unsigned int id : 13; unsigned int rest : 19; } Obj;
+#include "game/ov002_duel.h"
 
-extern int Ov002_GetEffectValueFromSlot(Obj *slot, int effectId);
-extern int Ov002_IsCardProhibited(int a, int b);
+extern int Ov002_GetEffectValueFromSlot(Ov002Slot *slot, int effectId);
+extern int Ov002_IsCardProhibited(int cardId, int copy);
 
-int Ov002_GetBattleCardIdBeforeAliases(Obj *p) {
-    int v = p->id;
+int Ov002_GetBattleCardIdBeforeAliases(Ov002Slot *p) {
+    int v = p->card.id;
     switch (v) {
     case 0x1a74:
         v = Ov002_GetEffectValueFromSlot(p, v);

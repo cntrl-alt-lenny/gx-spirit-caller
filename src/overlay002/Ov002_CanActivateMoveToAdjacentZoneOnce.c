@@ -1,9 +1,9 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_CanActivateOncePerTurn(Ov002Effect *effect, int);
-extern int Ov002_IsZoneFreeIncludingBattle(int side, int idx);
+extern int Ov002_CanActivateOncePerTurn(Ov002Effect *effect, Ov002Effect *unusedContext);
+extern int Ov002_IsZoneFreeIncludingBattle(int player, int slot);
 
-int Ov002_CanActivateMoveToAdjacentZoneOnce(Ov002Effect *effect, int context) {
+int Ov002_CanActivateMoveToAdjacentZoneOnce(Ov002Effect *effect, Ov002Effect *context) {
     unsigned int n;
 
     if (Ov002_CanActivateOncePerTurn(effect, context) == 0) {

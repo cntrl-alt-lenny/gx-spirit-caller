@@ -1,21 +1,21 @@
 #include "game/ov002_chain.h"
 #include "game/ov002_turn.h"
 
-extern unsigned int data_ov002_022ca9b8;
+extern unsigned int gOv002_ChainReplyLineBreak;
 extern char *Card_GetName(int id);
 extern int Card_IsMonster(int id);
-extern int func_ov002_021ae4a0(int text, int replyMode);
+extern int Ov002_AskForReply(int text, int replyMode);
 extern void Ov002_SendShortLinkMessage(int message, int first, int second, int third);
-extern void Ov002_QueueCommand(u16 command, u16, u16, u16);
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern int Ov002_HasChainReply(Ov002Effect *link, int player, int applyFilter);
 extern void Ov002_ActivateSelectedFieldCard(int previous);
 extern void Ov002_ActivateSelectedHandMonster(int previous);
-extern void Ov002_PlaceSelectedSpellOrTrap(int activate, int reply, int previous);
+extern void Ov002_PlaceSelectedSpellOrTrap(int activate, int reply, void *previous);
 extern void Ov002_StartLocalSelection(int kind);
 extern int Ov002_AiChooseChainReply(int player, Ov002Effect *link);
 extern void Ov002_CopyDialogText(void *destination, unsigned int text);
 extern void Ov002_AppendDialogText(void *destination, unsigned int text);
-extern void Ov002_FormatText(void *destination, unsigned int format, const char *replacement);
+extern void Ov002_FormatText(char *destination, int format, const char *replacement);
 
 int Ov002_RunChainReply(Ov002Effect *link, int side) {
     char prompt[256];
@@ -37,7 +37,7 @@ int Ov002_RunChainReply(Ov002Effect *link, int side) {
         } else {
             if (Ov002_HasChainReply(link, side, 0) == 0) {
                 Ov002_CopyDialogText(prompt, 0xcd);
-                Ov002_AppendDialogText(prompt, (u32)&data_ov002_022ca9b8);
+                Ov002_AppendDialogText(prompt, (u32)&gOv002_ChainReplyLineBreak);
                 Ov002_AppendDialogText(prompt, 0xce);
                 promptMode = 0;
             } else if (Card_IsMonster(link->id)) {
@@ -50,7 +50,7 @@ int Ov002_RunChainReply(Ov002Effect *link, int side) {
             if (EFFECTS.chainReplyState == 5) {
                 promptMode = 3;
             }
-            func_ov002_021ae4a0((int)prompt, promptMode);
+            Ov002_AskForReply((int)prompt, promptMode);
             EFFECTS.chainReplyState = 2;
         }
         return 0;
@@ -102,7 +102,7 @@ int Ov002_RunChainReply(Ov002Effect *link, int side) {
             if (Card_IsMonster(DUEL.selectedId)) {
                 Ov002_ActivateSelectedHandMonster((int)link);
             } else {
-                Ov002_PlaceSelectedSpellOrTrap(1, 1, (int)link);
+                Ov002_PlaceSelectedSpellOrTrap(1, 1, link);
             }
             break;
         case EXTRA_DECK:

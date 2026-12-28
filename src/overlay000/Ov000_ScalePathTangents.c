@@ -13,10 +13,10 @@ void Ov000_ScalePathTangents(CurvePath *path) {
         Vec3 previous, next;
         int before, after, scale;
         VEC_Subtract(&path->points[i].position, &path->points[i - 1].position, &previous);
-        before = func_0208bfa8(VEC_Mag(&previous), path->points[i - 1].duration);
+        before = Fx_Divide(VEC_Mag(&previous), path->points[i - 1].duration);
         VEC_Subtract(&path->points[i + 1].position, &path->points[i].position, &next);
-        after = func_0208bfa8(VEC_Mag(&next), path->points[i].duration);
-        scale = func_0208bfa8(Multiply(Multiply(before, after), FX(4)),
+        after = Fx_Divide(VEC_Mag(&next), path->points[i].duration);
+        scale = Fx_Divide(Multiply(Multiply(before, after), FX(4)),
             Multiply(before + after, before + after));
         path->points[i].tangent.x = Multiply(path->points[i].tangent.x, scale);
         path->points[i].tangent.y = Multiply(path->points[i].tangent.y, scale);

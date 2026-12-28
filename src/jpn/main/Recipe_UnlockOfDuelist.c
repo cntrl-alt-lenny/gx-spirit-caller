@@ -1,5 +1,5 @@
 extern int Duelist_GetPerson(int duelist);
-extern int Recipe_GetNumberOfPerson(int person);
+extern unsigned int Recipe_GetNumberOfPerson(int person);
 extern int Recipe_IsAvailable(int group, int index);
 extern void Recipe_SetAvailable(int group, int index, int available);
 

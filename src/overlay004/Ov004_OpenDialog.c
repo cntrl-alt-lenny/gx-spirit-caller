@@ -14,7 +14,7 @@ int Ov004_OpenDialog(Dialog *dialog, const char *text, int flags) {
     char framePath[32];
     char buttonPath[32];
     BackgroundLoad load;
-    int tiles;
+    char *tiles;
     int buttons;
     int rows;
     int y, x, frameY, frameX;
@@ -24,10 +24,10 @@ int Ov004_OpenDialog(Dialog *dialog, const char *text, int flags) {
     MIi_CpuClearFast(0, G2S_GetBG0ScrPtr(), 2 * MAP_SIZE);
     MIi_CpuClearFast(0, G2S_GetBG1ScrPtr(), 2 * MAP_SIZE);
     MIi_CpuClearFast(0, (void *)Vram_GetBankBaseCD(), TILE_SIZE);
-    tiles = Vram_GetBankBaseCD() + TEXT_TILE * TILE_SIZE;
-    MIi_CpuClearFast(0, (void *)tiles, TEXT_COLUMNS * 18 * TILE_SIZE);
+    tiles = (char *)Vram_GetBankBaseCD() + TEXT_TILE * TILE_SIZE;
+    MIi_CpuClearFast(0, tiles, TEXT_COLUMNS * 18 * TILE_SIZE);
     Text_InitArea(&gTextState, TEXT_COLUMNS, 18);
-    Text_DrawWithOutline(&gTextState, (char *)text, (char *)tiles, 2, 2, 12);
+    Text_DrawWithOutline(&gTextState, (char *)text, tiles, 2, 2, 12);
     dialog->choice = CHOICE_YES;
     dialog->timer = 0;
     if ((dialog->flags & DIALOG_SECOND_LOOK) != (flags & DIALOG_SECOND_LOOK)) {
@@ -63,25 +63,25 @@ int Ov004_OpenDialog(Dialog *dialog, const char *text, int flags) {
     if (buttons == DIALOG_OK) {
         char *label = GameText_Get(TEXT_OK);
 
-        Text_DrawWithOutline(&gTextState, label, (char *)tiles,
+        Text_DrawWithOutline(&gTextState, label, tiles,
                       TEXT_WIDTH / 2 - Text_GetWidth(GameText_Get(TEXT_OK), 12) / 2,
                       dialog->height, 12);
         dialog->height += 12;
     } else if (buttons == DIALOG_CANCEL) {
         char *label = GameText_Get(TEXT_CANCEL);
 
-        Text_DrawWithOutline(&gTextState, label, (char *)tiles,
+        Text_DrawWithOutline(&gTextState, label, tiles,
                       TEXT_WIDTH / 2 - Text_GetWidth(GameText_Get(TEXT_CANCEL), 12) / 2,
                       dialog->height, 12);
         dialog->height += 12;
     } else if (buttons == DIALOG_YES_NO) {
         char *label = GameText_Get(TEXT_YES);
 
-        Text_DrawWithOutline(&gTextState, label, (char *)tiles,
+        Text_DrawWithOutline(&gTextState, label, tiles,
                       (TEXT_WIDTH / 2 - Text_GetWidth(GameText_Get(TEXT_YES), 12)) / 2,
                       dialog->height, 12);
         label = GameText_Get(TEXT_NO);
-        Text_DrawWithOutline(&gTextState, label, (char *)tiles,
+        Text_DrawWithOutline(&gTextState, label, tiles,
                       TEXT_WIDTH / 2 +
                       (TEXT_WIDTH / 2 - Text_GetWidth(GameText_Get(TEXT_NO), 12)) / 2,
                       dialog->height, 12);

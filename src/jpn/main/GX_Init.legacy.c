@@ -3,9 +3,9 @@
 
 typedef unsigned short u16;
 extern void GX_InitGXState(void);
-extern void func_02093b08(void);
-extern void MI_DmaFill32(int dmaNo, void *src, int value, unsigned int size);
-extern u16 data_021a621c;
+extern void OS_HaltForever(void);
+extern void MI_DmaFill32(unsigned int dmaNo, void *src, unsigned int value, unsigned int size);
+extern u16 gGxVramLockId;
 extern int gGxDmaChannel;
 
 void GX_Init(void) {
@@ -15,12 +15,12 @@ void GX_Init(void) {
     *(volatile u16 *)0x04000304 = (*(volatile u16 *)0x04000304 & 0xfffffdf1) | 0x20e;
     *(volatile u16 *)0x04000304 |= 1;
     GX_InitGXState();
-    while (data_021a621c == 0) {
+    while (gGxVramLockId == 0) {
         result = OS_GetLockID();
         if (result == -3) {
-            func_02093b08();
+            OS_HaltForever();
         }
-        data_021a621c = result;
+        gGxVramLockId = result;
     }
     *(volatile u16 *)0x04000004 = 0;
     *(volatile unsigned int *)0x04000000 = 0;

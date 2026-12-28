@@ -1,9 +1,9 @@
-extern int func_0209b0b8(int index, unsigned short *value);
+extern int Pm_ReadRegister(int index, unsigned short *value);
 
 int PM_GetBackLight(int *p8, int *p4) {
     unsigned short status;
     int r;
-    r = func_0209b0b8(0, &status);
+    r = Pm_ReadRegister(0, &status);
     if (r != 0) {
         return r;
     }

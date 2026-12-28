@@ -16,13 +16,13 @@ struct S0219ecec {
     int val1c; /* 0x1c */
 };
 
-extern void *data_0219ece0;
+extern void *gSoclSavedIpAddress;
 extern void *gOwnIpAddress;
-extern struct S0219ecd8 *data_0219ecd8;
-extern struct S0219ecec data_0219ecec;
+extern struct S0219ecd8 *gSoclConfig;
+extern struct S0219ecec gSOCLi_CpsSettings;
 
 extern int SOCL_CalmDown(void);
-extern void OS_Sleep(int delay);
+extern void OS_Sleep(unsigned int delay);
 extern int SOCLi_CleanupCommandPacketQueue(void);
 extern void CPS_Cleanup(void);
 extern void CPS_SetScavengerCallback(void *p);
@@ -30,8 +30,8 @@ extern void CPS_SetScavengerCallback(void *p);
 int SOCL_Cleanup(void) {
     int result;
 
-    if (data_0219ece0 == 0) {
-        data_0219ece0 = gOwnIpAddress;
+    if (gSoclSavedIpAddress == 0) {
+        gSoclSavedIpAddress = gOwnIpAddress;
     }
 
     while (SOCL_CalmDown() == -26) {
@@ -42,10 +42,10 @@ int SOCL_Cleanup(void) {
     if (result >= 0) {
         CPS_Cleanup();
         CPS_SetScavengerCallback(0);
-        if (data_0219ecd8->flag28 == 0) {
-            data_0219ecd8->cb(data_0219ecec.val1c);
+        if (gSoclConfig->flag28 == 0) {
+            gSoclConfig->cb(gSOCLi_CpsSettings.val1c);
         }
-        data_0219ecd8 = 0;
+        gSoclConfig = 0;
     }
     return result;
 }

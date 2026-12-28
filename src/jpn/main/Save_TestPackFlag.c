@@ -1,5 +1,10 @@
-extern char data_02105e5c[];
+/* A part of gSave, which the original addresses by a label of its own. */
+extern struct {
+    char pad00[0x874];
+    int unk1864;                    /* gSave.unk1864 */
+} data_02105e5c;
 
-int Save_TestPackFlag(unsigned int bit) {
-    return *(int *)(data_02105e5c + 0x874) & (1 << bit);
+/* A flag of a pack of cards, 0 for the first pack. The result is its bit, not 1. */
+int Save_TestPackFlag(unsigned int pack) {
+    return data_02105e5c.unk1864 & (1 << pack);
 }

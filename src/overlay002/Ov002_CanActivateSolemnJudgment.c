@@ -35,7 +35,7 @@ int Ov002_CanActivateSolemnJudgment(struct F2498_Self *self, struct F2498_Self *
     }
     k = self->h.f6;
     if (k != 0x1f && k != 0x20 && k != 0x21) goto end;
-    if (data_ov002_022cf16c.players[self->w.player & 1].slots[self->w.idx].card.id != 0) return 1;
+    if (gOv002_Duel.players[self->w.player & 1].slots[self->w.idx].card.id != 0) return 1;
 end:
     return 0;
 }

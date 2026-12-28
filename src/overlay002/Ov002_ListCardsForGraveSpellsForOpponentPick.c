@@ -1,19 +1,15 @@
-#include "game/ov002_areas.h"
-#include "game/ov002_duel.h"
+#include "game/ov002_effect_steps.h"
 
-extern unsigned int Card_GetType(int id);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
+extern u32 Card_GetType(int id);
 
-void Ov002_ListCardsForGraveSpellsForOpponentPick(int a0, int a1, int player)
-{
-    unsigned int i = 0;
-    Ov002CardWord *slot;
-    if (data_ov002_022cf16c.players[player & 1].graveCount <= i) return;
-    slot = data_ov002_022cf16c.players[player & 1].grave;
-    do {
-        if (Card_GetType(slot->id) == 0x16)
-            Ov002_AddToCardList(player, GRAVE, i);
-        i++;
-        slot++;
-    } while (i < data_ov002_022cf16c.players[player & 1].graveCount);
+/* The Spells in the graveyard of the player given as the filter, not of the one who chooses. */
+void Ov002_ListCardsForGraveSpellsForOpponentPick(int unusedPlayer, int unusedEffectId,
+        int gravePlayer) {
+    u32 i;
+
+    for (i = 0; i < DUEL.players[gravePlayer & 1].graveCount; i++) {
+        if (Card_GetType(DUEL.players[gravePlayer & 1].grave[i].id) == CARD_TYPE_SPELL) {
+            Ov002_AddToCardList(gravePlayer, GRAVE, i);
+        }
+    }
 }

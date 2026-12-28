@@ -1,23 +1,18 @@
-#include "game/ov002_areas.h"
-#include "ov002_core.h"
+#include "../game/ov002_effect_steps.h"
 
-extern int data_ov002_022cf0a0[];
-extern int Card_GetType(int id);
-extern int func_ov002_021c3304(int player, int gravePlayer, int graveIndex);
+enum { TYPE_DINOSAUR = 9 };     /* inferred from the cards that ask for it */
 
-void Ov002_ListCardsForFossilExcavation(int player, int unused1, int unused2) {
-    int b0 = player & 1;
-    unsigned int idx = 0;
-    unsigned int cnt = *(unsigned int *)((char *)data_ov002_022cf0a0 + b0 * 0x868);
-    if (cnt > idx) {
-        struct Ov002Slot *row = (struct Ov002Slot *)((char *)data_ov002_022cf08c + b0 * 0x868 + 0x418);
-        char *base = (char *)data_ov002_022cf08c + b0 * 0x868;
-        do {
-            if (Card_GetType(row->id) == 0x9 && func_ov002_021c3304(player, player, idx) != 0) {
-                Ov002_AddToCardList(player, GRAVE, idx);
-            }
-            idx++;
-            row++;
-        } while (idx < *(unsigned int *)(base + 0x14));
+extern unsigned int Card_GetType(int id);
+extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
+
+/* Lists the Dinosaurs in the player's grave that can be Special Summoned. */
+void Ov002_ListCardsForFossilExcavation(int player, int unusedEffectId, int unusedFilter) {
+    u32 i;
+
+    for (i = 0; i < DUEL.players[player & 1].graveCount; i++) {
+        if (Card_GetType(DUEL.players[player & 1].grave[i].id) == TYPE_DINOSAUR &&
+                Ov002_CanSpecialSummonFromGrave(player, player, i) != 0) {
+            Ov002_AddToCardList(player, GRAVE, i);
+        }
     }
 }

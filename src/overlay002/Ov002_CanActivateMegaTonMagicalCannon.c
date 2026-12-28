@@ -16,7 +16,7 @@ struct F02206668_F2 {
 };
 struct F02206668_Self { unsigned short f0; struct F02206668_F2 f2; };
 
-extern int Ov002_CountSpellCountersOf(unsigned int bit);
+extern int Ov002_CountSpellCountersOf(int bit);
 extern int Ov002_GetSpellCounterCost(struct F02206668_Self *self);
 
 int Ov002_CanActivateMegaTonMagicalCannon(struct F02206668_Self *self) {

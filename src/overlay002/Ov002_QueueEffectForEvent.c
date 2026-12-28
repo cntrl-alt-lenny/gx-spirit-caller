@@ -1,7 +1,7 @@
 #include "game/ov002_chain.h"
 
 extern int Ov002_CanActivateEffect(void *effect, void *context);
-extern void func_ov002_021e2e80(int mode, u32 packed, int copy, u32 value);
+extern void Ov002_QueuePackedEffect(int queue, u32 trigger, int copy, u32 value);
 
 /* Use the first event that passes the activation test, or fall back to event zero. */
 void Ov002_QueueEffectForEvent(u32 trigger, int copy) {
@@ -24,7 +24,7 @@ void Ov002_QueueEffectForEvent(u32 trigger, int copy) {
             effect.event = EFFECTS.events[i];
             effect.value = EFFECTS.details[i];
             if (Ov002_CanActivateEffect(&effect, 0)) {
-                func_ov002_021e2e80(QUEUE_PENDING,
+                Ov002_QueuePackedEffect(QUEUE_PENDING,
                         ((effect.player << 31) & 0x80000000) | ((effect.event << 25) & 0x7e000000) |
                                 ((effect.swapPlayer << 24) & 0x1000000) |
                                 ((effect.category << 21) & 0xe00000) |
@@ -34,7 +34,7 @@ void Ov002_QueueEffectForEvent(u32 trigger, int copy) {
             }
         }
     }
-    func_ov002_021e2e80(QUEUE_PENDING,
+    Ov002_QueuePackedEffect(QUEUE_PENDING,
             ((effect.player << 31) & 0x80000000) | ((effect.swapPlayer << 24) & 0x1000000) |
                     ((effect.category << 21) & 0xe00000) | ((effect.slot << 16) & 0x1f0000) |
                     effect.id,

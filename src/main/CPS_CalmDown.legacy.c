@@ -1,16 +1,16 @@
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
-extern char data_0219f0b8[];
-extern int data_0219ef10;
+extern char gCpsMaintenanceThread[];
+extern int gCPS_StopMaintenance;
 
 int CPS_CalmDown(void) {
     int saved = OS_DisableIrq();
-    int result = OS_IsThreadTerminated(data_0219f0b8);
+    int result = OS_IsThreadTerminated(gCpsMaintenanceThread);
     if (result == 0) {
-        if (data_0219ef10 == 0) {
-            data_0219ef10 = 1;
-            OS_WakeupThreadDirect(data_0219f0b8);
+        if (gCPS_StopMaintenance == 0) {
+            gCPS_StopMaintenance = 1;
+            OS_WakeupThreadDirect(gCpsMaintenanceThread);
         }
     }
     OS_RestoreIrq(saved);

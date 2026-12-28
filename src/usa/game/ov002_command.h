@@ -20,7 +20,7 @@ typedef struct {
 } Ov002CardLocation;
 
 /* P holds the command number and the player in bit 15. A, B and C depend on the handler. */
-typedef struct {
+typedef struct Ov002Command {
     u16 p;
     union {
         u16 a;
@@ -55,8 +55,8 @@ typedef struct {
     Ov002CardWord card;             /* 0x818: copy being moved, also labelled at 022cf088 */
 } Ov002CommandQueue;              /* 0x81c bytes, cleared together at duel setup */
 
-extern Ov002CommandQueue data_ov002_022ce870;
-#define COMMAND_QUEUE data_ov002_022ce870
+extern Ov002CommandQueue gOv002_CommandQueue;
+#define COMMAND_QUEUE gOv002_CommandQueue
 #define COMMAND COMMAND_QUEUE.current
 #define COMMAND_PLAYER ((COMMAND.p & DUEL_CMD_PLAYER_BIT) != 0)
 

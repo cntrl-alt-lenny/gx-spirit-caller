@@ -1,16 +1,16 @@
 #include "game/ov002_effect_steps.h"
 
 extern int Ov002_AskYesNoAboutCard(int question, int copy);
-extern int Ov002_FindInDeckById(int player, int);
-extern int Ov002_CountFreeMonsterZones(int);
-extern int Ov002_LacksPlayerEffect1A1B(int);
-extern int Ov002_CanSpecialSummon(int);
+extern int Ov002_FindInDeckById(int player, int id);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_LacksPlayerEffect1A1B(int arg);
+extern int Ov002_CanSpecialSummon(int a);
 extern int Ov002_DealEffectDamage(Ov002Effect *card, int side, int amount);
 extern void Ov002_QueueGainLifePoints(int side, int amount);
 extern void Ov002_QueueDeckShuffle(int player);
-extern void func_ov002_021e2b3c(void);
-extern void func_ov002_021e2c5c(void);
-extern void func_ov002_0227ac64(int player, Ov002CardWord *card, int faceUp, int position,
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
+extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp, int position,
         u32 sourceAndFlags);
 
 int Ov002_ResolveSummonCopiesAfterLifeChange(Ov002Effect *effect) {
@@ -68,20 +68,20 @@ int Ov002_ResolveSummonCopiesAfterLifeChange(Ov002Effect *effect) {
             return 0x64;
         }
         if (EFFECTS.targetIndex++== 0) {
-            func_ov002_021e2b3c();
+            Ov002_BeginEventGroup();
         }
         switch (effect->id) {
         case GIANT_GERM: {
             int side = effect->player;
             int index = Ov002_FindInDeckById(side, effect->id);
-            func_ov002_0227ac64(side, &DUEL.players[side & 1].deck[index], 1, 0, 0);
+            Ov002_StartSpecialSummon(side, &DUEL.players[side & 1].deck[index], 1, 0, 0);
             break;
         }
         case NIMBLE_MOMONGA:
         case 0x136a: {
             int side = effect->player;
             int index = Ov002_FindInDeckById(side, effect->id);
-            func_ov002_0227ac64(side, &DUEL.players[side & 1].deck[index], 0, 1, 0);
+            Ov002_StartSpecialSummon(side, &DUEL.players[side & 1].deck[index], 0, 1, 0);
             break;
         }
         }
@@ -89,7 +89,7 @@ int Ov002_ResolveSummonCopiesAfterLifeChange(Ov002Effect *effect) {
     case 0x64:
         Ov002_QueueDeckShuffle(effect->player);
         if (EFFECTS.targetIndex != 0) {
-            func_ov002_021e2c5c();
+            Ov002_EndEventGroup();
         }
         return 0;
     default:

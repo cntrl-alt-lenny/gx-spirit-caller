@@ -5,7 +5,7 @@
 
 void Ov000_AddCursorSprite(int cursor, int frame, int priority, int order, Point *position,
     int mode) {
-    CellAnimation *sprite = data_ov000_021c7604[cursor];
+    CellAnimation *sprite = gOv000_Story_Cursors[cursor];
 
     if (frame != -1) {
         CellAnimation_SetFrame(sprite, (u16)frame);

@@ -2,9 +2,9 @@
 #include "game/ov002_decision_cards.h"
 
 extern int Ov002_CanStillEnterBattlePhase(int player);
-extern int Ov002_PassesAttackRestrictions(int player, int slot, int mode);
+extern int Ov002_PassesAttackRestrictions(int player, int slot, int declaring);
 extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountMonsters(int);
+extern int Ov002_CountMonsters(int player);
 
 int Ov002_AiUsesGearGolemTheMovingFortress(Ov002Effect *effect) {
     if (Ov002_CanStillEnterBattlePhase(effect->player) == 0) {

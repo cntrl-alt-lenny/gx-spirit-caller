@@ -1,16 +1,15 @@
-extern void DWCi_BM_GetWiFiInfo(void *rec);
+/* DWC_Auth_CheckWiFiIDNeedCreate: 1 if the console has no user ID yet, neither one in use nor a new
+ * one. */
+#include "game/dwc_session.h"
 
-typedef struct {
-    long long field_0;
-    long long field_8;
-    int field_10;
-} func_02044c10_buf_t;
+extern void DWCi_BM_GetWiFiInfo(DwcConsoleId *id);
 
 int DWC_Auth_CheckWiFiIDNeedCreate(void) {
-    func_02044c10_buf_t buf;
-    DWCi_BM_GetWiFiInfo(&buf);
-    if (buf.field_8 == 0) {
-        if (buf.field_0 == 0) {
+    DwcConsoleId id;
+
+    DWCi_BM_GetWiFiInfo(&id);
+    if (id.newUserId == 0) {
+        if (id.userId == 0) {
             return 1;
         }
     }

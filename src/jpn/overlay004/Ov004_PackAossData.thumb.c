@@ -9,7 +9,7 @@ void Ov004_PackAossData(int encrypt, void *out, const void *data, s16 *size, s16
         u16 *cipher = out;
         *flags = 1;
         Ov004_EncryptAossData(data, (u8 *)&cipher[2], *size, checksum, &cipher[1],
-                              &gOv004_AossPeerId, 8);
+                              &gOv004_AossPeerId, sizeof(gOv004_AossPeerId));
         cipher[0] = Ov004_AossHtons(*size);
         *size += 4;
     } else {

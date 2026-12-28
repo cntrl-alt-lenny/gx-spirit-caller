@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
+extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 extern void Ov002_RequestChangeControl(int player, int slot);
 
 int Ov002_ResolveChangeTargetControl(Ov002Effect *effect) {
@@ -9,7 +9,7 @@ int Ov002_ResolveChangeTargetControl(Ov002Effect *effect) {
     if (Ov002_IsTargetStillThere(effect, 0, &out) != 0) {
         int lo = out & 0xff;
         int hi = ((int)(u16)out >> 8) & 0xff;
-        if (Ov002_EffectStillFitsSlot((int)effect, lo, hi) != 0) {
+        if (Ov002_EffectStillFitsSlot(effect, lo, hi) != 0) {
             int flag = 0;
             if (effect->id == ELECTROMAGNETIC_BAGWORM) {
                 if (TURN.turnPlayer != effect->player) {

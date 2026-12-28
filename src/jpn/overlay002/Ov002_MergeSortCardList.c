@@ -1,4 +1,4 @@
-#include "game/ov002_list_view.h"
+#include "../game/ov002_list_view.h"
 
 void Ov002_MergeSortCardList(Ov002ListView *list, int lo, int hi) {
     int mid, i, leftIndex, leftCount, output;

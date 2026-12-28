@@ -13,8 +13,8 @@ extern int Card_HasSameName(int first, int second);
 extern int Card_IsMonster(int id);
 extern int Card_IsFusion(int id);
 extern int Card_IsToken(int id);
-extern int func_020a9828(void);
-extern void func_020a985c(u32 seed);
+extern int rand(void);
+extern void Runtime_SetRandomSeed(u32 seed);
 
 void Deck_MakeRandom(DeckCards *deck, u32 seed) {
     int slot, k;
@@ -27,7 +27,7 @@ void Deck_MakeRandom(DeckCards *deck, u32 seed) {
     u32 length, j;
     int i, card, index, limit;
 
-    func_020a985c(seed);
+    Runtime_SetRandomSeed(seed);
     deck->count = 0;
     deck->fusionCount = 0;
     deck->sideCount = 0;
@@ -43,7 +43,7 @@ void Deck_MakeRandom(DeckCards *deck, u32 seed) {
             if (deck->fusionCount < 15) {
                 deck->fusion[deck->fusionCount++] = card;
             } else {
-                index = (func_020a9828() * 16) / 32768;
+                index = (rand() * 16) / 32768;
                 if (index < 15) {
                     deck->fusion[index] = card;
                 }
@@ -62,7 +62,7 @@ void Deck_MakeRandom(DeckCards *deck, u32 seed) {
         u32 q;
         int equivalent;
 
-        index = (func_020a9828() * poolSize) / 32768;
+        index = (rand() * poolSize) / 32768;
         for (;;) {
             card = pool[index];
             index = (index + 1) % poolSize;
@@ -120,7 +120,7 @@ void Deck_MakeRandom(DeckCards *deck, u32 seed) {
     for (slot = 0; slot < 15; slot++) {
         int copies;
 
-        index = (func_020a9828() * poolSize) / 32768;
+        index = (rand() * poolSize) / 32768;
         for (k = 0; k < poolSize; k++) {
             card = pool[index];
             index = (index + 1) % poolSize;

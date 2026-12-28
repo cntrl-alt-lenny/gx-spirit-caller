@@ -28,19 +28,19 @@ typedef struct { u16 level, unk2; int points; } Partner;
 
 extern Work gSharedState;
 extern Save gSave[];                /* one object; only the array form matches */
-extern u16 data_021058be, data_021058c4;    /* the level, and a second one */
-extern int data_021058c0, data_021058c8;    /* the points of each */
-extern Partner data_021058ec[];
-extern struct { int points, next; } data_021058f0[];  /* the .points of each partner */
-extern u16 data_ov002_022cc72e[][4];        /* points needed, by partner and level */
-extern State data_ov002_022d0eb8;
+extern u16 gSave_Level, gSave_WifiLevel;    /* the level, and a second one */
+extern int gSave_Experience, gSave_WifiExperience;    /* the points of each */
+extern Partner gSave_SpiritStates[];
+extern struct { int points, next; } gSave_SpiritStates_Points[];  /* the .points of each partner */
+extern u16 gOv002_SpiritLevelExpThresholds[][4];        /* points needed, by partner and level */
+extern State gOv002_BoardOamManager;
 extern int Player_GetNextLevelExp(int i);
 extern int Link_GetKind(void);
 extern int NNS_G2dEntryOamManagerOam(State *s, void *values, int count);
 extern void Ov002_DrawResultLabel(int x, int y, int z, int s);
 
 #define PARTNER ((gSave->partner & 0x1f00000) >> 20)
-#define DRAW NNS_G2dEntryOamManagerOam(&data_ov002_022d0eb8, &sprite, 1)
+#define DRAW NNS_G2dEntryOamManagerOam(&gOv002_BoardOamManager, &sprite, 1)
 
 static inline void setPos(Sprite *p, int x, int y) {
     p->attr = (p->attr & 0xfe00ff00) | (y & 0xff) | ((x & 0x1ff) << 16);
@@ -59,8 +59,8 @@ void Ov002_DrawDuelResults(Menu *self) {
     if (self->timer < 8) return;
     sprite.attr = 0x40000000;
     sprite.tile = 0x8000;
-    level = (Link_GetKind() == 2 && gSharedState.unkbac < 0) ? &data_021058c4 : &data_021058be;
-    base = (Link_GetKind() == 2 && gSharedState.unkbac < 0) ? &data_021058c8 : &data_021058c0;
+    level = (Link_GetKind() == 2 && gSharedState.unkbac < 0) ? &gSave_WifiLevel : &gSave_Level;
+    base = (Link_GetKind() == 2 && gSharedState.unkbac < 0) ? &gSave_WifiExperience : &gSave_Experience;
     n = *level;
     if ((u32)n > 99) n = 99;
     x = 0x62;
@@ -89,9 +89,9 @@ void Ov002_DrawDuelResults(Menu *self) {
         u32 rank;
         int *points;
         index = PARTNER;
-        rank = *(u16 *)((char *)data_021058ec + (index - 1) * 8);
+        rank = *(u16 *)((char *)gSave_SpiritStates + (index - 1) * 8);
         if (rank > 2) rank = 2;
-        points = (int *)((char *)data_021058f0 + (index - 1) * 8);
+        points = (int *)((char *)gSave_SpiritStates_Points + (index - 1) * 8);
         n = rank + 1;
         x = 0x62;
         do {
@@ -101,11 +101,11 @@ void Ov002_DrawDuelResults(Menu *self) {
             x -= 10;
             n /= 10;
         } while (n != 0);
-        rank = *(u16 *)((char *)data_021058ec + (index - 1) * 8);
+        rank = *(u16 *)((char *)gSave_SpiritStates + (index - 1) * 8);
         n = *points;
         {
             int cursor, value;
-            value = *(u16 *)((char *)data_ov002_022cc72e + index * 8 + rank * 2) - n;
+            value = *(u16 *)((char *)gOv002_SpiritLevelExpThresholds + index * 8 + rank * 2) - n;
             if (value < 0) value = 0;
             cursor = 0xc0;
             do {

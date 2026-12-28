@@ -8,54 +8,54 @@
 
         .bss
 
-        .global data_021a9934
-data_021a9934:
+        .global gCtrdgEnabled
+gCtrdgEnabled:
         .space 0x4
-        .global data_021a9938
-data_021a9938:
+        .global gCtrdgInitState
+gCtrdgInitState:
         .space 0x4
-        .global data_021a993c
-data_021a993c:
+        .global gCtrdgSharedInfoInitDone
+gCtrdgSharedInfoInitDone:
         .space 0x4
         .global data_021a9940
 data_021a9940:
         .space 0x4
-        .global data_021a9944
-data_021a9944:
+        .global gCtrdgInitialized
+gCtrdgInitialized:
         .space 0x4
-        .global data_021a9948
-data_021a9948:
+        .global gCtrdgPulledOut
+gCtrdgPulledOut:
         .space 0x4
-        .global data_021a994c
-data_021a994c:
+        .global gCtrdgPulledOutCallback
+gCtrdgPulledOutCallback:
         .space 0x14
-        .global data_021a9960
-data_021a9960:
+        .global gCtrdgHeaderBuffer
+gCtrdgHeaderBuffer:
         .space 0x4
-        .global data_021a9964
-data_021a9964:
+        .global gCartridgeHeader_Logo
+gCartridgeHeader_Logo:
         .space 0xbc
-        .global data_021a9a20
-data_021a9a20:
+        .global gCtrdgTaskThreadMemory
+gCtrdgTaskThreadMemory:
         .space 0xe8
-        .global data_021a9b08
-data_021a9b08:
+        .global gCtrdgTaskThread
+gCtrdgTaskThread:
         .space 0x4
         .global data_021a9b0c
 data_021a9b0c:
         .space 0x424
-        .global data_021a9f30
-data_021a9f30:
+        .global gExitState
+gExitState:
         .space 0x10
-        .global data_021a9f40
-data_021a9f40:
+        .global gExitFunctions
+gExitFunctions:
         .space 0x100
-        .global data_021aa040
-data_021aa040:
+        .global gRuntimeLockOwners
+gRuntimeLockOwners:
         .space 0x24
-        .global data_021aa064
-data_021aa064:
+        .global gCriticalRegionNestCounts
+gCriticalRegionNestCounts:
         .space 0x24
-        .global data_021aa088
-data_021aa088:
+        .global gRuntimeExitMutex
+gRuntimeExitMutex:
         .space 0x48

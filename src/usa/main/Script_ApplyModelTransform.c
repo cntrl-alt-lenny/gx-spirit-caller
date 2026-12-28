@@ -1,3 +1,5 @@
+#include "../game/script_player.h"
+
 typedef struct { int x,y,z; } Vec;
 typedef struct {
  unsigned int b0:4; unsigned int b4:1; unsigned int b5:1; unsigned int b6:1; unsigned int b7:1; unsigned int b8:1; unsigned int b9:4; unsigned int b13:1; unsigned int b14:3; unsigned int b17:4; unsigned int rest:11;
@@ -25,13 +27,11 @@ typedef struct Obj02025880 {
     short old, mode, id, index, p168;
     Flags flags;
 } Obj02025880;
-typedef struct {int key,val,pad;} Ent;
-typedef struct {char pad[0x14]; int n; Ent ents[1];} LookupObj;
 typedef struct {char pad[0x2c]; short base,limit,fixed,p32,counter;} Global;
-extern Global data_0219a80c;
-extern char *Script_GetCurrent(void);
-extern void *Script_FindObject(LookupObj *script,int type,int index);
-extern int func_0202582c(Obj02025880 *object);
+extern Global gScriptModelPool;
+extern Script *Script_GetCurrent(void);
+struct ScriptModel;                 /* game/script_objects.h: the same model */
+extern int Script_IsModelBusy(struct ScriptModel *model);
 extern int Object3d_AdjustPaletteBrightness(Dest *o,int index,int amount);
 extern unsigned int Script_GetFrame(void);
 int Script_ApplyModelTransform(Obj02025880 *o) {
@@ -48,7 +48,7 @@ int Script_ApplyModelTransform(Obj02025880 *o) {
  { unsigned short rx=o->rx<<4, ry=o->ry<<4, rz=o->rz<<4;
  { Dest *p=o->p; p->rx=rx; p->ry=ry; p->rz=rz; } }
  o->p->scale.x=o->scale.x; o->p->scale.y=o->scale.y; o->p->scale.z=o->scale.z;
- g=&data_0219a80c;
+ g=&gScriptModelPool;
  id=0;
  o->p->f7c.b25=o->flags.b3;
  { switch(o->mode) {
@@ -62,8 +62,8 @@ int Script_ApplyModelTransform(Obj02025880 *o) {
  if(!o->flags.b1) alpha=0;
  if(o->flags.b8) {
  index=o->index;
- if(index<0) { if(func_0202582c(o)) alpha=0; }
- else { if(func_0202582c(Script_FindObject((LookupObj *)Script_GetCurrent(),3,index))) alpha=0; }
+ if(index<0) { if(Script_IsModelBusy((struct ScriptModel *)o)) alpha=0; }
+ else { if(Script_IsModelBusy(Script_FindObject(Script_GetCurrent(),3,index))) alpha=0; }
  }
  if(alpha!=31) {o->p->f7c.alpha=alpha; o->p->f60.b6=1;}
  else o->p->f60.b6=0;

@@ -1,86 +1,82 @@
-/* New items also reveal their linked entries and clear their read marks. */
+#include "game/ov005_core.h"
 #include "game/save_io.h"
 #include <nitro/mi.h>
 
-typedef struct TreeItem {
-    int unk0;
-    int next;
-    int unk8;
-    int locked;
-    unsigned int requirement;
-    int unk14;
-    int unk18;
-} TreeItem;
-
-typedef struct ItemTree {
-    int unk0;
-    unsigned int count;
-    int unk8;
-    TreeItem entries[1];
-} ItemTree;
-
-
-
-extern unsigned int data_021067b4[];
 extern int Card_HasMark(int id, int bit);
 extern unsigned int Save_IsGameCleared(void);
 
-void Tutorial_ListShown(int *shown, int *read) {
-    ItemTree *tree;
-    TreeItem *base;
-    TreeItem *entry;
+/* In the tutorial the lower half of TreeItem.group is a condition: a card, from this number on, that
+ * the player must have obtained (Card_WasObtained), or one of the values below. */
+#define FIRST_CARD 4000
+enum {
+    NEEDS_NOTHING, NEEDS_CHAPTER_7, NEEDS_CHAPTER_24, NEEDS_GAME_CLEARED, NEEDS_CHAPTER_40
+};
+
+/* words[word], as a byte offset: the plain form does not match. */
+#define WORD(words, word) (*(int *)((char *)(words) + (word) * 4))
+/* gSave.tutorialShown[word] and gSave.tutorialRead: it only matches when the offset of the array is
+ * added last. */
+#define SAVED_SHOWN(word) (*(u32 *)((u32)&gSave + (word) * 4 + 0x1868))
+#define SAVED_READ ((void *)((u32)&gSave + 0x1888))
+
+/* Fills in which items of the tutorial are in its list: those of the saved game and the new ones,
+ * whose condition is met now. A new item brings its headings with it, and all of them count as not
+ * read. Read may be 0 only when nothing new can come. */
+void Tutorial_ListShown(u32 *shown, u32 *read) {
+    TreeFile *tree;
+    TreeItem *items;
+    TreeItem *item;
     int i;
     int word;
     int ready;
-    int requirement;
-    int next;
+    int condition;
+    int parent;
 
     tree = File_Load(SAVE_GLOBALS.tutorial, 4, 0);
-    base = tree->entries;
-    Copy32(data_021067b4, shown, sizeof(gSave.tutorialShown));
+    items = &tree->root;
+    Copy32(gSave.tutorialShown, shown, sizeof(gSave.tutorialShown));
     if (read != 0) {
-        Copy32((void *)((u32)&gSave + 0x1888), read, sizeof(gSave.tutorialRead));
+        Copy32(SAVED_READ, read, sizeof(gSave.tutorialRead));
     }
-    entry = base + 1;
-    for (i = 1; i <= tree->count; i++) {
+    item = items + 1;
+    for (i = 1; i <= (u32)tree->count; i++) {
         word = i >> 5;
-        requirement = (unsigned short)entry->requirement;
+        condition = (u16)item->group;
         ready = 0;
-        /* The word offset must come before the offset of Save.tutorialShown to match. */
-        if (*(u32 *)((u32)&gSave + word * 4 + 0x1868) & (1 << (i & 31))) {
-            entry++;
+        if (SAVED_SHOWN(word) & (1 << (i & 31))) {
+            item++;
             continue;
         }
-        if (*(int *)((char *)shown + word * 4) & (1 << (i & 31))) {
-            entry++;
+        if (WORD(shown, word) & (1 << (i & 31))) {
+            item++;
             continue;
         }
-        if (entry->locked == 0) {
-            if (requirement >= 4000) {
-                if (Card_HasMark(requirement, 0) != 0) {
+        if (item->children == 0) {
+            if (condition >= FIRST_CARD) {
+                if (Card_HasMark(condition, 0) != 0) {
                     ready = 1;
                 }
             } else {
-                switch (requirement) {
-                case 0:
+                switch (condition) {
+                case NEEDS_NOTHING:
                     ready = 1;
                     break;
-                case 1:
+                case NEEDS_CHAPTER_7:
                     if (gSave.chapter >= 7) {
                         ready = 1;
                     }
                     break;
-                case 2:
+                case NEEDS_CHAPTER_24:
                     if (gSave.chapter >= 24) {
                         ready = 1;
                     }
                     break;
-                case 3:
+                case NEEDS_GAME_CLEARED:
                     if (Save_IsGameCleared() == 1) {
                         ready = 1;
                     }
                     break;
-                case 4:
+                case NEEDS_CHAPTER_40:
                     if (gSave.chapter >= 40) {
                         ready = 1;
                     }
@@ -92,17 +88,17 @@ void Tutorial_ListShown(int *shown, int *read) {
             }
         }
         if (ready == 1) {
-            next = entry->next;
-            *(int *)((char *)shown + word * 4) |= 1 << (i & 31);
-            *(int *)((char *)read + word * 4) &= ~(1 << (i & 31));
-            while (next != 0) {
-                word = next >> 5;
-                *(int *)((char *)shown + word * 4) |= 1 << (next & 31);
-                *(int *)((char *)read + word * 4) &= ~(1 << (next & 31));
-                next = base[next].next;
+            parent = item->parent;
+            WORD(shown, word) |= 1 << (i & 31);
+            WORD(read, word) &= ~(1 << (i & 31));
+            while (parent != 0) {
+                word = parent >> 5;
+                WORD(shown, word) |= 1 << (parent & 31);
+                WORD(read, word) &= ~(1 << (parent & 31));
+                parent = items[parent].parent;
             }
         }
-        entry++;
+        item++;
     }
     Task_Invoke(tree);
 }

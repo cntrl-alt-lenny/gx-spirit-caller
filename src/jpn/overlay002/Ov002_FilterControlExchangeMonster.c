@@ -3,10 +3,10 @@
 
 enum { CREATURE_SWAP = 0x142a };
 
-extern int Ov002_CanChangeControl(u32 self, u32 idx, u32 id);
-extern int Ov002_IsUnaffectedBySpell(u32, u32, u32);
+extern int Ov002_CanChangeControl(int self, int idx, int id);
+extern int Ov002_IsUnaffectedBySpell(int a, int b, int c);
 
-int Ov002_FilterControlExchangeMonster(u32 player, int area, int index) {
+int Ov002_FilterControlExchangeMonster(int player,int area, int index) {
     int slot = area + index;
     if (player != DUEL.requestPlayer) {
         return 0;

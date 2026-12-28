@@ -1,29 +1,19 @@
-/* Ov002_CanActivateMiracleJurassicEgg: gates on two predicate calls fed self->flag0
- * (twice) and a 5-bit field (self->f2 bits 5:1), then a PerPlayerRowTable
- * event-count gate keyed by flag0, finally dispatching Ov002_CanActivateSpecialSummonWithFreeZone.
- */
+#include "game/ov002_effect_steps.h"
 
-typedef unsigned short u16;
+extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
+extern int func_ov002_021b9e48(int player, int slot); /* the slot's counter, if it is uncapped */
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
 
-struct Self0220d558 {
-    u16 f0;
-    u16 flag0 : 1;
-    u16 field5 : 5;
-    u16 _restpad : 10;
-};
-
-extern int Ov002_CanTribute(int self, int player, int slot);
-extern int func_ov002_021b9e48(int player, int slot);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(struct Self0220d558 *effect, int arg1);
-extern char data_ov002_022cf17c[];
-
-int Ov002_CanActivateMiracleJurassicEgg(struct Self0220d558 *self, int arg1)
-{
-    if (Ov002_CanTribute(self->flag0, self->flag0, self->field5) == 0) return 0;
-    if (func_ov002_021b9e48(self->flag0, self->field5) == 0) return 0;
-
-    int off = (self->flag0 & 1) * 0x868;
-    if (*(int *)(data_ov002_022cf17c + off) == 0) return 0;
-
-    return Ov002_CanActivateSpecialSummonWithFreeZone(self, arg1);
+/* The card itself must be tributable and have counters, and the Deck must not be empty. */
+int Ov002_CanActivateMiracleJurassicEgg(Ov002Effect *effect, Ov002Effect *context) {
+    if (Ov002_CanTribute(effect->player, effect->player, effect->slot) == 0) {
+        return 0;
+    }
+    if (func_ov002_021b9e48(effect->player, effect->slot) == 0) {
+        return 0;
+    }
+    if (DUEL.players[effect->player & 1].deckCount == 0) {
+        return 0;
+    }
+    return Ov002_CanActivateSpecialSummonWithFreeZone(effect, context);
 }

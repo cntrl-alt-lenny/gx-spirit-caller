@@ -16,7 +16,7 @@ int Ov004_StopMove(void) {
         if (gOv004_MoveWork->state == 4 && gOv004_MoveWork->attempts < 6) {
             return 0;
         }
-        func_020a38f8();
+        Mb_EndParent();
         gOv004_MoveWork->state = 0x10;
         gOv004_MoveWork->request = 2;
         started = 1;

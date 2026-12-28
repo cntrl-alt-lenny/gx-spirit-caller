@@ -1,6 +1,7 @@
 #include "game/ov002_board.h"
 
-extern int Script_IsOpen(void *script);
+struct Script;
+extern int Script_IsOpen(struct Script *script);
 
 void Ov002_UpdateSpriteEffects(Ov002SpriteEffect *slot) {
     int i;

@@ -5,7 +5,7 @@ extern int Ov002_FitsSlotDestroyFaceUpTargetByRule(Ov002Effect *effect, int play
 extern int Ov002_FitsSlotTributeByStats(Ov002Effect *effect, int player, int slot);
 extern int Ov002_FitsSlotDestroyOtherSpellTrap(Ov002Effect *effect, int player, int slot);
 extern int Ov002_FitsSlotOwnFaceUpTargetByCardRule(Ov002Effect *effect, int player, int slot);
-extern int Ov002_FitsSlotDestroyOtherCardTarget(Ov002Effect *self, int player, int idx);
+extern int Ov002_FitsSlotDestroyOtherCardTarget(Ov002Effect *effect, int player, int slot);
 
 int Ov002_FitsSlotTributeOrFollowUpTarget(Ov002Effect *effect, int player, int slot) {
     if (effect->startOK) {

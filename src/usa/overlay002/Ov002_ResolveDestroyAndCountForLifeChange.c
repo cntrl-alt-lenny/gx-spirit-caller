@@ -1,7 +1,7 @@
 #include "../game/ov002_effect_steps.h"
 
 extern unsigned int Ov002_CountSetBits(unsigned int bits);
-extern int Ov002_DestroySlots(int, int);
+extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
 extern int Ov002_DealEffectDamage(Ov002Effect *card, int side, int amount);
 extern void Ov002_QueueGainLifePoints(int side, int amount);
 extern int Ov002_GetFittingSlots(void *effect);
@@ -15,7 +15,7 @@ int Ov002_ResolveDestroyAndCountForLifeChange(Ov002Effect *effect) {
     switch (EFFECTS.resolveResult) {
     case RESOLVE_BEGIN:
         mask = Ov002_GetFittingSlots(effect);
-        EFFECTS.targetIndex = Ov002_CountSetBits(mask & Ov002_DestroySlots((int)effect, mask));
+        EFFECTS.targetIndex = Ov002_CountSetBits(mask & Ov002_DestroySlots(effect, mask));
         return 0x7f;
     case 0x7f:
         switch (effect->id) {

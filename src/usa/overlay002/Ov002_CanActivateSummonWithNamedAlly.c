@@ -1,9 +1,9 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, int);
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
 extern int Ov002_CountFaceUpCardsOf(int player, int id);
 
-int Ov002_CanActivateSummonWithNamedAlly(Ov002Effect *effect, int context) {
+int Ov002_CanActivateSummonWithNamedAlly(Ov002Effect *effect, Ov002Effect *context) {
     int requiredId;
 
     if (Ov002_CanActivateSpecialSummonWithFreeZone(effect, context) == 0) {

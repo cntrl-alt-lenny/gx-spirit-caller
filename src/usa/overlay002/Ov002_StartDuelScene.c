@@ -1,88 +1,82 @@
-#include "game/ov002_banner.h"
-#include <nitro/mi.h>
+#include "../game/scene2d.h"
+#include "../game/ov002_animation.h"
+#include "../game/ov002_buttons.h"
+#include "../game/ov002_dialog.h"
+#include "../game/ov002_markers.h"
+#include "game/ov002_status.h"
+#include "../game/ov002_turn.h"
 
-typedef unsigned short u16;
-typedef int fx32;
-typedef struct { char pad[0xd0]; int inputState, inputDelay, music; } State;
-typedef struct {
-    char pad[0x2c];
-    int unk2C;
-    char gap[0xb58];
-    int mode, entry;
-    char gap2[0x2c];
-    int firstPortrait, secondPortrait;
-} Duel;
-typedef struct { int a,b; } SpriteEffect;
-typedef struct { SpriteEffect pairs[16]; int last; } SpriteEffects;
-extern State data_ov002_022d0e4c;
-extern Duel gSharedState;
-extern char data_02104c04[], data_ov002_022cd65c[];
-extern int data_ov002_022d1a84;
-extern char data_ov002_022d1a9c[], data_ov002_022d1a18[], data_ov002_022d0f34[];
-extern SpriteEffects data_ov002_022d281c;
-extern int data_ov002_022d1320[];
-extern char data_ov002_022d1330[], data_ov002_022d1a04[], data_ov002_022d1968[],
-        data_ov002_022d19bc[], data_ov002_022d10dc[];
-extern void Ov002_InitCardTextView(int *view);
-extern void Ov002_InitDuelEffects(void *effects);
-extern void Ov002_InitSpriteEffects(SpriteEffects *effects);
-extern void Ov002_InitDuelStatus(char *status);
-extern int Ov002_LoadSmallCardBack(int cache, int unused1, int unused2, int d);
-extern void Ov002_InitDuelBanners(int *banner);
-extern void Ov002_InitBoardView(void *self);
-extern void Ov002_InitPhaseBar(void *bar);
-extern void Ov002_InitCardInfoGraphics(void *p);
-extern void Ov002_InitActionMenu(void *self);
-extern void Ov002_InitDialogGraphics(void *self);
+#define PLANES_AND_BACKDROP 0x3f
+
+extern Ov002Animation gOv002_DuelEffects;
+extern Ov002SmallCardCache gOv002_SmallCardCache;
+extern Ov002BoardMarkers gOv002_BoardView;
+extern Ov002PhaseBar gOv002_PhaseBar;
+extern Ov002Dialog gOv002_Dialog;
+extern char gOv002_CardInfo[];
+extern void Ov002_InitCardTextView(Ov002CardText *view);
+extern void Ov002_InitDuelEffects(Ov002Animation *effects);
+extern void Ov002_InitSpriteEffects(Ov002SpriteEffects *effects);
+extern void Ov002_InitDuelStatus(Ov002DuelStatus *status);
+extern int Ov002_LoadSmallCardBack(Ov002SmallCardCache *cache, const void *unused1, int unused2,
+        int unused3);
+extern void Ov002_InitDuelBanners(Ov002Banner *banner);
+extern void Ov002_InitBoardView(Ov002BoardMarkers *board);
+extern void Ov002_InitPhaseBar(Ov002PhaseBar *bar);
+extern void Ov002_InitCardInfoGraphics(void *unused0);
+extern void Ov002_InitActionMenu(Ov002ButtonPanel *self);
+extern void Ov002_InitDialogGraphics(Ov002Dialog *dialog);
 extern void Ov002_SetCardTextView(int showText);
 extern int Puzzle_GetFile(int puzzle);
-extern void *File_Load(int path, int alignment, int group);
-extern int Ov002_InitPuzzleDuel(void *script);
+extern int Ov002_InitPuzzleDuel(char *script);
+extern void *File_Load(const char *path, int alignment, int group);
 extern void Task_InvokeLocked(void *block);
-extern int func_ov002_021ae978(void);
+extern int Ov002_InitKind1Duel(void);
 extern int Ov002_InitDuel(void);
-extern void func_0208e2f4(u16 *ptr, fx32 a, fx32 brightness);
-extern void Ov002_LoadDuelField(void *self);
-extern void Ov002_StartDuelBannerMode(void *banner, int mode, int index);
+extern void Ov002_LoadDuelField(void *board);
+extern void Ov002_StartDuelBannerMode(Ov002Banner *banner, unsigned int mode, int index);
 extern int Ov002_ChooseDuelMusic(void);
-extern int Sound_PlayMusic(int music, int flags, int value, int fade);
 
+/* Sets up everything the duel shows, then the duel itself: a puzzle, an extra game of a match
+ * (duelType 2) or an ordinary one. DUEL_INFO is a copy of gSharedState from random on, players and
+ * decks included. At the end both screens are still black, and the banner for the round begins. */
 int Ov002_StartDuelScene(void) {
-    void *task;
-    Copy32(data_02104c04, data_ov002_022cd65c, 0x22c);
-    data_ov002_022d0e4c.inputState = 0;
-    data_ov002_022d0e4c.inputDelay = data_ov002_022d0e4c.inputDelay < 4 ? 4 :
-            data_ov002_022d0e4c.inputDelay;
-    Ov002_InitCardTextView(&data_ov002_022d1a84);
-    Ov002_InitDuelEffects(data_ov002_022d1a9c);
-    Ov002_InitSpriteEffects(&data_ov002_022d281c);
-    Ov002_InitDuelStatus(data_ov002_022d1a18);
-    *(int *)(data_ov002_022d1a18 + 0x2c) = gSharedState.firstPortrait;
-    *(int *)(data_ov002_022d1a18 + 0x30) = gSharedState.secondPortrait;
-    Ov002_LoadSmallCardBack((int)data_ov002_022d0f34, (int)data_ov002_022d1a18,
-            gSharedState.secondPortrait, gSharedState.firstPortrait);
-    Ov002_InitDuelBanners(data_ov002_022d1320);
-    Ov002_InitBoardView(data_ov002_022d1330);
-    Ov002_InitPhaseBar(data_ov002_022d1a04);
-    Ov002_InitCardInfoGraphics(data_ov002_022d1968);
-    Ov002_InitActionMenu(data_ov002_022d19bc);
-    Ov002_InitDialogGraphics(data_ov002_022d10dc);
+    void *script;
+
+    Copy32(&gSharedState.random, &DUEL_INFO, sizeof(DUEL_INFO));
+    gOv002_DuelScene.inputState = 0;
+    gOv002_DuelScene.inputDelay = gOv002_DuelScene.inputDelay < 4 ? 4 :
+            gOv002_DuelScene.inputDelay;
+    Ov002_InitCardTextView(&gOv002_CardTextView);
+    Ov002_InitDuelEffects(&gOv002_DuelEffects);
+    Ov002_InitSpriteEffects((Ov002SpriteEffects *)gOv002_SpriteEffects);
+    Ov002_InitDuelStatus(&gOv002_DuelStatus);
+    ((Ov002StatusPanel *)&gOv002_DuelStatus)->portraitIds[0] = gSharedState.duelists[0];
+    ((Ov002StatusPanel *)&gOv002_DuelStatus)->portraitIds[1] = gSharedState.duelists[1];
+    Ov002_LoadSmallCardBack(&gOv002_SmallCardCache, &gOv002_DuelStatus, gSharedState.duelists[1],
+            gSharedState.duelists[0]);
+    Ov002_InitDuelBanners(&gOv002_DuelBanner);
+    Ov002_InitBoardView(&gOv002_BoardView);
+    Ov002_InitPhaseBar(&gOv002_PhaseBar);
+    Ov002_InitCardInfoGraphics(gOv002_CardInfo);
+    Ov002_InitActionMenu((Ov002ButtonPanel *)&gOv002_ActionMenu);
+    Ov002_InitDialogGraphics(&gOv002_Dialog);
     Ov002_SetCardTextView(0);
-    if (gSharedState.mode == 3) {
-        task = File_Load(Puzzle_GetFile(gSharedState.entry), 4, 0);
-        Ov002_InitPuzzleDuel(task);
-        Task_InvokeLocked(task);
-    } else if (gSharedState.mode == 2) {
-        func_ov002_021ae978();
+    if (gSharedState.duelType == PUZZLE_DUEL) {
+        script = File_Load((char *)Puzzle_GetFile(gSharedState.puzzle), 4, 0);
+        Ov002_InitPuzzleDuel(script);
+        Task_InvokeLocked(script);
+    } else if (gSharedState.duelType == 2) {
+        Ov002_InitKind1Duel();
     } else {
         Ov002_InitDuel();
     }
-    func_0208e2f4((volatile u16 *)0x04000050, 0x3f, -16);
-    func_0208e2f4((volatile u16 *)0x04001050, 0x3f, -16);
-    Ov002_LoadDuelField(data_ov002_022d1330);
-    Ov002_StartDuelBannerMode(data_ov002_022d1320, 1, 0);
-    data_ov002_022d0e4c.music = Ov002_ChooseDuelMusic();
-    Sound_PlayMusic(data_ov002_022d0e4c.music, 1, 0, -1);
-    gSharedState.unk2C = 0;
+    G2x_SetPlaneBrightness(&REG_BLDCNT, PLANES_AND_BACKDROP, -16);
+    G2x_SetPlaneBrightness(&REG_DB_BLDCNT, PLANES_AND_BACKDROP, -16);
+    Ov002_LoadDuelField(&gOv002_BoardView);
+    Ov002_StartDuelBannerMode(&gOv002_DuelBanner, BANNER_ROUND, 0);
+    gOv002_DuelScene.music = Ov002_ChooseDuelMusic();
+    Sound_PlayMusic(gOv002_DuelScene.music, 1, 0, -1);
+    gSharedState.vblanks = 0;
     return 1;
 }

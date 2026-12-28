@@ -1,8 +1,8 @@
 #include "game/ov002_effects.h"
 
-extern int Ov002_IsCardActiveAt(int player, int slot, int id);
+extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_DestroySlotByCardId(int, int, int, int);
+extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 
 int Ov002_DestroyNewerDuplicateMonster(int id) {
     int pass, player, slot, otherSlot;

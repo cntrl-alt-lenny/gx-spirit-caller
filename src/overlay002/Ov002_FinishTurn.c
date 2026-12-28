@@ -3,7 +3,7 @@
 
 extern void Ov002_EndDuelWithPlayerLoss(int loser);
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern void Ov002_QueueCommand(u16 command, u16, u16, u16);
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
         unsigned short value);
 

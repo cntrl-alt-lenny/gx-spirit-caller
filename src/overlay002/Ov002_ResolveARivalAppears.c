@@ -1,46 +1,45 @@
 #include "game/ov002_choice_ids.h"
 #include "game/ov002_duel.h"
+#include "game/ov002_effect.h"
 
-struct node { u16 id; u16 side:1; u16 rest:15; u16 pad[4]; u16 result; };
-struct Node;
-extern struct { char pad[0x5a8]; int mode; } data_ov002_022ce288;
-extern int data_ov002_022cd744[];
+extern struct { char pad[0x5a8]; int mode; } gOv002_Chain;
+extern int gOv002_PlayerTypes[];
 
-extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
-extern u16 Ov002_GetTargetSlot(struct node *, int);
-extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
+extern int Ov002_IsTargetStillThere(Ov002Effect *effect, int idx, int *out);
+extern u16 Ov002_GetTargetSlot(Ov002Effect *, int);
+extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_GetSlotLevel(int player, int slot);
-extern int Ov002_GetOwnListableHandAction(int, int, int);
+extern int Ov002_GetOwnListableHandAction(int a, int b, int c);
 extern void Ov002_ShowPrompt(int player, int text);
-extern void func_ov002_022592ec(int filter);
+extern void func_ov002_022592ec(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
-extern void func_ov002_0227adb8(int player, void *card, int faceUp, int sourceAndFlags);
+extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int,int,int));
-int Ov002_ResolveARivalAppears(struct node *self) {
+int Ov002_ResolveARivalAppears(Ov002Effect *self) {
  int v, lo, hi;
- switch (data_ov002_022ce288.mode) {
+ switch (gOv002_Chain.mode) {
  case 0x80:
-  if (Ov002_IsTargetStillThere((struct Node *)self,0,0)) {
+  if (Ov002_IsTargetStillThere(self,0,0)) {
    v=Ov002_GetTargetSlot(self,0);
    lo=v & 0xff;
    hi=((u16)v >> 8) & 0xff;
-   if (Ov002_EffectStillFitsSlot((int)self,lo,hi)) {
-    self->result=Ov002_GetSlotLevel(lo,hi);
+   if (Ov002_EffectStillFitsSlot(self,lo,hi)) {
+    self->targets[2]=Ov002_GetSlotLevel(lo,hi);
     return 0x7f;
    }
   }
   return 0;
  case 0x7f:
-  if (data_ov002_022cd744[self->side]==1) {
-   Ov002_AiPickTarget(self->side,self->id,Ov002_GetOwnListableHandAction);
+  if (gOv002_PlayerTypes[self->player]==1) {
+   Ov002_AiPickTarget(self->player,self->id,Ov002_GetOwnListableHandAction);
   } else {
-   Ov002_ShowPrompt(self->side,MSG_SUMMON_FROM_HAND);
-   func_ov002_022592ec((int)Ov002_GetOwnListableHandAction);
+   Ov002_ShowPrompt(self->player,MSG_SUMMON_FROM_HAND);
+   func_ov002_022592ec(Ov002_GetOwnListableHandAction);
   }
   return 0x7e;
  case 0x7e:
   if (!Ov002_IsTargetPicked()) return 0x7f;
-  func_ov002_0227adb8(self->side,&data_ov002_022cf16c.players[self->side & 1].hand[data_ov002_022cf16c.selectedIndex],1,self->id << 16);
+  func_ov002_0227adb8(self->player,&gOv002_Duel.players[self->player & 1].hand[gOv002_Duel.selectedIndex],1,self->id << 16);
   return 0;
  }
  return 0;

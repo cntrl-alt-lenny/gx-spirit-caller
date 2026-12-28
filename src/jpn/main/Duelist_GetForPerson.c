@@ -1,10 +1,10 @@
 /* A person can have different duelist numbers at different points in the story. */
 #include "../game/scene2d.h"
 
-extern const unsigned char data_020be5d0[88];
+extern const unsigned char gPersonDuelists[88];
 
 int Duelist_GetForPerson(int person) {
-    int duelist = data_020be5d0[person];
+    int duelist = gPersonDuelists[person];
     int chapter = gSave.chapter;
     int part = gSave.part;
 

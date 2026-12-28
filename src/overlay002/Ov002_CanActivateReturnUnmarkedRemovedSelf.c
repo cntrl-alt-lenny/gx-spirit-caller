@@ -1,26 +1,22 @@
-#include "game/ov002_areas.h"
-#include "ov002_core.h"
+#include "game/ov002_effect_steps.h"
 
-typedef unsigned short u16;
-
-extern int Ov002_FindCard(int copy);
+extern int Ov002_CanSpecialSummon(int player);
+extern u32 Ov002_FindCard(u32 copy);
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 
-int Ov002_CanActivateReturnUnmarkedRemovedSelf(struct Ov002Self *self) {
-    int (*fn)(int) = (int (*)(int))Ov002_CanSpecialSummon;
-    if (fn(self->b0) == 0)
-        return 0;
+/* This copy is among the removed cards, and the player has no effect 0x16be with its number. */
+int Ov002_CanActivateReturnUnmarkedRemovedSelf(Ov002Effect *effect) {
+    u16 location;
 
-    u16 sf4 = *(u16 *)((char *)self + 4);
-    unsigned int field9 = ((unsigned int)(sf4 << 17)) >> 23;
-    int r = Ov002_FindCard(field9);
-    u16 lo16 = (u16)r;
-    if (((lo16 >> 8) & 0xff) != 0xf)
+    if (Ov002_CanSpecialSummon(effect->player) == 0) {
         return 0;
-
-    u16 sf4b = *(u16 *)((char *)self + 4);
-    unsigned int field9b = ((unsigned int)(sf4b << 17)) >> 23;
-    if (Ov002_SlotHasEffectValue(self->b0, PLAYER_EFFECTS, 0x16be, field9b) == 0)
+    }
+    location = (u16)Ov002_FindCard(effect->copy);
+    if (((location >> 8) & 0xff) != REMOVED) {
+        return 0;
+    }
+    if (Ov002_SlotHasEffectValue(effect->player, PLAYER_EFFECTS, 0x16be, effect->copy) == 0) {
         return 1;
+    }
     return 0;
 }

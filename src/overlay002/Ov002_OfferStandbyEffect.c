@@ -1,7 +1,7 @@
 #include "game/ov002_battle.h"
 #include "game/ov002_turn.h"
 
-extern int Ov002_IsCardActiveAt(int player, int slot, int id);
+extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern void Ov002_QueueEffectWithoutValue(int trigger, int copy);
 extern int Ov002_CheckPackedEffectActivation(unsigned int packed, unsigned short value, int extra);

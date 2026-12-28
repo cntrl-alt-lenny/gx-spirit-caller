@@ -1,9 +1,10 @@
 #include "game/ov002_effect_steps.h"
 
 extern int Ov002_GetSlotLevel(int player, int slot);
-extern int func_ov002_021b9000(int player, int slot);
+extern int Ov002_IsEffectMonsterInSlot(int player, int slot); /* Is it an Effect Monster? */
 extern int Card_IsElementalHero(int id);
 
+/* Face-up monsters that are not immune to the effect, then a rule for each card. */
 int Ov002_FitsSlotFaceUpGroupEffect(Ov002Effect *effect, int player, int slot) {
     if (slot >= MONSTER_SLOTS) {
         return 0;
@@ -14,7 +15,7 @@ int Ov002_FitsSlotFaceUpGroupEffect(Ov002Effect *effect, int player, int slot) {
     if (SLOT(player, slot).faceUp == 0) {
         return 0;
     }
-    if (func_ov002_021c1e44(effect, player, slot) != 0) {
+    if (Ov002_IsSlotUnaffectedByEffect(effect, player, slot) != 0) {
         return 0;
     }
     switch (effect->id) {
@@ -22,19 +23,21 @@ int Ov002_FitsSlotFaceUpGroupEffect(Ov002Effect *effect, int player, int slot) {
     case ZERO_GRAVITY:
         return 1;
     case ROULETTE_BARREL:
-        return *(unsigned short *)((char *)effect + 0xc) == Ov002_GetSlotLevel(player, slot);
+        /* The die roll to test is the Level to look for. */
+        return effect->targets[2] == Ov002_GetSlotLevel(player, slot);
     case LABYRINTH_OF_NIGHTMARE:
         return player == DUEL.turnPlayer;
     case CURSE_OF_ANUBIS:
-        if (SLOT(player, slot).value != 0) {
+        /* Only attack position, which is zero. */
+        if (SLOT(player, slot).battlePosition != 0) {
             return 0;
         }
-        return func_ov002_021b9000(player, slot);
+        return Ov002_IsEffectMonsterInSlot(player, slot);
     case TRIANGLE_ECSTASY_SPARK:
         return Ov002_GetSlotCardId(player, slot) == HARPIE_LADY_SISTERS;
     case BURST_RETURN:
-        if (Card_IsElementalHero(Ov002_GetSlotCardId(player, slot)) && Ov002_GetSlotCardId(player,
-                slot) != ELEMENTAL_HERO_BURSTINATRIX) {
+        if (Card_IsElementalHero(Ov002_GetSlotCardId(player, slot)) &&
+                Ov002_GetSlotCardId(player, slot) != ELEMENTAL_HERO_BURSTINATRIX) {
             return 1;
         }
         return 0;

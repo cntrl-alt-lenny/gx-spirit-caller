@@ -1,6 +1,7 @@
 #include <nitro/g3.h>
 
 typedef unsigned int u32;
+struct Object3d;
 struct M {
     int v[16];
 };
@@ -42,7 +43,7 @@ typedef struct Obj {
     char *matrices;
     signed char *indices;
     char pad18[0x3c];
-    void (*callback)(struct Obj *, int);
+    void (*callback)(struct Object3d *, int);
     char pad58[8];
     unsigned int low60 : 4;
     unsigned int flag60 : 1;
@@ -61,13 +62,14 @@ typedef struct Obj {
 } Obj;
 
 extern int Object3d_ApplyMaterial(Obj *object, int materialIndex);
-extern void func_0208e98c(struct M * m);
+extern void G3d_LoadTextureMatrix(struct M * m);
 extern void MI_SendGXCommand(u32 dmaNo, void *src, u32 size);
-extern signed char data_020b4814[];
+extern signed char gObject3dCommandParamCounts[];
 extern u32 gGxDmaChannel;
 extern unsigned short gObject3dState[];
 
-void Object3d_DrawNode(Obj *obj, int idx) {
+void Object3d_DrawNode(struct Object3d *object, int idx) {
+    Obj *obj = (Obj *)object; /* the members this file reads */
     Node *node;
     int visible;
     int pos, next, i;
@@ -112,7 +114,7 @@ void Object3d_DrawNode(Obj *obj, int idx) {
                     j = 0;
                     for (; j < count;) {
                         int cmd = words[j];
-                        int n = data_020b4814[cmd];
+                        int n = gObject3dCommandParamCounts[cmd];
 
                         if (cmd == 0x30) {
                             words[j + 1] = (unsigned short)words[j + 1] | (color << 16);
@@ -121,7 +123,7 @@ void Object3d_DrawNode(Obj *obj, int idx) {
                     }
                 }
                 if (obj->transforms && obj->transforms[obj->indices[pos]]) {
-                    func_0208e98c(obj->transforms[obj->indices[pos]]);
+                    G3d_LoadTextureMatrix(obj->transforms[obj->indices[pos]]);
                     *(volatile u32 *)0x04000440 = 2;
                 }
                 if (!obj->matrices) {
@@ -143,12 +145,12 @@ void Object3d_DrawNode(Obj *obj, int idx) {
                             G3_LoadMtx43(obj->matrices + (k * 2 + 1) * 0x30);
                             *(volatile u32 *)0x04000440 = 1;
                             G3_LoadMtx43(obj->matrices + k * 0x60);
-                            j += data_020b4814[cmd] + 1;
+                            j += gObject3dCommandParamCounts[cmd] + 1;
                         } else {
                             k = j;
                             for (; k < count;) {
                                 int c = words[k];
-                                int n = data_020b4814[c];
+                                int n = gObject3dCommandParamCounts[c];
 
                                 if (c == 0x14) {
                                     break;
@@ -165,9 +167,9 @@ void Object3d_DrawNode(Obj *obj, int idx) {
         }
     }
     if (node->cb1 != -1) {
-        obj->callback(obj, node->cb1);
+        obj->callback(object, node->cb1);
     }
     if (node->cb2 != -1) {
-        obj->callback(obj, node->cb2);
+        obj->callback(object, node->cb2);
     }
 }

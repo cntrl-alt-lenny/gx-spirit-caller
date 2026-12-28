@@ -1,9 +1,9 @@
-extern int data_0219eef8;
-extern int ip_islocal(int ip);
+extern int gGatewayIpAddress;
+extern int ip_islocal(unsigned int ip);
 
 int get_targetip(int address) {
     if (ip_islocal(address)) {
         return address;
     }
-    return data_0219eef8;
+    return gGatewayIpAddress;
 }

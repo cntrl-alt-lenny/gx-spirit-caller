@@ -1,40 +1,43 @@
-typedef struct { unsigned int id : 13; unsigned int rest : 19; } Obj;
-typedef struct S { int pad0[2]; int f8; int fc; int f10; int pad14[8]; int f34; } S;
+#include "game/ov002_battle.h"
+#include "game/ov002_turn.h"
+
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_GetBattleCardIdBeforeAliases(Obj *p);
-extern int func_ov002_021badb0(S *p);
-extern unsigned char data_ov002_022cf16c[];
-extern unsigned char data_ov002_022d016c[];
-extern int gOv002_Battle[];
-extern Obj gOv002_SavedBattleSlots;
-extern Obj gOv002_SavedTargetSlot;
-extern S gOv002_BattleSides[];
-int Ov002_CountActiveMonstersOfIncludingBattle(int self, int id) {
-    int i;
+extern int Ov002_GetBattleCardIdBeforeAliases(Ov002Slot *p);
+extern int Ov002_IsBattleCardEffectEnabled(Ov002BattleCard *p);
+
+/* The player's face-up monsters of this id whose effect works and which are not leaving the field.
+ * While a battle is worked out, the saved attacker and target count as well. */
+int Ov002_CountActiveMonstersOfIncludingBattle(int player, int id) {
+    int slot;
     int count = 0;
-    unsigned char *row = data_ov002_022cf16c + (self & 1) * 0x868;
-    int bit = self << 4;
-    for (i = 0; i < 5; i++, row += 0x14, bit++) {
-        int check = Ov002_GetSlotCardId(self, i);
-        if (check == id) {
-            unsigned int flags = *(unsigned int *)(row + 0x40);
-            unsigned short active = *(unsigned short *)(row + 0x38);
-            if ((active & ~((flags >> 6) & 1) & ~(((flags >> 1) | (flags >> 2)) & 1)) != 0) {
-                if ((*(unsigned int *)(data_ov002_022d016c + 0xd4) & (1 << bit)) == 0)
+
+    for (slot = 0; slot < MONSTER_SLOTS; slot++) {
+        int slotId = Ov002_GetSlotCardId(player, slot);
+
+        if (slotId == id) {
+            u32 flags = SLOT(player, slot).flags;
+            u16 faceUp = SLOT(player, slot).faceUp;
+
+            if (EFFECT_ACTIVE(faceUp, flags) != 0) {
+                if ((TURN.leavingSlots & (1 << ((player << 4) + slot))) == 0) {
                     count++;
+                }
             }
         }
     }
-    if (*(unsigned int *)(data_ov002_022d016c + 0xd0) & 1) {
-        if (self == gOv002_Battle[0] && id == Ov002_GetBattleCardIdBeforeAliases(&gOv002_SavedBattleSlots)) {
-            if (func_ov002_021badb0(&gOv002_BattleSides[gOv002_Battle[0]]) != 0)
+    if (TURN.flags & 1) {
+        if (player == BATTLE.player &&
+                id == Ov002_GetBattleCardIdBeforeAliases(&BATTLE.savedSlots[0])) {
+            if (Ov002_IsBattleCardEffectEnabled(&BATTLE.sides[BATTLE.player]) != 0) {
                 count++;
+            }
         }
-        if (self == gOv002_Battle[1] && id == Ov002_GetBattleCardIdBeforeAliases(&gOv002_SavedTargetSlot)) {
-            if (func_ov002_021badb0(&gOv002_BattleSides[1 - gOv002_Battle[0]]) != 0)
+        if (player == BATTLE.other &&
+                id == Ov002_GetBattleCardIdBeforeAliases(&BATTLE.savedSlots[1])) {
+            if (Ov002_IsBattleCardEffectEnabled(&BATTLE.sides[1 - BATTLE.player]) != 0) {
                 count++;
+            }
         }
     }
     return count;
 }
-

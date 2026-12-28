@@ -1,9 +1,11 @@
 #include <nitro/snd.h>
 
-void SND_SetupChannelPcm(int channel, int format, int data, int a3, int a4, int words, int a6,
-    int a7, int a8,
-    int a9) {
-    PushCommand_impl(14, channel | (a8 << 16), data, words | ((a6 << 24) | (a7 << 22)), a4 |
-        ((a3 << 26) |
-        (format << 24) | (a9 << 16)));
+/* loop: 1 loops, 2 plays once. words counts 4-byte words. */
+void SND_SetupChannelPcm(int channel, int format, int data, int loop, int loopStart, int words,
+    int volume, int volumeShift, int timer,
+    int pan) {
+    PushCommand_impl(14, channel | (timer << 16), data, words | ((volume << 24) |
+        (volumeShift << 22)), loopStart |
+        ((loop << 26) |
+        (format << 24) | (pan << 16)));
 }

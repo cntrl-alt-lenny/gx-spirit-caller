@@ -8,9 +8,10 @@ struct FuncOv002021f8180Self {
     } f2;
 };
 
-extern int Ov002_StartOptionalSummonFromHand(struct FuncOv002021f8180Self *effect, int previous);
+struct Ov002Effect;
+extern int Ov002_StartOptionalSummonFromHand(struct FuncOv002021f8180Self *effect, struct Ov002Effect *previous);
 
-int Ov002_StartOptionalHandSummonExceptDamage(struct FuncOv002021f8180Self *self, int arg) {
+int Ov002_StartOptionalHandSummonExceptDamage(struct FuncOv002021f8180Self *self, struct Ov002Effect *arg) {
     if (self->f2.tag6 == 0xf) return 1;
     return Ov002_StartOptionalSummonFromHand(self, arg);
 }

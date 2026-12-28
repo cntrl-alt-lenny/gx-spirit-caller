@@ -1,9 +1,5 @@
-typedef struct {
-    unsigned char negative;
-    short power10;
-    unsigned char used;
-    signed char digitBytes[1];
-} BaseTen;
+/* round_decimal for float2str__wide. */
+#include "game/base_ten.h"
 
 void round_decimal__wide(BaseTen *value, int n) {
     signed char *base, *p, *end;
@@ -20,7 +16,7 @@ void round_decimal__wide(BaseTen *value, int n) {
     if (n >= value->used) {
         return;
     }
-    base = value->digitBytes;
+    base = (signed char *)value->digitBytes;
     p = base + n + 1;
     digit = *--p - '0';
     if (digit == 5) {

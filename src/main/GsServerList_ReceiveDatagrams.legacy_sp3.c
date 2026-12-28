@@ -1,46 +1,39 @@
-typedef struct { int f0; unsigned short f4; char pad6[2]; int f8; unsigned short fc; char pade[2]; int f10; unsigned char f14, f15; char pad16[2]; void *table; int f1c, f20; } rec_020684c8_t;
-typedef struct Obj { int state; char pad4[0x484]; void (*cb)(struct Obj *, int, int, int); char pad48c[8]; int arg; char pad498[0x18]; int socket; unsigned int time; } Obj;
-typedef struct { unsigned short family, port; int addr; } Address;
-typedef struct { char pad0[4]; int field_4; char pad1[0x480]; void (*callback)(void *, int, int, int); char pad2[8]; int field_494; } T_0206b7d8;
-extern int data_0219eccc;
-extern int func_02054d14(int a, int b, int c, int d, unsigned char *e, int *f);
-extern int Gs_CloseSocket(int socket);
-extern int Gs_IsSocketReadable(int a0);
-extern int Gs_GetMilliseconds(void);
-extern int func_02068480(int arg);
-extern void func_020684c0(void *p, unsigned char value);
-extern rec_020684c8_t *GsServer_CreateRecord(int unused, int a, unsigned short b);
-extern int func_0206b6fc(char *a, int b, int c);
-extern void func_0206b7d8(T_0206b7d8 *p, int a1);
-int GsServerList_ReceiveDatagrams(Obj *o) {
-    char buffer[0x5dc];
-    Address address;
-    int size = 8;
-    rec_020684c8_t *rec;
-    if (Gs_IsSocketReadable(o->socket) != 0) {
-        unsigned char *peer = (unsigned char *)&address;
-        int *length = &size;
-        char *payload = buffer;
+#include "game/server_browser.h"
+
+#define DATAGRAM_SIZE 0x5dc
+#define LOCAL_LIST_MILLISECONDS 2000
+
+/* The update of a list in GS_LIST_LOCAL: a datagram from a new address and port adds a
+ * server. */
+int GsServerList_ReceiveDatagrams(GsServerList *list) {
+    char datagram[DATAGRAM_SIZE];
+    GsSockAddr from;
+    int fromLen = sizeof(from);
+    GsServer *server;
+
+    if (Gs_IsSocketReadable(list->socket) != 0) {
+        unsigned char *peer = (unsigned char *)&from;
+        int *peerLen = &fromLen;
+        char *buffer = datagram;
+
         do {
-        if (func_02054d14(o->socket, (int)payload, 0x5db, 0, peer, length) != -1) {
-            if (func_0206b6fc((char *)o, address.addr, address.port) == -1) {
-                rec = GsServer_CreateRecord((int)o, address.addr, address.port);
-                if (func_02068480((int)rec) != 0) return 5;
-                func_020684c0(rec, 0x11);
-                func_0206b7d8((T_0206b7d8 *)o, (int)rec);
+            if (Gs_ReceiveDatagram(list->socket, buffer, DATAGRAM_SIZE - 1, 0, peer, peerLen) != -1) {
+                if (GsServerList_FindEndpoint(list, from.address, from.port) == -1) {
+                    server = GsServer_CreateRecord(list, from.address, from.port);
+                    if (GsServer_IsNull(server) != 0) {
+                        return GS_LIST_MEMORY_ERROR;
+                    }
+                    func_020684c0(server, GS_ENTRY_QUERYABLE | GS_ENTRY_PORT);
+                    GsServerList_AddServer(list, server);
+                }
             }
-        }
-        } while (Gs_IsSocketReadable(o->socket) != 0);
+        } while (Gs_IsSocketReadable(list->socket) != 0);
     }
-    if ((unsigned int)(Gs_GetMilliseconds() - o->time) > 0x7d0) {
-        Gs_CloseSocket(o->socket);
-        o->socket = -1;
-        o->state = 1;
-        o->cb(o, 3, data_0219eccc, o->arg);
+    if ((unsigned int)(Gs_GetMilliseconds() - list->localStartTime) > LOCAL_LIST_MILLISECONDS) {
+        Gs_CloseSocket(list->socket);
+        list->socket = -1;
+        list->state = GS_LIST_DISCONNECTED;
+        list->callback(list, GS_LIST_EVENT_COMPLETE, gGsNoServer, list->arg);
     }
-    return 0;
+    return GS_LIST_OK;
 }
-
-
-
-

@@ -1,86 +1,76 @@
-typedef struct {
-    unsigned short first, last;
-    int pad04;
-    int mode;
-    int *recs;
-} Seg;
+#include "game/scene2d.h"
+#include "game/library_objects.h"
 
-typedef struct {
-    int *cur;
-    int dir;
-    int active;
-    int fc;
-    int len;
-    int mode;
-    Seg *seg;
-    volatile int callback_enabled;
-    int callback_arg;
-    void (*callback)(int, int);
-    unsigned short callback_frame;
-} Obj;
+extern void SequenceEdgeHandle_(AnimationControl *control);
+extern int Runtime_AbsoluteInt(int x);
 
-extern void SequenceEdgeHandle_(Obj *o);
-extern int func_020a6d48(int x);
+#define SEQUENCE(control) ((G2dAnimSequence *)(control)->sequence)
+#define ANIM_CALLBACK(control) ((G2dAnimCallback *)(control)->callback)
 
-static inline int needs_step(Obj *o) {
-    if (o->active && o->fc >= ((unsigned short *)o->cur)[2] << 12) {
+/* time and speed have 12 fraction bits; a frame lasts G2dAnimFrame.frames. */
+static inline int needs_step(AnimationControl *control) {
+    if (control->active &&
+        control->time >= ((G2dAnimFrame *)control->frame)->frames << 12) {
         return 1;
     }
     return 0;
 }
 
-static inline int at_end(Obj *o) {
-    int *cur = o->cur;
+/* Whether the frame has left the part of the sequence that plays. */
+static inline int at_end(AnimationControl *control) {
+    G2dAnimFrame *frame = control->frame;
 
-    if ((o->len > 0) ^ o->dir) {
-        return cur >= (int *)((char *)o->seg->recs + (o->seg->first << 3));
+    if ((control->speed > 0) ^ control->backwards) {
+        return frame >= SEQUENCE(control)->frames + SEQUENCE(control)->frameCount;
     }
-    return cur <= (int *)((char *)o->seg->recs + (o->seg->last << 3) - 8);
+    return frame <= SEQUENCE(control)->frames + SEQUENCE(control)->loopStartFrame - 1;
 }
 
-static inline unsigned int frame_index(Obj *o) {
-    return ((unsigned int)((char *)o->cur - (char *)o->seg->recs) << 13) >> 16;
+static inline unsigned int frame_index(AnimationControl *control) {
+    return ((unsigned int)((char *)control->frame - (char *)SEQUENCE(control)->frames) << 13) >> 16;
 }
 
-static inline void run_callback(Obj *o) {
-    int mode = o->callback_enabled;
-    unsigned int frame = frame_index(o);
+static inline void run_callback(AnimationControl *control) {
+    int type = ANIM_CALLBACK(control)->type;
+    unsigned int frame = frame_index(control);
 
-    switch (mode) {
-    case 2:
-        if (frame == o->callback_frame) {
-            o->callback(o->callback_arg, frame);
+    switch (type) {
+    case G2D_ANIM_CALLBACK_AT_FRAME:
+        if (frame == ANIM_CALLBACK(control)->frame) {
+            ANIM_CALLBACK(control)->func(ANIM_CALLBACK(control)->arg, frame);
         }
         break;
-    case 3:
-        o->callback(o->callback_arg, frame);
+    case G2D_ANIM_CALLBACK_EVERY_FRAME:
+        ANIM_CALLBACK(control)->func(ANIM_CALLBACK(control)->arg, frame);
         break;
     }
 }
 
-int NNS_G2dTickAnimCtrl(Obj *o, int step) {
+/* Lets step ticks pass. Returns 1 when at least one frame step was taken. */
+int NNS_G2dTickAnimCtrl(AnimationControl *control, int step) {
     int changed = 0;
 
-    if (o->active != 1) {
+    if (control->active != 1) {
         return 0;
     }
-    o->fc += func_020a6d48((int)(((long long) o->len * step + 0x800) >> 12));
-    while (needs_step(o)) {
+    control->time +=
+        Runtime_AbsoluteInt((int)(((long long)control->speed * step + 0x800) >> 12));
+    while (needs_step(control)) {
         int end;
 
         changed = 1;
-        o->fc -= ((unsigned short *)o->cur)[2] << 12;
-        if ((o->len > 0) ^ o->dir) {
-            o->cur += 2;
+        control->time -= ((G2dAnimFrame *)control->frame)->frames << 12;
+        if ((control->speed > 0) ^ control->backwards) {
+            control->frame = (G2dAnimFrame *)control->frame + 1;
         } else {
-            o->cur -= 2;
+            control->frame = (G2dAnimFrame *)control->frame - 1;
         }
-        end = at_end(o);
+        end = at_end(control);
         if (end) {
-            SequenceEdgeHandle_(o);
+            SequenceEdgeHandle_(control);
         }
-        if (o->callback_enabled) {
-            run_callback(o);
+        if (ANIM_CALLBACK(control)->type) {
+            run_callback(control);
         }
     }
     return changed;

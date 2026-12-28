@@ -1,6 +1,6 @@
 #include "game/ov021_core.h"
 
-extern u32 data_020c72f0[];             /* the script of the pair game */
+extern u32 gStaffRollPairGameScript[];             /* the script of the pair game */
 
 /* Deals a round: picks five cards, shuffles them, and lays them out face down. */
 int Ov021_DealCards(PairGame *game) {
@@ -9,7 +9,7 @@ int Ov021_DealCards(PairGame *game) {
     char *path;
 
     if (game->script == 0) {
-        game->script = Script_Open(data_020c72f0);
+        game->script = Script_Open(gStaffRollPairGameScript);
         Script_Start(game->script);
     }
     for (i = 0; i < TILES; i++) {

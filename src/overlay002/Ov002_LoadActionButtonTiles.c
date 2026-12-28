@@ -16,7 +16,7 @@ extern int GraphicsLoad_Run(Desc *load);
 extern void *File_Load(void *path, int alignment, int group);
 extern void Task_Invoke(void *block);
 extern s8 *data_ov002_022ca4e4[];
-extern s8 data_ov002_022cc764[];
+extern s8 gOv002_ActionButtonPathFormat[];
 
 void Ov002_LoadActionButtonTiles(void *unused, int slot, int action) {
     s8 path[0x20];
@@ -26,7 +26,7 @@ void Ov002_LoadActionButtonTiles(void *unused, int slot, int action) {
     if (action > 10) {
         return;
     }
-    OS_SPrintf(path, data_ov002_022cc764, data_ov002_022ca4e4[action]);
+    OS_SPrintf(path, gOv002_ActionButtonPathFormat, data_ov002_022ca4e4[action]);
     task = File_Load(path, 4, 0);
     GraphicsLoad_Init((Obj *)&load);
     load.task = task;

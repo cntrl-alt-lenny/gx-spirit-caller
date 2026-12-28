@@ -1,34 +1,30 @@
-typedef struct Node_0200fa90 Node_0200fa90;
-struct Node_0200fa90 {
-    Node_0200fa90 *next;
-    Node_0200fa90 *prev;
-    int f8;
-    unsigned int key;
-};
+#include "game/object3d.h"
 
-Node_0200fa90 *TextureVram_InsertByAddress(Node_0200fa90 *node, Node_0200fa90 *at) {
-    Node_0200fa90 *next = at->next;
+/* Puts the block into the list that `after` is in, behind the last block from there on whose address
+ * is not higher. */
+VramBlock *TextureVram_InsertByAddress(VramBlock *block, VramBlock *after) {
+    VramBlock *next = after->next;
 
     if (next != 0) {
-        unsigned int k = node->key >> 12;
+        u32 address = block->address;
         do {
-            if (k < (next->key >> 12)) {
+            if (address < next->address) {
                 break;
             }
-            at = next;
+            after = next;
             next = next->next;
         } while (next != 0);
     }
-    if (at != 0) {
-        if (node != at) {
-            node->prev = at;
-            node->next = at->next;
-            at->next = node;
+    if (after != 0) {
+        if (block != after) {
+            block->prev = after;
+            block->next = after->next;
+            after->next = block;
         }
-        if (node->next != 0) {
-            node->next->prev = node;
+        if (block->next != 0) {
+            block->next->prev = block;
         }
-        return node;
+        return block;
     }
     return 0;
 }

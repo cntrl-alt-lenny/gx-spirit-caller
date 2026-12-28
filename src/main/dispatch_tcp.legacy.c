@@ -1,49 +1,45 @@
-typedef struct {
-    unsigned char pad[12];
-    unsigned short half_c;
-    unsigned short half_e;
-} A0_02072544_t;
+/* Checks a TCP segment and hands it on by its flags, with the length of its data. SYN together with
+ * PSH or URG is ignored. */
+#include "game/cps.h"
 
 extern int check_tcpudpsum(void *packet, unsigned int a1, char *header, unsigned int initial);
-extern void dt_syn(unsigned short *header, unsigned short *packet, int size);
-extern void dt_synack(A0_02072544_t *header, unsigned short *packet, void *arg);
-extern void dt_ack(unsigned short *header, unsigned short *packet, int size);
-extern void dt_fin(int header, int packet, int size);
-extern void dt_rst(int a, int b);
-extern void tcp_send_rst(unsigned short *header, unsigned short *packet, unsigned int base,
-    int arg);
+extern void dt_syn(CpsIpHeader *header, CpsTcpHeader *packet, int size);
+extern void dt_synack(CpsIpHeader *header, CpsTcpHeader *packet, int size);
+extern void dt_ack(CpsIpHeader *header, CpsTcpHeader *packet, unsigned int size);
+extern void dt_fin(CpsIpHeader *header, CpsTcpHeader *packet, int size);
+extern void dt_rst(CpsIpHeader *header, CpsTcpHeader *packet);
 
-void dispatch_tcp(unsigned short *header, unsigned short *packet, int size) {
+void dispatch_tcp(CpsIpHeader *header, CpsTcpHeader *packet, int size) {
     int flags;
 
-    if (check_tcpudpsum(packet, size, (char *)header, 6)) {
+    if (check_tcpudpsum(packet, size, (char *)header, IP_PROTOCOL_TCP)) {
         return;
     }
-    size -= (((unsigned char *)packet)[12] & 0xf0) / 4;
-    flags = ((unsigned char *)packet)[13];
-    switch (flags & 0x17) {
-    case 2:
-        if (flags & 0x28) {
+    size -= (packet->dataOffset & 0xf0) / 4;
+    flags = packet->flags;
+    switch (flags & (TCP_ACK | TCP_RST | TCP_SYN | TCP_FIN)) {
+    case TCP_SYN:
+        if (flags & (TCP_URG | TCP_PSH)) {
             return;
         }
         dt_syn(header, packet, size);
         return;
-    case 0x12:
-        if (flags & 0x28) {
+    case TCP_SYN | TCP_ACK:
+        if (flags & (TCP_URG | TCP_PSH)) {
             return;
         }
-        dt_synack((A0_02072544_t *)header, packet, (void *)size);
+        dt_synack(header, packet, size);
         return;
-    case 0x10:
-    case 0x11:
+    case TCP_ACK:
+    case TCP_ACK | TCP_FIN:
         dt_ack(header, packet, size);
         return;
-    case 1:
-        dt_fin((int)header, (int)packet, size);
+    case TCP_FIN:
+        dt_fin(header, packet, size);
         return;
     default:
-        if (flags & 4) {
-            dt_rst((int)header, (int)packet);
+        if (flags & TCP_RST) {
+            dt_rst(header, packet);
             return;
         }
         tcp_send_rst(header, packet, size, 0);

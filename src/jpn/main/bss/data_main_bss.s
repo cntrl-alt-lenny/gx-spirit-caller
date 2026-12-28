@@ -2,11 +2,11 @@
 
         .bss
 
-        .global data_02102b80
-data_02102b80:
+        .global gSceneCallback
+gSceneCallback:
         .space 0x4
-        .global data_02102b84
-data_02102b84:
+        .global gRandom
+gRandom:
         .space 0x18
         .global gTextSettings
 gTextSettings:
@@ -14,29 +14,29 @@ gTextSettings:
         .global gTextState
 gTextState:
         .space 0x34
-        .global data_02102be4
-data_02102be4:
+        .global gTextCachedGlyphCodes
+gTextCachedGlyphCodes:
         .space 0x40
-        .global data_02102c24
-data_02102c24:
+        .global gTextFontSheets
+gTextFontSheets:
         .space 0x4
-        .global data_02102c28
-data_02102c28:
+        .global gTextFullWidthFontSheets
+gTextFullWidthFontSheets:
         .space 0x24
-        .global data_02102c4c
-data_02102c4c:
+        .global gTextGlyphSheets8
+gTextGlyphSheets8:
         .space 0x8
-        .global data_02102c54
-data_02102c54:
+        .global gTextOwnGlyphs10
+gTextOwnGlyphs10:
         .space 0x8
-        .global data_02102c5c
-data_02102c5c:
+        .global gOwnGlyphSheets12
+gOwnGlyphSheets12:
         .space 0x8
-        .global data_02102c64
-data_02102c64:
+        .global gOwnGlyphSheets16
+gOwnGlyphSheets16:
         .space 0x8
-        .global data_02102c6c
-data_02102c6c:
+        .global gTextSettings_Glyphs
+gTextSettings_Glyphs:
         .space 0xd94
         .global data_02103a00
 data_02103a00:
@@ -44,23 +44,23 @@ data_02103a00:
         .global data_02103a18
 data_02103a18:
         .space 0x254
-        .global data_02103c6c
-data_02103c6c:
+        .global gTextCachedGlyphSizes
+gTextCachedGlyphSizes:
         .space 0x20
-        .global data_02103c8c
-data_02103c8c:
+        .global gSpriteQueues
+gSpriteQueues:
         .space 0x8
-        .global data_02103c94
-data_02103c94:
+        .global gTouchState
+gTouchState:
         .space 0x2c
         .global gManualSort
 gManualSort:
         .space 0x4
-        .global data_02103cc4
-data_02103cc4:
+        .global gMainThread
+gMainThread:
         .space 0x4
-        .global data_02103cc8
-data_02103cc8:
+        .global gG3dCommandBuffer
+gG3dCommandBuffer:
         .space 0x304
         .global gSharedState
 gSharedState:
@@ -74,38 +74,38 @@ data_02104ac4:
         .global gKeys
 gKeys:
         .space 0x94
-        .global data_02104b60
-data_02104b60:
+        .global gSharedState_DuelWinsInMatch
+gSharedState_DuelWinsInMatch:
         .space 0x28
-        .global data_02104b88
-data_02104b88:
+        .global gSharedState_DuelistIds
+gSharedState_DuelistIds:
         .space 0x8
-        .global data_02104b90
-data_02104b90:
+        .global gSharedState_DeckIndices
+gSharedState_DeckIndices:
         .space 0x8
-        .global data_02104b98
-data_02104b98:
+        .global gSharedState_NameLanguages
+gSharedState_NameLanguages:
         .space 0x2
-        .global data_02104b9a
-data_02104b9a:
+        .global gSharedState_PlayerNames
+gSharedState_PlayerNames:
         .space 0x1a
-        .global data_02104bb4
-data_02104bb4:
+        .global gSharedState_Player1Name
+gSharedState_Player1Name:
         .space 0x1a
-        .global data_02104bce
-data_02104bce:
+        .global gSharedState_DeckLanguages
+gSharedState_DeckLanguages:
         .space 0x2
-        .global data_02104bd0
-data_02104bd0:
+        .global gSharedState_DeckNames
+gSharedState_DeckNames:
         .space 0x34
         .global data_02104c04
 data_02104c04:
         .space 0x8
-        .global data_02104c0c
-data_02104c0c:
+        .global gDuelPlayerControls
+gDuelPlayerControls:
         .space 0xc
-        .global data_02104c18
-data_02104c18:
+        .global gDuelDecks
+gDuelDecks:
         .space 0xb4
         .global data_02104ccc
 data_02104ccc:

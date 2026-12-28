@@ -16,7 +16,7 @@ struct F021ff710_Self {
     struct F021ff710_F2 f2;
 };
 
-extern int Ov002_CountTributableMonstersExcept(unsigned int self, int excludeKey);
+extern int Ov002_CountTributableMonstersExcept(int self, int excludeKey);
 
 int Ov002_CanActivateAxeOfDespair(struct F021ff710_Self *self) {
     return Ov002_CountTributableMonstersExcept(self->f2.bit0, ~0) != 0;

@@ -3,13 +3,14 @@
 
 extern int DWCi_BACKUPlRead(void *settings);
 
+/* The memory given holds the ShareWork and, 0xb00 bytes in, the DownloadHost. */
 void Ov004_InitMove(ShareWork *work, const MoveOptions *params) {
     gOv004_MoveWork = work;
     Ov004_InitMbWork((DownloadHost *)((u8 *)work + 0xb00));
     gOv004_MoveWork->groupId = 0;
     gOv004_MoveWork->channel = 0;
-    gOv004_MoveWork->state = 1;
-    gOv004_MoveWork->prevState = 1;
+    gOv004_MoveWork->state = LINK_START;
+    gOv004_MoveWork->prevState = LINK_START;
     gOv004_MoveWork->timer = 0;
     Ov004_ClearMoveBuffers();
     gOv004_MoveWork->game.filePath = params->filePath;

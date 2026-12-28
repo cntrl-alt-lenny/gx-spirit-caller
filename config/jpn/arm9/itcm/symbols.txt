@@ -1,5 +1,5 @@
-func_01ff8000 kind:function(arm,size=0x98) addr:0x01ff8000
-func_01ff8098 kind:function(arm,size=0xe8) addr:0x01ff8098
+File_ReadRomLocked kind:function(arm,size=0x98) addr:0x01ff8000
+Sound_DecodeAdpcm kind:function(arm,size=0xe8) addr:0x01ff8098
 OS_IrqHandler kind:function(arm,size=0x58) addr:0x01ff8180
 OS_IrqHandler_ThreadSwitch kind:function(arm,size=0x15c) addr:0x01ff81d8
 OSi_DoBoot kind:function(arm,size=0xcc) addr:0x01ff8334

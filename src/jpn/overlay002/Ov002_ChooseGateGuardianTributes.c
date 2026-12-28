@@ -6,7 +6,7 @@ enum { SCREEN_PICK_TRIBUTE = 0x28 };
 extern char *Card_GetName(int id);
 extern void Ov002_FormatText(char *destination, int format, const char *replacement);
 extern void Ov002_ShowPrompt(int player, int text);
-extern void func_ov002_02259204(int filter);
+extern void func_ov002_02259204(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_FilterGateGuardianTribute(int player, int area, int index);
 extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
@@ -20,7 +20,7 @@ int Ov002_ChooseGateGuardianTributes(void) {
         } else {
             Ov002_FormatText(message, 0xd2, Card_GetName(SUMMON.count + SANGA_OF_THE_THUNDER));
             Ov002_ShowPrompt(SUMMON.player, (int)message);
-            func_ov002_02259204((int)Ov002_FilterGateGuardianTribute);
+            func_ov002_02259204(Ov002_FilterGateGuardianTribute);
         }
         SUMMON.phase++;
         return 0;

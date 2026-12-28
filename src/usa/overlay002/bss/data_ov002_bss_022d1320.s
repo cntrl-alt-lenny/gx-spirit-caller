@@ -2,49 +2,49 @@
 
         .bss
 
-        .global data_ov002_022d1320
-data_ov002_022d1320:
+        .global gOv002_DuelBanner
+gOv002_DuelBanner:
         .space 0x10
-        .global data_ov002_022d1330
-data_ov002_022d1330:
+        .global gOv002_BoardView
+gOv002_BoardView:
         .space 0x280
-        .global data_ov002_022d15b0
-data_ov002_022d15b0:
+        .global gOv002_PileViews
+gOv002_PileViews:
         .space 0x160
-        .global data_ov002_022d1710
-data_ov002_022d1710:
+        .global gOv002_HandViews
+gOv002_HandViews:
         .space 0x120
         .global data_ov002_022d1830
 data_ov002_022d1830:
         .space 0x138
-        .global data_ov002_022d1968
-data_ov002_022d1968:
+        .global gOv002_CardInfo
+gOv002_CardInfo:
         .space 0x17
         .global data_ov002_022d197f
 data_ov002_022d197f:
         .space 0x3d
-        .global data_ov002_022d19bc
-data_ov002_022d19bc:
+        .global gOv002_ActionMenu
+gOv002_ActionMenu:
         .space 0x48
-        .global data_ov002_022d1a04
-data_ov002_022d1a04:
+        .global gOv002_PhaseBar
+gOv002_PhaseBar:
         .space 0x14
-        .global data_ov002_022d1a18
-data_ov002_022d1a18:
+        .global gOv002_DuelStatus
+gOv002_DuelStatus:
         .space 0x6c
-        .global data_ov002_022d1a84
-data_ov002_022d1a84:
+        .global gOv002_CardTextView
+gOv002_CardTextView:
         .space 0xc
-        .global data_ov002_022d1a90
-data_ov002_022d1a90:
+        .global gOv002_DuelEffectsDestructorRecord
+gOv002_DuelEffectsDestructorRecord:
         .space 0xc
-        .global data_ov002_022d1a9c
-data_ov002_022d1a9c:
+        .global gOv002_DuelEffects
+gOv002_DuelEffects:
         .space 0xd74
-        .global data_ov002_022d2810
-data_ov002_022d2810:
+        .global gOv002_SpriteEffects_DtorLink
+gOv002_SpriteEffects_DtorLink:
         .space 0xc
-        .global data_ov002_022d281c
-data_ov002_022d281c:
+        .global gOv002_SpriteEffects
+gOv002_SpriteEffects:
         .space 0x84
 

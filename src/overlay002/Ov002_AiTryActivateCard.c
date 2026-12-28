@@ -1,86 +1,92 @@
 #include "game/ov002_ai.h"
 #include "game/ov002_turn.h"
+#include "game/ov002_effects.h"
 
-extern int func_0203158c(int);
+extern int Card_IsUsableByEitherPlayer(int x);
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_FindInHandById(int player, int);
-extern int Ov002_CanUseFaceUpEffect(Ov002Effect *self, Ov002Effect *other);
+extern int Ov002_FindInHandById(int player, int cardId);
+extern int Ov002_CanUseFaceUpEffect(Ov002Effect *effect, Ov002Effect *previous);
 extern int Ov002_CanPlayHandOrSetCard(Ov002Effect *self, Ov002Effect *other);
 extern void Ov002_RecordSelectedAction(int player, int area, int index, int action);
 extern int Ov002_AiShouldUseHandCard(int player);
+/* Not zero: do not use the effect, for example while the other side's Horus LV8 stops Spells. */
 extern int func_ov002_02297050(Ov002Effect *effect);
 
+/* Try the card of the rule on the own field, then on the other field, then in the hand.
+ * Returns 1 after recording the first use that is legal and passes the rule's test. */
 int Ov002_AiTryActivateCard(int player, const Ov002AiRule *rule) {
     int id = rule->cardId;
     int pass;
 
     for (pass = 0; pass < 2; pass++) {
-        int i = 0;
+        int slot = 0;
         int side = player ^ pass;
-        char *row = (char *)&DUEL + (side & 1) * sizeof(Ov002Player);
-        Ov002CardWord *entry = (Ov002CardWord *)(row + 0x30);
-        for (; i <= FIELD_SLOT; row += sizeof(Ov002Slot), entry = (Ov002CardWord *)((char *)entry +
-                sizeof(Ov002Slot)), i++) {
-            if (id != Ov002_GetSlotCardId(side, i)) {
+        char *cursor = ROW_BYTES(side);
+        Ov002Slot *entry = &CURSOR_SLOT(cursor);
+
+        for (; slot <= FIELD_SLOT; cursor += sizeof(Ov002Slot), entry++, slot++) {
+            if (id != Ov002_GetSlotCardId(side, slot)) {
                 continue;
             }
-            if ((*(unsigned int *)(row + 0x40) >> 6) & 1) {
+            if ((CURSOR_SLOT(cursor).flags >> 6) & 1) {
                 continue;
             }
-            if (((*(unsigned int *)(row + 0x40) >> 1) | (*(unsigned int *)(row + 0x40) >> 2)) & 1) {
+            if (((CURSOR_SLOT(cursor).flags >> 1) | (CURSOR_SLOT(cursor).flags >> 2)) & 1) {
                 continue;
             }
             if (side != player) {
-                if (!func_0203158c(id) || !*(u16 *)(row + 0x38)) {
+                if (!Card_IsUsableByEitherPlayer(id) || !CURSOR_SLOT(cursor).faceUp) {
                     continue;
                 }
             }
             {
-                Ov002Effect card = { 0 };
-                int ok;
-                card.id = (u16)id;
-                card.player = (u16)side;
-                card.slot = (u16)i;
-                card.copy = (u16)(COPY_AT(entry));
-                card.swapPlayer = (u16)(side != player);
-                if (*(u16 *)(row + 0x38) != 0) {
-                    ok = Ov002_CanUseFaceUpEffect(&card, 0);
+                Ov002Effect effect = { 0 };
+                int canUse;
+
+                effect.id = (u16)id;
+                effect.player = (u16)side;
+                effect.slot = (u16)slot;
+                effect.copy = (u16)COPY(entry->card);
+                effect.swapPlayer = (u16)(side != player);
+                if (CURSOR_SLOT(cursor).faceUp != 0) {
+                    canUse = Ov002_CanUseFaceUpEffect(&effect, 0);
                 } else {
-                    ok = Ov002_CanPlayHandOrSetCard(&card, 0);
+                    canUse = Ov002_CanPlayHandOrSetCard(&effect, 0);
                 }
-                if (!ok) {
+                if (!canUse) {
                     continue;
                 }
-                if (func_ov002_02297050(&card)) {
+                if (func_ov002_02297050(&effect)) {
                     continue;
                 }
-                if (!rule->test(&card, 0)) {
+                if (!rule->test(&effect, 0)) {
                     continue;
                 }
                 TURN.selectionPlayer = player;
-                Ov002_RecordSelectedAction(side, i, 0, ACTION_ACTIVATE);
+                Ov002_RecordSelectedAction(side, slot, 0, ACTION_ACTIVATE);
                 TURN.actionRunning = 1;
                 return 1;
             }
         }
     }
     {
-        int index = Ov002_FindInHandById(player, rule->cardId);
-        if (index >= 0 && Ov002_AiShouldUseHandCard(player)) {
-            Ov002Effect card = { 0 };
+        int handIndex = Ov002_FindInHandById(player, rule->cardId);
+
+        if (handIndex >= 0 && Ov002_AiShouldUseHandCard(player)) {
+            Ov002Effect effect = { 0 };
             {
-                Ov002CardWord *entry = (Ov002CardWord *)((char *)&DUEL + (player & 1) *
-                        sizeof(Ov002Player) + 0x120);
-                card.id = entry[index].id;
-                card.player = (u16)player;
-                card.slot = HAND;
-                card.swapPlayer = 0;
-                card.copy = (u16)(COPY(entry[index]));
+                Ov002CardWord *hand = DUEL.players[player & 1].hand;
+
+                effect.id = hand[handIndex].id;
+                effect.player = (u16)player;
+                effect.slot = HAND;
+                effect.swapPlayer = 0;
+                effect.copy = (u16)COPY(hand[handIndex]);
             }
-            if (Ov002_CanPlayHandOrSetCard(&card, 0) && !func_ov002_02297050(&card) && rule->test(&card,
-                    0)) {
+            if (Ov002_CanPlayHandOrSetCard(&effect, 0) && !func_ov002_02297050(&effect) &&
+                    rule->test(&effect, 0)) {
                 TURN.selectionPlayer = player;
-                Ov002_RecordSelectedAction(player, HAND, index, ACTION_ACTIVATE);
+                Ov002_RecordSelectedAction(player, HAND, handIndex, ACTION_ACTIVATE);
                 TURN.actionRunning = 1;
                 return 1;
             }

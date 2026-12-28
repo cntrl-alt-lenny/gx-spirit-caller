@@ -1,8 +1,8 @@
 #include "../game/ov002_ai.h"
 
-extern unsigned short data_ov002_022c852e[];
-extern unsigned short data_ov002_022c8500[];
-extern const Ov002AiRule data_ov002_022c8890[];
+extern unsigned short gOv002_AiAttackReplyCardIds[];
+extern unsigned short gOv002_AiDamageStepReplyCards[];
+extern const Ov002AiRule gOv002_AiEventReplyCards[];
 extern int Ov002_AiTestAttackDeclarationReply(Ov002Effect *effect, Ov002Effect *previous);
 extern int Ov002_AiTestDamageStepReply(Ov002Effect *effect, Ov002Effect *previous);
 extern int Ov002_AiTryReplyCard(int side, const Ov002AiRule *rule, Ov002Effect *previous);
@@ -20,7 +20,7 @@ int Ov002_AiChooseEventReply(int player, Ov002Effect *previous) {
         case 19:
             rule.test = Ov002_AiTestAttackDeclarationReply;
             for (i = 0; i < 61; i++) {
-                rule.cardId = data_ov002_022c852e[i];
+                rule.cardId = gOv002_AiAttackReplyCardIds[i];
                 if (Ov002_AiTryReplyCard(player, &rule, previous)) {
                     return 1;
                 }
@@ -29,7 +29,7 @@ int Ov002_AiChooseEventReply(int player, Ov002Effect *previous) {
         case 20:
             rule.test = Ov002_AiTestDamageStepReply;
             for (i = 0; i < 23; i++) {
-                rule.cardId = data_ov002_022c8500[i];
+                rule.cardId = gOv002_AiDamageStepReplyCards[i];
                 if (Ov002_AiTryReplyCard(player, &rule, previous)) {
                     return 1;
                 }
@@ -37,7 +37,7 @@ int Ov002_AiChooseEventReply(int player, Ov002Effect *previous) {
             break;
         }
     }
-    entry = data_ov002_022c8890;
+    entry = gOv002_AiEventReplyCards;
     for (i = 0; i < 202; i++, entry++) {
         if (Ov002_AiTryReplyCard(player, entry, previous)) {
             return 1;

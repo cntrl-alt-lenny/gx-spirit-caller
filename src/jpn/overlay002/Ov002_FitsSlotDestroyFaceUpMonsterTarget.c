@@ -13,10 +13,10 @@ int Ov002_FitsSlotDestroyFaceUpMonsterTarget(Ov002Effect *effect, unsigned playe
     if (SLOT(player, slot).faceUp == 0) {
         return 0;
     }
-    if (func_ov002_021c1d64(effect, player, slot) != 0) {
+    if (Ov002_IsSlotUnaffectedByEffect(effect, player, slot) != 0) {
         return 0;
     }
-    if (func_ov002_021c1e10(effect, player, slot) == 0) {
+    if (Ov002_CanTargetSlot(effect, player, slot) == 0) {
         return 0;
     }
     return func_ov002_021c1fa4(effect, player, slot, 1) != 0;

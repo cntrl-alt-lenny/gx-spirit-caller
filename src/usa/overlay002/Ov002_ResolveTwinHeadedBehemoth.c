@@ -1,42 +1,29 @@
-struct F2_t {
-    unsigned short bit0 : 1;
-    unsigned short rest : 15;
-};
-struct F4_t {
-    unsigned short pad : 6;
-    unsigned short field9 : 9;
-    unsigned short rest : 1;
-};
-struct Self_t {
-    unsigned short f0;
-    struct F2_t f2;
-    struct F4_t f4;
-};
+#include "../game/ov002_chain.h"
 
-extern char data_ov002_022cf08c[];
-
-extern int Ov002_CanActivateReviveUnmarkedSelf(struct Self_t *self, int);
+extern int Ov002_CanActivateReviveUnmarkedSelf(Ov002Effect *effect, Ov002Effect *context);
 extern void Ov002_QueueAddSlotEffectForCopy(int copy, int effect, int kind, unsigned short value);
 extern int Ov002_FindInGrave(int player, int copy);
-extern int func_ov002_021c3304(int player, int gravePlayer, int graveIndex);
-extern void func_ov002_0227acc8(int player, void *card, int faceUp, int sourceAndFlags);
+extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
+extern void func_ov002_0227acc8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
-int Ov002_ResolveTwinHeadedBehemoth(struct Self_t *a0, int arg1) {
-    int idx;
-    int bit;
+/* Puts a lasting effect on this copy of the card, then summons it from the graveyard if it may be
+ * summoned. The effect is put on it either way. */
+int Ov002_ResolveTwinHeadedBehemoth(Ov002Effect *effect, Ov002Effect *context) {
+    int graveIndex;
+    int player;
 
-    if (Ov002_CanActivateReviveUnmarkedSelf(a0, arg1) == 0) {
+    if (Ov002_CanActivateReviveUnmarkedSelf(effect, context) == 0) {
         return 0;
     }
-    Ov002_QueueAddSlotEffectForCopy(a0->f4.field9, a0->f0, 5, 0);
-    idx = Ov002_FindInGrave(a0->f2.bit0, a0->f4.field9);
-    if (idx < 0) {
+    Ov002_QueueAddSlotEffectForCopy(effect->copy, effect->id, 5, 0);
+    graveIndex = Ov002_FindInGrave(effect->player, effect->copy);
+    if (graveIndex < 0) {
         goto done;
     }
-    bit = a0->f2.bit0;
-    if (func_ov002_021c3304(bit, bit, idx) != 0) {
-        bit = a0->f2.bit0;
-        func_ov002_0227acc8(bit, (bit & 1) * 0x868 + data_ov002_022cf08c + 0x18 + 0x400 + (idx << 2), 1, 1);
+    player = effect->player;
+    if (Ov002_CanSpecialSummonFromGrave(player, player, graveIndex) != 0) {
+        player = effect->player;
+        func_ov002_0227acc8(player, &DUEL.players[player & 1].grave[graveIndex], 1, 1);
     }
 done:
     return 0;

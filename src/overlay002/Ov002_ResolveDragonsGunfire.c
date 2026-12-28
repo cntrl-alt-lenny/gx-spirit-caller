@@ -27,10 +27,11 @@ struct S022221a8 {
     unsigned short tag;
 };
 
-extern int Ov002_ResolveLifePointChanges(void *effect, int arg);
-extern int Ov002_ResolveDestroyTarget(void *effect, int arg);
+struct Ov002Effect;
+extern int Ov002_ResolveLifePointChanges(void *effect, void *arg);
+extern int Ov002_ResolveDestroyTarget(void *effect, void *arg);
 
-int Ov002_ResolveDragonsGunfire(struct S022221a8 *self, int arg) {
+int Ov002_ResolveDragonsGunfire(struct S022221a8 *self, struct Ov002Effect *arg) {
     switch (self->tag) {
     case 1:
         return Ov002_ResolveLifePointChanges(self, arg);

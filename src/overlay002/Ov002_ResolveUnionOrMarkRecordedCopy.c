@@ -1,28 +1,29 @@
-extern int Ov002_FindCard(int copy);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
-        unsigned short value);
-extern int func_ov002_02226268(void *effect, int a1);
-extern unsigned char data_ov002_022cf1a4[];
+#include "game/ov002_effect_steps.h"
 
-int Ov002_ResolveUnionOrMarkRecordedCopy(unsigned short *self, int unused) {
-    int result;
-    unsigned int b1;
-    int b0;
+extern u32 Ov002_FindCard(u32 copy);
+/* Equips the Union monster to its target, or Special Summons it from the back row. Without a free
+ * monster zone it requests destruction of the back-row card instead. */
+extern int Ov002_ResolveUnionEquipOrSummon(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 
-    switch (self[6]) {
+/* Option 2 tributed the Union monster and recorded the copy it was equipped to, see
+ * Ov002_StartChooseEffectAndPayCost. That monster gets the effect if it is still face-up. */
+int Ov002_ResolveUnionOrMarkRecordedCopy(Ov002Effect *effect, Ov002Effect *previous) {
+    int location;
+    u32 slot;
+    int player;
+
+    switch (effect->targets[2]) {
     case 2:
-        result = Ov002_FindCard(self[7]);
-        b1 = (((unsigned short)result) >> 8) & 0xff;
-
-        if (b1 <= 4) {
-            b0 = result & 0xff;
-
-            if (*(unsigned short *)(data_ov002_022cf1a4 + (b0 & 1) * 0x868 + b1 * 20) != 0) {
-                Ov002_QueueAddSlotEffect(b0, b1, self[0], 2, 0);
+        location = Ov002_FindCard(effect->targets[3]);
+        slot = ((u16)location >> 8) & 0xff;
+        if (slot <= LAST_MONSTER_SLOT) {
+            player = location & 0xff;
+            if (SLOT(player, slot).faceUp != 0) {
+                Ov002_QueueAddSlotEffect(player, slot, effect->id, 2, 0);
             }
         }
         return 0;
     default:
-        return func_ov002_02226268(self, unused);
+        return Ov002_ResolveUnionEquipOrSummon(effect, previous);
     }
 }

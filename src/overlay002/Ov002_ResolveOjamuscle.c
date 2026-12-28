@@ -1,36 +1,32 @@
-/* Recheck the target after destroying the selected monsters. Each set bit adds 1000. */
+#include "game/ov002_effect_steps.h"
 
-extern int Ov002_FitsSlotFaceUpMonsterForMassDestruction(void *effect, int player, int slot);
-extern int Ov002_GetSlotMaskWhere(void *effect, void *test);
-extern int Ov002_DestroySlots(void *self, int a);
-extern int Ov002_IsTargetStillThere(void *self, int idx, int out);
-struct node;
-extern unsigned short Ov002_GetTargetSlot(struct node *self, int a);
-extern int Ov002_EffectStillFitsSlot(void *effect, int player, int slot);
-extern int Ov002_CountSetBits(int bits);
-extern int func_ov002_021d5a08(void *self, int a, int b, unsigned short word0,
-                               unsigned short c, unsigned short d);
+extern int Ov002_FitsSlotFaceUpMonsterForMassDestruction(Ov002Effect *effect, int player, int slot);
+extern u32 Ov002_GetSlotMaskWhere(void *effect, Ov002SlotTest test);
+extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
+extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
+extern unsigned int Ov002_CountSetBits(unsigned int bits);
+extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource, u16 kind,
+        u16 value);
 
-typedef struct {
-    unsigned short word0;
-} func_ov002_02233d2c_t;
+/* Tries to give the target 1000 for each slot in the mask that the destruction returns, if it is
+ * still there and still fits. */
+int Ov002_ResolveOjamuscle(Ov002Effect *effect) {
+    int mask = Ov002_GetSlotMaskWhere(effect,
+            (Ov002SlotTest)Ov002_FitsSlotFaceUpMonsterForMassDestruction);
+    int destroyed = Ov002_DestroySlots(effect, mask);
 
-int Ov002_ResolveOjamuscle(func_ov002_02233d2c_t *self) {
-    int r1v = Ov002_GetSlotMaskWhere(self, (void *)Ov002_FitsSlotFaceUpMonsterForMassDestruction);
-    int r7 = Ov002_DestroySlots(self, r1v);
+    if (Ov002_IsTargetStillThere(effect, 0, 0) != 0) {
+        int target = Ov002_GetTargetSlot(effect, 0);
+        int player = target & 0xff;
+        u16 location = (u16)target;
+        int slot = (location >> 8) & 0xff;
 
-    if (Ov002_IsTargetStillThere(self, 0, 0) != 0) {
-        int packed = Ov002_GetTargetSlot((struct node *)self, 0);
-        int byte0 = packed & 0xff;
-        unsigned short lo16 = (unsigned short)packed;
-        int byte1 = (lo16 >> 8) & 0xff;
+        if (Ov002_EffectStillFitsSlot(effect, player, slot) != 0) {
+            int total = Ov002_CountSetBits(destroyed) * 1000;
+            u16 value = (u16)total;
 
-        if (Ov002_EffectStillFitsSlot(self, byte0, byte1) != 0) {
-            int val = Ov002_CountSetBits(r7) * 1000;
-            unsigned short trunc = (unsigned short)val;
-            func_ov002_021d5a08(self, byte0, byte1, self->word0, 3, trunc);
+            Ov002_TryAddSlotEffect(effect, player, slot, effect->id, 3, value);
         }
     }
-
     return 0;
 }

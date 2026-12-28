@@ -1,54 +1,42 @@
 #include <nitro/fs_inner.h>
 #include <nitro/os_irq.h>
+#include "game/file_system.h"
 
-typedef struct Dev Dev;
-typedef struct Node {
-    struct Node *prev;
-    struct Node *next;
-} Node;
-struct Dev {
-    char pad[0x1c];
-    volatile unsigned int flags;
-    int f20;
-    Node *head;
-    int f28, f2c, f30, f34, f38, f3c;
-    volatile int f40;
-};
-extern int FS_SuspendArchive(Dev *dev);
-extern int FS_ResumeArchive(Dev *self);
+extern int FS_SuspendArchive(FSArchive *archive);
+extern int FS_ResumeArchive(FSArchive *archive);
 
-static inline int acquire(Dev *dev, unsigned int flags) {
-    return FS_SuspendArchive(dev);
+static inline int acquire(FSArchive *archive, unsigned int flags) {
+    return FS_SuspendArchive(archive);
 }
 
-int FS_UnloadArchive(Dev *dev) {
+int FS_UnloadArchive(FSArchive *archive) {
     int irq = OS_DisableIrq();
-    int active = (dev->flags & 2) ? 1 : 0;
+    int active = (archive->flags & FS_ARCHIVE_LOADED) ? 1 : 0;
 
     if (active != 0) {
-        int acquired = acquire(dev, dev->flags);
-        Node *node;
+        int acquired = acquire(archive, archive->flags);
+        FsFile *file;
 
-        dev->flags |= 0x80;
-        node = dev->head;
-        while (node != 0) {
-            Node *next = node->next;
+        archive->flags |= 0x80;
+        file = archive->pendingList;
+        while (file != 0) {
+            FsFile *next = file->next;
 
-            FSi_ReleaseCommand(node, 3);
-            node = next;
+            FSi_ReleaseCommand(file, FS_RESULT_CANCELLED);
+            file = next;
         }
-        dev->head = 0;
+        archive->pendingList = 0;
         if (acquired != 0) {
-            FS_ResumeArchive(dev);
+            FS_ResumeArchive(archive);
         }
-        dev->f28 = 0;
-        dev->f2c = 0;
-        dev->f30 = 0;
-        dev->f34 = 0;
-        dev->f38 = 0;
-        dev->f40 = 0;
-        dev->f3c = dev->f40;
-        dev->flags &= ~0xa2;
+        archive->mapBase = 0;
+        archive->region1Ptr = 0;
+        archive->region1Size = 0;
+        archive->region2Ptr = 0;
+        archive->region2Size = 0;
+        *(volatile u32 *)&archive->nameOffset = 0;
+        archive->fatOffset = *(volatile u32 *)&archive->nameOffset;
+        archive->flags &= ~0xa2;
     }
     OS_RestoreIrq(irq);
     return 1;

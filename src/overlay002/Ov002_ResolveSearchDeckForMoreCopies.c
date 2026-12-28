@@ -1,10 +1,10 @@
 #include "game/ov002_effect_steps.h"
 
 extern int Ov002_AskYesNoAboutCard(int question, int copy);
-extern int Ov002_FindInDeckById(int player, int);
+extern int Ov002_FindInDeckById(int player, int id);
 extern int Ov002_AddDeckCardToHand(int, void *);
 extern void Ov002_QueueDeckShuffle(int player);
-extern void func_ov002_0226b054(int player);
+extern void Ov002_RequestShowOtherDeck(int player);
 
 int Ov002_ResolveSearchDeckForMoreCopies(Ov002Effect *effect) {
     switch (EFFECTS.resolveResult) {
@@ -40,7 +40,7 @@ int Ov002_ResolveSearchDeckForMoreCopies(Ov002Effect *effect) {
     case 0x7d:
         return DUEL.dialogResult != 0 ? 0x7f : 0x64;
     case 0x6f:
-        func_ov002_0226b054(1 - effect->player);
+        Ov002_RequestShowOtherDeck(1 - effect->player);
         return 0x64;
     case 0x64:
         Ov002_QueueDeckShuffle(effect->player);

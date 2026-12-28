@@ -3,7 +3,7 @@
 
 enum { LIST_MASK = 2 };
 
-extern int Ov002_CountCardsInArea(unsigned int side, int kind);
+extern u32 Ov002_CountCardsInArea(unsigned int side, int kind);
 
 int Ov002_GetAreaViewMask(int player, int area) {
     if (Ov002_CountCardsInArea(player, area) != 0) {

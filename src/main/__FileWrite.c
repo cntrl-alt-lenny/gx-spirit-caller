@@ -1,9 +1,12 @@
-extern int func_020a6e4c(int dst, int size, int count, int d);
+/* The writer that printf gives __pformatter. Returns the stream, or 0 when not all was written. */
+struct File;
+extern unsigned int Runtime_WriteStream(char *dst, unsigned int size, unsigned int count,
+                                        struct File *p);
 
-int __FileWrite(int a, int b, int c) {
-    int r = a;
+int __FileWrite(void *stream, const char *text, int size) {
+    int r = (int)stream;
 
-    if (c != func_020a6e4c(b, 1, c, a)) {
+    if (size != Runtime_WriteStream((char *)text, 1, size, (struct File *)stream)) {
         r = 0;
     }
     return r;

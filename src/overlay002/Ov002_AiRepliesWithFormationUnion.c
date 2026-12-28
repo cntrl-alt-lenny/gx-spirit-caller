@@ -1,9 +1,9 @@
 #include "game/ov002_ai.h"
 
 extern unsigned short Ov002_GetTargetSlot(Ov002Effect *, int);
-extern int func_ov002_021b39c4(int player, int slot, int requireActive);
+extern unsigned short Ov002_FindAttachedUnion(int player, int slot, int requireActive);
 extern int Card_IsUnion(int id);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, int);
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
 extern int Ov002_EffectFitsSlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_FindFreeSpellZone(int self);
 
@@ -33,7 +33,7 @@ int Ov002_AiRepliesWithFormationUnion(Ov002Effect *effect, Ov002Effect *previous
         if ((packed & 0xff) != effect->player) {
             return 0;
         }
-        packed = func_ov002_021b39c4(effect->player, slot, 0);
+        packed = Ov002_FindAttachedUnion(effect->player, slot, 0);
         if (packed != 0xffff) {
             if ((packed & 0xff) == effect->player) {
                 slot = (unsigned char)(((unsigned short)packed) >> 8);
@@ -46,7 +46,7 @@ int Ov002_AiRepliesWithFormationUnion(Ov002Effect *effect, Ov002Effect *previous
     }
     if (slot >= 5) {
         effect->targets[2] = 2;
-        if (!Ov002_CanActivateSpecialSummonWithFreeZone(effect, (int)previous)) {
+        if (!Ov002_CanActivateSpecialSummonWithFreeZone(effect, previous)) {
             goto reject;
         }
         if (!Ov002_EffectFitsSlot(effect, effect->player, slot)) {

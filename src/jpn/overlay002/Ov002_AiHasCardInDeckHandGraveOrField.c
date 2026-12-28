@@ -1,6 +1,6 @@
 #include "../game/ov002_field.h"
 
-extern int Ov002_CountInDeck(int self, unsigned short cardId);
+extern int Ov002_CountInDeck(int self, int cardId);
 extern int Ov002_CountInHand(int player, unsigned short cardId);
 extern int Ov002_CountInGrave(int side, unsigned int id);
 extern int Ov002_CountSlotMatches(int self, int cardId);

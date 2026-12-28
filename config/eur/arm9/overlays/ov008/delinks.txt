@@ -364,7 +364,7 @@ src/overlay008/gOv008_CompleteSignJapanese.c:
     .data start:0x021b2710 end:0x021b2714
 
 
-src/overlay008/data_ov008_021b275c.c:
+src/overlay008/gOv008_CardPicturePathFormat.c:
     complete
     .data start:0x021b275c end:0x021b2780
 

@@ -1,7 +1,8 @@
-/* TP_CheckError: `data->u16_34 & arg`. */
+#include "game/touch_panel.h"
 
-extern char data_021a82b4[];
+extern TpWork gTpWork;
 
+/* Nonzero if a request of one of the kinds in `mask` failed. */
 unsigned int TP_CheckError(unsigned int mask) {
-    return *(unsigned short *)(data_021a82b4 + 0x34) & mask;
+    return gTpWork.errors & mask;
 }

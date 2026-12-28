@@ -181,7 +181,7 @@ int Ov006_UpdateListButtons(ListPage *page, int buttons, int lists, int scrollBa
             picture = button->picture;
         }
         if (i >= BUTTON_FIRST_MARK && i <= BUTTON_LAST_MARK && flags != 0) {
-            if (func_0202bb88(Ov006_GetShownCard(&gOv006_CardStore, page->list,
+            if (Card_HasListMark(Ov006_GetShownCard(&gOv006_CardStore, page->list,
                     view->first + (i - BUTTON_FIRST_MARK), view->pictures)) == 0) {
                 picture += 2;
             }

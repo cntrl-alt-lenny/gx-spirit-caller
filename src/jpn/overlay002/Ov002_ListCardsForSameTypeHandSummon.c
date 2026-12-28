@@ -1,7 +1,7 @@
 #include "../game/ov002_effect_steps.h"
 
 extern unsigned int Card_GetType(int id);
-extern int func_ov002_021ca360(int player, int id);
+extern int Ov002_CanSpecialSummonCard(int player, int cardId);
 
 void Ov002_ListCardsForSameTypeHandSummon(int player, int effectId, int filter) {
     int id = ((Ov002CardWord *)(((char *)&DUEL) + (player & 1) * (int)sizeof(Ov002Player) + filter *
@@ -10,7 +10,7 @@ void Ov002_ListCardsForSameTypeHandSummon(int player, int effectId, int filter) 
     if (Card_GetType(id) != Card_GetType(effectId)) {
         return;
     }
-    if (func_ov002_021ca360(player, id) == 0) {
+    if (Ov002_CanSpecialSummonCard(player, id) == 0) {
         return;
     }
     Ov002_AddToCardList(player, HAND, filter);

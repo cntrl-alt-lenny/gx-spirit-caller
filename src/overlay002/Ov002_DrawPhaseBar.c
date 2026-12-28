@@ -2,8 +2,8 @@
 #include <nnsys/g2d.h>
 
 extern int gSave[];
-extern const int data_ov002_022ca510[];
-extern unsigned char data_ov002_022d0f98[];
+extern const int gOv002_PhaseBarHeights[];
+extern unsigned char gOv002_BoardOamManager[];
 typedef struct { unsigned int attr; unsigned short tile; unsigned short pad; } Sprite;
 
 void Ov002_DrawPhaseBar(Ov002PhaseBar *bar) {
@@ -28,7 +28,7 @@ void Ov002_DrawPhaseBar(Ov002PhaseBar *bar) {
         } else {
             sprite.tile = (sprite.tile & ~0x3ff) | ((0x1400 + i * 0x400) / 128);
         }
-        NNS_G2dEntryOamManagerOam(data_ov002_022d0f98, &sprite, 1);
-        y += data_ov002_022ca510[i];
+        NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &sprite, 1);
+        y += gOv002_PhaseBarHeights[i];
     }
 }

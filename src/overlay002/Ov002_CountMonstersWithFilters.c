@@ -2,7 +2,7 @@
 
 int Ov002_CountMonstersWithFilters(int side, int x, int y)
 {
-    Ov002Player *s = data_ov002_022cf16c.players;
+    Ov002Player *s = gOv002_Duel.players;
     int count = 0;
     int i;
     s += side & 1;

@@ -1,37 +1,12 @@
-#include "ov002_core.h"
+#include "../game/ov002_effect_steps.h"
 
-struct Ov002SelfExt {
-    unsigned short f0;
-    unsigned short b0 : 1;
-    unsigned short field1_5 : 5;
-    unsigned short _rest : 10;
-};
+extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 
-struct Ov002Field4 {
-    unsigned short _pad_lo : 6;
-    unsigned short f6_9 : 9;
-    unsigned short _pad_hi : 1;
-};
-
-struct Ov002SlotFull {
-    unsigned int id : 13;
-    unsigned int bit13 : 1;
-    unsigned int mid8 : 8;
-    unsigned int hi8 : 8;
-    unsigned int top2 : 2;
-};
-
-extern int Ov002_DestroySlotByCardId(int b0, int idx, int c, int d);
-
-int Ov002_ResolveDestroySameSourceCopy(struct Ov002SelfExt *self) {
-    struct Ov002Field4 *f4 = (struct Ov002Field4 *)((char *)self + 4);
-    char *row = (char *)data_ov002_022cf08c + (self->b0 & 1) * 0x868;
-    int idx = self->field1_5;
-    struct Ov002SlotFull *slot = (struct Ov002SlotFull *)(row + 0x30 + idx * 0x14);
-
-    if (f4->f6_9 != slot->hi8 * 2 + slot->bit13) {
+/* Destroys the source slot if it still holds the source copy. */
+int Ov002_ResolveDestroySameSourceCopy(Ov002Effect *effect) {
+    if (effect->copy != COPY(SLOT(effect->player, effect->slot).card)) {
         return 0;
     }
-    Ov002_DestroySlotByCardId(self->b0, idx, 0, 0);
+    Ov002_DestroySlotByCardId(effect->player, effect->slot, 0, 0);
     return 0;
 }

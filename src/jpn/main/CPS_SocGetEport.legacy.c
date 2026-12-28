@@ -20,7 +20,7 @@ typedef struct State {
 } State;
 
 extern State gOsThreadInfo;
-extern u16 data_0219edf4;
+extern u16 gCpsLastLocalPort;
 
 u16 CPS_SocGetEport(void) {
     int found;
@@ -29,14 +29,14 @@ u16 CPS_SocGetEport(void) {
     Node *head = gOsThreadInfo.head;
 
     do {
-        data_0219edf4++;
+        gCpsLastLocalPort++;
         found = 0;
-        if (data_0219edf4 < 0x400 || data_0219edf4 >= 0x1388) {
-            data_0219edf4 = 0x400;
+        if (gCpsLastLocalPort < 0x400 || gCpsLastLocalPort >= 0x1388) {
+            gCpsLastLocalPort = 0x400;
         }
         node = head;
         if (node) {
-            id = data_0219edf4;
+            id = gCpsLastLocalPort;
             do {
                 Entry *entry = node->entry;
 
@@ -48,5 +48,5 @@ u16 CPS_SocGetEport(void) {
             } while (node);
         }
     } while (found);
-    return data_0219edf4;
+    return gCpsLastLocalPort;
 }

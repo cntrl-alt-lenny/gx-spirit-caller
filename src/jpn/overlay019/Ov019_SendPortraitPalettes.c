@@ -9,14 +9,14 @@ void Ov019_SendPortraitPalettes(void) {
         GX_BeginLoadOBJExtPltt();
         GX_LoadOBJExtPltt(gOv019_PortraitPalettes[0] + NCLR_COLOURS, EXTENDED_PALETTE_SIZE,
             EXTENDED_PALETTE_SIZE);
-        func_0208f2a4();
+        Vram_EndSpritePaletteLoad();
         Task_InvokeLocked(gOv019_PortraitPalettes[0]);
         gOv019_PortraitPalettes[0] = 0;
     }
     if (gOv019_PortraitPalettes[1] != 0) {
         GX_BeginLoadOBJExtPltt();
         GX_LoadOBJExtPltt(gOv019_PortraitPalettes[1] + NCLR_COLOURS, 0, EXTENDED_PALETTE_SIZE);
-        func_0208f2a4();
+        Vram_EndSpritePaletteLoad();
         Task_InvokeLocked(gOv019_PortraitPalettes[1]);
         gOv019_PortraitPalettes[1] = 0;
     }

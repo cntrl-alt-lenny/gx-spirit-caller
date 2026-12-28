@@ -1,8 +1,8 @@
-typedef struct {
-    char           _pad[0x19a];
-    unsigned short h_19a;
-} state_h19a_t;
+#include "../game/script_objects.h"
 
-void Script_FinishSpriteLoad(state_h19a_t *p) {
-    p->h_19a &= ~0x40u;
+/* Called by the load queue when the load of a still sprite is done: picture, palette or both. */
+void Script_FinishSpriteLoad(void *arg) {
+    ScriptSprite *sprite = arg;
+
+    sprite->loading = 0;
 }

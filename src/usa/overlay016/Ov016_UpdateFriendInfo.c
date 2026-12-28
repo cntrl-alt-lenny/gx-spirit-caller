@@ -13,7 +13,7 @@ int Ov016_UpdateFriendInfo(FriendInfo *info) {
                 info->spiritX += 16;
             }
         } else if (info->x < 0) {
-            func_ov016_021b8608(info, friend);
+            Ov016_LoadFriendPictures(info, friend);
             Ov016_DrawFriendInfo(info, friend);
             info->changed = 0;
         }

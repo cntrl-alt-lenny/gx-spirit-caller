@@ -1,52 +1,41 @@
-#include "ov002_core.h"
+#include "game/ov002_effect_steps.h"
+#include "game/ov002_battle.h"
 
-/* Ov002_FitsSlotMagicalArmShield (ov002): guard chain over a slot table.
- * index>=5 or slot==obj->b0 reject; else check cf1a4 halfword nonzero,
- * then the 13-bit flags bitfield at row+0x30; then func_ov002_021c1ef0,
- * the cd3f4.f0/f1c pair-match reject, Ov002_CanChangeControl, and finally
- * func_ov002_021c1e44 (INVERTED: returns 1 only when 021c1e44 is 0). */
-extern char data_ov002_022cf16c[];
-extern char data_ov002_022cf1a4[];
-extern char gOv002_Battle[];
-extern int Ov002_CanChangeControl(int self, int idx, int id);
-extern int func_ov002_021c1e44(struct Ov002Self *self, int player, int idx);
-extern int func_ov002_021c1ef0(struct Ov002Self *card, int side, int slot);
+extern int Ov002_CanChangeControl(int player, int slot, int cardId);
 
-struct Slot13_021eaf7c { unsigned int flags : 13; };
-
-int Ov002_FitsSlotMagicalArmShield(struct Ov002Self *obj, int slot, int index)
-{
-    int half;
+/* An opposing face-up monster, not the attacker, that can be targeted, taken over and is not
+ * immune. */
+int Ov002_FitsSlotMagicalArmShield(Ov002Effect *effect, int player, int slot) {
     int row;
+    int offset;
 
-    if (index >= 5)
+    if (slot >= MONSTER_SLOTS)
         return 0;
-    if (slot == obj->b0)
+    if (player == effect->player)
         return 0;
 
-    half = (slot & 1) * 0x868;
-    row = index * 0x14;
+    row = PLAYER_OFFSET(player);
+    offset = SLOT_OFFSET(slot);
 
-    if (*(unsigned short *)(data_ov002_022cf1a4 + half + row) == 0)
+    if (*(u16 *)(gOv002_Duel_SlotActive + row + offset) == 0)
         return 0;
 
     {
-        char *base = data_ov002_022cf16c + half;
-        char *p = base + 0x30;
-        struct Slot13_021eaf7c *e = (struct Slot13_021eaf7c *)(p + row);
-        if (e->flags == 0)
+        char *base = (char *)&DUEL + row;
+        char *cards = base + 0x30;
+        Ov002CardWord *card = (Ov002CardWord *)(cards + offset);
+        if (card->id == 0)
             return 0;
     }
 
-    if (func_ov002_021c1ef0(obj, slot, index) == 0)
+    if (Ov002_CanTargetSlot(effect, player, slot) == 0)
         return 0;
-    if (*(int *)(gOv002_Battle + 0) == slot &&
-        *(int *)(gOv002_Battle + 0x1c) == index)
+    if (BATTLE.player == player && BATTLE.slot == slot)
         return 0;
 
-    if (Ov002_CanChangeControl(slot, index, obj->f0) == 0)
+    if (Ov002_CanChangeControl(player, slot, effect->id) == 0)
         return 0;
-    if (func_ov002_021c1e44(obj, slot, index) == 0)
+    if (Ov002_IsSlotUnaffectedByEffect(effect, player, slot) == 0)
         return 1;
     return 0;
 }

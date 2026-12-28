@@ -1,7 +1,9 @@
-extern void NNS_SndHeapClear(void *p);
-extern void NNS_FndDestroyFrmHeap(int x);
+#include "game/library_objects.h"
 
-void NNS_SndHeapDestroy(int *p) {
+extern void NNS_SndHeapClear(void *p);
+extern void NNS_FndDestroyFrmHeap(void *x);
+
+void NNS_SndHeapDestroy(struct SndHeap *p) {
     NNS_SndHeapClear(p);
-    NNS_FndDestroyFrmHeap(*p);
+    NNS_FndDestroyFrmHeap(p->frameHeap);
 }

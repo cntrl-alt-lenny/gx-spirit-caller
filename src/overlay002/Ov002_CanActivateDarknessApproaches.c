@@ -10,7 +10,8 @@ typedef struct {
 } Card;
 
 extern int Ov002_CountActiveCards(int id);
-extern int Ov002_HasDiscardCostCards(int a, int b, int c, int d, int e);
+extern int Ov002_HasDiscardCostCards(int player, int count, int excludedCopy, int monstersOnly,
+        int spellsOnly);
 
 int Ov002_CanActivateDarknessApproaches(Card *p) {
     if (Ov002_CountActiveCards(0x135d) != 0) {

@@ -1,32 +1,26 @@
-#include "ov002_core.h"
+#include "game/ov002_battle.h"
+#include "game/ov002_chain.h"
 
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern char gOv002_Battle[];
 
-struct Self022026f0 {
-    unsigned short f0;
-    unsigned short b0 : 1;
-    unsigned short fivebit : 5;
-    unsigned short sixbit : 6;
-    unsigned short _pad : 4;
-};
+/* During damage calculation, if this slot attacks or is attacked and has no node of this card with value 0. */
+int Ov002_CanActivateInjectionFairyLily(Ov002Effect *effect) {
+    int player, slot;
 
-int Ov002_CanActivateInjectionFairyLily(struct Self022026f0 *self) {
-    int b0, fivebit;
-    if (self->sixbit != 13) {
+    if (effect->event != EVENT_CALCULATE_DAMAGE) {
         return 0;
     }
-    b0 = self->b0;
-    fivebit = self->fivebit;
-    if (Ov002_SlotHasEffectValue(b0, fivebit, self->f0, 0) != 0) {
+    player = effect->player;
+    slot = effect->slot;
+    if (Ov002_SlotHasEffectValue(player, slot, effect->id, 0) != 0) {
         return 0;
     }
-    if (*(int *)(gOv002_Battle + 0) != self->b0 || *(int *)(gOv002_Battle + 0x1c) != self->fivebit) {
-        if (*(int *)(gOv002_Battle + 4) != self->b0 || *(int *)(gOv002_Battle + 0x20) != self->fivebit) {
-            goto ret0;
+    if (BATTLE.player != effect->player || BATTLE.slot != effect->slot) {
+        if (BATTLE.other != effect->player || BATTLE.otherSlot != effect->slot) {
+            goto no;
         }
     }
     return 1;
-ret0:
+no:
     return 0;
 }

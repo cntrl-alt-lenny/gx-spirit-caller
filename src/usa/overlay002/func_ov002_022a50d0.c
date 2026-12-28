@@ -15,14 +15,15 @@ extern int GraphicsLoad_Init(Obj *);
 extern int GraphicsLoad_Run(Obj *);
 extern void *File_Load(void *,int,int);
 extern void Task_Invoke(void *);
-extern int Sound_PlayEffect(int,int,int,int);
-extern int func_0208ce70(void);
-extern int func_0208ce5c(void);
-extern void func_0208b008(int,int,int);
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int,int,int,int);
+extern int Vram_ResetBgBanks(void);
+extern int Vram_ResetObjBanks(void);
+extern void MTX_SetScale22_(int,int,int);
 extern void G2x_SetBGyAffine_(u32,const struct Mtx22 *,fx32,fx32,fx32,fx32);
 extern void Ov002_SetDuelStatusVisible(char *,int);
 extern char data_ov002_022cbe90[],data_ov002_022cbeac[],data_ov002_022cbec8[],data_ov002_022cbee0[];
-extern char data_ov002_022d0ed4[],data_ov002_022d0ef4[],data_ov002_022d1a18[];
+extern char gOv002_MainBg2Transform[],gOv002_SubBg2Transform[],gOv002_DuelStatus[];
 #define H(a) (*(volatile unsigned short *)(a))
 #define W(a) (*(volatile unsigned int *)(a))
 void Ov002_UpdateDuelNotice(int *p) {
@@ -45,7 +46,7 @@ void Ov002_UpdateDuelNotice(int *p) {
   if (++p[3]<4) return;
   p[2]++; p[3]=0; break;
  case 1:
-  func_0208ce70(); func_0208ce5c(); GX_SetBankForBG(0x60);
+  Vram_ResetBgBanks(); Vram_ResetObjBanks(); GX_SetBankForBG(0x60);
   GX_SetGraphicsMode(1,5,1);
   H(0x0400000c)&=~3;
   H(0x0400000c)=(H(0x0400000c)&0x43)|0x4700;
@@ -62,11 +63,11 @@ void Ov002_UpdateDuelNotice(int *p) {
   GraphicsLoad_Run(&o);
   if(sub) {o.bg=7; o.enable=1; o.bank=7; o.f10=0x200; GraphicsLoad_Run(&o);}
   Task_Invoke(o.task);
-  func_0208b008((int)&m,0xc00,0xc00);
+  MTX_SetScale22_((int)&m,0xc00,0xc00);
   half=height/2; y=-(0x60-half);
-  G2x_SetBGyAffine_((u32)data_ov002_022d0ed4,&m,0x80,half,0,y);
+  G2x_SetBGyAffine_((u32)gOv002_MainBg2Transform,&m,0x80,half,0,y);
   H(0x04000050)=0;
-  if(sub) {G2x_SetBGyAffine_((u32)data_ov002_022d0ef4,&m,0x80,half,0,y); H(0x04001050)=0;}
+  if(sub) {G2x_SetBGyAffine_((u32)gOv002_SubBg2Transform,&m,0x80,half,0,y); H(0x04001050)=0;}
   p[2]++; p[3]=0;
   switch(p[0]) {
   case 7: Sound_PlayEffect(0x8b,-1,0,1); break;
@@ -77,14 +78,14 @@ void Ov002_UpdateDuelNotice(int *p) {
  case 2:
   n=p[3]+1; remaining=16-n; scale=0x1000-(remaining<<11)/16;
   p[3]=n;
-  func_0208b008((int)&m,scale,scale);
+  MTX_SetScale22_((int)&m,scale,scale);
   half=height/2; y=-(0x60-half);
-  G2x_SetBGyAffine_((u32)data_ov002_022d0ed4,&m,0x80,half,0,y);
+  G2x_SetBGyAffine_((u32)gOv002_MainBg2Transform,&m,0x80,half,0,y);
   G2x_SetBlendAlpha_((int *)0x04000050,4,0x3f,n,remaining);
   planes=(W(0x04000000)&0x1f00)>>8;
   W(0x04000000)=(W(0x04000000)&~0x1f00)|((planes|4)<<8);
   if(sub) {
-   G2x_SetBGyAffine_((u32)data_ov002_022d0ef4,&m,0x80,half,0,y);
+   G2x_SetBGyAffine_((u32)gOv002_SubBg2Transform,&m,0x80,half,0,y);
    G2x_SetBlendAlpha_((int *)0x04001050,4,0x3f,n,remaining);
    planes=(W(0x04001000)&0x1f00)>>8;
    W(0x04001000)=(W(0x04001000)&~0x1f00)|((planes|4)<<8);
@@ -109,7 +110,7 @@ void Ov002_UpdateDuelNotice(int *p) {
    W(0x04001000)=(W(0x04001000)&~0x1f00)|((planes&~4)<<8);
    H(0x04001050)=0;
   }
-  Ov002_SetDuelStatusVisible(data_ov002_022d1a18,1);
+  Ov002_SetDuelStatusVisible(gOv002_DuelStatus,1);
   p[0]=0;
   break;
  }

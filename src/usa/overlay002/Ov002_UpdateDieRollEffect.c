@@ -1,20 +1,24 @@
 #include "../game/ov002_animation.h"
 
-extern int Sound_PlayEffect(int sound, int slot, int value, int flags);
+enum { DIE_SPRITE_EFFECT = 7 };
 
-static inline int contains(Ov002SpriteEffect *p, int i) {
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
+
+static inline int isDieShown(Ov002SpriteEffect *p, int i) {
     for (; i < SPRITE_EFFECT_SLOTS; i++, p++) {
-        if (p->script && p->effectId == 7) {
+        if (p->script && p->effectId == DIE_SPRITE_EFFECT) {
             return 1;
         }
     }
     return 0;
 }
 
+/* Hides the status panel, rolls the die and shows the panel again. Returns 0 at the end. */
 int Ov002_UpdateDieRollEffect(Ov002Animation *self) {
     switch (self->step) {
     case 0:
-        data_ov002_022d1a18.visible = 0;
+        gOv002_DuelStatus.visible = 0;
         self->unkC48 = 0;
         self->step = 1;
         self->timer = 0;
@@ -23,19 +27,20 @@ int Ov002_UpdateDieRollEffect(Ov002Animation *self) {
         if (self->timer < 15) {
             break;
         }
-        Ov002_StartSpriteEffect(data_ov002_022d281c, 7, self->argument, 0, 0);
+        Ov002_StartSpriteEffect(gOv002_SpriteEffects, DIE_SPRITE_EFFECT, self->argument, 0, 0);
         self->step = 2;
         self->timer = 0;
         break;
     case 2: {
-        Ov002SpriteEffect *p = data_ov002_022d281c;
+        Ov002SpriteEffect *p = gOv002_SpriteEffects;
         int frame = self->timer;
+
         if (frame == 75 || frame == 90) {
             Sound_PlayEffect(0x3b, -1, 0, 1);
         } else if (frame == 155) {
             Sound_PlayEffect(0x4a, -1, 0, 1);
         }
-        if (contains(p, 0)) {
+        if (isDieShown(p, 0)) {
             break;
         }
         self->step = 3;
@@ -50,7 +55,7 @@ int Ov002_UpdateDieRollEffect(Ov002Animation *self) {
         self->timer = 0;
         break;
     case 4:
-        data_ov002_022d1a18.visible = 1;
+        gOv002_DuelStatus.visible = 1;
         self->unkC48 = 1;
         self->recovery = EFFECT_RECOVERY_TICKS;
         self->mode = DUEL_EFFECT_NONE;

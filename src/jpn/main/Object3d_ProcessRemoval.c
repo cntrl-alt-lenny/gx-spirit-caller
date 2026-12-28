@@ -6,7 +6,7 @@ typedef struct {
     unsigned int _pad_high : 7;
 } Bits60;
 
-typedef struct {
+typedef struct Object3d {
     char _pad_00[0x58];
     void (*callback)(void *);
     void *argument;
@@ -15,7 +15,7 @@ typedef struct {
 } Object3d;
 
 extern int Object3d_ReleaseTextures(Object3d *arg);
-extern int TextureVram_CancelObjectUploads(Object3d *key);
+extern int TextureVram_CancelObjectUploads(struct Object3d *key);
 
 void Object3d_ProcessRemoval(Object3d *object) {
     object->flags.count += 1;

@@ -15,13 +15,13 @@ int Save_EraseBlocks(void) {
         if (lock != -3) {
             int zeros[4] = {0, 0, 0, 0};
 
-            func_0209bef0((u16)lock);
+            Cartridge_LockBackup((u16)lock);
             gSaveState.error |= !readSaveData(0, &header, 4);
             for (i = 0, address = SAVE_ADDRESS(0); i < SAVE_SLOTS; i++) {
                 gSaveState.error |= !writeSaveData(address, zeros, 16);
                 address += 0x4000;
             }
-            func_0209bee0(lock & 0xffff);
+            Cartridge_UnlockBackup(lock & 0xffff);
             OS_ReleaseLockID((u32)lock << 16 >> 16);
         }
     }

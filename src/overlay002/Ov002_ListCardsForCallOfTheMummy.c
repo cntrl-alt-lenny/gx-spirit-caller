@@ -1,14 +1,19 @@
-#include "game/ov002_areas.h"
+#include "game/ov002_effect_choices.h"
 
-/* Ov002_ListCardsForCallOfTheMummy: sibling of Ov002_ListCardsForDragonHandSummon for type 2. */
-#include "ov002_core.h"
-extern unsigned int Card_GetType(int id);
-extern int func_ov002_021ca440(int player, int id);
-void Ov002_ListCardsForCallOfTheMummy(int player, int arg1, int idx) {
-    int id = ((struct Ov002Slot *)((char *)data_ov002_022cf16c + (player & 1) * 0x868 + idx * 4 + 288))->id;
-    if (Card_GetType(id) != 2)
+enum { TYPE_ZOMBIE = 2 };
+
+extern u32 Card_GetType(int id);
+extern int Ov002_CanSpecialSummonCard(int player, int cardId);
+
+/* List the hand card if it is a Zombie that can be summoned. */
+void Ov002_ListCardsForCallOfTheMummy(int player, int unusedCard, int handIndex) {
+    int id = DUEL.players[player & 1].hand[handIndex].id;
+
+    if (Card_GetType(id) != TYPE_ZOMBIE) {
         return;
-    if (func_ov002_021ca440(player, id) == 0)
+    }
+    if (Ov002_CanSpecialSummonCard(player, id) == 0) {
         return;
-    Ov002_AddToCardList(player, HAND, idx);
+    }
+    Ov002_AddToCardList(player, HAND, handIndex);
 }

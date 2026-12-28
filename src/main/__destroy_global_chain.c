@@ -5,17 +5,17 @@ typedef struct node_020b42b0 {
     void *arg; /* +0x8 */
 } node_020b42b0_t;
 
-extern node_020b42b0_t *data_021aa480;
+extern node_020b42b0_t *gGlobalDestructorChain;
 
 void __destroy_global_chain(void) {
-    node_020b42b0_t *n = data_021aa480;
+    node_020b42b0_t *n = gGlobalDestructorChain;
 
     if (n == 0) {
         return;
     }
     do {
-        data_021aa480 = n->next;
+        gGlobalDestructorChain = n->next;
         n->fn(n->arg, -1);
-        n = data_021aa480;
+        n = gGlobalDestructorChain;
     } while (n != 0);
 }

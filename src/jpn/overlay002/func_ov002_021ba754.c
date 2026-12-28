@@ -1,28 +1,32 @@
-/* func_ov002_021ba754: fill a player's main deck and extra deck from two lists of card numbers. */
-#include "../game/ov002_duel.h"
+#include "game/deck_cards.h"
+#include "../game/ov002_field.h"
 
-struct Input { u32 deckCount, unk4, extraCount; u16 deck[95], extra[80]; };
-void func_ov002_021ba754(int player, struct Input *in) {
+/* Fills a player's Deck and Fusion Deck and records the id of each copy. The index of the cards
+ * counts from 1, so the first copy number is 2 or 3. */
+void Ov002_InitPlayerDecks(int player, DeckCards *lists) {
     u32 i;
     u32 index = 1;
-    data_ov002_022cf08c.players[player & 1].deckCount = 0;
-    for (i = 0; i < in->deckCount; i++) {
-        Ov002CardWord *card = &data_ov002_022cf08c.players[player & 1].deck[i];
-        card->id = in->deck[i];
+
+    DUEL.players[player & 1].deckCount = 0;
+    for (i = 0; i < lists->count; i++) {
+        Ov002CardWord *card = &DUEL.players[player & 1].deck[i];
+
+        card->id = lists->cards[i];
         card->player = player;
         card->index = index++;
-        data_ov002_022cf08c.records[card->index * 2 + card->player].id = in->deck[i];
-        data_ov002_022cf08c.players[player & 1].deckCount++;
+        DUEL.records[COPY_AT(card)].id = lists->cards[i];
+        DUEL.players[player & 1].deckCount++;
     }
-    data_ov002_022cf08c.players[player & 1].extraCount = 0;
-    for (i = 0; i < in->extraCount; i++) {
-        Ov002CardWord *card = &data_ov002_022cf08c.players[player & 1].extra[i];
-        card->id = in->extra[i];
+    DUEL.players[player & 1].extraCount = 0;
+    for (i = 0; i < lists->fusionCount; i++) {
+        Ov002CardWord *card = &DUEL.players[player & 1].extra[i];
+
+        card->id = lists->fusion[i];
         card->player = player;
         card->index = index++;
-        data_ov002_022cf08c.records[card->index * 2 + card->player].id = in->extra[i];
-        data_ov002_022cf08c.players[player & 1].extraCount++;
+        DUEL.records[COPY_AT(card)].id = lists->fusion[i];
+        DUEL.players[player & 1].extraCount++;
     }
-    data_ov002_022cf08c.players[player & 1].lastIndex = index - 1;
-    data_ov002_022cf08c.players[player & 1].nextIndex = index;
+    DUEL.players[player & 1].lastIndex = index - 1;
+    DUEL.players[player & 1].nextIndex = index;
 }

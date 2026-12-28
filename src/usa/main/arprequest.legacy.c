@@ -1,7 +1,7 @@
 extern int gOwnIpAddress;
-extern void send_arprequest(int ip);
+extern void send_arprequest(unsigned int ip);
 extern void *inq_arpcache(int address);
-extern void OS_Sleep(int delay);
+extern void OS_Sleep(unsigned int delay);
 
 void *arprequest(int value) {
     unsigned int outer;

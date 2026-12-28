@@ -13,7 +13,7 @@ void Ov004_ExchangeForNextDuel(WifiTask *task) {
             Ov004_SendPlayerDataWifi(PACKET_PLAYER);
         }
     }
-    if (func_02046a74() < 2) {
+    if (Dwc_GetPlayerCount() < 2) {
         SetState(task, WIFI_ERROR);
         return;
     }

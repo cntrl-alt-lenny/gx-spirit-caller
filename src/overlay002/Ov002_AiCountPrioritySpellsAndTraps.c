@@ -1,26 +1,26 @@
 #include "game/ov002_ai.h"
+#include "game/ov002_effects.h"
 
-enum { SLOTS_OFFSET = 0x30, FACE_OFFSET = 0x38, FLAGS_OFFSET = 0x40 };
+extern int Ov002_IsTrapMonster(int player, int slot);
+extern int Ov002_AiIsPriorityCard(int id, int excludeConditional);
 
-extern int Ov002_IsTrapMonster(int player, int);
-extern int func_ov002_022815a4(int id, int excludeConditional);
-
+/* Count the priority cards in the back row and among trap monsters. A face-down card counts
+ * only while flag 8 of its slot is set. */
 int Ov002_AiCountPrioritySpellsAndTraps(int player) {
-    int i;
+    int slot;
     int count = 0;
-    char *cardCursor = (char *)&DUEL + (player & 1) * sizeof(Ov002Player) + SLOTS_OFFSET;
-    char *row = (char *)&DUEL + (player & 1) * sizeof(Ov002Player);
+    Ov002Slot *entry = DUEL.players[player & 1].slots;
+    char *cursor = ROW_BYTES(player);
 
-    for (i = 0; i <= FIELD_SLOT; i++, cardCursor += sizeof(Ov002Slot), row += sizeof(Ov002Slot)) {
-        if (((Ov002Slot *)cardCursor)->card.id != 0) {
-            if (i < MONSTER_SLOTS) {
-                if (Ov002_IsTrapMonster(player, i) == 0) {
+    for (slot = 0; slot <= FIELD_SLOT; slot++, entry++, cursor += sizeof(Ov002Slot)) {
+        if (entry->card.id != 0) {
+            if (slot < MONSTER_SLOTS) {
+                if (Ov002_IsTrapMonster(player, slot) == 0) {
                     continue;
                 }
             }
-            if (*(unsigned short *)(row + FACE_OFFSET) != 0 || ((*(unsigned int *)(row +
-                    FLAGS_OFFSET) >> 8) & 1) != 0) {
-                if (func_ov002_022815a4(((Ov002Slot *)cardCursor)->card.id, 1) != 0) {
+            if (CURSOR_SLOT(cursor).faceUp != 0 || ((CURSOR_SLOT(cursor).flags >> 8) & 1) != 0) {
+                if (Ov002_AiIsPriorityCard(entry->card.id, 1) != 0) {
                     count++;
                 }
             }

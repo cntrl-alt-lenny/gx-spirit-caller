@@ -9,12 +9,13 @@
 struct F02224398_F2 { unsigned short bit0 : 1; unsigned short rest : 15; };
 struct F02224398_Self { unsigned short f0; struct F02224398_F2 f2; };
 
-extern int data_ov002_022ce288[];
-extern int Ov002_CountMonsters(int bit);
-extern int Ov002_ResolveSpecialSummonFromHand(struct F02224398_Self *effect, int previous);
+extern int gOv002_Chain[];
+extern int Ov002_CountMonsters(int player);
+struct Ov002Effect;
+extern int Ov002_ResolveSpecialSummonFromHand(struct F02224398_Self *effect, struct Ov002Effect *previous);
 
-int Ov002_ResolveCallOfTheMummy(struct F02224398_Self *self, int arg1) {
-    if (data_ov002_022ce288[0x5a8 / 4] == 0x80) {
+int Ov002_ResolveCallOfTheMummy(struct F02224398_Self *self, struct Ov002Effect *arg1) {
+    if (gOv002_Chain[0x5a8 / 4] == 0x80) {
         if (Ov002_CountMonsters(self->f2.bit0) != 0) return 0;
     }
     return Ov002_ResolveSpecialSummonFromHand(self, arg1);

@@ -4,7 +4,7 @@
  */
 
 extern int SND_IsFinishedCommandTag(unsigned int a0);
-extern int SND_RecvCommandReply(int a);
+extern void *SND_RecvCommandReply(int a);
 extern void RequestCommandProc(void);
 
 void SND_WaitForCommandProc(int tag) {

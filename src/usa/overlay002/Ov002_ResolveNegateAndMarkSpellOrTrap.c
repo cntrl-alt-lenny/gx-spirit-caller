@@ -1,10 +1,10 @@
 #include "../game/ov002_effect_steps.h"
 
-extern void func_ov002_021d8814(int player, int area, int copy);
+extern void Ov002_DisableSlotCopyAndShowNegation(int player, int area, int copy);
 
 int Ov002_ResolveNegateAndMarkSpellOrTrap(Ov002Effect *unusedEffect, Ov002Effect *previous) {
     previous->effectNegated = 1;
-    func_ov002_021d8814(previous->player, previous->slot, previous->copy);
+    Ov002_DisableSlotCopyAndShowNegation(previous->player, previous->slot, previous->copy);
     if (previous->slot >= MONSTER_SLOTS && previous->slot <= FIELD_SLOT) {
         int player = previous->player;
         int idx = previous->slot;

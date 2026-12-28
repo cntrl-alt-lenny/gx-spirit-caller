@@ -1,25 +1,23 @@
-/* Sound_FindArchiveBlock - bit-flag fast path via NNS_SndArcGetFileAddress, else iterate list until f14==a0 */
-
 #include <nnsys/fnd.h>
 #include <nnsys/snd_arc.h>
+#include "../game/sound.h"
 
-extern int   data_0219c3b4;
-
-void *Sound_FindArchiveBlock(int a0)
-{
-    void *e;
+/* The block of a number: for a file whose address the library has, the block before it; else the
+ * list is searched. */
+SoundArcBlock *Sound_FindArchiveBlock(int id) {
+    SoundArcBlock *block;
     void *list;
 
-    if (!(a0 & 0x8000000)) {
-        void *r = NNS_SndArcGetFileAddress(a0);
-        if (r)
-            return (char *)r - 0x20;
+    if (!(id & SOUND_ID_BUILT)) {
+        void *data = (void *)NNS_SndArcGetFileAddress(id);
+        if (data) {
+            return (SoundArcBlock *)((char *)data - SOUND_BLOCK_HEADER_SIZE);
+        }
     }
 
-    list = &data_0219c3b4;
-    e = 0;
-    while ((e = NNS_FndGetNextListObject(list, e)) != 0 &&
-           *(int *)((char *)e + 0x14) != a0)
-        ;
-    return e;
+    list = gSoundArchiveBlocks;
+    block = 0;
+    while ((block = NNS_FndGetNextListObject(list, block)) != 0 && block->id != id) {
+    }
+    return block;
 }

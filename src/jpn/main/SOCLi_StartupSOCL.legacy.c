@@ -1,22 +1,23 @@
-/* SOCLi_StartupSOCL: query SOCLi_StartupCommandPacketQueue with data_0219ebf8->field_20; on a
- * non-negative result, spin up SOCL_CreateSocket(data_02101d9c) and stash it
- * into data_0219ec08. Returns SOCLi_StartupCommandPacketQueue's result either way. */
-
+/* The start of the library's settings, which SOCL_Startup is given. */
 typedef struct {
-    unsigned char _pad_00[0x20];
-    int field_20;
-} Vt_0206bcec_t;
+    char pad00[0x20];
+    int commandPacketCount;     /* 0x20 */
+} SoclConfig;
 
-extern Vt_0206bcec_t *data_0219ebf8;
-extern int SOCLi_StartupCommandPacketQueue(int v);
-extern void *SOCL_CreateSocket(void *param0);
-extern char data_02101d9c[];
-extern void *data_0219ec08;
+extern SoclConfig *gSoclConfig;
+extern void *gSoclStartupSocket;             /* what SOCL_CreateSocket returned: a
+                                             * socket, or -49 */
+extern char gSoclStartupSocketConfig[];            /* the settings of that socket */
+extern int SOCLi_StartupCommandPacketQueue(int count);
+extern int SOCL_CreateSocket(void *settings);
 
+/* Makes the command packets, then tries to make a first socket. Returns what making the packets
+ * returns, also when there is no socket. */
 int SOCLi_StartupSOCL(void) {
-    int r4 = SOCLi_StartupCommandPacketQueue(data_0219ebf8->field_20);
-    if (r4 >= 0) {
-        data_0219ec08 = SOCL_CreateSocket(data_02101d9c);
+    int result = SOCLi_StartupCommandPacketQueue(gSoclConfig->commandPacketCount);
+
+    if (result >= 0) {
+        gSoclStartupSocket = (void *)SOCL_CreateSocket(gSoclStartupSocketConfig);
     }
-    return r4;
+    return result;
 }

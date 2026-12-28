@@ -1,88 +1,110 @@
-#include "game/ov002_areas.h"
-#include "../game/ov002_duel.h"
-
-struct node { u16 kind; u16 owner:1; u16 slot:5; u16 category:6; u16 mode:2; u16 rest:2; u16 unused:6; u16 number:9; u16 last:1; u16 low:8; u16 count:8; u16 arr8[5]; u16 f18; unsigned f20; };
-struct Arg;
-struct Node;
-
-extern int data_ov002_022ce1a8[];
+#include "../game/ov002_effect_steps.h"
 
 extern int Card_IsMonster(int id);
 extern int Card_IsToken(int id);
-extern int Ov002_FindCard(int copy);
+extern u32 Ov002_FindCard(u32 copy);
 extern int Ov002_FindFreeMonsterZone(int arg0);
-extern int Ov002_GetSlotController(int self,int idx,int mode);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
-        unsigned short value);
-extern void Ov002_QueueMoveCopyRemovedToGrave(unsigned arg0,unsigned arg1);
-extern void Ov002_QueueMoveCopyToSlotWithEffects(int a0,int a1,int a2,int a3,int a4,int a5,int a6);
-extern int Ov002_DestroySlotByCardId(int arg0,int arg1,int arg2,int arg3);
-extern int Ov002_RemoveSlotAndKeepEffects(struct Arg *arg,int side,int index,int flags);
-extern void func_ov002_021e2a4c(void);
-extern void func_ov002_021e2b6c(void);
-extern void Ov002_QueueSetSlotFlag(int player,int slot,int bit,int enabled);
-extern u16 Ov002_GetTargetSlot(struct node *arg0,int arg1);
-extern int Ov002_IsTargetStillThere(struct Node *self,int idx,int *out);
-extern int Ov002_EffectStillFitsSlot(int effect,int player,int slot);
-int Ov002_ResolveDifferentDimensionGate(struct node *self) {
- int i;
- if (self->mode == 0) {
-  int totals[2]={0,0};
-  func_ov002_021e2a4c();
-  for(i=0;i<self->count;i++) {
-   if(Ov002_IsTargetStillThere((struct Node *)self,i,0)) {
-    int pair=Ov002_GetTargetSlot(self,i);
-    int side=(u8)pair;
-    int slot=(u8)((u16)pair >> 8);
-    if(Ov002_EffectStillFitsSlot((int)self,side,slot) && Ov002_RemoveSlotAndKeepEffects((struct Arg *)self,side,slot,0x2000)) {
-     if(!Card_IsToken(data_ov002_022cf08c.players[side & 1].slots[slot].card.id)) {
-      int a=data_ov002_022cf08c.players[side & 1].slots[slot].active;
-      int b=data_ov002_022cf08c.players[side & 1].slots[slot].value;
-      int c=Ov002_GetSlotController(side,slot,1);
-      int number=data_ov002_022cf08c.players[side & 1].slots[slot].card.index*2+data_ov002_022cf08c.players[side & 1].slots[slot].card.player;
-      totals[side]=(number << 3) + (c << 2) + (b << 1) + a;
-     }
+extern int Ov002_GetSlotController(int player, int slot, int keptOnly);
+extern void Ov002_QueueMoveCopyRemovedToGrave(u32 arg0, u32 arg1);
+extern void Ov002_QueueMoveCopyToSlotWithEffects(int sourcePlayer, int area, int copy,
+        int targetPlayer, int slot, int faceUp, int battlePosition);
+extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
+extern int Ov002_RemoveSlotAndKeepEffects(Ov002Effect *effect, int player, int slot, int flags);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
+extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
+extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
+
+/* Two slot effects keep the removed copies with their controller, position and face. When the
+ * cards come back, targets[player] is the zone each one goes to, 0xffff for none. */
+int Ov002_ResolveDifferentDimensionGate(Ov002Effect *effect) {
+    int i;
+
+    if (effect->category == 0) {
+        int saved[2] = {0, 0};
+
+        Ov002_BeginEventGroup();
+        for (i = 0; i < effect->unk7; i++) {
+            if (Ov002_IsTargetStillThere(effect, i, 0)) {
+                int target = Ov002_GetTargetSlot(effect, i);
+                int player = (u8)target;
+                int slot = (u8)((u16)target >> 8);
+
+                if (Ov002_EffectStillFitsSlot(effect, player, slot) &&
+                        Ov002_RemoveSlotAndKeepEffects(effect, player, slot, 0x2000)) {
+                    if (!Card_IsToken(DUEL.players[player & 1].slots[slot].card.id)) {
+                        int faceUp = DUEL.players[player & 1].slots[slot].active;
+                        int position = DUEL.players[player & 1].slots[slot].value;
+                        int controller = Ov002_GetSlotController(player, slot, 1);
+                        int copy = DUEL.players[player & 1].slots[slot].card.index * 2 +
+                                   DUEL.players[player & 1].slots[slot].card.player;
+
+                        saved[player] = (copy << 3) + (controller << 2) + (position << 1) + faceUp;
+                    }
+                }
+            }
+        }
+        if (DUEL.players[effect->player & 1].slots[effect->slot].card.index * 2 +
+                DUEL.players[effect->player & 1].slots[effect->slot].card.player == effect->copy) {
+            int j;
+
+            for (j = 0; j < 2; j++) {
+                Ov002_QueueAddSlotEffect(effect->player, effect->slot, effect->id, 3,
+                        (u16)saved[j]);
+            }
+        }
+        Ov002_EndEventGroup();
+        return 0;
     }
-   }
-  }
-  if(data_ov002_022cf08c.players[self->owner & 1].slots[self->slot].card.index*2+data_ov002_022cf08c.players[self->owner & 1].slots[self->slot].card.player == self->number) {
-   int j; for(j=0;j<2;j++) Ov002_QueueAddSlotEffect(self->owner,self->slot,self->kind,3,(u16)totals[j]);
-  }
-  func_ov002_021e2b6c();
-  return 0;
- }
- switch(data_ov002_022ce1a8[362]) {
- case 0x80:
-  self->arr8[1]=0xffff;
-  self->arr8[0]=self->arr8[1];
-  for(i=0;i<2;i++) {
-   int side=i ^ self->owner;
-   int packed=(u16)(self->f20 >> ((1-side)*16));
-   int number=packed >> 3;
-   int flag=(packed >> 1)&1;
-   int bit=packed&1;
-   int pair=Ov002_FindCard(number);
-   int slot=(u8)((u16)pair >> 8);
-   u8 oldside=pair&255;
-   if(slot==15) {
-    self->arr8[side]=Ov002_FindFreeMonsterZone(side);
-    { int index=self->arr8[side]; if(index==0xffff) Ov002_QueueMoveCopyRemovedToGrave(oldside,number);
-    else Ov002_QueueMoveCopyToSlotWithEffects(oldside,REMOVED,number,side,index,bit,flag); }
-   }
-  }
-  return 0x7f;
- case 0x7f:
-  for(i=0;i<2;i++) {
-   int side=i ^ self->owner;
-   if(self->arr8[side]!=0xffff) {
-    int packed=(u16)(self->f20 >> ((1-side)*16));
-    int number=packed>>3;
-    int flag=(packed>>2)&1;
-    if(!Card_IsMonster(data_ov002_022cf08c.records[number].id)) Ov002_DestroySlotByCardId(side,self->arr8[side],0,self->kind);
-    else if(side!=flag) { int index=self->arr8[side]; Ov002_QueueSetSlotFlag(side,index,0,!(data_ov002_022cf08c.players[side&1].slots[index].flags&1)); }
-   }
-  }
-  return 0;
- }
- return 0;
+    switch (EFFECTS.resolveResult) {
+    case RESOLVE_BEGIN:
+        effect->targets[1] = 0xffff;
+        effect->targets[0] = effect->targets[1];
+        for (i = 0; i < 2; i++) {
+            int player = i ^ effect->player;
+            int packed = (u16)(effect->value >> ((1 - player) * 16));
+            u32 copy = packed >> 3;
+            int position = (packed >> 1) & 1;
+            int faceUp = packed & 1;
+            int location = Ov002_FindCard(copy);
+            int area = (u8)((u16)location >> 8);
+            u8 owner = location & 255;
+
+            if (area == REMOVED) {
+                effect->targets[player] = Ov002_FindFreeMonsterZone(player);
+                {
+                    int slot = effect->targets[player];
+
+                    if (slot == 0xffff) {
+                        Ov002_QueueMoveCopyRemovedToGrave(owner, copy);
+                    } else {
+                        Ov002_QueueMoveCopyToSlotWithEffects(
+                                owner, REMOVED, copy, player, slot, faceUp, position);
+                    }
+                }
+            }
+        }
+        return 0x7f;
+    case 0x7f:
+        for (i = 0; i < 2; i++) {
+            int player = i ^ effect->player;
+
+            if (effect->targets[player] != 0xffff) {
+                int packed = (u16)(effect->value >> ((1 - player) * 16));
+                int copy = packed >> 3;
+                int controller = (packed >> 2) & 1;
+
+                if (!Card_IsMonster(DUEL.records[copy].id)) {
+                    Ov002_DestroySlotByCardId(player, effect->targets[player], 0, effect->id);
+                } else if (player != controller) {
+                    int slot = effect->targets[player];
+
+                    Ov002_QueueSetSlotFlag(player, slot, 0,
+                            !(DUEL.players[player & 1].slots[slot].flags & 1));
+                }
+            }
+        }
+        return 0;
+    }
+    return 0;
 }

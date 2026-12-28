@@ -4,19 +4,19 @@ extern int Card_GetAttack(int id);
 extern int Card_GetAttackOrUnknown(int id);
 extern int Card_IsMonster(int id);
 extern void Ov002_QueueFlipCardDisplay(int player, int slot, int faceUp);
-extern int Ov002_DestroySlots(int, int);
-extern void Ov002_DestroyHandCard(void *self, int, int, int);
-extern void Ov002_AddPlayerEffect(int player, int, int, int);
+extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
+extern void Ov002_DestroyHandCard(int player, int index, const Ov002CardWord *card, int opposing);
+extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
 extern void Ov002_QueueSetHandOpen(int player, int open);
 extern void Ov002_QueueWait(int threshold);
-extern void func_ov002_021e2a4c(void);
-extern void func_ov002_021e2b6c(void);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
 extern int Ov002_FitsSlotRevealOpposingMonster(Ov002Effect *effect, int player, int slot);
-extern int Ov002_IsVirusDestructionCandidate(Ov002Effect *self, int player, int idx);
-extern int Ov002_RejectRevealSelection(void);
-extern unsigned Ov002_GetSlotMaskWhere(void *effect, int (*test)(void *, int, int));
-extern int Ov002_CountSlotsWhere(void *effect, int (*test)());
-extern void func_ov002_02259204(int filter);
+extern int Ov002_IsVirusDestructionCandidate(Ov002Effect *effect, int player, int slot);
+extern int Ov002_RejectRevealSelection(int player, int area, int index);
+extern u32 Ov002_GetSlotMaskWhere(void *effect, Ov002SlotTest test);
+extern int Ov002_CountSlotsWhere(void *effect, Ov002SlotTest test);
+extern void func_ov002_02259204(Ov002AiFilter filter);
 
 int func_ov002_0221356c(Ov002Effect *effect) {
     int other = 1 - effect->player;
@@ -32,9 +32,9 @@ int func_ov002_0221356c(Ov002Effect *effect) {
         }
         return 0x7f;
     case 0x7f:
-        func_ov002_021e2a4c();
-        Ov002_DestroySlots((int)effect, Ov002_GetSlotMaskWhere(effect, (int (*)(void *, int,
-                int))Ov002_IsVirusDestructionCandidate));
+        Ov002_BeginEventGroup();
+        Ov002_DestroySlots(effect,
+                Ov002_GetSlotMaskWhere(effect, Ov002_IsVirusDestructionCandidate));
         EFFECTS.targetIndex = 0;
         return 0x7e;
     case 0x7e: {
@@ -53,8 +53,8 @@ int func_ov002_0221356c(Ov002Effect *effect) {
                         break;
                     }
                     if (yes) {
-                        Ov002_DestroyHandCard(other, EFFECTS.targetIndex, (int)&DUEL.players[other &
-                                1].hand[EFFECTS.targetIndex], 1);
+                        Ov002_DestroyHandCard(other, EFFECTS.targetIndex,
+                                &DUEL.players[other & 1].hand[EFFECTS.targetIndex], 1);
                         return 0x7e;
                     }
                 }
@@ -65,7 +65,7 @@ int func_ov002_0221356c(Ov002Effect *effect) {
     }
     case 0x7d: {
         int player;
-        func_ov002_021e2b6c();
+        Ov002_EndEventGroup();
         player = effect->player;
         Ov002_AddPlayerEffect(1 - player, effect->id, (u16)(((u8)((DUEL.turnPlayer == player) +
                 4) << 4) | 1), 0);
@@ -73,14 +73,15 @@ int func_ov002_0221356c(Ov002Effect *effect) {
     }
     case 0x7c:
         if (DUEL.players[other & 1].handCount == 0) {
-            if (!Ov002_CountSlotsWhere(effect, Ov002_FitsSlotRevealOpposingMonster)) {
+            if (!Ov002_CountSlotsWhere(effect,
+                    (Ov002SlotTest)Ov002_FitsSlotRevealOpposingMonster)) {
                 return 0;
             }
         }
         if (PLAYER_TYPE[effect->player] == COMPUTER_PLAYER) {
             Ov002_QueueWait(30);
         } else {
-            func_ov002_02259204((int)Ov002_RejectRevealSelection);
+            func_ov002_02259204(Ov002_RejectRevealSelection);
         }
         return 0x7b;
     case 0x7b:

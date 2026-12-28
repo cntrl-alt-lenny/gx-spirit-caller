@@ -1,6 +1,9 @@
-/* Ov002_IsTrapMonster: 2-D strided index -> (v>>10)&1. */
-extern char data_ov002_022cf1ac[];
-int Ov002_IsTrapMonster(int a0, int a1) {
-    unsigned int v = *(unsigned int *)(data_ov002_022cf1ac + (a0 & 1) * 0x868 + a1 * 20);
-    return (v >> 10) & 1;
+extern char gOv002_Duel_SlotFlags[];
+
+/* Bit 10 of the slot's flags. */
+int Ov002_IsTrapMonster(int player, int slot) {
+    unsigned int flags =
+            *(unsigned int *)(gOv002_Duel_SlotFlags + (player & 1) * 0x868 + slot * 20);
+
+    return (flags >> 10) & 1;
 }

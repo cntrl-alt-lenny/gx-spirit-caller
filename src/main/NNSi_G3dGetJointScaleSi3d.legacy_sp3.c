@@ -1,6 +1,6 @@
 /* NNSi_G3dGetJointScaleSi3d: scale of one joint, combined with the scale of its parent.
  *
- * data_021a2920 is one table of 64 records of 24 bytes: the combined scale and its inverse for each
+ * gG3dJointScaleCache is one table of 64 records of 24 bytes: the combined scale and its inverse for each
  * joint. A bit set in the render state says that the combined scale of that joint is 1; then
  * nothing is stored for it. */
 #include <nitro/mi.h>
@@ -32,8 +32,8 @@ typedef struct {
     ScalePair joints[64];
 } ScaleCache;
 
-extern State *data_021a1b1c;
-extern ScaleCache data_021a2920;
+extern State *gG3dRenderState;
+extern ScaleCache gG3dJointScaleCache;
 
 static inline fx32 mulFx(fx32 a, fx32 b) {
     return (fx32)(((s64)a * b) >> 12);
@@ -45,30 +45,30 @@ void NNSi_G3dGetJointScaleSi3d(Result *result, const fx32 *s, const u8 *command,
 
     if (flags & 4) {
         result->flags |= 1;
-        if (data_021a1b1c->bits[parent >> 5] & (1U << (parent & 31))) {
-            data_021a1b1c->bits[cur >> 5] |= 1U << (cur & 31);
+        if (gG3dRenderState->bits[parent >> 5] & (1U << (parent & 31))) {
+            gG3dRenderState->bits[cur >> 5] |= 1U << (cur & 31);
             result->flags |= 0x18;
         } else {
-            Copy32(&data_021a2920.joints[parent], &data_021a2920.joints[cur], sizeof(ScalePair));
-            Copy32(&data_021a2920.joints[parent], &result->parent, sizeof(ScalePair));
+            Copy32(&gG3dJointScaleCache.joints[parent], &gG3dJointScaleCache.joints[cur], sizeof(ScalePair));
+            Copy32(&gG3dJointScaleCache.joints[parent], &result->parent, sizeof(ScalePair));
         }
     } else {
         result->scale.x = s[0];
         result->scale.y = s[1];
         result->scale.z = s[2];
-        if (data_021a1b1c->bits[parent >> 5] & (1U << (parent & 31))) {
-            Copy32(s, &data_021a2920.joints[cur], sizeof(ScalePair));
-            data_021a1b1c->bits[cur >> 5] &= ~(1U << (cur & 31));
+        if (gG3dRenderState->bits[parent >> 5] & (1U << (parent & 31))) {
+            Copy32(s, &gG3dJointScaleCache.joints[cur], sizeof(ScalePair));
+            gG3dRenderState->bits[cur >> 5] &= ~(1U << (cur & 31));
             result->flags |= 0x18;
         } else {
-            data_021a1b1c->bits[cur >> 5] &= ~(1U << (cur & 31));
-            data_021a2920.joints[cur].scale.x = mulFx(s[0], data_021a2920.joints[parent].scale.x);
-            data_021a2920.joints[cur].scale.y = mulFx(s[1], data_021a2920.joints[parent].scale.y);
-            data_021a2920.joints[cur].scale.z = mulFx(s[2], data_021a2920.joints[parent].scale.z);
-            data_021a2920.joints[cur].inv.x = mulFx(s[3], data_021a2920.joints[parent].inv.x);
-            data_021a2920.joints[cur].inv.y = mulFx(s[4], data_021a2920.joints[parent].inv.y);
-            data_021a2920.joints[cur].inv.z = mulFx(s[5], data_021a2920.joints[parent].inv.z);
-            Copy32(&data_021a2920.joints[parent], &result->parent, sizeof(ScalePair));
+            gG3dRenderState->bits[cur >> 5] &= ~(1U << (cur & 31));
+            gG3dJointScaleCache.joints[cur].scale.x = mulFx(s[0], gG3dJointScaleCache.joints[parent].scale.x);
+            gG3dJointScaleCache.joints[cur].scale.y = mulFx(s[1], gG3dJointScaleCache.joints[parent].scale.y);
+            gG3dJointScaleCache.joints[cur].scale.z = mulFx(s[2], gG3dJointScaleCache.joints[parent].scale.z);
+            gG3dJointScaleCache.joints[cur].inv.x = mulFx(s[3], gG3dJointScaleCache.joints[parent].inv.x);
+            gG3dJointScaleCache.joints[cur].inv.y = mulFx(s[4], gG3dJointScaleCache.joints[parent].inv.y);
+            gG3dJointScaleCache.joints[cur].inv.z = mulFx(s[5], gG3dJointScaleCache.joints[parent].inv.z);
+            Copy32(&gG3dJointScaleCache.joints[parent], &result->parent, sizeof(ScalePair));
         }
     }
 }

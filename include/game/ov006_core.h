@@ -11,7 +11,7 @@
  *  - the upper screen: CardInfo with ModelView, and PackInfo;
  *  - what comes on top of a page: Popup (a menu), Dialog (a question) and Drag (a card on the pen).
  *
- * The names of the scenes are from the table of scenes in main (gSceneTable, data_020c4204). Most
+ * The names of the scenes are from the table of scenes in main (gSceneTable, gSceneTable). Most
  * functions return 1, and nothing looks at that.
  *
  * "Related" cards belong together with the chosen one; main has the lists. */
@@ -33,7 +33,7 @@ enum { LIST_TRUNK, LIST_DECK, LIST_SIDE, LIST_FUSION, LIST_RELATED, LISTS };
 enum { MAX_DECK = 80, MIN_DECK = 40, MAX_SIDE = 15, MAX_FUSION = 30 };
 
 /* A deck, as it is in the saved game, in a recipe and on the wireless link. */
-typedef struct {
+typedef struct Deck {
     u8 language;                    /* of the name: LANGUAGE_... */
     char name[25];
     u8 pad1a[2];
@@ -98,7 +98,7 @@ typedef enum {
 #define SAMPLE_RECIPES 32
 #define MAX_SECTIONS 52             /* first letters, ranges of points, ...: what "jump" offers */
 
-typedef struct {
+typedef struct CardStore {
     Deck deck;                      /* 0x0000: the name; the cards are in the lists */
     Deck packed;                    /* 0x0124: the lists as a deck, by Ov006_PackDeck */
     Deck ownRecipes[OWN_RECIPES];   /* 0x0248 */
@@ -116,7 +116,7 @@ typedef struct {
     short keptFilters[LISTS][FILTERS];        /* 0x624e */
     int anyCard;                    /* 0x6294: a card can go to a list without being in another */
     int dropEmpty;                  /* 0x6298: the last copy takes the card out of the trunk */
-    int onlySeen;                   /* 0x629c: cards that the player has not seen stay unknown */
+    int onlySeen;                   /* 0x629c: cards that were never obtained stay unknown */
     CardEntry trunk[TRUNK_SIZE];    /* 0x62a0: the lists, by card number */
     CardEntry deckCards[LIST_SIZE]; /* 0x7a60 */
     CardEntry sideCards[LIST_SIZE]; /* 0x7c60 */
@@ -421,7 +421,7 @@ static inline Bool IsSameTouch(Touched *a, Touched *b) {
     return FALSE;
 }
 
-typedef struct {
+typedef struct ListPage {
     Script *script;                 /* 0x000 */
     TextState text;                 /* 0x004 */
     int step;                       /* 0x038 */
@@ -453,7 +453,7 @@ typedef struct {
 extern ListPage gOv006_ListPage;
 /* In the save, offset 8: which lists show pictures, one bit for each. The second one is for the
  * limit list, the third one for the card list. */
-extern u8 data_02104f54[3];
+extern u8 gSave_ListPictureBits[3];
 
 /* A button on the screen: where it is and its pictures. */
 typedef struct {
@@ -585,7 +585,7 @@ enum {
 enum { TOUCH_ROW = 2, TOUCH_TAB };
 
 #define RECIPE_CARDS (MAX_DECK + MAX_SIDE + MAX_FUSION)
-typedef struct {
+typedef struct RecipePage {
     Script *menu;                   /* 0x0000: the deck menu */
     Script *list;                   /* the list of recipes */
     Script *frame;                  /* behind both */
@@ -612,7 +612,7 @@ typedef struct {
     char cardPaths[RECIPE_CARDS][32];       /* 0x00bc */
 } RecipePage;                       /* 0x105c bytes */
 extern RecipePage gOv006_RecipePage;
-extern const u32 data_020fb5c0[];               /* the script behind the menu and the list */
+extern const u32 gRecipeFrameScript[];               /* the script behind the menu and the list */
 
 #define RECIPE_CHOICE(kind, number) ((u16)(number) | ((u16)(kind) << 16))
 static inline RecipeKind GetRecipeKind(RecipePage *page) {
@@ -688,7 +688,7 @@ typedef struct {
     int total;
 } PackRow;
 
-typedef struct {
+typedef struct PackPage {
     Script *list;                   /* 0x000 */
     Script *frame;                  /* the page ends when it has closed */
     TextState text;                 /* 0x008 */
@@ -731,7 +731,7 @@ extern int gOv006_PackPageDestructor[3];
 /* ---- The upper screen ---- */
 
 /* The 3D model of the chosen card. */
-typedef struct {
+typedef struct ModelView {
     Script *script;
     int step;
     int frame;                      /* of the step */
@@ -744,7 +744,7 @@ typedef struct {
 extern ModelView gOv006_ModelView;
 
 /* The chosen card as main draws it (CardText_Init and so on): its picture and its text. */
-typedef struct {
+typedef struct CardInfo {
     Script *script;                 /* 0x00: the picture */
     int card;
     int isShown;                    /* 0x08 */
@@ -839,7 +839,7 @@ enum { TOUCH_ITEM = 1 };            /* a: column, b: row */
 enum { WINDOW_MAP_COLUMNS = 24, WINDOW_MAP_SIZE = 24 * WINDOW_MAP_COLUMNS * 2 };
 #define ITEM_SIZE 20                /* on the screen; the window starts 8 pixels before them */
 
-typedef struct {
+typedef struct Popup {
     Script *script;                 /* 0x000: the cursor and the icons; 0 while no menu is open */
     TextState text;                 /* 0x004 */
     u16 *windowMap;                 /* 0x038: of the file, WINDOW_MAP_COLUMNS wide */
@@ -865,7 +865,7 @@ typedef struct {
     short starts[MAX_SECTIONS];     /* 0x0ac: where to jump: the first card, or -1 */
     Touched touched;                /* 0x114: where the pen came down */
 } Popup;                            /* 0x120 bytes */
-extern Popup data_ov006_0225df3c;
+extern Popup gOv006_Popup;
 
 /* Dialog.number */
 enum {
@@ -917,7 +917,7 @@ typedef struct {
 extern Dialog gOv006_Dialog;
 
 /* The card that hangs on the pen. */
-typedef struct {
+typedef struct Drag {
     int list;                       /* 0x00: where it comes from; nothing reads these two */
     int pictures;
     int active;                     /* 0x08 */
@@ -932,7 +932,7 @@ extern Drag gOv006_Drag;
 /* Pictures of 8 x 8 pixels that are drawn between the texts, with the colour 15 replaced by
  * another one. */
 enum { GLYPHS_LARGE, GLYPHS_MEDIUM, GLYPHS_SMALL, GLYPHS_LIMIT, GLYPHS_POPUP, GLYPH_SETS };
-typedef struct {
+typedef struct Glyphs {
     void *files[GLYPH_SETS];        /* 0x00 */
     TextState text;                 /* 0x14: the area to draw to; only its width counts */
     char *tiles;                    /* 0x48: of that area */
@@ -1172,7 +1172,7 @@ enum {
 /* The view of a card, with its text, on two layers of the main engine. */
 extern void CardText_Init(int background, int foreground);      /* sets it up */
 extern void CardText_SetVisible(int active);
-extern void func_0202cc8c(int mode);            /* 0 for all; 1 and 2 leave some of it out */
+extern void CardText_SetView(int mode);            /* 0 for all; 1 and 2 leave some of it out */
 extern void CardText_SetCard(int id);
 extern int CardText_HasMore(void);                 /* is there more text? */
 extern void CardText_TurnPage(void);                /* turns the page */
@@ -1196,14 +1196,14 @@ extern int Card_GetAttackOrUnknown(int id);             /* attack points; 0xffff
 extern int Card_GetDefenceOrUnknown(int id);             /* defence points */
 extern int Card_GetDeckLimit(int id);             /* how many copies a deck may have: 0 to 3 */
 extern int Card_GetPack(int id);             /* the pack it comes from */
-extern int Card_WasObtained(int id);             /* not 0: the player has seen it */
+extern int Card_WasObtained(int id);             /* not 0: the player has obtained it */
 extern u8 Card_GetOwnedCount(int id);              /* how many copies the player has */
 extern int Card_IsNew(int id);             /* not 0: it is new */
-extern int func_0202bbdc(int card);             /* the player's own mark, "Change to ON/OFF" */
-extern void func_0202bbc8(int card, int enabled);  /* sets it */
-extern int func_0202bb54(int card);             /* the player has used it; not certain */
-extern int func_0202bc00(int card);             /* flag 5 of a card; not clear */
-extern int Save_TestPackFlag(u32 bit);             /* a flag of a pack, from 0; not clear */
+extern int Card_HasListMark(int card);             /* the player's own mark, "Change to ON/OFF" */
+extern void Card_SetListMark(int card, int enabled);  /* sets it */
+extern int Card_HasDuelUseMark(int card);             /* the player has used it; not certain */
+extern int Card_HasPackMark(int card);             /* flag 5 of a card; not clear */
+extern int Save_TestPackFlag(u32 pack);            /* a flag of a pack, from 0; not clear */
 extern int Card_IsMonster(int id);             /* it is a monster */
 extern int Card_GetAttack(int id), Card_GetDefence(int id);    /* attack, defence; 0 for "?" */
 extern char *PackText_GetName(int index);           /* the name of a pack */
@@ -1227,7 +1227,7 @@ extern int Deck_Load(int *deck, const char *path);     /* a deck from a ydc file
 /* A search in a sorted list: the index, or count when nothing is equal. */
 extern int Array_FindSorted(const void *key, const void *base, u16 count, int size,
     int (*compare)(const void *, const void *));
-extern void func_020a97b8(void *base, int count, int size,
+extern void Runtime_SortArray(void *base, int count, int size,
     int (*compare)(const void *, const void *));            /* sorts */
 /* Takes equal neighbours out of a sorted list and returns how many are left. */
 extern int Array_RemoveDuplicates(void *base, u16 count, int size,

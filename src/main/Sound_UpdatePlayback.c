@@ -9,9 +9,11 @@ typedef struct { int current, target; short step, frames; } Anim;
 typedef struct { short current, target, step, frames; } ShortAnim;
 typedef struct { u16 active, unused; ShortAnim ch[16]; } Group;
 typedef struct { u8 kind, flags; u16 id; u8 pad4[2]; u8 param; u8 pad7[5]; } Def;
-typedef struct { char pad[0x56]; signed char count; char pad57; u8 state; } Context;
-typedef struct S0203624c Obj;
-struct S0203624c {
+typedef struct { char pad[0x56]; signed char retries; char pad57; u8 state; } Context;
+/* SoundEntry of game/sound_state.h, in this file's own view: active (isWatched there) is read as a
+ * signed byte here. */
+typedef struct SoundEntry Obj;
+struct SoundEntry {
     Context *ctx;
     void *handle;
     u8 *stream;
@@ -57,45 +59,50 @@ typedef struct {
 typedef struct { Anim anim; int pad; } GlobalAnim;
 typedef struct { char pad[0x64]; u32 flag; } ctx_020919d8_t;
 typedef struct { char pad[0xb0]; u16 field; } Obj0203c70c;
-typedef struct { void *inner; } Outer_02087df4;
+struct SndHandle;                   /* game/library_objects.h: the handle of an entry */
+struct SoundStreamPlayer;           /* game/sound.h */
 struct Obj;
 struct Func02087558Self;
 extern Global gSound;
 extern Obj gSoundEntries[];
-extern GlobalAnim data_0219b3d0[];
-extern Group data_0219b550[];
-extern ctx_020919d8_t data_0219b490;
+extern GlobalAnim gSoundCategoryVolumes[];
+extern Group gSoundTrackFades[];
+extern ctx_020919d8_t gSoundLoaderThread;
 extern void Sound_Shutdown(void);
-extern void func_02035218(Obj *self);
-extern int func_020353cc(Obj *self, int idArg);
-extern int func_020354bc(Obj *);
-extern void func_020358cc(Obj *);
-extern void Sound_StopLinkedEntries(Obj *, int);
-extern void func_02036298(int, int);
-extern int func_020367dc(u32 card, Obj *exclude);
-extern int func_02037328(Obj *self);
-extern int func_02037ac4(void);
-extern void func_02037c54(int index, int target, u16 frames);
-extern int Sound_SetVolume(int modeArg, int, int);
-extern int func_02037fe4(int id, int volume, u16 frames);
+extern void Sound_UpdateSpatialSound(struct SoundEntry *entry);
+extern int Sound_ApplyPlayLimit(struct SoundEntry *self, int idArg);
+extern int Sound_UpdatePlaybackState(Obj *);
+extern void Sound_SpeedUpAsValueFalls(Obj *);
+extern void Sound_StopLinkedEntries(struct SoundEntry *entry, int frames);
+extern void Sound_StopAndRestore(struct SoundEntry *entry, int frames);
+extern int Sound_StopEffectsAtOrBelowPriority(u32 id, struct SoundEntry *exclude);
+extern int Sound_IsOtherEntryActive(struct SoundEntry *self);
+extern int Sound_GetPendingWork(void);
+extern void Sound_FadeGlobalVolume(int index, int target, u16 frames);
+extern int Sound_SetVolume(int id, int volume, u16 frames);
+extern int Sound_SetPan(int id, int volume, u16 frames);
+/* The definition takes unsigned short frames; declared so, the ramp's count is loaded unsigned here
+ * and the bytes differ. */
 extern int Sound_SetPitch(int id, int target, int frames, int relative);
-extern int func_02038168(int id, int);
+extern int Sound_SetTempo(int id, int);
 extern int func_0203824c(int a, int b);
 extern int func_0203825c(int a, int b);
-extern int func_020385f8(Anim *);
-extern int func_02038674(ShortAnim *);
-extern int func_02038810(int id, u32 mask, int target, u16 frames);
-extern void func_0203ad44(void);
-extern int Sound_StartStream(void *);
-extern int func_0203c6e4(void *);
-extern int func_0203c70c(Obj0203c70c *);
+extern int Sound_StepLinearRamp(Anim *);
+extern int Sound_StepTrackFade(ShortAnim *);
+extern int Sound_FadeChannelVolume(int id, u32 mask, int target, u16 frames);
+extern void Sound_UpdateStreams(void);
+extern int Sound_StartStream(struct SoundStreamPlayer *player);
+extern int func_0203c6e4(struct SoundStreamPlayer *player);
+extern int Sound_IsStreamMissingOrEnded(Obj0203c70c *);
 extern void NNS_SndMain(void);
 extern int NNS_SndWaveOutIsPlaying(struct Obj *);
 extern void NNS_SndWaveOutSetVolume(struct Func02087558Self *self, int);
-extern void func_02087df4(Outer_02087df4 *, int, int);
-extern int NNS_SndArcPlayerStartSeqArcEx(void *, int, int, int, int, int);
-extern int NNS_SndArcPlayerStartSeqEx(void *handle, int slot, int, int, int);
-extern int func_020954d4(void);
+extern void Snd_SetHandleTrackVolume(struct SndHandle *handle, int tracks, int volume);
+extern int NNS_SndArcPlayerStartSeqArcEx(void *handle, int playerGroup, int bankNo, int priority,
+        int seqArcNo, int index);
+struct SndHandle;
+extern int NNS_SndArcPlayerStartSeqEx(struct SndHandle *handle, int slot, int, int, int);
+extern int Snd_CountUnsentCommands(void);
 
 /* The original loads the index twice in a row. The compiler does that when only one of the two goes
  * through a pointer to const, and merges them otherwise. */
@@ -113,27 +120,27 @@ void Sound_UpdatePlayback(void) {
         gSound.tick = i;
         changed = 0;
         for (i = 0; i < 3; i++)
-            if (func_020385f8(&data_0219b3d0[i].anim)) changed = 1;
-        if (func_020954d4() < 0xdc) {
-            func_0203ad44();
-            if (func_020954d4() < 0xc0) {
+            if (Sound_StepLinearRamp(&gSoundCategoryVolumes[i].anim)) changed = 1;
+        if (Snd_CountUnsentCommands() < 0xdc) {
+            Sound_UpdateStreams();
+            if (Snd_CountUnsentCommands() < 0xc0) {
                 for (n = 0; n < 28; n++, p++) {
                     int mode;
                     Def *d;
                     u16 *speed;   /* a pointer: the original copies the tested value for the call */
 
                     if (p->slot < 0) continue;
-                    if ((gSound.spatial & 0x80) && (p->spatial & 0x80)) func_02035218(p);
+                    if ((gSound.spatial & 0x80) && (p->spatial & 0x80)) Sound_UpdateSpatialSound(p);
                     if (p->delay != 0) p->delay -= gSound.tick;
                     mode = (p->id >> 20) & 15;
                     if (p->ctx && p->ctx->state != 1) {
                         if (p->ctx->state == 4) {
                             p->ctx->state = 3;
                             if (p->id & 0x1000000) {
-                                if (!func_020367dc(p->id, p)) func_02036298((int)p, 0);
-                            } else if (!func_02037328(p)) {
-                                p->ctx->count--;
-                                if (p->ctx->count <= 0) func_02036298((int)p, 0);
+                                if (!Sound_StopEffectsAtOrBelowPriority(p->id, p)) Sound_StopAndRestore(p, 0);
+                            } else if (!Sound_IsOtherEntryActive(p)) {
+                                p->ctx->retries--;
+                                if (p->ctx->retries <= 0) Sound_StopAndRestore(p, 0);
                             }
                         }
                         continue;
@@ -143,7 +150,7 @@ void Sound_UpdatePlayback(void) {
                         p->flags &= ~0x4000;
                         if (p->flags & 0x800) continue;
                         d = &gSound.defs[(u16)p->id];
-                        func_020353cc(p, 0);
+                        Sound_ApplyPlayLimit(p, 0);
                         if (p->slot < 0) continue;
                         /* The jumps to setup and apply: the original has each block once. */
                         switch (mode) {
@@ -154,26 +161,26 @@ void Sound_UpdatePlayback(void) {
                             }
                             goto setup;
                         case 1:
-                            if (!NNS_SndArcPlayerStartSeqEx(&p->handle, p->slot, -1, d->kind & 0x7f, d->id)) {
+                            if (!NNS_SndArcPlayerStartSeqEx((struct SndHandle *)&p->handle,p->slot, -1, d->kind & 0x7f, d->id)) {
                                 continue;
                             }
                             if (p->slot < 4) {
-                                Group *group = &data_0219b550[p->slot];
+                                Group *group = &gSoundTrackFades[p->slot];
                                 int channel;
                                 for (channel = 0; channel < 16; channel++) {
                                     int value = group->ch[channel].current >> 8;
-                                    if (value != 127) func_02038810((int)p, channel, value, 0);
+                                    if (value != 127) Sound_FadeChannelVolume((int)p, channel, value, 0);
                                 }
                             }
 setup:
                             if (p->base) Sound_SetPitch((int)p, p->base, p->pitch.frames, 0);
                             speed = &p->speed;
-                            if (p->speed) func_02038168((int)p, *speed);
+                            if (p->speed) Sound_SetTempo((int)p, *speed);
                             if (p->a) func_0203824c((int)p, p->a);
                             if (p->b) func_0203825c((int)p, p->b);
 apply:
                             Sound_SetVolume((int)p, p->volume, p->fade);
-                            if (p->pan != 0x40) func_02037fe4((int)p, p->pan, 0);
+                            if (p->pan != 0x40) Sound_SetPan((int)p, p->pan, 0);
                             if ((p->flags & 0x100) && p->link) {
                                 if (p->link->link == p) {
                                     p->link->link = 0;
@@ -193,26 +200,26 @@ apply:
                         if (d->flags >> 4) {
                             int value = (15 - (d->flags >> 4)) * 127 >> 4;
                             gSound.count++;
-                            func_02037c54(0, value, 8);
+                            Sound_FadeGlobalVolume(0, value, 8);
                         }
                         continue;
                     }
                     if (p->flags & 0x2800) continue;
-                    if (mode == 5 && func_020385f8(&p->anim)) {
+                    if (mode == 5 && Sound_StepLinearRamp(&p->anim)) {
                         NNS_SndWaveOutSetVolume(p->handle, p->anim.current >> 8);
                         if (p->anim.current == 0 && (p->flags & 0x400)) {
-                            func_02036298((int)p, 0);
+                            Sound_StopAndRestore(p, 0);
                             continue;
                         }
                     }
-                    if (n < 4 && data_0219b550[n].active) {
-                        ShortAnim *a = data_0219b550[n].ch;
+                    if (n < 4 && gSoundTrackFades[n].active) {
+                        ShortAnim *a = gSoundTrackFades[n].ch;
                         int bit = 1;
-                        int mask = data_0219b550[n].active;
+                        int mask = gSoundTrackFades[n].active;
                         while (mask) {
                             if (mask & 1) {
-                                if (!func_02038674(a)) data_0219b550[n].active &= ~bit;
-                                func_02087df4((Outer_02087df4 *)&p->handle, (u16)bit,
+                                if (!Sound_StepTrackFade(a)) gSoundTrackFades[n].active &= ~bit;
+                                Snd_SetHandleTrackVolume((struct SndHandle *)&p->handle, (u16)bit,
                                               a->current >> 8);
                             }
                             bit <<= 1;
@@ -220,13 +227,13 @@ apply:
                             mask >>= 1;
                         }
                     }
-                    if (func_020354bc(p)) continue;
+                    if (Sound_UpdatePlaybackState(p)) continue;
                     if (p->slot < 0) continue;
-                    if (func_020385f8(&p->pitch)) {
+                    if (Sound_StepLinearRamp(&p->pitch)) {
                         Sound_SetPitch((int)p, (short)(p->pitch.current >> 8), 0, 0);
                     }
                     if (changed & 1) Sound_SetVolume((int)p, p->volume, 0);
-                    if (p->active) func_020358cc(p);
+                    if (p->active) Sound_SpeedUpAsValueFalls(p);
                     if (!(p->flags & 1) && p->stream && p->index) {
                         u8 *s = p->stream + getIndex(p);
                         int elapsed = p->elapsed + gSound.tick;
@@ -250,15 +257,15 @@ apply:
                         p->elapsed = elapsed;
                     }
                     if (mode == 4) {
-                        if (!(p->flags & 1) && func_0203c70c(p->handle)) func_02036298((int)p, -1);
+                        if (!(p->flags & 1) && Sound_IsStreamMissingOrEnded(p->handle)) Sound_StopAndRestore(p, -1);
                     } else if (mode == 5) {
-                        if (!NNS_SndWaveOutIsPlaying(p->handle)) func_02036298((int)p, -1);
+                        if (!NNS_SndWaveOutIsPlaying(p->handle)) Sound_StopAndRestore(p, -1);
                     } else if (!p->handle) {
-                        func_02036298((int)p, -1);
+                        Sound_StopAndRestore(p, -1);
                     }
                 }
-                if ((gSound.flags & 8) && func_02037ac4()) OS_WakeupThreadDirect(&data_0219b490);
-                if ((gSound.flags & 0x2000) && !func_02037328(0)) Sound_Shutdown();
+                if ((gSound.flags & 8) && Sound_GetPendingWork()) OS_WakeupThreadDirect(&gSoundLoaderThread);
+                if ((gSound.flags & 0x2000) && !Sound_IsOtherEntryActive(0)) Sound_Shutdown();
             }
         }
         NNS_SndMain();

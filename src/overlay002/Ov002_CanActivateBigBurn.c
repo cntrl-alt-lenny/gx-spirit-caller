@@ -26,7 +26,7 @@ struct Other {
 };
 
 extern int Card_IsMonster(int id);
-extern int Ov002_GetTargetSlot(struct Other *o, int i);
+extern unsigned short Ov002_GetTargetSlot(struct Other *o, int i);
 extern int Ov002_GetTargetCopy(struct Other *effect, int index);
 
 int Ov002_CanActivateBigBurn(struct Self *self, struct Other *other) {
@@ -36,8 +36,11 @@ int Ov002_CanActivateBigBurn(struct Self *self, struct Other *other) {
     if (1 - self->f2.bit0 != (other->f2.bit0 ^ other->f2.bit14))
         return 0;
     for (i = 0; i < other->cnt; i++) {
-        if (((((unsigned short)Ov002_GetTargetSlot(other, i)) >> 8) & 0xff) == 0xe) {
-            if (Card_IsMonster(data_ov002_022cf16c.records[Ov002_GetTargetCopy(other, i)].id) != 0)
+        /* The original cuts the returned u16 to 16 bits again; going through a u32 keeps that. */
+        unsigned int location = Ov002_GetTargetSlot(other, i);
+
+        if (((((unsigned short)location) >> 8) & 0xff) == 0xe) {
+            if (Card_IsMonster(gOv002_Duel.records[Ov002_GetTargetCopy(other, i)].id) != 0)
                 return 1;
         }
     }

@@ -1,12 +1,12 @@
 #include "game/types.h"
-extern u32 data_0219d998;
+extern u32 gDwcBackupWifiAddress;
 extern void DwcBackup_WriteBytes(u32 destination, u32 length, void *address);
 extern int verify(void *expected, u32 source, u32 length, void *scratch);
-extern int func_02043b20(void);
+extern int DwcBackup_FinishWrite(void);
 
 int DWCi_BACKUPlWritePage(char *dst, int *flags, void *arg) {
     int i;
-    u32 src = data_0219d998;
+    u32 src = gDwcBackupWifiAddress;
 
     for (i = 0; i < 4; i++) {
         if (flags[i] != 0) {
@@ -17,5 +17,5 @@ int DWCi_BACKUPlWritePage(char *dst, int *flags, void *arg) {
         dst += 0x100;
         src += 0x100;
     }
-    return func_02043b20() != 0;
+    return DwcBackup_FinishWrite() != 0;
 }

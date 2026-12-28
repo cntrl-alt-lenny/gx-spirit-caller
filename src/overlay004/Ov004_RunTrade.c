@@ -13,6 +13,8 @@ static inline void SwapBuffers(int mode) {
     REG_SWAP_BUFFERS = mode;
 }
 
+/* One frame of the trade. With a console with the old game, the other's card is paid for with
+ * points. */
 int Ov004_RunTrade(void) {
     u16 oldGameCards[2 + TRADE_CARDS];
     u16 cards[2 + TRADE_CARDS];

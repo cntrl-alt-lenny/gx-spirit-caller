@@ -1,8 +1,9 @@
 #include "../game/ov002_animation.h"
 
-extern char data_ov002_022d1330[];
+extern char gOv002_BoardView[];
 extern void *Ov002_FetchBoardCardEntry(char *board, int player, int area, int index);
-extern int Sound_PlayEffect(int sound, int slot, int value, int flags);
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 static inline int pack(int high, int low) {
     unsigned short a = high;
@@ -38,9 +39,9 @@ int Ov002_UpdateCounterEffect(Ov002Animation *self) {
             magnitude = 0;
         }
         Ov002BoardLocation selection = self->selected;
-        entry = Ov002_FetchBoardCardEntry(data_ov002_022d1330, selection.player, selection.area,
+        entry = Ov002_FetchBoardCardEntry(gOv002_BoardView, selection.player, selection.area,
                 selection.index);
-        Ov002SpriteEffect *array = data_ov002_022d281c;
+        Ov002SpriteEffect *array = gOv002_SpriteEffects;
         int rotationFlag = entry->location.battlePosition ? 0x200 : 0;
         int lowFlags = magnitude | (decrease ? 0x100 : 0);
         int modeFlag = self->counterKind == 2 ? 0x400 : 0;
@@ -48,13 +49,13 @@ int Ov002_UpdateCounterEffect(Ov002Animation *self) {
         upper = total;
         Ov002_StartSpriteEffect(array, self->counterKind == 0 ? 15 : 63, pack(upper, flags),
                 &self->position, 0);
-        data_ov002_022d1a18.visible = 0;
+        gOv002_DuelStatus.visible = 0;
         self->step = 1;
         self->timer = 0;
         break;
     }
     case 1: {
-        Ov002SpriteEffect *p = data_ov002_022d281c;
+        Ov002SpriteEffect *p = gOv002_SpriteEffects;
         if (((unsigned short)self->argument >> 8) & 255) {
             if (self->timer == 27) {
                 Sound_PlayEffect(0x58, -1, 0, 1);
@@ -72,7 +73,7 @@ int Ov002_UpdateCounterEffect(Ov002Animation *self) {
         break;
     }
     case 2:
-        data_ov002_022d1a18.visible = 1;
+        gOv002_DuelStatus.visible = 1;
         self->recovery = EFFECT_RECOVERY_TICKS;
         self->mode = DUEL_EFFECT_NONE;
         return 0;

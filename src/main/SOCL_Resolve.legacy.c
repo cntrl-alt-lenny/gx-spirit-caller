@@ -1,33 +1,31 @@
-#include <nitro/cps_soc.h>
+#include <game/sockets.h>
 #include <nitro/mi.h>
 
-extern void *data_0219ecd8;
-extern void CPS_SocRegister(void *arg0);
-extern int CPS_Resolve(void *str);
+#define RESOLVE_RECV_SIZE 0xb68
+#define RESOLVE_SEND_SIZE 0x466
+#define RESOLVE_WORK_SIZE 0xfd0 /* both buffers, rounded up */
 
-int SOCL_Resolve(void *name) {
-    unsigned char buf[0x64];
-    void *ptr;
-    int result;
-    void *vtable;
+/* Looks up a host's address with a CpsSocket of its own. Returns 0 when it is not found. */
+unsigned int SOCL_Resolve(char *name) {
+    CpsSocket cps;
+    char *work;
+    unsigned int address;
 
     if (name == 0) {
         return 0;
     }
-    vtable = data_0219ecd8;
-    ptr = ((void *(*)(int))(*(void **)((char *)vtable + 0x18)))(0xfd0);
-    if (ptr == 0) {
+    work = gSoclConfig->alloc(RESOLVE_WORK_SIZE);
+    if (work == 0) {
         return 0;
     }
-    MI_CpuFill8(buf, 0, 0x64);
-    *(void **)(buf + 0x40) = ptr;
-    *(int *)(buf + 0x3c) = 0xb68;
-    *(void **)(buf + 0x4c) = (char *)ptr + 0xb68;
-    *(int *)(buf + 0x48) = 0x466;
-    CPS_SocRegister(buf);
-    result = CPS_Resolve(name);
+    MI_CpuFill8(&cps, 0, sizeof(cps));
+    cps.recvBuffer.data = work;
+    cps.recvBuffer.size = RESOLVE_RECV_SIZE;
+    cps.sendBuffer.data = work + RESOLVE_RECV_SIZE;
+    cps.sendBuffer.size = RESOLVE_SEND_SIZE;
+    CPS_SocRegister(&cps);
+    address = CPS_Resolve(name);
     CPS_SocUnRegister();
-    vtable = data_0219ecd8;
-    ((void (*)(void *))(*(void **)((char *)vtable + 0x1c)))(ptr);
-    return result;
+    gSoclConfig->free(work);
+    return address;
 }

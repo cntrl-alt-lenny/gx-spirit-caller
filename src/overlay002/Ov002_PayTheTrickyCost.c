@@ -3,10 +3,10 @@
 extern int Ov002_ChooseSummonTributes(void);
 extern void Ov002_ShowPrompt(int player, int text);
 extern int Ov002_IsTargetPicked(void);
-extern void func_ov002_021d7a1c(int, int);
-extern int Ov002_FilterTheTrickyDiscard(unsigned int player, int area, int handIndex);
-extern void Ov002_AiPickTarget(int player, int policy, void *filter);
-extern void func_ov002_022592ec(void *filter);
+extern void Ov002_DiscardHandCardAsCost(int arg0, int arg1);
+extern int Ov002_FilterTheTrickyDiscard(int player, int area, int handIndex);
+extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
+extern void func_ov002_022592ec(Ov002AiFilter filter);
 
 /* Keep the separate branches for the original order of the selection and retry paths. */
 int Ov002_PayTheTrickyCost(void) {
@@ -32,26 +32,26 @@ chooseDiscard: {
         goto askPlayer;
     }
     {
-        Ov002_AiPickTarget((int)player, SUMMON.card, (void *)Ov002_FilterTheTrickyDiscard);
+        Ov002_AiPickTarget((int)player, SUMMON.card, Ov002_FilterTheTrickyDiscard);
     }
     goto waitForChoice;
 askPlayer:
     Ov002_ShowPrompt((int)player, 0xeb);
-    func_ov002_022592ec((void *)Ov002_FilterTheTrickyDiscard);
+    func_ov002_022592ec(Ov002_FilterTheTrickyDiscard);
     /* fallthrough */
 }
 waitForChoice:
-    data_ov002_022cd318.phase = data_ov002_022cd318.phase + 1;
+    gOv002_Summon_Phase.phase = gOv002_Summon_Phase.phase + 1;
     return 0;
 
 discard:
     if (Ov002_IsTargetPicked() == 0) {
         goto retry;
     }
-    func_ov002_021d7a1c(DUEL.selectedPlayer, DUEL.selectedIndex);
+    Ov002_DiscardHandCardAsCost(DUEL.selectedPlayer, DUEL.selectedIndex);
     goto done;
 retry:
-    data_ov002_022cd318.phase = data_ov002_022cd318.phase - 1;
+    gOv002_Summon_Phase.phase = gOv002_Summon_Phase.phase - 1;
     return 0;
 
 done:

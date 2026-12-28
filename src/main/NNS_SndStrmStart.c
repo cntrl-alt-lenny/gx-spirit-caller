@@ -1,27 +1,20 @@
-struct Obj {
-    char pad0[8];
-    char sub8[0xc];
-    char sub14[0x10];
-    int f24;
-    char pad28[0x18];
-    int f40;
-    int f44;
-};
-extern void SND_StartTimer(int channels, int capture, int alarms, int d);
-extern void func_0209a83c(void *p);
-extern void func_0209a824(void *p);
+#include "game/library_objects.h"
 
-int NNS_SndStrmStart(struct Obj *o) {
+extern void SND_StartTimer(int channels, int capture, int alarms, int d);
+extern void Pm_PrependSleepCallback(struct SndSleepCallback *arg);
+extern void Pm_AppendWakeCallback(struct SndSleepCallback *arg);
+
+int NNS_SndStrmStart(SndStrm *strm) {
     int t;
 
-    SND_StartTimer(o->f44, 0, 1 << o->f40, 0);
-    t = (o->f24 << 30) >> 31;
+    SND_StartTimer(strm->channelMask, 0, 1 << strm->alarmNo, 0);
+    t = (int)(strm->flags << 30) >> 31; /* SND_STRM_STARTED */
     if (t != 0) {
         return t;
     }
-    func_0209a83c(o->sub8);
-    func_0209a824(o->sub14);
-    t = o->f24 | 2;
-    o->f24 = t;
+    Pm_PrependSleepCallback(&strm->sleep);
+    Pm_AppendWakeCallback(&strm->wake);
+    t = strm->flags | SND_STRM_STARTED;
+    strm->flags = t;
     return t;
 }

@@ -1,175 +1,195 @@
-#include "game/ov002_areas.h"
-#include "../game/ov002_duel.h"
+#include "../game/ov002_effect_steps.h"
 
-struct node {
- u16 kind;
- u16 owner:1; u16 zone:5; u16 type:6; u16 mode:2; u16 rest:2;
- u16 pad4;
- u16 count:8; u16 rest6:8;
- u16 arr8[5]; u16 f18;
-};
-struct slot { u16 owner:1; u16 zone:5; u16 rest:10; };
+/* Named as in ov002_decision_cards.h, which clashes with ov002_effect_cards.h. */
+enum { DRAGON_PIPER = 0xfce, HEAVY_STORM = 0x131b };
 
-extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
-extern int Ov002_CountSpellsAndTraps(int a);
+extern int Ov002_CountSpellsAndTraps(int player);
 extern int Ov002_CountFittingSpellTrapSlots(int effect);
-int func_ov002_021b58d0(struct node *self) {
- int i;
- int pair;
- int type;
- switch(self->kind) {
- case 0x12fe:
- case 0x12ff:
- case 0x140d:
- case 0x1470:
- case 0x148c:
- case 0x148f:
- case 0x14c7:
- case 0x153e:
- case 0x1541:
- case 0x158a:
- case 0x15f1:
- case 0x15fc:
- case 0x1634:
- case 0x16a6:
- case 0x16dd:
- case 0x1721:
- case 0x176b:
- case 0x1774:
- case 0x17c6:
- case 0x17d4:
- case 0x183a:
- case 0x18dd:
- case 0x18de:
- case 0x1960:
- case 0x1a24:
- case 0x1a25:
- return 1;
- case 0xffa:
- case 0x1086:
- case 0x117b:
- case 0x11f0:
- case 0x128e:
- case 0x12e6:
- case 0x12eb:
- case 0x132d:
- case 0x134c:
- case 0x134d:
- case 0x1364:
- case 0x137c:
- case 0x14e1:
- case 0x152b:
- case 0x15b1:
- case 0x15d6:
- case 0x15d7:
- case 0x15f9:
- case 0x1617:
- case 0x161e:
- case 0x16b2:
- case 0x16b8:
- case 0x1753:
- case 0x17e2:
- case 0x185f:
- case 0x1962:
- case 0x19a3:
- case 0x19c8:
- case 0x19f3:
- case 0x1a9a:
- case 0x1ab9:
- case 0x1afa:
- case 0x1b36:
- case 0x1b37:
- case 0x1b3f:
- case 0x1b57:
- return 1;
- case 0x14c3:
- case 0x1514:
- case 0x15a8:
- case 0x15b4:
- case 0x167c:
- case 0x1708:
- case 0x174c:
- case 0x190a:
- case 0x1969:
- case 0x1970:
- case 0x1a1e:
- case 0x1adf:
- case 0x1aea:
- case 0x1b4c:
- pair = Ov002_GetTargetSlot(self, 0);
- if ((u8)((u16)pair >> 8) >= 5) return 2;
- break;
- case 0xfce:
- case 0x11ed:
- case 0x1246:
- case 0x131b:
- case 0x131c:
- case 0x13b5:
- case 0x13c3:
- case 0x1406:
- case 0x14aa:
- case 0x14df:
- case 0x1575:
- case 0x1633:
- case 0x16c7:
- case 0x170f:
- case 0x17a9:
- case 0x17b8:
- case 0x1848:
- case 0x1851:
- case 0x185c:
- case 0x18e0:
- case 0x18f8:
- case 0x19b0:
- case 0x1a0a:
- case 0x1a11:
- case 0x1aff:
- return 4;
- case 0x1321:
- case 0x15ef:
- case 0x162d:
- case 0x16cf:
- case 0x1707:
- case 0x17a8:
- case 0x17bc:
- case 0x188d:
- case 0x1923:
- case 0x19d5:
- case 0x1aa8:
- if (Ov002_CountFittingSpellTrapSlots((int)self)) return 6;
- break;
- case 0x1a35:
- for (i = 0; i < self->count; i++) {
- pair = Ov002_GetTargetSlot(self, i);
- if ((u8)((u16)pair >> 8) >= 5) return 6;
- }
- break;
- case 0x1298:
- case 0x1a80:
- if (self->arr8[2] == 1) return 1;
- break;
- case 0x12fd:
- case 0x1517:
- type = self->type;
- switch (type) {
- case 31: case 32: case 33: return 0;
- default: return 1;
- }
- case 0x14de:
- return self->arr8[0] == 1;
- case 0x162b:
- return ((struct slot *)self)[-11].zone >= 5 && ((struct slot *)self)[-11].zone <= FIELD_SLOT;
- case 0x1a28:
- if (self->mode != 1) return 0;
- if (Ov002_CountSpellsAndTraps(1 - self->owner)) return 6;
- break;
- case 0x1a9f:
- if (self->mode == 1) return 1;
- break;
- case 0x1afe:
- if (data_ov002_022cf08c.players[(1 - self->owner) & 1].slots[9 - self->zone % 5].card.id) return 1;
- break;
- case 0x1b3d: break;
- }
- return 0;
+
+/* Sorts an effect by the threat to Spell and Trap Cards, 0 for none. 1 and 2 are the
+ * targeted classes, 4 and 6 the broad ones; neither tells how many cards are hit. 2 and 6 are for
+ * effects that need not hit the back row, but can do so here. */
+int func_ov002_021b58d0(Ov002Effect *effect) {
+    int i;
+    int target;
+    int event;
+
+    switch (effect->id) {
+    case MAGIC_JAMMER:
+    case SEVEN_TOOLS_OF_THE_BANDIT:
+    case MAGIC_DRAIN:
+    case JUDGMENT_OF_ANUBIS:
+    case 0x148c:
+    case RIRYOKU_FIELD:
+    case 0x14c7:
+    case TUTAN_MASK:
+    case CURSE_OF_ROYAL:
+    case 0x158a:
+    case SPELL_SHIELD_TYPE_8:
+    case DARK_PALADIN:
+    case ANTI_SPELL:
+    case SPELL_VANISHING:
+    case CURSED_SEAL_OF_THE_FORBIDDEN_SPELL:
+    case TRAP_JAMMER:
+    case ARMOR_BREAK:
+    case 0x1774:
+    case 0x17c6:
+    case HORUS_THE_BLACK_FLAME_DRAGON_LV8:
+    case 0x183a:
+    case SPELL_STOPPING_STATUTE:
+    case ROYAL_SURRENDER:
+    case FEATHER_WIND:
+    case 0x1a24:
+    case 0x1a25:
+        return 1;
+    case REAPER_OF_THE_CARDS:
+    case TRAP_MASTER:
+    case ARMED_NINJA:
+    case GREENKAPPA:
+    case HANNIBAL_NECROMANCER:
+    case REMOVE_TRAP:
+    case DE_SPELL:
+    case MYSTICAL_SPACE_TYPHOON:
+    case GUST:
+    case DRIVING_SNOW:
+    case NOBLEMAN_OF_EXTERMINATION:
+    case DUST_TORNADO:
+    case STAMPING_DESTRUCTION:
+    case SWARM_OF_LOCUSTS:
+    case XY_DRAGON_CANNON:
+    case 0x15d6:
+    case 0x15d7:
+    case XZ_TANK_CANNON:
+    case BREAKER_THE_MAGICAL_WARRIOR:
+    case CLIFF_THE_TRAP_REMOVER:
+    case 0x16b2:
+    case 0x16b8:
+    case 0x1753:
+    case MOBIUS_THE_FROST_MONARCH:
+    case GRANMARG_THE_ROCK_MONARCH:
+    case 0x1962:
+    case URIA_LORD_OF_SEARING_FLAMES:
+    case 0x19c8:
+    case 0x19f3:
+    case 0x1a9a:
+    case ANCIENT_GEAR_ENGINEER:
+    case MYSTICAL_WIND_TYPHOON:
+    case 0x1b36:
+    case 0x1b37:
+    case 0x1b3f:
+    case 0x1b57:
+        return 1;
+    case DOUBLE_SNARE:
+    case BLAST_WITH_CHAIN:
+    case RAIGEKI_BREAK:
+    case XYZ_DRAGON_CANNON:
+    case 0x167c:
+    case ORCA_MEGA_FORTRESS_OF_DARKNESS:
+    case BLOWBACK_DRAGON:
+    case 0x190a:
+    case 0x1969:
+    case DARK_WORLD_LIGHTNING:
+    case 0x1a1e:
+    case 0x1adf:
+    case 0x1aea:
+    case 0x1b4c:
+        target = Ov002_GetTargetSlot(effect, 0);
+        if ((u8)((u16)target >> 8) >= FIRST_BACK_ROW) {
+            return 2;
+        }
+        break;
+    case DRAGON_PIPER:
+    case WEATHER_REPORT:
+    case HARPIES_FEATHER_DUSTER:
+    case HEAVY_STORM:
+    case 0x131c:
+    case MOISTURE_CREATURE:
+    case GEARFRIED_THE_IRON_KNIGHT:
+    case 0x1406:
+    case ENCHANTED_ARROW:
+    case A_WINGBEAT_OF_GIANT_DRAGON:
+    case CALAMITY_OF_THE_WICKED:
+    case 0x1633:
+    case GIGANTES:
+    case GRYPHONS_FEATHER_DUSTER:
+    case 0x17a9:
+    case ORDER_TO_SMASH:
+    case 0x1848:
+    case 0x1851:
+    case SACRED_PHOENIX_OF_NEPHTHYS:
+    case 0x18e0:
+    case 0x18f8:
+    case CYCLONE_BOOMERANG:
+    case 0x1a0a:
+    case R_RIGHTEOUS_JUSTICE:
+    case 0x1aff:
+        return 4;
+    case 0x1321:
+    case 0x15ef:
+    case 0x162d:
+    case 0x16cf:
+    case 0x1707:
+    case 0x17a8:
+    case 0x17bc:
+    case ELEMENTAL_BURST:
+    case 0x1923:
+    case 0x19d5:
+    case VOLCANIC_ERUPTION:
+        if (Ov002_CountFittingSpellTrapSlots((int)effect)) {
+            return 6;
+        }
+        break;
+    case ICARUS_ATTACK:
+        for (i = 0; i < effect->targetCount; i++) {
+            target = Ov002_GetTargetSlot(effect, i);
+            if ((u8)((u16)target >> 8) >= FIRST_BACK_ROW) {
+                return 6;
+            }
+        }
+        break;
+    case CYBER_RAIDER:
+    case ELEMENTAL_HERO_AIRMAN:
+        if (effect->targets[2] == 1) {
+            return 1;
+        }
+        break;
+    case 0x12fd:
+    case ROYAL_OPPRESSION:
+        event = effect->event;
+        switch (event) {
+        case 31:
+        case 32:
+        case 33:
+            return 0;
+        default:
+            return 1;
+        }
+    case THE_DRAGONS_BEAD:
+        return effect->targets[0] == 1;
+    case 0x162b:
+        /* The link before this one in the chain. */
+        return effect[-1].slot >= FIRST_BACK_ROW && effect[-1].slot <= FIELD_SLOT;
+    case 0x1a28:
+        if (effect->category != 1) {
+            return 0;
+        }
+        if (Ov002_CountSpellsAndTraps(1 - effect->player)) {
+            return 6;
+        }
+        break;
+    case 0x1a9f:
+        if (effect->category == 1) {
+            return 1;
+        }
+        break;
+    case 0x1afe:
+        /* The back row slot across the field from this card. */
+        if (DUEL.players[(1 - effect->player) & 1].slots[9 - effect->slot % 5].card.id) {
+            return 1;
+        }
+        break;
+    case 0x1b3d:
+        break;
+    }
+    return 0;
 }

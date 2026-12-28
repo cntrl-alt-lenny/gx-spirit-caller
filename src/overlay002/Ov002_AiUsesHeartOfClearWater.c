@@ -1,11 +1,11 @@
 #include "game/ov002_ai.h"
 
-extern int func_ov002_02280df4(Ov002Effect *effect, int player, int exclude, int allowFallback);
-extern int Ov002_GetSlotAttack(int, int);
+extern int Ov002_AiPickEquipTarget(Ov002Effect *effect, int player, int exclude, int allowFallback);
+extern int Ov002_GetSlotAttack(int a, int b);
 extern int Ov002_AiAcceptsFieldDuplicate(Ov002Effect *effect, Ov002Effect *previous);
 
 int Ov002_AiUsesHeartOfClearWater(Ov002Effect *effect, Ov002Effect *previous) {
-    int target = func_ov002_02280df4(effect, effect->player, -1, 0);
+    int target = Ov002_AiPickEquipTarget(effect, effect->player, -1, 0);
 
     if (target >= 0) {
         if (Ov002_GetSlotAttack(effect->player, target) < 1300) {

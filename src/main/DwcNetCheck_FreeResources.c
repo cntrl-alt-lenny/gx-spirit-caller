@@ -1,27 +1,30 @@
-typedef void (*Callback)(void *, void *, int);
-extern char *data_0219d9f0;
-extern void *data_0219d9fc;
-extern char data_020feb80[], data_020fea58[], data_020feb0c[], data_020feb90[];
-extern void DwcHttp_CleanupRequest(void *self);
-extern void DwcAuth_FreeResources(void);
+#include "game/dwc_http.h"
+
+extern char gDwcNetCheckFreeHttpTag[]; /* "FREE DWChttp" */
+extern char gDwcNetCheckFreeBody302Tag[]; /* "FREE DWCnetcheck->body_302" */
+extern char gDwcNetCheckFreeBodyWayportLabel[]; /* "FREE DWCnetcheck->body_wayport" */
+extern char gDwcNetCheckFreeWorkTag[]; /* "FREE DWCnetcheck" */
 
 void DwcNetCheck_FreeResources(void) {
-    Callback cb = *(Callback *)(data_0219d9f0 + 0x110c);
-    if (data_0219d9fc != 0) {
-        DwcHttp_CleanupRequest(data_0219d9fc);
-        cb(data_020feb80, data_0219d9fc, 0);
-        data_0219d9fc = 0;
+    DwcHttpFreeFunc freeFunc = gDwcNetCheckWork->config.free;
+
+    if (gDwcNetCheckHttp != 0) {
+        DwcHttp_CleanupRequest(gDwcNetCheckHttp);
+        freeFunc(gDwcNetCheckFreeHttpTag, gDwcNetCheckHttp, 0);
+        gDwcNetCheckHttp = 0;
     }
     DwcAuth_FreeResources();
-    if (data_0219d9f0 == 0) return;
-    if (*(void **)(data_0219d9f0 + 0x1114) != 0) {
-        cb(data_020fea58, *(void **)(data_0219d9f0 + 0x1114), 0);
-        *(void **)(data_0219d9f0 + 0x1114) = 0;
+    if (gDwcNetCheckWork == 0) {
+        return;
     }
-    if (*(void **)(data_0219d9f0 + 0x1118) != 0) {
-        cb(data_020feb0c, *(void **)(data_0219d9f0 + 0x1118), 0);
-        *(void **)(data_0219d9f0 + 0x1118) = 0;
+    if (gDwcNetCheckWork->body302 != 0) {
+        freeFunc(gDwcNetCheckFreeBody302Tag, gDwcNetCheckWork->body302, 0);
+        gDwcNetCheckWork->body302 = 0;
     }
-    cb(data_020feb90, data_0219d9f0, 0);
-    data_0219d9f0 = 0;
+    if (gDwcNetCheckWork->bodyWayport != 0) {
+        freeFunc(gDwcNetCheckFreeBodyWayportLabel, gDwcNetCheckWork->bodyWayport, 0);
+        gDwcNetCheckWork->bodyWayport = 0;
+    }
+    freeFunc(gDwcNetCheckFreeWorkTag, gDwcNetCheckWork, 0);
+    gDwcNetCheckWork = 0;
 }

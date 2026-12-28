@@ -8,13 +8,13 @@
 typedef struct {
     SceneStep callback;
 } SceneDispatch;
-extern SceneDispatch data_02102b80;
+extern SceneDispatch gSceneCallback;
 
 typedef struct {
-    long long seed, multiplier, increment;
+    unsigned long long seed, multiplier, increment;     /* the step wraps at 64 bits */
 } SceneRandom;
-extern SceneRandom data_02102b84;
-extern SceneStack data_02105824;       /* gSave.sceneStack */
+extern SceneRandom gRandom;
+extern SceneStack gSave_SceneStack;       /* gSave.sceneStack */
 
 extern int Scene_Run(void);
 extern SceneStep Scene_RequestByMode(int mode);

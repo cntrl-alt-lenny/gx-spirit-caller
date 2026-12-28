@@ -12,34 +12,33 @@ typedef struct {
     char pad[0x300];
     u32 flags;
 } Flags;
-extern Control data_ov002_022cdc68;
-extern State data_ov002_022cdc74;
-extern u32 data_ov002_022cdc6c;
-extern Flags data_ov002_022cd968;
-extern void Ov002_CopyDuelBytes(int destination, int source, int size);
+extern Control gOv002_LinkState;
+extern State gOv002_LinkHandlerStep;
+extern u32 gOv002_ReceivedCommand;
+extern Flags gOv002_LinkBuffer;
+extern void Ov002_CopyDuelBytes(void *destination, const void *source, int size);
 extern void Ov002_DispatchCommand(void);
 extern void Ov002_SendShortLinkMessage(int message, int first, int second, int third);
 
 /* Acknowledge message 7 only after its handler finishes. */
 int Ov002_RunReceivedCommand(void) {
-    switch (data_ov002_022cdc68.state.state) {
+    switch (gOv002_LinkState.state.state) {
     case 0:
-        Ov002_CopyDuelBytes(
-                (int)&COMMAND_QUEUE.current, (int)&data_ov002_022cdc6c, sizeof(Ov002Command));
+        Ov002_CopyDuelBytes(&COMMAND_QUEUE.current, &gOv002_ReceivedCommand, sizeof(Ov002Command));
         COMMAND_QUEUE.active = 1;
         COMMAND_QUEUE.step = 0;
-        data_ov002_022cdc74.state++;
+        gOv002_LinkHandlerStep.state++;
     /* fall through */
     case 1:
         Ov002_DispatchCommand();
         if (COMMAND_QUEUE.active != 0) {
             return 1;
         }
-        data_ov002_022cdc74.state++;
+        gOv002_LinkHandlerStep.state++;
     /* fall through */
     case 2:
         Ov002_SendShortLinkMessage(8, 0, 0, 0);
-        data_ov002_022cd968.flags &= ~4;
+        gOv002_LinkBuffer.flags &= ~4;
         return 1;
     }
     return 1;

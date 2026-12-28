@@ -1,4 +1,4 @@
-extern char data_020b5b80[];
+extern char gDuelistParams[];
 extern char *GetSystemWork(void);
 extern int Duelist_GetDuelCount(int duelist);
 extern int Spirit_GetEffect(int id);
@@ -9,7 +9,7 @@ int Duelist_GetCardGiftChance(int duelist) {
     char *entry;
 
     GetSystemWork();
-    entry = data_020b5b80 + duelist * 7;
+    entry = gDuelistParams + duelist * 7;
     value = (signed char)entry[5];
     if (value + (Duelist_GetDuelCount(duelist) >> 1) > 30) {
         value = 30;

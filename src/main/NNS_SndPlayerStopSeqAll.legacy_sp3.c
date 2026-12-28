@@ -1,14 +1,18 @@
-extern unsigned char data_021a4874[];
-extern void NNSi_SndPlayerStopSeq(void *player, int frames);
+#include "game/library_objects.h"
 
-void NNS_SndPlayerStopSeqAll(int param) {
+#define SEQ_PLAYER_COUNT 16
+
+extern SndSeqPlayer gSndSeqPlayers[];
+extern void NNSi_SndPlayerStopSeq(SndSeqPlayer *player, int frames);
+
+void NNS_SndPlayerStopSeqAll(int frames) {
     int i;
-    char *entry = (char *)data_021a4874;
+    SndSeqPlayer *player = gSndSeqPlayers;
 
-    for (i = 0; i < 0x10; i++) {
-        if (*(unsigned char *)(entry + 0x2c) != 0) {
-            NNSi_SndPlayerStopSeq(entry, param);
+    for (i = 0; i < SEQ_PLAYER_COUNT; i++) {
+        if (player->status != SND_SEQPLAYER_STOPPED) {
+            NNSi_SndPlayerStopSeq(player, frames);
         }
-        entry += 0x44;
+        player++;
     }
 }

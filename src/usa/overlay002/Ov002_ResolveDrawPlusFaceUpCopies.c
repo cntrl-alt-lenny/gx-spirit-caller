@@ -12,22 +12,22 @@ struct F222ffc0_State {
     int count;
 };
 
-extern struct F222ffc0_State data_ov002_022ce1a8;
+extern struct F222ffc0_State gOv002_Chain;
 
 extern int Ov002_DrawCards(int player, int count);
-extern int Ov002_CountFaceUpSlotMatches(int self, int arg2);
+extern int Ov002_CountFaceUpSlotMatches(int player, int cardId);
 
 int Ov002_ResolveDrawPlusFaceUpCopies(struct F222ffc0_Self *self) {
-    switch (data_ov002_022ce1a8.state) {
+    switch (gOv002_Chain.state) {
     case 0x80:
         Ov002_DrawCards(self->f2.bit0, 1);
-        data_ov002_022ce1a8.count = Ov002_CountFaceUpSlotMatches(self->f2.bit0, 0x181e);
+        gOv002_Chain.count = Ov002_CountFaceUpSlotMatches(self->f2.bit0, 0x181e);
         return 0x7f;
     case 0x7f:
-        if (data_ov002_022ce1a8.count == 0)
+        if (gOv002_Chain.count == 0)
             return 0;
         Ov002_DrawCards(self->f2.bit0, 1);
-        data_ov002_022ce1a8.count--;
+        gOv002_Chain.count--;
         return 0x7f;
     default:
         return 0;

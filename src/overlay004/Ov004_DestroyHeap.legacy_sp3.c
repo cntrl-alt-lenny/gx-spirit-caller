@@ -1,9 +1,9 @@
 #include "ov004_wifi.h"
 
 /* Finalises the settings heap. */
-extern void func_0207d4d0(void *heap);
+extern void Heap_Finalise(void *heap);
 
 void Ov004_DestroyHeap(void) {
-    func_0207d4d0(gOv004_Heap);
+    Heap_Finalise(gOv004_Heap);
     gOv004_Heap = 0;
 }

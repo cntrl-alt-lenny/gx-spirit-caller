@@ -16,7 +16,7 @@ int Ov004_StartWarpWcmScan(const u8 *bssid, const u8 *name, int nameLength, u32 
         }
     } else {
         MI_CpuFill8(gOv004_WarpScanBssidBuffer, 0xff, 6);
-        gOv004_WarpScanBssid = data_020bee7c;
+        gOv004_WarpScanBssid = gWcmAnyBssid;
     }
     gOv004_WarpScanName = gOv004_WarpScanNameBuffer;
     if (name != 0 && nameLength > 0 && nameLength < 0x20) {
@@ -28,7 +28,7 @@ int Ov004_StartWarpWcmScan(const u8 *bssid, const u8 *name, int nameLength, u32 
         }
     } else {
         MI_CpuFill8(gOv004_WarpScanNameBuffer, 0xff, 0x20);
-        gOv004_WarpScanName = data_020bee84;
+        gOv004_WarpScanName = gWcmAnyNetworkName;
     }
     if (gOv004_WarpDriverState == 3) {
         if (WCM_SearchAsync(gOv004_WarpScanBssidBuffer, gOv004_WarpScanName,

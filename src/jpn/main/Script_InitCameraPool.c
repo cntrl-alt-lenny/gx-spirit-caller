@@ -27,19 +27,20 @@ typedef struct {
     int context;
 } Manager;
 
-extern Manager data_02104e3c;
+extern Manager gMemoryState;
 extern void *Task_PostLocked(int size, int alignment, int group);
-extern void *Object3d_InitView(int mode, int index);
+struct Object3dView;
+extern struct Object3dView *Object3d_InitView(int mode, int index);
 extern void NNS_G3dInit(void);
-extern void func_0208e3e8(int arg);
+extern void G3X_SetOneDotDepth(int arg);
 extern void G3X_SetFog(int a, int b, int c, short d);
 extern void G3X_Init(void);
 extern int Script_ResetCamera(Entry *o);
 extern void Task_InvokeLocked(void *block);
-Pool data_0219a7fc = { 0 };
+Pool gScriptCameraPool = { 0 };
 
 int Script_InitCameraPool(int count) {
-    Pool *pool = &data_0219a7fc;
+    Pool *pool = &gScriptCameraPool;
     Object object;
     u32 flags;
 
@@ -55,7 +56,7 @@ int Script_InitCameraPool(int count) {
     Object3d_InitView(1, 1);
     *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & 0xffcfffef) | 0x200010;
     NNS_G3dInit();
-    NNS_FndInitAllocatorForExpHeap(&object, data_02104e3c.context, 4);
+    NNS_FndInitAllocatorForExpHeap(&object, gMemoryState.context, 4);
     NNS_GfdInitFrmTexVramManager(2, 1);
     NNS_GfdInitFrmPlttVramManager(0x8000, 1);
     G3X_Init();
@@ -74,13 +75,13 @@ int Script_InitCameraPool(int count) {
     *(volatile u16 *)0x04000060 &= 0xcfdf;
     G3X_SetFog(0, 0, 0, 0);
     G3X_SetClearColor(0, 0x1f, 0x7fff, 0x3f, 0);
-    func_0208e3e8(0);
+    G3X_SetOneDotDepth(0);
     *(volatile u32 *)0x04000580 = 0xbfff0000;
     return 1;
 }
 
 int Script_FreeCameraPool(void) {
-    Pool *pool = &data_0219a7fc;
+    Pool *pool = &gScriptCameraPool;
     u32 mode;
 
     if (pool->entries != 0) {
@@ -94,7 +95,7 @@ int Script_FreeCameraPool(void) {
 }
 
 Entry *Script_CreateCamera(const void *value) {
-    Pool *pool = &data_0219a7fc;
+    Pool *pool = &gScriptCameraPool;
     Entry *slot;
     int i;
 

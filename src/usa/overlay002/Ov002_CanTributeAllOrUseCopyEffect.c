@@ -16,9 +16,9 @@ struct Self0220 {
 };
 
 extern int Ov002_CanSpecialSummon(int a);
-extern int Ov002_CountInHand(int a, int b);
+extern int Ov002_CountInHand(int player, int cardId);
 extern int Ov002_CountTributableMonstersExcept(int self, int excludeKey);
-extern int Ov002_CountMonsters(int a);
+extern int Ov002_CountMonsters(int player);
 extern int Ov002_GetCopyEffectValue(int copy, int effectId);
 
 int Ov002_CanTributeAllOrUseCopyEffect(struct Self0220 *self) {

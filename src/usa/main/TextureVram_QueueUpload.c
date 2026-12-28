@@ -27,16 +27,16 @@ typedef struct {
     unsigned short index, count;
 } Globals;
 
-extern Globals data_0218cae8;
+extern Globals gTextureVram;
 
 int TextureVram_QueueUpload(void *item, Arg *arg, int kind, int flag) {
-    Entry *entry = &data_0218cae8.entries[data_0218cae8.index];
+    Entry *entry = &gTextureVram.entries[gTextureVram.index];
     Query *q = 0;
-    Globals *g = &data_0218cae8;
+    Globals *g = &gTextureVram;
     u32 size;
 
     Fill32(0, entry, 0x18);
-    if (data_0218cae8.count >= 256) {
+    if (gTextureVram.count >= 256) {
         return 0;
     }
     entry->item = item;

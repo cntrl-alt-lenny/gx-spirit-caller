@@ -31,19 +31,20 @@ typedef struct Entry {
     char pad76[2];
 } Entry;
 
-extern void func_02035ff4(unsigned char *obj);
-extern void func_02036060(void);
-extern void func_02036c68(void);
-extern void func_02036c6c(Entry *p, int clear);
-extern int func_0203724c(void);
-extern int func_020386f4(anim_linear_t *obj, int target, unsigned short frames);
-extern void func_0203c58c(void **p, int unused1);
-extern void func_02087444(Obj *o);
+struct SoundEntry;                          /* game/sound_state.h: the same entry */
+extern void Sound_ReleaseEntryData(struct SoundEntry *entry);
+extern void Sound_FlushCommandsAndWait(void);
+extern void Sound_DoNothing(void);
+extern void Sound_UpdateEntryOrder(struct SoundEntry *entry, int clear);
+extern int Sound_UpdateCurrentMusicSlot(void);
+extern int Sound_StartLinearRamp(anim_linear_t *obj, int target, unsigned short frames);
+extern void Sound_StopEntryStream(void **p, unsigned short fadeFrames);
+extern void Snd_WaitForChannelStop(Obj *o);
 extern void NNS_SndWaveOutStop(struct Func0208758cSelf *self);
 extern void NNS_SndWaveOutFreeChannel(unsigned int *p);
 /* Both wrappers forward r1 to their callees (SND_SetPlayerChannelPriority and
  * NNSi_SndPlayerStopSeq). */
-extern void func_02087e2c(unsigned char **pp, int value);
+extern void Snd_SetChannelPriority(unsigned char **pp, int value);
 extern void NNS_SndHandleReleaseSeq(int **pp);
 extern void NNS_SndPlayerStopSeq(void **handle, int frames);
 
@@ -59,32 +60,32 @@ void Sound_StopEntry(Entry *p, unsigned short frames) {
         case 1:
             NNS_SndPlayerStopSeq(&p->obj, 0);
             NNS_SndHandleReleaseSeq((int **)&p->obj);
-            func_02036060();
-            func_02035ff4((unsigned char *)p);
+            Sound_FlushCommandsAndWait();
+            Sound_ReleaseEntryData((struct SoundEntry *)p);
             break;
         case 3:
             NNS_SndPlayerStopSeq(&p->obj, 0);
             NNS_SndHandleReleaseSeq((int **)&p->obj);
-            func_02036060();
-            func_02035ff4((unsigned char *)p);
+            Sound_FlushCommandsAndWait();
+            Sound_ReleaseEntryData((struct SoundEntry *)p);
             break;
         case 2:
             NNS_SndPlayerStopSeq(&p->obj, 0);
             NNS_SndHandleReleaseSeq((int **)&p->obj);
-            func_02036060();
-            func_02035ff4((unsigned char *)p);
+            Sound_FlushCommandsAndWait();
+            Sound_ReleaseEntryData((struct SoundEntry *)p);
             break;
         case 4:
-            func_0203c58c(&p->obj, 0);
-            func_02035ff4((unsigned char *)p);
+            Sound_StopEntryStream(&p->obj, 0);
+            Sound_ReleaseEntryData((struct SoundEntry *)p);
             break;
         case 5:
             NNS_SndWaveOutStop(p->obj);
             NNS_SndWaveOutFreeChannel(p->obj);
-            func_02087444(p->obj);
+            Snd_WaitForChannelStop(p->obj);
             break;
         }
-        func_02036c6c(p, 1);
+        Sound_UpdateEntryOrder((struct SoundEntry *)p, 1);
         p->slot = -1;
         p->handle = 0;
         p->index = p->same = -1;
@@ -93,8 +94,8 @@ void Sound_StopEntry(Entry *p, unsigned short frames) {
         p->id = 0;
         p->flags = 0;
         p->extra = p->linked = 0;
-        func_0203724c();
-        func_02036c68();
+        Sound_UpdateCurrentMusicSlot();
+        Sound_DoNothing();
     } else {
         p->flags |= 0x400;
         switch (kind) {
@@ -102,13 +103,13 @@ void Sound_StopEntry(Entry *p, unsigned short frames) {
         case 2:
         case 3:
             NNS_SndPlayerStopSeq(&p->obj, frames);
-            func_02087e2c((unsigned char **)&p->obj, 0);
+            Snd_SetChannelPriority((unsigned char **)&p->obj, 0);
             break;
         case 4:
-            func_0203c58c(&p->obj, frames);
+            Sound_StopEntryStream(&p->obj, frames);
             break;
         case 5:
-            func_020386f4(&p->fade, 0, frames);
+            Sound_StartLinearRamp(&p->fade, 0, frames);
             break;
         }
     }

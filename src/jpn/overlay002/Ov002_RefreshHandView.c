@@ -1,7 +1,7 @@
 #include "../game/ov002_board.h"
 #include "../game/ov002_field.h"
 
-extern int func_ov002_021c97ac(int player, int area, int index);
+extern int Ov002_IsCardVisible(int player, int area, int index);
 extern void Ov002_InitBoardCard(Ov002BoardCard *card, int cardId, Ov002BoardLocation *location);
 
 void Ov002_RefreshHandView(Ov002HandView *hand, int index, int clearRevealed) {
@@ -33,7 +33,7 @@ void Ov002_RefreshHandView(Ov002HandView *hand, int index, int clearRevealed) {
         } else {
             cardId = DUEL.players[hand->player & 1].hand[index + i].id;
             handIndex = index + i;
-            faceUp = func_ov002_021c97ac(hand->player, HAND, handIndex) ||
+            faceUp = Ov002_IsCardVisible(hand->player, HAND, handIndex) ||
                     ((hand->revealed[(unsigned int)handIndex >> 5] >> (handIndex & 31)) & 1);
             location.player = (unsigned short)hand->player;
             location.area = HAND;

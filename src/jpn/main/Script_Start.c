@@ -1,7 +1,7 @@
 #include "../game/script_state.h"
 
 int Script_Start(Script *script) {
-    ScriptPlayer *player = &data_02194260;
+    ScriptPlayer *player = &gScriptPlayer;
 
     if (script->commands == 0) {
         return 0;

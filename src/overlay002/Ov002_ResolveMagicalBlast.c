@@ -7,9 +7,10 @@
 #include "ov002_core.h"
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
-extern int Ov002_ResolveRecoverSelfFromGrave(void *effect, int arg1);
+struct Ov002Effect;
+extern int Ov002_ResolveRecoverSelfFromGrave(void *effect, void *arg1);
 
-int Ov002_ResolveMagicalBlast(struct Ov002Self *self, int arg1) {
+int Ov002_ResolveMagicalBlast(struct Ov002Self *self, struct Ov002Effect *arg1) {
     if (CE288->f_5a8 == 0x80) {
         if (Ov002_SlotHasEffect(self->b0, PLAYER_EFFECTS, 0x14c4) != 0) {
             return 0;

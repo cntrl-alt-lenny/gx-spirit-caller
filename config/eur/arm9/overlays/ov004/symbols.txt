@@ -11,7 +11,7 @@ Ov004_DrawAnimation kind:function(arm,size=0x70) addr:0x021ca128
 Ov004_DrawUpperScreen kind:function(arm,size=0x360) addr:0x021ca198
 Ov004_OpenUpperScreen kind:function(arm,size=0x64c) addr:0x021ca4f8
 func_ov004_021cab44 kind:function(arm,size=0x398) addr:0x021cab44
-func_ov004_021caedc kind:function(arm,size=0x184) addr:0x021caedc
+Ov004_ChooseFirstScreen kind:function(arm,size=0x184) addr:0x021caedc
 func_ov004_021cb060 kind:function(arm,size=0x218) addr:0x021cb060
 Ov004_CloseUpperScreen kind:function(arm,size=0x18) addr:0x021cb278
 func_ov004_021cb290 kind:function(arm,size=0x288) addr:0x021cb290
@@ -47,7 +47,7 @@ Ov004_LoadPanelText kind:function(arm,size=0x100) addr:0x021cdd38
 Ov004_DrawPanelText kind:function(arm,size=0x98) addr:0x021cde38
 Ov004_OpenPanel kind:function(arm,size=0x2ec) addr:0x021cded0
 Ov004_ClosePanel kind:function(arm,size=0x30) addr:0x021ce1bc
-func_ov004_021ce1ec kind:function(arm,size=0x178) addr:0x021ce1ec
+Ov004_DrawPlayerPanels kind:function(arm,size=0x178) addr:0x021ce1ec
 Ov004_StoreOpponent kind:function(arm,size=0x144) addr:0x021ce364
 Ov004_OpenMenu kind:function(arm,size=0x510) addr:0x021ce4a8
 Ov004_IsRecipeOffered kind:function(arm,size=0x2c) addr:0x021ce9b8
@@ -242,8 +242,8 @@ Ov004_AossMemcpy kind:function(thumb,size=0x10) addr:0x021dbe68
 Ov004_AossMemcmp kind:function(thumb,size=0x26) addr:0x021dbe78
 Ov004_StopAossSockets kind:function(thumb,size=0x2c) addr:0x021dbea0
 Ov004_StartAossSockets kind:function(thumb,size=0x64) addr:0x021dbecc
-func_ov004_021dbf30 kind:function(thumb,size=0x18) addr:0x021dbf30
-func_ov004_021dbf48 kind:function(thumb,size=0x24) addr:0x021dbf48
+Ov004_AossSocketFree kind:function(thumb,size=0x18) addr:0x021dbf30
+Ov004_AllocAossSocketMemory kind:function(thumb,size=0x24) addr:0x021dbf48
 Ov004_SwapAossHalves kind:function(thumb,size=0x3a) addr:0x021dbf6c
 Ov004_AddAossPad kind:function(thumb,size=0x2a) addr:0x021dbfa8
 Ov004_MakeAossPad kind:function(thumb,size=0x4a) addr:0x021dbfd4
@@ -1551,7 +1551,7 @@ gOv004_CellFileEnding kind:data(any) addr:0x02209aa0
 gOv004_PaletteFileEnding kind:data(any) addr:0x02209aa8
 gOv004_CharacterFileEnding kind:data(any) addr:0x02209ab0
 gOv004_AnimationFileEnding kind:data(any) addr:0x02209ab8
-data_ov004_02209ac0 kind:data(any) addr:0x02209ac0
+gOv004_WirelessSceneSteps kind:data(any) addr:0x02209ac0
 gOv004_SpritePathFormat kind:data(any) addr:0x02209ad4
 gOv004_PathCommUe kind:data(any) addr:0x02209adc
 gOv004_PathWFIcons kind:data(any) addr:0x02209aec
@@ -1638,7 +1638,7 @@ gOv004_AossBlockTypes kind:data(any) addr:0x0220a290
 gOv004_AossSocket kind:data(any) addr:0x0220a294
 gOv004_AossScanAttempts kind:data(any) addr:0x0220a298
 gOv004_AossStep kind:data(any) addr:0x0220a29c
-data_ov004_0220a2a0 kind:data(any) addr:0x0220a2a0
+gOv004_AossSocketConfig kind:data(any) addr:0x0220a2a0
 gOv004_AossMaker kind:data(any) addr:0x0220a2f8
 gOv004_AossNetworkName kind:data(any) addr:0x0220a300
 gOv004_AossRates kind:data(any) addr:0x0220a30c
@@ -1951,8 +1951,8 @@ data_ov004_022927b0 kind:bss addr:0x022927b0
 data_ov004_02292830 kind:bss addr:0x02292830
 gOv004_WarpReceived kind:bss addr:0x02292870
 data_ov004_02292970 kind:bss addr:0x02292970
-data_ov004_022929d4 kind:bss addr:0x022929d4
-data_ov004_02292a6c kind:bss addr:0x02292a6c
+gOv004_WarpReceived_FirstWepKeyBytes kind:bss addr:0x022929d4
+gOv004_WarpReceived_WpaKey kind:bss addr:0x02292a6c
 gOv004_WarpMessage kind:bss addr:0x02292ac4
 gOv004_WarpMessageItems kind:bss addr:0x02292acc
 gOv004_WarpPacket kind:bss addr:0x022932c4

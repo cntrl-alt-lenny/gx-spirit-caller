@@ -1,7 +1,9 @@
-extern void Ov002_DrawOpponentWaitIcon(int self);
-extern void Ov002_DrawDuelTimers(int board);
+#include "game/ov002_markers.h"
 
-void Ov002_DrawBoardTimersAndWaitIcon(int board) {
+extern void Ov002_DrawOpponentWaitIcon(Ov002BoardMarkers *self);
+extern void Ov002_DrawDuelTimers(void *board);
+
+void Ov002_DrawBoardTimersAndWaitIcon(Ov002BoardMarkers *board) {
     Ov002_DrawOpponentWaitIcon(board);
     Ov002_DrawDuelTimers(board);
 }

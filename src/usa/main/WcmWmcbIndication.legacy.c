@@ -1,41 +1,35 @@
 #include <nitro/wcm.h>
+#include "game/library_objects.h"
+#include "../game/wireless_library.h"
 
-typedef struct {
-    char _pad_0[0x2];
-    unsigned short field_2;
-    unsigned short field_4;
-    unsigned short field_6;
-} func_0207ae74_t;
+extern WcmWork *gWcmWork;
 
-extern void *gWcmWork;
-
-void WcmWmcbIndication(func_0207ae74_t *self) {
-    if (self->field_2 != 8) {
+/* The callback for WM_EVENT_INDICATION. Only one counts, a FIFO error with the number 37 (its
+ * meaning is not known): a connection is reset, and one that is starting or ending is marked as
+ * failed. */
+void WcmWmcbIndication(WmEvent *event) {
+    if (event->packet.error != WM_ERRCODE_FIFO_ERROR) {
         return;
     }
-    if (self->field_4 != 22) {
+    if (event->packet.state != WM_STATECODE_FIFO_ERROR) {
         return;
     }
-    if (self->field_6 != 37) {
+    if (event->packet.unk06 != 37) {
         return;
     }
-    {
-        int val = *(int *)((char *)gWcmWork + 0x2000 + 0x260);
-
-        switch (val) {
-        case 8:
-            WcmSetPhase(0xc);
-            break;
-        case 9:
-        case 12:
-            WcmWmReset();
-            break;
-        case 10:
-            WcmSetPhase(0xc);
-            break;
-        case 11:
-        default:
-            break;
-        }
+    switch (gWcmWork->phase) {
+    case WCM_PHASE_CONNECTING:
+        WcmSetPhase(WCM_PHASE_ERROR);
+        break;
+    case WCM_PHASE_CONNECTED:
+    case WCM_PHASE_ERROR:
+        WcmWmReset();
+        break;
+    case WCM_PHASE_DISCONNECTING:
+        WcmSetPhase(WCM_PHASE_ERROR);
+        break;
+    case WCM_PHASE_FATAL:
+    default:
+        break;
     }
 }

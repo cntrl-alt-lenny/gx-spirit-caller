@@ -3,7 +3,7 @@
 #define NAME_REFUSED 2
 
 void Ov004_GoOnAfterLogin(WifiTask *task) {
-    int isNameAccepted = func_0203268c()->nameState != NAME_REFUSED;
+    int isNameAccepted = Wifi_GetSession()->nameState != NAME_REFUSED;
 
     SetState(task, isNameAccepted ? WIFI_UPDATE_FRIENDS : WIFI_NAME_REFUSED);
 }

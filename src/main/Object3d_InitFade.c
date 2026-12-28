@@ -1,7 +1,7 @@
 #include <nitro/mi.h>
 
-extern char data_02186a58[];
+extern char gObject3dFade[];
 
 void Object3d_InitFade(void) {
-    Fill32(0, data_02186a58, 0x10);
+    Fill32(0, gObject3dFade, 0x10);
 }

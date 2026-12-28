@@ -1,16 +1,16 @@
 #include "game/ov002_command.h"
 #include "game/card_ids.h"
 
-extern Ov002CardWord data_ov002_022cf168;
-extern int data_ov002_022cd73c[];
+extern Ov002CardWord gOv002_MovingCard;
+extern int gOv002_DuelInfo[];
 
 extern int Ov002_IsScreenCommandBusy(int screen);
-extern u32 Ov002_FindCard(int copy);
+extern u32 Ov002_FindCard(u32 copy);
 extern void *Ov002_GetCardWord(int player, int area, int index);
-extern void Ov002_CopyCardWord(int *dst, const int *src);
+extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
 extern void Ov002_AddToDuelRecord(int id, int amount);
 extern int Ov002_GetBattlePositionAt(int player, int area, int index);
-extern int func_ov002_021c988c(int player, int area, int index);
+extern int Ov002_IsCardVisible(int player, int area, int index);
 extern void Ov002_RemoveCardAt(int player, int kind, int extra);
 extern void Ov002_PlaceCardAt(int, int kind, int, Ov002CardWord *);
 extern void Ov002_WriteSlotFlag(int player, int slot, int bit, int enabled);
@@ -51,15 +51,15 @@ void Ov002_CommandMoveCopyAndSetSummonFlags(void) {
         *word &= ~0x20000;
         *word &= ~0x100000;
         *word &= ~0x200000;
-        Ov002_CopyCardWord((int *)&data_ov002_022cf168, word);
-        if (player == data_ov002_022cd73c[1] && (unsigned char)sourceArea == GRAVE) {
+        Ov002_CopyCardWord(&gOv002_MovingCard, (Ov002CardWord *)word);
+        if (player == gOv002_DuelInfo[1] && (unsigned char)sourceArea == GRAVE) {
             Ov002_AddToDuelRecord(0x1b, 1);
         }
         src.player = (unsigned char)location;
         src.area = (unsigned char)sourceArea;
         src.index = (u16)sourceIndex;
         src.battlePosition = (u16)Ov002_GetBattlePositionAt(src.player, src.area, src.index);
-        src.faceUp = (u16)func_ov002_021c988c(src.player, src.area, src.index);
+        src.faceUp = (u16)Ov002_IsCardVisible(src.player, src.area, src.index);
         dst.player = (u16)player;
         dst.area = (u16)slot;
         dst.index = 0;
@@ -71,7 +71,7 @@ void Ov002_CommandMoveCopyAndSetSummonFlags(void) {
         Ov002_RemoveCardAt(src.player, src.area, src.index);
         Ov002_PlaceCardAt(dst.player, dst.area,
                 (u16)((unsigned char)faceUp | ((unsigned char)battlePosition << 8)),
-                &data_ov002_022cf168);
+                &gOv002_MovingCard);
         Ov002_WriteSlotFlag(player, slot, 2, 1);
         Ov002_StartScreenCommand(
                 0x18, (u16)COPY(COMMAND_QUEUE.card) | 0x20000, *(u16 *)&src, *(u16 *)&dst);

@@ -1,7 +1,8 @@
 #include "game/ov006_tables.h"
 
 /* CardStore.amounts[list]; as a member the sum of the address has another order. */
-#define AMOUNT(list) (*(u16 *)((u32)&gOv006_CardStore + (u32)(list) * 2 + 0x816a))
+#define AMOUNT(list) \
+    (*(u16 *)((u32)&gOv006_CardStore + (u32)(list) * 2 + (u32)((CardStore *)0)->amounts))
 
 /* How many copies are in each list, in large digits. When filters hide some of them, the number on
  * the page and a slash come before the number of all, and that has small digits from 100 on. */

@@ -1,35 +1,51 @@
-#include "game/ov002_areas.h"
-#include "../game/ov002_duel.h"
+#include "../game/ov002_effect_steps.h"
 
-extern int func_020307b4(int a);
+extern int Card_CanSpecialSummonByEffect(int id);
 extern int Card_IsSpecialSummonOnly(int card);
 extern int Card_IsToon(int id);
-extern int Ov002_HasFaceUpToonWorld(int arg);
+extern int Ov002_HasFaceUpToonWorld(int player);
 extern int Ov002_CountFaceUpCardsOf(int player, int id);
-extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int func_ov002_021ca360(int arg0, int arg1);
-extern int func_ov002_021ca310(int arg0, int arg1);
-int func_ov002_021c3528(int a, int b, int c) {
-    Ov002CardWord *p = data_ov002_022cf08c.players[b & 1].removed;
-    u32 id = p[c].id;
-    if (func_020307b4(id) == 0) return 0;
+extern int Ov002_CanSpecialSummonCard(int player, int cardId);
+extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
+
+/* Whether the player can Special Summon a removed card of either side. A monster that only comes
+ * by Special Summon must be marked, and some of these have a condition of their own. */
+int Ov002_CanSpecialSummonFromRemoved(int player, int cardPlayer, int index) {
+    Ov002CardWord *removed = DUEL.players[cardPlayer & 1].removed;
+    u32 id = removed[index].id;
+
+    if (Card_CanSpecialSummonByEffect(id) == 0) {
+        return 0;
+    }
     if (Card_IsSpecialSummonOnly(id) != 0) {
-        if (p[c].marked == 0) return 0;
+        if (removed[index].marked == 0) {
+            return 0;
+        }
         if (Card_IsToon(id) != 0) {
-            if (Ov002_HasFaceUpToonWorld(a) == 0) return 0;
+            if (Ov002_HasFaceUpToonWorld(player) == 0) {
+                return 0;
+            }
         }
         switch (id) {
-        case 0x14fc:
-            if (Ov002_CountFaceUpCardsOf(a, 0x1414) == 0) return 0;
+        case GRADIUS_OPTION:
+            if (Ov002_CountFaceUpCardsOf(player, GRADIUS) == 0) {
+                return 0;
+            }
             break;
-        case 0x1578:
-            if ((data_ov002_022cf08c.players[a & 1].slots[PLAYER_EFFECTS].flags >> 17) & 1) return
-                    0;
-            if (Ov002_SlotHasEffect(a, PLAYER_EFFECTS, 0x12f3) != 0) return 0;
+        case LAVA_GOLEM:
+            if ((DUEL.players[player & 1].slots[PLAYER_EFFECTS].flags >> PLAYER_SUMMON_USED_BIT) &
+                    1) {
+                return 0;
+            }
+            if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, ULTIMATE_OFFERING) != 0) {
+                return 0;
+            }
             break;
         }
     } else {
-        if (func_ov002_021ca360(a, id) == 0) return 0;
+        if (Ov002_CanSpecialSummonCard(player, id) == 0) {
+            return 0;
+        }
     }
-    return func_ov002_021ca310(a, id) != 0;
+    return Ov002_IsSummonTypeAndAttributeAllowed(player, id) != 0;
 }

@@ -1,9 +1,5 @@
-typedef struct {
-    char _pad[0x8];
-    int  f_8;
-    int  f_c;
-} state_8_c_t;
+#include "game/library_objects.h"
 
-int NNSi_SndFaderIsFinished(state_8_c_t *p) {
-    return p->f_8 >= p->f_c;
+int NNSi_SndFaderIsFinished(SndFader *fader) {
+    return fader->frame >= fader->frameCount;
 }

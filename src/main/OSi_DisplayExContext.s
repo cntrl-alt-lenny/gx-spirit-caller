@@ -3,9 +3,9 @@
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .extern data_021a6630
-        .extern data_021a6634
-        .extern data_021a663c
+        .extern gOsiExceptionUserHandler
+        .extern gOsiExceptionUserHandlerArg
+        .extern gOsiExceptionContext
         .extern OS_EnableProtectionUnit
         .extern OS_DisableProtectionUnit
         .global OSi_DisplayExContext
@@ -34,7 +34,7 @@ OSi_DisplayExContext:
     add sp, sp, #0x4
     ldmfd sp!, {lr}
     bx lr
-_LIT0: .word data_021a6630
+_LIT0: .word gOsiExceptionUserHandler
 _LIT1: .word 0x0000009f
-_LIT2: .word data_021a6634
-_LIT3: .word data_021a663c
+_LIT2: .word gOsiExceptionUserHandlerArg
+_LIT3: .word gOsiExceptionContext

@@ -1,12 +1,14 @@
 #include "game/sprite_list.h"
 
 extern const short gSinCosTable[];
-extern int func_0208bf8c(int scale);       /* converts a scale for the matrix */
+extern int Fx_GetReciprocal(unsigned int value);
 
+/* The matrix for a sprite that is scaled and turned: it leads from the screen back to the picture, so
+ * it holds the reciprocals of the scales. */
 void SpriteList_MakeMatrix(int scaleX, int scaleY, int angle, int *matrix) {
     int index = angle >> 4;
-    int x = func_0208bf8c(scaleX);
-    int y = func_0208bf8c(scaleY);
+    int x = Fx_GetReciprocal(scaleX);
+    int y = Fx_GetReciprocal(scaleY);
     int pair = index * 2;
     int sine = gSinCosTable[pair];
     int cosine = gSinCosTable[pair + 1];

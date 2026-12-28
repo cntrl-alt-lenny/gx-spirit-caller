@@ -1,8 +1,8 @@
 #include "../game/ov002_effect_steps.h"
 
 extern unsigned int Card_GetAttribute(int id);
-extern int Ov002_CardHasAttribute(int, int);
-extern int func_ov002_021ca360(int player, int id);
+extern int Ov002_CardHasAttribute(int a, int b);
+extern int Ov002_CanSpecialSummonCard(int player, int cardId);
 
 void Ov002_ListCardsForSameAttributeHandSummon(int targetPlayer, int effectId, int filter) {
     int player = targetPlayer & 1;
@@ -14,7 +14,7 @@ void Ov002_ListCardsForSameAttributeHandSummon(int targetPlayer, int effectId, i
     if (Ov002_CardHasAttribute(cardId, normalized) == 0) {
         return;
     }
-    if (func_ov002_021ca360(targetPlayer, cardId) == 0) {
+    if (Ov002_CanSpecialSummonCard(targetPlayer, cardId) == 0) {
         return;
     }
     Ov002_AddToCardList(targetPlayer, HAND, filter);

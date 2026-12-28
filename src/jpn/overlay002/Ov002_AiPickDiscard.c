@@ -6,9 +6,9 @@ extern int Card_GetDeckLimit(int id);
 extern int Card_IsSpecialSummonOnly(int card);
 extern unsigned int Ov002_Random(unsigned int upperBound);
 extern int Ov002_CountInGrave(int side, unsigned int id);
-extern int Ov002_FindInHandById(int player, int arg1);
-extern int func_ov002_0227c588(int player, int priority, int id);
-extern int func_ov002_0227da20(int id, int mode, int includeOptional);
+extern int Ov002_FindInHandById(int player, int cardId);
+extern int Ov002_AiShouldKeepCard(int player, int priority, int id);
+extern int Ov002_AiPrefersDiscard(int id, int mode, int includeOptional);
 extern int Ov002_AiHasUsableBackRowCopy(int player, int targetId);
 
 int Ov002_AiPickDiscard(int player, Ov002AiFilter filter, int flag, int excludeFallback) {
@@ -47,12 +47,12 @@ int Ov002_AiPickDiscard(int player, Ov002AiFilter filter, int flag, int excludeF
             case 0x1b2a:
                 return index;
             default:
-                if (func_ov002_0227da20(id, flag, 1)) {
+                if (Ov002_AiPrefersDiscard(id, flag, 1)) {
                     return index;
                 }
                 break;
             }
-            if (func_ov002_0227c588(player, 1, (u16)id) == 0 && Card_GetDeckLimit(id) == 3) {
+            if (Ov002_AiShouldKeepCard(player, 1, (u16)id) == 0 && Card_GetDeckLimit(id) == 3) {
                 if (unlimited < 0 || Ov002_Random(2)) {
                     unlimited = index;
                 }

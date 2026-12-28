@@ -8,8 +8,8 @@ extern struct {
     char pad0[0xa0];
     u16 values[8];
     u16 reply[8];
-} data_ov002_022d0e6c;
-#define REQUEST data_ov002_022d0e6c
+} gOv002_DuelRequestAndReply;
+#define REQUEST gOv002_DuelRequestAndReply
 
 enum {
     ECTOPLASMER = 0x12dc,
@@ -21,27 +21,29 @@ enum {
 
 extern void Ov002_ShowPrompt(int player, int text);
 extern int Ov002_GetCardCopyAt(int player, int area, int index);
-extern void func_ov002_022592ec(int filter);
+extern void func_ov002_022592ec(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_StartScreenCommand(int command, int args, int, int);
-extern void Ov002_AiPickTarget(int player, int policy, int filter);
+extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
 extern int Ov002_FilterEctoplasmerTribute(int player, int area, int index);
-extern int Ov002_FilterControlExchangeMonster(u32 player, int area, int index);
+extern int Ov002_FilterControlExchangeMonster(int player, int area, int index);
 extern int Ov002_FilterRequestPlayerMonster(int player, int area, int index);
-extern int Ov002_FilterInfernoRecklessSummonMonster(u32 player, int area, int index);
-extern int Ov002_FilterBubbleCrashCard(u32 player, int area, int index);
+extern int Ov002_FilterInfernoRecklessSummonMonster(int player, int area, int index);
+extern int Ov002_FilterBubbleCrashCard(int player, int area, int index);
 extern int Ov002_FilterSpatialCollapseCard(int player, int area, int index);
 extern int Ov002_FilterPatricianOfDarknessTarget(int player, int area, int index);
 
 /* Return the packed location first, followed by the copy key. */
-int Ov002_RunEffectTargetRequest(int player, int effectId, int filter) {
+int Ov002_RunEffectTargetRequest(int player, int effectId, int argument) {
     int side, slot, area, index;
+    /* The effects listed below replace this. For any other, the number itself would be called. */
+    int (*filter)(int, int, int) = (int (*)(int, int, int))argument;
     switch (TURN.requestState) {
     case 0:
         switch (effectId) {
         case ECTOPLASMER:
             Ov002_ShowPrompt(player, MSG_CHOOSE_TRIBUTE);
-            filter = (int)Ov002_FilterEctoplasmerTribute;
+            filter = Ov002_FilterEctoplasmerTribute;
             break;
         case EFFECT_KEY_OPPONENT_CHOICE:
             BATTLE.player = 1 - player;
@@ -49,31 +51,31 @@ int Ov002_RunEffectTargetRequest(int player, int effectId, int filter) {
             Ov002_StartScreenCommand(SCREEN_CHOOSE_TARGET, REQUEST.values[1], player, -1);
             Ov002_StartScreenCommand(10, 0, 0, 0);
             Ov002_ShowPrompt(player, 0xde);
-            filter = (int)Ov002_FilterPatricianOfDarknessTarget;
+            filter = Ov002_FilterPatricianOfDarknessTarget;
             break;
         case CREATURE_SWAP:
         case 0x18b5:
             Ov002_ShowPrompt(player, 0x95);
-            filter = (int)Ov002_FilterControlExchangeMonster;
+            filter = Ov002_FilterControlExchangeMonster;
             break;
         case BUBBLE_CRASH:
-            filter = (int)Ov002_FilterBubbleCrashCard;
+            filter = Ov002_FilterBubbleCrashCard;
             break;
         case SPIRIT_S_INVITATION:
             Ov002_ShowPrompt(player, MSG_MONSTER_TO_HAND);
-            filter = (int)Ov002_FilterRequestPlayerMonster;
+            filter = Ov002_FilterRequestPlayerMonster;
             break;
         case DARK_COFFIN:
         case PINEAPPLE_BLAST:
             Ov002_ShowPrompt(player, 0x7b);
-            filter = (int)Ov002_FilterRequestPlayerMonster;
+            filter = Ov002_FilterRequestPlayerMonster;
             break;
         case SPATIAL_COLLAPSE:
-            filter = (int)Ov002_FilterSpatialCollapseCard;
+            filter = Ov002_FilterSpatialCollapseCard;
             break;
         case INFERNO_RECKLESS_SUMMON:
             Ov002_ShowPrompt(player, 0x7c);
-            filter = (int)Ov002_FilterInfernoRecklessSummonMonster;
+            filter = Ov002_FilterInfernoRecklessSummonMonster;
             break;
         }
         if (PLAYER_TYPE[player] == COMPUTER_PLAYER) {

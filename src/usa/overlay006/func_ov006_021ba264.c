@@ -1,7 +1,7 @@
 
 extern unsigned int Touch_IsReleased(void);
 extern unsigned int Touch_IsHeld(void);
-extern int func_0202bb00(int card);
+extern int Card_HasDuelUseMark(int card);
 extern int Link_IsConnected(void);
 typedef struct { int f0,f4,f8,fc,f10,f14,f18,f1c; unsigned flag:1; unsigned scroll:1; unsigned :30; } Slot;
 typedef struct { int field_00; char pad04[0x3c]; int field_40,field_44,field_48,field_4c,field_50,field_54,field_58,field_5c; char pad60[0x14]; int field_74; } obj_021bbdc0_t;
@@ -16,17 +16,18 @@ extern int gSharedState[];
 typedef struct { int a,top,limit,d,row,f,drag; } Slider;
 extern Slider gOv005_ScrollBar;
 extern char gOv006_CardStore[];
-extern int data_ov006_0225de1c[],gOv006_Dialog[];
+extern int gOv006_Popup[],gOv006_Dialog[];
 extern char gOv006_Drag[];
 extern int gOv006_CardInfo[];
 extern char gOv006_ModelView[];
 extern Layout gOv006_MenuItemsDeckEdit[],gOv006_MenuItemsTradeList[],gOv006_MenuItemsOther[];
 extern void Touch_GetPoint(int *,int *);
 extern unsigned int Touch_IsPressed(void),Touch_IsReleased(void),Touch_IsHeld(void);
-extern int Card_WasObtained(int),func_0202bb00(int);
+extern int Card_WasObtained(int),Card_HasDuelUseMark(int);
 extern int Link_GetKind(void),Link_IsConnected(void);
 extern int Sound_FadeOut(unsigned int,int);
-extern int Sound_PlayEffect(int,int,int,int);
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int,int,int,int);
 extern void Ov005_UpdateScrollBar(void *);
 extern unsigned short Ov006_GetShownCard(char *,int,int,int);
 extern short Ov006_GetSectionStart(char *,int,int,int);
@@ -77,7 +78,7 @@ int Ov006_UpdateListInput(char *self) {
  int redraw=0;
  Slider *slider=&gOv005_ScrollBar;
  char *cards=gOv006_CardStore;
- int *menu=data_ov006_0225de1c;
+ int *menu=gOv006_Popup;
  int *dialog=gOv006_Dialog;
  char *drag=gOv006_Drag;
  int n,low,high,i,v,id;
@@ -374,7 +375,7 @@ finishInput:
  n=Ov006_GetSelectedIndex(self,F(0x50));
  if(n<0) id=0; else id=Ov006_GetShownCard(cards,F(0x50),n,current->flag);
  valid=Card_WasObtained(id);
- n=func_0202bb00(id);
+ n=Card_HasDuelUseMark(id);
  Ov006_SetModelCard(gOv006_ModelView,valid && n ? id:0);
  if(!Ov006_IsCardInfoShown(gOv006_CardInfo)) {
   Ov006_ShowCardInfo((struct Ov006Obj6a58 *)gOv006_CardInfo,1);

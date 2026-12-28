@@ -9,7 +9,7 @@ Button gOv005_KeyboardButtons[] = {
     { 226, 25, 24, 20, 2, 1 },      /* BUTTON_SCROLL */
     { 226, 117, 24, 20, 2, 1 },
 };
-Button data_ov005_021b1a76[] = {
+Button gOv005_KeyboardCommandButtons[] = {
     { 228, 166, 26, 26, 2, 1 },     /* BUTTON_RETURN */
     { 16, 140, 38, 20, 2, 1 },      /* BUTTON_ACTIONS */
     { 58, 140, 38, 20, 2, 1 },

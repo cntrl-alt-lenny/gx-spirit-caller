@@ -3,31 +3,50 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 
+/* Entries of gVramBankState: the banks that each use has now. */
+#define BANKS_LCDC 0
+#define BANKS_TEX_PLTT 5
+
+#define BANK_E 0x10
+#define BANK_F 0x20
+#define BANK_G 0x40
+
+#define REG_VRAMCNT_E (*(u8 *)0x04000244)
+#define REG_VRAMCNT_F (*(u8 *)0x04000245)
+#define REG_VRAMCNT_G (*(u8 *)0x04000246)
+/* Switched on for texture palettes, place is the bank's offset, 0 to 3. */
+#define TEX_PLTT_AT(place) (0x83 | (place) << 3)
+
 extern u16 gVramBankState[];
 
+/* Old banks that are not in `banks` go back to the processor. */
 void GX_SetBankForTexPltt(int banks) {
-    u16 c = gVramBankState[0];
-    u16 t = gVramBankState[5];
-    gVramBankState[0] = ~banks & (c | t);
-    gVramBankState[5] = banks;
+    u16 lcdcBanks = gVramBankState[BANKS_LCDC];
+    u16 oldBanks = gVramBankState[BANKS_TEX_PLTT];
+
+    gVramBankState[BANKS_LCDC] = ~banks & (lcdcBanks | oldBanks);
+    gVramBankState[BANKS_TEX_PLTT] = banks;
     switch (banks) {
     case 0:
         break;
-    case 0x40:
-        *(u8 *)0x04000246 = 0x83;
+    case BANK_G:
+        REG_VRAMCNT_G = TEX_PLTT_AT(0);
         break;
-    case 0x60:
-        *(u8 *)0x04000246 = 0x8b;
-    case 0x20:
-        *(u8 *)0x04000245 = 0x83;
+    case BANK_F | BANK_G:
+        REG_VRAMCNT_G = TEX_PLTT_AT(1);
+        /* fall through */
+    case BANK_F:
+        REG_VRAMCNT_F = TEX_PLTT_AT(0);
         break;
-    case 0x70:
-        *(u8 *)0x04000246 = 0x9b;
-    case 0x30:
-        *(u8 *)0x04000245 = 0x93;
-    case 0x10:
-        *(u8 *)0x04000244 = 0x83;
+    case BANK_E | BANK_F | BANK_G:
+        REG_VRAMCNT_G = TEX_PLTT_AT(3);
+        /* fall through */
+    case BANK_E | BANK_F:
+        REG_VRAMCNT_F = TEX_PLTT_AT(2);
+        /* fall through */
+    case BANK_E:
+        REG_VRAMCNT_E = TEX_PLTT_AT(0);
         break;
     }
-    GX_VRAMCNT_SetLCDC_(gVramBankState[0]);
+    GX_VRAMCNT_SetLCDC_(gVramBankState[BANKS_LCDC]);
 }

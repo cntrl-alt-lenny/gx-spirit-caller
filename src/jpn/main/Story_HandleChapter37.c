@@ -1,11 +1,5 @@
 /* Chapter 37. */
-#include "../game/system_work.h"
-
-extern int SysWork_GetDuelResult(void);
-extern int SysWork_GetPlace(void);
-extern unsigned int StoryEvent_GetTrigger(StoryRequest *event);
-extern void SysWork_AddMapMark(int place);
-extern void SysWork_MarkStoryDay(void);
+#include "../game/system_calls.h"
 
 void Story_HandleChapter37(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();
@@ -17,34 +11,32 @@ void Story_HandleChapter37(StoryRequest *event) {
         return;
     }
 
-    switch (system->unk924) {
+    switch (system->partStep) {
     case 1:
-        system->unk924 = 4;
+        system->partStep = 4;
         /* fallthrough */
     case 4:
-        if (StoryEvent_GetTrigger(event) != 5) {
+        if (StoryEvent_GetTrigger(event) != STORY_TRIGGER_MAP) {
             return;
         }
-        if (SysWork_GetPlace() != 0x68) {
+        if (SysWork_GetPlace() != PLACE_ON_MAP(MAP_RED_DORM)) {
             return;
         }
-        event->chapterScript = 0x00250100;
-        *(int *)((char *)system + 0x8e0) = (*(int *)((char *)system + 0x8e0) & ~1) | 1;
+        event->chapterScript = CHAPTER_SCRIPT(37, 1, 0);
+        system->storyChosen = 1;
         return;
     case 3:
         if (system->storyChosen != 0) {
             return;
         }
-        if (SysWork_GetDuelResult() != 0) {
-            goto L_b;
+        if (SysWork_GetDuelResult() == RESULT_WON) {
+            event->chapterScript = CHAPTER_SCRIPT(37, 1, 1);
+            return;
         }
-        event->chapterScript = 0x00250101;
-        return;
-L_b:
-        event->chapterScript = 0x00250102;
+        event->chapterScript = CHAPTER_SCRIPT(37, 1, 2);
         return;
     case 2:
-        event->chapterScript = 0x00250103;
+        event->chapterScript = CHAPTER_SCRIPT(37, 1, 3);
         SysWork_MarkStoryDay();
         SysWork_AddMapMark(7);
         return;

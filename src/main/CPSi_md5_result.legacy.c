@@ -1,26 +1,27 @@
-/* CPSi_md5_result: copy b into a+0x10 (8B), compute a cyclic-boundary
- * distance from the just-written field, splice in a constant run,
- * copy b into a (8B), then copy b back into a (16B).
- */
+/* Ends an MD5 sum: pads it, appends the bit count and writes the 16 bytes to `digest`, which
+ * holds the count in between. */
+#include <nitro/cps_hash.h>
 
-extern void func_02078444(void *dst, const void *src, int size);
-extern void CPSi_md5_calc(void *dst, const void *data, int len);
-extern char data_02101f74[];
+#include "game/cps.h"
 
-void CPSi_md5_result(char *context, char *output) {
-    unsigned int x;
-    int len;
+extern void Cps_CopyMd5ResultBytes(void *dst, const void *src, int size);
+extern unsigned int gMd5Padding[16]; /* the padding: the byte 0x80, then zeros */
 
-    func_02078444(output, context + 0x10, 8);
+void CPSi_md5_result(void *context, void *digest) {
+    CpsMd5 *md5 = context;
+    unsigned int used;
+    int padding;
 
-    x = (*(unsigned int *)(context + 0x10) >> 3) & 0x3f;
-    if ((int)x < 0x38) {
-        len = 0x38 - x;
+    Cps_CopyMd5ResultBytes(digest, &md5->countLow, 8);
+
+    used = (md5->countLow >> 3) & 0x3f;
+    if ((int)used < 56) {
+        padding = 56 - used;
     } else {
-        len = 0x78 - x;
+        padding = 120 - used;
     }
-    CPSi_md5_calc(context, data_02101f74, len);
+    CPSi_md5_calc(md5, gMd5Padding, padding);
 
-    CPSi_md5_calc(context, output, 8);
-    func_02078444(output, context, 0x10);
+    CPSi_md5_calc(md5, digest, 8);
+    Cps_CopyMd5ResultBytes(digest, md5, CPS_MD5_SIZE);
 }

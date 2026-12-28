@@ -4,8 +4,8 @@ int Ov002_GetDuelRecord(int id) {
     int bit;
 
     if (id < RECORD_COUNTERS) {
-        return data_ov002_022cd23c[id];
+        return gOv002_DuelRecordCounters[id];
     }
     bit = id - FIRST_RECORD_BIT;
-    return (data_ov002_022cd310[bit / 32] >> (bit % 32)) & 1;
+    return (gOv002_DuelRecordBits[bit / 32] >> (bit % 32)) & 1;
 }

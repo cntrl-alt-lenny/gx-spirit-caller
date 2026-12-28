@@ -23,14 +23,14 @@ typedef struct {
     char pad2[4];
     unsigned char kinds[1];
 } State;
-extern State data_ov002_022ce288;
-extern Card data_ov002_022ce884[];
+extern State gOv002_Chain;
+extern Card gOv002_Chain_EventDetails[];
 extern int Ov002_CanSpecialSummon(int a);
-extern unsigned int Ov002_FindCard(int copy);
+extern unsigned int Ov002_FindCard(unsigned int copy);
 extern int Ov002_FindFreeMonsterZone(int arg0);
 extern void *Ov002_GetCardWord(int player, int area, int index);
 extern int Card_IsMonster(int id);
-extern int func_ov002_021c33e4(int player, int gravePlayer, int graveIndex);
+extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 extern int Card_IsToon(int id);
 extern int Card_IsSpecialSummonOnly(int card);
 extern int Ov002_HasFaceUpToonWorld(int arg);
@@ -43,10 +43,10 @@ int Ov002_CanActivateTimeMachine(Self *self) {
     struct CardEntry { unsigned int id : 13; unsigned int rest : 19; } *card;
     if (self->kind != 22) return 0;
     if (Ov002_CanSpecialSummon(self->side) == 0) return 0;
-    for (i = 0; i < data_ov002_022ce288.count; i++) {
-        if (data_ov002_022ce288.kinds[i] == 22 &&
-            data_ov002_022ce884[i].flag16 && data_ov002_022ce884[i].flag15 &&
-            data_ov002_022ce884[i].kind == 14) count++;
+    for (i = 0; i < gOv002_Chain.count; i++) {
+        if (gOv002_Chain.kinds[i] == 22 &&
+            gOv002_Chain_EventDetails[i].flag16 && gOv002_Chain_EventDetails[i].flag15 &&
+            gOv002_Chain_EventDetails[i].kind == 14) count++;
     }
     if (count == 1 && self->card.flag16 && self->card.flag15 && self->card.kind == 14) {
         result = Ov002_FindCard(self->card.id);
@@ -57,7 +57,7 @@ int Ov002_CanActivateTimeMachine(Self *self) {
         if (kind == 14) {
             card = Ov002_GetCardWord(player, kind, extra);
             if (Card_IsMonster(card->id) &&
-                func_ov002_021c33e4(self->side, player, extra)) {
+                Ov002_CanSpecialSummonFromGrave(self->side, player, extra)) {
                 if (!Card_IsToon(card->id) ||
                     !Card_IsSpecialSummonOnly(card->id) ||
                     Ov002_HasFaceUpToonWorld(self->side)) return 1;

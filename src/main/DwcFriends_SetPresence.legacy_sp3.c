@@ -8,11 +8,11 @@ typedef struct {
 } State;
 
 extern State *gDwcFriends;
-extern int func_02047804(void);
+extern int DwcLogin_IsLoggedIn(void);
 extern int Gp_SetStatus(Owner *self, int mode, char *first, char *second);
 
 int DwcFriends_SetPresence(int id, char *a, char *b) {
-    if (gDwcFriends == 0 || func_02047804() == 0) {
+    if (gDwcFriends == 0 || DwcLogin_IsLoggedIn() == 0) {
         return 0;
     }
     if (id == -1) {

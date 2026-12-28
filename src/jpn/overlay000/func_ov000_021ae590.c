@@ -9,7 +9,7 @@ typedef struct { char pad[0x154]; state_2bit_t sub; char pad2[0x10c]; Flags flag
 typedef struct { short x,y,w,h; } Entry;
 typedef struct { Entry header; Entry entries[4]; } Table;
 extern Initial gOv000_Story;
-extern State data_ov000_021c74e4;
+extern State gOv000_Story_Window;
 extern Table gOv000_MenuLayouts[];
 extern unsigned short gKeys[];
 extern unsigned int Touch_IsReleased(void);
@@ -19,14 +19,15 @@ extern void Ov000_MoveMenuCursor(void);
 extern void Ov000_PlayCursorSound(void);
 extern unsigned int Ov000_IsButtonChosen(void *p);
 extern void Ov000_ClearButtonChosen(state_2bit_t *p);
-extern int Sound_PlayEffect(int,int,int,int);
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int,int,int,int);
 void Ov000_ReadMenuInput(void) {
  State *s;
  int mode = gOv000_Story.flags.bits.index;
  Entry *entries = gOv000_MenuLayouts[mode].entries;
  int selection = gOv000_Story.selection.value;
  int count = mode + 2;
- s = &data_ov000_021c74e4;
+ s = &gOv000_Story_Window;
  int x,y,i;
  if (Touch_IsReleased() || Touch_IsPressed()) {
   Touch_GetPoint(&x,&y);

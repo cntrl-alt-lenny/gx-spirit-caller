@@ -1,23 +1,5 @@
 /* Chapter 26. */
-#include "game/system_work.h"
-
-extern int SysWork_GetPartOfDay(void);
-extern int SysWork_GetTimeSlot(void);
-extern int SysWork_IsWeekday(void);
-extern void SysWork_SetMusic(unsigned int music);
-extern void SysWork_ClearMusic(void);
-extern unsigned short SysWork_GetDay(void);
-extern unsigned int SysWork_GetDuelResult(void);
-extern int SysWork_GetPlace(void);
-extern int SysWork_GetDuelist(void);
-extern void SysWork_OpenPlace(int place);
-extern void Academy_ClosePlace(int place);
-extern void SysWork_AddMapMark(int place);
-extern void SysWork_RemoveMapMark(int place);
-extern void MapPlace_Open(int place);
-extern void MapPlace_Close(int place);
-extern void SysWork_MarkStoryDay(void);
-extern unsigned int StoryEvent_GetTrigger(StoryRequest *event);
+#include "game/system_calls.h"
 
 void Story_HandleChapter26(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();
@@ -30,82 +12,82 @@ void Story_HandleChapter26(StoryRequest *event) {
         if (SysWork_IsWeekday() == 0) {
             return;
         }
-        if ((unsigned int)SysWork_GetDay() < (unsigned int)(system->storyDay + 2)) {
+        if (SysWork_GetDay() < system->storyDay + 2) {
             return;
         }
         if (SysWork_GetTimeSlot() != 5) {
             return;
         }
-        event->chapterScript = 0x001a0100;
-        SysWork_OpenPlace(0x78);
-        *(int *)((char *)system + 0x900) |= 0x1000000;
+        event->chapterScript = CHAPTER_SCRIPT(26, 1, 0);
+        SysWork_OpenPlace(ACADEMY_CHANCELLORS_OFFICE);
+        system->staysUp = 1;
         return;
     case 2:
-        if (StoryEvent_GetTrigger(event) != 3) {
+        if (StoryEvent_GetTrigger(event) != STORY_TRIGGER_ACADEMY) {
             return;
         }
-        if (SysWork_GetPlace() != 0x78) {
+        if (SysWork_GetPlace() != ACADEMY_CHANCELLORS_OFFICE) {
             return;
         }
-        event->chapterScript = 0x001a0200;
-        Academy_ClosePlace(0x78);
-        SysWork_SetMusic(0x13);
+        event->chapterScript = CHAPTER_SCRIPT(26, 2, 0);
+        Academy_ClosePlace(ACADEMY_CHANCELLORS_OFFICE);
+        SysWork_SetMusic(19);
         return;
     case 3:
-        if (SysWork_GetPartOfDay() == 2) {
+        if (SysWork_GetPartOfDay() == PART_OF_DAY_NIGHT) {
             SysWork_AddMapMark(1);
         } else {
             SysWork_RemoveMapMark(1);
         }
-        if (SysWork_GetPlace() != 0x65) {
+        if (SysWork_GetPlace() != MAP_EVENT_PLACE) {
             return;
         }
         if (SysWork_GetDuelist() != 1) {
             return;
         }
-        if (SysWork_GetPartOfDay() != 2) {
+        if (SysWork_GetPartOfDay() != PART_OF_DAY_NIGHT) {
             return;
         }
-        event->chapterScript = 0x001a0300;
+        event->chapterScript = CHAPTER_SCRIPT(26, 3, 0);
         SysWork_RemoveMapMark(1);
         SysWork_MarkStoryDay();
-        *(int *)((char *)system + 0x900) &= ~0x1000000;
+        system->staysUp = 0;
         SysWork_ClearMusic();
-        MapPlace_Open(8);
+        MapPlace_Open(MAP_OLD_CASTLE);
         return;
     case 4:
-        switch (system->unk924) {
+        switch (system->partStep) {
         case 1:
-            system->unk924 = 4;
+            system->partStep = 4;
+            /* fallthrough */
         case 4:
-            if (SysWork_GetPlace() != 0x6d) {
+            if (SysWork_GetPlace() != PLACE_ON_MAP(MAP_OLD_CASTLE)) {
                 return;
             }
-            if ((unsigned int)SysWork_GetDay() < (unsigned int)(system->storyDay + 1)) {
+            if (SysWork_GetDay() < system->storyDay + 1) {
                 return;
             }
-            if (SysWork_GetPartOfDay() != 2) {
+            if (SysWork_GetPartOfDay() != PART_OF_DAY_NIGHT) {
                 return;
             }
-            event->chapterScript = 0x001a0400;
-            *(int *)((char *)system + 0x8e0) = (*(int *)((char *)system + 0x8e0) & ~1) | 1;
+            event->chapterScript = CHAPTER_SCRIPT(26, 4, 0);
+            system->storyChosen = 1;
             return;
         case 3:
             if (system->storyChosen != 0) {
                 return;
             }
-            if (SysWork_GetDuelResult() == 0) {
-                event->chapterScript = 0x001a0401;
+            if (SysWork_GetDuelResult() == RESULT_WON) {
+                event->chapterScript = CHAPTER_SCRIPT(26, 4, 1);
                 return;
             } else {
-                event->chapterScript = 0x001a0402;
+                event->chapterScript = CHAPTER_SCRIPT(26, 4, 2);
                 return;
             }
-            return;
         case 2:
-            event->chapterScript = 0x001a0403;
+            event->chapterScript = CHAPTER_SCRIPT(26, 4, 3);
             SysWork_MarkStoryDay();
-            MapPlace_Close(8);
+            MapPlace_Close(MAP_OLD_CASTLE);
             return;
         }
         return;

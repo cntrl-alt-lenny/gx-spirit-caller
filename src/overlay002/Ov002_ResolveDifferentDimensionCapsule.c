@@ -1,40 +1,35 @@
-#include "game/ov002_choice_ids.h"
-#include "game/ov002_duel.h"
+#include "game/ov002_effect_steps.h"
 
-struct Self { u16 id; u16 bit:1; u16 slot:5; u16 rest:10; u16 flags:6; u16 value:9; u16 spare:1; };
-
-extern struct { char pad[0x5a8]; int state; } data_ov002_022ce288;
-extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
-extern int *Ov002_GetChosenListCard(void);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
-        unsigned short value);
 extern void Ov002_QueueRemoveFromPlayByDeckCopy(int player, int copy, int flags);
 extern void Ov002_QueueDeckShuffle(int player);
-extern int Ov002_ListCards(int player, int card, int filter);
-int Ov002_ResolveDifferentDimensionCapsule(struct Self *self) {
-    Ov002CardWord *p;
-    unsigned int value;
-    Ov002CardWord *q;
-    switch (data_ov002_022ce288.state) {
-    case 0x80:
-        if (Ov002_ListCards(self->bit, self->id, 0) == 0) {
-            *(u16 *)((char *)self + 4) |= 8;
+
+/* Removes a chosen deck card from play and keeps its copy number with this card. With nothing to
+ * choose this card goes to the grave. */
+int Ov002_ResolveDifferentDimensionCapsule(Ov002Effect *effect) {
+    Ov002CardWord *chosen;
+    u32 copy;
+    Ov002CardWord *own;
+
+    switch (EFFECTS.resolveResult) {
+    case RESOLVE_BEGIN:
+        if (Ov002_ListCards(effect->player, effect->id, 0) == 0) {
+            effect->copyFlags |= 8; /* sendToGrave */
             return 0;
         }
-        Ov002_ShowPrompt(self->bit, MSG_LIST_TARGET);
+        Ov002_ShowPrompt(effect->player, MSG_LIST_TARGET);
         return 0x7f;
     case 0x7f:
-        Ov002_OpenCardList(self->bit, LIST_CHOOSE_ONE, self->id, 0);
+        Ov002_OpenCardList(effect->player, LIST_CHOOSE_ONE, effect->id, 0);
         return 0x7e;
     case 0x7e:
-        p = (Ov002CardWord *)Ov002_GetChosenListCard();
-        value = ((Ov002CardWord *)Ov002_GetChosenListCard())->index * 2 + p->player;
-        Ov002_QueueRemoveFromPlayByDeckCopy(self->bit, value, 0x80);
-        q = &data_ov002_022cf16c.players[self->bit & 1].slots[self->slot].card;
-        if (q->index * 2 + q->player == self->value)
-            Ov002_QueueAddSlotEffect(self->bit, self->slot, self->id, 3, (u16)value);
-        Ov002_QueueDeckShuffle(self->bit);
+        chosen = Ov002_GetChosenListCard();
+        copy = Ov002_GetChosenListCard()->index * 2 + chosen->player;
+        Ov002_QueueRemoveFromPlayByDeckCopy(effect->player, copy, 0x80);
+        own = &SLOT(effect->player, effect->slot).card;
+        if (COPY_AT(own) == effect->copy) {
+            Ov002_QueueAddSlotEffect(effect->player, effect->slot, effect->id, 3, (u16)copy);
+        }
+        Ov002_QueueDeckShuffle(effect->player);
         return 0;
     }
     return 0;

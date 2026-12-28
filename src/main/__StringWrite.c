@@ -6,7 +6,8 @@ typedef struct {
     int cursor;
 } Buffer;
 
-int __StringWrite(Buffer *p, const void *src, int size) {
+int __StringWrite(void *context, const char *src, int size) {
+    Buffer *p = context;
     int old = p->cursor;
 
     if ((unsigned int)(old + size) > p->limit) {

@@ -1,7 +1,7 @@
 #include "game/ov002_ai.h"
 
 extern int Ov002_AiAcceptsFieldDuplicate(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_CountMonstersWithFilters(unsigned int side, int, int one);
+extern int Ov002_CountMonstersWithFilters(int side, int x, int one);
 
 int Ov002_AiUsesTheDarkDoor(Ov002Effect *effect, Ov002Effect *previous) {
     if (Ov002_AiAcceptsFieldDuplicate(effect, previous) != 0) {

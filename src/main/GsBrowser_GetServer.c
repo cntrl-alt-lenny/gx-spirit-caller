@@ -1,7 +1,5 @@
-/* GsBrowser_GetServer: thunk — `func_0206b644(p + 0x4c)`. */
+#include "game/server_browser.h"
 
-extern void *func_0206b644(void *p, int);
-
-void *GsBrowser_GetServer(void *p, int arg1) {
-    return func_0206b644((char *)p + 0x4c, arg1);
+GsServer *GsBrowser_GetServer(GsBrowser *browser, int index) {
+    return GsServerList_GetServer(&browser->list, index);
 }

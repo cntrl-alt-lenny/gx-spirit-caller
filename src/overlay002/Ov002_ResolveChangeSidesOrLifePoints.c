@@ -7,13 +7,14 @@ typedef struct {
     u16 rest:4;
 } Self;
 
-extern int Ov002_ResolveLifePointChanges(Self *effect, int arg1);
+struct Ov002Effect;
+extern int Ov002_ResolveLifePointChanges(Self *effect, struct Ov002Effect *arg1);
 extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
         unsigned short value);
 extern void Ov002_RequestChangeControl(int player, int slot);
 
-int Ov002_ResolveChangeSidesOrLifePoints(Self *self, int arg1)
+int Ov002_ResolveChangeSidesOrLifePoints(Self *self, struct Ov002Effect *arg1)
 {
     if (self->kind == 2)
         return Ov002_ResolveLifePointChanges(self, arg1);

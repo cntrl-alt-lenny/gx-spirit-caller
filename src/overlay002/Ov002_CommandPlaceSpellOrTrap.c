@@ -1,18 +1,18 @@
 #include "game/ov002_command.h"
 #include "game/card_ids.h"
 
-extern int data_ov002_022cf168;
-extern char data_ov002_022cf288[];
+extern Ov002CardWord gOv002_MovingCard;
+extern char gOv002_Duel_PlayerFlags[];
 
-extern int data_ov002_022cd73c[];
+extern int gOv002_DuelInfo[];
 extern unsigned int Card_GetType(int id);
 extern void Ov002_AddToDuelRecord(int id, int amount);
 extern void Ov002_AppendSlotEffect(int player, int slot, int kindAndParameter, int pair, int value);
-extern void Ov002_CopyCardWord(int *dst, const int *src);
-extern void Ov002_InitSpellOrTrapSlot(int player, int slot, int *card, int value);
-extern int Ov002_FindInHand(u32 a, u32 b);
+extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
+extern void Ov002_InitSpellOrTrapSlot(int player, int slot, const Ov002CardWord *card, int faceUp);
+extern int Ov002_FindInHand(u32 player, u32 copy);
 extern void Ov002_RemoveCardAt(int player, int kind, int extra);
-extern int Ov002_IsCardActiveAt(int player, int slot, int id);
+extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern void Ov002_WriteSlotFlag(int player, int slot, int bit, int enabled);
 extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
 extern int Ov002_IsScreenCommandBusy(int screen);
@@ -44,8 +44,7 @@ void Ov002_CommandPlaceSpellOrTrap(void) {
         if (Ov002_IsScreenCommandBusy(0x44)) {
             return;
         }
-        Ov002_CopyCardWord(
-                &data_ov002_022cf168, (int *)(&DUEL.players[player & 1].hand[handIndex]));
+        Ov002_CopyCardWord(&gOv002_MovingCard, &DUEL.players[player & 1].hand[handIndex]);
         from.player = (u16)player;
         from.area = HAND;
         from.index = (u16)handIndex;
@@ -57,7 +56,7 @@ void Ov002_CommandPlaceSpellOrTrap(void) {
         to.battlePosition = 0;
         to.faceUp = (u16)faceUp;
         Ov002_RemoveCardAt(from.player, from.area, from.index);
-        Ov002_InitSpellOrTrapSlot(player, slot, &data_ov002_022cf168, faceUp);
+        Ov002_InitSpellOrTrapSlot(player, slot, &gOv002_MovingCard, faceUp);
         if (faceUp) {
             Ov002_WriteSlotFlag(player, slot, 1, 1);
         }
@@ -68,7 +67,7 @@ void Ov002_CommandPlaceSpellOrTrap(void) {
     case 2:
         if (!faceUp) {
             if (DUEL.phase == MAIN_PHASE_1) {
-                *(int *)(data_ov002_022cf288 + (DUEL.turnPlayer & 1) * (int)sizeof(Ov002Player)) |=
+                *(int *)(gOv002_Duel_PlayerFlags + (DUEL.turnPlayer & 1) * (int)sizeof(Ov002Player)) |=
                         0x100000;
             }
             if (Card_GetType(cardId) == 0x16) {
@@ -81,7 +80,7 @@ void Ov002_CommandPlaceSpellOrTrap(void) {
                 }
             }
             Ov002_StartScreenCommand(0x1c, player, slot, 0);
-            if (player == data_ov002_022cd73c[1]) {
+            if (player == gOv002_DuelInfo[1]) {
                 Ov002_AddToDuelRecord(0x1d, 1);
             }
         } else {

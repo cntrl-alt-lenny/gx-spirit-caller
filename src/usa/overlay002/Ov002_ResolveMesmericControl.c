@@ -1,21 +1,16 @@
-extern char data_ov002_022d008c[];
-extern void Ov002_AddPlayerEffect(int player, int b, int c, int d);
+#include "../game/ov002_chain.h"
+#include "../game/ov002_turn.h"
 
-struct Obj {
-    unsigned short f0;
-    unsigned short f2;
-    unsigned short a : 2;
-    unsigned short skip : 1;
-    unsigned short b : 13;
-    unsigned short f6;
-    unsigned short f8;
-};
+extern void Ov002_AddPlayerEffect(int player, int effectId, int kindAndParameter, int value);
 
-int Ov002_ResolveMesmericControl(struct Obj *p) {
-    int v = p->f8 & 1;
-    if (p->skip) {
+/* Put the effect on the player chosen by Ov002_ChooseOpponent. It ends with that player's turn:
+ * this turn if it is theirs, else the next one. */
+int Ov002_ResolveMesmericControl(Ov002Effect *effect) {
+    int player = effect->targets[0] & 1;
+
+    if (effect->effectNegated) {
         return 0;
     }
-    Ov002_AddPlayerEffect(v, p->f0, (unsigned short)(((unsigned char)(*(int *)(data_ov002_022d008c + 0xcec) != v) << 4) | 1), 0);
+    Ov002_AddPlayerEffect(player, effect->id, (u16)(((u8)(TURN.turnPlayer != player) << 4) | 1), 0);
     return 0;
 }

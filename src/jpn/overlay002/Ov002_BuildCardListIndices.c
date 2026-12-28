@@ -1,11 +1,11 @@
-#include "game/ov002_dialog.h"
+#include "../game/ov002_dialog.h"
 #include "../game/ov002_list.h"
 
 extern void Task_InvokeLocked(void *block);
 extern void *Task_PostLocked(int size, int alignment, int group);
 extern unsigned int Card_GetId(int index);
 extern int Card_WasObtained(int id);
-extern int func_0202badc(int card);
+extern int Card_HasMark1(int card);
 extern int Card_IsMonster(int id);
 extern int Card_IsFusion(int id);
 extern int Card_IsToken(int id);
@@ -49,7 +49,7 @@ void Ov002_BuildCardListIndices(Ov002Dialog *dialog) {
         for (i = 1; i < count; i++) {
             cardId = Card_GetId(i);
             if (Card_IsToken(cardId) == 0 && (Card_WasObtained(cardId) != 0 ||
-                    func_0202badc(cardId) != 0)) {
+                    Card_HasMark1(cardId) != 0)) {
                 dialog->cardIds[written++] = cardId;
             }
         }
@@ -61,7 +61,7 @@ void Ov002_BuildCardListIndices(Ov002Dialog *dialog) {
         for (i = 1; i < count; i++) {
             cardId = Card_GetId(i);
             if (Card_IsToken(cardId) == 0 && Card_IsFusion(cardId) == 0 &&
-                    (Card_WasObtained(cardId) != 0 || func_0202badc(cardId) != 0)) {
+                    (Card_WasObtained(cardId) != 0 || Card_HasMark1(cardId) != 0)) {
                 dialog->cardIds[written++] = cardId;
             }
         }
@@ -74,7 +74,7 @@ void Ov002_BuildCardListIndices(Ov002Dialog *dialog) {
             cardId = Card_GetId(i);
             if (Card_IsMonster(cardId) != 0 && Card_IsToken(cardId) == 0 &&
                     Card_IsFusion(cardId) == 0 && (Card_WasObtained(cardId) != 0 ||
-                    func_0202badc(cardId) != 0)) {
+                    Card_HasMark1(cardId) != 0)) {
                 dialog->cardIds[written++] = cardId;
             }
         }

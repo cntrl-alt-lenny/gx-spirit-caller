@@ -1,26 +1,27 @@
-#include "game/ov002_effect_steps.h"
+#include "game/ov002_effect_choices.h"
 
-extern int Ov002_CanFuseFromHandOrField(int player, int id);
-extern int func_ov002_021ca3f0(int, int);
-extern int data_ov002_022cf184[];
+extern int Ov002_CanFuseFromHandOrField(int player, int fusionId);
+extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 
-void Ov002_ListCardsForHandOrFieldFusion(int player, int unusedEffectId, int unusedFilter) {
+/* List the Fusion Monsters that the player can make from cards in the hand or on the field. */
+void Ov002_ListCardsForHandOrFieldFusion(int player, int unusedCard, int unusedFilter) {
     int side = player & 1;
-    unsigned int index = 0;
-    unsigned int count = *(unsigned int *)((char *)data_ov002_022cf184 + side *
-            (int)sizeof(Ov002Player));
+    u32 extraIndex;
+    Ov002CardWord *card;
 
-    if (count > index) {
-        Ov002CardWord *row = (Ov002CardWord *)(((char *)&DUEL) + side * (int)sizeof(Ov002Player) +
-                0x3a0);
-        char *base = ((char *)&DUEL) + side * (int)sizeof(Ov002Player);
-        do {
-            int id = row->id;
-            if (Ov002_CanFuseFromHandOrField(player, id) != 0 && func_ov002_021ca3f0(player, id) != 0) {
-                Ov002_AddToCardList(player, EXTRA_DECK, index);
-            }
-            index++;
-            row++;
-        } while (index < *(unsigned int *)(base + 0x18));
+    extraIndex = 0;
+    if (DUEL.players[side].extraCount <= extraIndex) {
+        return;
     }
+    card = DUEL.players[side].extra;
+    do {
+        int id = card->id;
+
+        if (Ov002_CanFuseFromHandOrField(player, id) != 0 &&
+                Ov002_IsSummonTypeAndAttributeAllowed(player, id) != 0) {
+            Ov002_AddToCardList(player, EXTRA_DECK, extraIndex);
+        }
+        extraIndex++;
+        card++;
+    } while (extraIndex < DUEL.players[side].extraCount);
 }

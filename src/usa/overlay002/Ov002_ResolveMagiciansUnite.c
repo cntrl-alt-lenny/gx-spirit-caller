@@ -1,31 +1,31 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_effect_steps.h"
 
-struct Node;
-struct node;
-struct Ov002Self { u16 id; u16 side:1; u16 rest:15; };
+#define TYPE_SPELLCASTER 0x12       /* Inferred from the cards that ask for it. */
 
-extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
-extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
-extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
-extern int func_ov002_021d5918(struct Ov002Self *arg0, int arg1,
-                               int arg2, u16 arg3, u16 arg4, u16 arg5);
-extern int Ov002_GetSlotType(int player, int slot);
-int Ov002_ResolveMagiciansUnite(struct Ov002Self *self) {
-    int side, i, slot;
-    int pair;
-    Ov002Player *p;
-    if (Ov002_IsTargetStillThere((struct Node *)self, 0, 0) != 0) {
-        pair = Ov002_GetTargetSlot((struct node *)self, 0);
-        side = (u8)pair;
-        slot = (u8)((int)(u16)pair >> 8);
-        if (Ov002_EffectStillFitsSlot((int)self, side, slot) != 0) {
-            func_ov002_021d5918(self, side, slot, self->id, 2, 1);
-            for (i = 0; i <= 4; i++) {
-                if (i != slot) {
-                    p = &data_ov002_022cf08c.players[self->side & 1];
-                    if (p->slots[i].card.id != 0 && p->slots[i].active != 0 && p->slots[i].value == 0) {
-                        if (Ov002_GetSlotType(self->side, i) == 0x12) {
-                            func_ov002_021d5918(self, self->side, i, self->id, 2, 0);
+extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
+extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource,
+        u16 kind, u16 value);
+
+/* Add this card's effect to the target with value 1, and to the player's other face-up
+ * Spellcasters in attack position with value 0. Ov002_TryAddSlotEffect skips immune monsters. */
+int Ov002_ResolveMagiciansUnite(Ov002Effect *effect) {
+    int targetPlayer, i, targetSlot;
+    int target;
+    Ov002Player *own;
+
+    if (Ov002_IsTargetStillThere(effect, 0, 0) != 0) {
+        target = Ov002_GetTargetSlot(effect, 0);
+        targetPlayer = (u8)target;
+        targetSlot = (u8)((int)(u16)target >> 8);
+        if (Ov002_EffectStillFitsSlot(effect, targetPlayer, targetSlot) != 0) {
+            Ov002_TryAddSlotEffect(effect, targetPlayer, targetSlot, effect->id, 2, 1);
+            for (i = 0; i <= LAST_MONSTER_SLOT; i++) {
+                if (i != targetSlot) {
+                    own = &DUEL.players[effect->player & 1];
+                    if (own->slots[i].card.id != 0 && own->slots[i].faceUp != 0 &&
+                            own->slots[i].battlePosition == 0) {
+                        if (Ov002_GetSlotType(effect->player, i) == TYPE_SPELLCASTER) {
+                            Ov002_TryAddSlotEffect(effect, effect->player, i, effect->id, 2, 0);
                         }
                     }
                 }

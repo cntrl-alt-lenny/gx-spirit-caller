@@ -1,9 +1,9 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, int);
-extern int Ov002_FindInGrave(unsigned int player, unsigned int copy);
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
+extern int Ov002_FindInGrave(int player, int copy);
 
-int Ov002_CanActivateReviveSelf(Ov002Effect *effect, int context) {
+int Ov002_CanActivateReviveSelf(Ov002Effect *effect, Ov002Effect *context) {
     if (Ov002_CanActivateSpecialSummonWithFreeZone(effect, context) == 0) {
         return 0;
     }

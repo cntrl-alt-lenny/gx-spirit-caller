@@ -1,3 +1,6 @@
+#include "game/object3d.h"
+
+/* One of Object3d.matrixStates. */
 typedef struct {
     unsigned int on : 1;
     unsigned int b1 : 1;
@@ -14,19 +17,14 @@ typedef struct {
     } values[5];
 } Entry;
 
-typedef struct {
-    char pad[0x88];
-    unsigned int *count;
-    Entry *entries;
-} Obj;
-
-int Object3d_SetMatrixAnimationMode(Obj *o, unsigned int mode, unsigned int val, int flag) {
-    if (o != 0 && o->count != 0) {
+int Object3d_SetMatrixAnimationMode(Object3d *object, unsigned int mode, unsigned int val,
+    int flag) {
+    if (object != 0 && object->matrixTracks != 0) {
         unsigned int i;
-        unsigned int count = *o->count;
+        unsigned int count = object->matrixTracks->count;
 
         for (i = 0; i < count; i++) {
-            Entry *e = &o->entries[i];
+            Entry *e = &((Entry *)object->matrixStates)[i];
 
             e->on = 1;
             if (flag >= 0) {

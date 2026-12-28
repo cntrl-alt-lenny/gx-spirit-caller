@@ -1,7 +1,9 @@
-extern void ForceStopStrm(void *stream);
+#include "game/library_objects.h"
 
-void NNS_SndStrmStop(int *o) {
-    if ((o[9] << 31) >> 31) {
-        ForceStopStrm(o);
+extern void ForceStopStrm(SndStrm *strm);
+
+void NNS_SndStrmStop(SndStrm *strm) {
+    if ((int)(strm->flags << 31) >> 31) { /* SND_STRM_SET_UP */
+        ForceStopStrm(strm);
     }
 }

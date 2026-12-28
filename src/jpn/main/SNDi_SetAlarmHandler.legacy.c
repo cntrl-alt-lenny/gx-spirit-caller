@@ -6,10 +6,10 @@ typedef struct {
     unsigned char tag;
 } Entry021a8220;
 
-extern Entry021a8220 data_021a8140[];
+extern Entry021a8220 gSNDi_AlarmHandlers[];
 
 int SNDi_SetAlarmHandler(int slot, void (*handler)(void *), void *a2) {
-    Entry021a8220 *e = &data_021a8140[slot];
+    Entry021a8220 *e = &gSNDi_AlarmHandlers[slot];
     e->fn = handler;
     e->arg = a2;
     e->tag++;

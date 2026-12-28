@@ -1,101 +1,96 @@
 #include <nitro/g2.h>
 #include <nitro/os_format.h>
+#include "game/ov002_duel.h"
+#include "game/scene2d.h"
 
-typedef struct { char pad[0x1c]; unsigned int a:8; unsigned int b:8; } Obj;
-typedef struct {
- void *task; int f4; void *src; int dst;
- short size; unsigned short f12; unsigned short flags; unsigned short f16;
- unsigned int mode; char tail[0xc];
-} Desc;
-typedef struct { unsigned int pad; unsigned int x:3; unsigned int page:2; } State;
-extern unsigned char gSharedState[];
-extern State gSave;
-extern int data_ov002_022cc154[];
-extern signed char data_ov002_022cc37c[], data_ov002_022cc39c[], data_ov002_022cc3bc[];
+#define REG_DB_DISPCNT (*(volatile u32 *)0x04001000)
+#define REG_DB_BG0CNT (*(volatile u16 *)0x04001008)
+#define REG_DB_BG1CNT (*(volatile u16 *)0x0400100a)
+#define REG_DB_BG0OFS (*(volatile u32 *)0x04001010)
+#define REG_DB_BG1OFS (*(volatile u32 *)0x04001014)
+
+extern int gOv002_FieldFileNames[];
+extern char gOv002_FieldBg1PathFormat[], gOv002_FieldLayerBPathFormat[],
+        gOv002_TimeBasePathFormat[];
 extern unsigned char data_ov002_022d016c[];
-extern void *File_Load(void *path, int alignment, int group);
 extern void Task_Invoke(void *block);
-extern int GraphicsLoad_Init(Obj *load);
-extern int GraphicsLoad_Run(Desc *load);
-extern void func_02094688(const void *, void *, unsigned int);
+extern void func_02094688(const void *source, void *dest, unsigned int size); /* copies */
 extern void Ov002_LoadFieldSpellBackground(void *self, int fieldIdOrIndex);
 
-void Ov002_LoadDuelField(void *self) {
-    unsigned short tiles[0x303];
-    Desc bg1;
-    signed char bg1Path[0x20];
-    Desc bg0;
-    signed char bg0Path[0x20];
-    signed char spritePath[0x20];
-    Desc sprites;
-    int fieldIndex;
-    unsigned short *pixels;
-    int page;
+/* Loads the two field layers and the time base sprites of the sub engine. The maps are built in
+ * `map` and copied to the screen, shifted by two rows with duelLayout bit 1. */
+void Ov002_LoadDuelField(void *board) {
+    u16 map[0x303];
+    BackgroundLoad bg1;
+    char bg1Path[0x20];
+    BackgroundLoad bg0;
+    char bg0Path[0x20];
+    char spritePath[0x20];
+    BackgroundLoad sprites;
+    int fieldName;
+    u16 *mapStart;
+    int layout;
 
-    void *task;
-    unsigned int enables;
-    fieldIndex = data_ov002_022cc154[*(unsigned int *)(gSharedState + 0xb84) % 49];
-    *(volatile unsigned int *)0x04001014 = 0;
-    *(volatile unsigned short *)0x0400100a = (*(volatile unsigned short *)0x0400100a & ~3) | 3;
-    *(volatile unsigned short *)0x0400100a = (*(volatile unsigned short *)0x0400100a & 0x43) |
-            0x1d80;
-    GraphicsLoad_Init((Obj *)&bg1);
-    OS_SPrintf(bg1Path, data_ov002_022cc37c, fieldIndex);
-    bg1.task = File_Load(bg1Path, 4, 0);
-    pixels = tiles;
-    bg1.flags = (bg1.flags & ~15) | 6;
-    bg1.src = pixels;
-    bg1.flags |= 0x10;
-    bg1.mode = (bg1.mode & ~0x1c000) | 0x4000;
-    bg1.dst = 0x27c0;
-    bg1.size = 0xa00;
+    void *file;
+    u32 planes;
+    fieldName = gOv002_FieldFileNames[gSharedState.unkb84 % 49];
+    REG_DB_BG1OFS = 0;
+    REG_DB_BG1CNT = (REG_DB_BG1CNT & ~3) | 3;
+    REG_DB_BG1CNT = (REG_DB_BG1CNT & 0x43) | 0x1d80;
+    GraphicsLoad_Init(&bg1);
+    OS_SPrintf(bg1Path, gOv002_FieldBg1PathFormat, fieldName);
+    bg1.file = File_Load(bg1Path, 4, 0);
+    mapStart = map;
+    bg1.layer = LAYER_DB_BG1;
+    bg1.map = (int)mapStart;
+    bg1.useExtendedPalette = 1;
+    bg1.extendedSlot = 1;
+    bg1.tileOffset = 0x27c0;
+    bg1.paletteOffset = 0xa00;
     GraphicsLoad_Run(&bg1);
-    Task_Invoke(bg1.task);
-    if (gSave.page & 2) {
-        func_02094688(tiles + 0x40, G2S_GetBG1ScrPtr(), 0x580);
-        func_02094688(pixels, (char *)G2S_GetBG1ScrPtr() + 0x580, 0x80);
+    Task_Invoke(bg1.file);
+    if (gSave.duelLayout & 2) {
+        func_02094688(map + 0x40, G2S_GetBG1ScrPtr(), 0x580);
+        func_02094688(mapStart, (char *)G2S_GetBG1ScrPtr() + 0x580, 0x80);
     } else {
-        func_02094688(pixels, G2S_GetBG1ScrPtr(), 0x600);
+        func_02094688(mapStart, G2S_GetBG1ScrPtr(), 0x600);
     }
-    *(volatile unsigned int *)0x04001010 = 0;
-    *(volatile unsigned short *)0x04001008 = (*(volatile unsigned short *)0x04001008 & ~3) | 3;
-    *(volatile unsigned short *)0x04001008 = (*(volatile unsigned short *)0x04001008 & 0x43) |
-            0x1c80;
+    REG_DB_BG0OFS = 0;
+    REG_DB_BG0CNT = (REG_DB_BG0CNT & ~3) | 3;
+    REG_DB_BG0CNT = (REG_DB_BG0CNT & 0x43) | 0x1c80;
     G2S_GetBG0ScrPtr();
-    GraphicsLoad_Init((Obj *)&bg0);
-    OS_SPrintf(bg0Path, data_ov002_022cc39c, fieldIndex);
-    task = File_Load(bg0Path, 4, 0);
-    bg0.flags = (bg0.flags & ~15) | 5;
-    bg0.src = pixels;
-    bg0.dst = 0x77c0;
-    bg0.task = task;
-    bg0.flags |= 0x10;
-    bg0.mode &= ~0x1c000;
-    bg0.size = 0xc00;
+    GraphicsLoad_Init(&bg0);
+    OS_SPrintf(bg0Path, gOv002_FieldLayerBPathFormat, fieldName);
+    file = File_Load(bg0Path, 4, 0);
+    bg0.layer = LAYER_DB_BG0;
+    bg0.map = (int)mapStart;
+    bg0.file = file;
+    bg0.tileOffset = 0x77c0;
+    bg0.useExtendedPalette = 1;
+    bg0.extendedSlot = 0;
+    bg0.paletteOffset = 0xc00;
     GraphicsLoad_Run(&bg0);
-    Task_Invoke(bg0.task);
-    tiles[0x302] = 0;
-    tiles[0x301] = 0;
-    tiles[0x300] = 0;
-    page = gSave.page;
-    if (page & 2) {
-        func_02094688(tiles + ((page % 2) * 3 + 0x40), G2S_GetBG0ScrPtr(), 0x580);
-        page = gSave.page;
-        func_02094688(tiles + (page % 2) * 3, (char *)G2S_GetBG0ScrPtr() + 0x580, 0x80);
+    Task_Invoke(bg0.file);
+    map[0x300] = map[0x301] = map[0x302] = 0;
+    layout = gSave.duelLayout;
+    if (layout & 2) {
+        func_02094688(map + ((layout % 2) * 3 + 0x40), G2S_GetBG0ScrPtr(), 0x580);
+        layout = gSave.duelLayout;
+        func_02094688(map + (layout % 2) * 3, (char *)G2S_GetBG0ScrPtr() + 0x580, 0x80);
     } else {
-        func_02094688(tiles + (page % 2) * 3, G2S_GetBG0ScrPtr(), 0x600);
+        func_02094688(map + (layout % 2) * 3, G2S_GetBG0ScrPtr(), 0x600);
     }
-    Ov002_LoadFieldSpellBackground(self, *(int *)(data_ov002_022d016c + 0xdc));
-    enables = (*(volatile unsigned int *)0x04001000 & 0x1f00) >> 8;
-    *(volatile unsigned int *)0x04001000 = (*(volatile unsigned int *)0x04001000 & ~0x1f00) |
-            ((enables | 3) << 8);
-    OS_SPrintf(spritePath, data_ov002_022cc3bc, (int)gSave.page % 2);
-    task = File_Load(spritePath, 4, 0);
-    GraphicsLoad_Init((Obj *)&sprites);
-    sprites.task = task;
-    sprites.flags = (sprites.flags & ~15) | 9;
-    sprites.dst = 0x8780;
-    sprites.size = 0x180;
+    /* DUEL.fieldSpell */
+    Ov002_LoadFieldSpellBackground(board, *(int *)(data_ov002_022d016c + 0xdc));
+    planes = (REG_DB_DISPCNT & 0x1f00) >> 8;
+    REG_DB_DISPCNT = (REG_DB_DISPCNT & ~0x1f00) | ((planes | 3) << 8);
+    OS_SPrintf(spritePath, gOv002_TimeBasePathFormat, (int)gSave.duelLayout % 2);
+    file = File_Load(spritePath, 4, 0);
+    GraphicsLoad_Init(&sprites);
+    sprites.file = file;
+    sprites.layer = LAYER_DB_OBJ;
+    sprites.tileOffset = 0x8780;
+    sprites.paletteOffset = 0x180;
     GraphicsLoad_Run(&sprites);
-    Task_Invoke(task);
+    Task_Invoke(file);
 }

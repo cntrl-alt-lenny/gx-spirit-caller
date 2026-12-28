@@ -157,10 +157,10 @@ extern TextState gTextState;
 extern Settings gSave;
 extern Keys gKeys;
 extern Game gSharedState;
-extern Options data_02104e3c;
+extern Options gMemoryState;
 extern Records data_0210686c;
 extern int gGxDmaChannel;
-extern char data_021058a9[];
+extern char gSave_Name[];
 extern Items gOv005_Tree;
 extern List gOv005_TreeList;
 extern ScrollBar gOv015_ScrollBar;
@@ -191,7 +191,8 @@ Mail *Mail_Get(int index);
 char *Duelist_GetShortName(int id);
 int CardData_SetWork(int *text);
 char *GameText_Get(int id);
-int Sound_PlayEffect(int id, int volume, int pan, int flag);
+struct SoundEntry;
+struct SoundEntry *Sound_PlayEffect(int id, int volume, int pan, int flag);
 void File_Read(void *file, void *dest, int size);
 void NNS_FndInitAllocatorForExpHeap(Heap *heap, int a, int b);
 int NNS_G2dGetAnimSequenceByIdx(Archive *archive, u32 index);
@@ -200,7 +201,7 @@ void NNS_G2dInitAnimCtrl(Loader *loader);
 void NNS_G2dResetOamManagerBuffer(Sprites *sprites);
 void NNS_G2dApplyOamManagerToHW(Sprites *sprites);
 int NNS_G2dEntryOamManagerOam(Sprites *sprites, Oam *entries, u16 count);
-int func_0207f050(Sprites *sprites, u16 first, u16 count, int side);
+int G2d_ReserveSpriteSlots(Sprites *sprites, u16 first, u16 count, int side);
 void NNS_G2dInitOamManagerModule(void);
 void NNS_G2dSetCellAnimationSpeed(Animation *animation, int speed);
 int NNS_G2dTickCellAnimation(Animation *animation, int time);
@@ -208,7 +209,7 @@ void NNS_G2dInitCellAnimation(Animation *animation, int cell, int *layout);
 void GXx_SetMasterBrightness_(int reg, int level);
 void GX_SetGraphicsMode(u32 a, u32 b, u32 c);
 void GX_DispOn(void);
-int func_0208cba8(void);
+int GX_DisableBankForLCDC(void);
 void GX_SetBankForSubBGExtPltt(u16 bank);
 void GX_SetBankForSubOBJ(u16 bank);
 void GX_SetBankForSubBG(u16 bank);
@@ -217,8 +218,8 @@ void GX_SetBankForBGExtPltt(u16 bank);
 void GX_SetBankForOBJ(u16 bank);
 void GX_SetBankForBG(int mode);
 void G2x_SetBlendAlpha_(int reg, int first, int second, int a, int b);
-void func_0208f1c0(void);
-void func_0208f280(void);
+void Vram_EndSubBgPaletteLoad(void);
+void Vram_BeginSubBgPaletteLoad(void);
 void MIi_CpuClearFast(int value, int dest, int size);
 void MI_CpuFill8(void *dest, int value, int size);
 char *STD_SearchString(char *s, const char *part);
@@ -246,7 +247,7 @@ int Ov005_GetItemInRow(List *list, int row);
 void Ov005_ScrollTreeListUp(List *list, int time);
 void Ov005_ScrollTreeListDown(List *list, int time);
 void Ov005_SetTouchCallback(List *list, void (*touched)(int, Rect *));
-void Ov005_SetScrollCallback(List *list, int (*moved)(void));
+void Ov005_SetScrollCallback(List *list, struct SoundEntry *(*moved)(void));
 void Ov005_SetTreeListIcons(List *list, int icons, int *images, Archive *archive, int *palettes);
 void Ov015_ClearScrollBar(ScrollBar *bar);
 int Ov015_GetScrollValue(ScrollBar *bar);
@@ -296,7 +297,7 @@ void Ov015_CloseMail(char **tiles);
 int Ov015_GetMailRow(int id, int *icon, int *color);
 void Ov015_OnReturnButton(int state);
 void Ov015_OnRowTouched(int id, Rect *row);
-int Ov015_OnListScrolled(void);
+struct SoundEntry *Ov015_OnListScrolled(void);
 int Ov015_UpdateList(Sprites *sprites, Oam **out);
 void Ov015_ReadListKeys(void);
 int Ov015_DrawList(Sprites *sprites, Oam **out);
@@ -417,9 +418,9 @@ int Ov015_InsertPlayerName(char *dest, char *src) {
             count += 2;
         } else if (c == '^') {
             if (src[1] == 'p') {
-                int length = Strlen(data_021058a9);
+                int length = Strlen(gSave_Name);
                 if (dest != 0) {
-                    STD_CopyString(dest, data_021058a9);
+                    STD_CopyString(dest, gSave_Name);
                     dest += length;
                 }
                 count += length;
@@ -609,7 +610,7 @@ void Ov015_OnRowTouched(int id, Rect *row) {
 }
 
 /* The list's scroll callback. */
-int Ov015_OnListScrolled(void) { return Sound_PlayEffect(56, -1, 0, 1); }
+struct SoundEntry *Ov015_OnListScrolled(void) { return Sound_PlayEffect(56, -1, 0, 1); }
 
 /* Move and draw the list and its scroll bar; return how many sprites were used. */
 int Ov015_UpdateList(Sprites *sprites, Oam **out) {
@@ -833,11 +834,11 @@ int Ov015_StartMail(void) {
     int i, count;
     Mail *mail;
     Fill32(0, screen, sizeof(Screen));
-    NNS_FndInitAllocatorForExpHeap(&gOv015_Allocator, data_02104e3c.heap, 4);
+    NNS_FndInitAllocatorForExpHeap(&gOv015_Allocator, gMemoryState.heap, 4);
     Screen_Reset();
     GX_SetBankForLCDC(0x1ff);
     MIi_CpuClearFast(0, 0x06800000, 0xa4000);
-    func_0208cba8();
+    GX_DisableBankForLCDC();
     NNS_G2dInitAnimCtrl(&gOv015_MailScreen.loader);
     Text_LoadHalfWidthFonts(15);
     Ov015_InitSpriteProxies();
@@ -854,7 +855,7 @@ int Ov015_StartMail(void) {
     *(vu32 *)0x04000000 = (*(vu32 *)0x04000000 & 0xffcfffef) | 0x10;
     SpriteList_Create(1);
     NNS_G2dInitOamManagerModule();
-    func_0207f050(&gOv015_MailScreen.banks[0].sprites, 0, 0x80, 0);
+    G2d_ReserveSpriteSlots(&gOv015_MailScreen.banks[0].sprites, 0, 0x80, 0);
     MIi_CpuClearFast(0x200, 0x07000400, 0x400);
     MIi_CpuClearFast(0, 0x05000400, 0x400);
     GX_SetBankForSubBG(4);
@@ -867,7 +868,7 @@ int Ov015_StartMail(void) {
     SpriteList_Create(2);
     *(vu32 *)0x04001000 = (*(vu32 *)0x04001000 & 0xffcfffef) | 0x200010;
     NNS_G2dInitOamManagerModule();
-    func_0207f050(&gOv015_MailScreen.banks[1].sprites, 0, 0x80, 1);
+    G2d_ReserveSpriteSlots(&gOv015_MailScreen.banks[1].sprites, 0, 0x80, 1);
     Ov015_LoadSubjects(&gOv015_MailScreen.table, &gOv015_MailScreen.strings);
     gOv015_MailScreen.bar = &gOv015_ScrollBar;
     Ov015_ClearScrollBar(&gOv015_ScrollBar);
@@ -973,14 +974,14 @@ int Ov015_LoadMailGraphics(void) {
         Palette colors = gOv015_TextColours;
         saved = gGxDmaChannel;
         gGxDmaChannel = -1;
-        func_0208f280();
+        Vram_BeginSubBgPaletteLoad();
         for (j = 0; j < 8; j++) {
             Palette_MakeGradient(palette, colors.colors[j], 0);
             DC_FlushRange(palette, 0x20);
             GXS_LoadBGExtPltt(palette, 0x100 + j * 0x20, 0x20);
         }
     }
-    func_0208f1c0();
+    Vram_EndSubBgPaletteLoad();
     gGxDmaChannel = saved;
     gOv015_MailScreen.fadeLength = 0x14000;
     gOv015_MailScreen.fade = 0x14000;

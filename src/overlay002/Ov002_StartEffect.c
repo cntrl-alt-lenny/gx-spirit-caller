@@ -7,5 +7,5 @@ int Ov002_StartEffect(void *effect, int previous) {
     if (record == 0 || (handler = record->start) == 0) {
         return 1;
     }
-    return handler(effect, previous);
+    return handler(effect, (Ov002Effect *)previous);
 }

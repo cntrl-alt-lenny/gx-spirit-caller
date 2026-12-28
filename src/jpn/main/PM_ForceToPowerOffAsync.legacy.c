@@ -1,33 +1,32 @@
-/* PM_ForceToPowerOffAsync: kick off OS_SpinWait(0x996a00); if PM_GetLCDPower()
- * doesn't report 1, fetch 2 flags via PM_GetBackLight and fire
- * func_0209ae54 for each set flag, then spin re-kicking
- * OS_SpinWait(0x996a00) until PM_SetLCDPower(1) reports nonzero.
- * Always finishes with PM_SendUtilityCommandAsync(0xe, param0, param1). */
+#include "../game/power.h"
 #include <nitro/os_time.h>
 #include <nitro/pm.h>
 
+#define LCD_WAIT_CYCLES 0x996a00
+#define UTILITY_POWER_OFF 0xe
+
 extern int PM_GetLCDPower(void);
-extern int PM_GetBackLight(int *out1, int *out2);
-extern int func_0209ae54(int a, int b);
-extern int PM_SendUtilityCommandAsync(int cmd, void *callback, void *c);
+extern int PM_GetBackLight(int *p8, int *p4);
+extern int Pm_SetBacklight(int screen, int state);
+extern int PM_SendUtilityCommandAsync(unsigned int code, PowerCallback callback, int *out);
 
-int PM_ForceToPowerOffAsync(void *param0, void *param1) {
-    int local0, local1;
+/* Asks for the console to be switched off. If the screens are off, they are switched on first,
+ * after a try at turning their lights off. Returns 0 when the request was sent. */
+int PM_ForceToPowerOffAsync(PowerCallback callback, int *out) {
+    int light0, light1;
 
-    OS_SpinWait(0x996a00);
+    OS_SpinWait(LCD_WAIT_CYCLES);
     if (PM_GetLCDPower() != 1) {
-        PM_GetBackLight(&local0, &local1);
-        if (local0 != 0) {
-            func_0209ae54(0, 0);
+        PM_GetBackLight(&light0, &light1);
+        if (light0 != 0) {
+            Pm_SetBacklight(0, 0);
         }
-        if (local1 != 0) {
-            func_0209ae54(1, 0);
+        if (light1 != 0) {
+            Pm_SetBacklight(1, 0);
         }
-        if (PM_SetLCDPower(1) == 0) {
-            do {
-                OS_SpinWait(0x996a00);
-            } while (PM_SetLCDPower(1) == 0);
+        while (PM_SetLCDPower(1) == 0) { /* refuses for some frames after they went off */
+            OS_SpinWait(LCD_WAIT_CYCLES);
         }
     }
-    return PM_SendUtilityCommandAsync(0xe, param0, param1);
+    return PM_SendUtilityCommandAsync(UTILITY_POWER_OFF, callback, out);
 }

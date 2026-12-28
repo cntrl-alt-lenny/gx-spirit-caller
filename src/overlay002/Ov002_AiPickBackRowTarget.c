@@ -1,13 +1,20 @@
 #include "game/ov002_ai.h"
 
-extern unsigned int Ov002_Random(unsigned int upperBound);
-extern unsigned int Card_GetIcon(int id);
+enum { ICON_FIELD = 2, ICON_EQUIP = 3, ICON_CONTINUOUS = 4 };
 
-int Ov002_AiPickBackRowTarget(int player, unsigned int mask) {
+/* Slot flags 1 and 2: either one keeps a face-up card from being active, as in EFFECT_ACTIVE. */
+#define NOT_YET_ACTIVE(flags) ((((flags) >> 1) | ((flags) >> 2)) & 1)
+
+extern u32 Ov002_Random(u32 upperBound);
+extern u32 Card_GetIcon(int id);
+
+/* Picks one of the player's back row and field slots in the mask, or -1 without any. In order:
+ * a Field, Equip or Continuous card that is not active yet, a face-up card with flags 1 and 2
+ * clear, a card set this turn, any other face-down card, and last a slot at random. */
+int Ov002_AiPickBackRowTarget(int player, u32 mask) {
     int candidates[FIELD_SLOT + 1];
     int i, shift, swap, slot;
     int count = 0;
-    char *entry;
 
     shift = (player << 4) + FIRST_BACK_ROW;
     for (i = FIRST_BACK_ROW; i <= FIELD_SLOT; i++) {
@@ -26,40 +33,35 @@ int Ov002_AiPickBackRowTarget(int player, unsigned int mask) {
     }
     for (i = 0; i < count; i++) {
         slot = candidates[i];
-        entry = (char *)&DUEL + (player & 1) * sizeof(Ov002Player) + slot * sizeof(Ov002Slot);
-        if (((*(unsigned int *)(entry + 0x40) >> 1) | (*(unsigned int *)(entry + 0x40) >> 2)) & 1) {
-            int icon = Card_GetIcon(((Ov002Slot *)(entry + 0x30))->card.id);
+        if (NOT_YET_ACTIVE(DUEL.players[player & 1].slots[slot].flags)) {
+            int icon = Card_GetIcon(DUEL.players[player & 1].slots[slot].card.id);
             switch (icon) {
-            case 2:
-            case 3:
-            case 4:
+            case ICON_FIELD:
+            case ICON_EQUIP:
+            case ICON_CONTINUOUS:
                 return slot;
             }
         }
     }
     for (i = 0; i < count; i++) {
         slot = candidates[i];
-        entry = (char *)&DUEL + (player & 1) * sizeof(Ov002Player) + slot * sizeof(Ov002Slot);
-        if (*(unsigned short *)(entry + 0x38) != 0) {
-            if (!(((*(unsigned int *)(entry + 0x40) >> 1) | (*(unsigned int *)(entry + 0x40) >>
-                    2)) & 1)) {
+        if (DUEL.players[player & 1].slots[slot].faceUp != 0) {
+            if (!NOT_YET_ACTIVE(DUEL.players[player & 1].slots[slot].flags)) {
                 return slot;
             }
         }
     }
     for (i = 0; i < count; i++) {
         slot = candidates[i];
-        entry = (char *)&DUEL + (player & 1) * sizeof(Ov002Player) + slot * sizeof(Ov002Slot);
-        if (*(unsigned short *)(entry + 0x38) == 0) {
-            if (((*(unsigned int *)(entry + 0x40) >> 20) & 1)) {
+        if (DUEL.players[player & 1].slots[slot].faceUp == 0) {
+            if ((DUEL.players[player & 1].slots[slot].flags >> 20) & 1) { /* SLOT_SET_THIS_TURN */
                 return slot;
             }
         }
     }
     for (i = 0; i < count; i++) {
         slot = candidates[i];
-        entry = (char *)&DUEL + (player & 1) * sizeof(Ov002Player) + slot * sizeof(Ov002Slot);
-        if (*(unsigned short *)(entry + 0x38) == 0) {
+        if (DUEL.players[player & 1].slots[slot].faceUp == 0) {
             return slot;
         }
     }

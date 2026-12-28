@@ -1,168 +1,278 @@
 #include <runtime/stdio.h>
 #include <runtime/string.h>
 #include <runtime/string_compare.h>
+#include "game/buddy_service.h"
+#include "game/types.h"
 
-typedef struct { int a, b; } Pair;
-typedef struct registry_t { char pad[0x1ac]; Pair cb2, cb100, cb1, cb101; char pad2[0x264]; int serial; } registry_t;
-typedef struct { int serial, x4; char *x8, *xc; unsigned int address; int port; } Detail;
-typedef struct { int key, x4; Detail *detail; int xc; char *token; int count, x18; } Entry;
-typedef struct { int a, b; char *text; } Msg;
-typedef struct { int a, b; int serial; } SerialMsg;
-typedef struct { int a, b; char text[0x404]; } BigMsg;
-typedef struct { int a, b; char text[0x100]; } SmallMsg;
-typedef struct Owner Owner;
-typedef struct Src Src;
-extern void *GsMem_Alloc(int size);
-extern void GsMem_Free(void *block);
-extern int Gs_GetSeconds(int *out);
-extern char *Gs_DuplicateString(void *self);
-extern int func_02056b38(registry_t **pp, int key, int a2, char *text);
-extern int Gpi_QueueCallback(Owner **pp, Pair key, int a3, Src *src, int a5);
-extern void Gpi_QueueError(Owner **context, int arg, int kind);
-extern void *func_0205d6f8(char **pp, int key);
-extern void Gpi_SetErrorString(void *context, char *message);
-extern void Gpi_SetError(int *context, int error, int message);
-extern int Gpi_CopyCommandValue(char *line, char *key, char *out, int size);
-extern void Gpi_CopyString(char *dst, char *src, int capacity);
-extern int func_020aaddc(const char *s);
+/* The answers for the callbacks. All begin with the sender. */
+typedef struct {
+    int profileId;
+    int date;
+    char *text;
+} TextReply;
 
-extern char data_020fffec[], data_020ffff8[], data_02100000[], data_02100030[], data_02100034[], data_0210003c[], data_0210004c[], data_02100058[], data_0210005c[], data_02100064[], data_0210006c[], data_02100074[], data_02100078[], data_0210007c[];
-#define ERROR { Gpi_SetError((int *)pp, 1, (int)data_02100000); Gpi_QueueError((Owner **)pp, 3, 1); return 3; }
-#define NOMEM { Gpi_SetErrorString(pp, data_0210003c); return 1; }
-#define FIND(s, k) ((char *)strstr((unsigned char *)(s), (const unsigned char *)(k)))
-#define SEND(key, p, t) Gpi_QueueCallback((Owner **)pp, key, (int)(p), 0, t)
+typedef struct {
+    int profileId;
+    int date;
+    int index;              /* for Gp_GetBuddyStatus */
+} StatusReply;
 
-int Gpi_HandleBuddyMessage(registry_t **pp, char *input) {
-    int type, id, tag, result;
-    Detail *detail;
-    registry_t *owner = *pp;
-    Entry *entry;
+typedef struct {
+    int profileId;
+    int date;
+    char reason[0x404];     /* GP_REASON_SIZE and the padding */
+} RequestReply;
 
-    Pair key1, key101, key100, key2;
-    char number[0x10];
-    char buf[0x1000];
-    char text[0x100];
-    if (!Gpi_CopyCommandValue(input, data_020fffec, buf, 0x1000)) ERROR
-    type = atol(buf);
-    if (!Gpi_CopyCommandValue(input, data_02100030, buf, 0x1000)) ERROR
-    id = atol(buf);
-    if (Gpi_CopyCommandValue(input, data_02100034, buf, 0x1000)) tag = atol(buf);
-    else tag = Gs_GetSeconds(0);
+typedef struct {
+    int profileId;
+    int number;             /* |p| */
+    char text[0x100];       /* |l| */
+} Reply101;
+
+extern char gGpiBuddyMessageKey[];    /* \bm\ */
+extern char gGpiMessageKey[];    /* \msg\ */
+extern char gGpiBuddyUnexpectedDataError[];
+extern char gGpiBuddyMessageFromKey[];    /* \f\ */
+extern char gGpiDateKey[];    /* \date\ */
+extern char gGpiBuddyOutOfMemoryText[];
+extern char gGpiSignedMarker[];    /* |signed| */
+extern char gGpiStatusCodeTag[];    /* |s| */
+extern char gGpiStatusStringKey[];    /* |ss| */
+extern char gGpiLocationStringKey[];    /* |ls| */
+extern char gGpiIpKey[];    /* |ip| */
+extern char gGpiBuddyPTag[];    /* |p| */
+extern char gGpiMessage101TextTag[];    /* |l| */
+extern char gGpiPongMessageText[];    /* 1 */
+
+#define RETURN_UNEXPECTED_DATA { \
+    Gpi_SetError(connection, GP_ERROR_UNEXPECTED_DATA, gGpiBuddyUnexpectedDataError); \
+    Gpi_QueueError(connection, GP_CONNECTION_FAILED, GP_FATAL); \
+    return GP_CONNECTION_FAILED; \
+}
+#define RETURN_OUT_OF_MEMORY { \
+    Gpi_SetErrorString(connection, gGpiBuddyOutOfMemoryText); \
+    return GP_OUT_OF_MEMORY; \
+}
+#define FIND(text, part) ((char *)strstr((u8 *)(text), (const u8 *)(part)))
+
+/* Handles a message that another player, or the server for one, has sent (\bm\type\f\sender). The
+ * game is only told if it has set the callback for the type. */
+int Gpi_HandleBuddyMessage(GpConnection **connection, char *line) {
+    int type, profileId, date, result;
+    GpBuddy *buddy;
+    GpConnection *c = *connection;
+    GpProfile *profile;
+
+    GpCallback onText, on101, onStatus, onRequest;
+    char number[16];
+    char message[0x1000];
+    char text[GP_STATUS_SIZE];
+
+    if (!Gpi_CopyCommandValue(line, gGpiBuddyMessageKey, message, sizeof(message))) {
+        RETURN_UNEXPECTED_DATA
+    }
+    type = atol(message);
+    if (!Gpi_CopyCommandValue(line, gGpiBuddyMessageFromKey, message, sizeof(message))) {
+        RETURN_UNEXPECTED_DATA
+    }
+    profileId = atol(message);
+    if (Gpi_CopyCommandValue(line, gGpiDateKey, message, sizeof(message))) {
+        date = atol(message);
+    } else {
+        date = Gs_GetSeconds(0);
+    }
     switch (type) {
-    case 1: {
-        Msg *m;
-        key1 = owner->cb1;
-        if (!key1.a) break;
-        m = (Msg *)GsMem_Alloc(0xc);
-        if (!m) NOMEM
-        if (!Gpi_CopyCommandValue(input, data_020ffff8, buf, 0x1000)) ERROR
-        m->text = GsMem_Alloc(func_020aaddc(buf)+1);
-        if (!m->text) NOMEM
-        strcpy(m->text, buf);
-        m->a = id;
-        m->b = tag;
-        result = SEND(key1, m, 2);
-        if (result) return result;
+    case BUDDY_MESSAGE_TEXT: {
+        TextReply *reply;
+
+        onText = c->callbacks[GP_CALLBACK_BUDDY_MESSAGE];
+        if (!onText.function) {
+            break;
+        }
+        reply = (TextReply *)GsMem_Alloc(sizeof(TextReply));
+        if (!reply) {
+            RETURN_OUT_OF_MEMORY
+        }
+        if (!Gpi_CopyCommandValue(line, gGpiMessageKey, message, sizeof(message))) {
+            RETURN_UNEXPECTED_DATA
+        }
+        reply->text = GsMem_Alloc(func_020aaddc(message) + 1);
+        if (!reply->text) {
+            RETURN_OUT_OF_MEMORY
+        }
+        strcpy(reply->text, message);
+        reply->profileId = profileId;
+        reply->date = date;
+        result = Gpi_QueueCallback(connection, onText, reply, 0, CALLBACK_BUDDY_MESSAGE);
+        if (result) {
+            return result;
+        }
         break;
     }
-    case 2: {
-        entry = func_0205d6f8((char **)pp, id);
+    case BUDDY_MESSAGE_REQUEST: {
+        profile = Gpi_GetOrCreateProfile(connection, profileId);
+        char *signature;
+        RequestReply *reply;
+
+        if (!profile) {
+            RETURN_OUT_OF_MEMORY
+        }
+        if (!Gpi_CopyCommandValue(line, gGpiMessageKey, message, sizeof(message))) {
+            RETURN_UNEXPECTED_DATA
+        }
+        /* The reason ends where |signed| begins; 32 characters follow it. */
+        signature = FIND(message, gGpiSignedMarker);
+        if (!signature) {
+            RETURN_UNEXPECTED_DATA
+        }
+        *signature = 0;
+        if (func_020aaddc(signature + 8) != 32) {
+            RETURN_UNEXPECTED_DATA
+        }
+        GsMem_Free(profile->authSignature);
+        profile->authSignature = 0;
+        profile->authSignature = Gs_DuplicateString(signature + 8);
+        profile->requestCount++;
+        onRequest = c->callbacks[GP_CALLBACK_BUDDY_REQUEST];
+        if (!onRequest.function) {
+            break;
+        }
+        reply = (RequestReply *)GsMem_Alloc(sizeof(RequestReply));
+        if (!reply) {
+            RETURN_OUT_OF_MEMORY
+        }
+        Gpi_CopyString(reply->reason, message, GP_REASON_SIZE);
+        reply->profileId = profileId;
+        reply->date = date;
+        result = Gpi_QueueCallback(connection, onRequest, reply, 0, CALLBACK_BUDDY_REQUEST);
+        if (result) {
+            return result;
+        }
+        break;
+    }
+    case BUDDY_MESSAGE_STATUS: {
+        profile = Gpi_GetOrCreateProfile(connection, profileId);
+        StatusReply *reply;
+
+        if (!profile) {
+            RETURN_OUT_OF_MEMORY
+        }
+        if (!profile->buddy) {
+            profile->buddy = GsMem_Alloc(sizeof(GpBuddy));
+            if (!profile->buddy) {
+                RETURN_OUT_OF_MEMORY
+            }
+            __builtin__clear((unsigned char *)profile->buddy, sizeof(GpBuddy));
+            profile->buddy->index = c->profileList.numBuddies++;
+        }
+        buddy = profile->buddy;
+        if (!Gpi_CopyCommandValue(line, gGpiMessageKey, message, sizeof(message))) {
+            RETURN_UNEXPECTED_DATA
+        }
+        if (!Gpi_CopyCommandValue(message, gGpiStatusCodeTag, number, sizeof(number))) {
+            RETURN_UNEXPECTED_DATA
+        }
+        buddy->status = atol(number);
+        GsMem_Free(buddy->statusString);
+        buddy->statusString = 0;
+        if (!Gpi_CopyCommandValue(message, gGpiStatusStringKey, text, sizeof(text))) {
+            text[0] = 0;
+        }
+        buddy->statusString = Gs_DuplicateString(text);
+        if (!buddy->statusString) {
+            RETURN_OUT_OF_MEMORY
+        }
+        GsMem_Free(buddy->locationString);
+        buddy->locationString = 0;
+        if (!Gpi_CopyCommandValue(message, gGpiLocationStringKey, text, sizeof(text))) {
+            text[0] = 0;
+        }
+        buddy->locationString = Gs_DuplicateString(text);
+        if (!buddy->locationString) {
+            RETURN_OUT_OF_MEMORY
+        }
+        if (!Gpi_CopyCommandValue(message, gGpiIpKey, number, sizeof(number))) {
+            buddy->address = 0;
+        } else {
+            /* Reverses the byte order; the original reads the number again for each byte. */
+            unsigned int a, b, d, e;
+
+            a = atol(number);
+            b = atol(number);
+            d = atol(number);
+            e = atol(number);
+            buddy->address = ((((d >> 24) & 0xff) | ((e >> 8) & 0xff00)) | ((b << 8) & 0xff0000)) |
+                             ((a << 24) & 0xff000000);
+        }
+        if (!Gpi_CopyCommandValue(message, gGpiBuddyPTag, number, sizeof(number))) {
+            buddy->port = 0;
+        } else {
+            unsigned short port = atol(number);
+
+            buddy->port = (unsigned short)(((port >> 8) & 0xff) | ((port << 8) & 0xff00));
+        }
+        onStatus = c->callbacks[GP_CALLBACK_BUDDY_STATUS];
+        if (!onStatus.function) {
+            break;
+        }
+        reply = (StatusReply *)GsMem_Alloc(sizeof(StatusReply));
+        if (!reply) {
+            RETURN_OUT_OF_MEMORY
+        }
+        reply->profileId = profileId;
+        reply->index = buddy->index;
+        reply->date = date;
+        result = Gpi_QueueCallback(connection, onStatus, reply, 0, CALLBACK_BUDDY_STATUS);
+        if (result) {
+            return result;
+        }
+        break;
+    }
+    case BUDDY_MESSAGE_101: {
         char *p;
-        BigMsg *m;
-        if (!entry) NOMEM
-        if (!Gpi_CopyCommandValue(input, data_020ffff8, buf, 0x1000)) ERROR
-        p = FIND(buf, data_0210004c);
-        if (!p) ERROR
-        *p = 0;
-        if (func_020aaddc(p+8)!=0x20) ERROR
-        GsMem_Free(entry->token);
-        entry->token = 0;
-        entry->token = Gs_DuplicateString(p+8);
-        entry->count++;
-        key2 = owner->cb2;
-        if (!key2.a) break;
-        m = (BigMsg *)GsMem_Alloc(0x40c);
-        if (!m) NOMEM
-        Gpi_CopyString(m->text, buf, 0x401);
-        m->a = id;
-        m->b = tag;
-        result = SEND(key2, m, 6);
-        if (result) return result;
-        break;
-    }
-    case 100: {
-        entry = func_0205d6f8((char **)pp, id);
-        SerialMsg *m;
-        if (!entry) NOMEM
-        if (!entry->detail) {
-            entry->detail = GsMem_Alloc(0x18);
-            if (!entry->detail) NOMEM
-            __builtin__clear((unsigned char *)entry->detail, sizeof(Detail));
-            entry->detail->serial = owner->serial++;
+        int value;
+        Reply101 *reply;
+
+        if (!Gpi_CopyCommandValue(line, gGpiMessageKey, message, sizeof(message))) {
+            RETURN_UNEXPECTED_DATA
         }
-        detail = entry->detail;
-        if (!Gpi_CopyCommandValue(input, data_020ffff8, buf, 0x1000)) ERROR
-        if (!Gpi_CopyCommandValue(buf, data_02100058, number, 0x10)) ERROR
-        detail->x4 = atol(number);
-        GsMem_Free(detail->x8);
-        detail->x8 = 0;
-        if (!Gpi_CopyCommandValue(buf, data_0210005c, text, 0x100)) text[0] = 0;
-        detail->x8 = Gs_DuplicateString(text);
-        if (!detail->x8) NOMEM
-        GsMem_Free(detail->xc);
-        detail->xc = 0;
-        if (!Gpi_CopyCommandValue(buf, data_02100064, text, 0x100)) text[0] = 0;
-        detail->xc = Gs_DuplicateString(text);
-        if (!detail->xc) NOMEM
-        if (!Gpi_CopyCommandValue(buf, data_0210006c, number, 0x10)) detail->address = 0;
-        else {
-            unsigned int a, b, c, d;
-            a = atol(number); b = atol(number);
-            c = atol(number); d = atol(number);
-            detail->address = ((((c>>24)&0xff)|((d>>8)&0xff00))|((b<<8)&0xff0000))|((a<<24)&0xff000000);
+        p = FIND(message, gGpiBuddyPTag);
+        if (!p) {
+            RETURN_UNEXPECTED_DATA
         }
-        if (!Gpi_CopyCommandValue(buf, data_02100074, number, 0x10)) detail->port = 0;
-        else {
-            unsigned short a = atol(number);
-            detail->port = (unsigned short)(((a>>8)&0xff)|((a<<8)&0xff00));
+        if (!p[3]) {
+            RETURN_UNEXPECTED_DATA
         }
-        key100 = owner->cb100;
-        if (!key100.a) break;
-        m = (SerialMsg *)GsMem_Alloc(0xc);
-        if (!m) NOMEM
-        m->a = id;
-        m->serial = detail->serial;
-        m->b = tag;
-        result = SEND(key100, m, 5);
-        if (result) return result;
+        value = atol(p + 3);
+        p = FIND(message, gGpiMessage101TextTag);
+        if (!p) {
+            text[0] = 0;
+        } else {
+            Gpi_CopyString(text, p + 3, sizeof(text));
+        }
+        on101 = c->callbacks[GP_CALLBACK_4];
+        if (!on101.function) {
+            break;
+        }
+        reply = (Reply101 *)GsMem_Alloc(sizeof(Reply101));
+        if (!reply) {
+            RETURN_OUT_OF_MEMORY
+        }
+        reply->profileId = profileId;
+        reply->number = value;
+        strcpy(reply->text, text);
+        result = Gpi_QueueCallback(connection, on101, reply, 0, CALLBACK_PLAIN);
+        if (result) {
+            return result;
+        }
         break;
     }
-    case 101: {
-        char *p; int value;
-        SmallMsg *m;
-        if (!Gpi_CopyCommandValue(input, data_020ffff8, buf, 0x1000)) ERROR
-        p = FIND(buf, data_02100074);
-        if (!p) ERROR
-        if (!p[3]) ERROR
-        value = atol(p+3);
-        p = FIND(buf, data_02100078);
-        if (!p) text[0] = 0;
-        else Gpi_CopyString(text, p+3, 0x100);
-        key101 = owner->cb101;
-        if (!key101.a) break;
-        m = (SmallMsg *)GsMem_Alloc(0x108);
-        if (!m) NOMEM
-        m->a = id;
-        m->b = value;
-        strcpy(m->text, text);
-        result = SEND(key101, m, 0);
-        if (result) return result;
+    case BUDDY_MESSAGE_PING:
+        if (!Gpi_CopyCommandValue(line, gGpiMessageKey, message, sizeof(message))) {
+            RETURN_UNEXPECTED_DATA
+        }
+        Gpi_RouteBuddyMessage(connection, profileId, BUDDY_MESSAGE_PONG, gGpiPongMessageText);
         break;
     }
-    case 102:
-        if (!Gpi_CopyCommandValue(input, data_020ffff8, buf, 0x1000)) ERROR
-        func_02056b38(pp, id, 0x67, data_0210007c);
-        break;
-    }
-    return 0;
+    return GP_NO_ERROR;
 }

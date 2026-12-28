@@ -2,16 +2,16 @@
 #include <nitro/mi.h>
 
 extern int gGxDmaChannel;
-extern int data_021a6334;
-extern int data_021a6330;
-extern int data_021a632c;
+extern int gGX_LoadBgExtPlttBank;
+extern int gGxBgExtPlttLoadAddress;
+extern int gGxBgExtPlttStartOffset;
 
 void GX_EndLoadBGExtPltt(void) {
     if (gGxDmaChannel != -1) {
         MI_WaitDma(gGxDmaChannel);
     }
-    GX_SetBankForBGExtPltt(data_021a6334);
-    data_021a6334 = 0;
-    data_021a6330 = 0;
-    data_021a632c = 0;
+    GX_SetBankForBGExtPltt(gGX_LoadBgExtPlttBank);
+    gGX_LoadBgExtPlttBank = 0;
+    gGxBgExtPlttLoadAddress = 0;
+    gGxBgExtPlttStartOffset = 0;
 }

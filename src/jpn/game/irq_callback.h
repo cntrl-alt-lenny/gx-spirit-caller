@@ -1,4 +1,4 @@
-/* game/irq_callback.h: the callbacks for DMA and timer interrupts, data_021a6274.
+/* game/irq_callback.h: the callbacks for DMA and timer interrupts, gOsiDmaTimerCallbacks.
  *
  * It is one table of 8 entries: 0 to 3 for DMA channels 0 to 3, 4 to 7 for timers 0 to 3. OSi_PostIrqEvent
  * takes one index for both kinds, and OS_SetIrqFunction fills both parts from the same base. The names are
@@ -14,7 +14,12 @@ typedef struct {
     void *arg;
 } IrqCallbackInfo;                  /* 0xc bytes */
 
-extern IrqCallbackInfo data_021a6274[8];
+extern IrqCallbackInfo gOsiDmaTimerCallbacks[8];
+
+/* The interrupts that have come, one bit each, for OS_WaitIrq. Near the end of the fast data memory
+ * (DTCM), which starts at data_027e0000. */
+extern unsigned char data_027e0000[];
+#define IRQ_CHECK_FLAGS (*(unsigned int *)((unsigned int)data_027e0000 + 0x3ff8))
 
 extern void OSi_EnterTimerCallback(unsigned long timer, IrqCallback callback, void *arg);
 extern void OSi_EnterDmaCallback(int channel, IrqCallback callback, void *arg);

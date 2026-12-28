@@ -16,7 +16,7 @@ typedef unsigned int   u32;
  * The dominant Cluster-A globals. Stride between players is 0x868; index
  * a player's region with (player & 1) * 0x868 as a BYTE offset.            */
 #ifdef GAME_OV002_DUEL_H_
-/* game/ov002_duel.h came first and has declared data_ov002_022cf08c. */
+/* game/ov002_duel.h came first and has declared gOv002_Duel. */
 #elif defined(M2C_CONTEXT_BUILD)
 struct Ov002022cf16c {
     /* omitted overlapping field at +0x0 */
@@ -43,13 +43,13 @@ struct Ov002022cf16c {
     char _pad5[12];
     int f_894;  /* +0x894, 5 site(s) */
 };
-extern struct Ov002022cf16c data_ov002_022cf08c;
+extern struct Ov002022cf16c gOv002_Duel;
 #else
-extern char data_ov002_022cf08c[];   /* row table (0x868/player) [member3] */
+extern char gOv002_Duel[];   /* row table (0x868/player) [member3] */
 #endif
-extern int  data_ov002_022cf09c[];   /* per-player count table (0x260 list) [member2] */
-extern char data_ov002_022cf098[];   /* per-player event count table */
-extern int  data_ov002_022cf0a4[];   /* per-player count used by Ov002_AddToExtraDeck */
+extern int  gOv002_Duel_DeckCount[];   /* per-player count table (0x260 list) [member2] */
+extern char gOv002_HandCounts[];   /* per-player event count table */
+extern int  gOv002_Duel_ExtraCount[];   /* per-player count used by Ov002_AddToExtraDeck */
 #ifdef M2C_CONTEXT_BUILD
 struct Ov002022ce950 {
     u16 f_0;  /* +0x0, 73 site(s) */
@@ -63,9 +63,9 @@ struct Ov002022ce950 {
     int f_814;  /* +0x814, 10 site(s) */
     int f_818;  /* +0x818, 28 site(s) -- 21/27 loads read the full word unnarrowed, 6/27 narrow to [(13, 0)] */
 };
-extern struct Ov002022ce950 data_ov002_022ce870;
+extern struct Ov002022ce950 gOv002_CommandQueue;
 #else
-extern char data_ov002_022ce870[];   /* per-player field table (+0x80c scalar) [member1] */
+extern char gOv002_CommandQueue[];   /* per-player field table (+0x80c scalar) [member1] */
 #endif
 /* Typing the extern as the mined struct VALUE (not char[]) in this branch only -- never defined during
  * a real build, see tools/m2c_feed.py's build_context() -- is what actually makes m2c render named
@@ -78,11 +78,11 @@ extern struct Ov002D016c data_ov002_022d008c;
 #else
 extern char data_ov002_022d008c[];   /* per-player field table (+0xcec scalar) [member1*] */
 #endif
-extern char data_ov002_022cf0c4[];   /* per-player field table */
+extern char gOv002_Duel_SlotActive[];   /* per-player field table */
 #ifdef M2C_CONTEXT_BUILD
-extern struct Ov002Ce288 data_ov002_022ce1a8;
+extern struct Ov002Ce288 gOv002_Chain;
 #else
-extern char data_ov002_022ce1a8[];   /* per-player field table */
+extern char gOv002_Chain[];   /* per-player field table */
 #endif
 #ifdef M2C_CONTEXT_BUILD
 struct Ov002022cd3f4 {
@@ -149,9 +149,11 @@ struct Ov002Slot { unsigned int id : 13; };
 struct Ov002Self { u16 f0; u16 b0 : 1; };
 
 
-/* 0x868 sub-row accessors — pass the card, side and slot through.     */
-extern int  func_ov002_021c1e10(struct Ov002Self *card, int side, int slot); /* [member2] */
-extern int  func_ov002_021c1d64(struct Ov002Self *self, int player, int idx); /* [member1] */
+struct Ov002Effect; /* game/ov002_effect.h */
+
+/* 0x868 sub-row accessors — pass the effect, player and slot through. */
+extern int  Ov002_CanTargetSlot(struct Ov002Effect *effect, int player, int slot); /* [member2] */
+extern int  Ov002_IsSlotUnaffectedByEffect(struct Ov002Effect *effect, int player, int slot); /* [member1] */
 
 /* command sink: r0 = command id, r1..r3 = (often packed) payload.          */
 extern int  Ov002_StartScreenCommand(int command, int args, int b, int c);   /* [member1] */
@@ -163,15 +165,39 @@ extern void Ov002_AddToCardList(int player, int area, int sourceIndex);         
 extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 
 /* --- sinks already matched on main (signatures are ground-truth) -------- */
-extern int  Ov002_IsZoneUsable(int side, int slot);            /* slot-ready */
-extern int  Ov002_CanActivateSpecialSummonWithFreeZone(struct Ov002Self *effect, int unused1);
+extern int  Ov002_IsZoneUsable(int player, int slot);            /* slot-ready */
+extern int  Ov002_CanActivateSpecialSummonWithFreeZone(struct Ov002Effect *effect, struct Ov002Effect *unusedContext);
 extern int  Ov002_CanSpecialSummon(int a); /* calls Ov002_CanSpecialSummonExceptSource */
-extern void Ov002_CopyCardWord(int *dst, const int *src);       /* [shipped] *dst = *src */
 
-extern int  data_ov002_022cd664[];   /* flags tested by Ov002_ShowPrompt */
-extern u16  data_ov002_022ce640[];   /* fallback ring for Ov002_GetTargetSlot */
+extern int  gOv002_PlayerTypes[];   /* flags tested by Ov002_ShowPrompt */
+extern u16  gOv002_ExtraTargets[];   /* fallback ring for Ov002_GetTargetSlot */
 
-/* Cast the shared byte arrays for field access without changing their declarations. */
+/* d008c / ce1a8 are per-player FIELD tables (declared char[] above).
+ *
+ * The `char[]` externs above are UNTOUCHED — 20 already-matched TUs
+ * here `#include "ov002_core.h"` and cast-offset into `data_ov002_022d008c`
+ * / `gOv002_Chain` directly; re-typing either extern to a struct
+ * would conflict with that char[] declaration the moment BOTH are in
+ * scope in the same TU (verified: a same-symbol, different-type
+ * redeclaration is a hard C constraint violation, not shadowing — a
+ * standard-C syntax check on exactly this pattern confirms it errors).
+ * The ~5 existing files that already want struct-style access instead
+ * don't include core.h at all today, for the same reason.
+ *
+ * So the structs below are reached through a cast-pointer macro, not a
+ * redeclared extern — semantically identical to what every existing
+ * `*(TYPE *)(data_ov002_022d008c + N)` site already does by hand, just
+ * through one shared, comprehensively-mined layout instead of
+ * re-deriving a partial view (or a from-scratch `struct g016c { ... }`)
+ * per file:
+ *     D016C->rand_state             // was *(int*)(data_ov002_022d008c+0xce4)
+ *     CE288->f_5a8                  // was *(int*)(gOv002_Chain+0x5a8)
+ * Two offsets in each struct (marked below) had a MINORITY of access
+ * sites narrow the field with a lsl/lsr shift pair while the majority
+ * read it as a plain word; the emitted type follows the majority
+ * (matches every already-shipped reference checked), but the minority
+ * sites are worth a second look.
+ */
 
 struct Ov002D016c {
     char _pad0[2];
@@ -294,7 +320,7 @@ struct Ov002Ce288 {
     int f_6b4;
     int f_6b8;
 };
-#define CE288 ((struct Ov002Ce288 *)data_ov002_022ce1a8)
+#define CE288 ((struct Ov002Ce288 *)gOv002_Chain)
 
 /* hub: gate on a flag table, then post a command (84 band callers). */
 extern void Ov002_ShowPrompt(int player, int text);
@@ -306,20 +332,20 @@ extern int  Ov002_IsTargetPicked(void);                           /* [shipped] *
 extern void Ov002_QueueDeckShuffle(int player);
 
 /* game-state tickers (no args) — read ce1a8/d008c, may post via Ov002_SendLinkMessage. */
-extern void func_ov002_021e2b6c(void);                       /* [shipped] */
-extern void func_ov002_021e2a4c(void);                       /* [shipped] */
+extern void Ov002_EndEventGroup(void);                       /* [shipped] */
+extern void Ov002_BeginEventGroup(void);                       /* [shipped] */
 
 /* node / VBits accessor: arr8[idx] for idx<5 else ce640 ring. */
-struct node;
-extern u16  Ov002_GetTargetSlot(struct node *node, int idx);            /* [shipped] */
+struct Ov002Effect;
+extern u16  Ov002_GetTargetSlot(struct Ov002Effect *effect, int index); /* [shipped] */
 
 /* Send a message with a header, payload and byte count. */
 /* [shipped via 021e2b6c] */
 extern void Ov002_SendLinkMessage(int message, int header, u16 *payload, int bytes);
 
 /* accessor guard + sink used by band-sized 0x868 accessors (pass-through). */
-extern int  Ov002_IsTrapMonster(int player, int idx);
-extern int  func_ov002_021c1fa4(struct Ov002Self *card, int side, int slot, int check);
+extern int  Ov002_IsTrapMonster(int player, int slot);
+extern int  func_ov002_021c1fa4(struct Ov002Effect *card, int side, int slot, int check);
 
 /* Compiler notes for overlay 2.
  * THE LEVER (re-confirmed, dominant): an ov002 forwarder keeps its incoming args
@@ -423,7 +449,7 @@ extern int  func_ov002_021c1fa4(struct Ov002Self *card, int side, int slot, int 
  *    Ov002_CanActivatePhotonGeneratorUnit); frameless predicates too
  *    (Ov002_CanActivateForcedRequisition, 02205cd8). And even when
  *    the structure matches, the register allocation can differ.
- * Use the declared parameter and result types (func_ov002_021c1d64(self,a,b); Ov002_GetTargetSlot
+ * Use the declared parameter and result types (Ov002_IsSlotUnaffectedByEffect(self,a,b); Ov002_GetTargetSlot
  * returns u16).
  */
 

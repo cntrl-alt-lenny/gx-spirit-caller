@@ -5,7 +5,8 @@
  * second `mov r2, #0` — saves nothing but is the standard emit.
  */
 
-extern int Ov002_CountSpellsAndTrapsWithFilters(int player, int b, int c, int extra);
+extern int Ov002_CountSpellsAndTrapsWithFilters(int player, int countFaceUp, int countFaceDown,
+        int includeFieldZone);
 
 int Ov002_CountSpellsAndTraps(int a) {
     return Ov002_CountSpellsAndTrapsWithFilters(a, 0, 0, 1);

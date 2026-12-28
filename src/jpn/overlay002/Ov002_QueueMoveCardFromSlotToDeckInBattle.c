@@ -1,34 +1,41 @@
+#include "../game/ov002_battle.h"
 #include "game/ov002_command_ids.h"
+#include "../game/ov002_effect_steps.h"
 
-typedef unsigned short u16;
-typedef struct { unsigned int id:13; unsigned int side:1; unsigned int unused:8; unsigned int index:8; unsigned int rest:2; unsigned int tail[4]; } Obj;
-typedef struct { u16 f0; u16 flag0:1; u16 field:5; u16 :10; } Card021c1e44;
-extern int Ov002_GetBattleCardIdBeforeAliases(Obj *p);
+extern int Ov002_GetBattleCardIdBeforeAliases(Ov002Slot *p);
 extern int Card_IsToken(int id);
-extern int func_ov002_021c1d64(Card021c1e44 *a0, int a1, int a2);
-extern void Ov002_QueueCommand(u16 command, u16 a1, u16 a2, u16 a3);
-extern void Ov002_QueueDependentDepartures(Obj *self, int, int, int mode);
-extern int gOv002_Battle[];
-extern Obj gOv002_SavedBattleSlots[];
-int Ov002_QueueMoveCardFromSlotToDeckInBattle(Card021c1e44 *card, int idx) {
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
+extern void Ov002_QueueDependentDepartures(Ov002Slot *self, int player, int slot, int flags);
+
+/* An Ov002MoveLocation packed into one command argument. */
+#define MOVE_LOCATION(player, area, index) \
+    (((player) & 1) | (((area) & 0x1f) << 1) | ((index) << 6))
+
+/* Sends the battle's attacker (combatant 0) or target (1) to its owner's deck. A Token is
+ * destroyed instead. Returns 0 if the effect cannot touch the card or there is none. */
+int Ov002_QueueMoveCardFromSlotToDeckInBattle(Ov002Effect *effect, int combatant) {
     unsigned long flags = 0;
-    int side = idx == 0 ? gOv002_Battle[0] : gOv002_Battle[1];
-    int pos = idx == 0 ? gOv002_Battle[7] : gOv002_Battle[8];
-    int id = Ov002_GetBattleCardIdBeforeAliases(&gOv002_SavedBattleSlots[idx]);
-    int packed = gOv002_SavedBattleSlots[idx].index * 2 + gOv002_SavedBattleSlots[idx].side;
-    if (func_ov002_021c1d64(card, side, pos) != 0) return 0;
+    int player = combatant == 0 ? BATTLE.player : BATTLE.other;
+    int slot = combatant == 0 ? BATTLE.slot : BATTLE.otherSlot;
+    int id = Ov002_GetBattleCardIdBeforeAliases(&BATTLE.savedSlots[combatant]);
+    int copy = COPY(BATTLE.savedSlots[combatant].card);
+
+    if (Ov002_IsSlotUnaffectedByEffect(effect, player, slot) != 0) return 0;
     if (id != 0) {
         if (Card_IsToken(id) != 0) {
-            Ov002_QueueCommand((u16)((side ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_DESTROY_CARD),
-                    (u16)((pos & 0xff) | 0xff00), 0x10, (u16)packed);
+            /* 0x10 is none of the destination areas. */
+            Ov002_QueueCommand((u16)((player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_DESTROY_CARD),
+                    (u16)((slot & 0xff) | 0xff00), 0x10, (u16)copy);
         } else {
-            int owner = card->flag0;
-            int bit = gOv002_SavedBattleSlots[idx].side;
-            if (owner != side) flags |= 1;
-            Ov002_QueueCommand(DUEL_CMD_MOVE_CARD_FROM_SLOT, (u16)((side & 1) |
-                    ((pos & 0x1f) << 1) | 0xffc0), (u16)((bit & 1) | 0x5a), (u16)flags);
+            int effectPlayer = effect->player;
+            int owner = BATTLE.savedSlots[combatant].card.player;
+
+            if (effectPlayer != player) flags |= 1;
+            Ov002_QueueCommand(DUEL_CMD_MOVE_CARD_FROM_SLOT,
+                    (u16)MOVE_LOCATION(player, slot, 0x3ff), (u16)MOVE_LOCATION(owner, DECK, 1),
+                    (u16)flags);
         }
-        Ov002_QueueDependentDepartures(&gOv002_SavedBattleSlots[idx], side, pos, flags);
+        Ov002_QueueDependentDepartures(&BATTLE.savedSlots[combatant], player, slot, flags);
         return 1;
     }
     return 0;

@@ -1,8 +1,11 @@
 #include "../game/ov002_board.h"
 
-extern Ov002BoardCard *Ov002_FetchBoardCardEntry(void *board, int player, int area, int index);
-extern void Ov002_SetBoardCursor(void *board, int player, int area, int index);
-extern int Sound_PlayEffect(int sound, int slot, int value, int flags);
+extern Ov002BoardCard *Ov002_FetchBoardCardEntry(Ov002BoardEntries *board, int player, int area,
+        int index);
+struct Ov002BoardView;
+extern void Ov002_SetBoardCursor(struct Ov002BoardView *board, int player, int area, int index);
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 void Ov002_ChangeBoardCardPosition(void *board, Ov002BoardLocation *location) {
     Ov002BoardCard *card = Ov002_FetchBoardCardEntry(board, location->player, location->area,

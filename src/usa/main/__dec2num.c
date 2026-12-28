@@ -1,117 +1,113 @@
-/* Read groups of eight digits, scale by a
- * power of five and the binary exponent, then step one ulp at a time until the
+/* The double nearest to a decimal of digit characters ('I', 'N' and '0' included): read groups of
+ * eight digits, scale by a power of five and the binary exponent, then step one ulp at a time until
  * two neighbouring doubles bracket the decimal and pick the nearer one. */
-typedef unsigned char u8;
+#include "game/base_ten.h"
+
 typedef unsigned int u32;
 typedef unsigned long long u64;
-typedef struct BaseTen {
-    signed char negative;
-    u8 unk01;
-    short power10;
-    u8 used;
-    u8 digitBytes[32];
-} BaseTen;
 
-extern double func_020aff40(double x, double sign);
-extern double func_020b0044(double x, int exp);
-extern double func_020b0290(double base, double exp);
-extern void __str2dec(BaseTen *d, const char *s, int exp);
-extern int __equals_dec(BaseTen *left, BaseTen *right);
-extern int __less_dec(BaseTen *left, BaseTen *right);
-extern void __minus_dec(BaseTen *difference, BaseTen *larger, BaseTen *smaller);
+#define DOUBLE_SIGN_BIT 0x8000000000000000ULL
+#define DOUBLE_INFINITY_BITS 0x7ff0000000000000ULL
+#define DOUBLE_QUIET_NAN_BIT 0x0008000000000000ULL
+#define DOUBLE_MAX_BITS 0x7fefffffffffffffULL
+
+extern double Runtime_CopyDoubleSign(double magnitude, double sign);
+extern double Runtime_ScaleDoubleByPowerOfTwo(double x, int n);
+extern double Runtime_Power(double x, double y);
+extern void __str2dec(BaseTen *out, const char *text, int power10);
+extern int __equals_dec(const BaseTen *left, const BaseTen *right);
+extern int __less_dec(const BaseTen *left, const BaseTen *right);
+extern void __minus_dec(BaseTen *difference, const BaseTen *larger, const BaseTen *smaller);
 extern void __num2dec_internal(BaseTen *out, double value);
 extern int __fpclassifyd(double value);
-extern double _dadd(double a, double b);
-extern double _dflt(int x);
-extern double _dfltu(unsigned int x);
-extern double _dmul(double a, double b);
-extern double _dsub(double a, double b);
-extern double _f2d(float x);
-extern double _ddiv(double a, double b);
-extern float data_02102754;
-extern double data_02102a28[]; /* 1e1..1e8 */
-extern char data_02102b3c[];
+extern int gFloatInfinity; /* the bits of +infinity as a float */
+extern double gDec2NumPowersOfTen[]; /* 1e1..1e8 */
+extern char gDec2NumOverflowLimitDigits[];
 
 static inline void DivideBy(double *x, double by) {
-    *x = _ddiv(*x, by);
+    *x = *x / by;
 }
 
 static inline void MultiplyBy(double *x, double by) {
-    *x = _dmul(*x, by);
+    *x = *x * by;
 }
 
-double __dec2num(BaseTen *d) {
-    if (d->used == 0) {
-        return func_020aff40(0.0, d->negative == 0 ? 1.0 : -1.0);
+double __dec2num(const BaseTen *decimal) {
+    if (decimal->used == 0) {
+        return Runtime_CopyDoubleSign(0.0, decimal->negative == 0 ? 1.0 : -1.0);
     }
-    switch (d->digitBytes[0]) {
+    switch (decimal->digitBytes[0]) {
     case '0':
-        return func_020aff40(0.0, d->negative == 0 ? 1.0 : -1.0);
+        return Runtime_CopyDoubleSign(0.0, decimal->negative == 0 ? 1.0 : -1.0);
     case 'I':
-        return func_020aff40(_f2d(data_02102754), d->negative == 0 ? 1.0 : -1.0);
+        return Runtime_CopyDoubleSign(*(float *)&gFloatInfinity,
+                                      decimal->negative == 0 ? 1.0 : -1.0);
         case 'N': {
             double result;
             u64 *bits = (u64 *)& result;
 
-            *bits = 0x7ff0000000000000ULL;
-            if (d->negative) {
-                *bits |= 0x8000000000000000ULL;
+            *bits = DOUBLE_INFINITY_BITS;
+            if (decimal->negative) {
+                *bits |= DOUBLE_SIGN_BIT;
             }
-            *bits |= 0x0008000000000000ULL;
+            *bits |= DOUBLE_QUIET_NAN_BIT;
             return result;
         }
     }
     {
-        BaseTen dec = *d;
-        u8 *i = dec.digitBytes;
-        u8 *end = i + dec.used;
+        BaseTen digits = *decimal;
+        unsigned char *digit = digits.digitBytes;
+        unsigned char *end = digit + digits.used;
         double guess;
         int exponent;
 
-        for (; i < end; i++) {
-            *i -= '0';
+        for (; digit < end; digit++) {
+            *digit -= '0';
         }
-        dec.power10 += dec.used - 1;
-        exponent = dec.power10;
+        /* From the power of the last digit to the power of the first. */
+        digits.power10 += digits.used - 1;
+        exponent = digits.power10;
         {
-            BaseTen max;
+            BaseTen largest;
 
-            __str2dec(&max, data_02102b3c, 0x134);
-            if (__less_dec(&max, &dec)) {
-                return func_020aff40(_f2d(data_02102754), d->negative == 0 ? 1.0 : -1.0);
+            __str2dec(&largest, gDec2NumOverflowLimitDigits, 308);
+            if (__less_dec(&largest, &digits)) {
+                return Runtime_CopyDoubleSign(*(float *)&gFloatInfinity,
+                                              decimal->negative == 0 ? 1.0 : -1.0);
             }
         }
-        i = dec.digitBytes;
-        guess = _dfltu(*i++);
-        while (i < end) {
-            u32 value = 0;
-            int j;
+        digit = digits.digitBytes;
+        guess = (u32)*digit++;
+        while (digit < end) {
+            u32 group = 0;
+            int i;
             double product, sum;
-            const double *powers = data_02102a28;
-            int count = (int)(end - i) % 8;
+            const double *powers = gDec2NumPowersOfTen;
+            int count = (int)(end - digit) % 8;
 
             if (count == 0) {
                 count = 8;
             }
-            for (j = 0; j < count; j++, i++) {
-                value = value * 10 + *i;
+            for (i = 0; i < count; i++, digit++) {
+                group = group * 10 + *digit;
             }
-            product = _dmul(guess, powers[count - 1]);
-            sum = _dadd(product, _dfltu(value));
-            if (value != 0 && product == sum) {
+            product = guess * powers[count - 1];
+            sum = product + group;
+            /* The double has no room for more digits. */
+            if (group != 0 && product == sum) {
                 break;
             }
             guess = sum;
             exponent -= count;
         }
         if (exponent < 0) {
-            DivideBy(&guess, func_020b0290(5.0, _dflt(-exponent)));
+            DivideBy(&guess, Runtime_Power(5.0, -exponent));
         } else {
-            MultiplyBy(&guess, func_020b0290(5.0, _dflt(exponent)));
+            MultiplyBy(&guess, Runtime_Power(5.0, exponent));
         }
-        guess = func_020b0044(guess, exponent);
-        if (__fpclassifyd(guess) == 2) {
-            *(u64 *)& guess = 0x7fefffffffffffffULL;
+        guess = Runtime_ScaleDoubleByPowerOfTwo(guess, exponent);
+        if (__fpclassifyd(guess) == FPCLASS_INFINITE) {
+            *(u64 *)& guess = DOUBLE_MAX_BITS;
         }
         {
             BaseTen low, high, lowDiff, highDiff;
@@ -120,8 +116,8 @@ double __dec2num(BaseTen *d) {
             int guessedLow = 0;
 
             __num2dec_internal(&low, guess);
-            if (!__equals_dec(&low, &dec)) {
-                if (__less_dec(&low, &dec)) {
+            if (!__equals_dec(&low, &digits)) {
+                if (__less_dec(&low, &digits)) {
                     guessedLow = 1;
                 }
                 next = guess;
@@ -129,16 +125,16 @@ double __dec2num(BaseTen *d) {
                     if (guessedLow) {
                         ++* bits;
                         switch (__fpclassifyd(next)) {
-                        case 2:
+                        case FPCLASS_INFINITE:
                             goto done;
                         }
                     } else {
                         --* bits;
                     }
                     __num2dec_internal(&high, next);
-                    if (guessedLow && !__less_dec(&high, &dec)) {
+                    if (guessedLow && !__less_dec(&high, &digits)) {
                         /* low and high now bracket the decimal */
-                    } else if (!guessedLow && !__less_dec(&dec, &high)) {
+                    } else if (!guessedLow && !__less_dec(&digits, &high)) {
                         double swap;
 
                         lowDiff = low;
@@ -152,8 +148,8 @@ double __dec2num(BaseTen *d) {
                         guess = next;
                         continue;
                     }
-                    __minus_dec(&lowDiff, &dec, &low);
-                    __minus_dec(&highDiff, &high, &dec);
+                    __minus_dec(&lowDiff, &digits, &low);
+                    __minus_dec(&highDiff, &high, &digits);
                     if (__equals_dec(&lowDiff, &highDiff)) {
                         if (*(u64 *)& guess & 1) {
                             guess = next;
@@ -166,8 +162,8 @@ double __dec2num(BaseTen *d) {
             }
         }
     done:
-        if (dec.negative) {
-            guess = _dsub(0.0, guess);
+        if (digits.negative) {
+            guess = 0.0 - guess;
         }
         return guess;
     }

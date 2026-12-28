@@ -1,34 +1,36 @@
-#include "game/ov002_areas.h"
-#include "../game/ov002_duel.h"
+#include "../game/ov002_effect_steps.h"
 
 extern int Card_IsDarkScorpion(int id);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
-void Ov002_ListCardsForDarkScorpionMeanaeTheThorn(int player, int arg1, int mode) {
-    if (mode == 1) {
-        unsigned int idx = 0;
-        if (data_ov002_022cf08c.players[player & 1].deckCount > idx) {
-            Ov002CardWord *row = data_ov002_022cf08c.players[player & 1].deck;
-            Ov002Player *base = &data_ov002_022cf08c.players[player & 1];
+
+/* The Dark Scorpion cards in the Deck when filter is 1, otherwise those in the Grave. */
+void Ov002_ListCardsForDarkScorpionMeanaeTheThorn(int player, int unusedCard, int filter) {
+    if (filter == 1) {
+        unsigned int index = 0;
+        if (DUEL.players[player & 1].deckCount > index) {
+            Ov002CardWord *card = DUEL.players[player & 1].deck;
+            Ov002Player *state = &DUEL.players[player & 1];
             do {
-                if (Card_IsDarkScorpion(row->id))
-                    Ov002_AddToCardList(player, DECK, idx);
-                idx++;
-                row++;
-            } while (idx < base->deckCount);
+                if (Card_IsDarkScorpion(card->id)) {
+                    Ov002_AddToCardList(player, DECK, index);
+                }
+                index++;
+                card++;
+            } while (index < state->deckCount);
         }
     } else {
-        Ov002CardWord *row;
-        char *base;
-        unsigned int idx = 0;
-        if (data_ov002_022cf08c.players[player & 1].graveCount > idx) {
-            row = data_ov002_022cf08c.players[player & 1].grave;
-            base = (char *)&data_ov002_022cf08c.players[player & 1];
+        Ov002CardWord *card;
+        char *state;
+        unsigned int index = 0;
+        if (DUEL.players[player & 1].graveCount > index) {
+            card = DUEL.players[player & 1].grave;
+            state = (char *)&DUEL.players[player & 1];
             do {
-                if (Card_IsDarkScorpion(row->id))
-                    Ov002_AddToCardList(player, GRAVE, idx);
-                idx++;
-                row++;
-            } while (idx < *(unsigned int *)(base + 0x14));
+                if (Card_IsDarkScorpion(card->id)) {
+                    Ov002_AddToCardList(player, GRAVE, index);
+                }
+                index++;
+                card++;
+            } while (index < ((Ov002Player *)state)->graveCount);
         }
     }
 }

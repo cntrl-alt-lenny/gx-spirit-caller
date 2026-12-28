@@ -1,16 +1,13 @@
 /* A negative index changes all bits at once. */
-struct Obj0200c74c {
-    char _pad[0x78];
-    unsigned int flags;   /* 0x78 */
-};
+#include "game/object3d.h"
 
-int Object3d_SetZeroAlphaMask(struct Obj0200c74c *obj, int bit, int enabled) {
+int Object3d_SetZeroAlphaMask(Object3d *object, int bit, int enabled) {
     if (bit < 0) {
-        obj->flags = enabled ? (unsigned int)-1 : 0u;
+        object->zeroAlphaMask = enabled ? (unsigned int)-1 : 0u;
     } else if (enabled) {
-        obj->flags = obj->flags | (1u << bit);
+        object->zeroAlphaMask = object->zeroAlphaMask | (1u << bit);
     } else {
-        obj->flags = obj->flags & ~(1u << bit);
+        object->zeroAlphaMask = object->zeroAlphaMask & ~(1u << bit);
     }
     return 1;
 }

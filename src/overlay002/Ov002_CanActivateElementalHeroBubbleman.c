@@ -15,16 +15,16 @@ typedef struct {
 
 int Ov002_CanActivateElementalHeroBubbleman(Arg *p) {
     unsigned int side = p->side;
-    if (data_ov002_022cf16c.players[side & 1].deckCount < 2) return 0;
-    if (data_ov002_022cf16c.phase != 0) {
+    if (gOv002_Duel.players[side & 1].deckCount < 2) return 0;
+    if (gOv002_Duel.phase != 0) {
         if (Ov002_CountActiveCardsOf(1 - side, 0x178b, -1) != 0) return 0;
     }
     {
         unsigned int s2 = p->side;
         Ov002Slot *s;
         int r;
-        if (data_ov002_022cf16c.players[s2 & 1].handCount != 0) return 0;
-        s = &data_ov002_022cf16c.players[s2 & 1].slots[p->idx];
+        if (gOv002_Duel.players[s2 & 1].handCount != 0) return 0;
+        s = &gOv002_Duel.players[s2 & 1].slots[p->idx];
         r = Ov002_CountFieldCardsIncludingBattle(s2);
         return r == (s->card.player + (s->card.index << 1) == p->val);
     }

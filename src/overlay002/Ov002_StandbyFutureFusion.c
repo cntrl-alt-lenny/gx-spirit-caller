@@ -3,8 +3,8 @@
 #include "game/card_ids.h"
 
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CanIncreaseSlotCounter(int, int);
-extern void func_ov002_021d9144(int, int, int);
+extern int Ov002_CanIncreaseSlotCounter(int arg0, int arg1);
+extern void Ov002_QueueIncrementOrResetSlotCounter(int player, int slot, int increment);
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 
 int Ov002_StandbyFutureFusion(int player) {
@@ -18,7 +18,7 @@ int Ov002_StandbyFutureFusion(int player) {
                         Ov002_CanIncreaseSlotCounter(player, slot)) {
                     unsigned flags;
                     unsigned faceUp;
-                    func_ov002_021d9144(player, slot, 1);
+                    Ov002_QueueIncrementOrResetSlotCounter(player, slot, 1);
                     flags = DUEL.players[side].slots[slot].flags;
                     faceUp = DUEL.players[side].slots[slot].faceUp;
                     if (EFFECT_ACTIVE(faceUp, flags)) {

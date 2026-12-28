@@ -1,6 +1,6 @@
 #include "../game/ov002_turn.h"
 
-extern int Ov002_FindInExtraDeckById(int player, int);
+extern int Ov002_FindInExtraDeckById(int player, int cardId);
 extern int Ov002_GetSpecialSummonMask(int player, int copy);
 
 int Ov002_CanSummonFromExtraDeckById(int player, int cardId) {

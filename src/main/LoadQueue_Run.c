@@ -1,16 +1,11 @@
 /* Mode 1 stops after reading. Mode 2 only processes data already in memory. */
-typedef struct Header {
-    unsigned char pad[12];
-    unsigned short offset, count;
-} Header;
-
 typedef struct LoadRequest {
     int type;
     signed char name[0x20];
     int texture, palette;
     void **out;
-    void (*callback)(int);
-    int arg;
+    void (*callback)(void *arg);
+    void *arg;
     void *data;
 } LoadRequest;
 
@@ -21,12 +16,13 @@ typedef struct {
 } LoadQueue;
 
 extern LoadQueue gScriptShared;
-extern char data_020c689c[], data_020c68a8[], data_020c68b4[], data_020c68c0[];
+extern char gCardTexture16PathMarker[], gLoadQueueCard128Folder[], gMonsterPictureFolder[], gLoadQueueCardPictureDir[];
 extern void *File_Load(void *path, int alignment, int group);
 extern void Task_Invoke(void *block);
 extern int String_Find(const void *text, const void *pattern);
 extern int GraphicsLoad_Run(void *load);
-extern int Texture_Load(Header *file, int texture, int palette);
+struct GraphicsFile;                /* game/graphics_file.h */
+extern int Texture_Load(struct GraphicsFile *file, int texture, int palette);
 extern void *Card_LoadSmallPicture(int id);
 extern void *Card_LoadTexture16(int card);
 extern void *Card_LoadTexture128(int id);
@@ -46,15 +42,15 @@ int LoadQueue_Run(int mode) {
         }
         switch (entry->type) {
         case 0:
-            if (String_Find(entry->name, data_020c689c) >= 0) {
+            if (String_Find(entry->name, gCardTexture16PathMarker) >= 0) {
                 entry->data = Card_LoadTexture16((entry->name[8] - '0') * 1000 +
                     (entry->name[9] - '0') * 100 + (entry->name[10] - '0') * 10 +
                     (entry->name[11] - '0'));
-            } else if (String_Find(entry->name, data_020c68a8) >= 0) {
+            } else if (String_Find(entry->name, gLoadQueueCard128Folder) >= 0) {
                 entry->data = Card_LoadTexture128((entry->name[9] - '0') * 1000 +
                     (entry->name[10] - '0') * 100 + (entry->name[11] - '0') * 10 +
                     (entry->name[12] - '0'));
-            } else if (String_Find(entry->name, data_020c68b4) >= 0) {
+            } else if (String_Find(entry->name, gMonsterPictureFolder) >= 0) {
                 entry->data = MonsterPicture_Load(entry->name);
             } else {
                 entry->data = File_Load(entry->name, 4, 0);
@@ -65,7 +61,7 @@ int LoadQueue_Run(int mode) {
             *entry->out = entry->data;
             break;
         case 2:
-            if (String_Find(entry->name, data_020c68c0) >= 0) {
+            if (String_Find(entry->name, gLoadQueueCardPictureDir) >= 0) {
                 entry->data = Card_LoadSmallPicture((entry->name[8] - '0') * 1000 +
                     (entry->name[9] - '0') * 100 + (entry->name[10] - '0') * 10 +
                     (entry->name[11] - '0'));

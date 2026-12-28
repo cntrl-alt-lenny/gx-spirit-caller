@@ -37,7 +37,7 @@ int Ov006_InitListPage(ListPage *page, int mode, int timed) {
         break;
     }
     i = 0;
-    pictures = data_02104f54;
+    pictures = gSave_ListPictureBits;
     view = page->views;
     for (; i < LISTS; i++, view++) {
         view->column = 0;

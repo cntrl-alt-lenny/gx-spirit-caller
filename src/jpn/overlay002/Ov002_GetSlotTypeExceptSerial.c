@@ -5,19 +5,19 @@ struct Entry { struct Card card; u16 priority; u16 pad; u16 active; u16 node; in
 struct View { char pad[48]; struct Entry first; char gap[80]; struct Entry back; };
 struct Node { u16 key; u16 kind:4; u16 rest:12; u16 value; u16 next; };
 
-extern struct Node data_ov002_022d0570[];
+extern struct Node gOv002_Duel_EffectNodes[];
 extern unsigned int Card_GetType(int id);
-extern int Ov002_GetSpellImmunityMask(int self, int idx);
-extern int Ov002_GetTrapImmunityMask(int self, int idx);
+extern int Ov002_GetSpellImmunityMask(int player, int slot);
+extern int Ov002_GetTrapImmunityMask(int player, int slot);
 extern int Ov002_GetEquippedSlot(int player, int slot);
-extern int Ov002_IsCardActiveAt(int player,int slot,int id);
+extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern int Ov002_SlotHasEffectValue(int side,int slot,int effectId,int value);
 extern int Ov002_GetSlotType(int player, int slot);
 int Ov002_GetSlotTypeExceptSerial(int player,int slot,int exclude) {
  int i,side;
  int max,result;
  max=0;
- int id=data_ov002_022cf08c.players[player&1].slots[slot].card.id;
+ int id=gOv002_Duel.players[player&1].slots[slot].card.id;
  int mask=Ov002_GetSpellImmunityMask(player,slot);
  int mask2=Ov002_GetTrapImmunityMask(player,slot);
 
@@ -27,13 +27,13 @@ int Ov002_GetSlotTypeExceptSerial(int player,int slot,int exclude) {
  if(id==0) return 0;
  result=Card_GetType(id);
  if(slot>=5) return (u16)result;
- if(data_ov002_022cf08c.players[player&1].slots[slot].active==0) return (u16)result;
+ if(gOv002_Duel.players[player&1].slots[slot].active==0) return (u16)result;
  if(id==0x19ed) {
   int pair=Ov002_GetEquippedSlot(player,slot);
   if(pair!=0xffff) return Ov002_GetSlotType((u8)pair,(u8)((u16)pair>>8));
  }
  for(side=0;side<2;side++) {
-  p=(struct View *)&data_ov002_022cf08c.players[side&1];
+  p=(struct View *)&gOv002_Duel.players[side&1];
   i=0;
   blocked=mask2 & ((player!=side)+1);
   for(;i<5;i++) {
@@ -46,9 +46,9 @@ int Ov002_GetSlotTypeExceptSerial(int player,int slot,int exclude) {
    p=(struct View *)((char *)p+20);
   }
  }
- side=data_ov002_022cf08c.players[player&1].slots[slot].chain;
+ side=gOv002_Duel.players[player&1].slots[slot].chain;
  if(side) do {
-  struct Node *n=&data_ov002_022d0570[side];
+  struct Node *n=&gOv002_Duel_EffectNodes[side];
   int key=n->key;
   int kind=n->kind;
   int owner=(u8)key;
@@ -63,7 +63,7 @@ int Ov002_GetSlotTypeExceptSerial(int player,int slot,int exclude) {
    case 0x1602: case 0x1608:
     if(max==0) {
      result=(u8)(n->value>>8);
-     side=data_ov002_022d0570[data_ov002_022d0570[side].next].next;
+     side=gOv002_Duel_EffectNodes[gOv002_Duel_EffectNodes[side].next].next;
     }
     break;
    case 0x1472:
@@ -78,8 +78,8 @@ int Ov002_GetSlotTypeExceptSerial(int player,int slot,int exclude) {
    break;
   case 10: {
    {
-    int other=data_ov002_022cf08c.players[owner&1].slots[pos].card.id;
-    if(other && ((data_ov002_022cf08c.players[owner&1].slots[pos].active & ~((data_ov002_022cf08c.players[owner&1].slots[pos].flags>>6)&1)) & ~(((data_ov002_022cf08c.players[owner&1].slots[pos].flags>>1)|(data_ov002_022cf08c.players[owner&1].slots[pos].flags>>2))&1)) && data_ov002_022cf08c.players[owner&1].slots[pos].serial>max && exclude!=data_ov002_022cf08c.players[owner&1].slots[pos].serial) {
+    int other=gOv002_Duel.players[owner&1].slots[pos].card.id;
+    if(other && ((gOv002_Duel.players[owner&1].slots[pos].active & ~((gOv002_Duel.players[owner&1].slots[pos].flags>>6)&1)) & ~(((gOv002_Duel.players[owner&1].slots[pos].flags>>1)|(gOv002_Duel.players[owner&1].slots[pos].flags>>2))&1)) && gOv002_Duel.players[owner&1].slots[pos].serial>max && exclude!=gOv002_Duel.players[owner&1].slots[pos].serial) {
      switch(Card_GetType(other)) {
      case 0x17:
       if((mask2 & ((player!=owner)+1))<=0) break;
@@ -88,7 +88,7 @@ int Ov002_GetSlotTypeExceptSerial(int player,int slot,int exclude) {
       if((mask & ((player!=owner)+1))>0) continue;
       break;
      }
-     if(other==0x149f) {max=data_ov002_022cf08c.players[owner&1].slots[pos].serial;result=1;}
+     if(other==0x149f) {max=gOv002_Duel.players[owner&1].slots[pos].serial;result=1;}
     }
    }
    break;

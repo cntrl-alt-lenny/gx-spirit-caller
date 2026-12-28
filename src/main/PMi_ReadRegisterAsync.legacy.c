@@ -12,18 +12,18 @@ typedef struct {
     unsigned int *value;
 } State;
 
-extern State data_021a83e4;
-extern Result data_021a840c[5];
+extern State gPmiWork;
+extern Result gPMi_RegisterReadRequests[5];
 /* PMi_ReadRegisterAsync: ask for value `index`. PMi_CommonCallback stores the answer in *value. */
 int PMi_ReadRegisterAsync(int index, unsigned short *value, void (*callback)(int result, int *out),
     int *out) {
     if (PMi_Lock() == 0) {
         return 1;
     }
-    data_021a840c[index].ready = 0;
-    data_021a83e4.callback = callback;
-    data_021a83e4.out = out;
-    data_021a840c[index].out = value;
+    gPMi_RegisterReadRequests[index].ready = 0;
+    gPmiWork.callback = callback;
+    gPmiWork.out = out;
+    gPMi_RegisterReadRequests[index].out = value;
     PMi_SendPxiData((index & 0xff) | 0x03006500);
     return 0;
 }

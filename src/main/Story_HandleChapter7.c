@@ -1,25 +1,13 @@
-/* Chapter 7. */
-#include "game/scene2d.h"
+/* Chapter 7. In its second part the story gives one of three spirits, by chance. */
+#include "game/scene.h"
+#include "game/system_calls.h"
 
-typedef unsigned long long u64;
-extern int SysWork_GetPartOfDay(void);
-extern unsigned int StoryEvent_GetTrigger(StoryRequest *event);
-extern unsigned int Save_GetSchoolLevel(void);
-extern int SysWork_GetPlace(void);
-extern void MapPlace_Open(int place);
-extern void SysWork_SetMusic(unsigned int music);
 extern void Spirit_Obtain(int duelist);
-extern void SysWork_MarkStoryDay(void);
-extern void SysWork_ClearMusic(void);
-extern void Mail_SendSpecial(int index);
-struct Rng {
-    u64 state, mult, add;
-};
-extern struct Rng data_02102c64;
-struct Table {
-    unsigned char spirits[3];
-};
-extern struct Table data_020b599c;
+
+typedef struct {
+    u8 spirits[3];
+} SpiritChoices;
+extern SpiritChoices gStoryChapter7Spirits;
 
 void Story_HandleChapter7(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();
@@ -29,47 +17,48 @@ void Story_HandleChapter7(StoryRequest *event) {
     }
     switch (system->part) {
     case 1:
-        if (SysWork_GetPartOfDay() != 2) {
+        if (SysWork_GetPartOfDay() != PART_OF_DAY_NIGHT) {
             return;
         }
-        if (StoryEvent_GetTrigger(event) != 8) {
+        if (StoryEvent_GetTrigger(event) != STORY_TRIGGER_SLEEP) {
             return;
         }
         if ((int)Save_GetSchoolLevel() < 6) {
             return;
         }
-        event->chapterScript = 0x70100;
-        *(unsigned int *)((char *)system + 0x900) |= 0x1000000;
-        MapPlace_Open(13);
+        event->chapterScript = CHAPTER_SCRIPT(7, 1, 0);
+        system->staysUp = 1;
+        MapPlace_Open(MAP_DRIED_WELL);
         SysWork_SetMusic(19);
         return;
     case 2:
-        if (SysWork_GetPlace() != 0x72) {
+        if (SysWork_GetPlace() != PLACE_ON_MAP(MAP_DRIED_WELL)) {
             return;
         }
         if (system->keepStoryDay == 0) {
-            struct Table table = data_020b599c;
-            unsigned int value;
-            unsigned int language;
+            SpiritChoices choices = gStoryChapter7Spirits;
+            u32 spirit;
+            u32 language;
 
-            data_02102c64.state = data_02102c64.mult * data_02102c64.state + data_02102c64.add;
+            gRandom.seed = gRandom.multiplier * gRandom.seed
+                + gRandom.increment;
             language = gSave.language;
-            value = table.spirits[(u64)(unsigned int)(data_02102c64.state >> 32) * 3 >> 32];
+            spirit = choices.spirits[(unsigned long long)(u32)(gRandom.seed >> 32) * 3 >> 32];
             CardData_Load(language);
-            Spirit_Obtain(value);
+            Spirit_Obtain(spirit);
             CardData_Free();
-            system->firstSpirit = value;
+            system->firstSpirit = spirit;
         }
-        event->chapterScript = 0x70200;
+        event->chapterScript = CHAPTER_SCRIPT(7, 2, 0);
         SysWork_MarkStoryDay();
-        *(unsigned int *)((char *)system + 0x900) &= ~0x1000000;
+        system->staysUp = 0;
         SysWork_ClearMusic();
         return;
     case 3:
-        if (StoryEvent_GetTrigger(event) != 4) {
+        if (StoryEvent_GetTrigger(event) != STORY_TRIGGER_ROOM) {
             return;
         }
-        event->chapterScript = 0x70300;
+        event->chapterScript = CHAPTER_SCRIPT(7, 3, 0);
         SysWork_MarkStoryDay();
         if (system->keepStoryDay != 0) {
             return;

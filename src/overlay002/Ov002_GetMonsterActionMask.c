@@ -1,27 +1,34 @@
 #include "game/ov002_turn.h"
 #include "game/ov002_chain.h"
 
-enum { ATTACK_MASK = 1, FLIP_SUMMON_MASK = 0x20, POSITION_8_MASK = 0x100, POSITION_9_MASK = 0x200 };
+/* Bit n offers selected action n. Ov002_ChooseAttacker handles action 0, the attack, and
+ * Ov002_DispatchSelectedAction the others. Actions 8 and 9 both change the battle position: 8 is
+ * offered in defence position, 9 in attack position. */
+enum { ATTACK_MASK = 1, FLIP_SUMMON_MASK = 0x20, TO_ATTACK_MASK = 0x100, TO_DEFENCE_MASK = 0x200 };
 
 extern int Card_IsMonster(int id);
-extern int func_0203158c(int);
-extern int Ov002_IsSlotProhibited(int, int);
-extern int Ov002_CanChangeBattlePosition(int, int);
-extern int Ov002_CanFlipSummon(int, int);
-extern int func_ov002_021bdde0(int, int);
-extern int func_ov002_021be2d8(int, int, int);
-extern int Ov002_CanUseFaceUpEffect(Ov002Effect *self, Ov002Effect *other);
+extern int Card_IsUsableByEitherPlayer(int x); /* May the other player use this card too? */
+extern int Ov002_IsSlotProhibited(int a, int b);
+extern int Ov002_CanChangeBattlePosition(int player, int slot);
+extern int Ov002_CanFlipSummon(int a, int b);
+extern int Ov002_HasNoAttacksLeft(int player, int slot); /* Has it no attack left? */
+extern int Ov002_HasAttackOption(int player, int slot, int mode); /* Has it a legal attack? */
+extern int Ov002_CanUseFaceUpEffect(Ov002Effect *effect, Ov002Effect *previous);
 extern int Ov002_HasPlayerStartedEffect(u16 id);
 
+/* What the local player can do with a monster. On the other side of the field that is only the
+ * effect of a card that both players may use. */
 int Ov002_GetMonsterActionMask(u16 card, int player, int slot) {
     Ov002Slot *entry = &SLOT(player, slot);
     int actions = 0;
+
     if (slot > LAST_MONSTER_SLOT) {
         return actions;
     }
     if (player == (DUEL_INFO.localPlayer ^ 1)) {
-        if (Card_IsMonster(card) && entry->faceUp && func_0203158c(card)) {
+        if (Card_IsMonster(card) && entry->faceUp && Card_IsUsableByEitherPlayer(card)) {
             Ov002Effect effect = {0};
+
             effect.id = card;
             effect.player = (u16)player;
             effect.swapPlayer = 1;
@@ -46,13 +53,13 @@ int Ov002_GetMonsterActionMask(u16 card, int player, int slot) {
         } else if (Ov002_CanChangeBattlePosition(player, slot)) {
             if (entry->faceUp) {
                 if (entry->battlePosition) {
-                    actions |= POSITION_8_MASK;
+                    actions |= TO_ATTACK_MASK;
                 } else {
-                    actions |= POSITION_9_MASK;
+                    actions |= TO_DEFENCE_MASK;
                 }
             } else {
                 if (!entry->battlePosition) {
-                    actions |= POSITION_9_MASK;
+                    actions |= TO_DEFENCE_MASK;
                 }
                 if (Ov002_CanFlipSummon(player, slot)) {
                     actions |= FLIP_SUMMON_MASK;
@@ -61,9 +68,9 @@ int Ov002_GetMonsterActionMask(u16 card, int player, int slot) {
         }
         break;
     case BATTLE_PHASE:
-        if (!func_ov002_021bdde0(player, slot)) {
+        if (!Ov002_HasNoAttacksLeft(player, slot)) {
             DUEL.unk1d80 = 7;
-            if (func_ov002_021be2d8(player, slot, 1)) {
+            if (Ov002_HasAttackOption(player, slot, 1)) {
                 actions |= ATTACK_MASK;
             }
         } else {
@@ -73,6 +80,7 @@ int Ov002_GetMonsterActionMask(u16 card, int player, int slot) {
     }
     if (SLOT(player, slot).faceUp && Card_IsMonster(card) && Ov002_HasPlayerStartedEffect(card)) {
         Ov002Effect effect = {0};
+
         effect.id = card;
         effect.player = (u16)player;
         effect.slot = (u16)slot;

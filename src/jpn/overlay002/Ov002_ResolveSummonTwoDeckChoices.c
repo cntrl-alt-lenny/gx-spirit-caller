@@ -3,21 +3,21 @@
 
 struct Entry { u16 id; u16 player:1; u16 rest:15; u16 pad[2]; u16 index; u16 count; };
 struct State { char pad[0x5a8]; int state; };
-extern struct State data_ov002_022ce1a8;
+extern struct State gOv002_Chain;
 
 extern void Ov002_ShowPrompt(int player, int text);
 extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
 extern u32 *Ov002_GetListCardByOrder(int order);
 extern int Ov002_CountFreeMonsterZones(int arg0);
 extern int Ov002_CanSpecialSummon(int a);
-extern void func_ov002_021e2a4c(void);
-extern void func_ov002_021e2b6c(void);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
 extern void Ov002_QueueDeckShuffle(int player);
 extern int Ov002_ListCards(int player, int card, int filter);
-extern void func_ov002_0226af64(int player);
+extern void Ov002_RequestShowOtherDeck(int player);
 extern void func_ov002_0227acc8(int player, void *card, int faceUp, int sourceAndFlags);
 int Ov002_ResolveSummonTwoDeckChoices(struct Entry *self) {
-    switch (data_ov002_022ce1a8.state) {
+    switch (gOv002_Chain.state) {
     case 0x80:
         if (Ov002_CanSpecialSummon(self->player) == 0) return 0;
         if (Ov002_CountFreeMonsterZones(self->player) < 2) return 0;
@@ -33,8 +33,8 @@ int Ov002_ResolveSummonTwoDeckChoices(struct Entry *self) {
         return 0x7d;
     case 0x7d:
         self->index = 0;
-        self->count = data_ov002_022cf08c.dialogResult;
-        func_ov002_021e2a4c();
+        self->count = gOv002_Duel.dialogResult;
+        Ov002_BeginEventGroup();
         return 0x7c;
     case 0x7c:
         if (self->index < self->count) {
@@ -43,10 +43,10 @@ int Ov002_ResolveSummonTwoDeckChoices(struct Entry *self) {
             self->index++;
             return 0x7c;
         }
-        func_ov002_021e2b6c();
+        Ov002_EndEventGroup();
         return 0x64;
     case 0x6e:
-        func_ov002_0226af64(1 - self->player);
+        Ov002_RequestShowOtherDeck(1 - self->player);
         return 0x64;
     case 0x64:
         Ov002_QueueDeckShuffle(self->player);

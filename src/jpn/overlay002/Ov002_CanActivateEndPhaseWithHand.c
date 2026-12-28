@@ -1,21 +1,10 @@
-#include "ov002_core.h"
+#include "../game/ov002_turn.h"
+#include "../game/ov002_effect_steps.h"
 
-struct Ov002_0220aeb0Self {
-    u16 b0 : 1;
-    u16 _pad0 : 5;
-    u16 field6 : 6;
-    u16 _pad1 : 4;
-};
-
-extern char data_ov002_022cf098[];
-
-int Ov002_CanActivateEndPhaseWithHand(void *arg0)
-{
-    struct Ov002_0220aeb0Self *s = (struct Ov002_0220aeb0Self *)((char *)arg0 + 2);
-
-    if (s->field6 == 5) {
-        int bit0 = s->b0 & 1;
-        return *(int *)(data_ov002_022cf098 + bit0 * 0x868) != 0;
+/* In an End Phase the effect needs a card in its player's hand. Other events always pass. */
+int Ov002_CanActivateEndPhaseWithHand(Ov002Effect *effect) {
+    if (effect->event == EVENT_END_PHASE) {
+        return DUEL.players[effect->player & 1].handCount != 0;
     }
     return 1;
 }

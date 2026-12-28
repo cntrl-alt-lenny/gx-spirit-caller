@@ -1,7 +1,7 @@
-extern int data_021a4850, data_021a4854, data_021a4858;
+extern int gSndLockedCaptureMask, gSndAlarmUseMask, gSndLockedChannels;
 
 void NNSi_SndInitResourceMgr(void) {
-    data_021a4858 = 0;
-    data_021a4850 = 0;
-    data_021a4854 = 0;
+    gSndLockedChannels = 0;
+    gSndLockedCaptureMask = 0;
+    gSndAlarmUseMask = 0;
 }

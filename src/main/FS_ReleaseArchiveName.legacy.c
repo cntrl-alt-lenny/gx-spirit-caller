@@ -1,44 +1,30 @@
 #include <nitro/os_irq.h>
+#include "game/file_system.h"
 
-typedef struct node {
-    int f_0;
-    struct node *f_4;
-    struct node *f_8;
-    char _pad_c[0x1c - 0xc];
-    int f_1c;
-} node_t;
+extern FSArchive *gFsArchiveList;
+extern FsDirPosition gFsCurrentDir;
 
-typedef struct {
-    node_t *f_0;
-    unsigned short f_4;
-    unsigned short f_6;
-    int f_8;
-} list_ctl_t;
-
-extern node_t *data_021a8308;
-extern list_ctl_t data_021a830c;
-
-void FS_ReleaseArchiveName(node_t *n) {
+void FS_ReleaseArchiveName(FSArchive *archive) {
     int saved;
-    if (n->f_0 == 0) {
+    if (archive->name == 0) {
         return;
     }
     saved = OS_DisableIrq();
-    if (n->f_4 != 0) {
-        n->f_4->f_8 = n->f_8;
+    if (archive->next != 0) {
+        archive->next->prev = archive->prev;
     }
-    if (n->f_8 != 0) {
-        n->f_8->f_4 = n->f_4;
+    if (archive->prev != 0) {
+        archive->prev->next = archive->next;
     }
-    n->f_0 = 0;
-    n->f_8 = 0;
-    n->f_4 = n->f_8;
-    n->f_1c = n->f_1c & ~1;
-    if (data_021a830c.f_0 == n) {
-        data_021a830c.f_8 = 0;
-        data_021a830c.f_6 = 0;
-        data_021a830c.f_0 = data_021a8308;
-        data_021a830c.f_4 = 0;
+    archive->name = 0;
+    archive->prev = 0;
+    archive->next = archive->prev;
+    archive->flags = archive->flags & ~1;
+    if (gFsCurrentDir.archive == archive) {
+        gFsCurrentDir.position = 0;
+        gFsCurrentDir.fileId = 0;
+        gFsCurrentDir.archive = gFsArchiveList;
+        gFsCurrentDir.dirId = 0;
     }
     OS_RestoreIrq(saved);
 }

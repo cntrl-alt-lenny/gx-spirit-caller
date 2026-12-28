@@ -14,7 +14,7 @@ void Ov016_LoadDisk(FriendInfo *info, SpriteFiles *paths) {
         info->parts[PART_DISK].files[1] = 0;
         info->parts[PART_DISK].files[0] = 0;
     }
-    func_0201e78c();
+    Sprite_DoNothing();
     SpriteSet_Load(&info->parts[PART_DISK].animationBank, &info->parts[PART_DISK].cellBank,
         info->parts[PART_DISK].sprites, DISK_PICTURE_OFFSET, PART_DISK * EXTENDED_PALETTE_SIZE,
         ENGINE_MAIN, paths, 1, -1, info->parts[PART_DISK].files);

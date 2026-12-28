@@ -1,24 +1,17 @@
-/* Ov002_CanActivateCardDestruction: gate on Ov002_CountHandExceptSource's result vs the
- * cf09c counter for self's own player, else fall back to checking the
- * OTHER player's cf098 counter. */
-#include "ov002_core.h"
+#include "../game/ov002_effect_steps.h"
 
-extern int Ov002_CountHandExceptSource(struct Ov002Self *self, int arg1);
+extern int Ov002_CountHandExceptSource(Ov002Effect *effect, int player);
 
-int Ov002_CanActivateCardDestruction(struct Ov002Self *self) {
-    int result = Ov002_CountHandExceptSource(self, self->b0);
-    int raw = self->b0;
-    int bit = raw & 1;
-    unsigned int n = *(unsigned int *)((char *)data_ov002_022cf09c + bit * 0x868);
-    if (n < (unsigned int)result) {
+/* The player's deck must hold as many cards as the hand without this card. With no other card in
+ * hand, the opponent must have one. */
+int Ov002_CanActivateCardDestruction(Ov002Effect *effect) {
+    int otherCards = Ov002_CountHandExceptSource(effect, effect->player);
+
+    if (DUEL.players[effect->player & 1].deckCount < (u32)otherCards) {
         return 0;
     }
-    if (result != 0) {
-        goto success;
-    }
-    if (*(int *)(data_ov002_022cf098 + ((1 - raw) & 1) * 0x868) == 0) {
+    if (otherCards == 0 && DUEL.players[(1 - effect->player) & 1].handCount == 0) {
         return 0;
     }
-success:
     return 1;
 }

@@ -11,7 +11,7 @@ typedef struct {
 
 extern int Ov002_CanActivateWithHandSendCost(Card0220c1e4 *effect);
 extern int Ov002_CanSpecialSummon(int a);
-extern int func_ov002_021ca310(int a, int id);
+extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 extern int Ov002_CountFreeMonsterZones(int a);
 extern int Ov002_CountFaceUpCardsOf(int player, int id);
 
@@ -21,7 +21,7 @@ int Ov002_CanActivatePhantasmalMartyrs(Card0220c1e4 *s)
         return 0;
     if (!Ov002_CanSpecialSummon(s->b0))
         return 0;
-    if (!func_ov002_021ca310(s->b0, 0x19ba))
+    if (!Ov002_IsSummonTypeAndAttributeAllowed(s->b0, 0x19ba))
         return 0;
     if (Ov002_CountFreeMonsterZones(s->b0) < 3)
         return 0;

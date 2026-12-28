@@ -4,13 +4,13 @@ typedef struct {
     int values[3];
 } SpiritEffects;
 
-extern SavedSpirit data_021059cc[];     /* gSave.spiritStates */
-extern const SpiritEffects data_020b59ec;
-extern const SpiritEffects data_020b59f8;
-extern const SpiritEffects data_020b5a04;
-extern const SpiritEffects data_020b5a10;
-extern const SpiritEffects data_020b5a1c;
-extern const SpiritEffects data_020b5a28;
+extern SavedSpirit gSave_SpiritStates[];     /* gSave.spiritStates */
+extern const SpiritEffects gSpirit4EffectByLevel;
+extern const SpiritEffects gSpiritDuelistChanceFactors;
+extern const SpiritEffects gSpiritRecipeChances;
+extern const SpiritEffects gSpirit10EffectByLevel;
+extern const SpiritEffects gSpiritClosetItemChances;
+extern const SpiritEffects gSpirit11Effects;
 
 int Spirit_GetEffect(int id) {
     int active;
@@ -18,7 +18,7 @@ int Spirit_GetEffect(int id) {
 
     GetSystemWork();
     active = ((gSave.looks & LOOKS_SPIRIT) >> LOOKS_SPIRIT_SHIFT) - 1;
-    level = data_021059cc[id].level;
+    level = gSave_SpiritStates[id].level;
     if (active != id) {
         switch (id) {
         case 4:
@@ -36,34 +36,34 @@ int Spirit_GetEffect(int id) {
 
     switch (id) {
     case 4: {
-        SpiritEffects table = data_020b59ec;
+        SpiritEffects table = gSpirit4EffectByLevel;
 
         return table.values[level];
     }
     case 5:
     case 6: {
-        SpiritEffects table = data_020b59f8;
+        SpiritEffects table = gSpiritDuelistChanceFactors;
 
         return table.values[level];
     }
     case 8: {
-        SpiritEffects table = data_020b5a04;
+        SpiritEffects table = gSpiritRecipeChances;
 
         return table.values[level];
     }
     case 10: {
-        SpiritEffects table = data_020b5a10;
+        SpiritEffects table = gSpirit10EffectByLevel;
 
         return table.values[level];
     }
     case 14:
     case 15: {
-        SpiritEffects table = data_020b5a1c;
+        SpiritEffects table = gSpiritClosetItemChances;
 
         return table.values[level];
     }
     case 11: {
-        SpiritEffects table = data_020b5a28;
+        SpiritEffects table = gSpirit11Effects;
 
         return table.values[level];
     }

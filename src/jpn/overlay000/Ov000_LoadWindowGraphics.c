@@ -10,7 +10,7 @@ int Ov000_LoadWindowGraphics(void) {
     BackgroundLoad load;
     SpriteFiles iconFiles;
     SpriteFiles cursorFiles;
-    StoryWindow *window = &data_ov000_021c74e4;
+    StoryWindow *window = &gOv000_Story_Window;
 
     Ov000_HidePlanes(1, PLANE_BG2 | PLANE_BG3);
     Ov000_UpdateScreens();
@@ -51,14 +51,14 @@ int Ov000_LoadWindowGraphics(void) {
             SpriteSet_Free(window->iconAnimations, window->icons, window->iconsLoaded);
         }
         iconFiles = gOv000_TextIconFiles;
-        func_0201e78c();
+        Sprite_DoNothing();
         SpriteSet_Load(&window->iconAnimations, &window->iconCells, window->icons, 0x1c000, 0x600,
             ENGINE_SUB, &iconFiles, 1, 0x200, window->iconsLoaded);
         if (window->cursorAnimations != 0) {
             SpriteSet_Free(window->cursorAnimations, window->cursors, window->cursorsLoaded);
         }
         cursorFiles = gOv000_CursorFiles;
-        func_0201e78c();
+        Sprite_DoNothing();
         /* The banks of the icons are overwritten here; the members for the cursor stay empty. */
         SpriteSet_Load(&window->iconAnimations, &window->iconCells, window->cursors, 0x1c400, 0x1a0,
             ENGINE_MAIN, &cursorFiles, 0, 0x20, window->cursorsLoaded);

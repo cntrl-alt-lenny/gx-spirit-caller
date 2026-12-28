@@ -9,7 +9,7 @@ typedef struct {
 extern void Ov002_RefreshProhibitionExceptions(int player, int slot);
 int Ov002_ResolveProhibition(Obj *self) {
  if (self->flag) return 0;
- if (self->value != data_ov002_022cf16c.players[self->side & 1].slots[self->slot].card.index * 2 + data_ov002_022cf16c.players[self->side & 1].slots[self->slot].card.player) return 0;
+ if (self->value != gOv002_Duel.players[self->side & 1].slots[self->slot].card.index * 2 + gOv002_Duel.players[self->side & 1].slots[self->slot].card.player) return 0;
  Ov002_RefreshProhibitionExceptions(self->side, self->slot);
  return 0;
 }

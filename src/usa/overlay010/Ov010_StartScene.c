@@ -28,11 +28,11 @@ int Ov010_StartScene(int mode) {
     REG_DISPCNT &= ~PLANES_MASK;
     REG_BLDCNT = 0;
     Fill32(0, &gOv010_Scene, sizeof(Scene));
-    NNS_FndInitAllocatorForExpHeap(&gOv010_Allocator, data_02104e3c.heap, 4);
+    NNS_FndInitAllocatorForExpHeap(&gOv010_Allocator, gMemoryState.heap, 4);
     Screen_Reset();
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
-    func_0208cba8();
+    GX_DisableBankForLCDC();
     REG_POWCNT1 |= LCD_SWAP;
     MIi_CpuClearFast(ATTR0_HIDDEN, MAIN_OAM, OAM_SIZE);
     MIi_CpuClearFast(0, BG_PALETTE(0), PALETTES_SIZE);
@@ -64,7 +64,7 @@ int Ov010_StartScene(int mode) {
     REG_DISPCNT &= ~BITMAP_MAPPING_MASK;
     SpriteList_Create(ENGINE_MAIN);
     NNS_G2dInitOamManagerModule();
-    func_0207f050(&gOv010_Scene.sprites, 0, 128, 0);
+    G2d_ReserveSpriteSlots(&gOv010_Scene.sprites, 0, 128, 0);
     NNS_G2dInitAnimCtrl(&gOv010_AnimationControl);
     Text_LoadHalfWidthFonts(15);
     CardData_SetWork(gOv010_Scene.gameText);

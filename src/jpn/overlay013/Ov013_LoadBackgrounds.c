@@ -15,12 +15,12 @@ static inline void setLoad(BackgroundLoad *load, int layer, int tileOffset) {
 
 /* Loads the backgrounds that move slowly: Academy_Sita ("lower") for the lower screen and b_bg101
  * for the upper one. */
-void Ov013_LoadBackgrounds(int unk0) {
+void Ov013_LoadBackgrounds(int unused) {
     BackgroundLoad load;
     BackgroundPaths files;              /* the original reads both paths up front */
 
     SysWork_GetPartOfDay();
-    files = data_ov013_021cb670.backgrounds;
+    files = gOv013_AcademyFiles.backgrounds;
 
     GraphicsLoad_Init(&load);
     setLoad(&load, LAYER_BG1, 0);

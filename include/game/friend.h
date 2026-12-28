@@ -5,11 +5,11 @@
 
 #include "types.h"
 
-typedef struct { int a, b, c; } FriendKey;  /* the record of the Wi-Fi library */
+typedef struct FriendKey { int a, b, c; } FriendKey;  /* the record of the Wi-Fi library */
 
-typedef struct {
+typedef struct Friend {
     FriendKey key;
-    u32 lastMet;                    /* from func_02007218: higher for who was met later */
+    u32 lastMet;                    /* from Save_NextLastMetNumber: higher for who was met later */
     u8 nameLanguage;                /* 0x10 */
     char name[0x15];                /* the code, until the name is known */
     u8 deckNameLanguage;            /* 0x26 */

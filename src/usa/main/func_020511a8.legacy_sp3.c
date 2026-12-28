@@ -1,36 +1,34 @@
-#include "../game/match_record.h"
+#include "../game/dwc_match.h"
+#include "../game/server_browser.h"
 
-extern void func_0204f29c(int param0, int param1, int param2, int param3);
-extern void DwcMatch_SetState(int x);
-extern int DwcMatch_CheckBrowserResult(int code);
-extern int DwcFriends_SetPresence(int id, char *a, char *b);
-extern int DwcMatch_CheckGpResult(int r4);
-extern int func_020515a4(int x);
-extern int func_0204d210(int x, int y);
-/* The existing C definition says void; this caller tests its r0 result. */
-extern int DwcMatch_CheckCommandResult(int a0);
-typedef struct Obj Obj;
-extern Obj *GsBrowser_CreateBrowser(void *self, int p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8);
-extern void func_0204a47c(int a0, int a1, int a2);
-extern char data_020ff8e4[];
-#define FIELD(o) (*(int *)((char *)DwcMatch_GetWork() + (o)))
-void func_020511a8(int a0, int a1, int a2, int a3, int a4) {
-    func_0204f29c(3, 0, a1, a2);
-    FIELD(0x464) = a3;
-    DwcMatch_GetWork()->unk468 = a4;
-    *((char *)DwcMatch_GetWork() + 0x17) = 1;
-    DwcMatch_GetWork()->unk20 = DwcMatch_GetWork()->unk1f8;
-    DwcMatch_GetWork()->unkf4[0] = a0;
-    DwcMatch_SetState(4);
-    if (DwcMatch_GetWork()->unke4 == 0) {
-        DwcMatch_GetWork()->unke4 = (int)GsBrowser_CreateBrowser(*(void **)((char *)DwcMatch_GetWork() + 0x2ec), DwcMatch_GetWork()->unk2ec, DwcMatch_GetWork()->unk2f0, 0, 20, 1, 0, (int)func_0204a47c, 0);
+extern int DwcMatch_CheckBrowserResult(int result);
+extern int DwcFriends_SetPresence(int status, char *statusString, char *locationString);
+extern int DwcMatch_CheckGpResult(int result);
+extern void DwcMatch_HandleBrowserEvent(struct GsBrowser *browser, int event,
+                                        struct GsServer *newServer, void *unused);
+extern unsigned int gDwcEmptyStatusText[1]; /* a zero word: an empty text */
+
+/* Joins the friend `profileId`, who is hosting. */
+void DwcMatch_StartFriendJoin(int profileId, DwcMatchedCallback callback, void *arg,
+                              DwcNewPeerCallback newPeerCallback, void *newPeerArg) {
+    DwcMatch_ConfigureMatch(DWC_MATCH_JOIN, 0, callback, arg);
+    DWC_MATCH->newPeerCallback = newPeerCallback;
+    DWC_MATCH->newPeerArg = newPeerArg;
+    DWC_MATCH->isReserved = 1;
+    DWC_MATCH->reservedProfileId = DWC_MATCH->ownProfileId;
+    DWC_MATCH->profileIds[0] = profileId;
+    DwcMatch_SetState(DWC_STATE_RESERVE);
+    if (DWC_MATCH->browser == 0) {
+        DWC_MATCH->browser = GsBrowser_CreateBrowser(
+            DWC_MATCH->gameName, DWC_MATCH->gameName, DWC_MATCH->secretKey, 0, 20, 1, 0,
+            DwcMatch_HandleBrowserEvent, 0);
     }
-    if (DwcMatch_GetWork()->unke4 == 0) {
+    if (DWC_MATCH->browser == 0) {
         if (DwcMatch_CheckBrowserResult(5) != 0) return;
     }
-    if (DwcMatch_CheckGpResult(DwcFriends_SetPresence(5, data_020ff8e4, 0)) != 0) return;
-    if (FIELD(0x10) == 0) {
-        if (func_020515a4(DwcMatch_GetWork()->unk1f8) != 0) return;
+    if (DwcMatch_CheckGpResult(DwcFriends_SetPresence(5, (char *)gDwcEmptyStatusText, 0)) != 0) return;
+    if (DWC_MATCH->report == 0) {
+        if (DwcMatch_InitServerReporting(DWC_MATCH->ownProfileId) != 0) return;
     }
-    if (DwcMatch_CheckCommandResult(func_0204d210(DwcMatch_GetWork()->unkf4[0], 0)) != 0) return;
+    if (DwcMatch_CheckCommandResult(DwcMatch_RequestMatch(DWC_MATCH->profileIds[0], 0)) != 0) return;
 }

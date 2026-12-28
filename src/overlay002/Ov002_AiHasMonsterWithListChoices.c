@@ -1,7 +1,7 @@
 #include "game/ov002_ai.h"
 
-extern int Ov002_EffectFitsSlot(void *effect, int player, int slot);
-extern int Ov002_CountListableCards(int player, unsigned short card, int filter);
+extern int Ov002_EffectFitsSlot(Ov002Effect *effect, int player, int slot);
+extern int Ov002_CountListableCards(int player, int card, int filter);
 
 int Ov002_AiHasMonsterWithListChoices(Ov002Effect *effect) {
     int slot;

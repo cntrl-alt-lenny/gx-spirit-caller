@@ -8,12 +8,12 @@ typedef struct {
 #define SETUP (*(DuelSetup *)&DUEL_INFO)
 enum { SCREEN_LIFE_POINTS = 13, SCREEN_REFRESH_PILE = 20 };
 
-extern u32 data_ov002_022cdb98[];
-#define STAGED_COUNT data_ov002_022cdb98[3]
+extern u32 gOv002_CardList[];
+#define STAGED_COUNT gOv002_CardList[3]
 
 extern int Ov002_ReadPuzzleLine(char *line, int capacity, char **script);
 extern int Ov002_ParsePuzzleLine(char *line);
-extern void Ov002_QueueCommand(u16 command, u16, u16, u16);
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 
 /* Queue field placements and effects before drawing the opening hands. */
 void Ov002_LoadPuzzleDuel(char *script, ...) {

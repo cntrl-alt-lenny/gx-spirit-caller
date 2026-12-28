@@ -49,7 +49,7 @@ int Ov008_FinishPackShop(void) {
         PlayerTitle_Unlock(1);
     }
 
-    func_0208e2f4(&REG_DB_BLDCNT, 0, 0);
+    G2x_SetPlaneBrightness(&REG_DB_BLDCNT, 0, 0);
     REG_DB_WINOUT &= ~WINOUT_OBJ_MASK;
     REG_DB_WINOUT &= ~WINOUT_OUTSIDE_MASK;
     REG_DB_DISPCNT &= ~WINDOWS_MASK;

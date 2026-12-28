@@ -1,7 +1,7 @@
 #include "game/ov002_ai.h"
 
-extern int Ov002_EffectFitsSlot(void *effect, int player, int slot);
-extern int Ov002_GetSlotDefense(int, int);
+extern int Ov002_EffectFitsSlot(Ov002Effect *effect, int player, int slot);
+extern int Ov002_GetSlotDefense(int a, int b);
 
 int Ov002_AiUsesWildNaturesRelease(Ov002Effect *effect) {
     int i;

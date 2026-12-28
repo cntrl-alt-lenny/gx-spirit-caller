@@ -1,38 +1,26 @@
 /* Chapter 22. */
-#include "../game/system_work.h"
-
-extern void Mail_SendSpecial(int index);
-extern int SysWork_GetTimeSlot(void);
-extern unsigned short SysWork_GetDay(void);
-extern unsigned int SysWork_GetDuelResult(void);
-extern int SysWork_GetPlace(void);
-extern int SysWork_GetDuelist(void);
-extern void SysWork_AddMapMark(int place);
-extern void SysWork_RemoveMapMark(int place);
-extern void SysWork_MarkStoryDay(void);
+#include "../game/system_calls.h"
 
 void Story_HandleChapter22(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();
-    int state;
-    int x;
 
     if (system->unk8d8 == 0) {
         return;
     }
-    state = system->part;
-    if (state != 1) {
-        if (state == 2) {
-            event->chapterScript = 0x00160200;
+    if (system->part != 1) {
+        if (system->part == 2) {
+            event->chapterScript = CHAPTER_SCRIPT(22, 2, 0);
         }
         return;
     }
-    switch (system->unk924) {
+    switch (system->partStep) {
     case 0:
         break;
     case 1:
-        system->unk924 = 4;
+        system->partStep = 4;
+        /* fallthrough */
     case 4:
-        if ((unsigned int)SysWork_GetDay() >= (unsigned int)(system->storyDay + 2)) {
+        if (SysWork_GetDay() >= system->storyDay + 2) {
             if (SysWork_GetTimeSlot() >= 5) {
                 SysWork_AddMapMark(5);
             } else {
@@ -42,37 +30,35 @@ void Story_HandleChapter22(StoryRequest *event) {
                 Mail_SendSpecial(9);
             }
         }
-        if (SysWork_GetPlace() != 0x65) {
+        if (SysWork_GetPlace() != MAP_EVENT_PLACE) {
             return;
         }
         if (SysWork_GetDuelist() != 5) {
             return;
         }
-        event->chapterScript = 0x00160100;
-        x = *(int *)((char *)system + 0x8e0);
-        x = (x & ~1) | 1;
-        *(int *)((char *)system + 0x8e0) = x;
+        event->chapterScript = CHAPTER_SCRIPT(22, 1, 0);
+        system->storyChosen = 1;
         break;
     case 3:
         if (system->storyChosen != 0) {
             return;
         }
-        if (SysWork_GetDuelResult() == 0) {
-            event->chapterScript = 0x00160104;
+        if (SysWork_GetDuelResult() == RESULT_WON) {
+            event->chapterScript = CHAPTER_SCRIPT(22, 1, 4);
             if (system->keepStoryDay == 0) {
-                system->unk924 = system->unk924 - 1;
+                --system->partStep;
             }
             SysWork_MarkStoryDay();
             SysWork_RemoveMapMark(5);
         } else {
-            event->chapterScript = 0x00160102;
+            event->chapterScript = CHAPTER_SCRIPT(22, 1, 2);
         }
         break;
     case 2:
-        event->chapterScript = 0x00160103;
+        event->chapterScript = CHAPTER_SCRIPT(22, 1, 3);
         if (system->keepStoryDay == 0) {
             system->part = 1;
-            system->unk924 = 5;
+            system->partStep = 5;
         }
         break;
     }

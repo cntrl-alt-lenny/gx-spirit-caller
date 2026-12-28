@@ -1,6 +1,6 @@
 #include "../game/ov002_ai.h"
 
-extern int Ov002_IsAlternateEffectTarget(int, int player, int idx);
+extern int Ov002_IsAlternateEffectTarget(Ov002Effect *, int player, int idx);
 extern u16 Ov002_GetTargetSlot(Ov002Effect *, int);
 
 int Ov002_AiCanRedirectFromOwnSide(Ov002Effect *effect, Ov002Effect *previous) {

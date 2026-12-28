@@ -145,7 +145,7 @@ src/overlay011/ov011_people.c:
     complete
     .text start:0x021d0bb0 end:0x021d12bc
 
-libs/nitro/func_ov011_021d12bc.legacy.c:
+libs/nitro/Ov011_DoNothing.legacy.c:
     complete
     .text start:0x021d12bc end:0x021d12c0
 
@@ -241,7 +241,7 @@ src/overlay011/ov011_area_paths.c:
     complete
     .data start:0x021d38e8 end:0x021d39e0
 
-src/overlay011/data_ov011_021d3fcc.c:
+src/overlay011/gOv011_PathFaceIcon.c:
     complete
     .data start:0x021d3fcc end:0x021d4000
 

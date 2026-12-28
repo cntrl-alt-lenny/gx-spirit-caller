@@ -6,7 +6,7 @@
 /* CARD_IntID maps a card number to a row. Row zero is the fallback. The two
  * combat values in each row count tens, with all nine bits set for "?". */
 enum { CARD_FIRST_ID = 4000, CARD_STAT_UNKNOWN = 0x1ff };
-typedef struct {
+typedef struct CardRecord {
     u32 id : 13, attack : 9, defence : 9, : 1;
     u32 kind : 4, attribute : 4, level : 4, icon : 3;
     u32 type : 5, rarity : 3, pack : 5, : 4;
@@ -16,9 +16,9 @@ typedef struct {
     int name, text;                 /* byte offsets in separate files */
 } TextOffsets;
 typedef struct {
-    u16 first, second;              /* the second can also select a test in data_020be6a0 */
+    u16 first, second;              /* the second can also select a test in gCardLinkGroupTests */
 } CardLink;
-typedef struct {
+typedef struct CardFiles {
     int language;
     char *names;
     union {
@@ -37,7 +37,7 @@ typedef struct {
     CardLink *links;
 } CardFiles;                        /* 0x3c bytes */
 
-typedef struct {
+typedef struct PackFiles {
     union {
         TextOffsets *offsets;
         int *words;
@@ -50,7 +50,7 @@ typedef struct {
     u8 count, pad5;
     u8 variants[6];
 } MonsterPictureEntry;
-typedef struct {
+typedef struct MonsterPictures {
     MonsterPictureEntry *entries;
 } MonsterPictures;
 

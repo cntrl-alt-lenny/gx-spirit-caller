@@ -1,37 +1,34 @@
-#include "ov002_core.h"
+#include "../game/ov002_effect_steps.h"
 
 extern int Ov002_GetSlotAttack(int a, int b);
 extern int Card_GetAttackOrUnknown(int id);
 
-int Ov002_IsVirusDestructionCandidate(struct Ov002Self *self, int player, int idx)
-{
-    int player_off;
-    char *row;
-
-    if (player != (1 - self->b0))
+/* An opposing monster that the virus card destroys: ATK 1500 or more for Crush Card Virus, 1500 or
+ * less for Deck Devastation Virus, which takes the printed ATK of a face-down monster. */
+int Ov002_IsVirusDestructionCandidate(Ov002Effect *effect, int player, int slot) {
+    if (player != 1 - effect->player) {
         return 0;
-    if (idx > 4)
+    }
+    if (slot > LAST_MONSTER_SLOT) {
         return 0;
-
-    player_off = (player & 1) * 0x868;
-    row = (char *)data_ov002_022cf08c + player_off + 0x30;
-    if (((struct Ov002Slot *)(row + idx * 20))->id == 0)
+    }
+    if (SLOT(player, slot).card.id == 0) {
         return 0;
-
-    if (func_ov002_021c1fa4(self, player, idx, 0) == 0)
+    }
+    if (func_ov002_021c1fa4(effect, player, slot, 0) == 0) {
         return 0;
-
-    if (func_ov002_021c1d64(self, player, idx) != 0)
+    }
+    if (Ov002_IsSlotUnaffectedByEffect(effect, player, slot) != 0) {
         return 0;
-
-    switch (self->f0) {
-    case 0x123b:
-        return Ov002_GetSlotAttack(player, idx) >= 1500;
-    case 0x188c:
-        if (*(unsigned short *)((char *)data_ov002_022cf0c4 + player_off + idx * 20) != 0) {
-            return Ov002_GetSlotAttack(player, idx) <= 1500;
+    }
+    switch (effect->id) {
+    case CRUSH_CARD_VIRUS:
+        return Ov002_GetSlotAttack(player, slot) >= 1500;
+    case DECK_DEVASTATION_VIRUS:
+        if (SLOT(player, slot).faceUp != 0) {
+            return Ov002_GetSlotAttack(player, slot) <= 1500;
         }
-        return Card_GetAttackOrUnknown(((struct Ov002Slot *)(row + idx * 20))->id) <= 1500;
+        return Card_GetAttackOrUnknown(SLOT(player, slot).card.id) <= 1500;
     default:
         return 1;
     }

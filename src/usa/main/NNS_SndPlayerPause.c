@@ -1,5 +1,7 @@
-extern void NNSi_SndPlayerPause(int v, int);
+#include "game/library_objects.h"
 
-void NNS_SndPlayerPause(int *p, int arg1) {
-    NNSi_SndPlayerPause(*(int *)((char *)p + 0x0), arg1);
+extern void NNSi_SndPlayerPause(SndSeqPlayer *player, int paused);
+
+void NNS_SndPlayerPause(void *handle, int paused) {
+    NNSi_SndPlayerPause(((SndHandle *)handle)->player, paused);
 }

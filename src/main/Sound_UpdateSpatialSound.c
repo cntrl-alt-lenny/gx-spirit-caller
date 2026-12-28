@@ -1,0 +1,72 @@
+#include "game/sound_state.h"
+
+typedef struct { int x, y; } Position;
+
+extern SoundListener gSoundListener;
+extern short gSinCosTable[];
+extern int Div(int numerator, int denominator);
+extern int Sound_SetPan(int id, int pan, unsigned short frames);   /* sets the pan */
+extern unsigned int Sqrt(unsigned int x);
+extern unsigned short FX_Atan2Idx(int y, int x);
+
+/* Sets the volume and pan of a sound from where its source is relative to the listener. */
+void Sound_UpdateSpatialSound(SoundEntry *entry) {
+    int x, y;
+    unsigned int distance;
+    unsigned int flags;
+    int volume;
+    int nx, ny;
+    SoundListener *listener;
+    int placed;
+    Position *source;
+    int pan;
+    int spread;
+    flags = entry->spatial;
+    source = (Position *)&entry->x;
+    listener = &gSoundListener;
+    if (flags & SOUND_SPATIAL_POINTER) source = *(Position **)source;
+    placed = flags & SOUND_SPATIAL_PLACED;
+    if (!placed) entry->spatial = flags | SOUND_SPATIAL_PLACED;
+    x = source->x;
+    y = source->y;
+    if (!(flags & SOUND_SPATIAL_RELATIVE)) {
+        y -= listener->y;
+        x -= listener->x;
+    }
+
+    nx = -x << 12;
+    if (x < 0) x = -x;
+    ny = -y << 12;
+    if (y < 0) y = -y;
+    distance = Sqrt(x*x + y*y);
+    if (!(flags & SOUND_SPATIAL_FIXED_VOLUME)
+        && (!placed || (flags & SOUND_SPATIAL_FOLLOW_VOLUME))) {
+        volume = listener->farVolume;
+        if (distance < listener->farDistance) {
+            volume = 0x7f;
+            if (distance > listener->nearDistance) {
+                int span = listener->farDistance - listener->nearDistance;
+                if (span > 0)
+                    volume -= Div((0x7f-listener->farVolume)*(distance-listener->nearDistance),span);
+            }
+        }
+        if (entry->volume != volume) Sound_SetVolume((int)entry, volume, 0);
+    }
+    if (flags & SOUND_SPATIAL_FIXED_PAN) return;
+    if (placed && !(flags & SOUND_SPATIAL_FOLLOW_PAN)) return;
+    pan = 0x40;
+    if (distance > 1 && distance >= listener->nearDistance) {
+        /* The angle gives 0 to 0x7f; near the listener it is drawn towards the middle. */
+        pan = FX_Atan2Idx(ny,nx);
+        if (pan >= 0x8000) pan = 0x10000-pan;
+        pan >>= 8;
+        if (pan > 0x7f) pan = 0x7f;
+        spread = listener->farVolume;
+        if (distance < listener->farDistance) {
+            int slope = Div((0x80-spread)<<8,listener->farDistance-listener->nearDistance);
+            spread += (unsigned int)(slope*(listener->farDistance-distance)) >> 8;
+        }
+        pan += ((0x40-pan)*gSinCosTable[((spread<<14)>>11)*2]) >> 12;
+    }
+    if (entry->pan != pan) Sound_SetPan((int)entry,pan,0);
+}

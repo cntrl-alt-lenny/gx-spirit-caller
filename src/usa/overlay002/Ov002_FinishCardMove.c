@@ -1,29 +1,16 @@
-#include "../game/ov002_board.h"
+#include "../game/ov002_view.h"
 
-typedef struct {
-    char         pad0[0x20];
-    int          dirty;
-} CardInfo;
+extern struct { char pad[0x20]; int dirty; } gOv002_CardInfo;
+/* gOv002_BoardView from offset 0x500 on; the relations are those of Ov002BoardMarkers. */
+extern struct { char pad[0xec]; u16 relations[2][11]; } data_ov002_022d1830;
+extern Ov002BoardView gOv002_BoardView;
 
-typedef struct {
-    char           pad0[0xec];
-    unsigned short cardId;
-} Cursor;
-
-typedef struct {
-    char         pad0[0x618];
-    int          unk618;
-    int          unk61C;
-} Board;
-
-extern CardInfo data_ov002_022d1968;
-extern Cursor data_ov002_022d1830;
-extern Board data_ov002_022d1330;
-
+/* End the movement of a card, and have the board work out its marks again: the relations between
+ * slots, the unusable zones (unk618) and the monsters that can attack. */
 void Ov002_FinishCardMove(Ov002BoardCard *card) {
     card->moveTicks = 0;
-    data_ov002_022d1968.dirty = 1;
-    data_ov002_022d1830.cardId = (unsigned short)0xffffu;
-    data_ov002_022d1330.unk618 = -1;
-    data_ov002_022d1330.unk61C = -1;
+    gOv002_CardInfo.dirty = 1;
+    data_ov002_022d1830.relations[0][0] = 0xffff;
+    gOv002_BoardView.unk618 = -1;
+    gOv002_BoardView.attackerMask = -1;
 }

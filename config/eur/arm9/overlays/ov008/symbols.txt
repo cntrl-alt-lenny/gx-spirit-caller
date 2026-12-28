@@ -115,7 +115,7 @@ gOv008_PathObjScardCursor kind:data(any) addr:0x021b261c
 gOv008_PathObjNumDp kind:data(any) addr:0x021b263c
 gOv008_PathTanka kind:data(any) addr:0x021b2658
 gOv008_PathPackJapanese kind:data(any) addr:0x021b266c
-data_ov008_021b2680 kind:data(any) addr:0x021b2680
+gOv008_PathPack kind:data(any) addr:0x021b2680
 gOv008_PathNoCard kind:data(any) addr:0x021b2698
 gOv008_PathSmallPackJapanese kind:data(any) addr:0x021b26ac
 gOv008_PathSmallPack kind:data(any) addr:0x021b26c4
@@ -127,7 +127,7 @@ gOv008_CompleteSign kind:data(any) addr:0x021b2714
 gOv008_PathPackTextureJapanese kind:data(any) addr:0x021b2718
 gOv008_PathPackTexture kind:data(any) addr:0x021b272c
 gOv008_PathPageLr kind:data(any) addr:0x021b2744
-data_ov008_021b275c kind:data(any) addr:0x021b275c
+gOv008_CardPicturePathFormat kind:data(any) addr:0x021b275c
 gOv008_Shop kind:bss addr:0x021b2780
 data_ov008_021b2790 kind:bss addr:0x021b2790
 data_ov008_021b279c kind:bss addr:0x021b279c

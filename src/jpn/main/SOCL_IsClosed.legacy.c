@@ -1,19 +1,10 @@
-/* SOCL_IsClosed: three-guard chain — negative param0, then SOCL_SocketIsInvalid,
- * then SOCL_SocketIsInTrash (this last guard succeeds by returning 1). */
+#include <game/sockets.h>
 
-extern int SOCL_SocketIsInvalid(int a0);
-extern int SOCL_SocketIsInTrash(int socket);
-
-int SOCL_IsClosed(int param0) {
-    if (param0 < 0) {
-        goto ret0;
-    }
-    if (SOCL_SocketIsInvalid(param0) == 0) {
-        goto ret0;
-    }
-    if (SOCL_SocketIsInTrash(param0) == 0) {
+/* 1 when a number from 0 on is in neither list of sockets. For a number that was a socket this
+ * means that it is closed and its memory freed. */
+int SOCL_IsClosed(int socket) {
+    if (socket >= 0 && SOCL_SocketIsInvalid(socket) != 0 && SOCL_SocketIsInTrash(socket) == 0) {
         return 1;
     }
-ret0:
     return 0;
 }

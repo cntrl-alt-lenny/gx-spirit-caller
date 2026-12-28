@@ -1,14 +1,10 @@
-typedef unsigned short u16;
-struct S0220472c { u16 b0 : 1; u16 pad : 5; u16 k : 6; };
+#include "../game/ov002_battle.h"
+#include "../game/ov002_chain.h"
 
-int Ov002_DidOpponentTakeBattleDamage(void *self, int unused1) {
-    struct S0220472c *s = (struct S0220472c *)((char *)self + 2);
-    int result;
-    if (s->k == 0xf) {
-        unsigned int hi = (unsigned)(*(int *)((char *)self + 0x14) << 10) >> 31;
-        result = hi != (unsigned)s->b0;
-    } else {
-        result = 0;
+/* Whether the effect answers a damage event whose target is the other player. */
+int Ov002_DidOpponentTakeBattleDamage(Ov002Effect *effect, Ov002Effect *unusedContext) {
+    if (effect->event == EVENT_DAMAGE) {
+        return ((DamageEvent *)&effect->value)->bits.target != effect->player;
     }
-    return result;
+    return 0;
 }

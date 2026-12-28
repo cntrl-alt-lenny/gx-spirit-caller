@@ -1,10 +1,9 @@
-/* Gpi_SetError: p = *a0; Gpi_CopyString(p, a2, 0x100); p->f418 = a1. legacy_sp3 tier
- * (1.2/sp4). */
-extern void Gpi_CopyString(void *dst, int src, int capacity);
+#include "../game/buddy_service.h"
 
-void Gpi_SetError(int *context, int error, int message) {
-    int *p = (int *)* context;
+/* Only notes the error; Gpi_QueueError tells the game. */
+void Gpi_SetError(GpConnection **connection, int errorCode, char *message) {
+    GpConnection *c = *connection;
 
-    Gpi_CopyString(p, message, 0x100);
-    *(int *)((char *)p + 0x418) = error;
+    Gpi_CopyString(c->errorMessage, message, GP_ERROR_MESSAGE_SIZE);
+    c->errorCode = errorCode;
 }

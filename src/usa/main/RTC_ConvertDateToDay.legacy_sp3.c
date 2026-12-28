@@ -1,4 +1,4 @@
-extern int data_021025c4[13];
+extern int gRtcDaysBeforeMonth[13];
 
 typedef struct {
     unsigned int year;
@@ -14,7 +14,7 @@ unsigned int RTC_ConvertDateToDay(Date *d) {
         d->wday >= 7 || d->month < 1 || d->month > 12) {
         return -1;
     }
-    days = d->day - 1 + data_021025c4[d->month];
+    days = d->day - 1 + gRtcDaysBeforeMonth[d->month];
     if (d->month >= 3 && (d->year & 3) == 0) {
         days++;
     }

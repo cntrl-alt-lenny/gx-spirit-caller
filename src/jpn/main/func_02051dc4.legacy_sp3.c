@@ -1,23 +1,16 @@
-#include "../game/match_record.h"
+#include "../game/dwc_match.h"
 
 extern int Dwc_HasError(void);
-extern int func_02046948(void);
+extern int Dwc_GetSessionState(void);
 
-int func_02051dc4(void) {
+/* 1 while matching runs and is not being cancelled already. */
+int DwcMatch_CanCancelMatch(void) {
     if (Dwc_HasError() != 0) {
         return 0;
     }
-    if (DwcMatch_GetWork() == 0) {
-        goto ret0;
+    if (DwcMatch_GetWork() == 0 || Dwc_GetSessionState() != DWC_SESSION_MATCHING ||
+        DWC_MATCH->isCancelling != 0) {
+        return 0;
     }
-    if (func_02046948() != 5) {
-        goto ret0;
-    }
-    if (DwcMatch_GetWork()->unk1a1 == 0) {
-        goto ret1;
-    }
-ret0:
-    return 0;
-ret1:
     return 1;
 }

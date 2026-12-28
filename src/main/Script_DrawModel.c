@@ -1,14 +1,4 @@
-typedef struct {
-    int key;
-    int val;
-    int pad;
-} Ent;
-
-typedef struct {
-    char pad0[0x14];
-    int n;
-    Ent ents[1];
-} LookupObj;
+#include "game/script_player.h"
 
 typedef struct {
     unsigned short b0 : 1;
@@ -35,9 +25,9 @@ typedef struct {
     Flags flags;
 } Obj02025880;
 
-extern char *Script_GetCurrent(void);
-extern void *Script_FindObject(LookupObj *script, int type, int index);
-extern int func_02025880(Obj02025880 *object);
+extern Script *Script_GetCurrent(void);
+struct ScriptModel;                 /* game/script_objects.h: the same model */
+extern int Script_IsModelBusy(struct ScriptModel *model);
 extern int Script_DrawModelVertices(Obj02025880 *o);
 extern int Script_ApplyModelTransform(Obj02025880 *o);
 
@@ -64,10 +54,10 @@ int Script_DrawModel(Obj02025880 *o) {
                 if (o->flags.b8) {
                     index = o->index;
                     if (index < 0) {
-                        draw = func_02025880(o) == 0;
+                        draw = Script_IsModelBusy((struct ScriptModel *)o) == 0;
                     } else {
-                        draw = func_02025880(Script_FindObject(
-                            (LookupObj *)Script_GetCurrent(), 3, index)) == 0;
+                        draw = Script_IsModelBusy(Script_FindObject(
+                            Script_GetCurrent(), 3, index)) == 0;
                     }
                 }
                 if (draw) {

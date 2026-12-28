@@ -1,16 +1,16 @@
 extern unsigned short data_021026ec;
-extern unsigned short data_021026f0;
-extern unsigned short data_021026f4;
-extern unsigned short data_021026f8;
+extern unsigned short gMbLifeTimeParam2;
+extern unsigned short gMbWmLifeTimeLastArg;
+extern unsigned short gMbLifeTimeParam1;
 
-typedef struct Event Event;
+typedef union WmEvent WmEvent;
 extern int WM_SetIndCallback(void *callback);
-extern void func_020a35dc(unsigned short cmd, int val);
+extern void Mb_ReportWirelessError(unsigned short cmd, int val);
 extern int WM_SetLifeTime(int callback, int b, int c, int d, unsigned short e);
-extern void func_020a4b6c(Event *ev);
+extern void Mb_HandleParentWirelessEvent(WmEvent *event);
 
 void MBi_OnInitializeDone(void) {
-    func_020a35dc(0x80, WM_SetIndCallback(func_020a4b6c));
-    func_020a35dc(0x1d, WM_SetLifeTime((int)func_020a4b6c, data_021026f8, data_021026f0,
-        data_021026ec, data_021026f4));
+    Mb_ReportWirelessError(0x80, WM_SetIndCallback(Mb_HandleParentWirelessEvent));
+    Mb_ReportWirelessError(0x1d, WM_SetLifeTime((int)Mb_HandleParentWirelessEvent, gMbLifeTimeParam1, gMbLifeTimeParam2,
+        data_021026ec, gMbWmLifeTimeLastArg));
 }

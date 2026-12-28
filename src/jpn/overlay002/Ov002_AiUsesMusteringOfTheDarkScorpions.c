@@ -1,6 +1,6 @@
 #include "../game/ov002_ai.h"
 
-extern int Ov002_CanSpecialSummon(int);
+extern int Ov002_CanSpecialSummon(int a);
 extern int Ov002_FindFreeSpellZone(int self);
 extern int Card_IsMonster(int id);
 extern int Card_IsDarkScorpion(int id);

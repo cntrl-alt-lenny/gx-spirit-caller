@@ -8,9 +8,9 @@ int Ov002_FitsSlotBlindDestruction(struct Self *self, int player, int idx) {
     int n;
     if (idx >= 5)
         return 0;
-    if (data_ov002_022cf16c.players[player & 1].slots[idx].card.id == 0)
+    if (gOv002_Duel.players[player & 1].slots[idx].card.id == 0)
         return 0;
-    if (data_ov002_022cf16c.players[player & 1].slots[idx].active == 0)
+    if (gOv002_Duel.players[player & 1].slots[idx].active == 0)
         return 0;
     if (self->value != 0) {
         n = Ov002_GetSlotLevel(player, idx);

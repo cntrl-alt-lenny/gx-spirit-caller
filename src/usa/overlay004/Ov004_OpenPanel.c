@@ -22,10 +22,10 @@ void Ov004_OpenPanel(int player) {
     }
     if (player == PLAYER_SELF) {
         Text_SetLanguage(gSave.nameLanguage);
-        Ov004_LoadPanelText(0, data_021058a9);
+        Ov004_LoadPanelText(0, gSave_Name);
     } else {
-        Text_SetLanguage(data_02104b98[Link_IsHost()]);
-        Ov004_LoadPanelText(1, data_02104b9a[Link_IsHost()]);
+        Text_SetLanguage(gSharedState_NameLanguages[Link_IsHost()]);
+        Ov004_LoadPanelText(1, gSharedState_PlayerNames[Link_IsHost()]);
     }
     Text_SetLanguage(gSave.language);
     if (scene->isWifi != 0 && scene->screen == SCREEN_MENU) {
@@ -47,7 +47,7 @@ void Ov004_OpenPanel(int player) {
     if (gOv004_Scene.isOldGame != 0) {
         if (player == PLAYER_SELF) {
             OS_SPrintf(path, gOv004_PathEditN_2, PORTRAIT(gSave.looks));
-        } else if (data_02104b98[Link_IsHost()] == LANGUAGE_JAPANESE) {
+        } else if (gSharedState_NameLanguages[Link_IsHost()] == LANGUAGE_JAPANESE) {
             OS_SPrintf(path, gOv004_PathChrNTj_2);
         } else {
             OS_SPrintf(path, gOv004_PathChrNTe_2);

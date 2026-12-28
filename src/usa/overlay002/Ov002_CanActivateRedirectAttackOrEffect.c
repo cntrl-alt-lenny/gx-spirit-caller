@@ -1,32 +1,35 @@
-typedef unsigned short u16;
-typedef unsigned char u8;
-struct node { u16 id; u16 owner:1; u16 slot:5; u16 category:6; u16 mode:2; u16 flip:1; u16 rest:1; u16 pad4; u16 count:8; u16 rest6:8; u16 arr8[5]; u16 f18; };
-typedef struct { char _pad[6]; u16 field6:8; u16 pad6h:8; } S021b8ecc;
-typedef struct { u16 id; u16 side:1; u16 rest:15; } Card;
-extern int Ov002_TargetsOneMonsterSlot(S021b8ecc *p);
+#include "../game/ov002_effect_steps.h"
+#include "../game/ov002_battle.h"
+
+extern int Ov002_TargetsOneMonsterSlot(Ov002Effect *effect);
 extern int Card_IsMonster(int id);
-extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
-extern int func_ov002_021c1e10(Card *card, int side, int slot);
-extern int Ov002_IsAlternateEffectTarget(void *arg0, int player, int idx);
-extern int gOv002_Battle[3];
-int Ov002_CanActivateRedirectAttackOrEffect(struct node *self, struct node *other) {
- int i; int pair; u8 kind;
- if (other && Ov002_TargetsOneMonsterSlot((S021b8ecc *)other) &&
-     self->owner != (other->owner ^ other->flip) &&
-     !Card_IsMonster(other->id) &&
-     (u8)Ov002_GetTargetSlot(other,0) == self->owner) {
-  pair=Ov002_GetTargetSlot(other,0);
-  kind=(u16)pair >> 8;
-  if (kind <= 4) {
-  for (i=0; i<5; i++) {
-   if (func_ov002_021c1e10((Card *)self,self->owner,i)) {
-    if (Ov002_IsAlternateEffectTarget(other,self->owner,i)) return 2;
-   }
-  }
- }
- }
- if (self->category == 0x12 && gOv002_Battle[2] == 0 &&
-     gOv002_Battle[0] != self->owner &&
-     gOv002_Battle[1] == self->owner) return 1;
- return 0;
+extern int Ov002_IsAlternateEffectTarget(Ov002Effect *effect, int player, int slot);
+
+/* Returns 2 when an opposing Spell or Trap targets one monster of this side and could target
+ * another, 1 for an opposing attack on a monster of this side, 0 otherwise. For the attack no other
+ * target is looked for here. */
+int Ov002_CanActivateRedirectAttackOrEffect(Ov002Effect *effect, Ov002Effect *previous) {
+    int i;
+    int target;
+    u8 slot;
+
+    if (previous && Ov002_TargetsOneMonsterSlot(previous) &&
+            effect->player != (previous->player ^ previous->swapPlayer) &&
+            !Card_IsMonster(previous->id) &&
+            (u8)Ov002_GetTargetSlot(previous, 0) == effect->player) {
+        target = Ov002_GetTargetSlot(previous, 0);
+        slot = (u16)target >> 8;
+        if (slot <= LAST_MONSTER_SLOT) {
+            for (i = 0; i < MONSTER_SLOTS; i++) {
+                if (Ov002_CanTargetSlot(effect, effect->player, i)) {
+                    if (Ov002_IsAlternateEffectTarget(previous, effect->player, i)) return 2;
+                }
+            }
+        }
+    }
+    if (effect->event == EVENT_ATTACK && BATTLE.direct == 0 && BATTLE.player != effect->player &&
+            BATTLE.other == effect->player) {
+        return 1;
+    }
+    return 0;
 }

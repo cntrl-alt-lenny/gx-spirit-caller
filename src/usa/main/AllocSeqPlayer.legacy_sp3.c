@@ -1,27 +1,23 @@
 #include <nnsys/fnd.h>
+#include "game/library_objects.h"
 
-typedef struct {
-    char pad[0x3d];
-    unsigned char lvl;
-} Node;
+extern char gSndFreeSeqPlayers[];
+extern char gSndSeqPlayerPriorityList[];
+extern void ForceStopSeq(SndSeqPlayer *player);
+extern void InsertPrioList(SndSeqPlayer *player);
 
-extern char data_021a477c[];
-extern char data_021a4788[];
-extern void ForceStopSeq(Node *n);
-extern void InsertPrioList(Node *n);
-
-Node *AllocSeqPlayer(int lvl) {
-    Node *n = NNS_FndGetNextListObject(data_021a477c, 0);
+SndSeqPlayer *AllocSeqPlayer(int lvl) {
+    SndSeqPlayer *n = NNS_FndGetNextListObject(gSndFreeSeqPlayers, 0);
 
     if (n == 0) {
-        n = NNS_FndGetNextListObject(data_021a4788, 0);
-        if (lvl < n->lvl) {
+        n = NNS_FndGetNextListObject(gSndSeqPlayerPriorityList, 0);
+        if (lvl < n->priority) {
             return 0;
         }
         ForceStopSeq(n);
     }
-    NNS_FndRemoveListObject(data_021a477c, n);
-    n->lvl = lvl;
+    NNS_FndRemoveListObject(gSndFreeSeqPlayers, n);
+    n->priority = lvl;
     InsertPrioList(n);
     return n;
 }

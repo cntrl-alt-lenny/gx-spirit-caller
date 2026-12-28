@@ -4,7 +4,7 @@
 
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern int Ov002_SendSlotToGraveByCardId(int, int slot, int, unsigned short);
+extern int Ov002_SendSlotToGraveByCardId(int p, int slot, int q, unsigned short v);
 
 int Ov002_EndPhaseGodCards(int turnPlayer) {
     int side;

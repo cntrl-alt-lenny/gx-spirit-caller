@@ -1,9 +1,9 @@
 typedef struct {
     unsigned short experience;
-    unsigned short unk2;
+    unsigned short unk2;            /* for Duel_GetBaseResultAmount */
 } Level;
 
-extern const Level data_020b4ae0[];
+extern const Level gPlayerLevelTable[];
 
 /* How much experience the player needs for the level after this one; 0 for the highest, 99. */
 unsigned int Player_GetNextLevelExp(int level) {
@@ -13,5 +13,5 @@ unsigned int Player_GetNextLevelExp(int level) {
     if (level >= 99) {
         return 0;
     }
-    return data_020b4ae0[level - 1].experience;
+    return gPlayerLevelTable[level - 1].experience;
 }

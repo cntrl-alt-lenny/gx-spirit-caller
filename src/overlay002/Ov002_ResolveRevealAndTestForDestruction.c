@@ -1,38 +1,42 @@
 #include "game/ov002_effect_rows.h"
 
-extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
-extern int Ov002_TryDestroySlot(SourceEffect *self, int player, int idx);
+#define FACE_UP (*(u16 *)(gOv002_Duel_SlotActive + playerOffset + slotOffset))
+
+extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
+extern int Ov002_TryDestroySlot(Ov002Effect *effect, int player, int slot);
 extern void Ov002_QueueFlipCardDisplay(int player, int slot, int faceUp);
 extern void Ov002_QueueSendCardId(int player, int cardId);
 extern void Ov002_QueueWait(int threshold);
 
-int Ov002_ResolveRevealAndTestForDestruction(SourceEffect *effect) {
-    int packed;
+/* Destroys the target if it still fits. A face-down target is shown and tested as if face-up,
+ * then hidden again if it was not destroyed. */
+int Ov002_ResolveRevealAndTestForDestruction(Ov002Effect *effect) {
+    int target;
     int player, slot;
-    int idOrFits;
+    int cardId, fits;
     int playerOffset, slotOffset;
 
-    if (Ov002_IsTargetStillThere(effect, 0, &packed)) {
-        player = (unsigned char)packed;
-        slot = (unsigned char)((unsigned short)packed >> 8);
+    if (Ov002_IsTargetStillThere(effect, 0, &target)) {
+        player = (unsigned char)target;
+        slot = (unsigned char)((u16)target >> 8);
         playerOffset = (player & 1) * PLAYER_BYTES;
         slotOffset = slot * SLOT_BYTES;
-        idOrFits = ((SlotId *)((int)(data_ov002_022cf16c + playerOffset) + slotOffset +
+        cardId = ((SlotId *)((int)(gOv002_Duel + playerOffset) + slotOffset +
                 FIRST_SLOT_OFFSET))->id;
-        if (idOrFits) {
-            if (*(unsigned short *)(data_ov002_022cf1a4 + playerOffset + slotOffset)) {
-                if (Ov002_EffectStillFitsSlot((int)effect, player, slot)) {
+        if (cardId) {
+            if (FACE_UP) {
+                if (Ov002_EffectStillFitsSlot(effect, player, slot)) {
                     Ov002_TryDestroySlot(effect, player, slot);
                 }
                 return 0;
             }
             Ov002_QueueFlipCardDisplay(player, slot, 1);
-            Ov002_QueueSendCardId(player, idOrFits);
+            Ov002_QueueSendCardId(player, cardId);
             Ov002_QueueWait(30);
-            *(unsigned short *)(data_ov002_022cf1a4 + playerOffset + slotOffset) = 1;
-            idOrFits = Ov002_EffectStillFitsSlot((int)effect, player, slot);
-            *(unsigned short *)(data_ov002_022cf1a4 + playerOffset + slotOffset) = 0;
-            if (idOrFits) {
+            FACE_UP = 1;
+            fits = Ov002_EffectStillFitsSlot(effect, player, slot);
+            FACE_UP = 0;
+            if (fits) {
                 if (Ov002_TryDestroySlot(effect, player, slot)) {
                     return 0;
                 }

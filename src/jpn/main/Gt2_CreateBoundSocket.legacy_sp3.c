@@ -1,71 +1,80 @@
 #include <runtime/string.h>
 
-typedef struct { unsigned char len; unsigned char family; unsigned short port; int address; } SockAddr;
-typedef struct {
-    void **items;
-    int count;
-    void (*extra)(void *);
-    int (*a3)(void *, int);
-    int (*a4)(void *, void *);
-} Obj;
-typedef struct { void **items; int count; } Self02054684;
-typedef struct Q { int field0; unsigned short field4; } Q_02064d88;
-typedef struct { Q_02064d88 *q; } T_02064d88;
-typedef struct {
-    int sock; int address; unsigned short port; unsigned short pad;
-    Obj *list; void *array; char gap[0x10]; int param;
-    char gap2[0x10]; int size1; int size2; int tail;
-} State;
-extern void *GsMem_Alloc(int size);
-extern void GsMem_Free(void *block);
-extern void DArray_FreeArray(void *p);
-extern void *DArray_CreateArray(int elemSize, int count, void (*extra)(int *));
-extern void GsHash_FreeTable(Self02054684 *self);
-extern Obj *GsHash_CreateTable(int elemSize, int count, int capacity,
-                          int (*a3)(T_02064d88 *, unsigned int), int (*a4)(int **, int **),
-                          void (*extra)(void *));
-extern int func_02054bbc(int a, unsigned char *b, int *c);
-extern int func_02054d88(int sock, SockAddr *addr, unsigned char len);
-extern int Gs_CloseSocket(int socket);
-extern int Gs_OpenSocket(int domain, int type, int protocol);
-extern void func_020552ac(void);
-extern void func_02064cd4(int *p);
-extern int func_02064ce4(int **a0, int **a1);
-extern int func_02064d14(T_02064d88 *p, unsigned int divisor);
-extern int func_02064d88(char *name, int *addr_out, unsigned short *port_out);
-static inline void clear_address(int value, void *p) { int *q = p; q[0] = value; q[1] = value; }
-int Gt2_CreateBoundSocket(State **out, char *name, int size1, int size2, int param) {
-    State *s;
+#include "../game/datagrams.h"
+
+extern void Gt2_FreeConnectionElement(void *item);  /* frees the connection that a list item points to */
+
+static inline void ClearAddress(int value, void *address) {
+    int *words = address;
+
+    words[0] = value;
+    words[1] = value;
+}
+
+/* Opens a socket for connections at `endpoint`, "address:port". A buffer size of 0 stands for
+ * GT2_DEFAULT_BUFFER_SIZE. Returns GT2_... */
+int Gt2_CreateBoundSocket(Gt2Socket **out, char *endpoint, int sendBufferSize,
+                          int receiveBufferSize, Gt2SocketErrorCallback failed) {
+    Gt2Socket *s;
     unsigned short port;
-    SockAddr addr;
+    SocketAddress bound;
     int address;
-    int len;
-    func_020552ac();
-    if (size2 == 0) size2 = 0x10000;
-    if (size1 == 0) size1 = 0x10000;
-    if (func_02064d88(name, &address, &port) == 0) return 4;
-    s = (State *)GsMem_Alloc(0x44);
-    if (s == 0) return 1;
-    memset(s, 0, 0x44);
-    s->sock = -1;
-    s->size2 = size2;
-    s->size1 = size1;
-    s->param = param;
-    s->list = GsHash_CreateTable(4, 0x20, 2, func_02064d14, func_02064ce4, 0);
-    if (s->list == 0) { GsMem_Free(s); return 1; }
-    s->array = DArray_CreateArray(4, 4, func_02064cd4);
-    if (s->array == 0) { GsHash_FreeTable((Self02054684 *)s->list); GsMem_Free(s); return 1; }
-    s->sock = Gs_OpenSocket(2, 2, 0);
-    if (s->sock == -1) { GsHash_FreeTable((Self02054684 *)s->list); DArray_FreeArray(s->array); GsMem_Free(s); return 3; }
-    clear_address(0, &addr);
-    addr.family = 2;
-    addr.address = address;
-    addr.port = ((port >> 8) & 0xff) | ((port << 8) & 0xff00);
-    if (func_02054d88(s->sock, &addr, 8) == -1) { Gs_CloseSocket(s->sock); GsHash_FreeTable((Self02054684 *)s->list); DArray_FreeArray(s->array); GsMem_Free(s); return 3; }
-    len = 8;
-    func_02054bbc(s->sock, (unsigned char *)&addr, &len);
-    s->address = addr.address;
-    s->port = ((addr.port >> 8) & 0xff) | ((addr.port << 8) & 0xff00);
+    int length;
+
+    Gs_DoNothing();
+    if (receiveBufferSize == 0) {
+        receiveBufferSize = GT2_DEFAULT_BUFFER_SIZE;
+    }
+    if (sendBufferSize == 0) {
+        sendBufferSize = GT2_DEFAULT_BUFFER_SIZE;
+    }
+    if (Gt2_ParseEndpoint(endpoint, &address, &port) == 0) {
+        return GT2_BAD_ADDRESS;
+    }
+    s = GsMem_Alloc(sizeof(Gt2Socket));
+    if (s == 0) {
+        return GT2_OUT_OF_MEMORY;
+    }
+    memset(s, 0, sizeof(Gt2Socket));
+    s->handle = -1;
+    s->receiveBufferSize = receiveBufferSize;
+    s->sendBufferSize = sendBufferSize;
+    s->failed = failed;
+    s->connections = GsHash_CreateTable(sizeof(Gt2Connection *), 32, 2, Gt2_HashEndpoint,
+                                        Gt2_CompareEndpoints, 0);
+    if (s->connections == 0) {
+        GsMem_Free(s);
+        return GT2_OUT_OF_MEMORY;
+    }
+    s->closedConnections = DArray_CreateArray(sizeof(Gt2Connection *), 4,
+                                              Gt2_FreeConnectionElement);
+    if (s->closedConnections == 0) {
+        GsHash_FreeTable(s->connections);
+        GsMem_Free(s);
+        return GT2_OUT_OF_MEMORY;
+    }
+    s->handle = Gs_OpenSocket(ADDRESS_FAMILY_IPV4, SOCKET_TYPE_DATAGRAM, 0);
+    if (s->handle == -1) {
+        GsHash_FreeTable(s->connections);
+        DArray_FreeArray(s->closedConnections);
+        GsMem_Free(s);
+        return GT2_NETWORK_ERROR;
+    }
+    ClearAddress(0, &bound);
+    bound.family = ADDRESS_FAMILY_IPV4;
+    bound.address = address;
+    bound.port = SWAP_BYTES_16(port);
+    if (Gs_BindSocket(s->handle, &bound, sizeof(bound)) == -1) {
+        Gs_CloseSocket(s->handle);
+        GsHash_FreeTable(s->connections);
+        DArray_FreeArray(s->closedConnections);
+        GsMem_Free(s);
+        return GT2_NETWORK_ERROR;
+    }
+    length = sizeof(bound);
+    Gs_GetSocketAddress(s->handle, (unsigned char *)&bound, &length);
+    s->address = bound.address;
+    s->port = SWAP_BYTES_16(bound.port);
     *out = s;
-    return 0;
+    return GT2_SUCCESS;
 }

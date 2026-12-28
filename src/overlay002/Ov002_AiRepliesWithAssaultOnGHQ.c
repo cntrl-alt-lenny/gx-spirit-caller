@@ -2,20 +2,18 @@
 
 extern int Card_GetFlipKind(int id);
 
+/* The player has a face-up monster with either flip kind. */
 int Ov002_AiRepliesWithAssaultOnGHQ(Ov002Effect *effect) {
-    int k;
-    int off;
+    int slot;
 
-    for (off = k = 0; k < 5; k++) {
-        char *row = (char *)&DUEL + (effect->player & 1) * (int)sizeof(Ov002Player) + off;
-        Ov002CardWord *slotp = (Ov002CardWord *)(row + 0x30);
-        int id = slotp->id;
-        if (*(u16 *)(row + 0x38) != 0) {
+    for (slot = 0; slot < MONSTER_SLOTS; slot++) {
+        int id = DUEL.players[effect->player & 1].slots[slot].card.id;
+
+        if (DUEL.players[effect->player & 1].slots[slot].faceUp != 0) {
             if (Card_GetFlipKind(id) != 0) {
                 return 1;
             }
         }
-        off += sizeof(Ov002Slot);
     }
     return 0;
 }

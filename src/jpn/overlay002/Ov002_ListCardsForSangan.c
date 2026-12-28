@@ -1,43 +1,35 @@
-#include "game/ov002_areas.h"
+#include "../game/ov002_battle.h"
+#include "game/card_ids.h"
 
-typedef unsigned int u32;
+extern char gOv002_Duel_DeckCount[];
 
-extern char data_ov002_022cf08c[];
-extern u32 data_ov002_022cf09c[];
+extern int Card_IsMonster(int id);
+extern int Card_GetAttackOrUnknown(int id);
+extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
+extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
-extern int Card_IsMonster(u32 id);
-extern int Card_GetAttackOrUnknown(u32 id);
-extern int Ov002_SlotHasEffectValue(u32 side, u32 slot, u32 effectId, u32 value);
-extern void Ov002_AddToCardList(u32 player, u32 area, u32 sourceIndex);
-
-typedef struct {
-    u32 id : 13;
-    u32 bit : 1;
-    u32 mid : 8;
-    u32 hi : 8;
-    u32 rest : 2;
-} Ent;
-
-void Ov002_ListCardsForSangan(int sideArg, int unused1, int unused2)
-{
-    u32 side = sideArg;
+/* Lists the Deck monsters with at most 1500 ATK, leaving out copies recorded under Parasite
+ * Paracide. */
+void Ov002_ListCardsForSangan(int player, int unusedEffectId, int unusedFilter) {
+    u32 side = player;
     u32 i = 0;
-    u32 off = (side & 1) * 0x868;
-    Ent *e;
-    char *base;
+    u32 offset = (side & 1) * sizeof(Ov002Player);
+    Ov002CardWord *card;
+    Ov002Player *row;
 
-    if (i >= *(u32 *)((char *)data_ov002_022cf09c + off)) {
+    if (i >= *(u32 *)(gOv002_Duel_DeckCount + offset)) {
         return;
     }
-    base = data_ov002_022cf08c + off;
-    e = (Ent *)(base + 0x260);
+    row = (Ov002Player *)((char *)&DUEL + offset);
+    card = row->deck;
     do {
-        if (Card_IsMonster(e->id) != 0 && Card_GetAttackOrUnknown(e->id) <= 0x5dc) {
-            if (Ov002_SlotHasEffectValue(side, PLAYER_EFFECTS, 0x12a1, e->hi * 2 + e->bit) == 0) {
+        if (Card_IsMonster(card->id) != 0 && Card_GetAttackOrUnknown(card->id) <= 1500) {
+            if (Ov002_SlotHasEffectValue(side, PLAYER_EFFECTS, PARASITE_PARACIDE,
+                    card->index * 2 + card->player) == 0) {
                 Ov002_AddToCardList(side, DECK, i);
             }
         }
         i++;
-        e++;
-    } while (i < *(u32 *)(base + 0x10));
+        card++;
+    } while (i < row->deckCount);
 }

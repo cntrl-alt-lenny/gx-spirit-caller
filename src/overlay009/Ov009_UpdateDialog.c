@@ -1,9 +1,9 @@
 #include "game/ov009_core.h"
 
 extern void Card_Give(int id, int count);     /* adds cards to those of the player */
-extern void func_0202bc10(int card, int enabled); /* sets bit 6 of the card in the saved game */
-extern char data_021067ac[];             /* saved: how many cards were bought here */
-extern char data_021067aa[];             /* saved: the DP they cost */
+extern void Card_SetPasswordMark(int card, int enabled); /* sets bit 6 of the card in the saved game */
+extern char gSave_PasswordCardsBought[];             /* saved: how many cards were bought here */
+extern char gSave_PasswordPointsSpent[];             /* saved: the DP they cost */
 
 enum { TITLE_CARDS_BOUGHT = 2, TITLE_MONEY_SPENT };
 
@@ -21,13 +21,13 @@ enum { TITLE_CARDS_BOUGHT = 2, TITLE_MONEY_SPENT };
 static inline void buyCard(void) {
     gSave.points -= gOv009_Keypad.price;
     Card_Give(Ov009_GetDisplayCard(&gOv009_Display), 1);
-    func_0202bc10(Ov009_GetDisplayCard(&gOv009_Display), 1);
-    ADD_TO_COUNT(data_021067ac, 1)
-    if (*(u16 *)data_021067ac >= 10) {
+    Card_SetPasswordMark(Ov009_GetDisplayCard(&gOv009_Display), 1);
+    ADD_TO_COUNT(gSave_PasswordCardsBought, 1)
+    if (*(u16 *)gSave_PasswordCardsBought >= 10) {
         PlayerTitle_Unlock(TITLE_CARDS_BOUGHT);
     }
-    ADD_TO_COUNT(data_021067aa, gOv009_Keypad.price)
-    if (*(u16 *)data_021067aa >= 10000) {
+    ADD_TO_COUNT(gSave_PasswordPointsSpent, gOv009_Keypad.price)
+    if (*(u16 *)gSave_PasswordPointsSpent >= 10000) {
         PlayerTitle_Unlock(TITLE_MONEY_SPENT);
     }
 }

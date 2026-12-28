@@ -14,7 +14,7 @@ struct Func021fb138Self {
     struct Func021fb138F2 f2;
 };
 
-extern int Ov002_CountFreeMonsterZonesFor(struct Func021fb138Self *self, int key);
+extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
 extern int Ov002_CanSpecialSummon(int a);
 
 int Ov002_StartDandylion(struct Func021fb138Self *self) {

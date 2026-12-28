@@ -1,7 +1,7 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_battle.h"
 
-int Ov002_CanActivateOnOpposingAttack(Ov002Effect *effect, int unusedContext) {
+int Ov002_CanActivateOnOpposingAttack(Ov002Effect *effect, Ov002Effect *unusedContext) {
     int event = effect->event;
 
     if (event != EVENT_ATTACK) {

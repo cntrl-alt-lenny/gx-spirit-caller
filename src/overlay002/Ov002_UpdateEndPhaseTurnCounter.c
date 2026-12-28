@@ -1,8 +1,8 @@
 #include "game/ov002_turn.h"
 
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern void Ov002_QueueCommand(unsigned short command, unsigned short, unsigned short,
-        unsigned short);
+extern void Ov002_QueueCommand(unsigned short command, unsigned short a, unsigned short b,
+        unsigned short c);
 
 int Ov002_UpdateEndPhaseTurnCounter(int player, int effectId, int duration) {
     u32 index;

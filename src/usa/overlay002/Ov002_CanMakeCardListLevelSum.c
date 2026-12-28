@@ -3,13 +3,13 @@ struct ce288 {
     int idx;
     unsigned short tbl[128];
 };
-extern struct ce288 data_ov002_022ce1a8;
+extern struct ce288 gOv002_Chain;
 
 int Ov002_CanMakeCardListLevelSum(int n, int target) {
     unsigned short v;
 
     for (; n >= 0; n--) {
-        v = data_ov002_022ce1a8.tbl[(data_ov002_022ce1a8.idx + n) & 0x7f];
+        v = gOv002_Chain.tbl[(gOv002_Chain.idx + n) & 0x7f];
         if (v < target) {
             if (n != 0 && Ov002_CanMakeCardListLevelSum(n - 1, target - v) != 0) {
                 return 1;

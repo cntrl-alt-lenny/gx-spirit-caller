@@ -1,23 +1,23 @@
-#include "ov002_core.h"
+#include "../game/ov002_battle.h"
+#include "../game/ov002_turn.h"
 
-struct CdBit13 {
-    unsigned id : 13;
-};
+extern int Ov002_CountMonsters(int player);
 
-extern int Ov002_CountMonsters(int arg0);
+/* While a battle is worked out, the attacker and the target are in the saved slots. */
+int Ov002_CountMonstersIncludingBattle(int player) {
+    int count = Ov002_CountMonsters(player);
 
-int Ov002_CountMonstersIncludingBattle(int arg0) {
-    int result;
-
-    result = Ov002_CountMonsters(arg0);
-    if (!(D016C->f_d0 & 1))
-        return result;
-    if (arg0 == *(int *)(gOv002_Battle + 0) &&
-        ((struct CdBit13 *)(gOv002_Battle + 0xc4))->id != 0)
-        result += 1;
-    if (arg0 != *(int *)(gOv002_Battle + 4))
-        return result;
-    if (((struct CdBit13 *)(gOv002_Battle + 0xd8))->id != 0)
-        result += 1;
-    return result;
+    if (!(TURN.flags & 1)) {
+        return count;
+    }
+    if (player == BATTLE.player && BATTLE.savedSlots[0].card.id != 0) {
+        count++;
+    }
+    if (player != BATTLE.other) {
+        return count;
+    }
+    if (BATTLE.savedSlots[1].card.id != 0) {
+        count++;
+    }
+    return count;
 }

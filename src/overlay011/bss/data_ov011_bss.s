@@ -3,8 +3,8 @@
 
         .bss
 
-        .global data_ov011_021d4000
-data_ov011_021d4000:
+        .global gOv011_MapScene
+gOv011_MapScene:
         .space 0x3c
         .global gOv011_Map
 gOv011_Map:

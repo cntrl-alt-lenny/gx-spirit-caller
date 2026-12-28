@@ -1,4 +1,4 @@
-#include "game/ov002_dialog.h"
+#include "../game/ov002_dialog.h"
 
 extern void Ov002_GetDialogButtonSize(Ov002DialogButton *button, int *width, int *height);
 

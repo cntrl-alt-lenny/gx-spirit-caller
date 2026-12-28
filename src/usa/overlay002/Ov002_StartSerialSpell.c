@@ -15,30 +15,30 @@ struct Ov002State {
     int step;
 };
 
-extern struct Ov002State data_ov002_022ce1a8;
+extern struct Ov002State gOv002_Chain;
 
-extern void func_ov002_021e2a4c(void);
-extern void func_ov002_021e2b6c(void);
-extern void func_ov002_021d792c(int side, int arg);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
+extern void Ov002_DiscardHandCardAsCost(int side, int arg);
 
 int Ov002_StartSerialSpell(struct Ov002Obj *a, struct Ov002Obj *b) {
     int side;
-    switch (data_ov002_022ce1a8.step) {
+    switch (gOv002_Chain.step) {
     case 0:
-        func_ov002_021e2a4c();
-        data_ov002_022ce1a8.step++;
+        Ov002_BeginEventGroup();
+        gOv002_Chain.step++;
         return 0;
     case 1:
         side = a->f2.side;
-        if (data_ov002_022cf08c.players[side & 1].handCount != 0) {
-            func_ov002_021d792c(side, 0);
+        if (gOv002_Duel.players[side & 1].handCount != 0) {
+            Ov002_DiscardHandCardAsCost(side, 0);
             return 0;
         }
-        func_ov002_021e2b6c();
+        Ov002_EndEventGroup();
         if (b->f0 == 0x14e0) {
             a->fc = b->fc;
         }
-        data_ov002_022ce1a8.step++;
+        gOv002_Chain.step++;
         return 0;
     default:
         return 1;

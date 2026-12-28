@@ -1,77 +1,103 @@
 #include "game/ov002_core.h"
+#include "game/ov002_effects.h"
+#include "game/ov002_turn.h"
+#include "game/ov002_decision_cards.h"
 
-extern char data_ov002_022cf16c[];
-extern char data_ov002_022cf1a2[];
-extern char data_ov002_022d016c[];
+extern char gOv002_Duel_BattlePosition[];
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_CountFaceUpMonstersOfType(int player, int attr);
-extern int Ov002_CountOtherFaceUpMonstersWithSameId(int, int);
+extern int Ov002_CountOtherFaceUpMonstersWithSameId(int player, int slot);
 extern int Card_IsAncientGear(int id);
-u32 Ov002_GetStatChangesFromSlots0To9(Ov002CardStats *ctx, int player, int slot, int other, int target) {
-    int id = Ov002_GetSlotCardId(player, slot);
+
+/* The ATK (low half) and DEF (high half) change that the card in the source slot gives the
+ * monster whose stats are being worked out. Attributes are bits of stats->flags, stats->kind is
+ * its type. */
+u32 Ov002_GetStatChangesFromSlots0To9(Ov002CardStats *stats, int sourcePlayer, int sourceSlot,
+        int player, int slot) {
+    int id = Ov002_GetSlotCardId(sourcePlayer, sourceSlot);
     int attack = 0;
     int defense = 0;
-    if (slot <= 4) {
+    if (sourceSlot <= LAST_MONSTER_SLOT) {
         switch (id) {
         case 0x1192:
-            if (ctx->flags & 2) attack += 500;
-            if (ctx->flags & 4) attack -= 400;
+            if (stats->flags & (1 << ATTR_LIGHT)) attack += 500;
+            if (stats->flags & (1 << ATTR_DARK)) attack -= 400;
             break;
         case 0x121a:
-            if (ctx->flags & 4) attack += 500;
-            if (ctx->flags & 2) attack -= 400;
+            if (stats->flags & (1 << ATTR_DARK)) attack += 500;
+            if (stats->flags & (1 << ATTR_LIGHT)) attack -= 400;
             break;
         case 0x11b2:
-            if (ctx->flags & 8) attack += 500;
-            if (ctx->flags & 16) attack -= 400;
+            if (stats->flags & (1 << 3)) attack += 500;
+            if (stats->flags & (1 << 4)) attack -= 400;
             break;
         case 0x11fc:
-            if (ctx->flags & 16) attack += 500;
-            if (ctx->flags & 8) attack -= 400;
+            if (stats->flags & (1 << 4)) attack += 500;
+            if (stats->flags & (1 << 3)) attack -= 400;
             break;
         case 0x11b5:
-            if (ctx->flags & 32) attack += 500;
-            if (ctx->flags & 64) attack -= 400;
+            if (stats->flags & (1 << 5)) attack += 500;
+            if (stats->flags & (1 << ATTR_WIND)) attack -= 400;
             break;
         case 0x1207:
-            if (ctx->flags & 64) attack += 500;
-            if (ctx->flags & 32) attack -= 400;
+            if (stats->flags & (1 << ATTR_WIND)) attack += 500;
+            if (stats->flags & (1 << 5)) attack -= 400;
             break;
-        case 0x13a0:
-            if (ctx->kind == 13 && other == player) {
-                if (*(u16 *)(data_ov002_022cf1a2 + (player & 1) * 0x868 + slot * 20) != 0) {
+        case FAIRY_KING_TRUESDALE:
+            if (stats->kind == 13 && player == sourcePlayer) {
+                if (*(u16 *)(gOv002_Duel_BattlePosition + PLAYER_OFFSET(sourcePlayer) +
+                        SLOT_OFFSET(sourceSlot)) != 0) {
                     attack += 500;
                     defense += 500;
                 }
             }
             break;
-        case 0x1399:
-            if (ctx->kind == 15 && other == player) attack += 400;
+        case COMMAND_KNIGHT:
+            if (stats->kind == 15 && player == sourcePlayer) attack += 400; /* Warrior */
             break;
         case 0x1483:
-            if (player != other && other == *(int *)(data_ov002_022d016c + 0xcec) && *(int *)(data_ov002_022d016c + 0xcf8) == 3) attack -= 300;
+            if (sourcePlayer != player && player == TURN.turnPlayer &&
+                    TURN.phase == BATTLE_PHASE) {
+                attack -= 300;
+            }
             break;
         case 0x16ab:
-            if (player == other && (ctx->flags & 8)) attack += 200;
+            if (sourcePlayer == player && (stats->flags & (1 << 3))) attack += 200;
             break;
         case 0x1822:
-            if (player != other && Ov002_SlotHasEffect(player, slot, id) != 0) attack -= 300;
+            if (sourcePlayer != player &&
+                    Ov002_SlotHasEffect(sourcePlayer, sourceSlot, id) != 0) {
+                attack -= 300;
+            }
             break;
-        case 0x182a:
-            if (ctx->flags & 64) attack += 300;
+        case HARPIE_LADY_1:
+            if (stats->flags & (1 << ATTR_WIND)) attack += 300;
             break;
         case 0x185e:
-            if (player != other && Ov002_SlotHasEffect(player, slot, id) != 0) attack -= 500;
+            if (sourcePlayer != player &&
+                    Ov002_SlotHasEffect(sourcePlayer, sourceSlot, id) != 0) {
+                attack -= 500;
+            }
             break;
         case 0x18af:
-            if (player != other && Ov002_SlotHasEffect(player, slot, id) != 0) { attack -= 700; defense -= 700; }
+            if (sourcePlayer != player &&
+                    Ov002_SlotHasEffect(sourcePlayer, sourceSlot, id) != 0) {
+                attack -= 700;
+                defense -= 700;
+            }
             break;
-        case 0x191c:
-            if (player == other && ctx->kind == 7) {
-                int i; char *p = data_ov002_022cf16c + (other & 1) * 0x868; int counts[2] = {0, 0};
-                for (i = 0; i <= 4; i++, p += 20) {
-                    if (Ov002_GetSlotCardId(other, i) == 0x191c && *(u16 *)(p + 0x38) != 0) counts[*(u16 *)(p + 0x36)]++;
+        case BATTERYMAN_C:
+            /* +500 ATK if no face-up copy is in defence position, +500 DEF if none in attack. */
+            if (sourcePlayer == player && stats->kind == 7) {
+                int i;
+                char *row = ROW_BYTES(player);
+                int counts[2] = {0, 0};
+                for (i = 0; i <= LAST_MONSTER_SLOT; i++, row += sizeof(Ov002Slot)) {
+                    if (Ov002_GetSlotCardId(player, i) == BATTERYMAN_C &&
+                            CURSOR_SLOT(row).faceUp != 0) {
+                        counts[CURSOR_SLOT(row).battlePosition]++;
+                    }
                 }
                 if (counts[1] == 0) attack += 500;
                 if (counts[0] == 0) defense += 500;
@@ -79,36 +105,38 @@ u32 Ov002_GetStatChangesFromSlots0To9(Ov002CardStats *ctx, int player, int slot,
             break;
         }
     }
-    if (slot >= 5 && (ctx->mask24 & ((other != player) + 1)) <= 0) {
+    if (sourceSlot >= FIRST_BACK_ROW &&
+            (stats->mask24 & ((player != sourcePlayer) + 1)) <= 0) {
         switch (id) {
-        case 0x13f6:
-            if (ctx->flags & 8) attack -= 500;
+        case LIGHTNING_BLADE:
+            if (stats->flags & (1 << 3)) attack -= 500;
             break;
-        case 0x14cf:
-            if (ctx->kind == 15 && other == player) {
-                attack += Ov002_CountFaceUpMonstersOfType(other, 15) * 200;
-                attack += Ov002_CountFaceUpMonstersOfType(other, 18) * 200;
+        case THE_A_FORCES:
+            if (stats->kind == 15 && player == sourcePlayer) {
+                attack += Ov002_CountFaceUpMonstersOfType(player, 15) * 200; /* Warriors */
+                attack += Ov002_CountFaceUpMonstersOfType(player, 18) * 200; /* Spellcasters */
             }
             break;
         case 0x1429:
-            if (other == player) defense += 300;
+            if (player == sourcePlayer) defense += 300;
             break;
         case 0x15a2:
-            if (other == player && other == *(int *)(data_ov002_022d016c + 0xcec) && *(int *)(data_ov002_022d016c + 0xcf8) == 3) attack += 200;
+            if (player == sourcePlayer && player == TURN.turnPlayer &&
+                    TURN.phase == BATTLE_PHASE) {
+                attack += 200;
+            }
             break;
-        case 0x19b2:
-            if (Card_IsAncientGear(Ov002_GetSlotCardId(other, target)) != 0) attack += 300;
+        case ANCIENT_GEAR_CASTLE:
+            if (Card_IsAncientGear(Ov002_GetSlotCardId(player, slot)) != 0) attack += 300;
             break;
         }
     }
-    if (slot >= 5 && (ctx->mask28 & ((other != player) + 1)) <= 0) {
-        if (id == 0x138e && Ov002_CountOtherFaceUpMonstersWithSameId(other, target) != 0) {
+    if (sourceSlot >= FIRST_BACK_ROW &&
+            (stats->mask28 & ((player != sourcePlayer) + 1)) <= 0) {
+        if (id == AQUA_CHORUS && Ov002_CountOtherFaceUpMonstersWithSameId(player, slot) != 0) {
             attack += 500;
             defense += 500;
         }
     }
     return (u16)attack | ((u32)(u16)defense << 16);
 }
-
-
-

@@ -2,7 +2,7 @@
 
 extern int Card_GetAttackOrUnknown(int id);
 extern int Card_IsMonster(int id);
-extern int Ov002_GoesToGrave(int);
+extern int Ov002_GoesToGrave(int arg0);
 
 int Ov002_CanActivateSendMonsterForAttackLimit(Ov002Effect *effect) {
     u32 i;
@@ -29,7 +29,7 @@ int Ov002_CanActivateSendMonsterForAttackLimit(Ov002Effect *effect) {
     }
     effect->targets[2] = best;
     for (j = 0; j <= 4; j++) {
-        if (Ov002_EffectFitsSlot((int)effect, 1 - effect->player, j) != 0) {
+        if (Ov002_EffectFitsSlot(effect, 1 - effect->player, j) != 0) {
             return 2;
         }
     }

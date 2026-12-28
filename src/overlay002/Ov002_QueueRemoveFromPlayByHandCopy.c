@@ -1,28 +1,28 @@
-#include "game/ov002_areas.h"
 #include "game/ov002_command_ids.h"
+#include "game/ov002_field.h"
 
-#include "game/ov002_duel.h"
+typedef struct {
+    u32 copy : 9;
+    u32 player : 1;
+    u32 destroyed : 1;
+    u32 actingPlayer : 1;
+    u32 destination : 4;
+    u32 : 16;
+} RemovalEvent;
 
-struct Event {
-    unsigned int copy:9;
-    unsigned int player:1;
-    unsigned int zero:1;
-    unsigned int side:1;
-    unsigned int kind:4;
-    unsigned int rest:16;
-};
-extern void Ov002_QueueCommand(unsigned short command, unsigned short a1, unsigned short a2,
-        unsigned short a3);
-extern void Ov002_RecordEvent(int event, unsigned int details);
-void Ov002_QueueRemoveFromPlayByHandCopy(int player, Ov002CardWord *card, int flag) {
-    struct Event event = {0};
-    event.copy = card->player + (card->index << 1);
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
+extern void Ov002_RecordEvent(int event, u32 details);
+
+/* Bit 0 of the flags means that an effect of the other player removes the card. */
+void Ov002_QueueRemoveFromPlayByHandCopy(int player, Ov002CardWord *card, int flags) {
+    RemovalEvent event = {0};
+
+    event.copy = COPY_AT(card);
     event.player = player;
-    event.zero = 0;
-    event.side = player ^ ((flag & 1) > 0);
-    event.kind = REMOVED;
-    Ov002_QueueCommand(DUEL_CMD_REMOVE_FROM_PLAY | (player ? DUEL_CMD_PLAYER_BIT : 0), HAND, flag,
-            card->player + (card->index << 1));
-    Ov002_RecordEvent(30, *(unsigned int *)&event);
+    event.destroyed = 0;
+    event.actingPlayer = player ^ ((flags & 1) > 0);
+    event.destination = REMOVED;
+    Ov002_QueueCommand(DUEL_CMD_REMOVE_FROM_PLAY | (player ? DUEL_CMD_PLAYER_BIT : 0), HAND, flags,
+            COPY_AT(card));
+    Ov002_RecordEvent(30, *(u32 *)&event);
 }
-

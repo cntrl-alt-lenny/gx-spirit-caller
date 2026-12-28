@@ -3,20 +3,21 @@
 
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetAttribute(int id);
-extern int func_0202f500(int card);
-extern int func_02031838(int);
+extern int Card_IsPhantomBeast(int card);
+extern int Card_GetCardNeededForSummon(int x);
 extern int Ov002_GetSlotLinkKind(int player, int slot, int sourcePlayer, int sourceSlot);
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_IsZoneUsable(int side, int slot);
-extern int Ov002_CountFreeMonsterZones(int);
-extern int Ov002_CanTributeForSummon(int, int, int);
-extern int Ov002_CanTribute(int self, int player, int slot);
-extern int Ov002_GetSlotAttack(int, int);
+extern int Ov002_IsZoneUsable(int player, int slot);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CanTributeForSummon(int player, int slotPlayer, int slot);
+extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
+extern int Ov002_GetSlotAttack(int a, int b);
 extern int Ov002_GetSlotType(int player, int slot);
-extern int Ov002_SlotHasAttribute(int, int, int bit);
+extern int Ov002_SlotHasAttribute(int a, int b, int bit);
 
-int Ov002_FilterSummonTribute(int player, int area, int offset) {
-    int slot = area + offset;
+/* Selection filter for the next tribute of the pending summon. */
+int Ov002_FilterSummonTribute(int player, int area, int index) {
+    int slot = area + index;
     u32 id;
     int count;
     if (slot > LAST_MONSTER_SLOT) {
@@ -35,17 +36,21 @@ int Ov002_FilterSummonTribute(int player, int area, int offset) {
         case 0x164d:
         case 0x164e:
         case 0x164f:
+            /* face up, the card needed for it must be face up in the back row, in a slot
+               without a link to the tribute */
             if (SUMMON.faceUp) {
                 int found = 0;
-                int slotOffset;
-                for (count = FIRST_BACK_ROW, slotOffset = FIRST_BACK_ROW * sizeof(Ov002Slot);
-                        count < FIELD_SLOT; count++, slotOffset += sizeof(Ov002Slot)) {
+                int offset;
+                /* The slot's card (at 0x30 of the player) and face-up flag (0x38) are read
+                   through a byte offset: the plain slots[count] form does not match. */
+                for (count = FIRST_BACK_ROW, offset = FIRST_BACK_ROW * sizeof(Ov002Slot);
+                        count < FIELD_SLOT; count++, offset += sizeof(Ov002Slot)) {
                     int side = SUMMON.player;
                     char *row;
                     row = (char *)&DUEL.players[side & 1];
-                    if (func_02031838(SUMMON.card) ==
-                                    ((Ov002Slot *)(row + slotOffset + 0x30))->card.id &&
-                            *(u16 *)(slotOffset + (row + 0x38)) != 0) {
+                    if (Card_GetCardNeededForSummon(SUMMON.card) ==
+                                    ((Ov002Slot *)(row + offset + 0x30))->card.id &&
+                            *(u16 *)(offset + (row + 0x38)) != 0) {
                         if (Ov002_GetSlotLinkKind(player, slot, side, count) == 0) {
                             found = 1;
                         }
@@ -63,6 +68,7 @@ int Ov002_FilterSummonTribute(int player, int area, int offset) {
         case 0x1986:
         case 0x1b2e:
         case 0x1b2f:
+            /* own monsters of the summoned card's type */
             if (player != SUMMON.player) {
                 return 0;
             }
@@ -111,7 +117,7 @@ int Ov002_FilterSummonTribute(int player, int area, int offset) {
                         return 0;
                     }
                 }
-                if (func_0202f500(Ov002_GetSlotCardId(player, slot)) == 0) {
+                if (Card_IsPhantomBeast(Ov002_GetSlotCardId(player, slot)) == 0) {
                     return 0;
                 }
             }

@@ -1,171 +1,273 @@
-#include "game/ov002_areas.h"
+#include "game/card_ids.h"
+#include "../game/ov002_battle.h"
+#include "../game/ov002_field.h"
 
-typedef unsigned int u32;
-typedef unsigned short u16;
-extern char data_ov002_022cf08c[], data_ov002_022cf0c2[], data_ov002_022cf0c4[], data_ov002_022cf0c8[], data_ov002_022cf0cc[];
+extern char gOv002_Duel_BattlePosition[], gOv002_Duel_SlotCounter[];
 extern unsigned int Card_GetType(int id), Card_GetAttribute(int id);
 extern int Card_IsToon(int id), Card_IsArchfiend(int id), Card_IsAmazoness(int id),
-        func_0202f184(int card), Card_IsHarpie(int id), func_0202f548(int card);
-extern int Ov002_GetSlotCardId(int player,int slot), Ov002_GetSpellImmunityMask(int self,int idx),
-        Ov002_GetTrapImmunityMask(int self,int idx);
-extern int Ov002_SlotHasEffect(int player,int slot,int effectId),
-        Ov002_GetSlotEffectValue(int player,int slot,int effectId),
-        Ov002_SlotHasEffectValue(int side,int slot,int effectId,int value),
-        Ov002_GetSlotLinkKind(int player,int slot,int sourcePlayer,int sourceSlot);
-extern int Ov002_CountEffectiveSlotLinksById(int player,int slot,int sourceId),
-        Ov002_CountEnabledSlotLinksById(int player,int slot,int sourceId);
-extern int Ov002_CountFaceUpMonstersLinkedToId(int player,int sourceId),
-        Ov002_CountEffectiveLinksFromPlayer(int player,int slot,int sourceId,int sourcePlayer),
-        Ov002_IsNormalMonsterInSlot(int,int);
+        Card_IsThreePartMonsterGroup(int card), Card_IsHarpie(int id), func_0202f548(int card);
+extern int Ov002_GetSlotCardId(int player, int slot),
+        Ov002_GetSpellImmunityMask(int player, int slot),
+        Ov002_GetTrapImmunityMask(int player, int slot);
+extern int Ov002_SlotHasEffect(int player, int slot, int effectId),
+        Ov002_GetSlotEffectValue(int player, int slot, int effectId),
+        Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value),
+        Ov002_GetSlotLinkKind(int player, int slot, int sourcePlayer, int sourceSlot);
+extern int Ov002_CountEffectiveSlotLinksById(int player, int slot, int sourceId),
+        Ov002_CountEnabledSlotLinksById(int player, int slot, int sourceId);
+extern int Ov002_CountFaceUpMonstersLinkedToId(int player, int sourceId),
+        Ov002_CountEffectiveLinksFromPlayer(int player, int slot, int sourceId, int sourcePlayer),
+        Ov002_IsNormalMonsterInSlot(int, int);
 extern int Ov002_GetSlotType(int player, int slot);
 extern int Ov002_CountFaceUpMonstersOfType(int player, int attr);
 extern int Ov002_GetSlotLevel(int player, int slot);
 extern int Ov002_CountFaceUpCardsOf(int player, int id);
-extern int Ov002_CountFaceUpMonstersOfTypeExcept(int,int,int),
-        Ov002_CountFaceUpMonstersOfAttributeExcept(int,int,int),
-        Ov002_CountActiveCardsOf(int player,int id,int except);
-extern int Ov002_CountEnabledLinksFromPlayer(int player,int slot,int sourceId,int sourcePlayer),
-        Ov002_GetSlotAttack(int,int), Ov002_HasFaceUpToon(int player), Ov002_CountMonsters(int),
-        Ov002_IsFieldSpell(int);
-extern int Ov002_CountMonstersByFaceAndPosition(int side,u16,u16);
-struct Slot { unsigned int id:13; unsigned int rest:19; };
+extern int Ov002_CountFaceUpMonstersOfTypeExcept(int, int, int),
+        Ov002_CountFaceUpMonstersOfAttributeExcept(int, int, int),
+        Ov002_CountActiveCardsOf(int player, int id, int except);
+extern int Ov002_CountEnabledLinksFromPlayer(
+        int player, int slot, int sourceId, int sourcePlayer),
+        Ov002_GetSlotAttack(int, int), Ov002_HasFaceUpToon(int player),
+        Ov002_CountMonsters(int), Ov002_IsFieldSpell(int);
+extern int Ov002_CountMonstersByFaceAndPosition(int side, u16 x, u16 y);
+
 #define WORD(p) (*(u32 *)(p))
 #define HALF(p) (*(u16 *)(p))
-#define ACTIVE(f,h) ((h) & ~(((f)>>6)&1) & ~((((f)>>1)|((f)>>2))&1))
-int Ov002_CanAttackMonster(int a,int b,int c,int d,int mode) {
- int id1,id2,m1,m2,off1,idx1,off2,idx2,bit2,bit1;
- int i,count;
- char *p,*scan;
- int j;
- char *q,*base,*row,*half1,*half2;
- int k,l;
- id1=Ov002_GetSlotCardId(a,b);
- id2=Ov002_GetSlotCardId(c,d);
- m1=Ov002_GetSpellImmunityMask(a,b);
- m2=Ov002_GetTrapImmunityMask(a,b);
- if(id2==0) return 0;
- if(Ov002_SlotHasEffect(a,PLAYER_EFFECTS,0x15ff)) {
-  if(!Ov002_GetSlotEffectValue(1-a,PLAYER_EFFECTS,0x15ff)) return 0;
-  if(Ov002_SlotHasEffectValue(c,d,0x15ff,0)) return 0;
- }
- idx1=b*20; off1=(a&1)*0x868;
- half1=data_ov002_022cf0c4+off1;
- if(ACTIVE(WORD(data_ov002_022cf0cc+off1+idx1),HALF(half1+idx1))) {
-  switch(id1) {
-  case 0x14fe: return 0;
-  case 0x1505: case 0x1644: case 0x1958:
-   if(!Ov002_GetSlotEffectValue(a,b,0x1505)) return 0;
-   if(Ov002_GetSlotLinkKind(c,d,a,b)) return 0;
-   break;
-  case 0x1a4e:
-   if(!Ov002_GetSlotEffectValue(a,b,0x1505)) return 0;
-   break;
-  case 0x1a79:
-   if(WORD(data_ov002_022cf0c8+off1+idx1)) {
-    if(!Ov002_GetSlotEffectValue(a,b,0x1505)) return 0;
-    if(Ov002_GetSlotLinkKind(c,d,a,b)) return 0;
-   }
-   break;
-  }
- }
- if(Ov002_CountEffectiveSlotLinksById(a,b,0x1561)) return 0;
- if(Ov002_CountEffectiveSlotLinksById(a,b,0x1852)) return 0;
- if(Ov002_SlotHasEffect(a,PLAYER_EFFECTS,0x1669)) return Ov002_SlotHasEffect(c,d,0x1669);
- bit1=m1&2;
- if(bit1<=0 && Ov002_CountFaceUpMonstersLinkedToId(c,0x1318)>0) return Ov002_CountEnabledSlotLinksById(c,d,0x1318);
- bit2=m2&2;
- if(bit2<=0) {
-  count=0; p=data_ov002_022cf08c+(c&1)*0x868+0x30;
-  for(i=0;i<=4;i++) {
-   if(((struct Slot *)p)->id && Ov002_SlotHasEffect(c,i,0x17fc)) {
-    if(i==d) {count=0; break;}
-    count++;
-   }
-   p+=20;
-  }
-  if(count) return 0;
-  if(Ov002_SlotHasEffect(a,PLAYER_EFFECTS,0x17fd)) return 0;
- }
- off2=(c&1)*0x868; row=data_ov002_022cf08c+off2;
- {
-  scan=row+0x30;
-  for(j=0;j<=4;j++) {
-   if(j!=d && ((struct Slot *)scan)->id && Ov002_CountEffectiveLinksFromPlayer(c,j,0x15ea,c)) return 0;
-   scan+=20;
-  }
- }
- idx2=d*20; half2=data_ov002_022cf0c4+off2;
- if(ACTIVE(WORD(data_ov002_022cf0cc+off2+idx2),HALF(half2+idx2))) {
-  switch(id2) {
-  case 0x1753:
-   if(Ov002_CountFaceUpMonstersOfType(c,13)) return 0;
-   break;
-  case 0x1744: case 0x1755: case 0x1756: case 0x1863:
-   if(Ov002_CountFaceUpMonstersOfTypeExcept(c,Card_GetType(id2),d)) return 0;
-   break;
-  case 0x179d: {
-   base=(char *)((u32)data_ov002_022cf08c+off2); q=base+0x30;
-   for(k=0;k<=4;k++) {
-    if(((struct Slot *)q)->id && HALF(base+0x38) && Ov002_IsNormalMonsterInSlot(c,k) && Ov002_GetSlotLevel(c,k)<=3) return 0;
-    q+=20; base+=20;
-   }
-   break;
-  }
-  case 0x1b7e:
-   if(Ov002_CountFaceUpMonstersOfAttributeExcept(c,Card_GetAttribute(id2),d)) return 0;
-   break;
-  }
- }
- if(HALF(half2+idx2)) {
-  if(Ov002_GetSlotType(c,d)==10 && Ov002_CountActiveCardsOf(c,0x1703,-1)) return 0;
-  if(Card_IsAmazoness(id2) && id2!=0x160f && Ov002_CountActiveCardsOf(c,0x160f,-1)) return 0;
-  if(Card_IsArchfiend(id2) && id2!=0x168c && Ov002_CountActiveCardsOf(c,0x168c,-1)) return 0;
-  if(func_0202f184(id2) && id2!=0x18a0 && Ov002_CountActiveCardsOf(c,0x18a0,-1)) return 0;
-  if(Ov002_CountEnabledLinksFromPlayer(c,d,0x1980,1-a) && bit2<=0 && Ov002_GetSlotAttack(a,b)>=0x76c) return 0;
-  if(func_0202f548(id2) && Ov002_CountActiveCardsOf(c,0x1aeb,-1)) return 0;
- }
- if(mode) {
-  if(ACTIVE(WORD(data_ov002_022cf0cc+off1+idx1),HALF(half1+idx1))) {
-   switch(id1) {
-   case 0x127d: case 0x127e: case 0x127f: case 0x12a5: case 0x154a:
-    if(Ov002_HasFaceUpToon(c)) {
-     if(!HALF(half2+idx2) || !Card_IsToon(((struct Slot *)(row+idx2+0x30))->id)) return 0;
+
+/* Whether the monster in (player, slot) may attack the one in (targetPlayer, targetSlot), going by
+ * the effects in play. checkRestrictions adds the rules on which monster may be chosen. */
+int Ov002_CanAttackMonster(
+        int player, int slot, int targetPlayer, int targetSlot, int checkRestrictions) {
+    int cardId, targetId, spellImmunity, trapImmunity, offset, slotOffset, targetOffset,
+            targetSlotOffset, trapImmune, spellImmune;
+    int i, count;
+    char *entry, *otherEntry;
+    int j;
+    char *normalEntry, *normalRow, *targetRow, *faces, *targetFaces;
+    int k, l;
+    cardId = Ov002_GetSlotCardId(player, slot);
+    targetId = Ov002_GetSlotCardId(targetPlayer, targetSlot);
+    spellImmunity = Ov002_GetSpellImmunityMask(player, slot);
+    trapImmunity = Ov002_GetTrapImmunityMask(player, slot);
+    if (targetId == 0)
+        return 0;
+    if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, DIFFUSION_WAVE_MOTION)) {
+        if (!Ov002_GetSlotEffectValue(1 - player, PLAYER_EFFECTS, DIFFUSION_WAVE_MOTION))
+            return 0;
+        if (Ov002_SlotHasEffectValue(targetPlayer, targetSlot, DIFFUSION_WAVE_MOTION, 0))
+            return 0;
     }
-    break;
-   }
-  }
-  if(ACTIVE(WORD(data_ov002_022cf0cc+off2+idx2),HALF(half2+idx2))) {
-   switch(id2) {
-   case 0x1399: if(Ov002_CountMonsters(c)>1) return 0; break;
-   case 0x13cd: if(Ov002_IsFieldSpell(0x10f4)) return 0; break;
-   case 0x164e: return 0;
-   case 0x18b6: if(Ov002_CountMonstersByFaceAndPosition(c,0,1)) return 0; break;
-   }
-  }
-  if(HALF(half2+idx2)) {
-   switch(Ov002_GetSlotType(c,d)) {
-   case 18: if(Ov002_CountActiveCardsOf(c,0x16ed,d)) return 0; break;
-   case 15: if(Ov002_CountActiveCardsOf(c,0x14c6,d)) return 0; break;
-   case 19: if(id2!=0x1a2f && Ov002_CountActiveCardsOf(c,0x1a2f,d)) return 0; break;
-   }
-   if(id2!=0x1a1e && Card_IsHarpie(id2) && Ov002_CountActiveCardsOf(c,0x1a1e,d)) return 0;
-   if(id2!=0x1a56 && Ov002_CountActiveCardsOf(c,0x1a56,d)) return 0;
-  }
-  if(bit1<=0 && Ov002_CountActiveCardsOf(c,0x1777,-1) && Ov002_CountFaceUpCardsOf(c,0x1770)) {
-   if(!HALF(half2+idx2)) return 0;
-   if(id2!=0x1770) return 0;
-  }
-  if(Ov002_CountActiveCardsOf(c,0x18b1,-1) && !HALF(half2+idx2) && HALF(data_ov002_022cf0c2+off2+idx2)) return 0;
-  {
-   for(l=0;l<5;l++) {
-    if(l!=d && Ov002_GetSlotCardId(c,l)==0x19a4) {
-     u32 f=WORD(row+0x40);
-     if(ACTIVE(f,HALF(row+0x38)) && HALF(row+0x36)) return 0;
+    slotOffset = SLOT_OFFSET(slot);
+    offset = PLAYER_OFFSET(player);
+    faces = gOv002_Duel_SlotActive + offset;
+    if (EFFECT_ACTIVE(HALF(faces + slotOffset),
+                WORD(gOv002_Duel_SlotFlags + offset + slotOffset))) {
+        switch (cardId) {
+        case 0x14fe:
+            return 0;
+        case ASURA_PRIEST:
+        case 0x1644:
+        case ELEMENTAL_HERO_WILDEDGE:
+            if (!Ov002_GetSlotEffectValue(player, slot, ASURA_PRIEST))
+                return 0;
+            if (Ov002_GetSlotLinkKind(targetPlayer, targetSlot, player, slot))
+                return 0;
+            break;
+        case CHIMERATECH_OVERDRAGON:
+            if (!Ov002_GetSlotEffectValue(player, slot, ASURA_PRIEST))
+                return 0;
+            break;
+        case ULTIMATE_TYRANNO:
+            if (WORD(gOv002_Duel_SlotCounter + offset + slotOffset)) {
+                if (!Ov002_GetSlotEffectValue(player, slot, ASURA_PRIEST))
+                    return 0;
+                if (Ov002_GetSlotLinkKind(targetPlayer, targetSlot, player, slot))
+                    return 0;
+            }
+            break;
+        }
     }
-    row+=20;
-   }
-  }
-  if(bit2<=0 && Ov002_SlotHasEffect(a,PLAYER_EFFECTS,0x14d4) && !HALF(half2+idx2)) return 0;
- }
- return 1;
+    if (Ov002_CountEffectiveSlotLinksById(player, slot, TOON_DEFENSE))
+        return 0;
+    if (Ov002_CountEffectiveSlotLinksById(player, slot, ASTRAL_BARRIER))
+        return 0;
+    if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, STAUNCH_DEFENDER))
+        return Ov002_SlotHasEffect(targetPlayer, targetSlot, STAUNCH_DEFENDER);
+    spellImmune = spellImmunity & 2;
+    if (spellImmune <= 0 &&
+            Ov002_CountFaceUpMonstersLinkedToId(targetPlayer, RING_OF_MAGNETISM) > 0)
+        return Ov002_CountEnabledSlotLinksById(targetPlayer, targetSlot, RING_OF_MAGNETISM);
+    trapImmune = trapImmunity & 2;
+    if (trapImmune <= 0) {
+        count = 0;
+        entry = (char *)&DUEL + PLAYER_OFFSET(targetPlayer) + 0x30;
+        for (i = 0; i <= LAST_MONSTER_SLOT; i++) {
+            if (((Ov002CardWord *)entry)->id && Ov002_SlotHasEffect(targetPlayer, i, TAUNT)) {
+                if (i == targetSlot) {
+                    count = 0;
+                    break;
+                }
+                count++;
+            }
+            entry += sizeof(Ov002Slot);
+        }
+        if (count)
+            return 0;
+        if (Ov002_SlotHasEffect(player, PLAYER_EFFECTS, 0x17fd))
+            return 0;
+    }
+    targetOffset = PLAYER_OFFSET(targetPlayer);
+    targetRow = (char *)&DUEL + targetOffset;
+    {
+        otherEntry = targetRow + 0x30;
+        for (j = 0; j <= LAST_MONSTER_SLOT; j++) {
+            if (j != targetSlot && ((Ov002CardWord *)otherEntry)->id &&
+                    Ov002_CountEffectiveLinksFromPlayer(targetPlayer, j, 0x15ea, targetPlayer))
+                return 0;
+            otherEntry += sizeof(Ov002Slot);
+        }
+    }
+    targetSlotOffset = SLOT_OFFSET(targetSlot);
+    targetFaces = gOv002_Duel_SlotActive + targetOffset;
+    if (EFFECT_ACTIVE(HALF(targetFaces + targetSlotOffset),
+                WORD(gOv002_Duel_SlotFlags + targetOffset + targetSlotOffset))) {
+        switch (targetId) {
+        case 0x1753:
+            if (Ov002_CountFaceUpMonstersOfType(targetPlayer, 13))
+                return 0;
+            break;
+        case 0x1744:
+        case 0x1755:
+        case 0x1756:
+        case 0x1863:
+            if (Ov002_CountFaceUpMonstersOfTypeExcept(
+                        targetPlayer, Card_GetType(targetId), targetSlot))
+                return 0;
+            break;
+        case 0x179d: {
+            normalRow = (char *)((u32)&DUEL + targetOffset);
+            normalEntry = normalRow + 0x30;
+            for (k = 0; k <= LAST_MONSTER_SLOT; k++) {
+                if (((Ov002CardWord *)normalEntry)->id && HALF(normalRow + 0x38) &&
+                        Ov002_IsNormalMonsterInSlot(targetPlayer, k) &&
+                        Ov002_GetSlotLevel(targetPlayer, k) <= 3)
+                    return 0;
+                normalEntry += sizeof(Ov002Slot);
+                normalRow += sizeof(Ov002Slot);
+            }
+            break;
+        }
+        case 0x1b7e:
+            if (Ov002_CountFaceUpMonstersOfAttributeExcept(
+                        targetPlayer, Card_GetAttribute(targetId), targetSlot))
+                return 0;
+            break;
+        }
+    }
+    if (HALF(targetFaces + targetSlotOffset)) {
+        if (Ov002_GetSlotType(targetPlayer, targetSlot) == 10 &&
+                Ov002_CountActiveCardsOf(targetPlayer, 0x1703, -1))
+            return 0;
+        if (Card_IsAmazoness(targetId) && targetId != AMAZONESS_TIGER &&
+                Ov002_CountActiveCardsOf(targetPlayer, AMAZONESS_TIGER, -1))
+            return 0;
+        if (Card_IsArchfiend(targetId) && targetId != 0x168c &&
+                Ov002_CountActiveCardsOf(targetPlayer, 0x168c, -1))
+            return 0;
+        if (Card_IsThreePartMonsterGroup(targetId) && targetId != 0x18a0 &&
+                Ov002_CountActiveCardsOf(targetPlayer, 0x18a0, -1))
+            return 0;
+        if (Ov002_CountEnabledLinksFromPlayer(
+                    targetPlayer, targetSlot, HERO_RING, 1 - player) &&
+                trapImmune <= 0 && Ov002_GetSlotAttack(player, slot) >= 1900)
+            return 0;
+        if (func_0202f548(targetId) && Ov002_CountActiveCardsOf(targetPlayer, 0x1aeb, -1))
+            return 0;
+    }
+    if (checkRestrictions) {
+        if (EFFECT_ACTIVE(HALF(faces + slotOffset),
+                    WORD(gOv002_Duel_SlotFlags + offset + slotOffset))) {
+            switch (cardId) {
+            case MANGA_RYU_RAN:
+            case TOON_MERMAID:
+            case TOON_SUMMONED_SKULL:
+            case BLUE_EYES_TOON_DRAGON:
+            case 0x154a:
+                if (Ov002_HasFaceUpToon(targetPlayer)) {
+                    if (!HALF(targetFaces + targetSlotOffset) ||
+                            !Card_IsToon(((Ov002CardWord *)
+                                    (targetRow + targetSlotOffset + 0x30))->id))
+                        return 0;
+                }
+                break;
+            }
+        }
+        if (EFFECT_ACTIVE(HALF(targetFaces + targetSlotOffset),
+                    WORD(gOv002_Duel_SlotFlags + targetOffset + targetSlotOffset))) {
+            switch (targetId) {
+            case 0x1399:
+                if (Ov002_CountMonsters(targetPlayer) > 1)
+                    return 0;
+                break;
+            case 0x13cd:
+                if (Ov002_IsFieldSpell(UMI))
+                    return 0;
+                break;
+            case 0x164e:
+                return 0;
+            case 0x18b6:
+                if (Ov002_CountMonstersByFaceAndPosition(targetPlayer, 0, 1))
+                    return 0;
+                break;
+            }
+        }
+        if (HALF(targetFaces + targetSlotOffset)) {
+            switch (Ov002_GetSlotType(targetPlayer, targetSlot)) {
+            case 18:
+                if (Ov002_CountActiveCardsOf(targetPlayer, 0x16ed, targetSlot))
+                    return 0;
+                break;
+            case 15:
+                if (Ov002_CountActiveCardsOf(targetPlayer, MARAUDING_CAPTAIN, targetSlot))
+                    return 0;
+                break;
+            case 19:
+                if (targetId != BATTERYMAN_D &&
+                        Ov002_CountActiveCardsOf(targetPlayer, BATTERYMAN_D, targetSlot))
+                    return 0;
+                break;
+            }
+            if (targetId != 0x1a1e && Card_IsHarpie(targetId) &&
+                    Ov002_CountActiveCardsOf(targetPlayer, 0x1a1e, targetSlot))
+                return 0;
+            if (targetId != 0x1a56 && Ov002_CountActiveCardsOf(targetPlayer, 0x1a56, targetSlot))
+                return 0;
+        }
+        if (spellImmune <= 0 && Ov002_CountActiveCardsOf(targetPlayer, 0x1777, -1) &&
+                Ov002_CountFaceUpCardsOf(targetPlayer, MARSHMALLON)) {
+            if (!HALF(targetFaces + targetSlotOffset))
+                return 0;
+            if (targetId != MARSHMALLON)
+                return 0;
+        }
+        if (Ov002_CountActiveCardsOf(targetPlayer, 0x18b1, -1) &&
+                !HALF(targetFaces + targetSlotOffset) &&
+                HALF(gOv002_Duel_BattlePosition + targetOffset + targetSlotOffset))
+            return 0;
+        {
+            for (l = 0; l < MONSTER_SLOTS; l++) {
+                if (l != targetSlot &&
+                        Ov002_GetSlotCardId(targetPlayer, l) == HAMON_LORD_OF_STRIKING_THUNDER) {
+                    u32 flags = WORD(targetRow + 0x40);
+                    if (EFFECT_ACTIVE(HALF(targetRow + 0x38), flags) && HALF(targetRow + 0x36))
+                        return 0;
+                }
+                targetRow += sizeof(Ov002Slot);
+            }
+        }
+        if (trapImmune <= 0 && Ov002_SlotHasEffect(player, PLAYER_EFFECTS, A_FEINT_PLAN) &&
+                !HALF(targetFaces + targetSlotOffset))
+            return 0;
+    }
+    return 1;
 }

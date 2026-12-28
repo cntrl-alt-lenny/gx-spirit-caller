@@ -1,60 +1,48 @@
-/* Send the two spans separately for datagrams and together for a stream. */
-typedef struct {
-    unsigned char _pad_00[8];
-    unsigned char field_08;
-    unsigned char field_09;
-} obj_020704e8_t;
+/* Writes two blocks to the running thread's socket: each as a packet of its own for UDP and ping,
+ * as one stream otherwise. Returns the bytes taken; 0 also when the driver refused the last frame
+ * that send_packet was given. */
+#include "../game/cps.h"
 
-typedef struct {
-    unsigned char _pad_00[0xa4];
-    obj_020704e8_t *f_a4;
-} intermediate_020704e8_t;
+extern u8 gCpsSendFailed; /* set by send_packet when the driver refuses the frame */
+extern void send_udp(u8 *data, u32 size, CpsSocket *socket);
+extern void send_ping(u8 *data, int size, CpsSocket *socket);
+extern int CPSi_SslWrite2(u8 *first, u32 firstSize, u8 *second, int secondSize,
+        CpsSocket *socket);
+extern int CPSi_TcpWrite2Raw(u8 *first, u32 firstSize, u8 *second, int secondSize,
+        CpsSocket *socket);
 
-typedef struct {
-    unsigned char _pad_00[4];
-    intermediate_020704e8_t *ptr_4;
-} data_021a63d0_t;
-
-extern data_021a63d0_t gOsThreadInfo;
-extern unsigned char data_0219ede0;
-extern void send_udp(int data, int size, obj_020704e8_t *ctx);
-extern void send_ping(int data, int size, obj_020704e8_t *ctx);
-extern int CPSi_SslWrite2(int a, int b, int c, int d, obj_020704e8_t *conn);
-extern int CPSi_TcpWrite2Raw(int first, int firstSize, int second, int secondSize,
-        obj_020704e8_t *connection);
-
-int CPSi_SocWrite2(int first, int firstSize, int second, int secondSize) {
-    obj_020704e8_t *r4;
+int CPSi_SocWrite2(u8 *first, int firstSize, u8 *second, int secondSize) {
+    CpsSocket *socket;
     int result;
 
-    r4 = gOsThreadInfo.ptr_4->f_a4;
-    if (r4 == 0) {
+    socket = gOsThreadInfo.current->socket;
+    if (socket == NULL) {
         goto ret0;
     }
-    if (r4->field_08 == 10) {
+    if (socket->state == CPS_STATE_DATAGRAM) {
         if (firstSize != 0) {
-            send_udp(first, firstSize, r4);
+            send_udp(first, firstSize, socket);
         }
         if (secondSize != 0) {
-            send_udp(second, secondSize, r4);
+            send_udp(second, secondSize, socket);
         }
         result = firstSize + secondSize;
-    } else if (r4->field_08 == 11) {
+    } else if (socket->state == CPS_STATE_PING) {
         if (firstSize != 0) {
-            send_ping(first, firstSize, r4);
+            send_ping(first, firstSize, socket);
         }
         if (secondSize != 0) {
-            send_ping(second, secondSize, r4);
+            send_ping(second, secondSize, socket);
         }
         result = firstSize + secondSize;
     } else {
-        if (r4->field_09 != 0) {
-            result = CPSi_SslWrite2(first, firstSize, second, secondSize, r4);
+        if (socket->useSsl != 0) {
+            result = CPSi_SslWrite2(first, firstSize, second, secondSize, socket);
         } else {
-            result = CPSi_TcpWrite2Raw(first, firstSize, second, secondSize, r4);
+            result = CPSi_TcpWrite2Raw(first, firstSize, second, secondSize, socket);
         }
     }
-    if (data_0219ede0 != 0) {
+    if (gCpsSendFailed != 0) {
         goto ret0;
     }
     return result;

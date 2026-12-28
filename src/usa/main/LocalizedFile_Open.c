@@ -7,7 +7,7 @@ struct Settings {
     unsigned int rest : 29;
 };
 extern const struct Settings gSave;
-extern const char *data_020be688[];
+extern const char *gLanguageSuffixes[];
 
 int LocalizedFile_Open(void *file, const char *path) {
     char localPath[32];
@@ -19,7 +19,7 @@ int LocalizedFile_Open(void *file, const char *path) {
         do {
             *dst = path[i++];
             if (*dst == '#') {
-                *dst = *data_020be688[gSave.language];
+                *dst = *gLanguageSuffixes[gSave.language];
             }
             dst++;
         } while (path[i] != 0);

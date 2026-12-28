@@ -1,7 +1,7 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_GetSlotAttack(int, int);
-extern int Ov002_GetSlotDefense(int, int);
+extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_GetSlotDefense(int a, int b);
 extern int Card_GetAttack(int id);
 extern int Card_IsFusion(int id);
 extern int Card_IsRitualMonster(int id);
@@ -19,13 +19,13 @@ int Ov002_FitsSlotDestroyFaceUpTargetByRule(Ov002Effect *effect, int player, int
     if (SLOT(player, targetSlot).faceUp == 0) {
         return 0;
     }
-    if (func_ov002_021c1e10(effect, player, targetSlot) == 0) {
+    if (Ov002_CanTargetSlot(effect, player, targetSlot) == 0) {
         return 0;
     }
     if (func_ov002_021c1fa4(effect, player, targetSlot, 0) == 0) {
         return 0;
     }
-    if (func_ov002_021c1d64(effect, player, targetSlot) != 0) {
+    if (Ov002_IsSlotUnaffectedByEffect(effect, player, targetSlot) != 0) {
         return 0;
     }
     switch (effect->id) {

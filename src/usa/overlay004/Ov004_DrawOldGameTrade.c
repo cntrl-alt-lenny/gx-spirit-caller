@@ -55,7 +55,7 @@ int Ov004_DrawOldGameTrade(void) {
         MIi_CpuCopy16(&card, SpriteList_Add(ENGINE_SUB, 0), SPRITE_SIZE);
     }
     Ov004_DrawSprite(&scene->sprites, ENGINE_SUB, 224, 164, 1, returnFrame);
-    if (func_0202c95c() != 0) {
+    if (CardText_IsVisible() != 0) {
         int width = FX(1);
 
         if (scene->step == STEP_TRADE_AGREE) {
@@ -108,5 +108,5 @@ int Ov004_DrawOldGameTrade(void) {
             ((WavesMap *)((u16 *)G2_GetBG3ScrPtr() + offset))->right[column] = entry;
         }
     }
-    return func_02021bd4();
+    return Script_ReturnOneStub();
 }

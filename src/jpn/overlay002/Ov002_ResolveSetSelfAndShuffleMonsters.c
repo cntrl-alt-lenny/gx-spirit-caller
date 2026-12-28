@@ -1,30 +1,22 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 pad;
-    u16 b0 : 1;
-    u16 b1 : 5;
-    u16 rest : 10;
-} Arg;
+#include "../game/ov002_effect.h"
 
 typedef struct {
     char pad[0x5a8];
     u32 mode;
 } Data;
 
-extern Data data_ov002_022ce1a8;
-extern void func_ov002_021d6ba8(Arg *self, u32 player, u32 idx);
-extern void func_ov002_021d8750(u32 player, u32 mask);
+extern Data gOv002_Chain;
+extern void Ov002_TrySetFaceDownDefence(Ov002Effect *effect, int player, int idx);
+extern void Ov002_QueueShuffleMonsterSlots(u32 player, u32 mask);
 
-u32 Ov002_ResolveSetSelfAndShuffleMonsters(Arg *a)
+u32 Ov002_ResolveSetSelfAndShuffleMonsters(Ov002Effect *effect)
 {
-    switch (data_ov002_022ce1a8.mode) {
+    switch (gOv002_Chain.mode) {
     case 0x80:
-        func_ov002_021d6ba8(a, a->b0, a->b1);
+        Ov002_TrySetFaceDownDefence(effect, effect->player, effect->slot);
         return 0x7f;
     case 0x7f:
-        func_ov002_021d8750(a->b0, 0x1f);
+        Ov002_QueueShuffleMonsterSlots(effect->player, 0x1f);
         return 0;
     }
     return 0;

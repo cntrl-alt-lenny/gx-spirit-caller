@@ -5,7 +5,7 @@ typedef struct {
     u32 rows[8];
 } Tile;
 
-extern u16 data_020b4680[];
+extern u16 gTextNibblePixels[];
 extern struct {
     u32 unused, color1, color2, unused2;
     int mode;
@@ -22,7 +22,7 @@ static inline u32 expand(u8 v) {
     u8 high = (v & 0xf0) >> 4;
     u8 low = v & 0xf;
 
-    return data_020b4680[high] | (data_020b4680[low] << 16);
+    return gTextNibblePixels[high] | (gTextNibblePixels[low] << 16);
 }
 
 static inline u32 mask(u32 v) {

@@ -1,38 +1,42 @@
-typedef struct { unsigned int id : 13; unsigned int rest : 19; } Obj;
-typedef struct S { int pad0[2]; int f8; int fc; int f10; int pad14[8]; int f34; } S;
+#include "../game/ov002_battle.h"
+
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_GetBattleCardIdBeforeAliases(Obj *p);
-extern int func_ov002_021bacd0(S *p);
-extern unsigned char data_ov002_022cf08c[];
-extern unsigned char data_ov002_022d008c[];
-extern int gOv002_Battle[];
-extern Obj gOv002_SavedBattleSlots;
-extern Obj gOv002_SavedTargetSlot;
-extern S gOv002_BattleSides[];
-int Ov002_CountActiveAttackMonstersWithBattle(int self, int id) {
-    int i;
+extern int Ov002_GetBattleCardIdBeforeAliases(Ov002Slot *p);
+extern int Ov002_IsBattleCardEffectEnabled(Ov002BattleCard *card);
+extern Ov002Slot gOv002_SavedBattleSlots[];
+extern Ov002Slot gOv002_SavedTargetSlot;
+
+/* Count the player's monsters with this card id that are in Attack Position with their effect
+ * on. While a battle is worked out, the two saved battle cards count too. */
+int Ov002_CountActiveAttackMonstersWithBattle(int player, int cardId) {
+    int slot;
     int count = 0;
-    unsigned char *row = data_ov002_022cf08c + (self & 1) * 0x868;
-    int bit = self << 4;
-    for (i = 0; i < 5; i++, row += 0x14, bit++) {
-        int check = Ov002_GetSlotCardId(self, i);
-        if (check == id && *(unsigned short *)(row + 0x36) == 0) {
-            unsigned int flags = *(unsigned int *)(row + 0x40);
-            unsigned short active = *(unsigned short *)(row + 0x38);
-            if ((active & ~((flags >> 6) & 1) & ~(((flags >> 1) | (flags >> 2)) & 1)) != 0) {
-                if ((*(unsigned int *)(data_ov002_022d008c + 0xd4) & (1 << bit)) == 0)
+
+    for (slot = 0; slot < MONSTER_SLOTS; slot++) {
+        int slotCardId = Ov002_GetSlotCardId(player, slot);
+
+        if (slotCardId == cardId && SLOT(player, slot).battlePosition == 0) {
+            if (EFFECT_ACTIVE(SLOT(player, slot).faceUp, SLOT(player, slot).flags) != 0) {
+                if ((DUEL.leavingSlots & (1 << (slot + (player << 4)))) == 0) {
                     count++;
+                }
             }
         }
     }
-    if (*(unsigned int *)(data_ov002_022d008c + 0xd0) & 1) {
-        if (self == gOv002_Battle[0] && id == Ov002_GetBattleCardIdBeforeAliases(&gOv002_SavedBattleSlots) && *(unsigned short *)((unsigned char *)gOv002_Battle + 0xca) == 0) {
-            if (func_ov002_021bacd0(&gOv002_BattleSides[gOv002_Battle[0]]) != 0)
+    if (DUEL.flags & 1) {
+        if (player == BATTLE.player &&
+                cardId == Ov002_GetBattleCardIdBeforeAliases(&gOv002_SavedBattleSlots[0]) &&
+                BATTLE.savedSlots[0].battlePosition == 0) {
+            if (Ov002_IsBattleCardEffectEnabled(&gOv002_BattleSides[BATTLE.player]) != 0) {
                 count++;
+            }
         }
-        if (self == gOv002_Battle[1] && id == Ov002_GetBattleCardIdBeforeAliases(&gOv002_SavedTargetSlot) && *(unsigned short *)((unsigned char *)gOv002_Battle + 0xde) == 0) {
-            if (func_ov002_021bacd0(&gOv002_BattleSides[1 - gOv002_Battle[0]]) != 0)
+        if (player == BATTLE.other &&
+                cardId == Ov002_GetBattleCardIdBeforeAliases(&gOv002_SavedTargetSlot) &&
+                BATTLE.savedSlots[1].battlePosition == 0) {
+            if (Ov002_IsBattleCardEffectEnabled(&gOv002_BattleSides[1 - BATTLE.player]) != 0) {
                 count++;
+            }
         }
     }
     return count;

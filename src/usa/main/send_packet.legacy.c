@@ -1,12 +1,16 @@
-extern char data_02101dd8[];
-extern unsigned char data_0219ede0;
-extern void func_02094688(void *a, void *b, int n);
+/* Sends an Ethernet frame by radio. `data` is put behind the first `size` bytes, unless it is there
+ * already. The source address gives way to the 6 bytes that go before the type in a wireless
+ * frame. */
+#include "../game/cps.h"
+
+extern char gLlcSnapIpHeader[];
+extern u8 gCpsSendFailed;
 extern int WCM_SendDCFData(void *address, void *src, int size);
 
-void send_packet(char *packet, int size, char *extra, int extraSize) {
-    if (packet + size != extra) {
-        func_02094688(extra, packet + size, extraSize);
+void send_packet(void *frame, int size, void *data, int dataSize) {
+    if ((u8 *)frame + size != data) {
+        func_02094688(data, (u8 *)frame + size, dataSize);
     }
-    func_02094688(data_02101dd8, packet + 6, 6);
-    data_0219ede0 = (WCM_SendDCFData(packet, packet + 6, size + extraSize - 6) < 0) ? 1 : 0;
+    func_02094688(gLlcSnapIpHeader, (u8 *)frame + CPS_MAC_SIZE, 6);
+    gCpsSendFailed = (WCM_SendDCFData(frame, (u8 *)frame + CPS_MAC_SIZE, size + dataSize - 6) < 0) ? 1 : 0;
 }

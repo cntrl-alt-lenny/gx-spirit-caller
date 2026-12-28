@@ -9,47 +9,47 @@
 
         .bss
 
-        .global data_021a1a18
-data_021a1a18:
+        .global gNNS_G3dGlb_InvSrtCameraMtx
+gNNS_G3dGlb_InvSrtCameraMtx:
         .space 0x104
-        .global data_021a1b1c
-data_021a1b1c:
+        .global gG3dRenderState
+gG3dRenderState:
         .space 0x4
-        .global data_021a1b20
-data_021a1b20:
+        .global gG3dMaterialResults
+gG3dMaterialResults:
         .space 0xe00
-        .global data_021a2920
-data_021a2920:
+        .global gG3dJointScaleCache
+gG3dJointScaleCache:
         .space 0x4
-        .global data_021a2924
-data_021a2924:
+        .global gG3dJointScaleCache_ScaleY
+gG3dJointScaleCache_ScaleY:
         .space 0x4
         .global data_021a2928
 data_021a2928:
         .space 0x4
-        .global data_021a292c
-data_021a292c:
+        .global gG3dJointScaleCache_InverseX
+gG3dJointScaleCache_InverseX:
         .space 0x4
-        .global data_021a2930
-data_021a2930:
+        .global gG3dJointScaleCache_InverseY
+gG3dJointScaleCache_InverseY:
         .space 0x4
-        .global data_021a2934
-data_021a2934:
+        .global gG3dJointScaleCache_InverseZ
+gG3dJointScaleCache_InverseZ:
         .space 0x5ec
-        .global data_021a2f20
-data_021a2f20:
+        .global gG3dNodeMixMtxCache
+gG3dNodeMixMtxCache:
         .space 0x40
-        .global data_021a2f60
-data_021a2f60:
+        .global gG3dNodeMixCache_Normal
+gG3dNodeMixCache_Normal:
         .space 0x18c0
-        .global data_021a4820
-data_021a4820:
+        .global gG3dGeBuffer
+gG3dGeBuffer:
         .space 0x4
-        .global data_021a4824
-data_021a4824:
+        .global gNNS_G3dGeIsSendingDL
+gNNS_G3dGeIsSendingDL:
         .space 0x4
-        .global data_021a4828
-data_021a4828:
+        .global gNNS_G3dGeSendDLFast
+gNNS_G3dGeSendDLFast:
         .space 0x4
         .global data_021a482c
 data_021a482c:
@@ -57,57 +57,57 @@ data_021a482c:
         .global data_021a4830
 data_021a4830:
         .space 0x4
-        .global data_021a4834
-data_021a4834:
+        .global gSndInitialized
+gSndInitialized:
         .space 0x4
-        .global data_021a4838
-data_021a4838:
+        .global gSndBeginSleepCallback
+gSndBeginSleepCallback:
         .space 0xc
-        .global data_021a4844
-data_021a4844:
+        .global gSndWakeCallbackInfo
+gSndWakeCallbackInfo:
         .space 0xc
-        .global data_021a4850
-data_021a4850:
+        .global gSndLockedCaptureMask
+gSndLockedCaptureMask:
         .space 0x4
-        .global data_021a4854
-data_021a4854:
+        .global gSndAlarmUseMask
+gSndAlarmUseMask:
         .space 0x4
-        .global data_021a4858
-data_021a4858:
+        .global gSndLockedChannels
+gSndLockedChannels:
         .space 0x4
-        .global data_021a485c
-data_021a485c:
+        .global gSndFreeSeqPlayers
+gSndFreeSeqPlayers:
         .space 0xc
-        .global data_021a4868
-data_021a4868:
+        .global gSndSeqPlayerPriorityList
+gSndSeqPlayerPriorityList:
         .space 0xc
-        .global data_021a4874
-data_021a4874:
+        .global gSndSeqPlayers
+gSndSeqPlayers:
         .space 0x440
-        .global data_021a4cb4
-data_021a4cb4:
+        .global gNNSi_SndPlayers
+gNNSi_SndPlayers:
         .space 0x18
-        .global data_021a4ccc
-data_021a4ccc:
+        .global gNNSi_SndPlayers_PlayableSeqCount
+gNNSi_SndPlayers_PlayableSeqCount:
         .space 0x4
-        .global data_021a4cd0
-data_021a4cd0:
+        .global gSndPlayers_AllocatableChannels
+gSndPlayers_AllocatableChannels:
         .space 0x464
-        .global data_021a5134
-data_021a5134:
+        .global gSndStrmInitialized
+gSndStrmInitialized:
         .space 0x4
-        .global data_021a5138
-data_021a5138:
+        .global gSndStrmList
+gSndStrmList:
         .space 0xc
-        .global data_021a5144
-data_021a5144:
+        .global gSndStrmBufferPointers
+gSndStrmBufferPointers:
         .space 0x40
-        .global data_021a5184
-data_021a5184:
+        .global gNNS_SndStrmChannels
+gNNS_SndStrmChannels:
         .space 0x80
-        .global data_021a5204
-data_021a5204:
+        .global gSndCaptureThreadCreated
+gSndCaptureThreadCreated:
         .space 0x4
-        .global data_021a5208
-data_021a5208:
+        .global gSndCaptureMessageIndex
+gSndCaptureMessageIndex:
         .space 0x4

@@ -17,9 +17,10 @@ struct Obj {
 };
 
 extern int Card_IsMonster(int id);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(struct Obj *effect, int);
+struct Ov002Effect;
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(struct Ov002Effect *effect, struct Ov002Effect *unusedContext);
 
-int Ov002_CanActivateSummonAfterEnemyGraveEvent(struct Obj *card, void *arg1) {
+int Ov002_CanActivateSummonAfterEnemyGraveEvent(struct Obj *card, struct Ov002Effect *arg1) {
     if (card->type6 != 0x16) {
         goto ret0;
     }
@@ -29,13 +30,13 @@ int Ov002_CanActivateSummonAfterEnemyGraveEvent(struct Obj *card, void *arg1) {
     if (card->f19 != 0xe) {
         return 0;
     }
-    if (!Card_IsMonster(data_ov002_022cf16c.records[card->idx9].id)) {
+    if (!Card_IsMonster(gOv002_Duel.records[card->idx9].id)) {
         return 0;
     }
     if ((int)(card->idx9 & 1) != 1 - (int)card->flag0) {
         return 0;
     }
-    return Ov002_CanActivateSpecialSummonWithFreeZone(card, (int)arg1);
+    return Ov002_CanActivateSpecialSummonWithFreeZone((struct Ov002Effect *)card, arg1);
 
 ret0:
     return 0;

@@ -1,6 +1,7 @@
 #include "game/ov002_buttons.h"
 
-extern int Sound_PlayEffect(int sound, int slot, int value, int flags);
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern void Ov002_SetActionMenuEntry(int *menu, int button, int action);
 
 int Ov002_OpenActionMenu(Ov002ButtonPanel *self, int selectFirst) {
@@ -11,13 +12,13 @@ int Ov002_OpenActionMenu(Ov002ButtonPanel *self, int selectFirst) {
     if (count <= 0) {
         return count;
     }
-    data_ov002_022d0f2c.inputState = 1;
+    gOv002_DuelScene.inputState = 1;
     {
-        int delay = data_ov002_022d0f2c.inputDelay;
+        int delay = gOv002_DuelScene.inputDelay;
         if (delay < 6) {
             delay = 6;
         }
-        data_ov002_022d0f2c.inputDelay = delay;
+        gOv002_DuelScene.inputDelay = delay;
     }
     Sound_PlayEffect(0x3a, 0x3a - 0x3b, 0, 1);
     self->current = selectFirst - 1;

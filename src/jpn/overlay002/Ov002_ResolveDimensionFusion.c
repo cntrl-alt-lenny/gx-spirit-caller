@@ -2,24 +2,24 @@
 
 struct Self { u16 id; u16 pad[3]; u16 values[4]; };
 struct State { char pad[0x5a8]; int mode; int side; };
-extern struct State data_ov002_022ce1a8;
+extern struct State gOv002_Chain;
 
 extern void *Ov002_GetCardWordByCopy(int copy);
 extern int Ov002_CountFreeMonsterZones(int arg0);
 extern int Ov002_CanSpecialSummon(int a);
-extern void func_ov002_021e2a4c(void);
-extern void func_ov002_021e2b6c(void);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
 extern int Ov002_ListCards(int player, int card, int filter);
 extern void Ov002_RequestCardListChoice(int player, int effectId, int value);
-extern void func_ov002_0227acc8(int player, void *card, int faceUp, int sourceAndFlags);
+extern void func_ov002_0227acc8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 int Ov002_ResolveDimensionFusion(u16 *self) {
-    int side = data_ov002_022ce1a8.side;
-    switch (data_ov002_022ce1a8.mode) {
+    int side = gOv002_Chain.side;
+    switch (gOv002_Chain.mode) {
     case 0x80:
-        data_ov002_022ce1a8.side = data_ov002_022cf08c.turnPlayer;
+        gOv002_Chain.side = gOv002_Duel.turnPlayer;
         self[6] = Ov002_CanSpecialSummon(0);
         self[7] = Ov002_CanSpecialSummon(1);
-        func_ov002_021e2a4c();
+        Ov002_BeginEventGroup();
         return 0x7f;
     case 0x7f:
         if (((struct Self *)self)->values[side + 2] == 0) return 0x78;
@@ -35,13 +35,13 @@ int Ov002_ResolveDimensionFusion(u16 *self) {
         return 0x7d;
     case 0x7d:
         if (self[4] >= self[5]) return 0x78;
-        func_ov002_0227acc8(side, Ov002_GetCardWordByCopy(data_ov002_022cf08c.replyValues[self[4] + 1]), 1, 0);
+        func_ov002_0227acc8(side, Ov002_GetCardWordByCopy(gOv002_Duel.replyValues[self[4] + 1]), 1, 0);
         self[4]++;
         return 0x7d;
     case 0x78:
-        data_ov002_022ce1a8.side = 1 - side;
-        if (data_ov002_022ce1a8.side != data_ov002_022cf08c.turnPlayer) return 0x7f;
-        func_ov002_021e2b6c();
+        gOv002_Chain.side = 1 - side;
+        if (gOv002_Chain.side != gOv002_Duel.turnPlayer) return 0x7f;
+        Ov002_EndEventGroup();
         return 0;
     default: return 0;
     }

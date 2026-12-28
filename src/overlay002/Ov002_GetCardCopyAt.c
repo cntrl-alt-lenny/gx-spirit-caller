@@ -1,41 +1,41 @@
-#include "game/ov002_areas.h"
+#include "game/ov002_battle.h"
 
-typedef unsigned int u32;
-typedef struct { u32 pad0:13; u32 flag:1; u32 pad1:8; u32 value:8; u32 pad2:2; } Card;
-extern int gOv002_Battle[];
-extern Card gOv002_SavedBattleSlots[];
-extern Card gOv002_SavedTargetSlot[];
-extern char data_ov002_022cf16c[];
+/* gOv002_Battle.savedSlots[0] and [1]. */
+extern Ov002Slot gOv002_SavedBattleSlots[];
+extern Ov002Slot gOv002_SavedTargetSlot[];
 
+/* The copy number of the card at a place. For a field place (area + index) past the Field Spell
+ * it is the card of one of the two saved battle slots. */
 int Ov002_GetCardCopyAt(int player, int area, int index) {
-    int sum;
-    Card *p;
+    int slot;
+    Ov002CardWord *card;
+
     switch (area) {
     case EXTRA_DECK:
-        p = (Card *)(data_ov002_022cf16c + (player & 1) * 0x868 + 0x3a0) + index;
-        return p->value * 2 + p->flag;
+        card = DUEL.players[player & 1].extra + index;
+        return COPY_AT(card);
     case DECK:
-        p = (Card *)(data_ov002_022cf16c + (player & 1) * 0x868 + 0x260) + index;
-        return p->value * 2 + p->flag;
+        card = DUEL.players[player & 1].deck + index;
+        return COPY_AT(card);
     case GRAVE:
-        p = (Card *)(data_ov002_022cf16c + (player & 1) * 0x868 + 0x418) + index;
-        return p->value * 2 + p->flag;
+        card = DUEL.players[player & 1].grave + index;
+        return COPY_AT(card);
     case REMOVED:
-        p = (Card *)(data_ov002_022cf16c + (player & 1) * 0x868 + 0x5d0) + index;
-        return p->value * 2 + p->flag;
+        card = DUEL.players[player & 1].removed + index;
+        return COPY_AT(card);
     case HAND:
-        p = (Card *)(data_ov002_022cf16c + (player & 1) * 0x868 + 0x120) + index;
-        return p->value * 2 + p->flag;
+        card = DUEL.players[player & 1].hand + index;
+        return COPY_AT(card);
     }
-    sum = area + index;
-    if (sum > FIELD_SLOT) {
-        if (player == gOv002_Battle[0] && area == gOv002_Battle[7])
-            p = gOv002_SavedBattleSlots;
-        else
-            p = gOv002_SavedTargetSlot;
-        return p->value * 2 + p->flag;
+    slot = area + index;
+    if (slot > FIELD_SLOT) {
+        if (player == gOv002_Battle.player && area == gOv002_Battle.slot) {
+            card = &gOv002_SavedBattleSlots[0].card;
+        } else {
+            card = &gOv002_SavedTargetSlot[0].card;
+        }
+        return COPY_AT(card);
     }
-    p = (Card *)(data_ov002_022cf16c + (player & 1) * 0x868 + 0x30 + sum * 0x14);
-    return p->value * 2 + p->flag;
+    card = &DUEL.players[player & 1].slots[slot].card;
+    return COPY_AT(card);
 }
-

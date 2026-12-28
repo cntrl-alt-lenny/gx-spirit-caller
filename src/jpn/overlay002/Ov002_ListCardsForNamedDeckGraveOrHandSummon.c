@@ -1,19 +1,21 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int func_ov002_021ca310(int, int);
+extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 extern int Card_HasSameName(int first, int second);
 extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern char data_ov002_022cf098[];
-extern char data_ov002_022cf09c[];
-extern char data_ov002_022cf0a0[];
+extern char gOv002_HandCounts[];
+extern char gOv002_Duel_DeckCount[];
+extern char gOv002_Duel_GraveCount[];
 
+/* Lists the copies of the monster that the effect's card summons: Deck, then Graveyard (unless
+ * Necrovalley stops it) and hand. */
 void Ov002_ListCardsForNamedDeckGraveOrHandSummon(int player, int effectId, int unusedFilter) {
     u32 i;
     int offset;
     int id;
-    Ov002CardWord *p;
-    char *row;
+    Ov002CardWord *card;
+    Ov002Player *row;
 
     switch (effectId) {
     case 0x1610:
@@ -35,52 +37,52 @@ void Ov002_ListCardsForNamedDeckGraveOrHandSummon(int player, int effectId, int 
         id = CYBER_LASER_DRAGON;
         break;
     }
-    if (!func_ov002_021ca310(player, id)) {
+    if (!Ov002_IsSummonTypeAndAttributeAllowed(player, id)) {
         return;
     }
     offset = (player & 1) * (int)sizeof(Ov002Player);
     i = 0;
-    if (i < *(u32 *)(data_ov002_022cf09c + offset)) {
-        row = ((char *)&DUEL) + offset;
-        p = (Ov002CardWord *)(row + 0x260);
+    if (i < *(u32 *)(gOv002_Duel_DeckCount + offset)) {
+        row = (Ov002Player *)((char *)&DUEL + offset);
+        card = row->deck;
         do {
-            if (Card_HasSameName(p->id, id)) {
+            if (Card_HasSameName(card->id, id)) {
                 Ov002_AddToCardList(player, DECK, i);
             }
             i++;
-            p++;
-        } while (i < *(u32 *)(row + 0x10));
+            card++;
+        } while (i < row->deckCount);
     }
     if (!Ov002_CountActiveCards(NECROVALLEY) || Ov002_CountActiveCardsOf(player, 0x158b, -1)) {
-        Ov002CardWord *q;
-        char *row2;
+        Ov002CardWord *graveCard;
+        Ov002Player *graveRow;
         i = 0;
-        if (i < *(u32 *)(data_ov002_022cf0a0 + offset)) {
-            row2 = ((char *)&DUEL) + offset;
-            q = (Ov002CardWord *)(row2 + 0x418);
+        if (i < *(u32 *)(gOv002_Duel_GraveCount + offset)) {
+            graveRow = (Ov002Player *)((char *)&DUEL + offset);
+            graveCard = graveRow->grave;
             do {
-                if (Card_HasSameName(q->id, id)) {
+                if (Card_HasSameName(graveCard->id, id)) {
                     Ov002_AddToCardList(player, GRAVE, i);
                 }
                 i++;
-                q++;
-            } while (i < *(u32 *)(row2 + 0x14));
+                graveCard++;
+            } while (i < graveRow->graveCount);
         }
     }
     {
-        Ov002CardWord *p3;
-        char *row3;
+        Ov002CardWord *handCard;
+        Ov002Player *handRow;
         i = 0;
-        if (i < *(u32 *)(data_ov002_022cf098 + offset)) {
-            row3 = ((char *)&DUEL) + offset;
-            p3 = (Ov002CardWord *)(row3 + 0x120);
+        if (i < *(u32 *)(gOv002_HandCounts + offset)) {
+            handRow = (Ov002Player *)((char *)&DUEL + offset);
+            handCard = handRow->hand;
             do {
-                if (Card_HasSameName(p3->id, id)) {
+                if (Card_HasSameName(handCard->id, id)) {
                     Ov002_AddToCardList(player, HAND, i);
                 }
                 i++;
-                p3++;
-            } while (i < *(u32 *)(row3 + 0xc));
+                handCard++;
+            } while (i < handRow->handCount);
         }
     }
 }

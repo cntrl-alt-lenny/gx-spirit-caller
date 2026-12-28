@@ -1,31 +1,19 @@
-typedef struct {
-    int script;
-    char pad4[0x64];
-} Entry;
-
-typedef struct {
-    char pad0[0x1048];
-    Entry entries[1];
-    int count;
-} Block;
-
-extern Block gScriptShared;
-extern int Script_ReleaseSharedObject(void *e);
+#include "../game/script_objects.h"
 
 int Script_ClearSharedObjects(void) {
-    Block *block = &gScriptShared;
+    ScriptShared *shared = &gScriptShared;
     int i = 0;
-    Entry *entry;
+    ScriptObjectState *object;
 
-    if (gScriptShared.count > 0) {
-        entry = block->entries;
+    if (gScriptShared.limit > 0) {
+        object = shared->objects;
         do {
-            if (entry->script != 0) {
-                Script_ReleaseSharedObject(entry);
+            if (object->pc != 0) {
+                Script_ReleaseSharedObject(object);
             }
             i++;
-            entry++;
-        } while (i < block->count);
+            object++;
+        } while (i < shared->limit);
     }
     return 1;
 }

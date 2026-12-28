@@ -1,7 +1,7 @@
 #include "game/ov002_effect_steps.h"
 
 extern int Ov002_GetEquippedSlot(int player, int slot);
-extern int Ov002_TributeOwnSlots(int, int);
+extern int Ov002_TributeOwnSlots(int player, int mask);
 
 int Ov002_StartTributeEquipAndMonster(Ov002Effect *effect) {
     int packed = Ov002_GetEquippedSlot(effect->player, effect->slot);

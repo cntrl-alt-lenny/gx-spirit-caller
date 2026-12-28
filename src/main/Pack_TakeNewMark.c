@@ -1,17 +1,17 @@
-/* The byte after the collection percentage is the new mark. Reading it clears it. */
 #include "game/scene2d.h"
 
-extern SavedPack data_021064b8[]; /* gSave.packs */
 extern void Pack_UpdateState(int pack);
 
+/* Brings the state of a pack up to date, and returns 1 once for a pack that got the new mark when
+ * it came on sale (packs 1 to 4 never do). */
 int Pack_TakeNewMark(int pack) {
     SavedPack *entry;
 
     if (pack > 0) {
-        entry = &data_021064b8[pack - 1];
+        entry = &gSave.packs[pack - 1];
         Pack_UpdateState(pack);
-        if (entry->unk19 == 1) {
-            entry->unk19 = 0;
+        if (entry->newMark == 1) {
+            entry->newMark = 0;
             return 1;
         }
     }

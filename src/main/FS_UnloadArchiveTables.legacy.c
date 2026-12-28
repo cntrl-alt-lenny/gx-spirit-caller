@@ -1,35 +1,25 @@
-typedef struct {
-    char pad[0x1c];
-    unsigned int flags;
-    char pad20[12];
-    int f2c;
-    int f30;
-    int f34;
-    int f38;
-    int f3c;
-    int f40;
-    int f44;
-    void *f48;
-    void *f4c;
-    void *f50;
-} Device;
-typedef Device Dev;
-extern int FS_ResumeArchive(Device *self);
-extern int FS_SuspendArchive(Dev *dev);
+#include "game/file_system.h"
 
-int FS_UnloadArchiveTables(Device *self) {
-    int result = 0;
-    int active = (self->flags & 2) ? 1 : 0;
+extern int FS_ResumeArchive(FSArchive *archive);
+extern int FS_SuspendArchive(FSArchive *archive);
+
+/* Goes back to reading the tables from the image. Returns the buffer that FS_LoadArchiveTables was
+ * given, or 0 when the tables were not loaded. */
+void *FS_UnloadArchiveTables(FSArchive *self) {
+    void *result = 0;
+    int active = (self->flags & FS_ARCHIVE_LOADED) ? 1 : 0;
+
     if (active != 0) {
         int acquired = FS_SuspendArchive(self);
-        int pending = (self->flags & 4) ? 1 : 0;
+        int pending = (self->flags & FS_ARCHIVE_TABLES_IN_MEMORY) ? 1 : 0;
+
         if (pending != 0) {
-            self->flags &= ~4;
-            result = self->f44;
-            self->f44 = 0;
-            self->f2c = self->f3c;
-            self->f34 = self->f40;
-            self->f50 = self->f48;
+            self->flags &= ~FS_ARCHIVE_TABLES_IN_MEMORY;
+            result = self->tableBuffer;
+            self->tableBuffer = 0;
+            self->region1Ptr = (void *)self->fatOffset;
+            self->region2Ptr = (void *)self->nameOffset;
+            self->callbackC = self->callbackA;
         }
         if (acquired) {
             FS_ResumeArchive(self);
@@ -37,5 +27,3 @@ int FS_UnloadArchiveTables(Device *self) {
     }
     return result;
 }
-
-

@@ -1,13 +1,13 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_StartDiscardCost(void *effect, int);
-extern int Ov002_StartMarkOncePerTurn(void *effect, int);
-extern int Ov002_RunCanActivateTest(void *effect, int context);
+extern int Ov002_StartDiscardCost(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+extern int Ov002_StartMarkOncePerTurn(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+extern int Ov002_RunCanActivateTest(Ov002Effect *effect, Ov002Effect *context);
 extern int Ov002_AiAnswerEffectPrompt(Ov002Effect *effect);
 extern int Ov002_AskYesNo(int text);
 extern void Ov002_QueueLoseLifePointsAsCost(int player, int amount);
 
-int Ov002_StartOfferEffectAndApplyCost(Ov002Effect *effect, int previous) {
+int Ov002_StartOfferEffectAndApplyCost(Ov002Effect *effect, Ov002Effect *previous) {
     switch (EFFECTS.startState) {
     case 0:
         if (effect->category == 0) {

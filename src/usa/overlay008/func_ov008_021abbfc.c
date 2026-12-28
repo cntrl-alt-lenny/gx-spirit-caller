@@ -22,7 +22,7 @@ extern int Ov008_HasMorePackText(void);
 extern int NNS_G2dResetAnimCtrlState();
 typedef struct { char pad[0xc]; int f_c; } state_0207e910_t;
 extern int NNS_G2dSetAnimCtrlCurrentFrame(state_0207e910_t *, ...);
-extern int func_0207fc20(void *, ...);
+extern int G2d_ApplyCellFrame(void *, ...);
 void Ov008_DrawFrame(void) {
     Palette pal = gOv008_CursorColours;
     Entry *entry;
@@ -44,7 +44,7 @@ void Ov008_DrawFrame(void) {
             } else {
                 NNS_G2dResetAnimCtrlState(obj);
                 NNS_G2dSetAnimCtrlCurrentFrame((state_0207e910_t *)obj, 0);
-                func_0207fc20(obj, 0);
+                G2d_ApplyCellFrame(obj, 0);
                 obj->active = 1;
                 gOv008_Shop.timer = 0;
             }

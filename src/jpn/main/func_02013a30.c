@@ -1,21 +1,18 @@
-/* func_02013a30: if state[0x91c] > 2 (unsigned) bail; else require
- * SysWork_GetPlace()==0x6a and SysWork_GetDuelist()==4, then OR bit 0x100 into
- * state[0x8f8]. */
-extern char *GetSystemWork(void);
-extern int SysWork_GetPlace(void);
-extern int SysWork_GetDuelist(void);
+#include "../game/system_calls.h"
 
+/* Up to chapter 2, sets a bit when duelist 4 is met at the light house. What the bit means is not
+ * known. */
 void func_02013a30(void) {
-    char *s = GetSystemWork();
+    SavedSystem *system = SAVED_SYSTEM();
 
-    if (*(unsigned int *)(s + 0x91c) > 2) {
+    if ((u32)system->chapter > 2) {
         return;
     }
-    if (SysWork_GetPlace() != 0x6a) {
+    if (SysWork_GetPlace() != PLACE_ON_MAP(MAP_LIGHT_HOUSE)) {
         return;
     }
     if (SysWork_GetDuelist() != 4) {
         return;
     }
-    *(int *)(s + 0x8f8) |= 0x100;
+    system->unk8f8_8 = 1;
 }

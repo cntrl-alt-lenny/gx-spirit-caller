@@ -1,7 +1,7 @@
 /* game/ov020_core.h: overlay 20, the quiz.
  *
  * Ten questions about cards and rules, with three or four answers each and a time limit. The
- * files are in /Quiz. The table of scenes in main (data_020c4124) calls it the promotion exam
+ * files are in /Quiz. The table of scenes in main (gSceneTable) calls it the promotion exam
  * ("shinkyuu shiken") and lists two entries: the quiz and a check that does nothing.
  *
  * Declared here: the functions and data that more than one file of the overlay uses. */

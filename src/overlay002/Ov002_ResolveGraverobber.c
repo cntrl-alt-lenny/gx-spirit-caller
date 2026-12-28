@@ -20,11 +20,11 @@ typedef struct {
     u32 hi : 2;
 } Slot;
 
-extern char data_ov002_022cf16c[];
+extern char gOv002_Duel[];
 extern int Ov002_GetTargetCopy(Obj *effect, int index);
 extern int Ov002_FindInGrave(int player, int copy);
-extern int func_ov002_021d8010(Obj *self, int player, u32 *slot);
-extern void Ov002_AddPlayerEffect(int player, u16 f0, int k, u16 idx);
+extern int Ov002_QueueGraveToOtherHandOrExtra(Obj *self, u32 player, u32 *card);
+extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
 
 int Ov002_ResolveGraverobber(Obj *self) {
     int idx;
@@ -39,11 +39,11 @@ int Ov002_ResolveGraverobber(Obj *self) {
     if (self->kind == 1) {
         idx = Ov002_FindInGrave(1 - self->bit0, Ov002_GetTargetCopy(self, 0));
         if (idx >= 0) {
-            tab = (u32 *)(data_ov002_022cf16c + ((1 - self->bit0) & 1) * 0x868 + 0x418);
-            func_ov002_021d8010(self, 1 - self->bit0, &tab[idx]);
+            tab = (u32 *)(gOv002_Duel + ((1 - self->bit0) & 1) * 0x868 + 0x418);
+            Ov002_QueueGraveToOtherHandOrExtra(self, 1 - self->bit0, &tab[idx]);
             sp = (Slot *)&tab[idx];
             Ov002_AddPlayerEffect(self->bit0, self->f0, 1,
-                                sp->b + (sp->a << 1));
+                                (u16)(sp->b + (sp->a << 1)));
         }
     }
     return 0;

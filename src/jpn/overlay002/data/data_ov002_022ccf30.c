@@ -6,4 +6,4 @@
  * automatically; no `__attribute__((section))` needed.
  */
 
-int data_ov002_022ccf30 = 0x64;
+int gOv002_MiniMonsterFirstFrameSuffix = 0x64;

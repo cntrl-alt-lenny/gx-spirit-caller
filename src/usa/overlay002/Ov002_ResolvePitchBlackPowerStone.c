@@ -1,22 +1,25 @@
-typedef unsigned short u16;
-struct Node { u16 f0; u16 side:1; u16 index:5; u16 rest:10; char pad[8]; u16 f12; };
-struct node { char _pad[8]; u16 arr8[5]; u16 f18; };
+#include "../game/ov002_effect_steps.h"
+
 extern int func_ov002_021b9d20(int arg0, int arg1);
 extern void func_ov002_021d90f0(int a, int b, int c);
-extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
-extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
-extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
-int Ov002_ResolvePitchBlackPowerStone(struct Node *self) {
-    int packed, a, b;
-    if (self->f12 == 0) return 0;
-    if (Ov002_IsTargetStillThere(self, 0, 0) != 0) {
-        packed = Ov002_GetTargetSlot((struct node *)self, 0);
-        a = packed & 0xff;
-        b = ((u16)packed >> 8) & 0xff;
-        if (Ov002_EffectStillFitsSlot((int)self, a, b) != 0) {
-            if (func_ov002_021b9d20(self->side, self->index) != 0) {
-                func_ov002_021d90f0(self->side, self->index, -1);
-                func_ov002_021d90f0(a, b, 1);
+extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
+
+/* Move one counter from this card to the target. targets[2] is the answer that
+ * Ov002_StartOfferEffectAndApplyCost stored: 0 if the effect is not used now. */
+int Ov002_ResolvePitchBlackPowerStone(Ov002Effect *effect) {
+    int target, player, slot;
+
+    if (effect->targets[2] == 0) {
+        return 0;
+    }
+    if (Ov002_IsTargetStillThere(effect, 0, 0) != 0) {
+        target = Ov002_GetTargetSlot(effect, 0);
+        player = target & 0xff;
+        slot = ((u16)target >> 8) & 0xff;
+        if (Ov002_EffectStillFitsSlot(effect, player, slot) != 0) {
+            if (func_ov002_021b9d20(effect->player, effect->slot) != 0) {
+                func_ov002_021d90f0(effect->player, effect->slot, -1);
+                func_ov002_021d90f0(player, slot, 1);
             }
         }
     }

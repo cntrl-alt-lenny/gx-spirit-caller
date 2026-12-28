@@ -1,18 +1,15 @@
-typedef struct {
-    char pad[0x14];
-    int field_14;
-} data_arg_t;
+#include "../game/ov002_chain.h"
 
 extern unsigned int Card_GetType(int id);
-extern int Ov002_ChooseFieldTarget(data_arg_t *effect, int previous);
-extern int Ov002_CanActivateSpecialSummonFromList(data_arg_t *effect, int b);
-extern int Ov002_ChooseListTarget(data_arg_t *effect, int b);
+extern int Ov002_ChooseFieldTarget(Ov002Effect *effect, Ov002Effect *previous);
+extern int Ov002_CanActivateSpecialSummonFromList(Ov002Effect *effect, Ov002Effect *unusedContext);
+extern int Ov002_ChooseListTarget(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 
-int Ov002_ChooseFieldOrSummonListTarget(data_arg_t *a, int b) {
-    if (Card_GetType(a->field_14) == 0x16) {
+int Ov002_ChooseFieldOrSummonListTarget(Ov002Effect *a, Ov002Effect *b) {
+    if (Card_GetType(a->value) == CARD_TYPE_SPELL) {
         return 1;
     }
-    if (Card_GetType(a->field_14) == 0x17) {
+    if (Card_GetType(a->value) == CARD_TYPE_TRAP) {
         return Ov002_ChooseFieldTarget(a, b);
     }
     if (Ov002_CanActivateSpecialSummonFromList(a, b) == 0) {

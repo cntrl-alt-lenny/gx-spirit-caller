@@ -1,13 +1,14 @@
-#include "ov002_core.h"
+#include "game/ov002_effect_steps.h"
 
-extern char data_ov002_022cf16c[];
-extern int Ov002_FindLastInGraveById(int player, int code);
-extern int func_ov002_021d7d0c(struct Ov002Self *self, unsigned int player, void *card);
+extern int Ov002_FindLastInGraveById(int player, int cardId);
+extern int Ov002_ReturnGraveCardToHandOrExtra(Ov002Effect *effect, u32 player, Ov002CardWord *card);
 
-int Ov002_ResolveRecoverPolymerization(struct Ov002Self *self) {
-    int idx = Ov002_FindLastInGraveById(self->b0, 0x12E5);
-    if (idx >= 0) {
-        func_ov002_021d7d0c(self, self->b0, data_ov002_022cf16c + (self->b0 & 1) * 0x868 + 0x418 + idx * 4);
+int Ov002_ResolveRecoverPolymerization(Ov002Effect *effect) {
+    int index = Ov002_FindLastInGraveById(effect->player, 0x12e5);
+
+    if (index >= 0) {
+        Ov002_ReturnGraveCardToHandOrExtra(effect, effect->player,
+                &DUEL.players[effect->player & 1].grave[index]);
     }
     return 0;
 }

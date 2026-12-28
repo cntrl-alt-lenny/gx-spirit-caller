@@ -5,33 +5,33 @@ struct Buf {
     int count;
     int data[1];
 };
-extern struct Buf *data_021a4820;
-extern volatile int data_021a4824;
+extern struct Buf *gG3dGeBuffer;
+extern volatile int gNNS_G3dGeIsSendingDL;
 extern void NNS_G3dGeWaitSendDL(void);
 extern void NNS_G3dGeFlushBuffer(void);
 
 void NNS_G3dGeBufferOP_N(int command, void *parameters, int n) {
-    if (data_021a4820 != 0) {
-        if (data_021a4824 != 0) {
-            int idx = data_021a4820->count;
+    if (gG3dGeBuffer != 0) {
+        if (gNNS_G3dGeIsSendingDL != 0) {
+            int idx = gG3dGeBuffer->count;
 
             if ((unsigned)(idx + 1 + n) <= 0xc0) {
-                data_021a4820->count = idx + 1;
-                data_021a4820->data[idx] = command;
+                gG3dGeBuffer->count = idx + 1;
+                gG3dGeBuffer->data[idx] = command;
                 if (n == 0) {
                     return;
                 }
-                MIi_CpuCopyFast(parameters, &data_021a4820->data[data_021a4820->count], n * 4);
-                data_021a4820->count += n;
+                MIi_CpuCopyFast(parameters, &gG3dGeBuffer->data[gG3dGeBuffer->count], n * 4);
+                gG3dGeBuffer->count += n;
                 return;
             }
         }
-        if (data_021a4820->count != 0) {
+        if (gG3dGeBuffer->count != 0) {
             NNS_G3dGeFlushBuffer();
-        } else if (data_021a4824 != 0) {
+        } else if (gNNS_G3dGeIsSendingDL != 0) {
             NNS_G3dGeWaitSendDL();
         }
-    } else if (data_021a4824 != 0) {
+    } else if (gNNS_G3dGeIsSendingDL != 0) {
         NNS_G3dGeWaitSendDL();
     }
     *(int *)0x04000400 = command;

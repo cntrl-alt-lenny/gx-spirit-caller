@@ -1,26 +1,21 @@
+#include "../game/ov002_battle.h"
+
 extern int Card_IsToken(int id);
-extern void Ov002_CopyCardWord(void *dst, void *src);
-extern char data_ov002_022cf08c[];
-extern char data_ov002_022cf0a0[];
+extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
+extern char gOv002_Duel_GraveCount[];      /* graveCount of the first player */
 
-typedef struct {
-    unsigned int id : 13;
-    unsigned int player : 1;
-    unsigned int rest : 18;
-} Slot;
+/* Adds a card to the Graveyard of its own player. An empty word and a token are not added. */
+void Ov002_AddToGrave(const Ov002CardWord *card) {
+    int row = PLAYER_OFFSET(card->player);
+    int *graveCount = (int *)(gOv002_Duel_GraveCount + row);
+    Ov002CardWord *dst = &((Ov002Player *)((char *)&DUEL + row))->grave[*graveCount];
 
-void Ov002_AddToGrave(Slot *s)
-{
-    int off = (s->player & 1) * 0x868;
-    int *cnt = (int *)(data_ov002_022cf0a0 + off);
-    char *dst = data_ov002_022cf08c + off + 0x418 + *cnt * 4;
-
-    if (s->id == 0) {
+    if (card->id == 0) {
         return;
     }
-    if (Card_IsToken(s->id) != 0) {
+    if (Card_IsToken(card->id) != 0) {
         return;
     }
-    Ov002_CopyCardWord(dst, s);
-    *(int *)(data_ov002_022cf0a0 + off) += 1;
+    Ov002_CopyCardWord(dst, card);
+    *(int *)(gOv002_Duel_GraveCount + row) += 1;
 }

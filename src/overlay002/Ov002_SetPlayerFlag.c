@@ -1,9 +1,13 @@
-/* Ov002_SetPlayerFlag: set/clear bit arg1 of player (arg0&1)'s cf288 flag word
- * (arg2 != 0 = set). */
-extern int data_ov002_022cf288[];
-void Ov002_SetPlayerFlag(int arg0, int arg1, int arg2) {
-    if (arg2 != 0)
-        *(int *)((char *)data_ov002_022cf288 + (arg0 & 1) * 0x868) |= 1 << arg1;
-    else
-        *(int *)((char *)data_ov002_022cf288 + (arg0 & 1) * 0x868) &= ~(1 << arg1);
+#include "game/ov002_battle.h"
+
+extern char gOv002_Duel_PlayerFlags[];
+
+#define PLAYER_FLAGS(player) (*(u32 *)(gOv002_Duel_PlayerFlags + PLAYER_OFFSET(player)))
+
+void Ov002_SetPlayerFlag(int player, int bit, int enabled) {
+    if (enabled != 0) {
+        PLAYER_FLAGS(player) |= 1 << bit;
+    } else {
+        PLAYER_FLAGS(player) &= ~(1 << bit);
+    }
 }

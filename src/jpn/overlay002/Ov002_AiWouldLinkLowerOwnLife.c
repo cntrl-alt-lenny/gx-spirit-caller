@@ -1,6 +1,6 @@
 #include "../game/ov002_ai.h"
 
-extern void Ov002_ComputeEffectLifePointChanges(int self, int *out);
+extern void Ov002_ComputeEffectLifePointChanges(Ov002Effect *self, int *out);
 
 int Ov002_AiWouldLinkLowerOwnLife(Ov002Effect *effect, Ov002Effect *previous) {
     int lifeChange[2];

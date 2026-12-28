@@ -1,23 +1,14 @@
-#include "game/ov002_areas.h"
-#include "ov002_core.h"
+#include "game/ov002_effect_steps.h"
 
-extern int data_ov002_022cf180[];
 extern int Card_IsMonster(int id);
 
-void Ov002_ListCardsForPotOfAvarice(int player, int unused1, int unused2) {
-    int b0 = player & 1;
-    unsigned int idx = 0;
-    unsigned int cnt = *(unsigned int *)((char *)data_ov002_022cf180 + b0 * 0x868);
-    if (cnt > idx) {
-        struct Ov002Slot *row = (struct Ov002Slot *)((char *)data_ov002_022cf16c + b0 * 0x868 + 0x418);
-        char *base = (char *)data_ov002_022cf16c + b0 * 0x868;
-        do {
-            int id = row->id;
-            if (Card_IsMonster(id) != 0) {
-                Ov002_AddToCardList(player, GRAVE, idx);
-            }
-            idx++;
-            row++;
-        } while (idx < *(unsigned int *)(base + 0x14));
+/* The monsters in the player's grave. */
+void Ov002_ListCardsForPotOfAvarice(int player, int unusedCard, int unusedFilter) {
+    u32 i;
+
+    for (i = 0; i < DUEL.players[player & 1].graveCount; i++) {
+        if (Card_IsMonster(DUEL.players[player & 1].grave[i].id) != 0) {
+            Ov002_AddToCardList(player, GRAVE, i);
+        }
     }
 }

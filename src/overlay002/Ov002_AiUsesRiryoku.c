@@ -1,7 +1,7 @@
 #include "game/ov002_ai.h"
 
 extern int Ov002_CanStillEnterBattlePhase(int player);
-extern int Ov002_CountMonstersWithFilters(unsigned int side, unsigned int, unsigned int);
+extern int Ov002_CountMonstersWithFilters(int side, int x, int y);
 
 int Ov002_AiUsesRiryoku(Ov002Effect *effect) {
     if (Ov002_CanStillEnterBattlePhase(effect->player)) {

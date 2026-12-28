@@ -27,7 +27,7 @@ int Ov004_UpdateWifiScene(void) {
     Ov004_UpdateDialog(&gOv004_Dialog);
     Ov004_DrawDialog(&gOv004_Dialog);
     Ov004_DrawUpperScreen();
-    func_ov004_021ce10c();
+    Ov004_DrawPlayerPanels();
     scene->frame++;
     SpriteList_Send(ENGINE_MAIN);
     SpriteList_Send(ENGINE_SUB);

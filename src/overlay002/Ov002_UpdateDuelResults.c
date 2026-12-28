@@ -19,20 +19,21 @@ typedef struct {
     SpiritLevel spirits[16];
 } Save;
 extern Save gSave;
-extern u16 data_ov002_022cc822[][4];
-extern int data_ov002_022d1400[];
-extern int data_ov002_022d0f2c[];
+extern u16 gOv002_SpiritLevelExpThresholds[][4];
+extern int gOv002_DuelBanner[];
+extern int gOv002_DuelScene[];
 extern unsigned int Touch_IsPressed(void);
 extern void PlayerTitle_Unlock(int title);
 extern unsigned int Player_GetNextLevelExp(int level);
 extern void Card_Give(int id, int count);
 extern int Link_GetKind(void);
-extern int Sound_PlayEffect(int sound, int slot, int value, int flags);
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern unsigned short Ov002_GetSpiritCardId(int spiritIndex);
 extern int Ov002_IsDuelBannerActive(int *banner);
 extern void Ov002_StartDuelBannerMode(int *banner, unsigned int mode, int index);
 extern int Ov002_GetResultAmount(Ov002Rewards *p, int kind);
-extern int Ov002_DrawResultRow(Ov002Rewards *p, int index, int kind);
+extern int Ov002_DrawResultRow(Ov002Rewards *rewards, int row, int line);
 
 void Ov002_UpdateDuelResults(Ov002Rewards *p) {
     u32 *spiritExp;
@@ -67,7 +68,7 @@ void Ov002_UpdateDuelResults(Ov002Rewards *p) {
         if (p->delay != 0) {
             p->delay--;
             busy = 1;
-        } else if (Ov002_IsDuelBannerActive(data_ov002_022d1400) != 0) {
+        } else if (Ov002_IsDuelBannerActive(gOv002_DuelBanner) != 0) {
             busy = 1;
         } else if (p->remaining != 0 && p->stage == RESULT_PLAYER_EXP) {
             p->remaining--;
@@ -79,7 +80,7 @@ void Ov002_UpdateDuelResults(Ov002Rewards *p) {
                 (*level)++;
                 *exp = 0;
                 p->levelsGained++;
-                Ov002_StartDuelBannerMode(data_ov002_022d1400, BANNER_LEVEL_UP, 0);
+                Ov002_StartDuelBannerMode(gOv002_DuelBanner, BANNER_LEVEL_UP, 0);
             }
             busy = 1;
         } else if (p->remaining != 0 && p->stage == RESULT_SPIRIT_EXP) {
@@ -88,11 +89,11 @@ void Ov002_UpdateDuelResults(Ov002Rewards *p) {
             if (p->remaining % 8 == 0) {
                 Sound_PlayEffect(64, -1, 0, 1);
             }
-            if (data_ov002_022cc822[spiritNumber][spirit->level] <= spiritExp[spiritIndex * 2] &&
+            if (gOv002_SpiritLevelExpThresholds[spiritNumber][spirit->level] <= spiritExp[spiritIndex * 2] &&
                     spirit->level < 2) {
                 spirit->level++;
                 spiritExp[spiritIndex * 2] = 0;
-                Ov002_StartDuelBannerMode(data_ov002_022d1400, BANNER_LEVEL_UP, 0);
+                Ov002_StartDuelBannerMode(gOv002_DuelBanner, BANNER_LEVEL_UP, 0);
                 Card_Give(Ov002_GetSpiritCardId(spiritIndex), 1);
             }
             busy = 1;
@@ -163,11 +164,11 @@ void Ov002_UpdateDuelResults(Ov002Rewards *p) {
                 }
             }
         }
-        value = data_ov002_022d0f2c[0x35];
+        value = gOv002_DuelScene[0x35];
         if (value < 2) {
             value = 2;
         }
-        data_ov002_022d0f2c[0x35] = value;
+        gOv002_DuelScene[0x35] = value;
         if (busy == 0) {
             p->held = 2;
         }

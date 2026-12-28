@@ -9,13 +9,17 @@ typedef struct {
     char pad[0x20];
     int a, b;
     Sub *sub;
-    int c, d;
+    int c;
+    void *d;
     int tail;
 } Entry;
 
-typedef struct {
-    int type, id, mode;
-} Query;
+/* As in game/script_objects.h. */
+typedef struct ScriptLoadCancel {
+    int match;
+    void *owner;
+    int parts;
+} ScriptLoadCancel;
 
 typedef struct {
     char pad0[0x12b4];
@@ -25,7 +29,7 @@ typedef struct {
 
 extern Block gScriptShared;
 
-int LoadQueue_CancelParts(Query *q) {
+int LoadQueue_CancelParts(ScriptLoadCancel *cancel) {
     Block *block = &gScriptShared;
     int i;
     Entry *e;
@@ -37,13 +41,13 @@ int LoadQueue_CancelParts(Query *q) {
         i = block->start;
         end = block->end;
         if (i != end) {
-            kind = q->type;
+            kind = cancel->match;
             do {
                 e = &block->entries[i];
                 found = 0;
                 switch (kind) {
                 case 0:
-                    if (e->d == q->id) {
+                    if (e->d == cancel->owner) {
                         found = 1;
                     }
                     break;
@@ -51,7 +55,7 @@ int LoadQueue_CancelParts(Query *q) {
                 if (found) {
                     switch (e->type) {
                     case 0:
-                        switch (q->mode) {
+                        switch (cancel->parts) {
                         case 0:
                             e->a = -1;
                             e->b = -1;
@@ -72,7 +76,7 @@ int LoadQueue_CancelParts(Query *q) {
                         break;
                     case 1:
                     case 2:
-                        switch (q->mode) {
+                        switch (cancel->parts) {
                         case 0:
                             e->sub->a = -1;
                             e->sub->b = -1;

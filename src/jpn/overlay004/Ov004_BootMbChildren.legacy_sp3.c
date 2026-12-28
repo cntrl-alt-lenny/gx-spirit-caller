@@ -1,8 +1,8 @@
 #include "ov004_wifi.h"
 #include <nitro/os_irq.h>
 
-extern int func_020a1b54(u32 x, u32 mode);
-extern void MB_DisconnectChild(u32 id);
+extern int Mb_RequestChildAction(u32 child, u32 action);
+extern void MB_DisconnectChild(u32 child);
 
 void Ov004_BootMbChildren(void) {
     u16 i;
@@ -11,7 +11,7 @@ void Ov004_BootMbChildren(void) {
     for (i = 1; i < 16; i++) {
         int bit = 1 << i;
         if (gOv004_MbWork->status.readyToStart & bit) {
-            if (func_020a1b54(i, 3)) {
+            if (Mb_RequestChildAction(i, 3)) {
                 result |= bit;
             } else {
                 u16 keep = ~bit;

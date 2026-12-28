@@ -1,6 +1,6 @@
 #include "../game/ov002_ai.h"
 
-extern int Ov002_RunCanActivateTest(void *effect, int context);
+extern int Ov002_RunCanActivateTest(Ov002Effect *effect, Ov002Effect *context);
 extern int Ov002_AiShouldCounterOpposingThreat(Ov002Effect *effect, Ov002Effect *previous);
 
 int Ov002_AiRepliesWithTheDragonsBead(Ov002Effect *effect, Ov002Effect *previous) {

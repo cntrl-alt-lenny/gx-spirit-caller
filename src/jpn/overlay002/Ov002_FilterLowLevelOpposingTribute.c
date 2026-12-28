@@ -1,7 +1,7 @@
 #include "../game/ov002_battle.h"
 #include "../game/ov002_summon.h"
 
-extern int Ov002_CanTribute(int self, int player, int slot);
+extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
 extern int Ov002_GetSlotLevel(int player, int slot);
 
 int Ov002_FilterLowLevelOpposingTribute(int player, int area, int index) {
@@ -17,7 +17,7 @@ int Ov002_FilterLowLevelOpposingTribute(int player, int area, int index) {
         return 0;
     }
 
-    if (*(u16 *)(data_ov002_022cf0c4 + (player & 1) * sizeof(Ov002Player) +
+    if (*(u16 *)(gOv002_Duel_SlotActive + (player & 1) * sizeof(Ov002Player) +
                  slot * sizeof(Ov002Slot)) == 0) {
         return 0;
     }

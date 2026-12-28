@@ -194,7 +194,7 @@ int Ov014_UpdateMenu(CharaMakeMenu *menu) {
 }
 
 /* Draws the lower screen: background, texts, the tiles of the dialog, and the sprites. */
-int func_ov014_021b2fb8(CharaMakeMenu *menu) {
+int Ov014_InitLowerScreen(CharaMakeMenu *menu) {
     BackgroundLoad load;
     char *tiles;
     char *text;
@@ -316,7 +316,7 @@ int func_ov014_021b2fb8(CharaMakeMenu *menu) {
             gOv014_PathBottanNclr
         };
 
-        func_0201e7e0();
+        Sprite_DoNothing();
         SpriteSet_Load(&menu->sprites.animationBank, &menu->sprites.cellBank,
             &menu->sprites.sprite, BUTTONS_PICTURE_OFFSET, 0, ENGINE_SUB, &files, 1,
             EXTENDED_PALETTE_SIZE, menu->sprites.files);

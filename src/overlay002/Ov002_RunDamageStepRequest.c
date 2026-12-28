@@ -2,29 +2,27 @@
 
 extern void Ov002_QueueSetDuelFlag(int bit, int val);
 extern void Ov002_QueueSetPlayerFlag(int player, int bit, int enabled);
-extern void Ov002_QueueCommand(unsigned short command, unsigned short a1, unsigned short a2,
-        unsigned short a3);
-extern int Ov002_RunBattleStep(int a);
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
+extern int Ov002_RunBattleStep(int player);
 
-int Ov002_RunDamageStepRequest(int a, int b)
-{
-    switch (data_ov002_022cf16c.requestState) {
+/* Runs the battle from step 6, without the steps before it. Returns 1 once step 9 is reached. */
+int Ov002_RunDamageStepRequest(int player, int setAttackUsed) {
+    switch (DUEL.requestState) {
     case 0:
-        data_ov002_022cf16c.battleStep = 6;
-        data_ov002_022cf16c.battleStepState = 1;
+        DUEL.battleStep = 6;
+        DUEL.battleStepState = 1;
         Ov002_QueueSetDuelFlag(0, 1);
-        Ov002_QueueSetPlayerFlag(a, 0x13, 1);
-        if (b != 0) {
-            Ov002_QueueCommand(
-                    (unsigned short)((BATTLE.player != 0 ? DUEL_CMD_PLAYER_BIT : 0) |
-                    DUEL_CMD_SET_ATTACK_USED), (unsigned short)BATTLE.slot, 1, 0);
+        Ov002_QueueSetPlayerFlag(player, 19, 1);
+        if (setAttackUsed != 0) {
+            Ov002_QueueCommand((u16)((BATTLE.player != 0 ? DUEL_CMD_PLAYER_BIT : 0) |
+                    DUEL_CMD_SET_ATTACK_USED), (u16)BATTLE.slot, 1, 0);
         }
         BATTLE.shortRoute = 1;
-        data_ov002_022cf16c.requestState++;
+        DUEL.requestState++;
         break;
     case 1:
-        Ov002_RunBattleStep(a);
-        return data_ov002_022cf16c.battleStep >= 9;
+        Ov002_RunBattleStep(player);
+        return DUEL.battleStep >= 9;
     }
     return 0;
 }

@@ -9,60 +9,60 @@
 
         .bss
 
-        .global data_021a8390
-data_021a8390:
+        .global gTpInitialized
+gTpInitialized:
         .space 0x4
-        .global data_021a8394
-data_021a8394:
+        .global gTpWork
+gTpWork:
         .space 0x18
-        .global data_021a83ac
-data_021a83ac:
+        .global gTpCalibration
+gTpCalibration:
         .space 0x20
-        .global data_021a83cc
-data_021a83cc:
+        .global gPmInitialised
+gPmInitialised:
         .space 0x4
-        .global data_021a83d0
-data_021a83d0:
+        .global gPMi_SleepStartReceived
+gPMi_SleepStartReceived:
         .space 0x4
         .global data_021a83d4
 data_021a83d4:
         .space 0x4
-        .global data_021a83d8
-data_021a83d8:
+        .global gPmSleepCallbackList
+gPmSleepCallbackList:
         .space 0x4
-        .global data_021a83dc
-data_021a83dc:
+        .global gPmLcdOffFrame
+gPmLcdOffFrame:
         .space 0x4
-        .global data_021a83e0
-data_021a83e0:
+        .global gPmWakeCallbackList
+gPmWakeCallbackList:
         .space 0x4
-        .global data_021a83e4
-data_021a83e4:
+        .global gPmiWork
+gPmiWork:
         .space 0x10
-        .global data_021a83f4
-data_021a83f4:
+        .global gPmiMutex
+gPmiMutex:
         .space 0x18
-        .global data_021a840c
-data_021a840c:
+        .global gPMi_RegisterReadRequests
+gPMi_RegisterReadRequests:
         .space 0x4
         .global data_021a8410
 data_021a8410:
         .space 0x24
-        .global data_021a8434
-data_021a8434:
+        .global gRtcInitDone
+gRtcInitDone:
         .space 0x4
-        .global data_021a8438
-data_021a8438:
+        .global gRtcState
+gRtcState:
         .space 0x24
-        .global data_021a845c
-data_021a845c:
+        .global gCardEnabled
+gCardEnabled:
         .space 0x4
-        .global data_021a8460
-data_021a8460:
+        .global gCardRequest
+gCardRequest:
         .space 0x60
         .global gCartridgeState
 gCartridgeState:
         .space 0x620
-        .global data_021a8ae0
-data_021a8ae0:
+        .global gCartridgeRomOffset
+gCartridgeRomOffset:
         .space 0x20

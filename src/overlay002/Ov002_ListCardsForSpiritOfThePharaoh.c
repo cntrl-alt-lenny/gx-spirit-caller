@@ -1,36 +1,29 @@
-#include "game/ov002_areas.h"
-#include "ov002_core.h"
+#include "game/ov002_effect_steps.h"
 
 extern int Card_IsMonster(int id);
 extern int Card_GetFrame(int id);
-extern int Card_GetType(int id);
+extern u32 Card_GetType(int id);
 extern unsigned int Card_GetLevel(int id);
-extern int func_ov002_021c33e4(int player, int gravePlayer, int graveIndex);
-extern char data_ov002_022cf180[];
+extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 
-void Ov002_ListCardsForSpiritOfThePharaoh(int player, int arg1, int unused2) {
-    int b0 = player & 1;
-    unsigned int idx = 0;
-    unsigned int cnt = *(unsigned int *)((char *)data_ov002_022cf180 + b0 * 0x868);
-    if (cnt > idx) {
-        int id;
-        char *base = (char *)data_ov002_022cf16c + b0 * 0x868;
-        struct Ov002Slot *row = (struct Ov002Slot *)((char *)data_ov002_022cf16c + b0 * 0x868 + 0x418);
-        do {
-            id = row->id;
-            if (Card_IsMonster(id) != 0) {
-                if (Card_GetFrame(id) == 0) {
-                    if (Card_GetType(id) == Card_GetType(arg1)) {
-                        if ((int)Card_GetLevel(id) <= 2) {
-                            if (func_ov002_021c33e4(player, player, idx) != 0) {
-                                Ov002_AddToCardList(player, GRAVE, idx);
-                            }
+/* Lists the monsters in the Graveyard with card frame 0, of Level 2 or lower and of the same type as
+ * the effect's card, that can be Special Summoned. */
+void Ov002_ListCardsForSpiritOfThePharaoh(int player, int effectId, int unusedFilter) {
+    u32 i;
+
+    for (i = 0; i < DUEL.players[player & 1].graveCount; i++) {
+        int id = DUEL.players[player & 1].grave[i].id;
+
+        if (Card_IsMonster(id) != 0) {
+            if (Card_GetFrame(id) == 0) {
+                if (Card_GetType(id) == Card_GetType(effectId)) {
+                    if ((int)Card_GetLevel(id) <= 2) {
+                        if (Ov002_CanSpecialSummonFromGrave(player, player, i) != 0) {
+                            Ov002_AddToCardList(player, GRAVE, i);
                         }
                     }
                 }
             }
-            idx++;
-            row++;
-        } while (idx < *(unsigned int *)(base + 0x14));
+        }
     }
 }

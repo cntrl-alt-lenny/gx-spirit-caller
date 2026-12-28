@@ -7,8 +7,8 @@ extern void Sound_Stop(void);
 extern void Sound_Start(void);
 extern int Interrupts_DisableAll(void);                 /* turns all interrupts off */
 extern void VBlank_StartInterrupt(void);                /* and on, with the game's vertical blank */
-extern void func_02045570(void);
-extern void func_02045830(int sel);
+extern void Dwc_CloseConnection(void);
+extern void Dwc_SelectAuthServer(int sel);
 extern int Ov004_RunSettingsProgram(int heap, int language, int options);
 #define PROGRAM_HEAP_SIZE 0x40000
 
@@ -45,18 +45,18 @@ int Ov004_RunWifiSettingsScene(void) {
     GXS_SetGraphicsMode(0);
     REG_DB_DISPCNT |= DISPLAY_ON;
     Ov004_LoadDialog(&gOv004_Dialog);
-    func_0208e2f4(&REG_DB_BLDCNT, PLANE_BG2 | PLANE_BG3 | PLANE_OBJ, -16);
+    G2x_SetPlaneBrightness(&REG_DB_BLDCNT, PLANE_BG2 | PLANE_BG3 | PLANE_OBJ, -16);
     GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
     Ov004_OpenDialog(&gOv004_Dialog, GameText_Get(TEXT_SAVING), DIALOG_AT_ONCE);
     Save_Write();
     Ov004_CloseDialog(&gOv004_Dialog);
     Sound_Stop();
     Interrupts_DisableAll();
-    func_02045570();
+    Dwc_CloseConnection();
     options = 1;
     language = PROGRAM_ENGLISH;
     heap = (int)Task_PostLocked(PROGRAM_HEAP_SIZE, 4, 0);
-    func_02045830(2);
+    Dwc_SelectAuthServer(2);
     switch (gSharedState.version) {
     case 0:
         options = PROGRAM_OPTION_JAPANESE;
@@ -97,7 +97,7 @@ int Ov004_RunWifiSettingsScene(void) {
     Task_InvokeLocked((void *)heap);
     VBlank_StartInterrupt();
     Sound_Start();
-    func_0209372c();
+    Os_WaitForVBlank();
     GX_DispOn();
     REG_DB_DISPCNT |= DISPLAY_ON;
     return 1;

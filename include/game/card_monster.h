@@ -14,7 +14,7 @@ typedef struct {
     char pad14[3];
     u8 unk17;
 } CardMonster;                      /* 0x18 bytes */
-extern CardMonster data_020c9694[];
-extern int func_0202bcb0(int value);             /* the card whose line this one shares */
+extern CardMonster gCardModels[];
+extern int Card_GetMonsterVisualId(int value);             /* the card whose line this one shares */
 
 #endif

@@ -4,7 +4,7 @@ typedef unsigned short u16;
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 extern void Ov002_QueueShowActiveCardEffects(int player, int cardId);
 extern int Ov002_QueueLoseLifePointsByEffect(int side, int amount, int check, int card);
-extern void Ov002_QueueCommand(u16 command, u16, u16, u16);
+extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern void Ov002_RecordEvent(int event, unsigned int details);
 extern void Ov002_AddCountersToActiveCardsOf(int player, int cardId, int amount);
 typedef union {

@@ -1,4 +1,4 @@
-#include "game/ov002_dialog.h"
+#include "../game/ov002_dialog.h"
 #include "../game/ov002_list.h"
 
 extern int Ov002_GetListSelectionOrder(int index);

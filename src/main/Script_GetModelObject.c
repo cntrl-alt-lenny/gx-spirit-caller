@@ -1,3 +1,5 @@
-void *Script_GetModelObject(void *p) {
-    return *(void **)((char *)p + 0xa4);
+#include "game/script_objects.h"
+
+Object3d *Script_GetModelObject(ScriptModel *model) {
+    return model->resources.object;
 }

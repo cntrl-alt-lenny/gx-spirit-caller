@@ -7,14 +7,14 @@ extern int Card_IsToken(int id);
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_BattleSlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern int Ov002_GetSlotCounterBelowLimit(int player, int idx);
-extern int func_ov002_021badb0(Ov002BattleCard *card);
+extern int Ov002_GetSlotCounterBelowLimit(int player, int slot);
+extern int Ov002_IsBattleCardEffectEnabled(Ov002BattleCard *card);
 extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CountFaceUpCardsOf(int player, int id);
-extern int Ov002_IsCardProhibited(int, int);
+extern int Ov002_IsCardProhibited(int cardId, int copy);
 extern int Ov002_GoesToGrave(int copy);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, u16 effect, int kind, u16 value);
-extern void func_ov002_021d9144(int, int, int);
+extern void Ov002_QueueIncrementOrResetSlotCounter(int player, int slot, int increment);
 extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 extern void Ov002_SendBattleDestroyedMonster(Ov002Slot *saved, u32 event);
 extern int Ov002_QueueDestroyCardInBattleBuffer(DestructionRequest *card, int idx);
@@ -22,8 +22,8 @@ extern void Ov002_QueueCardActivation(int player, int area, int copy);
 extern void Ov002_QueueShowCardEffect(int player, int cardId);
 extern void Ov002_AddPlayerEffect(int player, int effect, int first, int second);
 extern void Ov002_QueueDeckShuffle(int player);
-extern void func_ov002_021e2b3c(void);
-extern void func_ov002_021e2c5c(void);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 extern int Ov002_HasFaceUpNonLightMonster(int player);
 
@@ -82,7 +82,7 @@ int Ov002_ResolveBattleDestruction(int player) {
 
     switch (DUEL.battleStepState) {
     case 0:
-        if (func_ov002_021badb0(attacker)) {
+        if (Ov002_IsBattleCardEffectEnabled(attacker)) {
             switch (attacker->id) {
             case THUNDER_NYAN_NYAN:
                 if (Ov002_HasFaceUpNonLightMonster(player)) {
@@ -96,7 +96,7 @@ int Ov002_ResolveBattleDestruction(int player) {
                 break;
             }
         }
-        if (func_ov002_021badb0(target)) {
+        if (Ov002_IsBattleCardEffectEnabled(target)) {
             switch (target->id) {
             case THUNDER_NYAN_NYAN:
                 if (Ov002_HasFaceUpNonLightMonster(other)) {
@@ -137,12 +137,12 @@ int Ov002_ResolveBattleDestruction(int player) {
                 }
                 break;
             case 0x1415:
-                if (func_ov002_021badb0(target)) {
+                if (Ov002_IsBattleCardEffectEnabled(target)) {
                     Ov002_AddPlayerEffect(other, 0x1415, 1, (u16)(COPY(attackerSlot->card)));
                 }
                 break;
             case ZOMBYRA_THE_DARK:
-                if (targetPresent && func_ov002_021badb0(target)) {
+                if (targetPresent && Ov002_IsBattleCardEffectEnabled(target)) {
                     Ov002_QueueCardActivation(other, BATTLE.otherSlot, target->packed);
                     Ov002_QueueAddSlotEffect(other, BATTLE.otherSlot, (u16)target->id, 3, 0);
                 }
@@ -150,7 +150,7 @@ int Ov002_ResolveBattleDestruction(int player) {
             case 0x1529:
                 if (Ov002_GetSlotCounterBelowLimit(other, BATTLE.otherSlot) < 2) {
                     Ov002_QueueCardActivation(other, BATTLE.otherSlot, target->packed);
-                    func_ov002_021d9144(other, BATTLE.otherSlot, 1);
+                    Ov002_QueueIncrementOrResetSlotCounter(other, BATTLE.otherSlot, 1);
                 }
                 break;
             case HORUS_THE_BLACK_FLAME_DRAGON_LV4:
@@ -202,12 +202,12 @@ int Ov002_ResolveBattleDestruction(int player) {
                 }
                 break;
             case 0x1415:
-                if (func_ov002_021badb0(attacker)) {
+                if (Ov002_IsBattleCardEffectEnabled(attacker)) {
                     Ov002_AddPlayerEffect(player, 0x1415, 1, (u16)(COPY(targetSlot->card)));
                 }
                 break;
             case ZOMBYRA_THE_DARK:
-                if (attackerPresent && func_ov002_021badb0(attacker)) {
+                if (attackerPresent && Ov002_IsBattleCardEffectEnabled(attacker)) {
                     Ov002_QueueCardActivation(player, BATTLE.slot, attacker->packed);
                     Ov002_QueueAddSlotEffect(player, BATTLE.slot, (u16)attacker->id, 3, 0);
                 }
@@ -215,7 +215,7 @@ int Ov002_ResolveBattleDestruction(int player) {
             case 0x1529:
                 if (Ov002_GetSlotCounterBelowLimit(player, BATTLE.slot) < 2) {
                     Ov002_QueueCardActivation(player, BATTLE.slot, attacker->packed);
-                    func_ov002_021d9144(player, BATTLE.slot, 1);
+                    Ov002_QueueIncrementOrResetSlotCounter(player, BATTLE.slot, 1);
                 }
                 break;
             case HORUS_THE_BLACK_FLAME_DRAGON_LV4:
@@ -246,7 +246,7 @@ int Ov002_ResolveBattleDestruction(int player) {
         return 0;
 
     case 2: {
-        func_ov002_021e2b3c();
+        Ov002_BeginEventGroup();
         shuffleMask = 0;
         /* Send the attacker before checking the target's destruction triggers. */
         if (attacker->unk30) {
@@ -263,7 +263,7 @@ int Ov002_ResolveBattleDestruction(int player) {
             int triggerMonster;
 
             event.copy = attacker->packed;
-            event.otherPlayer = other;
+            event.sourcePlayer = other;
             event.controller = player;
             event.slot = attacker->slot;
             event.unk17 = 1;
@@ -272,10 +272,10 @@ int Ov002_ResolveBattleDestruction(int player) {
             event.unk16 = 1;
             event.destination = GRAVE;
             if (Card_IsToken(attacker->id) || (attacker->id == DARK_MAGICIAN_OF_CHAOS &&
-                    func_ov002_021badb0(attacker)) || !Ov002_GoesToGrave(attacker->packed)) {
+                    Ov002_IsBattleCardEffectEnabled(attacker)) || !Ov002_GoesToGrave(attacker->packed)) {
                 event.destination = REMOVED;
             }
-            if (func_ov002_021badb0(target)) {
+            if (Ov002_IsBattleCardEffectEnabled(target)) {
                 switch (target->id) {
                 case DARK_MAGICIAN_OF_CHAOS:
                     event.destination = REMOVED;
@@ -343,7 +343,7 @@ int Ov002_ResolveBattleDestruction(int player) {
                 triggerMonster = 1;
                 break;
             case 0x1a95:
-                if (targetPresent && event.destination == GRAVE && func_ov002_021badb0(target) &&
+                if (targetPresent && event.destination == GRAVE && Ov002_IsBattleCardEffectEnabled(target) &&
                         Ov002_BattleSlotHasEffect(player, attacker->slot, 0x1a90)) {
                     Ov002_QueueAddSlotEffect(other, target->slot, (u16)target->id, 2,
                             (u16)attacker->packed);
@@ -425,7 +425,7 @@ int Ov002_ResolveBattleDestruction(int player) {
             int triggerMonster;
 
             event.copy = target->packed;
-            event.otherPlayer = player;
+            event.sourcePlayer = player;
             event.controller = other;
             event.slot = target->slot;
             event.unk17 = 1;
@@ -434,10 +434,10 @@ int Ov002_ResolveBattleDestruction(int player) {
             event.unk16 = 1;
             event.destination = GRAVE;
             if (Card_IsToken(target->id) || (target->id == DARK_MAGICIAN_OF_CHAOS &&
-                    func_ov002_021badb0(target)) || !Ov002_GoesToGrave(target->packed)) {
+                    Ov002_IsBattleCardEffectEnabled(target)) || !Ov002_GoesToGrave(target->packed)) {
                 event.destination = REMOVED;
             }
-            if (func_ov002_021badb0(attacker)) {
+            if (Ov002_IsBattleCardEffectEnabled(attacker)) {
                 switch (attacker->id) {
                 case DARK_MAGICIAN_OF_CHAOS:
                     event.destination = REMOVED;
@@ -508,7 +508,7 @@ int Ov002_ResolveBattleDestruction(int player) {
                 break;
             case 0x1a95:
                 if (attackerPresent && event.destination == GRAVE &&
-                        func_ov002_021badb0(attacker) && Ov002_BattleSlotHasEffect(other, target->slot,
+                        Ov002_IsBattleCardEffectEnabled(attacker) && Ov002_BattleSlotHasEffect(other, target->slot,
                         0x1a90)) {
                     Ov002_QueueAddSlotEffect(player, attacker->slot, (u16)attacker->id, 2,
                             (u16)target->packed);
@@ -598,7 +598,7 @@ int Ov002_ResolveBattleDestruction(int player) {
             }
         }
         if (attackerPresent && attacker->atk < target->def && target->mode &&
-                func_ov002_021badb0(target)) {
+                Ov002_IsBattleCardEffectEnabled(target)) {
             int destroyAttacker = 0;
 
             switch (target->id) {
@@ -643,7 +643,7 @@ int Ov002_ResolveBattleDestruction(int player) {
                 Ov002_QueueDeckShuffle(other);
             }
         }
-        func_ov002_021e2c5c();
+        Ov002_EndEventGroup();
         DUEL.battleStepState++;
         return 0;
     }

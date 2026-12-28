@@ -1,6 +1,6 @@
 #include "game/ov002_effect_steps.h"
 
-extern int func_ov002_021ca3f0(int, int);
+extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 
 void Ov002_ListCardsForPairedExtraDeckSummon(int player, int effectId, int unusedFilter) {
     int other;
@@ -22,7 +22,7 @@ void Ov002_ListCardsForPairedExtraDeckSummon(int player, int effectId, int unuse
         base = &DUEL.players[player & 1];
         do {
             if (row->id == other) {
-                if (func_ov002_021ca3f0(player, other) != 0) {
+                if (Ov002_IsSummonTypeAndAttributeAllowed(player, other) != 0) {
                     Ov002_AddToCardList(player, EXTRA_DECK, idx);
                 }
             }

@@ -3,9 +3,9 @@
  * On the upper screen the names scroll over pictures. On the touch screen the player can meanwhile
  * play a game of pairs: ten cards face down, two of each of five cards. Both use the
  * script player of main, which runs lists of commands for pictures and 3D cards; the scripts are
- * in main (data_020c78f0 for the roll, data_020c72f0 for the cards).
+ * in main (gStaffRollScript for the roll, gStaffRollPairGameScript for the cards).
  *
- * The pictures are in /credit; the table of scenes in main (data_020c4204) calls it "credits". */
+ * The pictures are in /credit; the table of scenes in main (gSceneTable) calls it "credits". */
 #ifndef GAME_OV021_CORE_H_
 #define GAME_OV021_CORE_H_
 
@@ -38,7 +38,7 @@ enum {
 #define ROLL_PICTURES 11
 #define ROLL_FONT 12
 
-typedef struct {
+typedef struct StaffRoll {
     Script *script;
     TextState text;                 /* 0x04 */
     int state;                      /* 0x38 */
@@ -61,7 +61,7 @@ typedef struct {
 #define TILES (2 * PAIRS)
 #define CARD_LIST_SIZE 1100
 
-typedef struct {
+typedef struct PairGame {
     Script *script;
     TextState text;                 /* 0x04 */
     int state;                      /* 0x38 */

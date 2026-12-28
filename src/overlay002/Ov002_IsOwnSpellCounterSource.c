@@ -1,11 +1,4 @@
-typedef unsigned short u16;
-typedef unsigned int u32;
-
-typedef struct {
-    u16 pad0;
-    u16 side : 1;
-    u16 rest : 15;
-} Hdr;
+#include "game/ov002_chain.h"
 
 typedef struct {
     u32 val : 13;
@@ -27,23 +20,21 @@ typedef struct {
     SlotB slot[1];
 } SideB;
 
-extern char data_ov002_022cf16c[];
-extern char data_ov002_022cf1a4[];
+extern char gOv002_Duel_SlotActive[];
 extern int func_ov002_021b9e00(int a, int b);
 
-int Ov002_IsOwnSpellCounterSource(Hdr *p, int side, int idx)
-{
+int Ov002_IsOwnSpellCounterSource(Ov002Effect *effect, int side, int idx) {
     char *a;
     char *b;
 
-    if (p->side != side) {
+    if (effect->player != side) {
         return 0;
     }
-    a = data_ov002_022cf16c + (side & 1) * 0x868;
+    a = (char *)&gOv002_Duel + (side & 1) * 0x868;
     if (((SideA *)a)->slot[idx].val == 0) {
         return 0;
     }
-    b = data_ov002_022cf1a4 + (side & 1) * 0x868;
+    b = gOv002_Duel_SlotActive + (side & 1) * 0x868;
     if (((SideB *)b)->slot[idx].v == 0) {
         return 0;
     }

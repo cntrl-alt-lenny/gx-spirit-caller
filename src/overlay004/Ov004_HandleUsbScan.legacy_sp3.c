@@ -31,7 +31,7 @@ void Ov004_HandleUsbScan(WirelessReply *arg) {
         Ov004_ScanUsbConnectors();
         break;
     default:
-        func_02093bfc();
+        OS_HaltForever();
         break;
     }
 }

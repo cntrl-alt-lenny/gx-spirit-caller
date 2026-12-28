@@ -25,7 +25,7 @@ struct F0220c010_Arg {
     unsigned short f0;
 };
 
-extern int Card_GetType(unsigned short id);
+extern unsigned int Card_GetType(int id);
 extern int Ov002_GetEffectDamageSides(struct F0220c010_Arg *self);
 
 int Ov002_CanActivateRingOfDefense(int self_unused, struct F0220c010_Arg *arg1) {

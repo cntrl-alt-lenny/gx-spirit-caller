@@ -10,7 +10,7 @@ typedef struct Self {
     int f28; /* +0x28 (str = call result) */
 } Self;
 
-extern int get_seqno(void);
+extern unsigned int get_seqno(void);
 
 void CPSi_TcpListenRaw(Self *self) {
     OSIntrMode old;

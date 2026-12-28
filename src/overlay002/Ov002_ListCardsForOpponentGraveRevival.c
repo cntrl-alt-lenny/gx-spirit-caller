@@ -1,25 +1,27 @@
 #include "game/ov002_effect_steps.h"
 
 extern int Card_IsMonster(int id);
-extern int func_ov002_021c33e4(int player, int gravePlayer, int graveIndex);
-extern char data_ov002_022cf180[];
+extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
+extern char gOv002_Duel_GraveCount[];
 
-void Ov002_ListCardsForOpponentGraveRevival(int player, int unusedEffectId, int unusedFilter) {
-    unsigned int i;
-    Ov002CardWord *slot;
-    char *row;
+void Ov002_ListCardsForOpponentGraveRevival(int player, int unusedCard, int unusedArg) {
+    u32 i;
+    Ov002CardWord *graveCard;
+    Ov002Player *row;
     int other = 1 - player;
+
     i = 0;
-    if (*(unsigned int *)(data_ov002_022cf180 + (other & 1) * (int)sizeof(Ov002Player)) <= i) {
+    if (*(u32 *)(gOv002_Duel_GraveCount + (other & 1) * (int)sizeof(Ov002Player)) <= i) {
         return;
     }
-    row = ((char *)&DUEL) + (other & 1) * (int)sizeof(Ov002Player);
-    slot = (Ov002CardWord *)(row + 0x418);
+    row = (Ov002Player *)((char *)&DUEL + (other & 1) * (int)sizeof(Ov002Player));
+    graveCard = row->grave;
     do {
-        if (Card_IsMonster(slot->id) != 0 && func_ov002_021c33e4(player, other, i) != 0) {
+        if (Card_IsMonster(graveCard->id) != 0 &&
+                Ov002_CanSpecialSummonFromGrave(player, other, i) != 0) {
             Ov002_AddToCardList(other, GRAVE, i);
         }
         i++;
-        slot++;
-    } while (i < *(unsigned int *)(row + 0x14));
+        graveCard++;
+    } while (i < row->graveCount);
 }

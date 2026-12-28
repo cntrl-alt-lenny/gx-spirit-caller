@@ -1,10 +1,10 @@
-typedef struct {
-    char pad[0x9c];
-    unsigned int field_9c;
-} T_020821e4;
+#include "game/library_objects.h"
 
-extern T_020821e4 gG3dGlobal;
+extern G3dGlobal gG3dGlobal;
 
-void SetPackedField9C(int a0, int a1, int a2, int a3, int s0, int s1) {
-    gG3dGlobal.field_9c = a0 | (a1 << 4) | (a2 << 6) | s1 | (a3 << 24) | (s0 << 16);
+/* Packs the default polygon attributes. */
+void SetPackedField9C(int lights, int polygonMode, int cull, int polygonId, int alpha,
+    int miscFlags) {
+    gG3dGlobal.polygonAttr = lights | (polygonMode << 4) | (cull << 6) | miscFlags |
+        (polygonId << 24) | (alpha << 16);
 }

@@ -1,6 +1,6 @@
 #include "../game/ov002_command.h"
 
-extern int func_02030e50(int id);
+extern int Card_GetSlotCounterLimit(int id);
 extern int Ov002_FindCopyByCardId(int player, u32 cardId);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
@@ -31,7 +31,7 @@ void Ov002_CommandUpdateCounter(void) {
         int slot = slotOrId;
         int cardId = Ov002_GetSlotCardId(player, slot);
 
-        if (cardId && func_02030e50(cardId)) {
+        if (cardId && Card_GetSlotCounterLimit(cardId)) {
             if (increment) {
                 if (COMMAND_QUEUE.step == 0) {
                     u16 count = SLOT(player, slot).counter;

@@ -14,13 +14,13 @@ typedef struct {
     char _pad24[0xc];
 } Rec;
 
-extern Rec *data_0219e30c;
+extern Rec *gDwcDataWork;
 extern unsigned char DwcData_GetReceiveState(int idx);
 extern int DwcData_GetMessageType(void *self);
 extern void func_02094688(void *src, void *dst, int n);
 
 void DwcData_HandleMessageHeader(int idx, void *msg, int len) {
-    Rec *rec = &data_0219e30c[idx];
+    Rec *rec = &gDwcDataWork[idx];
     int buf[2];
     int kind;
 

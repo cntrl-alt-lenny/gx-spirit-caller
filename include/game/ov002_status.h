@@ -3,7 +3,7 @@
 
 /* Same 0x6c bytes as Ov002DuelStatus. The portrait and phase loaders include
  * a different definition of u32, so this view uses only built-in types. */
-typedef struct {
+typedef struct Ov002StatusPanel {
     int enabled, visible, slide, turnPlayer;
     int phase, previousPhase, tick, playerScale, phaseScale;
     int lifePoints[2];          /* 0x24 */

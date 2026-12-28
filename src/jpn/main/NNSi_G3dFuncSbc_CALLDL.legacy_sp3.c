@@ -1,31 +1,23 @@
+#include "game/library_objects.h"
+
 typedef unsigned char u8;
-typedef struct Ctx Ctx;
-struct Ctx {
-    u8 *pc;
-    int pad4;
-    unsigned int flags;
-    char padc[0x28];
-    void (*cb)(Ctx *);
-    char pad38[0x5e];
-    u8 st;
-};
 
-extern void NNS_G3dGeSendDL(u8 *ptr, int count);
+extern void NNS_G3dGeSendDL(u8 *ptr, unsigned int count);
 
-void NNSi_G3dFuncSbc_CALLDL(Ctx *c) {
+void NNSi_G3dFuncSbc_CALLDL(G3dRenderState *c) {
     int st;
     int m;
 
-    if (c->cb != 0) {
-        st = c->st;
+    if (c->callback[G3D_SBC_CALLDL] != 0) {
+        st = c->callbackTiming[G3D_SBC_CALLDL];
     } else {
         st = 0;
     }
     if (st == 1) {
         c->flags &= ~0x40;
-        c->cb(c);
-        if (c->cb != 0) {
-            st = c->st;
+        c->callback[G3D_SBC_CALLDL](c);
+        if (c->callback[G3D_SBC_CALLDL] != 0) {
+            st = c->callbackTiming[G3D_SBC_CALLDL];
         } else {
             st = 0;
         }
@@ -40,7 +32,7 @@ void NNSi_G3dFuncSbc_CALLDL(Ctx *c) {
     }
     if (st == 3) {
         c->flags &= ~0x40;
-        c->cb(c);
+        c->callback[G3D_SBC_CALLDL](c);
     }
     c->pc = c->pc + 9;
 }

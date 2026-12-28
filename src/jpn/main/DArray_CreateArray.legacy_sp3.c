@@ -1,40 +1,40 @@
-extern void *GsMem_Alloc(int size);
-extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
+#include "../game/buddy_service.h"
 
-extern char data_020ffa7c[];
-extern char data_020ffa24[];
-extern char data_020ffa84[];
-extern char data_020ffa90[];
+extern char gDArrayAssertArray[];
+extern char gDArrayFileName[];
+extern char gDArrayAssertElemSize[];
+extern char gDArrayAssertList[];
 
-void *DArray_CreateArray(int elemSize, int count, void (*extra)(void *)) {
-    void *obj = GsMem_Alloc(0x18);
+/* `capacity` is also the number of slots added each time the array is full; 0 means 8. */
+void *DArray_CreateArray(int elemSize, int capacity, void (*disposeItem)(void *item)) {
+    DArray *array = GsMem_Alloc(sizeof(DArray));
 
-    if (obj == 0) {
-        Assert_Fail(data_020ffa7c, data_020ffa24, 0, 0x52);
+    if (array == 0) {
+        Assert_Fail(gDArrayAssertArray, gDArrayFileName, 0, 0x52);
     }
     if (elemSize == 0) {
-        Assert_Fail(data_020ffa84, data_020ffa24, 0, 0x53);
+        Assert_Fail(gDArrayAssertElemSize, gDArrayFileName, 0, 0x53);
     }
 
-    if (count == 0) {
-        count = 8;
+    if (capacity == 0) {
+        capacity = 8;
     }
 
-    *(int *)((char *)obj + 0x0) = 0;
-    *(int *)((char *)obj + 0x4) = count;
-    *(int *)((char *)obj + 0x8) = elemSize;
-    *(int *)((char *)obj + 0xc) = count;
-    *(void (**)(void *))((char *)obj + 0x10) = extra;
+    array->count = 0;
+    array->capacity = capacity;
+    array->elemSize = elemSize;
+    array->growBy = capacity;
+    array->disposeItem = disposeItem;
 
-    if (*(int *)((char *)obj + 0x4) != 0) {
-        void *buf = GsMem_Alloc(*(int *)((char *)obj + 0x4) * *(int *)((char *)obj + 0x8));
-        *(void **)((char *)obj + 0x14) = buf;
-        if (*(void *volatile *)((char *)obj + 0x14) == 0) {
-            Assert_Fail(data_020ffa90, data_020ffa24, 0, 0x5e);
+    if (array->capacity != 0) {
+        array->list = GsMem_Alloc(array->capacity * array->elemSize);
+        /* volatile: the original reads the member back from memory. */
+        if (*(char *volatile *)&array->list == 0) {
+            Assert_Fail(gDArrayAssertList, gDArrayFileName, 0, 0x5e);
         }
     } else {
-        *(void **)((char *)obj + 0x14) = 0;
+        array->list = 0;
     }
 
-    return obj;
+    return array;
 }

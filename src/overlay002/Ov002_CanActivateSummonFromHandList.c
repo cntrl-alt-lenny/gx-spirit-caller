@@ -1,8 +1,8 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, int);
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
 
-int Ov002_CanActivateSummonFromHandList(Ov002Effect *effect, int context) {
+int Ov002_CanActivateSummonFromHandList(Ov002Effect *effect, Ov002Effect *context) {
     int player = effect->player ^ effect->swapPlayer;
     unsigned int i;
 

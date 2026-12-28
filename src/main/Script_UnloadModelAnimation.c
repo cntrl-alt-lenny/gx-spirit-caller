@@ -1,56 +1,40 @@
-typedef struct {
-    char pad0[0x80];
-    void *w80;
-    char pad84[4];
-    void *w88;
-} Sub;
+#include "game/script_objects.h"
 
-typedef struct {
-    void *w0;
-    void *arr[3];
-    Sub *w10;
-    short h14;
-    unsigned char b0 : 1;
-} P;
-
-typedef struct {
-    char pad0[0x94];
-    P p;
-} Obj;
-
-extern char *Script_GetCurrent(void);
-extern void *Script_FindObject(char *script, int type, int index);
 extern int Object3d_FreeNodeAnimation(void *block);
-extern int Object3d_FreeMatrixTracks(void *group);
+extern int Object3d_FreeMatrixTracks(MatrixTracks *tracks);
 extern void Task_Invoke(void *block);
 
-int Script_UnloadModelAnimation(Obj *object, int index, unsigned int flags) {
-    P *p = &object->p;
-    index = (signed char)index;
-    void *v;
+/* Takes the node and matrix animations (flags: ANIMATE_*) off the 3D object. Then it frees the file
+ * of the slot, but not the model's own archive (slot -1) or a file of another model. */
+int Script_UnloadModelAnimation(ScriptModel *model, int slot, u32 flags) {
+    ScriptModelResources *resources = &model->resources;
+    slot = (signed char)slot;
+    void *file;
 
-    if (p->b0) {
-        char *base = Script_FindObject(Script_GetCurrent(), 3, p->h14);
-        v = *(void **)(base + index * 4 + 0x98);
-    } else if (index >= 0) {
-        v = p->arr[index];
+    if (resources->borrowed) {
+        ScriptModel *source = Script_FindObject(Script_GetCurrent(), OBJECT_3D, resources->source);
+
+        /* the pointer starts at slot 0, so slot -1 is resources.file */
+        file = (source->resources.slotFiles + 1)[slot];
+    } else if (slot >= 0) {
+        file = resources->animationFiles[slot];
     } else {
-        v = p->w0;
+        file = resources->file;
     }
-    if (v == 0) {
+    if (file == 0) {
         return 1;
     }
-    if ((flags & 1) && p->w10->w80 != 0) {
-        Object3d_FreeNodeAnimation(p->w10->w80);
-        p->w10->w80 = 0;
+    if ((flags & ANIMATE_NODES) && resources->object->nodeAnimation != 0) {
+        Object3d_FreeNodeAnimation(resources->object->nodeAnimation);
+        resources->object->nodeAnimation = 0;
     }
-    if ((flags & 4) && p->w10->w88 != 0) {
-        Object3d_FreeMatrixTracks(p->w10->w88);
-        p->w10->w88 = 0;
+    if ((flags & ANIMATE_MATRICES) && resources->object->matrixTracks != 0) {
+        Object3d_FreeMatrixTracks(resources->object->matrixTracks);
+        resources->object->matrixTracks = 0;
     }
-    if (!p->b0 && index >= 0 && p->arr[index] != 0) {
-        Task_Invoke(p->arr[index]);
-        p->arr[index] = 0;
+    if (!resources->borrowed && slot >= 0 && resources->animationFiles[slot] != 0) {
+        Task_Invoke(resources->animationFiles[slot]);
+        resources->animationFiles[slot] = 0;
     }
     return 1;
 }

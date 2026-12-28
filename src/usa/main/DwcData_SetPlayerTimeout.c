@@ -1,24 +1,20 @@
 #include <nitro/os_time.h>
 
-typedef struct {
-    char pad[0x24];
-    long long field24_28;
-    int field2c;
-} Elem020526b8;
+#include "../game/dwc_match.h"
 
-extern Elem020526b8 *data_0219e30c;
+/* After each `timeout` ms without data from the player the timeout callback runs (0: never). */
+int DwcData_SetPlayerTimeout(int playerId, int timeout) {
+    DwcDataWork *data = gDwcDataWork;
+    DwcDataPlayer *player;
+    unsigned long long tick;
 
-int DwcData_SetPlayerTimeout(int idx, int arg1) {
-    Elem020526b8 *base = data_0219e30c;
-    Elem020526b8 *elem;
-    long long result;
-    if (base == 0) {
+    if (data == 0) {
         return 0;
     }
-    elem = &base[idx];
-    elem->field2c = arg1;
-    result = OS_GetTick();
-    elem = &data_0219e30c[idx];
-    elem->field24_28 = result;
+    player = &data->players[playerId];
+    player->timeout = timeout;
+    tick = OS_GetTick();
+    player = &gDwcDataWork->players[playerId];
+    player->receiveTick = tick;
     return 1;
 }

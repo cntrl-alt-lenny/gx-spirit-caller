@@ -1,178 +1,215 @@
-#include "../game/match_record.h"
+#include <nitro/os_time.h>
 
-typedef unsigned long long u64;
+#include "../game/dwc_match.h"
+
 extern int Dwc_HasError(void);
-extern int func_02046948(void);
-extern void func_02067594(char *);
-extern void func_02062734(int);
-extern u64 OS_GetTick(void);
-extern u64 _ll_udiv(u64,u64);
-extern void DwcMatch_Fail(int,int);
-extern int func_0204d210(int,int);
-/* The assembly consumes the dispatcher's r0 result, although its C definition returns void. */
-extern int DwcMatch_CheckCommandResult(int);
-extern int func_0204ce1c(void *);
-extern int func_0204f034(int);
-extern int DwcMatch_CheckBrowserResult(int);
-extern int func_0204cae0(int);
-extern int func_0204cbac(int);
-extern void func_020500a4(void);
-extern int func_0204ea5c(unsigned char,void *,int,int,const int *,int);
-extern void func_0204be8c(void);
-extern void DwcMatch_HandleNatResult(int,int,void *,void *);
-extern int func_02068c98(char *);
-extern void func_020510f4(void *);
-extern void func_020654c8(void);
-extern int func_0204bdcc(void);
-extern int func_0204b85c(void);
-extern int func_0204b39c(void);
-extern void func_0204ab88(void);
-extern int func_0204f7ac(void);
-#define W(p,o) (*(int *)((char *)(p)+(o)))
-#define U(p,o) (*(unsigned int *)((char *)(p)+(o)))
-#define P(p,o) (*(void **)((char *)(p)+(o)))
-void DwcMatch_UpdateMatch(int active) {
- u64 now;
- unsigned int delay;
- MatchRecord *a, *b, *c, *e;
- void *d;
- int result;
- if (!DwcMatch_GetWork()) return;
- if (Dwc_HasError()) return;
- if (active == 0) {
-  if (DwcMatch_GetWork()->unk10) func_02067594(DwcMatch_GetWork()->unk10);
-  if (!DwcMatch_GetWork()->unk4) return;
-  func_02062734(*(int *)DwcMatch_GetWork()->unk4);
-  return;
- }
- if (DwcMatch_GetWork()->state==0) return;
- switch (DwcMatch_GetWork()->state) {
- case 4:
-  if (DwcMatch_GetWork()->unk1c0) {
-   now=OS_GetTick();
-   a=DwcMatch_GetWork(); b=DwcMatch_GetWork();
-   if (_ll_udiv((now-a->unk1c4)<<6,0x82ea)>U(b,0x1c0)) {
-    DwcMatch_GetWork()->unk1c0=0;
-    if (DwcMatch_GetWork()->mode==3) {
-     DwcMatch_GetWork()->unk1a2++;
-     if (DwcMatch_GetWork()->unk1a2>5) { DwcMatch_Fail(6,0xfffec5d2); return; }
-     if (DwcMatch_CheckCommandResult(func_0204d210(DwcMatch_GetWork()->unkf4[0],0))) return;
-    } else {
-     if (func_0204ce1c(0)==0) return;
+extern int Dwc_GetSessionState(void);
+extern void GsReport_UpdateReporting(struct GsReport *report);
+extern void Gt2_UpdateSocket(struct Gt2Socket *socket);
+extern int DwcMatch_CheckBrowserResult(int result);
+extern int GsBrowser_UpdateBrowser(struct GsBrowser *browser);
+extern void DwcMatch_UpdateReporting(struct GsReport *report);
+extern void GsNat_UpdateNegotiations(void);
+
+/* Runs the matching: the time-outs of the current state, then the network objects. With
+ * `runMatchLogic` 0 only the server entry and the socket are kept alive. */
+void DwcMatch_UpdateMatch(int runMatchLogic) {
+    unsigned long long now;
+    unsigned int delay;
+    DwcMatchWork *a;
+    DwcMatchWork *b;
+    DwcMatchWork *c;
+    DwcMatchWork *d;
+    DwcMatchWork *e;
+
+    if (!DWC_MATCH) return;
+    if (Dwc_HasError()) return;
+    if (runMatchLogic == 0) {
+        if (DWC_MATCH->report) GsReport_UpdateReporting(DWC_MATCH->report);
+        if (!DWC_MATCH->socket) return;
+        Gt2_UpdateSocket(*DWC_MATCH->socket);
+        return;
     }
-   }
-  }
-  if (DwcMatch_GetWork()->unk1b4) {
-   delay=DwcMatch_GetWork()->count*3000+3000;
-   now=OS_GetTick();
-   if (_ll_udiv((now-DwcMatch_GetWork()->unk1b8)<<6,0x82ea)>=delay) {
-    if (DwcMatch_CheckCommandResult(func_0204d210(DwcMatch_GetWork()->unkf4[0],0))) return;
-   }
-  }
-  break;
- case 2: case 3: case 5:
-  if (DwcMatch_GetWork()->unke8>0) {
-   if (DwcMatch_GetWork()->state==3) delay=DwcMatch_GetWork()->count*3000+3000;
-   else { if (DwcMatch_GetWork()->unke8==1) delay=1000; else delay=3000; }
-   now=OS_GetTick();
-   if (_ll_udiv((now-DwcMatch_GetWork()->unkec)<<6,0x82ea)>delay) {
-    if (DwcMatch_CheckBrowserResult(func_0204f034(DwcMatch_GetWork()->unk1fc))) return;
-    DwcMatch_GetWork()->unke8=0;
-   }
-  }
-  break;
- case 7:
-  if (DwcMatch_GetWork()->unk184!=0) {
-   now=OS_GetTick();
-   if (_ll_udiv((now-DwcMatch_GetWork()->unk184)<<6,0x82ea)>25000) {
-    DwcMatch_GetWork()->unk184=0;
-    if (func_0204cae0(DwcMatch_GetWork()->unkf4[0])==0) return;
-   }
-  } else if (DwcMatch_GetWork()->unk3c4==6) {
-   now=OS_GetTick();
-   if (_ll_udiv((now-DwcMatch_GetWork()->unk454)<<6,0x82ea)>6000) {
-    DwcMatch_GetWork()->unk3c5++;
-    if (DwcMatch_GetWork()->unk3c5>5) {
-     func_020500a4();
-     if (func_0204cae0(DwcMatch_GetWork()->unkf4[0])==0) return;
-    } else {
-     a=DwcMatch_GetWork(); b=DwcMatch_GetWork(); c=DwcMatch_GetWork(); d=DwcMatch_GetWork(); e=DwcMatch_GetWork();
-     if (DwcMatch_CheckCommandResult(func_0204ea5c(6,a->unk44c,b->unk3c8,c->unk3c6,(int *)((char *)d+0x3cc),e->unk450))) return;
+    if (DWC_MATCH->state == DWC_STATE_NONE) return;
+    switch (DWC_MATCH->state) {
+    case DWC_STATE_RESERVE:
+        if (DWC_MATCH->replyTimeout) {
+            now = OS_GetTick();
+            a = DWC_MATCH;
+            b = DWC_MATCH;
+            if (DWC_TICKS_TO_MSEC(now - a->replyTick) > b->replyTimeout) {
+                DWC_MATCH->replyTimeout = 0;
+                if (DWC_MATCH->matchType == DWC_MATCH_JOIN) {
+                    DWC_MATCH->reserveRetries++;
+                    if (DWC_MATCH->reserveRetries > 5) {
+                        DwcMatch_Fail(6, -80430);
+                        return;
+                    }
+                    if (DwcMatch_CheckCommandResult(
+                            DwcMatch_RequestMatch(DWC_MATCH->profileIds[0], 0))) {
+                        return;
+                    }
+                } else {
+                    if (DwcMatch_RetrySearch(0) == 0) return;
+                }
+            }
+        }
+        if (DWC_MATCH->reserveDeferred) {
+            delay = DWC_MATCH->peerCount * 3000 + 3000;
+            now = OS_GetTick();
+            if (DWC_TICKS_TO_MSEC(now - DWC_MATCH->deferTick) >= delay) {
+                if (DwcMatch_CheckCommandResult(DwcMatch_RequestMatch(DWC_MATCH->profileIds[0], 0))) {
+                    return;
+                }
+            }
+        }
+        break;
+    case DWC_STATE_WAIT_LISTED:
+    case DWC_STATE_SEARCH:
+    case DWC_STATE_QUERY_PEER:
+        if (DWC_MATCH->queryWait > 0) {
+            if (DWC_MATCH->state == DWC_STATE_SEARCH) {
+                delay = DWC_MATCH->peerCount * 3000 + 3000;
+            } else {
+                if (DWC_MATCH->queryWait == 1) {
+                    delay = 1000;
+                } else {
+                    delay = 3000;
+                }
+            }
+            now = OS_GetTick();
+            if (DWC_TICKS_TO_MSEC(now - DWC_MATCH->queryWaitTick) > delay) {
+                if (DwcMatch_CheckBrowserResult(
+                        DwcMatch_QueryServers(DWC_MATCH->requestProfileId))) {
+                    return;
+                }
+                DWC_MATCH->queryWait = 0;
+            }
+        }
+        break;
+    case DWC_STATE_CONNECT:
+        if (DWC_MATCH->connectWaitTick != 0) {
+            now = OS_GetTick();
+            if (DWC_TICKS_TO_MSEC(now - DWC_MATCH->connectWaitTick) > 25000) {
+                DWC_MATCH->connectWaitTick = 0;
+                if (DwcMatch_RestartOrFail(DWC_MATCH->profileIds[0]) == 0) return;
+            }
+        } else if (DWC_MATCH->resend.command == DWC_CMD_CONNECT_DIRECT) {
+            now = OS_GetTick();
+            if (DWC_TICKS_TO_MSEC(now - DWC_MATCH->resend.tick) > 6000) {
+                DWC_MATCH->resend.retries++;
+                if (DWC_MATCH->resend.retries > 5) {
+                    DwcMatch_ClearPendingCommand();
+                    if (DwcMatch_RestartOrFail(DWC_MATCH->profileIds[0]) == 0) return;
+                } else {
+                    a = DWC_MATCH;
+                    b = DWC_MATCH;
+                    c = DWC_MATCH;
+                    d = DWC_MATCH;
+                    e = DWC_MATCH;
+                    if (DwcMatch_CheckCommandResult(DwcMatch_SendMatchCommand(
+                            DWC_CMD_CONNECT_DIRECT, a->resend.profileId, b->resend.address,
+                            c->resend.port, d->resend.values, e->resend.count))) {
+                        return;
+                    }
+                }
+            }
+        }
+        break;
+    case DWC_STATE_ACCEPT_NAT:
+        if (DWC_MATCH->resend.command == DWC_CMD_RESERVE_OK) {
+            if ((DWC_MATCH->matchType == DWC_MATCH_ANYBODY &&
+                 (now = OS_GetTick(),
+                  DWC_TICKS_TO_MSEC(now - DWC_MATCH->resend.tick) > 6000)) ||
+                (DWC_MATCH->matchType != DWC_MATCH_ANYBODY &&
+                 (now = OS_GetTick(),
+                  DWC_TICKS_TO_MSEC(now - DWC_MATCH->resend.tick) > 19000))) {
+                DwcMatch_ClearPendingCommand();
+                a = DWC_MATCH;
+                if (DwcMatch_RecoverPeerFailure(a->profileIds[DWC_MATCH->peerCount + 1]) == 0) return;
+            }
+        }
+        break;
+    case DWC_STATE_INTRODUCE:
+        if (DWC_MATCH->resend.command == DWC_CMD_PEER_ENTRY) {
+            now = OS_GetTick();
+            if (DWC_TICKS_TO_MSEC(now - DWC_MATCH->resend.tick) > 30000) {
+                DWC_MATCH->resend.retries++;
+                /* True unless the count wraps, so the entry is not sent again. */
+                if (DWC_MATCH->resend.retries != 0) {
+                    DwcMatch_ClearPendingCommand();
+                    if (DWC_MATCH->matchType == DWC_MATCH_HOST) {
+                        a = DWC_MATCH;
+                        if (DwcMatch_RecoverPeerFailure(a->profileIds[DWC_MATCH->peerCount]) == 0) return;
+                    } else {
+                        DwcMatch_RestartPeerMatch();
+                    }
+                } else {
+                    a = DWC_MATCH;
+                    b = DWC_MATCH;
+                    c = DWC_MATCH;
+                    d = DWC_MATCH;
+                    e = DWC_MATCH;
+                    if (DwcMatch_CheckCommandResult(DwcMatch_SendMatchCommand(
+                            DWC_CMD_PEER_ENTRY, a->resend.profileId, b->resend.address,
+                            c->resend.port, d->resend.values, e->resend.count))) {
+                        return;
+                    }
+                }
+            }
+        }
+        break;
+    case DWC_STATE_WAIT_HOST:
+        if (Dwc_GetSessionState() == DWC_SESSION_MATCHING) {
+            now = OS_GetTick();
+            if (DWC_TICKS_TO_MSEC(now - DWC_MATCH->hostSeenTick) > 30000) {
+                if (DWC_MATCH->pingRetries >= 5) {
+                    if (DwcMatch_RestartOrFail(DWC_MATCH->profileIds[0]) == 0) return;
+                } else {
+                    a = DWC_MATCH;
+                    b = DWC_MATCH;
+                    c = DWC_MATCH;
+                    if (DwcMatch_CheckCommandResult(DwcMatch_SendMatchCommand(
+                            DWC_CMD_PING, a->profileIds[0], b->peerAddresses[0],
+                            c->peerPorts[0], 0, 0))) {
+                        return;
+                    }
+                    DWC_MATCH->pingRetries++;
+                    a = DWC_MATCH;
+                    a->hostSeenTick = OS_GetTick() - 0xbfc4c6; /* 24 s: ping again in 6 s */
+                }
+            }
+        }
+        break;
     }
-   }
-  }
-  break;
- case 11:
-  if (DwcMatch_GetWork()->unk3c4==2) {
-   if ((DwcMatch_GetWork()->mode==0 && (now=OS_GetTick(),_ll_udiv((now-DwcMatch_GetWork()->unk454)<<6,0x82ea)>6000)) ||
-       (DwcMatch_GetWork()->mode!=0 && (now=OS_GetTick(),_ll_udiv((now-DwcMatch_GetWork()->unk454)<<6,0x82ea)>19000))) {
-    func_020500a4();
-    a=DwcMatch_GetWork();
-    if (func_0204cbac(W((char *)a+(DwcMatch_GetWork()->count+1)*4,0xf4))==0) return;
-   }
-  }
-  break;
- case 13:
-  if (DwcMatch_GetWork()->unk3c4==8) {
-   now=OS_GetTick();
-   if (_ll_udiv((now-DwcMatch_GetWork()->unk454)<<6,0x82ea)>30000) {
-    DwcMatch_GetWork()->unk3c5++;
-    if (DwcMatch_GetWork()->unk3c5!=0) {
-     func_020500a4();
-     if (DwcMatch_GetWork()->mode==2) {
-      a=DwcMatch_GetWork();
-      if (func_0204cbac(W((char *)a+DwcMatch_GetWork()->count*4,0xf4))==0) return;
-     } else func_0204be8c();
-    } else {
-     a=DwcMatch_GetWork(); b=DwcMatch_GetWork(); c=DwcMatch_GetWork(); d=DwcMatch_GetWork(); e=DwcMatch_GetWork();
-     if (DwcMatch_CheckCommandResult(func_0204ea5c(8,a->unk44c,b->unk3c8,c->unk3c6,(int *)((char *)d+0x3cc),e->unk450))) return;
+    if (DWC_MATCH->state == DWC_STATE_ACCEPT_NAT || DWC_MATCH->state == DWC_STATE_NAT) {
+        if (DWC_MATCH->natFailTick != 0) {
+            now = OS_GetTick();
+            if (DWC_TICKS_TO_MSEC(now - DWC_MATCH->natFailTick) > 10000) {
+                DwcMatch_HandleNatResult(1, 0, 0, &DWC_MATCH->nat);
+            }
+        }
     }
-   }
-  }
-  break;
- case 1:
-  if (func_02046948()==5) {
-   now=OS_GetTick();
-   if (_ll_udiv((now-DwcMatch_GetWork()->unk1f0)<<6,0x82ea)>30000) {
-    if (DwcMatch_GetWork()->unk1a5>=5) {
-     if (func_0204cae0(DwcMatch_GetWork()->unkf4[0])==0) return;
-    } else {
-     a=DwcMatch_GetWork(); b=DwcMatch_GetWork(); c=DwcMatch_GetWork();
-     if (DwcMatch_CheckCommandResult(func_0204ea5c(0x40,P(a,0xf4),b->unk24[0],c->unka4[0],0,0))) return;
-     DwcMatch_GetWork()->unk1a5++;
-     a=DwcMatch_GetWork();
-     a->unk1f0=OS_GetTick()-0xbfc4c6;
+    if (DWC_MATCH->browser) GsBrowser_UpdateBrowser(DWC_MATCH->browser);
+    DwcMatch_UpdateReporting(DWC_MATCH->report);
+    GsNat_UpdateNegotiations();
+    if (DWC_MATCH->socket) Gt2_UpdateSocket(*DWC_MATCH->socket);
+    if (DWC_MATCH->state == DWC_STATE_RESTART_WAIT) {
+        now = OS_GetTick();
+        if (DWC_TICKS_TO_MSEC(now - DWC_MATCH->restartTick) > 3000) {
+            if (DwcMatch_RetryMatch()) return;
+        }
     }
-   }
-  }
-  break;
- }
- if (DwcMatch_GetWork()->state==11 || DwcMatch_GetWork()->state==6) {
-  if (DwcMatch_GetWork()->unk17c!=0) {
-   now=OS_GetTick();
-   if (_ll_udiv((now-DwcMatch_GetWork()->unk17c)<<6,0x82ea)>10000)
-    DwcMatch_HandleNatResult(1,0,0,(char *)DwcMatch_GetWork()+0x18c);
-  }
- }
- if (P(DwcMatch_GetWork(),0xe4)) func_02068c98(P(DwcMatch_GetWork(),0xe4));
- func_020510f4(DwcMatch_GetWork()->unk10);
- func_020654c8();
- if (DwcMatch_GetWork()->unk4) func_02062734(*(int *)DwcMatch_GetWork()->unk4);
- if (DwcMatch_GetWork()->state==18) {
-  now=OS_GetTick();
-  if (_ll_udiv((now-DwcMatch_GetWork()->unk1e8)<<6,0x82ea)>3000) {
-   if (func_0204bdcc()) return;
-  }
- }
- if (!func_0204b85c()) return;
- if (!func_0204b39c()) return;
- func_0204ab88();
- if (!DwcMatch_GetWork()->unk1a6) return;
- if (DwcMatch_GetWork()->state!=10) return;
- a=DwcMatch_GetWork(); a->unk16=DwcMatch_GetWork()->count;
- func_0204f7ac();
- DwcMatch_GetWork()->unk1a6=0;
- if (!DwcMatch_GetWork()->unk474) return;
- a=DwcMatch_GetWork();
- ((void (*)(void *))a->unk474)(P(DwcMatch_GetWork(),0x478));
+    if (!DwcMatch_CheckSyncTimeouts()) return;
+    if (!DwcMatch_CheckPeerCommandTimeouts()) return;
+    DwcMatch_PollPeerTimers();
+    if (!DWC_MATCH->closeRequested) return;
+    if (DWC_MATCH->state != DWC_STATE_HOSTING) return;
+    a = DWC_MATCH;
+    a->maxMembers = DWC_MATCH->peerCount;
+    DwcMatch_PublishHostCapacity();
+    DWC_MATCH->closeRequested = 0;
+    if (!DWC_MATCH->closedCallback) return;
+    a = DWC_MATCH;
+    a->closedCallback(DWC_MATCH->closedArg);
 }

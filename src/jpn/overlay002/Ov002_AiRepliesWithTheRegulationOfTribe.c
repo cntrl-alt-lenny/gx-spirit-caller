@@ -1,7 +1,7 @@
 #include "../game/ov002_ai.h"
 
 extern int Ov002_AiCompareBoards(int player);
-extern int Ov002_CountMonstersWithFilters(unsigned int side, int, int);
+extern int Ov002_CountMonstersWithFilters(int side, int x, int y);
 
 int Ov002_AiRepliesWithTheRegulationOfTribe(Ov002Effect *effect) {
     if (DUEL.turnPlayer == 1 - effect->player && DUEL.phase == 0) {

@@ -1,11 +1,16 @@
 #include "game/ov002_ai_cards.h"
 #include "game/ov002_animation.h"
 
-extern char data_ov002_022d1410[];
+enum { TRIBUTE_SPRITE_EFFECT = 0x3a, FUSION_SPRITE_EFFECT = 0x36 };
+#define MATERIAL_SPRITE_EFFECT(argument) \
+    ((argument) == 0 ? TRIBUTE_SPRITE_EFFECT : FUSION_SPRITE_EFFECT)
+
+extern char gOv002_BoardView[];
 extern void *Ov002_FetchBoardCardEntry(char *board, int player, int area, int index);
 extern int Ov002_GetDuelEffectPosition(Ov002Animation *effects, int player, int area, int index,
         int *out);
-extern int Sound_PlayEffect(int sound, int slot, int value, int flags);
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 static inline int contains(Ov002SpriteEffect *p, int id) {
     int i;
@@ -23,10 +28,11 @@ int Ov002_UpdateMaterialEffect(Ov002Animation *self) {
     switch (self->step) {
     case 0: {
         Ov002BoardLocation selection = self->selected;
-        Ov002SpriteEffect *array = data_ov002_022d28fc;
-        Ov002BoardCard *entry = Ov002_FetchBoardCardEntry(data_ov002_022d1410, selection.player,
+        Ov002SpriteEffect *array = gOv002_SpriteEffects;
+        Ov002BoardCard *entry = Ov002_FetchBoardCardEntry(gOv002_BoardView, selection.player,
                 selection.area, selection.index);
         int flags;
+
         if (self->timer < 15) {
             break;
         }
@@ -34,6 +40,7 @@ int Ov002_UpdateMaterialEffect(Ov002Animation *self) {
                 &self->position.x);
         if (self->argument == 0) {
             int flag;
+
             if (entry->active == 0) {
                 flag = 4;
             } else {
@@ -44,8 +51,8 @@ int Ov002_UpdateMaterialEffect(Ov002Animation *self) {
         } else {
             flags = selection.area == HAND ? 1 : 0;
         }
-        Ov002_StartSpriteEffect(array, self->argument == 0 ? 0x3a : 0x36, flags, &self->position,
-                0);
+        Ov002_StartSpriteEffect(array, MATERIAL_SPRITE_EFFECT(self->argument), flags,
+                &self->position, 0);
         self->materialIds[self->nextMaterial] = entry->active ? entry->cardId : KURIBOH;
         (self->nextMaterial)++;
         if (self->nextMaterial >= 5) {
@@ -57,14 +64,14 @@ int Ov002_UpdateMaterialEffect(Ov002Animation *self) {
         break;
     }
     case 1: {
-        Ov002SpriteEffect *array = data_ov002_022d28fc;
+        Ov002SpriteEffect *array = gOv002_SpriteEffects;
         if (self->timer == 3) {
             Sound_PlayEffect(0x3f, -1, 0, 1);
         } else if ((self->argument == 0 && self->timer == 45) || (self->argument != 0 &&
                 self->timer == 25)) {
             self->unkD34 = 1;
         }
-        if (contains(array, self->argument == 0 ? 0x3a : 0x36)) {
+        if (contains(array, MATERIAL_SPRITE_EFFECT(self->argument))) {
             break;
         }
         self->step = 2;

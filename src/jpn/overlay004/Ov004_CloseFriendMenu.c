@@ -9,7 +9,7 @@ void Ov004_CloseFriendMenu(void) {
         return;
     }
     if (Link_IsHost() != 0) {
-        Wifi_EndMatch(func_02032638());
+        Wifi_EndMatch(Wifi_GetSession());
     }
-    func_02033868(func_02032638());
+    Wifi_ResetMatch(Wifi_GetSession());
 }

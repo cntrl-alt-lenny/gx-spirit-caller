@@ -12,7 +12,7 @@ typedef union {
 
 enum { HAND_MASK_SHIFT = 16, MARK_FADE_TICKS = 32, LINK_TICKS = 16 };
 
-typedef struct {
+typedef struct Ov002BoardMarkers {
     Ov002BoardEntries entries;
     int previewTicks, missedTouch, tick, opponentWait;
     u32 selectable[2];          /* low half for areas, high half for visible hand cards */

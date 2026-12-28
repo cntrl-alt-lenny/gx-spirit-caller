@@ -1,20 +1,23 @@
-extern char *GetSystemWork(void);
+#include "game/system_calls.h"
+
 extern int Duelist_GetDuelCount(int duelist);
 extern int Spirit_GetEffect(int id);
-extern signed char data_020b5b80[];
+extern const CharParam gDuelistParams[];
 
-int Duelist_GetPlaceRevealChance(int i) {
-    signed char *entry;
-    signed char field3;
+/* The place is told when a roll of 0 to 100 is below the result. 0 for a duelist whose base is 0;
+ * for the others each duel against them adds one, up to 100 in all. */
+int Duelist_GetPlaceRevealChance(int duelist) {
+    const CharParam *param;
+    s8 chance;
 
-    (void) GetSystemWork();
-    entry = data_020b5b80 + i * 7;
-    field3 = entry[3];
-    if (field3 == 0) {
+    GetSystemWork();
+    param = &gDuelistParams[duelist];
+    chance = param->placeChance;
+    if (chance == 0) {
         return 0;
     }
-    if (field3 + Duelist_GetDuelCount(i) + Spirit_GetEffect(0xb) >= 100) {
+    if (chance + Duelist_GetDuelCount(duelist) + Spirit_GetEffect(11) >= 100) {
         return 100;
     }
-    return field3 + Duelist_GetDuelCount(i) + Spirit_GetEffect(0xb);
+    return chance + Duelist_GetDuelCount(duelist) + Spirit_GetEffect(11);
 }

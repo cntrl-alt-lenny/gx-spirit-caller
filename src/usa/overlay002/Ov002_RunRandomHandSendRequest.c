@@ -2,14 +2,16 @@
 #include "../game/ov002_battle.h"
 
 extern unsigned int Ov002_Random(unsigned int upperBound);
-extern void Ov002_QueueCommand(unsigned short command, unsigned short, unsigned short,
-        unsigned short);
-extern void Ov002_DiscardHandCard(int, int, int);
+extern void Ov002_QueueCommand(unsigned short command, unsigned short a, unsigned short b,
+        unsigned short c);
+extern void Ov002_DiscardHandCard(int player, int handIndex, int opposing);
 extern void Ov002_SendHandCardToGrave(int player, void *card, int flags);
 extern void Ov002_QueueShowTargetCopy(int player, int area, int copy);
-extern void func_ov002_021e2a4c(void);
-extern void func_ov002_021e2b6c(void);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
 
+/* Takes up to `count` random cards from the hand, one a call, until the hand is empty. replyValues[1]
+ * counts the ones still to go, replyValues[0] keeps the last copy. Returns 1 when done. */
 int Ov002_RunRandomHandSendRequest(int side, int opposingEffect, int count, int discard) {
     int index;
     Ov002CardWord *card;
@@ -19,7 +21,7 @@ int Ov002_RunRandomHandSendRequest(int side, int opposingEffect, int count, int 
         if (count == 0 || DUEL.players[side & 1].handCount == 0) {
             return 1;
         }
-        func_ov002_021e2a4c();
+        Ov002_BeginEventGroup();
         DUEL.requestState++;
         return 0;
     case 1:
@@ -41,7 +43,7 @@ int Ov002_RunRandomHandSendRequest(int side, int opposingEffect, int count, int 
         DUEL.requestState++;
         return 0;
     case 2:
-        func_ov002_021e2b6c();
+        Ov002_EndEventGroup();
         return 1;
     }
     return 1;

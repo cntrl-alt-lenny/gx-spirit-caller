@@ -1,27 +1,29 @@
 #include <nitro/os_irq.h>
+#include "../game/alarm.h"
+#include "game/library_objects.h"
 
-extern void func_020933bc(void *p);
-extern void OS_SetAlarm(void *alarm, unsigned long long delay, void *handler, void *arg);
-extern void WcmKeepAliveAlarm(int x);
+extern void Os_CancelAlarm(Alarm *alarm);
+extern void OS_SetAlarm(Alarm *alarm, unsigned long long delay, void (*handler)(void *),
+    void *arg);
+extern void WcmKeepAliveAlarm(void *unused);
 
-extern void *gWcmWork;
+extern WcmWork *gWcmWork;
 
+/* Changes the phase, unless a fatal error has happened. The keep-alive alarm runs while
+ * connected. */
 void WcmSetPhase(int phase) {
     int irq = OS_DisableIrq();
-    char *base = (char *)gWcmWork;
 
-    if (*(int *)(base + 0x2000 + 0x260) == 9 && phase != 9) {
-        func_020933bc(base + 0x22cc);
+    if (gWcmWork->phase == WCM_PHASE_CONNECTED && phase != WCM_PHASE_CONNECTED) {
+        Os_CancelAlarm((Alarm *)gWcmWork->keepAliveAlarm);
     }
 
-    base = (char *)gWcmWork;
-    if (*(int *)(base + 0x2000 + 0x260) != 0xb) {
-        *(int *)(base + 0x2000 + 0x260) = phase;
+    if (gWcmWork->phase != WCM_PHASE_FATAL) {
+        gWcmWork->phase = phase;
     }
 
-    if (phase == 9) {
-        base = (char *)gWcmWork;
-        OS_SetAlarm(base + 0x22cc, 0x022f5341, (void *)WcmKeepAliveAlarm, 0);
+    if (phase == WCM_PHASE_CONNECTED) {
+        OS_SetAlarm((Alarm *)gWcmWork->keepAliveAlarm, WCM_KEEP_ALIVE_TICKS, WcmKeepAliveAlarm, 0);
     }
 
     OS_RestoreIrq(irq);

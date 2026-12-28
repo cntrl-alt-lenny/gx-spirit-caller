@@ -1,21 +1,23 @@
-/* Ov002_CanActivateDesFrog: guard on Ov002_CanActivateSpecialSummonWithFreeZone(self); if
- * cf09c[player]==0, run Ov002_GetCardListArgument/Ov002_CountListableCards and bail if that
- * fails; finally return Ov002_CountInGrave(player, 0x1919) != 0. */
-#include "ov002_core.h"
+#include "../game/ov002_effect_steps.h"
 
-extern int Ov002_GetCardListArgument(struct Ov002Self *self);
-extern int Ov002_CountListableCards(int player, int card, int filter);
-extern int Ov002_CountInGrave(int side, unsigned int id);
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
+extern int Ov002_CountInGrave(int side, u32 id);
 
-int Ov002_CanActivateDesFrog(struct Ov002Self *self, int arg1) {
-    if (Ov002_CanActivateSpecialSummonWithFreeZone(self, arg1) == 0)
+/* Needs a free zone for the summon and a T.A.D.P.O.L.E. in the Graveyard. With an empty Deck the
+ * card list must also offer something. */
+int Ov002_CanActivateDesFrog(Ov002Effect *effect, Ov002Effect *context) {
+    if (Ov002_CanActivateSpecialSummonWithFreeZone(effect, context) == 0) {
         return 0;
-    if (*(int *)((char *)data_ov002_022cf09c + (self->b0 & 1) * 0x868) == 0) {
-        int result = Ov002_GetCardListArgument(self);
-        if (Ov002_CountListableCards(self->b0, self->f0, result) == 0)
-            return 0;
     }
-    if (Ov002_CountInGrave(self->b0, 0x1919) == 0)
+    if (DUEL.players[effect->player & 1].deckCount == 0) {
+        int filter = Ov002_GetCardListArgument(effect);
+
+        if (Ov002_CountListableCards(effect->player, effect->id, filter) == 0) {
+            return 0;
+        }
+    }
+    if (Ov002_CountInGrave(effect->player, T_A_D_P_O_L_E) == 0) {
         return 0;
+    }
     return 1;
 }

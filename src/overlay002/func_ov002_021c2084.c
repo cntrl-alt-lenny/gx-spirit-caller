@@ -1,71 +1,81 @@
-#include "game/ov002_areas.h"
+#include "game/ov002_decision_cards.h"
+#include "game/ov002_chain.h"
+#include "game/ov002_effects.h"
 
-typedef struct {
-    unsigned short id;
-    unsigned short side:1;
-    unsigned short kind:5;
-    unsigned short rest:10;
-} Card;
-extern char data_ov002_022cf1a4[];
-extern char data_ov002_022cf1ac[];
 extern int Card_IsMonster(int id);
 extern int Card_IsDestinyHero(int id);
 extern int Ov002_CountEffectiveSlotLinksById(int player, int slot, int sourceId);
 extern int Ov002_GetEquippedSlot(int player, int slot);
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int func_ov002_021b59b0(Card *self);
-extern int Ov002_IsTrapMonster(int a0, int a1);
+extern int func_ov002_021b59b0(Ov002Effect *effect);
+extern int Ov002_IsTrapMonster(int player, int slot);
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CountActiveMonstersWithFlag18Of(int player, int want);
-int func_ov002_021c2084(Card *card, int side, int slot, int check)
-{
+extern int Ov002_CountActiveMonstersWithFlag18Of(int player, int cardId);
+
+/* Whether the effect `card` may destroy the card in the slot. `check` also asks for Heart of Clear
+ * Water, which protects the monster it is linked to. */
+int func_ov002_021c2084(Ov002Effect *card, int side, int slot, int check) {
     int id;
-    int valid = 1;
-    int off, pos;
-    int inRange = 0;
-    if (card->kind >= 5 && card->kind <= 10) inRange = 1;
-    if (inRange == 0) {
-        if (Card_IsMonster(card->id) != 0) valid = 0;
+    int fromSpellOrTrap = 1;
+    int row, column;
+    int fromBackRow = 0;
+
+    if (card->slot >= FIRST_BACK_ROW && card->slot <= FIELD_SLOT) {
+        fromBackRow = 1;
     }
-    if (card->id == 0) return 1;
-    off = (side & 1) * 0x868;
-    pos = slot * 0x14;
-    if (*(unsigned short *)(data_ov002_022cf1a4 + off + pos) != 0) {
+    if (fromBackRow == 0) {
+        if (Card_IsMonster(card->id) != 0) {
+            fromSpellOrTrap = 0;
+        }
+    }
+    if (card->id == 0) {
+        return 1;
+    }
+    row = PLAYER_OFFSET(side);
+    column = SLOT_OFFSET(slot);
+    if (*(u16 *)(gOv002_Duel_SlotActive + row + column) != 0) {
         id = Ov002_GetSlotCardId(side, slot);
         switch (id) {
-        case 0x150c:
-            if (!((*(unsigned int *)(data_ov002_022cf1ac + off + pos) >> 6) & 1)) {
-                if (slot >= 5) {
-                    if (Ov002_GetEquippedSlot(side, slot) != 0xffff) return 0;
+        case FUSION_SWORD_MURASAME_BLADE:
+            if (!((*(u32 *)(gOv002_Duel_SlotFlags + row + column) >> 6) & 1)) {
+                if (slot >= FIRST_BACK_ROW) {
+                    if (Ov002_GetEquippedSlot(side, slot) != NO_LINK) {
+                        return 0;
+                    }
                 }
             }
             break;
-        case 0x1645:
-            if (!((*(unsigned int *)(data_ov002_022cf1ac + off + pos) >> 6) & 1)) {
-                if (slot <= 4 && valid != 0) return 0;
+        case EXODIA_NECROSS:
+            if (!((*(u32 *)(gOv002_Duel_SlotFlags + row + column) >> 6) & 1)) {
+                if (slot <= LAST_MONSTER_SLOT && fromSpellOrTrap != 0) {
+                    return 0;
+                }
             }
             break;
         }
-        if (Ov002_SlotHasEffect(side, slot, 0x1a5c) != 0) return 0;
-        if (check != 0 && slot <= 4) {
-            if (Ov002_CountEffectiveSlotLinksById(side, slot, 0x150a) != 0) {
-                int flags = func_ov002_021b59b0(card);
-                if (Ov002_IsTrapMonster(side, slot) == 0 || flags == 0 || (flags & 2)) return 0;
+        if (Ov002_SlotHasEffect(side, slot, VEHICROID_CONNECTION_ZONE) != 0) {
+            return 0;
+        }
+        if (check != 0 && slot <= LAST_MONSTER_SLOT) {
+            if (Ov002_CountEffectiveSlotLinksById(side, slot, HEART_OF_CLEAR_WATER) != 0) {
+                int threat = func_ov002_021b59b0(card);
+
+                if (Ov002_IsTrapMonster(side, slot) == 0 || threat == 0 || (threat & 2)) {
+                    return 0;
+                }
             }
         }
         if (Card_IsDestinyHero(id) != 0) {
-            if (Ov002_CountActiveMonstersWithFlag18Of(side, 0x1a05) != 0) return 0;
+            if (Ov002_CountActiveMonstersWithFlag18Of(side, DESTINY_HERO_DREADMASTER) != 0) {
+                return 0;
+            }
         }
     } else {
-        if (slot >= 5) {
-            if (Ov002_SlotHasEffect(0, PLAYER_EFFECTS, 0x153c) != 0) return 0;
+        if (slot >= FIRST_BACK_ROW) {
+            if (Ov002_SlotHasEffect(0, PLAYER_EFFECTS, 0x153c) != 0) {
+                return 0;
+            }
         }
     }
     return 1;
 }
-
-
-
-
-
-

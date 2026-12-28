@@ -1,32 +1,25 @@
-#include "game/ov002_areas.h"
-#include "game/ov002_duel.h"
+#include "game/ov002_effect_steps.h"
 
-struct SelfDE04;
-struct SelfDE04 {
-    u16 f0;
-    u16 side : 1;
-    u16 rest : 15;
-};
-struct State { char pad[0x5b8]; int phase; };
-extern struct State data_ov002_022ce288;
-
-extern int Ov002_CountListableCards(int player, int card, int filter);
 extern void Ov002_RequestCardListChoice(int player, int effectId, int value);
-extern void Ov002_AddListTarget(struct SelfDE04 *self, int arg1, int arg2, int arg3);
 
-int Ov002_ChooseGraveTargetByOtherPlayer(struct SelfDE04 *self) {
-    unsigned side = self->side;
-    switch (data_ov002_022ce288.phase) {
+/* The other player picks a card listed from the Graveyard of the effect's player. Returns 0 while the
+ * choice runs, 1 when done, -1 if there is no card to list. */
+int Ov002_ChooseGraveTargetByOtherPlayer(Ov002Effect *effect) {
+    unsigned player = effect->player;
+
+    switch (EFFECTS.choiceState) {
     case 0:
-        if (Ov002_CountListableCards(side, self->f0, side) == 0) return -1;
-        data_ov002_022ce288.phase++;
+        if (Ov002_CountListableCards(player, effect->id, player) == 0) {
+            return -1;
+        }
+        EFFECTS.choiceState++;
         return 0;
     case 1:
-        Ov002_RequestCardListChoice(1 - side, self->f0, side);
-        data_ov002_022ce288.phase++;
+        Ov002_RequestCardListChoice(1 - player, effect->id, player);
+        EFFECTS.choiceState++;
         return 0;
     case 2:
-        Ov002_AddListTarget(self, side, GRAVE, data_ov002_022cf16c.replyValues[1]);
+        Ov002_AddListTarget(effect, player, GRAVE, DUEL.replyValues[1]);
     }
     return 1;
 }

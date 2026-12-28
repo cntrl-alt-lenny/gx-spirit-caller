@@ -3,7 +3,7 @@
 int Ov004_SaveWifiData(WifiTask *task, int parts) {
     Ov004_OpenDialog(&gOv004_Dialog, GameText_Get(TEXT_SAVING), DIALOG_AT_ONCE);
     if (parts & SAVE_USER_INFO) {
-        func_02032e70(func_02032638(), &data_02105a90);
+        Wifi_GetUserRecord(Wifi_GetSession(), &gSave_DwcUserData);
         Save_Write();
         if (Save_HasError() != 0) {
             return -1;

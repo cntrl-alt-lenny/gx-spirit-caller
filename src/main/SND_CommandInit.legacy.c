@@ -30,44 +30,44 @@ extern void InitPXI(void);
 extern void SND_PushCommand(list_node_3_t *command);
 extern int SND_AllocCommand(int a);
 extern void SNDi_InitSharedWork(Table *t);
-extern Node data_021a6a20[];
-extern Node *data_021a674c;
-extern int data_021a6750, data_021a6754, data_021a6758, data_021a6760, data_021a6764, data_021a6768,
-    data_021a676c;
-extern void *data_021a675c;
+extern Node gSndCommandPool[];
+extern Node *gSndFreeCommands;
+extern int gSndFinishedCommandTag, gSndPendingCommandHead, gSndCommandListTail, gSNDi_ReplyReadIndex, gSndSentListWriteIndex, gSndWaitingCommandListCount,
+    gSndCurrentCommandTag;
+extern void *gSndFreeCommandTail;
 extern unsigned char data_021a7a20[];
-extern unsigned char data_021a8208[];
-extern Table data_021a67a0;
-extern Table *data_021a8280;
+extern unsigned char gSndCommandPool_Last[];
+extern Table gSndSharedWorkBuffer;
+extern Table *gSndSharedWork;
 
 void SND_CommandInit(void) {
     int i;
     Node *p;
 
     InitPXI();
-    data_021a674c = data_021a6a20;
-    p = data_021a6a20;
+    gSndFreeCommands = gSndCommandPool;
+    p = gSndCommandPool;
     for (i = 0; i < 255; i++) {
-        p->next = &data_021a6a20[i + 1];
+        p->next = &gSndCommandPool[i + 1];
         p++;
     }
     *(int *)(data_021a7a20 + 0x7e8) = 0;
-    data_021a675c = data_021a8208;
-    data_021a6754 = 0;
-    data_021a6758 = 0;
-    data_021a6768 = 0;
-    data_021a6760 = 0;
-    data_021a6764 = 0;
-    data_021a676c = 1;
-    data_021a6750 = 0;
-    data_021a8280 = &data_021a67a0;
-    SNDi_InitSharedWork(&data_021a67a0);
+    gSndFreeCommandTail = gSndCommandPool_Last;
+    gSndPendingCommandHead = 0;
+    gSndCommandListTail = 0;
+    gSndWaitingCommandListCount = 0;
+    gSNDi_ReplyReadIndex = 0;
+    gSndSentListWriteIndex = 0;
+    gSndCurrentCommandTag = 1;
+    gSndFinishedCommandTag = 0;
+    gSndSharedWork = &gSndSharedWorkBuffer;
+    SNDi_InitSharedWork(&gSndSharedWorkBuffer);
     p = (Node *)SND_AllocCommand(1);
     if (p == 0) {
         return;
     }
     p->type = 0x1d;
-    p->arg = data_021a8280;
+    p->arg = gSndSharedWork;
     SND_PushCommand((list_node_3_t *)p);
     SND_FlushCommand(1);
 }

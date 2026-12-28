@@ -1,9 +1,9 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_CountFreeMonsterZonesFor(Ov002Effect *, int);
-extern int Ov002_CanSpecialSummon(int);
+extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
+extern int Ov002_CanSpecialSummon(int a);
 
-int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, int unusedContext) {
+int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext) {
     int player = effect->player ^ effect->swapPlayer;
 
     if (Ov002_CountFreeMonsterZonesFor(effect, player) == 0) {

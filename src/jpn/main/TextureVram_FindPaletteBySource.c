@@ -1,25 +1,18 @@
-/* TextureVram_FindPaletteBySource: walk the list whose head is at data_0218dae8+0x910,
- * returning the node whose key (@8) equals the arg's first word. */
-typedef struct Node {
-    struct Node *next;
-    int pad;
-    int key;
-} Node;
+#include "../game/object3d.h"
 
-extern char data_0218dae8;
+/* The block that holds the colours of this palette, or 0. */
+VramBlock *TextureVram_FindPaletteBySource(ModelPalette *palette) {
+    VramBlock *block = gTextureVram.palettes;
 
-Node *TextureVram_FindPaletteBySource(int *arg) {
-    Node *n = *(Node **)(&data_0218dae8 + 0x910);
-
-    if (n != 0) {
-        int k = arg[0];
+    if (block != 0) {
+        const void *source = palette->colours;
 
         do {
-            if (n->key == k) {
-                return n;
+            if (block->source == source) {
+                return block;
             }
-            n = n->next;
-        } while (n != 0);
+            block = block->next;
+        } while (block != 0);
     }
     return 0;
 }

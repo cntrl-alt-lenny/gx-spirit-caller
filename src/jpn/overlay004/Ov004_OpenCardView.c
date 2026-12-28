@@ -36,30 +36,32 @@ void Ov004_OpenCardView(void) {
     void **file;
     void **model;
 
-    func_0208ce70();
-    func_0208ce5c();
-    func_0208ce38();
-    func_0208ce14();
-    func_0208ce00();
-    func_0208cdec();
+    Vram_ResetBgBanks();
+    Vram_ResetObjBanks();
+    Vram_ResetBgExtPaletteBanks();
+    Vram_ResetObjExtPaletteBanks();
+    Vram_ResetTextureBanks();
+    Vram_ResetTexturePaletteBanks();
     GX_SetBankForBG(VRAM_E);
     GX_SetBankForBGExtPltt(VRAM_G);
     GX_SetBankForTex(VRAM_A | VRAM_B);
     GX_SetBankForTexPltt(VRAM_F);
     GX_SetGraphicsMode(1, 0, 1);
+    /* The 3D engine: toon shading, anti-aliasing and blending on, the alpha test off. Bits 12 and
+     * 13 are flags that a 1 would clear. */
     REG_DISP3DCNT &= 0xffffcffd;
     REG_DISP3DCNT = (REG_DISP3DCNT & ~0x3000) | 0x10;
     REG_DISP3DCNT &= 0xcffb;
     REG_DISP3DCNT = (REG_DISP3DCNT & ~0x3000) | 8;
     REG_SWAP_BUFFERS = SWAP_W_BUFFER;
-    REG_VIEWPORT = 0xbfff0000;
+    REG_VIEWPORT = 0xbfff0000;          /* the whole screen */
     G3X_SetClearColor(0, 0, 0x7fff, 63, 0);
-    NNS_FndInitAllocatorForExpHeap(&gOv004_Scene.allocator, data_02104e3c.heap, 4);
+    NNS_FndInitAllocatorForExpHeap(&gOv004_Scene.allocator, gMemoryState.heap, 4);
     NNS_GfdInitFrmTexVramManager(2, 1);
     NNS_GfdInitFrmPlttVramManager(0x4000, 1);
     OS_InitTick();
     NNS_G3dGlbInit();
-    G3i_OrthoW_(0, FX(192), 0, FX(256), -FX(1024), FX(1024), FX(1024), 0, data_021a17e0);
+    G3i_OrthoW_(0, FX(192), 0, FX(256), -FX(1024), FX(1024), FX(1024), 0, gG3dGlobal_ProjectionMatrix);
     gG3dGlobal.flags &= ~GLB_PROJECTION_FLAGS;
     NNS_G3dGlbMaterialColorDiffAmb(0x7fff, 0x7fff, 1);
     NNS_G3dGlbMaterialColorSpecEmi(0x4210, 0, 0);
@@ -83,8 +85,8 @@ void Ov004_OpenCardView(void) {
         *model = GetFirstModel(set);
     }
     NNS_G3dRenderObjInit(gOv004_Scene.cardObject, *model);
-    func_020852b4(*model, MODEL_CULL);
-    func_020852f4(*model, MODEL_LIGHTS);
+    G3d_SetAllCullModes(*model, MODEL_CULL);
+    G3d_SetAllLightMasks(*model, MODEL_LIGHTS);
     REG_DISPCNT = (REG_DISPCNT & ~PLANES_MASK) | PLANES(PLANE_BG0 | PLANE_BG1);
     Script_InitSingleSharedSlot();
     REG_SWAP_BUFFERS = SWAP_W_BUFFER;

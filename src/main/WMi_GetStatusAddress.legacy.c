@@ -1,8 +1,8 @@
 #include <nitro/wm.h>
 
-extern int *data_021a8d2c;
+extern int *gWmSystemWork;
 
 int WMi_GetStatusAddress(void) {
     int r = WMi_CheckInitialized();
-    return r != 0 ? 0 : data_021a8d2c[1];
+    return r != 0 ? 0 : gWmSystemWork[1];
 }

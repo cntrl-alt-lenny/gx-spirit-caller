@@ -1,4 +1,4 @@
-extern int PM_SendUtilityCommandAsync(int cmd, int callback, int b);
+extern int PM_SendUtilityCommandAsync(unsigned int cmd, int callback, int b);
 
 int PM_SetBackLightAsync(int screen, int state, int callback, int arg) {
     int id = 0;

@@ -28,11 +28,12 @@ struct Func0220673cSelf {
     struct Func0220673cF2 f2;
 };
 
-extern int Ov002_CountSpellCountersOf(unsigned int bit);
+extern int Ov002_CountSpellCountersOf(int bit);
 extern int Ov002_GetSpellCounterCost(struct Func0220673cSelf *self);
-extern int Ov002_CanActivateSpecialSummonFromList(struct Func0220673cSelf *effect, int arg);
+struct Ov002Effect;
+extern int Ov002_CanActivateSpecialSummonFromList(struct Func0220673cSelf *effect, struct Ov002Effect *arg);
 
-int Ov002_CanActivateMiracleRestoring(struct Func0220673cSelf *self, int arg1) {
+int Ov002_CanActivateMiracleRestoring(struct Func0220673cSelf *self, struct Ov002Effect *arg1) {
     int n = Ov002_CountSpellCountersOf(self->f2.bit0);
     if (n < Ov002_GetSpellCounterCost(self)) return 0;
     return Ov002_CanActivateSpecialSummonFromList(self, arg1);

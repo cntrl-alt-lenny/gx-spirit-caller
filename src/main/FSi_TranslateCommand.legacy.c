@@ -56,7 +56,7 @@ int FSi_TranslateCommand(void *file, int index) {
         result = 7;
     }
     if (result == 7) {
-        result = data_020c35cc[index](obj);
+        result = gFsCommandHandlers[index](obj);
     }
     if (result == 6) {
         if (is_async(obj) != 0U) {

@@ -1,20 +1,17 @@
 #include <nitro/os_sync.h>
+#include "game/dwc_http.h"
 
-extern char *data_0219d9f0;
-extern void *data_0219d9fc;
-extern void func_02041ea0(void *self);
-extern void func_020403d4(void);
-
+/* Stops the request and the login, waits for the thread and sets the error code to -7. */
 void DwcNetCheck_StopWorker(void) {
-    if (data_0219d9f0 == 0) {
+    if (gDwcNetCheckWork == 0) {
         return;
     }
-    if (data_0219d9fc != 0) {
-        func_02041ea0(data_0219d9fc);
+    if (gDwcNetCheckHttp != 0) {
+        DwcHttp_StopRequestThread(gDwcNetCheckHttp);
     }
-    func_020403d4();
-    if (*(int *)(data_0219d9f0 + 0x1188) != 0) {
-        OS_JoinThread(data_0219d9f0 + 0x111c);
+    DwcAuth_StopWorker();
+    if (gDwcNetCheckWork->thread.id != 0) {
+        OS_JoinThread(&gDwcNetCheckWork->thread);
     }
-    *(int *)(data_0219d9f0 + 0x1004) = -7;
+    gDwcNetCheckWork->errorCode = -7;
 }

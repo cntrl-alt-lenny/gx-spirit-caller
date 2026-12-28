@@ -1,12 +1,22 @@
-#include "ov002_core.h"
+#include "game/ov002_effect_steps.h"
+#include "game/ov002_battle.h"
 
-extern int func_ov002_021c1ef0(struct Ov002Self *card, int side, int slot);
-
-int Ov002_FitsSlotCoveringFire(struct Ov002Self *self, int who, int idx) {
-    if (idx >= 5) return 0;
-    if (self->b0 != who) return 0;
-    if (*(unsigned short *)(data_ov002_022cf1a4 + (who & 1) * 0x868 + idx * 0x14) == 0) return 0;
-    if (func_ov002_021c1ef0(self, who, idx) == 0) return 0;
-    if (*(int *)(gOv002_Battle + 4) == who && *(int *)(gOv002_Battle + 0x20) == idx) return 0;
+/* An own face-up monster other than the one that is attacked. */
+int Ov002_FitsSlotCoveringFire(Ov002Effect *effect, int player, int slot) {
+    if (slot >= MONSTER_SLOTS) {
+        return 0;
+    }
+    if (effect->player != player) {
+        return 0;
+    }
+    if (ACTIVE(PLAYER_OFFSET(player), slot) == 0) {
+        return 0;
+    }
+    if (Ov002_CanTargetSlot(effect, player, slot) == 0) {
+        return 0;
+    }
+    if (BATTLE.other == player && BATTLE.otherSlot == slot) {
+        return 0;
+    }
     return 1;
 }

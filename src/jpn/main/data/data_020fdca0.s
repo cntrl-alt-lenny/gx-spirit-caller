@@ -11,8 +11,8 @@
         .extern data_020fdde8
         .extern data_020fa800
 
-        .global data_020fdca0
-data_020fdca0:
+        .global gPackPageListScript
+gPackPageListScript:
         .byte 0x00, 0x00, 0x00, 0xf1
         .word data_020fddb8
         .byte 0x04, 0x00, 0x00, 0x00

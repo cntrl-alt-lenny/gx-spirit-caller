@@ -9,9 +9,10 @@ struct S02235d40 {
 };
 
 extern int Ov002_CountSpellsAndTraps(int bit);
-extern int Ov002_ResolveReviveSelf(struct S02235d40 *effect, int arg);
+struct Ov002Effect;
+extern int Ov002_ResolveReviveSelf(struct S02235d40 *effect, struct Ov002Effect *arg);
 
-int Ov002_ResolveTreebornFrog(struct S02235d40 *self, int arg) {
+int Ov002_ResolveTreebornFrog(struct S02235d40 *self, struct Ov002Effect *arg) {
     if (Ov002_CountSpellsAndTraps(self->bit0) != 0) return 0;
     return Ov002_ResolveReviveSelf(self, arg);
 }

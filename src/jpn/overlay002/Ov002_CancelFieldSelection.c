@@ -2,7 +2,7 @@
 
 extern int Ov002_CanCancelFieldSelection(int allowForKindsTwoAndThree);
 extern void Ov002_ClearSelectionAction(void);
-extern void Ov002_SetActionMenuActive(Ov002ActionMenu *menu, int active);
+extern void Ov002_SetActionMenuActive(Ov002ActionMenu *menu, unsigned short active);
 
 void Ov002_CancelFieldSelection(Ov002ActionMenu *obj) {
     int delay;
@@ -12,11 +12,11 @@ void Ov002_CancelFieldSelection(Ov002ActionMenu *obj) {
     }
     Ov002_ClearSelectionAction();
     Ov002_SetActionMenuActive(obj, 0);
-    delay = data_ov002_022d0e4c.inputDelay;
+    delay = gOv002_DuelScene.inputDelay;
     if (delay < 8) {
         delay = 8;
     }
-    data_ov002_022d0e4c.inputDelay = delay;
+    gOv002_DuelScene.inputDelay = delay;
     obj->hover = 4;
     obj->pressed = 1;
 }

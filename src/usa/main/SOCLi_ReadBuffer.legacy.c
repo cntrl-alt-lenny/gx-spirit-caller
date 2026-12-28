@@ -1,20 +1,20 @@
-extern int SOCLi_ExecReadCommand(char *socket, int a, int b, unsigned short *port,
-        unsigned int *addr);
-extern int SOCLi_CopyCPSBuffer(void *socket, int buffer, int size, unsigned short *port,
-        unsigned int *address);
+#include <game/sockets.h>
 
-int SOCLi_ReadBuffer(char *s, int a, int b, unsigned short *port, unsigned int *addr, int flags) {
-    int r;
+/* SOCKET_STREAM_DIRECT always reads through the receive thread. Others read from the buffer; when
+ * it is empty, bit 0 of wait makes the receive thread wait for data, else SOCL_ERROR_WOULD_BLOCK. */
+int SOCLi_ReadBuffer(Socket *socket, int buffer, int size, u16 *remotePort,
+                     unsigned int *remoteAddress, int wait) {
+    int result;
 
-    if (*(signed char *)(s + 0x73) == 4) {
-        return SOCLi_ExecReadCommand(s, a, b, port, addr);
+    if (socket->type == SOCKET_STREAM_DIRECT) {
+        return SOCLi_ExecReadCommand(socket, buffer, size, remotePort, remoteAddress);
     }
-    r = SOCLi_CopyCPSBuffer(s, a, b, port, addr);
-    if (r != -6) {
-        return r;
+    result = SOCLi_CopyCPSBuffer(socket, buffer, size, remotePort, remoteAddress);
+    if (result != SOCL_ERROR_WOULD_BLOCK) {
+        return result;
     }
-    if (!(flags & 1)) {
-        return r;
+    if (!(wait & 1)) {
+        return result;
     }
-    return SOCLi_ExecReadCommand(s, a, b, port, addr);
+    return SOCLi_ExecReadCommand(socket, buffer, size, remotePort, remoteAddress);
 }

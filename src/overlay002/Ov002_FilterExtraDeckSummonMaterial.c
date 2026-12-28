@@ -1,26 +1,24 @@
 #include "game/ov002_battle.h"
 #include "game/ov002_summon.h"
 
-/* The chain workspace holds the outstanding IDs and a ring of selected copies. */
+/* The part of the chain workspace that lists the materials. The ID of a picked one becomes 0, the count
+ * stays. */
 typedef struct {
-    char pad0[0x494];
-    int start;
-    u16 copies[128];
-    char pad598[0x10c];
-    int required;
-    int unk6a8;
-    u32 chosen;
-    int unk6b0;
-    int ids[3];
+    char pad0[0x6a4];
+    int requiredCount;
+    char pad6a8[0xc];
+    int wantedIds[3];
 } MaterialSelection;
-extern MaterialSelection data_ov002_022ce288;
-#define MATERIALS data_ov002_022ce288
+extern MaterialSelection gOv002_Chain;
+#define MATERIALS gOv002_Chain
 
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_IsSlotProhibited(int, int);
-extern int Ov002_CountFreeMonsterZones(int);
-extern int Ov002_IsZoneUsable(int side, int slot);
+extern int Ov002_IsSlotProhibited(int a, int b);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_IsZoneUsable(int player, int slot);
 
+/* Selection filter: a card on the summoning player's field that is a wanted material. While
+ * SUMMON.count is 0 and no monster zone is free, its own zone must be usable. */
 int Ov002_FilterExtraDeckSummonMaterial(int player, int area, int index) {
     int cardId;
     int i;
@@ -45,8 +43,8 @@ int Ov002_FilterExtraDeckSummonMaterial(int player, int area, int index) {
             }
         }
     }
-    for (i = 0; i < MATERIALS.required; i++) {
-        if (cardId == MATERIALS.ids[i]) {
+    for (i = 0; i < MATERIALS.requiredCount; i++) {
+        if (cardId == MATERIALS.wantedIds[i]) {
             return PICK_TARGET_MASK;
         }
     }

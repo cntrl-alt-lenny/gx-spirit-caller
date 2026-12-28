@@ -16,7 +16,7 @@ struct F02209ea0_Self {
     unsigned short fc;
 };
 
-extern int func_ov002_021b9e00(unsigned int bit, unsigned int fld);
+extern int func_ov002_021b9e00(int bit, int fld);
 
 int Ov002_CanActivateWithSpellCounters(struct F02209ea0_Self *self) {
     int n = func_ov002_021b9e00(self->f2.bit0, self->f2.fld5);

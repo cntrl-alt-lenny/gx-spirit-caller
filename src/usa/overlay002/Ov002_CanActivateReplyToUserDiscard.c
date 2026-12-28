@@ -1,27 +1,28 @@
-/* Ov002_CanActivateReplyToUserDiscard: guard chain — self's field9 (bits6-14 of +4) must
- * pass Ov002_GoesToGrave; arg1 non-null; arg1->b0 != self->b0; then
- * either Card_IsMonster(arg1->f0) holds or arg1's field2 (bits12-13 of +2)
- * is 0; finally forward arg1 to Ov002_GetDiscardSides and test bit0 of its
- * result as a signed >0 compare. */
-#include "ov002_core.h"
+#include "../game/ov002_effect_steps.h"
 
-extern int Ov002_GoesToGrave(int arg0);
+extern int Ov002_GoesToGrave(int copy);
 extern int Card_IsMonster(int id);
-extern int Ov002_GetDiscardSides(void *arg1);
+extern int Ov002_GetDiscardSides(Ov002Effect *effect);
 
-int Ov002_CanActivateReplyToUserDiscard(struct Ov002Self *self, struct Ov002Self *arg1) {
-    int field9 = (unsigned)(*(unsigned short *)((char *)self + 4) << 17) >> 23;
+/* A bit of Ov002_GetDiscardSides, seen from the player of that effect. */
+enum { DISCARDS_OWN_HAND = 1 };
 
-    if (Ov002_GoesToGrave(field9) == 0)
+/* Replies to an opposing link that makes its own player discard, while this card would go to
+ * the Graveyard. A link that is not a monster's must be of category 0. */
+int Ov002_CanActivateReplyToUserDiscard(Ov002Effect *effect, Ov002Effect *previous) {
+    if (Ov002_GoesToGrave(effect->copy) == 0) {
         return 0;
-    if (arg1 == 0)
-        return 0;
-    if (arg1->b0 == self->b0)
-        return 0;
-    if (Card_IsMonster(*(unsigned short *)arg1) == 0) {
-        int field2 = (unsigned)(*(unsigned short *)((char *)arg1 + 2) << 18) >> 30;
-        if (field2 != 0)
-            return 0;
     }
-    return (Ov002_GetDiscardSides(arg1) & 1) > 0;
+    if (previous == 0) {
+        return 0;
+    }
+    if (previous->player == effect->player) {
+        return 0;
+    }
+    if (Card_IsMonster(previous->id) == 0) {
+        if (previous->category != 0) {
+            return 0;
+        }
+    }
+    return (Ov002_GetDiscardSides(previous) & DISCARDS_OWN_HAND) > 0;
 }

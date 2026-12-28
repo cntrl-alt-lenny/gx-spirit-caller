@@ -1,49 +1,66 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_effect_steps.h"
 
-struct Self { u16 id; u16 side:1; u16 pad:15; u16 x4; struct { u16 low:8; u16 high:8; } x6; char p[12]; u32 a:9; u32 b:1; u32 c:1; u32 d:1; u32 rest:20; };
-struct State { char pad[0x5b8]; int state; };
-extern struct State data_ov002_022ce1a8;
-extern int data_ov002_022cd664[];
+/* The event value of a card that left a hand, see Ov002_QueueHandCardDeparture. */
+typedef struct {
+    u32 copy : 9;
+    u32 handPlayer : 1;
+    u32 : 1;
+    u32 sourcePlayer : 1;           /* whose effect moved the card */
+    u32 : 20;
+} HandDeparture;
 
 extern int Ov002_AskYesNo(int text);
-extern void Ov002_AddTarget(struct Self *effect, int player, int slot);
-extern int Ov002_FitsUnchosenSlot(void *arg0, int arg1, int arg2);
-extern int Ov002_CountFittingSlots(void *effect);
-extern void Ov002_StartSlotSelection(int player, int selectionCard, int filter);
+extern int Ov002_FitsUnchosenSlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_IsTargetPicked(void);
-int Ov002_ChooseUpToTwoWithSeparatePrompts(struct Self *self) {
-    switch (data_ov002_022ce1a8.state) {
+
+/* Offers up to two targets, each with its own question, if an opposing effect took the card
+ * from this player's hand. The computer always accepts. Without that, nothing is chosen. */
+int Ov002_ChooseUpToTwoWithSeparatePrompts(Ov002Effect *effect) {
+    HandDeparture *departure = (HandDeparture *)&effect->value;
+
+    switch (EFFECTS.choiceState) {
     case 0:
-        if (self->side != self->d && self->side == self->b && Ov002_CountFittingSlots(self)) {
-            if (data_ov002_022cd664[self->side] == 1) data_ov002_022cf08c.dialogResult = 1;
-            else Ov002_AskYesNo(0x13a);
-            data_ov002_022ce1a8.state++;
+        if (effect->player != departure->sourcePlayer && effect->player == departure->handPlayer &&
+                Ov002_CountFittingSlots(effect)) {
+            if (PLAYER_TYPE[effect->player] == COMPUTER_PLAYER) {
+                DUEL.dialogResult = 1;
+            } else {
+                Ov002_AskYesNo(0x13a);
+            }
+            EFFECTS.choiceState++;
             return 0;
         }
         return 1;
     case 1:
     case 4:
-        if (!data_ov002_022cf08c.dialogResult) return 1;
-        Ov002_StartSlotSelection(self->side, self->id, (int)Ov002_FitsUnchosenSlot);
-        data_ov002_022ce1a8.state++;
+        if (!DUEL.dialogResult) {
+            return 1;
+        }
+        Ov002_StartSlotSelection(effect->player, effect->id, (int)Ov002_FitsUnchosenSlot);
+        EFFECTS.choiceState++;
         return 0;
     case 2:
     case 5:
         if (Ov002_IsTargetPicked()) {
-            Ov002_AddTarget(self, data_ov002_022cf08c.selectedPlayer, data_ov002_022cf08c.selectedArea + data_ov002_022cf08c.selectedIndex);
-            if (Ov002_CountFittingSlots(self) >= 2 && self->x6.high < 2) {
-                data_ov002_022ce1a8.state++;
+            Ov002_AddTarget(effect, DUEL.selectedPlayer, DUEL.selectedArea + DUEL.selectedIndex);
+            /* The count includes the slots already chosen. unk7 counts the stored targets. */
+            if (Ov002_CountFittingSlots(effect) >= 2 && effect->unk7 < 2) {
+                EFFECTS.choiceState++;
                 return 0;
             }
             return 1;
         }
-        data_ov002_022ce1a8.state -= 2;
+        EFFECTS.choiceState -= 2;
         return 0;
     case 3:
-        if (data_ov002_022cd664[self->side] == 1) data_ov002_022cf08c.dialogResult = 1;
-        else Ov002_AskYesNo(0x13b);
-        data_ov002_022ce1a8.state++;
+        if (PLAYER_TYPE[effect->player] == COMPUTER_PLAYER) {
+            DUEL.dialogResult = 1;
+        } else {
+            Ov002_AskYesNo(0x13b);
+        }
+        EFFECTS.choiceState++;
         return 0;
-    default: return 0;
+    default:
+        return 0;
     }
 }

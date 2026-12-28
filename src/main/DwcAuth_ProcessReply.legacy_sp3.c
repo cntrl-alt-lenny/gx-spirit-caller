@@ -1,60 +1,62 @@
-typedef struct {
-    unsigned long long a;
-    unsigned long long b;
-} Ids;
-typedef void *(*Alloc)(void *, unsigned int);
-typedef void (*Free)(void *, void *, int);
-extern char *data_0219d9d4;
-extern char data_020fe630[];
-extern char data_020fe640[];
-extern Ids data_0219d9d8;
-extern int DwcHttp_ParseResponse(void *self, int flag);
-extern int DwcAuth_ParseReply(void);
-extern int func_02044e58(Ids *ids, void *arg);
-extern int DWCi_AUTH_MakeWiFiID(void *arg);
-extern int func_02044cb8(Ids *rec);
+#include <nitro/types.h>
+#include "game/dwc_http.h"
 
+extern char gDwcAuthWorkAllocName[];        /* the names given to alloc */
+extern char gDwcAuthWorkFreeName[];        /* and free */
+extern int DwcAuth_ParseReply(void);
+extern int DwcAuth_SaveWiFiId(DwcWifiInfo *info, void *work);
+extern int DWCi_AUTH_MakeWiFiID(void *work);
+extern int DwcAuth_MakeRandomWiFiInfo(DwcWifiInfo *info);
+
+#define ALIGN32(p) ((void *)(((unsigned int)(p) + 0x1f) & ~0x1f))
+
+/* Acts on a finished request. Codes 20002 and 20108 write the Wi-Fi record saved in the console;
+ * 20104 only makes new values in gDwcAuthWifiInfo.
+ * Returns DWC_AUTH_DONE or the status that DwcAuth_RunWorker is to judge. */
 int DwcAuth_ProcessReply(void) {
-    Alloc alloc = *(Alloc *)(data_0219d9d4 + 0x120c);
-    Free free = *(Free *)(data_0219d9d4 + 0x1210);
-    void *p;
-    int status;
-    if (DwcHttp_ParseResponse(*(void **)(data_0219d9d4 + 0x1314), 0) != 1) {
-        *(int *)(data_0219d9d4 + 0x1008) = 0x4e84;
+    DwcHttpAllocFunc alloc = gDwcAuthWork->config.alloc;
+    DwcHttpFreeFunc release = gDwcAuthWork->config.free;
+    void *work;
+    int code;
+
+    if (DwcHttp_ParseResponse(gDwcAuthWork->http, 0) != 1) {
+        gDwcAuthWork->result.code = DWC_AUTH_CODE_ERROR;
         return 14;
     }
-    if (DwcAuth_ParseReply() != 0) return 14;
-    status = *(int *)(data_0219d9d4 + 0x1008);
-    if (status < 0x4e84) {
-        if (status == 0x4e22) {
-            p = alloc(data_020fe630, 0x71f);
-            if (p == 0) {
-                *(int *)(data_0219d9d4 + 0x1008) = 0x4e84;
-                return 2;
+    if (DwcAuth_ParseReply() != 0) {
+        return 14;
+    }
+    code = gDwcAuthWork->result.code;
+    if (code < DWC_AUTH_CODE_ERROR) {
+        if (code == 20002) {
+            work = alloc(gDwcAuthWorkAllocName, 0x71f);
+            if (work == 0) {
+                gDwcAuthWork->result.code = DWC_AUTH_CODE_ERROR;
+                return DWC_AUTH_ERROR_MEMORY;
             }
-            if (func_02044e58(&data_0219d9d8, (void *)(((unsigned int)p + 0x1f) & ~0x1f)) != 1) {
-                free(data_020fe640, p, 0);
-                *(int *)(data_0219d9d4 + 0x1008) = 0x4e84;
+            if (DwcAuth_SaveWiFiId(&gDwcAuthWifiInfo, ALIGN32(work)) != 1) {
+                release(gDwcAuthWorkFreeName, work, 0);
+                gDwcAuthWork->result.code = DWC_AUTH_CODE_ERROR;
                 return 15;
             }
-            free(data_020fe640, p, 0);
+            release(gDwcAuthWorkFreeName, work, 0);
         }
-        return 21;
+        return DWC_AUTH_DONE;
     }
-    switch (status) {
-    case 0x4e88:
-        func_02044cb8(&data_0219d9d8);
-        *(int *)(data_0219d9d4 + 0x1008) = 0x4e88;
+    switch (code) {
+    case 20104:
+        DwcAuth_MakeRandomWiFiInfo(&gDwcAuthWifiInfo);
+        gDwcAuthWork->result.code = 20104;
         return 16;
-    case 0x4e8c:
-        p = alloc(data_020fe630, 0x700);
-        if (p == 0) {
-            *(int *)(data_0219d9d4 + 0x1008) = 0x4e8c;
+    case 20108:
+        work = alloc(gDwcAuthWorkAllocName, 0x700);
+        if (work == 0) {
+            gDwcAuthWork->result.code = 20108;
             return 17;
         }
-        DWCi_AUTH_MakeWiFiID((void *)(((unsigned int)p + 0x1f) & ~0x1f));
-        free(data_020fe640, p, 0);
-        *(int *)(data_0219d9d4 + 0x1008) = 0x4e8c;
+        DWCi_AUTH_MakeWiFiID(ALIGN32(work));
+        release(gDwcAuthWorkFreeName, work, 0);
+        gDwcAuthWork->result.code = 20108;
         return 17;
     }
     return 18;

@@ -108,6 +108,7 @@ typedef struct {
     int unk478;                     /* 0x478 */
 } MatchRecord;
 
-extern MatchRecord *DwcMatch_GetWork(void);
+extern void *DwcMatch_GetWork(void);
+#define DwcMatch_GetWork() ((MatchRecord *)DwcMatch_GetWork())      /* seen as this record */
 
 #endif /* GAME_MATCH_RECORD_H_ */

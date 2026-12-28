@@ -1,7 +1,7 @@
 #include "game/ov002_ai.h"
 
-extern int Ov002_CanTributeForSummon(int, int player, int);
-extern int Ov002_AiWantsOpponentForTribute(Ov002Effect *effect, int);
+extern int Ov002_CanTributeForSummon(int player, int slotPlayer, int slot);
+extern int Ov002_AiWantsOpponentForTribute(Ov002Effect *effect, Ov002Effect *previous);
 
 int Ov002_AiUsesSoulExchange(Ov002Effect *effect, Ov002Effect *previous) {
     int i;

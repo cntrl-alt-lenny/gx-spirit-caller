@@ -1,6 +1,7 @@
 /* Ov002_IsUnselectedStatTribute: guard via Ov002_FitsSlotTributeByStats(a,b,c), then test bit c
  * of a[b+6] and return the inverse as a bool. */
-extern int Ov002_FitsSlotTributeByStats(void *effect, int player, int slot);
+struct Ov002Effect;
+extern int Ov002_FitsSlotTributeByStats(struct Ov002Effect *effect, int player, int slot);
 
 int Ov002_IsUnselectedStatTribute(void *a, int b, int c) {
     int r;

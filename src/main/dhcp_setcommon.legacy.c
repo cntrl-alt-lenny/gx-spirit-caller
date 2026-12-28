@@ -1,54 +1,48 @@
+#include <game/sockets.h>
 #include <nitro/mi.h>
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef unsigned long long u64;
-typedef struct {
-    u64 state, mul, add;
-} Lcg;
+#define MAC_ADDRESS_SIZE 6
 
-extern Lcg data_0219ef3c;
-extern u32 gOwnIpAddress;
-extern u8 data_0219ef2c[];
-extern u8 data_02101eac[];
-extern void func_02094688(const void *src, void *dst, unsigned count);
+extern char gDhcpHostName[]; /* "NintendoDS" */
 
 static inline u16 swap(u16 x) {
-    return (x >> 8) | (x << 8);
+    return SWAP16(x);
 }
 
-u8 *dhcp_setcommon(u8 *buf, int type, u32 *out) {
-    u32 value;
+/* Writes the part that all our DHCP messages share, under a new random transaction number.
+ * Returns where further options go; the caller ends the list. */
+u8 *dhcp_setcommon(u8 *buffer, int messageType, unsigned int *transactionId) {
+    DhcpMessage *message = (DhcpMessage *)buffer;
+    unsigned int id;
 
-    MI_CpuFill8(buf, 0, 0xec);
-    *(u16 *)(buf + 0) = 0x101;
-    buf[2] = 6;
-    data_0219ef3c.state = data_0219ef3c.mul * data_0219ef3c.state + data_0219ef3c.add;
-    value = data_0219ef3c.state >> 32;
-    if (out) {
-        *out = value;
+    MI_CpuFill8(message, 0, 0xec);
+    *(u16 *)&message->op = 0x101; /* op 1, a request; hardwareType 1, Ethernet */
+    message->hardwareSize = MAC_ADDRESS_SIZE;
+    gCpsRandom.state = gCpsRandom.multiplier * gCpsRandom.state + gCpsRandom.increment;
+    id = gCpsRandom.state >> 32;
+    if (transactionId) {
+        *transactionId = id;
     }
-    *(u16 *)(buf + 4) = swap((u16)(value >> 16));
-    *(u16 *)(buf + 6) = swap((u16)value);
-    *(u16 *)(buf + 0xc) = swap((u16)(gOwnIpAddress >> 16));
-    *(u16 *)(buf + 0xe) = swap((u16)gOwnIpAddress);
-    func_02094688(data_0219ef2c, buf + 0x1c, 6);
-    *(u16 *)(buf + 0xec) = 0x8263;
-    *(u16 *)(buf + 0xee) = 0x6353;
-    *(u16 *)(buf + 0xf0) = 0x135;
-    buf[0xf2] = type;
-    buf[0xf3] = 0x3d;
-    buf[0xf4] = 7;
-    buf[0xf5] = 1;
-    func_02094688(data_0219ef2c, buf + 0xf6, 6);
-    buf[0xfc] = 0xc;
-    buf[0xfd] = 0xa;
-    func_02094688(data_02101eac, buf + 0xfe, 0xa);
-    buf[0x108] = 0x37;
-    buf[0x109] = 3;
-    buf[0x10a] = 1;
-    buf[0x10b] = 3;
-    buf[0x10c] = 6;
-    return buf + 0x10d;
+    message->transactionId[0] = swap((u16)(id >> 16));
+    message->transactionId[1] = swap((u16)id);
+    message->clientAddress[0] = swap((u16)(gOwnIpAddress >> 16));
+    message->clientAddress[1] = swap((u16)gOwnIpAddress);
+    func_02094688(gOwnMacAddress, message->hardwareAddress, MAC_ADDRESS_SIZE);
+    *(u16 *)&message->cookie[0] = 0x8263;
+    *(u16 *)&message->cookie[2] = 0x6353;
+    *(u16 *)&message->options[0] = 0x100 | DHCP_OPTION_MESSAGE_TYPE; /* and its size, 1 */
+    message->options[2] = messageType;
+    message->options[3] = DHCP_OPTION_CLIENT_ID;
+    message->options[4] = 7;
+    message->options[5] = 1; /* Ethernet */
+    func_02094688(gOwnMacAddress, &message->options[6], MAC_ADDRESS_SIZE);
+    message->options[12] = DHCP_OPTION_HOST_NAME;
+    message->options[13] = 10;
+    func_02094688(gDhcpHostName, &message->options[14], 10);
+    message->options[24] = DHCP_OPTION_PARAMETER_LIST;
+    message->options[25] = 3;
+    message->options[26] = DHCP_OPTION_SUBNET_MASK;
+    message->options[27] = DHCP_OPTION_ROUTER;
+    message->options[28] = DHCP_OPTION_NAME_SERVERS;
+    return &message->options[29];
 }

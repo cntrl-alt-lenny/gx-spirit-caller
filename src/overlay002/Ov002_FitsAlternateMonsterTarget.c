@@ -12,9 +12,11 @@
  *     ldmia sp!, {r3, pc}
  */
 
-extern int Ov002_IsAlternateEffectTarget(int a, int player, int idx);
+#include "game/ov002_effect.h"
 
-int Ov002_FitsAlternateMonsterTarget(int a, int b, int c) {
+extern int Ov002_IsAlternateEffectTarget(Ov002Effect *effect, int player, int slot);
+
+int Ov002_FitsAlternateMonsterTarget(Ov002Effect *effect, int b, int c) {
     if (c >= 5) return 0;
-    return Ov002_IsAlternateEffectTarget(a, b, c);
+    return Ov002_IsAlternateEffectTarget(effect, b, c);
 }

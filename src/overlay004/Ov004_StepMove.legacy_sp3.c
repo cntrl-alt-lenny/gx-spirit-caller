@@ -49,7 +49,7 @@ void Ov004_StepMove(void) {
         }
         break;
     case 18:
-        func_020a39ec();
+        Mb_EndParent();
         gOv004_MoveWork->timer = 0;
         gOv004_MoveWork->state = 22;
         break;

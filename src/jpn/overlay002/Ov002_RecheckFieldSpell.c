@@ -1,7 +1,7 @@
 #include "../game/ov002_effects.h"
 #include "game/card_ids.h"
 
-extern int Ov002_CountActiveMonstersIncludingBattle(int);
+extern int Ov002_CountActiveMonstersIncludingBattle(int arg0);
 extern void Ov002_QueueSetFieldSpell(int cardId);
 
 int Ov002_RecheckFieldSpell(void) {

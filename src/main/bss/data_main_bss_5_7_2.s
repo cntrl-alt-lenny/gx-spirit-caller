@@ -8,69 +8,69 @@
 
         .bss
 
-        .global data_021a8d50
-data_021a8d50:
+        .global gWmCommandBufferMessages
+gWmCommandBufferMessages:
         .space 0x28
-        .global data_021a8d78
-data_021a8d78:
+        .global gWmPortEvent
+gWmPortEvent:
         .space 0x14
-        .global data_021a8d8c
-data_021a8d8c:
+        .global gWmPortEvent_Mac
+gWmPortEvent_Mac:
         .space 0x10
-        .global data_021a8d9c
-data_021a8d9c:
+        .global gWmPortEvent_Ssid
+gWmPortEvent_Ssid:
         .space 0x24
-        .global data_021a8dc0
-data_021a8dc0:
+        .global gWmCommandBuffers
+gWmCommandBuffers:
         .space 0xa00
-        .global data_021a97c0
-data_021a97c0:
+        .global gWmGameInfoBuffer
+gWmGameInfoBuffer:
         .space 0x80
-        .global data_021a9840
-data_021a9840:
+        .global gMbRequestedGameMask
+gMbRequestedGameMask:
         .space 0x4
-        .global data_021a9844
-data_021a9844:
+        .global gMbNextGameInfoId
+gMbNextGameInfoId:
         .space 0x4
-        .global data_021a9848
-data_021a9848:
+        .global gMbGameInfoCallbackTiming
+gMbGameInfoCallbackTiming:
         .space 0x4
-        .global data_021a984c
-data_021a984c:
+        .global gMbGameInfoSendCallback
+gMbGameInfoSendCallback:
         .space 0x4
         .global data_021a9850
 data_021a9850:
         .space 0x30
-        .global data_021a9880
-data_021a9880:
+        .global gMbGameInfoBeacon
+gMbGameInfoBeacon:
         .space 0x8
-        .global data_021a9888
-data_021a9888:
+        .global gMbBeacon_Checksum
+gMbBeacon_Checksum:
         .space 0x6
-        .global data_021a988e
-data_021a988e:
+        .global gMbGameInfoBeacon_FragmentData
+gMbGameInfoBeacon_FragmentData:
         .space 0x2
-        .global data_021a9890
-data_021a9890:
+        .global gMbRosterPlayers
+gMbRosterPlayers:
         .space 0x60
-        .global data_021a98f0
-data_021a98f0:
+        .global gMbDmaChannel
+gMbDmaChannel:
         .space 0x4
-        .global data_021a98f4
-data_021a98f4:
+        .global gMbWirelessBuffer
+gMbWirelessBuffer:
         .space 0x4
-        .global data_021a98f8
-data_021a98f8:
+        .global gMbCommWork
+gMbCommWork:
         .space 0x4
         .global gMbWork
 gMbWork:
         .space 0x4
-        .global data_021a9900
-data_021a9900:
+        .global gMbScanParam
+gMbScanParam:
         .space 0x20
-        .global data_021a9920
-data_021a9920:
+        .global gMbTaskWorker
+gMbTaskWorker:
         .space 0x4
-        .global data_021a9924
-data_021a9924:
+        .global gMbParentPieceBuffer
+gMbParentPieceBuffer:
         .space 0x4

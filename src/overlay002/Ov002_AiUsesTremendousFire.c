@@ -1,13 +1,14 @@
 #include "game/ov002_ai.h"
 
+/* Yes if the opponent has fewer life points than the computer has plus 500. */
 int Ov002_AiUsesTremendousFire(Ov002Effect *effect) {
     int player = effect->player;
-    int other = 1 - player;
-    int ownLife, otherLife;
+    int opponent = 1 - player;
+    int ownLife, opponentLife;
 
     player &= 1;
-    other &= 1;
-    ownLife = *(int *)((char *)&DUEL + player * (int)sizeof(Ov002Player));
-    otherLife = *(int *)((char *)&DUEL + other * (int)sizeof(Ov002Player));
-    return otherLife < ownLife + 500;
+    opponent &= 1;
+    ownLife = DUEL.players[player].lifePoints;
+    opponentLife = DUEL.players[opponent].lifePoints;
+    return opponentLife < ownLife + 500;
 }

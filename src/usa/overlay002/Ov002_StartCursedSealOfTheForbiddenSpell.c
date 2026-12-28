@@ -13,8 +13,7 @@ struct F021f89c0_Self {
     struct F021f89c0_F2 f2;
 };
 
-extern void Ov002_RequestDiscardAsCost(unsigned int player, unsigned int count,
-        unsigned int monstersOnly, unsigned int spellsOnly);
+extern void Ov002_RequestDiscardAsCost(int player, int count, int monstersOnly, int spellsOnly);
 
 int Ov002_StartCursedSealOfTheForbiddenSpell(struct F021f89c0_Self *self) {
     Ov002_RequestDiscardAsCost(self->f2.bit0, 1, 0, 1);

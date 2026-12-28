@@ -4,7 +4,7 @@ extern int Ov002_FindInGrave(int player, int copy);
 extern int Ov002_FindFreeSpellZone(int self);
 extern void Ov002_QueueMoveCopyToSlot(int sourcePlayer, int area, int copy, int targetPlayer,
         int slot, int faceUp, int battlePosition);
-extern void Ov002_QueueLinkSlots(int flag, int, int, int mode);
+extern void Ov002_QueueLinkSlots(int player, u16 source, u16 target, int kind);
 
 int Ov002_ResolveEquipGraveTargetToSelf(Ov002Effect *effect) {
     unsigned int side = effect->player;

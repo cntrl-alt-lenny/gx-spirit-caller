@@ -2,7 +2,7 @@
  *
  * Both backgrounds lose their colour, and on the upper screen the letters of the message grow in
  * one after the other, red at first. A white flash, then the scene waits for the B button or for
- * 900 frames. The files are in /Gameover; the table of scenes in main (data_020c4124) calls it
+ * 900 frames. The files are in /Gameover; the table of scenes in main (gSceneTable) calls it
  * "game over". */
 #ifndef GAME_OV022_CORE_H_
 #define GAME_OV022_CORE_H_
@@ -76,7 +76,7 @@ extern const struct {               /* the same table as gOv022_Messages, 13 let
 enum {
     FILE_UPPER_BG, FILE_LOWER_BG, FILE_NONE, FILE_NCGR, FILE_NCLR, FILE_NANR, FILE_NCER, FILES
 };
-extern char *data_ov022_021ab8c0[FILES];            /* their paths */
+extern char *gOv022_GameOverFilePaths[FILES];            /* their paths */
 
 /* A step of the scene runs once a frame and returns 1 when it is finished. */
 typedef int (*Ov022Step)(void);

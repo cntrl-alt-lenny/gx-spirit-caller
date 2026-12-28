@@ -6,10 +6,10 @@
 extern int Ov002_HasAttachmentFromSlot(int sourcePlayer, int sourceSlot, int player,
         int targetSlot);
 extern u16 Ov002_GetCaptureSource(int side, int slot);
-extern u16 func_ov002_021b39c4(int player, int slot, int requireActive);
+extern u16 Ov002_FindAttachedUnion(int player, int slot, int requireActive);
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_IsCardActiveAt(int player, int slot, int id);
+extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern void Ov002_QueueCommand(u16 command, u16 first, u16 second, u16 third);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, u16 effect, int kind, u16 value);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
@@ -157,7 +157,7 @@ void Ov002_ApplyBattleDamage(Ov002BattleDamage *damage) {
     }
     {
         int slot;
-        int attachment = func_ov002_021b39c4(damage->source, damage->slot, 1);
+        int attachment = Ov002_FindAttachedUnion(damage->source, damage->slot, 1);
 
         if (attachment != 0xffff) {
             player = (u8)attachment;

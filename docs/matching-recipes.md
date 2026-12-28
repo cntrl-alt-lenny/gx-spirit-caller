@@ -84,11 +84,11 @@ change the register order there.
 **Rule.** If the ROM names a label inside or just after an object, try declaring that label itself.
 
 ```c
-extern u16 data_02102b00[];          /* fallback for a wide string */
-extern u16 data_02102b04[];          /* fallback for a byte string, 4 bytes on */
+extern u16 gWideEmptyString[];          /* fallback for a wide string */
+extern u16 gWideFormatNullString[];          /* fallback for a byte string, 4 bytes on */
 ...
-if (!text)  text  = data_02102b00;
-if (!bytes) bytes = (char *)data_02102b04;    /* not data_02102b00 + 2 */
+if (!text)  text  = gWideEmptyString;
+if (!bytes) bytes = (char *)gWideFormatNullString;    /* not gWideEmptyString + 2 */
 ```
 
 Proof: `__wpformatter`, `__ieee754_pow`, `GsServerList_ConnectToListServer`. It does not always work: some labels

@@ -1,78 +1,53 @@
 #include <nitro/os_cache.h>
 #include <nitro/os_irq.h>
 #include <nitro/wcm.h>
+#include "game/library_objects.h"
+#include "game/wireless_library.h"
 
-typedef unsigned char u8;
-typedef struct {
-    int f0;
-    unsigned short f4, f6, f8;
-    unsigned char bytes[6];
-    unsigned short mode, len;
-    unsigned char data[32];
-    unsigned short extra;
-} ScanParam;
-
-typedef struct {
-    u8 pad[0x2260];
-    int state;
-    u8 pad2[0x1c];
-    unsigned short result;
-    u8 pad3[2];
-    int count;
-    ScanParam msg;
-} Context;
-
-typedef struct {
-    unsigned short pad0, state, pad4, pad6, kind, mask, padc, count;
-    char *items[16];
-    unsigned short ids[16];
-} ScanCallback;
-
-extern Context *gWcmWork;
-extern void WcmEditScanExParam(void *a, void *b, unsigned int c);
-extern void WcmWmcbScanEx(ScanCallback *self);
-extern int WM_StartScanEx(void (*callback)(ScanCallback *), ScanParam *msg);
+extern WcmWork *gWcmWork;
+extern void WcmEditScanExParam(char *bssid, unsigned char *ssid, unsigned int option);
+extern void WcmWmcbScanEx(WmEvent *event);
 
 int WCM_BeginSearchAsync(void *a, void *b, unsigned int c) {
     int mask = OS_DisableIrq();
-    Context *ctx = gWcmWork;
+    WcmWork *work = gWcmWork;
 
-    if (ctx == 0) {
+    if (work == 0) {
         OS_RestoreIrq(mask);
-        return 1;
+        return WCM_RESULT_FAILED;
     }
-    switch (ctx->state) {
-    case 5:
+    switch (work->phase) {
+    case WCM_PHASE_SEARCH_STARTING:
         WcmEditScanExParam(a, b, c);
         OS_RestoreIrq(mask);
-        return 2;
-    case 6:
+        return WCM_RESULT_IN_PROGRESS;
+    case WCM_PHASE_SEARCHING:
         WcmEditScanExParam(a, b, c);
         OS_RestoreIrq(mask);
-        return 0;
+        return WCM_RESULT_OK;
     default:
         OS_RestoreIrq(mask);
-        return 1;
-    case 3:
+        return WCM_RESULT_FAILED;
+    case WCM_PHASE_IDLE:
         WcmEditScanExParam(a, b, c);
         break;
     }
-    DC_InvalidateRange((void *)gWcmWork->msg.f0, gWcmWork->msg.f4);
-    gWcmWork->count++;
-    switch (WM_StartScanEx(WcmWmcbScanEx, &gWcmWork->msg)) {
-    case 2:
-        WcmSetPhase(5);
-        gWcmWork->result = 3;
+    DC_InvalidateRange(gWcmWork->scanParam.scanBuffer, gWcmWork->scanParam.scanBufferSize);
+    gWcmWork->scanCount++;
+    switch (WM_StartScanEx(WcmWmcbScanEx, &gWcmWork->scanParam)) {
+    case WM_ERRCODE_OPERATING:
+        WcmSetPhase(WCM_PHASE_SEARCH_STARTING);
+        gWcmWork->notifyId = WCM_NOTICE_BEGIN_SEARCH;
         break;
-    case 8:
+    case WM_ERRCODE_FIFO_ERROR:
         OS_RestoreIrq(mask);
-        return 4;
-    case 3:
+        return WCM_RESULT_FIFO_ERROR;
+    case WM_ERRCODE_ILLEGAL_STATE:
     default:
-        WcmSetPhase(11);
+        WcmSetPhase(WCM_PHASE_FATAL);
         OS_RestoreIrq(mask);
-        return 7;
+        return WCM_RESULT_FATAL;
     }
     OS_RestoreIrq(mask);
-    return 3;
+    return WCM_RESULT_STARTED;
 }

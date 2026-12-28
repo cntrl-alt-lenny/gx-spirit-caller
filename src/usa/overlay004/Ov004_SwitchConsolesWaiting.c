@@ -12,8 +12,8 @@ void Ov004_SwitchConsolesWaiting(void) {
         row.kind = ROW_FREE;
         gSharedState.nameLanguages[0] = gSave.nameLanguage;
         row.language = gSharedState.nameLanguages[0];
-        strcpy(data_02104b9a[0], data_021058a9);
-        strcpy((char *)row.name.text, data_02104b9a[0]);
+        strcpy(gSharedState_PlayerNames[0], gSave_Name);
+        strcpy((char *)row.name.text, gSharedState_PlayerNames[0]);
         row.looks = gSave.looks;
         Wh_SetGameInfo(&row, 1);
         Wireless_BecomeParent();

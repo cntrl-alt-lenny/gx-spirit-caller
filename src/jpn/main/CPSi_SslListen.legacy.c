@@ -3,46 +3,27 @@
  */
 #include <nitro/cps_hash.h>
 
-typedef struct {
-    char pad0[0x1d4];
-    int f1d4;
-    char pad1d8[0x2ec - 0x1d8];
-    unsigned int f2ec[0x2e];
-    unsigned int f3a4[0x2c];
-    unsigned char f454;
-    unsigned char f455;
-} State;
+#include "../game/cps.h"
 
-typedef struct {
-    char pad0[0xc];
-    State *state;
-    char pad10[8];
-    unsigned short f18;
-    unsigned short f1a;
-    int f1c;
-    int f20;
-} Conn;
-
-extern void CPSi_TcpShutdownRaw(void *self);
 extern void CPSi_TcpListenRaw(void *self);
-extern int ssl_listen_try(void *self);
+extern int ssl_listen_try(CpsSocket *socket);
 
-void CPSi_SslListen(Conn *conn) {
-    State *state = conn->state;
+void CPSi_SslListen(CpsSocket *socket) {
+    CpsSsl *ssl = socket->ssl;
 
     for (;;) {
-        CPSi_TcpListenRaw(conn);
-        state->f455 = 0;
-        state->f1d4 = 0;
-        state->f454 = 1;
-        CPSi_sha1_init(state->f2ec);
-        CPSi_md5_init(state->f3a4);
-        if (ssl_listen_try(conn) == 0) {
-            state->f455 = 8;
+        CPSi_TcpListenRaw(socket);
+        ssl->state = CPS_SSL_NONE;
+        ssl->readMacSecret = 0;
+        ssl->isServer = 1;
+        CPSi_sha1_init(&ssl->handshakeSha1);
+        CPSi_md5_init(&ssl->handshakeMd5);
+        if (ssl_listen_try(socket) == 0) {
+            ssl->state = CPS_SSL_ESTABLISHED;
             return;
         }
-        CPSi_TcpShutdownRaw(conn);
-        conn->f18 = conn->f1a;
-        conn->f1c = conn->f20;
+        CPSi_TcpShutdownRaw(socket);
+        socket->remotePort = socket->setRemotePort;
+        socket->remoteAddress = socket->setRemoteAddress;
     }
 }

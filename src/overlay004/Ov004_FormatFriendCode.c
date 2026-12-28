@@ -6,7 +6,7 @@ void Ov004_FormatFriendCode(WifiTask *task) {
     u32 parts[3];
 
     if (TakeIsNew(task) != 0) {
-        Ov004_SplitFriendCode(parts, func_02033308(func_0203268c()));
+        Ov004_SplitFriendCode(parts, Wifi_GetFriendCode(Wifi_GetSession()));
         OS_SNPrintf(task->text, sizeof(task->text), gOv004_FriendCodeFormat, parts[0], parts[1],
                     parts[2]);
     }

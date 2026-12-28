@@ -1,22 +1,24 @@
-extern char *GetSystemWork(void);
-extern int SysWork_IsWeekday(void);
+#include "../game/system_calls.h"
+
 extern int SysWork_GetPartOfDay(void);
-extern int SysWork_GetTime(void);
+
+/* As in ov013_core.h. Seiko is also there late when the story keeps the player up. */
+enum { CLERK_NONE, CLERK_TOME, CLERK_SEIKO, CLERK_SEIKO_LATE };
 
 int Store_GetClerk(void) {
-    char *system = GetSystemWork();
+    SavedSystem *system = SAVED_SYSTEM();
 
     if (SysWork_IsWeekday() != 0) {
         if (SysWork_GetPartOfDay() < 2) {
-            return 1;
+            return CLERK_TOME;
         }
     } else {
-        if (SysWork_GetTime() < 0xa8) {
-            return 2;
+        if ((int)SysWork_GetTime() < 168) {
+            return CLERK_SEIKO;
         }
     }
-    if ((unsigned int)((unsigned int) * (int *)(system + 0x900) << 7) >> 0x1f) {
-        return 3;
+    if (system->staysUp) {
+        return CLERK_SEIKO_LATE;
     }
-    return 0;
+    return CLERK_NONE;
 }

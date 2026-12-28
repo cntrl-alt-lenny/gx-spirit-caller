@@ -1,20 +1,16 @@
-/* Ov002_IsFaceUpEffectMonster: query whether player's slot `idx` is a live,
- * enabled one with card.id!=0 (idx<5, active set), then defer to
- * func_ov002_021b9000(player, idx) for the final boolean. */
-#include "game/ov002_duel.h"
-#include "ov002_core.h"
+#include "game/ov002_chain.h"
 
-extern int func_ov002_021b9000(int player, int slot);
+extern int Ov002_IsEffectMonsterInSlot(int player, int slot);
 
-int Ov002_IsFaceUpEffectMonster(void *self, int player, int idx) {
-    (void)self;
-    if (data_ov002_022cf16c.players[player & 1].slots[idx].card.id == 0)
+/* Slot filter: a face-up card in a monster zone that Ov002_IsEffectMonsterInSlot accepts. */
+int Ov002_IsFaceUpEffectMonster(Ov002Effect *unusedEffect, int player, int slot) {
+    if (gOv002_Duel.players[player & 1].slots[slot].card.id == 0)
         return 0;
-    if (idx >= 5) return 0;
+    if (slot >= 5) return 0;
     {
-        unsigned short flag =
-            data_ov002_022cf16c.players[player & 1].slots[idx].active;
-        if (flag == 0) return 0;
+        unsigned short faceUp =
+            gOv002_Duel.players[player & 1].slots[slot].faceUp;
+        if (faceUp == 0) return 0;
     }
-    return (func_ov002_021b9000(player, idx) != 0) ? 1 : 0;
+    return (Ov002_IsEffectMonsterInSlot(player, slot) != 0) ? 1 : 0;
 }

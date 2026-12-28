@@ -9,7 +9,7 @@ typedef struct {
     u8 tail[2];
 } State;
 
-extern u8 data_0219da7c[];
+extern u8 gDwcBackupWifiInfo[];
 extern u8 data_0219da82[];
 extern u8 data_0219da88[];
 extern void func_02094688(const void *, void *, u32);
@@ -26,12 +26,12 @@ u8 *DWCi_BACKUPlConvWifiInfo(State *p) {
 
     temp.words.hi = hi;
     temp.words.lo = lo;
-    func_02094688(p, data_0219da7c, 5);
-    data_0219da7c[5] = ((p->b >> 8) & 7) | ((temp.wide & 31) << 3);
+    func_02094688(p, gDwcBackupWifiInfo, 5);
+    gDwcBackupWifiInfo[5] = ((p->b >> 8) & 7) | ((temp.wide & 31) << 3);
     temp.wide >>= 5;
     func_02094688(&temp, data_0219da82, 4);
-    data_0219da7c[10] = ((u32)(temp.wide >> 32) & 63) | ((p->flags & 3) << 6);
-    data_0219da7c[11] = p->flags >> 2;
+    gDwcBackupWifiInfo[10] = ((u32)(temp.wide >> 32) & 63) | ((p->flags & 3) << 6);
+    gDwcBackupWifiInfo[11] = p->flags >> 2;
     func_02094688(p->tail, data_0219da88, 2);
-    return data_0219da7c;
+    return gDwcBackupWifiInfo;
 }

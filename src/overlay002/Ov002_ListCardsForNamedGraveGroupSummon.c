@@ -1,7 +1,7 @@
 #include "game/ov002_effect_steps.h"
 
 extern int Card_HasSameName(int first, int second);
-extern int func_ov002_021c33e4(int player, int gravePlayer, int graveIndex);
+extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 
 void Ov002_ListCardsForNamedGraveGroupSummon(int player, int effectId, int unusedFilter) {
     unsigned int i;
@@ -23,7 +23,7 @@ void Ov002_ListCardsForNamedGraveGroupSummon(int player, int effectId, int unuse
         p = DUEL.players[player & 1].grave;
         do {
             if (Card_HasSameName(p->id, match) != 0) {
-                if (func_ov002_021c33e4(player, player, i) != 0) {
+                if (Ov002_CanSpecialSummonFromGrave(player, player, i) != 0) {
                     Ov002_AddToCardList(player, area, i);
                 }
             }

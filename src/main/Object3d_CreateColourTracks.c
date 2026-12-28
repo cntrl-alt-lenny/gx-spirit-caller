@@ -1,83 +1,71 @@
+#include "game/object3d.h"
 #include <nitro/mi.h>
 
-extern void *Task_PostLocked(int size, int alignment, int group);
-/* Fill32 is assembly with a three argument calling convention. */
+/* The offsets count from the start of the file. */
 typedef struct {
-    unsigned short a, b;
-    void *data;
-} Item;
+    int active;
+    int unk4;
+    u16 unk8, unkA;
+    int curveOffset;                /* of thirteen FileCurve */
+} FileTrack;
 
 typedef struct {
-    int kind, value;
-    unsigned short a, b;
-    Item **items;
-} Entry;
+    u16 count, duration;
+    int valueOffset;
+} FileCurve;
 
 typedef struct {
-    int count;
-    Entry **entries;
-} List;
+    char pad00[0x18];
+    int count, trackOffset;
+} ColourTrackFile;
 
-typedef struct {
-    char pad[0x18];
-    int count, offset;
-} Header;
-
-typedef struct {
-    int kind, value;
-    unsigned short a, b;
-    int offset;
-} Record;
-
-typedef struct {
-    unsigned short a, b;
-    int offset;
-} ItemRecord;
-
-List *Object3d_CreateColourTracks(Header *base) {
-    List *out;
+/* The changing colours of a model, one track for each material. Returns 0 when there is no room;
+ * what it has allocated by then is not freed. For a track that is not active nothing else is copied
+ * from the file. */
+ColourTracks *Object3d_CreateColourTracks(ColourTrackFile *file) {
+    ColourTracks *out;
     int count;
     int i, j;
-    Record *records;
-    ItemRecord *items;
+    FileTrack *tracks;
+    FileCurve *curves;
 
-    out = Task_PostLocked(8, 4, 0);
+    out = Task_PostLocked(sizeof(ColourTracks), 4, 0);
     if (out) {
-        Fill32(0, out, 8);
-        count = base->count;
+        Fill32(0, out, sizeof(ColourTracks));
+        count = file->count;
         out->count = count;
-        out->entries = Task_PostLocked((count * 4), 4, 0);
-        if (!out->entries) {
+        out->tracks = Task_PostLocked(count * sizeof(ColourTrack *), 4, 0);
+        if (!out->tracks) {
             goto failure;
         }
         for (i = 0; i < count; i++) {
-            out->entries[i] = Task_PostLocked(0x10, 4, 0);
-            if (!out->entries[i]) {
+            out->tracks[i] = Task_PostLocked(sizeof(ColourTrack), 4, 0);
+            if (!out->tracks[i]) {
                 goto failure;
             }
-            out->entries[i]->items = Task_PostLocked(0x34, 4, 0);
-            if (!out->entries[i]->items) {
+            out->tracks[i]->curves = Task_PostLocked(COLOUR_CURVES * sizeof(ColourCurve *), 4, 0);
+            if (!out->tracks[i]->curves) {
                 goto failure;
             }
-            for (j = 0; j < 13; j++) {
-                out->entries[i]->items[j] = Task_PostLocked(8, 4, 0);
-                if (!out->entries[i]->items[j]) {
+            for (j = 0; j < COLOUR_CURVES; j++) {
+                out->tracks[i]->curves[j] = Task_PostLocked(sizeof(ColourCurve), 4, 0);
+                if (!out->tracks[i]->curves[j]) {
                     goto failure;
                 }
             }
         }
-        records = (Record *)((char *)base + base->offset);
+        tracks = (FileTrack *)((char *)file + file->trackOffset);
         for (i = 0; i < count; i++) {
-            items = (ItemRecord *)((char *)base + records[i].offset);
-            out->entries[i]->kind = records[i].kind;
-            if (records[i].kind) {
-                out->entries[i]->value = records[i].value;
-                out->entries[i]->a = records[i].a;
-                out->entries[i]->b = records[i].b;
-                for (j = 0; j < 13; j++) {
-                    out->entries[i]->items[j]->a = items[j].a;
-                    out->entries[i]->items[j]->b = items[j].b;
-                    out->entries[i]->items[j]->data = (char *)base + items[j].offset;
+            curves = (FileCurve *)((char *)file + tracks[i].curveOffset);
+            out->tracks[i]->active = tracks[i].active;
+            if (tracks[i].active) {
+                out->tracks[i]->unk4 = tracks[i].unk4;
+                out->tracks[i]->unk8 = tracks[i].unk8;
+                out->tracks[i]->unkA = tracks[i].unkA;
+                for (j = 0; j < COLOUR_CURVES; j++) {
+                    out->tracks[i]->curves[j]->count = curves[j].count;
+                    out->tracks[i]->curves[j]->duration = curves[j].duration;
+                    out->tracks[i]->curves[j]->values = (u8 *)file + curves[j].valueOffset;
                 }
             }
         }

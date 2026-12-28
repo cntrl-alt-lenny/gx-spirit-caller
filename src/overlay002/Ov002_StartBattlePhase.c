@@ -8,7 +8,7 @@ extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int al
 extern void Ov002_ShowPrompt(int player, int text);
 extern void Ov002_QueueCommand(u16 command, u16 first, u16 second, u16 third);
 extern int Ov002_GetCurrentTurnEffectValue(int player, int slot, int effectId);
-extern void Ov002_QueueUpdateEffectNodeToClear(int player, int slot, int effect, int value);
+extern void Ov002_QueueUpdateEffectNodeToClear(int player, int slot, int effectId, int value);
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 
 /* Start the phase, then consume one pending 0x1a7a effect per call. */

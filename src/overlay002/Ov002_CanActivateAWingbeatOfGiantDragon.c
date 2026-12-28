@@ -1,10 +1,12 @@
-/* Ov002_CanActivateAWingbeatOfGiantDragon: probe arg0 with its +10 flag set then cleared
- * (Ov002_CountFittingSlots) — 0 if the set-probe fails, else 2/0 on the clear-probe. */
-#include "ov002_core.h"
-extern int Ov002_CountFittingSlots(void *effect);
-int Ov002_CanActivateAWingbeatOfGiantDragon(void *arg0) {
-    *(u16 *)((char *)arg0 + 10) = 1;
-    if (Ov002_CountFittingSlots(arg0) == 0) return 0;
-    *(u16 *)((char *)arg0 + 10) = 0;
-    return Ov002_CountFittingSlots(arg0) != 0 ? 2 : 0;
+#include "game/ov002_effect_steps.h"
+
+/* The slot test asks for a Spell or Trap to destroy while targets[1] is 1, and for a face-up Dragon
+ * of level 5 or higher of the player's own while it is 0. Both must exist. */
+int Ov002_CanActivateAWingbeatOfGiantDragon(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
+    effect->targets[1] = 1;
+    if (Ov002_CountFittingSlots(effect) == 0) {
+        return 0;
+    }
+    effect->targets[1] = 0;
+    return Ov002_CountFittingSlots(effect) != 0 ? 2 : 0;
 }

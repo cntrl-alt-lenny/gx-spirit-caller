@@ -1,6 +1,6 @@
 #include "game/graphics_file.h"
 
-extern int data_02191e30[2];
+extern int gLayerSpriteMappings[2];
 
 void Layer_SetSpriteMapping(int layer, int mapping) {
     /* Keep the main store last to preserve the branch order. */
@@ -8,9 +8,9 @@ void Layer_SetSpriteMapping(int layer, int mapping) {
         goto mainEngine;
     }
     if (layer == LAYER_DB_OBJ) {
-        data_02191e30[1] = mapping;
+        gLayerSpriteMappings[1] = mapping;
     }
     return;
 mainEngine:
-    data_02191e30[0] = mapping;
+    gLayerSpriteMappings[0] = mapping;
 }

@@ -13,7 +13,17 @@ typedef struct {
     int blocks;
     void *heap;
 } MemoryState;                      /* 0x20 bytes */
-extern MemoryState data_02104f1c;
+extern MemoryState gMemoryState;
+
+/* The state of the unpacking of a file in chunks, which can end anywhere in the packed data. */
+typedef struct Unpacker {
+    u8 *dst;                        /* where the next byte goes */
+    int remaining;                  /* unpacked bytes to come */
+    u16 unk08;
+    u8 unk0a;
+    u8 flags, flagsLeft;            /* 0x0b: one bit for each item, the top one first */
+    u8 copyStart, hasCopyStart;     /* 0x0d: the first byte of a copy, when it has been read */
+} Unpacker;                         /* 0x10 bytes */
 
 extern void *Task_PostLocked(int size, int alignment, int group);
 extern void Task_InvokeLocked(void *block);

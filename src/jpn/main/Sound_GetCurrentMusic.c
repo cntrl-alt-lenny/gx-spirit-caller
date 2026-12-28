@@ -1,11 +1,11 @@
-extern void *func_02037ab4(void);
+extern void *Sound_GetCurrentMusicEntry(void);
 struct s37b34 {
     char _pad[0x34];
     unsigned int f_34;
 };
 
 int Sound_GetCurrentMusic(void) {
-    struct s37b34 *entry = func_02037ab4();
+    struct s37b34 *entry = Sound_GetCurrentMusicEntry();
 
     if (!entry) {
         return -1;

@@ -1,16 +1,13 @@
 /* A negative index changes all bits at once. */
-struct Obj0200c6fc {
-    char _pad[0x74];
-    unsigned int flags;
-};
+#include "game/object3d.h"
 
-int Object3d_SetAlphaScaleMask(struct Obj0200c6fc *obj, int bit, int enabled) {
+int Object3d_SetAlphaScaleMask(Object3d *object, int bit, int enabled) {
     if (bit < 0) {
-        obj->flags = enabled ? (unsigned int)-1 : 0u;
+        object->alphaScaleMask = enabled ? (unsigned int)-1 : 0u;
     } else if (enabled) {
-        obj->flags = obj->flags | (1u << bit);
+        object->alphaScaleMask = object->alphaScaleMask | (1u << bit);
     } else {
-        obj->flags = obj->flags & ~(1u << bit);
+        object->alphaScaleMask = object->alphaScaleMask & ~(1u << bit);
     }
     return 1;
 }

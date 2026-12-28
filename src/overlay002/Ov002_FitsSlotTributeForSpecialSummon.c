@@ -1,11 +1,11 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_CanTribute(int self, int player, int slot);
-extern int Ov002_CountFreeMonsterZones(int);
-extern int Ov002_IsZoneUsable(int side, int slot);
+extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_IsZoneUsable(int player, int slot);
 extern int Ov002_GetSlotLevel(int player, int slot);
-extern int Ov002_SlotMatchesCardId(int, int, int);
-extern int Ov002_SlotHasAttribute(int, int, int bit);
+extern int Ov002_SlotMatchesCardId(int a, int b, int c);
+extern int Ov002_SlotHasAttribute(int a, int b, int bit);
 extern unsigned int Card_GetAttribute(int id);
 
 int Ov002_FitsSlotTributeForSpecialSummon(Ov002Effect *effect, int player, int slot) {

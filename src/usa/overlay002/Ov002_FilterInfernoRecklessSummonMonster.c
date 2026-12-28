@@ -1,31 +1,27 @@
 #include "../game/ov002_turn.h"
 #include "../game/ov002_battle.h"
 
-extern int Card_IsMonster(u32 id);
-extern int Card_IsToken(u32 id);
-extern int func_020307b4(u32);
+extern int Card_IsMonster(int id);
+extern int Card_IsToken(int id);
+extern int Card_CanSpecialSummonByEffect(int id);
 
-int Ov002_FilterInfernoRecklessSummonMonster(u32 player, int area, int index) {
+/* Field selection filter: a face-up monster, not a token, of the answering player that an effect may
+ * Special Summon. area + index is its slot. */
+int Ov002_FilterInfernoRecklessSummonMonster(int player, int area, int index) {
+    int slot = area + index;
     u32 id;
-    int slot;
-    int playerOffset;
-    int slotOffset;
-    char *row;
-    slot = area + index;
+
     if (player != TURN.requestPlayer) {
         return 0;
     }
     if (slot > LAST_MONSTER_SLOT) {
         return 0;
     }
-    playerOffset = PLAYER_OFFSET(player);
-    slotOffset = SLOT_OFFSET(slot);
-    row = (char *)&DUEL + playerOffset;
-    id = ((Ov002Slot *)(row + 0x30 + slotOffset))->card.id;
+    id = DUEL.players[player & 1].slots[slot].card.id;
     if (id == 0) {
         return 0;
     }
-    if (*(u16 *)(data_ov002_022cf0c4 + playerOffset + slotOffset) == 0) {
+    if (DUEL.players[player & 1].slots[slot].faceUp == 0) {
         return 0;
     }
     if (Card_IsMonster(id) == 0) {
@@ -34,5 +30,5 @@ int Ov002_FilterInfernoRecklessSummonMonster(u32 player, int area, int index) {
     if (Card_IsToken(id) != 0) {
         return 0;
     }
-    return (func_020307b4(id) != 0) ? PICK_TARGET_MASK : 0;
+    return (Card_CanSpecialSummonByEffect(id) != 0) ? PICK_TARGET_MASK : 0;
 }

@@ -1,4 +1,4 @@
-extern char data_020b5940[];
+extern char gPlayerTitleRequiredSpirits[];
 extern int PlayerTitle_IsUnlocked(int title);
 extern void PlayerTitle_Unlock(int title);
 extern int Duelist_GetRecord(int duelist, int result);
@@ -14,7 +14,7 @@ void PlayerTitle_CheckSpirits(int unused0) {
     {
         unsigned int n = 6;
         unsigned char *dst = duelists;
-        unsigned char *src = (unsigned char *)data_020b5940;
+        unsigned char *src = (unsigned char *)gPlayerTitleRequiredSpirits;
 
         do {
             dst[0] = src[0];

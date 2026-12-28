@@ -2,14 +2,16 @@
 #include <nitro/os_cache.h>
 
 #include "../game/card_data.h"
-extern char data_020c6944[];
-extern char data_020c6958[];
-extern int data_0219a868[];
-extern int File_Read(char *file, void *dst, int length);
+extern char gCardRubyIndexPath[];
+extern char gCardRubyNamesPath[];
+extern int gTextReadBuffer[];
+/* An open file of game/file_system.h, which cannot be included here. */
+typedef struct FsFile { char unk00[0x48]; } FsFile;
+extern int File_Read(FsFile *file, void *dst, int length);
 
 /* Only Japanese has a separate file for names with readings. */
 char *Card_GetRubyName(int id) {
-    char file[0x48];
+    FsFile file;
     int offset;
     int start;
     int length;
@@ -18,19 +20,19 @@ char *Card_GetRubyName(int id) {
         return Card_GetName(id);
     }
     offset = Card_GetIndex(id) * sizeof(TextOffsets);
-    FS_InitFile(file);
-    FS_OpenFile(file, data_020c6944);
-    FS_SeekFile(file, offset, 0);
-    DC_FlushRange(data_0219a868, 0x200);
-    File_Read(file, data_0219a868, 12);
-    FS_CloseFile(file);
-    start = data_0219a868[0];
-    length = data_0219a868[2] - start;
-    FS_InitFile(file);
-    FS_OpenFile(file, data_020c6958);
-    FS_SeekFile(file, start, 0);
-    DC_FlushRange(data_0219a868, 0x200);
-    File_Read(file, data_0219a868, length);
-    FS_CloseFile(file);
-    return (char *)data_0219a868;
+    FS_InitFile(&file);
+    FS_OpenFile(&file, gCardRubyIndexPath);
+    FS_SeekFile(&file, offset, 0);
+    DC_FlushRange(gTextReadBuffer, 0x200);
+    File_Read(&file, gTextReadBuffer, 12);
+    FS_CloseFile(&file);
+    start = gTextReadBuffer[0];
+    length = gTextReadBuffer[2] - start;
+    FS_InitFile(&file);
+    FS_OpenFile(&file, gCardRubyNamesPath);
+    FS_SeekFile(&file, start, 0);
+    DC_FlushRange(gTextReadBuffer, 0x200);
+    File_Read(&file, gTextReadBuffer, length);
+    FS_CloseFile(&file);
+    return (char *)gTextReadBuffer;
 }

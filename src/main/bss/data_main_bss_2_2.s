@@ -10,9 +10,9 @@
         .bss
 
         .balign 32
-        .global data_02191e20
-data_02191e20:
+        .global gWirelessSendPacket
+gWirelessSendPacket:
         .space 0x10
-        .global data_02191e30
-data_02191e30:
+        .global gLayerSpriteMappings
+gLayerSpriteMappings:
         .space 0x8

@@ -1,7 +1,7 @@
-/* Link_SetKind: write u32 at data_0219b1d8+0x0. */
+/* Link_SetKind: write u32 at gLinkKind+0x0. */
 
-extern int data_0219b1d8;
+extern int gLinkKind;
 
 void Link_SetKind(int p) {
-    data_0219b1d8 = p;
+    gLinkKind = p;
 }

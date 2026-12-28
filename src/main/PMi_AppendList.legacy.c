@@ -1,26 +1,23 @@
-typedef struct node {
-    char _pad[0x8];
-    struct node *next_8;
-} node_t;
+#include "game/library_objects.h"
 
-void PMi_AppendList(node_t **head, node_t *new_node) {
-    node_t *tail;
-    node_t *next;
+void PMi_AppendList(SndSleepCallback **head, SndSleepCallback *new_node) {
+    SndSleepCallback *tail;
+    SndSleepCallback *next;
 
     if (head == 0) {
         return;
     }
     tail = *head;
     if (tail == 0) {
-        new_node->next_8 = 0;
+        new_node->next = 0;
         *head = new_node;
         return;
     }
-    next = tail->next_8;
+    next = tail->next;
     while (next != 0) {
         tail = next;
-        next = next->next_8;
+        next = next->next;
     }
-    new_node->next_8 = next;
-    tail->next_8 = new_node;
+    new_node->next = next;
+    tail->next = new_node;
 }

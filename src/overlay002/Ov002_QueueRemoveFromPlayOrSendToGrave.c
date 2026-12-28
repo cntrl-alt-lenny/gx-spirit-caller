@@ -6,11 +6,11 @@
 extern int Ov002_GoesToGrave(int copy);
 
 extern int Card_IsFusion(int id);
-extern void Ov002_RecordEvent(int event, int details);
-extern void Ov002_QueueMoveCopyDeckToGrave(int a, int copy, int c);
+extern void Ov002_RecordEvent(int event, u32 details);
+extern void Ov002_QueueMoveCopyDeckToGrave(int player, int copy, int opposingEffect);
 
 void Ov002_QueueRemoveFromPlayOrSendToGrave(int player, int copy, int arg2) {
-    int id = data_ov002_022cf16c.records[copy].id;
+    int id = gOv002_Duel.records[copy].id;
 
     if (Ov002_GoesToGrave(copy) == 0) {
         int area = (Card_IsFusion(id) != 0) ? 0xc : 0xd;

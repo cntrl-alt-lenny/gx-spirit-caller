@@ -1,83 +1,76 @@
 #include "runtime/intrinsics.h"
 #include <runtime/string.h>
+#include "game/datagrams.h"
 
-typedef struct { unsigned char b[0x800]; int len; } Buffer;
-typedef struct Conn {
- int sock; char pad4[0x80]; signed char id[4]; char pad88[0x14];
- void (*reply)(int, signed char *, void *);
- char padA0[8]; void (*addr_cb)(unsigned int, unsigned short, int);
- char padAC[0xc]; int state; char padBC[0x18];
- void (*special)(signed char *, int, void *); char padD8[0x34]; void *user;
-} Conn;
-extern Conn *data_021015e0;
-extern int Gs_SendDatagram(int sock, void *buf, int len, int flags, void *to, int tolen);
-extern int func_020665e0(Conn *, int);
-extern void func_02066650(Conn *, unsigned char *data, int len);
-extern void func_0206677c(void *, Buffer *);
-extern void func_020669c4(int, int, unsigned char *, int);
-extern void func_02066d44(Conn *, char *);
-extern void func_02066e00(void *, Buffer *, signed char *, int);
-extern void func_02066ea0(Buffer *dst, int tag, const unsigned char *src);
-void GsReport_HandleQueryPacket(Conn *c, signed char *p, int n, void *from) {
- Buffer b;
- int i;
- signed char *id;
- signed char *payload;
- signed char tag;
- b.len = 0;
- if(c == 0) c = data_021015e0;
- if(p[0] == 0x3b) {
-  if(c->special == 0) return;
-  c->special(p,n,from);
-  return;
- }
- if(p[0] == 0x5c) {
-  func_0206677c(c,&b);
-  Gs_SendDatagram(c->sock,&b,b.len,0,from,8);
-  return;
- }
- if(n < 7) return;
- if((unsigned char)p[0] != 0xfe) return;
- if((unsigned char)p[1] != 0xfd) return;
- if(c->state > 0) c->state = 0;
- id = p+3;
- tag = p[2];
- payload = p+7;
- n -= 7;
- func_02066ea0(&b,tag,(unsigned char *)id);
- switch(tag) {
- case 0:
-  func_020669c4((int)c,(int)&b,(unsigned char *)payload,n);
-  break;
- case 1:
-  if(n >= 13 && c->addr_cb != 0) func_02066d44(c,(char *)(payload+n-13));
-  func_02066e00(c,&b,payload,n);
-  break;
- case 2:
-  if(n > 32) n = 32;
-  b.b[0] = 5;
-  memcpy(b.b+b.len,payload,n);
-  b.len += n;
-  break;
- case 4:
-  if(c->state == -1) return;
-  for(i=0;i<4;i++) if(id[i] != c->id[i]) return;
-  if(n < 2) return;
-  c->state = -1;
-  c->reply(payload[0],payload+1,c->user);
-  return;
- case 6:
-  for(i=0;i<4;i++) if(id[i] != c->id[i]) return;
-  if(n < 4) return;
-  b.b[0] = 7;
-  __memcpy(b.b+b.len,payload,4);
-  b.len += 4;
-  __memcpy(&i,payload,4);
-  if(func_020665e0(c,i) == 0) func_02066650(c,(unsigned char *)payload+4,n-4);
-  break;
- case 8:
- default:
-  return;
- }
- Gs_SendDatagram(c->sock,&b,b.len,0,from,8);
+/* A packet of the list server or of another console. Most are answered at once. A null `report` is
+ * the default one. */
+void GsReport_HandleQueryPacket(GsReport *report, signed char *data, int size, SocketAddress *from) {
+    GsReportBuffer buffer;
+    int i;
+    signed char *id;
+    signed char *payload;
+    signed char tag;
+
+    buffer.len = 0;
+    if (report == 0) report = gGsReportDefault;
+    if (data[0] == ';') {
+        if (report->unkd4 == 0) return;
+        report->unkd4(data, size, from);
+        return;
+    }
+    if (data[0] == '\\') {
+        GsReport_BuildTextReply(report, &buffer);
+        Gs_SendDatagram(report->socket, &buffer, buffer.len, 0, from, 8);
+        return;
+    }
+    if (size < 7) return;
+    if ((unsigned char)data[0] != 0xfe) return;
+    if ((unsigned char)data[1] != 0xfd) return;
+    if (report->retryCount > 0) report->retryCount = 0;
+    id = data + 3;
+    tag = data[2];
+    payload = data + 7;
+    size -= 7;
+    GsReport_InitPacketHeader(&buffer, tag, (unsigned char *)id);
+    switch (tag) {
+    case 0:
+        GsReport_AppendRequestedValues(report, &buffer, (unsigned char *)payload, size);
+        break;
+    case 1:
+        if (size >= 13 && report->addressFound != 0) {
+            GsReport_UpdateEndpointAndNotify(report, (char *)(payload + size - 13));
+        }
+        GsReport_AppendChallengeReply(report, &buffer, (char *)payload, size);
+        break;
+    case 2:
+        if (size > 32) size = 32;
+        buffer.data[0] = 5;
+        memcpy(buffer.data + buffer.len, payload, size);
+        buffer.len += size;
+        break;
+    case 4:
+        /* An error number and a text. */
+        if (report->retryCount == -1) return;
+        for (i = 0; i < 4; i++) if (id[i] != report->id[i]) return;
+        if (size < 2) return;
+        report->retryCount = -1;
+        report->failed(payload[0], (char *)payload + 1, report->user);
+        return;
+    case 6:
+        /* A message with a number, which is sent back; a repeated one is dropped. */
+        for (i = 0; i < 4; i++) if (id[i] != report->id[i]) return;
+        if (size < 4) return;
+        buffer.data[0] = 7;
+        __memcpy(buffer.data + buffer.len, payload, 4);
+        buffer.len += 4;
+        __memcpy(&i, payload, 4);
+        if (GsReport_CheckAndRecordId(report, i) == 0) {
+            GsReport_DispatchClientMessage(report, (unsigned char *)payload + 4, size - 4);
+        }
+        break;
+    case 8:
+    default:
+        return;
+    }
+    Gs_SendDatagram(report->socket, &buffer, buffer.len, 0, from, 8);
 }

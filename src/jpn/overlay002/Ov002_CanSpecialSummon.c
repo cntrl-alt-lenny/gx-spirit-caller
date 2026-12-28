@@ -5,7 +5,7 @@
  *     bx  ip
  */
 
-extern int Ov002_CanSpecialSummonExceptSource(int arg0, int arg1);
+extern int Ov002_CanSpecialSummonExceptSource(int player, int sourceId);
 
 int Ov002_CanSpecialSummon(int a) {
     return Ov002_CanSpecialSummonExceptSource(a, 0x0);

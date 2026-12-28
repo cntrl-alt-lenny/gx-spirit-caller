@@ -10,7 +10,7 @@ void Ov004_FinishOldGameTrade(int isDone) {
 
         gSave.points -= OLD_GAME_PRICE(card);
         Card_Give(card, 1);
-        func_0202bbd0(card, 1);
+        Card_SetOldGameTradeMark(card, 1);
         Ov004_OpenDialog(&gOv004_Dialog, GameText_Get(TEXT_SAVING), DIALOG_AT_ONCE);
         Save_Write();
         Ov004_ShowCard(0);

@@ -6,12 +6,12 @@ extern int Card_IsArchfiend(int id);
 extern int Card_IsNinja(int id);
 extern int Card_IsElementalHero(int id);
 extern int Card_IsAncientGear(int id);
-extern int Ov002_IsNormalMonsterInSlot(int, int);
-extern int Ov002_SlotMatchesCardId(int, int, int);
-extern int Ov002_CanTribute(int self, int player, int slot);
-extern int Ov002_PassesAttackRestrictions(int, int, int mode);
+extern int Ov002_IsNormalMonsterInSlot(int player, int slot);
+extern int Ov002_SlotMatchesCardId(int a, int b, int c);
+extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
+extern int Ov002_PassesAttackRestrictions(int player, int slot, int declaring);
 extern int Ov002_PassesDirectAttackRestrictions(int player, int slot);
-extern int Ov002_GetSlotAttack(int, int);
+extern int Ov002_GetSlotAttack(int a, int b);
 extern int Ov002_GetSlotLevel(int player, int slot);
 
 int Ov002_FitsSlotOwnFaceUpTargetByCardRule(Ov002Effect *effect, int player, int slot) {
@@ -29,10 +29,10 @@ int Ov002_FitsSlotOwnFaceUpTargetByCardRule(Ov002Effect *effect, int player, int
     if (id == 0) {
         return 0;
     }
-    if (func_ov002_021c1e10(effect, player, slot) == 0) {
+    if (Ov002_CanTargetSlot(effect, player, slot) == 0) {
         return 0;
     }
-    if (func_ov002_021c1d64(effect, player, slot) != 0) {
+    if (Ov002_IsSlotUnaffectedByEffect(effect, player, slot) != 0) {
         return 0;
     }
     switch (effect->id) {

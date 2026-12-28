@@ -1,37 +1,37 @@
-typedef struct {
-    short x, y;
-    unsigned short touch, extra;
-} Touch;
+#include "game/touch_panel.h"
 
-extern char data_021a8394[];
-extern int data_021a83ac[];
+extern TpWork gTpWork;
+extern TpCalibration gTpCalibration; /* at 0x18 in gTpWork, under its own address */
 
-void TP_GetCalibratedPoint(Touch *dst, const Touch *src) {
-    if (*(unsigned short *)(data_021a8394 + 0x30) == 0) {
-        *dst = *src;
+/* A reading in pixels, kept on the screen. Without a calibration the reading stays as it is. */
+void TP_GetCalibratedPoint(TouchSample *result, const TouchSample *raw) {
+    if (gTpWork.calibrated == 0) {
+        *result = *raw;
         return;
     }
     {
-        int *cal = data_021a83ac;
+        TpCalibration *calibration = &gTpCalibration;
 
-        dst->touch = src->touch;
-        dst->extra = src->extra;
-        if (src->touch == 0) {
-            dst->x = 0;
-            dst->y = 0;
+        result->touch = raw->touch;
+        result->validity = raw->validity;
+        if (raw->touch == 0) {
+            result->x = 0;
+            result->y = 0;
             return;
         }
-        dst->x = (((long long)((unsigned short)src->x * 4) - cal[0]) * cal[2]) >> 22;
-        if (dst->x < 0) {
-            dst->x = 0;
-        } else if (dst->x > 255) {
-            dst->x = 255;
+        result->x = (((long long)((unsigned short)raw->x * 4) - calibration->x.origin) *
+                     calibration->x.scale) >> 22;
+        if (result->x < 0) {
+            result->x = 0;
+        } else if (result->x > 255) {
+            result->x = 255;
         }
-        dst->y = (((long long)((unsigned short)src->y * 4) - cal[3]) * cal[5]) >> 22;
-        if (dst->y < 0) {
-            dst->y = 0;
-        } else if (dst->y > 191) {
-            dst->y = 191;
+        result->y = (((long long)((unsigned short)raw->y * 4) - calibration->y.origin) *
+                     calibration->y.scale) >> 22;
+        if (result->y < 0) {
+            result->y = 0;
+        } else if (result->y > 191) {
+            result->y = 191;
         }
     }
 }

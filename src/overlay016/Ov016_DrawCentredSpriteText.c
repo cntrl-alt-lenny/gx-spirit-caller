@@ -1,6 +1,7 @@
 #include "game/ov016_core.h"
 
-/* Like Ov016_DrawSpriteText, with the text in the middle; the arithmetic is needed here too. */
+/* Like Ov016_DrawSpriteText, with the text in the middle. size: bytes of the buffer used for this
+ * text. The comment there explains the numbers that are multiplied and divided again. */
 void Ov016_DrawCentredSpriteText(int tile, char *buffer, char *text, int size) {
     int width = size / 8;           /* pixels */
     char *tiles;

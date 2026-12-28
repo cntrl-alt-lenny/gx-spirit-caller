@@ -6,12 +6,12 @@ typedef unsigned long long u64;
 /* Random numbers */
 extern struct {
     u64 state, multiplier, increment;
-} data_02102b84;
+} gRandom;
 
 static inline u32 GetRandom(u32 limit) {
-    data_02102b84.state =
-        data_02102b84.multiplier * data_02102b84.state + data_02102b84.increment;
-    return ((u64)(u32)(data_02102b84.state >> 32) * limit) >> 32;
+    gRandom.state =
+        gRandom.multiplier * gRandom.state + gRandom.increment;
+    return ((u64)(u32)(gRandom.state >> 32) * limit) >> 32;
 }
 
 void Ov000_UpdateAmbience(void) {

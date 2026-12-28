@@ -1,27 +1,40 @@
 #include <nitro/mi.h>
+#include "game/dwc_http.h"
 
-typedef void *(*AllocFn)(const char *label, int size);
-typedef struct { char *data; char *cur; char *end; int size; } Buffer;
-typedef struct { char *name; int a; int size; AllocFn alloc; int b; int c; int d; } Params;
-extern char data_020fe9e4[];
-extern char data_020fe9fc[];
-extern int func_020414b0(char *self, Buffer *buf, int size);
-extern int func_02041248(char *self, const char *text);
-extern int func_020417e8(char *self);
-int DwcHttp_InitRequest(char *self, Params *params) {
-    AllocFn alloc = params->alloc;
-    MI_CpuFill8(self, 0, 0x1c10);
-    *(int *)(self + 0x1a2c) = -1;
-    *(int *)(self + 0x1a30) = -1;
-    *(Params *)(self + 0x1004) = *params;
-    *(void **)(self + 0x19c8) = alloc(data_020fe9e4, 0xb68);
-    if (*(void **)(self + 0x19c8) == 0) { *(int *)(self + 0x1020) = 1; return 1; }
-    *(void **)(self + 0x19cc) = alloc(data_020fe9fc, 0x5ea);
-    if (*(void **)(self + 0x19cc) == 0) { *(int *)(self + 0x1020) = 1; return 1; }
-    if (func_020414b0(self, (Buffer *)(self + 0x1a04), *(int *)(self + 0x100c)) == 0) { *(int *)(self + 0x1020) = 1; return 1; }
-    if (func_02041248(self, params->name) == 0) { *(int *)(self + 0x1020) = 1; return 1; }
-    *(int *)(self + 0x1020) = func_020417e8(self);
-    if (*(int *)(self + 0x1020) == 0) *(unsigned char *)(self + 0x1000) = 0xff;
-    return *(int *)(self + 0x1020);
+extern char gDwcHttpAllocLowRecvBufTag[]; /* "ALLOC http->lowrecvbuf" */
+extern char gDwcHttpAllocLowSendBufTag[]; /* "ALLOC http->lowsendbuf" */
+extern int DwcHttp_ParseUrl(DwcHttp *http, const char *url);
+
+/* Clears the block, takes a copy of params, allocates the buffers and writes the first lines of the
+ * request. Returns http->result: DWC_HTTP_OK or DWC_HTTP_ERROR_INIT. */
+int DwcHttp_InitRequest(DwcHttp *http, DwcHttpParams *params) {
+    DwcHttpAllocFunc alloc = params->alloc;
+
+    MI_CpuFill8(http, 0, sizeof(*http));
+    http->contentLength = -1;
+    http->bodyLength = -1;
+    http->params = *params;
+    http->lowRecvBuf = alloc(gDwcHttpAllocLowRecvBufTag, DWC_HTTP_RECV_SOCKET_SIZE);
+    if (http->lowRecvBuf == 0) {
+        http->result = DWC_HTTP_ERROR_INIT;
+        return 1;
+    }
+    http->lowSendBuf = alloc(gDwcHttpAllocLowSendBufTag, DWC_HTTP_SEND_SOCKET_SIZE);
+    if (http->lowSendBuf == 0) {
+        http->result = DWC_HTTP_ERROR_INIT;
+        return 1;
+    }
+    if (DwcHttp_AllocateBuffer(http, &http->reply, http->params.recvSize) == 0) {
+        http->result = DWC_HTTP_ERROR_INIT;
+        return 1;
+    }
+    if (DwcHttp_ParseUrl(http, params->url) == 0) {
+        http->result = DWC_HTTP_ERROR_INIT;
+        return 1;
+    }
+    http->result = DwcHttp_FormatRequest(http);
+    if (http->result == DWC_HTTP_OK) {
+        http->ready = 0xff;
+    }
+    return http->result;
 }
-

@@ -1,9 +1,16 @@
-/* Ov002_ResolveMacroCosmos: 0 while paused (d008c+208 bit0) or arg0 has no timer
- * (u16 +12); else delegate to Ov002_ResolveSummonNamedListChoice (arg1 passed through). */
-#include "ov002_core.h"
-extern int Ov002_ResolveSummonNamedListChoice(void *effect, int previous);
-int Ov002_ResolveMacroCosmos(void *arg0, int arg1) {
-    if (*(int *)(data_ov002_022d008c + 208) & 1) return 0;
-    if (*(u16 *)((char *)arg0 + 12) == 0) return 0;
-    return Ov002_ResolveSummonNamedListChoice(arg0, arg1);
+#include "../game/ov002_chain.h"
+#include "../game/ov002_turn.h"
+
+extern int Ov002_ResolveSummonNamedListChoice(Ov002Effect *effect, Ov002Effect *previous);
+
+/* Nothing while a battle is worked out, or when targets[2] is 0: the summon was declined or could
+ * not be offered. */
+int Ov002_ResolveMacroCosmos(Ov002Effect *effect, Ov002Effect *previous) {
+    if (TURN.flags & 1) {
+        return 0;
+    }
+    if (effect->targets[2] == 0) {
+        return 0;
+    }
+    return Ov002_ResolveSummonNamedListChoice(effect, previous);
 }

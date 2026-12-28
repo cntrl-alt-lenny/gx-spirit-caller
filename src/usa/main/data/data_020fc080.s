@@ -10,8 +10,8 @@
         .extern data_020fc5d4
         .extern data_020fc500
 
-        .global data_020fc080
-data_020fc080:
+        .global gRecipeListCardsScript
+gRecipeListCardsScript:
         .byte 0x00, 0x00, 0x00, 0xf1
         .word data_020fc478
         .byte 0x05, 0x00, 0x00, 0x00

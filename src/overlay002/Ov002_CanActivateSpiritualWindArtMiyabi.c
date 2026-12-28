@@ -1,9 +1,8 @@
-/* Ov002_CanActivateSpiritualWindArtMiyabi: sibling of Ov002_CanActivateOrderToSmash (different
- * fn-ptr). */
+#include "game/ov002_chain.h"
 
-extern int Ov002_CountSlotsWhere(void *effect, int (*test)());
-extern int Ov002_FitsSlotTributeByStats(void *effect, int player, int slot);
+extern int Ov002_CountSlotsWhere(void *effect, Ov002SlotTest test);
+extern int Ov002_FitsSlotTributeByStats(Ov002Effect *effect, int player, int slot);
 
-int Ov002_CanActivateSpiritualWindArtMiyabi(void *self) {
-    return Ov002_CountSlotsWhere(self, Ov002_FitsSlotTributeByStats) > 0;
+int Ov002_CanActivateSpiritualWindArtMiyabi(Ov002Effect *effect) {
+    return Ov002_CountSlotsWhere(effect, (Ov002SlotTest)Ov002_FitsSlotTributeByStats) > 0;
 }

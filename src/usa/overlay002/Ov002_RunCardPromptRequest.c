@@ -7,10 +7,10 @@ extern struct {
     char pad0[0xa0];
     u16 values[8];
     u16 reply[8];
-} data_ov002_022d0d8c;
-#define REQUEST data_ov002_022d0d8c
-extern char data_ov002_022cf098[];
-#define HAND_COUNT(p) (*(int *)(data_ov002_022cf098 + ((p) & 1) * sizeof(Ov002Player)))
+} gOv002_DuelRequestAndReply;
+#define REQUEST gOv002_DuelRequestAndReply
+extern char gOv002_HandCounts[];
+#define HAND_COUNT(p) (*(int *)(gOv002_HandCounts + ((p) & 1) * sizeof(Ov002Player)))
 
 enum {
     SOLEMN_JUDGMENT = 0x12fd,
@@ -32,15 +32,15 @@ enum {
 extern char *Card_GetTypeName(int type);
 extern char *Card_GetAttributeName(int attribute);
 extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_ShowOpponentSelection(int player, const char *selection);
+extern void Ov002_ShowOpponentSelection(int player, int selection);
 extern int Ov002_AskYesNo(int text);
 extern int Ov002_AskYesNoAboutCard(int question, int copy);
 extern int Ov002_AskFromFourOptions(int text, int first, int second, int third, int fourth,
-        int flags);
-extern int Ov002_FindCopyByCardId(int, unsigned int);
-extern int Ov002_CountMonsters(int);
+        u32 flags);
+extern int Ov002_FindCopyByCardId(int a, unsigned int b);
+extern int Ov002_CountMonsters(int player);
 extern int Ov002_GetEffectOptionMessage(int id, int index);
-extern int func_ov002_022819d8(int player);
+extern int Ov002_AiHasSpellDiscardCandidate(int player);
 extern int Ov002_AiGuessHandCardKind(int player, int handIndex);
 extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
 
@@ -59,7 +59,7 @@ int Ov002_RunCardPromptRequest(int player, int effectId, int value) {
                 REQUEST.reply[0] = 1;
                 break;
             case MAGIC_DRAIN:
-                REQUEST.reply[0] = func_ov002_022819d8(player);
+                REQUEST.reply[0] = Ov002_AiHasSpellDiscardCandidate(player);
                 break;
             case DARK_COFFIN:
                 REQUEST.reply[0] = HAND_COUNT(player) == 0;
@@ -93,7 +93,7 @@ int Ov002_RunCardPromptRequest(int player, int effectId, int value) {
     case 1:
         switch (effectId) {
         case AXE_OF_DESPAIR:
-            Ov002_ShowOpponentSelection(player, (const char *)0x1ac);
+            Ov002_ShowOpponentSelection(player, 0x1ac);
             break;
         case ULTIMATE_OFFERING:
         case DRAMATIC_RESCUE:
@@ -110,7 +110,7 @@ int Ov002_RunCardPromptRequest(int player, int effectId, int value) {
             }
             break;
         case DNA_SURGERY:
-            Ov002_ShowOpponentSelection(player, Card_GetTypeName(value));
+            Ov002_ShowOpponentSelection(player, (int)Card_GetTypeName(value));
             break;
         case EFFECT_KEY_OPPONENT_CHOICE:
             Ov002_AskYesNo(0xe1);
@@ -161,7 +161,7 @@ int Ov002_RunCardPromptRequest(int player, int effectId, int value) {
         case DNA_TRANSPLANT:
         case 0x197d:
         case 0x19c2:
-            Ov002_ShowOpponentSelection(player, Card_GetAttributeName(value));
+            Ov002_ShowOpponentSelection(player, (int)Card_GetAttributeName(value));
             break;
         case SIXTH_SENSE:
             count = 0;

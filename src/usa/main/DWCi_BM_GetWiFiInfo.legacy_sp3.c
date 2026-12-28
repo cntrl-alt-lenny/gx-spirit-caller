@@ -1,24 +1,18 @@
-extern char data_0219d99c[];
-extern char data_0219d9a1[];
-extern char data_0219d9a6[];
+#include "../game/dwc_session.h"
+
+extern char gDwcBackupWifiInfo[];
+extern char gDwcBackupWifiInfo_PackedTempUserId[];
+extern char gDwcBackupWifiInfo_PackedPassword[];
 extern char data_0219d9a8[];
-extern void func_02094688(const void *src, void *dst, int n);
 
-typedef struct {
-    unsigned long long a;
-    unsigned long long b;
-    unsigned short info;
-    char tail[2];
-} Record;
-
-void DWCi_BM_GetWiFiInfo(Record *rec) {
-    func_02094688(data_0219d99c, rec, 6);
-    rec->a &= 0x7ffffffffffULL;
-    func_02094688(data_0219d9a1, &rec->b, 6);
-    rec->b >>= 3;
-    rec->b &= 0x7ffffffffffULL;
-    func_02094688(data_0219d9a6, &rec->info, 2);
-    rec->info >>= 6;
-    rec->info &= 0x3ff;
-    func_02094688(data_0219d9a8, rec->tail, 2);
+void DWCi_BM_GetWiFiInfo(DwcConsoleId *id) {
+    func_02094688(gDwcBackupWifiInfo, id, 6);
+    id->userId &= 0x7ffffffffffULL;
+    func_02094688(gDwcBackupWifiInfo_PackedTempUserId, &id->newUserId, 6);
+    id->newUserId >>= 3;
+    id->newUserId &= 0x7ffffffffffULL;
+    func_02094688(gDwcBackupWifiInfo_PackedPassword, &id->unk10, 2);
+    id->unk10 >>= 6;
+    id->unk10 &= 0x3ff;
+    func_02094688(data_0219d9a8, &id->unk12, 2);
 }

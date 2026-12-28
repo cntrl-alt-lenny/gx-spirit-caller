@@ -1,5 +1,6 @@
 /* Bit 15 at offset 2 selects the spell or trap to destroy instead of the monster to send. */
 
+struct Ov002Effect;
 extern int Ov002_FitsSlotDestroyOtherSpellTrap(void *effect, int player, int slot);
 extern int Ov002_FitsSlotSendSpecifiedOwnMonster(void *effect, int player, int slot);
 

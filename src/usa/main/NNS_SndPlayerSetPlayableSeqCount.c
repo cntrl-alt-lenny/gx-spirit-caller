@@ -1,5 +1,5 @@
-extern char data_021a4bec[];
+extern char gNNSi_SndPlayers_PlayableSeqCount[];
 
 void NNS_SndPlayerSetPlayableSeqCount(int idx, int v) {
-    *(int *)(data_021a4bec + idx * 0x24) = (unsigned short)v;
+    *(int *)(gNNSi_SndPlayers_PlayableSeqCount + idx * 0x24) = (unsigned short)v;
 }

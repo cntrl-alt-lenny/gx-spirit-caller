@@ -2,7 +2,7 @@
 
 extern unsigned int Card_GetAttribute(int id);
 extern int Card_IsMonster(int id);
-extern int Ov002_CardHasAttribute(int, int);
+extern int Ov002_CardHasAttribute(int a, int b);
 
 void Ov002_ListCardsForSameAttributeGraveMonsters(int player, int effectId, int unusedFilter) {
     int idx = 0;

@@ -5,24 +5,24 @@
 
 extern void GraphicsLoad_WriteMap(BackgroundLoad *load, BackgroundBlock *block);
 extern int GraphicsLoad_GetMapBlockOffset(BackgroundLoad *load, int x, int y);
-extern void func_0208f5c8(void *src, int offset, u32 size);
+extern void Vram_LoadSubBg3Tiles(void *src, int offset, u32 size);
 extern void GX_LoadBG3Char(void *src, int offset, u32 size);
-extern void func_0208f698(void *src, int offset, u32 size);
+extern void Vram_LoadSubBg2Tiles(void *src, int offset, u32 size);
 extern void GX_LoadBG2Char(void *src, int offset, u32 size);
 extern void GXS_LoadBG1Char(void *src, int offset, u32 size);
 extern void GX_LoadBG1Char(void *src, int offset, u32 size);
-extern void func_0208f838(void *src, int offset, u32 size);
-extern void func_0208f8a0(void *src, int offset, u32 size);
-extern void func_0208f908(void *src, int offset, u32 size);
-extern void func_0208f9d8(void *src, int offset, u32 size);
+extern void Vram_LoadSubBg0Tiles(void *src, int offset, u32 size);
+extern void Vram_LoadBg0Tiles(void *src, int offset, u32 size);
+extern void Vram_LoadSubBg3Map(void *src, int offset, u32 size);
+extern void Vram_LoadSubBg2Map(void *src, int offset, u32 size);
 extern void GX_LoadBG2Scr(void *src, int offset, u32 size);
 
 int GraphicsLoad_LoadBackground(BackgroundLoad *load, BackgroundBlock *block) {
-    int size;
-    u16 *data;
+    int tileStart;
+    char *map;
 
-    data = block->map;
-    size = (block->mapSize + 3) & ~3;
+    map = (char *)block->map;
+    tileStart = (block->mapSize + 3) & ~3;
     load->format = block->format;
     load->subformat = block->subformat;
     load->mapWidth = (u8)block->width;
@@ -94,47 +94,48 @@ int GraphicsLoad_LoadBackground(BackgroundLoad *load, BackgroundBlock *block) {
         }
     }
     if (load->tileOffset != -1 && !load->keepTiles && block->tileSize != 0) {
-        DC_FlushRange((char *)data + size, block->tileSize);
+        DC_FlushRange(map + tileStart, block->tileSize);
+        /* From format 10 on this data goes to where a layer has its map, not its tiles. */
         if (block->format >= 10) {
             switch (load->layer) {
-            case 2:
-                GX_LoadBG2Scr((char *)data + size, load->tileOffset, block->tileSize);
+            case LAYER_BG2:
+                GX_LoadBG2Scr(map + tileStart, load->tileOffset, block->tileSize);
                 break;
-            case 3:
-                GX_LoadBG3Scr((char *)data + size, load->tileOffset, block->tileSize);
+            case LAYER_BG3:
+                GX_LoadBG3Scr(map + tileStart, load->tileOffset, block->tileSize);
                 break;
-            case 7:
-                func_0208f9d8((char *)data + size, load->tileOffset, block->tileSize);
+            case LAYER_DB_BG2:
+                Vram_LoadSubBg2Map(map + tileStart, load->tileOffset, block->tileSize);
                 break;
-            case 8:
-                func_0208f908((char *)data + size, load->tileOffset, block->tileSize);
+            case LAYER_DB_BG3:
+                Vram_LoadSubBg3Map(map + tileStart, load->tileOffset, block->tileSize);
                 break;
             }
         } else {
             switch (load->layer) {
-            case 0:
-                func_0208f8a0((char *)data + size, load->tileOffset, block->tileSize);
+            case LAYER_BG0:
+                Vram_LoadBg0Tiles(map + tileStart, load->tileOffset, block->tileSize);
                 break;
-            case 1:
-                GX_LoadBG1Char((char *)data + size, load->tileOffset, block->tileSize);
+            case LAYER_BG1:
+                GX_LoadBG1Char(map + tileStart, load->tileOffset, block->tileSize);
                 break;
-            case 2:
-                GX_LoadBG2Char((char *)data + size, load->tileOffset, block->tileSize);
+            case LAYER_BG2:
+                GX_LoadBG2Char(map + tileStart, load->tileOffset, block->tileSize);
                 break;
-            case 3:
-                GX_LoadBG3Char((char *)data + size, load->tileOffset, block->tileSize);
+            case LAYER_BG3:
+                GX_LoadBG3Char(map + tileStart, load->tileOffset, block->tileSize);
                 break;
-            case 5:
-                func_0208f838((char *)data + size, load->tileOffset, block->tileSize);
+            case LAYER_DB_BG0:
+                Vram_LoadSubBg0Tiles(map + tileStart, load->tileOffset, block->tileSize);
                 break;
-            case 6:
-                GXS_LoadBG1Char((char *)data + size, load->tileOffset, block->tileSize);
+            case LAYER_DB_BG1:
+                GXS_LoadBG1Char(map + tileStart, load->tileOffset, block->tileSize);
                 break;
-            case 7:
-                func_0208f698((char *)data + size, load->tileOffset, block->tileSize);
+            case LAYER_DB_BG2:
+                Vram_LoadSubBg2Tiles(map + tileStart, load->tileOffset, block->tileSize);
                 break;
-            case 8:
-                func_0208f5c8((char *)data + size, load->tileOffset, block->tileSize);
+            case LAYER_DB_BG3:
+                Vram_LoadSubBg3Tiles(map + tileStart, load->tileOffset, block->tileSize);
                 break;
             }
         }

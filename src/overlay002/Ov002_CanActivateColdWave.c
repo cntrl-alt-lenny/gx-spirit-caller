@@ -1,6 +1,6 @@
 #include "ov002_core.h"
 
-extern char data_ov002_022cf288[];
+extern char gOv002_Duel_PlayerFlags[];
 
 int Ov002_CanActivateColdWave(struct Ov002Self *self)
 {
@@ -10,6 +10,6 @@ int Ov002_CanActivateColdWave(struct Ov002Self *self)
     if (D016C->f_cf8 != 2)
         return 0;
     bit0 = self->b0 & 1;
-    val = *(int *)(data_ov002_022cf288 + bit0 * 0x868);
+    val = *(int *)(gOv002_Duel_PlayerFlags + bit0 * 0x868);
     return (((unsigned)val >> 20) & 1) == 0;
 }

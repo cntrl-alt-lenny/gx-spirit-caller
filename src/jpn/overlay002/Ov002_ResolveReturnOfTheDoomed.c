@@ -1,35 +1,31 @@
-#include "game/ov002_choice_ids.h"
+#include "../game/ov002_effect_steps.h"
 
-extern void Ov002_ShowPrompt(unsigned int player, int text);
-extern void Ov002_OpenCardList(unsigned int player, int mode, unsigned short card, int filter);
-extern int Ov002_GetChosenListCard(void);
-extern int func_ov002_021d7c1c(void *self, unsigned int player, int card);
-extern void Ov002_AddPlayerEffect(unsigned int player, unsigned short a1, int a2, int a3);
-extern int Ov002_ListCards(unsigned int player, unsigned short card, int filter);
-extern char data_ov002_022ce1a8[];
-extern char data_ov002_022d008c[];
+/* Return a card from the player's grave to the hand, or to the Fusion Deck for a Fusion Monster. */
+extern int Ov002_ReturnGraveCardToHandOrExtra(Ov002Effect *effect, u32 player, Ov002CardWord *card);
+extern void Ov002_AddPlayerEffect(int player, int effectId, int kindAndParameter, int value);
 
-int Ov002_ResolveReturnOfTheDoomed(void *arg0) {
-    if (*(int *)(data_ov002_022d008c + 0xCF8) != 5) {
-        if (((unsigned int)(*(unsigned short *)((char *)arg0 + 4) << 0x1D) >> 0x1F) != 0) {
+/* Before the End Phase, only mark the player for this turn. In the End Phase, let the player choose
+ * a listed card and take it back. */
+int Ov002_ResolveReturnOfTheDoomed(Ov002Effect *effect) {
+    if (TURN.phase != END_PHASE) {
+        if (effect->effectNegated) {
             return 0;
         }
-        Ov002_AddPlayerEffect((unsigned int)(*(unsigned short *)((char *)arg0 + 2) << 0x1F) >> 0x1F, *(unsigned short *)((char *)arg0 + 0), 1, 0);
+        Ov002_AddPlayerEffect(effect->player, effect->id, 1, 0);
         return 0;
     }
-    switch (*(int *)(data_ov002_022ce1a8 + 0x5A8)) {
-    case 0x80:
-        if (Ov002_ListCards((unsigned int)(*(unsigned short *)((char *)arg0 + 2) << 0x1F) >> 0x1F, *(unsigned short *)((char *)arg0 + 0), 0) == 0) {
+    switch (EFFECTS.resolveResult) {
+    case RESOLVE_BEGIN:
+        if (Ov002_ListCards(effect->player, effect->id, 0) == 0) {
             return 0;
         }
-        Ov002_ShowPrompt((unsigned int)(*(unsigned short *)((char *)arg0 + 2) << 0x1F) >> 0x1F, 0x4D);
-        return 0x7F;
-    case 0x7F:
-        Ov002_OpenCardList((unsigned int)(*(unsigned short *)((char *)arg0 + 2) << 0x1F) >> 0x1F,
-                LIST_CHOOSE_ONE, *(unsigned short *)((char *)arg0 + 0), 0);
-        return 0x7E;
-    case 0x7E:
-        func_ov002_021d7c1c(arg0, (unsigned int)(*(unsigned short *)((char *)arg0 + 2) << 0x1F) >> 0x1F, Ov002_GetChosenListCard());
+        Ov002_ShowPrompt(effect->player, MSG_MONSTER_TO_HAND);
+        return 0x7f;
+    case 0x7f:
+        Ov002_OpenCardList(effect->player, LIST_CHOOSE_ONE, effect->id, 0);
+        return 0x7e;
+    case 0x7e:
+        Ov002_ReturnGraveCardToHandOrExtra(effect, effect->player, Ov002_GetChosenListCard());
         return 0x78;
     default:
         return 0;

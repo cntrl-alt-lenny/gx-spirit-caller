@@ -1,44 +1,48 @@
 #include <nitro/os_cache.h>
+#include "game/library_objects.h"
 
-typedef unsigned int u32;
-extern int SND_GetWaveDataAddress(char *arr, int idx);
-extern int SND_GetWaveDataCount(void *p);
-extern void *NNS_SndHeapAlloc(void *self, int size, int param3, int param4, int param5);
-extern void SingleWaveDisposeCallback(int a0, int a1, int a2, int a3);
-extern int NNS_SndArcReadFile(u32 idx, void *dst, u32 n, int off);
-extern void SND_SetWaveDataAddress(char *param0, int param1, int param2);
+extern int SND_GetWaveDataAddress(SndWaveArc *waveArc, int index);
+extern int SND_GetWaveDataCount(SndWaveArc *waveArc);
+extern void *NNS_SndHeapAlloc(SndHeap *heap, int size, SndHeapDisposeCallback dispose, int arg1,
+    int arg2);
+extern void SingleWaveDisposeCallback(void *memory, int size, int waveArc, int index);
+extern int NNS_SndArcReadFile(unsigned int file, void *dst, unsigned int size, int offset);
+extern void SND_SetWaveDataAddress(SndWaveArc *waveArc, int index, int address);
 
-int LoadSingleWave(char *a, u32 b, u32 c, void *d) {
-    u32 size;
-    u32 start;
-    u32 end;
-    u32 count;
-    int *row;
-    void *buf;
+/* Loads one wave of a wave archive. 1 when it is in memory. With a NULL heap a missing wave is not
+ * loaded and 0 is returned. */
+int LoadSingleWave(SndWaveArc *waveArc, unsigned int index, unsigned int file, SndHeap *heap) {
+    unsigned int size;
+    unsigned int start;
+    unsigned int end;
+    unsigned int count;
+    unsigned int *offsets;
+    void *buffer;
 
-    if (SND_GetWaveDataAddress(a, b) != 0) {
+    if (SND_GetWaveDataAddress(waveArc, index) != 0) {
         return 1;
     }
-    count = SND_GetWaveDataCount(a);
-    row = (int *)(a + (*(int *)(a + 0x38) + b) * 4);
-    start = row[15];
-    if (b < count - 1) {
-        end = row[16];
+    count = SND_GetWaveDataCount(waveArc);
+    /* The file offsets follow the addresses. */
+    offsets = (unsigned int *)((char *)waveArc + (waveArc->waveCount + index) * 4);
+    start = offsets[15]; /* 15 words: the header */
+    if (index < count - 1) {
+        end = offsets[16];
     } else {
-        end = *(u32 *)(a + 8);
+        end = waveArc->fileSize;
     }
     size = end - start;
-    if (d == 0) {
+    if (heap == 0) {
         return 0;
     }
-    buf = NNS_SndHeapAlloc(d, size + 0x20, (int)SingleWaveDisposeCallback, (int)a, b);
-    if (buf == 0) {
+    buffer = NNS_SndHeapAlloc(heap, size + 0x20, SingleWaveDisposeCallback, (int)waveArc, index);
+    if (buffer == 0) {
         return 0;
     }
-    if (size != NNS_SndArcReadFile(c, buf, size, start)) {
+    if (size != NNS_SndArcReadFile(file, buffer, size, start)) {
         return 0;
     }
-    DC_StoreRange(buf, size);
-    SND_SetWaveDataAddress(a, b, (int)buf);
+    DC_StoreRange(buffer, size);
+    SND_SetWaveDataAddress(waveArc, index, (int)buffer);
     return 1;
 }

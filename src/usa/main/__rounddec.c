@@ -1,25 +1,22 @@
-typedef struct {
-    unsigned char negative, unk01;
-    short power10;
-    unsigned char used, digitBytes[32];
-} BaseTen;
+/* Rounds a number to its first `count` digits. */
+#include "game/base_ten.h"
 
-extern int __must_round(BaseTen *, int);
-extern void __dorounddecup(BaseTen *, int);
+extern int __must_round(const BaseTen *number, int count);
+extern void __dorounddecup(BaseTen *number, int count);
 
-void __rounddec(BaseTen *p, int count) {
-    int round;
+void __rounddec(BaseTen *number, int count) {
+    int direction;
 
     if (count <= 0) {
         return;
     }
-    if (count >= p->used) {
+    if (count >= number->used) {
         return;
     }
-    round = __must_round(p, count);
-    p->used = count;
-    if (round < 0) {
+    direction = __must_round(number, count);
+    number->used = count;
+    if (direction < 0) {
         return;
     }
-    __dorounddecup(p, count);
+    __dorounddecup(number, count);
 }

@@ -3,7 +3,7 @@
 extern int Card_IsMonster(int id);
 extern unsigned int Card_GetIcon(int id);
 extern int Ov002_GetEffectDamageSides(Ov002Effect *self);
-extern char data_ov002_022cf178[];
+extern char gOv002_HandCounts[];
 
 int Ov002_CanActivateReplyToEffectDamage(Ov002Effect *effect, Ov002Effect *previous) {
     if (previous == 0) {
@@ -18,7 +18,7 @@ int Ov002_CanActivateReplyToEffectDamage(Ov002Effect *effect, Ov002Effect *previ
         }
     }
     if (effect->id == TRAP_OF_BOARD_ERASER) {
-        if (*(int *)(data_ov002_022cf178 + ((1 - effect->player) & 1) * 0x868) == 0) {
+        if (*(int *)(gOv002_HandCounts + ((1 - effect->player) & 1) * 0x868) == 0) {
             return 0;
         }
     }

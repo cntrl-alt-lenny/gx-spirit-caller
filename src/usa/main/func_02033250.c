@@ -1,26 +1,19 @@
-typedef struct {
-    char           _pad[0xc];
-    unsigned short name[0x1a];
-} info_020332a4_t;
+#include <nitro/mi.h>
 
-typedef struct {
-    char            _pad[0xdf4];
-    info_020332a4_t info;
-} obj_020332a4_t;
+#include "../game/wifi_session.h"
 
-extern void MI_CpuFill8(void *p, int v, int size);
-
-void func_02033250(obj_020332a4_t *o, const unsigned short *src) {
-    info_020332a4_t *info = &o->info;
+/* Copies the name up to its end or DWC_PLAYER_NAME_SIZE - 1 characters. */
+void Wifi_SetPlayerName(WifiSession *session, const unsigned short *name) {
+    WifiPlayer *player = &session->player;
     int i;
 
-    MI_CpuFill8(info->name, 0, sizeof(info->name));
-    for (i = 0; i < 0x1a; i++) {
-        if (src[i] == 0) {
-            info->name[i] = 0;
+    MI_CpuFill8(player->playerName, 0, sizeof(player->playerName));
+    for (i = 0; i < DWC_PLAYER_NAME_SIZE; i++) {
+        if (name[i] == 0) {
+            player->playerName[i] = 0;
             break;
         }
-        info->name[i] = src[i];
+        player->playerName[i] = name[i];
     }
-    info->name[0x19] = 0;
+    player->playerName[DWC_PLAYER_NAME_SIZE - 1] = 0;
 }

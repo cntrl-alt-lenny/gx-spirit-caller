@@ -1,19 +1,21 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_FindExtremeMonsterStat(unsigned short *, unsigned short *out);
+extern int Ov002_FindExtremeMonsterStat(Ov002Effect *effect, u16 *out);
 extern int Ov002_GetFittingSlots(void *effect);
 extern int Ov002_IsTargetPicked(void);
-extern int Ov002_DestroySlots(int, int);
-extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
+extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
+extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 
-int Ov002_ResolveDestroyByExtremeStat(Ov002Effect *effect, int unusedPrevious) {
+/* Destroys the monster that stands out by the card's stat. On a tie Bottomless Shifting Sand
+ * destroys every fitting monster and other cards let the player pick one. */
+int Ov002_ResolveDestroyByExtremeStat(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     if (effect->effectNegated) {
         return 0;
     }
     switch (EFFECTS.resolveResult) {
     case RESOLVE_BEGIN:
         effect->unk7 = 0;
-        effect->targets[0] = Ov002_FindExtremeMonsterStat((u16 *)effect, 0);
+        effect->targets[0] = Ov002_FindExtremeMonsterStat(effect, 0);
         if (effect->targets[0] == 0xffff) {
             return 0;
         }
@@ -42,13 +44,13 @@ int Ov002_ResolveDestroyByExtremeStat(Ov002Effect *effect, int unusedPrevious) {
         if (Ov002_IsTargetPicked() == 0) {
             return 0x7f;
         }
-        int sum = DUEL.selectedArea + DUEL.selectedIndex;
-        int side = DUEL.selectedPlayer;
-        EFFECTS.targetIndex = 1 << (sum + (side << 4));
+        int slot = DUEL.selectedArea + DUEL.selectedIndex;
+        int player = DUEL.selectedPlayer;
+        EFFECTS.targetIndex = 1 << (slot + (player << 4));
         return 0x78;
     }
     case 0x78:
-        Ov002_DestroySlots((int)effect, EFFECTS.targetIndex);
+        Ov002_DestroySlots(effect, EFFECTS.targetIndex);
         return 0;
     default:
         return 0;

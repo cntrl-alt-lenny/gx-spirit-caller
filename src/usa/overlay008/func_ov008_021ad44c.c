@@ -1,6 +1,7 @@
 extern unsigned int Touch_IsReleased(void);
 extern unsigned int Touch_IsHeld(void);
-extern int Sound_PlayEffect(int a0, int r1, int r2, int r3);
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int a0, int r1, int r2, int r3);
 extern void Ov008_UpdateInfoForPack(void);
 extern void Ov008_LoadScrolledPacks(int count, int direction);
 extern void Ov008_OrderAll(void);

@@ -1,15 +1,13 @@
-/* Ov002_FitsSlotDarkScorpionChickTheYellow: card.id guard, require func_ov002_021c1e10, then report
- * whether func_ov002_021c1d64 is clear (sibling of Ov002_FitsSlotMonsterTarget w/o the
+/* Ov002_FitsSlotDarkScorpionChickTheYellow: card.id guard, require Ov002_CanTargetSlot, then report
+ * whether Ov002_IsSlotUnaffectedByEffect is clear (sibling of Ov002_FitsSlotMonsterTarget w/o the
  * idx guard). */
-#include "../game/ov002_duel.h"
+#include "../game/ov002_effect_steps.h"
 
-extern int func_ov002_021c1e10(void *card, int side, int slot);
-extern int func_ov002_021c1d64(void *self, int player, int idx);
-int Ov002_FitsSlotDarkScorpionChickTheYellow(void *self, int player, int idx) {
-    Ov002Slot *sr = &data_ov002_022cf08c.players[player & 1].slots[idx];
+int Ov002_FitsSlotDarkScorpionChickTheYellow(Ov002Effect *effect, int player, int idx) {
+    Ov002Slot *sr = &gOv002_Duel.players[player & 1].slots[idx];
     if (sr->card.id == 0)
         return 0;
-    if (func_ov002_021c1e10(self, player, idx) == 0)
+    if (Ov002_CanTargetSlot(effect, player, idx) == 0)
         return 0;
-    return func_ov002_021c1d64(self, player, idx) == 0;
+    return Ov002_IsSlotUnaffectedByEffect(effect, player, idx) == 0;
 }

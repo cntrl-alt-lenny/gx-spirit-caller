@@ -1,8 +1,8 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_battle.h"
 
-extern void *Ov002_GetCardWordByCopy(unsigned int copy);
-extern int Card_IsMonster(unsigned int id);
+extern void *Ov002_GetCardWordByCopy(int copy);
+extern int Card_IsMonster(int id);
 
 int Ov002_CanActivateEnemyOwnedMonsterToGrave(Ov002Effect *effect) {
     DestructionEvent *details = (DestructionEvent *)&effect->value;

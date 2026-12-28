@@ -1,103 +1,87 @@
 #include <nitro/mi.h>
 #include <nitro/os_irq.h>
 #include <nitro/wcm.h>
+#include "game/library_objects.h"
+#include "../game/wireless_library.h"
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef struct {
-    u8 pad[0x3c];
-    u16 field3c;
-    u8 tail[0x82];
-} Record;
+#define WEP_KEY_SIZE 0x50
+#define RATES_1_AND_2_MBIT 3    /* (guess) bits 0 and 1 of the rates */
 
-typedef struct {
-    u8 mode;
-    u8 value;
-    u8 data[0x50];
-} Options;
+typedef struct WepOptions {
+    unsigned char mode;         /* 0: no key */
+    unsigned char keyId;        /* (guess) as WcmWork.wepKeyId */
+    unsigned char key[WEP_KEY_SIZE];
+} WepOptions;
 
-typedef struct {
-    u8 pad0[0x2140];
-    u8 record[0x2e];
-    u16 flags;
-    u16 resultFlags;
-    u8 pad1[0x8e];
-    u8 data[0x50];
-    u8 mode;
-    u8 value;
-    u8 pad2[0xe];
-    int state;
-    u8 pad3[0x1c];
-    u16 result;
-} Context;
-
-extern Context *gWcmWork; /* The primitive returns the saved interrupt mask in r0. */
+extern WcmWork *gWcmWork;
 extern void func_02094688(const void *src, void *dst, unsigned int size);
 extern unsigned int WCM_UpdateOption(unsigned int flags);
-extern void WcmWmcbCommon(void *self);
-extern int WM_SetLifeTime(int callback, int b, int c, int d, unsigned short e);
+extern void WcmWmcbCommon(WmEvent *event);
 
-int WCM_ConnectAsync(Record *record, Options *options, unsigned int flags) {
-    int mask = OS_DisableIrq();
-    Context *ctx = gWcmWork;
+/* Begins to join an access point; WcmWmcbCommon does the steps after the first. Without wep no key
+ * is used. Returns a WCM_RESULT_. */
+int WCM_ConnectAsync(WcmBssDesc *bssDesc, WepOptions *wep, unsigned int flags) {
+    int irq = OS_DisableIrq();
+    WcmWork *work = gWcmWork;
 
-    if (ctx == 0) {
-        OS_RestoreIrq(mask);
-        return 1;
+    if (work == 0) {
+        OS_RestoreIrq(irq);
+        return WCM_RESULT_FAILED;
     }
-    switch (ctx->state) {
-    case 3:
-        if (record == 0) {
-            OS_RestoreIrq(mask);
-            return 1;
+    switch (work->phase) {
+    case WCM_PHASE_IDLE:
+        if (bssDesc == 0) {
+            OS_RestoreIrq(irq);
+            return WCM_RESULT_FAILED;
         }
-        if (record->field3c != 0) {
-            OS_RestoreIrq(mask);
-            return 1;
+        if (bssDesc->gameInfoLength != 0) {
+            OS_RestoreIrq(irq);
+            return WCM_RESULT_FAILED;
         }
-        if (options != 0) {
-            if (options->mode >= 4 || options->value >= 4) {
-                OS_RestoreIrq(mask);
-                return 1;
+        if (wep != 0) {
+            if (wep->mode >= 4 || wep->keyId >= 4) {
+                OS_RestoreIrq(irq);
+                return WCM_RESULT_FAILED;
             }
-            gWcmWork->mode = options->mode;
-            gWcmWork->value = options->value;
-            if (gWcmWork->mode == 0) {
-                MI_CpuFill8(gWcmWork->data, 0, 0x50);
+            gWcmWork->wepMode = wep->mode;
+            gWcmWork->wepKeyId = wep->keyId;
+            if (gWcmWork->wepMode == 0) {
+                MI_CpuFill8(gWcmWork->wepKey, 0, WEP_KEY_SIZE);
             } else {
-                func_02094688(options->data, gWcmWork->data, 0x50);
+                func_02094688(wep->key, gWcmWork->wepKey, WEP_KEY_SIZE);
             }
         } else {
-            MI_CpuFill8(ctx->data, 0, 0x52);
+            /* wepMode and wepKeyId follow the key */
+            MI_CpuFill8(work->wepKey, 0, WEP_KEY_SIZE + 2);
         }
-        func_02094688(record, gWcmWork->record, 0xc0);
-        gWcmWork->resultFlags = gWcmWork->flags | 3;
+        func_02094688(bssDesc, gWcmWork->bssDesc, WCM_BSS_DESC_SIZE);
+        gWcmWork->bss.supportedRates = gWcmWork->bss.basicRates | RATES_1_AND_2_MBIT;
         WCM_UpdateOption(flags);
         break;
-    case 8:
-        OS_RestoreIrq(mask);
-        return 2;
-    case 9:
-        OS_RestoreIrq(mask);
-        return 0;
+    case WCM_PHASE_CONNECTING:
+        OS_RestoreIrq(irq);
+        return WCM_RESULT_IN_PROGRESS;
+    case WCM_PHASE_CONNECTED:
+        OS_RestoreIrq(irq);
+        return WCM_RESULT_OK;
     default:
-        OS_RestoreIrq(mask);
-        return 1;
+        OS_RestoreIrq(irq);
+        return WCM_RESULT_FAILED;
     }
     switch (WM_SetLifeTime((int)WcmWmcbCommon, 0xffff, 0x50, 0xffff, 0xffff)) {
-    case 2:
-        WcmSetPhase(8);
-        gWcmWork->result = 5;
+    case WM_ERRCODE_OPERATING:
+        WcmSetPhase(WCM_PHASE_CONNECTING);
+        gWcmWork->notifyId = WCM_NOTICE_CONNECT;
         break;
-    case 8:
-        OS_RestoreIrq(mask);
-        return 4;
-    case 3:
+    case WM_ERRCODE_FIFO_ERROR:
+        OS_RestoreIrq(irq);
+        return WCM_RESULT_FIFO_ERROR;
+    case WM_ERRCODE_ILLEGAL_STATE:
     default:
-        WcmSetPhase(11);
-        OS_RestoreIrq(mask);
-        return 7;
+        WcmSetPhase(WCM_PHASE_FATAL);
+        OS_RestoreIrq(irq);
+        return WCM_RESULT_FATAL;
     }
-    OS_RestoreIrq(mask);
-    return 3;
+    OS_RestoreIrq(irq);
+    return WCM_RESULT_STARTED;
 }

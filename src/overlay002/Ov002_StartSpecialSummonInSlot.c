@@ -1,6 +1,6 @@
 #include "game/ov002_summon.h"
 
-extern int Ov002_FindInHand(u32, u32);
+extern int Ov002_FindInHand(u32 player, u32 copy);
 extern void Ov002_PayChainEnergyCost(int player);
 extern void Ov002_BeginSummonPlacement(void);
 

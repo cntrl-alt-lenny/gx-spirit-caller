@@ -1,5 +1,5 @@
-extern int data_021a845c;
+extern int gCardEnabled;
 
 int CARD_IsEnabled(void) {
-    return data_021a845c;
+    return gCardEnabled;
 }

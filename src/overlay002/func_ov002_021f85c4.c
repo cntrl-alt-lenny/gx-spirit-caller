@@ -1,7 +1,6 @@
 #include "game/ov002_effect_steps.h"
 
-extern void Ov002_AddPlayerEffect(unsigned int player, unsigned int lit, unsigned int one,
-        unsigned int fld);
+extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
 
 int func_ov002_021f85c4(Ov002Effect *effect) {
     Ov002_AddPlayerEffect(effect->player, 0x16be, 1, effect->copy);

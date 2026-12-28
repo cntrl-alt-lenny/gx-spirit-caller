@@ -2,25 +2,25 @@
 
         .bss
 
-        .global data_021aa050
-data_021aa050:
+        .global gRuntimeSignalMutex
+gRuntimeSignalMutex:
         .space 0x30
-        .global data_021aa080
-data_021aa080:
+        .global gStderrBuffer
+gStderrBuffer:
         .space 0x100
-        .global data_021aa180
-data_021aa180:
+        .global gStdoutBuffer
+gStdoutBuffer:
         .space 0x100
-        .global data_021aa280
-data_021aa280:
+        .global gStdinBuffer
+gStdinBuffer:
         .space 0x100
-        .global data_021aa380
-data_021aa380:
+        .global gErrno
+gErrno:
         .space 0x4
-        .global data_021aa384
-data_021aa384:
+        .global gSignalHandlers
+gSignalHandlers:
         .space 0x1c
-        .global data_021aa3a0
-data_021aa3a0:
+        .global gGlobalDestructorChain
+gGlobalDestructorChain:
         .space 0x20
 

@@ -1,7 +1,5 @@
-/* CARD_GetBackupSectorSize: 2-deref read of word at offset 0x1c. */
-
-extern char *gCartridgeState;
+#include "../game/card_service.h"
 
 int CARD_GetBackupSectorSize(void) {
-    return *(int *)(gCartridgeState + 0x1c);
+    return gCartridgeState.request->sectorSize;
 }

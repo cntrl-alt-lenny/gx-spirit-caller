@@ -1,16 +1,13 @@
 /* A negative index changes all bits at once. */
-struct Obj0200c65c {
-    char _pad[0x6c];
-    unsigned int flags;
-};
+#include "game/object3d.h"
 
-int Object3d_SetNodeVisibilityMask(struct Obj0200c65c *obj, int bit, int enabled) {
+int Object3d_SetNodeVisibilityMask(Object3d *object, int bit, int enabled) {
     if (bit < 0) {
-        obj->flags = enabled ? (unsigned int)-1 : 0u;
+        object->nodeMask = enabled ? (unsigned int)-1 : 0u;
     } else if (enabled) {
-        obj->flags = obj->flags | (1u << bit);
+        object->nodeMask = object->nodeMask | (1u << bit);
     } else {
-        obj->flags = obj->flags & ~(1u << bit);
+        object->nodeMask = object->nodeMask & ~(1u << bit);
     }
     return 1;
 }

@@ -1,8 +1,5 @@
 /* Chapter 12. */
-#include "game/system_work.h"
-
-extern int SysWork_GetDuelist(void);
-extern void SysWork_MarkStoryDay(void);
+#include "game/system_calls.h"
 
 void Story_HandleChapter12(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();
@@ -16,6 +13,6 @@ void Story_HandleChapter12(StoryRequest *event) {
     if (SysWork_GetDuelist() != 3) {
         return;
     }
-    event->chapterScript = 0xc0100;
+    event->chapterScript = CHAPTER_SCRIPT(12, 1, 0);
     SysWork_MarkStoryDay();
 }

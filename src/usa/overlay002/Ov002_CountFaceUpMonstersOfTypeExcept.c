@@ -1,20 +1,28 @@
-struct Ov002Slot { unsigned int id : 13; };
-extern char data_ov002_022cf08c[];
+#include "../game/ov002_effects.h"
+
 extern int Ov002_GetSlotType(int player, int slot);
-int Ov002_CountFaceUpMonstersOfTypeExcept(int a0, int a1, int a2) {
-    int i;
+
+/* Pass -1 as exceptSlot to count every monster slot. */
+int Ov002_CountFaceUpMonstersOfTypeExcept(int player, int type, int exceptSlot) {
+    int slot;
     int count;
-    struct Ov002Slot *slot;
-    char *entry;
-    entry = data_ov002_022cf08c + (a0 & 1) * 0x868;
+    Ov002Slot *card;
+    char *row = ROW_BYTES(player);
+
     count = 0;
-    slot = (struct Ov002Slot *)(entry + 0x30);
-    for (i = 0; i < 5; i++, slot = (struct Ov002Slot *)((char *)slot + 20), entry += 20) {
-        if (i == a2) continue;
-        if (slot->id != 0 && *(unsigned short *)(entry + 0x38) != 0) {
-            unsigned int flags = *(unsigned int *)(entry + 0x40);
+    /* The original keeps two cursors: one for the id, one for the rest of the slot. */
+    card = &CURSOR_SLOT(row);
+    for (slot = 0; slot < MONSTER_SLOTS; slot++, card++, row += sizeof(Ov002Slot)) {
+        if (slot == exceptSlot) {
+            continue;
+        }
+        if (card->card.id != 0 && CURSOR_SLOT(row).faceUp != 0) {
+            u32 flags = CURSOR_SLOT(row).flags;
+
             if (!(((flags >> 1) | (flags >> 2)) & 1)) {
-                if (a1 == Ov002_GetSlotType(a0, i)) count++;
+                if (type == Ov002_GetSlotType(player, slot)) {
+                    count++;
+                }
             }
         }
     }

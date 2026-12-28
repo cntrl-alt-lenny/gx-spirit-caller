@@ -1,165 +1,147 @@
+/* WmReceiveFifo: an event of the wireless library has arrived. Passes it to the callback of its
+ * command, of the indications or of its port, and tells every port when a console comes or goes. */
+#include "../game/wireless_library.h"
 #include <nitro/mi.h>
 #include <nitro/os_cache.h>
 #include <nitro/wm_state.h>
 
 typedef unsigned short u16;
-typedef struct Msg Msg;
-struct Msg {
-    u16 type, sub, code, index;
-    void *ptr;
-    unsigned int w0c;
-    u16 h10, h12;
-    unsigned int w14, w18;
-    void (*callback)(Msg *);
-    u16 h20, h22;
-    unsigned int w24, w28;
-    u16 h2c, h2e, h30, h32, h34, h36, h38, h3a, h3c, h3e, h40, h42;
-};
 
-typedef struct {
-    unsigned int w0;
-    unsigned char *p4;
-    unsigned int w8, wc;
-    Msg *p10;
-    u16 h14, h16;
-    void (*handlers[44])(Msg *);
-    void (*cb)(Msg *);
-    void (*callbacks[16])(Msg *);
-    void (*args[16])(Msg *);
-    unsigned int mask;
-    u16 h150;
-} Context;
+extern WmPortEvent gWmPortEvent;       /* the event for the ports */
+extern unsigned char gWmPortEvent_Mac[];   /* its mac */
+extern unsigned char gWmPortEvent_Ssid[];   /* its ssid */
+extern void OS_HaltForever(void);
+extern void func_02094688(const void *src, void *dst, int size);
 
-extern Context *data_021a8c4c;
-extern u16 data_021a8c48;
-extern Msg data_021a8c98;
-extern unsigned char data_021a8cac[], data_021a8cbc[];
-extern void func_02093b08(void);
-extern void func_02094688(const void *, void *, int);
-extern void WmClearFifoRecvFlag(void);
-
-void WmReceiveFifo(int unused, Msg *msg, int flag) {
-    void *p;
+void WmReceiveFifo(int tag, WmEvent *event, int flag) {
+    void *mac;
     u16 second;
-    Context *ctx = data_021a8c4c;
-    u16 event, bit, which, value;
-    void *extra;
+    WmWork *work = gWmSystemWork;
+    u16 state, aid, ownAid, reason;
+    void *ssid;
     u16 first, i;
 
-    if (flag != 0) {
+    if (flag != 0) { /* bit 5 of the FIFO word */
         return;
     }
-    DC_InvalidateRange(ctx->p10, 0x100);
-    if (ctx->h16 == 0) {
-        DC_InvalidateRange(ctx->p4, 0x800);
+    DC_InvalidateRange(work->eventBuffer, WM_EVENT_BUFFER_SIZE);
+    if (work->unk016 == 0) {
+        DC_InvalidateRange(work->status, sizeof(WmStatus));
     }
-    if (msg != ctx->p10) {
-        DC_InvalidateRange(msg, 0x100);
+    if (event != work->eventBuffer) {
+        DC_InvalidateRange(event, WM_EVENT_BUFFER_SIZE);
     }
-    if (msg->type >= 0x2c) {
-        if (msg->type == 0x80) {
-            if (msg->sub == 0x13) {
-                func_02093b08();
+    if (event->head.command >= WM_COMMAND_COUNT) {
+        if (event->head.command == WM_EVENT_INDICATION) {
+            if (event->head.error == 0x13) {
+                OS_HaltForever();
             }
-            if (ctx->cb) {
-                ctx->cb(msg);
+            if (work->indicationCallback) {
+                work->indicationCallback(event);
             }
-        } else if (msg->type == 0x82) {
-            if (ctx->callbacks[msg->index]) {
-                msg->callback = ctx->args[msg->index];
-                msg->h22 = ctx->mask;
-                DC_InvalidateRange(msg->ptr, *(u16 *)(ctx->p4 + 0x72));
-                ctx->callbacks[msg->index](msg);
+        } else if (event->head.command == WM_EVENT_PORT) {
+            if (work->portCallbacks[event->port.port]) {
+                event->port.arg = work->portArgs[event->port.port];
+                event->port.connectedAids = work->connectedAids;
+                DC_InvalidateRange(event->port.buffer, work->status->receivedSize);
+                work->portCallbacks[event->port.port](event);
             }
-        } else if (msg->type == 0x81) {
-            msg->type = 0xf;
-            if (msg->callback) {
-                msg->callback(msg);
+        } else if (event->head.command == WM_EVENT_DATA_SENT) {
+            event->head.command = WM_COMMAND_SET_MP_DATA;
+            if (event->sent.callback) {
+                event->sent.callback(event);
             }
         }
     } else {
-        if (msg->type == 0xe && (u16)(msg->code + 0xfff5) <= 1 && msg->sub == 0) {
-            DC_InvalidateRange(msg->ptr, *(u16 *)(ctx->p4 + 0x72));
+        /* WM_STATECODE_MPEND_IND or WM_STATECODE_MP_IND */
+        if (event->head.command == WM_COMMAND_START_MP &&
+            (u16)(event->packet.state + (u16)-WM_STATECODE_MPEND_IND) <= 1 &&
+            event->head.error == WM_ERRCODE_SUCCESS) {
+            DC_InvalidateRange(event->packet.received, work->status->receivedSize);
         }
-        if (msg->type == 2 && msg->sub == 0) {
-            void (*cb)(Msg *)= ctx->handlers[msg->type];
+        if (event->head.command == WM_COMMAND_END &&
+            event->head.error == WM_ERRCODE_SUCCESS) {
+            WmCallback callback = work->callbacks[event->head.command];
+
             WM_Finish();
-            if (cb) {
-                cb(msg);
+            if (callback) {
+                callback(event);
             }
             return;
         }
-        if (ctx->handlers[msg->type]) {
-            ctx->handlers[msg->type](msg);
-            if (data_021a8c48 == 0) {
+        if (work->callbacks[event->head.command]) {
+            work->callbacks[event->head.command](event);
+            if (gWmInitialized == 0) {
                 return;
             }
         }
-        if (msg->type == 8 || msg->type == 0xc) {
-            if (msg->type == 8) {
-                p = (char *)msg + 0xa;
-                first = msg->h2c;
-                extra = (char *)msg + 0x14;
-                event = *(u16 *)((char *)msg + 8);
-                bit = msg->h10;
-                value = msg->h12;
-                first = msg->h2c;
-                second = msg->h2e;
-                which = 0;
-            } else if (msg->type == 0xc) {
-                first = *(u16 *)((char *)msg + 0x16);
-                bit = 0;
-                event = *(u16 *)((char *)msg + 8);
-                p = (char *)msg + 0x10;
-                which = *(u16 *)((char *)msg + 0xa);
-                value = *(u16 *)((char *)msg + 0xc);
-                second = *(u16 *)((char *)msg + 0x18);
-                extra = 0;
+        if (event->head.command == WM_COMMAND_START_PARENT ||
+            event->head.command == WM_COMMAND_START_CONNECT) {
+            if (event->head.command == WM_COMMAND_START_PARENT) {
+                mac = event->parent.mac;
+                first = event->parent.unk2c;
+                ssid = event->parent.ssid;
+                state = event->parent.state;
+                aid = event->parent.aid;
+                reason = event->parent.unk12;
+                first = event->parent.unk2c;
+                second = event->parent.unk2e;
+                ownAid = 0;
+            } else if (event->head.command == WM_COMMAND_START_CONNECT) {
+                first = event->connect.unk16;
+                aid = 0;
+                state = event->connect.state;
+                mac = event->connect.mac;
+                ownAid = event->connect.aid;
+                reason = event->connect.unk0c;
+                second = event->connect.unk18;
+                ssid = 0;
             }
-            if (event == 7 || event == 9 || event == 0x1a) {
-                if (event == 7) {
-                    ctx->mask |= 1 << bit;
+            if (state == WM_STATECODE_CONNECTED || state == WM_STATECODE_DISCONNECTED ||
+                state == WM_STATECODE_DISCONNECTED_FROM_MYSELF) {
+                if (state == WM_STATECODE_CONNECTED) {
+                    work->connectedAids |= 1 << aid;
                 } else {
-                    ctx->mask &= ~(1 << bit);
+                    work->connectedAids &= ~(1 << aid);
                 }
-                ctx->h150 = which;
-                MI_CpuFill8(&data_021a8c98, 0, 0x44);
-                data_021a8c98.type = 0x82;
-                data_021a8c98.code = event;
-                data_021a8c98.h12 = bit;
-                data_021a8c98.h20 = which;
-                data_021a8c98.sub = 0;
-                data_021a8c98.ptr = 0;
-                data_021a8c98.w0c = 0;
-                data_021a8c98.h10 = 0;
-                data_021a8c98.h22 = ctx->mask;
-                *(u16 *)((char *)&data_021a8c98 + 0x1a) = 0xffff;
-                data_021a8c98.h3c = value;
-                func_02094688(p, data_021a8cac, 6);
-                if (extra) {
-                    MIi_CpuCopy16(extra, data_021a8cbc, 0x18);
+                work->aid = ownAid;
+                MI_CpuFill8(&gWmPortEvent, 0, sizeof(gWmPortEvent));
+                gWmPortEvent.command = WM_EVENT_PORT;
+                gWmPortEvent.state = state;
+                gWmPortEvent.aid = aid;
+                gWmPortEvent.ownAid = ownAid;
+                gWmPortEvent.error = WM_ERRCODE_SUCCESS;
+                gWmPortEvent.buffer = 0;
+                gWmPortEvent.data = 0;
+                gWmPortEvent.length = 0;
+                gWmPortEvent.connectedAids = work->connectedAids;
+                gWmPortEvent.sequence = WM_NO_SEQUENCE;
+                gWmPortEvent.unk3c = reason;
+                func_02094688(mac, gWmPortEvent_Mac, 6);
+                if (ssid) {
+                    MIi_CpuCopy16(ssid, gWmPortEvent_Ssid, sizeof(gWmPortEvent.ssid));
                 } else {
-                    MIi_CpuClear16(0, data_021a8cbc, 0x18);
+                    MIi_CpuClear16(0, gWmPortEvent_Ssid, sizeof(gWmPortEvent.ssid));
                 }
-                data_021a8c98.h40 = which == 0 ? first : second;
-                if (which != 0) {
+                gWmPortEvent.unk40 = ownAid == 0 ? first : second;
+                if (ownAid != 0) {
                     second = first;
                 }
-                data_021a8c98.h42 = second;
-                for (i = 0; i < 16; i++) {
-                    data_021a8c98.index = i;
-                    if (ctx->callbacks[i]) {
-                        data_021a8c98.callback = ctx->args[i];
-                        ctx->callbacks[i](&data_021a8c98);
+                gWmPortEvent.unk42 = second;
+                for (i = 0; i < WM_PORT_COUNT; i++) {
+                    gWmPortEvent.port = i;
+                    if (work->portCallbacks[i]) {
+                        gWmPortEvent.arg = work->portArgs[i];
+                        work->portCallbacks[i]((WmEvent *)&gWmPortEvent);
                     }
                 }
             }
         }
     }
-    DC_InvalidateRange(ctx->p10, 0x100);
+    DC_InvalidateRange(work->eventBuffer, WM_EVENT_BUFFER_SIZE);
     WmClearFifoRecvFlag();
-    if (msg != ctx->p10) {
-        msg->type |= 0x8000;
-        DC_StoreRange(msg, 0x100);
+    if (event != work->eventBuffer) {
+        event->head.command |= WM_COMMAND_BUFFER_FREE;
+        DC_StoreRange(event, WM_EVENT_BUFFER_SIZE);
     }
 }

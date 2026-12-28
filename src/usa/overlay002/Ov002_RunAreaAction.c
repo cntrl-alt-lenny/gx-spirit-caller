@@ -1,12 +1,6 @@
 #include "../game/ov002_turn.h"
+#include "../game/ov002_card_tables.h"
 
-typedef struct {
-    int cardId;
-    int area;
-    int (*canRun)(int, int);
-    int (*run)(int, int, int);
-} AreaAction;
-extern AreaAction data_ov002_022c808c[27];
 enum { DESTINY_HERO_DIAMOND_DUDE = 0x1a04 };
 
 extern int Ov002_SlotHasCurrentTurnEffectValue(int player, int slot, int effectId, int value);
@@ -21,8 +15,8 @@ void Ov002_RunAreaAction(int player, int area, int cardId, int copy) {
         return;
     }
     for (i = 0; i < 27; i++) {
-        if (cardId == data_ov002_022c808c[i].cardId) {
-            if (data_ov002_022c808c[i].run(player, cardId, copy) != 0) {
+        if (cardId == gOv002_AreaActions[i].card) {
+            if (gOv002_AreaActions[i].run(player, cardId, copy) != 0) {
                 return;
             }
         }

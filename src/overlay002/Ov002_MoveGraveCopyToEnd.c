@@ -1,45 +1,43 @@
+#include "game/ov002_duel.h"
+
+/* A card word as Ov002_SwapCardWords takes it. */
 typedef struct { int value; } Word;
-typedef struct { unsigned int pad : 13; unsigned int flag : 1; unsigned int pad2 : 8; unsigned int id : 8; unsigned int pad3 : 2; } Slot;
-typedef struct { char pad[0x14]; unsigned int count; char pad2[0x400]; Slot slots[276]; } Side;
-extern Side data_ov002_022cf16c[];
-typedef struct { unsigned int count; char pad[0x864]; } Count;
-extern Count data_ov002_022cf180[];
-extern void Ov002_CopyCardWord(int *dst, const int *src);
+typedef struct { u32 count; char pad4[0x864]; } GraveCount;
+
+#define PLAYER_AT(offset) ((Ov002Player *)((char *)&gOv002_Duel + (offset)))
+
+extern GraveCount gOv002_Duel_GraveCount[]; /* graveCount of player 0 */
+extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
 extern void Ov002_SwapCardWords(Word *a, Word *b);
-void Ov002_MoveGraveCopyToEnd(int player, int id)
-{
-    Slot *slot;
+
+/* Moves the card with this copy number to the end of the player's Grave. Those above it move
+ * down one. */
+void Ov002_MoveGraveCopyToEnd(int player, int copy) {
+    Ov002CardWord *card;
     int i;
-    Side *row;
-    int off = (player & 1) * 0x868;
-    unsigned int count = data_ov002_022cf180[player & 1].count;
+    Ov002Player *row;
+    int offset = (player & 1) * (int)sizeof(Ov002Player);
+    u32 count = gOv002_Duel_GraveCount[player & 1].count;
+
     i = count - 1;
     if (i >= 0) {
-        row = &data_ov002_022cf16c[player & 1];
-        slot = &row->slots[i];
+        row = &gOv002_Duel.players[player & 1];
+        card = &row->grave[i];
         do {
-            if (id == slot->id * 2 + slot->flag) {
-                Ov002_SwapCardWords(&((Word *)((char *)data_ov002_022cf16c + off + 0x418))[i], &((Word *)((char *)data_ov002_022cf16c + off + 0x418))[count]);
-                if ((unsigned int)i < *(unsigned int *)((char *)data_ov002_022cf180 + off)) {
+            if (copy == card->index * 2 + card->player) {
+                /* The entry just past the Grave holds the card while the others move. */
+                Ov002_SwapCardWords((Word *)((Ov002Player *)((char *)&gOv002_Duel + offset))->grave + i,
+                        (Word *)((Ov002Player *)((char *)&gOv002_Duel + offset))->grave + count);
+                if ((u32)i < *(u32 *)((char *)gOv002_Duel_GraveCount + offset)) {
                     do {
-                        Ov002_CopyCardWord((int *)&row->slots[i], (int *)&((Side *)((char *)data_ov002_022cf16c + (unsigned int)off))->slots[i + 1]);
+                        Ov002_CopyCardWord(&row->grave[i], &PLAYER_AT((u32)offset)->grave[i + 1]);
                         i++;
-                    } while ((unsigned int)i < ((Side *)((char *)data_ov002_022cf16c + (unsigned int)off))->count);
+                    } while ((u32)i < PLAYER_AT((u32)offset)->graveCount);
                 }
                 return;
             }
-            slot--;
+            card--;
             i--;
         } while (i >= 0);
     }
 }
-
-
-
-
-
-
-
-
-
-

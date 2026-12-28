@@ -1,26 +1,30 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-extern void *NNS_G3dGetResDataByName(void *dict, void *name);
-extern void bindMdlPltt_Internal_(void *hdr, void *blk, void *ctx, void *found);
+#include "game/library_objects.h"
 
-int NNS_G3dBindMdlPltt(char *a, char *ctx) {
-    char *hdr = a + *(u32 *)(a + 8);
-    char *blk = hdr + *(u16 *)(hdr + 2);
-    u32 i;
+extern void *NNS_G3dGetResDataByName(const G3dDictionary *dict, const G3dResName *name);
+extern void bindMdlPltt_Internal_(G3dMaterialSet *materials, G3dBindList *list, G3dTex *tex,
+    G3dPlttDictData *data);
+
+/* Gives the materials of a model the addresses of their palettes. Returns 0 when a palette name is
+ * not in the texture resource. */
+int NNS_G3dBindMdlPltt(G3dModel *model, G3dTex *tex) {
+    G3dMaterialSet *materials = (G3dMaterialSet *)((char *)model + model->materialOffset);
+    G3dDictionary *dict = (G3dDictionary *)((char *)materials + materials->plttDictOffset);
+    unsigned int i;
     int ok = 1;
 
-    for (i = 0; i < *(u8 *)(blk + 1); i++) {
-        char *t = blk + *(u16 *)(blk + 6);
-        void *found = NNS_G3dGetResDataByName(ctx + *(u16 *)(ctx + 0x34), t + *(u16 *)(t + 2) + i *
-            16);
-        if (found != 0) {
-            u16 off = *(u16 *)(blk + 6);
-            u16 stride = *(u16 *)(blk + off);
-            char *entry = blk + off + 4 + stride * i;
+    for (i = 0; i < dict->entryCount; i++) {
+        G3dDictEntries *entries = (G3dDictEntries *)((char *)dict + dict->entriesOffset);
+        void *found = NNS_G3dGetResDataByName(
+            (G3dDictionary *)((char *)tex + tex->plttDictOffset),
+            (G3dResName *)((char *)entries + entries->namesOffset + i * sizeof(G3dResName)));
 
-            if (!(*(u8 *)(entry + 3) & 1)) {
-                bindMdlPltt_Internal_(hdr, entry, ctx, found);
+        if (found != 0) {
+            unsigned short offset = dict->entriesOffset;
+            unsigned short entrySize = *(unsigned short *)((char *)dict + offset);
+            G3dBindList *list = (G3dBindList *)((char *)dict + offset + 4 + entrySize * i);
+
+            if (!(list->flags & 1)) {
+                bindMdlPltt_Internal_(materials, list, tex, found);
             }
         } else {
             ok = 0;

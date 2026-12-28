@@ -5,7 +5,7 @@
  * comes up with the button "OK", which starts the duel in the duel scene of main. The upper
  * screen is a picture; beside a tutorial text about one card, it shows that card and its text.
  *
- * The trees, texts and sprites are in /DataRoom. The table of scenes in main (data_020c4204) calls
+ * The trees, texts and sprites are in /DataRoom. The table of scenes in main (gSceneTable) calls
  * the two scenes "tutorial" and "duel puzzle". Which rows can be seen comes from main:
  * Tutorial_ListShown goes by the chapter of the story, and for a text about a card by whether the player
  * has that card; Puzzle_ListShown goes by the player's level.

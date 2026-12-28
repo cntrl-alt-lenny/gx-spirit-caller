@@ -1,25 +1,15 @@
+#include "../game/dma.h"
 #include <nitro/mi.h>
 #include <nitro/os_irq.h>
 
-typedef unsigned int u32;
-typedef void (*FnPtr)(int);
-struct D021a6710 {
-    int field_0;
-    int field_4;
-    int field_8;
-    int field_c;
-    int field_10;
-    int field_14;
-    int field_18;
-    int field_1c;
-};
-extern struct D021a6710 data_021a6630;
-extern void MIi_CheckDma0SourceAddress(int a, int b, int c, int d);
-extern int OS_GetIrqFunction(int mask);
+extern IrqCallback OS_GetIrqFunction(unsigned int mask);
 extern void MIi_FIFOCallback(void);
-#define HW_04000600 (*(volatile u32 *)0x04000600)
 
-void MI_SendGXCommandAsync(int channel, int src, int size, FnPtr callback, int arg) {
+/* Sends commands to the 3D engine in parts: MIi_FIFOCallback sends one each time the engine's queue
+ * is less than half full. callback gets arg at the end. */
+void MI_SendGXCommandAsync(int channel, void *src, int size, IrqCallback callback, void *arg) {
+    int irq;
+
     if (size == 0) {
         if (callback == 0) {
             return;
@@ -27,33 +17,25 @@ void MI_SendGXCommandAsync(int channel, int src, int size, FnPtr callback, int a
         callback(arg);
         return;
     }
-    while (((volatile struct D021a6710 *)& data_021a6630)->field_0 != 0) {
+    while (((volatile GxCommandState *)&gMiGxCommandState)->busy != 0) {
     }
-    while (!((HW_04000600 & 0x7000000) >> 24 & 0x2)) {
+    while (!(((REG_GXSTAT & 0x7000000) >> 24) & (GXSTAT_FIFO_UNDER_HALF >> 24))) {
     }
-    {
-        int saved;
 
-        data_021a6630.field_10 = (int)callback;
-        data_021a6630.field_0 = 1;
-        data_021a6630.field_4 = channel;
-        data_021a6630.field_8 = src;
-        data_021a6630.field_c = size;
-        data_021a6630.field_14 = arg;
-        MIi_CheckDma0SourceAddress(channel, src, size, 0);
-        MI_WaitDma(channel);
-        saved = OS_DisableIrq();
-        {
-            u32 v = HW_04000600;
-            int hi = (int)((v & 0xc0000000u) >> 30);
-
-            data_021a6630.field_18 = hi;
-        }
-        data_021a6630.field_1c = OS_GetIrqFunction(0x200000);
-        HW_04000600 = (HW_04000600 & ~0xc0000000u) | 0x40000000;
-        OS_SetIrqFunction(0x200000, MIi_FIFOCallback);
-        OS_EnableIrqMask(0x200000);
-        MIi_FIFOCallback();
-        OS_RestoreIrq(saved);
-    }
+    gMiGxCommandState.callback = callback;
+    gMiGxCommandState.busy = 1;
+    gMiGxCommandState.channel = channel;
+    gMiGxCommandState.source = (int)src;
+    gMiGxCommandState.remaining = size;
+    gMiGxCommandState.arg = arg;
+    MIi_CheckDma0SourceAddress(channel, (unsigned long)src, size, DMA_SOURCE_UP);
+    MI_WaitDma(channel);
+    irq = OS_DisableIrq();
+    gMiGxCommandState.savedIrqMode = (REG_GXSTAT & GXSTAT_IRQ_MASK) >> 30;
+    gMiGxCommandState.savedHandler = OS_GetIrqFunction(IRQ_GX_FIFO);
+    REG_GXSTAT = (REG_GXSTAT & ~GXSTAT_IRQ_MASK) | GXSTAT_IRQ_UNDER_HALF;
+    OS_SetIrqFunction(IRQ_GX_FIFO, MIi_FIFOCallback);
+    OS_EnableIrqMask(IRQ_GX_FIFO);
+    MIi_FIFOCallback();
+    OS_RestoreIrq(irq);
 }

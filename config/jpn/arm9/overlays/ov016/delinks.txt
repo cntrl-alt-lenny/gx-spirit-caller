@@ -220,7 +220,7 @@ src/jpn/overlay016/Ov016_UpdateFriendInfo.c:
 src/jpn/overlay016/Ov016_DrawFriendInfo.c:
     complete
     .text start:0x021b8234 end:0x021b8608
-src/jpn/overlay016/func_ov016_021b8608.c:
+src/jpn/overlay016/Ov016_LoadFriendPictures.c:
     complete
     .text start:0x021b8608 end:0x021b87e0
     .data start:0x021b92ac end:0x021b92bc

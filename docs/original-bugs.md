@@ -37,7 +37,7 @@ means failure. This could hide a Victory Dragon summon with only slot 0 free,
 or offer it on a full field. A legal setup for either outcome remains unproved.
 
 **6. Missing Graveyard card.** [`Ov002_GetGravePositionByWord`](../src/overlay002/Ov002_GetGravePositionByWord.c) returns a one-based position or zero.
-[`func_ov002_021d7d0c`](../src/overlay002/func_ov002_021d7d0c.c) accepts zero with `>= 0` and can announce a recovery on a miss.
+[`Ov002_ReturnGraveCardToHandOrExtra`](../src/overlay002/Ov002_ReturnGraveCardToHandOrExtra.c) accepts zero with `>= 0` and can announce a recovery on a miss.
 [`Ov002_CommandMoveCopy`](../src/overlay002/Ov002_CommandMoveCopy.c) checks the source again, so a stale choice might trigger an effect
 without moving the card. No way to force that choice was confirmed.
 
@@ -243,7 +243,7 @@ the halved ATK by 10 to store it. Half of 1950 becomes 970 instead of 975.
 **88. Two Fusion Monsters cannot be Fusion Summoned.** Both materials of Crimson Sunbird and of Fiend Skull
 Dragon are missing from the game.
 [`Ov002_MatchFusionMaterialCard`](../src/overlay002/Ov002_MatchFusionMaterialCard.c) accepts one substitute at
-most, and [`func_02031684`](../src/main/func_02031684.c) allows none for Fiend Skull Dragon. Packs contain both
+most, and [`Card_AllowsFusionSubstitute`](../src/main/Card_AllowsFusionSubstitute.c) allows none for Fiend Skull Dragon. Packs contain both
 monsters. Labyrinth Tank and The Last Warrior from Another Planet lack one material and need a substitute. Cards
 that bring out a Fusion Monster in another way were not checked.
 
@@ -561,6 +561,90 @@ of its own, which knows the hidden card: above 1,000 life points the computer at
 up to 1,000. It takes the hidden DEF for 1,800 instead of 2,400, so with 1,600 life points or less this attack
 can be its last.
 
+**147. Stopping a stream leaves refills queued.** [`Sound_StopStream`](../src/main/Sound_StopStream.c)
+moves a waiting refill to the end of the free list and then follows its link, which is now
+empty. A player can have three requests, so two can remain. [`Sound_RunStreamThread`](../src/main/Sound_RunStreamThread.c)
+skips them if the player is still idle. No audible effect is known.
+
+**148. A failed read counts bytes it missed.** When a read crosses a 512-byte boundary,
+[`File_Read`](../src/main/File_Read.c) counts the whole first part even if that part read nothing.
+This needs a failed card lock. [`Overlay_LoadAndStart`](../src/main/Overlay_LoadAndStart.c) still
+rejects the short total. No visible effect is known.
+
+**149. Three routines misread a lock.** [`__exit`](../src/main/__exit.c), [`printf`](../src/main/printf.c)
+and [`Runtime_RaiseSignal`](../src/main/Runtime_RaiseSignal.c) go on as the owner when
+[`OS_TryLockMutex`](../src/main/OS_TryLockMutex.legacy.c) says that another thread has the lock.
+When it succeeds they can lock twice and unlock once. No visible effect is known.
+
+**150. An extra sign of life after a report.** [`GsReport_UpdateReportTimers`](../src/main/GsReport_UpdateReportTimers.legacy_sp3.c)
+reads the clock before [`GsReport_SendServerReport`](../src/main/GsReport_SendServerReport.legacy_sp3.c)
+stores the time of sending. If the clock has moved on by then, the difference wraps round and passes
+the 20-second limit, so another message follows at once. No visible effect is known.
+
+**151. A search that timed out still looks open.** After 2,500 ms
+[`GsQuery_ExpireQueries`](../src/main/GsQuery_ExpireQueries.legacy_sp3.c) takes a query off its list but
+changes the byte after the one that holds its state. The query stays marked as waiting, and
+[`GsBrowser_HandleListEvent`](../src/main/GsBrowser_HandleListEvent.legacy_sp3.c) skips waiting entries.
+No missed opponent was established.
+
+**152. A zone on the other side can be chosen.** [`Ov002_FitsZoneBesideFirstTarget`](../src/overlay002/Ov002_FitsZoneBesideFirstTarget.c)
+accepts a free neighbouring zone on either side. [`Ov002_ResolveMoveTargetToAdjacentZone`](../src/overlay002/Ov002_ResolveMoveTargetToAdjacentZone.c)
+uses only its number, on the monster's own side. If that zone is taken, the monster stays where it
+is. The one card that uses this, `0x1afd`, has no entry in the EUR card index.
+
+**153. Download Play loses a label the second time.** [`Mb_InitWork`](../src/main/Mb_InitWork.legacy.c)
+moves the shared pointer to the word `multiboot` along while it copies it, and nothing sets it back.
+The next start in the same run copies nothing. No visible effect is known.
+
+**154. Download Play accepts one piece too many.** A child sends its request in numbered pieces,
+from 0. [`Mb_DecodeChildPacket`](../src/main/Mb_DecodeChildPacket.legacy.c) and
+[`Mb_StoreChildPiece`](../src/main/Mb_StoreChildPiece.legacy.c) refuse a number above the count of
+pieces, but not the count itself, which is already one too high. No case where
+one arrives was established.
+
+**155. The back button overwrites the start of the icon file.**
+[`Ov000_LoadMenuGraphics`](../src/overlay000/Ov000_LoadMenuGraphics.c) and
+[`Ov000_LoadMenuGraphicsOnBg0`](../src/overlay000/Ov000_LoadMenuGraphicsOnBg0.c) pass the icon file itself as
+space for two pointers. [`SpriteSet_Load`](../src/main/SpriteSet_Load.c) writes the addresses of the button
+files over the first eight bytes and replaces the window's bank pointers. The sprites are already set up, and
+a change of overlays frees the files. No visible effect is known.
+
+**156. A grey can take on a tint.** [`Ov000_HsvToRgb`](../src/overlay000/Ov000_HsvToRgb.c) multiplies one
+component by 255 and the other two by 256 even at zero saturation. With hue zero and brightness 2114 out of
+4096, [`JOIN_COLOUR`](../include/game/ov000_story.h) gives red 15, green 16 and blue 16. At full brightness
+all three come out as 31. No scene showing the tint was identified.
+
+**157. The sixth console takes its game from a menu flag.**
+[`Ov004_ChooseConsole`](../src/overlay004/Ov004_ChooseConsole.c) uses the full row number to look up one of
+five flags. [`Ov004_DrawConsole`](../src/overlay004/Ov004_DrawConsole.c) keeps the sixth row's flag in slot
+zero, but the choice reads `isOpponentReady` instead. A free seventh row can let the sixth pass the test in
+case 108. The game could then read the other player's name in the wrong format. No failed connection was
+verified.
+
+**158. Merging friends can hide the rest of the list.**
+[`Ov004_MergeFriends`](../src/overlay004/Ov004_MergeFriends.c) shifts all later records up one place when it
+finds an unused one. With two gaps together, it steps past the second gap now in the first one's place.
+[`Ov004_SaveWifiData`](../src/overlay004/Ov004_SaveWifiData.c) can save that gap, and
+[`Ov016_OpenRoster`](../src/overlay016/Ov016_OpenRoster.c) stops counting there. A later merge can close it.
+No such pair of removals was verified in play.
+
+**159. The name check reads past the last letter.** Outside Japanese,
+[`Ov005_IsTextAllowed`](../src/overlay005/Ov005_IsTextAllowed.c) copies the letters to a local array without
+the final zero. The search for the next space reads at least one unwritten byte after a word that passes, and
+a longer banned word can be compared with those bytes. In EUR, `dra` followed by a leftover `g` would match
+`drag`. No wrong refusal was observed.
+
+**160. Dark pixels in the tutorial card pictures.**
+[`Ov010_UnpackCardPicture`](../src/overlay010/Ov010_UnpackCardPicture.c) mixes the first two colours in parts
+of five and three for colour 2. For colour 3 it takes three and four instead of three and five, still dividing
+by eight. This darkens some pixels in all 51 card pictures in the tutorial list in each region. How easy it is
+to see on screen is unknown.
+
+**161. A model frees another model's animation file.**
+[`Script_LoadModelAnimation`](../src/main/Script_LoadModelAnimation.c) can keep the file of a source model in
+the borrowing model's slot 0 or 1. Loading that slot again frees the file without asking who owns it, while
+the source model may still use it. No game script was found that does this, and no visible effect is known.
+
 ## Only in USA and JPN
 
 **48. R in the pack shop makes the wrong pack free.** The shop keeps the ordered copies
@@ -740,7 +824,7 @@ order or implement the intended priority. No conflicting pair of effects is know
 requesting 15. A missing animation is possible, but the requests could be
 unused notices. No stalled duel was established.
 
-**38. An empty display update.** [`Ov002_UpdateDuelStatus`](../src/overlay002/Ov002_UpdateDuelStatus.c) calls [`func_ov002_022b3434`](../src/overlay002/func_ov002_022b3434.c), which tests two
+**38. An empty display update.** [`Ov002_UpdateDuelStatus`](../src/overlay002/Ov002_UpdateDuelStatus.c) calls [`Ov002_UpdateTurnPlayerStub`](../src/overlay002/Ov002_UpdateTurnPlayerStub.c), which tests two
 fields and returns on every path without drawing. It could be an unused
 hook. There is no evidence of a missing graphic.
 
@@ -749,9 +833,11 @@ success and translate results 1–4. A different result could report an
 unrelated error. No caller is known to exceed that range, so the mapping
 may be complete.
 
-**40. Time plus an address.** [`func_02044cb8`](../src/main/func_02044cb8.legacy_sp3.c) sometimes adds a function's address
+**40. Time plus an address.** [`DwcAuth_MakeRandomWiFiInfo`](../src/main/DwcAuth_MakeRandomWiFiInfo.legacy_sp3.c) sometimes adds a function's address
 to the seconds used for a seed. A changing tick count might have been
 intended, but a fixed offset also fits. No visible problem was identified.
+[`DWCi_AUTH_GetNewWiFiInfo`](../src/main/DWCi_AUTH_GetNewWiFiInfo.legacy_sp3.c) does the same for the console's
+Wi-Fi ID.
 
 **44. A missing slot can give a negative shift.**
 [`Ov002_AiChooseEffectTarget`](../src/overlay002/Ov002_AiChooseEffectTarget.c)
@@ -760,7 +846,7 @@ then shifts by −1 for player zero and 15 for player one. The negative shift
 is undefined in C. No wrong target was established in EUR.
 
 **45. Player bits shift into the sign bit.**
-[`func_ov002_022921e0`](../src/overlay002/func_ov002_022921e0.c) and
+[`Ov002_AiHasFaceDownFlipMonster`](../src/overlay002/Ov002_AiHasFaceDownFlipMonster.c) and
 [`Ov002_AiUsesMetamorphosis`](../src/overlay002/Ov002_AiUsesMetamorphosis.c)
 shift a promoted 16-bit location left by 31 before converting to unsigned.
 The matching build extracts the low bit. The C expression is unsafe to

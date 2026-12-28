@@ -1,33 +1,21 @@
-/* SOCLi_InitCommandPipe: result = arg0 + SOCLi_GetSizeCommandPipe(arg2); populates arg1
- * via OS_InitMessageQueue/OS_InitMutex, dispatches a timed worker via
- * OS_CreateThread (same 6-arg shape as func_02037918.c's established
- * signature) with a SOCLi_CommandPacketHandler callback, pokes OS_WakeupThreadDirect, and
- * returns the computed pointer.
- */
+#include <game/sockets.h>
 #include <nitro/os_sync.h>
 
-typedef struct {
-    unsigned short f0;
-    unsigned char f2;
-    unsigned char f3;
-} Arg2Struct0206c110;
+/* Sets up a pipe and starts its thread. `buffer` holds the queue's slots, then the thread's stack.
+ * Returns the end of the stack. */
+void *SOCLi_InitCommandPipe(void *buffer, CommandPipe *pipe, CommandPipeSettings *settings) {
+    void *stackTop;
 
-extern int SOCLi_GetSizeCommandPipe(unsigned char *settings);
-extern void SOCLi_CommandPacketHandler(void *queue);
+    stackTop = (char *)buffer + SOCLi_GetSizeCommandPipe(settings);
 
-void *SOCLi_InitCommandPipe(void *buffer, void *pipe, Arg2Struct0206c110 *settings) {
-    void *result;
+    OS_InitMessageQueue(&pipe->queue, buffer, settings->queueLength);
 
-    result = (char *)buffer + SOCLi_GetSizeCommandPipe((unsigned char *)settings);
+    OS_InitMutex(&pipe->mutex);
 
-    OS_InitMessageQueue(pipe, buffer, settings->f3);
+    OS_CreateThread(&pipe->thread, SOCLi_CommandPacketHandler, pipe, stackTop,
+                    settings->stackSize, settings->priority);
 
-    OS_InitMutex((char *)pipe + 0xe0);
+    OS_WakeupThreadDirect(&pipe->thread);
 
-    OS_CreateThread((char *)pipe + 0x20, SOCLi_CommandPacketHandler, pipe, result,
-                  settings->f0, settings->f2);
-
-    OS_WakeupThreadDirect((char *)pipe + 0x20);
-
-    return result;
+    return stackTop;
 }

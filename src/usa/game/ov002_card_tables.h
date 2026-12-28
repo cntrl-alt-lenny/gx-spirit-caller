@@ -25,7 +25,17 @@ typedef struct {
     CardFunction *function;
 } CardFunctionEntry;                /* 8 bytes */
 
-/* Both list callers pass all three arguments and read the count from data_ov002_022cdb98. */
+/* A card that can act from the Extra Deck, the Deck or the Graveyard. */
+typedef struct {
+    unsigned int card;
+    int area;                       /* 12 to 14 */
+    CardFunction *canRun;           /* called with player and card */
+    CardFunction *run;              /* called with player, card and copy; some ignore the copy */
+} AreaAction;                       /* 0x10 bytes */
+
+extern const AreaAction gOv002_AreaActions[27];
+
+/* Both list callers pass all three arguments and read the count from gOv002_CardList. */
 typedef void CardListFunction(int player, int card, int arg);
 
 typedef struct {
@@ -33,7 +43,7 @@ typedef struct {
     CardListFunction *function;
 } CardListEntry;                    /* 8 bytes */
 
-extern CardListEntry data_ov002_022cac34[391];
+extern CardListEntry gOv002_CardListHandlers[391];
 int Ov002_FindCardListHandlerIndex(unsigned int key);
 
 #endif /* GAME_OV002_CARD_TABLES_H_ */

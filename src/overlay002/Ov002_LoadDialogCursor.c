@@ -21,10 +21,10 @@ typedef struct {
     u16 palette[16];
 } Cursor;
 
-extern char data_ov002_022cbba8[];      /* "/duel2d/phase_cur.LZ5bg" */
-extern char data_ov002_022cbbd8[];      /* "/duel2d/btn_cur.LZ5bg" */
-extern char data_ov002_022cbbf0[];      /* "/duel2d/btn_cur2.LZ5bg" */
-extern char data_ov002_022cbc08[];      /* "/duel2d/cursor.LZ5bg" */
+extern char gOv002_PhaseCursorPath[];      /* "/duel2d/phase_cur.LZ5bg" */
+extern char gOv002_ButtonCursorPath[];      /* "/duel2d/btn_cur.LZ5bg" */
+extern char gOv002_PositionPromptCursorPath[];      /* "/duel2d/btn_cur2.LZ5bg" */
+extern char gOv002_DialogCursorPath[];      /* "/duel2d/cursor.LZ5bg" */
 
 extern int GraphicsLoad_Init(void *load);
 extern int GraphicsLoad_Run(void *load);
@@ -38,7 +38,7 @@ void Ov002_LoadDialogCursor(Cursor *cursor) {
 
     switch (cursor->mode) {
     case PROMPT_PHASE:
-        path = data_ov002_022cbba8;
+        path = gOv002_PhaseCursorPath;
         break;
     case PROMPT_TYPE:
     case PROMPT_ATTRIBUTE:
@@ -51,22 +51,22 @@ void Ov002_LoadDialogCursor(Cursor *cursor) {
         icon.paletteOffset = -1;
         GraphicsLoad_Run(&icon);
         Task_Invoke(icon.file);
-        path = data_ov002_022cbbd8;
+        path = gOv002_ButtonCursorPath;
         break;
     case PROMPT_POSITION:
-        path = data_ov002_022cbbf0;
+        path = gOv002_PositionPromptCursorPath;
         break;
     case PROMPT_RESULT:
     case PROMPT_HAND:
     case PROMPT_REMAINING_LEVEL:
         break;
     default:
-        path = data_ov002_022cbbd8;
+        path = gOv002_ButtonCursorPath;
         break;
     }
     if (cursor->mode < 0) {
         GraphicsLoad_Init(&pointer);
-        pointer.file = File_Load(data_ov002_022cbc08, 4, 0);
+        pointer.file = File_Load(gOv002_DialogCursorPath, 4, 0);
         pointer.kind = 9;
         pointer.tileOffset = -1;
         pointer.paletteOffset = 0x160;

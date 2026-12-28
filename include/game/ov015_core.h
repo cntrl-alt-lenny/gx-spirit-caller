@@ -4,7 +4,7 @@
  * closed and "NEW" at first. A row that is touched twice, or the A button, opens the message; the
  * button in the corner and B go back. The upper screen is only a picture.
  *
- * The files are in /Mail and /DataRoom. The table of scenes in main (data_020c4204) calls the scene
+ * The files are in /Mail and /DataRoom. The table of scenes in main (gSceneTable) calls the scene
  * "mail"; it has a second one, "send mail", that does nothing and never ends.
  *
  * The parts for scroll bar, button, cursor, layers and title are also in overlay 10, the tutorial
@@ -24,7 +24,7 @@ typedef struct {
 /* A scroll bar with values from min to max. Its base counts pixels: base.value is how far the
  * thumb is down. */
 enum { BAR_CELL_BACK, BAR_CELL_ON = 2, BAR_CELL_THUMB = 4, BAR_CELLS = 6 };  /* plain, touched */
-typedef struct {
+typedef struct RangeScrollBar {
     ScrollBar base;
     int max, min;                   /* 0x5c */
     int page;                       /* how much of it is on the screen */
@@ -62,7 +62,7 @@ enum { BUTTON_PUSH, BUTTON_SWITCH };
 enum { PUSH_UP, PUSH_DOWN, PUSH_LET_GO };                           /* states of the first */
 enum { SWITCH_OFF, SWITCH_ON, SWITCH_TURNS_OFF, SWITCH_TURNS_ON };  /* and the second kind */
 enum { CALL_NEVER, CALL_ON_RELEASE, CALL_ON_TOUCH };
-typedef struct {
+typedef struct TouchButton {
     void *cells[2];                   /* plain, pressed */
     int kind;
     int state;
@@ -86,7 +86,7 @@ extern int Ov015_IsButtonDown(TouchButton *button);
 /* The frame around the chosen row of the list. */
 #define CURSOR_FRAMES 5             /* for a move by one row */
 enum { CURSOR_STILL = 1, CURSOR_GOES_UP, CURSOR_GOES_DOWN, CURSOR_TOUCHED };
-typedef struct {
+typedef struct Cursor {
     CellAnimation animation;
     Area area;                      /* 0x54: of all rows */
     int row, min, max;

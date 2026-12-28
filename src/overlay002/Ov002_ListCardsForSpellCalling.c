@@ -1,37 +1,27 @@
-#include "game/ov002_areas.h"
-#include "ov002_core.h"
+#include "game/ov002_effect_steps.h"
 
-extern int data_ov002_022cf17c[];
-extern int Ov002_FindFreeSpellZone(int self);
-extern int Card_GetType(int id);
-extern int Card_GetIcon(int id);
+extern int Ov002_FindFreeSpellZone(int player);
+extern u32 Card_GetType(int id);
+extern u32 Card_GetIcon(int id);
 extern int Ov002_IsSpellTrapSetBlocked(int id);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
-/* Ov002_ListCardsForSpellCalling: gate Ov002_FindFreeSpellZone(player)>=0, then scan
- * player's 0x260 id-array (bounded by data_ov002_022cf17c count) firing
- * Ov002_AddToCardList(player,13,i) when Card_GetType(id)==22,
- * Card_GetIcon(id)==5, Ov002_IsSpellTrapSetBlocked(id)==0. */
-void Ov002_ListCardsForSpellCalling(int player, int unused1, int unused2) {
-    if (Ov002_FindFreeSpellZone(player) < 0)
+/* Lists the Spells with icon 5 in the Deck that may be set, if a back-row zone is free. */
+void Ov002_ListCardsForSpellCalling(int player, int unusedEffectId, int unusedFilter) {
+    u32 i;
+
+    if (Ov002_FindFreeSpellZone(player) < 0) {
         return;
-
-    unsigned int count =
-        *(unsigned int *)((char *)data_ov002_022cf17c + (player & 1) * 0x868);
-    unsigned int i = 0;
-    if (i < count) {
-        struct Ov002Slot *arr = (struct Ov002Slot *)((char *)data_ov002_022cf16c +
-                                                       (player & 1) * 0x868 + 0x260);
+    }
+    i = 0;
+    if (i < DUEL.players[player & 1].deckCount) {
         do {
-            int id = arr[i].id;
-            if (Card_GetType(id) == 22) {
-                if (Card_GetIcon(id) == 5) {
-                    if (Ov002_IsSpellTrapSetBlocked(id) == 0) {
-                        Ov002_AddToCardList(player, DECK, i);
-                    }
-                }
+            int id = DUEL.players[player & 1].deck[i].id;
+
+            if (Card_GetType(id) == CARD_TYPE_SPELL && Card_GetIcon(id) == 5 &&
+                    Ov002_IsSpellTrapSetBlocked(id) == 0) {
+                Ov002_AddToCardList(player, DECK, i);
             }
             i++;
-        } while (i < *(unsigned int *)(data_ov002_022cf16c + (player & 1) * 0x868 + 0x10));
+        } while (i < DUEL.players[player & 1].deckCount);
     }
 }

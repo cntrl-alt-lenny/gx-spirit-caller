@@ -15,11 +15,11 @@ typedef struct {
     u32 mode;
 } StateAlias;
 
-extern State data_0218cae8;
+extern State gTextureVram;
 extern StateAlias data_0218dae8;
 
 int TextureVram_Init(u16 textureBanks, u16 paletteBanks, u32 size, u32 source, u32 arg) {
-    State *state = &data_0218cae8;
+    State *state = &gTextureVram;
 
     GX_SetBankForTex(textureBanks);
     GX_SetBankForTexPltt(paletteBanks);

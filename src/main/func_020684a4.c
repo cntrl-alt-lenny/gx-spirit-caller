@@ -1,5 +1,5 @@
 /* func_020684a4: u8 setter at offset 0x14 (strb). Counterpart of
- * func_0206849c getter.
+ * GsServer_GetDataFlags getter.
  *
  *     strb r1, [r0, #0x14]
  *     bx   lr

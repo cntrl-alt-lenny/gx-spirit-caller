@@ -1,7 +1,7 @@
-extern char data_020c69a8[];
+extern char gCardPasswordPath[];
 extern int gCardTableLength;
 extern int *File_Load(void *path, int alignment, int group);
-extern int Card_GetId(int index);
+extern unsigned int Card_GetId(int index);
 extern void Task_InvokeLocked(void *block);
 
 int Card_FindByPassword(int password) {
@@ -12,7 +12,7 @@ int Card_FindByPassword(int password) {
     if (password == 0) {
         return card;
     }
-    passwords = File_Load(data_020c69a8, 4, 0);
+    passwords = File_Load(gCardPasswordPath, 4, 0);
     for (i = 1; i < gCardTableLength; i++) {
         if (password == passwords[i]) {
             card = Card_GetId(i);

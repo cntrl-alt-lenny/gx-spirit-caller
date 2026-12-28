@@ -9,7 +9,7 @@ void Ov004_ConnectToFriend(WifiTask *task) {
         task->isMatching = 0;
     }
     if (task->isMatching == 0) {
-        task->isMatching = func_020337b8(func_0203268c(), task->friend);
+        task->isMatching = Wifi_JoinFriend(Wifi_GetSession(), task->friend);
     }
     Ov004_CheckMatching(task);
 }

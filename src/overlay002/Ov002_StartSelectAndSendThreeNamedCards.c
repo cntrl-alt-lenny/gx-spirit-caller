@@ -1,52 +1,46 @@
-typedef struct {
-    unsigned short id;
-    unsigned short side : 1;
-    unsigned short rest : 15;
-    unsigned short unk4;
-    unsigned short low : 8;
-    unsigned short count : 8;
-    unsigned short bits;
-} Entry;
-extern struct { char pad[0x5b4]; int state; } data_ov002_022ce288;
-extern struct { char pad[0xd74]; int a; int b; } data_ov002_022d016c;
-extern int data_ov002_022be120[];
+#include "game/ov002_effect_steps.h"
+
+extern int gOv002_ThreeNamedCardIds[]; /* the three card ids, in the order they are asked for */
 extern char *Card_GetName(int id);
-extern void Ov002_FormatText(void *destination, int format, const char *replacement);
-extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_StartSlotSelection(int player, int selectionCard, int filter);
-extern int Ov002_EffectFitsSlot(int effect, int player, int slot);
+extern void Ov002_FormatText(char *destination, int format, const char *replacement);
 extern int Ov002_IsTargetPicked(void);
 extern void Ov002_SendSlotsWithoutSourceId(unsigned short *p, int arg1);
-int Ov002_StartSelectAndSendThreeNamedCards(Entry *p) {
-    char buf[256];
-    switch (data_ov002_022ce288.state) {
+
+/* The player picks the three named cards one after the other, then all three go to the grave.
+ * unk7 counts the picks and targets[0] has a bit for each picked slot. A missed pick starts over. */
+int Ov002_StartSelectAndSendThreeNamedCards(Ov002Effect *effect) {
+    char message[256];
+
+    switch (EFFECTS.startState) {
     case 0:
-        p->count = 0;
-        p->bits = 0;
-        data_ov002_022ce288.state++;
+        effect->unk7 = 0;
+        effect->targets[0] = 0;
+        EFFECTS.startState++;
+        /* fall through */
     case 1:
-        Ov002_FormatText(buf, 0x143, Card_GetName(data_ov002_022be120[p->count]));
-        Ov002_ShowPrompt(p->side, (int)buf);
-        Ov002_StartSlotSelection(p->side, p->id, (int)Ov002_EffectFitsSlot);
-        data_ov002_022ce288.state++;
+        Ov002_FormatText(message, 0x143, Card_GetName(gOv002_ThreeNamedCardIds[effect->unk7]));
+        Ov002_ShowPrompt(effect->player, (int)message);
+        Ov002_StartSlotSelection(effect->player, effect->id, (int)Ov002_EffectFitsSlot);
+        EFFECTS.startState++;
         return 0;
     case 2:
         if (Ov002_IsTargetPicked()) {
-            p->bits |= 1 << (data_ov002_022d016c.a + data_ov002_022d016c.b);
-            p->count++;
-            if (p->count < 3) {
-                data_ov002_022ce288.state--;
+            effect->targets[0] |= 1 << (TURN.selectedArea + TURN.selectedIndex);
+            effect->unk7++;
+            if (effect->unk7 < 3) {
+                EFFECTS.startState--;
                 return 0;
             } else {
-                data_ov002_022ce288.state++;
+                EFFECTS.startState++;
                 return 0;
             }
         }
-        data_ov002_022ce288.state = 0;
+        EFFECTS.startState = 0;
         return 0;
     case 3:
-        Ov002_SendSlotsWithoutSourceId((unsigned short *)p, p->bits << (p->side * 16));
-        data_ov002_022ce288.state++;
+        Ov002_SendSlotsWithoutSourceId((u16 *)effect,
+                effect->targets[0] << (effect->player * 16));
+        EFFECTS.startState++;
         return 0;
     default:
         return 1;

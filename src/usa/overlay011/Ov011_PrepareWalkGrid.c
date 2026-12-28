@@ -8,7 +8,7 @@
 void Ov011_PrepareWalkGrid(void) {
     MapWork *map = &gOv011_Map;
 
-    if (data_ov011_021d3f20.work.view != VIEW_AREA) {
+    if (gOv011_MapScene.work.view != VIEW_AREA) {
         return;
     }
     Ov011_LoadWalkGrid(GRID_TILES, GRID_TILES, gOv011_WalkMapPaths.walkMaps[map->area]);
@@ -24,7 +24,7 @@ void Ov011_PrepareWalkGrid(void) {
 }
 
 int Ov011_GetPathLength(void) {
-    return data_ov011_021d3f20.work.pathLength;
+    return gOv011_MapScene.work.pathLength;
 }
 
 int Ov011_GetAreaDistance(int from, int to) {
@@ -34,7 +34,7 @@ int Ov011_GetAreaDistance(int from, int to) {
 int Ov011_MeasurePath(void) {
     MapWork *map = &gOv011_Map;
 
-    if (data_ov011_021d3f20.work.view == VIEW_ISLAND) {
+    if (gOv011_MapScene.work.view == VIEW_ISLAND) {
         return Ov011_GetAreaDistance(map->playerArea, map->area);
     } else {
         return Ov000_GetPathLength(map->path, 0, PATH_END, 128);
@@ -42,7 +42,7 @@ int Ov011_MeasurePath(void) {
 }
 
 static inline int getPlayerArea(void) {
-    return data_ov011_021d3f20.work.playerArea;
+    return gOv011_MapScene.work.playerArea;
 }
 
 /* Puts the path to another area together from the sections of its route. A section with a negative
@@ -103,14 +103,14 @@ void Ov011_FindPathToArea(int area) {
  * may be none. */
 void Ov011_FindPathToPoint(int *point) {
     MapWork *map = &gOv011_Map;
-    RouteFinder *finder = data_ov011_021d3f20.work.pathFinder;
+    RouteFinder *finder = gOv011_MapScene.work.pathFinder;
     int count, i;
     Vec3 start, middle, end;
 
-    data_ov011_021d3f20.work.hasPath = 0;
-    data_ov011_021d3f20.work.pathTime = 0;
-    data_ov011_021d3f20.work.pathLength = 0;
-    if (data_ov011_021d3f20.work.playerX == point[0] && map->playerY == point[1]) {
+    gOv011_MapScene.work.hasPath = 0;
+    gOv011_MapScene.work.pathTime = 0;
+    gOv011_MapScene.work.pathLength = 0;
+    if (gOv011_MapScene.work.playerX == point[0] && map->playerY == point[1]) {
         return;
     }
     Ov011_SetPathStart(map->pathFinder, map->playerX, map->playerY);
@@ -161,9 +161,9 @@ void Ov011_FindPathToPoint(int *point) {
 }
 
 u32 Ov011_HasPath(void) {
-    return data_ov011_021d3f20.work.hasPath;
+    return gOv011_MapScene.work.hasPath;
 }
 
 void Ov011_ClearPath(void) {
-    data_ov011_021d3f20.work.hasPath = 0;
+    gOv011_MapScene.work.hasPath = 0;
 }

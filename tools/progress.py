@@ -133,7 +133,7 @@ _DATA_SCALAR_DECL_TYPE_CAPTURE_RE = re.compile(
 # placeholders. This is the actionable typed-data tier: primitive-element
 # declarations cannot count here. Classified by EXCLUSION rather than
 # requiring the literal `struct` keyword, since this repo declares struct
-# types by bare typedef name (`const CharParam data_020b5b80[96]` has no
+# types by bare typedef name (`const CharParam gDuelistParams[96]` has no
 # `struct` token at the
 # declaration site) — a keyword requirement misses every such array.
 _PRIMITIVE_TYPE_TOKENS = {

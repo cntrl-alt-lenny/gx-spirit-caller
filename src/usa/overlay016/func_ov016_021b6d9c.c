@@ -1,4 +1,5 @@
-extern int Sound_PlayEffect(int a0, int r1, int r2, int r3);
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int a0, int r1, int r2, int r3);
 extern char *GameText_Get(int id);
 extern void Ov016_OpenDialog(void *a, int b, char *c);
 extern struct StateA { char pad[152]; unsigned short flags; } gOv016_Menu;

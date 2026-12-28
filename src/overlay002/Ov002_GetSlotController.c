@@ -1,101 +1,171 @@
-extern unsigned char data_ov002_022cf16c[];
-extern unsigned char data_ov002_022cf1a6[];
-extern unsigned char data_ov002_022cf1ac[];
-typedef struct Effect { unsigned short id; unsigned short type:4; unsigned short unused:12; unsigned short value; unsigned short next; } Effect;
-extern Effect data_ov002_022d0650[];
-extern unsigned int Card_GetType(int id);
-extern unsigned int Card_GetAttribute(int id);
-extern int Card_GetFlipKind(int id);
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountActiveCardsExceptSides(int a0, int a1, int a2);
-extern int Ov002_GetSpellImmunityMask(int self, int idx);
-extern int Ov002_IsUnaffectedByTrap(int a, int b, int c);
-extern int Ov002_SlotHasAttribute(int a, int b, int bit);
-typedef struct Card { unsigned int id:13; unsigned int side:1; unsigned int rest:18; } Card;
-typedef struct Entry {
-    Card card;
-    unsigned int unk4;
-    unsigned short active;
-    unsigned short link;
-    int owner;
-    unsigned int flags;
-} Entry;
-typedef struct Player { char pad[48]; Entry cards[5]; char tail[2004]; } Player;
-int Ov002_GetSlotController(int self, int idx, int mode) {
-    int off = (self & 1) * 0x868;
-    int slot = idx * 20;
-    int result = ((Card *)(data_ov002_022cf16c + off + 0x30 + slot))->side;
-    int original = result;
-    int mask = Ov002_GetSpellImmunityMask(self, idx);
-    int link;
-    Effect *e;
-    int id;
+#include "game/ov002_ai_cards.h"
+#include "game/ov002_chain.h"
+#include "game/ov002_decision_cards.h"
+#include "game/ov002_effects.h"
 
-    if (Ov002_CountActiveCardsExceptSides(0x1632, self, mask)) return result;
-    result ^= *(unsigned int *)(data_ov002_022cf1ac + off + slot) & 1;
-    link = *(unsigned short *)(data_ov002_022cf1a6 + off + slot);
-    while (link) {
-        e = &data_ov002_022d0650[link];
-        id = e->id;
-        link = e->next;
-        switch (e->type) {
+/* MYSTIC_BOX is in ov002_effect_cards.h, which cannot be included beside ov002_ai_cards.h. */
+enum {
+    MYSTIC_BOX = 0x1430,
+    ROYAL_COMMAND = 0x148e,
+    OWNERS_SEAL = 0x1857,
+    SHIENS_SPY = 0x1925
+};
+
+extern int Ov002_GetSlotCardId(int player, int slot);
+extern u32 Card_GetType(int id);
+extern u32 Card_GetAttribute(int id);
+extern int Card_GetFlipKind(int id);
+extern int Ov002_CountActiveCards(int id);
+extern int Ov002_CountActiveCardsExceptSides(int cardId, int player, int immunity);
+extern int Ov002_GetSpellImmunityMask(int player, int slot);
+extern int Ov002_IsUnaffectedByTrap(int player, int slot, int otherSide);
+extern int Ov002_SlotHasAttribute(int player, int slot, int attribute);
+
+/* Who should control the card in a slot: its owner, or the other player with slot flag 0 set,
+ * unless an effect on the slot names a player; the last one counts.
+ * With keptOnly, only effects of kind 5 count, not links to other cards nor effects of kind 1. */
+int Ov002_GetSlotController(int player, int slot, int keptOnly) {
+    int playerOffset = PLAYER_OFFSET(player);
+    int slotOffset = SLOT_OFFSET(slot);
+    int controller = ((Ov002CardWord *)((char *)&DUEL + playerOffset + 0x30 + slotOffset))->player;
+    int baseController = controller;    /* the owner, until a link names another player */
+    int immunity = Ov002_GetSpellImmunityMask(player, slot);
+    int index;
+    Ov002Node *node;
+    int effectId;
+
+    if (Ov002_CountActiveCardsExceptSides(0x1632, player, immunity)) {
+        return controller;
+    }
+    controller ^= *(u32 *)(gOv002_Duel_SlotFlags + playerOffset + slotOffset) & 1;
+    index = *(u16 *)(gOv002_SlotEffectChains + playerOffset + slotOffset);
+    while (index) {
+        node = &gOv002_Duel_EffectNodes[index];
+        effectId = node->effectId;
+        index = node->next;
+        switch (node->kind) {
         case 1:
-            if (mode) break;
-        case 5:
-            if (Card_GetFlipKind(id) == 1) {
-                if (Ov002_CountActiveCards(0x148e)) break;
-                if (Ov002_CountActiveCards(0x14da)) break;
+            if (keptOnly) {
+                break;
             }
-            switch (id) {
-            case 0x11cf: case 0x1227: case 0x12c3: case 0x12d1:
-            case 0x12e2: case 0x12fc: case 0x1322: case 0x13ab:
-            case 0x13b0: case 0x13ea: case 0x142a: case 0x1430:
-            case 0x143a: case 0x1466: case 0x14b8: case 0x14cd: case 0x14ce:
-            case 0x1581: case 0x169a: case 0x17e0: case 0x1877:
-            case 0x18b5: case 0x18bf: case 0x18c0: case 0x18c1:
-            case 0x18c2: case 0x18c6: case 0x195d: case 0x19c0:
-            case 0x1b41: case 0x1b42: case 0x1b43:
-                result = e->value & 1; break;
-            case 0x1857: result = original; break;
-            case 0x1925: result = 1 - (e->value & 1); break;
+        case 5:
+            if (Card_GetFlipKind(effectId) == 1) {
+                if (Ov002_CountActiveCards(ROYAL_COMMAND)) {
+                    break;
+                }
+                if (Ov002_CountActiveCards(FIEND_SKULL_DRAGON)) {
+                    break;
+                }
+            }
+            switch (effectId) {
+            case 0x11cf:
+            case 0x1227:
+            case 0x12c3:
+            case 0x12d1:
+            case MAGICAL_ARM_SHIELD:
+            case CHANGE_OF_HEART:
+            case SNATCH_STEAL:
+            case JOWLS_OF_DARK_DEMISE:
+            case ELECTROMAGNETIC_BAGWORM:
+            case 0x13ea:
+            case CREATURE_SWAP:
+            case MYSTIC_BOX:
+            case 0x143a:
+            case DARK_NECROFEAR:
+            case 0x14b8:
+            case 0x14cd:
+            case 0x14ce:
+            case ENEMY_CONTROLLER:
+            case FALLING_DOWN:
+            case 0x17e0:
+            case 0x1877:
+            case 0x18b5:
+            case 0x18bf:
+            case 0x18c0:
+            case 0x18c1:
+            case 0x18c2:
+            case 0x18c6:
+            case CHTHONIAN_POLYMER:
+            case 0x19c0:
+            case 0x1b41:
+            case 0x1b42:
+            case 0x1b43:
+                controller = node->value & 1;
+                break;
+            case OWNERS_SEAL:
+                controller = baseController;
+                break;
+            case SHIENS_SPY:
+                controller = 1 - (node->value & 1);
+                break;
             }
             break;
         case 10: {
-            int player; short index;
-            unsigned char *p;
-            if (mode) break;
-            index = (unsigned char)((unsigned short)id >> 8);
-            slot = index * 20;
-            player = id & 255;
-            p = data_ov002_022cf16c + (player & 1) * 0x868;
-            if (((Card *)(p + 0x30 + slot))->id && *(unsigned short *)(p + slot + 0x38) && !((*(unsigned int *)(p + slot + 0x40) >> 6) & 1)) {
-                if ((mask & ((self != player) + 1)) > 0) {
-                    if (Card_GetType(((Card *)(p + 0x30 + slot))->id) != 0x17) break;
+            /* A card attached to this one: its slot is in effectId. */
+            int sourcePlayer;
+            short sourceSlot;
+            char *source;
+
+            if (keptOnly) {
+                break;
+            }
+            sourceSlot = (u8)((u16)effectId >> 8);
+            slotOffset = SLOT_OFFSET(sourceSlot);
+            sourcePlayer = effectId & 0xff;
+            source = ROW_BYTES(sourcePlayer);
+            if (((Ov002CardWord *)(source + 0x30 + slotOffset))->id &&
+                    CURSOR_SLOT(source + slotOffset).faceUp &&
+                    !((CURSOR_SLOT(source + slotOffset).flags >> 6) & 1)) {
+                if ((immunity & ((player != sourcePlayer) + 1)) > 0) {
+                    if (Card_GetType(((Ov002CardWord *)(source + 0x30 + slotOffset))->id) !=
+                            CARD_TYPE_TRAP) {
+                        break;
+                    }
                 }
-                switch (((Card *)(p + 0x30 + slot))->id) {
-                case 0x1322: case 0x1466: case 0x169a: case 0x1877:
-                    original = player; result = player; break;
+                switch (((Ov002CardWord *)(source + 0x30 + slotOffset))->id) {
+                case SNATCH_STEAL:
+                case DARK_NECROFEAR:
+                case FALLING_DOWN:
+                case 0x1877:
+                    baseController = sourcePlayer;
+                    controller = sourcePlayer;
+                    break;
                 case 0x13ea:
-                    original = *(int *)(p + slot + 0x3c); result = original; break;
+                    baseController = CURSOR_SLOT(source + slotOffset).counter;
+                    controller = baseController;
+                    break;
                 }
             }
             break;
         }
-        case 6: case 7: {
-            int player; int index;
-            if (mode) break;
-            player = id & 255;
-            index = (unsigned char)((unsigned short)id >> 8);
-            if (((Player *)data_ov002_022cf16c)[player & 1].cards[index].card.id && ((Player *)data_ov002_022cf16c)[player & 1].cards[index].active && !((((Player *)data_ov002_022cf16c)[player & 1].cards[index].flags >> 6) & 1)) {
-                switch (Ov002_GetSlotCardId(player, index)) {
-                case 0x18bf: case 0x18c0: case 0x18c1: case 0x18c2:
-                    if (Ov002_SlotHasAttribute(self, idx, Card_GetAttribute(Ov002_GetSlotCardId(player, index)))) {
-                        original = e->value & 1; result = original;
+        case 6:
+        case 7: {
+            int sourcePlayer;
+            int sourceSlot;
+
+            if (keptOnly) {
+                break;
+            }
+            sourcePlayer = effectId & 0xff;
+            sourceSlot = (u8)((u16)effectId >> 8);
+            if (SLOT(sourcePlayer, sourceSlot).card.id && SLOT(sourcePlayer, sourceSlot).faceUp &&
+                    !((SLOT(sourcePlayer, sourceSlot).flags >> 6) & 1)) {
+                switch (Ov002_GetSlotCardId(sourcePlayer, sourceSlot)) {
+                case 0x18bf:
+                case 0x18c0:
+                case 0x18c1:
+                case 0x18c2:
+                    if (Ov002_SlotHasAttribute(player, slot, Card_GetAttribute(
+                            Ov002_GetSlotCardId(sourcePlayer, sourceSlot)))) {
+                        baseController = node->value & 1;
+                        controller = baseController;
                     }
                     break;
                 case 0x1a9c:
-                    if (!Ov002_IsUnaffectedByTrap(self, idx, self != player)) { original = player; result = player; }
+                    if (!Ov002_IsUnaffectedByTrap(player, slot, player != sourcePlayer)) {
+                        baseController = sourcePlayer;
+                        controller = sourcePlayer;
+                    }
                     break;
                 }
             }
@@ -103,5 +173,5 @@ int Ov002_GetSlotController(int self, int idx, int mode) {
         }
         }
     }
-    return result;
+    return controller;
 }

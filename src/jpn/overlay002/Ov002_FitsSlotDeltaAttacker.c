@@ -1,26 +1,41 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_effect_steps.h"
 
-extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_IsNormalMonsterInSlot(int arg0, int arg1);
-extern int Ov002_SlotMatchesCardId(int a, int b, int c);
+extern int Ov002_IsNormalMonsterInSlot(int player, int slot);
+extern int Ov002_SlotMatchesCardId(int player, int slot, int cardId);
 extern int Card_IsToken(int id);
-struct Self { unsigned short f0; unsigned short side:1; };
-int Ov002_FitsSlotDeltaAttacker(struct Self *self, int player, int idx) {
 
-    int id = data_ov002_022cf08c.players[player & 1].slots[idx].card.id;
-    int value = Ov002_GetSlotCardId(player, idx);
+/* One of the player's face-up Normal Monsters, not a token, if exactly three with its name are
+ * face up there. */
+int Ov002_FitsSlotDeltaAttacker(Ov002Effect *effect, int player, int slot) {
+    int id = SLOT(player, slot).card.id;
+    int currentId = Ov002_GetSlotCardId(player, slot);
     int i;
     int count;
-    if (id == 0) return 0;
-    if (player != self->side) return 0;
-    if (idx >= 5) return 0;
-    if (data_ov002_022cf08c.players[player & 1].slots[idx].active == 0) return 0;
-    if (Ov002_IsNormalMonsterInSlot(player, idx) == 0) return 0;
-    if (Card_IsToken(id) != 0) return 0;
+
+    if (id == 0) {
+        return 0;
+    }
+    if (player != effect->player) {
+        return 0;
+    }
+    if (slot >= MONSTER_SLOTS) {
+        return 0;
+    }
+    if (SLOT(player, slot).faceUp == 0) {
+        return 0;
+    }
+    if (Ov002_IsNormalMonsterInSlot(player, slot) == 0) {
+        return 0;
+    }
+    if (Card_IsToken(id) != 0) {
+        return 0;
+    }
     count = 0;
-    for (i = 0; i <= 4; i++) {
-        if (data_ov002_022cf08c.players[player & 1].slots[i].active != 0) {
-            if (Ov002_SlotMatchesCardId(player, i, value) != 0) count++;
+    for (i = 0; i <= LAST_MONSTER_SLOT; i++) {
+        if (SLOT(player, i).faceUp != 0) {
+            if (Ov002_SlotMatchesCardId(player, i, currentId) != 0) {
+                count++;
+            }
         }
     }
     return count == 3;

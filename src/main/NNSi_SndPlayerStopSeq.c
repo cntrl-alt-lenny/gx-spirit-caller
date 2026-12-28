@@ -1,27 +1,24 @@
 #include <nnsys/snd.h>
+#include "game/library_objects.h"
 
-typedef struct {
-    char pad_0[0x2c];
-    unsigned char field_2c;
-} Func02087954Obj;
+extern void ForceStopSeq(SndSeqPlayer *player);
+extern void SetPlayerPriority(SndSeqPlayer *player, int priority);
 
-extern void ForceStopSeq(void *p);
-extern void SetPlayerPriority(void *p, int flag);
-
-void NNSi_SndPlayerStopSeq(Func02087954Obj *player, int frames) {
+/* Stops at once when frames is 0, else fades out and drops the priority to 0. */
+void NNSi_SndPlayerStopSeq(SndSeqPlayer *player, int frames) {
     if (player == 0) {
-        goto ret1;
+        goto ret1; /* the two gotos are needed for the match */
     }
-    if (player->field_2c == 0) {
+    if (player->status == SND_SEQPLAYER_STOPPED) {
         goto ret2;
     }
     if (frames == 0) {
         ForceStopSeq(player);
         return;
     }
-    NNSi_SndFaderSet((char *)player + 0x1c, 0, frames);
+    NNSi_SndFaderSet(&player->fader, 0, frames);
     SetPlayerPriority(player, 0);
-    player->field_2c = 2;
+    player->status = SND_SEQPLAYER_FADING_OUT;
     return;
 ret1:
     return;

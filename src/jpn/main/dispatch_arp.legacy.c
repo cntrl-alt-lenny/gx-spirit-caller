@@ -1,58 +1,50 @@
-extern int maccmp(const unsigned short *left, const unsigned short *right);
-extern void reg_arprequest(void *address, unsigned int ip, int create);
-extern void reply_arp(char *);
-extern unsigned int gOwnIpAddress;
-extern unsigned short data_0219ee4c[];
-extern unsigned char data_0219ede4;
+/* Takes one received ARP packet: gives the sender to the ARP cache, answers a request for our
+ * address, and notes a reply that shows another host has our address. */
+#include "../game/cps.h"
 
-void dispatch_arp(char *p, unsigned int size) {
-    unsigned short op, a, b, c, d;
-    unsigned int src, dst;
-    int same, target;
+extern int maccmp(const u16 *left, const u16 *right);
+extern void reply_arp(CpsArpPacket *packet);
+extern u8 gCpsIpConflict; /* another host answered for our address */
 
-    if (size < 0x1c) {
+void dispatch_arp(CpsArpPacket *packet, unsigned int size) {
+    u16 operation;
+    u32 source, destination;
+    int fromOurAddress, forUs;
+
+    if (size < sizeof(CpsArpPacket)) {
         return;
     }
-    if (maccmp((unsigned short *)(p + 8), data_0219ee4c) == 0) {
+    if (maccmp((u16 *)packet->senderMac, (u16 *)gOwnMacAddress) == 0) {
         return;
     }
     if (gOwnIpAddress == 0) {
         return;
     }
-    if (*(unsigned short *)p != 0x100) {
+    if (packet->hardwareType != Net_Swap16(1)) {
         return;
     }
-    if (*(unsigned short *)(p + 2) != 8) {
+    if (packet->protocolType != Net_Swap16(ETHER_TYPE_IP)) {
         return;
     }
-    if (*(unsigned short *)(p + 4) != 0x406) {
+    if (packet->addressSizes != Net_Swap16(0x604)) {
         return;
     }
-    op = *(unsigned short *)(p + 6);
-    op = (op >> 8) | (op << 8);
-    if (op != 1 && op != 2) {
+    operation = Net_Swap16(packet->operation);
+    if (operation != ARP_REQUEST && operation != ARP_REPLY) {
         return;
     }
-    a = *(unsigned short *)(p + 0xe);
-    b = *(unsigned short *)(p + 0x10);
-    a = (a >> 8) | (a << 8);
-    b = (b >> 8) | (b << 8);
-    src = ((unsigned int)a << 16) | b;
-    c = *(unsigned short *)(p + 0x18);
-    d = *(unsigned short *)(p + 0x1a);
-    c = (c >> 8) | (c << 8);
-    d = (d >> 8) | (d << 8);
-    dst = ((unsigned int)c << 16) | d;
-    same = src == gOwnIpAddress;
-    target = gOwnIpAddress == dst;
-    if (!same) {
-        reg_arprequest(p + 8, src, target);
+    source = Net_Read32(packet->senderIp);
+    destination = Net_Read32(packet->targetIp);
+    fromOurAddress = source == gOwnIpAddress;
+    forUs = gOwnIpAddress == destination;
+    if (!fromOurAddress) {
+        reg_arprequest(packet->senderMac, source, forUs);
     }
-    if (op == 1 && target) {
-        reply_arp(p);
+    if (operation == ARP_REQUEST && forUs) {
+        reply_arp(packet);
         return;
     }
-    if (op == 2 && target && same) {
-        data_0219ede4 = 1;
+    if (operation == ARP_REPLY && forUs && fromOurAddress) {
+        gCpsIpConflict = 1;
     }
 }

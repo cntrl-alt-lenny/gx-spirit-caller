@@ -1,8 +1,8 @@
-extern int func_02095420(void);
-extern int func_020953e0(void);
+extern int Snd_CountFreeCommands(void);
+extern int Snd_CountUnsentCommands(void);
 
 int SND_CountWaitingCommand(void) {
-    int a = func_02095420();
-    int b = func_020953e0();
+    int a = Snd_CountFreeCommands();
+    int b = Snd_CountUnsentCommands();
     return (0x100 - a) - b;
 }

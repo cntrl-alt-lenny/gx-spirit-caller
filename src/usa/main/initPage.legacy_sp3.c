@@ -1,12 +1,9 @@
 #include <nitro/mi.h>
 
-typedef struct {
-    unsigned char padding[0xe7];
-    unsigned char flag;
-    unsigned char tail[0x18];
-} Entry;
+#include "../game/dwc_session.h"
 
-void initPage(Entry *base, int index) {
-    MIi_CpuClear16(0, &base[index], 0x100);
-    base[index].flag = 0xff;
+/* Clears one page and marks it as empty. */
+void initPage(DwcSettingsPage *pages, int index) {
+    MIi_CpuClear16(0, &pages[index], sizeof(DwcSettingsPage));
+    pages[index].status = DWC_PAGE_EMPTY;
 }

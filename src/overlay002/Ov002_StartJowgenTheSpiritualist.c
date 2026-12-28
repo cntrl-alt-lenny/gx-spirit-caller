@@ -27,8 +27,7 @@ struct F021f691c_Self {
     struct F021f691c_F2 f2;
 };
 
-extern void Ov002_RequestRandomDiscard(unsigned int player, unsigned int opposingEffect,
-        unsigned int count);
+extern void Ov002_RequestRandomDiscard(int player, int opposingEffect, int count);
 
 int Ov002_StartJowgenTheSpiritualist(struct F021f691c_Self *self) {
     Ov002_RequestRandomDiscard(self->f2.bit0, 0, 1);

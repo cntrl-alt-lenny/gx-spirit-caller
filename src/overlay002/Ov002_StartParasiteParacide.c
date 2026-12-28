@@ -1,25 +1,11 @@
-#include "game/ov002_areas.h"
+#include "game/ov002_effect_steps.h"
 
-/* Ov002_StartParasiteParacide: helper(bit0, 11, 0x12a1, field9); return 1. */
+extern void Ov002_QueueUpdateEffectNodeToClear(int player, int slot, int effectId, int value);
 
-struct F021f6068_F2 {
-    unsigned short bit0 : 1;
-    unsigned short rest : 15;
-};
-struct F021f6068_F4 {
-    unsigned short pad6   : 6;
-    unsigned short field9 : 9;
-    unsigned short top    : 1;
-};
-struct F021f6068_Self {
-    unsigned short pad0;
-    struct F021f6068_F2 f2;
-    struct F021f6068_F4 f4;
-};
-
-extern void Ov002_QueueUpdateEffectNodeToClear(unsigned int bit, unsigned int k, unsigned int lit, unsigned int fld);
-
-int Ov002_StartParasiteParacide(struct F021f6068_Self *self) {
-    Ov002_QueueUpdateEffectNodeToClear(self->f2.bit0, PLAYER_EFFECTS, 0x12a1, self->f4.field9);
+/* Clears the player effect that Parasite Paracide recorded for this copy; its node stays in the
+ * chain. */
+int Ov002_StartParasiteParacide(Ov002Effect *effect) {
+    Ov002_QueueUpdateEffectNodeToClear(effect->player, PLAYER_EFFECTS, PARASITE_PARACIDE,
+            effect->copy);
     return 1;
 }

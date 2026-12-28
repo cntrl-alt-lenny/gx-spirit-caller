@@ -1,83 +1,65 @@
 #include "runtime/intrinsics.h"
 #include <runtime/string.h>
+#include "game/server_browser.h"
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef struct obj_020698fc obj_020698fc_t;
-typedef struct { char _0[8]; void *table; } obj_02069de4_t;
-struct S0206b670_Obj;
-typedef struct Obj Obj;
+extern char gGsServerListBufferLengthAssert[];
 
-typedef struct obj_02069720 {
-    char _0[0x7c];
-    unsigned char *buf;
-    int remain;
-    char _84[0x42c];
-    int h4b0;
-} obj_02069720_t;
+/* Handles the messages that have arrived completely: each starts with its size, high byte first, and
+ * its type. After a data error the list is disconnected; if an answer cannot be sent back, the
+ * function returns at once without that. */
+int GsServerList_ProcessListUpdates(GsServerList *list) {
+    int result = GS_LIST_OK;
+    unsigned short size;
+    unsigned char *message;
 
-extern char data_02101d98[];
-extern char data_02101db0[];
-extern int func_02054cf8(int sock, const void *buf, int len, int flags);
-extern int func_020698fc(obj_020698fc_t *o, unsigned char *p, int len);
-extern int func_020699f4(struct S0206b670_Obj *o, unsigned char *p, int len);
-extern int func_02069a84(Obj *o, u8 *p, int len);
-extern int GsServerList_ReadNamedEndpoints(Obj *o, u8 *p, int len);
-extern int func_02069de4(obj_02069de4_t *o, unsigned char *p, int len);
-extern void func_0206b258(unsigned char *ctx);
-extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
-
-int GsServerList_ProcessListUpdates(obj_02069720_t *o) {
-    int ret = 0;
-    unsigned short n;
-    u8 *p;
-
-    while (o->remain >= 3) {
-        __memcpy(&n, o->buf, 2);
-        n = ((n >> 8) & 0xff) | ((n << 8) & 0xff00);
-        if (n > 0x1000) {
-            ret = 4;
+    while (list->inBufferLength >= 3) {
+        __memcpy(&size, list->inBuffer, 2);
+        size = ((size >> 8) & 0xff) | ((size << 8) & 0xff00);
+        if (size > GS_IN_BUFFER_SIZE) {
+            result = GS_LIST_DATA_ERROR;
             break;
         }
-        if (o->remain < n) {
-            return 0;
+        if (list->inBufferLength < size) {
+            return GS_LIST_OK;
         }
-        p = o->buf;
-        switch ((signed char)p[2]) {
+        message = list->inBuffer;
+        switch ((signed char)message[2]) {
         case 1:
-            ret = func_02069de4((obj_02069de4_t *)o, p + 3, n - 3);
+            result = GsServerList_ReplaceKeyTable(list, message + 3, size - 3);
             break;
         case 2:
-            ret = func_020698fc((obj_020698fc_t *)o, p + 3, n - 3);
+            result = GsServerList_UpdateServer(list, message + 3, size - 3);
             break;
         case 3:
-            if (func_02054cf8(o->h4b0, p, n, 0) <= 0) {
-                return 3;
+            /* Sent back as it is. */
+            if (Gs_SendBuffer(list->socket, message, size, 0) <= 0) {
+                return GS_LIST_CONNECTION_ERROR;
             }
             break;
         case 4:
-            ret = func_020699f4((struct S0206b670_Obj *)o, p + 3, n - 3);
+            result = GsServerList_RemoveEndpoint(list, message + 3, size - 3);
             break;
         case 5:
-            ret = func_02069a84((Obj *)o, p + 3, n - 3);
+            result = GsServerList_HandleEndpointMessage(list, message + 3, size - 3);
             break;
         case 6:
-            ret = GsServerList_ReadNamedEndpoints((Obj *)o, p + 3, n - 3);
+            result = GsServerList_ReadNamedEndpoints(list, message + 3, size - 3);
             break;
         }
-        o->remain -= n;
-        if (o->remain < 0) {
-            Assert_Fail(data_02101d98, data_02101db0, 0, 0x5b4);
+        list->inBufferLength -= size;
+        if (list->inBufferLength < 0) {
+            Assert_Fail(gGsServerListBufferLengthAssert, gGsServerListFileName, 0, 0x5b4);
         }
-        if (o->remain != 0 && o->buf != 0) {
-            memmove((signed char *)o->buf, (signed char *)o->buf + n, o->remain);
+        if (list->inBufferLength != 0 && list->inBuffer != 0) {
+            memmove((signed char *)list->inBuffer, (signed char *)list->inBuffer + size,
+                    list->inBufferLength);
         }
-        if (ret != 0) {
+        if (result != GS_LIST_OK) {
             break;
         }
     }
-    if (ret != 0) {
-        func_0206b258((unsigned char *)o);
+    if (result != GS_LIST_OK) {
+        GsServerList_NotifyAndDisconnect(list);
     }
-    return ret;
+    return result;
 }

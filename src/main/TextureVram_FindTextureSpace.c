@@ -31,10 +31,10 @@ typedef struct {
     Range special;
 } Globals;
 
-extern Globals data_0218cbc8;
+extern Globals gTextureVram;
 
 unsigned int TextureVram_FindTextureSpace(Query *q) {
-    Globals *g = &data_0218cbc8;
+    Globals *g = &gTextureVram;
     Node *node;
     Node *next;
     unsigned int start;

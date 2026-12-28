@@ -13,7 +13,7 @@ struct F022382ec_Self {
     unsigned short pad0;
     struct F022382ec_F2 f2;
 };
-extern void Ov002_QueueSetLifePoints(unsigned int player, unsigned int lifePoints);
+extern void Ov002_QueueSetLifePoints(int player, int lifePoints);
 
 int Ov002_ResolveLifeEqualizer(struct F022382ec_Self *self) {
     Ov002_QueueSetLifePoints(self->f2.bit0, 3000);

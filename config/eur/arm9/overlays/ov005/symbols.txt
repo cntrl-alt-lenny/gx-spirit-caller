@@ -155,7 +155,7 @@ gOv005_PathBottanNanr kind:data(any) addr:0x021b1a08
 gOv005_PathBottanNcgr kind:data(any) addr:0x021b1a1c
 gOv005_PathBottanNclr kind:data(any) addr:0x021b1a30
 gOv005_KeyboardButtons kind:data(any) addr:0x021b1a44
-data_ov005_021b1a76 kind:data(any) addr:0x021b1a76
+gOv005_KeyboardCommandButtons kind:data(any) addr:0x021b1a76
 gOv005_KanjiPageEdge kind:data(any) addr:0x021b1aa8
 gOv005_KanjiPageBack kind:data(any) addr:0x021b1ab2
 gOv005_KanaOfKeys kind:data(any) addr:0x021b1abc

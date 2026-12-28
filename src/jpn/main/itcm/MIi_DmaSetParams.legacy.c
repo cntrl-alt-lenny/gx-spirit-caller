@@ -1,37 +1,20 @@
-/* MIi_DmaSetParams: ITCM DMA channel programmer — set SAD/DAD/CNT.
- *
- *     stmdb sp!, {r4, r5, r6, r7, lr}
- *     sub   sp, sp, #0x4
- *     mov   r7, r0                      ; r7 = ch
- *     mov   r6, r1                      ; r6 = sad
- *     mov   r5, r2                      ; r5 = dad
- *     mov   r4, r3                      ; r4 = ctrl
- *     bl    OS_DisableIrq
- *     mov   r1, #0xc
- *     mul   r3, r7, r1                  ; r3 = ch*12
- *     ldr   r1, .L_DMA_BASE             ; r1 = 0x040000b0
- *     add   r2, r3, #0x4000000          ; r2 = ch*12 + 0x04000000
- *     str   r6, [r2, #0xb0]             ; *(0x040000b0 + ch*12) = sad
- *     add   r1, r3, r1                  ; r1 = ch*12 + 0x040000b0
- *     str   r5, [r1, #0x4]              ; *DMAxDAD = dad
- *     str   r4, [r1, #0x8]              ; *DMAxCNT = ctrl
- *     bl    OS_RestoreIrq
- *     add   sp, sp, #0x4
- *     ldmia sp!, {r4, r5, r6, r7, lr}
- *     bx    lr
- *
- * `.legacy.c` -> mwcc 1.2/sp2p3 emits the StyleA epilogue.
- */
-
 #include <nitro/os_irq.h>
 
-void MIi_DmaSetParams(int ch, int sad, int dad, int ctrl) {
-    int mask = OS_DisableIrq();
-    *(volatile int *)(0x04000000 + ch * 12 + 0xb0) = sad;
+#define REG_BASE 0x04000000
+#define REG_DMA0SAD 0x040000b0 /* source, destination and control; 12 bytes for each channel */
+
+/* Sets the three registers of a DMA channel with interrupts off. */
+void MIi_DmaSetParams(int channel, int source, int destination, int control) {
+    int previousMask = OS_DisableIrq();
+
+    /* The source is addressed from the register base and the other two from the first channel:
+     * written one way for all three, the bytes differ. */
+    *(volatile int *)(REG_BASE + channel * 12 + 0xb0) = source;
     {
-        volatile int *dma_base = (volatile int *)0x040000b0;
-        *(volatile int *)((char *)dma_base + ch * 12 + 4) = dad;
-        *(volatile int *)((char *)dma_base + ch * 12 + 8) = ctrl;
+        volatile int *first = (volatile int *)REG_DMA0SAD;
+
+        *(volatile int *)((char *)first + channel * 12 + 4) = destination;
+        *(volatile int *)((char *)first + channel * 12 + 8) = control;
     }
-    OS_RestoreIrq(mask);
+    OS_RestoreIrq(previousMask);
 }

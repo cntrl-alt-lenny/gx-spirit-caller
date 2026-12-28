@@ -1,67 +1,79 @@
-#include "game/ov002_areas.h"
+#include "../game/ov002_battle.h"
+#include "../game/ov002_turn.h"
+#include "game/ov002_decision_cards.h"
 
-struct Card { unsigned id:13; unsigned rest:19; };
-struct Entry { struct Card c; char pad[16]; };
-struct Player { char pad[48]; struct Entry cards[5]; char tail[2004]; };
-struct Flags { unsigned f0:1; unsigned f1:1; unsigned f2:1; unsigned f3:3; unsigned f6:1; unsigned f7:14; unsigned f21:1; unsigned f22:10; };
-struct G73c { int pad; int side; };
-struct G16c { char pad[0xd80]; int code; };
-extern char data_ov002_022cf08c[];
-extern char data_ov002_022cf0cc[];
-extern char data_ov002_022cf0c4[];
-extern struct G73c data_ov002_022cd65c;
-extern struct G16c data_ov002_022d008c;
+enum { GRAVITY_AXE_GRARL = 0x165e };
+enum { TYPE_DRAGON = 1 };
+
+/* The offsets are worked out once and added to the labels of the two members. */
+#define SLOT_FLAGS (*(u32 *)(gOv002_Duel_SlotFlags + row + entry))
+#define SLOT_ACTIVE (*(u16 *)(gOv002_Duel_SlotActive + row + entry))
+
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_CountEffectiveSlotLinksById(int player, int slot, int sourceId);
 extern int Ov002_CountEnabledSlotLinksById(int player, int slot, int sourceId);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountActiveCardsExceptSides(int a, int b, int c);
-extern int Ov002_CountSpellTrapsBelowCounterLimit(int player, int target);
-extern int Ov002_IsSlotProhibited(int a, int b);
-extern int Ov002_GetSpellImmunityMask(int self, int idx);
-extern int Ov002_GetTrapImmunityMask(int self, int idx);
+extern int Ov002_CountActiveCardsExceptSides(int cardId, int player, int immunity);
+extern int Ov002_CountSpellTrapsBelowCounterLimit(int player, int cardId);
+extern int Ov002_IsSlotProhibited(int player, int slot);
+extern int Ov002_GetSpellImmunityMask(int player, int slot);
+extern int Ov002_GetTrapImmunityMask(int player, int slot);
 extern int Ov002_GetSlotType(int player, int slot);
 
-int Ov002_CanChangeBattlePosition(int arg0, int arg1) {
-    int r4 = arg0 & 1;
-    int r5;
-    unsigned eo = arg1 * 0x14;
-    int po = r4 * 0x868;
-    if (!((struct Player *)(data_ov002_022cf08c + po))->cards[arg1].c.id) return 0;
-    if ((*(unsigned *)(data_ov002_022cf0cc + po + eo) >> 21) & 1) {
-        if (arg0 == data_ov002_022cd65c.side) data_ov002_022d008c.code = 3;
+/* A refusal for the local player, except for an empty slot, also leaves a number in DUEL.unk1d80, here
+ * TURN.unkd80. */
+int Ov002_CanChangeBattlePosition(int player, int slot) {
+    int spellImmunity, trapImmunity;
+    u32 entry = SLOT_OFFSET(slot);
+    int row = PLAYER_OFFSET(player);
+
+    if (((Ov002Player *)((char *)&DUEL + row))->slots[slot].card.id == 0) {
         return 0;
     }
-    r4 = Ov002_GetSpellImmunityMask(arg0, arg1);
-    r5 = Ov002_GetTrapImmunityMask(arg0, arg1);
-    if (!Ov002_SlotHasEffect(arg0, PLAYER_EFFECTS, 0x12ce)
-        && !Ov002_SlotHasEffect(arg0, PLAYER_EFFECTS, 0x131e)
-        && !Ov002_SlotHasEffect(arg0, arg1, 0x17b3)
-        && !Ov002_SlotHasEffect(arg0, arg1, 0x1990)
-        && !Ov002_CountEffectiveSlotLinksById(arg0, arg1, 0x1103)
-        && !Ov002_CountEffectiveSlotLinksById(arg0, arg1, 0x1243)
-        && !Ov002_CountEffectiveSlotLinksById(arg0, arg1, 0x14b2)
-        && !Ov002_CountEffectiveSlotLinksById(arg0, arg1, 0x1842)
-        && !Ov002_CountEnabledSlotLinksById(arg0, arg1, 0x1743)) {
-        if (Ov002_CountActiveCards(0x1284) - (Ov002_GetSlotCardId(arg0, arg1) == 0x1284) <= 0) {
-            if (!(Ov002_CountActiveCardsExceptSides(0x10ef, arg0, r5) != 0 && *(unsigned short *)(&(data_ov002_022cf0c4 + po)[eo]) != 0 && Ov002_GetSlotType(arg0, arg1) == 1)) {
-                if (!(Ov002_CountActiveCardsExceptSides(0x15fb, arg0, r5) != 0 && *(unsigned short *)(&(data_ov002_022cf0c4 + po)[eo]) != 0)) {
-                    if (Ov002_IsSlotProhibited(arg0, arg1) != 0) {
-                        if (arg0 == data_ov002_022cd65c.side) data_ov002_022d008c.code = 0x10;
-                        return 0;
-                    }
-                    {
-                        if (!((*(unsigned short *)(&(data_ov002_022cf0c4 + po)[eo]) & ~((*(unsigned *)(&(data_ov002_022cf0cc + po)[eo]) >> 6) & 1)) & ~(((*(unsigned *)(&(data_ov002_022cf0cc + po)[eo]) >> 1) | (*(unsigned *)(&(data_ov002_022cf0cc + po)[eo]) >> 2)) & 1))
-                            || !Ov002_SlotHasEffect(arg0, arg1, 0x1419)) {
-                            if ((r4 & 2) > 0 || (r4 = 1 - arg0, !Ov002_CountActiveCardsOf(r4, 0x165e, -1) && !Ov002_CountSpellTrapsBelowCounterLimit(r4, 0x187c))) return 1;
-                        }
-                    }
-                }
+    /* SLOT_POSITION_CHANGE_BLOCKED */
+    if ((SLOT_FLAGS >> 21) & 1) {
+        if (player == DUEL_INFO.localPlayer) {
+            TURN.unkd80 = 3;
+        }
+        return 0;
+    }
+    spellImmunity = Ov002_GetSpellImmunityMask(player, slot);
+    trapImmunity = Ov002_GetTrapImmunityMask(player, slot);
+    if (!Ov002_SlotHasEffect(player, PLAYER_EFFECTS, MESMERIC_CONTROL) &&
+            !Ov002_SlotHasEffect(player, PLAYER_EFFECTS, CURSE_OF_FIEND) &&
+            !Ov002_SlotHasEffect(player, slot, CURSE_OF_ANUBIS) &&
+            !Ov002_SlotHasEffect(player, slot, THE_GRAVE_OF_ENKINDLING) &&
+            !Ov002_CountEffectiveSlotLinksById(player, slot, SPELLBINDING_CIRCLE) &&
+            !Ov002_CountEffectiveSlotLinksById(player, slot, SHADOW_SPELL) &&
+            !Ov002_CountEffectiveSlotLinksById(player, slot, NIGHTMARE_WHEEL) &&
+            !Ov002_CountEffectiveSlotLinksById(player, slot, FLINT) &&
+            !Ov002_CountEnabledSlotLinksById(player, slot, THE_UNHAPPY_GIRL) &&
+            /* Thousand-Eyes Restrict does not stop itself. */
+            Ov002_CountActiveCards(THOUSAND_EYES_RESTRICT) -
+                    (Ov002_GetSlotCardId(player, slot) == THOUSAND_EYES_RESTRICT) <= 0 &&
+            !(Ov002_CountActiveCardsExceptSides(DRAGON_CAPTURE_JAR, player, trapImmunity) != 0 &&
+                    SLOT_ACTIVE != 0 && Ov002_GetSlotType(player, slot) == TYPE_DRAGON) &&
+            !(Ov002_CountActiveCardsExceptSides(FINAL_ATTACK_ORDERS, player, trapImmunity) != 0 &&
+                    SLOT_ACTIVE != 0)) {
+        if (Ov002_IsSlotProhibited(player, slot) != 0) {
+            if (player == DUEL_INFO.localPlayer) {
+                TURN.unkd80 = 0x10;
+            }
+            return 0;
+        }
+        if (!EFFECT_ACTIVE(SLOT_ACTIVE, SLOT_FLAGS) ||
+                !Ov002_SlotHasEffect(player, slot, GOBLIN_ATTACK_FORCE)) {
+            if ((spellImmunity & 2) > 0 ||
+                    (!Ov002_CountActiveCardsOf(1 - player, GRAVITY_AXE_GRARL, -1) &&
+                    !Ov002_CountSpellTrapsBelowCounterLimit(1 - player, SWORDS_OF_CONCEALING_LIGHT))) {
+                return 1;
             }
         }
     }
-    if (arg0 == data_ov002_022cd65c.side) data_ov002_022d008c.code = 0x12;
+    if (player == DUEL_INFO.localPlayer) {
+        TURN.unkd80 = 0x12;
+    }
     return 0;
 }

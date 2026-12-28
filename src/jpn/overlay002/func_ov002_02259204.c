@@ -1,8 +1,9 @@
 #include "../game/ov002_turn.h"
+#include "../game/ov002_ai.h"
 
-void func_ov002_02259204(int filter) {
+void func_ov002_02259204(Ov002AiFilter filter) {
     DUEL.selectionKind = 7;
-    DUEL.selectionFilter = filter;
+    DUEL.selectionFilter = (int)filter;
     DUEL.actionRunning = 0;
     DUEL.selectionDone = 0;
     DUEL.selectionPlayer = DUEL_INFO.localPlayer;

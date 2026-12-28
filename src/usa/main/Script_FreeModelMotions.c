@@ -1,30 +1,16 @@
-typedef struct {
-    short h0;
-    unsigned char b2;
-    unsigned char fl;
-    char pad4[6];
-    unsigned short ha;
-    char padc[4];
-} Slot;
+#include "../game/script_objects.h"
 
-typedef struct {
-    char pad0[0x100];
-    Slot s[7];
-} Obj;
-
-extern int Script_FreeMotionSlot(int index);
-
-int Script_FreeModelMotions(Obj *o) {
+int Script_FreeModelMotions(ScriptModel *model) {
     int i;
-    unsigned char *fp = (unsigned char *)o + 0x103;
+    u8 *motionFlags = &model->motions[0].flags;
 
-    for (i = 0; i < 6; i++, fp += 16) {
-        if (o->s[i].h0 >= 0) {
-            Script_FreeMotionSlot(o->s[i].h0);
-            o->s[i].h0 = -1;
-            *fp &= ~1;
+    for (i = 0; i < SCRIPT_MODEL_MOTIONS; i++, motionFlags += sizeof(ScriptMotion)) {
+        if (model->motions[i].slot >= 0) {
+            Script_FreeMotionSlot(model->motions[i].slot);
+            model->motions[i].slot = -1;
+            *motionFlags &= ~1;             /* active */
         }
     }
-    o->s[6].ha &= ~1;
+    model->active = 0;
     return 1;
 }

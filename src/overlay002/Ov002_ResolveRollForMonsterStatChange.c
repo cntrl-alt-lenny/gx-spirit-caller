@@ -1,26 +1,25 @@
 #include "game/ov002_effect_steps.h"
 
-extern char data_ov002_022d0e6c[];
-extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
-extern int func_ov002_021d5a08(Ov002Effect *, int j, int i, unsigned short, unsigned short two,
-        unsigned short);
+extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
+extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource, u16 kind,
+        u16 value);
 extern void Ov002_RequestDieRoll(int player, int slot);
 
+/* Every monster that the effect fits gets a lasting effect worth 100 times the die. */
 int Ov002_ResolveRollForMonsterStatChange(Ov002Effect *effect) {
-    int i;
-    int j;
+    int slot;
+    int player;
 
     switch (EFFECTS.resolveResult) {
     case RESOLVE_BEGIN:
         Ov002_RequestDieRoll(effect->player, effect->slot);
         return 0x7f;
     case 0x7f:
-        for (j = 0; j < 2; j++) {
-            for (i = 0; i < 5; i++) {
-                if (Ov002_EffectStillFitsSlot((int)effect, j, i) != 0) {
-                    func_ov002_021d5a08(effect, j, i, effect->id, 2,
-                            (unsigned short)(*(unsigned short *)(data_ov002_022d0e6c + 0xb0) *
-                            100));
+        for (player = 0; player < 2; player++) {
+            for (slot = 0; slot < MONSTER_SLOTS; slot++) {
+                if (Ov002_EffectStillFitsSlot(effect, player, slot) != 0) {
+                    Ov002_TryAddSlotEffect(effect, player, slot, effect->id, 2,
+                            (u16)(DUEL.replyValues[0] * 100));
                 }
             }
         }

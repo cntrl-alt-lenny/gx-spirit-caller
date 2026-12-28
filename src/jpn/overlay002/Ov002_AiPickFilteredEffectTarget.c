@@ -1,11 +1,9 @@
 #include "../game/ov002_ai.h"
 #include "../game/ov002_turn.h"
 #include "game/ov002_ai_cards.h"
+#include "../game/ov002_effects.h"
 
-typedef unsigned int u32;
-typedef int (*Filter)(void *, int, int);
-typedef struct { unsigned int id:13; unsigned int rest:19; } CardBits;
-extern u32 Ov002_GetSlotMaskWhere(void *effect, Filter test);
+extern u32 Ov002_GetSlotMaskWhere(void *effect, Ov002SlotTest test);
 extern unsigned int Card_GetLevel(int id);
 extern int Card_IsFusion(int id);
 extern int Ov002_GetSlotLevel(int player, int slot);
@@ -24,7 +22,10 @@ extern int Ov002_AiScoreCard6808Target(int player, int slotIndex);
 extern int Ov002_AiScoreByBaseAttack(int player, int slotIndex);
 extern int Ov002_AiIsPreviousOpposingLinkTarget(int player, int slotIndex);
 
-void Ov002_AiPickFilteredEffectTarget(int player, int effectId, Filter filter) {
+/* Records a target among the slots that `filter` allows for the effect being chained, if any. An
+ * effect without a rule here, or whose rule finds nothing, gets a random slot, the opponent's before
+ * the player's; 0x1a98 instead clears the selection action once targets[2] is set. */
+void Ov002_AiPickFilteredEffectTarget(int player, int effectId, Ov002SlotTest filter) {
     int mask;
     int slot, opponent;
     int result = Ov002_GetSlotMaskWhere(EFFECTS.effect, filter);
@@ -39,16 +40,17 @@ void Ov002_AiPickFilteredEffectTarget(int player, int effectId, Filter filter) {
     case ELEMENTAL_HERO_TEMPEST:
         switch (effectId) {
         case SPIRITUAL_EARTH_ART_KUROGANE: {
-            int i;
-            int shift;
-            unsigned char *p = (unsigned char *)&DUEL + (player & 1) * sizeof(Ov002Player);
-            shift = player << 4;
-            CardBits *id = (CardBits *)(p + 0x30);
-            i = 0;
-            for (; i < 5; i++, shift++, p += sizeof(Ov002Slot), id =
-                    (CardBits *)((unsigned char *)id + sizeof(Ov002Slot))) {
-                if ((mask & (1u << shift)) && (((*(u32 *)(p + 0x40) >> 22) & 1) + ((*(u32 *)(p +
-                        0x40) >> 23) & 1)) && (int)Card_GetLevel(id->id) <= 4) {
+            int i, bit;
+            char *row = ROW_BYTES(player);
+            Ov002Slot *monster;
+
+            bit = player * AI_MASK_SHIFT;
+            monster = &CURSOR_SLOT(row);
+            /* SLOT_ATTACK_USED or SLOT_SECOND_ATTACK_USED: it has attacked this turn */
+            for (i = 0; i < MONSTER_SLOTS; i++, bit++, row += sizeof(Ov002Slot), monster++) {
+                if ((mask & (1u << bit)) && (((CURSOR_SLOT(row).flags >> 22) & 1) +
+                        ((CURSOR_SLOT(row).flags >> 23) & 1)) &&
+                        (int)Card_GetLevel(monster->card.id) <= 4) {
                     Ov002_RecordSelectedAction(player, i, 0, AI_TARGET_ACTION);
                     return;
                 }
@@ -56,11 +58,12 @@ void Ov002_AiPickFilteredEffectTarget(int player, int effectId, Filter filter) {
             break;
         }
         case INSECT_IMITATION: {
-            int shift = player << 4;
-            int i = 0;
-            for (; i < 5; i++, shift++) {
-                if ((mask & (1u << shift)) && Ov002_CountListableCards(player, effectId,
-                        Ov002_GetSlotLevel(player, i))) {
+            int bit = player * AI_MASK_SHIFT;
+            int i;
+
+            for (i = 0; i < MONSTER_SLOTS; i++, bit++) {
+                if ((mask & (1u << bit)) &&
+                        Ov002_CountListableCards(player, effectId, Ov002_GetSlotLevel(player, i))) {
                     Ov002_RecordSelectedAction(player, i, 0, AI_TARGET_ACTION);
                     return;
                 }
@@ -68,13 +71,13 @@ void Ov002_AiPickFilteredEffectTarget(int player, int effectId, Filter filter) {
             break;
         }
         case METAMORPHOSIS: {
-            unsigned char *p = (unsigned char *)&DUEL + (player & 1) * sizeof(Ov002Player);
-            int shift = player << 4;
-            CardBits *id = (CardBits *)(p + 0x30);
-            int i = 0;
-            for (; i < 5; i++, shift++, id = (CardBits *)((unsigned char *)id +
-                    sizeof(Ov002Slot))) {
-                if ((mask & (1u << shift)) && Card_IsFusion(id->id) == 0) {
+            char *row = ROW_BYTES(player);
+            int bit = player * AI_MASK_SHIFT;
+            Ov002Slot *monster = &CURSOR_SLOT(row);
+            int i;
+
+            for (i = 0; i < MONSTER_SLOTS; i++, bit++, monster++) {
+                if ((mask & (1u << bit)) && Card_IsFusion(monster->card.id) == 0) {
                     Ov002_RecordSelectedAction(player, i, 0, AI_TARGET_ACTION);
                     return;
                 }
@@ -82,10 +85,11 @@ void Ov002_AiPickFilteredEffectTarget(int player, int effectId, Filter filter) {
             break;
         }
         case ELEMENTAL_HERO_TEMPEST: {
-            int shift = (player << 4) + 5;
-            int i = 5;
-            for (; i < 10; i++, shift++) {
-                if (mask & (1u << shift)) {
+            int bit = player * AI_MASK_SHIFT + FIRST_BACK_ROW;
+            int i;
+
+            for (i = FIRST_BACK_ROW; i < FIELD_SLOT; i++, bit++) {
+                if (mask & (1u << bit)) {
                     Ov002_RecordSelectedAction(player, i, 0, AI_TARGET_ACTION);
                     return;
                 }
@@ -93,6 +97,7 @@ void Ov002_AiPickFilteredEffectTarget(int player, int effectId, Filter filter) {
             break;
         }
         }
+        /* fall through: none found, pick as for the next group */
     case 0x1:
     case CRUSH_CARD_VIRUS:
     case MULTIPLY:

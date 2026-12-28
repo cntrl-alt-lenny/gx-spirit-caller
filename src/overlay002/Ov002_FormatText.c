@@ -1,24 +1,28 @@
 #include "game/ov002_dialog_text.h"
 
-void Ov002_FormatText(char *destination, const char *format, const char *replacement) {
+/* format and replacement are each the number of a message or the address of a text, as in
+ * Ov002_AppendDialogText. */
+void Ov002_FormatText(char *destination, int format, const char *replacement) {
+    const char *text = (const char *)format;
+
     *destination = 0;
-    if (((unsigned int)format & DIALOG_ADDRESS_MASK) == 0) {
-        format = DialogText_Get((int)format);
+    if ((format & DIALOG_ADDRESS_MASK) == 0) {
+        text = DialogText_Get(format);
     }
     if (((unsigned int)replacement & DIALOG_ADDRESS_MASK) == 0) {
         replacement = DialogText_Get((int)replacement);
     }
-    if (format == 0) {
+    if (text == 0) {
         return;
     }
-    while (*format != 0) {
-        if (*format == '%' && format[1] == 's') {
+    while (*text != 0) {
+        if (*text == '%' && text[1] == 's') {
             *destination = 0;
             Ov002_AppendDialogText(destination, (unsigned int)replacement);
-            Ov002_AppendDialogText(destination, (unsigned int)(format + 2));
+            Ov002_AppendDialogText(destination, (unsigned int)(text + 2));
             return;
         }
-        *destination++= *format++;
+        *destination++= *text++;
     }
     *destination = 0;
 }

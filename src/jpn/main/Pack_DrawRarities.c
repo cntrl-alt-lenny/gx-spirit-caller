@@ -1,14 +1,14 @@
 /* Draw without replacement from each set of ten. Each copy uses two bits in the save. */
 #include "../game/save_io.h"
 
-extern SavedPack data_021063d8[]; /* gSave.packs */
+extern SavedPack gSave_Packs[]; /* gSave.packs */
 extern struct {
     char pad00[0xf8];
     u16 level;
 } data_0210585c;
 
-extern void func_020a985c(u32 seed); /* seed the generator with the frame number */
-extern int func_020a9828(void); /* next value, 0 to 32767 */
+extern void Runtime_SetRandomSeed(u32 seed); /* seed the generator with the frame number */
+extern int rand(void); /* next value, 0 to 32767 */
 
 static inline void init_weights(int *weights) {
     unsigned int spirit = gSaveState.data.looks;
@@ -47,8 +47,8 @@ void Pack_DrawRarities(int pack) {
     if (pack == 0) {
         return;
     }
-    func_020a985c(gSharedState.frame);
-    entry = &data_021063d8[pack - 1];
+    Runtime_SetRandomSeed(gSharedState.frame);
+    entry = &gSave_Packs[pack - 1];
     slot = 0;
     entry->rarities[3] = 0;
     entry->rarities[2] = 0;
@@ -60,7 +60,7 @@ void Pack_DrawRarities(int pack) {
         for (j = 0; j < 10; j++) {
             drawn = 0;
             while (!drawn) {
-                rarity = func_020a9828() % 3;
+                rarity = rand() % 3;
                 if (weights[rarity] > 0) {
                     entry->rarities[slot / 16] |= (rarity + 1) << ((slot % 16) * 2);
                     weights[rarity]--;
@@ -75,7 +75,7 @@ void Pack_DrawRarities(int pack) {
     for (j = 0; j < remain; j++) {
         drawn = 0;
         while (!drawn) {
-            rarity = func_020a9828() % 3;
+            rarity = rand() % 3;
             if (weights[rarity] > 0) {
                 entry->rarities[slot / 16] |= (rarity + 1) << ((slot % 16) * 2);
                 weights[rarity]--;

@@ -10,13 +10,13 @@ void Ov004_WaitForFriendChoice(WifiTask *task) {
     isNew = TakeIsNew(task);
     if (isNew) {
         MI_CpuFill8(task->status, 0, sizeof(task->status));
-        func_02033c2c(&task->watch, 8, 30, 0, task->status, task->details);
+        Wifi_StartFriendWatch(&task->watch, 8, 30, 0, task->status, task->details);
         task->unk261 = 0;
         task->friend = 0;
         task->unk262 = 0;
     }
-    session = func_0203268c();
-    func_02033c74(&task->watch, session->friends, session->friendCount, 0x6e);
+    session = Wifi_GetSession();
+    Wifi_UpdateFriendWatch(&task->watch, session->friends, session->friendCount, 0x6e);
     scene = &gOv004_Scene;
     if (scene->chosen >= 0) {
         FriendStatus *status = &task->watch.status[(s8)scene->chosen];
@@ -48,6 +48,6 @@ void Ov004_WaitForFriendChoice(WifiTask *task) {
         task->frame = 0;
     }
     if (isDone) {
-        func_02033d28(&task->watch);
+        Wifi_StopFriendWatch(&task->watch);
     }
 }

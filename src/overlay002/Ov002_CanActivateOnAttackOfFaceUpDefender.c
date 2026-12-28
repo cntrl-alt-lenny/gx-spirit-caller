@@ -1,31 +1,29 @@
-struct Obj { unsigned short _0; unsigned short side:1; unsigned short _p:5; unsigned short type:6; unsigned short _q:4; char _4[16]; int f14; };
-struct G { int f0; int f4; int f8; char _c[20]; int f20; };
-extern struct G gOv002_Battle;
-extern unsigned short data_ov002_022cf1a2[];
-extern unsigned short data_ov002_022cf1a4[];
+#include "game/ov002_effect_steps.h"
+#include "game/ov002_battle.h"
 
-int Ov002_CanActivateOnAttackOfFaceUpDefender(struct Obj *obj, int unused1) {
-    unsigned int side;
-    unsigned int idx;
-    if (obj->type != 0x12) {
+/* When the opponent attacks one of the player's face-up monsters in defence position. The value of the
+ * effect must not be 0. */
+int Ov002_CanActivateOnAttackOfFaceUpDefender(Ov002Effect *effect, Ov002Effect *unusedContext) {
+    u32 player;
+
+    if (effect->event != EVENT_ATTACK) {
         return 0;
     }
-    if (obj->f14 == 0) {
+    if (effect->value == 0) {
         return 0;
     }
-    side = obj->side;
-    if (gOv002_Battle.f0 != 1 - side) {
+    player = effect->player;
+    if (BATTLE.player != 1 - player) {
         return 0;
     }
-    if (gOv002_Battle.f4 != side) {
+    if (BATTLE.other != player) {
         return 0;
     }
-    if (gOv002_Battle.f8 != 0) {
+    if (BATTLE.direct != 0) {
         return 0;
     }
-    idx = (gOv002_Battle.f4 & 1) * 0x868;
-    if (*(unsigned short *)((char *)data_ov002_022cf1a4 + idx + gOv002_Battle.f20 * 20) == 0) {
+    if (SLOT(BATTLE.other, BATTLE.otherSlot).faceUp == 0) {
         return 0;
     }
-    return *(unsigned short *)((char *)data_ov002_022cf1a2 + idx + gOv002_Battle.f20 * 20) != 0;
+    return SLOT(BATTLE.other, BATTLE.otherSlot).battlePosition != 0;
 }

@@ -1,33 +1,38 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_effect_steps.h"
 
+/* The next free place in EFFECTS.extraTargets is in the low bits of this word. */
 typedef struct {
-    unsigned short w0;
-    unsigned short bit0 : 1;
-    unsigned short pad1 : 13;
-    unsigned short bit14 : 1;
-    unsigned short pad15 : 1;
-} S021ff3bc;
-struct node { char pad[6]; u16 count:8; u16 other:8; u16 arr8[5]; u16 f18; };
-typedef struct { char pad[0x494]; unsigned int index:7; unsigned int rest:25; } State;
-extern State data_ov002_022ce288;
-extern u16 data_ov002_022ce720[];
+    u32 index : 7;
+    u32 unk7 : 25;
+} ExtraTargetCursor;
 
-extern int Ov002_CanActivateSummonFromHandList(S021ff3bc *effect, int context);
-extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
-extern int Ov002_GetSlotCardId(int player, int slot);
+extern u16 gOv002_ExtraTargets[]; /* EFFECTS.extraTargets */
+extern int Ov002_CanActivateSummonFromHandList(Ov002Effect *effect, Ov002Effect *context);
 extern int Card_IsAmazoness(int id);
-int Ov002_CanActivateDramaticRescue(S021ff3bc *p, struct node *n) {
+
+/* Needs the summon from the hand to be possible, and the effect replied to must target an Amazoness
+ * monster on the field. */
+int Ov002_CanActivateDramaticRescue(Ov002Effect *effect, Ov002Effect *previous) {
     int i;
-    if (!n) return 0;
-    data_ov002_022ce720[data_ov002_022ce288.index] = 0;
-    if (!Ov002_CanActivateSummonFromHandList(p, (int)n)) return 0;
-    for (i = 0; i < n->count; i++) {
-        int pair = Ov002_GetTargetSlot(n, i);
-        unsigned int index = (u8)((u16)pair >> 8);
-        if (index <= 4) {
-            int side = (u8)pair;
-            if (data_ov002_022cf16c.players[side & 1].slots[index].active) {
-                if (Card_IsAmazoness(Ov002_GetSlotCardId(side, index))) return 1;
+
+    if (!previous) {
+        return 0;
+    }
+    gOv002_ExtraTargets[((ExtraTargetCursor *)EFFECTS.pad494)->index] = 0;
+    if (!Ov002_CanActivateSummonFromHandList(effect, previous)) {
+        return 0;
+    }
+    for (i = 0; i < previous->targetCount; i++) {
+        int target = Ov002_GetTargetSlot(previous, i);
+        unsigned int slot = (u8)((u16)target >> 8);
+
+        if (slot <= LAST_MONSTER_SLOT) {
+            int player = (u8)target;
+
+            if (DUEL.players[player & 1].slots[slot].active) {
+                if (Card_IsAmazoness(Ov002_GetSlotCardId(player, slot))) {
+                    return 1;
+                }
             }
         }
     }

@@ -1,8 +1,9 @@
-extern int Ov002_CountFreeMonsterZonesFor(void *a, int i);
+extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
 extern int Ov002_CanSpecialSummon(int a);
-extern int Ov002_CountListableCards(int player, unsigned short card, int filter);
+extern int Ov002_CountListableCards(int player, int card, int filter);
 
-int Ov002_CanActivateDimensionFusion(void *a) {
+struct Ov002Effect;
+int Ov002_CanActivateDimensionFusion(struct Ov002Effect *a) {
     int i;
     for (i = 0; i < 2; i++) {
         if (Ov002_CountFreeMonsterZonesFor(a, i) == 0) {

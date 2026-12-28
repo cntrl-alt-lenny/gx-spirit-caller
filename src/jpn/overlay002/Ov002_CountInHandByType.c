@@ -1,25 +1,24 @@
-#include "ov002_core.h"
+#include "../game/ov002_battle.h"
 
-struct Rec3a6c { unsigned int id : 13; };
+extern unsigned int Card_GetType(int id);
+extern char gOv002_HandCounts[];
 
-extern int Card_GetType(int id);
-
-int Ov002_CountInHandByType(int arg0, int arg1) {
-    int off = (arg0 & 1) * 0x868;
+int Ov002_CountInHandByType(int player, int type) {
+    int offset = PLAYER_OFFSET(player);
     unsigned int i;
-    int n;
+    int count;
 
-    i = n = 0;
-    if (i < *(unsigned int *)(data_ov002_022cf098 + off)) {
-        struct Rec3a6c *p;
-        char *row = data_ov002_022cf08c + off;
-        p = (struct Rec3a6c *)(row + 0x120);
+    i = count = 0;
+    if (i < *(unsigned int *)(gOv002_HandCounts + offset)) {
+        Ov002CardWord *card;
+        Ov002Player *row = (Ov002Player *)((char *)&DUEL + offset);
+        card = row->hand;
         do {
-            if (arg1 == Card_GetType(p->id))
-                n++;
+            if (type == Card_GetType(card->id))
+                count++;
             i++;
-            p++;
-        } while (i < *(unsigned int *)(row + 0xc));
+            card++;
+        } while (i < row->handCount);
     }
-    return n;
+    return count;
 }

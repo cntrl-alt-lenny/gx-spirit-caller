@@ -1,141 +1,161 @@
-typedef struct {
-    unsigned short id;
-    unsigned short side:1;
-    unsigned short unused:5;
-    unsigned short kind:6;
-    unsigned short state:2;
-    unsigned short owner:1;
-    unsigned short pad:1;
-    unsigned short u0:6;
-    unsigned short index:9;
-    unsigned short u1:1;
-} Card;
-extern unsigned int Card_GetType(int id);
+#include "../game/ov002_effect_steps.h"
+#include "game/ov002_ai_cards.h"
+#include "../game/ov002_battle.h"
+#include "../game/ov002_turn.h"
+
+/* Named in ov002_decision_cards.h, which cannot be included beside ov002_effect_cards.h. */
+#define SPELL_ECONOMICS 0x17a3
+#define SKILL_DRAIN 0x166c
+
+extern u32 Card_GetType(int id);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 extern int Ov002_CountCopyEffects(int copy, int effectId);
-extern char data_ov002_022cf08c[];
-int Ov002_GetLifePointCost(Card *card)
-{
-    int side = card->side ^ card->owner;
-    int result = 0;
-    if (Card_GetType(card->id) == 0x16 && card->state == 0) {
-        if (Ov002_CountActiveCardsOf(side, 0x17a3, -1) != 0)
+
+/* Life Points the acting side pays to use the effect; for Wall of Revealing Light, the least that
+ * can be paid. For some cards this depends on the effect's category or event. */
+int Ov002_GetLifePointCost(Ov002Effect *effect) {
+    int side = effect->player ^ effect->swapPlayer;
+    int cost = 0;
+
+    if (Card_GetType(effect->id) == CARD_TYPE_SPELL && effect->category == 0) {
+        if (Ov002_CountActiveCardsOf(side, SPELL_ECONOMICS, -1) != 0) {
             return 0;
+        }
     }
-    if (card->kind == 0x23) return 0;
-    switch (card->id) {
-    case 0x14be:
-        result = 100;
+    if (effect->event == EVENT_USE_SPELL_TRAP_TABLE) {
+        return 0;
+    }
+    switch (effect->id) {
+    case BARK_OF_DARK_RULER:
+        cost = 100;
         break;
-    case 0x16a4:
+    case ARCHFIEND_S_ROAR:
     case 0x1741:
     case 0x1775:
     case 0x17c9:
-    case 0x184d:
-    case 0x18cc:
-    case 0x1977:
-    case 0x19e1:
-    case 0x19e2:
+    case MIND_HAXORZ:
+    case BATTERY_CHARGER:
+    case WEED_OUT:
+    case GOBLIN_OUT_OF_THE_FRYING_PAN:
+    case MALFUNCTION:
     case 0x1af6:
     case 0x1b57:
-        result = 500;
+        cost = 500;
         break;
     case 0x1295:
     case 0x12c3:
-    case 0x1366:
+    case PREMATURE_BURIAL:
     case 0x1684:
     case 0x17a7:
-    case 0x1880:
-    case 0x1881:
-        result = 800;
+    case FULFILLMENT_OF_THE_CONTRACT:
+    case RE_FUSION:
+        cost = 800;
         break;
     case 0x1138:
-    case 0x12be:
-    case 0x12ff:
-    case 0x1324:
-    case 0x1325:
+    case TOON_WORLD:
+    case SEVEN_TOOLS_OF_THE_BANDIT:
+    case CONFISCATION:
+    case DELINQUENT_DUO:
     case 0x1393:
     case 0x14b6:
     case 0x14c7:
-    case 0x14f0:
+    case EXCHANGE_OF_THE_SPIRIT:
     case 0x159f:
-    case 0x15b5:
-    case 0x15ff:
-    case 0x1619:
-    case 0x166c:
-    case 0x16e4:
-    case 0x1766:
+    case ROPE_OF_SPIRIT:
+    case DIFFUSION_WAVE_MOTION:
+    case MAGICAL_SCIENTIST:
+    case SKILL_DRAIN:
+    case CHAOS_EMPEROR_DRAGON_ENVOY_OF_THE_END:
+    case WALL_OF_REVEALING_LIGHT:
     case 0x17f4:
-    case 0x18ec:
+    case FOREST_GUARD_GREEN_BABOON:
     case 0x1922:
     case 0x1932:
     case 0x1935:
-    case 0x1975:
-    case 0x1af4:
-    case 0x1af5:
-        result = 1000;
+    case DARK_DEAL:
+    case RITUAL_FOREGONE:
+    case INSTANT_FUSION:
+        cost = 1000;
         break;
     case 0x14ab:
-    case 0x15e6:
+    case AUTONOMOUS_ACTION_UNIT:
     case 0x162b:
-        result = 1500;
+        cost = 1500;
         break;
-    case 0x13a7:
+    case INJECTION_FAIRY_LILY:
     case 0x156a:
-    case 0x169c:
-    case 0x1712:
+    case FINAL_COUNTDOWN:
+    case DIMENSION_FUSION:
     case 0x19d5:
-        result = 2000;
+        cost = 2000;
         break;
-    case 0x114a:
-        result = 5000;
+    case CYBER_STEIN:
+        cost = 5000;
         break;
-    case 0x12de:
+    case DARK_MAGIC_CURTAIN:
     case 0x12fd:
-    case 0x1679:
+    case JUDGMENT_OF_PHARAOH:
     case 0x17bc:
-    case 0x17be:
+    case RETURN_FROM_THE_DIFFERENT_DIMENSION:
     case 0x1b05:
-        result = *(int *)(data_ov002_022cf08c + (side & 1) * 0x868) >> 1;
+        cost = DUEL.players[side & 1].lifePoints >> 1;
         break;
     case 0x11cf:
-        if (card->kind != 2) result = 500;
+        if (effect->event != EVENT_STANDBY) {
+            cost = 500;
+        }
         break;
     case 0x143e:
     case 0x1628:
-        if (card->state != 0) result = 100;
+        if (effect->category != 0) {
+            cost = 100;
+        }
         break;
-    case 0x1599:
-    case 0x16d5:
+    case CARD_SHUFFLE:
+    case RECYCLE:
     case 0x18d2:
-        if (card->state != 0) result = 300;
+        if (effect->category != 0) {
+            cost = 300;
+        }
         break;
-    case 0x10df:
-    case 0x10e7:
-    case 0x12f3:
+    case HORN_OF_LIGHT:
+    case MALEVOLENT_NUZZLER:
+    case ULTIMATE_OFFERING:
     case 0x1367:
-    case 0x14c2:
-    case 0x169d:
-        if (card->state != 0) result = 500;
+    case SOUL_DEMOLITION:
+    case ARCHFIENDS_OATH:
+        if (effect->category != 0) {
+            cost = 500;
+        }
         break;
-    case 0x1517:
-        if (card->state != 0) result = 800;
+    case ROYAL_OPPRESSION:
+        if (effect->category != 0) {
+            cost = 800;
+        }
         break;
-    case 0x175d:
-        if (card->state != 0) result = 700;
+    case WEAPON_CHANGE:
+        if (effect->category != 0) {
+            cost = 700;
+        }
         break;
-    case 0x13c7:
-        if (card->kind == 0x16) result = 1000;
+    case REVIVAL_JAM:
+        if (effect->event == EVENT_DESTROYED) {
+            cost = 1000;
+        }
         break;
     case 0x188f:
-        if (card->kind == 0x16) result = 500;
+        if (effect->event == EVENT_DESTROYED) {
+            cost = 500;
+        }
         break;
     case 0x1445:
-        if (card->state == 0 && Ov002_CountCopyEffects(card->index, card->id) < 3) result = *(int *)(data_ov002_022cf08c + (side & 1) * 0x868) >> 1;
+        if (effect->category == 0 && Ov002_CountCopyEffects(effect->copy, effect->id) < 3) {
+            cost = DUEL.players[side & 1].lifePoints >> 1;
+        }
         break;
     case 0x11a0:
-        result = 3000;
+        cost = 3000;
         break;
     }
-    return result;
+    return cost;
 }

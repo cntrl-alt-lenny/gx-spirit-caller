@@ -19,8 +19,8 @@ enum {
     RECORD_OPPOSING_ZONES_UNUSABLE
 };
 
-extern int data_ov002_022cd31c[];
-extern u32 data_ov002_022cd3f0[];
+extern int gOv002_DuelRecordCounters[];
+extern u32 gOv002_DuelRecordBits[];
 int Ov002_GetDuelRecord(int id);
 void Ov002_SetDuelRecord(int id, int value);
 void Ov002_UpdateDuelRecordMax(int id, int value);

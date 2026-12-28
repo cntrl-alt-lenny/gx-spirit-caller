@@ -3,21 +3,21 @@
 extern int gOv002_Battle[];
 extern char gOv002_SavedBattleSlots[];
 extern char gOv002_SavedTargetSlot[];
-extern char data_ov002_022cf16c[];
+extern char gOv002_Duel[];
 
 void *Ov002_GetCardWord(int player, int area, int index) {
     int sum;
     switch (area) {
     case EXTRA_DECK:
-        return data_ov002_022cf16c + (player & 1) * 0x868 + 0x3a0 + index * 4;
+        return gOv002_Duel + (player & 1) * 0x868 + 0x3a0 + index * 4;
     case DECK:
-        return data_ov002_022cf16c + (player & 1) * 0x868 + 0x260 + index * 4;
+        return gOv002_Duel + (player & 1) * 0x868 + 0x260 + index * 4;
     case GRAVE:
-        return data_ov002_022cf16c + (player & 1) * 0x868 + 0x418 + index * 4;
+        return gOv002_Duel + (player & 1) * 0x868 + 0x418 + index * 4;
     case REMOVED:
-        return data_ov002_022cf16c + (player & 1) * 0x868 + 0x5d0 + index * 4;
+        return gOv002_Duel + (player & 1) * 0x868 + 0x5d0 + index * 4;
     case HAND:
-        return data_ov002_022cf16c + (player & 1) * 0x868 + 0x120 + index * 4;
+        return gOv002_Duel + (player & 1) * 0x868 + 0x120 + index * 4;
     }
     sum = area + index;
     if (sum > FIELD_SLOT) {
@@ -26,5 +26,5 @@ void *Ov002_GetCardWord(int player, int area, int index) {
         else
             return gOv002_SavedTargetSlot;
     }
-    return data_ov002_022cf16c + (player & 1) * 0x868 + 0x30 + sum * 0x14;
+    return gOv002_Duel + (player & 1) * 0x868 + 0x30 + sum * 0x14;
 }

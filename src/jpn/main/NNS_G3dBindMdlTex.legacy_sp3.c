@@ -1,26 +1,29 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-extern int NNS_G3dGetResDataByName(char *dict, char *name);
-extern void bindMdlTex_Internal_(char *hdr, char *blk, char *ctx, int found);
+#include "game/library_objects.h"
 
-int NNS_G3dBindMdlTex(char *base, char *obj) {
-    char *hdr = base + *(int *)(base + 8);
-    char *blk = hdr + *(u16 *)hdr;
+extern void *NNS_G3dGetResDataByName(const G3dDictionary *dict, const G3dResName *name);
+extern void bindMdlTex_Internal_(G3dMaterialSet *materials, G3dBindList *list, G3dTex *tex,
+    G3dTexDictData *data);
+
+/* Gives the materials of a model their textures. Returns 0 when a texture name is not in the
+ * texture resource. */
+int NNS_G3dBindMdlTex(G3dModel *model, G3dTex *tex) {
+    G3dMaterialSet *materials = (G3dMaterialSet *)((char *)model + model->materialOffset);
+    G3dDictionary *dict = (G3dDictionary *)((char *)materials + materials->texDictOffset);
     int ok = 1;
-    u32 i;
+    unsigned int i;
 
-    for (i = 0; i < ((u8 *)blk)[1]; i++) {
-        char *t = blk + *(u16 *)(blk + 6);
-        int r = NNS_G3dGetResDataByName(obj + 0x3c, t + *(u16 *)(t + 2) + i * 16);
+    for (i = 0; i < dict->entryCount; i++) {
+        G3dDictEntries *entries = (G3dDictEntries *)((char *)dict + dict->entriesOffset);
+        void *data = NNS_G3dGetResDataByName(&tex->texDict,
+            (G3dResName *)((char *)entries + entries->namesOffset + i * sizeof(G3dResName)));
 
-        if (r != 0) {
-            u16 o = *(u16 *)(blk + 6);
-            u16 sz = *(u16 *)(blk + o);
-            u8 *e = (u8 *)(blk + o + 4 + sz * i);
+        if (data != 0) {
+            unsigned short offset = dict->entriesOffset;
+            unsigned short entrySize = *(unsigned short *)((char *)dict + offset);
+            G3dBindList *list = (G3dBindList *)((char *)dict + offset + 4 + entrySize * i);
 
-            if (!(e[3] & 1)) {
-                bindMdlTex_Internal_(hdr, (char *)e, obj, r);
+            if (!(list->flags & 1)) {
+                bindMdlTex_Internal_(materials, list, tex, data);
             }
         } else {
             ok = 0;

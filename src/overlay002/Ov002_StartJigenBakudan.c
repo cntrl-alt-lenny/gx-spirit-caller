@@ -11,11 +11,11 @@ struct F021f57f0_Self {
     struct F021f57f0_F2 f2;
 };
 
-extern void func_ov002_021deb28(unsigned int bit, unsigned int fld);
+extern void Ov002_TributeOwnSlot(int bit, int fld);
 
 int Ov002_StartJigenBakudan(struct F021f57f0_Self *self) {
     if (self->f2.tag6 == 2) {
-        func_ov002_021deb28(self->f2.bit0, self->f2.fld5);
+        Ov002_TributeOwnSlot(self->f2.bit0, self->f2.fld5);
     }
     return 1;
 }

@@ -1,7 +1,7 @@
 #include "../game/ov002_command.h"
 #include "game/card_ids.h"
 
-extern unsigned char data_ov002_022cd65c[];
+extern unsigned char gOv002_DuelInfo[];
 
 extern void Ov002_AddToDuelRecord(int id, int amount);
 extern void Ov002_RemoveLinksBySource(int index, u16 source, int removeAll);
@@ -56,7 +56,7 @@ void Ov002_CommandChangePosition(void) {
         entry->faceUp = toggleFace ^ entry->faceUp;
         if (entry->faceUp == 0 && toggleFace != 0) {
             Ov002_ClearFaceDownEffects(player, slot);
-            if (player == *(int *)(data_ov002_022cd65c + 4)) {
+            if (player == *(int *)(gOv002_DuelInfo + 4)) {
                 Ov002_AddToDuelRecord(0x1c, 1);
             }
         }

@@ -10,7 +10,7 @@ typedef struct {
     u16 w8;
 } Obj;
 
-extern int Ov002_GetSlotAttack(int, int);
+extern int Ov002_GetSlotAttack(int a, int b);
 
 int Ov002_FitsSlotWidespreadRuin(Obj *p, int a, int b) {
     if (b >= 5) {
@@ -19,13 +19,13 @@ int Ov002_FitsSlotWidespreadRuin(Obj *p, int a, int b) {
     if (a == p->side) {
         return 0;
     }
-    if (data_ov002_022cf16c.players[a & 1].slots[b].card.id == 0) {
+    if (gOv002_Duel.players[a & 1].slots[b].card.id == 0) {
         return 0;
     }
-    if (data_ov002_022cf16c.players[a & 1].slots[b].active == 0) {
+    if (gOv002_Duel.players[a & 1].slots[b].active == 0) {
         return 0;
     }
-    if (data_ov002_022cf16c.players[a & 1].slots[b].value != 0) {
+    if (gOv002_Duel.players[a & 1].slots[b].value != 0) {
         return 0;
     }
     if (p->hi6 != 0) {

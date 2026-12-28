@@ -187,7 +187,8 @@ typedef struct {
     u32 unkb84;                     /* 0 to 17, at random for a duel of two consoles */
     int duelType;                   /* 0xb88: 0 a single duel, 1 a match */
     int puzzle;                     /* 0xb8c: the duel puzzle that was started last */
-    char padb90[0xc];
+    u32 gameNumber;                 /* 0xb90: in a match, from 0 */
+    int gamesWon[2];                /* 0xb94: in a match, by place in tables of two */
     int duelResult;                 /* 0xb9c: 0 before a duel ends; with 1 a puzzle is solved */
     int duelStep;                   /* 0xba0: of main's duel scene, Duel_RunScene */
     int opponentLevel;              /* 0xba4 */
@@ -195,7 +196,9 @@ typedef struct {
     int opponentFriend;             /* 0xbac: the record of a Wi-Fi friend, or -1 */
     int timedDuel;                  /* 0xbb0: the duel has a clock */
     int timeLimit;                  /* 0xbb4: of the duel, in frames; -1: none */
-    char padbb8[4];
+    /* 0xbb8: cleared when a duel starts; Ov002_StartScreenCommand sets it for the opponent's
+     * Uria, Hamon or Raviel */
+    int unkbb8;
     union {
         int duelists[2];
         int unkbbc[2];              /* same pair in the wireless scenes */
@@ -219,7 +222,8 @@ typedef struct {
             int newCards;           /* 0xd54: copies received in a trade */
         };
     };
-    char pade5c[0xc];
+    int gameResult;             /* 0xe5c: of one game: 1 won, 2 lost, 3 drawn */
+    char pade60[8];
     u16 wifiExperience, experience, points;     /* 0xe68: before a duel, they come back after it */
     u16 pade6e;
 } SharedState;                      /* 0xe70 bytes */
@@ -268,25 +272,30 @@ typedef struct {
     u32 rarities[4];                /* two bits for each copy in stock */
     int firstDay;                   /* on sale */
     u8 percent;                     /* of its cards that the player has */
-    u8 unk19;
+    union {
+        u8 unk19;
+        u8 newMark;                 /* 1: came on sale marked as new, not yet taken */
+    };
     u16 pad1a;
 } SavedPack;                        /* 0x1c bytes */
 typedef struct {
     u32 playTime;                   /* frames */
-    u32 language : 3, : 29;
+    /* duelLayout: bit 0 the phase bar at the right edge; bit 1 field and phase bar 16 pixels
+     * higher, the card name at the bottom */
+    u32 language : 3, duelLayout : 2, : 27;
     char pad008[4];
     union {
         SavedSystem system;
         struct {                    /* shortcuts used in the scenes */
             char pad00c[0x900];
-            u32 : 24, unk90c : 1, : 7;  /* new stock when the pack shop sells out */
+            u32 : 24, staysUp : 1, : 7;     /* the same bit as in SavedSystem */
             char pad910[0x18];
             u32 chapter, part;      /* 0x928 */
         };
     };
     int spiritDuelPending;          /* 0x938, set on a successful Spirit_GetEffect(4) roll */
     char pad93c[0x7c];
-    SceneStack sceneStack;          /* 0x9b8: also addressed as data_02105824 */
+    SceneStack sceneStack;          /* 0x9b8: also addressed as gSave_SceneStack */
     u8 nameLanguage : 3, : 5;       /* 0xa3c */
     char name[0x15];
     u16 level;                      /* 0xa52: "School Lv." */
@@ -315,7 +324,7 @@ typedef struct {
     char padb1a[2];
     DeckCards deck;                 /* 0xb1c */
     char padc24[0x40];
-    u32 recipes[2][2];
+    u32 recipes[2][2];              
     u8 cardCounts[0x2f8];           /* 0xc74: two counts per byte, low half first */
     u8 cardMarks[0x600];            /* 0xf6c: space up to packs, one byte per card index */
     SavedPack packs[26];            /* 0x156c: of cards, in the shop */
@@ -368,7 +377,7 @@ enum {
 
 /* Memory and files. In spite of their names Task_Invoke and Task_InvokeLocked are part of the
  * allocator: they free. */
-extern void func_0209372c(void);                /* waits a moment */
+extern void Os_WaitForVBlank(void);                /* waits a moment */
 extern void Task_Invoke(void *block);
 extern void *File_Load(const char *path, int alignment, int group);
 
@@ -380,11 +389,12 @@ typedef struct {
 } Allocator;
 
 /* Sound */
-extern int Sound_PlayEffect(int sound, int slot, int value, int flags);   /* plays a sound effect */
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);   /* plays a sound effect */
 #define PLAY_SOUND(sound) Sound_PlayEffect(sound, -1, 0, 1)
 /* Sound effects: 49 + the number of the archive of that name in sound_data.sdat. */
 enum { SOUND_CURSOR = 0x38, SOUND_DECIDE = 0x3a, SOUND_RETURN = 0x42, SOUND_UNABLE = 0x43 };
-extern int Sound_PlayMusic(int music, int flags, int value, int fade);   /* starts music */
+extern struct SoundEntry *Sound_PlayMusic(int music, int flags, int value, int fade);   /* starts music */
 extern int Sound_FadeOut(u32 id, int frames);            /* fades a group of sounds out */
 #define SOUND_GROUP(n) (0x8f00000 + (n))
 
@@ -407,7 +417,7 @@ enum {
 };
 
 /* A background to load. */
-typedef struct {
+typedef struct BackgroundLoad {
     void *file;
     char *spriteData;
     int map;                        /* 0: that of the layer; -1: none */
@@ -483,7 +493,7 @@ typedef struct {
 #define ATTR2_PALETTE(n) ((n) << 12)
 
 /* Hands out sprite numbers while a frame is being built. */
-typedef struct {
+typedef struct SpriteManager {
     int screen;
     u16 first, last, next;
     u16 firstAffine, lastAffine, nextAffine;
@@ -496,7 +506,7 @@ typedef struct {
     SpriteManager manager;
     Sprite sprites[128];
 } SpriteList;                       /* 0x41c bytes */
-extern int func_0207f050(SpriteManager *manager, u16 first, u16 count, int index); /* sets up */
+extern int G2d_ReserveSpriteSlots(SpriteManager *manager, u16 first, u16 count, int screen); /* sets up */
 
 /* The bank and sequence members below are the prefixes used by the game. */
 typedef struct AnimationBank {
@@ -516,7 +526,7 @@ typedef struct {
 typedef int CellBank;
 
 /* Plays the frames of an animation. */
-typedef struct {
+typedef struct AnimationControl {
     void *frame;
     int backwards;
     int active;
@@ -527,7 +537,7 @@ typedef struct {
     int callback[4];
 } AnimationControl;                 /* 0x2c bytes */
 
-typedef struct {
+typedef struct CellAnimation {
     AnimationControl control;
     union {
         char *cell;                 /* byte address, some scenes add multiples of CELL_SIZE */
@@ -555,7 +565,7 @@ extern u32 NNS_G2dMakeCellToOams(Sprite *out, u32 count, const void *cell, void 
     u16 idx, int dbl);
 
 /* The other way: whole sprite sets, and one list of sprites for each engine. */
-typedef struct {
+typedef struct SpriteFiles {
     char *ncer, *nanr, *ncgr, *nclr;
 } SpriteFiles;
 extern void SpriteList_Create(int engines);                     /* lists of sprites for the engines */
@@ -563,7 +573,7 @@ extern void SpriteList_Free(int engine);                       /* frees the list
 extern void SpriteList_Send(int engine);                      /* sends the list to the hardware */
 extern void SpriteList_Clear(int engine);                      /* empties the list */
 extern Sprite *SpriteList_Add(int engine, int order);        /* a new sprite in the list */
-extern void func_0201e78c(void);                            /* before the next function */
+extern void Sprite_DoNothing(void);                            /* before the next function */
 /* Loads a sprite set: pictures and colours to video memory, and one CellAnimation for each
  * animation. Without paletteSize the colours stay away. */
 extern void SpriteSet_Load(AnimationBank **animations, CellBank **cells, CellAnimation **sprites,
@@ -657,8 +667,8 @@ extern void VBlank_ClearCallback(void);                /* no longer */
 extern void Screen_Reset(void);                /* resets the video memory and the scrolling */
 /* Here and for G2x_SetBlendAlpha_, reg is &REG_BLDCNT or &REG_DB_BLDCNT. Fades some layers, -16
  * (black) to 16 (white). */
-extern void func_0208e2f4(volatile u16 *reg, int planes, int brightness);
-extern int func_0208cba8(void);                 /* undoes GX_SetBankForLCDC */
-extern void func_0208f2a4(void);                /* ends what GX_BeginLoadOBJExtPltt began */
+extern void G2x_SetPlaneBrightness(volatile u16 *reg, int planes, int brightness);
+extern int GX_DisableBankForLCDC(void);                 /* undoes GX_SetBankForLCDC */
+extern void Vram_EndSpritePaletteLoad(void);                /* ends what GX_BeginLoadOBJExtPltt began */
 
 #endif /* GAME_SCENE2D_H_ */

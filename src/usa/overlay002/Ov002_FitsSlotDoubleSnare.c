@@ -4,20 +4,19 @@
  * Card_IsMonster result must agree with (idx < 5) to continue, then a
  * chain of self/player/idx gate checks (021c1e10, 021c1d64, 021c1fa4).
  */
+#include "../game/ov002_effect_steps.h"
+
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int func_ov002_021b7ad8(int id);
 extern int Card_IsMonster(int id);
-extern int func_ov002_021c1e10(void *card, int side, int slot);
-extern int func_ov002_021c1d64(void *self, int player, int idx);
-extern int func_ov002_021c1fa4(void *card, int side, int slot, int check);
-extern char data_ov002_022cf0c4[];
+extern char gOv002_Duel_SlotActive[];
 
-int Ov002_FitsSlotDoubleSnare(void *self, int player, int idx) {
+int Ov002_FitsSlotDoubleSnare(Ov002Effect *effect, int player, int idx) {
     int id = Ov002_GetSlotCardId(player, idx);
 
     if (id == 0)
         return 0;
-    if (*(unsigned short *)(data_ov002_022cf0c4 + (player & 1) * 0x868 + idx * 20) == 0)
+    if (*(unsigned short *)(gOv002_Duel_SlotActive + (player & 1) * 0x868 + idx * 20) == 0)
         return 0;
     if (func_ov002_021b7ad8(id) == 0)
         return 0;
@@ -30,10 +29,10 @@ int Ov002_FitsSlotDoubleSnare(void *self, int player, int idx) {
             return 0;
     }
 
-    if (func_ov002_021c1e10(self, player, idx) == 0)
+    if (Ov002_CanTargetSlot(effect, player, idx) == 0)
         return 0;
-    if (func_ov002_021c1d64(self, player, idx) != 0)
+    if (Ov002_IsSlotUnaffectedByEffect(effect, player, idx) != 0)
         return 0;
 
-    return func_ov002_021c1fa4(self, player, idx, 1) != 0;
+    return func_ov002_021c1fa4(effect, player, idx, 1) != 0;
 }

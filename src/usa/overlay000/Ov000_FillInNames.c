@@ -7,6 +7,12 @@
 /* Game text: the name for a player whose own one is in another language */
 #define TEXT_PLAYER 0x33
 
+/* The lengths of the tags */
+#define PLAYER_NAME_TAG 13
+#define OWN_CARD_TAG 9
+#define YOUR_CARD_TAG 10
+#define YOUR_PACK_TAG 10
+
 char *Ov000_FillInNames(char *text) {
     ScriptWork *work = SysWork_GetStoryEvent();
     char *copy = Task_PostLocked(Ov000_GetTextLength2(text) + 0x80, -4, 0);
@@ -18,45 +24,45 @@ char *Ov000_FillInNames(char *text) {
     while (text[from]) {
         switch (text[from]) {
         case 'P':
-            if (!strncmp((u8 *)&text[from], (u8 *)gOv000_PlayerNameTag, 13)) {
+            if (!strncmp((u8 *)&text[from], (u8 *)gOv000_PlayerNameTag, PLAYER_NAME_TAG)) {
                 if (gSave.nameLanguage == gSave.language) {
-                    name = data_021058a9;
+                    name = gSave_Name;
                 } else {
                     name = GameText_Get(TEXT_PLAYER);
                 }
                 strcpy(copy + to, name);
                 to += Ov000_GetTextLength2(name);
-                from += 13;
+                from += PLAYER_NAME_TAG;
                 continue;
             }
             break;
         case 'O':
-            if (!strncmp((u8 *)&text[from], (u8 *)gOv000_OwnCardTag, 9)) {
+            if (!strncmp((u8 *)&text[from], (u8 *)gOv000_OwnCardTag, OWN_CARD_TAG)) {
                 CardData_Load(gSave.language);
                 name = Card_GetName(work->ownCard);
                 strcpy(copy + to, name);
                 to += Ov000_GetTextLength2(name);
-                from += 9;
+                from += OWN_CARD_TAG;
                 CardData_Free();
                 continue;
             }
             break;
         case 'Y':
-            if (!strncmp((u8 *)&text[from], (u8 *)gOv000_YourCardTag, 10)) {
+            if (!strncmp((u8 *)&text[from], (u8 *)gOv000_YourCardTag, YOUR_CARD_TAG)) {
                 CardData_Load(gSave.language);
                 name = Card_GetName(work->yourCard);
                 strcpy(copy + to, name);
                 to += Ov000_GetTextLength2(name);
-                from += 10;
+                from += YOUR_CARD_TAG;
                 CardData_Free();
                 continue;
             }
-            if (!strncmp((u8 *)&text[from], (u8 *)gOv000_YourPackTag, 10)) {
+            if (!strncmp((u8 *)&text[from], (u8 *)gOv000_YourPackTag, YOUR_PACK_TAG)) {
                 PackText_LoadNames(gSave.language);
                 name = PackText_GetName(work->yourPack);
                 strcpy(copy + to, name);
                 to += Ov000_GetTextLength2(name);
-                from += 10;
+                from += YOUR_PACK_TAG;
                 PackText_Free();
                 continue;
             }

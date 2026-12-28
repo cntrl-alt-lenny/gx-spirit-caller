@@ -45,7 +45,7 @@ enum { INPUT_KEYS, INPUT_DIALOG, INPUT_DIALOG_CLOSES };
 enum { BUTTON_LEFT, BUTTON_RIGHT, BUTTON_DELETE, BUTTON_OK, BUTTONS };
 
 #define TEXT_SIZE 0x20
-typedef struct {
+typedef struct Keyboard {
     int phase;                      /* KEYBOARD_... */
     int input;                      /* INPUT_... */
     u32 kind;                       /* KeyboardKind */
@@ -107,7 +107,7 @@ enum {
     BUTTON_ACTIONS                  /* BUTTON_LEFT and so on */
 };
 extern Button gOv005_KeyboardButtons[];     /* one table of ten; the next label is only ours */
-extern Button data_ov005_021b1a76[];        /* the same table from BUTTON_RETURN on */
+extern Button gOv005_KeyboardCommandButtons[];        /* the same table from BUTTON_RETURN on */
 extern Button gOv005_KanjiPageEdge, gOv005_KanjiPageBack;       /* both leave PAGE_KANJI */
 
 extern int Ov005_OpenKeyboard(Keyboard *keyboard);

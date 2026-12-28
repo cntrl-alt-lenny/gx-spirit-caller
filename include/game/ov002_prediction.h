@@ -27,13 +27,13 @@ typedef struct {
     int skip[AI_STAT_WORDS - 1];
 } Ov002CachedStat;
 
-extern Ov002CachedStat data_ov002_022cd544[][MONSTER_SLOTS];
-extern Ov002CachedStat data_ov002_022cd548[][MONSTER_SLOTS];
-extern Ov002CachedStat data_ov002_022cd54c[][MONSTER_SLOTS];
-extern Ov002CachedStat data_ov002_022cd550[][MONSTER_SLOTS];
-#define CACHED_LEVEL(p, s) (data_ov002_022cd548[p][s].value)
-#define CACHED_ATTACK(p, s) (data_ov002_022cd54c[p][s].value)
-#define CACHED_DEFENCE(p, s) (data_ov002_022cd550[p][s].value)
+extern Ov002CachedStat gOv002_AiCachedFlags[][MONSTER_SLOTS];
+extern Ov002CachedStat gOv002_AiCachedLevels[][MONSTER_SLOTS];
+extern Ov002CachedStat gOv002_AiCachedAttacks[][MONSTER_SLOTS];
+extern Ov002CachedStat gOv002_AiCachedDefences[][MONSTER_SLOTS];
+#define CACHED_LEVEL(p, s) (gOv002_AiCachedLevels[p][s].value)
+#define CACHED_ATTACK(p, s) (gOv002_AiCachedAttacks[p][s].value)
+#define CACHED_DEFENCE(p, s) (gOv002_AiCachedDefences[p][s].value)
 
 /* Some lookups start at the workspace base, five words before the stats. */
 typedef struct {

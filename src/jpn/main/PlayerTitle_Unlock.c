@@ -6,15 +6,15 @@ extern struct {
     int newTitle;
 } gSaveState;
 
-extern u32 data_021058d8[];         /* gSave.titles */
+extern u32 gSave_PlayerTitleBits[];         /* gSave.titles */
 
 void PlayerTitle_Unlock(int title) {
     int word = title / 32;
     int bit = title % 32;
 
-    if (data_021058d8[word] & (1 << bit)) {
+    if (gSave_PlayerTitleBits[word] & (1 << bit)) {
         return;
     }
-    data_021058d8[word] |= 1 << bit;
+    gSave_PlayerTitleBits[word] |= 1 << bit;
     gSaveState.newTitle = 1;
 }

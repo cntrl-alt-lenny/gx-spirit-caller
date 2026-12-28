@@ -16,13 +16,13 @@ int Ov006_LoadAttributeIcon(ListPage *page, int attribute, int row) {
         load.file = file;
         load.layer = LAYER_DB_BG3;
         load.map = -1;
-        load.tileOffset = ((row << 2) + TILE_ATTRIBUTES) * TILE_SIZE;
+        load.tileOffset = (row * 4 + TILE_ATTRIBUTES) * TILE_SIZE;
         load.paletteOffset = (row + PALETTE_ATTRIBUTES) * PALETTE_SIZE;
         GraphicsLoad_Run(&load);
         Task_Invoke(file);
     } else {
         MIi_CpuClearFast(0,
-            (char *)G2S_GetBG3CharPtr() + (((row << 2) + TILE_ATTRIBUTES) * TILE_SIZE),
+            (char *)G2S_GetBG3CharPtr() + ((row * 4 + TILE_ATTRIBUTES) * TILE_SIZE),
             4 * TILE_SIZE);
     }
     return 1;

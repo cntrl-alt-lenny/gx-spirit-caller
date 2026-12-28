@@ -1,52 +1,50 @@
-#include "../game/match_record.h"
+#include "../game/dwc_match.h"
 
-extern void DwcMatch_SetState(int x);
-extern int func_0204b05c(int a0);
-extern void func_0204bae8(int, int);
-extern void func_0204c398(int);
-#define BYTE(p,o) (((unsigned char *)(p))[o])
-struct Context { unsigned char pad[0xf4]; int slots[32]; unsigned char pad174[0x154]; unsigned char ids[32]; };
-void func_0204fde0(int a, int mode, unsigned char *data) {
+/* The control data that ends a match. SYNC carries: is the receiver the newest one, its index and
+ * its player id. SYNC_ACK carries the client's latency. */
+void DwcMatch_HandleControlData(int playerId, int kind, unsigned char *data) {
     int index;
-    int value;
+    int latency;
     int mask;
     int i;
-    void *p;
-    switch (mode) {
-    case 2:
-        if (DwcMatch_GetWork()->state == 1) {
-            if (data[0] == 1) DwcMatch_GetWork()->unk204 = 0;
+    DwcMatchWork *work;
+
+    switch (kind) {
+    case DWC_CONTROL_SYNC:
+        if (DWC_MATCH->state == DWC_STATE_WAIT_HOST) {
+            if (data[0] == 1) DWC_MATCH->subjectProfileId = 0;
             index = data[1];
-            DwcMatch_GetWork()->unk2c8[index] = data[2];
-            p = DwcMatch_GetWork();
-            ((struct Context *)p)->slots[index] = DwcMatch_GetWork()->unk1f8;
-            if (BYTE(DwcMatch_GetWork(),0x15) == 0 || BYTE(DwcMatch_GetWork(),0x15) == 1) {
-                p = DwcMatch_GetWork();
-                BYTE(p,0x16) = BYTE(DwcMatch_GetWork(),0xd);
+            DWC_MATCH->playerIds[index] = data[2];
+            work = DWC_MATCH;
+            work->profileIds[index] = DWC_MATCH->ownProfileId;
+            if (DWC_MATCH->matchType == DWC_MATCH_ANYBODY ||
+                DWC_MATCH->matchType == DWC_MATCH_FRIENDS) {
+                work = DWC_MATCH;
+                work->maxMembers = DWC_MATCH->peerCount;
             }
-            BYTE(DwcMatch_GetWork(),0x1a5) = 0;
-            DwcMatch_SetState(9);
+            DWC_MATCH->pingRetries = 0;
+            DwcMatch_SetState(DWC_STATE_SYNC_ANSWERED);
         }
-        func_0204bae8(a,3);
+        DwcMatch_SendControlData(playerId, DWC_CONTROL_SYNC_ACK);
         break;
-    case 3:
-        if (DwcMatch_GetWork()->state == 0x10) {
-            DwcMatch_GetWork()->unk1cc |= 1 << a;
-            value = data[0] | (data[1] << 8);
-            if (value > DwcMatch_GetWork()->unk1a8) DwcMatch_GetWork()->unk1a8 = value;
-            mask = func_0204b05c(0);
-            if (mask != DwcMatch_GetWork()->unk1cc) return;
-            for (i = 1; i <= BYTE(DwcMatch_GetWork(),0xd); i++) {
-                func_0204bae8(DwcMatch_GetWork()->unk2c8[i],4);
+    case DWC_CONTROL_SYNC_ACK:
+        if (DWC_MATCH->state == DWC_STATE_SYNC) {
+            DWC_MATCH->syncMask |= 1 << playerId;
+            latency = data[0] | (data[1] << 8);
+            if (latency > DWC_MATCH->latency) DWC_MATCH->latency = latency;
+            mask = DwcMatch_GetPeerMask(0);
+            if (mask != DWC_MATCH->syncMask) return;
+            for (i = 1; i <= DWC_MATCH->peerCount; i++) {
+                DwcMatch_SendControlData(DWC_MATCH->playerIds[i], DWC_CONTROL_SYNC_END);
             }
-            DwcMatch_SetState(0x11);
+            DwcMatch_SetState(DWC_STATE_SYNC_END);
         } else {
-            func_0204bae8(a,4);
+            DwcMatch_SendControlData(playerId, DWC_CONTROL_SYNC_END);
         }
         break;
-    case 4:
-        if (DwcMatch_GetWork()->state != 9) return;
-        func_0204c398(4);
+    case DWC_CONTROL_SYNC_END:
+        if (DWC_MATCH->state != DWC_STATE_SYNC_ANSWERED) return;
+        DwcMatch_AdvancePeerSetup(4);
         break;
     }
 }

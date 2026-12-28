@@ -13,5 +13,5 @@ int Ov002_FitsSlotRevealOpposingMonster(Ov002Effect *effect, int player, int slo
     if (SLOT(player, slot).faceUp != 0) {
         return 0;
     }
-    return func_ov002_021c1e44(effect, player, slot) == 0;
+    return Ov002_IsSlotUnaffectedByEffect(effect, player, slot) == 0;
 }

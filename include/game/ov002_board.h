@@ -14,7 +14,7 @@ typedef struct {
     u16 battlePosition : 1;
 } Ov002BoardLocation;
 
-typedef struct {
+typedef struct Ov002BoardCard {
     s8 active;
     s8 extraRotation;
     s8 angle;                   /* 32 steps per turn */
@@ -26,7 +26,7 @@ typedef struct {
     int flashTicks;
 } Ov002BoardCard;               /* 0x14 */
 
-typedef struct {
+typedef struct Ov002HandView {
     Ov002BoardCard cards[HAND_WINDOW];
     int player;                 /* 0xa0 */
     int count;
@@ -37,13 +37,13 @@ typedef struct {
     u32 revealed[4];            /* 0xbc, indexed by absolute hand index */
 } Ov002HandView;                /* 0xcc */
 
-typedef struct {
+typedef struct Ov002PileView {
     Ov002BoardCard top, second;
     Ov002BoardLocation location;
     short count;
 } Ov002PileView;                /* 0x2c */
 
-typedef struct {
+typedef struct Ov002BoardEntries {
     Ov002BoardCard field[2][11];
     Ov002BoardCard extra[2][5]; /* 0x1b8 */
     Ov002PileView piles[2][4];  /* 0x280 */
@@ -52,15 +52,21 @@ typedef struct {
 
 enum { SPRITE_EFFECT_SLOTS = 16, SMALL_CARD_SLOTS = 53, SMALL_CARD_BACK = 0x12800 };
 
-typedef struct {
+typedef struct Ov002SpriteEffect {
     void *script;
     int effectId;
 } Ov002SpriteEffect;
 
+/* The whole of gOv002_SpriteEffects: the slots and one word behind them. */
+typedef struct Ov002SpriteEffects {
+    Ov002SpriteEffect slots[SPRITE_EFFECT_SLOTS];
+    int unk80;
+} Ov002SpriteEffects;
+
 extern void *Ov002_StartSpriteEffect(Ov002SpriteEffect *slots, int effectId, unsigned int packed,
         const void *firstPosition, const void *secondPosition);
 
-typedef struct {
+typedef struct Ov002SmallCardCache {
     int cardIds[SMALL_CARD_SLOTS];
     int ages[SMALL_CARD_SLOTS];
 } Ov002SmallCardCache;

@@ -1,8 +1,10 @@
 /* Ov002_CanActivateMonsterRelief: family 3 sibling. */
-extern int Ov002_CanActivateOnOpposingAttack(int effect, int arg);
-extern int Ov002_CanActivateSummonFromHandList(int effect, int context);
+#include "../game/ov002_chain.h"
 
-int Ov002_CanActivateMonsterRelief(int self, int arg) {
+extern int Ov002_CanActivateOnOpposingAttack(Ov002Effect *effect, Ov002Effect *unusedContext);
+extern int Ov002_CanActivateSummonFromHandList(Ov002Effect *effect, Ov002Effect *context);
+
+int Ov002_CanActivateMonsterRelief(Ov002Effect *self, Ov002Effect *arg) {
     if (Ov002_CanActivateOnOpposingAttack(self, arg) == 0) return 0;
     return Ov002_CanActivateSummonFromHandList(self, arg) != 0;
 }

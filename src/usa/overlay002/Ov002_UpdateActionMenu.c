@@ -3,26 +3,27 @@
 typedef struct { char pad[4]; int f4; char pad08[0x2c]; int f34; } ObjA16;
 extern const struct { char pad[0x90]; Ov002Selection selection; } data_ov002_022d1830;
 extern struct { char pad[0x52]; unsigned short keys, down, repeat; } gKeys;
-extern ObjA16 data_ov002_022d10dc;
+extern ObjA16 gOv002_Dialog;
 extern void Touch_GetPoint(int *, int *);
 extern void Touch_GetStartPoint(int *, int *);
 extern unsigned int Touch_IsReleased(void);
 extern unsigned int Touch_IsHeld(void);
 extern void CardText_TurnPage(void);
-extern int Sound_PlayEffect(int sound, int slot, int value, int flags);
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern int Ov002_GetSelectionActionMask(int player, int area, unsigned int index);
 extern void Ov002_RecordSelectedAction(int player, int area, int index, int action);
-extern int func_ov002_022a15ec(ObjA16 *dialog);
-extern int Ov002_HitTestActionMenu(Ov002ActionMenu *menu, int, int);
-extern int Ov002_HitTestBoardButtons(Ov002ActionMenu *menu, int, int);
+extern int Ov002_DoesDialogCaptureInput(ObjA16 *dialog);
+extern int Ov002_HitTestActionMenu(Ov002ActionMenu *menu, int x, int y);
+extern int Ov002_HitTestBoardButtons(Ov002ActionMenu *menu, int x, int y);
 extern void Ov002_BuildActionMenu(Ov002ActionMenu *menu, int mask);
 extern void Ov002_SetActionMenuActive(Ov002ActionMenu *menu, unsigned short active);
-extern void Ov002_ToggleCardText(void *menu);
+extern void Ov002_ToggleCardText(Ov002ActionMenu *menu);
 extern void Ov002_CancelFieldSelection(Ov002ActionMenu *obj);
-extern void Ov002_PressActionButton(void *menu, int button);
+extern void Ov002_PressActionButton(Ov002ActionMenu *menu, int button);
 
 static inline int busy(void) {
-    return data_ov002_022d0e4c.inputDelay > 0;
+    return gOv002_DuelScene.inputDelay > 0;
 }
 
 void Ov002_UpdateActionMenu(Ov002ActionMenu *menu) {
@@ -36,11 +37,11 @@ void Ov002_UpdateActionMenu(Ov002ActionMenu *menu) {
                     data_ov002_022d1830.selection.location.area,
                     data_ov002_022d1830.selection.location.index));
             {
-                int delay = data_ov002_022d0e4c.inputDelay;
+                int delay = gOv002_DuelScene.inputDelay;
                 if (delay < 1) {
                     delay = 1;
                 }
-                data_ov002_022d0e4c.inputDelay = delay;
+                gOv002_DuelScene.inputDelay = delay;
             }
         }
     }
@@ -82,7 +83,7 @@ void Ov002_UpdateActionMenu(Ov002ActionMenu *menu) {
         Ov002_RecordSelectedAction(menu->selection.location.player, menu->selection.location.area,
                 menu->selection.location.index, value);
         Ov002_SetActionMenuActive(menu, 0);
-        data_ov002_022d0e4c.inputState = 0;
+        gOv002_DuelScene.inputState = 0;
         return;
     }
     menu->pressed = 0;
@@ -92,7 +93,7 @@ void Ov002_UpdateActionMenu(Ov002ActionMenu *menu) {
     default:
         return;
     }
-    if (func_ov002_022a15ec(&data_ov002_022d10dc)) {
+    if (Ov002_DoesDialogCaptureInput(&gOv002_Dialog)) {
         return;
     }
     if (Touch_IsHeld() || Touch_IsReleased()) {
@@ -119,7 +120,7 @@ void Ov002_UpdateActionMenu(Ov002ActionMenu *menu) {
             }
         }
     }
-    if (data_ov002_022d0e4c.inputState == 1) {
+    if (gOv002_DuelScene.inputState == 1) {
         int old = menu->current;
         if (Touch_IsHeld() || Touch_IsReleased()) {
             int x, y;
@@ -146,7 +147,7 @@ void Ov002_UpdateActionMenu(Ov002ActionMenu *menu) {
                         }
                     }
                 } else {
-                    data_ov002_022d0e4c.inputState = 0;
+                    gOv002_DuelScene.inputState = 0;
                 }
             }
         } else if (gKeys.repeat & 0x60) {
@@ -175,12 +176,12 @@ void Ov002_UpdateActionMenu(Ov002ActionMenu *menu) {
             Ov002_PressActionButton(menu, menu->current);
         } else if (gKeys.down & 2) {
             int delay;
-            data_ov002_022d0e4c.inputState = 0;
-            delay = data_ov002_022d0e4c.inputDelay;
+            gOv002_DuelScene.inputState = 0;
+            delay = gOv002_DuelScene.inputDelay;
             if (delay < 4) {
                 delay = 4;
             }
-            data_ov002_022d0e4c.inputDelay = delay;
+            gOv002_DuelScene.inputDelay = delay;
             Sound_PlayEffect(0x42, -1, 0, 1);
         }
         if (old != menu->current) {

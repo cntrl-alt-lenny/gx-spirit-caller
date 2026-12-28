@@ -2,8 +2,8 @@
 #include "game/ov002_decision_cards.h"
 
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int func_ov002_0227c588(int player, int priority, int id);
-extern int func_ov002_0227da20(int id, int mode, int includeOptional);
+extern int Ov002_AiShouldKeepCard(int player, int priority, int id);
+extern int Ov002_AiPrefersDiscard(int id, int mode, int includeOptional);
 
 int Ov002_AiUsesCardDestruction(Ov002Effect *effect) {
     u32 i;
@@ -20,10 +20,10 @@ int Ov002_AiUsesCardDestruction(Ov002Effect *effect) {
     if (i < DUEL.players[effect->player & 1].handCount) {
         do {
             id = DUEL.players[effect->player & 1].hand[i].id;
-            if (func_ov002_0227c588(effect->player, 1, (u16)id) != 0) {
+            if (Ov002_AiShouldKeepCard(effect->player, 1, (u16)id) != 0) {
                 return 0;
             }
-            if (func_ov002_0227da20(id, 0, 0) != 0) {
+            if (Ov002_AiPrefersDiscard(id, 0, 0) != 0) {
                 count++;
             }
             i++;

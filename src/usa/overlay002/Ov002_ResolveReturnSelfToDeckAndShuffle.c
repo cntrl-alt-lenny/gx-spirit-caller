@@ -16,7 +16,7 @@ int Ov002_ResolveReturnSelfToDeckAndShuffle(struct Obj *self)
     if (self->d) {
         return 0;
     }
-    Ov002_ReturnSlotToDeck((int)self, self->a, self->b);
+    Ov002_ReturnSlotToDeck(self, self->a, self->b);
     Ov002_QueueDeckShuffle(self->g & 1);
     return 0;
 }

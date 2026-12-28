@@ -10,17 +10,17 @@ typedef struct {
     int f24; /* +0x24 */
 } data_021a0890_t;
 
-extern data_021a0890_t data_021a07b0;
-extern char data_021a07b4[];
+extern data_021a0890_t gWcmCpsifWork;
+extern char gWCM_SendDcfThreadQueue[];
 extern void WCMi_ResetKeepAliveAlarm(void);
 
 void WcmCpsifWmCallback(evt_c9f0_t *e) {
     if (e->type != 0x12) {
         return;
     }
-    data_021a07b0.f24 = e->val;
+    gWcmCpsifWork.f24 = e->val;
     if (e->val == 0) {
         WCMi_ResetKeepAliveAlarm();
     }
-    OS_WakeupThread(data_021a07b4);
+    OS_WakeupThread(gWCM_SendDcfThreadQueue);
 }

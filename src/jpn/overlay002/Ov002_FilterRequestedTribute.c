@@ -6,11 +6,11 @@ extern struct {
     char pad0[0xa0];
     u16 values[8];
     u16 reply[8];
-} data_ov002_022d0d8c;
-#define REQUEST data_ov002_022d0d8c
-extern u16 data_ov002_022d0e3c[];
+} gOv002_DuelRequestAndReply;
+#define REQUEST gOv002_DuelRequestAndReply
+extern u16 gOv002_RequestReplyValues[];
 
-extern int Ov002_CanTribute(int self, int player, int slot);
+extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
 extern int Ov002_GetSlotType(int player, int slot);
 
 int Ov002_FilterRequestedTribute(int player, int area, int index) {
@@ -22,7 +22,7 @@ int Ov002_FilterRequestedTribute(int player, int area, int index) {
             if (requiredType != 0 && requiredType != Ov002_GetSlotType(player, slot)) {
                 return 0;
             }
-            return (data_ov002_022d0e3c[player + 1] & (1 << slot)) ? 0 : PICK_TARGET_MASK;
+            return (gOv002_RequestReplyValues[player + 1] & (1 << slot)) ? 0 : PICK_TARGET_MASK;
         }
     }
     return 0;

@@ -2,7 +2,7 @@ extern unsigned int OS_GetArenaLo(unsigned int idx);
 extern unsigned int OS_GetArenaHi(unsigned int idx);
 extern void OS_SetArenaLo(unsigned int idx, unsigned int v);
 
-unsigned int OS_AllocFromArenaLo(unsigned int idx, unsigned int size, unsigned int alignment) {
+void *OS_AllocFromArenaLo(unsigned int idx, unsigned int size, unsigned int alignment) {
     unsigned int start;
     unsigned int end;
     unsigned int mask;
@@ -20,5 +20,5 @@ unsigned int OS_AllocFromArenaLo(unsigned int idx, unsigned int size, unsigned i
         return 0;
     }
     OS_SetArenaLo(idx, end);
-    return start;
+    return (void *)start;
 }

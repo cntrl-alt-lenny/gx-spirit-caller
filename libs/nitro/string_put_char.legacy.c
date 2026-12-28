@@ -1,6 +1,6 @@
 #include <nitro/types.h>
 
-/* Where func_02090c44 writes its text. Its third word, the start, is not needed here. */
+/* Where Os_FormatTextToBuffer writes its text. Its third word, the start, is not needed here. */
 typedef struct TextOutput {
     u32 room;
     char *cursor;

@@ -1,22 +1,18 @@
-extern int SOCL_SocketIsInvalid(int a0);
-extern int SOCLi_ExecBindCommand(char *self);
+#include <game/sockets.h>
 
-int SOCL_Bind(char *socket, unsigned short port) {
+/* Sets the local port. Only a datagram socket starts to use it at once. */
+int SOCL_Bind(Socket *socket, u16 port) {
     if (SOCL_SocketIsInvalid((int)socket) != 0) {
-        return -0x1c;
+        return SOCL_ERROR_INVALID;
     }
-    int flag = 0;
-    if (socket != 0) {
-        flag = (*(short *)(socket + 0x70) & 0x1) != 0;
+    if (!Socket_IsOpen(socket)) {
+        return SOCL_ERROR_NOT_OPEN;
     }
-    if (!flag) {
-        return -0x27;
+    if (socket->flags & SOCKET_FLAG_BOUND) {
+        return SOCL_ERROR_ALREADY_BOUND;
     }
-    if (*(short *)(socket + 0x70) & 0x2) {
-        return -0x7;
-    }
-    *(unsigned short *)(socket + 0x74) = port;
-    if (*(signed char *)(socket + 0x73) != 1) {
+    socket->localPort = port;
+    if (socket->type != SOCKET_DATAGRAM) {
         return 0;
     }
     return SOCLi_ExecBindCommand(socket);

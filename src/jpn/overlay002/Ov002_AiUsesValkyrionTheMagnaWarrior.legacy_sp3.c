@@ -1,6 +1,6 @@
 #include "../game/ov002_ai.h"
 
-extern int Ov002_CountMonsters(int);
+extern int Ov002_CountMonsters(int player);
 extern int Ov002_CanStillEnterBattlePhase(int player);
 
 int Ov002_AiUsesValkyrionTheMagnaWarrior(Ov002Effect *effect) {

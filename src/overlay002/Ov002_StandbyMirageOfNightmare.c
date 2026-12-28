@@ -3,7 +3,7 @@
 
 enum { MIRAGE_OF_NIGHTMARE = 0x1539 };
 
-extern int Ov002_IsCardActiveAt(int player, int slot, int id);
+extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 

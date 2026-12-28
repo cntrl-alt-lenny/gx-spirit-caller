@@ -1,97 +1,81 @@
-/* Keep the pool header initialised here. The code needs two references to its address. */
+/* The pool header is defined here: the code needs two references to its address. */
 #include <nitro/mi.h>
 
-typedef struct {
-    const void *active;
-    char rest[0x168];
-} Entry;
-
-typedef struct {
-    Entry *entries;
-    int count;
-} Pool;
+#include "../game/script_objects.h"
 
 extern void *Task_PostLocked(int size, int alignment, int group);
 extern void Task_InvokeLocked(void *block);
 
 typedef struct {
-    int w[3];
-} Blob020be754;
+    int count[3];
+} RangeCounts;
 
-typedef struct {
-    unsigned char byte0;
-    char pad1[3];
-    unsigned short half4;
-    unsigned short half6;
-    char pad8[0x14];
-    int word1c;
-} Work0219a8f4;
-
-extern Blob020be754 data_020be660;
-extern Work0219a8f4 data_0219a814;
-extern int Script_SetModelRanges(void *a0);
-extern int Script_ReleaseModel(Entry *o);
-Pool data_0219a80c = { 0 };
+extern RangeCounts gScriptModelRangeCounts;       /* polygon IDs in each range, to start with */
+extern ModelTexture gScriptModelTexture;      /* the texture of ScriptModelState */
+ScriptModelPool gScriptModelPool = { 0 };
 
 int Script_InitModelPool(int count) {
-    Blob020be754 blob;
-    Pool *pool = &data_0219a80c;
-    Work0219a8f4 *work;
+    RangeCounts counts;
+    ScriptModelPool *pool = &gScriptModelPool;
+    ModelTexture *texture;
 
-    blob = data_020be660;
-    work = &data_0219a814;
-    Fill32(0, pool, 0x38); /* the whole split object */
+    counts = gScriptModelRangeCounts;
+    texture = &gScriptModelTexture;
+    /* Beyond the pool itself this clears the texture at gScriptModelTexture and the ranges and the counter
+     * at gScriptModelRanges, which lie behind it in memory. */
+    Fill32(0, pool, sizeof(ScriptModelState));
     pool->count = count;
-    if (pool->entries == 0) {
-        int size = pool->count * sizeof(Entry);
+    if (pool->models == 0) {
+        int size = pool->count * sizeof(ScriptModel);
 
-        pool->entries = Task_PostLocked(size, 4, 0);
-        Fill32(0, pool->entries, size);
+        pool->models = Task_PostLocked(size, 4, 0);
+        Fill32(0, pool->models, size);
     }
-    work->byte0 = 5;
-    work->half4 = 0x80;
-    work->half6 = 0x80;
-    work->word1c = 0;
-    Script_SetModelRanges(&blob);
+    texture->format = 5;
+    texture->width = 128;
+    texture->height = 128;
+    texture->opaque = 0;
+    Script_SetModelRanges(counts.count);
     return 1;
 }
 
 int Script_FreeModelPool(void) {
-    Pool *pool = &data_0219a80c;
+    ScriptModelPool *pool = &gScriptModelPool;
     int i;
 
     for (i = 0; i < pool->count; i++) {
-        if (pool->entries[i].active != 0) {
-            Script_ReleaseModel(&pool->entries[i]);
+        if (pool->models[i].state.pc != 0) {
+            Script_ReleaseModel(&pool->models[i]);
         }
     }
-    if (pool->entries != 0) {
-        Task_InvokeLocked(pool->entries);
-        pool->entries = 0;
+    if (pool->models != 0) {
+        Task_InvokeLocked(pool->models);
+        pool->models = 0;
     }
     return 1;
 }
 
 int Script_ResetModelDrawCounter(void) {
-    *(unsigned short *)((char *)&data_0219a80c + 0x34) = 0; /* the counter */
+    ((ScriptModelState *)&gScriptModelPool)->drawCounter = 0;
     return 1;
 }
 
-Entry *Script_CreateModel(const void *value) {
-    Pool *pool = &data_0219a80c;
-    Entry *slot;
+/* A free model of the pool, for a script that starts at commands; null if all are taken. */
+ScriptModel *Script_CreateModel(const void *commands) {
+    ScriptModelPool *pool = &gScriptModelPool;
+    ScriptModel *model;
     int i;
 
     for (i = 0; i < pool->count; i++) {
-        if (pool->entries[i].active == 0) {
+        if (pool->models[i].state.pc == 0) {
             break;
         }
     }
     if (i >= pool->count) {
         return 0;
     }
-    slot = &pool->entries[i];
-    Fill32(0, slot, sizeof(Entry));
-    slot->active = value;
-    return slot;
+    model = &pool->models[i];
+    Fill32(0, model, sizeof(ScriptModel));
+    model->state.pc = (u32 *)commands;
+    return model;
 }

@@ -18,14 +18,14 @@ extern void *File_Load(void *,int,int);
 extern void Task_Invoke(void *);
 extern int GraphicsLoad_Init(Obj *);
 extern int GraphicsLoad_Run(Obj *);
-extern void func_0201e78c(void);
+extern void Sprite_DoNothing(void);
 extern void SpriteSet_Load(int *,int *,int *,int,int,int,Req *,int,int,Out *);
 extern char *GameText_Get(int id);
 extern u64 DWC_CreateFriendKey(Object *);
 extern u64 _ll_udiv(u64,u64);
 extern u64 _ull_mod(u64,u64);
 extern state_t gTextState[];
-extern Object data_02105a90;
+extern Object gSave_DwcUserData;
 extern Req data_ov016_021b8ca8;
 extern char data_ov016_021b90bc[],data_ov016_021b90d8[],data_ov016_021b90f8[],data_ov016_021b911c[],data_ov016_021b9138[],gOv016_CodeInput[];
 int Ov016_OpenCodeInput(char *p) {
@@ -71,13 +71,13 @@ int Ov016_OpenCodeInput(char *p) {
  *(volatile u16 *)0x0400100c=(*(volatile u16 *)0x0400100c & 0x43)|0x504;
  GraphicsLoad_Init(&o); o.task=File_Load(data_ov016_021b90f8,4,0); o.mode=7; o.dest=0x5700; o.size=0x20;
  GraphicsLoad_Run(&o); Task_Invoke(o.task);
- req=data_ov016_021b8ca8; func_0201e78c();
+ req=data_ov016_021b8ca8; Sprite_DoNothing();
  SpriteSet_Load((int *)(p+0x24),(int *)(p+0x28),(int *)(p+0x2c),0,0,1,&req,1,0x200,(Out *)(p+0x38));
  GraphicsLoad_Init(&o); o.task=File_Load(data_ov016_021b911c,4,0); o.mode=4; o.dest=0x4000; o.size=0;
  GraphicsLoad_Run(&o); Task_Invoke(o.task);
  GraphicsLoad_Init(&o); o.task=File_Load(data_ov016_021b9138,4,0); o.dest=0x15400; o.mode=9; o.flag=0; o.size=0x80;
  GraphicsLoad_Run(&o); Task_Invoke(o.task);
- value=DWC_CreateFriendKey(&data_02105a90);
+ value=DWC_CreateFriendKey(&gSave_DwcUserData);
  if(value) {
  int lo,hi;
  for(lo=0;lo<8;lo++) { *(u32 *)(p+4)|=(u32)_ull_mod(value,10)<<(lo*4); value=_ll_udiv(value,10); }

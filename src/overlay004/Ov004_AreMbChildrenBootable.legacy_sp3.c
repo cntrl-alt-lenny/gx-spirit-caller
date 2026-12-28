@@ -1,6 +1,6 @@
 #include "ov004_wifi.h"
 
-extern int func_020a1d44(u32 x);
+extern int Mb_IsChildBootable(u32 x);
 
 int Ov004_AreMbChildrenBootable(void) {
     u16 i;
@@ -10,7 +10,7 @@ int Ov004_AreMbChildrenBootable(void) {
     }
     for (i = 1; i < 16; i++) {
         if (gOv004_MbWork->status.connected & (1 << i)) {
-            if (func_020a1d44(i) == 0) {
+            if (Mb_IsChildBootable(i) == 0) {
                 return 0;
             }
         }

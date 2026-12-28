@@ -1,36 +1,29 @@
+#include "../game/alarm.h"
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
+#include <nitro/os_thread.h>
 
-typedef unsigned long long u64;
-typedef struct Alarm Alarm;
-struct Alarm {
-    void (*handler)(void *);
-    void *arg;
-    unsigned int tag;
-    u64 time;
-    Alarm *prev;
-    Alarm *next;
-    u64 period;
-    u64 start;
-};
+/* The clock of OS_GetTick runs at 33514 / 64 ticks per millisecond. */
+#define MILLISECONDS_TO_TICKS(ms) (((u64)(ms) * 33514) >> 6)
+
 extern void OS_CreateAlarm(int *p);
 extern void OS_SetAlarm(Alarm *alarm, u64 delay, void (*handler)(void *), void *arg);
-extern void OSi_SleepAlarmCallback(void **obj);
-extern void **data_021a62e8;
+extern void OSi_SleepAlarmCallback(void *arg);
+extern OSThread **gOsCurrentThreadPtr;
 
+/* Lets the thread wait; delay is in milliseconds. */
 void OS_Sleep(unsigned int delay) {
     Alarm alarm;
-    void *thread;
+    OSThread *thread; /* OSi_SleepAlarmCallback clears it */
     int irq;
 
     OS_CreateAlarm((int *)&alarm);
-    thread = *data_021a62e8;
+    thread = *gOsCurrentThreadPtr;
     irq = OS_DisableIrq();
-    *(Alarm **)((char *)thread + 0xb0) = &alarm;
-    OS_SetAlarm(&alarm, ((u64)delay * 0x82ea) >> 6, (void (*)(void *)) OSi_SleepAlarmCallback,
-        &thread);
-    while (thread != 0) {
-        OS_SleepThread(0);
+    thread->sleepAlarm = &alarm;
+    OS_SetAlarm(&alarm, MILLISECONDS_TO_TICKS(delay), OSi_SleepAlarmCallback, &thread);
+    while (thread != NULL) {
+        OS_SleepThread(NULL);
     }
     OS_RestoreIrq(irq);
 }

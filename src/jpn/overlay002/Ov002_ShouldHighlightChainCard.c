@@ -4,14 +4,14 @@
 struct Ov002Self;
 struct F021f8760_Self;
 typedef struct S021ff3bc S021ff3bc;
-extern int Ov002_StartOptionalActivation(Ov002Effect *effect, void *previous);
-extern int Ov002_StartOptionalLifePointCost(Ov002Effect *effect, int previous);
-extern int Ov002_StartOptionalSpecialSummon(struct Ov002Self *effect, int previous);
-extern int Ov002_StartOfferEffectModesAndActivate(Ov002Effect *effect, int);
-extern int Ov002_StartOptionalExtraAttack(struct F021f8760_Self *effect, void *previous);
-extern int Ov002_StartOptionalSummonFromHand(S021ff3bc *effect, int previous);
-extern int Ov002_StartOptionalAfterCardChecks(Ov002Effect *effect, int previous);
-extern int Ov002_StartOptionalLevelUp(Ov002Effect *effect, int);
+extern int Ov002_StartOptionalActivation(Ov002Effect *effect, Ov002Effect *previous);
+extern int Ov002_StartOptionalLifePointCost(Ov002Effect *effect, Ov002Effect *previous);
+extern int Ov002_StartOptionalSpecialSummon(Ov002Effect *effect, Ov002Effect *previous);
+extern int Ov002_StartOfferEffectModesAndActivate(Ov002Effect *effect, Ov002Effect *unusedPrevious);
+extern int Ov002_StartOptionalExtraAttack(Ov002Effect *effect, Ov002Effect *previous);
+extern int Ov002_StartOptionalSummonFromHand(Ov002Effect *effect, Ov002Effect *previous);
+extern int Ov002_StartOptionalAfterCardChecks(Ov002Effect *effect, Ov002Effect *previous);
+extern int Ov002_StartOptionalLevelUp(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 
 int Ov002_ShouldHighlightChainCard(Ov002Effect *effect) {
     Ov002EffectRecord *record;

@@ -7,16 +7,16 @@
 void Ov011_CancelWalk(void) {
     MapWork *map = &gOv011_Map;
 
-    data_ov011_021d4000.work.step = STEP_READY;
+    gOv011_MapScene.work.step = STEP_READY;
     Ov011_ResetButtons();
     Ov011_UpdatePlaces();
-    data_ov011_021d4000.work.updateChoice = 1;
-    data_ov011_021d4000.work.busy = 0;
-    data_ov011_021d4000.work.menuButton = 0;
+    gOv011_MapScene.work.updateChoice = 1;
+    gOv011_MapScene.work.busy = 0;
+    gOv011_MapScene.work.menuButton = 0;
     Ov011_ScrollToTarget();
-    data_ov011_021d4000.work.freeScroll = 0;
+    gOv011_MapScene.work.freeScroll = 0;
     Ov011_StartHighlight();
-    switch (data_ov011_021d4000.work.view) {
+    switch (gOv011_MapScene.work.view) {
     case VIEW_ISLAND:
         REG_BG0CNT = (REG_BG0CNT & ~BGCNT_PRIORITY) | 2;
         break;
@@ -27,20 +27,20 @@ void Ov011_CancelWalk(void) {
 }
 
 void Ov011_SetPhase(int phase) {
-    data_ov011_021d4000.work.phase = phase;
-    data_ov011_021d4000.work.step = STEP_READY;
+    gOv011_MapScene.work.phase = phase;
+    gOv011_MapScene.work.step = STEP_READY;
 }
 
 /* Fades the map out after a moment. */
 void Ov011_LeaveMap(void) {
-    data_ov011_021d4000.work.leaveDelay = 8;
+    gOv011_MapScene.work.leaveDelay = 8;
     Ov011_SetPhase(PHASE_CHOOSING);
-    data_ov011_021d4000.work.step = STEP_LEAVE_MAP;
+    gOv011_MapScene.work.step = STEP_LEAVE_MAP;
 }
 
 /* Goes on with the phase after a change of the view. */
 void Ov011_FinishViewChange(void) {
-    u32 phase = data_ov011_021d4000.work.phase;
+    u32 phase = gOv011_MapScene.work.phase;
     MapWork *map = &gOv011_Map;
 
     switch (phase) {
@@ -59,7 +59,7 @@ void Ov011_UpdateViewChange(void) {
     MapWork *map = &gOv011_Map;
     int timer, brightness;
 
-    switch (data_ov011_021d4000.work.step) {
+    switch (gOv011_MapScene.work.step) {
     case STEP_WALK_TO_AREA:
         if (!Ov011_HasArrived()) {
             return;
@@ -167,7 +167,7 @@ void Ov011_UpdateViewChange(void) {
 
 /* Where the goal duelist is: the duelist's own number, or the number of the place. */
 int Ov011_GetGoal(void) {
-    u32 goal = data_ov011_021d4000.work.goalDuelist;
+    u32 goal = gOv011_MapScene.work.goalDuelist;
 
     if (Duelist_GetState(goal)->location >= DUELIST_INSIDE) {
         goal = Duelist_GetState(goal)->location + PLACE_NUMBER - DUELIST_INSIDE;
@@ -177,10 +177,10 @@ int Ov011_GetGoal(void) {
 
 /* Runs a script before the player can choose. */
 void Ov011_StartStory(int kind) {
-    data_ov011_021d4000.work.scriptKind = kind;
+    gOv011_MapScene.work.scriptKind = kind;
     Ov011_StartScript();
     Ov011_StopHighlight();
-    data_ov011_021d4000.work.step = STEP_SCRIPT;
+    gOv011_MapScene.work.step = STEP_SCRIPT;
 }
 
 /* One frame of PHASE_ARRIVAL; returns 1 when the scene ends. */
@@ -188,7 +188,7 @@ int Ov011_UpdateArrival(void) {
     MapWork *map = &gOv011_Map;
     int over = 0;
 
-    switch (data_ov011_021d4000.work.step) {
+    switch (gOv011_MapScene.work.step) {
     case STEP_READY:
         func_0201b7fc();
         if (map->goalDuelist) {
@@ -279,7 +279,7 @@ int Ov011_UpdateChoosing(void) {
     int over = 0;
     int heading, choices, ready, part;
 
-    switch (data_ov011_021d4000.work.step) {
+    switch (gOv011_MapScene.work.step) {
     case STEP_READY:
         Ov011_UpdateChoice();
         Ov011_UpdatePlaces();

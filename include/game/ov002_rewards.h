@@ -9,7 +9,7 @@ enum {
 };
 
 /* Result mode reuses the dialogue. The last 16 entries cache the rows in BG2. */
-typedef struct {
+typedef struct Ov002Rewards {
     int active, mode;
     unsigned int levelsGained;
     char padC[0x14];

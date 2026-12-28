@@ -2,12 +2,12 @@
 
         .bss
 
-        .global data_021a514c
-data_021a514c:
+        .global gSndCaptureMessageSlots
+gSndCaptureMessageSlots:
         .space 0x20
-        .global data_021a516c
-data_021a516c:
+        .global gNNSi_SndCaptureState
+gNNSi_SndCaptureState:
         .space 0x54
-        .global data_021a51c0
-data_021a51c0:
+        .global gSndCaptureMessages
+gSndCaptureMessages:
         .space 0xa0

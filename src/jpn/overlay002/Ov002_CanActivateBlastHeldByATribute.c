@@ -33,12 +33,12 @@ int Ov002_CanActivateBlastHeldByATribute(Obj *self) {
     if (gOv002_Battle.side != 1 - self->bit0) {
         return 0;
     }
-    id = data_ov002_022cf08c.players[gOv002_Battle.side & 1].slots[gOv002_Battle.idx].card.id;
+    id = gOv002_Duel.players[gOv002_Battle.side & 1].slots[gOv002_Battle.idx].card.id;
     if (id == 0) {
         return 0;
     }
     if (Card_IsSpecialSummonOnly(id) == 0 && Card_IsToken(id) == 0) {
-        if (data_ov002_022cf08c.players[gOv002_Battle.side & 1].slots[gOv002_Battle.idx].card.marked) {
+        if (gOv002_Duel.players[gOv002_Battle.side & 1].slots[gOv002_Battle.idx].card.marked) {
             return 1;
         }
     }

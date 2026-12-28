@@ -1,5 +1,6 @@
-/* FatDisposeCallback: clear int at offset 0x84 of 3rd arg. */
+#include "game/library_objects.h"
 
-void FatDisposeCallback(int unused_a, int unused_b, void *p) {
-    *(int *)((char *)p + 0x84) = 0;
+/* For the block of a sound archive's file table; NNS_SndArcSetup gives the archive as `arc`. */
+void FatDisposeCallback(void *memory, int size, int arc, int unused) {
+    ((SndArc *)arc)->fat = 0;
 }

@@ -5,10 +5,10 @@ extern int Card_GetAttack(int id);
 extern int Card_GetDefence(int id);
 extern int Card_IsHarpie(int id);
 extern int Ov002_GetEquippedSlot(int player, int slot);
-extern int Ov002_IsTrapMonster(int, int);
+extern int Ov002_IsTrapMonster(int player, int slot);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_CountFaceUpMonstersWhere(int player, int (*fn)(int));
-extern int func_ov002_021bd49c(u32, u32);
+extern int Ov002_CountRemovedByType(u32 player, u32 type);
 extern int Ov002_CountInGrave(int side, unsigned int id);
 extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *ctx);
 void Ov002_ComputeBaseCardStats(int side, int slot, Ov002CardStats *out)
@@ -21,20 +21,20 @@ void Ov002_ComputeBaseCardStats(int side, int slot, Ov002CardStats *out)
     int effect;
     u32 link;
     Ov002CardStats temp;
-    id = data_ov002_022cf08c.players[side & 1].slots[slot].card.id;
-    flags = data_ov002_022cf08c.players[side & 1].slots[slot].flags;
-    active = data_ov002_022cf08c.players[side & 1].slots[slot].active;
+    id = gOv002_Duel.players[side & 1].slots[slot].card.id;
+    flags = gOv002_Duel.players[side & 1].slots[slot].flags;
+    active = gOv002_Duel.players[side & 1].slots[slot].active;
     active = active & ~((flags >> 6) & 1) & ~(((flags >> 1) | (flags >> 2)) & 1);
     out->id = id;
     swapped = 0;
     out->baseAttack = Card_GetAttack(out->id);
     out->baseDefense = Card_GetDefence(out->id);
-    if (data_ov002_022cf08c.players[side & 1].slots[slot].active == 0) return;
+    if (gOv002_Duel.players[side & 1].slots[slot].active == 0) return;
     out->id = Ov002_GetSlotCardId(side, slot);
     switch (out->id) {
     case 0x120e:
-        if (data_ov002_022cf08c.players[side & 1].slots[slot].counter != 0) {
-            if (data_ov002_022cf08c.turnCount > data_ov002_022cf08c.players[side & 1].slots[slot].counter) {
+        if (gOv002_Duel.players[side & 1].slots[slot].counter != 0) {
+            if (gOv002_Duel.turnCount > gOv002_Duel.players[side & 1].slots[slot].counter) {
                 out->baseAttack *= 2; out->baseDefense *= 2;
             } else {
                 out->baseAttack = (out->baseAttack + 1) >> 1; out->baseDefense = (out->baseDefense + 1) >> 1;
@@ -55,13 +55,13 @@ void Ov002_ComputeBaseCardStats(int side, int slot, Ov002CardStats *out)
         if (Ov002_IsTrapMonster(side, slot)) out->baseDefense = 2000;
         break;
     case 0x1838:
-        if (data_ov002_022cf08c.players[side & 1].slots[slot].counter) { out->baseAttack /= 2; out->baseDefense /= 2; }
+        if (gOv002_Duel.players[side & 1].slots[slot].counter) { out->baseAttack /= 2; out->baseDefense /= 2; }
         break;
     case 0x1864:
-        if (data_ov002_022cf08c.players[side & 1].slots[slot].counter) out->baseAttack = 2000;
+        if (gOv002_Duel.players[side & 1].slots[slot].counter) out->baseAttack = 2000;
         break;
     case 0x18b0:
-        if (active) out->baseDefense = func_ov002_021bd49c(side, 6) * 700;
+        if (active) out->baseDefense = Ov002_CountRemovedByType(side, 6) * 700;
         break;
     case 0x18c5:
         if (active) {
@@ -70,14 +70,14 @@ void Ov002_ComputeBaseCardStats(int side, int slot, Ov002CardStats *out)
         }
         break;
     case 0x18b4: case 0x18fb:
-        out->baseAttack = data_ov002_022cf08c.players[side & 1].slots[slot].counter;
-        out->baseDefense = data_ov002_022cf08c.players[side & 1].slots[slot].counter;
+        out->baseAttack = gOv002_Duel.players[side & 1].slots[slot].counter;
+        out->baseDefense = gOv002_Duel.players[side & 1].slots[slot].counter;
         break;
     case 0x191b:
-        if (active) out->baseAttack = func_ov002_021bd49c(side, 9) * 1000;
+        if (active) out->baseAttack = Ov002_CountRemovedByType(side, 9) * 1000;
         break;
     case 0x19d2:
-        if (data_ov002_022cf08c.players[side & 1].slots[slot].counter) {
+        if (gOv002_Duel.players[side & 1].slots[slot].counter) {
             int t = out->baseAttack; out->baseAttack = out->baseDefense; out->baseDefense = t;
         }
         break;
@@ -85,8 +85,8 @@ void Ov002_ComputeBaseCardStats(int side, int slot, Ov002CardStats *out)
         if (active && Ov002_CountFaceUpMonstersWhere(side, Card_IsHarpie) >= 2) { out->baseAttack *= 2; out->baseDefense *= 2; }
         break;
     case 0x1a4e:
-        out->baseAttack = data_ov002_022cf08c.players[side & 1].slots[slot].counter * 800;
-        out->baseDefense = data_ov002_022cf08c.players[side & 1].slots[slot].counter * 800;
+        out->baseAttack = gOv002_Duel.players[side & 1].slots[slot].counter * 800;
+        out->baseDefense = gOv002_Duel.players[side & 1].slots[slot].counter * 800;
         break;
     case 0x19ed:
         id = Ov002_GetEquippedSlot(side, slot);
@@ -97,9 +97,9 @@ void Ov002_ComputeBaseCardStats(int side, int slot, Ov002CardStats *out)
         swapped = 1;
         break;
     }
-    link = data_ov002_022cf08c.players[side & 1].slots[slot].chain;
+    link = gOv002_Duel.players[side & 1].slots[slot].chain;
     while (link != 0) {
-        e = &data_ov002_022cf08c.nodes[link];
+        e = &gOv002_Duel.nodes[link];
         int kind = e->kind;
         effect = e->pair;
         link = e->next;
@@ -110,9 +110,9 @@ void Ov002_ComputeBaseCardStats(int side, int slot, Ov002CardStats *out)
                 break;
             case 0x14b0: out->baseAttack = e->value; break;
             case 0x1602: case 0x1608:
-                e = &data_ov002_022cf08c.nodes[link];
+                e = &gOv002_Duel.nodes[link];
                 out->baseAttack = e->value;
-                e = &data_ov002_022cf08c.nodes[e->next];
+                e = &gOv002_Duel.nodes[e->next];
                 out->baseDefense = e->value;
                 link = e->next;
                 break;

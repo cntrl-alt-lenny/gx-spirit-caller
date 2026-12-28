@@ -1,50 +1,40 @@
+#include "../game/power.h"
+
 typedef unsigned short u16;
-typedef struct {
-    u16 ready;
-    u16 *out;
-} Result;
 
-typedef struct {
-    int field_0;
-    void (*field_4)(int, int);
-    int field_8;
-    unsigned int *field_c;
-} State;
-
-extern Result data_021a832c[5];
-extern int data_021a82f0;
-extern int data_021a82f4;
-extern State data_021a8304;
 extern void PMi_CallCallbackAndUnlock(int result);
 
+/* Gets every message about power from the other processor. For an answer that carries a value, the
+ * value is stored and the result is 0; for the others the low byte is the result. An error gives
+ * 2. */
 void PMi_CommonCallback(int unused, unsigned int word, int error) {
     u16 command;
-    u16 value;
+    u16 result;
 
     if (error != 0) {
         PMi_CallCallbackAndUnlock(2);
         return;
     }
     command = (word & 0x7f00) >> 8;
-    value = word & 0xff;
-    if (command >= 0x70 && command <= 0x74) {
-        int index = command - 0x70;
+    result = word & 0xff;
+    if (command >= PM_REGISTER_ANSWER && command <= PM_REGISTER_ANSWER + 4) {
+        int index = command - PM_REGISTER_ANSWER;
 
-        value = (u16)(value & 0xff);
-        if (data_021a832c[index].out != 0) {
-            *data_021a832c[index].out = value;
+        result = (u16)(result & 0xff);
+        if (gPMi_RegisterReadRequests[index].value != 0) {
+            *gPMi_RegisterReadRequests[index].value = result;
         }
-        data_021a832c[index].ready = 1;
-        value = 0;
-    } else if (command == 0x60) {
-        data_021a82f0 = 1;
+        gPMi_RegisterReadRequests[index].ready = 1;
+        result = 0;
+    } else if (command == PM_SLEEP_START) {
+        gPMi_SleepStartReceived = 1;
     } else if (command == 0x62) {
         data_021a82f4 = 1;
-    } else if (command == 0x67) {
-        if (data_021a8304.field_c != 0) {
-            *data_021a8304.field_c = value;
+    } else if (command == PM_GET_LED_PATTERN) {
+        if (gPmiWork.ledPattern != 0) {
+            *gPmiWork.ledPattern = result;
         }
-        value = 0;
+        result = 0;
     }
-    PMi_CallCallbackAndUnlock(value);
+    PMi_CallCallbackAndUnlock(result);
 }

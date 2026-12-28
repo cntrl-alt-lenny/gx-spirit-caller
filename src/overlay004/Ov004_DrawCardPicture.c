@@ -22,7 +22,7 @@ void Ov004_DrawCardPicture(int width) {
     if (!CardText_Draw()) {
         return;
     }
-    func_0208e890();
+    G3d_ResetDrawingState();
     G3i_OrthoW_(0, FX(192), 0, FX(256), -FX(1024), FX(1024), FX(1024), 1, 0);
     ge[GE_PUSH_MATRIX] = 0;
     ge[GE_TRANSLATE] = FX(51);

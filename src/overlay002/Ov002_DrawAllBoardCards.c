@@ -1,40 +1,35 @@
-#include "game/ov002_markers.h"
+#include "game/ov002_board.h"
+#include "game/ov002_turn.h"
 
-typedef unsigned int u32;
-typedef unsigned char u8;
-
-typedef struct { u32 pad0; u32 side; } SideData;
 typedef struct { u8 pad[0x38]; u32 flags; } FlagData;
 
-typedef struct { Ov002PileView slots[4]; } PileRow;
-
-extern SideData data_ov002_022cd73c;
 extern FlagData gSharedState;
 
-extern void Ov002_DrawHand(void *hand);
-extern void Ov002_DrawPile(void *pile);
-extern void Ov002_DrawBoardCard(void *card);
+extern void Ov002_DrawHand(Ov002HandView *hand);
+extern void Ov002_DrawPile(Ov002PileView *pile);
+extern void Ov002_DrawBoardCard(Ov002BoardCard *card);
 
-void Ov002_DrawAllBoardCards(u8 *self) {
+/* Draws the hands, the piles (local player's first) and the cards on the field. */
+void Ov002_DrawAllBoardCards(Ov002BoardEntries *entries) {
     int i, j;
-    PileRow *piles;
+    Ov002PileView *piles;
     int k;
     Ov002HandView *hand;
     Ov002BoardCard *extra;
     Ov002BoardCard *field;
 
-    hand = (Ov002HandView *)(self + 0x3e0);
+    hand = entries->hands;
     for (i = 0; i < 2; i++) {
         Ov002_DrawHand(hand);
         hand++;
     }
     for (k = 0; k < 2; k++) {
-        piles = (PileRow *)(self + 0x280) + (data_ov002_022cd73c.side ^ k);
+        piles = entries->piles[DUEL_INFO.localPlayer ^ k];
         for (j = 0; j < 4; j++) {
-            Ov002_DrawPile(&piles->slots[j]);
+            Ov002_DrawPile(&piles[j]);
         }
     }
-    extra = (Ov002BoardCard *)(self + 0x1b8);
+    extra = entries->extra[0];
     for (i = 0; i < 2; i++) {
         if (gSharedState.flags & 8) {
             for (j = 0; j < 5; j++) {
@@ -42,13 +37,12 @@ void Ov002_DrawAllBoardCards(u8 *self) {
             }
         }
         j = 0;
-        field = (Ov002BoardCard *)self;
+        field = entries->field[0];
         for (; j <= 10; j++) {
             Ov002_DrawBoardCard(field);
             field++;
         }
         extra += 5;
-        extra = (Ov002BoardCard *)((u8 *)extra + 0);
-        self += 0xdc;
+        entries = (Ov002BoardEntries *)((u8 *)entries + sizeof(entries->field[0]));
     }
 }

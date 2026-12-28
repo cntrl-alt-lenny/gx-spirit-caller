@@ -3,7 +3,7 @@
 extern unsigned int Card_GetAttribute(int id);
 extern int Card_GetAttackOrUnknown(int id);
 extern int Card_IsMonster(int id);
-extern int func_ov002_021ca440(int, int);
+extern int Ov002_CanSpecialSummonCard(int player, int cardId);
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 
 void Ov002_ListCardsForAttributeSummonUpTo1500Atk(int player, int effectId, int unusedFilter) {
@@ -19,7 +19,7 @@ void Ov002_ListCardsForAttributeSummonUpTo1500Atk(int player, int effectId, int 
             id = p->id;
             if (Card_IsMonster(id) != 0 && Card_GetAttackOrUnknown(id) <= 0x5dc &&
                     Card_GetAttribute(id) == Card_GetAttribute(effectId) &&
-                    func_ov002_021ca440(player, id) != 0 && Ov002_SlotHasEffectValue(player,
+                    Ov002_CanSpecialSummonCard(player, id) != 0 && Ov002_SlotHasEffectValue(player,
                             PLAYER_EFFECTS,
                     PARASITE_PARACIDE, COPY_AT(p)) == 0) {
                 Ov002_AddToCardList(player, DECK, i);

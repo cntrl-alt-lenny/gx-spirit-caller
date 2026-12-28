@@ -7,7 +7,7 @@
 #define SLOT_COPY(p, s) COPY(INDEXED_SLOT(p, s).card)
 
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_IsSlotFaceUpWithoutFlags1Or2(int player, int idx);
+extern int Ov002_IsSlotFaceUpWithoutFlags1Or2(int player, int slot);
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_SlotHasEffectKind(int player, int slot, int effectId, int kind);
 extern int Ov002_GetSlotEffectValue(int player, int slot, int effectId);
@@ -152,8 +152,8 @@ int Ov002_StartDamageStep(int player) {
         {
             int offset = PLAYER_OFFSET(player);
             int index = SLOT_OFFSET(BATTLE.slot);
-            u32 flags = *(u32 *)(data_ov002_022cf0cc + offset + index);
-            u32 faceUp = *(u16 *)(data_ov002_022cf0c4 + offset + index);
+            u32 flags = *(u32 *)(gOv002_Duel_SlotFlags + offset + index);
+            u32 faceUp = *(u16 *)(gOv002_Duel_SlotActive + offset + index);
 
             if (EFFECT_ACTIVE(faceUp, flags)) {
                 int id = Ov002_GetSlotCardId(player, BATTLE.slot);
@@ -172,8 +172,8 @@ int Ov002_StartDamageStep(int player) {
         if (BATTLE.direct == 0) {
             int offset = PLAYER_OFFSET(other);
             int index = SLOT_OFFSET(BATTLE.otherSlot);
-            u32 flags = *(u32 *)(data_ov002_022cf0cc + offset + index);
-            u32 faceUp = *(u16 *)(data_ov002_022cf0c4 + offset + index);
+            u32 flags = *(u32 *)(gOv002_Duel_SlotFlags + offset + index);
+            u32 faceUp = *(u16 *)(gOv002_Duel_SlotActive + offset + index);
 
             if (EFFECT_ACTIVE(faceUp, flags)) {
                 int id = Ov002_GetSlotCardId(other, BATTLE.otherSlot);

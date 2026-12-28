@@ -1,24 +1,24 @@
-#include "game/ov002_areas.h"
+#include "../game/ov002_effect_choices.h"
+#include "../game/ov002_battle.h"
 
 extern int Card_IsUnion(int id);
-extern int func_ov002_021c37e4(int side, int copy);
-extern int func_ov002_021ca360(int arg0, int arg1);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
-extern char data_ov002_022cf08c[];
-struct Slot {
-    unsigned int id:13;
-    unsigned int flag:1;
-    unsigned int pad:8;
-    unsigned int index:8;
-    unsigned int tail:2;
-};
-void Ov002_ListCardsForFrontlineBase(int player, int unused, int idx)
-{
-    int offset = (player & 1) * 0x868;
-    struct Slot *row = (struct Slot *)(offset + (unsigned int)data_ov002_022cf08c + 0x120);
-    int id = row[idx].id;
-    if (Card_IsUnion(id) == 0) return;
-    if (func_ov002_021c37e4(player, row[idx].index * 2 + row[idx].flag) > 4) return;
-    if (func_ov002_021ca360(player, id) == 0) return;
-    Ov002_AddToCardList(player, HAND, idx);
+extern int Ov002_GetHandCardLevel(int side, int copy);
+extern int Ov002_CanSpecialSummonCard(int player, int cardId);
+
+/* List the hand card if it is a Union monster up to Level 4 that can be summoned. */
+void Ov002_ListCardsForFrontlineBase(int player, int unusedCard, int handIndex) {
+    int row = PLAYER_OFFSET(player);
+    Ov002CardWord *hand = ((Ov002Player *)(row + (u32)&DUEL))->hand;
+    int id = hand[handIndex].id;
+
+    if (Card_IsUnion(id) == 0) {
+        return;
+    }
+    if (Ov002_GetHandCardLevel(player, COPY(hand[handIndex])) > 4) {
+        return;
+    }
+    if (Ov002_CanSpecialSummonCard(player, id) == 0) {
+        return;
+    }
+    Ov002_AddToCardList(player, HAND, handIndex);
 }

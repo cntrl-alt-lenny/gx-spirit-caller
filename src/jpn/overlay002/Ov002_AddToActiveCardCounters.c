@@ -1,25 +1,22 @@
-#include "ov002_core.h"
+#include "../game/ov002_effects.h"
 
 extern int Card_IsMonster(int id);
-extern int Ov002_IsCardActiveAt(int player, int slot, int id);
+extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 
-void Ov002_AddToActiveCardCounters(int player, int arg1, int arg2) {
-    int i, iend;
-    if (Card_IsMonster(arg1) != 0) {
-        i = 0;
-        iend = 4;
+/* Add to the counter of every active copy of a card on one side. The field slot is not searched. */
+void Ov002_AddToActiveCardCounters(int player, int cardId, int amount) {
+    int slot, lastSlot;
+
+    if (Card_IsMonster(cardId) != 0) {
+        slot = 0;
+        lastSlot = LAST_MONSTER_SLOT;
     } else {
-        i = 5;
-        iend = 9;
+        slot = FIRST_BACK_ROW;
+        lastSlot = FIELD_SLOT - 1;
     }
-    if (i <= iend) {
-        char *row = (char *)data_ov002_022cf08c + (player & 1) * 0x868 + i * 20;
-        do {
-            if (Ov002_IsCardActiveAt(player, i, arg1) != 0) {
-                *(int *)(row + 0x3c) += arg2;
-            }
-            i++;
-            row += 20;
-        } while (i <= iend);
+    for (; slot <= lastSlot; slot++) {
+        if (Ov002_IsCardActiveAt(player, slot, cardId) != 0) {
+            SLOT(player, slot).counter += amount;
+        }
     }
 }

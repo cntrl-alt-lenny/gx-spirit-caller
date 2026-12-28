@@ -1,6 +1,7 @@
 #include "../game/ov002_battle.h"
 
-extern int Ov002_CanAttackMonster(int player, int slot, int other, int target, int mode);
+extern int Ov002_CanAttackMonster(int player, int slot, int targetPlayer, int targetSlot,
+        int checkRestrictions);
 
 /* The selection handler expects a mask of actions allowed at this location. */
 int Ov002_FilterAttackTarget(int player, int area, int index) {

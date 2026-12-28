@@ -1,6 +1,6 @@
 #include "game/ov002_turn.h"
 
-extern int Ov002_TryTriggerEffect(unsigned int trigger, unsigned int copy, int value);
+extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 
 int Ov002_TriggerGraveEffectByCopy(int player, u32 cardId, u32 copy) {
     u32 packed =

@@ -1,4 +1,4 @@
-extern int FS_LoadOverlayInfo(void *info, int processor, int id);
+extern int FS_LoadOverlayInfo(void *info, int processor, unsigned int id);
 extern int FS_StopOverlay(void *info);
 
 int FS_UnloadOverlay(int target, int id) {

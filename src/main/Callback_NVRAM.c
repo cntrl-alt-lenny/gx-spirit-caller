@@ -1,11 +1,12 @@
-extern unsigned short data_0219da70; /* u16 */
-extern int data_0219da74;
+extern volatile unsigned short gDwcBackupFifoResult; /* the last answer's code; 0 is success */
+extern int gDwcBackupNvramDone;            /* 1 once an answer has arrived */
 
-unsigned short Callback_NVRAM(int a0, int a1, int a2) {
-    data_0219da70 = (unsigned short)(a1 & 0xff);
-    data_0219da74 = 1;
-    if (a2 != 0) {
-        data_0219da70 = 0xff;
+/* Receives the other CPU's answers about the backup memory; 0xff stands for a FIFO error. */
+void Callback_NVRAM(int tag, unsigned int data, int error) {
+    gDwcBackupFifoResult = (unsigned short)(data & 0xff);
+    gDwcBackupNvramDone = 1;
+    if (error != 0) {
+        gDwcBackupFifoResult = 0xff;
     }
-    return data_0219da70;
+    gDwcBackupFifoResult;   /* the original reads the code back and drops it */
 }

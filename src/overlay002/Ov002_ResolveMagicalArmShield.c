@@ -1,45 +1,54 @@
-#include "game/ov002_command_ids.h"
+#include "game/ov002_effect_steps.h"
+#include "game/ov002_battle.h"
 
-typedef unsigned short u16;
-typedef unsigned char u8;
-struct node;
-struct Node;
-struct Obj { u16 id; u16 side:1; u16 rest:15; u16 a:2; u16 skip:1; u16 b:13; };
-extern char data_ov002_022ce288[];
-extern char data_ov002_022d016c[];
-extern char data_ov002_022d0e6c[];
-extern int gOv002_Battle[];
-extern u16 Ov002_GetTargetSlot(struct node *arg0, int arg1);
-extern int Ov002_CanActivateOnOpposingAttack(void *effect, int arg1);
-extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
-extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
-extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
-        unsigned short value);
+extern int Ov002_CanActivateOnOpposingAttack(Ov002Effect *effect, Ov002Effect *unusedContext);
+extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 extern void Ov002_RequestChangeControl(int player, int slot);
-extern int func_ov002_021be384(int a0, int a1, int a2);
+extern int Ov002_CanAttack(int player, int slot, int mode); /* whether a monster can still attack */
 extern void Ov002_QueueCommand(u16 command, u16 a1, u16 a2, u16 a3);
-extern void Ov002_RequestDamageStep(unsigned int markAttackUsed);
-int Ov002_ResolveMagicalArmShield(struct Obj *p, int arg1) {
-    int x, y;
-    int pair = Ov002_GetTargetSlot((struct node *)p, 0);
-    x = (u8)pair;
-    y = (u8)((u16)pair >> 8);
-    if (p->skip) return 0;
-    switch (*(int *)(data_ov002_022ce288 + 0x5a8)) {
-    case 0x80:
-        if (Ov002_CanActivateOnOpposingAttack(p, arg1) == 0) return 0;
-        if (*(unsigned int *)(data_ov002_022d016c + 0xd0) & 1) return 0;
-        if (!((*(unsigned int *)(data_ov002_022d016c + 0xd0) >> 1) & 1)) return 0;
-        if (Ov002_IsTargetStillThere((struct Node *)p, 0, 0) == 0) return 0;
-        if (Ov002_EffectStillFitsSlot((int)p, x, y) == 0) return 0;
-        Ov002_QueueAddSlotEffect(x, y, p->id, 1, p->side);
-        Ov002_RequestChangeControl(x, y);
+extern void Ov002_RequestDamageStep(u32 markAttackUsed);
+
+/* Takes control of the targeted monster and makes the attacker attack it. */
+int Ov002_ResolveMagicalArmShield(Ov002Effect *effect, Ov002Effect *previous) {
+    int player, slot;
+    int target = Ov002_GetTargetSlot(effect, 0);
+
+    player = (u8)target;
+    slot = (u8)((u16)target >> 8);
+    if (effect->effectNegated) {
+        return 0;
+    }
+    switch (EFFECTS.resolveResult) {
+    case RESOLVE_BEGIN:
+        if (Ov002_CanActivateOnOpposingAttack(effect, previous) == 0) {
+            return 0;
+        }
+        if (DUEL.flags & 1) {
+            return 0;
+        }
+        if (!((DUEL.flags >> 1) & 1)) {
+            return 0;
+        }
+        if (Ov002_IsTargetStillThere(effect, 0, 0) == 0) {
+            return 0;
+        }
+        if (Ov002_EffectStillFitsSlot(effect, player, slot) == 0) {
+            return 0;
+        }
+        Ov002_QueueAddSlotEffect(player, slot, effect->id, 1, effect->player);
+        Ov002_RequestChangeControl(player, slot);
         return 0x7f;
     case 0x7f:
-        if (*(u16 *)(data_ov002_022d0e6c + 0xb0) == 0xffff) return 0;
-        if (func_ov002_021be384(gOv002_Battle[0], gOv002_Battle[7], 0) == 0) return 0;
-        Ov002_QueueCommand((u16)((1 - p->side ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_ATTACK_MONSTER),
-                (u16)gOv002_Battle[7], *(u16 *)(data_ov002_022d0e6c + 0xb0), p->side);
+        /* the reply is the slot the monster went to */
+        if (DUEL.replyValues[0] == 0xffff) {
+            return 0;
+        }
+        if (Ov002_CanAttack(BATTLE.player, BATTLE.slot, 0) == 0) {
+            return 0;
+        }
+        Ov002_QueueCommand((u16)((1 - effect->player ? DUEL_CMD_PLAYER_BIT : 0) |
+                        DUEL_CMD_ATTACK_MONSTER),
+                (u16)BATTLE.slot, DUEL.replyValues[0], effect->player);
         return 0x7e;
     case 0x7e:
         Ov002_RequestDamageStep(1);
@@ -47,5 +56,3 @@ int Ov002_ResolveMagicalArmShield(struct Obj *p, int arg1) {
     }
     return 0;
 }
-
-

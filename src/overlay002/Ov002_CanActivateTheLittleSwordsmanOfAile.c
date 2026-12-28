@@ -8,7 +8,7 @@ struct F021ff6d0_Self {
     struct F021ff6d0_F2 f2;
 };
 
-extern int Ov002_CountTributableMonstersExcept(unsigned int self, int excludeKey);
+extern int Ov002_CountTributableMonstersExcept(int self, int excludeKey);
 
 int Ov002_CanActivateTheLittleSwordsmanOfAile(struct F021ff6d0_Self *self) {
     unsigned int b0 = self->f2.b0;

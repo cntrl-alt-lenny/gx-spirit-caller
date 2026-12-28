@@ -1,47 +1,45 @@
-#include "ov002_core.h"
+#include "game/ov002_effect_steps.h"
 
-struct Node {
-    u16 f0;      /* +0x0 */
-    u16 b0 : 1;  /* +0x2 */
-    char _pad[8];
-    u16 fc;      /* +0xc */
-};
-
-extern int Ov002_IsTargetStillThere(void *self, int idx, int out);
-extern int Ov002_EffectStillFitsSlot(void *effect, int player, int slot);
-extern int Ov002_TryChangePosition(struct Ov002Self *self, int player, int idx, int arg3, int arg4);
-extern int func_ov002_021d5a08(struct Ov002Self *arg0, int arg1,
-                               int arg2, u16 arg3, u16 arg4, u16 arg5);
-extern int Ov002_IsUnaffectedBySpell(int a, int b, int c);
-extern int Ov002_CanChangeControl(int self, int idx, u16 id);
+extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
+extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot, int toggleFace,
+        int limit);
+extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource, u16 kind,
+        u16 value);
+extern int Ov002_IsUnaffectedBySpell(int player, int slot, int opposing);
+extern int Ov002_CanChangeControl(int player, int slot, int cardId);
 extern void Ov002_RequestChangeControl(int player, int slot);
 
-int Ov002_ResolveEnemyController(struct Node *self) {
-    int v, bit, field;
+/* targets[2] is the chosen effect: 1 changes the target's position, 2 takes control of it. */
+int Ov002_ResolveEnemyController(Ov002Effect *effect) {
+    int target, player, slot;
 
-    if (Ov002_IsTargetStillThere(self, 0, 0) == 0)
+    if (Ov002_IsTargetStillThere(effect, 0, 0) == 0) {
         goto end;
+    }
 
-    v = Ov002_GetTargetSlot((struct node *)self, 0);
-    bit = (u8)v;
-    field = (u8)((u16)v >> 8);
+    target = Ov002_GetTargetSlot(effect, 0);
+    player = (u8)target;
+    slot = (u8)((u16)target >> 8);
 
-    if (Ov002_EffectStillFitsSlot(self, bit, field) == 0)
+    if (Ov002_EffectStillFitsSlot(effect, player, slot) == 0) {
         goto end;
+    }
 
-    switch (self->fc) {
+    switch (effect->targets[2]) {
     case 1:
-        Ov002_TryChangePosition((struct Ov002Self *)self, bit, field, 0, 1);
+        Ov002_TryChangePosition(effect, player, slot, 0, 1);
         return 0;
     case 2:
-        func_ov002_021d5a08((struct Ov002Self *)self, bit, field, self->f0, 1, self->b0);
-        if (bit == self->b0)
-            goto case2_end;
-        if (Ov002_IsUnaffectedBySpell(bit, field, bit != self->b0) == 0) {
-            if (Ov002_CanChangeControl(bit, field, self->f0) != 0)
-                Ov002_RequestChangeControl(bit, field);
+        Ov002_TryAddSlotEffect(effect, player, slot, effect->id, 1, effect->player);
+        if (player == effect->player) {
+            goto controlled;
         }
-    case2_end:
+        if (Ov002_IsUnaffectedBySpell(player, slot, player != effect->player) == 0) {
+            if (Ov002_CanChangeControl(player, slot, effect->id) != 0) {
+                Ov002_RequestChangeControl(player, slot);
+            }
+        }
+controlled:
         return 0;
     default:
         goto end;

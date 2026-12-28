@@ -1,54 +1,41 @@
-#include "ov002_core.h"
+#include "../game/ov002_effect_steps.h"
+
+/* The details of event 27, as Ov002_QueueSlotDeparture packs them. */
+typedef struct {
+    u32 copy : 9;
+    u32 controller : 1;
+    u32 slot : 4;
+    u32 : 1;
+    u32 destroyed : 1;
+    u32 : 3;
+    u32 destination : 4;
+    u32 skipCheck : 1;
+    u32 : 8;
+} DepartureDetails;
 
 extern int Card_IsToken(int id);
 extern int Card_IsMonster(int id);
-extern char data_ov002_022d0170[];
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
 
-int Ov002_CanActivateRopeOfSpirit(void *selfPtr, int arg1) {
-    struct Ov002Self *self = selfPtr;
-    unsigned int raw2;
-    unsigned int player;
-    unsigned int f14;
-    int id;
+/* A monster on the player's field, not a token, was destroyed and sent to the grave. */
+int Ov002_CanActivateRopeOfSpirit(Ov002Effect *effect, Ov002Effect *context) {
+    DepartureDetails *details = (DepartureDetails *)&effect->value;
 
-    if (Ov002_CanActivateSpecialSummonWithFreeZone(self, arg1) == 0) {
+    if (Ov002_CanActivateSpecialSummonWithFreeZone(effect, context) == 0) {
         return 0;
     }
-
-    player = self->b0;
-    raw2 = *(unsigned short *)((char *)selfPtr + 0x2);
-
-    if (*(int *)((char *)data_ov002_022cf09c + (player & 1) * 0x868) == 0) {
+    if (DUEL.players[effect->player & 1].deckCount == 0) {
         return 0;
     }
+    if (effect->event == 27 && effect->player == details->controller &&
+            details->slot <= LAST_MONSTER_SLOT && details->skipCheck == 0 &&
+            details->destroyed != 0 && details->destination == GRAVE) {
+        int id = DUEL.records[details->copy].id;
 
-    if ((raw2 << 20) >> 26 != 0x1b) {
-        goto fail;
+        if (Card_IsToken(id) != 0) {
+            return 0;
+        }
+        return Card_IsMonster(id) != 0;
     }
-    f14 = *(unsigned int *)((char *)selfPtr + 0x14);
-    if (player != (f14 << 22) >> 31) {
-        goto fail;
-    }
-    if ((f14 << 18) >> 28 > 4) {
-        goto fail;
-    }
-    if ((f14 << 8) >> 31 != 0) {
-        goto fail;
-    }
-    if ((f14 << 16) >> 31 == 0) {
-        goto fail;
-    }
-    if ((f14 << 9) >> 28 != 14) {
-        goto fail;
-    }
-
-    id = (unsigned int)(*(unsigned short *)(data_ov002_022d0170 + ((f14 & 0x1ff) << 2)) << 19) >> 19;
-
-    if (Card_IsToken(id) != 0) {
-        return 0;
-    }
-    return Card_IsMonster(id) != 0;
-
-fail:
     return 0;
 }

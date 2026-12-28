@@ -1,7 +1,6 @@
 #include "game/ov002_effect_steps.h"
 
 extern void Ov002_QueueSetSlotCounter(int player, int slot, int value);
-extern void Ov002_AppendEffectChoice(void *self, unsigned short val);
 extern void Ov002_RequestShowSelection(int player, int effectId, int selection);
 
 int Ov002_ChooseDeclaredCardName(Ov002Effect *effect) {

@@ -1,33 +1,28 @@
-/* Ov002_StartSkullDescoveryKnight: Ov002_FindCard(field9) result decomposed into
- * byte1 (gate <=4) and hi u16; if hi!=0, dispatch func_ov002_021df2c4 with
- * a flag from comparing cd3f4.f_4/f_20 against self->b0/field5; else
- * forward to func_ov002_021deb28(bit0, field5). Always returns 1. */
-#include "ov002_core.h"
+#include "game/ov002_effect_steps.h"
+#include "game/ov002_battle.h"
 
-extern int Ov002_FindCard(int copy);
-extern int func_ov002_021df2c4(int idx);
-extern void func_ov002_021deb28(int bit0, int field5);
+extern u32 Ov002_FindCard(u32 copy);
+extern int Ov002_QueueTributeCardInBattleBuffer(int combatant);
+extern void Ov002_TributeOwnSlot(int player, int slot);
 
-int Ov002_StartSkullDescoveryKnight(struct Ov002Self *self) {
-    int field9 = (unsigned)(*(unsigned short *)((char *)self + 4) << 17) >> 23;
-    int result = Ov002_FindCard(field9);
-    unsigned short lo = (unsigned short)result;
-    int byte1 = (lo >> 8) & 0xff;
+/* The cost: tributes this card. A location from Ov002_FindCard that names a monster slot has an
+ * index only if the card was found in the saved slots of the battle. */
+int Ov002_StartSkullDescoveryKnight(Ov002Effect *effect) {
+    u32 location = Ov002_FindCard(effect->copy);
+    int slot = (u8)((u16)location >> 8);
 
-    if ((unsigned)byte1 <= 4) {
-        unsigned short hi = (unsigned short)((unsigned)result >> 16);
-        if (hi != 0) {
-            int flag = 0;
-            if (self->b0 == *(int *)(gOv002_Battle + 4)) {
-                int field5 = (unsigned)(*(unsigned short *)((char *)self + 2) << 26) >> 27;
-                if (field5 == *(int *)(gOv002_Battle + 0x20))
-                    flag = 1;
+    if ((u32)slot <= LAST_MONSTER_SLOT) {
+        u16 index = (u16)(location >> 16);
+
+        if (index != 0) {
+            int isTarget = 0;
+
+            if (effect->player == BATTLE.other && effect->slot == BATTLE.otherSlot) {
+                isTarget = 1;
             }
-            func_ov002_021df2c4(flag);
+            Ov002_QueueTributeCardInBattleBuffer(isTarget);
         } else {
-            int bit0 = self->b0;
-            int field5 = (unsigned)(*(unsigned short *)((char *)self + 2) << 26) >> 27;
-            func_ov002_021deb28(bit0, field5);
+            Ov002_TributeOwnSlot(effect->player, effect->slot);
         }
     }
     return 1;

@@ -2,10 +2,10 @@
 
 extern int Card_IsMonster(int id);
 extern int Card_IsSpecialSummonOnly(int card);
-extern int Ov002_CountFreeMonsterZones(int);
+extern int Ov002_CountFreeMonsterZones(int arg0);
 extern int Ov002_AiAcceptAnyCostDownDiscard(void);
 extern int Ov002_AiPickDiscard(int player, int (*filter)(void), int flag, int excludeFallback);
-extern int func_ov002_021c38c4(int side, int copy);
+extern int Ov002_GetHandCardLevel(int side, int copy);
 extern int Ov002_AiFindPreferredTribute(int player, int forSummon);
 
 int Ov002_AiUsesCostDown(Ov002Effect *effect) {
@@ -24,7 +24,7 @@ int Ov002_AiUsesCostDown(Ov002Effect *effect) {
                 if (i != excluded && Card_IsMonster(id) != 0 && Card_IsSpecialSummonOnly(id) == 0 &&
                         Ov002_CountFreeMonsterZones(effect->player) != 0) {
                     Ov002CardWord *entry = &DUEL.players[effect->player & 1].hand[i];
-                    int n = func_ov002_021c38c4(effect->player, entry->index * 2 + entry->player);
+                    int n = Ov002_GetHandCardLevel(effect->player, entry->index * 2 + entry->player);
                     if (n >= 7) {
                         if (Ov002_AiFindPreferredTribute(effect->player, 1) >= 0) {
                             return 1;

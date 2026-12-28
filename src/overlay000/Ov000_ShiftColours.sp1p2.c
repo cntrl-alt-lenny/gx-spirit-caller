@@ -4,7 +4,7 @@
 #include "game/ov000_story.h"
 
 void Ov000_ShiftColours(int front, int component, int from, int to, int phase) {
-    Background *background = &data_ov000_021c7594;
+    Background *background = &gOv000_Story_Background;
     u16 *src, *dest;
     int r, g, b, h, s, v;
     int i, offset, middle, half, angle, sine;

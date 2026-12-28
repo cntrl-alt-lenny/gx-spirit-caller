@@ -1,14 +1,14 @@
 #include "game/ov002_ai.h"
 
 extern int Ov002_CountMonsters(int player);
-extern int func_ov002_02294938(Ov002Effect *effect, int);
+extern int func_ov002_02294938(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 
+/* Used below 6000 Life Points while the opponent has no monster, if func_ov002_02294938 also
+ * agrees. */
 int Ov002_AiUsesReturnFromTheDifferentDimension(Ov002Effect *effect, Ov002Effect *previous) {
     int player = effect->player;
-    int side = player & 1;
-    int lifePoints = *(int *)((char *)&DUEL + side * (int)sizeof(Ov002Player));
 
-    if (lifePoints >= 6000) {
+    if (DUEL.players[player & 1].lifePoints >= 6000) {
         return 0;
     }
     if (Ov002_CountMonsters(1 - player) != 0) {

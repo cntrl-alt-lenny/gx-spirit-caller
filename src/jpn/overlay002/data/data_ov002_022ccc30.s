@@ -6,7 +6,7 @@
 
         .section .data
 
-        .extern data_ov002_022ccae8
+        .extern gOv002_AttackSoundTicksAtStart
         .extern data_ov002_022ccaec
         .extern data_ov002_022ccb0c
         .extern data_ov002_022ccb14
@@ -16,8 +16,8 @@
         .extern data_ov002_022ccaf2
         .extern data_ov002_022ccafe
 
-        .global data_ov002_022ccc30
-data_ov002_022ccc30:
+        .global gOv002_DuelPlaceEffectSets
+gOv002_DuelPlaceEffectSets:
         .byte 0x12, 0x00, 0x01, 0x00, 0x13, 0x00, 0x02, 0x00
         .byte 0x14, 0x00, 0x03, 0x00, 0x0c, 0x00, 0x04, 0x00
         .byte 0x0d, 0x00, 0x05, 0x00, 0x0e, 0x00, 0x06, 0x00
@@ -52,18 +52,18 @@ data_ov002_022ccc30:
         .byte 0x02, 0x00, 0x3f, 0x00, 0x0b, 0x00, 0x40, 0x00
         .byte 0x03, 0x00, 0x00, 0x00
 
-        .global data_ov002_022ccd34
-data_ov002_022ccd34:
+        .global gOv002_AttackAnimations
+gOv002_AttackAnimations:
         .byte 0x00, 0x00, 0x1e, 0x00, 0x61, 0x00, 0x61, 0x00
         .byte 0x61, 0x00, 0x00, 0x00
-        .word data_ov002_022ccae8
-        .word data_ov002_022ccae8
-        .word data_ov002_022ccae8
+        .word gOv002_AttackSoundTicksAtStart
+        .word gOv002_AttackSoundTicksAtStart
+        .word gOv002_AttackSoundTicksAtStart
         .byte 0x01, 0x00, 0x1f, 0x00, 0x64, 0x00, 0x63, 0x00
         .byte 0x62, 0x00, 0x00, 0x00
-        .word data_ov002_022ccae8
-        .word data_ov002_022ccae8
-        .word data_ov002_022ccae8
+        .word gOv002_AttackSoundTicksAtStart
+        .word gOv002_AttackSoundTicksAtStart
+        .word gOv002_AttackSoundTicksAtStart
         .byte 0x02, 0x00, 0x20, 0x00, 0x67, 0x00, 0x66, 0x00
         .byte 0x65, 0x00, 0x00, 0x00
         .word data_ov002_022ccaec
@@ -71,29 +71,29 @@ data_ov002_022ccd34:
         .word data_ov002_022ccb14
         .byte 0x03, 0x00, 0x21, 0x00, 0x68, 0x00, 0x68, 0x00
         .byte 0x68, 0x00, 0x00, 0x00
-        .word data_ov002_022ccae8
-        .word data_ov002_022ccae8
-        .word data_ov002_022ccae8
+        .word gOv002_AttackSoundTicksAtStart
+        .word gOv002_AttackSoundTicksAtStart
+        .word gOv002_AttackSoundTicksAtStart
         .byte 0x04, 0x00, 0x22, 0x00, 0x69, 0x00, 0x69, 0x00
         .byte 0x69, 0x00, 0x00, 0x00
-        .word data_ov002_022ccae8
-        .word data_ov002_022ccae8
-        .word data_ov002_022ccae8
+        .word gOv002_AttackSoundTicksAtStart
+        .word gOv002_AttackSoundTicksAtStart
+        .word gOv002_AttackSoundTicksAtStart
         .byte 0x05, 0x00, 0x23, 0x00, 0x6a, 0x00, 0x6a, 0x00
         .byte 0x6a, 0x00, 0x00, 0x00
-        .word data_ov002_022ccae8
-        .word data_ov002_022ccae8
-        .word data_ov002_022ccae8
+        .word gOv002_AttackSoundTicksAtStart
+        .word gOv002_AttackSoundTicksAtStart
+        .word gOv002_AttackSoundTicksAtStart
         .byte 0x06, 0x00, 0x24, 0x00, 0x6b, 0x00, 0x6b, 0x00
         .byte 0x6b, 0x00, 0x00, 0x00
-        .word data_ov002_022ccae8
-        .word data_ov002_022ccae8
-        .word data_ov002_022ccae8
+        .word gOv002_AttackSoundTicksAtStart
+        .word gOv002_AttackSoundTicksAtStart
+        .word gOv002_AttackSoundTicksAtStart
         .byte 0x07, 0x00, 0x25, 0x00, 0x6c, 0x00, 0x6c, 0x00
         .byte 0x6c, 0x00, 0x00, 0x00
-        .word data_ov002_022ccae8
-        .word data_ov002_022ccae8
-        .word data_ov002_022ccae8
+        .word gOv002_AttackSoundTicksAtStart
+        .word gOv002_AttackSoundTicksAtStart
+        .word gOv002_AttackSoundTicksAtStart
         .byte 0x08, 0x00, 0x26, 0x00, 0x6f, 0x00, 0x6e, 0x00
         .byte 0x6d, 0x00, 0x00, 0x00
         .word data_ov002_022ccaf8
@@ -101,46 +101,46 @@ data_ov002_022ccd34:
         .word data_ov002_022ccb1e
         .byte 0x09, 0x00, 0x27, 0x00, 0x72, 0x00, 0x71, 0x00
         .byte 0x70, 0x00, 0x00, 0x00
-        .word data_ov002_022ccae8
-        .word data_ov002_022ccae8
-        .word data_ov002_022ccae8
+        .word gOv002_AttackSoundTicksAtStart
+        .word gOv002_AttackSoundTicksAtStart
+        .word gOv002_AttackSoundTicksAtStart
         .byte 0x0a, 0x00, 0x28, 0x00, 0x75, 0x00, 0x74, 0x00
         .byte 0x73, 0x00, 0x00, 0x00
-        .word data_ov002_022ccae8
-        .word data_ov002_022ccae8
-        .word data_ov002_022ccae8
+        .word gOv002_AttackSoundTicksAtStart
+        .word gOv002_AttackSoundTicksAtStart
+        .word gOv002_AttackSoundTicksAtStart
         .byte 0x0b, 0x00, 0x29, 0x00, 0x78, 0x00, 0x77, 0x00
         .byte 0x76, 0x00, 0x00, 0x00
-        .word data_ov002_022ccae8
-        .word data_ov002_022ccae8
-        .word data_ov002_022ccae8
+        .word gOv002_AttackSoundTicksAtStart
+        .word gOv002_AttackSoundTicksAtStart
+        .word gOv002_AttackSoundTicksAtStart
         .byte 0x0c, 0x00, 0x2a, 0x00, 0x7b, 0x00, 0x7a, 0x00
         .byte 0x79, 0x00, 0x00, 0x00
-        .word data_ov002_022ccae8
-        .word data_ov002_022ccae8
-        .word data_ov002_022ccae8
+        .word gOv002_AttackSoundTicksAtStart
+        .word gOv002_AttackSoundTicksAtStart
+        .word gOv002_AttackSoundTicksAtStart
         .byte 0x0d, 0x00, 0x2b, 0x00, 0x7e, 0x00, 0x7d, 0x00
         .byte 0x7c, 0x00, 0x00, 0x00
-        .word data_ov002_022ccae8
-        .word data_ov002_022ccae8
-        .word data_ov002_022ccae8
+        .word gOv002_AttackSoundTicksAtStart
+        .word gOv002_AttackSoundTicksAtStart
+        .word gOv002_AttackSoundTicksAtStart
         .byte 0x0e, 0x00, 0x2c, 0x00, 0x7f, 0x00, 0x7f, 0x00
         .byte 0x7f, 0x00, 0x00, 0x00
-        .word data_ov002_022ccae8
-        .word data_ov002_022ccae8
-        .word data_ov002_022ccae8
+        .word gOv002_AttackSoundTicksAtStart
+        .word gOv002_AttackSoundTicksAtStart
+        .word gOv002_AttackSoundTicksAtStart
         .byte 0x0f, 0x00, 0x2d, 0x00, 0x80, 0x00, 0x80, 0x00
         .byte 0x80, 0x00, 0x00, 0x00
-        .word data_ov002_022ccae8
-        .word data_ov002_022ccae8
-        .word data_ov002_022ccae8
+        .word gOv002_AttackSoundTicksAtStart
+        .word gOv002_AttackSoundTicksAtStart
+        .word gOv002_AttackSoundTicksAtStart
         .byte 0x10, 0x00, 0x2e, 0x00, 0x81, 0x00, 0x81, 0x00
         .byte 0x81, 0x00, 0x00, 0x00
-        .word data_ov002_022ccae8
-        .word data_ov002_022ccae8
-        .word data_ov002_022ccae8
+        .word gOv002_AttackSoundTicksAtStart
+        .word gOv002_AttackSoundTicksAtStart
+        .word gOv002_AttackSoundTicksAtStart
         .byte 0x11, 0x00, 0x2f, 0x00, 0x82, 0x00, 0x82, 0x00
         .byte 0x82, 0x00, 0x00, 0x00
-        .word data_ov002_022ccae8
+        .word gOv002_AttackSoundTicksAtStart
         .word data_ov002_022ccaf2
         .word data_ov002_022ccafe

@@ -9,10 +9,12 @@
  * gotcha 7: 2-arg pass-through forces pool addr to r2 (not r1).
  */
 #include "game/ov002_duel.h"
+#include "game/ov002_effect.h"
 
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(void *effect, int arg);
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect,
+        Ov002Effect *unusedContext);
 
-int Ov002_CanActivateCombinationAttack(void *self, int arg) {
-    if (data_ov002_022cf16c.phase != 3) return 0;
+int Ov002_CanActivateCombinationAttack(Ov002Effect *self, Ov002Effect *arg) {
+    if (gOv002_Duel.phase != 3) return 0;
     return Ov002_CanActivateSpecialSummonWithFreeZone(self, arg);
 }

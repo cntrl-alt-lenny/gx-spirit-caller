@@ -1,7 +1,7 @@
 extern int DC_InvalidateRange(int p, int k);
-extern char *data_021a8280;
+extern char *gSndSharedWork;
 
 int SNDi_GetFinishedCommandTag(void) {
-    DC_InvalidateRange((int)data_021a8280, 4);
-    return *(int *)data_021a8280;
+    DC_InvalidateRange((int)gSndSharedWork, 4);
+    return *(int *)gSndSharedWork;
 }

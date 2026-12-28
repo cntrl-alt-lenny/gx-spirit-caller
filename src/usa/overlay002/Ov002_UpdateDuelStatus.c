@@ -2,11 +2,11 @@
 
 extern void Ov002_SetDuelistExpression(Ov002StatusPanel *self, int side, int expression);
 extern void Ov002_LoadDuelistPortrait(Ov002StatusPanel *self, int side, int expression);
-extern void func_ov002_022b32f0(int display, int unused1);
+extern void Ov002_UpdateTurnPlayerStub(Ov002StatusPanel *display, int unused1);
 extern void Ov002_LoadStatusPhase(Ov002StatusPanel *self, int phase);
 extern unsigned int Touch_IsHeld(void);
 extern int func_ov002_021ca618(int idx);
-extern int data_ov002_022cd65c[];
+extern int gOv002_DuelInfo[];
 extern unsigned short gKeys[];
 
 void Ov002_UpdateDuelStatus(Ov002StatusPanel *self) {
@@ -30,7 +30,7 @@ void Ov002_UpdateDuelStatus(Ov002StatusPanel *self) {
             }
         }
     }
-    if (func_ov002_021ca618(data_ov002_022cd65c[1]) == 0) {
+    if (func_ov002_021ca618(gOv002_DuelInfo[1]) == 0) {
         self->promptHidden = 0;
     } else if (Touch_IsHeld() != 0 || gKeys[0x29] != 0) {
         self->promptHidden = 1;
@@ -102,7 +102,7 @@ void Ov002_UpdateDuelStatus(Ov002StatusPanel *self) {
     }
     if (self->playerScale != 0) {
         if (self->playerScale == 128) {
-            func_ov002_022b32f0((int)self, self->turnPlayer);
+            Ov002_UpdateTurnPlayerStub(self, self->turnPlayer);
         }
         self->playerScale -= 4;
     }

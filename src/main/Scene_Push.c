@@ -1,17 +1,14 @@
-#include "game/scene2d.h"
+#include "game/scene.h"
 
-/* Keep the stack base as an address for the original register order. */
-extern char data_02105904[];
-extern int Scene_GetMode(void);
-
+/* Saves the current scene mode, to return to it later, with result and choice as they are now. */
 void Scene_Push(void) {
-    u32 base = (u32)data_02105904;
-    u32 count = *(u32 *)(base + 0x80);
+    u32 base = (u32)&gSave_SceneStack;    /* held as a number: the original register order */
+    u32 depth = ((SceneStack *)base)->depth;
     SavedScene *scene;
 
-    *(u32 *)(base + 0x80) = count + 1;
-    scene = (SavedScene *)(count * sizeof(SavedScene) + base);
-    *(int *)(count * sizeof(SavedScene) + base) = Scene_GetMode();
+    ((SceneStack *)base)->depth = depth + 1;
+    scene = (SavedScene *)(depth * sizeof(SavedScene) + base);
+    ((SavedScene *)(depth * sizeof(SavedScene) + base))->mode = Scene_GetMode();
     scene->result = gSharedState.result;
     scene->choice = gSharedState.choice;
     scene->unk0c = gSharedState.unk044;

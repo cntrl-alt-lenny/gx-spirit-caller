@@ -1,24 +1,32 @@
 #include <nitro/cps_hash.h>
 
+/* The context, as far as this file reads it: CPSi_sha1_calc counts the bits from 0x14 on. */
+typedef struct {
+    unsigned char state[0x14];
+    unsigned int countHigh;
+    unsigned int countLow;      /* 0x18 */
+} Sha1Context;
+
 extern void ssl_sha1_char_from_long(void *dst, void *src, int n);
-extern unsigned char data_021020b4[64];
+extern unsigned char gSha1Padding[64];
 
-void CPSi_sha1_result(void *context, void *output) {
-    unsigned int field18;
-    int shifted;
-    int len;
+/* Pads to 56 bytes of a block, adds the 8 bytes of the bit count and writes the digest. */
+void CPSi_sha1_result(void *context, void *digest) {
+    unsigned int countLow;
+    int used;
+    int padding;
 
-    ssl_sha1_char_from_long(output, (char *)context + 0x14, 8);
+    ssl_sha1_char_from_long(digest, &((Sha1Context *)context)->countHigh, 8);
 
-    field18 = *(unsigned int *)((char *)context + 0x18);
-    shifted = (field18 >> 3) & 0x3f;
-    if (shifted < 0x38) {
-        len = 0x38 - shifted;
+    countLow = ((Sha1Context *)context)->countLow;
+    used = (countLow >> 3) & 0x3f;
+    if (used < 0x38) {
+        padding = 0x38 - used;
     } else {
-        len = 0x78 - shifted;
+        padding = 0x78 - used;
     }
-    CPSi_sha1_calc(context, data_021020b4, len);
+    CPSi_sha1_calc(context, gSha1Padding, padding);
 
-    CPSi_sha1_calc(context, output, 8);
-    ssl_sha1_char_from_long(output, context, 0x14);
+    CPSi_sha1_calc(context, digest, 8);
+    ssl_sha1_char_from_long(digest, context, 0x14);
 }

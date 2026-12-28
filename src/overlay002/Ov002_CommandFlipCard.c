@@ -1,7 +1,7 @@
 #include "game/ov002_command.h"
 #include "game/ov002_battle.h"
 
-extern unsigned char data_ov002_022cd73c[];
+extern unsigned char gOv002_DuelInfo[];
 
 extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
 extern int Ov002_IsScreenCommandBusy(int screen);
@@ -83,7 +83,7 @@ void Ov002_CommandFlipCard(void) {
                 entry->serial = ++DUEL.serial;
             } else {
                 Ov002_ClearFaceDownEffects(player, slot);
-                if (player == *(int *)(data_ov002_022cd73c + 4) && slot <= 4) {
+                if (player == *(int *)(gOv002_DuelInfo + 4) && slot <= 4) {
                     Ov002_AddToDuelRecord(0x1c, 1);
                 }
             }

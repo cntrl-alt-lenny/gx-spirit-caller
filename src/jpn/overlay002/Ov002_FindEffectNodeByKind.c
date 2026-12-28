@@ -7,7 +7,7 @@ Ov002Node *Ov002_FindEffectNodeByKind(int index, int effectId, int kind) {
         goto notfound;
     }
     do {
-        entry = &data_ov002_022d0570[index];
+        entry = &gOv002_Duel_EffectNodes[index];
         index = entry->next;
         if (entry->kind < FIRST_LINK_KIND && entry->effectId == effectId && entry->kind == kind) {
             return entry;

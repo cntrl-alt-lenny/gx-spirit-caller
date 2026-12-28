@@ -1,13 +1,13 @@
 #include "../game/ov002_fusion_effect.h"
 
-extern int func_02031630(int);
+extern int Card_AllowsFusionSubstitute(int x);
 extern void Ov002_SelectListCardByOrder(int order);
-extern int Ov002_CountFreeMonsterZones(int);
-extern int Ov002_ResolveFusionSummon(FusionSource *effect, int previous);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_ResolveFusionSummon(Ov002Effect *effect, Ov002Effect *previous);
 extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
 
 /* Choose materials from the list and hand off to the common Fusion resolver at step 0x64. */
-int func_ov002_0223ca50(FusionSource *effect, void *previous) {
+int func_ov002_0223ca50(Ov002Effect *effect, Ov002Effect *previous) {
     char prompt[256];
     u32 player = effect->player ^ effect->swapPlayer;
 
@@ -27,7 +27,7 @@ int func_ov002_0223ca50(FusionSource *effect, void *previous) {
         cardWord = Ov002_GetChosenListCard();
         FUSION.fusionCopy = Ov002_GetChosenListCard()->index * 2 + cardWord->player;
         FUSION.required = Ov002_GetFusionMaterialCount(FUSION.fusionId);
-        FUSION.unk6b0 = func_02031630(FUSION.fusionId) == 0;
+        FUSION.unk6b0 = Card_AllowsFusionSubstitute(FUSION.fusionId) == 0; /* 1: no substitutes */
         FUSION.index = 0;
         Ov002_LoadFusionRequirements();
         if (FUSION.fusionId == CHIMERATECH_OVERDRAGON) {
@@ -67,10 +67,10 @@ int func_ov002_0223ca50(FusionSource *effect, void *previous) {
         Ov002_OpenCardList(player, LIST_CHOOSE_ONE, effect->id, FUSION.fusionId);
         return 0x7c;
     case 0x7c: {
-        u32 i, n;
+        u32 i, chosenCount;
         Ov002CardWord *cardWord;
         u32 id;
-        for (i = 0; i < (n = DUEL.dialogResult); i++) {
+        for (i = 0; i < (chosenCount = DUEL.dialogResult); i++) {
             Ov002_SelectListCardByOrder(i + 1);
             id = Ov002_GetChosenListCard()->id;
             if (Ov002_GetChosenListArea() == GRAVE) {
@@ -87,7 +87,7 @@ int func_ov002_0223ca50(FusionSource *effect, void *previous) {
             return 0x7d;
         }
         if (FUSION.fusionId == CHIMERATECH_OVERDRAGON) {
-            if (FUSION.index == 2 && FUSION.index - n < 2) {
+            if (FUSION.index == 2 && FUSION.index - chosenCount < 2) {
                 FUSION.materialCodes[1] = 7;
                 if (Ov002_CountListableCards(player, effect->id, FUSION.fusionId) != 0) {
                     return 0x7d;
@@ -99,6 +99,6 @@ int func_ov002_0223ca50(FusionSource *effect, void *previous) {
         return 0x64;
     }
     default:
-        return Ov002_ResolveFusionSummon(effect, (int)previous);
+        return Ov002_ResolveFusionSummon(effect, previous);
     }
 }

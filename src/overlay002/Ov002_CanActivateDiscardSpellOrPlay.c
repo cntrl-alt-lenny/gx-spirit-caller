@@ -11,9 +11,11 @@ struct Self0 {
     u16 f4b15 : 1;
 };
 
-extern int Ov002_HasDiscardCostCards(int bit0, int a, int bits, int c, int d);
+extern int Ov002_HasDiscardCostCards(int player, int count, int excludedCopy, int monstersOnly,
+        int spellsOnly);
 
-int Ov002_CanActivateDiscardSpellOrPlay(struct Self0 *self, int unused1) {
+struct Ov002Effect;
+int Ov002_CanActivateDiscardSpellOrPlay(struct Self0 *self, struct Ov002Effect *unused1) {
     if (Ov002_HasDiscardCostCards(self->bit0, 1, self->b6_14, 0, 1) != 0) return 2;
     return self->f2_1213 == 0;
 }

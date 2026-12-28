@@ -9,27 +9,27 @@
 
         .bss
 
-        .global data_021a08bc
-data_021a08bc:
+        .global gWcmRssiRingIndex
+gWcmRssiRingIndex:
         .space 0x4
-        .global data_021a08c0
-data_021a08c0:
+        .global gWcmRssiHistory
+gWcmRssiHistory:
         .space 0x10
-        .global data_021a08d0
-data_021a08d0:
+        .global gRootHeapListInitialised
+gRootHeapListInitialised:
         .space 0x4
-        .global data_021a08d4
-data_021a08d4:
+        .global gRootHeapList
+gRootHeapList:
         .space 0xc
-        .global data_021a08e0
-data_021a08e0:
+        .global gGfdTexVramSlotCount
+gGfdTexVramSlotCount:
         .space 0x4
-        .global data_021a08e4
-data_021a08e4:
+        .global gGfdFrmPlttVramState
+gGfdFrmPlttVramState:
         .space 0xc
-        .global data_021a08f0
-data_021a08f0:
+        .global gOamManagerNextId
+gOamManagerNextId:
         .space 0x4
-        .global data_021a08f4
-data_021a08f4:
+        .global gNNS_G2dOamManagerBuffers
+gNNS_G2dOamManagerBuffers:
         .space 0x100

@@ -1,8 +1,8 @@
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_CountFreeMonsterZones(int);
-extern int Ov002_CanSpecialSummon(int);
-extern void func_ov002_0227ac64(int player, Ov002CardWord *card, int faceUp, int position,
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CanSpecialSummon(int a);
+extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp, int position,
         u32 sourceAndFlags);
 extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
@@ -26,7 +26,7 @@ int Ov002_ResolveSummonFusionChoice(Ov002Effect *effect) {
         return 0x7e;
     case 0x7e:
         if (effect->id == CYBER_STEIN) {
-            func_ov002_0227ac64(effect->player, (int)Ov002_GetChosenListCard(), 1, 0, 0);
+            Ov002_StartSpecialSummon(effect->player, Ov002_GetChosenListCard(), 1, 0, 0);
         } else {
             func_ov002_0227adb8(effect->player, Ov002_GetChosenListCard(), 1, 0);
         }

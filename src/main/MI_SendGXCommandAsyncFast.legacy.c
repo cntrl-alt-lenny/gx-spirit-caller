@@ -1,23 +1,13 @@
-#include "game/irq_callback.h"
+#include "game/dma.h"
 #include <nitro/mi.h>
 
-typedef unsigned int u32;
-typedef void (*Callback)(void *);
-struct State {
-    volatile int flag; /* cleared by MIi_DMAFastCallback from the DMA interrupt */
-    int channel;
-    int field8;
-    int fieldc;
-    Callback callback;
-    void *arg;
-};
-extern struct State data_021a6710;
 extern void MIi_CheckAnotherAutoDMA(int channel, unsigned int mode);
-extern void MIi_CheckDma0SourceAddress(int channel, int source, u32 size, int direction);
 extern void MIi_DMAFastCallback(void *unused);
-extern void MIi_DmaSetParams(int ch, int sad, int dad, int ctrl);
 
-void MI_SendGXCommandAsyncFast(int channel, int source, u32 size, Callback callback, void *arg) {
+/* Sends commands to the 3D engine in one copy that the engine itself paces. callback gets arg at
+ * the end. */
+void MI_SendGXCommandAsyncFast(int channel, void *source, unsigned int size, IrqCallback callback,
+    void *arg) {
     if (size == 0) {
         if (callback == 0) {
             return;
@@ -25,15 +15,17 @@ void MI_SendGXCommandAsyncFast(int channel, int source, u32 size, Callback callb
         callback(arg);
         return;
     }
-    while (data_021a6710.flag != 0) {
+    /* MIi_DMAFastCallback clears it from the interrupt */
+    while (((volatile GxCommandState *)&gMiGxCommandState)->busy != 0) {
     }
-    data_021a6710.flag = 1;
-    data_021a6710.channel = channel;
-    data_021a6710.callback = callback;
-    data_021a6710.arg = arg;
-    MIi_CheckAnotherAutoDMA(channel, 0x38000000);
-    MIi_CheckDma0SourceAddress(channel, source, size, 0);
+    gMiGxCommandState.busy = 1;
+    gMiGxCommandState.channel = channel;
+    gMiGxCommandState.callback = callback;
+    gMiGxCommandState.arg = arg;
+    MIi_CheckAnotherAutoDMA(channel, DMA_START_GX_FIFO);
+    MIi_CheckDma0SourceAddress(channel, (unsigned long)source, size, DMA_SOURCE_UP);
     MI_WaitDma(channel);
     OSi_EnterDmaCallback(channel, MIi_DMAFastCallback, 0);
-    MIi_DmaSetParams(channel, source, 0x04000400, 0xfc400000 | (size >> 2));
+    MIi_DmaSetParams(channel, (int)source, GX_FIFO_ADDRESS,
+        (DMA_ENABLE | DMA_IRQ | DMA_START_GX_FIFO | DMA_32BIT | DMA_DEST_FIXED) | (size >> 2));
 }

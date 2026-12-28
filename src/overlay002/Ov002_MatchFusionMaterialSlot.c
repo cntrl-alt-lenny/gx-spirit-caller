@@ -1,42 +1,54 @@
 #include "game/ov002_duel.h"
+#include "game/card_ids.h"
 
-struct S {
-    char pad[0x69c];
-    int f69c, f6a0, f6a4, ambiguousMatches, f6ac, f6b0;
+/* The members of gOv002_Chain that hold the fusion being worked out. */
+typedef struct {
+    char pad0[0x69c];
+    int fusionCardId;
+    int unk6a0;
+    int materialCount;
+    int ambiguousMatches;
+    int unk6ac;
+    int substituteUsed;
     int materialCodes[5];
-};
-extern struct S data_ov002_022ce288;
-extern int data_ov002_022ce93c[];
+} FusionState;
+extern FusionState gOv002_Chain;
+extern int gOv002_FusionMaterials[];
 
 extern int Ov002_SlotMatchesFusionRequirement(int arg0, int arg1, int arg2);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Card_IsFusionSubstitute(int card);
-int Ov002_MatchFusionMaterialSlot(int player, int slot, int use)
-{
+
+/* Says whether the card in a slot can be one of the materials. A fusion substitute can stand
+ * for one material code above 20, once. With `use`, a single match is taken off the list and
+ * several matches are counted; for Chimeratech Overdragon `use` 2 tests the card
+ * against two codes. */
+int Ov002_MatchFusionMaterialSlot(int player, int slot, int use) {
     int i;
     int last = -1;
     int count = 0;
-    int extra = 0;
-    int key = data_ov002_022ce288.f69c;
-    int n = data_ov002_022ce288.f6a4;
-    int value;
-    Ov002Slot *p;
-    if (key == 0x1a4e && use == 2) {
-        n = 2;
-        data_ov002_022ce288.materialCodes[1] = 7;
+    int substitutes = 0;
+    int fusionCardId = gOv002_Chain.fusionCardId;
+    int materialCount = gOv002_Chain.materialCount;
+    int code;
+    Ov002Slot *card;
+
+    if (fusionCardId == CHIMERATECH_OVERDRAGON && use == 2) {
+        materialCount = 2;
+        gOv002_Chain.materialCodes[1] = 7;
     }
-    for (i = 0; i < n; i++) {
-        value = data_ov002_022ce288.materialCodes[i];
-        if (Ov002_SlotMatchesFusionRequirement(value, player, slot)) {
+    for (i = 0; i < materialCount; i++) {
+        code = gOv002_Chain.materialCodes[i];
+        if (Ov002_SlotMatchesFusionRequirement(code, player, slot)) {
             last = i;
             count++;
-        } else if (value > 0x14 && data_ov002_022ce288.f6b0 == 0) {
+        } else if (code > 0x14 && gOv002_Chain.substituteUsed == 0) {
             if (Card_IsFusionSubstitute(Ov002_GetSlotCardId(player, slot))) {
-                p = &data_ov002_022cf16c.players[player & 1].slots[slot];
-                if (((p->flags >> 6) & 1) == 0) {
+                card = &gOv002_Duel.players[player & 1].slots[slot];
+                if (((card->flags >> 6) & 1) == 0) {
                     last = i;
                     count++;
-                    extra++;
+                    substitutes++;
                 }
             }
         }
@@ -44,11 +56,15 @@ int Ov002_MatchFusionMaterialSlot(int player, int slot, int use)
     if (count != 0) {
         if (use != 0) {
             if (count > 1) {
-                data_ov002_022ce288.ambiguousMatches++;
-                if (count == extra) data_ov002_022ce288.f6b0 = 1;
+                gOv002_Chain.ambiguousMatches++;
+                if (count == substitutes) {
+                    gOv002_Chain.substituteUsed = 1;
+                }
             } else {
-                data_ov002_022ce93c[last] = 0;
-                if (extra != 0) data_ov002_022ce288.f6b0 = 1;
+                gOv002_FusionMaterials[last] = 0;
+                if (substitutes != 0) {
+                    gOv002_Chain.substituteUsed = 1;
+                }
             }
         }
         return 1;

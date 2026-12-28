@@ -1,63 +1,52 @@
-/* Ov002_ResolveAnte: duel-progress state tick, dispatch on
- * data_ov002_022ce288+0x5a8 (0x7e/0x7f/0x80), sibling of
- * Ov002_ResolveDarkWorldLightning/Ov002_ResolveMarkPlayerAndSummonFromList/Ov002_ResolveCallOfTheMummy (same
- * state field, same self struct shape: u16 f0 @0, bit0:1 bitfield @2).
- * Case order mirrors the .s comparison chain (0x7e, 0x7f, 0x80) per S-2.
- */
-typedef unsigned short u16;
+#include "game/ov002_effect_steps.h"
 
-struct S {
-    u16 f0;
-    u16 bit0 : 1;
-    u16 rest : 15;
-    u16 _pad4[2];
-    u16 f8;
-    u16 fA;
-};
-
-extern char data_ov002_022ce288[];
-extern char data_ov002_022d0e6c[];
-
-extern int Ov002_CanActivateEffect(struct S *effect, int context);
 extern void Ov002_RequestChooseHandCard(int player, int effectId);
 extern void Ov002_QueueShowHandCard(int player, int copy);
-extern int func_ov002_021c38c4(int side, int copy);
-extern void func_ov002_021e2b3c(void);
-extern int Ov002_DealEffectDamage(void *card, int side, int amount);
-extern void *Ov002_GetCardWordByCopy(u16 copy);
+extern int Ov002_GetHandCardLevel(int side, int copy);
+extern void Ov002_BeginEventGroup(void);
+extern int Ov002_DealEffectDamage(Ov002Effect *effect, int player, int amount);
+extern void *Ov002_GetCardWordByCopy(int copy);
 extern void Ov002_SendHandCardToGrave(int player, void *card, int flags);
-extern void func_ov002_021e2c5c(void);
+extern void Ov002_EndEventGroup(void);
 
-int Ov002_ResolveAnte(struct S *self, int arg1) {
-    switch (*(int *)(data_ov002_022ce288 + 0x5a8)) {
-    case 0x80:
-        if (Ov002_CanActivateEffect(self, arg1) == 0) return 0;
-        Ov002_RequestChooseHandCard(self->bit0, self->f0);
+/* Both players choose a hand card: targets[0] and targets[1] keep the copies. Both cards are
+ * shown. The player with the lower Level is dealt 1000 damage and sends that card to the grave; at
+ * the same Level neither happens. */
+int Ov002_ResolveAnte(Ov002Effect *effect, Ov002Effect *context) {
+    switch (EFFECTS.resolveResult) {
+    case RESOLVE_BEGIN:
+        if (Ov002_CanActivateEffect(effect, context) == 0) {
+            return 0;
+        }
+        Ov002_RequestChooseHandCard(effect->player, effect->id);
         return 0x7f;
     case 0x7f:
-        self->f8 = *(u16 *)(data_ov002_022d0e6c + 0xb2);
-        Ov002_RequestChooseHandCard(1 - self->bit0, self->f0);
+        effect->targets[0] = DUEL.replyValues[1];
+        Ov002_RequestChooseHandCard(1 - effect->player, effect->id);
         return 0x7e;
     case 0x7e: {
-        int r6, r5;
-        self->fA = *(u16 *)(data_ov002_022d0e6c + 0xb2);
-        Ov002_QueueShowHandCard(self->bit0, self->f8);
-        Ov002_QueueShowHandCard(1 - self->bit0, self->fA);
-        r6 = func_ov002_021c38c4(self->bit0, self->f8);
-        r5 = func_ov002_021c38c4(1 - self->bit0, self->fA);
-        func_ov002_021e2b3c();
-        if (r6 > r5) {
-            void *result;
-            Ov002_DealEffectDamage(self, 1 - self->bit0, 1000);
-            result = Ov002_GetCardWordByCopy(self->fA);
-            Ov002_SendHandCardToGrave(1 - self->bit0, result, 0);
-        } else if (r6 < r5) {
-            void *result;
-            Ov002_DealEffectDamage(self, self->bit0, 1000);
-            result = Ov002_GetCardWordByCopy(self->f8);
-            Ov002_SendHandCardToGrave(self->bit0, result, 0);
+        int ownLevel, otherLevel;
+
+        effect->targets[1] = DUEL.replyValues[1];
+        Ov002_QueueShowHandCard(effect->player, effect->targets[0]);
+        Ov002_QueueShowHandCard(1 - effect->player, effect->targets[1]);
+        ownLevel = Ov002_GetHandCardLevel(effect->player, effect->targets[0]);
+        otherLevel = Ov002_GetHandCardLevel(1 - effect->player, effect->targets[1]);
+        Ov002_BeginEventGroup();
+        if (ownLevel > otherLevel) {
+            void *card;
+
+            Ov002_DealEffectDamage(effect, 1 - effect->player, 1000);
+            card = Ov002_GetCardWordByCopy(effect->targets[1]);
+            Ov002_SendHandCardToGrave(1 - effect->player, card, 0);
+        } else if (ownLevel < otherLevel) {
+            void *card;
+
+            Ov002_DealEffectDamage(effect, effect->player, 1000);
+            card = Ov002_GetCardWordByCopy(effect->targets[0]);
+            Ov002_SendHandCardToGrave(effect->player, card, 0);
         }
-        func_ov002_021e2c5c();
+        Ov002_EndEventGroup();
         break;
     }
     }

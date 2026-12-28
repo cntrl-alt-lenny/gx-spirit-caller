@@ -2,8 +2,8 @@
 #include <nitro/gx.h>
 
 extern void Object3d_Init(int count);           /* makes room for 3D objects */
-extern int TextureVram_Init(int textureBanks, int paletteBanks, int size, int source,
-        int paletteSize);
+extern int TextureVram_Init(u16 textureBanks, u16 paletteBanks, u32 size, u32 source,
+        u32 paletteSize);
 
 /* The two bits of SWAP_BUFFERS, sent by Ov021_DrawScripts. */
 extern int gManualSort;                       /* sort transparent polygons by hand */
@@ -19,7 +19,7 @@ int Ov021_InitScreens(int use3d) {
     Screen_Reset();
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
     MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
-    func_0208cba8();
+    GX_DisableBankForLCDC();
     if (use3d != 0) {
         GX_SetBankForBG(VRAM_F | VRAM_G);
         GX_SetBankForOBJ(VRAM_B);

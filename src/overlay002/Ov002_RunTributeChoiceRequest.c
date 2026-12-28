@@ -6,16 +6,16 @@ extern struct {
     char pad0[0xa0];
     u16 values[8];
     u16 reply[8];
-} data_ov002_022d0e6c;
-#define REQUEST data_ov002_022d0e6c
-extern u16 data_ov002_022d0f1c[];
+} gOv002_DuelRequestAndReply;
+#define REQUEST gOv002_DuelRequestAndReply
+extern u16 gOv002_RequestReplyValues[];
 
 extern int Ov002_FilterRequestedTribute(int player, int area, int index);
 extern int Ov002_CountSlotsPassingTest(int (*test)(int, int, int));
 extern void Ov002_ShowPrompt(int player, int text);
-extern void func_ov002_022592ec(int filter);
+extern void func_ov002_022592ec(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
-extern int Ov002_TributeOwnSlots(int, int);
+extern int Ov002_TributeOwnSlots(int player, int mask);
 extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
 extern int Ov002_StartScreenCommand(int command, int args, int, int);
 
@@ -37,7 +37,7 @@ int Ov002_RunTributeChoiceRequest(int player, int excludedLocation, int count) {
         if (PLAYER_TYPE[player] == COMPUTER_PLAYER) {
             Ov002_AiPickTarget(player, 1, Ov002_FilterRequestedTribute);
         } else {
-            func_ov002_022592ec((int)Ov002_FilterRequestedTribute);
+            func_ov002_022592ec(Ov002_FilterRequestedTribute);
         }
         TURN.requestState++;
         return 0;
@@ -46,7 +46,7 @@ int Ov002_RunTributeChoiceRequest(int player, int excludedLocation, int count) {
             /* Read these as signed words, as the original does before updating the masks. */
             int side = *(int *)&TURN.selectedPlayer;
             int slot = *(int *)&TURN.selectedArea + *(int *)&TURN.selectedIndex;
-            data_ov002_022d0f1c[side + 1] |= 1 << slot;
+            gOv002_RequestReplyValues[side + 1] |= 1 << slot;
             if (count) {
                 Ov002Slot *entry = &SLOT(side, slot);
                 Ov002_StartScreenCommand(

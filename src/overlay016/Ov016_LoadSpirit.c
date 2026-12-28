@@ -17,7 +17,7 @@ void Ov016_LoadSpirit(FriendInfo *info, SpriteFiles *paths) {
         info->parts[PART_SPIRIT].files[1] = 0;
         info->parts[PART_SPIRIT].files[0] = 0;
     }
-    func_0201e7e0();
+    Sprite_DoNothing();
     SpriteSet_Load(&info->parts[PART_SPIRIT].animationBank, &info->parts[PART_SPIRIT].cellBank,
         info->parts[PART_SPIRIT].sprites, SPIRIT_PICTURE_OFFSET,
         PART_SPIRIT * EXTENDED_PALETTE_SIZE, ENGINE_MAIN, paths, 1, -1,

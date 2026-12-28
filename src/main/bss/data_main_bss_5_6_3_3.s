@@ -10,8 +10,8 @@
 
         .bss
 
-        .global data_021a66dc
-data_021a66dc:
+        .global gOsVAlarmAvailable
+gOsVAlarmAvailable:
         .space 0x4
         .global data_021a66e0
 data_021a66e0:
@@ -22,21 +22,21 @@ data_021a66e4:
         .global data_021a66e8
 data_021a66e8:
         .space 0x8
-        .global data_021a66f0
-data_021a66f0:
+        .global gOsiResetInitDone
+gOsiResetInitDone:
         .space 0x4
-        .global data_021a66f4
-data_021a66f4:
+        .global gOsiResetReady
+gOsiResetReady:
         .space 0x4
-        .global data_021a66f8
-data_021a66f8:
+        .global gOsVramLockedBanks
+gOsVramLockedBanks:
         .space 0x4
-        .global data_021a66fc
-data_021a66fc:
+        .global gOsiVramBankOwners
+gOsiVramBankOwners:
         .space 0x14
-        .global data_021a6710
-data_021a6710:
+        .global gMiGxCommandState
+gMiGxCommandState:
         .space 0x20
-        .global data_021a6730
-data_021a6730:
+        .global gSndInitDone
+gSndInitDone:
         .space 0x4

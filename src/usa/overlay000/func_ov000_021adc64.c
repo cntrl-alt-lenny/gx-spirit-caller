@@ -6,7 +6,7 @@ typedef struct { char pad0c[0xc]; unsigned int f_c; char pad1c[0xc]; struct { un
 typedef struct { unsigned int f_0,f_4; } Dims02001e94;
 typedef struct { unsigned int pad; unsigned int mode:3; unsigned int:29; } ModeState;
 typedef struct { unsigned int:7; unsigned int mode:2; unsigned int:23; } Flags;
-extern char data_ov000_021c74e4[];
+extern char gOv000_Story_Window[];
 extern ModeState gSave;
 extern void Text_SetOwnColours(obj_t *p, unsigned int a, unsigned int b);
 extern void Text_InitArea(state_t *p, int a, int b);
@@ -23,7 +23,7 @@ extern int Ov000_ClearText(void);
 extern int Ov000_FindCentredX(int a0,int a1,int a2);
 void Ov000_DrawText(char *arg, int flag) {
     int vram;
-    char *m = data_ov000_021c74e4;
+    char *m = gOv000_Story_Window;
     int base, color;
     if (arg) {
         base = *(int *)(m + 0x264);

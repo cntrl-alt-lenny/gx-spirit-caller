@@ -49,7 +49,7 @@ int Ov006_RunListRequest(ListPage *page) {
     case LIST_REQUEST_MARK: {
         int i;
 
-        func_0202bb74(request->a, func_0202bb88(request->a) == 0);
+        Card_SetListMark(request->a, Card_HasListMark(request->a) == 0);
         for (i = 0; i < LISTS; i++) {
             if (Ov006_GetFilter(store, i, FILTER_MARK) >= 0) {
                 Ov006_RebuildList(store, i);

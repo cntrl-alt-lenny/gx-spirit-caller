@@ -1,34 +1,22 @@
 /* Chapter 44. */
-#include "game/system_work.h"
+#include "game/system_calls.h"
 
-/* These forwarders preserve the return value consumed by this caller. */
-extern int SysWork_GetTimeSlot(void);
-extern int SysWork_IsWeekday(void);
-extern unsigned short SysWork_GetDay(void);
-extern unsigned int SysWork_GetDuelResult(void);
-extern void SysWork_SetPlace(unsigned int place);
-extern int SysWork_GetPlace(void);
-extern void SysWork_OpenPlace(int place);
-extern void Academy_ClosePlace(int place);
-extern void MapPlace_Open(int place);
-extern void SysWork_MarkStoryDay(void);
-extern unsigned int StoryEvent_GetTrigger(StoryRequest *event);
-extern unsigned Ov000_GetMenuChoice(void);
+extern u32 Ov000_GetMenuChoice(void);
 
 void Story_HandleChapter44(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();
-    int x;
 
     if (system->unk8d8 == 0) {
         return;
     }
     switch (system->part) {
     case 1:
-        switch (system->unk924) {
+        switch (system->partStep) {
         case 0:
             break;
         case 1:
-            system->unk924 = 5;
+            system->partStep = 5;
+            /* fallthrough */
         case 5:
             if (SysWork_IsWeekday() == 0) {
                 return;
@@ -39,41 +27,39 @@ void Story_HandleChapter44(StoryRequest *event) {
             if (SysWork_GetTimeSlot() != 5) {
                 return;
             }
-            event->chapterScript = 0x002c0100;
-            SysWork_OpenPlace(0x7b);
-            *(int *)((char *)system + 0x900) |= 0x1000000;
+            event->chapterScript = CHAPTER_SCRIPT(44, 1, 0);
+            SysWork_OpenPlace(ACADEMY_OFFICIAL_FIELD);
+            system->staysUp = 1;
             break;
         case 4:
-            if (StoryEvent_GetTrigger(event) != 3) {
+            if (StoryEvent_GetTrigger(event) != STORY_TRIGGER_ACADEMY) {
                 return;
             }
-            if (SysWork_GetPlace() != 0x7b) {
+            if (SysWork_GetPlace() != ACADEMY_OFFICIAL_FIELD) {
                 return;
             }
-            event->chapterScript = 0x002c0101;
-            x = *(int *)((char *)system + 0x8e0);
-            x = (x & ~1) | 1;
-            *(int *)((char *)system + 0x8e0) = x;
+            event->chapterScript = CHAPTER_SCRIPT(44, 1, 1);
+            system->storyChosen = 1;
             break;
         case 3:
             if (system->storyChosen != 0) {
                 return;
             }
-            if (SysWork_GetDuelResult() == 0) {
-                event->chapterScript = 0x002c0105;
+            if (SysWork_GetDuelResult() == RESULT_WON) {
+                event->chapterScript = CHAPTER_SCRIPT(44, 1, 5);
                 if (system->keepStoryDay == 0) {
-                    --system->unk924;
+                    --system->partStep;
                 }
                 SysWork_MarkStoryDay();
             } else {
-                event->chapterScript = 0x002c0103;
+                event->chapterScript = CHAPTER_SCRIPT(44, 1, 3);
             }
             break;
         case 2:
-            event->chapterScript = 0x002c0104;
+            event->chapterScript = CHAPTER_SCRIPT(44, 1, 4);
             if (system->keepStoryDay == 0) {
                 system->part = 1;
-                system->unk924 = 5;
+                system->partStep = 5;
             }
             if (system->keepStoryDay == 0) {
                 SysWork_SetPlace(0);
@@ -82,68 +68,67 @@ void Story_HandleChapter44(StoryRequest *event) {
         }
         break;
     case 2:
-        if (StoryEvent_GetTrigger(event) != 3) {
+        if (StoryEvent_GetTrigger(event) != STORY_TRIGGER_ACADEMY) {
             return;
         }
-        if (SysWork_GetPlace() != 0x7b) {
+        if (SysWork_GetPlace() != ACADEMY_OFFICIAL_FIELD) {
             return;
         }
-        event->chapterScript = 0x002c0200;
+        event->chapterScript = CHAPTER_SCRIPT(44, 2, 0);
         if (system->keepStoryDay == 0) {
             SysWork_SetPlace(0);
         }
         break;
     case 3:
-        switch (system->unk924) {
+        switch (system->partStep) {
         case 0:
             break;
         case 1:
-            system->unk924 = 4;
+            system->partStep = 4;
+            /* fallthrough */
         case 4:
-            if (StoryEvent_GetTrigger(event) != 3) {
+            if (StoryEvent_GetTrigger(event) != STORY_TRIGGER_ACADEMY) {
                 return;
             }
-            if (SysWork_GetPlace() != 0x7b) {
+            if (SysWork_GetPlace() != ACADEMY_OFFICIAL_FIELD) {
                 return;
             }
-            event->chapterScript = 0x002c0300;
-            x = *(int *)((char *)system + 0x8e0);
-            x = (x & ~1) | 1;
-            *(int *)((char *)system + 0x8e0) = x;
+            event->chapterScript = CHAPTER_SCRIPT(44, 3, 0);
+            system->storyChosen = 1;
             break;
         case 3:
             if (Ov000_GetMenuChoice() == 2) {
-                system->chapter = 0x2c;
+                system->chapter = 44;
                 system->part = 3;
-                system->unk924 = 1;
-                *(int *)((char *)system + 0x8e0) |= 4;
+                system->partStep = 1;
+                system->dispatchAgain = 1;
                 SysWork_SetPlace(0);
                 return;
             }
             if (system->storyChosen != 0) {
                 return;
             }
-            if (SysWork_GetDuelResult() == 0) {
-                event->chapterScript = 0x002c0304;
+            if (SysWork_GetDuelResult() == RESULT_WON) {
+                event->chapterScript = CHAPTER_SCRIPT(44, 3, 4);
                 if (system->keepStoryDay == 0) {
-                    --system->unk924;
+                    --system->partStep;
                 }
                 SysWork_MarkStoryDay();
-                *(int *)((char *)system + 0x900) &= ~0x1000000;
-                Academy_ClosePlace(0x7b);
-                MapPlace_Open(8);
-                MapPlace_Open(12);
-                MapPlace_Open(10);
-                MapPlace_Open(11);
+                system->staysUp = 0;
+                Academy_ClosePlace(ACADEMY_OFFICIAL_FIELD);
+                MapPlace_Open(MAP_OLD_CASTLE);
+                MapPlace_Open(MAP_HAUNTED_DORM);
+                MapPlace_Open(MAP_COLISEUM);
+                MapPlace_Open(MAP_SPIRIT_GATES);
             } else {
-                event->chapterScript = 0x002c0302;
+                event->chapterScript = CHAPTER_SCRIPT(44, 3, 2);
             }
             break;
         case 2:
-            event->chapterScript = 0x002c0303;
+            event->chapterScript = CHAPTER_SCRIPT(44, 3, 3);
             if (system->keepStoryDay == 0) {
                 system->part = 3;
-                system->unk924 = 5;
+                system->partStep = 5;
             }
             if (system->keepStoryDay == 0) {
                 SysWork_SetPlace(0);

@@ -1,9 +1,8 @@
 #include "game/ov002_effect_steps.h"
 #include "game/ov002_battle.h"
 
-extern int Ov002_FindInGrave(unsigned int player, unsigned int copy);
-extern int Ov002_QueueMoveCopyGraveToDeck(unsigned int player, unsigned int copy,
-        unsigned int flag);
+extern int Ov002_FindInGrave(int player, int copy);
+extern int Ov002_QueueMoveCopyGraveToDeck(int player, int copy, int flag);
 
 int Ov002_ResolveReturnOpponentGraveCopyToDeck(Ov002Effect *effect) {
     DestructionEvent *details = (DestructionEvent *)&effect->value;

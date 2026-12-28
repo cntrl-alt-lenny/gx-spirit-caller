@@ -142,7 +142,7 @@
     load.extendedSlot = 7; \
     load.y = DECK_Y; \
     GraphicsLoad_Run(&load); \
-    if (data_02104c68[index] == 0) { \
+    if (gSharedState_DuelistIds[index] == 0) { \
         load.keepTiles = 1; \
         load.extendedSlot = 7; \
         load.y = TITLE_Y; \
@@ -242,7 +242,7 @@ int Ov003_LoadGraphics(Janken *janken) {
         x = 2;
         DRAW_LABEL(G2_GetBG1ScrPtr(), G2_GetBG1CharPtr(), NAME_Y, TEXT_NAME, 0xd4)
         DRAW_LABEL(G2_GetBG1ScrPtr(), G2_GetBG1CharPtr(), DECK_Y, TEXT_DECK, 0xe0)
-        if (data_02104c68[index] == 0) {
+        if (gSharedState_DuelistIds[index] == 0) {
             DRAW_LABEL(G2_GetBG1ScrPtr(), G2_GetBG1CharPtr(), TITLE_Y, TEXT_TITLE, 0xec)
         } else {
             DRAW_STRENGTH_LABEL(G2_GetBG1ScrPtr(), G2_GetBG1CharPtr())
@@ -251,7 +251,7 @@ int Ov003_LoadGraphics(Janken *janken) {
         DRAW_NAME(G2_GetBG1ScrPtr(), G2_GetBG1CharPtr(), SIDE_OPPONENT, shortOpponentName,
             opponentLetter)
         DRAW_DECK(G2_GetBG1ScrPtr(), G2_GetBG1CharPtr(), SIDE_OPPONENT)
-        if (data_02104c68[index] == 0) {
+        if (gSharedState_DuelistIds[index] == 0) {
             DRAW_TITLE(G2_GetBG1ScrPtr(), G2_GetBG1CharPtr(), SIDE_OPPONENT)
         } else {
             /* The strength of the deck, not of the duelist. */
@@ -274,7 +274,7 @@ int Ov003_LoadGraphics(Janken *janken) {
         x = 2;
         DRAW_LABEL(G2S_GetBG1ScrPtr(), Vram_GetBankBaseE(), NAME_Y, TEXT_NAME, 0xd4)
         DRAW_LABEL(G2S_GetBG1ScrPtr(), Vram_GetBankBaseE(), DECK_Y, TEXT_DECK, 0xe0)
-        if (data_02104c68[index] == 0) {
+        if (gSharedState_DuelistIds[index] == 0) {
             DRAW_LABEL(G2S_GetBG1ScrPtr(), Vram_GetBankBaseE(), TITLE_Y, TEXT_TITLE, 0xec)
         } else {
             DRAW_STRENGTH_LABEL(G2S_GetBG1ScrPtr(), Vram_GetBankBaseE())
@@ -283,10 +283,10 @@ int Ov003_LoadGraphics(Janken *janken) {
         DRAW_NAME(G2S_GetBG1ScrPtr(), Vram_GetBankBaseE(), SIDE_PLAYER, shortPlayerName,
             playerLetter)
         DRAW_DECK(G2S_GetBG1ScrPtr(), Vram_GetBankBaseE(), SIDE_PLAYER)
-        if (data_02104c68[index] == 0) {
+        if (gSharedState_DuelistIds[index] == 0) {
             DRAW_TITLE(G2S_GetBG1ScrPtr(), Vram_GetBankBaseE(), SIDE_PLAYER)
         } else {
-            DRAW_STARS(G2S_GetBG1ScrPtr(), Vram_GetBankBaseE(), Duelist_GetStars(data_02104c68[index]))
+            DRAW_STARS(G2S_GetBG1ScrPtr(), Vram_GetBankBaseE(), Duelist_GetStars(gSharedState_DuelistIds[index]))
         }
     }
     LOAD_BLINDS(LAYER_DB_BG0, G2S_GetBG0ScrPtr())

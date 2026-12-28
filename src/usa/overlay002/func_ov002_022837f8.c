@@ -3,7 +3,7 @@
 
 extern int Ov002_GetSlotCardId(int player, int slot);
 
-int func_ov002_022837f8(int player, int source, int target) {
+int Ov002_AiPredictRemovalByEffect(int player, int source, int target) {
     int result;
 
     switch (Ov002_GetSlotCardId(player, source)) {
@@ -55,7 +55,7 @@ int func_ov002_022837f8(int player, int source, int target) {
         if (DUEL.players[(1 - player) & 1].slots[target].faceUp == 0) {
             return result;
         }
-        if ((data_ov002_022cd464[1 - player][target].value & DUEL.players[player &
+        if ((gOv002_AiCachedFlags[1 - player][target].value & DUEL.players[player &
                 1].slots[source].counter) != 0) {
             result = 1;
         }

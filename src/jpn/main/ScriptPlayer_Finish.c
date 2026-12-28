@@ -6,9 +6,9 @@ extern int Script_ClearSharedObjects(void);      /* also called when the last sc
 extern int LoadQueue_Reset(void);      /* final cleanup before clearing the player */
 
 int ScriptPlayer_Finish(void) {
-    ScriptPlayer *player = &data_02194260;
+    ScriptPlayer *player = &gScriptPlayer;
     int i;
-    Script *script = data_02194260.slots;
+    Script *script = gScriptPlayer.slots;
 
     for (i = 0; i < SCRIPT_SLOTS; i++) {
         if (script->commands != 0) {

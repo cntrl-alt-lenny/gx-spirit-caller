@@ -1,100 +1,95 @@
-typedef struct {
-    char pad[0xc];
-    unsigned short h_c;
-} state_chain_t;
+#include "game/library_objects.h"
 
-typedef struct {
-    unsigned char pad[0x30];
-    unsigned short f30;
-} T;
+/* The signatures of the other resource files; BTX0 is in the header. */
+#define G3D_SIGNATURE_BMD0 0x30444d42 /* models */
+#define G3D_SIGNATURE_BCA0 0x30414342
+#define G3D_SIGNATURE_BMA0 0x30414d42
+#define G3D_SIGNATURE_BTA0 0x30415442
+#define G3D_SIGNATURE_BVA0 0x30415642
+#define G3D_SIGNATURE_BTP0 0x30505442
 
-typedef struct {
-    char pad[8];
-    int f8;
-    char pad2[12];
-    int f18;
-} state_8_18_t;
-struct Obj;
-struct Pack;
-extern void *NNS_G3dGetTex(void *self);
-extern void *NNS_G3dGetMdlSet(state_chain_t *p);
-extern int NNS_G3dTexGetRequiredSize(const unsigned short *p);
-extern int NNS_G3dTex4x4GetRequiredSize(const unsigned short *p);
-extern int NNS_G3dPlttGetRequiredSize(T * p);
-extern void NNS_G3dTexSetTexKey(state_8_18_t *p, int a, int b);
-extern void NNS_G3dPlttSetPlttKey(void *p, int value);
-extern void NNS_G3dTexLoad(struct Obj *o, int flag);
-extern void NNS_G3dPlttLoad(struct Obj *o, int flag);
-extern int NNS_G3dBindMdlSet(struct Pack *a, void *ctx);
-extern int (*data_02102014)(int size, int kind, int arg);
-extern void (*data_02102018)(int value);
-extern int (*data_0210201c)(int size, int flag, int arg);
-extern void (*data_02102020)(int value);
+extern void *NNS_G3dGetTex(G3dResFile *file);
+extern void *NNS_G3dGetMdlSet(G3dResFile *file);
+extern int NNS_G3dTexGetRequiredSize(const unsigned short *tex);
+extern int NNS_G3dTex4x4GetRequiredSize(const unsigned short *tex);
+struct ModelSet;
+extern int NNS_G3dPlttGetRequiredSize(G3dTex *tex);
+extern void NNS_G3dTexSetTexKey(G3dTex *tex, int texKey, int tex4x4Key);
+extern void NNS_G3dPlttSetPlttKey(void *tex, int key);
+extern void NNS_G3dTexLoad(G3dTex *tex, int beginAndEnd);
+extern void NNS_G3dPlttLoad(G3dTex *tex, int beginAndEnd);
+extern int NNS_G3dBindMdlSet(struct ModelSet *modelSet, G3dTex *tex);
+extern unsigned int (*gNNS_GfdTexVramAllocFunc)(unsigned int size, unsigned int mode, int unused);
+extern int (*gGfdFreeTexVramFunc)(unsigned int key);
+extern unsigned int (*gGfdPlttVramAlloc)(unsigned int size, int flag, int direction);
+extern int (*gGfdFreePlttVram)(unsigned int key);
 
-int NNS_G3dResDefaultSetup(void *p) {
-    void *obj;
-    int a, b, c;
-    int ok1, ok2, ok3;
+/* Sets up a loaded resource file: gives its textures and palettes VRAM, loads them and binds the
+ * models to them. Returns 0 if there is no VRAM left or the file is of an unknown kind. */
+int NNS_G3dResDefaultSetup(void *file) {
+    G3dTex *tex;
+    int texKey, tex4x4Key, plttKey; /* each holds the size needed first */
+    int texOk, tex4x4Ok, plttOk;
 
-    switch (*(unsigned int *)p) {
-    case 0x30444d42:
-    case 0x30585442:
-        ok1 = 1;
-        ok2 = 1;
-        ok3 = 1;
-        obj = NNS_G3dGetTex(p);
-        if (obj != 0) {
-            a = NNS_G3dTexGetRequiredSize(obj);
-            b = NNS_G3dTex4x4GetRequiredSize(obj);
-            c = NNS_G3dPlttGetRequiredSize(obj);
-            if (a != 0) {
-                a = data_02102014(a, 0, 0);
-                if (a == 0) {
-                    ok1 = 0;
+    switch (*(unsigned int *)file) {
+    case G3D_SIGNATURE_BMD0:
+    case G3D_SIGNATURE_BTX0:
+        texOk = 1;
+        tex4x4Ok = 1;
+        plttOk = 1;
+        tex = NNS_G3dGetTex((G3dResFile *)file);
+        if (tex != 0) {
+            texKey = NNS_G3dTexGetRequiredSize((const unsigned short *)tex);
+            tex4x4Key = NNS_G3dTex4x4GetRequiredSize((const unsigned short *)tex);
+            plttKey = NNS_G3dPlttGetRequiredSize(tex);
+            if (texKey != 0) {
+                texKey = gNNS_GfdTexVramAllocFunc(texKey, 0, 0);
+                if (texKey == 0) {
+                    texOk = 0;
                 }
             } else {
-                a = 0;
+                texKey = 0;
             }
-            if (b != 0) {
-                b = data_02102014(b, 1, 0);
-                if (b == 0) {
-                    ok2 = 0;
+            if (tex4x4Key != 0) {
+                tex4x4Key = gNNS_GfdTexVramAllocFunc(tex4x4Key, 1, 0);
+                if (tex4x4Key == 0) {
+                    tex4x4Ok = 0;
                 }
             } else {
-                b = 0;
+                tex4x4Key = 0;
             }
-            if (c != 0) {
-                c = data_0210201c(c, *(unsigned short *)((char *)obj + 0x20) & 0x8000, 0);
-                if (c == 0) {
-                    ok3 = 0;
+            if (plttKey != 0) {
+                plttKey = gGfdPlttVramAlloc(plttKey, tex->tex4x4Flags & 0x8000, 0);
+                if (plttKey == 0) {
+                    plttOk = 0;
                 }
             } else {
-                c = 0;
+                plttKey = 0;
             }
-            if (!ok1 || !ok2 || !ok3) {
-                data_02102020(c);
-                data_02102018(b);
-                data_02102018(a);
+            if (!texOk || !tex4x4Ok || !plttOk) {
+                gGfdFreePlttVram(plttKey);
+                gGfdFreeTexVramFunc(tex4x4Key);
+                gGfdFreeTexVramFunc(texKey);
                 return 0;
             }
-            NNS_G3dTexSetTexKey(obj, a, b);
-            NNS_G3dPlttSetPlttKey(obj, c);
-            NNS_G3dTexLoad(obj, 1);
-            NNS_G3dPlttLoad(obj, 1);
+            NNS_G3dTexSetTexKey(tex, texKey, tex4x4Key);
+            NNS_G3dPlttSetPlttKey(tex, plttKey);
+            NNS_G3dTexLoad(tex, 1);
+            NNS_G3dPlttLoad(tex, 1);
         }
-        if (*(unsigned int *)p == 0x30444d42) {
-            struct Pack *pack = NNS_G3dGetMdlSet(p);
+        if (*(unsigned int *)file == G3D_SIGNATURE_BMD0) {
+            struct ModelSet *modelSet = NNS_G3dGetMdlSet((G3dResFile *)file);
 
-            if (obj != 0) {
-                NNS_G3dBindMdlSet(pack, obj);
+            if (tex != 0) {
+                NNS_G3dBindMdlSet(modelSet, tex);
             }
         }
         return 1;
-    case 0x30414342:
-    case 0x30414d42:
-    case 0x30415442:
-    case 0x30415642:
-    case 0x30505442:
+    case G3D_SIGNATURE_BCA0:
+    case G3D_SIGNATURE_BMA0:
+    case G3D_SIGNATURE_BTA0:
+    case G3D_SIGNATURE_BVA0:
+    case G3D_SIGNATURE_BTP0:
         return 1;
     default:
         return 0;

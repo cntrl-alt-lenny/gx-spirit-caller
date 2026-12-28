@@ -10,21 +10,21 @@ void Ov004_WaitForFriend(WifiTask *task) {
         task->isMatching = 0;
     }
     if (task->isMatching == 0) {
-        task->isMatching = func_02033770(func_0203268c(), 2);
+        task->isMatching = Wifi_WaitForFriend(Wifi_GetSession(), 2);
     }
     scene = &gOv004_Scene;
     if ((gOv004_Scene.isWaiting == 0 || scene->nextScreen == SCREEN_MENU) &&
-        func_020337fc(func_0203268c()) != 0) {
+        Wifi_CancelMatch(Wifi_GetSession()) != 0) {
         return;
     }
     if (task->isMatching == 0) {
         return;
     }
-    if (((func_0203268c()->flags & SESSION_MATCH_ENDED) ? 1 : 0) != 1) {
+    if (((Wifi_GetSession()->flags & SESSION_MATCH_ENDED) ? 1 : 0) != 1) {
         return;
     }
-    if (((func_0203268c()->flags & SESSION_MATCH_FOUND) ? 1 : 0) == 1) {
-        func_02033808(func_0203268c(), 1);
+    if (((Wifi_GetSession()->flags & SESSION_MATCH_FOUND) ? 1 : 0) == 1) {
+        Wifi_CloseMatchToNewPlayers(Wifi_GetSession(), 1);
         SetState(task, WIFI_EXCHANGE);
     } else if (scene->nextScreen == SCREEN_MENU) {
         SetState(task, WIFI_SEARCH_MENU);

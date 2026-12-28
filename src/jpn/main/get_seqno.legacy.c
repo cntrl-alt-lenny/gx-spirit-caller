@@ -4,10 +4,10 @@ typedef struct {
     unsigned long long state, mul, add;
 } Lcg;
 
-extern Lcg data_0219ee5c;
+extern Lcg gCpsRandom;
 
 unsigned int get_seqno(void) {
-    Lcg *g = &data_0219ee5c;
+    Lcg *g = &gCpsRandom;
 
     g->state = g->mul * g->state + g->add;
     return g->state >> 32;

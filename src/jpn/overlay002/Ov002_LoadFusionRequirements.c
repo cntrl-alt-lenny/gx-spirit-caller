@@ -6,7 +6,7 @@ struct S {
     char pad2[12];
     int materialCodes[5];
 };
-extern struct S data_ov002_022ce1a8;
+extern struct S gOv002_Chain;
 extern int Ov002_GetFusionMaterialRequirement(int key, int idx);
 
 void Ov002_LoadFusionRequirements(void)
@@ -16,8 +16,8 @@ void Ov002_LoadFusionRequirements(void)
 
     i = 0;
     max = 5;
-    for (; i < (data_ov002_022ce1a8.f6a4 > 5 ? max : data_ov002_022ce1a8.f6a4); i++) {
-        data_ov002_022ce1a8.materialCodes[i] =
-                Ov002_GetFusionMaterialRequirement(data_ov002_022ce1a8.f69c, i);
+    for (; i < (gOv002_Chain.f6a4 > 5 ? max : gOv002_Chain.f6a4); i++) {
+        gOv002_Chain.materialCodes[i] =
+                Ov002_GetFusionMaterialRequirement(gOv002_Chain.f69c, i);
     }
 }

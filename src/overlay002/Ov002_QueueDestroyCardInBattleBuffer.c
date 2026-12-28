@@ -1,70 +1,80 @@
+#include "game/card_ids.h"
+#include "game/ov002_areas.h"
+#include "game/ov002_battle.h"
+#include "game/ov002_chain.h"
 #include "game/ov002_command_ids.h"
 
-typedef unsigned int u32;
-typedef unsigned short u16;
-struct Raw { u32 value; };
-typedef struct { u32 id:13; u32 side:1; u32 unused:8; u32 index:8; u32 rest:2; u16 f4,f6,f8,fa; u32 tail[2]; } Obj;
-typedef struct { u16 f0; u16 flag0:1; u16 field:5; u16 :10; } Card021c1e44;
-typedef struct S { int pad0[2]; int f8,fc,f10; int pad14[8]; int f34; } S;
+/* The destruction event; the same word as DestructionEvent, with bit 23 written on its own. */
 typedef struct {
     unsigned long copy : 9;
-    unsigned long side : 1;
-    unsigned long index : 4;
-    unsigned long flag : 1;
+    unsigned long controller : 1;
+    unsigned long slot : 4;
+    unsigned long mode : 1;
     unsigned long one : 1;
     unsigned long gap : 1;
-    unsigned long other : 1;
-    unsigned long sourcePlayer : 1;
-    unsigned long type : 4;
+    unsigned long faceUp : 1;
+    unsigned long sourcePlayer : 1; /* the player of the effect */
+    unsigned long destination : 4;
     unsigned long zero : 1;
     unsigned long high : 8;
 } Event;
-extern int gOv002_Battle[];
-extern Obj gOv002_SavedBattleSlots[];
-extern S gOv002_BattleSides[];
-extern int Ov002_GetBattleCardIdBeforeAliases(Obj *p);
-extern int Card_IsToken(int id);
-extern int Ov002_GoesToGrave(int arg0);
-extern int func_ov002_021badb0(S *p);
-extern int func_ov002_021c1e44(Card021c1e44 *a0,int a1,int a2);
-extern void Ov002_QueueCommand(u16 command,u16 a1,u16 a2,u16 a3);
-extern void func_ov002_021d9828(Event event,Obj *self,int a,int flags);
-extern void Ov002_RecordEvent(int event,u32 details);
-extern void Ov002_QueueDependentDepartures(Obj *self,int side,int index,int mode);
-int Ov002_QueueDestroyCardInBattleBuffer(Card021c1e44 *card,int idx) {
- int side=idx==0 ? gOv002_Battle[0] : gOv002_Battle[1];
- int pos=idx==0 ? gOv002_Battle[7] : gOv002_Battle[8];
- Obj *obj=&gOv002_SavedBattleSlots[idx];
- int id=Ov002_GetBattleCardIdBeforeAliases(obj);
- int packed=obj->index*2+obj->side;
- if(func_ov002_021c1e44(card,side,pos)!=0) return 0;
- if(id!=0) {
-  int flags=2;
-  int toGrave=!Ov002_GoesToGrave(packed)==0 && Card_IsToken(id)==0;
-  int different=card->flag0!=side;
-  Event event={0};
-  if(id==0x16f8) {
-   if(func_ov002_021badb0(&gOv002_BattleSides[gOv002_Battle[0]^idx])!=0) toGrave=0;
-  }
-  event.copy=packed;
-  event.side=side;
-  event.index=pos;
-  event.flag=obj->f6;
-  event.other=obj->f8;
-  event.sourcePlayer=side^different;
-  event.one=1;
-  event.zero=0;
-  event.type=(toGrave != 0) ? 14 : 15;
-  if(different) flags|=1;
-  Ov002_QueueCommand((u16)((side ? DUEL_CMD_PLAYER_BIT : 0)|DUEL_CMD_DESTROY_CARD),(u16)((pos&0xff)|
-          0xff00),(u16)((unsigned char)event.type|((unsigned char)((unsigned char)(different&0xf)|
-          ((unsigned char)(event.zero&0xf)<<4))<<8)),(u16)event.copy);
-  func_ov002_021d9828(event,obj,0,0);
-  if(Card_IsToken(id)==0) Ov002_RecordEvent(0x1b,((struct Raw *)&event)->value);
-  if(toGrave) flags|=0x1000000;
-  Ov002_QueueDependentDepartures(obj,side,pos,flags);
-  return 1;
- }
- return 0;
-}
 
+/* Flags of Ov002_QueueDependentDepartures. */
+enum { DEPART_BY_OTHER_PLAYER = 1, DEPART_BY_DESTRUCTION = 2, DEPART_TO_GRAVE = 0x1000000 };
+enum { RECORDED_DESTRUCTION = 27 };
+
+extern Ov002Slot gOv002_SavedBattleSlots[];
+extern int Ov002_GetBattleCardIdBeforeAliases(Ov002Slot *slot);
+extern int Card_IsToken(int id);
+extern int Ov002_GoesToGrave(int copy);
+extern int Ov002_IsBattleCardEffectEnabled(Ov002BattleCard *battleCard);
+extern int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *effect, int player, int slot);
+extern void Ov002_QueueCommand(u16 command, u16 a1, u16 a2, u16 a3);
+extern void func_ov002_021d9828(Event event, Ov002Slot *saved, int arg2, unsigned int flags);
+extern void Ov002_RecordEvent(int event, u32 details);
+extern void Ov002_QueueDependentDepartures(Ov002Slot *saved, int player, int slot, int flags);
+
+/* Queues the destruction of the attacker (battleSide 0) or the target (1), from the slot saved for the
+ * battle. Returns 0 when the card is not there or is not affected. */
+int Ov002_QueueDestroyCardInBattleBuffer(Ov002Effect *effect, int battleSide) {
+    int player = battleSide == 0 ? BATTLE.player : BATTLE.other;
+    int slot = battleSide == 0 ? BATTLE.slot : BATTLE.otherSlot;
+    Ov002Slot *saved = &gOv002_SavedBattleSlots[battleSide];
+    int id = Ov002_GetBattleCardIdBeforeAliases(saved);
+    int copy = COPY(saved->card);
+
+    if (Ov002_IsSlotUnaffectedByEffect(effect, player, slot) != 0) return 0;
+    if (id != 0) {
+        int flags = DEPART_BY_DESTRUCTION;
+        int toGrave = !Ov002_GoesToGrave(copy) == 0 && Card_IsToken(id) == 0;
+        int byOther = effect->player != player;
+        Event event = {0};
+
+        if (id == DARK_MAGICIAN_OF_CHAOS) {
+            if (Ov002_IsBattleCardEffectEnabled(&gOv002_BattleSides[BATTLE.player ^ battleSide]) != 0) {
+                toGrave = 0;
+            }
+        }
+        event.copy = copy;
+        event.controller = player;
+        event.slot = slot;
+        event.mode = saved->battlePosition;
+        event.faceUp = saved->faceUp;
+        event.sourcePlayer = player ^ byOther;
+        event.one = 1;
+        event.zero = 0;
+        event.destination = (toGrave != 0) ? GRAVE : REMOVED;
+        if (byOther) flags |= DEPART_BY_OTHER_PLAYER;
+        Ov002_QueueCommand((u16)((player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_DESTROY_CARD),
+                (u16)((slot & 0xff) | 0xff00),
+                (u16)((unsigned char)event.destination | ((unsigned char)((unsigned char)(byOther & 0xf) |
+                        ((unsigned char)(event.zero & 0xf) << 4)) << 8)),
+                (u16)event.copy);
+        func_ov002_021d9828(event, saved, 0, 0);
+        if (Card_IsToken(id) == 0) Ov002_RecordEvent(RECORDED_DESTRUCTION, *(u32 *)&event);
+        if (toGrave) flags |= DEPART_TO_GRAVE;
+        Ov002_QueueDependentDepartures(saved, player, slot, flags);
+        return 1;
+    }
+    return 0;
+}

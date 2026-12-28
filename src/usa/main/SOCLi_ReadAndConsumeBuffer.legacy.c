@@ -1,32 +1,27 @@
-extern int SOCLi_ReadUdpBuffer(void *socket, int dst, int size, unsigned short *tag,
-        unsigned int *value,
-    int flags);
-extern int SOCLi_ReadBuffer(void *self, int u1, int u2, unsigned short *port, unsigned int *addr,
-    int flags);
-extern int SOCLi_ConsumeBuffer(void *self);
+#include <game/sockets.h>
 
-int SOCLi_ReadAndConsumeBuffer(void *self, int u1, int u2, unsigned short *port, unsigned int *addr,
-    int a6, int flags) {
-    char *p64 = *(char **)((char *)self + 0x64);
-    signed char saved;
-    int gate;
-    int ret;
+int SOCLi_ReadAndConsumeBuffer(Socket *socket, int buffer, int size, u16 *remotePort,
+                               unsigned int *remoteAddress, int wait, int flags) {
+    RecvPipe *recvPipe = socket->recvPipe;
+    signed char savedPeek;
+    int peek;
+    int result;
 
-    gate = (flags & 2) && (p64 != 0);
-    if (gate) {
-        saved = *(signed char *)(p64 + 0xfe);
-        *(signed char *)(p64 + 0xfe) = 1;
+    peek = (flags & SOCL_READ_PEEK) && (recvPipe != 0);
+    if (peek) {
+        savedPeek = recvPipe->peek;
+        recvPipe->peek = 1;
     }
-    if (*(signed char *)((char *)self + 0x73) == 1) {
-        ret = SOCLi_ReadUdpBuffer(self, u1, u2, port, addr, a6);
+    if (socket->type == SOCKET_DATAGRAM) {
+        result = SOCLi_ReadUdpBuffer(socket, (void *)buffer, size, remotePort, remoteAddress, wait);
     } else {
-        ret = SOCLi_ReadBuffer(self, u1, u2, port, addr, a6);
-        if (ret >= 0) {
-            SOCLi_ConsumeBuffer(self);
+        result = SOCLi_ReadBuffer(socket, buffer, size, remotePort, remoteAddress, wait);
+        if (result >= 0) {
+            SOCLi_ConsumeBuffer(socket);
         }
     }
-    if (gate) {
-        *(signed char *)(p64 + 0xfe) = saved;
+    if (peek) {
+        recvPipe->peek = savedPeek;
     }
-    return ret;
+    return result;
 }

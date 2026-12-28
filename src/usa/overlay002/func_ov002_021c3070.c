@@ -1,21 +1,21 @@
 #include "../game/ov002_duel.h"
 
 extern int Ov002_CardWordsEqual(int *a, int *b);
-extern int func_ov002_021c2fdc(u32 a, u32 i);
+extern int Ov002_DeleteRemovedCardAt(u32 player, u32 index);
 
-int func_ov002_021c3070(int player, int *card)
+int Ov002_RemoveRemovedCardByWord(int player, int *card)
 {
     u32 i = 0;
 
-    if (i < data_ov002_022cf08c.players[player & 1].removedCount) {
+    if (i < gOv002_Duel.players[player & 1].removedCount) {
         Ov002CardWord *c;
-        c = data_ov002_022cf08c.players[player & 1].removed;
+        c = gOv002_Duel.players[player & 1].removed;
         do {
             if (Ov002_CardWordsEqual((int *)c, card))
-                return func_ov002_021c2fdc(player, i);
+                return Ov002_DeleteRemovedCardAt(player, i);
             i++;
             c++;
-        } while (i < data_ov002_022cf08c.players[player & 1].removedCount);
+        } while (i < gOv002_Duel.players[player & 1].removedCount);
     }
     return 0;
 }

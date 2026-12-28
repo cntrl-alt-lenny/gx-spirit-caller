@@ -2040,7 +2040,8 @@ class TestDelinksEntrySections(unittest.TestCase):
     """A file with several functions, or its own data, needs every range.
 
     Each test runs the tool itself on a real unit (three functions and a .bss
-    object), changing only the USA symbol data it reads.
+    object), changing only the USA symbol data it reads. The object has a real
+    name; `by_address` puts its placeholder back into the source.
     """
 
     ENTRY = (
@@ -2050,7 +2051,8 @@ class TestDelinksEntrySections(unittest.TestCase):
         "#       .bss start:0x0219a804 end:0x0219a80c\n"
     )
 
-    def _run_main(self, *extra, edit_funcs=None, edit_data=None, edit_relocs=None):
+    def _run_main(self, *extra, edit_funcs=None, edit_data=None, edit_relocs=None,
+                  by_address=False):
         """Run a dry-run port; each edit_* changes one USA table in place."""
         def edited(load, edit):
             def wrapper(region):
@@ -2061,8 +2063,17 @@ class TestDelinksEntrySections(unittest.TestCase):
             return wrapper
 
         source = port_to_region.SRC_DIR / "main/Script_InitLightPool.c"
+        read_text = Path.read_text
+
+        def read(path, *args, **kwargs):
+            text = read_text(path, *args, **kwargs)
+            if by_address and path == source:
+                text = text.replace("gScriptLightPool", "data_0219a8e4")
+            return text
+
         out = io.StringIO()
         with (
+            patch.object(Path, "read_text", read),
             patch.object(find_region_siblings, "load_region", edited(
                 find_region_siblings.load_region, edit_funcs)),
             patch.object(port_to_region, "load_region_data_symbols", edited(
@@ -2093,7 +2104,7 @@ class TestDelinksEntrySections(unittest.TestCase):
         self.assertIn(self.ENTRY, out)
 
     def test_symbol_not_yet_named_in_the_target(self):
-        code, out = self._run_main(edit_data=self._forget_data_name)
+        code, out = self._run_main(edit_data=self._forget_data_name, by_address=True)
         self.assertEqual(code, 0)
         self.assertIn("data_0219a804 kind:bss", out)
         self.assertIn(self.ENTRY, out)
@@ -2105,11 +2116,14 @@ class TestDelinksEntrySections(unittest.TestCase):
         self.assertIn("Script_FreeLightPool does not directly follow Script_InitLightPool", out)
 
     def test_unresolved_data_range_is_refused(self):
-        code, out = self._run_main(
-            edit_data=self._forget_data_name, edit_relocs=dict.clear)
-        self.assertEqual(code, 4)
-        self.assertIn("REFUSED", out)
-        self.assertIn(".bss 0x0219a8e4-0x0219a8ec", out)
+        for by_address in (True, False):
+            with self.subTest(by_address=by_address):
+                code, out = self._run_main(
+                    edit_data=self._forget_data_name, edit_relocs=dict.clear,
+                    by_address=by_address)
+                self.assertEqual(code, 4)
+                self.assertIn("REFUSED", out)
+                self.assertIn(".bss 0x0219a8e4-0x0219a8ec", out)
 
     def test_refusal_is_reported_in_json(self):
         code, out = self._run_main(

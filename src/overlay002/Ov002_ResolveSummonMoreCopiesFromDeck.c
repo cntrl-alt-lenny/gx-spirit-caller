@@ -1,13 +1,13 @@
 #include "game/ov002_effect_steps.h"
 
 extern int Ov002_AskYesNoAboutCard(int question, int copy);
-extern int Ov002_FindInDeckById(int player, int);
-extern int Ov002_CountFreeMonsterZones(int);
-extern int Ov002_CanSpecialSummon(int);
+extern int Ov002_FindInDeckById(int player, int id);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CanSpecialSummon(int a);
 extern void Ov002_QueueDeckShuffle(int player);
-extern void func_ov002_021e2b3c(void);
-extern void func_ov002_021e2c5c(void);
-extern void func_ov002_0226b054(int player);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
+extern void Ov002_RequestShowOtherDeck(int player);
 extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
 int Ov002_ResolveSummonMoreCopiesFromDeck(Ov002Effect *effect) {
@@ -26,7 +26,7 @@ int Ov002_ResolveSummonMoreCopiesFromDeck(Ov002Effect *effect) {
             Ov002_ShowPrompt(effect->player, MSG_NO_DECK_TARGET);
             return 120;
         }
-        func_ov002_021e2b3c();
+        Ov002_BeginEventGroup();
         DUEL.dialogResult = 1;
         return 126;
     case 127:
@@ -50,10 +50,10 @@ int Ov002_ResolveSummonMoreCopiesFromDeck(Ov002Effect *effect) {
         return 127;
     case 125:
         Ov002_QueueDeckShuffle(effect->player);
-        func_ov002_021e2c5c();
+        Ov002_EndEventGroup();
         return 0;
     case 120:
-        func_ov002_0226b054(1 - effect->player);
+        Ov002_RequestShowOtherDeck(1 - effect->player);
         return 100;
     case 100:
         Ov002_QueueDeckShuffle(effect->player);

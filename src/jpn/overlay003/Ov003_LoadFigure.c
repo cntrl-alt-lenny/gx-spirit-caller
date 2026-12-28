@@ -25,8 +25,8 @@ void Ov003_LoadFigure(Janken *janken, int side) {
     paths.nanr = buffers[1];
     paths.ncgr = buffers[2];
     paths.nclr = buffers[3];
-    func_0201e78c();
-    if (data_02104b88[index] == 0) {
+    Sprite_DoNothing();
+    if (gSharedState_DuelistIds[index] == 0) {
         if (side != SIDE_PLAYER) {
             looks = gSharedState.opponentLooks;
         } else {
@@ -57,7 +57,7 @@ void Ov003_LoadFigure(Janken *janken, int side) {
         WRITE_BUSTUP_PATHS(part + BUSTUP_SPIRITS);
         Ov003_LoadFigurePart(janken, side, PART_SPIRIT, &paths);
     } else {
-        if (data_02104b88[index] == DUELIST_DON_ZALOOG) {
+        if (gSharedState_DuelistIds[index] == DUELIST_DON_ZALOOG) {
             if (gSave.language == LANGUAGE_JAPANESE) {
                 WRITE_PATHS(gOv003_BustupJNcerFormat, gOv003_BustupJNanrFormat,
                     gOv003_BustupJNcgrFormat, gOv003_BustupJNclrFormat, DUELIST_DON_ZALOOG);
@@ -66,13 +66,13 @@ void Ov003_LoadFigure(Janken *janken, int side) {
                     gOv003_BustupENcgrFormat, gOv003_BustupENclrFormat, DUELIST_DON_ZALOOG);
             }
         } else {
-            WRITE_BUSTUP_PATHS(data_02104b88[index]);
+            WRITE_BUSTUP_PATHS(gSharedState_DuelistIds[index]);
         }
         Ov003_LoadFigurePart(janken, side, 0, &paths);
-        if (!Ov003_HasSpirit(janken, data_02104b88[index])) {
+        if (!Ov003_HasSpirit(janken, gSharedState_DuelistIds[index])) {
             return;
         }
-        switch (data_02104b88[index]) {
+        switch (gSharedState_DuelistIds[index]) {
         case DUELIST_JADEN:
             WRITE_BUSTUP_PATHS(DUELIST_WINGED_KURIBOH);
             Ov003_LoadFigurePart(janken, side, PART_SPIRIT, &paths);

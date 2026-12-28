@@ -1,6 +1,6 @@
 #include "../game/ov006_core.h"
 
-/* Fills the trunk with the cards of a pack, or with every card that the player has seen (0). */
+/* Fills the trunk with the cards of a pack, or with every card that the player has obtained (0). */
 int Ov006_ShowPackCards(CardStore *store, int pack) {
     int i;
 

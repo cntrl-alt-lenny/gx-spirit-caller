@@ -7,7 +7,7 @@ extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 extern int Ov002_GetSlotLevel(int player, int slot);
 extern void Ov002_QueueShowActiveCardEffects(int player, int cardId);
-extern unsigned int func_ov002_021de41c(int, int, int);
+extern unsigned int Ov002_DestroySlotsByCardId(int a, int b, int c);
 
 int Ov002_EndPhaseInfiniteDismissal(int turnPlayer) {
     int side, slot, slotMask;
@@ -31,7 +31,7 @@ int Ov002_EndPhaseInfiniteDismissal(int turnPlayer) {
                 sourcePlayer = turnPlayer;
             }
             Ov002_QueueShowActiveCardEffects(-1, INFINITE_DISMISSAL);
-            func_ov002_021de41c(sourcePlayer, INFINITE_DISMISSAL, slotMask);
+            Ov002_DestroySlotsByCardId(sourcePlayer, INFINITE_DISMISSAL, slotMask);
             DUEL.scanIndex++;
             return 0;
         }

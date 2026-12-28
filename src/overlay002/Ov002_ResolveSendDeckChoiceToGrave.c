@@ -1,25 +1,25 @@
 #include "game/ov002_effect_steps.h"
 
-extern char data_ov002_022d0e6c[];
-extern void Ov002_QueueRemoveFromPlayOrSendToGrave(int player, int copy, int);
-extern void func_ov002_0226b054(int player);
+extern void Ov002_QueueRemoveFromPlayOrSendToGrave(int player, int copy, int opposing);
+extern void Ov002_RequestShowOtherDeck(int player);
 extern void Ov002_RequestCardListChoice(int player, int effectId, int value);
 extern void Ov002_QueueDeckShuffle(int player);
 
+/* The other player picks a card of their Deck to send to the Graveyard; it is removed from play
+ * if it cannot go there. With no pick (a zero reply) the Deck is shown instead. */
 int Ov002_ResolveSendDeckChoiceToGrave(Ov002Effect *effect) {
     switch (EFFECTS.resolveResult) {
     case RESOLVE_BEGIN:
         Ov002_RequestCardListChoice(1 - effect->player, effect->id, 0);
         return 0x7f;
     case 0x7f:
-        if (*(u16 *)(data_ov002_022d0e6c + 0xb0) == 0) {
+        if (DUEL.replyValues[0] == 0) {
             return 0x7e;
         }
-        Ov002_QueueRemoveFromPlayOrSendToGrave(1 - effect->player, *(u16 *)(data_ov002_022d0e6c +
-                0xb2), 1);
+        Ov002_QueueRemoveFromPlayOrSendToGrave(1 - effect->player, DUEL.replyValues[1], 1);
         return 0x7d;
     case 0x7e:
-        func_ov002_0226b054(effect->player);
+        Ov002_RequestShowOtherDeck(effect->player);
         return 0x7d;
     case 0x7d:
         Ov002_QueueDeckShuffle(1 - effect->player);

@@ -6,15 +6,16 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct { int x, y; } Point;
 typedef struct { u32 packed; u16 tile; } ArrowSprite;
-extern char data_ov002_022d0eb8[];
+extern char gOv002_BoardOamManager[];
 extern short gSinCosTable[];
 extern void Touch_GetPoint(int *, int *);
 extern unsigned int Touch_IsHeld(void);
-extern void MTX_Rot22_(int matrix, int, int);
-extern int FX_Atan2Idx(int, int);
-extern int func_ov002_021be1f8(int, int, int);
-extern int Ov002_GetCardAnimationDelay(void *card);
-extern void *Ov002_FetchBoardCardEntry(Ov002BoardEntries *board, int player, int area, int index);
+extern void MTX_Rot22_(int *matrix, int a, int b);
+extern u16 FX_Atan2Idx(int y, int x);
+extern int Ov002_HasAttackOption(int player, int slot, int mode);
+extern int Ov002_GetCardAnimationDelay(Ov002BoardCard *card);
+extern Ov002BoardCard *Ov002_FetchBoardCardEntry(Ov002BoardEntries *board, int player, int area,
+        int index);
 /* A returned point supplies the output pointer before the four arguments. */
 extern Point Ov002_GetBoardPosition(Ov002BoardEntries *out, int board, int player, int area);
 extern int Ov002_CanTouchBoard(Ov002BoardView *board);
@@ -82,31 +83,31 @@ void Ov002_DrawAttackArrows(Ov002BoardView *board) {
                     ARROW_TURN_END;
             y = y + (board->arrowProgress - ARROW_TURN_END) * (end.y - y) / ARROW_TURN_END;
         }
-        MTX_Rot22_((int)matrix, gSinCosTable[(angle >> 4) * 2], gSinCosTable[(angle >> 4) * 2 + 1]);
+        MTX_Rot22_(matrix, gSinCosTable[(angle >> 4) * 2], gSinCosTable[(angle >> 4) * 2 + 1]);
         x -= (angle > 0 && angle <= 0x8000 ? 1 : 0);
         y -= (angle > 0x4000 && angle <= 0xc000 ? 1 : 0);
         arrow.packed = (arrow.packed & 0xfe00ff00) | ((y - 16) & 255) | ((u32)((x - 16) << 23) >>
                 7);
         {
-            int affine = NNS_G2dEntryOamManagerAffine(data_ov002_022d0eb8, matrix);
+            int affine = NNS_G2dEntryOamManagerAffine(gOv002_BoardOamManager, matrix);
             arrow.packed = (arrow.packed & 0xc1fffcff) | 0x100 | (affine << 25);
             arrow.tile = (arrow.tile & ~0x3ff) | 0x131;
         }
-        NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8, &arrow, 1);
+        NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &arrow, 1);
         if (board->arrowProgress > ARROW_TURN_END) {
             start.x -= (angle > 0 && angle <= 0x8000 ? 1 : 0);
             start.y -= (angle > 0x4000 && angle <= 0xc000 ? 1 : 0);
             arrow.packed = (arrow.packed & 0xfe00ff00) | ((start.y - 16) & 255) | ((u32)((start.x -
                     16) << 23) >> 7);
             arrow.tile = (arrow.tile & ~0x3ff) | 0x139;
-            NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8, &arrow, 1);
+            NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &arrow, 1);
         }
     }
     if (board->attackerMask < 0) {
         board->attackerMask = 0;
         for (int slot = 0; slot < MONSTER_SLOTS; slot++) {
             if (SLOT(board->attacker, slot).card.id) {
-                if (func_ov002_021be1f8(board->attacker, slot, 1)) {
+                if (Ov002_HasAttackOption(board->attacker, slot, 1)) {
                     board->attackerMask |= 1 << slot;
                 }
             }
@@ -136,6 +137,6 @@ void Ov002_DrawAttackArrows(Ov002BoardView *board) {
         arrow.packed = (arrow.packed & 0xc1fffcff) |
                 (board->attacker == (DUEL_INFO.localPlayer ^ 1) ? 0x30000000 : 0);
         arrow.tile = (arrow.tile & ~0x3ff) | 0x129;
-        NNS_G2dEntryOamManagerOam(data_ov002_022d0eb8, &arrow, 1);
+        NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &arrow, 1);
     }
 }

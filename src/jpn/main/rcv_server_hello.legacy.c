@@ -1,31 +1,38 @@
+/* Reads the server's hello. When it gives back the session id we sent, the session is resumed;
+ * otherwise the old session is forgotten, and a new id, if there is one, is kept: 32 bytes are
+ * copied whatever length it has. */
 #include <runtime/string.h>
 
-extern void func_02094688(const void *src, void *dst, int size);
+#include "../game/cps.h"
+
 extern void purge_session(void *packet);
 
-void rcv_server_hello(unsigned char *self, unsigned char *data) {
-    unsigned int active;
+void rcv_server_hello(CpsSsl *ssl, u8 *p) {
+    unsigned int offered;
     unsigned int length;
-    data += 2;
-    func_02094688(data, self + 0x54, 0x20);
-    data += 0x20;
-    active = self[0x30];
-    length = *data++;
-    if (active && length == 0x20 && memcmp(self + 0x74, data, 0x20) == 0) {
-        self[0x31] = 1;
+
+    /* The protocol version is not looked at. */
+    p += 2;
+    func_02094688(p, ssl->serverRandom, CPS_SSL_RANDOM_SIZE);
+    p += CPS_SSL_RANDOM_SIZE;
+    offered = ssl->hasSessionId;
+    length = *p++;
+    if (offered && length == CPS_SSL_SESSION_ID_SIZE &&
+        memcmp(ssl->at74.sessionId, p, CPS_SSL_SESSION_ID_SIZE) == 0) {
+        ssl->resumed = 1;
     } else {
-        if (active) {
-            purge_session(self);
+        if (offered) {
+            purge_session(ssl);
         }
         if (length == 0) {
-            self[0x30] = 0;
+            ssl->hasSessionId = 0;
         } else {
-            func_02094688(data, self + 0x74, 0x20);
-            self[0x30] = 1;
+            func_02094688(p, ssl->at74.sessionId, CPS_SSL_SESSION_ID_SIZE);
+            ssl->hasSessionId = 1;
         }
-        self[0x31] = 0;
+        ssl->resumed = 0;
     }
-    data += length;
-    *(unsigned short *)(self + 0x32) = (data[0] << 8) + data[1];
-    self[0x455] = 2;
+    p += length;
+    ssl->cipherSuite = (p[0] << 8) + p[1];
+    ssl->state = CPS_SSL_SERVER_HELLO;
 }

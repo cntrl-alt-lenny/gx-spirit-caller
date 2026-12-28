@@ -12,7 +12,7 @@ int Ov002_AiHasNoOwnSummonEvent(Ov002Effect *effect) {
         case 0x1f:
         case 0x20:
         case 0x21:
-            if ((data_ov002_022ce7a4[i].player ^ data_ov002_022ce7a4[i].bit16) == effect->player) {
+            if ((gOv002_Chain_EventDetails[i].player ^ gOv002_Chain_EventDetails[i].bit16) == effect->player) {
                 return 0;
             }
             break;

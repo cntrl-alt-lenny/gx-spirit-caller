@@ -1,16 +1,13 @@
-/* A negative index changes all bits at once. */
-struct Obj02026f28 {
-    char _pad[0x158];
-    unsigned int flags;
-};
+#include "game/script_objects.h"
 
-int Script_SetModelPaletteSkipMask(struct Obj02026f28 *obj, int idx, int value) {
-    if (idx < 0) {
-        obj->flags = value ? (unsigned int)-1 : 0u;
-    } else if (value) {
-        obj->flags = obj->flags | (1u << idx);
+/* A negative index changes all bits at once. */
+int Script_SetModelPaletteSkipMask(ScriptModel *model, int index, int on) {
+    if (index < 0) {
+        model->paletteSkipMask = on ? (u32)-1 : 0u;
+    } else if (on) {
+        model->paletteSkipMask = model->paletteSkipMask | (1u << index);
     } else {
-        obj->flags = obj->flags & ~(1u << idx);
+        model->paletteSkipMask = model->paletteSkipMask & ~(1u << index);
     }
     return 1;
 }

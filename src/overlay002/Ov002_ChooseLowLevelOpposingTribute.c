@@ -4,11 +4,11 @@
 enum { SCREEN_PICK_TRIBUTE = 0x28, SCREEN_CANCEL_TRIBUTES = 0x29 };
 
 extern int Ov002_AskYesNo(int text);
-extern void func_ov002_022592ec(int filter);
+extern void func_ov002_022592ec(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_FilterLowLevelOpposingTribute(int player, int area, int index);
 extern int Ov002_ChooseSummonTributes(void);
-extern void Ov002_AiPickTarget(int player, int policy, int (*filter)());
+extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
 
 int Ov002_ChooseLowLevelOpposingTribute(void) {
     if (SUMMON.specialSummon) {
@@ -31,7 +31,7 @@ int Ov002_ChooseLowLevelOpposingTribute(void) {
             if (PLAYER_TYPE[SUMMON.player] == COMPUTER_PLAYER) {
                 Ov002_AiPickTarget(SUMMON.player, SUMMON.card, Ov002_FilterLowLevelOpposingTribute);
             } else {
-                func_ov002_022592ec((int)Ov002_FilterLowLevelOpposingTribute);
+                func_ov002_022592ec(Ov002_FilterLowLevelOpposingTribute);
             }
             SUMMON.phase++;
             return 0;

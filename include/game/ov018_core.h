@@ -5,7 +5,7 @@
  * the menu with "Continue" and "New Game", or only "New Game" when there is no saved game. A new
  * game asks before it erases the old one. The scene also ends when the music does.
  *
- * The files are in /Title; the table of scenes in main (data_020c4204) calls it "title". */
+ * The files are in /Title; the table of scenes in main (gSceneTable) calls it "title". */
 #ifndef GAME_OV018_CORE_H_
 #define GAME_OV018_CORE_H_
 
@@ -31,7 +31,7 @@ extern char *gOv018_BgFiles[VERSIONS][BG_FILES];
 /* One table {ncgr, nclr, nanr, ncer}[language][set] of paths, reached through a label for each
  * column. */
 extern char *gOv018_SpriteNcgrFiles[][SPRITE_SETS][4], *gOv018_SpriteNclrFiles[][SPRITE_SETS][4],
-    *gOv018_SpriteNanrFiles[][SPRITE_SETS][4], *data_ov018_021ad7a4[][SPRITE_SETS][4];
+    *gOv018_SpriteNanrFiles[][SPRITE_SETS][4], *gOv018_SpriteNcerFiles[][SPRITE_SETS][4];
 
 /* How wide the words of the menu are in each language, in pixels. */
 extern const u16 gOv018_ContinueWidths[LANGUAGES], gOv018_SelectedContinueWidths[LANGUAGES];

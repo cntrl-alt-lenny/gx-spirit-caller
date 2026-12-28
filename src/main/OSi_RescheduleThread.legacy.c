@@ -12,10 +12,10 @@ struct Scheduler {
     Thread *first;
     void (*callback)(Thread *, Thread *);
 };
-extern int data_021a63bc;
+extern int gOsSchedulerLockCount;
 extern struct Scheduler gOsThreadInfo;
-extern Thread **data_021a63c8;
-extern void (*data_021a63c4)(Thread *, Thread *);
+extern Thread **gOsCurrentThreadPtr;
+extern void (*gOsSwitchThreadCallback)(Thread *, Thread *);
 extern struct s_020919ac_node * OS_SelectThread(void);
 extern int OS_SaveContext(Thread *);
 extern void OS_LoadContext(Thread *);
@@ -27,7 +27,7 @@ void OSi_RescheduleThread(void) {
     Thread *old;
     Thread *next;
 
-    if (data_021a63bc != 0) {
+    if (gOsSchedulerLockCount != 0) {
         return;
     }
     s = &gOsThreadInfo;
@@ -35,7 +35,7 @@ void OSi_RescheduleThread(void) {
         s->pending = 1;
         return;
     }
-    old = *data_021a63c8;
+    old = *gOsCurrentThreadPtr;
     next = OS_SelectThread();
     if (old == next) {
         return;
@@ -46,8 +46,8 @@ void OSi_RescheduleThread(void) {
     if (old->flag != 2 && OS_SaveContext(old) != 0) {
         return;
     }
-    if (data_021a63c4 != 0) {
-        data_021a63c4(old, next);
+    if (gOsSwitchThreadCallback != 0) {
+        gOsSwitchThreadCallback(old, next);
     }
     if (s->callback != 0) {
         s->callback(old, next);

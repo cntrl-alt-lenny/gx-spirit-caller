@@ -1,10 +1,10 @@
 #include "game/ov002_command.h"
 
-extern int data_ov002_022cd73c[];
-extern void func_ov002_0229cd40(void *entry); /* Empty in EUR. */
+extern int gOv002_DuelInfo[];
+extern void func_ov002_0229cd40(Ov002Command *entry); /* Empty in EUR. */
 
 void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c) {
-    if (data_ov002_022cd73c[2] == 3) {
+    if (gOv002_DuelInfo[2] == 3) {
         return;
     }
     if (COMMAND_QUEUE.count >= DUEL_QUEUE_CAPACITY) {

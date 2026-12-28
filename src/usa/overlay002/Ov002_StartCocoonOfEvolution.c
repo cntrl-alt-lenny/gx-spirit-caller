@@ -4,9 +4,9 @@
  */
 
 extern char data_ov002_022d008c[];
-extern void Ov002_QueueSetPlayerFlag(void *player, int bit, int enabled);
+extern void Ov002_QueueSetPlayerFlag(int player, int bit, int enabled);
 
 int Ov002_StartCocoonOfEvolution(void) {
-    Ov002_QueueSetPlayerFlag(((void **)data_ov002_022d008c)[860], 17, 1);
+    Ov002_QueueSetPlayerFlag(((int *)data_ov002_022d008c)[860], 17, 1);
     return 1;
 }

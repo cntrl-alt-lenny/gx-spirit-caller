@@ -15,13 +15,13 @@ struct Alarm {
 };
 
 extern void OSi_InsertAlarm(Alarm *alarm, u64 time);
-extern void func_02093b08(void);
+extern void OS_HaltForever(void);
 
 void OS_SetAlarm(Alarm *alarm, u64 delay, void (*handler)(void *), void *arg) {
     int irq;
 
     if (alarm == 0 || alarm->handler != 0) {
-        func_02093b08();
+        OS_HaltForever();
     }
     irq = OS_DisableIrq();
     alarm->period = 0;

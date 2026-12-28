@@ -9,7 +9,7 @@
 #define REGION_IO 0x04000000
 #define REGION_CARTRIDGE 0x08000000
 
-extern void func_02093bfc(void); /* stops for good */
+extern void OS_HaltForever(void); /* stops for good */
 
 /* Stops the game if DMA channel 0 is asked to read from the registers or from the cartridge slot
  * (or anything above it), at the start or at the end of the copy. */
@@ -32,6 +32,6 @@ void MIi_CheckDma0SourceAddress(u32 channel, u32 source, u32 size, u32 direction
 
     if (region == REGION_IO || region >= REGION_CARTRIDGE || REGION(source) == REGION_IO ||
         REGION(source) >= REGION_CARTRIDGE) {
-        func_02093bfc();
+        OS_HaltForever();
     }
 }

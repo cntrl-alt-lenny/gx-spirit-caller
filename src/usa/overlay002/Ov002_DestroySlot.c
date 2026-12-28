@@ -1,8 +1,9 @@
-/* Ov002_DestroySlot: test bit (arg2 + arg1*16) of the mask returned by
- * Ov002_DestroySlots. */
-#include "ov002_core.h"
-extern int Ov002_DestroySlots(int a, int mask);
-int Ov002_DestroySlot(int arg0, int arg1, int arg2) {
-    int mask = 1 << (arg2 + arg1 * 16);
-    return (Ov002_DestroySlots(arg0, mask) & mask) != 0;
+#include "../game/ov002_chain.h"
+
+extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
+
+/* Tries to destroy the card in one slot. Returns 1 if the slot is in the mask of changed slots. */
+int Ov002_DestroySlot(Ov002Effect *effect, int player, int slot) {
+    int mask = 1 << (slot + player * 16);
+    return (Ov002_DestroySlots(effect, mask) & mask) != 0;
 }

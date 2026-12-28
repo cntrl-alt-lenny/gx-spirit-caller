@@ -52,7 +52,7 @@ int Ov004_JoinWarpNetwork(void) {
             }
         }
     } while (running);
-    func_020933bc(&alarm);
+    Os_CancelAlarm(&alarm);
     while (Ov004_TakeWarpMessage() != 0) {
     }
     if (result > 0) {

@@ -28,7 +28,7 @@ typedef struct {
 } Obj;
 
 extern int LoadQueue_AddOrReplace(Req *entry);
-extern void Script_FinishBackgroundLoad(void *p);
+extern void Script_FinishBackgroundLoad(void *arg);
 
 int Script_QueueBackgroundLoad(Obj *object) {
     Req r;

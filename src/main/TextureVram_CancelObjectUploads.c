@@ -8,7 +8,7 @@ typedef struct {
 
 typedef struct {
     int _pad0[2];
-    int key;
+    struct Object3d *key;
     int _pad1[3];
 } Entry;
 
@@ -24,10 +24,10 @@ typedef struct {
 } Globals;
 
 extern Queue data_0218fcc8;
-extern Globals data_0218cbc8;
+extern Globals gTextureVram;
 
-int TextureVram_CancelObjectUploads(int key) {
-    Globals *state = &data_0218cbc8;
+int TextureVram_CancelObjectUploads(struct Object3d *key) {
+    Globals *state = &gTextureVram;
     u16 i = data_0218fcc8.head;
 
     if (i != data_0218fcc8.tail) {

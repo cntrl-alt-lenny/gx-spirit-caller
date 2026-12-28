@@ -4,8 +4,8 @@ enum { MASK_OF_RESTRICT = 0x13f2 };
 
 extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CountFreeMonsterZonesUncapped(int self);
-extern int func_ov002_021c37e4(int side, int copy);
-extern int Ov002_CountEnabledSpellTrapsCounterAtLeast(int, int, int);
+extern int Ov002_GetHandCardLevel(int side, int copy);
+extern int Ov002_CountEnabledSpellTrapsCounterAtLeast(int player, int id, int minimum);
 
 int Ov002_CanUseAncientGearCastle(int player, int copy) {
     if (Ov002_CountActiveCards(MASK_OF_RESTRICT) > 0) {
@@ -15,7 +15,7 @@ int Ov002_CanUseAncientGearCastle(int player, int copy) {
         goto fail;
     }
     {
-        int level = func_ov002_021c37e4(player, copy);
+        int level = Ov002_GetHandCardLevel(player, copy);
 
         if (level < 5) {
             goto fail;

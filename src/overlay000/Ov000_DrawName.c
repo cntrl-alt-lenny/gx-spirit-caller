@@ -2,7 +2,7 @@
 #include "game/ov000_story.h"
 
 void Ov000_DrawName(char *name) {
-    StoryWindow *window = &data_ov000_021c75c4;
+    StoryWindow *window = &gOv000_Story_Window;
     int tiles;
     int memory;
 

@@ -1,49 +1,45 @@
-typedef struct {
-    char pad[0x68];
-    char *base;
-    char pad6c[7];
-    signed char state;
-} Obj;
+#include <game/sockets.h>
 
-extern int SOCLi_AllocWriteBuffer(void *socket, int requested, int maximum, int *offset, int flags);
-extern int SOCLi_ExecWriteCommand(Obj *a, char *buf, int len, int off, unsigned short port,
-    int addr, int flags);
-
-int SOCLi_WriteBuffer(Obj *a, char *b, int c, unsigned short d, int e, int f) {
-    char *base = a->base;
-    char *inner = *(char **)(base + 0x10c);
-    int length = *(int *)(inner + 0x48);
+/* Queues data for sending and returns how much. With bit 0 of wait it goes on until all is queued.
+ * Otherwise it queues once what fits, or gives SOCL_ERROR_WOULD_BLOCK when there is room for less
+ * than `minimum`: all of it or one segment, a datagram always whole. */
+int SOCLi_WriteBuffer(Socket *socket, char *data, int size, u16 remotePort, int remoteAddress,
+                      int wait) {
+    SendPipe *sendPipe = socket->sendPipe;
+    Socket *sender = sendPipe->socket;
+    int sendBufferSize = sender->cps.sendBuffer.size;
     int count;
     int total = 0;
-    int limit;
+    int minimum;
     int offset;
 
-    if (a->state == 1) {
-        if (c > length - 0x2a) {
-            return -0x23;
+    if (socket->type == SOCKET_DATAGRAM) {
+        if (size > sendBufferSize - SOCKET_DATAGRAM_HEADER_SIZE) {
+            return SOCL_ERROR_TOO_LONG;
         }
-        limit = c;
+        minimum = size;
     } else {
-        limit = length - 0x36;
-        if (c <= limit) {
-            limit = c;
+        minimum = sendBufferSize - SOCKET_STREAM_HEADER_SIZE;
+        if (size <= minimum) {
+            minimum = size;
         }
     }
-    while (c > 0) {
-        count = SOCLi_AllocWriteBuffer(a, c, limit, &offset, f);
+    while (size > 0) {
+        count = SOCLi_AllocWriteBuffer(socket, size, minimum, &offset, wait);
         if (count > 0) {
-            if (SOCLi_ExecWriteCommand(a, b, count, offset, d, e, f) <= 0) {
-                return -6;
+            if (SOCLi_ExecWriteCommand(socket, data, count, offset, remotePort, remoteAddress,
+                                       wait) <= 0) {
+                return SOCL_ERROR_WOULD_BLOCK;
             }
-            b += count;
-            c -= count;
+            data += count;
+            size -= count;
             total += count;
         }
-        if (!(f & 1)) {
+        if (!(wait & 1)) {
             if (count > 0) {
                 break;
             }
-            return -6;
+            return SOCL_ERROR_WOULD_BLOCK;
         }
     }
     return total;

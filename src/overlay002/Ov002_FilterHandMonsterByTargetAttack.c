@@ -1,34 +1,28 @@
 #include "game/ov002_duel.h"
-
-struct St {
-    u16 f0;
-    u16 f2_0 : 1;
-    u16 f2_rest : 15;
-    u16 f4[4];
-    u16 fc;
-};
+#include "game/ov002_effect.h"
 
 struct Ce288 {
     char pad[0x48c];
-    struct St *st;
+    Ov002Effect *st;
 };
 
-extern struct Ce288 data_ov002_022ce288;
+extern struct Ce288 gOv002_Chain;
 
 extern int Card_GetAttackOrUnknown(int id);
 extern int Card_IsMonster(int id);
-extern int Ov002_CountFittingSlotsOf(int effect, int player);
+extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
 
-int Ov002_FilterHandMonsterByTargetAttack(u32 player, int kind, int idx) {
-    if (player != data_ov002_022ce288.st->f2_0) {
+/* targets[2] of the effect keeps the ATK of the hand card under test. */
+int Ov002_FilterHandMonsterByTargetAttack(int player, int kind, int idx) {
+    if (player != gOv002_Chain.st->player) {
         return 0;
     }
     if (kind == 11) {
-        u32 id = data_ov002_022cf16c.players[player & 1].hand[idx].id;
-        data_ov002_022ce288.st->fc = Card_GetAttackOrUnknown(id);
+        u32 id = gOv002_Duel.players[player & 1].hand[idx].id;
+        gOv002_Chain.st->targets[2] = Card_GetAttackOrUnknown(id);
         if (Card_IsMonster(id) != 0) {
-            if (data_ov002_022ce288.st->fc != 0xffff) {
-                if (Ov002_CountFittingSlotsOf((int)data_ov002_022ce288.st, 1 - player) != 0) {
+            if (gOv002_Chain.st->targets[2] != 0xffff) {
+                if (Ov002_CountFittingSlotsOf(gOv002_Chain.st, 1 - player) != 0) {
                     return 0x800;
                 }
             }

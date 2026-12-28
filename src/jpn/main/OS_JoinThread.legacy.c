@@ -1,13 +1,14 @@
 #include <nitro/os_irq.h>
+#include <nitro/os_thread.h>
 
-typedef int OSIntrMode;
-extern void OS_SleepThread(void *p);
+extern void OS_SleepThread(void *queue);
 
-void OS_JoinThread(char *self) {
-    OSIntrMode old = OS_DisableIrq();
+/* Waits until the thread has ended. */
+void OS_JoinThread(OSThread *thread) {
+    int irq = OS_DisableIrq();
 
-    if (*(int *)(self + 0x64) != 2) {
-        OS_SleepThread(self + 0x9c);
+    if (thread->state != OS_THREAD_ENDED) {
+        OS_SleepThread(&thread->joiners);
     }
-    OS_RestoreIrq(old);
+    OS_RestoreIrq(irq);
 }

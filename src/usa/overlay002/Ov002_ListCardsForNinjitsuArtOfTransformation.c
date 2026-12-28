@@ -1,63 +1,49 @@
-#include "game/ov002_areas.h"
+#include "../game/ov002_effect_steps.h"
 
-typedef unsigned int u32;
-struct Slot { u32 id:13; u32 flag:1; u32 pad:8; u32 index:8; u32 rest:2; };
-extern char data_ov002_022cf08c[];
-extern char data_ov002_022cf098[];
-extern char data_ov002_022cf09c[];
-extern unsigned int Card_GetType(int id);
-extern unsigned int Card_GetLevel(int id);
-extern unsigned int func_ov002_021c37e4(int side, int copy);
-extern int func_ov002_021ca360(int arg0, int arg1);
+extern u32 Card_GetType(int id);
+extern u32 Card_GetLevel(int id);
+extern int Ov002_GetHandCardLevel(int side, int copy);     /* the Level of a copy in the hand */
+extern int Ov002_CanSpecialSummonCard(int player, int cardId);     /* may the player Special Summon it? */
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
-void Ov002_ListCardsForNinjitsuArtOfTransformation(int player, int unused, int limitArg) {
-    unsigned int limit = limitArg;
-    int offset = (player & 1) * 0x868;
-    unsigned int i = 0;
-    if (i < *(unsigned int *)(data_ov002_022cf098 + offset)) {
-        int id;
-        struct Slot *row;
-        char *base = data_ov002_022cf08c + offset;
-        row = (struct Slot *)(base + 0x120);
+
+/* Lists the monsters of types 10, 11 and 16 in the hand and the Deck up to a Level, which is that
+ * of the tribute plus 3. Copies marked by Parasite Paracide are left out. */
+void Ov002_ListCardsForNinjitsuArtOfTransformation(int player, int unusedEffectId,
+        int maxLevelArg) {
+    u32 maxLevel = maxLevelArg;
+    u32 i = 0;
+
+    if (i < DUEL.players[player & 1].handCount) {
         do {
-            id = row->id;
-            unsigned int type = Card_GetType(id);
+            int id = DUEL.players[player & 1].hand[i].id;
+            u32 type = Card_GetType(id);
+
             if (type == 10 || type == 11 || type == 16) {
-                if (func_ov002_021c37e4(player, row->index * 2 + row->flag) <= limit) {
-                    if (func_ov002_021ca360(player, id) != 0) {
-                        if (Ov002_SlotHasEffectValue(player, PLAYER_EFFECTS, 0x12a1, row->index *
-                                2 + row->flag) == 0) {
-                            Ov002_AddToCardList(player, HAND, i);
-                        }
-                    }
+                if (Ov002_GetHandCardLevel(player, COPY(DUEL.players[player & 1].hand[i])) <=
+                                maxLevel &&
+                        Ov002_CanSpecialSummonCard(player, id) != 0 &&
+                        Ov002_SlotHasEffectValue(player, PLAYER_EFFECTS, PARASITE_PARACIDE,
+                                COPY(DUEL.players[player & 1].hand[i])) == 0) {
+                    Ov002_AddToCardList(player, HAND, i);
                 }
             }
             i++;
-            row++;
-        } while (i < *(unsigned int *)(base + 0xc));
+        } while (i < DUEL.players[player & 1].handCount);
     }
     i = 0;
-    if (i < *(unsigned int *)(data_ov002_022cf09c + offset)) {
-        int id;
-        struct Slot *row;
-        char *base = data_ov002_022cf08c + offset;
-        row = (struct Slot *)(base + 0x260);
+    if (i < DUEL.players[player & 1].deckCount) {
         do {
-            id = row->id;
-            unsigned int type = Card_GetType(id);
+            int id = DUEL.players[player & 1].deck[i].id;
+            u32 type = Card_GetType(id);
+
             if (type == 10 || type == 11 || type == 16) {
-                if (Card_GetLevel(id) <= limit) {
-                    if (func_ov002_021ca360(player, id) != 0) {
-                        if (Ov002_SlotHasEffectValue(player, PLAYER_EFFECTS, 0x12a1, row->index *
-                                2 + row->flag) == 0) {
-                            Ov002_AddToCardList(player, DECK, i);
-                        }
-                    }
+                if (Card_GetLevel(id) <= maxLevel && Ov002_CanSpecialSummonCard(player, id) != 0 &&
+                        Ov002_SlotHasEffectValue(player, PLAYER_EFFECTS, PARASITE_PARACIDE,
+                                COPY(DUEL.players[player & 1].deck[i])) == 0) {
+                    Ov002_AddToCardList(player, DECK, i);
                 }
             }
             i++;
-            row++;
-        } while (i < *(unsigned int *)(base + 0x10));
+        } while (i < DUEL.players[player & 1].deckCount);
     }
 }

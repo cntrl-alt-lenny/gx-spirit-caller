@@ -13,7 +13,7 @@ int Ov006_UpdateListInput(ListPage *page) {
     int newCard = 0;
     ScrollBar *scrollBar = &gOv005_ScrollBar;
     CardStore *cards = &gOv006_CardStore;
-    Popup *popup = &data_ov006_0225df3c;
+    Popup *popup = &gOv006_Popup;
     Dialog *dialog = &gOv006_Dialog;
     Drag *drag = &gOv006_Drag;
     int n;
@@ -650,7 +650,7 @@ checkTime:
         card = Ov006_GetShownCard(cards, page->list, n, current->pictures);
     }
     valid = Card_WasObtained(card);
-    n = func_0202bb54(card);
+    n = Card_HasDuelUseMark(card);
     Ov006_SetModelCard(&gOv006_ModelView, valid && n ? card : 0);
     if (!Ov006_IsCardInfoShown(&gOv006_CardInfo)) {
         Ov006_ShowCardInfo(&gOv006_CardInfo, 1);

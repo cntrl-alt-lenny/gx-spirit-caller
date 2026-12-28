@@ -16,7 +16,7 @@ struct F02204964_Self {
     struct F02204964_F2 f2;
 };
 
-extern int Ov002_CountMonsters(int v);
+extern int Ov002_CountMonsters(int player);
 
 int Ov002_CanActivateSpiritsInvitation(struct F02204964_Self *self) {
     return Ov002_CountMonsters(1 - self->f2.bit0) != 0;

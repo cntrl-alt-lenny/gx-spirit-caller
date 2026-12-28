@@ -1,6 +1,6 @@
 #include "../game/ov009_core.h"
 
-extern u32 data_020f8a50[];                 /* the script of the scene */
+extern u32 gKeypadSceneScript[];                 /* the script of the scene */
 
 /* Clears the keypad, starts the script and loads the graphics of the touch screen. */
 int Ov009_InitKeypad(Keypad *keypad) {
@@ -13,9 +13,9 @@ int Ov009_InitKeypad(Keypad *keypad) {
     keypad->price = 0;
     keypad->column = 1;
     keypad->row = 0;
-    keypad->script = Script_Open(data_020f8a50);
+    keypad->script = Script_Open(gKeypadSceneScript);
     Script_Start(keypad->script);
     Ov009_LoadKeypadGraphics(keypad);
-    func_ov009_021ab6d4(&gOv009_Display, 0);
+    Ov009_SetDisplayCardShown(&gOv009_Display, 0);
     return 1;
 }

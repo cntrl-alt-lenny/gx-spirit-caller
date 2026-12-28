@@ -1,29 +1,16 @@
-/* The block starts at 0xdf4 of the context: the compiler splits an address this large into +0x1f4
- * and +0xc00 and adds the member's own offset to the second part. func_020326d0 is the same.
- */
-typedef struct {
-    int words[3];
-} Entry;
+#include "../game/wifi_session.h"
 
-typedef struct {
-    char pad0[0x40];
-    char profile[0x40];
-    Entry *entries;
-    char pad84[0x50];
-} Block;
+extern void func_02052be4(DwcUserData *userData, DwcRecord *record);
 
-typedef struct {
-    char pad0[0xdf4];
-    Block block;
-    void (*callback)(void *arg, int index);
-} Context;
+/* The library's callback for a removed friend (DwcRemovedCallback); `arg` is the session. Hands the
+ * record that stays to func_02052be4, then tells the game. */
+void func_02032944(int removedIndex, int sameAsIndex, int arg) {
+    WifiSession *session = (WifiSession *)arg;
+    WifiPlayer *player = &session->player;      /* the original adds the two offsets one by one */
 
-extern int func_02052be4(void *profile, void *entry);
-
-void func_02032944(void *arg, int index, Context *context) {
-    Block *block = &context->block;
-
-    func_02052be4(block->profile, &block->entries[index]);
-    if (context->callback == 0) return;
-    context->callback(arg, index);
+    func_02052be4(&player->userData, &player->friends[sameAsIndex]);
+    if (session->friendRemovedCallback == 0) {
+        return;
+    }
+    session->friendRemovedCallback(removedIndex, sameAsIndex);
 }

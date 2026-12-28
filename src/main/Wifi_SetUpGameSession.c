@@ -1,71 +1,44 @@
-/* Wifi_SetUpGameSession: sequential subsystem-setup sequence. Each step gets a
- * fresh handle via func_0203268c() (never cached across calls) and
- * configures it. Bails with -1 (calling func_02093bfc() first) if either
- * the initial Wifi_InitSession or the final func_020335d4 call reports a
- * negative result.
- */
+#include "game/wifi_session.h"
 
-extern void *func_0203268c(void);
-extern int   Wifi_InitSession(void *ctx, int count, void *alloc, void *finish);
-extern void  func_02093bfc(void);
-extern void  func_020335c8(void *obj, int a, int b);
-extern int func_02032e80(void *obj, unsigned int value);
-extern void  func_020335b8(void *ctx, int n, void *a, void *b);
-extern void  func_02032f74(void *obj, void (*value)(void));
-extern int   Link_GetLocalPlayerId(void);
-extern void  func_02033a48(void *ctx, int n, void *addr);
-extern int   func_020335d4(void *ctx, int count, int stride);
+extern void OS_HaltForever(void);
+extern int Link_GetLocalPlayerId(void);
+extern void *Wifi_Alloc(int size, int align);
+extern void func_020341a4(void *block);
+extern void Wifi_ClearLinkReady(int error, int errorCode, int errorType);
 
-extern void *func_02034194(int a, int b, int _unused, int d);
-extern void func_020341a4(void *p);
-extern void func_02034430(void);
+extern char gWifiGameName[];            /* the game name */
+extern char data_020fe478[];            /* the secret key */
 
-extern unsigned char data_020fe46c;
-extern unsigned char data_020fe478;
+#define GAME_CODE 0x4159584a            /* "AYXJ" */
 
-int Wifi_SetUpGameSession(void *p) {
-    void *ctx;
-    int r;
-    char *r4;
+/* This game's session: 60 friends, matches of two, and an empty message to keep them alive. */
+int Wifi_SetUpGameSession(LinkTask *task) {
     int result;
+    LinkPacket *keepAlive;
 
-    ctx = func_0203268c();
-    r = Wifi_InitSession(ctx, 0x3c, func_02034194, func_020341a4);
-    if (r < 0) {
-        func_02093bfc();
+    result = Wifi_InitSession(Wifi_GetSession(), 60, Wifi_Alloc, func_020341a4);
+    if (result < 0) {
+        OS_HaltForever();
         return -1;
     }
 
-    ctx = func_0203268c();
-    func_020335c8(ctx, 0, 0);
+    Wifi_SetSocketBufferSizes(Wifi_GetSession(), 0, 0);
+    Wifi_SetGameCode(Wifi_GetSession(), GAME_CODE);
+    Wifi_SetServiceParameters(Wifi_GetSession(), 10767, gWifiGameName, data_020fe478);
+    Wifi_SetErrorCallback(Wifi_GetSession(), Wifi_ClearLinkReady);
+    Wifi_GetSession()->timeout = 30000;
 
-    ctx = func_0203268c();
-    func_02032e80(ctx, 0x4159584a);
+    keepAlive = &task->keepAlive;
+    task->keepAlive.id = Link_GetLocalPlayerId() << LINK_SENDER_SHIFT;
+    keepAlive->pos = 0;
+    keepAlive->size = 0;
+    keepAlive->flags = LINK_PACKET_FIRST | LINK_PACKET_LAST;
+    Wifi_SetKeepAlive(Wifi_GetSession(), sizeof(LinkPacket), keepAlive);
 
-    ctx = func_0203268c();
-    func_020335b8(ctx, 0x2a0f, &data_020fe46c, &data_020fe478);
-
-    ctx = func_0203268c();
-    func_02032f74(ctx, func_02034430);
-
-    ctx = func_0203268c();
-    *(int *)((char *)ctx + 0xeb0) = 0x7530;
-    r4 = (char *)p + 0x84 + 0x400;
-    result = Link_GetLocalPlayerId();
-    *(unsigned short *)((char *)p + 0x400 + 0x84) = result << 11;
-    *(unsigned short *)(r4 + 2) = 0;
-    *(unsigned short *)(r4 + 4) = 0;
-    *(unsigned char *)(r4 + 6) = 3;
-
-    ctx = func_0203268c();
-    func_02033a48(ctx, 8, r4);
-
-    ctx = func_0203268c();
-    r = func_020335d4(ctx, 2, 0x400);
-    if (r >= 0) {
+    if (Wifi_AllocReceiveBuffers(Wifi_GetSession(), 2, LINK_BUFFER_SIZE) >= 0) {
         return 0;
     }
 
-    func_02093bfc();
+    OS_HaltForever();
     return -1;
 }

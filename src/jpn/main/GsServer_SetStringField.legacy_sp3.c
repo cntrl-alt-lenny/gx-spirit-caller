@@ -1,20 +1,9 @@
-typedef struct {
-    char *a;
-    char *b;
-} key_02068b54_t;
+#include "../game/server_browser.h"
 
-typedef struct {
-    char _0[0x18];
-    void *table;
-} rec_02068b54_t;
+void GsServer_SetStringField(GsServer *server, char *name, char *value) {
+    GsServerKey pair;
 
-extern char *func_0206b488(void *a0, void *a1);
-extern void GsHash_SetItem(void *self, key_02068b54_t *key);
-
-void GsServer_SetStringField(rec_02068b54_t *rec, void *name, void *value) {
-    key_02068b54_t kv;
-
-    kv.a = func_0206b488(0, name);
-    kv.b = func_0206b488(0, value);
-    GsHash_SetItem(rec->table, &kv);
+    pair.name = GsServerList_InternString(0, name);
+    pair.value = GsServerList_InternString(0, value);
+    GsHash_SetItem(server->keys, &pair);
 }

@@ -1,11 +1,11 @@
 #include "game/ov002_summon.h"
 
-extern u16 data_ov002_022cd310[];
+extern u16 gOv002_Summon_List[];
 extern unsigned int Card_GetType(int id);
 extern int Card_IsElementalHero(int id);
 extern int Card_IsAncientGear(int id);
-extern int Ov002_IsZoneUsable(int side, int slot);
-extern int Ov002_FindFreeMonsterZone(int);
+extern int Ov002_IsZoneUsable(int player, int slot);
+extern int Ov002_FindFreeMonsterZone(int arg0);
 extern void Ov002_QueueEffectWithoutValue(int trigger, int copy);
 extern void Ov002_StartNormalSummonOrSet(int player, int copy, int slot, int tributeCount,
         int summonFaceUp);
@@ -210,7 +210,7 @@ int Ov002_RunSummonChoices(void) {
         for (i = 0; i < SUMMON.count; i++) {
             if (player == (unsigned char)SUMMON.list[i] &&
                     Ov002_IsZoneUsable(player, (unsigned char)(SUMMON.list[i] >> 8))) {
-                slot = (unsigned char)(data_ov002_022cd310[i] >> 8);
+                slot = (unsigned char)(gOv002_Summon_List[i] >> 8);
                 break;
             }
         }

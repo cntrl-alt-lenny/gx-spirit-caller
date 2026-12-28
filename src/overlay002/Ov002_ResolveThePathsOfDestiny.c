@@ -1,47 +1,33 @@
 #include "game/ov002_duel.h"
+#include "game/ov002_effect.h"
 
-typedef struct Card {
-    u16 id;
-    u16 side : 1;
-    u16 index : 5;
-    u16 unused2 : 8;
-    u16 flipped : 1;
-    u16 unused3 : 1;
-    u16 unused4 : 5;
-    u16 active : 1;
-    u16 unused5 : 10;
-    u16 pad[9];
-    u16 effect;
-    u16 owner : 1;
-    u16 unused6 : 15;
-} Card;
 struct State { char pad[0x5a8]; int step; int count; };
-extern struct State data_ov002_022ce288;
+extern struct State gOv002_Chain;
 
-extern int Ov002_DealEffectDamage(Card *card, int side, int amount);
+extern int Ov002_DealEffectDamage(Ov002Effect *effect, int side, int amount);
 extern void Ov002_QueueGainLifePoints(int side, int amount);
-extern void func_ov002_021e2b3c(void);
-extern void func_ov002_021e2c5c(void);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
 extern void Ov002_RequestCoinToss(int player, int slot, int count, int prediction);
-int Ov002_ResolveThePathsOfDestiny(Card *card) {
-    int side = data_ov002_022cf16c.turnPlayer ^ data_ov002_022ce288.count;
-    switch (data_ov002_022ce288.step) {
+int Ov002_ResolveThePathsOfDestiny(Ov002Effect *card) {
+    int side = gOv002_Duel.turnPlayer ^ gOv002_Chain.count;
+    switch (gOv002_Chain.step) {
     case 0x80:
-        data_ov002_022ce288.count = 0;
-        func_ov002_021e2b3c();
+        gOv002_Chain.count = 0;
+        Ov002_BeginEventGroup();
         return 0x7f;
     case 0x7f:
-        Ov002_RequestCoinToss(side, side == card->side ? card->index : -1, 1, 1);
+        Ov002_RequestCoinToss(side, side == card->player ? card->slot : -1, 1, 1);
         return 0x7e;
     case 0x7e:
-        if (data_ov002_022cf16c.replyValues[1] != 0)
+        if (gOv002_Duel.replyValues[1] != 0)
             Ov002_QueueGainLifePoints(side, 2000);
         else
             Ov002_DealEffectDamage(card, side, 2000);
         return 0x7d;
     case 0x7d:
-        if (++data_ov002_022ce288.count < 2) return 0x7f;
-        func_ov002_021e2c5c();
+        if (++gOv002_Chain.count < 2) return 0x7f;
+        Ov002_EndEventGroup();
         return 0;
     }
     return 0;

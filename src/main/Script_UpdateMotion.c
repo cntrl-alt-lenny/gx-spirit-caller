@@ -1,42 +1,45 @@
-typedef struct { int x, y, z; } Vec;
-typedef struct { Vec v; short id; signed char mode; unsigned char flags; } State;
-typedef struct { unsigned int a, b, c; } Entry;
-extern unsigned int Script_GetFrame(void);
-extern int ScriptObject_ReadOperand(void *object, int mode, int operand);
-extern int Script_FreeMotionSlot(int index);
+#include "game/script_objects.h"
+
+typedef struct { u32 a, b, c; } Entry;
+extern u32 Script_GetFrame(void);
 extern void *Script_GetMotionData(int index, int *id);
-extern int (*data_020c6894[])(int, int, State *, Vec *, Vec *);
-int Script_UpdateMotion(char *base, State *state, Vec *out) {
+extern int (*gScriptMotionFunctions[])(int, int, ScriptMotion *, ScriptVec *, ScriptVec *);
+
+int Script_UpdateMotion(ScriptObjectState *object, ScriptMotion *motion, ScriptVec *value) {
     int now;
     int start;
-    Vec target;
-    Vec result;
+    ScriptVec target;
+    ScriptVec result;
     Entry **slot;
     int duration;
     Entry *entry;
+
     now = (int)Script_GetFrame();
-    slot = Script_GetMotionData(state->id, &start);
-    if (slot == 0) return 0;
+    slot = Script_GetMotionData(motion->slot, &start);
+    if (slot == 0) {
+        return 0;
+    }
     entry = *slot;
     duration = (short)entry->a;
-    target.x = (short)ScriptObject_ReadOperand(base, ((entry->a >> 20) & 15), (unsigned short)entry->b) << 4;
-    target.y = (short)ScriptObject_ReadOperand(base, ((entry->a >> 20) & 15), (unsigned short)(entry->b >> 16)) << 4;
-    target.z = (short)ScriptObject_ReadOperand(base, ((entry->a >> 20) & 15), (unsigned short)entry->c) << 4;
+    target.x = (short)ScriptObject_ReadOperand(object, ((entry->a >> 20) & 15), (u16)entry->b) << 4;
+    target.y = (short)ScriptObject_ReadOperand(object, ((entry->a >> 20) & 15),
+        (u16)(entry->b >> 16)) << 4;
+    target.z = (short)ScriptObject_ReadOperand(object, ((entry->a >> 20) & 15), (u16)entry->c) << 4;
     if (duration >= 0) {
         if (now - start >= duration) {
-            if (state->mode == 1) {
+            if (motion->kind == MOTION_SHAKE) {
                 target.x = 0;
                 target.y = 0;
                 target.z = 0;
             }
-            state->v = target;
-            *out = target;
-            Script_FreeMotionSlot(state->id);
-            state->id = -1;
-            state->flags &= ~1;
+            motion->from = target;
+            *value = target;
+            Script_FreeMotionSlot(motion->slot);
+            motion->slot = -1;
+            motion->flags &= ~1;            /* active */
         } else {
-            data_020c6894[state->mode](now - start, duration, state, &target, &result);
-            *out = result;
+            gScriptMotionFunctions[motion->kind](now - start, duration, motion, &target, &result);
+            *value = result;
         }
     }
     return 1;

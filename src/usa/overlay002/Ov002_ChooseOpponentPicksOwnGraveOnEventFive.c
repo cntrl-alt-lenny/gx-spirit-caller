@@ -1,33 +1,18 @@
-#include "game/ov002_areas.h"
-#include "../game/ov002_duel.h"
-
-struct S {
-    u16 f_0;
-    u16 bit0 : 1;
-    u16 mid : 5;
-    u16 kind : 6;
-    u16 rest : 4;
-};
-
-struct D1 {
-    int pad[0x16e];
-    int state;
-};
-
-extern struct D1 data_ov002_022ce1a8;
+#include "../game/ov002_effect_steps.h"
 
 extern void Ov002_RequestCardListChoice(int player, int effectId, int value);
-extern void Ov002_AddListTarget(struct S *self, int arg1, int arg2, int arg3);
 
-int Ov002_ChooseOpponentPicksOwnGraveOnEventFive(struct S *self) {
-    if (self->kind == 5) {
-        switch (data_ov002_022ce1a8.state) {
+/* In the end phase the opponent picks a card from the list. It is recorded as a target in the
+ * grave of the effect's player. Other events need no choice. */
+int Ov002_ChooseOpponentPicksOwnGraveOnEventFive(Ov002Effect *effect) {
+    if (effect->event == EVENT_END_PHASE) {
+        switch (EFFECTS.choiceState) {
         case 0:
-            Ov002_RequestCardListChoice(1 - self->bit0, self->f_0, 0);
-            data_ov002_022ce1a8.state++;
+            Ov002_RequestCardListChoice(1 - effect->player, effect->id, 0);
+            EFFECTS.choiceState++;
             return 0;
         case 1:
-            Ov002_AddListTarget(self, self->bit0, GRAVE, data_ov002_022cf08c.replyValues[1]);
+            Ov002_AddListTarget(effect, effect->player, GRAVE, DUEL.replyValues[1]);
             return 1;
         }
     }

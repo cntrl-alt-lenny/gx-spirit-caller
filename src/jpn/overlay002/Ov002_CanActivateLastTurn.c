@@ -1,21 +1,15 @@
-typedef struct {
-    unsigned short pad;
-    unsigned short side : 1;
-    unsigned short rest : 15;
-} Card;
+#include "../game/ov002_chain.h"
+#include "../game/ov002_turn.h"
 
-extern char data_ov002_022cf08c[];
-extern char data_ov002_022d008c[];
+/* Only in the opponent's turn and with 1000 LP or less. Returns 2 when allowed, else 0. */
+int Ov002_CanActivateLastTurn(Ov002Effect *effect) {
+    unsigned int player = effect->player;
+    int lifePoints = DUEL.players[player & 1].lifePoints;
 
-int Ov002_CanActivateLastTurn(Card *p)
-{
-    unsigned int idx = p->side;
-    int v = *(int *)(data_ov002_022cf08c + (idx & 1) * 0x868);
-
-    if (v > 1000) {
+    if (lifePoints > 1000) {
         return 0;
     }
-    if (*(unsigned int *)(data_ov002_022d008c + 0xcec) == idx) {
+    if (TURN.turnPlayer == player) {
         return 0;
     }
     return 2;

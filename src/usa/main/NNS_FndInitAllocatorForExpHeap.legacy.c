@@ -1,4 +1,4 @@
-extern unsigned char data_020bedb0[];
+extern unsigned char gExpHeapAllocatorFunctions[];
 
 typedef struct {
     void *vtable;
@@ -6,7 +6,7 @@ typedef struct {
 } Object;
 
 void NNS_FndInitAllocatorForExpHeap(Object *allocator, int a, int b) {
-    allocator->vtable = data_020bedb0;
+    allocator->vtable = gExpHeapAllocatorFunctions;
     allocator->a = a;
     allocator->b = b;
     allocator->state = 0;

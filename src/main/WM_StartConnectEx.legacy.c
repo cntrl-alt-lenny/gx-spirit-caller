@@ -1,54 +1,53 @@
+/* WM_StartConnectEx: joins a parent or an access point that a scan has found. */
+#include "game/wireless_library.h"
 #include <nitro/mi.h>
 #include <nitro/os_cache.h>
 #include <nitro/wm.h>
 
-typedef unsigned short u16;
-typedef unsigned int u32;
+typedef struct {
+    unsigned short command;
+    unsigned short pad02;
+    void *parent;
+    unsigned char ssid[0x18];
+    unsigned int unk20;
+    unsigned short pad24;
+    unsigned short unk26;
+} StartConnectCommand;          /* 0x28 bytes */
 
-typedef struct Req {
-    u16 type;
-    u16 pad;
-    void *buf;
-    char data[0x18];
-    u32 w20;
-    u16 pad2;
-    u16 extra;
-    u16 pad3;
-} Req;
+extern void func_02094688(void *src, void *dst, int size);
 
-extern void WMi_SetCallbackTable(int index, int callback);
-extern void func_02094688(void *src, void *dst, int n);
-extern int WMi_SendCommandDirect(void *command, int size);
+/* The first halfword of `parent` is its length in halfwords. `ssid` (guess) may be NULL. What the
+ * last two do is not known. */
+int WM_StartConnectEx(int callback, unsigned short *parent, void *ssid, unsigned int unk20,
+    unsigned short unk26) {
+    StartConnectCommand command;
+    WmWork *work;
+    int result;
 
-int WM_StartConnectEx(int callback, u16 *buf, void *src, u32 w, u16 extra) {
-    Req req;
-    char *st;
-    int r;
-
-    r = WMi_CheckStateEx(1, 2);
-    if (r != 0) {
-        return r;
+    result = WMi_CheckStateEx(1, WM_STATE_IDLE);
+    if (result != 0) {
+        return result;
     }
-    if (buf == 0) {
-        return 6;
+    if (parent == 0) {
+        return WM_ERRCODE_INVALID_PARAM;
     }
-    DC_StoreRange(buf, *buf << 1);
-    st = WMi_GetSystemWork();
-    *(u16 *)(st + 0x150) = 0;
-    *(u32 *)(st + 0x14c) = 0;
-    WMi_SetCallbackTable(0xc, callback);
-    req.type = 0xc;
-    req.buf = buf;
-    if (src != 0) {
-        func_02094688(src, req.data, 0x18);
+    DC_StoreRange(parent, *parent << 1);
+    work = (WmWork *)WMi_GetSystemWork();
+    work->aid = 0;
+    work->connectedAids = 0;
+    WMi_SetCallbackTable(WM_COMMAND_START_CONNECT, callback);
+    command.command = WM_COMMAND_START_CONNECT;
+    command.parent = parent;
+    if (ssid != 0) {
+        func_02094688(ssid, command.ssid, sizeof(command.ssid));
     } else {
-        MI_CpuFill8(req.data, 0, 0x18);
+        MI_CpuFill8(command.ssid, 0, sizeof(command.ssid));
     }
-    req.w20 = w;
-    req.extra = extra;
-    r = WMi_SendCommandDirect(&req, 0x28);
-    if (r == 0) {
-        r = 2;
+    command.unk20 = unk20;
+    command.unk26 = unk26;
+    result = WMi_SendCommandDirect(&command, sizeof(command));
+    if (result == 0) {
+        result = WM_ERRCODE_OPERATING;
     }
-    return r;
+    return result;
 }

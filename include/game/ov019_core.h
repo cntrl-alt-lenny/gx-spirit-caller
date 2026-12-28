@@ -7,7 +7,7 @@
  * says so and the scene ends.
  *
  * The files are in /MyRoom/PDA ("senseki" is a record of results); the table of scenes in main
- * (data_020c4204) calls the scene "duelist list". A duelist is a number from 1 to 95; game text
+ * (gSceneTable) calls the scene "duelist list". A duelist is a number from 1 to 95; game text
  * 0x578 + the number is the name. */
 #ifndef GAME_OV019_CORE_H_
 #define GAME_OV019_CORE_H_
@@ -67,7 +67,7 @@ enum { BUTTON_NONE, BUTTON_GO, BUTTON_BACK };
 
 #define ROWS 6                      /* on the screen */
 #define LIST_ENTRIES 88
-typedef struct {
+typedef struct DuelistList {
     int state;
     int timer;
     int count;
@@ -92,7 +92,7 @@ extern DuelistList gOv019_List;
 /* The number of rows that show an entry. */
 #define SHOWN_ROWS(list) ((list)->count > ROWS ? ROWS : (list)->count)
 
-typedef struct {
+typedef struct DuelistInfo {
     FigureSprites portrait;
     FigureSprites spirit;           /* 0x5c: beside Jaden or Chazz */
     int duelistChanged;             /* 0xb8: the texts have to be drawn */

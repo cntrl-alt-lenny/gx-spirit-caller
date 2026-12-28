@@ -9,16 +9,16 @@ typedef struct {
     unsigned int rest : 27;
 } Flags;
 extern Flags gSave;
-extern int data_ov002_022cd65c[];
-extern const int data_ov002_022ca358[];
-extern const int data_ov002_022ca360[];
+extern int gOv002_DuelInfo[];
+extern const int gOv002_FieldRowStartX[];
+extern const int gOv002_SlotBaseY[];
 extern void Ov002_GetPileBasePosition(Point *out, int player, int area);
 extern void Ov002_GetPileTopPosition(Point *pile, void *obj);
-extern void Ov002_GetHandCardPosition(Point *out, void *hand, int index);
+extern void Ov002_GetHandCardPosition(Point *out, Ov002HandView *hand, int index);
 
 void Ov002_GetBoardPosition(Point *out, Ov002BoardEntries *board, int player, int area, int index) {
     Point point;
-    int other = data_ov002_022cd65c[1] ^ 1;
+    int other = gOv002_DuelInfo[1] ^ 1;
     int isOpponent = player == other;
     int twiceOpponent = isOpponent * 2;
     int direction = 1 - twiceOpponent;
@@ -43,12 +43,12 @@ void Ov002_GetBoardPosition(Point *out, Ov002BoardEntries *board, int player, in
     slot = area + index;
     if (slot < FIELD_SLOT) {
         int rowSide = player == other;
-        point.x = data_ov002_022ca358[rowSide] + (slot % MONSTER_SLOTS) * (direction * 28);
-        point.y = data_ov002_022ca360[rowSide] + (slot / MONSTER_SLOTS) * (direction * 29);
+        point.x = gOv002_FieldRowStartX[rowSide] + (slot % MONSTER_SLOTS) * (direction * 28);
+        point.y = gOv002_SlotBaseY[rowSide] + (slot / MONSTER_SLOTS) * (direction * 29);
     } else if (area <= LAST_MONSTER_SLOT) {
         int rowSide = player == other;
-        point.x = data_ov002_022ca358[rowSide] + (area % MONSTER_SLOTS) * (direction * 28);
-        point.y = data_ov002_022ca360[rowSide];
+        point.x = gOv002_FieldRowStartX[rowSide] + (area % MONSTER_SLOTS) * (direction * 28);
+        point.y = gOv002_SlotBaseY[rowSide];
     } else {
         point.x = 140;
         point.y = 104;

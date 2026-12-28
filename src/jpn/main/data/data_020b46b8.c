@@ -1,5 +1,5 @@
-/* data_020b46b8 (174 bytes, 4-aligned): USA/JPN-only region override, as
- * part of cm-data-inference-12. EUR's own `src/main/data_020b46b8.c`
+/* gPersonMailIds (174 bytes, 4-aligned): USA/JPN-only region override, as
+ * part of cm-data-inference-12. EUR's own `src/main/gPersonMailIds.c`
  * (40-byte opaque flag array) is unrelated content at the same address --
  * a genuine cross-region divergence found and documented in wave 9
  * (docs/research/data/cm-data-inference-9-2026-07-27.md), deferred there
@@ -17,7 +17,7 @@
  * same consumer file unmodified.
  */
 
-const unsigned short data_020b46b8[87] = {
+const unsigned short gPersonMailIds[87] = {
     0, 1, 2, 3, 4, 5, 6, 0,
     8, 9, 0, 0, 10, 11, 12, 13,
     0, 14, 0, 15, 0, 0, 0, 0,

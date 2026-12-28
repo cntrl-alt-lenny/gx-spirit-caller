@@ -1,19 +1,5 @@
 /* Chapter 5. */
-#include "../game/system_work.h"
-
-extern int SysWork_GetPartOfDay(void);
-extern void SysWork_SetMusic(unsigned int music);
-extern void SysWork_ClearMusic(void);
-extern unsigned short SysWork_GetDay(void);
-extern int Duelist_GetRecord(int duelist, int result);
-extern unsigned int SysWork_GetDuelResult(void);
-extern void SysWork_SetPlace(unsigned int place);
-extern int SysWork_GetPlace(void);
-extern int SysWork_GetDuelist(void);
-extern void SysWork_AddMapMark(int place);
-extern void SysWork_RemoveMapMark(int place);
-extern void SysWork_MarkStoryDay(void);
-extern unsigned int StoryEvent_GetTrigger(StoryRequest *event);
+#include "../game/system_calls.h"
 
 void Story_HandleChapter5(StoryRequest *event) {
     SavedSystem *system = SAVED_SYSTEM();
@@ -23,65 +9,65 @@ void Story_HandleChapter5(StoryRequest *event) {
     }
     switch (system->part) {
     case 1:
-        if ((unsigned int)SysWork_GetDay() < (unsigned int)(system->storyDay + 3)) {
+        if (SysWork_GetDay() < system->storyDay + 3) {
             return;
         }
-        if (Duelist_GetRecord(0x42, 0) < 2) {
+        if (Duelist_GetRecord(66, RESULT_WON) < 2) {
             return;
         }
-        if (Duelist_GetRecord(0x41, 0) < 2) {
+        if (Duelist_GetRecord(65, RESULT_WON) < 2) {
             return;
         }
-        if (StoryEvent_GetTrigger(event) != 4) {
+        if (StoryEvent_GetTrigger(event) != STORY_TRIGGER_ROOM) {
             return;
         }
-        if (SysWork_GetPartOfDay() != 2) {
+        if (SysWork_GetPartOfDay() != PART_OF_DAY_NIGHT) {
             return;
         }
         SysWork_AddMapMark(1);
-        event->chapterScript = 0x50100;
-        *(unsigned int *)((char *)system + 0x900) |= 0x1000000;
+        event->chapterScript = CHAPTER_SCRIPT(5, 1, 0);
+        system->staysUp = 1;
         SysWork_SetMusic(19);
         return;
     case 2:
-        switch (system->unk924) {
+        switch (system->partStep) {
         case 0:
             break;
         case 1:
-            system->unk924 = 4;
+            system->partStep = 4;
+            /* fallthrough */
         case 4:
-            if (SysWork_GetPlace() != 0x65) {
+            if (SysWork_GetPlace() != MAP_EVENT_PLACE) {
                 return;
             }
             if (SysWork_GetDuelist() != 1) {
                 return;
             }
-            event->chapterScript = 0x50200;
+            event->chapterScript = CHAPTER_SCRIPT(5, 2, 0);
             SysWork_ClearMusic();
-            *(unsigned int *)((char *)system + 0x8e0) = (*(unsigned int *)((char *)system + 0x8e0) &
-                ~1) | 1;
+            system->storyChosen = 1;
             return;
         case 3:
             if (system->storyChosen != 0) {
                 return;
             }
-            if (SysWork_GetDuelResult() == 0) {
-                event->chapterScript = 0x50204;
+            if (SysWork_GetDuelResult() == RESULT_WON) {
+                event->chapterScript = CHAPTER_SCRIPT(5, 2, 4);
                 if (system->keepStoryDay == 0) {
-                    --system->unk924;
+                    --system->partStep;
                 }
                 SysWork_MarkStoryDay();
-                *(unsigned int *)((char *)system + 0x900) &= ~0x1000000;
+                system->staysUp = 0;
                 SysWork_RemoveMapMark(1);
             } else {
-                event->chapterScript = 0x50202;
+                event->chapterScript = CHAPTER_SCRIPT(5, 2, 2);
             }
             return;
         case 2:
-            event->chapterScript = 0x50203;
+            event->chapterScript = CHAPTER_SCRIPT(5, 2, 3);
             if (system->keepStoryDay == 0) {
                 system->part = 2;
-                system->unk924 = 5;
+                system->partStep = 5;
             }
             if (system->keepStoryDay == 0) {
                 SysWork_SetPlace(0);
@@ -91,19 +77,19 @@ void Story_HandleChapter5(StoryRequest *event) {
         }
         break;
     case 3:
-        event->chapterScript = 0x50300;
+        event->chapterScript = CHAPTER_SCRIPT(5, 3, 0);
         return;
     case 4:
-        if (Duelist_GetRecord(8, 0) < 2) {
+        if (Duelist_GetRecord(8, RESULT_WON) < 2) {
             return;
         }
-        if (Duelist_GetRecord(9, 0) < 2) {
+        if (Duelist_GetRecord(9, RESULT_WON) < 2) {
             return;
         }
-        if (StoryEvent_GetTrigger(event) != 4) {
+        if (StoryEvent_GetTrigger(event) != STORY_TRIGGER_ROOM) {
             return;
         }
-        event->chapterScript = 0x50400;
+        event->chapterScript = CHAPTER_SCRIPT(5, 4, 0);
         SysWork_MarkStoryDay();
         return;
     }

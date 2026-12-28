@@ -1,11 +1,11 @@
 #include "../game/ov002_battle.h"
 #include "../game/ov002_summon.h"
 
-extern int Ov002_CanSpecialSummon(int);
-extern int Ov002_CanRemoveFromGrave(int, int);
+extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_CanRemoveFromGrave(int arg0, int arg1);
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int Ov002_GetSlotAttribute(int, int);
-extern int Ov002_CountFreeMonsterZones(int);
+extern int Ov002_GetSlotAttribute(int a, int b);
+extern int Ov002_CountFreeMonsterZones(int arg0);
 extern int Ov002_CountListableCards(int player, int card, int filter);
 
 int Ov002_HasLightAndDarkSummonMaterials(int player, int card) {

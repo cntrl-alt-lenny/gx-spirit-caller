@@ -1,7 +1,9 @@
 #include "../game/text.h"
 
-/* In $Rbase(ruby), centre both runs over the wider one. The delimiters become
- * string terminators in the caller's copy. */
+#define RUBY_SIZE 8             /* the small readings above the text */
+
+/* In $Rbase(ruby), centres both runs over the wider one. The delimiters become string
+ * terminators in the caller's copy. Both runs are made of two-byte characters. */
 void Text_DrawWithRuby(signed char *string, char *tiles, int x, int y, int size) {
     while (*string) {
         if (*string == '$' && string[1] == 'R') {
@@ -27,13 +29,13 @@ void Text_DrawWithRuby(signed char *string, char *tiles, int x, int y, int size)
             }
             *string++ = 0;
             baseWidth = size * baseCount;
-            width = baseWidth < rubyCount * 8 ? rubyCount * 8 : baseWidth;
-            rubyWidth = rubyCount * 8;
+            width = baseWidth < rubyCount * RUBY_SIZE ? rubyCount * RUBY_SIZE : baseWidth;
+            rubyWidth = rubyCount * RUBY_SIZE;
             Text_DrawWithOutline(&gTextState, (char *)base, tiles,
-                x + (width - baseWidth) / 2, y + 8, size);
+                x + (width - baseWidth) / 2, y + RUBY_SIZE, size);
             Text_SetColours(15, 0);
             Text_DrawOwn(&gTextState, (char *)ruby, tiles,
-                x + (width - rubyWidth) / 2, y, 8);
+                x + (width - rubyWidth) / 2, y, RUBY_SIZE);
             x += width;
         } else {
             signed char *base = string;
@@ -43,7 +45,7 @@ void Text_DrawWithRuby(signed char *string, char *tiles, int x, int y, int size)
                 string += (ch < 0 ? 1 : 0) + 1;
             }
             *string = 0;
-            Text_DrawWithOutline(&gTextState, (char *)base, tiles, x, y + 8, size);
+            Text_DrawWithOutline(&gTextState, (char *)base, tiles, x, y + RUBY_SIZE, size);
             x = gTextState.x;
             *string = ch;
         }

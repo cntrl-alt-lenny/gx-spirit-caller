@@ -8,54 +8,54 @@
 
         .bss
 
-        .global data_0219ef3c
-data_0219ef3c:
+        .global gCpsRandom
+gCpsRandom:
         .space 0x3a
-        .global data_0219ef76
-data_0219ef76:
+        .global gCpsTcpipThreadTcpHeader
+gCpsTcpipThreadTcpHeader:
         .space 0x1a
-        .global data_0219ef90
-data_0219ef90:
+        .global gArpCache
+gArpCache:
         .space 0xa
-        .global data_0219ef9a
-data_0219ef9a:
+        .global gArpCache_Tick
+gArpCache_Tick:
         .space 0x56
-        .global data_0219eff0
-data_0219eff0:
+        .global gCpsMaintenanceSocket
+gCpsMaintenanceSocket:
         .space 0x64
-        .global data_0219f054
-data_0219f054:
+        .global gCpsResetSocket
+gCpsResetSocket:
         .space 0x64
-        .global data_0219f0b8
-data_0219f0b8:
+        .global gCpsMaintenanceThread
+gCpsMaintenanceThread:
         .space 0xc0
-        .global data_0219f178
-data_0219f178:
+        .global gCpsTcpipThread
+gCpsTcpipThread:
         .space 0xc0
-        .global data_0219f238
-data_0219f238:
+        .global gCpsMaintenanceSendBuffer
+gCpsMaintenanceSendBuffer:
         .space 0x2a
-        .global data_0219f262
-data_0219f262:
+        .global gDhcpSendBuffer
+gDhcpSendBuffer:
         .space 0x156
-        .global data_0219f3b8
-data_0219f3b8:
+        .global gCpsMaintenanceReceiveBuffer
+gCpsMaintenanceReceiveBuffer:
         .space 0x180
-        .global data_0219f538
-data_0219f538:
+        .global gIpFragments
+gIpFragments:
         .space 0x9c8
-        .global data_0219ff00
-data_0219ff00:
+        .global gCpsTcpipThreadStack
+gCpsTcpipThreadStack:
         .space 0x800
-        .global data_021a0700
-data_021a0700:
+        .global gCpsSslRandomSeeded
+gCpsSslRandomSeeded:
         .space 0x4
-        .global data_021a0704
-data_021a0704:
+        .global gCpsSslSessionIdCounter
+gCpsSslSessionIdCounter:
         .space 0x4
-        .global data_021a0708
-data_021a0708:
+        .global gCpsSslRandomSeed
+gCpsSslRandomSeed:
         .space 0x13
-        .global data_021a071b
-data_021a071b:
+        .global gCpsSslRandomSeed_LastByte
+gCpsSslRandomSeed_LastByte:
         .space 0x1

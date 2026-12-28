@@ -1,10 +1,10 @@
 #include "game/ov002_command.h"
 
-extern int Ov002_FindCard(int copy);
-extern int *Ov002_GetCardWord(int player, int area, int index);
+extern unsigned int Ov002_FindCard(unsigned int copy);
+extern void *Ov002_GetCardWord(int player, int area, int index);
 extern int Ov002_RemoveDeckCardByWord(int player, int *value);
-extern void Ov002_PutOnBottomOfDeck(int arg0, int arg1);
-extern void Ov002_PutOnTopOfDeck(int player, int value);
+extern void Ov002_PutOnBottomOfDeck(int player, const Ov002CardWord *card);
+extern void Ov002_PutOnTopOfDeck(int player, const Ov002CardWord *card);
 
 void Ov002_CommandReorderDeckCard(void) {
     int player = COMMAND_PLAYER;
@@ -19,15 +19,15 @@ void Ov002_CommandReorderDeckCard(void) {
     if (area == expectedArea) {
         int owner = location & 0xff;
         u16 index = (u16)((unsigned int)location >> 16);
-        int *word = Ov002_GetCardWord(owner, area, index);
-        int card = *word;
+        Ov002CardWord *word = Ov002_GetCardWord(owner, area, index);
+        Ov002CardWord card = *word;
 
-        Ov002_RemoveDeckCardByWord(player, &card);
+        Ov002_RemoveDeckCardByWord(player, (int *)&card);
 
         if (bottom != 0) {
-            Ov002_PutOnBottomOfDeck(player, (int)&card);
+            Ov002_PutOnBottomOfDeck(player, &card);
         } else {
-            Ov002_PutOnTopOfDeck(player, (int)&card);
+            Ov002_PutOnTopOfDeck(player, &card);
         }
 
         Ov002_StartScreenCommand(0x14, player, DECK, 0);

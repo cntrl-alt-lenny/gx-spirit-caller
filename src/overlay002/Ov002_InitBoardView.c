@@ -1,142 +1,64 @@
 #include "game/ov002_markers.h"
-#include "game/ov002_banner.h"
+#include "game/ov002_turn.h"
+#include "game/scene2d.h"
 
-extern int GraphicsLoad_Init(Ov002BannerLoad *load);
-extern int GraphicsLoad_Run(Ov002BannerLoad *load);
-extern void *File_Load(void *path, int alignment, int group);
-extern void Task_Invoke(void *block);
+enum { STANDARD_PALETTE = 0, EXTENDED_PALETTE = 1 };
+enum { NO_PALETTE = -1, NO_TILES = -1 };
+
 extern void Ov002_LoadHandArrows(void);
 extern void Ov002_LoadPileSprites(void);
-extern void Ov002_InitHandView(int *hand, int player);
+extern void Ov002_InitHandView(Ov002HandView *hand, int player);
 extern void Ov002_InitPileView(Ov002PileView *pile, int player, int area);
+/* The paths of the files. */
 extern char data_ov002_022cc218[], data_ov002_022cc230[], data_ov002_022cc248[],
-        data_ov002_022cc264[], data_ov002_022cc280[], data_ov002_022cc29c[], data_ov002_022cc2b0[],
-        data_ov002_022cc2c8[];
-extern u32 data_ov002_022cd73c[];
+        gOv002_ChainNumberPath[], data_ov002_022cc280[], gOv002_BoardSpritePath3400[], gOv002_TimeNumberPath0[],
+        gOv002_TimeNumber1Path[];
 
-void Ov002_InitBoardView(Ov002BoardMarkers *self) {
-    int i, j;
-    Ov002PileView *items;
-    char *rows;
+static inline void loadSprites(char *path, int paletteKind, int tileOffset, int paletteOffset) {
+    BackgroundLoad load;
+    void *file = File_Load(path, 4, 0);
 
-    self->previewTicks = 0;
-    self->tick = 0;
-    self->markCount = 0;
-    self->shownCount = 0;
-    self->markFade = 0;
-    self->linkCount = 0;
-    self->linkTimer = 0;
-    self->cursor.player = (u16)data_ov002_022cd73c[1];
-    self->cursor.area = HAND;
-    self->cursor.index = 0;
-    self->cursor.visible = 0;
-    {
-        Ov002BannerLoad load;
-        void *file = File_Load(data_ov002_022cc218, 4, 0);
-        GraphicsLoad_Init(&load);
-        load.task = file;
-        load.bg = 9;
-        load.offset = 0;
-        load.unk10 = 0;
-        GraphicsLoad_Run(&load);
-        Task_Invoke(file);
+    GraphicsLoad_Init(&load);
+    load.file = file;
+    load.layer = LAYER_DB_OBJ;
+    if (paletteKind == EXTENDED_PALETTE) {
+        load.useExtendedPalette = 1;
     }
-    {
-        Ov002BannerLoad load;
-        void *file = File_Load(data_ov002_022cc230, 4, 0);
-        GraphicsLoad_Init(&load);
-        load.task = file;
-        load.bg = 9;
-        load.enable = 1;
-        load.offset = 0x9480;
-        load.unk10 = 0x200;
-        GraphicsLoad_Run(&load);
-        Task_Invoke(file);
-    }
-    {
-        Ov002BannerLoad load;
-        void *file = File_Load(data_ov002_022cc248, 4, 0);
-        GraphicsLoad_Init(&load);
-        load.task = file;
-        load.bg = 9;
-        load.enable = 1;
-        load.offset = 0xa080;
-        load.unk10 = -1;
-        GraphicsLoad_Run(&load);
-        Task_Invoke(file);
-    }
-    {
-        Ov002BannerLoad load;
-        void *file = File_Load(data_ov002_022cc264, 4, 0);
-        GraphicsLoad_Init(&load);
-        load.task = file;
-        load.bg = 9;
-        load.enable = 1;
-        load.offset = 0xa480;
-        load.unk10 = -1;
-        GraphicsLoad_Run(&load);
-        Task_Invoke(file);
-    }
-    {
-        Ov002BannerLoad load;
-        void *file = File_Load(data_ov002_022cc280, 4, 0);
-        GraphicsLoad_Init(&load);
-        load.task = file;
-        load.bg = 9;
-        load.enable = 1;
-        load.offset = 0xb280;
-        load.unk10 = -1;
-        GraphicsLoad_Run(&load);
-        Task_Invoke(file);
-    }
-    {
-        Ov002BannerLoad load;
-        void *file = File_Load(data_ov002_022cc29c, 4, 0);
-        GraphicsLoad_Init(&load);
-        load.task = file;
-        load.bg = 9;
-        load.offset = 0x3400;
-        load.unk10 = 0x80;
-        GraphicsLoad_Run(&load);
-        Task_Invoke(file);
-    }
-    {
-        Ov002BannerLoad load;
-        void *file = File_Load(data_ov002_022cc2b0, 4, 0);
-        GraphicsLoad_Init(&load);
-        load.task = file;
-        load.bg = 9;
-        load.offset = 0x8980;
-        load.unk10 = 0x1a0;
-        GraphicsLoad_Run(&load);
-        Task_Invoke(file);
-    }
-    {
-        Ov002BannerLoad load;
-        void *file = File_Load(data_ov002_022cc2c8, 4, 0);
-        GraphicsLoad_Init(&load);
-        load.task = file;
-        load.bg = 9;
-        load.offset = -1;
-        load.unk10 = 0x1c0;
-        GraphicsLoad_Run(&load);
-        Task_Invoke(file);
-    }
+    load.tileOffset = tileOffset;
+    load.paletteOffset = paletteOffset;
+    GraphicsLoad_Run(&load);
+    Task_Invoke(file);
+}
+
+/* Reset the markers and the cursor, load the sprites, and set up the views of both players. */
+void Ov002_InitBoardView(Ov002BoardMarkers *board) {
+    int player, i;
+
+    board->previewTicks = 0;
+    board->tick = 0;
+    board->markCount = 0;
+    board->shownCount = 0;
+    board->markFade = 0;
+    board->linkCount = 0;
+    board->linkTimer = 0;
+    board->cursor.player = (u16)DUEL_INFO.localPlayer;
+    board->cursor.area = HAND;
+    board->cursor.index = 0;
+    board->cursor.visible = 0;
+    loadSprites(data_ov002_022cc218, STANDARD_PALETTE, 0, 0);
+    loadSprites(data_ov002_022cc230, EXTENDED_PALETTE, 0x9480, 0x200);
+    loadSprites(data_ov002_022cc248, EXTENDED_PALETTE, 0xa080, NO_PALETTE);
+    loadSprites(gOv002_ChainNumberPath, EXTENDED_PALETTE, 0xa480, NO_PALETTE);
+    loadSprites(data_ov002_022cc280, EXTENDED_PALETTE, 0xb280, NO_PALETTE);
+    loadSprites(gOv002_BoardSpritePath3400, STANDARD_PALETTE, 0x3400, 0x80);
+    loadSprites(gOv002_TimeNumberPath0, STANDARD_PALETTE, 0x8980, 0x1a0);
+    loadSprites(gOv002_TimeNumber1Path, STANDARD_PALETTE, NO_TILES, 0x1c0);
     Ov002_LoadPileSprites();
     Ov002_LoadHandArrows();
-    i = 0;
-    items = self->entries.piles[0];
-    rows = (char *)self->entries.hands;
-    for (; i < 2; i++) {
-        Ov002PileView *it;
-        j = 0;
-        it = items;
-        for (; j < 4; j++) {
-            Ov002_InitPileView(it, i, j + EXTRA_DECK);
-            it++;
+    for (player = 0; player < 2; player++) {
+        for (i = 0; i < 4; i++) {
+            Ov002_InitPileView(&board->entries.piles[player][i], player, i + EXTRA_DECK);
         }
-        Ov002_InitHandView((int *)rows, i);
-        items += 4;
-        rows += sizeof(Ov002HandView);
+        Ov002_InitHandView(&board->entries.hands[player], player);
     }
 }

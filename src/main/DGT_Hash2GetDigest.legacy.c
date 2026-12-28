@@ -8,7 +8,7 @@ typedef struct {
     unsigned char buf[64];
 } Sha1Ctx;
 
-extern void (*data_02102688)(Sha1Ctx *, const unsigned char *, unsigned int);
+extern void (*gDgtHash2BlockFunc)(Sha1Ctx *, const unsigned char *, unsigned int);
 /* Fill32's assembly consumes value, destination and byte count. */
 void DGT_Hash2GetDigest(Sha1Ctx *ctx, unsigned char *out) {
     int n;
@@ -33,7 +33,7 @@ void DGT_Hash2GetDigest(Sha1Ctx *ctx, unsigned char *out) {
             words[i] = 0;
             i++;
         }
-        data_02102688(ctx, (unsigned char *)words, 64);
+        gDgtHash2BlockFunc(ctx, (unsigned char *)words, 64);
         i = 0;
     }
     while (i < 14) {
@@ -50,7 +50,7 @@ void DGT_Hash2GetDigest(Sha1Ctx *ctx, unsigned char *out) {
     buf[58] = a >> 8;
     buf[57] = a >> 16;
     buf[56] = a >> 24;
-    data_02102688(ctx, (unsigned char *)words, 64);
+    gDgtHash2BlockFunc(ctx, (unsigned char *)words, 64);
     a = ctx->h[0];
     out[0] = a >> 24;
     out[1] = a >> 16;

@@ -1,8 +1,8 @@
 #include "../game/ov002_duel.h"
 
-int func_ov002_022ae5dc(unsigned short *active) {
+int Ov002_IsKind1SelectionActive(unsigned short *active) {
     if (*active != 0) {
-        if (data_ov002_022cf08c.selectionKind == 1) {
+        if (gOv002_Duel.selectionKind == 1) {
             return 1;
         }
     }

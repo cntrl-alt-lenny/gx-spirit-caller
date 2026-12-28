@@ -3,7 +3,7 @@
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .extern data_020bede8
+        .extern gObjMaxSizeShifts
         .global GetCharIndex1D
         .arm
 GetCharIndex1D:
@@ -73,4 +73,4 @@ GetCharIndex1D:
     b .L_18
     add sp, sp, #0x4
     ldmia sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
-_LIT0: .word data_020bede8
+_LIT0: .word gObjMaxSizeShifts

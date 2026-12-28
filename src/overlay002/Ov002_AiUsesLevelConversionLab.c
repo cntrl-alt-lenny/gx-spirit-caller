@@ -2,8 +2,8 @@
 
 extern int Card_IsMonster(int id);
 extern int Card_IsSpecialSummonOnly(int card);
-extern int Ov002_CountFreeMonsterZones(int);
-extern int func_ov002_021c38c4(int side, int copy);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_GetHandCardLevel(int side, int copy);
 
 int Ov002_AiUsesLevelConversionLab(Ov002Effect *effect) {
     unsigned int i;
@@ -16,7 +16,7 @@ int Ov002_AiUsesLevelConversionLab(Ov002Effect *effect) {
                     unsigned int id = DUEL.players[effect->player & 1].hand[i].id;
                     if (Card_IsMonster(id) != 0 && Card_IsSpecialSummonOnly(id) == 0) {
                         Ov002CardWord *entry = &DUEL.players[effect->player & 1].hand[i];
-                        if (func_ov002_021c38c4(effect->player, entry->index * 2 +
+                        if (Ov002_GetHandCardLevel(effect->player, entry->index * 2 +
                                 entry->player) >= 7) {
                             return 1;
                         }

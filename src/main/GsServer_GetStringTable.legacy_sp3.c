@@ -1,18 +1,14 @@
-/* GsServer_GetStringTable: lazy-init singleton. If the global handle is null,
- * construct it via GsHash_CreateTable with 3 callback pointers; return the
- * (now-populated) global either way. */
+#include "game/server_browser.h"
 
-extern void *data_0219ecc8;
-extern void *GsHash_CreateTable(int elemSize, int count, int capacity, int (*cb1)(int *,
-        unsigned int),
-                           int (*cb2)(int *, int *), void (*extra)(int *));
-extern void func_02068c6c(int *p);
-extern int func_02068c7c(int *a, int *b);
-extern int func_02068c90(int *p, unsigned int divisor);
+extern HashTable *gGsServer_StringTable;
 
-void *GsServer_GetStringTable(void *unused0) {
-    if (data_0219ecc8 == 0) {
-        data_0219ecc8 = GsHash_CreateTable(8, 0x64, 2, func_02068c90, func_02068c7c, func_02068c6c);
+/* The table of all shared texts, made at the first call. The list is not used. */
+HashTable *GsServer_GetStringTable(GsServerList *list) {
+    if (gGsServer_StringTable == 0) {
+        gGsServer_StringTable = GsHash_CreateTable(sizeof(GsSharedString), 0x64, 2,
+                                                   GsServer_HashSharedString,
+                                                   GsServer_CompareSharedStrings,
+                                                   GsServer_FreeSharedString);
     }
-    return data_0219ecc8;
+    return gGsServer_StringTable;
 }

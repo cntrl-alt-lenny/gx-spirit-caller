@@ -31,7 +31,7 @@ int Ov010_AddCardSprites(Sprite **out, int tile, int weight) {
         REG_WIN0H = WINDOW_LIMITS(96, 251);
         REG_WIN0V = WINDOW_LIMITS(24, 174);
         REG_DISPCNT = (REG_DISPCNT & ~WINDOWS_MASK) | WINDOW_0_ON;
-        func_0208e2f4(&REG_BLDCNT, PLANE_BG3, -8);
+        G2x_SetPlaneBrightness(&REG_BLDCNT, PLANE_BG3, -8);
     } else {
         REG_WININ = (REG_WININ & ~WINDOW_0_MASK) | (ALL_PLANES | WINDOW_EFFECTS);
         REG_WINOUT = (REG_WINOUT & ~WINDOW_0_MASK) | (ALL_PLANES | WINDOW_EFFECTS);

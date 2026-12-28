@@ -3,7 +3,7 @@
 extern int Ov002_GetEffectDrawCount(Ov002Effect *self);
 extern int Ov002_DrawCards(int player, int count);
 
-int Ov002_ResolveDrawCards(Ov002Effect *effect, int unusedPrevious) {
+int Ov002_ResolveDrawCards(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     int player = effect->player ^ effect->swapPlayer;
     int count = Ov002_GetEffectDrawCount(effect);
 

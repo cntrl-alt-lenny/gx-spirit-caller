@@ -11,9 +11,9 @@ int Ov006_RebuildList(CardStore *store, int list) {
     count = store->shownCounts[list];
     Ov006_ChooseSortKeys(store, list);
     if (store->onlySeen != 0) {
-        func_020a97b8(entries, count, sizeof(CardEntry), Ov006_CompareCardsKnownFirst);
+        Runtime_SortArray(entries, count, sizeof(CardEntry), Ov006_CompareCardsKnownFirst);
     } else {
-        func_020a97b8(entries, count, sizeof(CardEntry), Ov006_CompareCards);
+        Runtime_SortArray(entries, count, sizeof(CardEntry), Ov006_CompareCards);
     }
     Ov006_IndexSections(store, list);
     return 1;

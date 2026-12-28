@@ -7,14 +7,14 @@
 #include "game/ov000_story.h"
 
 void Ov000_SendGraphics(void) {
-    Background *background = &data_ov000_021c7594;
-    StoryWindow *window = &data_ov000_021c75c4;
+    Background *background = &gOv000_Story_Background;
+    StoryWindow *window = &gOv000_Story_Window;
     BackgroundLoad load;
 
     if (gOv000_Story.background.frontLoaded && background->frontColoursWaiting) {
-        func_0208f368();
+        Vram_BeginSubBgPaletteLoad();
         GXS_LoadBGExtPltt(gOv000_ShiftedColours, 0x4000, 0x200);
-        func_0208f2a8();
+        Vram_EndSubBgPaletteLoad();
         background->frontColoursWaiting = 0;
     }
     if (background->backColoursWaiting && background->backFile) {

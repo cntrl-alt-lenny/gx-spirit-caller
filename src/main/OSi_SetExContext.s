@@ -3,7 +3,7 @@
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .extern data_021a663c
+        .extern gOsiExceptionContext
         .global OSi_SetExContext
         .arm
 OSi_SetExContext:
@@ -42,4 +42,4 @@ OSi_SetExContext:
     str r2, [r1, #0x7c]
     msr CPSR_fsxc, r0
     bx lr
-_LIT0: .word data_021a663c
+_LIT0: .word gOsiExceptionContext

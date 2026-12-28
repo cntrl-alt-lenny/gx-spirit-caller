@@ -19,7 +19,7 @@ int Ov006_OpenListMenu(ListPage *page) {
     int mark;
     u8 withMark;
     u8 hasRelated;
-    Popup *popup = &data_ov006_0225df3c;
+    Popup *popup = &gOv006_Popup;
     CardStore *store = &gOv006_CardStore;
 
     switch (page->mode) {
@@ -170,11 +170,11 @@ int Ov006_OpenListMenu(ListPage *page) {
             } else {
                 hasRelated = 0;
             }
-            mark = func_0202bbdc(card);
+            mark = Card_HasListMark(card);
         } else {
             withMark = 0;
             hasRelated = 0;
-            mark = func_0202bbdc(card);
+            mark = Card_HasListMark(card);
         }
     }
     Ov006_SetPopupWindowTiles(popup, 0x322, 13);

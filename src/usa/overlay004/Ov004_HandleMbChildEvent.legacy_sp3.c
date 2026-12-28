@@ -5,7 +5,7 @@ typedef struct {
     u16 error;
 } ErrorInfo;
 
-extern char *func_020a1cac(u32 aid);
+extern char *Mb_GetChildUserInfo(u32 aid);
 
 static inline void AddBitmap(u16 *bitmap, u16 aid) {
     int saved = OS_DisableIrq();
@@ -35,9 +35,10 @@ static inline void RemoveChild(u16 aid) {
 }
 
 /* Parent-side multiboot state callback. Tracks each child's progress in the per-stage bitmaps and
- * drives the parent state. */
-void Ov004_HandleMbChildEvent(u16 aid, u32 status, void *arg) {
-    switch (status) {
+ * drives the parent state. Mb_NotifyChildEvent passes the child as an int; with an int here the bytes
+ * differ. */
+void Ov004_HandleMbChildEvent(u16 aid, int state, void *arg) {
+    switch (state) {
     case 1:
         break;
 
@@ -66,7 +67,7 @@ void Ov004_HandleMbChildEvent(u16 aid, u32 status, void *arg) {
         }
         gOv004_MbWork->status.requesting |= 1 << aid;
         Ov004_AcceptMbChild(aid);
-        user = func_020a1cac(aid);
+        user = Mb_GetChildUserInfo(aid);
         if (user != 0) {
             func_02094688(user, &gOv004_MbWork->child[aid - 1].label, sizeof(PlayerLabel));
         }
@@ -102,7 +103,7 @@ void Ov004_HandleMbChildEvent(u16 aid, u32 status, void *arg) {
         gOv004_MbWork->status.readyToStart &= ~(1 << aid);
         gOv004_MbWork->status.started |= 1 << aid;
         if (gOv004_MbWork->status.connected == gOv004_MbWork->status.started) {
-            func_020a38f8();
+            Mb_EndParent();
         }
         break;
 
@@ -136,7 +137,7 @@ void Ov004_HandleMbChildEvent(u16 aid, u32 status, void *arg) {
         break;
 
     default:
-        func_02093b08();
+        OS_HaltForever();
         break;
     }
 }

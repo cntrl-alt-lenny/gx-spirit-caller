@@ -1,58 +1,42 @@
 /* Prepare the two decks, decide who starts, then run the duel.
  * A match can return through the side deck screen for another game. */
-#include <runtime/string.h>
-#include "game/deck_cards.h"
+#include "../game/scene2d.h"
 
-/* Keep a local view. The shared type leaves the game counters and result as padding. */
-typedef struct {
-    char pad00[0x38];
-    u32 frame;
-    char pad3c[0xb4c];
-    int duelType, puzzle;
-    u32 gameNumber;
-    int unkb94, unkb98, duelResult, duelStep, opponentLevel;
-    char padba8[0xc];
-    int timeLimit, unkbb8, duelists[2], deckIds[2];
-    u8 nameLanguages[2];
-    char names[2][26];
-    u8 deckNameLanguages[2];
-    char deckNames[2][26];
-    u32 random;
-    int player, controls[2], firstPlayer;
-    DeckCards decks[2];
-    int gameResult;
-} DuelState;
+#define NAME_SIZE 26
+#define NAME_LENGTH 24                  /* bytes; a longer name ends in two dots */
 
-extern DuelState gSharedState;
+#define OFFSET_OF(member) ((int)&((SharedState *)0)->member)
 
-typedef struct {
-    char pad00[0xbe4];
-    char suffix[3];
-} NameTail;
+/* SharedState.gameResult */
+enum { GAME_WON = 1, GAME_LOST, GAME_DRAWN };
+
+/* SharedState.duelStep */
+enum {
+    DUEL_PREPARE, DUEL_CHOOSE_FIRST, DUEL_PLAY, DUEL_COUNT_RESULT, DUEL_CHANGE_DECK, DUEL_NEXT_GAME
+};
+#define DUEL_PUZZLE 3                   /* SharedState.duelType */
+#define CONTROL_COMPUTER 1              /* SharedState.controls */
+enum { LINK_NONE, LINK_WIRELESS };      /* Link_GetKind; anything else is Wi-Fi */
 
 typedef struct {
     unsigned total : 10, wins : 10, losses : 8, draws : 4;
-} Counts;
+} DuelCounts;                           /* of the duels against other consoles */
 
-typedef struct {
-    char pad00[4];
-    unsigned language : 3, : 29;
-    char pad08[0xa34];
-    u8 nameLanguage : 3;
-    char pada3d[0x3f];
-    Counts counts;
-} DuelSave;
+#define TEXT_RANDOM_DECK 0x8cb          /* the name of a deck that is made at random */
+#define TEXT_DUELISTS 0x578             /* the names of the duelists */
 
-extern DuelSave gSave;
-extern DeckCards data_02104c18[];
-extern char data_02104bd0[][26];
-extern Counts data_021058e8;
-extern char data_02104b9a[][26];    /* gSharedState.names */
-extern int data_02104c0c[];         /* gSharedState.controls */
-extern int data_02104b88[];         /* gSharedState.duelists */
-extern u8 data_0210596c[];
-extern u16 data_0210586c[];
-extern char data_021058a9[];       /* gSave.name */
+/* These are parts of gSharedState, as the original addresses them. */
+extern DeckCards gDuelDecks[];       /* decks */
+extern char gSharedState_DeckNames[][NAME_SIZE]; /* deckNames */
+extern char gSharedState_PlayerNames[][NAME_SIZE]; /* names */
+extern int gDuelPlayerControls[];             /* controls */
+extern int gSharedState_DuelistIds[];             /* duelists */
+/* These are parts of gSave. */
+extern DuelCounts gSave_DuelCounts;        /* unkA7c, wins, losses and draws */
+extern u8 data_0210596c[];              /* the player's deck with its name and language */
+extern u16 data_0210586c[];             /* number 0x29 is the player's level */
+extern char gSave_Name[];            /* the player's name */
+
 extern int Ov010_RunPuzzleScene(void), Ov006_RunSideExchangeScene(void);
 extern int Ov004_RunWirelessScene(void), Ov004_RunWifiScene(void);
 extern int Ov003_RunJankenScene(void), Ov002_RunDuelScene(void);
@@ -65,28 +49,25 @@ extern u32 Deck_GetLevel(int index);
 extern void Deck_MakeRandom(DeckCards *deck, u32 seed);
 extern int Deck_Load(DeckCards *deck, const char *path);
 extern char *Deck_GetName(int index);
-extern int CardData_SetWork(int *files);
-extern void CardData_Load(int language);
-extern void CardData_Free(void);
-extern char *GameText_Get(int id);
-extern int func_020aace8(const char *);
-extern void Duelist_AddToRecord(int duelist, int result, int change),
-        SysWork_SetDuelResult(u32 result), Duelist_CountDuel(int duelist);
+extern int func_020aace8(const char *string);       /* length in bytes */
+extern void Duelist_AddToRecord(int duelist, int result, int change);
+extern void SysWork_SetDuelResult(u32 result);
+extern void Duelist_CountDuel(int duelist);
 
 int Duel_RunScene(void) {
     DeckCards *deck;
     char *deckName;
-    u8 *bytes;
+    u8 *languageBase;                   /* gSharedState, moved on by one byte for each player */
     char *playerName;
-    NameTail *tail;
+    char *nameBase;                     /* gSharedState, moved on by one name for each player */
     int i;
     int id;
     int seedOffset;
     int cardWork[15];
 
-    if (Link_GetKind() != 0 && Link_IsConnected() == 0) {
-        gSharedState.duelStep = 0;
-        if (Link_GetKind() == 1) {
+    if (Link_GetKind() != LINK_NONE && Link_IsConnected() == 0) {
+        gSharedState.duelStep = DUEL_PREPARE;
+        if (Link_GetKind() == LINK_WIRELESS) {
             Overlay_Request(4, 1, Ov004_RunWirelessScene);
         } else {
             Overlay_Request(4, 1, Ov004_RunWifiScene);
@@ -94,59 +75,60 @@ int Duel_RunScene(void) {
         return 0;
     }
     switch (gSharedState.duelStep) {
-    case 0:
-        if (Link_GetKind() == 0 && gSharedState.duelType != 3) {
+    case DUEL_PREPARE:
+        if (Link_GetKind() == LINK_NONE && gSharedState.duelType != DUEL_PUZZLE) {
             CardData_SetWork(cardWork);
             CardData_Load(0);
-            deck = data_02104c18;
-            deckName = data_02104bd0[0];
-            bytes = (u8 *)&gSharedState;
-            playerName = data_02104b9a[0];
-            for (i = 0, seedOffset = 0, tail = (NameTail *)&gSharedState; i < 2; i++) {
+            deck = gDuelDecks;
+            deckName = gSharedState_DeckNames[0];
+            languageBase = (u8 *)&gSharedState;
+            playerName = gSharedState_PlayerNames[0];
+            for (i = 0, seedOffset = 0, nameBase = (char *)&gSharedState; i < 2; i++) {
                 char *name;
 
                 if (gSharedState.deckIds[i] >= 0) {
                     id = gSharedState.deckIds[i];
                     if (!id) {
+                        /* The player's own deck. */
                         Duel_SetDeck(i, data_0210596c);
                         gSharedState.opponentLevel = data_0210586c[0x29];
                     } else if (id < Deck_GetCount()) {
                         Deck_Load(deck, Deck_GetFile(id));
                         strcpy(deckName, Deck_GetName(id));
-                        bytes[0xc02] = gSave.language;
+                        languageBase[OFFSET_OF(deckNameLanguages)] = gSave.language;
                         gSharedState.opponentLevel = Deck_GetLevel(id);
                     } else {
                         Deck_MakeRandom(deck, gSharedState.random + seedOffset);
-                        strcpy(deckName, GameText_Get(0x8cb));
-                        bytes[0xc02] = gSave.language;
+                        strcpy(deckName, GameText_Get(TEXT_RANDOM_DECK));
+                        languageBase[OFFSET_OF(deckNameLanguages)] = gSave.language;
                         gSharedState.opponentLevel = data_0210586c[0x29];
                     }
                 }
                 if (gSharedState.duelists[i] == 0) {
-                    strcpy(playerName, data_021058a9);
-                    bytes[0xbcc] = gSave.nameLanguage;
+                    strcpy(playerName, gSave_Name);
+                    languageBase[OFFSET_OF(nameLanguages)] = gSave.nameLanguage;
                 } else {
                     if (gSharedState.duelists[i] == 0) {
-                        name = data_021058a9;
+                        name = gSave_Name;
                     } else {
-                        name = GameText_Get(gSharedState.duelists[i] + 0x578);
+                        name = GameText_Get(gSharedState.duelists[i] + TEXT_DUELISTS);
                     }
-                    if ((u32)func_020aace8(name) > 24) {
-                        strncpy(playerName, name, 24);
-                        tail->suffix[0] = '.';
-                        tail->suffix[1] = '.';
-                        tail->suffix[2] = 0;
+                    if ((u32)func_020aace8(name) > NAME_LENGTH) {
+                        strncpy(playerName, name, NAME_LENGTH);
+                        nameBase[OFFSET_OF(names) + NAME_LENGTH - 2] = '.';
+                        nameBase[OFFSET_OF(names) + NAME_LENGTH - 1] = '.';
+                        nameBase[OFFSET_OF(names) + NAME_LENGTH] = 0;
                     } else {
                         strcpy(playerName, name);
                     }
-                    bytes[0xbcc] = gSave.language;
+                    languageBase[OFFSET_OF(nameLanguages)] = gSave.language;
                 }
                 deck++;
-                deckName += 26;
-                bytes++;
+                deckName += NAME_SIZE;
+                languageBase++;
                 seedOffset += 1000;
-                playerName += 26;
-                tail = (NameTail *)((char *)tail + 26);
+                playerName += NAME_SIZE;
+                nameBase += NAME_SIZE;
             }
             if (gSharedState.random == 0) {
                 gSharedState.random = (u16)gSharedState.frame;
@@ -154,67 +136,67 @@ int Duel_RunScene(void) {
             CardData_Free();
         }
         gSharedState.gameNumber = 0;
-        gSharedState.unkb98 = 0;
-        gSharedState.unkb94 = 0;
+        gSharedState.gamesWon[1] = 0;
+        gSharedState.gamesWon[0] = 0;
         gSharedState.duelResult = 0;
         gSharedState.unkbb8 = 0;
         gSharedState.duelStep++;
-    case 1:
+    case DUEL_CHOOSE_FIRST:
         gSharedState.duelStep++;
         if (gSharedState.firstPlayer >= 2) {
             Overlay_Request(3, 1, Ov003_RunJankenScene);
             return 0;
         }
-    case 2:
+    case DUEL_PLAY:
         Overlay_Request(2, -1, Ov002_RunDuelScene);
         gSharedState.duelStep++;
         return 0;
-    case 3:
-        if (gSharedState.duelType != 3 && data_02104c0c[gSharedState.player] != 1) {
-            if (Link_GetKind() == 0) {
-                if (data_02104b88[1 - gSharedState.player] != 0) {
-                    Duelist_AddToRecord(data_02104b88[1 - gSharedState.player],
-                        gSharedState.gameResult - 1,
-                        1);
+    case DUEL_COUNT_RESULT:
+        if (gSharedState.duelType != DUEL_PUZZLE &&
+            gDuelPlayerControls[gSharedState.player] != CONTROL_COMPUTER) {
+            if (Link_GetKind() == LINK_NONE) {
+                if (gSharedState_DuelistIds[1 - gSharedState.player] != 0) {
+                    Duelist_AddToRecord(gSharedState_DuelistIds[1 - gSharedState.player],
+                        gSharedState.gameResult - 1, 1);
                 }
             } else {
                 int increment;
 
-                increment = gSave.counts.total < 0x3ff ? 1 : 0;
-                data_021058e8.total += increment;
+                increment = gSave.unkA7c < 0x3ff ? 1 : 0;
+                gSave_DuelCounts.total += increment;
                 switch (gSharedState.gameResult) {
-                case 1:
-                    increment = gSave.counts.wins < 0x3ff ? 1 : 0;
-                    data_021058e8.wins += increment;
+                case GAME_WON:
+                    increment = gSave.wins < 0x3ff ? 1 : 0;
+                    gSave_DuelCounts.wins += increment;
                     break;
-                case 2:
-                    increment = gSave.counts.losses < 0xff ? 1 : 0;
-                    data_021058e8.losses += increment;
+                case GAME_LOST:
+                    increment = gSave.losses < 0xff ? 1 : 0;
+                    gSave_DuelCounts.losses += increment;
                     break;
-                case 3:
-                    increment = gSave.counts.draws < 0xf ? 1 : 0;
-                    data_021058e8.draws += increment;
+                case GAME_DRAWN:
+                    increment = gSave.draws < 0xf ? 1 : 0;
+                    gSave_DuelCounts.draws += increment;
                     break;
                 }
             }
             gSharedState.random = (u16)gSharedState.frame;
         }
         if (gSharedState.duelResult != 0) {
-            gSharedState.duelStep = 0;
-            if (Link_GetKind() != 0) {
-                if (Link_GetKind() == 1) {
+            gSharedState.duelStep = DUEL_PREPARE;
+            if (Link_GetKind() != LINK_NONE) {
+                if (Link_GetKind() == LINK_WIRELESS) {
                     Overlay_Request(4, 1, Ov004_RunWirelessScene);
                 } else {
                     Overlay_Request(4, 1, Ov004_RunWifiScene);
                 }
                 return 0;
             }
-            if (gSharedState.duelType == 3) {
+            if (gSharedState.duelType == DUEL_PUZZLE) {
                 Overlay_Request(5, 10, Ov010_RunPuzzleScene);
                 return 0;
             }
-            if (data_02104b88[1 - gSharedState.player] != 0) {
-                Duelist_CountDuel(data_02104b88[1 - gSharedState.player]);
+            if (gSharedState_DuelistIds[1 - gSharedState.player] != 0) {
+                Duelist_CountDuel(gSharedState_DuelistIds[1 - gSharedState.player]);
             }
             SysWork_SetDuelResult(gSharedState.duelResult - 1);
             if (Scene_ReturnToPrevious() != 0) {
@@ -229,14 +211,14 @@ int Duel_RunScene(void) {
         }
         gSharedState.duelStep++;
         return 0;
-    case 4:
+    case DUEL_CHANGE_DECK:
         Overlay_Request(5, 6, Ov006_RunSideExchangeScene);
         gSharedState.duelStep++;
         return 0;
-    case 5:
-        gSharedState.duelStep = 1;
-        if (Link_GetKind() != 0) {
-            if (Link_GetKind() == 1) {
+    case DUEL_NEXT_GAME:
+        gSharedState.duelStep = DUEL_CHOOSE_FIRST;
+        if (Link_GetKind() != LINK_NONE) {
+            if (Link_GetKind() == LINK_WIRELESS) {
                 Overlay_Request(4, 1, Ov004_RunWirelessScene);
             } else {
                 Overlay_Request(4, 1, Ov004_RunWifiScene);

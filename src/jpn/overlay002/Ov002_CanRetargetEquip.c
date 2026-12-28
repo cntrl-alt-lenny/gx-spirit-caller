@@ -3,7 +3,7 @@
 
 extern int Ov002_GetEquippedSlot(int player, int slot);
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_MeetsEquipRules(void *self, int player, int idx);
+extern int Ov002_MeetsEquipRules(Ov002Effect *self, int player, int slot);
 
 int Ov002_CanRetargetEquip(int player, int slot, int targetPlayer, int targetSlot) {
     int target;

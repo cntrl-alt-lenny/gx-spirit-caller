@@ -7,8 +7,8 @@
 void OSi_EnterTimerCallback(unsigned long timer, IrqCallback callback, void *arg) {
     unsigned int mask = 1 << (timer + 3);
 
-    data_021a6274[timer + 4].callback = callback;
-    data_021a6274[timer + 4].arg = arg;
+    gOsiDmaTimerCallbacks[timer + 4].callback = callback;
+    gOsiDmaTimerCallbacks[timer + 4].arg = arg;
     OS_EnableIrqMask(mask);
-    data_021a6274[timer + 4].enabled = 1;
+    gOsiDmaTimerCallbacks[timer + 4].enabled = 1;
 }

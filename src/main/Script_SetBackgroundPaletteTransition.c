@@ -16,17 +16,19 @@ typedef struct {
     unsigned short b3 : 1;
 } Obj;
 
-typedef struct {
-    int type;
-    Obj *obj;
-    int flags;
-} Request;
+/* As in game/script_objects.h. */
+typedef struct ScriptLoadCancel {
+    int match;
+    void *owner;
+    int parts;
+} ScriptLoadCancel;
 
 extern void *Task_PostLocked(int size, int alignment, int group);
 extern void Task_InvokeLocked(void *block);
 extern void *File_Load(char *path, int alignment, int group);
-extern void *GraphicsFile_GetPalette(void *file);
-extern int LoadQueue_CancelParts(Request *request);
+struct GraphicsFile;
+extern void *GraphicsFile_GetPalette(struct GraphicsFile *file);
+extern int LoadQueue_CancelParts(ScriptLoadCancel *cancel);
 extern int Script_StepBackgroundPalette(Obj *obj);
 
 int Script_SetBackgroundPaletteTransition(Obj *o, int value, int duration) {
@@ -56,11 +58,11 @@ int Script_SetBackgroundPaletteTransition(Obj *o, int value, int duration) {
         o->counter = 0;
         o->b3 = (unsigned short)(duration != 0);
         if (duration == 0 && o->buffer != 0) {
-            Request request;
+            ScriptLoadCancel request;
 
-            request.type = 0;
-            request.obj = o;
-            request.flags = 2;
+            request.match = 0;
+            request.owner = o;
+            request.parts = 2;
             LoadQueue_CancelParts(&request);
             o->duration = 2;
             o->counter = 1;

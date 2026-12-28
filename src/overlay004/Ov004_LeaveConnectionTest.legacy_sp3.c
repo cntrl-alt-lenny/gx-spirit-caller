@@ -2,13 +2,13 @@
 
 extern u8 gOv004_TestSucceeded;
 
-extern int func_0203cb40(void);
+extern int DwcAp_StepShutdown(void);
 extern char *DWCi_BACKUPlGetWifi(void);
 
 void Ov004_LeaveConnectionTest(void) {
     WirelessSettings *settings = Ov004_GetSettings();
 
-    if (func_0203cb40() == 0) {
+    if (DwcAp_StepShutdown() == 0) {
         return;
     }
     func_02094688(DWCi_BACKUPlGetWifi(), settings->pages[0].owner, 0xe);

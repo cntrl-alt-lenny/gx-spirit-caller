@@ -53,7 +53,7 @@ int Ov009_LoadKeypadGraphics(Keypad *keypad) {
     Task_Invoke(load.file);
 
     files = gOv009_KeypadFiles;
-    func_0201e78c();
+    Sprite_DoNothing();
     SpriteSet_Load(&keypad->animationBank, &keypad->cellBank, &keypad->animation, 0x2200, 0,
         VRAM_2D_SUB, &files, 1, 16 * PALETTE_SIZE, keypad->files);
     return 1;

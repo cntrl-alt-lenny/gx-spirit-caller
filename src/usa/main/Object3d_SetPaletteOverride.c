@@ -1,27 +1,17 @@
-typedef struct {
-    int value;
-    int id;
-    int f8;
-    int fc;
-} Slot_0200c23c;
+#include "../game/object3d.h"
 
-typedef struct {
-    char pad[0x1e4];
-    Slot_0200c23c slots[8];
-} Table_0200c23c;
-
-int Object3d_SetPaletteOverride(Table_0200c23c *table, int key, int value) {
+int Object3d_SetPaletteOverride(Object3d *object, int index, int address) {
     int i;
 
-    for (i = 0; i < 8; i++) {
-        if (table->slots[i].id < 0 || key == table->slots[i].id) {
+    for (i = 0; i < OVERRIDE_COUNT; i++) {
+        if (object->paletteOverrides[i].index < 0 || index == object->paletteOverrides[i].index) {
             break;
         }
     }
-    if (i == 8) {
+    if (i == OVERRIDE_COUNT) {
         return 0;
     }
-    table->slots[i].value = value;
-    table->slots[i].id = key;
+    object->paletteOverrides[i].palette.address = address;
+    object->paletteOverrides[i].index = index;
     return 1;
 }

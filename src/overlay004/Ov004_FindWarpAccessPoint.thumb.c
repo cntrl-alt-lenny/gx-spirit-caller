@@ -1,6 +1,9 @@
 #pragma thumb on
 #include "ov004_warp.h"
 
+/* Our own message, from an alarm: no new network for 2 seconds. */
+#define QUIET_ALARM 19
+
 /* Scans until the access point has opened its network, up to 30 times. Returns 1, or
  * the error below 0. */
 int Ov004_FindWarpAccessPoint(void) {
@@ -39,7 +42,7 @@ int Ov004_FindWarpAccessPoint(void) {
             goto end;
         }
         OS_CreateAlarm(&alarm);
-        OS_SetAlarm(&alarm, MS_TO_TICKS(2000), Ov004_PostWarpAlarm, (void *)19);
+        OS_SetAlarm(&alarm, MS_TO_TICKS(2000), Ov004_PostWarpAlarm, (void *)QUIET_ALARM);
         running = 1;
         count = 0;
         do {
@@ -52,18 +55,19 @@ int Ov004_FindWarpAccessPoint(void) {
             }
             while ((message = Ov004_TakeWarpMessage()) != 0) {
                 switch (message) {
-                case 19:
+                case QUIET_ALARM:
                     running = 0;
                     break;
-                case 5:
+                case 5:         /* a scan reported a result */
                     networks = Ov004_CopyWarpScan(gOv004_WarpScans, gOv004_WarpScanLimit);
                     if (networks > count) {
                         count = networks;
-                        func_020933bc(&alarm);
-                        OS_SetAlarm(&alarm, MS_TO_TICKS(2000), Ov004_PostWarpAlarm, (void *)19);
+                        Os_CancelAlarm(&alarm);
+                        OS_SetAlarm(&alarm, MS_TO_TICKS(2000), Ov004_PostWarpAlarm,
+                                    (void *)QUIET_ALARM);
                     }
                     break;
-                case 10:
+                case 10:        /* the driver is idle again */
                     running = 0;
                     break;
                 case 4:
@@ -79,7 +83,7 @@ int Ov004_FindWarpAccessPoint(void) {
                 }
             }
         } while (running);
-        func_020933bc(&alarm);
+        Os_CancelAlarm(&alarm);
         while (Ov004_TakeWarpMessage() != 0) {
         }
         if (gOv004_WarpStopping != 0) {

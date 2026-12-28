@@ -42,3 +42,5 @@ int Dwc_CheckGpResult(int code) {
     DwcFriends_FailUpdate(kind, sub);
     return code;
 }
+
+

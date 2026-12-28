@@ -1,84 +1,63 @@
-#include "game/ov002_dialog.h"
-#include <nitro/gx_load.h>
+#include "../game/ov002_dialog.h"
+#include "../game/scene2d.h"
 
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef struct { char pad[0x1c]; unsigned int a:8; unsigned int b:8; } Obj;
-typedef struct {
-    void *task;
-    int f4;
-    int unk8;
-    int offset;
-    short paletteOffset;
-    u16 f12;
-    unsigned short kind:4;
-    unsigned short enable:1;
-    unsigned short rest:11;
-    u16 f16;
-    unsigned int lo:14;
-    unsigned int mode:3;
-    unsigned int hi:15;
-    char tail[12];
-} Desc;
-extern int GraphicsLoad_Init(Obj *load);
-extern void *File_Load(void *path, int alignment, int group);
-extern int GraphicsLoad_Run(Desc *load);
-extern void Task_Invoke(void *block);
-extern void *data_ov002_022cb9c0[];
-extern char data_ov002_022cba7c[], data_ov002_022cba98[], gTextPalette[];
+extern void *gOv002_DialogBasePaths[6];    /* one path is there twice */
+extern char gOv002_DialogSpritesPath[], gOv002_DialogTextColoursPath[];
 
-void Ov002_InitDialogGraphics(Ov002Dialog *self) {
-    Desc background, sprites, shared;
-    unsigned int i;
+/* Closes the dialogue and loads its graphics. Of the files in the table only the palettes
+ * are loaded, for both layers. */
+void Ov002_InitDialogGraphics(Ov002Dialog *dialog) {
+    BackgroundLoad background, sprites, shared;
+    u32 i;
     int j;
+    void *file;
 
-    void *task;
-    self->active = 0;
-    self->entries = 0;
-    self->cardIds = 0;
-    self->options = 0;
+    dialog->active = 0;
+    dialog->entries = 0;
+    dialog->cardIds = 0;
+    dialog->options = 0;
     for (j = 0; j < 3; j++) {
-        self->buttons[j].active = 0;
-        self->buttons[j].pressTicks = 0;
+        dialog->buttons[j].active = 0;
+        dialog->buttons[j].pressTicks = 0;
     }
     for (i = 0; i < 6; i++) {
-        GraphicsLoad_Init((Obj *)&background);
-        background.task = File_Load(data_ov002_022cb9c0[i], 4, 0);
-        background.kind = 8;
-        background.mode = 3;
-        background.unk8 = -1;
-        background.offset = -1;
-        background.paletteOffset = (i + 2) << 9;
-        background.enable = 1;
+        GraphicsLoad_Init(&background);
+        background.file = File_Load(gOv002_DialogBasePaths[i], 4, 0);
+        background.layer = LAYER_DB_BG3;
+        background.extendedSlot = 3;
+        background.map = -1;
+        background.tileOffset = -1;
+        background.paletteOffset = (i + 2) * EXTENDED_PALETTE_SIZE;
+        background.useExtendedPalette = 1;
         GraphicsLoad_Run(&background);
-        background.kind = 7;
-        background.paletteOffset = (i + 2) << 9;
-        background.mode = 2;
+        background.layer = LAYER_DB_BG2;
+        background.paletteOffset = (i + 2) * EXTENDED_PALETTE_SIZE;
+        background.extendedSlot = 2;
         GraphicsLoad_Run(&background);
-        Task_Invoke(background.task);
+        Task_Invoke(background.file);
     }
-    task = File_Load(data_ov002_022cba7c, 4, 0);
-    GraphicsLoad_Init((Obj *)&sprites);
-    sprites.task = task;
-    sprites.kind = 9;
-    sprites.offset = -1;
-    sprites.enable = 1;
-    sprites.paletteOffset = 0xa00;
+    file = File_Load(gOv002_DialogSpritesPath, 4, 0);
+    GraphicsLoad_Init(&sprites);
+    sprites.file = file;
+    sprites.layer = LAYER_DB_OBJ;
+    sprites.tileOffset = -1;
+    sprites.useExtendedPalette = 1;
+    sprites.paletteOffset = 5 * EXTENDED_PALETTE_SIZE;
     GraphicsLoad_Run(&sprites);
-    Task_Invoke(task);
-    GraphicsLoad_Init((Obj *)&shared);
-    shared.task = File_Load(data_ov002_022cba98, 4, 0);
-    shared.kind = 7;
-    shared.unk8 = -1;
-    shared.offset = -1;
-    shared.mode = 2;
+    Task_Invoke(file);
+    GraphicsLoad_Init(&shared);
+    shared.file = File_Load(gOv002_DialogTextColoursPath, 4, 0);
+    shared.layer = LAYER_DB_BG2;
+    shared.map = -1;
+    shared.tileOffset = -1;
+    shared.extendedSlot = 2;
     shared.paletteOffset = 0;
-    shared.enable = 1;
+    shared.useExtendedPalette = 1;
     GraphicsLoad_Run(&shared);
-    shared.kind = 9;
-    shared.mode = 0;
-    shared.paletteOffset = 0xc00;
+    shared.layer = LAYER_DB_OBJ;
+    shared.extendedSlot = 0;
+    shared.paletteOffset = 6 * EXTENDED_PALETTE_SIZE;
     GraphicsLoad_Run(&shared);
-    Task_Invoke(shared.task);
-    GXS_LoadBGPltt(gTextPalette, 0, 0x20);
+    Task_Invoke(shared.file);
+    GXS_LoadBGPltt(gTextPalette, 0, PALETTE_SIZE);
 }

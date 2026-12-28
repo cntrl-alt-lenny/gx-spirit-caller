@@ -1,42 +1,41 @@
-#include "game/ov002_areas.h"
-#include "../game/ov002_duel.h"
+#include "../game/ov002_effect_steps.h"
 
 extern int Card_IsElementalHero(int id);
-extern int func_ov002_021ca310(int arg0, int arg1);
-extern int Ov002_CanRemoveFromGrave(int arg0, int arg1);
+extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
+extern int Ov002_CanRemoveFromGrave(int player, int graveOwner);
 extern int Ov002_GetFieldOrGraveFusionAction(int player, int area, int index);
-extern int Ov002_CanFuseFromFieldOrGrave(int a, int b);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
+extern int Ov002_CanFuseFromFieldOrGrave(int player, int fusionId);
 
-void Ov002_ListCardsForHeroFusionAndMaterials(int player, int unused, int mode)
-{
-    if (mode == 0) {
-        u32 i = 0;
-        if (i < data_ov002_022cf08c.players[player & 1].extraCount) {
-            Ov002CardWord *row = data_ov002_022cf08c.players[player & 1].extra;
-            do {
-                int id = row->id;
-                if (Card_IsElementalHero(id) != 0 && func_ov002_021ca310(player, id) != 0 && Ov002_CanFuseFromFieldOrGrave(player, id) != 0) {
-                    Ov002_AddToCardList(player, EXTRA_DECK, i);
-                }
-                i++;
-                row++;
-            } while (i < data_ov002_022cf08c.players[player & 1].extraCount);
+/* Without a chosen Fusion Monster (0): the Elemental Hero ones that can be made now.
+ * With one: its possible materials on the field and in the grave. */
+void Ov002_ListCardsForHeroFusionAndMaterials(int player, int unusedCard, int fusionId) {
+    if (fusionId == 0) {
+        u32 i;
+
+        for (i = 0; i < DUEL.players[player & 1].extraCount; i++) {
+            int id = DUEL.players[player & 1].extra[i].id;
+
+            if (Card_IsElementalHero(id) != 0 &&
+                    Ov002_IsSummonTypeAndAttributeAllowed(player, id) != 0 &&
+                    Ov002_CanFuseFromFieldOrGrave(player, id) != 0) {
+                Ov002_AddToCardList(player, EXTRA_DECK, i);
+            }
         }
     } else {
-        int k;
-        for (k = 0; k <= 4; k++) {
-            if (Ov002_GetFieldOrGraveFusionAction(player, k, 0) != 0)
-                Ov002_AddToCardList(player, k, 0);
+        int slot;
+
+        for (slot = 0; slot <= LAST_MONSTER_SLOT; slot++) {
+            if (Ov002_GetFieldOrGraveFusionAction(player, slot, 0) != 0) {
+                Ov002_AddToCardList(player, slot, 0);
+            }
         }
         if (Ov002_CanRemoveFromGrave(player, player) != 0) {
-            u32 j = 0;
-            if (j < data_ov002_022cf08c.players[player & 1].graveCount) {
-                do {
-                    if (Ov002_GetFieldOrGraveFusionAction(player, GRAVE, j) != 0)
-                        Ov002_AddToCardList(player, GRAVE, j);
-                    j++;
-                } while (j < data_ov002_022cf08c.players[player & 1].graveCount);
+            u32 i;
+
+            for (i = 0; i < DUEL.players[player & 1].graveCount; i++) {
+                if (Ov002_GetFieldOrGraveFusionAction(player, GRAVE, i) != 0) {
+                    Ov002_AddToCardList(player, GRAVE, i);
+                }
             }
         }
     }

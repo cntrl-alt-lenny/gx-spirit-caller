@@ -9,24 +9,24 @@
 
         .bss
 
-        .global data_021a8308
-data_021a8308:
+        .global gFsArchiveList
+gFsArchiveList:
         .space 0x4
-        .global data_021a830c
-data_021a830c:
+        .global gFsCurrentDir
+gFsCurrentDir:
         .space 0xc
         .global data_021a8318
 data_021a8318:
         .space 0x4
-        .global data_021a831c
-data_021a831c:
+        .global gRomArchiveLockId
+gRomArchiveLockId:
         .space 0x4
-        .global data_021a8320
-data_021a8320:
+        .global gFsDefaultDmaNo
+gFsDefaultDmaNo:
         .space 0x4
-        .global data_021a8324
-data_021a8324:
+        .global gFsArm9OverlayTable
+gFsArm9OverlayTable:
         .space 0x8
-        .global data_021a832c
-data_021a832c:
+        .global gFsArm7OverlayTable
+gFsArm7OverlayTable:
         .space 0x8

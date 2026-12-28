@@ -13,7 +13,7 @@ struct F0220c9d0_Self {
     struct F0220c9d0_F2 f2;
 };
 
-extern int Ov002_CountFaceUpSlotMatches(unsigned int self, unsigned int code);
+extern int Ov002_CountFaceUpSlotMatches(int self, int code);
 
 int Ov002_CanActivateGrandConvergence(struct F0220c9d0_Self *self) {
     return Ov002_CountFaceUpSlotMatches(self->f2.bit0, 0x1a1a) > 0;

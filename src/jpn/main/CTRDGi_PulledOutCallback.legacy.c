@@ -1,23 +1,23 @@
-extern int data_021a9868;
-extern int (*data_021a986c)(int);
-extern void CTRDG_TerminateForPulledOut(void), func_02093b08(void);
+extern int gCtrdgPulledOut;
+extern int (*gCtrdgPulledOutCallback)(int);
+extern void CTRDG_TerminateForPulledOut(void), OS_HaltForever(void);
 
 void CTRDGi_PulledOutCallback(int unused, int value) {
     int r;
 
     if ((value & 0x3f) == 0x11) {
-        if (data_021a9868) {
+        if (gCtrdgPulledOut) {
             return;
         }
         r = 0;
-        if (data_021a986c) {
-            r = data_021a986c(0);
+        if (gCtrdgPulledOutCallback) {
+            r = gCtrdgPulledOutCallback(0);
         }
         if (r) {
             CTRDG_TerminateForPulledOut();
         }
-        data_021a9868 = 1;
+        gCtrdgPulledOut = 1;
         return;
     }
-    func_02093b08();
+    OS_HaltForever();
 }

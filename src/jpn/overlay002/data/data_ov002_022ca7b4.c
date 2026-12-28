@@ -6,4 +6,4 @@
  * automatically; no `__attribute__((section))` needed.
  */
 
-int data_ov002_022ca7b4 = 0x3d;
+int gOv002_PuzzleEqualsSign = 0x3d;

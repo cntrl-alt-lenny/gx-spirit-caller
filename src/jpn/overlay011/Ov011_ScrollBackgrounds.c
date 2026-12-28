@@ -4,10 +4,10 @@
 
 /* Scrolls the picture, and in an area the highlight with it. */
 void Ov011_ScrollBackgrounds(void) {
-    int x = data_ov011_021d3f20.work.scroll.x;
-    int y = data_ov011_021d3f20.work.scroll.y >> 12;
+    int x = gOv011_MapScene.work.scroll.x;
+    int y = gOv011_MapScene.work.scroll.y >> 12;
 
-    if (data_ov011_021d3f20.work.view == VIEW_AREA) {
+    if (gOv011_MapScene.work.view == VIEW_AREA) {
         REG_BG0OFS = SCROLL_X(x >> 12) | SCROLL_Y(y);
     }
     REG_BG1OFS = SCROLL_X(x >> 12) | SCROLL_Y(y);
@@ -17,7 +17,7 @@ void Ov011_ScrollBackgrounds(void) {
 void Ov011_KeepIslandScroll(void) {
     MapWork *map = &gOv011_Map;
 
-    switch (data_ov011_021d3f20.work.view) {
+    switch (gOv011_MapScene.work.view) {
     case VIEW_ISLAND:
         map->scroll = map->islandScroll;
         break;
@@ -33,7 +33,7 @@ void Ov011_LimitScroll(void) {
     int width, height, minX, minY;
     int area;
 
-    if (data_ov011_021d3f20.work.view == VIEW_ISLAND) {
+    if (gOv011_MapScene.work.view == VIEW_ISLAND) {
         area = 0;
     } else {
         area = map->area;
@@ -66,7 +66,7 @@ int Ov011_SnapTargetToSlot(void) {
     MapWork *map = &gOv011_Map;
     int x, y;
 
-    if (data_ov011_021d3f20.work.signal == SIGNAL_FOUND) {
+    if (gOv011_MapScene.work.signal == SIGNAL_FOUND) {
         Ov011_GetSlotPosition(map->targetSlot, &x, &y);
         if (map->targetX != x || map->targetY != y) {
             map->targetX = x;
@@ -163,7 +163,7 @@ void Ov011_UpdateScroll(void) {
 
 /* Lets the screen slide to the target. */
 void Ov011_ScrollToTarget(void) {
-    MapScene *scene = &data_ov011_021d3f20;
+    MapScene *scene = &gOv011_MapScene;
 
     scene->work.targetScrollTimer = 255;
     scene->work.scrollDistanceX = scene->work.scroll.x - scene->work.targetX + HALF_WIDTH;
@@ -173,26 +173,26 @@ void Ov011_ScrollToTarget(void) {
 
 /* Puts the target into the middle of the screen at once. */
 void Ov011_CentreOnTarget(void) {
-    data_ov011_021d3f20.work.scroll.x = data_ov011_021d3f20.work.targetX - HALF_WIDTH;
-    data_ov011_021d3f20.work.scroll.y = data_ov011_021d3f20.work.targetY - HALF_HEIGHT;
+    gOv011_MapScene.work.scroll.x = gOv011_MapScene.work.targetX - HALF_WIDTH;
+    gOv011_MapScene.work.scroll.y = gOv011_MapScene.work.targetY - HALF_HEIGHT;
     Ov011_LimitScroll();
     Ov011_ScrollBackgrounds();
-    data_ov011_021d3f20.work.playerScrollTimer = 0;
+    gOv011_MapScene.work.playerScrollTimer = 0;
 }
 
 /* Lets the screen slide to the player, and stay there. */
 void Ov011_ScrollToPlayer(void) {
-    data_ov011_021d3f20.work.playerScrollTimer = 255;
-    data_ov011_021d3f20.work.scrollDistanceX = data_ov011_021d3f20.work.scroll.x
-        - data_ov011_021d3f20.work.playerX + HALF_WIDTH;
-    data_ov011_021d3f20.work.scrollDistanceY = data_ov011_021d3f20.work.scroll.y
-        - data_ov011_021d3f20.work.playerY + HALF_HEIGHT;
-    data_ov011_021d3f20.work.targetScrollTimer = 0;
-    data_ov011_021d3f20.work.freeScroll = 1;
+    gOv011_MapScene.work.playerScrollTimer = 255;
+    gOv011_MapScene.work.scrollDistanceX = gOv011_MapScene.work.scroll.x
+        - gOv011_MapScene.work.playerX + HALF_WIDTH;
+    gOv011_MapScene.work.scrollDistanceY = gOv011_MapScene.work.scroll.y
+        - gOv011_MapScene.work.playerY + HALF_HEIGHT;
+    gOv011_MapScene.work.targetScrollTimer = 0;
+    gOv011_MapScene.work.freeScroll = 1;
 }
 
 /* Puts the player into the middle of the screen, without a look at the edges of the picture. */
 void Ov011_CentreOnPlayer(void) {
-    data_ov011_021d3f20.work.scroll.x = data_ov011_021d3f20.work.playerX - HALF_WIDTH;
-    data_ov011_021d3f20.work.scroll.y = data_ov011_021d3f20.work.playerY - HALF_HEIGHT;
+    gOv011_MapScene.work.scroll.x = gOv011_MapScene.work.playerX - HALF_WIDTH;
+    gOv011_MapScene.work.scroll.y = gOv011_MapScene.work.playerY - HALF_HEIGHT;
 }

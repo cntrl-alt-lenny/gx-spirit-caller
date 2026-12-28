@@ -2,16 +2,16 @@
 
 extern int Card_IsLvMonster(int id);
 extern void Ov002_AddToDuelRecord(int id, int amount);
-extern int Ov002_FindFreeMonsterZone(int);
+extern int Ov002_FindFreeMonsterZone(int arg0);
 extern void Ov002_QueueSetHandOpen(int player, int open);
 extern void Ov002_QueueDeckShuffle(int player);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(void *effect, int);
-extern void func_ov002_0226b054(int player);
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
+extern void Ov002_RequestShowOtherDeck(int player);
 extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
 /* An empty list opens the hand and offers the opponent a look at the deck.
  * Then close the hand and shuffle. */
-int Ov002_ResolveSummonNamedListChoice(Ov002Effect *effect, int previous) {
+int Ov002_ResolveSummonNamedListChoice(Ov002Effect *effect, Ov002Effect *previous) {
     int player = effect->player ^ effect->swapPlayer;
     int summonFlags;
 
@@ -78,7 +78,7 @@ int Ov002_ResolveSummonNamedListChoice(Ov002Effect *effect, int previous) {
         Ov002_QueueSetHandOpen(player, 1);
         return 0x77;
     case 0x77:
-        func_ov002_0226b054(1 - player);
+        Ov002_RequestShowOtherDeck(1 - player);
         return 0x76;
     case 0x76:
         Ov002_QueueSetHandOpen(player, 0);

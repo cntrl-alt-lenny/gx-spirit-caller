@@ -7,7 +7,7 @@ int Ov004_StartWhMp(void) {
         return 1;
     }
     Ov004_SetWhState(4);
-    result = WM_StartMP(Ov004_HandleWhMpEvent, gOv004_WhWork->incoming,
+    result = WM_StartMP((WmCallback)Ov004_HandleWhMpEvent, gOv004_WhWork->incoming,
                         (u16)gOv004_WhWork->incomingBytes, gOv004_WhWork->outgoing,
                         gOv004_WhWork->outgoingBytes, 1);
     if (result == 2) {

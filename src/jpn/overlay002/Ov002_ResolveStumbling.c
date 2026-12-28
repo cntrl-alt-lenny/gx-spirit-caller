@@ -1,24 +1,19 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_battle.h"
+#include "../game/ov002_chain.h"
 
-struct Ov002Self {
-    u16 f0;
-    u16 b0:1;
-    char pad[16];
-    u32 field:9;
-    u32 player:1;
-    u32 idx:4;
-    u32 rest:18;
-};
+extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int idx, int arg3, int arg4);
 
-extern int Ov002_TryChangePosition(struct Ov002Self *self, int player, int idx, int arg3, int arg4);
-int Ov002_ResolveStumbling(struct Ov002Self *self) {
-    int player = self->player;
-    int idx = self->idx;
-    Ov002CardWord *slot = &data_ov002_022cf08c.players[player & 1].slots[idx].card;
-    if (slot->index * 2 + slot->player == self->field &&
-        data_ov002_022cf08c.players[player & 1].slots[idx].active != 0 &&
-        data_ov002_022cf08c.players[player & 1].slots[idx].value == 0) {
-        Ov002_TryChangePosition(self, player, idx, 0, 0);
+/* Turns the card named by the event to Defence Position, if it is face up in Attack Position. */
+int Ov002_ResolveStumbling(Ov002Effect *effect) {
+    FlipEvent *event = (FlipEvent *)&effect->value;
+    int player = event->bits.player;
+    int slot = event->bits.slot;
+    Ov002CardWord *card = &DUEL.players[player & 1].slots[slot].card;
+
+    if (card->index * 2 + card->player == event->bits.copy &&
+            DUEL.players[player & 1].slots[slot].active != 0 &&
+            DUEL.players[player & 1].slots[slot].value == 0) {
+        Ov002_TryChangePosition(effect, player, slot, 0, 0);
     }
     return 0;
 }

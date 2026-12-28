@@ -4,8 +4,8 @@ s32 Ov002_FindInExtraDeck(s32 side, s32 id)
 {
     u32 i = 0;
 
-    if (i < data_ov002_022cf08c.players[side & 1].extraCount) {
-        Ov002Player *s = &data_ov002_022cf08c.players[side & 1];
+    if (i < gOv002_Duel.players[side & 1].extraCount) {
+        Ov002Player *s = &gOv002_Duel.players[side & 1];
         Ov002CardWord *p = s->extra;
         do {
             u32 v = *(u32 *)p;

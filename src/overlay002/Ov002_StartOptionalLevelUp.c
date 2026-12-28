@@ -2,10 +2,10 @@
 
 extern int Ov002_AskYesNoAboutCard(int question, int copy);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern int Ov002_SendSlotWithoutSourceId(void *, int, int);
+extern int Ov002_SendSlotWithoutSourceId(Ov002Effect *effect, int player, int slot);
 extern void Ov002_RequestCardPrompt(int player, int effectId);
 
-int Ov002_StartOptionalLevelUp(Ov002Effect *effect, int unusedPrevious) {
+int Ov002_StartOptionalLevelUp(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     switch (EFFECTS.startState) {
     case 0:
         if (effect->copy != SLOT(effect->player, effect->slot).card.index * 2 + SLOT(effect->player,

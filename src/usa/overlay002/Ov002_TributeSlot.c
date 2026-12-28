@@ -1,18 +1,10 @@
-#include "game/ov002_areas.h"
+#include "../game/ov002_chain.h"
 
-/* push {r4, lr}
- *   add r1, r2, r1, lsl #4
- *   mov r2, #1; mov r4, r2, lsl r1
- *   mov r1, r4; mov r2, #0xe; mov r3, #0x1000
- *   bl Ov002_MoveSlotsByEffect(a, mask, 0xe, 0x1000)
- *   tst r4, r0; movne r0, #1; moveq r0, #0
- *   pop
- */
+extern u32 Ov002_MoveSlotsByEffect(Ov002Effect *arg, u32 mask, int kind, int flags);
 
-extern int Ov002_MoveSlotsByEffect(int a, unsigned int mask, int kind, int flags);
-
-int Ov002_TributeSlot(int a, int b, int c) {
-    int bit = c + (b << 4);
-    unsigned int mask = 1u << bit;
-    return (Ov002_MoveSlotsByEffect(a, mask, GRAVE, 0x1000) & mask) ? 1 : 0;
+/* Requests a tribute of one slot's card. Returns 1 if the slot changed. */
+int Ov002_TributeSlot(Ov002Effect *effect, int player, int slot) {
+    int bit = slot + (player << 4);
+    u32 mask = 1u << bit;
+    return (Ov002_MoveSlotsByEffect(effect, mask, GRAVE, 0x1000) & mask) ? 1 : 0;
 }

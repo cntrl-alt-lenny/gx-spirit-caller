@@ -1,7 +1,9 @@
-/* func_ov002_0229cc34: const-return — `return 0`.
+/* Ov002_GetStoredCommandStub: const-return — `return 0`.
  *
  *     mov r0, #0x0
  *     bx  lr
  */
 
-int func_ov002_0229cc34(void) { return 0; }
+#include "../game/ov002_command.h"
+
+Ov002Command *Ov002_GetStoredCommandStub(void) { return 0; }

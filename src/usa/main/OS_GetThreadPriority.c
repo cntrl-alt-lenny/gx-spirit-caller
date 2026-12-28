@@ -1,3 +1,6 @@
-int OS_GetThreadPriority(void *p) {
-    return *(int *)((char *)p + 0x70);
+#include <nitro/os_thread.h>
+
+/* The lowest number runs first. */
+int OS_GetThreadPriority(OSThread *thread) {
+    return thread->priority;
 }

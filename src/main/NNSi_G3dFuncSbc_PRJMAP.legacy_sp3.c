@@ -1,122 +1,105 @@
 #include <nitro/g3.h>
 #include <nnsys/g3d_ge.h>
+#include "game/library_objects.h"
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef struct Context Context;
-typedef struct {
-    char pad[0x10];
-    u32 flags;
-    char pad14[0x18];
-    u16 width, height;
-} Object;
-struct Context {
-    u8 *pc;
-    int pad4;
-    u32 flags;
-    char padc[0x34];
-    void (*callback)(Context *);
-    char pad44[0x55];
-    u8 mode;
-    char pad9a[0x16];
-    Object *obj;
-    char padb4[0x24];
-    u8 *data;
-};
-
-typedef struct {
-    char pad[0xfc];
-    u32 flags;
-} State;
-
-extern int data_021021e0[2];
-extern int data_021021e4;
-extern int data_02102210[];
-extern State gG3dGlobal;
-extern int data_021a1998[], data_021a1974[];
+/* gG3dPrjmapTexParamCommand (the TEXIMAGE_PARAM command, 0x2a) and gG3dPrjMapTexImageParam (its
+ * argument) are two words, each defined as an array of one. The command is declared here as two,
+ * larger than its definition, so that element 1 writes the argument; declared as defined, the bytes
+ * differ. */
+extern int gG3dPrjmapTexParamCommand[2];
+extern int gG3dPrjMapTexImageParam;
+extern int gG3dPrjMapTexMtx[];
+extern G3dGlobal gG3dGlobal;
+extern int gG3dGlobal_BasePosition[], gG3dGlobal_ModelRotation[];
 extern int *NNS_G3dGlbGetInvV(void);
-extern void NNS_G3dGetCurrentMtx(void *a0, void *a1);
+extern void NNS_G3dGetCurrentMtx(void *position, void *direction);
 
-static inline u32 packTexCoord(int s, int t) {
-    return (u16)(short)(s >> 8) | ((u16)(short)(t >> 8) << 16);
+static inline unsigned int packTexCoord(int s, int t) {
+    return (unsigned short)(short)(s >> 8) | ((unsigned short)(short)(t >> 8) << 16);
 }
 
-void NNSi_G3dFuncSbc_PRJMAP(Context *c) {
-    int mode, skip;
+/* Projection mapping: the texture matrix turns vertex positions into texture coordinates, as if the
+ * texture were thrown onto the model. */
+void NNSi_G3dFuncSbc_PRJMAP(G3dRenderState *state) {
+    int timing, skip;
     int width, height;
     int initial[12];
     int matrix[16];
-    int tmp0, tmp1, tmp2, tmp3;
+    int storeSlot, origin, positionVector, restoreSlot;
 
-    if (!(c->flags & 0x200) && (c->flags & 1)) {
+    if (!(state->flags & G3D_STATE_SKIP_DRAWING) && (state->flags & G3D_STATE_VISIBLE)) {
         NNS_G3dGetCurrentMtx(initial, 0);
-        tmp0 = 0x1e;
-        NNS_G3dGeBufferOP_N(0x13, &tmp0, 1);
-        if ((c->obj->flags & 0xc0000000) != 0xc0000000) {
-            c->obj->flags &= 0x3fffffff;
-            c->obj->flags |= 0xc0000000;
-            data_021021e0[1] = c->obj->flags;
-            NNS_G3dGeBufferOP_N(data_021021e0[0], &data_021021e4, 1);
+        /* The current matrix is kept in slot 30 and taken back at the end. */
+        storeSlot = 0x1e;
+        NNS_G3dGeBufferOP_N(0x13, &storeSlot, 1);
+        /* Texture coordinates made from vertex positions. */
+        if ((state->matResult->texImageParam & 0xc0000000) != 0xc0000000) {
+            state->matResult->texImageParam &= 0x3fffffff;
+            state->matResult->texImageParam |= 0xc0000000;
+            gG3dPrjmapTexParamCommand[1] = state->matResult->texImageParam;
+            NNS_G3dGeBufferOP_N(gG3dPrjmapTexParamCommand[0], &gG3dPrjMapTexImageParam, 1);
         }
-        mode = c->callback ? c->mode : 0;
-        if (mode == 1) {
-            c->flags &= ~0x40;
-            c->callback(c);
-            mode = c->callback ? c->mode : 0;
-            skip = c->flags & 0x40;
+        timing = state->callback[G3D_SBC_PRJMAP] ? state->callbackTiming[G3D_SBC_PRJMAP] : 0;
+        if (timing == 1) {
+            state->flags &= ~G3D_STATE_SKIP;
+            state->callback[G3D_SBC_PRJMAP](state);
+            timing = state->callback[G3D_SBC_PRJMAP] ? state->callbackTiming[G3D_SBC_PRJMAP] : 0;
+            skip = state->flags & G3D_STATE_SKIP;
         } else {
             skip = 0;
         }
         if (!skip) {
-            width = c->obj->width;
-            height = c->obj->height;
-            data_02102210[0] = width << 15;
-            data_02102210[5] = (-height) << 15;
-            data_02102210[12] = width << 15;
-            data_02102210[13] = height << 15;
-            NNS_G3dGeBufferOP_N(0x16, data_02102210, 0x10);
+            width = state->matResult->width;
+            height = state->matResult->height;
+            gG3dPrjMapTexMtx[0] = width << 15;
+            gG3dPrjMapTexMtx[5] = (-height) << 15;
+            gG3dPrjMapTexMtx[12] = width << 15;
+            gG3dPrjMapTexMtx[13] = height << 15;
+            NNS_G3dGeBufferOP_N(0x16, gG3dPrjMapTexMtx, 0x10);
         }
-        if (mode == 2) {
-            c->flags &= ~0x40;
-            c->callback(c);
-            mode = c->callback ? c->mode : 0;
-            skip = c->flags & 0x40;
+        if (timing == 2) {
+            state->flags &= ~G3D_STATE_SKIP;
+            state->callback[G3D_SBC_PRJMAP](state);
+            timing = state->callback[G3D_SBC_PRJMAP] ? state->callbackTiming[G3D_SBC_PRJMAP] : 0;
+            skip = state->flags & G3D_STATE_SKIP;
         } else {
             skip = 0;
         }
         if (!skip) {
-            u8 *base = c->data;
-            u8 *table = base + 4 + *(u16 *)(base + 10);
-            u8 *entry = base + *(u32 *)(table + *(u16 *)table * c->pc[1] + 4);
-            u16 flags = *(u16 *)(entry + 0x1e);
+            /* The material's own effect matrix. */
+            unsigned char *materials = state->materials;
+            unsigned char *entries =
+                materials + 4 + ((G3dMaterialSet *)materials)->materials.entriesOffset;
+            G3dMaterial *material = (G3dMaterial *)(materials + *(unsigned int *)(entries +
+                *(unsigned short *)entries * state->pc[1] + 4));
+            unsigned short flags = material->flags;
 
-            if (flags & 0x2000) {
-                u8 *p = entry + 0x2c;
+            if (flags & G3D_MAT_EFFECT_MTX) {
+                unsigned char *data = (unsigned char *)(material + 1);
 
-                if (!(flags & 2)) {
-                    p += 8;
+                if (!(flags & G3D_MAT_TEXMTX_SCALE_ONE)) {
+                    data += 8;
                 }
-                if (!(flags & 4)) {
-                    p += 4;
+                if (!(flags & G3D_MAT_TEXMTX_ROT_ZERO)) {
+                    data += 4;
                 }
-                if (!(flags & 8)) {
-                    p += 8;
+                if (!(flags & G3D_MAT_TEXMTX_TRANS_ZERO)) {
+                    data += 8;
                 }
-                NNS_G3dGeBufferOP_N(0x18, p, 0x10);
+                NNS_G3dGeBufferOP_N(0x18, data, 0x10);
             }
         }
-        if (mode == 3) {
-            c->flags &= ~0x40;
-            c->callback(c);
-            skip = c->flags & 0x40;
+        if (timing == 3) {
+            state->flags &= ~G3D_STATE_SKIP;
+            state->callback[G3D_SBC_PRJMAP](state);
+            skip = state->flags & G3D_STATE_SKIP;
         } else {
             skip = 0;
         }
         if (!skip) {
             if (gG3dGlobal.flags & 1) {
-                NNS_G3dGeBufferOP_N(0x1c, data_021a1998, 3);
-                NNS_G3dGeBufferOP_N(0x1a, data_021a1974, 9);
+                NNS_G3dGeBufferOP_N(0x1c, gG3dGlobal_BasePosition, 3);
+                NNS_G3dGeBufferOP_N(0x1a, gG3dGlobal_ModelRotation, 9);
                 NNS_G3dGeBufferOP_N(0x19, initial, 12);
             } else if (gG3dGlobal.flags & 2) {
                 NNS_G3dGeBufferOP_N(0x19, initial, 12);
@@ -125,6 +108,7 @@ void NNSi_G3dFuncSbc_PRJMAP(Context *c) {
                 NNS_G3dGeBufferOP_N(0x19, initial, 12);
             }
             NNS_G3dGeFlushBuffer();
+            /* With the projection set to identity, the clip matrix is the position matrix. */
             *(int *)0x04000440 = 0;
             *(int *)0x04000444 = 0;
             *(int *)0x04000454 = 0;
@@ -133,13 +117,13 @@ void NNSi_G3dFuncSbc_PRJMAP(Context *c) {
             *(int *)0x04000448 = 1;
             *(int *)0x04000440 = 3;
             NNS_G3dGeBufferOP_N(0x16, matrix, 0x10);
-            tmp1 = packTexCoord(matrix[12] >> 4, matrix[13] >> 4);
-            NNS_G3dGeBufferOP_N(0x22, &tmp1, 1);
+            origin = packTexCoord(matrix[12] >> 4, matrix[13] >> 4);
+            NNS_G3dGeBufferOP_N(0x22, &origin, 1);
         }
-        tmp2 = 2;
-        NNS_G3dGeBufferOP_N(0x10, &tmp2, 1);
-        tmp3 = 0x1e;
-        NNS_G3dGeBufferOP_N(0x14, &tmp3, 1);
+        positionVector = 2;
+        NNS_G3dGeBufferOP_N(0x10, &positionVector, 1);
+        restoreSlot = 0x1e;
+        NNS_G3dGeBufferOP_N(0x14, &restoreSlot, 1);
     }
-    c->pc += 3;
+    state->pc += 3;
 }

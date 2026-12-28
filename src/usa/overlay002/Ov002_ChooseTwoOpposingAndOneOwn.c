@@ -1,48 +1,42 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_effect_steps.h"
 
-struct Self {
-    u16 f0;
-    u16 b0 : 1;
-    u16 rest : 15;
-};
-struct Self02243508;
-struct State { char pad[0x5b8]; int phase; };
-extern struct State data_ov002_022ce1a8;
-
-extern int Ov002_CountFittingSlotsOf(int effect, int player);
-extern void Ov002_ShowPrompt(int player, int text);
-extern void Ov002_StartSlotSelection(int player, int selectionCard, int filter);
+extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
 extern int Ov002_IsTargetPicked(void);
-extern void Ov002_AddTarget(struct Self *effect, int player, int slot);
-extern int Ov002_FitsTwoOpposingThenOwn(struct Self02243508 *self, int arg1, int arg2);
+extern void Ov002_AddTarget(Ov002Effect *effect, int player, int slot);
+extern int Ov002_FitsTwoOpposingThenOwn(Ov002Effect *effect, int player, int slot);
 
-int Ov002_ChooseTwoOpposingAndOneOwn(struct Self *self) {
-    switch (data_ov002_022ce1a8.phase) {
+/* Pick three targets: two of the opponent's, then one of the player's own. */
+int Ov002_ChooseTwoOpposingAndOneOwn(Ov002Effect *effect) {
+    switch (EFFECTS.choiceState) {
     case 0:
-        if (Ov002_CountFittingSlotsOf((int)self, 1 - self->b0) < 2) return 0;
-        if (Ov002_CountFittingSlotsOf((int)self, self->b0) < 1) return 0;
-        Ov002_ShowPrompt(self->b0, 0x64);
-        Ov002_StartSlotSelection(self->b0, self->f0, (int)Ov002_FitsTwoOpposingThenOwn);
-        data_ov002_022ce1a8.phase++;
+        if (Ov002_CountFittingSlotsOf(effect, 1 - effect->player) < 2) {
+            return 0;
+        }
+        if (Ov002_CountFittingSlotsOf(effect, effect->player) < 1) {
+            return 0;
+        }
+        Ov002_ShowPrompt(effect->player, 0x64);
+        Ov002_StartSlotSelection(effect->player, effect->id, (int)Ov002_FitsTwoOpposingThenOwn);
+        EFFECTS.choiceState++;
         return 0;
     case 2:
-        Ov002_StartSlotSelection(self->b0, self->f0, (int)Ov002_FitsTwoOpposingThenOwn);
-        data_ov002_022ce1a8.phase++;
+        Ov002_StartSlotSelection(effect->player, effect->id, (int)Ov002_FitsTwoOpposingThenOwn);
+        EFFECTS.choiceState++;
         return 0;
     case 4:
-        Ov002_ShowPrompt(self->b0, 0x7c);
-        Ov002_StartSlotSelection(self->b0, self->f0, (int)Ov002_FitsTwoOpposingThenOwn);
-        data_ov002_022ce1a8.phase++;
+        Ov002_ShowPrompt(effect->player, 0x7c);
+        Ov002_StartSlotSelection(effect->player, effect->id, (int)Ov002_FitsTwoOpposingThenOwn);
+        EFFECTS.choiceState++;
         return 0;
     case 1:
     case 3:
     case 5:
         if (Ov002_IsTargetPicked() != 0) {
-            Ov002_AddTarget(self, data_ov002_022cf08c.selectedPlayer, data_ov002_022cf08c.selectedArea + data_ov002_022cf08c.selectedIndex);
-            data_ov002_022ce1a8.phase++;
+            Ov002_AddTarget(effect, DUEL.selectedPlayer, DUEL.selectedArea + DUEL.selectedIndex);
+            EFFECTS.choiceState++;
             return 0;
         }
-        data_ov002_022ce1a8.phase--;
+        EFFECTS.choiceState--;
         return 0;
     }
     return 1;

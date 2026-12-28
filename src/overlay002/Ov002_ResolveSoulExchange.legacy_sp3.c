@@ -1,42 +1,25 @@
-/* Ov002_ResolveSoulExchange: post via Ov002_AddPlayerEffect(bit0,val0,1,0); bail
- * if a0's bit2 (at offset+4) is set. Bail if Ov002_IsTargetStillThere(a0,0,0)
- * is 0. Otherwise call Ov002_GetTargetSlot(a0,0), split its low/high
- * bytes (low from the raw value, high from the u16-truncated value >>8)
- * and post via func_ov002_021d5a08(a0, lo, hi, val0, 1, bit0).
- */
-typedef unsigned short u16;
+#include "game/ov002_effect_steps.h"
 
-struct Ov002Self {
-    u16 val0;
-    u16 bit0 : 1;
-    u16 _pad2 : 15;
-    u16 _pad4_01 : 2;
-    u16 bit2 : 1;
-};
+extern void Ov002_AddPlayerEffect(int player, int effectId, int kindAndParameter, int value);
+extern int Ov002_TryAddSlotEffect(Ov002Effect *effect, int player, int slot, u16 keyOrSource, u16 kind,
+        u16 value);
 
-extern void Ov002_AddPlayerEffect(int player, u16 val0, int one, int zero);
-extern int Ov002_IsTargetStillThere(void *self, int idx, int out);
-extern unsigned short Ov002_GetTargetSlot(void *node, int idx);
-extern int func_ov002_021d5a08(struct Ov002Self *arg0, int arg1,
-                               int arg2, u16 arg3, u16 arg4, u16 arg5);
+/* The player gets an effect even if the card was negated. If it was not, and the target is still
+ * there, it tries to give the target one that names the player. */
+int Ov002_ResolveSoulExchange(Ov002Effect *effect) {
+    int target;
 
-int Ov002_ResolveSoulExchange(struct Ov002Self *a0) {
-    int nodeResult;
-
-    Ov002_AddPlayerEffect(a0->bit0, a0->val0, 1, 0);
-
-    if (a0->bit2) {
+    Ov002_AddPlayerEffect(effect->player, effect->id, 1, 0);
+    if (effect->effectNegated) {
         return 0;
     }
-
-    if (Ov002_IsTargetStillThere(a0, 0, 0) == 0) {
-        goto return_zero;
+    if (Ov002_IsTargetStillThere(effect, 0, 0) == 0) {
+        goto done;
     }
+    target = Ov002_GetTargetSlot(effect, 0);
+    Ov002_TryAddSlotEffect(effect, target & 0xff, ((u16)target >> 8) & 0xff, effect->id, 1,
+            effect->player);
 
-    nodeResult = Ov002_GetTargetSlot(a0, 0);
-    func_ov002_021d5a08(a0, nodeResult & 0xff, ((u16)nodeResult >> 8) & 0xff,
-        a0->val0, 1, a0->bit0);
-
-return_zero:
+done:
     return 0;
 }

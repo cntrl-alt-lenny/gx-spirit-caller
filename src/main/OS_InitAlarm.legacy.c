@@ -1,17 +1,17 @@
 #include <nitro/os_irq.h>
 
-extern unsigned short data_021a66d0;
-extern int data_021a66d4[2];
-extern void func_02093084(int bit);
+extern unsigned short gOsAlarmAvailable;
+extern int gOSi_AlarmQueue[2];
+extern void Os_ReserveTimer(int bit);
 
 void OS_InitAlarm(void) {
-    unsigned short *p = &data_021a66d0;
+    unsigned short *p = &gOsAlarmAvailable;
     if (*p != 0) {
         return;
     }
     *p = 1;
-    func_02093084(1);
-    data_021a66d4[0] = 0;
-    data_021a66d4[1] = 0;
+    Os_ReserveTimer(1);
+    gOSi_AlarmQueue[0] = 0;
+    gOSi_AlarmQueue[1] = 0;
     OS_DisableIrqMask(0x10);
 }

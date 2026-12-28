@@ -1,27 +1,21 @@
-/* dt_rst: p = find_socket(?, ?); if !p return; OS_YieldThread();
- * p->f8 = 0; if ((unsigned)(p->f4 - 1) > 1) return; p->f4 = 0;
- * OS_WakeupThreadDirect(p->f0). */
+/* Takes a segment with RST: closes the socket and wakes its thread if that waits for a connection
+ * or for stream data. */
 #include <nitro/os_sync.h>
 
-typedef struct Node {
-    void *f0; /* +0x0 (arg to OS_WakeupThreadDirect) */
-    int f4; /* +0x4 (ldr/str, range-guarded) */
-    unsigned char f8; /* +0x8 (strb = 0) */
-} Node;
+#include "../game/cps.h"
 
-extern Node *find_socket(int header, int packet);
+void dt_rst(CpsIpHeader *header, CpsTcpHeader *packet) {
+    CpsSocket *socket = find_socket(header, packet);
 
-void dt_rst(int a, int b) {
-    Node *p = find_socket(a, b);
-
-    if (p == 0) {
+    if (socket == NULL) {
         return;
     }
     OS_YieldThread();
-    p->f8 = 0;
-    if ((unsigned)(p->f4 - 1) > 1) {
+    socket->state = CPS_STATE_CLOSED;
+    /* Neither CPS_WAIT_OPEN nor CPS_WAIT_STREAM; written as two tests it does not match. */
+    if ((u32)(socket->wait - CPS_WAIT_OPEN) > CPS_WAIT_STREAM - CPS_WAIT_OPEN) {
         return;
     }
-    p->f4 = 0;
-    OS_WakeupThreadDirect(p->f0);
+    socket->wait = CPS_WAIT_NONE;
+    OS_WakeupThreadDirect(socket->thread);
 }

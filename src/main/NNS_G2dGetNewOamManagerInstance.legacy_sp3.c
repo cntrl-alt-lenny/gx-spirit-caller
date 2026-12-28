@@ -18,8 +18,8 @@ typedef struct {
     u16 extra[0x20];
 } Bank;
 
-extern Bank data_021a08f4[];
-extern u16 data_021a08f0;
+extern Bank gNNS_G2dOamManagerBuffers[];
+extern u16 gOamManagerNextId;
 extern void MIi_CpuClear16(int value, int dst, int size);
 
 static inline int all_free(u16 *table, u16 from, u16 to) {
@@ -39,18 +39,18 @@ static inline void reserve(u16 *table, u16 from, u16 to, u16 id) {
 }
 
 static inline u16 *extra_table(int index) {
-    Bank *bank = &data_021a08f4[index];
+    Bank *bank = &gNNS_G2dOamManagerBuffers[index];
 
     return bank->extra;
 }
 
 static inline u16 new_id(void) {
-    return data_021a08f0++;
+    return gOamManagerNextId++;
 }
 
 int NNS_G2dGetNewOamManagerInstance(State *s, u16 first, u16 count, u16 first2, u16 count2,
     int index) {
-    Bank *bank = &data_021a08f4[index];
+    Bank *bank = &gNNS_G2dOamManagerBuffers[index];
 
     {
         u16 last = first + (count - 1);

@@ -1,19 +1,12 @@
-struct F0220bcdc_F2 { unsigned short bit0 : 1; unsigned short rest : 15; };
-struct F0220bcdc_F4 {
-    unsigned short pad6   : 6;
-    unsigned short field9 : 9;
-    unsigned short top    : 1;
-};
-struct F0220bcdc_Self {
-    unsigned short f0;
-    struct F0220bcdc_F2 f2;
-    struct F0220bcdc_F4 f4;
-};
+#include "../game/ov002_effect_steps.h"
 
-extern int Ov002_FindInHand(unsigned int bit, unsigned int field9);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(struct F0220bcdc_Self *effect, int arg1);
+extern int Ov002_FindInHand(u32 player, u32 copy);
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
 
-int Ov002_CanSummonSourceFromHand(struct F0220bcdc_Self *self, int arg1) {
-    if (Ov002_FindInHand(self->f2.bit0, self->f4.field9) < 0) return 0;
-    return Ov002_CanActivateSpecialSummonWithFreeZone(self, arg1);
+/* The effect's own copy must still be in the hand, with a free zone for its summon. */
+int Ov002_CanSummonSourceFromHand(Ov002Effect *effect, Ov002Effect *context) {
+    if (Ov002_FindInHand(effect->player, effect->copy) < 0) {
+        return 0;
+    }
+    return Ov002_CanActivateSpecialSummonWithFreeZone(effect, context);
 }

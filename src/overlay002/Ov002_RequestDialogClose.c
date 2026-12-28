@@ -1,23 +1,23 @@
 #include "game/ov002_dialog.h"
+#include "game/ov002_view.h"
 
 extern int Ov002_IsDialogBlocking(Ov002Dialog *dialog);
 extern void Ov002_SetCardTextView(int showText);
-extern void Ov002_SetActionMenuActive(char *menu, int active);
+extern void Ov002_SetActionMenuActive(Ov002ActionMenu *menu, u16 active);
 
-extern char data_ov002_022d0f2c[];
-extern char data_ov002_022d1a9c[];
-
+/* Also closes the card text and the action menu. A blocking dialog stops input for a while. */
 void Ov002_RequestDialogClose(Ov002Dialog *dialog) {
     dialog->closing = 1;
     if (Ov002_IsDialogBlocking(dialog) != 0) {
-        int delay = *(int *)(data_ov002_022d0f2c + 0xd4);
+        int delay = gOv002_DuelScene.inputDelay;
+
         if (delay < DIALOG_INPUT_DELAY) {
             delay = DIALOG_INPUT_DELAY;
         }
-        *(int *)(data_ov002_022d0f2c + 0xd4) = delay;
+        gOv002_DuelScene.inputDelay = delay;
     }
-    if (*(int *)(data_ov002_022d0f2c + 0xc8) != 0) {
+    if (gOv002_DuelScene.cardText != 0) {
         Ov002_SetCardTextView(0);
     }
-    Ov002_SetActionMenuActive(data_ov002_022d1a9c, 0);
+    Ov002_SetActionMenuActive(&gOv002_ActionMenu, 0);
 }

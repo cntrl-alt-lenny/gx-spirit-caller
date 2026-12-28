@@ -13,13 +13,13 @@ struct F021fae7c_State {
     int step;
 };
 
-extern struct F021fae7c_State data_ov002_022ce288;
-extern char data_ov002_022cf16c[];
-extern char data_ov002_022cf178[];
+extern struct F021fae7c_State gOv002_Chain;
+extern char gOv002_Duel[];
+extern char gOv002_HandCounts[];
 
 extern void Ov002_SendHandCardToGrave(int player, void *card, int flags);
-extern void func_ov002_021e2b3c(void);
-extern void func_ov002_021e2c5c(void);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
 
 int Ov002_StartPhantasmalMartyrs(struct F021fae7c_Self *self) {
     unsigned int idx;
@@ -27,20 +27,20 @@ int Ov002_StartPhantasmalMartyrs(struct F021fae7c_Self *self) {
     if (self->f2.kind == 0x23) {
         return 1;
     }
-    switch (data_ov002_022ce288.step) {
+    switch (gOv002_Chain.step) {
     case 0:
-        func_ov002_021e2b3c();
-        data_ov002_022ce288.step++;
+        Ov002_BeginEventGroup();
+        gOv002_Chain.step++;
         return 0;
     case 1:
         idx = self->f2.bit0;
         off = (idx & 1) * 0x868;
-        if (*(int *)(data_ov002_022cf178 + off) != 0) {
-            Ov002_SendHandCardToGrave(idx, data_ov002_022cf16c + off + 0x120, 0);
+        if (*(int *)(gOv002_HandCounts + off) != 0) {
+            Ov002_SendHandCardToGrave(idx, gOv002_Duel + off + 0x120, 0);
             return 0;
         }
-        func_ov002_021e2c5c();
-        data_ov002_022ce288.step++;
+        Ov002_EndEventGroup();
+        gOv002_Chain.step++;
         return 0;
     }
     return 1;

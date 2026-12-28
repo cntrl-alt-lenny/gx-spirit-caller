@@ -3,7 +3,7 @@
 #include "game/ov002_chain.h"
 
 extern int Card_IsArchfiend(int id);
-extern int Ov002_DestroySlotByCardId(int, int, int, int);
+extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 
 int Ov002_RecheckFallingDown(void) {
     int side;

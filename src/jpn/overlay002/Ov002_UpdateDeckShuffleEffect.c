@@ -1,8 +1,9 @@
 #include "../game/ov002_animation.h"
 #include <runtime/stdio.h>
 
-extern char data_ov002_022ccef8[];
-extern int Sound_PlayEffect(int sound, int slot, int value, int flags);
+extern char gOv002_SharedCardEffectPath[];
+struct SoundEntry;
+extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
 static inline int contains(Ov002SpriteEffect *p, int i) {
     for (; i < SPRITE_EFFECT_SLOTS; i++, p++) {
@@ -16,7 +17,7 @@ static inline int contains(Ov002SpriteEffect *p, int i) {
 int Ov002_UpdateDeckShuffleEffect(Ov002Animation *self) {
     switch (self->step) {
     case 0:
-        data_ov002_022d1a18.visible = 0;
+        gOv002_DuelStatus.visible = 0;
         self->step = 1;
         self->timer = 0;
         break;
@@ -24,14 +25,14 @@ int Ov002_UpdateDeckShuffleEffect(Ov002Animation *self) {
         if (self->timer < 15) {
             break;
         }
-        Ov002_StartSpriteEffect(data_ov002_022d281c, 0x38, self->selected.player, &self->position,
+        Ov002_StartSpriteEffect(gOv002_SpriteEffects, 0x38, self->selected.player, &self->position,
                 0);
-        sprintf(self->effects[0].path, data_ov002_022ccef8);
+        sprintf(self->effects[0].path, gOv002_SharedCardEffectPath);
         self->step = 2;
         self->timer = 0;
         break;
     case 2: {
-        Ov002SpriteEffect *p = data_ov002_022d281c;
+        Ov002SpriteEffect *p = gOv002_SpriteEffects;
         int frame = self->timer;
         if (frame == 10 || frame == 25 || frame == 40) {
             Sound_PlayEffect(0x33, -1, 0, 1);
@@ -51,7 +52,7 @@ int Ov002_UpdateDeckShuffleEffect(Ov002Animation *self) {
         self->timer = 0;
         break;
     case 4:
-        data_ov002_022d1a18.visible = 1;
+        gOv002_DuelStatus.visible = 1;
         self->recovery = EFFECT_RECOVERY_TICKS;
         self->mode = DUEL_EFFECT_NONE;
         return 0;

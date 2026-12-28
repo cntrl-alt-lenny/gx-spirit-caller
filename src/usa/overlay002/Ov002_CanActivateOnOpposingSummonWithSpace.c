@@ -12,13 +12,14 @@ typedef struct Ov002Obj {
     u32 w14_bit : 1;
 } Ov002Obj;
 
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Obj *effect, int a);
+struct Ov002Effect;
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(struct Ov002Effect *effect, struct Ov002Effect *unusedContext);
 
-int Ov002_CanActivateOnOpposingSummonWithSpace(Ov002Obj *self, int a) {
+int Ov002_CanActivateOnOpposingSummonWithSpace(Ov002Obj *self, struct Ov002Effect *a) {
     if ((u16)(self->kind + 0xfffa) <= 1) {
         if (self->w14_bit == self->flag)
             return 0;
-        return Ov002_CanActivateSpecialSummonWithFreeZone(self, a);
+        return Ov002_CanActivateSpecialSummonWithFreeZone((struct Ov002Effect *)self, a);
     }
     return 0;
 }

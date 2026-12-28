@@ -1,57 +1,32 @@
-typedef struct {
-    char           _0[0xc];
-    int            addr;
-    unsigned short port;
-    char           _12;
-    unsigned char  result;
-} pkt_020653a0_t;
+#include "../game/datagrams.h"
 
-typedef struct obj_020653a0 obj_020653a0_t;
+extern void GsNat_AcknowledgeResult(GsNatNegotiation *negotiation, SocketAddress *from);
 
-struct obj_020653a0 {
-    char           _0[0x8];
-    int            f8;
-    char           _c[0x4];
-    int            state;
-    char           _14[0xc];
-    int            f20;
-    char           _24[0x8];
-    int            addr;
-    unsigned short port;
-    char           _32[0x2];
-    void         (*on_state)(int state, int arg);
-    void         (*on_result)(int r, int a, int b, int arg);
-    int            arg;
-};
-
-extern void func_020653fc(obj_020653a0_t *o, int x);
-extern void GsNat_CancelNegotiation(int a);
-extern void func_02065938(obj_020653a0_t *o);
-
-void GsNat_HandleNegotiationResult(obj_020653a0_t *o, pkt_020653a0_t *pk, int x) {
+void GsNat_HandleNegotiationResult(GsNatNegotiation *negotiation, GsNatPacket *packet,
+    SocketAddress *from) {
     int r;
 
-    if (pk->result == 0) {
-        func_020653fc(o, x);
+    if (packet->status == 0) {
+        GsNat_AcknowledgeResult(negotiation, from);
     }
-    if (o->state >= 2) {
+    if (negotiation->state >= NAT_STATE_PINGING) {
         return;
     }
-    if (pk->result != 0) {
+    if (packet->status != 0) {
         r = 3;
-        if (pk->result == 1) {
+        if (packet->status == 1) {
             r = 1;
-        } else if (pk->result == 2) {
+        } else if (packet->status == 2) {
             r = 2;
         }
-        o->on_result(r, -1, 0, o->arg);
-        GsNat_CancelNegotiation(o->f8);
+        negotiation->completed(r, -1, 0, negotiation->user);
+        GsNat_CancelNegotiation(negotiation->cookie);
         return;
     }
-    o->addr = pk->addr;
-    o->port = ((pk->port >> 8) & 0xff) | ((pk->port << 8) & 0xff00);
-    o->f20 = 0;
-    o->state = 2;
-    o->on_state(o->state, o->arg);
-    func_02065938(o);
+    negotiation->peerAddress = packet->address;
+    negotiation->peerPort = ((packet->port >> 8) & 0xff) | ((packet->port << 8) & 0xff00);
+    negotiation->retries = 0;
+    negotiation->state = NAT_STATE_PINGING;
+    negotiation->progress(negotiation->state, negotiation->user);
+    GsNat_SendCommand7AndSetDeadline(negotiation);
 }

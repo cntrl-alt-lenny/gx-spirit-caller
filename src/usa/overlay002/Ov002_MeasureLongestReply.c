@@ -1,4 +1,4 @@
-#include "game/ov002_dialog.h"
+#include "../game/ov002_dialog.h"
 #include <nitro/g2.h>
 
 typedef unsigned int u32;

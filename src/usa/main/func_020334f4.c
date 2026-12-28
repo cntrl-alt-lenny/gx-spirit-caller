@@ -1,4 +1,5 @@
-/* One of three getters for neighbouring words of the same object (0xe78, 0xe7c, 0xe80). */
-int func_020334f4(void *p) {
-    return *(int *)((char *)p + 0xe7c);
+#include "../game/wifi_session.h"
+
+int Wifi_GetErrorCode(WifiSession *session) {
+    return session->errorCode;
 }

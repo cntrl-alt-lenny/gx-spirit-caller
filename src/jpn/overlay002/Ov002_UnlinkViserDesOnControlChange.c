@@ -1,22 +1,26 @@
-extern char data_ov002_022cf0c4[];
+#include "game/card_ids.h"
+#include "../game/ov002_battle.h"
+
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_GetEquippedSlot(int player, int slot);
-extern void Ov002_QueueRemoveSlotEffectByPair(int a, int b, int c, int d);
+extern void Ov002_QueueRemoveSlotEffectByPair(int player, int slot, int source, int all);
 
-void Ov002_UnlinkViserDesOnControlChange(int arg0, int arg1) {
-    int a = arg0 & 0xff;
-    int b = (arg0 >> 8) & 0xff;
-    int c = arg1 & 0xff;
-    int r;
-    if (a == c)
+/* A face-up Viser Des changing sides lets go of the monster it is linked to. from and to are
+ * player | slot << 8. */
+void Ov002_UnlinkViserDesOnControlChange(int from, int to) {
+    int player = from & 0xff;
+    int slot = (from >> 8) & 0xff;
+    int newPlayer = to & 0xff;
+    int equipped;
+    if (player == newPlayer)
         return;
-    if (*(unsigned short *)(data_ov002_022cf0c4 + (a & 1) * 0x868 + b * 20) == 0)
+    if (ACTIVE(PLAYER_OFFSET(player), slot) == 0)
         return;
-    if (Ov002_GetSlotCardId(a, b) != 0x14ac)
+    if (Ov002_GetSlotCardId(player, slot) != VISER_DES)
         return;
-    r = Ov002_GetEquippedSlot(a, b);
-    if (r == 0xffff)
+    equipped = Ov002_GetEquippedSlot(player, slot);
+    if (equipped == 0xffff)
         return;
-    Ov002_QueueRemoveSlotEffectByPair(r & 0xff, ((unsigned short)r >> 8) & 0xff,
-                        (unsigned short)((unsigned char)a | ((unsigned char)b << 8)), 1);
+    Ov002_QueueRemoveSlotEffectByPair(equipped & 0xff, ((u16)equipped >> 8) & 0xff,
+            (u16)((u8)player | ((u8)slot << 8)), 1);
 }

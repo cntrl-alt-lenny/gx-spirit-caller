@@ -1,26 +1,15 @@
-/* Ov002_CanActivateTreasureMap: bail if arg1==0; else self->b0 (bit0 at +2) picks a
- * per-player row, self's +2 halfword ALSO carries a 5-bit field (bits 1-5)
- * used as a row-table stride index; bail if that u16 entry is zero; else
- * read a 9-bit field (bits 6-14) out of self->+4 and forward (arg1, that
- * field) to the sink. */
-extern char data_ov002_022cf1a0[];
-extern int func_ov002_021b86f4(int self, int value);
+#include "game/ov002_chain.h"
 
-struct F2Bits { unsigned short b0 : 1; unsigned short f1_5 : 5; };
-struct F4Bits { unsigned short _pad : 6; unsigned short f2_9 : 9; };
+extern int Ov002_MatchesTreasureMapResponse(Ov002Effect *previous, int copy);
 
-int Ov002_CanActivateTreasureMap(void *self, int arg1) {
-    struct F2Bits *f2;
-    struct F4Bits *f4;
-    int idx;
-    unsigned short val;
-    if (arg1 == 0)
+/* The slot of the effect has a serial other than 0, and Treasure Map can respond to the effect
+ * before it. */
+int Ov002_CanActivateTreasureMap(Ov002Effect *effect, Ov002Effect *previous) {
+    if (previous == 0) {
         return 0;
-    f2 = (struct F2Bits *)((char *)self + 2);
-    idx = (f2->b0 & 1) * 0x868;
-    val = *(unsigned short *)(data_ov002_022cf1a0 + idx + f2->f1_5 * 20);
-    if (val == 0)
+    }
+    if (DUEL.players[effect->player & 1].slots[effect->slot].serial == 0) {
         return 0;
-    f4 = (struct F4Bits *)((char *)self + 4);
-    return func_ov002_021b86f4(arg1, f4->f2_9);
+    }
+    return Ov002_MatchesTreasureMapResponse(previous, effect->copy);
 }

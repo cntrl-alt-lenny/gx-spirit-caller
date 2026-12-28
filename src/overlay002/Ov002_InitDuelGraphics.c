@@ -4,34 +4,37 @@
 
 typedef unsigned int u32;
 typedef unsigned short u16;
-extern void func_0208e2f4(u16 *, int, int);
+extern void G2x_SetPlaneBrightness(u16 *, int, int);
 extern void Screen_Reset(void);
-extern int func_0208cc90(void);
+extern int GX_DisableBankForLCDC(void);
 extern void Layer_SetSpriteMapping(int layer, int mapping);
 extern int NNS_G2dGetNewOamManagerInstance(void *, u16 first, u16 count, u16 first2, u16 count2,
         int index);
 extern void Text_LoadHalfWidthFonts(int mask);
 extern void Text_SetLanguage(int language);
-extern int CardData_SetWork(int files);
+struct CardFiles;
+extern int CardData_SetWork(struct CardFiles *files);
 extern void CardData_Load(int language);
-extern void MonsterPicture_SetWork(int files);
+struct MonsterPictures;
+extern void MonsterPicture_SetWork(struct MonsterPictures *files);
 extern void MonsterPicture_LoadIndex(void);
 extern int ScriptPlayer_Init(void);
 extern int ScriptPlayer_SetOption(int option, int value);
 extern int ScriptPlayer_SetObjectLimit(int type, int count);
 extern void Object3d_Init(int count);
-extern int TextureVram_Init(u16 textureBanks, u16 paletteBanks, u32 size, u32 source, u32);
+extern int TextureVram_Init(u16 textureBanks, u16 paletteBanks, u32 size, u32 source, u32 arg);
 extern void VBlank_SetCallback(void (*callback)(void));
 extern void Card_ClearNewMarks(void);
 extern void Ov002_ApplyDuelTransformsOnVBlank(void);
-extern char data_ov002_022d0f7c[], data_ov002_022d0f98[];
-extern int data_ov002_022d0f3c, data_ov002_022d0f78;
+extern char gOv002_DuelSpriteOamManager[], gOv002_BoardOamManager[];
+extern struct CardFiles gOv002_CardDataWork;
+extern struct MonsterPictures gOv002_MonsterPictureWork;
 extern struct { u32 unused; u32 language : 3; } gSave;
 
 int Ov002_InitDuelGraphics(void) {
     *(volatile u16 *)0x04000304 |= 0x8000;
-    func_0208e2f4((volatile u16 *)0x04000050, 0x3f, -16);
-    func_0208e2f4((volatile u16 *)0x04001050, 0x3f, -16);
+    G2x_SetPlaneBrightness((volatile u16 *)0x04000050, 0x3f, -16);
+    G2x_SetPlaneBrightness((volatile u16 *)0x04001050, 0x3f, -16);
     MIi_CpuClearFast(0xc0, (void *)0x07000000, 0x400);
     MIi_CpuClearFast(0xc0, (void *)0x07000400, 0x400);
     MIi_CpuClearFast(0, (void *)0x05000000, 0x400);
@@ -39,7 +42,7 @@ int Ov002_InitDuelGraphics(void) {
     Screen_Reset();
     GX_SetBankForLCDC(0x1ff);
     MIi_CpuClearFast(0, (void *)0x06800000, 0xa4000);
-    func_0208cc90();
+    GX_DisableBankForLCDC();
     GX_SetBankForTex(3);
     GX_SetBankForTexPltt(0x10);
     GX_SetGraphicsMode(1, 0, 1);
@@ -57,13 +60,13 @@ int Ov002_InitDuelGraphics(void) {
     Layer_SetSpriteMapping(9, 2);
     *(volatile u32 *)0x04001000 |= 0x10000;
     NNS_G2dInitOamManagerModule();
-    NNS_G2dGetNewOamManagerInstance(data_ov002_022d0f7c, 0, 0x80, 0, 0x20, 0);
-    NNS_G2dGetNewOamManagerInstance(data_ov002_022d0f98, 0, 0x80, 0, 0x20, 1);
+    NNS_G2dGetNewOamManagerInstance(gOv002_DuelSpriteOamManager, 0, 0x80, 0, 0x20, 0);
+    NNS_G2dGetNewOamManagerInstance(gOv002_BoardOamManager, 0, 0x80, 0, 0x20, 1);
     Text_LoadHalfWidthFonts(0x24);
     Text_SetLanguage(gSave.language);
-    CardData_SetWork((int)&data_ov002_022d0f3c);
+    CardData_SetWork(&gOv002_CardDataWork);
     CardData_Load(gSave.language);
-    MonsterPicture_SetWork((int)&data_ov002_022d0f78);
+    MonsterPicture_SetWork(&gOv002_MonsterPictureWork);
     MonsterPicture_LoadIndex();
     ScriptPlayer_Init();
     ScriptPlayer_SetOption(2, 1);

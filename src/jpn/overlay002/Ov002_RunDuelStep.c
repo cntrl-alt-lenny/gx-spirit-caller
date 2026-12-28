@@ -1,20 +1,20 @@
 #include "../game/ov002_turn.h"
 
 typedef int (*DuelStep)(void);
-extern DuelStep data_ov002_022ca888[];
+extern DuelStep gOv002_DuelSteps[];
 extern int Ov002_ReceiveLinkMessage(void);
 extern int Ov002_RunCommandQueue(void);
 
 /* Drain commands first. Advancing the duel clears stepState but preserves turnStep. */
 int Ov002_RunDuelStep(void) {
-    if (data_ov002_022ca888[DUEL.duelStep] != 0) {
+    if (gOv002_DuelSteps[DUEL.duelStep] != 0) {
         if (DUEL.linked != 0) {
             if (Ov002_ReceiveLinkMessage() == 0) {
                 return 1;
             }
         }
         if (Ov002_RunCommandQueue() == 0) {
-            if (data_ov002_022ca888[DUEL.duelStep]() != 0) {
+            if (gOv002_DuelSteps[DUEL.duelStep]() != 0) {
                 DUEL.duelStep++;
                 DUEL.stepState = 0;
             }

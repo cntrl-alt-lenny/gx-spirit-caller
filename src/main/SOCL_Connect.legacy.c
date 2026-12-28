@@ -1,49 +1,37 @@
-extern int SOCL_SocketIsInvalid(int param0);
-extern int SOCLi_ExecBindCommand(char *self);
-extern int data_02101e48;
+#include <game/sockets.h>
 
-int SOCL_Connect(char *socket, int port, int address) {
-    int flag;
-    signed char b;
-    int flag2;
+extern int gSoclErrorBusy; /* holds SOCL_ERROR_BUSY */
+
+/* Connects a stream socket. A socket that does not block gets SOCL_ERROR_BUSY first; calling again
+ * tells how it went. Any other socket only keeps the address for its writes. */
+int SOCL_Connect(Socket *socket, u16 port, unsigned int address) {
     int result;
 
-    if (SOCL_SocketIsInvalid((int)socket) != 0 || (*(volatile short *)(socket + 0x70) & 8)) {
-        return -28;
+    if (SOCL_SocketIsInvalid((int)socket) != 0 || (socket->flags & SOCKET_FLAG_SHUT_DOWN)) {
+        return SOCL_ERROR_INVALID;
     }
-    flag = 0;
-    if (socket != 0) {
-        flag = (*(volatile short *)(socket + 0x70) & 1) != 0;
+    if (!Socket_IsOpen(socket)) {
+        return SOCL_ERROR_NOT_OPEN;
     }
-    if (!flag) {
-        return -39;
-    }
-    b = *(signed char *)(socket + 0x73);
-    flag2 = 1;
-    if (b != 0) {
-        if (b != 4) {
-            flag2 = 0;
+    if (Socket_IsStream(socket)) {
+        if (socket->flags & SOCKET_FLAG_CONNECTED) {
+            return socket->blocking == 1 ? SOCL_ERROR_ALREADY_CONNECTED : 0;
         }
-    }
-    if (flag2) {
-        if (*(volatile short *)(socket + 0x70) & 4) {
-            return *(signed char *)(socket + 0x72) == 1 ? -30 : 0;
-        }
-        if (*(volatile short *)(socket + 0x70) & 2) {
-            if (*(volatile short *)(socket + 0x70) & 0x40) {
-                return *(int *)(socket + 0x6c);
+        if (socket->flags & SOCKET_FLAG_BOUND) {
+            if (socket->flags & SOCKET_FLAG_CONNECT_FAILED) {
+                return socket->result;
             }
-            return data_02101e48;
+            return gSoclErrorBusy;
         }
-        *(short *)(socket + 0x76) = port;
-        *(int *)(socket + 0x78) = address;
+        socket->remotePort = port;
+        socket->remoteAddress = address;
         result = SOCLi_ExecBindCommand(socket);
-        if (*(signed char *)(socket + 0x72) != 1) {
-            result = -26;
+        if (socket->blocking != 1) {
+            result = SOCL_ERROR_BUSY;
         }
         return result;
     }
-    *(short *)(socket + 0x76) = port;
-    *(int *)(socket + 0x78) = address;
+    socket->remotePort = port;
+    socket->remoteAddress = address;
     return 0;
 }

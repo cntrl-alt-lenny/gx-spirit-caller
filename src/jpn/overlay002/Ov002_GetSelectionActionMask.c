@@ -1,33 +1,39 @@
+#include "game/ov002_areas.h"
 #include "../game/ov002_battle.h"
 #include "../game/ov002_summon.h"
 #include "../game/ov002_chain.h"
 
-/* This label is 0x1000 bytes into DUEL. Here the filter is called directly. */
+/* The turn state seen from 0x1000 bytes into DUEL: the selection under way. */
 typedef struct {
     char pad0[0xd48];
     int selectionKind;
     int selectionActive;
     char padd50[0x30];
     int unk1d80;
-    int (*filter)(int, int, int);
+    union {
+        int (*filter)(int player, int area, int index);     /* kinds 7 and 9 */
+        Ov002SlotTest slotTest;                             /* kinds 8 and 10 */
+    };
 } SelectionView;
 #define SELECTION (*(SelectionView *)&TURN)
 enum { SELECT_MAIN = 2, SELECT_ATTACKER, SELECT_SUMMON = 6 };
 
-extern char data_ov002_022cf098[];
-#define HAND_COUNT(p) (*(u32 *)(data_ov002_022cf098 + ((p) & 1) * sizeof(Ov002Player)))
+extern char gOv002_HandCounts[];
+#define HAND_COUNT(p) (*(u32 *)(gOv002_HandCounts + ((p) & 1) * sizeof(Ov002Player)))
 
 extern int Ov002_GetSlotCardId(int player, int slot);
-extern int Ov002_GetHandActionMask(int card, int player, int handIndex);
+extern int Ov002_GetHandActionMask(int id, int player, int handIndex);
+/* Both take a u16 card; declaring it so here adds a truncation the original lacks. */
 extern int Ov002_GetMonsterActionMask(int card, int player, int slot);
 extern int Ov002_GetSpellTrapActionMask(int card, int player, int slot);
-extern int Ov002_GetEventActionMask(int player, int area, unsigned int index);
-extern int Ov002_GetChainReplyActionMask(int previousLink, int player, int area,
-        unsigned int index);
+extern int Ov002_GetEventActionMask(int player, int area, u32 index);
+extern int Ov002_GetChainReplyActionMask(Ov002Effect *previousLink, int player, int area,
+        u32 index);
 extern int Ov002_GetAreaViewMask(int player, int area);
 extern int Ov002_GetAreaEffectMask(int player, int area);
 extern int Ov002_GetNormalSummonOrSetMaskByMode(int player, int copy, int mode, int option);
 
+/* The actions the current selection offers for the card at index in the player's area. */
 int Ov002_GetSelectionActionMask(int player, int area, u32 index) {
     int actions;
     if (!SELECTION.selectionActive) {
@@ -55,18 +61,18 @@ int Ov002_GetSelectionActionMask(int player, int area, u32 index) {
         case 1:
         case 2:
         case 3:
-        case 4:
+        case LAST_MONSTER_SLOT:
             area += index;
             if (!SLOT(player, area).card.id) {
                 return 0;
             }
             return Ov002_GetMonsterActionMask(Ov002_GetSlotCardId(player, area), player, area);
-        case 5:
+        case FIRST_BACK_ROW:
         case 6:
         case 7:
         case 8:
         case 9:
-        case 10:
+        case FIELD_SLOT:
             area += index;
             if (!SLOT(player, area).card.id) {
                 return 0;
@@ -92,7 +98,7 @@ int Ov002_GetSelectionActionMask(int player, int area, u32 index) {
     case SELECT_EVENT_REPLY:
         return Ov002_GetEventActionMask(player, area, index);
     case SELECT_CHAIN_REPLY:
-        return Ov002_GetChainReplyActionMask((int)&LINKS[EFFECTS.current - 1], player, area, index);
+        return Ov002_GetChainReplyActionMask(&LINKS[EFFECTS.current - 1], player, area, index);
     case SELECT_SUMMON:
         if (player == DUEL_INFO.localPlayer && area == HAND) {
             Ov002CardWord *entry;
@@ -103,6 +109,7 @@ int Ov002_GetSelectionActionMask(int player, int area, u32 index) {
             return Ov002_GetNormalSummonOrSetMaskByMode(player, COPY_AT(entry), 1, SUMMON.option);
         }
         break;
+    /* Kinds 7 and 9: the filter takes (player, area, index). */
     case 7:
     case 9:
         if (SELECTION.filter) {
@@ -112,10 +119,11 @@ int Ov002_GetSelectionActionMask(int player, int area, u32 index) {
             return SELECTION.filter(player, area, index);
         }
         break;
+    /* Kinds 8 and 10: the filter takes (effect, player, slot), for places on the field. */
     case 8:
     case 10:
-        if (SELECTION.filter && (int)(area + index) <= FIELD_SLOT) {
-            if (SELECTION.filter((int)EFFECTS.effect, player, area + index)) {
+        if (SELECTION.slotTest && (int)(area + index) <= FIELD_SLOT) {
+            if (SELECTION.slotTest(EFFECTS.effect, player, area + index)) {
                 return PICK_TARGET_MASK;
             }
             SELECTION.unk1d80 = 9;

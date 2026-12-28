@@ -1,41 +1,31 @@
-/* DArray_InsertItem: insert val into arr at idx, shifting later elements up.
- * Asserts 0 <= idx <= arr->count. Grows the array if count==cap. Shifts
- * [idx, count) up by one slot via memmove (memmove-like) before
- * storing val at idx via func_02054218. */
 #include <runtime/string.h>
+#include "../game/buddy_service.h"
 
-extern char data_020ffa24[];
-extern char data_020ffa5c[];
-extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
-extern void *DArray_GetItem(void *array, int index);
-extern void  func_02054218(void *arr, void *val, int idx);
-extern void  func_02054244(void *arr);                    /* grow */
+extern char gDArrayFileName[];
+extern char gDArrayInsertIndexAssertText[];
+extern void DArray_GrowArray(DArray *array);
 
-typedef struct {
-    volatile int count;  /* +0x00 */
-    int cap;             /* +0x04 */
-    int elemsize;        /* +0x08 */
-} Arr02053fc4;
+/* The bytes need the count read again at each use. */
+#define COUNT (*(volatile int *)&array->count)
 
-void DArray_InsertItem(Arr02053fc4 *arr, void *val, int idx)
-{
+/* Puts a copy of the item at `index`, moving the later ones up. */
+void DArray_InsertItem(DArray *array, void *item, int index) {
     int last;
     void *dst;
 
-    if (!(idx >= 0 && idx <= arr->count)) {
-        Assert_Fail(data_020ffa5c, data_020ffa24, 0, 0xa7);
+    if (!(index >= 0 && index <= COUNT)) {
+        Assert_Fail(gDArrayInsertIndexAssertText, gDArrayFileName, 0, 0xa7);
     }
 
-    if (arr->count == arr->cap) {
-        func_02054244(arr);
+    if (COUNT == array->capacity) {
+        DArray_GrowArray(array);
     }
 
-    arr->count++;
-    last = arr->count - 1;
-    if (idx < last) {
-        dst = DArray_GetItem(arr, idx + 1);
-        memmove(dst, DArray_GetItem(arr, idx),
-                      arr->elemsize * (last - idx));
+    COUNT++;
+    last = COUNT - 1;
+    if (index < last) {
+        dst = DArray_GetItem(array, index + 1);
+        memmove(dst, DArray_GetItem(array, index), array->elemSize * (last - index));
     }
-    func_02054218(arr, val, idx);
+    DArray_CopyIntoSlot(array, item, index);
 }

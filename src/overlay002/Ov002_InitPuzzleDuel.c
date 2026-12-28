@@ -5,13 +5,13 @@ typedef struct {
     int randomSeed, localPlayer, playerType[2], startingPlayer;
     char pad14[0x218];
 } DuelSetup;
-extern DuelSetup data_ov002_022cd73c;
-#define SETUP data_ov002_022cd73c
+extern DuelSetup gOv002_DuelInfo;
+#define SETUP gOv002_DuelInfo
 
 enum { PUZZLE_DUEL = 3, COMPUTER_PLAYER = 1 };
 
 extern void Ov002_ResetDuelState(void);
-extern void Ov002_LoadPuzzleDuel(char *script);
+extern void Ov002_LoadPuzzleDuel(char *script, ...);
 
 int Ov002_InitPuzzleDuel(char *script) {
     Ov002_ResetDuelState();

@@ -1,20 +1,14 @@
-typedef unsigned short u16;
+#include "game/ov002_effect_steps.h"
 
-typedef struct Entity {
-    u16 field0;
-    u16 a : 1;
-    u16 b : 5;
-    u16 c : 6;
-    u16   : 4;
-} Entity;
+/* In the opponent's Standby Phase, if they have a card in hand. */
+int Ov002_CanActivateRoyalWritOfTaxation(Ov002Effect *effect) {
+    int player = effect->player;
 
-extern int  data_ov002_022cf178[];
-extern int  data_ov002_022d016c[];
-
-int Ov002_CanActivateRoyalWritOfTaxation(Entity *self)
-{
-    int bit0 = self->a;
-    if (data_ov002_022d016c[0xcec / 4] == bit0) return 0;
-    if (data_ov002_022d016c[0xcf8 / 4] != 1) return 0;
-    return *(int *)((char *)data_ov002_022cf178 + ((1 - bit0) & 1) * 0x868) != 0;
+    if (TURN.turnPlayer == player) {
+        return 0;
+    }
+    if (TURN.phase != STANDBY_PHASE) {
+        return 0;
+    }
+    return DUEL.players[(1 - player) & 1].handCount != 0;
 }

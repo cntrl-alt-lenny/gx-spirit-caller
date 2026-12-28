@@ -14,7 +14,7 @@
  * No outgoing relocs from inside either member's own span (plain text, not
  * pointers) -- relocs.txt cross-checked over 0x020fa6a4-0x020fa6d8.
  * Not const: ground truth section is .data (delinks.txt); matches this wave's
- * canonical non-const char[] convention (data_ov008_021b275c.c).
+ * canonical non-const char[] convention (gOv008_CardPicturePathFormat.c).
  */
 char data_020fa6a4[26] = "/trunk/dmenu_base03.LZ5bg";
 char data_020fa6be[26] = "/trunk/dfile_base01.LZ5bg";

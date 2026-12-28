@@ -2,11 +2,11 @@
 
 extern int Ov002_IsHandOpen(int a0);
 extern unsigned int Ov002_Random(unsigned int upperBound);
-extern void Ov002_CopyCardWord(int *dst, const int *src);
+extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
 
-int func_ov002_021c3ca4(int player)
+int Ov002_ShuffleClosedHand(int player)
 {
-    int temp;
+    Ov002CardWord temp;
     int i;
     Ov002CardWord *last;
     Ov002CardWord *pick;
@@ -14,17 +14,17 @@ int func_ov002_021c3ca4(int player)
     int index;
     if (Ov002_IsHandOpen(player) != 0)
         return 0;
-    i = data_ov002_022cf08c.players[player & 1].handCount;
+    i = gOv002_Duel.players[player & 1].handCount;
     if (i == 0)
         return 0;
     i--;
     if (i > 0) {
-        last = &data_ov002_022cf08c.players[player & 1].hand[i];
+        last = &gOv002_Duel.players[player & 1].hand[i];
         do {
-            pick = &data_ov002_022cf08c.players[player & 1].hand[Ov002_Random(i + 1)];
-            Ov002_CopyCardWord(&temp, (int *)pick);
-            Ov002_CopyCardWord((int *)pick, (int *)last);
-            Ov002_CopyCardWord((int *)last, &temp);
+            pick = &gOv002_Duel.players[player & 1].hand[Ov002_Random(i + 1)];
+            Ov002_CopyCardWord(&temp, pick);
+            Ov002_CopyCardWord(pick, last);
+            Ov002_CopyCardWord(last, &temp);
             i--;
             last--;
         } while (i > 0);

@@ -3,7 +3,7 @@
 ; For reg-alloc-walled functions with no C match (brief 294 endgame).
 
         .text
-        .extern data_021a6638
+        .extern gOsPreviousExceptionHandler
         .extern OSi_GetAndDisplayContext
         .global OSi_ExceptionHandler
         .arm
@@ -39,5 +39,5 @@ OSi_ExceptionHandler:
     ldmia sp!, {r0, r1, r2, r3, ip, lr}
     mov sp, ip
     bx lr
-_LIT0: .word data_021a6638
+_LIT0: .word gOsPreviousExceptionHandler
 _LIT1: .word 0x02000000

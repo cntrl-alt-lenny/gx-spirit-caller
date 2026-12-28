@@ -1,20 +1,20 @@
-#include "game/scene2d.h"
+#include "game/scene.h"
 
-/* Byte access keeps the original order of the loads from the saved caller. */
-extern char data_02105904[];
-
+/* Restores the result and choice saved by the last Scene_Push and returns the mode saved with them,
+ * or -1 if none is saved. */
 int Scene_Pop(void) {
-    int count = *(int *)(data_02105904 + 0x80);
-    char *scene;
+    SceneStack *stack = &gSave_SceneStack;
+    int depth = stack->depth;
+    SavedScene *scene;
 
-    if (count == 0) {
+    if (depth == 0) {
         return -1;
     }
-    --count;
-    scene = data_02105904 + count * sizeof(SavedScene);
-    gSharedState.result = *(int *)(scene + 4);
-    gSharedState.choice = *(int *)(scene + 8);
-    gSharedState.unk044 = *(int *)(scene + 0xc);
-    *(int *)(data_02105904 + 0x80) = count;
-    return *(int *)scene;
+    --depth;
+    scene = &stack->scenes[depth];
+    gSharedState.result = scene->result;
+    gSharedState.choice = scene->choice;
+    gSharedState.unk044 = scene->unk0c;
+    stack->depth = depth;
+    return scene->mode;
 }

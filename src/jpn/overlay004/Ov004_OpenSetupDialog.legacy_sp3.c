@@ -44,7 +44,7 @@ void Ov004_OpenSetupDialog(int message, int layout, BOOL dims, int index, int di
     gOv004_SetupDialog->layout = layout;
     gOv004_SetupDialog->selected = DIALOG_OPENING;
     gOv004_SetupDialog->dims = dims;
-    func_0208e2f4(&REG_BLDCNT, ALL_LAYERS, 0);
+    G2x_SetPlaneBrightness(&REG_BLDCNT, ALL_LAYERS, 0);
     gOv004_SetupDialog->panel = Ov004_CreateCellSprite(UI_BOTTOM, gOv004_SetupDialogCells[layout],
                                                        0);
     Ov004_SetSpritePosition(gOv004_SetupDialog->panel, UI_WHOLE_SPRITE, OUTSIDE_X, 0);

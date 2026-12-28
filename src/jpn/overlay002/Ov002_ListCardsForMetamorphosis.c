@@ -1,24 +1,22 @@
-#include "game/ov002_areas.h"
-#include "../game/ov002_duel.h"
+#include "../game/ov002_effect_steps.h"
 
-extern unsigned int Card_GetLevel(int id);
-extern int func_020307b4(int id);
-extern int func_02030b30(int a0);
-extern int func_ov002_021ca310(int arg0, int arg1);
-extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
+extern u32 Card_GetLevel(int id);
+extern int Card_CanSpecialSummonByEffect(int id);
+extern int Card_AllowsFusionSummon(int id);
+extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 
-void Ov002_ListCardsForMetamorphosis(int player, int unused, int typeArg)
-{
-    unsigned int type = typeArg;
-    unsigned int i = 0;
-    Ov002CardWord *slot;
-    if (data_ov002_022cf08c.players[player & 1].extraCount <= i) return;
-    slot = data_ov002_022cf08c.players[player & 1].extra;
-    do {
-        int id = slot->id;
-        if (type == Card_GetLevel(id) && func_020307b4(id) != 0 && func_02030b30(id) != 0 && func_ov002_021ca310(player, id) != 0)
+/* The filter is the level that the Fusion Monster must have. */
+void Ov002_ListCardsForMetamorphosis(int player, int unusedCard, int filter) {
+    u32 level = filter;
+    u32 i;
+
+    for (i = 0; i < DUEL.players[player & 1].extraCount; i++) {
+        int id = DUEL.players[player & 1].extra[i].id;
+
+        if (level == Card_GetLevel(id) && Card_CanSpecialSummonByEffect(id) != 0 &&
+                Card_AllowsFusionSummon(id) != 0 &&
+                Ov002_IsSummonTypeAndAttributeAllowed(player, id) != 0) {
             Ov002_AddToCardList(player, EXTRA_DECK, i);
-        i++;
-        slot++;
-    } while (i < data_ov002_022cf08c.players[player & 1].extraCount);
+        }
+    }
 }

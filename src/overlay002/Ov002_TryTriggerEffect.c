@@ -1,8 +1,8 @@
 #include "game/ov002_chain.h"
 
-extern int Ov002_FindCopyByCardId(int player, unsigned short cardId);
+extern int Ov002_FindCopyByCardId(int player, u32 cardId);
 extern int Ov002_CheckPackedEffectActivation(int packed, int value, int extra);
-extern void func_ov002_021e2e80(int mode, int packed, int copy, int value);
+extern void Ov002_QueuePackedEffect(int mode, u32 packed, int copy, u32 value);
 
 /* An accepted trigger can still be discarded as a duplicate by the pending queue. */
 int Ov002_TryTriggerEffect(int trigger, int copy, int value) {
@@ -22,6 +22,6 @@ int Ov002_TryTriggerEffect(int trigger, int copy, int value) {
     if (result == 0) {
         return 0;
     }
-    func_ov002_021e2e80(QUEUE_PENDING, trigger, copy, value);
+    Ov002_QueuePackedEffect(QUEUE_PENDING, trigger, copy, value);
     return 1;
 }

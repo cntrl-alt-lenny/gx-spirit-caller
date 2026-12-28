@@ -1,65 +1,70 @@
-#include "../game/ov002_duel.h"
+#include "../game/ov002_effect_steps.h"
 
-struct Ov002Self {
- u16 card;
- u16 player:1; u16 row:5; u16 rest2:10;
- u16 pad4:2; u16 disabled:1; u16 flag:1; u16 pad5:2; u16 number:9; u16 rest4:1;
- char pad6[6]; u16 mode;
-};
-struct Node;
-extern struct { char pad[0x5a8]; int state, index; } data_ov002_022ce1a8;
+extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int slot, int toggleFace,
+        int limit);
+extern void Ov002_QueueEquipLink(int player, int source, int target);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
 
-extern int Ov002_IsTargetStillThere(struct Node *self, int idx, int *out);
-extern int Ov002_TryChangePosition(struct Ov002Self *self, int player, int idx, int arg3, int arg4);
-extern void func_ov002_021d5c58(int a, int b, int c);
-extern void func_ov002_021e2a4c(void);
-extern void func_ov002_021e2b6c(void);
-int Ov002_ResolveKunaiWithChain(struct Ov002Self *self) {
- int player, row;
- if (self->disabled) { self->flag=1; return 0; }
- switch (data_ov002_022ce1a8.state) {
- case 0x80: {
-  int out;
-  data_ov002_022ce1a8.index=0;
-  func_ov002_021e2a4c();
-  if (self->mode!=2) {
-   if (Ov002_IsTargetStillThere((struct Node *)self,data_ov002_022ce1a8.index,&out)) {
-    player=out&0xff;
-    row=((int)(u16)out >> 8)&0xff;
-    if (data_ov002_022cf08c.players[player&1].slots[(short)row].card.id &&
-        data_ov002_022cf08c.players[player&1].slots[(short)row].value==0 && self->player!=player)
-      Ov002_TryChangePosition(self,player,row,0,0);
-   }
-   data_ov002_022ce1a8.index++;
-  }
-  return 0x7f;
- }
- case 0x7f: {
-  int out;
-  if (self->mode!=1 && Ov002_IsTargetStillThere((struct Node *)self,data_ov002_022ce1a8.index,&out)) {
-   int other, hi, idx;
-   player=self->player;
-   row=self->row;
+/* targets[2] is the chosen effect: 1 turns an opposing attacker to defence, 2 equips an own
+ * monster, any other value does both. If the card does not become an equip card it goes to the grave. */
+int Ov002_ResolveKunaiWithChain(Ov002Effect *effect) {
+    int player, slot;
 
-   hi=(int)(u16)out>>8;
-   other=out&0xff;
-   idx=hi&0xff;
-   player=self->player;
-   row=self->row;
-   Ov002Slot *slot = &data_ov002_022cf08c.players[player&1].slots[row];
-   if (slot->card.index*2+slot->card.player==self->number) {
-    if (
-       data_ov002_022cf08c.players[other&1].slots[idx].card.id &&
-       data_ov002_022cf08c.players[other&1].slots[idx].active!=0 && player==other) {
-    func_ov002_021d5c58(player,(u16)((u8)player|((u8)row<<8)),(u16)out);
-    return 0x7e;
+    if (effect->effectNegated) {
+        effect->sendToGrave = 1;
+        return 0;
     }
-   }
-  }
-  self->flag=1;
-  return 0x7e;
- }
- case 0x7e: func_ov002_021e2b6c(); return 0;
- }
- return 0;
+    switch (EFFECTS.resolveResult) {
+    case RESOLVE_BEGIN: {
+        int target;
+
+        EFFECTS.targetIndex = 0;
+        Ov002_BeginEventGroup();
+        if (effect->targets[2] != 2) {
+            if (Ov002_IsTargetStillThere(effect, EFFECTS.targetIndex, &target)) {
+                player = target & 0xff;
+                slot = ((int)(u16)target >> 8) & 0xff;
+                if (SLOT(player, (short)slot).card.id &&
+                        SLOT(player, (short)slot).battlePosition == 0 && effect->player != player) {
+                    Ov002_TryChangePosition(effect, player, slot, 0, 0);
+                }
+            }
+            EFFECTS.targetIndex++;
+        }
+        return 0x7f;
+    }
+    case 0x7f: {
+        int target;
+
+        if (effect->targets[2] != 1 &&
+                Ov002_IsTargetStillThere(effect, EFFECTS.targetIndex, &target)) {
+            int targetPlayer, high, targetSlot;
+
+            player = effect->player;
+            slot = effect->slot;
+
+            high = (int)(u16)target >> 8;
+            targetPlayer = target & 0xff;
+            targetSlot = high & 0xff;
+            player = effect->player;
+            slot = effect->slot;
+            Ov002Slot *own = &SLOT(player, slot);
+
+            if (COPY(own->card) == effect->copy) {
+                if (SLOT(targetPlayer, targetSlot).card.id &&
+                        SLOT(targetPlayer, targetSlot).faceUp != 0 && player == targetPlayer) {
+                    Ov002_QueueEquipLink(player, (u16)((u8)player | ((u8)slot << 8)), (u16)target);
+                    return 0x7e;
+                }
+            }
+        }
+        effect->sendToGrave = 1;
+        return 0x7e;
+    }
+    case 0x7e:
+        Ov002_EndEventGroup();
+        return 0;
+    }
+    return 0;
 }

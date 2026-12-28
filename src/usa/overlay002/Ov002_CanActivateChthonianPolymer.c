@@ -18,9 +18,9 @@ struct F0220b8e8_Self {
     unsigned int hi : 14;
 };
 
-extern int Ov002_CountTributableMonstersExcept(unsigned int self, int excludeKey);
+extern int Ov002_CountTributableMonstersExcept(int self, int excludeKey);
 extern int Card_IsFusion(int id);
-extern int func_02030b30(int id);
+extern int Card_AllowsFusionSummon(int id);
 
 int Ov002_CanActivateChthonianPolymer(struct F0220b8e8_Self *self) {
     int id;
@@ -28,14 +28,14 @@ int Ov002_CanActivateChthonianPolymer(struct F0220b8e8_Self *self) {
         return 0;
     }
     if (self->f2.tag6 == 8) {
-        id = data_ov002_022cf08c.records[self->idx].id;
+        id = gOv002_Duel.records[self->idx].id;
         if (self->a != 1 - self->f2.bit0) {
             return 0;
         }
         if (Card_IsFusion(id) == 0) {
             return 0;
         }
-        if (func_02030b30(id) == 0) {
+        if (Card_AllowsFusionSummon(id) == 0) {
             return 0;
         }
         return self->flag != 0;

@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 
-extern void Ov002_AddPlayerEffect(int player, int, int, int);
+extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
 
 int Ov002_ResolveApplyTurnPlayerEffect(Ov002Effect *effect) {
     Ov002_AddPlayerEffect(TURN.turnPlayer, effect->id, 1, 0);

@@ -9,14 +9,15 @@
  *     ldmia sp!, {r3, pc}
  */
 
-extern int Ov002_ChooseFieldTarget(void *effect, int previous);
+struct Ov002Effect;
+extern int Ov002_ChooseFieldTarget(void *effect, void *previous);
 
 typedef struct {
     char           _pad[0xc];
     unsigned short h_c;
 } state_ov002_02243740_t;
 
-int Ov002_ChoosePitchBlackPowerStone(state_ov002_02243740_t *p, int x) {
+int Ov002_ChoosePitchBlackPowerStone(state_ov002_02243740_t *p, struct Ov002Effect *x) {
     if (p->h_c == 0) return 1;
     return Ov002_ChooseFieldTarget(p, x);
 }

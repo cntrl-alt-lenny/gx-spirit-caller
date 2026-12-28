@@ -1,14 +1,13 @@
-extern char data_020ffa24;
-extern char data_020ffa7c;
-extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
-extern void DArray_InsertItem(void *arr, void *val, int idx);
+#include "../game/buddy_service.h"
 
-typedef struct { int count; } Self0205407c;
+extern char gDArrayFileName[];
+extern char gDArrayAssertArray[];
+extern void DArray_InsertItem(DArray *array, void *item, int index);
 
-void DArray_AppendItem(Self0205407c *self, void *val) {
-    if (self == 0) {
-        Assert_Fail(&data_020ffa7c, &data_020ffa24, 0, 0xa0);
+void DArray_AppendItem(DArray *array, void *item) {
+    if (array == 0) {
+        Assert_Fail(gDArrayAssertArray, gDArrayFileName, 0, 0xa0);
     }
-    if (self == 0) return;
-    DArray_InsertItem(self, val, self->count);
+    if (array == 0) return;
+    DArray_InsertItem(array, item, array->count);
 }

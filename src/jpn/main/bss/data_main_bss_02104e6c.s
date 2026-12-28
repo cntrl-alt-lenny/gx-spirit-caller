@@ -5,10 +5,10 @@
         .global gSave
 gSave:
         .space 0x4
-        .global data_02104e70
-data_02104e70:
+        .global gSave_OptionBits
+gSave_OptionBits:
         .space 0x4
-        .global data_02104e74
-data_02104e74:
+        .global gSave_ListPictureBits
+gSave_ListPictureBits:
         .space 0x4
 

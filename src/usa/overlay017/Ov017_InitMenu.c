@@ -44,7 +44,7 @@ int Ov017_InitMenu(ClosetMenu *menu) {
     Task_Invoke(load.file);
 
     files = gOv017_PdaSpriteFiles;
-    func_0201e78c();
+    Sprite_DoNothing();
     SpriteSet_Load(&menu->sprites.animationBank, &menu->sprites.cellBank, menu->sprites.sprites, 0,
         0, ENGINE_SUB, &files, 1, EXTENDED_PALETTE_SIZE, menu->sprites.files);
 

@@ -2,18 +2,18 @@
 #include "game/ov002_duel.h"
 
 extern int Card_IsFusion(int id);
-extern int func_ov002_021c33e4(int player, int gravePlayer, int graveIndex);
+extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 
 void Ov002_ListCardsForReFusion(int player, int unused1, int unused2) {
     int i;
     i = 0;
-    if (data_ov002_022cf16c.players[player & 1].graveCount <= i) return;
+    if (gOv002_Duel.players[player & 1].graveCount <= i) return;
     do {
-        if (Card_IsFusion(data_ov002_022cf16c.players[player & 1].grave[i].id) != 0 &&
-            func_ov002_021c33e4(player, player, i) != 0) {
+        if (Card_IsFusion(gOv002_Duel.players[player & 1].grave[i].id) != 0 &&
+            Ov002_CanSpecialSummonFromGrave(player, player, i) != 0) {
             Ov002_AddToCardList(player, GRAVE, i);
         }
         i++;
-    } while (i < data_ov002_022cf16c.players[player & 1].graveCount);
+    } while (i < gOv002_Duel.players[player & 1].graveCount);
 }

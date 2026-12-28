@@ -1,0 +1,11 @@
+/* Dwc_FormatDelimitedPair: write one key and its value to out, each preceded by the
+ * separator character. */
+#include <nitro/os_format.h>
+
+extern char gDwcDelimitedPairFormat[];
+extern int func_020aaddc(const char *s);
+
+void Dwc_FormatDelimitedPair(const char *key, const char *value, char *out, int sep) {
+    OS_SNPrintf(out, 0x1000, gDwcDelimitedPairFormat, sep, key, sep, value);
+    func_020aaddc(out);
+}

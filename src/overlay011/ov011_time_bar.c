@@ -4,7 +4,7 @@
 
 /* FRAME_RUNNING lets the animation run. */
 void Ov011_AddBarSprites(int animation, int frame, int priority, int order, int *position) {
-    CellAnimation *sprite = data_ov000_021c75cc[animation];
+    CellAnimation *sprite = gOv000_Story_Icons[animation];
 
     if (frame != FRAME_RUNNING) {
         CellAnimation_SetFrame(sprite, frame);
@@ -70,7 +70,7 @@ int Ov011_GetWalkingTime(int distance, int view) {
 }
 
 int Ov011_GetPathTime(void) {
-    return Ov011_GetWalkingTime(Ov011_GetPathLength(), data_ov011_021d4000.work.view);
+    return Ov011_GetWalkingTime(Ov011_GetPathLength(), gOv011_MapScene.work.view);
 }
 
 /* Moves the time on by what the path takes, if there is one. */

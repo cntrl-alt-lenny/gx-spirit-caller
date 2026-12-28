@@ -182,8 +182,8 @@ int Ov017_InitPlayer(ClosetPlayer *player) {
     OS_SPrintf(gOv017_PathBuffers.nanr, gOv017_PathHairNanr, player->hair);
     OS_SPrintf(gOv017_PathBuffers.ncgr, gOv017_PathHairNcgr, player->hair);
     OS_SPrintf(gOv017_PathBuffers.nclr, gOv017_PathHairNclr, player->hair);
-    func_0201e78c();
-    func_0209372c();
+    Sprite_DoNothing();
+    Os_WaitForVBlank();
     SpriteSet_Load(&player->parts[PART_HAIR].animationBank, &player->parts[PART_HAIR].cellBank,
         player->parts[PART_HAIR].sprites, 0, 0, ENGINE_MAIN, &gOv017_PathBuffers, 1,
         EXTENDED_PALETTE_SIZE, player->parts[PART_HAIR].files);
@@ -191,8 +191,8 @@ int Ov017_InitPlayer(ClosetPlayer *player) {
     OS_SPrintf(gOv017_PathBuffers.nanr, gOv017_PathFaceNanr, player->face);
     OS_SPrintf(gOv017_PathBuffers.ncgr, gOv017_PathFaceNcgr, player->face);
     OS_SPrintf(gOv017_PathBuffers.nclr, gOv017_PathFaceNclr, player->face);
-    func_0201e78c();
-    func_0209372c();
+    Sprite_DoNothing();
+    Os_WaitForVBlank();
     SpriteSet_Load(&player->parts[PART_FACE].animationBank, &player->parts[PART_FACE].cellBank,
         player->parts[PART_FACE].sprites, FACE_PICTURE_OFFSET, PART_FACE * EXTENDED_PALETTE_SIZE,
         ENGINE_MAIN, &gOv017_PathBuffers, 1, EXTENDED_PALETTE_SIZE,

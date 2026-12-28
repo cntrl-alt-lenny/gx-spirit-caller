@@ -1,4 +1,5 @@
 #include "game/ov002_choice_ids.h"
+#include "../game/ov002_chain.h"
 
 typedef struct {
     unsigned short w0;
@@ -7,19 +8,18 @@ typedef struct {
     unsigned short bit14 : 1;
     unsigned short pad15 : 1;
 } S021ff400;
-extern struct { char pad[0x5a8]; int state; } data_ov002_022ce1a8;
 extern int Ov002_GetFittingSlots(void *effect);
-extern int Ov002_DestroySlots(int a, int b);
-extern int Ov002_CanActivateSpecialSummonFromList(S021ff400 *effect, int unused1);
+extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
+extern int Ov002_CanActivateSpecialSummonFromList(S021ff400 *effect, Ov002Effect *unused1);
 extern void Ov002_ShowPrompt(int player, int text);
 extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
-extern int *Ov002_GetChosenListCard(void);
-extern void func_ov002_0227acc8(int player, void *card, int faceUp, int sourceAndFlags);
+extern Ov002CardWord *Ov002_GetChosenListCard(void);
+extern void func_ov002_0227acc8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
-int Ov002_ResolveDestroyThenSummonFromList(S021ff400 *self, int arg1) {
-    switch (data_ov002_022ce1a8.state) {
+int Ov002_ResolveDestroyThenSummonFromList(S021ff400 *self, Ov002Effect *arg1) {
+    switch (EFFECTS.resolveResult) {
     case 0x80:
-        if (Ov002_DestroySlots((int)self, Ov002_GetFittingSlots(self))) return 0x7f;
+        if (Ov002_DestroySlots((Ov002Effect *)self,Ov002_GetFittingSlots(self))) return 0x7f;
         return 0x64;
     case 0x7f:
         if (!Ov002_CanActivateSpecialSummonFromList(self, arg1)) return 0x64;

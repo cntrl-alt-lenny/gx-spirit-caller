@@ -4,23 +4,23 @@ typedef struct list_node_4 {
     struct list_node_4 *next;
 } list_node_4_t;
 
-extern list_node_4_t *data_021a666c;  /* head */
-extern void          *data_021a667c;  /* tail */
+extern list_node_4_t *gSndFreeCommands;  /* head */
+extern void          *gSndFreeCommandTail;  /* tail */
 
 list_node_4_t *AllocCommand(void) {
     int saved;
     list_node_4_t *head;
     list_node_4_t *nxt;
     saved = OS_DisableIrq();
-    head = data_021a666c;
+    head = gSndFreeCommands;
     if (head == 0) {
         OS_RestoreIrq(saved);
         return 0;
     }
     nxt = head->next;
-    data_021a666c = nxt;
+    gSndFreeCommands = nxt;
     if (nxt == 0) {
-        data_021a667c = 0;
+        gSndFreeCommandTail = 0;
     }
     OS_RestoreIrq(saved);
     return head;

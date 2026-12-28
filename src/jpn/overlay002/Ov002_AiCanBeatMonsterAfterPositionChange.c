@@ -1,9 +1,10 @@
 #include "../game/ov002_ai.h"
+#include "game/ov002_core.h"
 
 extern int Ov002_CanStillEnterBattlePhase(int player);
-extern int Ov002_GetSlotAttack(int, int);
-extern int Ov002_EffectFitsSlot(int effect, int player, int slot);
-extern void Ov002_ComputeCardStats(int player, int slot, int *ctx);
+extern int Ov002_GetSlotAttack(int a, int b);
+extern int Ov002_EffectFitsSlot(Ov002Effect *effect, int player, int slot);
+extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *ctx);
 
 int Ov002_AiCanBeatMonsterAfterPositionChange(Ov002Effect *effect) {
     int out[11];
@@ -21,8 +22,8 @@ int Ov002_AiCanBeatMonsterAfterPositionChange(Ov002Effect *effect) {
         }
     }
     for (i = 0; i < MONSTER_SLOTS; i++) {
-        if (Ov002_EffectFitsSlot((int)effect, 1 - effect->player, i) != 0) {
-            Ov002_ComputeCardStats(1 - effect->player, i, out);
+        if (Ov002_EffectFitsSlot(effect, 1 - effect->player, i) != 0) {
+            Ov002_ComputeCardStats(1 - effect->player, i, (Ov002CardStats *)out);
             if (DUEL.players[(1 - effect->player) & 1].slots[i].battlePosition == 0) {
                 if (out[5] >= limit && out[6] < limit) {
                     return 1;

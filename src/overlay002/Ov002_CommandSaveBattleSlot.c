@@ -1,5 +1,6 @@
 #include "game/ov002_command.h"
 #include "game/ov002_battle.h"
+#include "game/ov002_screen.h"
 
 extern Ov002Slot gOv002_SavedBattleSlots[];
 
@@ -13,7 +14,7 @@ extern BattleSideStatus data_ov002_022cd454[];
 
 extern void Ov002_RemoveLinksFromSlot(int sourcePlayer, int sourceSlot);
 extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
-extern void Ov002_CopyDuelBytes(int destination, int source, int size);
+extern void Ov002_CopyDuelBytes(void *destination, const void *source, int size);
 extern void Ov002_ClearDuelBytes(void *dst, int size);
 
 /* Save the slot for later destruction, then clear its place on the field. */
@@ -36,12 +37,12 @@ void Ov002_CommandSaveBattleSlot(void) {
         to.battlePosition = from.battlePosition;
         to.faceUp = from.faceUp;
         Ov002_StartScreenCommand(
-                0x18, (u16)(COPY(SLOT(player, slot).card)) | 0x60000, *(u16 *)&from, *(u16 *)&to);
+                SCREEN_MOVE_CARD, (u16)(COPY(SLOT(player, slot).card)) | 0x60000, *(u16 *)&from, *(u16 *)&to);
         COMMAND_QUEUE.step++;
         break;
     case 1:
         Ov002_RemoveLinksFromSlot(player, slot);
-        Ov002_CopyDuelBytes((int)&gOv002_SavedBattleSlots[battleIndex], (int)&SLOT(player, slot),
+        Ov002_CopyDuelBytes(&gOv002_SavedBattleSlots[battleIndex], &SLOT(player, slot),
                 sizeof(Ov002Slot));
         gOv002_SavedBattleSlots[battleIndex].card.used =
                 data_ov002_022cd454[BATTLE.player ^ battleIndex].unk34 > 0 ? 1 : 0;

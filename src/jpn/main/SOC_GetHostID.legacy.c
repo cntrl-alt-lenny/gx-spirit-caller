@@ -1,4 +1,4 @@
-extern unsigned int SOCL_GetHostID(void);
+extern int SOCL_GetHostID(void);
 
 unsigned int SOC_GetHostID(void) {
     unsigned int v = SOCL_GetHostID();

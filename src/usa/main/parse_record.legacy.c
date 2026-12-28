@@ -1,78 +1,68 @@
-/* Wait for a complete five-byte header before processing the record. */
-typedef struct {
-    char pad[0x454];
-    unsigned char f_454;
-    unsigned char f_455;
-} Ctx;
+/* Reads one record from the connection and processes it. A first byte of 0x80 is taken as a
+ * ClientHello in the SSL 2.0 format, which only a fresh server accepts. */
+#include "../game/cps.h"
 
-extern unsigned char *CPSi_TcpReadRaw(int *out, void *connection);
-extern void CPSi_SocConsumeRaw(int size, void *connection);
-extern void *(*gCpsAlloc)(int);
-extern void (*gCpsFree)(void *);
-extern int tcp_read_raw_nbytes(void *dst, int b, void *conn);
-extern void client_hello_v2(void *ctx, void *p);
-extern void update_digest(void *context, void *data, int size);
-extern void parse_record_in_buf(void *ctx, void *packet);
+extern void client_hello_v2(CpsSsl *ssl, u8 *p);
 
-int parse_record(void *param0) {
-    Ctx *ctx = *(Ctx **)((char *)param0 + 0xc);
-    unsigned int buf;
-    unsigned char *p;
-    void *r6;
+int parse_record(CpsSocket *socket) {
+    CpsSsl *ssl = socket->ssl;
+    unsigned int length;
+    u8 *p;
+    u8 *record;
 
     for (;;) {
-        p = CPSi_TcpReadRaw((int *)&buf, param0);
-        if (buf == 0) {
-            ctx->f_455 = 9;
-            return 9;
+        p = CPSi_TcpReadRaw((int *)&length, socket);
+        if (length == 0) {
+            ssl->state = CPS_SSL_FAILED;
+            return CPS_SSL_FAILED;
         }
-        if (buf >= 5) {
+        if (length >= SSL_RECORD_HEADER_SIZE) {
             break;
         }
     }
     if (p[0] == 0x80) {
-        if (ctx->f_454 == 0) {
-            goto err9;
+        if (ssl->isServer == 0) {
+            goto fail;
         }
-        if (ctx->f_455 != 0) {
-            goto err9;
+        if (ssl->state != CPS_SSL_NONE) {
+            goto fail;
         }
-        buf = p[1];
-        CPSi_SocConsumeRaw(2, param0);
-        r6 = gCpsAlloc(buf);
-        if (r6 == 0) {
-            ctx->f_455 = 9;
-            return 9;
+        length = p[1];
+        CPSi_SocConsumeRaw(2, socket);
+        record = gCpsAlloc(length);
+        if (record == NULL) {
+            ssl->state = CPS_SSL_FAILED;
+            return CPS_SSL_FAILED;
         }
-        if (tcp_read_raw_nbytes(r6, buf, param0) == 0 && *(unsigned char *)r6 == 1) {
-            client_hello_v2(ctx, (char *)r6 + 1);
+        if (tcp_read_raw_nbytes(record, length, socket) == 0 && record[0] == SSL_CLIENT_HELLO) {
+            client_hello_v2(ssl, record + 1);
         } else {
-            ctx->f_455 = 9;
+            ssl->state = CPS_SSL_FAILED;
         }
-        update_digest(ctx, r6, buf);
-        gCpsFree(r6);
-        goto final;
-    err9:
-        ctx->f_455 = 9;
-        goto final;
+        update_digest((char *)ssl, record, length);
+        gCpsFree(record);
+        goto done;
+    fail:
+        ssl->state = CPS_SSL_FAILED;
+        goto done;
     } else {
-        buf = (p[3] << 8) + p[4] + 5;
-        if (buf > 0x4805) {
-            ctx->f_455 = 9;
-            return 9;
+        length = (p[3] << 8) + p[4] + SSL_RECORD_HEADER_SIZE;
+        if (length > 0x4805) {
+            ssl->state = CPS_SSL_FAILED;
+            return CPS_SSL_FAILED;
         }
-        r6 = gCpsAlloc(buf);
-        if (r6 == 0) {
-            ctx->f_455 = 9;
-            return 9;
+        record = gCpsAlloc(length);
+        if (record == NULL) {
+            ssl->state = CPS_SSL_FAILED;
+            return CPS_SSL_FAILED;
         }
-        if (tcp_read_raw_nbytes(r6, buf, param0) != 0) {
-            gCpsFree(r6);
-            ctx->f_455 = 9;
-            return 9;
+        if (tcp_read_raw_nbytes(record, length, socket) != 0) {
+            gCpsFree(record);
+            ssl->state = CPS_SSL_FAILED;
+            return CPS_SSL_FAILED;
         }
-        parse_record_in_buf(ctx, r6);
+        parse_record_in_buf(ssl, record);
     }
-final:
-    return ctx->f_455;
+done:
+    return ssl->state;
 }

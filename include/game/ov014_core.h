@@ -4,7 +4,7 @@
  * face and the hair with buttons to change them, and "OK"; the upper screen shows the character.
  * The name opens the keyboard again. After "Is this OK?" the name and the looks are saved.
  *
- * The files are in /CharaMake; the table of scenes in main (data_020c4204) calls the scene
+ * The files are in /CharaMake; the table of scenes in main (gSceneTable) calls the scene
  * "character creation". */
 #ifndef GAME_OV014_CORE_H_
 #define GAME_OV014_CORE_H_
@@ -46,7 +46,7 @@ extern SceneStep gOv014_CharaMakeSteps[];
 extern char gOv014_FontMemory[];
 
 /* One sprite set with one animation. */
-typedef struct {
+typedef struct SpriteSet {
     AnimationBank *animationBank;
     CellBank *cellBank;
     CellAnimation *sprite;
@@ -58,7 +58,7 @@ enum { MENU_FADE_IN, MENU_RUN, MENU_FADE_OUT };
 enum { DIALOG_NONE, DIALOG_RUN, DIALOG_CLOSE };
 enum { ROW_NAME, ROW_HAIR, ROW_FACE, ROW_OK };
 
-typedef struct {
+typedef struct CharaMakeMenu {
     int state;
     int dialog;                     /* what "Is this OK?" does */
     int timer;                      /* of the fade */
@@ -69,7 +69,7 @@ typedef struct {
 } CharaMakeMenu;                    /* 0x4c bytes */
 extern CharaMakeMenu gOv014_Menu;
 
-typedef struct {
+typedef struct MenuButton {
     u16 x, y;
     u8 width, height;
     u16 priority, order;
@@ -113,7 +113,7 @@ enum { DIALOG_COMING, DIALOG_OPEN, DIALOG_GOING };
 enum { ANSWER_YES, ANSWER_NO };
 #define DIALOG_STEPS 8
 #define SCREEN_HEIGHT 192
-typedef struct {
+typedef struct YesNoDialog {
     int state;
     int touched;                    /* a button is under the touched point */
     int answer;
@@ -153,14 +153,14 @@ extern int Ov014_InitMenu(CharaMakeMenu *menu);
 extern int Ov014_FinishMenu(CharaMakeMenu *menu);
 extern int Ov014_AddMenuSprites(CharaMakeMenu *menu);
 extern int Ov014_UpdateMenu(CharaMakeMenu *menu);
-extern int func_ov014_021b2fb8(CharaMakeMenu *menu);        /* draws the menu, loads its sprites */
+extern int Ov014_InitLowerScreen(CharaMakeMenu *menu);        /* draws the menu, loads its sprites */
 extern int Ov014_IsButtonTouched(CharaMakeMenu *menu, MenuButton *button);
 extern int Ov014_IsButtonReleased(CharaMakeMenu *menu, MenuButton *button);
 extern int Ov014_ReadMenuInput(CharaMakeMenu *menu);
 extern int Ov014_PressMenuButton(CharaMakeMenu *menu);
 extern void Ov014_DrawChoice(CharaMakeMenu *menu, int which);
 extern int Ov014_PulseColours(CharaMakeMenu *menu, u16 *dest, const u16 *colours, int count,
-    int unk4);
+    int unused);
 
 /* The character on the upper screen. */
 extern int Ov014_InitPlayer(CharaMakePlayer *player);

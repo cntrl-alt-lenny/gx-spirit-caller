@@ -1,16 +1,16 @@
 #include "../game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
 
-extern int func_ov002_02281964(int player);
-extern int Ov002_CountInGraveByType(int player, int);
+extern int Ov002_AiHasDiscardCandidate(int player);
+extern int Ov002_CountInGraveByType(int player, int type);
 extern int Ov002_AiHasCardInHandOrField(int player, int cardId);
 extern int Ov002_CountInGrave(int side, unsigned int id);
-extern int Ov002_CountMonstersInHand(int idx);
+extern int Ov002_CountMonstersInHand(int player);
 
 int Ov002_AiUsesMonsterReincarnation(Ov002Effect *effect) {
     int player = effect->player;
 
-    if (func_ov002_02281964(player) == 0) {
+    if (Ov002_AiHasDiscardCandidate(player) == 0) {
         return 0;
     }
     player = effect->player;

@@ -6,20 +6,20 @@ extern unsigned int Card_GetType(int id);
 extern int Card_GetMaxCounters(int card);
 
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int func_ov002_021b9e00(int, int);
+extern int func_ov002_021b9e00(int arg0, int arg1);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 extern int Ov002_CountActiveCards(int id);
-extern int Ov002_CountFaceUpSlotMatches(int self, int);
-extern int Ov002_CountSlotMatches(int self, int);
-extern int Ov002_CountMonsters(int);
-extern int Ov002_CountMonstersByFaceAndPosition(int side, unsigned short, unsigned short);
-extern int Ov002_CountMonstersByFace(int side, int val);
-extern int Ov002_CountFreeMonsterZones(int);
-extern int func_ov002_021bd45c(int player, int);
-extern int Ov002_IsFieldSpell(int);
-extern int Ov002_CountInHandByType(int, int);
-extern int Ov002_CountInHand(int, int);
+extern int Ov002_CountFaceUpSlotMatches(int player, int cardId);
+extern int Ov002_CountSlotMatches(int self, int arg2);
+extern int Ov002_CountMonsters(int player);
+extern int Ov002_CountMonstersByFaceAndPosition(int side, unsigned short x, unsigned short y);
+extern int Ov002_CountMonstersByFace(int player, int faceUp);
+extern int Ov002_CountFreeMonsterZones(int arg0);
+extern int Ov002_CountSpellsInGraveByIcon(int player, int icon);
+extern int Ov002_IsFieldSpell(int arg0);
+extern int Ov002_CountInHandByType(int player, int type);
+extern int Ov002_CountInHand(int player, int cardId);
 extern int Ov002_CountListableCards(int player, int card, int filter);
 extern int Ov002_CanStillEnterBattlePhase(int player);
 extern int func_ov002_0227b8bc(int id);
@@ -27,10 +27,12 @@ extern int Ov002_AiIsCreatureSwapCandidate(int cardId);
 extern int Ov002_AiFindWeakestMonster(int viewer, int player, int exclude, int useAttack,
         int useDefence);
 extern int Ov002_AiHasCardInHandOrField(int player, int cardId);
-extern int func_ov002_02281a74(int player);
+extern int Ov002_AiHasDiscardCandidate(int player);
 extern int Ov002_CountFaceUpCardsOf(int player, int id);
 extern int Ov002_CountFaceUpMonstersOfType(int player, int attr);
 
+/* The position that the computer wants for a monster because of what the card does;
+ * AI_UNDECIDED when that does not settle it. */
 int Ov002_AiGetCardPositionPreference(int player, int id, int faceUp, int specialSummon) {
     int temp;
     int i;
@@ -163,7 +165,7 @@ int Ov002_AiGetCardPositionPreference(int player, int id, int faceUp, int specia
         }
         break;
     case APPRENTICE_MAGICIAN:
-        for (i = 0; i < 10; i++) {
+        for (i = 0; i < FIELD_SLOT; i++) {
             temp = Card_GetMaxCounters(Ov002_GetSlotCardId(player, i));
             if (temp != 0 && func_ov002_021b9e00(player, i) < temp) {
                 return AI_ATTACK_POSITION;
@@ -171,7 +173,7 @@ int Ov002_AiGetCardPositionPreference(int player, int id, int faceUp, int specia
         }
         break;
     case TRIBE_INFECTING_VIRUS:
-        if (faceUp == 0 && func_ov002_02281a74(player) != 0) {
+        if (faceUp == 0 && Ov002_AiHasDiscardCandidate(player) != 0) {
             return AI_ATTACK_POSITION;
         }
         break;
@@ -206,7 +208,7 @@ int Ov002_AiGetCardPositionPreference(int player, int id, int faceUp, int specia
         break;
     case 0x1523:
         if (faceUp == 0) {
-            /* The game compares the returned slot number with attack thresholds. */
+            /* the original compares a slot number with attack points: always true */
             temp = Ov002_AiFindWeakestMonster(player, 1 - player, -1, 1, 0);
             if (temp <= 1100 || temp >= 1900) {
                 return AI_ATTACK_POSITION;
@@ -234,7 +236,7 @@ int Ov002_AiGetCardPositionPreference(int player, int id, int faceUp, int specia
         }
         break;
     case 0x16bc:
-        if (faceUp == 0 && func_ov002_021bd45c(player, 3) != 0) {
+        if (faceUp == 0 && Ov002_CountSpellsInGraveByIcon(player, 3) != 0) {
             return AI_DEFENCE_POSITION;
         }
         break;

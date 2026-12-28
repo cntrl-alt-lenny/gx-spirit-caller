@@ -2,6 +2,6 @@
 
         .bss
 
-        .global data_0218fda0
-data_0218fda0:
+        .global gDuelSelectCardDataWork
+gDuelSelectCardDataWork:
         .space 0x3c

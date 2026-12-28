@@ -23,9 +23,9 @@ void Ov002_AdjustLinkMessageBalance(int message, int sending) {
     case LINK_REQUEST:
     case LINK_ANSWER:
         if (sending != 0) {
-            data_ov002_022cdc68.balance++;
+            gOv002_LinkState.balance++;
         } else {
-            data_ov002_022cdc68.balance--;
+            gOv002_LinkState.balance--;
         }
         break;
     }

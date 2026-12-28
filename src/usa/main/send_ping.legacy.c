@@ -1,30 +1,31 @@
-extern char gOsThreadInfo[];
-extern unsigned short data_0219edec;
-extern int calc_checksum_do(int a, int b, int sum);
-extern int invert_checksum(unsigned short sum);
-extern void send_ip(void *header, int length, int data, int size, int address, int protocol);
+/* Sends one echo request. The identifier is the low half of the running thread's address; the
+ * sequence number is also kept in localPort, where process_icmp_reply compares it. */
+#include "../game/cps.h"
 
-void send_ping(int data, int size, void *ctx) {
-    void *obj = *(void **)((char *)ctx + 0x4c);
-    char *p = (char *)obj + 0x22;
-    unsigned short counter;
-    int r1;
-    int r3;
-    int hi;
+extern u16 gCpsPingSequence; /* the next echo sequence number */
 
-    *(unsigned short *)(p + 0x0) = 8;
-    *(unsigned short *)(p + 0x4) = *(int *)(gOsThreadInfo + 4);
-    *(unsigned short *)(p + 0x2) = 0;
+void send_ping(u8 *data, int size, CpsSocket *socket) {
+    u8 *frame = socket->sendBuffer;
+    CpsIcmpHeader *icmp = (CpsIcmpHeader *)(frame + CPS_TRANSPORT_OFFSET);
+    u16 sequence;
+    int sum;
+    int checksum;
+    int high;
 
-    counter = data_0219edec;
-    *(unsigned short *)((char *)ctx + 0xa) = counter;
-    data_0219edec = data_0219edec + 1;
-    *(unsigned short *)(p + 0x6) = counter;
+    *(u16 *)icmp = ICMP_ECHO_REQUEST; /* type and code */
+    icmp->id = (u32)gOsThreadInfo.current;
+    icmp->checksum = 0;
 
-    r1 = calc_checksum_do((int)p, 8, 0);
-    r3 = invert_checksum(calc_checksum_do(data, size, r1));
-    hi = r3 >> 8;
-    *(unsigned short *)(p + 0x2) = hi | (r3 << 8);
+    sequence = gCpsPingSequence;
+    socket->localPort = sequence;
+    gCpsPingSequence = gCpsPingSequence + 1;
+    icmp->sequence = sequence;
 
-    send_ip(p, 8, data, size, *(int *)((char *)ctx + 0x1c), 1);
+    sum = calc_checksum_do((u8 *)icmp, sizeof(CpsIcmpHeader), 0);
+    sum = calc_checksum_do(data, size, sum);
+    checksum = invert_checksum((u16)sum);
+    high = checksum >> 8;
+    icmp->checksum = high | (checksum << 8);
+
+    send_ip(icmp, sizeof(CpsIcmpHeader), data, size, socket->remoteAddress, IP_PROTOCOL_ICMP);
 }

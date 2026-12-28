@@ -3,8 +3,8 @@
  * field and route IPv4 (0x800) to dispatch_ip, ARP (0x806) to
  * dispatch_arp, both passed the payload past the 0xe-byte header. */
 extern void *receive_packet(int *out);
-extern void dispatch_ip(void *packet, int len);
-extern void dispatch_arp(void *payload, int size);
+extern void dispatch_ip(void *packet, unsigned int length);
+extern void dispatch_arp(void *packet, unsigned int size);
 extern void throw_packet(void);
 
 void tcpip(void) {

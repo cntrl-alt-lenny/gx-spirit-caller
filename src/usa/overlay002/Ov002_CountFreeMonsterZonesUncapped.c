@@ -24,7 +24,7 @@
  * Right form (i first):      int i; int count = 0; for (i = 0; ...)
  *   → mwcc allocates i to r4 (matches orig)
  */
-extern int Ov002_IsZoneFreeIncludingBattle(int side, int idx);
+extern int Ov002_IsZoneFreeIncludingBattle(int player, int slot);
 
 int Ov002_CountFreeMonsterZonesUncapped(int self) {
     int i;

@@ -6,11 +6,11 @@ extern StepFn gOv002_BattleSteps[];
 
 int Ov002_RunBattleStep(int a)
 {
-    StepFn fn = gOv002_BattleSteps[data_ov002_022cf08c.battleStep];
+    StepFn fn = gOv002_BattleSteps[gOv002_Duel.battleStep];
     if (fn != 0) {
         if (fn(a)) {
-            data_ov002_022cf08c.battleStepState = 0;
-            data_ov002_022cf08c.battleStep = data_ov002_022cf08c.battleStep + 1;
+            gOv002_Duel.battleStepState = 0;
+            gOv002_Duel.battleStep = gOv002_Duel.battleStep + 1;
         }
         return 0;
     }

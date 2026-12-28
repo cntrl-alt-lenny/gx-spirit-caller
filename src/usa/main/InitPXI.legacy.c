@@ -3,10 +3,10 @@
 
 extern int IsCommandAvailable(void);
 extern void PxiFifoCallback(int dummy, void *arg1);
-extern void PXI_SetFifoRecvCallback(int slot, int value);
+extern void PXI_SetFifoRecvCallback(int slot, void (*value)(int, unsigned int, int));
 
 void InitPXI(void) {
-    PXI_SetFifoRecvCallback(7, (int)PxiFifoCallback);
+    PXI_SetFifoRecvCallback(7, (void (*)(int, unsigned int, int))PxiFifoCallback);
     if (IsCommandAvailable() == 0) {
         return;
     }

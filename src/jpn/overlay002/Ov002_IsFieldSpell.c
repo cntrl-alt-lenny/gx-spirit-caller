@@ -3,7 +3,7 @@
 #include "../game/ov002_duel.h"
 
 int Ov002_IsFieldSpell(int arg0) {
-    if (arg0 == 0x10f4 && data_ov002_022cf08c.fieldSpell == 0x150b)
+    if (arg0 == 0x10f4 && gOv002_Duel.fieldSpell == 0x150b)
         return 1;
-    return data_ov002_022cf08c.fieldSpell == arg0;
+    return gOv002_Duel.fieldSpell == arg0;
 }

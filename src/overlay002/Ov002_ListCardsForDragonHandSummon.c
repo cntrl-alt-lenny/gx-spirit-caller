@@ -1,7 +1,7 @@
 #include "game/ov002_effect_steps.h"
 
 extern unsigned int Card_GetType(int id);
-extern int func_ov002_021ca440(int player, int id);
+extern int Ov002_CanSpecialSummonCard(int player, int cardId);
 
 void Ov002_ListCardsForDragonHandSummon(int player, int unusedEffectId, int filter) {
     int id = ((Ov002CardWord *)(((char *)&DUEL) + (player & 1) * (int)sizeof(Ov002Player) + filter *
@@ -10,7 +10,7 @@ void Ov002_ListCardsForDragonHandSummon(int player, int unusedEffectId, int filt
     if (Card_GetType(id) != 1) {
         return;
     }
-    if (func_ov002_021ca440(player, id) == 0) {
+    if (Ov002_CanSpecialSummonCard(player, id) == 0) {
         return;
     }
     Ov002_AddToCardList(player, HAND, filter);

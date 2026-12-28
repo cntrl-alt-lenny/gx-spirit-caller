@@ -1,6 +1,6 @@
 /* data_02102ae4 (12 bytes, 4-aligned): UTF-16LE wide string "-nan\0"
  * + 1 trailing alignment-pad unit (lowercase, signed) -- member 7 of
- * 9 in the same family as data_02102ac8 (see that file for the full
+ * 9 in the same family as gWideInfString (see that file for the full
  * family map). Non-const: main's .data spans 0x020c3bc0-0x02102c60
  * (delinks.txt line 4).
  * Consumers (relocs.txt from:/to: proven; transitive callee

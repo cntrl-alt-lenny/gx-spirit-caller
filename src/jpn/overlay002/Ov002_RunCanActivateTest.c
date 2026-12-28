@@ -1,6 +1,6 @@
 #include "../game/ov002_chain.h"
 
-int Ov002_RunCanActivateTest(void *effect, int context) {
+int Ov002_RunCanActivateTest(Ov002Effect *effect, Ov002Effect *context) {
     Ov002EffectRecord *record = Ov002_FindEffectRecord(effect);
     Ov002EffectHandler handler;
 

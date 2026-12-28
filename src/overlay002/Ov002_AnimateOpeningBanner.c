@@ -1,122 +1,126 @@
-#include "game/ov002_banner.h"
-#include <nitro/g2.h>
+#include "game/ov002_view.h"
+#include "game/scene2d.h"
 
-typedef unsigned int u32;
-typedef unsigned short u16;
-struct Mtx22 { int _[4]; };
-struct F022b3020 { void *p0; int unk4; };
-extern int Sound_PlayEffect(int sound, int slot, int value, int flags);
-extern void func_0208b0f0(int matrix, int, int);
-extern void MTX_Rot22_(int matrix, int, int);
-extern void MTX_ScaleApply22(int *in, int *out, int, int);
-extern void func_0208e2f4(volatile u16 *, int, int);
-extern void G2x_SetBGyAffine_(u32, const struct Mtx22 *, int, int, int, int);
-extern void Ov002_EnableDuelStatus(struct F022b3020 *status, void *enabled);
-extern char data_ov002_022d0fb4[], data_ov002_022d0fc4[], data_ov002_022d0fd4[],
-        data_ov002_022d0fe4[];
-extern struct F022b3020 data_ov002_022d1af8;
+#define SOUND_OPENING 136
+/* The plane bits of the blend registers and of the visible planes in DISPCNT. */
+#define PLANE_BG2 4
+#define PLANE_BG3 8
+#define PICTURE_PLANES (PLANE_BG2 | PLANE_BG3)
+#define OTHER_PLANES 51                 /* BG0, BG1, objects and backdrop */
+#define ALL_PLANES 63
+
+struct Mtx22; /* <nitro/fx_mtx.h>: the four elements of `matrix` */
+
+extern void MTX_SetScale22_(int *matrix, int x, int y);
+extern void MTX_Rot22_(int *matrix, int sine, int cosine);
+extern void MTX_ScaleApply22(int *in, int *out, int x, int y);
+extern void G2x_SetBGyAffine_(u32 reg, const struct Mtx22 *matrix, int centreX, int centreY, int x,
+        int y);
+extern void Ov002_EnableDuelStatus(Ov002DuelStatus *status, int enabled);
+extern char gOv002_MainBg2Transform[], gOv002_MainBg3Transform[], gOv002_SubBg2Transform[],
+        data_ov002_022d0fe4[];          /* the last one is the sub screen's BG3 */
 extern short gSinCosTable[];
 
-static inline void Init(int *m, int a, int b) {
-    func_0208b0f0((int)m, a, b);
+#define SET_LAYER(reg, y) \
+    G2x_SetBGyAffine_((u32)(reg), (const struct Mtx22 *)matrix, 128, 28, 0, (y))
+#define SHOW_PLANES(reg, planes) { \
+    u32 visible = ((reg) & 0x1f00) >> 8; \
+    (reg) = ((reg) & ~0x1f00) | ((visible | (planes)) << 8); \
+}
+#define HIDE_PLANES(reg, planes) { \
+    u32 visible = ((reg) & 0x1f00) >> 8; \
+    (reg) = ((reg) & ~0x1f00) | ((visible & ~(planes)) << 8); \
 }
 
-static inline void Rot(int *m, int a, int b) {
-    MTX_Rot22_((int)m, a, b);
-}
-
-#define AFF(d,y) G2x_SetBGyAffine_((u32)(d), (const struct Mtx22 *)m,128,28,0,(y))
-#define DISP(a,b) { \
-    u32 bits = (*(volatile u32 *)(a) & 0x1f00) >> 8; \
-    *(volatile u32 *)(a) = (*(volatile u32 *)(a) & ~0x1f00) | ((bits | (b)) << 8); \
-}
-#define HIDE(a) { \
-    u32 bits = (*(volatile u32 *)(a) & 0x1f00) >> 8; \
-    *(volatile u32 *)(a) = (*(volatile u32 *)(a) & ~0x1f00) | ((bits & ~12) << 8); \
-}
-
+/* One frame of the duel's opening banner: the picture turns and scales into place, the rest of the
+ * screen comes up from black, the layers slide, a white flash fades and the banner blends away. */
 void Ov002_AnimateOpeningBanner(Ov002Banner *banner) {
-    int m[4];
+    int matrix[4];
     int frame;
 
     ++banner->step;
-    Init(m, 4096, 4096);
+    MTX_SetScale22_(matrix, 4096, 4096);
     if (banner->step == 13) {
-        Sound_PlayEffect(136, -1, 0, 1);
+        PLAY_SOUND(SOUND_OPENING);
     }
     frame = banner->step;
     if (frame <= 1) {
-        AFF(data_ov002_022d0fe4, 192);
+        SET_LAYER(data_ov002_022d0fe4, 192);
     } else if (frame < 16) {
-        int a = (unsigned short)((frame << 16) / 16) >> 4;
+        int angle = (unsigned short)((frame << 16) / 16) >> 4;
         int scale;
-        MTX_Rot22_((u32)m, gSinCosTable[a * 2], gSinCosTable[a * 2 + 1]);
+
+        MTX_Rot22_(matrix, gSinCosTable[angle * 2], gSinCosTable[angle * 2 + 1]);
         scale = 65536 / (32 - frame);
-        MTX_ScaleApply22(m, m, scale, scale);
-        AFF(data_ov002_022d0fb4, -68);
-        AFF(data_ov002_022d0fe4, -68);
-        DISP(0x04000000, 4);
-        DISP(0x04001000, 8);
+        MTX_ScaleApply22(matrix, matrix, scale, scale);
+        SET_LAYER(gOv002_MainBg2Transform, -68);
+        SET_LAYER(data_ov002_022d0fe4, -68);
+        SHOW_PLANES(REG_DISPCNT, PLANE_BG2);
+        SHOW_PLANES(REG_DB_DISPCNT, PLANE_BG3);
     } else if (frame < 40) {
-        int b;
-        AFF(data_ov002_022d0fb4, -68);
-        AFF(data_ov002_022d0fc4, -192);
-        DISP(0x04000000, 4);
-        AFF(data_ov002_022d0fd4, -192);
-        AFF(data_ov002_022d0fe4, -68);
-        DISP(0x04001000, 8);
-        b = (frame - 16) / 2 - 16;
-        func_0208e2f4((volatile u16 *)0x04000050, 51, b);
-        func_0208e2f4((volatile u16 *)0x04001050, 51, b);
+        int brightness;
+
+        SET_LAYER(gOv002_MainBg2Transform, -68);
+        SET_LAYER(gOv002_MainBg3Transform, -192);
+        SHOW_PLANES(REG_DISPCNT, PLANE_BG2);
+        SET_LAYER(gOv002_SubBg2Transform, -192);
+        SET_LAYER(data_ov002_022d0fe4, -68);
+        SHOW_PLANES(REG_DB_DISPCNT, PLANE_BG3);
+        brightness = (frame - 16) / 2 - 16;
+        G2x_SetPlaneBrightness(&REG_BLDCNT, OTHER_PLANES, brightness);
+        G2x_SetPlaneBrightness(&REG_DB_BLDCNT, OTHER_PLANES, brightness);
     } else if (frame <= 56) {
-        int a = (frame - 40) * 2;
-        int b = 32 - a;
-        int y3 = (a * 96 + b * 324) / 32;
-        int y1 = (a * 40 + b * - 188) / 32;
-        int y0 = (a * 40 + b * 68) / 32;
-        int y2 = (a * 96 + b * 68) / 32;
-        AFF(data_ov002_022d0fb4, -y0);
-        if (y1 + 256 < 192) {
-            *(volatile u16 *)0x0400000e = (*(volatile u16 *)0x0400000e & 0x43) | 0x4700;
-            AFF(data_ov002_022d0fc4, -(y1 + 256));
-        } else if (y3 < 192) {
-            *(volatile u16 *)0x0400000e = (*(volatile u16 *)0x0400000e & 0x43) | 0x4f04;
-            AFF(data_ov002_022d0fc4, -y3);
+        int done = (frame - 40) * 2;            /* of 32 steps */
+        int left = 32 - done;
+        int lowerY = (done * 96 + left * 324) / 32;
+        int upperY = (done * 40 + left * - 188) / 32;
+        int mainY = (done * 40 + left * 68) / 32;
+        int subY = (done * 96 + left * 68) / 32;
+
+        SET_LAYER(gOv002_MainBg2Transform, -mainY);
+        if (upperY + 256 < 192) {
+            REG_BG3CNT = (REG_BG3CNT & 0x43) | 0x4700;
+            SET_LAYER(gOv002_MainBg3Transform, -(upperY + 256));
+        } else if (lowerY < 192) {
+            REG_BG3CNT = (REG_BG3CNT & 0x43) | 0x4f04;
+            SET_LAYER(gOv002_MainBg3Transform, -lowerY);
         } else {
-            AFF(data_ov002_022d0fc4, -192);
+            SET_LAYER(gOv002_MainBg3Transform, -192);
         }
-        if (y3 - 256 >= - 56) {
-            *(volatile u16 *)0x0400100c = (*(volatile u16 *)0x0400100c & 0x43) | 0x5f18;
-            AFF(data_ov002_022d0fd4, -(y3 - 256));
-        } else if (y1 >= - 56) {
-            *(volatile u16 *)0x0400100c = (*(volatile u16 *)0x0400100c & 0x43) | 0x5e10;
-            AFF(data_ov002_022d0fd4, -y1);
+        if (lowerY - 256 >= - 56) {
+            REG_DB_BG2CNT = (REG_DB_BG2CNT & 0x43) | 0x5f18;
+            SET_LAYER(gOv002_SubBg2Transform, -(lowerY - 256));
+        } else if (upperY >= - 56) {
+            REG_DB_BG2CNT = (REG_DB_BG2CNT & 0x43) | 0x5e10;
+            SET_LAYER(gOv002_SubBg2Transform, -upperY);
         } else {
-            AFF(data_ov002_022d0fd4, -192);
+            SET_LAYER(gOv002_SubBg2Transform, -192);
         }
-        AFF(data_ov002_022d0fe4, -y2);
-        DISP(0x04000000, 12);
-        DISP(0x04001000, 12);
-        *(volatile u16 *)0x04000050 = 0;
-        *(volatile u16 *)0x04001050 = 0;
+        SET_LAYER(data_ov002_022d0fe4, -subY);
+        SHOW_PLANES(REG_DISPCNT, PICTURE_PLANES);
+        SHOW_PLANES(REG_DB_DISPCNT, PICTURE_PLANES);
+        REG_BLDCNT = 0;
+        REG_DB_BLDCNT = 0;
     } else if (frame < 88) {
-        int b = 16 - (frame - 56);
-        if (b < 0) {
+        int brightness = 16 - (frame - 56);
+
+        if (brightness < 0) {
             return;
         }
-        func_0208e2f4((volatile u16 *)0x04000050, 12, b);
-        func_0208e2f4((volatile u16 *)0x04001050, 12, b);
+        G2x_SetPlaneBrightness(&REG_BLDCNT, PICTURE_PLANES, brightness);
+        G2x_SetPlaneBrightness(&REG_DB_BLDCNT, PICTURE_PLANES, brightness);
     } else if (frame < 104) {
-        int a = frame - 88;
-        int b = 16 - a;
-        G2x_SetBlendAlpha_((int *)0x04000050, 12, 63, b, a);
-        G2x_SetBlendAlpha_((int *)0x04001050, 12, 63, b, a);
+        int done = frame - 88;                  /* of 16 steps */
+        int left = 16 - done;
+
+        G2x_SetBlendAlpha_(&REG_BLDCNT, PICTURE_PLANES, ALL_PLANES, left, done);
+        G2x_SetBlendAlpha_(&REG_DB_BLDCNT, PICTURE_PLANES, ALL_PLANES, left, done);
     } else {
-        HIDE(0x04000000);
-        HIDE(0x04001000);
-        *(volatile u16 *)0x04000050 = 0;
-        *(volatile u16 *)0x04001050 = 0;
+        HIDE_PLANES(REG_DISPCNT, PICTURE_PLANES);
+        HIDE_PLANES(REG_DB_DISPCNT, PICTURE_PLANES);
+        REG_BLDCNT = 0;
+        REG_DB_BLDCNT = 0;
         banner->mode = BANNER_NONE;
-        Ov002_EnableDuelStatus(&data_ov002_022d1af8, (void *) 1);
+        Ov002_EnableDuelStatus(&gOv002_DuelStatus, 1);
     }
 }

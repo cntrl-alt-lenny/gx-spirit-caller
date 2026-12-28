@@ -1,38 +1,40 @@
 #include <nitro/mi.h>
 #include <nitro/wcm.h>
+#include "game/library_objects.h"
 
-extern int WcmSearchApList(void *addr);
-extern int WcmAllocApList();
-extern int func_0207c570();
-extern void WcmAppendApList(void *item);
+extern WcmApEntry *WcmSearchApList(unsigned char *addr);
+extern WcmApEntry *WcmAllocApList(void);
+extern void *Wcm_GetAccessPointListHead(void);
+extern void WcmAppendApList(WcmApEntry *entry);
 
-void WCMi_EntryApList(char *a, int b) {
-    void *result;
-    void *r6;
+/* Stores one scan result in the access point list, at the end. */
+void WCMi_EntryApList(char *bssDesc, int scanValue) {
+    WcmWork *work;
+    WcmApEntry *entry;
 
-    result = WCMi_GetSystemWork();
-    if (result == 0) {
+    work = WCMi_GetSystemWork();
+    if (work == 0) {
         return;
     }
-    if (*(unsigned char *)((char *)result + 0x226a) != 0) {
+    if (work->apListLocked != 0) {
         return;
     }
-    if (*(unsigned short *)(a + 0x3c) != 0) {
+    if (*(unsigned short *)(bssDesc + 0x3c) != 0) {
         return;
     }
-    r6 = (void *)WcmSearchApList(a + 4);
-    if (r6 == 0) {
-        r6 = (void *)WcmAllocApList();
+    entry = WcmSearchApList((unsigned char *)bssDesc + 4);
+    if (entry == 0) {
+        entry = WcmAllocApList();
     }
-    if (r6 == 0) {
-        if (*(int *)((char *)result + 0x2278) == 1) {
-            r6 = (void *)func_0207c570();
+    if (entry == 0) {
+        if (work->apListMode == 1) {
+            entry = Wcm_GetAccessPointListHead();
         }
     }
-    if (r6 == 0) {
+    if (entry == 0) {
         return;
     }
-    *(unsigned short *)((char *)r6 + 2) = (unsigned short)b;
-    MIi_CpuCopyFast(a, (char *)r6 + 0x10, 0xc0);
-    WcmAppendApList(r6);
+    entry->scanValue = (unsigned short)scanValue;
+    MIi_CpuCopyFast(bssDesc, entry->bssDesc, WCM_BSS_DESC_SIZE);
+    WcmAppendApList(entry);
 }

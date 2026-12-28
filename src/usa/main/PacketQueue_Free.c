@@ -14,7 +14,7 @@ void PacketQueue_Free(PacketQueue *queue) {
     }
     {
         int inner = OS_DisableIrq();
-        data_0219b1d4 = 0;
+        gCurrentPacketQueue = 0;
         OS_RestoreIrq(inner);
     }
     OS_RestoreIrq(irq);

@@ -1,10 +1,10 @@
 #include "game/ov002_battle.h"
-#include "game/card_ids.h"
+#include "game/ov002_chain.h"
 
-extern char data_ov002_022cf1a2[]; /* Position. */
-extern char data_ov002_022cf1a8[]; /* Counter. */
-#define POSITION(row, slot) (*(u16 *)(data_ov002_022cf1a2 + (row) + SLOT_OFFSET(slot)))
-#define COUNTER(row, slot) (*(int *)(data_ov002_022cf1a8 + (row) + SLOT_OFFSET(slot)))
+extern char gOv002_Duel_BattlePosition[]; /* Position. */
+extern char gOv002_Duel_SlotCounter[]; /* Counter. */
+#define POSITION(row, slot) (*(u16 *)(gOv002_Duel_BattlePosition + (row) + SLOT_OFFSET(slot)))
+#define COUNTER(row, slot) (*(int *)(gOv002_Duel_SlotCounter + (row) + SLOT_OFFSET(slot)))
 #define CARD_AT(row, slot) (((Ov002Player *)((char *)&DUEL + (row)))->slots[slot].card)
 #define ENABLED(row, slot) EFFECT_ACTIVE(ACTIVE(row, slot), FLAGS(row, slot))
 
@@ -14,16 +14,16 @@ extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 extern int Ov002_SlotHasEffectKind(int player, int slot, int effectId, int kind);
 extern int Ov002_CountCounters1439(int player, int slot);
-extern int Ov002_IsCardActiveAt(int player, int slot, int id);
-extern int Ov002_PassesAttackRestrictions(int, int, int mode);
+extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
+extern int Ov002_PassesAttackRestrictions(int player, int slot, int declaring);
 extern void Ov002_QueueCommand(u16 command, u16 first, u16 second, u16 third);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, u16 effect, int kind, u16 value);
 extern int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int limit, int self,
         int other);
 extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern void func_ov002_021e2b3c(void);
-extern void func_ov002_021e2c5c(void);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 extern int Ov002_IsLastTurnBattle(void);
 extern int Ov002_StartScreenCommand(int command, int args, int second, int third);
@@ -54,7 +54,7 @@ int Ov002_FinishAttack(int player) {
 
     switch (DUEL.battleStepState) {
     case 0:
-        func_ov002_021e2b3c();
+        Ov002_BeginEventGroup();
         if (attackerPresent) {
             if (ENABLED(attackerRow, BATTLE.slot) && (attacker->id == SPEAR_DRAGON ||
                     attacker->id == 0x1993) && Ov002_SlotHasEffect(player, BATTLE.slot,
@@ -108,7 +108,7 @@ int Ov002_FinishAttack(int player) {
             break;
         case 0x19c7:
             if (Ov002_SlotHasEffectValue(player, PLAYER_EFFECTS, attacker->id, attacker->packed)) {
-                int sourceSlot = attackerPresent ? BATTLE.slot : 16;
+                int sourceSlot = attackerPresent ? BATTLE.slot : NO_EFFECT_SLOT;
                 int sourcePlayer = attackerPresent ? player : (attacker->packed & 1);
 
                 Ov002_TryTriggerEffect(SLOT_TRIGGER(sourcePlayer, sourceSlot, attacker->id),
@@ -212,7 +212,7 @@ int Ov002_FinishAttack(int player) {
                 break;
             case 0x19c7:
                 if (Ov002_SlotHasEffectValue(otherPlayer, PLAYER_EFFECTS, target->id, target->packed)) {
-                    int sourceSlot = targetPresent ? BATTLE.otherSlot : 16;
+                    int sourceSlot = targetPresent ? BATTLE.otherSlot : NO_EFFECT_SLOT;
                     int sourcePlayer = targetPresent ? otherPlayer : (target->packed & 1);
 
                     Ov002_TryTriggerEffect(SLOT_TRIGGER(sourcePlayer, sourceSlot, target->id),
@@ -255,7 +255,7 @@ int Ov002_FinishAttack(int player) {
                 }
             }
         }
-        func_ov002_021e2c5c();
+        Ov002_EndEventGroup();
         DUEL.battleStepState++;
         return 0;
 

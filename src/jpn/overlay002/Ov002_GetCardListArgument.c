@@ -22,13 +22,13 @@ int Ov002_GetCardListArgument(struct Self *self) {
     case 0x164a: case 0x16bc: case 0x1745: case 0x1a03:
         return self->slot;
     case 0x169f:
-        return Card_GetLevel(data_ov002_022cf08c.records[self->f14.b.index].id);
+        return Card_GetLevel(gOv002_Duel.records[self->f14.b.index].id);
     case 0x17f5: case INFERNO_RECKLESS_SUMMON: case 0x19dc: case 0x19dd:
         return self->fa;
     case 0x179a: case 0x18c5:
         return self->value;
     case 0x187f:
-        return data_ov002_022cf08c.records[self->f14.b.index].id;
+        return gOv002_Duel.records[self->f14.b.index].id;
     case 0x1927:
         return self->fa;
     case 0x1971:
@@ -47,12 +47,12 @@ int Ov002_GetCardListArgument(struct Self *self) {
         return Ov002_GetSlotCardId((unsigned char)v, (unsigned char)((u16)v >> 8));
     }
     case 0x1a16:
-        return Card_GetLevel(data_ov002_022cf08c.records[self->f14.b.index].id);
+        return Card_GetLevel(gOv002_Duel.records[self->f14.b.index].id);
     case 0x1a98:
         return self->fc;
     case 0x1b27:
         if (!self->flag) return 0;
-        return Card_GetLevel(data_ov002_022cf08c.records[Ov002_GetTargetCopy((struct Node0223def4 *)self, 0)].id);
+        return Card_GetLevel(gOv002_Duel.records[Ov002_GetTargetCopy((struct Node0223def4 *)self, 0)].id);
     }
     return 0;
 }

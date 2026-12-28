@@ -1,36 +1,23 @@
 #include <nnsys/fnd.h>
 
-struct Obj {
-    int pad0;
-    int pad4;
-    void (*f8)(void *a0);
-    struct Obj *fc;
-    int pad10;
-    void (*f14)(void *p);
-    struct Obj *f18;
-    char pad1c[8];
-    unsigned f24;
-    char pad28[0x1c];
-    int f44;
-    int f48;
-};
+#include "game/library_objects.h"
 
-extern int data_021a5134;
-extern char data_021a5138[];
+extern int gSndStrmInitialized;
+extern char gSndStrmList[];
 extern void EndSleep_stream(void *p);
 extern void BeginSleep_stream(void *a0);
 
-void NNS_SndStrmInit(struct Obj *o) {
-    if (data_021a5134 == 0) {
-        NNS_FndInitList(data_021a5138, 0);
-        data_021a5134 = 1;
+void NNS_SndStrmInit(SndStrm *strm) {
+    if (gSndStrmInitialized == 0) {
+        NNS_FndInitList(gSndStrmList, 0);
+        gSndStrmInitialized = 1;
     }
-    o->f8 = BeginSleep_stream;
-    o->fc = o;
-    o->f14 = EndSleep_stream;
-    o->f18 = o;
-    o->f44 = 0;
-    o->f48 = 0;
-    o->f24 &= ~1;
-    o->f24 &= ~2;
+    strm->sleep.func = BeginSleep_stream;
+    strm->sleep.arg = strm;
+    strm->wake.func = EndSleep_stream;
+    strm->wake.arg = strm;
+    strm->channelMask = 0;
+    strm->channelCount = 0;
+    strm->flags &= ~SND_STRM_SET_UP;
+    strm->flags &= ~SND_STRM_STARTED;
 }

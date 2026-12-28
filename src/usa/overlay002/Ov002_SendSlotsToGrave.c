@@ -1,9 +1,8 @@
-#include "game/ov002_areas.h"
+#include "../game/ov002_chain.h"
 
-/* Ov002_SendSlotsToGrave: 4-insn thunk to Ov002_MoveSlotsByEffect. */
+extern u32 Ov002_MoveSlotsByEffect(Ov002Effect *arg, u32 mask, int kind, int flags);
 
-extern int Ov002_MoveSlotsByEffect(int a, int mask, int kind, int flags);
-
-int Ov002_SendSlotsToGrave(int a, int b) {
-    return Ov002_MoveSlotsByEffect(a, b, GRAVE, 0);
+/* Requests a move of the masked slots to the Graveyard. Returns the mask of changed slots. */
+int Ov002_SendSlotsToGrave(Ov002Effect *effect, int mask) {
+    return Ov002_MoveSlotsByEffect(effect, mask, GRAVE, 0);
 }

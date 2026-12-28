@@ -6,7 +6,7 @@ void Ov011_FindPathToSlot(int slot) {
     MapWork *map = &gOv011_Map;
     int point[2];
 
-    if (data_ov011_021d4000.work.signal == SIGNAL_FOUND) {
+    if (gOv011_MapScene.work.signal == SIGNAL_FOUND) {
         Ov011_GetSlotEntrance(slot, &point[0], &point[1]);
         if (Ov011_GetSlotKind(slot) == SLOT_DUELIST || Ov011_GetSlotKind(slot) == SLOT_EVENT) {
             point[0] += FX(16);
@@ -29,9 +29,9 @@ void Ov011_ChooseSpot(int atTarget) {
     int spot = 0;
 
     Touch_GetPoint(&x, &y);
-    flags = data_ov011_021d4000.work.updateChoice;
-    x += data_ov011_021d4000.work.scroll.x >> 12;
-    y += data_ov011_021d4000.work.scroll.y >> 12;
+    flags = gOv011_MapScene.work.updateChoice;
+    x += gOv011_MapScene.work.scroll.x >> 12;
+    y += gOv011_MapScene.work.scroll.y >> 12;
     if (flags) {
         switch (map->view) {
         case VIEW_ISLAND:
@@ -148,13 +148,13 @@ void Ov011_LoadHighlight(void) {
     BackgroundLoad load;
     MapWork *map = &gOv011_Map;
 
-    if (data_ov011_021d4000.work.highlightFile != 0) {
+    if (gOv011_MapScene.work.highlightFile != 0) {
         GraphicsLoad_Init(&load);
         load.layer = LAYER_BG3;
         load.file = map->highlightFile;
         load.map = 0;
         load.tileOffset = 0;
-        load.paletteOffset = 0x200;
+        load.paletteOffset = EXTENDED_PALETTE_SIZE;
         load.useExtendedPalette = 1;
         load.x = 0;
         load.y = 0;
@@ -220,7 +220,7 @@ void Ov011_ShowHelpText(void) {
     MapWork *map = &gOv011_Map;
 
     Ov000_SetMenuTiles(0x120);
-    if (data_ov011_021d4000.work.view == VIEW_ISLAND) {
+    if (gOv011_MapScene.work.view == VIEW_ISLAND) {
         Ov000_DrawText(GameText_Get(TEXT_TOUCH_AN_AREA), 0);
         Ov000_SetNameColour(9);
         Ov000_DrawName(GameText_Get(TEXT_SELECT_AREA));

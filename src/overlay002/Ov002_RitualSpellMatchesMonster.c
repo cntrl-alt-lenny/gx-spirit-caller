@@ -1,6 +1,7 @@
 #include "game/ov002_choice_ids.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_turn.h"
+#include "game/ov002_effect.h"
 #include "game/card_ids.h"
 
 typedef struct {
@@ -23,8 +24,9 @@ typedef struct {
     } slots[12];
     char padf0[0x778];
 } FaceUpRow;
-#define FACE_UP_ROW(side) ((FaceUpRow *)data_ov002_022cf1a4)[(side) & 1]
+#define FACE_UP_ROW(side) ((FaceUpRow *)gOv002_Duel_SlotActive)[(side) & 1]
 
+/* The start of an Ov002Effect, with the uses that a Ritual Summon has for its targets. */
 typedef struct {
     u16 id;
     u16 player : 1;
@@ -71,7 +73,7 @@ enum {
     SAMSARA = 0x19da,
 };
 
-Ritual data_ov002_022cacc0[29] = {
+Ritual gOv002_Rituals[29] = {
         {0x110a, 0x1247, 7},
         {ZERA_THE_MANT, ZERA_RITUAL, 8},
         {BLACK_LUSTER_SOLDIER, BLACK_LUSTER_RITUAL, 8},
@@ -103,9 +105,9 @@ Ritual data_ov002_022cacc0[29] = {
         {0, 0, 0},
 };
 
-extern RitualState data_ov002_022ce288;
-extern PlayerCount data_ov002_022cf178[];
-extern u16 data_ov002_022ce720[];
+extern RitualState gOv002_Chain;
+extern PlayerCount gOv002_HandCounts[];
+extern u16 gOv002_ExtraTargets[];
 
 extern int Card_IsMonster(int id);
 extern int Card_IsToken(int id);
@@ -115,31 +117,31 @@ extern void Ov002_AddToDuelRecord(int id, int amount);
 extern int Ov002_CardHasAttribute(int id, int attribute);
 extern u32 Ov002_FindCard(u32 copy);
 extern int Ov002_CountActiveCards(int id);
-extern int Ov002_IsZoneUsable(int side, int slot);
-extern int Ov002_FindFreeMonsterZone(int);
-extern int Ov002_CanTribute(int self, int player, int slot);
-extern int Ov002_IsCardProhibited(int, int);
-extern int Ov002_IsUnaffectedBySpell(int, int, int);
-extern int func_ov002_021c38c4(int side, int copy);
-extern int Ov002_CountInHand(int, int);
-extern int Ov002_FindInHandById(int player, int);
+extern int Ov002_IsZoneUsable(int player, int slot);
+extern int Ov002_FindFreeMonsterZone(int arg0);
+extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
+extern int Ov002_IsCardProhibited(int cardId, int copy);
+extern int Ov002_IsUnaffectedBySpell(int a, int b, int c);
+extern int Ov002_GetHandCardLevel(int side, int copy);
+extern int Ov002_CountInHand(int player, int cardId);
+extern int Ov002_FindInHandById(int player, int cardId);
 extern int Ov002_GetSlotLevel(int player, int slot);
-extern int Ov002_CanSpecialSummon(int);
-extern int func_ov002_021ca3f0(int, int);
+extern int Ov002_CanSpecialSummon(int a);
+extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 extern void Ov002_TributeHandCard(int player, int index, int flag);
-extern int func_ov002_021dec10(int, int);
+extern int Ov002_TributeSlots(Ov002Effect *effect, int mask);
 extern void Ov002_QueueDeckShuffle(int player);
 extern void Ov002_StartKind9CardSelection(int filter);
 extern int Ov002_IsTargetPicked(void);
-extern void func_ov002_0227adb8(int player, void *card, int faceUp, int sourceAndFlags);
-extern void Ov002_AiPickTarget(int player, int policy, int (*filter)());
+extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
 extern int Ov002_StartScreenCommand(int command, ...);
 
 #define ROW(player) DUEL.players[(player) & 1]
 #define HAND_CARDS(player) ROW(player).hand
-#define RITUALS data_ov002_022cacc0
-#define RITUAL_STATE data_ov002_022ce288
-#define TRIBUTE_COPIES data_ov002_022ce720
+#define RITUALS gOv002_Rituals
+#define RITUAL_STATE gOv002_Chain
+#define TRIBUTE_COPIES gOv002_ExtraTargets
 
 int Ov002_CanCompleteRitualLevels(int *levels, int last, int remaining, int limit);
 int Ov002_CanPerformRitualSummon(RitualRequest *request, int ritualIndex);
@@ -162,7 +164,7 @@ int Ov002_RitualSpellMatchesMonster(int spellId, int ritualIndex) {
 int Ov002_HasAllowedRitualMonsterInHand(int player, int ritualIndex) {
     u32 handIndex = 0;
 
-    if (handIndex < data_ov002_022cf178[player & 1].handCount) {
+    if (handIndex < gOv002_HandCounts[player & 1].handCount) {
         do {
             if (RITUALS[ritualIndex].id == ROW(player).hand[handIndex].id) {
                 if (!Ov002_IsCardProhibited(ROW(player).hand[handIndex].id, -1)) {
@@ -184,7 +186,7 @@ int Ov002_SumRitualHandLevels(int player, int reservedId) {
 
     /* Use the hand count label to preserve the register order. */
     if (handIndex <
-            *(u32 *)((char *)data_ov002_022cf178 + (player & 1) * (int)sizeof(Ov002Player))) {
+            *(u32 *)((char *)gOv002_HandCounts + (player & 1) * (int)sizeof(Ov002Player))) {
         row = DUEL.players + (player & 1);
         card = row->hand;
         do {
@@ -193,7 +195,7 @@ int Ov002_SumRitualHandLevels(int player, int reservedId) {
                 if (id == reservedId) {
                     reservedId = -1;
                 } else {
-                    sum += func_ov002_021c38c4(player, COPY_AT(card));
+                    sum += Ov002_GetHandCardLevel(player, COPY_AT(card));
                 }
             }
             handIndex++;
@@ -238,7 +240,7 @@ int Ov002_CanChooseRitualTribute(RitualRequest *request, int side, int area, int
         Ov002CardWord *hand = ROW(side).hand;
         int cardId = hand[offset].id;
         copy = COPY(hand[offset]);
-        level = func_ov002_021c38c4(side, copy);
+        level = Ov002_GetHandCardLevel(side, copy);
         if (side != request->player) {
             return 0;
         }
@@ -306,7 +308,7 @@ int Ov002_CanChooseRitualTribute(RitualRequest *request, int side, int area, int
     remaining -= level;
     levelCount = 0;
     i = 0;
-    if (i < data_ov002_022cf178[request->player & 1].handCount) {
+    if (i < gOv002_HandCounts[request->player & 1].handCount) {
         do {
             int cardId = ROW(request->player).hand[i].id;
             int handCopy;
@@ -329,7 +331,7 @@ int Ov002_CanChooseRitualTribute(RitualRequest *request, int side, int area, int
                 }
             }
             if (handCopy != 0 && levelCount < 42) {
-                levels[levelCount++] = func_ov002_021c38c4(request->player, handCopy);
+                levels[levelCount++] = Ov002_GetHandCardLevel(request->player, handCopy);
             }
         } while (++i < ROW(request->player).handCount);
     }
@@ -422,7 +424,7 @@ int Ov002_CanPerformRitualSummon(RitualRequest *request, int ritualIndex) {
     if (Ov002_HasAllowedRitualMonsterInHand(request->player, ritualIndex) == 0) {
         return 0;
     }
-    if (func_ov002_021ca3f0(request->player, RITUALS[ritualIndex].id) == 0) {
+    if (Ov002_IsSummonTypeAndAttributeAllowed(request->player, RITUALS[ritualIndex].id) == 0) {
         return 0;
     }
     request->ritualIndex = ritualIndex;
@@ -453,7 +455,7 @@ int Ov002_CanPerformRitualSummon(RitualRequest *request, int ritualIndex) {
             }
         }
         i = 0;
-        if (i < data_ov002_022cf178[request->player & 1].handCount) {
+        if (i < gOv002_HandCounts[request->player & 1].handCount) {
             do {
                 cardId = ROW(request->player).hand[i].id;
                 if (Card_IsMonster(cardId) != 0) {
@@ -530,7 +532,7 @@ int Ov002_ResolveRitualSummon(RitualRequest *request) {
             side = request->player;
             if (PLAYER_TYPE[side] == COMPUTER_PLAYER) {
                 handIndex = 0;
-                if (handIndex < data_ov002_022cf178[side & 1].handCount) {
+                if (handIndex < gOv002_HandCounts[side & 1].handCount) {
                     do {
                         if (Ov002_GetRitualMonsterAction(side, HAND, handIndex) != 0) {
                             id = HAND_CARDS(request->player)[handIndex].id;
@@ -592,7 +594,7 @@ int Ov002_ResolveRitualSummon(RitualRequest *request) {
             if (area == HAND) {
                 side = TURN.selectedPlayer;
                 index = TURN.selectedIndex;
-                level = func_ov002_021c38c4(
+                level = Ov002_GetHandCardLevel(
                         request->player, COPY(HAND_CARDS(request->player)[index]));
 
                 hand = HAND_CARDS(side);
@@ -638,7 +640,7 @@ int Ov002_ResolveRitualSummon(RitualRequest *request) {
                 Ov002_TributeHandCard((u8)result, (u16)((u32)result >> 16), 1);
             }
         }
-        func_ov002_021dec10((int)request, slotMask);
+        Ov002_TributeSlots((Ov002Effect *)request, slotMask);
         return SUMMON_MONSTER;
     case SUMMON_MONSTER:
         i = Ov002_FindInHandById(request->player, RITUALS[request->ritualIndex].id);

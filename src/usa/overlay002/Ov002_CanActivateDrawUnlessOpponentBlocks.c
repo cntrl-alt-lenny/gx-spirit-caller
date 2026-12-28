@@ -1,17 +1,17 @@
 #include "../game/ov002_effect_steps.h"
 
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
-extern int data_ov002_022cf09c[];
 
+/* The acting side needs a card in its Deck. Outside the Draw Phase, an active Protector of the
+ * Sanctuary of the opponent of effect->player forbids the draw, also when swapPlayer is set. */
 int Ov002_CanActivateDrawUnlessOpponentBlocks(Ov002Effect *effect) {
     int player = effect->player;
     int actingPlayer = (player ^ effect->swapPlayer) & 1;
-    int count = *(int *)((char *)data_ov002_022cf09c + actingPlayer * (int)sizeof(Ov002Player));
 
-    if (count == 0) {
+    if (DUEL.players[actingPlayer].deckCount == 0) {
         return 0;
     }
-    if (TURN.phase != 0) {
+    if (TURN.phase != DRAW_PHASE) {
         if (Ov002_CountActiveCardsOf(1 - player, PROTECTOR_OF_THE_SANCTUARY, -1) != 0) {
             return 0;
         }

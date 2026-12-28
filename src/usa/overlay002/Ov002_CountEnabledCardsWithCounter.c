@@ -1,46 +1,44 @@
-#include "ov002_core.h"
+#include "../game/ov002_effects.h"
 
 extern int Card_IsMonster(int id);
 extern int Ov002_GetSlotCardId(int player, int slot);
 
-int Ov002_CountEnabledCardsWithCounter(int self, int arg1, int arg2) {
-    int lo;
-    int hi;
-    int playerRow;
+/* Counts the player's active cards with this ID whose counter has the given value. Monsters are
+ * looked for in the monster zones, other cards in the back row and the field slot. */
+int Ov002_CountEnabledCardsWithCounter(int player, int cardId, int counter) {
+    int firstSlot;
+    int lastSlot;
+    int slot;
     int count;
-    unsigned char *row;
-    unsigned int f40;
-    unsigned short f38;
-    int check;
+    char *cursor;
 
     count = 0;
-
-    if (Card_IsMonster(arg1) != 0) {
-        lo = count;
-        hi = 4;
+    if (Card_IsMonster(cardId) != 0) {
+        firstSlot = 0;
+        lastSlot = LAST_MONSTER_SLOT;
     } else {
-        lo = 5;
-        hi = 10;
+        firstSlot = FIRST_BACK_ROW;
+        lastSlot = FIELD_SLOT;
     }
-
-    if (lo <= hi) {
-        row = data_ov002_022cf08c + (self & 1) * 0x868 + lo * 20;
-        playerRow = lo;
+    if (firstSlot <= lastSlot) {
+        cursor = (char *)&DUEL + PLAYER_OFFSET(player) + SLOT_OFFSET(firstSlot);
+        slot = firstSlot;
         do {
-            check = Ov002_GetSlotCardId(self, playerRow);
-            if (check == arg1) {
-                f40 = *(unsigned int *)(row + 0x40);
-                f38 = *(unsigned short *)(row + 0x38);
-                if ((f38 & ~((f40 >> 6) & 1) & ~(((f40 >> 1) | (f40 >> 2)) & 1)) != 0) {
-                    if (arg2 == *(int *)(row + 0x3c)) {
+            int id = Ov002_GetSlotCardId(player, slot);
+
+            if (id == cardId) {
+                u32 flags = CURSOR_SLOT(cursor).flags;
+                u16 faceUp = CURSOR_SLOT(cursor).faceUp;
+
+                if (EFFECT_ACTIVE(faceUp, flags) != 0) {
+                    if (counter == CURSOR_SLOT(cursor).counter) {
                         count++;
                     }
                 }
             }
-            playerRow++;
-            row += 0x14;
-        } while (playerRow <= hi);
+            slot++;
+            cursor += sizeof(Ov002Slot);
+        } while (slot <= lastSlot);
     }
-
     return count;
 }

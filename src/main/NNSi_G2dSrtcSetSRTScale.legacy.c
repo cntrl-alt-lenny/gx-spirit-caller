@@ -1,15 +1,9 @@
-typedef struct {
-    int field0;
-    int field4;
-    int field8;
-    char pad[0x12 - 0xc];
-    unsigned short field12;
-} T_0207f8d8;
+#include "game/library_objects.h"
 
-void NNSi_G2dSrtcSetSRTScale(T_0207f8d8 *state, int scaleX, int scaleY) {
-    if (state->field0 == 1) {
-        state->field12 |= 2;
-        state->field4 = scaleX;
-        state->field8 = scaleY;
+void NNSi_G2dSrtcSetSRTScale(G2dSrtControl *srt, int scaleX, int scaleY) {
+    if (srt->type == G2D_SRT_ENABLED) {
+        srt->flags |= G2D_SRT_SCALE;
+        srt->scaleX = scaleX;
+        srt->scaleY = scaleY;
     }
 }

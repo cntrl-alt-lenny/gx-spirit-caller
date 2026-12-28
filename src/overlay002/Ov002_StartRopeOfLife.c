@@ -1,46 +1,41 @@
-typedef unsigned short u16;
-struct Obj {
-    u16 card;
-    struct { u16 side:1; u16 rest:15; } flags;
-    u16 f4;
-    struct { u16 low:8; u16 count:8; } f6;
-    u16 entries[1];
-};
-struct State { char pad[0x5b4]; int step; };
-struct Packed { unsigned int lo:13; unsigned int flag:1; unsigned int mid:8; unsigned int value:8; unsigned int top:2; };
-extern struct State data_ov002_022ce288;
-extern char data_ov002_022cf178[];
-extern void func_ov002_021e2b3c(void);
-extern void func_ov002_021e2c5c(void);
-extern void func_ov002_021d7a1c(int arg0, int arg1);
-extern int Ov002_ListCards(int player, int card, int filter);
+#include "game/ov002_effect_steps.h"
+
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
+extern void Ov002_DiscardHandCardAsCost(int player, int index);
 extern void *Ov002_GetListCard(int index);
 extern int Ov002_GetCardListCount(void);
-int Ov002_StartRopeOfLife(struct Obj *self) {
+
+/* Discards the whole hand, one card per step. Then the copies of all listed cards become the
+ * targets, with their number in unk7. */
+int Ov002_StartRopeOfLife(Ov002Effect *effect) {
     int i;
-    switch (data_ov002_022ce288.step) {
+
+    switch (EFFECTS.startState) {
     case 0:
-        func_ov002_021e2b3c();
-        data_ov002_022ce288.step++;
+        Ov002_BeginEventGroup();
+        EFFECTS.startState++;
         return 0;
     case 1: {
-        int side = self->flags.side;
-        if (*(int *)(data_ov002_022cf178 + (side & 1) * 0x868) != 0) {
-            func_ov002_021d7a1c(side, 0);
+        int player = effect->player;
+
+        if (DUEL.players[player & 1].handCount != 0) {
+            Ov002_DiscardHandCardAsCost(player, 0);
             return 0;
         }
-        func_ov002_021e2c5c();
-        data_ov002_022ce288.step++;
+        Ov002_EndEventGroup();
+        EFFECTS.startState++;
         return 0;
     }
     case 2:
-        Ov002_ListCards(self->flags.side, self->card, 0);
+        Ov002_ListCards(effect->player, effect->id, 0);
         for (i = 0; i < Ov002_GetCardListCount(); i++) {
-            struct Packed *p1 = Ov002_GetListCard(i);
-            struct Packed *p2 = Ov002_GetListCard(i);
-            self->entries[i] = p2->value * 2 + p1->flag;
+            Ov002CardWord *ownerCard = Ov002_GetListCard(i);
+            Ov002CardWord *indexCard = Ov002_GetListCard(i);
+
+            effect->targets[i] = indexCard->index * 2 + ownerCard->player;
         }
-        self->f6.count = (u16)Ov002_GetCardListCount();
+        effect->unk7 = (u16)Ov002_GetCardListCount();
         break;
     }
     return 1;

@@ -10,11 +10,11 @@ struct Q {
     struct Q *f8;
     struct Q *fc;
 };
-extern struct Ent data_021a4bd4[];
+extern struct Ent gNNSi_SndPlayers[];
 extern void NNS_SndHeapClear(struct Q * p);
 
 struct Q *NNSi_SndPlayerAllocHeap(int idx, struct Q * o) {
-    struct Ent *e = &data_021a4bd4[idx];
+    struct Ent *e = &gNNSi_SndPlayers[idx];
     struct Q *n = NNS_FndGetNextListObject(e->list, 0);
 
     if (n == 0) {

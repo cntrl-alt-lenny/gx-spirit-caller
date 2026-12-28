@@ -11,7 +11,7 @@ extern int Ov002_GetSlotCardId(int player, int slot);
 extern void Ov002_RecordSlotAttack(int self, int slot);
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern void Ov002_AppendSlotEffect(int player, int slot, int kindAndParameter, int pair, int value);
-extern void func_ov002_021b29d4(void);
+extern void Ov002_ClearBattleEffects(void);
 
 void Ov002_CommandSetAttackUsed(void) {
     int player, slot, used, cleanup, cardId;
@@ -37,7 +37,7 @@ void Ov002_CommandSetAttackUsed(void) {
             break;
         }
         if (cleanup != 0) {
-            func_ov002_021b29d4();
+            Ov002_ClearBattleEffects();
         }
     } else {
         SLOT(player, slot).flags &= ~SLOT_ATTACK_USED;

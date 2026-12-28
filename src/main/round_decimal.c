@@ -1,9 +1,6 @@
-typedef struct {
-    unsigned char negative;
-    short power10;
-    unsigned char used;
-    signed char digitBytes[32];
-} BaseTen;
+/* Rounds a number of digit characters to its first `n` digits and drops the zeros at the end; an
+ * exact half goes to the even digit. */
+#include "game/base_ten.h"
 
 void round_decimal(BaseTen *d, int n) {
     signed char *p;
@@ -21,7 +18,7 @@ void round_decimal(BaseTen *d, int n) {
     if (n >= d->used) {
         return;
     }
-    end = d->digitBytes;
+    end = (signed char *)d->digitBytes;
     p = end + n + 1;
     digit = *--p - '0';
     if (digit == 5) {

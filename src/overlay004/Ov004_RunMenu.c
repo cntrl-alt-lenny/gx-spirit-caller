@@ -193,6 +193,6 @@ int Ov004_RunMenu(void) {
     }
     Ov004_DrawUpperScreen();
     Ov004_DrawDialog(&gOv004_Dialog);
-    func_ov004_021ce1ec();
+    Ov004_DrawPlayerPanels();
     return 0;
 }

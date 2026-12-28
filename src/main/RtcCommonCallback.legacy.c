@@ -13,7 +13,7 @@ typedef struct {
     void (*alarm)(void);
 } State;
 
-extern State data_021a8438;
+extern State gRtcState;
 extern int RtcBCD2HEX(unsigned int bcd);
 extern int RTC_GetDayOfWeek(Date *date);
 extern int RTCi_WriteRawStatus2Async();
@@ -62,56 +62,56 @@ void RtcCommonCallback(int unused, unsigned int message, int error) {
     unsigned int status;
 
     if (error != 0) {
-        if (data_021a8438.pending != 0) {
-            data_021a8438.pending = 0;
+        if (gRtcState.pending != 0) {
+            gRtcState.pending = 0;
         }
-        if (data_021a8438.busy != 0) {
-            data_021a8438.busy = 0;
+        if (gRtcState.busy != 0) {
+            gRtcState.busy = 0;
         }
-        callback = data_021a8438.callback;
+        callback = gRtcState.callback;
         if (callback != 0) {
-            data_021a8438.callback = 0;
-            callback(6, data_021a8438.arg);
+            gRtcState.callback = 0;
+            callback(6, gRtcState.arg);
         }
         return;
     }
     type = (unsigned char)((message & 0x7f00) >> 8);
     status = message & 0xff;
     if (type == 0x30) {
-        if (data_021a8438.alarm != 0) {
-            data_021a8438.alarm();
+        if (gRtcState.alarm != 0) {
+            gRtcState.alarm();
         }
         return;
     }
     if (status == 0) {
         result = 0;
-        switch (data_021a8438.command) {
+        switch (gRtcState.command) {
         case 0:
-            out = data_021a8438.out;
+            out = gRtcState.out;
             out->year = RtcBCD2HEX(*(unsigned char *)0x027ffde8);
             out->month = RtcBCD2HEX(((DateBits *)0x027ffde8)->month);
             out->day = RtcBCD2HEX(((DateBits *)0x027ffde8)->day);
             out->weekday = RTC_GetDayOfWeek(out);
             break;
         case 1:
-            out = data_021a8438.out;
+            out = gRtcState.out;
             out->year = RtcBCD2HEX(((TimeBits *)0x027ffdec)->second);
             out->month = RtcBCD2HEX(((TimeBits *)0x027ffdec)->minute);
             out->day = RtcBCD2HEX(((TimeBits *)0x027ffdec)->hour);
             break;
         case 2:
-            out = data_021a8438.out;
+            out = gRtcState.out;
             out->year = RtcBCD2HEX(*(unsigned int *)0x027ffde8 & 0xff);
             out->month = RtcBCD2HEX(((DateBits *)0x027ffde8)->month);
             out->day = RtcBCD2HEX(((DateBits *)0x027ffde8)->day);
             out->weekday = RTC_GetDayOfWeek(out);
-            out = data_021a8438.out2;
+            out = gRtcState.out2;
             out->year = RtcBCD2HEX(((TimeBits *)0x027ffdec)->second);
             out->month = RtcBCD2HEX(((TimeBits *)0x027ffdec)->minute);
             out->day = RtcBCD2HEX(((TimeBits *)0x027ffdec)->hour);
             break;
         case 6:
-            out = data_021a8438.out;
+            out = gRtcState.out;
             switch (((StatusBits *)0x027ffdea)->mode) {
             case 4:
                 out->year = 1;
@@ -122,7 +122,7 @@ void RtcCommonCallback(int unused, unsigned int message, int error) {
             }
             break;
         case 7:
-            out = data_021a8438.out;
+            out = gRtcState.out;
             if (((StatusBits *)0x027ffdea)->flag) {
                 out->year = 1;
             } else {
@@ -130,7 +130,7 @@ void RtcCommonCallback(int unused, unsigned int message, int error) {
             }
             break;
         case 8:
-            out = data_021a8438.out;
+            out = gRtcState.out;
             out->year = ((AlarmBits *)0x027ffdec)->mode;
             out->month = RtcBCD2HEX(((AlarmBits *)0x027ffdec)->minute);
             out->day = RtcBCD2HEX(((AlarmBits *)0x027ffdec)->hour);
@@ -146,53 +146,53 @@ void RtcCommonCallback(int unused, unsigned int message, int error) {
             }
             break;
         case 9:
-            if (data_021a8438.pending == 0) {
-                if (data_021a8438.out->year == 1) {
+            if (gRtcState.pending == 0) {
+                if (gRtcState.out->year == 1) {
                     if (((StatusBits *)0x027ffdea)->mode != 4) {
-                        data_021a8438.pending++;
+                        gRtcState.pending++;
                         ((StatusBits *)0x027ffdea)->mode = 4;
                         if (RTCi_WriteRawStatus2Async() == 0) {
-                            data_021a8438.pending = 0;
+                            gRtcState.pending = 0;
                             result = 3;
                         }
                     }
                 } else {
                     if (((StatusBits *)0x027ffdea)->mode != 0) {
-                        data_021a8438.pending++;
+                        gRtcState.pending++;
                         ((StatusBits *)0x027ffdea)->mode = 0;
                         if (RTCi_WriteRawStatus2Async() == 0) {
-                            data_021a8438.pending = 0;
+                            gRtcState.pending = 0;
                             result = 3;
                         }
                     }
                 }
             } else {
-                data_021a8438.pending = 0;
+                gRtcState.pending = 0;
             }
             break;
         case 10:
-            if (data_021a8438.pending == 0) {
-                if (data_021a8438.out->year == 1) {
+            if (gRtcState.pending == 0) {
+                if (gRtcState.out->year == 1) {
                     if (((StatusBits *)0x027ffdea)->flag == 0) {
-                        data_021a8438.pending++;
+                        gRtcState.pending++;
                         ((StatusBits *)0x027ffdea)->flag = 1;
                         if (RTCi_WriteRawStatus2Async() == 0) {
-                            data_021a8438.pending = 0;
+                            gRtcState.pending = 0;
                             result = 3;
                         }
                     }
                 } else {
                     if (((StatusBits *)0x027ffdea)->flag != 0) {
-                        data_021a8438.pending++;
+                        gRtcState.pending++;
                         ((StatusBits *)0x027ffdea)->flag = 0;
                         if (RTCi_WriteRawStatus2Async() == 0) {
-                            data_021a8438.pending = 0;
+                            gRtcState.pending = 0;
                             result = 3;
                         }
                     }
                 }
             } else {
-                data_021a8438.pending = 0;
+                gRtcState.pending = 0;
             }
             break;
         case 3:
@@ -205,12 +205,12 @@ void RtcCommonCallback(int unused, unsigned int message, int error) {
         case 15:
             break;
         default:
-            data_021a8438.pending = 0;
+            gRtcState.pending = 0;
             result = 4;
             break;
         }
     } else {
-        data_021a8438.pending = 0;
+        gRtcState.pending = 0;
         switch (status) {
         case 1:
             result = 4;
@@ -228,14 +228,14 @@ void RtcCommonCallback(int unused, unsigned int message, int error) {
             break;
         }
     }
-    if (data_021a8438.pending == 0) {
-        if (data_021a8438.busy != 0) {
-            data_021a8438.busy = 0;
+    if (gRtcState.pending == 0) {
+        if (gRtcState.busy != 0) {
+            gRtcState.busy = 0;
         }
-        callback = data_021a8438.callback;
+        callback = gRtcState.callback;
         if (callback != 0) {
-            data_021a8438.callback = 0;
-            callback(result, data_021a8438.arg);
+            gRtcState.callback = 0;
+            callback(result, gRtcState.arg);
         }
     }
 }

@@ -8,14 +8,14 @@ void Ov002_ListCardsForFlaggedGraveSpells(int player, int unused1, int unused2) 
     u32 i = 0;
     Ov002CardWord *card;
 
-    if (data_ov002_022cf16c.players[player & 1].graveCount > i) {
-        card = data_ov002_022cf16c.players[player & 1].grave;
+    if (gOv002_Duel.players[player & 1].graveCount > i) {
+        card = gOv002_Duel.players[player & 1].grave;
         do {
             if (Card_GetType(card->id) == 0x16 && card->opposingEffect && !card->fromEarlierTurn) {
                 Ov002_AddToCardList(player, GRAVE, i);
             }
             i++;
             card++;
-        } while (i < data_ov002_022cf16c.players[player & 1].graveCount);
+        } while (i < gOv002_Duel.players[player & 1].graveCount);
     }
 }

@@ -1,21 +1,17 @@
 #include <nitro/os_sync.h>
-
-typedef struct {
-    char pad_00[0x8];
-    void *field_8;
-    int field_c;
-} Obj_0207c934;
+#include <nitro/os_thread.h>
 
 extern void OS_IrqHandler(void);
 
-void WcmCpsifUnlockMutexInIRQ(Obj_0207c934 *mutex) {
-    if (mutex->field_8 != (void *)OS_IrqHandler) {
+/* Gives back one hold of a mutex that the interrupt handler owns, by the address of OS_IrqHandler. */
+void WcmCpsifUnlockMutexInIRQ(OSMutex *mutex) {
+    if (mutex->thread != (OSThread *)OS_IrqHandler) {
         return;
     }
-    mutex->field_c = mutex->field_c - 1;
-    if (mutex->field_c != 0) {
+    mutex->count = mutex->count - 1;
+    if (mutex->count != 0) {
         return;
     }
-    mutex->field_8 = 0;
+    mutex->thread = 0;
     OS_WakeupThread(mutex);
 }

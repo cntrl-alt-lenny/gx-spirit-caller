@@ -9,11 +9,11 @@ typedef struct {
     unsigned int rest : 27;
 } State;
 extern State gSave;
-extern int data_ov002_022cd73c[];
-extern int data_ov002_022ca3b8[];
-extern int data_ov002_022ca3b0[];
-extern int data_ov002_022ca3a8[];
-extern Point data_ov002_022ca3c0[];
+extern int gOv002_DuelInfo[];
+extern int gOv002_PileColumnX[];
+extern int gOv002_PileBaseY[];
+extern int gOv002_PileFieldAndGraveOffsetY[];
+extern Point gOv002_RemovedPilePositions[];
 
 void Ov002_GetPileBasePosition(Point *out, int player, int area) {
     Point p;
@@ -21,26 +21,26 @@ void Ov002_GetPileBasePosition(Point *out, int player, int area) {
 
     switch (area) {
     case FIELD_SLOT:
-        p.x = data_ov002_022ca3b8[(player == (data_ov002_022cd73c[1] ^ 1)) ^ 1];
-        p.y = data_ov002_022ca3b0[player == (data_ov002_022cd73c[1] ^ 1)] +
-                data_ov002_022ca3a8[player == (data_ov002_022cd73c[1] ^ 1)];
+        p.x = gOv002_PileColumnX[(player == (gOv002_DuelInfo[1] ^ 1)) ^ 1];
+        p.y = gOv002_PileBaseY[player == (gOv002_DuelInfo[1] ^ 1)] +
+                gOv002_PileFieldAndGraveOffsetY[player == (gOv002_DuelInfo[1] ^ 1)];
         break;
     case EXTRA_DECK:
-        p.x = data_ov002_022ca3b8[(player == (data_ov002_022cd73c[1] ^ 1)) ^ 1];
-        p.y = data_ov002_022ca3b0[player == (data_ov002_022cd73c[1] ^ 1)];
+        p.x = gOv002_PileColumnX[(player == (gOv002_DuelInfo[1] ^ 1)) ^ 1];
+        p.y = gOv002_PileBaseY[player == (gOv002_DuelInfo[1] ^ 1)];
         break;
     case DECK:
-        p.x = data_ov002_022ca3b8[player == (data_ov002_022cd73c[1] ^ 1)];
-        p.y = data_ov002_022ca3b0[player == (data_ov002_022cd73c[1] ^ 1)];
+        p.x = gOv002_PileColumnX[player == (gOv002_DuelInfo[1] ^ 1)];
+        p.y = gOv002_PileBaseY[player == (gOv002_DuelInfo[1] ^ 1)];
         break;
     case GRAVE:
-        p.x = data_ov002_022ca3b8[player == (data_ov002_022cd73c[1] ^ 1)];
-        p.y = data_ov002_022ca3b0[player == (data_ov002_022cd73c[1] ^ 1)] +
-                data_ov002_022ca3a8[player == (data_ov002_022cd73c[1] ^ 1)];
+        p.x = gOv002_PileColumnX[player == (gOv002_DuelInfo[1] ^ 1)];
+        p.y = gOv002_PileBaseY[player == (gOv002_DuelInfo[1] ^ 1)] +
+                gOv002_PileFieldAndGraveOffsetY[player == (gOv002_DuelInfo[1] ^ 1)];
         break;
     case REMOVED: {
-        area = player == (data_ov002_022cd73c[1] ^ 1);
-        Point *entry = &data_ov002_022ca3c0[area];
+        area = player == (gOv002_DuelInfo[1] ^ 1);
+        Point *entry = &gOv002_RemovedPilePositions[area];
         p.x = entry->x;
         p.y = entry->y;
         break;

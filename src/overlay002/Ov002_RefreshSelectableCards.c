@@ -1,9 +1,9 @@
 #include "game/ov002_markers.h"
 
-extern unsigned short data_ov002_022d1a9c;
+extern unsigned short gOv002_ActionMenu;
 extern int Ov002_GetActiveSelectionKind(void);
 extern int Ov002_GetFirstSelectionSide(void);
-extern unsigned int Ov002_GetSelectionActionMask(int player, int area, int index);
+extern int Ov002_GetSelectionActionMask(int player, int area, u32 index);
 extern void Ov002_SetBoardCursor(void *board, int player, int area, int index);
 
 void Ov002_RefreshSelectableCards(Ov002BoardMarkers *board, int reset) {
@@ -15,7 +15,7 @@ void Ov002_RefreshSelectableCards(Ov002BoardMarkers *board, int reset) {
     int start;
     int selectionKind;
 
-    if (data_ov002_022d1a9c == 0) {
+    if (gOv002_ActionMenu == 0) {
         return;
     }
     setCursor = reset;

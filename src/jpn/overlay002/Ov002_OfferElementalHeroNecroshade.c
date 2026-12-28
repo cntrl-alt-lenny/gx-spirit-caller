@@ -6,7 +6,7 @@ extern int Ov002_GetNormalSummonOrSetMaskByMode(int player, int copy, int mode, 
 extern int Ov002_AskYesNoAboutCard(int question, int copy);
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern void Ov002_AddPlayerEffect(int player, int, int, int);
+extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
 extern int Ov002_ChooseSummonTributes(void);
 
 int Ov002_OfferElementalHeroNecroshade(void) {
@@ -29,7 +29,7 @@ int Ov002_OfferElementalHeroNecroshade(void) {
         } else {
             DUEL.dialogResult = 0;
         }
-        data_ov002_022cd238.phase++;
+        gOv002_Summon_Phase.phase++;
         return 0;
     case 1:
         if (DUEL.dialogResult) {

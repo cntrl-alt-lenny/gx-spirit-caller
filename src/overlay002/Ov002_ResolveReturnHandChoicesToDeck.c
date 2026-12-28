@@ -1,49 +1,39 @@
-#include "game/ov002_duel.h"
+#include "game/ov002_effect_steps.h"
 
-struct Hdr {
-    u16 w0;
-    u16 b0 : 1;
-    u16 mid : 15;
-    u16 p0 : 2;
-    u16 b2 : 1;
-    u16 rest : 13;
-};
+extern int Ov002_AskYesNo(int text);
+extern void Ov002_QueueMoveCopyHandToDeck(int player, int index, unsigned int onTop);
+extern int Ov002_GetOwnHandAction(int player, int area, int unusedIndex);
+/* starts a selection with this filter */
+extern void func_ov002_022592ec(Ov002AiFilter filter);
+extern int Ov002_IsTargetPicked(void);
 
-extern s32 data_ov002_022cd744[];
-extern s32 data_ov002_022ce288[];
-
-extern int Ov002_AskYesNo(s32 text);
-extern void Ov002_QueueMoveCopyHandToDeck(s32 player, s32 index, s32 flag);
-extern int Ov002_GetOwnHandAction(int arg0, int arg1);
-extern void func_ov002_022592ec(void *filter);
-extern s32 Ov002_IsTargetPicked(void);
-
-s32 Ov002_ResolveReturnHandChoicesToDeck(struct Hdr *arg)
-{
-    if (arg->b2) {
+/* Offers to return a hand card to the Deck, again and again until the player says no or the hand is
+ * empty. The computer returns none. */
+int Ov002_ResolveReturnHandChoicesToDeck(Ov002Effect *effect) {
+    if (effect->effectNegated) {
         return 0;
     }
-    if (data_ov002_022cd744[arg->b0] == 1) {
+    if (PLAYER_TYPE[effect->player] == COMPUTER_PLAYER) {
         return 0;
     }
-    switch (data_ov002_022ce288[0x5a8 / 4]) {
-    case 0x80:
-        if (data_ov002_022cf16c.players[arg->b0 & 1].handCount == 0) {
+    switch (EFFECTS.resolveResult) {
+    case RESOLVE_BEGIN:
+        if (DUEL.players[effect->player & 1].handCount == 0) {
             return 0;
         }
         Ov002_AskYesNo(0x1e);
         return 0x7f;
     case 0x7f:
-        if (data_ov002_022cf16c.dialogResult == 0) {
+        if (DUEL.dialogResult == 0) {
             return 0;
         }
         func_ov002_022592ec(Ov002_GetOwnHandAction);
         return 0x7e;
     case 0x7e:
         if (Ov002_IsTargetPicked() != 0) {
-            Ov002_QueueMoveCopyHandToDeck(arg->b0, data_ov002_022cf16c.selectedIndex, 0);
+            Ov002_QueueMoveCopyHandToDeck(effect->player, DUEL.selectedIndex, 0);
         }
-        return 0x80;
+        return RESOLVE_BEGIN;
     }
     return 0;
 }

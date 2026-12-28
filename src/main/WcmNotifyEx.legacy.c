@@ -14,15 +14,15 @@ typedef struct {
 } Block;
 extern Block *gWcmWork;
 
-void WcmNotifyEx(unsigned short a, unsigned short b, int c, int d, int e) {
+void WcmNotifyEx(unsigned short id, unsigned short result, int bssDesc, int detail, int line) {
     Event ev;
     if (gWcmWork->cb == 0) {
         return;
     }
-    ev.a = a;
-    ev.c = c;
-    ev.d = d;
-    ev.e = e;
-    ev.b = b;
+    ev.a = id;
+    ev.c = bssDesc;
+    ev.d = detail;
+    ev.e = line;
+    ev.b = result;
     gWcmWork->cb(&ev);
 }

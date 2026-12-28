@@ -1,47 +1,26 @@
-typedef struct {
-    int            f0;
-    unsigned short f4;
-    char           _6[0x2];
-    int            f8;
-    unsigned short fc;
-    char           _e[0x2];
-    int            f10;
-    unsigned char  f14;
-    unsigned char  f15;
-    char           _16[0x2];
-    void          *table;
-    int            f1c;
-    int            f20;
-} rec_020684c8_t;
+#include "../game/server_browser.h"
 
-extern rec_020684c8_t *GsMem_Alloc(int size);
-extern void GsMem_Free(void *block);
-extern void *GsHash_CreateTable(int elemSize, int count, int capacity, int (*cb1)(int *,
-        unsigned int),
-                           int (*cb2)(int *, int *), void (*extra)(void *));
-extern int func_02068520(int *p, unsigned int divisor);
-extern int func_0206850c(int *a, int *b);
-extern void func_02068530(void *self);
+/* A new server without keys, or null when there is no memory. The list is not used. */
+GsServer *GsServer_CreateRecord(GsServerList *list, int address, unsigned short port) {
+    GsServer *server = GsMem_Alloc(sizeof(GsServer));
 
-rec_020684c8_t *GsServer_CreateRecord(int unused, int a, unsigned short b) {
-    rec_020684c8_t *r = GsMem_Alloc(sizeof(rec_020684c8_t));
-
-    if (r == 0) {
+    if (server == 0) {
         return 0;
     }
-    r->table = GsHash_CreateTable(8, 8, 4, func_02068520, func_0206850c, func_02068530);
-    if (r->table == 0) {
-        GsMem_Free(r);
+    server->keys = GsHash_CreateTable(sizeof(GsServerKey), 8, 4, GsServer_HashKey,
+                                      GsServer_CompareKeys, GsServer_ReleaseStringPair);
+    if (server->keys == 0) {
+        GsMem_Free(server);
         return 0;
     }
-    r->f14 = 0;
-    r->f15 = 0;
-    r->f20 = 0;
-    r->f1c = 0;
-    r->f10 = 0;
-    r->f0 = a;
-    r->f4 = b;
-    r->f8 = 0;
-    r->fc = 0;
-    return r;
+    server->state = 0;
+    server->listFlags = 0;
+    server->next = 0;
+    server->ping = 0;
+    server->unk10 = 0;
+    server->address = address;
+    server->port = port;
+    server->privateAddress = 0;
+    server->privatePort = 0;
+    return server;
 }

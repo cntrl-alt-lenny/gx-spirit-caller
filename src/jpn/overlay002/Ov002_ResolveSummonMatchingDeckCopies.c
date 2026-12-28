@@ -6,16 +6,16 @@
 extern int Card_IsMonster(int id);
 extern int Card_IsToken(int id);
 extern Ov002CardWord *Ov002_GetListCardByOrder(int order);
-extern int Ov002_CountFreeMonsterZones(int);
+extern int Ov002_CountFreeMonsterZones(int arg0);
 extern void Ov002_QueueDeckShuffle(int player);
-extern void func_ov002_021e2a4c(void);
-extern void func_ov002_021e2b6c(void);
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(void *effect, int);
-extern int Ov002_EffectStillFitsSlot(int effect, int player, int slot);
-extern void func_ov002_0226af64(int player);
+extern void Ov002_BeginEventGroup(void);
+extern void Ov002_EndEventGroup(void);
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
+extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
+extern void Ov002_RequestShowOtherDeck(int player);
 extern void func_ov002_0227acc8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
-int Ov002_ResolveSummonMatchingDeckCopies(Ov002Effect *effect, int previous) {
+int Ov002_ResolveSummonMatchingDeckCopies(Ov002Effect *effect, Ov002Effect *previous) {
     switch (EFFECTS.resolveResult) {
     case RESOLVE_BEGIN:
         if (Ov002_CanActivateSpecialSummonWithFreeZone(effect, previous) == 0) {
@@ -28,7 +28,7 @@ int Ov002_ResolveSummonMatchingDeckCopies(Ov002Effect *effect, int previous) {
             int packed = Ov002_GetTargetSlot(effect, 0);
             targetPlayer = (u8)packed;
             targetSlot = (u8)((u16)packed >> 8);
-            if (Ov002_EffectStillFitsSlot((int)effect, targetPlayer, targetSlot) != 0) {
+            if (Ov002_EffectStillFitsSlot(effect, targetPlayer, targetSlot) != 0) {
                 card = Ov002_GetSlotCardId(targetPlayer, targetSlot);
                 EFFECTS.targetIndex = card;
                 if (Card_IsToken(card) != 0) {
@@ -70,7 +70,7 @@ int Ov002_ResolveSummonMatchingDeckCopies(Ov002Effect *effect, int previous) {
         effect->targets[0] = 0;
         count = TURN.dialogResult;
         effect->targets[1] = count;
-        func_ov002_021e2a4c();
+        Ov002_BeginEventGroup();
         return 0x7c;
     }
     case 0x7c:
@@ -80,10 +80,10 @@ int Ov002_ResolveSummonMatchingDeckCopies(Ov002Effect *effect, int previous) {
             effect->targets[0]++;
             return 0x7c;
         }
-        func_ov002_021e2b6c();
+        Ov002_EndEventGroup();
         return 0x64;
     case 0x6e:
-        func_ov002_0226af64(1 - effect->player);
+        Ov002_RequestShowOtherDeck(1 - effect->player);
         return 0x64;
     case 0x64:
         Ov002_QueueDeckShuffle(effect->player);

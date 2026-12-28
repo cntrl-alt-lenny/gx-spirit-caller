@@ -48,15 +48,15 @@ the hits, [`Ov002_ResolveBattleDamage`](../src/overlay002/Ov002_ResolveBattleDam
 ## 2. From card number to chain link
 
 [`Ov002_FindEffectRecord`](../src/overlay002/Ov002_FindEffectRecord.c) chooses a table by effect category and searches by card ID.
-The tables cover [played Spells and Traps](../src/overlay002/data_ov002_022c357c.c),
-[on-field triggers](../src/overlay002/data_ov002_022c08c4.c),
-[off-field triggers](../src/overlay002/data_ov002_022be1ac.c) and
-[player-initiated effects](../src/overlay002/data_ov002_022bf3c4.c).
+The tables cover [played Spells and Traps](../src/overlay002/gOv002_Category0Effects.c),
+[on-field triggers](../src/overlay002/gOv002_Category1EffectRecords.c),
+[off-field triggers](../src/overlay002/gOv002_Category2EffectRecords.c) and
+[player-initiated effects](../src/overlay002/gOv002_PlayerStartedEffects.c).
 Category 2 normally uses the third table, but event 35 sends it to the first.
 
 ### Follow Tribute to The Doomed
 
-Find `0x12f8` in the [Spell and Trap table](../src/overlay002/data_ov002_022c357c.c). The [`CardEffect`](../include/game/ov002_card_tables.h)
+Find `0x12f8` in the [Spell and Trap table](../src/overlay002/gOv002_Category0Effects.c). The [`CardEffect`](../include/game/ov002_card_tables.h)
 row stores Resolve first. The duel uses these callbacks at different times.
 
 | Question | Callback for this card |

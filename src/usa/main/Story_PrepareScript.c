@@ -11,7 +11,7 @@ extern int SysWork_GetPlace(void);
 extern void SysWork_SetDuelist(int duelist);
 extern int Duelist_IsValid(int duelist);
 /* Check whether to switch to scene 7 after winning. */
-extern int func_020196a4(void);
+extern int Story_IsShadowDuel(void);
 extern int Story_LoadGoHomeScript(void);
 extern int Story_LoadGoToScript(int flags, int secondPart);
 extern void StoryEvent_Prepare(StoryRequest *event);
@@ -25,7 +25,7 @@ extern void PlayerTitle_CheckRecipes(void);
 extern void PlayerTitle_CheckDuelists(int id);
 extern void Mail_CheckThirtyDuels(int duelist);
 extern void Ov000_RunScriptFile(char *path);
-extern char data_020c5cb0[];
+extern char gNoPersonScriptPath[];
 
 StoryRequest *Story_PrepareScript(void) {
     SavedSystem *system = SAVED_SYSTEM();
@@ -82,7 +82,7 @@ StoryRequest *Story_PrepareScript(void) {
             system->showWindow = 1;
         }
         SysWork_SetDuelist(0);
-        if (duelResult == 1 && func_020196a4()) {
+        if (duelResult == 1 && Story_IsShadowDuel()) {
             SysWork_SetNextScene(7);
         }
         break;
@@ -117,7 +117,7 @@ StoryRequest *Story_PrepareScript(void) {
             } else {
                 system->event.flags = 0;
                 system->event.chapterScript = 0;
-                Ov000_RunScriptFile(data_020c5cb0);
+                Ov000_RunScriptFile(gNoPersonScriptPath);
             }
             if (Duelist_IsSpirit(duelist)) {
                 system->hideWindow = 1;

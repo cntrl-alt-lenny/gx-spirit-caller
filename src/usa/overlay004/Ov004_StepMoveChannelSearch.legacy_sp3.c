@@ -20,7 +20,7 @@ void Ov004_StepMoveChannelSearch(void) {
     case 3:
         break;
     default:
-        func_02093b08();
+        OS_HaltForever();
         break;
     }
 }

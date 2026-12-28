@@ -3,7 +3,7 @@
 
 extern int Card_HasSameName(int first, int second);
 extern int Card_IsMonster(int id);
-extern int func_ov002_021c33e4(int player, int gravePlayer, int graveIndex);
+extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 extern void Ov002_AddToCardList(int player, int area, int sourceIndex);
 void Ov002_ListCardsForSymbolOfHeritage(int a, int unused1, int unused2) {
     int player = a & 1;
@@ -15,8 +15,8 @@ void Ov002_ListCardsForSymbolOfHeritage(int a, int unused1, int unused2) {
     Ov002Player *base;
     Ov002CardWord *q;
     Ov002CardWord *start;
-    if (i < data_ov002_022cf16c.players[player].graveCount) {
-        base = &data_ov002_022cf16c.players[(u32)player];
+    if (i < gOv002_Duel.players[player].graveCount) {
+        base = &gOv002_Duel.players[(u32)player];
         p = base->grave;
         start = p;
         do {
@@ -37,7 +37,7 @@ void Ov002_ListCardsForSymbolOfHeritage(int a, int unused1, int unused2) {
                     } while (j < base->graveCount);
                 }
                 if (count == 3) {
-                    if (func_ov002_021c33e4(a, a, i) != 0)
+                    if (Ov002_CanSpecialSummonFromGrave(a, a, i) != 0)
                         Ov002_AddToCardList(a, GRAVE, i);
                 }
             }

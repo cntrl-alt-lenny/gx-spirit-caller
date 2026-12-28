@@ -1,79 +1,31 @@
-typedef struct {
-    char pad0[0x68];
-    void *owner;
-    char pad6c[4];
-    short flags; /* 0x1 open, 0x10 closing */
-    char pad72;
-    signed char mode; /* 0 and 4 are the stream kinds */
-} Socket;
+#include <game/sockets.h>
 
-typedef struct {
-    void *field_0;
-    void *field_4;
-    void *field_8;
-    signed char field_c;
-    unsigned char field_d;
-} Obj_0206bf94_t;
+/* Starts to close a socket and does not wait for it; SOCL_IsClosed tells when it is done. */
+int SOCL_Close(Socket *socket) {
+    CommandPacket *packet;
 
-extern int SOCL_SocketIsInTrash(int socket);
-extern int SOCL_SocketIsInvalid(int param0);
-extern int SOCLi_SendCommandPacket(void *pipe, void *packet);
-extern Obj_0206bf94_t *SOCLi_CreateCommandPacket(void *callback, char *socket, int wait);
-extern int func_0206be64(void *a, void *b);
-extern int SOCLi_CloseCallBack(void *arg0);
-
-static inline int is_open(const Socket *s) {
-    int open = 0;
-
-    if (s != 0) {
-        open = (s->flags & 1) != 0;
+    if ((int)socket <= 0) {
+        return SOCL_ERROR_INVALID;
     }
-    return open;
-}
-
-static inline int is_closing(const Socket *s) {
-    return (s->flags & 0x10) != 0;
-}
-
-static inline void set_flags(Socket *s, int flags) {
-    s->flags |= flags;
-}
-
-static inline int is_stream(const Socket *s) {
-    int stream = 1;
-
-    if (s->mode != 0) {
-        if (s->mode != 4) {
-            stream = 0;
-        }
+    if (SOCL_SocketIsInTrash((int)socket) != 0) {
+        return SOCL_ERROR_BUSY;
     }
-    return stream;
-}
-
-int SOCL_Close(Socket *self) {
-    Obj_0206bf94_t *command;
-
-    if ((int)self <= 0) {
-        return -28;
-    }
-    if (SOCL_SocketIsInTrash((int)self) != 0) {
-        return -26;
-    }
-    if (SOCL_SocketIsInvalid((int)self) != 0) {
+    if (SOCL_SocketIsInvalid((int)socket) != 0) {
         return 0;
     }
-    if (!is_open(self)) {
-        return -39;
+    if (!Socket_IsOpen(socket)) {
+        return SOCL_ERROR_NOT_OPEN;
     }
-    if (is_closing(self)) {
-        return -26;
+    if (socket->flags & SOCKET_FLAG_CLOSING) {
+        return SOCL_ERROR_BUSY;
     }
-    set_flags(self, 0x18);
-    if (is_stream(self)) {
-        SOCLi_SendCommandPacket(self->owner, 0);
+    socket->flags |= SOCKET_FLAG_CLOSING | SOCKET_FLAG_SHUT_DOWN;
+    if (Socket_IsStream(socket)) {
+        /* Ends the send thread; SOCLi_CloseCallBack waits for that. */
+        SOCLi_SendCommandPacket(socket->sendPipe, 0);
     }
-    command = SOCLi_CreateCommandPacket((void *)SOCLi_CloseCallBack, (char *)self, 1);
-    command->field_8 = 0;
-    func_0206be64(self, command);
+    packet = SOCLi_CreateCommandPacket(SOCLi_CloseCallBack, socket, 1);
+    packet->reply = 0;
+    SOCLi_SendCtrlCommandPacket(socket, packet);
     return 0;
 }

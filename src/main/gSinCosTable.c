@@ -1,11 +1,12 @@
-/* Each four-byte entry holds two signed halfwords, read at offsets 0 and 2. */
+/* Sines and cosines, 4096 for 1.0, in 4096 steps to a full turn: an angle of 16 bits picks the entry
+ * angle >> 4. This is the start; gSinCosTable_From192 goes on from here. Users see it as shorts. */
 
 typedef struct {
-    short field0;
-    short field1;
-} Record020bef80;
+    short sine;
+    short cosine;
+} SinCos;
 
-const Record020bef80 gSinCosTable[192] = {
+const SinCos gSinCosTable[192] = {
     { 0, 4096 },
     { 6, 4096 },
     { 13, 4096 },

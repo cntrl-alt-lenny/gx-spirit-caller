@@ -4,9 +4,12 @@
 extern void *Script_CreateSharedObject(const void *script);
 extern void *Script_CreateCamera(const void *value);
 extern void *Script_CreateLightSet(const void *value);
-extern void *Script_CreateModel(const void *value);
-extern void *Script_CreateBackground(const void *value);
-extern void *Script_CreateSprite(const void *value);
+struct ScriptModel;
+extern struct ScriptModel *Script_CreateModel(const void *commands);
+struct ScriptBackground;
+extern struct ScriptBackground *Script_CreateBackground(const void *value);
+struct ScriptSprite;
+extern struct ScriptSprite *Script_CreateSprite(const void *value);
 extern void *Script_CreateEffect(const void *value);
 
 int Script_CreateObjects(Script *script, const u32 *list) {
