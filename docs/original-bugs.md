@@ -662,10 +662,11 @@ the player, and [`Ov002_ChooseAttackTarget`](../src/overlay002/Ov002_ChooseAttac
 for card `0x1a41` and Cyberdark Edge. Nothing in the three versions sets it for Submarineroid, so the rule never
 works and the damage is its present ATK. Players report this.
 
-**162. Rampart Blaster attacks directly only into an empty field.** The card may attack directly from face-up
-Defense Position, and its text sets no other condition.
+**162. The text of Rampart Blaster leaves out a condition.** The English text in the game says that the card can
+attack directly from face-up Defense Position, and names no other condition.
 [`Ov002_CanAttack`](../src/overlay002/Ov002_CanAttack.c) refuses the attack as soon as the opponent has
-any monster, even a face-down one. Nothing else gives the card a direct attack.
+any monster, even a face-down one. The current official card text has the same condition, so the code follows the
+card and the fault is in the game's text.
 
 **163. Thunder Nyan Nyan destroys the monster that took its place.** It is destroyed if its player has a
 non-LIGHT monster. After a battle
