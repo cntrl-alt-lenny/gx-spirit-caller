@@ -5,14 +5,12 @@
 
 extern void RequestCommandProc(void);
 
-typedef struct Node {
-    struct Node *next;
-} Node;
+#include <nitro/snd.h>
 
-extern Node *SND_RecvCommandReply(int);
-extern Node *gSndPendingCommandHead, *gSndCommandListTail;
+extern SndCommand *SND_RecvCommandReply(int);
+extern SndCommand *gSndPendingCommandHead, *gSndCommandListTail;
 extern int gSndSentListWriteIndex, gSndWaitingCommandListCount, gSndCurrentCommandTag;
-extern Node *gSndFlushedCommands[];
+extern SndCommand *gSndFlushedCommands[];
 extern char gSndCommandPool[];
 
 int SND_FlushCommand(int flags) {

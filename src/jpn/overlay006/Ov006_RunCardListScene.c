@@ -15,10 +15,11 @@ typedef struct {
 } CardList;                         /* 0x14 bytes */
 extern CardList gOv006_CardList;
 extern SceneStep gOv006_CardListSteps[];
-extern int gOv006_CardListPackTexts[3];
+extern struct PackFiles gOv006_CardListPackTexts;
 
 /* The names and texts of the packs: where they live, loads them, frees them. */
-extern void PackText_SetWork(int *files);
+struct PackFiles;
+extern void PackText_SetWork(struct PackFiles *files);
 extern void PackText_Load(int language);
 extern void PackText_Free(void);
 
@@ -35,10 +36,10 @@ int Ov006_RunCardListScene(void) {
 }
 
 int Ov006_InitCardList(void) {
-    CardData_SetWork(gOv006_CardListTexts);
+    CardData_SetWork(&gOv006_CardListTexts);
     CardData_Load(gSave.language);
     GameText_Load(gSave.language);
-    PackText_SetWork(gOv006_CardListPackTexts);
+    PackText_SetWork(&gOv006_CardListPackTexts);
     PackText_Load(gSave.language);
     Text_LoadFonts(FONTS);
     Text_LoadFontsTo(FONT_IN_MEMORY, gOv006_FontMemory, FONT_MEMORY_SIZE);

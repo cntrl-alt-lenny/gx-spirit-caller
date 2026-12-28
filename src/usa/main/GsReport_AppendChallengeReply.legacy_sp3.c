@@ -19,8 +19,8 @@ void GsReport_AppendChallengeReply(GsReport *report, GsReportBuffer *buffer, cha
         return;
     }
     strcpy(text, challenge);
-    keyLength = func_020aace8(report->secretKey);
+    keyLength = Runtime_GetStringLength(report->secretKey);
     GsReport_EncryptBytes(report->secretKey, keyLength, text, size - 1);
     GsReport_EncodeBase64(text, size - 1, buffer->data + buffer->len);
-    buffer->len = func_020aace8(buffer->data + buffer->len) + 1 + buffer->len;
+    buffer->len = Runtime_GetStringLength(buffer->data + buffer->len) + 1 + buffer->len;
 }

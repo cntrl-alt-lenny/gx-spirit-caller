@@ -2,7 +2,7 @@
 
 extern unsigned char gOv002_Duel_SlotFlags[];
 
-int Ov002_AiScoreSlotWithoutFlag8(unsigned int player, int slotIndex) {
+int Ov002_AiScoreSlotWithoutFlag8(int player, int slotIndex) {
     unsigned char *base = gOv002_Duel_SlotFlags + (player & 1) * (int)sizeof(Ov002Player);
     unsigned int flags = *(unsigned int *)(base + slotIndex * (int)sizeof(Ov002Slot));
 

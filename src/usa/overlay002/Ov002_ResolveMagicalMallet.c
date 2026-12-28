@@ -9,9 +9,9 @@ extern void Ov002_QueueMoveCopyHandToDeck(int player, int index, unsigned int on
 extern int Ov002_DrawCards(int player, int count);
 extern void Ov002_QueueDeckShuffle(int player);
 extern int Ov002_GetOwnListableHandAction(int a, int b, int c);
-extern void func_ov002_02259204(Ov002AiFilter filter);
+extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
-extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int,int,int));
+extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
 int Ov002_ResolveMagicalMallet(struct Self *self) {
  int player = self->side;
  switch (gOv002_Chain.state) {
@@ -26,7 +26,7 @@ int Ov002_ResolveMagicalMallet(struct Self *self) {
   if (!gOv002_Duel.players[player & 1].handCount) return 0x7d;
   if (gOv002_PlayerTypes[player] == 1)
    Ov002_AiPickTarget(player,self->id,Ov002_GetOwnListableHandAction);
-  else func_ov002_02259204(Ov002_GetOwnListableHandAction);
+  else Ov002_StartKind7LocalSelection(Ov002_GetOwnListableHandAction);
   return 0x7e;
  case 0x7e:
   if (Ov002_IsTargetPicked()) {

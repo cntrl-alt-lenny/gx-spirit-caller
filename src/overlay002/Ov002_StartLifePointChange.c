@@ -7,8 +7,8 @@ extern void Task_Invoke(void *block);
 
 /* Starts the life point display of a side: loads the digits (mode 0 has its own) and plays the
  * sound of the mode. LIFE_BATTLE has no sound, LIFE_SET_TOTAL neither digits nor sound. */
-void Ov002_StartLifePointChange(Ov002StatusPanel *self, int side, int delta, int mode) {
-    BackgroundLoad load;
+void Ov002_StartLifePointChange(Ov002StatusPanel *self, signed long side, int delta, int mode) {
+    GraphicsLoadRequest load;
 
     if (delta == 0) {
         return;

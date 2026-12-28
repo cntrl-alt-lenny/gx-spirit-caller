@@ -4,7 +4,7 @@ extern int DwcAuth_GetSuccessKind(void);         /* the login server's verdict o
 extern unsigned long long DWC_CreateFriendKey(DwcUserData *userData);
 /* The callback is for when a friend has accepted too. */
 extern int DwcFriends_SetCallbackAndContext(int callback, int arg);
-extern int func_020495c0(void (*unk54)(int, int, void *, int),
+extern int DwcFriends_SetCallbackPair(void (*unk54)(int, int, void *, int),
                          void (*unk58)(int, int, int, int, void *));
 
 extern void Wifi_HandleFriendConfirmed(int friendIndex, WifiSession *session);
@@ -34,7 +34,7 @@ void Wifi_HandleLoginResult(int error, int profileId, int arg) {
     }
     DwcFriends_SetCallbackAndContext((int)Wifi_HandleFriendConfirmed, (int)session);
     Wifi_StartFriendSync(session);
-    func_020495c0(func_02032bc0, func_020329c4);
+    DwcFriends_SetCallbackPair(func_02032bc0, func_020329c4);
     if (session->loginCallback != 0) {
         session->loginCallback(profileId);
     }

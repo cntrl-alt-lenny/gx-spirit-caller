@@ -4,25 +4,13 @@
 extern char gHttpHeaderEnd[];
 extern char gHttpLineEnd[];
 extern char gDwcHttpContentLengthHeader[];
-extern int func_020aaddc(const char *s);
+extern int Runtime_GetStringLength(const char *s);
 extern char *strstr(char *haystack, char *needle);
 
-typedef struct {
-    char *data;
-    char *cur;
-} Buffer;
+#include "game/dwc_http.h"
 
-typedef struct {
-    char pad0[0x1a04];
-    Buffer buf;
-    char pad1a0c[8];
-    char lock[0x18];
-    int length;
-    int bodyLength;
-} Self;
-
-int DwcHttp_ParseHeaderLengths(Self *self) {
-    Buffer *buf;
+int DwcHttp_ParseHeaderLengths(DwcHttp *self) {
+    DwcHttpBuffer *buf;
     char *text;
     char *body;
     char *p;
@@ -30,26 +18,26 @@ int DwcHttp_ParseHeaderLengths(Self *self) {
     char *end;
     char saved;
 
-    text = self->buf.data;
-    buf = &self->buf;
+    text = self->reply.buffer;
+    buf = &self->reply;
     if (strstr(text, gHttpHeaderEnd) == 0) {
         return 0;
     }
     body = strstr(text, gHttpHeaderEnd) + 4;
-    OS_LockMutex(self->lock);
+    OS_LockMutex(&self->lengthMutex);
     self->bodyLength = buf->cur - body;
-    OS_UnlockMutex(self->lock);
-    p = strstr(buf->data, gDwcHttpContentLengthHeader);
+    OS_UnlockMutex(&self->lengthMutex);
+    p = strstr(buf->buffer, gDwcHttpContentLengthHeader);
     if (p == 0) {
         return 1;
     }
-    value = p + func_020aaddc(gDwcHttpContentLengthHeader);
+    value = p + Runtime_GetStringLength(gDwcHttpContentLengthHeader);
     end = strstr(value, gHttpLineEnd);
     saved = *end;
     *end = 0;
-    OS_LockMutex(self->lock);
-    self->length = atol(value);
-    OS_UnlockMutex(self->lock);
+    OS_LockMutex(&self->lengthMutex);
+    self->contentLength = atol(value);
+    OS_UnlockMutex(&self->lengthMutex);
     *end = saved;
     return 1;
 }

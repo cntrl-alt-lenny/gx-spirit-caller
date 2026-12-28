@@ -1,34 +1,17 @@
-typedef struct {
-    unsigned char type;
-    unsigned char length;
-    unsigned char *data;
-} Entry;
+#include "game/wm_scan.h"
 
-typedef struct {
-    unsigned char count;
-    Entry entries[16];
-} Result;
-
-typedef struct {
-    unsigned short size;
-    unsigned char pad[0x3a];
-    unsigned short invalid;
-    unsigned short count;
-    unsigned char data[1];
-} Input;
-
-Result WM_GetOtherElements(Input *input) {
-    Result result;
+ElementList WM_GetOtherElements(ScannedNetwork *input) {
+    ElementList result;
     unsigned char *p;
     int i;
     unsigned char limit;
     unsigned char total;
 
-    if (input->invalid != 0) {
+    if (input->gameBytes != 0) {
         result.count = 0;
         return result;
     }
-    result.count = input->count;
+    result.count = input->unk3e;
     if (result.count == 0) {
         return result;
     }
@@ -36,8 +19,8 @@ Result WM_GetOtherElements(Input *input) {
         result.count = 16;
     }
     total = 0;
-    p = input->data;
-    limit = input->size * 2 - 0x40;
+    p = input->unk40;
+    limit = input->unk00 * 2 - 0x40;
     for (i = 0; i < result.count; i++) {
         unsigned char length;
 

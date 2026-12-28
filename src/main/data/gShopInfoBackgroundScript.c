@@ -14,10 +14,10 @@
  *   still default `kind:data(any)` placeholders, referenced here by name.
  * Not const: inside main's .data span (delinks.txt line 4). 4-aligned.
  */
-extern char data_020f85f8;
-extern char data_020f8644;
-extern char data_020f86ac;
-extern char data_020f86dc;
+extern char gShopInfoBackgroundCameraCommands;
+extern char gShopInfoBackgroundLightSetCommands;
+extern char gShopInfoBackgroundEffect0Commands;
+extern char gShopInfoBackgroundEffect1Commands;
 
 typedef struct {
     void *ptr;
@@ -31,10 +31,10 @@ struct {
 } gShopInfoBackgroundScript = {
     .tag = 0xf1000000,
     .entries = {
-        { &data_020f85f8, 1 },
-        { &data_020f8644, 2 },
-        { &data_020f86ac, 6 },
-        { &data_020f86dc, 6 },
+        { &gShopInfoBackgroundCameraCommands, 1 },
+        { &gShopInfoBackgroundLightSetCommands, 2 },
+        { &gShopInfoBackgroundEffect0Commands, 6 },
+        { &gShopInfoBackgroundEffect1Commands, 6 },
     },
     .terminator = 0xf0000000,
 };

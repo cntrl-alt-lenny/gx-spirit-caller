@@ -1,3 +1,5 @@
+#include "../game/ov002_effect.h"
+
 /* Ov002_ResolveReverseTrap: 4-clone family. Reads halfword at arg0+0, calls
  * helper with (0, v, 1, 0), returns 0.
  *
@@ -13,7 +15,7 @@
 
 extern void Ov002_AddPlayerEffect(int player, int b, int c, int d);
 
-int Ov002_ResolveReverseTrap(unsigned short *p) {
-    Ov002_AddPlayerEffect(0, *p, 1, 0);
+int Ov002_ResolveReverseTrap(Ov002Effect *p) {
+    Ov002_AddPlayerEffect(0, p->id, 1, 0);
     return 0;
 }

@@ -1,3 +1,4 @@
+struct Ov002StatusPanel;
 #include "../game/ov002_animation.h"
 #include "../game/ov002_turn.h"
 
@@ -11,7 +12,7 @@ extern int Ov002_GetFieldSpellSound(int cardId);
 extern int Sound_FadeOut(unsigned int id, int frames);
 struct SoundEntry;
 extern struct SoundEntry *Sound_PlayMusic(int music, int flags, int value, int fade);
-extern void Ov002_StartResultBanner(void *self);
+extern void Ov002_StartResultBanner(struct Ov002StatusPanel *self);
 
 int Ov002_UpdateDuelResultEffect(Ov002Animation *self) {
     switch (self->step) {
@@ -47,7 +48,7 @@ int Ov002_UpdateDuelResultEffect(Ov002Animation *self) {
         self->timer = 0;
         break;
     case 2:
-        Ov002_StartResultBanner(&gOv002_DuelStatus);
+        Ov002_StartResultBanner(&gOv002_DuelStatus.panel);
         self->recovery = EFFECT_RECOVERY_TICKS;
         self->mode = DUEL_EFFECT_NONE;
         return 0;

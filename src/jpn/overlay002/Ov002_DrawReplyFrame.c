@@ -13,7 +13,7 @@ void Ov002_DrawReplyFrame(Ov002Dialog *self, int lines) {
     int top;
     int offset;
     char *line;
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
 
     GraphicsLoad_Init(&load);
     load.file = File_Load(gOv002_ReplyFramePath, 4, 0);

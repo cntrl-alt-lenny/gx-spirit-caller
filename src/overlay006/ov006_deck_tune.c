@@ -22,7 +22,7 @@ int Ov006_RunDeckTuneScene(void) {
 }
 
 int Ov006_InitDeckTune(void) {
-    CardData_SetWork(gOv006_DeckTuneTexts);
+    CardData_SetWork(&gOv006_DeckTuneTexts);
     CardData_Load(gSave.language);
     GameText_Load(gSave.language);
     Text_LoadFonts(FONTS);

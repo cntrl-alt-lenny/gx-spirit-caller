@@ -1,16 +1,15 @@
 #include "../game/script_objects.h"
 
-typedef struct Obj Obj;
 extern int Object3d_SetNodeAnimationMode(struct Object3d *object, int mode, unsigned int val,
         int flag);
 extern int Object3d_SetMatrixAnimationMode(struct Object3d *object, unsigned int mode,
         unsigned int val, int flag);
-extern int Object3d_SetColourAnimationMode(Obj *o, unsigned int mode, int val, int flag);
-extern int Object3d_SetTextureFrameMode(Obj *o, unsigned int mode, int val, int flag);
-extern int Object3d_SetVisibilityFrameMode(Obj *o, unsigned int mode, int val, int flag);
+extern int Object3d_SetColourAnimationMode(Object3d *o, unsigned int mode, int val, int flag);
+extern int Object3d_SetTextureFrameMode(Object3d *o, unsigned int mode, int val, int flag);
+extern int Object3d_SetVisibilityFrameMode(Object3d *o, unsigned int mode, int val, int flag);
 
 int Script_SetAnimationModes(ScriptModel *model, int mode, u32 flag, u32 val) {
-    void *p = model->resources.object;
+    Object3d *p = model->resources.object;
     unsigned int masked = flag & 1;
 
     switch (mode) {

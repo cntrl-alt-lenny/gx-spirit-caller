@@ -1,7 +1,7 @@
 #include "../game/datagrams.h"
 
 extern unsigned char gGsNatReceiveBuffer[];
-extern int Gs_ReceiveDatagram(int sock, void *buffer, int size, int flags, unsigned char *from,
+extern int Gs_ReceiveDatagram(int sock, void *buffer, int size, int flags, SocketAddress *from,
                               int *fromLen);
 extern int Gs_IsSocketReadable(int a0);
 extern int Gs_GetMilliseconds(void);
@@ -9,18 +9,18 @@ extern void GsNat_DispatchPacket(unsigned char *p, int len, int arg);
 extern void GsNat_SendInitialPackets(GsNatNegotiation *negotiation);
 extern void GsNat_RemoveNegotiation(void *key);
 void GsNat_UpdateNegotiation(GsNatNegotiation *negotiation) {
-    unsigned char source[8];
+    SocketAddress source;
     int size = 8;
     SocketAddress address;
     int len;
-    unsigned char *recv;
+    SocketAddress *recv;
     int *sizep;
     if (negotiation->state == NAT_STATE_FINISHED) {
         GsNat_RemoveNegotiation(negotiation);
         return;
     }
     while (negotiation->socket != -1) {
-        recv = source;
+        recv = &source;
         sizep = &size;
         if (Gs_IsSocketReadable(negotiation->socket) == 0) break;
         len = Gs_ReceiveDatagram(negotiation->socket, gGsNatReceiveBuffer, 0x200, 0, recv, sizep);

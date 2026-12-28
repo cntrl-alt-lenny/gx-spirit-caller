@@ -1,4 +1,4 @@
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 extern void (*gG3dSbcCommandFuncs[])(G3dRenderState *state, int mode);
 

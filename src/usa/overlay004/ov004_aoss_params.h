@@ -24,7 +24,7 @@ typedef struct {
 } AossUser;
 
 /* What the caller asks for, and the result. */
-typedef struct {
+typedef struct AossParams {
     u16 security;       /* wanted ciphers, then the ones received */
     AossUser user;
     s16 scanCount;      /* -1 in these five: the default */

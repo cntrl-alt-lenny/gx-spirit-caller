@@ -3,7 +3,7 @@
 
 /* Appends a text with its final zero, cut to the room that is left. */
 void GsReport_AppendString(GsReportBuffer *buffer, char *text) {
-    int size = func_020aace8(text) + 1;
+    int size = Runtime_GetStringLength(text) + 1;
 
     if (size > REPORT_BUFFER_SIZE - buffer->len) {
         size = REPORT_BUFFER_SIZE - buffer->len;

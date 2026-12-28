@@ -7,7 +7,7 @@
 #define NAME_TILES_OFFSET 64            /* bytes: the text starts at tile 1 */
 
 extern char *Card_GetName(int id);
-extern void Text_Draw8bppWithPalette(TextState *text, char *string, char *tiles, int x, int y,
+extern void Text_Draw8bppWithPalette(TextState *text, const char *string, char *tiles, int x, int y,
         int size);
 
 /* Shows a card name, the high half of packedName giving its colour; 0 clears it. Calling again with

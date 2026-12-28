@@ -25,7 +25,7 @@ extern void DwcMatch_HandleOutgoingConnection(struct Gt2Connection *connection, 
                                               void *message, int size);
 extern void DwcMatch_InitWork(void *memory, void *gpConnection, void **socket,
                               void *connectionCallbacks, const char *gameName,
-                              const char *secretKey, const FriendKey *friendList, int friendCount);
+                              const char *secretKey, const DwcRecord *friendList, int friendCount);
 extern void DwcData_InitTransfers(void *transfers);
 
 void Dwc_InitSession(DwcSession *session, DwcUserData *userData, int productId,
@@ -69,15 +69,15 @@ void Dwc_InitSession(DwcSession *session, DwcUserData *userData, int productId,
                   friendCount);
     DwcMatch_InitWork(&gDwcControl->match, &gDwcControl->gp, &gDwcControl->socket,
                       &gDwcControl->callbacks, gDwcGameName, gDwcSecretKey,
-                      (const FriendKey *)friends, friendCount);
+                      friends, friendCount);
     DwcData_InitTransfers(gDwcControl->transfers);
 
-    length = (unsigned int)func_020aaddc(gameName) >= TEXT_SIZE ? TEXT_SIZE - 1
-                                                                : func_020aaddc(gameName);
+    length = (unsigned int)Runtime_GetStringLength(gameName) >= TEXT_SIZE ? TEXT_SIZE - 1
+                                                                : Runtime_GetStringLength(gameName);
     func_02094688(gameName, gDwcGameName, length);
     gDwcGameName[length] = 0;
-    length = (unsigned int)func_020aaddc(secretKey) >= TEXT_SIZE ? TEXT_SIZE - 1
-                                                                 : func_020aaddc(secretKey);
+    length = (unsigned int)Runtime_GetStringLength(secretKey) >= TEXT_SIZE ? TEXT_SIZE - 1
+                                                                 : Runtime_GetStringLength(secretKey);
     func_02094688(secretKey, gDwcSecretKey, length);
     gDwcSecretKey[length] = 0;
 }

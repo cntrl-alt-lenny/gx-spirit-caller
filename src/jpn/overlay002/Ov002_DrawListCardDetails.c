@@ -1,3 +1,4 @@
+struct Ov002Dialog;
 #include "../game/ov002_list_view.h"
 
 #include <nitro/mi.h>
@@ -6,12 +7,12 @@ typedef unsigned char u8;
 
 typedef struct { u8 pixels[64]; } Tile;
 
-typedef struct Font Font;
-extern Font gTextState;
+typedef struct TextState TextState;
+extern TextState gTextState;
 
-extern void Text_InitArea(Font *text, int width, int height);
-extern int Text_IsFinished(Font *text);
-extern void Text_Draw8bppWithPalette(Font *text, const char *string, void *tiles, int x, int y,
+extern void Text_InitArea(TextState *text, int width, int height);
+extern int Text_IsFinished(TextState *text);
+extern void Text_Draw8bppWithPalette(TextState *text, const char *string, char *tiles, int x, int y,
         int size);
 extern char *Card_GetName(int id);
 extern unsigned int Card_GetLevel(int id);
@@ -19,14 +20,15 @@ extern int Card_GetAttack(int id);
 extern int Card_GetDefence(int id);
 extern int Card_IsMonster(int id);
 extern int Ov002_GetCardListCount(void);
-extern int Ov002_GetDisplayedListCardId(Ov002ListView *dialog, int index);
+extern int Ov002_GetDisplayedListCardId(struct Ov002Dialog *dialog, int index);
 extern void Ov002_CopyListGlyphTiles(u8 *dst, int x, int width, u8 *src);
 
 static inline Tile *charBlock(int block) {
     return (Tile *)0x6600000 + block * 256;
 }
 
-void Ov002_DrawListCardDetails(Ov002ListView *list) {
+void Ov002_DrawListCardDetails(Ov002Dialog *dialog) {
+    Ov002ListView *list = &dialog->list;
     int count, i, cardId;
     Tile *dst, *icons, *digits;
     char text[8];
@@ -45,7 +47,7 @@ void Ov002_DrawListCardDetails(Ov002ListView *list) {
     icons = charBlock(4) + 58;
     digits = charBlock(4) + 62;
     do {
-        cardId = Ov002_GetDisplayedListCardId(list, list->scroll + i);
+        cardId = Ov002_GetDisplayedListCardId(dialog, list->scroll + i);
         switch (list->sort) {
         case SORT_LIST_ORDER:
         case SORT_NAME:

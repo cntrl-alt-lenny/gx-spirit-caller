@@ -82,7 +82,7 @@ src/usa/main/main.c:
     complete
     .text start:0x02000c34 end:0x02000c44
 
-src/usa/main/func_02000c44.c:
+src/usa/main/Scene_ReturnOne.c:
     complete
     .text start:0x02000c44 end:0x02000c4c
 
@@ -1185,7 +1185,7 @@ src/usa/main/Story_GetChapterPartLimit.c:
     complete
     .text start:0x02013a1c end:0x02013a30
 
-src/usa/main/func_02013a30.c:
+src/usa/main/Story_SetEarlyLighthouseDuelist4Flag.c:
     complete
     .text start:0x02013a30 end:0x02013a6c
 src/usa/main/Story_HandleChapter1.c:
@@ -1782,7 +1782,7 @@ src/usa/main/StoryEvent_GetTrigger.c:
     complete
     .text start:0x0201b7a0 end:0x0201b7bc
 
-src/usa/main/func_0201b7bc.c:
+src/usa/main/StoryEvent_ClearNextSceneAndPlace.c:
     complete
     .text start:0x0201b7bc end:0x0201b7ec
 
@@ -2858,7 +2858,7 @@ src/usa/main/Card_IsInSet1837_1913_1962_19BF.c:
 src/usa/main/Card_IsAncientGear.c:
     complete
     .text start:0x0202effc end:0x0202f110
-src/usa/main/func_0202f110.c:
+src/usa/main/Card_IsInSet152E_17C7_17C8_17C9_18B1_18B2.c:
     complete
     .text start:0x0202f110 end:0x0202f184
 src/usa/main/Card_IsThreePartMonsterGroup.c:
@@ -2892,7 +2892,7 @@ src/usa/main/Card_IsElementalOrDestinyHero.c:
     complete
     .text start:0x0202f524 end:0x0202f548
 
-src/usa/main/func_0202f548.c:
+src/usa/main/Card_IsInSet1AD6_1AD7_1AD8.c:
     complete
     .text start:0x0202f548 end:0x0202f578
 src/usa/main/Card_IsGadget.c:
@@ -2991,7 +2991,7 @@ src/usa/main/SendQueue_RemoveMessage.c:
 src/usa/main/SendQueue_Clear.c:
     complete
     .text start:0x02031eec end:0x02031f1c
-src/usa/main/func_02031f1c.c:
+src/usa/main/SendQueue_NotifyMessageResult.c:
     complete
     .text start:0x02031f1c end:0x02031f48
 src/usa/main/SendQueue_FinishPackedMessages.c:
@@ -3125,7 +3125,7 @@ src/usa/main/func_02032ba8.c:
 src/usa/main/func_02032bc0.c:
     complete
     .text start:0x02032bc0 end:0x02032bd8
-src/usa/main/func_02032bd8.c:
+src/usa/main/Wifi_OnMatchClosedToNewPlayers.c:
     complete
     .text start:0x02032bd8 end:0x02032bf0
 src/usa/main/Wifi_OnFriendSyncDone.c:
@@ -3134,7 +3134,7 @@ src/usa/main/Wifi_OnFriendSyncDone.c:
 src/usa/main/Wifi_ForwardReceivedData.legacy_sp3.c:
     complete
     .text start:0x02032c74 end:0x02032ca8
-src/usa/main/func_02032d04.c:
+src/usa/main/Wifi_CloseHostToNewPlayers.c:
     complete
     .text start:0x02032d04 end:0x02032d1c
 
@@ -3302,7 +3302,7 @@ src/usa/main/Wifi_GetPlayerMask.c:
 src/usa/main/func_02033814.c:
     complete
     .text start:0x02033814 end:0x02033858
-src/usa/main/func_02033858.c:
+src/usa/main/Wifi_ClosePlayerConnection.c:
     complete
     .text start:0x02033858 end:0x02033868
 
@@ -3403,7 +3403,7 @@ src/usa/main/Wifi_Alloc.c:
     complete
     .text start:0x02034144 end:0x02034154
 
-src/usa/main/func_02034154.c:
+src/usa/main/Wifi_Free.c:
     complete
     .text start:0x02034154 end:0x02034160
 
@@ -3640,7 +3640,7 @@ src/usa/main/Sound_SetCaptureEffect.c:
 src/usa/main/Sound_WakeAndCheckLoadOrLowBuffer.c:
     complete
     .text start:0x02037a20 end:0x02037a68
-src/usa/main/func_02037a68.c:
+src/usa/main/Sound_WakeAndCheckLoadOrLowBufferThunk.c:
     complete
     .text start:0x02037a68 end:0x02037a74
 
@@ -3683,14 +3683,14 @@ src/usa/main/Sound_SetPitch.c:
 src/usa/main/Sound_SetTempo.c:
     complete
     .text start:0x02038118 end:0x0203816c
-src/usa/main/func_0203816c.c:
+src/usa/main/Sound_SetTrackParams26And25.c:
     complete
     .text start:0x0203816c end:0x020381fc
-src/usa/main/func_020381fc.c:
+src/usa/main/Sound_SetTrackParam26.c:
     complete
     .text start:0x020381fc end:0x0203820c
 
-src/usa/main/func_0203820c.c:
+src/usa/main/Sound_SetTrackParam25.c:
     complete
     .text start:0x0203820c end:0x02038220
 
@@ -3737,7 +3737,7 @@ src/usa/main/Sound_ResetTrackVolumes.c:
 src/usa/main/Sound_FadeChannelVolume.c:
     complete
     .text start:0x020387c0 end:0x020388a0
-src/usa/main/func_020388a0.c:
+src/usa/main/Sound_SetRandomSeed.c:
     complete
     .text start:0x020388a0 end:0x020388b8
 
@@ -3801,7 +3801,7 @@ src/usa/main/Sound_LoadArchiveFile.c:
 src/usa/main/Sound_LoadStreamHeader.c:
     complete
     .text start:0x02039640 end:0x02039790
-src/usa/main/func_02039790.c:
+src/usa/main/Sound_InitLoadState.c:
     complete
     .text start:0x02039790 end:0x020398cc
 src/usa/main/Sound_RunLoadThread.c:
@@ -3819,7 +3819,7 @@ src/usa/main/Sound_ProcessLoadQueue.c:
 src/usa/main/Sound_ProcessLoadWork.c:
     complete
     .text start:0x0203a0b4 end:0x0203a100
-src/usa/main/func_0203a100.c:
+src/usa/main/Sound_SetLoadRequest.c:
     complete
     .text start:0x0203a100 end:0x0203a144
 src/usa/main/Sound_ReleaseOrReloadWaves.c:
@@ -3891,7 +3891,7 @@ src/usa/main/Sound_SkipAdpcmSamples.c:
 src/usa/main/Sound_DecodeAdpcmSamples.c:
     complete
     .text start:0x0203b368 end:0x0203b664
-src/usa/main/func_0203b664.c:
+src/usa/main/Sound_ApplyPendingStreamCursor.c:
     complete
     .text start:0x0203b664 end:0x0203b724
 src/usa/main/Sound_FillStreamBuffer.c:
@@ -3964,7 +3964,7 @@ src/usa/main/Sound_GetStreamPosition.c:
 src/usa/main/Sound_IsStreamLoaded.c:
     complete
     .text start:0x0203c648 end:0x0203c694
-src/usa/main/func_0203c694.c:
+src/usa/main/Sound_IsStreamReady.c:
     complete
     .text start:0x0203c694 end:0x0203c6a8
 src/usa/main/Sound_GetStream.c:
@@ -4670,7 +4670,7 @@ src/usa/main/Dwc_GetConnectionInfo.c:
 src/usa/main/Dwc_FindConnectionSlotById.legacy_sp3.c:
     complete
     .text start:0x02046704 end:0x02046778
-src/usa/main/func_02046778.c:
+src/usa/main/Dwc_GetConnectionSlot.c:
     complete
     .text start:0x02046778 end:0x02046788
 
@@ -4681,7 +4681,7 @@ src/usa/main/Dwc_ClearConnections.legacy_sp3.c:
 src/usa/main/Dwc_FindFreeConnectionSlot.legacy_sp3.c:
     complete
     .text start:0x020467c0 end:0x020467ec
-src/usa/main/func_020467ec.legacy_sp3.c:
+src/usa/main/Dwc_GetConnectionSlotIndex.legacy_sp3.c:
     complete
     .text start:0x020467ec end:0x02046804
 
@@ -4882,7 +4882,7 @@ src/usa/main/DwcFriends_UpdateFriends.legacy_sp3.c:
 src/usa/main/DwcFriends_InitWork.c:
     complete
     .text start:0x020494e0 end:0x020495c0
-src/usa/main/func_020495c0.legacy.c:
+src/usa/main/DwcFriends_SetCallbackPair.legacy.c:
     complete
     .text start:0x020495c0 end:0x020495e8
 
@@ -4966,7 +4966,7 @@ src/usa/main/DwcMatch_HandleBrowserEvent.legacy_sp3.c:
 src/usa/main/DwcMatch_CheckConnectResult.legacy_sp3.c:
     complete
     .text start:0x0204a848 end:0x0204a8ec
-src/usa/main/func_0204a8ec.legacy_sp3.c:
+src/usa/main/DwcMatch_CheckNatFailureCode.legacy_sp3.c:
     complete
     .text start:0x0204a8ec end:0x0204a93c
 src/usa/main/DwcMatch_CheckNatResult.legacy_sp3.c:
@@ -5732,10 +5732,10 @@ src/usa/main/Gs_IsSocketReadable.legacy_sp3.c:
 src/usa/main/Gs_PollSocket.legacy_sp3.c:
     complete
     .text start:0x02054fbc end:0x020550b4
-src/usa/main/func_020550b4.legacy_sp3.c:
+src/usa/main/Gs_GetSendBufferSize.legacy_sp3.c:
     complete
     .text start:0x020550b4 end:0x020550fc
-src/usa/main/func_020550fc.legacy_sp3.c:
+src/usa/main/Gs_GetReceiveBufferSize.legacy_sp3.c:
     complete
     .text start:0x020550fc end:0x02055144
 src/usa/main/Gs_SetSendBufferSize.legacy_sp3.c:
@@ -5787,7 +5787,7 @@ src/usa/main/Gp_GetBuddyStatus.legacy_sp3.c:
 src/usa/main/Gp_GetBuddyCount.legacy.c:
     complete
     .text start:0x02055888 end:0x020558c4
-src/usa/main/func_020558c4.legacy_sp3.c:
+src/usa/main/Gp_DiscardBuddyRequest.legacy_sp3.c:
     complete
     .text start:0x020558c4 end:0x020559a4
 src/usa/main/Gp_AuthoriseBuddy.legacy_sp3.c:
@@ -6070,7 +6070,7 @@ src/usa/main/Gpi_VisitProfiles.c:
 src/usa/main/Gpi_CallProfileCallback.legacy_sp3.c:
     complete
     .text start:0x0205d52c end:0x0205d554
-src/usa/main/func_0205d554.c:
+src/usa/main/Gpi_FindProfileByNickEmail.c:
     complete
     .text start:0x0205d554 end:0x0205d5a0
 src/usa/main/Gpi_MatchProfileByNickEmail.c:
@@ -6763,10 +6763,10 @@ src/usa/main/GsReport_RegisterKeyName.c:
 src/usa/main/GsServerList_DecryptBuffer.legacy_sp3.c:
     complete
     .text start:0x020677fc end:0x02067844
-src/usa/main/func_02067844.legacy_sp3.c:
+src/usa/main/GsCipher_DecryptByte.legacy_sp3.c:
     complete
     .text start:0x02067844 end:0x02067910
-src/usa/main/func_02067910.legacy_sp3.c:
+src/usa/main/GsCipher_InitState.legacy_sp3.c:
     complete
     .text start:0x02067910 end:0x020679d8
 src/usa/main/GsCipher_InitDefaultState.c:
@@ -6844,16 +6844,16 @@ src/usa/main/GsServer_IsNull.c:
 src/usa/main/GsServer_GetDataFlags.c:
     complete
     .text start:0x02068428 end:0x02068430
-src/usa/main/func_02068430.c:
+src/usa/main/GsServer_SetDataFlags.c:
     complete
     .text start:0x02068430 end:0x02068438
-src/usa/main/func_02068438.c:
+src/usa/main/GsServer_SetReplyAddress.c:
     complete
     .text start:0x02068438 end:0x02068440
 src/usa/main/GsServer_SetPrivateAddress.c:
     complete
     .text start:0x02068440 end:0x0206844c
-src/usa/main/func_0206844c.c:
+src/usa/main/GsServer_SetListFlags.c:
     complete
     .text start:0x0206844c end:0x02068454
 src/usa/main/GsServer_CreateRecord.legacy_sp3.c:
@@ -10744,7 +10744,7 @@ libs/nitro/OS_Halt.legacy.c:
 src/usa/main/func_02093b08.legacy.c:
     complete
     .text start:0x02093b08 end:0x02093b1c
-src/usa/main/func_02093b1c.c:
+src/usa/main/OS_SetWramAllocation.c:
     complete
     .text start:0x02093b1c end:0x02093b2c
 src/usa/main/MIi_CheckDma0SourceAddress.legacy.c:
@@ -10931,11 +10931,11 @@ src/usa/main/SND_SetTrackAllocatableChannel.legacy.c:
     complete
     .text start:0x02094fe0 end:0x02095014
 
-src/usa/main/func_02095014.legacy.c:
+src/usa/main/Snd_WriteTrackParam25.legacy.c:
     complete
     .text start:0x02095014 end:0x0209503c
 
-src/usa/main/func_0209503c.legacy.c:
+src/usa/main/Snd_WriteTrackParam26.legacy.c:
     complete
     .text start:0x0209503c end:0x02095064
 
@@ -12135,7 +12135,7 @@ src/usa/main/Mb_CheckTransferBudget.legacy.c:
 src/usa/main/Mb_InitWork.legacy.c:
     complete
     .text start:0x020a3e54 end:0x020a408c
-src/usa/main/func_020a408c.legacy.c:
+src/usa/main/Mb_GetBeaconIntervalOffset.legacy.c:
     complete
     .text start:0x020a408c end:0x020a4104
 src/usa/main/Mb_HandleChildWirelessEvent.legacy.c:
@@ -12470,7 +12470,7 @@ src/usa/main/sscanf.c:
 src/usa/main/Runtime_RaiseSignal.c:
     complete
     .text start:0x020aabb8 end:0x020aace8
-src/usa/main/func_020aace8.c:
+src/usa/main/Runtime_GetStringLength.c:
     complete
     .text start:0x020aace8 end:0x020aad04
 src/usa/main/strcpy.c:
@@ -12804,7 +12804,7 @@ src/usa/main/data/gLanguagePathLetterF.c:
     complete
     .data start:0x020c3d78 end:0x020c3d7c
 
-src/usa/main/data/data_020c3d7c.c:
+src/usa/main/data/gLanguagePathMarkerString.c:
     complete
     .data start:0x020c3d7c end:0x020c3d80
 
@@ -14540,7 +14540,7 @@ src/usa/main/Wifi_CaptureConnectionError.c:
     complete
     .text start:0x02033304 end:0x02033340
 
-src/usa/main/func_02037328.c:
+src/usa/main/Sound_GetMusicLink.c:
     complete
     .text start:0x02037328 end:0x0203737c
 

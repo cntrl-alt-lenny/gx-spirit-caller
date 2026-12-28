@@ -10,7 +10,8 @@ extern void Dwc_StepConnection(void);
 extern int Dwc_CheckConnectionCompletion(void);
 
 /* Every caller passes the Wifi_GetSession() object; it is not used here. */
-int Wifi_PollConnection(void *p) {
+struct WifiSession;
+int Wifi_PollConnection(struct WifiSession *p) {
     Dwc_StepConnection();
     return Dwc_CheckConnectionCompletion();
 }

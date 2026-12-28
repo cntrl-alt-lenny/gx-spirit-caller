@@ -1,4 +1,4 @@
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 void G3d_MakeTextureTranslate3(int *matrix, G3dMatResult *result)
 {

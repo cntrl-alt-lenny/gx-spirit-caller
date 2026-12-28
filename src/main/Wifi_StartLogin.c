@@ -2,10 +2,10 @@
 
 /* A connection was closed. */
 extern void Wifi_OnConnectionClosed(int a, int b, int c, int d, int e, int arg);
-extern void func_02032c44(int latency, int playerId);
+extern void Wifi_HandlePingResult(int latency, int playerId);
 extern void Wifi_ForwardReceivedData(int playerId, void *data, int size); /* data was received */
-extern void func_02032cfc(int playerId);                       /* a player timed out */
-extern void func_02032d2c(int size, int playerId);             /* data was sent */
+extern void Wifi_HandlePlayerTimeout(int playerId);                       /* a player timed out */
+extern void Wifi_OnDataSent(int size, int playerId);             /* data was sent */
 extern int Dwc_SetClosedCallback(DwcClosedCallback callback, int arg);    /* when a connection is closed */
 extern int Dwc_StartLogin(unsigned short *playerName, int unused, DwcLoginCallback callback,
                           int arg);
@@ -29,12 +29,12 @@ int Wifi_StartLogin(WifiSession *session) {
                     player->friends, session->friendCount);
     Dwc_SetClosedCallback(Wifi_OnConnectionClosed, (int)session);
     DwcData_SetReceiveCallback((int)Wifi_ForwardReceivedData);
-    DwcData_SetTimeoutCallback((int)func_02032cfc);
+    DwcData_SetTimeoutCallback((int)Wifi_HandlePlayerTimeout);
     for (i = 0; i < (int)session->maxPlayers; i++) {
         DwcData_SetPlayerTimeout((unsigned char)i, 0);
     }
-    DwcData_SetSendCallback((int)func_02032d2c);
-    DwcData_SetPingCallback((int)func_02032c44);
+    DwcData_SetSendCallback((int)Wifi_OnDataSent);
+    DwcData_SetPingCallback((int)Wifi_HandlePingResult);
     session->flags &= ~SESSION_FRIENDS_CHANGED;
     result = Dwc_StartLogin(player->playerName, 0, Wifi_HandleLoginResult, (int)session);
     session->flags |= SESSION_UPDATE_ENABLED;

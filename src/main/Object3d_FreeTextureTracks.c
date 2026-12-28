@@ -1,24 +1,21 @@
+#include "game/object3d.h"
+
 extern void Task_InvokeLocked(void *block);
 
-typedef struct {
-    int count;
-    void **tasks;
-} task_list_06c_t;
-
-int Object3d_FreeTextureTracks(task_list_06c_t *list) {
+int Object3d_FreeTextureTracks(TextureTracks *list) {
     int i;
     int count;
 
     if (list != 0) {
         count = list->count;
         for (i = 0; i < count; i++) {
-            void *block = list->tasks[i];
+            void *block = list->tracks[i];
 
             if (block != 0) {
                 Task_InvokeLocked(block);
             }
         }
-        Task_InvokeLocked(list->tasks);
+        Task_InvokeLocked(list->tracks);
         Task_InvokeLocked(list);
         return 1;
     }

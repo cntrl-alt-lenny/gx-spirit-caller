@@ -7,6 +7,8 @@
  * also decides how the assertions compile. */
 /* The WH_ and WM_ names of states, results and events are the ones that the game prints. */
 #include "game/wireless.h"
+#include "game/wm_records.h"
+#include "game/wm_sharing.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -61,76 +63,21 @@ enum {
 #define OTHER_GAME_GROUP 0x53 /* the other group a child may join */
 #define CHANNELS_RADIO_OFF 0x8000
 
-typedef struct { u16 unk0, error; } Callback;
+typedef struct Callback { u16 unk0, error; } Callback;
 typedef struct { u16 unk0, error, state; } MPCallback;
-typedef struct {
-    u16 unk0, error;
-    u8 pad4[4];
-    u16 state;
-    u8 pada[6];
-    u16 aid;
-} ParentCallback;
-typedef struct {
-    u16 unk0, error;
-    u8 pad4[4];
-    u16 state;
-    u16 aid;
-} ChildCallback;
-typedef struct {
-    u16 unk0, error;
-    u8 pad4[4];
-    u16 state;
-    u8 mac[6];
-    u8 pad10[0x26];
-    u16 infoSize, infoMark;
-    u8 pad3a[2];
-    u32 gameGroup;
-    u8 pad40[3];
-    u8 infoFlags;
-} ScanCallback;
-typedef struct {
+typedef struct MeasureCallback {
     u16 unk0, error;
     u8 pad4[4];
     u16 channel, load;
 } MeasureCallback;
 typedef struct {
-    u16 unk0, error, state, unk6, unk8, unka;
-    void *data;
-    u16 length, aid;
-} PortCallback;
-typedef struct {
-    u16 unk0, error;
-    u8 pad4[0x1c];
-    void (*done)(BOOL ok);
-} SendCallback;
-
-typedef struct {
-    void *foundParent;
-    u16 channel, timePerChannel;
-    u16 wantedMac[3];
-    u16 unke[9];
+    WmScanParameter request;
+    u8 tail[0x20 - sizeof(WmScanParameter)];
 } ScanParam;
-
-typedef struct {
-    void *beaconInfo;
-    u16 beaconInfoSize, pad6;
-    u32 gameGroup;
-    u16 sessionId, openToChildren, maxChildren, unk12, sharesKeys, unk16, beaconInterval;
-    u16 unk1a[12];
-    u16 channel, parentPacketSize, childPacketSize;
-    u16 unk38[4];
-} ParentParam;
 
 /* What the library writes about a parent that it found. It fills in 0xc0 bytes;
  * the next variable starts after 0x2c0. */
-typedef struct { u16 unk0[0x160]; } ParentInfo;
-
-/* Key sharing is data sharing with a fixed size, so both use this. */
-typedef struct {
-    u16 data[4][0x100];
-    u16 values[4];
-    u16 index, completed, unk80c, mask, stride, count, size, port, mode, unk81a, status, unk81e;
-} SharingInfo;
+#include "game/wm_parent_info.h"
 
 typedef void (*TraceFunc)(const char *format, ...);
 typedef void (*ReceiveFunc)(u16 aid, void *data, u16 length);
@@ -158,34 +105,34 @@ extern void func_02094688(const void *src, void *dst, u32 size);
 extern u16 WM_GetDispersionScanPeriod(void);
 extern u16 WM_GetDispersionBeaconPeriod(void);
 extern int WM_GetAllowedChannel(void);
-extern int WM_SetPortCallback(int id, void (*cb)(PortCallback *), int arg);
-extern int WM_SetIndCallback(void (*callback)(Callback *));
+extern int WM_SetPortCallback(int id, WmCallback callback, int arg);
+extern int WM_SetIndCallback(WmCallback callback);
 extern int WM_Disconnect(void (*callback)(Callback *), unsigned int index);
-extern int WM_StartConnectEx(void (*callback)(ChildCallback *), void *buf, void *src,
+extern int WM_StartConnectEx(WmCallback callback, unsigned short *buf, void *src,
         u32 powerSave, u16 extra);
-extern int WM_EndScan(void (*callback)(Callback *));
-extern int WM_StartScan(void (*callback)(ScanCallback *), ScanParam *msg);
-extern int WM_EndParent(void (*callback)(Callback *));
-extern int WM_StartParent(void (*callback)(ParentCallback *));
-extern int WM_SetParentParameter(void (*callback)(Callback *), ParentParam *param);
-extern int WM_End(void (*callback)(Callback *));
-union WmEvent;                  /* game/wireless_library.h */
-typedef void (*WmCallback)(union WmEvent *event); /* read here through the structs above */
+extern int WM_EndScan(WmCallback callback);
+extern int WM_StartScan(WmCallback callback, struct WmScanParameter *msg);
+extern int WM_EndParent(WmCallback callback);
+extern int WM_StartParent(WmCallback callback);
+extern int WM_SetParentParameter(WmCallback callback, struct WmParentParameter *param);
+extern int WM_End(WmCallback callback);
 extern int WM_Reset(WmCallback callback);
 extern int WM_Initialize(void *buffer, WmCallback callback, int dma);
 extern int WM_EndMP(WmCallback callback);
-extern int WM_SetMPDataToPortEx(void (*callback)(SendCallback *), void *arg, const void *data,
+extern int WM_SetMPDataToPortEx(WmCallback callback, void *arg, const void *data,
         unsigned int size, unsigned short aids, unsigned short port, unsigned short priority);
-extern int WM_StartMP(WmCallback callback, void *recvBuffer, u16 recvSize, void *sendBuffer, u16 sendSize, u16 frequency);
-extern int WM_StartDataSharing(SharingInfo *info, u32 id, u32 mask, int stride, BOOL mode);
-extern int WM_EndKeySharing(SharingInfo *info);
-extern int WM_StartKeySharing(SharingInfo *sharing, int port);
+/* The two calls narrow the receive size before passing it. */
+extern int WM_StartMP(WmCallback callback, void *receiveBuffer, int receiveSize, void *sendBuffer,
+    unsigned short sendSize, unsigned short frequency);
+extern int WM_StartDataSharing(struct WmDataSharing *info, u32 id, u32 mask, int stride, BOOL mode);
+extern int WM_EndKeySharing(struct WmDataSharing *info);
+extern int WM_StartKeySharing(struct WmDataSharing *sharing, int port);
 extern int WM_MeasureChannel(WmCallback callback, int how, int threshold,
         int channel, unsigned short time);
-extern int WM_SetGameInfo(void (*callback)(Callback *), void *data, unsigned int size,
+extern int WM_SetGameInfo(WmCallback callback, void *data, unsigned int size,
         int gameGroup, u16 sessionId, u8 infoFlags);
 extern int WM_SetWEPKey(WmCallback callback, int mode, void *key);
-extern int Wm_IsPictochatBeacon(void *parent);
+extern int Wm_IsPictochatBeacon(ParentInfo *parent);
 
 static u16 sBestChannel = 0;
 static u16 sLowestLoad = 0;
@@ -197,7 +144,7 @@ static u16 sOwnAid = 0;
 static KeyFunc sMakeParentKey = 0;
 static int sSendBytes = 0;
 static int sRole = 0;
-static BOOL (*sAcceptChild)(ParentCallback *) = 0;
+static BOOL (*sAcceptChild)(WmParentEvent *) = 0;
 static TraceFunc sLog = 0;
 static int sFirstError = 0;
 static int sState = WH_SYSSTATE_STOP;
@@ -210,44 +157,44 @@ static ReceiveFunc sOnReceive = 0;
 
 u16 gWhWepKey[10] ALIGNED(32) = { 0 };              /* the key of a connection */
 ScanParam gWhScanParam ALIGNED(32) = { 0 };
-ParentParam gWhParentParameters ALIGNED(32) = { 0 };
+WmParentParameter gWhParentParameters ALIGNED(32) = { 0 };
 ParentInfo gWhParentInfo ALIGNED(32) = { 0 };                /* the parent found */
-SharingInfo gWhKeySharingInfo ALIGNED(32) = { 0 };               /* key sharing */
-SharingInfo gWhDataSharing ALIGNED(32) = { 0 };               /* data sharing */
+WmDataSharing gWhKeySharingInfo ALIGNED(32) = { 0 };               /* key sharing */
+WmDataSharing gWhDataSharing ALIGNED(32) = { 0 };               /* data sharing */
 u8 gWhSendBuffer[0x20] ALIGNED(32) = { 0 };             /* to send */
 u8 gWhGameInfo[0x40] ALIGNED(32) = { 0 };             /* the user's game information */
 u8 gWhReceiveBuffer[0xc0] ALIGNED(32) = { 0 };             /* received */
 u8 gWhWmWork[0xf00] ALIGNED(32) = { 0 };            /* the library's work area */
 
-static inline BOOL hasGameInfo(ScanCallback *arg) {
+static inline BOOL hasGameInfo(WmScanEvent *arg) {
     BOOL valid = FALSE;
-    if (arg->infoSize >= 16) valid = arg->infoMark == 1;
+    if (arg->infoSize >= 16) valid = arg->info.game.infoMark == 1;
     return valid;
 }
 
 #define STOP_UNLESS(exp) ((void)((exp) || (OS_HaltForever(), 0)))
 #define LOG(args) if (sLog) sLog args
 
-void Wh_OnParentParametersSet(Callback *arg);
+void Wh_OnParentParametersSet(union WmEvent *event);
 void Wh_OnParentKeySet(Callback *arg);
 BOOL Wh_SetParentKey(void);
 BOOL Wh_StartParent(void);
-void Wh_OnParentEvent(ParentCallback *arg);
+void Wh_OnParentEvent(union WmEvent *event);
 BOOL Wh_StartParentPackets(void);
 void Wh_OnParentPackets(MPCallback *arg);
 BOOL WH_StateInStartParentKeyShare(void);
 BOOL WH_StateInEndParentMP(void);
 void Wh_OnParentPacketsEnded(Callback *arg);
 BOOL WH_StateInEndParent(void);
-void Wh_OnParentEnded(Callback *arg);
+void Wh_OnParentEnded(union WmEvent *event);
 BOOL Wh_ScanNextChannel(void);
-void WH_StateOutStartScan(ScanCallback *arg);
+void WH_StateOutStartScan(union WmEvent *event);
 BOOL Wh_EndScan(void);
-void WH_StateOutEndScan(Callback *arg);
+void WH_StateOutEndScan(union WmEvent *event);
 BOOL Wh_SetChildKey(void);
-void WH_StateOutSetChildWEPKey(Callback *arg);
+void WH_StateOutSetChildWEPKey(union WmEvent *event);
 BOOL WH_StateInStartChild(void);
-void Wh_OnChildEvent(ChildCallback *arg);
+void Wh_OnChildEvent(union WmEvent *event);
 BOOL WH_StateInStartChildMP(void);
 void WH_StateOutStartChildMP(MPCallback *arg);
 BOOL WH_StateInStartChildKeyShare(void);
@@ -257,19 +204,19 @@ BOOL Wh_LeaveParent(void);
 void Wh_OnParentLeft(Callback *arg);
 BOOL Wh_StartReset(void);
 void Wh_OnReset(Callback *arg);
-void Wh_OnDataSent(SendCallback *arg);
-void Wh_OnPortEvent(PortCallback *arg);
-void Wh_OnEnded(Callback *arg);
+void Wh_OnDataSent(union WmEvent *event);
+void Wh_OnPortEvent(union WmEvent *event);
+void Wh_OnEnded(union WmEvent *event);
 int Wh_MeasureNextChannel(int channel);
 void Wh_OnChannelMeasured(MeasureCallback *arg);
 int Wh_StartMeasuring(void (*callback)(MeasureCallback *), int channel);
 short Wh_PickRandomChannel(u16 bitmap);
-void Wh_OnIndication(Callback *arg);
+void Wh_OnIndication(union WmEvent *event);
 BOOL Wh_StartManager(void);
 void Wh_OnManagerStarted(Callback *arg);
 void Wh_Reset(void);
 void WH_Finalize(void);
-void Wh_OnGameInfoSet(Callback *arg);
+void Wh_OnGameInfoSet(union WmEvent *event);
 
 char *Wh_GetErrorName(int code) {
     if (code >= 0 && (u32)code < ERROR_COUNT) return gWhErrorNames[code];
@@ -305,7 +252,8 @@ BOOL Wh_SetParentParameters(void) {
     return FALSE;
 }
 
-void Wh_OnParentParametersSet(Callback *arg) {
+void Wh_OnParentParametersSet(union WmEvent *event) {
+    WmEventHeader *arg = &event->head;
     if (arg->error != WM_ERRCODE_SUCCESS) {
         Wh_SetError(arg->error);
         Wh_SetState(WH_SYSSTATE_ERROR);
@@ -355,7 +303,8 @@ BOOL Wh_StartParent(void) {
     return TRUE;
 }
 
-void Wh_OnParentEvent(ParentCallback *arg) {
+void Wh_OnParentEvent(union WmEvent *event) {
+    WmParentEvent *arg = &event->parent;
     u16 bit = 1 << arg->aid;
     int result;
     if (arg->error != WM_ERRCODE_SUCCESS) {
@@ -399,7 +348,7 @@ BOOL Wh_StartParentPackets(void) {
     if (sState == WH_SYSSTATE_CONNECTED || sState == WH_SYSSTATE_KEYSHARING || sState == WH_SYSSTATE_DATASHARING)
         return TRUE;
     Wh_SetState(WH_SYSSTATE_CONNECTED);
-    result = WM_StartMP((WmCallback)Wh_OnParentPackets, gWhReceiveBuffer, sReceiveBytes, gWhSendBuffer, sSendBytes, 1);
+    result = WM_StartMP((WmCallback)Wh_OnParentPackets, gWhReceiveBuffer, (u16)sReceiveBytes, gWhSendBuffer, sSendBytes, 1);
     if (result == WM_ERRCODE_OPERATING) return TRUE;
     Wh_SetError(result);
     return FALSE;
@@ -502,7 +451,8 @@ BOOL WH_StateInEndParent(void) {
     return FALSE;
 }
 
-void Wh_OnParentEnded(Callback *arg) {
+void Wh_OnParentEnded(union WmEvent *event) {
+    WmEventHeader *arg = &event->head;
     if (arg->error != WM_ERRCODE_SUCCESS) {
         Wh_SetError(arg->error);
         return;
@@ -516,11 +466,11 @@ BOOL Wh_StartScan(void (*callback)(void *parent), const u16 *mac, u16 channel) {
     Wh_SetState(WH_SYSSTATE_SCANNING);
     sOnParentFound = callback;
     sWantedChannel = channel;
-    gWhScanParam.channel = 0;
+    gWhScanParam.request.channel = 0;
     gWhConnectToFirst = FALSE;
-    gWhScanParam.wantedMac[2] = mac[2];
-    gWhScanParam.wantedMac[1] = mac[1];
-    gWhScanParam.wantedMac[0] = mac[0];
+    gWhScanParam.request.macWords[2] = mac[2];
+    gWhScanParam.request.macWords[1] = mac[1];
+    gWhScanParam.request.macWords[0] = mac[0];
     if (!Wh_ScanNextChannel()) {
         Wh_SetState(WH_SYSSTATE_ERROR);
         return FALSE;
@@ -544,16 +494,16 @@ BOOL Wh_ScanNextChannel(void) {
     }
     if (sWantedChannel == 0) {
         while (TRUE) {
-            gWhScanParam.channel++;
-            if (gWhScanParam.channel > 16) gWhScanParam.channel = 1;
-            if (channels & (1 << (gWhScanParam.channel - 1))) break;
+            gWhScanParam.request.channel++;
+            if (gWhScanParam.request.channel > 16) gWhScanParam.request.channel = 1;
+            if (channels & (1 << (gWhScanParam.request.channel - 1))) break;
         }
     } else {
-        gWhScanParam.channel = sWantedChannel;
+        gWhScanParam.request.channel = sWantedChannel;
     }
-    gWhScanParam.timePerChannel = WM_GetDispersionScanPeriod();
-    gWhScanParam.foundParent = &gWhParentInfo;
-    result = WM_StartScan(WH_StateOutStartScan, &gWhScanParam);
+    gWhScanParam.request.time = WM_GetDispersionScanPeriod();
+    gWhScanParam.request.foundParent = &gWhParentInfo;
+    result = WM_StartScan(WH_StateOutStartScan, &gWhScanParam.request);
     if (result != WM_ERRCODE_OPERATING) {
         Wh_SetError(result);
         return FALSE;
@@ -561,7 +511,8 @@ BOOL Wh_ScanNextChannel(void) {
     return TRUE;
 }
 
-void WH_StateOutStartScan(ScanCallback *arg) {
+void WH_StateOutStartScan(union WmEvent *event) {
+    WmScanEvent *arg = &event->scan;
     if (arg->error != WM_ERRCODE_SUCCESS) {
         Wh_SetError(arg->error);
         Wh_SetState(WH_SYSSTATE_ERROR);
@@ -585,11 +536,11 @@ void WH_StateOutStartScan(ScanCallback *arg) {
             break;
         }
         if (!hasGameInfo(arg)
-            || (arg->gameGroup != gWhParentParameters.gameGroup && arg->gameGroup != OTHER_GAME_GROUP)) {
+            || (arg->info.game.gameGroup != gWhParentParameters.gameGroup && arg->info.game.gameGroup != OTHER_GAME_GROUP)) {
             LOG((gWhNotMyParentGgidText));
             break;
         }
-        if ((arg->infoFlags & 3) != 1) {
+        if ((arg->info.game.infoFlags & 3) != 1) {
             LOG((gWhNotReceivingEntryMessage));
             break;
         }
@@ -618,7 +569,8 @@ BOOL Wh_EndScan(void) {
     return FALSE;
 }
 
-void WH_StateOutEndScan(Callback *arg) {
+void WH_StateOutEndScan(union WmEvent *event) {
+    WmEventHeader *arg = &event->head;
     if (arg->error != WM_ERRCODE_SUCCESS) {
         Wh_SetError(arg->error);
         return;
@@ -639,14 +591,15 @@ BOOL Wh_SetChildKey(void) {
     u16 mode;
     Wh_SetState(WH_SYSSTATE_BUSY);
     mode = sMakeChildKey(gWhWepKey, &gWhParentInfo);
-    result = WM_SetWEPKey((WmCallback)WH_StateOutSetChildWEPKey, mode, gWhWepKey);
+    result = WM_SetWEPKey(WH_StateOutSetChildWEPKey, mode, gWhWepKey);
     if (result == WM_ERRCODE_OPERATING) return TRUE;
     Wh_SetError(result);
     Wh_SetState(WH_SYSSTATE_ERROR);
     return FALSE;
 }
 
-void WH_StateOutSetChildWEPKey(Callback *arg) {
+void WH_StateOutSetChildWEPKey(union WmEvent *event) {
+    WmEventHeader *arg = &event->head;
     if (arg->error != WM_ERRCODE_SUCCESS) {
         Wh_SetError(arg->error);
         Wh_SetState(WH_SYSSTATE_ERROR);
@@ -665,13 +618,14 @@ BOOL WH_StateInStartChild(void) {
         return TRUE;
     }
     Wh_SetState(WH_SYSSTATE_BUSY);
-    result = WM_StartConnectEx(Wh_OnChildEvent, &gWhParentInfo, 0, TRUE, sMakeChildKey != 0 ? 1 : 0);
+    result = WM_StartConnectEx(Wh_OnChildEvent, gWhParentInfo.unk0, 0, TRUE, sMakeChildKey != 0 ? 1 : 0);
     if (result == WM_ERRCODE_OPERATING) return TRUE;
     Wh_SetError(result);
     return FALSE;
 }
 
-void Wh_OnChildEvent(ChildCallback *arg) {
+void Wh_OnChildEvent(union WmEvent *event) {
+    WmConnectEvent *arg = &event->connect;
     if (arg->error != WM_ERRCODE_SUCCESS) {
         Wh_SetError(arg->error);
         if (arg->error == WM_ERRCODE_OVER_MAX_ENTRY) {
@@ -711,7 +665,7 @@ void Wh_OnChildEvent(ChildCallback *arg) {
 
 /* Starts the child's exchange of packets. */
 BOOL WH_StateInStartChildMP(void) {
-    int result = WM_StartMP((WmCallback)WH_StateOutStartChildMP, gWhReceiveBuffer, sReceiveBytes, gWhSendBuffer, sSendBytes, 1);
+    int result = WM_StartMP((WmCallback)WH_StateOutStartChildMP, gWhReceiveBuffer, (u16)sReceiveBytes, gWhSendBuffer, sSendBytes, 1);
     if (result == WM_ERRCODE_OPERATING) return TRUE;
     Wh_SetError(result);
     return FALSE;
@@ -855,7 +809,8 @@ BOOL WH_StateInSetMPData(const void *data, int size, void (*done)(BOOL ok)) {
     return TRUE;
 }
 
-void Wh_OnDataSent(SendCallback *arg) {
+void Wh_OnDataSent(union WmEvent *event) {
+    WmSentEvent *arg = &event->sent;
     if (arg->error != WM_ERRCODE_SUCCESS && arg->error != WM_ERRCODE_SEND_FAILED) {
         Wh_SetError(arg->error);
         return;
@@ -863,7 +818,8 @@ void Wh_OnDataSent(SendCallback *arg) {
     if (arg->done != 0) arg->done(arg->error == WM_ERRCODE_SUCCESS ? TRUE : FALSE);
 }
 
-void Wh_OnPortEvent(PortCallback *arg) {
+void Wh_OnPortEvent(union WmEvent *event) {
+    WmPortEvent *arg = &event->port;
     if (arg->error != WM_ERRCODE_SUCCESS) {
         Wh_SetError(arg->error);
         return;
@@ -877,7 +833,8 @@ void Wh_OnPortEvent(PortCallback *arg) {
     }
 }
 
-void Wh_OnEnded(Callback *arg) {
+void Wh_OnEnded(union WmEvent *event) {
+    WmEventHeader *arg = &event->head;
     if (arg->error != WM_ERRCODE_SUCCESS) {
         Wh_SetState(WH_SYSSTATE_FATAL);
         return;
@@ -1031,7 +988,8 @@ BOOL Wh_Init(void) {
     return TRUE;
 }
 
-void Wh_OnIndication(Callback *arg) {
+void Wh_OnIndication(union WmEvent *event) {
+    WmEventHeader *arg = &event->head;
     if (arg->error == WM_ERRCODE_FIFO_ERROR) {
         Wh_SetState(WH_SYSSTATE_ERROR);
         OS_HaltForever();
@@ -1073,7 +1031,7 @@ BOOL Wh_StartAsParent(int mode, u16 sessionId, u16 channel) {
     LOG((gWhSendBufferSizeFormat, sSendBytes));
     sRole = mode;
     Wh_SetState(WH_SYSSTATE_BUSY);
-    gWhParentParameters.sessionId = sessionId;
+    gWhParentParameters.groupId = sessionId;
     gWhParentParameters.channel = channel;
     gWhParentParameters.beaconInterval = WM_GetDispersionBeaconPeriod();
     gWhParentParameters.parentPacketSize = 16;
@@ -1171,7 +1129,8 @@ BOOL Wh_End(void) {
     return FALSE;
 }
 
-void Wh_OnGameInfoSet(Callback *arg) {
+void Wh_OnGameInfoSet(union WmEvent *event) {
+    WmEventHeader *arg = &event->head;
     if (arg->error != WM_ERRCODE_SUCCESS) {
         Wh_SetError(arg->error);
         Wh_SetState(WH_SYSSTATE_ERROR);
@@ -1184,5 +1143,5 @@ void Wh_SetGameInfo(const void *info, BOOL open) {
     gWhParentParameters.beaconInfo = gWhGameInfo;
     gWhParentParameters.beaconInfoSize = 0x30;
     if (sState != WH_SYSSTATE_CONNECTED) return;
-    WM_SetGameInfo(Wh_OnGameInfoSet, gWhGameInfo, 0x30, gWhParentParameters.gameGroup, gWhParentParameters.sessionId, open != 0 ? 1 : 0);
+    WM_SetGameInfo(Wh_OnGameInfoSet, gWhGameInfo, 0x30, gWhParentParameters.gameGroup, gWhParentParameters.groupId, open != 0 ? 1 : 0);
 }

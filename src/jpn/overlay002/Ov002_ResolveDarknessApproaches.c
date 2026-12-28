@@ -1,6 +1,6 @@
 #include "ov002_core.h"
 #include "../game/ov002_effect.h"
-extern int Ov002_IsTargetStillThere(void *self, int idx, int *out);
+extern int Ov002_IsTargetStillThere(Ov002Effect *effect, int idx, int *out);
 extern int Ov002_CountActiveCards(int id);
 extern void Ov002_FlipCardByEffect(const Ov002Effect *effect, int a, int b, int c);
 
@@ -9,7 +9,6 @@ int Ov002_ResolveDarknessApproaches(Ov002Effect *self) {
     unsigned char byte0;
     int player, idx;
     char *row;
-    struct Ov002Slot *slot;
 
     if (self->effectNegated != 0) return 0;
     if (Ov002_CountActiveCards(0x135d) != 0) return 0;

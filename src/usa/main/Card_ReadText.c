@@ -7,9 +7,9 @@ extern char gCardDescPath[];
 extern char gTextReadBuffer[];
 
 /* An open file of game/file_system.h, which cannot be included here. */
-typedef struct FsFile { char unk00[0x48]; } FsFile;
+#include "game/fs_file.h"
 
-extern int LocalizedFile_Open(void *file, void *path);
+extern int LocalizedFile_Open(void *file, const char *path);
 extern int File_Read(FsFile *file, void *dst, int length);
 
 void *Card_ReadText(int card) {

@@ -1,3 +1,5 @@
+#include "game/string_source.h"
+
 typedef unsigned char u8;
 typedef struct {
     signed char negative;
@@ -36,7 +38,7 @@ typedef struct {
     u8 b[8];
 } Bytes8;
 
-double __strtold(int max, int (*read)(void *, int, int), void *ctx, int *consumed, int *overflow) {
+double __strtold(int max, CharSource read, void *ctx, int *consumed, int *overflow) {
     Bytes8 hex;
     int c;
     int hexstate = 0;

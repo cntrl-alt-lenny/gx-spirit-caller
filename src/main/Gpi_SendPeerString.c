@@ -2,7 +2,7 @@
 
 /* Gpi_SendPeerBytes for a text, without its final zero. */
 int Gpi_SendPeerString(GpConnection **connection, GpPeer *peer, const char *text) {
-    int length = func_020aaddc(text);
+    int length = Runtime_GetStringLength(text);
 
     return Gpi_SendPeerBytes(connection, peer, text, length);
 }

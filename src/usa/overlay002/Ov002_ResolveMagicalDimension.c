@@ -4,18 +4,18 @@
 extern void Ov002_ShowPrompt(int player, int text);
 extern int Ov002_AskYesNo(int text);
 extern int Ov002_CanSpecialSummon(int player);
-extern int Ov002_CountSlotsWhere(void *effect, Ov002SlotTest test);
+extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
 extern int Ov002_DestroySlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_TributeSlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_FitsSlotDestroyAllMonsters(Ov002Effect *effect, int player, int slot);
 extern int Ov002_FitsSlotMagicalDimension(Ov002Effect *effect, int player, int slot);
 extern int Ov002_GetOwnListableHandAction(int player, int area, int index);
 extern int Ov002_ListCards(int player, int card, int filter);
-extern int Ov002_CountFittingSlots(void *effect);
-extern void func_ov002_02259204(Ov002AiFilter filter);
+extern int Ov002_CountFittingSlots(Ov002Effect *effect);
+extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern void Ov002_StartKind10SlotSelection(int player, int selectionCard, Ov002SlotTest filter);
 extern int Ov002_IsTargetPicked(void);
-extern void func_ov002_0227acc8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
 
 /* Tributes a monster, summons a listed monster from the hand, then may destroy a monster. A step
@@ -55,7 +55,7 @@ int Ov002_ResolveMagicalDimension(Ov002Effect *effect) {
             Ov002_AiPickTarget(effect->player, effect->id, Ov002_GetOwnListableHandAction);
         } else {
             Ov002_ShowPrompt(effect->player, MSG_SUMMON_FROM_HAND);
-            func_ov002_02259204(Ov002_GetOwnListableHandAction);
+            Ov002_StartKind7LocalSelection(Ov002_GetOwnListableHandAction);
         }
         return 0x7c;
     case 0x7c:
@@ -65,7 +65,7 @@ int Ov002_ResolveMagicalDimension(Ov002Effect *effect) {
         EFFECTS.targetIndex = DUEL.selectedIndex;
         return 0x7b;
     case 0x7b:
-        func_ov002_0227acc8(effect->player,
+        Ov002_StartSpecialSummonAskPosition(effect->player,
                 &DUEL.players[effect->player & 1].hand[EFFECTS.targetIndex], 1, effect->id << 16);
         return 0x7a;
     case 0x7a:

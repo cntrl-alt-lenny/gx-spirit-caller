@@ -1,5 +1,5 @@
 /* G3d_MakeTextureIdentity0: struct init, constant stores in asm order. */
-struct init_85864 {
+struct G3dTextureMatrix {
     int f00;   /* +0x00 = 0x1000 */
     int f04;   /* +0x04 = 0 */
     char pad08[0x10 - 0x08];
@@ -10,7 +10,7 @@ struct init_85864 {
     int f34;   /* +0x34 = 0 */
 };
 
-void G3d_MakeTextureIdentity0(struct init_85864 *p) {
+void G3d_MakeTextureIdentity0(struct G3dTextureMatrix *p) {
     p->f00 = 0x1000;
     p->f04 = 0;
     p->f10 = 0;

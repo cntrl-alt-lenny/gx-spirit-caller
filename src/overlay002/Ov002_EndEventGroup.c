@@ -8,7 +8,7 @@ struct ce288 { char _a[1484]; int f1484; char _b[8]; int f1496; };
 extern struct ce288 gOv002_Chain;
 
 extern int gOv002_PlayerTypes[];
-extern void Ov002_SendLinkMessage(int message, int header, unsigned short *payload, int bytes);
+extern void Ov002_SendLinkMessage(int message, int header, void *payload, int bytes);
 
 void Ov002_EndEventGroup(void) {
     unsigned short local;

@@ -1,12 +1,12 @@
 #include "game/ov021_core.h"
 
-extern void Text_LoadFontsTo(int mask, void *dst, int size);   /* loads fonts, one bit for each */
+extern void Text_LoadFontsTo(int mask, char *dst, int unused);   /* loads fonts, one bit for each */
 
 /* First step: fonts and texts. */
 int Ov021_LoadTexts(void) {
     Text_LoadFontsTo(4, gOv021_FontBuffer, 0x80000);
     Text_SetLanguage(gSave.language);
-    CardData_SetWork(gOv021_GameText);
+    CardData_SetWork(&gOv021_GameText);
     CardData_Load(gSave.language);
     GameText_Load(gSave.language);
     gSharedState.extraFrames = 0;

@@ -7,13 +7,9 @@
  *     bx   lr
  */
 
-typedef struct {
-    char          _pad[0x70];
-    unsigned char b_70;
-    unsigned char b_71;
-} state_b70_t;
+#include "game/sound_state.h"
 
-void Sound_SetPauseState(state_b70_t *p, unsigned char b, unsigned char c) {
-    if (p->b_71 != 0) p->b_71 = c;
-    p->b_70 = b;
+void Sound_SetPauseState(SoundEntry *p, unsigned char b, unsigned char c) {
+    if (p->nextPauseState != 0) p->nextPauseState = c;
+    p->pauseState = b;
 }

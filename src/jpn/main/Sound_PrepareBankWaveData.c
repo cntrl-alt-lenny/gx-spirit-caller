@@ -5,7 +5,7 @@
 #include <nnsys/snd_arc_info.h>
 #include "../game/sound.h"
 
-extern int Sound_AssignWaveArchive(void *bankInfo, void *waveArcInfo);
+extern int Sound_AssignWaveArchive(SoundBankInfo *bankInfo, SoundWaveArcInfo *waveArcInfo);
 extern void Sound_FreeBlockLocked(struct SoundArcBlock *block);
 struct FndHeapHead;
 extern unsigned int Heap_GetLargestAlignedSpace(struct FndHeapHead *heap, int alignment);
@@ -39,7 +39,7 @@ void *Sound_PrepareBankWaveData(SoundLoadRequest *request, int bankNo, int waveA
             return 0;
         }
         Sound_AssignWaveArchive(bankInfo, waveArcInfo);
-        return (void *)NNS_SndArcGetFileAddress(waveArcInfo->fileId);
+        return NNS_SndArcGetFileAddress(waveArcInfo->fileId);
     }
     if (flags & SOUND_LOAD_PRIORITY) {
         direction = -1;
@@ -88,7 +88,7 @@ void *Sound_PrepareBankWaveData(SoundLoadRequest *request, int bankNo, int waveA
                 return 0;
             }
             head->state = SOUND_BLOCK_READY;
-            NNS_SndArcSetFileAddress(fileId, (int)SOUND_BLOCK_DATA(head));
+            NNS_SndArcSetFileAddress(fileId, SOUND_BLOCK_DATA(head));
         }
         NNS_FndAppendListObject(gSoundArchiveBlocks, head);
     }

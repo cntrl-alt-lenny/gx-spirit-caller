@@ -10,6 +10,7 @@
  *
  * C++ like the original: __sinit_ov015_021b5b40 constructs gOv015_MailScreen and registers its
  * destructor. */
+#include "game/card_files.h"
 #include <nitro/fs.h>
 #include <nitro/os_cache.h>
 #include <nitro/std.h>
@@ -78,7 +79,7 @@ struct MailScreen {
     void *iconCells[ICONS];
     CellAnimation newIcon;          /* 0x998: "NEW" flashes */
     MessagePicture picture;         /* 0x9ec */
-    int gameText[15];               /* 0xa3c: the first word is the language */
+    CardFiles gameText;               /* 0xa3c: the first word is the language */
     MailIndex *index;               /* 0xa78 */
     char *subjects;
     int unka80;
@@ -128,9 +129,7 @@ extern const char gOv015_LanguageMark[];                    /* "#" */
 void *Task_PostLocked(int size, int alignment, int group);      /* allocates */
 char *STD_SearchString(char *text, const char *pattern);
 /* An open file of game/file_system.h, which cannot be included here. */
-struct FsFile {
-    char unk00[0x48];
-};
+#include "game/fs_file.h"
 int File_Read(FsFile *file, void *dst, int length);      /* reads from a file */
 Mail *Mail_Get(int index);                             /* message 0 is the newest one */
 char *Duelist_GetShortName(int duelist);                           /* the first name */
@@ -375,8 +374,8 @@ void Ov015_OpenMail(int id, char **tiles) {
     source = (char *)Task_PostLocked(length, 4, 0);
     Fill32(0, source, length);
     Ov015_ReadMessage(mail->message, source);
-    CardData_SetWork(gOv015_MailScreen.gameText);
-    gOv015_MailScreen.gameText[0] = gSave.language;
+    CardData_SetWork(&gOv015_MailScreen.gameText);
+    gOv015_MailScreen.gameText.language = gSave.language;
     gOv015_MailScreen.picture.width = TEXT_WIDTH;
     size = Ov015_InsertPlayerName(0, source);
     text = (char *)Task_PostLocked(size + 1, 4, 0);
@@ -796,7 +795,7 @@ int Ov015_FadeLayerOut(int time) {
     {
         int weight = screen->fade * FULL_WEIGHT / screen->fadeLength;
 
-        G2x_SetBlendAlpha_((u16 *)&REG_DB_BLDCNT, PLANE_BG0 | PLANE_OBJ, PLANE_BG3, weight,
+        G2x_SetBlendAlpha_(&REG_DB_BLDCNT, PLANE_BG0 | PLANE_OBJ, PLANE_BG3, weight,
             FULL_WEIGHT - weight);
     }
     if (screen->fade == 0) {
@@ -818,7 +817,7 @@ int Ov015_FadeLayerIn(int time) {
     {
         int weight = screen->fade * FULL_WEIGHT / screen->fadeLength;
 
-        G2x_SetBlendAlpha_((u16 *)&REG_DB_BLDCNT, PLANE_BG0 | PLANE_OBJ, PLANE_BG3,
+        G2x_SetBlendAlpha_(&REG_DB_BLDCNT, PLANE_BG0 | PLANE_OBJ, PLANE_BG3,
             FULL_WEIGHT - weight, weight);
     }
     if (screen->fade != 0) {

@@ -16,10 +16,10 @@
  *   still default `kind:data(any)` placeholders, referenced here by name.
  * Not const: inside main's .data span (delinks.txt line 4). 4-aligned.
  */
-extern char data_020f8b58;
-extern char data_020f8ba4;
-extern char data_020f8c0c;
-extern char data_020f8c3c;
+extern char gKeypadSceneCameraCommands;
+extern char gKeypadSceneLightSetCommands;
+extern char gKeypadSceneEffectCommands0;
+extern char gKeypadSceneEffectCommands1;
 
 typedef struct {
     void *ptr;
@@ -33,10 +33,10 @@ struct {
 } gKeypadSceneScript = {
     .tag = 0xf1000000,
     .entries = {
-        { &data_020f8b58, 1 },
-        { &data_020f8ba4, 2 },
-        { &data_020f8c0c, 6 },
-        { &data_020f8c3c, 6 },
+        { &gKeypadSceneCameraCommands, 1 },
+        { &gKeypadSceneLightSetCommands, 2 },
+        { &gKeypadSceneEffectCommands0, 6 },
+        { &gKeypadSceneEffectCommands1, 6 },
     },
     .terminator = 0xf0000000,
 };

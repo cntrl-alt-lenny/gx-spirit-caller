@@ -7,8 +7,8 @@
  *     pop
  */
 extern char gGsNatPacketMarker[];
-extern int memcmp(int left, char *right, int count);
+extern int memcmp(const void *left, const void *right, unsigned int count);
 
-int GsNat_HasPacketMarker(int arg) {
+int GsNat_HasPacketMarker(const unsigned char *arg) {
     return memcmp(arg, gGsNatPacketMarker, 6) == 0;
 }

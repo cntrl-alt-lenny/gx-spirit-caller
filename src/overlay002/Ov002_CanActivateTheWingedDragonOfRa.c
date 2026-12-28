@@ -1,8 +1,9 @@
+#include "game/ov002_effect.h"
+
 /* Ov002_CanActivateTheWingedDragonOfRa: C-39f bit0-indexed 0x868-table -> v > 1 ? 2 : 1. */
 typedef unsigned short u16;
-struct S02202470 { u16 f0; u16 bit0:1; u16 rest:15; };
 extern char gOv002_Duel[];
-int Ov002_CanActivateTheWingedDragonOfRa(struct S02202470 *self) {
-    int v = *(int *)(gOv002_Duel + (self->bit0 & 1) * 0x868);
+int Ov002_CanActivateTheWingedDragonOfRa(Ov002Effect *self) {
+    int v = *(int *)(gOv002_Duel + (self->player & 1) * 0x868);
     return v > 1 ? 2 : 1;
 }

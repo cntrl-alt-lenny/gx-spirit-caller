@@ -1,9 +1,11 @@
+#include "../game/wireless_library.h"
+
 #include <nitro/wcm.h>
 
 extern void WcmNotify(int result, int bssDesc, int detail, int line);
 
-void WcmWmcbEndScan(void *self) {
-    switch (*(unsigned short *)((char *)self + 0x2)) {
+void WcmWmcbEndScan(WmEvent *self) {
+    switch (self->head.error) {
     case 0:
         WcmSetPhase(3);
         WcmNotify(0, 0, 0, 0x783);

@@ -1,8 +1,8 @@
 /* check_tcpudpsum: verify a checksum over two spans (one-s complement sum of
  * a0[0..a1) and the 8 bytes at a2 + 0xc, plus a1); non-zero when it is not 0xffff. */
-extern unsigned short calc_checksum_do(void *p, unsigned int len, unsigned int sum);
+extern unsigned short calc_checksum_do(unsigned char *p, unsigned int n, unsigned int sum);
 
-int check_tcpudpsum(void *packet, unsigned int a1, char *header, unsigned int initial) {
+int check_tcpudpsum(void *packet, unsigned int a1, unsigned char *header, unsigned int initial) {
     unsigned int sum;
 
     sum = calc_checksum_do(packet, a1, initial);

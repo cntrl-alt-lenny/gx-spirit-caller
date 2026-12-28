@@ -1,6 +1,6 @@
 #include <nitro/os_irq.h>
 #include <nnsys/fnd.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 struct Slot {
     int addr;

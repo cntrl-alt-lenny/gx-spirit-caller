@@ -1,3 +1,3 @@
 #include "../game/ov006_scene.h"
 
-int gOv006_SideExchangeTexts[TEXTS_WORDS];
+CardFiles gOv006_SideExchangeTexts;

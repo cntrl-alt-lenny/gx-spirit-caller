@@ -8,13 +8,13 @@ static inline int charWidth(u8 *widths, int ch) {
 
 /* Test the whole word before wrapping. A colour change inside it does not
  * introduce a break. The width table stores two four-bit advances per byte. */
-void Text_LayoutSingleByte(TextState *ctx, char *text, char *tiles, int x, int y, int size,
+void Text_LayoutSingleByte(TextState *ctx, const char *text, char *tiles, int x, int y, int size,
     DrawGlyph draw) {
     u8 *widths;
-    char *next;
-    char *end;
+    const char *next;
+    const char *end;
     int wordWidth;
-    char *scan;
+    const char *scan;
     int cursor;
     int advance;
     int oneGlyph;
@@ -111,7 +111,7 @@ void Text_LayoutSingleByte(TextState *ctx, char *text, char *tiles, int x, int y
             } while (end == 0);
         }
         {
-            char *scan = text;
+            const char *scan = text;
 
             while (scan != next) {
                 int w;
@@ -128,7 +128,7 @@ void Text_LayoutSingleByte(TextState *ctx, char *text, char *tiles, int x, int y
             }
         }
         if ((u8)*next == '@' && (u8)next[1] >= '0' && (u8)next[1] <= '9') {
-            char *scan = next + 2;
+            const char *scan = next + 2;
 
             while (scan != 0 && (c = (u8)*scan) != 0) {
                 switch (c) {
@@ -141,7 +141,7 @@ void Text_LayoutSingleByte(TextState *ctx, char *text, char *tiles, int x, int y
                     case '!': case ':': case ';': case '?':
                         wordWidth += ctx->useSpaceWidth ? (u32)ctx->space :
                             advance ? advance : size >> 1;
-                        wordWidth += advance ? advance : charWidth(widths, *(u8 *)(scan + 1));
+                        wordWidth += advance ? advance : charWidth(widths, *(const u8 *)(scan + 1));
                         scan += 2;
                         break;
                     default: scan = 0; break;

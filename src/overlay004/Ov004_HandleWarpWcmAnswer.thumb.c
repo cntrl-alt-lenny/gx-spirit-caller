@@ -34,7 +34,8 @@ static inline void StartCleanup(void) {
 
 /* The wireless manager's answer: which request it is for, then 0 for success. Moves
  * the state on, starts the request that was waiting and tells the handler. */
-void Ov004_HandleWarpWcmAnswer(s16 *answer) {
+void Ov004_HandleWarpWcmAnswer(void *event) {
+    s16 *answer = event;
     if (answer == 0) {
         return;
     }

@@ -5,7 +5,7 @@ extern char gOv002_ChainLinkGraphicsPath[];
 
 /* Mark the card of chain link linkNumber on the board. Ignored unless it is the next link. */
 void Ov002_AddChainLinkDisplay(Ov002BoardMarkers *self, int player, int area, int linkNumber) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     Ov002BoardLocation location;
 
     void *file;

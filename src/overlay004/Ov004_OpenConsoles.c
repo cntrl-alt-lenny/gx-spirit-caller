@@ -8,12 +8,12 @@ extern char gOv004_PathCommSita[];
 #define PANEL_COLOURS 4
 
 void Ov004_OpenConsoles(void) {
-    BackgroundLoad panel;
+    GraphicsLoadRequest panel;
     char path[32];
-    BackgroundLoad background;
-    BackgroundLoad portraitPalette;
+    GraphicsLoadRequest background;
+    GraphicsLoadRequest portraitPalette;
     u16 palette[16];
-    BackgroundLoad cursor;
+    GraphicsLoadRequest cursor;
     ConnectScene *scene;
     void *file;
     int i;

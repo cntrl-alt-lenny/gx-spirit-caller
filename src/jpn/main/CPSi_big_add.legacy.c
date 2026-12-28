@@ -1,12 +1,12 @@
 #include <nitro/mi.h>
 
-extern int count_digits(short *digits, int n);
+extern int count_digits(unsigned short *digits, int n);
 
 void CPSi_big_add(unsigned short *out, unsigned short *left, unsigned short *right, int capacity) {
     int i;
     unsigned int carry;
-    int count = count_digits((short *)left, capacity);
-    int other = count_digits((short *)right, capacity);
+    int count = count_digits(left, capacity);
+    int other = count_digits(right, capacity);
 
     if (count < other) {
         count = other;

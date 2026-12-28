@@ -10,10 +10,10 @@ typedef struct Msg {
     int pad[6];
 } Msg;
 
-typedef struct Ctx {
+typedef struct CartridgeTaskThread {
     char pad[0xc0];
     Msg *volatile msg;
-} Ctx;
+} CartridgeTaskThread;
 
 typedef struct Flags {
     char pad[0x22];
@@ -23,7 +23,8 @@ typedef struct Flags {
 extern Flags data_021a9b0c;
 extern int gCtrdgTaskThread;
 
-void CTRDGi_TaskThread(Ctx *ctx) {
+void CTRDGi_TaskThread(void *arg) {
+    CartridgeTaskThread *ctx = arg;
     Msg m;
     int irq;
 

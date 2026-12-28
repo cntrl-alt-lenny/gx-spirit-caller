@@ -1,6 +1,6 @@
 #include <nitro/wcm.h>
 #include <nitro/wm_state.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 #include "../game/wireless_library.h"
 
 /* no WM_ERRCODE_: stays when the command has no next step here, which ends in FATAL */
@@ -68,7 +68,7 @@ void WcmWmcbCommon(WmEvent *event) {
             } else {
                 notUnk10000 = 1;
             }
-            result = WM_StartConnectEx((int)WcmWmcbConnect, (unsigned short *)gWcmWork->bssDesc,
+            result = WM_StartConnectEx(WcmWmcbConnect, (unsigned short *)gWcmWork->bssDesc,
                 0, notUnk10000, unk40000);
             break;
         }

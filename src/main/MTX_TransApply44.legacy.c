@@ -1,10 +1,8 @@
 typedef long long s64;
-struct Mtx {
-    int m[16];
-};
-extern void MI_Copy48B(struct Mtx *src, struct Mtx *dst);
+#include "game/matrix44.h"
+extern void MI_Copy48B(const void *src, void *dst);
 
-void MTX_TransApply44(struct Mtx *src, struct Mtx *dst, int x, int y, int z) {
+void MTX_TransApply44(Matrix44 *src, Matrix44 *dst, int x, int y, int z) {
     if (src != dst) {
         MI_Copy48B(src, dst);
     }

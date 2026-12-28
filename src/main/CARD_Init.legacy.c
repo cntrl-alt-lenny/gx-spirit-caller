@@ -1,7 +1,6 @@
 #include "game/card_service.h"
 
 extern int gCartridgeRomOffset;       /* added to every ROM address in CARDi_ReadRom */
-extern void *gCardRomReader;     /* the function that reads the ROM */
 
 void CARD_Init(void) {
     CardService *service = &gCartridgeState;
@@ -16,6 +15,6 @@ void CARD_Init(void) {
     service->callbackArg = 0;
     gCartridgeRomOffset = 0;
     CARDi_InitCommon();
-    gCardRomReader = CARDi_GetRomAccessor();
+    gCardRomReader.read = CARDi_GetRomAccessor();
     CARD_InitPulledOutCallback();
 }

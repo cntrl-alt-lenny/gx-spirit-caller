@@ -1,9 +1,7 @@
 #include <nitro/os_irq.h>
 
-typedef struct {
-    short x, y, dx, dy;
-} Calibration;
-int TP_CalcCalibrateParam(Calibration *p, unsigned short x1, unsigned short y1, unsigned short sx1,
+#include "game/touch_calibration.h"
+int TP_CalcCalibrateParam(TouchCalibration *p, unsigned short x1, unsigned short y1, unsigned short sx1,
     unsigned short sy1, unsigned short x2, unsigned short y2, unsigned short sx2,
     unsigned short sy2) {
     int irq, dx, dy, a, b, nx, ny, denx, deny;

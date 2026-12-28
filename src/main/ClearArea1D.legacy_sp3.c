@@ -1,16 +1,10 @@
-typedef struct {
-    unsigned char *pixels;
-    int width, height;
-    unsigned char bpp;
-    unsigned char pad[3];
-    unsigned int layout;
-} Surface;
+#include "game/tile_surface.h"
 
 extern int GetCharIndex1D(int x, int y, int w, int h, int sx, int sy);
 extern void ClearChar(unsigned char *base, int off, int idx, int w, int h, unsigned int val,
         int unit);
 
-void ClearArea1D(Surface *s, unsigned int color, int x, int y, int w, int h) {
+void ClearArea1D(TileSurface *s, unsigned int color, int x, int y, int w, int h) {
     int top, dh, right, bottom, endy;
     unsigned char *pixels;
     int tilex, left, sy, sx, height, width, bpp, stride;

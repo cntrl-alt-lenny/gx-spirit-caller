@@ -1,4 +1,4 @@
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 /* The channel count at 0x120 lies in SndArcStrmPlayer.unk11c. */
 typedef struct {

@@ -8,7 +8,7 @@ extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002
 extern int Ov002_ResolveLifePointChanges(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 extern int Ov002_ResolveDestroyTarget(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 extern int Ov002_ResolveReviveGraveTarget(Ov002Effect *effect, Ov002Effect *unusedPrevious);
-extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
 /* In category OFF_FIELD_TRIGGER: summons the first card in the hand with the source's name, which
  * need not be the source, and records effect->value for the player. Otherwise effect->value is a
@@ -27,7 +27,7 @@ int Ov002_ResolveSummonOrBranchByStoredType(Ov002Effect *effect, Ov002Effect *pr
         if (Ov002_IsSummonTypeAndAttributeAllowed(effect->player, effect->id) == 0) {
             return 0;
         }
-        func_ov002_0227adb8(effect->player, &DUEL.players[effect->player & 1].hand[handIndex], 1,
+        Ov002_StartSpecialSummonAskPosition(effect->player, &DUEL.players[effect->player & 1].hand[handIndex], 1,
                 effect->id << 16);
         Ov002_AddPlayerEffect(effect->player, effect->id, 1, (unsigned short)effect->value);
         return 0;

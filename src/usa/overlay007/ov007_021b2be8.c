@@ -1,20 +1,5 @@
-/* Ov007_GetAttackName: global-table indexed getter (stride 0x20).
- *
- *     ldr r0, .L_021b2bf4          ; base = &data_ov007_021b2fbc
- *     ldr r0, [r0, r1, lsl #0x5]   ; r0 = *(int *)(base + idx * 0x20)
- *     bx  lr
- * .L_021b2bf4: .word data_ov007_021b2fbc
- *
- * Reads the first int of row `idx` in a 0x20-byte-per-row table at
- * `data_ov007_021b2fbc`. The first arg in r0 is unused at entry
- * (mwcc overwrites it with the pool load). The idx lives in r1,
- * confirming a 2-arg signature — this is a callback slot the single
- * caller invokes with its own context in r0.
- */
+#include "../game/ov007_core.h"
 
-extern char data_ov007_021b2fbc[];
-
-int Ov007_GetAttackName(int _ctx, int idx) {
-    (void)_ctx;
-    return *(int *)(data_ov007_021b2fbc + idx * 0x20);
+const char *Ov007_GetAttackName(EffectView *view, int attack) {
+    return gOv007_Attacks[attack].name;
 }

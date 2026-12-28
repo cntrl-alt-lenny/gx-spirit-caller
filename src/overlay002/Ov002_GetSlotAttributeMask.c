@@ -6,7 +6,7 @@ extern int Ov002_GetSlotCardId(int player, int slot);
 
 /* Returns the slot's attribute as a bit mask. Card 0x18c7 and Erikshieler, with their effect on
    and priority 0, also count as attributes 3 to 6. */
-unsigned int Ov002_GetSlotAttributeMask(unsigned int player, unsigned int slot)
+unsigned int Ov002_GetSlotAttributeMask(int player, int slot)
 {
     int priority;
     int attribute = Ov002_GetSlotAttributeWithPriority(player, slot, &priority);

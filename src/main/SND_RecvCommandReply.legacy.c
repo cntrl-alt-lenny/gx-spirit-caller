@@ -1,23 +1,21 @@
 #include <nitro/os_irq.h>
 #include <nitro/os_time.h>
 
-typedef struct Node {
-    struct Node *next;
-} Node;
+#include <nitro/snd.h>
 
 extern int SNDi_GetFinishedCommandTag(void);
 extern int gSndFinishedCommandTag;
 extern int gSNDi_ReplyReadIndex;
-extern Node *gSndFlushedCommands[];
-extern Node *gSndFreeCommandTail;
+extern SndCommand *gSndFlushedCommands[];
+extern SndCommand *gSndFreeCommandTail;
 extern int gSndWaitingCommandListCount;
-extern Node *gSndFreeCommands;
+extern SndCommand *gSndFreeCommands;
 
-Node *SND_RecvCommandReply(int arg) {
+SndCommand *SND_RecvCommandReply(int arg) {
     int saved;
     int v;
-    Node *node;
-    Node *tail;
+    SndCommand *node;
+    SndCommand *tail;
     int idx;
 
     saved = OS_DisableIrq();

@@ -28,7 +28,10 @@ typedef struct {
     int mapSize;
     u16 width, height;
     int unk14, tileSize;
-    u16 map[1];                     /* 0x1c: tiles follow the word-aligned map */
+    union {                        /* 0x1c: entrySize selects the map width */
+        u16 map[1];
+        unsigned int wideMap[1];
+    };
 } BackgroundBlock;
 typedef struct {
     GraphicsBlock block;
@@ -53,9 +56,9 @@ typedef struct {                    /* BLOCK_IMAGE: a texture for the 3D engine 
 #define IMAGE_FORMAT_4X4 5
 
 extern void *GraphicsFile_FindBlock(GraphicsFile *file, u32 tag);
-extern int GraphicsLoad_LoadPalette(BackgroundLoad *load, PaletteBlock *palette);
-extern int GraphicsLoad_LoadBackground(BackgroundLoad *load, BackgroundBlock *block);
-extern int GraphicsLoad_LoadSprites(BackgroundLoad *load, SpriteBlock *sprites);
+extern int GraphicsLoad_LoadPalette(GraphicsLoadRequest *load, PaletteBlock *palette);
+extern int GraphicsLoad_LoadBackground(GraphicsLoadRequest *load, BackgroundBlock *block);
+extern int GraphicsLoad_LoadSprites(GraphicsLoadRequest *load, SpriteBlock *sprites);
 extern int Layer_GetSpriteMapping(int layer);
 extern int Layer_GetSpriteLayer(int engine);
 

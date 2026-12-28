@@ -4,7 +4,7 @@ extern int Ov002_AskYesNo(int text);
 extern void Ov002_QueueMoveCopyHandToDeck(int player, int index, unsigned int onTop);
 extern int Ov002_GetOwnHandAction(int player, int area, int unusedIndex);
 /* starts a selection with this filter */
-extern void func_ov002_022592ec(Ov002AiFilter filter);
+extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 
 /* Offers to return a hand card to the Deck, again and again until the player says no or the hand is
@@ -27,7 +27,7 @@ int Ov002_ResolveReturnHandChoicesToDeck(Ov002Effect *effect) {
         if (DUEL.dialogResult == 0) {
             return 0;
         }
-        func_ov002_022592ec(Ov002_GetOwnHandAction);
+        Ov002_StartKind7LocalSelection(Ov002_GetOwnHandAction);
         return 0x7e;
     case 0x7e:
         if (Ov002_IsTargetPicked() != 0) {

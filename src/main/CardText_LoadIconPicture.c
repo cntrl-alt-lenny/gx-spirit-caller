@@ -6,7 +6,7 @@ extern char *gCardIconFileNames[];
 extern char gCardTextIconPathFormat[];
 
 void CardText_LoadIconPicture(int icon) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     char path[32];
 
     if (gCardText.icon == icon + 22) {

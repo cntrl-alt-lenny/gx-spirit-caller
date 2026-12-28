@@ -1,18 +1,18 @@
 /* gDuelEffectSubScript: the second script that Ov002_InitDuelEffects opens. */
 #include "game/script_player.h"
 
-extern char data_020e5cc8[];
-extern char data_020e5cf0[];
-extern char data_020e5d20[];
-extern char data_020e5d50[];
-extern char data_020e5d80[];
-extern char data_020e5db0[];
-extern char data_020e5de0[];
-extern char data_020e5e10[];
-extern char data_020e5e40[];
-extern char data_020e5e70[];
-extern char data_020e5fc8[];
-extern char data_020e64e8[];
+extern char gDuelEffectSubModelCommands0[];
+extern char gDuelEffectSubModelCommands1[];
+extern char gDuelEffectSubModelCommands2[];
+extern char gDuelEffectSubModelCommands3[];
+extern char gDuelEffectSubModelCommands4[];
+extern char gDuelEffectSubModelCommands5[];
+extern char gDuelEffectSubModelCommands6[];
+extern char gDuelEffectSubModelCommands7[];
+extern char gDuelEffectSubModelCommands8[];
+extern char gDuelEffectSubStat9ModelCommands[];
+extern char gDuelEffectSubDetailModelCommands[];
+extern char gDuelEffectSubPopupModelCommands[];
 
 struct {
     unsigned int begin;
@@ -21,18 +21,18 @@ struct {
 } gDuelEffectSubScript = {
     SCRIPT_BEGIN,
     {
-        { data_020e5cc8, 3 },
-        { data_020e5cf0, 3 },
-        { data_020e5d20, 3 },
-        { data_020e5d50, 3 },
-        { data_020e5d80, 3 },
-        { data_020e5db0, 3 },
-        { data_020e5de0, 3 },
-        { data_020e5e10, 3 },
-        { data_020e5e40, 3 },
-        { data_020e5e70, 3 },
-        { data_020e5fc8, 3 },
-        { data_020e64e8, 3 },
+        { gDuelEffectSubModelCommands0, 3 },
+        { gDuelEffectSubModelCommands1, 3 },
+        { gDuelEffectSubModelCommands2, 3 },
+        { gDuelEffectSubModelCommands3, 3 },
+        { gDuelEffectSubModelCommands4, 3 },
+        { gDuelEffectSubModelCommands5, 3 },
+        { gDuelEffectSubModelCommands6, 3 },
+        { gDuelEffectSubModelCommands7, 3 },
+        { gDuelEffectSubModelCommands8, 3 },
+        { gDuelEffectSubStat9ModelCommands, 3 },
+        { gDuelEffectSubDetailModelCommands, 3 },
+        { gDuelEffectSubPopupModelCommands, 3 },
     },
     SCRIPT_END,
 };

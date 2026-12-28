@@ -6,7 +6,7 @@ extern char gEffectPicturePathFormat[];
 
 void CardText_LoadEffectPicture(int slot, int genre) {
     char path[32];
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     short picture = gCardGenrePictureNumbers[genre];
 
     OS_SPrintf(path, gEffectPicturePathFormat, picture);

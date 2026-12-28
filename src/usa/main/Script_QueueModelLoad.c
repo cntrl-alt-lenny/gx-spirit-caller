@@ -12,7 +12,7 @@ int Script_QueueModelLoad(ScriptModel *model) {
     if (model->mesh.texture != 0) {
         Fill32(0, &request, sizeof(request));
         request.type = LOAD_TEXTURE;
-        strcpy((char *)request.name, model->mesh.texture);
+        strcpy(request.name, model->mesh.texture);
         address = model->mesh.textureAddress;
         keep = 1;
         if (address >= 0) {

@@ -279,7 +279,7 @@ src/usa/overlay002/Ov002_HasLinkEnded.c:
     complete
     .text start:0x021b1c00 end:0x021b1c10
 
-src/usa/overlay002/func_ov002_021b1c10.c:
+src/usa/overlay002/Ov002_IsAdjustedLinkBalancePositive.c:
     complete
     .text start:0x021b1c10 end:0x021b1c68
 src/usa/overlay002/Ov002_FindFreeEffectNode.c:
@@ -510,7 +510,7 @@ src/usa/overlay002/Ov002_IsSummonResponseCard.c:
 src/usa/overlay002/Ov002_CanEffectDestroyMonster.c:
     complete
     .text start:0x021b4b04 end:0x021b58d0
-src/usa/overlay002/func_ov002_021b58d0.c:
+src/usa/overlay002/Ov002_GetSpellTrapThreatClass.c:
     complete
     .text start:0x021b58d0 end:0x021b6338
 src/usa/overlay002/Ov002_GetDiscardSides.c:
@@ -522,7 +522,7 @@ src/usa/overlay002/Ov002_GetEffectDamageSides.c:
 src/usa/overlay002/Ov002_GetEffectDrawSides.c:
     complete
     .text start:0x021b77d8 end:0x021b7ad8
-src/usa/overlay002/func_ov002_021b7ad8.c:
+src/usa/overlay002/Ov002_IsDoubleSnareTargetId.c:
     complete
     .text start:0x021b7ad8 end:0x021b7c74
 src/usa/overlay002/Ov002_GetGraveEffectSides.c:
@@ -627,11 +627,11 @@ src/usa/overlay002/Ov002_GetLowestSteelScorpionValue.c:
     complete
     .text start:0x021b9cf4 end:0x021b9d20
 
-src/usa/overlay002/func_ov002_021b9d20.c:
+src/usa/overlay002/Ov002_GetSlotSpellCounterCount.c:
     complete
     .text start:0x021b9d20 end:0x021b9d68
 
-src/usa/overlay002/func_ov002_021b9d68.c:
+src/usa/overlay002/Ov002_GetUncappedSlotCounterCount.c:
     complete
     .text start:0x021b9d68 end:0x021b9db0
 
@@ -1009,7 +1009,7 @@ src/usa/overlay002/Ov002_IsSlotUnaffectedByEffect.c:
 src/usa/overlay002/Ov002_CanTargetSlot.c:
     complete
     .text start:0x021c1e10 end:0x021c1fa4
-src/usa/overlay002/func_ov002_021c1fa4.c:
+src/usa/overlay002/Ov002_CanEffectDestroySlot.c:
     complete
     .text start:0x021c1fa4 end:0x021c21bc
 src/usa/overlay002/Ov002_CanOpposingCardDestroySlot.c:
@@ -1024,7 +1024,7 @@ src/usa/overlay002/func_ov002_021c22cc.c:
 src/usa/overlay002/Ov002_CountSpellCountersOf.c:
     complete
     .text start:0x021c2418 end:0x021c2488
-src/usa/overlay002/func_ov002_021c2488.c:
+src/usa/overlay002/Ov002_CountEnabledMonsters1A90.c:
     complete
     .text start:0x021c2488 end:0x021c2544
 src/usa/overlay002/Ov002_IsEquipCardAt.c:
@@ -1150,7 +1150,7 @@ src/usa/overlay002/Ov002_ComputeCardStats.c:
     complete
     .text start:0x021c4bbc end:0x021c7e68
 
-src/usa/overlay002/func_ov002_021c7e68.c:
+src/usa/overlay002/Ov002_GetSlotRelationKind.c:
     complete
     .text start:0x021c7e68 end:0x021c812c
 src/usa/overlay002/func_ov002_021c812c.c:
@@ -1285,7 +1285,7 @@ src/usa/overlay002/Ov002_CanRemoveFromGrave.c:
     complete
     .text start:0x021ca5b8 end:0x021ca618
 
-src/usa/overlay002/func_ov002_021ca618.c:
+src/usa/overlay002/Ov002_IsWaitingForPlayer.c:
     complete
     .text start:0x021ca618 end:0x021ca710
 src/usa/overlay002/Ov002_CommandShowAttackSelection.c:
@@ -1774,7 +1774,7 @@ src/usa/overlay002/Ov002_SendHandCardAsCost.c:
     complete
     .text start:0x021d7b50 end:0x021d7b98
 
-src/usa/overlay002/func_ov002_021d7b98.c:
+src/usa/overlay002/Ov002_QueueRemoveHandCardAndCheckPenalty.c:
     complete
     .text start:0x021d7b98 end:0x021d7c1c
 src/usa/overlay002/Ov002_ReturnGraveCardToHandOrExtra.c:
@@ -1850,10 +1850,10 @@ src/usa/overlay002/Ov002_QueueSetSlotCounterByAddition.c:
 src/usa/overlay002/Ov002_QueueIncrementOrResetSlotCounter.c:
     complete
     .text start:0x021d9054 end:0x021d90f0
-src/usa/overlay002/func_ov002_021d90f0.c:
+src/usa/overlay002/Ov002_QueueChangeCappedCounters.c:
     complete
     .text start:0x021d90f0 end:0x021d92f0
-src/usa/overlay002/func_ov002_021d92f0.c:
+src/usa/overlay002/Ov002_QueueChangeUncappedCounters.c:
     complete
     .text start:0x021d92f0 end:0x021d93bc
 src/usa/overlay002/Ov002_QueueChangeCountersByEffect.c:
@@ -1865,10 +1865,10 @@ src/usa/overlay002/Ov002_QueueSetFieldSpell.c:
 src/usa/overlay002/Ov002_HasActiveBackRowCard.c:
     complete
     .text start:0x021d95fc end:0x021d9688
-src/usa/overlay002/func_ov002_021d9688.c:
+src/usa/overlay002/Ov002_TryTriggerLinkedNitroUnit.c:
     complete
     .text start:0x021d9688 end:0x021d9738
-src/usa/overlay002/func_ov002_021d9738.c:
+src/usa/overlay002/Ov002_HandleSlotDepartureEffects.c:
     complete
     .text start:0x021d9738 end:0x021dbc58
 src/usa/overlay002/Ov002_CanMoveSlotByEffect.c:
@@ -1990,7 +1990,7 @@ src/usa/overlay002/Ov002_SendSlotsWithoutSourceId.c:
     complete
     .text start:0x021dec40 end:0x021dec64
 
-src/usa/overlay002/func_ov002_021dec64.c:
+src/usa/overlay002/Ov002_MoveSlotByEffect.c:
     complete
     .text start:0x021dec64 end:0x021dec9c
 
@@ -2032,7 +2032,7 @@ src/usa/overlay002/Ov002_QueueLoseLifePointsAsCost.c:
     complete
     .text start:0x021df690 end:0x021df6dc
 
-src/usa/overlay002/func_ov002_021df6dc.c:
+src/usa/overlay002/Ov002_QueueLoseLifePointsKindThree.c:
     complete
     .text start:0x021df6dc end:0x021df728
 
@@ -2407,7 +2407,7 @@ src/usa/overlay002/Ov002_FitsSlotWoodlandSprite.c:
 src/usa/overlay002/Ov002_FitsSlotTakeControlFaceUpByRule.c:
     complete
     .text start:0x021ec0b4 end:0x021ec29c
-src/usa/overlay002/func_ov002_021ec29c.c:
+src/usa/overlay002/Ov002_FitsSlotFaceUpWithKindFourEffect.c:
     complete
     .text start:0x021ec29c end:0x021ec32c
 src/usa/overlay002/Ov002_FitsSlotGearfriedTheIronKnight.c:
@@ -2447,7 +2447,7 @@ src/usa/overlay002/Ov002_FitsSlotOpposingFaceUpLevelFour.c:
 src/usa/overlay002/Ov002_FitsSlotOwnOtherOrEnemyDestruction.c:
     complete
     .text start:0x021ed108 end:0x021ed264
-src/usa/overlay002/func_ov002_021ed264.c:
+src/usa/overlay002/Ov002_FitsSlotForDarkScorpionDestruction.c:
     complete
     .text start:0x021ed264 end:0x021ed318
 src/usa/overlay002/Ov002_FitsSlotDarkSpiritOfTheSilent.c:
@@ -2920,7 +2920,7 @@ src/usa/overlay002/Ov002_StartParasiteParacide.c:
     complete
     .text start:0x021f5f78 end:0x021f5fac
 
-src/usa/overlay002/func_ov002_021f5fac.c:
+src/usa/overlay002/Ov002_StartAddPlayerEffectForCopy.c:
     complete
     .text start:0x021f5fac end:0x021f5fec
 
@@ -3007,7 +3007,7 @@ src/usa/overlay002/Ov002_StartSpellReproduction.c:
 src/usa/overlay002/Ov002_StartDeSpellGermWeapon.c:
     complete
     .text start:0x021f74a8 end:0x021f76a8
-src/usa/overlay002/func_ov002_021f76a8.c:
+src/usa/overlay002/Ov002_StartSpiritReturnOrEffect.c:
     complete
     .text start:0x021f76a8 end:0x021f76f4
 src/usa/overlay002/Ov002_StartMarkSelfSetThisTurn.c:
@@ -3080,7 +3080,7 @@ src/usa/overlay002/Ov002_StartMarkUseAndDiscardSpell.c:
 src/usa/overlay002/Ov002_StartStrikeNinja.c:
     complete
     .text start:0x021f8470 end:0x021f84d4
-src/usa/overlay002/func_ov002_021f84d4.c:
+src/usa/overlay002/Ov002_StartMarkCopy16BE.c:
     complete
     .text start:0x021f84d4 end:0x021f8508
 
@@ -3239,7 +3239,7 @@ src/usa/overlay002/Ov002_StartDandylion.c:
 src/usa/overlay002/Ov002_StartHEROFlash.c:
     complete
     .text start:0x021fb08c end:0x021fb12c
-src/usa/overlay002/func_ov002_021fb12c.c:
+src/usa/overlay002/Ov002_StartMarkSelfDestroyOrSummon.c:
     complete
     .text start:0x021fb12c end:0x021fb398
 src/usa/overlay002/Ov002_StartSendSelfAndChosenHandCard.c:
@@ -3257,7 +3257,7 @@ src/usa/overlay002/Ov002_StartDestinyHeroDasher.c:
 src/usa/overlay002/Ov002_StartMausoleumOfTheEmperor.c:
     complete
     .text start:0x021fb918 end:0x021fbab8
-src/usa/overlay002/func_ov002_021fbab8.c:
+src/usa/overlay002/Ov002_StartNeosFusionReturn.c:
     complete
     .text start:0x021fbab8 end:0x021fbad4
 
@@ -3277,7 +3277,7 @@ src/usa/overlay002/Ov002_StartMarkUseAndPayLifePoints.c:
 src/usa/overlay002/Ov002_StartRemoveSelfFromGrave.c:
     complete
     .text start:0x021fbdd8 end:0x021fbe40
-src/usa/overlay002/func_ov002_021fbe40.c:
+src/usa/overlay002/Ov002_HasPendingEffectForCopy.c:
     complete
     .text start:0x021fbe40 end:0x021fbe84
 src/usa/overlay002/Ov002_CanActivateSlotAgainstEffect.c:
@@ -3328,7 +3328,7 @@ src/usa/overlay002/Ov002_UpdateDisabledSlotEffects.c:
 src/usa/overlay002/Ov002_IsCardNegatedByField.c:
     complete
     .text start:0x021fe8d4 end:0x021fea18
-src/usa/overlay002/func_ov002_021fea18.c:
+src/usa/overlay002/Ov002_IsCardEffectNegated.c:
     complete
     .text start:0x021fea18 end:0x021fef30
 src/usa/overlay002/Ov002_HasHandCostByCategory.c:
@@ -3427,7 +3427,7 @@ src/usa/overlay002/Ov002_CanActivateMagicalLabyrinth.c:
 src/usa/overlay002/Ov002_CanActivateSummonSheepOrLambTokens.c:
     complete
     .text start:0x021ffa64 end:0x021ffb50
-src/usa/overlay002/func_ov002_021ffb50.c:
+src/usa/overlay002/Ov002_CanActivateOnThreatToOtherTrap.c:
     complete
     .text start:0x021ffb50 end:0x021ffeb8
 src/usa/overlay002/Ov002_CanActivateCaptureMonster.c:
@@ -4224,7 +4224,7 @@ src/usa/overlay002/Ov002_CanActivateOpposingMonsterToGrave.c:
 src/usa/overlay002/Ov002_CanActivateOnOpposingBattleDestruction.c:
     complete
     .text start:0x022071e0 end:0x0220721c
-src/usa/overlay002/func_ov002_0220721c.c:
+src/usa/overlay002/Ov002_CanActivateOnceIfNotAttacked.c:
     complete
     .text start:0x0220721c end:0x0220727c
 
@@ -4408,7 +4408,7 @@ src/usa/overlay002/Ov002_CanActivateLevelUpWithTurnMark.c:
     complete
     .text start:0x02208a78 end:0x02208ac0
 
-src/usa/overlay002/func_ov002_02208ac0.c:
+src/usa/overlay002/Ov002_CanActivateLevelUpOrDraw.c:
     complete
     .text start:0x02208ac0 end:0x02208ae4
 
@@ -4938,7 +4938,7 @@ src/usa/overlay002/Ov002_CanActivateDiscardOnceWithEnemyHand.c:
 src/usa/overlay002/Ov002_CanActivateNeosFusionReturn.c:
     complete
     .text start:0x0220d34c end:0x0220d3e0
-src/usa/overlay002/func_ov002_0220d3e0.c:
+src/usa/overlay002/Ov002_CanActivateSummonWithDeckOrList.c:
     complete
     .text start:0x0220d3e0 end:0x0220d468
 src/usa/overlay002/Ov002_CanActivateMiracleJurassicEgg.c:
@@ -5244,7 +5244,7 @@ src/usa/overlay002/Ov002_ResolveKunaiWithChain.c:
 src/usa/overlay002/ov002_02213564.c:
     complete
     .text start:0x02213564 end:0x0221356c
-src/usa/overlay002/func_ov002_0221356c.c:
+src/usa/overlay002/Ov002_ResolveVirusDestruction.c:
     complete
     .text start:0x0221356c end:0x02213884
 src/usa/overlay002/Ov002_ResolveAcidTrapHole.c:
@@ -5254,7 +5254,7 @@ src/usa/overlay002/Ov002_ResolveReverseTrap.c:
     complete
     .text start:0x02213a18 end:0x02213a38
 
-src/usa/overlay002/func_ov002_02213a38.c:
+src/usa/overlay002/Ov002_ResolveTrapProtection.c:
     complete
     .text start:0x02213a38 end:0x02213eac
 src/usa/overlay002/Ov002_ResolveLinkTargetToActiveMonster.c:
@@ -5318,7 +5318,7 @@ src/usa/overlay002/Ov002_ResolveLightforceSword.c:
 src/usa/overlay002/Ov002_ResolveTheFluteOfSummoningDragon.c:
     complete
     .text start:0x0221520c end:0x02215254
-src/usa/overlay002/func_ov002_02215254.c:
+src/usa/overlay002/Ov002_ResolveApplyKindTwoToFittingSlots.c:
     complete
     .text start:0x02215254 end:0x022152cc
 src/usa/overlay002/Ov002_ResolveDrawThenDiscard.c:
@@ -5527,7 +5527,7 @@ src/usa/overlay002/Ov002_ResolveDustTornado.c:
 src/usa/overlay002/Ov002_ResolveSummonAndLinkTarget.c:
     complete
     .text start:0x0221a314 end:0x0221a6a8
-src/usa/overlay002/func_ov002_0221a6a8.c:
+src/usa/overlay002/Ov002_ResolveApplyOwnPlayerEffectByTurn.c:
     complete
     .text start:0x0221a6a8 end:0x0221a768
 src/usa/overlay002/Ov002_ResolveEarthshaker.c:
@@ -5574,7 +5574,7 @@ src/usa/overlay002/Ov002_ResolveApplySelfBattleEffect.c:
 src/usa/overlay002/Ov002_ResolveSlateWarrior.c:
     complete
     .text start:0x0221b564 end:0x0221b5e4
-src/usa/overlay002/func_ov002_0221b5e4.c:
+src/usa/overlay002/Ov002_ResolveApplyOpposingPlayerEffectByTurn.c:
     complete
     .text start:0x0221b5e4 end:0x0221b640
 src/usa/overlay002/Ov002_ResolveMucusYolk.c:
@@ -5786,7 +5786,7 @@ src/usa/overlay002/Ov002_ResolveRopeOfLife.c:
 src/usa/overlay002/Ov002_ResolveDestroyAndCountForLifeChange.c:
     complete
     .text start:0x0222109c end:0x02221258
-src/usa/overlay002/func_ov002_02221258.c:
+src/usa/overlay002/Ov002_ResolveTakeMonsterFromOpposingHand.c:
     complete
     .text start:0x02221258 end:0x022213ec
 src/usa/overlay002/Ov002_ResolveAmazonessSpellcaster.c:
@@ -5801,7 +5801,7 @@ src/usa/overlay002/Ov002_ResolveNegateAndMarkSpellOrTrap.c:
 src/usa/overlay002/Ov002_ResolveApplyKindFiveToFittingSlots.c:
     complete
     .text start:0x02221948 end:0x022219c8
-src/usa/overlay002/func_ov002_022219c8.c:
+src/usa/overlay002/Ov002_QueueHalfLifeGainFrom14C0Node.c:
     complete
     .text start:0x022219c8 end:0x02221a08
 
@@ -5979,7 +5979,7 @@ src/usa/overlay002/Ov002_ResolveTrapDustshoot.c:
 src/usa/overlay002/Ov002_ResolveRecklessGreed.c:
     complete
     .text start:0x02224aa0 end:0x02224b28
-src/usa/overlay002/func_ov002_02224b28.c:
+src/usa/overlay002/Ov002_ResolveLinkSelfToBattleSlot.c:
     complete
     .text start:0x02224b28 end:0x02224c04
 src/usa/overlay002/Ov002_ResolveDarkDesignator.c:
@@ -6092,7 +6092,7 @@ src/usa/overlay002/Ov002_ResolveSummonUsingTargetStats.c:
 src/usa/overlay002/Ov002_ResolveFormationUnion.c:
     complete
     .text start:0x02227744 end:0x02227a50
-src/usa/overlay002/func_ov002_02227a50.c:
+src/usa/overlay002/Ov002_ResolveMarkFittingMonsterSlots.c:
     complete
     .text start:0x02227a50 end:0x02227ac8
 src/usa/overlay002/Ov002_ResolveDiffusionWaveMotion.c:
@@ -6834,7 +6834,7 @@ src/usa/overlay002/Ov002_ResolveDrawIfActive.c:
 src/usa/overlay002/Ov002_ResolveSummonByHandIdAndMarkCopy.c:
     complete
     .text start:0x02237da4 end:0x02237e68
-src/usa/overlay002/func_ov002_02237e68.c:
+src/usa/overlay002/Ov002_ResolveMarkTargetDestroyOrSummon.c:
     complete
     .text start:0x02237e68 end:0x022381fc
 src/usa/overlay002/Ov002_ResolveLifeEqualizer.c:
@@ -7048,7 +7048,7 @@ src/usa/overlay002/Ov002_GetFieldOrGraveFusionAction.c:
 src/usa/overlay002/Ov002_CanFuseFromFieldOrGrave.c:
     complete
     .text start:0x0223c828 end:0x0223ca50
-src/usa/overlay002/func_ov002_0223ca50.c:
+src/usa/overlay002/Ov002_ResolveFusionFromList.c:
     complete
     .text start:0x0223ca50 end:0x0223ce28
 src/usa/overlay002/Ov002_GetDeckFusionMaterialAction.c:
@@ -7772,7 +7772,7 @@ src/usa/overlay002/Ov002_ListCardsForJadeInsectWhistle.c:
 src/usa/overlay002/Ov002_ListCardsForSameAttributeHandCost.c:
     complete
     .text start:0x0224d730 end:0x0224d7cc
-src/usa/overlay002/func_ov002_0224d7cc.c:
+src/usa/overlay002/Ov002_ListGuardiansInDeck.c:
     complete
     .text start:0x0224d7cc end:0x0224d850
 src/usa/overlay002/Ov002_ListCardsForGraveEquipsForSlot.c:
@@ -7901,7 +7901,7 @@ src/usa/overlay002/Ov002_ListCardsForRockBombardment.c:
 src/usa/overlay002/Ov002_ListCardsForWroughtweiler.c:
     complete
     .text start:0x0224f73c end:0x0224f7c4
-src/usa/overlay002/func_ov002_0224f7c4.c:
+src/usa/overlay002/Ov002_ListAllCardsInGrave.c:
     complete
     .text start:0x0224f7c4 end:0x0224f828
 src/usa/overlay002/Ov002_ListCardsForPowerBond.c:
@@ -7947,7 +7947,7 @@ src/usa/overlay002/Ov002_ListCardsForLevelModulation.c:
 src/usa/overlay002/Ov002_ListCardsForWaterDragon.c:
     complete
     .text start:0x022503b0 end:0x02250458
-src/usa/overlay002/func_ov002_02250458.c:
+src/usa/overlay002/Ov002_ListDeckSet1961MonstersUpToLevel4.c:
     complete
     .text start:0x02250458 end:0x02250500
 src/usa/overlay002/Ov002_ListCardsForPotOfAvarice.c:
@@ -7956,10 +7956,10 @@ src/usa/overlay002/Ov002_ListCardsForPotOfAvarice.c:
 src/usa/overlay002/func_ov002_02250588.c:
     complete
     .text start:0x02250588 end:0x02250624
-src/usa/overlay002/func_ov002_02250624.c:
+src/usa/overlay002/Ov002_ListRevivableSet1961Monsters.c:
     complete
     .text start:0x02250624 end:0x022506d8
-src/usa/overlay002/func_ov002_022506d8.c:
+src/usa/overlay002/Ov002_ListGraveSet1961Monsters.c:
     complete
     .text start:0x022506d8 end:0x02250774
 src/usa/overlay002/Ov002_ListCardsForRollOut.c:
@@ -8023,7 +8023,7 @@ src/usa/overlay002/Ov002_ListCardsForDestinySignal.c:
 src/usa/overlay002/Ov002_ListCardsForDTime.c:
     complete
     .text start:0x02251a2c end:0x02251ac8
-src/usa/overlay002/func_ov002_02251ac8.c:
+src/usa/overlay002/Ov002_ListType17HandMonsterGoingToGrave.c:
     complete
     .text start:0x02251ac8 end:0x02251b54
 src/usa/overlay002/Ov002_ListCardsForVisibleRemovedSameType.c:
@@ -8163,10 +8163,10 @@ src/usa/overlay002/Ov002_AddCountersToActiveCards.c:
 src/usa/overlay002/Ov002_TriggerEffectFromCounter.c:
     complete
     .text start:0x022538b8 end:0x02253a10
-src/usa/overlay002/func_ov002_02253a10.c:
+src/usa/overlay002/Ov002_QueueMarkPlayerActiveCardsById.c:
     complete
     .text start:0x02253a10 end:0x02253a84
-src/usa/overlay002/func_ov002_02253a84.c:
+src/usa/overlay002/Ov002_QueueMarkBothPlayersActiveCardsById.c:
     complete
     .text start:0x02253a84 end:0x02253b04
 src/usa/overlay002/Ov002_TriggerMarkedCardEffect.c:
@@ -8435,7 +8435,7 @@ src/usa/overlay002/Ov002_GetActiveSelectionKind.c:
 src/usa/overlay002/Ov002_StartLocalSelection.c:
     complete
     .text start:0x022591d0 end:0x02259204
-src/usa/overlay002/func_ov002_02259204.c:
+src/usa/overlay002/Ov002_StartKind7LocalSelection.c:
     complete
     .text start:0x02259204 end:0x0225923c
 
@@ -8705,14 +8705,14 @@ src/usa/overlay002/Ov002_EndPhaseSpiritMonsters.c:
 src/usa/overlay002/Ov002_EndPhaseGodCards.c:
     complete
     .text start:0x02263a6c end:0x02263b7c
-src/usa/overlay002/func_ov002_02263b7c.c:
+src/usa/overlay002/Ov002_TriggerEndPhaseNeosFusions.c:
     complete
     .text start:0x02263b7c end:0x02263ce4
-src/usa/overlay002/func_ov002_02263ce4.c:
+src/usa/overlay002/Ov002_TriggerEndPhaseNeosFusionsWithZero.c:
     complete
     .text start:0x02263ce4 end:0x02263cf4
 
-src/usa/overlay002/func_ov002_02263cf4.c:
+src/usa/overlay002/Ov002_TriggerEndPhaseNeosFusionsWithOne.c:
     complete
     .text start:0x02263cf4 end:0x02263d04
 
@@ -9136,7 +9136,7 @@ src/usa/overlay002/Ov002_StandbyCard5952.c:
     complete
     .text start:0x0226754c end:0x0226755c
 
-src/usa/overlay002/func_ov002_0226755c.c:
+src/usa/overlay002/Ov002_TriggerStandbyLevelUpEffects.c:
     complete
     .text start:0x0226755c end:0x02267810
 src/usa/overlay002/Ov002_TriggerSavedStandbyEffect.c:
@@ -9741,7 +9741,7 @@ src/usa/overlay002/Ov002_StartFlipSummon.c:
 src/usa/overlay002/Ov002_StartSpecialSummon.c:
     complete
     .text start:0x0227ab74 end:0x0227acc8
-src/usa/overlay002/func_ov002_0227acc8.c:
+src/usa/overlay002/Ov002_StartSpecialSummonAskPosition.c:
     complete
     .text start:0x0227acc8 end:0x0227acdc
 
@@ -9767,7 +9767,7 @@ src/usa/overlay002/Ov002_AiWeighBattlePosition.c:
 src/usa/overlay002/Ov002_AiChooseSlotPosition.c:
     complete
     .text start:0x0227b28c end:0x0227b7cc
-src/usa/overlay002/func_ov002_0227b7cc.c:
+src/usa/overlay002/Ov002_AiPrefersDefenceWhenFaceDown.c:
     complete
     .text start:0x0227b7cc end:0x0227b870
 src/usa/overlay002/Ov002_AiChooseHandMonsterPosition.c:
@@ -9824,7 +9824,7 @@ src/usa/overlay002/Ov002_AiRateLifeGain.c:
 src/usa/overlay002/Ov002_AiPrefersDiscard.c:
     complete
     .text start:0x0227da20 end:0x0227dbf4
-src/usa/overlay002/func_ov002_0227dbf4.c:
+src/usa/overlay002/Ov002_AiIsMultipleAttackMonster.c:
     complete
     .text start:0x0227dbf4 end:0x0227dc7c
 src/usa/overlay002/Ov002_AiCountEnabledMonstersByTest.c:
@@ -10013,7 +10013,7 @@ src/usa/overlay002/Ov002_AiPredictSummonedStats.c:
 src/usa/overlay002/Ov002_AiChooseSummonPosition.c:
     complete
     .text start:0x022861bc end:0x0228624c
-src/usa/overlay002/func_ov002_0228624c.c:
+src/usa/overlay002/Ov002_AiPrefersMonsterForSummonOrSet.c:
     complete
     .text start:0x0228624c end:0x022863c0
 src/usa/overlay002/Ov002_AiPickMonsterToSummonOrSet.c:
@@ -10408,13 +10408,13 @@ src/usa/overlay002/Ov002_AiPickRandomSlot.c:
 src/usa/overlay002/Ov002_AiPickBackRowTarget.c:
     complete
     .text start:0x0228ca98 end:0x0228ccb0
-src/usa/overlay002/func_ov002_0228ccb0.c:
+src/usa/overlay002/Ov002_AiPickPriorityOrStrongSlot.c:
     complete
     .text start:0x0228ccb0 end:0x0228ce84
 src/usa/overlay002/Ov002_AiPickWeakNonPrioritySlot.c:
     complete
     .text start:0x0228ce84 end:0x0228cf9c
-src/usa/overlay002/func_ov002_0228cf9c.c:
+src/usa/overlay002/Ov002_AiPickExpendableSlot.c:
     complete
     .text start:0x0228cf9c end:0x0228d434
 src/usa/overlay002/Ov002_AiPickDiscard.c:
@@ -10726,7 +10726,7 @@ src/usa/overlay002/Ov002_AiUsesMysticBox.c:
     complete
     .text start:0x02292f98 end:0x02292fdc
 
-src/usa/overlay002/func_ov002_02292fdc.c:
+src/usa/overlay002/Ov002_AiUsesControlEquip.c:
     complete
     .text start:0x02292fdc end:0x022930e4
 src/usa/overlay002/Ov002_AiUsesFallingDown.c:
@@ -10844,7 +10844,7 @@ src/usa/overlay002/Ov002_AiShouldReplaceHand.c:
 src/usa/overlay002/Ov002_AiUsesMagicalMallet.c:
     complete
     .text start:0x02294718 end:0x02294828
-src/usa/overlay002/func_ov002_02294828.c:
+src/usa/overlay002/Ov002_AiUsesMassSummonFromRemoved.c:
     complete
     .text start:0x02294828 end:0x022948e4
 src/usa/overlay002/Ov002_AiUsesReturnFromTheDifferentDimension.c:
@@ -11015,7 +11015,7 @@ src/usa/overlay002/Ov002_AiUsesCard6483.c:
     complete
     .text start:0x02295c78 end:0x02295cd0
 
-src/usa/overlay002/func_ov002_02295cd0.c:
+src/usa/overlay002/Ov002_AiUsesDestroyFittingSlots.c:
     complete
     .text start:0x02295cd0 end:0x02295db4
 src/usa/overlay002/Ov002_AiUsesCard6250.c:
@@ -11172,7 +11172,7 @@ src/usa/overlay002/Ov002_AiUsesThunderCrash.c:
 src/usa/overlay002/Ov002_AiUsesMagicalBlast.c:
     complete
     .text start:0x02296e94 end:0x02296f40
-src/usa/overlay002/func_ov002_02296f40.c:
+src/usa/overlay002/Ov002_AiShouldSkipActivation.c:
     complete
     .text start:0x02296f40 end:0x02297048
 src/usa/overlay002/Ov002_AiTryActivateCard.c:
@@ -11515,7 +11515,7 @@ src/usa/overlay002/Ov002_GetDialogTop.c:
 src/usa/overlay002/Ov002_DoesDialogCaptureInput.c:
     complete
     .text start:0x022a15ec end:0x022a1674
-src/usa/overlay002/func_ov002_022a1674.c:
+src/usa/overlay002/Ov002_IsDialogVisible.c:
     complete
     .text start:0x022a1674 end:0x022a1760
 src/usa/overlay002/Ov002_IsDialogBlocking.c:

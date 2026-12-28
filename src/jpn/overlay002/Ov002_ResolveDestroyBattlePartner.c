@@ -19,7 +19,7 @@ int Ov002_ResolveDestroyBattlePartner(Ov002Effect *effect) {
         int other;
         int row;
         int copy;
-        if (BATTLE.sides[0].packed == ((DestructionEvent *)&effect->value)->copy) {
+        if (BATTLE.sides[0].packed == effect->departure.copy) {
             other = 1;
         } else {
             other = 0;

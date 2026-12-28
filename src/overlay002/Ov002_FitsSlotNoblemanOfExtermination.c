@@ -18,7 +18,7 @@ int Ov002_FitsSlotNoblemanOfExtermination(Ov002Effect *effect, int player, int s
     if (Ov002_CanTargetSlot(effect, player, slot) == 0) {
         return 0;
     }
-    if (func_ov002_021c2084(effect, player, slot, 1) == 0) {
+    if (Ov002_CanEffectDestroySlot(effect, player, slot, 1) == 0) {
         return 0;
     }
     return SLOT(player, slot).faceUp == 0;

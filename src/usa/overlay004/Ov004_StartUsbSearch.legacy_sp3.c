@@ -17,7 +17,7 @@ int Ov004_StartUsbSearch(UsbApCallback callback) {
     gOv004_UsbSearch->callback = callback;
     gOv004_UsbSearch->scanStart = OS_GetTick();
 
-    if (WM_Initialize(gOv004_UsbSearch, (WmCallback)Ov004_HandleUsbScan, 3) == 2) {
+    if (WM_Initialize(gOv004_UsbSearch, Ov004_HandleUsbScan, 3) == 2) {
         do {
             WM_ReadStatus(&gOv004_UsbSearch->status);
         } while (gOv004_UsbSearch->status.state != 2);

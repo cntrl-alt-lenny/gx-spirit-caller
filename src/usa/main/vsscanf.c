@@ -1,18 +1,15 @@
-typedef struct {
-    const char *text;
-    int cursor;
-} Input;
+#include "game/string_source.h"
 
 extern int __StringRead(void *, int, int);
-extern int __sformatter(int (*read)(void *, int, int), Input *context, const char *format,
+extern int __sformatter(CharSource read, void *context, const char *format,
         char *args, int secure);
 
 int vsscanf(const char *src, const char *format, char *args) {
-    Input in;
+    StringSource in;
 
-    in.text = src;
+    in.cursor = src;
     if (src && *src) {
-        in.cursor = 0;
+        in.atEnd = 0;
         return __sformatter(__StringRead, &in, format, args, 0);
     }
     return -1;

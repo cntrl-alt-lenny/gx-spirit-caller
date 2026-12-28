@@ -11,7 +11,7 @@ extern void DwcMatch_OnReportError(int error, char *message, void *user);
 extern int DwcMatch_CountReportEntries(int kind, void *user);
 extern void DwcMatch_ListReportKeys(int kind, GsReportKeyList *keys, void *user);
 extern void DwcMatch_SkipGroup2KeyReport(int key, int index, GsReportBuffer *report, void *user);
-extern void func_02049fac(int key, int index, GsReportBuffer *report, void *user);
+extern void DwcMatch_SkipPlayerValueReport(int key, int index, GsReportBuffer *report, void *user);
 extern void DwcMatch_WriteReportValue(int key, GsReportBuffer *report, void *user);
 
 /* Starts reporting this console to the server list under `profileId`; it stands there only some
@@ -32,7 +32,7 @@ int DwcMatch_InitServerReporting(int profileId) {
 
         result = GsReport_InitReporting(&work->report, socketHandle, port,
                                         nameWork->gameName, DWC_MATCH->secretKey, 1, 1,
-                                        DwcMatch_WriteReportValue, func_02049fac,
+                                        DwcMatch_WriteReportValue, DwcMatch_SkipPlayerValueReport,
                                         DwcMatch_SkipGroup2KeyReport, DwcMatch_ListReportKeys,
                                         DwcMatch_CountReportEntries, DwcMatch_OnReportError, 0);
         if (result == 0) break;

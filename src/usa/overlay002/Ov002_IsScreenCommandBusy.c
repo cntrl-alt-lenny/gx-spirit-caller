@@ -4,7 +4,7 @@
 extern int Ov002_IsDialogBlocking(Ov002Dialog *dialog);
 extern int Ov002_IsDuelBannerActive(Ov002Banner *banner);
 extern int Ov002_IsBoardBusy(Ov002BoardView *board);
-extern int Ov002_AreBoardCardsMoving(Ov002BoardEntries *field);
+extern int Ov002_AreBoardCardsMoving(Ov002BoardEntries *board);
 extern int Ov002_IsDuelStatusBusy(Ov002DuelStatus *status);
 extern Ov002BoardView gOv002_BoardView;
 extern Ov002Dialog gOv002_Dialog;

@@ -7,15 +7,9 @@
 
 #include <nitro/types.h>
 
-typedef struct OSThread OSThread;
-typedef struct OSMutex OSMutex;
+#include <nitro/os_thread_queue.h>
 
-/* Threads that wait for something, 8 bytes. Evidence: OSi_RemoveSpecifiedLinkFromQueue unlinks from
- * both ends. */
-typedef struct OSThreadQueue {
-    OSThread *head;
-    OSThread *tail;
-} OSThreadQueue;
+typedef struct OSMutex OSMutex;
 
 /* The mutexes that a thread holds, 8 bytes. Evidence: OSi_EnqueueTail adds at the tail. */
 typedef struct OSMutexQueue {

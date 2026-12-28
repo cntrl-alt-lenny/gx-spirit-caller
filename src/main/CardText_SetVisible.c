@@ -40,7 +40,7 @@ void CardText_SetVisible(int active) {
         GX_LoadBGPltt(gTextPalette, 0x20, 0x20);
     }
     {
-        BackgroundLoad load;
+        GraphicsLoadRequest load;
         void *file = File_Load(gCardTextPageIconsPath, 4, 0);
 
         GraphicsLoad_Init(&load);
@@ -53,7 +53,7 @@ void CardText_SetVisible(int active) {
         Task_Invoke(file);
     }
     if (Link_GetKind()) {
-        BackgroundLoad load;
+        GraphicsLoadRequest load;
         void *file = File_Load(Link_GetKind() == 2 ? gCardTextWifiIconsPath : gCardTextWirelessIconsPath, 4, 0);
 
         GraphicsLoad_Init(&load);

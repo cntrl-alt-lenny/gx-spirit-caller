@@ -1,21 +1,15 @@
 #include <nitro/mi.h>
 
-typedef struct {
-    char *name;
-    char **aliases;
-    unsigned short addrtype;
-    unsigned short length;
-    unsigned int **addr_list;
-} hostent_0206ebe8_t;
+#include "../game/datagrams.h"
 
 extern char gSocHostEntryName[];
-extern hostent_0206ebe8_t gSocHostEntry;
+extern HostEntry gSocHostEntry;
 extern unsigned int *gSocHostAddressList[2];
 extern unsigned int gSocHostAddress;
 extern unsigned int SOCL_Resolve(char *name);
-extern int STD_CopyLString(void *dst, void *src, int size);
+extern int STD_CopyLString(char *dst, const char *src, int size);
 
-hostent_0206ebe8_t *SOC_GetHostByName(char *name) {
+HostEntry *SOC_GetHostByName(char *name) {
     unsigned int addr = SOCL_Resolve(name);
     unsigned int net;
 
@@ -28,9 +22,9 @@ hostent_0206ebe8_t *SOC_GetHostByName(char *name) {
         24) & 0xff000000);
     gSocHostEntry.name = gSocHostEntryName;
     gSocHostEntry.aliases = 0;
-    gSocHostEntry.addrtype = 2;
-    gSocHostEntry.length = 4;
-    gSocHostEntry.addr_list = gSocHostAddressList;
+    gSocHostEntry.addressType = 2;
+    gSocHostEntry.addressLength = 4;
+    gSocHostEntry.addresses = gSocHostAddressList;
     gSocHostAddressList[0] = &gSocHostAddress;
     gSocHostAddressList[1] = 0;
     gSocHostAddress = net;

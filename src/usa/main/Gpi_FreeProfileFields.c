@@ -10,7 +10,9 @@
  */
 #include "../game/buddy_service.h"
 
-void Gpi_FreeProfileFields(GpProfile *profile) {
+void Gpi_FreeProfileFields(void *item) {
+    GpProfile *profile = item;
+
     if (profile->buddy != 0) {
         GsMem_Free(profile->buddy->statusString);
         profile->buddy->statusString = 0;

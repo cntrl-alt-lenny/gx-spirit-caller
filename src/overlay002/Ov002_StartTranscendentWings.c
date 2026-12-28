@@ -1,7 +1,7 @@
 #include "game/ov002_effect_steps.h"
 
 extern int Ov002_SendSlotWithoutSourceId(Ov002Effect *effect, int player, int slot);
-extern int Ov002_GetHandSendCostCount(unsigned short *p);
+extern int Ov002_GetHandSendCostCount(Ov002Effect *effect);
 extern int Ov002_IsTargetPicked(void);
 extern void Ov002_RequestSendHandAsCost(int player, int count, int monstersOnly, int spellsOnly);
 
@@ -23,7 +23,7 @@ int Ov002_StartTranscendentWings(Ov002Effect *effect) {
             return 0;
         }
     case 2:
-        Ov002_RequestSendHandAsCost(effect->player, Ov002_GetHandSendCostCount(&effect->id), 0, 0);
+        Ov002_RequestSendHandAsCost(effect->player, Ov002_GetHandSendCostCount(effect), 0, 0);
         return 1;
     default:
         return 1;

@@ -24,7 +24,7 @@ int Ov002_CountTributableMonstersExcept(int self, int excludeKey) {
     for (player = 0; player < 2; player++) {
         p = (char *)gOv002_Duel + (player & 1) * 0x868 + 0x30;
         for (slot = 0; slot < 5; slot++, p += 20) {
-            if (((struct Ov002Slot *)p)->id == 0) continue;
+            if (((Ov002CardWord *)p)->id == 0) continue;
             if (excludeKey == (u16)((u8)player | ((u8)slot << 8))) continue;
             sum += Ov002_CanTribute(self, player, slot);
         }

@@ -11,7 +11,6 @@ typedef struct TextSink {
     char *start;
 } TextSink;
 
-typedef char *ArgCursor;
 
 /* Moves past the next argument, which fills whole words, and reads it. */
 #define SLOT_SIZE(type) ((sizeof(type) + 3) & ~3)
@@ -47,7 +46,7 @@ static inline int IsLeadByte(u8 c) {
  *   %[flags][width or *][.precision or *][hh, h, l, ll] and one of  d i o u x X p c s n %
  * A specification that is not understood is copied as it stands. Two-byte characters (Shift-JIS)
  * are copied as pairs. */
-int Os_FormatTextToBuffer(char *out, u32 size, const char *format, ArgCursor args) {
+int Os_FormatTextToBuffer(char *out, u32 size, const char *format, char *args) {
     char digits[24];
     char prefix[2];
     TextSink sink;

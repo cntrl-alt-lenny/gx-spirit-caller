@@ -34,7 +34,7 @@ extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CountActiveMonstersIncludingBattle(int id);
 extern int Ov002_IsSlotProhibited(int player, int slot);
 extern int Ov002_IsCardProhibited(int cardId, int copy);
-extern int Ov002_GetDiscardCostCount(u16 *id);
+extern int Ov002_GetDiscardCostCount(Ov002Effect *effect);
 
 /* Whether an effect in force forbids to use this one. PLAYER_EFFECTS of player 0 also holds the effects
  * that count for both players. The empty branches keep the original order of the jumps. */
@@ -94,7 +94,7 @@ int Ov002_IsActivationProhibited(Ov002Effect *effect) {
         }
     }
     if (Ov002_CountActiveMonstersIncludingBattle(0x168a)) {
-        if (Ov002_GetDiscardCostCount(&effect->id)) {
+        if (Ov002_GetDiscardCostCount(effect)) {
             goto reject;
         }
     }

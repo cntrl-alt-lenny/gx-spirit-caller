@@ -2,7 +2,7 @@
 
 /* Loads the picture of a pack to one of the LIST_SLOTS places. */
 void Ov008_LoadPackPicture(int row, int slot) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     char path[32];
     u16 pack = gOv008_Shop.packs[row].id;
 

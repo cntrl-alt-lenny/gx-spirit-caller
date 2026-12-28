@@ -47,19 +47,7 @@ typedef struct {
 
 /* ---- Ramps: values that move to a target, one step each update ---- */
 
-typedef struct SoundRamp {
-    int current;                    /* 8 fraction bits */
-    int target;
-    short step;
-    short frames;                   /* left */
-} SoundRamp;                        /* 0xc bytes */
-
-typedef struct SoundShortRamp {
-    short current;                  /* 8 fraction bits */
-    short target;
-    short step;
-    short frames;                   /* left */
-} SoundShortRamp;
+#include "sound_ramp.h"
 
 /* The track volumes of one of the first four entries (gSoundTrackFades). */
 typedef struct {
@@ -70,24 +58,7 @@ typedef struct {
 
 /* ---- The playing sounds (gSoundEntries) ---- */
 
-typedef struct SoundEntry {
-    struct SoundLoadRequest *request;   /* 0x00 */
-    void *handle;                   /* 0x04: the library's handle, or a SoundStreamPlayer */
-    unsigned char unk08[0x26];
-    unsigned char pauseFrames;      /* 0x2e: fade to the pause */
-    unsigned char resumeFrames;     /* 0x2f: fade back */
-    unsigned char unk30;
-    unsigned char unk31[3];
-    unsigned int id;                /* 0x34 */
-    unsigned char unk38[0x30];
-    unsigned short flags;           /* 0x68: SOUND_ENTRY_... */
-    signed char number;             /* 0x6a: its index in gSoundEntries, below 0: free */
-    unsigned char unk6b;
-    unsigned char channel;          /* 0x6c: of a stream, the number of its player */
-    unsigned char unk6d[7];
-    unsigned short alias;           /* 0x74 */
-    unsigned char unk76[2];
-} SoundEntry;                       /* 0x78 bytes */
+#include "sound_entry.h"
 
 #define SOUND_ENTRY_COUNT 28
 
@@ -196,7 +167,7 @@ enum {
 };
 
 /* The block that lists the single waves a bank needs. */
-typedef struct {
+typedef struct SoundBankWork {
     SoundArcBlock block;
     int unk20;
     int freeSize;                   /* 0x24: room for waves, less those listed */
@@ -221,23 +192,6 @@ typedef struct SoundReadSlot {
 
 /* ---- Loading a sound ---- */
 
-/* The blocks one sound needs (gSoundLoadRequests). gSoundLoadRequests_Last names the last of them. */
-typedef struct SoundLoadRequest {
-    int unk0;
-    unsigned int soundId;           /* 0x04: 0: free */
-    unsigned int loadFlags;         /* 0x08: SOUND_LOAD_... */
-    int unkc;
-    SoundBankWork *bankWork;        /* 0x10 */
-    unsigned int fileIds[8];        /* 0x14: 0xffff ends the list */
-    SoundArcBlock *blocks[8];       /* 0x34 */
-    unsigned short droppedMask;     /* 0x54: blocks given up, to be read again */
-    signed char retries;            /* 0x56: left; Sound_UpdatePlayback counts it down */
-    unsigned char steps;            /* 0x57: SOUND_BANK_... */
-    unsigned char state;            /* 0x58: SOUND_REQUEST_... */
-    signed char refCount;           /* 0x59 */
-    unsigned char unk5a;
-    unsigned char pad5b;
-} SoundLoadRequest;                 /* 0x5c bytes */
 
 #define SOUND_LOAD_REQUEST_COUNT 32
 
@@ -295,35 +249,67 @@ typedef struct {
 #define SOUND_STREAM_HEADER_SIZE 0x40
 
 /* A place in a stream. A player's state memory starts with two of them. */
+typedef struct SoundStreamChannel {
+    short sample;
+    unsigned char index, sub;
+    unsigned int offset;
+    unsigned short filled, block;
+} SoundStreamChannel;
+
 typedef struct SoundStreamCursor {
-    unsigned int pos;
+    union { unsigned int pos; int samplePosition; };
     short blockCount;              /* 0x4 */
     unsigned short filled;          /* 0x6: samples in the buffer so far, with unkbf set */
-    unsigned char unk08[3];
-    unsigned char unk0b;
-    unsigned int pos0;              /* 0x0c: per channel */
-    unsigned short filled0;         /* 0x10: the same without unkbf, per channel */
-    unsigned short block0;          /* 0x12: 0xffff: none (guess) */
-    unsigned char unk14[3];
-    unsigned char unk17;
-    unsigned int pos1;              /* 0x18 */
-    unsigned short filled1;         /* 0x1c */
-    unsigned short block1;          /* 0x1e */
+    union {
+        SoundStreamChannel channels[2];
+        struct {
+            unsigned char unk08[3];
+            unsigned char unk0b;
+            unsigned int pos0;              /* 0x0c: per channel */
+            unsigned short filled0;         /* 0x10: the same without unkbf, per channel */
+            unsigned short block0;          /* 0x12: 0xffff: none (guess) */
+            unsigned char unk14[3];
+            unsigned char unk17;
+            unsigned int pos1;              /* 0x18 */
+            unsigned short filled1;         /* 0x1c */
+            unsigned short block1;          /* 0x1e */
+        };
+    };
 } SoundStreamCursor;                /* 0x20 bytes */
+
+typedef struct SoundAdpcmSlot {
+    int key;
+    short value;
+    unsigned char extra, sub;
+} SoundAdpcmSlot;
+
+typedef struct SoundStreamData {
+    SoundStreamCursor streams[2];
+    SoundAdpcmSlot slots[16];
+} SoundStreamData;
 
 typedef struct SoundStreamPlayer {
     struct SoundStreamPlayer **owner;   /* 0x00: the variable that holds this player */
     unsigned char strm[0x5c];       /* 0x04: the library's stream */
-    int unk60;
-    int unk64;
+    union {
+        struct { int unk60, unk64; };
+        int handles[2];
+    };
     unsigned int pos;               /* 0x68: start in ms, then the archive offset of the file */
     int channelOffset;              /* 0x6c: from the first channel's data to the second's */
     unsigned int end;               /* 0x70: in samples */
     SoundStreamHeader *header;      /* 0x74 */
-    SoundStreamCursor *cursors;     /* 0x78: 0xe0 bytes of state */
+    union {
+        SoundStreamCursor *cursors;
+        SoundStreamData *data;
+    };     /* 0x78: 0xe0 bytes of state */
     void *waveBuffer;               /* 0x7c: 0x800 bytes per channel */
     char *ringBuffer;               /* 0x80: 0x1000 bytes per channel */
-    void *extraBuffer;              /* 0x84: only for some sounds */
+    union {                         /* 0x84: ADPCM blocks, two per channel */
+        void *extraBuffer;
+        char *adpcmBytes;
+        unsigned char (*adpcm)[2][0x200];
+    };
     SoundRamp fade;                 /* 0x88: Sound_StopStream fades it to 0 */
     SoundRamp volume;               /* 0x94 */
     SoundRamp pan;                  /* 0xa0 */
@@ -352,7 +338,7 @@ enum {
     SOUND_STREAM_STOPPED = 0x1,
     SOUND_STREAM_NO_LOOP = 0x2,         /* (guess) */
     SOUND_STREAM_END_REACHED = 0x4,
-    SOUND_STREAM_COPY_PENDING = 0x10,   /* for func_0203b6b4 */
+    SOUND_STREAM_COPY_PENDING = 0x10,   /* for Sound_ApplyPendingStreamCursor */
     SOUND_STREAM_FADE_STOP = 0x1000,
     SOUND_STREAM_NOT_STARTED = 0x2000,  /* no hardware channels yet */
     SOUND_STREAM_PREPARED = 0x4000,     /* three blocks of silence were given out */
@@ -361,9 +347,9 @@ enum {
 
 /* A callback's work for the stream thread: 24 of them, free ones in gSoundFreeStreamRequests,
  * queued ones in gSoundStreamPendingRequests. */
-typedef struct {
-    void *prev;
-    void *next;
+typedef struct SoundStreamNode {
+    struct SoundStreamNode *prev;
+    struct SoundStreamNode *next;
     SoundStreamPlayer *player;      /* 0x08 */
     void *dest[2];                  /* 0x0c: per channel */
     unsigned int size;              /* 0x14 */
@@ -395,7 +381,7 @@ int Sound_SetEntryPause(SoundEntry *entry, int mode, int pauseFrames, int unk30,
 
 SoundArcBlock *Sound_FindArchiveBlock(int id);
 void *Sound_AllocateArchiveBlock(void *heap, int size, int alignment);
-void Sound_FreeArchiveBlock(SoundArcBlock *block, int unregister);
+void Sound_FreeArchiveBlock(void *memory, int unregister);
 int Sound_ReadArchiveFile(int *romBase, unsigned int id, char *dst, int size, int offset, int fileOffset);
 SoundArcBlock *Sound_AcquireWave(void *waveArc, int waveArcNo, unsigned int waveNo, int flags);
 void *Sound_PrepareBankWaveData(SoundLoadRequest *request, int bankNo, int waveArcNo, int flags);
@@ -415,7 +401,7 @@ int Sound_LoadSequence(SoundLoadRequest *request, int seqNo, int flags);
 int Sound_LoadSequenceArchive(SoundLoadRequest *request, int seqArcNo, int flags);
 
 void Sound_ResetStreamBlockFill(SoundStreamCursor *cursor);
-void func_0203b6b4(SoundStreamPlayer *player, SoundStreamCursor *source);
+void Sound_ApplyPendingStreamCursor(SoundStreamPlayer *player, SoundStreamCursor *source);
 int Sound_FillStreamBuffer(SoundStreamPlayer *player, void **dest, int index);
 
 #endif /* GAME_SOUND_H_ */

@@ -29,7 +29,7 @@ unsigned short *G2S_GetBG1ScrPtr(void);
 unsigned short *G2S_GetBG2ScrPtr(void);
 unsigned short *G2S_GetBG3ScrPtr(void);
 /* reg is the blend register of the engine. Mixes planes1 with planes2 behind them; weights go up to 16. */
-void G2x_SetBlendAlpha_(void *reg, int planes1, int planes2, int weight1, int weight2);
+void G2x_SetBlendAlpha_(volatile unsigned short *reg, int planes1, int planes2, int weight1, int weight2);
 
 #ifdef __cplusplus
 }

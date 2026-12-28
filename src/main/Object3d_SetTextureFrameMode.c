@@ -1,39 +1,23 @@
+#include "game/object3d.h"
+
 typedef struct {
     unsigned int on : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, flag : 1, b6 : 1, rest : 25;
     signed int index : 10;
     unsigned int zero : 10, value : 10, tail : 2;
 } Entry;
 
-typedef struct {
-    char pad[4];
-    unsigned short count;
-    char pad6[10];
-    unsigned short *values;
-} Group;
-
-typedef struct {
-    unsigned int count;
-    Group **groups;
-} Data;
-
-typedef struct {
-    char pad[0x98];
-    Data *data;
-    char pad9c[4];
-    Entry *entries;
-} Obj;
-
-int Object3d_SetTextureFrameMode(Obj *o, unsigned int mode, int val, int flag) {
-    if (o != 0 && o->data != 0) {
+int Object3d_SetTextureFrameMode(Object3d *o, unsigned int mode, int val, int flag) {
+    if (o != 0 && o->textureTracks != 0) {
         unsigned int i;
         int j;
-        unsigned int count = o->data->count;
-        Group *g;
+        unsigned int count = o->textureTracks->count;
+        TextureTrack *g;
         Entry *e;
 
         for (i = 0; i < count; i++) {
-            g = o->data->groups[i];
-            e = &o->entries[i];
+            Entry *entries = o->textureStates;
+            g = o->textureTracks->tracks[i];
+            e = &entries[i];
             e->on = 1;
             if (flag >= 0) {
                 e->flag = flag;
@@ -43,8 +27,8 @@ int Object3d_SetTextureFrameMode(Obj *o, unsigned int mode, int val, int flag) {
                 val = 0;
                 case 6: {
                     e->index = 0;
-                    for (j = 0; j < g->count - 1; j++) {
-                        if (g->values[j + 1] > val) {
+                    for (j = 0; j < g->keyCount - 1; j++) {
+                        if (g->frames[j + 1] > val) {
                             break;
                         }
                         e->index++;

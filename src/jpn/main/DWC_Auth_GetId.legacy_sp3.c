@@ -1,21 +1,17 @@
 #include "../game/dwc_session.h"
 
-typedef struct {
-    unsigned long long a;
-    unsigned long long b;
-    int valid;
-} Ids;
+#include "../game/console_ids.h"
 
 extern void DWCi_BM_GetWiFiInfo(DwcConsoleId *id);
 
-void DWC_Auth_GetId(Ids *out) {
+void DWC_Auth_GetId(ConsoleIds *out) {
     DwcConsoleId id;
     DWCi_BM_GetWiFiInfo(&id);
-    out->a = id.userId;
-    out->b = id.newUserId;
+    out->userId = id.userId;
+    out->newUserId = id.newUserId;
     if (id.userId == 0) {
-        out->valid = 0;
+        out->isValid = 0;
     } else {
-        out->valid = 1;
+        out->isValid = 1;
     }
 }

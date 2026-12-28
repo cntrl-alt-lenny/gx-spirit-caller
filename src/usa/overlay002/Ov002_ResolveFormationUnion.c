@@ -6,7 +6,7 @@ extern int Ov002_FindFreeMonsterZone(int player);
 extern int Ov002_FindFreeSpellZone(int player);
 extern int Ov002_CanSpecialSummon(int player);
 extern void Ov002_QueueLinkSlots(int player, u16 source, u16 target, int kind);
-extern int func_ov002_021dec64(Ov002Effect *effect, int player, int slot, int otherPlayer,
+extern int Ov002_MoveSlotByEffect(Ov002Effect *effect, int player, int slot, int otherPlayer,
         int kind);
 extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp, int position,
@@ -43,7 +43,7 @@ int Ov002_ResolveFormationUnion(Ov002Effect *effect) {
                 EFFECTS.dieAttempt = Ov002_SlotHasEffect(player, slot, 0xfb6);
                 EFFECTS.targetIndex = Ov002_FindFreeSpellZone(effect->player);
                 if (EFFECTS.targetIndex >= 0) {
-                    func_ov002_021dec64(effect, player, slot, player, EFFECTS.targetIndex);
+                    Ov002_MoveSlotByEffect(effect, player, slot, player, EFFECTS.targetIndex);
                     Ov002_QueueLinkSlots(effect->player,
                             (u16)((u8)player | ((u8)EFFECTS.targetIndex << 8)),
                             (u16)((u8)otherPlayer | ((u8)otherSlot << 8)), 11);

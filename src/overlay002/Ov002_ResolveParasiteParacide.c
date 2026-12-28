@@ -1,6 +1,6 @@
 #include "game/ov002_chain.h"
 
-extern int Ov002_FindInHand(u32 player, u32 copy);
+extern int Ov002_FindInHand(int player, u32 copy);
 extern int Ov002_CountFreeMonsterZones(int arg0);
 extern int Ov002_FindFreeMonsterZone(int arg0);
 extern int Ov002_CanSpecialSummon(int a);

@@ -1,6 +1,6 @@
 #include <nitro/mi.h>
 
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 void NNSi_G2dSrtcSetInitialValue(G2dSrtControl *control) {
     MIi_CpuClear16(0, &control->scaleX, 24);

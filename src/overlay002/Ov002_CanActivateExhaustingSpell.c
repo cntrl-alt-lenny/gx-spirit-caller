@@ -1,3 +1,5 @@
+#include "game/ov002_effect.h"
+
 /* Ov002_CanActivateExhaustingSpell: C-39b cross-call compare with add — return
  * helper(bit0) + helper(1-bit0) > 0.
  *
@@ -21,18 +23,9 @@
  *   pop  {r4, pc}
  */
 
-struct F022066b0_F2 {
-    unsigned short bit0 : 1;
-    unsigned short rest : 15;
-};
-struct F022066b0_Self {
-    unsigned short f0;
-    struct F022066b0_F2 f2;
-};
-
 extern int Ov002_CountSpellCountersOf(int v);
 
-int Ov002_CanActivateExhaustingSpell(struct F022066b0_Self *self) {
-    int n = Ov002_CountSpellCountersOf(self->f2.bit0);
-    return n + Ov002_CountSpellCountersOf(1 - self->f2.bit0) > 0;
+int Ov002_CanActivateExhaustingSpell(Ov002Effect *self) {
+    int n = Ov002_CountSpellCountersOf(self->player);
+    return n + Ov002_CountSpellCountersOf(1 - self->player) > 0;
 }

@@ -2,6 +2,7 @@
 
 extern int Dwc_StepDisconnect(void);
 
-int Wifi_StepDisconnect(void *p) {
+struct WifiSession;
+int Wifi_StepDisconnect(struct WifiSession *p) {
     return Dwc_StepDisconnect();
 }

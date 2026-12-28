@@ -8,12 +8,12 @@ extern int Ov002_AskForReply(int text, int replyMode);
 extern void Ov002_SendShortLinkMessage(int message, int first, int second, int third);
 extern int Ov002_HasEventReply(int player, int applyFilter);
 extern int Ov002_HasChainReply(Ov002Effect *link, int player, int applyFilter);
-extern void Ov002_FormatEventReplyPrompt(unsigned short *prompt);
+extern void Ov002_FormatEventReplyPrompt(char *prompt);
 extern void Ov002_StartLocalSelection(int kind);
 extern int Ov002_AiChooseEventReply(int player, Ov002Effect *previous);
 extern int Ov002_AiChooseChainReply(int player, Ov002Effect *link);
-extern void Ov002_CopyDialogText(void *destination, unsigned int text);
-extern void Ov002_AppendDialogText(void *destination, unsigned int text);
+extern void Ov002_CopyDialogText(char *destination, unsigned int text);
+extern void Ov002_AppendDialogText(char *destination, unsigned int text);
 extern void Ov002_FormatText(char *destination, int format, const char *replacement);
 
 int Ov002_AnswerLinkReplyRequest(void) {
@@ -70,7 +70,7 @@ int Ov002_AnswerLinkReplyRequest(void) {
                 Ov002_AppendDialogText(prompt, 0xce);
                 promptMode = 0;
             } else {
-                Ov002_FormatEventReplyPrompt((unsigned short *)prompt);
+                Ov002_FormatEventReplyPrompt(prompt);
                 promptMode = Ov002_HasEventReply(player, 1) + 1;
             }
         }

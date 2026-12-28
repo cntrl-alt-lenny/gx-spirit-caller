@@ -7,10 +7,10 @@ enum { GRAND_TIKI_ELDER = 0x13e5, MELCHID_THE_FOUR_FACE_BEAST = 0x13e7 };
 
 extern char *Card_GetName(int id);
 extern void Ov002_ShowPrompt(int player, int text);
-extern void func_ov002_02259204(Ov002AiFilter filter);
+extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_FilterTributeForCard5097(int player, int area, int index);
-extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
+extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
 
 extern void Ov002_FormatText(char *destination, int format, const char *replacement);
 
@@ -28,7 +28,7 @@ int Ov002_ChooseTributesForCard5097(void) {
             Ov002_FormatText(templateText, 0xda, Card_GetName(GRAND_TIKI_ELDER));
             Ov002_FormatText(message, (int)templateText, Card_GetName(MELCHID_THE_FOUR_FACE_BEAST));
             Ov002_ShowPrompt(SUMMON.player, (int)message);
-            func_ov002_02259204(Ov002_FilterTributeForCard5097);
+            Ov002_StartKind7LocalSelection(Ov002_FilterTributeForCard5097);
         }
         gOv002_Summon_Phase.phase++;
         return 0;
@@ -52,7 +52,7 @@ int Ov002_ChooseTributesForCard5097(void) {
             Ov002_AiPickTarget(SUMMON.player, SUMMON.card, Ov002_FilterTributeForCard5097);
         } else {
             Ov002_ShowPrompt(SUMMON.player, 4);
-            func_ov002_02259204(Ov002_FilterTributeForCard5097);
+            Ov002_StartKind7LocalSelection(Ov002_FilterTributeForCard5097);
         }
         gOv002_Summon_Phase.phase++;
         return 0;

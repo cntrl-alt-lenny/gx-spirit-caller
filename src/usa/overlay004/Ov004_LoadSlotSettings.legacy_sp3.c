@@ -27,7 +27,7 @@ extern const char gOv004_PathJb3ListNsc[];            /* "char/jb3List.nsc.l" */
 
 /* Upload to the bottom display: characters of the fourth background, and its
  * screen. */
-extern void GX_LoadBG3Char(const void *src, u32 offset, u32 size);
+extern void GX_LoadBG3Char(const void *src, unsigned int offset, u32 size);
 
 static inline void *LoadFile(const char *path) {
     const char *name = Ov004_GetLanguagePath(path);

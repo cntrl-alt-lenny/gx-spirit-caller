@@ -1,6 +1,6 @@
 #include <nnsys/g3d_ge.h>
 
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 /* Sends the transform of a joint to the geometry engine, leaving out what changes nothing. */
 void NNSi_G3dSendJointSRTBasic(const G3dJointResult *joint) {

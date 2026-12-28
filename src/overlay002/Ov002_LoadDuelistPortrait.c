@@ -1,10 +1,9 @@
+#include "game/background_load.h"
 #include "game/ov002_status.h"
 #include <nitro/types.h>
 #include <nitro/os_format.h>
 
-extern int GraphicsLoad_Init(Ov002StatusLoad *load);
-extern int GraphicsLoad_Run(Ov002StatusLoad *load);
-extern int File_Exists(void *path);
+extern int File_Exists(const char *path);
 extern void *File_Load(const char *path, int alignment, int group);
 extern void Task_Invoke(void *block);
 extern int gOv002_DuelInfo[];
@@ -20,7 +19,7 @@ extern s8 gOv002_LooksPortraitPathFormat[], gOv002_DuelistPortraitPathFormat[], 
  * looks word: gSharedState's for the other side, gSave's for the local one. */
 void Ov002_LoadDuelistPortrait(Ov002StatusPanel *self, int side, int expression) {
     s8 path[32];
-    Ov002StatusLoad load;
+    GraphicsLoadRequest load;
 
     void *file;
     self->expressions[side] = expression;
@@ -48,8 +47,8 @@ void Ov002_LoadDuelistPortrait(Ov002StatusPanel *self, int side, int expression)
     GraphicsLoad_Init(&load);
     load.file = file;
     load.flags = (load.flags & ~0xf) | 4;
-    load.offset = side == LOCAL_PLAYER ? 0x400 : 0x1400;
-    load.unk10 = -1;
+    load.tileOffset = side == LOCAL_PLAYER ? 0x400 : 0x1400;
+    load.paletteOffset = -1;
     GraphicsLoad_Run(&load);
     Task_Invoke(file);
 }

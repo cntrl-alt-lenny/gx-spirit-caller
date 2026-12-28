@@ -2,36 +2,36 @@
 
 typedef unsigned int u32;
 typedef unsigned short u16;
-typedef struct { unsigned char pad[0x19]; unsigned char mode; unsigned char pad1[6]; u32 start, end, base; } Info;
-typedef struct { u32 pos; short sequence; unsigned char pad[6]; u32 offset; u16 sample; unsigned char tail[14]; } Stream;
-typedef struct { unsigned char pad[0x60]; int handles[2]; u32 base, stereo, limit; Info *info; Stream *streams; unsigned char pad7c[0x34]; u16 flags, samples; unsigned char padb4[4]; u16 channels; unsigned char padba[4]; unsigned char stride; } Obj;
+#include "../game/sound.h"
 extern int File_ReadRomLocked(int *pos, int offset, void *buf, int count);
-int Sound_ReadStreamPcm(Obj *self, char **buffers, int index) {
+int Sound_ReadStreamPcm(SoundStreamPlayer *self, void **buffers, int index) {
     int i = 0;
-    Stream *base = &self->streams[index];
-    int samples = self->samples;
-    u32 stride = self->stride;
+    SoundStreamCursor *base = &self->cursors[index];
+    int samples = self->blockSamples;
+    u32 stride = self->sampleBytes;
     int done;
-    Stream *stream = base;
+    unsigned char *row = (unsigned char *)base;
     int total = 0;
     int *handle = &self->handles[index];
     do {
-        u32 offset = stream->offset;
-        done = stream->sample;
+        /* Keep the eight-byte cursor prefix in the load offsets as the row advances. */
+        SoundStreamChannel *channel = (SoundStreamChannel *)(row + 8);
+        u32 offset = channel->offset;
+        done = channel->filled;
         if (done < samples) {
             int last = 0;
             int count = samples - done;
             char *dest;
             u32 source;
             int bytes;
-            if (offset + count >= self->limit) {
+            if (offset + count >= self->end) {
                 last = 1;
-                count = self->limit - offset;
+                count = self->end - offset;
             }
-            dest = buffers[i] + done * stride;
+            dest = (char *)buffers[i] + done * stride;
             bytes = count * stride;
-            source = self->info->base + self->base + offset * stride;
-            if (i != 0) source += self->stereo;
+            source = self->header->dataOffset + self->pos + offset * stride;
+            if (i != 0) source += self->channelOffset;
             if (index == 0) {
                 int lines = 0xb6 - *(volatile u16 *)0x04000006;
                 if (lines <= -42) lines += 0x107;
@@ -39,27 +39,27 @@ int Sound_ReadStreamPcm(Obj *self, char **buffers, int index) {
             }
             if (!File_ReadRomLocked(handle, source, dest, bytes)) return 0;
             done += count;
-            stream->offset += count;
-            stream->sample = done;
+            channel->offset += count;
+            channel->filled = done;
             if (last) {
-                stream->offset = self->info->start;
-                if (self->info->mode == 0) {
+                channel->offset = self->header->loopStart;
+                if (self->header->unk19 == 0) {
                     int remain = samples - count;
                     if (remain > 0) MI_CpuFill8(dest + bytes, 0, remain * stride);
                     done = samples;
-                    stream->sample = (u16)samples;
-                    stream->offset = self->info->end;
+                    channel->filled = (u16)samples;
+                    channel->offset = self->header->sampleCount;
                     self->flags |= 2;
                 }
             }
         }
         total += done;
         i++;
-        stream = (Stream *)((char *)stream + 12);
-    } while (i < self->channels);
-    if (total != samples * self->channels) return 0;
-    base->pos = base->offset;
-    base->sequence++;
+        row += sizeof(*channel);
+    } while (i < self->channelCount);
+    if (total != samples * self->channelCount) return 0;
+    base->pos = base->pos0;
+    base->blockCount++;
     return 1;
 }
 

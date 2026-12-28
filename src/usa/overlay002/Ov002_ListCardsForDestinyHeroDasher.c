@@ -1,14 +1,6 @@
+#include "../game/ov002_event_detail.h"
 #include "../game/ov002_effect_steps.h"
 
-/* The details of event 25, as Ov002_QueueDrawCards records them. */
-typedef struct {
-    u32 copy : 9;
-    u32 player : 1;
-    u32 hasReason : 1;
-    u32 : 21;
-} DrawEvent;
-
-extern DrawEvent gOv002_Chain_EventDetails[];
 extern int Card_IsMonster(int id);
 extern int Ov002_CanSpecialSummonCard(int player, int cardId);
 
@@ -21,7 +13,7 @@ void Ov002_ListCardsForDestinyHeroDasher(int player, int unusedCard, int filter)
     int id;
     unsigned int i;
     u8 *cursor;
-    DrawEvent *event;
+    Ov002EventDetail *event;
     unsigned int count;
     int copy;
     int offset;
@@ -44,8 +36,8 @@ void Ov002_ListCardsForDestinyHeroDasher(int player, int unusedCard, int filter)
         event = gOv002_Chain_EventDetails;
         do {
             /* cursor moves a byte at a time, so this reads events[i]. */
-            if (((Ov002Chain *)cursor)->events[0] == 0x19 && side == event->player &&
-                    copy == event->copy) {
+            if (((Ov002Chain *)cursor)->events[0] == 0x19 && side == event->draw.player &&
+                    copy == event->draw.copy) {
                 Ov002_AddToCardList(side, HAND, index);
                 break;
             }

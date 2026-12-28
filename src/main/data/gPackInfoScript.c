@@ -1,9 +1,9 @@
 /* gPackInfoScript: the script that Ov006_ShowPackInfo opens. */
 #include "game/script_player.h"
 
-extern char data_020fda60[];
-extern char data_020fdacc[];
-extern char data_020fdb48[];
+extern char gPackInfoModel0Commands[];
+extern char gPackInfoModel1Commands[];
+extern char gPackInfoModel2Commands[];
 
 struct {
     unsigned int begin;
@@ -12,9 +12,9 @@ struct {
 } gPackInfoScript = {
     SCRIPT_BEGIN,
     {
-        { data_020fda60, 3 },
-        { data_020fdacc, 3 },
-        { data_020fdb48, 3 },
+        { gPackInfoModel0Commands, 3 },
+        { gPackInfoModel1Commands, 3 },
+        { gPackInfoModel2Commands, 3 },
     },
     SCRIPT_END,
 };

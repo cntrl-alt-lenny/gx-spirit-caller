@@ -1,6 +1,7 @@
 /* Align the start of the heap to four bytes before checking the remaining space. */
-extern void *NNS_FndCreateFrmHeapEx(void *start, int len, int flags);
-extern int InitHeap(void *pool, void *heap);
+extern void *NNS_FndCreateFrmHeapEx(void *start, unsigned int len, unsigned short flags);
+struct SndHeap;
+extern int InitHeap(struct SndHeap *pool, void *heap);
 extern void NNS_FndDestroyFrmHeap(void *heap);
 
 void *NNS_SndHeapCreate(char *ptr, int size) {
@@ -23,7 +24,7 @@ void *NNS_SndHeapCreate(char *ptr, int size) {
         return 0;
     }
 
-    if (InitHeap(aligned, heap) != 0) {
+    if (InitHeap((struct SndHeap *)aligned, heap) != 0) {
         return aligned;
     }
 

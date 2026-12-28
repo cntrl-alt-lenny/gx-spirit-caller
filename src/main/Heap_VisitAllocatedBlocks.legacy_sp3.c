@@ -22,24 +22,15 @@
  *     pop   {r4, r5, r6, r7, pc}
  */
 
-typedef void (*fn_0207d320_t)(void *data, void *head, int arg);
+#include "game/library_objects.h"
 
-typedef struct node_0207d320 {
-    char                    _pad[0xc];
-    struct node_0207d320   *next;       /* +0xc */
-} node_0207d320_t;
-
-typedef struct {
-    char               _pad[0x2c];
-    node_0207d320_t   *first;           /* +0x2c */
-} head_0207d320_t;
-
-void Heap_VisitAllocatedBlocks(head_0207d320_t *head, fn_0207d320_t fn, int arg) {
-    node_0207d320_t *n = head->first;
+void Heap_VisitAllocatedBlocks(FndHeapHead *head, void (*fn)(void *block, void *heap, int group), int arg) {
+    FndExpHeapBody *body = (FndExpHeapBody *)(head + 1);
+    FndMBlock *n = body->usedList.head;
     if (n == 0) return;
     do {
-        node_0207d320_t *next = n->next;
-        fn((char *)n + 0x10, head, arg);
+        FndMBlock *next = n->next;
+        fn(n + 1, head, arg);
         n = next;
     } while (n != 0);
 }

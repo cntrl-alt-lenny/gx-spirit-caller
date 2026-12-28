@@ -6,7 +6,7 @@ extern unsigned int Card_GetType(int id);
 extern int Card_GetMaxCounters(int card);
 
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-extern int func_ov002_021b9e00(int arg0, int arg1);
+extern int Ov002_GetSlotSpellCounterCount(int arg0, int arg1);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 extern int Ov002_CountActiveCards(int id);
@@ -22,7 +22,7 @@ extern int Ov002_CountInHandByType(int player, int type);
 extern int Ov002_CountInHand(int player, int cardId);
 extern int Ov002_CountListableCards(int player, int card, int filter);
 extern int Ov002_CanStillEnterBattlePhase(int player);
-extern int func_ov002_0227b8bc(int id);
+extern int Ov002_AiPrefersDefenceWhenFaceDown(int id);
 extern int Ov002_AiIsCreatureSwapCandidate(int cardId);
 extern int Ov002_AiFindWeakestMonster(int viewer, int player, int exclude, int useAttack,
         int useDefence);
@@ -167,7 +167,7 @@ int Ov002_AiGetCardPositionPreference(int player, int id, int faceUp, int specia
     case APPRENTICE_MAGICIAN:
         for (i = 0; i < FIELD_SLOT; i++) {
             temp = Card_GetMaxCounters(Ov002_GetSlotCardId(player, i));
-            if (temp != 0 && func_ov002_021b9e00(player, i) < temp) {
+            if (temp != 0 && Ov002_GetSlotSpellCounterCount(player, i) < temp) {
                 return AI_ATTACK_POSITION;
             }
         }
@@ -294,7 +294,7 @@ int Ov002_AiGetCardPositionPreference(int player, int id, int faceUp, int specia
             CREATURE_SWAP) != 0 && Ov002_AiIsCreatureSwapCandidate(id) != 0) {
         return AI_ATTACK_POSITION;
     }
-    if (faceUp == 0 && func_ov002_0227b8bc(id) != 0) {
+    if (faceUp == 0 && Ov002_AiPrefersDefenceWhenFaceDown(id) != 0) {
         return AI_DEFENCE_POSITION;
     }
     return AI_UNDECIDED;

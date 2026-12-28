@@ -5,8 +5,8 @@ extern void Ov002_ShowPrompt(int player, int text);
 extern int Ov002_IsTargetPicked(void);
 extern void Ov002_DiscardHandCardAsCost(int arg0, int arg1);
 extern int Ov002_FilterTheTrickyDiscard(int player, int area, int handIndex);
-extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
-extern void func_ov002_02259204(Ov002AiFilter filter);
+extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
+extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 
 /* Keep the separate branches for the original order of the selection and retry paths. */
 int Ov002_PayTheTrickyCost(void) {
@@ -37,7 +37,7 @@ chooseDiscard: {
     goto waitForChoice;
 askPlayer:
     Ov002_ShowPrompt((int)player, 0xeb);
-    func_ov002_02259204(Ov002_FilterTheTrickyDiscard);
+    Ov002_StartKind7LocalSelection(Ov002_FilterTheTrickyDiscard);
     /* fallthrough */
 }
 waitForChoice:

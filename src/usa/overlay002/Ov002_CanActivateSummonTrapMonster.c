@@ -2,7 +2,7 @@
 
 extern int Ov002_FindFreeMonsterZoneUncapped(int arg0);
 extern int Ov002_CanSpecialSummon(int a);
-extern int func_ov002_021ca1e8(int unused0, int unused1);
+extern int Ov002_IsSummonTypeAllowed(int unused0, int unused1);
 extern int Ov002_IsSummonAttributeValueAllowed(int player, int attribute);
 
 int Ov002_CanActivateSummonTrapMonster(Ov002Effect *effect, Ov002Effect *unusedContext) {
@@ -37,7 +37,7 @@ int Ov002_CanActivateSummonTrapMonster(Ov002Effect *effect, Ov002Effect *unusedC
         attribute = 2;
         break;
     }
-    if (func_ov002_021ca1e8(effect->player, type) == 0) {
+    if (Ov002_IsSummonTypeAllowed(effect->player, type) == 0) {
         return 0;
     }
     if (Ov002_IsSummonAttributeValueAllowed(effect->player, attribute) != 0) {

@@ -1,4 +1,4 @@
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 /* Writes a block header over the region [region[0], region[1]). */
 FndMBlock *InitMBlock(void **region, int signature) {

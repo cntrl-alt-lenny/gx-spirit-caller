@@ -1,4 +1,5 @@
 #include "ov004_wifi.h"
+#include "game/mb_player.h"
 
 /* As in game/download_play.h, which does not fit with ov004_wifi.h. */
 typedef void (*MbChildEventCallback)(int child, int state, void *data);
@@ -6,19 +7,19 @@ typedef void (*MbChildEventCallback)(int child, int state, void *data);
 extern void OS_GetOwnerInfo(struct OwnerInfo *out);
 extern void Mb_SetChildEventCallback(MbChildEventCallback callback);
 extern int Mb_SetTransferSizes(int parentPacketSize, int maxChildren);
-extern int Mb_InitWork(void *memory, PlayerLabel *owner, u32 gameGroup, u32 groupId, u32 dma);
+extern int Mb_InitWork(void *memory, MbPlayer *owner, u32 gameGroup, u32 groupId, u32 dma);
 
 /* Prepares the host that sends the program, under this console owner's name. Ov004_StartMb starts
  * it later. */
 void Ov004_InitMb(u32 gameGroup, u32 groupId) {
-    PlayerLabel label;
+    MbPlayer label;
     ConsoleOwner owner;
 
     OS_GetOwnerInfo(&owner);
     label.colour = owner.colour;
-    label.nameChars = owner.nameChars;
-    func_02094688(owner.displayName, label.displayName, owner.nameChars << 1);
-    label.consoleNumber = 0;
+    label.nameLength = owner.nameChars;
+    func_02094688(owner.displayName, label.name, owner.nameChars << 1);
+    label.number = 0;
     {
         DownloadProgress status = {0};
         gOv004_MbWork->status = status;

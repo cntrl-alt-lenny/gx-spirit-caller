@@ -1,26 +1,19 @@
-typedef struct {
-    char        _pad[0x60];
-    short      *value;
-    short       limit;
-    short       stage;
-    char        _68[0xb];
-    signed char active;
-} obj_020358cc_t;
+#include "../game/sound_state.h"
 
 extern int Sound_SetTempo(int id, int value);
 
-void Sound_SpeedUpAsValueFalls(obj_020358cc_t *o) {
+void Sound_SpeedUpAsValueFalls(SoundEntry *o) {
     int limit;
     int value;
     int id;
 
-    if (o->active != 1) {
+    if (o->isWatched != 1) {
         return;
     }
-    limit = o->limit;
-    value = *o->value;
+    limit = o->watchedLimit;
+    value = *o->watchedValue;
     id = -1;
-    switch (o->stage) {
+    switch (o->watchedStage) {
     case 0:
         limit >>= 1;
         id = 0x20;
@@ -41,5 +34,5 @@ void Sound_SpeedUpAsValueFalls(obj_020358cc_t *o) {
         return;
     }
     Sound_SetTempo((int)o, id + 0x100);
-    o->stage++;
+    o->watchedStage++;
 }

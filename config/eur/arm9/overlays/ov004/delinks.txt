@@ -390,7 +390,7 @@ src/overlay004/Ov004_ShowFriendError.c:
     complete
     .text start:0x021d3bc0 end:0x021d3c88
 
-libs/nitro/func_ov004_021d3c88.legacy.c:
+libs/nitro/Ov004_DoNothingBeforeLeave.legacy.c:
     complete
     .text start:0x021d3c88 end:0x021d3c8c
 

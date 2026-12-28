@@ -6,7 +6,7 @@
 #include "../game/cps.h"
 
 extern void add1_be8(u8 *end);
-extern void CPSi_rc4_crypt(u8 *ctx, u8 *data, int length);
+extern void CPSi_rc4_crypt(CpsRc4 *ctx, u8 *data, int length);
 
 int make_ciphertext(CpsSsl *ssl, u8 *record) {
     int length;
@@ -60,7 +60,7 @@ int make_ciphertext(CpsSsl *ssl, u8 *record) {
     }
     record[3] = length >> 8;
     record[4] = length;
-    CPSi_rc4_crypt((u8 *)&ssl->writeCipher, record + SSL_RECORD_HEADER_SIZE, length);
+    CPSi_rc4_crypt(&ssl->writeCipher, record + SSL_RECORD_HEADER_SIZE, length);
     add1_be8(ssl->writeSequence + sizeof(ssl->writeSequence));
     return length + SSL_RECORD_HEADER_SIZE;
 }

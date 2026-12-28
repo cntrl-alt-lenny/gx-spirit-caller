@@ -1,4 +1,4 @@
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 #define SEQ_PLAYER_COUNT 16
 

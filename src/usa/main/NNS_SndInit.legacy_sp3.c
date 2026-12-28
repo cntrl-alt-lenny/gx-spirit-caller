@@ -1,10 +1,10 @@
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 #include "../game/prototypes.h"
 
 extern int gSndInitialized;
 
-extern SndSleepCallback gSndBeginSleepCallback;
-extern SndSleepCallback gSndWakeCallbackInfo;
+extern PmCallback gSndBeginSleepCallback;
+extern PmCallback gSndWakeCallbackInfo;
 extern void SND_Init(void);
 extern void NNSi_SndPlayerInit(void);
 extern signed char data_021a474c;
@@ -16,7 +16,7 @@ void NNS_SndInit(void) {
     }
     gSndInitialized = 1;
     SND_Init();
-    gSndBeginSleepCallback.func = (void (*)(void *))BeginSleep_nns_snd_main;
+    gSndBeginSleepCallback.func = BeginSleep_nns_snd_main;
     gSndBeginSleepCallback.arg = 0;
     gSndWakeCallbackInfo.func = EndSleep_nns_snd_main;
     gSndWakeCallbackInfo.arg = 0;

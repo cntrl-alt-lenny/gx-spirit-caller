@@ -6,7 +6,7 @@
  *        add r0,#1; cmp r0,#0x20; blt .L_8
  *        mvn r0,#0 ; bx lr                           ; return -1 */
 
-extern void *gDwcConnectionSlots[];
+extern struct Gt2Connection *gDwcConnectionSlots[32];
 
 int Dwc_FindFreeConnectionSlot(void) {
     int i;

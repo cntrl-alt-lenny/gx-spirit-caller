@@ -1,11 +1,11 @@
-/* Ov006_AskToFinishSideExchange: seed three status fields from a global delta, return
- * whether the delta is zero. */
-extern char data_ov006_02257428[];
-int Ov006_AskToFinishSideExchange(char *out) {
-    int d = *(unsigned short *)(data_ov006_02257428 + 0x6c)
-          - *(unsigned short *)(data_ov006_02257428 + 0x76);
-    *(int *)(out + 0x88) = 6;
-    *(int *)(out + 0x8c) = (d == 0) ? 18 : 19;
-    *(int *)(out + 0x90) = 0;
-    return d == 0 ? 1 : 0;
+#include "../game/ov006_core.h"
+
+/* The deck has to have as many cards as at the start. Returns 1 when it has. */
+int Ov006_AskToFinishSideExchange(ListPage *page) {
+    int difference = gOv006_CardStore.amounts[LIST_DECK] - gOv006_CardStore.firstAmounts[LIST_DECK];
+
+    page->request.kind = LIST_REQUEST_DIALOG;
+    page->request.a = difference == 0 ? DIALOG_FINISH_SIDE : DIALOG_SIDE_DIFFERS;
+    page->request.b = 0;
+    return difference == 0 ? 1 : 0;
 }

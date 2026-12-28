@@ -1,7 +1,7 @@
 #include "game/ov017_core.h"
 
 /* Clears both parts of the window in both maps. */
-void Ov017_HideEffectWindow(int unused0) {
+void Ov017_HideEffectWindow(ChoiceList *unused0) {
     u16 *frameMap, *textMap;
     int i, j;
 

@@ -20,9 +20,9 @@ static inline void LoadCards(ConnectScene *scene) {
 /* Loads the trade. With a console with the old game, only the upper screen, the sprites of the
  * lower one and the cards. */
 void Ov004_OpenTrade(void) {
-    BackgroundLoad upper, lower, background;
+    GraphicsLoadRequest upper, lower, background;
     u16 textPalette[16];
-    BackgroundLoad cursor;
+    GraphicsLoadRequest cursor;
     u16 palette[16];
     void *file;
     ConnectScene *scene = &gOv004_Scene;

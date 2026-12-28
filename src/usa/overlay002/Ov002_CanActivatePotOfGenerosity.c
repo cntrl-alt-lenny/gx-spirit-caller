@@ -1,3 +1,5 @@
+#include "../game/ov002_effect.h"
+
 /* Ov002_CanActivatePotOfGenerosity: two-arg helper, ge-2 bool.
  *
  * Orig (0x24, 9 ARM insns):
@@ -13,20 +15,8 @@
  *     pop   {r3, pc}
  */
 
-struct F0220b0d4_F2 {
-    unsigned short bit0 : 1;
-    unsigned short pad  : 5;
-    unsigned short tag6 : 6;
-    unsigned short rest : 4;
-};
+extern int Ov002_CountHandExceptSource(Ov002Effect *effect, int player);
 
-struct F0220b0d4_Self {
-    unsigned short f0;
-    struct F0220b0d4_F2 f2;
-};
-
-extern int Ov002_CountHandExceptSource(struct F0220b0d4_Self *self, int bit0);
-
-int Ov002_CanActivatePotOfGenerosity(struct F0220b0d4_Self *self) {
-    return Ov002_CountHandExceptSource(self, self->f2.bit0) >= 2;
+int Ov002_CanActivatePotOfGenerosity(Ov002Effect *self) {
+    return Ov002_CountHandExceptSource(self, self->player) >= 2;
 }

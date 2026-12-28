@@ -15,5 +15,5 @@ int Ov002_FitsSlotDestroyOpposingCardTarget(Ov002Effect *effect, int player, int
     if (Ov002_IsSlotUnaffectedByEffect(effect, player, targetSlot) != 0) {
         return 0;
     }
-    return (func_ov002_021c2084(effect, player, targetSlot, 1) != 0) ? 1 : 0;
+    return (Ov002_CanEffectDestroySlot(effect, player, targetSlot, 1) != 0) ? 1 : 0;
 }

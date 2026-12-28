@@ -15,9 +15,9 @@ char *SOCLi_InitSocket(Socket *socket, SocketSettings *settings) {
         recvPipe = (RecvPipe *)cursor;
         cursor = SOCLi_InitCommandPipe(cursor + sizeof(RecvPipe), (CommandPipe *)cursor,
                                        &settings->recv);
-        cursor = (char *)SOCLi_InitSocketBuffer((int)cursor, &socket->cps.recvBuffer.size,
+        cursor = SOCLi_InitSocketBuffer(cursor, &socket->cps.recvBuffer,
                                                 settings->recvBufferSize);
-        cursor = (char *)SOCLi_InitSocketBuffer((int)cursor, &socket->cps.unk50.size,
+        cursor = SOCLi_InitSocketBuffer(cursor, &socket->cps.unk50,
                                                 settings->unk08);
         recvPipe->datagramBytesLimit = settings->datagramBytesLimit;
         recvPipe->readers.head = recvPipe->readers.tail = 0;
@@ -30,11 +30,11 @@ char *SOCLi_InitSocket(Socket *socket, SocketSettings *settings) {
         sendPipe = (SendPipe *)cursor;
         cursor = SOCLi_InitCommandPipe(cursor + sizeof(SendPipe), (CommandPipe *)cursor,
                                        &settings->send);
-        cursor = (char *)SOCLi_InitSocketBuffer((int)cursor, &socket->cps.sendBuffer.size,
+        cursor = SOCLi_InitSocketBuffer(cursor, &socket->cps.sendBuffer,
                                                 settings->sendBufferSize);
-        cursor = (char *)SOCLi_InitSocketBuffer((int)cursor, &socket->cps.writeBuffer.size,
+        cursor = SOCLi_InitSocketBuffer(cursor, &socket->cps.writeBuffer,
                                                 settings->writeBufferSize);
-        cursor = (char *)SOCLi_InitSocketBuffer((int)cursor, &sendPipe->ring.size,
+        cursor = SOCLi_InitSocketBuffer(cursor, &sendPipe->ring,
                                                 settings->ringSize);
         sendPipe->writers.head = sendPipe->writers.tail = 0;
     }

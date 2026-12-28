@@ -2,7 +2,7 @@
 #include <nitro/os_irq.h>
 #include <nitro/wcm.h>
 #include <nitro/wm_state.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 #include "../game/wireless_library.h"
 
 extern int WMi_GetStatusAddress(void);

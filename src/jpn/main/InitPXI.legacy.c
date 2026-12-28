@@ -2,11 +2,11 @@
 #include <nitro/pxi.h>
 
 extern int IsCommandAvailable(void);
-extern void PxiFifoCallback(int dummy, void *arg1);
+extern void PxiFifoCallback(int slot, unsigned int data, int error);
 extern void PXI_SetFifoRecvCallback(int slot, void (*value)(int, unsigned int, int));
 
 void InitPXI(void) {
-    PXI_SetFifoRecvCallback(7, (void (*)(int, unsigned int, int))PxiFifoCallback);
+    PXI_SetFifoRecvCallback(7, PxiFifoCallback);
     if (IsCommandAvailable() == 0) {
         return;
     }

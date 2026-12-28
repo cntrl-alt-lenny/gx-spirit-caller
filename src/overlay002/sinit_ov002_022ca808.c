@@ -1,20 +1,21 @@
+struct Ov002Animation;
 /* __sinit_ov002_022ca808: sibling of src/overlay005/sinit_ov005_021b16e4.c.
  * See that file's header for the full template explanation. */
 
 #include <runtime/sinit.h>
 
-extern void Ov002_ConstructDuelEffectsStub(void *obj);
+extern void Ov002_ConstructDuelEffectsStub(struct Ov002Animation *unused0);
 extern void Ov002_DestroyDuelEffectsStub(void *obj);
 
 extern char gOv002_DuelEffectsDestructorRecord[];
-extern char gOv002_DuelEffects[];
+extern struct Ov002Animation gOv002_DuelEffects;
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin
 
 void __sinit_ov002_022ca808(void) {
-    Ov002_ConstructDuelEffectsStub(gOv002_DuelEffects);
-    __register_global_object(gOv002_DuelEffects, Ov002_DestroyDuelEffectsStub, gOv002_DuelEffectsDestructorRecord);
+    Ov002_ConstructDuelEffectsStub(&gOv002_DuelEffects);
+    __register_global_object(&gOv002_DuelEffects, Ov002_DestroyDuelEffectsStub, gOv002_DuelEffectsDestructorRecord);
 }
 
 #pragma section INIT end

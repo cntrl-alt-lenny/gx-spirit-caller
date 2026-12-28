@@ -6,7 +6,7 @@
 
 #include "game/cps.h"
 
-extern int decrypt(char *ssl, int data, int length);
+extern int decrypt(CpsSsl *ssl, u8 *data, int length);
 extern void add1_be8(u8 *end);
 
 int make_plaintext(CpsSsl *ssl, u8 *record) {
@@ -15,7 +15,7 @@ int make_plaintext(CpsSsl *ssl, u8 *record) {
     int len;
     int size;
 
-    len = decrypt((char *)ssl, (int)(record + SSL_RECORD_HEADER_SIZE),
+    len = decrypt(ssl, record + SSL_RECORD_HEADER_SIZE,
         (record[3] << 8) + record[4]);
     switch (ssl->cipherSuite) {
         case SSL_RSA_RC4_128_MD5: {

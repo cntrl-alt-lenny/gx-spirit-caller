@@ -15,6 +15,7 @@
 #ifndef GAME_OV010_CORE_H_
 #define GAME_OV010_CORE_H_
 
+#include "game/card_files.h"
 #include "ov005_core.h"
 #include "scene2d.h"
 
@@ -26,7 +27,7 @@ typedef struct {
 /* A scroll bar with values from min to max. Its base counts pixels: base.value is how far the
  * thumb is down. */
 enum { BAR_CELL_BACK, BAR_CELL_ON = 2, BAR_CELL_THUMB = 4, BAR_CELLS = 6 };  /* plain, touched */
-typedef struct {
+typedef struct RangeScrollBar {
     ScrollBar base;
     int max, min;                   /* 0x5c */
     int page;                       /* how much of it is on the screen */
@@ -156,15 +157,12 @@ enum { ANIMATION_NEW = 1, ANIMATION_NEW_GERMAN, ANIMATION_NEW_FRENCH, ANIMATION_
 
 /* The scene: what the tutorial and the puzzles share. */
 enum { MODE_TUTORIAL = 1, MODE_PUZZLES, MODE_3 };       /* nothing sets the last one */
-typedef struct {
-    int unk00[5];
-    int phase;                      /* 0: its text is drawn */
-} CardPage;                         /* the beginning of main's gCardText */
+#include "game/card_text.h"
 typedef struct {
     int mode;
     SpriteManager sprites;          /* of the upper screen */
-    int gameText[15];               /* 0x20: the first word is the language */
-    CardPage *cardPage;             /* only written here */
+    CardFiles gameText;               /* 0x20: the first word is the language */
+    CardTextState *cardPage;             /* only written here */
     int cardWeight;                 /* 0x60: how much of the card can be seen, 0 to 16 */
     int fade, fadeLength;           /* of the whole scene, from or to black */
     SceneStep next;                 /* the scene that follows; 0: back to the one before */
@@ -221,7 +219,7 @@ extern int Ov010_FadePuzzlesOut(void);
 extern int Ov010_FinishPuzzles(void);
 
 /* Main */
-extern CardPage *CardText_GetState(void);
+extern CardTextState *CardText_GetState(void);
 extern void CardText_SetVisible(int active);           /* shows or hides the card page */
 extern int CardText_HasMore(void);                 /* is there more text? */
 extern void CardText_TurnPage(void);                /* turns the page */

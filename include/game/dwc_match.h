@@ -226,7 +226,7 @@ typedef struct {
     unsigned int playerMask;    /* 0x2f0: bit per player id: fully in the match */
     const char *gameName;       /* 0x2f4 */
     const char *secretKey;      /* 0x2f8 */
-    const FriendKey *friendList; /* 0x2fc */
+    const DwcRecord *friendList; /* 0x2fc */
     int friendCount;            /* 0x300 */
     unsigned char listedFriends[64]; /* 0x304: indices into friendList (never filled here) */
     int listedFriendCount;      /* 0x344 */
@@ -334,10 +334,10 @@ typedef struct {
 } DwcDataWork;                  /* 0x614 bytes */
 
 /* The player's Wi-Fi Connection data, as saved. */
-typedef struct {
+typedef struct DwcUserData {
     int size;                   /* 0x00: 0x40 */
-    FriendKey tempLoginId;      /* 0x04: used until the account exists */
-    FriendKey loginId;          /* 0x10 */
+    DwcRecord tempLoginId;      /* 0x04: used until the account exists */
+    DwcRecord loginId;          /* 0x10 */
     int profileId;              /* 0x1c */
     unsigned int flags;         /* 0x20: bit 0: changed, to be saved */
     unsigned int gameCode;      /* 0x24 (guess) */

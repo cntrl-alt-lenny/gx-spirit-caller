@@ -7,7 +7,7 @@ static inline char *GetSubObjTiles(void) {
 
 /* Builds the lower screen: backgrounds, sprites, the characters of the play time, the status. */
 int Ov017_InitMenu(ClosetMenu *menu) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     SpriteFiles files;
     int text;
     char *tiles;

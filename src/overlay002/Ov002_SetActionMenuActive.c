@@ -1,7 +1,8 @@
+struct Ov002BoardMarkers;
 #include "game/ov002_view.h"
 
-extern char gOv002_BoardView[];
-extern void Ov002_ClearSelectableMasks(void *board);
+extern Ov002BoardView gOv002_BoardView;
+extern void Ov002_ClearSelectableMasks(struct Ov002BoardMarkers *board);
 
 void Ov002_SetActionMenuActive(Ov002ActionMenu *menu, u16 active) {
     int i = 0;
@@ -19,5 +20,5 @@ void Ov002_SetActionMenuActive(Ov002ActionMenu *menu, u16 active) {
             menu->actions[i] = -1;
         }
     }
-    Ov002_ClearSelectableMasks(gOv002_BoardView);
+    Ov002_ClearSelectableMasks(&gOv002_BoardView.markers);
 }

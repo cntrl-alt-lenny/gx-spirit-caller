@@ -1,11 +1,11 @@
 /* Decode IMA ADPCM: `count` samples of `in` from sample `start` on, continuing from `state`. */
 typedef unsigned int u32;
-typedef struct { short sample; unsigned char index, sub; int pad[2]; } State;
+#include "game/sound.h"
 
 extern char data_027e0000[];                     /* change of the step index per code */
 extern unsigned short data_027e0010[8][89];      /* step per code and step index */
 
-void Sound_DecodeAdpcm(const unsigned char *in, short *out, int count, int start, State *state) {
+void Sound_DecodeAdpcm(const unsigned char *in, short *out, int count, int start, SoundStreamChannel *state) {
     int sample = state->sample;
     int index = state->index;
     int word;

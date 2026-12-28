@@ -1,5 +1,5 @@
 /* Pointer slot. */
 
-extern char data_02101ca8;
+extern char gGsServerListQueryErrorPrefixString;
 
-char *gGsServerListQueryErrorPrefix =&data_02101ca8;
+char *gGsServerListQueryErrorPrefix =&gGsServerListQueryErrorPrefixString;

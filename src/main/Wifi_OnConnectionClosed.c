@@ -1,6 +1,6 @@
 #include "game/wifi_session.h"
 
-extern int func_02032d58(struct WifiSession *arg);          /* the host takes no new players any more */
+extern int Wifi_CloseHostToNewPlayers(struct WifiSession *arg);          /* the host takes no new players any more */
 extern int Dwc_GetPlayerCount(void);
 extern int DwcMatch_GetMatchType(void);
 extern int DwcMatch_StartReporting(void);
@@ -34,7 +34,7 @@ void Wifi_OnConnectionClosed(int error, int isLocal, int isHost, int playerId, i
         }
     } else {
         if (DwcMatch_GetMatchType() == DWC_MATCH_HOST && (session->flags & SESSION_CLOSE_MATCH)) {
-            func_02032d58(session);
+            Wifi_CloseHostToNewPlayers(session);
         }
     }
     if (session->closedCallback != 0) {

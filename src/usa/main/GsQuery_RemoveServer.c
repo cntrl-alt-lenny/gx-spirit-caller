@@ -7,21 +7,11 @@
  * predicated reload sequence (ldr r1,[r0] twice, cmp head==node /
  * tail==node) is the risky part.
  */
-typedef struct Node Node;
-struct Node {
-    char  _pad_00[0x20];
-    Node *next;       /* +0x20 */
-};
-typedef struct List List;
-struct List {
-    Node *head;       /* +0x00 */
-    Node *tail;       /* +0x04 */
-    int   count;      /* +0x08 */
-};
+#include "../game/datagrams.h"
 
-int GsQuery_RemoveServer(List *list, Node *key) {
-    Node *prev = 0;
-    Node *cur  = list->head;
+int GsQuery_RemoveServer(GsServerQueue *list, GsServer *key) {
+    GsServer *prev = 0;
+    GsServer *cur  = list->head;
 
     while (cur != 0) {
         if (cur == key) {

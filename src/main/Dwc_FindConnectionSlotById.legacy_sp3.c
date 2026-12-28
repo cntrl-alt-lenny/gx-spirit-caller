@@ -2,11 +2,11 @@
  * 0 if the first count players of the match do not have it. */
 #include "game/dwc_session.h"
 
-extern void *Dwc_FindPlayerConnection(int playerId);
-extern unsigned char func_02046858(void *connection);
-extern void **func_020467e4(int slot);
+extern struct Gt2Connection *Dwc_FindPlayerConnection(int playerId);
+extern unsigned char Dwc_GetConnectionSlotIndex(void *connection);
+extern struct Gt2Connection **Dwc_GetConnectionSlot(int slot);
 
-void *Dwc_FindConnectionSlotById(int profileId, int count) {
+struct Gt2Connection **Dwc_FindConnectionSlotById(int profileId, int count) {
     unsigned char i;
 
     for (i = 0; i < count; i++) {
@@ -17,6 +17,6 @@ void *Dwc_FindConnectionSlotById(int profileId, int count) {
     if (i >= count) {
         return 0;
     }
-    return func_020467e4(
-        func_02046858(Dwc_FindPlayerConnection(gDwcControl->match.playerIds[i])));
+    return Dwc_GetConnectionSlot(
+        Dwc_GetConnectionSlotIndex(Dwc_FindPlayerConnection(gDwcControl->match.playerIds[i])));
 }

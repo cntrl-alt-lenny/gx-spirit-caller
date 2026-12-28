@@ -13,14 +13,12 @@
  * load that mwcc would otherwise CSE-elide.
  */
 
-typedef struct {
-    int          f_0;
-    volatile int f_4;
-    int          f_8;
-} state_3vc_t;
+#include "../game/server_browser.h"
 
-void GsQuery_InitQueue(state_3vc_t *p) {
-    p->f_4 = 0;
-    p->f_0 = p->f_4;
-    p->f_8 = 0;
+void GsQuery_InitQueue(GsServerQueue *p) {
+    GsServer *volatile *tail = &p->tail;
+
+    *tail = 0;
+    p->head = *tail;
+    p->count = 0;
 }

@@ -1,3 +1,5 @@
+#include "game/sound.h"
+
 /* Sound_SetStreamVolume: null-guarded offset call into Sound_StartRamp
  * with arg + 0x94.
  *
@@ -9,9 +11,10 @@
  *     ldmia sp!, {r3, pc}
  */
 
-extern void Sound_StartRamp(void *obj, int target, unsigned short frames);
+struct SoundRamp;
+extern void Sound_StartRamp(struct SoundRamp *obj, int target, int frames);
 
-void Sound_SetStreamVolume(char *p, int arg1, unsigned short arg2) {
+void Sound_SetStreamVolume(SoundStreamPlayer *p, int arg1, unsigned short arg2) {
     if (p == 0) return;
-    Sound_StartRamp(p + 0x94, arg1, arg2);
+    Sound_StartRamp(&p->volume, arg1, arg2);
 }

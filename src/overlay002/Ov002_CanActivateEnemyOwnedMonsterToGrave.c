@@ -5,7 +5,7 @@ extern void *Ov002_GetCardWordByCopy(int copy);
 extern int Card_IsMonster(int id);
 
 int Ov002_CanActivateEnemyOwnedMonsterToGrave(Ov002Effect *effect) {
-    DestructionEvent *details = (DestructionEvent *)&effect->value;
+    SlotDepartureEvent *details = &effect->departure;
 
     Ov002CardWord *card;
 

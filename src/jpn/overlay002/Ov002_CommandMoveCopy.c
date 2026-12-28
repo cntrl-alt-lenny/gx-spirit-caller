@@ -8,7 +8,7 @@ extern Ov002CardWord gOv002_MovingCard;
 
 extern int Card_IsMonster(int id);
 extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
-extern u32 Ov002_FindCard(int copy);
+extern unsigned int Ov002_FindCard(unsigned int copy);
 extern int Ov002_FindInGrave(int player, int copy);
 extern s32 Ov002_FindInRemoved(u32 player, u32 copy);
 extern void Ov002_RemoveCardAt(int player, int kind, int extra);
@@ -29,7 +29,7 @@ void Ov002_CommandMoveCopy(void) {
     Ov002MoveLocation src = COMMAND.source;
     int player = src.player;
     int area = src.area;
-    int copy = src.index;
+    u32 copy = src.index;
     u32 location = Ov002_FindCard(copy);
     Ov002MoveLocation dst = COMMAND.destination;
     int index = (u16)(location >> 16);

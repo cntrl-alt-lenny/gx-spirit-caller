@@ -9,6 +9,7 @@
 #ifndef GAME_OV014_CORE_H_
 #define GAME_OV014_CORE_H_
 
+#include "game/card_files.h"
 #include "ov005_core.h"
 #include "scene2d.h"
 
@@ -34,11 +35,11 @@ enum {
 typedef struct {
     int step;
     int unk04;                      /* 0 at the start of each step */
-    int gameText[15];               /* also gOv014_GameText */
+    CardFiles gameText;               /* also gOv014_GameText */
     int nameFirst;                  /* 0x44: the scene has just started: only to the keyboard */
 } CharaMakeScene;                   /* 0x48 bytes */
 extern CharaMakeScene gOv014_Scene;
-extern int gOv014_GameText[];
+extern CardFiles gOv014_GameText;
 extern SceneStep gOv014_CharaMakeSteps[];
 
 /* The font of the keyboard; loaded here once. */
@@ -178,6 +179,6 @@ extern int Ov014_CloseDialog(YesNoDialog *dialog);
 extern int Ov014_UpdateDialog(YesNoDialog *dialog);
 extern int Ov014_AddDialogSprites(YesNoDialog *dialog);
 
-extern void Text_LoadFontsTo(int mask, char *dst, int size);   /* loads fonts to a given place */
+extern void Text_LoadFontsTo(int mask, char *dst, int unused);   /* loads fonts to a given place */
 
 #endif /* GAME_OV014_CORE_H_ */

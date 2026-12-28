@@ -9,8 +9,8 @@ static inline void ShowPlanes(volatile u32 *dispcnt, u32 mask) {
 }
 
 void Ov004_OpenNewCard(void) {
-    BackgroundLoad upper;
-    BackgroundLoad background;
+    GraphicsLoadRequest upper;
+    GraphicsLoadRequest background;
     void *data;
     volatile u32 *dispcnt;
     u32 planes;

@@ -22,5 +22,5 @@ int Ov002_FitsSlotDestroyOtherFaceUpSpellTrap(Ov002Effect *effect, int player, i
     if ((COPY(SLOT(player, slot).card)) == effect->copy) {
         return 0;
     }
-    return func_ov002_021c2084(effect, player, slot, 0) != 0;
+    return Ov002_CanEffectDestroySlot(effect, player, slot, 0) != 0;
 }

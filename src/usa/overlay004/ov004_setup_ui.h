@@ -123,29 +123,12 @@ typedef struct UiTiles {
 
 /* The main program's drawing surface, and the pair of surface and font that
  * its text functions take. */
-typedef struct TileSurface {
-    u8 *unk00;
-    int unk04;
-    int unk08;
-    u32 unk0c;
-    u32 unk10;
-    void *unk14;
-    void (*fill)(struct TileSurface *canvas, int color);
-    void *unk1c;
-} TileSurface;
+#include "game/tile_surface.h"
 
-typedef struct {
-    void *resource;
-    u32 unk_04;
-    u16 unk_08;
-} Font;
+#include "game/text_canvas.h"
 
-typedef struct {
-    TileSurface *canvas;
-    Font *font;
-    int letterGap;
-    int lineGap;
-} TextLayout;
+typedef G2dFont Font;
+typedef G2dTextCanvas TextLayout;
 
 /* A canvas text is drawn on: BG0 of a display, with a copy of its tiles in
  * memory and a task that sends it to the screen, or a sprite's tiles. */

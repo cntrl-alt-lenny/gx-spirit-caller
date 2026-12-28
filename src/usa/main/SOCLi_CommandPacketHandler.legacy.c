@@ -4,53 +4,29 @@
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
-typedef struct QueueLink {
-    void *head;
-    void *f04;
-} QueueLink;
+#include "../game/sockets.h"
 
-typedef struct Queue {
-    QueueLink send;
-    QueueLink receive;
-    void **buffer;
-    int capacity;
-    int first;
-    int count;
-} Queue;
+extern int OS_ReadMessage(OSMessageQueue *queue, void **out, int flagarg);
 
-typedef struct Result {
-    char pad[0x6c];
-    void *value;
-} Result;
-
-typedef struct Task Task;
-struct Task {
-    void *(*run)(Task *);
-    Result *result;
-    Queue *reply;
-};
-extern int OS_ReadMessage(Queue *q, void **out, int flagarg);
-extern void SOCLi_FreeCommandPacket(Task *packet);
-
-void SOCLi_CommandPacketHandler(Queue *queue) {
-    Task *task;
+void SOCLi_CommandPacketHandler(CommandPipe *pipe) {
+    CommandPacket *task;
     int irq;
-    void *result;
+    int result;
 
     do {
-        OS_ReadMessage(queue, (void **)&task, 1);
+        OS_ReadMessage(&pipe->queue, (void **)&task, 1);
         if (task == 0) {
             return;
         }
-        result = task->run(task);
+        result = task->callback(task);
         irq = OS_DisableIrq();
         OS_DisableScheduler();
-        OS_ReceiveMessage(queue, 0, 0);
-        if (task->result != 0) {
-            task->result->value = result;
+        OS_ReceiveMessage(&pipe->queue, 0, 0);
+        if (task->socket != 0) {
+            task->socket->result = result;
         }
         if (task->reply != 0) {
-            OS_SendMessage(task->reply, result, 0);
+            OS_SendMessage(task->reply, (void *)result, 0);
         }
         SOCLi_FreeCommandPacket(task);
         OS_EnableScheduler();

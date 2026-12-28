@@ -40,7 +40,7 @@ int Ov007_InitEffectViewer(void) {
     *second = 0;
     Text_LoadFontsTo(4, gOv007_FontBuffer, 0x80000);
     Text_SetLanguage(LANGUAGE_JAPANESE);
-    CardData_SetWork(gOv007_GameText);
+    CardData_SetWork(&gOv007_GameText);
     CardData_Load(LANGUAGE_JAPANESE);
     GameText_Load(LANGUAGE_JAPANESE);
     ScriptPlayer_Init();

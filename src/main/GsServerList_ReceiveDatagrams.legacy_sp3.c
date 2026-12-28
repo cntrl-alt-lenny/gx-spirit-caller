@@ -23,7 +23,7 @@ int GsServerList_ReceiveDatagrams(GsServerList *list) {
                     if (GsServer_IsNull(server) != 0) {
                         return GS_LIST_MEMORY_ERROR;
                     }
-                    func_020684c0(server, GS_ENTRY_QUERYABLE | GS_ENTRY_PORT);
+                    GsServer_SetListFlags(server, GS_ENTRY_QUERYABLE | GS_ENTRY_PORT);
                     GsServerList_AddServer(list, server);
                 }
             }

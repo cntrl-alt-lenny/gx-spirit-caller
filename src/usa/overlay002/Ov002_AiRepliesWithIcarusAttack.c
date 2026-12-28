@@ -2,7 +2,7 @@
 
 extern int Ov002_AiCompareBoards(int player);
 extern int Ov002_FitsSlotDestroyOpposingCardTarget(Ov002Effect *effect, int player, int targetSlot);
-extern int Ov002_CountSlotsWhere(void *effect, Ov002SlotTest test);
+extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
 
 int Ov002_AiRepliesWithIcarusAttack(Ov002Effect *effect) {
     if (Ov002_AiCompareBoards(effect->player) < 0) {

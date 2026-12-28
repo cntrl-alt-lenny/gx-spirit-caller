@@ -8,7 +8,7 @@
 
 /* DwcMatch_CheckConnectResult reports result 1 as DWC_ERROR_FATAL. */
 enum { CONNECT_TIMEOUT = 5000, CONNECT_FATAL = 1 };
-/* From func_0204a960 */
+/* From DwcMatch_CheckNatFailureCode */
 enum { NAT_FAILED = 1, NAT_FAILED_TRY_AGAIN = 2 };
 
 /* The port comes in network order. */
@@ -19,7 +19,7 @@ extern char gDwcMatchNumberFormat[];        /* "%u" */
 extern void DwcMatch_SetState(int state);
 extern int DwcMatch_HandleNatFailure(int isNoMatter);
 extern int DwcMatch_CheckConnectResult(int result);
-extern int func_0204a960(int result);
+extern int DwcMatch_CheckNatFailureCode(int result);
 extern int DwcMatch_CheckNatResult(int result);
 extern int DwcMatch_RestartOrFail(int unused);
 extern int DwcMatch_RecoverPeerFailure(int profileId);
@@ -98,7 +98,7 @@ void DwcMatch_HandleNatResult(int result, int unused, DwcNatAddress *found, DwcN
         if (nat->cookie == 0) {
             return;
         }
-        failure = func_0204a960(result);
+        failure = DwcMatch_CheckNatFailureCode(result);
         if (failure != NAT_FAILED_TRY_AGAIN && failure != NAT_FAILED) {
             return;
         }

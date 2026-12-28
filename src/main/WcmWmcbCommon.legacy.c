@@ -68,7 +68,7 @@ void WcmWmcbCommon(WmEvent *event) {
             } else {
                 notUnk10000 = 1;
             }
-            result = WM_StartConnectEx((int)WcmWmcbConnect, (unsigned short *)gWcmWork->bssDesc,
+            result = WM_StartConnectEx(WcmWmcbConnect, (unsigned short *)gWcmWork->bssDesc,
                 0, notUnk10000, unk40000);
             break;
         }

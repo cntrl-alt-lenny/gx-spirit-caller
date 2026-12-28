@@ -1,21 +1,20 @@
+#include "game/ov002_effect.h"
 #include "game/ov002_choice_ids.h"
 #include "game/ov002_duel.h"
 
-struct Obj { u16 id; u16 side:1; u16 rest:15; };
 struct State { char pad[0x5b4]; int step; };
 extern struct State gOv002_Chain;
 extern int gOv002_PlayerTypes[];
 
-struct Ov002Effect;
-extern int Ov002_StartOptionalActivation(struct Obj *effect, struct Ov002Effect *previous);
+extern int Ov002_StartOptionalActivation(Ov002Effect *effect, Ov002Effect *previous);
 extern void Ov002_ShowPrompt(int player, int text);
 extern int Ov002_GetOwnListableHandAction(int a, int b, int c);
-extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int,int,int));
-extern void func_ov002_022592ec(Ov002AiFilter filter);
+extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
+extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern void Ov002_QueueShowHandCard(int player, int copy);
 extern void Ov002_QueueMoveCopyHandToDeck(int player, int index, unsigned int flag);
-int Ov002_StartOptionalShowHandCardAndReturn(struct Obj *self, struct Ov002Effect *arg) {
+int Ov002_StartOptionalShowHandCardAndReturn(Ov002Effect *self, Ov002Effect *arg) {
     switch (gOv002_Chain.step) {
     default: {
         int result = Ov002_StartOptionalActivation(self, arg);
@@ -24,11 +23,11 @@ int Ov002_StartOptionalShowHandCardAndReturn(struct Obj *self, struct Ov002Effec
         return 0;
     }
     case 10:
-        Ov002_ShowPrompt(self->side, MSG_MONSTER_TO_DECK);
-        if (gOv002_PlayerTypes[self->side] == 1)
-            Ov002_AiPickTarget(self->side, 2, Ov002_GetOwnListableHandAction);
+        Ov002_ShowPrompt(self->player, MSG_MONSTER_TO_DECK);
+        if (gOv002_PlayerTypes[self->player] == 1)
+            Ov002_AiPickTarget(self->player, 2, Ov002_GetOwnListableHandAction);
         else
-            func_ov002_022592ec(Ov002_GetOwnListableHandAction);
+            Ov002_StartKind7LocalSelection(Ov002_GetOwnListableHandAction);
         gOv002_Chain.step++;
         return 0;
     case 11:

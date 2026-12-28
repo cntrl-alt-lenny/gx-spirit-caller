@@ -4,26 +4,15 @@ typedef struct Node {
     struct Node *next;
 } Node;
 
-typedef struct {
-    char pad[4];
-    void *value;
-    Node *head;
-} Anchor;
+#include "../game/library_objects.h"
 
-typedef struct {
-    char pad0[0x1c];
-    void *value;
-    char pad1[4];
-    Anchor anchor;
-} T_0207db44;
-
-void FreeTail(T_0207db44 *list) {
+void FreeTail(FndHeapHead *heap) {
     Node *node;
-    Anchor *anchor = &list->anchor;
-    node = anchor->head;
+    FndFrmHeapBody *body = (FndFrmHeapBody *)(heap + 1);
+    node = body->states;
     while (node != 0) {
-        node->value = list->value;
+        node->value = heap->end;
         node = node->next;
     }
-    anchor->value = list->value;
+    body->tailAlloc = heap->end;
 }

@@ -14,7 +14,7 @@ static inline u16 PackLocation(u16 player, u16 area, u16 index, int faceUp) {
 }
 
 /* An unspecified area starts in the middle of the local player's visible hand. */
-void Ov002_SetBoardCursor(Ov002BoardView *board, int player, int area, int index) {
+void Ov002_SetBoardCursor(struct Ov002BoardMarkers *board, int player, int area, int index) {
     if ((unsigned)area >= 16) {
         int count;
 

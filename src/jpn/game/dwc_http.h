@@ -6,6 +6,7 @@
 #ifndef GAME_DWC_HTTP_H_
 #define GAME_DWC_HTTP_H_
 
+#include "game/dwc_console_id.h"
 #include <nitro/os_thread.h>
 
 #define DWC_THREAD_STACK_SIZE 0x1000
@@ -113,7 +114,7 @@ typedef struct DwcHttp {
     DwcHttpSsl ssl;       /* 0x1198 */
     char *lowRecvBuf;     /* 0x19c8 */
     char *lowSendBuf;     /* 0x19cc */
-    u8 randomSeed[0x20];  /* 0x19d0 */
+    unsigned int randomSeed[8];  /* 0x19d0 */
     int formFieldCount;   /* 0x19f0 */
     DwcHttpBuffer request; /* 0x19f4 */
     DwcHttpBuffer reply;   /* 0x1a04 */
@@ -129,12 +130,7 @@ typedef struct DwcHttp {
 /* ---- The login ---- */
 
 /* The console's Wi-Fi record, from DWCi_BM_GetWiFiInfo. */
-typedef struct DwcWifiInfo {
-    u64 userId;     /* 0x00: 0 before the first login */
-    u64 tempUserId; /* 0x08: sent while userId is 0 */
-    u16 passwd;     /* 0x10 */
-    u16 unk12;
-} DwcWifiInfo; /* 0x14 */
+typedef DwcConsoleId DwcWifiInfo;
 
 /* The device's fields of a login request, as texts; DwcAuth_FormatDeviceFields fills them. */
 typedef struct DwcAuthDeviceFields {
@@ -251,7 +247,7 @@ extern DwcHttpParams gDwcAuth_HttpParams;    /* the parameters of a request to t
 
 /* ---- Functions ---- */
 
-void DWCi_BM_GetWiFiInfo(DwcWifiInfo *info);
+void DWCi_BM_GetWiFiInfo(struct DwcConsoleId *info);
 
 /* Sleeps a moment between steps of the request thread; 0 when it has been asked to stop. */
 int DwcHttp_SleepUnlessCancelled(DwcHttp *http);

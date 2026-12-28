@@ -416,49 +416,17 @@ enum {
     LAYER_DB_BG0, LAYER_DB_BG1, LAYER_DB_BG2, LAYER_DB_BG3, LAYER_DB_OBJ
 };
 
-/* A background to load. */
-typedef struct BackgroundLoad {
-    void *file;
-    char *spriteData;
-    int map;                        /* 0: that of the layer; -1: none */
-    int tileOffset;                 /* in the memory of the layer */
-    short paletteOffset;            /* -1: no palette */
-    u16 spriteCount;
-    u16 layer : 4;
-    u16 useExtendedPalette : 1;
-    u16 format : 2, subformat : 2;
-    u16 largePalette : 1, : 2, unk14 : 4;
-    u16 mapWidth : 7, mapHeight : 7;
-    u16 useArea : 1;                /* only the part of the map given below */
-    u16 keepTiles : 1;              /* they are there already */
-    union {
-        int placement;
-        struct {
-            u32 x : 7, y : 7;       /* tiles */
-            u32 extendedSlot : 3;
-            u32 unk18 : 7, : 2, packedMap : 1, : 5;
-        };
-    };
-    u32 width : 8;                  /* 32, set by GraphicsLoad_Init */
-    u32 height : 8;
-    u32 : 16;
-    int unk20;                      /* palette bytes, zero uses the whole palette */
-    u16 left : 8;
-    u16 top : 8;
-    u16 right : 8;
-    u16 bottom : 8;
-} BackgroundLoad;                   /* 0x28 bytes */
-extern int GraphicsLoad_Init(BackgroundLoad *load);             /* clears a request */
-extern int GraphicsLoad_Run(BackgroundLoad *load);             /* does what it says */
+#include "background_load.h"
 extern void Layer_SetSpriteMapping(int layer, int mapping);  /* the sprite mapping of LAYER_OBJ or DB_OBJ */
 
 /* Where the tiles and the map of a layer are, by its registers: G2_GetBG0CharPtr and its kind, in
  * <nitro/g2.h>. */
 
 /* A sprite as the hardware wants it; the size to copy is SPRITE_SIZE. */
-typedef struct {
+typedef struct Sprite {
     union {
         u32 attr01;
+        struct { u16 attr0, attr1; };
         struct {
             u32 y : 8, affineMode : 2, mode : 2, mosaic : 1, : 3;
             u32 x : 9, : 7;
@@ -509,32 +477,31 @@ typedef struct {
 extern int G2d_ReserveSpriteSlots(SpriteManager *manager, u16 first, u16 count, int screen); /* sets up */
 
 /* The bank and sequence members below are the prefixes used by the game. */
+#include "animation_data.h"
 typedef struct AnimationBank {
-    u16 count;
+    u16 count, unk2;
+    G2dAnimSequence *sequences;
 } AnimationBank;
-typedef struct {
-    u16 frameCount, loopStart;
-    u32 type;
-} SpriteSequence;
+typedef G2dAnimSequence SpriteSequence;
 typedef struct {
     u16 attr0, attr1, attr2;
 } CellPart;
-typedef struct {
+typedef struct SpriteCell {
     u16 count, flags;
     CellPart *parts;
 } SpriteCell;
-typedef int CellBank;
+typedef struct G2dCellBank CellBank;
 
 /* Plays the frames of an animation. */
 typedef struct AnimationControl {
-    void *frame;
+    G2dAnimFrame *frame;
     int backwards;
     int active;
     int time;
     int speed;
     int mode;
     SpriteSequence *sequence;
-    int callback[4];
+    G2dAnimCallback callback;
 } AnimationControl;                 /* 0x2c bytes */
 
 typedef struct CellAnimation {
@@ -577,7 +544,7 @@ extern void Sprite_DoNothing(void);                            /* before the nex
 /* Loads a sprite set: pictures and colours to video memory, and one CellAnimation for each
  * animation. Without paletteSize the colours stay away. */
 extern void SpriteSet_Load(AnimationBank **animations, CellBank **cells, CellAnimation **sprites,
-    int pictureOffset, int paletteOffset, int engine, SpriteFiles *files, int extendedPalette,
+    int pictureOffset, int paletteOffset, int engine, const SpriteFiles *files, int extendedPalette,
     int paletteSize, void **loaded);
 /* Frees what that function loaded. */
 extern void SpriteSet_Free(AnimationBank *animations, CellAnimation **sprites, void **loaded);
@@ -635,9 +602,9 @@ extern void Text_GetEndPoint(TextState *text, int *x, int *y);         /* where 
 extern int Text_IsFinished(TextState *text);      /* nothing is left to draw */
 /* Writes the map for a text: its tiles in order, from the given one. */
 extern void Text_WriteMap(TextState *text, u16 *map, int firstTile, int palette);
-extern int Text_GetWidth(char *string, int size);                   /* the width in pixels */
+extern int Text_GetWidth(const char *string, int size);                   /* the width in pixels */
 /* The outline uses the shadow colour. */
-extern void Text_Draw(TextState *text, char *string, char *tiles, int x, int y, int size);
+extern void Text_Draw(TextState *text, const char *string, char *tiles, int x, int y, int size);
 extern void Text_DrawWithOutline(TextState *text, char *string, char *tiles, int x, int y, int size);
 /* These draw with the colours of the text itself, set by the first one: with a shadow, and with an
  * outline in the colour of the shadow. */
@@ -654,7 +621,8 @@ extern void Text_SetSpacing(TextState *text, int advance, int lineHeight);
 extern u16 gTextPalette[16];                   /* a palette for texts: sixteen greys */
 extern u16 data_020b4748[16];                   /* one with colours; 15 is white */
 
-extern int CardData_SetWork(int *files);        /* gives the texts of the game a place to live */
+struct CardFiles;
+extern int CardData_SetWork(struct CardFiles *files);        /* gives the texts of the game a place to live */
 extern void GameText_Load(int language);        /* loads the texts of the game */
 extern void GameText_Free(void);                /* frees them */
 extern char *GameText_Get(int id);             /* a text of the game */

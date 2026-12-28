@@ -1,5 +1,5 @@
 /* ForceStopSeq: stops the player's sequence at once, muting it first when it is fading out. */
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 extern void SND_SetPlayerVolume(int player, int volume);
 extern void SND_StopSeq(int player);

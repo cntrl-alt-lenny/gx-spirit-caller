@@ -6,7 +6,7 @@
 extern s32 Ov002_CountSlotEffects(s32 player, s32 slot, int effectId);
 extern s32 Ov002_GetSlotCardId(s32 player, s32 slot);
 extern void Ov002_QueueRemoveSlotEffect(s32 player, s32 slot, int effect, int all);
-extern void func_ov002_021d91e0(s32 a, s32 b, s32 c);
+extern void Ov002_QueueChangeCappedCounters(s32 a, s32 b, s32 c);
 
 s32 Ov002_UpdateSilentMagicianLV4(void) {
     s32 player;
@@ -29,7 +29,7 @@ nextSlot:
         if (!(((flags >> 1) | (flags >> 2)) & 1) &&
                 (Ov002_CountSlotEffects(player, slot, SILENT_MAGICIAN_LV4) != 0)) {
             if (!((FLAGS(rowOffset, slot) >> 6) & 1)) {
-                func_ov002_021d91e0(
+                Ov002_QueueChangeCappedCounters(
                         player, slot, Ov002_CountSlotEffects(player, slot, SILENT_MAGICIAN_LV4));
             }
             Ov002_QueueRemoveSlotEffect(player, slot, SILENT_MAGICIAN_LV4, 1);

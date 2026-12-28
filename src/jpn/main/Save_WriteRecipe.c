@@ -8,7 +8,7 @@ extern void Recipe_SetAvailable(int group, int index, int available);
 
 extern void ErrorScreen_HaltOnWrite(void);
 
-int Save_WriteRecipe(int slot, NamedDeck *recipe) {
+int Save_WriteRecipe(int slot, const NamedDeck *recipe) {
     int lock;
     u32 address;
     u32 header[2];

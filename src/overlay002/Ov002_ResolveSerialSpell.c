@@ -1,3 +1,5 @@
+#include "game/ov002_effect.h"
+
 /* Ov002_ResolveSerialSpell: ptr-copy + helper + LIT-write.
  *
  *     push  {r4, lr}
@@ -14,12 +16,12 @@
  * post-bl, AND (b) helper takes both args (dst, src). The
  * combination forces r2 for the u16 temp and r1 for the LIT load.
  */
-extern int Ov002_ResolveEffect(void *effect, void *previous);
+extern int Ov002_ResolveEffect(Ov002Effect *effect, Ov002Effect *previous);
 
-int Ov002_ResolveSerialSpell(unsigned short *dst, unsigned short *src) {
+int Ov002_ResolveSerialSpell(Ov002Effect *dst, Ov002Effect *src) {
     int r;
-    *dst = *src;
+    dst->id = src->id;
     r = Ov002_ResolveEffect(dst, src);
-    *dst = 0x183e;
+    dst->id = 0x183e;
     return r;
 }

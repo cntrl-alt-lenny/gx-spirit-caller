@@ -1,5 +1,5 @@
 #include <nnsys/fnd.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 extern char gSndFreeSeqPlayers[];
 extern char gSndSeqPlayerPriorityList[];

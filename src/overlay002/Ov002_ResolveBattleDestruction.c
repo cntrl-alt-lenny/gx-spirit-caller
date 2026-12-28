@@ -1,3 +1,4 @@
+#include "game/ov002_effect.h"
 #include "game/ov002_battle.h"
 #include "game/card_ids.h"
 
@@ -17,7 +18,7 @@ extern void Ov002_QueueAddSlotEffect(int player, int slot, u16 effect, int kind,
 extern void Ov002_QueueIncrementOrResetSlotCounter(int player, int slot, int increment);
 extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 extern void Ov002_SendBattleDestroyedMonster(Ov002Slot *saved, u32 event);
-extern int Ov002_QueueDestroyCardInBattleBuffer(DestructionRequest *card, int idx);
+extern int Ov002_QueueDestroyCardInBattleBuffer(Ov002Effect *effect, int battleSide);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
 extern void Ov002_QueueShowCardEffect(int player, int cardId);
 extern void Ov002_AddPlayerEffect(int player, int effect, int first, int second);
@@ -251,7 +252,7 @@ int Ov002_ResolveBattleDestruction(int player) {
         /* Send the attacker before checking the target's destruction triggers. */
         if (attacker->unk30) {
             if (attacker->destroy) {
-                DestructionRequest request = {0};
+                Ov002Effect request = {0};
 
                 request.player = (u16)player;
                 Ov002_QueueDestroyCardInBattleBuffer(&request, 0);
@@ -259,16 +260,16 @@ int Ov002_ResolveBattleDestruction(int player) {
                 Ov002_DestroySlotByCardId(player, attacker->slot, 0, 0);
             }
         } else if (attackerDestroyed) {
-            DestructionEvent event = {0};
+            SlotDepartureEvent event = {0};
             int triggerMonster;
 
             event.copy = attacker->packed;
             event.sourcePlayer = other;
             event.controller = player;
             event.slot = attacker->slot;
-            event.unk17 = 1;
-            event.mode = attacker->mode;
-            event.unk15 = 1;
+            event.faceUp = 1;
+            event.battlePosition = attacker->mode;
+            event.countsAsDestroyed = 1;
             event.unk16 = 1;
             event.destination = GRAVE;
             if (Card_IsToken(attacker->id) || (attacker->id == DARK_MAGICIAN_OF_CHAOS &&
@@ -303,7 +304,7 @@ int Ov002_ResolveBattleDestruction(int player) {
                 event.destination = DECK;
                 shuffleMask |= 1 << (event.copy & 1);
             }
-            Ov002_SendBattleDestroyedMonster(attackerSlot, *(u32 *)&event);
+            Ov002_SendBattleDestroyedMonster(attackerSlot, event.raw);
             triggerMonster = 0;
             switch (target->id) {
             case MYSTICAL_BEAST_SERKET:
@@ -353,7 +354,7 @@ int Ov002_ResolveBattleDestruction(int player) {
             if (triggerMonster) {
                 Ov002_TryTriggerEffect((((u32)target->player << 31) & 0x80000000) |
                         DESTRUCTION_TRIGGER | ((target->slot << 16) & 0x1f0000) | (u16)target->id,
-                        (u16)target->packed, *(u32 *)&event);
+                        (u16)target->packed, event.raw);
             }
             if (targetPresent) {
                 u16 link = CHAIN(targetRow, BATTLE.otherSlot);
@@ -400,7 +401,7 @@ int Ov002_ResolveBattleDestruction(int player) {
                                             DESTRUCTION_TRIGGER | ((sourceSlot << 16) & 0x1f0000) |
                                             (u16)field->slots[sourceSlot].card.id,
                                             (u16)COPY(field->slots[sourceSlot].card),
-                                            *(u32 *)&event);
+                                            event.raw);
                                 }
                             }
                         }
@@ -413,7 +414,7 @@ int Ov002_ResolveBattleDestruction(int player) {
         /* Check the attacker's triggers before sending the target. */
         if (target->unk30) {
             if (target->destroy) {
-                DestructionRequest request = {0};
+                Ov002Effect request = {0};
 
                 request.player = (u16)other;
                 Ov002_QueueDestroyCardInBattleBuffer(&request, 1);
@@ -421,16 +422,16 @@ int Ov002_ResolveBattleDestruction(int player) {
                 Ov002_DestroySlotByCardId(other, target->slot, 0, 0);
             }
         } else if (targetDestroyed) {
-            DestructionEvent event = {0};
+            SlotDepartureEvent event = {0};
             int triggerMonster;
 
             event.copy = target->packed;
             event.sourcePlayer = player;
             event.controller = other;
             event.slot = target->slot;
-            event.unk17 = 1;
-            event.mode = target->mode;
-            event.unk15 = 1;
+            event.faceUp = 1;
+            event.battlePosition = target->mode;
+            event.countsAsDestroyed = 1;
             event.unk16 = 1;
             event.destination = GRAVE;
             if (Card_IsToken(target->id) || (target->id == DARK_MAGICIAN_OF_CHAOS &&
@@ -518,7 +519,7 @@ int Ov002_ResolveBattleDestruction(int player) {
             if (triggerMonster) {
                 Ov002_TryTriggerEffect((((u32)attacker->player << 31) & 0x80000000) |
                         DESTRUCTION_TRIGGER | ((attacker->slot << 16) & 0x1f0000) |
-                        (u16)attacker->id, (u16)attacker->packed, *(u32 *)&event);
+                        (u16)attacker->id, (u16)attacker->packed, event.raw);
             }
             if (attackerPresent) {
                 u16 link = CHAIN(attackerRow, BATTLE.slot);
@@ -573,7 +574,7 @@ int Ov002_ResolveBattleDestruction(int player) {
                                     Ov002_TryTriggerEffect((((u32)sourcePlayer << 31) & 0x80000000) |
                                             DESTRUCTION_TRIGGER | ((sourceSlot << 16) & 0x1f0000) |
                                             (u16)card->card.id, (u16)(COPY(card->card)),
-                                            *(u32 *)&event);
+                                            event.raw);
                                 }
                             }
                         }
@@ -581,7 +582,7 @@ int Ov002_ResolveBattleDestruction(int player) {
                     } while (link);
                 }
             }
-            Ov002_SendBattleDestroyedMonster(targetSlot, *(u32 *)&event);
+            Ov002_SendBattleDestroyedMonster(targetSlot, event.raw);
         }
         {
             for (i = 0; i < 2; i++) {

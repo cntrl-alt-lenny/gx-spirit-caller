@@ -7,7 +7,7 @@ extern char gOv004_PathEditN[];
 void Ov004_DrawRequest(void) {
     ConnectScene *scene = &gOv004_Scene;
     char path[32];
-    BackgroundLoad portrait;
+    GraphicsLoadRequest portrait;
     Sprite sprite;
     void *file;
     int i;

@@ -25,10 +25,10 @@ int GsServerList_SendListRequest(GsServerList *list, char *keys, char *filter,
     if (filter == 0) {
         filter = gGsServerEmptyString;
     }
-    if ((unsigned int)func_020aaddc(keys) > MAX_TEXT_LENGTH) {
+    if ((unsigned int)Runtime_GetStringLength(keys) > MAX_TEXT_LENGTH) {
         return GS_LIST_TOO_LONG;
     }
-    if ((unsigned int)func_020aaddc(filter) > MAX_TEXT_LENGTH) {
+    if ((unsigned int)Runtime_GetStringLength(filter) > MAX_TEXT_LENGTH) {
         return GS_LIST_TOO_LONG;
     }
     result = GsServerList_ConnectToListServer(list);

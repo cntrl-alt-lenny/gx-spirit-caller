@@ -1,16 +1,11 @@
 #include "../game/buddy_service.h"
 
-typedef struct {
-    char len;
-    char family;
-    short port;
-    int addr;
-} sa_t;
+#include "game/socket_address.h"
 
 extern int Gs_OpenSocket(int a, int b, int c);
 extern int Gs_SetSocketBlocking(int self, int flag);
 extern void Gpi_EnlargeSocketBuffers(int fd);
-extern int Gs_ConnectSocket(int sock, sa_t *addr, unsigned char len);
+extern int Gs_ConnectSocket(int sock, SocketAddress *addr, unsigned char len);
 extern int Gs_GetSocketError(int fd);
 
 extern char gGpiPeerConnectError[];
@@ -19,7 +14,7 @@ extern char gGpiPeerNonBlockingError[];
 extern char gGpiSocketConnectError[];
 
 int Gpi_ConnectPeer(GpConnection **connection, GpPeer *peer) {
-    sa_t sa;
+    SocketAddress sa;
     GpProfile *profile;
     int r;
 
@@ -43,7 +38,7 @@ int Gpi_ConnectPeer(GpConnection **connection, GpPeer *peer) {
     p[0] = 0;
     p[1] = 0;
     sa.family = 2;
-    sa.addr = profile->buddy->address;
+    sa.address = profile->buddy->address;
     sa.port = profile->buddy->port;
     if (Gs_ConnectSocket(peer->socket, &sa, 8) == -1) {
         r = Gs_GetSocketError(peer->socket);

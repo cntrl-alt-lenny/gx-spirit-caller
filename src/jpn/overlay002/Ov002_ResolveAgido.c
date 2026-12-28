@@ -14,7 +14,7 @@ extern int Ov002_CountFreeMonsterZones(int arg0);
 extern int Ov002_CanSpecialSummon(int a);
 extern int Ov002_ListCards(int player,int card,int filter);
 extern void Ov002_RequestDieRoll(int player, int slot);
-extern void func_ov002_0227acc8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 int Ov002_ResolveAgido(struct Self *self) {
     switch (gOv002_Chain.state) {
     case 0x80:
@@ -33,7 +33,7 @@ int Ov002_ResolveAgido(struct Self *self) {
                 gOv002_Duel.replyValues[0]);
         return 0x7d;
     case 0x7d:
-        func_ov002_0227acc8(self->side,Ov002_GetChosenListCard(),1,0);
+        Ov002_StartSpecialSummonAskPosition(self->side,Ov002_GetChosenListCard(),1,0);
         return 0;
     }
     return 0;

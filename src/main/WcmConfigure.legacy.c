@@ -16,12 +16,12 @@ void WcmConfigure(const WcmConfig *config, void (*notify)(void *event)) {
         gWcmWork->apListMode = 0;
     } else {
         gWcmWork->dmaNo = config->dmaNo & 3;
-        if (BYTES_TO_ALIGN(config->apListBuffer) + sizeof(WcmApList) > config->apListSize) {
+        if (BYTES_TO_ALIGN((unsigned int)config->apListBuffer) + sizeof(WcmApList) > config->apListSize) {
             gWcmWork->apList = 0;
             gWcmWork->apListSize = 0;
         } else {
-            gWcmWork->apList = (WcmApList *)((config->apListBuffer + 3) & ~3);
-            gWcmWork->apListSize = config->apListSize - BYTES_TO_ALIGN(config->apListBuffer);
+            gWcmWork->apList = (WcmApList *)(((unsigned int)config->apListBuffer + 3) & ~3);
+            gWcmWork->apListSize = config->apListSize - BYTES_TO_ALIGN((unsigned int)config->apListBuffer);
             MI_CpuFill8(gWcmWork->apList, 0, gWcmWork->apListSize);
         }
         gWcmWork->apListMode = config->apListMode;

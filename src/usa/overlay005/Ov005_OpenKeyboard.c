@@ -14,12 +14,12 @@ int Ov005_OpenKeyboard(Keyboard *keyboard) {
     strcpy(keyboard->text, keyboard->source);
     Ov005_TrimText(keyboard);
     if (gSave.language == LANGUAGE_JAPANESE) {
-        keyboard->cursor = (u32)func_020aace8(keyboard->text) >> 1;
+        keyboard->cursor = (u32)Runtime_GetStringLength(keyboard->text) >> 1;
         if (keyboard->cursor >= MAX_LETTERS(keyboard)) {
             keyboard->cursor = MAX_LETTERS(keyboard) - 1;
         }
     } else {
-        keyboard->cursor = func_020aace8(keyboard->text);
+        keyboard->cursor = Runtime_GetStringLength(keyboard->text);
         for (i = 0; i < keyboard->cursor; i++) {
             letter = (u8)keyboard->text[i];
             keyboard->widths[i] = Text_GetWidth((char *)&letter, 12);

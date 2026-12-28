@@ -1,4 +1,4 @@
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 /* The 4x4 texture matrix of a material that is only moved. */
 void G3d_MakeTextureTranslate2(int *matrix, G3dMatResult *result) {

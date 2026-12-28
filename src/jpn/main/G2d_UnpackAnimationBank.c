@@ -1,7 +1,9 @@
 /* G2d_UnpackAnimationBank: minimal pass-through thunk to GetUnpackedAnimBankImpl_. */
 
-extern int GetUnpackedAnimBankImpl_(void *container, void *out);
+struct G2dBinaryFile;
+struct AnimationBank;
+extern int GetUnpackedAnimBankImpl_(struct G2dBinaryFile *container, struct AnimationBank **out);
 
-int G2d_UnpackAnimationBank(void *p, void *arg1) {
+int G2d_UnpackAnimationBank(struct G2dBinaryFile *p, struct AnimationBank **arg1) {
     return GetUnpackedAnimBankImpl_(p, arg1);
 }

@@ -1,15 +1,15 @@
 #include <nnsys/snd_arc.h>
 #include <nnsys/snd_arc_info.h>
 
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
-extern int NNSi_SndArcLoadFile(int file, SndHeapDisposeCallback dispose, int arg1, int arg2,
+extern void *NNSi_SndArcLoadFile(int file, SndHeapDisposeCallback dispose, int arg1, int arg2,
     SndHeap *heap);
 extern void SeqDisposeCallback(void *memory, int size, int arc, int file);
 
 /* Like Snd_GetOrLoadBank, for a sequence file. */
-int Snd_GetOrLoadSequence(int file, SndHeap *heap, int setAddress) {
-    int address;
+void *Snd_GetOrLoadSequence(int file, SndHeap *heap, int setAddress) {
+    void *address;
     void *arc;
 
     address = NNS_SndArcGetFileAddress(file);

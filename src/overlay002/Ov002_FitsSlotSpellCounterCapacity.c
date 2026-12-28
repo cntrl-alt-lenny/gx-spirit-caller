@@ -4,7 +4,7 @@
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Card_IsMonster(int id);
 extern int Card_GetMaxCounters(int card);
-extern int func_ov002_021b9e00(int player, int slot);
+extern int Ov002_GetSlotSpellCounterCount(int player, int slot);
 
 /* A face-up card with flag bit 6 clear and room for another counter. Monsters must be in a
  * monster zone and other cards outside one. Flag bits 1 and 2 are not tested. */
@@ -32,7 +32,7 @@ int Ov002_FitsSlotSpellCounterCapacity(Ov002Effect *unusedEffect, int player, in
         }
     }
 
-    count = func_ov002_021b9e00(player, slot);
+    count = Ov002_GetSlotSpellCounterCount(player, slot);
     max = Card_GetMaxCounters(id);
     return (count < max) ? 1 : 0;
 }

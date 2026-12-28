@@ -8,10 +8,10 @@
 
 #include "../game/ov002_effect.h"
 
-extern int func_ov002_021f5fac(Ov002Effect *effect);
+extern int Ov002_StartAddPlayerEffectForCopy(Ov002Effect *effect);
 extern int Ov002_StartPayLifePoints(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 
 int Ov002_StartDarkMagicCurtain(Ov002Effect *effect, Ov002Effect *previous) {
-    func_ov002_021f5fac(effect);
+    Ov002_StartAddPlayerEffectForCopy(effect);
     return Ov002_StartPayLifePoints(effect, previous);
 }

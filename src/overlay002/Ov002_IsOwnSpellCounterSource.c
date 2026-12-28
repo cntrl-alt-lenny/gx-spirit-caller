@@ -21,7 +21,7 @@ typedef struct {
 } SideB;
 
 extern char gOv002_Duel_SlotActive[];
-extern int func_ov002_021b9e00(int a, int b);
+extern int Ov002_GetSlotSpellCounterCount(int a, int b);
 
 int Ov002_IsOwnSpellCounterSource(Ov002Effect *effect, int side, int idx) {
     char *a;
@@ -38,5 +38,5 @@ int Ov002_IsOwnSpellCounterSource(Ov002Effect *effect, int side, int idx) {
     if (((SideB *)b)->slot[idx].v == 0) {
         return 0;
     }
-    return func_ov002_021b9e00(side, idx) != 0;
+    return Ov002_GetSlotSpellCounterCount(side, idx) != 0;
 }

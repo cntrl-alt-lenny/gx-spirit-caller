@@ -6,7 +6,7 @@
 extern int Card_IsMonster(int id);
 extern unsigned int Ov002_FindCard(unsigned int copy);
 extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
-extern void func_ov002_0227acc8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
 int Ov002_ResolveReviveRecordedMonster(Ov002Effect *self, Ov002Effect *arg1) {
     int callResult;
@@ -27,7 +27,7 @@ int Ov002_ResolveReviveRecordedMonster(Ov002Effect *self, Ov002Effect *arg1) {
             if (Ov002_CanSpecialSummonFromGrave(self->player, byte0, high16) != 0) {
                 Ov002Player *rowBase = &gOv002_Duel.players[byte0 & 1];
                 Ov002CardWord *arr = rowBase->grave;
-                func_ov002_0227acc8(self->player, &arr[high16], 1, (int)self->id << 16);
+                Ov002_StartSpecialSummonAskPosition(self->player, &arr[high16], 1, (int)self->id << 16);
             }
         }
     }

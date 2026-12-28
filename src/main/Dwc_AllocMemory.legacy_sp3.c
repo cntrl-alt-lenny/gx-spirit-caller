@@ -11,8 +11,8 @@
  *  .L_020454c8: .word gDwcAllocFunc
  */
 
-extern int (*gDwcAllocFunc)(int, int, int);
+extern void *(*gDwcAllocFunc)(int, int, int);
 
-int Dwc_AllocMemory(int a, int b, int c) {
+void *Dwc_AllocMemory(int a, int b, int c) {
     return gDwcAllocFunc(a, b, c);
 }

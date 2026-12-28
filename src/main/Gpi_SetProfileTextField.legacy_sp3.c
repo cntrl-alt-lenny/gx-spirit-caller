@@ -97,7 +97,7 @@ int Gpi_SetProfileTextField(GpConnection **connection, int field, char *value) {
         CHECK(Gpi_AppendProfileUpdateField(connection, gGpiZipCodeKey, text))
         break;
     case GP_FIELD_COUNTRY_CODE:
-        if (func_020aaddc(value) != 2) {
+        if (Runtime_GetStringLength(value) != 2) {
             Gpi_SetErrorString(connection, gGpiInvalidCountryCodeError);
             return GP_INVALID_CALL;
         }

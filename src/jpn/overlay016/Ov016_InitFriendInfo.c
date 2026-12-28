@@ -34,7 +34,7 @@ static inline void showLabel(u16 *map, u16 tile, int width, int height) {
  * friend, still outside the screen. */
 int Ov016_InitFriendInfo(FriendInfo *info) {
     Friend *friend = &gOv016_Friends[info->friend];
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     u16 colours[16];
     u16 *map;
     char *tiles;

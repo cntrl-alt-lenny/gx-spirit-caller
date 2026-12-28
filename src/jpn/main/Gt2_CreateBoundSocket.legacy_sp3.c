@@ -72,7 +72,7 @@ int Gt2_CreateBoundSocket(Gt2Socket **out, char *endpoint, int sendBufferSize,
         return GT2_NETWORK_ERROR;
     }
     length = sizeof(bound);
-    Gs_GetSocketAddress(s->handle, (unsigned char *)&bound, &length);
+    Gs_GetSocketAddress(s->handle, &bound, &length);
     s->address = bound.address;
     s->port = SWAP_BYTES_16(bound.port);
     *out = s;

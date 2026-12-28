@@ -5,7 +5,7 @@
 
 #include "game/cps.h"
 
-extern CpsSslPublicKey *get_rootCA(CpsSsl *ssl, void *name);
+extern CpsSslPublicKey *get_rootCA(CpsSsl *ssl, const char *name);
 extern int validate_signature(CpsSsl *ssl, CpsSslPublicKey *key);
 
 u32 auth_cert(CpsSsl *ssl) {

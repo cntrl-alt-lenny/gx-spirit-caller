@@ -1,4 +1,4 @@
-extern unsigned short *File_Load(void *path, int alignment, int group);
+extern void *File_Load(const char *path, int alignment, int group);
 extern unsigned short Card_GetIndex(int id);
 extern void Task_InvokeLocked(void *block);
 extern char gCardPasswordPricePath[];

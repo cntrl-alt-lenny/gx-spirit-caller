@@ -1,7 +1,7 @@
 #include "../game/datagrams.h"
 
 extern unsigned char gGsReportReceiveBuffer[];
-extern int Gs_ReceiveDatagram(int sock, void *buffer, int size, int flags, unsigned char *from,
+extern int Gs_ReceiveDatagram(int sock, void *buffer, int size, int flags, SocketAddress *from,
                               int *fromLen);
 extern int Gs_IsSocketReadable(int sock);
 
@@ -15,7 +15,7 @@ void GsReport_ReceiveQueries(GsReport *report) {
     if (Gs_IsSocketReadable(report->socket) == 0) return;
 
     do {
-        size = Gs_ReceiveDatagram(report->socket, gGsReportReceiveBuffer, 0xff, 0, (unsigned char *)&from,
+        size = Gs_ReceiveDatagram(report->socket, gGsReportReceiveBuffer, 0xff, 0, &from,
                                   &fromLength);
         if (size != -1) {
             gGsReportReceiveBuffer[size] = 0;

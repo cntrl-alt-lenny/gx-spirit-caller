@@ -1,23 +1,19 @@
-#include <nitro/fs.h>
+#include "../game/file_system.h"
 
-struct Buf_207dca8 {
-    char _pad8[8];
-    int *f8;     /* +0x8 -> ptr */
-    char _pad24[0x24 - 0x8 - 4];
-    int  f24;    /* +0x24 */
-    char _tail[0x4c - 0x24 - 4];
-};
+void *Archive_GetFileAddress(const char *path) {
+    /* The original reserves one extra word after the file on the stack. */
+    struct {
+        FsFile file;
+        unsigned int pad48;
+    } local;
+    void *result = 0;
 
-int Archive_GetFileAddress(int arg)
-{
-    struct Buf_207dca8 buf;
-    int result;
+    FS_InitFile(&local.file);
+    if (FS_OpenFile(&local.file, path) != 0) {
+        MountedArchive *archive = (MountedArchive *)local.file.archive;
 
-    result = 0;
-    FS_InitFile(&buf);
-    if (FS_OpenFile(&buf, arg) != 0) {
-        result = buf.f8[0x64 / 4] + buf.f24;
-        FS_CloseFile(&buf);
+        result = archive->image + local.file.open.file.top;
+        FS_CloseFile(&local.file);
     }
     return result;
 }

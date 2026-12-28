@@ -1,3 +1,4 @@
+#include "../game/ov002_duel.h"
 #include "game/ov002_areas.h"
 
 /* sub sp, #8; mov ip, #0; str ip, [sp]; mov r3, #14; str ip, [sp, #4]
@@ -5,7 +6,7 @@
  *   add sp, #8; pop
  */
 
-extern void Ov002_QueueHandCardDeparture(int player, void *card, int flags, int kind, int active,
+extern void Ov002_QueueHandCardDeparture(int player, Ov002CardWord *card, int flags, int kind, int active,
         int mode);
 
 void Ov002_SendHandCardToGrave(int a, void *b, int c) {

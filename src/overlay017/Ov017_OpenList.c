@@ -5,7 +5,7 @@
 int Ov017_OpenList(ChoiceList *list, int kind) {
     char buffer[NAME_SIZE];
     char level[32];
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     u32 titles[2];
     int chosen;
     int count;

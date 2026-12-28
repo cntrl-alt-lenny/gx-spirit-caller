@@ -20,7 +20,7 @@ extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
 extern void Ov002_RequestShowOtherDeck(int player);
 extern void Ov002_RequestNumber(int player, int effectId, int amount);
-extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
 
 /* The other player declares a level. Cards go from the top of the Deck to the Graveyard until a
@@ -76,7 +76,7 @@ int Ov002_ResolveReasoning(Ov002Effect *effect) {
                     if (Ov002_CountFreeMonsterZones(effect->player) != 0 &&
                             Ov002_CanSpecialSummon(effect->player) != 0 &&
                             Ov002_CanSpecialSummonCard(effect->player, id) != 0) {
-                        func_ov002_0227adb8(owner, row->deck, 1, 0);
+                        Ov002_StartSpecialSummonAskPosition(owner, row->deck, 1, 0);
                     } else {
                         Ov002_SendDeckTopToGrave(player, 1, 0);
                     }

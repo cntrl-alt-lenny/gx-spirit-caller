@@ -1,47 +1,36 @@
-/* NNS_G2dUnpackNCE: turn the offsets in a loaded table header into pointers:
- * rebase f4, every entry's f4 (by the base GetPtrOamArrayHead_ computes), the
- * block at fc and the pointer at f14. */
+/* Turn the offsets in the loaded cell bank into pointers. */
 #include <nnsys/g2d.h>
-
-typedef struct {
-    unsigned short count;
-    unsigned short flags;
-    int f4;
-    int f8;
-    int fc;
-    int f10;
-    int f14;
-} Hdr;
+#include "../game/library_objects.h"
 
 typedef struct {
     int f0;
     int f4;
 } Item;
 
-extern int GetPtrOamArrayHead_(Hdr *manager);
-extern void UnPackExtendedData_(int p);
+extern int GetPtrOamArrayHead_(G2dCellBank *manager);
+extern void UnPackExtendedData_(void *p);
 
-void NNS_G2dUnpackNCE(Hdr *h) {
+void NNS_G2dUnpackNCE(G2dCellBank *h) {
     int base;
     unsigned short i;
 
-    h->f4 = h->f4 + (int)h;
+    h->cells += (int)h;
     base = GetPtrOamArrayHead_(h);
-    for (i = 0; i < h->count; i++) {
+    for (i = 0; i < h->cellCount; i++) {
         Item *it = NNS_G2dGetCellDataByIdx(h, i);
 
         it->f4 = it->f4 + base;
     }
-    if (h->fc != 0) {
-        Item *b;
+    if (h->transfer != 0) {
+        G2dCellTransferData *transfer;
 
-        h->fc = h->fc + (int)h;
-        b = (Item *)h->fc;
-        b->f4 = b->f4 + (int)b;
-        h->fc = (int)b;
+        h->transfer = (G2dCellTransferData *)((int)h->transfer + (int)h);
+        transfer = h->transfer;
+        transfer->cells = (G2dCellTransfer *)((int)transfer->cells + (int)transfer);
+        h->transfer = transfer;
     }
-    if (h->f14 != 0) {
-        h->f14 = h->f14 + (int)h;
-        UnPackExtendedData_(h->f14);
+    if (h->extendedData != 0) {
+        h->extendedData = (void *)((int)h->extendedData + (int)h);
+        UnPackExtendedData_(h->extendedData);
     }
 }

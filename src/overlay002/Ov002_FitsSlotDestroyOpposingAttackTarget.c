@@ -3,7 +3,7 @@
 
 extern int Ov002_CanTargetSlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *effect, int player, int slot);
-extern int func_ov002_021c2084(Ov002Effect *card, int side, int slot, int check);
+extern int Ov002_CanEffectDestroySlot(Ov002Effect *card, int side, int slot, int check);
 
 int Ov002_FitsSlotDestroyOpposingAttackTarget(Ov002Effect *effect, int player, int idx) {
     if (idx >= 5)
@@ -20,5 +20,5 @@ int Ov002_FitsSlotDestroyOpposingAttackTarget(Ov002Effect *effect, int player, i
         return 0;
     if (Ov002_IsSlotUnaffectedByEffect(effect, player, idx) != 0)
         return 0;
-    return func_ov002_021c2084(effect, player, idx, 1) != 0;
+    return Ov002_CanEffectDestroySlot(effect, player, idx, 1) != 0;
 }

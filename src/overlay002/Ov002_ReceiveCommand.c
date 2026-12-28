@@ -12,7 +12,7 @@ extern struct {
 } gOv002_LinkBuffer;
 
 extern Ov002Command gOv002_ReceivedCommand;
-extern void func_ov002_0229cd40(Ov002Command *entry);
+extern void Ov002_StoreCommandStub(Ov002Command *entry);
 
 /* Link message 7 starts a new command on the receiving console. */
 void Ov002_ReceiveCommand(u16 command, u16 a, u16 b, u16 c) {
@@ -22,5 +22,5 @@ void Ov002_ReceiveCommand(u16 command, u16 a, u16 b, u16 c) {
     gOv002_LinkState.command.c = c;
     gOv002_LinkBuffer.flags |= 4;
     gOv002_LinkState.state &= ~0xff;
-    func_ov002_0229cd40(&gOv002_ReceivedCommand);
+    Ov002_StoreCommandStub(&gOv002_ReceivedCommand);
 }

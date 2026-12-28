@@ -1,7 +1,8 @@
 #include <game/sockets.h>
 
 /* The console's own address and the socket's local port; both 0 while there is no address. */
-int SOC_GetSockName(Socket *socket, SocketAddress *out) {
+int SOC_GetSockName(int handle, SocketAddress *out) {
+    Socket *socket = (Socket *)handle;
     unsigned int address;
     int port;
     int localPort;

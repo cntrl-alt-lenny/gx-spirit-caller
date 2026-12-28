@@ -3,15 +3,14 @@
  *
  * Kept as assembly: it uses the clz instruction, which the compiler does not make from plain C. */
 
-struct CharCanvas;
-extern void InitCharCanvas(struct CharCanvas *dst, void *a, int b, int c, int p0,
-        void (*draw)(void *, void *, int, int, int, void *),
-        void (*clear)(void *, unsigned int),
-        void (*clearArea)(void *, unsigned int, int, int, int, int), int p10);
+#include "game/tile_surface.h"
+
+extern void InitCharCanvas(TileSurface *dst, void *pixels, int width, int height, int bpp,
+        CanvasDraw draw, CanvasFill clear, CanvasClearArea clearArea, int layout);
 extern unsigned char gObjMaxSizeShifts[4][4][2];
-extern void DrawGlyph1D(void *img, void *out, int x, int y, int n, void *src);
-extern void ClearContinuous(void *img, unsigned int v);
-extern void ClearArea1D(void *s, unsigned int color, int x, int y, int w, int h);
+extern void DrawGlyph1D(TileSurface *img, G2dFont *font, int x, int y, int n, Glyph *src);
+extern void ClearContinuous(TileSurface *img, unsigned int v);
+extern void ClearArea1D(TileSurface *s, unsigned int color, int x, int y, int w, int h);
 
 asm void NNS_G2dCharCanvasInitForOBJ1D(void *canvas, int chars, int width, int height, int bpp) {
     nofralloc

@@ -1,5 +1,5 @@
 #include <runtime/string.h>
 
-int wmemcpy(int a, int b, int c) {
+unsigned short *wmemcpy(unsigned short *a, const unsigned short *b, int c) {
     return memcpy(a, b, c << 1);
 }

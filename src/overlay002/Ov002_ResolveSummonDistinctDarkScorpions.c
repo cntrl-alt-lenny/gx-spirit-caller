@@ -14,10 +14,10 @@ extern int Ov002_CanSpecialSummon(int a);
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
 extern int Ov002_GetUnusedDarkScorpionAction(int player, int area, int index);
-extern void func_ov002_022592ec(Ov002AiFilter filter);
+extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
-extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
-extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int,int,int));
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
 int Ov002_ResolveSummonDistinctDarkScorpions(struct Context *self) {
     u32 i;
     switch (gOv002_Chain.state) {
@@ -44,7 +44,7 @@ int Ov002_ResolveSummonDistinctDarkScorpions(struct Context *self) {
                     if (gOv002_PlayerTypes[self->bit0] == 1)
                         Ov002_AiPickTarget(self->bit0, self->f0, Ov002_GetUnusedDarkScorpionAction);
                     else
-                        func_ov002_022592ec(Ov002_GetUnusedDarkScorpionAction);
+                        Ov002_StartKind7LocalSelection(Ov002_GetUnusedDarkScorpionAction);
                     return 0x7e;
                 }
                 i++;
@@ -64,7 +64,7 @@ int Ov002_ResolveSummonDistinctDarkScorpions(struct Context *self) {
         case 0x1685: self->flags |= 8; break;
         case 0x1686: self->flags |= 0x10; break;
         }
-        func_ov002_0227adb8(self->bit0, &gOv002_Duel.players[self->bit0 & 1].hand[gOv002_Chain.index], 1, 0);
+        Ov002_StartSpecialSummonAskPosition(self->bit0, &gOv002_Duel.players[self->bit0 & 1].hand[gOv002_Chain.index], 1, 0);
         return 0x7f;
     }
     case 0x7c:

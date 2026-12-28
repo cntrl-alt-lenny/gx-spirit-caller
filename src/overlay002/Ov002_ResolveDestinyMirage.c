@@ -1,3 +1,4 @@
+struct Ov002CardWord;
 #include "game/ov002_choice_ids.h"
 
 typedef unsigned int u32;
@@ -7,13 +8,14 @@ struct State { char pad[0x5a8]; int state; int count; int index; };
 extern struct State gOv002_Chain;
 extern void Ov002_ShowPrompt(int player, int text);
 extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
-extern u32 *Ov002_GetListCardByOrder(int order);
+struct Ov002CardWord;
+extern struct Ov002CardWord *Ov002_GetListCardByOrder(int order);
 extern int Ov002_CountFreeMonsterZones(int arg0);
 extern int Ov002_CanSpecialSummon(int a);
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
 extern int Ov002_ListCards(int player, int card, int filter);
-extern void func_ov002_0227adb8(int player, void *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, struct Ov002CardWord *card, int faceUp, int sourceAndFlags);
 int Ov002_ResolveDestinyMirage(struct Obj *p) {
     int n;
     switch (gOv002_Chain.state) {
@@ -35,8 +37,8 @@ int Ov002_ResolveDestinyMirage(struct Obj *p) {
         return 0x7e;
     case 0x7e:
         if (gOv002_Chain.index < gOv002_Chain.count) {
-            u32 *entry = Ov002_GetListCardByOrder(gOv002_Chain.index + 1);
-            func_ov002_0227adb8(p->side, entry, 1, p->id << 16);
+            struct Ov002CardWord *entry = Ov002_GetListCardByOrder(gOv002_Chain.index + 1);
+            Ov002_StartSpecialSummonAskPosition(p->side, entry, 1, p->id << 16);
             gOv002_Chain.index++;
             return 0x7e;
         }

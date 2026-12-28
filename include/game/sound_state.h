@@ -10,6 +10,8 @@
 #ifndef GAME_SOUND_STATE_H_
 #define GAME_SOUND_STATE_H_
 
+#include "sound_handle.h"
+
 /* ---- Identifiers ---- */
 
 /* The low 16 bits are the index in SoundState.defs. */
@@ -73,80 +75,7 @@ typedef struct {
 
 /* ---- Loaded data and playing sounds ---- */
 
-/* One of 32 (Sound_FindDataSlot). The record of game/sound.h, as far as this layer reads it. */
-typedef struct SoundLoadRequest {
-    int unk00;
-    int id;                                 /* 0x04: 0: free */
-    int loadFlags;                          /* 0x08: the options of the load; Sound_UnloadData
-                                             * clears them */
-    unsigned char pad0c[0x4a];
-    signed char retries;                    /* 0x56: left; Sound_UpdatePlayback counts it down */
-    unsigned char unk57;
-    unsigned char state;                    /* 0x58: 1: ready, 4: failed */
-    signed char refCount;                   /* 0x59 */
-    unsigned char isKept;                   /* 0x5a: Sound_UnloadData leaves it without force */
-} SoundLoadRequest;                         /* 0x5c bytes */
-
-/* A value that moves to a target over some frames. */
-typedef struct SoundRamp {
-    int current;                            /* 8 bits of fraction */
-    int target;
-    short step;
-    short frames;                           /* left */
-} SoundRamp;                                /* 0xc bytes */
-
-typedef struct SoundEntry SoundEntry;
-struct SoundEntry {
-    SoundLoadRequest *load;
-    void *handle;                           /* 0x04: of the player, stream or wave */
-    unsigned char *vowData;                 /* 0x08: timed values 0-7, mouth shapes (guess) */
-    SoundRamp pitchRamp;                    /* 0x0c */
-    short pitch;                            /* 0x18 */
-    unsigned short speed;                   /* 0x1a (guess) */
-    unsigned short fadeFrames;              /* 0x1c: to fade in */
-    unsigned short vowPos;                  /* 0x1e */
-    signed char vowElapsed;                 /* 0x20 */
-    unsigned char vowValue;                 /* 0x21 */
-    short linkedMusic;                      /* 0x22: started with it, -1: none */
-    signed char pan;                        /* 0x24: 0x40 is the middle */
-    signed char appliedPan;
-    signed char volume;                     /* 0x26 */
-    unsigned char unk27;
-    unsigned char pauseVolume;              /* 0x28 */
-    unsigned char unk29;
-    unsigned char unk2a;
-    signed char holdFrames;                 /* 0x2b: not restarted until these have passed */
-    unsigned char unk2c;
-    unsigned char pauseTimer;               /* 0x2d */
-    unsigned char pauseFrames;              /* 0x2e */
-    unsigned char resumeFrames;             /* 0x2f */
-    unsigned char unk30[4];
-    unsigned int id;                        /* 0x34 */
-    int streamPosition;                     /* 0x38: kept while paused */
-    int options;                            /* 0x3c: the flags it was started with */
-    SoundRamp waveVolume;                   /* 0x40 */
-    int x, y;                               /* 0x4c: of the source; x alone may be a pointer */
-    unsigned char pad54[4];
-    unsigned short spatial;                 /* 0x58: SOUND_SPATIAL_... */
-    unsigned short unk5a;
-    SoundEntry *link;                       /* 0x5c: its partner (SOUND_HAS_LINK, SOUND_IS_LINK) */
-    short *watchedValue;                    /* 0x60: for Sound_SpeedUpAsValueFalls */
-    short watchedLimit;
-    short watchedStage;
-    unsigned short state;                   /* 0x68: SOUND_... below */
-    signed char number;                     /* 0x6a: its index in gSoundEntries, -1: free */
-    unsigned char unk6b;
-    unsigned char channel;                  /* 0x6c: music entry or stream number */
-    signed char slot;                       /* 0x6d: the caller's choice, -1: none */
-    signed char sameOrder;                  /* 0x6e: age among those with the same id */
-    signed char rangeOrder;                 /* 0x6f: age among those of its kind of entry */
-    unsigned char pauseState;               /* 0x70 */
-    unsigned char nextPauseState;
-    unsigned char unk72;
-    unsigned char isWatched;                /* 0x73: 1: Sound_SpeedUpAsValueFalls looks at it */
-    unsigned short requestedIndex;          /* 0x74: before a variation was picked */
-    unsigned short unk76;
-};                                          /* 0x78 bytes */
+#include "sound_entry.h"
 
 /* SoundEntry.state */
 #define SOUND_PAUSED 0x1

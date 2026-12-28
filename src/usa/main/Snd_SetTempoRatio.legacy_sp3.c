@@ -1,3 +1,5 @@
+#include "../game/library_objects.h"
+
 /* Snd_SetTempoRatio: stmfd-only prologue + ptr-null-check + helper(field).
  *
  *     stmfd sp!, {lr}
@@ -16,8 +18,8 @@
  */
 extern void SND_SetPlayerTempoRatio(int x, int b);
 
-void Snd_SetTempoRatio(unsigned char **pp, int arg1) {
-    unsigned char *p = *pp;
+void Snd_SetTempoRatio(SndHandle *handle, int arg1) {
+    SndSeqPlayer *p = handle->player;
     if (p == 0) return;
-    SND_SetPlayerTempoRatio(p[60], arg1);
+    SND_SetPlayerTempoRatio(p->playerNo, arg1);
 }

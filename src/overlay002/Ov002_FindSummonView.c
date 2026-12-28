@@ -7,8 +7,9 @@ typedef unsigned int u32;
 extern SummonView gSummonViews[];
 extern u32 gSummonViewCount;
 extern int Card_GetMonsterVisualId(int value);
-extern int Array_FindSorted(void *key, void *base, int count, int size, void *compare);
-extern int Ov002_CompareSummonViewIds(short *leftId, short *rightId);
+extern int Array_FindSorted(const void *key, const void *array, unsigned short count, int size,
+    int (*compare)(const void *, const void *));
+extern int Ov002_CompareSummonViewIds(const void *left, const void *right);
 
 SummonView *Ov002_FindSummonView(int cardId) {
     SummonView *table = gSummonViews;

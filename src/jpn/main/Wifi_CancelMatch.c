@@ -2,6 +2,7 @@
 
 extern int DwcMatch_RequestCancellation(void);
 
-int Wifi_CancelMatch(void *p) {
+struct WifiSession;
+int Wifi_CancelMatch(struct WifiSession *p) {
     return DwcMatch_RequestCancellation();
 }

@@ -1,13 +1,14 @@
+#include "game/ov002_duel.h"
+struct Ov002CardWord;
 #include "game/ov002_effect.h"
 
 /* Here target 1 of the effect holds a card id, 2 and 3 one card id for each side, 4 a count. */
 typedef unsigned char u8;
-struct Record { u32 card:13; u32 bit:1; u32 pad:8; u32 value:8; u32 rest:2; };
 extern struct { char pad[0x5a8]; int state, side, index; } gOv002_Chain;
 extern struct { char pad[0xd94]; u32 cur; } data_ov002_022d016c;
 extern struct { char pad[0xb0]; u16 value; } gOv002_DuelRequestAndReply;
 extern char gOv002_Duel_SlotActive[];
-extern struct Record gOv002_CardListCards[];
+extern Ov002CardWord gOv002_CardListCards[];
 extern int Card_GetDeckLimit(int id);
 extern int Card_IsMonster(int id);
 extern int Card_IsSpecialSummonOnly(int card);
@@ -32,8 +33,7 @@ extern void Ov002_RequestShowOtherDeck(int player);
 
 extern void Ov002_RequestCardPromptWithValue(int player, int effectId, int value);
 extern int Ov002_FilterInfernoRecklessSummonMonster(int player, int area, int index);
-extern void Ov002_StartSpecialSummon(int player, struct Record *card, int faceUp, int position,
-        u32 sourceAndFlags);
+extern void Ov002_StartSpecialSummon(int player, struct Ov002CardWord *card, int faceUp, int position, unsigned int sourceAndFlags);
 int Ov002_ResolveInfernoRecklessSummon(Ov002Effect *self) {
  int n = gOv002_Chain.side;
  int player = n ^ self->player;
@@ -82,7 +82,7 @@ int Ov002_ResolveInfernoRecklessSummon(Ov002Effect *self) {
   return 0x7a;
  case 0x7c:
   if (gOv002_Chain.index < self->targets[4]) {
-   struct Record *p = &gOv002_CardListCards[gOv002_Chain.index];
+   Ov002CardWord *p = &gOv002_CardListCards[gOv002_Chain.index];
    int mode = player!=self->player?2:0;
    Ov002_StartSpecialSummon(player,p,1,mode,0);
    gOv002_Chain.index++;
@@ -91,8 +91,8 @@ int Ov002_ResolveInfernoRecklessSummon(Ov002Effect *self) {
   return 0x78;
  case 0x7a:
   if (gOv002_Chain.index < self->targets[4]) {
-   struct Record *p = &gOv002_CardListCards[gOv002_Chain.index];
-   if ((u8)((u16)Ov002_FindCard(p->value*2+p->bit)>>8)==11)
+   Ov002CardWord *p = &gOv002_CardListCards[gOv002_Chain.index];
+   if ((u8)((u16)Ov002_FindCard(p->index*2+p->player)>>8)==11)
     Ov002_SendHandCardToGrave(player,p,0);
    gOv002_Chain.index++;
    return 0x7a;

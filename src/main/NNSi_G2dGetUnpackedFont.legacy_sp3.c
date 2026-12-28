@@ -2,12 +2,8 @@
 
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef struct {
-    char _pad00[0xc];
-    u16 off;
-    u16 count;
-} Cont0207e7d8;
-struct File {
+#include "game/text_canvas.h"
+struct G2dBinaryFile {
     u32 tag;
     u16 endian;
     u16 version;
@@ -15,40 +11,35 @@ struct File {
     u16 blockOff;
     u16 blockCount;
 };
-struct Body {
-    char pad[6];
-    signed char old;
-    unsigned char current;
-};
-extern void NNSi_G2dUnpackNFT(struct File *f);
+extern void NNSi_G2dUnpackNFT(struct G2dBinaryFile *f);
 extern void OS_HaltForever(void);
 
-static inline int signature(struct File *f) {
+static inline int signature(struct G2dBinaryFile *f) {
     if (f != 0 && f->tag == 0x4e465452) {
         return 1;
     }
     return 0;
 }
 
-static inline int version(struct File *f, unsigned int v) {
+static inline int version(struct G2dBinaryFile *f, unsigned int v) {
     if (f != 0 && f->version >= v) {
         return 1;
     }
     return 0;
 }
 
-static inline int checkSignature(struct File *f) {
+static inline int checkSignature(struct G2dBinaryFile *f) {
     return signature(f) != 0;
 }
 
-static inline int valid(struct File *f, unsigned int v) {
+static inline int valid(struct G2dBinaryFile *f, unsigned int v) {
     if (f != 0) {
         return signature(f) && version(f, v);
     }
     return 0;
 }
 
-int NNSi_G2dGetUnpackedFont(struct File *f, struct Body **out) {
+int NNSi_G2dGetUnpackedFont(struct G2dBinaryFile *f, G2dFontInfo **out) {
     int old;
     void *block;
 
@@ -60,12 +51,12 @@ int NNSi_G2dGetUnpackedFont(struct File *f, struct Body **out) {
         OS_HaltForever();
     }
     NNSi_G2dUnpackNFT(f);
-    block = NNS_G2dFindBinaryBlock((Cont0207e7d8 *)f, 0x46494e46);
+    block = NNS_G2dFindBinaryBlock(f, 0x46494e46);
     if (block == 0) {
         *out = 0;
         return 0;
     }
-    *out = (struct Body *)((char *)block + 8);
+    *out = (G2dFontInfo *)((char *)block + 8);
     if (old) {
         (*out)->current = (*out)->old;
         (*out)->old = 0;

@@ -29,7 +29,7 @@ int Gpi_AppendNewUserRequest(GpConnection **connection, GpLogin *login) {
     signed char encodedCdKey[0x5f];
     unsigned int i, length;
 
-    length = func_020aace8(c->password);
+    length = Runtime_GetStringLength(c->password);
     Gs_SetRandomSeed(SCRAMBLE_SEED);
     for (i = 0; i < length; i++) {
         password[i] = c->password[i] ^ (char)Gs_GetRandomInRange(0, 255);
@@ -54,7 +54,7 @@ int Gpi_AppendNewUserRequest(GpConnection **connection, GpLogin *login) {
     if (login->cdKey[0] != 0) {
         unsigned int keyLength;
 
-        keyLength = func_020aace8(login->cdKey);
+        keyLength = Runtime_GetStringLength(login->cdKey);
         Gs_SetRandomSeed(SCRAMBLE_SEED);
         for (i = 0; i < keyLength; i++) {
             cdKey[i] = login->cdKey[i] ^ (char)Gs_GetRandomInRange(0, 255);

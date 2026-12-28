@@ -1,7 +1,7 @@
 #include "game/ov002_chain.h"
 
 extern int Ov002_CountFaceUpMonstersOfAttribute(int player, int attr);
-extern int Ov002_CountSlotsWhere(void *effect, Ov002SlotTest test);
+extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
 extern int Ov002_FitsSlotDestroyOpposingMonsters(Ov002Effect *effect, int player, int slot);
 extern int Ov002_FitsSlotDestroyOpposingSpellTraps(Ov002Effect *effect, int player, int slot);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);

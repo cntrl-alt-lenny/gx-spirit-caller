@@ -9,10 +9,11 @@ typedef struct {
 } state_021a18b8_t;
 
 extern state_021a18b8_t gG3dGlobal;
-extern state_021a18b8_t gNNS_G3dGlb_InvSrtCameraMtx;
+struct Mtx43;
+extern struct Mtx43 gNNS_G3dGlb_InvSrtCameraMtx;
 extern void calcSrtCameraMtx_(void);
 
-state_021a18b8_t *G3d_GetInverseModelViewMatrix(void) {
+struct Mtx43 *G3d_GetInverseModelViewMatrix(void) {
     if (!(gG3dGlobal.f_fc & 0x80)) {
         calcSrtCameraMtx_();
         gG3dGlobal.f_fc |= 0x80;

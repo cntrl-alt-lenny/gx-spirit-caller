@@ -1,3 +1,4 @@
+struct Ov002BoardView;
 #include "game/scene2d.h"
 #include "game/ov002_markers.h"
 #include "game/ov002_view.h"
@@ -15,9 +16,8 @@ enum { MARKER_PICTURE = 0xb980, MARKER_STEP = 0x200, DECK_ARROW_STEP = 0x400 };
 extern short gSinCosTable[];
 extern char gOv002_BoardOamManager[];
 extern int Ov002_IsKind1SelectionActive(unsigned short *active);
-extern void Ov002_GetBoardPosition(Point *out, Ov002BoardEntries *board, int player, int area,
-        int index);
-extern int Ov002_CanTouchBoard(void *board);
+extern void Ov002_GetBoardPosition(Point *out, Ov002BoardEntries *board, int player, int area, int index);
+extern int Ov002_CanTouchBoard(Ov002BoardMarkers *board);
 extern int Ov002_IsCursorOnOpponentCard(Ov002BoardMarkers *self);
 extern int Ov002_GetBoardCursorAlpha(Ov002BoardMarkers *self);
 

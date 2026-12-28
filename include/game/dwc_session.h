@@ -10,7 +10,10 @@
 #ifndef GAME_DWC_SESSION_H_
 #define GAME_DWC_SESSION_H_
 
+#include "game/dwc_console_id.h"
 #include "buddy_service.h"
+#include "dwc_record.h"
+#include "wcm_records.h"
 
 struct DwcHttp;
 
@@ -21,13 +24,22 @@ struct DwcHttp;
 typedef struct {
     unsigned char pad00[0x40];
     unsigned char ssid[0x20];       /* 0x40 */
-    unsigned char pad60[0x60];
-    unsigned char address[4];       /* 0xc0: all zero: the network gives one */
-    unsigned char gateway[4];       /* 0xc4 */
-    unsigned char dns1[4];          /* 0xc8 */
-    unsigned char dns2[4];          /* 0xcc */
+    unsigned char alternateSsid[0x20];
+    union {
+        unsigned char key[0x50];    /* 0x80: copied in full by DwcAp_FillOptionsForNetworkKind */
+        struct {
+            unsigned char pad80[0x40];
+            unsigned char address[4];       /* 0xc0: all zero: the network gives one */
+            unsigned char gateway[4];       /* 0xc4 */
+            unsigned char dns1[4];          /* 0xc8 */
+            unsigned char dns2[4];          /* 0xcc */
+        };
+    };
     unsigned char subnetBits;       /* 0xd0: length of the subnet mask */
-    unsigned char padd1[0x16];
+    unsigned char alternateKey[0x14];
+    unsigned char pade5;
+    unsigned char keyMode : 2;
+    unsigned char : 6;
     unsigned char status;           /* 0xe7: 0 to 2, or DWC_PAGE_EMPTY */
     unsigned char pade8[7];
     unsigned char active;           /* 0xef: one bit per connection in use, in the first two */
@@ -44,14 +56,6 @@ typedef struct DwcSettingsWork {
     unsigned char check[0x100];     /* 0x400: a page read back for comparison */
     unsigned short crcTable[0x100]; /* 0x500 */
 } DwcSettingsWork;
-
-/* The console's user ID, unpacked by DWCi_BM_GetWiFiInfo. */
-typedef struct DwcConsoleId {
-    unsigned long long userId;      /* 0: the server does not know this console yet */
-    unsigned long long newUserId;   /* 0x08: made here, becomes userId after the first login */
-    unsigned short unk10;
-    unsigned short unk12;
-} DwcConsoleId;
 
 /* ---- The connection to the internet (gDwcLink) ---- */
 
@@ -86,7 +90,7 @@ typedef struct {
 /* ---- The search for an access point (DwcAp_GetWorkBlock) ---- */
 
 /* Block 1. */
-typedef struct {
+typedef struct DwcApContext {
     void *(*alloc)(int block, int size);
     void (*free)(int block, void *p, int size);
     unsigned char allocated;        /* 0x08: one bit for each block */
@@ -103,7 +107,13 @@ typedef struct {
 
 /* A network to try: 9 of them in DwcApWork. */
 typedef struct {
-    unsigned char unk0;             /* low 4 bits: 1 when the search by name has found it */
+    union {
+        unsigned char unk0;
+        struct {
+            unsigned char searchState : 4; /* 1 when the search by name has found it */
+            unsigned char matchState : 4;
+        };
+    };
     unsigned char kind;             /* 0x01 */
     unsigned char unk2;
     unsigned char ssidLength;       /* 0x03 */
@@ -113,22 +123,18 @@ typedef struct {
 /* How a found network is getting on. */
 typedef struct {
     unsigned char result;           /* 0: can be tried, also again; 1 to 4: failed */
-    unsigned char unk1;
+    unsigned char kind;
     unsigned char level;            /* 0x2: the highest one reported */
-    unsigned char channel : 7;      /* 0x3: of the search that reported that level, from 0 */
-    unsigned char isDone : 1;
+    union {
+        unsigned char flags;
+        struct {
+            unsigned char channel : 7;  /* search that reported that level, from 0 */
+            unsigned char isDone : 1;
+        };
+    };
 } DwcApFoundState;
 
-/* A network the wireless part reported. */
-typedef struct {
-    unsigned char unk00[4];
-    unsigned char bssid[6];         /* 0x04: (guess) */
-    unsigned short ssidLength;      /* 0x0a */
-    unsigned char ssid[0x20];       /* 0x0c */
-    unsigned char unk2c[0xa];
-    unsigned short channel;         /* 0x36 */
-    unsigned char unk38[0x88];
-} DwcApFound;                       /* 0xc0 bytes */
+typedef WcmBssDesc DwcApFound;
 
 /* Block 0x10. */
 typedef struct DwcApWork {
@@ -138,7 +144,7 @@ typedef struct DwcApWork {
     DwcApFound found[11];           /* 0x470 */
     unsigned long long tick;        /* 0xcb0: when the last search, or the wait for
                                      * an address, started */
-    unsigned char unkcb8[0x52];
+    WepOptions wep;                 /* 0xcb8 */
     unsigned char dmaNumber;        /* 0xd0a */
     unsigned char mode : 2;         /* 0xd0b */
     unsigned char unkd0b : 2;
@@ -159,7 +165,7 @@ typedef struct DwcApWork {
 } DwcApWork;                        /* 0xd18 bytes */
 
 /* Block 4: what SOC_Startup is given. */
-typedef struct {
+typedef struct DwcApSocketSettings {
     int unk00;
     void *(*alloc)(int block, int size);
     void (*free)(int block, void *p, int size);
@@ -186,12 +192,6 @@ enum {
 
 /* ---- Records of players ---- */
 
-/* A friend or a login ID: 12 bytes that hold one of three things. */
-typedef struct DwcRecord {
-    unsigned int flags;             /* bits 11 and 12: DWC_RECORD_...; below: top of the user ID */
-    unsigned int low;               /* user ID, friend key (low half) or profile ID */
-    unsigned int high;              /* player ID or friend key (high half) */
-} DwcRecord;
 /* From Dwc_GetFriendDataType. */
 enum { DWC_RECORD_EMPTY, DWC_RECORD_LOGIN_ID, DWC_RECORD_FRIEND_KEY, DWC_RECORD_PROFILE_ID };
 
@@ -562,6 +562,6 @@ extern void Dwc_SetSessionState(int state);
 extern void *Dwc_AllocateMemory(int block, int size);
 extern void Dwc_FreeMemory(int block, void *p, int size);
 extern void func_02094688(const void *src, void *dst, unsigned int size);   /* copies memory */
-extern int func_020aaddc(const char *text);                                 /* length of a text */
+extern int Runtime_GetStringLength(const char *text);                                 /* length of a text */
 
 #endif /* GAME_DWC_SESSION_H_ */

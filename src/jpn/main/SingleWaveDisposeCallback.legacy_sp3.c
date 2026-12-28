@@ -1,4 +1,4 @@
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 extern int SND_GetWaveDataAddress(SndWaveArc *waveArc, int index);
 extern void SND_SetWaveDataAddress(SndWaveArc *waveArc, int index, int address);

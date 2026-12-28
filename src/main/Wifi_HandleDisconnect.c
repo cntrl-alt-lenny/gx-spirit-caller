@@ -1,6 +1,7 @@
 struct WifiSession;                 /* game/wifi_session.h */
 
-extern void *Wifi_GetLinkTask(void);
+struct LinkTask;
+extern struct LinkTask *Wifi_GetLinkTask(void);
 extern int  Dwc_GetPlayerCount(void);
 extern struct WifiSession *Wifi_GetSession(void);
 extern int Wifi_EndMatch(struct WifiSession *session);

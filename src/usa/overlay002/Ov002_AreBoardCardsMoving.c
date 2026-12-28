@@ -6,7 +6,8 @@ extern int Ov002_GetCardAnimationDelay(Ov002BoardCard *card);
 extern int Ov002_IsPileAnimating(Ov002PileView *pile);
 
 /* Use one byte pointer for both the hands and the cards to keep the register order. */
-int Ov002_AreBoardCardsMoving(char *field) {
+int Ov002_AreBoardCardsMoving(Ov002BoardEntries *board) {
+    char *field = (char *)board;
     int player, area;
     char *entry = field + 0x3e0;
     char *extra;

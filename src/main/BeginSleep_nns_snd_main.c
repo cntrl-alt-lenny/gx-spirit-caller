@@ -3,7 +3,7 @@
 extern void NNSi_SndCaptureBeginSleep(void);
 extern void SND_StopTimer(int channels, int capture, unsigned int alarms, int d);
 
-void BeginSleep_nns_snd_main(void) {
+void BeginSleep_nns_snd_main(void *arg) {
     int saved;
 
     NNSi_SndCaptureBeginSleep();

@@ -2,7 +2,7 @@
 
 extern int Card_IsMonster(int id);
 extern int Card_GetMaxCounters(int card);
-extern int func_ov002_021b9d20(int arg0, int arg1);
+extern int Ov002_GetSlotSpellCounterCount(int arg0, int arg1);
 
 int Ov002_FitsSlotSpellCounterTarget(Ov002Effect *effect, int player, int slot) {
     int cardId = Ov002_GetSlotCardId(player, slot);
@@ -35,7 +35,7 @@ int Ov002_FitsSlotSpellCounterTarget(Ov002Effect *effect, int player, int slot) 
     if ((SLOT(player, slot).flags >> 6) & 1) {
         return 0;
     }
-    counters = func_ov002_021b9d20(player, slot);
+    counters = Ov002_GetSlotSpellCounterCount(player, slot);
     limit = Card_GetMaxCounters(cardId);
     return counters < limit ? 1 : 0;
 }

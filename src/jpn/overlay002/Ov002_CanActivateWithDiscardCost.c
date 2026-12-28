@@ -1,6 +1,6 @@
 #include "../game/ov002_effect_steps.h"
 
-extern int Ov002_GetDiscardCostCount(Ov002Effect *effect);
+extern int Ov002_GetDiscardCostCount(Ov002Effect *p);
 extern int Ov002_HasDiscardCostCards(int player, int count, int excludedCopy, int monstersOnly,
         int spellsOnly);
 

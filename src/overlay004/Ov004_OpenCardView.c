@@ -26,8 +26,8 @@ static inline void SetBg2Control(int size, int colours, int map, int tiles) {
 }
 
 /* The first model of a set: the word that its dictionary has for it is its place there. */
-static inline CardModel *GetFirstModel(char *set) {
-    return (CardModel *)(set + *(int *)(set + *(u16 *)(set + 0xe) + 0xc));
+static inline struct G3dModel *GetFirstModel(char *set) {
+    return (struct G3dModel *)(set + *(int *)(set + *(u16 *)(set + 0xe) + 0xc));
 }
 
 /* Gives the upper screen to the 3D engine and the page with a card's text. */
@@ -84,7 +84,7 @@ void Ov004_OpenCardView(void) {
         model = &gOv004_Scene.cardModel;
         *model = GetFirstModel(set);
     }
-    NNS_G3dRenderObjInit(gOv004_Scene.cardObject, *model);
+    NNS_G3dRenderObjInit((struct G3dRenderObj *)gOv004_Scene.cardObject, *model);
     G3d_SetAllCullModes(*model, MODEL_CULL);
     G3d_SetAllLightMasks(*model, MODEL_LIGHTS);
     REG_DISPCNT = (REG_DISPCNT & ~PLANES_MASK) | PLANES(PLANE_BG0 | PLANE_BG1);

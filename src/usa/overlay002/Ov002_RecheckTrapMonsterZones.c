@@ -12,7 +12,7 @@ extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect
 extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
 extern int Ov002_DestroySlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_SendSlotToGraveByCardId(int p, int slot, int q, u16 v);
-extern int func_ov002_021dec64(Ov002Effect *effect, int player, int slot, int otherPlayer,
+extern int Ov002_MoveSlotByEffect(Ov002Effect *effect, int player, int slot, int otherPlayer,
         int kind);
 extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 
@@ -43,13 +43,13 @@ int Ov002_RecheckTrapMonsterZones(void) {
                         return 1;
                     }
                     if (CURSOR_SLOT(cursor).faceUp == 0) {
-                        func_ov002_021dec64(&effect, player, slot, player, backSlot);
+                        Ov002_MoveSlotByEffect(&effect, player, slot, player, backSlot);
                         Ov002_QueueSetSlotFlag(player, backSlot, 20, 1);
                         return 1;
                     }
                     if ((CURSOR_SLOT(cursor).flags >> 6) & 1) {
                         if (Card_GetIcon(id) == 4) {
-                            func_ov002_021dec64(&effect, player, slot, player, backSlot);
+                            Ov002_MoveSlotByEffect(&effect, player, slot, player, backSlot);
                         } else {
                             Ov002_SendSlotToGraveByCardId(player, slot, 0, 0);
                         }

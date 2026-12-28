@@ -15,9 +15,9 @@ int Save_EraseFriends(void) {
 
             Cartridge_LockBackup((u16)lock);
             if ((gSaveState.error |= !CARDi_RequestStreamCommand(0,
-                (int)(char *)&status, 4, 0, 0, 0, 6, 1, 0)) == 0) {
+                (unsigned int)(char *)&status, 4, 0, 0, 0, 6, 1, 0)) == 0) {
                 status = 0;
-                gSaveState.error |= !CARDi_RequestStreamCommand((int)&status,
+                gSaveState.error |= !CARDi_RequestStreamCommand((unsigned int)&status,
                     FRIEND_ADDRESS, 4, 0, 0, 0, 7, 10, 2);
             }
             Cartridge_UnlockBackup(lock & 0xffff);

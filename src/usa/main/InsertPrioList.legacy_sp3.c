@@ -1,13 +1,8 @@
 #include <nnsys/fnd.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
-struct List {
-    int head;
-    int tail;
-};
-extern struct List gSndSeqPlayerPriorityList;
-extern void NNS_FndInsertListObject(struct List *list, SndSeqPlayer *before,
-    SndSeqPlayer *object);
+extern FndList gSndSeqPlayerPriorityList;
+extern void NNS_FndInsertListObject(FndList *list, void *before, void *object);
 
 void InsertPrioList(SndSeqPlayer *player) {
     SndSeqPlayer *p = NNS_FndGetNextListObject(&gSndSeqPlayerPriorityList, 0);

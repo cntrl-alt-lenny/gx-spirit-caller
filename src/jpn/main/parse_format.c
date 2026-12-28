@@ -2,10 +2,10 @@
 
 extern unsigned short gCharClasses[];
 
-signed char *parse_format(signed char *format, int **args, PrintfFormat *out) {
+char *parse_format(char *format, char **args, PrintfFormat *out) {
     PrintfFormat f;
     int c;
-    signed char *fmt;
+    char *fmt;
     int flag;
 
     f.justify = 1;
@@ -53,7 +53,7 @@ signed char *parse_format(signed char *format, int **args, PrintfFormat *out) {
         c = *++fmt;
     } while (1);
     if (c == '*') {
-        f.width = *((*args += 1) - 1);
+        f.width = *(int *)((*args += sizeof(int)) - sizeof(int));
         if (f.width < 0) {
             f.justify = 0;
             f.width = -f.width;
@@ -74,7 +74,7 @@ signed char *parse_format(signed char *format, int **args, PrintfFormat *out) {
         c = *++fmt;
         f.hasPrecision = 1;
         if (c == '*') {
-            f.precision = *((*args += 1) - 1);
+            f.precision = *(int *)((*args += sizeof(int)) - sizeof(int));
             c = *++fmt;
             if (f.precision < 0) {
                 f.hasPrecision = 0;

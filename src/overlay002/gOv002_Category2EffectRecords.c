@@ -10,7 +10,7 @@ extern CardFunction Ov002_FitsSlotFaceUpMonsterForMassDestruction;
 extern CardFunction Ov002_FitsSlotDestroyAllOtherSpellTraps;
 extern CardFunction Ov002_FitsSlotDestroyOtherSpellTrap;
 extern CardFunction Ov002_FitsSlotTakeControlFaceUpByRule;
-extern CardFunction func_ov002_021ec38c;
+extern CardFunction Ov002_FitsSlotFaceUpWithKindFourEffect;
 extern CardFunction Ov002_FitsSlotOwnFaceUpGroupEffect;
 extern CardFunction Ov002_FitsSlotDestroyOpposingCardTarget;
 extern CardFunction Ov002_StartPayLifePoints;
@@ -29,7 +29,7 @@ extern CardFunction Ov002_StartRequireSpecialSummon;
 extern CardFunction Ov002_StartRequireSummonFromList;
 extern CardFunction Ov002_StartHelpoemer;
 extern CardFunction Ov002_StartSendSelfFromHand;
-extern CardFunction func_ov002_021f85c4;
+extern CardFunction Ov002_StartMarkCopy16BE;
 extern CardFunction Ov002_StartManticoreOfDarkness;
 extern CardFunction Ov002_StartOptionalRemoveSelfFromGrave;
 extern CardFunction Ov002_StartOptionalSummonFromHand;
@@ -105,7 +105,7 @@ extern CardFunction Ov002_ResolveReturnTargetToHand;
 extern CardFunction Ov002_ResolveSearchDeckWithAutoSelection;
 extern CardFunction Ov002_ResolveReviveGraveTarget;
 extern CardFunction Ov002_ResolveParasiteParacide;
-extern CardFunction func_ov002_02215344;
+extern CardFunction Ov002_ResolveApplyKindTwoToFittingSlots;
 extern CardFunction Ov002_ResolveRemoveGraveTargets;
 extern CardFunction Ov002_ResolveChangeTargetControl;
 extern CardFunction Ov002_ResolveSearchPolymerization;
@@ -130,7 +130,7 @@ extern CardFunction Ov002_ResolveMarieTheFallenOne;
 extern CardFunction Ov002_ResolveDarkNecrofear;
 extern CardFunction Ov002_ResolveApplyPlayerEffect;
 extern CardFunction Ov002_ResolveDestroyAndCountForLifeChange;
-extern CardFunction func_ov002_02221348;
+extern CardFunction Ov002_ResolveTakeMonsterFromOpposingHand;
 extern CardFunction Ov002_ResolveSuperRejuvenation;
 extern CardFunction Ov002_ResolveShuffleOpponentGraveTargets;
 extern CardFunction Ov002_ResolveAgido;
@@ -141,7 +141,7 @@ extern CardFunction Ov002_ResolveDarkCoffin;
 extern CardFunction Ov002_ResolveHelpoemer;
 extern CardFunction Ov002_ResolveDestroyBattlePartner;
 extern CardFunction Ov002_ResolveTemporarilyRemoveMonster;
-extern CardFunction func_ov002_02227b40;
+extern CardFunction Ov002_ResolveMarkFittingMonsterSlots;
 extern CardFunction Ov002_ResolveReviveRecordedMonster;
 extern CardFunction Ov002_ResolveReviveSelf;
 extern CardFunction Ov002_ResolveRecoverSelfFromGrave;
@@ -224,9 +224,9 @@ const CardEffect gOv002_Category2EffectRecords[193] = {
     { 0x139e, Ov002_ResolveKryuel, Ov002_FitsSlotDestroyOpposingMonsterTarget, 0, 0, Ov002_ChooseFieldTarget },
     { 0x13a1, Ov002_ResolveSummonFilteredDeckChoice, 0, 0, 0, 0 },
     { 0x13a6, Ov002_ResolveTwinHeadedBehemoth, 0, Ov002_CanActivateReviveUnmarkedSelf, 0, 0 },
-    { 0x13ad, func_ov002_02227b40, func_ov002_021ec38c, 0, 0, 0 },
-    { 0x13b0, func_ov002_02227b40, func_ov002_021ec38c, 0, 0, 0 },
-    { 0x13b4, func_ov002_02227b40, func_ov002_021ec38c, 0, 0, 0 },
+    { 0x13ad, Ov002_ResolveMarkFittingMonsterSlots, Ov002_FitsSlotFaceUpWithKindFourEffect, 0, 0, 0 },
+    { 0x13b0, Ov002_ResolveMarkFittingMonsterSlots, Ov002_FitsSlotFaceUpWithKindFourEffect, 0, 0, 0 },
+    { 0x13b4, Ov002_ResolveMarkFittingMonsterSlots, Ov002_FitsSlotFaceUpWithKindFourEffect, 0, 0, 0 },
     { 0x13c7, Ov002_ResolveRevivalJam, 0, Ov002_CanActivateBattleLossOrStandbyRevival, Ov002_StartOptionalBattleLossPayment, 0 },
     { 0x13e3, Ov002_ResolveEquipSelfFromGrave, Ov002_FitsSlotEquipTarget, 0, Ov002_StartOptionalAfterCardChecks, Ov002_ChooseFieldTarget },
     { 0x13e9, Ov002_ResolveEquipFromDeck, Ov002_FitsSlotEquipTarget, 0, 0, Ov002_ChooseFieldTarget },
@@ -242,7 +242,7 @@ const CardEffect gOv002_Category2EffectRecords[193] = {
     { 0x1459, Ov002_ResolveMarieTheFallenOne, 0, 0, 0, 0 },
     { 0x1466, Ov002_ResolveDarkNecrofear, Ov002_FitsSlotEquipTarget, Ov002_CanActivateDarkNecrofear, 0, Ov002_ChooseFieldTarget },
     { 0x1467, Ov002_ResolveLifePointChanges, 0, 0, 0, 0 },
-    { 0x14ab, func_ov002_02221348, 0, Ov002_CanActivateWithCardsInOpposingHand, Ov002_StartOptionalLifePointCost, 0 },
+    { 0x14ab, Ov002_ResolveTakeMonsterFromOpposingHand, 0, Ov002_CanActivateWithCardsInOpposingHand, Ov002_StartOptionalLifePointCost, 0 },
     { 0x14ba, Ov002_ResolveSummonDeckChoiceByPosition, 0, Ov002_CanActivateSummonWithNonemptyDeck, 0, 0 },
     { 0x14dd, Ov002_ResolveSummonDeckChoiceByPosition, 0, 0, Ov002_StartRequireSpecialSummon, 0 },
     { 0x14e2, Ov002_ResolveSuperRejuvenation, 0, 0, 0, 0 },
@@ -277,7 +277,7 @@ const CardEffect gOv002_Category2EffectRecords[193] = {
     { 0x1687, Ov002_ResolveShuffleSelfFromGraveIntoDeck, 0, 0, 0, 0 },
     { 0x168f, Ov002_ResolveReviveSingleListedCopy, 0, Ov002_CanActivateOnNamedMonsterSentToGrave, Ov002_StartSendSelfFromHand, Ov002_ChooseRecordedCopyInGrave },
     { 0x16b9, Ov002_ResolveTemporarilyRemoveMonster, 0, Ov002_CanActivateReturnRemovedCopy, 0, 0 },
-    { 0x16be, Ov002_ResolveRestoreRemovedCopyOrBury, 0, Ov002_CanActivateWithUnmarkedCopy, func_ov002_021f85c4, 0 },
+    { 0x16be, Ov002_ResolveRestoreRemovedCopyOrBury, 0, Ov002_CanActivateWithUnmarkedCopy, Ov002_StartMarkCopy16BE, 0 },
     { 0x16c7, Ov002_ResolveDestroyFittingSlots, Ov002_FitsSlotDestroyAllOtherSpellTraps, 0, 0, 0 },
     { 0x16c8, Ov002_ResolveRandomOpponentDiscard, 0, 0, 0, 0 },
     { 0x16cc, Ov002_ResolveLifePointChanges, 0, 0, 0, 0 },
@@ -315,7 +315,7 @@ const CardEffect gOv002_Category2EffectRecords[193] = {
     { 0x188f, Ov002_ResolveMarkPlayerOrReviveSelf, 0, Ov002_CanActivateBattleLossOrStandbyRevival, Ov002_StartOptionalBattleLossPayment, 0 },
     { 0x18aa, Ov002_ResolveApplyPlayerEffect, 0, 0, 0, 0 },
     { 0x18b7, Ov002_ResolveLifePointChanges, 0, 0, 0, 0 },
-    { 0x18bc, Ov002_ResolveRestoreRemovedCopyOrBury, 0, Ov002_CanActivateReturnUnmarkedRemovedSelf, func_ov002_021f85c4, 0 },
+    { 0x18bc, Ov002_ResolveRestoreRemovedCopyOrBury, 0, Ov002_CanActivateReturnUnmarkedRemovedSelf, Ov002_StartMarkCopy16BE, 0 },
     { 0x18c5, Ov002_ResolveReviveSelf, 0, Ov002_CanActivateRemoveFromOwnGrave, Ov002_StartKingOfTheSkullServants, 0 },
     { 0x18d1, Ov002_ResolveLifePointChanges, 0, 0, 0, 0 },
     { 0x18ec, Ov002_ResolveForestGuardGreenBaboon, 0, 0, Ov002_StartForestGuardGreenBaboon, 0 },
@@ -352,7 +352,7 @@ const CardEffect gOv002_Category2EffectRecords[193] = {
     { 0x1a25, Ov002_ResolveNegateAndDestroyEffect, 0, Ov002_CanActivateSpellTrapResponse, Ov002_StartSendSelfAndChosenHandCard, 0 },
     { 0x1a28, Ov002_ResolveSummonByHandIdAndMarkCopy, 0, 0, Ov002_StartOptionalTributeAllOwnMonsters, 0 },
     { 0x1a5d, Ov002_ResolveSpecialSummonFromHand, 0, Ov002_CanActivateWithHandAndSummonPermission, Ov002_StartOptionalSummonFromHand, 0 },
-    { 0x1a60, func_ov002_02215344, Ov002_FitsSlotOwnFaceUpGroupEffect, Ov002_CanActivateDuringEnemyBattlePhase, Ov002_StartDiscardSelfFromHand, 0 },
+    { 0x1a60, Ov002_ResolveApplyKindTwoToFittingSlots, Ov002_FitsSlotOwnFaceUpGroupEffect, Ov002_CanActivateDuringEnemyBattlePhase, Ov002_StartDiscardSelfFromHand, 0 },
     { 0x1a61, Ov002_ResolveDestinyHeroDasher, 0, Ov002_CanActivateWithUnmarkedCopy, Ov002_StartDestinyHeroDasher, 0 },
     { 0x1a62, Ov002_ResolveSummonTokens, 0, Ov002_CanActivateReviveSelf, Ov002_StartOptionalActivation, 0 },
     { 0x1a64, Ov002_ResolveReviveGraveTarget, 0, Ov002_CanActivateDestinyHeroFearMonger, 0, Ov002_ChooseListTarget },
@@ -361,7 +361,7 @@ const CardEffect gOv002_Category2EffectRecords[193] = {
     { 0x1a8e, Ov002_ResolveRecoverStoredGraveCopy, 0, 0, 0, 0 },
     { 0x1a8f, Ov002_ResolveSummonDeckChoiceByPosition, 0, Ov002_CanActivateWithCardsInOwnDeck, Ov002_StartRequireSpecialSummon, 0 },
     { 0x1a90, Ov002_ResolveDrawCards, 0, 0, 0, 0 },
-    { 0x1a94, Ov002_ResolveAddTwoCountersToFittingSlots, func_ov002_021ec38c, 0, 0, 0 },
+    { 0x1a94, Ov002_ResolveAddTwoCountersToFittingSlots, Ov002_FitsSlotFaceUpWithKindFourEffect, 0, 0, 0 },
     { 0x1a9f, Ov002_ResolveReviveSelf, 0, Ov002_CanActivateReviveSelf, 0, 0 },
     { 0x1aa9, Ov002_ResolveRecoverGraveTargets, 0, Ov002_CanActivateWithListableCard, Ov002_StartOptionalActivation, Ov002_ChooseListTarget },
     { 0x1aba, Ov002_ResolveLifePointChanges, 0, 0, 0, 0 },

@@ -1,4 +1,4 @@
-/* cm-restock-carve-9 Part 2 PoC (retest — see data_020c3ca8.c's
+/* cm-restock-carve-9 Part 2 PoC (retest — see gFontFileNameLC08.c's
  * history in git log / the research doc for the first attempt, which
  * hit an already-shipped `.extern` consumer and was reverted to four
  * individual files instead of answering the question). This ONE
@@ -11,11 +11,11 @@
  *   - `grep -rn` for all four names across the ENTIRE `src/` tree and
  *     `config/eur/`: zero hits outside `symbols.txt`'s own placeholder
  *     listing. No already-shipped `.c`/`.s` file references any of
- *     them by name (unlike data_020c3ca8's first attempt, which broke
+ *     them by name (unlike gFontFileNameLC08's first attempt, which broke
  *     on exactly this -- an old Pattern-3-generated `.s` chunk file
  *     `.extern`'d three of the four absorbed names).
  *   - The one real consumer (relocs.txt-proven, see below) is itself
- *     STILL UNCARVED: `data_020c72c0` has a `symbols.txt` placeholder
+ *     STILL UNCARVED: `gStaffRollTheEndSpriteDesc` has a `symbols.txt` placeholder
  *     entry but no `delinks.txt` TU at all -- confirmed raw gap bytes,
  *     copied verbatim from the original ROM at build time, not
  *     compiled source with a link-time name dependency.
@@ -26,10 +26,10 @@
  * Reader (all four, relocs.txt-proven): a 4-entry consecutive
  * char*-table at 0x020c72c0-0x020c72d0 (stride 4, immediately
  * adjacent, itself unmatched/uncarved):
- *   from:0x020c72c0 kind:load to:0x020c728e  (data_020c728e)
- *   from:0x020c72c4 kind:load to:0x020c72a5  (data_020c72a5)
+ *   from:0x020c72c0 kind:load to:0x020c728e  (gStaffRollTheEndPaths_Graphics)
+ *   from:0x020c72c4 kind:load to:0x020c72a5  (gStaffRollTheEndPaths_Palette)
  *   from:0x020c72c8 kind:load to:0x020c7260  (data_020c7260)
- *   from:0x020c72cc kind:load to:0x020c7277  (data_020c7277)
+ *   from:0x020c72cc kind:load to:0x020c7277  (gStaffRollTheEndPaths_Animation)
  * `data_worklist.py` reports 0 readers for all four because its
  * reader-count only follows relocations whose SOURCE resolves to a
  * known FUNCTION (analyze_symbols.build_call_graph); a load sourced

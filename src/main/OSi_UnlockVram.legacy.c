@@ -1,6 +1,7 @@
+#include <nitro/types.h>
 #include <nitro/os_irq.h>
 
-extern unsigned int Os_CountLeadingZeros(unsigned int);
+extern u32 Os_CountLeadingZeros(u32);
 extern unsigned int gOsVramLockedBanks;
 extern unsigned short gOsiVramBankOwners[];
 

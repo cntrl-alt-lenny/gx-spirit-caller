@@ -1,5 +1,5 @@
 /* Pointer slot. */
 
-extern char data_020fe4fc;
+extern char gDwcApKeyPostShuffleXorBytes;
 
-void *gDwcApKeyPostShuffleXorKey = &data_020fe4fc;
+void *gDwcApKeyPostShuffleXorKey = &gDwcApKeyPostShuffleXorBytes;

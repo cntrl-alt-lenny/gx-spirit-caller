@@ -8,7 +8,7 @@
  *   pop
  */
 
-extern void *Dwc_FindPlayerConnection(int key);
+extern struct Gt2Connection *Dwc_FindPlayerConnection(int key);
 struct Gt2Connection;
 extern void Gt2_SendMessage(struct Gt2Connection *connection, char *message, int size,
                             int isReliable);

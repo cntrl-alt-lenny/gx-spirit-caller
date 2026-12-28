@@ -1,7 +1,7 @@
 #include "../game/ov002_markers.h"
 
 extern int Ov002_GetActiveSelectionKind(void);
-extern int Ov002_IsKind1SelectionActive(void *active);
+extern int Ov002_IsKind1SelectionActive(unsigned short *active);
 extern u32 gOv002_DuelInfo[];
 extern u16 gOv002_ActionMenu;
 

@@ -4,7 +4,7 @@
 /* The banks point into the two files the caller keeps. The picture and palette
  * files can be freed as soon as their contents reach video memory. */
 void SpriteSet_Load(AnimationBank **animations, CellBank **cells, CellAnimation **sprites,
-    int pictureOffset, int paletteOffset, int engine, SpriteFiles *files, int extendedPalette,
+    int pictureOffset, int paletteOffset, int engine, const SpriteFiles *files, int extendedPalette,
     int paletteSize, void **loaded) {
     void *picture;
     void *colours;

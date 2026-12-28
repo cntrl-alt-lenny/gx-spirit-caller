@@ -6,12 +6,12 @@
 #include <runtime/string.h>
 
 extern char gGsServerEmptyString[];
-extern int  func_020aace8(char *s);                       /* strlen */
+extern int  Runtime_GetStringLength(char *s);                       /* strlen */
 
 void GsServerList_AppendString(char **pdst, char *src, int *padv) {
     int n;
     if (src == 0) src = gGsServerEmptyString;
-    n = func_020aace8(src) + 1;
+    n = Runtime_GetStringLength(src) + 1;
     memcpy(*pdst, src, n);
     *padv += n;
     *pdst += n;

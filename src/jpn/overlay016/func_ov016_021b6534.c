@@ -1,187 +1,224 @@
-#include <nitro/g2.h>
-#include <nitro/mi.h>
+#include "../game/ov016_core.h"
 
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef struct { u16 x, y; unsigned char w, h; } Rect;
-typedef struct { int phase, frame, count, top, row, selection, unk18, unk1c, action, previous; } Input;
-typedef struct { int a, pos, b, c, d, e, event; } Scroll;
-typedef struct {
-    void *file;
-    int a, b, dst;
-    short idx, pad;
-    u16 engine:4, enabled:1, rest:11;
-    u16 :15, flag:1;
-    u32 :14, mode:3, :15;
-    u32 a8:8, b8:8;
-    unsigned char tail[8];
-} Obj;
-typedef struct { unsigned char header[16], palette; char name[63]; unsigned char stats[4]; } Card;
+extern char data_ov016_021b9244[];
 
-extern char gOv016_FriendInfo[], gOv016_TextBuffer[], gOv016_NameBuffer[], data_ov016_021b9244[];
-extern char gOv016_Friends[];
-extern Rect gOv016_RosterBackButton, gOv016_RosterButtons;
-extern Scroll gOv005_ScrollBar;
-extern u16 gKeys[];
-extern int Ov016_UpdateFriendInfo(void *arg0);
-extern int Ov016_DoRosterAction(int *p, int state);
-extern void Ov016_LoadRosterGraphics(void *arg);
-extern void Ov016_DrawRosterRow(void *a0, void *a1, int a2, char *a3, char *a4);
-extern int Ov016_SetScrollBar(Input *arg);
-extern int Ov016_GetTouchedRow(void *arg);
-extern int Ov016_IsReleaseInRect(Rect *rect);
-extern int Ov005_UpdateScrollBar(void *state);
-struct SoundEntry;
-extern struct SoundEntry *Sound_PlayEffect(int a0, int r1, int r2, int r3);
-extern int GraphicsLoad_Init(Obj *o);
-extern void *File_Load(void *name, int heap, int mode);
-extern int GraphicsLoad_Run(Obj *p);
-extern void Task_Invoke(void *p);
-
-static inline int getMainPlanes(void) { return (*(volatile u32 *)0x04000000 & 0x1f00) >> 8; }
-static inline void setMainPlanes(int planes) { *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x1f00) | (planes << 8); }
-static inline int getSubPlanes(void) { return (*(volatile u32 *)0x04001000 & 0x1f00) >> 8; }
-static inline void setSubPlanes(int planes) { *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0x1f00) | (planes << 8); }
-
-#define SOUND() Sound_PlayEffect(0x38, -1, 0, 1)
-static inline void drawCard(Input *p, char *table, int index, int row) {
-    char *card = table + index % p->count * 0x54;
-    int slot = row % 8;
-    Ov016_DrawRosterRow(p, card, slot, gOv016_TextBuffer, gOv016_NameBuffer);
+/* Functions, not macros: the compiler orders the code differently otherwise. */
+static inline int getPlanes(void) {
+    return (REG_DISPCNT & PLANES_MASK) >> 8;
 }
-#define DRAW(n, k) drawCard(p, table, (n), (k))
-#define UPDATE() Ov016_SetScrollBar(p)
-#define CHANGE() Ov016_DoRosterAction((int *)p, 2)
 
-int Ov016_UpdateRoster(void *arg) {
-    int ret = 0;
-    char *table = gOv016_Friends;
-    Input *p = arg;
-    Scroll *s = &gOv005_ScrollBar;
+static inline void setPlanes(int planes) {
+    REG_DISPCNT = (REG_DISPCNT & ~PLANES_MASK) | PLANES(planes);
+}
+
+static inline int getSubPlanes(void) {
+    return (REG_DB_DISPCNT & PLANES_MASK) >> 8;
+}
+
+static inline void setSubPlanes(int planes) {
+    REG_DB_DISPCNT = (REG_DB_DISPCNT & ~PLANES_MASK) | PLANES(planes);
+}
+
+static inline void drawFriend(Roster *roster, Friend *friends, int index, int row) {
+    Friend *friend = &friends[index % roster->count];
+    int slot = row % DRAWN_ROWS;
+
+    Ov016_DrawRosterRow(roster, friend, slot, gOv016_TextBuffer, gOv016_NameBuffer);
+}
+
+/* Runs the roster; returns 1 when it is gone.
+ *
+ * After a move the rows that came nearer are drawn, one row before they are needed: there are tiles
+ * for DRAWN_ROWS rows. The keys up and down only scroll when the cursor is at the edge. */
+int Ov016_UpdateRoster(Roster *roster) {
+    int done = 0;
+    Friend *friends = gOv016_Friends;
+    ScrollBar *scrollBar = &gOv005_ScrollBar;
     int i, n, m;
 
-    Ov016_UpdateFriendInfo(gOv016_FriendInfo);
-    switch (p->phase) {
-    case 0:
-        if (p->frame == 0) {
-            Ov016_LoadRosterGraphics(p);
-            setSubPlanes(getSubPlanes() | 0x14);
+    Ov016_UpdateFriendInfo(&gOv016_FriendInfo);
+    switch (roster->state) {
+    case ROSTER_COMING:
+        if (roster->timer == 0) {
+            Ov016_LoadRosterGraphics(roster);
+            setSubPlanes(getSubPlanes() | PLANE_BG2 | PLANE_OBJ);
         }
-        p->frame++;
-        *(volatile u32 *)0x04000014 = ((p->frame - 10) << 4) & 0x1ff;
-        *(volatile u32 *)0x04000018 = ((p->frame - 10) << 4) & 0x1ff;
-        if (p->frame >= 10) {
-            p->phase = 1;
-            p->frame = 0;
+        roster->timer++;
+        REG_BG1OFS = SCROLL_X((roster->timer - SLIDE_FRAMES) << 4);
+        REG_BG2OFS = SCROLL_X((roster->timer - SLIDE_FRAMES) << 4);
+        if (roster->timer >= SLIDE_FRAMES) {
+            roster->state = ROSTER_RUN;
+            roster->timer = 0;
         }
         break;
-    case 1:
-        setMainPlanes(getMainPlanes() | 6);
-        if (gKeys[0x29]) {
-            if (gKeys[0x29] & 0x300) {
-                setMainPlanes(getMainPlanes() & ~6);
+    case ROSTER_RUN:
+        setPlanes(getPlanes() | PLANE_BG1 | PLANE_BG2);
+        if (gKeys.held) {
+            /* L or R hides the texts in front of the friend. */
+            if (gKeys.held & (KEY_L | KEY_R)) {
+                setPlanes(getPlanes() & ~(PLANE_BG1 | PLANE_BG2));
             }
-            if (gKeys[0x2a] & 0x400) {
-                Ov016_DoRosterAction((int *)p, 1);
-            } else if (gKeys[0x2a] & 2) {
-                Ov016_DoRosterAction((int *)p, 0);
-            } else if (gKeys[0x2b] & 0x40) {
-                if (p->row > 0) {
-                    p->row--; p->previous = p->row; CHANGE(); SOUND();
-                } else if (p->top > 0) {
-                    p->top--;
-                    n = p->top;
-                    if (n - 1 >= 0) { DRAW(n - 1, n + 7); }
-                    UPDATE(); CHANGE(); SOUND();
+            if (gKeys.pressed & KEY_X) {
+                Ov016_DoRosterAction(roster, ROSTER_ASK_ERASE);
+            } else if (gKeys.pressed & KEY_B) {
+                Ov016_DoRosterAction(roster, ROSTER_BACK);
+            } else if (gKeys.repeated & KEY_UP) {
+                if (roster->cursor > 0) {
+                    roster->cursor--;
+                    roster->unk24 = roster->cursor;
+                    Ov016_DoRosterAction(roster, ROSTER_SHOW_FRIEND);
+                    PLAY_SOUND(SOUND_CURSOR);
+                } else if (roster->top > 0) {
+                    roster->top--;
+                    n = roster->top;
+                    if (n - 1 >= 0) {
+                        drawFriend(roster, friends, n - 1, n + 7);
+                    }
+                    Ov016_SetScrollBar(roster);
+                    Ov016_DoRosterAction(roster, ROSTER_SHOW_FRIEND);
+                    PLAY_SOUND(SOUND_CURSOR);
                 }
-            } else if (gKeys[0x2b] & 0x80) {
-                if (p->row < (p->count > 6 ? 6 : p->count) - 1) {
-                    p->row++; p->previous = p->row; CHANGE(); SOUND();
-                } else if (p->top + 6 < p->count) {
-                    p->top++;
-                    n = p->top + 6;
-                    DRAW(n, n);
-                    UPDATE(); CHANGE(); SOUND();
+            } else if (gKeys.repeated & KEY_DOWN) {
+                if (roster->cursor < SHOWN_ROWS(roster) - 1) {
+                    roster->cursor++;
+                    roster->unk24 = roster->cursor;
+                    Ov016_DoRosterAction(roster, ROSTER_SHOW_FRIEND);
+                    PLAY_SOUND(SOUND_CURSOR);
+                } else if (roster->top + ROWS < roster->count) {
+                    roster->top++;
+                    n = roster->top + ROWS;
+                    drawFriend(roster, friends, n, n);
+                    Ov016_SetScrollBar(roster);
+                    Ov016_DoRosterAction(roster, ROSTER_SHOW_FRIEND);
+                    PLAY_SOUND(SOUND_CURSOR);
                 }
-            } else if (gKeys[0x2b] & 0x10) {
-                if (p->top + 6 < p->count) {
-                    p->top += 6;
-                    if (p->top + 6 >= p->count) p->top = p->count - 6;
-                    for (i = 0; i < 6; i++) { if (p->row - 1 + i >= 0) { n = p->top + i; DRAW(n - 1, n + 7); } }
-                    UPDATE(); CHANGE(); SOUND();
+            } else if (gKeys.repeated & KEY_RIGHT) {
+                if (roster->top + ROWS < roster->count) {
+                    roster->top += ROWS;
+                    if (roster->top + ROWS >= roster->count) {
+                        roster->top = roster->count - ROWS;
+                    }
+                    for (i = 0; i < ROWS; i++) {
+                        if (roster->cursor - 1 + i >= 0) {
+                            n = roster->top + i;
+                            drawFriend(roster, friends, n - 1, n + 7);
+                        }
+                    }
+                    Ov016_SetScrollBar(roster);
+                    Ov016_DoRosterAction(roster, ROSTER_SHOW_FRIEND);
+                    PLAY_SOUND(SOUND_CURSOR);
                 }
-            } else if (gKeys[0x2b] & 0x20) {
-                if (p->top > 0) {
+            } else if (gKeys.repeated & KEY_LEFT) {
+                if (roster->top > 0) {
                     int i;
-                    p->top -= 6;
-                    if (p->top < 0) p->top = 0;
-                    for (i = 0; i < 6; i++) { n = p->top; if (n - 1 + i >= 0) { DRAW(n - 1 + i, n + i + 7); } }
+
+                    roster->top -= ROWS;
+                    if (roster->top < 0) {
+                        roster->top = 0;
+                    }
+                    for (i = 0; i < ROWS; i++) {
+                        n = roster->top;
+                        if (n - 1 + i >= 0) {
+                            drawFriend(roster, friends, n - 1 + i, n + i + 7);
+                        }
+                    }
                 }
             }
         } else {
-            int hit;
-            if (p->count > 6) {
-                Ov005_UpdateScrollBar(s);
-                p->top = s->pos;
-                switch (s->event) {
-                case 0:
-                    if (p->action) {
-                        p->action = 0;
-                        if (p->selection != p->top + p->row) { SOUND(); CHANGE(); }
+            int touched;
+
+            if (roster->count > ROWS) {
+                Ov005_UpdateScrollBar(scrollBar);
+                roster->top = scrollBar->value;
+                switch (scrollBar->action) {
+                case SCROLL_NONE:
+                    if (roster->scrolling) {
+                        roster->scrolling = SCROLL_NONE;
+                        if (roster->shown != roster->top + roster->cursor) {
+                            PLAY_SOUND(SOUND_CURSOR);
+                            Ov016_DoRosterAction(roster, ROSTER_SHOW_FRIEND);
+                        }
                         return 0;
                     }
-                    p->selection = p->top + p->row;
+                    roster->shown = roster->top + roster->cursor;
                     break;
-                case 2:
-                    m = p->top;
-                    if (m - 1 >= 0) { DRAW(m - 1, m + 7); }
-                    p->action = 2;
+                case SCROLL_BACK_ONE:
+                    m = roster->top;
+                    if (m - 1 >= 0) {
+                        drawFriend(roster, friends, m - 1, m + 7);
+                    }
+                    roster->scrolling = SCROLL_BACK_ONE;
                     return 0;
-                case 3:
-                    m = p->top + 6;
-                    DRAW(m, m);
-                    p->action = 3;
+                case SCROLL_ON_ONE:
+                    m = roster->top + ROWS;
+                    drawFriend(roster, friends, m, m);
+                    roster->scrolling = SCROLL_ON_ONE;
                     return 0;
-                case 4:
-                    for (i = 0; i < 6; i++) { m = p->top; if (m - 1 + i >= 0) { DRAW(m - 1 + i, m + i + 7); } }
-                    p->action = 4;
+                case SCROLL_BACK_PAGE:
+                    for (i = 0; i < ROWS; i++) {
+                        m = roster->top;
+                        if (m - 1 + i >= 0) {
+                            drawFriend(roster, friends, m - 1 + i, m + i + 7);
+                        }
+                    }
+                    roster->scrolling = SCROLL_BACK_PAGE;
                     return 0;
-                case 5:
-                    for (i = 0; i < 6; i++) { m = p->top + i + 1; DRAW(m, m); }
-                    p->action = 5;
+                case SCROLL_ON_PAGE:
+                    for (i = 0; i < ROWS; i++) {
+                        m = roster->top + i + 1;
+                        drawFriend(roster, friends, m, m);
+                    }
+                    roster->scrolling = SCROLL_ON_PAGE;
                     return 0;
-                case 1:
-                    for (i = 0; i < 8; i++) { m = p->top; if (m - 1 + i >= 0) { DRAW(m - 1 + i, m + i + 7); } }
-                    p->action = 1;
+                case SCROLL_THUMB:
+                    for (i = 0; i < DRAWN_ROWS; i++) {
+                        m = roster->top;
+                        if (m - 1 + i >= 0) {
+                            drawFriend(roster, friends, m - 1 + i, m + i + 7);
+                        }
+                    }
+                    roster->scrolling = SCROLL_THUMB;
                     return 0;
                 }
             }
-            hit = Ov016_GetTouchedRow(p);
-            if (hit >= 0 && hit != p->row) { p->row = hit; SOUND(); CHANGE(); }
-            if (Ov016_IsReleaseInRect(&gOv016_RosterBackButton)) return Ov016_DoRosterAction((int *)p, 0);
-            if (Ov016_IsReleaseInRect(&gOv016_RosterButtons)) return Ov016_DoRosterAction((int *)p, 1);
+            touched = Ov016_GetTouchedRow(roster);
+            if (touched >= 0 && touched != roster->cursor) {
+                roster->cursor = touched;
+                PLAY_SOUND(SOUND_CURSOR);
+                Ov016_DoRosterAction(roster, ROSTER_SHOW_FRIEND);
+            }
+            if (Ov016_IsReleaseInRect(&gOv016_RosterBackButton)) {
+                return Ov016_DoRosterAction(roster, ROSTER_BACK);
+            }
+            if (Ov016_IsReleaseInRect(gOv016_RosterButtons)) {
+                return Ov016_DoRosterAction(roster, ROSTER_ASK_ERASE);
+            }
         }
         break;
-    case 2:
-        if (p->frame == 0) {
-            Obj resource;
-            MIi_CpuClearFast(0, G2S_GetBG2ScrPtr(), 0x800);
-            GraphicsLoad_Init(&resource);
-            resource.file = File_Load(data_ov016_021b9244, 4, 0);
-            resource.engine = 8;
-            resource.flag = 1;
-            resource.enabled = 1;
-            resource.dst = 0x40;
-            resource.idx = 0;
-            resource.mode = 7;
-            GraphicsLoad_Run(&resource);
-            Task_Invoke(resource.file);
+    case ROSTER_GOING:
+        if (roster->timer == 0) {
+            GraphicsLoadRequest load;
+
+            /* The map of the empty lower screen again, in place of the rows. */
+            MIi_CpuClearFast(0, G2S_GetBG2ScrPtr(), MAP_SIZE);
+            GraphicsLoad_Init(&load);
+            load.file = File_Load(data_ov016_021b9244, 4, 0);
+            load.layer = LAYER_DB_BG3;
+            load.keepTiles = 1;
+            load.useExtendedPalette = 1;
+            load.tileOffset = 0x40;
+            load.paletteOffset = 0;
+            load.extendedSlot = 7;
+            GraphicsLoad_Run(&load);
+            Task_Invoke(load.file);
         }
-        p->frame++;
-        *(volatile u32 *)0x04000014 = (-p->frame << 4) & 0x1ff;
-        *(volatile u32 *)0x04000018 = (-p->frame << 4) & 0x1ff;
-        if (p->frame >= 10) ret = 1;
+        roster->timer++;
+        REG_BG1OFS = SCROLL_X(-roster->timer << 4);
+        REG_BG2OFS = SCROLL_X(-roster->timer << 4);
+        if (roster->timer >= SLIDE_FRAMES) {
+            done = 1;
+        }
         break;
     }
-    return ret;
+    return done;
 }

@@ -1,39 +1,22 @@
+#include "../game/ov002_view.h"
+struct Ov002Rewards;
+struct Ov002ActionMenu;
+#include "../game/background_load.h"
 #include "../game/ov002_dialog.h"
 
 #include <nitro/g2.h>
 #include <nitro/gx.h>
 #include <nitro/mi.h>
 
-typedef struct {
-    void *task;
-    int f4, src, dst;
-    short size;
-    u16 f12;
-    u16 kind:4, bit4:1, rest:11;
-    u16 f16;
-    u32 a:7, b:7, layer:3, r:15;
-    char tail[0xc];
-} LoadRequest;
 
 typedef struct { u16 id:13, rest:3; u16 extra; } Card;
 
-typedef struct {
-    u16 f0;
-    u16 flag0:1, field:5, :10;
-    int pad4[6];
-    int slots[3];
-    int pad28[4];
-    int f38, a, pad40, b;
-} DuelPanel;
-
-extern DuelPanel gOv002_ActionMenu;
 extern struct {
     char pad[0xd00];
     int winner, duelKind;
     char padd08[0x3c];
     int result;
 } data_ov002_022d008c;
-extern struct { char pad[0xd0]; int state, busy, padd8, delay; } gOv002_DuelScene;
 extern Card gOv002_DuelCardRecords[];
 extern int gOv002_Duel_Phase;
 extern char gOv002_HandPromptPicturePath[];
@@ -43,11 +26,9 @@ extern struct { char pad[0xe64]; u32 bit0:1, flag:1, rest:30; } gSharedState;
 extern struct { char pad[0x68]; u16 a, b, c; } data_02104dcc;
 extern struct { char pad[0xa54]; int a, pad2, b, c; } gSave;
 
-extern void *File_Load(void *path, int alignment, int group);
+extern void *File_Load(const char *path, int alignment, int group);
 extern void Task_Invoke(void *block);
 extern int Duel_IsShadowDuel(void);
-extern int GraphicsLoad_Init(LoadRequest *load);
-extern int GraphicsLoad_Run(LoadRequest *load);
 extern int Link_GetKind(void);
 extern int Ov002_GetCardListCount(void);
 extern void Ov002_InitDialogButton(Ov002DialogButton *button, int x, int y, int label,
@@ -62,8 +43,8 @@ extern void Ov002_DrawReplyFrame(Ov002Dialog *self, int lines);
 extern void Ov002_DrawDialogText(Ov002Dialog *self, u32 text);
 extern void Ov002_DrawDialogChoice(Ov002Dialog *dialog, int index);
 extern int Ov002_IsDialogBlocking(Ov002Dialog *dialog);
-extern void Ov002_SetActionMenuActive(DuelPanel *menu, u16 active);
-extern void Ov002_InitDuelResults(Ov002Dialog *self);
+extern void Ov002_SetActionMenuActive(struct Ov002ActionMenu *menu, unsigned short active);
+extern void Ov002_InitDuelResults(struct Ov002Rewards *rewards);
 
 /* Registers of the second screen. */
 #define REG_SUB_DISPCNT  (*(volatile u32 *)0x04001000)
@@ -81,10 +62,10 @@ extern void Ov002_InitDuelResults(Ov002Dialog *self);
 
 void Ov002_OpenDialog(Ov002Dialog *self, int mode, u32 text, u32 bits) {
     int i, x;
-    LoadRequest request;
+    GraphicsLoadRequest request;
 
     if (mode == PROMPT_REPLY) {
-        int side = (gOv002_ActionMenu.f38 == 2) - (gOv002_ActionMenu.f38 == 3);
+        int side = (gOv002_ActionMenu.hover == 2) - (gOv002_ActionMenu.hover == 3);
         if ((side < 0 && bits < 3) || (side <= 0 && bits < 2)) {
             data_ov002_022d008c.result = 0;
             return;
@@ -110,11 +91,11 @@ void Ov002_OpenDialog(Ov002Dialog *self, int mode, u32 text, u32 bits) {
     self->bar.shown = 0;
     self->bar.top = 0;
     {
-        int busy = gOv002_DuelScene.busy;
+        int busy = gOv002_DuelScene.inputDelay;
         if (busy < DIALOG_INPUT_DELAY) {
             busy = DIALOG_INPUT_DELAY;
         }
-        gOv002_DuelScene.busy = busy;
+        gOv002_DuelScene.inputDelay = busy;
     }
     GXS_SetGraphicsMode(0);
     REG_SUB_BG2OFS = 0;
@@ -184,15 +165,15 @@ void Ov002_OpenDialog(Ov002Dialog *self, int mode, u32 text, u32 bits) {
         break;
     case PROMPT_HAND:
         GraphicsLoad_Init(&request);
-        request.task = File_Load(gOv002_HandPromptPicturePath, 4, 0);
-        request.src = -1;
-        request.dst = 0xa040;
-        request.kind = 7;
+        request.file = File_Load(gOv002_HandPromptPicturePath, 4, 0);
+        request.map = -1;
+        request.tileOffset = 0xa040;
         request.layer = 7;
-        request.size = 0x400;
-        request.bit4 = 1;
+        request.extendedSlot = 7;
+        request.paletteOffset = 0x400;
+        request.useExtendedPalette = 1;
         GraphicsLoad_Run(&request);
-        Task_Invoke(request.task);
+        Task_Invoke(request.file);
         Ov002_DrawDialogFrame(self, self->row + 4);
         break;
     case PROMPT_REMAINING_LEVEL:
@@ -280,7 +261,7 @@ void Ov002_OpenDialog(Ov002Dialog *self, int mode, u32 text, u32 bits) {
             REG_SUB_DISPCNT = (REG_SUB_DISPCNT & ~0xe000) | ((windows | 2) << 13);
         }
         Ov002_DrawDialogFrame(self, 0);
-        Ov002_InitDuelResults(self);
+        Ov002_InitDuelResults(&self->rewards);
         MIi_CpuClearFast(0, self->work, sizeof(self->work));
         Ov002_InitDialogButton(&self->buttons[0], 13, 20, 9, 0xd040, 1);
         self->options = 1;
@@ -294,12 +275,12 @@ void Ov002_OpenDialog(Ov002Dialog *self, int mode, u32 text, u32 bits) {
             data_02104dcc.b = 0;
             data_02104dcc.c = 0;
         }
-        gOv002_DuelScene.delay = 1800;
+        gOv002_DuelScene.clock = 1800;
         break;
     }
     if (!Ov002_IsDialogBlocking(self)) {
         return;
     }
     Ov002_SetActionMenuActive(&gOv002_ActionMenu, 1);
-    gOv002_DuelScene.state = 2;
+    gOv002_DuelScene.inputState = 2;
 }

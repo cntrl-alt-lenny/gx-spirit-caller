@@ -1,9 +1,9 @@
 typedef unsigned long long u64;
 typedef unsigned int u32;
-typedef struct {
+typedef struct AreaDuelistCandidate {
     u32 id : 16;
     u32 rest : 16;
-} Slot;
+} AreaDuelistCandidate;
 
 typedef struct {
     u64 state, multiplier, increment;
@@ -22,7 +22,8 @@ typedef struct {
 
 extern const CharParam gDuelistParams[];
 extern const Schedule gDuelistSchedules[][96][2];
-extern char *GetSystemWork(void);
+struct SavedSystem;
+extern struct SavedSystem *GetSystemWork(void);
 extern int SysWork_GetTimeSlot(void);
 extern void Time_ComputeCurrentSlotBit(void);
 extern int Story_GetPhase(int chapter);
@@ -52,11 +53,11 @@ static inline u32 MATH_Rand32(Random *context, u32 max) {
     }
 }
 
-void Area_PickDuelists(int category, int unused, Slot *out, int *count) {
-    Slot candidates[16];
+void Area_PickDuelists(int category, int unused, AreaDuelistCandidate *out, int *count) {
+    AreaDuelistCandidate candidates[16];
     int n, i, chapter, mode, id;
     int special, allow3, allow4, score;
-    Slot *next;
+    AreaDuelistCandidate *next;
     int offset, rare;
     u32 r, threshold;
     int amount, j, chosen;

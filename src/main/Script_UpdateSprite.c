@@ -1,3 +1,4 @@
+#include "game/script_state.h"
 #include <nitro/mi.h>
 
 typedef unsigned int u32;
@@ -32,9 +33,7 @@ typedef struct {
 } Input;
 
 typedef struct Obj {
-    u32 *script;
-    int timer;
-    char pad8[0x60];
+    ScriptObjectState command;
     void *name;
     int f6c;
     int x, y, z, xx, yy, zz;
@@ -61,9 +60,10 @@ typedef struct ScriptLoadCancel {
 
 extern void Task_InvokeLocked(void *block);
 extern void *Task_PostLocked(int size, int alignment, int group);
-extern int ScriptObject_RunCommand(Obj *object);
+struct ScriptObjectState;
+extern int ScriptObject_RunCommand(struct ScriptObjectState *object);
 extern void *Script_GetSharedHandle(int index);
-extern int ScriptObject_ReadOperand(void *object, int mode, int operand);
+extern int ScriptObject_ReadOperand(struct ScriptObjectState *object, int mode, int operand);
 struct ScriptSprite;
 struct ScriptObjectState;
 struct ScriptMotion;
@@ -88,26 +88,26 @@ extern int Script_SetSpritePaletteTransition(Obj *, int start, int count);
 int Script_UpdateSprite(Obj *o) {
     long long offset;
     int stop = 0;
-    u32 *start = o->script;
-    while (!stop && !ScriptObject_RunCommand(o)) {
+    u32 *start = o->command.pc;
+    while (!stop && !ScriptObject_RunCommand(&o->command)) {
         Vec *pos = &o->pos;
         u32 w;
-        u32 *s = o->script;
+        u32 *s = o->command.pc;
 
         w = *s;
         switch (w >> 24) {
             case 0x80: {
-                Arg *a = (Arg *)o->script[1] + ScriptObject_ReadOperand(o, (w >> 16) & 255, (u16)w);
+                Arg *a = (Arg *)o->command.pc[1] + ScriptObject_ReadOperand(&o->command, (w >> 16) & 255, (u16)w);
 
                 Script_ResetSprite(o, a);
                 o->arg = a;
-                o->script += 2;
+                o->command.pc += 2;
                 break;
             }
             case 0x81: {
-                int i = ScriptObject_ReadOperand(o, (w >> 16) & 255, (u16)w);
-                int x = o->script[2], y = o->script[3];
-                Arg *a = (Arg *)o->script[1] + i;
+                int i = ScriptObject_ReadOperand(&o->command, (w >> 16) & 255, (u16)w);
+                int x = o->command.pc[2], y = o->command.pc[3];
+                Arg *a = (Arg *)o->command.pc[1] + i;
                 Arg copy = *a;
 
                 if (x != 0x80000000) {
@@ -118,22 +118,22 @@ int Script_UpdateSprite(Obj *o) {
                 }
                 Script_ResetSprite(o, &copy);
                 o->arg = a;
-                o->script += 4;
+                o->command.pc += 4;
                 break;
             }
             case 0x82: {
-                int i = ScriptObject_ReadOperand(o, (w >> 16) & 255, (u16)w);
-                Input *a = (Input *)o->script[1] + i;
+                int i = ScriptObject_ReadOperand(&o->command, (w >> 16) & 255, (u16)w);
+                Input *a = (Input *)o->command.pc[1] + i;
 
                 Script_LoadAnimatedSprite(o, a, -1);
                 o->input = a;
-                o->script += 2;
+                o->command.pc += 2;
                 break;
             }
             case 0x83: {
-                int i = ScriptObject_ReadOperand(o, (w >> 16) & 255, (u16)w);
-                int x = o->script[2], y = o->script[3];
-                Input *a = (Input *)o->script[1] + i;
+                int i = ScriptObject_ReadOperand(&o->command, (w >> 16) & 255, (u16)w);
+                int x = o->command.pc[2], y = o->command.pc[3];
+                Input *a = (Input *)o->command.pc[1] + i;
                 Input copy = *a;
 
                 if (x != 0x80000000) {
@@ -144,16 +144,16 @@ int Script_UpdateSprite(Obj *o) {
                 }
                 Script_LoadAnimatedSprite(o, &copy, -1);
                 o->input = a;
-                o->script += 4;
+                o->command.pc += 4;
                 break;
             }
             case 0x84: {
-                int i = ScriptObject_ReadOperand(o, (w >> 16) & 255, (u16)w);
-                Input *a = (Input *)o->script[1] + i;
+                int i = ScriptObject_ReadOperand(&o->command, (w >> 16) & 255, (u16)w);
+                Input *a = (Input *)o->command.pc[1] + i;
 
-                Script_LoadAnimatedSprite(o, a, (short)o->script[2]);
+                Script_LoadAnimatedSprite(o, a, (short)o->command.pc[2]);
                 o->input = a;
-                o->script += 3;
+                o->command.pc += 3;
                 break;
             }
             case 0x85: {
@@ -174,7 +174,7 @@ int Script_UpdateSprite(Obj *o) {
                         o->yy = o->input->y + y;
                     }
                 }
-                o->script += 3;
+                o->command.pc += 3;
                 break;
             }
             case 0x86: {
@@ -191,23 +191,23 @@ int Script_UpdateSprite(Obj *o) {
                 } else {
                     Script_UnloadAnimatedSprite((struct ScriptSprite *)o);
                 }
-                o->script++;
+                o->command.pc++;
                 break;
             }
         case 0x87:
-            o->screen = ScriptObject_ReadOperand(o, (w >> 16) & 255, (u16)w);
-            o->script++;
+            o->screen = ScriptObject_ReadOperand(&o->command, (w >> 16) & 255, (u16)w);
+            o->command.pc++;
             break;
         case 0x88:
-            o->b1 = (u16)ScriptObject_ReadOperand(o, (w >> 16) & 255, (u16)w);
-            o->script++;
+            o->b1 = (u16)ScriptObject_ReadOperand(&o->command, (w >> 16) & 255, (u16)w);
+            o->command.pc++;
             break;
         case 0x89:
-            pos->x = (short)ScriptObject_ReadOperand(o, (w >> 16) & 255, (u16)s[1]) << 4;
-            pos->y = (short)ScriptObject_ReadOperand(o, (o->script[0] >> 16) & 255,
-                (u16)(o->script[1] >> 16)) << 4;
+            pos->x = (short)ScriptObject_ReadOperand(&o->command, (w >> 16) & 255, (u16)s[1]) << 4;
+            pos->y = (short)ScriptObject_ReadOperand(&o->command, (o->command.pc[0] >> 16) & 255,
+                (u16)(o->command.pc[1] >> 16)) << 4;
             o->state.v = *pos;
-            o->script += 3;
+            o->command.pc += 3;
             break;
         case 0x8a:
             if (Script_RunMotionCommand((struct ScriptObjectState *)o,
@@ -216,64 +216,64 @@ int Script_UpdateSprite(Obj *o) {
             }
             break;
             case 0x8b: {
-                int a = ScriptObject_ReadOperand(o, (w >> 16) & 255, (u16)s[1]);
-                int b = ScriptObject_ReadOperand(o, (o->script[0] >> 16) & 255,
-                    (u16)(o->script[1] >> 16));
+                int a = ScriptObject_ReadOperand(&o->command, (w >> 16) & 255, (u16)s[1]);
+                int b = ScriptObject_ReadOperand(&o->command, (o->command.pc[0] >> 16) & 255,
+                    (u16)(o->command.pc[1] >> 16));
                 o->h18e = a;
                 o->h190 = b;
-                o->script += 2;
+                o->command.pc += 2;
                 break;
             }
         case 0x8c:
-            o->b3 = (u16)ScriptObject_ReadOperand(o, (w >> 16) & 255, (u16)w);
-            o->script++;
+            o->b3 = (u16)ScriptObject_ReadOperand(&o->command, (w >> 16) & 255, (u16)w);
+            o->command.pc++;
             break;
         case 0x8d:
-            o->b5 = (u16)ScriptObject_ReadOperand(o, (w >> 16) & 255, (u16)w);
-            o->script++;
+            o->b5 = (u16)ScriptObject_ReadOperand(&o->command, (w >> 16) & 255, (u16)w);
+            o->command.pc++;
             break;
             case 0x8e: {
-                int a = (short)ScriptObject_ReadOperand(o, (w >> 20) & 15, (u16)s[2]);
-                int b = ScriptObject_ReadOperand(o, (o->script[0] >> 16) & 15, (u16)(o->script[2] >>
+                int a = (short)ScriptObject_ReadOperand(&o->command, (w >> 20) & 15, (u16)s[2]);
+                int b = ScriptObject_ReadOperand(&o->command, (o->command.pc[0] >> 16) & 15, (u16)(o->command.pc[2] >>
                     16));
-                Script_SetCellPlayback(o, (u16)o->script[1], (u16)(o->script[1] >> 16), a, b);
-                o->script += 3;
+                Script_SetCellPlayback(o, (u16)o->command.pc[1], (u16)(o->command.pc[1] >> 16), a, b);
+                o->command.pc += 3;
                 break;
             }
             case 0x8f: {
-                int a = (short)ScriptObject_ReadOperand(o, (w >> 20) & 15, (u16)w);
-                int b = ScriptObject_ReadOperand(o, (o->script[0] >> 16) & 15, (u16)o->script[1]);
+                int a = (short)ScriptObject_ReadOperand(&o->command, (w >> 20) & 15, (u16)w);
+                int b = ScriptObject_ReadOperand(&o->command, (o->command.pc[0] >> 16) & 15, (u16)o->command.pc[1]);
 
                 Script_SetAnimationMask(o, a, b);
-                o->script += 2;
+                o->command.pc += 2;
                 break;
             }
         case 0x90:
-            o->h8c = ScriptObject_ReadOperand(o, (w >> 16) & 255, (u16)w);
-            o->script++;
+            o->h8c = ScriptObject_ReadOperand(&o->command, (w >> 16) & 255, (u16)w);
+            o->command.pc++;
             break;
         case 0x4e:
             switch ((w >> 16) & 15) {
             case 0:
                 o->name = (void *)s[1];
-                o->script += 2;
+                o->command.pc += 2;
                 break;
                 case 1: {
-                    int i = ScriptObject_ReadOperand(o, (w >> 20) & 15, (u16)w);
+                    int i = ScriptObject_ReadOperand(&o->command, (w >> 20) & 15, (u16)w);
 
-                    o->name = ((void **)o->script[1])[i];
-                    o->script += 2;
+                    o->name = ((void **)o->command.pc[1])[i];
+                    o->command.pc += 2;
                     break;
                 }
             case 2:
-                o->name = Script_GetSharedHandle(ScriptObject_ReadOperand(o, (w >> 20) & 15, (u16)w));
-                o->script++;
+                o->name = Script_GetSharedHandle(ScriptObject_ReadOperand(&o->command, (w >> 20) & 15, (u16)w));
+                o->command.pc++;
                 break;
             }
             Script_QueueSpriteLoad(o);
             break;
         case 0x6b:
-            o->script = s + 4;
+            o->command.pc = s + 4;
             break;
         case 0x6c:
             if (o->b6) {
@@ -283,36 +283,36 @@ int Script_UpdateSprite(Obj *o) {
 
                 offset = s[1];
                 int size = s[2] * 2;
-                int a = ScriptObject_ReadOperand(o, (w >> 16) & 255, (u16)s[3]);
-                int b = ScriptObject_ReadOperand(o, (o->script[0] >> 16) & 255,
-                    (u16)(o->script[3] >> 16));
-                int c = ScriptObject_ReadOperand(o, (o->script[0] >> 16) & 255, (u16)o->script[4]);
+                int a = ScriptObject_ReadOperand(&o->command, (w >> 16) & 255, (u16)s[3]);
+                int b = ScriptObject_ReadOperand(&o->command, (o->command.pc[0] >> 16) & 255,
+                    (u16)(o->command.pc[3] >> 16));
+                int c = ScriptObject_ReadOperand(&o->command, (o->command.pc[0] >> 16) & 255, (u16)o->command.pc[4]);
                 void *p = Task_PostLocked(size, 4, 0);
 
-                MIi_CpuClear16((u16)(a | (b << 5) | (c << 10)), (int)p, size);
+                MIi_CpuClear16((u16)(a | (b << 5) | (c << 10)), p, size);
                 Script_UploadSpritePalette((struct ScriptSprite *)o, p, y + (int)offset, size);
                 Task_InvokeLocked(p);
-                o->script += 5;
+                o->command.pc += 5;
             }
             break;
             case 0x6d: {
-                int a = ScriptObject_ReadOperand(o, (w >> 20) & 15, (u16)s[1]);
-                int b = (short)ScriptObject_ReadOperand(o, (o->script[0] >> 16) & 15,
-                    (u16)(o->script[1] >> 16));
+                int a = ScriptObject_ReadOperand(&o->command, (w >> 20) & 15, (u16)s[1]);
+                int b = (short)ScriptObject_ReadOperand(&o->command, (o->command.pc[0] >> 16) & 15,
+                    (u16)(o->command.pc[1] >> 16));
                 Script_SetSpritePaletteTransition(o, a, b);
-                o->script += 2;
+                o->command.pc += 2;
                 break;
             }
         case 0x6e:
             if (o->b6) {
                 stop = 1;
             } else {
-                o->script = s + 1;
+                o->command.pc = s + 1;
             }
             break;
         }
-        if (o->script != start) {
-            o->timer = 0;
+        if (o->command.pc != start) {
+            o->command.timer = 0;
         }
     }
     if (o->b0 && !o->b2) {
@@ -322,6 +322,6 @@ int Script_UpdateSprite(Obj *o) {
         Script_UpdateMotion((struct ScriptObjectState *)o, (struct ScriptMotion *)&o->state,
             (struct ScriptVec *)&o->pos);
     }
-    o->timer++;
+    o->command.timer++;
     return 1;
 }

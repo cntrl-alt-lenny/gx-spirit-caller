@@ -6,7 +6,7 @@ extern void Ov002_QueueRemoveFromPlayByDeckId(int player, int cardId, int all, i
 extern void Ov002_QueueDeckShuffle(int player);
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
-extern int Ov002_CanActivateEffect(void *effect, void *context);
+extern int Ov002_CanActivateEffect(Ov002Effect *effect, Ov002Effect *context);
 extern void Ov002_RequestShowOtherDeck(int player);
 
 static inline int isOtherPlayer(int player, const Ov002Effect *effect) {

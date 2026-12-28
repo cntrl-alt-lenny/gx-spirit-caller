@@ -1,7 +1,7 @@
 #include "ov004_wifi_task.h"
 
 /* The task's check. Returns no value; the result counts only with flag 0x8000. */
-int Ov004_EndWifiTask(void *node) {
+int Ov004_EndWifiTask(TaskNode *node) {
     if (Wifi_GetSession() != 0) {
         Wifi_SetLoginCallback(Wifi_GetSession(), 0);
         func_02032fc8(Wifi_GetSession(), 0);

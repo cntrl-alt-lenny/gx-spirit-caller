@@ -3,50 +3,35 @@
 extern void Snd_UnlockMutex(void);
 extern void Snd_LockMutex(void);
 
-typedef struct Node {
-    int f0;
-    struct Node *next;
-    char pad[0x10];
-    struct Node *link;
-} Node;
+#include "../game/library_objects.h"
 
-typedef struct {
-    Node *head;
-    Node *tail;
-} Slot;
-
-typedef struct {
-    char pad[0x18];
-    Slot slot[4];
-} Obj;
-
-void SND_DestroyBank(Obj *o) {
+void SND_DestroyBank(SndBank *o) {
     int i;
-    Slot *slot;
-    Node *head;
-    Node *n;
+    SndWaveArcLink *slot;
+    SndWaveArc *head;
+    SndWaveArcLink *n;
 
     Snd_LockMutex();
-    slot = &o->slot[0];
+    slot = &o->waveArcLink[0];
     for (i = 0; i < 4; i++, slot++) {
-        head = o->slot[i].head;
+        head = o->waveArcLink[i].waveArc;
         if (head != 0) {
-            n = head->link;
-            if ((Node *)slot == n) {
-                head->link = o->slot[i].tail;
+            n = head->firstLink;
+            if (slot == n) {
+                head->firstLink = o->waveArcLink[i].next;
                 DC_StoreRange(head, 0x3c);
             } else {
                 if (n != 0) {
                     do {
-                        Node *nx = n->next;
+                        SndWaveArcLink *nx = n->next;
 
-                        if ((Node *)slot == nx) {
+                        if (slot == nx) {
                             break;
                         }
                         n = nx;
                     } while (n != 0);
                 }
-                n->next = o->slot[i].tail;
+                n->next = o->waveArcLink[i].next;
                 DC_StoreRange(n, 8);
             }
         }

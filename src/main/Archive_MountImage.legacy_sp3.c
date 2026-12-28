@@ -12,7 +12,7 @@ typedef struct NarcBlock {
 
 extern int IsValidArchiveBinary(NarcHeader *header);
 extern void FS_InitArchive(FSArchive *archive);
-extern int func_020aaddc(const char *text); /* the length */
+extern int Runtime_GetStringLength(const char *text); /* the length */
 extern int FS_RegisterArchiveName(FSArchive *archive, const char *name, int length);
 extern void FS_ReleaseArchiveName(FSArchive *archive);
 
@@ -48,7 +48,7 @@ int Archive_MountImage(MountedArchive *self, const char *name, NarcHeader *file)
     self->fat = fat;
     image = (unsigned int)img + sizeof(Block);
     self->image = (char *)image;
-    if (FS_RegisterArchiveName(&self->archive, name, func_020aaddc(name)) == 0) {
+    if (FS_RegisterArchiveName(&self->archive, name, Runtime_GetStringLength(name)) == 0) {
         return 0;
     }
     /* The file table has a count before its entries. */

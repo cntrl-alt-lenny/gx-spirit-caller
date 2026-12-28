@@ -9,6 +9,7 @@
 #ifndef GAME_OV017_CORE_H_
 #define GAME_OV017_CORE_H_
 
+#include "game/card_files.h"
 #include "pda_screen.h"
 
 /* Texts of the game. */
@@ -178,7 +179,7 @@ enum {
 };
 
 extern Dialog gOv017_Dialog;
-extern int gOv017_GameText[15];
+extern CardFiles gOv017_GameText;
 extern char gOv017_ChoiceName[256];
 extern char *gOv017_PlayerPalettes[3];  /* nclr files of clothes, disk and spirit */
 extern char gOv017_NcerPath[64], gOv017_NanrPath[64], gOv017_NcgrPath[64], gOv017_NclrPath[64];
@@ -231,7 +232,7 @@ extern int Ov017_InitMenu(ClosetMenu *menu);
 extern int Ov017_FreeMenuSprites(ClosetMenu *menu);
 extern int Ov017_AddMenuSprites(ClosetMenu *menu);
 extern int Ov017_UpdateMenu(ClosetMenu *menu);
-extern void Ov017_ShowStatus(int unused0);     /* takes nothing, but its callers give it the menu */
+extern void Ov017_ShowStatus(ClosetMenu *unused0);     /* takes nothing, but its callers give it the menu */
 extern int Ov017_ReadMenuInput(ClosetMenu *menu);
 extern int Ov017_PressMenuButton(ClosetMenu *menu);
 /* A frame of -1 plays the animation. */
@@ -247,12 +248,12 @@ extern void Ov017_AddTextSprites(int x, int y, int tile, int palette, int width)
 
 /* A list. */
 extern int Ov017_OpenList(ChoiceList *list, int kind);
-extern int Ov017_CloseList(int unused0);       /* does not use it; its caller has the list in r0 */
+extern int Ov017_CloseList(ChoiceList *unused0);       /* does not use it; its caller has the list in r0 */
 extern int Ov017_AddListSprites(ChoiceList *list);
 extern int Ov017_UpdateList(ChoiceList *list);
 extern int Ov017_PressListButton(ChoiceList *list);
 extern void Ov017_ShowEffectWindow(ChoiceList *list);
-extern void Ov017_HideEffectWindow(int unused0);   /* does not use it; its caller has the list in r0 */
+extern void Ov017_HideEffectWindow(ChoiceList *unused0);   /* does not use it; its caller has the list in r0 */
 extern void Ov017_DrawSpiritEffect(ChoiceList *list);
 extern char *Ov017_GetChoiceName(ChoiceList *list, int index);
 extern int Ov017_GetTouchedRow(ChoiceList *list);

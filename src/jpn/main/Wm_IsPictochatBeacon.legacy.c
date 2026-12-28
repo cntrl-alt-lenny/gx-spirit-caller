@@ -15,20 +15,13 @@ typedef struct {
     u16 version;
 } Header;
 
-typedef struct {
-    u8 pad00[0x3c];
-    u16 gameInfoLength;     /* 0x3c */
-    u8 pad3e[6];
-    int gameId;             /* 0x44 */
-    u8 pad48[8];
-    u8 data[8];             /* 0x50 */
-} Beacon;
+#include "game/wm_parent_info.h"
 
 extern void func_02094688(const void *src, void *dst, unsigned int size);
 
 static inline int hasSecondMark(const Header *header) { return header->mark == 0xbd8a; }
 
-int Wm_IsPictochatBeacon(Beacon *beacon) {
+int Wm_IsPictochatBeacon(ParentInfo *beacon) {
     Header header;
 
     if (beacon == 0) {

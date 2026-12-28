@@ -6,7 +6,7 @@ extern const char gOv006_PathInfoLimits[];      /* /trunk/info_limit */
 
 /* The small pictures for the rows with names. */
 int Ov006_LoadListIcons(ListPage *page) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     char *file;
 
     file = File_Load(gOv006_PathInfoIcons, 4, 0);

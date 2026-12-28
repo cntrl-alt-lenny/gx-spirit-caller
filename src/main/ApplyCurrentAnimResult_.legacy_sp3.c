@@ -1,7 +1,7 @@
 #include "game/scene2d.h"
 #include "game/library_objects.h"
 
-extern void *NNS_G2dGetAnimCtrlCurrentElement(void *control);
+extern G2dAnimElement *NNS_G2dGetAnimCtrlCurrentElement(AnimationControl *control);
 extern void NNSi_G2dSrtcInitControl(G2dSrtControl *srt, int type);
 extern void NNSi_G2dSrtcSetSRTScale(G2dSrtControl *srt, int scaleX, int scaleY);
 extern void NNSi_G2dSrtcSetSRTRotZ(G2dSrtControl *srt, unsigned short rotZ);
@@ -24,7 +24,7 @@ void ApplyCurrentAnimResult_(CellAnimation *anim) {
     if (((G2dAnimFrame *)anim->control.frame)->frames == 0) {
         return;
     }
-    element = NNS_G2dGetAnimCtrlCurrentElement(anim);
+    element = NNS_G2dGetAnimCtrlCurrentElement(&anim->control);
     bank = (G2dCellBank *)anim->cellBank;
     anim->currentCell = NNS_G2dGetCellDataByIdx(bank, element->index);
     type = ((G2dAnimSequence *)anim->control.sequence)->type & 0xff;

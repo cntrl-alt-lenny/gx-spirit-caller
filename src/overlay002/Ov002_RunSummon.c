@@ -30,7 +30,7 @@ extern void Ov002_EndEventGroup(void);
 extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 extern void Ov002_RecordEvent(int event, u32 details);
-extern void func_ov002_02253b6c(int cardId);
+extern void Ov002_QueueMarkBothPlayersActiveCardsById(int cardId);
 extern int Ov002_RunSummonChoices(void);
 extern int Ov002_RunNormalSummonOrSet(void);
 extern int Ov002_RunFlipSummon(void);
@@ -144,7 +144,7 @@ int Ov002_RunSummon(void) {
                             }
                         }
                         if (Ov002_GetSlotType(summon->player, summon->slot) == 7) {
-                            func_ov002_02253b6c(CYBER_SUMMON_BLASTER);
+                            Ov002_QueueMarkBothPlayersActiveCardsById(CYBER_SUMMON_BLASTER);
                         }
                     }
                     if (!Ov002_IsUnaffectedBySpell(summon->player, summon->slot, 0) &&

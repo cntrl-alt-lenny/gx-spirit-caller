@@ -8,7 +8,8 @@ typedef struct {
 extern vt_0206c074_t *gSoclConfig;
 extern char gSoclCommandPacketQueue[];
 extern void *gSoclCommandPacketBuffer;
-extern void SOCLi_FreeCommandPacket(void *packet);
+struct CommandPacket;
+extern void SOCLi_FreeCommandPacket(struct CommandPacket *packet);
 
 int SOCLi_StartupCommandPacketQueue(int n) {
     int body = (n * 0x2c + 3) & ~3;
@@ -22,7 +23,7 @@ int SOCLi_StartupCommandPacketQueue(int n) {
     }
     OS_InitMessageQueue(gSoclCommandPacketQueue, mem, n);
     for (p = mem + hdr; n > 0; n--, p += 0x2c) {
-        SOCLi_FreeCommandPacket(p);
+        SOCLi_FreeCommandPacket((struct CommandPacket *)p);
     }
     gSoclCommandPacketBuffer = mem;
     return 0;

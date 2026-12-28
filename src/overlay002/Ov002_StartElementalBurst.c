@@ -5,7 +5,7 @@
 extern void Ov002_ShowPrompt(int player, int text);
 extern void Ov002_StartSlotSelection(int player, int selectionCard, int filter);
 extern int Ov002_IsTargetPicked(void);
-extern unsigned int Ov002_GetSlotAttributeMask(unsigned int player, unsigned int slot);
+extern unsigned int Ov002_GetSlotAttributeMask(int player, int slot);
 extern unsigned int Ov002_CountSetBits(unsigned int bits);
 extern int Ov002_TributeOwnSlots(int player, int mask);
 extern int Ov002_IsUnselectedStatTribute(void *a, int b, int c);

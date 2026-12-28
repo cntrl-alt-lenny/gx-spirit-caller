@@ -10,7 +10,8 @@ typedef struct {
     Flags flags;
 } SystemWork;
 
-extern char *GetSystemWork(void);
+struct SavedSystem;
+extern struct SavedSystem *GetSystemWork(void);
 extern int SysWork_GetWeekday(void);
 extern int SysWork_IsSecondShipDue(int weekday);
 extern void Mail_SendSpecial(int index);

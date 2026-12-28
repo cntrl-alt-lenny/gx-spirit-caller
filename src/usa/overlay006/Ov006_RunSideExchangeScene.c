@@ -25,7 +25,7 @@ int Ov006_RunSideExchangeScene(void) {
 }
 
 int Ov006_InitSideExchange(void) {
-    CardData_SetWork(gOv006_SideExchangeTexts);
+    CardData_SetWork(&gOv006_SideExchangeTexts);
     CardData_Load(gSave.language);
     GameText_Load(gSave.language);
     if (gSave.language == LANGUAGE_JAPANESE) {

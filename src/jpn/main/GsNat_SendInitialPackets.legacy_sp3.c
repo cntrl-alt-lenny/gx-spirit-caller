@@ -11,7 +11,7 @@ extern char gGsGameName[];
 extern u32 gGsNatServer1Address, gGsNatServer2Address;
 extern int Gs_GetMilliseconds(void);
 extern u32 GsNat_ChooseLocalAddress(void);
-extern int func_020aace8(const char *s);
+extern int Runtime_GetStringLength(const char *s);
 void GsNat_SendInitialPackets(GsNatNegotiation *negotiation) {
     u8 buffer[88];
     int len, sock;
@@ -36,7 +36,7 @@ void GsNat_SendInitialPackets(GsNatNegotiation *negotiation) {
     buffer[19] = 0;
     buffer[20] = 0;
     strcpy((char *)&buffer[21], gGsGameName);
-    len = func_020aace8(gGsGameName) + 22;
+    len = Runtime_GetStringLength(gGsGameName) + 22;
     if (b->flag && negotiation->isRegistered[0] == 0) {
         b->kind = 0;
         GsNat_SendDatagram(negotiation->gameSocket, gGsNatServer1Address, 0x6cfd, b, len);

@@ -5,7 +5,7 @@ extern void Ov002_QueueSetHandOpen(int player, int open);
 extern void Ov002_QueueWait(int threshold);
 extern int Ov002_RejectRevealSelection(int player, int area, int index);
 extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern void func_ov002_02259204(Ov002AiFilter filter);
+extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 
 int Ov002_ResolveRevealHiddenCards(Ov002Effect *effect) {
     int special = 0;
@@ -30,7 +30,7 @@ int Ov002_ResolveRevealHiddenCards(Ov002Effect *effect) {
         if (PLAYER_TYPE[effect->player] == COMPUTER_PLAYER) {
             Ov002_QueueWait(30);
         } else {
-            func_ov002_02259204(Ov002_RejectRevealSelection);
+            Ov002_StartKind7LocalSelection(Ov002_RejectRevealSelection);
         }
         return 0x7f;
     case 0x7f:

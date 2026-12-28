@@ -1,3 +1,4 @@
+#include "game/card_files.h"
 #include "game/scene2d.h"
 
 extern int gCardTableLength;
@@ -6,11 +7,11 @@ extern int Card_IsToken(int id);
 extern void Card_Give(int id, int count);
 
 int Scene_RunGetAllCards(void) {
-    int cardWork[15];
+    CardFiles cardWork;
     int i;
     int count;
 
-    CardData_SetWork(cardWork);
+    CardData_SetWork(&cardWork);
     CardData_Load(-1);
     count = gCardTableLength;
     for (i = 1; i < count; i++) {

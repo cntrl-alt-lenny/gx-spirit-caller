@@ -1,5 +1,5 @@
 #include <nitro/os_cache.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 /* The capture callback of the output effects: arg is the SndCaptureEffect. Runs the effect, with
  * what is called before and after it, and writes both buffers back from the cache. */

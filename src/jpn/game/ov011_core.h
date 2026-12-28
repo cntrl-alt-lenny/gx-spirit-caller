@@ -15,6 +15,7 @@
 #ifndef GAME_OV011_CORE_H_
 #define GAME_OV011_CORE_H_
 
+#include "game/card_files.h"
 #include "ov000_route.h"
 #include "ov000_story.h"
 #include <nnsys/g2d.h>
@@ -56,7 +57,7 @@ enum {
 enum { SLOT_DUELIST, SLOT_PLACE, SLOT_EVENT, SLOT_DUELIST_INSIDE };
 #define DUELISTS 0x60
 #define DUELIST_EVENT 0x65          /* MapPerson.duelist of an event */
-#define DUELIST_INSIDE 0x10         /* DuelistRecord.location: from here on in a place */
+#define DUELIST_INSIDE 0x10         /* DuelistState.area: from here on in a place */
 
 enum { VIEW_ISLAND, VIEW_AREA };    /* MapWork.view */
 
@@ -196,7 +197,7 @@ extern WalkGrid gOv011_WalkGrid;
 /* Somebody on the map. */
 typedef void (*SpriteAdder)(int animation, int frame, int priority, int order, int *position,
     int mode, int affine, void *matrix);
-typedef struct {
+typedef struct MapPerson {
     int x, y;
     u32 kind : 2;                   /* 0x08: SLOT_ */
     u32 place : 8;                  /* SLOT_DUELIST_INSIDE: PLACE_ */
@@ -339,7 +340,7 @@ enum { WALK_NOT, WALK_NOW, WALK_ARRIVED };  /* MapWork.walking */
 /* One object with two addresses: the code uses that of the whole and that of its second member, and
  * for some more members their own. They have to stay as they are to match. */
 typedef struct {
-    int gameText[15];               /* the loaded texts of the game */
+    CardFiles gameText;               /* the loaded texts of the game */
     MapWork work;                   /* 0x3c */
 } MapScene;
 extern MapScene gOv011_MapScene;
@@ -643,7 +644,7 @@ extern void Ov011_SortPeople(void);
 extern void Ov011_LoadPersonIcon(MapPerson *person, int onlyPalette);
 extern void Ov011_DrawPeople(void);
 extern void Ov011_DoNothing(MapPerson *person);         /* empty */
-extern void func_ov011_021d17ec(void);                      /* empty */
+extern void Ov011_RunVBlankStub(void);                      /* empty */
 
 /* The walk to a goal */
 extern void Ov011_GoToGoalArea(int area);
@@ -670,16 +671,7 @@ extern void Ov011_FreeWalkGrid(void);
 extern void Ov011_GetRandomFreeTile(int *x, int *y);
 
 /* Of main */
-typedef struct {
-    int x, y;
-    u32 location : 8;               /* AREA_, or DUELIST_INSIDE + PLACE_ */
-    u32 met : 1;                    /* the player has talked to the duelist here */
-    u32 id : 8, : 15;
-    int unk0c;
-    u32 known : 1, : 31;            /* a guess: the icon is shown */
-    int unk14;
-} DuelistRecord;                    /* 0x18 bytes */
-extern DuelistRecord *Duelist_GetState(int duelist);
+extern DuelistState *Duelist_GetState(int duelist);
 typedef struct {
     u8 area;                        /* AREA_ */
     short x, y;                       /* pixels */
@@ -697,13 +689,14 @@ extern int MapPlace_GetOpenNow(void);                 /* the open places: a bit 
 enum { NUMBER_SHIP_1 = 0x73, NUMBER_SHIP_2 };   /* the same for MapPlace_IsOpen */
 extern u32 MapPlace_IsOpen(int number);           /* the place is open */
 extern int SysWork_CheckFirstShip(void), SysWork_CheckSecondShip(void);        /* two events of the story */
-extern int Duelist_GetMapPlace(int duelist);          /* DuelistRecord.location */
+extern int Duelist_GetMapPlace(int duelist);          /* DuelistState.area */
 extern void Area_ClearAllDuelists(void);                /* forgets where the duelists are and who was met */
 extern void Area_PlaceAllDuelists(void);                /* deals the duelists out over the areas */
 extern void SysWork_SetVisitEventSeen(u32 seen);            /* the event of this visit was seen */
 extern u32 SysWork_IsVisitEventSeen(void);
 /* prepares the script of the story; a copy */
-extern int StoryEvent_PreviewScript(ScriptWork *event);
+struct StoryRequest;
+extern int StoryEvent_PreviewScript(struct StoryRequest *event);
 extern u32 SysWork_GetTime(void);                 /* the time of the day, up to TIME_END_OF_DAY */
 extern int Time_GetPartOfDay(int time);             /* its part: 0 to 2 */
 extern int SysWork_GetWeekday(void);                 /* the day of the week */
@@ -718,13 +711,14 @@ extern void SysWork_SetDuelist(int duelist);         /* the one whom the player 
 extern int Touch_IsDoubleTapped(void);                 /* touched twice */
 extern int Sound_GetStatus(int id);            /* it plays */
 extern int Sound_SetPitch(int id, int target, unsigned short frames, int relative);
-extern u8 *GraphicsFile_GetBackgroundTiles(void *file);           /* the tiles of a background file */
-extern void *GraphicsFile_GetMap(void *file);         /* its map */
-extern int GraphicsFile_GetMapEntrySize(void *file);           /* the size of an entry of the map */
-extern int CellAnimation_GetFrame(CellAnimation *sprite);            /* its frame */
-extern int CellAnimation_GetFrameCount(CellAnimation *sprite);            /* the number of frames */
+struct GraphicsFile;
+extern char *GraphicsFile_GetBackgroundTiles(struct GraphicsFile *file);           /* the tiles of a background file */
+extern void *GraphicsFile_GetMap(struct GraphicsFile *file);         /* its map */
+extern int GraphicsFile_GetMapEntrySize(struct GraphicsFile *file);           /* the size of an entry of the map */
+extern u32 CellAnimation_GetFrame(CellAnimation *sprite);            /* its frame */
+extern u16 CellAnimation_GetFrameCount(CellAnimation *sprite);            /* the number of frames */
 extern void SpriteList_MakeMatrix(int scaleX, int scaleY, int angle, int *matrix);
-extern void *SpriteList_SetAffine(int engine, int index, int scaleX, int scaleY, int angle,
+extern Sprite *SpriteList_SetAffine(int engine, int index, int scaleX, int scaleY, int angle,
         int *matrix);
 
 /* <nitro/fx.h> has its own integer types and cannot be included here. */

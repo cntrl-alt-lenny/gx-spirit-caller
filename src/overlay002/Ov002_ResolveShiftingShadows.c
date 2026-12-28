@@ -1,14 +1,10 @@
-/* Shuffles the five monster zones of the player; 31 is one bit for each zone. */
+#include "game/ov002_effect.h"
 
-struct Func02231f2cSelf {
-    unsigned short pad0;
-    unsigned short bit0  : 1;
-    unsigned short rest  : 15;
-};
+/* Shuffles the five monster zones of the player; 31 is one bit for each zone. */
 
 extern void Ov002_QueueShuffleMonsterSlots(unsigned int player, unsigned int mask);
 
-int Ov002_ResolveShiftingShadows(struct Func02231f2cSelf *self) {
-    Ov002_QueueShuffleMonsterSlots(self->bit0, 31);
+int Ov002_ResolveShiftingShadows(Ov002Effect *self) {
+    Ov002_QueueShuffleMonsterSlots(self->player, 31);
     return 0;
 }

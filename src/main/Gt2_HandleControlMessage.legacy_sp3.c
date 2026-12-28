@@ -1,7 +1,7 @@
 #include "game/datagrams.h"
 
 extern int Gt2_HandleAck(Gt2Connection *connection, unsigned char *data, int size);
-extern int Gt2_HandleTimeReply(void *self, unsigned char *p, int len);
+extern int Gt2_HandleTimeReply(Gt2Connection *self, unsigned char *p, int len);
 
 /* Handles a message without a number: GT2_MESSAGE_ACK to GT2_MESSAGE_CLOSED. Any other type is
  * ignored. */

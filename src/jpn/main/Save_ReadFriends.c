@@ -9,9 +9,9 @@ extern u32 data_020c3f48;            /* largest lastMet value */
 extern int CARD_IsEnabled(void);
 extern void Cartridge_LockBackup(int lock_id);
 extern void Cartridge_UnlockBackup(int lock_id);
-extern int CARDi_RequestStreamCommand(int src, int dst, int length, int callback, int, int async,
-        int type, int retry, int mode);
-extern u32 Save_GetChecksum(void *data, u32 length);
+extern int CARDi_RequestStreamCommand(unsigned int src, unsigned int dst, unsigned int length,
+    void (*callback)(void *), void *arg, int async, int type, int retry, int mode);
+extern u32 Save_GetChecksum(const void *data, u32 length);
 extern int Save_HasError(void);
 extern void ErrorScreen_HaltOnRead(void);
 
@@ -25,9 +25,9 @@ int Save_ReadFriends(Friend *friends) {
         lock = OS_GetLockID();
         if (lock != -3) {
             Cartridge_LockBackup((u16)lock);
-            gSaveState[1] |= !CARDi_RequestStreamCommand(0x8000, (int)header, 8, 0, 0, 0, 6, 1, 0);
+            gSaveState[1] |= !CARDi_RequestStreamCommand(0x8000, (unsigned int)header, 8, 0, 0, 0, 6, 1, 0);
             if (gSaveState[1] == 0 && header[0] == 0x59474652) {
-                gSaveState[1] |= !CARDi_RequestStreamCommand(0x8008, (int)friends,
+                gSaveState[1] |= !CARDi_RequestStreamCommand(0x8008, (unsigned int)friends,
                     sizeof(Friend) * MAX_FRIENDS, 0, 0, 0, 6, 1, 0);
                 if (header[1] == Save_GetChecksum(friends, sizeof(Friend) * MAX_FRIENDS)) {
                     ok = 1;

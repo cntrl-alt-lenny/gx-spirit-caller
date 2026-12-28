@@ -1,14 +1,6 @@
-/* Ov002_CardWordsEqual: returns 1 iff `*r0 == *r1` (compare two ints
- * pointed to by the args).
- *
- *     ldr r2, [r0, #0x0]
- *     ldr r0, [r1, #0x0]
- *     cmp r2, r0
- *     moveq r0, #0x1
- *     movne r0, #0x0
- *     bx  lr
- */
+#include "../game/ov002_duel.h"
 
-int Ov002_CardWordsEqual(int *a, int *b) {
-    return *a == *b;
+/* Compare the whole word, including its flags and copy number. */
+int Ov002_CardWordsEqual(Ov002CardWord *a, Ov002CardWord *b) {
+    return a->raw == b->raw;
 }

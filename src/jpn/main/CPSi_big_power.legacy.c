@@ -5,7 +5,7 @@ extern void *(*gCpsAlloc)(int);
 extern void (*gCpsFree)(void *);
 extern void func_02094688(void *src, void *dst, int n);
 extern void CPSi_big_sqr(unsigned short *out, unsigned short *in, int capacity);
-extern int count_digits(short *digits, int n);
+extern int count_digits(unsigned short *digits, int n);
 
 void CPSi_big_power(unsigned short *out, unsigned short *base, unsigned short *exp, int n,
     unsigned short *mod) {
@@ -21,7 +21,7 @@ void CPSi_big_power(unsigned short *out, unsigned short *base, unsigned short *e
     work = temp + n;
     MI_CpuFill8(out + 1, 0, (n - 1) * 2);
     out[0] = 1;
-    bit = (n - count_digits((short *)exp, n)) * 16;
+    bit = (n - count_digits(exp, n)) * 16;
     end = n * 16;
     for (; (unsigned int)bit < end; bit++) {
         if (exp[n - (bit >> 4) - 1] & (0x8000U >> (bit & 15))) {

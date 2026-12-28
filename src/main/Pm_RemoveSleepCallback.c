@@ -6,10 +6,10 @@
  *     bx ip
  */
 
-struct node;
-extern void PMi_DeleteList(struct node **head, struct node *node);
-extern struct node *gPmSleepCallbackList;
+struct PmCallback;
+extern void PMi_DeleteList(struct PmCallback **head, struct PmCallback *node);
+extern struct PmCallback *gPmSleepCallbackList;
 
-void Pm_RemoveSleepCallback(struct node *arg) {
+void Pm_RemoveSleepCallback(struct PmCallback *arg) {
     PMi_DeleteList(&gPmSleepCallbackList, arg);
 }

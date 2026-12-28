@@ -1,4 +1,4 @@
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 extern void NNSi_FndInitHeapHead(FndHeapHead *heap,int tag, void *start, void *end,
     unsigned short flags);

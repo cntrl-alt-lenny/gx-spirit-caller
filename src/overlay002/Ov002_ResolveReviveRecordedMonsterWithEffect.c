@@ -12,7 +12,7 @@ extern unsigned int Ov002_FindCard(unsigned int copy);
 extern int Card_IsMonster(int id);
 extern int Ov002_CanSpecialSummonFromGrave(int player,int gravePlayer,int graveIndex);
 extern int Ov002_FindFreeMonsterZone(int arg0);
-extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,
         unsigned short value);
 int Ov002_ResolveReviveRecordedMonsterWithEffect(struct Self *self, struct Ov002Effect *arg) {
@@ -27,7 +27,7 @@ int Ov002_ResolveReviveRecordedMonsterWithEffect(struct Self *self, struct Ov002
   slot=(u16)((u32)packed>>16);
   if (((int)(u16)packed>>8&0xff)==0xe && Card_IsMonster(gOv002_Duel.records[self->key].id)!=0 && Ov002_CanSpecialSummonFromGrave(self->player,side,slot)!=0) {
    gOv002_Chain.saved=Ov002_FindFreeMonsterZone(self->player);
-   func_ov002_0227adb8(self->player,&gOv002_Duel.players[side&1].grave[slot],1,(u32)self->id<<16);
+   Ov002_StartSpecialSummonAskPosition(self->player,&gOv002_Duel.players[side&1].grave[slot],1,(u32)self->id<<16);
    return 0x7f;
   }
   return 0;

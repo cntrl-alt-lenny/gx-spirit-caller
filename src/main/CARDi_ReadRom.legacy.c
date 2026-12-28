@@ -1,33 +1,21 @@
+#include "game/card_service.h"
+
 #include <nitro/mi.h>
 #include <nitro/os_irq.h>
 #include <nitro/os_sync.h>
 
 extern void CARD_CheckEnabled(void);
-extern int CARDi_TryReadCardDma(void *out);
+extern int CARDi_TryReadCardDma(CardRomReader *out);
 extern void CARD_WaitRomAsync(void *);
-extern void CARDi_SetTask(int task);
-extern void CARDi_ReadRomSyncCore(void *);
+extern void CARDi_SetTask(void (*task)(CardService *service));
+extern void CARDi_ReadRomSyncCore(CardService *service);
 
-typedef struct {
-    char p0[0x1c];
-    int b, c, d, a;
-    char p2c[0xc];
-    int e, f;
-    char p40[0xc4];
-    int owner;
-    char p108[4];
-    char queue[8];
-    int flags;
-} Core;
-
-extern Core gCartridgeState;
 extern int gCartridgeRomOffset;
-extern char gCardRomReader[];
-extern int gOsThreadInfo[];
+extern OSThread *gOsThreadInfo[];
 
 void CARDi_ReadRom(unsigned int a, int b, void *c, int d, void (*e)(void *), void *f, int g) {
-    Core *const base = &gCartridgeState;
-    void *request = gCardRomReader;
+    CardService *const base = &gCartridgeState;
+    CardRomReader *request = &gCardRomReader;
     int saved;
     int flags;
 
@@ -35,17 +23,17 @@ void CARDi_ReadRom(unsigned int a, int b, void *c, int d, void (*e)(void *), voi
     saved = OS_DisableIrq();
     flags = base->flags;
     while (flags & 4) {
-        OS_SleepThread(base->queue);
+        OS_SleepThread(&base->busyQueue);
         flags = base->flags;
     }
     base->flags |= 4;
-    base->e = (int)e;
-    base->f = (int)f;
+    base->callback = e;
+    base->callbackArg = f;
     OS_RestoreIrq(saved);
-    base->a = a;
-    base->b = b + gCartridgeRomOffset;
-    base->c = (int)c;
-    base->d = d;
+    base->dma = a;
+    base->source = b + gCartridgeRomOffset;
+    base->dest = (int)c;
+    base->remaining = d;
     if (a <= 3) {
         MI_StopDma(a);
     }
@@ -57,9 +45,9 @@ void CARDi_ReadRom(unsigned int a, int b, void *c, int d, void (*e)(void *), voi
         return;
     }
     if (g) {
-        CARDi_SetTask((int)CARDi_ReadRomSyncCore);
+        CARDi_SetTask(CARDi_ReadRomSyncCore);
         return;
     }
-    base->owner = gOsThreadInfo[1];
+    base->requestThread = gOsThreadInfo[1];
     CARDi_ReadRomSyncCore(base);
 }

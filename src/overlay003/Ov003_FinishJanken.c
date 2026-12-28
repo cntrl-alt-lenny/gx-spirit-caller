@@ -1,6 +1,6 @@
 #include "game/ov003_core.h"
 
-extern void Scene_SetFunction(int (*scene)(void));      /* goes to a scene */
+extern void Scene_SetFunction(SceneStep scene);      /* goes to a scene */
 extern int Duel_RunScene(void);                     /* the duel, with all that belongs to it */
 
 /* Frees everything and goes on to the duel. */

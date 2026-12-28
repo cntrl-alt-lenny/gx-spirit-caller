@@ -1,9 +1,10 @@
+#include "game/ov002_duel.h"
 #include "game/ov002_effect_steps.h"
 
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
 extern void Ov002_DiscardHandCardAsCost(int player, int index);
-extern void *Ov002_GetListCard(int index);
+extern Ov002CardWord *Ov002_GetListCard(int index);
 extern int Ov002_GetCardListCount(void);
 
 /* Discards the whole hand, one card per step. Then the copies of all listed cards become the

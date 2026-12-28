@@ -11,8 +11,8 @@ void DWCi_BM_GetWiFiInfo(DwcConsoleId *id) {
     func_02094688(gDwcBackupWifiInfo_PackedTempUserId, &id->newUserId, 6);
     id->newUserId >>= 3;
     id->newUserId &= 0x7ffffffffffULL;
-    func_02094688(gDwcBackupWifiInfo_PackedPassword, &id->unk10, 2);
-    id->unk10 >>= 6;
-    id->unk10 &= 0x3ff;
+    func_02094688(gDwcBackupWifiInfo_PackedPassword, &id->passwd, 2);
+    id->passwd >>= 6;
+    id->passwd &= 0x3ff;
     func_02094688(data_0219da88, &id->unk12, 2);
 }

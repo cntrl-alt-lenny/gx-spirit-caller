@@ -5,7 +5,7 @@ extern int NNS_SndArcSetCurrent(int new_val); /* returns the one before */
 
 /* For a block of a sound heap that is given up: the sound archive forgets the address of the file
  * if it still is this block. */
-void DisposeCallback(int memory, int arc, int file) {
+void DisposeCallback(void *memory, int arc, int file) {
     int previous;
     int irq;
 

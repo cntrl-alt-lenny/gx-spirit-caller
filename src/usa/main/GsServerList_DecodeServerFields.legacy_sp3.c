@@ -5,7 +5,7 @@
 /* Puts an entry of the list into its server and returns the size of the entry. With `indexed`, the
  * text value of a list key is a number into the popular values, or 0xff and then the text. The
  * pairs of GS_ENTRY_PAIRS are always plain texts.
- * func_0206844c, func_02068438 and func_02068430 set the server's listFlags, unk10 and state. */
+ * GsServer_SetListFlags, GsServer_SetReplyAddress and GsServer_SetDataFlags set the server's listFlags, unk10 and state. */
 int GsServerList_DecodeServerFields(GsServerList *list, GsServer *server, unsigned char *data, int len,
                   int indexed) {
     int originalLen = len;
@@ -16,7 +16,7 @@ int GsServerList_DecodeServerFields(GsServerList *list, GsServer *server, unsign
     int count;
     int i;
 
-    func_0206844c(server, flags);
+    GsServer_SetListFlags(server, flags);
     data += 5;
     len -= 5;
     if (flags & GS_ENTRY_PORT) {
@@ -42,7 +42,7 @@ int GsServerList_DecodeServerFields(GsServerList *list, GsServer *server, unsign
         __memcpy(&address, data, 4);
         data += 4;
         len -= 4;
-        func_02068438(server, address);
+        GsServer_SetReplyAddress(server, address);
     }
     if (flags & GS_ENTRY_KEYS) {
         count = DArray_GetCount(list->keys);
@@ -76,7 +76,7 @@ int GsServerList_DecodeServerFields(GsServerList *list, GsServer *server, unsign
                     int size;
 
                     GsServer_SetStringField(server, key->name, (char *)data);
-                    size = func_020aace8((char *)data) + 1;
+                    size = Runtime_GetStringLength((char *)data) + 1;
                     data += size;
                     len -= size;
                 } else {
@@ -86,22 +86,22 @@ int GsServerList_DecodeServerFields(GsServerList *list, GsServer *server, unsign
             }
             }
         }
-        func_02068430(server, GsServer_GetDataFlags(server) | GS_SERVER_HAS_BASIC);
+        GsServer_SetDataFlags(server, GsServer_GetDataFlags(server) | GS_SERVER_HAS_BASIC);
     }
     if (flags & GS_ENTRY_PAIRS) {
         while (*(signed char *)data != 0 && len > 0) {
             unsigned char *name = data;
-            int size = func_020aace8((char *)data) + 1;
+            int size = Runtime_GetStringLength((char *)data) + 1;
 
             data += size;
             len -= size;
             GsServer_SetStringField(server, (char *)name, (char *)data);
-            size = func_020aace8((char *)data) + 1;
+            size = Runtime_GetStringLength((char *)data) + 1;
             data += size;
             len -= size;
         }
         len--;
-        func_02068430(server, GsServer_GetDataFlags(server) | GS_SERVER_HAS_FULL);
+        GsServer_SetDataFlags(server, GsServer_GetDataFlags(server) | GS_SERVER_HAS_FULL);
     }
     return originalLen - len;
 }

@@ -4,7 +4,7 @@
 
 extern unsigned short _u32_div_f(int a, int b);
 
-int GraphicsLoad_LoadSprites(BackgroundLoad *load, SpriteBlock *sprites) {
+int GraphicsLoad_LoadSprites(GraphicsLoadRequest *load, SpriteBlock *sprites) {
     int tileStart;
     char *data;
 

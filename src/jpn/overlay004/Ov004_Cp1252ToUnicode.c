@@ -2,11 +2,11 @@
 
 extern const u16 gOv004_Cp1252Letters[0x20];    /* from 0x80 on */
 
-int Ov004_Cp1252ToUnicode(u8 *src, u16 *dst) {
+int Ov004_Cp1252ToUnicode(const char *src, u16 *dst) {
     int i;
 
-    for (i = 0; src[i] != 0; i++) {
-        u8 letter = src[i];
+    for (i = 0; (u8)src[i] != 0; i++) {
+        u8 letter = (u8)src[i];
 
         if (letter < 0x80 || letter >= 0xa0) {
             dst[i] = letter;

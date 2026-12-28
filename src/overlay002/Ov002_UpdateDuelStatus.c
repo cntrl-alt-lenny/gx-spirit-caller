@@ -1,11 +1,12 @@
+struct Ov002DuelStatus;
 #include "game/ov002_status.h"
 
 extern void Ov002_SetDuelistExpression(Ov002StatusPanel *self, int side, int expression);
 extern void Ov002_LoadDuelistPortrait(Ov002StatusPanel *self, int side, int expression);
-extern void Ov002_UpdateTurnPlayerStub(Ov002StatusPanel *display, int unused1);
+extern void Ov002_UpdateTurnPlayerStub(Ov002StatusPanel *display, int unused);
 extern void Ov002_LoadStatusPhase(Ov002StatusPanel *self, int phase);
 extern unsigned int Touch_IsHeld(void);
-extern int func_ov002_021ca6f8(int idx);
+extern int Ov002_IsWaitingForPlayer(int idx);
 extern int gOv002_DuelInfo[];
 extern unsigned short gKeys[];
 
@@ -30,7 +31,7 @@ void Ov002_UpdateDuelStatus(Ov002StatusPanel *self) {
             }
         }
     }
-    if (func_ov002_021ca6f8(gOv002_DuelInfo[1]) == 0) {
+    if (Ov002_IsWaitingForPlayer(gOv002_DuelInfo[1]) == 0) {
         self->promptHidden = 0;
     } else if (Touch_IsHeld() != 0 || gKeys[0x29] != 0) {
         self->promptHidden = 1;

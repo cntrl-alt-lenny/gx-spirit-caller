@@ -11,7 +11,7 @@
 
 #pragma thumb on
 
-asm void IntrWait(void) {
+asm void IntrWait(int waitFlag, unsigned int intrFlag) {
     nofralloc
     swi 0x4
     bx  lr

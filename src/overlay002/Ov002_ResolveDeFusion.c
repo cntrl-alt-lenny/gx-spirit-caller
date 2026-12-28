@@ -20,7 +20,7 @@ extern int Ov002_CanSpecialSummon(int a);
 extern int Ov002_CountFreeMonsterZones(int arg0);
 extern int Ov002_AskYesNo(int text);
 extern void Ov002_BeginEventGroup(void);
-extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 extern void Ov002_EndEventGroup(void);
 int Ov002_ResolveDeFusion(Ov002Effect *self) {
  int lo, hi;
@@ -75,7 +75,7 @@ int Ov002_ResolveDeFusion(Ov002Effect *self) {
   return 0x7c;
  case 0x7c: {
   int count=self->targets[3];
-  func_ov002_0227adb8(self->player,&gOv002_CardListCards[EFFECTS.targetIndex],1,0);
+  Ov002_StartSpecialSummonAskPosition(self->player,&gOv002_CardListCards[EFFECTS.targetIndex],1,0);
   EFFECTS.targetIndex++;
   return EFFECTS.targetIndex<count ? 0x7c : 0x7b;
  }

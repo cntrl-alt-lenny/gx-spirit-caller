@@ -1,23 +1,15 @@
 kind	function	defined_in	caller	reason
-declared	Ov002_GetBoardPosition	src/overlay002/Ov002_GetBoardPosition.c	src/overlay002/Ov002_DrawAttackArrows.c	original: a structure returned through a hidden first parameter
 declared	Ov002_GetDialogChoicePosition	src/overlay002/Ov002_GetDialogChoicePosition.c	src/overlay002/Ov002_HandleCardListTouch.c	original: a structure returned through a hidden first parameter
 declared	Ov002_GetDialogChoicePosition	src/overlay002/Ov002_GetDialogChoicePosition.c	src/overlay002/func_ov002_022ad5d8.cpp	original: a structure returned through a hidden first parameter
 declared	Ov002_GetPileBasePosition	src/overlay002/Ov002_GetPileBasePosition.c	src/overlay002/Ov002_GetPileTopPosition.c	original: a structure returned through a hidden first parameter
 declared	Text_Measure	src/main/Text_Measure.c	src/overlay020/ov020_quiz.c	it is void; the file matches only if one of three void calls has a result here
 declared	main	src/main/main.c	libs/runtime/include/runtime/runtime.h	library header; the standard form of main
-result	Ov002_GetBoardPosition	src/overlay002/Ov002_GetBoardPosition.c	src/overlay002/Ov002_DrawAttackArrows.c	original: a structure returned through a hidden first parameter
 result	Ov002_GetDialogChoicePosition	src/overlay002/Ov002_GetDialogChoicePosition.c	src/overlay002/Ov002_HandleCardListTouch.c	original: a structure returned through a hidden first parameter
 result	Ov002_GetDialogChoicePosition	src/overlay002/Ov002_GetDialogChoicePosition.c	src/overlay002/func_ov002_022ad5d8.cpp	original: a structure returned through a hidden first parameter
 result	Ov002_GetPileBasePosition	src/overlay002/Ov002_GetPileBasePosition.c	src/overlay002/Ov002_GetPileTopPosition.c	original: a structure returned through a hidden first parameter
-too few	Ov002_GetBoardPosition	src/overlay002/Ov002_GetBoardPosition.c	src/overlay002/Ov002_DrawAttackArrows.c	original: a structure returned through a hidden first parameter
 too few	Ov002_GetDialogChoicePosition	src/overlay002/Ov002_GetDialogChoicePosition.c	src/overlay002/Ov002_HandleCardListTouch.c	original: a structure returned through a hidden first parameter
 too few	Ov002_GetDialogChoicePosition	src/overlay002/Ov002_GetDialogChoicePosition.c	src/overlay002/func_ov002_022ad5d8.cpp	original: a structure returned through a hidden first parameter
 too few	Ov002_GetPileBasePosition	src/overlay002/Ov002_GetPileBasePosition.c	src/overlay002/Ov002_GetPileTopPosition.c	original: a structure returned through a hidden first parameter
-too few	SysWork_GetDuelistThunk	src/main/SysWork_GetDuelistThunk.c	src/main/Story_PrepareScript.c	the function does not read it, and this call does not set it
-too many	Ov002_CanActivateFusionFromList	src/overlay002/Ov002_CanActivateFusionFromList.c	src/overlay002/Ov002_ResolveFusionSummon.c	the callers hand on their own second value; none sets one for this call
-too many	Ov002_CanTributeAllOrUseCopyEffect	src/overlay002/Ov002_CanTributeAllOrUseCopyEffect.c	src/overlay002/Ov002_StartOptionalAfterCardChecks.c	the callers hand on their own second value; none sets one for this call
-too many	Ov002_ResolveDestroyBattleDefender	src/overlay002/Ov002_ResolveDestroyBattleDefender.c	src/overlay002/Ov002_ResolveLevelUpOrDestroyDefender.c	the callers hand on their own second value; none sets one for this call
-too many	Ov002_ResolveDestroyBattleDefender	src/overlay002/Ov002_ResolveDestroyBattleDefender.c	src/overlay002/Ov002_ResolvePickAttributesOrDestroyDefender.c	the callers hand on their own second value; none sets one for this call
 too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_AskBetweenDieRolls.legacy.c	original: three words that the function reads as one structure
 too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_AskForAttribute.legacy.c	original: three words that the function reads as one structure
 too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_AskForCardPosition.legacy.c	original: three words that the function reads as one structure
@@ -148,12 +140,6 @@ too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/
 too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_StartDeSpellGermWeapon.c	original: three words that the function reads as one structure
 too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_StartElementalBurst.c	original: three words that the function reads as one structure
 too many	Ov002_StartScreenCommand	src/overlay002/Ov002_StartScreenCommand.c	src/overlay002/Ov002_TributeForValkyrionTheMagnaWarrior.c	original: three words that the function reads as one structure
-too many	Ov005_ConstructScrollBarBase	src/overlay005/ov005_stubs.c	src/overlay010/Ov010_ConstructScrollBar.c	The wrapper leaves the incoming bar in r0. The base returns immediately (bx lr), so a parameter is unproved.
-too many	Ov005_ConstructScrollBarBase	src/overlay005/ov005_stubs.c	src/overlay015/Ov015_ConstructScrollBar.c	The wrapper leaves the incoming bar in r0. The base returns immediately (bx lr), so a parameter is unproved.
-too many	Ov005_DestructScrollBarBase	src/overlay005/ov005_stubs.c	src/overlay010/Ov010_DestructScrollBar.c	The wrapper leaves the incoming bar in r0. The base returns immediately (bx lr), so a parameter is unproved.
-too many	Ov005_DestructScrollBarBase	src/overlay005/ov005_stubs.c	src/overlay015/Ov015_DestructScrollBar.c	The wrapper leaves the incoming bar in r0. The base returns immediately (bx lr), so a parameter is unproved.
-too many	SOC_OpenSocket	src/main/SOC_OpenSocket.legacy.c	src/overlay004/Ov004_AossOpenSocket.thumb.c	some calls really set the argument, in others it is left over
-too many	SOC_OpenSocket	src/main/SOC_OpenSocket.legacy.c	src/overlay004/Ov004_RunWarpSetup.thumb.c	some calls really set the argument, in others it is left over
 unproved	DWCi_Acc_SetFlags	src/main/DWCi_Acc_SetFlags.c	src/main/DWCi_Acc_SetFlags.c	no caller uses it: the result of the last call, handed on
 unproved	Gpi_RemoveProfile	src/main/Gpi_RemoveProfile.c	src/main/Gpi_RemoveProfile.c	no caller uses it: the result of the last call, handed on
 unproved	Gs_CloseSocket	src/main/Gs_CloseSocket.legacy_sp3.c	src/main/Gs_CloseSocket.legacy_sp3.c	no caller uses it: the result of the last call, handed on
@@ -170,6 +156,6 @@ unproved	Vram_ResetClearImageBanks	src/main/Vram_ResetClearImageBanks.c	src/main
 unproved	Vram_ResetObjBanks	src/main/Vram_ResetObjBanks.c	src/main/Vram_ResetObjBanks.c	no caller uses it: the result of the last call, handed on
 unproved	Vram_ResetSubBgBanks	src/main/Vram_ResetSubBgBanks.c	src/main/Vram_ResetSubBgBanks.c	no caller uses it: the result of the last call, handed on
 unproved	Vram_ResetSubObjBanks	src/main/Vram_ResetSubObjBanks.c	src/main/Vram_ResetSubObjBanks.c	no caller uses it: the result of the last call, handed on
+unproved	Wifi_ClosePlayerConnection	src/main/Wifi_ClosePlayerConnection.c	src/main/Wifi_ClosePlayerConnection.c	no caller uses it: the result of the last call, handed on
 unproved	Wifi_EnsureUserData	src/main/Wifi_EnsureUserData.c	src/main/Wifi_EnsureUserData.c	no caller uses it: the result of the last call, handed on
-unproved	func_020338a8	src/main/func_020338a8.c	src/main/func_020338a8.c	no caller uses it: the result of the last call, handed on
 unproved	snprintf	src/main/snprintf.c	src/main/snprintf.c	no caller uses it; the C standard has it

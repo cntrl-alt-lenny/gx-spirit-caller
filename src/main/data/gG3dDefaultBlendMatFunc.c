@@ -1,5 +1,5 @@
-/* Pointer slot. */
+#include "game/library_objects.h"
 
-extern char NNSi_G3dAnmBlendMat;
+extern G3dBlendMat NNSi_G3dAnmBlendMat;
 
-void *gG3dDefaultBlendMatFunc = &NNSi_G3dAnmBlendMat;
+G3dBlendMat *gG3dDefaultBlendMatFunc = NNSi_G3dAnmBlendMat;

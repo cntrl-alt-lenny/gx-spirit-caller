@@ -3,7 +3,7 @@
 /* Builds the first page: title and help on the upper screen, the two choices on the lower one. */
 int Ov016_LoadMenuPage(FriendMenu *menu) {
     char buffer[0x800];
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     u16 colours[16];
     SpriteFiles files;
     char *tiles;

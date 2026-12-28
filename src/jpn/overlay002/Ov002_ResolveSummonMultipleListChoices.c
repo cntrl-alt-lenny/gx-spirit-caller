@@ -5,7 +5,7 @@ extern int Ov002_CountFreeMonsterZones(int arg0);
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
 extern Ov002CardWord *Ov002_GetListCardByOrder(int order);
-extern void func_ov002_0227acc8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
 int Ov002_ResolveSummonMultipleListChoices(Ov002Effect *effect, Ov002Effect *previous) {
     int side = effect->player ^ effect->swapPlayer;
@@ -37,7 +37,7 @@ int Ov002_ResolveSummonMultipleListChoices(Ov002Effect *effect, Ov002Effect *pre
     case 0x7d: {
         if (effect->targets[0] < effect->targets[1]) {
             Ov002CardWord *p = Ov002_GetListCardByOrder(effect->targets[0] + 1);
-            func_ov002_0227acc8(side, p, 1, effect->id << 16);
+            Ov002_StartSpecialSummonAskPosition(side, p, 1, effect->id << 16);
             effect->targets[0]++;
             return 0x7d;
         }

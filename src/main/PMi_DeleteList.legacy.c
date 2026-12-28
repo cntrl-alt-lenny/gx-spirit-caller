@@ -1,11 +1,8 @@
-typedef struct node {
-    char _pad[0x8];
-    struct node *next_8;
-} node_t;
+#include "game/library_objects.h"
 
-void PMi_DeleteList(node_t **head, node_t *node) {
-    node_t *cur;
-    node_t *prev;
+void PMi_DeleteList(PmCallback **head, PmCallback *node) {
+    PmCallback *cur;
+    PmCallback *prev;
 
     if (head == 0) {
         return;
@@ -15,13 +12,13 @@ void PMi_DeleteList(node_t **head, node_t *node) {
     while (cur != 0) {
         if (cur == node) {
             if (cur == prev) {
-                *head = cur->next_8;
+                *head = cur->next;
             } else {
-                prev->next_8 = cur->next_8;
+                prev->next = cur->next;
             }
             return;
         }
         prev = cur;
-        cur = cur->next_8;
+        cur = cur->next;
     }
 }

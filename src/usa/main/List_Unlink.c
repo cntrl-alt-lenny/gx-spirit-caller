@@ -1,6 +1,6 @@
-typedef struct list_node {
-    struct list_node *prev;
-    struct list_node *next;
+typedef struct ListNode {
+    struct ListNode *prev;
+    struct ListNode *next;
 } ListNode;
 
 int List_Unlink(ListNode *node) {

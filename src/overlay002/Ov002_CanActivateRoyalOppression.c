@@ -1,44 +1,31 @@
+#include "game/ov002_effect.h"
 #include "game/ov002_duel.h"
 
-typedef struct {
-    u16 id;
-    u16 side:1;
-    u16 pad:5;
-    u16 type:6;
-    u16 state:2;
-    u16 flip:1;
-    u16 rest:1;
-    u32 padding[4];
-    u32 unused:9;
-    u32 owner:1;
-    u32 slot:4;
-    u32 extra:18;
-} Entry;
 extern int IsValue12D3Or147E(int card);
-extern int Ov002_IsSpecialSummonEffect(Entry *a);
+extern int Ov002_IsSpecialSummonEffect(Ov002Effect *p);
 
-int Ov002_CanActivateRoyalOppression(Entry *a, Entry *b) {
+int Ov002_CanActivateRoyalOppression(Ov002Effect *a, Ov002Effect *b) {
     if (b) {
         if (!IsValue12D3Or147E(b->id) && Ov002_IsSpecialSummonEffect(b)) {
-            if (gOv002_Duel.players[(a->side ^ a->flip) & 1].lifePoints > 800)
+            if (gOv002_Duel.players[(a->player ^ a->swapPlayer) & 1].lifePoints > 800)
                 return 2;
         }
     } else {
-        switch (a->type) {
+        switch (a->event) {
         case 31:
         case 32:
             return 0;
         case 33: {
-            unsigned int owner = a->owner;
+            unsigned int owner = a->eventPlayer;
 
-            unsigned int slot = a->slot;
+            unsigned int slot = a->eventSlot;
             if (gOv002_Duel.players[owner & 1].slots[slot].card.id) {
-                if (gOv002_Duel.players[(a->side ^ a->flip) & 1].lifePoints > 800)
+                if (gOv002_Duel.players[(a->player ^ a->swapPlayer) & 1].lifePoints > 800)
                     return 2;
             }
             return 0;
         }
     }
     }
-    return a->state != 3;
+    return a->category != 3;
 }

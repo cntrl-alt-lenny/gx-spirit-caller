@@ -5,7 +5,7 @@ extern void Task_Invoke(void *block);
 extern char gOv002_HandArrowsPath[];
 
 void Ov002_LoadHandArrows(void) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     void *file = File_Load(gOv002_HandArrowsPath, 4, 0);
 
     GraphicsLoad_Init(&load);

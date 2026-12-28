@@ -11,7 +11,7 @@ extern void Ov002_QueueShowTargetAtDeckTop(int player);
 extern void Ov002_SendDeckTopToGrave(int a, int b, int c);
 extern void Ov002_QueueFlipDeckTopDisplay(int player);
 extern void Ov002_QueueSetPlayerFlag(int player, int bit, int enabled);
-extern void func_ov002_0227acc8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
 /* Show the top card of the opponent's deck. A monster that passes the summon checks is summoned for
  * the player. If there is no zone or no Special Summon is allowed, it is sent to the grave, or
@@ -29,7 +29,7 @@ int Ov002_ResolveConscription(Ov002Effect *effect) {
                 Ov002_CanSpecialSummonCard(effect->player, id) != 0) {
             if (Ov002_CountFreeMonsterZones(effect->player) != 0 &&
                     Ov002_CanSpecialSummon(effect->player) != 0) {
-                func_ov002_0227acc8(effect->player,
+                Ov002_StartSpecialSummonAskPosition(effect->player,
                         DUEL.players[(1 - effect->player) & 1].deck, 1, 0);
             } else {
                 Ov002_SendDeckTopToGrave(1 - effect->player, 1, 1);

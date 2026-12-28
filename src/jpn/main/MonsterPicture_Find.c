@@ -12,16 +12,16 @@ typedef struct {
     Entry *entries;
 } Table;
 
-extern int MonsterPicture_CompareIds(unsigned short *a, unsigned short *b);
-extern int Array_FindSorted(void *key, void *base, int count, int size,
-    int (*compare)(unsigned short *, unsigned short *));
+extern int MonsterPicture_CompareIds(const void *left, const void *right);
+extern int Array_FindSorted(const void *key, const void *array, unsigned short count, int size,
+    int (*compare)(const void *, const void *));
 extern int gMiniMonsterCount;
 extern struct {
     int pad[2];
     Table *table;
 } gCardData;
 
-int MonsterPicture_Find(signed char *path) {
+int MonsterPicture_Find(const char *path) {
     Entry key;
     int cardId, index;
     Entry *entry;

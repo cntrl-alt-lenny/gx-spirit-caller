@@ -1,6 +1,6 @@
 #include <nitro/os_cache.h>
 
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 extern void Snd_UnlockMutex(void);
 extern void Snd_LockMutex(void);

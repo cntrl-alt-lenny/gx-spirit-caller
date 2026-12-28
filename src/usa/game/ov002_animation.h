@@ -25,7 +25,8 @@ typedef struct Ov002EffectPoint {
 /* InitDuelEffects clears 0xd74 bytes. StartDuelEffect sets the mode and argument
  * and resets the step and frame before UpdateDuelEffects starts polling. */
 typedef struct Ov002Animation {
-    void *main, *sub, *cutIn, *supports;
+    struct Script *main, *sub;
+    void *cutIn, *supports;
     int tick;
     Ov002Picture entries[46], stats[10], battle[2], effects[6], preview[3], extra[2];
     char names[10][32];
@@ -49,7 +50,7 @@ typedef struct Ov002Animation {
     int visible[3], counterKind, unkD10, popupId, popupActive, showPopup, hasPopup;
     int showDetail, unkD28, unkD2C, created, unkD34, revealed;
     int battleActive, returnHit, waiting, hit[2];
-    void *tasks[2];              /* 0xd50 */
+    struct Script *tasks[2];              /* 0xd50 */
     int taskIndex, effect[2], strength[2], sound[2];
 } Ov002Animation;
 

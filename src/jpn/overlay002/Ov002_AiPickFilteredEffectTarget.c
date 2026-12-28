@@ -10,12 +10,12 @@ extern int Ov002_GetSlotLevel(int player, int slot);
 extern int Ov002_CountListableCards(int player, int card, int filter);
 extern void Ov002_RecordSelectedAction(int player, int area, int index, int action);
 extern void Ov002_ClearSelectionAction(void);
-extern int func_ov002_0228ccb0(int player, u32 mask, int excludeConditional);
-extern int func_ov002_0228cf9c(int player, u32 mask, int limitTo1400);
+extern int Ov002_AiPickPriorityOrStrongSlot(int player, u32 mask, int excludeConditional);
+extern int Ov002_AiPickExpendableSlot(int player, u32 mask, int limitTo1400);
 extern int Ov002_AiPickWeakNonPrioritySlot(int player, u32 mask);
 extern int Ov002_AiPickMaskedMonsterByStats(int player, u32 mask, int attackOrder,
         int defenceOrder);
-extern int Ov002_AiPickSlotByScore(int player, u32 mask, int (*scoreSlot)(int, int));
+extern int Ov002_AiPickSlotByScore(int player, unsigned int mask, Ov002AiScore scoreSlot);
 extern int Ov002_AiPickRandomSlot(int player, u32 mask);
 extern int Ov002_AiFindLevelUpCard(int player, int slotIndex);
 extern int Ov002_AiScoreCard6808Target(int player, int slotIndex);
@@ -135,12 +135,12 @@ void Ov002_AiPickFilteredEffectTarget(int player, int effectId, Ov002SlotTest fi
     case EDGE_HAMMER:
     case 0x1b1f:
         opponent = 1 - player;
-        slot = func_ov002_0228ccb0(opponent, mask, 0);
+        slot = Ov002_AiPickPriorityOrStrongSlot(opponent, mask, 0);
         if (slot >= 0) {
             Ov002_RecordSelectedAction(opponent, slot, 0, AI_TARGET_ACTION);
             return;
         }
-        slot = func_ov002_0228cf9c(player, mask, 0);
+        slot = Ov002_AiPickExpendableSlot(player, mask, 0);
         if (slot >= 0) {
             Ov002_RecordSelectedAction(player, slot, 0, AI_TARGET_ACTION);
             return;
@@ -163,7 +163,7 @@ void Ov002_AiPickFilteredEffectTarget(int player, int effectId, Ov002SlotTest fi
     case D_D_TRAP_HOLE:
     case ICARUS_ATTACK:
         opponent = 1 - player;
-        slot = func_ov002_0228ccb0(opponent, mask, 1);
+        slot = Ov002_AiPickPriorityOrStrongSlot(opponent, mask, 1);
         if (slot >= 0) {
             Ov002_RecordSelectedAction(opponent, slot, 0, AI_TARGET_ACTION);
             return;
@@ -180,7 +180,7 @@ void Ov002_AiPickFilteredEffectTarget(int player, int effectId, Ov002SlotTest fi
     case 0x17ec:
     case TAIL_SWIPE:
         opponent = 1 - player;
-        slot = func_ov002_0228ccb0(opponent, mask, 0);
+        slot = Ov002_AiPickPriorityOrStrongSlot(opponent, mask, 0);
         if (slot >= 0) {
             Ov002_RecordSelectedAction(opponent, slot, 0, AI_TARGET_ACTION);
             return;

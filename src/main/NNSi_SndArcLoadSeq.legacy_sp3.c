@@ -6,32 +6,30 @@
 #include <nnsys/snd_arc.h>
 #include <nnsys/snd_arc_info.h>
 
-typedef struct {
-    void *f_0;
-    unsigned short f_4;
-} node_t;
+#include "game/library_objects.h"
+#include "game/sound.h"
 
-extern int NNSi_SndArcLoadBank(int id, unsigned int flags, int c, int d, int *out);
-extern int Snd_GetOrLoadSequence(void *a, int b, int c);
+extern int NNSi_SndArcLoadBank(int id, unsigned int flags, SndHeap *heap, int setAddress, void **out);
+extern void *Snd_GetOrLoadSequence(int file, SndHeap *heap, int setAddress);
 
-int NNSi_SndArcLoadSeq(int sequence, int flags, int a2, int a3, int *out) {
-    node_t *n = NNS_SndArcGetSeqInfo(sequence);
+int NNSi_SndArcLoadSeq(int sequence, int flags, SndHeap *heap, int setAddress, SndSeqFile **out) {
+    SoundSeqInfo *n = NNS_SndArcGetSeqInfo(sequence);
     if (n == 0) {
         return 2;
     }
-    int result = NNSi_SndArcLoadBank(n->f_4, flags, a2, a3, 0);
+    int result = NNSi_SndArcLoadBank(n->bankNo, flags, heap, setAddress, 0);
     if (result != 0) {
         return result;
     }
-    int val;
+    SndSeqFile *val;
 
     if (flags & 1) {
-        val = Snd_GetOrLoadSequence(n->f_0, a2, a3);
+        val = Snd_GetOrLoadSequence(n->fileId, heap, setAddress);
         if (val == 0) {
             return 6;
         }
     } else {
-        val = NNS_SndArcGetFileAddress((unsigned int)n->f_0);
+        val = NNS_SndArcGetFileAddress(n->fileId);
     }
     if (out != 0) {
         *out = val;

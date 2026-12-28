@@ -8,7 +8,7 @@ extern InAddr gGsReport_Ipv4Addresses[];
 extern char gGsReportLocalIpKeyFormat[], gGsReportLocalPortKey[], gGsReportNatNegKey[];
 extern char gGsReportNatNegOnValue[], gGsReportNatNegOffText[], gGsReportStateChangedKey[];
 extern char gGsReportGameNameKey[], gGsReportPublicIpKey[], gGsReportPublicPortKey[];
-extern void *SOC_InetNtoA(InAddr address);
+extern char *SOC_InetNtoA(InAddr address);
 
 /* Tells the list server about this console. */
 void GsReport_SendServerReport(GsReport *report, int reason) {

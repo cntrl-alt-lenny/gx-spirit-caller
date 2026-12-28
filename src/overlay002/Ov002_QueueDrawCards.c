@@ -34,7 +34,7 @@ extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
 extern void Ov002_QueueSetSlotFlag(int player, int slot, int bit, int enabled);
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
-extern int func_ov002_021fbf30(int val);
+extern int Ov002_HasPendingEffectForCopy(int val);
 extern void Ov002_RecordEvent(int event, u32 details);
 extern void Ov002_AddCountersToActiveCardsOf(int player, int cardId, int amount);
 
@@ -218,7 +218,7 @@ int Ov002_QueueDrawCards(int player, int count, int reason) {
                 do {
                     copy = COPY_AT(entry);
                     if (entry->id == DESTINY_HERO_DASHER && !entry->used &&
-                            !func_ov002_021fbf30(copy))
+                            !Ov002_HasPendingEffectForCopy(copy))
                         Ov002_TryTriggerEffect(trigger, (u16)copy, 0);
                     player++;
                     entry++;

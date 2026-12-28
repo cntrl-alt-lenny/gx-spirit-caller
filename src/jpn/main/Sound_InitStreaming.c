@@ -2,7 +2,7 @@
 #include <nitro/os_sync.h>
 #include <nnsys/fnd.h>
 #include "../game/sound.h"
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 #include "../game/file_system.h"
 
 #define STREAM_NODE_COUNT 24
@@ -12,7 +12,7 @@ extern SoundStreamNode gSoundStreamNodes[STREAM_NODE_COUNT];
 extern unsigned char gSoundStreamChannelsUsed[SOUND_HW_CHANNEL_COUNT];    /* 1: the channel is taken */
 /* stack is gSoundStreamStack, the memory of the stream thread's stack */
 extern struct { int unk0; char *stack; } data_0219cf88;
-extern char gSoundStreamThread[];                        /* the stream thread */
+extern OSThread gSoundStreamThread;
 extern void NNS_SndArcGetFileID(FsFileId *out);
 extern int FS_OpenFileFast(FsFile *file, FsFileId id);
 extern void NNS_SndStrmInit(struct SndStrm *strm);
@@ -57,7 +57,7 @@ void Sound_InitStreaming(int priority) {
     }
     FS_CloseFile(&file);
     data_0219cf88.unk0 = 0;
-    OS_CreateThread(gSoundStreamThread, Sound_RunStreamThread, 0,
+    OS_CreateThread(&gSoundStreamThread, Sound_RunStreamThread, 0,
         data_0219cf88.stack + STREAM_STACK_SIZE, STREAM_STACK_SIZE, priority);
-    OS_WakeupThreadDirect(gSoundStreamThread);
+    OS_WakeupThreadDirect(&gSoundStreamThread);
 }

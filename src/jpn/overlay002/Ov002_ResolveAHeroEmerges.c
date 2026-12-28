@@ -6,7 +6,7 @@ extern int Ov002_CanSpecialSummon(int player);
 extern int Ov002_CanSpecialSummonCard(int player, int cardId);
 extern void Ov002_DiscardHandCard(int player, int handIndex, int opposing);
 extern void Ov002_RequestChooseOtherHandCard(int player, int effectId, int reveal);
-extern void func_ov002_0227acc8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
 /* The other player picks a card of the hand: a monster that may be summoned is summoned, any other
  * card is discarded. */
@@ -31,7 +31,7 @@ int Ov002_ResolveAHeroEmerges(Ov002Effect *effect) {
         handIndex = DUEL.replyValues[0];
         cardId = DUEL.players[effect->player & 1].hand[handIndex].id;
         if (Card_IsMonster(cardId) && Ov002_CanSpecialSummonCard(effect->player, cardId)) {
-            func_ov002_0227acc8(effect->player, &DUEL.players[effect->player & 1].hand[handIndex],
+            Ov002_StartSpecialSummonAskPosition(effect->player, &DUEL.players[effect->player & 1].hand[handIndex],
                     1, 0);
         } else {
             Ov002_DiscardHandCard(effect->player, handIndex, 0);

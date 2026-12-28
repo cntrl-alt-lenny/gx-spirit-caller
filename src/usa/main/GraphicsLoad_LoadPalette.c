@@ -12,7 +12,7 @@ extern void GX_BeginLoadBGExtPltt(void);
 
 #define EXTENDED_SLOT_SIZE 0x2000       /* 16 palettes of 256 colours */
 
-int GraphicsLoad_LoadPalette(BackgroundLoad *load, PaletteBlock *palette) {
+int GraphicsLoad_LoadPalette(GraphicsLoadRequest *load, PaletteBlock *palette) {
     int size;
     int slot;
 

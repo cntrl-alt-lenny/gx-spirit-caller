@@ -4,7 +4,7 @@ extern int gOv002_ThreeNamedCardIds[]; /* the three card ids, in the order they 
 extern char *Card_GetName(int id);
 extern void Ov002_FormatText(char *destination, int format, const char *replacement);
 extern int Ov002_IsTargetPicked(void);
-extern void Ov002_SendSlotsWithoutSourceId(unsigned short *p, int arg1);
+extern void Ov002_SendSlotsWithoutSourceId(Ov002Effect *effect, int arg1);
 
 /* The player picks the three named cards one after the other, then all three go to the grave.
  * unk7 counts the picks and targets[0] has a bit for each picked slot. A missed pick starts over. */
@@ -38,7 +38,7 @@ int Ov002_StartSelectAndSendThreeNamedCards(Ov002Effect *effect) {
         EFFECTS.startState = 0;
         return 0;
     case 3:
-        Ov002_SendSlotsWithoutSourceId((u16 *)effect,
+        Ov002_SendSlotsWithoutSourceId(effect,
                 effect->targets[0] << (effect->player * 16));
         EFFECTS.startState++;
         return 0;

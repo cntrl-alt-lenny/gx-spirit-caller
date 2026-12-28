@@ -13,6 +13,7 @@
  * The three variables belong to this file: the functions reach the members of gOv010_Puzzles by
  * their distance from the first variable, which mwccarm only does for variables that the file
  * defines. */
+#include "game/card_files.h"
 #include <nitro/std.h>
 #include <runtime/string_size.h>
 
@@ -37,7 +38,7 @@ enum { TEXT_OK = 0x1f, TEXT_BEGINNER = 0x291, TEXT_INTERMEDIATE, TEXT_ADVANCED }
 #define DIFFICULTIES 3
 #define NO_PUZZLE (-1)
 
-typedef struct {
+typedef struct Puzzles {
     int page;
     int chosen;                     /* the item where the cursor goes when the list is drawn */
     int fadeLength, fade;
@@ -57,7 +58,7 @@ typedef struct {
     CellBank *cellBank;
     void *iconCells[ICONS];
     CellAnimation newIcon;          /* 0x180: "NEW" flashes */
-    int gameText[15];               /* 0x1d4: the first word is the language */
+    CardFiles gameText;               /* 0x1d4: the first word is the language */
     int textOffsets[TEXTS];
     char *texts;
     int difficultyOffsets[DIFFICULTIES];
@@ -501,8 +502,8 @@ int Ov010_InitPuzzles(void) {
     REG_DB_BG3CNT = (REG_DB_BG3CNT & BGCNT_KEEP) | (BG_MAP(31) | BG_256_COLOURS | BG_TILES(2));
     Palette_MakeGradient(DB_BG_PALETTE(1), 0x1fff, 0xff);
     Palette_MakeGradient(DB_BG_PALETTE(13), 0x1fff, 0x100);
-    CardData_SetWork(gOv010_Puzzles.gameText);
-    gOv010_Puzzles.gameText[0] = gSave.language;
+    CardData_SetWork(&gOv010_Puzzles.gameText);
+    gOv010_Puzzles.gameText.language = gSave.language;
     SpriteList_Create(ENGINE_SUB);
     REG_DB_DISPCNT = (REG_DB_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
     NNS_G2dInitOamManagerModule();
@@ -827,8 +828,8 @@ int Ov010_UpdatePuzzles(void) {
             gTextState.flags &= ~TEXT_ONE_LINE;
             text = puzzles->texts + puzzles->textOffsets[TEXT_TRY];
             Text_Draw(&gTextState, text, vram + TILE_SIZE, 4, 60, 12);
-            CardData_SetWork(puzzles->gameText);
-            puzzles->gameText[0] = gSave.language;
+            CardData_SetWork(&puzzles->gameText);
+            puzzles->gameText.language = gSave.language;
             text = GameText_Get(TEXT_OK);
             x = ((218 - Text_GetWidth(text, 14)) >> 1) - 5;
             Text_DrawWithDropShadow(&gTextState, text, vram + TILE_SIZE, x, 112, 14);

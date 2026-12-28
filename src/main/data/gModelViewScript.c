@@ -1,14 +1,14 @@
 /* gModelViewScript: the script that Ov006_OpenModelView opens. */
 #include "game/script_player.h"
 
-extern char data_020fd4b8[];
-extern char data_020fd504[];
-extern char data_020fd56c[];
-extern char data_020fd59c[];
-extern char data_020fd5b8[];
-extern char data_020fd5f8[];
-extern char data_020fd680[];
-extern char data_020fd920[];
+extern char gModelViewCameraCommands[];
+extern char gModelViewLightSetCommands[];
+extern char gModelViewEffect0Commands[];
+extern char gModelViewEffect1Commands[];
+extern char gModelViewEffect2Commands[];
+extern char gModelViewEffect3Commands[];
+extern char gModelViewModel0Commands[];
+extern char gModelViewModel1Commands[];
 
 struct {
     unsigned int begin;
@@ -17,14 +17,14 @@ struct {
 } gModelViewScript = {
     SCRIPT_BEGIN,
     {
-        { data_020fd4b8, 1 },
-        { data_020fd504, 2 },
-        { data_020fd56c, 6 },
-        { data_020fd59c, 6 },
-        { data_020fd5b8, 6 },
-        { data_020fd5f8, 6 },
-        { data_020fd680, 3 },
-        { data_020fd920, 3 },
+        { gModelViewCameraCommands, 1 },
+        { gModelViewLightSetCommands, 2 },
+        { gModelViewEffect0Commands, 6 },
+        { gModelViewEffect1Commands, 6 },
+        { gModelViewEffect2Commands, 6 },
+        { gModelViewEffect3Commands, 6 },
+        { gModelViewModel0Commands, 3 },
+        { gModelViewModel1Commands, 3 },
     },
     SCRIPT_END,
 };

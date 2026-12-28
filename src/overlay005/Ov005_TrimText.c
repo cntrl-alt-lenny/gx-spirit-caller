@@ -37,7 +37,7 @@ int Ov005_TrimText(Keyboard *keyboard) {
             }
         }
         {
-            int length = (u32)func_020aaddc(keyboard->text) / 2;
+            int length = (u32)Runtime_GetStringLength(keyboard->text) / 2;
 
             if (keyboard->cursor > length) {
                 keyboard->cursor = length;
@@ -71,7 +71,7 @@ int Ov005_TrimText(Keyboard *keyboard) {
             }
         }
         {
-            int length = func_020aaddc(keyboard->text);
+            int length = Runtime_GetStringLength(keyboard->text);
 
             if (keyboard->cursor > length) {
                 keyboard->cursor = length;

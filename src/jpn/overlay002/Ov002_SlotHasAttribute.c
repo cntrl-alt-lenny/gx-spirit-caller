@@ -12,7 +12,7 @@
  *     ldmia sp!, {r4, pc}
  */
 
-extern unsigned int Ov002_GetSlotAttributeMask(unsigned int a, unsigned int b);
+extern unsigned int Ov002_GetSlotAttributeMask(int a, int b);
 
 int Ov002_SlotHasAttribute(int a, int b, int bit) {
     int v = Ov002_GetSlotAttributeMask(a, b);

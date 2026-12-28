@@ -1,17 +1,11 @@
 #include <nitro/mi.h>
 #include <nitro/os_irq.h>
 #include <nitro/wcm.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 #include "../game/wireless_library.h"
 
 #define WEP_KEY_SIZE 0x50
 #define RATES_1_AND_2_MBIT 3    /* (guess) bits 0 and 1 of the rates */
-
-typedef struct WepOptions {
-    unsigned char mode;         /* 0: no key */
-    unsigned char keyId;        /* (guess) as WcmWork.wepKeyId */
-    unsigned char key[WEP_KEY_SIZE];
-} WepOptions;
 
 extern WcmWork *gWcmWork;
 extern void func_02094688(const void *src, void *dst, unsigned int size);

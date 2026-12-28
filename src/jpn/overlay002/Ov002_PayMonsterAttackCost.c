@@ -9,12 +9,12 @@ extern void Ov002_QueueCommand(u16 command, u16 a, u16 b, u16 c);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern void Ov002_QueueLoseLifePointsAsCost(int player, int amount);
 /* Queues a loss of life points that is not marked as a cost. */
-extern void func_ov002_021df6dc(int player, int amount);
+extern void Ov002_QueueLoseLifePointsKindThree(int player, int amount);
 extern void Ov002_ShowPrompt(int player, int text);
 extern int Ov002_AskForCoinChoice(int text);
 extern void Ov002_TributeOwnSlot(int player, int slot);
-extern void func_ov002_02259204(Ov002AiFilter filter);
-extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
+extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
+extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
 extern int Ov002_FilterAttackTribute(int player, int area, int index);
 extern int Ov002_RecheckAttackChoices(void);
 extern void Ov002_RequestCoinToss(int player, int slot, int count, int prediction);
@@ -78,7 +78,7 @@ int Ov002_PayMonsterAttackCost(int player) {
         if (gOv002_PlayerTypes[player] == COMPUTER) {
             Ov002_AiPickTarget(player, 1, Ov002_FilterAttackTribute);
         } else {
-            func_ov002_02259204(Ov002_FilterAttackTribute);
+            Ov002_StartKind7LocalSelection(Ov002_FilterAttackTribute);
         }
         DUEL.battleStepState++;
         return 0;
@@ -103,7 +103,7 @@ int Ov002_PayMonsterAttackCost(int player) {
     case CHECK_COIN:
         /* Reply 1 counts correct calls, reply 0 holds the coin itself. */
         if (DUEL.replyValues[1] == 0) {
-            func_ov002_021df6dc(player, DUEL.players[player & 1].lifePoints >> 1);
+            Ov002_QueueLoseLifePointsKindThree(player, DUEL.players[player & 1].lifePoints >> 1);
         }
         return 1;
     }

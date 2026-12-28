@@ -66,7 +66,7 @@ int Mb_InitWork(void *memory, MbPlayer *owner, u32 gameGroup, u32 groupId, u32 d
     link->parameter.sharesKeys = 0;
     link->parameter.gameGroup = gameGroup;
     link->parameter.groupId = groupId;
-    link->parameter.beaconInterval = func_020a4180() + 200;
+    link->parameter.beaconInterval = Mb_GetBeaconIntervalOffset() + 200;
     link->parameter.maxChildren = MB_CHILD_COUNT;
     link->isSending = 0;
     link->isStarted = 0;

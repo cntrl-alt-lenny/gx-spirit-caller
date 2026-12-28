@@ -1,13 +1,9 @@
-typedef struct {
-    int state[4];
-    unsigned long long count;
-    unsigned char buf[64];
-} Ctx;
+#include "game/digest_state.h"
 
 extern void func_02094688(const void *src, void *dst, unsigned int size);
-extern void ProcessBlock(Ctx *ctx);
+extern void ProcessBlock(Md5Context *ctx);
 
-void DGT_Hash1SetSource(Ctx *ctx, const unsigned char *data, unsigned int len) {
+void DGT_Hash1SetSource(Md5Context *ctx, const unsigned char *data, unsigned int len) {
     unsigned int off;
     unsigned int space;
     unsigned int blocks;

@@ -40,7 +40,7 @@ void Ov002_StartDuelBannerMode(Ov002Banner *banner, unsigned int mode, int index
         break;
     case BANNER_PICTURE: {
         char path[32];
-        BackgroundLoad load;
+        GraphicsLoadRequest load;
         void *task;
         if (gOv002_DuelScene.cardText != 0) {
             Ov002_SetCardTextView(0);
@@ -63,7 +63,7 @@ void Ov002_StartDuelBannerMode(Ov002Banner *banner, unsigned int mode, int index
         break;
     }
     case BANNER_LEVEL_UP: {
-        BackgroundLoad load;
+        GraphicsLoadRequest load;
         GraphicsLoad_Init(&load);
         load.file = File_Load(gOv002_LevelUpBannerPath, 4, 0);
         load.layer = LAYER_DB_OBJ;

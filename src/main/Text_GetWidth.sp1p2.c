@@ -1,6 +1,6 @@
 #include "game/text.h"
 
-int Text_GetWidth(char *string, int size) {
+int Text_GetWidth(const char *string, int size) {
     TextState text;
 
     Text_InitArea(&text, 128, 2);

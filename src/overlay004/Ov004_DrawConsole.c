@@ -10,7 +10,7 @@ void Ov004_DrawConsole(int index) {
     ListRow *row = &scene->list[slot];
     u32 kind = row->kind;
     char path[32];
-    BackgroundLoad portrait;
+    GraphicsLoadRequest portrait;
     Sprite sprite;
     int y, top, frame, colour;
     void *file;

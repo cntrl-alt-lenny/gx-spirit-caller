@@ -8,7 +8,7 @@
 /* The game itself, one step after the other. Returns 1 at the end. */
 int Ov003_PlayJanken(Janken *janken) {
     JankenData *data = &gOv003_SceneState;
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     u16 message[2];
     u16 doneMessage;
     int i;

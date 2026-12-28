@@ -1,13 +1,13 @@
 #include "game/library_objects.h"
 
-typedef struct { int current, target; short step_incr, frames_left; } anim_020385f8_t;
+#include "game/sound_ramp.h"
 typedef struct { char pad[0x1a]; unsigned char type; } Sound;
 typedef struct {
     int f0;
     char obj[0x70];
     Sound *sound;
     char pad78[0x10];
-    anim_020385f8_t f88, f94, fa0;
+    SoundRamp f88, f94, fa0;
     char padac[4];
     unsigned short flags;
     char padb2[0xb];
@@ -17,7 +17,7 @@ typedef struct {
 extern int data_0219d068;
 extern Entry gSoundStreamPlayers[];
 extern const short gSndVolumeTenthDb[128];
-extern int Sound_StepLinearRamp(anim_020385f8_t *a);
+extern int Sound_StepLinearRamp(SoundRamp *a);
 extern void NNS_SndStrmSetVolume(SndStrm *strm, int volume);
 extern void NNS_SndStrmSetChannelPan(SndStrm *stream, int channel, int pan);
 void Sound_UpdateStreams(void) {

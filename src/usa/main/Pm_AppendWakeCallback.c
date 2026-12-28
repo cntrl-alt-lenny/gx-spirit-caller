@@ -6,11 +6,11 @@
  *     bx ip
  */
 
-struct SndSleepCallback;
-extern void PMi_AppendList(struct SndSleepCallback **head,
-        struct SndSleepCallback *new_node);
-extern struct SndSleepCallback *gPmWakeCallbackList;
+struct PmCallback;
+extern void PMi_AppendList(struct PmCallback **head,
+        struct PmCallback *new_node);
+extern struct PmCallback *gPmWakeCallbackList;
 
-void Pm_AppendWakeCallback(struct SndSleepCallback *arg) {
+void Pm_AppendWakeCallback(struct PmCallback *arg) {
     PMi_AppendList(&gPmWakeCallbackList, arg);
 }

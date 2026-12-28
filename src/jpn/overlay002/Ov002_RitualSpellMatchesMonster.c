@@ -1,3 +1,4 @@
+#include "game/ov002_ai_filter.h"
 #include "game/ov002_choice_ids.h"
 #include "../game/ov002_battle.h"
 #include "../game/ov002_turn.h"
@@ -26,23 +27,11 @@ typedef struct {
 } FaceUpRow;
 #define FACE_UP_ROW(side) ((FaceUpRow *)gOv002_Duel_SlotActive)[(side) & 1]
 
-/* The start of an Ov002Effect, with the uses that a Ritual Summon has for its targets. */
-typedef struct {
-    u16 id;
-    u16 player : 1;
-    u16 : 15;
-    u16 : 2;
-    u16 blocked : 1;
-    u16 : 13;
-    u16 pad6;
-    u16 ritualIndex;  /* the chosen entry of the table */
-    u16 tributeCount; /* cards offered so far */
-    u16 ownerMask;
-} RitualRequest;
+/* Targets hold the ritual index, tribute count and owner mask, in order. */
 
 typedef struct {
     char pad0[0x48c];
-    RitualRequest *request;
+    Ov002Effect *request;
     char pad490[4];
     u32 start;
     u16 ring[128];
@@ -107,7 +96,6 @@ Ritual gOv002_Rituals[29] = {
 
 extern RitualState gOv002_Chain;
 extern PlayerCount gOv002_HandCounts[];
-extern u16 gOv002_ExtraTargets[];
 
 extern int Card_IsMonster(int id);
 extern int Card_IsToken(int id);
@@ -133,18 +121,18 @@ extern int Ov002_TributeSlots(Ov002Effect *effect, int mask);
 extern void Ov002_QueueDeckShuffle(int player);
 extern void Ov002_StartKind9CardSelection(int filter);
 extern int Ov002_IsTargetPicked(void);
-extern void func_ov002_0227acc8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
-extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
 extern int Ov002_StartScreenCommand(int command, ...);
 
 #define ROW(player) DUEL.players[(player) & 1]
 #define HAND_CARDS(player) ROW(player).hand
 #define RITUALS gOv002_Rituals
 #define RITUAL_STATE gOv002_Chain
-#define TRIBUTE_COPIES gOv002_ExtraTargets
+#define TRIBUTE_COPIES gOv002_ExtraTargets.raw
 
 int Ov002_CanCompleteRitualLevels(int *levels, int last, int remaining, int limit);
-int Ov002_CanPerformRitualSummon(RitualRequest *request, int ritualIndex);
+int Ov002_CanPerformRitualSummon(Ov002Effect *request, int ritualIndex);
 
 int Ov002_RitualSpellMatchesMonster(int spellId, int ritualIndex) {
     Ritual *ritual = &RITUALS[ritualIndex];
@@ -226,9 +214,9 @@ int Ov002_SumRitualFieldLevels(int summoner) {
     return sum;
 }
 
-int Ov002_CanChooseRitualTribute(RitualRequest *request, int side, int area, int offset) {
+int Ov002_CanChooseRitualTribute(Ov002Effect *request, int side, int area, int offset) {
     int copy;
-    int reservedId = RITUALS[request->ritualIndex].id;
+    int reservedId = RITUALS[request->ritual.index].id;
     int remaining = RITUAL_STATE.remaining;
     int chosenSlot;
     int limit = RITUAL_STATE.minimum;
@@ -244,7 +232,7 @@ int Ov002_CanChooseRitualTribute(RitualRequest *request, int side, int area, int
         if (side != request->player) {
             return 0;
         }
-        if (request->tributeCount == 0) {
+        if (request->ritual.tributeCount == 0) {
             if (Ov002_FindFreeMonsterZone(request->player) < 0) {
                 return 0;
             }
@@ -273,7 +261,7 @@ int Ov002_CanChooseRitualTribute(RitualRequest *request, int side, int area, int
                     return 0;
                 }
             }
-            if (request->tributeCount == 0) {
+            if (request->ritual.tributeCount == 0) {
                 if (Ov002_FindFreeMonsterZone(request->player) < 0) {
                     if (side != request->player || Ov002_IsZoneUsable(side, area + offset) == 0) {
                         return 0;
@@ -287,7 +275,7 @@ int Ov002_CanChooseRitualTribute(RitualRequest *request, int side, int area, int
     if (level == 0) {
         return 0;
     }
-    for (i = 0; i < request->tributeCount; i++) {
+    for (i = 0; i < request->ritual.tributeCount; i++) {
         if (copy == RITUAL_STATE.ring[(RITUAL_STATE.start + i) & 127]) {
             return 0;
         }
@@ -324,7 +312,7 @@ int Ov002_CanChooseRitualTribute(RitualRequest *request, int side, int area, int
                 continue;
             }
             handCopy = COPY(ROW(request->player).hand[i]);
-            for (j = 0; j < request->tributeCount; j++) {
+            for (j = 0; j < request->ritual.tributeCount; j++) {
                 if (handCopy == RITUAL_STATE.ring[(RITUAL_STATE.start + j) & 127]) {
                     handCopy = 0;
                     break;
@@ -351,7 +339,7 @@ int Ov002_CanChooseRitualTribute(RitualRequest *request, int side, int area, int
                 continue;
             }
             copy = COPY(ROW(j).slots[k].card);
-            for (i = 0; i < request->tributeCount; i++) {
+            for (i = 0; i < request->ritual.tributeCount; i++) {
                 if (copy == RITUAL_STATE.ring[(RITUAL_STATE.start + i) & 127]) {
                     copy = 0;
                     break;
@@ -415,7 +403,7 @@ int Ov002_GetRemainingRitualLevel(void) {
     return RITUAL_STATE.remaining;
 }
 
-int Ov002_CanPerformRitualSummon(RitualRequest *request, int ritualIndex) {
+int Ov002_CanPerformRitualSummon(Ov002Effect *request, int ritualIndex) {
     int side, reservedId, cardId, sum;
     int i, slot;
     if (Ov002_RitualSpellMatchesMonster(request->id, ritualIndex) == 0) {
@@ -427,7 +415,7 @@ int Ov002_CanPerformRitualSummon(RitualRequest *request, int ritualIndex) {
     if (Ov002_IsSummonTypeAndAttributeAllowed(request->player, RITUALS[ritualIndex].id) == 0) {
         return 0;
     }
-    request->ritualIndex = ritualIndex;
+    request->ritual.index = ritualIndex;
     RITUAL_STATE.remaining = RITUALS[ritualIndex].level;
     RITUAL_STATE.minimum = 0xff;
     if (Ov002_FindFreeMonsterZone(request->player) < 0) {
@@ -477,7 +465,7 @@ int Ov002_CanPerformRitualSummon(RitualRequest *request, int ritualIndex) {
     return 0;
 }
 
-int Ov002_CanActivateRitualSummon(RitualRequest *request) {
+int Ov002_CanActivateRitualSummon(Ov002Effect *request) {
     int ritualIndex;
     if (Ov002_CanSpecialSummon(request->player) == 0) {
         return 0;
@@ -504,7 +492,7 @@ enum {
     CHECK_SHUFFLES = 0x62
 };
 
-int Ov002_ResolveRitualSummon(RitualRequest *request) {
+int Ov002_ResolveRitualSummon(Ov002Effect *request) {
     Ov002CardWord *hand;
     u32 handIndex;
     int id;
@@ -517,13 +505,13 @@ int Ov002_ResolveRitualSummon(RitualRequest *request) {
     int j;
     int side;
     int slotMask;
-    if (request->blocked) {
+    if (request->effectNegated) {
         return 0;
     }
     switch (RITUAL_STATE.state) {
     case CHOOSE_MONSTER:
         RITUAL_STATE.remaining = 0;
-        request->ownerMask = 0;
+        request->ritual.ownerMask = 0;
         if (Ov002_CanActivateRitualSummon(request) == 0) {
             return 0;
         }
@@ -538,7 +526,7 @@ int Ov002_ResolveRitualSummon(RitualRequest *request) {
                             id = HAND_CARDS(request->player)[handIndex].id;
                             for (i = 0; RITUALS[i].id; i++) {
                                 if (RITUALS[i].id == id) {
-                                    request->ritualIndex = i;
+                                    request->ritual.index = i;
                                 }
                             }
                             return BEGIN_TRIBUTES;
@@ -555,7 +543,7 @@ int Ov002_ResolveRitualSummon(RitualRequest *request) {
         }
         for (i = 0; RITUALS[i].ritual; i++) {
             if (RITUALS[i].ritual == id) {
-                request->ritualIndex = i;
+                request->ritual.index = i;
                 break;
             }
         }
@@ -566,16 +554,16 @@ int Ov002_ResolveRitualSummon(RitualRequest *request) {
             id = HAND_CARDS(side)[TURN.selectedIndex].id;
             for (i = 0; RITUALS[i].id; i++) {
                 if (RITUALS[i].id == id) {
-                    request->ritualIndex = i;
+                    request->ritual.index = i;
                 }
             }
             return BEGIN_TRIBUTES;
         }
         return CHOOSE_MONSTER;
     case BEGIN_TRIBUTES:
-        RITUAL_STATE.remaining = RITUALS[request->ritualIndex].level;
+        RITUAL_STATE.remaining = RITUALS[request->ritual.index].level;
         RITUAL_STATE.minimum = 0xff;
-        request->tributeCount = 0;
+        request->ritual.tributeCount = 0;
         if (PLAYER_TYPE[request->player] == 0) {
             Ov002_ShowRitualTributePrompt(0xcf, RITUAL_STATE.remaining);
         }
@@ -599,21 +587,21 @@ int Ov002_ResolveRitualSummon(RitualRequest *request) {
 
                 hand = HAND_CARDS(side);
                 Ov002_StartScreenCommand(40, side, HAND, COPY(hand[index]));
-                TRIBUTE_COPIES[(RITUAL_STATE.start + request->tributeCount) & 127] =
+                TRIBUTE_COPIES[(RITUAL_STATE.start + request->ritual.tributeCount) & 127] =
                         COPY(hand[index]);
-                request->tributeCount++;
-                request->ownerMask |= 1 << hand[index].player;
+                request->ritual.tributeCount++;
+                request->ritual.ownerMask |= 1 << hand[index].player;
             } else {
                 player = TURN.selectedPlayer;
                 j = area + TURN.selectedIndex;
                 level = Ov002_GetSlotLevel(player, j);
 
                 Ov002_StartScreenCommand(40, player, j, COPY(ROW(player).slots[j].card));
-                TRIBUTE_COPIES[(RITUAL_STATE.start + request->tributeCount) & 127] =
+                TRIBUTE_COPIES[(RITUAL_STATE.start + request->ritual.tributeCount) & 127] =
                         COPY(ROW(player).slots[j].card);
-                request->tributeCount++;
+                request->ritual.tributeCount++;
                 if (Card_IsToken(ROW(player).slots[j].card.id) == 0) {
-                    request->ownerMask |= 1 << ROW(player).slots[j].card.player;
+                    request->ritual.ownerMask |= 1 << ROW(player).slots[j].card.player;
                 }
             }
             result = RITUAL_STATE.remaining - level;
@@ -625,13 +613,13 @@ int Ov002_ResolveRitualSummon(RitualRequest *request) {
             return RITUAL_STATE.remaining == 0 ? PAY_TRIBUTES : CHOOSE_TRIBUTE;
         }
         Ov002_StartScreenCommand(41, 0, 0, 0);
-        RITUAL_STATE.remaining = RITUALS[request->ritualIndex].level;
+        RITUAL_STATE.remaining = RITUALS[request->ritual.index].level;
         RITUAL_STATE.minimum = 0xff;
-        request->tributeCount = 0;
+        request->ritual.tributeCount = 0;
         return CHOOSE_TRIBUTE;
     case PAY_TRIBUTES:
         slotMask = 0;
-        for (j = 0; j < request->tributeCount; j++) {
+        for (j = 0; j < request->ritual.tributeCount; j++) {
             result = Ov002_FindCard(RITUAL_STATE.ring[(RITUAL_STATE.start + j) & 127]);
             i = (u8)((u16)result >> 8);
             if ((u32)i <= FIELD_SLOT) {
@@ -643,9 +631,9 @@ int Ov002_ResolveRitualSummon(RitualRequest *request) {
         Ov002_TributeSlots((Ov002Effect *)request, slotMask);
         return SUMMON_MONSTER;
     case SUMMON_MONSTER:
-        i = Ov002_FindInHandById(request->player, RITUALS[request->ritualIndex].id);
+        i = Ov002_FindInHandById(request->player, RITUALS[request->ritual.index].id);
         side = request->player;
-        func_ov002_0227acc8(side, &HAND_CARDS(side)[i], 1, 1);
+        Ov002_StartSpecialSummonAskPosition(side, &HAND_CARDS(side)[i], 1, 1);
         if (request->player == DUEL_INFO.localPlayer) {
             Ov002_AddToDuelRecord(0x24, 1);
         }
@@ -653,11 +641,11 @@ int Ov002_ResolveRitualSummon(RitualRequest *request) {
     case CHECK_SHUFFLES:
         if (Ov002_CountActiveCards(SAMSARA) != 0) {
             side = request->player;
-            if (request->ownerMask & (1 << side)) {
+            if (request->ritual.ownerMask & (1 << side)) {
                 Ov002_QueueDeckShuffle(side);
             }
             side = 1 - request->player;
-            if (request->ownerMask & (1 << side)) {
+            if (request->ritual.ownerMask & (1 << side)) {
                 Ov002_QueueDeckShuffle(side);
             }
         }

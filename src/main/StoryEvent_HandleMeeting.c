@@ -9,7 +9,7 @@ typedef struct {
 } RandomState;
 
 extern RandomState gRandom;
-extern int SysWork_GetDuelistThunk(void *system);
+extern int SysWork_GetDuelistThunk(void);
 extern DuelistState *Duelist_GetState(int duelist);
 extern int Duelist_IsFirstMeeting(int duelist);
 extern void Duelist_SetMet(int duelist, int met);
@@ -34,7 +34,7 @@ static inline u32 roll(void) {
 
 void StoryEvent_HandleMeeting(void) {
     SavedSystem *system = SAVED_SYSTEM();
-    int duelist = SysWork_GetDuelistThunk(system);
+    int duelist = SysWork_GetDuelistThunk();
     int startsDuel = 0;
     int kind;
 

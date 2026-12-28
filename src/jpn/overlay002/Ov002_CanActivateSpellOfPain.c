@@ -1,8 +1,9 @@
+#include "../game/ov002_effect.h"
+
 typedef unsigned short u16;
-struct S022052e0 { u16 f0; u16 bit0:1; u16 rest:15; };
-extern int Ov002_GetEffectDamageSides(struct S022052e0 *self);
-int Ov002_CanActivateSpellOfPain(struct S022052e0 *self, struct S022052e0 *arg1) {
+extern int Ov002_GetEffectDamageSides(Ov002Effect *effect);
+int Ov002_CanActivateSpellOfPain(Ov002Effect *self, Ov002Effect *arg1) {
     if (arg1 == 0) return 0;
-    if (arg1->bit0 == self->bit0) return 0;
+    if (arg1->player == self->player) return 0;
     return (Ov002_GetEffectDamageSides(arg1) & 2) > 0;
 }

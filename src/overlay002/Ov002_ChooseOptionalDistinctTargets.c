@@ -1,7 +1,7 @@
 #include "game/ov002_effect_steps.h"
 
 extern int Ov002_AskYesNo(int text);
-extern int Ov002_CountSlotsWhere(void *effect, Ov002SlotTest test);
+extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
 extern int Ov002_CountFittingSlotsOf(Ov002Effect *effect, int player);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_FitsUnchosenSlot(Ov002Effect *effect, int player, int slot);

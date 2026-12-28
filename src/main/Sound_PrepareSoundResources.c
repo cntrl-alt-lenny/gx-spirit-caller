@@ -3,7 +3,7 @@
 extern unsigned int Sound_NormaliseSoundId(unsigned int soundNo);
 extern int Sound_LoadGroup(SoundLoadRequest *request, int groupNo, int flags);
 extern void *Sound_GetStream(int idx);
-extern void func_0203a150(SoundLoadRequest *request, int soundId, int flags);
+extern void Sound_SetLoadRequest(SoundLoadRequest *request, int soundId, int flags);
 
 /* Makes and fills the load request of a sound. With SOUND_LOAD_NOW new blocks are read here, but
  * one queued before may still be waiting. Returns 0 on failure. player is used for streams only. */
@@ -52,7 +52,7 @@ SoundLoadRequest *Sound_PrepareSoundResources(int soundNo, int flags, int player
             }
         }
         if (ok) {
-            func_0203a150(request, soundNo, flags);
+            Sound_SetLoadRequest(request, soundNo, flags);
         } else {
             Sound_ReleaseArchiveBlocks(request);
             request = 0;

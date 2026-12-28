@@ -128,7 +128,7 @@ int Ov006_DrawPopupHelp(Popup *popup) {
             }
             width = longest * 6 + 11;
         } else {
-            width = func_020aaddc(text) * 6 + 11;
+            width = Runtime_GetStringLength(text) * 6 + 11;
         }
         height = (lines - 1) * 12 + 20;
         columns = (width + 7) / 8;

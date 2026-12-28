@@ -1,67 +1,54 @@
 #include <nitro/fs.h>
 
-typedef struct Obj {
-    char pad0[0x10];
-    int off10;
-    int len14;
-    int off18;
-    int len1c;
-    int off20;
-    int len24;
-    char pad28[0xc];
-    char strm[0x50];
-    void *p84;
-    void *p88;
-    void *p8c;
-} Obj;
+#include "game/library_objects.h"
 
 extern void *NNS_SndHeapAlloc(void *self, int size, void *cb, void *obj, int z);
 extern void SymbolDisposeCallback(void *memory, int size, int arc, int unused);
 extern void FatDisposeCallback(void *memory, int size, int arc, int unused);
 extern void InfoDisposeCallback(void *memory, int size, int arc, int unused);
 
-int NNS_SndArcSetup(Obj *o, void *ctx, int flag) {
+int NNS_SndArcSetup(SndArc *o, SndHeap *ctx, int flag) {
     int n;
 
-    if (!FS_SeekFile(o->strm, 0, 0)) {
+    if (!FS_SeekFile(o->file, 0, 0)) {
         return 0;
     }
-    if (FS_ReadFile(o->strm, o, 0x30) != 0x30) {
+    if (FS_ReadFile(o->file, o, 0x30) != 0x30) {
         return 0;
     }
     if (ctx) {
-        o->p8c = NNS_SndHeapAlloc(ctx, o->len1c, InfoDisposeCallback, o, 0);
-        if (!o->p8c) {
+        o->info = NNS_SndHeapAlloc(ctx, o->infoSize, InfoDisposeCallback, o, 0);
+        if (!o->info) {
             return 0;
         }
-        if (!FS_SeekFile(o->strm, o->off18, 0)) {
+        if (!FS_SeekFile(o->file, o->infoOffset, 0)) {
             return 0;
         }
-        n = FS_ReadFile(o->strm, o->p8c, o->len1c);
-        if (n != o->len1c) {
+        n = FS_ReadFile(o->file, o->info, o->infoSize);
+        if (n != o->infoSize) {
             return 0;
         }
-        o->p84 = NNS_SndHeapAlloc(ctx, o->len24, FatDisposeCallback, o, 0);
-        if (!o->p84) {
+        o->fat = NNS_SndHeapAlloc(ctx, o->fatSize, FatDisposeCallback, o, 0);
+        if (!o->fat) {
             return 0;
         }
-        if (!FS_SeekFile(o->strm, o->off20, 0)) {
+        if (!FS_SeekFile(o->file, o->fatOffset, 0)) {
             return 0;
         }
-        n = FS_ReadFile(o->strm, o->p84, o->len24);
-        if (n != o->len24) {
+        n = FS_ReadFile(o->file, o->fat, o->fatSize);
+        if (n != o->fatSize) {
             return 0;
         }
-        if (flag && o->len14) {
-            o->p88 = NNS_SndHeapAlloc(ctx, o->len14, SymbolDisposeCallback, o, 0);
-            if (!o->p88) {
+        if (flag && o->symbolSize) {
+            o->symbols = NNS_SndHeapAlloc(ctx, o->symbolSize, SymbolDisposeCallback, o, 0);
+            if (!o->symbols) {
                 return 0;
             }
-            if (!FS_SeekFile(o->strm, o->off10, 0)) {
+            if (!FS_SeekFile(o->file, o->symbolOffset, 0)) {
                 return 0;
             }
-            n = FS_ReadFile(o->strm, o->p88, o->len14);
-            if (n != o->len14) {
+            n = FS_ReadFile(o->file, o->symbols, o->symbolSize);
+            if (n != o->symbolSize) {
                 return 0;
             }
         }

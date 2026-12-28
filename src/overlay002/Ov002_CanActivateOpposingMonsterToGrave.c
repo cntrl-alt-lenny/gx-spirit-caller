@@ -4,7 +4,7 @@
 extern int Card_IsMonster(int id);
 
 int Ov002_CanActivateOpposingMonsterToGrave(Ov002Effect *effect) {
-    DestructionEvent *details = (DestructionEvent *)&effect->value;
+    SlotDepartureEvent *details = &effect->departure;
 
     if (effect->event == EVENT_DESTROYED) {
         if (details->controller == effect->player) {

@@ -32,7 +32,7 @@ int DwcAuth_MakeRandomWiFiInfo(DwcConsoleId *id) {
     flag = ((mac[0] << 16) | (mac[1] << 8) | mac[2]) != 0x9bf;
     address = (mac[3] << 16) | (mac[4] << 8) | mac[5];
     seed = seed * multiplier + addend;
-    id->unk10 = (((unsigned int)seed >> 16) * 1000) >> 16;
+    id->passwd = (((unsigned int)seed >> 16) * 1000) >> 16;
     id->newUserId = 0;
     while (id->newUserId == 0) {
         seed = seed * multiplier + addend;

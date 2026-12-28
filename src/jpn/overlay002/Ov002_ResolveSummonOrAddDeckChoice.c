@@ -6,7 +6,7 @@ extern int Ov002_AddDeckCardToHand(int player, void *card);
 extern void Ov002_QueueDeckShuffle(int player);
 extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
 extern void Ov002_RequestShowOtherDeck(int player);
-extern void func_ov002_0227acc8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
 /* The player picks a card of the deck, then may summon it. Else it goes to the hand. The computer
  * summons only WINGED_KURIBOH. */
@@ -43,7 +43,7 @@ int Ov002_ResolveSummonOrAddDeckChoice(Ov002Effect *effect, Ov002Effect *context
         }
     case 0x7c:
         if (DUEL.dialogResult != 0) {
-            func_ov002_0227acc8(player, Ov002_GetChosenListCard(), 1, (u32)effect->id << 16);
+            Ov002_StartSpecialSummonAskPosition(player, Ov002_GetChosenListCard(), 1, (u32)effect->id << 16);
         } else {
             Ov002_AddDeckCardToHand(player, Ov002_GetChosenListCard());
         }

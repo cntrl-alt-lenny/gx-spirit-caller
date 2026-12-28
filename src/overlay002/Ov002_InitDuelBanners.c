@@ -9,8 +9,8 @@ extern char gOv002_DuelBannerSpritesPath[];
 
 /* No banner is shown yet. Loads one file for two background layers and one for the sprites. */
 void Ov002_InitDuelBanners(Ov002Banner *banner) {
-    BackgroundLoad first;
-    BackgroundLoad second;
+    GraphicsLoadRequest first;
+    GraphicsLoadRequest second;
     void *task;
     unsigned int flags;
 

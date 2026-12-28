@@ -11,10 +11,10 @@ extern void Ov002_ShowPrompt(int player, int text);
 extern unsigned int Ov002_FindCard(unsigned int copy);
 extern void Ov002_TributeHandCard(int player, int index, int flag);
 extern int Ov002_TributeOwnSlots(int player, int mask);
-extern void func_ov002_02259204(Ov002AiFilter filter);
+extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_FilterValkyrionTheMagnaWarriorTribute(int player, int area, int index);
-extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
+extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
 
 extern void Ov002_FormatText(char *destination, int format, const char *replacement);
 
@@ -29,7 +29,7 @@ int Ov002_TributeForValkyrionTheMagnaWarrior(void) {
         } else {
             Ov002_FormatText(text, 0xd3, Card_GetName(gOv002_ValkyrionTributeCards[SUMMON.count]));
             Ov002_ShowPrompt(SUMMON.player, (int)text);
-            func_ov002_02259204(Ov002_FilterValkyrionTheMagnaWarriorTribute);
+            Ov002_StartKind7LocalSelection(Ov002_FilterValkyrionTheMagnaWarriorTribute);
         }
         gOv002_Summon_Phase.phase++;
         return 0;

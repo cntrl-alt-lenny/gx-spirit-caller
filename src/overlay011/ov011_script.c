@@ -82,7 +82,7 @@ void Ov011_MeetPerson(void) {
             SysWork_SetDuelist(Ov011_GetPersonEvent(map->targetSlot));
             SysWork_SetVisitEventSeen(1);
         } else if (duelist != DUELIST_EVENT) {
-            if (Duelist_GetState(duelist)->met == 0) {
+            if (Duelist_GetState(duelist)->talkedHere == 0) {
                 if (map->spot == 0) {
                     u32 colour = Ov011_GetHitMapColour(map->playerX >> 12, map->playerY >> 12);
                     u32 *bits = (u32 *)&map->view + 1;      /* the word that has map->spot */

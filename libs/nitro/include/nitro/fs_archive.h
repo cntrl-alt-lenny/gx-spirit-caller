@@ -25,6 +25,7 @@
 #define NITRO_FS_ARCHIVE_H_
 
 #include <nitro/types.h>
+#include <nitro/fs_queue.h>
 #include <nitro/os_thread.h>
 
 #ifdef __cplusplus
@@ -39,8 +40,13 @@ typedef struct FSArchive {
     OSThreadQueue  syncQueue;    /* +0x0c: waiting for the read of a synchronous command */
     OSThreadQueue  waitQueue;    /* +0x14: blocked threads */
     vu32           flags;        /* +0x1c */
-    char           pad_20[0x4];  /* +0x20: unconfirmed (memset-only) */
-    void          *pendingList;  /* +0x24 */
+    union {
+        FsQueueLink queueHead;   /* +0x20: FSi_SendCommand appends here */
+        struct {
+            void *pad_20;
+            void *pendingList;   /* +0x24 */
+        };
+    };
     void          *mapBase;      /* +0x28 */
     void          *region1Ptr;   /* +0x2c */
     u32            region1Size;  /* +0x30 */

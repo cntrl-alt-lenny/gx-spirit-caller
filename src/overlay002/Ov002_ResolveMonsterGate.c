@@ -16,7 +16,7 @@ extern void Ov002_BeginEventGroup(void); /* Opens a group of events. */
 extern void Ov002_EndEventGroup(void); /* Closes it. */
 extern void Ov002_RequestShowOtherDeck(int player); /* Offers a look at the other player's Deck. */
 /* Special Summons a card. The player chooses the position. */
-extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
 /* Turns up the top card of the Deck, one per step, until it is a monster that passes
  * Card_CanBeNormalSummoned. That one is Special Summoned if it can be. Every other card is sent to the
@@ -55,7 +55,7 @@ int Ov002_ResolveMonsterGate(Ov002Effect *effect) {
                 if (Ov002_CountFreeMonsterZones(effect->player) != 0 &&
                         Ov002_CanSpecialSummon(effect->player) != 0 &&
                         Ov002_CanSpecialSummonCard(effect->player, id) != 0) {
-                    func_ov002_0227adb8(owner, row->deck, 1, 0);
+                    Ov002_StartSpecialSummonAskPosition(owner, row->deck, 1, 0);
                 } else {
                     Ov002_SendDeckTopToGrave(player, 1, 0);
                 }

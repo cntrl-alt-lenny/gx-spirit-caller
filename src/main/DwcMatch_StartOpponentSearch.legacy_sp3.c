@@ -4,7 +4,7 @@
 extern void Dwc_FreeMemory(int kind, void *memory, int size);
 extern void *Dwc_AllocateMemory(int kind, int size);
 extern int DwcMatch_FormatSearchFilter(char *buffer, int profileId, int players, int type);
-extern int func_020aaddc(const char *text); /* strlen */
+extern int Runtime_GetStringLength(const char *text); /* strlen */
 extern void func_02094688(const void *source, void *destination, int size); /* copies bytes */
 extern int DwcMatch_CheckBrowserResult(int result);
 extern int DwcFriends_SetPresence(int status, char *statusString, char *locationString);
@@ -29,7 +29,7 @@ void DwcMatch_StartOpponentSearch(int maxMembers, const char *filter,
     if (filter != 0) {
         /* Keep only as much of the filter as fits beside the fixed one. */
         size = DwcMatch_FormatSearchFilter(buffer, -1, DWC_MATCH_MAX_PLAYERS, 3);
-        size = sizeof(buffer) - size - func_020aaddc(gDwcMatchFilterJoinText);
+        size = sizeof(buffer) - size - Runtime_GetStringLength(gDwcMatchFilterJoinText);
         gDwcMatchExtraFilter = Dwc_AllocateMemory(4, size);
         if (gDwcMatchExtraFilter == 0) {
             DwcMatch_Fail(9, -80001);

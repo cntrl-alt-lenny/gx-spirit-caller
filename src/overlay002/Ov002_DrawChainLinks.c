@@ -16,8 +16,7 @@ typedef struct {
 } Point;
 
 extern char gOv002_BoardOamManager[];
-extern void Ov002_GetBoardPosition(Point *out, Ov002BoardEntries *board, int player, int area,
-        int index);
+extern void Ov002_GetBoardPosition(Point *out, Ov002BoardEntries *board, int player, int area, int index);
 
 static inline void getPoint(Point *result, Ov002BoardMarkers *self, int player, int area,
         int index) {

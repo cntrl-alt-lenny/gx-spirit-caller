@@ -2,17 +2,17 @@
 
 typedef struct {
     unsigned int s_addr;
-} inaddr_02064f84_t;
+} InAddr;
 
 extern char gGt2EndpointFormat[];
 extern char gGt2AddressOnlyFormat[];
 extern char gGt2PortOnlyFormat[];
 extern int gGt2EndpointBufferIndex;
 extern char gGt2EndpointTextBuffers[2][0x16];
-extern char *SOC_InetNtoA(inaddr_02064f84_t address);
+extern char *SOC_InetNtoA(InAddr address);
 
 char *Gt2_FormatEndpoint(unsigned int addr, int port, char *buf) {
-    inaddr_02064f84_t in;
+    InAddr in;
     int idx;
 
     if (buf == 0) {

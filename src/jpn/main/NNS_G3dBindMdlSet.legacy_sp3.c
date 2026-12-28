@@ -1,4 +1,4 @@
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 /* The model block of a resource file. */
 typedef struct ModelSet {

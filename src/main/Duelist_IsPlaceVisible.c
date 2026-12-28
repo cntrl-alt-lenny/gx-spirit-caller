@@ -1,15 +1,9 @@
-/* Bit zero is set after the mail reward. Separate shifts keep the original instructions. */
-extern char *GetSystemWork(void);
+/* The mail reward sets the saved duelist's placeVisible bit. */
+#include "game/system_work.h"
 extern int Duelist_GetPerson(int duelist);
 
 int Duelist_IsPlaceVisible(int duelist) {
-    int left;
-    char *system = GetSystemWork();
+    SavedSystem *system = GetSystemWork();
     int person = Duelist_GetPerson(duelist);
-    unsigned int right;
-    int shift;
-    unsigned flags = *((unsigned *) ((system + ((person - 1) * 24)) + 16));
-    left = (shift = 31);
-    right = shift;
-    return (flags << left) >> right;
+    return system->people[person - 1].placeVisible;
 }

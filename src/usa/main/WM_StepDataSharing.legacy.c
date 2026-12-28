@@ -8,7 +8,7 @@
 
 typedef unsigned short u16;
 
-int WM_StepDataSharing(WmDataSharing *sharing, void *ownData, void *set) {
+int WM_StepDataSharing(WmDataSharing *sharing, void *ownData, WmSharedSet *set) {
     int result = WMi_CheckStateEx(2, WM_STATE_PARENT_MP, WM_STATE_CHILD_MP);
     int aidOrResult, ready, isMyTurn, onlyParentMissing;
     u16 slot;

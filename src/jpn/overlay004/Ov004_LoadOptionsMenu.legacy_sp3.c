@@ -17,7 +17,8 @@ extern const LitPalettePath gOv004_PathYbBgOption1Ncl;
 extern const char gOv004_PathJbBgOptionNcg[];
 extern const char gOv004_PathJb5OptMenuNsc[];
 extern void *gOv004_OptionsMenuLitPalettes;
-extern void DWCi_BM_GetWiFiInfo(ConsoleIdentity *rec);
+struct DwcConsoleId;
+extern void DWCi_BM_GetWiFiInfo(struct DwcConsoleId *rec);
 
 void Ov004_LoadOptionsMenu(void) {
     PalettePath palette = gOv004_PathYbBgOptionNcl;
@@ -33,7 +34,7 @@ void Ov004_LoadOptionsMenu(void) {
     gOv004_OptionsMenuLitPalettes = Ov004_LoadFile(Ov004_GetLanguagePath(litPalette.name), 0, 4);
     palettes = Ov004_LoadFile(Ov004_GetLanguagePath(palette.name), 0, 4);
     DWCi_BM_GetWiFiInfo(&rec);
-    if (rec.id == 0) {
+    if (rec.userId == 0) {
         src = &palettes[6];
         dst = &palettes[2];
         for (i = 0; i < 2; i++) {

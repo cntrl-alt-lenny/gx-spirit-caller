@@ -1,10 +1,7 @@
 /* DWCi_Acc_SetFriendKey: store a 64-bit friend key in an entry. */
-typedef struct {
-    unsigned int flags;
-    unsigned int keyLow, keyHigh;
-} Entry;
+#include "game/friend.h"
 
-void DWCi_Acc_SetFriendKey(Entry *entry, unsigned long long key) {
-    entry->keyLow = (unsigned int)key;
-    entry->keyHigh = (unsigned int)(key >> 32);
+void DWCi_Acc_SetFriendKey(DwcRecord *entry, unsigned long long key) {
+    entry->low = (unsigned int)key;
+    entry->high = (unsigned int)(key >> 32);
 }

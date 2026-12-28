@@ -3,7 +3,7 @@
 /* Loads a new background for BG0 of the lower screen, if one is waiting. Nothing in this overlay
  * asks for it. */
 void Ov013_LoadNewBackground(void) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     AcademyWork *work = &gOv013_Work;
 
     if (gOv013_Scene.work.newBackground != 0) {

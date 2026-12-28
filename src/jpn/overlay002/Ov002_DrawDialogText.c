@@ -7,7 +7,7 @@
 #define TEXT_WIDTH 26                   /* tiles */
 #define TEXT_MAP_OFFSET 0x46            /* bytes into the screen: row 1, column 3 */
 
-extern void Text_Draw8bppWithPalette(TextState *text, char *string, char *tiles, int x, int y,
+extern void Text_Draw8bppWithPalette(TextState *text, const char *string, char *tiles, int x, int y,
         int size);
 
 /* Draws the text of a dialogue, given as a number or an address, and stores in `row` the first row

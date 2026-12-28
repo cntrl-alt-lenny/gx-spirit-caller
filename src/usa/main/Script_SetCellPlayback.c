@@ -1,6 +1,6 @@
 typedef struct {
     char pad0[8];
-    void *ptrs[24];
+    struct CellAnimation *ptrs[24];
     char pad68[8];
     unsigned short h70[24];
     unsigned short ha0[24];
@@ -14,16 +14,16 @@ typedef struct {
     Q q;
 } Obj;
 
-extern void CellAnimation_SetFrame(void *sprite, int frame);
 struct CellAnimation;
+extern void CellAnimation_SetFrame(struct CellAnimation *sprite, unsigned short frame);
 extern void CellAnimation_SetActive(struct CellAnimation *sprite, int active);
 
 int Script_SetCellPlayback(Obj *object, int a, int b, int index, int c) {
     unsigned int frame = c;
     unsigned short second;
     unsigned short first;
-    int value;
-    void *v;
+    unsigned short value;
+    struct CellAnimation *v;
     Q *q = &object->q;
     int i;
 

@@ -1,45 +1,48 @@
-#include <nitro/g2.h>
-#include <nitro/mi.h>
-#include <nitro/os_format.h>
+#include "../game/ov006_core.h"
 
-typedef struct { char pad[0x18]; unsigned int f18; char pad2[4]; unsigned int f20; } state_02001d98_t;
-extern void Text_SetLanguage(int arg);
-extern void Text_SetSpacing(void *p,int b,int c);
-extern void Text_SetSpaceWidth(state_02001d98_t *p,int v);
-extern void Text_Draw(int a,char *b,int c,int d,int e,int f);
-extern int Text_GetWidthWithAdvance(int a0,int a1,int a2);
-extern int Text_GetWidthWithSpaces(char *a0,int a1,int a2);
-extern char *GameText_Get(int id);
-extern int Ov006_PrintNumber(int unused,int x,int value);
-extern int Ov006_PrintWideNumber(int unused,unsigned char *out,int value);
-extern char gOv006_CardStore[];
-extern unsigned short data_ov006_02257428[];
-extern struct { int pad; unsigned int mode:3; } gSave;
-int Ov006_DrawTradeCount(char *obj) {
+#define ABS(x) ((x) < 0 ? -(x) : (x))
+
+/* How many more cards can be chosen for the trade. */
+int Ov006_DrawTradeCount(ListPage *page) {
     char text[64];
-    unsigned char number[32];
-    char *buf;
-    char *str = gOv006_CardStore;
+    u8 number[32];
+    char *tiles;
+    CardStore *store = &gOv006_CardStore;
+    char *string;
     int count;
     int width;
-    buf = G2S_GetBG3CharPtr();
-    count = data_ov006_02257428[0x36];
-    MIi_CpuClearFast(0,buf+0x40,0x800);
-    Text_SetLanguage(gSave.mode);
-    if (gSave.mode == 0) Text_SetSpacing(obj+4,9,0);
-    else Text_SetSpaceWidth((state_02001d98_t *)(obj+4),5);
-    if (gSave.mode != 0) str = GameText_Get(0x482);
-    else if (count == 0) str = GameText_Get(0x47f);
-    else if (count < 10) {
-        if (gSave.mode == 0) Ov006_PrintWideNumber((int)str,number,10-count < 0 ? -(10-count) : 10-count);
-        else Ov006_PrintNumber((int)str,(int)number,10-count < 0 ? -(10-count) : 10-count);
-        OS_SPrintf(text,GameText_Get(0x480),number);
-        str = text;
-    } else str = GameText_Get(0x481);
-    if (gSave.mode == 0) width = Text_GetWidthWithAdvance((int)str,10,9);
-    else width = Text_GetWidthWithSpaces(str,10,5);
-    Text_Draw((int)(obj+4),str,(int)(buf+0x40),164-width/2,4,10);
-    Text_SetSpacing(obj+4,0,0);
-    Text_SetSpaceWidth((state_02001d98_t *)(obj+4),-1);
+
+    tiles = G2S_GetBG3CharPtr();
+    count = store->amounts[LIST_DECK];
+    MIi_CpuClearFast(0, tiles + TEXT_TILES(0, 0), MAP_AT(0, 2) * TILE_SIZE);
+    Text_SetLanguage(gSave.language);
+    if (gSave.language == LANGUAGE_JAPANESE) {
+        Text_SetSpacing(&page->text, 9, 0);
+    } else {
+        Text_SetSpaceWidth(&page->text, 5);
+    }
+    if (gSave.language != LANGUAGE_JAPANESE) {
+        string = GameText_Get(TEXT_TRADE_TITLE);
+    } else if (count == 0) {
+        string = GameText_Get(TEXT_SELECT_FOR_TRADE);
+    } else if (count < MAX_TRADE) {
+        if (gSave.language == LANGUAGE_JAPANESE) {
+            Ov006_PrintWideNumber(store, number, ABS(MAX_TRADE - count));
+        } else {
+            Ov006_PrintNumber(store, (char *)number, ABS(MAX_TRADE - count));
+        }
+        OS_SPrintf(text, GameText_Get(TEXT_CAN_SELECT_MORE), number);
+        string = text;
+    } else {
+        string = GameText_Get(TEXT_CANNOT_SELECT_MORE);
+    }
+    if (gSave.language == LANGUAGE_JAPANESE) {
+        width = Text_GetWidthWithAdvance(string, 10, 9);
+    } else {
+        width = Text_GetWidthWithSpaces(string, 10, 5);
+    }
+    Text_Draw(&page->text, string, tiles + TEXT_TILES(0, 0), 164 - width / 2, 4, 10);
+    Text_SetSpacing(&page->text, 0, 0);
+    Text_SetSpaceWidth(&page->text, -1);
     return 1;
 }

@@ -1,17 +1,6 @@
 #include "ov004_wifi.h"
 #include <nitro/os_cache.h>
 
-typedef struct {
-    u8 type;
-    u8 length;
-    u8 *data;
-} Element;
-
-typedef struct {
-    u8 count;
-    Element entries[16];
-} ElementList;
-
 extern u8 gOv004_WpaElementStart[];
 extern const u8 gOv004_NoNetworkMac[];
 

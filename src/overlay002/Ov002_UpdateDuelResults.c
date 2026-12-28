@@ -1,3 +1,4 @@
+struct Ov002Banner;
 #include "game/ov002_rewards.h"
 #include "game/ov002_banner.h"
 
@@ -20,7 +21,7 @@ typedef struct {
 } Save;
 extern Save gSave;
 extern u16 gOv002_SpiritLevelExpThresholds[][4];
-extern int gOv002_DuelBanner[];
+extern struct Ov002Banner gOv002_DuelBanner;
 extern int gOv002_DuelScene[];
 extern unsigned int Touch_IsPressed(void);
 extern void PlayerTitle_Unlock(int title);
@@ -30,8 +31,8 @@ extern int Link_GetKind(void);
 struct SoundEntry;
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 extern unsigned short Ov002_GetSpiritCardId(int spiritIndex);
-extern int Ov002_IsDuelBannerActive(int *banner);
-extern void Ov002_StartDuelBannerMode(int *banner, unsigned int mode, int index);
+extern int Ov002_IsDuelBannerActive(struct Ov002Banner *banner);
+extern void Ov002_StartDuelBannerMode(struct Ov002Banner *banner, unsigned int mode, int index);
 extern int Ov002_GetResultAmount(Ov002Rewards *p, int kind);
 extern int Ov002_DrawResultRow(Ov002Rewards *rewards, int row, int line);
 
@@ -68,7 +69,7 @@ void Ov002_UpdateDuelResults(Ov002Rewards *p) {
         if (p->delay != 0) {
             p->delay--;
             busy = 1;
-        } else if (Ov002_IsDuelBannerActive(gOv002_DuelBanner) != 0) {
+        } else if (Ov002_IsDuelBannerActive(&gOv002_DuelBanner) != 0) {
             busy = 1;
         } else if (p->remaining != 0 && p->stage == RESULT_PLAYER_EXP) {
             p->remaining--;
@@ -80,7 +81,7 @@ void Ov002_UpdateDuelResults(Ov002Rewards *p) {
                 (*level)++;
                 *exp = 0;
                 p->levelsGained++;
-                Ov002_StartDuelBannerMode(gOv002_DuelBanner, BANNER_LEVEL_UP, 0);
+                Ov002_StartDuelBannerMode(&gOv002_DuelBanner, BANNER_LEVEL_UP, 0);
             }
             busy = 1;
         } else if (p->remaining != 0 && p->stage == RESULT_SPIRIT_EXP) {
@@ -93,7 +94,7 @@ void Ov002_UpdateDuelResults(Ov002Rewards *p) {
                     spirit->level < 2) {
                 spirit->level++;
                 spiritExp[spiritIndex * 2] = 0;
-                Ov002_StartDuelBannerMode(gOv002_DuelBanner, BANNER_LEVEL_UP, 0);
+                Ov002_StartDuelBannerMode(&gOv002_DuelBanner, BANNER_LEVEL_UP, 0);
                 Card_Give(Ov002_GetSpiritCardId(spiritIndex), 1);
             }
             busy = 1;

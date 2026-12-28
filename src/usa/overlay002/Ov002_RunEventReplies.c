@@ -8,15 +8,15 @@ extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
 extern int Ov002_DecideDuelWinner(void);
 extern void Ov002_SendLinkEvents(int askForReply);
 extern int Ov002_HasEventReply(int player, int applyFilter);
-extern void Ov002_FormatEventReplyPrompt(void *prompt);
+extern void Ov002_FormatEventReplyPrompt(char *prompt);
 extern void Ov002_ActivateSelectedFieldCard(int previous);
 extern void Ov002_ActivateSelectedHandMonster(int previous);
 extern void Ov002_PlaceSelectedSpellOrTrap(int activate, int reply, void *previous);
 extern void Ov002_ChooseAreaAction(int unused, int player, int area);
 extern void Ov002_StartLocalSelection(int kind);
 extern int Ov002_AiChooseEventReply(int player, Ov002Effect *previous);
-extern void Ov002_CopyDialogText(void *destination, unsigned int text);
-extern void Ov002_AppendDialogText(void *destination, unsigned int text);
+extern void Ov002_CopyDialogText(char *destination, unsigned int text);
+extern void Ov002_AppendDialogText(char *destination, unsigned int text);
 
 int Ov002_RunEventReplies(void) {
     char prompt[0x100];

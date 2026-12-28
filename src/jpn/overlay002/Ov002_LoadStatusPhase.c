@@ -1,3 +1,4 @@
+#include "../game/background_load.h"
 #include "game/ov002_status.h"
 #include <nitro/types.h>
 #include <nitro/mi.h>
@@ -11,11 +12,9 @@ enum { TILE_ROW = 128 };            /* bytes of the four tiles that are copied t
 /* One string or number for each phase, used to complete a path. */
 typedef struct { int names[6]; } PhaseNames;
 
-extern int GraphicsLoad_Init(Ov002StatusLoad *load);
-extern int GraphicsLoad_Run(Ov002StatusLoad *load);
 extern void *File_Load(const char *path, int alignment, int group);
 struct GraphicsFile;
-extern void *GraphicsFile_GetSpriteTiles(struct GraphicsFile *file);
+extern char *GraphicsFile_GetSpriteTiles(struct GraphicsFile *file);
 extern void Task_Invoke(void *block);
 extern PhaseNames gOv002_StatusPhaseNames, gOv002_PhaseLabelNames;
 extern int gOv002_DuelInfo[];
@@ -25,7 +24,7 @@ extern s8 gOv002_StatusPhasePathFormat[], gOv002_SmallPhasePathFormat[];
 void Ov002_LoadStatusPhase(Ov002StatusPanel *self, int phase) {
     PhaseNames phaseNames, labelNames;
     s8 path[32];
-    Ov002StatusLoad load;
+    GraphicsLoadRequest load;
     int row, column;
     char *tiles;
 
@@ -45,8 +44,8 @@ void Ov002_LoadStatusPhase(Ov002StatusPanel *self, int phase) {
             self->turnPlayer == (LOCAL_PLAYER ^ 1));
     load.file = File_Load((char *)path, 4, 0);
     load.flags = (load.flags & ~0xf) | MAIN_SPRITES;
-    load.offset = 0x2e80;
-    load.unk10 = -1;                /* no palette */
+    load.tileOffset = 0x2e80;
+    load.paletteOffset = -1;                /* no palette */
     GraphicsLoad_Run(&load);
     Task_Invoke(load.file);
     OS_SPrintf(path, gOv002_SmallPhasePathFormat, labelNames.names[phase]);

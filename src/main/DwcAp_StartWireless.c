@@ -8,7 +8,6 @@
 
 extern void *DwcAp_GetWorkBlock(int sel);
 extern int  DwcAp_BuildScanList(int a0);
-extern int WCM_StartupAsync(const WcmConfig *config, void (*notify)(void *));
 extern void DwcAp_HandleWcmNotify(void *p);
 extern void DwcAp_RecordError(int a);
 

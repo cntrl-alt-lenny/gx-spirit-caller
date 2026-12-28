@@ -8,7 +8,6 @@
  * SUMMONED_LINK goes on the summoned monster and points back to the card. */
 enum { MATERIAL_ENTRY = 3, FUSION_ENTRY = 0x41, SUMMONED_LINK = 7 };
 
-extern u16 gOv002_ExtraTargets[];               /* the same bytes as FUSION.copies */
 extern int Card_GetAttack(int id);
 extern void Ov002_SelectListCardByOrder(int order);
 extern int Ov002_GetCurrentTurnEffectValue(int player, int slot, int effectId);
@@ -26,7 +25,7 @@ extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect,
         Ov002Effect *unusedContext);
 extern void Ov002_RequestShowOtherDeck(int player);
 extern void Ov002_RequestShowSelection(int player, int effectId, int selection);
-extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
 
 /* Category 0 sends the materials from the Deck and notes them and the Fusion Monster in the card's
@@ -128,7 +127,7 @@ int Ov002_ResolveDelayedFusionFromDeck(Ov002Effect *effect, Ov002Effect *previou
             Ov002_BeginEventGroup();
         case 0x79:
             if (FUSION.index < FUSION.required) {
-                int materialCopy = gOv002_ExtraTargets[NEXT_COPY];
+                int materialCopy = gOv002_ExtraTargets.raw[NEXT_COPY];
                 Ov002_QueueRemoveFromPlayOrSendToGrave(player, materialCopy, 0);
                 Ov002_QueueAddSlotEffect(effect->player, effect->slot, effect->id, MATERIAL_ENTRY,
                         materialCopy);
@@ -187,7 +186,7 @@ int Ov002_ResolveDelayedFusionFromDeck(Ov002Effect *effect, Ov002Effect *previou
             Ov002_QueueCommand((u16)((player ? DUEL_CMD_PLAYER_BIT : 0) | DUEL_CMD_SHOW_FUSION),
                     (u16)FUSION.fusionId, (u16)FUSION.fusionCopy, (u16)FUSION.required);
             SUMMON_SLOT = Ov002_FindFreeMonsterZone(player);
-            func_ov002_0227adb8(player, card, 1, (effect->id << 16) | 1);
+            Ov002_StartSpecialSummonAskPosition(player, card, 1, (effect->id << 16) | 1);
             return 0x7f;
         }
         case 0x7f:

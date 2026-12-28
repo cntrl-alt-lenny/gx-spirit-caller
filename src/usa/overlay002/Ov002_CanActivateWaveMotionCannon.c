@@ -1,3 +1,5 @@
+#include "../game/ov002_effect.h"
+
 /* Ov002_CanActivateWaveMotionCannon: single-bl helper(bit0, fld5) != 0 (interleaved
  * 2-bitfield).
  *
@@ -5,17 +7,8 @@
  *     bl helper(bit0, fld5); cmp #0; movne #1; moveq #0; pop
  */
 
-struct F02206024_F2 {
-    unsigned short bit0 : 1;
-    unsigned short fld5 : 5;
-    unsigned short rest : 10;
-};
-struct F02206024_Self {
-    unsigned short pad0;
-    struct F02206024_F2 f2;
-};
 extern int Ov002_CanSlotGoToGrave(int player, int index);
 
-int Ov002_CanActivateWaveMotionCannon(struct F02206024_Self *self) {
-    return Ov002_CanSlotGoToGrave(self->f2.bit0, self->f2.fld5) != 0;
+int Ov002_CanActivateWaveMotionCannon(Ov002Effect *self) {
+    return Ov002_CanSlotGoToGrave(self->player, self->slot) != 0;
 }

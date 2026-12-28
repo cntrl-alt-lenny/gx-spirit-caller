@@ -6,14 +6,7 @@ typedef struct {
     unsigned char cur;
 } BitReader;
 
-/* One glyph into one tile, at (x, y) from its corner. */
-typedef struct GlyphTile {
-    u8 *dst;
-    u8 *src;
-    int x, y, w, h;
-    int stride, bits, bpp;
-    u32 base;
-} GlyphTile;
+#include "game/tile_surface.h"
 
 extern int NNSi_G2dBitReaderRead(BitReader *s, int n);
 
@@ -40,8 +33,8 @@ void LetterChar(GlyphTile *a) {
 
     left = x >= 0 ? x : 0;
     top = y >= 0 ? y : 0;
-    right = x + a->w >= 8 ? 8 : x + a->w;
-    bottom = y + a->h >= 8 ? 8 : y + a->h;
+    right = x + a->width >= 8 ? 8 : x + a->width;
+    bottom = y + a->height >= 8 ? 8 : y + a->height;
     y = -(y > 0 ? 0 : y);
     x = -(x > 0 ? 0 : x);
     stride = a->stride;
@@ -55,7 +48,7 @@ void LetterChar(GlyphTile *a) {
         u32 *dst = (u32 *)a->dst + top;
         u32 *end = (u32 *)a->dst + bottom;
 
-        base4 = a->base;
+        base4 = a->colorBase;
         for (; dst < end; dst++) {
             BitReader reader;
             u32 word = *dst;
@@ -76,7 +69,7 @@ void LetterChar(GlyphTile *a) {
         u32 *dst = (u32 *)a->dst + top * 2;
         u32 *end = (u32 *)a->dst + bottom * 2;
 
-        base = a->base;
+        base = a->colorBase;
         for (; dst < end; dst += 2) {
             BitReader reader;
             u32 shift;

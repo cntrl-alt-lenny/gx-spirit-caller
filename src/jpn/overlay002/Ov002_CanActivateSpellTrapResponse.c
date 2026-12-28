@@ -6,12 +6,12 @@ extern unsigned int Card_GetIcon(int id);
 extern int Card_IsMonster(int id);
 extern int Card_IsResponseTargetFor12DA(int x);
 extern int IsValue12D3Or147E(int card);
-extern int func_ov002_021b58d0(Ov002Effect *effect);
+extern int Ov002_GetSpellTrapThreatClass(Ov002Effect *effect);
 extern int Ov002_TargetsOneMonsterSlot(Ov002Effect *);
 extern int Ov002_CountFaceUpCardsOf(int player, int id);
 extern int Ov002_CanTribute(int tributingPlayer, int player, int slot);
 extern int Ov002_CountSpellCountersOf(int player);
-extern int Ov002_GetSpellCounterCost(u16 *);
+extern int Ov002_GetSpellCounterCost(Ov002Effect *effect);
 extern int Ov002_HasDiscardCostCards(int player, int count, int excludedCopy, int monstersOnly,
         int spellsOnly);
 extern int Ov002_HasSendableHandCost(int player, int remaining, int excluded, int check, int kind);
@@ -87,7 +87,7 @@ int Ov002_CanActivateSpellTrapResponse(Ov002Effect *effect, Ov002Effect *previou
         if (Ov002_CanActivateWithDiscardCost(effect, previous) == 0) {
             return 0;
         }
-        switch (func_ov002_021b58d0(previous)) {
+        switch (Ov002_GetSpellTrapThreatClass(previous)) {
         case 1:
         case 4:
             return 1;
@@ -117,8 +117,8 @@ int Ov002_CanActivateSpellTrapResponse(Ov002Effect *effect, Ov002Effect *previou
         return 0;
     case CURSE_OF_ROYAL:
         if (Card_IsMonster(previous->id) == 0) {
-            if (func_ov002_021b58d0(previous) != 0) {
-                if (func_ov002_021b58d0(previous) < 4) {
+            if (Ov002_GetSpellTrapThreatClass(previous) != 0) {
+                if (Ov002_GetSpellTrapThreatClass(previous) < 4) {
                     return 1;
                 }
             }
@@ -140,7 +140,7 @@ int Ov002_CanActivateSpellTrapResponse(Ov002Effect *effect, Ov002Effect *previou
         }
         {
             int counters = Ov002_CountSpellCountersOf(effect->player);
-            return counters >= Ov002_GetSpellCounterCost((u16 *)effect);
+            return counters >= Ov002_GetSpellCounterCost(effect);
         }
     case CURSED_SEAL_OF_THE_FORBIDDEN_SPELL:
         if (Card_GetType(previous->id) != CARD_TYPE_SPELL) {

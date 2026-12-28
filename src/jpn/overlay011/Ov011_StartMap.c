@@ -43,7 +43,7 @@ int Ov011_StartMap(void) {
     Ov000_RunWindowFree();
     Ov011_LoadHitMap();
     Text_LoadFonts(0x80);
-    CardData_SetWork(gOv011_MapScene.gameText);
+    CardData_SetWork(&gOv011_MapScene.gameText);
     Ov000_InitScripts();
     GameText_Load(gSave.language);
 

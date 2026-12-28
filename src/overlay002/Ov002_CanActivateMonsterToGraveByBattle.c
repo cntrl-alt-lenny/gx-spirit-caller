@@ -4,7 +4,7 @@
 extern int Card_IsMonster(int id);
 
 int Ov002_CanActivateMonsterToGraveByBattle(Ov002Effect *effect, Ov002Effect *unusedContext) {
-    DestructionEvent *details = (DestructionEvent *)&effect->value;
+    SlotDepartureEvent *details = &effect->departure;
 
     if (effect->event == EVENT_DESTROYED) {
         if (details->destination != GRAVE) {

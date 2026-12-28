@@ -2,8 +2,8 @@
 
 /* Animation 0 is the bar. Rows are 16 pixels high, and at first the whole screen is the area. */
 void Ov010_InitCursor(Cursor *cursor, AnimationBank *animationBank, CellBank *cellBank) {
-    NNS_G2dInitCellAnimation(cursor, NNS_G2dGetAnimSequenceByIdx(animationBank, 0), cellBank);
-    NNS_G2dSetCellAnimationSpeed(cursor, FX(1));
+    NNS_G2dInitCellAnimation(&cursor->animation, NNS_G2dGetAnimSequenceByIdx(animationBank, 0), cellBank);
+    NNS_G2dSetCellAnimationSpeed(&cursor->animation, FX(1));
     cursor->animation.control.active = 1;
     cursor->row = 0;
     cursor->rowHeight = 16;

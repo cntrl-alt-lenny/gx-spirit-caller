@@ -6,10 +6,10 @@
 
 extern void *DwcLogin_GetUserData(void);
 extern int DwcFriends_RequestBuddy(int profileId);
-extern void DWC_LoginIdToUserName(DwcUserData *userData, void *loginId, char *out);
+extern void DWC_LoginIdToUserName(DwcUserData *userData, DwcRecord *loginId, char *out);
 extern int DWC_GetGsProfileId(DwcUserData *userData, DwcRecord *friendRecord);
 extern int Dwc_GetFriendDataType(const void *friendRecord);
-extern int func_020558c4(GpConnection **gp, int profileId); /* drops one request of the profile */
+extern int Gp_DiscardBuddyRequest(GpConnection **gp, int profileId); /* drops one request of the profile */
 extern int Gp_AuthoriseBuddy(GpConnection **gp, int profileId);
 
 /* The record of the loop. The original keeps its offset beside the index. */
@@ -51,6 +51,6 @@ void DwcFriends_HandleRequesterProfile(GpConnection **gp, GpProfileReply *profil
     if (isFound) {
         DwcFriends_RequestBuddy(profile->profileId);
     } else {
-        func_020558c4(gp, profile->profileId);
+        Gp_DiscardBuddyRequest(gp, profile->profileId);
     }
 }

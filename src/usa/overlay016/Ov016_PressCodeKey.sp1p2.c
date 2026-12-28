@@ -82,7 +82,7 @@ int Ov016_PressCodeKey(CodeInput *input, int button) {
             }
         }
         if (index < MAX_FRIENDS) {
-            DWC_CreateFriendKeyToken(friend, code);
+            DWC_CreateFriendKeyToken(&friend->key, code);
             /* Without the masks the function is shorter than the original. */
             Ov016_SplitFriendCode(groups, code & 0xffffffff, (code & 0xffffffff00000000ULL) >> 32);
             friend->nameLanguage = LANGUAGE_ENGLISH;

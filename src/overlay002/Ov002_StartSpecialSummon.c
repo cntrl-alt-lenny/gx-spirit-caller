@@ -3,7 +3,7 @@
 extern int Ov002_FindFreeMonsterZoneUncapped(int arg0);
 extern int Ov002_CountActiveCards(int id);
 extern u32 Ov002_FindCard(u32 copy);
-extern int Ov002_FindInHand(u32 player, u32 copy);
+extern int Ov002_FindInHand(int player, u32 copy);
 extern void Ov002_PayChainEnergyCost(int player);
 extern void Ov002_BeginSummonPlacement(void);
 

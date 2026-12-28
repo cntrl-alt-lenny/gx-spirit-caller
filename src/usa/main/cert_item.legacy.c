@@ -8,7 +8,7 @@
 extern int cert_item_len(u8 **pp);
 extern void make_dn(char *dst, char *src, int n);
 extern int parse_time(u8 *table, int kind);
-extern int func_020aace8(const char *s); /* the length of a string */
+extern int Runtime_GetStringLength(const char *s); /* the length of a string */
 extern void *gCpsCertOids[6];           /* the object identifiers, indexed by CPS_OID_... */
 
 int cert_item(CpsSsl *ssl, u8 **pp, int depth, int index, int mode) {
@@ -82,7 +82,7 @@ int cert_item(CpsSsl *ssl, u8 **pp, int depth, int index, int mode) {
         value = p;
         for (i = 0; i < 6; i++) {
             s = gCpsCertOids[i];
-            if (memcmp(value, s, func_020aace8((char *)s)) == 0) {
+            if (memcmp(value, s, Runtime_GetStringLength((char *)s)) == 0) {
                 switch (i) {
                 case CPS_OID_KEY_1:
                 case CPS_OID_KEY_2:

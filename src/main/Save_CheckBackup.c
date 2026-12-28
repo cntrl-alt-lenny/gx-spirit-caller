@@ -22,14 +22,15 @@ typedef struct { u32 type : 8; u32 size : 24; } Packed;
 
 extern u8 gSaveHeaderMagic[];
 extern int CARD_IsEnabled(void);
-extern void Cartridge_LockBackup(u16 lock_id);
-extern void Cartridge_UnlockBackup(u16 lock_id);
+/* The caller narrows the lock ID to 16 bits before both calls. */
+extern void Cartridge_LockBackup(int lock_id);
+extern void Cartridge_UnlockBackup(int lock_id);
 extern int CARD_IdentifyBackup(int type);
-extern int CARDi_RequestStreamCommand(int src, int dst, int length, int callback, int arg,
-        int async, int type, int retry, int mode);
+extern int CARDi_RequestStreamCommand(unsigned int src, unsigned int dst, unsigned int length,
+    void (*callback)(void *), void *arg, int async, int type, int retry, int mode);
 extern void *Task_PostLocked(int size, int alignment, int group);
 extern void Task_InvokeLocked(void *block);
-extern u32 Save_GetChecksum(void *data, u32 length);
+extern u32 Save_GetChecksum(const void *data, u32 length);
 extern int Save_HasError(void);
 extern void ErrorScreen_HaltOnRead(void);
 
@@ -60,7 +61,7 @@ int Save_CheckBackup(void) {
     if (CARD_IsEnabled() != 0) {
         id = OS_GetLockID();
         if (id != -3) {
-            Cartridge_LockBackup(id);
+            Cartridge_LockBackup((u16)id);
             CARD_IdentifyBackup(0x1202);
             sError |= !ReadBackup(0, &header, sizeof(header));
             if (sError == 0) {
@@ -115,7 +116,7 @@ int Save_CheckBackup(void) {
                     }
                 }
             }
-            Cartridge_UnlockBackup(id);
+            Cartridge_UnlockBackup(id & 0xffff);
             OS_ReleaseLockID(id);
         }
     }

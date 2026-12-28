@@ -10,7 +10,7 @@ extern void Ov002_AddToDuelRecord(int id, int amount);
 extern void Ov002_AppendSlotEffect(int player, int slot, int kindAndParameter, int pair, int value);
 extern void Ov002_CopyCardWord(Ov002CardWord *dst, const Ov002CardWord *src);
 extern void Ov002_InitSpellOrTrapSlot(int player, int slot, const Ov002CardWord *card, int faceUp);
-extern int Ov002_FindInHand(u32 player, u32 copy);
+extern int Ov002_FindInHand(int player, u32 copy);
 extern void Ov002_RemoveCardAt(int player, int kind, int extra);
 extern int Ov002_IsCardActiveAt(int player, int slot, int cardId);
 extern void Ov002_WriteSlotFlag(int player, int slot, int bit, int enabled);

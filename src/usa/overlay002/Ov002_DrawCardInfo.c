@@ -10,7 +10,7 @@ enum { DIGIT_ZERO = 0x91, UNKNOWN_STAT = 0x9e, MAX_SHOWN_STAT = 99999 };
 
 extern struct { int f0; unsigned int :3; unsigned int mode:2; unsigned int :27; } gSave;
 extern struct { char pad[0x90]; Ov002BoardLocation input; } data_ov002_022d1830;
-extern Ov002BoardEntries gOv002_BoardView;
+extern Ov002BoardView gOv002_BoardView;
 extern Ov002Dialog gOv002_Dialog;
 extern struct { char pad[0x38]; unsigned int f; } gSharedState;
 extern unsigned int Card_GetType(int id);
@@ -22,8 +22,8 @@ extern int Card_GetDefenceOrUnknown(int id);
 extern int Card_IsMonster(int id);
 extern int Ov002_GetSlotCounterBelowLimit(int player, int slot);
 extern int Ov002_GetLowestSteelScorpionValue(int player, int slot);
-extern int func_ov002_021b9d20(int arg0, int arg1);
-extern int func_ov002_021b9d68(int player, int slot);
+extern int Ov002_GetSlotSpellCounterCount(int arg0, int arg1);
+extern int Ov002_GetUncappedSlotCounterCount(int player, int slot);
 extern int Ov002_CountMagicReflectorCounters(int a, int b);
 extern int Ov002_GetHandCardLevel(int side, int copy);
 extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *ctx);
@@ -49,7 +49,7 @@ void Ov002_DrawCardInfo(Ov002CardInfo *info) {
     row = (int)gSave.mode / 2 ? 22 : 0;
     input = data_ov002_022d1830.input;
     id = 0;
-    entry = Ov002_FetchBoardCardEntry(&gOv002_BoardView, input.player, input.area, input.index);
+    entry = Ov002_FetchBoardCardEntry(&gOv002_BoardView.entries, input.player, input.area, input.index);
     if (entry && entry->active) {
         Ov002BoardLocation flags, other;
         flags = entry->location;
@@ -269,7 +269,7 @@ void Ov002_DrawCardInfo(Ov002CardInfo *info) {
                     value /= 10;
                 }
             }
-            value = func_ov002_021b9d20(input.player, input.area);
+            value = Ov002_GetSlotSpellCounterCount(input.player, input.area);
             if (value != 0) {
                 *top--= 0x408d;
                 *bottom--= (unsigned short)(value % 10 + DIGIT_ZERO) | 0x1000;
@@ -282,7 +282,7 @@ void Ov002_DrawCardInfo(Ov002CardInfo *info) {
                     value /= 10;
                 }
             }
-            value = func_ov002_021b9d68(input.player, input.area);
+            value = Ov002_GetUncappedSlotCounterCount(input.player, input.area);
             if (value != 0) {
                 *top--= 0x408e;
                 *bottom--= (unsigned short)(value % 10 + DIGIT_ZERO) | 0x1000;

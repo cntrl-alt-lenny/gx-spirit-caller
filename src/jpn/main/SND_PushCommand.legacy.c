@@ -1,13 +1,11 @@
 #include <nitro/os_irq.h>
 
-typedef struct list_node_3 {
-    struct list_node_3 *next;
-} list_node_3_t;
+#include <nitro/snd.h>
 
-extern list_node_3_t *gSndPendingCommandHead;  /* head */
-extern list_node_3_t *gSndCommandListTail;  /* tail */
+extern SndCommand *gSndPendingCommandHead;  /* head */
+extern SndCommand *gSndCommandListTail;  /* tail */
 
-void SND_PushCommand(list_node_3_t *command) {
+void SND_PushCommand(SndCommand *command) {
     int saved = OS_DisableIrq();
     if (gSndCommandListTail == 0) {
         gSndCommandListTail = command;

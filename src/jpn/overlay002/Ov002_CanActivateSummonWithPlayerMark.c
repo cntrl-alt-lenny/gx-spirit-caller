@@ -1,14 +1,11 @@
+#include "../game/ov002_effect.h"
 #include "game/ov002_areas.h"
 
 
-struct F02206954_F2 { unsigned short bit0 : 1; unsigned short rest : 15; };
-struct F02206954_Self { unsigned short f0; struct F02206954_F2 f2; };
-
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-struct Ov002Effect;
-extern int Ov002_CanActivateSpecialSummonWithFreeZone(struct Ov002Effect *effect, struct Ov002Effect *unusedContext);
+extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
 
-int Ov002_CanActivateSummonWithPlayerMark(struct F02206954_Self *self, struct Ov002Effect *arg1) {
-    if (Ov002_SlotHasEffect(self->f2.bit0, PLAYER_EFFECTS, self->f0) == 0) return 0;
-    return Ov002_CanActivateSpecialSummonWithFreeZone((struct Ov002Effect *)self, arg1);
+int Ov002_CanActivateSummonWithPlayerMark(Ov002Effect *self, Ov002Effect *arg1) {
+    if (Ov002_SlotHasEffect(self->player, PLAYER_EFFECTS, self->id) == 0) return 0;
+    return Ov002_CanActivateSpecialSummonWithFreeZone(self, arg1);
 }

@@ -1,6 +1,8 @@
-extern int PM_SendUtilityCommandAsync(unsigned int cmd, int callback, int arg);
+#include "../game/power.h"
 
-int PMi_SetLEDAsync(int mode, int callback, int arg) {
+extern int PM_SendUtilityCommandAsync(unsigned int code, PowerCallback callback, int *out);
+
+int PMi_SetLEDAsync(int mode, PowerCallback callback, int *arg) {
     int val;
 
     switch (mode) {

@@ -12,23 +12,10 @@
 #include "game/types.h"
 #include "game/ov002_ai_filter.h"
 
-/* A card and the copy of it that is in play: `index * 2 + player` numbers the copy. */
-typedef struct Ov002CardWord {
-    u32 id : 13;
-    u32 player : 1;
-    u32 marked : 1;
-    u32 unk15 : 2;
-    u32 battleDestructionMark : 1;
-    u32 opposingEffect : 1;
-    u32 destroyed : 1;
-    u32 fromEarlierTurn : 1;
-    u32 used : 1;
-    u32 index : 8;
-    u32 unk30 : 2;
-} Ov002CardWord;
+#include "game/ov002_card_word.h"
 
 /* The older field names remain aliases for files that still use them. */
-typedef struct {
+typedef struct Ov002Slot {
     Ov002CardWord card;
     u16 serial;                     /* 0x04: counts up with every card placed */
     union { u16 battlePosition; u16 value; }; /* 0x06 */

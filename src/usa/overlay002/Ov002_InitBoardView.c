@@ -15,7 +15,7 @@ extern char data_ov002_022cc124[], data_ov002_022cc13c[], data_ov002_022cc154[],
         gOv002_TimeNumber1Path[];
 
 static inline void loadSprites(char *path, int paletteKind, int tileOffset, int paletteOffset) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     void *file = File_Load(path, 4, 0);
 
     GraphicsLoad_Init(&load);

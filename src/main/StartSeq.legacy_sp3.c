@@ -2,10 +2,10 @@
 
 extern SndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(SndHandle *a, int idx, int id);
 extern SndHeap *NNSi_SndPlayerAllocHeap(int idx, SndSeqPlayer *o);
-extern int NNSi_SndArcLoadBank(int id, unsigned int flags, SndHeap *a2, int a3, int *out);
+extern int NNSi_SndArcLoadBank(int id, unsigned int flags, SndHeap *a2, int a3, void **out);
 extern int NNSi_SndArcLoadSeq(int sequence, int flags, SndHeap *a2, int a3, SndSeqFile **out);
 extern void NNSi_SndPlayerFreeSeqPlayer(void *p);
-extern void NNSi_SndPlayerStartSeq(SndSeqPlayer *o, int arg1, int arg2, int arg3);
+extern void NNSi_SndPlayerStartSeq(SndSeqPlayer *o, const unsigned char *data, int offset, void *bank);
 extern void NNS_SndPlayerSetInitialVolume(SndHandle *pp, unsigned char b);
 extern void Snd_SetChannelPriority(SndHandle *pp, int arg1);
 extern void NNS_SndPlayerSetSeqNo(SndHandle *handle, int seqNo);
@@ -15,7 +15,7 @@ extern void NNS_SndPlayerSetSeqNo(SndHandle *handle, int seqNo);
 int StartSeq(SndHandle *handle, int playerGroup, int bankNo, int priority, SndSeqInfo *info,
     int seqNo) {
     SndSeqFile *seqFile;
-    int bank; /* the address of the bank */
+    void *bank; /* the address of the bank */
     SndSeqPlayer *player = NNSi_SndPlayerAllocSeqPlayer(handle, playerGroup, priority);
     SndHeap *heap;
 
@@ -31,7 +31,7 @@ int StartSeq(SndHandle *handle, int playerGroup, int bankNo, int priority, SndSe
         NNSi_SndPlayerFreeSeqPlayer(player);
         return 0;
     }
-    NNSi_SndPlayerStartSeq(player, (int)seqFile + seqFile->dataOffset, 0, bank);
+    NNSi_SndPlayerStartSeq(player, (const unsigned char *)seqFile + seqFile->dataOffset, 0, bank);
     NNS_SndPlayerSetInitialVolume(handle, info->volume);
     Snd_SetChannelPriority(handle, info->channelPriority);
     NNS_SndPlayerSetSeqNo(handle, seqNo);

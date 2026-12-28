@@ -1,5 +1,5 @@
 #include <nitro/os_cache.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 extern int SND_GetWaveDataAddress(SndWaveArc *waveArc, int index);
 extern int SND_GetWaveDataCount(SndWaveArc *waveArc);

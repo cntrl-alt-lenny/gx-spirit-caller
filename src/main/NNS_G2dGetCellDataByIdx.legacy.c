@@ -1,12 +1,7 @@
-typedef struct {
-    unsigned short count, flags;
-    char *cells;
-} CellTable;
+#include "game/library_objects.h"
 
-void *NNS_G2dGetCellDataByIdx(void *bank, unsigned index) {
-    CellTable *table = bank;
-
-    if (index >= table->count) {
+void *NNS_G2dGetCellDataByIdx(G2dCellBank *table, unsigned index) {
+    if (index >= table->cellCount) {
         return 0;
     }
     if (table->flags & 1) {

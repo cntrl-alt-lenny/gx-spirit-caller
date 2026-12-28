@@ -5,7 +5,7 @@
 
 extern char gDwcHttpHeaderLineFormat[];             /* "%s: %s\r\n" */
 extern char gHttpHeaderEnd[];             /* "\r\n\r\n" */
-extern int func_020aace8(const char *s); /* the length of a text */
+extern int Runtime_GetStringLength(const char *s); /* the length of a text */
 
 /* Puts the line "name: value" before the empty line that ends the request's headers.
  * Returns 0, or 1 on failure. */
@@ -19,9 +19,9 @@ int DwcHttp_InsertHeader(DwcHttp *http, const char *name, const char *value) {
     int n;
 
     buf = &http->request;
-    len = func_020aace8(value);
-    formatLen = func_020aace8(gDwcHttpHeaderLineFormat);
-    len += formatLen - 4 + func_020aace8(name);
+    len = Runtime_GetStringLength(value);
+    formatLen = Runtime_GetStringLength(gDwcHttpHeaderLineFormat);
+    len += formatLen - 4 + Runtime_GetStringLength(name);
     room = buf->end - buf->cur;
     if (len + 1 > room) {
         if (DwcHttp_GrowBuffer(http, buf, len - room + 1) == 0) {
@@ -31,7 +31,7 @@ int DwcHttp_InsertHeader(DwcHttp *http, const char *name, const char *value) {
     p = (char *)strstr((u8 *)buf->buffer, (const u8 *)gHttpHeaderEnd) + 2;
     /* The new line's terminator overwrites the first byte moved up, so that byte is put back. */
     saved = *p;
-    memmove(p + len, p, func_020aace8(p) + 1);
+    memmove(p + len, p, Runtime_GetStringLength(p) + 1);
     n = OS_SNPrintf(p, len + 1, gDwcHttpHeaderLineFormat, name, value);
     p[n] = saved;
     buf->cur += len;

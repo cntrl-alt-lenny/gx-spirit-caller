@@ -1,51 +1,32 @@
 #include <runtime/string_compare.h>
 
-typedef struct {
-    char _0[0xa];
-    unsigned short len;
-    unsigned char name[0x20];
-    unsigned short flags;
-} entry_0203d2e8_t;
-typedef struct {
-    char _0[0xa];
-    unsigned short len;
-    unsigned char name[0xb4];
-} entry_t;
-typedef struct {
-    unsigned char f0, kind, level, flags;
-} player_t;
-typedef struct {
-    char _0[0x444];
-    player_t players[11];
-    entry_t entries[11];
-    char _cb0[0x62];
-    unsigned char count;
-} game_t;
-extern int DwcAp_GetUsbOrShapKind(entry_0203d2e8_t *rec);
-int DwcAp_FindApType(entry_0203d2e8_t *rec, game_t *g) {
+#include "../game/dwc_session.h"
+
+extern int DwcAp_GetUsbOrShapKind(DwcApFound *rec);
+int DwcAp_FindApType(DwcApFound *rec, DwcApWork *g) {
     int r;
     int i;
-    game_t *cursor;
+    DwcApWork *cursor;
     unsigned char *name;
     unsigned int len;
     int count;
     unsigned char *key;
-    if (rec->len == 0x20) {
+    if (rec->ssidLength == 0x20) {
         r = DwcAp_GetUsbOrShapKind(rec);
         if (r > 0) return r;
     }
-    count = g->count;
+    count = g->foundCount;
     i = 0;
     if (i < count) {
-        len = rec->len;
+        len = rec->ssidLength;
         cursor = g;
-        name = g->entries[0].name;
-        key = rec->name;
+        name = g->found[0].ssid;
+        key = rec->ssid;
         do {
-            if (len == cursor->entries[0].len && strncmp(key, name, len) == 0)
-                return g->players[i].kind;
+            if (len == cursor->found[0].ssidLength && strncmp(key, name, len) == 0)
+                return g->foundState[i].kind;
             i++;
-            cursor = (game_t *)((unsigned char *)cursor + 0xc0);
+            cursor = (DwcApWork *)((unsigned char *)cursor + 0xc0);
             name += 0xc0;
         } while (i < count);
     }

@@ -1,6 +1,6 @@
-extern void *gGsServer_StringTable;
-extern int GsHash_CountItems(void *p);
 struct HashTable;
+extern struct HashTable *gGsServer_StringTable;
+extern int GsHash_CountItems(struct HashTable *p);
 extern void GsHash_FreeTable(struct HashTable *table);
 
 void GsServer_FreeUnusedStringTable(int unused0) {

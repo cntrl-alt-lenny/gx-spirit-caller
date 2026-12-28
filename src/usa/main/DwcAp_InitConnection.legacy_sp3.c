@@ -3,7 +3,7 @@
  * starts the wireless manager. Returns 1, or 0 when that did not start. */
 #include <nitro/mi.h>
 #include "../game/dwc_session.h"
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 /* Block 8: DwcNetCheckConfig of game/dwc_http.h, what DwcNetCheck_StartCheck is given. That header
  * cannot be included beside game/dwc_session.h: both define DwcAuthConfig. The check gives the

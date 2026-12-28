@@ -4,7 +4,7 @@
 struct GsServer;
 extern void GsServer_SetStringField(struct GsServer *server, char *name, char *value);
 extern int GsServerList_CStringSize(signed char *s, int n);
-extern int func_020aaddc(const char *s);
+extern int Runtime_GetStringLength(const char *s);
 extern const char gGsServerRowKeyFormat[];
 typedef struct { unsigned char a, b; } BytePair;
 
@@ -59,7 +59,7 @@ void GsServer_ParseGroupedFields(struct GsServer *rec, signed char *p, int n) {
                 GsServer_SetStringField(rec,buf,(char *)p);
                 p+=len;
                 n-=len;
-                key+=func_020aaddc((const char *)key)+1;
+                key+=Runtime_GetStringLength((const char *)key)+1;
             }
         }
     }

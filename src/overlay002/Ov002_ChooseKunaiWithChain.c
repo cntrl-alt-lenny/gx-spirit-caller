@@ -9,7 +9,7 @@ extern struct State gOv002_Chain;
 extern struct Context gOv002_Battle;
 extern int gOv002_PlayerTypes[];
 
-extern int Ov002_CountFittingSlots(void *effect);
+extern int Ov002_CountFittingSlots(Ov002Effect *effect);
 extern int Ov002_CanTargetSlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_AskFromFourOptions(int text, int first, int second, int third, int fourth,
         u32 flags);

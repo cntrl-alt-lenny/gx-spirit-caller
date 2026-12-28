@@ -1,4 +1,4 @@
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 /* Sets the cull mode (bits 6-7 of the polygon attributes) of one material of a model. */
 void NNS_G3dMdlSetMdlCullMode(G3dModel *model, int material, int cull) {

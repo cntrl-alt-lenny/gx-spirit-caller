@@ -1,3 +1,5 @@
+#include "game/ov002_effect.h"
+
 /* Ov002_ResolveGreed: helper1(self); helper2(bit0, fld5, f0, 1); return 0.
  *
  *   push {r4, lr}; mov r4, r0
@@ -8,22 +10,11 @@
  *   mov r0, #0; pop
  */
 
-struct F0222f648_F2 {
-    unsigned short bit0 : 1;
-    unsigned short fld5 : 5;
-    unsigned short rest : 10;
-};
-struct F0222f648_Self {
-    unsigned short f0;
-    struct F0222f648_F2 f2;
-};
-
-struct Ov002Effect;
-extern int Ov002_ResolveLifePointChanges(struct F0222f648_Self *effect, struct Ov002Effect *previous);
+extern int Ov002_ResolveLifePointChanges(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int all);
 
-int Ov002_ResolveGreed(struct F0222f648_Self *self, struct Ov002Effect *arg1) {
+int Ov002_ResolveGreed(Ov002Effect *self, Ov002Effect *arg1) {
     Ov002_ResolveLifePointChanges(self, arg1);
-    Ov002_QueueRemoveSlotEffect(self->f2.bit0, self->f2.fld5, self->f0, 1);
+    Ov002_QueueRemoveSlotEffect(self->player, self->slot, self->id, 1);
     return 0;
 }

@@ -1,3 +1,5 @@
+#include "../game/wifi_session.h"
+
 /* Wifi_GetDuplicateFriendMap: null-guarded pointer offset. Returns
  * Wifi_GetLinkTask()'s result + 0x448, or 0 if null. The +0x448
  * is split into +0x48 + +0x400 because 0x448 doesn't fit in an
@@ -12,10 +14,10 @@
  *     ldmia sp!, {r3, pc}
  */
 
-extern char *Wifi_GetLinkTask(void);
+extern LinkTask *Wifi_GetLinkTask(void);
 
-void *Wifi_GetDuplicateFriendMap(void) {
-    char *r = Wifi_GetLinkTask();
+unsigned char *Wifi_GetDuplicateFriendMap(void) {
+    LinkTask *r = Wifi_GetLinkTask();
     if (r == 0) return 0;
-    return r + 0x448;
+    return r->sameFriend;
 }

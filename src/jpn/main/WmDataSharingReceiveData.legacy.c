@@ -2,52 +2,37 @@
 #include <nitro/os_irq.h>
 
 typedef unsigned short u16;
-typedef struct {
-    u16 pending;
-    u16 received;
-    char data[0x1fc];
-} Block;
+#include "game/wm_sharing.h"
 
-typedef struct Grid {
-    Block blocks[4];
-    u16 values[4];
-    u16 index;
-    u16 next;
-    u16 field80c;
-    u16 mask;
-    u16 stride;
-    char pad812[6];
-    u16 mode;
-} Grid;
-extern void *WmGetSharedDataAddress(Grid *grid, int mask, char *data, int bits);
+extern void *WmGetSharedDataAddress(WmDataSharing *grid, int mask, unsigned char *data, int bits);
 
-void WmDataSharingReceiveData(Grid *g, int bit, void *src) {
+void WmDataSharingReceiveData(WmDataSharing *g, int bit, void *src) {
     u16 mask = 1 << bit;
     u16 index;
     void *dst;
     int irq;
 
-    if (!(g->mask & mask)) {
+    if (!(g->aids & mask)) {
         return;
     }
-    index = g->index;
-    if (!(mask & g->blocks[index].pending)) {
-        if (g->mode != 1) {
+    index = g->fillIndex;
+    if (!(mask & g->sets[index].aids)) {
+        if (g->isDouble != 1) {
             return;
         }
         index = (index + 1) & 3;
-        if (!(mask & g->blocks[index].pending)) {
+        if (!(mask & g->sets[index].aids)) {
             return;
         }
     }
-    dst = WmGetSharedDataAddress(g, g->mask, g->blocks[index].data, bit);
+    dst = WmGetSharedDataAddress(g, g->aids, g->sets[index].data, bit);
     if (src) {
         MIi_CpuCopy16(src, dst, g->stride);
     } else {
         MIi_CpuClear16(0, dst, g->stride);
     }
     irq = OS_DisableIrq();
-    g->blocks[index].pending &= ~mask;
-    g->blocks[index].received |= mask;
+    g->sets[index].aids &= ~mask;
+    g->sets[index].receivedAids |= mask;
     OS_RestoreIrq(irq);
 }

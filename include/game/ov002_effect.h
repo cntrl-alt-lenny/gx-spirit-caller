@@ -5,6 +5,34 @@
 
 #include "types.h"
 
+typedef union {
+    struct {
+        u32 copy : 9;
+        u32 controller : 1;
+        u32 slot : 4;
+        u32 battlePosition : 1;
+        u32 countsAsDestroyed : 1;     /* destroyed, or a tribute queued in battle */
+        u32 unk16 : 1;
+        u32 faceUp : 1;                /* The slot active bit. */
+        u32 sourcePlayer : 1;           /* whose card or effect did it; can be the controller too */
+        u32 destination : 4;
+        u32 skipCheck : 1;
+        u32 pad24 : 8;
+    };
+    u32 raw;
+} SlotDepartureEvent;
+
+typedef struct {
+    u16 player : 1, slot : 4, copy : 9, state : 2;
+} Ov002PackedTarget;
+
+typedef union {
+    u16 raw[128];
+    Ov002PackedTarget packed[128];
+} Ov002TargetRing;
+
+extern Ov002TargetRing gOv002_ExtraTargets;
+
 typedef struct Ov002Effect {
     u16 id;
     union {
@@ -33,9 +61,39 @@ typedef struct Ov002Effect {
     };
     u16 targetCount : 8;
     u16 unk7 : 8;
-    u16 targets[5];                 /* further targets use the shared ring at 022ce720 */
+    union {
+        Ov002PackedTarget packedTargets[5];
+        u16 targets[5];             /* Further targets use the shared ring at 022ce720. */
+        struct { u16 index, tributeCount, ownerMask; } ritual;
+        struct { u16 slotMasks[2], removedCount; } removal;
+        u16 discardChoice;
+    };
     u16 targetBase;
-    u32 value;                      /* 0x14: event details or effect-specific data */
+    union {                         /* 0x14: event details or effect-specific data */
+        u32 value;
+        SlotDepartureEvent departure;
+        struct {
+            u32 eventCopy : 9;
+            u32 eventPlayer : 1;
+            u32 eventSlot : 4;
+            u32 valueBit14 : 1;
+            u32 valueBit15 : 1;
+            u32 : 1;
+            u32 valueBit17 : 1;
+            u32 valueBit18 : 1;
+            u32 valueBits19_22 : 4;
+            u32 : 9;
+        };
+        struct {
+            u32 : 11;
+            u32 valueBit11 : 1;
+            u32 : 6;
+            u32 valueBits18_19 : 2;
+            u32 : 1;
+            u32 valueBit21 : 1;
+            u32 : 10;
+        };
+    };
 } Ov002Effect;                      /* 0x18 bytes, also sent over the link */
 
 /* Both write into the effect's targets: a chosen field slot, or a plain value. */

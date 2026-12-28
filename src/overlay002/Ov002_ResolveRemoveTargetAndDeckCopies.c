@@ -27,7 +27,7 @@ int Ov002_ResolveRemoveTargetAndDeckCopies(Ov002Effect *effect) {
         if (Ov002_EffectStillFitsSlot(effect, side, slot) == 0) {
             return 0;
         }
-        if (func_ov002_021c2084(effect, side, slot, 1) == 0) {
+        if (Ov002_CanEffectDestroySlot(effect, side, slot, 1) == 0) {
             return 0;
         }
         effect->targets[1] = Ov002_GetSlotCardId(side, slot);

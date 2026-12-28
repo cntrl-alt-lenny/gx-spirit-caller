@@ -1,12 +1,7 @@
-typedef struct {
-    char _pad0[2];
-    unsigned short low6 : 6;
-    unsigned short mid6 : 6;
-    unsigned short hi4 : 4;
-} T_ov002_02202b2c;
+#include "game/ov002_effect.h"
 
-int Ov002_CanActivateTorrentialTribute(T_ov002_02202b2c *p) {
-    switch (p->mid6) {
+int Ov002_CanActivateTorrentialTribute(Ov002Effect *p) {
+    switch (p->event) {
     case 6:
     case 7:
     case 8:

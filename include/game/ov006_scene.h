@@ -3,6 +3,7 @@
 #ifndef GAME_OV006_SCENE_H_
 #define GAME_OV006_SCENE_H_
 
+#include "game/card_files.h"
 #include "ov006_core.h"
 
 /* The state of a scene starts like this; some have more. */
@@ -21,10 +22,10 @@ extern int Ov004_RunWirelessScene(void);           /* the scene of the wireless 
 
 /* The texts of the game, which each scene loads for itself (CardData_SetWork). */
 #define TEXTS_WORDS 15
-extern int gOv006_DeckEditTexts[TEXTS_WORDS], gOv006_SideExchangeTexts[TEXTS_WORDS];
-extern int gOv006_TradeListTexts[TEXTS_WORDS], gOv006_DeckTuneTexts[TEXTS_WORDS];
-extern int gOv006_RecipeViewTexts[TEXTS_WORDS], gOv006_LimitListTexts[TEXTS_WORDS];
-extern int gOv006_CardListTexts[TEXTS_WORDS], gOv006_ClearSaveTexts[TEXTS_WORDS];
+extern CardFiles gOv006_DeckEditTexts, gOv006_SideExchangeTexts;
+extern CardFiles gOv006_TradeListTexts, gOv006_DeckTuneTexts;
+extern CardFiles gOv006_RecipeViewTexts, gOv006_LimitListTexts;
+extern CardFiles gOv006_CardListTexts, gOv006_ClearSaveTexts;
 
 /* Clears the video memory and sets both screens up. */
 static inline void InitScreens(int use3d) {

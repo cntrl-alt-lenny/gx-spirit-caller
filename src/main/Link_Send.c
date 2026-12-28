@@ -1,7 +1,7 @@
 struct LinkSendList;                /* game/wifi_session.h */
 
 extern int Link_ReadKind(void);
-extern int Wireless_Send(int channel, void *data, int size);
+extern int Wireless_Send(int channel, void *buffer, int size);
 extern struct LinkSendList *SendQueue_GetCurrent(void);
 extern void *SendQueue_AllocCleared(struct LinkSendList *list, int size);
 extern void func_02094688(const void *src, void *dst, unsigned int size);

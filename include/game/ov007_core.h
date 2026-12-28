@@ -8,6 +8,7 @@
 #ifndef GAME_OV007_CORE_H_
 #define GAME_OV007_CORE_H_
 
+#include "game/card_files.h"
 #include "card_monster.h"
 #include "scene2d.h"
 #include "script_player.h"
@@ -65,7 +66,7 @@ enum {
 
 extern SceneState gOv007_SceneState;
 extern SceneStep gOv007_EffectViewerSteps[];
-extern int gOv007_GameText[15];
+extern CardFiles gOv007_GameText;
 extern char gOv007_FontBuffer[];    /* 0x80000 bytes */
 
 /* Texts of the menu, in Japanese. */
@@ -124,6 +125,6 @@ extern void Object3d_Update(void);                /* the animations of the model
 extern void Object3d_Draw(void);                /* draws the models */
 extern int TextureVram_Init(u16 textureBanks, u16 paletteBanks, u32 size, u32 source, u32 arg);
 extern int gManualSort, gDepthBufferW;        /* the two bits for the end of a 3D frame */
-extern void Text_LoadFontsTo(int mask, void *dst, int size);   /* a font for that memory */
+extern void Text_LoadFontsTo(int mask, char *dst, int unused);   /* a font for that memory */
 
 #endif /* GAME_OV007_CORE_H_ */

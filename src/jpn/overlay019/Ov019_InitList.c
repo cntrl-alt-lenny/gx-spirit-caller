@@ -2,7 +2,7 @@
 
 /* Collects the duelists and builds the screens: backgrounds, sprites and the first rows. */
 int Ov019_InitList(DuelistList *list) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     SpriteFiles files;
     u16 colours[16];
     int i, y;

@@ -1,6 +1,6 @@
 #include "game/ov002_view.h"
 
-extern int Ov002_AreBoardCardsMoving(Ov002BoardEntries *field);
+extern int Ov002_AreBoardCardsMoving(Ov002BoardEntries *board);
 
 int Ov002_IsBoardBusy(Ov002BoardView *board) {
     if (board->previewTicks != 0) {

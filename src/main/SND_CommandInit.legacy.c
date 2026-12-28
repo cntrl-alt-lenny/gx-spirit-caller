@@ -1,8 +1,5 @@
 #include <nitro/snd.h>
 
-typedef struct list_node_3 {
-    struct list_node_3 *next;
-} list_node_3_t;
 
 typedef struct {
     short slots[16];
@@ -19,19 +16,13 @@ typedef struct {
     short tail[16];
 } Table;
 
-typedef struct Node {
-    struct Node *next;
-    int type;
-    void *arg;
-    int pad[3];
-} Node;
 
 extern void InitPXI(void);
-extern void SND_PushCommand(list_node_3_t *command);
+extern void SND_PushCommand(SndCommand *command);
 extern int SND_AllocCommand(int a);
 extern void SNDi_InitSharedWork(Table *t);
-extern Node gSndCommandPool[];
-extern Node *gSndFreeCommands;
+extern SndCommand gSndCommandPool[];
+extern SndCommand *gSndFreeCommands;
 extern int gSndFinishedCommandTag, gSndPendingCommandHead, gSndCommandListTail, gSNDi_ReplyReadIndex, gSndSentListWriteIndex, gSndWaitingCommandListCount,
     gSndCurrentCommandTag;
 extern void *gSndFreeCommandTail;
@@ -42,7 +33,7 @@ extern Table *gSndSharedWork;
 
 void SND_CommandInit(void) {
     int i;
-    Node *p;
+    SndCommand *p;
 
     InitPXI();
     gSndFreeCommands = gSndCommandPool;
@@ -62,12 +53,12 @@ void SND_CommandInit(void) {
     gSndFinishedCommandTag = 0;
     gSndSharedWork = &gSndSharedWorkBuffer;
     SNDi_InitSharedWork(&gSndSharedWorkBuffer);
-    p = (Node *)SND_AllocCommand(1);
+    p = (SndCommand *)SND_AllocCommand(1);
     if (p == 0) {
         return;
     }
-    p->type = 0x1d;
-    p->arg = gSndSharedWork;
-    SND_PushCommand((list_node_3_t *)p);
+    p->command = 0x1d;
+    p->sharedWork = gSndSharedWork;
+    SND_PushCommand(p);
     SND_FlushCommand(1);
 }

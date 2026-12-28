@@ -1,8 +1,5 @@
-typedef struct {
-    char _pad[0xd0b];
-    unsigned char field : 2;
-} S_0203d6c4;
+#include "../game/dwc_session.h"
 
-int DwcAp_SelectModeFlags(S_0203d6c4 *p) {
-    return (p->field == 1) ? 0x30000 : 0x20000;
+int DwcAp_SelectModeFlags(DwcApWork *work) {
+    return work->mode == 1 ? 0x30000 : 0x20000;
 }

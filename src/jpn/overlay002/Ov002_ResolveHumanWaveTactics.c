@@ -11,7 +11,7 @@ extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
 extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
 extern void Ov002_RequestShowOtherDeck(int player);
-extern void func_ov002_0227acc8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
 /* Special Summons from the Deck, up to one monster for each player effect with this card's id.
  * targets[0] is the number chosen. A chosen card with no free zone is destroyed. */
@@ -46,7 +46,7 @@ int Ov002_ResolveHumanWaveTactics(Ov002Effect *effect, Ov002Effect *context) {
         if (EFFECTS.targetIndex < effect->targets[0]) {
             if (Ov002_CountFreeMonsterZones(effect->player) != 0) {
                 card = Ov002_GetListCardByOrder(EFFECTS.targetIndex + 1);
-                func_ov002_0227acc8(effect->player, card, 1, effect->id << 16);
+                Ov002_StartSpecialSummonAskPosition(effect->player, card, 1, effect->id << 16);
             } else {
                 card = Ov002_GetListCardByOrder(EFFECTS.targetIndex + 1);
                 int deckIndex = Ov002_FindInDeck(effect->player,

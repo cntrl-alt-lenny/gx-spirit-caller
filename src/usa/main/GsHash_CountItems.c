@@ -8,20 +8,17 @@ extern char gGsHashFileName[];   /* -> r1 */
 extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
 extern int  DArray_GetCount(void *array);
 
-typedef struct {
-    void **items;   /* +0x00 */
-    int    count;   /* +0x04 */
-} List02054614;
+#include "../game/buddy_service.h"
 
-int GsHash_CountItems(List02054614 *p) {
+int GsHash_CountItems(HashTable *p) {
     int total = 0;
     int i;
 
     if (p == 0) Assert_Fail(gGsHashTableAssertText, gGsHashFileName, 0, 0x61);
     if (p == 0) return 0;
 
-    for (i = 0; i < p->count; i++)
-        total += DArray_GetCount(p->items[i]);
+    for (i = 0; i < p->bucketCount; i++)
+        total += DArray_GetCount(p->buckets[i]);
 
     return total;
 }

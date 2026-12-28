@@ -1,25 +1,17 @@
-typedef struct {
-    char _pad0[0x108];
-    int x108;
-    char _pad10c[0xcc];
-    int x1d8;
-} Conn;
-
-extern void Gpi_SetErrorString(void *context, char *message);
-extern int Gpi_RouteBuddyMessage(Conn **pp, int key, int a2, char *text);
+#include "../game/buddy_service.h"
 extern char gGpiDisconnectedError[];
 extern char gGpInvalidMessageError[];
 
-int Gp_SendBuddyMessage(Conn **pp, int a1, char *a2) {
-    Conn *c;
+int Gp_SendBuddyMessage(GpConnection **pp, int a1, char *a2) {
+    GpConnection *c;
 
     if (pp == 0 || (c = *pp) == 0) {
         return 2;
     }
-    if (c->x108 != 0) {
+    if (c->isIdle != 0) {
         return 0;
     }
-    if (c->x1d8 == 4) {
+    if (c->connectState == 4) {
         Gpi_SetErrorString(pp, gGpiDisconnectedError);
         return 2;
     }

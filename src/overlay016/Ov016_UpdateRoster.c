@@ -200,7 +200,7 @@ int Ov016_UpdateRoster(Roster *roster) {
         break;
     case ROSTER_GOING:
         if (roster->timer == 0) {
-            BackgroundLoad load;
+            GraphicsLoadRequest load;
 
             /* The map of the empty lower screen again, in place of the rows. */
             MIi_CpuClearFast(0, G2S_GetBG2ScrPtr(), MAP_SIZE);

@@ -1,36 +1,28 @@
+#include "game/ov002_effect.h"
 #include "ov002_core.h"
 
 extern unsigned int Card_GetType(int id);
 extern unsigned int Card_GetIcon(int id);
-extern int Ov002_CountHandExceptSource(void *self, int b0);
+extern int Ov002_CountHandExceptSource(Ov002Effect *effect, int player);
 
-struct Ov002PackedSelf {
-    unsigned short f0;
-    unsigned short b0 : 1;
-    unsigned short fivebit : 5;
-    unsigned short _pad : 6;
-    unsigned short twobit : 2;
-    unsigned short _pad2 : 2;
-};
-
-int Ov002_CanActivateDarkDeal(struct Ov002PackedSelf *self, struct Ov002PackedSelf *other) {
+int Ov002_CanActivateDarkDeal(Ov002Effect *self, Ov002Effect *other) {
     if (other == 0) {
         return 0;
     }
-    if (other->fivebit > 10) {
+    if (other->slot > 10) {
         return 0;
     }
-    if (other->twobit != 0) {
+    if (other->category != 0) {
         return 0;
     }
-    if (other->b0 == self->b0) {
+    if (other->player == self->player) {
         return 0;
     }
-    if (Card_GetType(other->f0) != 0x16) {
+    if (Card_GetType(other->id) != 0x16) {
         return 0;
     }
-    if (Card_GetIcon(other->f0) != 0) {
+    if (Card_GetIcon(other->id) != 0) {
         return 0;
     }
-    return Ov002_CountHandExceptSource(self, self->b0) != 0;
+    return Ov002_CountHandExceptSource(self, self->player) != 0;
 }

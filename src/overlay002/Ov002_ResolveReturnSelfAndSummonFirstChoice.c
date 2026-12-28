@@ -2,7 +2,7 @@
 
 extern void Ov002_SetChosenListIndex(int index);
 extern int Ov002_ReturnSlotToDeck(Ov002Effect *effect, int player, int slot);
-extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
 int Ov002_ResolveReturnSelfAndSummonFirstChoice(Ov002Effect *effect, Ov002Effect *previous) {
     switch (EFFECTS.resolveResult) {
@@ -22,7 +22,7 @@ int Ov002_ResolveReturnSelfAndSummonFirstChoice(Ov002Effect *effect, Ov002Effect
         Ov002_ListCards(effect->player, effect->id, 0);
         Ov002_SetChosenListIndex(0);
         p = Ov002_GetChosenListCard();
-        func_ov002_0227adb8(effect->player, p, 1, 0);
+        Ov002_StartSpecialSummonAskPosition(effect->player, p, 1, 0);
         return 0;
     }
     }

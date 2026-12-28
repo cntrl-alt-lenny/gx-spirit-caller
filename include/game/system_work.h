@@ -24,18 +24,20 @@ typedef struct StoryRequest {
     int chapterScript;              /* CHAPTER_SCRIPT, 0 for none */
     u32 trigger : 4, : 28;          /* STORY_TRIGGER_ */
     u32 flags;                      /* 0x10: STORY_... */
-    u32 duelist : 8, : 24;
+    u32 duelist : 8, : 6, ownCard : 16, : 2;
     union {
         u32 flags18;
-        struct {
-            u32 card : 16, : 16;    /* the card that the player receives */
-        };
+        struct { u32 card : 16, : 16; };
+        struct { u32 yourCard : 16, yourPack : 8, : 8; };
+        struct { u32 : 16, listNumber : 8, : 8; };
     };
-    u32 : 8;
-    s32 value : 8, kind : 5, : 11;
+    union {
+        struct { u32 place : 8, duelPlace : 8, duelKind : 5, : 11; };
+        struct { u32 : 8; s32 value : 8, kind : 5, : 11; };
+    };
 } StoryRequest;                     /* 0x20 bytes */
 
-typedef struct {
+typedef struct SavedSystem {
     DuelistState people[86];
     StoryRequest event;             /* 0x810 */
     char pad830[0xa0];
@@ -73,7 +75,7 @@ typedef struct {
     char pad8ec[8];
     u32 openPlaces;                 /* 0x8f4: bit zero is map place 1 */
     u32 duelistsPlaced : 8;         /* 0x8f8: how many Area_PlaceDuelists put on the map */
-    u32 unk8f8_8 : 1;               /* set by func_02013a64 */
+    u32 unk8f8_8 : 1;               /* set by Story_SetEarlyLighthouseDuelist4Flag */
     u32 firstShipMailSent : 1, secondShipMailSent : 1;
     u32 secondShipEnabled : 1, northOpen : 1, : 2, gameCleared : 1, : 3;
     u32 backgroundVariant : 3, : 10;
@@ -81,7 +83,7 @@ typedef struct {
     u32 places : 8;                 /* 0x900 */
     u32 unk900_8 : 1;               /* set by a duel against a spirit */
     u32 keepMusic : 2, noFade : 1, noWindow : 1, : 6;
-    u32 unk900_19 : 2, unk900_21 : 1, : 2;      /* cleared by func_0201b7fc */
+    u32 unk900_19 : 2, unk900_21 : 1, : 2;      /* cleared by StoryEvent_ClearNextSceneAndPlace */
     u32 staysUp : 1, : 3;           /* a guess: the story keeps the player up. No sleep, not sent
                                      * home; the pack shop gets new stock when it is sold out */
     u32 unk900_28 : 1, : 3;         /* set by Story_DispatchChapter */
@@ -183,8 +185,8 @@ enum {
 };
 
 extern int MapPlace_GetBit(int place);
-extern char *GetSystemWork(void);
-#define SAVED_SYSTEM() ((SavedSystem *)GetSystemWork())
+extern SavedSystem *GetSystemWork(void);
+#define SAVED_SYSTEM() GetSystemWork()
 #define FIRST_ACADEMY_PLACE 0x75
 
 #endif /* GAME_SYSTEM_WORK_H_ */

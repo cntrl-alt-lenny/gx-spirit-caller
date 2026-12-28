@@ -5,7 +5,8 @@
 #include <nnsys/fnd.h>
 #include "game/library_objects.h"
 
-extern void *FindListContainHeap(void *key);
+struct FndList;
+extern struct FndList *FindListContainHeap(void *key);
 
 extern int gRootHeapListInitialised;
 extern unsigned char gRootHeapList[];

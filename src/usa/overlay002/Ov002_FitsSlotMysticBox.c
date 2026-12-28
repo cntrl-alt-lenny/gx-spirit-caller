@@ -13,7 +13,7 @@ int Ov002_FitsSlotMysticBox(Ov002Effect *effect, int player, int idx) {
     if (player == effect->player) {
         if (Ov002_CanChangeControl(player, idx, effect->id) == 0) return 0;
     } else {
-        if (func_ov002_021c1fa4(effect, player, idx, 1) == 0) return 0;
+        if (Ov002_CanEffectDestroySlot(effect, player, idx, 1) == 0) return 0;
     }
     return 1;
 }

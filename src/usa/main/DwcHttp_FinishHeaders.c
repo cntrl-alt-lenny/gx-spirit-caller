@@ -2,7 +2,7 @@
 #include <runtime/string_compare.h>
 #include "../game/dwc_http.h"
 
-extern int func_020aace8(const char *s); /* the length of a text */
+extern int Runtime_GetStringLength(const char *s); /* the length of a text */
 
 extern char gHttpHeaderEnd[]; /* "\r\n\r\n" */
 extern char gDwcHttpConnectionHeader[]; /* "Connection" */
@@ -23,7 +23,7 @@ int DwcHttp_FinishHeaders(DwcHttp *http) {
 
     request = http->request.buffer;
     found = (char *)strstr((u8 *)request, (u8 *)gHttpHeaderEnd);
-    length = func_020aace8(found + 4);
+    length = Runtime_GetStringLength(found + 4);
     if (length != 0) {
         OS_SNPrintf(text, 7, gDwcHttpContentLengthFormat, length);
 

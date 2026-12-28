@@ -1,4 +1,4 @@
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 /* The signatures of the other resource files; BTX0 is in the header. */
 #define G3D_SIGNATURE_BMD0 0x30444d42 /* models */

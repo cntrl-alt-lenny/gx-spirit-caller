@@ -3,9 +3,9 @@
 
 extern char gDwcHttpFirstFieldFormat[];             /* "%s=" */
 extern char gDwcHttpNextFieldFormat[];             /* "&%s=" */
-extern int func_020aaddc(const char *s); /* the length of a text */
+extern int Runtime_GetStringLength(const char *s); /* the length of a text */
 extern int Dwc_EncodeBase64Variant(const void *src, unsigned int size, char *dst,
-                                   unsigned int capacity);
+        unsigned int capacity);
 
 /* Appends "name=" and src in the variant of Base64 to the request. Returns 0, or 1 on failure. */
 int DwcHttp_AppendFormField(DwcHttp *http, const char *name, const void *src, unsigned int size) {
@@ -20,7 +20,7 @@ int DwcHttp_AppendFormField(DwcHttp *http, const char *name, const void *src, un
     format = http->formFieldCount == 0 ? gDwcHttpFirstFieldFormat : gDwcHttpNextFieldFormat;
     ++http->formFieldCount;
     encodedSize = Dwc_EncodeBase64Variant(src, size, 0, 0);
-    needed = func_020aaddc(format) - 2 + func_020aaddc(name) + encodedSize;
+    needed = Runtime_GetStringLength(format) - 2 + Runtime_GetStringLength(name) + encodedSize;
     room = buf->end - buf->cur;
     if (needed > room) {
         if (DwcHttp_GrowBuffer(http, buf, needed - room + 1) == 0) {

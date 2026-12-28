@@ -3,11 +3,11 @@
 extern int Ov002_CountFreeSpellZones(int player);
 extern int Ov002_StartOptionalActivation(Ov002Effect *effect, Ov002Effect *previous);
 extern int Ov002_CanActivateWithListableCard(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_CanActivateSummonWithSameIdInHand(Ov002Effect *self, Ov002Effect *previous);
-extern int Ov002_CanReviveWaterDragonMaterials(Ov002Effect *self, void *);
+extern int Ov002_CanActivateSummonWithSameIdInHand(Ov002Effect *self, Ov002Effect *arg);
+extern int Ov002_CanReviveWaterDragonMaterials(Ov002Effect *self, Ov002Effect *unused1);
 extern int Ov002_CanSummonSourceFromHand(Ov002Effect *effect, Ov002Effect *context);
 /* This caller forwards its second argument. The callee reads only the first. */
-extern int Ov002_CanTributeAllOrUseCopyEffect(void *self, void *);
+extern int Ov002_CanTributeAllOrUseCopyEffect(Ov002Effect *self, Ov002Effect *unusedPrevious);
 
 int Ov002_StartOptionalAfterCardChecks(Ov002Effect *effect, Ov002Effect *previous) {
     switch (effect->id) {

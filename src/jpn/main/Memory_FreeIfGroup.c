@@ -2,7 +2,7 @@
 
 #include <nnsys/fnd_heap.h>
 
-extern unsigned int Heap_GetBlockGroup(void *block);      /* allocation group */
+extern unsigned int Heap_GetBlockGroup(unsigned short *p);      /* allocation group */
 
 void Memory_FreeIfGroup(void *block, void *heap, int group) {
     if (group != Heap_GetBlockGroup(block)) {

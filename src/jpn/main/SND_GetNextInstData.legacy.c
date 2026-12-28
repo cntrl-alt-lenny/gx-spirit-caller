@@ -1,4 +1,4 @@
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 /* Gives the next entry of a bank's instruments and steps the cursor; 0 at the end. */
 int SND_GetNextInstData(SndBank *bank, SndInstData *inst, SndInstCursor *cursor) {

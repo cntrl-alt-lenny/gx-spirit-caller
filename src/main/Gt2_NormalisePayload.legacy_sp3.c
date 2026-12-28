@@ -1,5 +1,5 @@
 extern char gGt2EmptyString[];
-extern int func_020aaddc(const char *s);
+extern int Runtime_GetStringLength(const char *s);
 
 void Gt2_NormalisePayload(char **str, int *len) {
     if (*str == 0) {
@@ -8,6 +8,6 @@ void Gt2_NormalisePayload(char **str, int *len) {
         return;
     }
     if (*len == -1) {
-        *len = func_020aaddc(*str) + 1;
+        *len = Runtime_GetStringLength(*str) + 1;
     }
 }

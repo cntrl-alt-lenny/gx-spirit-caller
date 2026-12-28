@@ -1,12 +1,6 @@
 #include <nitro/mi.h>
 
-typedef struct {
-    unsigned int h[5];
-    unsigned int count_lo;
-    unsigned int count_hi;
-    int used;
-    unsigned char buf[64];
-} Sha1Ctx;
+#include "game/digest_state.h"
 
 extern void (*gDgtHash2BlockFunc)(Sha1Ctx *, const unsigned char *, unsigned int);
 /* Fill32's assembly consumes value, destination and byte count. */

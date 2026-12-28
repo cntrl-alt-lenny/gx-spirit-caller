@@ -7,7 +7,7 @@ extern void Ov002_QueueDeckShuffle(int player);
 extern void Ov002_RequestShowOtherDeck(int player);
 extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp, int position,
         u32 sourceAndFlags);
-extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
 int Ov002_ResolveSummonDeckChoiceByPosition(Ov002Effect *effect) {
     int player = effect->player ^ effect->swapPlayer;
@@ -53,7 +53,7 @@ int Ov002_ResolveSummonDeckChoiceByPosition(Ov002Effect *effect) {
         int id = effect->id;
         switch (id) {
         case MAGICAL_LABYRINTH:
-            func_ov002_0227adb8(player, Ov002_GetChosenListCard(), 1, (id << 16) | 1);
+            Ov002_StartSpecialSummonAskPosition(player, Ov002_GetChosenListCard(), 1, (id << 16) | 1);
             break;
         case 0x14ba:
         case 0x14dd:
@@ -67,7 +67,7 @@ int Ov002_ResolveSummonDeckChoiceByPosition(Ov002Effect *effect) {
         case HERO_FLASH:
         case BABYCERASAURUS:
         case 0x1b25:
-            func_ov002_0227adb8(player, Ov002_GetChosenListCard(), 1, id << 16);
+            Ov002_StartSpecialSummonAskPosition(player, Ov002_GetChosenListCard(), 1, id << 16);
             break;
         case APPRENTICE_MAGICIAN:
             Ov002_StartSpecialSummon(player, Ov002_GetChosenListCard(), 0, 1, 0);

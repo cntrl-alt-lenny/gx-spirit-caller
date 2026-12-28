@@ -3,7 +3,7 @@
 /* After a request that led to nothing. */
 void Ov004_RestartSearch(void) {
     ConnectScene *scene = &gOv004_Scene;
-    char *map;
+    unsigned short *map;
     int isDialogOpen;
 
     scene->pressed = 0;
@@ -27,7 +27,7 @@ void Ov004_RestartSearch(void) {
         return;
     }
     map = G2S_GetBG2ScrPtr();
-    MIi_CpuClearFast(0, map + REQUEST_MAP, REQUEST_MAP_SIZE);
+    MIi_CpuClearFast(0, map + REQUEST_MAP / sizeof(*map), REQUEST_MAP_SIZE);
     scene->requestFrames = 0;
     scene->isOpponentKnown = 0;
 }

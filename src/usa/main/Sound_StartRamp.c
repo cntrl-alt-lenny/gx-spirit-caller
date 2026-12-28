@@ -4,7 +4,7 @@
  *     mov   r4, r0                  ; cache obj pointer in callee-saved
  *     mov   r3, r1, lsl #0x8        ; target_q24_8 = target << 8
  *     str   r3, [r4, #0x4]          ; obj->target = target_q24_8
- *     strh  r2, [r4, #0xa]          ; obj->frames_left = frames
+ *     strh  r2, [r4, #0xa]          ; obj->frames = frames
  *     cmp   r2, #0x0
  *     ldmeqia sp!, {r4, pc}         ; early return if frames == 0
  *     ldr   r0, [r4, #0x0]          ; r0 = obj->current
@@ -13,7 +13,7 @@
  *     blx   Div                      ; r0 = delta / frames
  *     cmp   r0, #0x0
  *     moveq r0, #0x1                 ; at-least-one step
- *     strh  r0, [r4, #0x8]           ; obj->step_incr = r0
+ *     strh  r0, [r4, #0x8]           ; obj->step = r0
  *     ldmia sp!, {r4, pc}
  *
  * 15 ARM instructions, 0x3c bytes.
@@ -55,23 +55,17 @@
 
 extern int Div(int num, int denom);
 
-typedef struct {
-    int current;                /* +0x0  Q24.8 */
-    int target;                 /* +0x4  Q24.8 */
-    unsigned short step_incr;   /* +0x8  per-frame step */
-    unsigned short frames_left; /* +0xa  count-down */
-    int _reserved;              /* +0xc  pads struct to 0x10 stride */
-} anim_linear_t;
+#include "game/sound_ramp.h"
 
-void Sound_StartRamp(anim_linear_t *obj, int target, unsigned short frames) {
+void Sound_StartRamp(SoundRamp *obj, int target, int frames) {
     int target_q24_8 = target << 8;
     int step;
 
     obj->target = target_q24_8;
-    obj->frames_left = frames;
+    obj->frames = frames;
     if (frames == 0) return;
 
     step = Div(target_q24_8 - obj->current, frames);
     if (step == 0) step = 1;
-    obj->step_incr = step;
+    obj->step = step;
 }

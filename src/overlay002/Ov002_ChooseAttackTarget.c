@@ -31,7 +31,7 @@ extern void Ov002_QueueRemoveSlotEffect(int player, int slot, int effect, int al
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
 extern void Ov002_QueueShowActiveCardEffects(int player, int cardId);
 extern void Ov002_AddPlayerEffect(int player, int effect, int first, int second);
-extern void func_ov002_022592ec(Ov002AiFilter filter);
+extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern void Ov002_StartKind9CardSelection(int filter);
 extern int Ov002_CanFinishAttacking(int player);
 extern int Ov002_CanDeclineAttackReplay(int player, int slot);
@@ -213,7 +213,7 @@ int Ov002_ChooseAttackTarget(int player) {
                 Ov002_GetDirectAttackEffectMode(player, BATTLE.slot, 1) != 1) {
             Ov002_StartKind9CardSelection((int)Ov002_FilterAttackTarget);
         } else {
-            func_ov002_022592ec(Ov002_FilterAttackTarget);
+            Ov002_StartKind7LocalSelection(Ov002_FilterAttackTarget);
         }
         DUEL.battleStepState++;
         return 0;

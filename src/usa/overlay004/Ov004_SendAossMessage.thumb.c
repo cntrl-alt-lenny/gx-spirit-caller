@@ -4,7 +4,7 @@
 /* Sends a message to the access point, or to everybody before the access
  * point's network has been joined. */
 void Ov004_SendAossMessage(void *message, int size, int target, int socket) {
-    AossSockaddr to;
+    SocketAddress to;
 
     Ov004_AossMemset(&to, 0, sizeof(to));
     to.family = 2;

@@ -1,6 +1,6 @@
 #include <runtime/string_size.h>
 
-int STD_CopyLString(char *dst, char *src, int size) {
+int STD_CopyLString(char *dst, const char *src, int size) {
     int i = 0;
 
     for (; i < size - 1; i++, src++) {

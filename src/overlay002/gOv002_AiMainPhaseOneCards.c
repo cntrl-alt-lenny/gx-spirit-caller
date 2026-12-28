@@ -16,7 +16,7 @@ extern CardFunction Ov002_AiWantsOpponentForTribute;
 extern CardFunction Ov002_AiUsesSoulExchange;
 extern CardFunction Ov002_AiUsesShareThePain;
 extern CardFunction Ov002_AiUsesMysticBox;
-extern CardFunction func_ov002_022930ec;
+extern CardFunction Ov002_AiUsesControlEquip;
 extern CardFunction Ov002_AiUsesFallingDown;
 extern CardFunction Ov002_AiUsesMindControl;
 extern CardFunction Ov002_AiUsesMonsterReborn;
@@ -46,7 +46,7 @@ extern CardFunction Ov002_AiUsesBigEvolutionPill;
 extern CardFunction Ov002_AiUsesRiryoku;
 extern CardFunction Ov002_AiShouldReplaceHand;
 extern CardFunction Ov002_AiUsesMagicalMallet;
-extern CardFunction func_ov002_02294938;
+extern CardFunction Ov002_AiUsesMassSummonFromRemoved;
 extern CardFunction Ov002_AiUsesReturnFromTheDifferentDimension;
 extern CardFunction Ov002_AiUsesBigWaveSmallWave;
 extern CardFunction Ov002_AiUsesBeckoningLight;
@@ -80,7 +80,7 @@ const CardFunctionEntry gOv002_AiMainPhaseOneCards[185] = {
     { 0x12c3, Ov002_AiWantsOpponentForTribute },
     { 0x18c6, Ov002_AiWantsOpponentForTribute },
     { 0x13eb, Ov002_AiUsesSoulExchange },
-    { 0x1322, func_ov002_022930ec },
+    { 0x1322, Ov002_AiUsesControlEquip },
     { 0x169a, Ov002_AiUsesFallingDown },
     { 0x12d1, Ov002_AiUsesMindControl },
     { 0x14e0, Ov002_AiAlwaysAcceptCard },
@@ -116,7 +116,7 @@ const CardFunctionEntry gOv002_AiMainPhaseOneCards[185] = {
     { 0x1365, Ov002_AiUsesTheShallowGrave },
     { 0x15ed, Ov002_AiUsesTributeDoll },
     { 0x12de, Ov002_AiUsesDarkMagicCurtain },
-    { 0x1712, func_ov002_02294938 },
+    { 0x1712, Ov002_AiUsesMassSummonFromRemoved },
     { 0x17be, Ov002_AiUsesReturnFromTheDifferentDimension },
     { 0x1944, Ov002_AiChooseListCardAtLeastLevelFive },
     { 0x1446, Ov002_AiChooseListCardAtLeastLevelFive },

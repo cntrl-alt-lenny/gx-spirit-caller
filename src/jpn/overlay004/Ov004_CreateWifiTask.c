@@ -10,9 +10,9 @@ u64 Ov004_CreateWifiTask(void) {
     task = Task_AllocMemory(sizeof(WifiTask), (int)TASK_FLAGS, (int)(TASK_FLAGS >> 32));
     if (task != 0) {
         Task_ClearMemory(task, sizeof(WifiTask));
-        result = Task_ScheduleNode(task, TASK_FLAGS, Ov004_RunWifiTask, Ov004_EndWifiTask);
+        result = Task_ScheduleNode(&task->node, TASK_FLAGS, Ov004_RunWifiTask, Ov004_EndWifiTask);
         if (result == 0 || Ov004_InitWifiTask(task) < 0) {
-            Task_EndNode(task);
+            Task_EndNode(&task->node);
             result = 0;
         }
     } else {

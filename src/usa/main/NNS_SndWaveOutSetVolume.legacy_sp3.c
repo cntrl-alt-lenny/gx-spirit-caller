@@ -1,13 +1,10 @@
-struct Func02087558Self {
-    int f0;
-    int pad4;
-    int f8;
-};
+#include "game/sound_handle.h"
+
 extern void SND_SetChannelVolume(int channels, int volume, int z);
 
-void NNS_SndWaveOutSetVolume(struct Func02087558Self *self, int arg) {
-    if (self->f8 == 0) {
+void NNS_SndWaveOutSetVolume(WaveChannel *self, int arg) {
+    if (self->active == 0) {
         return;
     }
-    SND_SetChannelVolume(1 << self->f0, arg, 0);
+    SND_SetChannelVolume(1 << self->channel, arg, 0);
 }

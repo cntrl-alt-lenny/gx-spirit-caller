@@ -3,7 +3,8 @@
 extern u32 Script_GetFrame(void);
 extern int Script_AllocMotionSlot(int val);
 extern int Script_WriteMotionData(int idx, int *src, int n);
-extern void *Script_GetMotionData(int index, int *id);
+struct ScriptMotionCommand;
+extern struct ScriptMotionCommand **Script_GetMotionData(int index, int *id);
 extern int (*gScriptMotionFunctions[])(int, int, ScriptMotion *, ScriptVec *, ScriptVec *);
 
 enum { MOTION_COMMAND_WORDS = 3 };

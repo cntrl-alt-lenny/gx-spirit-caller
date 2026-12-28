@@ -1,25 +1,19 @@
-typedef struct {
-    int           active;
-    unsigned char state;
-    unsigned char mode;
-    unsigned char data[0x12];
-    unsigned char ctx[0x10];
-} elem_02033d78_t;
+#include "game/search_key.h"
 
-extern int DwcMatch_RegisterIntKey(unsigned int id, unsigned char *name, unsigned char *value);
-extern int DwcMatch_RegisterTextKey(unsigned int id, unsigned char *name, unsigned char *value);
+extern int DwcMatch_RegisterIntKey(unsigned int id, const char *name, const int *value);
+extern int DwcMatch_RegisterTextKey(unsigned int id, const char *name, const char *value);
 
-void Wifi_RegisterSearchKeys(elem_02033d78_t *e, int n) {
+void Wifi_RegisterSearchKeys(SearchKey *e, int n) {
     int i;
 
     for (i = 0; i < n; i++, e++) {
-        if (e->active != 0) {
-            if (e->mode == 0) {
-                e->state = DwcMatch_RegisterIntKey(e->state, e->data, e->ctx);
+        if (e->isUsed != 0) {
+            if (e->isText == 0) {
+                e->id = DwcMatch_RegisterIntKey(e->id, e->name, &e->value);
             } else {
-                e->state = DwcMatch_RegisterTextKey(e->state, e->data, e->ctx);
+                e->id = DwcMatch_RegisterTextKey(e->id, e->name, e->text);
             }
-            if (e->state == 0) {
+            if (e->id == 0) {
                 return;
             }
         }

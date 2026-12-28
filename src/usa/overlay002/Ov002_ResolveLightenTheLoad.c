@@ -2,9 +2,9 @@
 #include "../game/ov002_turn.h"
 
 extern int Ov002_GetOwnListableHandAction(int player, int area, int index);
-extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
+extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
 /* Starts a selection by the local player with this filter. */
-extern void func_ov002_02259204(Ov002AiFilter filter);
+extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern void Ov002_QueueShowHandCard(int player, int copy);
 extern void Ov002_QueueMoveCopyHandToDeck(int player, int index, unsigned int onTop);
 extern void Ov002_QueueDeckShuffle(int player);
@@ -33,7 +33,7 @@ int Ov002_ResolveLightenTheLoad(Ov002Effect *effect) {
             Ov002_AiPickTarget(player, effect->id, Ov002_GetOwnListableHandAction);
         } else {
             Ov002_ShowPrompt(player, 0x1f);
-            func_ov002_02259204(Ov002_GetOwnListableHandAction);
+            Ov002_StartKind7LocalSelection(Ov002_GetOwnListableHandAction);
         }
         return 0x7e;
     case 0x7e:

@@ -3,6 +3,6 @@
 struct Socket;
 extern int SOCL_Listen(struct Socket *socket);
 
-int SOC_ListenOnSocket(void *p) {
-    return SOCL_Listen(p);
+int SOC_ListenOnSocket(int socket) {
+    return SOCL_Listen((struct Socket *)socket);
 }

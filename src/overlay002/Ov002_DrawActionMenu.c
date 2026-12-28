@@ -28,8 +28,7 @@ extern Ov002BoardView gOv002_BoardView;
 extern struct { char pad0[0x90]; Ov002Selection cursor; } data_ov002_022d1910;
 extern int CardText_HasMore(void);
 extern void MTX_SetScale22_(int *matrix, int a, int b);
-extern void Ov002_GetBoardPosition(Point *out, Ov002BoardEntries *board, int player, int area,
-        int index);
+extern void Ov002_GetBoardPosition(Point *out, Ov002BoardEntries *board, int player, int area, int index);
 extern int Ov002_CanCancelFieldSelection(int allowForKindsTwoAndThree);
 extern int Ov002_AcquireActionButtonTiles(Ov002ButtonPanel *menu, int action);
 extern void Ov002_DrawActionLabel(Ov002ButtonPanel *self);

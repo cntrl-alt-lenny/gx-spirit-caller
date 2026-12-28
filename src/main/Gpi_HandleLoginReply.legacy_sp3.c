@@ -142,7 +142,7 @@ int Gpi_HandleLoginReply(GpConnection **connection, GpOperation *operation, char
         /* As the \response\ of the request, with the two challenges changed over. */
         sprintf(work.value, data_02100498, login->passwordDigest, gGpiLoginProofSpaces, user,
                 login->serverChallenge, login->clientChallenge, login->passwordDigest);
-        result = func_020aaddc(work.value);
+        result = Runtime_GetStringLength(work.value);
         Gs_FormatDigestHex(work.value, result, work.digest);
         if (!Gpi_CopyCommandValue(line, gGpiProofKey, work.value, sizeof(work.value))) {
             RETURN_ERROR(GP_ERROR_UNEXPECTED_DATA, gGpiLoginUnexpectedDataText)

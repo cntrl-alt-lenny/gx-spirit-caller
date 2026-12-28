@@ -11,27 +11,30 @@ typedef struct {
  char pcc[0x6c]; u32 c38; int c3c,c40,c44,c48;
  char pc4c[0x218]; unsigned flag0:1; unsigned flag1:1; unsigned :30;
 } State;
-typedef struct { unsigned a,b; unsigned char pad8[0x14]; unsigned low8:8; unsigned :24; unsigned char pad20[4]; unsigned :17; unsigned mid4:4; unsigned :11; } state_t;
+typedef struct TextState TextState;
 extern State gSharedState;
 typedef struct { char pad[0x54]; unsigned short pressed; unsigned short repeat; } Pad;
 extern char gKeys[];
 extern int gSharedState_DeckIndices[];
 extern struct { int x; unsigned bits:3; unsigned :29; } gSave;
-extern state_t gTextState;
-extern char gDuelSelectCardDataWork[],gSave_Name[];
+extern TextState gTextState;
+struct CardFiles;
+extern struct CardFiles gDuelSelectCardDataWork;
+extern char gSave_Name[];
 extern int data_020c4ee8[],gDuelSelectPlaceNames[];
 extern s8 gDuelSelectYouName[],gDuelSelectPlayerLineFormat[],gDuelSelectYourDeckText[],gDuelSelectLineFormat[],gDuelSelectHumanVsCpuText[],gDuelSelectCpuVsCpuText[],gDuelSelectCpuVsHumanText[],gDuelSelectFirstPlayerFormat[],gDuelSelectJankenOrderText[],gDuelSelectTimeLimitFormat[],gDuelSelectTimeLimitOnText[],gDuelSelectNoText[],gDuelSelectRandomFormat[],gDuelSelectFormatLabel[],gDuelSelectPlaceFormat[],gDuelSelectPuzzleFormat[],gDuelSelectPaletteSwapFormat[],gDuelSelectOnText[],gDuelSelectOffText[],gDuelSelectAgingFormat[],gDuelSelectCursorText[];
 extern void Text_LoadFonts(int mask);
-extern int CardData_SetWork(void *files);
+struct CardFiles;
+extern int CardData_SetWork(struct CardFiles *files);
 extern void GameText_Load(int);
 extern int Deck_GetCount(void),Deck_GetDuelist(int index),Puzzle_GetCount(void),
         Puzzle_GetFile(int puzzle);
-extern void Text_InitArea(state_t*text,int width,int height),Text_SetLanguage(int language);
+extern void Text_InitArea(TextState*text,int width,int height),Text_SetLanguage(int language);
 extern char *GameText_Get(int id);
 extern char *Deck_GetName(int index);
-extern void Text_Draw(void *text, s8 *string, void *tiles, int x, int y, int size);
+extern void Text_Draw(TextState *text, s8 *string, char *tiles, int x, int y, int size);
 /* Draw the menu labels using the Japanese layout. */
-extern void Text_DrawMixed4bpp(void *text, s8 *string, void *tiles, int x, int y, int size);
+extern void Text_DrawMixed4bpp(TextState *text, s8 *string, char *tiles, int x, int y, int size);
 extern void Duel_SetUpFixedOpponent(int unused0);
 extern void Duel_SetUpPuzzle(int puzzle,int level),GameText_Free(void),CardData_Free(void),
         Text_FreeFonts(void),Scene_SetFunction(void*scene);
@@ -47,7 +50,7 @@ int Duel_RunSelectScene(void) {
  case 0:
  S.c3c=0; S.c48=0; S.c38=(unsigned short)S.f38; S.bc4[0]=0; S.bc4[1]=1; S.bb0=0; S.bb4=-1; S.c40=0; S.flag0=1;
  S.state++; S.row=0; S.drawn=0; S.digit=0;
- Text_LoadFonts(2); CardData_SetWork(gDuelSelectCardDataWork); GameText_Load(0); break;
+ Text_LoadFonts(2); CardData_SetWork(&gDuelSelectCardDataWork); GameText_Load(0); break;
  case 1:
  if (!S.drawn || K) {
  S.drawn=1;

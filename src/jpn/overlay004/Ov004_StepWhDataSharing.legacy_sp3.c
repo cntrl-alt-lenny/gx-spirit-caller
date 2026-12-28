@@ -3,7 +3,7 @@
 extern char gOv004_WhNoChildText[];
 extern char gOv004_WhNoDataSetText[];
 
-extern int WM_StepDataSharing(RoundQueue *info, void *out, PacketRound *block);
+extern int WM_StepDataSharing(WmDataSharing *info, void *out, WmSharedSet *block);
 
 int Ov004_StepWhDataSharing(void *out) {
     int result = WM_StepDataSharing(&gOv004_WhWork->packets, out, &gOv004_WhWork->latest);

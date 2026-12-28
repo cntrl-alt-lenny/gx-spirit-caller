@@ -12,7 +12,8 @@ void Ov002_OpenCardList(int player, int mode, int card, int filter);
 void Ov002_AddToCardList(int player, int area, int sourceIndex);
 Ov002CardWord *Ov002_GetChosenListCard(void);
 int Ov002_GetChosenListArea(void);
-int Ov002_CanActivateEffect(void *effect, void *context);
+struct Ov002Effect;
+int Ov002_CanActivateEffect(struct Ov002Effect *effect, struct Ov002Effect *context);
 int Ov002_GetSlotCardId(int player, int slot);
 void Ov002_ShowPrompt(int player, int text);
 

@@ -1,15 +1,9 @@
-typedef unsigned int u32;
-typedef struct {
-    char pad0[0xdc];
-    short kind;
-    char pad1[12];
-    unsigned short active : 1, visible : 1;
-} Obj;
+#include "../game/script_objects.h"
 
-int Script_UpdateWindowPlanes(Obj *p) {
+int Script_UpdateWindowPlanes(ScriptEffect *p) {
     u32 mask;
 
-    switch (p->kind) {
+    switch (p->window) {
     case 0:
         mask = 1;
         goto main_update;

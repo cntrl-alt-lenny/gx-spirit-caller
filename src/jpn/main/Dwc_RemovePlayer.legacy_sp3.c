@@ -1,15 +1,15 @@
-extern int DwcMatch_GetPlayerList(int *a0);
+extern int DwcMatch_GetPlayerList(unsigned char **playerIds);
 extern int DwcMatch_RemovePeerAt(int index, int count);
 
 int Dwc_RemovePlayer(int code) {
-    int data;
+    unsigned char *data;
     int count;
     int i;
     unsigned char *p;
     count = DwcMatch_GetPlayerList(&data);
     i = 0;
     if (count > 0) {
-        p = (unsigned char *)data;
+        p = data;
         do {
             if (code == *p) break;
             i++;

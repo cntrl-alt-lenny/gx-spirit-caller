@@ -1,3 +1,5 @@
+#include "game/ov002_effect.h"
+
 /* Ov002_StartJowgenTheSpiritualist: three-arg helper (bit0,0,1), return 1.
  *
  * Orig (0x24, 9 ARM insns):
@@ -15,21 +17,9 @@
  * Bitfield recipe + 3-arg helper with two literal args.
  */
 
-struct F021f691c_F2 {
-    unsigned short bit0 : 1;
-    unsigned short pad  : 5;
-    unsigned short tag6 : 6;
-    unsigned short rest : 4;
-};
-
-struct F021f691c_Self {
-    unsigned short f0;
-    struct F021f691c_F2 f2;
-};
-
 extern void Ov002_RequestRandomDiscard(int player, int opposingEffect, int count);
 
-int Ov002_StartJowgenTheSpiritualist(struct F021f691c_Self *self) {
-    Ov002_RequestRandomDiscard(self->f2.bit0, 0, 1);
+int Ov002_StartJowgenTheSpiritualist(Ov002Effect *self) {
+    Ov002_RequestRandomDiscard(self->player, 0, 1);
     return 1;
 }

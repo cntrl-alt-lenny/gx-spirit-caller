@@ -1,16 +1,14 @@
-extern int Gt2_BeginReliableMessage(void *a0, int mode, int need, int *out);
-extern void Gt2_AppendBytes(void *dst, void *src, int len);
-extern int Gt2_SendLastQueuedMessage(void *self);
+#include "game/datagrams.h"
 
-int Gt2_SendReliableData(unsigned char *a0, void *data, int len) {
+int Gt2_SendReliableData(Gt2Connection *connection, void *data, int len) {
     int local;
 
-    if (Gt2_BeginReliableMessage(a0, 0, len + 7, &local) == 0) {
+    if (Gt2_BeginReliableMessage(connection, 0, len + 7, &local) == 0) {
         return 0;
     }
     if (local != 0) {
         return 1;
     }
-    Gt2_AppendBytes(a0 + 0x50, data, len);
-    return Gt2_SendLastQueuedMessage(a0) != 0;
+    Gt2_AppendBytes(&connection->sendBuffer, data, len);
+    return Gt2_SendLastQueuedMessage(connection) != 0;
 }

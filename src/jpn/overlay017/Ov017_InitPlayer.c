@@ -27,7 +27,7 @@ typedef struct {
 int Ov017_InitPlayer(ClosetPlayer *player) {
     int margin;
     u16 labelTile;
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     u16 *map;
     int i;
     int offset;

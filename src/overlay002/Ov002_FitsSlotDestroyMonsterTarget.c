@@ -18,5 +18,5 @@ int Ov002_FitsSlotDestroyMonsterTarget(Ov002Effect *effect, int player, int targ
     if (Ov002_CanTargetSlot(effect, player, targetSlot) == 0) {
         return 0;
     }
-    return func_ov002_021c2084(effect, player, targetSlot, 1) != 0;
+    return Ov002_CanEffectDestroySlot(effect, player, targetSlot, 1) != 0;
 }

@@ -1,6 +1,8 @@
+#include "../game/power.h"
+
 extern int gPmLcdOffFrame;
 extern int Pm_SetLed(int a);
-extern int PMi_SetLEDAsync(int mode, int callback, int c);
+extern int PMi_SetLEDAsync(int mode, PowerCallback callback, int *c);
 
 int PMi_SetLCDPower(int mode, int a, int skip, int flag) {
     if (mode != 0) {

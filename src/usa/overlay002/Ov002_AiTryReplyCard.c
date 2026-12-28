@@ -13,7 +13,7 @@ extern int Ov002_CanUseFaceUpEffect(Ov002Effect *effect, Ov002Effect *previous);
 extern int Ov002_CanPlayHandOrSetCard(Ov002Effect *self, Ov002Effect *other);
 extern void Ov002_RecordSelectedAction(int player, int area, int index, int action);
 extern int Ov002_AiShouldUseHandCard(int player);
-extern int func_ov002_02296f40(Ov002Effect *effect);
+extern int Ov002_AiShouldSkipActivation(Ov002Effect *effect);
 
 /* Look for the card of one rule on the field, then in the hand, and select it as the reply to the
  * previous effect. With Uria in hand the computer turns up its set Continuous Traps without asking
@@ -81,7 +81,7 @@ int Ov002_AiTryReplyCard(int side, const Ov002AiRule *rule, Ov002Effect *previou
                     } else {
                         valid = Ov002_CanPlayHandOrSetCard(&card, previous);
                     }
-                    if (valid && !func_ov002_02296f40(&card) && rule->test(&card, previous)) {
+                    if (valid && !Ov002_AiShouldSkipActivation(&card) && rule->test(&card, previous)) {
                         DUEL.selectionPlayer = side;
                         Ov002_RecordSelectedAction(player, slot, 0, ACTION_ACTIVATE);
                         return 1;
@@ -99,7 +99,7 @@ int Ov002_AiTryReplyCard(int side, const Ov002AiRule *rule, Ov002Effect *previou
         card.player = (u16)side;
         card.slot = HAND;
         card.copy = (u16)(handCard->player + (handCard->index << 1));
-        if (Ov002_CanPlayHandOrSetCard(&card, previous) && !func_ov002_02296f40(&card) &&
+        if (Ov002_CanPlayHandOrSetCard(&card, previous) && !Ov002_AiShouldSkipActivation(&card) &&
                 rule->test(&card, previous)) {
             DUEL.selectionPlayer = side;
             Ov002_RecordSelectedAction(side, HAND, index, ACTION_ACTIVATE);

@@ -1,11 +1,9 @@
 typedef long long s64;
-struct M44 {
-    int m[16];
-};
+#include "game/matrix44.h"
 
-void MTX_Concat44(struct M44 *left, struct M44 *right, struct M44 *out) {
-    struct M44 tmp;
-    struct M44 *dst = out;
+void MTX_Concat44(Matrix44 *left, Matrix44 *right, Matrix44 *out) {
+    Matrix44 tmp;
+    Matrix44 *dst = out;
     int x, y, z, w;
     int bx, by, bz, bw;
 

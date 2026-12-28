@@ -70,7 +70,7 @@ int Ov017_InitCloset(void) {
 
     SpriteList_Create(ENGINE_MAIN | ENGINE_SUB);
     Touch_Init();
-    CardData_SetWork(gOv017_GameText);
+    CardData_SetWork(&gOv017_GameText);
     CardData_Load(gSave.language);
     GameText_Load(gSave.language);
     Text_LoadHalfWidthFonts(6);
@@ -237,8 +237,8 @@ int Ov017_InitCloset(void) {
         int results[3] = { 0, 0, 0 };   /* won, lost, drawn */
 
         /* The three bytes of each duelist, as in Duelist_GetRecord. */
-        record = GetSystemWork() + 0x18;
-        for (duelist = 1; duelist < 87; duelist++, record += 0x18) {
+        record = (char *)&GetSystemWork()->people[1];
+        for (duelist = 1; duelist < 87; duelist++, record += sizeof(DuelistState)) {
             for (kind = 0; kind < 3; kind++) {
                 results[kind] += (u8)record[kind - 4];
             }

@@ -1,5 +1,5 @@
 #include <nnsys/fnd.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 extern FndList gSndStrmList;
 extern void NNS_SndFreeAlarm(int bit);

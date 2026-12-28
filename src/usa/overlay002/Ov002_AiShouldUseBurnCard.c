@@ -1,3 +1,4 @@
+#include "../game/ov002_effect.h"
 #include "../game/ov002_ai.h"
 #include "game/ov002_decision_cards.h"
 

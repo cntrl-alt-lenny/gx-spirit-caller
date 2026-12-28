@@ -1,14 +1,8 @@
 /* NNSi_G2dFontGetTextHeight: height of a string: count lines (the iterator callback
  * returns each character; 10 starts a new line) and return
  * lines * (spacing + line height) - spacing. */
-typedef struct {
-    signed char _pad_00;
-    signed char height;
-} Font;
-typedef struct {
-    Font *font;
-    int (*next)(void *st);
-} Ctx;
+#include "game/text_canvas.h"
+
 typedef struct {
     int a;
     int b;
@@ -18,12 +12,12 @@ typedef struct {
     Pair size;
 } Iter;
 
-int NNSi_G2dFontGetTextHeight(Ctx *c, int spacing, const char *str) {
+int NNSi_G2dFontGetTextHeight(G2dFont *c, int spacing, const char *str) {
     Iter it;
     int ch;
     Pair *q;
     int lines;
-    int (*next)(void *st);
+    unsigned short (*next)(const char **st);
 
     it.p = str;
     q = &it.size;
@@ -31,12 +25,12 @@ int NNSi_G2dFontGetTextHeight(Ctx *c, int spacing, const char *str) {
     q->b = 0;
     next = c->next;
     lines = 1;
-    ch = next(&it);
+    ch = next(&it.p);
     while (ch != 0) {
         if (ch == 10) {
             lines++;
         }
-        ch = next(&it);
+        ch = next(&it.p);
     }
-    return lines * (spacing + c->font->height) - spacing;
+    return lines * (spacing + c->info->lineFeed) - spacing;
 }

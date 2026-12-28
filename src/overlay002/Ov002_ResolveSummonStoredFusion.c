@@ -3,7 +3,7 @@
 extern int Ov002_FindInExtraDeckById(int player, int cardId);
 extern int Ov002_CanSpecialSummon(int a);
 extern int Ov002_CountFreeMonsterZones(int arg0);
-extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
 int Ov002_ResolveSummonStoredFusion(Ov002Effect *effect) {
     int extraIndex;
@@ -18,7 +18,7 @@ int Ov002_ResolveSummonStoredFusion(Ov002Effect *effect) {
         return 0;
     }
     if (extraIndex >= 0) {
-        func_ov002_0227adb8(effect->player, &DUEL.players[effect->player & 1].extra[extraIndex], 1,
+        Ov002_StartSpecialSummonAskPosition(effect->player, &DUEL.players[effect->player & 1].extra[extraIndex], 1,
                 0);
     }
     return 0;

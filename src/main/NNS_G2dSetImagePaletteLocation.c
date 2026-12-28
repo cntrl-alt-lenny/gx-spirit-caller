@@ -1,3 +1,5 @@
-void NNS_G2dSetImagePaletteLocation(int *p, int arg, int c) {
-    (p + arg)[2] = c;
+#include "game/sprite_list.h"
+
+void NNS_G2dSetImagePaletteLocation(SpritePaletteLocation *palette, int engine, int offset) {
+    palette->location[engine] = offset;
 }

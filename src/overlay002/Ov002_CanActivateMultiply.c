@@ -1,3 +1,5 @@
+#include "game/ov002_effect.h"
+
 /* Ov002_CanActivateMultiply: C-39d — multi-call re-read with early-return + literal arg.
  *
  * Orig shape (76 B, 19 ARM insns + 1 pool word):
@@ -24,7 +26,7 @@
  *
  * Same natural-source recipe as Ov002_CanActivateNeedleCeiling but with
  * two DIFFERENT helpers and a pool-loaded literal arg. mwcc 2.0 emits
- * the re-read of `self->f2.bit0` across the helper1 call without any
+ * the re-read of `self->player` across the helper1 call without any
  * CSE-defeat idiom in the source.
  *
  * The 0x14f8 literal stays in the function's pool — mwcc materialises
@@ -33,20 +35,10 @@
  * See `Ov002_CanActivateNeedleCeiling.c` for the recipe rationale.
  */
 
-struct Func02200378F2 {
-    unsigned short bit0 : 1;
-    unsigned short rest : 15;
-};
-
-struct Func02200378Self {
-    unsigned short pad0;
-    struct Func02200378F2 f2;
-};
-
 extern int Ov002_CanSpecialSummon(int a);
 extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 
-int Ov002_CanActivateMultiply(struct Func02200378Self *self) {
-    if (Ov002_CanSpecialSummon(self->f2.bit0) == 0) return 0;
-    return Ov002_IsSummonTypeAndAttributeAllowed(self->f2.bit0, 0x14f8) != 0;
+int Ov002_CanActivateMultiply(Ov002Effect *self) {
+    if (Ov002_CanSpecialSummon(self->player) == 0) return 0;
+    return Ov002_IsSummonTypeAndAttributeAllowed(self->player, 0x14f8) != 0;
 }

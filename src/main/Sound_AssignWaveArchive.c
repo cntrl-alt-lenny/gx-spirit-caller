@@ -1,23 +1,20 @@
 #include <nnsys/snd_arc.h>
 
-typedef struct {
-    unsigned int id : 24;
-    unsigned int flags : 8;
-} ref_02039990_t;
+#include "game/sound.h"
 
 struct SndBank;
 struct SndWaveArc;
 extern void SND_AssignWaveArc(struct SndBank *bank, int slot, struct SndWaveArc *waveArc);
 
-int Sound_AssignWaveArchive(int *a, ref_02039990_t *b) {
-    void *pa;
-    void *pb;
+int Sound_AssignWaveArchive(SoundBankInfo *a, SoundWaveArcInfo *b) {
+    struct SndBank *pa;
+    struct SndWaveArc *pb;
 
-    pa = NNS_SndArcGetFileAddress(*a);
+    pa = NNS_SndArcGetFileAddress(a->fileId);
     if (pa == 0) {
         return 0;
     }
-    pb = NNS_SndArcGetFileAddress(b->id);
+    pb = NNS_SndArcGetFileAddress(b->fileId);
     if (pb == 0) {
         return 0;
     }

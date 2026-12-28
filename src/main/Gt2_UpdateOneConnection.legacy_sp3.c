@@ -2,7 +2,9 @@
 
 /* Called for every connection in the table until it returns 0: checks its timers, and removes it if
  * it is closed and nobody needs it. */
-int Gt2_UpdateOneConnection(Gt2Connection **item, int *now) {
+int Gt2_UpdateOneConnection(void *entry, void *arg) {
+    Gt2Connection **item = entry;
+    int *now = arg;
     Gt2Connection *connection = *item;
     int time = *now;
 

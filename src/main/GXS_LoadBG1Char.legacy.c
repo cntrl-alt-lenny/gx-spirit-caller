@@ -6,7 +6,7 @@ typedef unsigned int u32;
 
 extern int gGxDmaChannel;
 
-void GXS_LoadBG1Char(void *src, int offset, u32 size) {
+void GXS_LoadBG1Char(const void *src, unsigned int offset, u32 size) {
     u8 *p = Vram_GetBankBaseE();
     int handle = gGxDmaChannel;
     if (handle != -1 && size > 0x30) {

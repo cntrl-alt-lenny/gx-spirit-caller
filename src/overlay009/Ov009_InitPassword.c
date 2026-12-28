@@ -7,7 +7,7 @@ extern int SysWork_GetPartOfDay(void);                 /* 0 to 2: which of the t
 extern void Object3d_Init(int count);           /* makes room for 3D objects */
 extern int TextureVram_Init(u16 textureBanks, u16 paletteBanks, u32 size, u32 source,
         u32 paletteSize);
-extern void Text_LoadFontsTo(int mask, void *dst, int size);   /* loads fonts, one bit for each */
+extern void Text_LoadFontsTo(int mask, char *dst, int unused);   /* loads fonts, one bit for each */
 
 /* The two bits of SWAP_BUFFERS, sent by Ov009_RunPassword. */
 extern int gManualSort;                       /* sort transparent polygons by hand */
@@ -101,7 +101,7 @@ int Ov009_InitPassword(void) {
     Ov009_InitKeypad(&gOv009_Keypad);
     Ov009_InitDisplay(&gOv009_Display);
 
-    CardData_SetWork(gOv009_GameText);
+    CardData_SetWork(&gOv009_GameText);
     CardData_Load(gSave.language);
     GameText_Load(gSave.language);
     Text_FreeFonts();

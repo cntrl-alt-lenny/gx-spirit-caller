@@ -6,7 +6,7 @@ typedef unsigned int u32;
 
 extern int gGxDmaChannel;
 
-void GX_LoadBG2Scr(void *src, int offset, u32 size) {
+void GX_LoadBG2Scr(const void *src, unsigned int offset, u32 size) {
     u8 *p = (u8 *)G2_GetBG2ScrPtr();
     int handle = gGxDmaChannel;
     if (handle != -1 && size > 0x1c) {

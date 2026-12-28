@@ -2,6 +2,6 @@
  * counter that has nothing to do with it: Save_Write gives each save the next number from it. */
 #include "game/save_io.h"
 
-extern const char data_020c3f70[];              /* "/DataRoom/puzzletree.bin" */
+extern const char gPuzzleTreePath[];              /* "/DataRoom/puzzletree.bin" */
 
-PuzzleTreePath gPuzzleTreeFile = { data_020c3f70, 1000000000u };
+PuzzleTreePath gPuzzleTreeFile = { gPuzzleTreePath, 1000000000u };

@@ -19,6 +19,6 @@ typedef struct {
 int Ov002_IsTargetStillThere(Ov002Effect *self, int idx, int *out);
 int Ov002_CanTargetSlot(Ov002Effect *effect, int player, int slot);
 int Ov002_IsSlotUnaffectedByEffect(Ov002Effect *effect, int player, int slot);
-int func_ov002_021c1fa4(Ov002Effect *card, int side, int slot, int check);
+int Ov002_CanEffectDestroySlot(Ov002Effect *card, int side, int slot, int check);
 
 #endif /* GAME_OV002_EFFECT_ROWS_H_ */

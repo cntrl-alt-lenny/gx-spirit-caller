@@ -14,7 +14,7 @@ int Ov002_FitsSlotDestroyFaceUpSpell(Ov002Effect *effect, int player, int idx) {
         if (Card_GetType(id) == 0x17)
             return 0;
     }
-    if (func_ov002_021c2084(effect, player, idx, 0) == 0)
+    if (Ov002_CanEffectDestroySlot(effect, player, idx, 0) == 0)
         return 0;
     return Ov002_IsSlotUnaffectedByEffect(effect, player, idx) == 0;
 }

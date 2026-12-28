@@ -3,7 +3,7 @@
 extern unsigned int Ov002_Random(unsigned int upperBound);
 
 /* Shuffle to break ties. A score of zero or less cannot win. */
-int Ov002_AiPickSlotByScore(int player, unsigned int mask, int (*scoreSlot)(int, int)) {
+int Ov002_AiPickSlotByScore(int player, unsigned int mask, Ov002AiScore scoreSlot) {
     int candidates[FIELD_SLOT + 1];
     int i;
     int bestSlot;

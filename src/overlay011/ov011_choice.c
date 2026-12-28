@@ -145,7 +145,7 @@ void Ov011_UpdateChoice(void) {
 
 /* In the vertical blank: copies a new highlight to video memory, and scrolls the layers. */
 void Ov011_LoadHighlight(void) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     MapWork *map = &gOv011_Map;
 
     if (gOv011_MapScene.work.highlightFile != 0) {
@@ -184,7 +184,7 @@ void Ov011_LoadHighlight(void) {
 
 /* Loads the picture of the island or of the area to BG1. */
 void Ov011_LoadBackground(int view) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     MapWork *map = &gOv011_Map;
 
     GraphicsLoad_Init(&load);

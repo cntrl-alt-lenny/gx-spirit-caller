@@ -3,14 +3,14 @@
  */
 #include "game/datagrams.h"
 
-extern int GsHash_FindByCallback(int a0, void *fn, void *out);
+extern void *GsHash_FindByCallback(HashTable *table, int (*fn)(void *, void *), void *arg);
 
 int Gt2_UpdateConnections(Gt2Socket *socket) {
     int now;
-    int result;
+    void *result;
 
     now = Gs_GetMilliseconds();
-    result = GsHash_FindByCallback((int)socket->connections, (void *)Gt2_UpdateOneConnection, &now);
+    result = GsHash_FindByCallback(socket->connections, Gt2_UpdateOneConnection, &now);
 
     return (result == 0) ? 1 : 0;
 }

@@ -1,3 +1,4 @@
+#include "game/ov002_ai_filter.h"
 #include "game/ov002_battle.h"
 #include "game/ov002_summon.h"
 #include "game/ov002_list.h"
@@ -24,7 +25,7 @@ extern void Ov002_StartKind9CardSelection(int filter);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_GetSummonRemovalCountPerPass(int cardId);
 extern int Ov002_FilterSummonRemovalMonster(int player, int area, int index);
-extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
+extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
 extern void Ov002_FormatText(char *destination, int format, const char *replacement);
 extern void Ov002_FormatDialogNumber(char *destination, const char *format, int value);
 

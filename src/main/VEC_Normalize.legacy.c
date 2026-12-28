@@ -1,10 +1,12 @@
+#include "nitro/vec.h"
+
 typedef unsigned short u16;
 typedef long long s64;
 
-void VEC_Normalize(int *v, int *out) {
-    s64 s = (s64)v[0] * v[0];
-    s += (s64)v[1] * v[1];
-    s += (s64)v[2] * v[2];
+void VEC_Normalize(const Vec3 *v, Vec3 *out) {
+    s64 s = (s64)v->x * v->x;
+    s += (s64)v->y * v->y;
+    s += (s64)v->z * v->z;
     s64 scale;
     int root;
     *(volatile u16 *)0x04000280 = 2;
@@ -16,7 +18,7 @@ void VEC_Normalize(int *v, int *out) {
     root = *(volatile int *)0x040002b4;
     while (*(volatile u16 *)0x04000280 & 0x8000) {}
     scale = *(volatile s64 *)0x040002a0 * root;
-    out[0] = (scale * v[0] + 0x100000000000LL) >> 45;
-    out[1] = (scale * v[1] + 0x100000000000LL) >> 45;
-    out[2] = (scale * v[2] + 0x100000000000LL) >> 45;
+    out->x = (scale * v->x + 0x100000000000LL) >> 45;
+    out->y = (scale * v->y + 0x100000000000LL) >> 45;
+    out->z = (scale * v->z + 0x100000000000LL) >> 45;
 }

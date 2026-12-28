@@ -1,38 +1,36 @@
-struct Vec {
-    int x, y, z;
-};
+#include <nitro/vec.h>
 
-typedef struct {
+typedef struct ScriptBillboardMatrix {
     int w[12];
-} blob48_02023214_t;
+} ScriptBillboardMatrix;
 
 typedef struct {
     char pad[0x68];
-    struct Vec eye, target, up, offset;
+    Vec3 eye, target, up, offset;
     char pad98[0x36];
     unsigned short active : 1;
     unsigned short rest : 15;
 } Camera;
 
 typedef struct {
-    blob48_02023214_t a, b;
-    struct Vec eye, target, up;
+    ScriptBillboardMatrix a, b;
+    Vec3 eye, target, up;
     char pad84[0x1c];
     float f;
 } State;
 
 struct Object3dView;
 extern struct Object3dView *Object3d_GetView(int index);
-extern void G3i_LookAt_(struct Vec *eye, struct Vec *up, struct Vec *target, int load, int *out);
+extern void G3i_LookAt_(Vec3 *eye, Vec3 *up, Vec3 *target, int load, int *out);
 extern void Matrix_TransposeBasis(int *in, int *out);
-extern int Script_SetBillboardMatrix(const blob48_02023214_t *src);
+extern int Script_SetBillboardMatrix(const ScriptBillboardMatrix *src);
 extern void G3i_PerspectiveW_(int, int, int aspect, int nearz, int farz, int scale, int load,
         int *out);
-extern blob48_02023214_t gScriptCameraMatrix;
+extern ScriptBillboardMatrix gScriptCameraMatrix;
 
 int Script_ApplyCamera(Camera *p) {
-    blob48_02023214_t m, t;
-    struct Vec eye, target;
+    ScriptBillboardMatrix m, t;
+    Vec3 eye, target;
     State *s;
 
     if (!p->active) {

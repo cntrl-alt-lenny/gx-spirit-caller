@@ -1,15 +1,7 @@
-typedef struct {
-    int f0;
-    int f4;
-    void *ctx;
-    void *digest;
-    void (*init)(void *);
-    void (*update)(void *, void *, int);
-    void (*final)(void *, void *);
-} Desc;
+#include "game/digest_callbacks.h"
 
-void DGTi_Hash2CalcHmac(void *out, void *msg, int msglen, unsigned char *key, int keylen,
-    Desc *desc) {
+void DGTi_Hash2CalcHmac(unsigned char *out, const unsigned char *msg, int msglen,
+    const unsigned char *key, int keylen, DigestCallbacks *desc) {
     unsigned char tmp[0x40];
     unsigned char ipad[0x40];
     unsigned char opad[0x40];

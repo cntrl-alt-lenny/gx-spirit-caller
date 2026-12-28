@@ -4,7 +4,7 @@ extern void Ov002_QueueShowTargetCopy(int player, int area, int copy);
 extern void Ov002_QueueSendCardId(int player, int cardId);
 extern void Ov002_QueueShowHandCard(int player, int copy);
 extern int Ov002_GetOpponentHandAction(int player, int area, int unusedIndex);
-extern void func_ov002_02259204(Ov002AiFilter filter);
+extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 
 int Ov002_ResolveTheInexperiencedSpy(Ov002Effect *effect) {
@@ -25,7 +25,7 @@ int Ov002_ResolveTheInexperiencedSpy(Ov002Effect *effect) {
     switch (EFFECTS.resolveResult) {
     case RESOLVE_BEGIN:
         Ov002_ShowPrompt(side, 0xf4);
-        func_ov002_02259204(Ov002_GetOpponentHandAction);
+        Ov002_StartKind7LocalSelection(Ov002_GetOpponentHandAction);
         return 0x7f;
     case 0x7f:
         if (Ov002_IsTargetPicked() == 0) {

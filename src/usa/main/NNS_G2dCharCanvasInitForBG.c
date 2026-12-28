@@ -1,13 +1,12 @@
-struct CharCanvas;
-extern void InitCharCanvas(struct CharCanvas *dst, void *a, int b, int c, int p0,
-        void (*draw)(void *, void *, int, int, int, void *),
-        void (*clear)(void *, unsigned int),
-        void (*clearArea)(void *, unsigned int, int, int, int, int), int p10);
-extern void DrawGlyphLine(void *img, void *out, int x, int y, int n, void *src);
-extern void ClearContinuous(void *img, unsigned int v);
-extern void ClearAreaLine(void *s, unsigned int color, int x, int y, int w, int h);
+#include "game/tile_surface.h"
 
-void NNS_G2dCharCanvasInitForBG(void *a, void *b, int c, int d, int e) {
+extern void InitCharCanvas(TileSurface *dst, void *pixels, int width, int height, int bpp,
+        CanvasDraw draw, CanvasFill clear, CanvasClearArea clearArea, int layout);
+extern void DrawGlyphLine(TileSurface *img, G2dFont *font, int x, int y, int n, Glyph *src);
+extern void ClearContinuous(TileSurface *img, unsigned int v);
+extern void ClearAreaLine(TileSurface *s, unsigned int color, int x, int y, int w, int h);
+
+void NNS_G2dCharCanvasInitForBG(TileSurface *a, void *b, int c, int d, int e) {
     InitCharCanvas(a, b, c, d, e,
                   DrawGlyphLine,
                   ClearContinuous,

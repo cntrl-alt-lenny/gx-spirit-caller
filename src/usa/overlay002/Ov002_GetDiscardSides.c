@@ -1,11 +1,6 @@
-typedef struct {
-    unsigned short id;
-    unsigned short : 12;
-    unsigned short flags : 2;
-    unsigned short : 2;
-} Card;
+#include "../game/ov002_effect.h"
 
-int Ov002_GetDiscardSides(Card *arg0)
+int Ov002_GetDiscardSides(Ov002Effect *arg0)
 {
     switch (arg0->id) {
     case 0x12cc:
@@ -25,7 +20,7 @@ int Ov002_GetDiscardSides(Card *arg0)
     case 0x182e:
         return 2;
     case 0x199b:
-        if (arg0->flags == 3)
+        if (arg0->category == 3)
             return 2;
         break;
     case 0x11f5:

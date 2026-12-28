@@ -1,3 +1,5 @@
+struct Ov002BoardMarkers;
+struct Ov002ButtonPanel;
 #include "game/ov002_view.h"
 #include "game/ov002_turn.h"
 #include "game/ov002_dialog.h"
@@ -10,7 +12,7 @@ extern unsigned int Touch_IsPressed(void), Touch_IsReleased(void), Touch_IsHeld(
 extern int Touch_IsPressedTwice(void);
 struct SoundEntry;
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
-extern int func_ov002_021ca6f8(int idx);
+extern int Ov002_IsWaitingForPlayer(int idx);
 extern void Ov002_SetCardTextView(int showText);
 extern void Ov002_UpdateBoardCard(Ov002BoardCard *card);
 extern void Ov002_UpdateHandView(Ov002HandView *hand);
@@ -18,14 +20,14 @@ extern void Ov002_UpdatePileView(Ov002PileView *pile);
 extern int Ov002_DoesDialogCaptureInput(Ov002Dialog *dialog);
 extern Ov002BoardCard *Ov002_FetchBoardCardEntry(Ov002BoardEntries *board, int player, int area,
         int index);
-extern int Ov002_SelectBoardByTouch(Ov002BoardView *self, int, int);
-extern void Ov002_HandleBoardKeys(Ov002BoardView *board);
-extern int Ov002_CanPickCursorCard(Ov002BoardView *self);
+extern int Ov002_SelectBoardByTouch(struct Ov002BoardMarkers *self, int x, int y);
+extern void Ov002_HandleBoardKeys(struct Ov002BoardMarkers *board);
+extern int Ov002_CanPickCursorCard(struct Ov002BoardMarkers *self);
 /* This caller passes board to both helpers, which ignore it. */
-extern void Ov002_LoadOpponentWaitIcon(Ov002BoardView *);
-extern int Ov002_CanTouchBoard(Ov002BoardView *board);
+extern void Ov002_LoadOpponentWaitIcon(struct Ov002BoardView *unusedBoard);
+extern int Ov002_CanTouchBoard(Ov002BoardMarkers *board);
 extern void Ov002_SetActionMenuActive(Ov002ActionMenu *menu, u16 active);
-extern int Ov002_OpenActionMenu(void *self, int selectFirst);
+extern int Ov002_OpenActionMenu(Ov002ActionMenu *self, int selectFirst);
 extern void Ov002_ConfirmFieldSelection(Ov002ActionMenu *menu);
 extern void Ov002_PressActionButton(Ov002ActionMenu *menu, int button);
 extern void Ov002_ShowCardTextForId(Ov002CardText *view, int cardId);
@@ -38,14 +40,14 @@ void Ov002_UpdateBoard(Ov002BoardView *board) {
     Ov002BoardCard *card;
 
     board->missedTouch = 0;
-    if (func_ov002_021ca6f8(DUEL_INFO.localPlayer ^ 1)) {
+    if (Ov002_IsWaitingForPlayer(DUEL_INFO.localPlayer ^ 1)) {
         board->opponentWait++;
         if (board->opponentWait == 30) {
             Ov002_SetActionMenuActive(&gOv002_ActionMenu, 1);
             Ov002_LoadOpponentWaitIcon(board);
         }
     } else {
-        if (board->opponentWait != 0 && !func_ov002_021ca6f8(DUEL_INFO.localPlayer) &&
+        if (board->opponentWait != 0 && !Ov002_IsWaitingForPlayer(DUEL_INFO.localPlayer) &&
                 gOv002_ActionMenu.active != 0) {
             if (gOv002_DuelScene.cardText) {
                 Ov002_SetCardTextView(0);
@@ -56,15 +58,15 @@ void Ov002_UpdateBoard(Ov002BoardView *board) {
     }
     switch (gOv002_DuelScene.inputDelay > 0) {
     case 0:
-        if ((func_ov002_021ca6f8(DUEL_INFO.localPlayer) || board->opponentWait >= 15) &&
+        if ((Ov002_IsWaitingForPlayer(DUEL_INFO.localPlayer) || board->opponentWait >= 15) &&
                 !Ov002_DoesDialogCaptureInput(&gOv002_Dialog)) {
             if (Touch_IsHeld()) {
-                if (Ov002_CanTouchBoard(board) || gOv002_Dialog.active) {
+                if (Ov002_CanTouchBoard(&board->markers) || gOv002_Dialog.active) {
                     changed = gOv002_DuelScene.inputState != 0;
                     gOv002_DuelScene.inputState = 0;
                     Touch_GetPoint(&x, &y);
                     previous.raw = board->cursor.raw;
-                    hit = Ov002_SelectBoardByTouch(board, x, y);
+                    hit = Ov002_SelectBoardByTouch(&board->markers, x, y);
                     if (changed ||
                             previous.location.player != board->cursor.location.player ||
                                     previous.location.area != board->cursor.location.area ||
@@ -94,12 +96,12 @@ void Ov002_UpdateBoard(Ov002BoardView *board) {
                     }
                 }
             } else if (Touch_IsReleased()) {
-                if (Ov002_CanTouchBoard(board)) {
+                if (Ov002_CanTouchBoard(&board->markers)) {
                     Touch_GetPoint(&releaseX, &releaseY);
-                    if (Ov002_SelectBoardByTouch(board, releaseX, releaseY) &&
+                    if (Ov002_SelectBoardByTouch(&board->markers, releaseX, releaseY) &&
                             gOv002_ActionMenu.active &&
                             board->previous.raw == board->cursor.raw) {
-                        if (Ov002_CanPickCursorCard(board)) {
+                        if (Ov002_CanPickCursorCard(&board->markers)) {
                             Ov002_ConfirmFieldSelection(&gOv002_ActionMenu);
                         } else if (board->pressedAgain) {
                             Ov002_OpenActionMenu(&gOv002_ActionMenu, 0);
@@ -109,7 +111,7 @@ void Ov002_UpdateBoard(Ov002BoardView *board) {
                 board->previous.raw = board->cursor.raw;
                 board->pressedAgain = 0;
             } else if (!gOv002_DuelScene.inputState) {
-                Ov002_HandleBoardKeys(board);
+                Ov002_HandleBoardKeys(&board->markers);
             }
         }
     }

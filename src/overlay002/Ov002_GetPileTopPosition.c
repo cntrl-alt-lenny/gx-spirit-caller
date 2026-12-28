@@ -1,13 +1,14 @@
 #include "game/ov002_field.h"
 #include "game/ov002_view.h"
 
-typedef struct { int x, y; } Vec;
+typedef struct { int x, y; } Point;
 
-extern Vec Ov002_GetPileBasePosition(int out, int player);
+/* Returning the point keeps the original stack layout. */
+extern Point Ov002_GetPileBasePosition(int player, int area);
 extern int gOv002_DuelInfo[];
 
-Vec Ov002_GetPileTopPosition(Ov002PileView *pile, int unused1) {
-    Vec pos = Ov002_GetPileBasePosition(pile->location.player, pile->location.area);
+void Ov002_GetPileTopPosition(Point *out, Ov002PileView *pile) {
+    Point pos = Ov002_GetPileBasePosition(pile->location.player, pile->location.area);
     int height = pile->count / 10;
     int flip;
 
@@ -30,5 +31,5 @@ Vec Ov002_GetPileTopPosition(Ov002PileView *pile, int unused1) {
         pos.y -= 3;
         break;
     }
-    return pos;
+    *out = pos;
 }

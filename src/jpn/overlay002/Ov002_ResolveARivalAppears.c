@@ -11,10 +11,10 @@ extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_GetSlotLevel(int player, int slot);
 extern int Ov002_GetOwnListableHandAction(int a, int b, int c);
 extern void Ov002_ShowPrompt(int player, int text);
-extern void func_ov002_02259204(Ov002AiFilter filter);
+extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
-extern void func_ov002_0227acc8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
-extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int,int,int));
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
 int Ov002_ResolveARivalAppears(Ov002Effect *self) {
  int v, lo, hi;
  switch (gOv002_Chain.mode) {
@@ -34,12 +34,12 @@ int Ov002_ResolveARivalAppears(Ov002Effect *self) {
    Ov002_AiPickTarget(self->player,self->id,Ov002_GetOwnListableHandAction);
   } else {
    Ov002_ShowPrompt(self->player,MSG_SUMMON_FROM_HAND);
-   func_ov002_02259204(Ov002_GetOwnListableHandAction);
+   Ov002_StartKind7LocalSelection(Ov002_GetOwnListableHandAction);
   }
   return 0x7e;
  case 0x7e:
   if (!Ov002_IsTargetPicked()) return 0x7f;
-  func_ov002_0227acc8(self->player,&gOv002_Duel.players[self->player & 1].hand[gOv002_Duel.selectedIndex],1,self->id << 16);
+  Ov002_StartSpecialSummonAskPosition(self->player,&gOv002_Duel.players[self->player & 1].hand[gOv002_Duel.selectedIndex],1,self->id << 16);
   return 0;
  }
  return 0;

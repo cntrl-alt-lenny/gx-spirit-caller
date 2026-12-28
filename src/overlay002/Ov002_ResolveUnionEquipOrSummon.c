@@ -6,7 +6,7 @@ extern int Ov002_FindFreeSpellZone(int self);
 extern int Ov002_CanSpecialSummon(int a);
 extern void Ov002_QueueLinkSlots(int player, u16 source, u16 target, int kind);
 extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
-extern int func_ov002_021ded54(Ov002Effect *effect, int player, int slot, int otherPlayer,
+extern int Ov002_MoveSlotByEffect(Ov002Effect *effect, int player, int slot, int otherPlayer,
         int kind);
 extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp, int position,
         u32 sourceAndFlags);
@@ -28,7 +28,7 @@ int Ov002_ResolveUnionEquipOrSummon(Ov002Effect *effect, Ov002Effect *unusedPrev
                 int high = (u8)((u16)pair >> 8);
                 EFFECTS.targetIndex = Ov002_FindFreeSpellZone(effect->player);
                 if (Ov002_MeetsEquipRules(effect, low, high) == 1 && EFFECTS.targetIndex >= 0) {
-                    func_ov002_021ded54(effect, effect->player, effect->slot, effect->player,
+                    Ov002_MoveSlotByEffect(effect, effect->player, effect->slot, effect->player,
                             EFFECTS.targetIndex);
                     Ov002_QueueLinkSlots(effect->player, (u16)((u8)effect->player |
                             ((u8)EFFECTS.targetIndex << 8)), (u16)((u8)low | ((u8)high << 8)), 11);

@@ -9,14 +9,10 @@
  */
 #include <nitro/types.h>
 
-typedef struct Rec_0208aa0c {
-    u8 _pad0[0x110];
-    struct { s32 active : 1; } flags;   /* +0x110, signed :1 -> lsl/asr */
-    u8 _pad114[0x170 - 0x114];
-} Rec_0208aa0c;
+#include "game/library_objects.h"
 
-extern Rec_0208aa0c gSndArcStrmPlayers[];
-extern void StopStrm(Rec_0208aa0c *self, int arg);
+extern SndArcStrmPlayer gSndArcStrmPlayers[];
+extern void StopStrm(SndArcStrmPlayer *self, int arg);
 
 void Snd_StopActiveStreams(int arg) {
     int i;

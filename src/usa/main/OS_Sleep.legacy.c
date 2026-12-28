@@ -6,7 +6,8 @@
 /* The clock of OS_GetTick runs at 33514 / 64 ticks per millisecond. */
 #define MILLISECONDS_TO_TICKS(ms) (((u64)(ms) * 33514) >> 6)
 
-extern void OS_CreateAlarm(int *p);
+struct Alarm;
+extern void OS_CreateAlarm(struct Alarm *alarm);
 extern void OS_SetAlarm(Alarm *alarm, u64 delay, void (*handler)(void *), void *arg);
 extern void OSi_SleepAlarmCallback(void *arg);
 extern OSThread **gOsCurrentThreadPtr;
@@ -17,7 +18,7 @@ void OS_Sleep(unsigned int delay) {
     OSThread *thread; /* OSi_SleepAlarmCallback clears it */
     int irq;
 
-    OS_CreateAlarm((int *)&alarm);
+    OS_CreateAlarm(&alarm);
     thread = *gOsCurrentThreadPtr;
     irq = OS_DisableIrq();
     thread->sleepAlarm = &alarm;

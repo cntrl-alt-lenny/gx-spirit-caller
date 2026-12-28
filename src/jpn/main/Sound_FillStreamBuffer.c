@@ -1,8 +1,8 @@
 #include "../game/sound.h"
 
 extern int Sound_ReadStreamAdpcmBlock(SoundStreamPlayer *player, int index);
-extern int Sound_DecodeAdpcmSamples(SoundStreamPlayer *player, short **buffers, int index);
-extern int Sound_ReadStreamPcm(SoundStreamPlayer *player, char **buffers, int index);
+extern int Sound_DecodeAdpcmSamples(SoundStreamPlayer *player, void **buffers, int index);
+extern int Sound_ReadStreamPcm(SoundStreamPlayer *player, void **buffers, int index);
 
 /* Fills dest from cursor number index. With index 0 returns 0 when the fill fails; with any other
  * index it tries again (with unkbf set, as long as Sound_ReadStreamAdpcmBlock succeeds). */
@@ -14,8 +14,8 @@ int Sound_FillStreamBuffer(SoundStreamPlayer *player, void **dest, int index) {
             if (Sound_ReadStreamAdpcmBlock(player, index) == 0) {
                 return 0;
             }
-            if (Sound_DecodeAdpcmSamples(player, (short **)dest, index) != 0) {
-                func_0203b664(player, cursor);
+            if (Sound_DecodeAdpcmSamples(player, dest, index) != 0) {
+                Sound_ApplyPendingStreamCursor(player, cursor);
                 return 1;
             }
             if (index == 0) {
@@ -24,7 +24,7 @@ int Sound_FillStreamBuffer(SoundStreamPlayer *player, void **dest, int index) {
         }
     } else {
         for (;;) {
-            if (Sound_ReadStreamPcm(player, (char **)dest, index) != 0) {
+            if (Sound_ReadStreamPcm(player, dest, index) != 0) {
                 break;
             }
             if (index == 0) {
@@ -32,7 +32,7 @@ int Sound_FillStreamBuffer(SoundStreamPlayer *player, void **dest, int index) {
             }
         }
         Sound_ResetStreamBlockFill(cursor);
-        func_0203b664(player, cursor);
+        Sound_ApplyPendingStreamCursor(player, cursor);
         return 1;
     }
 }

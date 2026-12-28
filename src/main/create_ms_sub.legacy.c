@@ -1,6 +1,6 @@
 #include <nitro/cps_hash.h>
 
-extern int  func_020aaddc(const char *s);
+extern int  Runtime_GetStringLength(const char *s);
 
 void create_ms_sub(void *output, char *a1, char *context) {
     char local[0x14];
@@ -8,7 +8,7 @@ void create_ms_sub(void *output, char *a1, char *context) {
 
     p = context + 0x348;
     CPSi_sha1_init(p);
-    CPSi_sha1_calc(p, a1, func_020aaddc(a1));
+    CPSi_sha1_calc(p, a1, Runtime_GetStringLength(a1));
     CPSi_sha1_calc(p, context, 0x30);
     CPSi_sha1_calc(p, context + 0x34, 0x40);
     CPSi_sha1_result(p, local);

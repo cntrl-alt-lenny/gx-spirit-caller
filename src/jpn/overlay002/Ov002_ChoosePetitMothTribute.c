@@ -6,10 +6,10 @@ enum { SCREEN_PICK_TRIBUTE = 0x28 };
 extern char *Card_GetName(int id);
 extern void Ov002_FormatText(char *destination, int format, const char *replacement);
 extern void Ov002_ShowPrompt(int player, int text);
-extern void func_ov002_02259204(Ov002AiFilter filter);
+extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_FilterPetitMothTribute(int player, int area, int index);
-extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
+extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
 
 int Ov002_ChoosePetitMothTribute(void) {
     char message[256];
@@ -22,7 +22,7 @@ int Ov002_ChoosePetitMothTribute(void) {
             Ov002_FormatText(buffer, 0xd1, Card_GetName(SUMMON.card));
             Ov002_FormatText(message, (int)buffer, Card_GetName(PETIT_MOTH));
             Ov002_ShowPrompt(SUMMON.player, (int)message);
-            func_ov002_02259204(Ov002_FilterPetitMothTribute);
+            Ov002_StartKind7LocalSelection(Ov002_FilterPetitMothTribute);
         }
         gOv002_Summon_Phase.phase++;
         return 0;

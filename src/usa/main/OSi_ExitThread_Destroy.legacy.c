@@ -3,7 +3,7 @@
 
 extern OSThread **gOsCurrentThreadPtr;
 extern void OSi_UnlockAllMutex(OSThread *thread);
-extern void *OSi_RemoveSpecifiedLinkFromQueue(void *list, void *target);
+extern OSThread *OSi_RemoveSpecifiedLinkFromQueue(OSThreadQueue *list, OSThread *target);
 extern void OSi_RemoveThreadFromList(OSThread *thread);
 extern void OS_RescheduleThread(void);
 extern void OS_HaltForever(void);

@@ -2,8 +2,6 @@
 
 extern void Task_Invoke(void *block);
 
-#define LOAD(request) ((BackgroundLoad *)(request)->out)
-
 /* Queues a load. One already queued for the same place is replaced. */
 int LoadQueue_AddOrReplace(ScriptLoadRequest *request) {
     ScriptShared *shared = &gScriptShared;
@@ -25,10 +23,10 @@ int LoadQueue_AddOrReplace(ScriptLoadRequest *request) {
                 break;
             case LOAD_BACKGROUND:
             case LOAD_SPRITE:
-                found = entry->type == request->type && LOAD(entry)->layer == LOAD(request)->layer &&
-                    LOAD(entry)->tileOffset == LOAD(request)->tileOffset &&
-                    LOAD(entry)->paletteOffset == LOAD(request)->paletteOffset &&
-                    LOAD(entry)->useExtendedPalette == LOAD(request)->useExtendedPalette;
+                found = entry->type == request->type && entry->out->layer == request->out->layer &&
+                    entry->out->tileOffset == request->out->tileOffset &&
+                    entry->out->paletteOffset == request->out->paletteOffset &&
+                    entry->out->useExtendedPalette == request->out->useExtendedPalette;
                 break;
             }
             if (found) {

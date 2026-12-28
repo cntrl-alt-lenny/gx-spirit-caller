@@ -2,7 +2,7 @@
 
 /* Loads the small picture of a pack to one of the OPENING_SLOTS places. */
 void Ov008_LoadSmallPackPicture(int row, int slot) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     char path[32];
 
     if (gSharedState.version == 0) {

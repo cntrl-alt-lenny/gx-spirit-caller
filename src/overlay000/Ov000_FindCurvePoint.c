@@ -2,9 +2,8 @@
  * FX(1). */
 #include "game/ov000_story.h"
 
-typedef struct {
-    int m[16];
-} Matrix44;
+#include "game/matrix44.h"
+
 extern Matrix44 gOv000_HermiteMatrix;
 extern void MTX_Concat44(Matrix44 *left, Matrix44 *right, Matrix44 *out);
 extern void MTX_TransApply44(Matrix44 *src, Matrix44 *dst, int x, int y, int z);

@@ -10,7 +10,7 @@ extern char gHttpLineEnd[]; /* "\r\n" */
 extern char gHttpHeaderSeparator[]; /* ": " */
 extern char gHttpKeyValueSeparator[]; /* "=" */
 extern char gHttpFormFieldSeparator[]; /* "&" */
-extern int func_020aace8(const char *s); /* the length of a text */
+extern int Runtime_GetStringLength(const char *s); /* the length of a text */
 
 /* strstr for plain text. */
 #define FIND(s, n) ((char *)strstr((u8 *)(s), (const u8 *)(n)))
@@ -35,7 +35,7 @@ int DwcHttp_ParseResponse(DwcHttp *http, int statusOnly) {
     if (headerEnd == 0) {
         return 0;
     }
-    bodyEnd = headerEnd + 4 + func_020aace8(headerEnd + 4);
+    bodyEnd = headerEnd + 4 + Runtime_GetStringLength(headerEnd + 4);
     /* value is the first space here, not a field's value; the status is the three digits after
      * it. */
     value = FIND(text, gHttpStatusSeparator);
@@ -78,7 +78,7 @@ int DwcHttp_ParseResponse(DwcHttp *http, int statusOnly) {
             *valueEnd = savedValueEnd;
             return 0;
         }
-        cursor = value + func_020aace8(value) + 2;
+        cursor = value + Runtime_GetStringLength(value) + 2;
         *colon = savedSeparator;
         *valueEnd = savedValueEnd;
     }
@@ -106,7 +106,7 @@ int DwcHttp_ParseResponse(DwcHttp *http, int statusOnly) {
             }
             return 0;
         }
-        cursor = value + func_020aace8(value) + 1;
+        cursor = value + Runtime_GetStringLength(value) + 1;
         *separator = savedSeparator;
         if (valueEnd != 0) {
             *valueEnd = savedValueEnd;

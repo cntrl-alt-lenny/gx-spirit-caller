@@ -6,7 +6,7 @@ extern struct State gOv002_Chain;
 
 extern void Ov002_ShowFieldTargetPrompt(Ov002Effect *self, Ov002Effect *arg1);
 extern int Ov002_EffectFitsSlot(Ov002Effect *effect, int player, int slot);
-extern int Ov002_CountFittingSlots(void *effect);
+extern int Ov002_CountFittingSlots(Ov002Effect *effect);
 extern void Ov002_StartSlotSelection(int player, int selectionCard, int filter);
 extern int Ov002_IsTargetPicked(void);
 int Ov002_ChoosePlayerFieldTarget(Ov002Effect *self, Ov002Effect *arg1) {

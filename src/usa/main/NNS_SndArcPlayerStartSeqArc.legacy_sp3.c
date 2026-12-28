@@ -1,5 +1,5 @@
 #include <nnsys/snd_arc.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 extern void *NNS_SndArcGetSeqArcInfo(int idx); /* starts with the file number */
 extern void *NNSi_SndSeqArcGetSeqInfo(void *seqArc, int index); /* a SndSeqArcSeqInfo, or 0 */
@@ -13,7 +13,7 @@ int NNS_SndArcPlayerStartSeqArc(SndHandle *handle, int seqArcNo, int index) {
     if (arcInfo == 0) {
         return 0;
     }
-    void *seqArc = (void *)NNS_SndArcGetFileAddress(*arcInfo);
+    void *seqArc = NNS_SndArcGetFileAddress(*arcInfo);
     if (seqArc == 0) {
         return 0;
     }

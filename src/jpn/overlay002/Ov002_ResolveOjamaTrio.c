@@ -1,7 +1,7 @@
 #include "../game/ov002_chain.h"
 
 extern unsigned int gOv002_OjamaTokenIds[];
-extern int Ov002_CanActivateEffect(void *effect, void *context);
+extern int Ov002_CanActivateEffect(Ov002Effect *effect, Ov002Effect *context);
 extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);

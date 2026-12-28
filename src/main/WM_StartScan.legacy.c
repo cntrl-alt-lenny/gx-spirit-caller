@@ -1,24 +1,18 @@
-#include <nitro/wm.h>
+#include "game/wireless_library.h"
 
-typedef struct {
-    int f0;
-    unsigned short f4;
-    unsigned short f6;
-    unsigned char b[6];
-} Msg;
+#include <nitro/wm.h>
 
 typedef struct {
     unsigned short type;
     unsigned short f2;
-    int f4;
+    void *f4;
     unsigned short f8;
     unsigned char b[6];
 } Packet;
 
-extern int WMi_SendCommandDirect(Packet *command, int size);
 extern void WMi_SetCallbackTable(int index, int callback);
 
-int WM_StartScan(int callback, Msg *msg) {
+int WM_StartScan(WmCallback callback, WmScanParameter *msg) {
     Packet pkt;
     int rc;
 
@@ -29,23 +23,23 @@ int WM_StartScan(int callback, Msg *msg) {
     if (msg == 0) {
         return 6;
     }
-    if (msg->f0 == 0) {
+    if (msg->foundParent == 0) {
         return 6;
     }
-    if (msg->f4 < 1 || msg->f4 > 14) {
+    if (msg->channel < 1 || msg->channel > 14) {
         return 6;
     }
-    WMi_SetCallbackTable(10, callback);
+    WMi_SetCallbackTable(10, (int)callback);
     pkt.type = 10;
-    pkt.f2 = msg->f4;
-    pkt.f4 = msg->f0;
-    pkt.f8 = msg->f6;
-    pkt.b[0] = msg->b[0];
-    pkt.b[1] = msg->b[1];
-    pkt.b[2] = msg->b[2];
-    pkt.b[3] = msg->b[3];
-    pkt.b[4] = msg->b[4];
-    pkt.b[5] = msg->b[5];
+    pkt.f2 = msg->channel;
+    pkt.f4 = msg->foundParent;
+    pkt.f8 = msg->time;
+    pkt.b[0] = msg->mac[0];
+    pkt.b[1] = msg->mac[1];
+    pkt.b[2] = msg->mac[2];
+    pkt.b[3] = msg->mac[3];
+    pkt.b[4] = msg->mac[4];
+    pkt.b[5] = msg->mac[5];
     rc = WMi_SendCommandDirect(&pkt, 16);
     if (rc == 0) {
         rc = 2;

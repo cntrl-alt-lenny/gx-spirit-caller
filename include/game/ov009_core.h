@@ -8,6 +8,7 @@
 #ifndef GAME_OV009_CORE_H_
 #define GAME_OV009_CORE_H_
 
+#include "game/card_files.h"
 #include "scene2d.h"
 #include "script_player.h"
 
@@ -128,7 +129,7 @@ extern Dialog gOv009_Dialog;
 extern Display gOv009_Display;
 extern Keypad gOv009_Keypad;
 extern Password gOv009_Password;
-extern int gOv009_GameText[15];     /* the loaded texts of the game */
+extern CardFiles gOv009_GameText;     /* the loaded texts of the game */
 extern char gOv009_FontBuffer[];
 
 extern SpriteFiles gOv009_DisplayFiles, gOv009_KeypadFiles;

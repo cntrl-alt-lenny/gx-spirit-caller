@@ -4,7 +4,7 @@ extern int Dwc_UpdateConnectionStatus(void);
 struct WifiSession;
 extern int Wifi_CaptureError(struct WifiSession *session);
 
-int Wifi_CaptureConnectionError(void *p) {
+int Wifi_CaptureConnectionError(struct WifiSession *p) {
     int kind = Dwc_UpdateConnectionStatus();
     if (kind == 4) goto end;
     if (kind != 7 && kind != 8) goto end;

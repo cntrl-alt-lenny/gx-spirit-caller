@@ -14,5 +14,5 @@ void Ov004_LeaveForDuel(WifiTask *task) {
     } else {
         Ov004_SetNextScreen(SCREEN_DUEL);
     }
-    Task_EndNode(task);
+    Task_EndNode(&task->node);
 }

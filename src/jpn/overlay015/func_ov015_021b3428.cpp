@@ -1,132 +1,176 @@
-/* The mail screen: the list of mails, the text of the chosen one, and the fades between them.
- * __sinit_ov015_021b5a28 constructs gOv015_MailScreen and registers its destructor. */
-#include <runtime/sinit.h>
+/* The mail screen: the list of the messages, the text of the chosen one, and the way between them.
+ *
+ * Main keeps the last 80 messages, six bytes each: which one it is, who sent it, and whether the
+ * player has seen it. The subjects and texts are in /Mail. The list is overlay 5's, a tree without
+ * branches whose item n is message n, the newest one first.
+ *
+ * On the lower screen BG0 shows the list or a message and BG1 the title. A message is a picture as
+ * high as its text; the map repeats every 32 rows of tiles, and while the text scrolls, the rows
+ * that come into view are copied to video memory.
+ *
+ * C++ like the original: __sinit_ov015_021b5a28 constructs gOv015_MailScreen and registers its
+ * destructor. */
 #include <nitro/fs.h>
-#include <nitro/gx_load.h>
 #include <nitro/os_cache.h>
 #include <nitro/std.h>
+#include <runtime/sinit.h>
 #include <runtime/string_size.h>
 
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef volatile unsigned short vu16;
-typedef volatile unsigned int vu32;
+extern "C" {
+#include "game/card_files.h"
+#include "../game/ov015_core.h"
+}
 
-struct DestructorRecord { void *next; void (*destructor)(void *); void *object; };
-struct Heap { void *vtable; int a, b, state; };
-struct Rect { short left, top, right, bottom; };
-struct Area { short x, y, w, h; };
+/* A message in the saved game. */
 struct Mail {
-    u16 text : 8, group : 8;
-    u16 unk2;
-    u16 icon : 1, opened : 1, listed : 1, extra : 7, rest : 6;
+    u16 message : 8;                /* its row in the files */
+    u16 group : 8;                  /* always 0 */
+    u16 unk2;                       /* likely the day it came, from SysWork_GetDay */
+    u16 isNew : 1;                  /* until Mail_ClearDayMarks clears it for all of them */
+    u16 opened : 1;
+    u16 listed : 1;
+    u16 sender : 7;                 /* a duelist, 0 for nobody */
+    u16 : 6;
 };
-struct Item { int id, parent, next, used, group, text, unk18; };
-struct Items {
-    void *file;
-    int unk4;
-    Item *items;
-    int unkc;
-    u16 *states;
-    int unk14;
-    u32 changed : 1, rest : 31;
+
+/* A row of the index file; sizes and offsets in bytes. */
+struct MailIndex {
+    int subjectOffset, subjectSize;
+    int textOffset, textSize;
 };
-struct ItemFile { char tag[4]; int count, size; Item first; Item items[1]; };
-struct List {
-    Items *items;
-    int unk4, unk8;
-    Rect window;
-    u16 width, height;
-    int tiles, unk1c, map;
-    u16 palette, unk26;
-    void *hits;
-    int *ids;
-    int x, y;
-    u16 sprites, spacing;
-    void *cells;
-    int *images;
-    void *archive;
-    int *palettes;
-    int remaining, duration, direction, start;
-    u16 background : 2, dirty : 1, unk5c : 1, icons : 2, levels : 4, rest : 6;
-    u16 unk5e;
-    void *rows;
-    void (*touched)(int, Rect *);
-    int (*moved)(void);
-    int (*text)(int, int *, int *);
-};
-struct ScrollBar {
-    int unk0, offset, travel, half, top, unk14, dragging;
-    char unk1c[0x18];
-    Rect areas[5];
-    int max, min, page, value, unk6c;
-    u32 moved : 1, disabled : 1, rest : 30;
-    int images[6];
-    int held[6];
-};
-struct Button {
-    int images[2];
-    int mode, state, trigger;
-    void (*callback)(int);
-    int target;
-    short x, y;
-    u16 w, h;
-};
-struct Animation { int unk0, unk4, playing; int unk[8]; int image; int unk30[9]; };
-struct Cursor {
-    Animation animation;
-    Rect window;
-    int value, min, max, mode;
-    short step, unk6e;
-    int timer;
-    u32 disabled : 1, rest : 31;
-};
-struct Sprites { int index; u16 first, last, previous, other, unkc, saved; int unk10, active; };
-struct Oam { u32 attr01, attr2; };
-struct Bank { Sprites sprites; int unk18; Oam entries[128]; };
-struct Loader { int unk[7]; char unk1c[0x10]; };
-struct Archive { u16 count; char unk2[2]; char *data; };
-struct Picture {
-    u16 width, height;
-    short rows[32];
-    short scroll, previous;
-    u16 step, repeat;
+
+/* The open message as a picture with 256 colours. */
+#define TEXT_WIDTH 26               /* tiles */
+#define TILE_SIZE_256 64
+struct MessagePicture {
+    u16 width, height;              /* tiles */
+    short rows[MAP_COLUMNS];        /* which row of the picture each row of the map holds */
+    short y, oldY;                  /* how far it is scrolled, in pixels */
+    u16 speed, heldFrames;          /* of scrolling with the keys */
     char *tiles;
 };
-struct Screen {
-    int mode;           /* 1, 2: list; 4, 5: text; 3, 6: fades out of them */
-    int chosen;
-    int fadeLength, fade;
-    Bank banks[2];
-    ScrollBar *bar;
-    int listScroll;
-    Button button;
-    Items *items;
-    List *list;
-    ItemFile *file;
-    Cursor cursor;
-    char unk8f8[0x58];
-    Loader loader;
-    int cellTask, imageTask;
-    Archive *archive;
-    int *layout;
-    int images[3];
-    Animation animation;
-    Picture picture;
-    int text[15];       /* text[0] holds the language */
-    int *table;         /* four words a row: offset of the title, -, offset and size of the text */
-    char *strings;
-    int unka80;
-    u32 redraw : 1, reselect : 1, back : 1, next : 1, rest : 28;
+
+/* The two pages come and go in turn. */
+enum {
+    PAGE_LIST_COMES = 1, PAGE_LIST, PAGE_LIST_GOES, PAGE_MESSAGE_COMES, PAGE_MESSAGE,
+    PAGE_MESSAGE_GOES
 };
+/* Icons of a row: numbers in MailScreen.iconCells. */
+enum { ICON_NEW, ICON_OPENED, ICON_CLOSED, ICONS };
+#define ICONS_PER_ROW 2
 
-/* The destructor's record comes first, so mwccarm reaches the screen through it. */
+struct MailScreen {
+    int page;
+    int chosen;                     /* the message under the cursor; only written after a touch */
+    int fadeLength, fade;
+    SpriteList spriteLists[2];      /* 0x010: upper and lower screen */
+    RangeScrollBar *bar;            /* 0x848 */
+    int listScroll;                 /* while a message is open */
+    TouchButton button;             /* 0x850 */
+    Tree *tree;
+    TreeList *list;
+    TreeFile *file;                 /* 0 when there are no messages */
+    Cursor cursor;                  /* 0x880 */
+    char unk8f8[0x58];
+    AnimationControl control;       /* 0x950: set up, but not used */
+    void *animationFile, *cellFile;
+    AnimationBank *animationBank;   /* 0x984 */
+    CellBank *cellBank;
+    void *iconCells[ICONS];
+    CellAnimation newIcon;          /* 0x998: "NEW" flashes */
+    MessagePicture picture;         /* 0x9ec */
+    CardFiles gameText;              /* 0xa3c: the first word is the language */
+    MailIndex *index;               /* 0xa78 */
+    char *subjects;
+    int unka80;
+    u32 redraw : 1;
+    u32 findCursor : 1;             /* puts the cursor on the chosen message; never set */
+    u32 back : 1;                   /* the button or B */
+    u32 next : 1;                   /* A or a touch, or the end of a fade */
+    u32 : 28;
+};                                  /* 0xa88 bytes */
+
+/* The entry of the screen in the list of destructors. It comes first, and mwccarm reaches the
+ * screen through it. */
+struct DestructorRecord {
+    void *next;
+    void (*destructor)(void *);
+    void *object;
+};
 DestructorRecord gOv015_MailScreenDestructor;
-Heap gOv015_Allocator;
-/* One object: Ov015_StartMail clears it with one size, and its destructor destroys cursor and
- * button. */
-Screen gOv015_MailScreen;
+Allocator gOv015_Allocator;
+MailScreen gOv015_MailScreen;
 
+/* Texts of the game. */
+enum { TEXT_NO_MAIL = 0x6ff };
+
+/* The list, in pixels. */
+#define LIST_LEFT 12
+#define LIST_TOP 36
+#define LIST_BOTTOM 187
+#define LIST_HEIGHT (LIST_BOTTOM - LIST_TOP)
+#define BAR_X 228
+
+#define SCREEN_FADE FRAMES(20)
+#define PAGE_FADE FRAMES(16)
+#define FULL_WEIGHT 31              /* of a layer that is mixed with others */
+
+#define SET_PLANES(reg, planes) (reg) = ((reg) & ~PLANES_MASK) | PLANES(planes)
+
+extern "C" {
+extern struct {
+    char pad00[0xa4];
+    u16 count;
+} data_0210686c;                    /* a part of the saved game: how many messages there are */
+extern char gSave_Name[];        /* another one, Save.name */
+extern int gGxDmaChannel;           /* the DMA channel for video memory; -1: copy without DMA */
+extern const char gOv015_LanguageMark[];                    /* "#" */
+
+void *Task_PostLocked(int size, int alignment, int group);      /* allocates */
+char *STD_SearchString(char *text, const char *pattern);
+/* An open file of game/file_system.h, which cannot be included here. */
+struct FsFile {
+    char unk00[0x48];
+};
+int File_Read(FsFile *file, void *dst, int length);      /* reads from a file */
+Mail *Mail_Get(int index);                             /* message 0 is the newest one */
+char *Duelist_GetShortName(int duelist);                           /* the first name */
+/* The first only finds out where a text ends, for Text_GetEndPoint; the second draws it into tiles
+ * with 256 colours. */
+void Text_Measure(TextState *text, char *string, int x, int y, int size);
+void Text_Draw8bpp(TextState *text, char *string, char *tiles, int x, int y, int size);
+void Vram_BeginSubBgPaletteLoad(void);           /* before and after GXS_LoadBGExtPltt */
+void Vram_EndSubBgPaletteLoad(void);
+
+void Ov015_GetMailPath(char *path, int file);
+void Ov015_LoadSubjects(MailIndex **index, char **subjects);
+char *Ov015_GetSubject(int message);
+int Ov015_ReadMessage(int message, void *dest);
+int Ov015_GetListScrollMax(void);
+int Ov015_InsertPlayerName(char *dest, char *src);
+void Ov015_OpenMail(int id, char **tiles);
+void Ov015_DrawNoMail(void);
+void Ov015_CloseMail(char **tiles);
+char *Ov015_GetMailRow(int id, int *newIcon, int *letterIcon);
+void Ov015_OnReturnButton(int state);
+void Ov015_OnRowTouched(int id, ScrollBarArea *row);
+struct SoundEntry;
+struct SoundEntry *Ov015_OnListScrolled(void);
+int Ov015_UpdateList(SpriteManager *manager, Sprite **out);
+void Ov015_ReadListKeys(void);
+int Ov015_DrawList(SpriteManager *manager, Sprite **out);
+int Ov015_UpdateMessage(SpriteManager *manager, Sprite **out);
+void Ov015_ReadMessageKeys(void);
+int Ov015_FadeLayerOut(int time);
+int Ov015_FadeLayerIn(int time);
+int Ov015_RunMailScene(void);
+int Ov015_RunSendMailScene(void);
+MailScreen *Ov015_DestructMailScreen(MailScreen *screen);
+void __sinit_ov015_021b5a28(void);
+}
+
+/* The control register of a layer. The code reads it, changes one part and puts it together again,
+ * so there must have been inline functions like these. */
 enum ScreenSize { SCREEN_256x256, SCREEN_512x256, SCREEN_256x512, SCREEN_512x512 };
 enum ColorMode { COLOR_16, COLOR_256 };
 enum ScreenBase { SCREEN_BASE_0000, SCREEN_BASE_0800, SCREEN_BASE_F800 = 31 };
@@ -144,269 +188,132 @@ union BgControl {
         u16 screenSize : 2;
     };
 };
-struct TextState { u32 a, b; char unk8[0x14]; u32 low1c : 8, rest1c : 24; char unk20[4]; u32 low24 : 17, mid24 : 4, high24 : 11; };
-struct Settings { int unk0; u32 language : 3, rest : 29; };
-struct Keys { char unk0[0x52]; u16 held, pressed, repeated; };
-struct Game { char unk0[0xb6c]; int step; };
-struct Options { char unk0[0x1c]; int heap; };
-struct Records { char unk0[0xa4]; u16 count; };
 
-extern "C" {
-typedef int (*Step)(void);
-extern TextState gTextState;
-extern Settings gSave;
-extern Keys gKeys;
-extern Game gSharedState;
-extern Options gMemoryState;
-extern Records data_0210686c;
-extern int gGxDmaChannel;
-extern char gSave_Name[];
-extern Items gOv005_Tree;
-extern List gOv005_TreeList;
-extern ScrollBar gOv015_ScrollBar;
-extern const char *gOv015_MailFiles[];
-extern Step gOv015_MailSteps[];
-extern const char gOv015_LanguageMark[];
-
-void Fill32(int value, void *dest, int size);
-void Copy32(const void *src, void *dest, int size);
-void Task_Invoke(void *p);
-void Task_InvokeLocked(void *p);
-void *Task_PostLocked(int size, int align, int flags);
-void *Vram_GetBankBaseCD(void);
-void Text_LoadHalfWidthFonts(int mask);
-void Palette_MakeGradient(u16 *dest, u16 first, u16 second);
-void Text_SetColours(u32 color, u32 shadow);
-void Text_InitArea(TextState *text, int width, int height);
-void Text_SetLanguage(int language);
-void Text_GetEndPoint(TextState *text, int *x, int *y);
-int Text_Measure(TextState *text, char *s, int x, int y, int size);
-void Text_DrawWithOutline(TextState *text, char *s, char *dest, int x, int y, int size);
-void Text_Draw8bpp(TextState *text, char *s, char *dest, int x, int y, int size);
-int Text_GetWidth(char *s, int size);
-void Screen_Reset(void);
-void SpriteList_Create(int flags);
-u32 Touch_IsHeld(void);
-Mail *Mail_Get(int index);
-char *Duelist_GetShortName(int id);
-int CardData_SetWork(int *text);
-char *GameText_Get(int id);
-struct SoundEntry;
-struct SoundEntry *Sound_PlayEffect(int id, int volume, int pan, int flag);
-void File_Read(void *file, void *dest, int size);
-void NNS_FndInitAllocatorForExpHeap(Heap *heap, int a, int b);
-int NNS_G2dGetAnimSequenceByIdx(Archive *archive, u32 index);
-int NNS_G2dGetCellDataByIdx(int *layout, u32 index);
-void NNS_G2dInitAnimCtrl(Loader *loader);
-void NNS_G2dResetOamManagerBuffer(Sprites *sprites);
-void NNS_G2dApplyOamManagerToHW(Sprites *sprites);
-int NNS_G2dEntryOamManagerOam(Sprites *sprites, Oam *entries, u16 count);
-int G2d_ReserveSpriteSlots(Sprites *sprites, u16 first, u16 count, int side);
-void NNS_G2dInitOamManagerModule(void);
-void NNS_G2dSetCellAnimationSpeed(Animation *animation, int speed);
-int NNS_G2dTickCellAnimation(Animation *animation, int time);
-void NNS_G2dInitCellAnimation(Animation *animation, int cell, int *layout);
-void GXx_SetMasterBrightness_(int reg, int level);
-void GX_SetGraphicsMode(u32 a, u32 b, u32 c);
-void GX_DispOn(void);
-int GX_DisableBankForLCDC(void);
-void GX_SetBankForSubBGExtPltt(u16 bank);
-void GX_SetBankForSubOBJ(u16 bank);
-void GX_SetBankForSubBG(u16 bank);
-void GX_SetBankForLCDC(int banks);
-void GX_SetBankForBGExtPltt(u16 bank);
-void GX_SetBankForOBJ(u16 bank);
-void GX_SetBankForBG(int mode);
-void G2x_SetBlendAlpha_(int reg, int first, int second, int a, int b);
-void Vram_EndSubBgPaletteLoad(void);
-void Vram_BeginSubBgPaletteLoad(void);
-void MIi_CpuClearFast(int value, int dest, int size);
-void MI_CpuFill8(void *dest, int value, int size);
-char *STD_SearchString(char *s, const char *part);
-void *File_Load(const char *path, int align, int flags);
-void Ov005_ClearTree(Items *items);
-void Ov005_FreeTree(Items *items);
-ItemFile *Ov005_MakeFlatTree(Items *items, int count);
-int Ov005_CountShownItems(Items *items, int level);
-void Ov005_SetItemState(Items *items, int id, int state);
-int Ov005_GetItemValue(Items *items, int id);
-int Ov005_GetItemGroup(Items *items, int id);
-void Ov005_SetItemValue(Items *items, int id, int text, int group);
-void Ov005_InitTreeList(List *list, Items *items, const Rect *window, int background, int palette, int (*text)(int, int *, int *));
-void Ov005_ReadTreeRows(List *list);
-int Ov005_UpdateTreeList(List *list, int time, Sprites *sprites, Oam **out);
-void Ov005_SendTreeListScroll(List *list);
-void Ov005_FreeTreeList(List *list);
-void Ov005_SetTreeListPosition(List *list, int x, int y);
-void Ov005_GetTreeListPosition(List *list, int *x, int *y);
-void Ov005_DrawTreeList(List *list);
-void Ov005_WriteTreeListMap(List *list);
-int Ov005_GetVisibleRowCount(List *list);
-int Ov005_GetRowHeight(List *list);
-int Ov005_GetItemInRow(List *list, int row);
-void Ov005_ScrollTreeListUp(List *list, int time);
-void Ov005_ScrollTreeListDown(List *list, int time);
-void Ov005_SetTouchCallback(List *list, void (*touched)(int, Rect *));
-void Ov005_SetScrollCallback(List *list, struct SoundEntry *(*moved)(void));
-void Ov005_SetTreeListIcons(List *list, int icons, int *images, Archive *archive, int *palettes);
-void Ov015_ClearScrollBar(ScrollBar *bar);
-int Ov015_GetScrollValue(ScrollBar *bar);
-void Ov015_SetScrollValue(ScrollBar *bar, int value);
-void Ov015_SetScrollRange(ScrollBar *bar, int min, int max);
-int Ov015_GetScrollMin(ScrollBar *bar);
-int Ov015_GetScrollMax(ScrollBar *bar);
-void Ov015_SetScrollPage(ScrollBar *bar, int page);
-int Ov015_CanScroll(ScrollBar *bar);
-void Ov015_PlaceScrollBarPart(ScrollBar *bar, int part, int x, int y);
-void Ov015_SetScrollBarCells(ScrollBar *bar, int *layout, u16 *ids);
-int Ov015_UpdateScrollBar(ScrollBar *bar, Sprites *sprites, Oam **out);
-void Ov015_ConstructButton(Button *button);
-void Ov015_DestructButton(Button *button);
-void Ov015_ClearButton(Button *button);
-void Ov015_SetButtonCallback(Button *button, void (*callback)(int), int target);
-void Ov015_SetButtonKind(Button *button, int mode);
-void Ov015_SetButtonArea(Button *button, u16 x, u16 y, u16 w, u16 h);
-void Ov015_SetButtonCells(Button *button, int *layout, u16 *ids);
-int Ov015_UpdateButton(Button *button, Sprites *sprites, Oam **out);
-void Ov015_InitSpriteProxies(void);
-int Ov015_DrawTitle(int kind, int bank, const Area *area, int tile, int palette);
-void Ov015_ClearTiles(int bank, int first, int count);
-int Ov015_ClearMap(int bank);
-void Ov015_LoadBackground(u32 layer, int side, u32 file);
-void Ov015_LoadSpriteGraphics(int side, int a, int b);
-void Ov015_LoadSpriteBanks(int *cellTask, int *imageTask, Archive **archive, int **layout);
-void Ov015_WriteMap(int bank, const Area *area, int tile, int palette);
-void Ov015_ConstructCursor(Cursor *cursor);
-void Ov015_DestructCursor(Cursor *cursor);
-void Ov015_InitCursor(Cursor *cursor, Archive *archive, int *layout);
-void Ov015_SetCursorArea(Cursor *cursor, const Rect *window);
-void Ov015_SetCursorRange(Cursor *cursor, int min, int max);
-int Ov015_UpdateCursor(Cursor *cursor, int time, Sprites *sprites, Oam **out);
-int Ov015_MoveCursorUp(Cursor *cursor);
-int Ov015_MoveCursorDown(Cursor *cursor);
-void Ov015_SetCursorRow(Cursor *cursor, int value);
-void Ov015_GetMailPath(char *path, int file);
-void Ov015_LoadSubjects(int **table, char **strings);
-char *Ov015_GetSubject(int index);
-int Ov015_ReadMessage(int index, void *dest);
-int Ov015_GetListScrollMax(void);
-int Ov015_InsertPlayerName(char *dest, char *src);
-void Ov015_OpenMail(int id, char **tiles);
-void Ov015_DrawNoMail(void);
-void Ov015_CloseMail(char **tiles);
-int Ov015_GetMailRow(int id, int *icon, int *color);
-void Ov015_OnReturnButton(int state);
-void Ov015_OnRowTouched(int id, Rect *row);
-struct SoundEntry *Ov015_OnListScrolled(void);
-int Ov015_UpdateList(Sprites *sprites, Oam **out);
-void Ov015_ReadListKeys(void);
-int Ov015_DrawList(Sprites *sprites, Oam **out);
-int Ov015_UpdateMessage(Sprites *sprites, Oam **out);
-void Ov015_ReadMessageKeys(void);
-int Ov015_FadeLayerOut(int time);
-int Ov015_FadeLayerIn(int time);
-int Ov015_StartMail(void);
-int Ov015_LoadMailGraphics(void);
-int Ov015_FadeMailIn(void);
-int Ov015_UpdateMail(void);
-int Ov015_FadeMailOut(void);
-int Ov015_FinishMail(void);
-int Ov015_RunMailScene(void);
-int Ov015_RunSendMailScene(void);
-Screen *Ov015_DestructMailScreen(Screen *screen);
-void __sinit_ov015_021b5a28(void);
+static inline BgControl getSubBg0Control(void) {
+    return *(volatile BgControl *)&REG_DB_BG0CNT;
 }
 
-static inline BgControl getSubBg0Control(void) { return *(volatile BgControl *)0x04001008; }
-static inline void setSubBg0Control(ScreenSize size, ColorMode color, ScreenBase screen, CharBase chars, ExtPalette ext) {
-    *(vu16 *)0x04001008 = (u16)((*(vu16 *)0x04001008 & 0x43) | (size << 14) | (color << 7) | (screen << 8) | (chars << 2) | (ext << 13));
+static inline void setSubBg0Control(ScreenSize size, ColorMode color, ScreenBase screen,
+    CharBase chars, ExtPalette ext) {
+    REG_DB_BG0CNT = (u16)((REG_DB_BG0CNT & BGCNT_KEEP) | (size << 14) | (color << 7)
+        | (screen << 8) | (chars << 2) | (ext << 13));
 }
-static inline void setSubBg0Offset(int x, int y) { *(vu32 *)0x04001010 = (x & 0x1ff) | ((y << 16) & 0x1ff0000); }
-static inline void setPlanes(int planes) { *(vu32 *)0x04000000 = (*(vu32 *)0x04000000 & ~0x1f00) | (planes << 8); }
-static inline void setSubPlanes(int planes) { *(vu32 *)0x04001000 = (*(vu32 *)0x04001000 & ~0x1f00) | (planes << 8); }
-static inline void setCharOffset(int offset) { *(vu32 *)0x04000000 = (*(vu32 *)0x04000000 & ~0x07000000) | (offset << 24); }
-static inline void setScreenOffset(int offset) { *(vu32 *)0x04000000 = (*(vu32 *)0x04000000 & ~0x38000000) | (offset << 27); }
 
-struct ButtonImages { u16 ids[2]; };
-struct LanguageValues { u16 values[6]; };
-struct BarImages { u16 ids[6]; };
-struct Palette { u16 colors[16]; };
-/* The file's constants, 021b5974..021b59fc; mwccarm sorts them by size. */
-static const ButtonImages gOv015_ButtonCells = { { 0, 1 } };
-static const Rect cursorWindow = { 7, 36, 224, 187 };
-static const Area wholeScreen = { 0, 0, 32, 24 };
-static const Area titleArea = { 0, 1, 28, 2 };
-static const Rect listWindow = { 12, 36, 220, 187 };
-static const LanguageValues rowSpacing = { { 20, 20, 19, 20, 24, 24 } };
-static const BarImages barImages = { { 2, 3, 4, 5, 6, 7 } };
-/* The eight text colours. */
-static const Palette gOv015_TextColours = { { 0x4210, 0x7c00, 0x001f, 0x7c1f, 0x03e0, 0x7fe0, 0x03ff, 0x7fff } };
-/* The list's three pictures for each language. */
-static const u16 gOv015_ListIcons[6][3] = {
+static inline void setSubBg0Offset(int x, int y) {
+    REG_DB_BG0OFS = SCROLL_X(x) | SCROLL_Y(y);
+}
+
+/* Where the tiles and the maps of the main engine start, in steps of 0x10000. */
+static inline void setCharOffset(int offset) {
+    REG_DISPCNT = (REG_DISPCNT & ~0x07000000) | (offset << 24);
+}
+
+static inline void setScreenOffset(int offset) {
+    REG_DISPCNT = (REG_DISPCNT & ~0x38000000) | (offset << 27);
+}
+
+struct ButtonCells { u16 ids[2]; };
+struct LanguageValues { u16 values[LANGUAGES]; };
+struct BarCells { u16 ids[BAR_CELLS]; };
+struct TextColours { u16 colours[8]; char pad[16]; };
+
+/* The constants of the file; mwccarm sorts them by size. The numbers of cells and animations are
+ * those of /DataRoom/parts. */
+static const ButtonCells gOv015_ButtonCells = { { 0, 1 } };
+static const Area cursorArea = { 7, LIST_TOP, 224, LIST_BOTTOM };
+static const TileArea wholeScreen = { 0, 0, 32, 24 };
+static const TileArea titleArea = { 0, 1, 28, 2 };
+static const Area listArea = { LIST_LEFT, LIST_TOP, 220, LIST_BOTTOM };
+static const LanguageValues iconSpacing = { { 20, 20, 19, 20, 24, 24 } };
+static const BarCells barCells = { { 2, 3, 4, 5, 6, 7 } };
+/* Grey, blue, red, magenta, green, cyan, yellow and white. */
+static const TextColours gOv015_TextColours = {
+    { 0x4210, 0x7c00, 0x001f, 0x7c1f, 0x03e0, 0x7fe0, 0x03ff, 0x7fff }
+};
+/* The animation "NEW" in each language, and the cells of an open and a closed letter. */
+static const u16 gOv015_ListIcons[LANGUAGES][ICONS] = {
     { 1, 50, 49 }, { 1, 50, 49 }, { 2, 50, 49 }, { 3, 50, 49 }, { 4, 50, 49 }, { 5, 50, 49 },
 };
-/* The language's letter in the names of the mail files. */
+/* The letter of each language in the names of the files. */
 static const char gOv015_LanguageLetters[8] = "JEGFIS";
 
-/* Write the name of mail file "file" in the current language to path. */
+/* Writes the name of a mail file, MAIL_FILE_..., in the language of the game to path. */
 void Ov015_GetMailPath(char *path, int file) {
     STD_CopyString(path, gOv015_MailFiles[file]);
     *STD_SearchString(path, gOv015_LanguageMark) = gOv015_LanguageLetters[gSave.language];
 }
 
-/* Load the text table and the titles. */
-void Ov015_LoadSubjects(int **table, char **strings) {
+/* Loads the index and the subjects. */
+void Ov015_LoadSubjects(MailIndex **index, char **subjects) {
     char path[0x40];
-    Ov015_GetMailPath(path, 0);
-    *table = (int *)File_Load(path, 4, 0);
-    Ov015_GetMailPath(path, 1);
-    *strings = (char *)File_Load(path, 4, 0);
+
+    Ov015_GetMailPath(path, MAIL_FILE_INDEX);
+    *index = (MailIndex *)File_Load(path, 4, 0);
+    Ov015_GetMailPath(path, MAIL_FILE_SUBJECT);
+    *subjects = (char *)File_Load(path, 4, 0);
 }
 
-/* The title in row "index" of the text table, or 0 while the two files are not loaded. */
-char *Ov015_GetSubject(int index) {
-    Screen *screen = &gOv015_MailScreen;
-    if (gOv015_MailScreen.table == 0) return 0;
-    if (screen->strings == 0) return 0;
-    return screen->strings + screen->table[index * 4];
+/* The subject of a message, or 0 while the files are not loaded. */
+char *Ov015_GetSubject(int message) {
+    MailScreen *screen = &gOv015_MailScreen;
+
+    if (gOv015_MailScreen.index == 0) {
+        return 0;
+    }
+    if (screen->subjects == 0) {
+        return 0;
+    }
+    /* The first word of row "message"; index[message].subjectOffset does not match. */
+    return screen->subjects + ((int *)screen->index)[message * 4];
 }
 
-/* Read the text of row "index" into dest; return its size. Without dest, only the size. */
-int Ov015_ReadMessage(int index, void *dest) {
+/* Reads the text of a message into dest and returns its size; without dest, only the size. */
+int Ov015_ReadMessage(int message, void *dest) {
     char path[0x40];
-    char file[0x48];
-    Screen *screen = &gOv015_MailScreen;
-    int *row;
+    FsFile file;
+    MailScreen *screen = &gOv015_MailScreen;
+    MailIndex *row;
     int offset, size;
-    if (gOv015_MailScreen.table == 0) return 0;
-    row = &screen->table[index * 4];
-    offset = row[2];
-    size = row[3];
-    if (dest == 0) return size;
-    FS_InitFile(file);
-    Ov015_GetMailPath(path, 2);
-    FS_OpenFile(file, path);
-    FS_SeekFile(file, offset, 0);
+
+    if (gOv015_MailScreen.index == 0) {
+        return 0;
+    }
+    row = &screen->index[message];
+    offset = row->textOffset;
+    size = row->textSize;
+    if (dest == 0) {
+        return size;
+    }
+    FS_InitFile(&file);
+    Ov015_GetMailPath(path, MAIL_FILE_TEXT);
+    FS_OpenFile(&file, path);
+    FS_SeekFile(&file, offset, 0);
     DC_FlushRange(dest, 0x200);
-    File_Read(file, dest, size);
-    FS_CloseFile(file);
+    File_Read(&file, dest, size);
+    FS_CloseFile(&file);
     return size;
 }
 
-/* How far the list scrolls: its height below the window, rounded up to whole rows. */
+/* How far the list scrolls: the part that does not fit, rounded up to whole rows. */
 int Ov015_GetListScrollMax(void) {
-    int row = Ov005_GetRowHeight(gOv015_MailScreen.list);
-    int rows = Ov005_CountShownItems(gOv015_MailScreen.items, 1);
-    int max = row * rows - 151;
-    if (max < 0) max = 0;
-    else max += row - max % row;
+    int rowHeight = Ov005_GetRowHeight(gOv015_MailScreen.list);
+    int rows = Ov005_CountShownItems(gOv015_MailScreen.tree, 1);
+    int max = rowHeight * rows - LIST_HEIGHT;
+
+    if (max < 0) {
+        max = 0;
+    } else {
+        max += rowHeight - max % rowHeight;
+    }
     return max;
 }
 
-/* Copy src to dest and expand "^p" to the player's name; return the length. Without dest, only the length. */
+/* Copies src to dest with the player's name for each "^p" and returns the length; without dest,
+ * only the length. A byte with the top bit set is treated as the first of two. */
 int Ov015_InsertPlayerName(char *dest, char *src) {
-    int count = 0;
+    int length = 0;
     char c = *src;
+
     while (c != 0) {
         if (c & 0x80) {
             if (dest != 0) {
@@ -415,80 +322,91 @@ int Ov015_InsertPlayerName(char *dest, char *src) {
                 dest += 2;
             }
             src += 2;
-            count += 2;
+            length += 2;
         } else if (c == '^') {
             if (src[1] == 'p') {
-                int length = Strlen(gSave_Name);
+                int nameLength = Strlen(gSave_Name);
+
                 if (dest != 0) {
                     STD_CopyString(dest, gSave_Name);
-                    dest += length;
+                    dest += nameLength;
                 }
-                count += length;
+                length += nameLength;
                 src += 2;
             } else {
-                if (dest != 0) *dest++ = c;
+                if (dest != 0) {
+                    *dest++ = c;
+                }
                 src += 1;
-                count += 1;
+                length += 1;
             }
         } else {
-            if (dest != 0) *dest++ = c;
+            if (dest != 0) {
+                *dest++ = c;
+            }
             src += 1;
-            count += 1;
+            length += 1;
         }
         c = *src;
     }
-    return count;
+    return length;
 }
 
-/* Lay out and draw mail "id" as the text picture of the sub screen. */
+/* Draws message "id" into a new picture, *tiles, and shows its first rows in place of the list:
+ * the subject, the text, and at the right the name of the sender. */
 void Ov015_OpenMail(int id, char **tiles) {
-    Screen *screen = &gOv015_MailScreen;
+    MailScreen *screen = &gOv015_MailScreen;
     Mail *mail;
     void *vram;
     char *source;
     char *text;
-    int indent;
-    char *title;
+    int senderX;
+    char *subject;
     int width, used, i;
-    char *extra;
+    char *sender;
     int length, size;
     int x, y;
-    Area area;
+    TileArea area;
+
     mail = Mail_Get(id - 1);
-    Ov005_GetItemGroup(gOv015_MailScreen.items, id);
+    Ov005_GetItemGroup(gOv015_MailScreen.tree, id);
     vram = Vram_GetBankBaseCD();
-    title = (char *)Ov015_GetMailRow(id, 0, 0);
-    length = Ov015_ReadMessage(mail->text, 0);
+    subject = Ov015_GetMailRow(id, 0, 0);
+    length = Ov015_ReadMessage(mail->message, 0);
     source = (char *)Task_PostLocked(length, 4, 0);
     Fill32(0, source, length);
-    Ov015_ReadMessage(mail->text, source);
-    CardData_SetWork(gOv015_MailScreen.text);
-    gOv015_MailScreen.text[0] = gSave.language;
-    gOv015_MailScreen.picture.width = 26;
+    Ov015_ReadMessage(mail->message, source);
+    CardData_SetWork(&gOv015_MailScreen.gameText);
+    gOv015_MailScreen.gameText.language = gSave.language;
+    gOv015_MailScreen.picture.width = TEXT_WIDTH;
     size = Ov015_InsertPlayerName(0, source);
     text = (char *)Task_PostLocked(size + 1, 4, 0);
     MI_CpuFill8(text, 0, size + 1);
     Ov015_InsertPlayerName(text, source);
     {
         BgControl control = getSubBg0Control();
-        Ov015_ClearTiles(4, 0, 0x800);
+
+        Ov015_ClearTiles(SUB_BG0, 0, 0x800);
         control.colorMode = COLOR_256;
-        setSubBg0Control((ScreenSize)control.screenSize, (ColorMode)control.colorMode, (ScreenBase)control.screenBase,
-                         (CharBase)control.charBase, (ExtPalette)control.extPalette);
+        setSubBg0Control((ScreenSize)control.screenSize, (ColorMode)control.colorMode,
+            (ScreenBase)control.screenBase, (CharBase)control.charBase,
+            (ExtPalette)control.extPalette);
     }
-    setSubBg0Offset(0, -36);
+    setSubBg0Offset(0, -LIST_TOP);
+
+    /* How high does it get? */
     Text_InitArea(&gTextState, gOv015_MailScreen.picture.width, 0x100);
     Text_SetLanguage(gSave.language);
-    Text_Measure(&gTextState, title, 4, 1, 14);
+    Text_Measure(&gTextState, subject, 4, 1, 14);
     Text_GetEndPoint(&gTextState, &x, &y);
     Text_Measure(&gTextState, text, 4, y + 17, 14);
     Text_GetEndPoint(&gTextState, &x, &y);
-    if (mail->extra != 0) {
-        extra = Duelist_GetShortName(mail->extra);
-        used = Text_GetWidth(extra, 12);
+    if (mail->sender != 0) {
+        sender = Duelist_GetShortName(mail->sender);
+        used = Text_GetWidth(sender, 12);
         width = screen->picture.width * 8;
-        indent = used < width - 3 ? width - used - 2 : 4;
-        Text_Measure(&gTextState, extra, indent, y + 17, 12);
+        senderX = used < width - 3 ? width - used - 2 : 4;
+        Text_Measure(&gTextState, sender, senderX, y + 17, 12);
         Text_GetEndPoint(&gTextState, &x, &y);
     }
     screen->picture.height = (y + 21) >> 3;
@@ -496,135 +414,176 @@ void Ov015_OpenMail(int id, char **tiles) {
         Task_InvokeLocked(*tiles);
         *tiles = 0;
     }
-    used = (screen->picture.width * screen->picture.height) << 6;
+    used = (screen->picture.width * screen->picture.height) * TILE_SIZE_256;
     *tiles = (char *)Task_PostLocked(used, 4, 0);
     Fill32(0, *tiles, used);
+
     Text_InitArea(&gTextState, screen->picture.width, screen->picture.height);
     Text_SetColours(12, 1);
-    Text_Draw8bpp(&gTextState, title, *tiles, 4, 1, 14);
+    Text_Draw8bpp(&gTextState, subject, *tiles, 4, 1, 14);
     Text_GetEndPoint(&gTextState, &x, &y);
     Text_SetColours(15, 1);
     Text_Draw8bpp(&gTextState, text, *tiles, 4, y + 17, 14);
     Text_GetEndPoint(&gTextState, &x, &y);
-    if (x <= 4) used = y;
-    else used = y + 14;
-    if (mail->extra != 0) {
-        extra = Duelist_GetShortName(mail->extra);
-        Text_Draw8bpp(&gTextState, extra, *tiles, indent, y + 17, 12);
+    if (x <= 4) {
+        used = y;
+    } else {
+        used = y + 14;
+    }
+    if (mail->sender != 0) {
+        sender = Duelist_GetShortName(mail->sender);
+        Text_Draw8bpp(&gTextState, sender, *tiles, senderX, y + 17, 12);
         Text_GetEndPoint(&gTextState, &x, &y);
-        if (x <= 4) used = y;
-        else used = y + 12;
+        if (x <= 4) {
+            used = y;
+        } else {
+            used = y + 12;
+        }
     }
     Task_InvokeLocked(text);
-    for (i = 0; i < 32; i++) screen->picture.rows[i] = -1;
-    screen->picture.scroll = 0;
-    screen->picture.previous = 0;
-    y = used - 151;
-    if (y > 0) Ov015_SetScrollRange(screen->bar, 0, y);
-    else Ov015_SetScrollRange(screen->bar, 0, 0);
+
+    for (i = 0; i < MAP_COLUMNS; i++) {
+        screen->picture.rows[i] = -1;
+    }
+    screen->picture.y = 0;
+    screen->picture.oldY = 0;
+    y = used - LIST_HEIGHT;
+    if (y > 0) {
+        Ov015_SetScrollRange(screen->bar, 0, y);
+    } else {
+        Ov015_SetScrollRange(screen->bar, 0, 0);
+    }
     Ov015_SetScrollValue(screen->bar, 0);
-    screen->picture.step = 1;
-    screen->picture.repeat = 0;
-    Fill32(0, vram, 0x40);
-    Copy32(*tiles, (char *)vram + 0x40, screen->picture.width << 11);
-    Ov015_ClearMap(4);
+    screen->picture.speed = 1;
+    screen->picture.heldFrames = 0;
+
+    /* Tile 0 stays empty. */
+    Fill32(0, vram, TILE_SIZE_256);
+    Copy32(*tiles, (char *)vram + TILE_SIZE_256, screen->picture.width << 11);
+    Ov015_ClearMap(SUB_BG0);
     area.x = 1;
     area.y = 0;
-    area.w = screen->picture.width;
-    area.h = screen->picture.height >= 32 ? 32 : screen->picture.height;
-    Ov015_WriteMap(4, &area, 1, 0);
-    for (i = 0; i < area.h; i++) screen->picture.rows[i] = i;
+    area.width = screen->picture.width;
+    area.height = screen->picture.height >= 32 ? 32 : screen->picture.height;
+    Ov015_WriteMap(SUB_BG0, &area, 1, 0);
+    for (i = 0; i < area.height; i++) {
+        screen->picture.rows[i] = i;
+    }
     Task_InvokeLocked(source);
 }
 
-/* The list is empty: write the "nothing here" text in its place. */
+/* Writes "You have no mail." in the place of the list. */
 void Ov015_DrawNoMail(void) {
-    char *text = GameText_Get(0x6ff);
-    int width = Text_GetWidth(text, 14);
-    Area area = wholeScreen;
-    char *vram = (char *)Vram_GetBankBaseCD();
-    Text_InitArea(&gTextState, area.w, area.h);
-    Fill32(0, vram, (area.w * area.h + 1) << 5);
-    if (width >= 206) width = 16;
-    else width = ((208 - width) >> 1) + 12;
+    char *text = GameText_Get(TEXT_NO_MAIL);
+    int x = Text_GetWidth(text, 14);
+    TileArea area = wholeScreen;
+    char *tiles = (char *)Vram_GetBankBaseCD();
+
+    Text_InitArea(&gTextState, area.width, area.height);
+    Fill32(0, tiles, (area.width * area.height + 1) * TILE_SIZE);
+    if (x >= 206) {
+        x = 16;
+    } else {
+        x = ((208 - x) >> 1) + LIST_LEFT;
+    }
     Text_SetColours(15, 1);
-    Text_DrawWithOutline(&gTextState, text, vram + 32, width, 0x68, 14);
-    Ov015_WriteMap(4, &area, 1, 15);
+    Text_DrawWithOutline(&gTextState, text, tiles + TILE_SIZE, x, 104, 14);
+    Ov015_WriteMap(SUB_BG0, &area, 1, 15);
 }
 
-/* Free the text picture and give the sub screen back to the list. */
+/* Frees the picture of the message and gives the layer back to the list. */
 void Ov015_CloseMail(char **tiles) {
     BgControl control = getSubBg0Control();
-    Screen *screen = &gOv015_MailScreen;
+    MailScreen *screen = &gOv015_MailScreen;
+
     if (*tiles != 0) {
         Task_InvokeLocked(*tiles);
         *tiles = 0;
     }
     control.colorMode = COLOR_16;
-    setSubBg0Control((ScreenSize)control.screenSize, (ColorMode)control.colorMode, (ScreenBase)control.screenBase,
-                     (CharBase)control.charBase, (ExtPalette)control.extPalette);
+    setSubBg0Control((ScreenSize)control.screenSize, (ColorMode)control.colorMode,
+        (ScreenBase)control.screenBase, (CharBase)control.charBase,
+        (ExtPalette)control.extPalette);
     screen->redraw = 1;
     Ov005_ReadTreeRows(screen->list);
 }
 
-/* The list's text callback: title, icon and colour of mail "id". */
-int Ov015_GetMailRow(int id, int *icon, int *color) {
+/* What the list shows for message "id": the subject and two icons. */
+char *Ov015_GetMailRow(int id, int *newIcon, int *letterIcon) {
     Mail *mail;
-    int title;
-    Ov005_GetItemValue(gOv015_MailScreen.items, id);
-    Ov005_GetItemGroup(gOv015_MailScreen.items, id);
-    if (id == 0) return 0;
+    char *subject;
+
+    Ov005_GetItemValue(gOv015_MailScreen.tree, id);
+    Ov005_GetItemGroup(gOv015_MailScreen.tree, id);
+    if (id == 0) {
+        return 0;
+    }
     mail = Mail_Get(id - 1);
-    title = (int)Ov015_GetSubject(mail->text);
-    if (icon) {
-        if (mail->icon == 1) *icon = 0;
-        else *icon = 0x3fff;
+    subject = Ov015_GetSubject(mail->message);
+    if (newIcon) {
+        if (mail->isNew == 1) {
+            *newIcon = ICON_NEW;
+        } else {
+            *newIcon = NO_ICON;
+        }
     }
-    if (color) {
-        if (mail->opened == 1) *color = 1;
-        else *color = 2;
+    if (letterIcon) {
+        if (mail->opened == 1) {
+            *letterIcon = ICON_OPENED;
+        } else {
+            *letterIcon = ICON_CLOSED;
+        }
     }
-    return title;
+    return subject;
 }
 
-/* The button's callback: go back. */
 void Ov015_OnReturnButton(int state) {
     gOv015_MailScreen.back = 1;
 }
 
-/* The list's touch callback: choose the touched row, or open it if it is chosen already. */
-void Ov015_OnRowTouched(int id, Rect *row) {
-    Screen *screen = &gOv015_MailScreen;
-    int height = Ov005_GetRowHeight(gOv015_MailScreen.list);
+/* A touch of a row that is wholly on the screen: chooses it, or opens it if it is chosen. */
+void Ov015_OnRowTouched(int id, ScrollBarArea *row) {
+    MailScreen *screen = &gOv015_MailScreen;
+    int rowHeight = Ov005_GetRowHeight(gOv015_MailScreen.list);
     int index = 0;
-    if (height > 0) index = (row->top - 36) / height;
-    if (screen->mode != 2) return;
-    if (row->bottom - row->top < height) return;
-    if (index == screen->cursor.value) {
+
+    if (rowHeight > 0) {
+        index = (row->top - LIST_TOP) / rowHeight;
+    }
+    if (screen->page != PAGE_LIST) {
+        return;
+    }
+    if (row->bottom - row->top < rowHeight) {
+        return;
+    }
+    if (index == screen->cursor.row) {
         screen->next = 1;
     } else {
         Ov015_SetCursorRow(&screen->cursor, index);
         screen->chosen = id;
-        Sound_PlayEffect(56, -1, 0, 1);
+        PLAY_SOUND(SOUND_CURSOR);
     }
 }
 
-/* The list's scroll callback. */
-struct SoundEntry *Ov015_OnListScrolled(void) { return Sound_PlayEffect(56, -1, 0, 1); }
+struct SoundEntry *Ov015_OnListScrolled(void) {
+    return PLAY_SOUND(SOUND_CURSOR);
+}
 
-/* Move and draw the list and its scroll bar; return how many sprites were used. */
-int Ov015_UpdateList(Sprites *sprites, Oam **out) {
-    Screen *screen = &gOv015_MailScreen;
+/* Moves and draws the list, its scroll bar and the cursor. Except while the player moves the
+ * scroll bar, the list stops at whole rows. Returns the number of sprites, like the next ones. */
+int Ov015_UpdateList(SpriteManager *manager, Sprite **out) {
+    MailScreen *screen = &gOv015_MailScreen;
     int used = 0;
     int target, height, rest;
     int x, y;
+
     if (gOv015_MailScreen.file != 0) {
         Ov005_SendTreeListScroll(screen->list);
-        used += Ov015_UpdateScrollBar(screen->bar, sprites, out);
+        used += Ov015_UpdateScrollBar(screen->bar, manager, out);
         target = Ov015_GetScrollValue(screen->bar);
-        if (screen->bar->dragging) {
+        if (screen->bar->base.action != SCROLL_NONE) {
             screen->redraw = 1;
-        } else if (screen->list->direction == 0) {
+        } else if (screen->list->direction == LIST_STILL) {
             height = Ov005_GetRowHeight(screen->list);
             if (height > 0) {
                 rest = target % height;
@@ -645,14 +604,14 @@ int Ov015_UpdateList(Sprites *sprites, Oam **out) {
             Ov005_DrawTreeList(screen->list);
             Ov005_WriteTreeListMap(screen->list);
         }
-        rest = Ov005_UpdateTreeList(screen->list, 0x1000, sprites, out);
-        used += screen->list->sprites;
+        rest = Ov005_UpdateTreeList(screen->list, ONE_FRAME, manager, out);
+        used += screen->list->spriteCount;
         if (rest == 1) {
             Ov005_GetTreeListPosition(screen->list, &x, &y);
             Ov015_SetScrollValue(screen->bar, y);
             screen->redraw = 1;
         }
-        if (screen->reselect == 1 && !screen->redraw) {
+        if (screen->findCursor == 1 && !screen->redraw) {
             height = Ov005_GetVisibleRowCount(screen->list);
             for (target = 0; target < height; target++) {
                 if (screen->chosen == Ov005_GetItemInRow(screen->list, target)) {
@@ -660,150 +619,186 @@ int Ov015_UpdateList(Sprites *sprites, Oam **out) {
                     break;
                 }
             }
-            screen->reselect = 0;
+            screen->findCursor = 0;
         }
-        Ov015_SetCursorRange(&screen->cursor, 0, Ov005_CountShownItems(screen->items, 1) - 1);
-        used += Ov015_UpdateCursor(&screen->cursor, 0x1000, sprites, out);
+        Ov015_SetCursorRange(&screen->cursor, 0, Ov005_CountShownItems(screen->tree, 1) - 1);
+        used += Ov015_UpdateCursor(&screen->cursor, ONE_FRAME, manager, out);
     }
     return used;
 }
 
-/* Buttons while the list is shown: back, open, and up and down past the ends of the window. */
+/* The keys while the list is shown. At the ends of the window, up and down move the list. */
 void Ov015_ReadListKeys(void) {
-    Screen *screen = &gOv015_MailScreen;
+    MailScreen *screen = &gOv015_MailScreen;
     int keys;
+
     if (gOv015_MailScreen.file != 0) {
-        if (!(screen->cursor.mode == 1 && screen->list->direction == 0)) return;
+        if (!(screen->cursor.state == CURSOR_STILL && screen->list->direction == LIST_STILL)) {
+            return;
+        }
         keys = gKeys.pressed;
-        if (keys & 2) {
+        if (keys & KEY_B) {
             screen->back = 1;
             return;
         }
-        if (keys & 1) {
+        if (keys & KEY_A) {
             screen->next = 1;
             return;
         }
         keys = gKeys.repeated;
-        if (keys & 0x40) {
-            if (screen->cursor.value >= 0) {
-                if (Ov015_MoveCursorUp(&screen->cursor)) return;
-                Ov005_ScrollTreeListUp(screen->list, 0x8000);
+        if (keys & KEY_UP) {
+            if (screen->cursor.row >= 0) {
+                if (Ov015_MoveCursorUp(&screen->cursor)) {
+                    return;
+                }
+                Ov005_ScrollTreeListUp(screen->list, FRAMES(8));
                 return;
             }
         }
-        if (keys & 0x80) {
-            int index = screen->cursor.value;
-            if (index < Ov005_CountShownItems(screen->items, 1) - 1) {
-                if (Ov015_MoveCursorDown(&screen->cursor)) return;
-                Ov005_ScrollTreeListDown(screen->list, 0x8000);
+        if (keys & KEY_DOWN) {
+            int row = screen->cursor.row;
+
+            if (row < Ov005_CountShownItems(screen->tree, 1) - 1) {
+                if (Ov015_MoveCursorDown(&screen->cursor)) {
+                    return;
+                }
+                Ov005_ScrollTreeListDown(screen->list, FRAMES(8));
             }
         }
     } else {
-        if (gKeys.pressed & 2) screen->back = 1;
+        if (gKeys.pressed & KEY_B) {
+            screen->back = 1;
+        }
     }
 }
 
-/* Draw the list during a fade, without touch input for its rows. */
-int Ov015_DrawList(Sprites *sprites, Oam **out) {
-    Screen *screen = &gOv015_MailScreen;
+/* Draws the list while it goes: without the cursor, and it does not scroll with the bar. */
+int Ov015_DrawList(SpriteManager *manager, Sprite **out) {
+    MailScreen *screen = &gOv015_MailScreen;
     int used = 0;
+
     if (gOv015_MailScreen.file != 0) {
         Ov005_SendTreeListScroll(screen->list);
-        used += Ov015_UpdateScrollBar(screen->bar, sprites, out);
+        used += Ov015_UpdateScrollBar(screen->bar, manager, out);
         if (screen->redraw == 1) {
             screen->redraw = 0;
             Ov005_DrawTreeList(screen->list);
             Ov005_WriteTreeListMap(screen->list);
         }
-        Ov005_UpdateTreeList(screen->list, 0x1000, sprites, out);
-        used += screen->list->sprites;
+        Ov005_UpdateTreeList(screen->list, ONE_FRAME, manager, out);
+        used += screen->list->spriteCount;
     }
     return used;
 }
 
-/* The i-th row on the screen. Its casts are needed: plain forms do not match. */
-#define ROW ((int)((u32)i + (scroll >> 3)))
+/* The row of the picture in row i of the screen. It needs the casts: plain forms do not match. */
+#define ROW ((int)((u32)i + (y >> 3)))
+#define ROWS_ON_SCREEN 20
 
-/* Scroll the text; copy the rows of tiles that came into view. */
-int Ov015_UpdateMessage(Sprites *sprites, Oam **out) {
-    Screen *screen = &gOv015_MailScreen;
+/* Scrolls the message and copies the rows of tiles that came into view. */
+int Ov015_UpdateMessage(SpriteManager *manager, Sprite **out) {
+    MailScreen *screen = &gOv015_MailScreen;
     int used = 0;
-    int old, i, scroll, slot;
+    int oldY, i, y, slot;
     char *tiles;
     char *vram;
-    setSubBg0Offset(0, gOv015_MailScreen.picture.scroll - 36);
+
+    setSubBg0Offset(0, gOv015_MailScreen.picture.y - LIST_TOP);
     if (Ov015_CanScroll(gOv015_MailScreen.bar) == 1) {
-        used += Ov015_UpdateScrollBar(screen->bar, sprites, out);
-        old = screen->picture.scroll;
-        if (old != Ov015_GetScrollValue(screen->bar)) {
-            screen->picture.previous = old;
-            screen->picture.scroll = Ov015_GetScrollValue(screen->bar);
+        used += Ov015_UpdateScrollBar(screen->bar, manager, out);
+        oldY = screen->picture.y;
+        if (oldY != Ov015_GetScrollValue(screen->bar)) {
+            screen->picture.oldY = oldY;
+            screen->picture.y = Ov015_GetScrollValue(screen->bar);
         }
     }
-    scroll = screen->picture.scroll;
-    if (screen->picture.previous != scroll) {
+    y = screen->picture.y;
+    if (screen->picture.oldY != y) {
         i = 0;
         while (1) {
-            if (ROW > screen->picture.height) break;
+            if (ROW > screen->picture.height) {
+                break;
+            }
             slot = (u32)ROW & 31;
             if (ROW != screen->picture.rows[slot]) {
                 tiles = screen->picture.tiles;
                 vram = (char *)Vram_GetBankBaseCD();
                 Copy32(tiles + (screen->picture.width * ROW << 6),
-                       vram + ((screen->picture.width * (ROW & 31) << 6) + 0x40),
-                       screen->picture.width << 6);
+                    vram + ((screen->picture.width * (ROW & 31) << 6) + TILE_SIZE_256),
+                    screen->picture.width << 6);
                 screen->picture.rows[slot] = ROW;
             }
-            if (++i >= 20) break;
+            if (++i >= ROWS_ON_SCREEN) {
+                break;
+            }
         }
     }
     return used;
 }
 
-/* Buttons while the text is shown: back, and scrolling that speeds up while the key is held. */
+/* The keys while a message is shown. Scrolling gets faster, up to 14 pixels a frame, as long as up
+ * or down is held. */
 void Ov015_ReadMessageKeys(void) {
-    Screen *screen = &gOv015_MailScreen;
+    MailScreen *screen = &gOv015_MailScreen;
     int min = Ov015_GetScrollMin(gOv015_MailScreen.bar);
     int max = Ov015_GetScrollMax(gOv015_MailScreen.bar);
     int moved = 0;
-    if (max < 0) max = 0;
-    if (gKeys.pressed & 2) {
+
+    if (max < 0) {
+        max = 0;
+    }
+    if (gKeys.pressed & KEY_B) {
         screen->back = 1;
     } else {
         u32 keys = gKeys.held;
-        if ((keys & 0x40) && screen->picture.scroll > min) {
-            screen->picture.scroll -= screen->picture.step;
+
+        if ((keys & KEY_UP) && screen->picture.y > min) {
+            screen->picture.y -= screen->picture.speed;
             moved = 1;
-            if (screen->picture.scroll < min) screen->picture.scroll = min;
-            screen->picture.repeat++;
-        } else if ((keys & 0x80) && screen->picture.scroll < max) {
-            screen->picture.scroll += screen->picture.step;
-            if (screen->picture.scroll > max) screen->picture.scroll = max;
-            screen->picture.repeat++;
+            if (screen->picture.y < min) {
+                screen->picture.y = min;
+            }
+            screen->picture.heldFrames++;
+        } else if ((keys & KEY_DOWN) && screen->picture.y < max) {
+            screen->picture.y += screen->picture.speed;
+            if (screen->picture.y > max) {
+                screen->picture.y = max;
+            }
+            screen->picture.heldFrames++;
             moved = 1;
         } else {
-            screen->picture.step = 1;
-            screen->picture.repeat = 0;
+            screen->picture.speed = 1;
+            screen->picture.heldFrames = 0;
         }
     }
-    if (screen->picture.repeat > 10) {
-        int step = screen->picture.step;
-        screen->picture.repeat = 0;
-        screen->picture.step = step + 1;
-        if (screen->picture.step > 14) screen->picture.step = 14;
+    if (screen->picture.heldFrames > 10) {
+        int speed = screen->picture.speed;
+
+        screen->picture.heldFrames = 0;
+        screen->picture.speed = speed + 1;
+        if (screen->picture.speed > 14) {
+            screen->picture.speed = 14;
+        }
     }
-    if (moved == 1) Ov015_SetScrollValue(screen->bar, screen->picture.scroll);
+    if (moved == 1) {
+        Ov015_SetScrollValue(screen->bar, screen->picture.y);
+    }
 }
 
-/* One step of fading the sub screen's text layer out; 1 when it is done. */
+/* Fades BG0 and the sprites of the lower screen into the background, BG3; 1 at the end. */
 int Ov015_FadeLayerOut(int time) {
-    Screen *screen = &gOv015_MailScreen;
+    MailScreen *screen = &gOv015_MailScreen;
     int fade = gOv015_MailScreen.fade - time;
+
     gOv015_MailScreen.fade = fade;
-    if (fade < 0) screen->fade = 0;
+    if (fade < 0) {
+        screen->fade = 0;
+    }
     {
-        int level = screen->fade * 31 / screen->fadeLength;
-        G2x_SetBlendAlpha_(0x04001050, 0x11, 8, level, 31 - level);
+        int weight = screen->fade * FULL_WEIGHT / screen->fadeLength;
+
+        G2x_SetBlendAlpha_((u16 *)&REG_DB_BLDCNT, PLANE_BG0 | PLANE_OBJ, PLANE_BG3, weight,
+            FULL_WEIGHT - weight);
     }
     if (screen->fade == 0) {
         screen->fadeLength = 0;
@@ -812,86 +807,100 @@ int Ov015_FadeLayerOut(int time) {
     return 0;
 }
 
-/* One step of fading it in; 1 when it is done. */
+/* The other way round. */
 int Ov015_FadeLayerIn(int time) {
-    Screen *screen = &gOv015_MailScreen;
+    MailScreen *screen = &gOv015_MailScreen;
     int fade = gOv015_MailScreen.fade - time;
+
     gOv015_MailScreen.fade = fade;
-    if (fade < 0) screen->fade = 0;
-    {
-        int level = screen->fade * 31 / screen->fadeLength;
-        G2x_SetBlendAlpha_(0x04001050, 0x11, 8, 31 - level, level);
+    if (fade < 0) {
+        screen->fade = 0;
     }
-    if (screen->fade != 0) return 0;
-    *(vu16 *)0x04001050 = 0;
+    {
+        int weight = screen->fade * FULL_WEIGHT / screen->fadeLength;
+
+        G2x_SetBlendAlpha_((u16 *)&REG_DB_BLDCNT, PLANE_BG0 | PLANE_OBJ, PLANE_BG3,
+            FULL_WEIGHT - weight, weight);
+    }
+    if (screen->fade != 0) {
+        return 0;
+    }
+    REG_DB_BLDCNT = 0;
     screen->fadeLength = 0;
     return 1;
 }
 
-/* Step 1: clear everything, set both displays up and build the list. */
+/* Clears everything, sets both screens up and makes the list. */
 int Ov015_StartMail(void) {
-    Screen *screen = &gOv015_MailScreen;
+    MailScreen *screen = &gOv015_MailScreen;
     int i, count;
     Mail *mail;
-    Fill32(0, screen, sizeof(Screen));
+
+    Fill32(0, screen, sizeof(MailScreen));
     NNS_FndInitAllocatorForExpHeap(&gOv015_Allocator, gMemoryState.heap, 4);
     Screen_Reset();
-    GX_SetBankForLCDC(0x1ff);
-    MIi_CpuClearFast(0, 0x06800000, 0xa4000);
+    GX_SetBankForLCDC(VRAM_ALL_BANKS);
+    MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
     GX_DisableBankForLCDC();
-    NNS_G2dInitAnimCtrl(&gOv015_MailScreen.loader);
+    NNS_G2dInitAnimCtrl(&gOv015_MailScreen.control);
     Text_LoadHalfWidthFonts(15);
     Ov015_InitSpriteProxies();
-    *(vu16 *)0x04000304 |= 0x8000;
-    MIi_CpuClearFast(0x200, 0x07000000, 0x400);
-    MIi_CpuClearFast(0, 0x05000000, 0x400);
-    GX_SetBankForBG(1);
+    REG_POWCNT1 |= LCD_SWAP;
+
+    MIi_CpuClearFast(ATTR0_HIDDEN, MAIN_OAM, OAM_SIZE);
+    MIi_CpuClearFast(0, BG_PALETTE(0), PALETTES_SIZE);
+    GX_SetBankForBG(VRAM_A);
     setCharOffset(0);
     setScreenOffset(0);
-    GX_SetBankForOBJ(0x30);
-    GX_SetBankForBGExtPltt(0x40);
+    GX_SetBankForOBJ(VRAM_E | VRAM_F);
+    GX_SetBankForBGExtPltt(VRAM_G);
     GX_SetGraphicsMode(1, 0, 0);
-    *(vu16 *)0x0400000e = (*(vu16 *)0x0400000e & 0x43) | 0x784;
-    *(vu32 *)0x04000000 = (*(vu32 *)0x04000000 & 0xffcfffef) | 0x10;
-    SpriteList_Create(1);
+    REG_BG3CNT = (REG_BG3CNT & BGCNT_KEEP) | (BG_MAP(7) | BG_256_COLOURS | BG_TILES(1));
+    REG_DISPCNT = (REG_DISPCNT & ~SPRITE_MAPPING_MASK) | 0x10;
+    SpriteList_Create(ENGINE_MAIN);
     NNS_G2dInitOamManagerModule();
-    G2d_ReserveSpriteSlots(&gOv015_MailScreen.banks[0].sprites, 0, 0x80, 0);
-    MIi_CpuClearFast(0x200, 0x07000400, 0x400);
-    MIi_CpuClearFast(0, 0x05000400, 0x400);
-    GX_SetBankForSubBG(4);
-    GX_SetBankForSubOBJ(8);
-    GX_SetBankForSubBGExtPltt(0x80);
-    *(vu16 *)0x04001008 = (*(vu16 *)0x04001008 & 0x43) | 0xd10;
-    *(vu16 *)0x0400100a = (*(vu16 *)0x0400100a & 0x43) | 0xf00;
-    *(vu16 *)0x0400100c = (*(vu16 *)0x0400100c & 0x43) | 0x1f88;
-    *(vu16 *)0x0400100e = (*(vu16 *)0x0400100e & 0x43) | 0x1f88;
-    SpriteList_Create(2);
-    *(vu32 *)0x04001000 = (*(vu32 *)0x04001000 & 0xffcfffef) | 0x200010;
+    G2d_ReserveSpriteSlots(&gOv015_MailScreen.spriteLists[0].manager, 0, 128, 0);
+
+    MIi_CpuClearFast(ATTR0_HIDDEN, SUB_OAM, OAM_SIZE);
+    MIi_CpuClearFast(0, DB_BG_PALETTE(0), PALETTES_SIZE);
+    GX_SetBankForSubBG(VRAM_C);
+    GX_SetBankForSubOBJ(VRAM_D);
+    GX_SetBankForSubBGExtPltt(VRAM_H);
+    REG_DB_BG0CNT = (REG_DB_BG0CNT & BGCNT_KEEP) | (BG_MAP(13) | BG_TILES(4));
+    REG_DB_BG1CNT = (REG_DB_BG1CNT & BGCNT_KEEP) | (BG_MAP(15) | BG_TILES(0));
+    REG_DB_BG2CNT = (REG_DB_BG2CNT & BGCNT_KEEP) | (BG_MAP(31) | BG_256_COLOURS | BG_TILES(2));
+    REG_DB_BG3CNT = (REG_DB_BG3CNT & BGCNT_KEEP) | (BG_MAP(31) | BG_256_COLOURS | BG_TILES(2));
+    SpriteList_Create(ENGINE_SUB);
+    REG_DB_DISPCNT = (REG_DB_DISPCNT & ~SPRITE_MAPPING_MASK) | SPRITE_MAPPING_1D_128K;
     NNS_G2dInitOamManagerModule();
-    G2d_ReserveSpriteSlots(&gOv015_MailScreen.banks[1].sprites, 0, 0x80, 1);
-    Ov015_LoadSubjects(&gOv015_MailScreen.table, &gOv015_MailScreen.strings);
+    G2d_ReserveSpriteSlots(&gOv015_MailScreen.spriteLists[1].manager, 0, 128, 1);
+
+    Ov015_LoadSubjects(&gOv015_MailScreen.index, &gOv015_MailScreen.subjects);
     gOv015_MailScreen.bar = &gOv015_ScrollBar;
     Ov015_ClearScrollBar(&gOv015_ScrollBar);
     Ov015_ClearButton(&gOv015_MailScreen.button);
-    gOv015_MailScreen.items = &gOv005_Tree;
+    gOv015_MailScreen.tree = &gOv005_Tree;
     gOv015_MailScreen.list = &gOv005_TreeList;
     Ov005_ClearTree(&gOv005_Tree);
     count = data_0210686c.count;
     if (count > 0) {
-        screen->file = Ov005_MakeFlatTree(screen->items, count);
+        screen->file = Ov005_MakeFlatTree(screen->tree, count);
         for (i = 1; i <= count; i++) {
             mail = Mail_Get(i - 1);
-            Ov005_SetItemValue(screen->items, i, mail->text, mail->group);
-            Ov005_SetItemState(screen->items, i, 1);
-            if (mail->icon == 1) Ov005_SetItemState(screen->items, i, 4);
+            Ov005_SetItemValue(screen->tree, i, mail->message, mail->group);
+            Ov005_SetItemState(screen->tree, i, ITEM_SHOWN);
+            if (mail->isNew == 1) {
+                Ov005_SetItemState(screen->tree, i, ITEM_NEW);
+            }
             mail->listed = 1;
         }
     } else {
         screen->file = 0;
     }
     if (screen->file != 0) {
-        Rect window = listWindow;
-        Ov005_InitTreeList(screen->list, screen->items, &window, 0, 15, Ov015_GetMailRow);
+        Area area = listArea;
+
+        Ov005_InitTreeList(screen->list, screen->tree, &area, 0, 15, Ov015_GetMailRow);
         screen->list->levels = 1;
         Ov005_SetTouchCallback(screen->list, Ov015_OnRowTouched);
         Ov005_SetScrollCallback(screen->list, Ov015_OnListScrolled);
@@ -899,56 +908,67 @@ int Ov015_StartMail(void) {
     return 1;
 }
 
-/* Step 2: load the pictures, place the bar, the button and the cursor, and draw both screens. */
+/* Loads the pictures, places scroll bar, button and cursor, and draws both screens. */
 int Ov015_LoadMailGraphics(void) {
-    Screen *screen = &gOv015_MailScreen;
-    int saved;
+    MailScreen *screen = &gOv015_MailScreen;
+    int oldChannel;
     int i, j;
-    Ov015_LoadSpriteGraphics(2, 0, 0);
-    Ov015_LoadSpriteBanks(&gOv015_MailScreen.cellTask, &gOv015_MailScreen.imageTask, &gOv015_MailScreen.archive, &gOv015_MailScreen.layout);
+
+    Ov015_LoadSpriteGraphics(VRAM_2D_SUB, 0, 0);
+    Ov015_LoadSpriteBanks(&gOv015_MailScreen.animationFile, &gOv015_MailScreen.cellFile,
+        &gOv015_MailScreen.animationBank, &gOv015_MailScreen.cellBank);
     if (gOv015_MailScreen.file != 0) {
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < ICONS; i++) {
             switch (i) {
-            case 0:
-                NNS_G2dInitCellAnimation(&screen->animation, NNS_G2dGetAnimSequenceByIdx(screen->archive, gOv015_ListIcons[gSave.language][i]), screen->layout);
-                NNS_G2dSetCellAnimationSpeed(&screen->animation, 0x1000);
-                screen->animation.playing = 1;
-                screen->images[i] = screen->animation.image;
+            case ICON_NEW:
+                NNS_G2dInitCellAnimation(&screen->newIcon,
+                    NNS_G2dGetAnimSequenceByIdx(screen->animationBank,
+                        gOv015_ListIcons[gSave.language][i]),
+                    screen->cellBank);
+                NNS_G2dSetCellAnimationSpeed(&screen->newIcon, FX(1));
+                screen->newIcon.control.active = 1;
+                screen->iconCells[i] = screen->newIcon.cell;
                 break;
             default:
-                screen->images[i] = NNS_G2dGetCellDataByIdx(screen->layout, gOv015_ListIcons[gSave.language][i]);
+                screen->iconCells[i] = NNS_G2dGetCellDataByIdx(screen->cellBank,
+                    gOv015_ListIcons[gSave.language][i]);
                 break;
             }
         }
         {
-            LanguageValues spacing = rowSpacing;
-            Ov005_SetTreeListIcons(screen->list, 2, screen->images, screen->archive, screen->layout);
-            screen->list->spacing = spacing.values[gSave.language];
+            LanguageValues spacing = iconSpacing;
+
+            Ov005_SetTreeListIcons(screen->list, ICONS_PER_ROW, screen->iconCells,
+                screen->animationBank, screen->cellBank);
+            screen->list->iconSpacing = spacing.values[gSave.language];
         }
     }
     if (screen->file != 0) {
-        BarImages images = barImages;
-        Ov015_PlaceScrollBarPart(screen->bar, 0, 228, 35);
-        Ov015_PlaceScrollBarPart(screen->bar, 1, 228, 164);
-        Ov015_PlaceScrollBarPart(screen->bar, 2, 228, 35);
+        BarCells cells = barCells;
+
+        Ov015_PlaceScrollBarPart(screen->bar, BAR_PART_BACK, BAR_X, 35);
+        Ov015_PlaceScrollBarPart(screen->bar, BAR_PART_ON, BAR_X, 164);
+        Ov015_PlaceScrollBarPart(screen->bar, BAR_PART_TRACK, BAR_X, 35);
         Ov015_SetScrollRange(screen->bar, 0, Ov015_GetListScrollMax());
-        Ov015_SetScrollPage(screen->bar, 151);
-        Ov015_SetScrollBarCells(screen->bar, screen->layout, images.ids);
+        Ov015_SetScrollPage(screen->bar, LIST_HEIGHT);
+        Ov015_SetScrollBarCells(screen->bar, screen->cellBank, cells.ids);
     }
     {
-        ButtonImages images = gOv015_ButtonCells;
-        Ov015_SetButtonCells(&screen->button, screen->layout, images.ids);
+        ButtonCells cells = gOv015_ButtonCells;
+
+        Ov015_SetButtonCells(&screen->button, screen->cellBank, cells.ids);
     }
-    Ov015_SetButtonArea(&screen->button, 228, 4, 24, 24);
-    Ov015_SetButtonCallback(&screen->button, Ov015_OnReturnButton, 1);
-    Ov015_SetButtonKind(&screen->button, 0);
+    Ov015_SetButtonArea(&screen->button, BAR_X, 4, 24, 24);
+    Ov015_SetButtonCallback(&screen->button, Ov015_OnReturnButton, CALL_ON_RELEASE);
+    Ov015_SetButtonKind(&screen->button, BUTTON_PUSH);
     if (screen->file != 0) {
-        Rect window = cursorWindow;
-        Ov015_InitCursor(&screen->cursor, screen->archive, screen->layout);
-        Ov015_SetCursorArea(&screen->cursor, &window);
+        Area area = cursorArea;
+
+        Ov015_InitCursor(&screen->cursor, screen->animationBank, screen->cellBank);
+        Ov015_SetCursorArea(&screen->cursor, &area);
         screen->cursor.disabled = 0;
     }
-    Ov015_LoadBackground(3, 1, 4);
+    Ov015_LoadBackground(MAIN_BG3, 1, BG_FILE_MAIL);
     if (screen->file != 0) {
         Ov005_ReadTreeRows(screen->list);
         Ov005_DrawTreeList(screen->list);
@@ -957,283 +977,326 @@ int Ov015_LoadMailGraphics(void) {
         Ov015_DrawNoMail();
     }
     {
-        Area area = titleArea;
-        Ov015_DrawTitle(3, 5, &area, 1, 1);
+        TileArea area = titleArea;
+
+        Ov015_DrawTitle(TITLE_MAIL, SUB_BG1, &area, 1, 1);
     }
-    Ov015_LoadBackground(6, 1, 3);
-    Ov015_LoadBackground(7, 1, 3);
-    *(vu16 *)0x04001048 = (*(vu16 *)0x04001048 & ~0x3f) | 0x3b;
-    *(vu16 *)0x0400104a = (*(vu16 *)0x0400104a & ~0x3f) | 0x1f;
-    *(vu16 *)0x04001040 = 0x4e4;
-    *(vu16 *)0x04001044 = 0x24bb;
-    *(vu32 *)0x04001000 = (*(vu32 *)0x04001000 & ~0xe000) | 0x2000;
-    Palette_MakeGradient((u16 *)0x05000420, 0x3ff, 0x1f);
-    if (screen->file == 0) Palette_MakeGradient((u16 *)0x050005e0, 0x7fff, 0x421);
+
+    /* The same picture on two layers: BG2 covers what the list has outside its window. */
+    Ov015_LoadBackground(SUB_BG2, 1, BG_FILE_NORMAL);
+    Ov015_LoadBackground(SUB_BG3, 1, BG_FILE_NORMAL);
+    REG_DB_WININ = (REG_DB_WININ & ~0x3f)
+        | (PLANE_BG0 | PLANE_BG1 | PLANE_BG3 | PLANE_OBJ | WINDOW_EFFECTS);
+    REG_DB_WINOUT = (REG_DB_WINOUT & ~0x3f)
+        | (PLANE_BG0 | PLANE_BG1 | PLANE_BG2 | PLANE_BG3 | PLANE_OBJ);
+    REG_DB_WIN0H = WINDOW_LIMITS(4, BAR_X);
+    REG_DB_WIN0V = WINDOW_LIMITS(LIST_TOP, LIST_BOTTOM);
+    REG_DB_DISPCNT = (REG_DB_DISPCNT & ~WINDOWS_MASK) | WINDOW_0_ON;
+    Palette_MakeGradient(DB_BG_PALETTE(1), 0x3ff, 0x1f);
+    if (screen->file == 0) {
+        Palette_MakeGradient(DB_BG_PALETTE(15), 0x7fff, 0x421);
+    }
     {
         u16 palette[16];
-        Palette colors = gOv015_TextColours;
-        saved = gGxDmaChannel;
+        TextColours texts = gOv015_TextColours;
+
+        oldChannel = gGxDmaChannel;
         gGxDmaChannel = -1;
         Vram_BeginSubBgPaletteLoad();
         for (j = 0; j < 8; j++) {
-            Palette_MakeGradient(palette, colors.colors[j], 0);
-            DC_FlushRange(palette, 0x20);
-            GXS_LoadBGExtPltt(palette, 0x100 + j * 0x20, 0x20);
+            Palette_MakeGradient(palette, texts.colours[j], 0);
+            DC_FlushRange(palette, PALETTE_SIZE);
+            GXS_LoadBGExtPltt(palette, 0x100 + j * PALETTE_SIZE, PALETTE_SIZE);
         }
     }
     Vram_EndSubBgPaletteLoad();
-    gGxDmaChannel = saved;
-    gOv015_MailScreen.fadeLength = 0x14000;
-    gOv015_MailScreen.fade = 0x14000;
-    GXx_SetMasterBrightness_(0x0400006c, -16);
-    GXx_SetMasterBrightness_(0x0400106c, -16);
+    gGxDmaChannel = oldChannel;
+
+    gOv015_MailScreen.fadeLength = SCREEN_FADE;
+    gOv015_MailScreen.fade = SCREEN_FADE;
+    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -16);
+    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -16);
     screen->bar->disabled = 1;
     screen->cursor.disabled = 1;
     return 1;
 }
 
-/* Step 3: fade in from black. */
+/* Both screens come out of black. */
 int Ov015_FadeMailIn(void) {
-    Screen *screen = &gOv015_MailScreen;
+    MailScreen *screen = &gOv015_MailScreen;
     int done = 0;
-    Oam *out;
+    Sprite *out;
     int counts[2] = { 0, 0 };
     int i;
-    int level;
+    int brightness;
+
     for (i = 0; i < 2; i++) {
-        NNS_G2dApplyOamManagerToHW(&gOv015_MailScreen.banks[i].sprites);
-        NNS_G2dResetOamManagerBuffer(&gOv015_MailScreen.banks[i].sprites);
+        NNS_G2dApplyOamManagerToHW(&gOv015_MailScreen.spriteLists[i].manager);
+        NNS_G2dResetOamManagerBuffer(&gOv015_MailScreen.spriteLists[i].manager);
     }
-    out = screen->banks[0].entries; /* inferred from the match: the original keeps no trace of this store */
-    out = screen->banks[1].entries;
-    counts[1] += Ov015_UpdateList(&screen->banks[1].sprites, &out);
-    counts[1] += Ov015_UpdateButton(&screen->button, &screen->banks[1].sprites, &out);
+    out = screen->spriteLists[0].sprites;   /* no use, but the function needs it to match */
+    out = screen->spriteLists[1].sprites;
+    counts[1] += Ov015_UpdateList(&screen->spriteLists[1].manager, &out);
+    counts[1] += Ov015_UpdateButton(&screen->button, &screen->spriteLists[1].manager, &out);
     for (i = 0; i < 2; i++) {
-        if (counts[i] > 0) NNS_G2dEntryOamManagerOam(&screen->banks[i].sprites, screen->banks[i].entries, (u16)counts[i]);
+        if (counts[i] > 0) {
+            NNS_G2dEntryOamManagerOam(&screen->spriteLists[i].manager,
+                screen->spriteLists[i].sprites, (u16)counts[i]);
+        }
     }
-    setPlanes(0x18);
-    setSubPlanes(0x1f);
-    *(vu16 *)0x04001008 = (*(vu16 *)0x04001008 & ~3) | 2;
-    *(vu16 *)0x0400100a = (*(vu16 *)0x0400100a & ~3);
-    *(vu16 *)0x0400100c = (*(vu16 *)0x0400100c & ~3) | 1;
-    *(vu16 *)0x0400100e = (*(vu16 *)0x0400100e & ~3) | 3;
+    SET_PLANES(REG_DISPCNT, PLANE_BG3 | PLANE_OBJ);
+    SET_PLANES(REG_DB_DISPCNT, PLANE_BG0 | PLANE_BG1 | PLANE_BG2 | PLANE_BG3 | PLANE_OBJ);
+    REG_DB_BG0CNT = (REG_DB_BG0CNT & ~BGCNT_PRIORITY) | 2;
+    REG_DB_BG1CNT = (REG_DB_BG1CNT & ~BGCNT_PRIORITY);
+    REG_DB_BG2CNT = (REG_DB_BG2CNT & ~BGCNT_PRIORITY) | 1;
+    REG_DB_BG3CNT = (REG_DB_BG3CNT & ~BGCNT_PRIORITY) | 3;
     GX_DispOn();
-    *(vu32 *)0x04001000 |= 0x10000;
-    screen->fade -= 0x1000;
-    if (screen->fade < 0) screen->fade = 0;
-    level = -(screen->fade << 4) / screen->fadeLength;
-    GXx_SetMasterBrightness_(0x0400006c, level);
-    GXx_SetMasterBrightness_(0x0400106c, level);
+    REG_DB_DISPCNT |= DISPLAY_ON;
+
+    screen->fade -= ONE_FRAME;
+    if (screen->fade < 0) {
+        screen->fade = 0;
+    }
+    brightness = -(screen->fade * 16) / screen->fadeLength;
+    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, brightness);
+    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, brightness);
     if (screen->fade == 0) {
-        GXx_SetMasterBrightness_(0x0400006c, 0);
-        GXx_SetMasterBrightness_(0x0400106c, 0);
+        GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, 0);
+        GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, 0);
         screen->bar->disabled = 0;
         screen->cursor.disabled = 0;
-        screen->mode = 2;
+        screen->page = PAGE_LIST;
         done = 1;
     }
     return done;
 }
 
-/* Step 4, every frame until the button is used: input, drawing and the change between list and text. */
+/* Runs until the player leaves the list: drawing, keys, and the way from page to page. */
 int Ov015_UpdateMail(void) {
     int left = 0;
-    Screen *screen = &gOv015_MailScreen;
-    int next = gOv015_MailScreen.mode;
+    MailScreen *screen = &gOv015_MailScreen;
+    int nextPage = gOv015_MailScreen.page;
     int i;
-    Oam *out;
+    Sprite *out;
     int counts[2] = { 0, 0 };
+
     for (i = 0; i < 2; i++) {
-        NNS_G2dApplyOamManagerToHW(&gOv015_MailScreen.banks[i].sprites);
-        NNS_G2dResetOamManagerBuffer(&gOv015_MailScreen.banks[i].sprites);
+        NNS_G2dApplyOamManagerToHW(&gOv015_MailScreen.spriteLists[i].manager);
+        NNS_G2dResetOamManagerBuffer(&gOv015_MailScreen.spriteLists[i].manager);
     }
-    out = screen->banks[0].entries; /* inferred from the match: the original keeps no trace of this store */
-    out = screen->banks[1].entries;
-    switch (screen->mode) {
-    case 2:
-        counts[1] += Ov015_UpdateList(&screen->banks[1].sprites, &out);
+    out = screen->spriteLists[0].sprites;   /* no use, but the function needs it to match */
+    out = screen->spriteLists[1].sprites;
+    switch (screen->page) {
+    case PAGE_LIST:
+        counts[1] += Ov015_UpdateList(&screen->spriteLists[1].manager, &out);
         break;
-    case 3:
-        if (Ov015_FadeLayerOut(0x1000) == 1) {
-            int id = Ov005_GetItemInRow(screen->list, screen->cursor.value);
+    case PAGE_LIST_GOES:
+        if (Ov015_FadeLayerOut(ONE_FRAME) == 1) {
+            int id = Ov005_GetItemInRow(screen->list, screen->cursor.row);
             Mail *mail = Mail_Get(id - 1);
+
             screen->listScroll = Ov015_GetScrollValue(screen->bar);
             mail->opened = 1;
             mail->listed = 1;
-            setSubPlanes(0x1e);
+            SET_PLANES(REG_DB_DISPCNT, PLANE_BG1 | PLANE_BG2 | PLANE_BG3 | PLANE_OBJ);
             Ov015_OpenMail(id, &screen->picture.tiles);
-            counts[1] += Ov015_UpdateMessage(&screen->banks[1].sprites, &out);
+            counts[1] += Ov015_UpdateMessage(&screen->spriteLists[1].manager, &out);
             screen->next = 1;
         } else {
-            counts[1] += Ov015_DrawList(&screen->banks[1].sprites, &out);
+            counts[1] += Ov015_DrawList(&screen->spriteLists[1].manager, &out);
         }
         break;
-    case 4:
-        setSubPlanes(0x1f);
-        counts[1] += Ov015_UpdateMessage(&screen->banks[1].sprites, &out);
-        if (Ov015_FadeLayerIn(0x1000) == 1) screen->next = 1;
+    case PAGE_MESSAGE_COMES:
+        SET_PLANES(REG_DB_DISPCNT, PLANE_BG0 | PLANE_BG1 | PLANE_BG2 | PLANE_BG3 | PLANE_OBJ);
+        counts[1] += Ov015_UpdateMessage(&screen->spriteLists[1].manager, &out);
+        if (Ov015_FadeLayerIn(ONE_FRAME) == 1) {
+            screen->next = 1;
+        }
         break;
-    case 5:
-        counts[1] += Ov015_UpdateMessage(&screen->banks[1].sprites, &out);
+    case PAGE_MESSAGE:
+        counts[1] += Ov015_UpdateMessage(&screen->spriteLists[1].manager, &out);
         break;
-    case 6:
-        if (Ov015_FadeLayerOut(0x1000) == 1) {
+    case PAGE_MESSAGE_GOES:
+        if (Ov015_FadeLayerOut(ONE_FRAME) == 1) {
             Ov015_SetScrollRange(screen->bar, 0, Ov015_GetListScrollMax());
             Ov015_SetScrollValue(screen->bar, screen->listScroll);
-            setSubPlanes(0x1e);
+            SET_PLANES(REG_DB_DISPCNT, PLANE_BG1 | PLANE_BG2 | PLANE_BG3 | PLANE_OBJ);
             Ov015_CloseMail(&screen->picture.tiles);
-            counts[1] += Ov015_UpdateList(&screen->banks[1].sprites, &out);
+            counts[1] += Ov015_UpdateList(&screen->spriteLists[1].manager, &out);
             screen->next = 1;
         } else {
-            counts[1] += Ov015_UpdateMessage(&screen->banks[1].sprites, &out);
+            counts[1] += Ov015_UpdateMessage(&screen->spriteLists[1].manager, &out);
         }
         break;
-    case 1:
-        setSubPlanes(0x1f);
-        counts[1] += Ov015_UpdateList(&screen->banks[1].sprites, &out);
-        if (Ov015_FadeLayerIn(0x1000) == 1) screen->next = 1;
+    case PAGE_LIST_COMES:
+        SET_PLANES(REG_DB_DISPCNT, PLANE_BG0 | PLANE_BG1 | PLANE_BG2 | PLANE_BG3 | PLANE_OBJ);
+        counts[1] += Ov015_UpdateList(&screen->spriteLists[1].manager, &out);
+        if (Ov015_FadeLayerIn(ONE_FRAME) == 1) {
+            screen->next = 1;
+        }
         break;
     }
-    counts[1] += Ov015_UpdateButton(&screen->button, &screen->banks[1].sprites, &out);
+    counts[1] += Ov015_UpdateButton(&screen->button, &screen->spriteLists[1].manager, &out);
     for (i = 0; i < 2; i++) {
-        if (counts[i] > 0) NNS_G2dEntryOamManagerOam(&screen->banks[i].sprites, screen->banks[i].entries, (u16)counts[i]);
+        if (counts[i] > 0) {
+            NNS_G2dEntryOamManagerOam(&screen->spriteLists[i].manager,
+                screen->spriteLists[i].sprites, (u16)counts[i]);
+        }
     }
+
     if (Touch_IsHeld() == 0) {
-        switch (screen->mode) {
-        case 2: Ov015_ReadListKeys(); break;
-        case 5: Ov015_ReadMessageKeys(); break;
+        switch (screen->page) {
+        case PAGE_LIST:
+            Ov015_ReadListKeys();
+            break;
+        case PAGE_MESSAGE:
+            Ov015_ReadMessageKeys();
+            break;
         }
     }
     if (screen->back == 1) {
         screen->back = 0;
-        switch (screen->mode) {
-        case 2:
-            screen->mode = 3;
-            Sound_PlayEffect(66, -1, 0, 1);
+        switch (screen->page) {
+        case PAGE_LIST:
+            screen->page = PAGE_LIST_GOES;
+            PLAY_SOUND(SOUND_RETURN);
             left = 1;
-            gOv015_MailScreen.fade = gOv015_MailScreen.fadeLength = 0x14000;
+            gOv015_MailScreen.fade = gOv015_MailScreen.fadeLength = SCREEN_FADE;
             screen->bar->disabled = 1;
             screen->cursor.disabled = 1;
             break;
-        case 5:
-            Sound_PlayEffect(66, -1, 0, 1);
+        case PAGE_MESSAGE:
+            PLAY_SOUND(SOUND_RETURN);
             screen->next = 1;
             break;
         }
     }
     if (screen->next == 1) {
         screen->next = 0;
-        switch (screen->mode) {
-        case 2:
+        switch (screen->page) {
+        case PAGE_LIST:
             screen->bar->disabled = 1;
             screen->cursor.disabled = 1;
-            Sound_PlayEffect(58, -1, 0, 1);
-            gOv015_MailScreen.fadeLength = 0x10000;
-            gOv015_MailScreen.fade = 0x10000;
-            next = 3;
+            PLAY_SOUND(SOUND_DECIDE);
+            gOv015_MailScreen.fadeLength = PAGE_FADE;
+            gOv015_MailScreen.fade = PAGE_FADE;
+            nextPage = PAGE_LIST_GOES;
             break;
-        case 3:
-            gOv015_MailScreen.fadeLength = 0x10000;
-            gOv015_MailScreen.fade = 0x10000;
-            next = 4;
+        case PAGE_LIST_GOES:
+            gOv015_MailScreen.fadeLength = PAGE_FADE;
+            gOv015_MailScreen.fade = PAGE_FADE;
+            nextPage = PAGE_MESSAGE_COMES;
             break;
-        case 4:
+        case PAGE_MESSAGE_COMES:
             screen->bar->disabled = 0;
-            next = 5;
+            nextPage = PAGE_MESSAGE;
             break;
-        case 5:
+        case PAGE_MESSAGE:
             screen->bar->disabled = 1;
-            gOv015_MailScreen.fadeLength = 0x10000;
-            gOv015_MailScreen.fade = 0x10000;
-            next = 6;
+            gOv015_MailScreen.fadeLength = PAGE_FADE;
+            gOv015_MailScreen.fade = PAGE_FADE;
+            nextPage = PAGE_MESSAGE_GOES;
             break;
-        case 6:
-            gOv015_MailScreen.fadeLength = 0x10000;
-            gOv015_MailScreen.fade = 0x10000;
-            next = 1;
+        case PAGE_MESSAGE_GOES:
+            gOv015_MailScreen.fadeLength = PAGE_FADE;
+            gOv015_MailScreen.fade = PAGE_FADE;
+            nextPage = PAGE_LIST_COMES;
             break;
-        case 1:
+        case PAGE_LIST_COMES:
             screen->bar->disabled = 0;
             screen->cursor.disabled = 0;
-            next = 2;
+            nextPage = PAGE_LIST;
             break;
         }
     }
     if (screen->file != 0) {
-        NNS_G2dTickCellAnimation(&screen->animation, 0x1000);
-        screen->images[0] = screen->animation.image;
+        NNS_G2dTickCellAnimation(&screen->newIcon, ONE_FRAME);
+        screen->iconCells[ICON_NEW] = screen->newIcon.cell;
     }
-    screen->mode = next;
+    screen->page = nextPage;
     return left;
 }
 
-/* Step 5: fade out to black. */
+/* Both screens go to black. */
 int Ov015_FadeMailOut(void) {
-    Screen *screen = &gOv015_MailScreen;
+    MailScreen *screen = &gOv015_MailScreen;
     int done = 0;
-    Oam *out;
+    Sprite *out;
     int counts[2] = { 0, 0 };
     int i;
-    int level;
+    int brightness;
+
     for (i = 0; i < 2; i++) {
-        NNS_G2dApplyOamManagerToHW(&gOv015_MailScreen.banks[i].sprites);
-        NNS_G2dResetOamManagerBuffer(&gOv015_MailScreen.banks[i].sprites);
+        NNS_G2dApplyOamManagerToHW(&gOv015_MailScreen.spriteLists[i].manager);
+        NNS_G2dResetOamManagerBuffer(&gOv015_MailScreen.spriteLists[i].manager);
     }
-    out = screen->banks[0].entries; /* inferred from the match: the original keeps no trace of this store */
-    out = screen->banks[1].entries;
-    counts[1] += Ov015_UpdateList(&screen->banks[1].sprites, &out);
-    counts[1] += Ov015_UpdateButton(&screen->button, &screen->banks[1].sprites, &out);
+    out = screen->spriteLists[0].sprites;   /* no use, but the function needs it to match */
+    out = screen->spriteLists[1].sprites;
+    counts[1] += Ov015_UpdateList(&screen->spriteLists[1].manager, &out);
+    counts[1] += Ov015_UpdateButton(&screen->button, &screen->spriteLists[1].manager, &out);
     for (i = 0; i < 2; i++) {
-        if (counts[i] > 0) NNS_G2dEntryOamManagerOam(&screen->banks[i].sprites, screen->banks[i].entries, (u16)counts[i]);
+        if (counts[i] > 0) {
+            NNS_G2dEntryOamManagerOam(&screen->spriteLists[i].manager,
+                screen->spriteLists[i].sprites, (u16)counts[i]);
+        }
     }
-    screen->fade -= 0x1000;
-    if (screen->fade < 0) screen->fade = 0;
-    level = -16 - -(screen->fade << 4) / screen->fadeLength;
-    GXx_SetMasterBrightness_(0x0400006c, level);
-    GXx_SetMasterBrightness_(0x0400106c, level);
+    screen->fade -= ONE_FRAME;
+    if (screen->fade < 0) {
+        screen->fade = 0;
+    }
+    brightness = -16 - -(screen->fade * 16) / screen->fadeLength;
+    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, brightness);
+    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, brightness);
     if (screen->fade == 0) {
-        setPlanes(0);
-        GXx_SetMasterBrightness_(0x0400006c, -16);
-        setSubPlanes(0);
-        GXx_SetMasterBrightness_(0x0400106c, -16);
+        SET_PLANES(REG_DISPCNT, 0);
+        GXx_SetMasterBrightness_(REG_MASTER_BRIGHT, -16);
+        SET_PLANES(REG_DB_DISPCNT, 0);
+        GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT, -16);
         done = 1;
     }
     return done;
 }
 
-/* Step 6: free the list and the text files. */
+/* Frees the list and the files. */
 int Ov015_FinishMail(void) {
-    Screen *screen = &gOv015_MailScreen;
+    MailScreen *screen = &gOv015_MailScreen;
+
     if (gOv015_MailScreen.file != 0) {
         Task_InvokeLocked(screen->file);
         Ov005_FreeTreeList(screen->list);
     }
-    Ov005_FreeTree(screen->items);
-    if (screen->table != 0) {
-        Task_Invoke(screen->table);
-        screen->table = 0;
+    Ov005_FreeTree(screen->tree);
+    if (screen->index != 0) {
+        Task_Invoke(screen->index);
+        screen->index = 0;
     }
-    if (screen->strings != 0) {
-        Task_Invoke(screen->strings);
-        screen->strings = 0;
+    if (screen->subjects != 0) {
+        Task_Invoke(screen->subjects);
+        screen->subjects = 0;
     }
     return 1;
 }
 
-/* Run the current step; 1 after the last one. */
+/* Runs the current step; returns 1 after the last one. */
 int Ov015_RunMailScene(void) {
-    Step step = gOv015_MailSteps[gSharedState.step];
+    SceneStep step = gOv015_MailSteps[gSharedState.step];
+
     if (step != 0) {
-        if (step() != 0) gSharedState.step++;
+        if (step() != 0) {
+            gSharedState.step++;
+        }
         return 0;
     }
     return 1;
 }
 
-int Ov015_RunSendMailScene(void) { return 0; }
+/* The table of scenes calls it "send mail". There is nothing behind it. */
+int Ov015_RunSendMailScene(void) {
+    return 0;
+}
 
-/* The screen's destructor: destroys its two members that have one. */
-Screen *Ov015_DestructMailScreen(Screen *screen) {
+/* Destroys the two members that have a destructor. */
+MailScreen *Ov015_DestructMailScreen(MailScreen *screen) {
     Ov015_DestructCursor(&screen->cursor);
     Ov015_DestructButton(&screen->button);
     return screen;
@@ -1241,10 +1304,13 @@ Screen *Ov015_DestructMailScreen(Screen *screen) {
 
 #pragma define_section INIT ".init" abs32 RX
 #pragma section INIT begin
-/* Construct the screen and register its destructor. */
+
+/* Constructs the screen when the overlay is loaded and registers its destructor. */
 void __sinit_ov015_021b5a28(void) {
     Ov015_ConstructButton(&gOv015_MailScreen.button);
     Ov015_ConstructCursor(&gOv015_MailScreen.cursor);
-    __register_global_object(&gOv015_MailScreen, (void (*)(void *))Ov015_DestructMailScreen, &gOv015_MailScreenDestructor);
+    __register_global_object(&gOv015_MailScreen, (void (*)(void *))Ov015_DestructMailScreen,
+        &gOv015_MailScreenDestructor);
 }
+
 #pragma section INIT end

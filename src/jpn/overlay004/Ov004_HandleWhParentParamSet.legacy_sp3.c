@@ -1,6 +1,7 @@
 #include "ov004_wifi.h"
 
-void Ov004_HandleWhParentParamSet(WirelessReply *args) {
+void Ov004_HandleWhParentParamSet(union WmEvent *event) {
+    WirelessReply *args = &event->reply;
     if (args->error != 0) {
         Ov004_SetWhError(args->error);
         Ov004_SetWhState(9);

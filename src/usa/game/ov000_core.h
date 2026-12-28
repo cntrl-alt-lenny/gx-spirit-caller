@@ -32,9 +32,7 @@ extern void Ov000_StopEffect(int screen);       /* neither brightness nor blendi
 extern void Ov000_UpdateScreens(void);
 
 /* The camera of a 3D view. The functions work on the one that was chosen last. */
-typedef struct {
-    s32 x, y, z;
-} Vec3;                             /* 12 fraction bits */
+#include <nitro/vec.h>
 typedef struct {
     Vec3 position, target, up;
     char pad24[0x30];
@@ -235,30 +233,20 @@ extern void Ov000_SendPortraits(void);          /* the same */
 /* Of main: what the story does next */
 extern int Story_GetEventState(void);                 /* not 0: the story goes on here */
 extern int StoryEvent_HasPendingEvent(void);                 /* the same; the difference is not known */
-extern char *Story_PrepareScript(void);               /* prepares its script */
+struct StoryRequest;
+extern struct StoryRequest *Story_PrepareScript(void);               /* prepares its script */
 /* What a script talks about, at 0x810 of the work of the game system */
-typedef struct {
-    void *script;
-    int nextScene;                  /* not 0: another scene follows; 1: a duel */
-    int chapterScript;              /* the number of the script of the chapter that comes next */
-    u32 trigger : 4, : 28;          /* 0x0c: 3 starts in the academy, 4 and 8 in the room */
-    u32 flags;                      /* SCRIPT_FLAG_ */
-    u32 duelist : 8, : 6;           /* 0x14 */
-    u32 ownCard : 16, : 2;          /* cards and pack that a text can name */
-    u32 yourCard : 16, yourPack : 8, : 8;   /* 0x18 */
-    u32 place : 8;                  /* 0x1c: of the map, PLACE_ + PLACE_NUMBER */
-    u32 duelPlace : 8, duelKind : 5, : 11;
-} ScriptWork;                       /* 0x20 bytes */
+typedef StoryRequest ScriptWork;                       /* 0x20 bytes */
 /* A duel follows: a guess, because the map sets duelist and place with these two. */
 #define SCRIPT_FLAG_100 0x100
 #define SCRIPT_FLAG_200 0x200
 extern ScriptWork *SysWork_GetStoryEvent(void);
 #define SCRIPT_WORK() SysWork_GetStoryEvent()
 #define TRIGGER_ACADEMY 3
-extern u32 StoryEvent_GetTrigger(ScriptWork *event);     /* its trigger */
+extern u32 StoryEvent_GetTrigger(struct StoryRequest *event);     /* its trigger */
 extern void SysWork_SetNextScene(int scene);           /* sets nextScene */
 extern int SysWork_GetNextScene(void);                 /* not 0: another scene follows, like a duel */
-extern void func_0201b7bc(void);
+extern void StoryEvent_ClearNextSceneAndPlace(void);
 extern void StoryEvent_SetTrigger(int trigger);
 extern int SysWork_GetPartOfDay(void);                 /* the part of the day: 0 to 2 */
 extern void Text_LoadFonts(int mask);           /* loads fonts, one bit for each */

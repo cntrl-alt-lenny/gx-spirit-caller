@@ -1,3 +1,5 @@
+#include "game/file_system.h"
+
 #include <nitro/os_irq.h>
 
 typedef struct Callback {
@@ -6,20 +8,14 @@ typedef struct Callback {
     unsigned argument;
 } Callback;
 
-typedef struct Range {
-    unsigned unused;
-    unsigned start;
-    unsigned size;
-    unsigned extra;
-} Range;
 extern Callback *gGlobalDestructorChain;
 
-void FS_EndOverlay(Range *range) {
+void FS_EndOverlay(FsOverlayInfo *range) {
     for (;;) {
         Callback *head;
         Callback *tail;
-        unsigned start = range->start;
-        unsigned end = start + (range->size + range->extra);
+        unsigned start = (unsigned)range->ramStart;
+        unsigned end = start + (range->ramSize + range->bssSize);
 
         head = 0;
         tail = 0;

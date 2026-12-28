@@ -1,5 +1,5 @@
 #include <nnsys/snd.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 extern void ForceStopSeq(SndSeqPlayer *player);
 extern void SetPlayerPriority(SndSeqPlayer *player, int priority);

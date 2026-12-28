@@ -1,7 +1,7 @@
 #include "game/ov002_effects.h"
 #include "game/ov002_chain.h"
 
-int Ov002_CountFittingSlots(void *effect) {
+int Ov002_CountFittingSlots(Ov002Effect *effect) {
     int count = 0;
     Ov002EffectRecord *record = Ov002_FindEffectRecord(effect);
     int player;

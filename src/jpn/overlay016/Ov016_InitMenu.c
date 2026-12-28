@@ -4,7 +4,7 @@
 /* Loads what all pages share: the backgrounds, and the map for the title on the upper screen. Then
  * comes the first page; the screens stay black until Ov016_UpdateMenu fades them in. */
 int Ov016_InitMenu(FriendMenu *menu) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     u16 colours[16];
     u16 *map;
     u16 tile;

@@ -1,6 +1,7 @@
 #include "../game/sprite_list.h"
 
-extern int NNS_G2dGetUnpackedPaletteData(void *container, void **out);
+struct G2dBinaryFile;
+extern int NNS_G2dGetUnpackedPaletteData(struct G2dBinaryFile *container, void **out);
 
 void *SpriteFile_LoadPalette(void **colours, char *path) {
     void *file = SpriteFile_Load(path);

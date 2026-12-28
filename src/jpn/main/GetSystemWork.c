@@ -2,6 +2,6 @@
 
 extern SavedSystem gSave_System;     /* gSave.system */
 
-char *GetSystemWork(void) {
-    return (char *)&gSave_System;
+SavedSystem *GetSystemWork(void) {
+    return &gSave_System;
 }

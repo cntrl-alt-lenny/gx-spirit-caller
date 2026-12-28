@@ -12,12 +12,12 @@ extern int Ov002_FindCopyByCardId(int a, unsigned int b);
 extern int Ov002_CountFreeMonsterZones(int arg0);
 extern void Ov002_TributeOwnSlot(int a, int b);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
-extern void func_ov002_022592ec(Ov002AiFilter filter);
+extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_GetNormalSummonOrSetMaskByMode(int player, int copy, int mode, int option);
 extern int Ov002_FilterAncientGearCastle(int player, int area, int index);
 extern int Ov002_ChooseSummonTributes(void);
-extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
+extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
 extern void Ov002_FormatText(char *destination, int format, const char *replacement);
 
 int Ov002_OfferAncientGearCastle(void) {
@@ -61,7 +61,7 @@ int Ov002_OfferAncientGearCastle(void) {
         if (PLAYER_TYPE[SUMMON.player] == COMPUTER_PLAYER) {
             Ov002_AiPickTarget(SUMMON.player, 1, Ov002_FilterAncientGearCastle);
         } else {
-            func_ov002_022592ec(Ov002_FilterAncientGearCastle);
+            Ov002_StartKind7LocalSelection(Ov002_FilterAncientGearCastle);
         }
         gOv002_Summon_Phase.phase++;
         return 0;

@@ -7,7 +7,7 @@
 
 extern void __num2dec(const DigitRequest *request, double value, BaseTen *out);
 extern void round_decimal__wide(BaseTen *value, int n);
-extern int func_020aaddc(const char *s); /* the length of a text */
+extern int Runtime_GetStringLength(const char *s); /* the length of a text */
 extern unsigned int mbstowcs(unsigned short *dst, const char *src, unsigned int size);
 extern unsigned short *wcscpy(unsigned short *dst, const unsigned short *src);
 extern const unsigned short gWideCharClasses[];
@@ -215,7 +215,7 @@ unsigned short *float2str__wide(double value, unsigned short *end, WidePrintfFor
         }
         break;
     }
-    result = end - func_020aaddc(p) - 1;
-    mbstowcs(result, p, func_020aaddc(p));
+    result = end - Runtime_GetStringLength(p) - 1;
+    mbstowcs(result, p, Runtime_GetStringLength(p));
     return result;
 }

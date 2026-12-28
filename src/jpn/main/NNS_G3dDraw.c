@@ -1,5 +1,5 @@
 #include <nitro/mi.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 extern G3dRenderState *gG3dRenderState;
 extern void updateHintVec_(unsigned int *hints, G3dAnmObj *anm);

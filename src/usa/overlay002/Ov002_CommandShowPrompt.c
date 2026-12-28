@@ -7,8 +7,8 @@ extern void Ov002_ShowPrompt(int player, int text);
 extern int Ov002_AskYesNo(int text);
 extern int Ov002_AskForReply(int text, int replyMode);
 extern int Ov002_IsPromptBusy(void);
-extern void Ov002_CopyDialogText(void *destination, unsigned int text);
-extern void Ov002_AppendDialogText(void *destination, unsigned int text);
+extern void Ov002_CopyDialogText(char *destination, unsigned int text);
+extern void Ov002_AppendDialogText(char *destination, unsigned int text);
 extern void Ov002_FormatText(char *destination, int format, const char *replacement);
 
 void Ov002_CommandShowPrompt(void) {

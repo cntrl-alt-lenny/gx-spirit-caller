@@ -1,3 +1,4 @@
+#include "game/ov002_effect.h"
 #include "game/ov002_areas.h"
 
 /* Ov002_CanActivateInstantFusion: C-39b helper-check + tail-call.
@@ -21,20 +22,10 @@
  *   pop   {r3, r4, r5, pc}
  */
 
-struct F0220dc9c_F2 {
-    unsigned short bit0 : 1;
-    unsigned short rest : 15;
-};
-struct F0220dc9c_Self {
-    unsigned short f0;
-    struct F0220dc9c_F2 f2;
-};
-
 extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
-struct Ov002Effect;
-extern int Ov002_CanActivateSpecialSummonFromList(struct F0220dc9c_Self *effect, struct Ov002Effect *arg1);
+extern int Ov002_CanActivateSpecialSummonFromList(Ov002Effect *effect, Ov002Effect *unusedContext);
 
-int Ov002_CanActivateInstantFusion(struct F0220dc9c_Self *self, struct Ov002Effect *arg1) {
-    if (Ov002_SlotHasEffect(self->f2.bit0, PLAYER_EFFECTS, self->f0) != 0) return 0;
+int Ov002_CanActivateInstantFusion(Ov002Effect *self, Ov002Effect *arg1) {
+    if (Ov002_SlotHasEffect(self->player, PLAYER_EFFECTS, self->id) != 0) return 0;
     return Ov002_CanActivateSpecialSummonFromList(self, arg1);
 }

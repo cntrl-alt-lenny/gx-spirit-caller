@@ -1,4 +1,4 @@
-/* SOCLi_AddSocketToList: linked-list insert at head — `new->next_7c = *head;
+/* SOCLi_AddSocketToList: linked-list insert at head — `new->next = *head;
  * *head = new;`. Variant of PMi_PrependList with the next
  * pointer at offset 0x7c instead of 0x8, and no null-check on the
  * head pointer.
@@ -9,12 +9,9 @@
  *     bx  lr
  */
 
-typedef struct Socket {
-    char         _pad[0x7c];
-    struct Socket *next_7c;
-} node_t;
+#include "../game/sockets.h"
 
-void SOCLi_AddSocketToList(node_t **head, node_t *new_node) {
-    new_node->next_7c = *head;
+void SOCLi_AddSocketToList(Socket **head, Socket *new_node) {
+    new_node->next = *head;
     *head = new_node;
 }

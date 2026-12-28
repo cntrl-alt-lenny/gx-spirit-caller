@@ -1,6 +1,6 @@
 #include "game/ov002_turn.h"
 
-extern int func_ov002_0229cd54(void);
+extern int Ov002_IsAtEndOfStoredCommandsStub(void);
 extern int Ov002_IsPromptBusy(void);
 extern int Ov002_RunFieldSelectionScreen(void);
 extern int Ov002_RunPlayerRequest(void);
@@ -18,7 +18,7 @@ int Ov002_RunDuelPlayStep(void) {
     int turnPlayer = TURN.turnPlayer;
 
     if (firstPlayerType == 3) {
-        return func_ov002_0229cd54();
+        return Ov002_IsAtEndOfStoredCommandsStub();
     }
 
     if (TURN.linked != 0) {

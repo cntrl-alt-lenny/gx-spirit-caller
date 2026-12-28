@@ -1,3 +1,4 @@
+#include "game/ov002_view.h"
 #include "game/ov002_animation.h"
 #include "game/ov002_display_cards.h"
 #include "game/ov002_turn.h"
@@ -20,7 +21,7 @@ enum {
     SPRITE_SPECIAL_FACE_DOWN = 0x41
 };
 
-extern Ov002BoardEntries gOv002_BoardView;
+extern Ov002BoardView gOv002_BoardView;
 extern char gOv002_CardPictureNameFormat[], gOv002_SharedCardEffectPath[];
 extern Ov002BoardCard *Ov002_FetchBoardCardEntry(Ov002BoardEntries *board, int player, int area,
         int index);
@@ -62,7 +63,7 @@ int Ov002_UpdateSummonEffect(Ov002Animation *effects) {
         Ov002BoardLocation location = effects->selected;
         int area = location.area;
         int player = location.player;
-        Ov002BoardCard *card = Ov002_FetchBoardCardEntry(&gOv002_BoardView, player, area,
+        Ov002BoardCard *card = Ov002_FetchBoardCardEntry(&gOv002_BoardView.entries, player, area,
                 location.index);
         gOv002_DuelStatus.visible = 0;
         effects->popupId = card->active ? card->cardId : KURIBOH;

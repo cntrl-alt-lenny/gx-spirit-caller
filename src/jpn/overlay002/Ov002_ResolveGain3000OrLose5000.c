@@ -16,7 +16,7 @@ typedef struct {
     u32 pad6 : 8;
 } Obj;
 
-extern void func_ov002_021df6dc(int player, int amount);
+extern void Ov002_QueueLoseLifePointsKindThree(int player, int amount);
 extern void Ov002_QueueGainLifePoints(int side, int amount);
 
 int Ov002_ResolveGain3000OrLose5000(Obj *self) {
@@ -29,7 +29,7 @@ int Ov002_ResolveGain3000OrLose5000(Obj *self) {
         if (self->bit) {
             Ov002_QueueGainLifePoints(self->flag, 0xbb8);
         }
-        func_ov002_021df6dc(self->flag, 0x1388);
+        Ov002_QueueLoseLifePointsKindThree(self->flag, 0x1388);
     }
     return 0;
 }

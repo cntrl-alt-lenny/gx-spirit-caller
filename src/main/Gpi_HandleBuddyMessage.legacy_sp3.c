@@ -96,7 +96,7 @@ int Gpi_HandleBuddyMessage(GpConnection **connection, char *line) {
         if (!Gpi_CopyCommandValue(line, gGpiMessageKey, message, sizeof(message))) {
             RETURN_UNEXPECTED_DATA
         }
-        reply->text = GsMem_Alloc(func_020aaddc(message) + 1);
+        reply->text = GsMem_Alloc(Runtime_GetStringLength(message) + 1);
         if (!reply->text) {
             RETURN_OUT_OF_MEMORY
         }
@@ -126,7 +126,7 @@ int Gpi_HandleBuddyMessage(GpConnection **connection, char *line) {
             RETURN_UNEXPECTED_DATA
         }
         *signature = 0;
-        if (func_020aaddc(signature + 8) != 32) {
+        if (Runtime_GetStringLength(signature + 8) != 32) {
             RETURN_UNEXPECTED_DATA
         }
         GsMem_Free(profile->authSignature);

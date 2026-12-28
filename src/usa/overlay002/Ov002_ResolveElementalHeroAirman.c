@@ -1,3 +1,5 @@
+#include "../game/ov002_effect.h"
+
 /* Ov002_ResolveElementalHeroAirman: family e77f605c sibling of Ov002_ResolveDragonsGunfire — same
  * dispatch shape, case helpers Ov002_ResolveDestroyCountedTargets / Ov002_ResolveAddDeckChoiceToHand.
  *
@@ -22,17 +24,11 @@
  * to r2 (orig) rather than r1.
  */
 
-struct S022221a8 {
-    char pad[0xc];
-    unsigned short tag;
-};
+extern int Ov002_ResolveDestroyCountedTargets(Ov002Effect *effect);
+extern int Ov002_ResolveAddDeckChoiceToHand(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 
-struct Ov002Effect;
-extern int Ov002_ResolveDestroyCountedTargets(void *effect);
-extern int Ov002_ResolveAddDeckChoiceToHand(void *effect, void *arg);
-
-int Ov002_ResolveElementalHeroAirman(struct S022221a8 *self, struct Ov002Effect *arg) {
-    switch (self->tag) {
+int Ov002_ResolveElementalHeroAirman(Ov002Effect *self, Ov002Effect *arg) {
+    switch (self->targets[2]) {
     case 1:
         return Ov002_ResolveDestroyCountedTargets(self);
     case 2:

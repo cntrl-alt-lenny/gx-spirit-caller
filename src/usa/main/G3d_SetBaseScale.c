@@ -3,19 +3,17 @@
  * (C-2a form).
  */
 
-typedef struct {
-    unsigned int a, b, c;
-} triple_020822a0_t;
+#include <nitro/vec.h>
 
 typedef struct {
     char         _pad[0xfc];
     unsigned int f_fc;
 } state_020822a0_t;
 
-extern triple_020822a0_t gG3dGlobal_BaseScale;
+extern Vec3 gG3dGlobal_BaseScale;
 extern state_020822a0_t  gG3dGlobal;
 
-void G3d_SetBaseScale(const triple_020822a0_t *src) {
+void G3d_SetBaseScale(const Vec3 *src) {
     gG3dGlobal_BaseScale = *src;
     gG3dGlobal.f_fc &= ~0xa4u;
 }

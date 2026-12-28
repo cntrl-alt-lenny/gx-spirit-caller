@@ -7,7 +7,7 @@ int Ov004_StartNetworkScan(void) {
     AccessPointSearch *work;
 
     MIi_CpuClear16(0, gOv004_NetworkSearch->found, 0x348);
-    if (WM_Initialize(gOv004_NetworkSearch, (WmCallback)Ov004_HandleNetworkScan, 3) != 2) {
+    if (WM_Initialize(gOv004_NetworkSearch, Ov004_HandleNetworkScan, 3) != 2) {
         return 0;
     }
     do {

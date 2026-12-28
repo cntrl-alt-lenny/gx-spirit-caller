@@ -2,7 +2,7 @@
 
 extern int gOv002_PlayerTypes[];
 extern int Ov002_ResolveNegateAndDestroyEffect(Ov002Effect *effect, Ov002Effect *previous);
-extern int Ov002_CountSlotsWhere(void *effect, Ov002SlotTest test);
+extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
 extern int Ov002_FitsSlotOpposingFaceUpGroupEffect(Ov002Effect *effect, int player, int slot);
 extern int Ov002_AskYesNo(int text);
 extern void Ov002_StartKind10SlotSelection(int player, int selectionCard, Ov002SlotTest filter);

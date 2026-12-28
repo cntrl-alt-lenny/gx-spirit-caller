@@ -1,3 +1,5 @@
+#include "../game/ov002_effect.h"
+
 /* push  {r3, lr}
  *     mov   r3, #0x0 ; str r3, [sp, #0x0]       ; stack arg = 0
  *     ldrh  r2, [r0, #0x2] ; ldrh r0, [r0, #0x4] ; mov r1, #0x5
@@ -11,18 +13,9 @@
 
 typedef unsigned short u16;
 
-struct S02201810 {
-    u16 _0;
-    u16 bit0 : 1;
-    u16 f2rest : 15;
-    u16 f4lo6 : 6;
-    u16 b6_14 : 9;
-    u16 f4b15 : 1;
-};
-
 extern int Ov002_HasDiscardCostCards(int player, int count, int excludedCopy, int monstersOnly,
         int spellsOnly);
 
-int Ov002_CanActivateFinalDestiny(struct S02201810 *self) {
-    return Ov002_HasDiscardCostCards(self->bit0, 5, self->b6_14, 0, 0) != 0;
+int Ov002_CanActivateFinalDestiny(Ov002Effect *self) {
+    return Ov002_HasDiscardCostCards(self->player, 5, self->copy, 0, 0) != 0;
 }

@@ -35,7 +35,7 @@ extern int Ov002_CountFaceUpMonstersOfTypeExcept(int player, int type, int excep
 extern int Ov002_CountFaceUpTraps(int player);
 extern int Ov002_GetEquippedSlot(int player,int slot);
 extern int Ov002_CountFaceUpMonstersWhere(int player,int (*fn)(int));
-extern int func_ov002_021b9e00(int arg0, int arg1);
+extern int Ov002_GetSlotSpellCounterCount(int arg0, int arg1);
 extern int Ov002_CountSpellsAndTrapsWithFilters(int player, int countFaceUp, int countFaceDown,
         int includeFieldZone);
 extern int Ov002_CountFaceUpMonstersOfAttributeExcept(int player, int attribute, int exceptSlot);
@@ -45,7 +45,7 @@ extern int Ov002_CountMonsters(int player);
 extern int Ov002_CountTrapsInGraveByIcon(int player, int icon);
 extern int Ov002_CountTokensOnField(u32 side);
 extern int Ov002_CountInGrave(int side, unsigned int id);
-extern u32 Ov002_GetSlotAttributeMask(u32 player, u32 slot);
+extern u32 Ov002_GetSlotAttributeMask(int player, int slot);
 extern int Ov002_CountRemovedMonstersExceptValue80(int player);
 extern int Card_IsDestinyHero(int id);
 extern int Ov002_GetSlotBaseAttack(int a, int b);
@@ -79,7 +79,8 @@ void Ov002_ComputeCardStats(int player,int slot,Ov002CardStats *ctx) {
  Ov002CardStats copy;
  int countMatches;
  Effect *event;
- int kind,pos,otherPlayer,value,index;
+ int kind,pos,value,index;
+ u32 otherPlayer;
  ctx->kind=0;ctx->unk08=0;ctx->unk10=0;ctx->baseAttack=0;
  ctx->attack=0;ctx->baseDefense=0;ctx->defense=0;ctx->mask24=0;
  equipAttack=0;equipDefense=0;attack=0;defense=0;auraAttack=0;auraDefense=0;locked=0;ctx->mask28=0;
@@ -197,10 +198,10 @@ case 0x160f:
 attack+=Ov002_CountFaceUpMonstersWhere(player,Card_IsAmazoness)*400;
 break;
 case 0x1615:
-attack+=func_ov002_021b9e00(player,slot)*200;
+attack+=Ov002_GetSlotSpellCounterCount(player,slot)*200;
 break;
 case 0x1617:
-attack+=func_ov002_021b9e00(player,slot)*300;
+attack+=Ov002_GetSlotSpellCounterCount(player,slot)*300;
 break;
 case 0x1651:
 attack+=Ov002_CountMonstersIncludingBattle(1-player)*500;
@@ -250,7 +251,7 @@ if(Ov002_IsTrapMonster(player,slot)!=0&&Ov002_CountFaceUpCardsOf(player,0x1807)!
         0x180c)!=0)ctx->attack=3000;
 break;
 case 0x1817:
-attack+=func_ov002_021b9e00(player,slot)*500;
+attack+=Ov002_GetSlotSpellCounterCount(player,slot)*500;
 break;
 case 0x17c2:
 case 0x1894:
@@ -273,7 +274,7 @@ case 0x194c:
 attack+=Ov002_CountMonsters(1-player)*200;attack-=(Ov002_CountMonsters(player)-1)*500;
 break;
 case 0x1983:
-attack+=func_ov002_021b9e00(player,slot)*500;
+attack+=Ov002_GetSlotSpellCounterCount(player,slot)*500;
 break;
 case 0x19a3:
 attack+=Ov002_CountTrapsInGraveByIcon(player,4)*1000;

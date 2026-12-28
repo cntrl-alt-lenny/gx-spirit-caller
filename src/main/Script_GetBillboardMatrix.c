@@ -1,13 +1,13 @@
-typedef struct {
-    unsigned int w[12];
-} blob48_02023244_t;
+typedef struct ScriptBillboardMatrix {
+    int w[12];
+} ScriptBillboardMatrix;
 
 extern struct {
     char pad0[0x3478];
-    blob48_02023244_t blob;
+    ScriptBillboardMatrix blob;
 } gScriptShared;
 
-int Script_GetBillboardMatrix(blob48_02023244_t *dst) {
+int Script_GetBillboardMatrix(ScriptBillboardMatrix *dst) {
     *dst = gScriptShared.blob;
     return 1;
 }

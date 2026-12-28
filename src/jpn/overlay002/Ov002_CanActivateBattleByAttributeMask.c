@@ -1,7 +1,7 @@
 #include "../game/ov002_effect_steps.h"
 #include "../game/ov002_battle.h"
 
-extern unsigned int Ov002_GetSlotAttributeMask(unsigned int player, unsigned int slot);
+extern unsigned int Ov002_GetSlotAttributeMask(int player, int slot);
 extern char gOv002_Duel_SlotCounter[]; /* The first slot's counter. */
 
 /* Before damage calculation the defender must have an attribute in the mask that is kept in the

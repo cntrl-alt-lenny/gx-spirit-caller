@@ -1,28 +1,22 @@
-typedef struct {
-    int f0;
-    int f4;
-    void *buf_a;
-    void *buf_b;
-    void *fn_a;
-    void *fn_b;
-    void *fn_c;
-} Desc;
+#include "game/digest_callbacks.h"
 
-extern Desc gDgtHash2HmacTemplate;
-extern void DGT_Hash2GetDigest(void *ctx, unsigned char *out);
-extern void DGT_Hash2SetSource(void *ctx, const unsigned char *data, unsigned int len);
-extern void DGT_Hash2Reset(void *ctx);
-extern void DGTi_Hash2CalcHmac(int out, int msg, int msglen, int key, int keylen, Desc *desc);
+extern DigestCallbacks gDgtHash2HmacTemplate;
+extern void DGT_Hash2GetDigest(Sha1Ctx *ctx, unsigned char *out);
+extern void DGT_Hash2SetSource(Sha1Ctx *ctx, const unsigned char *data, unsigned int len);
+extern void DGT_Hash2Reset(Sha1Ctx *ctx);
+extern void DGTi_Hash2CalcHmac(unsigned char *out, const unsigned char *msg, int msglen,
+    const unsigned char *key, int keylen, DigestCallbacks *desc);
 
-void DGT_Hash2CalcHmac(int output, int data, int size, int key, int keySize) {
-    char small[0x14];
-    Desc desc;
+void DGT_Hash2CalcHmac(unsigned char *output, const unsigned char *data, int size,
+    const unsigned char *key, int keySize) {
+    unsigned char small[0x14];
+    DigestCallbacks desc;
     char large[0x68];
     desc = gDgtHash2HmacTemplate;
-    desc.buf_a = large;
-    desc.buf_b = small;
-    desc.fn_a = DGT_Hash2Reset;
-    desc.fn_b = DGT_Hash2SetSource;
-    desc.fn_c = DGT_Hash2GetDigest;
+    desc.ctx = (Sha1Ctx *)large;
+    desc.digest = small;
+    desc.init = DGT_Hash2Reset;
+    desc.update = DGT_Hash2SetSource;
+    desc.final = DGT_Hash2GetDigest;
     DGTi_Hash2CalcHmac(output, data, size, key, keySize, &desc);
 }

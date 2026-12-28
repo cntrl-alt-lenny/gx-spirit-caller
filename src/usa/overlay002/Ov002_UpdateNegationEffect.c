@@ -1,7 +1,8 @@
+struct Ov002BoardEntries;
 #include "../game/ov002_animation.h"
 
-extern char gOv002_BoardView[];
-extern void *Ov002_FetchBoardCardEntry(char *board, int player, int area, int index);
+extern Ov002BoardView gOv002_BoardView;
+extern Ov002BoardCard *Ov002_FetchBoardCardEntry(struct Ov002BoardEntries *board, int player, int area, int index);
 struct SoundEntry;
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
@@ -21,7 +22,7 @@ int Ov002_UpdateNegationEffect(Ov002Animation *self) {
     case 0: {
         Ov002SpriteEffect *array = gOv002_SpriteEffects;
         Ov002BoardLocation selection = self->selected;
-        Ov002BoardCard *entry = Ov002_FetchBoardCardEntry(gOv002_BoardView, selection.player,
+        Ov002BoardCard *entry = Ov002_FetchBoardCardEntry(&gOv002_BoardView.entries, selection.player,
                 selection.area, selection.index);
         int rotated = entry->location.battlePosition ? 1 : 0;
         int zoneFlag = self->sameZone != 0 ? 2 : 0;

@@ -12,7 +12,7 @@
 
 #include "game/ov002_effect.h"
 
-extern int Ov002_CountFittingSlots(void *effect);
+extern int Ov002_CountFittingSlots(Ov002Effect *effect);
 
 int Ov002_CanActivateRiryoku(Ov002Effect *arg0, Ov002Effect *unused1) {
     int x = Ov002_CountFittingSlots(arg0);

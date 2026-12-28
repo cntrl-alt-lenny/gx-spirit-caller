@@ -1,7 +1,7 @@
 #include "game/ov002_choice_ids.h"
 #include "game/ov002_effect_steps.h"
 
-extern int Ov002_FindInHand(u32 player, u32 copy);
+extern int Ov002_FindInHand(int player, u32 copy);
 extern void Ov002_SendHandCardToGrave(int player, void *card, int opposing);
 extern void Ov002_QueueRemoveFromPlayOrSendToGrave(int player, int copy, int opposing);
 extern void Ov002_QueueSetHandOpen(int player, int open);

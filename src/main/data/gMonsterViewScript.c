@@ -21,12 +21,12 @@
  *   name, not raw hex.
  * Not const: inside main's .data span (delinks.txt line 4). 4-aligned.
  */
-extern char data_020f7a38;
-extern char data_020f7b10;
-extern char data_020f7ba8;
-extern char data_020f7c3c;
-extern char data_020f7c6c;
-extern char data_020f7d60;
+extern char gMonsterViewCameraCommands;
+extern char gMonsterViewLightSetCommands;
+extern char gMonsterViewModel0Commands;
+extern char gMonsterViewModel1Commands;
+extern char gMonsterViewModel2Commands;
+extern char gMonsterViewModel3Commands;
 
 typedef struct {
     void *ptr;
@@ -40,12 +40,12 @@ struct {
 } gMonsterViewScript = {
     .tag = 0xf1000000,
     .entries = {
-        { &data_020f7a38, 1 },
-        { &data_020f7b10, 2 },
-        { &data_020f7ba8, 3 },
-        { &data_020f7c3c, 3 },
-        { &data_020f7c6c, 3 },
-        { &data_020f7d60, 3 },
+        { &gMonsterViewCameraCommands, 1 },
+        { &gMonsterViewLightSetCommands, 2 },
+        { &gMonsterViewModel0Commands, 3 },
+        { &gMonsterViewModel1Commands, 3 },
+        { &gMonsterViewModel2Commands, 3 },
+        { &gMonsterViewModel3Commands, 3 },
     },
     .terminator = 0xf0000000,
 };

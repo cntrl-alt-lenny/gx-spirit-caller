@@ -1,9 +1,10 @@
+#include "game/ov002_view.h"
 #include "game/ov002_animation.h"
 #include "game/script_objects.h"
 #include "game/script_player.h"
 
 extern char data_ov002_022d1910[];
-extern char gOv002_BoardView[];
+extern Ov002BoardView gOv002_BoardView;
 extern short gOv002_PictureIndexByArea[][3];
 
 /* Whether the card picture at the board cursor is busy, or its value 0 has bit 0x100. */
@@ -11,7 +12,7 @@ int Ov002_DoesPictureBlockCardText(Ov002Animation *effects) {
     Ov002Selection cursor;
     int pictureIndex;
     void *picture;
-    Ov002BoardEntries *board = (Ov002BoardEntries *)gOv002_BoardView;
+    Ov002BoardEntries *board = &gOv002_BoardView.entries;
 
     cursor.raw = *(unsigned short *)(data_ov002_022d1910 + 0x90); /* the board cursor */
     if (cursor.location.area == HAND) {

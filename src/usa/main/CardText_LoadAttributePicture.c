@@ -7,7 +7,7 @@ extern char gCardAttributePicturePathFormat[];
 
 void CardText_LoadAttributePicture(int attribute) {
     char path[32];
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
 
     if (gCardText.attribute == attribute) {
         return;

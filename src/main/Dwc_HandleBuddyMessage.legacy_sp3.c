@@ -10,22 +10,23 @@ enum { MAX_VERSION_LENGTH = 10 };
 extern char gDwcBuddyMessageTag[];        /* "GPCM" */
 extern char gDwcMatchMessageTag[];        /* "MAT" */
 
-extern int DwcFriends_HandleAuthorisationNotice(GpConnection **gp, GpMessage *message, int unused);
+extern int DwcFriends_HandleAuthorisationNotice(GpConnection **gp, GpMessage *message, void *user);
 extern void DwcMatch_HandleBuddyCommand(int unused, int profileId, char *command);
 extern unsigned int strtoul(const char *text, char **end, int base);
 
-void Dwc_HandleBuddyMessage(GpConnection **gp, GpMessage *message, int unused) {
+void Dwc_HandleBuddyMessage(GpConnection **gp, void *reply, void *user) {
+    GpMessage *message = reply;
     char version[12] = {0};
     char *text = message->text;
     unsigned int length;
 
-    if (DwcFriends_HandleAuthorisationNotice(gp, message, unused)) {
+    if (DwcFriends_HandleAuthorisationNotice(gp, message, user)) {
         return;
     }
-    if (memcmp(text, gDwcBuddyMessageTag, func_020aaddc(gDwcBuddyMessageTag))) {
+    if (memcmp(text, gDwcBuddyMessageTag, Runtime_GetStringLength(gDwcBuddyMessageTag))) {
         return;
     }
-    text += func_020aaddc(gDwcBuddyMessageTag);
+    text += Runtime_GetStringLength(gDwcBuddyMessageTag);
     length = Strchr(text, 'v') - text;
     strncpy(version, text, length);
     if (length > MAX_VERSION_LENGTH) {
@@ -35,14 +36,14 @@ void Dwc_HandleBuddyMessage(GpConnection **gp, GpMessage *message, int unused) {
         return;
     }
     text += length + 1;
-    if (memcmp(text, gDwcMatchMessageTag, func_020aaddc(gDwcMatchMessageTag))) {
+    if (memcmp(text, gDwcMatchMessageTag, Runtime_GetStringLength(gDwcMatchMessageTag))) {
         return;
     }
     if (gDwcControl->state == DWC_SESSION_MATCHING
         || (gDwcControl->state == DWC_SESSION_MATCHED
             && (gDwcControl->match.type == DWC_MATCH_HOST
                 || gDwcControl->match.type == DWC_MATCH_JOIN))) {
-        text += func_020aaddc(gDwcMatchMessageTag);
+        text += Runtime_GetStringLength(gDwcMatchMessageTag);
         DwcMatch_HandleBuddyCommand((int)gp, message->profileId, text);
     }
 }

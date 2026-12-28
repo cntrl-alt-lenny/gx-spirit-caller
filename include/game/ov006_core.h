@@ -33,7 +33,7 @@ enum { LIST_TRUNK, LIST_DECK, LIST_SIDE, LIST_FUSION, LIST_RELATED, LISTS };
 enum { MAX_DECK = 80, MIN_DECK = 40, MAX_SIDE = 15, MAX_FUSION = 30 };
 
 /* A deck, as it is in the saved game, in a recipe and on the wireless link. */
-typedef struct Deck {
+typedef struct NamedDeck {
     u8 language;                    /* of the name: LANGUAGE_... */
     char name[25];
     u8 pad1a[2];
@@ -1183,19 +1183,19 @@ extern char *PackText_GetText(int index);           /* the text about a pack */
 extern int Pack_ListCards(int pack, int *out, int capacity);    /* its cards, with a 0 at the end */
 extern int Card_IsToken(int id);             /* it is a token */
 extern const int gCardTableLength;                 /* how many cards the game has, and 1 */
-extern u16 Card_GetId(int index);            /* the card number of an index, from 1 */
-extern int Card_GetIndex(int id);             /* and back */
+extern u32 Card_GetId(int index);            /* the card number of an index, from 1 */
+extern u16 Card_GetIndex(int id);             /* and back */
 extern char *Card_GetName(int id);           /* the name */
-extern int Card_GetSortOrder(int id);             /* its place when all cards are sorted by name */
+extern u16 Card_GetSortOrder(int id);             /* its place when all cards are sorted by name */
 extern int Card_GetFrame(int id);             /* FRAME_... */
-extern int Card_GetLevel(int id);             /* the level */
+extern u32 Card_GetLevel(int id);             /* the level */
 extern unsigned int Card_GetAttribute(int id);    /* bits 7 to 4 of the second word */
-extern int Card_GetType(int id);             /* the type of a monster, from 1 */
-extern int Card_GetIcon(int id);             /* the icon of a spell or trap; 0 for none */
+extern u32 Card_GetType(int id);             /* card type, including Spell (0x16) and Trap (0x17) */
+extern u32 Card_GetIcon(int id);             /* the icon of a spell or trap; 0 for none */
 extern int Card_GetAttackOrUnknown(int id);             /* attack points; 0xffff is "?" */
 extern int Card_GetDefenceOrUnknown(int id);             /* defence points */
 extern int Card_GetDeckLimit(int id);             /* how many copies a deck may have: 0 to 3 */
-extern int Card_GetPack(int id);             /* the pack it comes from */
+extern u32 Card_GetPack(int id);             /* the pack it comes from */
 extern int Card_WasObtained(int id);             /* not 0: the player has obtained it */
 extern u8 Card_GetOwnedCount(int id);              /* how many copies the player has */
 extern int Card_IsNew(int id);             /* not 0: it is new */
@@ -1215,19 +1215,22 @@ extern int Card_HasSameName(int first, int second);  /* do they count as the sam
 extern void Card_LoadLinks(void);                /* prepares the lists of related cards */
 /* Writes the cards that belong together with one, and returns how many; list can be 0. */
 extern int Card_ListLinked(int cardId, u16 *out);
-extern int Save_IsGameCleared(void);                 /* not 0: one forbidden card is allowed */
+extern u32 Save_IsGameCleared(void);                 /* not 0: one forbidden card is allowed */
 extern int Recipe_IsAvailable(int group, int index);             /* is there a recipe? */
-extern int Recipe_Load(int group, int index, Deck *recipe);           /* reads one */
-extern int Recipe_Save(int group, int slot, const Deck *recipe);     /* saves one */
+struct NamedDeck;
+extern int Recipe_Load(int group, int index, struct NamedDeck *recipe);           /* reads one */
+extern int Recipe_Save(int group, int slot, const struct NamedDeck *recipe);     /* saves one */
 extern int Recipe_Delete(int group, int slot);             /* deletes one */
 extern int Deck_GetOwnedPercent(const int *deck); /* how many percent of a deck the player has */
-extern void Duel_GetDeck(int player, Deck *destination); /* gets one of the decks for a duel */
-extern void Duel_SetDeck(int player, const Deck *source);    /* puts it back */
+struct NamedDeck;
+extern void Duel_GetDeck(int player, struct NamedDeck *destination); /* gets one of the decks for a duel */
+struct NamedDeck;
+extern void Duel_SetDeck(int player, const struct NamedDeck *source);    /* puts it back */
 extern int Deck_Load(int *deck, const char *path);     /* a deck from a ydc file */
 /* A search in a sorted list: the index, or count when nothing is equal. */
 extern int Array_FindSorted(const void *key, const void *base, u16 count, int size,
     int (*compare)(const void *, const void *));
-extern void Runtime_SortArray(void *base, int count, int size,
+extern void Runtime_SortArray(void *base, u32 count, u32 size,
     int (*compare)(const void *, const void *));            /* sorts */
 /* Takes equal neighbours out of a sorted list and returns how many are left. */
 extern int Array_RemoveDuplicates(void *base, u16 count, int size,
@@ -1236,12 +1239,15 @@ extern int Array_RemoveDuplicates(void *base, u16 count, int size,
 extern void Text_DrawOwn(TextState *text, char *string, char *tiles, int x, int y, int size);
 /* Looks for a string in another one; the index, or -1. */
 extern int String_Find(const char *text, const char *pattern);
-extern u16 *GraphicsFile_GetMap(void *file);          /* the map in the file of a background */
-extern char *GraphicsFile_GetBackgroundTiles(void *file);         /* its tiles */
-extern char *GraphicsFile_GetSpriteTiles(void *file);         /* the tiles of a sprite file */
-extern u16 *GraphicsFile_GetPalette(void *file);          /* the colours of either */
+struct GraphicsFile;
+extern void *GraphicsFile_GetMap(struct GraphicsFile *file);          /* the map in the file of a background */
+struct GraphicsFile;
+extern char *GraphicsFile_GetBackgroundTiles(struct GraphicsFile *file);         /* its tiles */
+extern char *GraphicsFile_GetSpriteTiles(struct GraphicsFile *file);         /* the tiles of a sprite file */
+struct GraphicsFile;
+extern unsigned short *GraphicsFile_GetPalette(struct GraphicsFile *file);          /* the colours of either */
 extern void *Card_LoadSmallPicture(int id);           /* loads its small picture; 0: the colours */
-extern int func_020aaddc(const char *string);   /* the length */
+extern int Runtime_GetStringLength(const char *string);   /* the length */
 extern void func_02094688(const void *from, void *to, u32 size);        /* copies bytes */
 /* For Japanese text the overlay sets the advance with Text_SetSpacing. For other languages
  * it uses 5 here, 4 for wide text and -1 to reset. */
@@ -1261,7 +1267,7 @@ extern void Object3d_Finish(void);                /* frees it */
 extern int TextureVram_Init(u16 textureBanks, u16 paletteBanks, u32 size, u32 source, u32 unk4);
 extern void Text_LoadFonts(int mask);           /* loads fonts, one bit for each */
 extern void Text_LoadSingleByteFonts(int mask); /* only the first of the two files of each */
-extern void Text_LoadFontsTo(int mask, char *dst, int size);   /* loads fonts to a given place */
+extern void Text_LoadFontsTo(int mask, char *dst, int unused);   /* loads fonts to a given place */
 /* The next scene, with the overlays that it needs, and the next one with these overlays. */
 extern void Overlay_Request(int first, int second, SceneStep start);
 extern void Scene_SetFunction(SceneStep scene);

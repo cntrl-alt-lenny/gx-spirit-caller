@@ -9,14 +9,33 @@
 
 typedef struct StandardFile {
     int handle;          /* 0x00: 0, 1, 2 */
-    unsigned int mode;   /* 0x04: bit fields, see Runtime_SetStreamOrientation */
-    int unk08[5];
+    union {
+        unsigned int mode;
+        struct {
+            unsigned int : 2, access : 3, buffering : 2, kind : 3, : 2, binary : 1, : 19;
+        };
+    };
+    union {
+        int unk08[5];
+        struct {
+            unsigned int action : 3, : 29;
+            unsigned char unk0c, error;
+            char pad0e[10];
+            int offset;
+        };
+    };
     char *buffer;        /* 0x1c */
     unsigned int bufferSize; /* 0x20 */
     char *position;      /* 0x24: in the buffer */
-    int unk28[5];
+    union {
+        int unk28[5];
+        struct {
+            union { int count; unsigned int available, writeCount; };
+            int alignmentMask, unk30, bufferOffset, unk38;
+        };
+    };
     int (*read)(void *self, char *text, unsigned int *count);  /* 0x3c */
-    int (*write)(void *self, char *text, unsigned int *count); /* 0x40 */
+    int (*writeBuffer)(int handle, char *buffer, unsigned int *count, int arg); /* 0x40 */
     int (*close)();      /* 0x44 */
     int unk48;
 } StandardFile;          /* 0x4c */

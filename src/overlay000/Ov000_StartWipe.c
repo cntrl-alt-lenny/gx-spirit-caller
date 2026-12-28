@@ -3,7 +3,7 @@
 #include "game/ov000_story.h"
 
 void Ov000_StartWipe(int pattern, int uncovers) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     WipeFiles files = gOv000_WipeFiles;
 
     gOv000_Story.window.loaded = 0;

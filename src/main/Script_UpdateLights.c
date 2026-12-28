@@ -1,62 +1,46 @@
-typedef struct {
-    char pad0[0x68];
-    short v[16];
-} Obj;
+#include "game/script_objects.h"
 
-typedef struct {
-    short x, y, z;
-} Tri;
-
-typedef struct {
-    unsigned int *pc;
-    int ticks;
-    char pad[0x60];
-    struct {
-        Tri v;
-        short color;
-    } slots[4];
-} Context;
-
-extern int ScriptObject_RunCommand(Context *object);
-extern int ScriptObject_ReadOperand(void *object, int mode, int operand);
-extern int Script_ResetLights(Obj *o);
+struct ScriptObjectState;
+extern int ScriptObject_RunCommand(struct ScriptObjectState *object);
+extern int ScriptObject_ReadOperand(struct ScriptObjectState *object, int mode, int operand);
+extern int Script_ResetLights(ScriptLightSet *o);
 extern void VEC_Fx16Normalize(short *v, short *out);
 
-int Script_UpdateLights(Context *o) {
-    unsigned int *start = o->pc;
-    Tri v;
+int Script_UpdateLights(ScriptLightSet *o) {
+    unsigned int *start = o->state.pc;
+    ScriptLightDirection v;
     int index, red, green, blue;
 
-    while (ScriptObject_RunCommand(o) == 0) {
-        switch (*o->pc >> 24) {
+    while (ScriptObject_RunCommand(&o->state) == 0) {
+        switch (*o->state.pc >> 24) {
         case 0x30:
-            Script_ResetLights((Obj *)o);
-            o->pc++;
+            Script_ResetLights(o);
+            o->state.pc++;
             break;
         case 0x31:
-            index = ScriptObject_ReadOperand(o, (*o->pc >> 20) & 15, (unsigned short) * o->pc);
-            v.x = ScriptObject_ReadOperand(o, (*o->pc >> 16) & 15, (unsigned short)o->pc[1]);
-            v.y = ScriptObject_ReadOperand(o, (*o->pc >> 16) & 15, (unsigned short)(o->pc[1] >>
+            index = ScriptObject_ReadOperand(&o->state, (*o->state.pc >> 20) & 15, (unsigned short) * o->state.pc);
+            v.x = ScriptObject_ReadOperand(&o->state, (*o->state.pc >> 16) & 15, (unsigned short)o->state.pc[1]);
+            v.y = ScriptObject_ReadOperand(&o->state, (*o->state.pc >> 16) & 15, (unsigned short)(o->state.pc[1] >>
                 16));
-            v.z = ScriptObject_ReadOperand(o, (*o->pc >> 16) & 15, (unsigned short)o->pc[2]);
+            v.z = ScriptObject_ReadOperand(&o->state, (*o->state.pc >> 16) & 15, (unsigned short)o->state.pc[2]);
             VEC_Fx16Normalize(&v.x, &v.x);
-            o->slots[index].v = v;
-            o->pc += 3;
+            o->lights[index].direction = v;
+            o->state.pc += 3;
             break;
         case 0x32:
-            index = ScriptObject_ReadOperand(o, (*o->pc >> 20) & 15, (unsigned short) * o->pc);
-            red = ScriptObject_ReadOperand(o, (*o->pc >> 16) & 15, (unsigned short)o->pc[1]);
-            green = ScriptObject_ReadOperand(o, (*o->pc >> 16) & 15, (unsigned short)(o->pc[1] >>
+            index = ScriptObject_ReadOperand(&o->state, (*o->state.pc >> 20) & 15, (unsigned short) * o->state.pc);
+            red = ScriptObject_ReadOperand(&o->state, (*o->state.pc >> 16) & 15, (unsigned short)o->state.pc[1]);
+            green = ScriptObject_ReadOperand(&o->state, (*o->state.pc >> 16) & 15, (unsigned short)(o->state.pc[1] >>
                 16));
-            blue = ScriptObject_ReadOperand(o, (*o->pc >> 16) & 15, (unsigned short)o->pc[2]);
-            o->slots[index].color = red | (green << 5) | (blue << 10);
-            o->pc += 3;
+            blue = ScriptObject_ReadOperand(&o->state, (*o->state.pc >> 16) & 15, (unsigned short)o->state.pc[2]);
+            o->lights[index].colour = red | (green << 5) | (blue << 10);
+            o->state.pc += 3;
             break;
         }
-        if (o->pc != start) {
-            o->ticks = 0;
+        if (o->state.pc != start) {
+            o->state.timer = 0;
         }
     }
-    o->ticks++;
+    o->state.timer++;
     return 1;
 }

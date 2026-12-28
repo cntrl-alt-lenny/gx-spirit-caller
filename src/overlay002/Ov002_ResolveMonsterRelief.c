@@ -4,7 +4,7 @@ extern int Ov002_ReturnSlotToHand(Ov002Effect *effect, int player, int slot);
 extern int Ov002_CanActivateSummonFromHandList(Ov002Effect *effect, Ov002Effect *context);
 extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 extern void Ov002_RequestChooseHandCard(int player, int effectId);
-extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
 int Ov002_ResolveMonsterRelief(Ov002Effect *effect, Ov002Effect *context) {
     switch (EFFECTS.resolveResult) {
@@ -31,7 +31,7 @@ int Ov002_ResolveMonsterRelief(Ov002Effect *effect, Ov002Effect *context) {
         Ov002_RequestChooseHandCard(EFFECTS.targetIndex, effect->id);
         return 0x7e;
     case 0x7e:
-        func_ov002_0227adb8(EFFECTS.targetIndex,
+        Ov002_StartSpecialSummonAskPosition(EFFECTS.targetIndex,
                 &DUEL.players[EFFECTS.targetIndex & 1].hand[DUEL.replyValues[0]], 1,
                 effect->id << 16);
         return 0;

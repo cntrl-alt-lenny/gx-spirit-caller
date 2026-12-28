@@ -1,12 +1,12 @@
 /* NNSi_G2dUnpackUserExCellAttrBank: turn the offsets in a loaded table header into pointers:
  * rebase f4, then each of the count words it points at. */
-typedef struct {
+typedef struct G2dCellAttributes {
     unsigned short count;
     unsigned short flags;
     int *table;
-} Hdr;
+} G2dCellAttributes;
 
-void NNSi_G2dUnpackUserExCellAttrBank(Hdr *h) {
+void NNSi_G2dUnpackUserExCellAttrBank(G2dCellAttributes *h) {
     unsigned short i;
 
     h->table = (int *)((int)h->table + (int)h);

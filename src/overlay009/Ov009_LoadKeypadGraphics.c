@@ -2,7 +2,7 @@
 
 /* Loads the background, the border of the dialog and the sprites of the touch screen. */
 int Ov009_LoadKeypadGraphics(Keypad *keypad) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     SpriteFiles files;
 
     GraphicsLoad_Init(&load);

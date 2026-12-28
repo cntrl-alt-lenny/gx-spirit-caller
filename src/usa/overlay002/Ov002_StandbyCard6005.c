@@ -2,7 +2,7 @@
 #include "../game/ov002_battle.h"
 #include "../game/ov002_chain.h"
 
-extern int func_ov002_021fea18(Ov002Effect *self);
+extern int Ov002_IsCardEffectNegated(Ov002Effect *self);
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 
 int Ov002_StandbyCard6005(u32 turnPlayer) {
@@ -25,7 +25,7 @@ int Ov002_StandbyCard6005(u32 turnPlayer) {
                 effect.slot = GRAVE;
                 effect.event = EVENT_STANDBY;
                 effect.copy = (u16)(COPY_AT(card));
-                if (func_ov002_021fea18(&effect) == 0) {
+                if (Ov002_IsCardEffectNegated(&effect) == 0) {
                     if (Ov002_TryTriggerEffect(trigger | (u16)card->id, (u16)(COPY_AT(card)), 0) !=
                             0) {
                         return 0;

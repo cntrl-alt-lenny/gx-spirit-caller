@@ -1,3 +1,5 @@
+#include "../game/dwc_session.h"
+
 /* func_02052bc4: same callee twice with different second args.
  * Calls func_02052be4(p, p+4) then func_02052be4(p, p+0x10).
  *
@@ -11,9 +13,9 @@
  *     ldmia sp!, {r4, pc}
  */
 
-extern void func_02052be4(void *p, void *q);
+extern void func_02052be4(DwcUserData *userData, DwcRecord *record);
 
-void func_02052bc4(char *p) {
-    func_02052be4(p, p + 4);
-    func_02052be4(p, p + 0x10);
+void func_02052bc4(DwcUserData *userData) {
+    func_02052be4(userData, &userData->tempLoginId);
+    func_02052be4(userData, &userData->loginId);
 }

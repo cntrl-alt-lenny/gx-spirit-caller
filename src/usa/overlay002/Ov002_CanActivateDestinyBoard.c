@@ -1,3 +1,5 @@
+#include "../game/ov002_effect.h"
+
 /* Ov002_CanActivateDestinyBoard: single-arg helper, signed-ge bool.
  *
  * Orig (0x24, 9 ARM insns):
@@ -13,20 +15,8 @@
  *     pop   {r3, pc}
  */
 
-struct F02203840_F2 {
-    unsigned short bit0 : 1;
-    unsigned short pad  : 5;
-    unsigned short tag6 : 6;
-    unsigned short rest : 4;
-};
-
-struct F02203840_Self {
-    unsigned short f0;
-    struct F02203840_F2 f2;
-};
-
 extern int Ov002_FindFreeSpellZone(int self);
 
-int Ov002_CanActivateDestinyBoard(struct F02203840_Self *self) {
-    return Ov002_FindFreeSpellZone(self->f2.bit0) >= 0;
+int Ov002_CanActivateDestinyBoard(Ov002Effect *self) {
+    return Ov002_FindFreeSpellZone(self->player) >= 0;
 }

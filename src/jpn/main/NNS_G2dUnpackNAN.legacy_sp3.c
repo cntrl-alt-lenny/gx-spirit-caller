@@ -1,4 +1,4 @@
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 /* An animation bank as loaded: the pointers are still offsets. */
 typedef struct {

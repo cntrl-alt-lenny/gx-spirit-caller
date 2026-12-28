@@ -53,10 +53,15 @@ typedef struct ScriptCamera {
 } ScriptCamera;                     /* 0xd0 bytes */
 
 /* The four lights of the 3D engine. */
+typedef struct { short x, y, z; } ScriptLightDirection;
+
 typedef struct ScriptLightSet {
     ScriptObjectState state;
     struct {
-        short x, y, z;              /* the direction */
+        union {
+            ScriptLightDirection direction;
+            struct { short x, y, z; };
+        };
         u16 colour;
     } lights[4];                    /* 0x68 */
 } ScriptLightSet;                   /* 0x88 bytes */
@@ -194,7 +199,7 @@ typedef struct ScriptBackground {
     ScriptObjectState state;
     ScriptBackgroundData data;      /* 0x68 */
     const ScriptBackgroundData *source;     /* 0x88 */
-    BackgroundLoad load;            /* 0x8c */
+    GraphicsLoadRequest load;            /* 0x8c */
     ScriptVec pos;                  /* 0xb4 */
     ScriptMotion motion;            /* 0xc0 */
     u16 *paletteBuffer;             /* 0xd0 */
@@ -246,7 +251,7 @@ typedef struct ScriptSprite {
             ScriptSpriteData data;                  /* 0x68 */
             const ScriptSpriteData *source;         /* 0x88 */
             short frame;            /* 0x8c: pictures after the first one */
-            BackgroundLoad load;    /* 0x90 */
+            GraphicsLoadRequest load;    /* 0x90 */
         } still;
         struct {
             ScriptAnimationData data;               /* 0x68 */
@@ -273,7 +278,12 @@ typedef struct ScriptEffect {
     ScriptVec brightness;           /* 0x68: x: main screen, y: sub screen */
     ScriptVec windowStart, windowEnd;       /* 0x74 */
     ScriptVec blend;                /* 0x8c: coefficients and brightness */
-    ScriptMotion brightnessMotion, windowStartMotion, windowEndMotion, blendMotion;     /* 0x98 */
+    union {                          /* 0x98 */
+        ScriptMotion motions[4];
+        struct {
+            ScriptMotion brightnessMotion, windowStartMotion, windowEndMotion, blendMotion;
+        };
+    };
     int mode;                       /* 0xd8: SCRIPT_EFFECT_* */
     short window;                   /* 0xdc: 0 and 1 main windows 0 and 1, 2 and 3 sub */
     u16 windowInside, windowOutside;        /* 0xde: plane masks */

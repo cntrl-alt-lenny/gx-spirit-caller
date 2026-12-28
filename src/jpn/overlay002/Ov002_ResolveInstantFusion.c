@@ -1,6 +1,6 @@
 #include "../game/ov002_fusion_effect.h"
 
-extern int Ov002_CanActivateFusionFromList(Ov002Effect *effect);
+extern int Ov002_CanActivateFusionFromList(Ov002Effect *effect, Ov002Effect *previous);
 extern int Ov002_ResolveFusionSummon(Ov002Effect *effect, Ov002Effect *previous);
 
 /* Chooses the Fusion Monster, then goes on in Ov002_ResolveFusionSummon at step 0x63 with no
@@ -10,7 +10,7 @@ int Ov002_ResolveInstantFusion(Ov002Effect *effect, Ov002Effect *previous) {
 
     switch (FUSION.step) {
     case RESOLVE_BEGIN:
-        if (Ov002_CanActivateFusionFromList(effect) == 0) {
+        if (Ov002_CanActivateFusionFromList(effect, previous) == 0) {
             return 0;
         }
         Ov002_ShowPrompt(effect->player, MSG_CHOOSE_FUSION);

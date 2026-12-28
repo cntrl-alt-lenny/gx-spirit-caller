@@ -1,7 +1,7 @@
 #include "game/text.h"
 
 /* Lay out Japanese text without splitting a two-byte character. */
-extern void Text_LayoutMixedWidth(TextState *ctx, char *text, char *tiles, int baseX, int y,
+extern void Text_LayoutMixedWidth(TextState *ctx, const char *text, char *tiles, int baseX, int y,
         int size,
     DrawGlyph draw);
 /* Draw the glyph at the current cursor. */

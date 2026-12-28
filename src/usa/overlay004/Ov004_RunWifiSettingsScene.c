@@ -1,6 +1,7 @@
+#include "game/card_files.h"
 #include "../game/ov004_core.h"
 
-extern int gOv004_CardDataWork[];
+extern CardFiles gOv004_CardDataWork;
 extern char gOv004_FontMemory[FONT_MEMORY_SIZE];
 /* The two turn main's sound off and on again. */
 extern void Sound_Stop(void);
@@ -37,7 +38,7 @@ int Ov004_RunWifiSettingsScene(void) {
     REG_DB_DISPCNT &= ~WINDOWS_MASK;
     Text_LoadFontsTo(4, gOv004_FontMemory, FONT_MEMORY_SIZE);
     Text_SetLanguage(gSave.language);
-    CardData_SetWork(gOv004_CardDataWork);
+    CardData_SetWork(&gOv004_CardDataWork);
     GX_SetBankForSubBG(VRAM_C);
     GX_SetBankForSubOBJ(VRAM_D);
     GX_SetBankForSubBGExtPltt(VRAM_H);

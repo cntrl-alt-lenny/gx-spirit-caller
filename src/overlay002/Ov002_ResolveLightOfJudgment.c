@@ -5,9 +5,9 @@ extern void Ov002_QueueSetHandOpen(int player, int open);
 extern void Ov002_SendHandCardToGrave(int player, void *card, int flags);
 extern int Ov002_SendSlotToGrave(Ov002Effect *effect, int player, int slot);
 extern int Ov002_GetOpponentHandOrSlotAction(int player, int area, int index);
-extern void func_ov002_022592ec(Ov002AiFilter filter);
+extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
-extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
+extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
 
 int Ov002_ResolveLightOfJudgment(Ov002Effect *effect) {
     switch (EFFECTS.resolveResult) {
@@ -24,7 +24,7 @@ int Ov002_ResolveLightOfJudgment(Ov002Effect *effect) {
             Ov002_AiPickTarget(effect->player, effect->id, Ov002_GetOpponentHandOrSlotAction);
         } else {
             Ov002_ShowPrompt(effect->player, MSG_SEND_TO_GRAVE);
-            func_ov002_022592ec(Ov002_GetOpponentHandOrSlotAction);
+            Ov002_StartKind7LocalSelection(Ov002_GetOpponentHandOrSlotAction);
         }
         return 0x7e;
     case 0x7e:

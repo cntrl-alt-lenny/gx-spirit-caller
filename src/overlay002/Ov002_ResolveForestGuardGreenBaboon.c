@@ -3,8 +3,8 @@
 extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
 extern int Ov002_IsSummonTypeAndAttributeAllowed(int player, int cardId);
 extern int Ov002_FindInGrave(int player, int copy);
-extern int Ov002_FindInHand(u32 player, u32 copy);
-extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern int Ov002_FindInHand(int player, u32 copy);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
 /* Special Summons this card if it is found: in the grave if its slot is GRAVE, else the hand. */
 int Ov002_ResolveForestGuardGreenBaboon(Ov002Effect *effect, Ov002Effect *context) {
@@ -19,13 +19,13 @@ int Ov002_ResolveForestGuardGreenBaboon(Ov002Effect *effect, Ov002Effect *contex
     if (effect->slot == GRAVE) {
         index = Ov002_FindInGrave(effect->player, effect->copy);
         if (index >= 0) {
-            func_ov002_0227adb8(effect->player, &DUEL.players[effect->player & 1].grave[index], 1,
+            Ov002_StartSpecialSummonAskPosition(effect->player, &DUEL.players[effect->player & 1].grave[index], 1,
                     effect->id << 16);
         }
     } else {
         index = Ov002_FindInHand(effect->player, effect->copy);
         if (index >= 0) {
-            func_ov002_0227adb8(effect->player, &DUEL.players[effect->player & 1].hand[index], 1,
+            Ov002_StartSpecialSummonAskPosition(effect->player, &DUEL.players[effect->player & 1].hand[index], 1,
                     effect->id << 16);
         }
     }

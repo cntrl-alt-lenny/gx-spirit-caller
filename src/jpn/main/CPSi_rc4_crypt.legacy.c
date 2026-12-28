@@ -1,7 +1,9 @@
-void CPSi_rc4_crypt(unsigned char *ctx, unsigned char *data, int length) {
+#include "../game/cps.h"
+
+void CPSi_rc4_crypt(CpsRc4 *ctx, unsigned char *data, int length) {
     int offset;
-    unsigned char i = ctx[0], j = ctx[1];
-    unsigned char *table = ctx + 2;
+    unsigned char i = ctx->i, j = ctx->j;
+    unsigned char *table = ctx->table;
 
     for (offset = 0; offset < length; offset++) {
         unsigned char a, b;
@@ -14,6 +16,6 @@ void CPSi_rc4_crypt(unsigned char *ctx, unsigned char *data, int length) {
         table[j] = a;
         data[offset] ^= table[(unsigned char)(a + b)];
     }
-    ctx[0] = i;
-    ctx[1] = j;
+    ctx->i = i;
+    ctx->j = j;
 }

@@ -1,9 +1,9 @@
 /* gRecipeMenuScript: the script that Ov006_OpenRecipeMenu opens. */
 #include "game/script_player.h"
 
-extern char data_020fbeb8[];
-extern char data_020fbed4[];
-extern char data_020fbf3c[];
+extern char gRecipeMenuBackgroundCommands[];
+extern char gRecipeMenuSharedSpriteCommands[];
+extern char gRecipeMenuSprite8Commands[];
 
 struct {
     unsigned int begin;
@@ -12,16 +12,16 @@ struct {
 } gRecipeMenuScript = {
     SCRIPT_BEGIN,
     {
-        { data_020fbeb8, 4 },
-        { data_020fbed4, 5 },
-        { data_020fbed4, 5 },
-        { data_020fbed4, 5 },
-        { data_020fbed4, 5 },
-        { data_020fbed4, 5 },
-        { data_020fbed4, 5 },
-        { data_020fbed4, 5 },
-        { data_020fbed4, 5 },
-        { data_020fbf3c, 5 },
+        { gRecipeMenuBackgroundCommands, 4 },
+        { gRecipeMenuSharedSpriteCommands, 5 },
+        { gRecipeMenuSharedSpriteCommands, 5 },
+        { gRecipeMenuSharedSpriteCommands, 5 },
+        { gRecipeMenuSharedSpriteCommands, 5 },
+        { gRecipeMenuSharedSpriteCommands, 5 },
+        { gRecipeMenuSharedSpriteCommands, 5 },
+        { gRecipeMenuSharedSpriteCommands, 5 },
+        { gRecipeMenuSharedSpriteCommands, 5 },
+        { gRecipeMenuSprite8Commands, 5 },
     },
     SCRIPT_END,
 };

@@ -3,7 +3,7 @@
 extern void OS_HaltForever(void);
 extern int Link_GetLocalPlayerId(void);
 extern void *Wifi_Alloc(int size, int align);
-extern void func_020341a4(void *block);
+extern void Wifi_Free(void *block);
 extern void Wifi_ClearLinkReady(int error, int errorCode, int errorType);
 
 extern char gWifiGameName[];            /* the game name */
@@ -16,7 +16,7 @@ int Wifi_SetUpGameSession(LinkTask *task) {
     int result;
     LinkPacket *keepAlive;
 
-    result = Wifi_InitSession(Wifi_GetSession(), 60, Wifi_Alloc, func_020341a4);
+    result = Wifi_InitSession(Wifi_GetSession(), 60, Wifi_Alloc, Wifi_Free);
     if (result < 0) {
         OS_HaltForever();
         return -1;

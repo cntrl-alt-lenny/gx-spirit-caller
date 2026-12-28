@@ -1,3 +1,4 @@
+#include "game/ov002_duel.h"
 #include "game/ov002_command.h"
 #include "game/card_ids.h"
 
@@ -6,15 +7,10 @@ typedef struct {
     int localPlayer;
 } G73c;
 
-typedef union {
-    int raw;
-    Ov002CardWord bits;
-} PackedVal;
-
 extern G73c gOv002_DuelInfo;
 extern int Ov002_StartScreenCommand(int command, int args, int b, int c);
 extern int Ov002_IsScreenCommandBusy(int screen);
-extern PackedVal *Ov002_GetListCard(int index);
+extern Ov002CardWord *Ov002_GetListCard(int index);
 extern void Ov002_AppendCopyEffect(int copy, int kindAndParameter, int pair, int value);
 extern void Ov002_AddToDuelRecord(int id, int amount);
 
@@ -46,9 +42,9 @@ state_1: {
     }
     Ov002_StartScreenCommand(0x35, player, fusionCopy, materialCount);
     for (i = 0; i < materialCount; i++) {
-        PackedVal *p1 = Ov002_GetListCard(i);
-        PackedVal *p2 = Ov002_GetListCard(i);
-        int materialCopy = (int)p2->bits.index * 2 + p1->bits.player;
+        Ov002CardWord *p1 = Ov002_GetListCard(i);
+        Ov002CardWord *p2 = Ov002_GetListCard(i);
+        int materialCopy = (int)p2->index * 2 + p1->player;
         Ov002_AppendCopyEffect(fusionCopy, 3, POLYMERIZATION, materialCopy);
     }
     COMMAND_QUEUE.step = COMMAND_QUEUE.step + 1;

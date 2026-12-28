@@ -1,4 +1,4 @@
-; .bss from 0x0224f260 to 0x02257428: objects that no C file defines yet.
+; .bss from 0x0224f260 to 0x0224f328: objects that no C file defines yet.
 
         .bss
 
@@ -44,12 +44,3 @@ gOv006_Filters_Icon:
         .global gOv006_Filters_Genre
 gOv006_Filters_Genre:
         .space 0x3c
-        .global gOv006_CardStore
-gOv006_CardStore:
-        .space 0x2628
-        .global data_ov006_02251950
-data_ov006_02251950:
-        .space 0x39d8
-        .global data_ov006_02255328
-data_ov006_02255328:
-        .space 0x2100

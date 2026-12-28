@@ -924,7 +924,7 @@ set to Japanese. EUR has the mark. A player reported this.
 ## Likely faults
 
 **16. Abyss Soldier and Fusion Sword Murasame Blade.** [`Ov002_FitsSlotDestructibleCardTarget`](../src/overlay002/Ov002_FitsSlotDestructibleCardTarget.c) calls
-[`func_ov002_021c2084`](../src/overlay002/func_ov002_021c2084.c) to test destruction. That excludes
+[`Ov002_CanEffectDestroySlot`](../src/overlay002/Ov002_CanEffectDestroySlot.c) to test destruction. That excludes
 the active, equipped sword. [`Ov002_ResolveReturnTargetToHand`](../src/overlay002/Ov002_ResolveReturnTargetToHand.c) rechecks before returning a card.
 The sword protects against destruction. A player may be unable to
 return a legal target.
@@ -1111,7 +1111,7 @@ monsters in the Graveyard before the discard, although discarded ones count late
 - **31. Shared number.** [`Ov002_EndBattlePhase`](../src/overlay002/Ov002_EndBattlePhase.c) uses a shared change-to-defence marker for several monsters.
 - **32. Satellite Cannon.** [`Ov002_ComputeBattleDamage`](../src/overlay002/Ov002_ComputeBattleDamage.c) checks Level 7 or below. The local name `attr` in [`Ov002_ComputeBattleStats`](../src/overlay002/Ov002_ComputeBattleStats.c) is misleading.
 - **33. Blending.** [`Ov000_StopBrightnessEffect`](../src/overlay000/Ov000_StopBrightnessEffect.c) clears brightness modes 2 and 3 only.
-- **34. Markers.** [`Ov002_CommandSeekMarker`](../src/overlay002/Ov002_CommandSeekMarker.c) skips its search because [`func_ov002_0229cd54`](../src/overlay002/ov002_0229cd54.c) always reports completion.
+- **34. Markers.** [`Ov002_CommandSeekMarker`](../src/overlay002/Ov002_CommandSeekMarker.c) skips its search because [`Ov002_IsAtEndOfStoredCommandsStub`](../src/overlay002/Ov002_IsAtEndOfStoredCommandsStub.c) always reports completion.
 - **70. New stock at once.** [`Ov008_FinishPackShop`](../src/overlay008/Ov008_FinishPackShop.c) orders and delivers new packs on any day once everything is sold out.
 - **71. A long duel moves the clock.** [`Ov002_FinishDuelScene`](../src/overlay002/Ov002_FinishDuelScene.c) adds two units of time per turn. [`SysWork_AddTime`](../src/main/SysWork_AddTime.c) stops at the end of the day.
 - **72. Another spirit on each visit.** [`Ov011_PlacePeople`](../src/overlay011/ov011_place_people.c) places the duelists again each time an area is entered, so leaving and returning repeats the draw.

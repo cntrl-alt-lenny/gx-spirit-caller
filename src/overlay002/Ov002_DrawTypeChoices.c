@@ -9,7 +9,7 @@ enum { SECOND_PICTURES = 92 };
 extern char gOv002_TypeChoiceIconsPath[], gOv002_TypeChoicesPath[]; /* paths of the pictures */
 
 /* Load the tiles of a file, without its map and palette. */
-static inline void loadTiles(BackgroundLoad *load, char *path, int tile) {
+static inline void loadTiles(GraphicsLoadRequest *load, char *path, int tile) {
     GraphicsLoad_Init(load);
     load->file = File_Load(path, 4, 0);
     load->layer = LAYER_DB_BG2;
@@ -22,7 +22,7 @@ static inline void loadTiles(BackgroundLoad *load, char *path, int tile) {
 
 /* Draw two rows of ten monster types. A type without its bit uses the pictures of the second file. */
 void Ov002_DrawTypeChoices(Ov002Dialog *dialog) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     int row = dialog->row;
     u16 *map;
     int tile;

@@ -5,7 +5,7 @@ extern void SequenceEdgeHandle_(AnimationControl *control);
 extern int Runtime_AbsoluteInt(int x);
 
 #define SEQUENCE(control) ((G2dAnimSequence *)(control)->sequence)
-#define ANIM_CALLBACK(control) ((G2dAnimCallback *)(control)->callback)
+#define ANIM_CALLBACK(control) (&(control)->callback)
 
 /* time and speed have 12 fraction bits; a frame lasts G2dAnimFrame.frames. */
 static inline int needs_step(AnimationControl *control) {

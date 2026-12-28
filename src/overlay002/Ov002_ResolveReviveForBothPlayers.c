@@ -12,7 +12,7 @@ extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
 extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp, int position,
         u32 sourceAndFlags);
-extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
 int Ov002_ResolveReviveForBothPlayers(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     int player = (u8)Ov002_GetTargetSlot(effect, EFFECTS.targetIndex);
@@ -46,7 +46,7 @@ int Ov002_ResolveReviveForBothPlayers(Ov002Effect *effect, Ov002Effect *unusedPr
                         }
                         Ov002_AddPlayerEffect(player, effect->id, 1, 0);
                     }
-                    func_ov002_0227adb8(player, card, Card_IsSpecialSummonOnly(card->id) != 0,
+                    Ov002_StartSpecialSummonAskPosition(player, card, Card_IsSpecialSummonOnly(card->id) != 0,
                             effect->id << 16);
                     break;
                 case THE_SHALLOW_GRAVE:

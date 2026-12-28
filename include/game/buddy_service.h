@@ -511,7 +511,7 @@ int Gs_GetSeconds(int *out);
 void Gs_Sleep(unsigned int milliseconds);
 int Gs_ShutDownSocket(int socket, int unused);
 int Gs_CloseSocket(int socket);
-int func_020aaddc(const char *text);    /* the length */
+int Runtime_GetStringLength(const char *text);    /* the length */
 char *Gs_LowercaseString(char *text);        /* maps each letter by a table; for e-mail addresses */
 
 int Gp_ConnectWithTwoStrings(GpConnection **connection, char *authToken, char *tokenPassword,
@@ -587,7 +587,11 @@ int Gpi_IsProfileUnused(GpProfile *profile);
 /* Keeps a copy of `info` in the profile, if profiles are kept; 0 if there is no memory for it. */
 int Gpi_StoreProfileInfo(GpConnection **connection, GpProfile *profile, GpProfileInfo *info);
 void Gpi_FreeProfileInfo(GpProfile *profile);
-void Gpi_FreeProfileFields(GpProfile *profile);     /* all that the profile holds */
+HashTable *GsHash_CreateTableDefault(int size, int buckets, HashFunction hash,
+                                      CompareFunction compare, void (*release)(void *));
+int Gpi_HashProfileId(void *item, int size);
+int Gpi_CompareProfileIds(void *left, void *right);
+void Gpi_FreeProfileFields(void *item);     /* all that the profile holds */
 /* What Gpi_VisitProfiles calls with each profile and its own `arg`; 0 ends the visit. */
 typedef int (*GpProfileVisitor)(GpConnection **connection, GpProfile *profile, void *arg);
 /* Calls `visit` for every profile until it returns 0; returns 1 if none did. */
@@ -601,7 +605,7 @@ typedef struct {
 int Gpi_CallProfileCallback(void *profile, void *visit);
 GpProfile *Gpi_FindBuddyByIndex(GpConnection **connection, int index);
 int Gpi_MatchBuddyIndex(GpConnection **connection, GpProfile *profile, void *arg);
-int func_0205d5c8(GpConnection **connection, char *nick, char *email, GpProfile **out);
+int Gpi_FindProfileByNickEmail(GpConnection **connection, char *nick, char *email, GpProfile **out);
 void Gpi_CopyProfileInfo(GpProfileInfo *info, GpProfileReply *reply);
 int Gpi_RequestProfileInfo(GpConnection **connection, int profileId, int useStored, int wait,
                            GpCallbackFunction callback, void *user);

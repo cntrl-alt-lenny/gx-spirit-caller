@@ -1,10 +1,8 @@
-typedef struct {
-    unsigned int w[12];
-} blob48_02023244_t;
+typedef struct ScriptBillboardMatrix {
+    int w[12];
+} ScriptBillboardMatrix;
 
-typedef struct {
-    int f0, f4, f8, fc, f10, f14, f18, f1c, f20;
-} S0208b190;
+#include <nitro/fx_mtx.h>
 
 typedef struct {
     unsigned short x, y, z;
@@ -44,16 +42,16 @@ typedef struct {
 extern State gScriptModelPool;
 extern short gSinCosTable[];
 extern int gTextureSizeTexels[];
-extern int Script_GetBillboardMatrix(blob48_02023244_t *dst);
-extern void MTX_RotX33_(S0208b190 *p, int b, int a);
-extern void MTX_RotY33_(S0208b190 *p, int b, int a);
-extern void MTX_RotZ33_(S0208b190 *p, int b, int a);
+extern int Script_GetBillboardMatrix(ScriptBillboardMatrix *dst);
+extern void MTX_RotX33_(MtxFx33 *p, int b, int a);
+extern void MTX_RotY33_(MtxFx33 *p, int b, int a);
+extern void MTX_RotZ33_(MtxFx33 *p, int b, int a);
 extern void G3_MultMtx33(const void *matrix);
 extern void G3_MultMtx43(const void *matrix);
 
 int Script_DrawModelVertices(Obj *o) {
-    S0208b190 rot;
-    blob48_02023244_t world;
+    MtxFx33 rot;
+    ScriptBillboardMatrix world;
     Vertex *v = o->vertices;
 
     UV *uv = o->uv;

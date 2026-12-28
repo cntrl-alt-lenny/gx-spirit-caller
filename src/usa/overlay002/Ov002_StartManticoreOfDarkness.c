@@ -7,7 +7,7 @@ extern int Ov002_CountFaceUpCardsOf(int player, int id);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
 extern int Ov002_FilterManticoreOfDarknessCost(int a, int b, int c);
 extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
-extern void func_ov002_02259204(Ov002AiFilter filter);
+extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern void Ov002_SendHandCardToGrave(int player, void *card, int flags);
 extern int Ov002_SendSlotWithoutSourceId(Ov002Effect *effect, int player, int slot);
@@ -40,7 +40,7 @@ int Ov002_StartManticoreOfDarkness(Ov002Effect *effect) {
         if (PLAYER_TYPE[effect->player] == COMPUTER_PLAYER) {
             Ov002_AiPickTarget(effect->player, effect->id, Ov002_FilterManticoreOfDarknessCost);
         } else {
-            func_ov002_02259204(Ov002_FilterManticoreOfDarknessCost);
+            Ov002_StartKind7LocalSelection(Ov002_FilterManticoreOfDarknessCost);
         }
         EFFECTS.startState++;
         return 0;

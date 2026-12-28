@@ -22,7 +22,7 @@ static inline int link_refs(int bankNo) {
     if (info == 0) {
         return 0;
     }
-    bank = (void *)NNS_SndArcGetFileAddress(info->fileId);
+    bank = NNS_SndArcGetFileAddress(info->fileId);
     if (bank == 0) {
         return 0;
     }
@@ -30,7 +30,7 @@ static inline int link_refs(int bankNo) {
         if (info->waveArcNo[i] != 0xffff) {
             SoundWaveArcInfo *waveArcInfo = NNS_SndArcGetWaveArcInfo(info->waveArcNo[i]);
             if (waveArcInfo != 0) {
-                void *waveArc = (void *)NNS_SndArcGetFileAddress(waveArcInfo->fileId);
+                void *waveArc = NNS_SndArcGetFileAddress(waveArcInfo->fileId);
                 if (waveArc == 0) {
                     return 0;
                 }

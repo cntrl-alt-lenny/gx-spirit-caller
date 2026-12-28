@@ -4,9 +4,9 @@ typedef struct {
     int addr;
 } InAddr;
 
-extern char *SOC_InetNtoP(int family, void *src, void *buf, unsigned int len);
+extern char *SOC_InetNtoP(int family, const void *src, char *buf, unsigned int len);
 
-void *SOC_InetNtoA(InAddr address) {
+char *SOC_InetNtoA(InAddr address) {
     SOC_InetNtoP(2, &address, gSocInetNtoaBuffer, 0x10);
     return gSocInetNtoaBuffer;
 }

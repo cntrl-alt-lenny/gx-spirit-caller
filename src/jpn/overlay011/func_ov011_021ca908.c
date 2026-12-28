@@ -6,7 +6,7 @@ extern struct State gOv011_Map;
 extern unsigned char data_ov011_021d3493[];
 extern unsigned char data_ov011_021d349b[];
 extern char *GameText_Get(int id);
-extern int Ov000_ClearText(void);
+extern void Ov000_ClearText(void);
 extern void Ov000_DropRestOfText(void);
 extern void Ov000_SetNameColour(int);
 extern void Ov000_DrawName(char *);

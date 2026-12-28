@@ -1,119 +1,179 @@
-#include <nitro/fx_mtx.h>
-#include <nitro/types.h>
-#include <nitro/g2.h>
-#include <nitro/gx.h>
-#include <nitro/mi.h>
+#include "../game/scene2d.h"
+#include "../game/ov002_view.h"
 
-typedef struct {
- void *task; int f4,f8,fc; short f10,f12;
- unsigned short bg:4,enable:1,unused:11;
- unsigned short f16;
- unsigned int low:14,bank:3,high:15;
- unsigned int a:8,b:8; char pad[8];
-} Obj;
-extern int GraphicsLoad_Init(Obj *);
-extern int GraphicsLoad_Run(Obj *);
-extern void *File_Load(void *,int,int);
-extern void Task_Invoke(void *);
-struct SoundEntry;
-extern struct SoundEntry *Sound_PlayEffect(int,int,int,int);
+struct Mtx22 { s32 m[4]; };                 /* <nitro/fx_mtx.h> has another u32 */
+
+#define BG_AFFINE_256 0x4000                /* of BGCNT: 256 by 256 pixels for a turned layer */
+#define PLANES_AND_BACKDROP 0x3f
+
 extern int Vram_ResetBgBanks(void);
 extern int Vram_ResetObjBanks(void);
-extern void MTX_SetScale22_(int,int,int);
-extern void G2x_SetBGyAffine_(u32,const struct Mtx22 *,fx32,fx32,fx32,fx32);
-extern void Ov002_SetDuelStatusVisible(char *,int);
-extern char data_ov002_022cbe90[],data_ov002_022cbeac[],data_ov002_022cbec8[],data_ov002_022cbee0[];
-extern char gOv002_MainBg2Transform[],gOv002_SubBg2Transform[],gOv002_DuelStatus[];
-#define H(a) (*(volatile unsigned short *)(a))
-#define W(a) (*(volatile unsigned int *)(a))
-void Ov002_UpdateDuelNotice(int *p) {
- void *file;
- int height=0;
- int sub=0;
- struct Mtx22 m;
- Obj o;
- int n,remaining,half,y,scale;
- unsigned int planes;
- file=0;
- switch(p[0]) {
- case 6: file=data_ov002_022cbe90; height=48; break;
- case 7: file=data_ov002_022cbeac; height=40; break;
- case 8: file=data_ov002_022cbec8; sub=1; height=40; break;
- case 9: file=data_ov002_022cbee0; sub=1; height=40; break;
- }
- switch(p[2]) {
- case 0:
-  if (++p[3]<4) return;
-  p[2]++; p[3]=0; break;
- case 1:
-  Vram_ResetBgBanks(); Vram_ResetObjBanks(); GX_SetBankForBG(0x60);
-  GX_SetGraphicsMode(1,5,1);
-  H(0x0400000c)&=~3;
-  H(0x0400000c)=(H(0x0400000c)&0x43)|0x4700;
-  MIi_CpuClearFast(0,G2_GetBG2ScrPtr(),0x800);
-  if(sub) {
-   GXS_SetGraphicsMode(5);
-   H(0x0400100c)&=~3;
-   H(0x0400100c)=(H(0x0400100c)&0x43)|0x5e10;
-   MIi_CpuClearFast(0,G2S_GetBG2ScrPtr(),0x800);
-  }
-  GraphicsLoad_Init(&o);
-  o.task=File_Load(file,4,0);
-  o.bg=2; o.f8=0; o.fc=0; o.enable=0; o.f10=0;
-  GraphicsLoad_Run(&o);
-  if(sub) {o.bg=7; o.enable=1; o.bank=7; o.f10=0x200; GraphicsLoad_Run(&o);}
-  Task_Invoke(o.task);
-  MTX_SetScale22_((int)&m,0xc00,0xc00);
-  half=height/2; y=-(0x60-half);
-  G2x_SetBGyAffine_((u32)gOv002_MainBg2Transform,&m,0x80,half,0,y);
-  H(0x04000050)=0;
-  if(sub) {G2x_SetBGyAffine_((u32)gOv002_SubBg2Transform,&m,0x80,half,0,y); H(0x04001050)=0;}
-  p[2]++; p[3]=0;
-  switch(p[0]) {
-  case 7: Sound_PlayEffect(0x8b,-1,0,1); break;
-  case 6: Sound_PlayEffect(0x8d,-1,0,1); break;
-  case 8: case 9: Sound_PlayEffect(0x8c,-1,0,1); break;
-  }
-  break;
- case 2:
-  n=p[3]+1; remaining=16-n; scale=0x1000-(remaining<<11)/16;
-  p[3]=n;
-  MTX_SetScale22_((int)&m,scale,scale);
-  half=height/2; y=-(0x60-half);
-  G2x_SetBGyAffine_((u32)gOv002_MainBg2Transform,&m,0x80,half,0,y);
-  G2x_SetBlendAlpha_((int *)0x04000050,4,0x3f,n,remaining);
-  planes=(W(0x04000000)&0x1f00)>>8;
-  W(0x04000000)=(W(0x04000000)&~0x1f00)|((planes|4)<<8);
-  if(sub) {
-   G2x_SetBGyAffine_((u32)gOv002_SubBg2Transform,&m,0x80,half,0,y);
-   G2x_SetBlendAlpha_((int *)0x04001050,4,0x3f,n,remaining);
-   planes=(W(0x04001000)&0x1f00)>>8;
-   W(0x04001000)=(W(0x04001000)&~0x1f00)|((planes|4)<<8);
-  }
-  if(p[3]<16) return;
-  p[2]++; p[3]=0; break;
- case 3:
-  if(++p[3]<100) return;
-  p[2]++; p[3]=0; break;
- case 4:
-  p[3]++; n=16-p[3]; remaining=16-n;
-  G2x_SetBlendAlpha_((int *)0x04000050,4,0x3f,n,remaining);
-  if(sub) G2x_SetBlendAlpha_((int *)0x04001050,4,0x3f,n,remaining);
-  if(p[3]<16) return;
-  p[2]++; p[3]=0; break;
- case 5:
-  planes=(W(0x04000000)&0x1f00)>>8;
-  W(0x04000000)=(W(0x04000000)&~0x1f00)|((planes&~4)<<8);
-  H(0x04000050)=0;
-  if(sub) {
-   planes=(W(0x04001000)&0x1f00)>>8;
-   W(0x04001000)=(W(0x04001000)&~0x1f00)|((planes&~4)<<8);
-   H(0x04001050)=0;
-  }
-  Ov002_SetDuelStatusVisible(gOv002_DuelStatus,1);
-  p[0]=0;
-  break;
- }
-}
+extern void MTX_SetScale22_(int *matrix, int a, int b);
+/* long, as s32 is in <nitro/types.h>: int gives other registers here. */
+extern void G2x_SetBGyAffine_(unsigned long regAddress, const struct Mtx22 *mtx, long centerX,
+        long centerY, long x, long y);
+extern void Ov002_SetDuelStatusVisible(Ov002DuelStatus *status, int visible);
+extern char data_ov002_022cbe90[];
+extern char data_ov002_022cbeac[];
+extern char data_ov002_022cbec8[];
+extern char data_ov002_022cbee0[];
+extern char gOv002_MainBg2Transform[], gOv002_SubBg2Transform[];
 
+/* One frame of a notice about giving up or about the time: it shrinks to its normal size while it
+ * fades in, stays for 100 frames and fades out. Two of the notices are on both screens. */
+void Ov002_UpdateDuelNotice(Ov002Banner *banner) {
+    void *path;
+    int height = 0;
+    int bothScreens = 0;
+
+    struct Mtx22 matrix;
+    GraphicsLoadRequest load;
+    int alpha, remaining, half, y, scale;
+    unsigned int planes;
+
+    path = 0;
+    switch (banner->mode) {
+    case BANNER_SURRENDER:
+        path = data_ov002_022cbe90;
+        height = 48;
+        break;
+    case BANNER_TIME_0:
+        path = data_ov002_022cbeac;
+        height = 40;
+        break;
+    case BANNER_TIME_1:
+        path = data_ov002_022cbec8;
+        bothScreens = 1;
+        height = 40;
+        break;
+    case BANNER_TIME_2:
+        path = data_ov002_022cbee0;
+        bothScreens = 1;
+        height = 40;
+        break;
+    }
+    switch (banner->step) {
+    case 0:
+        if (++banner->timer < 4) {
+            return;
+        }
+        banner->step++;
+        banner->timer = 0;
+        break;
+    case 1:
+        Vram_ResetBgBanks();
+        Vram_ResetObjBanks();
+        GX_SetBankForBG(VRAM_F | VRAM_G);
+        GX_SetGraphicsMode(1, 5, 1);
+        REG_BG2CNT &= ~BGCNT_PRIORITY;
+        REG_BG2CNT = (REG_BG2CNT & BGCNT_KEEP) | (BG_AFFINE_256 | BG_MAP(7) | BG_TILES(0));
+        MIi_CpuClearFast(0, G2_GetBG2ScrPtr(), MAP_SIZE);
+        if (bothScreens) {
+            GXS_SetGraphicsMode(5);
+            REG_DB_BG2CNT &= ~BGCNT_PRIORITY;
+            REG_DB_BG2CNT = (REG_DB_BG2CNT & BGCNT_KEEP) |
+                    (BG_AFFINE_256 | BG_MAP(30) | BG_TILES(4));
+            MIi_CpuClearFast(0, G2S_GetBG2ScrPtr(), MAP_SIZE);
+        }
+        GraphicsLoad_Init(&load);
+        load.file = File_Load(path, 4, 0);
+        load.layer = LAYER_BG2;
+        load.map = 0;
+        load.tileOffset = 0;
+        load.useExtendedPalette = 0;
+        load.paletteOffset = 0;
+        GraphicsLoad_Run(&load);
+        if (bothScreens) {
+            load.layer = LAYER_DB_BG2;
+            load.useExtendedPalette = 1;
+            load.extendedSlot = 7;
+            load.paletteOffset = EXTENDED_PALETTE_SIZE;
+            GraphicsLoad_Run(&load);
+        }
+        Task_Invoke(load.file);
+        MTX_SetScale22_((int *)&matrix, 0xc00, 0xc00);
+        half = height / 2;
+        y = -(96 - half);
+        G2x_SetBGyAffine_((u32)gOv002_MainBg2Transform, &matrix, 128, half, 0, y);
+        REG_BLDCNT = 0;
+        if (bothScreens) {
+            G2x_SetBGyAffine_((u32)gOv002_SubBg2Transform, &matrix, 128, half, 0, y);
+            REG_DB_BLDCNT = 0;
+        }
+        banner->step++;
+        banner->timer = 0;
+        switch (banner->mode) {
+        case BANNER_TIME_0:
+            PLAY_SOUND(0x8b);
+            break;
+        case BANNER_SURRENDER:
+            PLAY_SOUND(0x8d);
+            break;
+        case BANNER_TIME_1:
+        case BANNER_TIME_2:
+            PLAY_SOUND(0x8c);
+            break;
+        }
+        break;
+    case 2:
+        alpha = banner->timer + 1;
+        remaining = 16 - alpha;
+        scale = FX(1) - (remaining << 11) / 16;
+        banner->timer = alpha;
+        MTX_SetScale22_((int *)&matrix, scale, scale);
+        half = height / 2;
+        y = -(96 - half);
+        G2x_SetBGyAffine_((u32)gOv002_MainBg2Transform, &matrix, 128, half, 0, y);
+        G2x_SetBlendAlpha_((void *)&REG_BLDCNT, PLANE_BG2, PLANES_AND_BACKDROP, alpha, remaining);
+        planes = (REG_DISPCNT & PLANES_MASK) >> 8;
+        REG_DISPCNT = (REG_DISPCNT & ~PLANES_MASK) | PLANES(planes | PLANE_BG2);
+        if (bothScreens) {
+            G2x_SetBGyAffine_((u32)gOv002_SubBg2Transform, &matrix, 128, half, 0, y);
+            G2x_SetBlendAlpha_((void *)&REG_DB_BLDCNT, PLANE_BG2, PLANES_AND_BACKDROP, alpha,
+                    remaining);
+            planes = (REG_DB_DISPCNT & PLANES_MASK) >> 8;
+            REG_DB_DISPCNT = (REG_DB_DISPCNT & ~PLANES_MASK) | PLANES(planes | PLANE_BG2);
+        }
+        if (banner->timer < 16) {
+            return;
+        }
+        banner->step++;
+        banner->timer = 0;
+        break;
+    case 3:
+        if (++banner->timer < 100) {
+            return;
+        }
+        banner->step++;
+        banner->timer = 0;
+        break;
+    case 4:
+        banner->timer++;
+        alpha = 16 - banner->timer;
+        remaining = 16 - alpha;
+        G2x_SetBlendAlpha_((void *)&REG_BLDCNT, PLANE_BG2, PLANES_AND_BACKDROP, alpha, remaining);
+        if (bothScreens) {
+            G2x_SetBlendAlpha_((void *)&REG_DB_BLDCNT, PLANE_BG2, PLANES_AND_BACKDROP, alpha,
+                    remaining);
+        }
+        if (banner->timer < 16) {
+            return;
+        }
+        banner->step++;
+        banner->timer = 0;
+        break;
+    case 5:
+        planes = (REG_DISPCNT & PLANES_MASK) >> 8;
+        REG_DISPCNT = (REG_DISPCNT & ~PLANES_MASK) | PLANES(planes & ~PLANE_BG2);
+        REG_BLDCNT = 0;
+        if (bothScreens) {
+            planes = (REG_DB_DISPCNT & PLANES_MASK) >> 8;
+            REG_DB_DISPCNT = (REG_DB_DISPCNT & ~PLANES_MASK) | PLANES(planes & ~PLANE_BG2);
+            REG_DB_BLDCNT = 0;
+        }
+        Ov002_SetDuelStatusVisible(&gOv002_DuelStatus, 1);
+        banner->mode = BANNER_NONE;
+        break;
+    }
+}
 

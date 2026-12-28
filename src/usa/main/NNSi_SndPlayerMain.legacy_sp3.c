@@ -1,6 +1,6 @@
 #include <nnsys/fnd.h>
 #include <nnsys/snd.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 extern void ShutdownPlayer(SndSeqPlayer *player);
 extern void ForceStopSeq(SndSeqPlayer *player);

@@ -1,7 +1,6 @@
-/* Wifi_SetLinkTask: write u32 at gWifiLinkTask+0x0. */
+struct LinkTask;
+extern struct LinkTask *gWifiLinkTask;
 
-extern char gWifiLinkTask[];
-
-void Wifi_SetLinkTask(void *p) {
-    *(void **)gWifiLinkTask = p;
+void Wifi_SetLinkTask(struct LinkTask *task) {
+    gWifiLinkTask = task;
 }

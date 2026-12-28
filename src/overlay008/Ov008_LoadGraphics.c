@@ -2,7 +2,7 @@
 
 /* Loads the backgrounds of the lower screen, the pictures for its sprites and the first packs. */
 void Ov008_LoadGraphics(void) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     int i;
 
     GraphicsLoad_Init(&load);

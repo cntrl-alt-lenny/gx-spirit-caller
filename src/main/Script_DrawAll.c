@@ -8,7 +8,8 @@ extern int Script_ApplyCamera(Camera *p);
 extern int Script_ApplyLights(Obj *o);
 extern int Script_DrawModel(Obj02025880 *o);
 extern int Script_DrawBackground(Obj *o);
-extern int Script_ApplyEffect(Obj *o);
+struct ScriptEffect;
+extern int Script_ApplyEffect(struct ScriptEffect *o);
 extern int Script_SendSpriteLists(void);
 extern int Script_ReturnOneStub(void);
 

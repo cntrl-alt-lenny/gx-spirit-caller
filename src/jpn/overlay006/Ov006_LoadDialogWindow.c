@@ -3,7 +3,7 @@
 extern char gOv006_PathDialog[];                /* /Common/dialog_base01 */
 
 int Ov006_LoadDialogWindow(Dialog *dialog) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     void *file = File_Load(gOv006_PathDialog, 4, 0);
 
     GraphicsLoad_Init(&load);

@@ -1,5 +1,5 @@
 #include <nnsys/snd.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 extern SndCapture gNNSi_SndCaptureState;
 

@@ -3,7 +3,7 @@
 
 extern int Ov002_DestroySlot(Ov002Effect *effect, int player, int slot);
 
-int Ov002_ResolveDestroyBattleDefender(Ov002Effect *effect) {
+int Ov002_ResolveDestroyBattleDefender(Ov002Effect *effect, Ov002Effect *unusedPrevious) {
     if (BATTLE.shortRoute != 0) {
         return 0;
     }

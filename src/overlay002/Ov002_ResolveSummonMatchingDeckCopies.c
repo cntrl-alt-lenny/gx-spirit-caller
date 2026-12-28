@@ -13,7 +13,7 @@ extern void Ov002_EndEventGroup(void);
 extern int Ov002_CanActivateSpecialSummonWithFreeZone(Ov002Effect *effect, Ov002Effect *unusedContext);
 extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 extern void Ov002_RequestShowOtherDeck(int player);
-extern void func_ov002_0227adb8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
 int Ov002_ResolveSummonMatchingDeckCopies(Ov002Effect *effect, Ov002Effect *previous) {
     switch (EFFECTS.resolveResult) {
@@ -76,7 +76,7 @@ int Ov002_ResolveSummonMatchingDeckCopies(Ov002Effect *effect, Ov002Effect *prev
     case 0x7c:
         if (effect->targets[0] < effect->targets[1]) {
             Ov002CardWord *entry = Ov002_GetListCardByOrder(effect->targets[0] + 1);
-            func_ov002_0227adb8(effect->player, entry, 1, effect->id << 16);
+            Ov002_StartSpecialSummonAskPosition(effect->player, entry, 1, effect->id << 16);
             effect->targets[0]++;
             return 0x7c;
         }

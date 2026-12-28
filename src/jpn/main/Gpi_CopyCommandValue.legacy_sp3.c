@@ -2,7 +2,7 @@
 
 extern char gGpiUtilityFileName[], gGpiKeyNotNullAssert[], gGpiAssertValueNotNull[], gGpiAssertCommandNotNull[], gGpiLengthAssertText[];
 extern void Assert_Fail(const char *expr, const char *file, const char *func, int line);
-extern int func_020aace8(const char *s);
+extern int Runtime_GetStringLength(const char *s);
 
 int Gpi_CopyCommandValue(char *line, char *key, char *out, int size) {
     int delimiter;
@@ -16,7 +16,7 @@ int Gpi_CopyCommandValue(char *line, char *key, char *out, int size) {
     delimiter = *key;
     start = (char *)strstr((unsigned char *)line, (const unsigned char *)key);
     if (start == 0) return 0;
-    start += func_020aace8(key);
+    start += Runtime_GetStringLength(key);
     size--;
     i = 0;
     while (i < size && (c = start[i]) != 0 && c != delimiter) {

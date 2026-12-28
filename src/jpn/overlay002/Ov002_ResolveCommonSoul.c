@@ -3,9 +3,9 @@
 #include "../game/ov002_turn.h"
 
 extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
-extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
+extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
 extern int Ov002_GetOwnListableHandAction(int player, int area, int index);
-extern void func_ov002_02259204(Ov002AiFilter filter);
+extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern void Ov002_AskForCardPosition(int text, u32 copy, u32 faceUp);
 extern int Ov002_FindFreeMonsterZone(int player);
@@ -34,7 +34,7 @@ int Ov002_ResolveCommonSoul(Ov002Effect *effect, Ov002Effect *context) {
         if (PLAYER_TYPE[effect->player] == COMPUTER_PLAYER) {
             Ov002_AiPickTarget(effect->player, effect->id, Ov002_GetOwnListableHandAction);
         } else {
-            func_ov002_02259204(Ov002_GetOwnListableHandAction);
+            Ov002_StartKind7LocalSelection(Ov002_GetOwnListableHandAction);
         }
         return 0x7e;
     case 0x7e:

@@ -13,8 +13,8 @@ extern void Ov002_DestroyLinkedSlotsByKind(int player,int b,int c);
 extern void Ov002_RefreshProhibitionExceptions(int player,int slot);
 extern int Card_GetMaxCounters(int card);
 extern int Card_HasUncappedCounters(int x);
-extern void func_ov002_021d90f0(int a,int b,int c);
-extern void func_ov002_021d92f0(int a,int b,int c);
+extern void Ov002_QueueChangeCappedCounters(int a,int b,int c);
+extern void Ov002_QueueChangeUncappedCounters(int a,int b,int c);
 void Ov002_SetSlotEffectsDisabled(int a,int b,int c) {
     int id;
     if (c == ((gOv002_Duel.players[a & 1].slots[b].flags >> 6) & 1)) return;
@@ -67,10 +67,10 @@ void Ov002_SetSlotEffectsDisabled(int a,int b,int c) {
     if (c != 0) {
         if (Card_GetMaxCounters(id) != 0) {
             int v = gOv002_Duel.players[a & 1].slots[b].counter;
-            if (v != 0) func_ov002_021d90f0(a,b,-v);
+            if (v != 0) Ov002_QueueChangeCappedCounters(a,b,-v);
         } else if (Card_HasUncappedCounters(id) != 0) {
             int v = gOv002_Duel.players[a & 1].slots[b].counter;
-            if (v != 0) func_ov002_021d92f0(a,b,-v);
+            if (v != 0) Ov002_QueueChangeUncappedCounters(a,b,-v);
         }
     }
 }

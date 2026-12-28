@@ -1,6 +1,6 @@
 #include <nnsys/fnd.h>
 #include "../game/sound.h"
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 extern int SND_GetWaveDataAddress(SndWaveArc *waveArc, int index);
 

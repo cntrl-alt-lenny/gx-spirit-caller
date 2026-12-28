@@ -1,7 +1,7 @@
 #include "../game/sprite_list.h"
 #include <nitro/mi.h>
 
-extern short *NNS_G2dGetAnimCtrlCurrentElement(CellAnimation *anim);
+extern G2dAnimElement *NNS_G2dGetAnimCtrlCurrentElement(AnimationControl *control);
 struct G2dSrtControl;
 extern void NNSi_G2dSrtcInitControl(struct G2dSrtControl *control, int type);
 
@@ -23,7 +23,7 @@ Sprite *SpriteList_AddAnimation(int engine, CellAnimation *anim, int *position, 
     int x;
     int paletteOffset;
     int count, type;
-    short *element;
+    G2dAnimElement *element;
     int i;
     int y;
 
@@ -38,16 +38,16 @@ Sprite *SpriteList_AddAnimation(int engine, CellAnimation *anim, int *position, 
         affineIndex, doubleSize);
 
     type = anim->control.sequence->type & 0xff;
-    element = NNS_G2dGetAnimCtrlCurrentElement(anim);
+    element = NNS_G2dGetAnimCtrlCurrentElement(&anim->control);
     /* From transform on the cell animation is its SRT control. */
     NNSi_G2dSrtcInitControl((struct G2dSrtControl *)&anim->transform, 1);
     if (type != 0) {
         if (type == 2) {
-            x = element[2];
-            y = element[3];
+            x = element->u.t.x;
+            y = element->u.t.y;
         } else {
-            x = element[6];
-            y = element[7];
+            x = element->u.srt.x;
+            y = element->u.srt.y;
         }
     }
 

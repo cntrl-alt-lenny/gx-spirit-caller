@@ -1,5 +1,5 @@
 /* Pointer slot. */
 
-extern char data_020c3548;
+extern char gMbRunningImageRanges;
 
-void *gMbRunningImageRange = &data_020c3548;
+void *gMbRunningImageRange = &gMbRunningImageRanges;

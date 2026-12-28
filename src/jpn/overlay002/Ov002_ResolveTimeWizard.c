@@ -9,7 +9,7 @@ extern int Ov002_CanSpecialSummon(int player);
 extern int Ov002_AddDeckCardToHand(int player, void *card);
 extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
 extern Ov002CardWord *Ov002_GetChosenListCard(void);
-extern int Ov002_CountSlotsWhere(void *effect, Ov002SlotTest test);
+extern int Ov002_CountSlotsWhere(Ov002Effect *effect, Ov002SlotTest test);
 extern int Ov002_DestroySlots(Ov002Effect *effect, int mask);
 extern void Ov002_TributeOwnSlot(int player, int slot);
 extern int Ov002_DealEffectDamage(Ov002Effect *effect, int player, int amount);
@@ -20,7 +20,7 @@ extern int Ov002_CountListableCards(int player, int card, int filter);
 extern void Ov002_StartSlotSelection(int player, int selectionCard, int filter);
 extern int Ov002_IsTargetPicked(void);
 extern void Ov002_RequestCoinToss(int player, int slot, int count, int prediction);
-extern void func_ov002_0227acc8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 extern void Ov002_FormatText(char *destination, int format, const char *replacement);
 
 /* A right call tries to destroy the other player's monsters. Then DARK_MAGICIAN may be tributed to
@@ -91,7 +91,7 @@ int Ov002_ResolveTimeWizard(Ov002Effect *effect) {
         Ov002_OpenCardList(effect->player, LIST_CHOOSE_ONE, effect->id, 0);
         return 0x63;
     case 0x63:
-        func_ov002_0227acc8(effect->player, Ov002_GetChosenListCard(), 1, 1);
+        Ov002_StartSpecialSummonAskPosition(effect->player, Ov002_GetChosenListCard(), 1, 1);
         return 0x61;
     case 0x61:
         if (Ov002_ListCards(effect->player, DARK_SAGE, 0) <= 0) {

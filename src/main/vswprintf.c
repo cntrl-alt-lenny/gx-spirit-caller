@@ -1,15 +1,11 @@
-typedef struct {
-    unsigned short *data;
-    unsigned int size;
-    unsigned int pos;
-} Buffer;
+#include "game/wide_print_buffer.h"
 
-extern int __wStringWrite(Buffer *buf, int src, unsigned int count);
-extern int __wpformatter(int (*write)(Buffer *, int, unsigned int), Buffer *ctx,
-    const unsigned short *fmt, void *args);
+extern unsigned short *__wStringWrite(WidePrintBuffer *buf, const unsigned short *src, unsigned int count);
+extern int __wpformatter(unsigned short *(*write)(WidePrintBuffer *, const unsigned short *, unsigned int),
+    WidePrintBuffer *ctx, const unsigned short *fmt, int *args);
 
 int vswprintf(unsigned short *data, unsigned int size, const unsigned short *format, void *args) {
-    Buffer buf;
+    WidePrintBuffer buf;
     int result;
 
     buf.data = data;

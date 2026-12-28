@@ -107,7 +107,7 @@ int Ov001_InitLogos(void) {
 }
 
 static inline void loadPicture(const char *path, int layer) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
 
     GraphicsLoad_Init(&load);
     load.file = File_Load(path, 4, 0);

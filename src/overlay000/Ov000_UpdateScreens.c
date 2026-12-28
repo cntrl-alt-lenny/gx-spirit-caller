@@ -34,10 +34,10 @@ void Ov000_UpdateScreens(void) {
 
                 switch (i) {
                 case 0:
-                    G2x_SetBlendAlpha_((void *)&REG_BLDCNT, first, second, weight1, weight2);
+                    G2x_SetBlendAlpha_(&REG_BLDCNT, first, second, weight1, weight2);
                     break;
                 case 1:
-                    G2x_SetBlendAlpha_((void *)&REG_DB_BLDCNT, first, second, weight1, weight2);
+                    G2x_SetBlendAlpha_(&REG_DB_BLDCNT, first, second, weight1, weight2);
                     break;
                 }
             }
@@ -66,10 +66,10 @@ void Ov000_UpdateScreens(void) {
 
                     switch (i) {
                     case 0:
-                        G2x_SetBlendAlpha_((void *)&REG_BLDCNT, first, second, weight1, weight2);
+                        G2x_SetBlendAlpha_(&REG_BLDCNT, first, second, weight1, weight2);
                         break;
                     case 1:
-                        G2x_SetBlendAlpha_((void *)&REG_DB_BLDCNT, first, second, weight1,
+                        G2x_SetBlendAlpha_(&REG_DB_BLDCNT, first, second, weight1,
                             weight2);
                         break;
                     }

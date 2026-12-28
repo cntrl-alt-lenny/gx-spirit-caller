@@ -1,4 +1,4 @@
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 void G3d_MakeTextureScale2(int *matrix, G3dMatResult *result)
 {

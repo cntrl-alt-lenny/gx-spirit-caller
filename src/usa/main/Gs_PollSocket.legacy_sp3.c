@@ -1,8 +1,4 @@
-typedef struct {
-    int fd;
-    short events;
-    short revents;
-} PollFd;
+#include "game/socket_address.h"
 
 extern int SOC_Poll(PollFd *fds, unsigned int n, long long timeout);
 
@@ -11,7 +7,7 @@ int Gs_PollSocket(int fd, int *rd, int *wr, int *ex) {
     int r;
 
     p.events = 0;
-    p.fd = fd;
+    p.socket = fd;
     if (rd != 0) {
         p.events |= 1;
     }

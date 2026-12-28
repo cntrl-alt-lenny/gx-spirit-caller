@@ -1,4 +1,8 @@
-/* Gpi_CompareProfileIds: `*r0 - *r1` (1st-field comparator). */
-int Gpi_CompareProfileIds(int *a, int *b) {
+#include "../game/buddy_service.h"
+
+int Gpi_CompareProfileIds(void *left, void *right) {
+    int *a = left;
+    int *b = right;
+
     return *a - *b;
 }

@@ -1,3 +1,4 @@
+#include "game/ov002_event_detail.h"
 #include "game/ov002_effects.h"
 #include "game/ov002_chain.h"
 
@@ -7,15 +8,7 @@ struct Pair {
 struct Pairs {
     struct Pair byPlayer[2];
 };
-struct Word {
-    u32 copy : 9;
-    u32 side : 1;
-    u32 pad : 5;
-    u32 active : 1;
-    u32 rest : 16;
-};
 extern const struct Pairs gOv002_PairedEventsInit;
-extern struct Word gOv002_Chain_EventDetails[];
 extern int Ov002_FindCopyByCardId(int a, u32 b);
 extern int Ov002_FindInDeckById(int player, int id);
 extern int Ov002_FindInHandById(int player, int cardId);
@@ -27,14 +20,14 @@ int Ov002_Trigger17C9ForPairedEvents(void) {
     u32 eventIndex;
     int side;
     for (eventIndex = 0; eventIndex < EFFECTS.eventCount; eventIndex++) {
-        if (EFFECTS.events[eventIndex] == 0x1b && gOv002_Chain_EventDetails[eventIndex].active) {
+        if (EFFECTS.events[eventIndex] == 0x1b && gOv002_Chain_EventDetails[eventIndex].departure.countsAsDestroyed) {
             u32 id = DUEL.records[gOv002_Chain_EventDetails[eventIndex].copy].id;
             switch (id) {
             case 0x17c7:
-                pairs.byPlayer[gOv002_Chain_EventDetails[eventIndex].side].first = eventIndex;
+                pairs.byPlayer[gOv002_Chain_EventDetails[eventIndex].player].first = eventIndex;
                 break;
             case 0x17c8:
-                pairs.byPlayer[gOv002_Chain_EventDetails[eventIndex].side].second = eventIndex;
+                pairs.byPlayer[gOv002_Chain_EventDetails[eventIndex].player].second = eventIndex;
                 break;
             }
         }

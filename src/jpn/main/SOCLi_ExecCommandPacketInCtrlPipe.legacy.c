@@ -12,7 +12,9 @@
 
 #include <game/sockets.h>
 
-extern void *SOCLi_GetCtrlPipe(void *a);
+struct CommandPipe;
+struct Socket;
+extern struct CommandPipe *SOCLi_GetCtrlPipe(struct Socket *socket);
 
 int SOCLi_ExecCommandPacketInCtrlPipe(Socket *socket, CommandPacket *packet) {
     return SOCLi_ExecCommandPacket(SOCLi_GetCtrlPipe(socket), packet);

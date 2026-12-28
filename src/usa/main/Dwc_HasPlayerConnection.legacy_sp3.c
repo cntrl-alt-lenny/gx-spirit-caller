@@ -11,12 +11,12 @@
 
 struct Gt2Connection;
 extern void *Gt2_GetConnectionData(struct Gt2Connection *connection);
-extern void *gDwcConnectionSlots[];
+extern struct Gt2Connection *gDwcConnectionSlots[32];
 
 int Dwc_HasPlayerConnection(int key) {
     int i;
     for (i = 0; i < 0x20; i++) {
-        void *e = gDwcConnectionSlots[i];
+        struct Gt2Connection *e = gDwcConnectionSlots[i];
         if (e != 0) {
             if (key == (int)((unsigned char *)Gt2_GetConnectionData(e))[1]) return 1;
         }

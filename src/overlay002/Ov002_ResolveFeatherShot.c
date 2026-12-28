@@ -2,7 +2,7 @@
 #include "game/ov002_duel.h"
 #include "game/ov002_effect.h"
 
-extern int Ov002_IsTargetStillThere(void *self, int idx, int *out);
+extern int Ov002_IsTargetStillThere(Ov002Effect *effect, int idx, int *out);
 extern int Ov002_EffectStillFitsSlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_CountMonsters(int player);
 extern void Ov002_QueueAddSlotEffect(int player, int slot, unsigned short effect, int kind,

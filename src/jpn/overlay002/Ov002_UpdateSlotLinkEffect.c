@@ -1,10 +1,11 @@
+struct Ov002EffectPoint;
+struct Ov002BoardEntries;
 #include "../game/ov002_animation.h"
 #include "../game/script_player.h"
 
-extern char gOv002_BoardView[];
-extern void *Ov002_FetchBoardCardEntry(char *board, int player, int area, int index);
-extern int Ov002_GetDuelEffectPosition(Ov002Animation *effects, int player, int area, int index,
-        int *out);
+extern Ov002BoardView gOv002_BoardView;
+extern Ov002BoardCard *Ov002_FetchBoardCardEntry(struct Ov002BoardEntries *board, int player, int area, int index);
+extern int Ov002_GetDuelEffectPosition(Ov002Animation *effects, int player, int area, int index, struct Ov002EffectPoint *out);
 struct SoundEntry;
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
 
@@ -23,10 +24,10 @@ int Ov002_UpdateSlotLinkEffect(Ov002Animation *self) {
     switch (self->step) {
     case 0: {
         Ov002SpriteEffect *array = gOv002_SpriteEffects;
-        char *base = gOv002_BoardView;
+        Ov002BoardEntries *base = &gOv002_BoardView.entries;
         Ov002BoardCard *entry;
-        int end[3];
-        int start[3];
+        Ov002EffectPoint end;
+        Ov002EffectPoint start;
         void *obj;
         if (self->timer < 15) {
             break;
@@ -39,21 +40,21 @@ int Ov002_UpdateSlotLinkEffect(Ov002Animation *self) {
         {
             Ov002BoardLocation *selection = &self->from;
             Ov002_GetDuelEffectPosition(self, selection->player, selection->area, selection->index,
-                    start);
+                    &start);
         }
         {
             Ov002BoardLocation *selection = &self->to;
             Ov002_GetDuelEffectPosition(self, selection->player, selection->area, selection->index,
-                    end);
+                    &end);
         }
-        Ov002_StartSpriteEffect(array, 0x39, entry->location.battlePosition, start, end);
+        Ov002_StartSpriteEffect(array, 0x39, entry->location.battlePosition, &start, &end);
         obj = Script_FindObject(self->main, 1, 0);
-        ScriptObject_SetValue(obj, 6, end[0]);
-        ScriptObject_SetValue(obj, 7, end[1]);
-        ScriptObject_SetValue(obj, 8, end[2] - 0x40);
-        ScriptObject_SetValue(obj, 9, end[0]);
+        ScriptObject_SetValue(obj, 6, end.x);
+        ScriptObject_SetValue(obj, 7, end.y);
+        ScriptObject_SetValue(obj, 8, end.z - 0x40);
+        ScriptObject_SetValue(obj, 9, end.x);
         ScriptObject_SetValue(obj, 10, 0x60);
-        ScriptObject_SetValue(obj, 11, end[2] + 0x60);
+        ScriptObject_SetValue(obj, 11, end.z + 0x60);
         self->step = 1;
         self->timer = 0;
         break;

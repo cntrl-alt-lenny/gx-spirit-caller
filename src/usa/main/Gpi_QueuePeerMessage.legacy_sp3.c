@@ -14,7 +14,7 @@ int Gpi_QueuePeerMessage(GpConnection **connection, GpPeer *peer, int type, cons
     if (text == 0) {
         Assert_Fail(gGpiPeerMessageAssertText, gGpiPeerFileName, 0, 0x341);
     }
-    length = func_020aace8(text);
+    length = Runtime_GetStringLength(text);
     GpPeerMessage message = {0};
     message.type = type;
     result = Gpi_AppendString(connection, &message.buffer, gGpiPeerMessageKey);

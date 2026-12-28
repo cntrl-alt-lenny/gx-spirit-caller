@@ -8,7 +8,7 @@ extern void SNDi_SetSurroundDecay(int decay);
 extern void Snd_ApplyStereoDifference(short *a, short *b, unsigned int size, void *work);
 extern void Snd_ApplyDelayedCrossfeed(short *a, short *b, unsigned int size, void *work);
 extern void Snd_MixToMono(short *a, short *b, unsigned int size, void *state);
-extern void func_0208ae30(short *left, short *right, unsigned int size, void *state);
+extern void Snd_SkipCaptureEffect(short *left, short *right, unsigned int size, void *state);
 
 /* Chooses what the output capture does to the sound. A change of effect clears the history. */
 void Snd_SelectCaptureEffect(int effect) {
@@ -38,10 +38,10 @@ void Snd_SelectCaptureEffect(int effect) {
         gSndCaptureEffect.process = Snd_MixToMono;
         break;
     case SND_EFFECT_NONE:
-        gSndCaptureEffect.process = func_0208ae30; /* does nothing */
+        gSndCaptureEffect.process = Snd_SkipCaptureEffect; /* does nothing */
         break;
     default:
-        gSndCaptureEffect.process = func_0208ae30;
+        gSndCaptureEffect.process = Snd_SkipCaptureEffect;
         break;
     }
 

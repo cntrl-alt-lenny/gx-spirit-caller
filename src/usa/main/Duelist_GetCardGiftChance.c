@@ -1,5 +1,6 @@
 extern char gDuelistParams[];
-extern char *GetSystemWork(void);
+struct SavedSystem;
+extern struct SavedSystem *GetSystemWork(void);
 extern int Duelist_GetDuelCount(int duelist);
 extern int Spirit_GetEffect(int id);
 

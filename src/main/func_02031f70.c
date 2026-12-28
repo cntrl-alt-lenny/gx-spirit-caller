@@ -1,9 +1,0 @@
-#include "game/wifi_session.h"
-
-/* Tells the owner of a message what became of it: `result` is LINK_MESSAGE_SENT or _DISCARDED. */
-void func_02031f70(LinkMessage *message, int result) {
-    void (*done)(int, int, unsigned short, unsigned short) = message->done;
-
-    if (done == 0) return;
-    done(result, message->id, message->channel, message->sender);
-}

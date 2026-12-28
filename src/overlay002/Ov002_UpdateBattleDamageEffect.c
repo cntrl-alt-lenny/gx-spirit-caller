@@ -1,3 +1,6 @@
+#include "game/ov002_view.h"
+struct Ov002StatusPanel;
+struct Ov002BoardEntries;
 #include "game/ov002_animation.h"
 #include "game/ov002_ai_cards.h"
 #include <runtime/stdio.h>
@@ -19,19 +22,19 @@ typedef struct { int value; char pad4[52]; } SideField;
 extern struct { int mode, player; } gOv002_DuelInfo;
 extern SideField gOv002_BattleSides_Defending[], gOv002_BattleStats_Attack[], gOv002_BattleStats_Defense[],
         gOv002_BattleDestroyed[];
-extern char gOv002_BoardView[], gOv002_CardPictureNameFormat[];
+extern char gOv002_CardPictureNameFormat[];
+extern Ov002BoardView gOv002_BoardView;
 extern unsigned int gBattleCutInScript[], gBattleSupportsScript[];
 
 struct SoundEntry;
 extern struct SoundEntry *Sound_PlayEffect(int sound, int slot, int value, int flags);
-extern void *Ov002_FetchBoardCardEntry(char *board, int player, int area, int index);
+extern Ov002BoardCard *Ov002_FetchBoardCardEntry(struct Ov002BoardEntries *board, int player, int area, int index);
 extern CardView *Ov002_GetCardViewInfo(void *unused, int id, int allowFallback, int player,
         int slot);
 extern int Ov002_IsBattleSoundTick(Ov002Animation *effects, int side, int frame);
-extern void Ov002_StartLifePointChange(Ov002DuelStatus *self, signed long side, int delta,
-        int mode);
+extern void Ov002_StartLifePointChange(struct Ov002StatusPanel *self, signed long side, int delta, int mode);
 extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *ctx);
-extern int func_ov002_021c7f48(void *ctx, int side, int slot, int other, int index);
+extern int Ov002_GetSlotRelationKind(Ov002CardStats *ctx, int side, int slot, int other, int index);
 
 /* Both damage amounts arrive in one word, with player zero in the low half.
  * The original code needs long and _Bool for the player calculations to match. */
@@ -43,7 +46,7 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
     switch (self->step) {
     case 0: {
         Ov002BoardCard *card;
-        char *board;
+        Ov002BoardEntries *board;
         unsigned long attacker;
         int defender;
         _Bool mine;
@@ -56,7 +59,7 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
         defender = BATTLE.other;
         mine = gOv002_DuelInfo.player;
         theirs = 1 - mine;
-        board = gOv002_BoardView;
+        board = &gOv002_BoardView.entries;
         if (self->timer < 12) {
             break;
         }
@@ -250,7 +253,7 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
         Ov002Selection list[10];
         int types[11];
         int icons[11];
-        int stats[11];
+        Ov002CardStats stats;
         if (self->timer < 33) {
             break;
         }
@@ -290,7 +293,7 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
                 slot = defenderSlot;
             }
             count = 0;
-            Ov002_ComputeCardStats(player, slot, (Ov002CardStats *)stats);
+            Ov002_ComputeCardStats(player, slot, &stats);
             entry = list;
             for (owner = 0, base = 0; owner < 2; base += 15, owner++) {
                 for (j = 0; j < n; j++) {
@@ -299,11 +302,11 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
                         break;
                     }
                     zone = types[j];
-                    card = Ov002_FetchBoardCardEntry(gOv002_BoardView, owner, zone, 0);
+                    card = Ov002_FetchBoardCardEntry(&gOv002_BoardView.entries, owner, zone, 0);
                     if (!card->active) {
                         continue;
                     }
-                    if (func_ov002_021c7f48(stats, player, slot, owner, zone) != 1) {
+                    if (Ov002_GetSlotRelationKind(&stats, player, slot, owner, zone) != 1) {
                         continue;
                     }
                     entry->location.player = owner;
@@ -407,10 +410,10 @@ int Ov002_UpdateBattleDamageEffect(Ov002Animation *self) {
             Ov002_StartSpriteEffect(gOv002_SpriteEffects, 19, BATTLE.direct ? 1 : 0, at, 0);
         }
         if (self->timer == 27) {
-            Ov002_StartLifePointChange(&gOv002_DuelStatus, defender, -damage[defender], 4);
+            Ov002_StartLifePointChange(&gOv002_DuelStatus.panel, defender, -damage[defender], 4);
         }
         if (self->timer == 42) {
-            Ov002_StartLifePointChange(&gOv002_DuelStatus, attacker, -damage[attacker], 4);
+            Ov002_StartLifePointChange(&gOv002_DuelStatus.panel, attacker, -damage[attacker], 4);
         }
         if (BATTLE.direct) {
             done = self->timer >= 84;

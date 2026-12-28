@@ -3,6 +3,7 @@
  * Ov018_RunTitle does most of the work. It goes through the phases below, and in each it moves
  * layers and sprites by phaseTimer, which counts down in frames with 12 fraction bits. The main
  * engine has the upper screen. */
+#include "game/card_files.h"
 #include "game/ov018_core.h"
 
 /* Title.phase, in the order of the animation. The numbers are not in that order. */
@@ -76,12 +77,12 @@ typedef struct {
     CellBank *cellBank;
     CellAnimation whirl;                /* 0x884 */
     void *menuCells[2][2];                /* 0x8d8: [choice][CELL_] */
-    int gameText[15];                   /* 0x8e8: the texts, first their language */
+    CardFiles gameText;                   /* 0x8e8: the texts, first their language */
     int scroll[8][2];                   /* 0x924: x and y in pixels, sent by Ov018_VBlank */
     u16 menuColours[16];                /* 0x964 */
     int blinkTimer;                     /* 0x984: from the last change in the menu */
     void *bgFile;                       /* 0x988 */
-    BackgroundLoad bgLoad;              /* 0x98c */
+    GraphicsLoadRequest bgLoad;              /* 0x98c */
     u16 onlyNewGame : 1;                /* 0x9b4: there is no saved game */
     u16 phaseDone : 1;
     u16 skip : 1;                       /* also: back from the warning */
@@ -143,7 +144,7 @@ void Ov018_VBlank(void) {
  * extended palette slot 2 or 3 for BG0 and BG1. */
 void Ov018_LoadBackground(int file, int layer, int useSlot2, int now) {
     Title *title = &gOv018_Title;
-    BackgroundLoad *load = &gOv018_Title.bgLoad;
+    GraphicsLoadRequest *load = &gOv018_Title.bgLoad;
 
     if (gOv018_Title.bgFile != 0) {
         Task_Invoke(title->bgFile);
@@ -184,7 +185,7 @@ void Ov018_LoadBackground(int file, int layer, int useSlot2, int now) {
 
 /* Loads a background with ordinary palettes of 16 colours to a layer, now. */
 void Ov018_LoadBackground16(int file, int layer, int unused) {
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     void *data = File_Load(gOv018_BgFiles[gSharedState.version][file], 4, 0);
 
     GraphicsLoad_Init(&load);
@@ -518,8 +519,8 @@ int Ov018_InitTitle(void) {
     MIi_CpuClearFast(0, ALL_VRAM, ALL_VRAM_SIZE);
     GX_DisableBankForLCDC();
     NNS_G2dInitAnimCtrl(&gOv018_Title.unusedControl);
-    CardData_SetWork(gOv018_Title.gameText);
-    gOv018_Title.gameText[0] = getLanguage();
+    CardData_SetWork(&gOv018_Title.gameText);
+    gOv018_Title.gameText.language = getLanguage();
     Text_LoadHalfWidthFonts(12);
     NNS_G2dInitImageProxy(gOv018_ImageProxy);
     NNS_G2dInitImagePaletteProxy(gOv018_PaletteProxy);

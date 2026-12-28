@@ -6,7 +6,7 @@ enum { GRADIUS = 0x1414, TOON_DARK_MAGICIAN_GIRL = 0x154a, GRAVITY_AXE_GRARL = 0
 
 extern int Card_IsMonster(int id);
 extern s32 Ov002_FindInDeck(s32 side, s32 copy);
-extern s32 Ov002_FindInHand(u32 player, u32 copy);
+extern s32 Ov002_FindInHand(int player, u32 copy);
 extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CountFaceUpCardsOf(int player, int id);
 extern int Ov002_CountFaceUpCards(int arg0);

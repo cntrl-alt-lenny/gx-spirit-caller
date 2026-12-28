@@ -28,7 +28,7 @@ int Ov006_DrawPopupSections(Popup *popup) {
     int left;
     int right;
     char letter[4];
-    BackgroundLoad load;
+    GraphicsLoadRequest load;
     void *file;
 
     REG_DB_BG2CNT = REG_DB_BG2CNT & ~BGCNT_PRIORITY;

@@ -11,7 +11,7 @@ static inline u32 minimum(u32 a, u32 b) {
     return b < a ? b : a;
 }
 
-int tcp_write_do(char *data, u32 remaining, CpsSocket *socket, int single) {
+int tcp_write_do(u8 *data, u32 remaining, CpsSocket *socket, int single) {
     u32 allowance = single ? 1 : socket->peerWindow;
     u32 timeout = socket->segmentCount * 2 + 4;
     u32 last = socket->segmentCount;

@@ -5,7 +5,7 @@ typedef struct {
 
 extern state_021a5800_inner_t *gSndArcCurrent;
 
-void NNS_SndArcSetFileAddress(int index, int address) {
+void NNS_SndArcSetFileAddress(unsigned int index, void *address) {
     char *arr = gSndArcCurrent->arr_84;
-    *(int *)(arr + index * 16 + 0x14) = address;
+    *(void **)(arr + index * 16 + 0x14) = address;
 }

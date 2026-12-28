@@ -1,7 +1,7 @@
 #include "../game/ov002_duel.h"
 #include "../game/ov002_effect.h"
 
-extern int func_ov002_021b9d20(int a, int b);
+extern int Ov002_GetSlotSpellCounterCount(int a, int b);
 extern int Ov002_SlotHasCurrentTurnEffect(int player, int slot, int effectId);
 extern int Ov002_CanActivateSendSelfToLevelUp(Ov002Effect *effect, Ov002Effect *unusedContext);
 
@@ -11,12 +11,12 @@ int Ov002_CanActivateSilentMagicianLV4(Ov002Effect *a, Ov002Effect *b) {
         return 0;
     }
     if (a->event == 0x19) {
-        return func_ov002_021b9d20(a->player, a->slot) < 5;
+        return Ov002_GetSlotSpellCounterCount(a->player, a->slot) < 5;
     }
     if (Ov002_SlotHasCurrentTurnEffect(a->player, a->slot, 0x181a) == 0) {
         return 0;
     }
-    if (func_ov002_021b9d20(a->player, a->slot) < 5) {
+    if (Ov002_GetSlotSpellCounterCount(a->player, a->slot) < 5) {
         return 0;
     }
     return Ov002_CanActivateSendSelfToLevelUp(a, b);

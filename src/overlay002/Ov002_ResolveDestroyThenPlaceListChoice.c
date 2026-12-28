@@ -3,7 +3,6 @@
 #include "game/ov002_effect.h"
 
 struct Global { char pad[0x5a8]; int state; };
-struct Record { unsigned int card:13; unsigned int bit:1; unsigned int pad:8; unsigned int value:8; unsigned int top:2; };
 extern struct Global gOv002_Chain;
 
 extern int gOv002_PlayerTypes[];
@@ -15,10 +14,9 @@ extern int Ov002_CountFreeMonsterZones(int arg0);
 extern int Ov002_CanSpecialSummon(int a);
 extern int Ov002_TryDestroyFirstTarget(Ov002Effect *effect);
 extern int Ov002_ListCards(int player, int card, int filter);
-extern void Ov002_StartSpecialSummon(int player, struct Record *card, int faceUp, int position,
-        unsigned int sourceAndFlags);
+extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp, int position, unsigned int sourceAndFlags);
 int Ov002_ResolveDestroyThenPlaceListChoice(Ov002Effect *p) {
-    struct Record *r;
+    Ov002CardWord *r;
     switch (gOv002_Chain.state) {
     case 0x80:
         return Ov002_TryDestroyFirstTarget(p) != 0 ? 0x7f : 0;
@@ -35,12 +33,12 @@ int Ov002_ResolveDestroyThenPlaceListChoice(Ov002Effect *p) {
         if (gOv002_PlayerTypes[p->player] == 1) {
             gOv002_Duel.dialogResult = 0;
         } else {
-            r = (struct Record *)Ov002_GetChosenListCard();
-            Ov002_AskForCardPosition(0xf7, ((struct Record *)Ov002_GetChosenListCard())->value * 2 + r->bit, 1);
+            r = Ov002_GetChosenListCard();
+            Ov002_AskForCardPosition(0xf7, (Ov002_GetChosenListCard())->index * 2 + r->player, 1);
         }
         return 0x7c;
     case 0x7c:
-        Ov002_StartSpecialSummon(1 - p->player, (struct Record *)Ov002_GetChosenListCard(), 1, gOv002_Duel.dialogResult, ((unsigned int)p->id << 16) | 0x10);
+        Ov002_StartSpecialSummon(1 - p->player, Ov002_GetChosenListCard(), 1, gOv002_Duel.dialogResult, ((unsigned int)p->id << 16) | 0x10);
         break;
     }
     return 0;

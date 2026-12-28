@@ -2,9 +2,10 @@
 
 /* Return the first matching index, or count on a miss. In the latter case
  * searchPlace still records the last index tested. */
-int Array_FindSorted(const void *key, char *base, int count, int size,
+int Array_FindSorted(const void *key, const void *array, unsigned short count, int size,
     int (*compare)(const void *, const void *)) {
-    char *entry;
+    const char *base = array;
+    const char *entry;
     int middle;
     int low;
     int high;

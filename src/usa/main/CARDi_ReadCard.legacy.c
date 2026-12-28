@@ -1,37 +1,22 @@
-typedef struct {
-    char pad0[4];
-    unsigned int ctrl;
-    unsigned int f8;
-    char pad_c[0x20 - 0xc];
-    unsigned int buf[0x80];
-} Req;
-
-typedef struct {
-    char pad0[0x1c];
-    unsigned int pos;
-    unsigned int *dst;
-    unsigned int remain;
-} Cart;
-
-extern Cart gCartridgeState;
+#include "../game/card_service.h"
 extern void CARDi_SetRomOp(unsigned int cmd, unsigned int arg);
-extern int CARDi_ReadFromCache(Req *request);
+extern int CARDi_ReadFromCache(CardRomReader *request);
 
-void CARDi_ReadCard(Req *req) {
-    Cart *const c = &gCartridgeState;
+void CARDi_ReadCard(CardRomReader *req) {
+    CardService *const c = &gCartridgeState;
     unsigned int *rctrl = (unsigned int *)0x040001a4;
     unsigned int *rdata = (unsigned int *)0x04100010;
     unsigned int *dst;
-    unsigned int *buf = req->buf;
+    unsigned int *buf = req->cache.words;
 
     for (;;) {
-        unsigned int addr = c->pos & ~0x1ff;
+        unsigned int addr = c->source & ~0x1ff;
         unsigned int i;
         unsigned int status;
 
-        if (addr != c->pos || (((unsigned int)(dst = c->dst) & 3) != 0) || c->remain < 0x200) {
+        if (addr != c->source || (((unsigned int)(dst = (unsigned int *)c->dest) & 3) != 0) || c->remaining < 0x200) {
             dst = buf;
-            req->f8 = addr;
+            req->cachedAddress = addr;
         }
         CARDi_SetRomOp((addr >> 8) | 0xb7000000, addr << 24);
         i = 0;
@@ -47,11 +32,11 @@ void CARDi_ReadCard(Req *req) {
                 }
             }
         } while (status & 0x80000000);
-        if (dst == c->dst) {
-            gCartridgeState.pos += 0x200;
-            gCartridgeState.dst += 0x80;
-            gCartridgeState.remain -= 0x200;
-            if (gCartridgeState.remain == 0) {
+        if (dst == (unsigned int *)c->dest) {
+            gCartridgeState.source += 0x200;
+            gCartridgeState.dest += 0x200;
+            gCartridgeState.remaining -= 0x200;
+            if (gCartridgeState.remaining == 0) {
                 return;
             }
         } else if (CARDi_ReadFromCache(req) == 0) {

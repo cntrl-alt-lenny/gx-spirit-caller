@@ -4,6 +4,8 @@
 #ifndef GAME_STRING_SOURCE_H_
 #define GAME_STRING_SOURCE_H_
 
+typedef int (*CharSource)(void *context, int ch, int action);
+
 typedef struct StringSource {
     const char *cursor; /* 0x00 */
     int atEnd;          /* 0x04: a read has met the NUL */

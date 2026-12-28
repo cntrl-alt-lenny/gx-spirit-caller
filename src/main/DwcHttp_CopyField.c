@@ -1,7 +1,7 @@
 #include <runtime/string.h>
 #include "game/dwc_http.h"
 
-extern int func_020aaddc(const char *s); /* the length of a text */
+extern int Runtime_GetStringLength(const char *s); /* the length of a text */
 
 /* Copies a field of the reply into dst. Returns 0 when it is missing or does not fit in size. */
 int DwcHttp_CopyField(DwcHttp *http, const char *label, char *dst, int size) {
@@ -10,7 +10,7 @@ int DwcHttp_CopyField(DwcHttp *http, const char *label, char *dst, int size) {
     if (value == 0) {
         return 0;
     }
-    if (func_020aaddc(value) >= size) {
+    if (Runtime_GetStringLength(value) >= size) {
         return 0;
     }
     strcpy(dst, value);

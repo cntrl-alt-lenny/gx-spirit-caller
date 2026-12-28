@@ -13,6 +13,7 @@
 
 #include "types.h"
 #include "memory.h"
+#include "model_palette.h"
 
 /* The matrix stack of the 3D engine. */
 #define REG_MTX_MODE (*(volatile int *)0x04000440)
@@ -43,7 +44,10 @@ typedef struct {
 } ModelMaterial;                    /* 0x58 bytes */
 
 typedef struct DisplayList {
-    u32 *commands;                  /* in the model file */
+    union {
+        u32 commandOffset;          /* from the start of the model file */
+        u32 *commands;              /* after Object3d_CopyDisplayLists */
+    };
     u32 size;                       /* bytes */
 } DisplayList;                     /* 8 bytes */
 
@@ -74,12 +78,6 @@ typedef struct {
     u32 address;                    /* 0x18: in video memory, -1 before it has a place */
     int opaque;                     /* 0x1c: colour 0 is not transparent */
 } ModelTexture;                     /* 0x20 bytes */
-
-typedef struct ModelPalette {
-    u16 *colours;                   /* in the model file */
-    u32 size;                       /* bytes */
-    u32 address;                    /* in video memory, -1 before it has a place */
-} ModelPalette;                     /* 0xc bytes */
 
 /* The same two in a model file, where offsets count from its start. */
 typedef struct {
@@ -167,7 +165,7 @@ typedef struct {
     u16 unk8, unkA;
     ColourCurve **curves;           /* 0xc */
 } ColourTrack;                      /* 0x10 bytes */
-typedef struct {
+typedef struct ColourTracks {
     int count;
     ColourTrack **tracks;
 } ColourTracks;                     /* 8 bytes */
@@ -189,7 +187,7 @@ typedef struct {
     u8 *visible;
     u16 *frames;                    /* 0xc: where each key begins */
 } VisibilityTrack;                  /* 0x10 bytes */
-typedef struct {
+typedef struct VisibilityTracks {
     int count;
     VisibilityTrack **tracks;
 } VisibilityTracks;                 /* 8 bytes */

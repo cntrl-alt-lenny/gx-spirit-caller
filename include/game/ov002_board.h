@@ -53,7 +53,7 @@ typedef struct Ov002BoardEntries {
 enum { SPRITE_EFFECT_SLOTS = 16, SMALL_CARD_SLOTS = 53, SMALL_CARD_BACK = 0x12800 };
 
 typedef struct Ov002SpriteEffect {
-    void *script;
+    struct Script *script;
     int effectId;
 } Ov002SpriteEffect;
 
@@ -63,7 +63,7 @@ typedef struct Ov002SpriteEffects {
     int unk80;
 } Ov002SpriteEffects;
 
-extern void *Ov002_StartSpriteEffect(Ov002SpriteEffect *slots, int effectId, unsigned int packed,
+extern struct Script *Ov002_StartSpriteEffect(Ov002SpriteEffect *slots, int effectId, unsigned int packed,
         const void *firstPosition, const void *secondPosition);
 
 typedef struct Ov002SmallCardCache {

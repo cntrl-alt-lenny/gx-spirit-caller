@@ -1,23 +1,18 @@
+#include "../game/ov002_effect.h"
 #include "game/ov002_areas.h"
 #include "../game/ov002_duel.h"
 
-struct Hdr {
-    u16 w0;
-    u16 side : 1;
-    u16 rest : 15;
-};
-
 extern unsigned int Card_GetType(int id);
-extern int Ov002_CanTargetSlot(void *card, int side, int slot);
+extern int Ov002_CanTargetSlot(Ov002Effect *effect, int player, int slot);
 
-int Ov002_FitsSlotEnchantedArrow(struct Hdr *a, u32 side, u32 slot) {
+int Ov002_FitsSlotEnchantedArrow(Ov002Effect *a, u32 side, u32 slot) {
     Ov002Player *base = &gOv002_Duel.players[side & 1];
     Ov002Slot *s = &base->slots[slot];
 
     if (s->card.id == 0) {
         return 0;
     }
-    if (side == a->side) {
+    if (side == a->player) {
         return 0;
     }
     if ((int)slot < 5 || (int)slot > FIELD_SLOT) {

@@ -1,10 +1,12 @@
+#include "game/ov002_view.h"
+struct Ov002BoardEntries;
 #include "game/ov002_board.h"
 
 typedef struct { int x, y; } Point;
 extern struct { int pad, side; } gOv002_DuelInfo;
-extern char gOv002_BoardView[];
+extern Ov002BoardView gOv002_BoardView;
 extern void Ov002_FinishCardMove(Ov002BoardCard *card);
-extern void Ov002_GetBoardPosition(Point *out, char *board, int player, int area, int index);
+extern void Ov002_GetBoardPosition(Point *out, struct Ov002BoardEntries *board, int player, int area, int index);
 
 void Ov002_UpdateBoardCard(Ov002BoardCard *card) {
     Point destination, position, out, out0;
@@ -34,7 +36,7 @@ void Ov002_UpdateBoardCard(Ov002BoardCard *card) {
                 card->angle = (card->angle - 1 - card->extraRotation) & 31;
             }
         }
-        Ov002_GetBoardPosition(&out, gOv002_BoardView, card->location.player,
+        Ov002_GetBoardPosition(&out, &gOv002_BoardView.entries, card->location.player,
                 card->location.area, card->location.index);
         destination = out;
         card->x = destination.x + card->moveTicks * (card->x - destination.x) / (card->moveTicks +
@@ -49,7 +51,7 @@ void Ov002_UpdateBoardCard(Ov002BoardCard *card) {
         card->flip = card->location.faceUp << 3;
         card->angle = (((card->location.player == (gOv002_DuelInfo.side ^ 1)) * 2 -
                 card->location.battlePosition) & 3) << 3;
-        Ov002_GetBoardPosition(&out0, gOv002_BoardView, card->location.player,
+        Ov002_GetBoardPosition(&out0, &gOv002_BoardView.entries, card->location.player,
                 card->location.area, card->location.index);
         position = out0;
         card->x = position.x;

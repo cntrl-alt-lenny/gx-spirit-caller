@@ -1,7 +1,7 @@
 #include "game/ov002_effect_steps.h"
 
 extern int Ov002_CanSlotGoToGrave(int player, int index);
-extern void Ov002_SendSlotsWithoutSourceId(unsigned short *p, int arg1);
+extern void Ov002_SendSlotsWithoutSourceId(Ov002Effect *effect, int arg1);
 
 /* Unless the End Phase event started it, request that the player's face-up Sarcophagus cards go to
  * the grave. A rule can remove them from play instead. targets[2] tells Resolve whether every one
@@ -26,7 +26,7 @@ int Ov002_StartSendSarcophagusSet(Ov002Effect *effect) {
                 }
             }
         }
-        Ov002_SendSlotsWithoutSourceId((u16 *)effect, slotMask);
+        Ov002_SendSlotsWithoutSourceId(effect, slotMask);
         effect->targets[2] = allPassed;
     }
     return 1;

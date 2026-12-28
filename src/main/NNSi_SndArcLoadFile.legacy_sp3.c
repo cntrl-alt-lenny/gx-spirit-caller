@@ -9,7 +9,7 @@ extern int NNS_SndArcReadFile(unsigned int file, void *dst, unsigned int size, i
 
 /* Reads a file of the sound archive into a block of the sound heap; dispose, arg1 and arg2 go
  * with the block. Returns its address, 0 on failure. */
-int NNSi_SndArcLoadFile(int file, SndHeapDisposeCallback dispose, int arg1, int arg2,
+void *NNSi_SndArcLoadFile(int file, SndHeapDisposeCallback dispose, int arg1, int arg2,
     SndHeap *heap) {
     unsigned int size;
     void *memory;
@@ -29,5 +29,5 @@ int NNSi_SndArcLoadFile(int file, SndHeapDisposeCallback dispose, int arg1, int 
         return 0;
     }
     DC_StoreRange(memory, size);
-    return (int)memory;
+    return memory;
 }

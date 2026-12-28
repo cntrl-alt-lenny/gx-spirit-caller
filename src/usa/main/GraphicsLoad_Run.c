@@ -2,7 +2,7 @@
 
 extern void DC_StoreAll(void);
 
-int GraphicsLoad_Run(BackgroundLoad *load) {
+int GraphicsLoad_Run(GraphicsLoadRequest *load) {
     GraphicsFile *header = load->file;
     int count = header->count;
     GraphicsBlock *block = (GraphicsBlock *)((char *)header + header->headerSize);

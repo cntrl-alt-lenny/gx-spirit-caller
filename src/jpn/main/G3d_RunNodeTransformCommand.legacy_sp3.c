@@ -1,5 +1,5 @@
 #include <nnsys/g3d_ge.h>
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 extern void MI_Zero36B(void *dst);
 /* For each of the nine places the pivot (the +1 or -1) can take in the rotation matrix, where its

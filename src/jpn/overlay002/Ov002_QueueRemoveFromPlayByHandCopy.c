@@ -4,7 +4,7 @@
 typedef struct {
     u32 copy : 9;
     u32 player : 1;
-    u32 destroyed : 1;
+    u32 countsAsDestroyed : 1;
     u32 actingPlayer : 1;
     u32 destination : 4;
     u32 : 16;
@@ -19,7 +19,7 @@ void Ov002_QueueRemoveFromPlayByHandCopy(int player, Ov002CardWord *card, int fl
 
     event.copy = COPY_AT(card);
     event.player = player;
-    event.destroyed = 0;
+    event.countsAsDestroyed = 0;
     event.actingPlayer = player ^ ((flags & 1) > 0);
     event.destination = REMOVED;
     Ov002_QueueCommand(DUEL_CMD_REMOVE_FROM_PLAY | (player ? DUEL_CMD_PLAYER_BIT : 0), HAND, flags,

@@ -4,9 +4,10 @@ typedef struct {
     u16 colours[4];
 } CursorColours;
 
-/* What all pages have: the buttons at the bottom, the player's points at the top, and outside the
- * opening page the price of the chosen pack and that of everything ordered. The shopping cart moves
- * once after an order. */
+/* What all pages share. "Back" is missing from STEP_PAY until the page is opened again (STEP_LIST_AGAIN).
+ * "Buy", "All" and "None", the price of the chosen pack and that of everything ordered are missing from
+ * STEP_PAY to the step before STEP_LEAVE. The player's points always show. The shopping cart moves once
+ * after an order. */
 void Ov008_DrawFrame(void) {
     CursorColours colours = *(const CursorColours *)gOv008_CursorColours;
     Pack *pack;

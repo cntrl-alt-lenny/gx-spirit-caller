@@ -1,13 +1,14 @@
 #include <nnsys/g2d_load.h>
 
-typedef struct {
+typedef struct G2dBinaryFile {
     char pad[0xc];
     unsigned short off, count;
-} Cont0207e7d8;
+} G2dBinaryFile;
 
 extern void NNS_G2dUnpackNAN(void *bank);
 
-int GetUnpackedAnimBankImpl_(Cont0207e7d8 *container, void **out) {
+struct AnimationBank;
+int GetUnpackedAnimBankImpl_(G2dBinaryFile *container, struct AnimationBank **out) {
     char *block = NNS_G2dFindBinaryBlock(container, 0x41424e4b);
 
     if (!block) {
@@ -15,6 +16,6 @@ int GetUnpackedAnimBankImpl_(Cont0207e7d8 *container, void **out) {
         return 0;
     }
     NNS_G2dUnpackNAN(block + 8);
-    *out = block + 8;
+    *out = (struct AnimationBank *)(block + 8);
     return 1;
 }

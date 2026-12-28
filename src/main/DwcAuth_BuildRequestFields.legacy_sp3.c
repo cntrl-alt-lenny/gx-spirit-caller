@@ -1,6 +1,6 @@
 #include "game/dwc_http.h"
 
-extern int func_020aaddc(const char *s);
+extern int Runtime_GetStringLength(const char *s);
 extern int wcslen(const unsigned short *s);
 extern int gDwcNetCheck_IsRedirected;
 extern int gDwcAuthSendIsWfc;
@@ -14,15 +14,15 @@ int DwcAuth_BuildRequestFields(DwcHttp *http, const char *gsbrcd, const u16 *ing
 
     if (gDwcAuthWifiInfo.userId == 0) {
         if (DwcHttp_AppendFormField(http, gDwcAuthActionKey, gDwcAuthAcctCreateAction,
-                                    func_020aaddc(gDwcAuthAcctCreateAction))) {
+                                    Runtime_GetStringLength(gDwcAuthAcctCreateAction))) {
             return 8;
         }
     } else {
         if (DwcHttp_AppendFormField(http, gDwcAuthActionKey, gDwcAuthLoginAction,
-                                    func_020aaddc(gDwcAuthLoginAction))) {
+                                    Runtime_GetStringLength(gDwcAuthLoginAction))) {
             return 8;
         }
-        if (DwcHttp_AppendFormField(http, gDwcAuthGsbrcdKey, gsbrcd, func_020aaddc(gsbrcd))) {
+        if (DwcHttp_AppendFormField(http, gDwcAuthGsbrcdKey, gsbrcd, Runtime_GetStringLength(gsbrcd))) {
             return 8;
         }
     }
@@ -34,7 +34,7 @@ int DwcAuth_BuildRequestFields(DwcHttp *http, const char *gsbrcd, const u16 *ing
     }
     if (gDwcAuthSendIsWfc == 1) {
         if (DwcHttp_AppendFormField(http, gDwcAuthIsWfcKey, gDwcAuthIsWfcValue,
-                                    func_020aaddc(gDwcAuthIsWfcValue))) {
+                                    Runtime_GetStringLength(gDwcAuthIsWfcValue))) {
             return 8;
         }
     }

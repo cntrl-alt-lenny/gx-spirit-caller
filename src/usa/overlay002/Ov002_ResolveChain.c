@@ -46,7 +46,7 @@ extern int Ov002_SlotHasEffect(int player, int slot, int effectId);
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 extern int Ov002_MatchesArchfiendDieRoll(int id, int roll);
 extern int Ov002_GetSlotCounterBelowLimit(int player, int slot);
-extern int func_ov002_021b9d20(int arg0, int arg1);
+extern int Ov002_GetSlotSpellCounterCount(int arg0, int arg1);
 extern int Ov002_GetSlotCardId(int player, int slot);
 extern int Ov002_CountActiveCardsOf(int player, int id, int except);
 extern int Ov002_CountActiveCards(int id);
@@ -64,7 +64,7 @@ extern void Ov002_QueueFlipCard(int player, int index, int checkFlip, int card, 
 extern int Ov002_QueueChangePosition(int player, int idx, int toggleFace, int limit, int self,
         int other);
 extern void Ov002_DisableSlotCopyAndShowNegation(int player, int area, int copy);
-extern void func_ov002_021d90f0(int a, int b, int c);
+extern void Ov002_QueueChangeCappedCounters(int a, int b, int c);
 extern int Ov002_DestroySlotByCardId(int player, int slot, int opposing, int cardId);
 extern int Ov002_DestroyNegatedSlot(Ov002Effect *effect, int player, int slot);
 extern int Ov002_SendSlotToGraveByCardId(int p, int slot, int q, unsigned short v);
@@ -79,7 +79,7 @@ extern int Ov002_IsRemoteEffect(Ov002Effect *self);
 extern int Ov002_TryTriggerEffect(int trigger, int copy, int value);
 extern int Ov002_ShouldSendToGraveAfterChain(Ov002Effect *link);
 extern int Ov002_CanResolveLink(Ov002Effect *card);
-extern int func_ov002_021fea18(Ov002Effect *self);
+extern int Ov002_IsCardEffectNegated(Ov002Effect *self);
 extern unsigned short Ov002_GetTargetSlot(Ov002Effect *, int);
 extern int Ov002_IsTargetStillThere(Ov002Effect *self, int idx, int *out);
 extern void Ov002_RefreshMovedTargetSlot(Ov002Effect *self, int index);
@@ -152,7 +152,7 @@ int Ov002_ResolveChain(void) {
         EFFECTS.resolveState++;
         /* fall through */
     case 3:
-        if (!link->effectNegated && func_ov002_021fea18(link)) {
+        if (!link->effectNegated && Ov002_IsCardEffectNegated(link)) {
             NEGATE(link);
         }
         EFFECTS.resolveState++;
@@ -516,11 +516,11 @@ int Ov002_ResolveChain(void) {
                                 (u16)COPY(SLOT(player, i).card), 0);
                         break;
                     default:
-                        n = func_ov002_021b9d20(player, i);
+                        n = Ov002_GetSlotSpellCounterCount(player, i);
                         if (n < Card_GetMaxCounters(id)) {
-                            func_ov002_021d90f0(player, i, 1);
+                            Ov002_QueueChangeCappedCounters(player, i, 1);
                             if (Ov002_GetSlotCardId(player, i) == TOWER_OF_BABEL &&
-                                    func_ov002_021b9d20(player, i) + 1 == 4) {
+                                    Ov002_GetSlotSpellCounterCount(player, i) + 1 == 4) {
                                 Ov002_QueueAddSlotEffect(
                                         player, i, TOWER_OF_BABEL, 3, link->player);
                             }

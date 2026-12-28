@@ -29,7 +29,7 @@ enum {
     WIRELESS_OFF, WIRELESS_IDLE, WIRELESS_LOOKING = 3, WIRELESS_WAITING, WIRELESS_JOINED
 };
 
-typedef struct {
+typedef struct ParentInfo {
     int unk0;
     u8 bssid[12];
     int unk10[0x2c];
@@ -62,7 +62,7 @@ extern void Os_WaitForVBlank(void);
 extern void func_02094688(const void *src, void *dst, u32 size);
 extern u16 WM_GetNextTgid(void);
 extern int WM_GetLinkLevel(void);
-extern int WM_SetIndCallback(void (*callback)(void));
+#include "game/wireless_library.h"
 
 extern u8 gWirelessSendPacket[PACKET_SIZE] __attribute__((aligned(32)));  /* the packet being sent */
 extern int gWirelessSendIdle;          /* nothing is being sent */
@@ -105,7 +105,7 @@ void Wireless_OnSent(BOOL ok) {
     gWirelessSendIdle = 1;
 }
 
-void Wireless_OnIndication(void) {
+void Wireless_OnIndication(union WmEvent *event) {
 }
 
 void Wireless_AddParent(ParentInfo *parent) {
@@ -196,7 +196,8 @@ int Wireless_Receive(int channel, u16 *out) {
 }
 
 /* Queues a packet to send; longer data is cut into several. */
-BOOL Wireless_Send(int channel, u16 *data, int size) {
+BOOL Wireless_Send(int channel, void *buffer, int size) {
+    u16 *data = buffer;
     u16 packet[PACKET_SIZE / 2];
     int header;
     int i;

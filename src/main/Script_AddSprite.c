@@ -48,6 +48,6 @@ int Script_AddSprite(ScriptSprite *sprite) {
     } else {
         dst = SpriteList_Add(2, sprite->order);
     }
-    MIi_CpuCopy16((int) &s, (int)dst, 6);
+    MIi_CpuCopy16(&s, dst, 6);
     return 1;
 }

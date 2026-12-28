@@ -23,7 +23,7 @@ int Ov004_ConvertWarpSettings(void) {
             char *key = buffer;     /* with `buffer` used directly the registers differ */
             memcpy(key, gOv004_WarpReceived.settings.keys[i].key, 0x20);
             key[0x20] = 0;
-            switch ((u32)func_020aaddc(key)) {
+            switch ((u32)Runtime_GetStringLength(key)) {
             case 0:
                 break;
             case 5:

@@ -1,3 +1,5 @@
+#include "game/ov002_effect.h"
+
 /* Ov002_CanActivateDealOfPhantom: single-arg helper, signed-gt bool.
  *
  * Orig (0x24, 9 ARM insns):
@@ -15,20 +17,8 @@
  * Bitfield recipe + signed-gt bool (helper() > 0).
  */
 
-struct F02203c90_F2 {
-    unsigned short bit0 : 1;
-    unsigned short pad  : 5;
-    unsigned short tag6 : 6;
-    unsigned short rest : 4;
-};
-
-struct F02203c90_Self {
-    unsigned short f0;
-    struct F02203c90_F2 f2;
-};
-
 extern int Ov002_CountMonstersInGrave(int player);
 
-int Ov002_CanActivateDealOfPhantom(struct F02203c90_Self *self) {
-    return Ov002_CountMonstersInGrave(self->f2.bit0) > 0;
+int Ov002_CanActivateDealOfPhantom(Ov002Effect *self) {
+    return Ov002_CountMonstersInGrave(self->player) > 0;
 }

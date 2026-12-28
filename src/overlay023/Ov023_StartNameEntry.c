@@ -8,7 +8,7 @@ extern char gSave_Name[];                /* the player's name in the saved game 
 
 /* First step: loads the texts, forgets the name and gives it to the keyboard. */
 int Ov023_StartNameEntry(void) {
-    CardData_SetWork(gOv023_GameText);
+    CardData_SetWork(&gOv023_GameText);
     CardData_Load(gSave.language);
     GameText_Load(gSave.language);
     MI_CpuFill8(gSave_Name, 0, PLAYER_NAME_SIZE);

@@ -2,11 +2,11 @@
  * is no match or an error is pending, or -2 if there is no connection to that player. */
 #include "game/dwc_session.h"
 
-extern void *Dwc_FindPlayerConnection(int playerId);
-extern void Gt2_CloseConnectionNow(int connection);
+extern struct Gt2Connection *Dwc_FindPlayerConnection(int playerId);
+extern void Gt2_CloseConnectionNow(struct Gt2Connection *connection);
 
 int Dwc_ClosePlayerConnection(int playerId) {
-    void *connection;
+    struct Gt2Connection *connection;
 
     if (gDwcControl == 0 || Dwc_HasError() != 0
         || (gDwcControl->state != DWC_SESSION_MATCHING
@@ -17,6 +17,6 @@ int Dwc_ClosePlayerConnection(int playerId) {
     if (connection == 0) {
         return -2;
     }
-    Gt2_CloseConnectionNow((int)connection);
+    Gt2_CloseConnectionNow(connection);
     return 0;
 }

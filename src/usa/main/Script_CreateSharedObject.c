@@ -1,37 +1,25 @@
 #include <nitro/mi.h>
 
-typedef struct {
-    const unsigned *script;
-    int timer;
-    char pad[0x60];
-} Entry;
-
-typedef struct {
-    char pad0[0x1048];
-    Entry entries[1];
-    int count;
-} Block;
-
-extern Block gScriptShared; /* Fill32 is implemented in assembly and uses r0-r2. */
-Entry *Script_CreateSharedObject(const void *script) {
-    Block *base;
-    Entry *entries;
-    Entry *entry;
+#include "../game/script_state.h"
+ScriptObjectState *Script_CreateSharedObject(const void *script) {
+    ScriptShared *base;
+    ScriptObjectState *entries;
+    ScriptObjectState *entry;
     int i;
 
     base = &gScriptShared;
-    for (i = 0; i < base->count; i++) {
-        if (base->entries[i].script == 0) {
+    for (i = 0; i < base->limit; i++) {
+        if (base->objects[i].commands == 0) {
             break;
         }
     }
-    if (i >= base->count) {
+    if (i >= base->limit) {
         return 0;
     }
-    entries = base->entries;
+    entries = base->objects;
     entry = &entries[i];
-    Fill32(0, entry, sizeof(Entry));
-    entries[i].script = script;
+    Fill32(0, entry, sizeof(ScriptObjectState));
+    entries[i].commands = script;
     entry->timer = 0;
     return entry;
 }

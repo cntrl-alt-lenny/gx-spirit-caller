@@ -5,11 +5,11 @@ extern void Ov002_ShowPrompt(int player, int text);
 extern int Ov002_SendSlotToGraveByCardId(int p, int slot, int q, unsigned short v);
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
-extern void func_ov002_022592ec(Ov002AiFilter filter);
+extern void Ov002_StartKind7LocalSelection(Ov002AiFilter filter);
 extern int Ov002_IsTargetPicked(void);
 extern int Ov002_ChooseSummonTributes(void);
 extern int Ov002_FilterPairedSummonMaterial(int player, int area, int offset);
-extern void Ov002_AiPickTarget(int player, int policy, int (*filter)(int, int, int));
+extern void Ov002_AiPickTarget(int player, int policy, Ov002AiFilter filter);
 
 int Ov002_SendPairedSummonMaterials(void) {
     if (!SUMMON.specialSummon) {
@@ -23,7 +23,7 @@ int Ov002_SendPairedSummonMaterials(void) {
         if (PLAYER_TYPE[SUMMON.player] == COMPUTER_PLAYER) {
             Ov002_AiPickTarget(SUMMON.player, SUMMON.card, Ov002_FilterPairedSummonMaterial);
         } else {
-            func_ov002_022592ec(Ov002_FilterPairedSummonMaterial);
+            Ov002_StartKind7LocalSelection(Ov002_FilterPairedSummonMaterial);
         }
         SUMMON.phase++;
         return 0;

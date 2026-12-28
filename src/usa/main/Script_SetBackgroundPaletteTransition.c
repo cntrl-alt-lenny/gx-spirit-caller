@@ -27,7 +27,7 @@ extern void *Task_PostLocked(int size, int alignment, int group);
 extern void Task_InvokeLocked(void *block);
 extern void *File_Load(char *path, int alignment, int group);
 struct GraphicsFile;
-extern void *GraphicsFile_GetPalette(struct GraphicsFile *file);
+extern unsigned short *GraphicsFile_GetPalette(struct GraphicsFile *file);
 extern int LoadQueue_CancelParts(ScriptLoadCancel *cancel);
 extern int Script_StepBackgroundPalette(Obj *obj);
 

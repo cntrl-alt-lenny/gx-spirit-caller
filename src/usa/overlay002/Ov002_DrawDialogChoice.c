@@ -1,3 +1,4 @@
+struct Ov002ListView;
 #include "../game/ov002_dialog.h"
 #include "../game/scene2d.h"
 
@@ -12,7 +13,7 @@ extern char gOv002_HandPromptIndexFormat[];
 extern char gOv002_TypeChoiceFormat[];
 extern char gOv002_AttributeChoiceTextFormat[];
 extern char gOv002_DisabledChoiceFormat[];
-extern void Text_Draw8bppWithPalette(TextState *text, char *string, char *tiles, int x, int y, int size);
+extern void Text_Draw8bppWithPalette(TextState *text, const char *string, char *tiles, int x, int y, int size);
 extern void Text_DrawMixed8bppWithPalette(TextState *text, char *string, char *tiles, int x, int y,
         int size);
 extern char *DialogText_Get(int index);

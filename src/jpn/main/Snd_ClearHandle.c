@@ -1,5 +1,5 @@
-/* Snd_ClearHandle: clear first int. */
+#include "../game/library_objects.h"
 
-void Snd_ClearHandle(int *p) {
-    *p = 0;
+void Snd_ClearHandle(SndHandle *p) {
+    p->player = 0;
 }

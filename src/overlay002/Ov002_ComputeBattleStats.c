@@ -42,7 +42,7 @@ extern int Ov002_CountActiveCards(int id);
 extern int Ov002_CountActiveCardsExceptSides(int cardId, int player, int immunity);
 extern int Ov002_CountMonsters(int player);
 extern int Ov002_GetSpellImmunityMask(int player, int slot);
-extern int func_ov002_021c2568(void);
+extern int Ov002_CountEnabledMonsters1A90(void);
 extern int Ov002_CountInHandByType(int player, int type);
 extern void Ov002_ComputeCardStats(int player, int slot, Ov002CardStats *ctx);
 extern void Ov002_QueueCardActivation(int player, int area, int copy);
@@ -176,7 +176,7 @@ void Ov002_ComputeBattleStats(int apply, int cached) {
     }
     if (!BATTLE.direct && Card_IsInSet1A90(defender->id)) {
         int adjustment = Ov002_CountCounters1A90(attackingPlayer, BATTLE.slot);
-        adjustment = adjustment * func_ov002_021c2568() * 300;
+        adjustment = adjustment * Ov002_CountEnabledMonsters1A90() * 300;
         attackBonus -= adjustment;
         defenceBonus -= adjustment;
     }
@@ -310,7 +310,7 @@ void Ov002_ComputeBattleStats(int apply, int cached) {
                 Ov002_SumSlotEffectValues(defendingPlayer, BATTLE.otherSlot, COVERING_FIRE);
         if (Card_IsInSet1A90(attacker->id)) {
             int adjustment = Ov002_CountCounters1A90(defendingPlayer, BATTLE.otherSlot);
-            adjustment = adjustment * func_ov002_021c2568() * 300;
+            adjustment = adjustment * Ov002_CountEnabledMonsters1A90() * 300;
             otherAttackBonus -= adjustment;
             otherDefenceBonus -= adjustment;
         }

@@ -1,5 +1,5 @@
 /* Pointer slot. */
 
-extern char data_020fe528;
+extern char gDwcApShapKey;
 
-void *gDwcApShapKeyPointer = &data_020fe528;
+void *gDwcApShapKeyPointer = &gDwcApShapKey;

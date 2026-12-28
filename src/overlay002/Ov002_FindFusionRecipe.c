@@ -1,14 +1,9 @@
-typedef struct {
-    unsigned short key;
-    char rest[6];
-} Elem_ov002_0223b3cc;
+#include "game/ov002_fusion_recipe.h"
 
-extern Elem_ov002_0223b3cc gOv002_FusionRecipes[96];
-
-void *Ov002_FindFusionRecipe(unsigned short key) {
+FusionRecipe *Ov002_FindFusionRecipe(int key) {
     unsigned int i;
     for (i = 0; i < 0x60; i++) {
-        if (gOv002_FusionRecipes[i].key == key) {
+        if (gOv002_FusionRecipes[i].id == key) {
             return &gOv002_FusionRecipes[i];
         }
     }

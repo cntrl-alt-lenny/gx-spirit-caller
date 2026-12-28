@@ -1,3 +1,5 @@
+#include "../game/ov002_duel.h"
+struct Ov002CardWord;
 typedef unsigned short u16;
 typedef struct {
     u16 f0;
@@ -16,15 +18,13 @@ typedef struct {
     u16 bit14 : 1;
     u16 pad15 : 1;
 } S021ff3bc;
-extern char gOv002_Duel[];
 extern int data_ov002_022d008c[];
 extern int Ov002_FindInGrave(int player, int copy);
 extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int graveIndex);
 extern void Ov002_AddPlayerEffect(int player, int a, int b, int c);
 struct Ov002Effect;
 extern int Ov002_CanActivateSpecialSummonWithFreeZone(struct Ov002Effect *effect, struct Ov002Effect *unusedContext);
-extern void Ov002_StartSpecialSummon(int player, void *card, int faceUp, int position,
-        unsigned int sourceAndFlags);
+extern void Ov002_StartSpecialSummon(int player, struct Ov002CardWord *card, int faceUp, int position, unsigned int sourceAndFlags);
 int Ov002_ResolveRevivalJam(Obj *self, struct Ov002Effect *arg1) {
     int idx;
     if (self->kind != 2) {
@@ -36,7 +36,7 @@ int Ov002_ResolveRevivalJam(Obj *self, struct Ov002Effect *arg1) {
     idx = Ov002_FindInGrave(self->side, self->id);
     if (idx >= 0) {
         if (Ov002_CanSpecialSummonFromGrave(self->side, self->side, idx) != 0) {
-            Ov002_StartSpecialSummon(self->side, gOv002_Duel + (self->side & 1) * 0x868 + 0x418 + idx * 4, 1, 1, self->f0 << 16);
+            Ov002_StartSpecialSummon(self->side, &gOv002_Duel.players[self->side & 1].grave[idx], 1, 1, self->f0 << 16);
         }
     }
     return 0;

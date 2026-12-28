@@ -1,14 +1,15 @@
+struct Ov002BoardEntries;
+typedef struct { int x, y; } Point;
 #include "game/ov002_markers.h"
 
 #include <nnsys/g2d.h>
 
 extern int Ov002_IsZoneUsable(int player, int slot);
-extern void Ov002_GetBoardPosition(int *out, void *board, int player, int area, int index);
+extern void Ov002_GetBoardPosition(Point *out, struct Ov002BoardEntries *board, int player, int area, int index);
 extern char gOv002_BoardOamManager[];
 
 struct ZoneMarker {
-    int outX;
-    int outY;
+    Point out;
     int outX2;
     int outY2;
     int packed;
@@ -41,11 +42,11 @@ void Ov002_DrawUnusableZones(Ov002BoardMarkers *self) {
                 if (bit <= 0) {
                     continue;
                 }
-                Ov002_GetBoardPosition(&marker.outX, self, player, slot, 0);
-                marker.outX2 = marker.outX;
-                marker.outY2 = marker.outY;
-                marker.packed = (marker.packed & 0xfe00ff00) | ((marker.outY - 0x10) & 0xff) |
-                        (unsigned)((marker.outX - 0x10) << 23) >> 7;
+                Ov002_GetBoardPosition(&marker.out, &self->entries, player, slot, 0);
+                marker.outX2 = marker.out.x;
+                marker.outY2 = marker.out.y;
+                marker.packed = (marker.packed & 0xfe00ff00) | ((marker.out.y - 0x10) & 0xff) |
+                        (unsigned)((marker.out.x - 0x10) << 23) >> 7;
                 NNS_G2dEntryOamManagerOam(gOv002_BoardOamManager, &marker.packed, 1);
             }
         }

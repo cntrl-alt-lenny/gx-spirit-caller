@@ -4,7 +4,7 @@
 
 extern int gSndStrmInitialized;
 extern char gSndStrmList[];
-extern void EndSleep_stream(void *p);
+extern void EndSleep_stream(void *arg);
 extern void BeginSleep_stream(void *a0);
 
 void NNS_SndStrmInit(SndStrm *strm) {

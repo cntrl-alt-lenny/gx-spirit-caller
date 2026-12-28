@@ -21,7 +21,7 @@ int GsBrowser_RequestServerList(GsBrowser *browser, int async, int disconnectOnC
     for (; i < numKeys; i++) {
         const char *name = gGsKeyNames[keys[i]];
 
-        if (length + func_020aaddc(name) + 1 >= KEY_LIST_SIZE) {
+        if (length + Runtime_GetStringLength(name) + 1 >= KEY_LIST_SIZE) {
             break;
         }
         length += sprintf(keyList + length, gGsBrowserKeyFormat, name);

@@ -21,16 +21,16 @@ typedef union {
         unsigned int p1 : 9;
     } k;
 } Packed;
-extern void Ov002_CopyDialogText(void *destination, unsigned int text);
-extern void Ov002_AppendDialogText(void *destination, unsigned int text);
+extern void Ov002_CopyDialogText(char *destination, unsigned int text);
+extern void Ov002_AppendDialogText(char *destination, unsigned int text);
 
 /* The first event supplies the text for the entire group. */
-void Ov002_FormatEventReplyPrompt(unsigned short *prompt) {
+void Ov002_FormatEventReplyPrompt(char *prompt) {
     int message = 0;
     int event;
 
     Packed details;
-    *prompt = 0;
+    *(unsigned short *)prompt = 0;
     if (EFFECTS.eventCount != 0) {
         event = EFFECTS.events[0];
         details.raw = EFFECTS.details[0];
@@ -160,7 +160,7 @@ void Ov002_FormatEventReplyPrompt(unsigned short *prompt) {
             Ov002_CopyDialogText(prompt, 0xcb);
             break;
         }
-        if (*prompt != 0) {
+        if (*(unsigned short *)prompt != 0) {
             Ov002_AppendDialogText(prompt, (unsigned int)gOv002_DialogLineBreak);
         }
     }

@@ -19,7 +19,7 @@ SoundLoadRequest *Sound_AcquireDataSlot(int soundId, int unused) {
     if (found != 0) {
         found->refCount = 1;
         found->loadFlags = 0;
-        found->unk5a = 0;
+        found->isKept = 0;
         found->bankWork = 0;
         found->unkc = 0;
         found->retries = 8;

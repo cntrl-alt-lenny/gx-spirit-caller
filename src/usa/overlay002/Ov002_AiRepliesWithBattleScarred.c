@@ -4,7 +4,7 @@
 
 extern int  Ov002_IsFieldSpell(int id);
 extern int  Ov002_GetFittingSlotsInCurrentMode(Ov002Effect *effect);
-extern int Ov002_AiPickSlotByScore(int player, unsigned int mask, void *scoreSlot);
+extern int Ov002_AiPickSlotByScore(int player, unsigned int mask, Ov002AiScore scoreSlot);
 extern int  Ov002_AiScoreByStandbyCost(int player, int slotIndex);
 
 int Ov002_AiRepliesWithBattleScarred(Ov002Effect *effect) {

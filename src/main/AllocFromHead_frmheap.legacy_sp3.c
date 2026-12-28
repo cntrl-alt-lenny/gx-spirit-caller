@@ -1,25 +1,23 @@
 /* AllocFromHead_frmheap: carve size bytes off the bottom of the arena (lo moves up,
  * result aligned up to align); clear them first when the arena's flag bit
  * (word at -4) asks for it; 0 when it would cross hi. */
-typedef struct {
-    unsigned int lo;
-    unsigned int hi;
-} Arena;
-extern void Fill32(int value, unsigned int dst, unsigned int size);
+#include "game/library_objects.h"
 
-unsigned int AllocFromHead_frmheap(Arena *a, unsigned int size, unsigned int align) {
-    unsigned int bottom = a->lo;
+#include <nitro/mi.h>
+
+void *AllocFromHead_frmheap(FndFrmHeapBody *a, unsigned int size, unsigned int align) {
+    unsigned int bottom = (unsigned int)a->headAlloc;
     unsigned int p = ~(align - 1) & ((align - 1) + bottom);
     unsigned int end = size + p;
     unsigned int n;
 
-    if (end > a->hi) {
+    if (end > (unsigned int)a->tailAlloc) {
         return 0;
     }
     n = end - bottom;
     if ((unsigned short)(((unsigned int *)a)[-1] & 0xff) & 1) {
-        Fill32(0, bottom, n);
+        Fill32(0, a->headAlloc, n);
     }
-    a->lo = end;
-    return p;
+    a->headAlloc = (void *)end;
+    return (void *)p;
 }

@@ -17,8 +17,8 @@ extern int Ov002_GetCardAnimationDelay(Ov002BoardCard *card);
 extern Ov002BoardCard *Ov002_FetchBoardCardEntry(Ov002BoardEntries *board, int player, int area,
         int index);
 /* A returned point supplies the output pointer before the four arguments. */
-extern Point Ov002_GetBoardPosition(Ov002BoardEntries *out, int board, int player, int area);
-extern int Ov002_CanTouchBoard(Ov002BoardView *board);
+extern void Ov002_GetBoardPosition(Point *out, Ov002BoardEntries *board, int player, int area, int index);
+extern int Ov002_CanTouchBoard(Ov002BoardMarkers *board);
 
 /* The arrow turns towards the target, then travels from the attacker to it. */
 void Ov002_DrawAttackArrows(Ov002BoardView *board) {
@@ -37,28 +37,28 @@ void Ov002_DrawAttackArrows(Ov002BoardView *board) {
     if (board->arrowState >= ARROW_AIM) {
         {
             Point point;
-            point = Ov002_GetBoardPosition(&board->entries, board->attacker, board->attackerSlot,
+            Ov002_GetBoardPosition(&point, &board->entries, board->attacker, board->attackerSlot,
                     0);
             start = point;
         }
         if (board->arrowState == ARROW_AIM) {
-            if (Ov002_CanTouchBoard(board) != 0 && Touch_IsHeld() != 0) {
+            if (Ov002_CanTouchBoard(&board->markers) != 0 && Touch_IsHeld() != 0) {
                 Touch_GetPoint(&end.x, &end.y);
             } else {
                 Ov002BoardLocation *cursor = &board->cursor.location;
                 Point point;
-                point = Ov002_GetBoardPosition(&board->entries, cursor->player, cursor->area,
+                Ov002_GetBoardPosition(&point, &board->entries, cursor->player, cursor->area,
                         cursor->index);
                 end = point;
             }
         } else {
             if (board->targetSlot > LAST_MONSTER_SLOT) {
                 Point point;
-                point = Ov002_GetBoardPosition(&board->entries, board->target, 7, 0);
+                Ov002_GetBoardPosition(&point, &board->entries, board->target, 7, 0);
                 end = point;
             } else {
                 Point point;
-                point = Ov002_GetBoardPosition(&board->entries, board->target, board->targetSlot,
+                Ov002_GetBoardPosition(&point, &board->entries, board->target, board->targetSlot,
                         0);
                 end = point;
             }
@@ -129,7 +129,7 @@ void Ov002_DrawAttackArrows(Ov002BoardView *board) {
         }
         {
             Point point;
-            point = Ov002_GetBoardPosition(&board->entries, board->attacker, slot, 0);
+            Ov002_GetBoardPosition(&point, &board->entries, board->attacker, slot, 0);
             pos = point;
         }
         arrow.packed = (arrow.packed & 0xfe00ff00) | ((pos.y - 16) & 255) | ((u32)((pos.x - 16) <<

@@ -1,6 +1,6 @@
 #include <nitro/os_irq.h>
 #include "../game/alarm.h"
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 extern WcmWork *gWcmWork;
 extern void Os_CancelAlarm(Alarm *alarm);

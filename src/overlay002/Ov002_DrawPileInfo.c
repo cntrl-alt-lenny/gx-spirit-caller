@@ -11,7 +11,7 @@ enum { FIRST_PILE_TEXT = 0x246 };
 extern TextState gTextState;
 extern struct { int unk0; u32 : 3, mode : 2, : 27; } gSave;
 extern void Text_InitArea(TextState *text, int width, int height);
-extern void Text_Draw8bppWithPalette(TextState *text, char *string, char *tiles, int x, int y,
+extern void Text_Draw8bppWithPalette(TextState *text, const char *string, char *tiles, int x, int y,
         int size);
 extern char *DialogText_Get(int index);
 extern int Ov002_GetPileCount(int player, int area);

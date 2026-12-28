@@ -1,5 +1,6 @@
-extern int RTCi_ConvertTimeToSecond(void *time);
-extern unsigned int RTC_ConvertDateToDay(void *date);
+extern int RTCi_ConvertTimeToSecond(int *time);
+struct RtcDate;
+extern unsigned int RTC_ConvertDateToDay(struct RtcDate *date);
 
 long long RTC_ConvertDateTimeToSecond(void *date, void *time) {
     int days = RTC_ConvertDateToDay(date);

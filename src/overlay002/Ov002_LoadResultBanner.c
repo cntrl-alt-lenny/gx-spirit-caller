@@ -9,7 +9,7 @@ extern s8 gOv002_ResultBannerSuffix1[], gOv002_ResultBannerSuffix2[], gOv002_Puz
         gOv002_ResultDrawSuffix[], gOv002_MatchResultPathFormat[];
 extern void *File_Load(const char *path, int alignment, int group);
 struct GraphicsFile;
-extern void *GraphicsFile_GetSpriteTiles(struct GraphicsFile *file);
+extern char *GraphicsFile_GetSpriteTiles(struct GraphicsFile *file);
 extern void Task_Invoke(void *block);
 
 void Ov002_LoadResultBanner(Ov002StatusPanel *self, int result, int unused2) {

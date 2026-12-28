@@ -2,6 +2,7 @@
 #define GAME_OV002_SUMMON_H_
 
 #include "ov002_selection.h"
+#include "ov002_event_detail.h"
 #include "ov002_turn.h"
 #include "game/card_ids.h"
 
@@ -16,18 +17,6 @@ enum {
     EVENT_NORMAL_SUMMON = 6, EVENT_FLIP_SUMMON, EVENT_SPECIAL_SUMMON, EVENT_SET_MONSTER,
     RESPOND_NORMAL_SUMMON = 31, RESPOND_FLIP_SUMMON, RESPOND_SPECIAL_SUMMON
 };
-typedef struct {
-    u32 copy : 9;
-    u32 player : 1;
-    u32 slot : 4;
-    u32 position : 1;
-    u32 faceUp : 1;
-    u32 opposingSide : 1;
-    u32 flag17 : 1;
-    u32 distinct : 2;               /* adjacent repeats count as one tribute */
-    u32 : 12;
-} Ov002SummonEvent;
-
 /* The same phase byte as SUMMON.phase, accessed through an interior label. */
 extern struct {
     u32 phase : 8;

@@ -2,9 +2,7 @@
 #include <nitro/os_sync.h>
 #include <nitro/wcm.h>
 
-typedef struct {
-    unsigned short type, val;
-} evt_c9f0_t;
+#include "../game/wireless_library.h"
 
 typedef struct {
     char pad[0x24];
@@ -13,10 +11,8 @@ typedef struct {
 
 extern State gWcmCpsifWork;
 extern char gWCM_SendDcfThreadQueue[], gWcmCpsifMutex[];
-extern void WcmCpsifWmCallback(evt_c9f0_t *e);
+extern void WcmCpsifWmCallback(union WmEvent *e);
 extern void func_02094688(const void *src, void *dst, unsigned int size);
-typedef union WmEvent WmEvent; /* evt_c9f0_t is the start of one */
-typedef void (*WmCallback)(WmEvent *event);
 extern int WM_SetDCFData(WmCallback callback, const void *mac, void *data, unsigned int size);
 
 int WCM_SendDCFData(const void *address, const void *src, int size) {
@@ -41,7 +37,7 @@ int WCM_SendDCFData(const void *address, const void *src, int size) {
         return -4;
     }
     func_02094688(src, b + 0xf00, size);
-    switch (WM_SetDCFData((WmCallback)WcmCpsifWmCallback, address, b + 0xf00,
+    switch (WM_SetDCFData(WcmCpsifWmCallback, address, b + 0xf00,
         (unsigned short)size)) {
     case 0:
     case 1:

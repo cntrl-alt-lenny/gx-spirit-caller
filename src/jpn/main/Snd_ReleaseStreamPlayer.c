@@ -1,4 +1,4 @@
-#include "game/library_objects.h"
+#include "../game/library_objects.h"
 
 extern void FreeChannel(SndArcStrmPlayer *o);
 extern void RemoveCommandByPlayer(void *list, SndArcStrmPlayer *target);

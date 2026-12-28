@@ -3,6 +3,7 @@
 #define GAME_OV002_BATTLE_H_
 
 #include "ov002_field.h"
+#include "ov002_effect.h"
 #include "ov002_ai_state.h"
 #include "game/ov002_command_ids.h"
 
@@ -134,19 +135,6 @@ typedef struct {
     u16 pad2 : 15;
     int pad4[5];
 } DestructionRequest;
-
-typedef struct {
-    u32 copy : 9;
-    u32 controller : 1;
-    u32 slot : 4;
-    u32 mode : 1;
-    u32 unk15 : 1;
-    u32 unk16 : 1;
-    u32 unk17 : 1;
-    u32 sourcePlayer : 1;           /* whose card or effect did it; can be the controller too */
-    u32 destination : 4;
-    u32 pad23 : 9;
-} DestructionEvent;
 
 extern Ov002Battle gOv002_Battle;
 #define BATTLE gOv002_Battle

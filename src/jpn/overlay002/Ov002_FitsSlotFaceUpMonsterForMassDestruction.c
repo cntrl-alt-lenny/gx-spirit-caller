@@ -35,7 +35,7 @@ int Ov002_FitsSlotFaceUpMonsterForMassDestruction(Ov002Effect *effect, int playe
     if (Ov002_IsSlotUnaffectedByEffect(effect, player, slot) != 0) {
         return 0;
     }
-    if (func_ov002_021c1fa4(effect, player, slot, 0) == 0) {
+    if (Ov002_CanEffectDestroySlot(effect, player, slot, 0) == 0) {
         return 0;
     }
     type = Ov002_GetSlotType(player, slot);

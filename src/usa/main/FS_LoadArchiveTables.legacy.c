@@ -2,12 +2,12 @@
 #include <nitro/mi.h>
 #include "../game/file_system.h"
 
-extern int FS_OpenFileDirect(int *file, int archive, int start, int end, int a4);
+extern int FS_OpenFileDirect(FsFile *file, FSArchive *archive, int start, int end, int a4);
 
 /* One of the two tables: `*table` is its place in the image, `*size` its length. */
 static inline void LoadTable(FsFile *file, FSArchive *archive, void **table, u32 *size,
     char *dst) {
-    if (FS_OpenFileDirect((int *)file, (int)archive, (unsigned int)*table,
+    if (FS_OpenFileDirect(file, archive, (unsigned int)*table,
             (unsigned int)*table + *size, -1)) {
         if (FS_ReadFile(file, dst, *size) < 0) {
             MI_CpuFill8(dst, 0, *size);

@@ -1,5 +1,11 @@
-extern char *gG2dCellTransferStates;
+typedef struct CellTransferState {
+    int words[9];
+    int requested;
+    int unk28, unk2c;
+} CellTransferState;
 
-void *NNSi_G2dGetCellTransferState(int idx) {
-    return gG2dCellTransferStates + idx * 0x30;
+extern CellTransferState *gG2dCellTransferStates;
+
+CellTransferState *NNSi_G2dGetCellTransferState(int idx) {
+    return gG2dCellTransferStates + idx;
 }

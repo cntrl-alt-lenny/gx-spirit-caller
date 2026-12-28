@@ -1,54 +1,11 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
-typedef struct Info {
-    u8 b0;
-    u8 h;
-    u8 pad[4];
-    u8 b6;
-} Info;
-
-typedef struct Outer {
-    int pad0;
-    int pad4;
-    Info *info;
-} Outer;
-
-typedef struct Wid {
-    u8 b0;
-    u8 w;
-} Wid;
-
-typedef struct Src {
-    Wid *wid;
-    int q;
-} Src;
-
-typedef struct Img {
-    u8 *buf;
-    u32 w;
-    u32 h;
-    u8 depth;
-    u8 pad[3];
-    u32 stride;
-} Img;
-
-typedef struct GlyphTile {
-    u8 *ptr;
-    int q;
-    int x;
-    int y;
-    int w;
-    int h;
-    int area;
-    int b6;
-    int depth;
-    u32 colorBase;
-} Args;
+#include "game/tile_surface.h"
 
 extern void LetterChar(struct GlyphTile *a);
 
-void DrawGlyphLine(Img *img, Outer **out, int x, int y, int n, Src *src) {
-    Args a;
+void DrawGlyphLine(TileSurface *img, G2dFont *font, int x, int y, int n, Glyph *src) {
+    GlyphTile a;
     int xx;
     u32 width, height;
     int xlow, ylow, yy;
@@ -59,12 +16,12 @@ void DrawGlyphLine(Img *img, Outer **out, int x, int y, int n, Src *src) {
     u8 *buf;
     int xs, ys, skip;
 
-    bpt = (img->depth << 6) / 8;
-    w = src->wid->w;
-    buf = img->buf;
-    width = img->w;
-    height = img->h;
-    h = (*out)->info->h;
+    bpt = (img->bpp << 6) / 8;
+    w = (u8)src->widths[1];
+    buf = img->pixels;
+    width = img->width;
+    height = img->height;
+    h = font->info->cells->cellHeight;
     if (w == 0) {
         return;
     }
@@ -102,17 +59,17 @@ void DrawGlyphLine(Img *img, Outer **out, int x, int y, int n, Src *src) {
     }
     xlow = x - cw * 8;
     ylow = y - ch * 8;
-    a.q = src->q;
-    a.w = w;
+    a.src = src->bits;
+    a.width = w;
     a.colorBase = n - 1;
-    a.h = h;
-    a.b6 = (*out)->info->b6;
-    a.depth = img->depth;
-    a.area = a.b6 * (*out)->info->b0;
+    a.height = h;
+    a.bits = font->info->cells->bpp;
+    a.bpp = img->bpp;
+    a.stride = a.bits * font->info->cells->cellWidth;
     for (yy = y; yy > ylow; yy -= 8) {
         a.y = yy;
         for (xx = x; xx > xlow; xx -= 8) {
-            a.ptr = p;
+            a.dst = p;
             a.x = xx;
             LetterChar(&a);
             p += bpt;

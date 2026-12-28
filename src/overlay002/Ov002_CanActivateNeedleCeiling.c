@@ -1,3 +1,5 @@
+#include "game/ov002_effect.h"
+
 /* Ov002_CanActivateNeedleCeiling: C-39d — multi-call re-read.
  *
  * Orig shape (68 B, 17 ARM insns):
@@ -21,8 +23,8 @@
  *     pop   {r4, pc}
  *
  * Brief 229 C-39d recipe (natural source — no special idiom needed):
- * `helper(!self->f2.bit0); helper(self->f2.bit0)` — mwcc 2.0/sp1p5
- * does NOT CSE the two `self->f2.bit0` bitfield reads across the
+ * `helper(!self->player); helper(self->player)` — mwcc 2.0/sp1p5
+ * does NOT CSE the two `self->player` bitfield reads across the
  * helper call, so the bitfield extract is emitted twice naturally.
  *
  * Brief 224 hypothesised that defeating CSE would require volatile
@@ -32,20 +34,10 @@
  * through aliased pointers.
  */
 
-struct Func02204f28F2 {
-    unsigned short bit0 : 1;
-    unsigned short rest : 15;
-};
-
-struct Func02204f28Self {
-    unsigned short pad0;
-    struct Func02204f28F2 f2;
-};
-
 extern int Ov002_CountMonsters(int player);
 
-int Ov002_CanActivateNeedleCeiling(struct Func02204f28Self *self) {
-    int a = Ov002_CountMonsters(1 - self->f2.bit0);
-    int b = Ov002_CountMonsters(self->f2.bit0);
+int Ov002_CanActivateNeedleCeiling(Ov002Effect *self) {
+    int a = Ov002_CountMonsters(1 - self->player);
+    int b = Ov002_CountMonsters(self->player);
     return (a + b) >= 4;
 }

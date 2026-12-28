@@ -1,7 +1,7 @@
-/* func_ov002_0229cc44: const-return — `return 1`.
+/* Ov002_IsAtEndOfStoredCommandsStub: const-return — `return 1`.
  *
  *     mov r0, #0x1
  *     bx  lr
  */
 
-int func_ov002_0229cc44(void) { return 1; }
+int Ov002_IsAtEndOfStoredCommandsStub(void) { return 1; }

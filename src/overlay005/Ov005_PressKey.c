@@ -63,7 +63,7 @@ int Ov005_PressKey(Keyboard *keyboard, int key) {
         }
     } else {
         letters = Ov005_GetPageLetters(keyboard, keyboard->page);
-        if (func_020aaddc(letters) > key) {
+        if (Runtime_GetStringLength(letters) > key) {
             key = letters[key];
         } else {
             key = ' ';

@@ -1,6 +1,6 @@
 #include "../game/sound_state.h"
 
-extern void Snd_SetTempoRatio(void *pp, int v);
+extern void Snd_SetTempoRatio(SndHandle *pp, int v);
 
 /* Only for a sequence. One that has not started yet gets the tempo when it does. */
 int Sound_SetTempo(int id, int v) {
@@ -11,7 +11,7 @@ int Sound_SetTempo(int id, int v) {
 
     entry->speed = (unsigned short)v;
     if (!(entry->state & (SOUND_WAITING | SOUND_STARTING))) {
-        Snd_SetTempoRatio(&entry->handle, v);
+        Snd_SetTempoRatio(&entry->sequence, v);
     }
     return 1;
 }

@@ -1,7 +1,7 @@
 #include "../game/ov002_effect_steps.h"
 
 extern void Ov002_QueueShowTargetZone(int player, int area);
-extern int Ov002_FitsAdjacentFreeMonsterZone(void *obj, int, int);
+extern int Ov002_FitsAdjacentFreeMonsterZone(Ov002Effect *obj, int a, int b);
 extern int Ov002_IsTargetPicked(void);
 
 int Ov002_ChooseAdjacentFreeMonsterZone(Ov002Effect *effect) {

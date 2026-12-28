@@ -6,10 +6,10 @@
 #include <nitro/os_cache.h>
 
 extern void Vram_LoadBg0Map(const void *src, int offset, unsigned int size);
-extern void GX_LoadBG1Scr(const void *src, int offset, unsigned int size);
-extern void GX_LoadBG2Scr(const void *src, int offset, unsigned int size);
-extern void GXS_LoadBG0Scr(const void *src, int offset, unsigned int size);
-extern void GXS_LoadBG1Scr(const void *src, int offset, unsigned int size);
+extern void GX_LoadBG1Scr(const void *src, unsigned int offset, unsigned int size);
+extern void GX_LoadBG2Scr(const void *src, unsigned int offset, unsigned int size);
+extern void GXS_LoadBG0Scr(const void *src, unsigned int offset, unsigned int size);
+extern void GXS_LoadBG1Scr(const void *src, unsigned int offset, unsigned int size);
 extern void Vram_LoadSubBg2Map(const void *src, int offset, unsigned int size);
 extern void Vram_LoadSubBg3Map(const void *src, int offset, unsigned int size);
 

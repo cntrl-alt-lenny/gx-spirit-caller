@@ -11,7 +11,8 @@ extern int gG3dPrjMapTexImageParam;
 extern int gG3dPrjMapTexMtx[];
 extern G3dGlobal gG3dGlobal;
 extern int gG3dGlobal_BasePosition[], gG3dGlobal_ModelRotation[];
-extern int *NNS_G3dGlbGetInvV(void);
+struct MtxFx43;
+extern struct MtxFx43 *NNS_G3dGlbGetInvV(void);
 extern void NNS_G3dGetCurrentMtx(void *position, void *direction);
 
 static inline unsigned int packTexCoord(int s, int t) {

@@ -1,3 +1,5 @@
+#include "../game/ov002_effect.h"
+
 /* push  {r3, lr}
  *     ldrh  r1, [r0, #0x2]
  *     lsl   r2, r1, #0x14 ; lsr r2, r2, #0x1a    ; bits 6-11
@@ -10,17 +12,9 @@
 
 typedef unsigned short u16;
 
-struct S021ff954 {
-    u16 f0;
-    u16 bit0 : 1;
-    u16 b1_5 : 5;
-    u16 b6_11 : 6;
-    u16 b12_15 : 4;
-};
-
 extern int Ov002_CountFreeMonsterZonesFor(const void *unusedEffect, int player);
 
-int Ov002_CanActivateWithOpposingZoneOrStandby(struct S021ff954 *self) {
-    if (self->b6_11 == 2) return 1;
-    return Ov002_CountFreeMonsterZonesFor(self, 1 - self->bit0) != 0;
+int Ov002_CanActivateWithOpposingZoneOrStandby(Ov002Effect *self) {
+    if (self->event == 2) return 1;
+    return Ov002_CountFreeMonsterZonesFor(self, 1 - self->player) != 0;
 }

@@ -1,8 +1,8 @@
 #include "game/ov002_command.h"
 
 extern void Ov002_SeekMarkerStub(void);
-extern int func_ov002_0229cd54(void);
-extern void func_ov002_0229cd4c(void);
+extern int Ov002_IsAtEndOfStoredCommandsStub(void);
+extern void Ov002_AdvanceStoredCommandStub(void);
 extern Ov002Command *Ov002_GetStoredCommandStub(void);
 
 /* The first test always succeeds in EUR, skipping the marker search. */
@@ -10,12 +10,12 @@ void Ov002_CommandSeekMarker(void) {
     u16 marker = COMMAND.a;
 
     Ov002_SeekMarkerStub();
-    if (func_ov002_0229cd54() != 0) {
+    if (Ov002_IsAtEndOfStoredCommandsStub() != 0) {
         goto shared;
     }
     for (;;) {
         Ov002Command *entry;
-        func_ov002_0229cd4c();
+        Ov002_AdvanceStoredCommandStub();
         entry = Ov002_GetStoredCommandStub();
         if (entry->p == DUEL_CMD_MARKER) {
             entry = Ov002_GetStoredCommandStub();
@@ -24,7 +24,7 @@ void Ov002_CommandSeekMarker(void) {
                 return;
             }
         }
-        if (func_ov002_0229cd54() != 0) {
+        if (Ov002_IsAtEndOfStoredCommandsStub() != 0) {
             break;
         }
     }

@@ -35,7 +35,7 @@ void Gs_StartAvailabilityCheck(char *name) {
     gGsAvailabilityCheck.x0 = Gs_OpenSocket(2, 2, 0);
     if (gGsAvailabilityCheck.x0 == -1) return;
     gGsAvailabilityCheck.xc = 9;
-    len = func_020aaddc(name);
+    len = Runtime_GetStringLength(name);
     memcpy(gGsAvailabilityQuery_GameName, (signed char *)name, len + 1);
     gGsAvailabilityCheck.x4c = len + 6;
     Gs_SendAvailabilityQuery();

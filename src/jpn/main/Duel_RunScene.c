@@ -1,5 +1,6 @@
 /* Prepare the two decks, decide who starts, then run the duel.
  * A match can return through the side deck screen for another game. */
+#include "game/card_files.h"
 #include "../game/scene2d.h"
 
 #define NAME_SIZE 26
@@ -33,7 +34,7 @@ extern int gDuelPlayerControls[];             /* controls */
 extern int gSharedState_DuelistIds[];             /* duelists */
 /* These are parts of gSave. */
 extern DuelCounts gSave_DuelCounts;        /* unkA7c, wins, losses and draws */
-extern u8 data_0210596c[];              /* the player's deck with its name and language */
+extern struct NamedDeck data_0210596c;              /* the player's deck with its name and language */
 extern u16 data_0210586c[];             /* number 0x29 is the player's level */
 extern char gSave_Name[];            /* the player's name */
 
@@ -42,14 +43,16 @@ extern int Ov004_RunWirelessScene(void), Ov004_RunWifiScene(void);
 extern int Ov003_RunJankenScene(void), Ov002_RunDuelScene(void);
 extern int Link_GetKind(void), Link_IsConnected(void), Deck_GetCount(void),
     Scene_ReturnToPrevious(void);
-extern void Overlay_Request(int first, int second, int (*start)(void));
-extern void Duel_SetDeck(int player, const u8 *source);
+typedef int (*SceneStep)(void);
+extern void Overlay_Request(int first, int second, SceneStep start);
+struct NamedDeck;
+extern void Duel_SetDeck(int player, const struct NamedDeck *source);
 extern const char *Deck_GetFile(int index);
 extern u32 Deck_GetLevel(int index);
 extern void Deck_MakeRandom(DeckCards *deck, u32 seed);
 extern int Deck_Load(DeckCards *deck, const char *path);
 extern char *Deck_GetName(int index);
-extern int func_020aace8(const char *string);       /* length in bytes */
+extern int Runtime_GetStringLength(const char *string);       /* length in bytes */
 extern void Duelist_AddToRecord(int duelist, int result, int change);
 extern void SysWork_SetDuelResult(u32 result);
 extern void Duelist_CountDuel(int duelist);
@@ -63,7 +66,7 @@ int Duel_RunScene(void) {
     int i;
     int id;
     int seedOffset;
-    int cardWork[15];
+    CardFiles cardWork;
 
     if (Link_GetKind() != LINK_NONE && Link_IsConnected() == 0) {
         gSharedState.duelStep = DUEL_PREPARE;
@@ -77,7 +80,7 @@ int Duel_RunScene(void) {
     switch (gSharedState.duelStep) {
     case DUEL_PREPARE:
         if (Link_GetKind() == LINK_NONE && gSharedState.duelType != DUEL_PUZZLE) {
-            CardData_SetWork(cardWork);
+            CardData_SetWork(&cardWork);
             CardData_Load(0);
             deck = gDuelDecks;
             deckName = gSharedState_DeckNames[0];
@@ -90,7 +93,7 @@ int Duel_RunScene(void) {
                     id = gSharedState.deckIds[i];
                     if (!id) {
                         /* The player's own deck. */
-                        Duel_SetDeck(i, data_0210596c);
+                        Duel_SetDeck(i, &data_0210596c);
                         gSharedState.opponentLevel = data_0210586c[0x29];
                     } else if (id < Deck_GetCount()) {
                         Deck_Load(deck, Deck_GetFile(id));
@@ -113,7 +116,7 @@ int Duel_RunScene(void) {
                     } else {
                         name = GameText_Get(gSharedState.duelists[i] + TEXT_DUELISTS);
                     }
-                    if ((u32)func_020aace8(name) > NAME_LENGTH) {
+                    if ((u32)Runtime_GetStringLength(name) > NAME_LENGTH) {
                         strncpy(playerName, name, NAME_LENGTH);
                         nameBase[OFFSET_OF(names) + NAME_LENGTH - 2] = '.';
                         nameBase[OFFSET_OF(names) + NAME_LENGTH - 1] = '.';

@@ -7,7 +7,7 @@ BOOL Ov004_StopUsbSearch(void) {
     gOv004_UsbSearch->state = USBAP_STOPPING;
     WM_ReadStatus(&gOv004_UsbSearch->status);
     if (gOv004_UsbSearch->status.state != 2) {
-        if (WM_Reset((void (*)(union WmEvent *))Ov004_HandleUsbScan) != RADIO_ACCEPTED) {
+        if (WM_Reset(Ov004_HandleUsbScan) != RADIO_ACCEPTED) {
             return FALSE;
         }
         do {

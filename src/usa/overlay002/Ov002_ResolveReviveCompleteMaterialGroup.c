@@ -7,7 +7,7 @@ extern int Ov002_CanSpecialSummonFromGrave(int player, int gravePlayer, int grav
 extern int Ov002_CanSpecialSummon(int a);
 extern void Ov002_BeginEventGroup(void);
 extern void Ov002_EndEventGroup(void);
-extern void func_ov002_0227acc8(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
+extern void Ov002_StartSpecialSummonAskPosition(int player, Ov002CardWord *card, int faceUp, int sourceAndFlags);
 
 /* Start only if there are zones for the whole group and every chosen target is still in the grave
  * and can be summoned. Then try to summon the group, one monster a call. unk7 counts the chosen
@@ -53,7 +53,7 @@ int Ov002_ResolveReviveCompleteMaterialGroup(Ov002Effect *effect) {
         int copy = Ov002_GetTargetCopy(effect, EFFECTS.targetIndex);
         Ov002CardWord *card = Ov002_GetCardWordByCopy(copy);
 
-        func_ov002_0227acc8(effect->player, card, 1, effect->id << 16);
+        Ov002_StartSpecialSummonAskPosition(effect->player, card, 1, effect->id << 16);
         EFFECTS.targetIndex++;
         return EFFECTS.targetIndex < groupSize ? 0x7f : 0x7e;
     }

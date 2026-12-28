@@ -1,10 +1,12 @@
+#include "game/cps.h"
+
 /* tcpip: packet dispatch loop (never returns) -- poll for the
  * next packet + its length; when long enough, byteswap its ethertype
  * field and route IPv4 (0x800) to dispatch_ip, ARP (0x806) to
  * dispatch_arp, both passed the payload past the 0xe-byte header. */
 extern void *receive_packet(int *out);
-extern void dispatch_ip(void *packet, unsigned int length);
-extern void dispatch_arp(void *packet, unsigned int size);
+extern void dispatch_ip(unsigned char *packet, unsigned int length);
+extern void dispatch_arp(CpsArpPacket *packet, unsigned int size);
 extern void throw_packet(void);
 
 void tcpip(void) {
@@ -23,7 +25,7 @@ void tcpip(void) {
                 dispatch_ip((unsigned char *)pkt + 0xe, len[0] - 0xe);
                 break;
             case 0x806:
-                dispatch_arp((unsigned char *)pkt + 0xe, len[0] - 0xe);
+                dispatch_arp((CpsArpPacket *)((unsigned char *)pkt + 0xe), len[0] - 0xe);
                 break;
             }
         }

@@ -1,34 +1,33 @@
+#include "game/ov002_effect.h"
 #include "game/ov002_areas.h"
 #include "game/ov002_duel.h"
 
-struct Self { u16 id; u16 side:1; u16 rest:15; };
 struct State { char pad[0x5a8]; int phase; };
 
 extern struct State gOv002_Chain;
 
 extern int Ov002_SlotHasEffectValue(int side, int slot, int effectId, int value);
 /* The 0x7f path forwards r1 as in Ov002_ResolveSummonOrBranchByStoredType. */
-struct Ov002Effect;
-extern int Ov002_ResolveReviveGraveTarget(void *effect, void *arg);
+extern int Ov002_ResolveReviveGraveTarget(Ov002Effect *effect, Ov002Effect *unusedPrevious);
 extern void Ov002_RequestSendHandToGrave(int player, int count, int monstersOnly, int spellsOnly);
 
-int Ov002_ResolveSendHandCardThenRevive(struct Self *self, struct Ov002Effect *arg) {
+int Ov002_ResolveSendHandCardThenRevive(Ov002Effect *self, Ov002Effect *arg) {
     Ov002CardWord *card;
     u32 i;
 
     switch (gOv002_Chain.phase) {
     case 0x80:
         i = 0;
-        if (i < gOv002_Duel.players[self->side & 1].handCount) {
+        if (i < gOv002_Duel.players[self->player & 1].handCount) {
             do {
-                card = &gOv002_Duel.players[(u32)self->side & 1].hand[i];
-                if (Ov002_SlotHasEffectValue(self->side, PLAYER_EFFECTS, 0x12a1, card->index * 2 +
+                card = &gOv002_Duel.players[(u32)self->player & 1].hand[i];
+                if (Ov002_SlotHasEffectValue(self->player, PLAYER_EFFECTS, 0x12a1, card->index * 2 +
                         card->player) == 0) {
-                    Ov002_RequestSendHandToGrave(self->side, 1, 0, 0);
+                    Ov002_RequestSendHandToGrave(self->player, 1, 0, 0);
                     return 0x7f;
                 }
                 i++;
-            } while (i < gOv002_Duel.players[self->side & 1].handCount);
+            } while (i < gOv002_Duel.players[self->player & 1].handCount);
         }
         return 0;
     case 0x7f:

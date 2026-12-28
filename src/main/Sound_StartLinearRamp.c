@@ -8,7 +8,7 @@
  *     mov   r3, r1, lsl #0x8           ; target_q24_8 = target << 8
  *     str   r3, [r5, #0x4]             ; obj->target = target_q24_8
  *     cmp   r2, #0x0
- *     strh  r2, [r5, #0xa]             ; obj->frames_left = frames (unconditional)
+ *     strh  r2, [r5, #0xa]             ; obj->frames = frames (unconditional)
  *     streq r3, [r5, #0x0]             ; if frames == 0: obj->current = target
  *     moveq r0, #0x0                   ; ... and return 0
  *     ldmeqia sp!, {r3, r4, r5, pc}
@@ -23,7 +23,7 @@
  *     cmp   r4, #0x0
  *     sublt r0, r0, #0x2                ; if delta < 0: step = 1 - 2 = -1
  *   .L_02038740:
- *     strh  r0, [r5, #0x8]              ; obj->step_incr = step
+ *     strh  r0, [r5, #0x8]              ; obj->step = step
  *     mov   r0, #0x1                    ; return 1 (ramp started)
  *     ldmia sp!, {r3, r4, r5, pc}
  *
@@ -45,20 +45,14 @@
 
 extern int Div(int num, int denom);
 
-typedef struct {
-    int current;
-    int target;
-    unsigned short step_incr;
-    unsigned short frames_left;
-    int _reserved;
-} anim_linear_t;
+#include "game/sound_ramp.h"
 
-int Sound_StartLinearRamp(anim_linear_t *obj, int target, unsigned short frames) {
+int Sound_StartLinearRamp(SoundRamp *obj, int target, int frames) {
     int target_q24_8 = target << 8;
     int delta, step;
 
     obj->target = target_q24_8;
-    obj->frames_left = frames;
+    obj->frames = frames;
     if (frames == 0) {
         obj->current = target_q24_8;
         return 0;
@@ -70,6 +64,6 @@ int Sound_StartLinearRamp(anim_linear_t *obj, int target, unsigned short frames)
         step = 1;
         if (delta < 0) step -= 2;
     }
-    obj->step_incr = step;
+    obj->step = step;
     return 1;
 }

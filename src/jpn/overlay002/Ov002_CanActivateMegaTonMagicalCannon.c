@@ -1,25 +1,19 @@
-/* if (self->f2.tag6 == 0x23) return 1;
- *   int n = helper(self->f2.bit0);
+#include "../game/ov002_effect.h"
+
+/* if (self->event == 0x23) return 1;
+ *   int n = helper(self->player);
  *   return n >= helper2(self);
  *
  * Orig (72 B, 18 ARM insns): tag6 early-return via `cmp; moveq #1;
  * ldmeqia` predicated pop; then bit0 helper, helper2 cross-call compare.
  */
 
-struct F02206668_F2 {
-    unsigned short bit0 : 1;
-    unsigned short pad  : 5;
-    unsigned short tag6 : 6;
-    unsigned short rest : 4;
-};
-struct F02206668_Self { unsigned short f0; struct F02206668_F2 f2; };
-
 extern int Ov002_CountSpellCountersOf(int bit);
-extern int Ov002_GetSpellCounterCost(struct F02206668_Self *self);
+extern int Ov002_GetSpellCounterCost(Ov002Effect *p);
 
-int Ov002_CanActivateMegaTonMagicalCannon(struct F02206668_Self *self) {
+int Ov002_CanActivateMegaTonMagicalCannon(Ov002Effect *self) {
     int n;
-    if (self->f2.tag6 == 0x23) return 1;
-    n = Ov002_CountSpellCountersOf(self->f2.bit0);
+    if (self->event == 0x23) return 1;
+    n = Ov002_CountSpellCountersOf(self->player);
     return n >= Ov002_GetSpellCounterCost(self);
 }

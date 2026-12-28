@@ -2,13 +2,13 @@
 #include <nitro/os_cache.h>
 #include "game/file_system.h"
 
-extern int MonsterPicture_Find(signed char *path);
+extern int MonsterPicture_Find(const char *path);
 extern void *Task_PostLocked(int size, int alignment, int group);
 extern int File_Read(FsFile *file, void *dst, int length);
 
 extern char gMiniMonsterImagePath[];
 
-void *MonsterPicture_Load(signed char *path) {
+void *MonsterPicture_Load(char *path) {
     FsFile file;
     int offset = MonsterPicture_Find(path) * 0x1024;
     void *picture;

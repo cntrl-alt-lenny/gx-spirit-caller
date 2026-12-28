@@ -20,7 +20,6 @@ typedef struct {
     u16 : 2;
 } HatsTarget;
 
-struct Record;
 
 extern void Ov002_OpenCardList(int player, int mode, int card, int filter);
 extern Ov002CardWord *Ov002_GetChosenListCard(void);
@@ -29,7 +28,7 @@ extern int Ov002_CountActiveCards(int id);
 extern int Ov002_FindFreeMonsterZone(int arg0);
 extern int Ov002_TryChangePosition(Ov002Effect *effect, int player, int idx, int arg3, int arg4);
 extern void Ov002_TrySetFaceDownDefence(Ov002Effect *effect, int player, int idx);
-extern void Ov002_QueueShuffleMonsterSlots(unsigned player, unsigned mask);
+extern void Ov002_QueueShuffleMonsterSlots(unsigned int player, unsigned int mask);
 extern void Ov002_QueueDeckShuffle(int player);
 extern void Ov002_QueueWait(int threshold);
 extern void Ov002_BeginEventGroup(void);
@@ -38,8 +37,7 @@ extern int Ov002_CanActivateSetTwoCardsDuringEnemyBattle(Ov002Effect *effect, Ov
 extern void Ov002_RecordEvent(int event, u32 details);
 extern int Ov002_ListCards(int player, int card, int filter);
 extern void Ov002_RequestShowOtherDeck(int player);
-extern void Ov002_StartSpecialSummon(int player, struct Record *card, int faceUp, int position,
-        u32 sourceAndFlags);
+extern void Ov002_StartSpecialSummon(int player, Ov002CardWord *card, int faceUp, int position, unsigned int sourceAndFlags);
 
 /* Puts two cards from the deck beside the target, all face down, and shuffles their zones. With
  * Light of Intervention the target is not turned face down and the two come face up.
@@ -95,7 +93,7 @@ int Ov002_ResolveMagicalHats(Ov002Effect *effect, Ov002Effect *context) {
             Ov002_SelectListCardByOrder(count + 1);
             Ov002_QueueWait(15);
             Ov002_StartSpecialSummon(effect->player,
-                    (struct Record *)Ov002_GetChosenListCard(), 0, 1, 0);
+                    Ov002_GetChosenListCard(), 0, 1, 0);
             effect->targets[count + 1] = slot;
             EFFECTS.targetIndex++;
             return 123;

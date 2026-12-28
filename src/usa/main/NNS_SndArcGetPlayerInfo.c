@@ -15,7 +15,8 @@ typedef struct {
 
 extern Mgr *gSndArcCurrent;
 
-void *NNS_SndArcGetPlayerInfo(int idx) {
+struct SndArcPlayerInfo;
+struct SndArcPlayerInfo *NNS_SndArcGetPlayerInfo(int idx) {
     Mgr *g = gSndArcCurrent;
     int o = g->h->rel[4];
     RelTable *t;

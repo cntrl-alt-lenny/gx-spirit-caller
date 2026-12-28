@@ -1,32 +1,27 @@
 #include <nitro/os_irq.h>
 
-typedef struct node {
-    char _pad_00[0x70];
-    short m70; /* +0x70 ldrsh */
-    char _pad_72[0x7c - 0x72];
-    struct node *m7c; /* +0x7c next */
-} node_t;
+#include "game/sockets.h"
 
-extern int SOCL_Close(node_t *self);
-extern node_t *gSoclStartupSocket; /* active head */
-extern node_t *gSoclSocketList; /* list head   */
-extern int gSoclTrashSockets;
+extern int SOCL_Close(Socket *self);
+extern Socket *gSoclStartupSocket; /* active head */
+extern Socket *gSoclSocketList; /* list head   */
+extern Socket *gSoclTrashSockets;
 
 int SOCL_CloseAll(void) {
-    node_t *cur;
+    Socket *cur;
     int saved;
 
     for (;;) {
         saved = OS_DisableIrq();
         cur = gSoclSocketList;
         if (cur != 0) {
-            node_t *n = gSoclStartupSocket;
+            Socket *n = gSoclStartupSocket;
 
             do {
-                if (cur != n && !(cur->m70 & 0x10)) {
+                if (cur != n && !(cur->flags & 0x10)) {
                     break;
                 }
-                cur = cur->m7c;
+                cur = cur->next;
             } while (cur != 0);
         }
         OS_RestoreIrq(saved);
@@ -39,7 +34,7 @@ int SOCL_CloseAll(void) {
         if (gSoclSocketList != gSoclStartupSocket) {
             goto ret_bad;
         }
-        if (gSoclSocketList->m7c != 0) {
+        if (gSoclSocketList->next != 0) {
             goto ret_bad;
         }
     }

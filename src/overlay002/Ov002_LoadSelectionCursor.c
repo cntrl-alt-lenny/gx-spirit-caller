@@ -1,3 +1,4 @@
+struct Ov002BoardView;
 #include "game/scene2d.h"
 #include "game/ov002_view.h"
 
@@ -9,8 +10,8 @@ extern int Ov002_IsKind1SelectionActive(unsigned short *active);
 
 /* Loads the picture that marks what can be picked: the draw icon when a card has to be drawn, or
  * the cursor for cards and zones. Only the cursor brings its palette. */
-void Ov002_LoadSelectionCursor(void *unused0) {
-    BackgroundLoad load;
+void Ov002_LoadSelectionCursor(struct Ov002BoardView *unused0) {
+    GraphicsLoadRequest load;
     void *file;
 
     GraphicsLoad_Init(&load);

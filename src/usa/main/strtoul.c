@@ -1,6 +1,6 @@
 #include "game/string_source.h"
 
-extern unsigned int __strtoul(int base, int limit, int (*fn)(void *, int, int), void *src,
+extern unsigned int __strtoul(int base, int limit, CharSource fn, void *src,
                               int *consumed, int *negative, int *overflow);
 extern int __StringRead(void *context, int ch, int action);
 extern int gErrno;
